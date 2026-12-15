@@ -270,6 +270,11 @@ test("sample size uses the same module as the Plan screen", () => {
   const directB = sampleSize.twoProportions({ p1: 0.3, p2: 0.15, dropout: 0.1 });
   assert.equal(b.needed, directB.totalWithDropout);
 
+  const c = sampleSizeFor({ kind: "diagnosticAccuracy", sensitivity: 0.85, specificity: 0.80, prevalence: 0.30, precision: 0.05 });
+  const directC = sampleSize.diagnosticAccuracy({ sensitivity: 0.85, specificity: 0.80, prevalence: 0.30, precision: 0.05, dropout: 0.1 });
+  assert.equal(c.needed, directC.totalWithDropout);
+  assert.match(c.paragraph, /Buderer/);
+
   assert.equal(sampleSizeFor({ kind: "singleProportion", p: 2, precision: 0.05 }), null);
 });
 

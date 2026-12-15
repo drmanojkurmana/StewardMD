@@ -334,7 +334,13 @@
       if (op) curOps.push(op);
     }
 
-    var titleText = asciiSafe(stripMdBold(title || "ResearchMD Document")).trim();
+    var titleLinesRaw = asciiSafe(stripMdBold(title || "ResearchMD Document")).trim().split(/\r?\n+/);
+    var titleUnique = [];
+    for (var tui = 0; tui < titleLinesRaw.length; tui++) {
+      var tlClean = titleLinesRaw[tui].trim();
+      if (tlClean && titleUnique.indexOf(tlClean) < 0) titleUnique.push(tlClean);
+    }
+    var titleText = titleUnique.join("\n") || "ResearchMD Document";
 
     // Optional Academic Cover Page (for PG Thesis Protocols, Theses, Full Reports)
     if (extras.coverPage && typeof extras.coverPage === "object") {
@@ -545,7 +551,7 @@
       var cols = headers.length || (rows[0] ? rows[0].length : 0);
       if (!cols) return;
       var colWidths = computeColWidths(headers, rows, contentW, tbl.colWidths);
-      var tblNo = explicitNo || tblCounter++;
+      var tblNo = explicitNo || (tbl && tbl.caption ? tblCounter++ : 0);
       var alignRight = [];
       for (var ac = 0; ac < cols; ac++) {
         alignRight.push(isNumericAlignCol(ac, headers[ac], rows));
@@ -743,7 +749,7 @@
     for (var s = 0; s < secs.length; s++) {
       var sec = secs[s];
       if (!sec) continue;
-      if (sec.heading) addHeading(sec.heading);
+      if (sec.heading) addHeading(sec.heading, null, !!(sec.level && Number(sec.level) > 1));
       if (sec.text) addParagraph(sec.text);
       if (sec.table) addTable(sec.table);
     }

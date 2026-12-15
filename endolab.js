@@ -9,6 +9,8 @@
   "use strict";
   var M = G.ENDOLAB_MODEL, R = G.ENDOLAB_RENDER;
   var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
+  // Credit for the real mucosa tiles in the 3D view (assets/endolab/CREDITS.md).
+  var IMG_REF = "Mucosa texture from HyperKvasir images (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
   var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
 
   /* ---------- helpers ---------- */
@@ -414,6 +416,7 @@
         " (total " + M.bbpsTotal(s.bbps) + ", " + (M.bbpsAdequate(s.bbps) ? "adequate" : "not adequate") + "). Yours: right " + esc(a.right) + ", transverse " + esc(a.transverse) + ", left " + esc(a.left) + ".</p>";
     }
     var refs = c.refs.slice(); if (c.goal.bbps) M.SCHEMES.bbps.refs.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
+    if (c.route === "ogd" && G.ENDOLAB_GL && G.ENDOLAB_GL.realOn()) refs.push(IMG_REF);
     var html = top("Back to cases", "Debrief", c.title) +
       '<div class="edl-scroll"><div class="edl-col">' +
       '<div class="edl-total"><b>' + sc.total + '%</b><span>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +

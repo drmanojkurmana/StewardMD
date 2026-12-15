@@ -13001,6 +13001,14 @@ now removes them with the same statements as Leave Arena. Any new per-user serve
   probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
 Keep it that way: new sync features get a request budget like this before they ship.
 
+## 2026-12-09 - RadioAnatome 3D: Z-Anatomy is the default body
+Owner: the BodyParts3D body "doesn't look like a perfect human body". Z-Anatomy (CC BY-SA 4.0, remodelled from BodyParts3D
+in Blender, with liver/lung segments, tendons, fasciae and tissue materials) is added as a fourth source ("atlas") and opens
+by default; BodyParts3D stays as "Reference" because it carries the FMA concepts and most CT/MRI links. Chosen over paid
+model sets (Zygote, CGTrader) because it is free, keeps the BodyParts3D frame (no re-registration) and was proven better in
+side-by-side renders. Share-alike applies to the adapted MODELS only; the credit is on the About screen and in snapshots.
+Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
+
 ## 2026-12-09 Owner decisions after the A-Z audit
 - New features ON for all: two-sided referral, offline duty pack, morning/night digest, WhatsApp send, CME tracker,
   PrepNucleus batch leaderboards, public /ref pages, UPI AutoPay. UPI AutoPay stays invisible until RZP_PLAN_* ids
@@ -13018,3 +13026,19 @@ Keep it that way: new sync features get a request budget like this before they s
 - Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
 - Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
 
+
+## 2026-12-15 - RadioAnatome audit fixes (owner: "Fix all six", "Dont hide aythinf", "I want you to make it 10/10")
+- Nothing is hidden. The 7 rejected cadaver modules stay visible; fixes go in the data, and anything only a radiologist
+  can settle stays on the review list (`vault/modules/RadioAnatome.md`).
+- AI-drafted clinical notes now carry one small line, "Drafted with AI. Not yet reviewed by a radiologist." This reverses
+  the 2026-09-28 "no draft badge" choice and the 2026-12-09 "left as is", at the owner's ask. A line, not a badge.
+- Vertebra and rib levels (T1-L5, ribs 1-11) on the whole-body living CT come from that scan's own per-level masks
+  (`atlas-pipeline/levels.py`, run last after any 3D or living-CT pipeline step; `--check` in CI). A pin is kept generic
+  when two levels are within 3 mm.
+- Z-Anatomy links are curated by exact mesh name in `atlas-pipeline/za_links.py` (called from levels.py). A branch is not
+  its parent vessel: SMA, coeliac, renal, lumbar arteries etc. are unlinked (they showed as "Aorta" through a stamped
+  FMA), azygos and brachiocephalic veins left "Superior vena cava". 108 of 132 canon rows now show on the atlas body (was 73).
+- Cadaver modules point to the living CT ("On a living patient's CT" rows on a structure's sheet) instead of being hidden.
+- view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
+  switching used to open the wrong module).
+- The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.

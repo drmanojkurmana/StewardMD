@@ -185,13 +185,44 @@
     var useOnlyMan = isCaseProject(proj);
     var i;
     var isPrimary = isPrimaryStudyType(proj);
-    if (!useOnlyMan) {
+    if (!useOnlyMan && secs.length) {
+      for (i = 0; i < secs.length; i++) {
+        var s0 = secs[i];
+        if (!s0 || !s0.id || seen[s0.id]) continue;
+        seen[s0.id] = true;
+        var meta0 = EXTRA_SECTION_META[s0.id];
+        if (!meta0) {
+          for (var j0 = 0; j0 < IMRAD_SECTIONS.length; j0++) {
+            if (IMRAD_SECTIONS[j0].id === s0.id) {
+              meta0 = (isPrimary && PRIMARY_IMRAD_HINTS[s0.id])
+                ? { id: s0.id, label: IMRAD_SECTIONS[j0].label, hint: PRIMARY_IMRAD_HINTS[s0.id] }
+                : IMRAD_SECTIONS[j0];
+              break;
+            }
+          }
+        }
+        items.push({
+          id: s0.id,
+          level: s0.level || 1,
+          label: (meta0 && meta0.label) || s0.heading || s0.id,
+          hint: (meta0 && meta0.hint) || "Manuscript section."
+        });
+      }
       for (i = 0; i < IMRAD_SECTIONS.length; i++) {
         var baseItem = IMRAD_SECTIONS[i];
+        if (seen[baseItem.id]) continue;
         seen[baseItem.id] = true;
         items.push((isPrimary && PRIMARY_IMRAD_HINTS[baseItem.id])
           ? { id: baseItem.id, label: baseItem.label, hint: PRIMARY_IMRAD_HINTS[baseItem.id] }
           : baseItem);
+      }
+    } else if (!useOnlyMan) {
+      for (i = 0; i < IMRAD_SECTIONS.length; i++) {
+        var baseItem0 = IMRAD_SECTIONS[i];
+        seen[baseItem0.id] = true;
+        items.push((isPrimary && PRIMARY_IMRAD_HINTS[baseItem0.id])
+          ? { id: baseItem0.id, label: baseItem0.label, hint: PRIMARY_IMRAD_HINTS[baseItem0.id] }
+          : baseItem0);
       }
     }
     if (useOnlyMan) {
@@ -210,28 +241,28 @@
         }
       }
       if (!hasCaseAny) secs = secs.concat(caseSeeds);
-    }
-    for (i = 0; i < secs.length; i++) {
-      var s = secs[i];
-      if (!s || !s.id || seen[s.id]) continue;
-      seen[s.id] = true;
-      var meta = EXTRA_SECTION_META[s.id];
-      if (!meta) {
-        for (var j = 0; j < IMRAD_SECTIONS.length; j++) {
-          if (IMRAD_SECTIONS[j].id === s.id) {
-            meta = (isPrimary && PRIMARY_IMRAD_HINTS[s.id])
-              ? { id: s.id, label: IMRAD_SECTIONS[j].label, hint: PRIMARY_IMRAD_HINTS[s.id] }
-              : IMRAD_SECTIONS[j];
-            break;
+      for (i = 0; i < secs.length; i++) {
+        var s = secs[i];
+        if (!s || !s.id || seen[s.id]) continue;
+        seen[s.id] = true;
+        var meta = EXTRA_SECTION_META[s.id];
+        if (!meta) {
+          for (var jc = 0; jc < IMRAD_SECTIONS.length; jc++) {
+            if (IMRAD_SECTIONS[jc].id === s.id) {
+              meta = (isPrimary && PRIMARY_IMRAD_HINTS[s.id])
+                ? { id: s.id, label: IMRAD_SECTIONS[jc].label, hint: PRIMARY_IMRAD_HINTS[s.id] }
+                : IMRAD_SECTIONS[jc];
+              break;
+            }
           }
         }
+        items.push({
+          id: s.id,
+          level: s.level || 1,
+          label: (meta && meta.label) || s.heading || s.id,
+          hint: (meta && meta.hint) || "Manuscript section."
+        });
       }
-      items.push({
-        id: s.id,
-        level: s.level || 1,
-        label: (meta && meta.label) || s.heading || s.id,
-        hint: (meta && meta.hint) || "Manuscript section."
-      });
     }
     if (!items.length && useOnlyMan) {
       var caseDefs = [
@@ -841,7 +872,7 @@
         var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
         inner += '<div style="margin-top:10px;display:grid;gap:10px;width:100%;">';
         if (typeof SMD.orbHtml === "function") {
-          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", statusText || "Planning sections, verifying numbers, and cross-checking citations");
+          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
         }
         inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
         inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
@@ -934,6 +965,7 @@
     }
     if (!added.length) return false;
     man.sections = sortSections(man.sections);
+    if (!man.articleType && isSrProjectForPo(proj)) man.articleType = "Systematic Review & Meta-Analysis (PRISMA 2020)";
     var pidKey = activeProjectId() || (proj && proj.id) || apiProjectId();
     if (pidKey) saveLocalManuscript(pidKey, man);
     syncDraftSectionsToServer(added);
@@ -1644,10 +1676,20 @@
       if (manRes && manRes.manuscript) {
         manuscriptMissing[mpid] = false;
         st.manuscript = manRes.manuscript;
-        if (!Array.isArray(st.manuscript.sections) || !st.manuscript.sections.length) {
-          var localHydrate = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
-          if (localHydrate && Array.isArray(localHydrate.sections) && localHydrate.sections.length) {
-            st.manuscript.sections = localHydrate.sections.slice();
+        var localHydrate = localManuscript(st.projectId);
+        var srvWords = wordCount((st.manuscript.sections || []).map(function (sx) { return (sx && sx.text) || ""; }).join(" "));
+        var locWords = localHydrate && Array.isArray(localHydrate.sections)
+          ? wordCount(localHydrate.sections.map(function (sx) { return (sx && sx.text) || ""; }).join(" "))
+          : 0;
+        if ((!Array.isArray(st.manuscript.sections) || !st.manuscript.sections.length ||
+            (locWords > srvWords + 20 && st.manuscript.status !== "approved" && st.manuscript.status !== "locked"))) {
+          var hydratePick = localHydrate || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
+          if (hydratePick && Array.isArray(hydratePick.sections) && hydratePick.sections.length) {
+            st.manuscript.sections = hydratePick.sections.slice();
+            if (!st.manuscript.title && hydratePick.title) st.manuscript.title = hydratePick.title;
+            if (!Array.isArray(st.manuscript.references) && Array.isArray(hydratePick.references)) {
+              st.manuscript.references = hydratePick.references.slice();
+            }
           }
         }
         if (st.manuscript.sections) st.manuscript.sections = sortSections(st.manuscript.sections);
@@ -1686,8 +1728,11 @@
       if (err && (err.status === 404 || err.code === "manuscript_not_found" || err.code === "not_found")) {
         manuscriptMissing[mpid] = true;
       } else {
-        loadError = String((err && (err.message || (err.error && err.error.message))) || "Could not load the manuscript.")
-          .replace(/[\u2014\u2013]/g, "-");
+        var rawLoadMsg = String((err && (err.message || (err.error && err.error.message))) || "");
+        if (!rawLoadMsg || /taking longer/i.test(rawLoadMsg)) {
+          rawLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
+        }
+        loadError = rawLoadMsg.replace(/[\u2014\u2013]/g, "-");
       }
       /* Fallback to local default if API unmocked or offline */
       st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
@@ -2725,6 +2770,12 @@
           if (typeof secMap.title === "string" && secMap.title.trim()) {
             st.manuscript.title = secMap.title.trim();
           }
+          if (Array.isArray(resp.data.draft.keyPoints) && resp.data.draft.keyPoints.length) {
+            st.manuscript.keyPoints = resp.data.draft.keyPoints.slice(0, 4);
+          } else if (Array.isArray(secMap.learningPoints) && secMap.learningPoints.length) {
+            st.manuscript.keyPoints = secMap.learningPoints.map(function (lp) { return String(lp || "").replace(/^\s*[-*]\s+/, "").trim(); }).filter(Boolean).slice(0, 4);
+          }
+          st.manuscript.articleType = crDraftOpt.articleType || (isSeries ? "Case Series" : "Case Report (CARE)");
           var keys = ["title", "keywords", "abstract", "introduction", "casePresentation", "timeline", "discussion", "conclusion", "patientPerspective", "learningPoints"];
           for (var k = 0; k < keys.length; k++) {
             var key = keys[k];
@@ -2741,7 +2792,9 @@
             draftedIds.push(key);
             if (existingSec) {
               draftedHeadings.push(existingSec.heading || key);
-              if (existingSec.text && existingSec.text.trim()) {
+              if (key === "title" || key === "keywords") {
+                existingSec.text = textVal;
+              } else if (existingSec.text && existingSec.text.trim()) {
                 existingSec.text = existingSec.text + "\n\n" + textVal;
               } else {
                 existingSec.text = textVal;
@@ -3382,14 +3435,31 @@
       var mcAnalyses = recs[7] || {};
       if (!isMetaDraft && !isCaseProject(proj) && mcScreen && typeof mcScreen._manuscriptTextFor === "function") {
         var extraMcParts = [];
-        if (mcAnalyses.table1 && !/\bBaseline characteristics\b/i.test(input.resultsText || "")) {
+        var existingResTxt = input.resultsText || "";
+        var mcKeysOrder = ["table1", "compare", "describe", "survival", "logistic", "linear", "roc", "matched"];
+        for (var mki = 0; mki < mcKeysOrder.length; mki++) {
+          var mk = mcKeysOrder[mki];
+          if (!mcAnalyses[mk]) continue;
+          if (mk === "table1" && /\bBaseline characteristics\b/i.test(existingResTxt)) continue;
+          if (mk === "survival" && /\b(?:kaplan[- ]meier|cox|log-rank)\b/i.test(existingResTxt)) continue;
+          if (mk === "logistic" && /\blogistic regression\b/i.test(existingResTxt)) continue;
+          if (mk === "linear" && /\blinear regression\b/i.test(existingResTxt)) continue;
+          if (mk === "roc" && /\bROC\b.*\bAUC\b|\bDeLong\b/i.test(existingResTxt)) continue;
           try {
-            var t1Txt = mcScreen._manuscriptTextFor(mcAnalyses.table1, mcAnalyses.table1.varLabels, mcAnalyses.table1.varUnits, mcAnalyses.table1.valueLabels);
-            if (t1Txt && t1Txt.trim()) extraMcParts.push(t1Txt.trim());
-          } catch (eT1) {}
+            var mkTxt = mcScreen._manuscriptTextFor(mcAnalyses[mk], mcAnalyses[mk].varLabels, mcAnalyses[mk].varUnits, mcAnalyses[mk].valueLabels);
+            if (mkTxt && mkTxt.trim()) extraMcParts.push(mkTxt.trim());
+          } catch (eMc) {}
+        }
+        if (mcAnalyses.audit && Array.isArray(mcAnalyses.audit.rows) && mcAnalyses.audit.rows.length) {
+          var auditLines = ["Master Chart Data Quality & Complete-Case Audit:"];
+          for (var ai = 0; ai < mcAnalyses.audit.rows.length; ai++) {
+            var ar = mcAnalyses.audit.rows[ai];
+            if (Array.isArray(ar) && ar.length >= 2) auditLines.push("- " + ar[0] + ": " + ar[1] + (ar[2] ? (" (" + ar[2] + ")") : ""));
+          }
+          extraMcParts.push(auditLines.join("\n"));
         }
         if (extraMcParts.length) {
-          input.resultsText = (extraMcParts.join("\n\n") + (input.resultsText ? "\n\n" + input.resultsText : "")).slice(0, 12000);
+          input.resultsText = (extraMcParts.join("\n\n") + (existingResTxt ? "\n\n" + existingResTxt : "")).slice(0, 15000);
         }
       }
       if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
@@ -3531,10 +3601,122 @@
 
       if (noteLines.length) input.notes = noteLines.join("\n").slice(0, 3500);
 
+      function es5Extend(src, extra) {
+        var out = {}, k;
+        if (src) { for (k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k]; } }
+        if (extra) { for (k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) out[k] = extra[k]; } }
+        return out;
+      }
+      var hasHeavyResults = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1200) ||
+        (input.notes && String(input.notes).length > 2200) || (Array.isArray(input.backgroundRefs) && input.backgroundRefs.length >= 6));
+      var hasMcOrLargeRes = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1000));
+      var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
+      var pass1Payload = isSplitWhole
+        ? es5Extend(input, { sectionIds: hasMcOrLargeRes ? ["abstract", "introduction", "methods"] : ["abstract", "methods", "results"] })
+        : input;
+
+      function mergeDraftPassInto(targetRes, nextRes) {
+        var dt = targetRes && (targetRes.draft || targetRes);
+        var dn = nextRes && (nextRes.draft || nextRes);
+        if (dt && dn && Array.isArray(dn.sections)) {
+          if (!Array.isArray(dt.sections)) dt.sections = [];
+          var seenIds = {};
+          for (var mi = 0; mi < dt.sections.length; mi++) {
+            if (dt.sections[mi] && dt.sections[mi].id) seenIds[String(dt.sections[mi].id).toLowerCase()] = true;
+          }
+          for (var mj = 0; mj < dn.sections.length; mj++) {
+            var sn = dn.sections[mj];
+            if (sn && sn.id && !seenIds[String(sn.id).toLowerCase()]) {
+              seenIds[String(sn.id).toLowerCase()] = true;
+              dt.sections.push(sn);
+            }
+          }
+          var refsMerged = Array.isArray(dt.references) ? dt.references.slice() : [];
+          var seenRk = {};
+          for (var rk1 = 0; rk1 < refsMerged.length; rk1++) {
+            if (refsMerged[rk1] && refsMerged[rk1].key) seenRk[refsMerged[rk1].key] = true;
+          }
+          var refsN = Array.isArray(dn.references) ? dn.references : [];
+          for (var rk2 = 0; rk2 < refsN.length; rk2++) {
+            if (refsN[rk2] && refsN[rk2].key && !seenRk[refsN[rk2].key]) {
+              seenRk[refsN[rk2].key] = true;
+              refsMerged.push(refsN[rk2]);
+            }
+          }
+          if (refsMerged.length) dt.references = refsMerged;
+          if (nextRes && nextRes.costInr != null && targetRes && targetRes.costInr != null) {
+            targetRes.costInr = Math.round((Number(targetRes.costInr) + Number(nextRes.costInr)) * 100) / 100;
+          }
+          if (nextRes && nextRes.costMt != null && targetRes && targetRes.costMt != null) {
+            targetRes.costMt = Math.round(Number(targetRes.costMt) + Number(nextRes.costMt));
+          }
+        }
+        return targetRes;
+      }
+
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
         task: "manuscript_draft",
-        input: input
+        input: pass1Payload
       }).then(function (res) {
+        var d1 = res && (res.draft || res);
+        var secs1 = (d1 && Array.isArray(d1.sections)) ? d1.sections : [];
+        var present1 = {};
+        for (var c1 = 0; c1 < secs1.length; c1++) {
+          var cid1 = secs1[c1] && String(secs1[c1].id || "").toLowerCase();
+          if (cid1 && String(secs1[c1].text || "").trim()) present1[cid1] = true;
+        }
+
+        function buildFollowPassInput(secIds, withBgRefs) {
+          var fp = es5Extend(input, {
+            sectionIds: secIds,
+            existingSections: secs1.map(function (s1) {
+              return { id: s1.id, heading: s1.heading, text: String(s1.text || "").slice(0, 350) };
+            })
+          });
+          fp.fetchBackgroundRefs = false;
+          if (withBgRefs) {
+            if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
+              fp.backgroundRefs = d1.backgroundRefs;
+            } else if (d1 && Array.isArray(d1.references) && d1.references.length) {
+              fp.backgroundRefs = d1.references.filter(function (rf) { return rf && !rf.studyId; });
+            }
+          } else {
+            fp.backgroundRefs = [];
+          }
+          return fp;
+        }
+
+        var pass2Promise;
+        if (isSplitWhole && hasMcOrLargeRes) {
+          var pChain = Promise.resolve(res);
+          if (!present1.results) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["results"], false)
+              }).then(function (resR) { return mergeDraftPassInto(acc, resR); });
+            });
+          }
+          if (!present1.discussion) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["discussion", "declarations"], true)
+              }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+            });
+          }
+          pass2Promise = pChain;
+        } else if (isSplitWhole && !(present1.introduction && present1.discussion)) {
+          pass2Promise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+            task: "manuscript_draft",
+            input: buildFollowPassInput(["introduction", "discussion", "declarations"], true)
+          }).then(function (res2) { return mergeDraftPassInto(res, res2); });
+        } else {
+          pass2Promise = Promise.resolve(res);
+        }
+
+        return pass2Promise.then(function (mergedRes) {
+        var res = mergedRes;
         var d = res && (res.draft || res);
         var secs = (d && Array.isArray(d.sections)) ? d.sections : [];
         var secMap = {};
@@ -3632,8 +3814,9 @@
           }
           return res;
         }, function () {
-          return res;
+          return mergedRes;
         });
+      });
       });
     }).catch(function (err) {
       throw manuscriptAiError(err, "MaiK could not draft the manuscript. Try again.");
@@ -3752,6 +3935,12 @@
     if (typeof d.title === "string" && d.title.trim()) {
       st.manuscript.title = d.title.trim();
     }
+    if (Array.isArray(d.keyPoints) && d.keyPoints.length) {
+      st.manuscript.keyPoints = d.keyPoints.slice(0, 5);
+    }
+    var activeOptPre = getActiveDraftOption();
+    var artPre = (d.draftOption && d.draftOption.articleType) || (activeOptPre && activeOptPre.articleType) || "";
+    if (artPre) st.manuscript.articleType = artPre;
     var list = [];
     if (Array.isArray(secs)) {
       list = secs.slice();
@@ -5452,12 +5641,22 @@
     }
   }
 
+  function dedupTitleLines(raw) {
+    var parts = String(raw || "").trim().split(/\r?\n+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (p && out.indexOf(p) < 0) out.push(p);
+    }
+    return out.join("\n");
+  }
+
   function effectiveManTitle(man) {
-    var baseTitle = (man && man.title) ? String(man.title).trim() : "";
+    var baseTitle = (man && man.title) ? dedupTitleLines(man.title) : "";
     var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
     for (var i = 0; i < secs.length; i++) {
       if (secs[i] && String(secs[i].id || "").toLowerCase() === "title") {
-        var tPlain = plainText(secs[i].text, man).trim();
+        var tPlain = dedupTitleLines(plainText(secs[i].text, man));
         if (tPlain) return tPlain;
       }
     }
@@ -6531,10 +6730,16 @@
       return "Investigation";
     }
     if (tlEntries.length) {
+      var cfHelper = G.RESEARCH_CASEFILE;
       var tlRows = [];
       for (var ti = 0; ti < tlEntries.length; ti++) {
         var e = tlEntries[ti];
-        var when = (e.day != null ? ("Day " + e.day) : "Undated") + (e.date ? (" (" + e.date + ")") : "");
+        var baseWhen = e.day != null
+          ? ("Day " + e.day)
+          : ((e.relativeWhen && String(e.relativeWhen).trim()) ||
+             (cfHelper && typeof cfHelper.relativeWhen === "function" ? cfHelper.relativeWhen(e) : "") ||
+             "Clinical course");
+        var when = baseWhen + (e.date ? (" (" + e.date + ")") : "");
         var cleanEvent = String(e.text || "").replace(/^(?:Presenting complaint|Diagnosis|Treatment|Outcome|Follow-up):\s*/i, "");
         tlRows.push([when, phaseOfTl(e.text), cleanEvent]);
       }
@@ -7010,7 +7215,10 @@
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
-    var artType = (man && man.articleType) || (extras && extras.articleType) || (activeOpt && activeOpt.articleType) || (activeProj && activeProj.studyType) || "";
+    var artType = (man && man.articleType) || (extras && extras.articleType) || (activeOpt && activeOpt.articleType) ||
+      (activeProj && isSrProjectForPo(activeProj) ? "Systematic Review & Meta-Analysis (PRISMA 2020)" :
+        (isCaseProject(activeProj) ? "Case Report (CARE)" :
+          ((activeProj && activeProj.studyType) || "Original Research")));
     var runHead = String(fullTitle || "").replace(/\s+/g, " ").trim();
     if (runHead.length > 52) runHead = runHead.slice(0, 49).replace(/\s+\S*$/, "") + "...";
     var fmObj = {
@@ -7019,11 +7227,54 @@
       wordCountSummary: wcPdf.body > 0 ? ("Main text " + wcPdf.body + " words" + (refsOut.length ? (" | References " + refsOut.length) : "")) : "",
       keywords: kwSec ? String(plainText(kwSec.text, man) || "").replace(/\s+/g, " ").trim() : ""
     };
+    var resolvedKeyPoints = extras.keyPoints || (man && man.keyPoints) || null;
+    if ((!resolvedKeyPoints || !resolvedKeyPoints.length) && orderedSections.length) {
+      for (var lpi = 0; lpi < orderedSections.length; lpi++) {
+        var lpSec = orderedSections[lpi];
+        if (lpSec && (String(lpSec.id || "").toLowerCase() === "learningpoints" || /learning points/i.test(String(lpSec.heading || "")))) {
+          var lpLines = String(plainText(lpSec.text, man) || "").split(/\n+/).map(function (ln) {
+            return ln.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim();
+          }).filter(Boolean).slice(0, 4);
+          if (lpLines.length) resolvedKeyPoints = lpLines;
+          break;
+        }
+      }
+      if ((!resolvedKeyPoints || !resolvedKeyPoints.length)) {
+        var autoKps = [];
+        var absSec = null, concSec = null, resSec = null;
+        for (var kpi = 0; kpi < secList.length; kpi++) {
+          var skHead = String((secList[kpi] && secList[kpi].heading) || "").toLowerCase();
+          if (skHead.indexOf("abstract") >= 0) absSec = secList[kpi];
+          else if (skHead.indexOf("result") >= 0 && !resSec) resSec = secList[kpi];
+          else if (skHead.indexOf("conclusion") >= 0 && !concSec) concSec = secList[kpi];
+        }
+        var splitSent = function (txt) {
+          return String(txt || "").replace(/([.!?])\s+/g, "$1\u0001").split("\u0001");
+        };
+        if (absSec && absSec.text) {
+          var absPlain = String(absSec.text || "");
+          var resM = absPlain.match(/(?:^|\n)\s*Results\s*:\s*([^\n]+)/i);
+          var concM = absPlain.match(/(?:^|\n)\s*Conclusions?\s*:\s*([^\n]+)/i);
+          var methM = absPlain.match(/(?:^|\n)\s*(?:Methods|Objectives?)\s*:\s*([^\n]+)/i);
+          if (methM && methM[1]) autoKps.push(splitSent(methM[1])[0].trim());
+          if (resM && resM[1]) autoKps.push(splitSent(resM[1]).slice(0, 2).join(" ").trim());
+          if (concM && concM[1]) autoKps.push(splitSent(concM[1])[0].trim());
+        }
+        if (autoKps.length < 2 && resSec && resSec.text) {
+          var resSents = splitSent(String(resSec.text || "").replace(/^###[^\n]+\n/gm, "").replace(/\n\|[^\n]+/g, "").trim());
+          for (var rsi = 0; rsi < resSents.length && autoKps.length < 3; rsi++) {
+            var rsn = String(resSents[rsi] || "").trim();
+            if (rsn.length >= 30 && rsn.length <= 260) autoKps.push(rsn);
+          }
+        }
+        if (autoKps.length >= 2) resolvedKeyPoints = autoKps.slice(0, 3);
+      }
+    }
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
       coverPage: extras.coverPage || (man && man.coverPage) || null,
-      keyPoints: extras.keyPoints || (man && man.keyPoints) || null,
+      keyPoints: resolvedKeyPoints,
       tables: filteredExtrasTables,
       figures: extras.figures || [],
       references: refsOut
@@ -7052,6 +7303,16 @@
 
     var pid = encodeURIComponent(apiProjectId());
 
+    function focusBlockedNotice() {
+      if (!container || !container.querySelector) return;
+      var el = container.querySelector('[data-rmd="open-pubconsent"], [data-rmd="draft-manuscript-first"], .rmd-banner-warn, .rmd-banner-error');
+      if (el && typeof el.scrollIntoView === "function") {
+        try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e0) {
+          try { el.scrollIntoView(true); } catch (e1) {}
+        }
+      }
+    }
+
     function showGates(failures) {
       st.exporting = false;
       st.gateFailures = failures;
@@ -7061,6 +7322,7 @@
         : "Fix the items below, then try again.";
       st.exportNoticeKind = "warn";
       render(container);
+      focusBlockedNotice();
     }
 
     function deliverDocx() {
@@ -7132,22 +7394,26 @@
             st.exportNotice = "Confirm the patient's written consent first.";
             st.exportNoticeKind = "warn";
             render(container);
+            focusBlockedNotice();
           } else if (err && err.code === "gate_failed") {
             st.exporting = false;
             st.exportNotice = err.message || "Some sections need a fix before downloading. Check Results and citations, then try again.";
             st.exportNoticeKind = "warn";
             render(container);
+            focusBlockedNotice();
           } else if (err && (err.code === "manuscript_not_found" || err.status === 404)) {
             st.exporting = false;
             st.missingManuscriptBlocked = true;
             st.exportNotice = "Draft the manuscript first.";
             st.exportNoticeKind = "warn";
             render(container);
+            focusBlockedNotice();
           } else {
             st.exporting = false;
             st.exportNotice = SMD.p2.friendlyError(err).message;
             st.exportNoticeKind = "error";
             render(container);
+            focusBlockedNotice();
           }
         });
     } else {
@@ -7774,7 +8040,7 @@
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="to-format-check">Journal format check</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-mode-editor">Editor</button>');
       h.push('    <div class="rmd-man-more-wrap">');
-      h.push('      <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="manuscript-more-toggle" aria-haspopup="menu" aria-expanded="' + (st.moreMenuOpen ? 'true' : 'false') + '" aria-controls="rmdManMoreMenu">More</button>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-more-toggle" aria-haspopup="menu" aria-expanded="' + (st.moreMenuOpen ? 'true' : 'false') + '" aria-controls="rmdManMoreMenu">More</button>');
       h.push('      <div id="rmdManMoreMenu" class="rmd-man-more-menu" role="menu"' + (st.moreMenuOpen ? '' : ' hidden') + '>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-versions-toggle">Earlier versions (' + st.versions.length + ')</button>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-diff-toggle">See what changed</button>');
@@ -7782,7 +8048,7 @@
       h.push('    </div>');
     } else if (st.versions.length > 1) {
       h.push('    <div class="rmd-man-more-wrap">');
-      h.push('      <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="manuscript-more-toggle" aria-haspopup="menu" aria-expanded="' + (st.moreMenuOpen ? 'true' : 'false') + '" aria-controls="rmdManMoreMenu">More</button>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-more-toggle" aria-haspopup="menu" aria-expanded="' + (st.moreMenuOpen ? 'true' : 'false') + '" aria-controls="rmdManMoreMenu">More</button>');
       h.push('      <div id="rmdManMoreMenu" class="rmd-man-more-menu" role="menu"' + (st.moreMenuOpen ? '' : ' hidden') + '>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-versions-toggle">Earlier versions (' + st.versions.length + ')</button>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-diff-toggle">See what changed</button>');
@@ -9108,6 +9374,10 @@
       order.push(s.id);
     }
     all[pid] = {
+      title: man.title || "",
+      articleType: man.articleType || "",
+      keyPoints: Array.isArray(man.keyPoints) ? man.keyPoints.slice() : null,
+      references: Array.isArray(man.references) ? man.references.slice() : null,
       sections: sectionsMap,
       headings: headingsMap,
       order: order,
@@ -9143,6 +9413,10 @@
       man.sections.push({ id: eid, heading: heading, level: 1, text: d.sections[eid] });
     }
     man.sections = sortSections(man.sections);
+    if (d.title) man.title = d.title;
+    if (d.articleType) man.articleType = d.articleType;
+    if (Array.isArray(d.keyPoints) && d.keyPoints.length) man.keyPoints = d.keyPoints.slice();
+    if (Array.isArray(d.references) && d.references.length) man.references = d.references.slice();
     return man;
   }
 

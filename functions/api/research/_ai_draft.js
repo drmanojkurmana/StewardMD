@@ -311,8 +311,21 @@ function protocolDraft(parsed) {
     };
     if (!peco.exposure) peco = null;
   }
-  const eligibility = Array.isArray(parsed.eligibility)
-    ? parsed.eligibility.map((e) => asText(e, 500)).filter(Boolean).slice(0, 100) : [];
+  const rawElig = parsed.eligibility;
+  let eligibility = Array.isArray(rawElig)
+    ? rawElig.map((e) => asText(e, 500)).filter(Boolean).slice(0, 100) : [];
+  if (!eligibility.length && rawElig && typeof rawElig === "object" && !Array.isArray(rawElig)) {
+    const incR = Array.isArray(rawElig.inclusion) ? rawElig.inclusion : (Array.isArray(rawElig.inclusionCriteria) ? rawElig.inclusionCriteria : []);
+    const excR = Array.isArray(rawElig.exclusion) ? rawElig.exclusion : (Array.isArray(rawElig.exclusionCriteria) ? rawElig.exclusionCriteria : []);
+    eligibility = incR.concat(excR).map((e) => asText(e, 500)).filter(Boolean).slice(0, 100);
+  }
+  if (!eligibility.length) {
+    const incAlt = Array.isArray(parsed.inclusionCriteria || parsed.inclusion_criteria || parsed.inclusion)
+      ? (parsed.inclusionCriteria || parsed.inclusion_criteria || parsed.inclusion) : [];
+    const excAlt = Array.isArray(parsed.exclusionCriteria || parsed.exclusion_criteria || parsed.exclusion)
+      ? (parsed.exclusionCriteria || parsed.exclusion_criteria || parsed.exclusion) : [];
+    eligibility = incAlt.concat(excAlt).map((e) => asText(e, 500)).filter(Boolean).slice(0, 100);
+  }
   if (!eligibility.length) return null;
   const outcomesSrc = parsed.outcomes && typeof parsed.outcomes === "object" ? parsed.outcomes : {};
   const primary = asText(outcomesSrc.primary, 500) || pico.outcome;
@@ -321,7 +334,60 @@ function protocolDraft(parsed) {
   const analysisSrc = parsed.analysis && typeof parsed.analysis === "object" ? parsed.analysis : {};
   const measure = ["RR", "OR", "HR", "RD", "MD", "SMD"].indexOf(analysisSrc.measure) >= 0 ? analysisSrc.measure : "RR";
   const model = asText(analysisSrc.model, 300) || "random-effects";
-  return { title, pico, peco, eligibility, outcomes: { primary, secondary }, analysis: { measure, model } };
+  const out = { title, pico, peco, eligibility, outcomes: { primary, secondary }, analysis: { measure, model } };
+  const rawInc = parsed.inclusionCriteria || parsed.inclusion_criteria;
+  const rawExc = parsed.exclusionCriteria || parsed.exclusion_criteria;
+  const rawOps = parsed.operationalDefinitions || parsed.operational_definitions;
+  const rawVars = parsed.dataVariables || parsed.data_variables;
+  const rawSecObj = parsed.secondaryObjectives || parsed.secondary_objectives;
+  if (typeof parsed.rationale === "string" && parsed.rationale.trim()) out.rationale = noEmDash(asText(parsed.rationale, 3000));
+  if (typeof parsed.primaryObjective === "string" && parsed.primaryObjective.trim()) out.primaryObjective = noEmDash(asText(parsed.primaryObjective, 1000));
+  else if (typeof parsed.primary_objective === "string" && parsed.primary_objective.trim()) out.primaryObjective = noEmDash(asText(parsed.primary_objective, 1000));
+  if (Array.isArray(rawSecObj)) out.secondaryObjectives = rawSecObj.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 10);
+  if (Array.isArray(rawInc)) out.inclusionCriteria = rawInc.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 20);
+  if (Array.isArray(rawExc)) out.exclusionCriteria = rawExc.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 20);
+  if (Array.isArray(rawOps)) {
+    out.operationalDefinitions = rawOps.map((op) => {
+      if (typeof op === "string") return noEmDash(asText(op, 600));
+      if (op && typeof op === "object") {
+        const tm = noEmDash(asText(op.term || op.name || op.variable, 160));
+        const df = noEmDash(asText(op.definition || op.criteria || op.description, 600));
+        return tm && df ? { term: tm, definition: df } : (df || tm);
+      }
+      return "";
+    }).filter(Boolean).slice(0, 12);
+  }
+  if (parsed.sampleSize && typeof parsed.sampleSize === "object" && !Array.isArray(parsed.sampleSize)) {
+    const ssObj = {};
+    if (parsed.sampleSize.targetN != null && isFinite(Number(parsed.sampleSize.targetN))) ssObj.targetN = Number(parsed.sampleSize.targetN);
+    if (parsed.sampleSize.method) ssObj.method = noEmDash(asText(parsed.sampleSize.method, 400));
+    if (parsed.sampleSize.justification) ssObj.justification = noEmDash(asText(parsed.sampleSize.justification, 1500));
+    if (Object.keys(ssObj).length) out.sampleSize = ssObj;
+  } else if (typeof parsed.sampleSizeJustification === "string" && parsed.sampleSizeJustification.trim()) {
+    out.sampleSize = { justification: noEmDash(asText(parsed.sampleSizeJustification, 1500)) };
+  }
+  if (typeof parsed.statisticalPlan === "string" && parsed.statisticalPlan.trim()) out.statisticalPlan = noEmDash(asText(parsed.statisticalPlan, 2500));
+  else if (typeof parsed.statistical_plan === "string" && parsed.statistical_plan.trim()) out.statisticalPlan = noEmDash(asText(parsed.statistical_plan, 2500));
+  if (typeof parsed.ethicsNotes === "string" && parsed.ethicsNotes.trim()) out.ethicsNotes = noEmDash(asText(parsed.ethicsNotes, 1500));
+  if (typeof parsed.limitations === "string" && parsed.limitations.trim()) out.limitations = noEmDash(asText(parsed.limitations, 1500));
+  if (Array.isArray(rawVars)) {
+    out.dataVariables = rawVars.map((dv) => {
+      if (!dv || typeof dv !== "object") return null;
+      const lbl = noEmDash(asText(dv.label || dv.name || dv.key, 120));
+      const key = noEmDash(asText(dv.key || lbl, 60)).toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
+      if (!key) return null;
+      return {
+        key,
+        label: lbl || key,
+        type: ["number", "categorical", "date", "text"].indexOf(String(dv.type || "").toLowerCase()) >= 0 ? String(dv.type).toLowerCase() : "text",
+        unit: noEmDash(asText(dv.unit || "-", 40)) || "-",
+        coding: noEmDash(asText(dv.coding || "", 180)),
+        definition: noEmDash(asText(dv.definition || lbl, 300)),
+        sample: noEmDash(asText(dv.sample != null ? String(dv.sample) : "", 60)),
+      };
+    }).filter(Boolean).slice(0, 24);
+  }
+  return out;
 }
 
 function bracketsBalanced(s) {
@@ -821,16 +887,24 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
       byId.set(s.id, root[s.id]);
     }
   }
+  const onlyIds = (extras && Array.isArray(extras.onlySectionIds) && extras.onlySectionIds.length)
+    ? new Set(extras.onlySectionIds.map((x) => String(x || "").trim().toLowerCase()))
+    : null;
   const singleSecId = extras && extras.singleSectionId ? String(extras.singleSectionId).trim().toLowerCase() : "";
+  if (!byId.size && typeof root.text === "string" && root.text.trim()) {
+    const targetOnlyId = singleSecId || (onlyIds && onlyIds.size === 1 ? Array.from(onlyIds)[0] : "");
+    if (targetOnlyId) byId.set(targetOnlyId, root.text);
+  }
   const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id)) ||
-    (singleSecId && byId.has(singleSecId));
+    (singleSecId && byId.has(singleSecId)) ||
+    (onlyIds && Array.from(onlyIds).some((id) => byId.has(id)));
   if (!hasCore) return null;
-  if (!singleSecId || singleSecId === "declarations") {
+  if ((!singleSecId || singleSecId === "declarations") && (!onlyIds || onlyIds.has("declarations"))) {
     if (extras && extras.declarations && !byId.has("declarations")) {
       byId.set("declarations", extras.declarations);
     }
   }
-  if (!singleSecId || singleSecId === "appendix") {
+  if ((!singleSecId || singleSecId === "appendix") && (!onlyIds || onlyIds.has("appendix"))) {
     if (extras && extras.appendix) {
       const existingApp = byId.get("appendix");
       byId.set("appendix", existingApp && existingApp.indexOf(extras.appendix.slice(0, 40)) >= 0
@@ -844,6 +918,7 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
   for (const s of DRAFT_SECTIONS) {
     if (preRefIds.indexOf(s.id) < 0) continue;
     if (singleSecId && s.id !== singleSecId) continue;
+    if (onlyIds && !onlyIds.has(s.id)) continue;
     const raw = byId.get(s.id);
     if (!raw) continue;
     const norm = normalizePairedRunTokens(raw, measureByRunId);
@@ -902,6 +977,11 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     sections.splice(1, 0, { id: "keywords", heading: "Keywords", text: kwList.join("; ") });
   }
   if (kwList.length) out.keywords = kwList;
+  const rawKp = root.keyPoints || root.key_points || (root.sections && !Array.isArray(root.sections) && (root.sections.keyPoints || root.sections.key_points));
+  if (Array.isArray(rawKp)) {
+    const kpList = rawKp.map((kp) => noEmDash(asText(kp, 350))).filter(Boolean).slice(0, 5);
+    if (kpList.length) out.keyPoints = kpList;
+  }
   if (extraRefs && (Array.isArray(extraRefs.list) || Array.isArray(extraRefs.bgList))) {
     const finalRefs = Array.isArray(extraRefs.list) ? extraRefs.list.slice() : [];
     const includedKeys = new Set(finalRefs.map((r) => r.key));
@@ -1415,10 +1495,18 @@ function caseReportDraft(parsed, refsContext) {
   if (Array.isArray(sec.learningPoints || sec.learning_points)) {
     learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => cleanCaseSecText(lp, 500, null)).filter(Boolean);
   }
+  let keyPoints = [];
+  if (Array.isArray(sec.keyPoints || sec.key_points || parsed.keyPoints || parsed.key_points)) {
+    keyPoints = (sec.keyPoints || sec.key_points || parsed.keyPoints || parsed.key_points).map((kp) => cleanCaseSecText(kp, 350, null)).filter(Boolean).slice(0, 4);
+  }
+  if (!keyPoints.length && learningPoints.length) {
+    keyPoints = learningPoints.slice(0, 4);
+  }
   if (!title || !abstract || !introduction || !casePresentation || !discussion || !conclusion) {
     return null;
   }
   return {
+    ...(keyPoints.length ? { keyPoints } : {}),
     sections: {
       title,
       keywords,
@@ -3008,6 +3096,7 @@ export async function aiDraft(ctx, projectId, body) {
   let manuscriptDraftCtx = null;
   let caseReportDraftOpt = null;
   let caseReportRefsContext = null;
+  let protocolRefsOut = [];
   let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
@@ -3025,16 +3114,27 @@ export async function aiDraft(ctx, projectId, body) {
       protoType.indexOf("synthesis") < 0 &&
       protoType.indexOf("diagnostic accuracy review") < 0;
     const isObsProto = isPrimaryProto && protoType.indexOf("rct") < 0 && protoType.indexOf("randomized") < 0 && protoType.indexOf("randomised") < 0 && protoType.indexOf("trial") < 0;
+    const wantRichProto = input.richSynopsis === true;
+    const richSchemaHint = wantRichProto
+      ? (" ALSO include rich postgraduate protocol synopsis fields in the same JSON: rationale (2-3 cohesive paragraphs with Indian clinical relevance), primaryObjective, secondaryObjectives (array of 2-4 concise bullets), inclusionCriteria (array of specific clinical/demographic criteria), exclusionCriteria (array of specific exclusions), operationalDefinitions (array of {term, definition}), sampleSize ({targetN, method, justification}), statisticalPlan (specific statistical tests matched to variables plus multivariable/ROC regression and 'p < 0.05'), ethicsNotes, limitations, and dataVariables (array of 8-14 {key, label, type, unit, coding, sample} variables tailored to this thesis for the Excel Master Chart).")
+      : "";
     system = isPrimaryProto
       ? ("You draft a primary clinical study protocol for " + (project.study_type || "an observational study") + ". Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
-        "peco " + (isObsProto ? "{population, exposure, comparison, outcome}" : "or null") + ", eligibility (array of participant-level inclusion and exclusion criteria strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "peco " + (isObsProto ? "{population, exposure, comparison, outcome}" : "or null") + ", eligibility (array of participant-level inclusion and exclusion criteria strings), outcomes {primary, secondary}, analysis {measure, model}." + richSchemaHint + " " +
         "Populate population, " + (isObsProto ? "exposure (in both pico.intervention and peco.exposure), " : "intervention, ") + "comparison, and outcome directly from the supplied Question; never write 'Not applicable' when an exposure, comparator, or outcome is provided. Write participant-level eligibility criteria, never 'Include studies...'. measure is RR, OR, HR, MD or SMD. Do not invent results.")
       : ("You draft a review protocol. Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
-        "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}." + richSchemaHint + " " +
         "measure is RR, OR, HR, MD or SMD. Do not invent results.");
-    prompt = "Title: " + (project.title || "") +
+    if (wantRichProto && input.fetchBackgroundRefs !== false && env.RESEARCH_CONTACT_EMAIL) {
+      const pSeed = asText(input.title || project.title || project.research_question, 300);
+      if (pSeed) {
+        protocolRefsOut = await fetchBackgroundRefsForTopic(pSeed, asText(input.researchQuestion || project.research_question, 500), env, { targetCount: 6, limit: 8, budgetMs: 3200 });
+      }
+    }
+    prompt = "Title: " + (project.title || input.title || "") +
       "\nPaper type: " + (project.study_type || "") +
-      "\nQuestion: " + (project.research_question || "") +
+      "\nQuestion: " + (project.research_question || input.researchQuestion || "") +
+      (input.sampleSizeNote ? ("\nTarget sample size basis: " + asText(input.sampleSizeNote, 800)) : "") +
       "\nOutcome notes: " + JSON.stringify(bits.protocol.outcomes || {}) +
       (stored.length || added.length ? ("\nStudies:\n" + stored.concat(added).slice(0, 30).join("\n")) : "");
   } else if (task === "search_query") {
@@ -3171,7 +3271,12 @@ export async function aiDraft(ctx, projectId, body) {
       /case[\s_-]?series/i.test(String(input.articleType || "")) ||
       (/\bPatient\s+1\b/i.test(caseText) && /\bPatient\s+2\b/i.test(caseText));
     caseReportDraftOpt = await resolveAiDraftOption(db, input);
-    const crTitleSeed = asText(input.title || project.title, 300) || caseText.split(/[.!?\n]/)[0].slice(0, 180);
+    const rawCrProjTitle = asText(input.title || project.title, 300);
+    const isGenericCrTitle = !rawCrProjTitle || /^(?:(?:my|new|untitled)\s+)?(?:case\s+(?:report|series)|study|project|research)$/i.test(rawCrProjTitle.trim());
+    const diagMatch = caseText.match(/(?:^|\n)\s*(?:Final\s+)?Diagnosis\s*[:=-]\s*([^\n.;]{4,180})/i) ||
+      caseText.match(/(?:^|\n)\s*Presenting[^:\n]*[:=-]\s*([^\n.;]{4,180})/i);
+    const extractedCrSeed = diagMatch ? diagMatch[1].trim() : caseText.split(/[.!?\n]/)[0].trim().slice(0, 180);
+    const crTitleSeed = (!isGenericCrTitle ? rawCrProjTitle : extractedCrSeed) || rawCrProjTitle || extractedCrSeed;
     let crBgRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     if (!crBgRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL && crTitleSeed) {
       crBgRefs = await fetchBackgroundRefsForTopic(crTitleSeed, asText(project.research_question, 500), env, { targetCount: 10, limit: 12, budgetMs: 4200 });
@@ -3287,8 +3392,14 @@ export async function aiDraft(ctx, projectId, body) {
     let backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     const titleSeed = asText(input.title || project.title, 300);
     const questionSeed = asText(input.researchQuestion || project.research_question, 1000);
-    if (!backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
-      backgroundRefs = await fetchBackgroundRefsForTopic(titleSeed, questionSeed, env);
+    const reqSecSet = (Array.isArray(input.sectionIds) && input.sectionIds.length)
+      ? new Set(input.sectionIds.map((x) => String(x || "").trim().toLowerCase()))
+      : (input.draftOption && input.draftOption.sectionId
+        ? new Set([String(input.draftOption.sectionId).trim().toLowerCase()])
+        : null);
+    const needsBgRefs = !reqSecSet || reqSecSet.has("introduction") || reqSecSet.has("discussion");
+    if (needsBgRefs && !backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
+      backgroundRefs = await fetchBackgroundRefsForTopic(titleSeed, questionSeed, env, { targetCount: 10, limit: 12, budgetMs: 2600 });
     }
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
@@ -3337,12 +3448,18 @@ export async function aiDraft(ctx, projectId, body) {
       hasSurvival: hasSurvivalAnalysis,
     });
     const lengthRule = directives.lengthRule;
-    const existingSecsContext = draftOpt.sectionId
+    const existingSecsContext = (draftOpt.sectionId || (Array.isArray(input.sectionIds) && input.sectionIds.length))
       ? (Array.isArray(input.existingSections) && input.existingSections.length
         ? input.existingSections
         : (bits.sections || []).map((s) => ({ id: s.section_id, heading: s.heading, text: s.text })))
-          .filter((s) => s && s.id && String(s.id).toLowerCase() !== draftOpt.sectionId && String(s.text || "").trim())
-          .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
+          .filter((s) => {
+            const sid = String((s && s.id) || "").toLowerCase();
+            if (!sid || !String((s && s.text) || "").trim()) return false;
+            if (draftOpt.sectionId && sid === draftOpt.sectionId) return false;
+            if (Array.isArray(input.sectionIds) && input.sectionIds.some((x) => String(x || "").toLowerCase() === sid)) return false;
+            return true;
+          })
+          .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 350))
           .join("\n")
       : "";
     const hasLogisticInResults = /\blogistic regression\b|\bodds ratio\b|\bOR\s+\d/i.test(savedResults || "");
@@ -3383,7 +3500,9 @@ export async function aiDraft(ctx, projectId, body) {
             "In Discussion, organize with the 5 BMJ/ICMJE markdown subheadings (`### Principal findings`, `### Comparison with existing literature`, `### Mechanisms and clinical implications`, `### Strengths and limitations`, `### Conclusions`) covering key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
             declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. "));
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations) formatted to top-tier peer-reviewed journal standards (The BMJ, PLOS Medicine, JAMA). " +
-      "Return ONLY JSON {title, keywords, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms and id is one of abstract, introduction, methods, results, discussion, declarations. " +
+      (Array.isArray(input.sectionIds) && input.sectionIds.length
+        ? ("Return ONLY JSON {title, keywords, keyPoints, sections:[{id, heading, text}]} including ONLY the requested section ids: " + input.sectionIds.join(", ") + ". Keep each requested section complete and substantive, omitting unrequested section ids. ")
+        : "Return ONLY JSON {title, keywords, keyPoints, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms, keyPoints is an array of 3 concise clinical takeaway bullets grounded in the exact study results, and id is one of abstract, introduction, methods, results, discussion, declarations. ") +
       designGuidance +
       REAL_PAPER_BRAND_HYGIENE_RULE +
       directives.depthRule +
@@ -3455,22 +3574,54 @@ export async function aiDraft(ctx, projectId, body) {
     };
   }
 
+  const hasSectionSplit = task === "manuscript_draft" && (
+    (Array.isArray(input.sectionIds) && input.sectionIds.length > 0) ||
+    Boolean(input.draftOption && input.draftOption.sectionId)
+  );
   const callArgs = (task === "manuscript_draft" || task === "manuscript_expand")
     ? Object.assign({
         tier: "T2",
+        maxOutputTokens: 4000,
         deadlineMs: task === "manuscript_draft"
-          ? Math.max(15000, 24000 - (Date.now() - draftStartMs))
+          ? Math.max(12000, 17000 - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
-    : overrideArgs;
-  const out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
+    : (task === "protocol" && input.richSynopsis === true
+      ? Object.assign({ tier: "T2", maxOutputTokens: 3400 }, overrideArgs)
+      : (task === "case_report_draft"
+        ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 24000 }, overrideArgs)
+        : overrideArgs));
+  let out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
+  if (out.error && task === "manuscript_draft" && !overrideArgs.model && out.error.status === 502 && (Date.now() - draftStartMs) < 19000) {
+    const leftMs = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+    out = await oneCall(ctx, projectId, task, system, prompt, Object.assign({}, overrideArgs, {
+      tier: "T1",
+      maxOutputTokens: 3200,
+      deadlineMs: leftMs,
+    }));
+  }
   if (out.error) return out.error;
   let totalCostInr = out.costInr || 0;
   let totalCostMt = out.costMt != null ? out.costMt : inrToMt(totalCostInr);
   let usedModel = out.model;
   let parsed = extractJson(out.text);
   let draft = null;
-  if (task === "protocol") draft = protocolDraft(parsed);
+  if (task === "protocol") {
+    draft = protocolDraft(parsed);
+    if (!draft) {
+      const pRepair = prompt + "\n\nYour previous reply did not include all required JSON keys. Return ONLY one compact valid JSON object containing: title (non-empty string), pico: {population, intervention, comparison, outcome}, peco: null, eligibility (array of 2-6 strings), outcomes: {primary, secondary: []}, analysis: {measure, model}.";
+      const pRetry = await oneCall(ctx, projectId, task, system, pRepair, Object.assign({ tier: "T1", maxOutputTokens: 1800 }, overrideArgs));
+      if (!pRetry.error) {
+        totalCostInr += pRetry.costInr || 0;
+        totalCostMt += pRetry.costMt != null ? pRetry.costMt : inrToMt(pRetry.costInr || 0);
+        usedModel = pRetry.model || usedModel;
+        draft = protocolDraft(extractJson(pRetry.text));
+      }
+    }
+    if (draft && Array.isArray(protocolRefsOut) && protocolRefsOut.length) {
+      draft.references = protocolRefsOut.slice(0, 8);
+    }
+  }
   else if (task === "search_query") draft = searchDraft(parsed);
   else if (task === "title_abstract") draft = titleDraft(parsed);
   else if (task === "iec_application") draft = iecDraft(parsed);
@@ -3490,6 +3641,16 @@ export async function aiDraft(ctx, projectId, body) {
   else if (task === "publication_consent") draft = publicationConsentDraft(parsed, input.language);
   else if (task === "case_report_draft") {
     draft = caseReportDraft(parsed, caseReportRefsContext);
+    if (!draft) {
+      const crRepairPrompt = prompt + "\n\nYour previous JSON response was incomplete or truncated before closing all required keys. Return ONLY one COMPLETE valid JSON object {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}} keeping prose focused so the entire JSON fits well inside 3,200 output tokens with non-empty strings for title, abstract, introduction, casePresentation, discussion, and conclusion.";
+      const crRetry = await oneCall(ctx, projectId, task, system, crRepairPrompt, Object.assign({ tier: "T2", maxOutputTokens: 3800, deadlineMs: 24000 }, overrideArgs));
+      if (!crRetry.error) {
+        totalCostInr += crRetry.costInr || 0;
+        totalCostMt += crRetry.costMt != null ? crRetry.costMt : inrToMt(crRetry.costInr || 0);
+        usedModel = crRetry.model || usedModel;
+        draft = caseReportDraft(extractJson(crRetry.text), caseReportRefsContext);
+      }
+    }
     if (draft && caseReportRefsContext && caseReportRefsContext.bgList && caseReportRefsContext.bgList.length) {
       const crCited = new Set();
       for (const k of ["introduction", "casePresentation", "timeline", "discussion", "conclusion"]) {
@@ -3578,7 +3739,7 @@ export async function aiDraft(ctx, projectId, body) {
     const pMap = extractDraftSectionMap(parsed);
     const ctxDraftOpt = manuscriptDraftCtx && manuscriptDraftCtx.draftOption;
     const ctxDirectives = manuscriptDraftCtx && manuscriptDraftCtx.directives;
-    const allowExpand = !(ctxDraftOpt && (ctxDraftOpt.sectionId || !ctxDraftOpt.needsExpand));
+    const allowExpand = !(Array.isArray(input.sectionIds) && input.sectionIds.length) && !(ctxDraftOpt && (ctxDraftOpt.sectionId || !ctxDraftOpt.needsExpand));
     const introTrig = (ctxDirectives && ctxDirectives.expandIntroTrigger) || 350;
     const methTrig = (ctxDirectives && ctxDirectives.expandMethodsTrigger) || 450;
     const resTrig = (ctxDirectives && ctxDirectives.expandResultsTrigger) || 380;
@@ -3686,10 +3847,38 @@ export async function aiDraft(ctx, projectId, body) {
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
       stripProspero: !!(manuscriptDraftCtx && !manuscriptDraftCtx.isMeta && !manuscriptDraftCtx.isTrial),
       singleSectionId: ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "",
+      onlySectionIds: Array.isArray(input.sectionIds) && input.sectionIds.length ? input.sectionIds : null,
       draftOption: ctxDraftOpt || null,
     });
-    if (draft && needsClientExpand) {
-      draft.needsExpansion = true;
+    if (!draft && (Date.now() - draftStartMs) < 18500) {
+      const mdLeft = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+      const reqIdsNote = Array.isArray(input.sectionIds) && input.sectionIds.length
+        ? input.sectionIds.join(", ")
+        : (ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "abstract, introduction, methods, results, discussion, declarations");
+      const mdRepairPrompt = prompt + "\n\nYour previous reply did not return a complete valid JSON draft. Return ONLY one COMPLETE valid JSON object {title, keywords, keyPoints, sections:[{id, heading, text}]} containing non-empty text for: " + reqIdsNote + ", keeping JSON concise so it fits inside 3,000 output tokens.";
+      const mdRetry = await oneCall(ctx, projectId, task, system, mdRepairPrompt, Object.assign({ tier: "T1", maxOutputTokens: 3200, deadlineMs: mdLeft }, overrideArgs));
+      if (!mdRetry.error) {
+        totalCostInr += mdRetry.costInr || 0;
+        totalCostMt += mdRetry.costMt != null ? mdRetry.costMt : inrToMt(mdRetry.costInr || 0);
+        usedModel = mdRetry.model || usedModel;
+        const mdParsed2 = extractJson(mdRetry.text);
+        if (mdParsed2) {
+          draft = manuscriptDraft(mdParsed2, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits), measureByRunId, {
+            isMeta: !!(manuscriptDraftCtx && manuscriptDraftCtx.isMeta),
+            searchYear: singleSearchYear,
+            declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
+            appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
+            appendixHeading: "Appendix: Search Strategies and Study Characteristics",
+            stripProspero: !!(manuscriptDraftCtx && !manuscriptDraftCtx.isMeta && !manuscriptDraftCtx.isTrial),
+            singleSectionId: ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "",
+            onlySectionIds: Array.isArray(input.sectionIds) && input.sectionIds.length ? input.sectionIds : null,
+            draftOption: ctxDraftOpt || null,
+          });
+        }
+      }
+    }
+    if (draft && (needsClientExpand || (Array.isArray(input.sectionIds) && input.sectionIds.length))) {
+      if (needsClientExpand) draft.needsExpansion = true;
       if (expandTargetsObj) draft.expandTargets = expandTargetsObj;
       draft.backgroundRefs = (manuscriptRefsContext && manuscriptRefsContext.bgList) || [];
     }

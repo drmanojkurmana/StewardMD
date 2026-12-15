@@ -82,7 +82,33 @@
     D.head.appendChild(s);
   }
 
+  function readCoverMeta(pid) {
+    if (!pid || typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return {};
+    try {
+      var m = JSON.parse(localStorage.getItem("smd_rmd_proto_cover_v1_" + pid) || "null");
+      return (m && typeof m === "object") ? m : {};
+    } catch (e) { return {}; }
+  }
+
+  function writeCoverMeta(pid, meta) {
+    if (!pid || !meta || typeof localStorage === "undefined" || !localStorage || typeof localStorage.setItem !== "function") return;
+    try { localStorage.setItem("smd_rmd_proto_cover_v1_" + pid, JSON.stringify(meta)); } catch (e) {}
+  }
+
+  function cleanCoverMeta(src) {
+    var m = src && typeof src === "object" ? src : {};
+    return {
+      candidate: String(m.candidate || "").trim(),
+      guide: String(m.guide || "").trim(),
+      coGuide: String(m.coGuide || "").trim(),
+      department: String(m.department || "").trim(),
+      institution: String(m.institution || "").trim(),
+      session: String(m.session || "").trim()
+    };
+  }
+
   function emptyDraft() {
+    var storedMeta = st.projectId ? readCoverMeta(st.projectId) : {};
     return {
       title: "",
       population: "",
@@ -93,7 +119,9 @@
       primary: "",
       secondary: [],
       timePoints: [],
-      subgroups: []
+      subgroups: [],
+      coverMeta: cleanCoverMeta(storedMeta),
+      synopsis: null
     };
   }
 
@@ -130,6 +158,8 @@
     var c = content || {};
     var pico = c.pico || {};
     var out = c.outcomes || {};
+    var storedMeta = st.projectId ? readCoverMeta(st.projectId) : {};
+    var cMeta = (c.coverMeta && typeof c.coverMeta === "object") ? c.coverMeta : {};
     return {
       title: title || (c.prospero && c.prospero.reviewTitle) || "",
       population: pico.population || "",
@@ -140,7 +170,16 @@
       primary: out.primary || "",
       secondary: (out.secondary || []).slice(),
       timePoints: (out.timePoints || []).slice(),
-      subgroups: (c.subgroups || []).slice()
+      subgroups: (c.subgroups || []).slice(),
+      coverMeta: cleanCoverMeta({
+        candidate: cMeta.candidate || storedMeta.candidate || "",
+        guide: cMeta.guide || storedMeta.guide || "",
+        coGuide: cMeta.coGuide || storedMeta.coGuide || "",
+        department: cMeta.department || storedMeta.department || "",
+        institution: cMeta.institution || storedMeta.institution || "",
+        session: cMeta.session || storedMeta.session || ""
+      }),
+      synopsis: (c.synopsis && typeof c.synopsis === "object") ? c.synopsis : null
     };
   }
 
@@ -177,6 +216,14 @@
       subgroups: cleanList(draft.subgroups),
       prospero: prospero
     };
+    if (draft.coverMeta) {
+      var cm = cleanCoverMeta(draft.coverMeta);
+      if (cm.candidate || cm.guide || cm.coGuide || cm.department || cm.institution || cm.session) {
+        content.coverMeta = cm;
+      }
+    }
+    var syn = draft.synopsis || (existing && existing.synopsis) || null;
+    if (syn && typeof syn === "object") content.synopsis = syn;
     return content;
   }
 
@@ -416,6 +463,23 @@
     h.push(fieldListHtml("Planned Subgroups (groups analysed separately)", "subgroups", d.subgroups, "e.g. Age under 5 years…", 500));
     h.push(SMD.ai.noteHtml(st.ai, "subgroups"));
 
+    var cmForm = cleanCoverMeta(d.coverMeta);
+    h.push('<details class="rmd-proto-cover-form" style="margin:12px 0;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-fill);"' + ((cmForm.candidate || cmForm.guide || cmForm.department || cmForm.institution) ? ' open' : '') + '>');
+    h.push('  <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">' + (primaryProj ? "Thesis Cover Page &amp; Institutional Details (for PDF export)" : "Cover Page &amp; Institutional Details (for PDF export)") + '</summary>');
+    h.push('  <div class="rmd-form-row" style="margin-top:10px;">');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident, MD/MS Junior Resident"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
+    h.push('  </div>');
+    h.push('  <div class="rmd-form-row">');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_coguide">Co-Guide (optional)</label><input type="text" id="rmd_proto_coguide" data-rmd-cover="coGuide" maxlength="160" value="' + esc(cmForm.coGuide) + '" placeholder="e.g. Dr. C. Associate Professor"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_dept">Department</label><input type="text" id="rmd_proto_dept" data-rmd-cover="department" maxlength="160" value="' + esc(cmForm.department) + '" placeholder="e.g. Department of General Medicine"></div>');
+    h.push('  </div>');
+    h.push('  <div class="rmd-form-row">');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_inst">Institution / Medical College</label><input type="text" id="rmd_proto_inst" data-rmd-cover="institution" maxlength="180" value="' + esc(cmForm.institution) + '" placeholder="e.g. Government Medical College & Hospital"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_sess">Course &amp; Academic Session</label><input type="text" id="rmd_proto_sess" data-rmd-cover="session" maxlength="100" value="' + esc(cmForm.session) + '" placeholder="e.g. MD / MS / DNB (2025-2028)"></div>');
+    h.push('  </div>');
+    h.push('</details>');
+
     h.push('<div class="rmd-modal-footer">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-cancel">Cancel</button>');
     if (canEdit) {
@@ -500,6 +564,20 @@
       }
     }
     h.push('</div>');
+    var viewCover = cleanCoverMeta((c && c.coverMeta) || (project && readCoverMeta(project.id)));
+    h.push('<div class="rmd-card" style="padding:12px 16px;">');
+    h.push('  <details' + ((viewCover.candidate || viewCover.guide || viewCover.department || viewCover.institution) ? '' : ' open') + '>');
+    h.push('    <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Cover Page Details for Protocol PDF' + (viewCover.candidate ? (' — ' + esc(viewCover.candidate)) : ' (add Candidate &amp; Guide name before PDF download)') + '</summary>');
+    h.push('    <div class="rmd-form-row" style="margin-top:10px;">');
+    h.push('      <div class="rmd-field"><label for="rmd_v_cand">Candidate Name</label><input type="text" id="rmd_v_cand" data-rmd-vcover="candidate" maxlength="140" value="' + esc(viewCover.candidate) + '" placeholder="e.g. Dr. A. Resident, MD Postgraduate"></div>');
+    h.push('      <div class="rmd-field"><label for="rmd_v_guide">Thesis Guide</label><input type="text" id="rmd_v_guide" data-rmd-vcover="guide" maxlength="160" value="' + esc(viewCover.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
+    h.push('    </div>');
+    h.push('    <div class="rmd-form-row">');
+    h.push('      <div class="rmd-field"><label for="rmd_v_dept">Department</label><input type="text" id="rmd_v_dept" data-rmd-vcover="department" maxlength="160" value="' + esc(viewCover.department) + '" placeholder="e.g. Department of Cardiology / Medicine"></div>');
+    h.push('      <div class="rmd-field"><label for="rmd_v_inst">Institution</label><input type="text" id="rmd_v_inst" data-rmd-vcover="institution" maxlength="180" value="' + esc(viewCover.institution) + '" placeholder="e.g. Medical College & Hospital"></div>');
+    h.push('    </div>');
+    h.push('  </details>');
+    h.push('</div>');
     var fullSecs = buildCompleteProtocolSections(proto, project);
     h.push('<div class="rmd-card" data-rmd-proto-complete="1">');
     h.push('<h3 class="rmd-card-heading">Complete Thesis Protocol &amp; Synopsis (' + fullSecs.length + ' sections)</h3>');
@@ -520,6 +598,7 @@
     var c = (proto && proto.content) || {};
     var pico = c.pico || {};
     var out = c.outcomes || {};
+    var syn = (c.synopsis && typeof c.synopsis === "object") ? c.synopsis : {};
     var saved = savedTopicFor(project && project.id);
     var top = (saved && saved.topic) || {};
     var intake = (saved && saved.intake) || {};
@@ -534,8 +613,14 @@
     var setting = (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient medical wards");
     var duration = (intake.months ? (intake.months + " months") : (top.durationMonths ? (top.durationMonths + " months") : "18 months"));
     var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
-    var ssPara = top.sampleSizeExplanation || top.sampleSizeNote || "Sample size estimated at two-sided alpha = 0.05 and 80% power, inflated by 10% for incomplete records or attrition.";
-    var dataFields = (Array.isArray(top.dataToCollect) && top.dataToCollect.length) ? top.dataToCollect : ["Patient ID (anonymised)", "Age (years)", "Sex", "Clinical duration / comorbidities", exp, outc];
+    var synSs = (syn.sampleSize && typeof syn.sampleSize === "object") ? syn.sampleSize : null;
+    var ssPara = (synSs && synSs.justification) || top.sampleSizeExplanation || top.sampleSizeNote || "Sample size estimated at two-sided alpha = 0.05 and 80% power, inflated by 10% for incomplete records or attrition.";
+    if (synSs && synSs.targetN && ssPara.indexOf(String(synSs.targetN)) < 0) {
+      ssPara = "Target sample size: n = " + synSs.targetN + (synSs.method ? (" (" + synSs.method + ")") : "") + ". " + ssPara;
+    }
+    var dataFields = (Array.isArray(syn.dataVariables) && syn.dataVariables.length)
+      ? syn.dataVariables.map(function (dv) { return (dv && (dv.label || dv.key)) || ""; }).filter(Boolean)
+      : ((Array.isArray(top.dataToCollect) && top.dataToCollect.length) ? top.dataToCollect : ["Patient ID (anonymised)", "Age (years)", "Sex", "Clinical duration / comorbidities", exp, outc]);
     var schema = buildMasterChartSchema(proto, project);
     var crfLines = [
       "Case Record Form (CRF) / Study Proforma Structure (strictly de-identified, coded by study_id):",
@@ -614,7 +699,16 @@
       "| Thesis Drafting, Plagiarism & Final Submission | | | | [##] | [####] |"
     ].join("\n");
     var refs = [];
-    if (top && Array.isArray(top.readingList)) {
+    if (Array.isArray(syn.references) && syn.references.length) {
+      for (var sri = 0; sri < syn.references.length; sri++) {
+        var srp = syn.references[sri];
+        if (typeof srp === "string" && srp.trim()) refs.push(srp.trim());
+        else if (srp && (srp.citation || srp.pmid || srp.title)) {
+          refs.push(srp.citation || ((srp.authors ? srp.authors + ". " : "") + (srp.title || "") + (srp.journal ? " " + srp.journal + "." : "") + (srp.year ? " " + srp.year + "." : "") + (srp.pmid ? " PMID: " + srp.pmid + "." : "")));
+        }
+      }
+    }
+    if (!refs.length && top && Array.isArray(top.readingList)) {
       for (var ri = 0; ri < top.readingList.length; ri++) {
         var rp = top.readingList[ri];
         if (rp && (rp.pmid || rp.title)) {
@@ -624,28 +718,56 @@
     }
     if (!refs.length) refs.push("Verify and insert PubMed / Europe PMC references saved in the Literature Search tab before final submission.");
 
+    var eligText = "";
+    if (Array.isArray(syn.inclusionCriteria) && syn.inclusionCriteria.length && Array.isArray(syn.exclusionCriteria) && syn.exclusionCriteria.length) {
+      eligText = "**Inclusion Criteria:**\n" +
+        syn.inclusionCriteria.map(function (inc, i1) { return (i1 + 1) + ". " + inc; }).join("\n") +
+        "\n\n**Exclusion Criteria:**\n" +
+        syn.exclusionCriteria.map(function (exc, i2) { return (i2 + 1) + ". " + exc; }).join("\n");
+    } else {
+      eligText = elig.map(function (e, idx) { return (idx + 1) + ". " + e; }).join("\n");
+    }
+
+    var objText = "**Primary Objective:** " + (syn.primaryObjective || ("To evaluate " + prim + " comparing " + exp + " vs " + cmp + ".")) +
+      "\n\n**Secondary Objectives:** " + ((Array.isArray(syn.secondaryObjectives) && syn.secondaryObjectives.length) ? ("\n" + syn.secondaryObjectives.map(function (so, i3) { return "- " + so; }).join("\n")) : ("To assess " + secOut + "."));
+
+    var opDefLines = [
+      "- **Exposure / Predictor:** " + exp,
+      "- **Comparator:** " + cmp,
+      "- **Primary Outcome:** " + prim,
+      "- **Secondary Outcomes:** " + secOut,
+      "- **Confounders:** " + (top.risks || "Age, sex, disease duration, comorbidities, acute intercurrent illness, concomitant medications.")
+    ];
+    if (Array.isArray(syn.operationalDefinitions) && syn.operationalDefinitions.length) {
+      for (var odi = 0; odi < syn.operationalDefinitions.length; odi++) {
+        var opd = syn.operationalDefinitions[odi];
+        if (typeof opd === "string" && opd.trim()) opDefLines.push("- " + opd.trim());
+        else if (opd && opd.term) opDefLines.push("- **" + opd.term + ":** " + (opd.definition || ""));
+      }
+    }
+
     return [
       { heading: "1. Title", text: title },
       { heading: "2. Background", text: "Clinical context: investigating " + exp + " in relation to " + outc + " among " + pop + " addresses a practical bedside diagnostic or prognostic need using accessible clinical investigations." },
-      { heading: "3. Introduction", text: (top.rationale || top.summary || "Routinely available clinical and laboratory markers may aid risk stratification when integrated with standardized outcome definitions.") },
-      { heading: "4. Literature Review", text: (top.evidenceSummary || "Published literature was queried via PubMed and Europe PMC. Verified key citations are listed in Section 24; full critical appraisal should be cross-checked in the Search and Screening workspace.") },
-      { heading: "5. Rationale", text: (top.whyMatters || "Evaluating " + exp + " using standardized hospital workflows provides locally relevant evidence to guide clinical evaluation and follow-up.") },
+      { heading: "3. Introduction", text: (syn.rationale || top.rationale || top.summary || "Routinely available clinical and laboratory markers may aid risk stratification when integrated with standardized outcome definitions.") },
+      { heading: "4. Literature Review", text: (top.evidenceSummary || (refs.length && refs[0].indexOf("Verify and insert") < 0 ? ("Published literature retrieved from PubMed / Europe PMC anchors the rationale and benchmark assumptions (Section 24 lists " + refs.length + " verified citation(s)).") : "Published literature was queried via PubMed and Europe PMC. Verified key citations are listed in Section 24; full critical appraisal should be cross-checked in the Search and Screening workspace.")) },
+      { heading: "5. Rationale", text: (top.whyMatters || syn.rationale || ("Evaluating " + exp + " using standardized hospital workflows provides locally relevant evidence to guide clinical evaluation and follow-up.")) },
       { heading: "6. Research Gap", text: (top.gap || "Local quantitative validation establishing the magnitude, cutoff utility, and confounder adjustment of " + exp + " vs " + outc + " remains limited.") },
       { heading: "7. Research Question", text: (project && project.researchQuestion) || title },
-      { heading: "8. Aim and Objectives", text: "**Primary Objective:** To evaluate " + prim + " comparing " + exp + " vs " + cmp + ".\n\n**Secondary Objectives:** To assess " + secOut + "." },
+      { heading: "8. Aim and Objectives", text: objText },
       { heading: "9. Hypothesis", text: "**Null Hypothesis (H0):** There is no statistically significant association between " + exp + " and " + prim + ".\n\n**Alternate Hypothesis (H1):** A clinically and statistically meaningful association exists between " + exp + " and " + prim + "." },
       { heading: "10. Study Design", text: design + " (" + ((c.prospero && c.prospero.framework === "PECO") ? "PECO observational framework" : "PICO framework") + ")." },
       { heading: "11. Study Setting", text: setting },
       { heading: "12. Study Duration", text: duration + " (including synopsis approval, IEC clearance, recruitment, data cleaning, analysis, and thesis submission)." },
       { heading: "13. Study Population", text: pop },
-      { heading: "14. Inclusion and Exclusion Criteria", text: elig.map(function (e, idx) { return (idx + 1) + ". " + e; }).join("\n") },
+      { heading: "14. Inclusion and Exclusion Criteria", text: eligText },
       { heading: "15. Sample Size Calculation and Assumptions", text: ssTable },
       { heading: "16. Sampling Technique", text: "Consecutive eligible consenting patients meeting inclusion criteria during the recruitment window (" + ((intake.patientsPerMonth ? intake.patientsPerMonth + " expected eligible patients/month" : "all eligible attendees")).toString() + ")." },
       { heading: "17. Methodology", text: "Following written informed consent and IEC approval, baseline demographics, clinical history, physical parameters, and standardized laboratory investigations will be recorded on a structured Case Record Form." },
-      { heading: "18. Study Variables and Operational Definitions", text: "- **Exposure / Predictor:** " + exp + "\n- **Comparator:** " + cmp + "\n- **Primary Outcome:** " + prim + "\n- **Secondary Outcomes:** " + secOut + "\n- **Confounders:** " + (top.risks || "Age, sex, disease duration, comorbidities, acute intercurrent illness, concomitant medications.") },
+      { heading: "18. Study Variables and Operational Definitions", text: opDefLines.join("\n") },
       { heading: "19. Data Collection Procedure", text: "Standardized clinical and laboratory measurements will be entered into a de-identified master chart (patient names, phone numbers, and MRNs excluded from analysis files) under versioned audit control." },
-      { heading: "20. Statistical Analysis Plan", text: "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant." },
-      { heading: "21. Ethical Considerations", text: ethicsChecklist },
+      { heading: "20. Statistical Analysis Plan", text: (syn.statisticalPlan || "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant.") },
+      { heading: "21. Ethical Considerations", text: (syn.ethicsNotes ? (syn.ethicsNotes + "\n\n" + ethicsChecklist) : ethicsChecklist) },
       { heading: "22. Informed Consent Requirements", text: "Written informed consent in a language understood by the participant (Patient Information Sheet + signed Consent Form) will be obtained after explaining purpose, procedures, confidentiality, and voluntary withdrawal rights." },
       { heading: "23. Patient Confidentiality", text: "Each participant is assigned a coded study ID. Direct identifiers remain solely in a locked linkage log with the investigator; analysis master charts remain de-identified." },
       { heading: "24. References", text: refs.join("\n") },
@@ -687,6 +809,15 @@
       definition: "Coded participant identifier linked only in the offline key log",
       sample: "PT_001"
     });
+    var syn = (c.synopsis && typeof c.synopsis === "object") ? c.synopsis : {};
+    if (Array.isArray(syn.dataVariables) && syn.dataVariables.length) {
+      for (var dvi = 0; dvi < syn.dataVariables.length && cols.length < 18; dvi++) {
+        var dv = syn.dataVariables[dvi];
+        if (!dv || !dv.key) continue;
+        pushSchemaCol(cols, seen, dv);
+      }
+      return cols;
+    }
     var rawFields = Array.isArray(top.dataToCollect) && top.dataToCollect.length
       ? top.dataToCollect
       : ["Age (years)", "Sex", "Comorbidities / baseline severity", (pico.intervention || "Exposure group"), (out.primary || pico.outcome || "Primary outcome")];
@@ -1089,6 +1220,16 @@
     if (typeof pdfGen !== "function") throw new Error("PDF exporter unavailable.");
     customMeta = customMeta || {};
     var c = (proto && proto.content) || {};
+    var cMeta = cleanCoverMeta((c.coverMeta && typeof c.coverMeta === "object") ? c.coverMeta : {});
+    var lsMeta = cleanCoverMeta(project && readCoverMeta(project.id));
+    var effMeta = {
+      candidate: customMeta.candidate || cMeta.candidate || lsMeta.candidate || "[Principal Investigator / Postgraduate Resident]",
+      guide: customMeta.guide || cMeta.guide || lsMeta.guide || "[Thesis Guide / Faculty Supervisor]",
+      coGuide: customMeta.coGuide || cMeta.coGuide || lsMeta.coGuide || "",
+      department: customMeta.department || cMeta.department || lsMeta.department || "",
+      institution: customMeta.institution || cMeta.institution || lsMeta.institution || "",
+      session: customMeta.session || cMeta.session || lsMeta.session || ""
+    };
     var saved = savedTopicFor(project && project.id);
     var top = (saved && saved.topic) || {};
     var intake = (saved && saved.intake) || {};
@@ -1096,12 +1237,12 @@
     var secs = buildCompleteProtocolSections(proto, project);
     var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
     var framework = (c.prospero && c.prospero.framework) || "PICO";
-    var setting = customMeta.setting || (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient wards");
+    var setting = customMeta.setting || (effMeta.institution ? ((effMeta.department ? effMeta.department + ", " : "") + effMeta.institution) : (effMeta.department || (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient wards")));
     var duration = customMeta.duration || (intake.months ? (intake.months + " months") : (top.durationMonths ? (top.durationMonths + " months") : "18 months"));
     var coverFields = [
       { label: "Document Class", value: "Postgraduate Thesis Protocol (NMC / ICMR Aligned)" },
-      { label: "Candidate", value: customMeta.candidate || "[Principal Investigator / Postgraduate Resident]" },
-      { label: "Supervisor / Guide", value: customMeta.guide || "[Thesis Guide / Faculty Supervisor]" },
+      { label: "Candidate", value: effMeta.candidate + (effMeta.session ? (" | " + effMeta.session) : "") },
+      { label: "Supervisor / Guide", value: effMeta.guide + (effMeta.coGuide ? (" | Co-Guide: " + effMeta.coGuide) : "") },
       { label: "Department & Setting", value: setting },
       { label: "Study Design", value: design + " (" + framework + " framework)" },
       { label: "Study Duration", value: duration },
@@ -1283,15 +1424,41 @@
           pid: project.id,
           task: "protocol",
           label: "protocol",
-          input: function () { return { title: st.draft.title, framework: st.framework, researchQuestion: project.researchQuestion || "" }; },
+          input: function () {
+            var svT = savedTopicFor(project.id);
+            var ssN = (svT && svT.topic && (svT.topic.sampleSizeExplanation || svT.topic.sampleSizeNote)) || "";
+            return {
+              title: st.draft.title || project.title || "",
+              studyType: project.studyType || "",
+              framework: st.framework,
+              researchQuestion: project.researchQuestion || "",
+              richSynopsis: true,
+              fetchBackgroundRefs: true,
+              sampleSizeNote: ssN
+            };
+          },
           apply: function (draft) {
-            var d = draft || {};
+            var dRaw = draft || {};
             /* server shape (contracts/phase-5/ai-draft.md): pico{} or peco{}, outcomes{ primary, secondary } */
-            var pico = d.pico || d.peco || {};
-            var outs = d.outcomes || {};
-            d = { title: d.title, population: d.population || pico.population, intervention: d.intervention || pico.intervention || pico.exposure,
-              comparison: d.comparison || pico.comparison, outcome: d.outcome || pico.outcome, primary: d.primary || outs.primary,
-              eligibility: d.eligibility, secondary: d.secondary || outs.secondary, timePoints: d.timePoints, subgroups: d.subgroups };
+            var pico = dRaw.pico || dRaw.peco || {};
+            var outs = dRaw.outcomes || {};
+            var synObj = {};
+            if (dRaw.rationale) synObj.rationale = dRaw.rationale;
+            if (dRaw.primaryObjective) synObj.primaryObjective = dRaw.primaryObjective;
+            if (Array.isArray(dRaw.secondaryObjectives) && dRaw.secondaryObjectives.length) synObj.secondaryObjectives = dRaw.secondaryObjectives.slice();
+            if (Array.isArray(dRaw.inclusionCriteria) && dRaw.inclusionCriteria.length) synObj.inclusionCriteria = dRaw.inclusionCriteria.slice();
+            if (Array.isArray(dRaw.exclusionCriteria) && dRaw.exclusionCriteria.length) synObj.exclusionCriteria = dRaw.exclusionCriteria.slice();
+            if (Array.isArray(dRaw.operationalDefinitions) && dRaw.operationalDefinitions.length) synObj.operationalDefinitions = dRaw.operationalDefinitions.slice();
+            if (dRaw.sampleSize && typeof dRaw.sampleSize === "object") synObj.sampleSize = dRaw.sampleSize;
+            if (dRaw.statisticalPlan) synObj.statisticalPlan = dRaw.statisticalPlan;
+            if (dRaw.ethicsNotes) synObj.ethicsNotes = dRaw.ethicsNotes;
+            if (dRaw.limitations) synObj.limitations = dRaw.limitations;
+            if (Array.isArray(dRaw.dataVariables) && dRaw.dataVariables.length) synObj.dataVariables = dRaw.dataVariables.slice();
+            if (Array.isArray(dRaw.references) && dRaw.references.length) synObj.references = dRaw.references.slice();
+            if (Object.keys(synObj).length) st.draft.synopsis = synObj;
+            var d = { title: dRaw.title, population: dRaw.population || pico.population, intervention: dRaw.intervention || pico.intervention || pico.exposure,
+              comparison: dRaw.comparison || pico.comparison, outcome: dRaw.outcome || pico.outcome, primary: dRaw.primary || outs.primary,
+              eligibility: dRaw.eligibility, secondary: dRaw.secondary || outs.secondary, timePoints: dRaw.timePoints, subgroups: dRaw.subgroups };
             var keys = [];
             var fields = ["title", "population", "intervention", "comparison", "outcome", "primary"];
             for (var i = 0; i < fields.length; i++) {
@@ -1308,6 +1475,34 @@
           render: function () { render(container); }
         });
       }
+      var covInputs = form.querySelectorAll("[data-rmd-cover]");
+      for (var ci = 0; ci < covInputs.length; ci++) {
+        covInputs[ci].oninput = function () {
+          var ck = this.getAttribute("data-rmd-cover");
+          st.draft.coverMeta = st.draft.coverMeta || cleanCoverMeta({});
+          st.draft.coverMeta[ck] = this.value;
+          writeCoverMeta(project.id, st.draft.coverMeta);
+        };
+      }
+    }
+    var viewCovInputs = container.querySelectorAll("[data-rmd-vcover]");
+    for (var vci = 0; vci < viewCovInputs.length; vci++) {
+      viewCovInputs[vci].oninput = function () {
+        var vck = this.getAttribute("data-rmd-vcover");
+        var cur = cleanCoverMeta(readCoverMeta(project.id));
+        cur[vck] = this.value;
+        writeCoverMeta(project.id, cur);
+        if (st.protocol && st.protocol.content) {
+          st.protocol.content.coverMeta = cleanCoverMeta({
+            candidate: cur.candidate || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.candidate) || "",
+            guide: cur.guide || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.guide) || "",
+            coGuide: cur.coGuide || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.coGuide) || "",
+            department: cur.department || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.department) || "",
+            institution: cur.institution || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.institution) || "",
+            session: cur.session || (st.protocol.content.coverMeta && st.protocol.content.coverMeta.session) || ""
+          });
+        }
+      };
     }
 
     var addBtns = container.querySelectorAll("[data-rmd-add]");

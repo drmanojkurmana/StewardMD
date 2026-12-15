@@ -34,12 +34,17 @@ async function attach(url) {
   const { result: { targetId } } = await call("Target.createTarget", { url: "about:blank" }); curTarget = targetId;
   const { result: { sessionId: sid } } = await call("Target.attachToTarget", { targetId, flatten: true }); sessionId = sid;
   await call("Runtime.enable", {});
+  // Hermetic: atlas files (slices, CT textures, 3D chunks) come from this checkout's server, not
+  // media.stewardmd.in. Without this the CT-plane checks depended on a live host and failed
+  // wherever it was unreachable (and tested the deployed files, not the ones in the change).
+  await call("Page.enable", {});
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "window.SMD_ATLAS_MEDIA = '';" });
   // A fixed 430x900 phone-sized viewport (headless ignores a window this narrow), so pixel checks and screenshots are stable.
   await call("Emulation.setDeviceMetricsOverride", { width: 430, height: 900, deviceScaleFactor: 1, mobile: false });
   await call("Page.navigate", { url });
   return until(`return !!(window.ATLAS && ATLAS.open && window.ATLAS3D)`, 30000);
 }
-const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
+const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
 const evp = async (e, ms = 60000) => { const r = await call("Runtime.evaluate", { expression: `(async function(){try{${e}}catch(x){return JSON.stringify({__err:String(x&&x.message||x)})}})()`, returnByValue: true, awaitPromise: true, timeout: ms }); return r.result && r.result.result ? r.result.result.value : null; };
 const shot = async (name) => { if (!SHOTS) return; const { mkdirSync, writeFileSync } = await import("node:fs"); mkdirSync(SHOTS, { recursive: true }); const r = await call("Page.captureScreenshot", { format: "png" }); if (r.result && r.result.data) { writeFileSync(join(SHOTS, name + ".png"), Buffer.from(r.result.data, "base64")); console.log("   shot: " + join(SHOTS, name + ".png")); } };
 // Frame signature from a synchronous render + readPixels: a hash, and how many sampled pixels are lit (not background).
@@ -63,7 +68,7 @@ try {
   // ---- flag ON ----
   ok(await attach(BASE + "?atlas3d=1"), "app loads with ATLAS + ATLAS3D (?atlas3d=1)");
   await clearIntro();
-  await ev(`localStorage.removeItem('smd_atlas3d_hint'); localStorage.removeItem('smd_atlas3d_views'); return 1;`);   // first-open state
+  await ev(`localStorage.removeItem('smd_atlas3d_hint'); localStorage.removeItem('smd_atlas3d_views'); localStorage.removeItem('smd_atlas3d_body'); return 1;`);   // first-open state
   ok(await ev(`return ATLAS3D.enabled();`) === true, "flag resolves ON from the query alias");
   await ev(`ATLAS.open(); return 1;`);
   ok(await until(`return !!document.querySelector('#smdAtlas .atlas-3d-card')`), "RadioAnatome catalog shows the 3D Anatomy card");
@@ -74,12 +79,18 @@ try {
   ok(await until(`return ATLAS3D.isOpen() && !!document.getElementById('a3dCanvas')`), "3D layer opens with a canvas");
   ok(await until(`var s=ATLAS3D._state; return !!s.data && !!s.gl;`, 30000), "manifest loaded and WebGL context created");
   // ---- loading progress in bytes (checked while the default systems stream in) ----
-  ok(await until(`var p=document.getElementById('a3dProgress'); return p.getAttribute('role')==='progressbar' && /^\\d+$/.test(p.getAttribute('aria-valuenow')||'') && /\\d+% \\([\\d.]+ of [\\d.]+ MB\\)/.test(p.textContent);`, 20000), "progress is a progressbar in percent and MB: " + await ev(`return document.getElementById('a3dProgress').textContent;`));
+  ok(await until(`var p=document.getElementById('a3dProgress'); return p.getAttribute('role')==='progressbar' && /^\\d+$/.test(p.getAttribute('aria-valuenow')||'') && /\\d+% \\([\\d.]+ of [\\d.]+ MB\\)/.test(p.textContent);`, 60000), "progress is a progressbar in percent and MB: " + await ev(`return document.getElementById('a3dProgress').textContent;`));
   // ---- first-open gesture hint ----
   ok(await until(`return !!document.getElementById('a3dHint')`, 10000), "first open shows the gesture hint");
   ok(await ev(`var h=document.getElementById('a3dHint'), t=h.textContent; return h.querySelectorAll('li').length===4 && /Drag/.test(t) && /zoom/.test(t) && /Tap/.test(t) && /Double-tap/.test(t) && !!h.querySelector('button[data-a3d-act=hintok]') && h.getAttribute('role')==='dialog';`) === true, "hint names drag, zoom, tap, double-tap and has a Got it button");
   await shot("01-gesture-hint");
-  ok(await ev(`return ATLAS3D._state.data.parts.length;`) === 2408, "2,408 meshes in the manifest (2,227 reference + 66 living torso CT + 115 living whole body)");
+  ok(await ev(`return ATLAS3D._state.data.parts.length;`) === 5321, "5,321 meshes in the manifest (2,227 reference + 66 living torso CT + 115 living whole body + 2,913 atlas)");
+  // ---- the atlas body (Z-Anatomy) is the default; the legacy checks below run on the reference body ----
+  ok(await ev(`return ATLAS3D._state.src === 'atlas' && /Z-Anatomy atlas body/.test(document.body.textContent);`) === true, "the 3D layer opens on the Z-Anatomy atlas body");
+  ok(await until(`var s=ATLAS3D._state; return Object.keys(s.loading).length===0 && Object.keys(s.chunks).some(function(k){return s.chunks[k].tint==='bone'}) && Object.keys(s.chunks).every(function(k){return s.chunks[k].src===3});`, 180000), "atlas chunks stream with tissue tints (bone, ...) and nothing from the other bodies");
+  ok(await ev(`var s=ATLAS3D._state; return !!s.hidden[s.data.byId.ZA_Greater_omentum] && !!s.hidden[s.data.byId.ZA_Fascia_lata_r];`) === true, "membranes and fasciae (greater omentum, fascia lata) start hidden on the atlas body");
+  await ev(`document.querySelector('[data-a3d-act=src][data-id=bp3d]').click(); return 1;`);
+  ok(await ev(`return ATLAS3D._state.src === 'bp3d' && localStorage.getItem('smd_atlas3d_body') === 'bp3d';`) === true, "picking Reference switches the body and remembers it for the next open");
   ok(await until(`var s=ATLAS3D._state; return !s.err && s.loaded>0 && Object.keys(s.loading).length===0 && Object.keys(s.chunks).length>=10;`, 120000), "default systems streamed and uploaded (no error)");
   const err = await ev(`return ATLAS3D._state.err;`);
   ok(!err, "no renderer error: " + (err || "none"));

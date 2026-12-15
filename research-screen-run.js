@@ -797,7 +797,7 @@
     h.push('          <div class="rmd-eligibility-box">');
     h.push('            <div class="rmd-elig-stat"><strong>' + verifiedStudies.length + '</strong> verified studies included</div>');
     if (unverifiedCount > 0) {
-      h.push('            <div class="rmd-elig-warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> ' + unverifiedCount + ' unverified study excluded per integrity rules.</div>');
+      h.push('            <div class="rmd-elig-warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> ' + unverifiedCount + ' unverified ' + (unverifiedCount === 1 ? 'study' : 'studies') + ' excluded per integrity rules.</div>');
     }
     h.push('          </div>');
 
@@ -816,7 +816,7 @@
       h.push('      <div class="rmd-empty-state rmd-card">');
       h.push('        <div class="rmd-empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>');
       h.push('        <h3>Ready to Calculate</h3>');
-      h.push('        <p>Select your model and click "Calculate Meta-Analysis" to pool studies and generate the forest plot.</p>');
+      h.push('        <p>Select your model and tap "Calculate Meta-Analysis" to pool studies and generate the forest plot.</p>');
       h.push('      </div>');
     } else {
       h.push(renderRunResultsHtml(activeResult, displayMeasure, verifiedStudies));
