@@ -278,7 +278,7 @@
         return sb - sa;
       });
     }
-    return figs.length ? host.redrawFigsHtml(figs.slice(0, 4), "k-rzoom", "pk-rfig") : "";
+    return figs.length ? host.redrawFigsHtml(figs.slice(0, 6), "k-rzoom", "pk-rfig") : "";
   }
   function cardHtml(r) {
     var c = curCard(), shown = r.shown, enter = r.enter ? " in" : "", rfig = cardRedrawHtml(c);

@@ -198,7 +198,7 @@
       var key = sl.getAttribute("data-rf-key") || "";
       G.SMD_IMGLIB.redrawLinksFor("ophthalmos", key).then(function (figs) {
         if (!sl.isConnected || !figs || !figs.length) return;
-        sl.innerHTML = figs.slice(0, 4).map(function (f) {
+        sl.innerHTML = figs.slice(0, 6).map(function (f) {
           var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
           var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
           var cap = (f.t || "") + (f.c ? ": " + f.c : "");

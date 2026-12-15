@@ -99,36 +99,36 @@ const GENERIC_SINGLE = new Set([
 ].map(stemWord));
 
 const SYS_GROUPS = {
-  respiratory: ["Respiratory", "Critical Care", "Emergency and Critical Care", "Anaesthesia", "Radiology", "Paediatrics", "Infectious Diseases", "Physiology", "Medicine", "Clinical Skills", "Pharmacology"],
-  cardiovascular: ["Cardiology", "Emergency and Critical Care", "Anaesthesia", "Pharmacology", "Physiology", "Paediatrics", "Medicine", "Clinical Skills"],
-  abdomen: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine", "Clinical Skills"],
-  gastroenterology: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine"],
-  neurology: ["Neurology", "Anatomy", "Physiology", "Emergency and Critical Care", "Paediatrics", "Anaesthesia", "Orthopaedics and Rheumatology"],
-  obgyn: ["Obstetrics and Gynaecology", "Paediatrics", "Endocrine and Metabolic", "Surgery", "Haematology", "Pharmacology", "Anatomy"],
-  paediatrics: ["Paediatrics", "Infectious Diseases", "Emergency and Critical Care", "Anaesthesia", "Obstetrics and Gynaecology", "Neurology", "Cardiology", "Respiratory", "Haematology", "Endocrine and Metabolic", "Gastroenterology", "Renal and Urology", "Dermatology", "Orthopaedics and Rheumatology"],
-  surgery: ["Surgery", "Orthopaedics and Rheumatology", "Gastroenterology", "Renal and Urology", "Anaesthesia", "Emergency and Critical Care", "Oncology", "Anatomy", "Clinical Skills"],
-  anaesthesia: ["Anaesthesia", "Emergency and Critical Care", "Physiology", "Pharmacology", "Cardiology", "Respiratory", "Anatomy", "Clinical Skills", "Neurology"],
-  ophthalmology: ["Eye", "Neurology", "Anatomy"],
-  dermatology: ["Dermatology", "Infectious Diseases", "Pathology and Immunology"],
-  orthopaedics: ["Orthopaedics and Rheumatology", "Anatomy", "Surgery", "Paediatrics"],
-  "infectious-diseases": ["Infectious Diseases", "Paediatrics", "Dermatology", "Respiratory", "Community Medicine", "Pharmacology", "Obstetrics and Gynaecology"],
-  microbiology: ["Infectious Diseases", "Dermatology", "Respiratory", "Pathology and Immunology", "Clinical Skills", "Pharmacology"],
-  pharmacology: ["Pharmacology", "Anaesthesia", "Cardiology", "Respiratory", "Infectious Diseases", "Emergency and Critical Care", "Neurology", "Endocrine and Metabolic", "Eye"],
-  physiology: ["Physiology", "Cardiology", "Respiratory", "Neurology", "Renal and Urology", "Endocrine and Metabolic", "Anaesthesia", "Haematology", "Gastroenterology", "Pharmacology"],
-  anatomy: ["Anatomy", "Orthopaedics and Rheumatology", "Neurology", "Eye", "ENT and Head and Neck", "Surgery", "Obstetrics and Gynaecology", "Renal and Urology", "Respiratory", "Cardiology", "Gastroenterology"],
-  radiology: ["Radiology", "Orthopaedics and Rheumatology", "Respiratory", "Emergency and Critical Care", "Surgery", "Neurology", "Cardiology", "Gastroenterology", "Obstetrics and Gynaecology", "Paediatrics"],
-  "community-medicine": ["Community Medicine", "Infectious Diseases", "Paediatrics", "Obstetrics and Gynaecology"],
-  "forensic-medicine": ["Forensic and Toxicology", "Emergency and Critical Care", "Pharmacology"],
-  haematology: ["Haematology", "Paediatrics", "Oncology", "Obstetrics and Gynaecology", "Pathology and Immunology"],
-  oncology: ["Oncology", "Haematology", "Obstetrics and Gynaecology", "Surgery", "Dermatology", "Paediatrics"],
-  endocrinology: ["Endocrine and Metabolic", "Obstetrics and Gynaecology", "Paediatrics", "Pharmacology", "Physiology"],
-  nephrology: ["Renal and Urology", "Paediatrics", "Physiology", "Emergency and Critical Care", "Medicine"],
-  rheumatology: ["Orthopaedics and Rheumatology", "Pathology and Immunology", "Dermatology", "Paediatrics"],
-  ent: ["ENT and Head and Neck", "Paediatrics", "Anaesthesia", "Anatomy"],
-  "critical-care": ["Emergency and Critical Care", "Anaesthesia", "Respiratory", "Cardiology", "Infectious Diseases", "Paediatrics", "Physiology"],
-  psychiatry: ["Neurology", "Pharmacology", "Paediatrics"],
-  biochemistry: ["Biochemistry", "Endocrine and Metabolic", "Haematology", "Paediatrics"],
-  pathology: ["Pathology and Immunology", "Haematology", "Oncology", "Dermatology", "Infectious Diseases", "Neurology"]
+  respiratory: ["Respiratory", "Critical Care", "Emergency and Critical Care", "Anaesthesia", "Radiology", "Paediatrics", "Infectious Diseases", "Physiology", "Medicine", "Clinical Skills", "Pharmacology", "Oncology"],
+  cardiovascular: ["Cardiology", "Emergency and Critical Care", "Anaesthesia", "Pharmacology", "Physiology", "Paediatrics", "Medicine", "Clinical Skills", "Radiology", "Dermatology"],
+  abdomen: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine", "Clinical Skills", "Oncology"],
+  gastroenterology: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine", "Oncology", "Physiology"],
+  neurology: ["Neurology", "Anatomy", "Physiology", "Emergency and Critical Care", "Paediatrics", "Anaesthesia", "Orthopaedics and Rheumatology", "Medicine", "Radiology", "Oncology"],
+  obgyn: ["Obstetrics and Gynaecology", "Paediatrics", "Endocrine and Metabolic", "Surgery", "Haematology", "Pharmacology", "Anatomy", "Radiology", "Oncology", "Physiology"],
+  paediatrics: ["Paediatrics", "Infectious Diseases", "Emergency and Critical Care", "Anaesthesia", "Obstetrics and Gynaecology", "Neurology", "Cardiology", "Respiratory", "Haematology", "Endocrine and Metabolic", "Gastroenterology", "Renal and Urology", "Dermatology", "Orthopaedics and Rheumatology", "Radiology", "Physiology"],
+  surgery: ["Surgery", "Orthopaedics and Rheumatology", "Gastroenterology", "Renal and Urology", "Anaesthesia", "Emergency and Critical Care", "Oncology", "Anatomy", "Clinical Skills", "Radiology", "Medicine", "Obstetrics and Gynaecology"],
+  anaesthesia: ["Anaesthesia", "Emergency and Critical Care", "Physiology", "Pharmacology", "Cardiology", "Respiratory", "Anatomy", "Clinical Skills", "Neurology", "Medicine"],
+  ophthalmology: ["Eye", "Neurology", "Anatomy", "Radiology"],
+  dermatology: ["Dermatology", "Infectious Diseases", "Pathology and Immunology", "Pharmacology", "Medicine"],
+  orthopaedics: ["Orthopaedics and Rheumatology", "Anatomy", "Surgery", "Paediatrics", "Radiology"],
+  "infectious-diseases": ["Infectious Diseases", "Paediatrics", "Dermatology", "Respiratory", "Community Medicine", "Pharmacology", "Obstetrics and Gynaecology", "Medicine", "Radiology"],
+  microbiology: ["Infectious Diseases", "Dermatology", "Respiratory", "Pathology and Immunology", "Clinical Skills", "Pharmacology", "Medicine"],
+  pharmacology: ["Pharmacology", "Anaesthesia", "Cardiology", "Respiratory", "Infectious Diseases", "Emergency and Critical Care", "Neurology", "Endocrine and Metabolic", "Eye", "Medicine", "Dermatology", "Oncology", "Renal and Urology", "Gastroenterology", "Anatomy"],
+  physiology: ["Physiology", "Cardiology", "Respiratory", "Neurology", "Renal and Urology", "Endocrine and Metabolic", "Anaesthesia", "Haematology", "Gastroenterology", "Pharmacology", "Anatomy", "Medicine", "Paediatrics"],
+  anatomy: ["Anatomy", "Orthopaedics and Rheumatology", "Neurology", "Eye", "ENT and Head and Neck", "Surgery", "Obstetrics and Gynaecology", "Renal and Urology", "Respiratory", "Cardiology", "Gastroenterology", "Radiology", "Physiology", "Anaesthesia"],
+  radiology: ["Radiology", "Orthopaedics and Rheumatology", "Respiratory", "Emergency and Critical Care", "Surgery", "Neurology", "Cardiology", "Gastroenterology", "Obstetrics and Gynaecology", "Paediatrics", "Anatomy", "Oncology", "Medicine", "Renal and Urology", "ENT and Head and Neck"],
+  "community-medicine": ["Community Medicine", "Infectious Diseases", "Paediatrics", "Obstetrics and Gynaecology", "Medicine"],
+  "forensic-medicine": ["Forensic and Toxicology", "Emergency and Critical Care", "Pharmacology", "Medicine"],
+  haematology: ["Haematology", "Paediatrics", "Oncology", "Obstetrics and Gynaecology", "Pathology and Immunology", "Medicine"],
+  oncology: ["Oncology", "Haematology", "Obstetrics and Gynaecology", "Surgery", "Dermatology", "Paediatrics", "Medicine", "Radiology"],
+  endocrinology: ["Endocrine and Metabolic", "Obstetrics and Gynaecology", "Paediatrics", "Pharmacology", "Physiology", "Medicine"],
+  nephrology: ["Renal and Urology", "Paediatrics", "Physiology", "Emergency and Critical Care", "Medicine", "Radiology"],
+  rheumatology: ["Orthopaedics and Rheumatology", "Pathology and Immunology", "Dermatology", "Paediatrics", "Medicine", "Radiology"],
+  ent: ["ENT and Head and Neck", "Paediatrics", "Anaesthesia", "Anatomy", "Radiology", "Oncology"],
+  "critical-care": ["Emergency and Critical Care", "Anaesthesia", "Respiratory", "Cardiology", "Infectious Diseases", "Paediatrics", "Physiology", "Medicine", "Radiology", "Anatomy"],
+  psychiatry: ["Neurology", "Pharmacology", "Paediatrics", "Medicine"],
+  biochemistry: ["Biochemistry", "Endocrine and Metabolic", "Haematology", "Paediatrics", "Medicine"],
+  pathology: ["Pathology and Immunology", "Haematology", "Oncology", "Dermatology", "Infectious Diseases", "Neurology", "Medicine"]
 };
 
 export function compatSystemsFor(hint) {
@@ -263,6 +263,7 @@ export function figureBaseId(f) {
 
 export function buildMatcher(items, opts = {}) {
   const df = new Map();
+  const capAltDf = new Map();
   const byWord = new Map();
   const figIndex = items.map((f, idx) => {
     const tags = (f.tags || []).map((t, ti) => ({
@@ -273,12 +274,16 @@ export function buildMatcher(items, opts = {}) {
       idx: ti,
     }));
     const titleWs = new Set(words(f.title).filter((w) => !STOP.has(w)));
+    const capAltWs = new Set(words([f.caption || "", f.alt || ""].join(" ")).filter((w) => !STOP.has(w)));
     const allWs = new Set([...titleWs]);
     for (const tg of tags) for (const w of tg.ws) allWs.add(w);
     for (const w of allWs) {
       df.set(w, (df.get(w) || 0) + 1);
       if (!byWord.has(w)) byWord.set(w, []);
       byWord.get(w).push(idx);
+    }
+    for (const w of capAltWs) {
+      capAltDf.set(w, (capAltDf.get(w) || 0) + 1);
     }
     return {
       f,
@@ -287,14 +292,16 @@ export function buildMatcher(items, opts = {}) {
       tags,
       titleNorm: norm(f.title),
       titleWs,
+      capAltWs,
       allTextNorm: norm(f.title + " " + (f.tags || []).join(" ")),
     };
   });
 
   const N = items.length || 1;
   const idf = (w) => Math.log((N + 1) / ((df.get(w) || 0) + 1)) + 1;
+  const capAltIdf = (w) => Math.log((N + 1) / ((capAltDf.get(w) || 0) + (df.get(w) || 0) + 1)) + 1;
 
-  function matchTargetScored(phrases, sysHint, max = 4, placeVec = null, embedText = "", placeMeta = null) {
+  function matchTargetScored(phrases, sysHint, max = 6, placeVec = null, embedText = "", placeMeta = null) {
     const subPhrases = [];
     for (const p of phrases) {
       for (const part of String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i)) {
@@ -413,6 +420,13 @@ export function buildMatcher(items, opts = {}) {
         cos = dot;
       }
 
+      let specCapAltHits = 0;
+      for (const w of item.capAltWs) {
+        if (w.length >= 4 && !GENERIC_SINGLE.has(w) && !item.titleWs.has(w) && embedWs.has(w) && capAltIdf(w) >= 3.2) {
+          specCapAltHits++;
+        }
+      }
+
       if (tagScore > 0) {
         if (cos !== null && cos < tagCosFloor) continue;
         scored.push({
@@ -422,10 +436,10 @@ export function buildMatcher(items, opts = {}) {
           titleNorm: item.titleNorm,
           tagScore,
           cosine: cos,
-          score: cos !== null ? (cos * 100 + Math.min(12, tagScore * 0.15)) : tagScore,
+          score: (cos !== null ? (cos * 100 + Math.min(12, tagScore * 0.15)) : tagScore) + Math.min(2, specCapAltHits * 0.6),
         });
       } else if (cos !== null && cos >= semFloor) {
-        let anchorBonus = 0;
+        let anchorBonus = Math.min(2, specCapAltHits * 0.6);
         if (cos < highSemFloor) {
           let specTitleHits = 0;
           let titleHits = 0;
@@ -451,7 +465,8 @@ export function buildMatcher(items, opts = {}) {
               anchorBonus = Math.max(anchorBonus, 5.0);
             }
           }
-          if (specTitleHits === 0 && !tagAnchor && titleHits < 2) continue;
+          if (specTitleHits === 0 && !tagAnchor && titleHits < 2 && specCapAltHits < 2) continue;
+          if (specCapAltHits >= 2) anchorBonus = Math.max(anchorBonus, Math.min(4, specCapAltHits * 1.2));
         }
         scored.push({
           id: item.f.id,
@@ -475,6 +490,7 @@ export function buildMatcher(items, opts = {}) {
     }
     const deduped = [...bestByBase.values()];
     deduped.sort((a, b) => b.score - a.score || b.version - a.version || a.id.localeCompare(b.id));
+    if (!Number.isFinite(max)) return deduped;
     const out = [];
     for (const s of deduped) {
       if (out.length >= max) break;
@@ -485,7 +501,7 @@ export function buildMatcher(items, opts = {}) {
     return out;
   }
 
-  function matchTarget(phrases, sysHint, max = 4, placeVec = null, embedText = "") {
+  function matchTarget(phrases, sysHint, max = 6, placeVec = null, embedText = "") {
     return matchTargetScored(phrases, sysHint, max, placeVec, embedText).map((o) => o.id);
   }
 
@@ -533,7 +549,11 @@ function clipText(s, max = 950) {
 }
 
 export function figureDocText(f) {
-  return [String(f.title || "").trim(), String(f.caption || "").trim(), Array.isArray(f.tags) ? f.tags.join(", ") : ""]
+  return [
+    String(f.title || "").trim(),
+    String(f.caption || "").trim(),
+    Array.isArray(f.tags) ? f.tags.join(", ") : "",
+  ]
     .filter(Boolean)
     .join(". ");
 }
@@ -1029,7 +1049,8 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   const byId = new Map(rf.map((f) => [f.id, f]));
   const places = opts.places || extractPlaces(root);
   const placeVecs = opts.placeVecs || null;
-  const maxPerPlace = opts.maxPerPlace != null ? opts.maxPerPlace : 4;
+  const maxPerPlace = opts.maxPerPlace != null ? opts.maxPerPlace : 6;
+  const maxPlacesPerFig = opts.maxPlacesPerFig != null ? opts.maxPlacesPerFig : 12;
   const { matchTargetScored } = buildMatcher(rf, {
     figVecs: opts.figVecs || null,
     semFloor: opts.semFloor,
@@ -1053,27 +1074,41 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   };
   const linkMeta = [];
 
-  const poolSize = maxPerPlace * 3;
   const placeCandidates = [];
-  const chosenHits = [];
+  const chosenHits = Array.from({ length: places.length }, () => []);
   const figPlaceCount = new Map();
   const basePlaceCount = new Map();
+  const allPairs = [];
 
   for (let i = 0; i < places.length; i++) {
     const p = places[i];
     const pv = placeVecs ? placeVecs.subarray(i * EMB_DIMS, (i + 1) * EMB_DIMS) : null;
-    const pool = matchTargetScored(p.phrases, p.sysHint, poolSize, pv, p.embedText, p);
+    const pool = matchTargetScored(p.phrases, p.sysHint, Infinity, pv, p.embedText, p);
     placeCandidates.push(pool);
-    const chosen = pool.slice(0, maxPerPlace);
-    chosenHits.push(chosen);
-    for (const h of chosen) {
-      figPlaceCount.set(h.id, (figPlaceCount.get(h.id) || 0) + 1);
-      basePlaceCount.set(h.baseId, (basePlaceCount.get(h.baseId) || 0) + 1);
+    for (const h of pool) {
+      allPairs.push({ placeIdx: i, hit: h });
     }
   }
 
+  // Global best-score-first allocation obeying both maxPerPlace (6) and maxPlacesPerFig (12).
+  allPairs.sort((a, b) =>
+    b.hit.score - a.hit.score ||
+    b.hit.version - a.hit.version ||
+    a.hit.id.localeCompare(b.hit.id) ||
+    a.placeIdx - b.placeIdx
+  );
+  for (const { placeIdx, hit } of allPairs) {
+    const cur = chosenHits[placeIdx];
+    if (cur.length >= maxPerPlace) continue;
+    if ((figPlaceCount.get(hit.id) || 0) >= maxPlacesPerFig) continue;
+    if (cur.some((o) => o.baseId === hit.baseId || o.titleNorm === hit.titleNorm)) continue;
+    cur.push(hit);
+    figPlaceCount.set(hit.id, (figPlaceCount.get(hit.id) || 0) + 1);
+    basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
+  }
+
   // Rescue pass: if a figure met the floor & all guards for at least one place,
-  // but every such place already filled its 4 slots with multi-placed figures,
+  // but every such place already filled its slots with multi-placed figures,
   // swap it into the lowest-scoring multi-placed slot so no covered figure is orphaned.
   if (maxPerPlace >= 2) {
     const candsByFig = new Map();
@@ -1092,6 +1127,12 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
       cands.sort((a, b) => b.hit.score - a.hit.score);
       for (const { placeIdx, hit } of cands) {
         const cur = chosenHits[placeIdx];
+        if (cur.length < maxPerPlace && !cur.some((x) => x.baseId === hit.baseId || x.titleNorm === hit.titleNorm)) {
+          cur.push(hit);
+          figPlaceCount.set(hit.id, 1);
+          basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
+          break;
+        }
         let swapPos = -1;
         for (let k = cur.length - 1; k >= 0; k--) {
           if ((figPlaceCount.get(cur[k].id) || 0) >= 2 &&
@@ -1111,6 +1152,10 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
         }
       }
     }
+  }
+
+  for (const cur of chosenHits) {
+    cur.sort((a, b) => b.score - a.score || b.version - a.version || a.id.localeCompare(b.id));
   }
 
   for (let i = 0; i < places.length; i++) {
@@ -1200,12 +1245,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const quiet = process.argv.includes("--quiet");
   const semFloor = argVal("--sem-floor") != null ? Number(argVal("--sem-floor")) : undefined;
   const tagCosFloor = argVal("--tag-cos-floor") != null ? Number(argVal("--tag-cos-floor")) : undefined;
+  const maxPerPlace = argVal("--max-per-place") != null ? Number(argVal("--max-per-place")) : undefined;
+  const maxPlacesPerFig = argVal("--max-places-per-fig") != null ? Number(argVal("--max-places-per-fig")) : undefined;
 
   let data;
   if (tagOnly) {
-    data = buildRedrawLinks(ROOT, { semFloor, tagCosFloor });
+    data = buildRedrawLinks(ROOT, { semFloor, tagCosFloor, maxPerPlace, maxPlacesPerFig });
   } else {
-    const res = await buildRedrawLinksWithEmbeddings(ROOT, { semFloor, tagCosFloor, quiet });
+    const res = await buildRedrawLinksWithEmbeddings(ROOT, { semFloor, tagCosFloor, maxPerPlace, maxPlacesPerFig, quiet });
     data = res.data;
   }
 

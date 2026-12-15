@@ -342,7 +342,7 @@
     slot.setAttribute("data-rf-done", "1");
     G.SMD_IMGLIB.redrawLinksFor("neo", key).then(function (figs) {
       if (!slot.isConnected || !figs || !figs.length) return;
-      var list = figs.slice(0, 4);
+      var list = figs.slice(0, 6);
       slot.innerHTML = '<div class="nh-redraw-grid" role="group" aria-label="Redrawn clinical figures">' + list.map(function (f, i) {
         var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');

@@ -141,15 +141,20 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   assert.ok(Object.keys(links.protocols).length >= 40);
   assert.ok(Object.keys(links.atlases).length >= 10);
 
+  const figPlaceCounts = {};
   const referenced = new Set();
   for (const b of buckets) {
     for (const [k, ids] of Object.entries(links[b])) {
-      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 4, `${b}.${k}: expected 1..4 ids`);
+      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 6, `${b}.${k}: expected 1..6 ids`);
       for (const id of ids) {
         assert.ok(links.figures[id], `missing figure ${id} referenced by ${b}.${k}`);
         referenced.add(id);
+        figPlaceCounts[id] = (figPlaceCounts[id] || 0) + 1;
       }
     }
+  }
+  for (const [id, n] of Object.entries(figPlaceCounts)) {
+    assert.ok(n >= 1 && n <= 12, `${id}: expected 1..12 places, got ${n}`);
   }
   assert.equal(referenced.size, figIds.length, "no orphan figures in dictionary");
 
@@ -178,7 +183,7 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   assert.ok(links.neo["bili"] && links.neo["bili"].length >= 1);
 });
 
-test("prep-lessons assignRedrawSteps: places up to 4 figures on best-matching distinct steps (max 1 per step)", () => {
+test("prep-lessons assignRedrawSteps: places up to 6 figures on best-matching distinct steps (max 1 per step)", () => {
   const { assignRedrawSteps } = PREP_LESSONS_PURE;
   const steps = [
     { tx: "Overview with an existing picture.", vis: { kind: "image", src: "a.webp", alt: "A" } },
@@ -186,20 +191,26 @@ test("prep-lessons assignRedrawSteps: places up to 4 figures on best-matching di
     { tx: "Dual antiplatelet therapy and heparin anticoagulation." },
     { tx: "Primary PCI and door-to-balloon reperfusion targets." },
     { tx: "Secondary prevention with beta-blocker, ACE inhibitor, and statin." },
+    { tx: "Echocardiography for left ventricular ejection fraction." },
+    { tx: "Cardiac rehabilitation and smoking cessation counselling." },
   ];
   const figs = [
     { id: "f1", t: "Acute Coronary Syndrome ECG Algorithm", tg: ["ecg", "troponin", "stemi"] },
     { id: "f2", t: "Antiplatelet Therapy in ACS", tg: ["antiplatelet", "heparin"] },
     { id: "f3", t: "Primary PCI Reperfusion Timeline", tg: ["pci", "reperfusion"] },
     { id: "f4", t: "Post-MI Secondary Prevention", tg: ["statin", "beta blocker"] },
-    { id: "f5", t: "Fifth Figure Should Be Ignored", tg: ["overview"] },
+    { id: "f5", t: "Echocardiography LV Function Assessment", tg: ["echocardiography", "ejection fraction"] },
+    { id: "f6", t: "Cardiac Rehabilitation Pathway", tg: ["rehabilitation", "smoking cessation"] },
+    { id: "f7", t: "Seventh Figure Should Be Ignored", tg: ["overview"] },
   ];
   const res = assignRedrawSteps(steps, figs);
-  assert.equal(res.all.length, 4, "capped at 4 figures");
+  assert.equal(res.all.length, 6, "capped at 6 figures");
   assert.equal(res.byStep[1][0].id, "f1", "matched step 1 by ECG/troponin");
   assert.equal(res.byStep[2][0].id, "f2", "matched step 2 by antiplatelet/heparin");
   assert.equal(res.byStep[3][0].id, "f3", "matched step 3 by PCI/reperfusion");
   assert.equal(res.byStep[4][0].id, "f4", "matched step 4 by secondary prevention");
+  assert.equal(res.byStep[5][0].id, "f5", "matched step 5 by echocardiography");
+  assert.equal(res.byStep[6][0].id, "f6", "matched step 6 by cardiac rehabilitation");
   assert.equal(res.byStep[0], undefined, "avoided step with existing image");
   for (const list of Object.values(res.byStep)) assert.equal(list.length, 1, "at most 1 figure per step");
   const shortRes = assignRedrawSteps(steps.slice(0, 2), figs);

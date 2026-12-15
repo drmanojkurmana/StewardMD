@@ -138,7 +138,7 @@
       if (rfSlot) {
         G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "note:" + n.id).then(function (figs) {
           if (!rfSlot.isConnected || !cur || cur.id !== n.id || !figs || !figs.length) return;
-          rfSlot.innerHTML = figs.slice(0, 4).map(function (f) {
+          rfSlot.innerHTML = figs.slice(0, 6).map(function (f) {
             var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
             var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
             var cap = (f.t || "") + (f.c ? ": " + f.c : "");

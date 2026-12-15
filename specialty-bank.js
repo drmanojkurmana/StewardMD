@@ -468,7 +468,7 @@
         var bk = sl.getAttribute("data-rf-bucket") || cfg.id, key = sl.getAttribute("data-rf-key") || "";
         G.SMD_IMGLIB.redrawLinksFor(bk, key).then(function (figs) {
           if (!sl.isConnected || !figs || !figs.length) return;
-          sl.innerHTML = '<div class="ln-more sp-mcq-rfigs">' + figs.slice(0, 4).map(function (f) {
+          sl.innerHTML = '<div class="ln-more sp-mcq-rfigs">' + figs.slice(0, 6).map(function (f) {
             var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
             var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
             var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";

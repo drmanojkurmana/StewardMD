@@ -225,10 +225,10 @@
   function sliderPair(v) { return !!(v && v.pair && v.ar && v.pair.ar && Math.abs(v.ar / v.pair.ar - 1) <= 0.12); }
   function nextSpeed(r) { var i = SPEEDS.indexOf(r); return SPEEDS[(i + 1) % SPEEDS.length]; }
   function speedLabel(r) { return String(r).replace(/^0\./, ".") + "x"; }
-  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 4 redrawn figures to
+  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 6 redrawn figures to
      distinct step(s) whose text best matches the figure title/caption/tags (at most 1 per step), favouring steps without an existing image. */
   function assignRedrawSteps(steps, figs) {
-    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 4) : [];
+    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 6) : [];
     if (!st.length || !fl.length) return out;
     var used = {};
     var stepWs = st.map(function (s) {
@@ -1084,7 +1084,7 @@
     if (!d || !d.figures) return { byStep: {}, all: [] };
     var ids = (d.lessons && key && d.lessons[key]) || (d.modules && (d.modules[(les && les.module) || mid] || d.modules[mid])) || null;
     if (!ids || !ids.length) return { byStep: {}, all: [] };
-    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 4);
+    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 6);
     return assignRedrawSteps(les && les.steps, figs);
   }
   function stepRedrawHtml(les, key, mid, p) {
