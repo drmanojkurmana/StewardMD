@@ -14,6 +14,7 @@ function load(kv) {
 
 test("guideline book follows MAiK Clinical when no switch is set", () => {
   assert.equal(load({ "stewardmd.maikPack": "maik-clinical" }).GUIDE, true);
+  assert.equal(load({ "stewardmd.maikPack": "clinical-kompact-v1" }).GUIDE, true, "trained on book notes, so it needs the book");
   assert.equal(load({ "stewardmd.maikPack": "maik-clinical" }).NAME, "maik-kb-guide1.jsonl");
   assert.equal(load({ "stewardmd.maikPack": "maik-mxcore" }).GUIDE, false);
   assert.equal(load({}).NAME, "maik-lite-kb.jsonl", "default book unchanged");
