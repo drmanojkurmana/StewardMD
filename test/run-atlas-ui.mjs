@@ -354,13 +354,15 @@ try {
   // Each tap waits only until the viewer takes it (a frame or two: view-transitions.js plays the
   // row's morph first), not for the module's data. Firing back() in the same tick as a held tap
   // closed the whole atlas instead (back() from the catalog), which is not something a finger can do.
-  for (const [i, id] of ["ct-head-axial", "ct-abdomen-axial", "ct-knee-axial"].entries()) {
+  // The last module is one no later step uses: the offline check below needs ct-knee-axial
+  // never opened before, or the service worker may already hold its files.
+  for (const [i, id] of ["ct-head-axial", "ct-abdomen-axial", "ct-thorax-axial"].entries()) {
     if (i) await ev(`ATLAS.back(); return 1;`);
     await ev(`document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="${id}"]').click(); return 1;`);
     await until(`return ATLAS._state.moduleId==='${id}' && ATLAS._state.view==='viewer'`, 1000);
   }
   await sleep(2200);
-  ok(await ev(`var s=ATLAS._state; return s.moduleId==='ct-knee-axial' && !!s.atlas && s.atlas.id==='ct-knee-axial' && /ct-knee-axial/.test(document.getElementById('atlasImg').getAttribute('src'))`), "rapid switching (slow, slower, fast) ends on the LAST module" + (process.env.DIAG ? await ev('var s=ATLAS._state; return JSON.stringify({m:s.moduleId, a:s.atlas&&s.atlas.id, v:s.view, src:(document.getElementById("atlasImg")||{}).src, rows:document.querySelectorAll("#smdAtlas .atlas-row").length})') : ""));
+  ok(await ev(`var s=ATLAS._state; return s.moduleId==='ct-thorax-axial' && !!s.atlas && s.atlas.id==='ct-thorax-axial' && /ct-thorax-axial/.test(document.getElementById('atlasImg').getAttribute('src'))`), "rapid switching (slow, slower, fast) ends on the LAST module" + (process.env.DIAG ? await ev('var s=ATLAS._state; return JSON.stringify({m:s.moduleId, a:s.atlas&&s.atlas.id, v:s.view, src:(document.getElementById("atlasImg")||{}).src, rows:document.querySelectorAll("#smdAtlas .atlas-row").length})') : ""));
   ok(await ev(`var f=document.querySelector('#smdAtlas .atlas-foot'); return !!f && f.classList.contains('is-beta') && /Beta · Unverified, may contain mistakes/.test(f.textContent) && !!document.querySelector('#smdAtlas .atlas-sub .atlas-beta')`), "an unverified module's viewer says Beta in the header and the footer");
   await ev(`window.fetch=window.__of; return 1;`);
   await ev(`ATLAS.openAt('ct-live-torso-axial','kidney',5); return 1;`);
