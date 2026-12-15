@@ -567,3 +567,24 @@ test('real-video colon: the frame is turned so its lumen lies on the side the co
   // The frame's lumen direction (-1, 0) turned by rot must point right (+x).
   assert.ok(Math.cos(rot) * -1 > 0.9, 'frame lumen now points right, rot ' + rot);
 });
+
+test('real-video OGD: frames run from the top of the oesophagus, only where they cover, never over a drawn lesion', () => {
+  const w = { ENDOLAB_MODEL: M, Image: function () { this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, segs = M.ROUTES.ogd.segments;
+  const d = { frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } };
+  const alias = { goj: 'zline', body: 'stomach' };
+  assert.equal(V.idxAt(d, segs, 19, false, alias), 0, 'top of the oesophagus is frame 0');
+  assert.equal(V.idxAt(d, segs, 54, false, alias), 59, 'end of the gastric body is the last frame');
+  let last = -1;
+  for (let s = 19; s <= 54; s += 0.5) { const u = V.idxAt(d, segs, s, false, alias); assert.ok(u >= last - 1e-9, 'rises with depth at ' + s); last = u; }
+  V.use(d, 'ogd');
+  const st = M.newState('ogd-photo', 2); st.findings = [];
+  st.s = 30; assert.equal(V.active(st), true, 'mid oesophagus uses real frames');
+  st.s = 10; assert.equal(V.active(st), false, 'pharynx stays drawn');
+  st.s = 64; assert.equal(V.active(st), false, 'duodenum stays drawn');
+  st.s = 30; st.findings = [{ id: 'x' }]; assert.equal(V.active(st), false, 'a case with a drawn lesion stays drawn');
+  // Colon behaviour is unchanged by the route support.
+  const dc = { frames: d.frames, segments: {} };
+  assert.ok(Math.abs(V.idxAt(dc, M.ROUTES.colon.segments, 46) - 29.5) < 0.6);
+});

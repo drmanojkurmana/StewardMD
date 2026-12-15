@@ -7,19 +7,33 @@
 (function (G) {
   "use strict";
   var M = G.ENDOLAB_MODEL;
-  var data = null, loading = false, cache = {}, ver = "";
+  // Per route: frame list file, image prefix, frame order (rev: frames[0] is the deepest point), and the model
+  // segment ids under another name in the frame list. OGD frames run from the top of the oesophagus down.
+  var CFG = {
+    colon: { json: "rc.json", pre: "rc-", rev: true, alias: {} },
+    ogd: { json: "og.json", pre: "og-", rev: false, alias: { goj: "zline", body: "stomach" } }
+  };
+  var D = {}, loading = {}, cache = {}, ver = "", data = null, cur = "";
 
   function on() { try { return G.localStorage.getItem("smd_endolab_video") !== "0"; } catch (e) { return true; } }
 
-  // Fractional frame index for insertion depth s. frames[0] is the caecum; segment ranges are index ranges.
-  function idxAt(d, segs, s) {
+  // Fractional frame index for insertion depth s; segment ranges are index ranges. rev (default true): frames[0] is
+  // the deepest point (colon); false: frames[0] is the shallowest (OGD).
+  function knotsOf(d, segs, rev, alias) {
     var n = d.frames.length, knots = [];
+    rev = rev !== false; alias = alias || {};
     for (var i = 0; i < segs.length; i++) {
-      var r = d.segments && d.segments[segs[i].id];
-      if (r && r.length === 2 && r[1] >= r[0]) { knots.push([segs[i].from, r[1]]); knots.push([segs[i].to, r[0]]); }
+      var r = d.segments && d.segments[alias[segs[i].id] || segs[i].id];
+      if (r && r.length === 2 && r[1] >= r[0]) { knots.push([segs[i].from, rev ? r[1] : r[0]]); knots.push([segs[i].to, rev ? r[0] : r[1]]); }
     }
-    if (knots.length < 2) { var a = segs[0].from, b = segs[segs.length - 1].to; knots = [[a, n - 1], [b, 0]]; }
+    if (knots.length < 2) { var a = segs[0].from, b = segs[segs.length - 1].to; knots = rev ? [[a, n - 1], [b, 0]] : [[a, 0], [b, n - 1]]; }
     knots.sort(function (p, q) { return p[0] - q[0]; });
+    return knots;
+  }
+  // The depth range the frames cover: outside it (OGD pharynx, antrum, duodenum) the drawn view is used.
+  function covers(d, segs, s, rev, alias) { var k = knotsOf(d, segs, rev, alias); return s >= k[0][0] && s <= k[k.length - 1][0]; }
+  function idxAt(d, segs, s, rev, alias) {
+    var n = d.frames.length, knots = knotsOf(d, segs, rev, alias);
     if (s <= knots[0][0]) return knots[0][1];
     for (var k = 1; k < knots.length; k++) if (s <= knots[k][0]) {
       var p = knots[k - 1], q = knots[k], t = q[0] > p[0] ? (s - p[0]) / (q[0] - p[0]) : 1;
@@ -28,17 +42,20 @@
     return knots[knots.length - 1][1];
   }
 
-  function load(v) {
-    if (data || loading || typeof G.fetch !== "function") return;
-    loading = true; ver = v || "";
-    G.fetch("/assets/endolab/rc.json?v=" + ver).then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.frames && d.frames.length > 1) data = d; }, function () {})
-      .then(function () { loading = false; });
+  function load(v, route) {
+    route = route || "colon"; var c = CFG[route];
+    if (!c || D[route] || loading[route] || typeof G.fetch !== "function") return;
+    loading[route] = true; ver = v || "";
+    G.fetch("/assets/endolab/" + c.json + "?v=" + ver).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.frames && d.frames.length > 1) D[route] = d; }, function () {})
+      .then(function () { loading[route] = false; });
   }
+  // Point data, the image cache and the prefix at the route being drawn.
+  function pick(route) { if (cur !== route) { cache = {}; cur = route; } data = D[route] || null; return data; }
   function img(i) {
     if (!data || i < 0 || i >= data.frames.length) return null;
     var im = cache[i];
-    if (!im) { im = cache[i] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/rc-" + ("00" + i).slice(-3) + ".jpg?v=" + ver; }
+    if (!im) { im = cache[i] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/" + CFG[cur].pre + ("00" + i).slice(-3) + ".jpg?v=" + ver; }
     return im.complete && im.naturalWidth ? im : null;
   }
   // Keep about 20 frames around the scope decoded; drop the rest so memory stays small on old phones.
@@ -47,7 +64,13 @@
     for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
   }
 
-  function active(st) { return !!(on() && st.routeId === "colon" && !st.retro && data); }
+  // OGD: real frames only in cases with no drawn lesion (a drawn erosion on a real normal oesophagus looks fake).
+  function active(st) {
+    var c = CFG[st.routeId], d = D[st.routeId];
+    if (!on() || !c || !d || st.retro) return false;
+    if (st.routeId === "ogd" && st.findings && st.findings.length) return false;
+    return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
+  }
 
   // One frame: its lumen centre (fx, fy of the image) goes to screen point (px, py), turned by tq, size S.
   function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
@@ -63,7 +86,8 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
-      var segs = M.ROUTES.colon.segments, u = idxAt(data, segs, st.s), n = data.frames.length;
+      var rc = CFG[st.routeId]; pick(st.routeId);
+      var segs = M.ROUTES[st.routeId].segments, u = idxAt(data, segs, st.s, rc.rev, rc.alias), n = data.frames.length;
       // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
       var i = Math.floor(u), j = Math.min(i + 1, n - 1);
       while (i > 0 && data.frames[i].clear === false) i--;
@@ -84,16 +108,17 @@
       var prev = st.vidRot == null ? tq : st.vidRot, dq = Math.atan2(Math.sin(tq - prev), Math.cos(tq - prev));
       tq = st.vidRot = prev + dq * 0.18;
       ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-      // Frame i+1 is nearer the anus: the scope is between them. Going in grows both and fades i+1 out.
-      if (b) drawFrame(ctx, b, data.frames[j], px, py, tq, S0 * (1.1 + 0.12 * (1 - f)), cx, cy, R);
-      // A short dissolve in the middle of each step: a real video never shows two frames for long.
-      var w = Math.max(0, Math.min(1, (f - 0.35) / 0.3)); w = w * w * (3 - 2 * w);
-      if (a) { ctx.globalAlpha = b ? 1 - w : 1; drawFrame(ctx, a, data.frames[i], px, py, tq, S0 * (1.1 - 0.12 * f), cx, cy, R); ctx.globalAlpha = 1; }
+      // p runs 0 to 1 as the scope goes in from the shallower frame to the deeper one; the deeper frame grows to full
+      // size as it is reached, the shallower one keeps growing as it is left behind and dissolves away.
+      var p = rc.rev ? 1 - f : f, deep = rc.rev ? a : b, shal = rc.rev ? b : a, fd = data.frames[rc.rev ? i : j], fs = data.frames[rc.rev ? j : i];
+      var w = Math.max(0, Math.min(1, (p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
+      if (shal) drawFrame(ctx, shal, fs, px, py, tq, S0 * (1.1 + 0.12 * p), cx, cy, R);
+      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, fd, px, py, tq, S0 * (0.98 + 0.12 * p), cx, cy, R); ctx.globalAlpha = 1; }
       return true;
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt, use: function (d) { data = d; } };
+  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt, use: function (d, route) { D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
