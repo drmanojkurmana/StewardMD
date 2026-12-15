@@ -3508,6 +3508,10 @@ export async function aiDraft(ctx, projectId, body) {
       "Cite 10 to 20 verified PubMed references in Introduction and Discussion when provided below. Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
+    const needResultsInPrompt = !reqSecSet || reqSecSet.has("results");
+    const promptSavedResults = (savedResults && !(isMeta && tokens.length && !input.savedResults))
+      ? (needResultsInPrompt ? savedResults : asText(savedResults, 3500))
+      : "";
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
@@ -3530,11 +3534,11 @@ export async function aiDraft(ctx, projectId, body) {
       (runN != null ? "\nTotal pooled participants across analysed trials: " + runN : "") +
       (heterogeneityNote ? "\n" + heterogeneityNote : "") +
       (sensCtx.summaryText ? "\n" + sensCtx.summaryText : "") +
-      (mcContext ? "\nCohort variable summary:\n" + mcContext : "") +
+      (mcContext && (needResultsInPrompt || !promptSavedResults) ? "\nCohort variable summary:\n" + mcContext : "") +
       (datasetSourceLine ? "\nDataset source (cite using its [@key]):\n" + datasetSourceLine : "") +
       (notes ? "\nAdditional study notes: " + notes : "") +
       "\nAllowed result tokens (use these exact strings, do not invent numbers): " + (tokens.join(", ") || "(none saved yet)") +
-      (savedResults && !(isMeta && tokens.length && !input.savedResults) ? "\nPrimary statistical analysis outputs:\n" + savedResults : "") +
+      (promptSavedResults ? "\nPrimary statistical analysis outputs:\n" + promptSavedResults : "") +
       (studyList ? "\nExtracted included studies (cite by [@key]):\n" + studyList : "") +
       (otherIncludedList ? "\nAdditional included records in review (cite by [@key]):\n" + otherIncludedList : "") +
       (backgroundList ? "\nVerified PubMed background references for Introduction/Discussion (cite by [@key]):\n" + backgroundList : "");

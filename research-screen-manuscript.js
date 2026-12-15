@@ -3612,7 +3612,7 @@
       var hasMcOrLargeRes = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1000));
       var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
       var pass1Payload = isSplitWhole
-        ? es5Extend(input, { sectionIds: hasMcOrLargeRes ? ["abstract", "introduction", "methods"] : ["abstract", "methods", "results"] })
+        ? es5Extend(input, hasMcOrLargeRes ? { sectionIds: ["abstract", "methods"], fetchBackgroundRefs: false } : { sectionIds: ["abstract", "methods", "results"] })
         : input;
 
       function mergeDraftPassInto(targetRes, nextRes) {
@@ -3666,16 +3666,19 @@
           if (cid1 && String(secs1[c1].text || "").trim()) present1[cid1] = true;
         }
 
-        function buildFollowPassInput(secIds, withBgRefs) {
+        function buildFollowPassInput(secIds, withBgRefs, sourceRes) {
           var fp = es5Extend(input, {
             sectionIds: secIds
           });
+          var srcDraft = sourceRes ? (sourceRes.draft || sourceRes) : d1;
           fp.fetchBackgroundRefs = false;
           if (withBgRefs) {
-            if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
+            if (srcDraft && Array.isArray(srcDraft.backgroundRefs) && srcDraft.backgroundRefs.length) {
+              fp.backgroundRefs = srcDraft.backgroundRefs;
+            } else if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
               fp.backgroundRefs = d1.backgroundRefs;
-            } else if (d1 && Array.isArray(d1.references) && d1.references.length) {
-              fp.backgroundRefs = d1.references.filter(function (rf) { return rf && !rf.studyId; });
+            } else if (srcDraft && Array.isArray(srcDraft.references) && srcDraft.references.length) {
+              fp.backgroundRefs = srcDraft.references.filter(function (rf) { return rf && !rf.studyId; });
             }
           } else {
             fp.backgroundRefs = [];
@@ -3686,11 +3689,26 @@
         var pass2Promise;
         if (isSplitWhole && hasMcOrLargeRes) {
           var pChain = Promise.resolve(res);
+          if (!present1.introduction) {
+            pChain = pChain.then(function (acc) {
+              var introIn = es5Extend(input, { sectionIds: ["introduction"], fetchBackgroundRefs: true });
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: introIn
+              }).then(function (resI) {
+                var di = resI && (resI.draft || resI);
+                if (di && Array.isArray(di.backgroundRefs) && di.backgroundRefs.length && d1) {
+                  d1.backgroundRefs = di.backgroundRefs;
+                }
+                return mergeDraftPassInto(acc, resI);
+              });
+            });
+          }
           if (!present1.results) {
             pChain = pChain.then(function (acc) {
               return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
                 task: "manuscript_draft",
-                input: buildFollowPassInput(["results"], false)
+                input: buildFollowPassInput(["results"], false, acc)
               }).then(function (resR) { return mergeDraftPassInto(acc, resR); });
             });
           }
@@ -3698,7 +3716,7 @@
             pChain = pChain.then(function (acc) {
               return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
                 task: "manuscript_draft",
-                input: buildFollowPassInput(["discussion", "declarations"], true)
+                input: buildFollowPassInput(["discussion", "declarations"], true, acc)
               }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
             });
           }
