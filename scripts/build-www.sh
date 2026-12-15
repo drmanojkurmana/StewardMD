@@ -115,6 +115,8 @@ if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/cel
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
 if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp assets/kb-real-images/* "$WWW/assets/kb-real-images/" 2>/dev/null || true; fi
+# Endoscopy Lab real mucosa textures (tiles made from HyperKvasir photos, CC BY 4.0; credits in assets/endolab/CREDITS.md)
+if [ -d assets/endolab ]; then mkdir -p "$WWW/assets/endolab"; cp assets/endolab/* "$WWW/assets/endolab/" 2>/dev/null || true; fi
 # Learn-ECG atlas images (bundled ECGs for kardiox-content-pack.js lessons)
 # Learn-ECG atlas images (~182 MB, 1,007 lessons) are intentionally NOT bundled — that would
 # bloat the native download. They are served on-demand from Pages (stewardmd.in/assets/kardiox-learn);
