@@ -44,10 +44,18 @@ html:not(.no-native-feel) :is(.pn-root, .pn-root *, :where(#pnBuddy, #pnBuddy *)
 /* select is deliberately not here: the form-field rule below re-enables it, and the a[href] argument would
  * outrank that rule on specificity, leaving every dropdown unselectable. Its touch-action comes from there. */
 html:not(.no-native-feel) :is(button, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="menuitem"], [data-act], label, summary, a[href]) {
-  touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* No double-tap zoom on controls and fields, at ZERO specificity (:where) so a control's own touch-action
+ * always wins. As a normal-specificity rule this overrode the swipe "Start war" button's pan-y (and every
+ * slider, sheet handle and drag row's own touch-action) with manipulation, so Android Chrome took the
+ * horizontal drag as a browser gesture and fired pointercancel mid-swipe: the button never committed on
+ * Android (owner 2026-12-15). iOS fires no such cancel, which is why it only showed on Android. */
+:where(html:not(.no-native-feel)) :where(button, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="menuitem"], [data-act], label, summary, a[href], input, textarea, select, [contenteditable]) {
+  touch-action: manipulation;
 }
 
 /* Images and icons are not draggable or long-press-saveable chrome. */
@@ -61,7 +69,6 @@ html:not(.no-native-feel) :is(input, textarea, [contenteditable], [contenteditab
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
-  touch-action: manipulation;
 }
 
 /* Calm focus: text-entry fields, selects and contenteditable never draw a focus outline or box-shadow ring.

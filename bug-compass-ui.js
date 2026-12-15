@@ -3382,7 +3382,9 @@
     "@supports (transition-timing-function:linear(0,1)){.bc,.bc-dlg{--bc-spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);--bc-spring-snappy:linear(0,0.012,0.048 2.2%,0.188 4.8%,0.779 11.9%,0.985 15.8%,1.069 19.3%,1.091 22.1%,1.079 25.8%,1.018 33.4%,0.992 39.6%,0.99 45%,1.001 60%,1)}}",
     ".bc{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));min-width:0;max-width:100%;position:relative}",
     ".bc *,.bc-dlg *{box-sizing:border-box}",
-    ".bc button,.bc [role='button'],.bc-dlg button,.bc-dlg [role='button']{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}",
+    /* :where() = zero specificity, so .bc-swipe (pan-y) and the sheet grab/head (none) keep their own touch-action;
+       at (0,1,1) this rule made them "manipulation" and Android cancelled every drag (owner 2026-12-15). */
+    ":where(.bc,.bc-dlg) :where(button,[role='button']){touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}",
     ".bc button:focus-visible,[data-bc]:focus-visible,.bc-dlg button:focus-visible,.bc-intro-track:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
     ".bc-main-shell{display:flex;flex-direction:column;gap:12px}",
     ".bc-stage{display:flex;flex-direction:column;gap:12px}",
