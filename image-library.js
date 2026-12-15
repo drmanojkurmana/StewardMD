@@ -108,18 +108,18 @@
   // spellings and accents differ between a picture and its page ("Hypokalemic" / "Hypokalaemic", "Behcet" / "Behçet")
   function kindWords(s) {
     var t = String(s || ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
-    return topicWords(t.replace(/\([^)]*\)/g, " ")).map(function (w) {
-      return w.replace(/ae|oe/g, "e").replace(/([^aeiou])our$/, "$1or").replace(/is(e|ed|ing|ation)$/, "iz$1");
-    });
+    return topicWords(t.replace(/\([^)]*\)/g, " ")).map(kindNorm);
   }
+  function kindNorm(w) { return String(w).replace(/ae|oe/g, "e").replace(/([^aeiou])our$/, "$1or").replace(/is(e|ed|ing|ation)$/, "iz$1"); }
   function headWord(name) {
     var w = kindWords(name), h = w.length ? w[w.length - 1] : "";
     return h.length < 3 || /^(?:\d+|[ivx]+|type|stage|grade|class)$/.test(h) ? "" : h;   // "Diabetes mellitus type 2": no head
   }
   function foreignHead(text, own, head) {
     if (!head) return false;
-    var mine = {}; (own || []).forEach(function (w) { mine[w] = 1; });
-    var n = (own || []).length;
+    own = (own || []).map(kindNorm);
+    var mine = {}; own.forEach(function (w) { mine[w] = 1; });
+    var n = own.length;
     return String(text || "").split(/[,:;()\[\]|]+|\s[-\u2013\u2014]\s/).some(function (seg) {
       var w = kindWords(seg);
       for (var i = 0; i < w.length; i++) {
