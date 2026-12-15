@@ -1,4 +1,4 @@
-/* endolab-render.js - Endoscopy Lab: draws the endoscopic view on a 2D canvas. ES5, no images, no libraries.
+/* endolab-render.js - Endoscopy Lab: draws the endoscopic view on a 2D canvas. ES5, no libraries.
    window.ENDOLAB_RENDER = { draw(ctx, st, opts), drawOverlay(ctx, st, opts), drawDrill(ctx, q, size, opts), drillState(q) }.
    draw is the full 2D view (used when WebGL is not available or the 3D view is off); drawOverlay is the layer over
    the 3D view from endolab-gl.js.
@@ -263,14 +263,162 @@
     }
   }
 
+  /* ---------- lesion decals (lazy PNG patches over real video frames) ---------- */
+  var decals = null, decalsLoading = false, decalCache = {};
+  function assetVer() { return (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || ""; }
+  function loadDecals() {
+    if (decals || decalsLoading || typeof G.fetch !== "function") return;
+    decalsLoading = true;
+    var v = assetVer();
+    G.fetch("/assets/endolab/decals.json" + (v ? "?v=" + v : ""))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && typeof d === "object") decals = d; }, function () {})
+      .then(function () { decalsLoading = false; });
+  }
+  function decalEntry(file) {
+    if (!file) return null;
+    var e = decalCache[file];
+    if (!e) {
+      if (typeof G.Image !== "function") return null;
+      var im = new G.Image(), v = assetVer();
+      im.decoding = "async";
+      im.src = "/assets/endolab/" + file + (v ? "?v=" + v : "");
+      e = decalCache[file] = { im: im, mean: null, srcData: null, tintCv: null, tintCtx: null, tintData: null, lastKey: "", prepFailed: false };
+    }
+    return e.im && e.im.complete && e.im.naturalWidth ? e : null;
+  }
+  function selectDecal(st, f) {
+    if (!decals) { loadDecals(); return null; }
+    var list, i, pool, pick;
+    if (f.kind === "polyp") {
+      list = decals.polyp;
+      if (!list || !list.length) return null;
+      pool = [];
+      for (i = 0; i < list.length; i++) if (list[i].paris === f.cls) pool.push(list[i]);
+      if (!pool.length) return null;
+      pick = pool[0];
+      if (pool.length > 1) {
+        var bestD = 1e9, sz = f.sizeMm || 8;
+        for (i = 0; i < pool.length; i++) {
+          var d = Math.abs((pool[i].sizeMm || 8) - sz);
+          if (d < bestD) { bestD = d; pick = pool[i]; }
+        }
+      }
+      return pick;
+    }
+    if (f.kind === "esoph") {
+      list = decals[(f.cls === "C" || f.cls === "D") ? "la-cd" : "la-ab"];
+      if (!list || !list.length) return null;
+      pool = [];
+      for (i = 0; i < list.length; i++) if (list[i].grade === f.cls) pool.push(list[i]);
+      if (!pool.length) pool = list;
+      return pool[Math.floor(hash((st.seed || 1) * 7 + (f.clock || 0) * 3 + (f.at || 0)) * pool.length) % pool.length];
+    }
+    if (f.kind === "ulcer") {
+      list = decals.ulcer;
+      if (!list || !list.length) return null;
+      return list[Math.floor(hash((st.seed || 1) * 11 + (f.at || 0)) * list.length) % list.length];
+    }
+    return null;
+  }
+  function pickDecal(st, f) {
+    var meta = selectDecal(st, f);
+    return meta ? decalEntry(meta.file) : null;
+  }
+  function prepDecal(e) {
+    if (e.srcData) return true;
+    if (e.prepFailed || !G.document || !G.document.createElement) return false;
+    var im = e.im, pw = im.naturalWidth || im.width, ph = im.naturalHeight || im.height;
+    if (!pw || !ph) return false;
+    try {
+      var sc = G.document.createElement("canvas"); sc.width = pw; sc.height = ph;
+      var sctx = sc.getContext && sc.getContext("2d");
+      if (!sctx) { e.prepFailed = true; return false; }
+      sctx.drawImage(im, 0, 0, pw, ph);
+      var sd = sctx.getImageData(0, 0, pw, ph);
+      var d = sd.data, sr = 0, sg = 0, sb = 0, cnt = 0;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] >= 64) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++; }
+      e.srcData = sd;
+      e.mean = cnt ? [sr / cnt, sg / cnt, sb / cnt] : [190, 120, 110];
+      e.tintCv = G.document.createElement("canvas"); e.tintCv.width = pw; e.tintCv.height = ph;
+      e.tintCtx = e.tintCv.getContext("2d");
+      e.tintData = e.tintCtx ? e.tintCtx.createImageData(pw, ph) : null;
+      return !!e.tintData;
+    } catch (err) { e.prepFailed = true; return false; }
+  }
+  function sampleSpot(ctx, qx, qy, size, cx, cy, R) {
+    if (typeof ctx.getImageData !== "function" || !ctx.canvas) return null;
+    var W = ctx.canvas.width, H = ctx.canvas.height;
+    if (!W || !H) return null;
+    var sr = Math.max(10, Math.min(40, Math.round(size * 1.15)));
+    var x0 = Math.max(0, Math.floor(qx - sr)), y0 = Math.max(0, Math.floor(qy - sr));
+    var x1 = Math.min(W, Math.ceil(qx + sr)), y1 = Math.min(H, Math.ceil(qy + sr));
+    var sw = x1 - x0, sh = y1 - y0;
+    if (sw < 2 || sh < 2) return null;
+    var imgd = null;
+    try { imgd = ctx.getImageData(x0, y0, sw, sh); } catch (err) { return null; }
+    if (!imgd || !imgd.data || !imgd.data.length) return null;
+    var data = imgd.data, r2 = (R * 0.92) * (R * 0.92), tr = 0, tg = 0, tb = 0, n = 0;
+    for (var py = 0; py < sh; py += 2) {
+      var wy = y0 + py - cy;
+      for (var px = 0; px < sw; px += 2) {
+        var wx = x0 + px - cx;
+        if (wx * wx + wy * wy > r2) continue;
+        var o = (py * sw + px) * 4, r = data[o], g = data[o + 1], b = data[o + 2];
+        if (data[o + 3] < 128 || r + g + b < 36) continue;
+        tr += r; tg += g; tb += b; n++;
+      }
+    }
+    return n >= 8 ? [tr / n, tg / n, tb / n] : null;
+  }
+  function clampGain(v) { return v < 0.75 ? 0.75 : (v > 1.25 ? 1.25 : v); }
+  function tintPatch(e, fm) {
+    if (!prepDecal(e)) return e.im;
+    var gr = Math.round(clampGain(fm[0] / Math.max(16, e.mean[0])) * 40) / 40;
+    var gg = Math.round(clampGain(fm[1] / Math.max(16, e.mean[1])) * 40) / 40;
+    var gb = Math.round(clampGain(fm[2] / Math.max(16, e.mean[2])) * 40) / 40;
+    var key = gr + "," + gg + "," + gb;
+    if (e.lastKey !== key) {
+      e.lastKey = key;
+      var src = e.srcData.data, dst = e.tintData.data;
+      for (var i = 0; i < src.length; i += 4) {
+        var a = src[i + 3];
+        if (!a) { dst[i] = dst[i + 1] = dst[i + 2] = dst[i + 3] = 0; continue; }
+        var r = src[i] * gr, g = src[i + 1] * gg, b = src[i + 2] * gb;
+        dst[i] = r > 255 ? 255 : r | 0; dst[i + 1] = g > 255 ? 255 : g | 0; dst[i + 2] = b > 255 ? 255 : b | 0; dst[i + 3] = a;
+      }
+      e.tintCtx.putImageData(e.tintData, 0, 0);
+    }
+    return e.tintCv;
+  }
+  function drawDecal(ctx, e, f, q, size, ang, cx, cy, R) {
+    var im = e.im, pw = im.naturalWidth || im.width || 256, ph = im.naturalHeight || im.height || 256;
+    var fm = sampleSpot(ctx, q.x, q.y, size, cx, cy, R);
+    var src = fm ? tintPatch(e, fm) : im;
+    var sc = (size * 2.5) / Math.min(pw, ph), dw = pw * sc, dh = ph * sc;
+    var oy = (f.cls === "Ip" || f.cls === "Isp") ? size * 0.15 : 0;
+    ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
+    ctx.drawImage(src, -dw / 2, -dh / 2 + oy, dw, dh);
+  }
+
   /* ---------- findings ---------- */
-  function drawFindings(ctx, st, cx, cy, R, now, force) {
+  function drawFindings(ctx, st, cx, cy, R, now, force, real) {
     for (var i = st.findings.length - 1; i >= 0; i--) {
       var f = st.findings[i];
       if (!force && !M.findingVisible(st, f)) {
         // A lesion not "in view" for marking is still drawn faintly at a distance so the eye can catch it, unless hidden.
         if (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9 || st.retro) continue;
         if (f.kind === "esoph" && (38.9 - st.s > 7 || 38.9 - st.s < 0.4)) continue;
+      }
+      var decal = real ? pickDecal(st, f) : null;
+      if (decal) {
+        var pe = M.project(st, f.at, f.clock, f.kind === "esoph" ? 1 : 0.96); if (!pe || !pe.onScreen) continue;
+        var se = M.findingRadius(st, f, pe) * R, qe = toPx(pe, cx, cy, R);
+        var ce = M.ringCentre(st, pe.z), ae = Math.atan2(pe.y - ce.y, pe.x - ce.x);
+        var dimE = f.kind === "esoph" ? 0 : M.obscured(st, f.at);
+        var al = f.kind === "esoph" ? Math.max(0.3, light(pe.z) * 1.2) : Math.max(0.15, light(pe.z) * 1.15 * (1 - dimE * 0.7));
+        ctx.save(); ctx.globalAlpha = al; drawDecal(ctx, decal, f, qe, se, ae, cx, cy, R); ctx.restore();
+        continue;
       }
       if (f.kind === "esoph") { ctx.save(); ctx.globalAlpha = Math.max(0.3, light(38.9 - st.s) * 1.2); drawEsoph(ctx, st, f, cx, cy, R); ctx.restore(); continue; }
       var p = M.project(st, f.at, f.clock, 0.96); if (!p || !p.onScreen) continue;
@@ -560,7 +708,7 @@
         drawFoam(ctx, st, cx, cy, R);
         drawResidue(ctx, st, cx, cy, R);
       }
-      drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
+      drawFindings(ctx, st, cx, cy, R, now, !!opts.force, real);
     }
     drawOverlays(ctx, st, cx, cy, R, now, false, "full", real);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
@@ -604,7 +752,7 @@
   }
   function drawDrill(ctx, q, opts) { var st = drillState(q); draw(ctx, st, { now: (opts && opts.now) || 0, force: true }); return st; }
 
-  var API = { draw: draw, drawOverlay: drawOverlay, drawDrill: drawDrill, drillState: drillState, _light: light };
+  var API = { draw: draw, drawOverlay: drawOverlay, drawDrill: drawDrill, drillState: drillState, useDecals: function (d) { decals = d; decalCache = {}; }, _light: light };
   G.ENDOLAB_RENDER = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
