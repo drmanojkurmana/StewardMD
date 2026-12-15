@@ -74,8 +74,8 @@
   function oncoBookOn() { return lget(KEY_KB_ONCO) === "1"; }
   function setOncoBook(on) { if (on) lset(KEY_KB_ONCO, "1"); else lrem(KEY_KB_ONCO); return oncoBookOn(); }
   function bookVecOn() { return lget(KEY_BOOK_VEC) === "1"; }
-  // Same rule as kb/ai/maik-lite-kb-store.js guideOn(): an explicit switch wins, else it follows MAiK Clinical.
-  function guideBookOn() { var v = lget(KEY_KB_GUIDE); return v === "1" || (v !== "0" && lget("stewardmd.maikPack") === "maik-clinical"); }
+  // Same rule as kb/ai/maik-lite-kb-store.js guideOn(): an explicit switch wins, else it follows MAiK Clinical and Clinical Kompact V1.
+  function guideBookOn() { var v = lget(KEY_KB_GUIDE); return v === "1" || (v !== "0" && /^(maik-clinical|clinical-kompact-v1)$/.test(lget("stewardmd.maikPack") || "")); }
   function setGuideBook(on) { lset(KEY_KB_GUIDE, on ? "1" : "0"); return guideBookOn(); }
   function setBookVec(on) { if (on) lset(KEY_BOOK_VEC, "1"); else lrem(KEY_BOOK_VEC); return bookVecOn(); }
   function searchPackReady() {
@@ -1481,7 +1481,7 @@
         (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
         choice("guide", "Standard + cancer notes + guidelines and textbooks",
           "Adds Indian and international guidelines plus CMDT, DeVita, Nelson and API, searched by words and by meaning. About " +
-          guideMB() + " MB" + ((KB && KB.NATIVE) ? " including its search data" : " plus " + GUIDE_VEC_MB + " MB search data") + ". Chosen automatically with MAiK Clinical. Applies after you restart the app.") +
+          guideMB() + " MB" + ((KB && KB.NATIVE) ? " including its search data" : " plus " + GUIDE_VEC_MB + " MB search data") + ". Chosen automatically with MAiK Clinical and Clinical Kompact V1. Applies after you restart the app.") +
         (level === "guide" ? guideLines : "") +
       '</div>';
   }

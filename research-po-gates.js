@@ -195,6 +195,55 @@
     return line.slice(sentLo, sentHi);
   }
 
+  var PHI_CLINICAL_NON_NAMES = (function () {
+    var list = [
+      "a", "across", "acute", "admission", "admitted", "adult", "adults", "after",
+      "against", "age", "albumin", "among", "an", "anaemia", "analysis", "and",
+      "anemia", "association", "at", "audit", "baseline", "bedside", "before",
+      "between", "biomarker", "biomarkers", "blood", "body", "by", "cancer",
+      "cardiac", "care", "case", "cases", "characteristics", "chart", "chronic",
+      "clearance", "clinical", "cohort", "committee", "comparison", "complete",
+      "concentration", "condition", "confidentiality", "confounding", "congestion",
+      "consent", "control", "controls", "count", "course", "creatinine",
+      "critical", "cross", "data", "death", "deaths", "demographic", "department",
+      "design", "diabetes", "diagnosed", "diagnosis", "diagnostic", "diastolic",
+      "discharged", "disease", "disorders", "duration", "during", "effect",
+      "ejection", "electrolyte", "eligible", "enrolled", "enrolment", "ethics",
+      "event", "events", "evidence", "examination", "excluded", "exposed",
+      "exposure", "factor", "factors", "failure", "findings", "follow",
+      "followup", "for", "fraction", "from", "general", "global", "group",
+      "groups", "guide", "guideline", "guidelines", "heart", "hospital",
+      "hypertension", "in", "incidence", "included", "index", "info",
+      "information", "inpatient", "intensive", "intervention", "interventions",
+      "into", "kidney", "lactate", "left", "level", "levels", "liver",
+      "logistic", "long", "lung", "markers", "master", "mean", "measure",
+      "measures", "median", "medical", "medicine", "meta", "method", "methods",
+      "model", "models", "months", "mortality", "multivariable", "national",
+      "negative", "observational", "of", "on", "or", "original", "outcome",
+      "outcomes", "outpatient", "overall", "participant", "participants",
+      "patient", "patients", "per", "percentage", "phosphokinase", "platelets",
+      "population", "positive", "post", "predictive", "predictor", "predictors",
+      "prevalence", "primary", "procalcitonin", "prospective", "protocol",
+      "public", "pulmonary", "quality", "randomised", "randomized", "range",
+      "rate", "ratio", "ratios", "receiver", "recorded", "reference",
+      "regression", "related", "relationship", "relative", "renal", "report",
+      "research", "response", "results", "retrospective", "review", "risk",
+      "sample", "scale", "score", "scores", "screening", "secondary",
+      "sectional", "sepsis", "serum", "setting", "severity", "sex", "sheet",
+      "shock", "signs", "sleep", "smoking", "sodium", "stage", "statistical",
+      "status", "stroke", "studies", "study", "subgroup", "subgroups",
+      "summary", "surgery", "survival", "syndrome", "systematic", "systolic",
+      "table", "tertiary", "test", "tests", "the", "therapy", "thesis", "this",
+      "through", "time", "to", "total", "treatment", "trial", "trials", "type",
+      "unadjusted", "under", "unexposed", "unit", "university", "using",
+      "value", "values", "variable", "variables", "ventricular", "versus",
+      "visual", "with", "within", "without", "workup", "years"
+    ];
+    var m = {};
+    for (var i = 0; i < list.length; i++) m[list[i]] = 1;
+    return m;
+  })();
+
   function phiValidNameNearLabel(m, text) {
     var phrase = m[0];
     if (/\s+(?:Patient|Patients)$/i.test(phrase)) return false;
@@ -202,6 +251,12 @@
       var rest = phrase.replace(/^(?:Patient|Patients)\s+/i, "").trim().split(/\s+/);
       if (rest.length < 2) return false;
     }
+    var wList = phrase.toLowerCase().split(/\s+/);
+    var nonStop = 0;
+    for (var wi = 0; wi < wList.length; wi++) {
+      if (!PHI_CLINICAL_NON_NAMES[wList[wi]]) nonStop++;
+    }
+    if (nonStop < 2) return false;
     var end = m.index + phrase.length;
     if (!phiNear(text, m.index, end, PHI_PATIENT_RE)) return false;
     return PHI_PATIENT_RE.test(phiSameLineSentence(text, m.index, end));
