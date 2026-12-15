@@ -224,6 +224,23 @@
       { id: "ao", name: "Appendiceal orifice", at: 91.2, near: 0.3, far: 4.5, centred: false }
     ]
   };
+  /* Saliva in the oesophagus, fixed to the wall. FOAM: patches of fine white froth just below the upper sphincter (as in
+     real video: a carpet of tiny bubbles round the lumen), drawn as part of the 3D wall; hl is the half length in cm,
+     hw the half width in clock hours. SALIVA: clusters of larger clear bubbles further down, drawn on the 2D layer.
+     Each has an amount in the state (st.froth, st.bubbles) that suction near the tip takes away, and a wash thins. */
+  var FOAM = [{ at: 20.0, clock: 6, hl: 1.1, hw: 3.2 }, { at: 21.2, clock: 10.5, hl: 0.9, hw: 2.4 }, { at: 21.9, clock: 2, hl: 1.0, hw: 2.6 }, { at: 23.6, clock: 7.5, hl: 0.7, hw: 1.8 }];
+  var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
+  function salivaStep(st, suction, wash, dt) {
+    function clear(list, amt) {
+      for (var i = 0; i < list.length; i++) {
+        var z = list[i].at - st.s;
+        if (suction && z > -0.5 && z < 3.5) amt[i] = Math.max(0, amt[i] - dt * 0.5 * (1.15 - z / 3.5));
+        if (wash && z > -0.5 && z < 5) amt[i] = Math.max(0, amt[i] - dt * 0.15);
+      }
+    }
+    if (st.froth) clear(FOAM, st.froth);
+    if (st.bubbles) clear(SALIVA, st.bubbles);
+  }
   function landmarkById(routeId, id) { var l = LANDMARKS[routeId]; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
 
   /* ---------- cases ---------- */
@@ -320,6 +337,11 @@
       st.residue = { right: 0.55, transverse: 0.55, left: 0.55 };
     }
     if (c.blood) st.bloodLake = 0.8;
+    if (route.id === "ogd") {
+      var r2 = rng((seed || 1) * 7 + 1);
+      st.froth = FOAM.map(function (f, i) { return i === 0 ? 1 : 0.55 + 0.45 * r2(); });
+      st.bubbles = SALIVA.map(function () { return 1; });
+    }
     return st;
   }
   function route(st) { return ROUTES[st.routeId]; }
@@ -477,6 +499,8 @@
     st.contact = lerp(st.contact, contact, clamp(dt * 8, 0, 1));
     if (st.contact > 0.5) st.wallTime += dt;
     lensStep(st, !!input.wash, dt);
+    st.suctioning = input.suction ? 1 : Math.max(0, (st.suctioning || 0) - dt * 3);
+    salivaStep(st, !!input.suction, !!input.wash, dt);
     st.maxLoop = Math.max(st.maxLoop, st.loop);
     st.maxS = Math.max(st.maxS, st.s);
 
@@ -675,7 +699,7 @@
     findingVisible: findingVisible, findingRadius: findingRadius, landmarkVisible: landmarkVisible, visibleLandmarks: visibleLandmarks,
     obscured: obscured, lookDir: lookDir, coverage: coverage, withdrawalMinutes: withdrawalMinutes,
     score: score, schemeClass: schemeClass, sizeBucket: sizeBucket, polypPlan: polypPlan, bbpsTotal: bbpsTotal, bbpsAdequate: bbpsAdequate,
-    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById, lensStep: lensStep
+    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById, lensStep: lensStep, FOAM: FOAM, SALIVA: SALIVA, salivaStep: salivaStep
   };
   G.ENDOLAB_MODEL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

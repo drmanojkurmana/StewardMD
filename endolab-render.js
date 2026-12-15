@@ -435,19 +435,31 @@
   /* Saliva on the oesophageal wall: frothy clusters of small bubbles fixed to the wall (so they come towards you as
      you advance), mostly on the dependent side. Each bubble is clear with a thin bright rim, a sharp glint towards the
      light and a faint shadow on the far side. */
-  var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
+  /* Bubbles drift slowly on the wet wall and pop: each lasts a while of its own, and suction near the tip pops the
+     cluster's bubbles one by one (the model's st.bubbles amount); a popping bubble flashes as a widening ring. */
   function drawSaliva(ctx, st, cx, cy, R) {
     // Seen through a fogged or smeared lens the bubbles blur away with the wall behind them.
     var fogged = st.lens ? Math.min(1, Math.max(st.lens.fog * 1.5, st.lens.smear * 0.6, st.lens.wet * 0.7)) : 0; if (fogged > 0.98) return;
-    for (var c = 0; c < SALIVA.length; c++) {
-      var cl = SALIVA[c], z = cl.at - st.s; if (z < 0.4 || z > 9) continue;
+    var SAL = M.SALIVA, t = st.t || 0;
+    for (var c = 0; c < SAL.length; c++) {
+      var cl = SAL[c], z = cl.at - st.s, amt = st.bubbles ? st.bubbles[c] : 0; if (z < 0.4 || z > 9 || amt <= 0) continue;
       var p = M.project(st, cl.at, cl.clock, 0.97); if (!p || !p.onScreen) continue;
       var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4)) * (1 - fogged);
       var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
       ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2); ctx.globalAlpha = fade;
+      var keep = cl.n * amt;
       for (var i = 0; i < cl.n; i++) {
         var hx = (hash(c * 31 + i * 7.3) - 0.5) * unit * 7, hy = (hash(c * 17 + i * 3.9) - 0.5) * unit * 2.6;
+        hx += unit * 0.8 * Math.sin(t * 0.021 + i * 1.7); hy += unit * 0.5 * Math.sin(t * 0.03 + i) + unit * Math.min(1.2, t * 0.0015);
         var br = unit * (0.35 + Math.pow(hash(c * 5 + i * 11.1), 2) * 1.1);
+        var tp = 60 + hash(c * 13 + i * 5.1) * 700, pop = (t - tp) / 1.2;   // its own pop time, in sim seconds
+        if (i >= keep) pop = Math.max(pop, 1 - (i - keep));                    // suction takes the last ones first
+        if (pop >= 1) continue;
+        if (pop > 0) {
+          ctx.strokeStyle = "rgba(255,250,250," + (0.6 * (1 - pop)) + ")"; ctx.lineWidth = Math.max(0.5, br * 0.1);
+          ctx.beginPath(); ctx.arc(hx, hy, br * (1 + pop * 0.9), 0, Math.PI * 2); ctx.stroke();
+          continue;
+        }
         ctx.fillStyle = "rgba(255,240,240,0.10)"; ctx.beginPath(); ctx.arc(hx, hy, br, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "rgba(255,250,250,0.55)"; ctx.lineWidth = Math.max(0.6, br * 0.14); ctx.stroke();
         ctx.strokeStyle = "rgba(90,20,25,0.25)"; ctx.lineWidth = Math.max(0.5, br * 0.12);
@@ -456,6 +468,21 @@
       }
       ctx.restore();
     }
+  }
+  /* Foam in the full 2D view (the 3D view draws it as part of the wall): white froth speckled over each patch. */
+  function drawFoam(ctx, st, cx, cy, R) {
+    if (!st.froth) return;
+    ctx.save();
+    for (var k = 0; k < M.FOAM.length; k++) {
+      var fp = M.FOAM[k], a = st.froth[k]; if (a < 0.02 || fp.at - st.s < 0.5 || fp.at - st.s > 8) continue;
+      for (var i = 0; i < 60 * a; i++) {
+        var ps = M.project(st, fp.at + (hash(k * 7 + i * 1.3) - 0.5) * 2 * fp.hl, fp.clock + (hash(k * 3 + i * 2.7) - 0.5) * 2 * fp.hw, 0.99);
+        if (!ps || !ps.onScreen) continue;
+        var q = toPx(ps, cx, cy, R), br = Math.max(0.8, ps.r * R * 0.025 * (0.5 + hash(i + k)));
+        ctx.fillStyle = "rgba(245,238,236," + (0.55 * light(ps.z) + 0.2) + ")"; ctx.beginPath(); ctx.arc(q.x, q.y, br, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
   }
   /* The lens without the 3D camera pass (which does it properly): fog and smear as milky veils, the wet film, and the
      drop's rim. In the full 2D view (refract true) the drop also shows a magnified piece of the picture behind it. */
@@ -498,7 +525,7 @@
       g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
-    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
+    if (st.routeId === "ogd" && st.s < 41 && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
     if (lens) drawLens(ctx, st, cx, cy, R, lens === "full");
     // Vignette and the round endoscope frame.
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
@@ -526,6 +553,7 @@
     else {
       drawTunnel(ctx, st, cx, cy, R, now);
       drawLandmarks(ctx, st, cx, cy, R, now);
+      drawFoam(ctx, st, cx, cy, R);
       drawResidue(ctx, st, cx, cy, R);
       drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
     }
@@ -578,7 +606,7 @@
     st.s = q.kind === "esoph" ? at - 2.1 : at - (q.kind === "polyp" ? 1.25 : 1.5);
     st.reached = false; st.bloodLake = q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib") ? 0.5 : 0;
     if (st.bbps) { st.bbps = { right: 3, transverse: 3, left: 3 }; st.residue = { right: 0, transverse: 0, left: 0 }; }
-    st.clean.oesophagus = 1; st.lens = null;   // a still is a clean photo
+    st.clean.oesophagus = 1; st.lens = null; st.froth = null; st.bubbles = null;   // a still is a clean photo
     var b = M.bendAt(M.ROUTES[st.routeId], st.s + 3);
     st.tipX = b.x; st.tipY = b.y + (q.kind === "esoph" ? 0 : 0.3);   // lumen centred, tip angled a little down at the lesion
     return st;

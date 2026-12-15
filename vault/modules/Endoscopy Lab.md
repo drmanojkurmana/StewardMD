@@ -36,6 +36,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   layer draws milky veils and the drop rim only when the pass did not run (`opts.lens`). Drill stills have no lens.
   Measured on real video1 frames (sharpness relative to clear, after a light blur so grain does not count): fog 3%
   real vs 6% sim, after a flush 7% vs 25%, smear 15% vs 28%; fog keeps its warm colour (chroma 28.6 real, 27.8 sim).
+- **Saliva (`edl6`, 2026-12-15):** `M.FOAM` (four patches of fine foam at 20 to 24 cm, as in real video just below
+  the upper sphincter) is shaded as part of the 3D wall (`uFoamA`/`uFoamB`: two staggered layers of clear bubbles with
+  bright rims and their own glints, a lighter film at a distance); `M.SALIVA` clusters of larger bubbles stay on the 2D
+  layer, drift slowly and pop (each at its own sim time, and one by one under suction). `st.froth` and `st.bubbles` hold
+  what is left; `salivaStep` takes suction within about 3.5 cm ahead (faster nearer) and thins with a wash. The old
+  `clean.oesophagus` hide is gone. Matched to video5a: foam L +12 over the wall (real +9 to +13), contrast about twice
+  the wall's, same chroma, hue a few degrees yellower. Drill stills have none.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

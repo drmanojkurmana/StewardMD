@@ -366,3 +366,31 @@ test('lens: fog on entry clears, a wash leaves a drop that slides off, the wall 
   const f2 = fakeCtx(); R.draw(f2.ctx, st, { now: 10 }); assert.equal(f2.bad(), 0);
   assert.ok(/lens: !st\.gl\.postOk\(\)/.test(read('endolab.js')), 'the 2D lens is used only when the pass did not draw');
 });
+
+test('saliva: foam on the upper oesophagus wall that suction clears, bubbles that drift and pop', () => {
+  const st = M.newState('ogd-photo', 5);
+  assert.equal(st.froth.length, M.FOAM.length); assert.equal(st.bubbles.length, M.SALIVA.length);
+  for (const f of M.FOAM) assert.ok(f.at > 19 && f.at < 25, 'foam sits just below the upper sphincter');
+  // Suction clears the patches just ahead of the tip, not those far down; a wash only thins them.
+  st.s = 19.2; const far = st.froth[3];
+  for (let i = 0; i < 80; i++) M.step(st, { suction: true }, 0.05);
+  assert.ok(st.froth[0] < 0.1 && st.froth[1] < 0.5, 'near foam sucked away ' + st.froth);
+  assert.ok(st.froth[3] > far * 0.5, 'far foam stays ' + st.froth[3]);
+  const st2 = M.newState('ogd-photo', 5); st2.s = 19.2;
+  for (let i = 0; i < 40; i++) M.step(st2, { wash: true }, 0.05);
+  assert.ok(st2.froth[0] > 0.5 && st2.froth[0] < 1, 'wash thins foam a little ' + st2.froth[0]);
+  // The 3D view gets the patches in reach with what is left of each; the shader shades them on the wall.
+  const sc = GL.buildScene(st2, 0);
+  assert.ok(sc.foam.length >= 2 && sc.foam.every((f) => f.a > 0 && f.hl > 0), 'foam patches go to the 3D view');
+  assert.equal(GL.buildScene(st, 0).foam.filter((f) => f.s === M.FOAM[0].at).length, 0, 'a cleared patch is not drawn');
+  assert.ok(/uniform vec4 uFoamA\[4\]; uniform vec4 uFoamB/.test(GL.FS), 'foam is part of the lit wall');
+  assert.equal(GL.buildScene(M.newState('colon-screen', 1), 0).foam.length, 0, 'no saliva foam in the colon');
+  // Bubbles: suction near a cluster pops them; time alone pops them too; the drill still has none.
+  const st3 = M.newState('ogd-photo', 5); st3.s = 21;
+  for (let i = 0; i < 60; i++) M.step(st3, { suction: true }, 0.05);
+  assert.ok(st3.bubbles[0] < 0.2 && st3.bubbles[4] === 1, 'suction pops the near cluster only');
+  const r = read('endolab-render.js');
+  assert.ok(/var tp = 60 \+ hash/.test(r) && /Math\.sin\(t \* 0\.021/.test(r), 'bubbles have their own pop time and drift');
+  const ds = R.drillState(M.drillQuestion(3, 'la')); assert.ok(ds.froth === null && ds.bubbles === null, 'drill stills are clean');
+  for (const t of [0, 200, 900]) { const f = fakeCtx(); const s4 = M.newState('ogd-photo', 2); s4.s = 20; s4.t = t; R.draw(f.ctx, s4, { now: 1 }); R.drawOverlay(f.ctx, s4, { now: 1 }); assert.equal(f.bad(), 0); }
+});

@@ -275,7 +275,18 @@
     var dec = [];
     if (st.retro) buildRetro(st, t, B);
     else buildTube(st, t, opts, B, dec);
-    return { buf: B, decals: dec, retro: !!st.retro };
+    return { buf: B, decals: dec, retro: !!st.retro, foam: st.retro ? [] : foamList(st) };
+  }
+  /* Saliva foam patches in reach, with how much is left of each (suction erodes a patch from its edges). */
+  var NFOAM = 4;
+  function foamList(st) {
+    var out = [];
+    if (!st.froth || st.routeId !== "ogd") return out;
+    for (var i = 0; i < M.FOAM.length && out.length < NFOAM; i++) {
+      var f = M.FOAM[i], a = st.froth[i] || 0, z = f.at - st.s;
+      if (a > 0.02 && z > -1.5 && z < FAR) out.push({ s: f.at, th: clockRad(f.clock), hl: f.hl, hw: f.hw / 12 * TAU, a: a });
+    }
+    return out;
   }
 
   function buildTube(st, t, opts, B, dec) {
@@ -474,6 +485,7 @@
     "uniform vec3 uSq, uGa;",
     "uniform vec3 uL0, uL1;",
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
+    "uniform vec4 uFoamA[4]; uniform vec4 uFoamB;",
     // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
     "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb;",
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
@@ -630,6 +642,25 @@
     "      }",
     "    }",
     "  }",
+    // Saliva foam (real video: a carpet of fine white bubbles round the upper oesophagus). Each patch shrinks from its
+    // ragged edge as its amount falls. Bubbles are small domes with white walls, so each catches its own glint; far
+    // away they merge into a white film.
+    "  if(!obj){ float fo=0.0;",
+    "    for(int i=0;i<4;i++){ vec4 F=uFoamA[i]; float fa= i==0 ? uFoamB.x : (i==1 ? uFoamB.y : (i==2 ? uFoamB.z : uFoamB.w)); if(fa<0.02) continue;",
+    "      float dth=mod(th-F.y+PI,TAU)-PI; float e=length(vec2((s-F.x)/F.z,dth/F.w))+0.5*(fbm(vec3(s*2.2,cos(th)*1.6,sin(th)*1.6)+F.x)-0.5);",
+    "      fo=max(fo,1.0-smoothstep(fa*0.95-0.25,fa*0.95,e)); }",
+    "    if(fo>0.0){",
+    // Two staggered layers of bubbles of mixed size; each pixel takes the bubble it sits deepest in, so they pack.
+    "      float bd=9.0, bdome=0.0, brim=0.0;",
+    "      for(int L=0;L<2;L++){ float fl=float(L); vec2 fq=vec2(s*(5.5+3.5*fl),th*((30.0+19.0*fl)/TAU))+fl*vec2(0.37,0.61); fq.y+=0.5*mod(floor(fq.x),2.0); vec2 ci=floor(fq);",
+    "        vec2 fc=fract(fq)-0.5-(vec2(h3(vec3(ci,1.3+fl)),h3(vec3(ci,2.9+fl)))-0.5)*0.45; float br=0.26+0.26*h3(vec3(ci,7.0+fl)); float dq=length(fc)/br;",
+    "        if(dq<bd){ bd=dq; bdome=sqrt(max(0.0,1.0-dq*dq)); brim=smoothstep(0.72,0.93,dq)*(1.0-smoothstep(0.93,1.04,dq)); } }",
+    "      float ff=fadeF(lod,9.0);",
+    // A bubble is clear: the wall shows through, a little lighter; its thin wall is bright.
+    "      vec3 near=alb*1.13+vec3(0.05,0.045,0.03); near=mix(near,vec3(1.0,0.96,0.9),brim*0.95);",
+    "      alb=mix(alb,mix(alb*1.15+vec3(0.06,0.05,0.035),near,ff),fo); h=mix(h,0.5*bdome*ff,fo); vstr*=1.0-0.7*fo;",
+    "      spec=mix(spec,1.8,fo); shin=mix(shin,110.0,fo);",
+    "    } }",
     // Bump mapping from the height field (surface gradient method), on the geometric normal.
     "  vec3 N=normalize(vNrm);",
     "  vec3 dpdx=dFdx(vPos), dpdy=dFdy(vPos); float dhx=dFdx(h), dhy=dFdy(h);",
@@ -798,6 +829,8 @@
     ["uContact", "uZline", "uFar", "uExp", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     // Arrays by their first element: some WebGL implementations only answer to the [0] form.
     loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]");
+    loc.uFoamA = gl.getUniformLocation(prog, "uFoamA[0]"); loc.uFoamB = gl.getUniformLocation(prog, "uFoamB");
+    var foamA = new Float32Array(NFOAM * 4), foamB = new Float32Array(4);
     var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
     var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
     var dead = false;
@@ -919,6 +952,9 @@
         decB[d * 4] = e.kind; decB[d * 4 + 1] = e.cls; decB[d * 4 + 2] = e.seed % 97; decB[d * 4 + 3] = e.x;
       }
       gl.uniform4fv(loc.uDecA, decA); gl.uniform4fv(loc.uDecB, decB);
+      foamA.fill(0); foamB.fill(0);
+      for (var fi = 0; fi < sc.foam.length; fi++) { var fo = sc.foam[fi]; foamA[fi * 4] = fo.s; foamA[fi * 4 + 1] = fo.th; foamA[fi * 4 + 2] = fo.hl; foamA[fi * 4 + 3] = fo.hw; foamB[fi] = fo.a; }
+      gl.uniform4fv(loc.uFoamA, foamA); gl.uniform4fv(loc.uFoamB, foamB);
       gl.drawElements(gl.TRIANGLES, B.ni, gl.UNSIGNED_SHORT, 0);
       for (var k2 = 0; k2 < names.length; k2++) if (loc[names[k2]] >= 0) gl.disableVertexAttribArray(loc[names[k2]]);
       if (pass) {
