@@ -54,10 +54,10 @@ test("link: one small button, credit kept in data only, nothing for an empty cre
   assert.doesNotMatch(A.link({ cr: "a<b>\"", li: "CC BY 4.0" }), /a<b>/, "escaped");
 });
 
-test("css: the line is small but legible, with a 32px tap row", () => {
+test("css: the line is small but legible, with a 44px tap row", () => {
   const css = fs.readFileSync(path.join(ROOT, "smd-attrib.css"), "utf8");
   assert.match(css, /\.smd-attrib\{[^}]*font-size:11px/);
-  assert.match(css, /\.smd-attrib\{[^}]*min-height:32px/);
+  assert.match(css, /\.smd-attrib\{[^}]*min-height:44px/);
 });
 
 test("app wiring: index.html loads the line, and no image credit text names an AI model", () => {

@@ -134,7 +134,7 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
     Tokós and Narkē pictures).
 - **Credit only on tap (owner 2026-12-16):** "No image should have a credit line unless i icon is pressed and seen" and
   "No gemini anywhere, I should see only StewardMD ORIGINAL". `smd-attrib.js` + `smd-attrib.css` give every module one
-  11px grey "Image attribution and license (i)" line under a picture (8px was unreadable on a phone; the row is 32px
+  11px grey "Image attribution and license (i)" line under a picture (8px was unreadable on a phone; the row is 44px
   tall to tap). A tap opens a small sheet: "StewardMD original" (plus "AI-generated image" for the Animations), or the
   outside author, licence and "Open the source page". The sheet never names a model (`clean()` strips Gemini, Nano
   Banana, Vertex, "authored with Claude" and so on). Used by this viewer and strip, KB figures (`kb-figure.js` splits
