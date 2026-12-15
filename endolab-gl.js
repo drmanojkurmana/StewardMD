@@ -819,14 +819,14 @@
       fW = W; fH = H; return true;
     }
     // Exposure follows the view with a short lag, as a real processor's auto exposure does.
-    var expS = null, lastNow = null;
+    var expS = null, lastNow = null, lastPass = false;
 
     function draw(st, opts) {
       if (dead) return;
       opts = opts || {};
       var t = (opts.now || 0) / 1000;
       var W = canvas.width, H = canvas.height;
-      var pass = target(W, H);
+      var pass = target(W, H); lastPass = !!pass;
       gl.bindFramebuffer(gl.FRAMEBUFFER, pass ? fbo : null);
       gl.viewport(0, 0, W, H);
       if (real) gl.clearColor(0.07, 0.015, 0.012, pass ? 0 : 1); else gl.clearColor(0, 0, 0, 1);
@@ -896,7 +896,9 @@
       try { gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteProgram(prog); texs.forEach(function (x) { gl.deleteTexture(x); });
         if (post) gl.deleteProgram(post); if (fbo) { gl.deleteFramebuffer(fbo); gl.deleteTexture(fTex); gl.deleteRenderbuffer(fDepth); } if (quad) gl.deleteBuffer(quad); var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); } catch (e) {}
     }
-    return { draw: draw, drawDrill: drawDrill, dispose: dispose, gl: gl, real: real, texReady: function () { return texReady; } };
+    return { draw: draw, drawDrill: drawDrill, dispose: dispose, gl: gl, real: real, texReady: function () { return texReady; },
+      // Whether the last frame went through the camera pass (which also does NBI); without it the page filters the canvas.
+      postOk: function () { return lastPass; } };
   }
 
   var API = { supported: supported, enabled: enabled, realOn: realOn, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };

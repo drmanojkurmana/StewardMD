@@ -11,6 +11,13 @@
   var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
   // Credit for the real mucosa tiles in the 3D view (assets/endolab/CREDITS.md).
   // The real look shows the octagonal view of a video processor, so the stage drops its round mask.
+  // The same 540/415 nm mapping as the GL camera pass (PFS), as a colour matrix in display (sRGB) space.
+  var NBI_M = "0 1.04 0 0 0  0 0.26 0.936 0 0  0 0.1248 0.988 0 0  0 0 0 1 0";
+  var NBI_SVG = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="edlNbiF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + NBI_M + '"/></filter></svg>';
+  function nbiFilter(el, on) {
+    if (!el || el._nbi === on) return;
+    el._nbi = on; el.style.filter = on ? "url(#edlNbiF)" : ""; el.style.webkitFilter = on ? "url(#edlNbiF)" : "";
+  }
   function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
   var IMG_REF = "Mucosa texture from HyperKvasir images (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
   var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
@@ -81,7 +88,11 @@
   function stillMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   function paintView(s, t, opts) {
     var cv = $("edlCanvas"); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d");
+    var ctx = cv.getContext("2d"), nbi = s.light === "nbi";
+    // NBI: the 3D camera pass maps the colours itself; whatever it did not draw (the 2D layer, the 2D fallback, or a
+    // 3D frame without the pass) gets the same mapping as a CSS filter.
+    nbiFilter(cv, nbi);
+    nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
     if (st.gl) {
       try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
       catch (e) { dropGL(); }
@@ -174,7 +185,7 @@
       '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
       '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
       '<div class="edl-hud edl-hud-br"><span class="edl-meter" title="Patient comfort"><span id="edlComfort"></span></span></div>' +
-      '<div class="edl-flash" id="edlFlash"></div>' +
+      '<div class="edl-flash" id="edlFlash"></div>' + NBI_SVG +
       '<div class="edl-toast" id="edlToast" aria-live="polite"></div>' +
       "</div>" +
       '<p class="edl-coach" id="edlCoach" aria-live="polite"></p>' +

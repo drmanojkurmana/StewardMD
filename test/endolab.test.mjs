@@ -327,6 +327,14 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   assert.ok(/!\(st\.contact > 0\.5\)\) drawSaliva/.test(r), 'no saliva over a red-out');
   // The real look draws the octagonal frame of a video processor; the stage drops its round mask.
   assert.ok(/function viewPath[\s\S]*?lineTo/.test(r) && /\.edl-oct \.edl-canvas \{ border-radius: 0; \}/.test(read('endolab.css')), 'octagonal view');
+  // NBI off the camera pass (2D layer, 2D fallback, no pass) uses a CSS colour matrix that must equal the shader's.
+  const sh = GL.PFS.match(/c=vec3\(c\.g,c\.b\*([\d.]+)\+c\.g\*([\d.]+),c\.b\*([\d.]+)\+c\.g\*([\d.]+)\)\*([\d.]+)/);
+  assert.ok(sh, 'shader NBI mapping found');
+  const [b1, g1, b2, g2, k] = sh.slice(1).map(Number);
+  const css = ui.match(/var NBI_M = "([^"]+)"/)[1].trim().split(/\s+/).map(Number);
+  const want = [0, k, 0, 0, 0, 0, g1 * k, b1 * k, 0, 0, 0, g2 * k, b2 * k, 0, 0, 0, 0, 0, 1, 0];
+  want.forEach((w, i) => assert.ok(Math.abs(css[i] - w) < 1e-6, 'NBI matrix entry ' + i + ': ' + css[i] + ' vs ' + w));
+  assert.ok(/nbiFilter\(cv, nbi\)/.test(ui) && /nbiFilter\(\$\("edlGL"\), nbi && !\(st\.gl && st\.gl\.postOk/.test(ui), 'filter on the 2D layer always, on the 3D canvas only without the pass');
   const f2 = fakeCtx(); const st2 = M.newState('ogd-photo', 2); st2.s = 30; st2.contact = 1; st2.light = 'nbi';
   R.drawOverlay(f2.ctx, st2, { now: 100 }); assert.equal(f2.bad(), 0);
 });
