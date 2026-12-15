@@ -104,7 +104,7 @@ try {
   /* 1. Flags off: no Today card, no bridge rows. */
   console.log("\n--- habit and bridge flags OFF ---");
   await attach(BASE + "?clinix=1&clinixhabit=0&clinixbridge=0");
-  await ev("window.SMD_PREP_ONBOARD=false; true");
+  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
   await openCx();
   ok((await ev("!document.querySelector('#clinixRoot .cxh-today')")) === true, "no Today card with smd_clinix_habit off");
   ok((await ev("window.SMD_CX_BRIDGE.prepRowHtml({_s:'medicine',_m:'med-copd'}) === ''")) === true, "no PrepNucleus answer row with smd_clinix_bridge off");
@@ -112,7 +112,7 @@ try {
   /* 2. The Today card, the plan, the topic's Keep going section. */
   console.log("\n--- CliniX Today card and study plan ---");
   await attach(BASE + "?clinix=1");
-  await ev("window.SMD_PREP_ONBOARD=false; true");
+  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
   ok(await openCx(), "CliniX home renders");
   ok(await until("!!document.querySelector('#clinixRoot .cxh-today')"), "the Today card is on CliniX home");
   ok((await ev("document.querySelectorAll('#clinixRoot .cxh-item').length >= 2")) === true, "it lists today's items");
@@ -125,7 +125,7 @@ try {
   ok(await until("/Topics in order/.test(document.getElementById('clinixRoot').textContent)"), "the plan screen lists the topics in order");
 
   await attach(BASE + "?clinix=1");
-  await ev("window.SMD_PREP_ONBOARD=false; true");
+  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
   await openCx();
   await ev("[...document.querySelectorAll('#clinixRoot .cx-sys')].find(b => b.textContent.includes('Respiratory')).click()");
   await until("!!document.querySelector('#clinixRoot .cx-row--dz')");
@@ -142,7 +142,9 @@ try {
   await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-mcq\"]').click()");
   ok(await until("!!document.querySelector('#smdPrep')", 20000), "PrepNucleus opens");
   ok((await ev("document.getElementById('clinixRoot').classList.contains('cx-away')")) === true, "CliniX steps aside (hidden, not closed)");
-  ok(await until("/COPD/i.test(document.getElementById('smdPrep').textContent)", 20000), "on the COPD module");
+  const onCopd = await until("/COPD|Chronic obstructive/i.test(document.getElementById('smdPrep').textContent)", 20000);
+  ok(onCopd, "on the COPD module");
+  if (!onCopd) console.log("   PrepNucleus shows: " + (await ev("document.getElementById('smdPrep').textContent.replace(/\\s+/g,' ').slice(0,300)")));
   await ev("window.PREP.close()");
   ok(await until("!document.getElementById('clinixRoot').classList.contains('cx-away')", 5000), "closing PrepNucleus brings CliniX back");
   ok((await ev("/Keep going/.test(document.getElementById('clinixRoot').textContent)")) === true, "on the same COPD screen");
@@ -151,6 +153,8 @@ try {
   console.log("\n--- bridge: a CliniX topic from PrepNucleus ---");
   await ev("window.CLINIX.close(); true");
   await sleep(300);
+  // Clear the old screen so the next check cannot pass on the COPD screen left from step 3.
+  await ev("document.getElementById('clinixScroll').innerHTML = ''; true");
   await ev("window.SMD_CX_BRIDGE.openTopic('copd'); true");
   ok(await until("/Keep going/.test((document.getElementById('clinixRoot')||{}).textContent||'')", 20000), "openTopic lands on the COPD screen");
   await ev("window.SMD_CLINIX_SCREENS.back(); true");
