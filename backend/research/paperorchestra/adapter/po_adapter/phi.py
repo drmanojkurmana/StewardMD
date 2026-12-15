@@ -205,6 +205,51 @@ def _same_line_sentence(text: str, start: int, end: int) -> str:
     return line[sent_lo:sent_hi]
 
 
+_NON_NAME_CLINICAL_WORDS = frozenset({
+    "a", "across", "acute", "admission", "admitted", "adult", "adults", "after",
+    "against", "age", "albumin", "among", "an", "anaemia", "analysis", "and",
+    "anemia", "association", "at", "audit", "baseline", "bedside", "before",
+    "between", "biomarker", "biomarkers", "blood", "body", "by", "cancer",
+    "cardiac", "care", "case", "cases", "characteristics", "chart", "chronic",
+    "clearance", "clinical", "cohort", "committee", "comparison", "complete",
+    "concentration", "condition", "confidentiality", "confounding", "congestion",
+    "consent", "control", "controls", "count", "course", "creatinine",
+    "critical", "cross", "data", "death", "deaths", "demographic", "department",
+    "design", "diabetes", "diagnosed", "diagnosis", "diagnostic", "diastolic",
+    "discharged", "disease", "disorders", "duration", "during", "effect",
+    "ejection", "electrolyte", "eligible", "enrolled", "enrolment", "ethics",
+    "event", "events", "evidence", "examination", "excluded", "exposed",
+    "exposure", "factor", "factors", "failure", "findings", "follow",
+    "followup", "for", "fraction", "from", "general", "global", "group",
+    "groups", "guide", "guideline", "guidelines", "heart", "hospital",
+    "hypertension", "in", "incidence", "included", "index", "info",
+    "information", "inpatient", "intensive", "intervention", "interventions",
+    "into", "kidney", "lactate", "left", "level", "levels", "liver",
+    "logistic", "long", "lung", "markers", "master", "mean", "measure",
+    "measures", "median", "medical", "medicine", "meta", "method", "methods",
+    "model", "models", "months", "mortality", "multivariable", "national",
+    "negative", "observational", "of", "on", "or", "original", "outcome",
+    "outcomes", "outpatient", "overall", "participant", "participants",
+    "patient", "patients", "per", "percentage", "phosphokinase", "platelets",
+    "population", "positive", "post", "predictive", "predictor", "predictors",
+    "prevalence", "primary", "procalcitonin", "prospective", "protocol",
+    "public", "pulmonary", "quality", "randomised", "randomized", "range",
+    "rate", "ratio", "ratios", "receiver", "recorded", "reference",
+    "regression", "related", "relationship", "relative", "renal", "report",
+    "research", "response", "results", "retrospective", "review", "risk",
+    "sample", "scale", "score", "scores", "screening", "secondary",
+    "sectional", "sepsis", "serum", "setting", "severity", "sex", "sheet",
+    "shock", "signs", "sleep", "smoking", "sodium", "stage", "statistical",
+    "status", "stroke", "studies", "study", "subgroup", "subgroups",
+    "summary", "surgery", "survival", "syndrome", "systematic", "systolic",
+    "table", "tertiary", "test", "tests", "the", "therapy", "thesis", "this",
+    "through", "time", "to", "total", "treatment", "trial", "trials", "type",
+    "unadjusted", "under", "unexposed", "unit", "university", "using",
+    "value", "values", "variable", "variables", "ventricular", "versus",
+    "visual", "with", "within", "without", "workup", "years",
+})
+
+
 def _name_context_ok(match: re.Match) -> bool:
     phrase = match.group(0)
     if _END_PATIENT_RE.search(phrase):
@@ -213,6 +258,9 @@ def _name_context_ok(match: re.Match) -> bool:
         rest = _LEAD_PATIENT_RE.sub("", phrase).strip().split()
         if len(rest) < 2:
             return False
+    non_stop = [w for w in phrase.lower().split() if w not in _NON_NAME_CLINICAL_WORDS]
+    if len(non_stop) < 2:
+        return False
     text = match.string
     if not _near(text, match.start(), match.end(), re.compile(_PATIENT_LABEL, re.IGNORECASE)):
         return False

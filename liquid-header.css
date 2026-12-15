@@ -88,8 +88,10 @@ body.dark .pn-root .lqh-bar .lqh-bar-bg { box-shadow: 0 .5px 0 rgba(255, 255, 25
 .pn-root .lqh-hero:focus-visible { outline: 2px solid var(--pn-c-amber); outline-offset: 3px; }
 
 /* The sheet: full width, rounded top, the page colour, a soft shadow so its edge reads against the card. It carries
- * the body's spacing and bottom padding (the body's own is cleared above). */
-.pn-root .lqh-scroll > .lqh-sheet {
+ * the body's spacing and bottom padding (the body's own is cleared above). It also carries the class pn-home, so the
+ * home's ".pn-home > X" rules (prep.css grid tiles and strip, prep-focus.css, prep-play) still reach its rows; the
+ * longer selector beats prep.css's 1040 px cap on wide screens, which would otherwise catch the sheet itself. */
+.pn-root .lqh-scroll > .lqh-sheet, .pn-root .pn-body.lqh-scroll > .lqh-sheet.pn-home {
   max-width: none; margin: 4px -16px 0; padding: 18px 16px calc(36px + env(safe-area-inset-bottom, 0px));
   background: var(--pn-bg); border-radius: 26px 26px 0 0; box-shadow: var(--pn-sh-sheet);
   display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;

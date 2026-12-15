@@ -152,6 +152,8 @@ test("wiring: files load from index.html, prep.js hooks renderHome behind PREP_L
   const prep = read("prep.js");
   assert.match(prep, /var LQ = G\.PREP_LQH && G\.PREP_LQH\.on\(\) \? G\.PREP_LQH : null;/);
   assert.match(prep, /if \(LQ\) LQ\.mounted\(root, HOST\);/);
+  // The sheet keeps the class pn-home, or prep.css / prep-focus.css / prep-play ".pn-home > X" rules miss its rows.
+  assert.match(prep, /<div class="lqh-sheet pn-home">/);
   const eng = read("liquid-header.js");
   assert.match(eng, /prefers-reduced-motion: reduce/);
   assert.match(eng, /smd_liquid_header/);

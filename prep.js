@@ -2204,7 +2204,7 @@
     var LQ = G.PREP_LQH && G.PREP_LQH.on() ? G.PREP_LQH : null;
     var barHtml = bar("PrepNucleus", esc(exLabel), "close", '<button type="button" class="pn-ib" data-act="find" aria-label="Search questions, lessons, pearls and IDs">' + ico("search") + '</button><button type="button" class="pn-ib" data-act="menu" aria-label="Menu">' + ico("menu") + "</button>");
     paint((LQ ? LQ.bar(barHtml, HOST) : barHtml) +
-      tabs + '<div class="pn-body pn-home' + (LQ ? " lqh-scroll" : "") + '" id="pnHome">' + (LQ ? LQ.head(HOST) + '<div class="lqh-sheet">' : "") +
+      tabs + '<div class="pn-body pn-home' + (LQ ? " lqh-scroll" : "") + '" id="pnHome">' + (LQ ? LQ.head(HOST) + '<div class="lqh-sheet pn-home">' : "") +
       // Readiness, then Question of the day (owner 2026-11-17: under the score, above Today's plan), then Today's plan
       // (prep-plan.js); the older Today card without it. IQoach sits after Practise.
       // Question of the day (prep50): one bank question a day, the same for the whole day; drawn once the subject indexes

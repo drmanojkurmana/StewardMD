@@ -67,7 +67,7 @@
 <!-- Native-app behaviour app-wide (no tap flash, no double-tap zoom, no selectable buttons, no page rubber-band). Owner 2026-10-16. localStorage smd_native_feel=0 turns it off. -->
 <link rel="stylesheet" href="/native-feel.css?v=nf1-calmfocus1-nosel1-and1"><link rel="stylesheet" href="/ui-refine.css?v=uir1"><link rel="stylesheet" href="/tablet-fit.css?v=tf6-ipad2"><link rel="stylesheet" href="/ipad-native.css?v=ipn1"><link rel="stylesheet" href="/ipad-clinical.css?v=ipm2-dcnative2"><link rel="stylesheet" href="/ipad-knowledge.css?v=ipm5-top1"><link rel="stylesheet" href="/ipad-hospital.css?v=ipm2"><link rel="stylesheet" href="/ipad-learning.css?v=ipm2"><link rel="stylesheet" href="/ipad-specialty.css?v=ipm2"><link rel="stylesheet" href="/ipad-care.css?v=ipm3"><link rel="stylesheet" href="/ipad-account.css?v=ipm2"><script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script><script>try{if(localStorage.getItem("smd_native_feel")==="0")document.documentElement.classList.add("no-native-feel")}catch(e){}</script><script>try{if(localStorage.getItem("smd_ui_refine")==="0")document.documentElement.classList.add("no-ui-refine")}catch(e){}</script>
 <link rel="stylesheet" href="/motion.css?v=gold1-pf2">
-<link rel="stylesheet" href="/liquid-header.css?v=lqh1">
+<link rel="stylesheet" href="/liquid-header.css?v=lqh2">
 <script src="/smd-num.js?v=num2" defer></script>
 <!-- B2 privacy mode (window.SMD_PRIVACY_MODE; not privacy-config.js's SMD_PRIVACY): one tap in the home header masks patient names, IDs, phones and photos ON
      SCREEN. Presentation only: data, print, export and share are untouched. Kill switch smd_privacy_mode_enabled="0". -->
@@ -2506,7 +2506,7 @@ window.openExternal = function (u) {
 "/research-draft-options.js?v=sciq1-sciq2-scis2-scis5-acpt5",
 "/research-humanizer.js?v=sciq3",
 "/research-po-prompts.js?v=rod3-scid1-scig1-scih1-sciq1",
-"/research-po-gates.js?v=rod3-fx1-scia1-scid1-scig1-scis13",
+"/research-po-gates.js?v=rod3-fx1-scia1-scid1-scig1-scis13-mobux7",
 "/research-ondevice-draft.js?v=rod3-fx1-scid1-scig1-scih1-sciq1-sciq2",
 "/research-thesis-auto.js?v=rmd1-scil1-scim1-mt6k",
 "/research-screen-thesis.js?v=rmd10-sf1-lf1-lf2-rod1-rod4-rod5-fx1-sb1-scid1-scie1-scij4-scik1-scil1-scim1-sciq2-mt6k",
@@ -2593,11 +2593,11 @@ window.openExternal = function (u) {
 <!-- MaiK Answer Engine chooser (MaiK Edge · Cloud · On-device). DECORATES window.SMD_AI, so it must
      load after reasoning.js; the Settings row is rendered by home.js. Default pref is "cloud", so
      an untouched install is byte-for-byte the current behaviour. -->
-<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1" defer></script>
+<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1-kompact1" defer></script>
 <!-- On-device MaiK: model pack download/cache (SMD_MAIK_MODELS) + llama.cpp inference
      (SMD_MAIK_LOCAL). Native-only in effect; both are inert on the web PWA because the
      capacitor-llama plugin is absent, which is what keeps the picker's third option hidden there. -->
-<script src="/maik-models.js?v=hardlocal3-ground1-bonsai2-gate1-grades1-perf1-nocortex1-audOff-cortex9b1-sha1-mlx3-ntb1-eng1-b2gone1-noedgemodel1-clinicalmlx1-compactmlx1-mlxslow1-kvab1-kvq8-mc2" defer></script>
+<script src="/maik-models.js?v=hardlocal3-ground1-bonsai2-gate1-grades1-perf1-nocortex1-audOff-cortex9b1-sha1-mlx3-ntb1-eng1-b2gone1-noedgemodel1-clinicalmlx1-compactmlx1-mlxslow1-kvab1-kvq8-mc2-kompact1" defer></script>
 <!-- MaiK Lite on-device RAG (window.SMD_MAIK_RAG / SMD_MAIK_KB_STORE): BM25 over the book chunks +
      evidence gate, ported from the server pipeline, so MaiK Lite's answers are checked against the
      actual book text instead of trusting its own recollection. Loaded before maik-local.js, which
@@ -2612,7 +2612,7 @@ window.openExternal = function (u) {
 <script src="/openmed-ner.js?v=openmedon1" defer></script>
 <!-- Native Rust book search (2026-11-30): the guideline book on iOS is searched by rust/maik-book through the MaikBook plugin. -->
 <script src="/kb/ai/maik-book-native.js?v=native1-one1" defer></script>
-<script src="/kb/ai/maik-lite-kb-store.js?v=kbonco1-native1-one1-parse1" defer></script>
+<script src="/kb/ai/maik-lite-kb-store.js?v=kbonco1-native1-one1-parse1-kompact1" defer></script>
 <script src="/kb/ai/maik-book-vec.js?v=bookvec1-bookdl1-native1-one1" defer></script>
 <!-- MaiK AI mark: the icon on every "Ask MaiK" entry (one SVG in assets/maik-ai-mark.svg). Before home.js. -->
 <script src="/maik-ai-mark.js?v=mkai7" defer></script>
@@ -2650,7 +2650,7 @@ window.openExternal = function (u) {
 <!-- Guided tour (SMD_TOUR): first-run interactive onboarding + one-time contextual tips.
      Additive/flag-gated (smd_onboarding_tour, default ON; ?tour=0 disables). Loads after
      home.js + account.js so it can read the home DOM and the signed-in account. Returning users defer it until replay. -->
-<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1","/onboard-tales.js?v=tales2prob1-paywallcut2","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/onboard-v2.js?v=ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-paywallcut1","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1"]);</script>
+<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1","/onboard-tales.js?v=tales2prob1-paywallcut2","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/welcome-hero.js?v=wh1","/onboard-v2.js?v=ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-paywallcut1-wh1","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1"]);</script>
 <!-- Global haptics (SMD_HAPTICS): tactile feedback on every interactive tap. Additive; uses
      @capacitor/haptics on iOS, SmdDevice system haptics on Android, no-op on web. Pref smd_haptics
      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
@@ -3262,7 +3262,7 @@ window.openExternal = function (u) {
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep271" defer></script>
+<script src="/prep-loader.js?v=prep272" defer></script>
 <script src="/smd-speak.js?v=speak1" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
 <script src="/narke-loader.js?v=nrk16" defer></script>
