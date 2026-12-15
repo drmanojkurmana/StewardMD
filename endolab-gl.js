@@ -77,9 +77,12 @@
     out = out || WO;
     var rt = M.ROUTES[st.routeId], seg = M.segAt(rt, s), air = clamp(st.air, 0, 1);
     var m = 1, crest = 0, k, d, mask; out.valley = 0;
-    if (seg.shape === "tri") m *= 1 + 0.13 * Math.cos(3 * th + 0.4);
-    else if (seg.shape === "slit") m *= 1 + 0.35 * Math.cos(2 * th) * smooth((s - st.s - 0.5) / 1.1);
-    else m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
+    var wTri = rt.id === "colon" ? smooth((s - 53.0) / 1.8) * smooth((87.0 - s) / 1.8) : 0;
+    var wSlit = rt.id === "ogd" ? smooth((s - 15.0) / 1.5) * smooth((20.0 - s) / 1.5) * smooth((s - st.s - 0.5) / 1.1) : 0;
+    var wRound = 1 - Math.max(wTri, wSlit);
+    if (wTri > 0.001) m *= 1 + 0.13 * wTri * Math.cos(3 * th + 0.4);
+    if (wSlit > 0.001) m *= 1 - 0.24 * wSlit * Math.cos(2 * th);
+    if (wRound > 0.001) m *= 1 + wRound * (0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3));
     if (rt.id === "ogd") {
       if (REAL && s > 9.5 && s < 16.2) {
         // Real look, hypopharynx: the larynx bulges in from the front wall and leaves a crescent of lumen behind it.
@@ -90,7 +93,7 @@
         k = gauss(s - 10.85, 0.22) * clockMask(th, 12, 2.4) * lnr; m *= 1 - 0.3 * k; crest = Math.max(crest, k);
         k = gauss(s - 12.7, 0.5) * Math.pow(clockMask(th, 12, 0.7), 2) * lnr; m *= 1 + 0.0 * k;
         k = gauss(s - 13.7, 0.3) * (clockMask(th, 11.2, 0.45) + clockMask(th, 12.8, 0.45)) * lnr; m *= 1 - 0.08 * k; crest = Math.max(crest, k);
-        k = gauss(s - 14.1, 0.7) * (clockMask(th, 9.3, 1.2) + clockMask(th, 2.7, 1.2)) * lnr; m *= 1 + 0.6 * k;
+        k = gauss(s - 14.1, 0.7) * (clockMask(th, 9.3, 1.2) + clockMask(th, 2.7, 1.2)) * lnr; m *= 1 + 0.4 * k;
       }
       if (s > 18.5 && s < 39.3) {
         // A collapsed oesophagus lies in lengthwise folds; air smooths them out.
@@ -108,14 +111,18 @@
         m *= 1 - 0.075 * gauss(s - 25, 1.4) * clockMask(th, 9.5, 2) * (0.35 + 0.65 * beat(t));
         m *= 1 - 0.055 * gauss(s - 32, 1.2) * clockMask(th, 12, 2.5) * (0.4 + 0.6 * beat(t - 0.12));
       }
-      // Real look: the lower oesophageal sphincter keeps the junction closed into a rosette of about five folds that
-      // meet in the middle (grooves between them stay a little open); air opens it. Off on the nearest rings.
+      // Real look: the lower oesophageal sphincter keeps the junction closed into a soft rosette of about five rounded
+      // folds that converge smoothly without sharp star slits; air opens it. Off on the nearest rings.
       if (REAL) {
-        var les = gauss(s - 40.0, 0.8) * (1 - 0.2 * air) * smooth((s - st.s - 0.8) / 1.5);
-        if (les > 0.001) { var fr = Math.pow(0.5 + 0.5 * Math.cos(5 * th + 0.8 * Math.sin(3 * th + 0.7)), 2); m *= 1 - les * (0.72 + 0.24 * fr); crest = Math.max(crest, les * fr); }
+        var les = gauss(s - 40.3, 1.35) * (1 - 0.45 * air) * smooth((s - st.s - 0.8) / 1.5);
+        if (les > 0.001) {
+          var fr = 0.5 + 0.5 * Math.cos(5 * th + 0.6 * Math.sin(3 * th + 0.7));
+          m *= 1 - les * (0.76 + 0.08 * fr); crest = Math.max(crest, les * fr);
+          out.valley = Math.max(out.valley, les * (0.82 + 0.18 * (1 - fr)));
+        }
       }
       // Diaphragmatic pinch, moving with breathing.
-      k = gauss(s - 40.5, 0.45); if (k > 0.001) { m *= 1 - 0.3 * k * (0.72 + 0.28 * breath(t)); crest = Math.max(crest, k * 0.6); }
+      k = gauss(s - 40.5, 0.55); if (k > 0.001) { m *= 1 - 0.18 * k * (0.72 + 0.28 * breath(t)); crest = Math.max(crest, k * 0.6); }
       if (REAL && s > 41 && s < 56) {
         // Real look: the body is a cavity, not a wider tube. It opens out past the cardia, the greater curve (7 o'clock)
         // bulging furthest, and narrows again into the antrum. Off on the nearest rings, which must fill the view.
@@ -155,6 +162,7 @@
         // The pylorus opens as each antral wave arrives, then closes.
         var open = 0.5 + 0.5 * (0.5 + 0.5 * Math.cos(TAU * ((t % 7) / 7 - 0.42)));
         m *= lerp(1, open, gauss(s - 61.75, 0.6));
+        if (REAL) out.valley = Math.max(out.valley, gauss(s - 61.75, 0.75) * 0.65);
       }
       if (s > 66.2) {
         // Circular folds of the duodenum, each round most of the wall, offset from the next.
@@ -574,7 +582,7 @@
     "  float vstr=vCol.a;",
     // Tiles repeat a whole number of times round the tube, so there is no seam where th wraps. Sampled outside any
     // branch so the mip level stays right.
-    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*0.85, th*(9.0/TAU));",
+    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*1.5, th*(18.0/TAU));",
     "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
     // Palisade capillaries run along the tube in the last few cm above the Z-line (the tile's vertical = along s).
     "  vec3 tPal=texture2D(uPal,vec2(th*(8.0/TAU), s*0.7)).rgb; float wPal= uZline>0.0 ? (1.0-smoothstep(0.3,4.5,uZline-s))*step(s,uZline+0.3) : 0.0;",
@@ -611,7 +619,7 @@
     "  }",
     // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
     "  if(wGa>0.0 && tex){",
-    "    vec3 gDet=mix(vec3(1.0),tGa/max(texture2D(uGaA,uvG,5.0).rgb,vec3(0.05)),uFar>50.0?0.55:0.95); alb=mix(alb,uReal>0.5 ? mix(vec3(0.84,0.54,0.45),tGa,0.55)*gDet : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.72)*1.46,wGa); } h+=wGa*(uReal>0.5?0.065:0.18)*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+55.0*mucus,wGa);",
+    "    vec3 gDet=mix(vec3(1.0),tGa/max(texture2D(uGaA,uvG,5.0).rgb,vec3(0.05)),uFar>50.0?0.45:0.65); alb=mix(alb,uReal>0.5 ? mix(vec3(0.84,0.54,0.45),tGa,0.55)*gDet : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.72)*1.46,wGa); } h+=wGa*(uReal>0.5?0.035:0.18)*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+55.0*mucus,wGa);",
     "  } else if(wGa>0.0){",
     "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
     "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
@@ -649,7 +657,7 @@
     // Fold crests catch a little paler colour.
     "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12+0.3*wCo+0.15*wGa:0.4));",
     // Real look: the valleys between rugae are shadowed (the lights sit beside the lens, so a deep groove gets little).
-    "  if(uReal>0.5 && !obj && wCo<0.5){ alb*=1.0-0.7*clamp(vMat.y,0.0,1.0)*wGa; }",
+    "  if(uReal>0.5 && !obj && wCo<0.5){ alb*=1.0-0.82*clamp(vMat.y,0.0,1.0)*(wGa+wSq*smoothstep(37.5,39.0,s)); }",
     // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
     "  if(!obj && vMat.y>0.02 && wCo>0.5){",
     "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
@@ -742,13 +750,13 @@
     "      fo=max(fo,1.0-smoothstep(fa*0.95-0.25,fa*0.95,e)); }",
     "    if(fo>0.0){",
     // Two staggered layers of bubbles of mixed size; each pixel takes the bubble it sits deepest in, so they pack.
-    "      float bd=9.0, bdome=0.0, brim=0.0;",
-    "      for(int L=0;L<2;L++){ float fl=float(L); vec2 fq=vec2(s*(5.5+3.5*fl),th*((30.0+19.0*fl)/TAU))+fl*vec2(0.37,0.61); fq.y+=0.5*mod(floor(fq.x),2.0); vec2 ci=floor(fq);",
+    "      float fm=1.0+3.0*step(0.5,wGa); float bd=9.0, bdome=0.0, brim=0.0;",
+    "      for(int L=0;L<2;L++){ float fl=float(L); vec2 fq=vec2(s*(5.5+3.5*fl),th*((30.0+19.0*fl)*fm/TAU))+fl*vec2(0.37,0.61); fq.y+=0.5*mod(floor(fq.x),2.0); vec2 ci=floor(fq);",
     "        vec2 fc=fract(fq)-0.5-(vec2(h3(vec3(ci,1.3+fl)),h3(vec3(ci,2.9+fl)))-0.5)*0.45; float br=0.26+0.26*h3(vec3(ci,7.0+fl)); float dq=length(fc)/br;",
     "        if(dq<bd){ bd=dq; bdome=sqrt(max(0.0,1.0-dq*dq)); brim=smoothstep(0.72,0.93,dq)*(1.0-smoothstep(0.93,1.04,dq)); } }",
-    "      float ff=fadeF(lod,9.0);",
+    "      float ff=fadeF(lod,9.0*fm);",
     // A bubble is clear: the wall shows through, a little lighter; its thin wall is bright.
-    "      vec3 near=alb*1.13+vec3(0.05,0.045,0.03); near=mix(near,vec3(1.0,0.96,0.9),brim*0.95);",
+    "      vec3 near=alb*1.13+vec3(0.05,0.045,0.03); near=mix(near,vec3(1.0,0.96,0.9),brim*(0.95-0.35*wGa));",
     "      alb=mix(alb,mix(alb*1.15+vec3(0.06,0.05,0.035),near,ff),fo); h=mix(h,0.5*bdome*ff,fo); vstr*=1.0-0.7*fo;",
     "      spec=mix(spec,1.8,fo); shin=mix(shin,110.0,fo);",
     "    } }",
@@ -768,7 +776,7 @@
     "  vec3 pw= uReal>0.5 ? vec3(p.x*3.0,p.y*10.0,p.z*10.0) : p*9.0;",
     "  float wet=(vn(pw)*0.75+vn(pw*1.35)*0.25)*fadeF(lod,18.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0)*(1.0-0.95*wCo*uReal); wet+=(wCo*0.6+wGa*2.6)*uReal*smoothstep(0.55,0.8,vn(vec3(p.x*3.0,p.y*7.0,p.z*7.0)))*fadeF(lod,7.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
     "  float zDamp=1.0-0.85*clamp(wSq*wGa*4.0,0.0,1.0);",
-    "  vec3 gNs=(grad*(0.4-0.32*wGa*uReal)*(1.0-0.8*wGa)*zDamp+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.06*(1.0-0.75*max(max(wGa,wDu),0.8*wCo)):0.06))*bFade*(1.0-uContact); float gLimS=0.8*abs(det); if(length(gNs)>gLimS) gNs*=gLimS/max(length(gNs),1e-12);",
+    "  vec3 gNs=(grad*(0.4-0.32*wGa*uReal)*(1.0-0.8*wGa)*zDamp+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.06*(1.0-0.96*wGa)*(1.0-0.75*max(wDu,0.8*wCo)):0.06))*bFade*(1.0-uContact); float gLimS=0.8*abs(det); if(length(gNs)>gLimS) gNs*=gLimS/max(length(gNs),1e-12);",
     "  vec3 Ns=normalize(max(abs(det),1e-10)*N0-gNs);",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
@@ -790,7 +798,7 @@
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tint=pow(vec3(clamp(lm*1.1,0.02,1.0)),vec3(0.0,0.4,0.45)); col*=mix(vec3(1.0),tint,0.45); }",
-    "  float fz=smoothstep(uFar-5.2,uFar-1.2,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0001,0.00002,0.000015)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
+    "  float fz=smoothstep(uFar-6.0,uFar-0.8,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0004,0.00006,0.00005)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
@@ -850,7 +858,7 @@
     "  c=1.0-(1.0-c)*(1.0-c*0.08);",
     // Where the mesh left a hole (wall nearer than the near plane at the rim, or past the far end in the middle), show
     // what a scope shows there: an out-of-focus, bright wall at the rim and darkness down the lumen.
-    "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*4.0); nb+=vec4(q.rgb*q.a,q.a); } } vec3 avg=nb.a>0.5 ? nb.rgb/nb.a : vec3(0.0); c=(rr>0.72 && dot(avg,vec3(0.333))>0.12) ? avg*1.05 : vec3(0.014,0.004,0.003); }",
+    "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*4.0); nb+=vec4(q.rgb*q.a,q.a); } } vec3 avg=nb.a>0.5 ? nb.rgb/nb.a : vec3(0.0); c=(rr>0.72 && dot(avg,vec3(0.333))>0.12) ? avg*1.05 : vec3(0.025,0.006,0.005); }",
     // Fog is a milky veil (real fogged frames: contrast down a third, the darkest parts lifted); a smear a thinner one;
     // the drop has a dark lower meniscus and a bright crescent towards the light.
     "  float lu0=dot(c,vec3(0.333));",
