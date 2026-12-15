@@ -79,6 +79,17 @@
     else if (seg.shape === "slit") m *= 1 + 0.35 * Math.cos(2 * th);
     else m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
     if (rt.id === "ogd") {
+      if (REAL && s > 9.5 && s < 16.2) {
+        // Real look, hypopharynx: the larynx bulges in from the front wall and leaves a crescent of lumen behind it.
+        // The epiglottis is a curved rim across it, the inlet a deep dark recess in its middle, and the pyriform
+        // fossae pockets on either side. Off on the nearest rings, which must fill the view.
+        var lnr = smooth((s - st.s - 0.5) / 1.2), lwin = smooth((s - 11.0) / 0.6) * smooth((15.8 - s) / 0.7);
+        m *= 1 - 0.65 * lwin * clockMask(th, 12, 3.4) * lnr;
+        k = gauss(s - 10.85, 0.22) * clockMask(th, 12, 2.4) * lnr; m *= 1 - 0.3 * k; crest = Math.max(crest, k);
+        k = gauss(s - 12.7, 0.5) * Math.pow(clockMask(th, 12, 0.7), 2) * lnr; m *= 1 + 0.0 * k;
+        k = gauss(s - 13.7, 0.3) * (clockMask(th, 11.2, 0.45) + clockMask(th, 12.8, 0.45)) * lnr; m *= 1 - 0.08 * k; crest = Math.max(crest, k);
+        k = gauss(s - 14.1, 0.7) * (clockMask(th, 9.3, 1.2) + clockMask(th, 2.7, 1.2)) * lnr; m *= 1 + 0.6 * k;
+      }
       if (s > 18.5 && s < 39.3) {
         // A collapsed oesophagus lies in lengthwise folds; air smooths them out.
         var col = clamp((0.8 - air) / 0.5, 0, 1);
@@ -337,6 +348,7 @@
     }
     // Landmarks that stand off the wall.
     if (rt.id === "ogd") {
+      if (REAL && st.s < 13.6) dec.push({ s: 11.32, th: 0, hl: 0.2, hw: 0.5, kind: 4, cls: 1, seed: 3, x: 0 });
       if (70.6 > st.s + NEAR && 70.6 < s1) {
         var pf = wallFrame(st, 70.6, clockRad(9), t, sway), pr = 0.35 * M.ringRadius(st, pf.p.z, 70.6) * pf.p.z / M.radiusAt(rt, 70.6) * 0.6;
         ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 1.1, pr, pr * 0.7, 0, 7, [0.93, 0.68, 0.55], 3.3);
@@ -600,6 +612,10 @@
     "        else if(B.y<2.5){ alb=mix(alb,mix(alb,vec3(0.95,0.80,0.74),0.5),inside*0.8); h+=inside*0.06*pit; }",
     "        else { float cen=1.0-smoothstep(0.42,0.58,d); alb=mix(alb,alb*vec3(1.0,0.88,0.84),inside); alb=mix(alb,vec3(0.66,0.16,0.16),cen*0.85); h+=inside*0.25-cen*0.55; }",
     "        alb*=1.0-0.08*pit*inside; vstr*=1.0-inside;",
+    "      } else if(B.x<4.5 && B.y>0.5){",   // the glottis: a dark V narrowing to the front, edged by pale vocal cords
+    "        float wv=(0.22+0.6*clamp((u+0.9)/1.8,0.0,1.0))*sqrt(max(0.0,1.0-smoothstep(0.45,0.92,u))); float ok=1.0-smoothstep(0.8,0.95,abs(u));",
+    "        float inn=(1.0-smoothstep(wv-0.16,wv-0.02,abs(v)))*ok; float cord=(1.0-smoothstep(0.04,0.13,abs(abs(v)-wv+0.06)))*ok;",
+    "        alb=mix(alb,vec3(0.05,0.02,0.02),inn*0.95); alb=mix(alb,vec3(0.97,0.95,0.9),cord); h+=0.3*cord-1.2*inn; spec=mix(spec,0.0,inn);",
     "      } else if(B.x<4.5){",   // appendiceal orifice: a curved slit with a pale lip
     "        float d=length(vec2(u,v)); float a=atan(v,u);",
     "        float arc=(1.0-smoothstep(0.08,0.16,abs(d-0.75)))*smoothstep(-1.8,-1.2,a)*(1.0-smoothstep(1.2,1.8,a));",
@@ -642,7 +658,7 @@
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*att*(1.0-0.7*uContact);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*min(att,1.4)*(1.0-0.7*uContact);",
     "  }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.

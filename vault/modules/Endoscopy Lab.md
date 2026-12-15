@@ -23,6 +23,12 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   2D canvas sits on top (transparent) for bleeding, wash, bubbles, frame and marks, and still takes the taps.
 - **3D flag:** `smd_endolab3d`, default **ON** where WebGL 1 with `OES_standard_derivatives` exists. `"0"` or
   `?endolab3d=0` turns it off; no WebGL or a lost context falls back to the 2D drawing.
+- **Real look, video-matched (`edl4`, 2026-12-15):** tuned against five real oesophagus teaching videos (reference only,
+  no frames shipped; owner's folder "Endo personal deidentified videos" is published material, so never ship its pixels),
+  GastroHUN for the stomach and REAL-Colon for motion and glare. Steeper light falloff (dark receding lumen), warm white
+  balance, faint wall rings, octagonal processor frame, red-out to even orange, NBI button (post-pass 540/415 nm mapping),
+  stomach gain and lining, hole fill at the rim, and a hypopharynx with the larynx (epiglottis rim, glottis decal, pyriform
+  pockets). Measure with `.claude-tmp/col.py`-style stats (L, contrast, hue, chroma, dark %) per region before changing.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

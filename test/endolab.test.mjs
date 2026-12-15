@@ -320,4 +320,13 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   assert.ok(/function drawSaliva[\s\S]*?M\.project\(st, cl\.at/.test(r), 'saliva is fixed to the wall');
   const f = fakeCtx(); const st = M.newState('ogd-photo', 2); st.s = 25; st.tipX = 0.3;
   R.drawOverlay(f.ctx, st, { now: 100 }); assert.equal(f.bad(), 0);
+  // Red-out, NBI and the hole fill live in the camera pass; the NBI button toggles st.light; saliva hides on red-out.
+  assert.ok(/uRed/.test(GL.PFS) && /uNbi/.test(GL.PFS) && /s0\.a<0\.5/.test(GL.PFS), 'red-out, NBI and hole fill are in the camera pass');
+  const ui = read('endolab.js');
+  assert.ok(/data-act="nbi"/.test(ui) && /r\.s\.light = r\.s\.light === "nbi" \? "white" : "nbi"/.test(ui), 'NBI button toggles the light');
+  assert.ok(/!\(st\.contact > 0\.5\)\) drawSaliva/.test(r), 'no saliva over a red-out');
+  // The real look draws the octagonal frame of a video processor; the stage drops its round mask.
+  assert.ok(/function viewPath[\s\S]*?lineTo/.test(r) && /\.edl-oct \.edl-canvas \{ border-radius: 0; \}/.test(read('endolab.css')), 'octagonal view');
+  const f2 = fakeCtx(); const st2 = M.newState('ogd-photo', 2); st2.s = 30; st2.contact = 1; st2.light = 'nbi';
+  R.drawOverlay(f2.ctx, st2, { now: 100 }); assert.equal(f2.bad(), 0);
 });
