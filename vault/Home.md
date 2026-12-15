@@ -83,6 +83,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
   than Apple, so "sent but nothing arrived" is the normal shape of a DEVICE-side failure.
 - [[Refined Look]] — "Refined clinical" skin for INNER screens only (never the home page). `smd_refined=0` turns it off.
 - [[Premium Motion]] — iOS-like layer: draggable sheets + depth, shared-element transitions, large
+- [[Liquid Header]] - melting header: the dark summary card melts (SVG goo) as the list sheet rises; title and day strip morph into a pinned bar. PrepNucleus home first.
   titles, pull to refresh, picker haptics, skeletons, long-press previews, Live Activities; round 2: swipe
   actions, tab-bar hide + status-tap, A-Z scrubber, keyboard-aware, Undo cards, blur-up, launch morph, sounds. One kill switch each.
 - [[Today in Medical History]] - the home Pro banner flips to today's event and back every 5 s; tap for the day's sheet. Flag `smd_today_history` (default on)

@@ -1,0 +1,333 @@
+/* StewardMD - liquid-header.js: the "liquid / melting header" (window.SMD_LIQUID).
+ *
+ * Owner, 2026-12-16: a large header (title, a day strip, a dark summary card) whose dark card MELTS as the list
+ * sheet rises over it (stretches, necks, breaks into drops, then is gone) while the title and the strip morph into a
+ * compact bar that stays pinned. Scrolling back re-forms the card from the drops. "Apply this type of UI transitions
+ * all over the app", so this file is the reusable engine and each screen supplies its own markup (prep-lqh.js is the
+ * first: PrepNucleus home).
+ *
+ * How it works
+ *   - Scroll-driven, not time-driven: every frame is a pure function of scrollTop, so it is reversible and can be
+ *     stopped or turned round mid-gesture with no jump. p = scrollTop / range (range is the sheet's travel up to the
+ *     bar, ~150-200 px on a phone); u = how far the sheet has climbed over the card.
+ *   - Spring settle: when the finger is off and the scroll has gone quiet between the two ends, scrollTop springs to
+ *     the nearer end (or the end the flick was heading for) on smd-spring.js. A touch, a wheel or a key stops it.
+ *   - The melt is a real alpha-threshold goo: the card is drawn in an SVG as one rounded rectangle plus a few circles,
+ *     under feGaussianBlur + feColorMatrix (alpha x 22 - 9). Blur makes neighbours overlap, the threshold cuts a sharp
+ *     edge back: shapes close together read as ONE body with liquid necks, shapes pulled apart snap into drops. Only
+ *     the shapes' `transform` attribute changes per frame. The SVG is drawn at a fraction of its size and scaled up
+ *     (TUNE.goo.res) so the filter costs a quarter of the pixels; the edges are soft anyway.
+ *   - Morph, not swap: the title, the subtitle and the strip are the SAME nodes in the pinned bar. They sit in their
+ *     compact place in the layout; placeholders in the scroller mark where they sit when expanded, and each frame
+ *     they get translate+scale between the two (FLIP). Text is laid out at its LARGE size and scaled down, so it is
+ *     never blown up and blurred.
+ *   - The card's text fades and lifts in the first third of the melt, so text is never stretched by the goo.
+ *   - Reduced motion: no goo and no settle; the card cross-fades and the header still collapses with the finger.
+ *   - Only transform and opacity are written. Nothing is written when p and u have not changed.
+ *
+ * Markup a screen provides (class names are the contract; see liquid-header.css):
+ *   bar overlay  .lqh-bar (position absolute over the scroller), holding the morphing nodes and .lqh-bar-bg
+ *   scroller     .lqh-scroll > .lqh-head (placeholders [data-lqh-ph="name"]) , .lqh-hero (.lqh-goo, .lqh-hero-in),
+ *                .lqh-sheet (the list)
+ *   attach({ scroller, bar, morphs: [{ el, ph, s1 }], hero, sheet }) -> controller { apply, measure, destroy, state }
+ *
+ * Kill switch: localStorage smd_liquid_header = "0". Pure maths (melt, morphAt, settleTarget, progress) load under node. */
+(function (G) {
+  "use strict";
+
+  /* ---------------- tunables (the owner asked for them to be listed) ---------------- */
+  var TUNE = {
+    rangeMin: 140, rangeMax: 200,          // the header's collapse is spread over the sheet's travel, held to 140-200 px
+    goo: { blur: 8, mul: 20, off: -8, res: 0.5, pad: 64 },
+    textFade: 0.32,                        // card text gone by this much melt
+    barBgFrom: 0.72,                       // the bar's own background fades in over the last 28% of the collapse
+    settle: { stiffness: 300, damping: 32, idleMs: 110, flick: 180 },
+    radius: 24                             // the card's corner radius (the goo rounds it, this sets the scale)
+  };
+
+  /* ---------------- pure maths ---------------- */
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ss(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }            // smoothstep
+  function seg(u, a, b) { return ss((u - a) / (b - a)); }                        // 0 before a, 1 after b
+  function hump(u, a, b) { var t = clamp((u - a) / (b - a), 0, 1); return Math.sin(Math.PI * t); }
+  // Header progress: eased, so the title and strip start and land softly while the finger is still on the glass.
+  function ease(p) { p = clamp(p, 0, 1); return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function progress(scrollTop, range) { return range > 0 ? clamp(scrollTop / range, 0, 1) : 0; }
+
+  // One morphing node at eased progress e: from its expanded offset (dx, dy, scale 1) to its compact place (0, 0, s1).
+  function morphAt(m, e) {
+    return { x: lerp(m.dx, 0, e), y: lerp(m.dy, 0, e), s: lerp(m.s0 == null ? 1 : m.s0, m.s1 == null ? 1 : m.s1, e) };
+  }
+
+  /* The melt, in the card's own box (0,0 top-left, W x H). u: 0 = whole card, 1 = the sheet has covered it. sl: where
+   * the sheet's top edge is in the same box (H + gap at u=0, 0 at u=1). Returns the body rectangle's transform (it is
+   * drawn as a W x H rect) and the drops as [cx, cy, r]. Everything below sl is under the sheet, so what shows is the
+   * band of liquid above the sheet's edge and what is thrown off it.
+   * Under the goo filter a drop smaller than about 1.2 x the blur does not show at all, and two shapes join while
+   * the gap between them is under about 2 x the blur: so drops are 14-26 across and travel 20+ to tear free.
+   *   0.00-0.55  the body stretches up; four bumps swell on its top edge (it wobbles)
+   *   0.15-0.70  the sides pull in (necking); the bumps and the two top corners are left behind as the body
+   *              shrinks away from them, neck, tear off upwards and become drops
+   *   0.55-0.95  the last thin band breaks into a row of beads along the sheet's edge, which shrink to nothing */
+  var TOP = [[0.18, 16, 0.04, 34], [0.42, 13, 0.12, 44], [0.63, 18, 0.0, 38], [0.85, 14, 0.09, 46]];   // x/W, r, delay, rise
+  var BEADS = [0.12, 0.31, 0.5, 0.69, 0.88];
+  function melt(u, W, H, sl) {
+    u = clamp(u, 0, 1);
+    var out = { body: null, drops: [], text: { o: 1 - seg(u, 0, TUNE.textFade), y: -10 * seg(u, 0, TUNE.textFade) } };
+    var lift = 10 * hump(u, 0, 0.6);                            // the body stretches upwards before it gives way
+    var thin = seg(u, 0.58, 0.88);                              // late: the band thins down onto the sheet's edge
+    var pinch = 0.11 * seg(u, 0.15, 0.7) + 0.2 * thin;          // its sides pull in (necking at the corners)
+    var edge = Math.min(sl, H);                                 // the visible waterline
+    var top = lerp(lift ? -lift : 0, edge + 2, thin), bottom = Math.min(H, sl + 20);   // tucked under the sheet edge
+    if (bottom - top > 1) out.body = [W * pinch, top, 1 - 2 * pinch, (bottom - top) / H];
+    // Bumps on the top edge: swell (the body wobbles), get left behind as the body drops away, neck, tear, shrink.
+    for (var j = 0; j < TOP.length; j++) {
+      var d = TOP[j], t0 = d[2];
+      var r = d[1] * seg(u, t0, t0 + 0.14) * (1 - seg(u, t0 + 0.42, t0 + 0.7));
+      if (r > 0.5) out.drops.push([W * d[0], 6 - lift - d[3] * seg(u, t0 + 0.1, t0 + 0.55), r]);
+    }
+    // The two top corners: as the sides pull in they stay put, stretch up and out, and tear off as teardrops; a small
+    // satellite drop follows each.
+    for (var k = -1; k <= 1; k += 2) {
+      var lr = 22 * seg(u, 0.08, 0.24) * (1 - seg(u, 0.6, 0.86)), away = seg(u, 0.2, 0.62);
+      if (lr > 0.5) {
+        var cx = k < 0 ? 20 : W - 20;
+        out.drops.push([cx - k * 4 * away, 18 - lift - 34 * away, lr]);
+        var sr = 13 * hump(u, 0.34, 0.8);
+        if (sr > 0.5) out.drops.push([cx + k * 22 * away, 30 - 14 * away, sr]);
+      }
+    }
+    // The last of the band beads up along the sheet's edge, the beads pull apart from it, then shrink to nothing.
+    for (var i = 0; i < BEADS.length; i++) {
+      var br = (14 + 4 * (i % 2)) * seg(u, 0.52 + 0.02 * i, 0.66 + 0.02 * i) * (1 - seg(u, 0.8 + 0.02 * i, 0.98));
+      if (br > 0.5) out.drops.push([W * BEADS[i], edge - 6 - 18 * seg(u, 0.64, 0.94), br]);
+    }
+    return out;
+  }
+
+  // Where a released, quiet scroll should settle: the nearer end, or the end a flick was heading for. end: the
+  // collapsed rest position (the sheet against the pinned bar); past it the list scrolls freely.
+  function settleTarget(scrollTop, range, velocity) {
+    if (scrollTop <= 0.5 || scrollTop >= range - 0.5) return null;
+    if (Math.abs(velocity || 0) > TUNE.settle.flick) return velocity > 0 ? range : 0;
+    return scrollTop < range / 2 ? 0 : range;
+  }
+
+  var seam = { TUNE: TUNE, melt: melt, morphAt: morphAt, ease: ease, progress: progress, settleTarget: settleTarget, clamp: clamp };
+  if (typeof module !== "undefined" && module.exports) module.exports = seam;
+  if (typeof window === "undefined") return;
+
+  var D = G.document, SVGNS = "http://www.w3.org/2000/svg", uid = 0;
+  function on() { try { return localStorage.getItem("smd_liquid_header") !== "0"; } catch (e) { return true; } }
+  function reduced() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+  function f2(x) { return Math.round(x * 100) / 100; }
+
+  /* The goo layer: one SVG, a filter, a body rect and a pool of circles (r = 1, placed by transform). */
+  function buildGoo(host, W, H) {
+    var P = TUNE.goo.pad, res = TUNE.goo.res, id = "lqhGoo" + (++uid);
+    var vw = W + 2 * P, vh = H + 2 * P;
+    var svg = D.createElementNS(SVGNS, "svg");
+    svg.setAttribute("class", "lqh-goo-svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("viewBox", (-P) + " " + (-P) + " " + vw + " " + vh);
+    svg.setAttribute("width", String(Math.round(vw * res)));
+    svg.setAttribute("height", String(Math.round(vh * res)));
+    svg.style.left = (-P) + "px"; svg.style.top = (-P) + "px";
+    svg.style.transform = "scale(" + (1 / res) + ")";
+    svg.innerHTML = '<defs><filter id="' + id + '" filterUnits="userSpaceOnUse" x="' + (-P) + '" y="' + (-P) + '" width="' + vw + '" height="' + vh + '" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="' + TUNE.goo.blur + '" result="b"/>' +
+      '<feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + TUNE.goo.mul + " " + TUNE.goo.off + '"/></filter></defs>' +
+      '<g filter="url(#' + id + ')"><rect class="lqh-goo-body" x="0" y="0" width="' + W + '" height="' + H + '" rx="' + TUNE.radius + '"/></g>';
+    var g = svg.querySelector("g"), body = svg.querySelector("rect"), pool = [];
+    for (var i = 0; i < 16; i++) {
+      var c = D.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", "0"); c.setAttribute("cy", "0"); c.setAttribute("r", "1");
+      c.setAttribute("transform", "scale(0)");
+      g.appendChild(c); pool.push(c);
+    }
+    host.innerHTML = "";
+    svg.__pnKeep = true;                   // an in-place repaint of the screen walks past it (prep.js morphKids)
+    host.appendChild(svg);
+    return { svg: svg, body: body, pool: pool, W: W, H: H, used: 0 };
+  }
+  function drawGoo(goo, m) {
+    if (m.body) goo.body.setAttribute("transform", "translate(" + f2(m.body[0]) + " " + f2(m.body[1]) + ") scale(" + f2(m.body[2] * 1000) / 1000 + " " + f2(m.body[3] * 1000) / 1000 + ")");
+    else goo.body.setAttribute("transform", "scale(0)");
+    var n = Math.min(m.drops.length, goo.pool.length);
+    for (var i = 0; i < n; i++) { var d = m.drops[i]; goo.pool[i].setAttribute("transform", "translate(" + f2(d[0]) + " " + f2(d[1]) + ") scale(" + f2(d[2]) + ")"); }
+    for (var j = n; j < goo.used; j++) goo.pool[j].setAttribute("transform", "scale(0)");
+    goo.used = n;
+  }
+
+  /* attach: wire one screen. o = { scroller, bar, barBg?, morphs: [{ el, ph, s1, s0? }], hero, heroIn?, goo?, sheet } */
+  function attach(o) {
+    var sc = o.scroller, bar = o.bar, hero = o.hero, sheet = o.sheet;
+    if (!sc || !bar || !sheet) return null;
+    var S = { range: 0, end: 0, melt: 1, heroTop: 0, barH: 0, p: -1, u: -1, raf: 0, touching: false, idle: 0, stop: null, rm: reduced(),
+              trk: G.SMD_SPRING && G.SMD_SPRING.tracker ? G.SMD_SPRING.tracker() : null, goo: null, dead: false, frames: 0 };
+    var morphs = (o.morphs || []).filter(function (m) { return m && m.el && m.ph; });
+    var heroIn = o.heroIn || (hero && hero.querySelector(".lqh-hero-in"));
+    var gooHost = o.goo || (hero && hero.querySelector(".lqh-goo"));
+    var barBg = o.barBg || bar.querySelector(".lqh-bar-bg");
+    sc.classList.add("lqh-on");
+    if (S.rm) sc.classList.add("lqh-rm");
+
+    // Layout offsets up to the bar's and the scroller's shared offset parent. Offsets ignore transforms, so a screen
+    // that is still sliding in (prep-motion.js moves the body and the title on a push or a pop) measures true; and an
+    // offset inside the scroller is in content terms, the same at any scroll position.
+    function off(el, stop) { var x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
+    function measure() {
+      if (G.getComputedStyle(sc).position === "static") sc.style.position = "relative";   // offsets inside it start at its edge
+      var R = bar.offsetParent;
+      morphs.forEach(function (m) {
+        var c = off(m.el, R), ph = off(m.ph, R);
+        m.dx = ph.x - c.x; m.dy = ph.y - c.y;               // the placeholder's place at scrollTop 0, from the compact place
+        m.el.style.transformOrigin = m.origin || "0 0";
+      });
+      var scY = off(sc, R).y;
+      S.barH = Math.max(0, off(bar, R).y + bar.offsetHeight - scY);
+      if (hero) {
+        hero.style.top = "auto";                                                   // sticky with no offset sits in the flow
+        S.heroTop = off(hero, sc).y;
+        hero.style.top = Math.round(S.heroTop) + "px";                             // sticky at its own place: it stays put
+      }
+      var shTop = off(sheet, sc).y;
+      S.range = clamp(shTop - S.barH, TUNE.rangeMin, TUNE.rangeMax);
+      // Where the collapsed state rests: the sheet's top edge tucked against the pinned bar (at least the range).
+      S.end = Math.max(S.range, shTop - S.barH);
+      S.melt = hero ? Math.max(1, shTop - S.heroTop) : 1;
+      S.sheetGap = hero ? shTop - (S.heroTop + hero.offsetHeight) : 0;
+      // The list must be able to travel the whole range even when it is short.
+      sheet.style.minHeight = Math.ceil(sc.clientHeight - S.barH + 1) + "px";
+      if (gooHost && hero && !S.rm) {
+        var W = Math.round(hero.offsetWidth), H = Math.round(hero.offsetHeight);
+        if (!S.goo || S.goo.W !== W || S.goo.H !== H || !S.goo.svg.isConnected) S.goo = buildGoo(gooHost, W, H);
+      }
+      // A repaint may have reset the classes and inline styles: forget what was written so apply() writes it all again.
+      sc.classList.add("lqh-on"); sc.classList.toggle("lqh-rm", S.rm);
+      S.p = S.u = -1; S.pinned = S.gone = S.inert = undefined;
+      apply();
+    }
+
+    function apply() {
+      if (S.dead) return;
+      var st = sc.scrollTop, p = progress(st, S.range), u = progress(st, S.melt);
+      if (p === S.p && u === S.u) return;
+      S.frames++;
+      if (p !== S.p) {
+        var e = ease(p);
+        for (var i = 0; i < morphs.length; i++) {
+          var t = morphAt(morphs[i], e);
+          morphs[i].el.style.transform = "translate3d(" + f2(t.x) + "px," + f2(t.y) + "px,0) scale(" + (Math.round(t.s * 10000) / 10000) + ")";
+        }
+        if (barBg) barBg.style.opacity = String(f2(ss((p - TUNE.barBgFrom) / (1 - TUNE.barBgFrom))));
+        var pinned = p > 0.985;
+        if (pinned !== S.pinned) { S.pinned = pinned; bar.classList.toggle("lqh-pinned", pinned); }
+      }
+      if (hero && u !== S.u) {
+        var H = hero.offsetHeight, sl = H + S.sheetGap - st;
+        if (S.rm) {
+          hero.style.opacity = String(f2(1 - ss(u / 0.7)));
+        } else {
+          var m = melt(u, hero.offsetWidth, H, sl);
+          if (S.goo) drawGoo(S.goo, m);
+          if (heroIn) { heroIn.style.opacity = String(f2(m.text.o)); heroIn.style.transform = "translate3d(0," + f2(m.text.y) + "px,0)"; }
+        }
+        var gone = u >= 1;
+        if (gone !== S.gone) { S.gone = gone; hero.classList.toggle("lqh-gone", gone); }
+        var inert = u > TUNE.textFade * 0.6;                     // the card stops taking taps once its text is fading
+        if (inert !== S.inert) { S.inert = inert; hero.classList.toggle("lqh-inert", inert); }
+      }
+      S.p = p; S.u = u;
+      if (o.onProgress) try { o.onProgress(p, u); } catch (x) {}
+    }
+
+    function frame() { S.raf = 0; if (!sc.isConnected) { destroy(); return; } apply(); }
+    function onScroll() {
+      if (S.trk) S.trk.add(sc.scrollTop, performance.now());
+      if (!S.raf) S.raf = requestAnimationFrame(frame);
+      if (!S.stop) armIdle();
+    }
+    function armIdle() { clearTimeout(S.idle); S.idle = setTimeout(maybeSettle, TUNE.settle.idleMs); }
+    function maybeSettle() {
+      if (S.touching || S.stop || S.rm || S.dead || S.benching || !G.SMD_SPRING) return;
+      var st = sc.scrollTop, to = settleTarget(st, S.end, S.trk ? S.trk.velocity() : 0);
+      if (to == null) return;
+      var v = S.trk ? S.trk.velocity() : 0;
+      S.stop = G.SMD_SPRING.animate({ from: st, to: to, velocity: v, stiffness: TUNE.settle.stiffness, damping: TUNE.settle.damping,
+        onUpdate: function (x) { sc.scrollTop = x; apply(); }, onDone: function () { S.stop = null; } });
+    }
+    function interrupt() { if (S.stop) { try { S.stop(); } catch (e) {} S.stop = null; } clearTimeout(S.idle); }
+    function onDown() { S.touching = true; interrupt(); }
+    function onUp() { S.touching = false; armIdle(); }
+    function onResize() { if (sc.isConnected) measure(); else destroy(); }
+    var mq = null;
+    function onMq() { S.rm = reduced(); sc.classList.toggle("lqh-rm", S.rm); if (!S.rm) S.goo = null; measure(); }
+
+    sc.addEventListener("scroll", onScroll, { passive: true });
+    sc.addEventListener("touchstart", onDown, { passive: true });
+    sc.addEventListener("pointerdown", onDown, { passive: true });
+    sc.addEventListener("wheel", interrupt, { passive: true });
+    sc.addEventListener("keydown", interrupt, { passive: true });
+    G.addEventListener("touchend", onUp, { passive: true });
+    G.addEventListener("touchcancel", onUp, { passive: true });
+    G.addEventListener("pointerup", onUp, { passive: true });
+    G.addEventListener("resize", onResize, { passive: true });
+    try { mq = matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", onMq); } catch (e) {}
+
+    function destroy() {
+      if (S.dead) return;
+      S.dead = true; interrupt(); if (S.raf) cancelAnimationFrame(S.raf);
+      sc.removeEventListener("scroll", onScroll); sc.removeEventListener("touchstart", onDown); sc.removeEventListener("pointerdown", onDown);
+      sc.removeEventListener("wheel", interrupt); sc.removeEventListener("keydown", interrupt);
+      G.removeEventListener("touchend", onUp); G.removeEventListener("touchcancel", onUp); G.removeEventListener("pointerup", onUp);
+      G.removeEventListener("resize", onResize);
+      try { if (mq && mq.removeEventListener) mq.removeEventListener("change", onMq); } catch (e) {}
+    }
+
+    /* bench(): an honest frame-rate check on the device itself (run from the debugger, test/run-liquid-header-fps.mjs).
+     * Moves scrollTop each frame like a finger would (down through the melt, a reversal mid-way, back up), and records
+     * the real frame-to-frame times and the time this file's own work takes per frame. Resolves with a summary. */
+    function bench(opts) {
+      opts = opts || {};
+      var plan = [[0, S.end, 900], [S.end, S.melt * 0.45, 600], [S.melt * 0.45, S.end, 500], [S.end, 0, 900]];
+      var dts = [], js = [], seg = 0, t0 = 0, last = 0, from = sc.scrollTop;
+      interrupt(); S.benching = true;
+      return new Promise(function (res) {
+        function tick(now) {
+          if (S.dead) { S.benching = false; res(null); return; }
+          if (!t0) { t0 = last = now; }
+          else { dts.push(now - last); last = now; }
+          var sg = plan[seg], t = (now - t0) / sg[2];
+          if (t >= 1) { seg++; t0 = now; if (seg >= plan.length) { S.benching = false; sc.scrollTop = from; apply(); res(summary()); return; } sg = plan[seg]; t = 0; }
+          var a = performance.now();
+          sc.scrollTop = sg[0] + (sg[1] - sg[0]) * ease(t);
+          apply();
+          js.push(performance.now() - a);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      function summary() {
+        var s = dts.slice().sort(function (x, y) { return x - y; }), n = s.length, sum = s.reduce(function (x, y) { return x + y; }, 0);
+        var hz = opts.hz || Math.round(1000 / s[Math.floor(n / 2)]);           // the display's own rate (60 or 120)
+        var budget = 1000 / hz * 1.5;
+        return { frames: n, hz: hz, avgFps: Math.round(n / sum * 1000 * 10) / 10, medianMs: f2(s[Math.floor(n / 2)]), p95Ms: f2(s[Math.floor(n * 0.95)]),
+          worstMs: f2(s[n - 1]), dropped: s.filter(function (x) { return x > budget; }).length,
+          jsAvgMs: f2(js.reduce(function (x, y) { return x + y; }, 0) / js.length), goo: !!S.goo, reducedMotion: S.rm, range: S.range, melt: S.melt };
+      }
+    }
+
+    measure();
+    G.SMD_LIQUID._last = function () { return S.dead ? null : ctl; };
+    var ctl = { measure: measure, apply: apply, destroy: destroy, state: S, bench: bench,
+      // For tests and the recording script: jump or glide to a scroll position exactly as a finger would leave it.
+      scrollTo: function (y) { interrupt(); sc.scrollTop = y; apply(); } };
+    return ctl;
+  }
+
+  G.SMD_LIQUID = { on: on, attach: attach, melt: melt, TUNE: TUNE, reduced: reduced,
+    bench: function (o) { var c = G.SMD_LIQUID._last && G.SMD_LIQUID._last(); return c ? c.bench(o) : Promise.resolve({ error: "no melting header on screen" }); } };
+})(typeof window !== "undefined" ? window : this);
