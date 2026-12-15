@@ -442,7 +442,24 @@
     if (st.contact > 0.5) return false;
     return true;
   }
-  function visibleLandmarks(st) { return LANDMARKS[st.routeId].filter(function (lm) { return landmarkVisible(st, lm); }); }
+  function visibleLandmarks(st) {
+    var V = G.ENDOLAB_VIDEO;
+    if (V && V.active && V.active(st) && V.landmarks) {
+      var pts = V.landmarks(st);
+      if (pts && pts.length) {
+        if (st.contact > 0.5) return [];
+        var out = [], seen = {};
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          if (seen[p.id] || len(p.x, p.y) > 0.6) continue;
+          var lm = landmarkById(st.routeId, p.id);
+          if (lm) { seen[p.id] = 1; out.push(lm); }
+        }
+        return out;
+      }
+    }
+    return LANDMARKS[st.routeId].filter(function (lm) { return landmarkVisible(st, lm); });
+  }
 
   /* ---------- actions ---------- */
   function setTip(st, x, y) { var m = len(x, y); if (m > 1) { x /= m; y /= m; } st.tipX = x; st.tipY = y; }

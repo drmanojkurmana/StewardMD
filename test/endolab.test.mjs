@@ -588,3 +588,124 @@ test('real-video OGD: frames run from the top of the oesophagus, only where they
   const dc = { frames: d.frames, segments: {} };
   assert.ok(Math.abs(V.idxAt(dc, M.ROUTES.colon.segments, 46) - 29.5) < 0.6);
 });
+
+test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks skipped over real frames, photo records real AO in centre', () => {
+  // 1. landmarks() maps a known image point through the exact drawFrame transform (including rotation and clamp).
+  const makeW = (videoOff) => {
+    const w = {
+      Image: function () { this.complete = true; this.naturalWidth = 384; },
+      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? '0' : null) }
+    };
+    w.window = w;
+    vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+    return w;
+  };
+  const w1 = makeW(false), M1 = w1.ENDOLAB_MODEL, V1 = w1.ENDOLAB_VIDEO;
+  const aoPt = [0.65, 0.35], icvPt = [0.25, 0.72];
+  V1.use({
+    frames: [
+      { cx: 0.4, cy: 0.5, lumen: true, clear: true, ao: aoPt, icv: icvPt },
+      { cx: 0.4, cy: 0.5, lumen: true, clear: true, ao: aoPt, icv: icvPt }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const st1 = M1.newState('colon-screen', 1);
+  st1.s = 92; st1.hand = null; st1.tipX = 0.9; st1.tipY = -0.3; st1.vidRot = Math.PI / 3;
+  // Record the canvas transform matrix applied by V1.base(st1) so we can verify landmarks() against drawFrame().
+  let tx = 0, ty = 0, rot = 0, mat = { x: 0, y: 0, rot: 0, dx: 0, dy: 0, dw: 0 };
+  const recCtx = {
+    save() {}, restore() {}, fillRect() {}, set fillStyle(v) {}, set globalAlpha(v) {},
+    translate(x, y) { tx = x; ty = y; },
+    rotate(a) { rot = a; },
+    drawImage(im, dx, dy, dw) { mat = { x: tx, y: ty, rot, dx, dy, dw }; }
+  };
+  const cx = 200, cy = 180, rad = 140;
+  assert.equal(V1.base(st1)(recCtx, cx, cy, rad), true);
+  // After ease in base(), st1.vidRot has updated; compute expected screen coords from mat (last drawFrame call).
+  const pts = V1.landmarks(st1, cx, cy, rad);
+  assert.equal(pts.length, 2);
+  for (const [id, pt] of [['ao', aoPt], ['icv', icvPt]]) {
+    const got = pts.find((p) => p.id === id);
+    const lx = mat.dx + pt[0] * mat.dw, ly = mat.dy + pt[1] * mat.dw;
+    const ex = mat.x + lx * Math.cos(mat.rot) - ly * Math.sin(mat.rot);
+    const ey = mat.y + lx * Math.sin(mat.rot) + ly * Math.cos(mat.rot);
+    assert.ok(Math.abs(got.x - ex) < 1e-6 && Math.abs(got.y - ey) < 1e-6, id + ' transform mismatch');
+  }
+
+  // 2. Drawn landmarks (ICV ellipse, AO arc) are not painted when opts.base paints a real frame.
+  const countMarks = (base) => {
+    let ellipses = 0, arcs = 0;
+    const f = fakeCtx();
+    const proxy = new Proxy(f.ctx, {
+      get(t, k) {
+        if (k === 'ellipse') return (...a) => { ellipses++; return t.ellipse(...a); };
+        if (k === 'arc') return (...a) => { arcs++; return t.arc(...a); };
+        return t[k];
+      }
+    });
+    const ds = M.newState('colon-screen', 1);
+    ds.s = 88; ds.findings = []; ds.bbps = null; ds.lens = null; ds.contact = 0; centreTip(ds);
+    R.draw(proxy, ds, { now: 1, base });
+    assert.equal(f.bad(), 0);
+    return { ellipses, arcs };
+  };
+  const drawnOnly = countMarks(null), realFrame = countMarks(() => true);
+  assert.ok(drawnOnly.ellipses > 0 && drawnOnly.arcs > 0, 'drawn view paints ICV and AO');
+  assert.equal(realFrame.ellipses, 0, 'no drawn ICV over a real frame');
+  assert.equal(realFrame.arcs, 0, 'no drawn AO over a real frame');
+
+  // 3. Photo press with video active records "ao" when real AO is in the central 60%, not when outside,
+  //    and leaves the model path unchanged when the frame has no marks or video is off.
+  const stIn = M1.newState('colon-screen', 1);
+  stIn.s = 90; stIn.hand = null; stIn.tipX = 0; stIn.tipY = 0;
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.52, 0.48] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.52, 0.48] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const gotIn = M1.capture(stIn);
+  assert.ok(gotIn.some((g) => g.id === 'ao'), 'real AO in centre recorded by capture');
+  assert.ok(stIn.captures.some((c) => c.id === 'ao'), 'ao stored in st.captures');
+  assert.equal(M1.score(stIn).parts.find((p) => p.id === 'photos').got, 10, 'scoring uses existing capture path');
+
+  // Outside central 60% (> 0.6 view radius): not recorded, and does not fall back to model AO.
+  const stOut = M1.newState('colon-screen', 1);
+  stOut.s = 90; stOut.hand = null; stOut.tipX = 0; stOut.tipY = 0;
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const gotOut = M1.capture(stOut);
+  assert.equal(gotOut.length, 0, 'off-centre real AO is not recorded');
+
+  // Frame with no marks: model path unchanged (records model AO at s = 90).
+  const stNoMarks = M1.newState('colon-screen', 1);
+  stNoMarks.s = 90; stNoMarks.hand = null; centreTip(stNoMarks);
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  assert.ok(M1.capture(stNoMarks).some((g) => g.id === 'ao'), 'unannotated frame falls back to model path');
+
+  // Video off: model path unchanged even when frame has off-centre AO mark.
+  const wOff = makeW(true), MOff = wOff.ENDOLAB_MODEL, VOff = wOff.ENDOLAB_VIDEO;
+  VOff.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const stOff = MOff.newState('colon-screen', 1);
+  stOff.s = 90; stOff.hand = null; centreTip(stOff);
+  assert.ok(MOff.capture(stOff).some((g) => g.id === 'ao'), 'video off uses model path');
+});
