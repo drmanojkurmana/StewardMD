@@ -97,6 +97,39 @@
     // all: the shorter topics inside them follow, as a top-up ("community acquired pneumonia" then "pneumonia").
     return all ? longest.concat(found.filter(function (k) { return longest.indexOf(k) < 0; })) : longest;
   }
+  /* Strict top-up (Knowledge Library reader, Dec 2026): when a disease's own topic is thin, related() tops up from the
+     shorter topics inside its name. "Angioimmunoblastic T-cell lymphoma" topped up from "t cell" (cytokine diagrams) and
+     from "lymphoma" (hepatosplenic and cutaneous T-cell lymphoma pictures). headWord is the last word of the page's name;
+     a strict top-up only uses parent topics ending in it, and foreignHead(text, own, head) is true when the text names a
+     different kind of that head ("Hepatosplenic T-cell lymphoma" on the AITL page): a word right before the head, walking
+     back past the page's own words, that the page's name does not have, unless the whole name stands right there. A plain
+     "Lymphoma", "Lymph node with lymphoma" or "Pneumococcal lobar pneumonia" (on Lobar pneumonia) stays. */
+  var HEAD_STOP = { of: 1, the: 1, a: 1, an: 1, and: 1, or: 1, with: 1, without: 1, in: 1, on: 1, for: 1, to: 1, from: 1, by: 1, at: 1, vs: 1, versus: 1, showing: 1, after: 1, before: 1 };
+  // spellings and accents differ between a picture and its page ("Hypokalemic" / "Hypokalaemic", "Behcet" / "Behçet")
+  function kindWords(s) {
+    var t = String(s || ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return topicWords(t.replace(/\([^)]*\)/g, " ")).map(function (w) {
+      return w.replace(/ae|oe/g, "e").replace(/([^aeiou])our$/, "$1or").replace(/is(e|ed|ing|ation)$/, "iz$1");
+    });
+  }
+  function headWord(name) {
+    var w = kindWords(name), h = w.length ? w[w.length - 1] : "";
+    return h.length < 3 || /^(?:\d+|[ivx]+|type|stage|grade|class)$/.test(h) ? "" : h;   // "Diabetes mellitus type 2": no head
+  }
+  function foreignHead(text, own, head) {
+    if (!head) return false;
+    var mine = {}; (own || []).forEach(function (w) { mine[w] = 1; });
+    var n = (own || []).length;
+    return String(text || "").split(/[,:;()\[\]|]+|\s[-\u2013\u2014]\s/).some(function (seg) {
+      var w = kindWords(seg);
+      for (var i = 0; i < w.length; i++) {
+        if (w[i] !== head) continue;
+        if (n && w.slice(i - n + 1, i + 1).join(" ") === own.join(" ")) continue;   // "Pneumococcal lobar pneumonia" on Lobar pneumonia
+        for (var j = i - 1; j >= 0 && !HEAD_STOP[w[j]]; j--) if (!mine[w[j]]) return true;
+      }
+      return false;
+    });
+  }
   /* blockKey(text): the key a rendered paragraph is filed under in the placement map (tools/extract-image-blocks.mjs
      calls this same function). Lowercase letters and digits only, then FNV-1a, base 36. */
   function blockKey(text) {
@@ -170,6 +203,8 @@
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
+    headWord: headWord,
+    foreignHead: foreignHead,
     blockKey: blockKey,
     PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
@@ -777,8 +812,9 @@
     if (!topicsP) topicsP = fetchJSON(BASE + "topics.json").catch(function (e) { topicsP = null; throw e; });
     return topicsP;
   }
-  /* related(phrases) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no repeats. */
-  function related(phrases, max) {
+  /* related(phrases, max, strict) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no
+     repeats. strict (Knowledge Library reader; true or the disease id): only the same kind of thing (see foreignHead). */
+  function related(phrases, max, strict) {
     max = max || 12;
     var rf = syncCacheMode();
     return loadTopics().then(function (T) {
@@ -792,11 +828,37 @@
           var id = x[0] + ":" + x[1]; if (seen[id]) return; seen[id] = 1; refs.push(x);
         });
       }
-      take(main, max);
-      if (refs.length < Math.ceil(max / 2)) take(extra, Math.ceil(max / 2));   // a thin specific topic tops up from its parent
+      var half = Math.ceil(max / 2), head = strict ? headWord((phrases || [])[0]) : "";
+      var ends = function (k) { var w = k.split(" "); return w[w.length - 1] === head; };
+      // strict only when the name's last word is itself a topic ending ("lymphoma", "pneumonia"); "Diabetes mellitus type 2"
+      // keeps the plain rule
+      if (!head || !main.concat(extra).some(ends)) strict = false;
+      if (!strict) {
+        take(main, max);
+        if (refs.length < half) take(extra, half);   // a thin specific topic tops up from its parent
+      } else {
+        // "Diffuse large B-cell lymphoma" also matched the one-word topic "diffuse" (systemic sclerosis, adenomyosis)
+        var lone = function (k) { return k.indexOf(" ") < 0 && !ends(k); }, kept = main.filter(function (k) { return !lone(k); });
+        if (kept.length) main = kept;
+        extra = extra.filter(ends);
+        var whole = kindWords((phrases || [])[0]).join(" "), trusted = 0;
+        main.forEach(function (k) { if (kindWords(k).join(" ") === whole) trusted = 1; });
+        take(main, max + 24);
+        var nMain = refs.length;
+        if (nMain < max * 2) take(extra, nMain + half + 24);   // top-up candidates only when the own topic is thin
+      }
       var slugs = []; refs.forEach(function (x) { var s = T.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
       return Promise.all(slugs.map(loadSystem)).then(function () {
-        return refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; }).filter(Boolean);
+        var list = refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; });
+        if (!strict) return list.filter(Boolean);
+        var own = kindWords((phrases || [])[0]), pageId = typeof strict === "string" ? strict : "";
+        // a picture filed under this very disease (ka) always fits
+        var fit = function (e) { return e && ((pageId && e.ka === pageId) || (!foreignHead(e.t, own, head) && !foreignHead(e.kn, own, head))); };
+        // pictures of the disease's own full-name topic are kept as they are; a parent topic ("pneumonia" on Lobar pneumonia) is
+        // filtered
+        var out = list.slice(0, nMain).filter(function (e) { return trusted ? !!e : fit(e); }).slice(0, max);
+        list.slice(nMain).forEach(function (e) { if (out.length < half && fit(e)) out.push(e); });
+        return out;
       });
     });
   }
@@ -805,7 +867,7 @@
   function strip(host, phrases, opts) {
     opts = opts || {};
     if (!host || !enabled()) return Promise.resolve(0);
-    return related(phrases, opts.max).then(function (list) {
+    return related(phrases, opts.max, opts.strict || false).then(function (list) {
       if (opts.skip) list = list.filter(function (e) { return !opts.skip(e.s); });
       var old = host.querySelector(":scope > .igl-strip"); if (old) old.parentNode.removeChild(old);
       if (!list.length || !host.isConnected) return 0;

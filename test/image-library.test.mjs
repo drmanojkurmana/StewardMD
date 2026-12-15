@@ -452,3 +452,19 @@ test("upload-redraw-figures: lists webp files under prep-bank/figs-redraw/ and r
   assert.throws(() => listRedrawFiles(tmp), /refuse/);
 });
 
+
+test("client strict top-up: another kind of the same disease is left off a Knowledge Library page", () => {
+  const own = (n) => PURE.topicWords(n);
+  const aitl = own("Angioimmunoblastic T-cell lymphoma"), h = PURE.headWord("Angioimmunoblastic T-cell lymphoma");
+  assert.equal(h, "lymphoma");
+  assert.equal(PURE.foreignHead("Hepatosplenic T-cell lymphoma pathology", aitl, h), true, "a different lymphoma");
+  assert.equal(PURE.foreignHead("Extranodal NK/T cell lymphoma, nasal type", aitl, h), true);
+  assert.equal(PURE.foreignHead("Subcutaneous Panniculitis-Like T-Cell Lymphoma", aitl, h), true);
+  assert.equal(PURE.foreignHead("Lymphoma", aitl, h), false, "the plain parent stays");
+  assert.equal(PURE.foreignHead("Lymph node with lymphoma", aitl, h), false);
+  assert.equal(PURE.foreignHead("AITL Lymph Node Histology", aitl, h), false, "no head word, nothing to judge");
+  assert.equal(PURE.foreignHead("Pneumococcal Lobar Pneumonia", own("Lobar pneumonia"), "pneumonia"), false, "the whole name is there");
+  assert.equal(PURE.foreignHead("Aspiration pneumonia", own("Lobar pneumonia"), "pneumonia"), true);
+  assert.equal(PURE.foreignHead("Hypokalemic Periodic Paralysis", own("Hypokalaemic periodic paralysis"), "paralysi"), false, "spelling");
+  assert.equal(PURE.headWord("Diabetes mellitus type 2"), "", "a number is no head");
+});
