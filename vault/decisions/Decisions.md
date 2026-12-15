@@ -13042,3 +13042,16 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
+- Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
+  wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
+  app), questions with a picture left out (battles show text only). Before, battles read the bank files only and, for
+  subjects whose questions live in overlays (most NEET-SS), a small static pool built in October without explanations.
+  `functions/_prep-arena.js drawItems(..., { qbank: true, ovc, fixes })`; the Worker bundles `prep/bank/overlay-counts.json`
+  and reads the MaiK manifest counts from R2 at run time. Fallbacks: bank files only, then the pool. Daily sprints and
+  grand tests are unchanged (no qbank option).
+- Round length 20 s -> 50 s (`prep-arena-worker/src/core.js ROUND_SECS`). Speed points stay 10 + up to 10, linear in the
+  time left of the 50 s. The practice opponent's pauses scale with the round (same share of the round as at 20 s).
+- Ships as: `wrangler deploy` of prep-arena-worker (server half: questions + timer) and an OTA (app half: the home row
+  reads "7 QBank questions, 50 seconds each"; the battle screen already uses the server's `secs`). No store build.
