@@ -2246,7 +2246,9 @@
     var bi;
     var outPat = mc.isDiagnostic
       ? /\b(diag\w*|ref\w*|truth|gold|disease|positive|status|case|outcome|death|died|mortal\w*|event)\b/i
-      : /\b(death|died|mortal\w*|event|outcome|status|complic\w*|recur\w*|relapse|infect\w*|surviv\w*|readmiss\w*|target)\b/i;
+      : (mc.isCaseControl
+        ? /\b(case[_ ]?control|case|disease|status|outcome|death|died|mortal\w*|event|diagnosis|target)\b/i
+        : /\b(death|died|mortal\w*|event|outcome|status|complic\w*|recur\w*|relapse|infect\w*|surviv\w*|readmiss\w*|target)\b/i);
     for (bi = bins.length - 1; bi >= 0; bi--) {
       if (bins[bi] !== timeCol && outPat.test(bins[bi] + " " + humanColumnLabel(bins[bi]))) {
         outcomeCol = bins[bi];

@@ -3655,10 +3655,20 @@
         return targetRes;
       }
 
-      return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-        task: "manuscript_draft",
-        input: pass1Payload
-      }).then(function (res) {
+      function callSplitDraftPass(payload, retriesLeft) {
+        return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+          task: "manuscript_draft",
+          input: payload
+        }).catch(function (err) {
+          var isToutErr = err && (err.status === 408 || err.status === 504 || err.status === 524 || err.code === "timeout" || err.code === "http_408" || err.code === "http_504");
+          if (isSplitWhole && isToutErr && retriesLeft > 0) {
+            return callSplitDraftPass(payload, retriesLeft - 1);
+          }
+          throw err;
+        });
+      }
+
+      return callSplitDraftPass(pass1Payload, 1).then(function (res) {
         var d1 = res && (res.draft || res);
         var secs1 = (d1 && Array.isArray(d1.sections)) ? d1.sections : [];
         var present1 = {};
@@ -3692,19 +3702,13 @@
           var pChain = Promise.resolve(res);
           if (!present1.methods) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["methods"], false, acc)
-              }).then(function (resM) { return mergeDraftPassInto(acc, resM); });
+              return callSplitDraftPass(buildFollowPassInput(["methods"], false, acc), 1).then(function (resM) { return mergeDraftPassInto(acc, resM); });
             });
           }
           if (!present1.introduction) {
             pChain = pChain.then(function (acc) {
               var introIn = es5Extend(input, { sectionIds: ["introduction"], fetchBackgroundRefs: true });
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: introIn
-              }).then(function (resI) {
+              return callSplitDraftPass(introIn, 1).then(function (resI) {
                 var di = resI && (resI.draft || resI);
                 if (di && Array.isArray(di.backgroundRefs) && di.backgroundRefs.length && d1) {
                   d1.backgroundRefs = di.backgroundRefs;
@@ -3715,34 +3719,22 @@
           }
           if (!present1.results) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["results"], false, acc)
-              }).then(function (resR) { return mergeDraftPassInto(acc, resR); });
+              return callSplitDraftPass(buildFollowPassInput(["results"], false, acc), 1).then(function (resR) { return mergeDraftPassInto(acc, resR); });
             });
           }
           if (!present1.discussion) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["discussion"], true, acc)
-              }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+              return callSplitDraftPass(buildFollowPassInput(["discussion"], true, acc), 1).then(function (resD) { return mergeDraftPassInto(acc, resD); });
             });
           }
           if (!present1.declarations) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["declarations"], false, acc)
-              }).then(function (resDec) { return mergeDraftPassInto(acc, resDec); });
+              return callSplitDraftPass(buildFollowPassInput(["declarations"], false, acc), 1).then(function (resDec) { return mergeDraftPassInto(acc, resDec); });
             });
           }
           pass2Promise = pChain;
         } else if (isSplitWhole && !(present1.introduction && present1.discussion)) {
-          pass2Promise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-            task: "manuscript_draft",
-            input: buildFollowPassInput(["introduction", "discussion", "declarations"], true)
-          }).then(function (res2) { return mergeDraftPassInto(res, res2); });
+          pass2Promise = callSplitDraftPass(buildFollowPassInput(["introduction", "discussion", "declarations"], true), 1).then(function (res2) { return mergeDraftPassInto(res, res2); });
         } else {
           pass2Promise = Promise.resolve(res);
         }
