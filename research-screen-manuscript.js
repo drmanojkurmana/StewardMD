@@ -872,7 +872,7 @@
         var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
         inner += '<div style="margin-top:10px;display:grid;gap:10px;width:100%;">';
         if (typeof SMD.orbHtml === "function") {
-          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
+          inner += SMD.orbHtml("MaiK ResearchOrchestra is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
         }
         inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
         inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
@@ -881,7 +881,7 @@
         if (typeof SMD.snakeOfferHtml === "function") {
           inner += SMD.snakeOfferHtml("rmdPoSnakeSlot", {
             title: "Manuscript Wait Snake",
-            subtitle: "Play while Ask MaiK Pro drafts your manuscript"
+            subtitle: "Play while MaiK ResearchOrchestra drafts your manuscript"
           });
         } else {
           inner += '  <div id="rmdPoSnakeSlot" class="rmd-po-snake-slot"></div>';
@@ -1137,7 +1137,7 @@
         : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls; *Conditions apply). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
-    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. Ask MaiK Pro writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
+    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. MaiK ResearchOrchestra writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
     h.push('  <p class="rmd-po-cost-note" data-rmd-po-quote>' + sentence + '</p>');
     h.push('  <div class="rmd-po-confirm-actions">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="po-start">Start draft</button>');
@@ -1159,7 +1159,7 @@
     if (!isPoEnabled()) return "";
     var opt = getActiveDraftOption();
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
-    var btnLabel = opt && opt.sectionId ? "Draft section (Ask MaiK Pro)" : "Full draft (Ask MaiK Pro)";
+    var btnLabel = opt && opt.sectionId ? "Draft section (MaiK ResearchOrchestra)" : "Full draft (MaiK ResearchOrchestra)";
     var h = [];
     h.push('<div class="rmd-po-block">');
     h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-po-btn" data-rmd="full-draft-po"' + (isPoActive ? ' disabled="disabled"' : '') + '>' + esc(btnLabel) + '</button>');
@@ -3010,7 +3010,7 @@
   function renderMaikComparisonHtml() {
     var h = [];
     h.push('<div class="rmd-maik-compare" data-rmd="maik-compare">');
-    h.push('  <div class="rmd-maik-compare-head">Ask MaiK vs Ask MaiK Pro: Time, Cost and Quality</div>');
+    h.push('  <div class="rmd-maik-compare-head">Ask MaiK vs MaiK ResearchOrchestra: Time, Cost and Quality</div>');
     h.push('  <div class="rmd-maik-compare-grid">');
     h.push('    <div class="rmd-maik-compare-col">');
     h.push('      <div class="rmd-maik-compare-title">Ask MaiK <span class="rmd-badge rmd-badge-soft">Fast draft</span></div>');
@@ -3022,7 +3022,7 @@
     h.push('      </ul>');
     h.push('    </div>');
     h.push('    <div class="rmd-maik-compare-col rmd-maik-compare-col-pro">');
-    h.push('      <div class="rmd-maik-compare-title">Ask MaiK Pro <span class="rmd-badge rmd-badge-pill">Multi-pass</span></div>');
+    h.push('      <div class="rmd-maik-compare-title">MaiK ResearchOrchestra <span class="rmd-badge rmd-badge-pill">Multi-pass</span></div>');
     h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
     h.push('        <li><strong>Processing:</strong> Up to 16 passes (single section) or 64 passes (full paper). Plans outline, writes section by section, critiques prose, and runs number and citation checks (resumable).</li>');
     h.push('        <li><strong>Time:</strong> 1 to 4 minutes.</li>');
@@ -3034,7 +3034,7 @@
     h.push('  <div class="rmd-maik-compare-example" data-rmd="maik-compare-example">');
     h.push('    <div class="rmd-maik-compare-ex-title">Example: 12-trial SGLT2 inhibitor meta-analysis (pooled RR 0.72, 95% CI 0.61 to 0.85, I2 = 18%)</div>');
     h.push('    <p><strong>Ask MaiK (15 to 30s):</strong> Writes a 4-section draft stating the pooled RR 0.72 (95% CI 0.61 to 0.85) and key background findings in one pass; you manually cross-check individual trial event counts, subgroups, and certainty wording.</p>');
-    h.push('    <p><strong>Ask MaiK Pro (1 to 4 min):</strong> Allocates section word budgets, drafts from your verified extraction table, checks every 2x2 study count, sensitivity range, RoB 2 domain, and GRADE rating against your saved run, and automatically rewrites any unverified claim before finishing.</p>');
+    h.push('    <p><strong>MaiK ResearchOrchestra (1 to 4 min):</strong> Allocates section word budgets, drafts from your verified extraction table, checks every 2x2 study count, sensitivity range, RoB 2 domain, and GRADE rating against your saved run, and automatically rewrites any unverified claim before finishing.</p>');
     h.push('  </div>');
     h.push('</div>');
     return h.join("\n");
@@ -3089,7 +3089,7 @@
       var showPoCard = isPoEnabled() && srForPo;
       if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
-        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Ask MaiK Pro (Deep multi-pass section)' : 'Ask MaiK Pro (Deep multi-pass paper)') + '</div>');
+        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'MaiK ResearchOrchestra (Deep multi-pass section)' : 'MaiK ResearchOrchestra (Deep multi-pass paper)') + '</div>');
         h.push('      <div class="rmd-draft-opt-desc">Plans, writes, critiques, and cross-checks every pooled statistic and citation against your locked protocol, verified studies, and saved analysis on this phone.</div>');
         h.push(poBlockHtml());
         h.push('    </div>');
