@@ -23,6 +23,15 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   2D canvas sits on top (transparent) for bleeding, wash, bubbles, frame and marks, and still takes the taps.
 - **3D flag:** `smd_endolab3d`, default **ON** where WebGL 1 with `OES_standard_derivatives` exists. `"0"` or
   `?endolab3d=0` turns it off; no WebGL or a lost context falls back to the 2D drawing.
+- **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
+  gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
+  agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band
+  unwrapped from one HyperKvasir frame. Large paler/pinker patches come from non-repeating noise. Lighting: red
+  subsurface glow, gentler distance falloff, hue-keeping tone curve, wet glints and droplets; a camera pass (bloom,
+  softness, grain) through a framebuffer; exposure lags about a third of a second. Geometry in real mode: uneven
+  oesophageal folds, a front-to-back slit when collapsed, a closed sphincter rosette at 40 cm. Saliva bubbles sit on the
+  wall. Credits: `assets/endolab/CREDITS.md`, `SOURCES.json`, and a line in the OGD debrief Reference list.
+  `build-www.sh` copies `assets/endolab/`. Nothing moves on screen, so the tap test is unchanged.
 - **Flag + default:** `smd_endolab`, default **ON**. Kill switch `localStorage.smd_endolab = "0"` or `?endolab=0`;
   `?endolab=1` forces it on. The Home tile, the ACT handler and the loader read the same rule.
 - **Data:** localStorage `smd_endolab_v1` = `{ mode: "coached" | "exam", best: { caseId: percent, drill: n } }`. No
