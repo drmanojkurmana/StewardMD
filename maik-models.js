@@ -357,6 +357,32 @@
       mlxSlower: true   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
       // f16 KV tried 2026-12-02 (A/B v875): 2.3 tok/s decode vs 5.0 on q8 KV, so q8 (the default) stays.
     },
+    /* Clinical Kompact V1 (owner, 2026-12-16): ck544 plus GRPO reasoning rounds and a round on answering FROM supplied book notes
+     * (run grpo-rag-full). Mac tests of this Q4 file: 539 guideline questions WITH notes 77.6% vs 69.9% for the same model before
+     * the notes round (p=3e-5); 933 clean questions without notes 68.4 vs 68.5 (tie). A separate pack, so nobody's Compact
+     * download is replaced. TEXT-ONLY for the same reason as Compact. No MLX: the published MLX files are ck544 weights. */
+    "clinical-kompact-v1": {
+      label: "Clinical Kompact V1",
+      actual: "Clinical Kompact V1 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "StewardMD's newest 4B fine-tune, trained to answer from the guide book. Text only. Checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 3, medical: 3, general: 1,
+        bestFor: "Guideline and treatment questions answered from the guide book.",
+        why: "Same size as MAiK Clinical Compact, with extra training on reading reference notes and answering from them.",
+        pick: "Testing build: compare it with MAiK Clinical Compact on your own questions. Text only. Check figures against the Knowledge Base."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "clinical-kompact-v1-Q4_K_M.gguf",
+        url: R2 + "/clinical-kompact-v1-Q4_K_M.gguf",
+        bytes: 2489894048,   // exact
+        sha256: "5760ae8fe615406dc685e8c4e882e3dfb99f95d55e9bd9ceb13d9125ade02451"
+      }]
+    },
     /* MaiK Clinical 2 (owner, 2026-12-04): Google's MedGemma 2 E4B (Gemma 4, released 2026-12-03), NOT a
      * StewardMD fine-tune, so own:false and no StewardMD badge. Labs: a 5.6 GB opt-in download.
      * Measured on the shipped llama.cpp b11696 (macOS slice, Q4_K_M, 4096 ctx): loads, 23.6 tok/s on an M-class
@@ -676,6 +702,7 @@
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-clinical-compact": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
+    "clinical-kompact-v1": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
     "maik-clinical-2":   { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.40, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
