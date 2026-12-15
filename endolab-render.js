@@ -477,12 +477,20 @@
   }
 
   /* ---------- public ---------- */
+  // The view's outline: a real video processor shows an octagon (a square with cut corners), the plain look a circle.
+  function viewPath(ctx, cx, cy, R) {
+    if (!(G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn())) { ctx.arc(cx, cy, R, 0, Math.PI * 2); return; }
+    var a = R, b = R * 0.6, P = [[a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a], [a, -b]];
+    ctx.moveTo(cx + P[0][0], cy + P[0][1]);
+    for (var i = 1; i < 8; i++) ctx.lineTo(cx + P[i][0], cy + P[i][1]);
+    ctx.closePath();
+  }
   function draw(ctx, st, opts) {
     opts = opts || {};
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.save();
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
     if (st.retro) drawRetro(ctx, st, cx, cy, R);
     else {
       drawTunnel(ctx, st, cx, cy, R, now);
@@ -501,7 +509,7 @@
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.clearRect(0, 0, W, H);
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
     if (!st.retro) {
       for (var i = 0; i < st.findings.length; i++) {
         var f = st.findings[i];
@@ -519,8 +527,8 @@
     drawOverlays(ctx, st, cx, cy, R, now, true);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
-    // Black outside the round view, as on the endoscopy screen.
-    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, R, 0, Math.PI * 2, true); ctx.fill();
+    // Black outside the view, as on the endoscopy screen.
+    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.rect(0, 0, W, H); viewPath(ctx, cx, cy, R); ctx.fill("evenodd");
   }
   function drawMarks(ctx, st, ids, cx, cy, R) {
     for (var i = 0; i < st.findings.length; i++) {

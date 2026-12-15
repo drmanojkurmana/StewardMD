@@ -510,6 +510,8 @@
     // Squamous: smooth, glossy, fine branching vessels; palisade vessels just above the Z-line.
     "  if(wSq>0.0 && tex){",
     "    alb=mix(alb,tSq*(0.85+0.3*vstr),wSq); h+=wSq*0.1*(hSq-0.5); spec=mix(spec,1.35,wSq); shin=mix(shin,95.0,wSq);",
+    // Faint circular ridges of the muscular wall, the rings seen receding into a real lumen.
+    "    if(uReal>0.5){ h+=wSq*0.12*pow(0.5+0.5*sin(s*7.0+0.8*sin(th*2.0+s*0.3)),3.0); }",
     "  } else if(wSq>0.0){",
     "    float fine=vessel(p*3.0,0.03)*0.55*fadeF(lod,3.0)+vessel(p*7.0,0.05)*0.3*fadeF(lod,7.0);",
     "    float pal=0.0; if(uZline>0.0){ float pz=(1.0-smoothstep(0.0,2.0,uZline-s))*step(s,uZline+0.05); float pl=vn(vec3(s*0.9,th*16.0,2.0)); pal=pz*(1.0-smoothstep(0.0,0.06,abs(pl-0.5)))*smoothstep(0.35,0.6,vn(vec3(s*2.0,th*5.0,8.0)))*fadeF(lod,4.0); }",
@@ -633,12 +635,12 @@
     "  vec3 col=vec3(0.0); float hl=0.0;",
     "  for(int k=0;k<2;k++){",
     "    vec3 Lv=(k==0?uL0:uL1)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2);",
-    "    float att= uReal>0.5 ? 1.25/(0.25+pow(d2,0.6)) : 1.7/(0.2+d2);",
+    "    float att= uReal>0.5 ? 0.9/(0.25+pow(d2,1.3)) : 1.7/(0.2+d2);",
     "    float ndl=dot(N,L); float wrap=max((ndl+0.3)/1.3,0.0);",
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.2)*step(0.0,ndl)*spec*att*(1.0-0.7*uContact);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*att*(1.0-0.7*uContact);",
     "  }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
@@ -647,7 +649,7 @@
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*uExp-0.1,0.0)*3.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*uExp-0.35,0.0)*2.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",
@@ -675,7 +677,7 @@
     "  for(int i=0;i<8;i++){ float a=float(i)*0.785398; bl+=br(uPx*vec2(cos(a),sin(a))*3.0)+0.7*br(uPx*vec2(cos(a+0.39),sin(a+0.39))*7.0)+0.4*br(uPx*vec2(cos(a+0.2),sin(a+0.2))*12.0); }",
     "  c+=bl*0.16*vec3(1.0,0.93,0.9);",
     // A video processor's look: shadows lifted a touch and tinted, highlights rolled towards a warm white.
-    "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.05,1.0,smoothstep(0.7,0.95,lu))),0.0);",
+    "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.25,1.0,smoothstep(0.7,0.95,lu))),0.0);",
     "  c=c+vec3(0.012,0.004,0.006)*(1.0-c);",
     "  c=1.0-(1.0-c)*(1.0-c*0.08);",
     "  c+=(hh(gl_FragCoord.xy*0.37+uT)-0.5)*0.035*(0.4+c);",
@@ -825,7 +827,7 @@
       var sd = st.seed || 1, hp = function (k) { var x = Math.sin(sd * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
       gl.uniform1f(loc.uExp, expS * (real ? 0.74 + 0.34 * hp(1) : 1));
       gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
-      gl.uniform3f(loc.uWb, 1, real ? 0.93 + 0.12 * hp(4) : 1, real ? 0.92 + 0.16 * hp(5) : 1);
+      gl.uniform3f(loc.uWb, 1, real ? 0.95 + 0.12 * hp(4) : 1, real ? 0.62 + 0.16 * hp(5) : 1);
       var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
       for (var tu = 0; tu < 6; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : zb]); }
       gl.activeTexture(gl.TEXTURE0);

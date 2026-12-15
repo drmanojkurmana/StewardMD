@@ -10,6 +10,8 @@
   var M = G.ENDOLAB_MODEL, R = G.ENDOLAB_RENDER;
   var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
   // Credit for the real mucosa tiles in the 3D view (assets/endolab/CREDITS.md).
+  // The real look shows the octagonal view of a video processor, so the stage drops its round mask.
+  function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
   var IMG_REF = "Mucosa texture from HyperKvasir images (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
   var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
 
@@ -166,7 +168,7 @@
       '<button class="edl-finish" data-act="finish">Finish</button>') +
       '<div class="edl-run">' +
       '<div class="edl-brief"><p>' + esc(c.stem) + "</p></div>" +
-      '<div class="edl-stage" id="edlStage">' +
+      '<div class="edl-stage' + octCls() + '" id="edlStage">' +
       '<canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic view"></canvas>' +
       '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
@@ -445,7 +447,7 @@
     d.answered = false;
     var html = top("Back to cases", "Quick classify", "Question " + (d.i + 1) + " of " + d.qs.length + " · " + d.right + " right") +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
+      '<div class="edl-stage edl-stage-still' + octCls() + '" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
       '<h2 class="edl-h2">' + esc(sc.name) + "</h2><p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
       '<div class="edl-opts">' + sc.classes.map(function (c) { return '<button class="edl-opt" data-act="dpick" data-id="' + c.id + '">' + esc(c.name) + "</button>"; }).join("") + "</div>" +
