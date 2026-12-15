@@ -3,10 +3,11 @@
 
 Uses python3, numpy, and Pillow only (no cv2).
 
-Phase 1-3 usage:
+Phase 1-4 usage:
     python3 scripts/endolab-realcolon.py score
     python3 scripts/endolab-realcolon.py sheets
     python3 scripts/endolab-realcolon.py ship
+    python3 scripts/endolab-realcolon.py check
 """
 import argparse
 import json
@@ -517,6 +518,98 @@ def cmd_ship(args) -> None:
     )
 
 
+def cmd_check(args) -> None:
+    """Phase 4: verify shipped frames and render a contact sheet of all shipped tiles."""
+    out_dir = Path(args.out_dir)
+    json_path = Path(args.json_out)
+    sheet_path = Path(args.sheet)
+
+    with open(json_path) as fh:
+        rc = json.load(fh)
+    frames = rc["frames"]
+    n = len(frames)
+
+    actual_files = sorted(p.name for p in out_dir.glob("rc-*.jpg"))
+    expected_files = [f"rc-{i:03d}.jpg" for i in range(n)]
+    if actual_files != expected_files:
+        raise AssertionError(
+            f"Shipped file mismatch: expected {len(expected_files)}, found {len(actual_files)}"
+        )
+
+    sizes: list[int] = []
+    non_progressive: list[str] = []
+    bad_dims: list[tuple[str, tuple[int, int]]] = []
+    cols = args.cols
+    tile = args.tile_size
+    label_h = 22
+    pad = 3
+    rows = math.ceil(n / cols)
+    sheet = Image.new("RGB", (cols * (tile + pad) + pad, rows * (tile + label_h + pad) + pad), (18, 18, 22))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default(size=13)
+
+    for i, entry in enumerate(frames):
+        fpath = out_dir / f"rc-{i:03d}.jpg"
+        sz = os.path.getsize(fpath)
+        sizes.append(sz)
+        im = Image.open(fpath)
+        if im.size != (args.size, args.size):
+            bad_dims.append((fpath.name, im.size))
+        if not im.info.get("progressive"):
+            non_progressive.append(fpath.name)
+
+        r = i // cols
+        c = i % cols
+        x0 = pad + c * (tile + pad)
+        y0 = pad + r * (tile + label_h + pad)
+        sheet.paste(im.resize((tile, tile), Image.Resampling.BILINEAR), (x0, y0))
+
+        if entry.get("lumen") and entry.get("cx") is not None and entry.get("cy") is not None:
+            lx = x0 + int(entry["cx"] * tile)
+            ly = y0 + int(entry["cy"] * tile)
+            draw.ellipse((lx - 4, ly - 4, lx + 4, ly + 4), outline=(0, 230, 255), width=2)
+
+        tag = "RO" if entry.get("redout") else f"s{entry['sharp']:.2f}"
+        color = (255, 190, 90) if entry.get("redout") else (235, 240, 245)
+        draw.rectangle((x0, y0 + tile, x0 + tile - 1, y0 + tile + label_h - 1), fill=(28, 30, 36))
+        draw.text((x0 + 3, y0 + tile + 4), f"{i:03d} f{entry['f']} {tag}", fill=color, font=font)
+
+    sheet_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(sheet_path, "JPEG", quality=85)
+
+    # Also write 4 horizontal strip crops if requested for high-resolution inspection
+    if args.strips > 1:
+        strip_rows = math.ceil(rows / args.strips)
+        cell_h = tile + label_h + pad
+        for s_idx in range(args.strips):
+            y_a = max(0, s_idx * strip_rows * cell_h)
+            y_b = min(sheet.height, (s_idx + 1) * strip_rows * cell_h + pad)
+            if y_b > y_a:
+                crop_path = sheet_path.with_name(f"{sheet_path.stem}-part{s_idx + 1}.jpg")
+                sheet.crop((0, y_a, sheet.width, y_b)).save(crop_path, "JPEG", quality=88)
+
+    total_bytes = sum(sizes)
+    min_bytes = min(sizes)
+    max_bytes = max(sizes)
+    max_idx = sizes.index(max_bytes)
+    min_idx = sizes.index(min_bytes)
+    ro_cnt = sum(1 for f in frames if f.get("redout"))
+    lumen_cnt = sum(1 for f in frames if f.get("lumen"))
+    mono = all(frames[i]["f"] < frames[i + 1]["f"] for i in range(n - 1))
+
+    print(
+        f"Checked {n} shipped frames -> {sheet_path} ({sheet.width}x{sheet.height}, "
+        f"{os.path.getsize(sheet_path)} B)\n"
+        f"  f range: {frames[0]['f']}..{frames[-1]['f']} (strictly increasing={mono})\n"
+        f"  dimensions!=({args.size},{args.size}): {len(bad_dims)}, non-progressive: {len(non_progressive)}\n"
+        f"  size min={min_bytes} B ({min_bytes/1024:.1f} KB, rc-{min_idx:03d}.jpg), "
+        f"median={int(np.median(sizes))} B, "
+        f"max={max_bytes} B ({max_bytes/1024:.1f} KB, rc-{max_idx:03d}.jpg)\n"
+        f"  total={total_bytes} B ({total_bytes / (1024 * 1024):.3f} MB)\n"
+        f"  redouts={ro_cnt}/{n} ({100.0 * ro_cnt / n:.2f}%), lumen={lumen_cnt}/{n} ({100.0 * lumen_cnt / n:.1f}%)"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="REAL-Colon 001-011 frame processor")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -554,6 +647,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--quality", type=int, default=70, help="JPEG quality")
     sp.add_argument("--workers", type=int, default=0, help="Parallel worker count")
     sp.set_defaults(func=cmd_ship)
+
+    ck = sub.add_parser("check", help="Phase 4: verify shipped frames and build contact sheet")
+    ck.add_argument("--out-dir", default="assets/endolab", help="Directory containing rc-*.jpg")
+    ck.add_argument("--json-out", default="assets/endolab/rc.json", help="Path to rc.json")
+    ck.add_argument("--sheet", default=".claude-tmp/rc-shipped.jpg", help="Output contact sheet path")
+    ck.add_argument("--cols", type=int, default=20, help="Columns in contact sheet")
+    ck.add_argument("--tile-size", type=int, default=180, help="Square tile size in px")
+    ck.add_argument("--size", type=int, default=384, help="Expected shipped image dimension")
+    ck.add_argument("--strips", type=int, default=4, help="Number of horizontal strip crops for inspection")
+    ck.set_defaults(func=cmd_check)
     return p
 
 
