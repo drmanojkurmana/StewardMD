@@ -72,3 +72,20 @@ test("app wiring: index.html loads the line, and no image credit text names an A
     for (const c of creditish) assert.doesNotMatch(c, /gemini|nano banana|authored with claude|vertex/i, f + ": " + c);
   }
 });
+
+test("stylesheet: the line adds its own CSS to <head> when the page has none", () => {
+  const appended = [];
+  const fakeDoc = {
+    head: { appendChild: (el) => appended.push(el) },
+    currentScript: { src: "/smd-attrib.js?v=attrX" },
+    querySelector: (sel) => (/smd-attrib\.css/.test(sel) ? appended.find((e) => e.rel === "stylesheet") || null : null),
+    createElement: () => ({ setAttribute() {} }),
+  };
+  const src = fs.readFileSync(path.join(ROOT, "smd-attrib.js"), "utf8");
+  const win = { document: fakeDoc, addEventListener() {} };
+  new Function("window", "globalThis", "module", src)(win, win, undefined);
+  win.SMD_ATTRIB.link({ cr: "X", li: "CC BY 4.0" });
+  win.SMD_ATTRIB.link({ cr: "Y", li: "CC BY 4.0" });
+  assert.equal(appended.length, 1, "added once");
+  assert.equal(appended[0].href, "/smd-attrib.css?v=attrX", "same version token as the script");
+});

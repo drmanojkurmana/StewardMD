@@ -1,7 +1,7 @@
 /* smd-attrib.css - the one quiet "Image attribution and license (i)" line under a picture, and its sheet.
    Owner 2026-12-16 asked for a 6 to 8 px line. 8 px text cannot be read on a phone and fails accessibility, so the
    text is 11 px (the smallest legible size, close to what the owner's reference shows) in a muted colour; the tap
-   area stays 32 px tall without adding visible height. */
+   row is 44 px tall, the app's touch-target rule. smd-attrib.js also adds this file to <head> if it is missing. */
 .smd-attrib{display:inline-flex;align-items:center;gap:5px;margin:2px 0 0;padding:0;min-height:44px;border:0;background:none;
   font-family:inherit;font-size:11px;font-weight:400;line-height:1.2;letter-spacing:.01em;color:#8a8f98;cursor:pointer;text-align:left;
   -webkit-tap-highlight-color:transparent}

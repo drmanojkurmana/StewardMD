@@ -83,9 +83,22 @@
     '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
     '<circle cx="8" cy="4.9" r=".95" fill="currentColor"/><path d="M8 7.2v4.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 
+  /* The line's own stylesheet, kept in <head>: index.html's <link> sits in <body>, which some screens replace. */
+  var CSS_V = (function () {
+    try { var s = G.document && G.document.currentScript, m = s && /[?&]v=([\w.-]+)/.exec(s.src); return m ? m[1] : ""; } catch (e) { return ""; }
+  })();
+  function ensureCss() {
+    var d = G.document;
+    if (!d || !d.head || d.querySelector('link[rel="stylesheet"][href*="/smd-attrib.css"]')) return;
+    var l = d.createElement("link");
+    l.rel = "stylesheet"; l.href = "/smd-attrib.css" + (CSS_V ? "?v=" + CSS_V : ""); l.setAttribute("data-smd-attrib-css", "1");
+    d.head.appendChild(l);
+  }
+
   /* extraClass lets a module place the line (e.g. inside a dark viewer). Returns "" when info is empty. */
   function link(info, extraClass) {
     if (!info) return "";
+    ensureCss();
     var d = describe(info);
     if (!d.who && !d.li && !d.u) return "";
     var data = { cr: str(info.cr), li: str(info.li), u: d.u, ai: d.ai ? 1 : 0, o: info.o === "stewardmd" ? "stewardmd" : "", video: info.video ? 1 : 0 };
@@ -108,6 +121,7 @@
   }
   function open(info, from) {
     var doc = G.document; if (!doc) return;
+    ensureCss();
     close();
     var d = describe(info), rows = "";
     rows += '<p class="smd-attrib-who">' + esc(d.who || "Source not recorded") + "</p>";
