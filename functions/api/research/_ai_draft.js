@@ -321,7 +321,60 @@ function protocolDraft(parsed) {
   const analysisSrc = parsed.analysis && typeof parsed.analysis === "object" ? parsed.analysis : {};
   const measure = ["RR", "OR", "HR", "RD", "MD", "SMD"].indexOf(analysisSrc.measure) >= 0 ? analysisSrc.measure : "RR";
   const model = asText(analysisSrc.model, 300) || "random-effects";
-  return { title, pico, peco, eligibility, outcomes: { primary, secondary }, analysis: { measure, model } };
+  const out = { title, pico, peco, eligibility, outcomes: { primary, secondary }, analysis: { measure, model } };
+  const rawInc = parsed.inclusionCriteria || parsed.inclusion_criteria;
+  const rawExc = parsed.exclusionCriteria || parsed.exclusion_criteria;
+  const rawOps = parsed.operationalDefinitions || parsed.operational_definitions;
+  const rawVars = parsed.dataVariables || parsed.data_variables;
+  const rawSecObj = parsed.secondaryObjectives || parsed.secondary_objectives;
+  if (typeof parsed.rationale === "string" && parsed.rationale.trim()) out.rationale = noEmDash(asText(parsed.rationale, 3000));
+  if (typeof parsed.primaryObjective === "string" && parsed.primaryObjective.trim()) out.primaryObjective = noEmDash(asText(parsed.primaryObjective, 1000));
+  else if (typeof parsed.primary_objective === "string" && parsed.primary_objective.trim()) out.primaryObjective = noEmDash(asText(parsed.primary_objective, 1000));
+  if (Array.isArray(rawSecObj)) out.secondaryObjectives = rawSecObj.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 10);
+  if (Array.isArray(rawInc)) out.inclusionCriteria = rawInc.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 20);
+  if (Array.isArray(rawExc)) out.exclusionCriteria = rawExc.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 20);
+  if (Array.isArray(rawOps)) {
+    out.operationalDefinitions = rawOps.map((op) => {
+      if (typeof op === "string") return noEmDash(asText(op, 600));
+      if (op && typeof op === "object") {
+        const tm = noEmDash(asText(op.term || op.name || op.variable, 160));
+        const df = noEmDash(asText(op.definition || op.criteria || op.description, 600));
+        return tm && df ? { term: tm, definition: df } : (df || tm);
+      }
+      return "";
+    }).filter(Boolean).slice(0, 12);
+  }
+  if (parsed.sampleSize && typeof parsed.sampleSize === "object" && !Array.isArray(parsed.sampleSize)) {
+    const ssObj = {};
+    if (parsed.sampleSize.targetN != null && isFinite(Number(parsed.sampleSize.targetN))) ssObj.targetN = Number(parsed.sampleSize.targetN);
+    if (parsed.sampleSize.method) ssObj.method = noEmDash(asText(parsed.sampleSize.method, 400));
+    if (parsed.sampleSize.justification) ssObj.justification = noEmDash(asText(parsed.sampleSize.justification, 1500));
+    if (Object.keys(ssObj).length) out.sampleSize = ssObj;
+  } else if (typeof parsed.sampleSizeJustification === "string" && parsed.sampleSizeJustification.trim()) {
+    out.sampleSize = { justification: noEmDash(asText(parsed.sampleSizeJustification, 1500)) };
+  }
+  if (typeof parsed.statisticalPlan === "string" && parsed.statisticalPlan.trim()) out.statisticalPlan = noEmDash(asText(parsed.statisticalPlan, 2500));
+  else if (typeof parsed.statistical_plan === "string" && parsed.statistical_plan.trim()) out.statisticalPlan = noEmDash(asText(parsed.statistical_plan, 2500));
+  if (typeof parsed.ethicsNotes === "string" && parsed.ethicsNotes.trim()) out.ethicsNotes = noEmDash(asText(parsed.ethicsNotes, 1500));
+  if (typeof parsed.limitations === "string" && parsed.limitations.trim()) out.limitations = noEmDash(asText(parsed.limitations, 1500));
+  if (Array.isArray(rawVars)) {
+    out.dataVariables = rawVars.map((dv) => {
+      if (!dv || typeof dv !== "object") return null;
+      const lbl = noEmDash(asText(dv.label || dv.name || dv.key, 120));
+      const key = noEmDash(asText(dv.key || lbl, 60)).toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
+      if (!key) return null;
+      return {
+        key,
+        label: lbl || key,
+        type: ["number", "categorical", "date", "text"].indexOf(String(dv.type || "").toLowerCase()) >= 0 ? String(dv.type).toLowerCase() : "text",
+        unit: noEmDash(asText(dv.unit || "-", 40)) || "-",
+        coding: noEmDash(asText(dv.coding || "", 180)),
+        definition: noEmDash(asText(dv.definition || lbl, 300)),
+        sample: noEmDash(asText(dv.sample != null ? String(dv.sample) : "", 60)),
+      };
+    }).filter(Boolean).slice(0, 24);
+  }
+  return out;
 }
 
 function bracketsBalanced(s) {
@@ -902,6 +955,11 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     sections.splice(1, 0, { id: "keywords", heading: "Keywords", text: kwList.join("; ") });
   }
   if (kwList.length) out.keywords = kwList;
+  const rawKp = root.keyPoints || root.key_points || (root.sections && !Array.isArray(root.sections) && (root.sections.keyPoints || root.sections.key_points));
+  if (Array.isArray(rawKp)) {
+    const kpList = rawKp.map((kp) => noEmDash(asText(kp, 350))).filter(Boolean).slice(0, 5);
+    if (kpList.length) out.keyPoints = kpList;
+  }
   if (extraRefs && (Array.isArray(extraRefs.list) || Array.isArray(extraRefs.bgList))) {
     const finalRefs = Array.isArray(extraRefs.list) ? extraRefs.list.slice() : [];
     const includedKeys = new Set(finalRefs.map((r) => r.key));
@@ -1415,10 +1473,18 @@ function caseReportDraft(parsed, refsContext) {
   if (Array.isArray(sec.learningPoints || sec.learning_points)) {
     learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => cleanCaseSecText(lp, 500, null)).filter(Boolean);
   }
+  let keyPoints = [];
+  if (Array.isArray(sec.keyPoints || sec.key_points || parsed.keyPoints || parsed.key_points)) {
+    keyPoints = (sec.keyPoints || sec.key_points || parsed.keyPoints || parsed.key_points).map((kp) => cleanCaseSecText(kp, 350, null)).filter(Boolean).slice(0, 4);
+  }
+  if (!keyPoints.length && learningPoints.length) {
+    keyPoints = learningPoints.slice(0, 4);
+  }
   if (!title || !abstract || !introduction || !casePresentation || !discussion || !conclusion) {
     return null;
   }
   return {
+    ...(keyPoints.length ? { keyPoints } : {}),
     sections: {
       title,
       keywords,
@@ -3008,6 +3074,7 @@ export async function aiDraft(ctx, projectId, body) {
   let manuscriptDraftCtx = null;
   let caseReportDraftOpt = null;
   let caseReportRefsContext = null;
+  let protocolRefsOut = [];
   let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
@@ -3025,16 +3092,27 @@ export async function aiDraft(ctx, projectId, body) {
       protoType.indexOf("synthesis") < 0 &&
       protoType.indexOf("diagnostic accuracy review") < 0;
     const isObsProto = isPrimaryProto && protoType.indexOf("rct") < 0 && protoType.indexOf("randomized") < 0 && protoType.indexOf("randomised") < 0 && protoType.indexOf("trial") < 0;
+    const wantRichProto = input.richSynopsis === true;
+    const richSchemaHint = wantRichProto
+      ? (" ALSO include rich postgraduate protocol synopsis fields in the same JSON: rationale (2-3 cohesive paragraphs with Indian clinical relevance), primaryObjective, secondaryObjectives (array of 2-4 concise bullets), inclusionCriteria (array of specific clinical/demographic criteria), exclusionCriteria (array of specific exclusions), operationalDefinitions (array of {term, definition}), sampleSize ({targetN, method, justification}), statisticalPlan (specific statistical tests matched to variables plus multivariable/ROC regression and 'p < 0.05'), ethicsNotes, limitations, and dataVariables (array of 8-14 {key, label, type, unit, coding, sample} variables tailored to this thesis for the Excel Master Chart).")
+      : "";
     system = isPrimaryProto
       ? ("You draft a primary clinical study protocol for " + (project.study_type || "an observational study") + ". Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
-        "peco " + (isObsProto ? "{population, exposure, comparison, outcome}" : "or null") + ", eligibility (array of participant-level inclusion and exclusion criteria strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "peco " + (isObsProto ? "{population, exposure, comparison, outcome}" : "or null") + ", eligibility (array of participant-level inclusion and exclusion criteria strings), outcomes {primary, secondary}, analysis {measure, model}." + richSchemaHint + " " +
         "Populate population, " + (isObsProto ? "exposure (in both pico.intervention and peco.exposure), " : "intervention, ") + "comparison, and outcome directly from the supplied Question; never write 'Not applicable' when an exposure, comparator, or outcome is provided. Write participant-level eligibility criteria, never 'Include studies...'. measure is RR, OR, HR, MD or SMD. Do not invent results.")
       : ("You draft a review protocol. Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
-        "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}." + richSchemaHint + " " +
         "measure is RR, OR, HR, MD or SMD. Do not invent results.");
-    prompt = "Title: " + (project.title || "") +
+    if (wantRichProto && input.fetchBackgroundRefs !== false && env.RESEARCH_CONTACT_EMAIL) {
+      const pSeed = asText(input.title || project.title || project.research_question, 300);
+      if (pSeed) {
+        protocolRefsOut = await fetchBackgroundRefsForTopic(pSeed, asText(input.researchQuestion || project.research_question, 500), env, { targetCount: 6, limit: 8, budgetMs: 3200 });
+      }
+    }
+    prompt = "Title: " + (project.title || input.title || "") +
       "\nPaper type: " + (project.study_type || "") +
-      "\nQuestion: " + (project.research_question || "") +
+      "\nQuestion: " + (project.research_question || input.researchQuestion || "") +
+      (input.sampleSizeNote ? ("\nTarget sample size basis: " + asText(input.sampleSizeNote, 800)) : "") +
       "\nOutcome notes: " + JSON.stringify(bits.protocol.outcomes || {}) +
       (stored.length || added.length ? ("\nStudies:\n" + stored.concat(added).slice(0, 30).join("\n")) : "");
   } else if (task === "search_query") {
@@ -3171,7 +3249,12 @@ export async function aiDraft(ctx, projectId, body) {
       /case[\s_-]?series/i.test(String(input.articleType || "")) ||
       (/\bPatient\s+1\b/i.test(caseText) && /\bPatient\s+2\b/i.test(caseText));
     caseReportDraftOpt = await resolveAiDraftOption(db, input);
-    const crTitleSeed = asText(input.title || project.title, 300) || caseText.split(/[.!?\n]/)[0].slice(0, 180);
+    const rawCrProjTitle = asText(input.title || project.title, 300);
+    const isGenericCrTitle = !rawCrProjTitle || /^(?:(?:my|new|untitled)\s+)?(?:case\s+(?:report|series)|study|project|research)$/i.test(rawCrProjTitle.trim());
+    const diagMatch = caseText.match(/(?:^|\n)\s*(?:Final\s+)?Diagnosis\s*[:=-]\s*([^\n.;]{4,180})/i) ||
+      caseText.match(/(?:^|\n)\s*Presenting[^:\n]*[:=-]\s*([^\n.;]{4,180})/i);
+    const extractedCrSeed = diagMatch ? diagMatch[1].trim() : caseText.split(/[.!?\n]/)[0].trim().slice(0, 180);
+    const crTitleSeed = (!isGenericCrTitle ? rawCrProjTitle : extractedCrSeed) || rawCrProjTitle || extractedCrSeed;
     let crBgRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     if (!crBgRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL && crTitleSeed) {
       crBgRefs = await fetchBackgroundRefsForTopic(crTitleSeed, asText(project.research_question, 500), env, { targetCount: 10, limit: 12, budgetMs: 4200 });
@@ -3383,7 +3466,7 @@ export async function aiDraft(ctx, projectId, body) {
             "In Discussion, organize with the 5 BMJ/ICMJE markdown subheadings (`### Principal findings`, `### Comparison with existing literature`, `### Mechanisms and clinical implications`, `### Strengths and limitations`, `### Conclusions`) covering key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
             declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. "));
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations) formatted to top-tier peer-reviewed journal standards (The BMJ, PLOS Medicine, JAMA). " +
-      "Return ONLY JSON {title, keywords, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms and id is one of abstract, introduction, methods, results, discussion, declarations. " +
+      "Return ONLY JSON {title, keywords, keyPoints, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms, keyPoints is an array of 3 concise clinical takeaway bullets grounded in the exact study results, and id is one of abstract, introduction, methods, results, discussion, declarations. " +
       designGuidance +
       REAL_PAPER_BRAND_HYGIENE_RULE +
       directives.depthRule +
@@ -3462,7 +3545,9 @@ export async function aiDraft(ctx, projectId, body) {
           ? Math.max(15000, 24000 - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
-    : overrideArgs;
+    : (task === "protocol" && input.richSynopsis === true
+      ? Object.assign({ maxOutputTokens: 2800 }, overrideArgs)
+      : overrideArgs);
   const out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
   if (out.error) return out.error;
   let totalCostInr = out.costInr || 0;
@@ -3470,7 +3555,12 @@ export async function aiDraft(ctx, projectId, body) {
   let usedModel = out.model;
   let parsed = extractJson(out.text);
   let draft = null;
-  if (task === "protocol") draft = protocolDraft(parsed);
+  if (task === "protocol") {
+    draft = protocolDraft(parsed);
+    if (draft && Array.isArray(protocolRefsOut) && protocolRefsOut.length) {
+      draft.references = protocolRefsOut.slice(0, 8);
+    }
+  }
   else if (task === "search_query") draft = searchDraft(parsed);
   else if (task === "title_abstract") draft = titleDraft(parsed);
   else if (task === "iec_application") draft = iecDraft(parsed);
