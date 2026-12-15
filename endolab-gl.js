@@ -780,16 +780,16 @@
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*min(att,0.7)*(1.0-0.7*uContact);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.45)*step(0.0,ndl)*spec*min(att*2.2,0.9)*(1.0-0.7*uContact);",
     "  }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tint=pow(vec3(clamp(lm*1.1,0.02,1.0)),vec3(0.0,0.4,0.45)); col*=mix(vec3(1.0),tint,0.45); }",
-    "  float fz=smoothstep(uFar-3.5,uFar,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.035,0.008,0.006),fz) : col*(1.0-fz);",
+    "  float fz=smoothstep(uFar-5.2,uFar-1.2,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0001,0.00002,0.000015)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35+0.1*wGa+0.15*wCo,0.0)*2.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.99,0.985)*max(hl*min(uExp,1.6)-0.34+0.05*wGa+0.15*wCo,0.0)*3.2; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",
@@ -831,21 +831,21 @@
     "    c=mix(texture2D(uS,uv).rgb,acc/12.0,lb);",
     "  }",
     "  vec3 b=texture2D(uS,vUv+vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv-vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv+vec2(0.0,uPx.y)).rgb+texture2D(uS,vUv-vec2(0.0,uPx.y)).rgb;",
-    "  c=mix(c,b*0.25,0.4*(1.0-lb));",
-    // The wall right next to the lens is nearer than the focus, so the rim of the view is soft.
-    "  float df=smoothstep(0.55,0.95,rr)*2.5;",
-    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.2).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.6)*(1.0-lb)); }",
+    "  c=mix(c,b*0.25,0.10*(1.0-lb));",
+    // The wall right next to the lens is nearer than the focus, so only the outer rim softens slightly.
+    "  float df=smoothstep(0.84,1.0,rr)*0.7;",
+    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.0).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.3)*(1.0-lb)); }",
     "  vec3 bl=vec3(0.0);",
     // Eight taps on a ring, turned a little each ring, so the bloom is round with no cross.
     "  for(int i=0;i<8;i++){ float a=float(i)*0.785398; bl+=br(uPx*vec2(cos(a),sin(a))*3.0)+0.7*br(uPx*vec2(cos(a+0.39),sin(a+0.39))*7.0)+0.4*br(uPx*vec2(cos(a+0.2),sin(a+0.2))*12.0); }",
-    "  c+=bl*0.16*vec3(1.0,0.93,0.9);",
-    // A video processor's look: shadows lifted a touch and tinted, highlights rolled towards a warm white.
-    "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.25,1.0,smoothstep(0.7,0.95,lu))),0.0);",
-    "  c=c+vec3(0.012,0.004,0.006)*(1.0-c);",
+    "  c+=bl*0.07*vec3(1.0,0.93,0.9);",
+    // A video processor's look: shadows kept deep, highlights rolled towards a warm white.
+    "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.22,1.0,smoothstep(0.7,0.95,lu))),0.0);",
+    "  c=c+vec3(0.004,0.001,0.002)*(1.0-c);",
     "  c=1.0-(1.0-c)*(1.0-c*0.08);",
     // Where the mesh left a hole (wall nearer than the near plane at the rim, or past the far end in the middle), show
     // what a scope shows there: an out-of-focus, bright wall at the rim and darkness down the lumen.
-    "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*7.0); nb+=vec4(q.rgb*q.a,q.a); } } c= nb.a>0.5 ? nb.rgb/nb.a*1.05 : vec3(0.03,0.009,0.007); }",
+    "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*4.0); nb+=vec4(q.rgb*q.a,q.a); } } vec3 avg=nb.a>0.5 ? nb.rgb/nb.a : vec3(0.0); c=(rr>0.72 && dot(avg,vec3(0.333))>0.12) ? avg*1.05 : vec3(0.014,0.004,0.003); }",
     // Fog is a milky veil (real fogged frames: contrast down a third, the darkest parts lifted); a smear a thinner one;
     // the drop has a dark lower meniscus and a bright crescent towards the light.
     "  float lu0=dot(c,vec3(0.333));",
@@ -858,7 +858,7 @@
     // Narrow Band Imaging: the display's red shows the green (540 nm) light and its green and blue the blue (415 nm) light,
     // so mucosa turns a near-neutral grey and vessels, which drink both, stand out dark.
     "  if(uNbi>0.5){ c=vec3(c.g,c.b*0.9+c.g*0.25,c.b*0.95+c.g*0.12)*1.04; }",
-    "  c+=(hh(gl_FragCoord.xy*0.37+uT)-0.5)*0.035*(0.4+c);",
+    "  c+=(hh(gl_FragCoord.xy*0.37+uT)-0.5)*0.025*(0.4+c)*(1.0-smoothstep(0.86,0.99,dot(c,vec3(0.333))));",
     "  gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);",
     "}"
   ].join("\n");
@@ -1026,7 +1026,7 @@
       var sd = st.seed || 1, hp = function (k) { var x = Math.sin(sd * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
       gl.uniform1f(loc.uExp, expS * (real ? 0.74 + 0.34 * hp(1) : 1));
       gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
-      gl.uniform3f(loc.uWb, 1, real ? 0.95 + 0.12 * hp(4) : 1, real ? 0.62 + 0.16 * hp(5) : 1);
+      gl.uniform3f(loc.uWb, 1, real ? 0.94 + 0.10 * hp(4) : 1, real ? 0.82 + 0.12 * hp(5) : 1);
       var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
       for (var tu = 0; tu < 6; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : zb]); }
       gl.activeTexture(gl.TEXTURE0);
