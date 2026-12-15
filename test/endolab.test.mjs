@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab.js', 'endolab-loader.js'];
+const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab-video.js', 'endolab.js', 'endolab-loader.js'];
 
 function loadModel() {
   const w = {}; w.window = w;
@@ -528,4 +528,23 @@ test('stomach real look: tortuous rugae with shaded valleys, full tile detail, b
   assert.ok(/tGa\/max\(texture2D\(uGaA,uvG,5\.0\)/.test(fs), 'gastric tile keeps its full local detail at the calibrated colour');
   assert.ok(/wGa\*2\.6\)\*uReal\*smoothstep\(0\.55,0\.8,vn\(vec3\(p\.x\*3\.0/.test(fs) && /grad\*\(0\.4-0\.32\*wGa\*uReal\)/.test(fs), 'coarse wet relief for blob highlights; specular ignores the fine tile relief (no sparkle)');
   assert.ok(GL.buildScene(Object.assign(M.newState('ogd-photo', 4), { s: 44 }), 0).foam.length >= 1, 'froth on the gastric body is drawn');
+});
+
+test('real-video colon: depth picks frames through the segment ranges, the base layer replaces the drawn wall', () => {
+  const w = { ENDOLAB_MODEL: M }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, segs = M.ROUTES.colon.segments;
+  const d = { frames: Array.from({ length: 100 }, () => ({ cx: 0.5, cy: 0.5, lumen: true })), segments: { caecum: [0, 9], ascending: [10, 29], transverse: [30, 59], descending: [60, 74], sigmoid: [75, 89], rectum: [90, 99] } };
+  assert.equal(V.idxAt(d, segs, 92), 0, 'deepest point is the caecum frame');
+  assert.equal(V.idxAt(d, segs, 0), 99, 'the anus is the last frame');
+  let last = 100;
+  for (let s = 0; s <= 92; s += 0.5) { const u = V.idxAt(d, segs, s); assert.ok(u <= last + 1e-9 && u >= 0 && u <= 99, 'monotone at ' + s); last = u; }
+  assert.ok(V.idxAt(d, segs, 52) > 59 && V.idxAt(d, segs, 52) < 60, 'the splenic flexure sits between descending and transverse');
+  // No segment ranges: a straight line over the whole route.
+  assert.ok(Math.abs(V.idxAt({ frames: d.frames }, segs, 46) - 49.5) < 0.01);
+  // The 2D renderer takes a base layer and skips its own tunnel, foam and residue when it paints.
+  const st = M.newState('colon-screen', 4); let called = 0;
+  const f = fakeCtx(); R.draw(f.ctx, st, { now: 1, base: () => { called++; return true; } }); assert.equal(f.bad(), 0); assert.equal(called, 1);
+  assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
+  assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
 });

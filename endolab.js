@@ -148,6 +148,13 @@
     // 3D frame without the pass) gets the same mapping as a CSS filter.
     nbiFilter(cv, nbi);
     nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
+    // Real-video colon: real frames on the 2D canvas; the 3D canvas is hidden, not dropped, for the other routes.
+    var VID = G.ENDOLAB_VIDEO, gcv = $("edlGL");
+    if (VID && VID.active(s)) {
+      if (gcv) gcv.style.visibility = "hidden";
+      try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, base: VID.base(s) }); return; } catch (e) {}
+    }
+    if (gcv) gcv.style.visibility = "";
     if (st.gl) {
       try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
       catch (e) { dropGL(); }
@@ -231,6 +238,7 @@
     st.view = "run";
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
+    if (c.route === "colon" && G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "");
     var html = top("Leave the case", c.title, routeLabel(c) + " · " + (st.run.coached ? "Coached" : "Exam"),
       '<button class="edl-finish" data-act="finish">Finish</button>') +
       '<div class="edl-run">' +

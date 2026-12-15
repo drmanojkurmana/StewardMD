@@ -1,0 +1,82 @@
+/* Endoscopy Lab real-video colon. ES5.
+   The colonoscopy view is drawn from frames of one real colonoscopy (REAL-Colon 001-011, CC BY 4.0; list and lumen
+   centres in assets/endolab/rc.json). Insertion depth picks the frame through each segment's frame range; the frame is
+   moved so its own lumen sits where the model's lumen is, turned with the twist and grown as the scope goes in, and
+   cross-faded into the next. Landmarks, polyps, taps and scoring stay with the model and the 2D renderer.
+   Flag: localStorage smd_endolab_video = "0" turns it off (the 3D or 2D drawn wall comes back). */
+(function (G) {
+  "use strict";
+  var M = G.ENDOLAB_MODEL;
+  var data = null, loading = false, cache = {}, ver = "";
+
+  function on() { try { return G.localStorage.getItem("smd_endolab_video") !== "0"; } catch (e) { return true; } }
+
+  // Fractional frame index for insertion depth s. frames[0] is the caecum; segment ranges are index ranges.
+  function idxAt(d, segs, s) {
+    var n = d.frames.length, knots = [];
+    for (var i = 0; i < segs.length; i++) {
+      var r = d.segments && d.segments[segs[i].id];
+      if (r && r.length === 2 && r[1] >= r[0]) { knots.push([segs[i].from, r[1]]); knots.push([segs[i].to, r[0]]); }
+    }
+    if (knots.length < 2) { var a = segs[0].from, b = segs[segs.length - 1].to; knots = [[a, n - 1], [b, 0]]; }
+    knots.sort(function (p, q) { return p[0] - q[0]; });
+    if (s <= knots[0][0]) return knots[0][1];
+    for (var k = 1; k < knots.length; k++) if (s <= knots[k][0]) {
+      var p = knots[k - 1], q = knots[k], t = q[0] > p[0] ? (s - p[0]) / (q[0] - p[0]) : 1;
+      return Math.max(0, Math.min(n - 1, p[1] + (q[1] - p[1]) * t));
+    }
+    return knots[knots.length - 1][1];
+  }
+
+  function load(v) {
+    if (data || loading || typeof G.fetch !== "function") return;
+    loading = true; ver = v || "";
+    G.fetch("/assets/endolab/rc.json?v=" + ver).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.frames && d.frames.length > 1) data = d; }, function () {})
+      .then(function () { loading = false; });
+  }
+  function img(i) {
+    if (!data || i < 0 || i >= data.frames.length) return null;
+    var im = cache[i];
+    if (!im) { im = cache[i] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/rc-" + ("00" + i).slice(-3) + ".jpg?v=" + ver; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  // Keep about 20 frames around the scope decoded; drop the rest so memory stays small on old phones.
+  function keep(i) {
+    for (var k = i - 6; k <= i + 12; k++) img(k);
+    for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
+  }
+
+  function active(st) { return !!(on() && st.routeId === "colon" && !st.retro && data); }
+
+  // One frame: its lumen centre (fx, fy of the image) goes to screen point (px, py), turned by tq, size S.
+  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+    var fx = fr && fr.lumen && fr.cx != null ? fr.cx : 0.5, fy = fr && fr.lumen && fr.cy != null ? fr.cy : 0.5;
+    // Where the image centre lands; pull it back so the square always covers the view.
+    var ox = (0.5 - fx) * S, oy = (0.5 - fy) * S, c = Math.cos(tq), s = Math.sin(tq);
+    var icx = px + ox * c - oy * s, icy = py + ox * s + oy * c, dx = icx - cx, dy = icy - cy, d = Math.sqrt(dx * dx + dy * dy), lim = S / 2 - R * 1.05;
+    if (d > lim && d > 0) { var k = Math.max(0, lim) / d; px -= dx * (1 - k); py -= dy * (1 - k); }
+    ctx.save(); ctx.translate(px, py); ctx.rotate(tq); ctx.drawImage(im, -fx * S, -fy * S, S, S); ctx.restore();
+  }
+
+  // The base layer for ENDOLAB_RENDER.draw: returns true when a real frame was painted.
+  function base(st) {
+    return function (ctx, cx, cy, R) {
+      if (!active(st)) return false;
+      var segs = M.ROUTES.colon.segments, u = idxAt(data, segs, st.s), i = Math.floor(u), f = u - i;
+      keep(i);
+      var a = img(i), b = img(Math.min(i + 1, data.frames.length - 1));
+      if (!a && !b) return false;
+      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, tq = M.twist(st), S0 = R * 3;
+      ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+      // Frame i+1 is nearer the anus: the scope is between them. Going in grows both and fades i+1 out.
+      if (b) drawFrame(ctx, b, data.frames[i + 1], px, py, tq, S0 * (1.12 + 0.15 * (1 - f)), cx, cy, R);
+      if (a) { ctx.globalAlpha = b ? 1 - f : 1; drawFrame(ctx, a, data.frames[i], px, py, tq, S0 * (1.12 - 0.15 * f), cx, cy, R); ctx.globalAlpha = 1; }
+      return true;
+    };
+  }
+
+  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt };
+  G.ENDOLAB_VIDEO = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : this);

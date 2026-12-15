@@ -551,10 +551,11 @@
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
     if (st.retro) drawRetro(ctx, st, cx, cy, R);
     else {
-      drawTunnel(ctx, st, cx, cy, R, now);
+      // opts.base paints a real video frame in place of the drawn tunnel (the frame has its own foam and residue).
+      var real = !!(opts.base && opts.base(ctx, cx, cy, R));
+      if (!real) drawTunnel(ctx, st, cx, cy, R, now);
       drawLandmarks(ctx, st, cx, cy, R, now);
-      drawFoam(ctx, st, cx, cy, R);
-      drawResidue(ctx, st, cx, cy, R);
+      if (!real) { drawFoam(ctx, st, cx, cy, R); drawResidue(ctx, st, cx, cy, R); }
       drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
     }
     drawOverlays(ctx, st, cx, cy, R, now, false, "full");

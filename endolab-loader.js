@@ -8,7 +8,7 @@
   "use strict";
   var V = "edl15-and2";
   var CSS = ["endolab.css"];
-  var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab.js"];
+  var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab-video.js", "endolab.js"];
   var loading = null, done = {};
 
   function enabled() {
