@@ -224,6 +224,8 @@ try {
   await call("Runtime.enable");
   await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
   await call("Page.navigate", { url: `http://127.0.0.1:${PORT}/?research=1` });
+  await until("document.readyState !== 'loading' && !!window.SMD_LAZY", 30000);
+  await ev("(window.SMD_LAZY && SMD_LAZY.isLazy('research')) ? SMD_LAZY.load('research').then(() => 1) : 1");
   ok(await until("!!window.SMD_RESEARCH && !!window.SMD_RESEARCH.tutorial && !!window.SMD_RESEARCH.screens.pubconsent", 30000), "app loaded with ResearchMD tutorial and pubconsent");
 
   // Open ResearchMD shell in explicit Light mode first
@@ -240,6 +242,11 @@ try {
   const costText = await text("#rmd-maik-consent-panel .rmd-ai-cost");
   ok(costText.trim() === "No MaiK tokens needed", `tutorial cost line says it is free, like the coach bar: "${costText.trim()}"`);
 
+  // Mobile MS-Word style: formatting toolbar stays hidden until the editor is focused
+  const hiddenBeforeFocus = await ev("getComputedStyle(document.querySelector('#rmd-maik-english-host .rmd-ce-toolbar')).display === 'none'");
+  ok(hiddenBeforeFocus, "mobile formatting toolbar is hidden before focus to save space");
+  await ev("document.querySelector('#rmd-maik-english').focus(); 1");
+  await sleep(80);
   // Check 44px touch targets (CSS px via offsetWidth/offsetHeight) and aria-labels on toolbar buttons at 375px
   const toolbarAudit = await ev(`(()=>{
     var btns = document.querySelectorAll('#rmd-maik-english-host .rmd-ce-btn');
@@ -254,7 +261,7 @@ try {
     return { count: btns.length, minW: minW, minH: minH, missingAria: missingAria };
   })()`);
   ok(toolbarAudit.count >= 15 && toolbarAudit.minW >= 44 && toolbarAudit.minH >= 44 && toolbarAudit.missingAria === 0,
-    `toolbar has ${toolbarAudit.count} real buttons >=44px (${toolbarAudit.minW}x${toolbarAudit.minH}) with aria-labels`);
+    `toolbar reveals on focus with ${toolbarAudit.count} real buttons >=44px (${toolbarAudit.minW}x${toolbarAudit.minH}) with aria-labels`);
 
   // Check no horizontal overflow at 375px
   ok(await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), "375px light mode has no horizontal overflow on editor");

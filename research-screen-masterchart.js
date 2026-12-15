@@ -4455,8 +4455,19 @@
       h += '  </div>';
       h += '</div>';
       if (batSpec.figureSvgs && batSpec.figureSvgs.length) {
+        var figHumanMap = {
+          logistic_forest: "Adjusted Logistic Regression Forest Plot",
+          cox_forest: "Adjusted Cox Hazard Ratios Forest Plot",
+          roc: "Multi-Biomarker ROC Curves (DeLong 95% CI)",
+          km_survival: "Kaplan-Meier Survival Curves",
+          corr_heatmap: "Spearman Correlation Heatmap",
+          descriptive_hist: "Distribution Histograms",
+          descriptive_box: "Group Comparison Box Plots"
+        };
         for (var bfi = 0; bfi < batSpec.figureSvgs.length; bfi++) {
-          h += mcFigure("Figure " + (bfi + 1) + ": " + (batSpec.figureSvgs[bfi].id || "Plot"), batSpec.figureSvgs[bfi].svg, batSpec.figureSvgs[bfi].caption || "");
+          var figIdKey = String(batSpec.figureSvgs[bfi].id || "");
+          var figHumanTitle = figHumanMap[figIdKey] || batSpec.figureSvgs[bfi].title || figIdKey.replace(/_/g, " ") || "Analysis Plot";
+          h += mcFigure("Figure " + (bfi + 1) + ": " + figHumanTitle, batSpec.figureSvgs[bfi].svg, batSpec.figureSvgs[bfi].caption || "");
         }
       }
       if (r.combinedText) {
