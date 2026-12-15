@@ -3350,7 +3350,8 @@
       input.sectionId = draftOpt.sectionId;
       var exList = [];
       for (var esi = 0; esi < secs.length; esi++) {
-        if (secs[esi] && secs[esi].id && secs[esi].id !== draftOpt.sectionId && String(secs[esi].text || "").trim()) {
+        var esId = secs[esi] && String(secs[esi].id || "").toLowerCase();
+        if (esId && esId !== draftOpt.sectionId && esId !== "references" && esId !== "keywords" && String(secs[esi].text || "").trim()) {
           exList.push({ id: secs[esi].id, heading: secs[esi].heading || secs[esi].id, text: String(secs[esi].text).slice(0, 800) });
         }
       }
@@ -3612,7 +3613,7 @@
       var hasMcOrLargeRes = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1000));
       var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
       var pass1Payload = isSplitWhole
-        ? es5Extend(input, hasMcOrLargeRes ? { sectionIds: ["abstract", "methods"], fetchBackgroundRefs: false } : { sectionIds: ["abstract", "methods", "results"] })
+        ? es5Extend(input, hasMcOrLargeRes ? { sectionIds: ["abstract"], fetchBackgroundRefs: false } : { sectionIds: ["abstract", "methods", "results"] })
         : input;
 
       function mergeDraftPassInto(targetRes, nextRes) {
@@ -3689,6 +3690,14 @@
         var pass2Promise;
         if (isSplitWhole && hasMcOrLargeRes) {
           var pChain = Promise.resolve(res);
+          if (!present1.methods) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["methods"], false, acc)
+              }).then(function (resM) { return mergeDraftPassInto(acc, resM); });
+            });
+          }
           if (!present1.introduction) {
             pChain = pChain.then(function (acc) {
               var introIn = es5Extend(input, { sectionIds: ["introduction"], fetchBackgroundRefs: true });
@@ -3716,8 +3725,16 @@
             pChain = pChain.then(function (acc) {
               return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
                 task: "manuscript_draft",
-                input: buildFollowPassInput(["discussion", "declarations"], true, acc)
+                input: buildFollowPassInput(["discussion"], true, acc)
               }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+            });
+          }
+          if (!present1.declarations) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["declarations"], false, acc)
+              }).then(function (resDec) { return mergeDraftPassInto(acc, resDec); });
             });
           }
           pass2Promise = pChain;

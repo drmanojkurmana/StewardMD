@@ -871,29 +871,53 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
   if (!root || typeof root !== "object" || Array.isArray(root)) return null;
   const title = noEmDash(stripBareNumbers(asText(root.title, 300), allowedNumbers)) || noEmDash(asText(fallbackTitle, 300));
   const byId = new Map();
+  function flattenSecValue(val) {
+    if (typeof val === "string") return val.trim() ? val : "";
+    if (Array.isArray(val)) {
+      const items = val.map((x) => (typeof x === "string" ? x.trim() : asText(x, 600))).filter(Boolean);
+      return items.length ? items.join("; ") : "";
+    }
+    if (val && typeof val === "object") {
+      const parts = [];
+      for (const [hk, hv] of Object.entries(val)) {
+        const sub = typeof hv === "string" ? hv.trim() : (Array.isArray(hv) ? hv.map((x) => asText(x, 300)).filter(Boolean).join("; ") : asText(hv, 800));
+        if (sub) parts.push(String(hk).trim() + ": " + sub);
+      }
+      return parts.length ? parts.join("\n\n") : "";
+    }
+    return "";
+  }
   if (Array.isArray(root.sections)) {
     for (const s of root.sections) {
       if (!s || typeof s !== "object") continue;
       const id = String(s.id || s.sectionId || "").trim().toLowerCase();
-      if (id && typeof s.text === "string" && s.text.trim()) byId.set(id, s.text);
+      const txt = flattenSecValue(s.text);
+      if (id && txt) byId.set(id, txt);
     }
   } else if (root.sections && typeof root.sections === "object") {
     for (const [k, v] of Object.entries(root.sections)) {
-      if (typeof v === "string" && v.trim()) byId.set(String(k).trim().toLowerCase(), v);
+      const txt = flattenSecValue(v);
+      if (txt) byId.set(String(k).trim().toLowerCase(), txt);
     }
   }
   for (const s of DRAFT_SECTIONS) {
-    if (!byId.has(s.id) && typeof root[s.id] === "string" && root[s.id].trim()) {
-      byId.set(s.id, root[s.id]);
+    if (!byId.has(s.id)) {
+      const txt = flattenSecValue(root[s.id]);
+      if (txt) byId.set(s.id, txt);
     }
   }
   const onlyIds = (extras && Array.isArray(extras.onlySectionIds) && extras.onlySectionIds.length)
     ? new Set(extras.onlySectionIds.map((x) => String(x || "").trim().toLowerCase()))
     : null;
   const singleSecId = extras && extras.singleSectionId ? String(extras.singleSectionId).trim().toLowerCase() : "";
-  if (!byId.size && typeof root.text === "string" && root.text.trim()) {
+  if (!byId.size) {
+    const rootTxt = flattenSecValue(root.text);
     const targetOnlyId = singleSecId || (onlyIds && onlyIds.size === 1 ? Array.from(onlyIds)[0] : "");
-    if (targetOnlyId) byId.set(targetOnlyId, root.text);
+    if (targetOnlyId && rootTxt) byId.set(targetOnlyId, rootTxt);
+  }
+  if (!byId.has("keywords")) {
+    const kwInit = flattenSecValue(root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords));
+    if (kwInit) byId.set("keywords", kwInit);
   }
   const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id)) ||
     (singleSecId && byId.has(singleSecId)) ||
@@ -964,15 +988,18 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     });
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
-  if (!sections.length) return null;
-  const out = { title, sections };
-  const rawKw = root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords);
+  const rawKw = root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords) || byId.get("keywords");
   let kwList = [];
   if (Array.isArray(rawKw)) {
     kwList = rawKw.map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
   } else if (typeof rawKw === "string" && rawKw.trim()) {
     kwList = rawKw.split(/[;,]/).map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
   }
+  if (!sections.length && kwList.length && (singleSecId === "keywords" || (onlyIds && onlyIds.has("keywords")))) {
+    sections.push({ id: "keywords", heading: "Keywords", text: kwList.join("; ") });
+  }
+  if (!sections.length) return null;
+  const out = { title, sections };
   if (kwList.length && !sections.some((sec) => String(sec.id || "").toLowerCase() === "keywords")) {
     sections.splice(1, 0, { id: "keywords", heading: "Keywords", text: kwList.join("; ") });
   }
