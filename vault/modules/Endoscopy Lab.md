@@ -111,6 +111,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   opens a sheet of genuine HyperKvasir photos (CC BY 4.0) of what the view shows: a visible finding first (LA grade, polyp),
   then retroflexion (cardia, rectum), then position (Z-line, pylorus, caecum). 52 photos `assets/endolab/ph-<key>-<n>.jpg`
   (520 px, about 57 KB each), listed in `SOURCES.json` "photos" and `CREDITS.md`; the debrief adds the reference when used.
+- **Real-video colon (`edl16`, flag `smd_endolab_video`, default ON; `"0"` gives the drawn wall back):** `endolab-video.js`
+  draws the colonoscopy from 320 frames of one real withdrawal (REAL-Colon 001-011, CC BY 4.0; `assets/endolab/rc-NNN.jpg`,
+  `rc.json` with lumen centre, segment ranges and a `clear` mark per frame; made by `scripts/endolab-realcolon.py` plus a
+  stool/jet/blur filter). Depth picks the frame through each segment's range, only clear frames are used, the frame is
+  turned so its own lumen lies where the model's lumen is (so the coach and the picture agree), grows as you push and
+  dissolves briefly into the next. It replaces only `drawTunnel` in `ENDOLAB_RENDER.draw` (`opts.base`); landmarks,
+  polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
 - **Flag + default:** `smd_endolab`, default **ON**. Kill switch `localStorage.smd_endolab = "0"` or `?endolab=0`;
   `?endolab=1` forces it on. The Home tile, the ACT handler and the loader read the same rule.
 - **Data:** localStorage `smd_endolab_v1` = `{ mode: "coached" | "exam", best: { caseId: percent, drill: n } }`. No
