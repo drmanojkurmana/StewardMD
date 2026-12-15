@@ -73,52 +73,82 @@
   }
 
   // One frame: its lumen centre (fx, fy of the image) goes to screen point (px, py), turned by tq, size S.
-  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+  function clampPos(fr, px, py, tq, S, cx, cy, R) {
     var fx = fr && fr.lumen && fr.cx != null ? fr.cx : 0.5, fy = fr && fr.lumen && fr.cy != null ? fr.cy : 0.5;
     // Where the image centre lands; pull it back so the square always covers the view.
     var ox = (0.5 - fx) * S, oy = (0.5 - fy) * S, c = Math.cos(tq), s = Math.sin(tq);
     var icx = px + ox * c - oy * s, icy = py + ox * s + oy * c, dx = icx - cx, dy = icy - cy, d = Math.sqrt(dx * dx + dy * dy), lim = S / 2 - R * 1.05;
     if (d > lim && d > 0) { var k = Math.max(0, lim) / d; px -= dx * (1 - k); py -= dy * (1 - k); }
-    ctx.save(); ctx.translate(px, py); ctx.rotate(tq); ctx.drawImage(im, -fx * S, -fy * S, S, S); ctx.restore();
+    return { x: px, y: py, fx: fx, fy: fy, c: c, s: s };
+  }
+  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+    var q = clampPos(fr, px, py, tq, S, cx, cy, R);
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq); ctx.drawImage(im, -q.fx * S, -q.fy * S, S, S); ctx.restore();
+  }
+
+  // Frame index, cross-fade state, lumen screen position and target rotation for state st.
+  function frameStep(d, st, cx, cy, R) {
+    var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias), n = d.frames.length;
+    // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
+    var i = Math.floor(u), j = Math.min(i + 1, n - 1);
+    while (i > 0 && d.frames[i].clear === false) i--;
+    while (j < n - 1 && d.frames[j].clear === false) j++;
+    var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
+    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
+    // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
+    // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
+    var fr = d.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
+    if (fr && fr.lumen && fr.cx != null) {
+      var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
+      if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
+    }
+    var p = rc.rev ? 1 - f : f, di = rc.rev ? i : j, si = rc.rev ? j : i;
+    return { i: i, j: j, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * (0.98 + 0.12 * p), Ss: S0 * (1.1 + 0.12 * p) };
+  }
+
+  // Screen positions [{id, x, y}] of any annotated landmarks ("ao", "icv") on the frame now shown.
+  function landmarks(st, cx, cy, R) {
+    if (!active(st)) return [];
+    var d = D[st.routeId]; if (!d) return [];
+    if (cx == null) { cx = 0; cy = 0; R = 1; }
+    var sp = frameStep(d, st, cx, cy, R);
+    var tq = st.vidRot != null ? st.vidRot : sp.tq;
+    var showDeep = sp.p >= 0.5, fr = showDeep ? sp.fd : sp.fs, S = showDeep ? sp.Sd : sp.Ss;
+    if (!fr) return [];
+    var q = clampPos(fr, sp.px, sp.py, tq, S, cx, cy, R), out = [], ids = ["ao", "icv"];
+    for (var k = 0; k < ids.length; k++) {
+      var id = ids[k], pt = fr[id];
+      if (!pt || pt.length < 2) continue;
+      var lx = (pt[0] - q.fx) * S, ly = (pt[1] - q.fy) * S;
+      out.push({ id: id, x: q.x + lx * q.c - ly * q.s, y: q.y + lx * q.s + ly * q.c });
+    }
+    return out;
   }
 
   // The base layer for ENDOLAB_RENDER.draw: returns true when a real frame was painted.
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
-      var rc = CFG[st.routeId]; pick(st.routeId);
-      var segs = M.ROUTES[st.routeId].segments, u = idxAt(data, segs, st.s, rc.rev, rc.alias), n = data.frames.length;
-      // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
-      var i = Math.floor(u), j = Math.min(i + 1, n - 1);
-      while (i > 0 && data.frames[i].clear === false) i--;
-      while (j < n - 1 && data.frames[j].clear === false) j++;
-      var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
-      keep(i);
-      var a = img(i), b = j > i ? img(j) : null;
+      pick(st.routeId);
+      var sp = frameStep(data, st, cx, cy, R);
+      keep(sp.i);
+      var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
       if (!a && !b) return false;
-      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
-      // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
-      // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
-      var fr = data.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
-      if (fr && fr.lumen && fr.cx != null) {
-        var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
-        if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
-      }
+      var deep = sp.rev ? a : b, shal = sp.rev ? b : a;
       // Ease towards the new angle (shortest way round) so a frame change never spins the picture.
-      var prev = st.vidRot == null ? tq : st.vidRot, dq = Math.atan2(Math.sin(tq - prev), Math.cos(tq - prev));
-      tq = st.vidRot = prev + dq * 0.18;
+      var prev = st.vidRot == null ? sp.tq : st.vidRot, dq = Math.atan2(Math.sin(sp.tq - prev), Math.cos(sp.tq - prev));
+      var tq = st.vidRot = prev + dq * 0.18;
       ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
       // p runs 0 to 1 as the scope goes in from the shallower frame to the deeper one; the deeper frame grows to full
       // size as it is reached, the shallower one keeps growing as it is left behind and dissolves away.
-      var p = rc.rev ? 1 - f : f, deep = rc.rev ? a : b, shal = rc.rev ? b : a, fd = data.frames[rc.rev ? i : j], fs = data.frames[rc.rev ? j : i];
-      var w = Math.max(0, Math.min(1, (p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
-      if (shal) drawFrame(ctx, shal, fs, px, py, tq, S0 * (1.1 + 0.12 * p), cx, cy, R);
-      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, fd, px, py, tq, S0 * (0.98 + 0.12 * p), cx, cy, R); ctx.globalAlpha = 1; }
+      var w = Math.max(0, Math.min(1, (sp.p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
+      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R);
+      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R); ctx.globalAlpha = 1; }
       return true;
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt, use: function (d, route) { D[route || "colon"] = d; } };
+  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, use: function (d, route) { D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
