@@ -94,7 +94,7 @@
     nbiFilter(cv, nbi);
     nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
     if (st.gl) {
-      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}

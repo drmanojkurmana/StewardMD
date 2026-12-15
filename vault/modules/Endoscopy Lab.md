@@ -29,6 +29,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   balance, faint wall rings, octagonal processor frame, red-out to even orange, NBI button (post-pass 540/415 nm mapping),
   stomach gain and lining, hole fill at the rim, and a hypopharynx with the larynx (epiglottis rim, glottis decal, pyriform
   pockets). Measure with `.claude-tmp/col.py`-style stats (L, contrast, hue, chroma, dark %) per region before changing.
+- **Lens (`edl5`, 2026-12-15):** `st.lens` in the model (`lensStep`, real seconds): fog on entry that clears in about
+  4 s (centre first, in patches), a wash leaves a wet film (about 2.5 s) and a drop that magnifies what is behind it and
+  slides off (gone in under 9 s), wall contact smears the lens until a wash or time clears it, and a fast move blurs
+  (`motionBlur`, about 1/50 s exposure, capped). Drawn in the camera pass (uniforms `uLens`, `uDrop`, `uMb`); the 2D
+  layer draws milky veils and the drop rim only when the pass did not run (`opts.lens`). Drill stills have no lens.
+  Measured on real video1 frames (sharpness relative to clear, after a light blur so grain does not count): fog 3%
+  real vs 6% sim, after a flush 7% vs 25%, smear 15% vs 28%; fog keeps its warm colour (chroma 28.6 real, 27.8 sim).
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

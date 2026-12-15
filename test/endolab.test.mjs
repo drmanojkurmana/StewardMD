@@ -338,3 +338,31 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   const f2 = fakeCtx(); const st2 = M.newState('ogd-photo', 2); st2.s = 30; st2.contact = 1; st2.light = 'nbi';
   R.drawOverlay(f2.ctx, st2, { now: 100 }); assert.equal(f2.bad(), 0);
 });
+
+test('lens: fog on entry clears, a wash leaves a drop that slides off, the wall smears, fast moves blur', () => {
+  const st = M.newState('ogd-photo', 3), run = (sec, input) => { for (let i = 0; i < sec * 20; i++) M.step(st, input || {}, 0.05); };
+  assert.ok(st.lens.fog === 1, 'fogged on entry');
+  run(2); assert.ok(st.lens.fog > 0.2 && st.lens.fog < 0.6, 'fog clearing ' + st.lens.fog);
+  run(2); assert.equal(st.lens.fog, 0, 'fog gone in about 4 s');
+  run(0.5, { wash: true }); assert.ok(st.lens.wet === 1 && !st.lens.drop, 'wet while washing, no drop yet');
+  run(0.05); const d = st.lens.drop; assert.ok(d && Math.abs(d.x) < 1 && d.r > 0.1, 'a drop is left after the wash');
+  const y0 = d.y; run(1.5); assert.ok(st.lens.drop && st.lens.drop.y > y0, 'the drop slides down');
+  run(7); assert.ok(!st.lens.drop && st.lens.wet === 0, 'drop and film gone within about 9 s');
+  st.contact = 1; M.lensStep(st, false, 1); assert.ok(st.lens.smear > 0.8, 'the wall smears the lens');
+  st.contact = 0; M.lensStep(st, true, 1); assert.ok(st.lens.smear < 0.2, 'a wash clears the smear');
+  // Stills for the drill are clean photos.
+  assert.equal(R.drillState(M.drillQuestion(5, 'paris')).lens, null);
+  // Motion blur: none when still or after a pause, along the move when fast, capped.
+  const a = GL.viewPose(st), same = GL.motionBlur(a, a, 1 / 60);
+  assert.ok(same.every((v) => v === 0), "no blur when still");
+  const st2 = Object.assign({}, st, { tipX: st.tipX + 0.05 }), mb = GL.motionBlur(a, GL.viewPose(st2), 1 / 60);
+  assert.ok(Math.abs(mb[0]) > 0.005 && Math.abs(mb[1]) < 1e-9, 'a sideways move blurs sideways ' + mb);
+  assert.ok(Math.hypot(mb[0], mb[1]) <= 0.05 + 1e-9, 'capped');
+  assert.ok(GL.motionBlur(a, GL.viewPose(st2), 0.5).every((v) => v === 0), 'a pause is not a move');
+  assert.ok(/uniform vec4 uLens, uDrop, uMb/.test(GL.PFS), 'the camera pass takes the lens and the motion');
+  // Without the camera pass the 2D layer draws the lens; the full 2D view refracts the drop.
+  st.lens = { fog: 0.5, wet: 0.5, smear: 0.5, smearSeed: 2, drop: { x: 0.2, y: 0.1, r: 0.15, a: 1 } };
+  const f = fakeCtx(); R.drawOverlay(f.ctx, st, { now: 10, lens: true }); assert.equal(f.bad(), 0);
+  const f2 = fakeCtx(); R.draw(f2.ctx, st, { now: 10 }); assert.equal(f2.bad(), 0);
+  assert.ok(/lens: !st\.gl\.postOk\(\)/.test(read('endolab.js')), 'the 2D lens is used only when the pass did not draw');
+});

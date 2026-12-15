@@ -680,16 +680,39 @@
   var PFS = [
     "precision mediump float;",
     "uniform sampler2D uS; uniform vec2 uPx; uniform float uT, uRed, uNbi;",
+    // The lens: uLens = fog, smear, wet film, smear seed; uDrop = a drop's centre, radius (uv) and strength;
+    // uMb = motion over one exposure (uv): pan x, pan y, roll (rad), zoom.
+    "uniform vec4 uLens, uDrop, uMb;",
     "varying vec2 vUv;",
     "float hh(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }",
+    // Smooth blotches from sines (no hash: stays clean at medium precision on phones).
+    "float blob(vec2 p, float k){ return 0.5+0.25*sin(p.x*3.1+1.7*sin(p.y*2.3+k))+0.25*sin(p.y*3.7+1.3*sin(p.x*2.9-k)); }",
     "vec3 br(vec2 o){ vec3 c=texture2D(uS,vUv+o).rgb; return vec3(max(min(c.r,min(c.g,c.b))-0.8,0.0)); }",
     "void main(){",
     "  vec4 s0=texture2D(uS,vUv); vec3 c=s0.rgb;",
+    "  float rr=length(vUv-0.5)*2.0;",
+    // Lens effects (measured on real video): fog clears from the middle out in patches; a smear of mucus blurs part of
+    // the view; a wash leaves a rippling film and a drop that magnifies and blurs what is behind it; a fast move blurs.
+    "  float fogL=0.0, smL=0.0, dIn=0.0, dR=0.0, lb=0.0; vec2 dd=vec2(0.0);",
+    "  if(uLens.x+uLens.y+uLens.z+uDrop.w+abs(uMb.x)+abs(uMb.y)+abs(uMb.z)+abs(uMb.w)>0.0005){",
+    "    vec2 q=vUv-0.5, uv=vUv;",
+    "    fogL=clamp(uLens.x*1.6-0.4+0.45*rr+0.5*(blob(q*3.0,1.3)-0.5),0.0,1.0)*step(0.001,uLens.x);",
+    "    smL=uLens.y*smoothstep(0.3,0.6,blob(q*2.4+uLens.w,uLens.w*3.0));",
+    "    uv+=uLens.z*0.005*vec2(sin(q.y*23.0+uT*2.0),sin(q.x*19.0-uT*1.7));",
+    "    if(uDrop.w>0.0){ dd=(vUv-uDrop.xy)/uDrop.z; dd.y/= dd.y>0.0 ? 1.35 : 1.0; dR=length(dd); dIn=(1.0-smoothstep(0.6,1.05,dR))*uDrop.w;",
+    "      uv=mix(uv,uDrop.xy+dd*uDrop.z*(0.62+0.38*dR*dR),dIn); }",
+    "    float rad=0.04*fogL+0.03*uLens.z+0.04*smL+0.016*dIn;",
+    "    vec2 mv=uMb.xy+uMb.z*vec2(-q.y,q.x)+uMb.w*q;",
+    "    lb=clamp((rad+length(mv))/0.006,0.0,1.0);",
+    "    vec3 acc=vec3(0.0);",
+    "    for(int i=0;i<12;i++){ float fi=float(i); float a=fi*2.39996; vec2 o=vec2(cos(a),sin(a))*sqrt((fi+0.5)/12.0)*rad+mv*(fi/11.0-0.5); acc+=texture2D(uS,uv+o).rgb; }",
+    "    c=mix(texture2D(uS,uv).rgb,acc/12.0,lb);",
+    "  }",
     "  vec3 b=texture2D(uS,vUv+vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv-vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv+vec2(0.0,uPx.y)).rgb+texture2D(uS,vUv-vec2(0.0,uPx.y)).rgb;",
-    "  c=mix(c,b*0.25,0.4);",
+    "  c=mix(c,b*0.25,0.4*(1.0-lb));",
     // The wall right next to the lens is nearer than the focus, so the rim of the view is soft.
-    "  float rr=length(vUv-0.5)*2.0; float df=smoothstep(0.55,0.95,rr)*2.5;",
-    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.2).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.6)); }",
+    "  float df=smoothstep(0.55,0.95,rr)*2.5;",
+    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.2).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.6)*(1.0-lb)); }",
     "  vec3 bl=vec3(0.0);",
     // Eight taps on a ring, turned a little each ring, so the bloom is round with no cross.
     "  for(int i=0;i<8;i++){ float a=float(i)*0.785398; bl+=br(uPx*vec2(cos(a),sin(a))*3.0)+0.7*br(uPx*vec2(cos(a+0.39),sin(a+0.39))*7.0)+0.4*br(uPx*vec2(cos(a+0.2),sin(a+0.2))*12.0); }",
@@ -701,6 +724,13 @@
     // Where the mesh left a hole (wall nearer than the near plane at the rim, or past the far end in the middle), show
     // what a scope shows there: an out-of-focus, bright wall at the rim and darkness down the lumen.
     "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*7.0); nb+=vec4(q.rgb*q.a,q.a); } } c= nb.a>0.5 ? nb.rgb/nb.a*1.05 : vec3(0.03,0.009,0.007); }",
+    // Fog is a milky veil (real fogged frames: contrast down a third, the darkest parts lifted); a smear a thinner one;
+    // the drop has a dark lower meniscus and a bright crescent towards the light.
+    "  float lu0=dot(c,vec3(0.333));",
+    "  c=mix(c,c*0.35+vec3(0.4,0.25,0.2)*(0.7+0.6*lu0),0.55*fogL);",
+    "  c=mix(c,c*0.62+vec3(0.27,0.18,0.15),0.85*smL); c=mix(c,c*0.9+vec3(0.08,0.05,0.04),uLens.z);",
+    "  if(dIn>0.0||dR<1.1){ float rim=smoothstep(0.55,0.95,dR)*(1.0-smoothstep(0.95,1.2,dR))*uDrop.w;",
+    "    c*=1.0-0.1*rim*clamp(-dd.y/max(dR,0.001)+0.2,0.0,1.0); c+=vec3(1.0,0.97,0.95)*0.22*rim*pow(clamp(dot(dd/max(dR,0.001),vec2(-0.55,0.83)),0.0,1.0),3.0); }",
     // Red-out: with the lens on the wall the whole view goes a soft, even orange-red (measured on real red-out frames).
     "  c=mix(c,vec3(0.86,0.40,0.22)*(1.08-0.3*rr*rr)+(c-vec3(dot(c,vec3(0.333))))*0.15,smoothstep(0.3,0.9,uRed));",
     // Narrow Band Imaging: the display's red shows the green (540 nm) light and its green and blue the blue (415 nm) light,
@@ -710,6 +740,19 @@
     "  gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);",
     "}"
   ].join("\n");
+
+  /* Where the view's content sits (the lumen 3 cm ahead, the twist, the depth), and how far it moves during one
+     exposure of a video chip (about 1/50 s) between two poses dt seconds apart, in camera-pass uv: [pan x, pan y
+     (uv y is up), roll in radians, zoom]. A jump of more than a quarter second is a pause, not a move. */
+  var SHUTTER = 1 / 50, MB_MAX = 0.05;
+  function viewPose(st) { var c = M.ringCentre(st, 3); return { x: c.x, y: c.y, tq: st.torque, s: st.s }; }
+  function motionBlur(a, b, dt) {
+    if (!a || !b || !(dt > 0.001) || dt > 0.25) return [0, 0, 0, 0];
+    var k = SHUTTER / dt, px = (b.x - a.x) * k * 0.485, py = -(b.y - a.y) * k * 0.485;
+    var pl = Math.sqrt(px * px + py * py); if (pl > MB_MAX) { px *= MB_MAX / pl; py *= MB_MAX / pl; }
+    var roll = clamp(angGap(b.tq, a.tq) * k, -0.08, 0.08), zoom = clamp((b.s - a.s) * 0.4 * k, -0.06, 0.06);
+    return [px, py, roll, zoom];
+  }
 
   function realOn() {
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
@@ -798,6 +841,7 @@
         loc.paP = gl.getAttribLocation(post, "aP"); loc.puS = gl.getUniformLocation(post, "uS");
         loc.puPx = gl.getUniformLocation(post, "uPx"); loc.puT = gl.getUniformLocation(post, "uT");
         loc.puRed = gl.getUniformLocation(post, "uRed"); loc.puNbi = gl.getUniformLocation(post, "uNbi");
+        loc.puLens = gl.getUniformLocation(post, "uLens"); loc.puDrop = gl.getUniformLocation(post, "uDrop"); loc.puMb = gl.getUniformLocation(post, "uMb");
       }
     }
     // The frame target, made or resized to the canvas; false if this device cannot render to a texture.
@@ -819,7 +863,7 @@
       fW = W; fH = H; return true;
     }
     // Exposure follows the view with a short lag, as a real processor's auto exposure does.
-    var expS = null, lastNow = null, lastPass = false;
+    var expS = null, lastNow = null, lastPass = false, pose = null, mb = [0, 0, 0, 0];
 
     function draw(st, opts) {
       if (dead) return;
@@ -846,6 +890,10 @@
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
       var ex = exposure(st), now = opts.now || 0;
+      // Motion blur: how far the view moved over one exposure, eased over a couple of frames.
+      var p2 = viewPose(st), mn = opts.force || lastNow == null ? [0, 0, 0, 0] : motionBlur(pose, p2, (now - lastNow) / 1000);
+      for (var mi = 0; mi < 4; mi++) mb[mi] = mb[mi] * 0.45 + mn[mi] * 0.55;
+      pose = p2;
       if (expS == null || opts.force || lastNow == null || !real) expS = ex;
       else expS += (ex - expS) * clamp((now - lastNow) / 1000 * 3.0, 0, 1);
       lastNow = now;
@@ -880,6 +928,10 @@
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fTex);
         gl.uniform1i(loc.puS, 0); gl.uniform2f(loc.puPx, 1 / W, 1 / H); gl.uniform1f(loc.puT, (now / 1000) % 97);
         gl.uniform1f(loc.puRed, real ? clamp(st.contact || 0, 0, 1) : 0); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
+        var ln = st.lens || {}, dp = ln.drop;
+        gl.uniform4f(loc.puLens, ln.fog || 0, ln.smear || 0, ln.wet || 0, ln.smearSeed || 0);
+        gl.uniform4f(loc.puDrop, dp ? 0.5 + 0.485 * dp.x : 0, dp ? 0.5 - 0.485 * dp.y : 0, dp ? 0.485 * dp.r : 1, dp ? dp.a : 0);
+        gl.uniform4f(loc.puMb, mb[0], mb[1], mb[2], mb[3]);
         gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(loc.paP);
         gl.vertexAttribPointer(loc.paP, 2, gl.FLOAT, false, 0, 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -901,7 +953,7 @@
       postOk: function () { return lastPass; } };
   }
 
-  var API = { supported: supported, enabled: enabled, realOn: realOn, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
+  var API = { supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
   G.ENDOLAB_GL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

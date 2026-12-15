@@ -307,7 +307,9 @@
       retro: false, pressure: 0, position: "left", washing: 0, suctioning: 0,
       reached: false, reachedT: null, withdrawEndT: null, ended: false,
       captures: [], marks: [], misses: 0, bbpsAnswer: null,
-      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0
+      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0,
+      // The lens: fogged on entry, wet after a wash (a film and a drop that slides off), smeared by the wall.
+      lens: { fog: 1, wet: 0, smear: 0, smearSeed: 0, drop: null, washing: false }
     };
     st.findings = c.findings(r);
     if (route.id === "colon") {
@@ -474,6 +476,7 @@
     if (seg.sphincter && push > 0 && mis <= seg.sphincter) st.swallowT += dt;
     st.contact = lerp(st.contact, contact, clamp(dt * 8, 0, 1));
     if (st.contact > 0.5) st.wallTime += dt;
+    lensStep(st, !!input.wash, dt);
     st.maxLoop = Math.max(st.maxLoop, st.loop);
     st.maxS = Math.max(st.maxS, st.s);
 
@@ -500,6 +503,33 @@
       }
     }
     return st;
+  }
+
+  /* The lens, in real seconds (timings measured on real video: fog clears in a few seconds, the view stays soft for
+     about 5 s after a flush, a smear lasts until washed or wiped off by the mucosa). Drop position in view units. */
+  function lensStep(st, wash, dt) {
+    var L = st.lens; if (!L) return;
+    L.fog = Math.max(0, L.fog - dt / 3.5 - (wash ? dt * 1.5 : 0));
+    if (st.contact > 0.5) {
+      if (L.smear < 0.05) L.smearSeed = (st.t * 7.13) % 10;
+      L.smear = Math.min(1, L.smear + dt * 0.9 * st.contact);
+    } else L.smear = Math.max(0, L.smear - dt / 7 - (wash ? dt * 1.2 : 0));
+    if (wash) { L.wet = 1; L.washing = true; L.drop = null; }
+    else {
+      L.wet = Math.max(0, L.wet - dt / 2.5);
+      if (L.washing) {
+        // The flush leaves a drop on the lens, off centre, that slides down and off.
+        var h = function (k) { var x = Math.sin((st.t + k) * 91.7) * 43758.5; return x - Math.floor(x); };
+        L.drop = { x: (h(1) - 0.5) * 1.1, y: -0.55 + 0.5 * h(2), r: 0.13 + 0.07 * h(3), vy: 0, age: 0, a: 1 };
+      }
+      L.washing = false;
+    }
+    var d = L.drop;
+    if (d) {
+      d.age += dt; d.vy += dt * (d.age < 0.8 ? 0.02 : 0.12); d.y += d.vy * dt; d.x += Math.sin(d.age * 2.1) * 0.01 * dt;
+      if (d.age > 4) d.a = Math.max(0, d.a - dt / 1.5);
+      if (d.y - d.r > 1.05 || d.a <= 0) L.drop = null;
+    }
   }
 
   /* Photo: records the landmarks in view now. */
@@ -645,7 +675,7 @@
     findingVisible: findingVisible, findingRadius: findingRadius, landmarkVisible: landmarkVisible, visibleLandmarks: visibleLandmarks,
     obscured: obscured, lookDir: lookDir, coverage: coverage, withdrawalMinutes: withdrawalMinutes,
     score: score, schemeClass: schemeClass, sizeBucket: sizeBucket, polypPlan: polypPlan, bbpsTotal: bbpsTotal, bbpsAdequate: bbpsAdequate,
-    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById
+    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById, lensStep: lensStep
   };
   G.ENDOLAB_MODEL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

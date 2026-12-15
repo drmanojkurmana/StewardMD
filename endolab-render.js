@@ -437,10 +437,12 @@
      light and a faint shadow on the far side. */
   var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
   function drawSaliva(ctx, st, cx, cy, R) {
+    // Seen through a fogged or smeared lens the bubbles blur away with the wall behind them.
+    var fogged = st.lens ? Math.min(1, Math.max(st.lens.fog * 1.5, st.lens.smear * 0.6, st.lens.wet * 0.7)) : 0; if (fogged > 0.98) return;
     for (var c = 0; c < SALIVA.length; c++) {
       var cl = SALIVA[c], z = cl.at - st.s; if (z < 0.4 || z > 9) continue;
       var p = M.project(st, cl.at, cl.clock, 0.97); if (!p || !p.onScreen) continue;
-      var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4));
+      var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4)) * (1 - fogged);
       var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
       ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2); ctx.globalAlpha = fade;
       for (var i = 0; i < cl.n; i++) {
@@ -455,7 +457,35 @@
       ctx.restore();
     }
   }
-  function drawOverlays(ctx, st, cx, cy, R, now, soft) {
+  /* The lens without the 3D camera pass (which does it properly): fog and smear as milky veils, the wet film, and the
+     drop's rim. In the full 2D view (refract true) the drop also shows a magnified piece of the picture behind it. */
+  function drawLens(ctx, st, cx, cy, R, refract) {
+    var L = st.lens; if (!L) return;
+    ctx.save();
+    if (L.fog > 0.01) { ctx.fillStyle = "rgba(236,214,206," + (0.55 * Math.min(1, L.fog * 1.3)) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    if (L.wet > 0.01) { ctx.fillStyle = "rgba(255,240,236," + (0.1 * L.wet) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    if (L.smear > 0.02) for (var k = 0; k < 3; k++) {
+      var sx = cx + (hash(L.smearSeed * 3 + k) - 0.5) * R * 1.2, sy = cy + (hash(L.smearSeed * 5 + k) - 0.5) * R * 1.2, sr = R * (0.3 + 0.25 * hash(L.smearSeed + k * 7));
+      var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, "rgba(240,226,220," + (0.4 * L.smear) + ")"); g.addColorStop(1, "rgba(240,226,220,0)");
+      ctx.fillStyle = g; ctx.fillRect(sx - sr, sy - sr, 2 * sr, 2 * sr);
+    }
+    var d = L.drop;
+    if (d && d.a > 0.02) {
+      var dx = cx + d.x * R, dy = cy + d.y * R, dr = d.r * R;
+      ctx.globalAlpha = d.a;
+      if (refract && ctx.drawImage) {
+        ctx.save(); ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.clip();
+        try { ctx.drawImage(ctx.canvas, dx - dr * 0.55, dy - dr * 0.55, dr * 1.1, dr * 1.1, dx - dr, dy - dr, dr * 2, dr * 2); } catch (e) {}
+        ctx.restore();
+      }
+      ctx.lineWidth = Math.max(1, dr * 0.12);
+      ctx.strokeStyle = "rgba(60,10,10,0.35)"; ctx.beginPath(); ctx.arc(dx, dy, dr * 0.95, 0.3, 2.8); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,250,245,0.6)"; ctx.beginPath(); ctx.arc(dx, dy, dr * 0.85, 3.6, 4.9); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens) {
     if (st.washing > 0) {
       var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
       ctx.save(); ctx.strokeStyle = "rgba(235,245,255," + (0.45 * a) + ")"; ctx.lineCap = "round";
@@ -469,6 +499,7 @@
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
     if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
+    if (lens) drawLens(ctx, st, cx, cy, R, lens === "full");
     // Vignette and the round endoscope frame.
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
     var vig = G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() && soft ? 0.18 : 0.55;   // a real scope's frame is barely vignetted
@@ -498,7 +529,7 @@
       drawResidue(ctx, st, cx, cy, R);
       drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
     }
-    drawOverlays(ctx, st, cx, cy, R, now);
+    drawOverlays(ctx, st, cx, cy, R, now, false, "full");
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }
@@ -524,7 +555,7 @@
         ctx.restore();
       }
     }
-    drawOverlays(ctx, st, cx, cy, R, now, true);
+    drawOverlays(ctx, st, cx, cy, R, now, true, opts.lens ? "veil" : null);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
     // Black outside the view, as on the endoscopy screen.
@@ -547,7 +578,7 @@
     st.s = q.kind === "esoph" ? at - 2.1 : at - (q.kind === "polyp" ? 1.25 : 1.5);
     st.reached = false; st.bloodLake = q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib") ? 0.5 : 0;
     if (st.bbps) { st.bbps = { right: 3, transverse: 3, left: 3 }; st.residue = { right: 0, transverse: 0, left: 0 }; }
-    st.clean.oesophagus = 1;
+    st.clean.oesophagus = 1; st.lens = null;   // a still is a clean photo
     var b = M.bendAt(M.ROUTES[st.routeId], st.s + 3);
     st.tipX = b.x; st.tipY = b.y + (q.kind === "esoph" ? 0 : 0.3);   // lumen centred, tip angled a little down at the lesion
     return st;
