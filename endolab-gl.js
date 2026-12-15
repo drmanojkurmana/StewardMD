@@ -354,6 +354,7 @@
       } else if (f.kind === "ulcer") {
         var fc = FORREST[f.cls] != null ? FORREST[f.cls] : 5;
         dec.push({ s: f.at, th: th0, hl: rw * 1.25, hw: rw * 1.25, kind: 2, cls: fc, seed: f.at, x: 0 });
+        if (f.cls === "Ia" || f.cls === "Ib") bleed(st, f, fr, rw, th0, t, sway, B, dec);
         if (f.cls === "IIb") ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 0.55, rw * 0.48, rw * 0.32, rw * 0.05, 6, [0.32, 0.03, 0.04], f.at);
       }
     }
@@ -368,7 +369,7 @@
       }
       var bloodA = 0.6 * (st.bloodLake || 0);
       if (st.s < 58) dec.push({ s: 48, th: clockRad(6), hl: 5.2, hw: 1.6 / 12 * TAU, kind: 5, cls: 0, seed: 1, x: 0.5 });
-      if (bloodA > 0.02) dec.push({ s: 55, th: clockRad(6), hl: 9.5, hw: 1.3 / 12 * TAU, kind: 5, cls: 1, seed: 2, x: bloodA });
+      if (bloodA > 0.02) dec.push({ s: 50, th: clockRad(6), hl: 7, hw: 1.5 / 12 * TAU, kind: 5, cls: 1, seed: 2, x: bloodA });
     } else {
       if (88.6 > st.s + NEAR && 88.6 < s1) {
         var vf = wallFrame(st, 88.6, clockRad(9), t, sway), vr = 0.45 * M.ringRadius(st, vf.p.z, 88.6) * vf.p.z / M.radiusAt(rt, 88.6);
@@ -380,6 +381,46 @@
     }
     // Keep only what fits the shader.
     if (dec.length > NDEC) dec.length = NDEC;
+  }
+
+  /* Active bleeding as part of the lit wall. Blood runs from the ulcer base over the wall to the dependent side (6
+     o'clock, the patient on the left side) and pools there, darker where it is thick (colours from real fresh and
+     pooled blood: HyperKvasir ulcerative colitis grade 3, L 40 to 52 fresh, about 15 pooled). A wash clears the run and
+     it creeps back (st.bleedFilm). Forrest Ia also has an arterial jet: a lit, wet stream that rises off the base,
+     lengthens with each beat and falls towards the dependent wall, shedding drops. */
+  function pulseAt(t) { var ph = (t * 1.2) % 1; return ph < 0.35 ? Math.sin(ph / 0.35 * Math.PI) : 0; }
+  function bleed(st, f, fr, rw, th0, t, sway, B, dec) {
+    var film = st.bleedFilm == null ? 1 : st.bleedFilm, gap = angGap(Math.PI, th0), len = Math.max(0.35, Math.abs(gap));
+    var rwall = M.ringRadius(st, fr.p.z, f.at) * fr.p.z, t0 = Math.min(0.6, rw * 1.25 * 0.62 / Math.max(rwall, 1e-3) / len);
+    dec.push({ s: f.at, th: th0, hl: 1, hw: len * (gap >= 0 ? 1 : -1), kind: 7, cls: film * (f.cls === "Ia" ? 1 : 0.85), seed: f.at, x: t0 * 0.3 });
+    if (f.cls !== "Ia") {
+      // Ib: blood wells up over the base as a low glossy bead that swells and settles.
+      var sw = 0.75 + 0.25 * Math.sin(t * 1.3);
+      ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 0.42 * sw, rw * 0.36 * sw, rw * 0.12, rw * 0.02, 8, [0.6, 0.05, 0.04], f.at);
+      return;
+    }
+    var o = fr.o, n = fr.n, q = wallScreen(st, f.at, Math.PI, t, sway), dp = [q.x * q.z - o[0], -q.y * q.z - o[1], q.z - o[2]];
+    var dn = dp[0] * n[0] + dp[1] * n[1] + dp[2] * n[2], g = [dp[0] - n[0] * dn, dp[1] - n[1] * dn, dp[2] - n[2] * dn];
+    g = Math.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]) > rw * 0.3 ? norm(g) : fr.tS;
+    var pu = pulseAt(t), Lj = rw * (2.2 + 2.2 * pu);
+    function P(u) { var a = Lj * (1.2 * u - 0.25 * u * u), b = Lj * 0.45 * u * u; return [o[0] + n[0] * a + g[0] * b, o[1] + n[1] * a + g[1] * b, o[2] + n[2] * a + g[2] * b]; }
+    // One smooth tube along the jet (no beads): rings of 12 round the path, thinning towards the tip.
+    var NSJ = 12, NA = 12, col = [0.62, 0.05, 0.04], jb = B.nv;
+    for (var k = 0; k <= NSJ; k++) {
+      var u = k / NSJ, a0 = P(Math.max(0, u - 0.02)), a1 = P(Math.min(1, u + 0.02)), c = P(u);
+      var d = norm([a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]]), side = norm(cross(d, n)), up = norm(cross(side, d));
+      var rad = rw * (0.26 - 0.12 * u) * (0.8 + 0.4 * pu) * (k === NSJ ? 0.45 : 1);
+      for (var j = 0; j <= NA; j++) {
+        var an = j / NA * TAU, cs = Math.cos(an), sn = Math.sin(an);
+        var nx = side[0] * cs + up[0] * sn, ny = side[1] * cs + up[1] * sn, nz = side[2] * cs + up[2] * sn;
+        B.vert(c[0] + nx * rad, c[1] + ny * rad, c[2] + nz * rad, nx, ny, nz, u * 3 + f.at, an, 0, 1, col[0], col[1], col[2], 0, 0, 0, 8, rad);
+      }
+    }
+    B.grid(jb, NSJ + 1, NA + 1);
+    for (var di = 0; di < 3; di++) {
+      var ud = 1 + ((t * 1.4 + di / 3) % 1) * 0.6, pd = P(ud), rd = rw * 0.1 * (1 - (ud - 1) * 0.8);
+      ellipsoid(B, pd, fr.tS, fr.b, n, rd, rd, rd, 0, 8, col, f.at + 9 + di);
+    }
   }
 
   /* Los Angeles erosions as streaks running up from the Z-line, in the same places as the 2D drawing. */
@@ -481,7 +522,7 @@
     "#endif",
     "#define NDEC " + NDEC,
     "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat;",
-    "uniform float uContact, uZline, uFar, uExp;",
+    "uniform float uContact, uZline, uFar, uExp, uTime;",
     "uniform vec3 uSq, uGa;",
     "uniform vec3 uL0, uL1;",
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
@@ -504,7 +545,7 @@
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
     "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
-    "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0));",
+    "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0)), wBl=max(0.0,1.0-abs(zone-8.0));",
     "  vec3 alb=vCol.rgb;",
     "  float vstr=vCol.a;",
     // Tiles repeat a whole number of times round the tube, so there is no seam where th wraps. Sampled outside any
@@ -573,6 +614,8 @@
     "  }",
     "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.85),wSh*clamp(band,0.0,1.0)); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
     "  if(wCl>0.0){ alb=mix(alb,vec3(0.25,0.02,0.03)*(0.8+0.4*fbm(p*3.0)),wCl); h+=wCl*hs*0.4*fbm(p*4.0); spec=mix(spec,1.6,wCl); shin=mix(shin,110.0,wCl); }",
+    // Fresh blood (the arterial jet, a welling bead): bright red, smooth, very wet.
+    "  if(wBl>0.0){ alb=mix(alb,vec3(0.62,0.05,0.04)*(0.85+0.3*vn(p*4.0+uTime)),wBl); h*=1.0-wBl; vstr*=1.0-wBl; spec=mix(spec,2.4,wBl); shin=mix(shin,170.0,wBl); }",
     "  if(wNo>0.0){ alb=mix(alb,alb*(0.92+0.16*vn(p*9.0)),wNo); h+=wNo*hs*0.2*vn(p*5.0); spec=mix(spec,0.6,wNo); shin=mix(shin,40.0,wNo); }",
     "  if(tex && wZb>0.0){ alb=mix(alb,tZb*(0.92+0.16*hSq),wZb); }",
     // Fold crests catch a little paler colour.
@@ -592,7 +635,7 @@
     "      if(B.x<0.5) continue;",
     "      float dth=mod(th-A.y+PI,TAU)-PI;",
     "      float u=(s-A.x)/A.z;",
-    "      bool ang=(B.x<1.5)||(B.x>4.5&&B.x<5.5);",
+    "      bool ang=(B.x<1.5)||(B.x>4.5&&B.x<5.5)||(B.x>6.5);",
     "      float v= ang ? dth/A.w : dth*rw/A.w;",
     "      if(abs(u)>1.6||abs(v)>1.6) continue;",
     "      float nz=vn(vec3(u*3.0+B.z,v*3.0,B.z*1.7));",
@@ -633,10 +676,21 @@
     "        float arc=(1.0-smoothstep(0.08,0.16,abs(d-0.75)))*smoothstep(-1.8,-1.2,a)*(1.0-smoothstep(1.2,1.8,a));",
     "        alb=mix(alb,vec3(0.22,0.06,0.06),arc); h-=0.9*arc;",
     "        float lip=(1.0-smoothstep(0.1,0.2,abs(d-0.95)))*smoothstep(-1.6,-1.0,a)*(1.0-smoothstep(1.0,1.6,a)); h+=0.4*lip;",
-    "      } else if(B.x<5.5){",   // a pool of fluid on the dependent wall, flat and shiny
-    "        float e=max(abs(u),abs(v))+0.12*(nz-0.5); float inside=1.0-smoothstep(0.82,1.0,e);",
-    "        vec3 fl= B.y<0.5 ? (uReal>0.5 ? alb*vec3(0.92,0.95,0.72)+vec3(0.03,0.04,0.0) : vec3(0.78,0.74,0.42)) : vec3(0.36,0.02,0.02);",
-    "        alb=mix(alb,fl,inside*B.w); h*=1.0-inside*B.w; spec=mix(spec,2.0,inside*B.w); shin=mix(shin,160.0,inside*B.w);",
+    "      } else if(B.x<5.5){",   // a pool of fluid on the dependent wall: deepest along its middle, a soft ragged
+    // edge with a bright meniscus, the surface flat and mirror-like. Blood is fresh red at the thin edge and near black
+    // where deep (real pooled blood: L about 15).
+    "        float e=length(vec2(u,v*(1.0+0.35*u*u)))+0.2*(nz-0.5)+0.08*(vn(vec3(u*9.0,v*9.0,B.z))-0.5); float inside=1.0-smoothstep(0.7,1.0,e);",
+    "        float deep=1.0-smoothstep(0.3,0.95,e), men=(1.0-smoothstep(0.02,0.07,abs(e-0.78)))*step(0.5,B.y);",
+    "        vec3 fl= B.y<0.5 ? (uReal>0.5 ? alb*vec3(0.92,0.95,0.72)+vec3(0.03,0.04,0.0) : vec3(0.78,0.74,0.42)) : mix(vec3(0.5,0.04,0.03),vec3(0.16,0.01,0.008),deep);",
+    "        float k=inside*(B.y<0.5 ? B.w : min(1.0,B.w*1.6)); alb=mix(alb,fl,k); h*=1.0-k; vstr*=1.0-k; spec=mix(spec,2.2,k)+men*1.5*B.w; shin=mix(shin,170.0,k);",
+    "      } else if(B.x>6.5){",   // blood running from a bleeding ulcer down to the dependent wall, pooling there
+    "        float tt=v, du=u*A.z, amt=B.y;",
+    "        float mc=0.18*sin(tt*5.0+B.z)*tt, w=0.09+0.24*tt;",
+    "        float run=(1.0-smoothstep(w*0.55,w,abs(du-mc)))*smoothstep(B.w,B.w+0.08,tt)*(1.0-smoothstep(amt-0.08,amt,tt));",
+    "        float pd=length(vec2(du/(0.2+0.4*amt),(tt-1.0)/0.18))+0.15*(nz-0.5); float pool=(1.0-smoothstep(0.75,1.0,pd))*smoothstep(0.55,0.9,amt);",
+    "        float bl=max(run,pool), thick=max(run*0.45,pool*(1.0-0.6*pd));",
+    "        alb=mix(alb,mix(vec3(0.62,0.05,0.04),vec3(0.2,0.012,0.01),thick),bl); h*=1.0-bl; vstr*=1.0-bl;",
+    "        spec=mix(spec,2.4,bl)*(1.0+0.7*run*(0.5+0.5*sin(tt*14.0-uTime*5.0))); shin=mix(shin,170.0,bl);",
     "      } else {",   // residue over a polyp's base
     "        float d=length(vec2(u,v)); float m2=(1.0-smoothstep(0.6,1.0,d))*B.w; alb=mix(alb,vec3(0.6,0.45,0.15),m2*0.6);",
     "      }",
@@ -826,7 +880,7 @@
     } catch (e) { return null; }
     var loc = {}, names = ["aPos", "aNrm", "aWall", "aCol", "aMat"], sizes = [3, 3, 4, 4, 4], offs = [0, 3, 6, 10, 14];
     names.forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
-    ["uContact", "uZline", "uFar", "uExp", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uContact", "uZline", "uFar", "uExp", "uTime", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     // Arrays by their first element: some WebGL implementations only answer to the [0] form.
     loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]");
     loc.uFoamA = gl.getUniformLocation(prog, "uFoamA[0]"); loc.uFoamB = gl.getUniformLocation(prog, "uFoamB");
@@ -919,7 +973,7 @@
         gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sizes[k], gl.FLOAT, false, FLOATS * 4, offs[k] * 4);
       }
       var sq = M.PAL.oesophagus.base, ga = M.PAL.stomach.base;
-      gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1));
+      gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.uTime, t % 97);
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
       var ex = exposure(st), now = opts.now || 0;

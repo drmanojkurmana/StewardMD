@@ -338,7 +338,7 @@
       st.bbps = { right: pp[0], transverse: pp[1], left: pp[2] };
       st.residue = { right: 0.55, transverse: 0.55, left: 0.55 };
     }
-    if (c.blood) st.bloodLake = 0.8;
+    if (c.blood) { st.bloodLake = 0.8; st.bleedFilm = 1; }
     if (route.id === "ogd") {
       var r2 = rng((seed || 1) * 7 + 1);
       st.froth = FOAM.map(function (f, i) { return i === 0 ? 1 : 0.55 + 0.45 * r2(); });
@@ -478,8 +478,13 @@
       st.washing = 0.6;
       if (seg.prep) st.residue[seg.prep] = Math.max(0, st.residue[seg.prep] - 0.18 * dt);
       if (st.bloodLake) st.bloodLake = Math.max(0.1, st.bloodLake - 0.12 * dt);
+      if (st.bleedFilm != null) st.bleedFilm = Math.max(0, st.bleedFilm - 1.2 * dt);
       st.clean[seg.id] = 1;
-    } else st.washing = Math.max(0, st.washing - dt);
+    } else {
+      st.washing = Math.max(0, st.washing - dt);
+      // Blood from an active bleeder runs back over the washed wall within a few seconds.
+      if (st.bleedFilm != null) st.bleedFilm = Math.min(1, st.bleedFilm + 0.22 * dt);
+    }
 
     var mis = misalign(st), canGo = st.comfort > 12;
     var contact = 0;

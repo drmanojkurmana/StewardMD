@@ -49,6 +49,14 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   model reads `st.torque` for drawing any more (`lookDir` still uses the set torque). Off with reduced motion. Idle
   motion matched to the quietest third of REAL-Colon 001-011: pan median 0.025 frame widths/s (real quiet third 0.004
   to 0.067), roll median about 0.17 deg/s (real 0.1 to 0.5), never fully still.
+- **Bleeding in 3D (`edl8`, 2026-12-15):** active bleeding is part of the lit wall, no longer a flat 2D jet on the
+  overlay (the 2D fallback keeps `drawBleed`). Forrest Ia: a smooth lit tube of fresh blood off the base that lengthens
+  with each beat and sheds drops (`bleed` in `endolab-gl.js`, zone 8). Ia and Ib: decal kind 7, a run of blood from the
+  base to the dependent wall (6 o'clock) that pools and darkens; Ib adds a welling bead. `st.bleedFilm` (model): a wash
+  clears the run, it creeps back over about 4 s. The gastric blood lake (kind 5 cls 1) is now a soft pool in the body
+  (s 43 to 57), dark where deep, with a meniscus. Colours from HyperKvasir ulcerative colitis grade 3 blood (no real
+  active bleeding footage was available): fresh L 42 / chroma 66 / hue 38 (real 40 to 52 / 57 to 75 / 37), pooled about
+  L 12 / chroma 25 to 34 (real 14 to 17 / 28 to 35). Not checked against a real spurting vessel.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

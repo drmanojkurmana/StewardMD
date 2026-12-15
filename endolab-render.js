@@ -561,28 +561,14 @@
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }
-  /* The layer drawn over the 3D view on a transparent canvas: active bleeding, the wash jet, bubbles, a light red-out
-     wash, the vignette and the marks. The wall itself, lesions included, comes from ENDOLAB_GL. */
+  /* The layer drawn over the 3D view on a transparent canvas: the wash jet, bubbles, a light red-out wash, the
+     vignette and the marks. The wall itself, lesions and active bleeding included, comes from ENDOLAB_GL. */
   function drawOverlay(ctx, st, opts) {
     opts = opts || {};
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
-    if (!st.retro) {
-      for (var i = 0; i < st.findings.length; i++) {
-        var f = st.findings[i];
-        if (f.kind !== "ulcer" || (f.cls !== "Ia" && f.cls !== "Ib")) continue;
-        if (!opts.force && !M.findingVisible(st, f) && (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9)) continue;
-        var p = M.project(st, f.at, f.clock, 0.96); if (!p || !p.onScreen) continue;
-        var size = M.findingRadius(st, f, p) * R, q = toPx(p, cx, cy, R);
-        var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
-        ctx.save(); ctx.globalAlpha = Math.max(0.3, Math.min(1, light(p.z) * 1.3));
-        ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
-        drawBleed(ctx, f, size, now);
-        ctx.restore();
-      }
-    }
     drawOverlays(ctx, st, cx, cy, R, now, true, opts.lens ? "veil" : null);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();

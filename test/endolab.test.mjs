@@ -423,3 +423,27 @@ test('hand: the idle view is never still but moves like a quiet real hand; the t
   assert.ok(/M\.twist\(st\)/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-render.js')), 'the views read the twist with the hand roll');
   assert.ok(/if \(stillMotion\(\)\) s\.hand = null/.test(read('endolab.js')), 'reduced motion turns the hand off');
 });
+
+test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for Ia and Ib, washed off and creeping back', () => {
+  const mk = (cls) => { const st = M.newState('ogd-bleed', 4); st.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls, at: 58.5, clock: 7, sizeMm: 12, hidden: false }]; st.s = 56.6; centreTip(st); return st; };
+  const blood = (sc) => { let n = 0; for (let k = 0; k < sc.buf.nv; k++) if (sc.buf.v[k * GL.FLOATS + 16] === 8) n++; return n; };
+  const runs = (sc) => sc.decals.filter((d) => d.kind === 7);
+  const ia = GL.buildScene(mk('Ia'), 1.1), ib = GL.buildScene(mk('Ib'), 1.1), iia = GL.buildScene(mk('IIa'), 1.1);
+  assert.ok(blood(ia) > 150 && runs(ia).length === 1, 'Ia: a jet and a run of blood');
+  assert.ok(blood(ib) > 0 && blood(ib) < blood(ia) && runs(ib).length === 1, 'Ib: a welling bead and a run, no jet');
+  assert.ok(blood(iia) === 0 && runs(iia).length === 0, 'IIa has no active bleeding');
+  // The jet pulses with the heart: longer at the beat than between beats.
+  const reach = (t) => { const sc = GL.buildScene(mk('Ia'), t); let m = 0; const o = sc.buf.v; for (let k = 0; k < sc.buf.nv; k++) if (o[k * GL.FLOATS + 16] === 8) m = Math.max(m, Math.hypot(o[k * GL.FLOATS], o[k * GL.FLOATS + 1], o[k * GL.FLOATS + 2])); return m; };
+  assert.ok(reach(1 / 1.2 * 0.175 + 5) > reach(1 / 1.2 * 0.7 + 5), 'the jet lengthens with each beat');
+  // The run heads for 6 o'clock (the dependent wall) and the wash clears it; it creeps back afterwards.
+  const st = mk('Ib'); const d0 = runs(GL.buildScene(st, 1))[0];
+  assert.ok(Math.abs(d0.hw) >= 0.35 && d0.cls > 0.8, 'run towards the dependent wall');
+  for (let i = 0; i < 20; i++) M.step(st, { wash: true }, 0.05);
+  assert.ok(st.bleedFilm < 0.01, 'a wash clears the run');
+  for (let i = 0; i < 40; i++) M.step(st, {}, 0.05);
+  assert.ok(st.bleedFilm > 0.3 && st.bleedFilm < 0.6, 'blood creeps back ' + st.bleedFilm);
+  assert.ok(/B\.x>6\.5\){/.test(GL.FS) && /wBl=max/.test(GL.FS), 'the run and fresh blood are shaded on the wall');
+  // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
+  const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
+  assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
+});
