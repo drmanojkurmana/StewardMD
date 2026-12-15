@@ -10,6 +10,17 @@ No patient text, dates or device marks are in any tile.
   dataset for gastrointestinal endoscopy. Sci Data 2020;7:283. doi:10.1038/s41597-020-00622-y
 - Source images used for each tile are listed in SOURCES.json.
 
+The newer squamous tiles (`tex-sq-albedo.jpg`, `tex-sq-height.jpg`) are quilted seamlessly from clean squamous mucosa
+crops in HyperKvasir (`z-line` class, CC BY 4.0). The newer gastric tiles (`tex-ga-albedo.jpg`, `tex-ga-height.jpg`)
+are quilted seamlessly from clean gastric mucosa crops in GastroHUN:
+
+- Dataset: GastroHUN, an Endoscopy Dataset of Complete Systematic Screening Protocol for the Stomach.
+  https://doi.org/10.6084/m9.figshare.27308133
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: cropped, de-lit, quilted, resized.
+- Reference: Bravo D, Gomez M, Frias J, et al. GastroHUN an endoscopy dataset of complete systematic screening
+  protocol for the stomach. Sci Data 2025;12:102. doi:10.1038/s41597-025-04401-5
+- Source images used for each tile are listed in SOURCES.json.
+
 ## Real photos (Real photo button)
 
 The ph-*.jpg files are real endoscopy photographs from HyperKvasir, shown unchanged except for a centre crop that

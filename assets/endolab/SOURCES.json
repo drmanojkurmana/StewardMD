@@ -42,6 +42,25 @@
    "images": [
     "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
    ]
+  },
+  "tex-sq-albedo.jpg, tex-sq-height.jpg": {
+   "dataset": "HyperKvasir labelled images, upper-gi-tract/anatomical-landmarks/z-line",
+   "link": "https://osf.io/mh9sj",
+   "licence": "CC BY 4.0",
+   "method": "clean squamous vessel crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
+   "images": [
+    "01a69add-68c3-4898-b08d-950b10f1af3d.jpg"
+   ]
+  },
+  "tex-ga-albedo.jpg, tex-ga-height.jpg": {
+   "dataset": "GastroHUN, Labeled Images (patient 102)",
+   "link": "https://doi.org/10.6084/m9.figshare.27308133",
+   "licence": "CC BY 4.0",
+   "method": "clean areae gastricae crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
+   "images": [
+    "102/1f744659-ffc0-4089-abeb-bdaa756c8293.jpg",
+    "102/b0d1a2c4-a833-46b9-88ab-bebd78787092.jpg"
+   ]
   }
  },
  "photos": {
