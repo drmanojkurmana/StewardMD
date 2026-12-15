@@ -685,7 +685,8 @@
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
   }
   var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
-  var TEXF = ["sq_albedo.jpg", "sq_height.jpg", "ga_albedo.jpg", "ga_height.jpg", "sq_palisade.jpg", "zline_band.jpg"];
+  var TEXF = ["sq_albedo.jpg", "sq_height.jpg", "ga_albedo.jpg", "ga_height.jpg", "sq_palisade.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
 
   function compile(gl, type, src) {
     var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
@@ -823,7 +824,8 @@
       gl.uniform1f(loc.uExp, expS * (real ? 0.74 + 0.34 * hp(1) : 1));
       gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
       gl.uniform3f(loc.uWb, 1, real ? 0.93 + 0.12 * hp(4) : 1, real ? 0.92 + 0.16 * hp(5) : 1);
-      for (var tu = 0; tu < TEXF.length; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu]); }
+      var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
+      for (var tu = 0; tu < 6; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : zb]); }
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5);
       gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
