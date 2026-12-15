@@ -345,7 +345,7 @@
           ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 1.35, rw * 1.3, rw * 0.32, -rw * 0.12, 4, skin, seed + 1);
           ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw, rw * 0.95, rw * 0.72, rw * 0.12, 4, pc, seed);
         } else {
-          var stalk = f.cls === "Ip" ? rw * 1.4 : rw * 0.5, sr = f.cls === "Ip" ? rw * 0.34 : rw * 0.55;
+          var stalk = f.cls === "Ip" ? rw * 1.3 : rw * 0.5, sr = f.cls === "Ip" ? rw * 0.46 : rw * 0.6;
           ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, sr * 1.8, sr * 1.8, sr * 0.5, -sr * 0.22, 4, skin, seed + 5);
           ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, sr, sr, stalk / 2, stalk / 2 - rw * 0.05, 4, skin, seed + 3, true);
           ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 0.9, rw * 0.86, rw * 0.78, stalk + rw * 0.55, 4, pc, seed);
@@ -611,9 +611,11 @@
     "  }",
     // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
     "  if(wLe>0.0){",
-    "    float lob=fbm(p*1.6), pit=vn(p*14.0);",
-    "    alb=mix(alb,alb*vec3(1.05,0.82,0.8),wLe*(0.4*lob)); alb*=1.0-wLe*0.12*pit;",
-    "    h+=wLe*hs*(0.5*lob+0.06*pit); spec=mix(spec,1.0,wLe); shin=mix(shin,55.0,wLe);",
+    // Real adenomas (HyperKvasir polyps): pinker and redder than the wall, lobulated, a gyriform pit pattern edged by
+    // fine red-brown vessels, small sharp glints rather than one big sheen.
+    "    float lob=fbm(p*2.4), pit=vn(p*14.0), gy=vessel(p*4.5,0.1)*fadeF(lod,4.5);",
+    "    alb=mix(alb,alb*vec3(1.04,0.84,0.86),wLe*(0.45*lob)); alb*=1.0-wLe*0.12*pit; alb=mix(alb,alb*vec3(0.78,0.52,0.52),wLe*gy*0.55);",
+    "    h+=wLe*hs*0.55*lob; spec=mix(spec,1.1,wLe); shin=mix(shin,90.0,wLe);",
     "  }",
     "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.45),wSh*clamp(band,0.0,1.0)*0.5); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
     "  if(wCl>0.0){ alb=mix(alb,vec3(0.25,0.02,0.03)*(0.8+0.4*fbm(p*3.0)),wCl); h+=wCl*hs*0.4*fbm(p*4.0); spec=mix(spec,1.6,wCl); shin=mix(shin,110.0,wCl); }",
@@ -643,12 +645,12 @@
     "      if(abs(u)>1.6||abs(v)>1.6) continue;",
     "      float nz=vn(vec3(u*3.0+B.z,v*3.0,B.z*1.7));",
     "      if(B.x<1.5){",   // erosion: fibrin centre, red margin, a little sunken, narrowing towards its upper end
-    "        float wid=mix(0.45,1.0,clamp((u+1.0)*0.5,0.0,1.0));",
-    "        float e=abs(v)/wid+0.18*(nz-0.5);",
-    "        float inside=(1.0-smoothstep(0.85,1.08,e))*(1.0-smoothstep(0.88,1.05,abs(u)+0.1*(nz-0.5)));",
-    "        float core=(1.0-smoothstep(0.35,0.62,e))*inside;",
+    "        float wid=mix(0.3,1.0,clamp((u+1.0)*0.5,0.0,1.0))*sqrt(max(0.05,1.0-0.85*u*u));",
+    "        float e=abs(v)/wid+0.3*(nz-0.5)+0.12*(vn(vec3(u*9.0,v*5.0,B.z+3.0))-0.5);",
+    "        float inside=(1.0-smoothstep(0.7,1.15,e))*(1.0-smoothstep(0.8,1.1,abs(u)+0.15*(nz-0.5)));",
+    "        float core=(1.0-smoothstep(0.3,0.7,e))*inside*smoothstep(0.3,0.55,vn(vec3(u*4.0,v*3.0,B.z+7.0)));",
     "        float ery=(1.0-smoothstep(1.0,1.6,e))*(1.0-smoothstep(0.95,1.3,abs(u)));",
-    "        alb=mix(alb,alb*vec3(1.0,0.62,0.6),ery*0.6); alb=mix(alb,vec3(0.76,0.18,0.15),inside*0.85); alb=mix(alb,mix(vec3(0.90,0.86,0.70),vec3(0.82,0.74,0.55),nz),core*0.9);",
+    "        alb=mix(alb,alb*vec3(1.02,0.7,0.7),ery*0.55); alb=mix(alb,vec3(0.84,0.38,0.36),inside*0.7); alb=mix(alb,mix(vec3(0.94,0.91,0.85),vec3(0.86,0.8,0.7),nz),core*0.92);",
     "        h-=0.35*inside; vstr*=1.0-inside;",
     "      } else if(B.x<2.5){",   // ulcer: fibrin base, raised red rim, Forrest stigmata
     "        float d=length(vec2(u,v))+0.12*(nz-0.5);",
@@ -666,9 +668,9 @@
     "      } else if(B.x<3.5){",   // flat lesion: IIa raised plaque, IIb pale and flat, IIc red and sunken
     "        float d=length(vec2(u,v))+0.15*(nz-0.5); float inside=1.0-smoothstep(0.85,1.0,d);",
     "        float pit=vn(vec3(u*14.0,v*14.0,B.z));",
-    "        if(B.y<1.5){ alb=mix(alb,alb*vec3(1.02,0.86,0.82),inside); h+=inside*(0.45+0.15*pit); }",
+    "        if(B.y<1.5){ alb=mix(alb,alb*vec3(1.02,0.86,0.82),inside); h+=inside*(0.45+0.03*pit); }",
     "        else if(B.y<2.5){ alb=mix(alb,mix(alb,vec3(0.95,0.80,0.74),0.5),inside*0.8); h+=inside*0.06*pit; }",
-    "        else { float cen=1.0-smoothstep(0.42,0.58,d); alb=mix(alb,alb*vec3(1.0,0.88,0.84),inside); alb=mix(alb,vec3(0.66,0.16,0.16),cen*0.85); h+=inside*0.25-cen*0.55; }",
+    "        else { float cen=1.0-smoothstep(0.42,0.58,d); alb=mix(alb,alb*vec3(1.0,0.88,0.84),inside); alb=mix(alb,alb*vec3(1.0,0.62,0.62),cen*0.8); h+=inside*0.25-cen*0.55; }",
     "        alb*=1.0-0.08*pit*inside; vstr*=1.0-inside;",
     "      } else if(B.x<4.5 && B.y>0.5){",   // the glottis (real video: a V, apex to the front, between two thick ivory
     // vocal cords, arytenoid mounds at the back ends, a dark trachea with faint rings). The cords part on breathing in.
@@ -734,7 +736,7 @@
     "  N=normalize(abs(det)*N-grad*0.22*(1.0-uContact));",
     // The wet film: a finer, stronger relief used only for the specular glints.
     "  vec3 pw= uReal>0.5 ? vec3(p.x*4.0,p.y*16.0,p.z*16.0) : p*9.0;",
-    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3:1.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
+    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
     "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(wGa,wDu)):0.06))*(1.0-uContact));",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.

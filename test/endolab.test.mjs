@@ -476,3 +476,12 @@ test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near
   assert.ok(deepest < 0.78, 'a D2 fold narrows the lumen ' + deepest);
   assert.ok(at(69.9) > 0.97, 'no fold on the nearest ring');
 });
+
+test('disease look: ragged erosions with pale slough, adenoma surface pattern, a close oesophagitis still', () => {
+  const fs = GL.FS;
+  assert.ok(/sqrt\(max\(0\.05,1\.0-0\.85\*u\*u\)\)/.test(fs), 'erosions taper to points (flame shapes, not bars)');
+  assert.ok(/vec3\(0\.94,0\.91,0\.85\)/.test(fs) && !/vec3\(0\.90,0\.86,0\.70\)/.test(fs), 'whitish slough, not saturated yellow');
+  assert.ok(/gy=vessel\(p\*4\.5,0\.1\)/.test(fs), 'polyps carry a gyriform pit and vessel pattern');
+  // The LA still sits 1.5 cm above the breaks, close enough to see them as a real photo does.
+  for (const g of ['A', 'B', 'C', 'D']) { const st = R.drillState(Object.assign(M.drillQuestion(5, 'la'), { cls: g })); assert.ok(Math.abs(st.s - (M.esophAt(g) - 1.5)) < 1e-9, g); }
+});

@@ -71,6 +71,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   the nearest rings. Colour stays matched to GastroHUN (hue 45, chroma 36); HyperKvasir's processor is cooler (hue 35
   to 38, chroma 22 to 31). Known gap: the sim stomach has almost no glare (real median about 0.7% of the view), as
   before this change.
+- **Disease look (`edl11`, 2026-12-15):** compared with HyperKvasir esophagitis-a, esophagitis-b-d and polyps.
+  Erosions (decal kind 1) taper to points with ragged edges, whitish patchy slough and a soft pink-red margin (were
+  red-outlined bars and a solid cream sheet); the LA drill still sits 1.5 cm above the breaks (was 2.1). Polyps: a
+  gyriform pit and fine vessel pattern (`vessel(p*4.5)`), lobulation, thicker mucosa-covered Ip stalk, smoother relief
+  (polyp glare 1.3 to 1.8%, inside the real range). Still orange because the colon wall is (item 9). Barrett's is not
+  modelled, so not compared. UC Mayo drill from LIMUC stills: not built, because the drill engine renders every still
+  from the model and has no image-still path (`drillQuestion` and `renderDrillQ`); needs a small image path first.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

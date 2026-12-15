@@ -589,7 +589,7 @@
     var st = M.newState(caseId, q.seed || 1);
     var at = q.kind === "polyp" ? 44 : (q.kind === "esoph" ? M.esophAt(q.cls) : 58.5);
     st.findings = [{ id: "q", kind: q.kind, scheme: q.scheme, cls: q.cls, at: at, clock: q.kind === "esoph" ? q.clock : 6, sizeMm: q.kind === "polyp" ? Math.max(9, q.sizeMm) : q.sizeMm, hidden: false }];
-    st.s = q.kind === "esoph" ? at - 2.1 : at - (q.kind === "polyp" ? 1.25 : 1.5);
+    st.s = q.kind === "esoph" ? at - 1.5 : at - (q.kind === "polyp" ? 1.25 : 1.5);
     st.reached = false; st.bloodLake = q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib") ? 0.5 : 0;
     if (st.bbps) { st.bbps = { right: 3, transverse: 3, left: 3 }; st.residue = { right: 0, transverse: 0, left: 0 }; }
     st.clean.oesophagus = 1; st.lens = null; st.froth = null; st.bubbles = null;   // a still is a clean photo
