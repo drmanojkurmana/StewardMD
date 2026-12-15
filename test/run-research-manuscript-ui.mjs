@@ -678,8 +678,8 @@ try {
   if (await until(`!!document.querySelector('[data-rmd="manuscript-redraft"]')`, 2000)) {
     await click('[data-rmd="manuscript-redraft"]');
   }
-  ok(await until(`!!document.querySelector('[data-rmd="full-draft-po"]')`, 5000), 'PO flag ON: Full draft (Ask MaiK Pro) button rendered inside Draft card');
-  ok((await text('[data-rmd="full-draft-po"]')).trim() === 'Full draft (Ask MaiK Pro)', 'PO button has exact text "Full draft (Ask MaiK Pro)"');
+  ok(await until(`!!document.querySelector('[data-rmd="full-draft-po"]')`, 5000), 'PO flag ON: Full draft (MaiK ResearchOrchestra) button rendered inside Draft card');
+  ok((await text('[data-rmd="full-draft-po"]')).trim() === 'Full draft (MaiK ResearchOrchestra)', 'PO button has exact text "Full draft (MaiK ResearchOrchestra)"');
   const countBeforePo = jobsCalls.length;
   await click('[data-rmd="full-draft-po"]');
   ok(await until(`!!document.querySelector('[data-rmd="po-start"]')`, 3000), 'PO button asks for confirmation before starting the job');
@@ -1131,7 +1131,7 @@ try {
   await click('[data-rmd="draft-this-section"]');
   ok(await until(`document.querySelector('#rmdManDraftCard [data-rmd-dopt-scope="section"]')?.getAttribute('aria-checked') === 'true'`, 3000), 'Draft section selects Single section scope');
   ok(await ev(`document.querySelector('#rmdManDraftCard [data-rmd-dopt-section]')?.value === 'discussion'`), 'Draft section pre-selects Discussion');
-  ok((await text('[data-rmd="full-draft-po"]')).trim() === 'Draft section (Ask MaiK Pro)' && /discussion section only/i.test(await text('[data-rmd-po-cost]')), 'PO button and quote note update for Single section scope');
+  ok((await text('[data-rmd="full-draft-po"]')).trim() === 'Draft section (MaiK ResearchOrchestra)' && /discussion section only/i.test(await text('[data-rmd-po-cost]')), 'PO button and quote note update for Single section scope');
 
   aiDraftCalls.length = 0;
   await click('[data-rmd-ai="ask"]');
