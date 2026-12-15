@@ -360,6 +360,12 @@ test("arena local stats: 30 day row oldest first, accuracy by subject weakest fi
   assert.deepEqual(acc.map((x) => [x.sid, x.t, x.ok, x.pct]), [["physiology", 4, 1, 25], ["anatomy", 20, 12, 60]]);
 });
 
+test("battle timer: 50 seconds a question by default (owner 2026-12-16), the server's secs win when sent", () => {
+  assert.equal(AR.battleNew().secs, 50);
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7 }, 0).secs, 50, "no secs in the match message");
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7, secs: 50 }, 0).secs, 50);
+});
+
 test("battle state machine: queue, match, rounds, end; busy, slow, nobody, resume, forfeit; bad messages ignored", () => {
   const t0 = 1000;
   let b = AR.battleNew();
