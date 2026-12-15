@@ -37,11 +37,31 @@ model). User control's AI limits section has "MaiK tokens per day (Pro)" for one
 app-wide, with today's use. Endpoints `admin/pro-tokens`, `admin/user-tokens`; details in [[modules/MaiK]].
 Test: `test/run-userctl-admin-ui.mjs`, `test/maik-pro-daily-tokens.test.mjs`.
 
+## Colleague reports (2026-12-12)
+Pane `colreports` in `admin/index.html` ("Colleague reports", under Users): reports doctors sent from
+Colleagues about another doctor, newest first, from the owner-only `GET /api/kits/reports/all`. Reported and
+reporter names, the reported doctor's specialty and the reason render escaped; no registration numbers are
+stored or shown. Reporting does not block anyone; use Block in the app for that. See [[Colleagues]].
+Tests: the owner gate and storage shape in `test/kits-share.test.mjs`; the pane (endpoint call, escaped
+rendering) in `test/run-admin-dashboard-ui.mjs`.
+
 ## Gotcha: one Google token per scope (2026-10-10)
 `functions/_fbadmin.js serviceAccountToken` cached a single token for every scope, so after the User control
 account lookup minted an `identitytoolkit` token, the Firestore profile read and the budget write reused it and got
 403 "insufficient authentication scopes" (shown as `fs_get 403` / `fs_commit (403)`). It now caches per scope.
 Test: `test/fbadmin-token-scope.test.mjs`.
+
+## Verification email action links confirm before acting (2026-12-12, secvlink Finding 1)
+The approve/reject links in the manual-review email (`functions/api/verify-doctor.js`) are signed by
+`functions/_verify_action.js`: HMAC-SHA256 over `uid|action|reg|exp` with `VERIFY_ADMIN_TOKEN`, 7-day
+expiry. Opening the link (`GET /api/verifications/action`) only shows a confirm page and changes nothing,
+so inbox link scanners and prefetchers cannot approve or block anyone; the page's POST is what acts.
+Expired, altered (including a swapped reg number or action) and old-format links (no `exp`, the previous
+`uid|action` signature) are refused and show "open the admin console". Every value interpolated into the
+confirm and result pages is HTML-escaped. Ships on with no flag (owner-approved security fix).
+Tests: `test/verifications-action.test.mjs` (GET never changes state, tamper/expiry/old-format refused,
+valid POST approves and rejects, escaping). Existing `verify-roles`, `trial-once-routes` and
+`verify-nmc-live` suites still pass.
 
 ## PrepNucleus free access (2026-12-04)
 User control gains a "PrepNucleus Pro" section (give for a period or with no end date, remove). The coupon card

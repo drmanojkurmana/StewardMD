@@ -18,7 +18,7 @@ const SRC = readFileSync(new URL("../verify.js", import.meta.url), "utf8");
 const body = (fn) => {
   const i = SRC.indexOf("function " + fn);
   assert.ok(i > -1, fn + " not found");
-  return SRC.slice(i, i + 3000);
+  return SRC.slice(i, i + 4500);   // room for evaluate() to grow; the asserts are about order, not size
 };
 
 test("there is a per-app-open latch, not a per-call one", () => {

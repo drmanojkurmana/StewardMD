@@ -1,0 +1,59 @@
+{
+  "generic": "Testumab",
+  "cls": "Test monoclonal antibody",
+  "pharm": "Fixture only",
+  "tags": ["fixture"],
+  "quick": [["Use", "Fixture record for the drug-mono-plus tests"], ["Route", "IV infusion"]],
+  "summary": "Testumab is a made-up drug used only by the StewardMD test suite. It is not a real medicine.",
+  "indications": ["Nothing; fixture only"],
+  "dosage": [{"c": "Fixture", "r": "IV", "d": "10 mg/kg", "t": "Every 4 weeks", "n": "Fixture row"}],
+  "admin": ["Give through a 0.2 micron in-line filter", "Do not give as an IV push"],
+  "moa": "None; fixture.",
+  "contra": {"absolute": ["Fixture"], "relative": ["Fixture"], "monitor": ["Fixture"]},
+  "preg": "Fixture.",
+  "lact": "Fixture.",
+  "renal": "No change.",
+  "hepatic": "No change.",
+  "interactions": {"major": ["Live vaccines"], "moderate": [], "minor": [], "food": "None", "alcohol": "None"},
+  "se": {"common": ["Infusion reaction"], "serious": ["Serious infection"], "rare": ["Fixture"], "emergency": ["Anaphylaxis"]},
+  "monitoring": ["CBC per the lab calendar"],
+  "counsel": ["Report fever"],
+  "pk": [["Half-life", "21 days"]],
+  "pearls": ["BOXED WARNING - Serious infections: test for latent TB before the first dose; treat before starting", "Ordinary pearl"],
+  "missed": "Give as soon as possible.",
+  "overdose": "Supportive care.",
+  "refs": [["Fixture reference", "https://example.org/"]],
+  "footer": "Fixture footer.",
+  "boxed": ["Serious infections, including TB: test for latent TB before starting", "Malignancy: lymphoma has been reported"],
+  "forms": [["Injection", "100 mg/10 mL single-dose vial"], ["Prefilled pen", "40 mg/0.4 mL"]],
+  "screening": [
+    {"t": "Latent TB test", "w": "Treat latent TB before the first dose", "tag": "TB"},
+    {"t": "Hepatitis B serology", "w": "HBsAg and anti-HBc before starting", "tag": "Hep B"},
+    {"t": "Pregnancy status", "w": "Check in females who can become pregnant", "tag": "Pregnancy"}
+  ],
+  "infusion": {
+    "title": "First infusion",
+    "total": "over at least 90 minutes",
+    "steps": [
+      {"at": "Start", "rate": "50 mg/hour", "act": "Watch for an infusion reaction"},
+      {"at": "Every 30 minutes", "rate": "Increase by 50 mg/hour", "act": "If no reaction"},
+      {"at": "Maximum", "rate": "400 mg/hour", "act": "Hold at this rate"}
+    ],
+    "notes": ["Premedicate with an antihistamine", "Stop for a severe reaction"]
+  },
+  "labcal": {
+    "cols": ["Baseline", "Week 2", "Week 4", "Week 8", "Week 12", "Week 16", "Week 24"],
+    "phases": [{"label": "Start", "from": 0, "to": 1}, {"label": "Maintenance", "from": 2, "to": 6}],
+    "rows": [
+      {"lab": "CBC", "at": [0, 2, 4], "note": "Lymphocytes and platelets"},
+      {"lab": "Lipids", "at": [0, 3], "note": "4 to 8 weeks after starting"},
+      {"lab": "LFT", "at": [0, 6]}
+    ],
+    "foot": "After that: per routine patient management."
+  },
+  "verify": {"src": "Fixture label", "setid": "00000000-0000-0000-0000-000000000000", "unchecked": ["Week 24 LFT is a fixture value"]},
+  "label": {
+    "Boxed warning": "WARNING: SERIOUS INFECTIONS\nSerious infections leading to hospitalization or death occurred. Test for TB first.",
+    "Dosage forms and strengths": "Injection: 100 mg/10 mL — single-dose vial."
+  }
+}

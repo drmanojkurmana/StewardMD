@@ -301,6 +301,7 @@
         if (window.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
           var b64 = (uri.split(",")[1] || "");
           return P.Filesystem.writeFile({ path: name + ".pdf", data: b64, directory: "CACHE" }).then(function (res) {
+            try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
             return P.Share.share({ title: title || "StewardMD", url: res.uri, files: [res.uri], dialogTitle: "Save PDF / Print / Share" });
           });
         } else {
@@ -357,7 +358,7 @@
     // Route to the iOS share sheet (offers Save to Files / Print / Markup / Mail).
     share: function (opts) {
       var P = plugins();
-      if (P && P.Share && P.Share.share) { try { return P.Share.share(opts || {}); } catch (e) {} }
+      if (P && P.Share && P.Share.share) { try { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share(opts || {}); } catch (e) {} }
       return Promise.reject(new Error("share-unavailable"));
     },
     // There is NO print plugin on iOS — share the case as text so the share sheet
@@ -381,7 +382,7 @@
       var doc = buildHtmlDoc(frag, title);
       return P.Filesystem.writeFile({ path: name, data: doc, directory: "CACHE", encoding: "utf8" })
         .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-        .then(function (r) { return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
+        .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
     },
     // Render a FULL HTML document to a real PDF natively (VisionOcr.htmlToPdf → WKWebView →
     // UIPrintPageRenderer) and Share the .pdf. Rejects if the plugin/Share is missing so callers can
@@ -402,7 +403,7 @@
           var file = name.replace(/\.pdf$/i, "") + ".pdf";
           return P.Filesystem.writeFile({ path: file, data: b64(bytes), directory: "CACHE" })
             .then(function () { return P.Filesystem.getUri({ path: file, directory: "CACHE" }); })
-            .then(function (r) { return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
+            .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
               function () { return nativeOrJs(); });
         });
       }
@@ -411,6 +412,7 @@
         return V.htmlToPdf({ html: String(html == null ? "" : html), filename: name }).then(function (res) {
           var uri = res && (res.uri || res.path);
           if (!uri) throw new Error("no-pdf");
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({ title: title || "StewardMD report", files: [uri], dialogTitle: "Save PDF / Print / Share" });
         }).catch(function () { return pdfFromHtmlJs(html, name, title); });
       }
@@ -1215,6 +1217,8 @@
       // scheme; kardia.js openDeep lands on that exact item). Additive: prep parsing above is untouched.
       var km = /^stewardmd:\/\/kardia\/([A-Za-z]+)\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
       if (km && !ropts) ropts = { deep: { kind: km[1].toLowerCase(), id: km[2] } };
+      var cm = /^stewardmd:\/\/calculators\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
+      if (cm && !ropts) ropts = { id: cm[1] };
       var tries = 0;
       (function go() {
         if (route === "codeblue") {

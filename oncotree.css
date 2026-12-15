@@ -513,8 +513,8 @@ body.dark .ot-header { background: rgba(14, 17, 23, 0.85); }
 }
 body.dark .ot-search-box { background: rgba(255, 255, 255, 0.06); }
 .ot-search-box:focus-within {
-  background: var(--ot-card); border-color: var(--ot-accent);
-  box-shadow: 0 0 0 3.5px var(--ot-accent-glow);
+  background: var(--ot-card); border-color: color-mix(in srgb, var(--ot-ink) 32%, var(--ot-line));
+  box-shadow: none;
 }
 .ot-search-box .material-symbols-outlined { font-size: 20px; color: var(--ot-faint); flex: 0 0 auto; }
 .ot-search-input {
@@ -2396,7 +2396,7 @@ body.dark .ot-search-box { background: rgba(255, 255, 255, 0.06); }
   background: var(--ot-card); color: var(--ot-ink); font: 600 13.5px var(--ot-font, system-ui); outline: none;
 }
 .ot-calc-f input:focus, .ot-calc-f select:focus {
-  border-color: var(--ot-accent); box-shadow: 0 0 0 3px var(--ot-accent-glow);
+  outline: none; border-color: color-mix(in srgb, var(--ot-ink) 32%, var(--ot-line)); box-shadow: none;
 }
 .ot-calc-f-wide { grid-column: 1 / -1; }
 .ot-calc-auc-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -2611,7 +2611,9 @@ html .ot-overlay .ot-header .ot-hbtn { width: 44px; height: 44px; border-radius:
 /* ── Overview map, 2026-10-31: focus view by default, readable nodes, frosted controls ── */
 html .ot-overlay .ot-graph { height: calc(100dvh - 196px - env(safe-area-inset-top, 0px)); margin: -16px -14px 0; border: 0; border-radius: 0;
   background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ot-accent) 16%, transparent) 1px, transparent 0) 0 0 / 20px 20px, transparent; }
-html .ot-overlay .ot-graph-focus .ot-graph-vp { touch-action: pan-y; }
+/* none, not pan-y: the graph pans and pinches in 2D under the finger (oncotree.js pointer handlers);
+   pan-y let Android Chrome claim every vertical pan as a browser scroll and fire pointercancel (2026-12-15). */
+html .ot-overlay .ot-graph-focus .ot-graph-vp { touch-action: none; }
 
 /* top bar: Contents key (left, the existing fab) + Your path / Full map switch */
 .ot-graph-bar { position: absolute; top: 12px; left: 64px; right: 64px; z-index: 5; display: flex; justify-content: center; pointer-events: none; }

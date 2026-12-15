@@ -46,12 +46,12 @@ test("smd_kardia defaults ON for everyone (owner 2026-10-26); 0 or ?kardia=0 tur
 /* ---------- 2. boot loads only kardia-loader.js; the loader lists the engine + Kardia at one token ---------- */
 test("app boot loads only kardia-loader.js; the loader lists the engine and Kardia files at one version token", () => {
   const html = readFileSync("index.html", "utf8");
-  assert.ok(html.includes('<script src="/kardia-loader.js?v=krd23" defer></script>'), "loader tag at krd23");
+  assert.ok(html.includes('<script src="/kardia-loader.js?v=krd24" defer></script>'), "loader tag at krd24");
   const eng = /(?<![\w-])(specialty(-(core|data|stage|shell|learn|bank|explore|tools|notes))?|kardia[-.\w]*)\.(js|css)\?v=\w+/g;
   const got = (html.match(eng) || []).filter((s) => !/kardiox/i.test(s));
-  assert.deepEqual(got, ["kardia-loader.js?v=krd23"], "boot requests no engine or Kardia file but the loader, and no KardiQ X file is mistaken for Kardia: " + got.join(","));
+  assert.deepEqual(got, ["kardia-loader.js?v=krd24"], "boot requests no engine or Kardia file but the loader, and no KardiQ X file is mistaken for Kardia: " + got.join(","));
   const L = readFileSync("kardia-loader.js", "utf8"), v = /var V = "(\w+)"/.exec(L)[1];
-  assert.equal(v, "krd23", "the loader injects at the same token as its own tag");
+  assert.equal(v, "krd24", "the loader injects at the same token as its own tag");
   for (const f of ["specialty.css", "kardia.css", "specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "kardia-flags.js", "kardia-links.js", "kardia.js", "kardia-teach.js"]) assert.ok(L.includes('"' + f + '"'), f);
   assert.ok(L.indexOf('"specialty-shell.js"') < L.indexOf('"kardia.js"'), "engine, then the host");
   assert.ok(L.indexOf('"kardia-links.js"') < L.indexOf('"kardia.js"'), "deep links load before the host reads them");
@@ -68,26 +68,22 @@ test("build-www.sh ships the kardia data directory; root kardia files ride the r
   assert.ok(/cp -R kardia\/\./.test(b), "kardia/ (tracks.json) ships like tokos/");
 });
 
-/* ---------- 3. Home: flag off = unchanged; flag on = Kardia replaces the KardiQ X tile ---------- */
-test("home tile: Kardia is on for everyone (owner 2026-10-26) and replaces the KardiQ X tile while on", () => {
+/* ---------- 3. Home: one KardiQ X tile replaces separate Kardia + Learn ECG; old entries redirect ---------- */
+test("home tile: separate Kardia tile is removed; one KardiQ X tile shows and ACT.kardia redirects into KardiQ X", () => {
   const h = readFileSync("home.js", "utf8");
-  const i = h.indexOf('act: "kardia"');
-  assert.ok(i > 0, "kardia tile entry exists");
-  const tile = h.slice(i, i + 400);
-  assert.ok(!/defOn: false/.test(tile.slice(0, tile.indexOf("eligible"))), "no defOn:false, so a tester with the flag on sees it like the KardiQ X tile");
-  assert.ok(/kardiaOn\(\)/.test(tile), "eligible() reads the tester flag");
-  assert.ok(/getItem\("smd_kardia"\) !== "0"/.test(h), "before kardia-flags.js loads, Home treats Kardia as on unless the device stored 0");
-  assert.ok(!/hasEarlyAccess/.test(h.slice(h.indexOf("function kardiaOn"), h.indexOf("function kardiaOn") + 600)), "kardiaOn has no early-access tier");
-  const kx = h.slice(h.indexOf('act: "kardiox"'), h.indexOf('act: "kardiox"') + 500);
-  assert.ok(/&& !kardiaOn\(\)/.test(kx), "KardiQ X tile hides while Kardia is on");
-  // The Learn ECG tile (atlas + quiz, no AI) is untouched: open to every user with its own kill switch.
-  const kxl = h.slice(h.indexOf('act: "kxlearn"'), h.indexOf('act: "kxlearn"') + 600);
-  assert.ok(!/kardia/i.test(kxl), "Learn ECG tile has no Kardia condition");
-  // ACT.kardia: quiet no-op when the flag is off, opens KARDIA when on.
+  const homeToolsBlock = h.slice(h.indexOf("var HOME_TOOLS = ["), h.indexOf("function homeToolByAct("));
+  assert.ok(!/act:\s*"kardia"/.test(homeToolsBlock), "no separate Kardia Home tile in HOME_TOOLS");
+  const kx = homeToolsBlock.slice(homeToolsBlock.indexOf('act: "kardiox"'), homeToolsBlock.indexOf('act: "kardiox"') + 400);
+  assert.ok(/tt: "KardiQ X"/.test(kx) && /beta: true/.test(kx), "AI-unlocked KardiQ X tile keeps BETA");
+  const kxl = homeToolsBlock.slice(homeToolsBlock.indexOf('act: "kxlearn"'), homeToolsBlock.indexOf('act: "kxlearn"') + 500);
+  assert.ok(/tt: "KardiQ X"/.test(kxl) && /expTileOn\("smd_kardiox", "kardiox", "KARDIOX"\)\) return false/.test(kxl),
+    "KardiQ X Learn tile is titled KardiQ X and hides when AI-enabled KardiQ X tile is visible (one Home tile)");
+  // ACT.kardia: deep links / explicit tab opens keep working; bare opens redirect into KardiQ X.
   const a = h.indexOf("kardia: function");
   assert.ok(a > 0, "ACT.kardia exists");
-  const act = h.slice(a, a + 400);
-  assert.ok(/homeToolEligible/.test(act) && /KARDIA\.open/.test(act), "kill switch first, then KARDIA.open");
+  const act = h.slice(a, a + 450);
+  assert.ok(/opts\.deep/.test(act) && /KARDIA\.open/.test(act) && /ACT\.kardiox/.test(act) && /ACT\.kxlearn/.test(act),
+    "ACT.kardia preserves deep links and redirects bare opens into KardiQ X");
 });
 
 test("swipe-back wires KARDIA and yields while the KardiQ X overlay is above it", () => {
@@ -97,11 +93,13 @@ test("swipe-back wires KARDIA and yields while the KardiQ X overlay is above it"
   assert.ok(/kardioxRoot/.test(s), "back belongs to Learn ECG / KardiQ X while its overlay is open");
 });
 
-test("tool-groups and search know the Kardia tool (repo test enforces one section + a description)", () => {
+test("tool-groups and search route cardiology/echo/kardia keywords to KardiQ X", () => {
   const tg = readFileSync("tool-groups.js", "utf8");
-  assert.ok(tg.includes('"kardia"'), "kardia sits in exactly one GROUPS section");
-  assert.ok(/kardia: "Echo and ECG learning/.test(tg), "one-line DESC");
-  assert.ok(readFileSync("search.js", "utf8").includes('kardia: "kardia echo'), "search keywords");
+  const beforeProblems = tg.slice(0, tg.indexOf("var PROBLEMS"));
+  assert.ok(!beforeProblems.includes('"kardia"') && !/\bkardia:\s*"/.test(tg), "kardia is no longer a separate Home tool in tool-groups");
+  assert.ok(/kxlearn: "ECG atlas, echo lessons/.test(tg), "kxlearn DESC covers ECG + echo + cases + labs + MCQs");
+  const sr = readFileSync("search.js", "utf8");
+  assert.ok(sr.includes("kardia echo") && /kxlearn:.*kardia/.test(sr), "search keywords route kardia/echo queries to KardiQ X");
 });
 
 /* ---------- 4. kardia.js source: engine host, seven tabs, four levels, free preview constant ---------- */
@@ -214,4 +212,15 @@ test("KardiQ X tab still passes the untouched access gate", () => {
   assert.ok(s.painted().includes("Open KardiQ X"), "tab names the AI reading");
   s.G.KARDIA._internal.ACTIONS.kx({});
   assert.deepEqual(s.calls.gate, ["kardiox"], 'SMD_XACCESS.gate("kardiox") is still called');
+});
+
+test("KARDIA.open({ tab, onClose }) opens directly on that tab and restores caller on close", async () => {
+  const s = sandbox();
+  s.store.smd_kardia = "1";
+  let closed = 0;
+  s.G.KARDIA.open({ tab: "practice", onClose: () => { closed++; } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.ok(s.painted().includes("Practice"), "opens directly to requested Kardia tab");
+  s.G.KARDIA.close();
+  assert.equal(closed, 1, "onClose runs when Kardia closes");
 });

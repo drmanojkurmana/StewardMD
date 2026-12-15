@@ -9,7 +9,7 @@
   border: 1px solid #333; background: #1c1e21; color: #f2f2f2; font-size: 15px;
   -webkit-appearance: none; appearance: none;
 }
-.a3d-search input:focus { outline: 2px solid #43d9c6; outline-offset: 1px; }
+.a3d-search input:focus { outline: none; box-shadow: none; border-color: #5a5f66; }
 .a3d-results {
   position: absolute; left: 12px; right: 12px; top: 46px; z-index: 8; max-height: 46vh; overflow-y: auto;
   background: #1c1e21; border: 1px solid #333; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5);
@@ -145,7 +145,7 @@
   flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
   border: 1px solid #333; background: #1c1e21; color: #f2f2f2; font-size: 16px;
 }
-.a3d-vsave input:focus { outline: 2px solid #43d9c6; outline-offset: 1px; }
+.a3d-vsave input:focus { outline: none; box-shadow: none; border-color: #5a5f66; }
 .a3d-vsave .a3d-btn svg { width: 16px; height: 16px; }
 .a3d-vlist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .a3d-vlist li { display: flex; gap: 6px; }

@@ -414,6 +414,7 @@
         _rememberVerified(true);
         _tCache = { val: false, at: Date.now(), role: "" };   // a trainee who verified full registration is a doctor now
         resyncPro();   // the cached entitlement verdict predates this verification
+        try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "verified" } })); } catch (e) {}
         setTimeout(hideGate, 2600);
         return;
       }
@@ -428,6 +429,7 @@
         try { await u.getIdToken(true); } catch (e) {}
         _tCache = { val: true, at: Date.now(), role: data.role || _role };
         try { resyncPro(); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "trainee_verified" } })); } catch (e) {}
         settle(true); showStatus();
         setTimeout(hideGate, 2600);
         return;
@@ -700,6 +702,7 @@
           var u2 = fbUser();
           (u2 && u2.getIdToken ? u2.getIdToken(true) : Promise.resolve()).catch(function () {}).then(function () {
             resyncPro();   // owner approval landed while the app was open: refresh the cached verdict too
+            try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "verified" } })); } catch (e) {}
             if (gate() && gate().dataset.mode !== "panel") hideGate();
           });
           return;

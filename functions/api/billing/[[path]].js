@@ -5,6 +5,8 @@
  *   POST /api/billing/grant  {uid,months} -> grant/extend Pro           (OWNER only; comps/testing)
  *   POST /api/billing/revoke {uid}        -> revoke Pro                  (OWNER only)
  *   POST /api/billing/razorpay/order {plan}   -> { orderId, amount, currency, keyId }   (WEB checkout)
+ *   POST /api/billing/razorpay/subscription   -> { subscriptionId, keyId, plan, ... }    (UPI AutoPay)
+ *   POST /api/billing/razorpay/subscription/cancel -> cancel mandate at period end
  *   POST /api/billing/razorpay/webhook        -> verify sig -> grantPro                 (Razorpay -> us)
  *   POST /api/billing/apple/notify            -> App Store Server Notifications v2       (scaffold)
  *   POST /api/billing/google/rtdn             -> Play Real-time Developer Notifications  (scaffold)
@@ -14,7 +16,7 @@
  * set the real amounts before launch. iOS/Android use native IAP (StoreKit/Play Billing); those
  * webhooks are scaffolded here and finish once the store products + credentials exist.
  */
-import { identify } from "../../_fbauth.js";
+import { identify, verifiedClaimsFor } from "../../_fbauth.js";
 import { ownerOK } from "../../_adminauth.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
@@ -25,7 +27,9 @@ import { emailProConfirmation } from "../../_email.js";
 import { createCoupon, redeemCoupon, revokeCoupon, listCoupons } from "../../_coupons.js";
 import { identify as usageIdentify, usageKeyFor, usageKv, meterEmail, usageConfig } from "../../_usage.js";
 import { allowanceMatrix } from "../../_aibudget.js";
-import { getCredits, dailyCostCap, adminSetCredits, addCredits, setUserCostCap, costCapOn, foundingDailyCap, grantFoundingPool, addTokens, inrToMt, MT_PER_INR, tokenPackFor, tokenPacks } from "../../_credits.js";
+import { getCredits, dailyCostCap, adminSetCredits, addCredits, setUserCostCap, costCapOn, costCapRoleFor, foundingDailyCap, grantFoundingPool, addTokens, inrToMt, MT_PER_INR, tokenPackFor, tokenPacks } from "../../_credits.js";
+import { poolKeyFor } from "../../_ai_usage.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage } from "../../_maik_tiers.js";
 import { getEntitlement, writeEntitlement, clinicLimit, deviceLimit, recordTierPurchase, effectiveTierFor, oncoAddonActive } from "../../_entitlements.js";
 import { oncoTrialState } from "../../_features.js";
 import { deviceLockOn } from "../../_devices.js";
@@ -33,6 +37,8 @@ import { cfgPrice, warmBillingCfg, getBillingCfg, setBillingCfg } from "../../_b
 import { quoteFor, markCheckout, fulfilPrep, prepPlanKeyForProduct, prepProView, prepCfg, prepAddonPlan, notifyPrep } from "../../_prep_pro.js";
 import { quotaOn, quotaKv, quotaPacks, quotaPackFor, packKeyForProduct, credit as quotaCredit, state as quotaState,
   msgTiers, msgTierFromPlanKey, msgTierKeyForProduct, msgPurchasePatch } from "../../_quota.js";
+import { rzpSubsOn, rzpSubsOffered, configuredMonthlyPlanMap, publicSubView, getUserRzpSubscription, isRzpSubPaymentSeen,
+  createRzpSubscription, cancelRzpSubscription, handleRzpSubWebhook } from "../../_rzp_subs.js";
 
 const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": cache },
@@ -301,7 +307,7 @@ export async function onRequest(context) {
       } catch (e) {}
       let ent = null;
       try { ent = uid ? await getEntitlement(env, uid) : null; role = ent && ent.role; } catch (e) {}
-      try { const who = await usageIdentify(request, env); if (meterEmail(who)) costCap = await dailyCostCap(env, usageKv(env), meterEmail(who), role); } catch (e) {}
+      try { const who = await usageIdentify(request, env); if (meterEmail(who)) costCap = await dailyCostCap(env, usageKv(env), meterEmail(who), costCapRoleFor(ent, Date.now())); } catch (e) {}
       // Per-patient quota meters (flagged). Additive: absent entirely when QUOTA_METERS_ON !== "1".
       let quota = null;
       if (quotaOn(env) && uid) {
@@ -318,6 +324,25 @@ export async function onRequest(context) {
           };
         } catch (e) { quota = null; }
       }
+      let subExtra = null;
+      if (rzpSubsOffered(env)) {
+        try {
+          const subRec = uid ? await getUserRzpSubscription(env, uid) : null;
+          subExtra = { rzpSubsOn: true, subscription: publicSubView(subRec, Date.now()) };
+        } catch (e) { subExtra = { rzpSubsOn: true, subscription: null }; }
+      }
+      let effortTiers = null;
+      try {
+        const claims = (uid ? await getUserClaims(env, uid).catch(() => null) : null) || (await verifiedClaimsFor(request, env).catch(() => null));
+        const claimsWithEmail = claims && _em && !claims.email ? Object.assign({}, claims, { email: _em }) : claims;
+        const pro = isPayingSubscriber(env, claimsWithEmail, ent, Date.now());
+        const who = await usageIdentify(request, env).catch(() => null);
+        const kv = usageKv(env);
+        const hqKey = who ? await poolKeyFor(kv, usageKeyFor(who)) : null;
+        const canUseHigh = !!(kv && hqKey);   // owner 2026-12-10: everyone 2/day, Pro 25/day
+        const hq = await getHighUsage(env, kv, hqKey, Date.now(), pro);
+        effortTiers = { enabled: effortTiersOn(env), canUseHigh, pro, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
+      } catch (e) { effortTiers = null; }
       return json(Object.assign({
         signedIn: !!uid, promoUntil: promoUntil(env), credits, costCap, costCapOn: costCapOn(env),
         quota: quota, quotaOn: quotaOn(env),
@@ -328,7 +353,7 @@ export async function onRequest(context) {
         tier: effectiveTierFor(ent), tierExp: (ent && ent.tierExp) || null,
         prepPro: prepProView(ent, Date.now(), env),
         oncoAddon: oncoAddonActive(ent), oncoTrialEndsAt: (ent && ent.oncoTrialStart) ? oncoTrialState(ent).endsAt : null,
-      }, state));
+      }, effortTiers ? { effortTiers } : {}, subExtra || {}, state));
     }
     // ---- owner billing overview: provider config (booleans, never secrets) + flags + founding + plans ----
     if (method === "GET" && seg === "admin" && sub === "overview") {
@@ -356,8 +381,14 @@ export async function onRequest(context) {
     }
     if (method === "GET" && seg === "plans") {
       // Public, user-identical pricing for the paywall. Safe to cache; changes rarely.
-      return json({ currency: "INR", plans: plans(env), promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
-        allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) }, 200, "public, max-age=600");
+      const P = plans(env);
+      const body = { currency: "INR", plans: P, promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
+        allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) };
+      if (rzpSubsOffered(env)) {
+        body.rzpSubsOn = true;
+        body.rzpSubsPlans = configuredMonthlyPlanMap(env, P.tiers);
+      }
+      return json(body, 200, "public, max-age=600");
     }
 
     // ---- native IAP: the app POSTs a verified Play/App Store subscription purchase -> we confirm it with
@@ -372,6 +403,18 @@ export async function onRequest(context) {
       const v = await verifyPurchase(env, { platform: platform, productId: body.productId, purchaseToken: tok });
       if (!v.configured) return json({ error: "iap-not-configured", platform: platform, reason: v.reason }, 501);
       if (!v.valid) return json({ ok: false, valid: false, reason: v.reason || "invalid" }, 402);
+      /* One store receipt credits once (audit 2026-12-09): before this, re-posting the same receipt
+       * stacked Pro days and re-credited packs every time. Keyed by token hash + store expiry so a real
+       * subscription renewal (same Play token, new expiry) still counts. Prep has its own ref guard. */
+      const seenKv = usageKv(env);
+      const seenKey = "iap:seen:" + (await sha256Hex(String(tok))).slice(0, 40) + ":" + String(v.expiresAt || "");
+      if (seenKv && !prepPlanKeyForProduct(env, body.productId)) {
+        let seen = null; try { seen = await seenKv.get(seenKey, "json"); } catch (e) {}
+        if (seen) return json({ ok: seen.uid === uid, valid: true, already: true, platform: platform }, seen.uid === uid ? 200 : 409);
+        try { await seenKv.put(seenKey, JSON.stringify({ uid: uid, at: Date.now() }), { expirationTtl: 400 * 86400 }); } catch (e) {}
+      }
+      // A failed credit frees the receipt so the app can retry it.
+      const unsee = async () => { try { if (seenKv) await seenKv.delete(seenKey); } catch (e) {} };
       // Consumable MaiK Token packs (in.stewardmd.tokens.<pack>) are NOT subscriptions: they have no
       // expiry, so the days-from-expiry grant below would have handed out Pro instead of tokens.
       // Consumable quota packs (in.stewardmd.care.N / in.stewardmd.scribe.N) — same non-subscription path.
@@ -379,19 +422,19 @@ export async function onRequest(context) {
       const iapMsg = msgTierKeyForProduct(body.productId);
       if (iapMsg) {
         const f = await fulfilPurchase(env, uid, iapMsg, 1, "iap-" + platform);
-        if (!f || !f.ok) return json({ ok: false, error: (f && f.reason) || "fulfil-failed" }, 500);
+        if (!f || !f.ok) { await unsee(); return json({ ok: false, error: (f && f.reason) || "fulfil-failed" }, 500); }
         return json({ ok: true, valid: true, platform: platform, msgTier: f.msgTier, msgTierExp: f.msgTierExp });
       }
       const iapQuota = packKeyForProduct(body.productId);
       if (iapQuota) {
         const f = await fulfilPurchase(env, uid, iapQuota, 0, "iap-" + platform);
-        if (!f.ok) return json({ ok: false, valid: true, reason: f.reason }, 502);
+        if (!f.ok) { await unsee(); return json({ ok: false, valid: true, reason: f.reason }, 502); }
         return json({ ok: true, valid: true, platform: platform, feature: f.feature, units: f.units, purchasedBalance: f.purchasedBalance });
       }
       const iapPack = /^in\.stewardmd\.tokens\.([a-z]+)$/.exec(String(body.productId || ""));
       if (iapPack) {
         const f = await fulfilPurchase(env, uid, "tokens:" + iapPack[1], 0, "iap-" + platform);
-        if (!f.ok) return json({ ok: false, valid: true, reason: f.reason }, 502);
+        if (!f.ok) { await unsee(); return json({ ok: false, valid: true, reason: f.reason }, 502); }
         return json({ ok: true, valid: true, platform: platform, tokens: f.tokens, balanceMt: inrToMt(f.balanceInr) });
       }
       const iapPrep = prepPlanKeyForProduct(env, body.productId);
@@ -469,6 +512,20 @@ export async function onRequest(context) {
       if (!r.ok || !o.id) return json({ error: "order-failed", detail: (o && o.error) || null }, 502);
       return json({ orderId: o.id, amount: o.amount, currency: o.currency, keyId: rz.keyId, plan: sel.key, label: sel.label });
     }
+    if (method === "POST" && seg === "razorpay" && sub === "subscription" && !parts[2]) {
+      const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ error: "signin-required" }, 401);
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
+      const r = await createRzpSubscription(env, uid, body, razorpayCfg(env), plans(env), selectAmount, traineeGate);
+      return json(r.body, r.status);
+    }
+    if (method === "POST" && ((seg === "razorpay" && sub === "subscription" && parts[2] === "cancel") || (seg === "subscription" && sub === "cancel"))) {
+      const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ error: "signin-required" }, 401);
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
+      const r = await cancelRzpSubscription(env, uid, body, razorpayCfg(env));
+      return json(r.body, r.status);
+    }
     if (method === "POST" && seg === "razorpay" && sub === "webhook") {
       const raw = await request.text();
       const sig = request.headers.get("X-Razorpay-Signature") || "";
@@ -478,9 +535,19 @@ export async function onRequest(context) {
       if (!timingEqual(expected, sig)) return json({ error: "bad-signature" }, 401);
       let evt = {}; try { evt = JSON.parse(raw); } catch (e) {}
       const event = evt.event || "";
-      // Grant on a captured payment (one-time Pro purchase). Renewals/refunds can extend this later.
+      if (event.indexOf("subscription.") === 0) {
+        // A failed grant answers 500 so Razorpay retries; the per-payment marker makes the retry safe.
+        try { await handleRzpSubWebhook(env, evt); } catch (e) { return json({ ok: false, error: "sub-webhook-failed" }, 500); }
+        return json({ ok: true });
+      }
+      // Grant on a captured payment (one-time Pro purchase). Subscription payments are handled by
+      // subscription.activated / subscription.charged above so they never double-grant.
       if (event === "payment.captured" || event === "order.paid") {
         const pay = (evt.payload && ((evt.payload.payment && evt.payload.payment.entity) || (evt.payload.order && evt.payload.order.entity))) || {};
+        const payEntity = (evt.payload && evt.payload.payment && evt.payload.payment.entity) || {};
+        if (rzpSubsOn(env) && (pay.subscription_id || payEntity.subscription_id || (pay.id && (await isRzpSubPaymentSeen(env, pay.id))))) {
+          return json({ ok: true });
+        }
         const notes = pay.notes || {};
         const uid = rawUid(String(notes.uid || ""));
         // Ref = the ORDER id: payment.captured and order.paid both fire for one purchase.

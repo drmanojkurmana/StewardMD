@@ -24,14 +24,14 @@
     "/clinix-diagrams.js?v=cx13-lazy1-own4-iso1-dash1",
     "/clinix-audio.js?v=cx-stridor3-api1-snd1-lazy1",
     "/clinix-store.js?v=cx12a927-lazy1",
-    "/clinix-tutor.js?v=cx14a927-lazy1",
+    "/clinix-tutor.js?v=cx14a927-lazy1-mkproof3",
     "/clinix-engine.js?v=cx11a927-lex1-lazy1",
     "/clinix-physiology.js?v=cx11a927-sandbox1-lazy1",
     "/clinix-profile.js?v=cx10a927-lazy1",
     "/clinix-examiner.js?v=cx10a927-lazy1",
     "/clinix-practicals.js?v=cxp1-lazy1",
     "/clinix-osce-exam.js?v=cx1-osceexam1",
-    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2"
+    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2-cme1-rdf3-rdfon1"
   ];
 
   function flags() { try { return (typeof window !== "undefined" && window.SMD_CLINIX_FLAGS) || null; } catch (e) { return null; } }

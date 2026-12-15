@@ -13,11 +13,12 @@
       "line": "management",
       "regimenLabel": "Fluids + fixed-rate insulin + potassium replacement",
       "steps": [
-        "IV 0.9% saline resuscitation first (fluid deficit is large); careful in young/cardiac/renal.",
+        "IV fluid resuscitation first, with a balanced crystalloid where available or 0.9% saline (fluid deficit is large); careful in young/cardiac/renal.",
         "Fixed-rate IV insulin infusion (~0.1 U/kg/h); continue basal insulin if on it.",
         "Replace potassium once K <5.5 and urine output adequate (insulin drives K intracellularly).",
         "Add dextrose when glucose <14 mmol/L; monitor ketones, glucose, K, pH hourly.",
-        "Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating."
+        "Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating.",
+        "Euglycaemic DKA is common with SGLT2 inhibitors: diagnose on ketones and acidosis even when glucose is near normal, stop the SGLT2 inhibitor and give dextrose alongside insulin from the start (ADA/EASD/JBDS consensus 2024)."
       ],
       "drugRefs": [
         {
@@ -59,7 +60,8 @@
         "refs": [
           "Harrison's Principles of Internal Medicine, 22e — Diabetic Ketoacidosis",
           "ADA Standards of Care — Hyperglycaemic Crises",
-          "JBDS Management of DKA in Adults"
+          "JBDS Management of DKA in Adults",
+          "Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care 2024;47:1257-1275"
         ]
       }
     }

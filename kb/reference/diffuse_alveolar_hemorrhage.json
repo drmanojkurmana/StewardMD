@@ -58,12 +58,15 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "Fishman's Pulmonary Diseases and Disorders"
+      "Fishman's Pulmonary Diseases and Disorders",
+      "KDIGO 2024 ANCA Vasculitis Work Group. KDIGO 2024 Clinical Practice Guideline for the Management of Antineutrophil Cytoplasmic Antibody (ANCA)-Associated Vasculitis. Kidney Int 2024;105(3S)",
+      "Walsh M, Merkel PA, Peh CA, et al. Plasma Exchange and Glucocorticoids in Severe ANCA-Associated Vasculitis (PEXIVAS). N Engl J Med 2020;382(7):622-631"
     ],
     "crossLinks": [],
     "management": [
       "Initiate prompt high-dose corticosteroids for suspected immune-mediated capillaritis, with additional immunosuppression such as cyclophosphamide or rituximab",
-      "Add plasma exchange for anti-GBM Goodpasture disease and severe ANCA-associated vasculitis, particularly with renal involvement",
+      "In ANCA vasculitis, a reduced-dose glucocorticoid taper was as effective as standard dosing with fewer serious infections (PEXIVAS), and avacopan may replace much of the glucocorticoid where toxicity is a concern (KDIGO 2024)",
+      "Add plasma exchange for anti-GBM disease; in ANCA-associated vasculitis consider it when haemorrhage causes hypoxaemia or creatinine is above 300 micromol/L (KDIGO 2024), since PEXIVAS found no overall reduction in death or end-stage kidney disease",
       "Support gas exchange with supplemental oxygen and mechanical ventilation when hypoxaemia is severe",
       "Correct coagulopathy and treat bland-haemorrhage causes such as raised pulmonary venous pressure",
       "Withdraw offending drugs or toxins and treat any underlying infection driving diffuse alveolar damage",
@@ -298,7 +301,7 @@
           "parameter": "Plasma exchange",
           "cells": [
             {
-              "text": "Anti-GBM disease and severe ANCA vasculitis with renal involvement"
+              "text": "Anti-GBM disease; in ANCA vasculitis consider with hypoxaemic haemorrhage or creatinine above 300 micromol/L (KDIGO 2024)"
             }
           ],
           "cite": "c1"
@@ -545,7 +548,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Plasma exchange for anti-GBM disease or severe ANCA vasculitis with renal involvement",
+          "text": "Plasma exchange for anti-GBM disease; consider in ANCA vasculitis with hypoxaemia or creatinine above 300 micromol/L",
           "cite": "c1"
         },
         {

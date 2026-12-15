@@ -85,6 +85,7 @@
       "max": 4
      }
     },
+    "text": "When parenteral nutrition begins in the first 4 days of life, start glucose at 6 to 9 g/kg/day.",
     "src": "fl-nice-ng154",
     "quote": "If starting parenteral nutrition in the first 4 days after birth:\n\ngive a starting range of 6 to 9 g/kg/day"
    },
@@ -93,6 +94,7 @@
     "lo": 9,
     "hi": 16,
     "unit": "g/kg/day",
+    "text": "Build glucose up gradually (for example over 4 days) to 9 to 16 g/kg/day; or start in this range if PN begins after day 4.",
     "src": "fl-nice-ng154",
     "quote": "gradually increase (for example, over 4 days) to a maintenance range of 9 to 16 g/kg/day.\n\nIf starting parenteral nutrition more than 4 days after birth:\n\ngive a range of 9 to 16 g/kg/day."
    },
@@ -102,6 +104,7 @@
     "hi": 8,
     "unit": "mg/kg/min",
     "population": "preterm",
+    "text": "One observational study in preterm babies on PN kept GIR between 6 and 8 mg/kg/min.",
     "src": "fl-gir-itjped",
     "quote": "The glucose infusion rate (GIR) at parenteral nutrition in preterm infants should be maintained at 6–8 mg/kg/min to ascertain adequate glucose requirements ["
    },
@@ -110,6 +113,7 @@
     "gt": 10,
     "unit": "mg/kg/min",
     "kind": "caution",
+    "text": "A GIR over 10 mg/kg/min is a frequent cause of high glucose in the first days after birth.",
     "src": "fl-gir-itjped",
     "quote": "The most common cause of hyperglycemia in the postnatal period is the high intake of glucose, in this case, the use of GIR > 10 mg/kg/min"
    }
@@ -127,6 +131,7 @@
    "hi": 60,
    "unit": "mL/kg/day",
    "label": "Term neonate maintenance IV fluid, birth to day 1",
+   "text": "Maintenance fluid for a term newborn from birth to day 1: 50 to 60 mL/kg/day.",
    "src": "fl-nice-ng29",
    "quote": "From birth to day 1: 50 to 60 ml/kg/day."
   },
@@ -142,6 +147,7 @@
    "hi": 80,
    "unit": "mL/kg/day",
    "label": "Term neonate maintenance IV fluid, day 2",
+   "text": "Maintenance fluid for a term newborn on day 2: 70 to 80 mL/kg/day.",
    "src": "fl-nice-ng29",
    "quote": "Day 2: 70 to 80 ml/kg/day."
   },
@@ -157,6 +163,7 @@
    "hi": 100,
    "unit": "mL/kg/day",
    "label": "Term neonate maintenance IV fluid, day 3",
+   "text": "Maintenance fluid for a term newborn on day 3: 80 to 100 mL/kg/day.",
    "src": "fl-nice-ng29",
    "quote": "Day 3: 80 to 100 ml/kg/day."
   },
@@ -172,6 +179,7 @@
    "hi": 120,
    "unit": "mL/kg/day",
    "label": "Term neonate maintenance IV fluid, day 4",
+   "text": "Maintenance fluid for a term newborn on day 4: 100 to 120 mL/kg/day.",
    "src": "fl-nice-ng29",
    "quote": "Day 4: 100 to 120 ml/kg/day."
   },
@@ -187,6 +195,7 @@
    "hi": 150,
    "unit": "mL/kg/day",
    "label": "Term neonate maintenance IV fluid, days 5 to 28",
+   "text": "Maintenance fluid for a term newborn on days 5 to 28: 120 to 150 mL/kg/day.",
    "src": "fl-nice-ng29",
    "quote": "Days 5 to 28: 120 to 150 ml/kg/day."
   }
@@ -210,6 +219,7 @@
     "hi": 154,
     "unit": "mmol/litre"
    },
+   "text": "For resuscitation in term newborns, use a glucose-free crystalloid with sodium 131 to 154 mmol/litre, as a 10 to 20 mL/kg bolus over under 10 minutes.",
    "src": "fl-nice-ng29",
    "quote": "If term neonates need IV fluid resuscitation, use glucose‑free crystalloids that contain sodium in the range 131–154 mmol/litre, with a bolus of 10–20 ml/kg over less than 10 minutes."
   }
@@ -231,6 +241,7 @@
     "lo": 5,
     "hi": 10
    },
+   "text": "From day 8 in term newborns, start maintenance fluids as an isotonic crystalloid with sodium 131 to 154 mmol/litre plus 5 to 10% glucose.",
    "src": "fl-nice-ng29",
    "quote": "If term neonates aged 8 days or over need IV fluids for routine maintenance, initially use isotonic crystalloids that contain sodium in the range 131–154 mmol/litre with 5–10% glucose. For term neonates aged up to 7 days, use professional judgement, taking into account:"
   },
@@ -250,11 +261,13 @@
     "lo": 5,
     "hi": 10
    },
+   "text": "In the first 7 days that sodium and glucose mix may be too much sodium and too little glucose, so judge case by case.",
    "src": "fl-nice-ng29",
    "quote": "For term neonates aged up to 7 days, use professional judgement, taking into account:\n\nthe individual circumstances, and\n\nfor term neonates in the first days of life, a sodium content of 131 to 154 mmol/litre may be too high (or sodium may not be needed) and a glucose content of 5% to 10% may be too low."
   },
   {
    "label": "Critical postnatal adaptation (RDS, meconium aspiration, HIE): no or minimal sodium until postnatal diuresis",
+   "text": "Babies with RDS, meconium aspiration or HIE who are still in critical adaptation should get no sodium, or only minimal amounts, until postnatal diuresis occurs.",
    "src": "fl-nice-ng29",
    "quote": "For term neonates in critical postnatal adaptation phase (for example, term neonates with respiratory distress syndrome, meconium aspiration, hypoxic ischaemic encephalopathy), give no or minimal sodium until postnatal diuresis with weight loss occurs."
   }
@@ -271,6 +284,7 @@
    "lo": 0.8,
    "hi": 1,
    "unit": "mmol/kg/day",
+   "text": "Calcium in PN started within 48 hours of birth: begin at 0.8 to 1 mmol/kg/day.",
    "src": "fl-nice-ng154",
    "quote": "If starting parenteral nutrition in the first 48 hours after birth:\n\ngive a starting range of 0.8 to 1 mmol/kg/day\n\nincrease to a maintenance range of 1.5 to 2 mmol/kg/day after 48 hours."
   },
@@ -285,6 +299,7 @@
    "lo": 1.5,
    "hi": 2,
    "unit": "mmol/kg/day",
+   "text": "After 48 hours (or if PN starts later), calcium maintenance is 1.5 to 2 mmol/kg/day.",
    "src": "fl-nice-ng154",
    "quote": "increase to a maintenance range of 1.5 to 2 mmol/kg/day after 48 hours.\n\nIf starting parenteral nutrition more than 48 hours after birth, give a range of 1.5 to 2 mmol/kg/day."
   },
@@ -299,6 +314,7 @@
    "lo": 1,
    "hi": 1,
    "unit": "mmol/kg/day",
+   "text": "Phosphate in PN started within 48 hours: give 1 mmol/kg/day.",
    "src": "fl-nice-ng154",
    "quote": "If starting parenteral nutrition in the first 48 hours after birth:\n\ngive 1 mmol/kg/day\n\nincrease to a maintenance dosage of 2 mmol/kg/day after 48 hours."
   },
@@ -313,6 +329,7 @@
    "lo": 2,
    "hi": 2,
    "unit": "mmol/kg/day",
+   "text": "After 48 hours (or if PN starts later), phosphate maintenance is 2 mmol/kg/day, and more may be given if serum phosphate indicates.",
    "src": "fl-nice-ng154",
    "quote": "If starting parenteral nutrition more than 48 hours after birth, give 2 mmol/kg/day.\n\nGive a higher dosage of phosphate if indicated by serum phosphate monitoring."
   }
@@ -324,6 +341,7 @@
     "lo": 0.75,
     "hi": 1
    },
+   "text": "Keep the calcium to phosphate ratio in neonatal PN between 0.75 to 1 and 1 to 1.",
    "src": "fl-nice-ng154",
    "quote": "Use a calcium to phosphate ratio of between 0.75:1 and 1:1 for preterm and term babies on neonatal parenteral nutrition."
   }
@@ -335,6 +353,7 @@
    "unit": "%",
    "route": "peripheral",
    "kind": "max",
+   "text": "In one NICU audit, dextrose over 12.5% through a peripheral line was counted as an unsafe prescribing error.",
    "src": "fl-pn-errors",
    "quote": "➢The wrong concentration range was prescribed in PN, especially dextrose above 12.5% given via peripheral line and a concentration range of calcium gluconate above 0.4% in PN that is applied via a peripherally inserted venous catheter"
   },
@@ -343,6 +362,7 @@
    "lo": 5,
    "hi": 10,
    "unit": "%",
+   "text": "The glucose content for term maintenance fluids from day 8 is 5 to 10%.",
    "src": "fl-nice-ng29",
    "quote": "If term neonates aged 8 days or over need IV fluids for routine maintenance, initially use isotonic crystalloids that contain sodium in the range 131–154 mmol/litre with 5–10% glucose. For term neonates aged up to 7 days, use professional judgement, taking into account:"
   }
@@ -359,6 +379,7 @@
    "hi": 150,
    "unit": "mL/kg/day",
    "within_h": 24,
+   "text": "For babies born before 28+0 weeks, think about stopping PN within 24 hours once enteral feeds reach 140 to 150 mL/kg/day.",
    "src": "fl-nice-ng154",
    "quote": "For preterm babies born before 28+0 weeks, consider stopping parenteral nutrition within 24 hours once the enteral feed volume is 140 to 150 ml/kg/day, taking into account the factors in recommendation 1.8.1."
   },
@@ -373,6 +394,7 @@
    "hi": 140,
    "unit": "mL/kg/day",
    "within_h": 24,
+   "text": "For babies born at 28+0 weeks or later and term babies, think about stopping PN within 24 hours once tolerated enteral feeds reach 120 to 140 mL/kg/day.",
    "src": "fl-nice-ng154",
    "quote": "For preterm babies born at or after 28+0 weeks and term babies, consider stopping parenteral nutrition within 24 hours if the enteral feed volume tolerated is 120 to 140 ml/kg/day, taking into account the factors in recommendation 1.8.1."
   }

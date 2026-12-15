@@ -122,6 +122,7 @@
     //      Web research needs the network, so forcing KB-first offline sent a KB miss to a tier that
     //      cannot possibly work and dead-ended there instead of reaching the on-device model.
     if (v === "rag") lset(KEY_LLM_FIRST, "0"); else lrem(KEY_LLM_FIRST);
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("smd:maik-engine", { detail: { engine: effective() } })); } catch (e) {}
     return v;
   }
 
@@ -1945,6 +1946,7 @@
       var el = document.getElementById("maikModelChipLbl");
       if (el) el.textContent = chipLabel();
     } catch (e) {}
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("smd:maik-engine", { detail: { engine: effective() } })); } catch (e) {}
   }
 
   /** Apply an option row id ("cloud" | "rag" | "local:<packId>"). */

@@ -69,11 +69,12 @@
     ],
     "severityClassification": "Harrison does not give a formal staging system. Disease activity is gauged by the extent of skeletal involvement and the degree of bone-turnover marker elevation (notably total ALP, with ALP roughly four times above normal cited as marking high activity and cardiovascular risk when 15-35% of the skeleton is involved). Pathologically the disease evolves through three phases that may coexist: an osteolytic phase, an active mixed (woven-bone) phase, and a final sclerotic 'burned-out' phase (p.3313-3314).",
     "references": [
-      "Harrison 22e p.3311-3314"
+      "Harrison 22e p.3311-3314",
+      "Ralston SH et al: Diagnosis and management of Paget's disease of bone in adults: a clinical guideline. J Bone Miner Res 34:579, 2019"
     ],
     "crossLinks": [],
     "management": [
-      "Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral aminobisphosphonate such as risedronate",
+      "Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral aminobisphosphonate such as risedronate, aiming at symptoms rather than at normalising alkaline phosphatase, since treating to a marker target has not been shown to prevent fracture, deformity, hearing loss or arthritis (2019 guideline)",
       "Ensure calcium and vitamin D repletion before intravenous bisphosphonate to avoid hypocalcaemia",
       "Control bone pain with analgesia, recognising that much pain also responds to antiresorptive therapy",
       "Monitor disease activity and treatment response with total or bone-specific alkaline phosphatase, or P1NP",
@@ -105,7 +106,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral aminobisphosphonate such as risedronate"
+          "action": "Targeted management: Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral aminobisphosphonate such as risedronate, aiming at symptoms rather than at normalising alkaline phosphatase, since treating to a marker target has not been shown to prevent fracture, deformity, hearing loss or arthritis (2019 guideline)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -147,7 +148,7 @@
         ],
         [
           "Management Strategy",
-          "Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral",
+          "Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral",
           "Core treatment modality"
         ],
         [
@@ -407,7 +408,7 @@
           "parameter": "Indications to treat",
           "cells": [
             {
-              "text": "Pagetic pain, risk of complications at skull, spine or weight-bearing bone, before surgery at a pagetic site, or bone ALP over 2 times normal"
+              "text": "Pagetic bone pain; older guidance also treated disease at skull, spine or weight-bearing sites or a raised ALP, but the 2019 guideline found too little evidence that this prevents complications"
             },
             {
               "text": "Localized asymptomatic disease may not need treatment"

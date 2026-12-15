@@ -60,7 +60,9 @@
     ],
     "references": [
       "Kanski's Clinical Ophthalmology",
-      "Ryan's Retina"
+      "Ryan's Retina",
+      "Lotery A, Sivaprasad S, O'Connell A, et al. Eplerenone for chronic central serous chorioretinopathy in patients with active, previously untreated disease for more than 4 months (VICI): a randomised, double-blind, placebo-controlled trial. Lancet 2020;395:294-303. doi:10.1016/S0140-6736(19)32981-2",
+      "van Rijssen TJ, van Dijk EHC, Tsonaka R, et al. Half-dose photodynamic therapy versus eplerenone in chronic central serous chorioretinopathy (SPECTRA): a randomized controlled trial. Am J Ophthalmol 2021;233:101-110. doi:10.1016/j.ajo.2021.06.020"
     ],
     "crossLinks": [],
     "management": [
@@ -68,7 +70,7 @@
       "Observe acute cases, as most resolve spontaneously, while addressing psychological stress and modifying lifestyle",
       "For persistent or chronic subretinal fluid, reduced-fluence or reduced-dose photodynamic therapy guided by indocyanine green angiography as the definitive treatment",
       "Consider focal laser photocoagulation to an extrafoveal leak localised on fluorescein angiography",
-      "Trial a mineralocorticoid receptor antagonist such as spironolactone or eplerenone in chronic disease",
+      "Mineralocorticoid receptor antagonists such as eplerenone are no longer favoured: eplerenone was no better than placebo in the VICI trial, and half-dose photodynamic therapy cleared subretinal fluid far more often than eplerenone in SPECTRA (78% vs 17% at 3 months)",
       "Monitor with serial optical coherence tomography and Amsler grid, and screen for and treat any endogenous hypercortisolism",
       "Refer to a medical retina specialist and watch for secondary choroidal neovascularisation requiring anti-VEGF therapy"
     ]
@@ -322,7 +324,7 @@
           "parameter": "Mineralocorticoid receptor antagonist",
           "cells": [
             {
-              "text": "Trial of spironolactone or eplerenone"
+              "text": "Not favoured: eplerenone no better than placebo (VICI) and inferior to half-dose photodynamic therapy (SPECTRA)"
             },
             {
               "text": "Chronic disease"
@@ -420,7 +422,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Focal laser to an extrafoveal leak; spironolactone or eplerenone if chronic",
+          "text": "Focal laser to an extrafoveal leak; half-dose photodynamic therapy if chronic",
           "cite": "c1"
         },
         {

@@ -1227,7 +1227,7 @@
       '.icu-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}' +
       '.icu-fld{display:flex;flex-direction:column;gap:4px}.icu-fld label{font:700 11px var(--font);color:var(--muted)}' +
       '.icu-fld input,.icu-fld select{font:500 15px var(--font);padding:11px 12px;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--panel);color:var(--ink);width:100%;transition:border-color var(--ease)}' +
-      '.icu-fld input:focus,.icu-fld select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}' +
+      '.icu-fld input:focus,.icu-fld select:focus{outline:none;border-color:color-mix(in srgb,var(--ink) 32%,var(--border));box-shadow:none}' +
       '.icu-steps{counter-reset:s}.icu-step{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)}.icu-step .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font:800 12px var(--font);display:flex;align-items:center;justify-content:center}' +
       // Imaging Notes
       '.icu-img-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.icu-img-btns .icu-btn{width:auto;flex:1 1 auto;min-width:44%}' +
@@ -1656,7 +1656,7 @@
       '#icuRoot.icu-v2 .icu-v2-err-t{font:800 16px var(--font);color:var(--ink);margin:10px 0 6px}' +
       '#icuRoot.icu-v2 .icu-v2-err-p{font:500 13px/1.55 var(--font);color:var(--muted);max-width:320px;margin:0 auto 4px}' +
       // a11y: visible keyboard/switch focus ring (keeps -webkit-tap-highlight-color on touch untouched).
-      '#icuRoot.icu-v2 button:focus-visible,#icuRoot.icu-v2 [data-icu-act]:focus-visible,#icuRoot.icu-v2 input:focus-visible,#icuRoot.icu-v2 select:focus-visible,#icuRoot.icu-v2 textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}' +
+      '#icuRoot.icu-v2 button:focus-visible,#icuRoot.icu-v2 [data-icu-act]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}' +
       // white/high-contrast ring for controls that sit on the teal/acuity chrome (translucent-white buttons).
       '#icuRoot.icu-v2 .icu-v2-banner :focus-visible,#icuRoot.icu-v2 .icu-v2-ubtn:focus-visible,#icuRoot.icu-v2 .icu-v2-gswitch:focus-visible,#icuRoot.icu-v2 .icu-v2-avatars:focus-visible,#icuRoot.icu-v2 .icu-v2-scount.total:focus-visible,#icuRoot.icu-v2 .icu-v2-sback:focus-visible{outline-color:#fff}' +
       // ≥44px tap targets: bump the sub-44 controls (pills/chips stay ≥40 per the existing sub-nav rule).
@@ -3737,6 +3737,7 @@
         '<button class="icu-btn" data-icu-act="txadd">＋ Add treatment</button>' +
         // Dose calculator (flag smd_dose_calc): this patient's weight, age, sex, height and creatinine prefilled.
         (window.SMD_DOSECALC && SMD_DOSECALC.on() ? ' <button class="icu-btn" data-icu-act="dosecalc">Dose for this patient</button>' : "") +
+        (window.BC_RX && typeof BC_RX.on === "function" && BC_RX.on() ? ' <button class="icu-btn" data-icu-act="bugcompass">Open BugCompass</button>' : "") +
         txPresetBarHTML(tx);
       if (!tx.length) {
         out += '<div class="icu-card" style="margin-top:12px"><div class="icu-empty">No treatment recorded yet. Tap ＋ Add treatment to add antibiotics, fluids or supportive drugs — from the drug database or your own.</div></div>';
@@ -5182,7 +5183,15 @@
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || null;
-        if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
+        if (vm && vm.patient && vm.patient.locked) {
+          Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = clone(DEFAULT_STATE[k]); });
+          STATE.patient._id = id;
+          _grpLastHash = grpStateHash(_raw);
+          _grpPrevSync = grpMirrorPayload(_raw);
+          _grpErr = "Couldn\u2019t unlock this patient\u2019s record. Check your connection and retry.";
+        } else if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) {
+          grpApplyState(vm.patient.state, id);
+        }
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
       });
@@ -5208,7 +5217,7 @@
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || _grpPtVM;
-        if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
+        if (vm && vm.patient && !vm.patient.locked && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
       });
@@ -5707,7 +5716,7 @@
   }
   // Clipboard copy (reuses the app's existing navigator.clipboard pattern) with a toast.
   function grpCopyText(txt, msg) {
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(String(txt || "")); } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(String(txt || "")).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
     if (window.toast) toast(msg || "Copied");
   }
   function grpCopyId() { var id = stewardIdVal(); if (id) grpCopyText(id, "Your StewardMD ID copied"); }
@@ -6528,7 +6537,7 @@
         return true;
       } catch (e) { if (window.toast) toast("The note could not be posted."); return false; }
     }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
     if (window.toast) toast("Copied. Open a shared unit to post notes to the patient timeline.");
     return true;
   }
@@ -7252,7 +7261,7 @@
     var MAP = {}; DIS_AI_FIELDS.forEach(function (f) { MAP[f.h] = f.k; });
     MAP["GUIDELINE BASIS"] = "_basis";
     var out = {}, cur = "_rest", buf = [];
-    String(text == null ? "" : text).replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "")
+    String(text == null ? "" : text).replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "").replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "")
       .split(/\r?\n/).forEach(function (line) {
         var k = MAP[disAiHeadKey(line)];
         if (k) { if (buf.length) out[cur] = (out[cur] ? out[cur] + "\n" : "") + buf.join("\n").trim(); cur = k; buf = []; return; }
@@ -7265,14 +7274,14 @@
   function disAiPrompt(vals) {
     var p = _raw.patient || {};
     var known = [];
-    if (vals.finalDx) known.push("Final diagnosis (clinician-entered): " + vals.finalDx);
-    if (vals.secondaryDx) known.push("Secondary diagnoses: " + vals.secondaryDx);
-    if (vals.complaints) known.push("Reason for admission: " + vals.complaints);
-    if (vals.course) known.push("Recorded course notes: " + vals.course);
-    if (vals.investigations) known.push("Key investigations: " + vals.investigations);
-    if (vals.condition) known.push("Recorded condition at discharge: " + vals.condition);
-    if (vals.procedures) known.push("Procedures: " + vals.procedures);
-    if (vals.allergies) known.push("Allergies: " + vals.allergies);
+    if (vals.finalDx) known.push("Final diagnosis (clinician-entered): " + imgRedact(vals.finalDx));
+    if (vals.secondaryDx) known.push("Secondary diagnoses: " + imgRedact(vals.secondaryDx));
+    if (vals.complaints) known.push("Reason for admission: " + imgRedact(vals.complaints));
+    if (vals.course) known.push("Recorded course notes: " + imgRedact(vals.course));
+    if (vals.investigations) known.push("Key investigations: " + imgRedact(vals.investigations));
+    if (vals.condition) known.push("Recorded condition at discharge: " + imgRedact(vals.condition));
+    if (vals.procedures) known.push("Procedures: " + imgRedact(vals.procedures));
+    if (vals.allergies) known.push("Allergies: " + imgRedact(vals.allergies));
     return "You are drafting the narrative sections of a hospital discharge summary for the " +
       (_wardMode ? "ward" : "ICU") + " patient below, to the standard a receiving GP or physician expects.\n\n" +
       "RULES\n" +
@@ -7423,7 +7432,7 @@
   }
   function copyDischarge() {
     var t = assembleDischarge();
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
     if (window.toast) toast("Discharge summary copied — verify before use");
   }
   function printDischarge() { phiExportConfirm("discharge print / PDF export", doPrintDischarge); }   // KI-H6 consent gate
@@ -8399,7 +8408,7 @@
     call.then(function (r) {
       _askBusy = false;
       var txt = r && r.text ? String(r.text) : "";
-      txt = txt.replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "\n\n").trim();   // strip MaiK's chip/tier markers
+      txt = txt.replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "").replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "\n\n").trim();   // strip MaiK's chip/tier markers
       if (txt) _askLog[_askLog.length - 1].a = txt;
       else { _askLog.pop(); _askErr = (r && r.error) || "server"; }
       askRender();
@@ -8632,8 +8641,8 @@
     if (window.SMD_IS_NATIVE && window.SMD_NATIVE) {
       try { window.SMD_NATIVE.share({ title: title, text: txt, dialogTitle: title }).catch(function () {}); return true; } catch (e) {}
     }
-    try { if (navigator.share) { navigator.share({ title: title, text: txt }).catch(function () {}); return true; } } catch (e) {}
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); if (window.toast) toast("Case summary copied — sharing not supported here"); return true; } } catch (e) {}
+    try { if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: title, text: txt }).catch(function () {}); return true; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); if (window.toast) toast("Case summary copied — sharing not supported here"); return true; } } catch (e) {}
     return false;
   }
   function doShareCase() { if (!shareText("StewardMD ICU — " + (_raw.patient.name || "ICU patient"), buildSummary())) openSummary(); }
@@ -9331,6 +9340,26 @@
           SMD_DOSECALC.open({ source: _dp.name || "ICU patient", drug: arg ? decodeURIComponent(arg) : null, patient: { weight: _dp.weightKg, age: _dp.age, ageUnit: "years", sex: _dp.sex === "M" || _dp.sex === "F" ? _dp.sex : "", height: _dp.heightCm, scr: _dsc } }); }
         break;
       }
+      case "bugcompass": {
+        if (window.ABG && typeof ABG.open === "function") {
+          var _bp = STATE.patient || {}, _bl = (STATE.labs && STATE.labs.recent) || {}, _bsc = _bl.creat;
+          if (_bsc && typeof _bsc === "object") _bsc = _bsc.value != null ? _bsc.value : _bsc.v;
+          ABG.open({
+            tab: "compass",
+            fromHost: "icu",
+            rxSource: _bp.name || "ICU patient",
+            rxPatient: {
+              weight: _bp.weightKg,
+              age: _bp.age,
+              ageUnit: "years",
+              sex: _bp.sex === "M" || _bp.sex === "F" ? _bp.sex : "",
+              height: _bp.heightCm,
+              scr: _bsc
+            }
+          });
+        }
+        break;
+      }
       case "txadd": _txDraft = { name: "", dose: "", route: "", freq: "", cat: "other" }; _txHits = []; openTxForm(); break;
       case "txcat": txSyncInputs(); if (_txDraft) _txDraft.cat = arg; openTxForm(); break;
       case "txfreq": txSyncInputs(); if (_txDraft) _txDraft.freq = (_txDraft.freq === arg ? "" : arg); openTxForm(); break;
@@ -9880,6 +9909,84 @@
     },
     // patient roster (save current / reopen previous / share / clear)
     savePatient: savePatient, loadPatient: loadPatient, listPatients: loadRoster, deletePatient: deletePatient, newPatient: newPatient,
+    // Additive helper used by BugCompass Rx to add antibiotic treatment lines and support Undo.
+    addTreatmentItems: function (target, items) {
+      var list = Array.isArray(items) ? items : [items];
+      var byName = txAuthorName();
+      var uid = "";
+      try { var o = ownerNow(); if (o && o !== "anon") uid = o; } catch (e) {}
+      var added = [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.name) continue;
+        added.push({
+          id: "tx_" + nowTs() + "_" + Math.floor(Math.random() * 1e6),
+          name: String(it.name || "").trim(),
+          dose: String(it.dose || "").trim(),
+          route: String(it.route || "").trim(),
+          freq: String(it.freq || "").trim(),
+          cat: it.cat || "abx",
+          by: byName,
+          byUid: uid,
+          ts: nowTs()
+        });
+      }
+      if (!added.length) return { added: [], undo: function () {} };
+      var addedIds = {};
+      for (var j = 0; j < added.length; j++) addedIds[added[j].id] = 1;
+
+      var targetId = target && target.id ? String(target.id) : "";
+      var curId = (_raw.patient && _raw.patient._id) ? String(_raw.patient._id) : "";
+      var isCurrentOpen = !target || target.kind === "icu_open" || !targetId || targetId === curId;
+
+      if (isCurrentOpen) {
+        STATE.treatment = (_raw.treatment || []).concat(added);
+        for (var k = 0; k < added.length; k++) txLogTimeline("add", added[k]);
+        paint();
+        return {
+          added: added,
+          undo: function () {
+            STATE.treatment = (_raw.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+            for (var u = 0; u < added.length; u++) txLogTimeline("del", added[u]);
+            paint();
+          }
+        };
+      }
+
+      var r = loadRoster(), idx = -1;
+      for (var ri = 0; ri < r.length; ri++) {
+        if (String(r[ri].id) === targetId || (r[ri].state && r[ri].state.patient && String(r[ri].state.patient._id) === targetId)) { idx = ri; break; }
+      }
+      if (idx >= 0 && r[idx] && r[idx].state) {
+        r[idx].state.treatment = (r[idx].state.treatment || []).concat(added);
+        r[idx].savedAt = nowTs();
+        saveRoster(r);
+        return {
+          added: added,
+          undo: function () {
+            var r2 = loadRoster();
+            for (var ri2 = 0; ri2 < r2.length; ri2++) {
+              if (String(r2[ri2].id) === String(r[idx].id) && r2[ri2].state) {
+                r2[ri2].state.treatment = (r2[ri2].state.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+              }
+            }
+            saveRoster(r2);
+          }
+        };
+      }
+
+      STATE.treatment = (_raw.treatment || []).concat(added);
+      for (var k2 = 0; k2 < added.length; k2++) txLogTimeline("add", added[k2]);
+      paint();
+      return {
+        added: added,
+        undo: function () {
+          STATE.treatment = (_raw.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+          for (var u2 = 0; u2 < added.length; u2++) txLogTimeline("del", added[u2]);
+          paint();
+        }
+      };
+    },
     listCasesForMyCases: listCasesForMyCases, countAnonCases: countAnonCases, migrateAnonCases: migrateAnonCases,
     shareCase: shareCase, clearFindings: clearFindings, summary: buildSummary,
     // Lab Watch (Phase 1, in-app) + Discharge Creator
@@ -9894,7 +10001,46 @@
     // Phase 3 pure-transform test seams (deterministic, DOM-free): round-note→plan, auto-timeline
     // diff, notification derive + unread-count.
     _grpRoundPlan: grpRoundPlan, _grpDiffEvents: grpDiffEvents, _grpChangeSummary: grpChangeSummary,
-    _grpDeriveNotifs: grpDeriveNotifs, _grpUnreadCount: grpUnreadCount
+    _grpDeriveNotifs: grpDeriveNotifs, _grpUnreadCount: grpUnreadCount,
+    // Read-only counts (no PHI) for the twice-daily digest reminder.
+    digestCounts: function () {
+      try {
+        if (grpActive()) {
+          var pts = Array.isArray(_grpPatients) ? _grpPatients : [], gtasks = 0;
+          for (var i = 0; i < pts.length; i++) {
+            var pid = pts[i] && pts[i].id;
+            if (!pid) continue;
+            if (_grpTaskOpen[pid] != null) gtasks += _grpTaskOpen[pid];
+            else if (pid === _grpPtId && _grpPtVM && _grpPtVM.tasks) gtasks += grpTaskOpenCount(_grpPtVM.tasks);
+          }
+          return { mode: "group", patients: pts.length, tasks: gtasks, ready: _grpPatients !== null };
+        }
+        var roster = loadRoster(), seen = {}, patients = 0, tasks = 0;
+        function countTasks(st) {
+          if (!st || typeof st !== "object") return 0;
+          var n = 0;
+          if (Array.isArray(st.tasks)) {
+            for (var j = 0; j < st.tasks.length; j++) if (st.tasks[j] && st.tasks[j].status !== "done") n++;
+          }
+          if (st.rounds && typeof st.rounds === "object") {
+            var rk = Object.keys(st.rounds);
+            for (var r = 0; r < rk.length; r++) if (st.rounds[rk[r]] && st.rounds[rk[r]].done === false) n++;
+          }
+          return n;
+        }
+        for (var k = 0; k < roster.length; k++) {
+          var e = roster[k]; if (!e) continue;
+          if (e.id) seen[e.id] = 1;
+          patients++;
+          tasks += countTasks(e.state || e);
+        }
+        if (hasData()) {
+          var curId = (_raw.patient && _raw.patient._id) || "cur";
+          if (!seen[curId]) { patients++; tasks += countTasks(_raw); }
+        }
+        return { mode: "solo", patients: patients, tasks: tasks, ready: true };
+      } catch (e) { return { mode: "solo", patients: 0, tasks: 0, ready: false }; }
+    }
   };
   window.ICU = ICU;
 

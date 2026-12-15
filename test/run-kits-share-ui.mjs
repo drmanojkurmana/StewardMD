@@ -189,14 +189,24 @@ try {
   ok(toB === 2, 'the second referral reached Dr Bala');
   await click('#smdShare [data-sh-act="tab:contacts"]'); await until(`!!document.querySelector('#sh_add')`);
   await setVal('#sh_add', 'ccc333'); await armToasts(); await click('#smdShare [data-sh-act="addcontact"]');
-  ok(await toastHas(/^Dr Chitra added\.$/) && await until(`[...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'a colleague is added by ID (prefix optional)');
+  ok(await toastHas(/^Request sent to Dr Chitra\./) && await until(`/Request sent\. You will be contacts once they accept\./.test(document.querySelector('#smdShare [data-sh-req="out"]')?.textContent||''`), 'adding by ID sends a request (prefix optional)');
+  ok(await ev(`![...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'the requested colleague is not a contact yet');
+  ok(await ev(`/Anaesthesia/.test(document.querySelector('#smdShare [data-sh-req="out"]')?.textContent||'')&&/Verified/.test(document.querySelector('#smdShare [data-sh-req="out"]')?.textContent||'')&&!/REG-C-333|Reg\\. No/.test(document.querySelector('#smdShare')?.textContent||'')`), 'the outgoing request shows specialty and Verified, never a registration number');
   await setVal('#sh_add', 'SMD-NOPE00'); await armToasts(); await click('#smdShare [data-sh-act="addcontact"]');
   ok(await toastHas(/No StewardMD doctor has that ID/), 'an unknown ID is refused clearly');
   await click('#smdShare [data-sh-act="close"]'); await click('#smdDocs [data-dl-act="close"]');
   ok(await ev(`SMD_SHARE.openAdd('smd-ccc333')`) && await until(`/Add SMD-CCC333 to your contacts\?/.test(document.querySelector('#smdShare .sh-add-card')?.textContent||'')`), 'an invite link opens "Add this colleague?"');
   await armToasts(); await click('#smdShare [data-sh-act="addpending"]');
-  ok(await toastHas(/Dr Chitra is already in your contacts/) && !await ev(`!!document.querySelector('#smdShare .sh-add-card')`), 'adding twice is harmless');
+  ok(await toastHas(/Dr Chitra already has your request/) && !await ev(`!!document.querySelector('#smdShare .sh-add-card')`), 'asking twice is harmless');
   ok(!await ev(`SMD_SHARE.openAdd('not-an-id')`), 'a malformed invite link is ignored');
+  /* ---- Chitra accepts Asha's request: only now are they contacts ---- */
+  await as('uC'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`/Requests waiting on you/.test(document.querySelector('#smdShare')?.textContent||'')&&/Dr Asha/.test(document.querySelector('[data-sh-req="in"]')?.textContent||''`), 'Chitra sees the request waiting on her, with no registration number');
+  ok(await ev(`/^Contacts\\s*1$/.test(document.querySelector('#smdShare [data-sh-act="tab:contacts"]').textContent.trim())`), 'the Contacts tab counts the waiting request');
+  await armToasts(); await click('#smdShare [data-sh-act^="reqaccept:"]');
+  ok(await toastHas(/You are now contacts with Dr Asha\./) && await until(`[...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Asha/.test(b.textContent))`), 'accepting makes them contacts');
+  await as('uA'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`[...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'Asha sees Dr Chitra in her contacts after the accept');
   await click('#smdShare [data-sh-act="tab:contacts"]'); await until(`!!document.querySelector('#smdShare .sh-person')`);
   await click('#smdShare .sh-person'); await until(`!!document.querySelector('#smdShare [data-sh-act="cstart:handover"]')`);
   await click('#smdShare [data-sh-act="cstart:handover"]'); await until(`document.querySelector('#smdDocs.on')`);
@@ -241,6 +251,40 @@ try {
   ok(await until(`/^Cases\\s*1$/.test(document.querySelector('#smdShare [data-sh-act="tab:cases"]')?.textContent.trim()||'')&&/Non-healing ulcer/.test(document.querySelector('#smdShare').textContent)`), 'Chitra sees the new case room, counted as new');
   await click('#smdShare [data-sh-act="close"]');
 
+  /* ---- report, block, unblock and decline ---- */
+  await as('uA'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`[...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'report and block start from contacts');
+  await ev(`[...document.querySelectorAll('#smdShare .sh-person')].find(b=>/Dr Chitra/.test(b.textContent)).click();1`);
+  ok(await until(`!!document.querySelector('#smdShare [data-sh-act^="reporttarget:"]')`), 'a contact offers Report and Block');
+  await click('#smdShare [data-sh-act^="reporttarget:"]');
+  ok(await until(`!!document.querySelector('#sh_report_reason')`), 'Report opens a reason box');
+  await armToasts(); await click('#smdShare [data-sh-act^="confirmreport:"]');
+  ok(await toastHas(/Tell us what happened/), 'a report needs a reason');
+  await setVal('#sh_report_reason', 'Sent repeated unwanted case messages.');
+  await click('#smdShare [data-sh-act^="confirmreport:"]');
+  ok(await toastHas(/Report sent\. Thank you\./), 'the report is sent for owner review');
+  const repDoc = [...W.docs.entries()].find(([k]) => k.startsWith('kx_reports/'));
+  ok(!!repDoc && repDoc[1].fields.reason === 'Sent repeated unwanted case messages.' && repDoc[1].fields.reportedName === 'Dr Chitra' && !JSON.stringify(repDoc[1].fields).includes('REG-C-333'), 'the stored report has the reason and no registration number');
+  await armToasts(); await click('#smdShare [data-sh-act^="blocktarget:"]');
+  ok(await until(`/Block Dr Chitra\\?/.test(document.querySelector('#smdShare')?.textContent||''`), 'Block asks first');
+  await click('#smdShare [data-sh-act^="confirmblock:"]');
+  ok(await toastHas(/Blocked Dr Chitra\./) && await until(`!!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'blocking hides the colleague and offers Unblock');
+  ok(await ev(`![...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'the blocked colleague is gone from contacts');
+  await click('#smdShare [data-sh-act="close"]'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`!!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'after closing and reopening, the Blocked section still offers Unblock');
+  await armToasts(); await click('#smdShare [data-sh-act^="unblock:"]');
+  ok(await toastHas(/Unblocked Dr Chitra\./) && await until(`!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'unblocking clears the block');
+  ok(await ev(`![...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'unblock does not restore the contact: a fresh request is needed');
+  await setVal('#sh_add', 'SMD-CCC333'); await armToasts(); await click('#smdShare [data-sh-act="addcontact"]');
+  ok(await toastHas(/^Request sent to Dr Chitra\./), 'after unblocking, a fresh request can be sent');
+  await as('uC'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`!!document.querySelector('#smdShare [data-sh-act^="reqdecline:"]')`), 'the fresh request reaches Chitra');
+  await armToasts(); await click('#smdShare [data-sh-act^="reqdecline:"]');
+  ok(await toastHas(/Request from Dr Asha declined\./) && await until(`!document.querySelector('#smdShare [data-sh-act^="reqdecline:"]')`), 'declining clears the request');
+  await as('uA'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`!document.querySelector('#smdShare [data-sh-req="out"]')`), 'the declined request leaves the sent list');
+  await click('#smdShare [data-sh-act="close"]');
+
   /* ---- publish version 2 of the hospital's kit ---- */
   await as('uA'); await ev(`OPDEMR.close();SMD_KITS.open({kit:'obgyn'});1`);
   await until(`/Edit City Hospital's version/.test(document.querySelector('#smdKit [data-kit-unit="obgyn"]')?.textContent||'')`);
@@ -277,6 +321,7 @@ try {
   /* ---- screens: no dashes, no side scroll ---- */
   await ev(`SMD_SHARE.openInbox('in');1`); await until(`document.querySelectorAll('#smdShare .rv-row').length>=1`);
   ok(!/[–—]/.test(await ev(`document.querySelector('#smdShare').innerText`)), 'no em or en dash on the Colleagues sheet');
+  ok(!/REG-[ABC]-|Reg\\. No\\./.test(await ev(`document.querySelector('#smdShare').innerText`)), 'no registration number anywhere on the Colleagues sheet');
   ok(await ev(`(()=>{const c=document.querySelector('#smdShare .kit-sheet-body');return c.scrollWidth<=c.clientWidth+1})()`), 'no sideways scroll at 390px');
   for (const tab of ['out', 'cases', 'contacts']) {
     await click(`#smdShare [data-sh-act="tab:${tab}"]`); await sleep(300);

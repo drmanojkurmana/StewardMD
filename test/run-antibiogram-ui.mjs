@@ -44,6 +44,8 @@ const click = (sel) => ev(`(()=>{const b=document.querySelector(${JSON.stringify
 const text = (sel) => ev(`(document.querySelector(${JSON.stringify(sel)})||{}).innerText||''`);
 const armToasts = () => ev(`window.__toasts=[];if(!window.toast||!window.toast.__rec){const t0=window.toast;const f=function(m){window.__toasts.push(String(m));try{return t0&&t0.apply(this,arguments)}catch(e){}};f.__rec=1;window.toast=f;}1`);
 async function shot(name) { await sleep(250); await mkdir(OUT, { recursive: true }); const r = await call('Page.captureScreenshot', { format: 'png' }); await writeFile(`${OUT}/${name}.png`, Buffer.from(r.result.data, 'base64')); }
+const DOC_SHOTS = join(repo, 'docs/bugcompass/shots');
+async function docShot(name) { await sleep(250); await mkdir(DOC_SHOTS, { recursive: true }); const r = await call('Page.captureScreenshot', { format: 'png' }); await writeFile(join(DOC_SHOTS, `${name}.png`), Buffer.from(r.result.data, 'base64')); }
 try {
   let version; for (let i = 0; i < 300; i++) { try { version = await (await fetch(`http://localhost:${CDP}/json/version`)).json(); break; } catch { await sleep(200); } }   // up to 60 s: a cold CI Chrome can take over 12
   if (!version) throw new Error('Chrome did not start within 60 s: ' + chromeErr.slice(-800));
@@ -132,7 +134,7 @@ try {
   await shot('abg-india-pooled');
 
   /* ---- Sources: in the redesign (flag smd_abg_pro) it opens from the action row, not a tab ---- */
-  ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,resistance,mine'`), 'three tabs: Spectrum, Resistance, My hospital');
+  ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,compass,resistance,mine'`), 'four tabs: Spectrum, BugCompass, Resistance, My hospital');
   ok(await ev(`(()=>{const t=[...document.querySelectorAll('#abgOverlay .abg-tab')];return t.every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height<44)})()`), 'each tab label fits on one line at 390 px');
   ok(await ev(`[...document.querySelectorAll('#abgOverlay .v2-foot .v2-btn')].map(b=>b.textContent).join('|')==='Export CSV|Print or save as PDF|Sources'`), 'Sources sits beside the exports');
   await sleep(2500);   // drug-link decorates asynchronously (5 names here without the no-druglink class)
@@ -202,6 +204,119 @@ try {
   ok(contrast, 'dark mode: organism names and the meta panel keep contrast');
   await shot('abg-dark');
   await ev(`document.body.classList.remove('dark');1`);
+
+  /* ---- Spectrum grid: sticky bug header + tap to highlight row/column ---- */
+  await until(`!document.body.innerText.includes('Antibiogram removed')`, 7000);
+  await ev(`localStorage.removeItem('smd_abg_tap_hint');ABG.open({tab:'coverage'});1`);
+  await click('#abgOverlay [data-act="reset-all"]');
+  ok(await until(`!!document.querySelector('#abgOverlay .abg-scroll .abg-grid')`), 'spectrum grid renders');
+  const sticky = await ev(`(async()=>{
+    const sc=document.querySelector('#abgOverlay .abg-scroll');
+    sc.scrollTop=1500; sc.dispatchEvent(new Event('scroll'));
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const sr=sc.getBoundingClientRect();
+    const br=sc.querySelector('thead tr.abg-band th.abg-band-h:not([rowspan="2"])').getBoundingClientRect();
+    const gr=sc.querySelector('thead tr.abg-grp th').getBoundingClientRect();
+    const or=sc.querySelector('thead tr.abg-orgh th.abg-ch').getBoundingClientRect();
+    const cr=sc.querySelector('th.abg-corner').getBoundingClientRect();
+    sc.scrollLeft=360; sc.dispatchEvent(new Event('scroll'));
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const crx=sc.querySelector('th.abg-corner').getBoundingClientRect();
+    const rhx=sc.querySelector('tbody td.abg-rowh').getBoundingClientRect();
+    const sy=sc.classList.contains('is-scrolled-y'), sx=sc.classList.contains('is-scrolled-x');
+    sc.scrollLeft=0; sc.dispatchEvent(new Event('scroll'));
+    return {
+      st:sc.scrollTop, srTop:sr.top, brTop:br.top, grTop:gr.top, brBot:br.bottom, orTop:or.top, grBot:gr.bottom,
+      orBot:or.bottom, srBot:sr.bottom, crTop:cr.top, crLeft:crx.left, rhLeft:rhx.left, srLeft:sr.left, sy, sx
+    };
+  })()`);
+  ok(sticky.st >= 1400 && Math.abs(sticky.brTop - sticky.srTop) <= 2 && Math.abs(sticky.grTop - sticky.brBot) <= 2 && Math.abs(sticky.orTop - sticky.grBot) <= 2 && sticky.orBot < sticky.srBot && Math.abs(sticky.crTop - sticky.srTop) <= 2 && sticky.sy, 'spectrum: header stays stuck at top after scrolling 1500 px (' + JSON.stringify({st:sticky.st,srTop:Math.round(sticky.srTop),brTop:Math.round(sticky.brTop),orBot:Math.round(sticky.orBot)}) + ')');
+  ok(Math.abs(sticky.crLeft - sticky.srLeft) <= 2 && Math.abs(sticky.rhLeft - sticky.srLeft) <= 2 && sticky.sx, 'spectrum: left antibiotic column and corner stay stuck on horizontal scroll');
+
+  // First tap on MRSA header highlights the whole column and does NOT open dossier.
+  await click('.abg-ch[data-org="mrsa"] .abg-ch-btn');
+  const mrsa1 = await ev(`(()=>{
+    const th=document.querySelector('.abg-ch[data-org="mrsa"]');
+    const cells=[...document.querySelectorAll('.abg-cell[data-org-id="mrsa"]')];
+    const sc=document.querySelector('#abgOverlay .abg-scroll');
+    const tr=th?.getBoundingClientRect();
+    return {
+      sel:th?.classList.contains('sel'),
+      aria:th?.getAttribute('aria-selected'),
+      allCol:cells.length>20 && cells.every(c=>c.classList.contains('col')),
+      dossier:!!document.querySelector('#abgOrgDossier.on'),
+      hint:localStorage.getItem('smd_abg_tap_hint'),
+      sum:/MRSA/i.test(document.querySelector('#abgSum')?.innerText||''),
+      st:sc?.scrollTop||0,
+      visibleOnPhone:!!tr && tr.bottom < window.innerHeight && tr.top >= 0
+    };
+  })()`);
+  ok(mrsa1.sel && mrsa1.aria === 'true' && mrsa1.allCol && !mrsa1.dossier && mrsa1.hint === '1' && mrsa1.sum && mrsa1.st >= 1400 && mrsa1.visibleOnPhone, 'spectrum: first tap on MRSA highlights column (all cells + aria-selected + #abgSum), keeps scroll & header in view, does not open dossier');
+
+  // Screenshots mid-list with MRSA column highlighted at 390x844 and 820x1180, light + dark.
+  await ev(`document.querySelector('#abgOverlay .abg-scroll').scrollTop=900;document.querySelector('#abgOverlay .abg-scroll').dispatchEvent(new Event('scroll'));1`);
+  await docShot('spectrum-390-light');
+  await ev(`document.body.classList.add('dark');1`);
+  await docShot('spectrum-390-dark');
+  await call('Emulation.setDeviceMetricsOverride', { width: 820, height: 1180, deviceScaleFactor: 1, mobile: true });
+  await ev(`document.querySelector('#abgBody').scrollTop=0;window.dispatchEvent(new Event('resize'));document.querySelector('#abgOverlay .abg-scroll').scrollTop=900;document.querySelector('#abgOverlay .abg-scroll').dispatchEvent(new Event('scroll'));1`);
+  await docShot('spectrum-820-dark');
+  await ev(`document.body.classList.remove('dark');1`);
+  await docShot('spectrum-820-light');
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await ev(`window.dispatchEvent(new Event('resize'));1`);
+
+  // Second tap on MRSA opens its dossier; closing keeps highlight; tapping another header moves highlight.
+  await click('.abg-ch[data-org="mrsa"] .abg-ch-btn');
+  ok(await until(`document.querySelector('#abgOrgDossier.on')`), 'spectrum: second tap on MRSA header opens dossier');
+  await click('#abgOrgDossier [data-act="dismiss-dossier"]');
+  await sleep(250);
+  ok(await ev(`document.querySelector('.abg-ch[data-org="mrsa"]')?.classList.contains('sel')`), 'spectrum: highlight remains after closing dossier');
+  await click('.abg-ch[data-org="ecoli"] .abg-ch-btn');
+  ok(await ev(`document.querySelector('.abg-ch[data-org="ecoli"]')?.classList.contains('sel')&&!document.querySelector('.abg-ch[data-org="mrsa"]')?.classList.contains('sel')&&!document.querySelector('#abgOrgDossier.on')`), 'spectrum: tapping another header moves highlight without opening');
+
+  // Drug row: first tap highlights row + #abgSum without opening modal; second tap opens modal.
+  await click('tr.abg-drow[data-drug="5"] .abg-agent-btn');
+  const drug1 = await ev(`(()=>{
+    const tr=document.querySelector('tr.abg-drow[data-drug="5"]');
+    const cells=[...tr.querySelectorAll('td.abg-cell')];
+    return {
+      sel:tr.classList.contains('sel'),
+      aria:tr.querySelector('.abg-rowh')?.getAttribute('aria-selected'),
+      allRow:cells.length>10 && cells.every(c=>c.classList.contains('row')),
+      modal:!!document.querySelector('#abgDrugModal.on'),
+      sum:!!document.querySelector('#abgSum .abg-sum-title-text')
+    };
+  })()`);
+  ok(drug1.sel && drug1.aria === 'true' && drug1.allRow && !drug1.modal && drug1.sum, 'spectrum: first tap on drug row highlights row + #abgSum without opening modal');
+  await click('tr.abg-drow[data-drug="5"] .abg-agent-btn');
+  ok(await until(`document.querySelector('#abgDrugModal.on')`), 'spectrum: second tap on drug row opens drug modal');
+  await click('#abgDrugModal [data-act="dismiss-drug-modal"]');
+  await sleep(250);
+
+  // Keyboard: Enter/Space on focused header = same as tap.
+  await ev(`document.querySelector('.abg-ch[data-org="kleb"] .abg-ch-btn').focus();1`);
+  await key('Enter');
+  ok(await ev(`document.querySelector('.abg-ch[data-org="kleb"]')?.getAttribute('aria-selected')==='true'&&!document.querySelector('#abgOrgDossier.on')`), 'spectrum: Enter on focused organism header highlights column');
+  await key(' ');
+  ok(await until(`document.querySelector('#abgOrgDossier.on')`), 'spectrum: Space on highlighted header opens dossier');
+  await click('#abgOrgDossier [data-act="dismiss-dossier"]');
+  await sleep(250);
+
+  // Cell crosshair: first tap highlights row+col+hit without opening sheet; second tap opens cell action sheet.
+  await click('tr.abg-drow[data-drug="5"] td.abg-cell[data-org-id="mrsa"]');
+  const cell1 = await ev(`(()=>{
+    const tr=document.querySelector('tr.abg-drow[data-drug="5"]');
+    const td=tr.querySelector('td.abg-cell[data-org-id="mrsa"]');
+    const th=document.querySelector('.abg-ch[data-org="mrsa"]');
+    return {crossRow:tr.classList.contains('cross'),crossCol:th.classList.contains('cross'),hit:td.classList.contains('hit'),sheet:!!document.querySelector('#abgCellAction.on')};
+  })()`);
+  ok(cell1.crossRow && cell1.crossCol && cell1.hit && !cell1.sheet, 'spectrum: first tap on cell highlights crosshair without opening sheet');
+  await click('tr.abg-drow[data-drug="5"] td.abg-cell[data-org-id="mrsa"]');
+  ok(await until(`document.querySelector('#abgCellAction.on')`), 'spectrum: second tap on same cell opens cell action sheet');
+  await click('#abgCellAction [data-act="dismiss-cell-action"]');
+  await sleep(250);
+  await click('#abgOverlay [data-act="clearcov"]');
   await ev('ABG.close();1');
 
   /* ---- Stewardship console ---- */
@@ -265,7 +380,11 @@ try {
   await until('window.ABG_STORE&&ABG_STORE.loaded()', 15000);
   await ev(`ABG.open({tab:'resistance'});1`);
   ok(await until(`!!document.querySelector('#abgOverlay .v2-t')`), 'redesign off: the resistance table renders');
-  ok(await ev(`!document.querySelector('#abgOverlay').classList.contains('abg-pro')&&document.querySelectorAll('#abgOverlay .abg-tab').length===4&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="sources"]')&&!document.querySelector('#abgOverlay .v2-foot [data-tab="sources"]')`), 'redesign off: the previous look, with Sources as a tab');
+  ok(await ev(`!document.querySelector('#abgOverlay').classList.contains('abg-pro')&&document.querySelectorAll('#abgOverlay .abg-tab').length===5&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="compass"]')&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="sources"]')&&!document.querySelector('#abgOverlay .v2-foot [data-tab="sources"]')`), 'redesign off: the previous look, with Sources as a tab');
+  await click('#abgOverlay .abg-tab[data-tab="coverage"]');
+  ok(await until(`!!document.querySelector('#abgOverlay .abg-scroll .abg-grid')`), 'redesign off: spectrum grid renders');
+  const oldSticky = await ev(`(async()=>{const sc=document.querySelector('#abgOverlay .abg-scroll');sc.scrollTop=1500;sc.dispatchEvent(new Event('scroll'));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const sr=sc.getBoundingClientRect(),or=sc.querySelector('thead tr.abg-orgh th.abg-ch').getBoundingClientRect();return {st:sc.scrollTop,ok:or.top>=sr.top&&or.bottom<sr.bottom}})()`);
+  ok(oldSticky.st >= 1400 && oldSticky.ok, 'redesign off: spectrum header stays stuck on vertical scroll');
   await ev(`localStorage.removeItem('smd_abg_pro');ABG.close();1`);
 
   /* ---- kill switch smd_abg_data = 0: decision support uses the built-in national summary ---- */

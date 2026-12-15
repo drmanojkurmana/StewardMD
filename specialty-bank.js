@@ -423,7 +423,9 @@
         b.setAttribute("aria-disabled", "true");
         if (j === it.a) b.querySelector(".k").innerHTML = ico("check") || LETTERS[j];
       });
-      $("mcqNote").innerHTML = explain(it, key === it.a, key);
+      var noteEl = $("mcqNote");
+      noteEl.innerHTML = explain(it, key === it.a, key);
+      wireRedrawSlots(noteEl);
     }
 
     function answer(key) {
@@ -452,12 +454,40 @@
       var lines = it.flags.map(function (f) { return leg[f] ? "<li>" + I.tx(leg[f]) + "</li>" : ""; }).join("");
       return '<div class="mcq-doubt" role="note">' + (ico("info") || "") + "<div><b>" + s("doubt") + "</b>" + (lines ? "<ul>" + lines + "</ul>" : "<p>" + s("doubtAny") + "</p>") + "</div></div>";
     }
+    function redrawSlotHtml(it) {
+      if (!(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()) || !it || !it.t) return "";
+      return '<div class="sp-redraw-slot" data-rf-bucket="' + esc(cfg.id) + '" data-rf-key="mcq:' + esc(it.t) + '"></div>';
+    }
+    function wireRedrawSlots(scope) {
+      if (!scope || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+      var slots = scope.querySelectorAll ? scope.querySelectorAll(".sp-redraw-slot[data-rf-key]") : [];
+      if (!slots || !slots.length) return;
+      [].forEach.call(slots, function (sl) {
+        if (sl.getAttribute("data-rf-done")) return;
+        sl.setAttribute("data-rf-done", "1");
+        var bk = sl.getAttribute("data-rf-bucket") || cfg.id, key = sl.getAttribute("data-rf-key") || "";
+        G.SMD_IMGLIB.redrawLinksFor(bk, key).then(function (figs) {
+          if (!sl.isConnected || !figs || !figs.length) return;
+          sl.innerHTML = '<div class="ln-more sp-mcq-rfigs">' + figs.slice(0, 2).map(function (f) {
+            var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+            var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+            var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
+            var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+            return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '"' + arS + ">" +
+              '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+          }).join("") + "</div>";
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.sp-redraw-img" });
+        });
+      });
+    }
     function explain(it, right, key) {
       var x = explanation(it);
       return '<div class="mcq-x sp-reveal"><p class="sp-verdict ' + (right ? "ok" : "bad") + '">' + (ico(right ? "check" : "close") || "") + "<span>" + s(right ? "right" : "wrong") + "</span></p>" +
         (right ? "" : '<p class="mcq-key">' + D.t(STR.answer, L()).replace("{k}", LETTERS[it.a]).replace("{o}", "") + "<b>" + en(it.o[it.a]) + "</b>" + (key != null ? esc(D.t(STR.chose, L()).replace("{k}", LETTERS[key])) : ".") + "</p>") +
         doubtHtml(it) +
         '<h3 class="sp-h3">' + s("expl") + "</h3>" + (x ? '<p class="mcq-xt">' + en(x) + "</p>" : '<p class="mcq-xt sp-mut">' + s("noExpl") + "</p>") +
+        redrawSlotHtml(it) +
         I.maikBtn("Question: " + it.q + " Options: " + it.o.map(function (o2, j) { return LETTERS[j] + ") " + o2; }).join("; ") +
           ". The keyed answer is " + LETTERS[it.a] + ") " + it.o[it.a] + ". Explain why it is correct and why the others are not.") + "</div>";
     }
@@ -507,6 +537,7 @@
         '<div class="sp-foot"><div class="mcq-foot2">' +
         (wrong.length ? '<button type="button" class="sp-btn sec" data-act="mcqredo">' + s("retryMissed") + "</button>" : '<button type="button" class="sp-btn sec" data-act="mcqbank">' + s("title") + "</button>") +
         '<button type="button" class="sp-btn pri" data-act="mcqstart">' + s("nextSet") + "</button></div></div>", "#mcqScore");
+      wireRedrawSlots(I.root());
     }
     function nextDueLine() {
       var n = D.dueOn(st.store, DECK + ":", I.today() + 1);
@@ -561,6 +592,20 @@
       start(items, false);
     };
     A.mcqans = function (b) { answer(+b.getAttribute("data-k")); };
+    A["mcq-rzoom"] = function (b) {
+      var im = b && b.querySelector ? b.querySelector("img") : null;
+      var src = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || (im && im.getAttribute("data-kb-src")) || "";
+      var cap = (b && b.getAttribute("data-rf-cap")) || "";
+      var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: b }); return; }
+      var fid = b && b.getAttribute("data-rf-id");
+      if (fid && G.SMD_IMGLIB && G.SMD_IMGLIB.loadRedrawLinks && G.SMD_IMGLIB.openList) {
+        G.SMD_IMGLIB.loadRedrawLinks().then(function (d) {
+          var fig = d && d.figures && d.figures[fid];
+          if (fig) G.SMD_IMGLIB.openList([fig], 0);
+        });
+      }
+    };
     A.mcqnext = next;
     A.mcqflag = function (b) {
       var it = Q.run.items[Q.run.i], f = flags(), on = !f[it.id];

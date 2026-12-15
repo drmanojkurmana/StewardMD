@@ -58,7 +58,9 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Middleton's Allergy: Principles and Practice"
+      "Middleton's Allergy: Principles and Practice",
+      "Khan DA, Banerji A, Blumenthal KG, et al. Drug allergy: A 2022 practice parameter update. J Allergy Clin Immunol 2022;150(6):1333-1393",
+      "Copaescu AM, Vogrin S, James F, et al. Efficacy of a Clinical Decision Rule to Enable Direct Oral Challenge in Patients With Low-Risk Penicillin Allergy: The PALACE Randomized Clinical Trial. JAMA Intern Med 2023;183(9):944-952. doi:10.1001/jamainternmed.2023.2986"
     ],
     "crossLinks": [],
     "management": [
@@ -67,6 +69,7 @@
       "Recognise severe cutaneous adverse reactions (Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS) as emergencies requiring urgent drug cessation and supportive care in a specialist or burns unit, with systemic immunomodulation as indicated",
       "Manage milder immediate or delayed reactions symptomatically with antihistamines and topical or oral corticosteroids",
       "Confirm or refute the diagnosis with allergy testing, using skin prick and intradermal testing for penicillins and perioperative agents and a supervised graded challenge, to enable de-labelling of inaccurate penicillin-allergy records",
+      "For a low-risk penicillin allergy history (for example PEN-FAST score below 3, or remote benign rash), go straight to a supervised oral amoxicillin challenge without skin testing: in the PALACE trial this was as safe as skin testing first (positive challenge 0.5% in both arms), and the 2022 practice parameter supports it; do not challenge after severe delayed reactions such as SJS, TEN or DRESS",
       "Consider supervised drug desensitisation where an implicated drug is essential and irreplaceable",
       "Refer to allergy and immunology, provide written allergy documentation and a patient alert, and check HLA genotyping before selected high-risk drugs where guidelines advise"
     ]
@@ -298,7 +301,7 @@
           "parameter": "Allergy testing and de-labelling",
           "cells": [
             {
-              "text": "Penicillin skin testing and supervised challenge to remove inaccurate labels"
+              "text": "Direct oral amoxicillin challenge for low-risk penicillin histories; skin testing first for higher-risk histories"
             }
           ],
           "cite": "c1"

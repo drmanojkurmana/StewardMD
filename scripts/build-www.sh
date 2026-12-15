@@ -157,6 +157,8 @@ if [ -d data/authored ]; then mkdir -p "$WWW/data/authored"; cp data/authored/*.
 if ls data/india/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/india"; cp data/india/*.json "$WWW/data/india/"; fi
 # ResearchMD consent templates (research-screen-start.js & research-screen-pubconsent.js).
 [ -f data/research-consent-templates.json ] && mkdir -p "$WWW/data" && cp data/research-consent-templates.json "$WWW/data/"
+# CME/CPD state medical council requirements table (cme-store.js fetches /data/cme/councils.json).
+if ls data/cme/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/cme"; cp data/cme/*.json "$WWW/data/cme/"; fi
 
 # ── 4c. WardSynQ clinical surface ─────────────────────────────────────────────
 # The EMR surface and the modules it imports. Copied WHOLE rather than cherry-picked:
@@ -209,11 +211,16 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.
 [ -d kb/dist/imglib ] && mkdir -p "$WWW/kb/dist/imglib" && cp kb/dist/imglib/*.json "$WWW/kb/dist/imglib/"
+# Redrawn textbook figure links for CliniX and PrepNucleus (tools/build-redraw-links.mjs); encrypted inside www/kb/.
+[ -f kb/imglib/redraw-figures-links.json ] && mkdir -p "$WWW/kb/imglib" && cp kb/imglib/redraw-figures-links.json "$WWW/kb/imglib/"
 # Which bank picture goes after which paragraph of each screen (tools/place-images.py; SMD_IMGLIB.inline reads it).
 [ -d kb/dist/imglib/place ] && mkdir -p "$WWW/kb/dist/imglib/place" && cp kb/dist/imglib/place/*.json "$WWW/kb/dist/imglib/place/"
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.
 # With SMD_REMOTE_MEDIA=1 they are left out below and load from R2 (app/media/anim/).
 [ -d media/anim ] && mkdir -p "$WWW/media/anim" && cp media/anim/*.webp media/anim/*.mp4 "$WWW/media/anim/"
+# BugCompass 3D characters (~1.2 MB WebP): always bundled, so the Antibiogram tab works offline and is not
+# subject to SMD_REMOTE_MEDIA (media/bugcompass is not a remote-media prefix).
+[ -d media/bugcompass ] && mkdir -p "$WWW/media/bugcompass/bugs" "$WWW/media/bugcompass/warriors" && cp media/bugcompass/*.webp "$WWW/media/bugcompass/" 2>/dev/null; [ -d media/bugcompass ] && cp media/bugcompass/bugs/*.webp "$WWW/media/bugcompass/bugs/" && cp media/bugcompass/warriors/*.webp "$WWW/media/bugcompass/warriors/"
 # Patient handouts: 64 on-demand buckets (kb/tools/build-handouts.mjs), plain JSON.
 [ -d kb/dist/handouts ] && mkdir -p "$WWW/kb/dist/handouts" && cp kb/dist/handouts/*.json "$WWW/kb/dist/handouts/"
 [ -d kb/treatments ] && cp -R kb/treatments/. "$WWW/kb/treatments/"

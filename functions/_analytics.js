@@ -27,7 +27,7 @@ export const ALLOWED_EVENTS = [
   "ob2_s3_push_result", "ob2_s3_later",
   "ob2_s4_view", "ob2_s4_skipped",
   "ob2_s5_view", "ob2_s5_plans", "ob2_s5_free", "ob2_s5_verify",
-  "ob2_s6_view", "ob2_s6_tier", "ob2_s6_cycle", "ob2_s6_buy_tap", "ob2_s6_free", "ob2_s6_restore",
+  "ob2_s6_view", "ob2_s6_tier", "ob2_s6_cycle", "ob2_s6_buy_tap", "ob2_s6_buy_sub_tap", "ob2_s6_free", "ob2_s6_restore",
 ];
 const ALLOWED = new Set(ALLOWED_EVENTS);
 function day(now) { return new Date(now || Date.now()).toISOString().slice(0, 10); }

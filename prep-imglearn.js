@@ -89,6 +89,27 @@
       (c.reason ? '<p class="pn-il-why">' + esc(c.reason) + '</p>' : "") + kx + "</div></article>";
   }
 
+  function redrawAtlasSlot(host, kind, cat) {
+    if (!(host && host.redrawFigsOn && host.redrawFigsOn())) return "";
+    return '<div class="pn-il-redraw" data-rf-atlas="' + host.esc(kind) + '" data-rf-cat="' + host.esc(cat || "") + '"></div>';
+  }
+  function wireAtlasRedraw(host) {
+    if (!(host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks && host.redrawFigsHtml)) return;
+    var rt = host.root && host.root();
+    var slot = rt && rt.querySelector(".pn-il-redraw[data-rf-atlas]");
+    if (!slot) return;
+    var kind = slot.getAttribute("data-rf-atlas") || "", cat = slot.getAttribute("data-rf-cat") || "";
+    host.loadRedrawLinks().then(function (d) {
+      if (!slot.isConnected || !d || !d.atlases || !d.figures) return;
+      var ids = (cat && d.atlases[kind + ":" + cat]) || d.atlases[kind];
+      if (!ids || !ids.length) return;
+      var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 2);
+      if (!figs.length) return;
+      slot.innerHTML = '<h2 class="pn-sec">Redrawn reference figures</h2>' + host.redrawFigsHtml(figs, "il-rzoom", "pn-il-rcard");
+      if (host.wireRedrawImgs) host.wireRedrawImgs(slot);
+    });
+  }
+
   function draw(host) {
     var esc = host.esc, list = ecgEntries(), cats = ecgCats(list);
     var cards = list.filter(function (e) { return !S.cat || e.category === S.cat; }).map(ecgCard);
@@ -98,7 +119,9 @@
       '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-cat" data-v="">All</button>' +
       cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-cat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
       '<div class="pn-il-grid">' + cards.map(function (c) { return cardHtml(c, esc); }).join("") + "</div>" +
+      redrawAtlasSlot(host, "ecg", S.cat) +
       '<button type="button" class="pn-btn pri" data-act="module" data-s="ss-cardiology" data-m="sca-ecg">Practise ECG questions</button></div>');
+    wireAtlasRedraw(host);
   }
 
   function openAtlas(sid, host, cat) {
@@ -146,7 +169,9 @@
         '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-ecat" data-v="">All</button>' +
         cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-ecat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
         '<div class="pn-il-grid">' + cards.map(function (c) { return eyeCard(c, items.indexOf(c), esc, host); }).join("") + "</div>" +
+        redrawAtlasSlot(host, "eye", S.cat) +
         '<button type="button" class="pn-btn pri" data-act="module" data-s="ophthalmology" data-m="oph-retinal-vascular">Practise image questions</button></div>');
+      wireAtlasRedraw(host);
     });
   }
   function openEye(sid, host, cat) {
@@ -171,7 +196,9 @@
         '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-pcat" data-v="">All</button>' +
         cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-pcat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
         '<div class="pn-il-grid">' + cards.map(function (c) { return eyeCard(c, items.indexOf(c), esc, host); }).join("") + "</div>" +
+        redrawAtlasSlot(host, "psm", S.cat) +
         '<button type="button" class="pn-btn pri" data-act="module" data-s="community-medicine" data-m="cm-screening">Practise image questions</button></div>');
+      wireAtlasRedraw(host);
     });
   }
   function openPsm(sid, host, cat) {
@@ -180,6 +207,10 @@
   }
 
   function act(a, el, host) {
+    if (a === "il-rzoom") {
+      if (host && host.openRedrawZoom) host.openRedrawZoom(el);
+      return true;
+    }
     if (a === "il-imglib") {
       try { if (G.SMD_IMGLIB) G.SMD_IMGLIB.open({ system: IMGLIB_SYS[el.getAttribute("data-s") || ""] || "" }); } catch (e) {}
       return true;

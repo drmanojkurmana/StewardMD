@@ -175,6 +175,16 @@
     }).slice(0, MAX_SHOW);
   }
 
+  function cmeButton(b) {
+    if (!(G.CME && G.CME.isOn && G.CME.isOn())) return "";
+    return '<div class="smd-bl-cme-wrap"><button type="button" class="smd-bl-cme" data-cme-bulletin="1" ' +
+      'data-cme-id="' + esc(b.id || "") + '" ' +
+      'data-cme-title="' + esc(plain(b.headline || "Practice update")) + '" ' +
+      'data-cme-org="' + esc(b.source_label || "Clinical Bulletin") + '" ' +
+      'data-cme-date="' + esc(b.source_date || "") + '">' +
+      "Log CME credit</button></div>";
+  }
+
   /* Markup for the disease reader, or "" when there is nothing to show. */
   function html(diseaseId) {
     if (!flagOn()) return "";
@@ -187,7 +197,7 @@
     }
     var list = select(c.items, diseaseId, t);
     if (!list.length) return "";
-    return '<div class="smd-bls"><div class="smd-bls-h">Practice updates</div>' + list.map(card).join("") + "</div>";
+    return '<div class="smd-bls"><div class="smd-bls-h">Practice updates</div>' + list.map(function (b) { return card(b) + cmeButton(b); }).join("") + "</div>";
   }
 
   var _inflight = null;
@@ -233,6 +243,7 @@
     ".smd-bl-ind{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line,#cbd5e1);font-size:13px;line-height:1.45;color:var(--ink,#0f172a)}" +
     ".smd-bl-ind p{margin:0}.smd-bl-ind-h{font-weight:600;margin-bottom:2px!important}.smd-bl-ind-s{margin-top:4px!important;font-size:12px;color:var(--mut,#64748b)}" +
     ".smd-bl-stale{margin:0 0 14px;font-size:12px;color:var(--mut,#64748b)}" +
+    ".smd-bl-cme-wrap{margin:-10px 0 18px}.smd-bl-cme{min-height:44px;padding:0 14px;border:1px solid var(--line,#cbd5e1);border-radius:10px;background:transparent;color:var(--reader-accent,#0f766e);font:600 13px var(--sans,-apple-system,system-ui,sans-serif);cursor:pointer}" +
     "body.dark .smd-bl-in.warn{color:#fbbf24}body.dark .smd-bl-safety .smd-bl-kind{color:#fca5a5}";
   function injectCSS() {
     if (!D || D.getElementById("smdBulletinCss")) return;

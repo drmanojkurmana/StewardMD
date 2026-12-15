@@ -89,14 +89,16 @@
     ],
     "severityClassification": "Harrison does not give a formal grading system; leishmaniasis is classified clinically by syndrome: visceral leishmaniasis (VL/kala-azar), cutaneous leishmaniasis (CL, with Old World and New World forms, plus leishmaniasis recidivans and diffuse cutaneous leishmaniasis [DCL]), and mucosal leishmaniasis (ML). Post-kala-azar dermal leishmaniasis (PKDL) is a sequel of VL.",
     "references": [
-      "Harrison 22e p.1781-1788"
+      "Harrison 22e p.1781-1788",
+      "WHO guideline for the treatment of visceral leishmaniasis in HIV co-infected patients in East Africa and South-East Asia. World Health Organization, June 2022.",
+      "WHO guidelines on leishmaniases: treatment of visceral leishmaniasis and post-kala-azar dermal leishmaniasis in eastern Africa and South-East Asia. World Health Organization, July 2026."
     ],
     "crossLinks": [],
     "management": [
-      "Treat visceral leishmaniasis with liposomal amphotericin B as first-line therapy, with alternatives including pentavalent antimonials, miltefosine and paromomycin depending on region and resistance",
+      "Treat visceral leishmaniasis with liposomal amphotericin B as first-line therapy, with alternatives depending on region and resistance; in eastern Africa WHO (2026) now recommends 14 days of miltefosine with paromomycin in place of daily sodium stibogluconate injections",
       "Manage cutaneous disease with local or topical/intralesional therapy for simple lesions and systemic antileishmanial therapy for complex, mucosal or diffuse disease",
       "Provide supportive care in visceral disease including nutritional support, transfusion for severe anaemia and treatment of intercurrent secondary infections",
-      "In HIV co-infection, combine antileishmanial treatment with antiretroviral therapy and secondary prophylaxis against relapse",
+      "In HIV co-infection, give liposomal amphotericin B with oral miltefosine, which outperformed standard treatment (WHO 2022), alongside antiretroviral therapy and secondary prophylaxis against relapse",
       "Monitor for treatment response, relapse and post-kala-azar dermal leishmaniasis after visceral disease",
       "Implement vector control and personal protection such as insecticide-treated bed nets, alongside public-health case reporting"
     ]
@@ -124,7 +126,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat visceral leishmaniasis with liposomal amphotericin B as first-line therapy, with alternatives including pentavalent antimonials, miltefosine and paromomycin depending on region and resistance"
+          "action": "Targeted management: Treat visceral leishmaniasis with liposomal amphotericin B as first-line therapy, with alternatives depending on region and resistance; in eastern Africa WHO (2026) now recommends 14 days of miltefosine with paromomycin in place of daily sodium stibogluconate injections"
         },
         {
           "step": "Monitoring & Critical Pitfalls",

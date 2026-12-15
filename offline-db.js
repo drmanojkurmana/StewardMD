@@ -240,8 +240,8 @@
     generic: ["mankind", "aristo", "intas", "macleods", "micro labs", "emcure", "alembic", "usv", "eris", "glenmark", "blue cross", "franco", "wallace", "medley", "akumentis", "leford", "apex"]
   };
   function composition(name, sort, tier, limit, offset, bq) {
-    var order = sort === "price_asc" ? "(d.mrp IS NULL) ASC, d.mrp ASC, d.brand COLLATE NOCASE ASC"
-              : sort === "price_desc" ? "(d.mrp IS NULL) ASC, d.mrp DESC, d.brand COLLATE NOCASE ASC"
+    var order = sort === "price_asc" ? "(d.mrp IS NULL OR d.mrp = '') ASC, CAST(d.mrp AS REAL) ASC, d.brand COLLATE NOCASE ASC"
+              : sort === "price_desc" ? "(d.mrp IS NULL OR d.mrp = '') ASC, CAST(d.mrp AS REAL) DESC, d.brand COLLATE NOCASE ASC"
               : "d.discontinued ASC, d.brand COLLATE NOCASE ASC";   // relevance (default)
     var where = "d.composition = ?", vals = [name];
     var pats = (tier && TIERS[tier]) ? TIERS[tier] : null;

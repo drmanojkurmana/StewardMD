@@ -546,6 +546,8 @@
       if (out && out[i]) o.push(q.length);
       var x = ans && ans[i] != null ? ans[i] : -1;
       if (x >= 0 && x === it.a) ok++;
+      // Answers are kept in stored order (unmapped from the shown order); openSet shuffles afresh and maps back.
+      if (x >= 0 && it._shuf) x = it._shuf[x] != null ? it._shuf[x] : x;
       q.push([mi[k], String(it.id)]); a.push(x);
     });
     if (!q.length) return null;
@@ -748,7 +750,60 @@
   var BM_PAGE = 50, BM_FILES = 12, BM_FRESH_MS = 7 * 864e5;
   var BM_TAGS = [["hy", "High Yield", 168], ["dif", "Difficult", 212], ["rm", "Repeated Mistake", 16], ["mr", "Must Revise", 4]];
   var BM_NOTE_MAX = 500;
-  var PURE = { dayHash: dayHash, selfShare: selfShare, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
+  function resultVerdict(pct) {
+    var p = Number(pct) || 0;
+    if (p >= 100) return "Perfect set";
+    if (p >= 80) return "Strong set";
+    if (p >= 50) return "Getting there";
+    return "Worth a second pass";
+  }
+  function xpBand(xp) {
+    var x = Math.max(0, Number(xp) || 0), n = levelN(x), lo = 50 * n * (n - 1), hi = 50 * (n + 1) * n;
+    return { lv: n, rank: rankOf(n), xp: x, lo: lo, hi: hi, p: hi > lo ? Math.max(0, Math.min(1, (x - lo) / (hi - lo))) : 0 };
+  }
+  function resultReward(xp0, xp1, streak) {
+    var hasXp = xp0 != null && xp1 != null && !isNaN(xp0) && !isNaN(xp1);
+    var earned = hasXp ? Math.max(0, Math.round(Number(xp1) - Number(xp0))) : 0;
+    var b0 = hasXp ? xpBand(xp0) : null, b1 = hasXp ? xpBand(xp1) : null;
+    var sk = streak > 0 ? Math.floor(streak) : 0;
+    if (!hasXp && !sk) return null;
+    return { hasXp: hasXp, earned: earned, b0: b0, b1: b1, leveledUp: !!(b0 && b1 && b1.lv > b0.lv), streak: sk };
+  }
+  function ringTiming(n) {
+    var count = Math.max(0, Math.floor(Number(n) || 0));
+    if (!count) return { n: 0, stepMs: 0, segMs: 0, ringMs: 0 };
+    if (count === 1) return { n: 1, stepMs: 0, segMs: 260, ringMs: 260 };
+    var segMs = 160, span = Math.min(70 * (count - 1), 1040);
+    return { n: count, stepMs: span / (count - 1), segMs: segMs, ringMs: Math.round(span + segMs) };
+  }
+  function ringLayout(items, ans) {
+    var list = items || [], n = list.length, t = ringTiming(n);
+    var cx = 90, cy = 90, r = 74, C = 2 * Math.PI * r;
+    var strokeW = n <= 30 ? 10 : n <= 80 ? 9 : 8;
+    var cap = n <= 30 ? "round" : "butt";
+    var segments = [];
+    if (n === 1) {
+      var st0 = !ans || ans[0] < 0 ? "skip" : ans[0] === list[0].a ? "ok" : "no";
+      segments.push({ i: 0, st: st0, d: "M 90 16 A 74 74 0 1 1 89.9 16" });
+    } else if (n >= 2) {
+      var slotAngle = 360 / n, slotLen = C / n, visGap = Math.min(6, slotLen * 0.30);
+      var arcLen = cap === "round" ? Math.max(1.5, slotLen - visGap - strokeW) : Math.max(1.2, slotLen - visGap);
+      var trimDeg = ((slotLen - arcLen) / 2) / C * 360;
+      for (var i = 0; i < n; i++) {
+        var a0 = -90 + i * slotAngle + trimDeg, a1 = -90 + (i + 1) * slotAngle - trimDeg;
+        if (a1 <= a0) { a0 = -90 + i * slotAngle + slotAngle * 0.15; a1 = -90 + (i + 1) * slotAngle - slotAngle * 0.15; }
+        var r0 = a0 * Math.PI / 180, r1 = a1 * Math.PI / 180;
+        var x0 = +(cx + r * Math.cos(r0)).toFixed(2), y0 = +(cy + r * Math.sin(r0)).toFixed(2);
+        var x1 = +(cx + r * Math.cos(r1)).toFixed(2), y1 = +(cy + r * Math.sin(r1)).toFixed(2);
+        var large = (a1 - a0) > 180 ? 1 : 0;
+        var a = ans ? ans[i] : -1;
+        var st1 = a < 0 ? "skip" : a === list[i].a ? "ok" : "no";
+        segments.push({ i: i, st: st1, d: "M " + x0 + " " + y0 + " A " + r + " " + r + " 0 " + large + " 1 " + x1 + " " + y1 });
+      }
+    }
+    return { n: n, cap: cap, strokeW: strokeW, segments: segments, stepMs: t.stepMs, segMs: t.segMs, ringMs: t.ringMs };
+  }
+  var PURE = { dayHash: dayHash, selfShare: selfShare, resultVerdict: resultVerdict, xpBand: xpBand, resultReward: resultReward, ringTiming: ringTiming, ringLayout: ringLayout, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
     statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
@@ -1022,7 +1077,7 @@
      { topic, set, v, items }, immutable once uploaded. A file is cached for good under its path, so a changed release
      goes to a new folder (medcov4, radnotes3 and radmax7 now, de-identified figures 2026-10-10; the earlier folders' copies are removed) and the folder named here moves with it.
      Only subjects listed here are asked for; a module without a file (404) or offline without a copy adds nothing. */
-  var OVERLAYS = G.SMD_PREP_OVERLAYS || { anatomy: ["maikpearl1", "maikbook1", "maiknuc2", "maiknuc1"], radiology: ["radnotes3", "radmax7", "maiktopic1", "maikir", "maikir2", "maiknuc2"], medicine: ["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], anaesthesia: ["gap1013a", "gap1013c", "maiknuc2"], pathology: ["maik1", "maiktopic1", "maikbook2", "maiknuc1"], pharmacology: ["maik1", "maiktopic1", "gap1013d", "gap1013e", "maiknuc1"], "ss-pulmonology": ["medcov4", "maik29", "maikfill4", "maikfill7", "maikss415", "maikss416", "maikss417", "maikss418", "maikss419", "maikss420", "maikss421", "maikss422", "maikss423", "maikss424", "maikss425", "maikss426", "maikss427", "maiknuc5"], "ss-cardiology": ["maik29", "maikfill1", "maikss347", "maikss348", "maikss349", "maikss350", "maikss351", "maikss352", "maikss353", "maiknuc3"], "ss-critical-care": ["maik29", "maikfill2", "maikss354", "maikss355", "maikss356", "maikss357", "maikss358", "maikss359", "maikss360", "maikss361", "maikss362", "maiknuc2", "maiknuc5"], "ss-endocrinology": ["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9", "maikss302", "maikss303", "maikss304", "maikss305", "maikss306", "maikss307", "maikss308", "maikss309", "maikss310", "maikss311", "maikss312", "maikss313", "maikss314", "maikss315", "maikss316", "maikss317", "maikss318", "maikss363", "maikss364", "maiknuc2", "maiknuc4"], "ss-nephrology": ["maik29", "maikfill2", "maikss281", "maiknuc4"], "adult-health-medicine": ["maik20", "maikfill2", "maiknuc6", "maiknuc7"], "adult-health-surgery": ["maik20", "maik21", "maikfill4", "maikfill8", "maikfill9", "maiknuc7"], "child-health": ["maik21", "maik22", "maik28", "maik29", "maikfill6", "maiknuc7"], "womens-health": ["maik21", "maikfill3", "maikfill7", "maiknuc7"], "mental-health": ["maik22", "maik28", "maikfill5", "maiknuc7"], "population-health-and-ethics": ["maik22", "maikfill5", "maiknuc7"], "mcc-acute-care": ["maik23", "maik27", "maikfill3", "maikfill8", "maikfill9", "maiknuc6", "maiknuc7", "maiknuc8"], "mcc-chronic-care": ["maik23", "maik24", "maik27", "maikfill1", "maikfill7", "maiknuc13"], "mcc-health-promotion": ["maik24", "maik25", "maik27", "maikfill4", "maikfill7", "maiknuc8"], "mcc-professional-behaviours": ["maik25", "maik27", "maikfill1", "maikfill7", "maiknuc8"], "community-medicine": ["maiktopic1", "ck2", "gap1013e", "maiknuc1", "maiknuc2"], paediatrics: ["maiktopic1", "ck2", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], surgery: ["maiktopic1", "ck2", "gap1013c", "maikbook1", "maiknuc2"], "ss-biostatistics": ["maiktopic1", "maikss433", "maikss434", "maikss435", "maikss436", "maikss437", "maikss438", "maiknuc5"], "ss-surgical-oncology": ["maikss4", "maikss88", "maikss211", "maikss212", "maikss213", "maikss214", "maikss215", "maikss216", "maikss217", "maiknuc10"], "ss-neurosurgery": ["maikss3", "maikss272", "maiknuc10"], "ss-urology": ["maikss2", "maikss273", "maikss274", "maiknuc10"], "ss-general-surgery": ["maikss1", "maiknuc10"], "ss-paediatric-surgery": ["maikss6", "maikss34", "maikss85", "maikss86", "maikss254", "maikss255", "maikss256", "maikss257", "maikss258"], "ss-plastic-surgery": ["maikss7", "maikss33", "maikss83", "maikss84", "maikss259", "maikss260", "maikss261", "maikss262", "maikss263", "maiknuc10"], "ss-vascular-surgery": ["maikss8", "maikss32", "maikss81", "maikss82", "maikss246", "maikss247", "maikss248", "maikss249", "maikss250", "maikss275", "maikss276", "maikss278", "maiknuc10"], "ss-neonatology": ["maikss9", "maikss49", "maikss50", "maikss96", "maikss390", "maikss391", "maikss392", "maikss442"], "ss-paediatric-cardiology": ["maikss10", "maikss37", "maikss38", "maikss90", "maikss399", "maikss400"], "ss-paediatric-neurology": ["maikss11", "maikss39", "maikss40", "maikss91", "maikss409", "maikss410", "maikss445", "maiknuc10"], "ss-paediatric-nephrology": ["maikss12", "maikss41", "maikss42", "maikss92", "maikss407", "maikss408", "maiknuc10"], "ss-paediatric-gastroenterology": ["maikss13", "maikss43", "maikss44", "maikss93", "maikss403", "maikss404", "maiknuc10"], "ss-paediatric-hepatology": ["maikss14", "maikss45", "maikss46", "maikss94", "maikss405", "maikss406", "maikss444", "maiknuc10"], "ss-paediatric-oncology": ["maikss15", "maikss47", "maikss48", "maikss95", "maikss411", "maikss412", "maikss446", "maikss447", "maiknuc10"], "ss-paediatric-critical-care": ["maikss16", "maikss35", "maikss36", "maikss89", "maikss401", "maikss402", "maikss443", "maiknuc10", "maiknuc11"], "ss-gynaecological-oncology": ["maikss17", "maikss69", "maikss77", "maikss367", "maikss368", "maikss439"], "ss-reproductive-medicine": ["maikss18", "maikss70", "maikss78", "maikss428", "maikss429", "maikss449", "maiknuc11"], "ss-hand-surgery": ["maikss19", "maikss71", "maikss79", "maikss264", "maikss265", "maikss266", "maikss267", "maikss268", "maikss269", "maikss270", "maikss271", "maiknuc11"], "ss-paediatric-orthopaedics": ["maikss20", "maikss72", "maikss80", "maikss413", "maikss414", "maikss448", "maiknuc11"], "ss-cardiac-anaesthesia": ["maikss21", "maikss65", "maikss73", "maikss300", "maikss301", "maikss346", "maiknuc11"], "ss-neuroanaesthesia": ["maikss22", "maikss66", "maikss74", "maikss393", "maikss394", "maiknuc11"], "ss-transplant-anaesthesia": ["maikss23", "maikss67", "maikss75", "maikss342", "maikss343", "maikss430", "maikss431", "maiknuc11"], "ss-paediatric-anaesthesia": ["maikss24", "maikss68", "maikss76", "maikss97", "maikss340", "maikss341", "maikss397", "maikss398", "maiknuc11"], "ss-head-neck-surgery": ["maikss25", "maikss63", "maikss64", "maikss100", "maikss376", "maikss377", "maikss440", "maiknuc11"], "ss-onco-pathology": ["maikss26", "maikss61", "maikss62", "maikss99", "maikss395", "maikss396", "maiknuc11"], "ss-virology": ["maikss27", "maikss59", "maikss60", "maikss98", "maikss344", "maikss345", "maikss432", "maiknuc11"], "ss-clinical-pharmacology": ["maikss28", "maikss51", "maikss52", "maikss101", "maikss105", "maikss106", "maikss107", "maiknuc11"], "ss-geriatric-mental-health": ["maikss29", "maikss53", "maikss54", "maikss102", "maikss108", "maikss109", "maikss110", "maiknuc11"], "ss-child-adolescent-psychiatry": ["maikss30", "maikss55", "maikss56", "maikss103", "maikss111", "maikss112", "maikss277"], "ss-ctvs": ["maikss5", "maikss31", "maikss57", "maikss58", "maikss87", "maikss104", "maikss251", "maikss252", "maikss253", "maiknuc10"], ophthalmology: ["maiktopic1", "maiknuc2"], biochemistry: ["maiktopic1", "maikbook1", "maiknuc1"], "ss-infectious-diseases": ["maiktopic1", "maik26", "maikfill0", "maikfill2", "maikss280", "maiknuc4", "maiknuc5"], "ss-medical-oncology": ["maik26", "maikfill6", "maiknuc4", "maiknuc5", "iniss1"], "ss-rheumatology-immunology": ["maik26", "maikfill6", "maikss279", "maiknuc4", "maiknuc5"], microbiology: ["maiktopic1", "maiknuc1"], "obstetrics-gynaecology": ["maiktopic1", "ck2", "gap1013b", "gap1013c", "maikbook2", "maiknuc2"], psychiatry: ["ck2", "gap1013f", "maiknuc2"], dermatology: ["gap1013f", "maikbook2", "maiknuc2"], physiology: ["maiktopic1", "maikbook1", "maiknuc2", "maiknuc1"], "mrcp-basic-science": ["maik18", "maik19", "maiknuc10"], "mrcp-cardiology": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-dermatology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-endocrinology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-gastroenterology": ["maik18", "maik19", "maikimg10", "maiknuc8", "maiknuc9"], "mrcp-geriatrics": ["maik18", "maik19", "maiknuc2", "maiknuc7", "maiknuc10"], "mrcp-haematology-oncology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-infectious-diseases": ["maik18", "maik19", "maiknuc5", "maiknuc10"], "mrcp-nephrology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-neurology": ["maik18", "maik19", "maikimg10", "maikfill6", "maiknuc8", "maiknuc9"], "mrcp-ophthalmology": ["maik18", "maik19", "maiknuc10"], "mrcp-pharmacology": ["maik18", "maik19", "gap1013d", "gap1013e", "maiknuc6", "maiknuc10"], "mrcp-psychiatry": ["maik18", "maik19", "maiknuc10"], "mrcp-respiratory": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-rheumatology": ["maik18", "maik19", "maikimg10", "gap1013f", "maiknuc5", "maiknuc8", "maiknuc9", "maiknuc10"], "mrcp-statistics": ["maik18", "maik19", "maiknuc10"], "plab-biochemistry": ["maikfill1", "maiknuc13"], "plab-dermatology": ["maikfill1", "maikfill7", "gap1013f", "maiknuc13"], "mrcs-radiology": ["maikfill2", "maiknuc6"], "plab-physiology": ["maikfill3", "maikfill8", "maiknuc6"], "plab-psychiatry": ["maikfill4", "maikfill8", "maikfill9", "gap1013f", "maiknuc6"], "ss-general-medicine": ["maikfill5", "maiknuc2", "maiknuc3"], "mrcs-anaesthesia": ["maikfill6", "maiknuc6"], "mrcs-medicine": ["maikfill6", "maiknuc6"], "mrcs-pharmacology": ["maikfill6", "maiknuc6"], "plab-pharmacology": ["maikfill6", "maiknuc6"], "plab-radiology": ["maikfill6", "maiknuc6"], "ss-neurology": ["maikfill6", "maikss282", "maikss283", "maiknuc3", "maiknuc4", "maiknuc12"], "ss-gastroenterology": ["maikss319", "maikss320", "maikss321", "maikss322", "maikss323", "maikss324", "maikss325", "maikss326", "maikss327", "maikss328", "maikss329", "maikss365", "maikss366", "maiknuc2", "maiknuc4"], "ss-haematology": ["maikss330", "maikss331", "maikss332", "maikss333", "maikss334", "maikss335", "maikss336", "maikss337", "maikss338", "maikss339", "maikss369", "maikss370", "maikss371", "maikss372", "maikss373", "maikss374", "maikss375", "maiknuc4"], "ss-hepatology": ["maikss378", "maikss379", "maikss380", "maikss381", "maikss382", "maikss383", "maikss384", "maikss385", "maikss386", "maikss387", "maikss388", "maikss389", "maikss441", "maiknuc4"], "forensic-medicine": ["maiknuc1"], "ent": ["maiknuc2"], "orthopaedics": ["maiknuc2"], "mrcs-anatomy": ["maiknuc6"], "mrcs-orthopaedics": ["maiknuc6"], "mrcs-surgery": ["maiknuc6"], "plab-anaesthesia": ["maiknuc6"], "plab-anatomy": ["maiknuc6"], "plab-community-medicine": ["maiknuc6"], "plab-medicine": ["maiknuc6"], "plab-microbiology": ["maiknuc6"], "plab-ophthalmology": ["maiknuc6"], "plab-pathology": ["maiknuc6"], "plab-surgery": ["maiknuc6"], "ss-radiology": ["maiknuc14"]};
+  var OVERLAYS = G.SMD_PREP_OVERLAYS || { anatomy: ["maikpearl1", "maikbook1", "maiknuc2", "maiknuc1"], radiology: ["radnotes3", "radmax7", "maiktopic1", "maikir", "maikir2", "maiknuc2"], medicine: ["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], anaesthesia: ["gap1013a", "gap1013c", "maiknuc2"], pathology: ["maik1", "maiktopic1", "maikbook2", "maiknuc1"], pharmacology: ["maik1", "maiktopic1", "gap1013d", "gap1013e", "maiknuc1"], "ss-pulmonology": ["medcov4", "maik29", "maikfill4", "maikfill7", "maikss415", "maikss416", "maikss417", "maikss418", "maikss419", "maikss420", "maikss421", "maikss422", "maikss423", "maikss424", "maikss425", "maikss426", "maikss427", "maiknuc5"], "ss-cardiology": ["maik29", "maikfill1", "maikss347", "maikss348", "maikss349", "maikss350", "maikss351", "maikss352", "maikss353", "maiknuc3"], "ss-critical-care": ["maik29", "maikfill2", "maikss354", "maikss355", "maikss356", "maikss357", "maikss358", "maikss359", "maikss360", "maikss361", "maikss362", "maiknuc2", "maiknuc5"], "ss-endocrinology": ["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9", "maikss302", "maikss303", "maikss304", "maikss305", "maikss306", "maikss307", "maikss308", "maikss309", "maikss310", "maikss311", "maikss312", "maikss313", "maikss314", "maikss315", "maikss316", "maikss317", "maikss318", "maikss363", "maikss364", "maiknuc2", "maiknuc4"], "ss-nephrology": ["maik29", "maikfill2", "maikss281", "maiknuc4"], "adult-health-medicine": ["maik20", "maikfill2", "maiknuc6", "maiknuc7"], "adult-health-surgery": ["maik20", "maik21", "maikfill4", "maikfill8", "maikfill9", "maiknuc7"], "child-health": ["maik21", "maik22", "maik28", "maik29", "maikfill6", "maiknuc7"], "womens-health": ["maik21", "maikfill3", "maikfill7", "maiknuc7"], "mental-health": ["maik22", "maik28", "maikfill5", "maiknuc7"], "population-health-and-ethics": ["maik22", "maikfill5", "maiknuc7"], "mcc-acute-care": ["maik23", "maik27", "maikfill3", "maikfill8", "maikfill9", "maiknuc6", "maiknuc7", "maiknuc8"], "mcc-chronic-care": ["maik23", "maik24", "maik27", "maikfill1", "maikfill7", "maiknuc13"], "mcc-health-promotion": ["maik24", "maik25", "maik27", "maikfill4", "maikfill7", "maiknuc8"], "mcc-professional-behaviours": ["maik25", "maik27", "maikfill1", "maikfill7", "maiknuc8"], "community-medicine": ["maiktopic1", "ck2", "gap1013e", "maiknuc1", "maiknuc2"], paediatrics: ["maiktopic1", "ck2", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], surgery: ["maiktopic1", "ck2", "gap1013c", "maikbook1", "maiknuc2"], "ss-biostatistics": ["maiktopic1", "maikss433", "maikss434", "maikss435", "maikss436", "maikss437", "maikss438", "maiknuc5"], "ss-surgical-oncology": ["maikss4", "maikss88", "maikss211", "maikss212", "maikss213", "maikss214", "maikss215", "maikss216", "maikss217", "maiknuc10"], "ss-neurosurgery": ["maikss3", "maikss272", "maiknuc10"], "ss-urology": ["maikss2", "maikss273", "maikss274", "maiknuc10"], "ss-general-surgery": ["maikss1", "maiknuc10"], "ss-paediatric-surgery": ["maikss6", "maikss34", "maikss85", "maikss86", "maikss254", "maikss255", "maikss256", "maikss257", "maikss258"], "ss-plastic-surgery": ["maikss7", "maikss33", "maikss83", "maikss84", "maikss259", "maikss260", "maikss261", "maikss262", "maikss263", "maiknuc10"], "ss-vascular-surgery": ["maikss8", "maikss32", "maikss81", "maikss82", "maikss246", "maikss247", "maikss248", "maikss249", "maikss250", "maikss275", "maikss276", "maikss278", "maiknuc10"], "ss-neonatology": ["maikss9", "maikss49", "maikss50", "maikss96", "maikss390", "maikss391", "maikss392", "maikss442"], "ss-paediatric-cardiology": ["maikss10", "maikss37", "maikss38", "maikss90", "maikss399", "maikss400"], "ss-paediatric-neurology": ["maikss11", "maikss39", "maikss40", "maikss91", "maikss409", "maikss410", "maikss445", "maiknuc10"], "ss-paediatric-nephrology": ["maikss12", "maikss41", "maikss42", "maikss92", "maikss407", "maikss408", "maiknuc10"], "ss-paediatric-gastroenterology": ["maikss13", "maikss43", "maikss44", "maikss93", "maikss403", "maikss404", "maiknuc10"], "ss-paediatric-hepatology": ["maikss14", "maikss45", "maikss46", "maikss94", "maikss405", "maikss406", "maikss444", "maiknuc10"], "ss-paediatric-oncology": ["maikss15", "maikss47", "maikss48", "maikss95", "maikss411", "maikss412", "maikss446", "maikss447", "maiknuc10"], "ss-paediatric-critical-care": ["maikss16", "maikss35", "maikss36", "maikss89", "maikss401", "maikss402", "maikss443", "maiknuc10", "maiknuc11"], "ss-gynaecological-oncology": ["maikss17", "maikss69", "maikss77", "maikss367", "maikss368", "maikss439"], "ss-reproductive-medicine": ["maikss18", "maikss70", "maikss78", "maikss428", "maikss429", "maikss449", "maiknuc11"], "ss-hand-surgery": ["maikss19", "maikss71", "maikss79", "maikss264", "maikss265", "maikss266", "maikss267", "maikss268", "maikss269", "maikss270", "maikss271", "maiknuc11"], "ss-paediatric-orthopaedics": ["maikss20", "maikss72", "maikss80", "maikss413", "maikss414", "maikss448", "maiknuc11"], "ss-cardiac-anaesthesia": ["maikss21", "maikss65", "maikss73", "maikss300", "maikss301", "maikss346", "maiknuc11"], "ss-neuroanaesthesia": ["maikss22", "maikss66", "maikss74", "maikss393", "maikss394", "maiknuc11"], "ss-transplant-anaesthesia": ["maikss23", "maikss67", "maikss75", "maikss342", "maikss343", "maikss430", "maikss431", "maiknuc11"], "ss-paediatric-anaesthesia": ["maikss24", "maikss68", "maikss76", "maikss97", "maikss340", "maikss341", "maikss397", "maikss398", "maiknuc11"], "ss-head-neck-surgery": ["maikss25", "maikss63", "maikss64", "maikss100", "maikss376", "maikss377", "maikss440", "maiknuc11"], "ss-onco-pathology": ["maikss26", "maikss61", "maikss62", "maikss99", "maikss395", "maikss396", "maiknuc11"], "ss-virology": ["maikss27", "maikss59", "maikss60", "maikss98", "maikss344", "maikss345", "maikss432", "maiknuc11"], "ss-clinical-pharmacology": ["maikss28", "maikss51", "maikss52", "maikss101", "maikss105", "maikss106", "maikss107", "maiknuc11"], "ss-geriatric-mental-health": ["maikss29", "maikss53", "maikss54", "maikss102", "maikss108", "maikss109", "maikss110", "maiknuc11"], "ss-child-adolescent-psychiatry": ["maikss30", "maikss55", "maikss56", "maikss103", "maikss111", "maikss112", "maikss277"], "ss-ctvs": ["maikss5", "maikss31", "maikss57", "maikss58", "maikss87", "maikss104", "maikss251", "maikss252", "maikss253", "maiknuc10"], ophthalmology: ["maiktopic1", "maiknuc2"], biochemistry: ["maiktopic1", "maikbook1", "maiknuc1"], "ss-infectious-diseases": ["maiktopic1", "maik26", "maikfill0", "maikfill2", "maikss280", "maiknuc4", "maiknuc5"], "ss-medical-oncology": ["maik26", "maikfill6", "maiknuc4", "maiknuc5", "iniss1"], "ss-rheumatology-immunology": ["maik26", "maikfill6", "maikss279", "maiknuc4", "maiknuc5"], microbiology: ["maiktopic1", "maiknuc1"], "obstetrics-gynaecology": ["maiktopic1", "ck2", "gap1013b", "gap1013c", "maiknuc2"], psychiatry: ["ck2", "gap1013f", "maiknuc2"], dermatology: ["gap1013f", "maikbook2", "maiknuc2"], physiology: ["maiktopic1", "maikbook1", "maiknuc2", "maiknuc1"], "mrcp-basic-science": ["maik18", "maik19", "maiknuc10"], "mrcp-cardiology": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-dermatology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-endocrinology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-gastroenterology": ["maik18", "maik19", "maikimg10", "maiknuc8", "maiknuc9"], "mrcp-geriatrics": ["maik18", "maik19", "maiknuc2", "maiknuc7", "maiknuc10"], "mrcp-haematology-oncology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-infectious-diseases": ["maik18", "maik19", "maiknuc5", "maiknuc10"], "mrcp-nephrology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-neurology": ["maik18", "maik19", "maikimg10", "maikfill6", "maiknuc8", "maiknuc9"], "mrcp-ophthalmology": ["maik18", "maik19", "maiknuc10"], "mrcp-pharmacology": ["maik18", "maik19", "gap1013d", "gap1013e", "maiknuc6", "maiknuc10"], "mrcp-psychiatry": ["maik18", "maik19", "maiknuc10"], "mrcp-respiratory": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-rheumatology": ["maik18", "maik19", "maikimg10", "gap1013f", "maiknuc5", "maiknuc8", "maiknuc9", "maiknuc10"], "mrcp-statistics": ["maik18", "maik19", "maiknuc10"], "plab-biochemistry": ["maikfill1", "maiknuc13"], "plab-dermatology": ["maikfill1", "maikfill7", "gap1013f", "maiknuc13"], "mrcs-radiology": ["maikfill2", "maiknuc6"], "plab-physiology": ["maikfill3", "maikfill8", "maiknuc6"], "plab-psychiatry": ["maikfill4", "maikfill8", "maikfill9", "gap1013f", "maiknuc6"], "ss-general-medicine": ["maikfill5", "maiknuc2", "maiknuc3"], "mrcs-anaesthesia": ["maikfill6", "maiknuc6"], "mrcs-medicine": ["maikfill6", "maiknuc6"], "mrcs-pharmacology": ["maikfill6", "maiknuc6"], "plab-pharmacology": ["maikfill6", "maiknuc6"], "plab-radiology": ["maikfill6", "maiknuc6"], "ss-neurology": ["maikfill6", "maikss282", "maikss283", "maiknuc3", "maiknuc4", "maiknuc12"], "ss-gastroenterology": ["maikss319", "maikss320", "maikss321", "maikss322", "maikss323", "maikss324", "maikss325", "maikss326", "maikss327", "maikss328", "maikss329", "maikss365", "maikss366", "maiknuc2", "maiknuc4"], "ss-haematology": ["maikss330", "maikss331", "maikss332", "maikss333", "maikss334", "maikss335", "maikss336", "maikss337", "maikss338", "maikss339", "maikss369", "maikss370", "maikss371", "maikss372", "maikss373", "maikss374", "maikss375", "maiknuc4"], "ss-hepatology": ["maikss378", "maikss379", "maikss380", "maikss381", "maikss382", "maikss383", "maikss384", "maikss385", "maikss386", "maikss387", "maikss388", "maikss389", "maikss441", "maiknuc4"], "forensic-medicine": ["maiknuc1"], "ent": ["maiknuc2"], "orthopaedics": ["maiknuc2"], "mrcs-anatomy": ["maiknuc6"], "mrcs-orthopaedics": ["maiknuc6"], "mrcs-surgery": ["maiknuc6"], "plab-anaesthesia": ["maiknuc6"], "plab-anatomy": ["maiknuc6"], "plab-community-medicine": ["maiknuc6"], "plab-medicine": ["maiknuc6"], "plab-microbiology": ["maiknuc6"], "plab-ophthalmology": ["maiknuc6"], "plab-pathology": ["maiknuc6"], "plab-surgery": ["maiknuc6"], "ss-radiology": ["maiknuc14"]};
 
   /* MaiK overlays: generic discovery of published waves (maik1, maik2, ...) so later waves need NO app code changes.
      Pointer: overlay/maik/index.json (Cache-Control: max-age=300) -> manifest: "manifest-<hash>.json" (immutable, cached in IndexedDB).
@@ -1482,6 +1537,7 @@
     // The same screen again (an answer, a tag, a filter, a toggle): patch it, so the body and every inner scroller keep
     // their place without being set back, and a pressed control stays the same node. A new screen is built afresh.
     var inPlace = !ghost && old && st.pk && st.pk.key === key && st.pk.fn === top && (!live || live.d === 0), keep = inPlace ? D.activeElement : null;
+    if (!inPlace) clearResultFx();
     if (inPlace) patchHtml(root, html); else root.innerHTML = html;
     var nb = bodyOf(root);
     // Patched: its scroll position never changed (and is not read here: no forced layout). Unless a screen restored by
@@ -1512,6 +1568,7 @@
     try { if (G.PREP_TIDE) G.PREP_TIDE.sync(root); } catch (e) {}
     try { if (G.PREP_NAV) G.PREP_NAV.sync(root); } catch (e) {}   // the floating tab bar (prep-nav.js)
     try { tableFit(root); } catch (e) {}
+    try { wireRedrawDom(root); } catch (e) {}
     // MaiK buddy (prep-buddy.js): stands in the corner of a practice set only, gone on every other screen.
     try { if (G.PREP_BUDDY) G.PREP_BUDDY.sync(top === renderRun ? st.run : null, HOST); } catch (e) {}
   }
@@ -1605,6 +1662,7 @@
     if (G.PREP_SETUP && G.PREP_SETUP.back()) return true;   // the practice setup sheet (prep-setup.js)
     // Arena: a sheet closes first; a live battle asks before it is left.
     if (G.PREP_ARENA && G.PREP_ARENA.back && G.PREP_ARENA.back()) return true;
+    if (G.PREP_COHORT && G.PREP_COHORT.back && G.PREP_COHORT.back()) return true;
     if (G.STUDY && G.STUDY.back()) return true;
     if (G.PREP_FLASH && G.PREP_FLASH.back()) return true;
     // Lessons: a zoomed image closes first; leaving the reader stops the narration.
@@ -1649,6 +1707,10 @@
     // The lesson voice (Phonon 31M) loads the moment PrepNucleus opens, so a lesson's Play speaks at once (owner 2026-11-14).
     try { if (G.PREP_LESSONS && G.PREP_LESSONS.warmVoice) G.PREP_LESSONS.warmVoice(); } catch (e) {}
     root.addEventListener("click", onClick);
+    root.addEventListener("contextmenu", function (e) {
+      var t = e && e.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".pn-rfig, .pn-vimg, .pn-zoom")))) e.preventDefault();
+    });
     root.addEventListener("error", function (e) {
       var t = e && e.target;
       if (t && t.tagName === "IMG" && G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.resignImg) G.PREP_BANK_CLIENT.resignImg(t);
@@ -1722,6 +1784,7 @@
   function close() {
     try { if (G.PREP_STARTUP && G.PREP_STARTUP.abort) G.PREP_STARTUP.abort(); } catch (e) {}
     stopTimer();
+    clearResultFx();
     try { if (G.PREP_TOOLS) G.PREP_TOOLS.flush(); } catch (e) {}
     try { if (G.PREP_PLAY) G.PREP_PLAY.leave(); } catch (e) {}
     try { if (G.PREP_FOCUS) G.PREP_FOCUS.leave(); } catch (e) {}
@@ -1729,6 +1792,7 @@
     try { if (G.PREP_SOUND) G.PREP_SOUND.leave(); } catch (e) {}
     try { if (G.PREP_MEDIGRAM) G.PREP_MEDIGRAM.leave(); } catch (e) {}
     try { if (G.PREP_ARENA && G.PREP_ARENA.leave) G.PREP_ARENA.leave(); } catch (e) {}
+    try { if (G.PREP_COHORT && G.PREP_COHORT.leave) G.PREP_COHORT.leave(); } catch (e) {}
     try { if (G.PREP_LESSONS) G.PREP_LESSONS.leave(); } catch (e) {}
     try { if (G.PREP_PYQ) G.PREP_PYQ.leave(); } catch (e) {}
     try { if (G.PREP_RAD) G.PREP_RAD.leave(); } catch (e) {}
@@ -1973,7 +2037,7 @@
       seg += '<i class="ky-g-' + k + '" style="flex-grow:' + n + '"></i>';
       leg += '<li><i class="ky-g-' + k + '"></i><span>' + n + " " + esc(IN.GRID_LABEL[k].toLowerCase()) + "</span></li>";
     });
-    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid pn-fills" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
+    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
       (an.grid.right + an.grid.wrong === an.answered ? '<p class="ky-note">You did not tap how sure you were. Tag questions to see confident errors and lucky guesses.</p>' : "") + "</div>";
     // 2. Weak by question type, this set with the all-time tick.
     var rows = IN.ASPECTS.filter(function (a) { return an.types[a.id].n; }).map(function (a) { var t = an.types[a.id]; return { a: a, t: t, acc: t.ok / t.n }; });
@@ -2003,7 +2067,7 @@
     // 6. Where to revise first (topic) and the one optional AI button.
     var view = coachView(s, coachExam(s)), first = null;
     view.topics.forEach(function (x) { if (!first && x.group !== "fresh" && x.group !== "ready") first = x; });
-    if (first) h += '<p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p>";
+    if (first) h += '<div class="ky-card ky-revise"><p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p></div>";
     if (G.PREP_ASK && an.fix.length) h += askBtn("kypattern", "Explain my pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
   }
@@ -2175,9 +2239,11 @@
       // Secondary: streak, today and level (prep-plan.js), then the student's own pages and settings.
       (G.PREP_PLAN && G.PREP_PLAN.progressHtml ? G.PREP_PLAN.progressHtml(HOST) : '<h2 class="pn-h">You</h2>') +
       (you ? '<div class="pn-group pn-you">' + you + "</div>" : "") +
+      (G.PREP_COHORT && G.PREP_COHORT.enabled() ? '<div id="pnCohortHome">' + G.PREP_COHORT.homeHtml(HOST) + "</div>" : "") +
       (arena ? '<h2 class="pn-h">Compete</h2><div id="pnCompete">' + G.PREP_ARENA.homeHtml(HOST) + "</div>" : "") +
       (G.PrepPro ? G.PrepPro.homeHtml(HOST) : "") +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
+    if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
     if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
@@ -2311,6 +2377,7 @@
       (G.PREP_QGEN && G.PREP_QGEN.isOwner() ? row("g-author", ico("gear"), "Author", "Owner only: write, check and stage new questions") : "") + "</div>" +
       '<h2 class="pn-sec">You</h2><div class="pn-group">' +
       (G.PREP_ARENA ? row("a-stats", ico("stats"), "My stats", "Accuracy by subject, the last 30 days, share your progress") : "") +
+      (G.PREP_COHORT && G.PREP_COHORT.enabled() ? row("ch-open", ico("trophy"), "College batch", "Weekly batch leaderboard") : "") +
       row("bookmarks", ico("bm"), "Bookmarks", fmt(Object.keys(s.bm).length) + " saved") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
       (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) + G.PREP_TOOLS.dataRow(HOST) : "") +
@@ -2346,7 +2413,7 @@
       '<p><strong>Title:</strong> ' + esc(title) + '</p>' +
       '<p><strong>Author:</strong> ' + esc(author) + '</p>' +
       '<p><strong>Licence:</strong> ' + (licUrl ? '<a href="' + esc(licUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lic) + '</a>' : esc(lic)) + '</p>' +
-      (srcUrl ? '<p><strong>Source:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original source</a></p>' : '') +
+      (srcUrl ? '<p><strong>Reference:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original</a></p>' : '') +
       '</div>' +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="credit-close">Close</button></div>' +
       '</section>';
@@ -2532,7 +2599,20 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    // Option shuffle (prep-shuffle.js, smd_prep_shuffle default ON): items are cloned with permuted options, so
+    // scoring, review and records all read the one order the student saw. Custom runs shuffle too (phase 2):
+    // a custom submit that speaks stored indices unmaps at its seam (Arena events answersOf and key mapping),
+    // while Boss and Revenge compare shown answers with shown keys. A resumed saved session carries
+    // its seed back (opts.shufSeed, saved by sessPack) so its answers still point at the tapped options; a
+    // resume with no seed (saved before the shuffle existed) is not shuffled either.
+    var shufSeed = null;
+    if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled() && !(opts.resume && !opts.shufSeed)) {
+      var shufOwner = "";
+      try { shufOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+      shufSeed = String(opts.shufSeed || (shufOwner + ":" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)));
+      items = G.PREP_SHUFFLE.shuffleItems(items, shufSeed);
+    }
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null, shufSeed: shufSeed };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
@@ -2813,16 +2893,196 @@
   }
   /* The explanation under the answer: the key line and topic notes when the item has x, else its stored text (old "*"
      bullets made into a list), else a plain "not written yet" line. */
+  /* Redrawn clinical figures (smd_redraw_figs flag): lazy-loaded once from redraw-figures-links.json
+     and shared across PrepNucleus MCQs, Lessons, and Flashcards via HOST. */
+  var rfData = null, rfP = null;
+  var RF_ZOOM_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>';
+  function redrawFigsOn() {
+    try {
+      if (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.redrawFigsOn === "function") return !!G.SMD_IMGLIB.redrawFigsOn();
+      var q = (G.location && G.location.search ? String(G.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (G.SMD_FLAGS && typeof G.SMD_FLAGS.isOn === "function") return !!G.SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") !== "0");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (rfData) return Promise.resolve(rfData);
+    if (rfP) return rfP;
+    var p = (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.loadRedrawLinks === "function")
+      ? G.SMD_IMGLIB.loadRedrawLinks()
+      : (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON
+          ? G.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : (G.fetch ? G.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r || !r.ok) throw new Error(r && r.status); return r.json(); }) : Promise.resolve(null)));
+    rfP = Promise.resolve(p).then(function (d) { rfData = d; return d; }).catch(function () { rfP = null; return null; });
+    return rfP;
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (!s) return "";
+    if (G.KBFigure && G.KBFigure.apiUrl) return G.KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && G.SMD_API_BASE) s = G.SMD_API_BASE + s;
+    if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) return G.PREP_BANK_CLIENT.signImageUrl(s);
+    return s;
+  }
+  function redrawFigsHtml(figs, actName, extraCls) {
+    if (!figs || !figs.length) return "";
+    var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 2).map(function (f) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      return '<figure class="pn-vfig pn-rfig' + cls + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
+        '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
+        (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
+        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></span></figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function rankFigsByText(figs, text) {
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 2) : [];
+    var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
+    for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
+    var scored = figs.map(function (f, idx) {
+      var hay = String((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), sc = 0;
+      for (var j = 0; j < hay.length; j++) if (set[hay[j]]) sc++;
+      return { f: f, sc: sc, idx: idx };
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+    return scored.slice(0, 2).map(function (x) { return x.f; });
+  }
+  function wireRedrawImgs(scope) {
+    if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
+  }
+  function openRedrawZoom(btn) {
+    if (!btn) return false;
+    var im = btn.querySelector ? btn.querySelector("img") : null;
+    var cur = im && im.currentSrc ? im.currentSrc : "";
+    var attr = im ? (im.getAttribute("src") || "") : "";
+    var live = cur || (attr && attr.charAt(0) !== "#" && attr.indexOf("data:image/gif") !== 0 ? attr : "");
+    var raw = live || (im && im.getAttribute("data-kb-src")) || btn.getAttribute("data-u") || "";
+    var src = redrawSrcUrl(raw);
+    if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
+    var cap = btn.getAttribute("data-cap") || "";
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: btn });
+    var fig = null;
+    if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
+    return false;
+  }
+  function rfKbOf(it) {
+    if (!it) return "";
+    if (it.kb) return String(it.kb);
+    var x = it.x;
+    if (!x) return "";
+    if (x.kb) return String(x.kb);
+    var l = x.links;
+    if (!l) return "";
+    if (l.kb) return Array.isArray(l.kb) ? String(l.kb[0] || "") : String(l.kb);
+    if (l.kb_ids && l.kb_ids.length) return String(l.kb_ids[0] || "");
+    return "";
+  }
+  function rfNormWords(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'"]/g, "")
+      .replace(/oedema/g, "edema").replace(/anaemia/g, "anemia").replace(/diarrhoea/g, "diarrhea")
+      .replace(/tumour/g, "tumor").replace(/labour/g, "labor").replace(/ae/g, "e").replace(/oe/g, "e")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map(function (w) {
+        if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+        if (w.length > 4 && /[^s]s$/.test(w) && !/(?:is|us|os)$/.test(w)) return w.slice(0, -1);
+        return w;
+      });
+  }
+  var RF_STOP = { and: 1, or: 1, of: 1, in: 1, the: 1, a: 1, an: 1, to: 1, for: 1, with: 1, on: 1, by: 1, from: 1, at: 1, as: 1, is: 1, are: 1, type: 1, sign: 1, cause: 1, stage: 1, feature: 1, symptom: 1, patient: 1, clinical: 1, management: 1, treatment: 1, diagnosis: 1 };
+  function rfMatchPyqFigs(hint) {
+    if (!rfData || !rfData.figures || !hint) return [];
+    var ws = rfNormWords(hint), set = {}, i;
+    for (i = 0; i < ws.length; i++) if (ws[i].length > 2 && !RF_STOP[ws[i]]) set[ws[i]] = 1;
+    var hNorm = ws.join(" ");
+    var isPreg = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(hNorm);
+    var isCan = /\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(hNorm);
+    var scored = [], ids = Object.keys(rfData.figures);
+    for (i = 0; i < ids.length; i++) {
+      var f = rfData.figures[ids[i]];
+      if (!f || !f.tg || !f.tg.length) continue;
+      var tNorm = rfNormWords(f.t).join(" ");
+      if (!isPreg && /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(tNorm)) continue;
+      if (isCan && !/\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(tNorm + " " + rfNormWords((f.tg || []).join(" ")).join(" "))) continue;
+      var best = 0;
+      for (var ti = 0; ti < f.tg.length; ti++) {
+        var tws = rfNormWords(f.tg[ti]).filter(function (w) { return w.length > 2 && !RF_STOP[w]; });
+        if (tws.length < 2) continue;
+        var allHit = true;
+        for (var j = 0; j < tws.length; j++) if (!set[tws[j]]) { allHit = false; break; }
+        if (allHit) {
+          var sc = tws.length * 10 + (ti <= 1 ? 4 : 0);
+          if (sc > best) best = sc;
+        }
+      }
+      if (!best) continue;
+      var titleWs = rfNormWords(f.t).filter(function (w) { return w.length > 3 && !RF_STOP[w] && set[w]; });
+      if (!titleWs.length) continue;
+      scored.push({ f: f, sc: best + titleWs.length * 3 });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 2).map(function (x) { return x.f; });
+  }
+  function mcqRedrawFigs(mid, hint, kbId, isPyq) {
+    if (!rfData || !rfData.figures) return [];
+    var ids = (mid && mid !== "pyq" && rfData.modules && rfData.modules[mid]) || null;
+    if ((!ids || !ids.length) && kbId && rfData.kb && rfData.kb[kbId]) ids = rfData.kb[kbId];
+    if (ids && ids.length) {
+      var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
+      return rankFigsByText(list, hint);
+    }
+    if (isPyq || mid === "pyq") return rfMatchPyqFigs(hint);
+    return [];
+  }
+  function mcqRedrawSlot(it, xo, why) {
+    if (!redrawFigsOn()) return "";
+    var mid = (it && (it._m || it.t)) || "", kbId = rfKbOf(it), isPyq = !!(it && it._py);
+    if (!mid && !kbId && !isPyq) return "";
+    var hint = String((it && (it.topic || it.dom)) || "") + " " + String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
+    if (rfData) {
+      var figs = mcqRedrawFigs(mid, hint, kbId, isPyq);
+      return figs.length ? redrawFigsHtml(figs, "rfig-zoom", "pn-xfig") : "";
+    }
+    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-kb="' + esc(kbId) + '" data-rf-py="' + (isPyq ? "1" : "") + '" data-rf-q="' + esc(hint.slice(0, 320)) + '"></div>';
+  }
+  function wireRedrawDom(scope) {
+    if (!scope || !redrawFigsOn()) return;
+    wireRedrawImgs(scope);
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".pn-rfig-slot[data-rf-m]") : [];
+    if (!slots || !slots.length) return;
+    loadRedrawLinks().then(function () {
+      if (!rfData) return;
+      for (var i = 0; i < slots.length; i++) {
+        var sl = slots[i];
+        if (!sl.isConnected || sl.getAttribute("data-rf-done")) continue;
+        sl.setAttribute("data-rf-done", "1");
+        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"), sl.getAttribute("data-rf-kb"), sl.getAttribute("data-rf-py") === "1");
+        if (figs.length) {
+          sl.innerHTML = redrawFigsHtml(figs, "rfig-zoom", "pn-xfig");
+          wireRedrawImgs(sl);
+        }
+      }
+    });
+  }
+
   function whyHtml(it, xo, why, L, chosen) {
     // images placed in the explanation (imgPlace "exp") follow the notes, with the same tap to enlarge
     var fig = G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST, "exp") : "";
-    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
-    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig;
-    if (fig) return "<h3>Explanation</h3>" + fig;
+    var rfig = mcqRedrawSlot(it, xo, why);
+    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + rfig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
+    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig + rfig;
+    if (fig) return "<h3>Explanation</h3>" + fig + rfig;
     // Nothing stored: MaiK writes one (autoExplain, /api/prep/explain), and the block fills in when it arrives.
-    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>';
+    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>' + rfig;
     if (autoExplain(it) && explainOf(it).x) return whyHtml(it, explainOf(it), "", L, chosen);
-    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>";
+    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>" + rfig;
   }
   /* Auto explanations (owner 2026-11-20: "I shouldnt see a single mcq without explanation"). An item with no exp, x, r
      or figure gets one written once by claude-haiku-5-5 on the server and kept there for every phone; this phone keeps
@@ -2891,6 +3151,7 @@
         return "<li" + (j === ch ? ' class="mine"' : "") + '><span class="pn-l">' + L[j] + "</span><p><small>" + (j === ch ? "Your pick: " : "") + lfOpt(it.o[j]) + "</small><span>" + xfInline(rs[j], it) + "</span></p></li>";
       }).join("") + "</ul>" : "") + pearlHtml(it, xo) + "</div>";
     }
+    try { wireRedrawDom(root); } catch (e) {}
   }
   /* One figure, every place it helps (fig-viewer.js registry): after the explanation, a "How it works" button when the question
      names a drug or class that has an interactive figure. A link only; the answer flow is unchanged. */
@@ -3312,8 +3573,11 @@
   }
   function record(it, chosen, cap) {
     var s = load(), ok = chosen === it.a, td = today(), dk = deckKey(it._m || it.t);
+    // Shuffled clones speak shown indices here; the confusion matrix and the anonymous statistics are
+    // keyed by stored order, so both unmap (identity when the item was never shuffled). ok stays as compared.
+    var storedA = it._a0 != null ? it._a0 : it.a, storedCh = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, chosen) : chosen;
     C.review(s, dk, it.id, C.gradeFor(ok), td);
-    C.recordAnswer(s, dk, String(it.a), String(chosen));
+    C.recordAnswer(s, dk, String(storedA), String(storedCh));
     if (G.PrepPro) G.PrepPro.use("questions", { items: [it] });
     var ms = s.mod[it._m || it.t] || (s.mod[it._m || it.t] = { t: 0, ok: 0 });
     ms.t++; if (ok) ms.ok++; ms.last = td;
@@ -3333,7 +3597,8 @@
       var P = cf === "confused" && pr && ASSESS && ASSESS.cleanPair ? ASSESS.cleanPair(pr, (it.o || []).length || 4) : null;
       if (P) {
         if (!s.coach_pairs) s.coach_pairs = {};
-        CO.notePair(s.coach_pairs, tk, { q: it.id, a: P[0], b: P[1], ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
+        var pA = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[0]) : P[0], pB = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[1]) : P[1];
+        CO.notePair(s.coach_pairs, tk, { q: it.id, a: pA, b: pB, ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
       }
     }
     if (chosen >= 0 && insightOn()) G.PREP_INSIGHT.noteAnswer(s, it, ok, cf, td);
@@ -3343,11 +3608,13 @@
     if (G.PREP_NUDGES) G.PREP_NUDGES.studied();
     if (G.PREP_NATIVE) G.PREP_NATIVE.changed();
     // Anonymous practice statistics (prep-tools.js, opt-in); a Tests 2 attempt sends its own from prep-tests.js.
-    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, chosen, msT, s.exam);
+    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, storedCh, msT, s.exam);
     // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
     if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
     // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
     if (G.PREP_FOCUS && chosen >= 0) G.PREP_FOCUS.noteAnswer(it, ok);
+    // College cohort (prep-cohort.js, opt-in): per-day answered/correct counts for weekly batch board.
+    if (G.PREP_COHORT && chosen >= 0 && G.PREP_COHORT.noteAnswer) G.PREP_COHORT.noteAnswer(s, ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -3386,6 +3653,7 @@
     if (r.custom) return r.custom.submit(r);
     if (r.qc) qcPause(r.qc, pnow());
     if (r.mode === "exam") r.items.forEach(function (it, i) { if (it._gone) return; var cf = r.conf && r.conf[i], cp = r.confPair && r.confPair[i], cm = (r.ms || [])[i] || 0; if (r.ans[i] >= 0) record(it, r.ans[i], { conf: cf, pair: cp, ms: cm }); else record(it, -1, cf); });
+    if (r.xp0 != null && !r.norec && !r.custom && !r.saved) r.xp1 = xpOfStore(load());
     // IQoach: each attempted topic's next review, from its current group (fresh topics left alone).
     coachFileReviews(r);
     // Tests 2: the attempt record (prep-assess.js result), daily completion, the saved session cleared.
@@ -3565,7 +3833,16 @@
       var u = psUnpack(e, by);
       st.stack.pop();
       if (!u.items.length) { toast("The questions of this set did not load. Check the connection and try again."); return rerender(); }
-      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true,
+      // Reopening is a new viewing: shuffle afresh (phase 2) and map the stored answers into the shown order.
+      var psSeed = null;
+      if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) {
+        var psOwner = "";
+        try { psOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (err) {}
+        psSeed = psOwner + ":ps:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        u.items = G.PREP_SHUFFLE.shuffleItems(u.items, psSeed);
+        u.ans = u.ans.map(function (sa, i2) { return sa >= 0 ? G.PREP_SHUFFLE.mapIndex(u.items[i2], sa) : sa; });
+      }
+      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true, shufSeed: psSeed,
         qc: u.out.some(Boolean) ? { sec: 0, rem: [], out: u.out, on: -1, at: 0 } : null, cele: null, ml: "" };
       st.stack.push(renderRun); nav(1); renderRun();
     });
@@ -3578,22 +3855,469 @@
       return row("psopen", ico("clock"), esc(e.t) + " · " + dayMonth(e.c), e.n + (e.n === 1 ? " question" : " questions") + " · " + e.ok + " right · " + psExpiry(e), ' data-id="' + esc(x.id) + '"');
     }).join("") + "</div>";
   }
+  var resFxClean = null;
+  function clearResultFx() {
+    if (resFxClean) { try { resFxClean(); } catch (e) {} resFxClean = null; }
+  }
+  function odoRowY(row) {
+    return "translateY(-" + (row * 100 / 11).toFixed(4) + "%)";
+  }
+  function odometerHtml(ok) {
+    var digits = String(Math.max(0, Math.floor(Number(ok) || 0)));
+    var cols = "";
+    for (var i = 0; i < digits.length; i++) {
+      var d = Number(digits[i]);
+      var rows = "";
+      for (var k = 0; k <= 10; k++) rows += "<i>" + (k % 10) + "</i>";
+      cols += '<span class="pn-odo-d" data-target="' + d + '"><span class="pn-odo-col" style="transform:' + odoRowY(d) + '">' + rows + "</span></span>";
+    }
+    return '<span class="pn-odo" aria-hidden="true">' + cols + '</span><span class="pn-sr pn-big-n">' + digits + "</span>";
+  }
+  function verdictWordsHtml(text) {
+    return String(text || "").split(" ").map(function (w, i) {
+      return (i ? " " : "") + '<span class="pn-vw">' + esc(w) + "</span>";
+    }).join("");
+  }
+  function rewardHtml(rew) {
+    if (!rew) return "";
+    var xpPart = "";
+    if (rew.hasXp && rew.b1) {
+      var b1 = rew.b1;
+      var pctW = Math.max(0, Math.min(1, b1.p)).toFixed(4);
+      var xpLabel = rew.earned > 0 ? '<span class="pn-rew-xp" data-reward-xp="' + rew.earned + '">+' + rew.earned + " XP</span>" : "";
+      var lvUp = rew.leveledUp ? '<span class="pn-rew-lvlup">Level up</span>' : "";
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Level ' + b1.lv + " · " + esc(b1.rank) + "</span>" + lvUp +
+        '<span class="pn-rew-sub">' + fmt(b1.xp - b1.lo) + " / " + fmt(b1.hi - b1.lo) + " XP</span></div>" +
+        '<div class="pn-rew-badges">' + xpLabel +
+        (rew.streak > 0 ? '<span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + (rew.streak === 1 ? " day streak" : " day streak") + "</span>" : "") +
+        "</div></div>" +
+        '<span class="pn-rew-bar" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(b1.p * 100) + '"><i style="transform:scaleX(' + pctW + ')"></i></span>';
+    } else if (rew.streak > 0) {
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Study streak</span></div>' +
+        '<div class="pn-rew-badges"><span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + " day streak</span></div></div>";
+    }
+    return '<section class="pn-res-reward" aria-label="Session progress">' + xpPart + "</section>";
+  }
+  function initResultFx(r, pct, ok, fxOpts) {
+    clearResultFx();
+    if (!root) return;
+    if (reducedMo()) {
+      if (pct >= 90 && G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+      return;
+    }
+    var body = bodyOf(root), hero = root.querySelector(".pn-res-hero");
+    if (!body || !hero) return;
+    fxOpts = fxOpts || {};
+    var layout = fxOpts.layout || ringLayout(r.items, r.ans);
+    var reward = fxOpts.reward || null;
+    var total = r.items.length;
+    var alive = true, skipped = false, anims = [], timers = [], rafId = 0, io = null, burstEl = null, shimmerEl = null;
+    var ringEl = hero.querySelector(".pn-ring");
+    var segs = Array.prototype.slice.call(hero.querySelectorAll(".pn-rseg"));
+    var odoCols = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-col"));
+    var odoDigits = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-d"));
+    var bigN = hero.querySelector(".pn-big-n");
+    var pctN = hero.querySelector(".pn-pct-n");
+    var verdictWords = Array.prototype.slice.call(hero.querySelectorAll(".pn-res-verdict .pn-vw"));
+    var encEl = hero.querySelector(".pn-res-enc");
+    var figuresEl = hero.querySelector(".pn-res-stats");
+    var rewEl = body.querySelector(".pn-res-reward");
+    var rewBar = rewEl ? rewEl.querySelector(".pn-rew-bar > i") : null;
+    var rewLvlUp = rewEl ? rewEl.querySelector(".pn-rew-lvlup") : null;
+
+    var odoCur = 0, odoRows = odoCols.map(function () { return 0; });
+    var setOdo = function (val, instant) {
+      var v = Math.max(0, Math.min(ok, Math.floor(val)));
+      var str = String(v), len = odoCols.length;
+      while (str.length < len) str = "0" + str;
+      for (var i = 0; i < len; i++) {
+        var col = odoCols[i], dWrap = odoDigits[i], targetD = Number(str[i]);
+        var prevRow = odoRows[i];
+        var nextRow = targetD;
+        if (dWrap) {
+          var hideLeading = len > 1 && i === 0 && v < 10 && !instant;
+          dWrap.style.opacity = hideLeading ? "0" : "1";
+        }
+        if (instant) {
+          col.style.transition = "none";
+          col.style.transform = odoRowY(targetD);
+          odoRows[i] = targetD;
+        } else if (prevRow !== targetD) {
+          if (prevRow === 9 && targetD === 0) {
+            col.style.transition = "";
+            col.style.transform = odoRowY(10);
+            odoRows[i] = 10;
+          } else {
+            if (prevRow === 10) {
+              col.style.transition = "none";
+              col.style.transform = odoRowY(0);
+              void col.offsetHeight;
+            }
+            col.style.transition = "";
+            col.style.transform = odoRowY(nextRow);
+            odoRows[i] = nextRow;
+          }
+        }
+      }
+      odoCur = v;
+      if (bigN) bigN.textContent = String(v);
+    };
+
+    var snapCounters = function () {
+      setOdo(ok, true);
+      if (pctN) pctN.textContent = String(pct);
+    };
+
+    // Start odometer at 0 cleanly before the first segment lights up.
+    if (ok > 0 && odoCols.length) {
+      setOdo(0, true);
+      void hero.offsetWidth;
+      odoCols.forEach(function (c) { c.style.transition = ""; });
+    }
+    if (pctN && pct > 0) pctN.textContent = "0";
+
+    // Segment reveal: one by one in question order, ~70 ms apart, capped at 1.2 s total.
+    var ringMs = layout.ringMs || 260, stepMs = layout.stepMs || 0, segMs = layout.segMs || 160;
+    segs.forEach(function (seg, idx) {
+      if (!seg.animate) return;
+      try {
+        var sa = seg.animate([
+          { strokeDashoffset: "1", opacity: 0, offset: 0 },
+          { strokeDashoffset: "0.85", opacity: 1, offset: 0.14 },
+          { strokeDashoffset: "0", opacity: 1, offset: 1 }
+        ], { duration: segMs, delay: idx * stepMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(sa);
+      } catch (e) {}
+    });
+
+    // Verdict word-by-word spring settle (one overshoot max) right after ring completes.
+    var verdictBase = ringMs + 20;
+    verdictWords.forEach(function (w, idx) {
+      if (!w.animate) return;
+      try {
+        var wa = w.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(-2px)", offset: 0.72 },
+          { opacity: 1, transform: "translateY(0px)" }
+        ], { duration: 340, delay: verdictBase + idx * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(wa);
+      } catch (e) {}
+    });
+    var verdictEnd = verdictBase + Math.max(0, verdictWords.length - 1) * 55 + 340;
+    var subEl = hero.querySelector(".pn-res-sub");
+    if (subEl && subEl.animate) {
+      try {
+        anims.push(subEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 260, delay: ringMs + 80, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (encEl && encEl.animate) {
+      try {
+        anims.push(encEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 280, delay: ringMs + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (figuresEl && figuresEl.animate) {
+      try {
+        anims.push(figuresEl.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 300, delay: ringMs + 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+
+    // Reward strip slide-up and level bar fill from old to new value.
+    var rewDelay = Math.max(ringMs + 220, verdictEnd - 120);
+    if (rewEl && rewEl.animate) {
+      try {
+        anims.push(rewEl.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 360, delay: rewDelay, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+      if (rewBar && rewBar.animate && reward && reward.hasXp && reward.b0 && reward.b1) {
+        var p0 = Math.max(0, Math.min(1, reward.b0.p)).toFixed(4);
+        var p1 = Math.max(0, Math.min(1, reward.b1.p)).toFixed(4);
+        try {
+          if (reward.leveledUp) {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")", offset: 0 },
+              { transform: "scaleX(1)", offset: 0.42 },
+              { transform: "scaleX(0)", offset: 0.43 },
+              { transform: "scaleX(" + p1 + ")", offset: 1 }
+            ], { duration: 760, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            if (rewLvlUp && rewLvlUp.animate) {
+              anims.push(rewLvlUp.animate([
+                { opacity: 0, transform: "scale(0.9)" },
+                { opacity: 1, transform: "scale(1.04)", offset: 0.7 },
+                { opacity: 1, transform: "scale(1)" }
+              ], { duration: 360, delay: rewDelay + 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            }
+          } else {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")" },
+              { transform: "scaleX(" + p1 + ")" }
+            ], { duration: 520, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Rest of the page staggers in after the reward strip settles (~1.6s to ~2.35s).
+    var staggerStart = rewDelay + (rewEl ? 280 : 120);
+    var secs = Array.prototype.slice.call(body.children);
+    var secIdx = 0;
+    secs.forEach(function (sec) {
+      if (!sec || sec === hero || sec === rewEl || !sec.animate) return;
+      try {
+        var sa = sec.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 320, delay: staggerStart + Math.min(secIdx, 7) * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(sa);
+        secIdx++;
+      } catch (e) {}
+    });
+
+    // Celebration triggers on ring completion: 90%+ particle burst + success haptic; 100% shimmer sweep.
+    var burstFired = false;
+    var fireRingComplete = function () {
+      if (burstFired || !alive || skipped || !hero.isConnected) return;
+      burstFired = true;
+      snapCounters();
+      if (pct >= 90) {
+        if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+        if (ringEl) {
+          burstEl = D.createElement("div");
+          burstEl.className = "pn-res-burst";
+          burstEl.setAttribute("aria-hidden", "true");
+          burstEl.__pnKeep = true;
+          var dark = D.body.classList.contains("dark");
+          var cols = dark ? ["#42CDB5", "#7dd3a0", "#efc07b", "#e2f1ee"] : ["var(--pn-ok)", "var(--pn-pri)", "var(--pn-c-amber)", "#42CDB5"];
+          var count = 30, i, ang, r0, x0, y0, spd, vx, vy, g = 115, dur, dl, dot, kf, ts, t, x, y, sc, op;
+          for (i = 0; i < count; i++) {
+            ang = (i / count) * Math.PI * 2 + ((i % 3) - 1) * 0.11;
+            r0 = 72 + (i % 3) * 6;
+            x0 = Math.cos(ang) * r0;
+            y0 = Math.sin(ang) * r0;
+            spd = 48 + (i % 4) * 18;
+            vx = Math.cos(ang) * spd;
+            vy = Math.sin(ang) * spd - 26;
+            dur = 860 + (i % 4) * 60;
+            dl = (i % 5) * 18;
+            dot = D.createElement("i");
+            dot.className = "pn-res-dot" + (i % 3 === 0 ? " pn-res-tick" : "");
+            dot.style.background = cols[i % cols.length];
+            burstEl.appendChild(dot);
+            if (dot.animate) {
+              ts = [0, 0.16, 0.42, 0.72, 1];
+              kf = [];
+              for (var ti = 0; ti < ts.length; ti++) {
+                t = ts[ti];
+                x = (x0 + vx * t).toFixed(1);
+                y = (y0 + vy * t + 0.5 * g * t * t).toFixed(1);
+                sc = t < 0.2 ? 0.55 + t * 2.5 : 1.05 - t * 0.45;
+                op = t === 0 ? 0 : t <= 0.2 ? 1 : t <= 0.72 ? 0.85 : 0;
+                kf.push({ transform: "translate3d(" + x + "px," + y + "px,0) scale(" + sc.toFixed(2) + ") rotate(" + Math.round(ang * 57 + t * 90) + "deg)", opacity: op, offset: t });
+              }
+              try { anims.push(dot.animate(kf, { duration: dur, delay: dl, easing: "linear", fill: "both" })); } catch (e) {}
+            }
+          }
+          ringEl.appendChild(burstEl);
+          timers.push(G.setTimeout(function () {
+            if (burstEl && burstEl.parentNode) burstEl.parentNode.removeChild(burstEl);
+            burstEl = null;
+          }, 1150));
+        }
+      }
+      if (pct === 100) {
+        var bigEl = hero.querySelector(".pn-ring .pn-big");
+        if (bigEl) {
+          shimmerEl = D.createElement("span");
+          shimmerEl.className = "pn-res-shimmer";
+          shimmerEl.setAttribute("aria-hidden", "true");
+          bigEl.appendChild(shimmerEl);
+          if (shimmerEl.animate) {
+            try {
+              anims.push(shimmerEl.animate([
+                { transform: "translateX(-130%)", opacity: 0 },
+                { transform: "translateX(0%)", opacity: 0.75, offset: 0.45 },
+                { transform: "translateX(130%)", opacity: 0 }
+              ], { duration: 640, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            } catch (e) {}
+          }
+          timers.push(G.setTimeout(function () {
+            if (shimmerEl && shimmerEl.parentNode) shimmerEl.parentNode.removeChild(shimmerEl);
+            shimmerEl = null;
+          }, 680));
+        }
+      }
+    };
+
+    // Single rAF loop during the ring replay (<= 1.2s): updates odometer + % + throttled light haptic on right answers.
+    var revealedIdx = -1, runningOk = 0, lastBuzz = 0;
+    var t0 = G.performance && G.performance.now ? G.performance.now() : Date.now();
+    var segList = layout.segments || [];
+    (function tick() {
+      if (!alive || skipped || !hero.isConnected || !root || !root.isConnected) { rafId = 0; return; }
+      var now = G.performance && G.performance.now ? G.performance.now() : Date.now();
+      var elapsed = now - t0;
+      var targetIdx = stepMs > 0 ? Math.min(segList.length - 1, Math.floor(elapsed / stepMs)) : (segList.length ? 0 : -1);
+      if (targetIdx > revealedIdx) {
+        var buzzed = false;
+        while (revealedIdx < targetIdx) {
+          revealedIdx++;
+          if (segList[revealedIdx] && segList[revealedIdx].st === "ok") {
+            runningOk++;
+            if (!buzzed && now - lastBuzz >= 140) {
+              buzzed = true;
+              lastBuzz = now;
+              if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("light"); } catch (e) {} }
+            }
+          }
+        }
+        if (runningOk !== odoCur) setOdo(runningOk, false);
+        if (pctN) pctN.textContent = String(total ? Math.round((runningOk * 100) / total) : 0);
+      }
+      if (elapsed >= ringMs) {
+        rafId = 0;
+        fireRingComplete();
+        return;
+      }
+      rafId = G.requestAnimationFrame(tick);
+    })();
+
+    var iqTargets = Array.prototype.slice.call(body.querySelectorAll(".ky-ins .ky-grid, .ky-ins .ky-tb"));
+    if (iqTargets.length) {
+      var fillIq = function (el) {
+        if (!el || el.__pnIqDone) return;
+        el.__pnIqDone = 1;
+        el.classList.remove("pn-iq-wait");
+        var bars = Array.prototype.slice.call(el.children).filter(function (c) { return c.tagName === "I"; });
+        bars.forEach(function (barEl, idx) {
+          if (!barEl.animate) return;
+          try {
+            var ba = barEl.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+              { duration: 540, delay: idx * 50, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+            anims.push(ba);
+          } catch (e) {}
+        });
+      };
+      if (G.IntersectionObserver) {
+        iqTargets.forEach(function (el) { el.classList.add("pn-iq-wait"); });
+        io = new G.IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              if (io) io.unobserve(en.target);
+              fillIq(en.target);
+            }
+          });
+        }, { root: body, threshold: 0.15 });
+        iqTargets.forEach(function (el) { io.observe(el); });
+      } else {
+        iqTargets.forEach(fillIq);
+      }
+    }
+
+    var onSkip = null;
+    var unbindSkip = function () {
+      if (onSkip && root) {
+        root.removeEventListener("pointerdown", onSkip, true);
+        root.removeEventListener("click", onSkip, true);
+        onSkip = null;
+      }
+    };
+    var skipToEnd = function () {
+      if (!alive || skipped) return;
+      skipped = true;
+      unbindSkip();
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      anims.forEach(function (a) { try { a.finish(); } catch (e) { try { a.cancel(); } catch (x) {} } });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
+      if (rewBar && reward && reward.b1) {
+        rewBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, reward.b1.p)).toFixed(4) + ")";
+      }
+      snapCounters();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    };
+
+    onSkip = function () { skipToEnd(); };
+    root.addEventListener("pointerdown", onSkip, true);
+    root.addEventListener("click", onSkip, true);
+
+    var totalRevealMs = Math.max(staggerStart + Math.min(secIdx, 7) * 55 + 340, ringMs + 1200);
+    timers.push(G.setTimeout(function () {
+      unbindSkip();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    }, totalRevealMs));
+
+    resFxClean = function () {
+      alive = false;
+      unbindSkip();
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
+      snapCounters();
+      iqTargets.forEach(function (el) { el.classList.remove("pn-iq-wait"); });
+    };
+  }
   function renderResult() {
-    var r = st.run, ok = 0, missed = [];
-    r.items.forEach(function (it, i) { if (r.ans[i] === it.a) ok++; else missed.push(i); });
+    var r = st.run, ok = 0, no = 0, sk = 0, missed = [];
+    r.items.forEach(function (it, i) {
+      if (r.ans[i] < 0) { sk++; missed.push(i); }
+      else if (r.ans[i] === it.a) ok++;
+      else { no++; missed.push(i); }
+    });
     var pct = r.items.length ? Math.round(ok * 100 / r.items.length) : 0;
     var cele = r.m0 ? celeFor(r.m0, r) : null, answered = r.ans.filter(function (a) { return a >= 0; }).length;
     var line = !r.scheme && answered >= 5 ? maikLine({ subject: setSubject(r.items, subjectById) }, r) : "";
     var t2h = r.t2 && G.PREP_TESTS ? G.PREP_TESTS.resultHtml(r, cele) : "";
-    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") + '<div class="pn-body">' + (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : '<section class="pn-panel pn-score"' + celeAttrs(cele) + ">" + celeChip(cele) +
-      '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' + (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : "") + '</svg>' +
-      '<p class="pn-big">' + ok + " / " + r.items.length + '</p></div><p class="pn-mut">' + pct + "% right" + (r.mode === "exam" && !r.saved ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" + tstatHtml(r) + recapHtml(r) + "</section>" + splitHtml(r) + selfCurveHtml(pct, r)) + line +
+    var firstReveal = !t2h && !r.scheme && !r.resSeen;
+    var hasTime = (r.mode === "exam" || r.secs > 0) && !r.saved;
+    var heroHtml = "", rew = null, layout = null;
+    if (!t2h && !r.scheme) {
+      layout = ringLayout(r.items, r.ans);
+      var sNow = load(), daySk = 0;
+      try { daySk = C.streak ? C.streak(sNow, today()) : 0; } catch (e) {}
+      rew = (!r.saved && !r.norec && !r.custom) ? resultReward(r.xp0, r.xp1, daySk) : resultReward(null, null, daySk);
+      var trackPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg-bg" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '"/>';
+      }).join("");
+      var segPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg pn-rseg-' + sg.st + '" data-i="' + sg.i + '" data-st="' + sg.st + '" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>';
+      }).join("");
+      heroHtml = '<section class="pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
+        '<div class="pn-ring" role="img" aria-label="' + ok + " of " + r.items.length + " right, " + pct + '%">' +
+        '<svg viewBox="0 0 180 180" aria-hidden="true">' + trackPaths + segPaths + "</svg>" +
+        '<p class="pn-big"><span>' + odometerHtml(ok) + '<span class="pn-big-sep"> / ' + r.items.length + "</span></span></p></div>" +
+        '<p class="pn-res-verdict">' + verdictWordsHtml(resultVerdict(pct)) + "</p>" +
+        '<p class="pn-mut pn-res-sub"><span class="pn-pct-n">' + pct + "</span>% right" + (hasTime ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" +
+        (pct < 50 ? '<p class="pn-res-enc">Review the misses below and they will come back sooner.</p>' : "") +
+        tstatHtml(r) +
+        '<div class="pn-res-stats" aria-label="Score breakdown">' +
+          '<div class="pn-res-stat ok"><b>' + ok + '</b><span>Right</span></div>' +
+          '<div class="pn-res-stat no"><b>' + no + '</b><span>Wrong</span></div>' +
+          '<div class="pn-res-stat sk"><b>' + sk + '</b><span>Not answered</span></div>' +
+        "</div></section>" + rewardHtml(rew);
+    }
+    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") +
+      '<div class="pn-body pn-res-body' + (firstReveal ? " pn-res-fx" : " pn-res-seen") + '">' +
+      (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : heroHtml + selfCurveHtml(pct, r)) + line +
       (t2h ? "" : coachResultHtml(r) + reviewHtml(r)) +
       '<div class="pn-navrow pn-again">' + (missed.length ? '<button type="button" class="pn-btn" data-act="retrymissed">' + (missed.length === r.items.length ? "Practise again" : "Practise the missed (" + missed.length + ")") + "</button>" : "") +
       (missed.length < r.items.length ? '<button type="button" class="pn-btn" data-act="retryall">Practise all again (' + r.items.length + ")</button>" : "") +
       '<button type="button" class="pn-btn pri" data-act="donerun">Done</button></div>' +
       (r.psId && load().ps[r.psId] ? '<p class="pn-mut pn-small">Saved in Your practice sets. ' + psExpiry(load().ps[r.psId]) + ".</p>" : "") +
       '<p class="pn-mut pn-small">Missed questions come back sooner for review; ones you got right come back just before you would forget them.</p></div>');
+    if (firstReveal) {
+      r.resSeen = true;
+      initResultFx(r, pct, ok, { layout: layout, reward: rew });
+    }
     // Tests 2: the knowledge-gap link slots resolve via the links index (cached shards offline), like review.
     if (t2h && G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
     if (t2h && G.PREP_RAD) G.PREP_RAD.mount(root);
@@ -3605,7 +4329,7 @@
     r.items.forEach(function (it, i) { if (r.ans[i] < 0) sk++; else if (r.ans[i] === it.a) ok++; else no++; });
     var pc = function (x) { return Math.round(x * 1000 / n) / 10; };
     var seg = function (k, x) { return x ? '<i class="' + k + '" style="flex-grow:' + x + '"></i>' : ""; };
-    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar pn-fills" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
+    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
       '<span class="pn-split-key" aria-hidden="true"><span><i class="ok"></i>' + ok + " right (" + pc(ok) + "%)</span><span><i class=\"no\"></i>" + no + " wrong (" + pc(no) + "%)</span><span><i class=\"sk\"></i>" + sk + " not answered (" + pc(sk) + "%)</span></span></section>";
   }
   /* Where this set sits among the student's own modules: the spread of their accuracy across every module answered at
@@ -4921,6 +5645,7 @@
     if (a === "qotd") return qotdAnswer(+b.getAttribute("data-k"));
     if (a === "qotd-why") return qotdAnswer(-1);
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
+    if (a === "rfig-zoom") { openRedrawZoom(b); return; }
     if (a === "dlget") return download(b.getAttribute("data-s"));
     if (a === "dlrm") return removeDownload(b.getAttribute("data-s"));
     // PrepNucleus Pro (prep-pro.js): a lesson or card batch checks the free tier before it starts; "pro-" acts are its own.
@@ -4944,6 +5669,8 @@
     if (a.indexOf("st-") === 0 && G.STUDY) return G.STUDY.act(a, b, HOST);
     // Arena and My stats (prep-arena.js) own every data-act starting "a-".
     if (a.indexOf("a-") === 0 && G.PREP_ARENA && G.PREP_ARENA.act) return G.PREP_ARENA.act(a, b, HOST);
+    // College cohort (prep-cohort.js) owns every data-act starting "ch-".
+    if (a.indexOf("ch-") === 0 && G.PREP_COHORT && G.PREP_COHORT.act) return G.PREP_COHORT.act(a, b, HOST);
     // Lessons (prep-lessons.js) own every data-act starting "l-".
     if (a.indexOf("l-") === 0 && G.PREP_LESSONS) return G.PREP_LESSONS.act(a, b, HOST);
     if (a.indexOf("il-") === 0 && G.PREP_IMGLEARN) return G.PREP_IMGLEARN.act(a, b, HOST);
@@ -5085,7 +5812,9 @@
     // MaiK modules (prep-qgen.js): the bank and overlay files of a module, for the owner's duplicate check on the server.
     modulePath: modulePath, overlaysOf: function (sid) { return overlaysOfSid(sid); },
     // Play (prep-play.js): record an answer given outside the runner (the feed), finish the run in progress.
-    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor };
+    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor,
+    // Redrawn figures (smd_redraw_figs): shared loader/renderer/viewer for lessons and flashcards.
+    redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksData: function () { return rfData; }, redrawSrcUrl: redrawSrcUrl, redrawFigsHtml: redrawFigsHtml, wireRedrawImgs: wireRedrawImgs, openRedrawZoom: openRedrawZoom };
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.

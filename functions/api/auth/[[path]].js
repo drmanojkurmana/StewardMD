@@ -19,7 +19,7 @@ import { verifyFirebaseToken } from "../../_fbauth.js";
 import { mergeUserClaims, lookupUidByEmail, setUserPassword, getUserClaims } from "../../_fbadmin.js";
 import { phoneTrialPatch, warmTrialMode } from "../../_trial_ledger.js";
 import { isOwnerClaims } from "../../_entitlement.js";
-import { emailOtp, emailResetCode, emailTempPassword } from "../../_email.js";
+import { emailOtp, emailResetCode } from "../../_email.js";
 import { phoneStart, phoneVerify, deliverOtp, phoneVerifyEnabled } from "../../_phone_otp.js";
 import { markPhoneVerified, checkPhoneAvailable, bindPhone } from "../../_lifecycle.js";
 import { clearBudgetCache } from "../../_aibudget.js";
@@ -37,12 +37,6 @@ function now() { return Math.floor(Date.now() / 1000); }
 function gen6() { var a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); }
 function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "")); }
 // Strong, copy-friendly temp password (unambiguous alphabet — no 0/O/1/l/I).
-function genTempPassword() {
-  var A = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-  var n = 14, a = new Uint32Array(n); crypto.getRandomValues(a);
-  var s = ""; for (var i = 0; i < n; i++) s += A[a[i] % A.length];
-  return s;
-}
 
 // Decode the (already cryptographically-verified) token payload to read the account email + name.
 function tokenPayload(tok) {
@@ -95,7 +89,7 @@ async function handle(context) {
    * WebView (it hangs; the cache fallback then misses). This is the same document through the
    * admin credential, keyed ONLY by the uid in the verified token, and only these fields. */
   if (action === "my-profile") {
-    var MY_FIELDS = ["name", "phone", "state", "city", "hospital", "degree", "speciality", "role", "regNo",
+    var MY_FIELDS = ["name", "phone", "state", "city", "hospital", "degree", "speciality", "role", "stateCouncil", "regNo",
       "regNoPendingCert", "phoneVerifiedAt", "phoneVerifiedNumber", "smdId", "profileComplete", "updatedAt"];
     try {
       var doc = await fsGet(env, "users/" + who.uid + "/profile/self");
@@ -115,7 +109,7 @@ async function handle(context) {
    * fields the form asks for. Never regNo, smdId or any phone-verification field: those are server-owned. */
   if (action === "save-profile") {
     var body = await request.json().catch(function () { return {}; });
-    var SAVE_FIELDS = ["role", "name", "phone", "state", "city", "hospital", "degree", "speciality"];
+    var SAVE_FIELDS = ["role", "name", "phone", "state", "city", "hospital", "degree", "speciality", "stateCouncil"];
     var patch = {};
     SAVE_FIELDS.forEach(function (k) { if (typeof body[k] === "string") patch[k] = body[k].trim().slice(0, 200); });
     // Gender (owner 2026-11-11): picks the male or female doctor in the "You are the boss" celebration. Only these two.
@@ -293,12 +287,14 @@ export async function anchorVerify(who, body, store, setClaim) {
 
 // ---- forgot password (unauthenticated) ---------------------------------------------------
 // Always returns a generic { ok:true } for a valid email format so callers can't enumerate which
-// addresses have accounts. Rate-limited per email. mode:"temp" emails an auto-generated password;
-// otherwise emails a 6-digit code the user redeems in reset-verify with a new password of their own.
+// addresses have accounts. Rate-limited per email. Emails a 6-digit code the user redeems in
+// reset-verify with a new password of their own.
 async function resetRequest(request, env, store) {
   var body = {}; try { body = await request.json(); } catch (e) {}
   var email = String((body && body.email) || "").trim().toLowerCase();
-  var mode = (body && body.mode) === "temp" ? "temp" : "otp";
+  /* No mode:"temp" any more: it overwrote the account's password on an UNAUTHENTICATED request, so
+   * anyone who knew an email could lock that doctor out on demand (audit 2026-12-09). Old app builds
+   * that still send "temp" get the code email instead. */
   if (!validEmail(email)) return json({ ok: false, error: "bad-email" }, 400);
   var generic = json({ ok: true, sent: true });
 
@@ -310,15 +306,9 @@ async function resetRequest(request, env, store) {
   if (!uid) return generic;                                  // no account → still generic (no enumeration)
   try { await store.put(rlKey, JSON.stringify({ at: now() }), { expirationTtl: RESET_THROTTLE }); } catch (e) {}
 
-  if (mode === "temp") {
-    var pw = genTempPassword();
-    try { await setUserPassword(env, uid, pw); } catch (e) { try { console.warn("[reset:temp] setpw failed:", String((e && e.message) || e)); } catch (x) {} return generic; }
-    try { await emailTempPassword(env, { email: email, password: pw }); } catch (e) {}
-  } else {
-    var code = gen6();
-    try { await store.put("reset:otp:" + email, JSON.stringify({ code: code, uid: uid, exp: now() + TTL, tries: 0 }), { expirationTtl: TTL }); } catch (e) {}
-    try { await emailResetCode(env, { email: email, code: code, minutes: 10 }); } catch (e) {}
-  }
+  var code = gen6();
+  try { await store.put("reset:otp:" + email, JSON.stringify({ code: code, uid: uid, exp: now() + TTL, tries: 0 }), { expirationTtl: TTL }); } catch (e) {}
+  try { await emailResetCode(env, { email: email, code: code, minutes: 10 }); } catch (e) {}
   return generic;
 }
 

@@ -159,9 +159,13 @@
     "review": {
       "type": "object", "additionalProperties": false, "required": ["status"],
       "properties": {
-        "status": { "type": "string", "enum": ["draft", "ai_drafted", "in_review", "approved", "deprecated"] },
+        "status": { "type": "string", "enum": ["draft", "ai_drafted", "in_review", "pending_owner_review", "approved", "deprecated"] },
         "reviewedBy": { "type": ["string", "null"] },
-        "reviewedAt": { "type": ["string", "null"] }
+        "reviewedAt": { "type": ["string", "null"] },
+        "guidelineName": { "type": ["string", "null"] },
+        "guidelineYear": { "type": ["string", "integer", "null"] },
+        "guidelineUrl": { "type": ["string", "null"] },
+        "guidelineNotes": { "type": ["string", "null"] }
       }
     }
   }

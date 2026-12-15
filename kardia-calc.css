@@ -52,7 +52,7 @@
 .krd-root .kcalc-trust-badge{display:inline-block;margin:6px 0 0;padding:4px 10px;border:1px solid var(--sp-line);border-radius:999px;background:var(--sp-s2);color:var(--sp-text);font-size:13px;font-weight:650;overflow-wrap:break-word}
 .krd-root .kcalc-trustbtn{width:100%;margin-top:10px;min-height:52px;touch-action:manipulation}
 .krd-root .kcalc-empty{padding:16px 0}
-.krd-root .kcalc :focus-visible{outline:2px solid var(--sp-acc);outline-offset:2px}
+.krd-root .kcalc :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible{outline:2px solid var(--sp-acc);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.krd-root .kcalc-item:hover,.krd-root .kcalc-chip:hover{background:var(--sp-s2)}}
 .krd-root .kcalc .sp-btn:active,.krd-root .kcalc-chip:active{transform:scale(.97)}
 .krd-root .kcalc .sp-btn,.krd-root .kcalc-chip{transition:transform 120ms var(--kd-ease),background-color 140ms var(--kd-ease)}

@@ -821,11 +821,11 @@
     var btn = rootEl.querySelector('[data-act="copy-export"]');
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(box.value).then(function () { done(btn, "Copied"); }, function () { done(btn, "Copy failed: select manually"); });
+        navigator.clipboard.writeText(box.value).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} done(btn, "Copied"); }, function () { done(btn, "Copy failed: select manually"); });
         return;
       }
     } catch (e) {}
-    try { box.focus(); box.select(); document.execCommand("copy"); done(btn, "Copied"); }
+    try { box.focus(); box.select(); if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } done(btn, "Copied"); }
     catch (e) { done(btn, "Copy failed: select manually"); }
   }
 

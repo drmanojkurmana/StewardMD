@@ -49,6 +49,79 @@
   function M() { try { return window.SMD_CLINIX_MODEL || null; } catch (e) { return null; } }
   function P() { try { return window.SMD_CLINIX_PROGRESS || null; } catch (e) { return null; } }
   function flag(k) { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool(k)); } catch (e) { return false; } }
+  var redrawData = null, redrawPromise = null;
+  function redrawFigsOn() {
+    try {
+      if (window.SMD_IMGLIB && typeof SMD_IMGLIB.redrawFigsOn === "function") return !!SMD_IMGLIB.redrawFigsOn();
+      var q = (window.location && window.location.search ? String(window.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (window.SMD_FLAGS && typeof SMD_FLAGS.isOn === "function") return !!SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(window.localStorage && window.localStorage.getItem("smd_redraw_figs") !== "0");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (redrawData) return Promise.resolve(redrawData);
+    if (redrawPromise) return redrawPromise;
+    var p = (window.SMD_IMGLIB && typeof SMD_IMGLIB.loadRedrawLinks === "function")
+      ? SMD_IMGLIB.loadRedrawLinks()
+      : (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON
+          ? window.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : window.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }));
+    redrawPromise = Promise.resolve(p).then(function (d) { redrawData = d; return d; }).catch(function () { redrawPromise = null; return null; });
+    return redrawPromise;
+  }
+  function redrawListFor(key, bucket) {
+    var b = bucket || "clinix";
+    if (!redrawData || !redrawData[b] || !redrawData.figures || !key) return [];
+    var ids = redrawData[b][key];
+    if (!ids || !ids.length) return [];
+    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 2);
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (window.KBFigure && KBFigure.apiUrl) return KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && window.SMD_API_BASE) return window.SMD_API_BASE + s;
+    return s;
+  }
+  function redrawFigsHtml(figs, key, bucket) {
+    if (!figs || !figs.length) return "";
+    var b = bucket || "clinix";
+    return '<div class="cx-redraw-figs" role="group" aria-label="Redrawn clinical figures">' + figs.map(function (f, i) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--cx-ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      return '<figure class="cx-media cx-redraw-fig">' +
+        '<button type="button" class="cx-redraw-btn" data-act="cx-rfig" data-rf-key="' + esc(key) + '" data-rf-bucket="' + esc(b) + '" data-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
+        '<figcaption class="cx-media-cap"><b>' + esc(f.t) + "</b>" +
+        (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
+        '<span class="cx-media-src">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function wireRedrawSlot(host, key, bucket) {
+    if (!redrawFigsOn() || !host || !key) return [];
+    var b = bucket || "clinix";
+    var slot = host.querySelector('.cx-redraw-slot[data-rf-key="' + key + '"]');
+    var list = redrawListFor(key, b);
+    if (list.length) {
+      if (slot) {
+        slot.innerHTML = redrawFigsHtml(list, key, b);
+        if (window.KBFigure && KBFigure.wire) KBFigure.wire(slot, { selector: "img.cx-redraw-img" });
+      }
+      return list.map(function (f) { return String(f.s || "").split("/").pop(); });
+    }
+    if (!redrawData && slot) {
+      loadRedrawLinks().then(function () {
+        if (!slot.isConnected) return;
+        var resolved = redrawListFor(key, b);
+        if (!resolved.length) return;
+        slot.innerHTML = redrawFigsHtml(resolved, key, b);
+        if (window.KBFigure && KBFigure.wire) KBFigure.wire(slot, { selector: "img.cx-redraw-img" });
+      });
+    }
+    return [];
+  }
   function readMode() {
     try {
       if (typeof window !== "undefined" && window.localStorage) {
@@ -624,6 +697,8 @@
       allIds.length ? Math.round((comp.mastered / allIds.length) * 100) : 0,
       comp.mastered + " of " + allIds.length + " skills mastered") + "</div>";
 
+    if (redrawFigsOn()) html += '<div class="cx-redraw-slot" data-rf-key="' + esc(d.id) + '"></div>';
+
     html += '<ol class="cx-rail">';
     for (var i = 0; i < pathway.length; i++) {
       var c = pathway[i];
@@ -666,11 +741,23 @@
     }
 
     host.innerHTML = html;
-    // Shared pictures and animations for this topic from the one Image Library bank (owner 2026-11-23).
-    try {
-      var rail = host.querySelector(".cx-rail");
-      if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) SMD_IMGLIB.strip(host, [d.name], { before: rail });
-    } catch (e) {}
+    var rail = host.querySelector(".cx-rail");
+    if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) {
+      if (redrawFigsOn()) {
+        loadRedrawLinks().then(function () {
+          if (!host.isConnected) return;
+          var rfOwn = wireRedrawSlot(host, d.id);
+          SMD_IMGLIB.strip(host, [d.name], {
+            before: rail,
+            skip: rfOwn.length ? function (s) { return rfOwn.indexOf(String(s).split("/").pop()) >= 0; } : null
+          });
+        });
+      } else {
+        SMD_IMGLIB.strip(host, [d.name], { before: rail });
+      }
+    } else if (redrawFigsOn()) {
+      wireRedrawSlot(host, d.id);
+    }
   }
 
   /* ── screen: chapter ─────────────────────────────────────────────────────── */
@@ -741,9 +828,15 @@
     var html = header(sk.title, ctxName + " \u00b7 step " + (i + 1) + " of " + state.turns.length);
     html += '<div class="cx-lesson-prog">' + progressBar(pct) + "</div>";
     html += '<div class="cx-turn cx-turn--' + esc(t.kind) + '">' + turnHtml(t, i, sk) + "</div>";
+    if (redrawFigsOn() && (i === 0 || t.kind === "teach" || t.kind === "show")) {
+      html += '<div class="cx-redraw-slot" data-rf-key="' + esc(state.skillId) + '"></div>';
+    }
     html += lessonNav(i, t);
     html += sourceLine(sk);
     host.innerHTML = html;
+    if (redrawFigsOn() && (i === 0 || t.kind === "teach" || t.kind === "show")) {
+      wireRedrawSlot(host, state.skillId, "clinixSkills");
+    }
     // Owner 2026-12-03: bank pictures after the paragraph of this turn they illustrate (placed by meaning, offline).
     var turn = host.querySelector(".cx-turn");
     if (turn && window.SMD_IMGLIB && SMD_IMGLIB.inline) SMD_IMGLIB.inline(turn, { screen: "cx", id: state.skillId });
@@ -1221,6 +1314,11 @@
           '<p class="cx-intro-rules-p">Missed critical safety steps fail the station on their own.</p>') +
       '</div>';
 
+    var stId = st.id || (state.stationDef && state.stationDef.id) || "";
+    if (redrawFigsOn() && stId) {
+      html += '<div class="cx-redraw-slot" data-rf-key="' + esc(stId) + '" style="padding:0"></div>';
+    }
+
     html += '<div class="cx-nav">' +
       '<button type="button" class="cx-btn cx-btn--primary cx-btn--lg cx-btn--full" data-act="cx-station-start">' +
         (isExam ? "Start exam" : "Start checklist") +
@@ -1462,6 +1560,8 @@
 
     if (!state.stationStarted) {
       host.innerHTML = renderStationIntro(st);
+      var stId = st.id || (state.stationDef && state.stationDef.id) || "";
+      if (stId) wireRedrawSlot(host, stId, "clinixStations");
       return;
     }
 
@@ -2760,6 +2860,8 @@
       '<button type="button" class="cx-btn cx-btn--primary" style="margin-top:8px;width:100%;" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
       ic("assignment") + ' Generate Spoken Presentation Script</button></div></div>';
 
+    if (redrawFigsOn()) html += '<div class="cx-sec cx-redraw-sec"><div class="cx-redraw-slot" data-rf-key="' + esc(p.id) + '"></div></div>';
+
     // Tabs
     var tabs = [
       { id: "redflags", label: "Red Flags & Vitals" },
@@ -2883,6 +2985,7 @@
 
     html += '</div>';
     host.innerHTML = html;
+    wireRedrawSlot(host, p.id);
   }
 
   /* ── screen: spoken case presentation script ──────────────────────────────── */
@@ -4046,6 +4149,13 @@
       P().completeLesson(state.skillId, state.diseaseId);
       P().savePosition({ diseaseId: state.diseaseId, chapterId: state.chapterId, skillId: state.skillId, turnIndex: 0 });
     }
+    try {
+      var dName = (state.built && state.built.disease && state.built.disease.name) || "";
+      var sTitle = (state.skill && state.skill.title) || "";
+      document.dispatchEvent(new CustomEvent("smd:clinix-completed", {
+        detail: { diseaseId: state.diseaseId, diseaseName: dName, skillId: state.skillId, skillTitle: sTitle }
+      }));
+    } catch (e) {}
     if (!celebrate("Lesson completed", (state.built && state.built.disease && state.built.disease.name) || "CliniX", "clinix-lesson:" + state.diseaseId + ":" + state.skillId)) haptic("success");
     back();
   }
@@ -4512,6 +4622,19 @@
 
       case "cx-close": haptic("light"); closeMod(); return;
       case "cx-back": haptic("light"); back(); return;
+      case "cx-rfig": {
+        var rfk = t.getAttribute("data-rf-key") || "", rfb = t.getAttribute("data-rf-bucket") || "clinix", rfi = parseInt(t.getAttribute("data-i"), 10) || 0;
+        var rlist = redrawListFor(rfk, rfb), ritem = rlist[rfi];
+        if (!ritem) return;
+        haptic("tap");
+        if (window.SMD_IMGLIB && SMD_IMGLIB.openList) { SMD_IMGLIB.openList(rlist, rfi); return; }
+        if (window.PREP_VIEWER && PREP_VIEWER.open) {
+          var im = t.querySelector ? t.querySelector("img") : null;
+          var rs = (im && im.currentSrc) || (im && im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src").charAt(0) !== "#" ? im.getAttribute("src") : "") || redrawSrcUrl(ritem.s);
+          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, from: t });
+        }
+        return;
+      }
 
       case "cx-system":
         if (locked(C() && C().systemById(state.catalog, id))) {

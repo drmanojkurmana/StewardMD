@@ -316,7 +316,11 @@
       if (mode === "delta") args.manifest = plan.manifest; else args.checksum = pending.zipHash || undefined;
       return p.download(args).then(null, function (e) {
         var code = otaCode(e, "download-failed");
-        if (retriesLeft > 0 && (code === "network" || code === "checksum")) return tryDownload(retriesLeft - 1);
+        if (retriesLeft > 0 && (code === "network" || code === "checksum")) {
+          // The fast host (stewardmd.pages.dev) may be blocked on some hospital networks: retry on the app's own API host.
+          if (API_BASE) pending.zipUrl = String(pending.zipUrl).replace(/^https:\/\/[^/]+\.pages\.dev(?=\/api\/ota\/)/, API_BASE);
+          return tryDownload(retriesLeft - 1);
+        }
         throw e;
       });
     }

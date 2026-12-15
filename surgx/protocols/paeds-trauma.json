@@ -25,7 +25,7 @@
       { "text": "Estimate weight immediately, from a parent-held record, a length-based tape or an age formula, and write it on the board. Every drug, fluid and tube size follows from it.", "calcs": ["paeds_weight"], "timeCritical": true, "evidenceRef": "atls10" },
       { "text": "Airway with cervical spine protection, oxygen, and control of external haemorrhage. Infants' large occiput flexes the neck; pad under the shoulders.", "timeCritical": true, "evidenceRef": "atls10" },
       { "text": "Intravenous or intraosseous access without prolonged attempts. Intraosseous access is appropriate early in a shocked child.", "timeCritical": true, "evidenceRef": "atls10" },
-      { "text": "Shock from haemorrhage: ATLS advises a single warmed isotonic crystalloid bolus of 20 mL/kg, then blood at 10 mL/kg if the child does not respond. NICE favours moving to blood components early and limiting crystalloid in active bleeding. Activate the paediatric major haemorrhage protocol.", "calcs": ["blood_volume"], "timeCritical": true, "evidenceRef": "atls10" },
+      { "text": "Shock from haemorrhage: ATLS advises a single warmed isotonic crystalloid bolus of 20 mL/kg, then blood at 10 mL/kg if the child does not respond. NICE favours moving to blood components early and limiting crystalloid in active bleeding. Activate the paediatric major haemorrhage protocol.", "calcs": ["ebv"], "timeCritical": true, "evidenceRef": "atls10" },
       { "text": "Give tranexamic acid as soon as possible in a child with major trauma and active or suspected bleeding, at the weight-based dose in the local paediatric protocol, and not later than three hours after injury.", "timeCritical": true, "evidenceRef": "nice-ng39" }
     ],
     "assess": [
@@ -42,7 +42,7 @@
       { "text": "Skeletal survey and safeguarding referral when non-accidental injury is a possibility." }
     ],
     "resuscitate": [
-      { "text": "Transfuse red cells and plasma together in active haemorrhage, with platelets and fibrinogen guided by the paediatric major haemorrhage protocol and point-of-care testing.", "calcs": ["blood_volume", "allowable_blood_loss"], "evidenceRef": "nice-ng39" },
+      { "text": "Transfuse red cells and plasma together in active haemorrhage, with platelets and fibrinogen guided by the paediatric major haemorrhage protocol and point-of-care testing.", "calcs": ["ebv", "allowable_blood_loss"], "evidenceRef": "nice-ng39" },
       { "text": "Maintain normothermia actively: warmed fluids, warm room, overhead heaters.", "evidenceRef": "atls10" },
       { "text": "Gastric decompression with a nasogastric or orogastric tube. Crying children swallow air, and a distended stomach splints the diaphragm and mimics abdominal injury.", "evidenceRef": "atls10" },
       { "text": "Weight-based analgesia early; a child in pain cannot be examined reliably.", "evidenceRef": "atls10" }
@@ -63,5 +63,5 @@
     "Most paediatric solid organ injuries settle without surgery. The skill is selecting the few who do not, and being in a place that can operate when they declare themselves.",
     "Write the weight, the fluid bolus volume and the blood volume on the board at the start. Arithmetic under pressure is where paediatric resuscitation goes wrong."
   ],
-  "calcs": ["paeds_weight", "pecarn_head", "gcs", "gcs_p", "blood_volume", "allowable_blood_loss"]
+  "calcs": ["paeds_weight", "pecarn_head", "gcs", "gcs_p", "ebv", "allowable_blood_loss"]
 }

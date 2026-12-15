@@ -5,8 +5,7 @@ flag: smd_kardiox (def:false; SMD_XACCESS sets it to 1 on a successful unlock; ?
 ---
 # KardiQ X
 
-ECG interpretation + Learn-ECG atlas. Web sibling of [[FundX]] (NOT SwiftUI — the README overrides the
-Swift prompt). Gated OFF pending clinician sign-off + on-device visual + real backend + regulatory.
+ECG interpretation + unified cardiology learning (ECG atlas + Kardia echo lessons, cases, ProbeLab, AngioLAB, MCQs, and echo calculators). Web sibling of [[FundX]] (NOT SwiftUI — the README overrides the Swift prompt). ECG AI stays gated OFF (`smd_kardiox`, `SMD_XACCESS`) pending clinician sign-off + on-device visual + real backend + regulatory; Learn (`kxlearn`, Home tile **KardiQ X**) is open without an AI access code (owner decision 2026-12-09 merged the separate Kardia Home tile into KardiQ X).
 
 ## Key files
 - `kardiox-*.js` — providers (`kardiox-providers.js`), ORT engine (`kardiox-ort.js`), model manager, net client

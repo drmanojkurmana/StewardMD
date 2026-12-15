@@ -117,3 +117,7 @@ test("units: the module is pure - no table of its own, no I/O", () => {
     "the normaliser must not read a file, the network, the DOM or a clock");
   assert.throws(() => createUnits(null), /unit table is required/);
 });
+
+test("units: blood urea 10 mmol/L is 60.06 mg/dL (urea MW 60.06), not the BUN factor (audit 2026-12-09)", () => {
+  assert.equal(U.normalise({ param: "urea", value: 10, unit: "mmol/L" }).value, 60.06);
+});

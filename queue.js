@@ -617,7 +617,11 @@
       if (app) return { store: app, source: "shared", map: "stewardmd.opd.sharedmap" };
       return { store: null, source: "shared", needUnlock: true, map: "stewardmd.opd.sharedmap" };
     }
-    return { store: G.SMD_CLINIC, source: "local", map: "stewardmd.opd.localmap" };
+    var C = G.SMD_CLINIC;
+    if (C && C.needsUnlock && C.needsUnlock()) {
+      return { store: C, source: "local", needUnlock: true, map: "stewardmd.opd.localmap" };
+    }
+    return { store: C, source: "local", map: "stewardmd.opd.localmap" };
   }
   // A toggle row wired to a local action (data-q-act) instead of a server config key. onclick:return false
   // stops the native checkbox flip so the visual is driven purely by `on` on the next paint().
@@ -693,9 +697,10 @@
     C.syncNow().then(function (r) {
       var m = (r && r.ok) ? "Backed up to Google Drive."
         : (r && r.error === "no_password") ? "Set a backup password first."
+        : (r && r.error === "locked") ? "Unlock My Clinic to back up."
         : (r && r.error === "no_token") ? "Sign in to Google Drive first." : "Backup failed. Try again.";
       try { G.toast && G.toast(m); } catch (e) {}
-      if (r && (r.error === "no_password")) { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (C.open) C.open(); }
+      if (r && (r.error === "no_password" || r.error === "locked")) { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (C.open) C.open({ view: "backup" }); }
       loadBackupState();
     });
   }
@@ -906,7 +911,7 @@
     try { var ta = document.createElement("textarea"); ta.value = s; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand && document.execCommand("copy"); document.body.removeChild(ta); return !!okc; } catch (e) { return false; }
   }
   function copyText(s) {
-    function done(okc) { try { G.toast && G.toast(okc ? "Clinic ID copied" : "Could not copy - long-press to select it"); } catch (e) {} }
+    function done(okc) { if (okc) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} } try { G.toast && G.toast(okc ? "Clinic ID copied" : "Could not copy - long-press to select it"); } catch (e) {} }
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).then(function () { done(true); }, function () { done(legacyCopy(s)); }); return; } } catch (e) {}
     done(legacyCopy(s));
   }
@@ -975,7 +980,7 @@
     // Case-storage prefs are LOCAL (device) - work with no session and in demo, and never touch the server.
     if (cmd === "storagetoggle") { try { localStorage.setItem("smd_clinic_autosync", storeAutoSyncOn() ? "0" : "1"); } catch (e) {} paint(); return; }
     if (cmd === "storagesync") { storageSyncNow(); return; }
-    if (cmd === "storagesetup") { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (G.SMD_CLINIC && G.SMD_CLINIC.open) G.SMD_CLINIC.open(); return; }
+    if (cmd === "storagesetup") { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (G.SMD_CLINIC && G.SMD_CLINIC.open) G.SMD_CLINIC.open({ view: "backup" }); return; }
     if (cmd === "storagemode") { try { localStorage.setItem("smd_opd_storage_mode", arg === "shared" ? "shared" : "device"); if (arg === "shared") localStorage.setItem("smd_shared_clinic", "1"); } catch (e) {} if (arg === "shared" && !(G.SMD_SHARED && G.SMD_SHARED.app && G.SMD_SHARED.app()) && G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); paint(); return; }
     if (cmd === "sharedsetup") { try { localStorage.setItem("smd_shared_clinic", "1"); } catch (e) {} if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); return; }
     if (cmd === "sharedsync") { var _sa = (G.SMD_SHARED && G.SMD_SHARED.app && G.SMD_SHARED.app()); if (_sa && _sa.syncNow) { try { G.toast && G.toast("Syncing…"); } catch (e) {} Promise.resolve(_sa.syncNow()).then(function () { paint(); }); } return; }
@@ -1097,6 +1102,7 @@
     if (!t || !G.OPDEMR || !G.OPDEMR.openProfile) return;
     var o = { name: t.name || "", ticketId: t.id, sessionId: st.session && st.session.id, vitals: t.vitals || null,
       orgId: st.orgId || (st.session && (st.session.orgId || st.session.hospitalId)) || "" };   // MaikOS: triage vitals prefill + unified catalog scope ride into the EMR
+    if (t.phone) o.phone = t.phone;
     if (tab) o.tab = tab;
     // Hospital workplace (GHIS / Connect / WardSynQ) with a real hospital id -> the hospital record.
     if (t.ghisPatientId && !inClinicWorkplace()) {
@@ -1112,12 +1118,35 @@
     }
     // Personal / shared clinic -> the on-device record. Never touches GHIS.
     var oc = opdClinic();
-    if (oc.needUnlock) { try { G.toast && G.toast("Unlock your Shared Clinic to save this case."); } catch (e) {} if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); return; }
+    if (oc.needUnlock) {
+      if (oc.source === "shared") {
+        try { G.toast && G.toast("Unlock your Shared Clinic to save this case."); } catch (e) {}
+        if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open();
+        return;
+      }
+      var cs = oc.store;
+      if (cs && cs.init) {
+        cs.init().then(function (ir) {
+          if (ir && ir.ok) { openTicketEmr(ticketId, tab); return; }
+          if (cs.open) {
+            try { G.toast && G.toast("Unlock My Clinic to open this record."); } catch (e) {}
+            cs.open({ afterUnlock: function () { openTicketEmr(ticketId, tab); }, closeOnUnlock: true });
+          }
+        });
+        return;
+      }
+      if (cs && cs.open) {
+        try { G.toast && G.toast("Unlock My Clinic to open this record."); } catch (e) {}
+        cs.open({ afterUnlock: function () { openTicketEmr(ticketId, tab); }, closeOnUnlock: true });
+        return;
+      }
+    }
     var store = oc.store;
     if (store && store.addPatient && store.localStore) {
       var pid = localClinicId(t, store, oc.map);
       var rec = (store.getPatient && store.getPatient(pid)) || {};
       o.source = oc.source; o.localStore = store.localStore; o.patientId = pid; o.displayId = rec.mrn || "";
+      if (!o.phone && rec.phone) o.phone = rec.phone;
       o.author = st.ghisDoctorName || (st.session && st.session.doctorName) || (st.me && st.me.name) || "Doctor";
       G.OPDEMR.openProfile(o);
       return;
@@ -1858,7 +1887,8 @@
   // sidebar/home tile is a small follow-up. e.g. stewardmd.in/?q=1&queue=1 (preview) or in-app.
   try {
     if (G.SMD_QUEUE_FLAGS && G.SMD_QUEUE_FLAGS.on() && /[?&]queue=1/.test((G.location && G.location.search) || "")) {
-      G.addEventListener("DOMContentLoaded", function () { open(); });
+      if (G.document && G.document.readyState === "loading") G.addEventListener("DOMContentLoaded", function () { open(); });
+      else setTimeout(open, 0);
     }
   } catch (e) {}
 })();

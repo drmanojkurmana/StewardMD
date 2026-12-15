@@ -102,6 +102,7 @@
         <a data-p="logs">🛰️ Crawl logs</a>
         <div class="grp">Users</div>
         <a data-p="verif">🩺 Verifications <span class="b" id="navVerif">0</span></a>
+        <a data-p="colreports">🚩 Colleague reports <span class="b" id="navColReports">0</span></a>
         <a data-p="pro">💳 Payments &amp; Billing</a>
         <div class="grp">System</div>
         <a data-p="ota">🔄 App updates</a>
@@ -655,6 +656,14 @@
         </div>
       </div>
 
+      <!-- COLLEAGUE REPORTS -->
+      <div class="pane" id="pane-colreports" data-need-auth>
+        <div class="card"><b>Colleague reports</b><button class="ghost" id="colReportsReload" style="padding:7px 11px;float:right">Reload</button>
+          <p class="hint">Reports doctors sent from Colleagues about another doctor, newest first. Reporting does not block anyone. No registration numbers are stored or shown here.</p>
+          <div class="msg" id="colReportsMsg"></div><div id="colReportsBox" style="margin-top:12px"></div>
+        </div>
+      </div>
+
       <!-- MAIK FEEDBACK -->
       <div class="pane" id="pane-feedback" data-need-auth>
         <div class="card">
@@ -676,8 +685,8 @@
   var FB={apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"};
   var auth=null; try{ firebase.initializeApp(FB); auth=firebase.auth(); }catch(e){}
   var vFilter="pending", activePane="overview", _aiStructured=null;
-  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants"];
-  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges"};
+  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","colreports","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants"];
+  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",colreports:"Colleague reports",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges"};
   var TYPE2CAT={guideline:"guideline",drug_approval:"approval",safety_alert:"safety",trial:"study",general:"general"};
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function when(ts){ if(!ts)return""; if(typeof ts==="number"){var s=Math.floor((Date.now()-ts)/1000); if(s<3600)return Math.floor(s/60)+"m ago"; if(s<86400)return Math.floor(s/3600)+"h ago"; return new Date(ts).toLocaleDateString();} return String(ts).slice(0,16).replace("T"," "); }
@@ -1649,6 +1658,21 @@
   }).catch(function(){ say("anMsg","err","Failed."); }); }
   $("anReload").onclick=anLoad;
 
+  // ---- Colleague reports (owner only: GET /api/kits/reports/all) ----
+  function colReportsLoad(){ say("colReportsMsg","","Loading…"); api("/api/kits/reports/all").then(function(x){ if(x.s!==200){ say("colReportsMsg","err",forbid(x)); return; } say("colReportsMsg","","");
+    var reports=Array.isArray(x.d.reports)?x.d.reports:[];
+    var nb=$("navColReports"); if(nb){ nb.textContent=reports.length; nb.classList.toggle("on",reports.length>0); }
+    if(!reports.length){ $("colReportsBox").innerHTML='<div class="hint">No colleague reports yet.</div>'; return; }
+    $("colReportsBox").innerHTML=reports.map(function(r){
+      var who=[r.reportedName||"Unknown doctor",r.reportedSpecialty||""].filter(Boolean).join(" · ");
+      var by=[r.reporterName||"A colleague",r.at?new Date(r.at).toLocaleString():""].filter(Boolean).join(" · ");
+      return '<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center"><b style="flex:1;word-break:break-word">'+esc(who)+'</b></div>'
+        +(r.reason?'<div style="margin-top:4px;word-break:break-word">'+esc(r.reason)+'</div>':'')
+        +'<div class="hint" style="word-break:break-word;margin-top:2px">Reported by '+esc(by)+'</div></div>';
+    }).join("");
+  }).catch(function(){ say("colReportsMsg","err","Failed."); }); }
+  $("colReportsReload").onclick=colReportsLoad;
+
   // ---- MaiK feedback ("Was this helpful?") ----
   function fbLoad(){ say("fbMsg","","Loading…"); api(AI+"/maik-feedback").then(function(x){ if(x.s!==200){ say("fbMsg","err",forbid(x)); return; } say("fbMsg","","");
     var d=x.d||{}, agg=d.agg||{up:0,down:0,withReason:0,total:0}, entries=d.entries||[];
@@ -1667,7 +1691,7 @@
   $("fbReload").onclick=fbLoad;
   $("fbClear").onclick=function(){ if(!confirm("Clear all MaiK feedback?"))return; api(AI+"/maik-feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){ fbLoad(); }); };
 
-  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
+  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
 
   // ---- Medical colleges (tenant provisioning; owner-gated /api/tenants) ----
   function tnRow(t){

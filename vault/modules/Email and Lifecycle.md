@@ -13,7 +13,7 @@ the promotional series, and the mobile-number OTP that reuses the FollowCare sen
   `sendBranded(env, {to, subject, title, subtitle, bodyHtml, preheader, kind, uid})`. `kind:"marketing"`
   + `uid` adds the unsubscribe button/link and `List-Unsubscribe` headers. An env carrying
   `__EMAIL_CAPTURE(opts)` captures instead of sending (previews, tests).
-- `functions/_promo.js` — `PROMO_EDITIONS` (7), `promoEdition(env, id|index)`, `emailPromo()`.
+- `functions/_promo.js` — `PROMO_EDITIONS` (6), `promoEdition(env, id|index)`, `emailPromo()`.
 - `functions/_pricing.js` — `dayPrices(env)`: per-day figures from the live `cfgPrice` amounts, rounded UP.
 - `functions/_unsub.js` — signed token (`unsubToken`, `unsubUid`, `unsubUrl`); `UNSUB_SECRET` or `RESEND_API_KEY`.
 - `functions/api/unsubscribe.js` — GET link page, POST one-click, `resub=1`.
@@ -32,7 +32,7 @@ the promotional series, and the mobile-number OTP that reuses the FollowCare sen
 
 ## Cadence
 - Day 0 welcome (client `welcome-email.js` → `/api/welcome`). Day 3 Pro upsell (once). Day 5 removal
-  warning, day 7 removal (unverified only). Promo: from day 5, every 4 days, 7 editions, only when
+  warning, day 7 removal (unverified only). Promo: from day 5, every 4 days, 6 editions, only when
   `PROMO_SERIES_ON=1`.
 
 ## Gotchas

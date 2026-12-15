@@ -84,14 +84,14 @@ export function tokosRewrite(text, how, line) {
     return swapDrafted(text, { status: "reviewed", reviewer: line });
   }
   if (how === "string") return swapDrafted(text, "reviewed");
-  const hits = text.split('review: "ai_drafted"').length - 1;
-  if (hits !== 1) throw new Error('expected one review: "ai_drafted" in the model, found ' + hits);
-  return text.replace('review: "ai_drafted"', 'review: "reviewed", reviewedBy: ' + JSON.stringify(line));
+  const hits = text.split('review: "ai_drafted"').length - 1, phits = text.split('review: "pending_owner_review"').length - 1;
+  if (hits + phits !== 1) throw new Error('expected one unreviewed marker in the model, found ' + (hits + phits));
+  return text.replace(/review: "(?:ai_drafted|pending_owner_review)"/, 'review: "reviewed", reviewedBy: ' + JSON.stringify(line));
 }
 // A top-level "review": "ai_drafted" among the leading scalar keys (lessons, drill JSON and clinic decks put it there)
 // becomes `value`, written inline; nothing else in the text changes.
 function swapDrafted(text, value) {
-  const m = /^(\{\s*(?:"[^"]*"\s*:\s*(?:"(?:[^"\\]|\\.)*"|[-\w.]+)\s*,\s*)*?"review"\s*:\s*)"ai_drafted"/.exec(text);
+  const m = /^(\{\s*(?:"[^"]*"\s*:\s*(?:"(?:[^"\\]|\\.)*"|[-\w.]+)\s*,\s*)*?"review"\s*:\s*)"(?:ai_drafted|pending_owner_review)"/.exec(text);
   if (!m) throw new Error('no top-level "review": "ai_drafted" among the leading keys');
   const out = text.slice(0, m[1].length) + (typeof value === "string" ? JSON.stringify(value) : "{ " + Object.keys(value).map((k) => JSON.stringify(k) + ": " + JSON.stringify(value[k])).join(", ") + " }") + text.slice(m[0].length), before = JSON.parse(text), after = JSON.parse(out);
   before.review = value;

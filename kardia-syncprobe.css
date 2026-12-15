@@ -89,7 +89,8 @@
   border: 1px solid var(--sp-line); border-radius: 10px;
   background: var(--sp-s1); color: var(--sp-text); font-size: 16px; letter-spacing: 0.08em;
 }
-.krd-sp-input:focus-visible, .krd-sp-minilink:focus-visible, .krd-sp-pill:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-sp-input:focus, .krd-sp-input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sp-text) 32%, var(--sp-line)); }
+.krd-sp-minilink:focus-visible, .krd-sp-pill:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
 .krd-sp-errline { color: var(--sp-bad); margin: 8px 0 0; }
 .krd-sp-diag { margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--sp-line); }
 .krd-sp-diag li {

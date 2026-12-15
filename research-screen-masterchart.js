@@ -2840,14 +2840,14 @@
       "#researchMD .rmd-mc-meta-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
       "#researchMD .rmd-mc-meta-field label { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-mc-meta-field input[type=text] { width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-bg); }",
-      "#researchMD .rmd-mc-meta-field input[type=text]:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-mc-meta-field input[type=text]:focus, #researchMD .rmd-mc-meta-field input[type=text]:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-mc-vlabels { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rmd-line); display: flex; flex-direction: column; gap: 6px; }",
       "#researchMD .rmd-mc-vlabels-title { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-mc-vlabel-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }",
       "#researchMD .rmd-mc-vlabel-row { display: grid; grid-template-columns: minmax(48px, auto) 1fr; gap: 8px; align-items: center; }",
       "#researchMD .rmd-mc-vlabel-row label { font: 500 13px var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
       "#researchMD .rmd-mc-vlabel-row input[type=text] { width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-bg); }",
-      "#researchMD .rmd-mc-vlabel-row input[type=text]:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-mc-vlabel-row input[type=text]:focus, #researchMD .rmd-mc-vlabel-row input[type=text]:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "@media (min-width: 480px) {",
       "  #researchMD .rmd-mc-meta-row { grid-template-columns: 2fr 1fr; }",
       "  #researchMD .rmd-mc-vlabel-grid { grid-template-columns: 1fr 1fr; }",
@@ -3689,11 +3689,16 @@
           if (hasMedian && hasMean) fnParts.push("Continuous variables are presented as median (IQR) or mean +/- SD as appropriate");
           else if (hasMean) fnParts.push("Continuous variables are presented as mean +/- SD");
           else if (hasMedian) fnParts.push("Continuous variables are presented as median (IQR)");
-          fnParts.push("categorical variables as n (%).");
+          fnParts.push("categorical variables as n (%). Continuous comparisons use Student t or Mann-Whitney U test following Shapiro-Wilk normality assessment; categorical variables use chi-square or Fisher exact test; two-sided exact p values.");
+          var t1Widths = [30, 20];
+          var grpShare = Math.floor(38 / Math.max(1, t.groups.length));
+          for (i = 0; i < t.groups.length; i++) t1Widths.push(Math.max(12, grpShare));
+          t1Widths.push(12);
           tables.push({
             id: "table1",
             caption: "Baseline characteristics stratified by " + humanColumnLabel(r1.group) + " (n = " + total + ").",
             headers: headers,
+            colWidths: t1Widths,
             rows: rows,
             footnotes: [fnParts.join("; ")]
           });
@@ -3786,6 +3791,7 @@
               id: "logistic",
               caption: "Unadjusted and multivariable logistic regression for " + humanColumnLabel(rl.outcome) + " (n = " + lg.n + ", events = " + lg.events + ").",
               headers: headers,
+              colWidths: hasUnadj ? [28, 28, 28, 16] : [42, 42, 16],
               rows: rows,
               footnotes: fnotes
             });
@@ -3836,6 +3842,7 @@
               id: "linear",
               caption: "Multivariable linear regression for " + humanColumnLabel(rlin.outcome) + " (n = " + ln.n + ").",
               headers: ["Factor", "Estimate (95% CI)", "SE", "t", "p"],
+              colWidths: [28, 32, 13, 13, 14],
               rows: rows,
               footnotes: ["R2 = " + fmt(ln.r2, 3) + ", adjusted R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2) + (rlin.robust === "HC3" ? " (HC3 robust standard errors)." : ".")]
             });
@@ -3937,6 +3944,7 @@
                 id: "cox",
                 caption: "Unadjusted and multivariable Cox proportional hazards regression for " + humanColumnLabel(rs.event || "outcome") + ".",
                 headers: cHeaders,
+                colWidths: hasUnadjCox ? [28, 28, 28, 16] : [42, 42, 16],
                 rows: cRows,
                 footnotes: cNotes
               });
@@ -4039,6 +4047,7 @@
               id: "roc",
               caption: "Diagnostic accuracy and 2x2 cross-tabulation against " + humanColumnLabel(rroc.outcome || rr.truth || "reference standard") + " (positive = " + (rr.positiveLevel || "positive") + ").",
               headers: ["Index test", "AUC (95% CI)", "Youden cut-off", "TP / FP / FN / TN", "Sensitivity (95% CI)", "Specificity (95% CI)", "PPV / NPV", "LR+ / LR-"],
+              colWidths: [16, 15, 11, 13, 13, 13, 10, 9],
               rows: rocRows,
               footnotes: rocNotes
             });
@@ -4072,6 +4081,17 @@
           });
         });
       })(map.related);
+    }
+
+    if (map.audit && map.audit.rows && map.audit.rows.length) {
+      tables.push({
+        id: "data_audit",
+        caption: map.audit.caption || "Master Chart data quality, de-identification, and complete-case audit.",
+        headers: map.audit.headers || ["Audit Domain", "Observed Count / Status", "Action / Handling"],
+        colWidths: [34, 24, 42],
+        rows: map.audit.rows,
+        footnotes: map.audit.footnotes || ["Raw upload preserved read-only; no synthetic imputation or patient identifiers included."]
+      });
     }
 
     return { tables: tables, figureSvgs: figureSvgs };

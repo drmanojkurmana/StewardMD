@@ -16,7 +16,7 @@
   function css() {
     if (D.getElementById("smdFigCss")) return;
     var st = D.createElement("style"); st.id = "smdFigCss";
-    st.textContent = ".smdfig{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#111;color:#eee;font:15px/1.4 system-ui,sans-serif}" +
+    st.textContent = ".smdfig{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#111;color:#eee;font:15px/1.4 system-ui,sans-serif;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}" +
       ".smdfig.lt{background:#f6f7f5;color:#14202b}" +
       ".smdfig-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px 16px}" +
       ".smdfig-top p{margin:0;font-weight:600}.smdfig-x{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(128,128,128,.25);color:inherit;font:600 20px/1 system-ui;cursor:pointer}" +
@@ -37,7 +37,7 @@
   }
 
   /* ---- app mode: runs on the figure page inside the iframe (same origin) ---- */
-  var APP_CSS = "html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}" +
+  var APP_CSS = "html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;overscroll-behavior-x:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}" +
     ".iso-page{width:auto;margin:0;padding:6px 14px 0}.iso-figure{margin:0}" +
     ".iso-plate{padding:0;box-shadow:none;background:none}.iso-plate-corners{position:static;display:block;margin:0 0 8px;inset:auto}" +
     ".iso-plate-corner{position:static;display:none}.iso-plate-corner[data-readout]{display:block;white-space:normal;font:600 16px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:0;color:var(--anatomy-strong);padding:10px 14px;border-radius:14px;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-faint)}" +
@@ -288,6 +288,7 @@ cell:'<ellipse class="a" cx="32" cy="32" rx="28" ry="22"/><ellipse class="b" cx=
       dt.appendChild(sm); while (src.firstChild) dt.appendChild(src.firstChild); src.appendChild(dt);
     }
     /* a tap on a labelled part shows its explanation (touch has no hover) */
+    if (!doc.__smdFigCtx) { doc.__smdFigCtx = true; doc.addEventListener("contextmenu", function (e) { e.preventDefault(); }); }
     Array.prototype.forEach.call(doc.querySelectorAll(".hot"), function (h) { h.addEventListener("touchend", function () { try { h.focus(); } catch (e) {} }, { passive: true }); });
     legend(doc); arrows(doc); scenery(doc); organIcons(doc); compare(doc); layout(doc, win); zoomer(doc, win);
   }
@@ -640,6 +641,7 @@ cell:'<ellipse class="a" cx="32" cy="32" rx="28" ry="22"/><ellipse class="b" cx=
     var fr = el.querySelector("iframe");
     fr.addEventListener("load", function () { try { appMode(fr.contentDocument, fr.contentWindow); } catch (e) {} try { tapInfo(fr.contentDocument, fr.contentWindow); } catch (e) {} try { motionToggle(el, fr.contentDocument, fr.contentWindow); } catch (e) {} });
     el.querySelector(".smdfig-x").addEventListener("click", close);
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     try { masteryPanel(el, String(o.src || "")); } catch (e) {}
     var key = function (e) { if (e.key === "Escape") { e.stopPropagation(); var ms = el.querySelector(".smdfig-ms"); if (ms && !ms.hidden) { ms.hidden = true; var mb = el.querySelector(".smdfig-ms-btn"); if (mb) mb.setAttribute("aria-expanded", "false"); } else close(); } };
     D.addEventListener("keydown", key, true);

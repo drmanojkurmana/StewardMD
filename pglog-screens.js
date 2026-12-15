@@ -4271,9 +4271,9 @@
       return s.heading + "\n" + arr(s.rows).map(function (r) { return arr(r).join(" | "); }).join("\n");
     }).join("\n\n");
     try {
-      if (navigator.share) return navigator.share({ title: rep.title, text: text.slice(0, 8000) }).catch(function () {});
+      if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return navigator.share({ title: rep.title, text: text.slice(0, 8000) }).catch(function () {}); }
     } catch (e) {}
-    try { navigator.clipboard.writeText(text); toast("Copied."); } catch (e) { toast("Could not share."); }
+    try { navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Copied."); } catch (e) { toast("Could not share."); }
   }
 
   /* ── certification ─────────────────────────────────────────────────────────── */

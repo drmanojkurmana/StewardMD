@@ -536,20 +536,83 @@
     var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
     var ssPara = top.sampleSizeExplanation || top.sampleSizeNote || "Sample size estimated at two-sided alpha = 0.05 and 80% power, inflated by 10% for incomplete records or attrition.";
     var dataFields = (Array.isArray(top.dataToCollect) && top.dataToCollect.length) ? top.dataToCollect : ["Patient ID (anonymised)", "Age (years)", "Sex", "Clinical duration / comorbidities", exp, outc];
-    var crfLines = ["Case Record Form (CRF) / Study Proforma Fields:"];
-    for (var di = 0; di < dataFields.length; di++) {
-      crfLines.push("  " + (di + 1) + ". " + dataFields[di] + ": __________________________");
-    }
     var schema = buildMasterChartSchema(proto, project);
+    var crfLines = [
+      "Case Record Form (CRF) / Study Proforma Structure (strictly de-identified, coded by study_id):",
+      "| # | Field / Parameter | Type / Unit | Recording Format / Allowed Coding |",
+      "|---|---|---|---|"
+    ];
+    for (var di = 0; di < dataFields.length; di++) {
+      var scMatch = schema[di + 1] || null;
+      crfLines.push("| " + (di + 1) + " | " + String(dataFields[di] || "").replace(/\|/g, "/") + " | " + (scMatch ? (scMatch.type + (scMatch.unit && scMatch.unit !== "-" ? (" (" + scMatch.unit + ")") : "")) : "Clinical entry") + " | " + (scMatch ? scMatch.coding.replace(/\|/g, "/") : "__________________________") + " |");
+    }
     var dictTable = [
-      "De-identified Master Chart Schema (one row per participant, no PHI):",
+      "De-identified Master Chart Data Dictionary (one row per participant, zero PHI):",
       "| Column | Type | Unit | Coding / Operational Definition |",
       "|---|---|---|---|"
     ];
     for (var si = 0; si < schema.length; si++) {
       var col = schema[si];
-      dictTable.push("| " + col.key + " | " + col.type + " | " + (col.unit || "-") + " | " + col.definition + " |");
+      dictTable.push("| " + col.key + " | " + col.type + " | " + (col.unit || "-") + " | " + String(col.coding ? (col.coding + "; " + col.definition) : col.definition).replace(/\|/g, "/") + " |");
     }
+    var previewCols = schema.slice(0, Math.min(5, schema.length));
+    if (previewCols.length >= 3) {
+      dictTable.push("");
+      dictTable.push("Illustrative Master Chart Dummy Layout (first " + previewCols.length + " columns; Excel .xlsx export contains all " + schema.length + " columns):");
+      dictTable.push("| " + previewCols.map(function (c2) { return c2.key; }).join(" | ") + " |");
+      dictTable.push("|" + previewCols.map(function () { return "---"; }).join("|") + "|");
+      var r1Cells = [], r2Cells = [], r3Cells = [];
+      for (var pvi = 0; pvi < previewCols.length; pvi++) {
+        var pc = previewCols[pvi];
+        if (pvi === 0) {
+          r1Cells.push("PT_001"); r2Cells.push("PT_002"); r3Cells.push("PT_003");
+        } else if (pc.key === "age_years") {
+          r1Cells.push("54"); r2Cells.push("62"); r3Cells.push("47");
+        } else if (pc.key === "sex") {
+          r1Cells.push("1 (M)"); r2Cells.push("2 (F)"); r3Cells.push("1 (M)");
+        } else if (pc.type === "number") {
+          r1Cells.push(pc.sample || "1.8"); r2Cells.push("2.4"); r3Cells.push("0.9");
+        } else {
+          r1Cells.push(pc.sample || "Recorded"); r2Cells.push("[entry]"); r3Cells.push("[entry]");
+        }
+      }
+      dictTable.push("| " + r1Cells.join(" | ") + " |");
+      dictTable.push("| " + r2Cells.join(" | ") + " |");
+      dictTable.push("| " + r3Cells.join(" | ") + " |");
+    }
+    var ssTable = [
+      ssPara,
+      "",
+      "| Parameter | Prespecified Assumption | Justification / Verification |",
+      "|---|---|---|",
+      "| Study Type & Design | " + String(design).replace(/\|/g, "/") + " | Matched to primary research question (" + ((c.prospero && c.prospero.framework === "PECO") ? "PECO" : "PICO") + ") |",
+      "| Type I Error (two-sided alpha) | 0.05 (Z = 1.96) | Standard 95% confidence level for PG thesis inference |",
+      "| Statistical Power (1 - beta) | 80% (Z = 0.84) | Standard minimum power to avoid Type II false-negative error |",
+      "| Effect / Prevalence Basis | " + String(top.sampleSizeBasis || "Published regional benchmark / pilot distribution").replace(/\|/g, "/") + " | Anchored to verified literature in Section 24 |",
+      "| Attrition / Incomplete Data Buffer | +10% inflation added to base n | Protects power against missing investigations or loss to follow-up |",
+      "| Governance Sign-off | Pending thesis guide & biostatistician | Final n locked prior to Institutional Ethics Committee submission |"
+    ].join("\n");
+    var ethicsChecklist = [
+      "Status: Institutional Ethics Committee (IEC) approval PENDING (must be obtained in writing prior to enrolling any participant). Prospective CTRI registration required for interventional trials and recommended for thesis transparency.",
+      "",
+      "| Safeguard Domain | ICMR 2017 / Institutional Requirement | Operational Protocol Measure |",
+      "|---|---|---|",
+      "| Ethics Clearance | Written IEC approval before first patient | Recruitment blocked until formal IEC letter is issued |",
+      "| Risk-Benefit Profile | Minimal or justified clinical risk | Only clinically indicated or protocol-approved sampling performed |",
+      "| Autonomy & Voluntariness | Uncoerced written informed consent | Bilingual PIS + ICF administered prior to enrolment; withdrawal anytime |",
+      "| Privacy & Data Security | Coded IDs only; zero PHI in analysis | Names/MRNs isolated in offline password-protected linkage log |"
+    ].join("\n");
+    var ganttLines = [
+      "Indicative " + duration + " postgraduate thesis execution schedule:",
+      "| Research Activity / Phase | Months 1-2 | Months 3-4 | Months 5-13 | Months 14-15 | Months 16-18 |",
+      "|---|---|---|---|---|---|",
+      "| Topic Finalization & Literature Review | [####] | | | | |",
+      "| Synopsis & CRF Pre-testing | [####] | [##] | | | |",
+      "| IEC Submission & Clearance | | [####] | | | |",
+      "| Participant Recruitment & Data Collection | | | [########] | | |",
+      "| Master Chart Audit & Statistical Analysis | | | | [####] | |",
+      "| Thesis Drafting, Plagiarism & Final Submission | | | | [##] | [####] |"
+    ].join("\n");
     var refs = [];
     if (top && Array.isArray(top.readingList)) {
       for (var ri = 0; ri < top.readingList.length; ri++) {
@@ -569,26 +632,26 @@
       { heading: "5. Rationale", text: (top.whyMatters || "Evaluating " + exp + " using standardized hospital workflows provides locally relevant evidence to guide clinical evaluation and follow-up.") },
       { heading: "6. Research Gap", text: (top.gap || "Local quantitative validation establishing the magnitude, cutoff utility, and confounder adjustment of " + exp + " vs " + outc + " remains limited.") },
       { heading: "7. Research Question", text: (project && project.researchQuestion) || title },
-      { heading: "8. Aim and Objectives", text: "Primary Objective: To evaluate " + prim + " comparing " + exp + " vs " + cmp + ".\nSecondary Objectives: To assess " + secOut + "." },
-      { heading: "9. Hypothesis", text: "Null Hypothesis (H0): There is no statistically significant association between " + exp + " and " + prim + ".\nAlternate Hypothesis (H1): A clinically and statistically meaningful association exists between " + exp + " and " + prim + "." },
+      { heading: "8. Aim and Objectives", text: "**Primary Objective:** To evaluate " + prim + " comparing " + exp + " vs " + cmp + ".\n\n**Secondary Objectives:** To assess " + secOut + "." },
+      { heading: "9. Hypothesis", text: "**Null Hypothesis (H0):** There is no statistically significant association between " + exp + " and " + prim + ".\n\n**Alternate Hypothesis (H1):** A clinically and statistically meaningful association exists between " + exp + " and " + prim + "." },
       { heading: "10. Study Design", text: design + " (" + ((c.prospero && c.prospero.framework === "PECO") ? "PECO observational framework" : "PICO framework") + ")." },
       { heading: "11. Study Setting", text: setting },
       { heading: "12. Study Duration", text: duration + " (including synopsis approval, IEC clearance, recruitment, data cleaning, analysis, and thesis submission)." },
       { heading: "13. Study Population", text: pop },
       { heading: "14. Inclusion and Exclusion Criteria", text: elig.map(function (e, idx) { return (idx + 1) + ". " + e; }).join("\n") },
-      { heading: "15. Sample Size Calculation and Assumptions", text: ssPara + "\nNote: Key effect-size, prevalence/variance, and attrition assumptions must be reviewed and approved by the thesis supervisor and institutional biostatistician prior to initiation." },
+      { heading: "15. Sample Size Calculation and Assumptions", text: ssTable },
       { heading: "16. Sampling Technique", text: "Consecutive eligible consenting patients meeting inclusion criteria during the recruitment window (" + ((intake.patientsPerMonth ? intake.patientsPerMonth + " expected eligible patients/month" : "all eligible attendees")).toString() + ")." },
       { heading: "17. Methodology", text: "Following written informed consent and IEC approval, baseline demographics, clinical history, physical parameters, and standardized laboratory investigations will be recorded on a structured Case Record Form." },
-      { heading: "18. Study Variables and Operational Definitions", text: "Exposure / Predictor: " + exp + "\nComparator: " + cmp + "\nPrimary Outcome: " + prim + "\nSecondary Outcomes: " + secOut + "\nConfounders: " + (top.risks || "Age, sex, disease duration, comorbidities, acute intercurrent illness, concomitant medications.") },
+      { heading: "18. Study Variables and Operational Definitions", text: "- **Exposure / Predictor:** " + exp + "\n- **Comparator:** " + cmp + "\n- **Primary Outcome:** " + prim + "\n- **Secondary Outcomes:** " + secOut + "\n- **Confounders:** " + (top.risks || "Age, sex, disease duration, comorbidities, acute intercurrent illness, concomitant medications.") },
       { heading: "19. Data Collection Procedure", text: "Standardized clinical and laboratory measurements will be entered into a de-identified master chart (patient names, phone numbers, and MRNs excluded from analysis files) under versioned audit control." },
       { heading: "20. Statistical Analysis Plan", text: "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant." },
-      { heading: "21. Ethical Considerations", text: "Status: Institutional Ethics Committee (IEC) approval PENDING (must be obtained in writing prior to enrolling any participant). Prospective CTRI registration required for interventional trials and recommended for thesis transparency." },
+      { heading: "21. Ethical Considerations", text: ethicsChecklist },
       { heading: "22. Informed Consent Requirements", text: "Written informed consent in a language understood by the participant (Patient Information Sheet + signed Consent Form) will be obtained after explaining purpose, procedures, confidentiality, and voluntary withdrawal rights." },
       { heading: "23. Patient Confidentiality", text: "Each participant is assigned a coded study ID. Direct identifiers remain solely in a locked linkage log with the investigator; analysis master charts remain de-identified." },
       { heading: "24. References", text: refs.join("\n") },
       { heading: "25. Case Record Form (CRF) / Proforma", text: crfLines.join("\n") },
       { heading: "26. Master Chart / Data Dictionary Template", text: dictTable.join("\n") },
-      { heading: "27. Study Timeline", text: "Months 1-2: Synopsis & Protocol Review -> Months 2-4: IEC Clearance & Pre-testing -> Months 4-13: Participant Enrolment & Data Collection -> Months 13-15: Data Cleaning & Statistical Analysis -> Months 15-18: Thesis Writing, Plagiarism/Checklist Audit & Submission." }
+      { heading: "27. Study Timeline", text: ganttLines }
     ];
   }
 
@@ -1021,6 +1084,42 @@
     });
   }
 
+  function buildProtocolPdfBytes(proto, project, customMeta) {
+    var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
+    if (typeof pdfGen !== "function") throw new Error("PDF exporter unavailable.");
+    customMeta = customMeta || {};
+    var c = (proto && proto.content) || {};
+    var saved = savedTopicFor(project && project.id);
+    var top = (saved && saved.topic) || {};
+    var intake = (saved && saved.intake) || {};
+    var title = (customMeta.title || (c.prospero && c.prospero.reviewTitle) || (project && project.title) || "Thesis Protocol").trim();
+    var secs = buildCompleteProtocolSections(proto, project);
+    var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
+    var framework = (c.prospero && c.prospero.framework) || "PICO";
+    var setting = customMeta.setting || (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient wards");
+    var duration = customMeta.duration || (intake.months ? (intake.months + " months") : (top.durationMonths ? (top.durationMonths + " months") : "18 months"));
+    var coverFields = [
+      { label: "Document Class", value: "Postgraduate Thesis Protocol (NMC / ICMR Aligned)" },
+      { label: "Candidate", value: customMeta.candidate || "[Principal Investigator / Postgraduate Resident]" },
+      { label: "Supervisor / Guide", value: customMeta.guide || "[Thesis Guide / Faculty Supervisor]" },
+      { label: "Department & Setting", value: setting },
+      { label: "Study Design", value: design + " (" + framework + " framework)" },
+      { label: "Study Duration", value: duration },
+      { label: "IEC & CTRI Status", value: customMeta.iecStatus || "IEC clearance pending written approval prior to recruitment" }
+    ];
+    return pdfGen(title + " (Thesis Protocol v" + ((proto && proto.version) || 1) + ")", secs, {
+      subtitle: "IEC & Registration: Pending approval before recruitment",
+      coverPage: {
+        category: "Postgraduate Thesis Protocol (NMC / ICMR 27-Section Synopsis)",
+        title: title,
+        subtitle: "Structured Clinical Research Synopsis | Version " + ((proto && proto.version) || 1),
+        fields: coverFields,
+        toc: secs.map(function (s) { return s.heading; })
+      },
+      keyPoints: customMeta.keyPoints || null
+    });
+  }
+
   function bindEvents(container, project) {
     function on(sel, fn) {
       var els = container.querySelectorAll(sel);
@@ -1088,16 +1187,14 @@
     on('[data-rmd="proto-pdf"]', function () {
       var proto = st.viewedProtocol || st.protocol;
       if (!proto) return;
-      var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
-      if (typeof pdfGen !== "function") {
+      var bytes;
+      try {
+        bytes = buildProtocolPdfBytes(proto, project);
+      } catch (e) {
         p2().flashNotice(G.document.getElementById("rmdScreenBody"), "PDF exporter unavailable.", "error");
         return;
       }
       var title = (project && project.title) || "Thesis Protocol";
-      var secs = buildCompleteProtocolSections(proto, project);
-      var bytes = pdfGen(title + " (Thesis Protocol v" + (proto.version || 1) + ")", secs, {
-        subtitle: "IEC & Registration: Pending approval before recruitment"
-      });
       var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".pdf";
       p2().downloadBytes(slug, bytes, "application/pdf", title);
     });
@@ -1240,6 +1337,8 @@
     render: render,
     exportProspero: exportProspero,
     buildCompleteProtocolSections: buildCompleteProtocolSections,
+    buildProtocolPdfBytes: buildProtocolPdfBytes,
+    _buildProtocolPdfBytes: buildProtocolPdfBytes,
     buildMasterChartSchema: buildMasterChartSchema,
     buildProtocolXlsxBytes: buildProtocolXlsxBytes
   };

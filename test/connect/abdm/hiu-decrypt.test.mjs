@@ -138,9 +138,30 @@ test("3. tampered entry fails closed (GCM), siblings decrypt, outcome PARTIAL (R
   // the tampered entry did NOT poison the good one — exactly one plaintext recovered.
   assert.deepEqual(res.decrypted, [GOOD]);
   assert.equal(res.acked, true);
+  assert.equal(res.outcome, "PARTIAL");
   assert.equal((await getTxnByRequestId(db, "req-3")).status, "PARTIAL");  // partial outcome persisted
   assert.equal(deps.gateway.calls.length, 1);
+  assert.deepEqual(deps.gateway.calls[0], { endpointKey: "hiNotify", body: { transactionId: "txn-3", sessionStatus: "PARTIAL" } });
   assert.equal((await listBuffered(r2, "txn-3")).length, 0);
+});
+
+test("3d. caller-supplied sessionStatus is ignored: partial transfer reports PARTIAL even if caller passed TRANSFERRED", async () => {
+  const db = makeAbdmDb({}), r2 = makeR2();
+  const s = await makeSession();
+  const GOOD = JSON.stringify({ resourceType: "Bundle", id: "ok3d" });
+  const bad = await s.seal(JSON.stringify({ resourceType: "Bundle", id: "tampered" }));
+  const raw = [...atob(bad.content)]; raw[raw.length - 1] = String.fromCharCode(raw[raw.length - 1].charCodeAt(0) ^ 1);
+  await bufferEntry(r2, ENV, "txn-3d", "cc-bad", btoa(raw.join("")), bad.checksum, NOW);
+  const g = await s.seal(GOOD);
+  await bufferEntry(r2, ENV, "txn-3d", "cc-good", g.content, g.checksum, NOW);
+  await seedTxn(db, s, { requestId: "req-3d", transactionId: "txn-3d" });
+
+  const deps = makeDeps(db, r2);
+  const res = await consumeTransfer(ENV, deps, { transactionId: "txn-3d", hipKeyMaterial: s.hipKeyMaterial, sessionStatus: "TRANSFERRED" });
+
+  assert.equal(res.acked, true);
+  assert.equal(res.outcome, "PARTIAL");
+  assert.deepEqual(deps.gateway.calls[0], { endpointKey: "hiNotify", body: { transactionId: "txn-3d", sessionStatus: "PARTIAL" } });
 });
 
 // ── 3b. a post-decrypt CHECKSUM mismatch also fails THAT entry closed (defence-in-depth) → PARTIAL. ──────
@@ -163,8 +184,8 @@ test("3b. checksum-mismatch entry fails closed (post-decrypt checksum), sibling 
   assert.equal((await getTxnByRequestId(db, "req-3b")).status, "PARTIAL");
 });
 
-// ── 3c. ALL entries fail → FAILED (still finalised + notified + buffer deleted; empty decrypted set). ────
-test("3c. every entry fails → outcome FAILED, still acked once + notified + buffer deleted", async () => {
+// ── 3c. ALL entries fail → fail closed: ack NOT claimed, buffer retained, no hiNotify, FSM stays RECEIVING. ─
+test("3c. every entry fails → outcome FAILED, ack NOT claimed, buffer retained, no hiNotify", async () => {
   const db = makeAbdmDb({}), r2 = makeR2();
   const s = await makeSession();
   const bad = await s.seal("{}");
@@ -173,13 +194,16 @@ test("3c. every entry fails → outcome FAILED, still acked once + notified + bu
   await seedTxn(db, s, { requestId: "req-3c", transactionId: "txn-3c" });
 
   const deps = makeDeps(db, r2);
-  const res = await consumeTransfer(ENV, deps, { transactionId: "txn-3c", hipKeyMaterial: s.hipKeyMaterial, sessionStatus: "FAILED" });
+  const res = await consumeTransfer(ENV, deps, { transactionId: "txn-3c", hipKeyMaterial: s.hipKeyMaterial });
 
   assert.deepEqual(res.decrypted, []);
-  assert.equal(res.acked, true);
-  assert.equal((await getTxnByRequestId(db, "req-3c")).status, "FAILED");
-  assert.equal(deps.gateway.calls.length, 1);
-  assert.equal((await listBuffered(r2, "txn-3c")).length, 0);
+  assert.equal(res.acked, false);
+  assert.equal(res.advanced, false);
+  assert.equal(res.outcome, "FAILED");
+  assert.equal((await getTxnByTransactionId(db, "txn-3c")).ack_claimed, 0, "ack not claimed on all-fail decrypt");
+  assert.equal((await getTxnByRequestId(db, "req-3c")).status, "RECEIVING", "FSM stays RECEIVING for retry");
+  assert.equal(deps.gateway.calls.length, 0, "no hiNotify sent when nothing decrypted");
+  assert.equal((await listBuffered(r2, "txn-3c")).length, 1, "buffer retained when all entries fail");
 });
 
 // ── 4. two sequential consumeTransfer → EXACTLY one acked:true, one notify, buffer deleted once, no re-decrypt. ─

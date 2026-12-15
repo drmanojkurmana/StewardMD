@@ -1,0 +1,539 @@
+/* endolab.js - Endoscopy Lab: an endoscopy simulator for StewardMD (OGD and colonoscopy). ES5, buildless.
+   Loaded on first open by endolab-loader.js, after endolab-model.js (the scope, the routes, the cases and the scoring)
+   and endolab-render.js (the drawn endoscopic view). Replaces the loader's stand-in window.ENDOLAB with
+   { open, isOpen, back, close }.
+   Screens: hub (cases, quick classify drill), run (the scope), debrief (score, answers, teaching, references),
+   drill (stills to classify). Layered back: sheet, then screen, then hub, then closed.
+   Content is ai_drafted until a clinician reviews it; the overlay carries the small draft mark Ophthalmós uses. */
+(function (G) {
+  "use strict";
+  var M = G.ENDOLAB_MODEL, R = G.ENDOLAB_RENDER;
+  var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
+  var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
+
+  /* ---------- helpers ---------- */
+  function $(id) { return G.document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ls() { try { return G.localStorage; } catch (e) { return null; } }
+  function loadStore() {
+    var d = null; try { d = JSON.parse((ls() && ls().getItem(STORE)) || "null"); } catch (e) { d = null; }
+    if (!d || typeof d !== "object") d = {};
+    if (!d.best || typeof d.best !== "object") d.best = {};
+    if (d.mode !== "exam") d.mode = "coached";
+    return d;
+  }
+  function saveStore() { try { if (ls()) ls().setItem(STORE, JSON.stringify(st.store)); } catch (e) {} }
+  function icon(name) { return '<span class="edl-ic" aria-hidden="true">' + name + "</span>"; }
+  function now() { return G.performance && G.performance.now ? G.performance.now() : Date.now(); }
+  function root() {
+    var el = $(ROOT_ID);
+    if (!el) {
+      el = G.document.createElement("div");
+      el.id = ROOT_ID; el.className = "edl-overlay";
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Endoscopy Lab");
+      G.document.body.appendChild(el);
+    }
+    return el;
+  }
+  function paint(html) {
+    var el = root();
+    el.innerHTML = html + '<p class="edl-draft">Draft content, awaiting clinical review</p>';
+    return el;
+  }
+  function top(backLabel, title, sub, extra) {
+    return '<header class="edl-top"><button class="edl-back" data-act="back" aria-label="' + esc(backLabel) + '">' + icon("arrow_back") + "</button>" +
+      '<div class="edl-title"><h1>' + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>" + (extra || "") + "</header>";
+  }
+  function statusBar(on) {
+    try {
+      var SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar;
+      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "DARK" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#0e1114" }); return; }
+      if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI();
+    } catch (e) {}
+  }
+  function routeLabel(c) { return c.route === "ogd" ? "OGD" : "Colonoscopy"; }
+  function leave() { stopLoop(); dropGL(); var f = st.onLeave; st.onLeave = null; st.sheet = null; if (f) try { f(); } catch (e) {} }
+
+  /* ---------- 3D view ----------
+     When WebGL works (and smd_endolab3d is not "0"), the wall is drawn in 3D on #edlGL by ENDOLAB_GL and the 2D canvas
+     on top carries only the overlay (bleeding, wash, bubbles, frame, marks). Taps still read #edlCanvas, which is the
+     same size and in the same place, so the tap test is unchanged. Without WebGL the 2D drawing is used as before. */
+  function startGL() {
+    dropGL();
+    var gc = $("edlGL"), stage = $("edlStage");
+    var GLM = G.ENDOLAB_GL;
+    if (gc && GLM && GLM.enabled()) { try { st.gl = GLM.create(gc); } catch (e) { st.gl = null; } }
+    if (!st.gl) { if (gc && gc.parentNode) gc.parentNode.removeChild(gc); return; }
+    if (stage) stage.classList.add("edl-3d");
+    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} dropGL(); });
+  }
+  function dropGL() {
+    if (!st.gl) return;
+    try { st.gl.dispose(); } catch (e) {}
+    st.gl = null;
+    var stage = $("edlStage"); if (stage) stage.classList.remove("edl-3d");
+    var gc = $("edlGL"); if (gc && gc.parentNode) gc.parentNode.removeChild(gc);
+  }
+  function stillMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  function paintView(s, t, opts) {
+    var cv = $("edlCanvas"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    if (st.gl) {
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
+      catch (e) { dropGL(); }
+    }
+    try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
+  }
+
+  /* ---------- open, close, back ---------- */
+  function open() {
+    var el = root();
+    if (!el.classList.contains("on")) { try { st._prevFocus = G.document.activeElement; } catch (e) { st._prevFocus = null; } }
+    try { if (G.SMD_hideHome) G.SMD_hideHome(); } catch (e) {}
+    st.store = loadStore();
+    el.classList.add("on");
+    G.document.body.classList.add("edl-lock");
+    statusBar(true);
+    renderHub();
+    return true;
+  }
+  function close() {
+    leave();
+    var el = $(ROOT_ID);
+    if (el) { el.classList.remove("on"); el.innerHTML = ""; }
+    G.document.body.classList.remove("edl-lock");
+    statusBar(false);
+    try { if (G.SMD_showHome) G.SMD_showHome(); } catch (e) {}
+    try { if (st._prevFocus && st._prevFocus.focus) st._prevFocus.focus(); } catch (e) {}
+    st._prevFocus = null; st.run = null; st.drill = null; st.view = "hub";
+  }
+  function isOpen() { var el = $(ROOT_ID); return !!(el && el.classList.contains("on")); }
+  function back() {
+    if (!isOpen()) return false;
+    if (st.sheet) { closeSheet(); return true; }
+    if (st.view === "hub") { close(); return true; }
+    leave(); renderHub();
+    return true;
+  }
+
+  /* ---------- hub ---------- */
+  function renderHub() {
+    leave(); st.view = "hub"; st.run = null; st.drill = null;
+    var s = st.store, coached = s.mode !== "exam";
+    var cards = M.CASES.map(function (c) {
+      var b = s.best[c.id];
+      return '<button class="edl-card" data-act="case" data-id="' + c.id + '">' +
+        '<span class="edl-card-k">' + icon(c.route === "ogd" ? "gastroenterology" : "sync_alt") + esc(routeLabel(c)) + " · " + esc(c.level) + "</span>" +
+        '<span class="edl-card-t">' + esc(c.title) + "</span>" +
+        (b != null ? '<span class="edl-card-b">Best ' + b + "%</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>";
+    }).join("");
+    var db = s.best.drill;
+    var html = top("Close Endoscopy Lab", "Endoscopy Lab", "Steer a scope, spot and grade lesions") +
+      '<div class="edl-scroll"><div class="edl-col">' +
+      '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn, not photographed.</p>' +
+      '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
+      '<button role="radio" aria-checked="' + coached + '" class="' + (coached ? "on" : "") + '" data-act="mode" data-id="coached">Coached</button>' +
+      '<button role="radio" aria-checked="' + !coached + '" class="' + (!coached ? "on" : "") + '" data-act="mode" data-id="exam">Exam</button></div>' +
+      '<p class="edl-mut edl-small">' + (coached ? "Coached: a tip line guides each move, and each grade is checked as you give it." : "Exam: no tips and no checks until the debrief.") + "</p>" +
+      '<h2 class="edl-h2">Cases</h2><div class="edl-cards">' + cards + "</div>" +
+      '<h2 class="edl-h2">Quick classify</h2>' +
+      '<button class="edl-card" data-act="drill"><span class="edl-card-k">' + icon("bolt") + "Stills · " + DRILL_N + " questions</span>" +
+      '<span class="edl-card-t">Forrest, Los Angeles and Paris</span>' +
+      (db != null ? '<span class="edl-card-b">Best ' + db + " of " + DRILL_N + "</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>" +
+      '<details class="edl-how"><summary>Controls</summary><ul>' +
+      "<li><b>Steer:</b> drag on the image to angle the tip. Keep the dark lumen in the middle.</li>" +
+      "<li><b>Push and Pull:</b> hold to advance or withdraw. Pushing into the wall gives a red-out and hurts.</li>" +
+      "<li><b>Twist:</b> hold to rotate the scope. Pulling back with a clockwise twist straightens a loop.</li>" +
+      "<li><b>Air, Suction, Wash:</b> hold. Air opens the lumen, suction clears fluid, wash clears residue and blood.</li>" +
+      "<li><b>Photo:</b> records the landmarks in view. <b>Tap a lesion</b> on the image to mark and grade it.</li>" +
+      "<li><b>Keyboard:</b> arrows steer, W and S push and pull, Q and E twist, A air, X suction, R wash, space photo.</li></ul></details>" +
+      "</div></div>";
+    paint(html);
+  }
+
+  /* ---------- run ---------- */
+  function startCase(id, seed) {
+    leave();
+    var c = M.caseById(id); if (!c) return renderHub();
+    seed = seed || ((Math.random() * 1e9) | 0) + 1;
+    var s = M.newState(id, seed);
+    st.view = "run";
+    st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
+    var ogd = c.route === "ogd";
+    var html = top("Leave the case", c.title, routeLabel(c) + " · " + (st.run.coached ? "Coached" : "Exam"),
+      '<button class="edl-finish" data-act="finish">Finish</button>') +
+      '<div class="edl-run">' +
+      '<div class="edl-brief"><p>' + esc(c.stem) + "</p></div>" +
+      '<div class="edl-stage" id="edlStage">' +
+      '<canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
+      '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic view"></canvas>' +
+      '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
+      '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
+      '<div class="edl-hud edl-hud-br"><span class="edl-meter" title="Patient comfort"><span id="edlComfort"></span></span></div>' +
+      '<div class="edl-flash" id="edlFlash"></div>' +
+      '<div class="edl-toast" id="edlToast" aria-live="polite"></div>' +
+      "</div>" +
+      '<p class="edl-coach" id="edlCoach" aria-live="polite"></p>' +
+      '<div class="edl-ctl">' +
+      '<div class="edl-row">' +
+      hold("twist", -1, "rotate_left", "Twist anticlockwise") +
+      hold("push", -1, "arrow_downward", "Pull", true) +
+      hold("push", 1, "arrow_upward", "Push", true) +
+      hold("twist", 1, "rotate_right", "Twist clockwise") +
+      "</div>" +
+      '<div class="edl-row">' +
+      hold("air", 1, "air", "Air") + hold("suction", 1, "vertical_align_bottom", "Suction") + hold("wash", 1, "water_drop", "Wash") +
+      '<button class="edl-btn edl-photo" data-act="photo" aria-label="Photo">' + icon("photo_camera") + "<span>Photo</span></button>" +
+      "</div>" +
+      '<div class="edl-row edl-row-sm">' +
+      '<button class="edl-btn" data-act="centre">' + icon("filter_center_focus") + "<span>Centre tip</span></button>" +
+      (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>"
+        : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
+          '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
+      "</div></div>" +
+      '<div class="edl-caps" id="edlCaps"></div>' +
+      "</div>";
+    paint(html);
+    wireRun();
+    st.onLeave = unwireRun;
+    startGL();
+    sizeCanvas();
+    st.run.last = now();
+    loop();
+  }
+  function hold(kind, val, ic, label, big) {
+    return '<button class="edl-btn edl-hold' + (big ? " edl-big" : "") + '" data-hold="' + kind + '" data-val="' + val + '" aria-label="' + esc(label) + '">' + icon(ic) + "<span>" + esc(label) + "</span></button>";
+  }
+  function sizeCanvas() {
+    var cv = $("edlCanvas"), stage = $("edlStage"); if (!cv || !stage) return;
+    var w = stage.clientWidth || 320, dpr = Math.min(2, G.devicePixelRatio || 1), px = Math.round(w * dpr);
+    if (cv.width !== px) { cv.width = px; cv.height = px; }
+    // The 3D view is capped a little lower: its shading runs per pixel, and 1.5x is sharp on a phone.
+    var gc = $("edlGL"), gp = Math.round(w * Math.min(1.5, G.devicePixelRatio || 1));
+    if (gc && gc.width !== gp) { gc.width = gp; gc.height = gp; }
+  }
+  function stopLoop() { if (st.raf) { try { (G.cancelAnimationFrame || G.clearTimeout)(st.raf); } catch (e) {} st.raf = 0; } }
+  function loop() {
+    var r = st.run; if (!r || st.view !== "run") return;
+    var t = now(), dt = Math.min(0.1, Math.max(0, (t - r.last) / 1000)); r.last = t;
+    keyInput(r);
+    if (!st.sheet) M.step(r.s, r.input, dt);
+    paintView(r.s, t, { marks: r.s.marks.map(function (m) { return m.id; }) });
+    hud(r, t);
+    st.raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(f, 33); })(loop);
+  }
+  function fmtTime(sec) { var m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+  function hud(r, t) {
+    var s = r.s, rt = M.ROUTES[s.routeId], seg = M.segAt(rt, s.s);
+    if (t - r.hudT > 120) {
+      r.hudT = t;
+      var set = function (id, v) { var e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+      set("edlCm", Math.round(s.s + s.loop) + " cm" + (s.loop > 4 ? " · loop" : ""));
+      set("edlTime", fmtTime(s.t) + (s.reached ? " · out " + fmtTime(Math.max(0, s.t - s.reachedT)) : ""));
+      set("edlSeg", r.coached ? seg.name : "");
+      var cf = $("edlComfort"); if (cf) { cf.style.width = Math.round(s.comfort) + "%"; cf.className = s.comfort < 30 ? "bad" : (s.comfort < 60 ? "warn" : ""); }
+      if (r.coached) set("edlCoach", M.coach(s));
+      var rb = $("edlRetro"); if (rb) { rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
+      if (s.msgs.length !== r.msgN) { r.msgN = s.msgs.length; if (s.msgs.length) toastRun(s.msgs[s.msgs.length - 1].text); }
+    }
+    var tt = $("edlToast"); if (tt && r.msgUntil && t > r.msgUntil) { tt.classList.remove("on"); r.msgUntil = 0; }
+    var fl = $("edlFlash"); if (fl && r.flash && t > r.flash) { fl.classList.remove("on"); r.flash = 0; }
+  }
+  function toastRun(text) { var r = st.run, e = $("edlToast"); if (!r || !e) return; e.textContent = text; e.classList.add("on"); r.msgUntil = now() + 2600; }
+  function keyInput(r) {
+    var k = r.keys, hv = r.held || {};
+    r.input.push = (hv.push || 0) || ((k.w || k.W ? 1 : 0) - (k.s || k.S ? 1 : 0));
+    r.input.twist = (hv.twist || 0) || ((k.e || k.E ? 1 : 0) - (k.q || k.Q ? 1 : 0));
+    r.input.air = !!(hv.air || k.a || k.A); r.input.suction = !!(hv.suction || k.x || k.X); r.input.wash = !!(hv.wash || k.r || k.R);
+    var dx = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0), dy = (k.ArrowDown ? 1 : 0) - (k.ArrowUp ? 1 : 0);
+    if (dx || dy) M.setTip(r.s, r.s.tipX + dx * 0.025, r.s.tipY + dy * 0.025);
+  }
+
+  /* Pointer: a drag on the image steers the tip; a short tap marks a lesion. Hold buttons set an input while pressed. */
+  var bound = null;
+  function wireRun() {
+    var el = root(), cv = $("edlCanvas"), r = st.run; r.held = {};
+    var drag = null;
+    function rel(e) { var b = cv.getBoundingClientRect(); var half = b.width / 2; return { x: (e.clientX - b.left - half) / (half * 0.97), y: (e.clientY - b.top - half) / (half * 0.97), w: b.width }; }
+    function down(e) { if (st.sheet) return; var p = rel(e); drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: now(), tx: r.s.tipX, ty: r.s.tipY, w: p.w, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+    function move(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (Math.abs(dx) + Math.abs(dy) > 8) drag.moved = true;
+      if (drag.moved) M.setTip(r.s, drag.tx + dx / drag.w * 2.2, drag.ty + dy / drag.w * 2.2);
+    }
+    function up(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (!d.moved && now() - d.t0 < 450) tapMark(rel(e));
+    }
+    cv.addEventListener("pointerdown", down); cv.addEventListener("pointermove", move);
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", function () { drag = null; });
+    function hdown(e) {
+      var b = e.target.closest && e.target.closest("[data-hold]"); if (!b) return;
+      e.preventDefault(); r.held[b.getAttribute("data-hold")] = +b.getAttribute("data-val"); b.classList.add("down");
+      try { b.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    function hup(e) {
+      var b = e.target.closest && e.target.closest("[data-hold]"); if (!b) return;
+      r.held[b.getAttribute("data-hold")] = 0; b.classList.remove("down");
+    }
+    el.addEventListener("pointerdown", hdown); el.addEventListener("pointerup", hup); el.addEventListener("pointercancel", hup);
+    el.addEventListener("lostpointercapture", hup);
+    function kd(e) {
+      if (st.view !== "run" || st.sheet) return;
+      if (/^(w|s|q|e|a|x|r|W|S|Q|E|A|X|R|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key)) { r.keys[e.key] = true; e.preventDefault(); }
+      if (e.key === " ") { e.preventDefault(); photo(); }
+    }
+    function ku(e) { r.keys[e.key] = false; if (e.key.length === 1) { r.keys[e.key.toLowerCase()] = false; r.keys[e.key.toUpperCase()] = false; } }
+    function rs() { sizeCanvas(); }
+    G.addEventListener("keydown", kd); G.addEventListener("keyup", ku); G.addEventListener("resize", rs);
+    bound = { el: el, hdown: hdown, hup: hup, kd: kd, ku: ku, rs: rs };
+  }
+  function unwireRun() {
+    if (!bound) return;
+    bound.el.removeEventListener("pointerdown", bound.hdown); bound.el.removeEventListener("pointerup", bound.hup);
+    bound.el.removeEventListener("pointercancel", bound.hup); bound.el.removeEventListener("lostpointercapture", bound.hup);
+    G.removeEventListener("keydown", bound.kd); G.removeEventListener("keyup", bound.ku); G.removeEventListener("resize", bound.rs);
+    bound = null;
+  }
+  function photo() {
+    var r = st.run; if (!r) return;
+    var got = M.capture(r.s);
+    var fl = $("edlFlash"); if (fl) { fl.classList.add("on"); r.flash = now() + 160; }
+    toastRun(got.length ? "Photo: " + got.map(function (g) { return g.name; }).join(", ") : "Photo taken. No landmark in view.");
+    renderCaps();
+  }
+  function renderCaps() {
+    var r = st.run, el = $("edlCaps"); if (!r || !el) return;
+    var g = r.c.goal.landmarks, done = {};
+    r.s.captures.forEach(function (c) { if (c.id) done[c.id] = 1; });
+    el.innerHTML = '<p class="edl-small edl-mut">Photo set</p><ul class="edl-chips">' + g.map(function (id) {
+      var lm = M.landmarkById(r.s.routeId, id);
+      return '<li class="' + (done[id] ? "ok" : "") + '">' + (done[id] ? icon("check") : "") + esc(lm.name) + "</li>";
+    }).join("") + "</ul>";
+  }
+  function tapMark(p) {
+    var r = st.run; if (!r) return;
+    var f = M.markAt(r.s, p.x, p.y);
+    if (!f) { toastRun("Nothing to mark there."); return; }
+    classifySheet(f);
+  }
+  function classifySheet(f) {
+    var r = st.run, sc = M.SCHEMES[f.scheme], prev = null;
+    r.s.marks.forEach(function (m) { if (m.id === f.id) prev = m; });
+    var html = '<h2>' + esc(sc.name) + "</h2><p class=\"edl-mut edl-small\">" + esc(sc.what) + "</p>" +
+      '<div class="edl-opts" role="radiogroup" aria-label="Class">' + sc.classes.map(function (c) {
+        var on = prev && prev.cls === c.id;
+        return '<button role="radio" aria-checked="' + !!on + '" class="edl-opt' + (on ? " on" : "") + '" data-act="pick" data-id="' + c.id + '">' + esc(c.name) + "</button>";
+      }).join("") + "</div>";
+    if (f.scheme === "paris") {
+      html += '<p class="edl-small edl-mut">Size</p><div class="edl-opts edl-opts-4" role="radiogroup" aria-label="Size">' + M.SIZE_BUCKETS.map(function (b) {
+        var on = prev && prev.size === b.id;
+        return '<button role="radio" aria-checked="' + !!on + '" class="edl-opt' + (on ? " on" : "") + '" data-act="size" data-id="' + b.id + '">' + esc(b.name) + "</button>";
+      }).join("") + "</div>";
+    }
+    html += '<div class="edl-fb" id="edlFb" aria-live="polite"></div><div class="edl-sheet-foot"><button class="edl-pri" data-act="save" disabled>Save</button></div>';
+    openSheet(html, { f: f, cls: prev ? prev.cls : null, size: prev ? prev.size : null });
+    syncSave();
+  }
+  function syncSave() {
+    var sh = st.sheet; if (!sh || !sh.f) return;
+    var ok = !!sh.cls && (sh.f.scheme !== "paris" || !!sh.size);
+    var b = root().querySelector('[data-act="save"]'); if (b) b.disabled = !ok;
+  }
+  function saveMark() {
+    var sh = st.sheet, r = st.run; if (!sh || !r) return;
+    M.answer(r.s, sh.f.id, sh.cls, sh.size);
+    if (r.coached && !sh.checked) {
+      sh.checked = true;
+      var c = M.schemeClass(sh.f.scheme, sh.f.cls), right = sh.cls === sh.f.cls, sizeOk = sh.f.scheme !== "paris" || sh.size === M.sizeBucket(sh.f.sizeMm);
+      var fb = $("edlFb");
+      if (fb) fb.innerHTML = '<p class="' + (right && sizeOk ? "edl-ok" : "edl-bad") + '"><b>' + (right ? "Right: " : "This is ") + esc(c.name) + ".</b> " + esc(c.look) +
+        (sh.f.scheme === "paris" ? " Size about " + sh.f.sizeMm + " mm." + (sizeOk ? "" : " Your size band was off.") : "") + "</p>";
+      var b = root().querySelector('[data-act="save"]'); if (b) b.textContent = "Done";
+      return;
+    }
+    closeSheet();
+    toastRun("Marked.");
+  }
+  function openSheet(html, data) {
+    st.sheet = data || {};
+    var el = root(), sh = G.document.createElement("div");
+    sh.className = "edl-scrim"; sh.id = "edlSheet";
+    sh.innerHTML = '<div class="edl-sheet" role="dialog" aria-modal="true"><button class="edl-x" data-act="sheetx" aria-label="Close">' + icon("close") + "</button>" + html + "</div>";
+    el.appendChild(sh);
+    var r = st.run; if (r) { r.held = {}; r.keys = {}; }
+    try { var b = sh.querySelector("button"); if (b) b.focus(); } catch (e) {}
+  }
+  function closeSheet() { var e = $("edlSheet"); if (e && e.parentNode) e.parentNode.removeChild(e); st.sheet = null; if (st.run) st.run.last = now(); }
+
+  function finish() {
+    var r = st.run; if (!r) return;
+    if (r.c.goal.bbps && !r.s.bbpsAnswer) return bbpsSheet();
+    stopLoop(); M.end(r.s);
+    renderDebrief();
+  }
+  function bbpsSheet() {
+    var sc = M.SCHEMES.bbps, html = "<h2>" + esc(sc.name) + "</h2><p class=\"edl-mut edl-small\">Score each segment as it looked after washing. " + esc(sc.rule) + "</p>";
+    sc.segments.forEach(function (sg) {
+      html += '<p class="edl-small"><b>' + esc(sg.name) + '</b></p><div class="edl-opts edl-opts-4" role="radiogroup" aria-label="' + esc(sg.name) + '">' + sc.classes.map(function (c) {
+        return '<button role="radio" aria-checked="false" class="edl-opt" data-act="bb" data-seg="' + sg.id + '" data-id="' + c.id + '" title="' + esc(c.look) + '">' + esc(c.name) + "</button>";
+      }).join("") + "</div>";
+    });
+    html += '<ul class="edl-small edl-mut edl-legend">' + sc.classes.map(function (c) { return "<li><b>" + esc(c.name) + ":</b> " + esc(c.look) + "</li>"; }).join("") + "</ul>" +
+      '<div class="edl-sheet-foot"><button class="edl-pri" data-act="bbsave" disabled>See the debrief</button></div>';
+    openSheet(html, { bb: {} });
+  }
+
+  /* ---------- debrief ---------- */
+  function renderDebrief() {
+    var r = st.run, s = r.s, c = r.c, sc = M.score(s);
+    st.view = "debrief";
+    var best = st.store.best[c.id];
+    if (best == null || sc.total > best) { st.store.best[c.id] = sc.total; saveStore(); }
+    var parts = sc.parts.map(function (p) {
+      var pct = Math.round(100 * p.got / p.max);
+      return '<li><div class="edl-part"><span>' + esc(p.label) + "</span><b>" + p.got + " / " + p.max + '</b></div><span class="edl-bar"><span style="width:' + pct + '%"></span></span>' +
+        (p.missing && p.missing.length ? '<p class="edl-small edl-mut">Missing: ' + esc(p.missing.join(", ")) + "</p>" : "") +
+        (p.id === "technique" ? '<p class="edl-small edl-mut">Time on the wall ' + p.wall + " s, largest loop " + p.loop + " cm, missed taps " + s.misses + ".</p>" : "") + "</li>";
+    }).join("");
+    var finds = sc.findings.map(function (row) {
+      var f = row.finding, cl = M.schemeClass(f.scheme, f.cls), mk = row.mark;
+      var your = mk ? M.schemeClass(f.scheme, mk.cls) : null;
+      var where = M.segAt(M.ROUTES[s.routeId], f.at).name + ", about " + Math.round(f.at) + " cm";
+      var plan = f.scheme === "paris" ? M.polypPlan(f.cls, f.sizeMm) : (cl.plan || "");
+      return '<li class="edl-find"><p><b>' + esc(cl.name) + "</b>" + (f.scheme === "paris" ? ", " + f.sizeMm + " mm" : "") + " · " + esc(where) + (f.hidden ? " · behind a fold" : "") + "</p>" +
+        '<p class="' + (row.ok ? "edl-ok" : "edl-bad") + ' edl-small">' + (mk ? "You said " + esc(your ? your.name : mk.cls) + (row.sizeOk === false ? ", size band off" : "") + "." : "Not found.") + "</p>" +
+        '<p class="edl-small">' + esc(cl.look) + (plan ? " " + esc(plan) : "") + "</p></li>";
+    }).join("");
+    var bb = "";
+    if (c.goal.bbps && s.bbps) {
+      var a = s.bbpsAnswer || {};
+      bb = '<h2 class="edl-h2">Bowel preparation</h2><p class="edl-small">True scores: right ' + s.bbps.right + ", transverse " + s.bbps.transverse + ", left " + s.bbps.left +
+        " (total " + M.bbpsTotal(s.bbps) + ", " + (M.bbpsAdequate(s.bbps) ? "adequate" : "not adequate") + "). Yours: right " + esc(a.right) + ", transverse " + esc(a.transverse) + ", left " + esc(a.left) + ".</p>";
+    }
+    var refs = c.refs.slice(); if (c.goal.bbps) M.SCHEMES.bbps.refs.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
+    var html = top("Back to cases", "Debrief", c.title) +
+      '<div class="edl-scroll"><div class="edl-col">' +
+      '<div class="edl-total"><b>' + sc.total + '%</b><span>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
+      '<ul class="edl-parts">' + parts + "</ul>" +
+      (finds ? '<h2 class="edl-h2">Findings</h2><ul class="edl-finds">' + finds + "</ul>" : "") + bb +
+      '<h2 class="edl-h2">Teaching point</h2><p>' + esc(c.teach) + "</p>" +
+      '<h2 class="edl-h2">Reference</h2><ol class="edl-refs">' + refs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" +
+      '<div class="edl-foot"><button class="edl-pri" data-act="again">Try a new patient</button><button class="edl-sec" data-act="back">Back to cases</button></div>' +
+      "</div></div>";
+    paint(html);
+  }
+
+  /* ---------- quick classify drill ---------- */
+  function startDrill() {
+    leave();
+    var seed = ((Math.random() * 1e9) | 0) + 1, qs = [], order = ["forrest", "la", "paris"];
+    for (var i = 0; i < DRILL_N; i++) qs.push(M.drillQuestion(seed + i * 7919, order[i % 3]));
+    for (var j = qs.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = qs[j]; qs[j] = qs[k]; qs[k] = t; }
+    st.drill = { qs: qs, i: 0, right: 0, answered: false };
+    st.view = "drill";
+    renderDrillQ();
+  }
+  function renderDrillQ() {
+    stopLoop();
+    var d = st.drill, q = d.qs[d.i], sc = M.SCHEMES[q.scheme];
+    d.answered = false;
+    var html = top("Back to cases", "Quick classify", "Question " + (d.i + 1) + " of " + d.qs.length + " · " + d.right + " right") +
+      '<div class="edl-scroll"><div class="edl-col">' +
+      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
+      '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
+      '<h2 class="edl-h2">' + esc(sc.name) + "</h2><p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
+      '<div class="edl-opts">' + sc.classes.map(function (c) { return '<button class="edl-opt" data-act="dpick" data-id="' + c.id + '">' + esc(c.name) + "</button>"; }).join("") + "</div>" +
+      '<div class="edl-fb" id="edlFb" aria-live="polite"></div>' +
+      "</div></div>";
+    paint(html);
+    startGL();
+    sizeCanvas();
+    var t0 = now(), still = R.drillState(q);
+    (function tick() {
+      if (st.view !== "drill" || !st.drill) return;
+      paintView(still, now() - t0, { force: true });
+      // Keep drawing while something moves: active bleeding, or the living 3D view (breathing, waves, pulsation).
+      if ((q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib")) || (st.gl && !stillMotion())) st.raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(f, 33); })(tick);
+    })();
+  }
+  function drillPick(id) {
+    var d = st.drill; if (!d || d.answered) return;
+    d.answered = true;
+    var q = d.qs[d.i], c = M.schemeClass(q.scheme, q.cls), ok = id === q.cls;
+    if (ok) d.right++;
+    var btns = root().querySelectorAll('[data-act="dpick"]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], bid = b.getAttribute("data-id");
+      b.disabled = true;
+      if (bid === q.cls) b.classList.add("right"); else if (bid === id) b.classList.add("wrong");
+    }
+    var plan = q.scheme === "paris" ? "" : (c.plan ? " " + c.plan : "");
+    var last = d.i >= d.qs.length - 1;
+    var fb = $("edlFb");
+    if (fb) fb.innerHTML = '<p class="' + (ok ? "edl-ok" : "edl-bad") + '"><b>' + (ok ? "Right: " : "This is ") + esc(c.name) + ".</b> " + esc(c.look) + esc(plan) + "</p>" +
+      '<div class="edl-foot"><button class="edl-pri" data-act="dnext">' + (last ? "See the score" : "Next") + "</button></div>";
+  }
+  function drillNext() {
+    var d = st.drill; if (!d) return;
+    if (d.i < d.qs.length - 1) { d.i++; renderDrillQ(); return; }
+    stopLoop();
+    var b = st.store.best.drill; if (b == null || d.right > b) { st.store.best.drill = d.right; saveStore(); }
+    st.view = "drilldone";
+    var refs = [].concat(M.SCHEMES.forrest.refs, M.SCHEMES.la.refs, M.SCHEMES.paris.refs);
+    paint(top("Back to cases", "Quick classify", "Finished") +
+      '<div class="edl-scroll"><div class="edl-col"><div class="edl-total"><b>' + d.right + " of " + d.qs.length + "</b><span>" + (d.right >= 8 ? "Well done." : "Each answer showed the look to learn. Try another round.") + "</span></div>" +
+      '<h2 class="edl-h2">Reference</h2><ol class="edl-refs">' + refs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" +
+      '<div class="edl-foot"><button class="edl-pri" data-act="drill">Another round</button><button class="edl-sec" data-act="back">Back to cases</button></div></div></div>');
+  }
+
+  /* ---------- clicks ---------- */
+  function onClick(e) {
+    if (!isOpen()) return;
+    var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
+    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
+    if (act === "back") return back();
+    if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); return renderHub(); }
+    if (act === "case") return startCase(id);
+    if (act === "drill") return startDrill();
+    if (act === "again") return startCase(r ? r.c.id : id);
+    if (act === "finish") return finish();
+    if (act === "photo") return photo();
+    if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
+    if (act === "retro" && r) { M.toggleRetro(r.s); return; }
+    if (act === "position" && r) {
+      var order = ["left", "supine", "right"], nx = order[(order.indexOf(r.s.position) + 1) % 3];
+      M.setPosition(r.s, nx);
+      var lab = b.querySelector("span:last-child"); if (lab) lab.textContent = nx === "left" ? "Left side" : (nx === "right" ? "Right side" : "On the back");
+      toastRun(nx === "left" ? "Patient on the left side." : (nx === "right" ? "Patient on the right side." : "Patient on the back."));
+      return;
+    }
+    if (act === "pressure" && r) { M.press(r.s); toastRun("The nurse presses on the abdomen."); return; }
+    if (act === "sheetx") return closeSheet();
+    if (act === "pick" && st.sheet) { st.sheet.cls = id; selectIn(b); syncSave(); return; }
+    if (act === "size" && st.sheet) { st.sheet.size = id; selectIn(b); syncSave(); return; }
+    if (act === "save") { if (st.sheet && st.sheet.checked) { closeSheet(); return; } return saveMark(); }
+    if (act === "bb" && st.sheet) {
+      st.sheet.bb[b.getAttribute("data-seg")] = +id; selectIn(b);
+      var bs = root().querySelector('[data-act="bbsave"]'); var bb = st.sheet.bb;
+      if (bs) bs.disabled = !(bb.right != null && bb.transverse != null && bb.left != null);
+      return;
+    }
+    if (act === "bbsave" && st.sheet && r) { r.s.bbpsAnswer = st.sheet.bb; closeSheet(); return finish(); }
+    if (act === "dpick") return drillPick(id);
+    if (act === "dnext") return drillNext();
+  }
+  function selectIn(b) {
+    var g = b.parentNode, all = g.querySelectorAll(".edl-opt");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("on"); all[i].setAttribute("aria-checked", "false"); }
+    b.classList.add("on"); b.setAttribute("aria-checked", "true");
+  }
+  G.document.addEventListener("click", onClick, false);
+  G.document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !isOpen()) return; try { if (G.document.body.classList.contains("maik-open")) return; } catch (x) {} e.preventDefault(); back(); }, false);
+  G.document.addEventListener("visibilitychange", function () { if (st.run) st.run.last = now(); }, false);
+
+  var API = { open: open, isOpen: isOpen, back: back, close: close, _st: st };
+  G.ENDOLAB = API;
+})(typeof window !== "undefined" ? window : this);

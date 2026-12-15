@@ -108,7 +108,7 @@ test("DISCONNECTED: the model's own answer survives verbatim — no gate, no rew
   assert.ok(plain.trim().length > 0, "an unlinked answer must never come back empty");
   assert.match(plain, /pantoprazole 80 mg/i, "the model's own words reach the clinician unaltered");
   assert.doesNotMatch(plain, /could not be verified/i, "the evidence gate must not run with no evidence");
-  assert.doesNotMatch(plain, /Source: StewardMD Knowledge Base/i, "no source line for a book it never read");
+  assert.doesNotMatch(plain, /Reference: StewardMD Knowledge Base/i, "no source line for a book it never read");
   assert.doesNotMatch(plain, /reference passage on this topic/i, "no passage substitution when unlinked");
   assert.ok(!r.grounding || !r.grounding.removed, "nothing is reported as removed by a gate that did not run");
 });

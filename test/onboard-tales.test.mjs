@@ -43,7 +43,7 @@ test("171 subgroups: no two get the same story sequence", () => {
 test("every Home tool has its own story, and every tool a story names is real", () => {
   for (const a of Object.keys(T.FEATURE)) { assert.ok(ACTS.has(a), "not a Home tool: " + a); assert.ok(ST.isTrack("f_" + a)); }
   for (const s of SPECS) for (const a of T.SPEC[s].tools) assert.ok(ACTS.has(a), s + ": " + a);
-  for (const a of ["kardia", "maitri", "followcare", "queue", "surgx", "pglog", "research"]) assert.ok(T.FEATURE[a], a);
+  for (const a of ["kxlearn", "maitri", "followcare", "queue", "surgx", "pglog", "research"]) assert.ok(T.FEATURE[a], a);
 });
 test("every shape is one the story engine draws", () => {
   const all = [].concat(...Object.values(T.SPEC).map((x) => x.s.map((y) => y[0])), ...Object.values(T.FEATURE).map((f) => f[1].map((y) => y[0])), Object.values(T.ROLE).map((y) => y[0]));

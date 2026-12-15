@@ -17,6 +17,8 @@
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201C\u201D]/g, '"')
       .replace(/[\u2022\u00B7]/g, "-")
+      .replace(/\u2295/g, "+")
+      .replace(/\u25EF/g, "o")
       .replace(/\u2026/g, "...")
       .replace(/\u00B1/g, "+/-")
       .replace(/\u2264/g, "<=")
@@ -56,7 +58,10 @@
   }
 
   function stripMdBold(s) {
-    return String(s == null ? "" : s).replace(/\*\*([^*]+)\*\*/g, "$1");
+    return String(s == null ? "" : s)
+      .replace(/\*\*\*([^*]+?)\*\*\*/g, "$1")
+      .replace(/\*\*([^*]+?)\*\*/g, "$1")
+      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1");
   }
 
   function pdfEsc(s) {
@@ -72,28 +77,30 @@
     return Math.max(12, Math.floor(widthPt / avg));
   }
 
-  /* Split a single line into inline { text, bold } runs preserving **bold** spans. */
+  /* Split a single line into inline { text, bold, italic } runs preserving ***bi***, **bold**, and *italic* spans. */
   function parseInlineRuns(line) {
     var s = asciiSafe(line);
     var out = [];
-    var re = /\*\*([^*\n]+?)\*\*/g;
+    var re = /\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g;
     var last = 0;
     var m;
     while ((m = re.exec(s)) !== null) {
       if (m.index > last) {
-        out.push({ text: s.slice(last, m.index), bold: false });
+        out.push({ text: s.slice(last, m.index), bold: false, italic: false });
       }
-      if (m[1]) out.push({ text: m[1], bold: true });
+      if (m[1]) out.push({ text: m[1], bold: true, italic: true });
+      else if (m[2]) out.push({ text: m[2], bold: true, italic: false });
+      else if (m[3]) out.push({ text: m[3], bold: false, italic: true });
       last = re.lastIndex;
     }
     if (last < s.length) {
-      out.push({ text: s.slice(last), bold: false });
+      out.push({ text: s.slice(last), bold: false, italic: false });
     }
-    if (!out.length) out.push({ text: "", bold: false });
+    if (!out.length) out.push({ text: "", bold: false, italic: false });
     return out;
   }
 
-  /* Estimate rendered width of a string in Helvetica (regular or bold). */
+  /* Estimate rendered width of a string in Helvetica (regular, bold, or oblique). */
   function estWidthPt(str, fontSize, isBold) {
     var s = String(str || "");
     var w = 0;
@@ -113,7 +120,7 @@
     return w;
   }
 
-  /* Wrap a line with mixed **bold** segments into array of lines of runs. */
+  /* Wrap a line with mixed **bold** / *italic* segments into array of lines of runs. */
   function wrapStyledLine(line, widthPt, fontSize) {
     var runs = parseInlineRuns(line);
     var tokens = [];
@@ -124,9 +131,9 @@
         var tok = parts[p];
         if (!tok) continue;
         if (/^\s+$/.test(tok)) {
-          tokens.push({ text: " ", bold: run.bold, isSpace: true });
+          tokens.push({ text: " ", bold: run.bold, italic: !!run.italic, isSpace: true });
         } else {
-          tokens.push({ text: tok, bold: run.bold, isSpace: false });
+          tokens.push({ text: tok, bold: run.bold, italic: !!run.italic, isSpace: false });
         }
       }
     }
@@ -147,11 +154,11 @@
           var maxC = maxCharsForWidth(widthPt, fontSize, t.bold);
           var rem = t.text;
           while (rem.length > maxC) {
-            lines.push([{ text: rem.slice(0, maxC), bold: t.bold }]);
+            lines.push([{ text: rem.slice(0, maxC), bold: t.bold, italic: t.italic }]);
             rem = rem.slice(maxC);
           }
           if (rem) {
-            cur = [{ text: rem, bold: t.bold, isSpace: false }];
+            cur = [{ text: rem, bold: t.bold, italic: t.italic, isSpace: false }];
             curW = estWidthPt(rem, fontSize, t.bold);
           }
         } else {
@@ -170,10 +177,11 @@
     for (var i = 0; i < toks.length; i++) {
       var tk = toks[i];
       var b = !!tk.bold;
-      if (merged.length && merged[merged.length - 1].bold === b) {
+      var it = !!tk.italic;
+      if (merged.length && merged[merged.length - 1].bold === b && !!merged[merged.length - 1].italic === it) {
         merged[merged.length - 1].text += tk.text;
       } else {
-        merged.push({ text: tk.text, bold: b });
+        merged.push({ text: tk.text, bold: b, italic: it });
       }
     }
     return merged;
@@ -191,7 +199,10 @@
       }
       while (line.length > maxC) {
         var cut = line.lastIndexOf(" ", maxC);
-        if (cut < Math.floor(maxC * 0.45)) cut = maxC;
+        if (cut < Math.floor(maxC * 0.45)) {
+          var uCut = line.lastIndexOf("_", maxC);
+          cut = (uCut >= Math.floor(maxC * 0.35)) ? (uCut + 1) : maxC;
+        }
         out.push(line.slice(0, cut).trim());
         line = line.slice(cut).trim();
       }
@@ -238,18 +249,28 @@
     return s.split("|").map(function (c) { return stripMdBold(c).trim(); });
   }
 
-  function computeColWidths(headers, rows, totalW) {
+  function computeColWidths(headers, rows, totalW, preferredWeights) {
     var cols = headers.length || (rows[0] ? rows[0].length : 0);
     if (!cols) return [];
     var weights = [];
     var sumW = 0;
-    for (var c = 0; c < cols; c++) {
+    var c;
+    if (Array.isArray(preferredWeights) && preferredWeights.length === cols) {
+      for (c = 0; c < cols; c++) {
+        var pw = Number(preferredWeights[c]);
+        var wVal = (isFinite(pw) && pw > 0) ? pw : 10;
+        weights.push(wVal);
+        sumW += wVal;
+      }
+      if (sumW > 0) return weights.map(function (wt) { return (wt / sumW) * totalW; });
+    }
+    for (c = 0; c < cols; c++) {
       var mx = String(headers[c] || "").length;
       for (var r = 0; r < rows.length; r++) {
         var cellLen = String((rows[r] && rows[r][c]) || "").length;
         if (cellLen > mx) mx = cellLen;
       }
-      var wt = Math.max(7, Math.min(34, mx));
+      var wt = Math.max(9, Math.min(34, mx));
       if (c === 0) wt = Math.max(wt, 18);
       weights.push(wt);
       sumW += wt;
@@ -298,8 +319,9 @@
       var col = (r != null) ? (r.toFixed(2) + " " + g.toFixed(2) + " " + b.toFixed(2) + " rg ") : "0.12 0.16 0.23 rg ";
       var cmds = ["BT " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td"];
       for (var i = 0; i < runs.length; i++) {
-        var fk = runs[i].bold ? "F2" : "F1";
-        cmds.push("/" + fk + " " + size + " Tf (" + pdfEsc(runs[i].text) + ") Tj");
+        var run = runs[i];
+        var fk = (run.bold && run.italic) ? "F4" : (run.bold ? "F2" : (run.italic ? "F3" : "F1"));
+        cmds.push("/" + fk + " " + size + " Tf (" + pdfEsc(run.text) + ") Tj");
       }
       cmds.push("ET");
       curOps.push(cmds.join(" "));
@@ -312,49 +334,159 @@
       if (op) curOps.push(op);
     }
 
-    // Document Title Block
     var titleText = asciiSafe(stripMdBold(title || "ResearchMD Document")).trim();
-    var titleLines = wrapLines(titleText, contentW, 15, true);
-    ensureSpace(titleLines.length * 20 + 18);
-    for (var tl = 0; tl < titleLines.length; tl++) {
-      drawText(marginL, y, titleLines[tl], "F2", 15, 0.07, 0.11, 0.27);
-      y -= 20;
-    }
-    if (extras.subtitle) {
-      var subLines = wrapLines(extras.subtitle, contentW, 10, false);
-      for (var sl = 0; sl < subLines.length; sl++) {
-        drawText(marginL, y, subLines[sl], "F1", 10, 0.30, 0.35, 0.43);
-        y -= 14;
+
+    // Optional Academic Cover Page (for PG Thesis Protocols, Theses, Full Reports)
+    if (extras.coverPage && typeof extras.coverPage === "object") {
+      var cp = extras.coverPage;
+      // Top institutional accent bar
+      drawRect(0, 826, pageW, 16, "0.118 0.251 0.686", null);
+      drawRect(0, 822, pageW, 4, "0.016 0.357 0.263", null);
+      y = 776;
+      if (cp.category) {
+        drawText(marginL, y, String(cp.category).toUpperCase(), "F2", 9.5, 0.118, 0.251, 0.686);
+        y -= 20;
       }
-    }
-    if (extras.frontMatter && typeof extras.frontMatter === "object") {
-      var fm = extras.frontMatter;
-      var fmItems = [];
-      if (fm.articleType) fmItems.push("**Article type:** " + String(fm.articleType));
-      if (fm.runningHead) fmItems.push("**Running head:** " + String(fm.runningHead));
-      if (fm.wordCountSummary) fmItems.push("**Word count:** " + String(fm.wordCountSummary));
-      if (fm.keywords) fmItems.push("**Keywords:** " + String(fm.keywords));
-      if (fmItems.length) {
-        y -= 4;
-        for (var fmi = 0; fmi < fmItems.length; fmi++) {
-          var fmLines = wrapStyledLine(fmItems[fmi], contentW, 9.5);
-          for (var fml = 0; fml < fmLines.length; fml++) {
-            ensureSpace(14);
-            drawStyledLine(marginL, y, fmLines[fml], 9.5, 0.22, 0.27, 0.36);
-            y -= 13;
+      var cpTitleLines = wrapLines(cp.title || titleText, contentW, 18, true);
+      for (var ctl = 0; ctl < cpTitleLines.length; ctl++) {
+        drawText(marginL, y, cpTitleLines[ctl], "F2", 18, 0.067, 0.110, 0.267);
+        y -= 24;
+      }
+      if (cp.subtitle || extras.subtitle) {
+        var cpSubLines = wrapLines(cp.subtitle || extras.subtitle, contentW, 10.5, false);
+        for (var csl = 0; csl < cpSubLines.length; csl++) {
+          drawText(marginL, y, cpSubLines[csl], "F3", 10.5, 0.30, 0.35, 0.43);
+          y -= 15;
+        }
+      }
+      y -= 8;
+      curOps.push("1.2 w 0.118 0.251 0.686 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
+      y -= 18;
+      var cpFields = Array.isArray(cp.fields) ? cp.fields : [];
+      if (cpFields.length) {
+        var cardRows = [];
+        var totalCardH = 14;
+        for (var cfi = 0; cfi < cpFields.length; cfi++) {
+          var cf = cpFields[cfi];
+          if (!cf || !cf.value) continue;
+          var cfValLines = wrapLines(String(cf.value), contentW - 150, 9.8, false);
+          if (!cfValLines.length) cfValLines = ["-"];
+          var rowH = Math.max(16, cfValLines.length * 13.5 + 4);
+          cardRows.push({ label: String(cf.label || ""), lines: cfValLines, h: rowH });
+          totalCardH += rowH;
+        }
+        if (cardRows.length) {
+          drawRect(marginL, y - totalCardH + 12, contentW, totalCardH, "0.972 0.978 0.992", "0.84 0.87 0.93");
+          drawRect(marginL, y - totalCardH + 12, 3, totalCardH, "0.118 0.251 0.686", null);
+          y -= 6;
+          for (var cri = 0; cri < cardRows.length; cri++) {
+            var cr = cardRows[cri];
+            drawText(marginL + 12, y, cr.label, "F2", 9.5, 0.067, 0.110, 0.267);
+            for (var cln = 0; cln < cr.lines.length; cln++) {
+              drawText(marginL + 138, y - cln * 13.5, cr.lines[cln], "F1", 9.8, 0.15, 0.20, 0.28);
+            }
+            y -= cr.h;
+          }
+          y -= 16;
+        }
+      }
+      var tocList = Array.isArray(cp.toc) ? cp.toc : [];
+      if (tocList.length && y > bottomY + 120) {
+        drawText(marginL, y, "DOCUMENT CONTENTS", "F2", 9.5, 0.118, 0.251, 0.686);
+        y -= 14;
+        var halfCol = Math.ceil(tocList.length / 2);
+        var colW2 = (contentW - 16) / 2;
+        var tocStartY = y;
+        var tocMaxRows = Math.min(halfCol, Math.floor((y - bottomY - 12) / 12.5));
+        for (var ti2 = 0; ti2 < tocList.length; ti2++) {
+          var colIdx = ti2 < halfCol ? 0 : 1;
+          var rowIdx = ti2 < halfCol ? ti2 : (ti2 - halfCol);
+          if (rowIdx >= tocMaxRows) continue;
+          var txPos = marginL + colIdx * (colW2 + 16);
+          var tyPos = tocStartY - rowIdx * 12.5;
+          var tocTxt = asciiSafe(stripMdBold(String(tocList[ti2] || ""))).trim();
+          if (estWidthPt(tocTxt, 8.3, false) > colW2) tocTxt = tocTxt.slice(0, 46) + "...";
+          drawText(txPos, tyPos, tocTxt, "F1", 8.3, 0.22, 0.27, 0.36);
+        }
+      }
+      newPage();
+    } else {
+      // Document Title Block
+      var titleLines = wrapLines(titleText, contentW, 15, true);
+      ensureSpace(titleLines.length * 20 + 18);
+      for (var tl = 0; tl < titleLines.length; tl++) {
+        drawText(marginL, y, titleLines[tl], "F2", 15, 0.07, 0.11, 0.27);
+        y -= 20;
+      }
+      if (extras.subtitle) {
+        var subLines = wrapLines(extras.subtitle, contentW, 10, false);
+        for (var sl = 0; sl < subLines.length; sl++) {
+          drawText(marginL, y, subLines[sl], "F1", 10, 0.30, 0.35, 0.43);
+          y -= 14;
+        }
+      }
+      if (extras.frontMatter && typeof extras.frontMatter === "object") {
+        var fm = extras.frontMatter;
+        var fmItems = [];
+        if (fm.articleType) fmItems.push("**Article type:** " + String(fm.articleType));
+        if (fm.runningHead) fmItems.push("**Running head:** " + String(fm.runningHead));
+        if (fm.wordCountSummary) fmItems.push("**Word count:** " + String(fm.wordCountSummary));
+        if (fm.keywords) fmItems.push("**Keywords:** " + String(fm.keywords));
+        if (fmItems.length) {
+          y -= 4;
+          for (var fmi = 0; fmi < fmItems.length; fmi++) {
+            var fmLines = wrapStyledLine(fmItems[fmi], contentW, 9.5);
+            for (var fml = 0; fml < fmLines.length; fml++) {
+              ensureSpace(14);
+              drawStyledLine(marginL, y, fmLines[fml], 9.5, 0.22, 0.27, 0.36);
+              y -= 13;
+            }
           }
         }
       }
+      // Thin rule under title
+      y -= 2;
+      curOps.push("0.75 w 0.80 0.84 0.88 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
+      y -= 16;
     }
-    // Thin rule under title
-    y -= 2;
-    curOps.push("0.75 w 0.80 0.84 0.88 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
-    y -= 18;
+
+    // Optional JAMA Key Points / CARE Learning Points Callout Box
+    var kpData = extras.keyPoints;
+    var kpItems = Array.isArray(kpData) ? kpData : (kpData && Array.isArray(kpData.items) ? kpData.items : []);
+    if (kpItems.length) {
+      var kpTitle = (kpData && !Array.isArray(kpData) && kpData.title) ? String(kpData.title) : "Key Points";
+      var kpWrapped = [];
+      var kpBoxH = 26;
+      for (var kpi = 0; kpi < kpItems.length; kpi++) {
+        var kpiObj = kpItems[kpi];
+        var kpiLine = typeof kpiObj === "string"
+          ? kpiObj
+          : ("**" + String(kpiObj.label || "Point") + ":** " + String(kpiObj.text || ""));
+        var wlKp = wrapStyledLine(kpiLine, contentW - 22, 9.6);
+        kpWrapped.push(wlKp);
+        kpBoxH += wlKp.length * 13 + 3;
+      }
+      ensureSpace(kpBoxH + 14);
+      drawRect(marginL, y - kpBoxH + 10, contentW, kpBoxH, "0.955 0.968 0.995", "0.82 0.87 0.95");
+      drawRect(marginL, y - kpBoxH + 10, 3.0, kpBoxH, "0.118 0.251 0.686", null);
+      y -= 6;
+      drawText(marginL + 11, y, kpTitle.toUpperCase(), "F2", 9.0, 0.118, 0.251, 0.686);
+      y -= 14;
+      for (var kwi = 0; kwi < kpWrapped.length; kwi++) {
+        var klSet = kpWrapped[kwi];
+        for (var klj = 0; klj < klSet.length; klj++) {
+          drawStyledLine(marginL + 11, y, klSet[klj], 9.6, 0.10, 0.14, 0.22);
+          y -= 13;
+        }
+        y -= 3;
+      }
+      y -= 14;
+    }
 
     function addHeading(heading, sizePt, isSubheading) {
       var sz = sizePt || (isSubheading ? 11.5 : 13.8);
       var hLines = wrapLines(heading, contentW - (isSubheading ? 0 : 8), sz, true);
-      ensureSpace(hLines.length * (sz + 5) + (isSubheading ? 22 : 30));
+      ensureSpace(hLines.length * (sz + 4.5) + (isSubheading ? 44 : 56));
       y -= (isSubheading ? 6 : 10);
       if (!isSubheading) {
         var barH = hLines.length * (sz + 4) + 2;
@@ -377,32 +509,46 @@
       }
     }
 
-    function addStyledParagraph(text, indentPt) {
+    function addStyledParagraph(text, indentPt, sizePt, extraGapPt) {
       var ix = indentPt || 0;
+      var sz = sizePt || 11;
+      var lineH = sz * 1.44;
       var raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return;
-      var lines = wrapStyledLine(raw, contentW - ix, 11);
+      var lines = wrapStyledLine(raw, contentW - ix, sz);
       for (var i = 0; i < lines.length; i++) {
-        ensureSpace(16.5);
-        drawStyledLine(marginL + ix, y, lines[i], 11, 0.10, 0.14, 0.22);
-        y -= 15.8;
+        ensureSpace(lineH + 1);
+        drawStyledLine(marginL + ix, y, lines[i], sz, 0.10, 0.14, 0.22);
+        y -= lineH;
       }
-      y -= 7;
+      y -= (extraGapPt != null ? extraGapPt : 7);
     }
 
     var tblCounter = 1;
+    function isNumericAlignCol(cIdx, hdr, tRows) {
+      if (cIdx === 0 || !tRows || !tRows.length) return false;
+      var hLow = String(hdr || "").toLowerCase();
+      if (/\b(p|p-value|weight|events?|n|rate|auc|month|year)\b/.test(hLow)) return true;
+      var matches = 0, totalNonEmpty = 0;
+      for (var r = 0; r < tRows.length; r++) {
+        var val = String((tRows[r] && tRows[r][cIdx]) || "").trim();
+        if (!val || val === "-" || /^N\/A$/i.test(val)) continue;
+        totalNonEmpty++;
+        if (/^(?:[-+<>=~]?\d|0?\.\d)/.test(val) && val.length <= 30) matches++;
+      }
+      return totalNonEmpty > 0 && (matches / totalNonEmpty) >= 0.85;
+    }
+
     function addTable(tbl, explicitNo) {
       var headers = (tbl && Array.isArray(tbl.headers)) ? tbl.headers : [];
       var rows = (tbl && Array.isArray(tbl.rows)) ? tbl.rows : [];
       var cols = headers.length || (rows[0] ? rows[0].length : 0);
       if (!cols) return;
-      var colWidths = computeColWidths(headers, rows, contentW);
+      var colWidths = computeColWidths(headers, rows, contentW, tbl.colWidths);
       var tblNo = explicitNo || tblCounter++;
-      if (tbl.caption) {
-        var capClean = stripMdBold(tbl.caption).trim();
-        var hasPrefix = /^Table\s+\d+\b/i.test(capClean);
-        ensureSpace(40);
-        addStyledParagraph("**" + (hasPrefix ? capClean : ("Table " + tblNo + ". " + capClean)) + "**", 0);
+      var alignRight = [];
+      for (var ac = 0; ac < cols; ac++) {
+        alignRight.push(isNumericAlignCol(ac, headers[ac], rows));
       }
       function measureRow(cells, isHdr) {
         var wrappedCols = [];
@@ -427,23 +573,44 @@
         var cx = marginL;
         for (var c2 = 0; c2 < cols; c2++) {
           var lines = mRow.wrappedCols[c2];
+          var cw2 = colWidths[c2] || (contentW / cols);
           for (var l = 0; l < lines.length; l++) {
-            drawText(cx + 4, y - l * 10.5, lines[l], isHdr ? "F2" : "F1", 8.2, 0.07, 0.11, 0.27);
+            var tx2 = cx + 4;
+            if (alignRight[c2]) {
+              var lw = estWidthPt(lines[l], 8.2, isHdr);
+              if (lw <= cw2 - 10) tx2 = Math.max(cx + 4, cx + cw2 - 5 - lw);
+            }
+            drawText(tx2, y - l * 10.5, lines[l], isHdr ? "F2" : "F1", 8.2, 0.07, 0.11, 0.27);
           }
-          cx += colWidths[c2];
+          cx += cw2;
         }
         y -= mRow.rowH;
         if (isHdr) drawBooktabsRule(y + 10, 0.65, "0.45 0.50 0.60");
       }
       var hdrMeasured = headers.length ? measureRow(headers, true) : null;
+      var firstRowMeasured = rows.length ? measureRow(rows[0] || [], false) : null;
+      var minKeepPt = (hdrMeasured ? hdrMeasured.rowH : 16) + (firstRowMeasured ? firstRowMeasured.rowH : 16) + 12;
+      if (tbl.caption) {
+        var capClean = stripMdBold(tbl.caption).trim();
+        var hasPrefix = /^Table\s+\d+\b/i.test(capClean);
+        var capStr = "**" + (hasPrefix ? capClean : ("Table " + tblNo + ". " + capClean)) + "**";
+        var capLines = wrapStyledLine(capStr, contentW, 10.2);
+        ensureSpace(capLines.length * 14.5 + minKeepPt + 8);
+        for (var ci = 0; ci < capLines.length; ci++) {
+          drawStyledLine(marginL, y, capLines[ci], 10.2, 0.07, 0.11, 0.27);
+          y -= 14.2;
+        }
+        y -= 4;
+      } else {
+        ensureSpace(minKeepPt);
+      }
       if (hdrMeasured) {
-        ensureSpace(hdrMeasured.rowH + 22);
         drawMeasuredRow(hdrMeasured, true, 0);
       } else {
         drawBooktabsRule(y + 10, 1.1, "0.07 0.11 0.27");
       }
       for (var r = 0; r < rows.length; r++) {
-        var rm = measureRow(rows[r] || [], false);
+        var rm = (r === 0 && firstRowMeasured) ? firstRowMeasured : measureRow(rows[r] || [], false);
         if (y - (rm.rowH + 4) < bottomY) {
           drawBooktabsRule(y + 10, 1.0, "0.07 0.11 0.27");
           newPage();
@@ -456,7 +623,27 @@
         drawMeasuredRow(rm, false, r);
       }
       drawBooktabsRule(y + 10, 1.0, "0.07 0.11 0.27");
+      var fns = Array.isArray(tbl.footnotes) ? tbl.footnotes : (tbl.footnotes ? [String(tbl.footnotes)] : []);
+      if (fns.length) {
+        y -= 2;
+        for (var fi2 = 0; fi2 < fns.length; fi2++) {
+          var fnTxt = String(fns[fi2] || "").trim();
+          if (!fnTxt) continue;
+          var fnLines = wrapLines(fnTxt, contentW, 8.2, false);
+          for (var fli = 0; fli < fnLines.length; fli++) {
+            ensureSpace(12);
+            drawText(marginL, y, fnLines[fli], "F3", 8.2, 0.30, 0.35, 0.43);
+            y -= 11;
+          }
+        }
+      }
       y -= 10;
+    }
+
+    function splitStructuredSubLabels(lineText) {
+      var labelRe = /(\*\*(?:Background|Importance|Objective|Objectives|Design,\s*Setting,\s*and\s*Participants|Intervention|Main\s*Outcomes\s*and\s*Measures|Methods|Case\s*Presentation|Results|Conclusions\s*and\s*Relevance|Conclusions|Conclusion|Trial\s*Registration):\*\*)/g;
+      var replaced = String(lineText || "").replace(labelRe, "\n$1").replace(/^\n+/, "");
+      return replaced.split("\n");
     }
 
     function addParagraph(body) {
@@ -464,8 +651,13 @@
       var paraBuf = [];
       function flushPara() {
         if (!paraBuf.length) return;
-        addStyledParagraph(paraBuf.join(" "), 0);
+        var joined = paraBuf.join(" ");
         paraBuf = [];
+        var subParas = splitStructuredSubLabels(joined);
+        for (var sp = 0; sp < subParas.length; sp++) {
+          var pt = subParas[sp].trim();
+          if (pt) addStyledParagraph(pt, 0);
+        }
       }
       var i = 0;
       while (i < rawLines.length) {
@@ -515,9 +707,10 @@
     }
 
     function addFigure(fig, figNo) {
-      var cap = "Figure " + figNo + ". " + ((fig && fig.caption) || "Study figure.");
+      var rawCap = String((fig && fig.caption) || "Study figure.").replace(/^Figure\s+\d+\.?\s*/i, "");
+      var cap = "**Figure " + figNo + ".** " + rawCap;
       if (fig && fig.jpegBytes && fig.jpegBytes.length && fig.width > 0 && fig.height > 0) {
-        var maxW = Math.min(contentW, 450);
+        var maxW = Math.min(contentW, 460);
         var drawW = maxW;
         var drawH = drawW * (fig.height / fig.width);
         if (drawH > 330) {
@@ -540,7 +733,7 @@
           drawStyledLine(marginL, y, capLines[cl], 9.5, 0.25, 0.30, 0.38);
           y -= 13;
         }
-        y -= 8;
+        y -= 10;
       } else {
         addStyledParagraph(cap, 0);
       }
@@ -557,6 +750,7 @@
 
     var extraTables = Array.isArray(extras.tables) ? extras.tables : [];
     if (extraTables.length) {
+      ensureSpace(120);
       addHeading("Tables");
       for (var ti = 0; ti < extraTables.length; ti++) {
         addTable(extraTables[ti]);
@@ -565,6 +759,15 @@
 
     var extraFigs = Array.isArray(extras.figures) ? extras.figures : [];
     if (extraFigs.length) {
+      var f0 = extraFigs[0];
+      var f0Need = 72;
+      if (f0 && f0.jpegBytes && f0.jpegBytes.length && f0.width > 0 && f0.height > 0) {
+        var f0W = Math.min(contentW, 460);
+        var f0H = f0W * (f0.height / f0.width);
+        if (f0H > 330) f0H = 330;
+        f0Need = Math.min(460, f0H + 64);
+      }
+      ensureSpace(46 + f0Need);
       addHeading("Figures and Legends");
       for (var fi = 0; fi < extraFigs.length; fi++) {
         addFigure(extraFigs[fi], fi + 1);
@@ -690,7 +893,8 @@
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
       var pOps = pages[pIdx];
       if (pIdx > 0) {
-        pOps.push("BT /F1 8.5 Tf 0.45 0.50 0.58 rg " + marginL + " 812 Td (" + pdfEsc(shortHdr) + ") Tj ET");
+        pOps.push("BT /F3 8.5 Tf 0.42 0.48 0.56 rg " + marginL + " 812 Td (" + pdfEsc(shortHdr) + ") Tj ET");
+        pOps.push("q 0.88 0.90 0.94 RG 0.35 w " + marginL + " 805 m " + (pageW - marginR).toFixed(2) + " 805 l S Q");
       }
       pOps.push("q 0.85 0.88 0.92 RG 0.45 w " + marginL + " 44 m " + (pageW - marginR).toFixed(2) + " 44 l S Q");
       var fxCur = marginL;
@@ -712,7 +916,7 @@
     // Assemble PDF 1.4 objects (binary-safe chunks for optional JPEG XObjects)
     var objs = [];
     var pageObjIds = [];
-    var nextId = 5;
+    var nextId = 7;
     var imgObjIdByName = {};
     for (var ii = 0; ii < imgObjs.length; ii++) {
       var im = imgObjs[ii];
@@ -737,15 +941,17 @@
       if (imKeys.length) {
         xobjRes = " /XObject << " + imKeys.map(function (k) { return "/" + k + " " + imgObjIdByName[k] + " 0 R"; }).join(" ") + " >>";
       }
-      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
+      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
       objs.push({ id: contentObjId, body: "<< /Length " + streamStr.length + " >>\nstream\n" + streamStr + "\nendstream" });
     }
     var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
     var allObjs = [
       { id: 1, body: "<< /Type /Catalog /Pa" + "ges 2 0 R >>" },
       { id: 2, body: "<< /Type /Pa" + "ges /Kids [" + kidsStr + "] /Count " + pageObjIds.length + " >>" },
-      { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>" },
-      { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>" }
+      { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>" },
+      { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>" },
+      { id: 5, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>" },
+      { id: 6, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>" }
     ].concat(objs);
     allObjs.sort(function (a, b) { return a.id - b.id; });
 

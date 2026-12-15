@@ -108,6 +108,9 @@
     pathways: function () { return req("GET", "/pathways"); },
     hospitalGet: function () { return req("GET", "/hospital"); },
     hospitalSet: function (info) { return req("POST", "/hospital", info); },
+    hospitalMembers: function (hospitalId) { return req("GET", "/hospital-members?hospitalId=" + encodeURIComponent(hospitalId)); },
+    hospitalMemberAdd: function (payload) { return req("POST", "/hospital-members", payload); },
+    hospitalMemberRemove: function (hospitalId, memberUid) { return req("POST", "/hospital-members", { hospitalId: hospitalId, memberUid: memberUid, remove: true }); },
     enroll: function (payload) { return req("POST", "/enroll", payload); },
     episodes: function () { return req("GET", "/episodes"); },
     episode: function (id) { return req("GET", "/episode?id=" + encodeURIComponent(id)); },
@@ -257,7 +260,7 @@
       "body.dark .fc-sheet.fcai .fc-btn:hover,body.v3-dark .fc-sheet.fcai .fc-btn:hover{filter:brightness(1.08);box-shadow:0 20px 44px -12px rgba(34,211,191,.95)}body.dark .fc-sheet.fcai .fc-btn:active,body.v3-dark .fc-sheet.fcai .fc-btn:active{transform:translateY(1px) scale(.99)}",
       "body.dark .fc-sheet.fcai .fc-btn.sec,body.v3-dark .fc-sheet.fcai .fc-btn.sec{background:rgba(94,234,212,.07);color:#8ef0df;border:1px solid rgba(94,234,212,.38);box-shadow:none}",
       "body.dark .fc-sheet.fcai .fc-field input,body.dark .fc-sheet.fcai .fc-field select,body.dark .fc-sheet.fcai .fc-ta,body.dark .fc-sheet.fcai input,body.dark .fc-sheet.fcai select,body.dark .fc-sheet.fcai textarea,body.v3-dark .fc-sheet.fcai .fc-field input,body.v3-dark .fc-sheet.fcai .fc-field select,body.v3-dark .fc-sheet.fcai .fc-ta,body.v3-dark .fc-sheet.fcai input,body.v3-dark .fc-sheet.fcai select,body.v3-dark .fc-sheet.fcai textarea{background:rgba(6,20,24,.72);border:1px solid rgba(94,234,212,.22);color:#e9f6f3;border-radius:12px}",
-      "body.dark .fc-sheet.fcai .fc-field input:focus,body.dark .fc-sheet.fcai select:focus,body.dark .fc-sheet.fcai textarea:focus,body.v3-dark .fc-sheet.fcai .fc-field input:focus,body.v3-dark .fc-sheet.fcai select:focus,body.v3-dark .fc-sheet.fcai textarea:focus{outline:none;border-color:rgba(94,234,212,.6);box-shadow:0 0 0 3px rgba(94,234,212,.16)}",
+      "body.dark .fc-sheet.fcai .fc-field input:focus,body.dark .fc-sheet.fcai select:focus,body.dark .fc-sheet.fcai textarea:focus,body.v3-dark .fc-sheet.fcai .fc-field input:focus,body.v3-dark .fc-sheet.fcai select:focus,body.v3-dark .fc-sheet.fcai textarea:focus{outline:none;border-color:rgba(148,163,184,.48);box-shadow:none}",
       "body.dark .fc-sheet.fcai .fc-field label,body.v3-dark .fc-sheet.fcai .fc-field label{color:#bcd6d1}body.dark .fc-sheet.fcai .fc-empty,body.v3-dark .fc-sheet.fcai .fc-empty{color:#82a09b}",
       "body.dark .fc-sheet.fcai .fc-tmpl,body.v3-dark .fc-sheet.fcai .fc-tmpl{background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.22);color:#bff3ea}",
       "body.dark .fc-sheet.fcai .fc-ai-draft,body.v3-dark .fc-sheet.fcai .fc-ai-draft{border-color:rgba(94,234,212,.5);color:#8ef0df;background:rgba(94,234,212,.06)}",
@@ -336,10 +339,10 @@
        * external keyboard (or any switch/AT user) had no idea where they were. Browser defaults do
        * not survive here because these are restyled buttons and divs. :focus-visible keeps it off
        * the pointer path, so nothing changes for touch. */
-      ".fc-sheet :focus-visible{outline:2.5px solid #0e6e63;outline-offset:2px;border-radius:10px}",
+      ".fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2.5px solid #0e6e63;outline-offset:2px;border-radius:10px}",
       // On the teal header a teal ring is invisible, so the ring inverts there.
-      ".fc-hd :focus-visible{outline-color:#fff;outline-offset:2px}",
-      "body.dark .fc-sheet :focus-visible,body.v3-dark .fc-sheet :focus-visible{outline-color:#5eead4}",
+      ".fc-hd :not(input,textarea,select,[contenteditable]):focus-visible{outline-color:#fff;outline-offset:2px}",
+      "body.dark .fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible,body.v3-dark .fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline-color:#5eead4}",
 
       /* == Reduced motion =====================================================================
        * The JS guard (_RM) only covers the motion.dev helpers. It never covered the CSS: UI v2 adds
@@ -558,7 +561,7 @@
       API.hospitalSet({ hospitalId: id, hospitalName: hnm.value }).then(function (r) {
         save.disabled = false; save.textContent = "Save hospital";
         if (r.body && r.body.ok) renderEnrollForm(body, { hospitalId: id, hospitalName: hnm.value }, prefill);
-        else err.appendChild(h("div", { "class": "fc-err", text: "Could not save hospital." }));
+        else err.appendChild(h("div", { "class": "fc-err", text: hospitalSetErrorText(r.status, r.body) }));
       }).catch(function () { save.disabled = false; save.textContent = "Save hospital"; err.appendChild(h("div", { "class": "fc-err", text: "Connection problem." })); });
     });
     [field("Hospital ID", hid), field("Hospital name", hnm)].forEach(function (f) { body.appendChild(f); });
@@ -617,9 +620,9 @@
       submit.addEventListener("click", function () {
         errBox.innerHTML = "";
         var v = validateEnroll(form, PATHWAYS ? { get: function (id) { return PATHWAYS.filter(function (p) { return p.id === id; })[0]; } } : null);
-        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
-        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); return; }
-        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); return; }
+        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
         var payload = Object.assign({}, v.value, { consentAttested: true, isMinor: form.isMinor, guardianPhone: form.guardianPhone });
         submit.disabled = true; submit.textContent = "Creating…";
         API.enroll(payload).then(function (res) {
@@ -652,9 +655,103 @@
     var M = { bad_pathway: "Please choose a valid recovery pathway.", bad_phone: "Please enter a valid mobile number.", missing_tenant: "Missing hospital. Please set your hospital first.", missing_hospitalId: "Missing hospital. Please set your hospital first.", hospital_not_set: "Please set your hospital before enrolling patients.", hospital_mismatch: "That hospital does not match your account.", consent_required: "Please confirm the patient was informed and consented.", guardian_required: "Enter the guardian's mobile number for a minor.", not_configured: "FollowCare isn't fully set up yet — please try again later.", signin_required: "Please sign in to enroll a patient." };
     return M[code] || "Could not create the recovery link.";
   }
+  // Plain words for a refused hospital bind. A 403 here means the hospital already exists and this
+  // doctor is not on its member list yet; never show the raw error code.
+  function hospitalSetErrorText(status, body) {
+    var code = body && body.error;
+    if (status === 403 || code === "hospital_forbidden") return "This hospital is already set up in FollowCare. Ask its FollowCare owner to add you.";
+    if (status === 401 || code === "signin_required") return "Please sign in to use FollowCare.";
+    return "Could not save hospital.";
+  }
+  // Plain words for a refused doctor add/remove. The server's 404 for an unknown email carries no
+  // other account detail, and this mapping shows none either.
+  function memberErrorText(status, body) {
+    var code = body && body.error;
+    if (status === 404 || code === "no_account_with_that_email") return "No StewardMD account with that email.";
+    if (code === "invalid_email") return "Enter a valid email address.";
+    if (code === "owner_protected") return "The hospital owner cannot be removed or changed.";
+    if (status === 403 || code === "hospital_forbidden") return "Only the hospital owner or an admin can manage doctors.";
+    if (code === "not_found") return "That doctor is no longer listed. Close and reopen settings.";
+    return "Could not update doctors. Try again.";
+  }
+  // Doctors section at the foot of the hospital (voice and ambulance) settings screen. The server
+  // answers 403 to anyone who is not the hospital owner or an admin, and then this renders nothing,
+  // so plain members see no new UI. The owner can add a doctor as an admin; an admin adds members.
+  function renderDoctorsSection(body, hospitalId) {
+    var host = h("div");
+    body.appendChild(host);
+    function load() {
+      var p;
+      if (hospitalId) p = API.hospitalMembers(hospitalId);
+      else p = API.hospitalGet().then(function (r) {
+        var hosp = r.body && r.body.hospital;
+        if (!hosp || !hosp.hospitalId) return { status: 400, body: {} };
+        hospitalId = hosp.hospitalId;
+        return API.hospitalMembers(hospitalId);
+      });
+      p.then(function (r) {
+        if (!r || r.status !== 200 || !r.body || !r.body.members) return;
+        host.innerHTML = "";
+        host.appendChild(h("div", { style: "margin:18px 0 6px;font-weight:800;font-size:15px;color:#0e6e63", text: "Doctors" }));
+        host.appendChild(h("div", { style: "margin:0 0 8px;color:var(--slate,#5a7184);font-size:12.5px", text: "Doctors who can use this hospital in FollowCare. Add a doctor by the email they sign in to StewardMD with." }));
+        var err = h("div", { role: "alert", tabindex: "-1" });
+        var roleLabel = { owner: "Owner", admin: "Admin", member: "Doctor" };
+        r.body.members.forEach(function (m) {
+          var title = m.name || m.email || m.uid || "Doctor";
+          var sub = roleLabel[m.role] || "Doctor";
+          if (m.name && m.email) sub += " · " + m.email;
+          if (!m.active) sub += " · Removed";
+          var meta = h("div", { style: "flex:1;min-width:0" }, [
+            h("div", { style: "font-weight:700;font-size:14px;word-break:break-all", text: title }),
+            h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184)", text: sub })
+          ]);
+          var rowKids = [meta];
+          if (m.role !== "owner" && m.active) {
+            var rm = h("button", { "class": "fc-btn sec", "aria-label": "Remove " + title, text: "Remove" });
+            rm.addEventListener("click", function () {
+              if (!rm._fcArm) {
+                rm._fcArm = true; rm.textContent = "Tap again to remove";
+                try { setTimeout(function () { if (rm._fcArm) { rm._fcArm = false; rm.textContent = "Remove"; } }, 4000); } catch (e) {}
+                return;
+              }
+              err.innerHTML = ""; rm.disabled = true; rm.textContent = "Removing…";
+              API.hospitalMemberRemove(hospitalId, m.uid).then(function (res) {
+                if (res.body && res.body.ok) { toast("Doctor removed."); load(); }
+                else { rm.disabled = false; rm._fcArm = false; rm.textContent = "Remove"; err.appendChild(h("div", { "class": "fc-err", text: memberErrorText(res.status, res.body) })); }
+              }).catch(function () { rm.disabled = false; rm._fcArm = false; rm.textContent = "Remove"; err.appendChild(h("div", { "class": "fc-err", text: "Connection problem. Try again." })); });
+            });
+            rowKids.push(rm);
+          }
+          host.appendChild(h("div", { style: "display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,#dbe4e2)" }, rowKids));
+        });
+        host.appendChild(err);
+        var emailIn = h("input", { type: "email", inputmode: "email", autocomplete: "off", autocapitalize: "none", placeholder: "doctor@example.com", style: "font-size:16px" });
+        host.appendChild(field("Doctor email", emailIn));
+        var roleSel = null;
+        if (r.body.yourRole === "owner") {
+          roleSel = h("select", {}, [h("option", { value: "member", text: "Doctor" }), h("option", { value: "admin", text: "Admin" })]);
+          host.appendChild(field("Role", roleSel));
+        }
+        var addBtn = h("button", { "class": "fc-btn", text: "Add doctor" });
+        addBtn.addEventListener("click", function () {
+          err.innerHTML = "";
+          var em = String(emailIn.value || "").trim().toLowerCase();
+          if (!em || em.indexOf("@") < 1) { err.appendChild(h("div", { "class": "fc-err", text: "Enter the doctor's StewardMD email." })); return; }
+          addBtn.disabled = true; addBtn.textContent = "Adding…";
+          API.hospitalMemberAdd({ hospitalId: hospitalId, memberEmail: em, role: roleSel ? roleSel.value : "member" }).then(function (res) {
+            addBtn.disabled = false; addBtn.textContent = "Add doctor";
+            if (res.body && res.body.ok) { toast("Doctor added."); load(); }
+            else err.appendChild(h("div", { "class": "fc-err", text: memberErrorText(res.status, res.body) }));
+          }).catch(function () { addBtn.disabled = false; addBtn.textContent = "Add doctor"; err.appendChild(h("div", { "class": "fc-err", text: "Connection problem. Try again." })); });
+        });
+        host.appendChild(addBtn);
+      }).catch(function () { /* Section stays hidden when doctors cannot be loaded. */ });
+    }
+    load();
+  }
   function shareLink(link) {
-    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); return; } } catch (e) {}
-    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link); toast("Link copied"); return; } } catch (e) {}
+    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); return; } } catch (e) {}
     toast("Copy this link: " + link);
   }
 
@@ -793,6 +890,7 @@
         });
       });
       body.appendChild(tErr); body.appendChild(tBtn);
+      renderDoctorsSection(body, res.body.hospitalId || "");
     }).catch(function () { body.innerHTML = ""; body.appendChild(h("button", { "class": "fc-btn sec", onclick: function () { renderDashboard(body); }, text: "‹ Back" })); body.appendChild(h("div",{ "class": "fc-empty", text: "Could not load voice settings." })); });
   }
 
@@ -1059,7 +1157,7 @@
     submit.addEventListener("click", function () {
       errBox.innerHTML = "";
       var v = CM.validateAction(type, form);
-      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
+      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
       if (def.confirm) {
         var q = type === "emergency" ? "Send this emergency advisory to the patient now?" : "Close this FollowCare episode? The patient will be told their follow-up is complete.";
         if (!(G.confirm && confirm(q))) return;
@@ -1249,6 +1347,7 @@
     // pure, testable:
     validateEnroll: validateEnroll, escalationMeta: escalationMeta, statusMeta: statusMeta,
     sortEpisodes: sortEpisodes, fmtWhen: fmtWhen, counts: counts, enrollError: enrollError,
+    hospitalSetErrorText: hospitalSetErrorText, memberErrorText: memberErrorText,
     _api: API, _version: 1
   };
   if (typeof module !== "undefined" && module.exports) module.exports = PUB;

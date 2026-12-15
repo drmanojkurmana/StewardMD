@@ -28,7 +28,7 @@ html.abx-ui #abxWizard .abxw-scroll { position: absolute; inset: 0; overflow-y: 
 html.abx-ui #abxWizard .abxw-wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px calc(130px + env(safe-area-inset-bottom)); }
 html.abx-ui #abxWizard .abx-ms { font-family: 'Material Symbols Rounded'; font-weight: normal; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; display: inline-block; vertical-align: middle; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
 html.abx-ui #abxWizard button { font-family: inherit; cursor: pointer; }
-html.abx-ui #abxWizard button:focus-visible, html.abx-ui #abxWizard input:focus-visible, html.abx-ui #abxWizard select:focus-visible { outline: 3px solid var(--w-teal); outline-offset: 2px; }
+html.abx-ui #abxWizard button:focus-visible { outline: 3px solid var(--w-teal); outline-offset: 2px; }
 
 /* header */
 html.abx-ui #abxWizard .abxw-head { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--w-paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--w-line); padding: calc(14px + env(safe-area-inset-top)) 0 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -285,7 +285,7 @@ html.abx-ui #abxWizard .abxw-find-input {
   -webkit-appearance: none; appearance: none;
 }
 html.abx-ui #abxWizard .abxw-find-input::placeholder { color: var(--w-muted); }
-html.abx-ui #abxWizard .abxw-find-input:focus { outline: none; border-color: var(--w-teal); box-shadow: 0 0 0 3px rgba(14,110,99,.14); }
+html.abx-ui #abxWizard .abxw-find-input:focus { outline: none; border-color: color-mix(in srgb, var(--w-ink) 34%, var(--w-line)); box-shadow: none; }
 html.abx-ui #abxWizard .abxw-find-results { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 html.abx-ui #abxWizard .abxw-find-hit .nm { font: 600 13.5px var(--w-sans); }
 html.abx-ui #abxWizard .abxw-find-hit .grp { font: 600 11px var(--w-sans); opacity: .6; margin-left: 2px; }

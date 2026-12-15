@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr1", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr2", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));
@@ -284,11 +284,28 @@
     for (var i = 0; i < _data.drugs.length; i++) { var n = _data.drugs[i]._q; if (n === base || n.indexOf(base + " ") === 0 || n.indexOf(base + " (") === 0 || n.replace(/\s*\(.*\)\s*$/, "") === base) return _data.drugs[i]; }
     return null;
   }
+  /* US/INN and Indian/BAN spellings of the same drug. A doctor who types "amoxicillin" or
+     "acetaminophen" must still find the row (audit 2026-12-09: both returned nothing). */
+  var ALT_NAMES = [["amoxicillin", "amoxycillin"], ["acetaminophen", "paracetamol"], ["ciclosporin", "cyclosporine"],
+    ["cefalexin", "cephalexin"], ["cefazolin", "cephazolin"], ["epinephrine", "adrenaline"], ["norepinephrine", "noradrenaline"],
+    ["albuterol", "salbutamol"], ["furosemide", "frusemide"], ["glyburide", "glibenclamide"], ["lidocaine", "lignocaine"],
+    ["meperidine", "pethidine"], ["rifampin", "rifampicin"], ["acetylsalicylic acid", "aspirin"], ["levalbuterol", "levosalbutamol"],
+    ["sulfamethoxazole", "sulphamethoxazole"], ["sulfasalazine", "sulphasalazine"], ["phenobarbital", "phenobarbitone"],
+    ["valproic acid", "sodium valproate"], ["isoproterenol", "isoprenaline"], ["dicyclomine", "dicycloverine"]];
+  function altQueries(q) {
+    var out = [q];
+    ALT_NAMES.forEach(function (p) { for (var k = 0; k < 2; k++) { var a = p[k], b = p[1 - k]; if (q.indexOf(a) === 0 && out.indexOf(b) < 0) out.push(b + q.slice(a.length)); else if (a.indexOf(q) === 0 && q.length >= 4 && out.indexOf(b) < 0) out.push(b); } });
+    return out;
+  }
   function search(q, limit) {
     if (!_data) return [];
     q = String(q || "").toLowerCase().trim(); if (!q) return [];
-    var starts = [], has = [];
-    _data.drugs.forEach(function (x) { var i = x._q.indexOf(q); if (i === 0) starts.push(x); else if (i > 0) has.push(x); });
+    var qs = altQueries(q), starts = [], has = [];
+    _data.drugs.forEach(function (x) {
+      var best = -1;
+      for (var j = 0; j < qs.length; j++) { var i = x._q.indexOf(qs[j]); if (i === 0) { best = 0; break; } if (i > 0) best = 1; }
+      if (best === 0) starts.push(x); else if (best === 1) has.push(x);
+    });
     return starts.concat(has).slice(0, limit || 30);
   }
 
@@ -320,19 +337,20 @@
   function listPatients() {
     var out = [], seen = {};
     try {
-      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
+      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; c.id = cur.patient._id || ""; c.kind = "icu_open"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
     } catch (e) {}
     try {
       if (G.ICU && G.ICU.listPatients) G.ICU.listPatients().forEach(function (e) {
         var st = e && e.state; if (!st || !st.patient) return;
         var k = st.patient._id || e.id || e.name; if (seen[k]) return; seen[k] = 1;
-        var x = fromIcuState(st, e.name); x.src = e.source === "ward" || e.ward ? "Ward Sync" : "Saved patient"; out.push(x);
+        var isWard = !!(e.source === "ward" || e.ward);
+        var x = fromIcuState(st, e.name); x.src = isWard ? "Ward Sync" : "Saved patient"; x.id = e.id || st.patient._id || ""; x.kind = isWard ? "ward_sync" : "icu_saved"; out.push(x);
       });
     } catch (e) {}
     try {
       if (G.OPDEMR && G.OPDEMR._state) {
         var o = G.OPDEMR._state(), op = (o && o.patient) || null, v = (o && o.assessVals) || {};
-        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
+        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", id: op.id || "", kind: "opd_open", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
           patient: { weight: v.Weight || "", height: v.Height || "", age: op.age || "", ageUnit: "years", sex: /^m/i.test(op.sex || op.gender || "") ? "M" : /^f/i.test(op.sex || op.gender || "") ? "F" : "", scr: "" } });
       }
     } catch (e) {}
@@ -378,7 +396,7 @@
       "#doseCalc input::placeholder{color:var(--dc-mut);opacity:1}",
       "#doseCalc label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--dc-f);color:var(--dc-mut);min-width:0}",
       "#doseCalc input,#doseCalc select{width:100%;box-sizing:border-box;font:400 16px var(--dc-f);color:var(--dc-ink);background:var(--dc-fill);border:0;border-radius:10px;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}",
-      "#doseCalc input:focus,#doseCalc select:focus{outline:2px solid var(--dc-acc);outline-offset:-2px}",
+      "#doseCalc input:focus,#doseCalc select:focus{outline:none;box-shadow:none}",
       "#doseCalc .dc-req{color:var(--dc-bad)}",
       "#doseCalc .dc-age{display:flex;align-items:center;flex:1;min-width:0;gap:10px}#doseCalc .dc-age input{flex:1;min-width:0}#doseCalc .dc-age select{flex:0 0 78px;width:78px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23808b90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l3.5-3.5L8 5M1 9l3.5 3.5L8 9'/%3E%3C/svg%3E\") right center no-repeat;color:var(--dc-acc);padding:0 14px 0 0;min-height:44px;border-radius:0;text-align:right;text-align-last:right}",
       "#doseCalc .dc-seg{display:flex;flex:0 0 190px;background:var(--dc-fill);border-radius:9px;padding:2px}#doseCalc .dc-seg button{position:relative;flex:1;min-height:32px;border:0;border-radius:7px;background:none;color:var(--dc-ink);font:500 14px var(--dc-f);cursor:pointer;transition:background-color .16s ease-out,box-shadow .16s ease-out}#doseCalc .dc-seg button::after{content:'';position:absolute;inset:-6px 0}#doseCalc .dc-seg button[aria-pressed=true]{background:var(--dc-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}#doseCalc button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#doseCalc button:active{opacity:.65}",
@@ -642,7 +660,7 @@
   function showChip() { var c = root && root.querySelector(".dc-ind [aria-pressed=true]"); if (c) { var st = c.parentNode; st.scrollLeft = Math.max(0, c.offsetLeft - 16); } }
   function resHtml() { return root && root.classList.contains("dc3") ? resultHtml3() : resultHtml(); }
   function copyDose(btn) {
-    var t = S._copy || "", done = function () { haptic(); btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
+    var t = S._copy || "", done = function () { try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.success) G.SMD_HAPTICS.success(); } catch (e0) {} btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { fallback(); }); return; } } catch (e) {}
     fallback();
     function fallback() { try { var a = D.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; D.body.appendChild(a); a.select(); D.execCommand("copy"); a.remove(); done(); } catch (e) {} }

@@ -58,16 +58,19 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "National Institute for Health and Care Excellence: Delirium: prevention, diagnosis and management in hospital and long-term care (CG103), updated 2023",
+      "Andersen-Ranberg NC et al: Haloperidol for the treatment of delirium in ICU patients (AID-ICU). N Engl J Med 387:2425, 2022",
+      "Girard TD et al: Haloperidol and ziprasidone for treatment of delirium in critical illness (MIND-USA). N Engl J Med 379:2506, 2018"
     ],
     "crossLinks": [],
     "management": [
       "Identify and treat the underlying precipitant(s) — infection, hypoxia, metabolic or electrolyte derangement, urinary retention, constipation and pain — as the essential intervention",
       "Review and rationalise medications, withdrawing deliriogenic drugs and managing substance intoxication or withdrawal",
       "First-line multicomponent non-pharmacological care: reorientation, sensory aids such as glasses and hearing aids, sleep-wake regulation, early mobilisation, hydration and a calm, familiar environment",
-      "Reserve short-term low-dose antipsychotics such as haloperidol for severe agitation or distress posing a safety risk, using benzodiazepines only for alcohol or sedative withdrawal",
+      "Reserve short-term low-dose haloperidol for severe agitation or distress posing a safety risk when verbal and non-verbal de-escalation fails, usually for 1 week or less and with caution in Parkinson disease and Lewy body dementia (NICE CG103), recognising that antipsychotics did not shorten delirium or improve survival in ICU trials (MIND-USA 2018, AID-ICU 2022); use benzodiazepines only for alcohol or sedative withdrawal",
       "Ensure patient and staff safety, avoiding physical restraint where possible, and attend to hydration and nutrition",
-      "Monitor attention and cognition with validated screening tools, tracking resolution and actively seeking the easily missed hypoactive form",
+      "Assess with the 4AT on general wards (CAM-ICU or ICDSC in critical care and recovery), then monitor attention and cognition, tracking resolution and actively seeking the easily missed hypoactive form",
       "Multidisciplinary care with follow-up and discharge planning given the risks of functional decline and subsequent dementia"
     ]
   },
@@ -169,7 +172,7 @@
       ],
       "rows": [
         {
-          "parameter": "Validated delirium screening instruments and attention testing",
+          "parameter": "4AT (CAM-ICU or ICDSC in critical care) and attention testing",
           "cells": [
             {
               "text": "Delirium detected at the bedside"
@@ -302,7 +305,7 @@
           "parameter": "Low-dose antipsychotics",
           "cells": [
             {
-              "text": "Short-term, for severe agitation posing a safety risk"
+              "text": "Short-term haloperidol, usually 1 week or less, for severe agitation posing a safety risk; does not shorten delirium"
             }
           ],
           "cite": "c1"

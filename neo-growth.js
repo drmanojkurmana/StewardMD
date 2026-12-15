@@ -107,6 +107,9 @@
     if (d.weightG != null) h += zRow(A, "Weight", postnatal(doc, d.pmaDays, sx, "weight", d.weightG / 1000), d.weightG + " g");
     if (num(S.len) != null) h += zRow(A, "Length", postnatal(doc, d.pmaDays, sx, "length", num(S.len)), num(S.len) + " cm");
     if (num(S.hc) != null) h += zRow(A, "Head circumference", postnatal(doc, d.pmaDays, sx, "hc", num(S.hc)), num(S.hc) + " cm");
+    /* Licence fix (licneo phase 4): cite the postnatal values source on screen, as birthOut does for birth charts. */
+    var pc = null; (doc.charts || []).forEach(function (c) { if (c.x === "pma") pc = c; });
+    if (h && pc && pc.note) h += A.srcLine(doc, pc.note);
     return h || A.note("Enter weight, length or head circumference.", "info");
   }
   function whoOut(A, d) {
@@ -149,7 +152,8 @@
   }
   function rxOut(A, doc) {
     if (!doc) return A.noData("primitive reflexes");
-    function part(t, x) { if (!x) return ""; var txt = x.text || x.quote || ""; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
+    /* Licence fix (licneo): show the own-words `text`, never the source quote; say so plainly when pending. */
+    function part(t, x) { if (!x) return ""; var txt = (typeof x.text === "string" && x.text.replace(/\s/g, "")) ? x.text : "Our own-words summary of this source is being prepared."; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
     return (doc.reflexes || []).map(function (r) {
       return "<details class=\"nh-row\"><summary><b>" + A.esc(r.name) + "</b></summary>" + part("Elicit", r.elicit) + part("Response", r.response) + part("Appears", r.appears) + part("Disappears", r.disappears) + part("Abnormal", r.abnormal) + ((r.alt || []).length ? "<details><summary>Other sources disagree</summary>" + r.alt.map(function (a) { return part(a.topic || "Also", a); }).join("") + "</details>" : "") + "</details>";
     }).join("") + ((doc.missing || []).length ? A.note("Not on file: " + doc.missing.map(function (m) { return m.name || m; }).join(", "), "info") : "");
@@ -163,13 +167,15 @@
       var inputs = (S.tab === "birth" || S.tab === "pn" || S.tab === "who") ? '<div class="nh-grid"><label>Length<span class="nh-u"><input inputmode="decimal" data-gr="len" value="' + esc(S.len) + '"><span>cm</span></span></label><label>Head size (around)<span class="nh-u"><input inputmode="decimal" data-gr="hc" value="' + esc(S.hc) + '"><span>cm</span></span></label></div>' +
         (S.tab === "who" ? '<label class="nh-2cl" style="flex-direction:row"><input type="checkbox" data-gr="useCorrected"' + (S.useCorrected ? " checked" : "") + "> Use corrected age (for a baby born early)</label>" : "") + '<div class="nh-work">Weight comes from the baby details at the top (grams).</div>' :
         S.tab === "vel" ? '<div class="nh-grid"><label>First weight<span class="nh-u"><input inputmode="decimal" data-gr="w1" value="' + esc(S.w1) + '"><span>g</span></span></label><label>on day<span class="nh-u"><input inputmode="numeric" data-gr="d1" value="' + esc(S.d1) + '"></span></label><label>Latest weight<span class="nh-u"><input inputmode="decimal" data-gr="wn" value="' + esc(S.wn) + '"><span>g</span></span></label><label>on day<span class="nh-u"><input inputmode="numeric" data-gr="dn" value="' + esc(S.dn) + '"></span></label></div>' : "";
-      el.innerHTML = '<section class="nh-card"><h3>Growth ' + (gp ? A.badge(gp) : "") + '</h3><div class="nh-tabs" role="group" aria-label="Growth tool">' + tabs.map(function (t) { return '<button type="button" data-gr-tab="' + t[0] + '" aria-pressed="' + (S.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" + inputs + '<div data-gr-out="1"></div>' + (S.tab === "birth" || S.tab === "vel" ? A.actionsHtml("gr") : "") +
+      var rfKey = (S.tab === "ms" || S.tab === "rx") ? "growth:" + S.tab : "";
+      el.innerHTML = '<section class="nh-card"><h3>Growth ' + (gp ? A.badge(gp) : "") + '</h3><div class="nh-tabs" role="group" aria-label="Growth tool">' + tabs.map(function (t) { return '<button type="button" data-gr-tab="' + t[0] + '" aria-pressed="' + (S.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" + inputs + '<div data-gr-out="1"></div>' + (rfKey && A.redrawSlotHtml ? A.redrawSlotHtml(rfKey) : "") + (S.tab === "birth" || S.tab === "vel" ? A.actionsHtml("gr") : "") +
         (S.tab === "birth" || S.tab === "pn" ? '<div class="nh-foot">Centiles between the published columns are read in a straight line between them (this app\'s method).</div>' : "") + "</section>";
       function paint() {
         d = A.neo(); var o = el.querySelector("[data-gr-out]");
         o.innerHTML = S.tab === "birth" ? (gp ? birthOut(A, gp, d) : A.noData("a preterm size chart")) : S.tab === "pn" ? (gp ? pnOut(A, gp, d) : A.noData("a preterm growth chart")) : S.tab === "who" ? whoOut(A, d) : S.tab === "vel" ? (gp ? velOut(A, gp) : A.noData("growth velocity")) : S.tab === "ms" ? msOut(A, ms, d) : rxOut(A, rx);
       }
       paint();
+      if (rfKey && A.wireRedraw) A.wireRedraw(el, rfKey);
       if (S.tab === "who" && !WHO) {
         var whoUrl = "/kb/growth/who-growth.json?v=" + ((G.SMD_KITS && G.SMD_KITS.GROWTH_V) || "g1");
         ((window.SMD_CONTENT && SMD_CONTENT.fetchJSON) ? SMD_CONTENT.fetchJSON(whoUrl) : fetch(whoUrl).then(function (r) { return r.json(); }))

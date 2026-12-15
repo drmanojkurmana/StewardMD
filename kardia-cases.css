@@ -43,7 +43,7 @@
 .krd-root .kc-meas-row .kc-in { flex: 1 1 auto; min-width: 0; }
 .krd-root .kc-meas-row .sp-btn { flex: 0 0 auto; min-height: 52px; }
 .krd-root .kc-in { min-height: 52px; border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); color: var(--sp-text); padding: 0 14px; font: inherit; font-size: 16px; width: 100%; }
-.krd-root .kc-in:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-root .kc-in:focus, .krd-root .kc-in:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sp-text) 32%, var(--sp-line)); }
 .krd-root .kc-fields { display: grid; gap: 4px; }
 .krd-root .kc-mark { font-size: 14px; font-weight: 650; }
 .krd-root .kc-mark.ok { color: var(--sp-ok); }

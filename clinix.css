@@ -250,7 +250,7 @@
   background: var(--cx-surface); border: 1px solid var(--cx-line);
   border-radius: var(--cx-r-ctl); color: var(--cx-ink); resize: vertical;
 }
-#clinixRoot .cx-input:focus { outline: 2px solid var(--cx-primary); outline-offset: -1px; }
+#clinixRoot .cx-input:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); }
 
 #clinixRoot .cx-fb { margin-top: 16px; padding: 14px; border-radius: var(--cx-r-ctl); }
 #clinixRoot .cx-fb--ok { background: var(--cx-ok-bg); }
@@ -1210,7 +1210,7 @@ html.cx-lock .mc-overlay { z-index: 1300; }
   transition: border-color var(--cx-dur, .2s) var(--cx-ease, ease), box-shadow var(--cx-dur, .2s) var(--cx-ease, ease);
 }
 #clinixRoot .cx-input:focus {
-  outline: none; border-color: var(--cx-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25);
+  outline: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); box-shadow: none;
 }
 
 /* ── Bedside Simulation Cockpit & Vitals Monitor ───────────────────────────── */
@@ -2090,3 +2090,16 @@ body.dark #clinixRoot .cx-prac-results-card {
 #clinixRoot .cx-chips--scroll .cx-chip { flex: 0 0 auto; white-space: nowrap; }
 #clinixRoot .cx-subh { padding: 12px 4px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cx-primary); }
 #clinixRoot .cx-sec-n { font-size: 12px; font-weight: 600; color: var(--cx-muted, #64748b); }
+
+/* Redrawn clinical figures (smd_redraw_figs flag) inside disease pathway & presentation screens */
+#clinixRoot .cx-redraw-slot { padding: 0 16px; }
+#clinixRoot .cx-redraw-sec .cx-redraw-slot { padding: 0; }
+#clinixRoot .cx-redraw-slot:empty { display: none; }
+#clinixRoot .cx-redraw-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+#clinixRoot .cx-redraw-fig { margin: 0; }
+#clinixRoot .cx-redraw-btn { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
+#clinixRoot .cx-redraw-btn:focus-visible { outline: 2px solid var(--cx-primary); outline-offset: 2px; border-radius: var(--cx-r); }
+#clinixRoot .cx-redraw-box { display: block; width: 100%; max-height: 240px; aspect-ratio: var(--cx-ar, 16 / 10); overflow: hidden; background: #fff; }
+body.dark #clinixRoot .cx-redraw-box { background: #141a20; }
+#clinixRoot .cx-redraw-img { display: block; width: 100%; height: 100%; max-height: 240px; object-fit: contain; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+#clinixRoot .cx-redraw-fig .cx-media-cap b { color: var(--cx-ink); font-size: 13.5px; line-height: 1.35; }

@@ -166,7 +166,7 @@ body.dark .kblib-tool-protocols .kbp-calc-btn:hover, body.dark .kbp-embed .kbp-c
 .kblib-tool-protocols .kbp-diagram-card, .kbp-embed .kbp-diagram-card { margin:0 0 14px; padding:12px 14px; border:1px solid var(--kl-line); border-radius:12px; background:var(--kl-paper); min-width:0; overflow:hidden; }
 .kblib-tool-protocols .kbp-diagram-card:last-child, .kbp-embed .kbp-diagram-card:last-child { margin-bottom:2px; }
 .kblib-tool-protocols .kbp-diagram-type, .kbp-embed .kbp-diagram-type { display:inline-block; margin-bottom:8px; padding:2px 9px; border-radius:999px; background:color-mix(in srgb,var(--kbp-c) 12%,var(--kl-paper)); color:var(--kbp-c); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-.kblib-tool-protocols .kbp-diagram-img, .kbp-embed .kbp-diagram-img { display:block; width:100%; max-width:100%; height:auto; border:1px solid var(--kl-line); border-radius:8px; background:color-mix(in srgb,var(--ink) 3%,var(--kl-paper)); }
+.kblib-tool-protocols .kbp-diagram-img, .kbp-embed .kbp-diagram-img { display:block; width:100%; max-width:100%; height:auto; border:1px solid var(--kl-line); border-radius:8px; background:color-mix(in srgb,var(--ink) 3%,var(--kl-paper)); -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
 .kblib-tool-protocols .kbp-diagram-card figcaption, .kbp-embed .kbp-diagram-card figcaption { margin-top:8px; }
 .kblib-tool-protocols .kbp-diagram-card figcaption strong, .kbp-embed .kbp-diagram-card figcaption strong { display:block; font-size:14px; font-weight:650; color:var(--ink); }
 .kblib-tool-protocols .kbp-diagram-meta, .kbp-embed .kbp-diagram-meta { display:block; margin-top:3px; font-size:13px; line-height:1.5; color:var(--kl-muted); }

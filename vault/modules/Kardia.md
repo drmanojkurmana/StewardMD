@@ -9,7 +9,7 @@ Echo and ECG learning module, a StewardMD specialty host on the Specialty Engine
 
 ## Flag and Home tile
 - **Flag:** `smd_kardia`, ON for everyone (owner decision 2026-10-26; was default off). A device turns it off with `?kardia=0` or `localStorage smd_kardia = "0"`. Pro lock and free preview unchanged; KardiQ X AI reading stays behind its access code; content stays ai_drafted. Central registry: `kardia-flags.js` (`SMD_KARDIA_FLAGS`).
-- **Home tile swap:** when the flag is on, the Home **Kardia** tile replaces the **KardiQ X** tile. KardiQ X stays inside Kardia as a tab, still behind the existing access code gate `SMD_XACCESS.gate("kardiox")` until clinical sign-off. When the flag is off the grid is byte for byte unchanged.
+- **Home tile merge (owner 2026-12-09):** The separate Kardia Home tile is removed; Home shows one **KardiQ X** tile (`kxlearn` when AI is gated off, `kardiox` with `BETA` when AI is unlocked). KardiQ X's Learn area (`kardiox-screens.js` `render08`) opens Kardia's Echo & POCUS lessons, Patient cases, ProbeLab, AngioLAB, MCQs & drills, and Echo calculators via `KARDIA.open({ tab, onClose })`, returning to KardiQ X when closed. Old `ACT.kardia()` / `SMD_openRoute("kardia")` entries redirect into KardiQ X; `stewardmd://kardia/<kind>/<id>` deep links keep working via `KARDIA.open(opts)`.
 - **Pro lock (owner 2026-10-25):** Kardia is Pro. The free preview is about 5 to 10 percent: a few Echo Lab views and lessons plus the first `FREE_LESSONS` Learn ECG lessons. Everything else is Pro. Levels follow the engine pattern: MBBS free; Resident, Fellow and Sonographer are Pro.
 - **Content state:** every screen carries the "To be verified, draft" footer while content is `ai_drafted`.
 
@@ -21,7 +21,7 @@ Echo and ECG learning module, a StewardMD specialty host on the Specialty Engine
 5. **KardiQ X.** The existing AI ECG reading screen, unchanged except for its host, still code gated.
 
 ## Key files
-- `kardia-loader.js` - the only Kardia file loaded at app boot. A small stand-in `window.KARDIA` (open, openCase, isOpen, back, close). First open injects the engine plus Kardia stylesheets and scripts in order at one shared `?v=` token (now `krd2`). Scripts load with async false so each runs after the one before, and a retry re-adds only files that did not load, so `kardia.js` createHost never runs twice.
+- `kardia-loader.js` - the only Kardia file loaded at app boot. A small stand-in `window.KARDIA` (open, openCase, isOpen, back, close). First open injects the engine plus Kardia stylesheets and scripts in order at one shared `?v=` token (now `krd24`). Scripts load with async false so each runs after the one before, and a retry re-adds only files that did not load, so `kardia.js` createHost never runs twice.
 - `kardia-flags.js` - one source of truth for the flag: key, type, default, `?kardia` alias, description. Resolution per flag: query param wins, else localStorage, else the default.
 - `kardia.js` - the Specialty Engine host (`SPECIALTY.createHost`: id `kardia`, global `KARDIA`, base `/kardia/`, root `krd-root`, store `smd_kardia_v1`). Tabs, levels, free preview counts, Pro gating, coming soon panels for Echo Lab, Practice and Cases, Learn atlas and gated KardiQ X wiring.
 - `kardia-sim-heart.js` (WP1) - cardiac cycle model: lumped parameter time varying elastance model of LA, LV, RA and RV with four valves plus systemic and pulmonary Windkessel circuits, driven by one clock. The same clock emits P, QRS and T timing plus valve events, so ECG (`codeblue-ecg.js`, `kardiox-ecgwave.js`), heart sounds (`clinix-audio.js`: MVC and TVC with S1, AVC and PVC with S2) and echo stay synchronised. Deterministic, no DOM, `KARDIA_HEART`.
@@ -53,7 +53,7 @@ Echo and ECG learning module, a StewardMD specialty host on the Specialty Engine
 - **Never overwrite a hashed name.** Never upload different bytes under an existing R2 key. Deploy order for new or re-cut clips: upload the new hashed file to R2 first, then ship the build whose `credits.json` names it; never delete the old keys (installed apps still use them).
 
 ## Loader token rule
-- Every Kardia stylesheet and script loads at one shared token owned by `kardia-loader.js` (now `krd2`), mirrored by the loader script tag in `index.html`. **Bump `krdN` on every change to any Kardia file**, or devices keep the cached copy behind the service worker and the module looks unshipped.
+- Every Kardia stylesheet and script loads at one shared token owned by `kardia-loader.js` (now `krd24`), mirrored by the loader script tag in `index.html`. **Bump `krdN` on every change to any Kardia file**, or devices keep the cached copy behind the service worker and the module looks unshipped.
 
 ## Gotchas
 - **Port 8995 is shared by every worktree runner.** `ensureServer` reuses a live server on the base URL, so a stale `serve.mjs` from another worktree serves that worktree files and the run passes or fails against the wrong tree. Before a run, kill a stale server or point the runner at a fresh port with `BASE=` (or `PORT=`).

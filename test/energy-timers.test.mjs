@@ -83,7 +83,7 @@ test("index.html: ?v= cache-bust tokens were bumped for every changed script", (
   const html = src("index.html");
   const bumped = ["workspaces.js", "swipe-back.js", "onboarding.js", "guest-timer.js", "verify.js", "email-auth.js", "account.js", "icu-collab.js"];
   for (const f of bumped) {
-    const m = html.match(new RegExp('src="/' + f.replace(".", "\\.") + '\\?v=([^"]+)"'));
+    const m = html.match(new RegExp('(?:src="/|"/)' + f.replace(".", "\\.") + '\\?v=([^"]+)"'));
     assert.ok(m, f + " should still be referenced with a ?v= token");
     assert.match(m[1], /energy1/, f + "'s ?v= token should carry the energy-timers bump");
   }
@@ -91,5 +91,5 @@ test("index.html: ?v= cache-bust tokens were bumped for every changed script", (
 
 test("rxchoice-flags.js: the dynamically-loaded rxchoice-autopilot.js ?v= token was bumped", () => {
   const s = src("rxchoice-flags.js");
-  assert.match(s, /rxchoice-autopilot\.js\?v=rxc3-energy1/);
+  assert.match(s, /rxchoice-autopilot\.js\?v=rxc4-p1rx1/);
 });

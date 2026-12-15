@@ -1,0 +1,703 @@
+/* test/run-redraw-figs-ui.mjs — Unified headless UI verification for StewardMD redrawn textbook figures.
+ * Verifies flag OFF (complete no-op, zero extra fetches) and flag ON (?redrawfigs=1) at 390x844 in light and dark:
+ *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
+ *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
+ *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
+ *   - Image Library shows base count (15,327) when off vs 17,239 when on
+ *
+ * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
+ */
+import { spawn, execSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
+import { freePort } from "./free-port.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, "..");
+const WEB_DIR = process.env.WEB_DIR || join(homedir(), "prep-data", "imgbank", "web");
+const require = createRequire(import.meta.url);
+let pw;
+try { pw = require("playwright"); }
+catch { pw = require(join(execSync("npm root -g").toString().trim(), "playwright")); }
+
+const port = process.env.PORT || await freePort();
+const BASE = (process.env.BASE || `http://localhost:${port}/`).replace(/\/?$/, "/");
+
+let serveProc = null;
+try { await fetch(BASE); } catch {
+  serveProc = spawn("node", [join(HERE, "serve.mjs"), ROOT, String(port)], { stdio: "ignore" });
+  for (let i = 0; i < 40; i++) {
+    try { await fetch(BASE); break; } catch { await sleep(200); }
+  }
+}
+
+let fails = 0;
+const ok = (cond, msg) => {
+  console.log((cond ? "PASS " : "FAIL ") + msg);
+  if (!cond) fails++;
+};
+
+async function assertAntiSave(page, containerSel, imgSel, label) {
+  const res = await page.evaluate(({ cSel, iSel }) => {
+    const root = document.querySelector(cSel);
+    if (!root) return { ok: false, reason: "missing container " + cSel };
+    const imgs = Array.from(root.querySelectorAll(iSel));
+    if (!imgs.length) return { ok: false, reason: "no images matching " + iSel + " inside " + cSel };
+
+    function hasTouchCalloutRule(img) {
+      try {
+        const inlineVal = img.style && img.style.webkitTouchCallout;
+        if (inlineVal === "none") return true;
+        const comp = getComputedStyle(img).getPropertyValue("-webkit-touch-callout");
+        if (comp === "none") return true;
+        for (const sheet of Array.from(document.styleSheets || [])) {
+          let rules;
+          try { rules = sheet.cssRules; } catch { continue; }
+          if (!rules) continue;
+          for (const rule of Array.from(rules)) {
+            if (!rule.selectorText || !rule.style) continue;
+            if (!/-webkit-touch-callout\s*:\s*none/i.test(rule.style.cssText)) continue;
+            try {
+              if (img.matches(rule.selectorText)) return true;
+            } catch {}
+          }
+        }
+      } catch {}
+      return false;
+    }
+
+    for (let idx = 0; idx < imgs.length; idx++) {
+      const im = imgs[idx];
+      if (im.draggable !== false || im.getAttribute("draggable") !== "false") {
+        return { ok: false, reason: `img[${idx}] missing draggable=false` };
+      }
+      const cs = getComputedStyle(im);
+      const us = cs.userSelect || cs.webkitUserSelect;
+      if (us !== "none") {
+        return { ok: false, reason: `img[${idx}] user-select is "${us}", expected "none"` };
+      }
+      if (!hasTouchCalloutRule(im)) {
+        return { ok: false, reason: `img[${idx}] missing -webkit-touch-callout:none` };
+      }
+      const evImg = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+      im.dispatchEvent(evImg);
+      if (!evImg.defaultPrevented) {
+        return { ok: false, reason: `img[${idx}] contextmenu was NOT prevented` };
+      }
+      const holder = im.closest("button, .igl-vstage, .pv-stage, figure") || root;
+      const evHolder = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+      holder.dispatchEvent(evHolder);
+      if (!evHolder.defaultPrevented) {
+        return { ok: false, reason: `holder contextmenu was NOT prevented for img[${idx}]` };
+      }
+    }
+
+    if (root.querySelector("a[download]")) {
+      return { ok: false, reason: "found a[download] control" };
+    }
+    const btns = Array.from(root.querySelectorAll("button, a, [role='button']"));
+    for (const b of btns) {
+      const txt = ((b.textContent || "") + " " + (b.getAttribute("aria-label") || "")).trim();
+      if (/\b(save|download|share|export|open in browser|open external|wikimedia|commons)\b/i.test(txt)) {
+        return { ok: false, reason: "found disallowed save/share control: " + txt };
+      }
+    }
+    return { ok: true, count: imgs.length };
+  }, { cSel: containerSel, iSel: imgSel });
+  ok(res.ok, `${label}: anti-save (${res.ok ? res.count + " img(s), touch-callout:none, user-select:none, draggable=false, contextmenu prevented, no save/share" : res.reason})`);
+}
+
+const BANK_CLIENT_STUB = `
+  window.PREP_BANK_CLIENT = {
+    ensureSession: function () { return Promise.resolve(true); },
+    signImageUrl: function (u) { return u; },
+    isGatedPath: function (p) { return !/^(?:health|status)/.test(String(p || "")); }
+  };
+`;
+
+const MAIK_STUBS = `
+  (function () {
+    if (window.SMD_AI) {
+      SMD_AI.setFlag && SMD_AI.setFlag(true);
+      var fake = function () {
+        return Promise.resolve({
+          text: "## Clinical overview\\nSeldinger technique uses a hollow needle, guidewire, dilator, and catheter for safe vascular cannulation."
+        });
+      };
+      SMD_AI.explainGrounded = fake;
+      SMD_AI.explainGroundedStream = fake;
+      SMD_AI.figures = function () { return Promise.resolve({ figures: [] }); };
+    }
+    window.StewardRAG = {
+      ready: function () { return Promise.resolve(); },
+      buildPackage: function (assess, opts) {
+        return Promise.resolve({ retrieved: [], grounding: [], reasoning: { differential: [] }, question: (opts && opts.question) || "" });
+      }
+    };
+    try {
+      localStorage.setItem("smd_maik_v2", "1");
+      localStorage.setItem("stewardmd.maikEngine", "cloud");
+      localStorage.setItem("smd_prep", "1");
+      localStorage.setItem("smd_prep_onboard", "1");
+      localStorage.removeItem("smd_prep_v1");
+    } catch (e) {}
+  })();
+`;
+
+async function dismissGates(page) {
+  await page.evaluate(() => {
+    ["introPoster", "splash", "accountGate", "introOverlay", "smdBootSplash", "verifyGate", "pnSetup", "pnOnboard"]
+      .forEach((id) => { const el = document.getElementById(id); if (el) el.remove(); });
+  });
+}
+
+async function setupContext(browser) {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+  });
+  await ctx.addInitScript(`
+    window.SMD_PREP_ONBOARD = false;
+    window.confirm = function () { return true; };
+    ${BANK_CLIENT_STUB}
+  `);
+  await ctx.route("**/prep-bank-client.js*", (route) => {
+    route.fulfill({ status: 200, contentType: "application/javascript", body: BANK_CLIENT_STUB });
+  });
+  await ctx.route("**/api/prep/bank/figs-redraw/**", (route) => {
+    const url = new URL(route.request().url());
+    const rel = url.pathname.replace(/^.*\/api\/prep\/bank\/figs-redraw\//, "");
+    const safeRel = normalize(rel).replace(/^(\.\.[/\\])+/, "");
+    const fp = join(WEB_DIR, safeRel);
+    if (!existsSync(fp)) {
+      route.fulfill({ status: 404, body: "Not found: " + safeRel });
+      return;
+    }
+    route.fulfill({
+      status: 200,
+      contentType: "image/webp",
+      headers: { "access-control-allow-origin": "*", "cache-control": "no-store" },
+      body: readFileSync(fp),
+    });
+  });
+  // Stub non-redraw /api/ calls cleanly so tests never depend on external network
+  await ctx.route("**/api/**", (route) => {
+    const url = route.request().url();
+    if (url.includes("/api/prep/bank/figs-redraw/")) return route.fallback();
+    if (url.includes("/api/ai/")) {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, text: "Stubbed." }) });
+    }
+    return route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ ok: false }) });
+  });
+  return ctx;
+}
+
+async function openMaikAndAsk(page, query) {
+  await page.evaluate(MAIK_STUBS);
+  let opened = false;
+  for (let i = 0; i < 15 && !opened; i++) {
+    await page.evaluate(() => {
+      const btn = document.querySelector('[data-act="askai"]');
+      if (btn) btn.click();
+    });
+    await sleep(250);
+    opened = await page.evaluate(() => !!document.getElementById("maikQ"));
+  }
+  if (!opened) return false;
+  await page.evaluate((q) => {
+    const inp = document.getElementById("maikQ");
+    inp.value = q;
+    document.getElementById("maikSend").click();
+  }, query);
+  await page.waitForSelector("#maikBody .maik-b.ai .maik-fb, #maikBody .maik-b.ai .maik-answer, #maikBody .maik-b.ai p", { timeout: 15000 });
+  return true;
+}
+
+async function closeMaik(page) {
+  await page.evaluate(() => {
+    const b = document.getElementById("maikClose");
+    if (b) b.click();
+    const s = document.getElementById("maikSheet");
+    if (s) s.classList.remove("on");
+  });
+  await sleep(250);
+}
+
+async function openMedAcsLessonStep6(page) {
+  await page.evaluate(() => {
+    localStorage.setItem("smd_prep", "1");
+    localStorage.setItem("smd_prep_onboard", "1");
+    PREP.open({ subject: "medicine" });
+  });
+  await page.waitForFunction(() => !!(window.PREP_LESSONS && document.querySelector("#smdPrep .pn-mod[data-m=med-acs]")), null, { timeout: 25000 });
+  await page.evaluate(() => {
+    const w = document.getElementById("pnSetup");
+    if (w) w.remove();
+    document.querySelector("#smdPrep .pn-mod[data-m=med-acs]").click();
+  });
+  await page.waitForSelector("#smdPrep [data-act=l-open]", { timeout: 10000 });
+  await page.evaluate(() => document.querySelector("#smdPrep [data-act=l-open]").click());
+  await page.waitForSelector("#smdPrep .pn-lsn-tx", { timeout: 10000 });
+  const stepResults = [];
+  for (let i = 0; i < 6; i++) {
+    await sleep(150);
+    const hasFig = await page.evaluate(() => document.querySelectorAll("#smdPrep .pn-rfig").length);
+    stepResults.push(hasFig);
+    if (i < 5) {
+      await page.evaluate(() => { const b = document.querySelector("#smdPrep [data-act=l-next]"); if (b) b.click(); });
+    }
+  }
+  return stepResults;
+}
+
+const browser = await pw.chromium.launch({ args: ["--no-sandbox"] });
+try {
+  /* ── 1. FLAG OFF (default / ?redrawfigs=0) ─────────────────────────────── */
+  console.log("\n--- 1. Flag OFF (390x844, light) ---");
+  {
+    const ctx = await setupContext(browser);
+    const page = await ctx.newPage();
+    const errs = [];
+    const fetched = [];
+    page.on("pageerror", (e) => errs.push(String((e && e.message) || e)));
+    page.on("request", (req) => {
+      const u = req.url();
+      if (/maik-figs-(data|vec)|redraw-figures-links|-redraw\.json|figs-redraw/.test(u)) fetched.push(u);
+    });
+
+    await page.goto(BASE + "?redrawfigs=0&prep=1", { waitUntil: "load" });
+    await page.waitForFunction(() => !!(window.SMD_AI && window.SMD_IMGLIB && window.SMD_MAIK_FIGS && window.PREP), null, { timeout: 40000 });
+    await dismissGates(page);
+
+    ok(await page.evaluate(() => SMD_MAIK_FIGS.flagOn() === false && SMD_IMGLIB.redrawFigsOn() === false),
+      "flag OFF: SMD_MAIK_FIGS.flagOn() and SMD_IMGLIB.redrawFigsOn() are both false");
+
+    const maikOk = await openMaikAndAsk(page, "Seldinger technique central venous cannulation");
+    ok(maikOk, "flag OFF: MaiK opens and answers");
+    await sleep(600);
+    ok(await page.evaluate(() => document.querySelectorAll("#maikBody .maik-rfigs, #maikBody .maik-rfig").length === 0),
+      "flag OFF: MaiK answer renders zero .maik-rfigs figures");
+    await closeMaik(page);
+
+    const stepCounts = await openMedAcsLessonStep6(page);
+    ok(stepCounts.every((n) => n === 0), "flag OFF: PrepNucleus med-acs lesson renders zero .pn-rfig across all steps");
+    await page.evaluate(() => { try { PREP.close(); } catch (e) {} });
+
+    await page.evaluate(() => { window.CLINIX && CLINIX.open(); });
+    await page.waitForFunction(() => !!(window.SMD_CLINIX_SCREENS), null, { timeout: 25000 });
+    await page.evaluate(() => {
+      if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); }
+      SMD_CLINIX_SCREENS.openDisease("copd");
+    });
+    await page.waitForSelector("#clinixScroll", { timeout: 10000 });
+    await sleep(300);
+    ok(await page.evaluate(() => document.querySelectorAll("#clinixScroll .cx-redraw-fig").length === 0),
+      "flag OFF: CliniX copd pathway renders zero .cx-redraw-fig");
+    await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
+
+    // Phase 1 Flag OFF checks: KB disease, Protocol, Neo
+    await page.evaluate(() => { try { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); } catch (e) {} });
+    await sleep(400);
+    ok(await page.evaluate(() => document.querySelectorAll(".kbr-redraw-fig").length === 0),
+      "flag OFF: Knowledge Library renders zero .kbr-redraw-fig");
+    await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); } catch (e) {} });
+
+    await page.evaluate(() => { try { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); } catch (e) {} });
+    await sleep(400);
+    ok(await page.evaluate(() => document.querySelectorAll(".kbp-redraw-fig").length === 0),
+      "flag OFF: Clinical Protocol renders zero .kbp-redraw-fig");
+    await page.evaluate(() => { try { document.querySelectorAll(".sb-ov").forEach((el) => el.removeAttribute("open")); var r = document.getElementById("sbref"); if (r) { r.classList.remove("on"); r.hidden = true; } } catch (e) {} });
+
+    await page.evaluate(() => { try { window.SMD_NEO_HUB && SMD_NEO_HUB.open("bili"); } catch (e) {} });
+    await sleep(350);
+    ok(await page.evaluate(() => document.querySelectorAll("#neoHub .nh-redraw-fig").length === 0),
+      "flag OFF: Neonatal Bilirubin renders zero .nh-redraw-fig");
+    await page.evaluate(() => { try { SMD_NEO_HUB.close(); } catch (e) {} });
+
+    await page.evaluate(() => SMD_IMGLIB.open());
+    await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
+    await page.waitForFunction(() => /15,327/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+    ok(await page.evaluate(() => /15,327/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
+      "flag OFF: Image Library shows base count (15,327) without Redrawn figures");
+    await page.evaluate(() => SMD_IMGLIB.close());
+
+    ok(fetched.length === 0, "flag OFF: zero redraw data/image network requests (" + JSON.stringify(fetched) + ")");
+    ok(errs.length === 0, "flag OFF: zero uncaught page errors (" + JSON.stringify(errs) + ")");
+    await ctx.close();
+  }
+
+  /* ── 2. FLAG ON — Light & Dark modes (390x844) ────────────────────────── */
+  for (const theme of ["light", "dark"]) {
+    console.log(`\n--- 2. Flag ON (?redrawfigs=1, 390x844, ${theme}) ---`);
+    const ctx = await setupContext(browser);
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on("pageerror", (e) => errs.push(String((e && e.message) || e)));
+
+    await page.goto(BASE + "?redrawfigs=1&prep=1", { waitUntil: "load" });
+    await page.waitForFunction(() => !!(window.SMD_AI && window.SMD_IMGLIB && window.SMD_MAIK_FIGS && window.PREP), null, { timeout: 40000 });
+    await dismissGates(page);
+    await page.evaluate((isDark) => {
+      if (isDark) document.body.classList.add("dark");
+      else document.body.classList.remove("dark");
+    }, theme === "dark");
+
+    ok(await page.evaluate(() => SMD_MAIK_FIGS.flagOn() === true && SMD_IMGLIB.redrawFigsOn() === true),
+      `${theme}: flags are ON`);
+
+    // 2a. MaiK answer + thumbnail + viewer
+    const maikOk = await openMaikAndAsk(page, "Seldinger technique central venous cannulation");
+    ok(maikOk, `${theme}: MaiK sheet opens and answers`);
+    await page.waitForSelector("#maikBody .maik-rfigs .maik-rfig", { timeout: 15000 });
+    await page.waitForFunction(() => {
+      const img = document.querySelector("#maikBody .maik-rfig-img");
+      return !!(img && img.complete && img.naturalWidth > 100);
+    }, null, { timeout: 15000 });
+
+    const maikInfo = await page.evaluate(() => {
+      const card = document.querySelector("#maikBody .maik-rfig");
+      const img = card.querySelector(".maik-rfig-img");
+      const rect = card.getBoundingClientRect();
+      return {
+        title: (card.querySelector(".maik-rfig-t") || {}).textContent || "",
+        fact: (card.querySelector(".maik-rfig-fact") || {}).textContent || "",
+        w: img.naturalWidth,
+        h: img.naturalHeight,
+        btnH: rect.height,
+        bg: getComputedStyle(card).backgroundColor,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+      };
+    });
+    ok(/Seldinger/i.test(maikInfo.title) && maikInfo.fact.length > 20 && maikInfo.w > 100 && maikInfo.btnH >= 44 && !maikInfo.overflow,
+      `${theme}: MaiK renders Seldinger figure + fact (${maikInfo.w}x${maikInfo.h}, no overflow)`);
+    await assertAntiSave(page, "#maikBody .maik-rfigs", ".maik-rfig-img", `${theme}: MaiK thumbnail`);
+
+    // Open full-screen viewer from MaiK thumbnail
+    await page.click("#maikBody .maik-rfig");
+    await page.waitForSelector("#smdImgLib:not([hidden]) .igl-vimg", { timeout: 10000 });
+    await page.waitForFunction(() => {
+      const img = document.querySelector("#smdImgLib .igl-vimg");
+      return !!(img && img.complete && img.naturalWidth > 100);
+    }, null, { timeout: 10000 });
+    const viewerInfo = await page.evaluate(() => ({
+      open: !document.getElementById("smdImgLib").hidden,
+      credit: (document.querySelector("#smdImgLib .igl-vcredit") || {}).textContent || "",
+      cap: (document.querySelector("#smdImgLib .igl-vcap") || {}).textContent || "",
+      w: document.querySelector("#smdImgLib .igl-vimg").naturalWidth,
+    }));
+    ok(viewerInfo.open && viewerInfo.w > 100 && /StewardMD/i.test(viewerInfo.credit) && viewerInfo.cap.length > 10,
+      `${theme}: tapping MaiK thumbnail opens #smdImgLib viewer (${viewerInfo.credit})`);
+    await assertAntiSave(page, "#smdImgLib .igl-viewer", ".igl-vimg", `${theme}: #smdImgLib viewer`);
+    await page.evaluate(() => SMD_IMGLIB.back());
+    ok(await page.evaluate(() => document.getElementById("smdImgLib").hidden && !!document.querySelector("#maikBody .maik-rfig")),
+      `${theme}: Back closes viewer cleanly`);
+    await closeMaik(page);
+
+    // 2b. PrepNucleus lesson (med-acs step 6)
+    const stepCounts = await openMedAcsLessonStep6(page);
+    ok(stepCounts[5] >= 1, `${theme}: PrepNucleus med-acs step 6 shows linked figure (${JSON.stringify(stepCounts)})`);
+    await page.waitForFunction(() => {
+      const img = document.querySelector("#smdPrep .pn-rfig-img");
+      return !!(img && img.complete && img.naturalWidth > 100);
+    }, null, { timeout: 15000 });
+
+    const pnInfo = await page.evaluate(() => {
+      const fig = document.querySelector("#smdPrep .pn-rfig");
+      const btn = fig.querySelector('button.pn-vimg');
+      const img = fig.querySelector(".pn-rfig-img");
+      const title = fig.querySelector(".pn-rfig-t");
+      return {
+        title: title ? title.textContent : "",
+        w: img.naturalWidth,
+        h: img.naturalHeight,
+        btnH: btn.getBoundingClientRect().height,
+        bg: getComputedStyle(fig).backgroundColor,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+      };
+    });
+    const darkTokenOk = theme === "light" || pnInfo.bg === "rgb(13, 29, 35)";
+    ok(/Acute Coronary Syndrome/i.test(pnInfo.title) && pnInfo.w > 100 && pnInfo.btnH >= 44 && !pnInfo.overflow && darkTokenOk,
+      `${theme}: PrepNucleus figure loads (${pnInfo.w}x${pnInfo.h}, bg=${pnInfo.bg})`);
+    await assertAntiSave(page, "#smdPrep .pn-rfig", ".pn-rfig-img", `${theme}: PrepNucleus lesson figure`);
+
+    // Tap to zoom inside PrepNucleus
+    await page.click('#smdPrep .pn-rfig button.pn-vimg');
+    await page.waitForSelector(".pv img", { timeout: 8000 });
+    await page.waitForFunction(() => {
+      const im = document.querySelector(".pv img");
+      return !!(im && im.complete && im.naturalWidth > 100);
+    }, null, { timeout: 8000 });
+    ok(await page.evaluate(() => !!document.querySelector(".pv img") && PREP_VIEWER.isOpen()), `${theme}: PrepNucleus zoom viewer opens with real WebP`);
+    await assertAntiSave(page, ".pv", ".pv-img", `${theme}: PREP_VIEWER zoom`);
+    await page.evaluate(() => { PREP_VIEWER.close(); });
+    await page.evaluate(() => { try { PREP.close(); } catch (e) {} });
+
+    // 2c. CliniX pathway (copd)
+    await page.evaluate(() => { window.CLINIX && CLINIX.open(); });
+    await page.waitForFunction(() => !!(window.SMD_CLINIX_SCREENS), null, { timeout: 25000 });
+    await page.evaluate(() => {
+      if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); }
+      SMD_CLINIX_SCREENS.openDisease("copd");
+    });
+    await page.waitForSelector("#clinixScroll .cx-redraw-fig", { timeout: 12000 });
+    await page.waitForFunction(() => {
+      const im = document.querySelector("#clinixScroll .cx-redraw-img");
+      return !!(im && im.complete && im.naturalWidth > 100);
+    }, null, { timeout: 12000 });
+    ok(await page.evaluate(() => {
+      const im = document.querySelector("#clinixScroll .cx-redraw-img");
+      return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
+    }), `${theme}: CliniX copd pathway renders linked redrawn figure`);
+    await assertAntiSave(page, "#clinixScroll .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX pathway figure`);
+    await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
+
+    // 2d. Image Library total (light pass)
+    if (theme === "light") {
+      await page.evaluate(() => SMD_IMGLIB.open());
+      await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
+      await page.waitForFunction(() => /17,239/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /17,239/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 17,239 total with flag ON`);
+      await page.evaluate(() => SMD_IMGLIB.close());
+    }
+
+    // 2e. Phase 1 surfaces (light pass): KB disease, Clinical Protocol, CliniX OSCE station, Prep ECG atlas, Neo Bili, Tokós & Ophthalmós Learn
+    if (theme === "light") {
+      // Knowledge Library disease
+      await page.evaluate(() => { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); });
+      await page.waitForSelector(".kbr-redraw-fig img", { state: "attached", timeout: 12000 });
+      await page.evaluate(() => { const f = document.querySelector(".kbr-redraw-fig"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector(".kbr-redraw-fig img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector(".kbr-redraw-fig img");
+        return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
+      }), "light: Knowledge Library COPD_EXACERBATION renders .kbr-redraw-fig WebP");
+      await assertAntiSave(page, ".kbr-redraw-fig", "img.kbr-media", "light: Knowledge Library figure");
+      await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); var r = document.getElementById("dxOverlay"); if (r) r.classList.remove("on", "dx-reference-mode"); document.body.classList.remove("dx-lock"); } catch (e) {} });
+
+      // Clinical Protocol (Orthopaedics: Acute Compartment Syndrome)
+      await page.evaluate(() => { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); });
+      await page.waitForSelector(".kbp-redraw-fig img", { state: "attached", timeout: 12000 });
+      await page.evaluate(() => { const f = document.querySelector(".kbp-redraw-fig"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector(".kbp-redraw-fig img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector(".kbp-redraw-fig img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: Clinical Protocol acute-compartment-syndrome renders .kbp-redraw-fig WebP");
+      await assertAntiSave(page, ".kbp-redraw-fig", "img.kbp-diagram-img", "light: Clinical Protocol figure");
+      await page.evaluate(() => { try { document.querySelectorAll(".sb-ov").forEach((el) => el.removeAttribute("open")); var r = document.getElementById("sbref"); if (r) { r.classList.remove("on"); r.hidden = true; } } catch (e) {} });
+
+      // CliniX OSCE station intro (osce.rhd.history) + Skill lesson (skill.approach.hygiene)
+      await page.evaluate(() => {
+        window.CLINIX && CLINIX.open();
+        if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); }
+      });
+      await page.waitForFunction(() => !!(window.SMD_CLINIX_SCREENS), null, { timeout: 15000 });
+      await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("rheumatic-heart-disease"));
+      await page.waitForSelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]', { timeout: 10000 });
+      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]').click());
+      await page.waitForSelector("#clinixScroll .cx-station .cx-redraw-fig", { timeout: 12000 });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: CliniX OSCE station osce.rhd.history renders .cx-redraw-fig WebP");
+      await assertAntiSave(page, "#clinixScroll .cx-station .cx-redraw-fig", ".cx-redraw-img", "light: CliniX OSCE figure");
+
+      // Navigate into a CliniX skill lesson (skill.approach.hygiene) via chapter or skills screen
+      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-back"]')?.click());
+      await page.waitForSelector('#clinixScroll .cx-rail-btn', { timeout: 10000 });
+      await page.evaluate(() => { document.querySelector('#clinixScroll [data-act="cx-back"]')?.click(); });
+      await sleep(200);
+      await page.evaluate(() => {
+        var b = document.querySelector('#clinixScroll [data-act="cx-skills"]');
+        if (b) b.click(); else SMD_CLINIX_SCREENS.go("skills");
+      });
+      await page.waitForSelector('#clinixScroll [data-act="cx-skill"][data-id="skill.approach.hygiene"]', { timeout: 10000 });
+      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-skill"][data-id="skill.approach.hygiene"]').click());
+      await page.waitForSelector("#clinixScroll .cx-lesson-prog ~ .cx-redraw-slot .cx-redraw-fig, #clinixScroll .cx-redraw-slot .cx-redraw-fig", { timeout: 12000 });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#clinixScroll .cx-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#clinixScroll .cx-redraw-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: CliniX skill lesson skill.approach.hygiene renders .cx-redraw-fig WebP");
+      await assertAntiSave(page, "#clinixScroll .cx-redraw-slot .cx-redraw-fig", ".cx-redraw-img", "light: CliniX skill figure");
+      await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
+
+      // PrepNucleus ECG Atlas + Flashcards
+      await page.evaluate(() => {
+        localStorage.setItem("smd_prep", "1");
+        localStorage.setItem("smd_prep_onboard", "1");
+        PREP.open({ subject: "ss-cardiology" });
+      });
+      await page.waitForSelector('#smdPrep [data-act="il-ecg"]', { timeout: 15000 });
+      await page.evaluate(() => document.querySelector('#smdPrep [data-act="il-ecg"]').click());
+      await page.waitForSelector("#smdPrep .pn-il-redraw .pn-rfig-img", { state: "attached", timeout: 12000 });
+      await page.evaluate(() => { const f = document.querySelector("#smdPrep .pn-il-redraw"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdPrep .pn-il-redraw .pn-rfig-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#smdPrep .pn-il-redraw .pn-rfig-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: PrepNucleus ECG atlas renders .pn-il-redraw WebP");
+      await assertAntiSave(page, "#smdPrep .pn-il-redraw", ".pn-rfig-img", "light: Prep ECG atlas figure");
+      await page.evaluate(() => { try { PREP.close(); } catch (e) {} });
+
+      // Neonatal Bilirubin
+      await page.evaluate(() => { window.SMD_NEO_HUB && SMD_NEO_HUB.open("bili"); });
+      await page.waitForSelector("#neoHub .nh-redraw-fig img", { state: "attached", timeout: 12000 });
+      await page.evaluate(() => { const f = document.querySelector("#neoHub .nh-redraw-fig"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#neoHub .nh-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#neoHub .nh-redraw-img");
+        return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
+      }), "light: Neonatal Bilirubin renders .nh-redraw-fig WebP");
+      await assertAntiSave(page, "#neoHub .nh-redraw-fig", ".nh-redraw-img", "light: Neonatal Bilirubin figure");
+      await page.evaluate(() => { try { SMD_NEO_HUB.close(); } catch (e) {} });
+
+      // Ophthalmós Learn lesson (retina-macula) -> advance to "See it" step where .oph-redraw-img mounts
+      await page.evaluate(() => { window.OPHTHALMOS && OPHTHALMOS.open(); });
+      await page.waitForSelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"], #smdOphthalmos [data-act="lesson"]', { timeout: 20000 });
+      await page.evaluate(() => {
+        var pk = document.querySelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"]');
+        if (pk) pk.click();
+      });
+      await page.waitForSelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"], #smdOphthalmos .ln-unit', { timeout: 12000 });
+      await page.evaluate(() => {
+        document.querySelectorAll('#smdOphthalmos .ln-unit').forEach((d) => { d.open = true; });
+        var r = document.querySelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"]');
+        if (r) r.click();
+      });
+      for (let stp = 0; stp < 5; stp++) {
+        await sleep(250);
+        const found = await page.evaluate(() => !!document.querySelector("#smdOphthalmos .oph-redraw-img"));
+        if (found) break;
+        await page.evaluate(() => {
+          const nxt = document.querySelector('#smdOphthalmos [data-act="lnnext"], #smdOphthalmos .ln-foot .oph-btn.pri');
+          if (nxt) nxt.click();
+        });
+      }
+      await page.waitForSelector("#smdOphthalmos .oph-redraw-img", { state: "attached", timeout: 15000 });
+      await page.evaluate(() => { const f = document.querySelector("#smdOphthalmos .oph-redraw-img"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdOphthalmos .oph-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#smdOphthalmos .oph-redraw-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: Ophthalmós lesson renders .oph-redraw-img WebP");
+      await assertAntiSave(page, "#smdOphthalmos .oph-redraw-fig", ".oph-redraw-img", "light: Ophthalmós figure");
+      await page.evaluate(() => { try { OPHTHALMOS.close(); } catch (e) {} });
+
+      // Narkē Learn lesson (as2-bls-adult) -> advance to "See it" step where .sp-redraw-img mounts
+      await page.evaluate(() => { window.NARKE && NARKE.open(); });
+      await page.waitForSelector('#smdNarke [data-act="pick"][data-t="learn"], #smdNarke [data-act="lesson"]', { timeout: 20000 });
+      await page.evaluate(() => {
+        var pk = document.querySelector('#smdNarke [data-act="pick"][data-t="learn"]');
+        if (pk) pk.click();
+      });
+      await page.waitForSelector('#smdNarke [data-act="lesson"][data-l="as2-bls-adult"], #smdNarke .ln-unit', { timeout: 12000 });
+      await page.evaluate(() => {
+        document.querySelectorAll('#smdNarke .ln-unit').forEach((d) => { d.open = true; });
+        var r = document.querySelector('#smdNarke [data-act="lesson"][data-l="as2-bls-adult"]');
+        if (r) r.click();
+      });
+      for (let stp = 0; stp < 5; stp++) {
+        await sleep(250);
+        const found = await page.evaluate(() => !!document.querySelector("#smdNarke .sp-redraw-img"));
+        if (found) break;
+        await page.evaluate(() => {
+          const nxt = document.querySelector('#smdNarke [data-act="lnnext"], #smdNarke .ln-foot .sp-btn.pri');
+          if (nxt) nxt.click();
+        });
+      }
+      await page.waitForSelector("#smdNarke .sp-redraw-img", { state: "attached", timeout: 15000 });
+      await page.evaluate(() => { const f = document.querySelector("#smdNarke .sp-redraw-img"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdNarke .sp-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#smdNarke .sp-redraw-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: Narkē lesson as2-bls-adult renders .sp-redraw-img WebP");
+      await assertAntiSave(page, "#smdNarke .sp-redraw-fig", ".sp-redraw-img", "light: Narkē figure");
+      await page.evaluate(() => { try { NARKE.close(); } catch (e) {} });
+
+      // Tokós Learn lesson (ob5-classification) -> advance to "See it" step where .sp-redraw-img mounts
+      await page.evaluate(() => { window.TOKOS && TOKOS.open(); });
+      await page.waitForSelector('#smdTokos [data-act="pick"][data-t="learn"], #smdTokos [data-act="lesson"]', { timeout: 20000 });
+      await page.evaluate(() => {
+        var pk = document.querySelector('#smdTokos [data-act="pick"][data-t="learn"]');
+        if (pk) pk.click();
+      });
+      await page.waitForSelector('#smdTokos [data-act="lesson"][data-l="ob5-classification"], #smdTokos .ln-unit', { timeout: 12000 });
+      await page.evaluate(() => {
+        document.querySelectorAll('#smdTokos .ln-unit').forEach((d) => { d.open = true; });
+        var r = document.querySelector('#smdTokos [data-act="lesson"][data-l="ob5-classification"]');
+        if (r) r.click();
+      });
+      for (let stp = 0; stp < 5; stp++) {
+        await sleep(250);
+        const found = await page.evaluate(() => !!document.querySelector("#smdTokos .sp-redraw-img"));
+        if (found) break;
+        await page.evaluate(() => {
+          const nxt = document.querySelector('#smdTokos [data-act="lnnext"], #smdTokos .ln-foot .sp-btn.pri');
+          if (nxt) nxt.click();
+        });
+      }
+      await page.waitForSelector("#smdTokos .sp-redraw-img", { state: "attached", timeout: 15000 });
+      await page.evaluate(() => { const f = document.querySelector("#smdTokos .sp-redraw-img"); if (f) f.scrollIntoView(); });
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdTokos .sp-redraw-img");
+        return !!(im && im.complete && im.naturalWidth > 100);
+      }, null, { timeout: 12000 });
+      ok(await page.evaluate(() => {
+        const im = document.querySelector("#smdTokos .sp-redraw-img");
+        return !!(im && im.naturalWidth > 100);
+      }), "light: Tokós lesson ob5-classification renders .sp-redraw-img WebP");
+      await assertAntiSave(page, "#smdTokos .sp-redraw-fig", ".sp-redraw-img", "light: Tokós figure");
+      await page.evaluate(() => { try { TOKOS.close(); } catch (e) {} });
+    }
+
+    ok(await page.evaluate(() => {
+      for (let i = 0; i < localStorage.length; i++) {
+        const v = String(localStorage.getItem(localStorage.key(i)) || "");
+        if (/([?&])s=[^&]+&exp=\d+&sig=/.test(v)) return false;
+      }
+      return true;
+    }), `${theme}: no signed bank URLs written to localStorage`);
+    ok(errs.length === 0, `${theme}: zero uncaught page errors (${JSON.stringify(errs)})`);
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+  if (serveProc) serveProc.kill();
+}
+
+console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
+process.exit(fails ? 1 : 0);

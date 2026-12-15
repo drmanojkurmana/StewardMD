@@ -18,6 +18,7 @@ import { getUserClaims, lookupUserByUid } from "./_fbadmin.js";
 import { emailPrepConfirmation } from "./_email.js";
 import { cfgPrice, cfgFlag } from "./_billingcfg.js";
 import { normalizeSmdId, resolveOr404 } from "./_entitlements.js";
+import { usageKv } from "./_usage.js";
 
 const DAY = 86400000, HOUR = 3600000, MIN = 60000;
 const COLL = "entitlements/";
@@ -249,26 +250,37 @@ export async function markCheckout(env, uid, deps, now) {
     ? { result: null } : { result: null, writes: [guarded(env, uid, d, { prepCheckoutAt: now })] }));
 }
 
-// POST prep-referral {code}: code = the referrer's StewardMD ID.
+// POST prep-referral {code}: code = the referrer's StewardMD ID (or personal referral code when REFERRAL2_ON=1).
 export async function recordReferral(env, uid, code, deps) {
   const x = io(deps);
   const id = normalizeSmdId(code);
   if (!id) return { ok: false, error: "code-required", status: 400 };
   const dir = await x.get(env, "doctorDirectory/" + id);
-  const refUid = dir && dir.fields && dir.fields.uid;
+  let refUid = dir && dir.fields && dir.fields.uid;
+  let storedCode = id;
+  if (!refUid && String((env && env.REFERRAL2_ON) || "") === "1") {
+    const kv = (deps && deps.kv) || usageKv(env);
+    const norm = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (kv && norm) {
+      try {
+        const hit = await kv.get("ref:code:" + norm, "json");
+        if (hit && hit.uid) { refUid = hit.uid; storedCode = norm; }
+      } catch (e) {}
+    }
+  }
   if (!refUid) return { ok: false, error: "unknown-code", status: 404 };
   if (refUid === uid) return { ok: false, error: "self-referral", status: 400 };
   return rmw(env, uid, deps, (d, rec) => {
     if (rec.prepFirstPaidAt) return { result: { ok: false, error: "already-paid", status: 409 } };
     if (rec.prepReferrer) return { result: rec.prepReferrer === refUid ? { ok: true, already: true } : { ok: false, error: "already-referred", status: 409 } };
-    return { result: { ok: true }, writes: [guarded(env, uid, d, { prepReferrer: refUid, prepReferrerCode: id })] };
+    return { result: { ok: true }, writes: [guarded(env, uid, d, { prepReferrer: refUid, prepReferrerCode: storedCode })] };
   });
 }
 
 // Fulfil one verified PrepNucleus payment. planKey "prep:year[:<priceReason>]" (one year of prep_pro)
 // or "prep:month" (one month).
 // ref = the payment's stable id (Razorpay order id / store transaction hash): a replay is a no-op.
-// The referee's FIRST paid purchase credits the referrer in the SAME atomic commit.
+// The referee's FIRST paid purchase credits the referrer (and the referee too when REFERRAL2_ON=1) in the SAME atomic commit.
 export async function fulfilPrep(env, uid, planKey, opts, deps) {
   opts = opts || {};
   const now = opts.now || Date.now();
@@ -278,22 +290,27 @@ export async function fulfilPrep(env, uid, planKey, opts, deps) {
   const days = +opts.days > 0 ? +opts.days : (parts[1] === "month" ? cfg.monthDays : cfg.days);
   const ref = String(opts.ref || "").slice(0, 120);
   if (!ref) return { ok: false, reason: "ref-required" };
+  const twoSided = String((env && env.REFERRAL2_ON) || "") === "1";
   return rmw(env, uid, deps, async (d, rec, x) => {
     const refs = Array.isArray(rec.prepPaidRefs) ? rec.prepPaidRefs : [];
     if (refs.indexOf(ref) >= 0) return { result: Object.assign({ ok: true, already: true }, { prepPro: prepProView(rec, now, env) }) };
-    const exp = Math.max(+rec.prepProExp || 0, now) + days * DAY;
+    const canCredit = !rec.prepFirstPaidAt && rec.prepReferrer && !rec.prepReferralCredited && rec.prepReferrer !== uid;
+    const bonusDays = (canCredit && twoSided) ? cfg.referralDays : 0;
+    const exp = Math.max(+rec.prepProExp || 0, now) + (days + bonusDays) * DAY;
     const patch = { prepProExp: exp, prepProSource: opts.source || "razorpay", prepProPlatform: opts.platform || null, prepPaidRefs: refs.concat(ref).slice(-20), prepFirstPaidAt: rec.prepFirstPaidAt || now };
     patch.prepOfferEnded = true;   // one offer ever; a paying account never sees it again
     const writes = [];
     let credited = null;
-    if (!rec.prepFirstPaidAt && rec.prepReferrer && !rec.prepReferralCredited && rec.prepReferrer !== uid) {
+    if (canCredit) {
       patch.prepReferralCredited = true;
       const rd = await x.get(env, COLL + rec.prepReferrer);
       const rr = (rd && rd.fields) || {};
       const rexp = Math.max(+rr.prepProExp || 0, now) + cfg.referralDays * DAY;
       // Keep the referrer's paid source label if they hold paid time; otherwise it is referral time.
       writes.push(guarded(env, rec.prepReferrer, rd, { prepProExp: rexp, prepProSource: (+rr.prepProExp || 0) > now ? (rr.prepProSource || "referral") : "referral" }));
-      credited = { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp };
+      credited = twoSided
+        ? { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp, refereeDays: cfg.referralDays, refereeUntil: exp }
+        : { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp };
     }
     writes.unshift(guarded(env, uid, d, patch));
     return { writes, result: { ok: true, prepPro: prepProView(Object.assign({}, rec, patch), now, env), referralCredit: credited } };

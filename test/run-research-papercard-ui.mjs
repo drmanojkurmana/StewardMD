@@ -424,15 +424,15 @@ try {
   ok(await until(`!!document.querySelector('.rmd-studies-screen')`, 5000), 'lands on the studies workspace');
 
   // Check phone home/studies screen: NO space-eating paste box inside studies workspace,
-  // and mobile top header shows compact RStudy button (header input bar hidden at 390px)
+  // and mobile top header shows compact Read paper button (header input bar hidden at 390px)
   ok(await ev(`!document.querySelector('.rmd-studies-paste-wrap')`), 'studies screen no longer wastes space with inline paste box');
-  ok(await ev(`(()=>{const b=document.querySelector('[data-rmd="open-read-study"]');return !!b && b.innerText.trim()==='RStudy' && getComputedStyle(b).display!=='none';})()`), 'mobile header shows RStudy button at 390px');
+  ok(await ev(`(()=>{const b=document.querySelector('[data-rmd="open-read-study"]');return !!b && b.innerText.trim()==='Read paper' && getComputedStyle(b).display!=='none';})()`), 'mobile header shows Read paper button at 390px');
   ok(await ev(`getComputedStyle(document.querySelector('.rmd-shell-center')).display === 'none'`), 'wide header Read study bar is hidden on mobile 390px');
 
   // Verify local/demo project works via standalone /v1/paper-card on Read Study page
   await ev(`SMD_RESEARCH.store.setActiveProject('prj_bcg_1994');1`);
   await click('[data-rmd="open-read-study"]');
-  ok(await until(`!!document.querySelector('#rmdReadStudyWrap [data-rmd="paste-link-input"]')`, 5000), 'clicking RStudy navigates to dedicated Read Study page');
+  ok(await until(`!!document.querySelector('#rmdReadStudyWrap [data-rmd="paste-link-input"]')`, 5000), 'clicking Read paper navigates to dedicated Read Study page');
   ok(/Paste a PubMed link, doi.org, bare DOI/.test(await ev(`document.querySelector('[data-rmd="paste-link-input"]').placeholder`)), 'input has correct placeholder');
   ok(/Works with or without https:\/\/, PubMed, doi.org, bare DOIs/.test(await text('#rmdReadStudyWrap .rmd-paste-hint')), 'hint text explains supported links and DOIs');
 

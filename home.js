@@ -106,6 +106,39 @@
     } catch (e) { return true; }
   }
 
+  // Zero-cost answer grounding check (owner decision 2026-12-09, ships ON).
+  // Kill-switch: ?freecheck=0 (persists) or localStorage smd_maik_freecheck="0"; ?freecheck=1 re-enables.
+  function freeCheckOn() {
+    try {
+      var q = location.search || "";
+      if (/[?&]freecheck=0\b/.test(q)) localStorage.setItem("smd_maik_freecheck", "0");
+      else if (/[?&]freecheck=1\b/.test(q)) localStorage.removeItem("smd_maik_freecheck");
+      return localStorage.getItem("smd_maik_freecheck") !== "0";
+    } catch (e) { return true; }
+  }
+  function maikFreeCheckText(items) {
+    if (!items || !items.length) return "";
+    var clean = [];
+    for (var i = 0; i < items.length; i++) {
+      var s = String(items[i] == null ? "" : items[i]).trim();
+      if (s) clean.push(s);
+    }
+    if (!clean.length) return "";
+    var shown = clean.length > 8 ? clean.slice(0, 8).join(", ") + " (+" + (clean.length - 8) + " more)" : clean.join(", ");
+    return "Not found in the cited references: " + shown + ". Check before use.";
+  }
+
+  // MaiK answer effort tiers (owner decision 2026-12-09, ships ON).
+  // Kill-switch: ?aitiers=0 (persists) or localStorage smd_maik_aitiers="0"; ?aitiers=1 re-enables.
+  function effortTiersOn() {
+    try {
+      var q = location.search || "";
+      if (/[?&]aitiers=0\b/.test(q)) localStorage.setItem("smd_maik_aitiers", "0");
+      else if (/[?&]aitiers=1\b/.test(q)) localStorage.removeItem("smd_maik_aitiers");
+      return localStorage.getItem("smd_maik_aitiers") !== "0";
+    } catch (e) { return true; }
+  }
+
   function flagged() { return true; }  // Classic UI removed — Advanced (by MaiK) is the only UI.
 
   /* WARD SYNC OPENS WARDSYNQ. One decision, for all three places the app offers it: the top
@@ -128,6 +161,9 @@
     try { return (localStorage.getItem("smd_opd_workplace") || "").indexOf("wardsynq:") === 0; } catch (e) { return false; }
   }
   function openWardSync() {
+    if (!wardsynqWorkplace()) {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("icu") && !SMD_LAZY_BOOT.loaded("icu")) SMD_LAZY_BOOT.load("icu").catch(function () {}); } catch (e) {}
+    }
     /* Every reference goes through `window.`, and the call uses the SAME reference the guard
      * tested. Checking window.WARD and then calling a bare WARD leans on it also being a global:
      * where it is not, the bare name throws, the catch below swallows it, and the button does
@@ -477,6 +513,8 @@
     interact: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
     // ── ICU-flagship line icons (PART 1). 24×24, currentColor, ~1.75 stroke; consistent with the above.
     heart: '<path d="M12 21s-7-4.5-9.3-8.9A5 5 0 0 1 12 6.2 5 5 0 0 1 21.3 12C19 16.5 12 21 12 21Z"/>',
+    // Code Blue mark (owner's logo, 2026-12-10): cross outline broken by an ECG trace ending in a square lead.
+    codeblue: '<path d="M3 10.5V9h6V3h6v6h6v1.5M21 13.5V15h-6v6H9v-6H3v-1.5"/><path d="M1.5 12H8l1.4-2.2 1.6 3.6L13 4l1.8 13 1.4-5H20"/><rect x="20" y="11" width="2.5" height="2" fill="currentColor"/>',
     pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
     hemo: '<path d="M3 12h3l1.6-3.5L11 16l2-4 1 2h4"/><path d="M12 20.5C9 18.6 4.5 15.3 3.3 11"/><path d="M20.7 11A5 5 0 0 0 12 7.4"/>',
     droplet: '<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/>',
@@ -591,7 +629,7 @@
     var apis = [
       window.ATLAS && window.ATLAS.close,
     window.DX && window.DX.close, window.ELYTE && window.ELYTE.close,
-      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close,
+      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close, window.ENDOLAB && window.ENDOLAB.close,
       window.MEDDB && window.MEDDB.close, window.SB && window.SB.closeRef,
       window.SB && window.SB.close, window.ABG && window.ABG.close,
       window.closeCalc, window.closeMyCases, window.closeSearch
@@ -727,8 +765,8 @@
   function shareCase(out) {
     if (window.CASESHARE && CASESHARE.shareCurrent) { try { CASESHARE.shareCurrent(); return; } catch (e) {} }
     var txt = caseText();
-    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); return; } } catch (e) {}
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); toast("Case copied to clipboard"); return; } } catch (e) {}
+    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Case copied to clipboard"); return; } } catch (e) {}
     toast("Sharing not supported here");
   }
   // Build the full differential (all DDs) from the reasoning engine for the current findings.
@@ -1061,8 +1099,11 @@
     reasoning: function () { openDxChooser(); },
     search: function () { if (typeof openSearch === "function") openSearch(); else if (window.MEDDB) MEDDB.openList(); },
     cases: function () { if (typeof openMyCases === "function") openMyCases(); else toast("My Cases unavailable"); },
-    calculators: function () { if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
-    guidelines: function () { if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…"); },
+    calculators: function (opts) { if (opts && opts.id && window.MEDCALC && MEDCALC.open) MEDCALC.open(opts.id); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
+    guidelines: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…");
+    },
     drugs: function () { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else toast("Drugs database loading…"); },
     govschemes: function () { if (window.SMD_GOVSCHEMES) SMD_GOVSCHEMES.open(); },
     docs: function () { if (window.SMD_DOCS && SMD_DOCS.open) SMD_DOCS.open(); else toast("Documents loading…"); },
@@ -1126,6 +1167,13 @@
       modHold("TOKOS");
       if (window.TOKOS && TOKOS.open) TOKOS.open(); else toast("Tokós loading…");
     },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): same quiet no-op when its flag is off.
+    endolab: function () {
+      var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
+      if (!t || !homeToolEligible(t)) return;
+      modHold("ENDOLAB");
+      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("Endoscopy Lab loading…");
+    },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): same quiet no-op when its flag is off.
     // opts: PREP.open options from a nudge tap (plan, due reviews, a subject, friends); an open PrepNucleus reopens there.
     prep: function (opts) {
@@ -1143,13 +1191,15 @@
       modHold("NARKE");
       if (window.NARKE && NARKE.open) NARKE.open(); else toast("Anaesthetica loading…");
     },
-    // Kardia (Echo and ECG learning on the specialty engine), the same quiet no-op as Tokós/Narkē
-    // when its flag is off: the Home tile hides and every entry refuses silently.
+    // Old Kardia entry points redirect into KardiQ X; deep links and explicit tab opens keep working.
     kardia: function (opts) {
-      var t = HOME_TOOLS.filter(function (x) { return x.act === "kardia"; })[0];
-      if (!t || !homeToolEligible(t)) return;
-      modHold("KARDIA");
-      if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("Kardia loading…");
+      if (opts && (opts.deep || opts.tab)) {
+        modHold("KARDIA");
+        if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("KardiQ X loading…");
+        return;
+      }
+      if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) { ACT.kardiox(); return; }
+      ACT.kxlearn();
     },
     oncohome: function () { if (window.SMD_ONCOHOME && SMD_ONCOHOME.open) SMD_ONCOHOME.open(); else toast("ONCQIS loading…"); },
     oncotree: function () { if (window.SMD_ONCOTREE && SMD_ONCOTREE.open) SMD_ONCOTREE.open(); else toast("OncoTree loading…"); },
@@ -1187,7 +1237,7 @@
         tile("icu", "ICU &amp; Ward", "Critical care &amp; inpatients", "icu", true) +
         (queueOn ? tile("list", "OPD Queue", "Outpatient visits", "opd") : "") +
         tile("ward", "Ward Sync", "Labs &amp; imaging (GHIS)", "ward") +
-        tile("heart", "Code Blue", "Resuscitation timer and practice", "codeblue") +
+        tile("codeblue", "Code Blue", "Resuscitation timer and practice", "codeblue") +
         tile("heart", "FollowCare", "Post-discharge follow-up", "fc") +
         (wardsynqWorkplace()
           ? tile("receipt_long", "Hospital Billing", "OPD & IPD cashier & bills", "billing")
@@ -1253,7 +1303,10 @@
       if (window.SMD_RX && SMD_RX.openVerify) { try { SMD_RX.openVerify(); } catch (e) { toast("Verification unavailable"); } }
       else toast("Prescription pad loading…");
     },
-    syndromes: function () { if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…"); },
+    syndromes: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…");
+    },
     askai: function () { openAskAi(); },
     antibiogram: function () { if (window.ABG && ABG.open) ABG.open(); else toast("Antibiogram loading…"); },
     theme: function () { if (window.SB && SB.toggleTheme) SB.toggleTheme(); else document.body.classList.toggle("dark"); },
@@ -1312,6 +1365,10 @@
       // code-gated via SMD_XACCESS: PGLOG.open() checks smd_pglog itself and is a complete no-op
       // when off.
       if (window.PGLOG && PGLOG.open) PGLOG.open(); else toast("NMC Logbook loading…");
+    },
+    cme: function () {
+      // CME/CPD credit tracker (flag smd_cme, default OFF). CME.open() checks smd_cme itself.
+      if (window.CME && CME.open) CME.open(); else toast("CME tracker loading…");
     },
     surgx: function () {
       // SURGX (SURGˣ) — Surgical Intelligence. Like SknX/CliniX it is not code-gated via
@@ -1378,9 +1435,13 @@
       var r = String(route || "").toLowerCase().replace(/^\/+/, "").replace(/[/?#].*$/, "");
       var map = { criticallabs: "icu", patients: "icu", tasks: "icu", ward: "ward",
                   askai: "askai", drugs: "drugs", drugmenu: "drugmenu", calculators: "calculators",
-                  antibiogram: "antibiogram", home: "home",
+                  antibiogram: "antibiogram", home: "home", colleagues: "kxinbox",
                   // PrepNucleus widget, Live Activity and reminder taps; ACT.prep keeps the smd_prep flag.
                   prep: "prep" };
+      if (r === "digest") {
+        try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.openSheet) SMD_DIGEST_UI.openSheet(opts); } catch (e) {}
+        return;
+      }
       // The "Before you delete us" Home Screen quick action lands here. It is not an ACT overlay,
       // so it is handled before the ACT lookup. SMD_openFeedback is referenced across the app but
       // defined nowhere, so this mirrors the sidebar's three-step chain (sidebar-redesign.js
@@ -1398,8 +1459,8 @@
       }
       var key = map[r] || (ACT[r] ? r : null);
       if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
-      // PrepNucleus and Kardia take link opts (a shared id / a stable deep link); every other entry opens as before.
-      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia") ACT[key](opts); else ACT[key](); } catch (e) {} }
+      // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
+      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
   } catch (e) {}
   // --- Resume where you left off. iOS suspends a backgrounded app and, under memory pressure,
@@ -1699,7 +1760,7 @@
       ".hv-pf-v.unset{font-weight:500;color:var(--hmut,#64748b)}",
       ".hv-pf-edit{flex:0 0 auto;border:0;background:none;color:var(--hp,#0F766E);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:6px 2px 6px 6px;min-height:34px}",
       ".hv-pf-in{flex:1;min-width:0;border:1px solid var(--hp,#0F766E);border-radius:8px;padding:8px 10px;font:500 14px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a)}",
-      ".hv-pf-in:focus{outline:none;box-shadow:0 0 0 3px var(--hps,rgba(15,118,110,.14))}",
+      ".hv-pf-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--hink,#0f172a) 36%,var(--hbd,#e2e8f0))}",
       ".hv-pf-ok{flex:0 0 auto;border:0;border-radius:8px;background:var(--hp,#0F766E);color:#fff;font:600 12.5px var(--hfont,system-ui);padding:9px 12px;cursor:pointer}",
       ".hv-pf-cancel{flex:0 0 auto;border:0;background:none;color:var(--hmut,#64748b);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:9px 4px}",
       // The ID block: monospaced, generously tracked, sized to be read out loud over a phone.
@@ -1876,10 +1937,7 @@
       "body.ui-v2 .db-comp-name{font:700 15px/1.3 var(--sans)!important;color:var(--ink)!important}body.ui-v2 .db-comp-sub{font:500 12.5px var(--sans)!important;color:var(--slate-soft)!important;margin-top:3px}",
       "body.ui-v2 .db-gen{font:800 22px/1.2 var(--sans)!important;color:var(--ink)!important;letter-spacing:-.01em}",
       "body.ui-v2 .db-chip{border-radius:999px!important;background:var(--teal-soft)!important;color:var(--teal)!important;font:700 11.5px var(--sans)!important;padding:5px 11px!important}",
-      "body.ui-v2 .db-drawer{background:var(--panel)!important;border-left:1px solid var(--line)!important;border-radius:18px 0 0 18px!important}",
-      "body.ui-v2 .db-brand{border-radius:14px!important;border:1px solid var(--line)!important;background:var(--panel)!important;padding:13px 14px!important;margin-bottom:10px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}",
-      "body.ui-v2 .db-brand-name{font:700 14.5px var(--sans)!important;color:var(--ink)!important}body.ui-v2 .db-brand-mfr{font:500 12px var(--sans)!important;color:var(--slate-soft)!important}body.ui-v2 .db-brand-price{font:800 15px var(--sans)!important;color:var(--teal)!important}",
-      "body.ui-v2 .db-tier,body.ui-v2 .db-sort{border-radius:999px!important;border:1px solid var(--line)!important;font:600 12px var(--sans)!important;padding:6px 12px!important}body.ui-v2 .db-tier.on,body.ui-v2 .db-sort.on{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}",
+      "body.ui-v2 .db-drawer{background:var(--panel)!important;border-left:1px solid var(--line)!important}",
       /* ---- Calculators (mc-*) v3 polish ---- */
       "body.ui-v2 #mcOverlay,body.ui-v2 .mc-overlay{font-family:var(--sans)!important;background:var(--paper)!important}",
       "body.ui-v2 .mc-top{background:var(--panel)!important;border-bottom:1px solid var(--line)!important}",
@@ -2165,14 +2223,6 @@
       return earlyAccessTier();
     } catch (e) { return false; }
   }
-  // Kardia (kardia.js on the specialty engine): ON for everyone (owner 2026-10-26). kardia-flags.js loads only when
-  // Kardia opens, so this fallback must match its default: on unless ?kardia=0 or localStorage smd_kardia = "0".
-  function kardiaOn() {
-    try {
-      if (window.SMD_KARDIA_FLAGS && SMD_KARDIA_FLAGS.bool) return !!SMD_KARDIA_FLAGS.bool("smd_kardia");
-    } catch (e) {}
-    try { var q = (location.search.match(/[?&]kardia=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardia") !== "0"; } catch (e) { return true; }
-  }
   // ---- Home "Clinical tools" registry (data-driven so users can customise the grid) ----------
   // eligible(): flag/entitlement gate — a locked/off tool never shows and never appears in Customize.
   // defOn: shown by default; users show/hide via the "Add Tool" -> Customize sheet (saved on device,
@@ -2194,21 +2244,18 @@
   var HOME_TOOLS = [
     { act: "retinalscan", ic: "visibility", tt: "FundX AI", sub: "AI reads a retina photo", feat: true, beta: true, anim: "eye",
       eligible: function () { return expTileOn("smd_fundx", "fundx", null); } },
-    // Kardia (WP8) replaces the KardiQ X tile while smd_kardia is on; with the flag off the
-    // KardiQ X tile reads exactly as before (kardiaOn() is false, so this changes nothing).
-    { act: "kardia", ic: "cardiology", tt: "Kardia", sub: "Learn echo and ECG", feat: true,
-      eligible: function () { return kardiaOn(); } },
-    { act: "kardiox", ic: "cardiology", tt: "KardiQ X AI", sub: "AI reads an ECG", feat: true, beta: true, anim: "ecg",
-      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX") && !kardiaOn(); } },
+    // One KardiQ X tile on Home (owner 2026-12-09): Kardia learning (echo lessons, cases, ProbeLab, AngioLAB,
+    // MCQs) lives inside KardiQ X Learn, so there is no separate Kardia Home tile.
+    { act: "kardiox", ic: "cardiology", tt: "KardiQ X", sub: "AI ECG, echo, cases & labs", feat: true, beta: true, anim: "ecg",
+      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX"); } },
     { act: "thorex", ic: "pulmonology", tt: "ThoreX AI", sub: "AI reads a chest X-ray", feat: true, beta: true, anim: "cxr",
       eligible: function () { return expTileOn("smd_thorex", "thorex", "THOREX"); } },
     { act: "sknx", ic: "dermatology", tt: "SknX AI", sub: "AI checks a skin lesion", feat: true, beta: true, anim: "derm",
       eligible: function () { return expTileOn("smd_sknx", "sknx", "SKNX"); } },
-    // Learn ECG (KardiQ X atlas + quiz, no AI). Open to every user without the AI access code (audit
-    // finding 11, owner decision 2026-09-26). eligible() reads the kill switch directly because
-    // home.js loads before kardiox-flags.js: ?kxlearn=0 or localStorage smd_kardiox_learn=0 hides it.
-    { act: "kxlearn", ic: "ecg_heart", tt: "Learn ECG", sub: "Read ECGs, then quiz",
-      eligible: function () { try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
+    // KardiQ X Learn (ECG atlas, echo lessons, cases, ProbeLab/AngioLAB, MCQs; no AI). Open to every user
+    // without the AI access code. Hidden when the AI-enabled KardiQ X tile above is visible.
+    { act: "kxlearn", ic: "cardiology", tt: "KardiQ X", sub: "ECG, echo, cases & labs", feat: true,
+      eligible: function () { if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) return false; try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
     { act: "clinix", ic: "school", anim: "clinix", tt: "CliniX", sub: "Exam skills, step by step", feat: true,
       eligible: function () { try { if (window.CLINIX && CLINIX.isOn) return CLINIX.isOn(); var q = (location.search.match(/[?&]clinix=([^&]+)/) || [])[1]; return q != null ? (q === "1" || q === "on" || q === "true") : (localStorage.getItem("smd_clinix") !== "0"); } catch (e) { return true; } } },
     // SURGX (SURGˣ) — Surgical Intelligence. eligible() reads localStorage DIRECTLY rather than
@@ -2221,6 +2268,8 @@
     // does not exist yet at tile-render time. Same fallback pattern as SURGX/ThoreX/CliniX above.
     { act: "pglog", ic: "history_edu", tt: "NMC eLOGBook", sub: "Log cases, get them signed", feat: true,
       eligible: pglogOn },
+    { act: "cme", ic: "verified_user", tt: "CME Credits", sub: "Log CPD hours for renewal", feat: true,
+      eligible: cmeOn },
     { act: "followcare", ic: "health_and_safety", tt: "FollowCare", sub: "Follow up after discharge",
       eligible: function () { try { var q = (location.search.match(/[?&]fc=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); if (window.FollowCare && FollowCare.enabled) return FollowCare.enabled(); if (window.SMD_FOLLOWCARE_FLAGS && SMD_FOLLOWCARE_FLAGS.on) return SMD_FOLLOWCARE_FLAGS.on(); return localStorage.getItem("smd_followcare") !== "0"; } catch (e) { return true; } } },
     { act: "maitri", ic: "support_agent", tt: "MAiTRI", sub: "Recovery help for patients", feat: true, anim: "maitri",
@@ -2266,6 +2315,11 @@
     // obstetrician approves each case in the Review Desk.
     { act: "tokos", ic: "monitor_heart", tt: "Tokós", sub: "Learn O&G and CTG",
       eligible: function () { try { var q = (location.search.match(/[?&]tokos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_tokos") !== "0"; } catch (e) { return true; } } },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
+    // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
+    // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
+    { act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab", sub: "Steer a scope, grade lesions",
+      eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
     { act: "prep", ic: "quiz", anim: "prep", tt: "PrepNucleus", sub: "NEET-PG and exam questions",
@@ -2429,7 +2483,7 @@
       if(row){e.preventDefault();armMove(true);return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
       var tile=e.target.closest("#rnavToolsGrid .rnav-tile:not(.addtool):not([data-reorder-ghost])"),grid=tile&&tile.parentElement;
       if(!grid)return;clearPress();armMove(true);
-      function start(){clearPress();homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
+      function start(){clearPress();if(!_reorderMode){try{window.SMD_HAPTICS&&SMD_HAPTICS.medium();}catch(x){}}homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
       if(_reorderMode){e.preventDefault();start();return;}
       pending={id:e.pointerId,x:e.clientX,y:e.clientY};_pressT=setTimeout(start,450);
     });
@@ -3216,7 +3270,7 @@
         // Past the threshold: leave the transform at its dragged offset and let dialog-motion.js's
         // Motion-driven close (.hv-sheet is in its SEL) carry it the rest of the way down — one
         // continuous slide, not a snap back to open followed by a separate close animation.
-        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) closeSheet(); else sh.style.transform = ""; }
+        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} closeSheet(); } else sh.style.transform = ""; }
         sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
       })(s);
       try { injectCSS(); } catch (e) {}
@@ -3325,6 +3379,14 @@
       return localStorage.getItem("smd_pglog") !== "0";
     } catch (e) { return true; }
   }
+  function cmeOn() {
+    try {
+      if (window.SMD_CME_FLAGS && SMD_CME_FLAGS.bool) return SMD_CME_FLAGS.bool("smd_cme");
+      var q = (location.search.match(/[?&]cme=([^&]+)/) || [])[1];
+      if (q != null) return (q === "1" || q === "on" || q === "true");
+      return localStorage.getItem("smd_cme") === "1";
+    } catch (e) { return false; }
+  }
   // One flag check for every Govt Schemes entry point (HOME_TOOLS tile, Hospital hub, More sheet).
   function oncqisOn() { try { if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.bool) return SMD_QUEUE_FLAGS.bool("smd_onco_home"); return localStorage.getItem("smd_onco_home") !== "0"; } catch (e) { return true; } }
   function govschemesOn() { return !!(window.SMD_GOVSCHEMES_FLAGS && SMD_GOVSCHEMES_FLAGS.bool("smd_govt_schemes")); }
@@ -3385,6 +3447,7 @@
       // the flag object does not exist yet when this sheet is built. Flag off = the row is absent,
       // not a row that opens nothing.
       (pglogOn() ? mi("book", "NMC eLOGBook", "Digital Residency Logbook &amp; Competency Portfolio Powered by AI", "pglog") : "") +
+      (cmeOn() ? mi("award", "CME Credits", "Track CPD hours for State Medical Council renewal", "cme") : "") +
       // AgentConnect: unified onboarding hub for doctor EMR login, IT protocol feeds, and WardSynq hospital ID.
       ((window.SMD_CONNECT_AGENT_BOOT && window.SMD_CONNECT_AGENT_BOOT.enabled)
         ? mi("hub", "AgentConnect", "Connect your hospital's EMR", "agentconnect")
@@ -3996,6 +4059,7 @@
         row("Hospital / college", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
         row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
         row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+        (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
         row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
         row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         row("Phone", "phone", { value: "", placeholder: "Loading…", edit: false }) +
@@ -4077,6 +4141,7 @@
           row("Hospital", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
           row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
           row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+          (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
           row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
           row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         '</div>' +
@@ -4086,6 +4151,11 @@
           nav("subscription", "hub-t-amber", "award", "Subscription", "Plans &amp; billing", isPro ? "Pro" : "Free") +
           nav("aiusage", "hub-t-indigo", "trend", "AI usage", "MaiK tokens, today’s spend", null) +
         '</div>' +
+
+        (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() ?
+          '<div class="hv-pf-sec">Invite colleagues</div>' +
+          '<div class="hv-pf-card" id="pfReferralCard"></div>' +
+          '<p class="hv-pf-note">Colleagues who verify their mobile number and medical registration with your code give you both 30 days of Pro.</p>' : "") +
 
         (window.SMD_APPLOCK ?
           '<div class="hv-pf-sec">Security</div>' +
@@ -4131,6 +4201,7 @@
     if (!profileHubOn()) acctFillVerified(s);   // the hub shows status in its own row, once
     acctFillProfessional(s);
     if (profileHubOn()) acctWireHub(s);
+    try { if (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() && SMD_REFERRAL.mountProfileCard) SMD_REFERRAL.mountProfileCard(s); } catch (e) {}
   }
   // The hub's call to action: only when BOTH answers are in and neither is verified.
   function hubCta(root) {
@@ -4231,6 +4302,18 @@
   // Exported so every account surface opens the SAME page: the sidebar identity block, the More
   // sheet, and Settings → Account (sidebar-redesign.js, which lives outside this closure).
   try { window.SMD_openProfile = openAccount; } catch (e) {}
+  function openInviteSheet() {
+    var R = window.SMD_REFERRAL;
+    if (!(R && R.enabled && R.enabled())) return false;
+    openSheet('<div class="hv-sh-t">Invite colleagues</div><div class="hv-pf hub">' +
+      '<div class="hv-pf-card" id="refSheetCard"></div>' +
+      '<p class="hv-pf-note">Share your code with colleagues. Once they sign up and complete both mobile and registration verification, you both receive 30 days of Pro.</p>' +
+    '</div>');
+    var s = sheetEl();
+    if (R.mountProfileCard) R.mountProfileCard(s);
+    return true;
+  }
+  try { window.SMD_openInviteSheet = openInviteSheet; } catch (e) {}
 
   // Re-render the sheet live when auth resolves (sign-in can outlast a fixed timeout).
   function acctWatchAuth() {
@@ -4255,8 +4338,8 @@
         copy.hidden = false;
         copy.onclick = function () {
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id);
-            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
+            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } document.body.removeChild(t); }
             if (window.toast) toast("StewardMD ID copied");
           } catch (e) {}
         };
@@ -4330,6 +4413,7 @@
     }
     function offline(msg, why) {
       ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: msg, edit: false }); });
+      if (cmeOn()) setRow("stateCouncil", "", { placeholder: msg, edit: false });
       regFromVerify(function (rn) { setRow("regno", rn, { edit: false }); });
       // The Mobile number row only paints from the profile doc, so without this it said Checking for
       // good. The account's phoneVerified claim is the server's own answer; show that instead.
@@ -4382,7 +4466,10 @@
      * so the server could answer, but a missing Firestore SDK used to end here on "Offline" without
      * asking it. With a uid, boot Firestore in the background AND carry on to the cache + server read. */
     if ((!uid || !fdb) && typeof window.SMD_loadFirebase === "function" && !(uid && acctFillProfessional._bootFailed)) {
-      if (!uid) ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+      if (!uid) {
+        ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+        if (cmeOn()) setRow("stateCouncil", "", { placeholder: "Loading…", edit: false });
+      }
       var since = acctFillProfessional._bootAt || 0;
       if (since && Date.now() - since < BOOT_MS) { if (!uid) return; }   // a live boot will refill the sheet
       else if (acctFillProfessional._bootFailed) { offline("Offline"); return; }   // Retry clears this
@@ -4523,6 +4610,48 @@
         if (R0) setRow("role", R0.labelOf(R0.current() || d.role), R0.isVerified() ? { edit: false } : { editLabel: (R0.current() || d.role) ? "Change" : "Choose" });
       } catch (e) {}
       setRow("speciality", d.speciality, { editLabel: d.speciality ? "Change" : "Choose" });
+      function paintStateCouncilRow(val) {
+        if (!cmeOn() || !document.body.contains(card)) return;
+        if (!val) { setRow("stateCouncil", "", { editLabel: "Choose" }); return; }
+        if (window.SMD_CME_STORE && SMD_CME_STORE.loadCouncils && window.SMD_CME_MODEL) {
+          SMD_CME_STORE.loadCouncils().then(function (cd) {
+            if (!document.body.contains(card)) return;
+            var c = SMD_CME_MODEL.findCouncil(cd, val);
+            setRow("stateCouncil", c ? c.name : val, { editLabel: "Change" });
+            wire();
+          }).catch(function () {
+            if (!document.body.contains(card)) return;
+            setRow("stateCouncil", val, { editLabel: "Change" });
+            wire();
+          });
+        } else {
+          setRow("stateCouncil", val, { editLabel: "Change" });
+        }
+      }
+      if (cmeOn()) {
+        var scVal = d.stateCouncil || "";
+        if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+          SMD_LAZY_BOOT.load("cme").then(function () {
+            if (!document.body.contains(card)) return;
+            var cur = d.stateCouncil || "";
+            if (!cur && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+              SMD_CME_STORE.loadState().then(function (sr) {
+                var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+                if (id) paintStateCouncilRow(id);
+              }).catch(function () {});
+            }
+            paintStateCouncilRow(cur);
+          }).catch(function () {});
+        } else if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+          try {
+            SMD_CME_STORE.loadState().then(function (sr) {
+              var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+              if (id) paintStateCouncilRow(id);
+            });
+          } catch (e) {}
+        }
+        paintStateCouncilRow(scVal);
+      }
       if (d.gender === "male" || d.gender === "female") { try { if (window.SMD_GENDER) SMD_GENDER.set(d.gender); else localStorage.setItem("smd_gender", d.gender); } catch (e) {} }
       setRow("gender", acctGenderLabel(), { editLabel: "Change" });
       setRow("city", d.city);
@@ -4597,6 +4726,35 @@
               });
               return;
             }
+            if (f === "stateCouncil") {
+              var openCouncilPicker = function () {
+                var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
+                if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
+                CS.loadCouncils().then(function (cd) {
+                  var list = (cd && cd.councils) || [];
+                  var labels = list.map(function (c) { return c.name; });
+                  if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
+                  openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
+                    var c = CM ? CM.findCouncil(cd, pickedName) : null;
+                    var cid = c ? c.id : pickedName;
+                    if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
+                    save({ stateCouncil: cid }).then(function () {
+                      if (window.toast) toast("State council updated");
+                      openAccount();
+                    }).catch(function () {
+                      if (window.toast) toast("Saved on this device");
+                      openAccount();
+                    });
+                  });
+                });
+              };
+              if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+                SMD_LAZY_BOOT.load("cme").then(openCouncilPicker, function () { if (window.toast) toast("Still loading, try again in a moment"); });
+              } else {
+                openCouncilPicker();
+              }
+              return;
+            }
             if (f === "degree" || f === "speciality") {
               var PS = window.SMD_PROFILE_SETUP;
               var opts = PS ? (f === "degree" ? PS.DEGREES : PS.SPECIALITIES) : null;
@@ -4641,12 +4799,13 @@
       wire();
     }
   }
-  // Submit a "please add this hospital" request → admin review (functions/api/hospital-request).
+  // Submit a "please add this hospital" request → admin review (functions/api/hospital-add-requests/[[path]].js).
+  // Bare /api/hospital-request is the Ward Sync EMR email handler (ghis-ward.js), not this feature.
   // Attaches the Firebase ID token when signed in so the admin sees who asked. Resolves true/false.
   function submitHospitalRequest(name) {
     var base = (window.SMD_API_BASE || "");
     function go(headers) {
-      return fetch(base + "/api/hospital-request", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
+      return fetch(base + "/api/hospital-add-requests", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
         .then(function (r) { return r.ok; }).catch(function () { return false; });
     }
     var h = { "Content-Type": "application/json" };
@@ -4681,7 +4840,7 @@
         '<button data-hadm-decline="' + smdEsc(r.id) + '" style="flex:1;border:1px solid var(--hbd,#e2e8f0);background:none;color:var(--hink,#0f172a);font:600 12px system-ui;border-radius:9px;padding:8px;cursor:pointer">Decline</button></div></div>';
     }
     function load() {
-      hospAdminAuthedFetch("/api/hospital-request").then(function (r) { return r.json(); }).then(function (j) {
+      hospAdminAuthedFetch("/api/hospital-add-requests").then(function (r) { return r.json(); }).then(function (j) {
         if (!j || j.error) { lst.innerHTML = '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">' + (j && j.error === "forbidden" ? "Owner sign-in required." : "Couldn't load requests.") + '</div>'; return; }
         var rq = j.requests || [];
         lst.innerHTML = rq.length ? rq.map(row).join("") : '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">No pending requests.</div>';
@@ -4693,7 +4852,7 @@
       var id = ap ? ap.getAttribute("data-hadm-approve") : (dc ? dc.getAttribute("data-hadm-decline") : null);
       if (!id) return;
       var btn = ap || dc; btn.disabled = true; btn.textContent = "…";
-      hospAdminAuthedFetch("/api/hospital-request/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
+      hospAdminAuthedFetch("/api/hospital-add-requests/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved — added to directory" : "Declined"); } catch (e) {} load(); }
           else { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; }
@@ -5228,7 +5387,15 @@
    * per account, like conversations: [{id, topic, q, html, ts}], newest first. */
   function maikSavedKey() { return "smd_maik_saved_" + maikAcctKey(); }
   function maikSavedLoad() { try { var a = JSON.parse(MKS.get(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function maikSavedStore(a) { try { return MKS.set(maikSavedKey(), JSON.stringify((a || []).slice(0, 300))) !== false; } catch (e) { return false; } }
+  function maikSavedStore(a) {
+    try {
+      var cleaned = (a || []).slice(0, 300).map(function (r) {
+        if (!r || typeof r.html !== "string") return r;
+        return { id: r.id, topic: r.topic, q: r.q, html: maikCleanHtmlForStore(r.html), ts: r.ts };
+      });
+      return MKS.set(maikSavedKey(), JSON.stringify(cleaned)) !== false;
+    } catch (e) { return false; }
+  }
   function maikMeLoad() { try { var m = JSON.parse(localStorage.getItem(maikMeKey()) || "{}"); return (m && typeof m === "object") ? m : {}; } catch (e) { return {}; } }
   function maikMeStore(m) { try { localStorage.setItem(maikMeKey(), JSON.stringify(m || {})); } catch (e) {} }
   // A patient's identity must never ride along: long digit runs (MRN, UHID, phone) and record words are refused.
@@ -5280,8 +5447,8 @@
       // MKS.keys lists both stores; MKS.remove clears the key from IndexedDB and localStorage.
       if (MKS.wipe) MKS.wipe([pre, "=" + maikConvKey(), "=" + maikThreadKey(), "=" + maikSavedKey()]);
       else MKS.keys(pre).concat([maikConvKey(), maikThreadKey(), maikSavedKey()]).forEach(function (k) { MKS.remove(k); });
-      [maikActiveKey(), maikMeKey(), "smd_maik_routes"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-      _maikTurns = []; _maikTopic = null; _maikBodyHTML = "";
+      [maikActiveKey(), maikMeKey(), maikEffortCacheKey(), "smd_maik_routes"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      _maikTurns = []; _maikTopic = null; _maikBodyHTML = ""; _maikEffortState = null;
     } catch (e) {}
   }
   try { window.addEventListener("smd:signout", maikWipeAccount); } catch (e) {}
@@ -5302,7 +5469,7 @@
         try {
           var list = maikLoadConvos(), i = -1;
           for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
-          MKS.set(maikConvHtmlKey(id), html);
+          MKS.set(maikConvHtmlKey(id), maikCleanHtmlForStore(html));
           var rec = { id: id, title: maikConvTitle(html), ts: ts };
           if (i >= 0) list[i] = rec; else list.unshift(rec);
           list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
@@ -5312,9 +5479,20 @@
       });
     } catch (e) {}
   }
+  var MAIK_BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function maikCleanHtmlForStore(h) {
+    var s = String(h || "");
+    if (!s) return s;
+    if (s.indexOf("data-kb-src") >= 0 || s.indexOf("sig=") >= 0 || s.indexOf("blob:") >= 0) {
+      s = s.replace(/(<img\b[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)("[^>]*?\bdata-kb-src=)/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/(<img\b[^>]*?\bdata-kb-src=[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)(")/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/([?&])s=[^&"'\s<>]+&exp=\d+&sig=[0-9a-fA-F]+/g, "");
+    }
+    return s;
+  }
   var _maikSaveTimer = null;
   function maikSaveThread(h) {
-    _maikBodyHTML = h || "";
+    _maikBodyHTML = maikCleanHtmlForStore(h || "");
     if (_maikSaveTimer) clearTimeout(_maikSaveTimer);
     _maikSaveTimer = setTimeout(function () {
       _maikSaveTimer = null;
@@ -5324,7 +5502,7 @@
   }
   function maikFlushThread(h) {
     if (_maikSaveTimer) { clearTimeout(_maikSaveTimer); _maikSaveTimer = null; }
-    var target = (h != null) ? h : (_maikBodyHTML || "");
+    var target = maikCleanHtmlForStore((h != null) ? h : (_maikBodyHTML || ""));
     MKS.set(maikThreadKey(), target);
     try { maikUpsertConv(target); } catch (e) {}
   }
@@ -5446,6 +5624,7 @@
   }
   var _maikUserQ = null;          // the text the clinician actually typed for the send in flight (Edit/Regenerate must reuse THIS, never the topic-prefixed rewrite)
   var _maikFollowUp = false;      // true when the send in flight was resolved as a follow-up on _maikTopic; false = a new question (pkg.newTopic tells the server)
+  var _maikProofFuCase = false;   // true when the send in flight came from a Phase 3 follow-up chip on an active case
   // Factors the clinician has ALREADY answered in this conversation. The model re-emits its
   // @@REFINE@@ line on every answer, so after "renal function: creatinine 1.2" the next answer
   // asked for "renal impairment" again — the reported "it asks me to specify what I just
@@ -6092,6 +6271,166 @@
     cKnow: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1 6-1 9.5 1 3.5-2 6.5-2 9.5-1v13c-3-1-6-1-9.5 1-3.5-2-6.5-2-9.5-1Z"/><path d="M12 6.5v13"/><path d="M15 10h3.5M15 13h2.5M5.5 10H9M5.5 13H8"/></svg>',
     cDrug: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 9.1 14 14.9"/></svg>'
   };
+  var MAIK_EFFORT = ["low", "medium", "high"];
+  var MAIK_EFFORT_LABEL = { low: "Low", medium: "Medium", high: "High" };
+  var MAIK_LEN_TO_EFFORT = { short: "low", medium: "medium", long: "high" };
+  var MAIK_EFFORT_TO_LEN = { low: "short", medium: "medium", high: "long" };
+  var _maikEffortState = null;
+  function maikIstDay(now) {
+    try { return new Date((now || Date.now()) + 19800000).toISOString().slice(0, 10); } catch (e) { return ""; }
+  }
+  function maikEffortCacheKey() { return "smd_maik_effort_state_" + maikAcctKey(); }
+  function maikEffortFromDepth(depth) {
+    var d = String(depth == null ? "" : depth).trim().toLowerCase();
+    if (d === "brief" || d === "short") return "low";
+    if (d === "detailed" || d === "long") return "high";
+    return "medium";
+  }
+  function maikEffortPref() { return MAIK_LEN_TO_EFFORT[maikLenPref()] || "medium"; }
+  function maikNormEffortState(info, known) {
+    var can = !!(info && info.canUseHigh);
+    var lim = (info && info.highLimit != null && isFinite(+info.highLimit)) ? Math.max(0, Math.floor(+info.highLimit)) : 2;
+    var used = (info && info.highUsed != null && isFinite(+info.highUsed)) ? Math.max(0, Math.floor(+info.highUsed)) : 0;
+    var rem = (info && info.highRemaining != null && isFinite(+info.highRemaining))
+      ? Math.max(0, Math.floor(+info.highRemaining))
+      : (can ? Math.max(0, lim - used) : 0);
+    return {
+      acct: maikAcctKey(),
+      day: maikIstDay(),
+      enabled: info && info.enabled === false ? false : true,
+      canUseHigh: can,
+      highLimit: lim,
+      highUsed: used,
+      highRemaining: can ? rem : 0,
+      known: !!known
+    };
+  }
+  function maikReadEffortState() {
+    var acct = maikAcctKey(), day = maikIstDay();
+    if (_maikEffortState && _maikEffortState.acct === acct && _maikEffortState.day === day) return _maikEffortState;
+    try {
+      var ps = window.SMD_PRO && window.SMD_PRO.proState && window.SMD_PRO.proState();
+      if (ps && ps.effortTiers && typeof ps.effortTiers === "object") {
+        _maikEffortState = maikNormEffortState(ps.effortTiers, true);
+        try { localStorage.setItem(maikEffortCacheKey(), JSON.stringify(_maikEffortState)); } catch (e) {}
+        return _maikEffortState;
+      }
+    } catch (e) {}
+    try {
+      var raw = JSON.parse(localStorage.getItem(maikEffortCacheKey()) || "null");
+      if (raw && raw.day === day && (!raw.acct || raw.acct === acct)) {
+        _maikEffortState = maikNormEffortState(raw, raw.known !== false);
+        return _maikEffortState;
+      }
+    } catch (e) {}
+    var paidGuess = false;
+    try {
+      var ps2 = window.SMD_PRO && window.SMD_PRO.proState && window.SMD_PRO.proState();
+      if (ps2) paidGuess = !!(ps2.pro && !ps2.trial && !ps2.promo) || !!(ps2.tier && String(ps2.tier).toLowerCase() !== "free");
+      else if (window.SMD_PRO && window.SMD_PRO.tierSync) { var ts = String(window.SMD_PRO.tierSync() || "").toLowerCase(); paidGuess = !!(ts && ts !== "free"); }
+    } catch (e) {}
+    return maikNormEffortState({ enabled: true, canUseHigh: paidGuess, highLimit: 2, highUsed: 0, highRemaining: paidGuess ? 2 : 0 }, false);
+  }
+  function maikSaveEffortState(info) {
+    if (!info || typeof info !== "object") return;
+    _maikEffortState = maikNormEffortState(info, true);
+    try { localStorage.setItem(maikEffortCacheKey(), JSON.stringify(_maikEffortState)); } catch (e) {}
+    try { maikSyncEffortBar(); } catch (e) {}
+  }
+  function maikRefreshEffortState() {
+    if (!effortTiersOn()) return;
+    try {
+      var base = (typeof window !== "undefined" && window.SMD_API_BASE) ? window.SMD_API_BASE : "";
+      var u = (window.SMD_AUTH && SMD_AUTH.currentUser) || (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) || null;
+      var tokP = (u && typeof u.getIdToken === "function") ? u.getIdToken(false).catch(function () { return null; }) : Promise.resolve(null);
+      tokP.then(function (tk) {
+        var hdrs = tk ? { "Authorization": "Bearer " + tk } : {};
+        return fetch(base + "/api/ai/usage", { headers: hdrs });
+      }).then(function (r) { return (r && r.ok) ? r.json() : null; }).then(function (d) {
+        if (d && d.effortTiers) maikSaveEffortState(d.effortTiers);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function maikEffortBarVisible(st) {
+    if (!effortTiersOn()) return false;
+    if (st && st.enabled === false) return false;
+    try {
+      var E = window.SMD_MAIK_ENGINE;
+      if (E && typeof E.effective === "function" && E.effective() !== "cloud") return false;
+    } catch (e) {}
+    return true;
+  }
+  function maikEffortMetaText(st) {
+    if (!st || !st.canUseHigh) return "High: Pro only";
+    return st.highRemaining + "/" + st.highLimit + " High left";
+  }
+  function maikEffortMetaAria(st) {
+    if (!st || !st.canUseHigh) return "High effort is for paying subscribers only";
+    return st.highRemaining + " of " + st.highLimit + " High effort answers left today";
+  }
+  function maikSyncEffortBar() {
+    var bar = document.getElementById("maikEffortBar");
+    if (!bar) return;
+    var st = maikReadEffortState();
+    var show = maikEffortBarVisible(st);
+    bar.hidden = !show;
+    if (!show) return;
+    var cur = maikEffortPref();
+    if (!st.canUseHigh && cur === "high") cur = "medium";
+    var opts = bar.querySelectorAll("[data-maik-effort]");
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i], t = b.getAttribute("data-maik-effort");
+      var on = (t === cur);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.classList.toggle("on", on);
+      if (t === "high") {
+        b.disabled = !st.canUseHigh;
+        b.classList.toggle("locked", !st.canUseHigh);
+        var lk = b.querySelector(".maik-effort-lock");
+        if (lk) lk.hidden = !!st.canUseHigh;
+        b.title = st.canUseHigh
+          ? ("High effort (" + st.highRemaining + " of " + st.highLimit + " left today)")
+          : "High effort is for paying subscribers only";
+      }
+    }
+    var meta = bar.querySelector("#maikEffortMeta");
+    if (meta) {
+      meta.textContent = maikEffortMetaText(st);
+      meta.setAttribute("aria-label", maikEffortMetaAria(st));
+    }
+  }
+  function maikSetEffort(tier) {
+    if (MAIK_EFFORT.indexOf(tier) < 0) return false;
+    var st = maikReadEffortState();
+    if (tier === "high" && !st.canUseHigh) return false;
+    var len = MAIK_EFFORT_TO_LEN[tier] || "medium";
+    try { localStorage.setItem("smd_maik_len", len); } catch (e) {}
+    try { var b = document.getElementById("maikLen"); if (b) b.textContent = MAIK_LEN_LABEL[len]; } catch (e) {}
+    try { maikHaptic("pick"); } catch (e) {}
+    maikSyncEffortBar();
+    return true;
+  }
+  function maikEffortBarHTML() {
+    var st = maikReadEffortState();
+    var show = maikEffortBarVisible(st);
+    var cur = maikEffortPref();
+    if (!st.canUseHigh && cur === "high") cur = "medium";
+    function btn(tier, lbl) {
+      var on = (cur === tier);
+      var locked = (tier === "high" && !st.canUseHigh);
+      return '<button type="button" class="maik-effort-opt' + (on ? " on" : "") + (locked ? " locked" : "") + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" data-maik-effort="' + tier + '"' + (locked ? ' disabled title="High effort is for paying subscribers only"' : '') + '>' +
+        '<span>' + lbl + '</span>' +
+        (tier === "high" ? '<span class="maik-effort-lock" aria-hidden="true"' + (locked ? "" : " hidden") + '>' + MK.lock + '</span>' : '') +
+      '</button>';
+    }
+    return '<div class="maik-effort" id="maikEffortBar"' + (show ? "" : " hidden") + '>' +
+      '<div class="maik-effort-seg" role="radiogroup" aria-label="Answer effort">' +
+        btn("low", "Low") + btn("medium", "Medium") + btn("high", "High") +
+      '</div>' +
+      '<span class="maik-effort-meta" id="maikEffortMeta" aria-label="' + maikEscH(maikEffortMetaAria(st)) + '">' + maikEscH(maikEffortMetaText(st)) + '</span>' +
+    '</div>';
+  }
+
   // §3 sheet shell — markup verbatim from IMPLEMENTATION.md (kept the app's extract label so it
   // stays consistent with the extract handler's own text; #maikClose replaces the old #maikX id).
   /* ANSWER LENGTH PREFERENCE. "medium" (balanced) is the default: a lead sentence plus the essential
@@ -6177,6 +6516,7 @@
           '<button class="maik-extract" id="maikExtract" type="button" title="Extract findings for Clinical Reasoning" aria-label="Extract findings for Clinical Reasoning">' + svg("brain", "smd-ico") + '<span class="mx-l">Findings</span></button>' +
           '<button class="maik-send" id="maikSend" type="button" title="Send" aria-label="Send">' + MK.send + '</button>' +
         '</div>' +
+        // No separate Low/Medium/High bar (owner 2026-12-10): Short / Balanced / Detailed already pick the tier.
       // Disclaimer follows the ENGINE. Saying "Grounded" while the on-device model answers from its
       // own weights, with no StewardMD sources, is simply untrue.
       '<div class="maik-disc">' + MK.shield + '<span>' +
@@ -6246,7 +6586,7 @@
       ".maik-me-lbl{display:block;margin:12px 0 6px;font:700 13px 'Inter',system-ui;color:var(--mk-ink,#0f172a)}" +
       ".maik-me-in{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--mk-bd,rgba(148,163,184,.35));border-radius:12px;background:var(--mk-field,rgba(148,163,184,.12));font:500 16px/1.4 'Inter',system-ui;color:var(--mk-ink,#0f172a);resize:vertical}" +
       ".maik-me-in::placeholder{color:var(--mk-faint,#94a3b8)}" +
-      ".maik-me-in:focus{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:1px}" +
+      ".maik-me-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--mk-ink,#0f172a) 34%,var(--mk-bd,rgba(148,163,184,.35)))}" +
       ".maik-me-chips{display:flex;flex-wrap:wrap;gap:8px}" +
       ".maik-me-chip{min-height:44px;padding:0 14px;border:1px solid rgba(148,163,184,.55);border-radius:22px;background:transparent;font:600 14px 'Inter',system-ui;color:var(--mk-ink,#0f172a);white-space:nowrap;cursor:pointer}" +
       ".maik-me-chip.on{background:var(--mk-teal,#0e6e63);border-color:var(--mk-teal,#0e6e63);color:#fff}" +
@@ -6297,10 +6637,12 @@ body.dark #maikSheet{
   --mk-userbub:linear-gradient(140deg,#0f766e,#0b5a53);--mk-userink:#eafff9;--mk-usersh:0 4px 12px rgba(0,0,0,.35);
   box-shadow:0 -8px 40px rgba(0,0,0,.6)}
 
-.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab}
+.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab;touch-action:none}
 
 /* header (shared) */
-.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto}
+/* touch-action:none on grab+header: the sheet-dismiss drag starts here (touch handlers, home.js) and the
+   browser must never claim a downward drag from the header as its own scroll on Android (2026-12-15). */
+.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto;touch-action:none}
 .maik-hd-row{display:flex;align-items:center;gap:11px}
 .maik-logo-wrap{position:relative;display:flex;align-items:center;flex:0 0 auto}
 .maik-logo-glow{position:absolute;left:-8px;right:-8px;top:-4px;bottom:-4px;border-radius:50%;background:radial-gradient(ellipse,var(--mk-glow),transparent 70%)}
@@ -6381,6 +6723,17 @@ body.dark .maik-b.ai{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .maik-figs.one .maik-fig img{height:260px}
 .maik-fig-cap{display:block;padding:7px 9px;font:500 11.5px/1.35 'Inter';color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--mk-bd)}
 .maik-fig-cap b{color:var(--mk-teal);font-weight:700}
+.maik-rfig{flex:0 0 auto;width:min(320px,86%);min-height:44px;display:block;text-align:left;padding:0;cursor:zoom-in;color:inherit;border:1px solid var(--mk-bd);border-radius:12px;overflow:hidden;background:var(--panel,#fff);transition:transform .12s ease,border-color .15s ease}
+.maik-rfig:active{transform:scale(.985)}
+.maik-rfig:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}
+.maik-figs.one .maik-rfig{width:100%}
+.maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.maik-figs.one .maik-rfig-img{height:220px}
+.maik-rfig-body{display:block;padding:9px 11px;border-top:1px solid var(--mk-bd)}
+.maik-rfig-t{display:block;font:600 12.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin-bottom:3px}
+.maik-rfig-fact{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:450 11.5px/1.4 'Inter',system-ui,sans-serif;color:var(--mk-mut)}
+body.dark .maik-rfig,body.v3-dark #maikSheet .maik-rfig{background:var(--mk-soft)}
+body.dark .maik-rfig-img,body.v3-dark #maikSheet .maik-rfig-img{background:#0f172a}
 /* full-size viewer */
 body.maik-lb-on{overflow:hidden}
 .maik-lb{position:fixed;inset:0;z-index:3000;background:rgba(9,17,22,.94);display:flex;flex-direction:column;animation:mkLbIn .16s ease}
@@ -6388,7 +6741,7 @@ body.maik-lb-on{overflow:hidden}
 .maik-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#e8f1ef;font:700 12px/1 'Inter'}
 .maik-lb-x{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer}
 .maik-lb-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 10px;overflow:auto}
-.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer}
+.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .maik-lb-foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom));color:#b9cbc7;font:500 12px/1.45 'Inter';text-align:center}
 .maik-lb-foot span{display:block;margin-top:3px;color:#7fd6c4;font-weight:700}
 /* Research: one primary action, visibly not a chip. Own class, because .maik-research is the
@@ -6471,8 +6824,8 @@ body.dark .maik-conf-lower{color:#f4bcbc;background:rgba(232,90,90,.14)}
 .maik-fb-b:hover{background:var(--mk-teal,#0e6e63);color:#fff;border-color:var(--mk-teal,#0e6e63)}
 .maik-fb-reason{flex-basis:100%;width:100%;font:500 13px/1.4 'Inter';color:var(--mk-ink,#14202b);background:var(--mk-card,#fff);border:1px solid var(--mk-bd);border-radius:10px;padding:8px 10px;resize:vertical;box-sizing:border-box}
 .maik-fb-reasonrow{flex-basis:100%;display:flex;gap:8px}
-.maik-verify{margin-top:10px;font:600 11.5px/1.45 'Inter';color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:8px 11px}
-body.dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
+.maik-verify{margin-top:8px;font:500 12px/1.45 'Inter',var(--sans,system-ui);color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+body.dark .maik-verify,body.v3-dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
 
 /* composer (shared) */
 .maik-cmp{padding:6px 14px 15px;flex:0 0 auto}
@@ -6514,7 +6867,7 @@ body.dark .maik-exp{box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .maik-exp .ic{color:var(--mk-teal);display:flex;flex:0 0 auto}
 .maik-ta{flex:1;border:none;background:transparent;outline:none;resize:none;font:500 14px 'Inter';color:var(--mk-ink);max-height:88px;padding:8px 0}
 .maik-ta::placeholder{color:var(--mk-faint)}
-.maik-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--mk-send);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:0 6px 16px rgba(15,118,110,.5)}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu,#maikSheet .maik-more,#maikSheet [role=button],#maikSheet label{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}#maikSheet button,#maikSheet .maik-hd,#maikSheet .maik-cmp,#maikSheet .maik-disc,#maikSheet .maik-chip,#maikSheet .maik-fu{-webkit-user-select:none;user-select:none}#maikSheet .maik-b,#maikSheet .maik-b *{-webkit-user-select:text;user-select:text}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu{touch-action:manipulation}.maik-send{transition:transform .09s ease,box-shadow .12s ease,background .12s ease}.maik-send:active{transform:scale(.88);box-shadow:0 2px 6px rgba(15,118,110,.45)}.maik-mic:active,.maik-img:active,.maik-research:active{transform:scale(.9)}.maik-chip:active,.maik-fu:active{transform:scale(.97);opacity:.85}#maikSheet button:focus{outline:none}#maikSheet button:focus-visible{outline:none}
+.maik-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--mk-send);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:0 6px 16px rgba(15,118,110,.5)}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu,#maikSheet .maik-more,#maikSheet [role=button],#maikSheet label{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}#maikSheet button,#maikSheet .maik-hd,#maikSheet .maik-cmp,#maikSheet .maik-disc,#maikSheet .maik-chip,#maikSheet .maik-fu{-webkit-user-select:none;user-select:none}#maikSheet .maik-b,#maikSheet .maik-b *{-webkit-user-select:none;user-select:none}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu{touch-action:manipulation}.maik-send{transition:transform .09s ease,box-shadow .12s ease,background .12s ease}.maik-send:active{transform:scale(.88);box-shadow:0 2px 6px rgba(15,118,110,.45)}.maik-mic:active,.maik-img:active,.maik-research:active{transform:scale(.9)}.maik-chip:active,.maik-fu:active{transform:scale(.97);opacity:.85}#maikSheet button:focus{outline:none}#maikSheet button:focus-visible{outline:none}
 .maik-send:active{transform:scale(.94)}
 
 @keyframes maikGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.92;transform:scale(1.08)}}
@@ -6885,6 +7238,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     // Warm-up (fire-and-forget, zero tokens): kick off the KB load + wake the backend Worker NOW, while
     // the clinician is still reading/typing, so the FIRST question isn't stuck behind a cold start.
+    try {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi", "voice"].forEach(function (m) {
+          if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+        });
+      }
+    } catch (e) {}
     try { if (window.StewardRAG && StewardRAG.ready) StewardRAG.ready(); } catch (e) {}
     try { fetch("/api/ai/health", { method: "GET" }).catch(function () {}); } catch (e) {}
     var body = sheet.querySelector("#maikBody"), qEl = sheet.querySelector("#maikQ"), sendBtn = sheet.querySelector("#maikSend");
@@ -6894,6 +7254,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // Reopened while an answer is still generating (close() keeps it busy): show Stop, not Send.
     if (_maikBusy) setTimeout(function () { try { maikSetSendMode(true); } catch (e) {} }, 0);
     try { var _lenBtn = sheet.querySelector("#maikLen"); if (_lenBtn) _lenBtn.addEventListener("click", function (ev) { ev.preventDefault(); maikCycleLen(); }); } catch (e) {}
+    try {
+      var _effBar = sheet.querySelector("#maikEffortBar");
+      if (_effBar) {
+        _effBar.addEventListener("click", function (ev) {
+          var b = ev.target && ev.target.closest ? ev.target.closest("[data-maik-effort]") : null;
+          if (!b || b.disabled) return;
+          ev.preventDefault();
+          maikSetEffort(b.getAttribute("data-maik-effort"));
+        });
+        _effBar.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+          var cur = ev.target && ev.target.closest ? ev.target.closest("[data-maik-effort]") : null;
+          if (!cur) return;
+          var avail = Array.prototype.filter.call(_effBar.querySelectorAll("[data-maik-effort]"), function (x) { return !x.disabled; });
+          var idx = avail.indexOf(cur);
+          if (idx < 0 || avail.length < 2) return;
+          ev.preventDefault();
+          var next = avail[(idx + (ev.key === "ArrowRight" ? 1 : avail.length - 1)) % avail.length];
+          maikSetEffort(next.getAttribute("data-maik-effort"));
+          try { next.focus(); } catch (e) {}
+        });
+      }
+      maikSyncEffortBar();
+      maikRefreshEffortState();
+    } catch (e) {}
+    var _onProEffort = function () { try { maikSyncEffortBar(); } catch (e) {} };
+    var _onEngEffort = function () { try { maikSyncEffortBar(); } catch (e) {} };
+    try { window.addEventListener("smd:pro", _onProEffort); window.addEventListener("smd:maik-engine", _onEngEffort); } catch (e) {}
     // Drug names in questions and answers: bold yellow, tap opens the monograph (drug-link.js).
     try { if (window.SMD_DRUGLINK && body) SMD_DRUGLINK.watch(body); } catch (e) {}
 
@@ -7015,6 +7403,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var next = MAIK_LEN[(MAIK_LEN.indexOf(maikLenPref()) + 1) % MAIK_LEN.length];
       try { localStorage.setItem("smd_maik_len", next); } catch (e) {}
       try { var b = document.getElementById("maikLen"); if (b) b.textContent = MAIK_LEN_LABEL[next]; } catch (e) {}
+      try { maikSyncEffortBar(); } catch (e) {}
       try { maikHaptic("pick"); } catch (e) {}
       try { toast(next === "short" ? "Short answers: to the point." : next === "long" ? "Detailed answers: everything, in full." : "Balanced answers."); } catch (e) {}
     }
@@ -7045,6 +7434,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _inFlight = false; try { _inFlight = !!(body && body.querySelector("[data-mg]")); } catch (e) {}
       if (!_inFlight) _maikBusy = false;
       document.removeEventListener("keydown", maikOnKey);
+      try { window.removeEventListener("smd:pro", _onProEffort); window.removeEventListener("smd:maik-engine", _onEngEffort); } catch (e) {}
       // Release the on-device model shortly after close (after any in-flight answer finishes; the
       // release never cuts a running generation), so it stops holding memory and heating the phone.
       try { if (window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.sheetClosed) SMD_MAIK_LOCAL.sheetClosed(); } catch (e) {}
@@ -7801,6 +8191,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       return blocks.slice(i).join("\n\n").replace(/^\s+/, "");
     }
     function maikStripRefine(s) { return String(s == null ? "" : s).replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*REFINE:[\s\S]*$/i, "").replace(/\s+$/, ""); }
+    function maikStripMarkers(s) { return maikStripRefine(String(s == null ? "" : s).replace(/@@\s*FOLLOWUP:[\s\S]*?@@/gi, "").replace(/@@\s*FOLLOWUP:[\s\S]*$/i, "")); }
     function maikParseRefine(md) {
       var chips = [], m = String(md == null ? "" : md).match(/@@REFINE:\s*([\s\S]*?)@@/i);
       if (m && m[1]) chips = m[1].split("|").map(function (s) { return s.trim().replace(/^[-•]\s*/, ""); }).filter(Boolean).slice(0, 6);
@@ -8097,17 +8488,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // clicks on it it takes to web").
     function maikFigLightbox(img, page, site, title) {
       if (!img) return;
+      var isBank = /\/api\/prep\/bank\//.test(String(img || "")) || !!(window.KBFigure && KBFigure.gatedBankPath && KBFigure.gatedBankPath(img));
+      var fullImg = (isBank && window.KBFigure && KBFigure.apiUrl) ? KBFigure.apiUrl(img) : img;
+      var imgAttrs = (isBank && window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(fullImg) : ('src="' + maikEscH(fullImg) + '" draggable="false"');
       var ov = document.createElement("div"); ov.className = "maik-lb";
       ov.innerHTML = '<div class="maik-lb-bar"><span class="maik-lb-src">' + maikEscH(site || "") + '</span>' +
         '<button type="button" class="maik-lb-x" aria-label="Close">✕</button></div>' +
-        '<div class="maik-lb-wrap"><img src="' + maikEscH(img) + '" alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer"></div>' +
-        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + '<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span></div>';
+        '<div class="maik-lb-wrap"><img ' + imgAttrs + ' alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer" draggable="false"></div>' +
+        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page && !isBank ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>';
       function close() { try { ov.remove(); document.body.classList.remove("maik-lb-on"); } catch (e) {} }
+      ov.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       ov.addEventListener("click", function (e) {
         if (e.target.closest(".maik-lb-x") || e.target === ov || e.target.closest(".maik-lb-bar") === null && e.target === ov) { close(); return; }
-        if (e.target.tagName === "IMG" && page) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
+        if (e.target.tagName === "IMG" && page && !isBank) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
       });
       document.body.appendChild(ov); document.body.classList.add("maik-lb-on");
+      if (isBank && window.KBFigure && KBFigure.wire) { try { KBFigure.wire(ov, { selector: "img" }); } catch (e) {} }
       try { ov.querySelector(".maik-lb-x").focus(); } catch (e) {}
     }
     // One row for the answer's next steps (prescription, research), created on first use.
@@ -8181,10 +8577,50 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // A site badge or icon is not a figure: anything under 240 x 140 real pixels goes.
           im.addEventListener("load", function () { if (im.naturalWidth && (im.naturalWidth < 240 || im.naturalHeight < 140)) drop(); });
         });
-        var before = bubble.querySelector(".maik-refine, .maik-followups");
+        var before = bubble.querySelector(".maik-refine, .maik-followups, .maik-proof-fu");
         bubble.insertBefore(strip, before || null);
         _persist();
         function _persist() { try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {} }
+      }).catch(function () {});
+    }
+    function maikRedrawFigsStrip(bubble, question, cacheKey, active) {
+      var F = window.SMD_MAIK_FIGS;
+      if (!F || !F.flagOn || !F.flagOn() || !question || !bubble) return;
+      if (bubble.querySelector(".maik-rfigs")) return;
+      F.search(question).then(function (figs) {
+        if (!figs || !figs.length || !bubble || !bubble.isConnected || bubble.querySelector(".maik-rfigs")) return;
+        var rmOff = false;
+        try { rmOff = localStorage.getItem("smd_remote_media") === "0"; } catch (e) {}
+        var cleanList = figs.slice(0, 2).map(function (f) {
+          return {
+            id: f.id, s: f.s, t: f.t, c: f.c, a: f.a, ar: f.ar, k: f.k,
+            o: f.o, f: f.f, ri: f.ri, rn: f.rn, tg: f.tg,
+            cr: f.cr, li: f.li, lk: f.lk, rf: 1
+          };
+        });
+        var cards = cleanList.map(function (f, idx) {
+          var url = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
+          var imgAttrs = (!rmOff && window.KBFigure && window.KBFigure.imgAttrs)
+            ? window.KBFigure.imgAttrs(url)
+            : ('src="' + maikEscH(url) + '"');
+          return '<button type="button" class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '" aria-label="View figure: ' + maikEscH(f.t) + '">' +
+            '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" draggable="false" loading="lazy" decoding="async">' +
+            '<span class="maik-rfig-body">' +
+              '<span class="maik-rfig-t">' + maikEscH(f.t) + '</span>' +
+              (f.c ? '<span class="maik-rfig-fact">' + maikEscH(f.c) + '</span>' : '') +
+            '</span></button>';
+        }).join("");
+        if (!cards) return;
+        var strip = document.createElement("div");
+        strip.className = "maik-figs maik-rfigs" + (cleanList.length === 1 ? " one" : "");
+        strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
+        strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
+        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        strip.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        bubble.insertBefore(strip, before || null);
+        try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = maikCleanHtmlForStore(bubble.innerHTML); } catch (e) {}
+        try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {}
+        try { if (!rmOff && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(strip, { selector: "img.maik-rfig-img" }); } catch (e) {}
       }).catch(function () {});
     }
     function maikRenderAnswer(think, r, pkg, active, cacheKey, topicLabel, question, depth, assume) {
@@ -8255,8 +8691,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // true for the WHOLE animation, so the follow-up chips were visible but taps silently no-op'd
       // until the next turn cleared it ("tapped First-line treatment, nothing; sent Hi, then it worked").
       _maikBusy = false; maikSetSendMode(false);
+      try { if (r && r.tierInfo) maikSaveEffortState(r.tierInfo); } catch (e) {}
       var _npNote = _maikTurnNotice; _maikTurnNotice = "";
       var npNoteHTML = _npNote ? ('<div class="maik-np-notice" style="font:500 11.5px/1.35 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin:0 0 8px">' + maikEscH(_npNote) + '</div>') : "";
+      var _tierNote = (effortTiersOn() && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+      var tierNoteHTML = _tierNote ? ('<div class="maik-tiernote" role="note">' + maikEscH(_tierNote) + '</div>') : "";
       /* Quota: say WHICH limit (owner, 2026-10-10, an owner account saw the bare "usage limit reached"
        * and nobody could tell which of ~10 limits fired). The server's own message when it sent one,
        * and the limit's code underneath in small type. */
@@ -8325,6 +8764,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return;
       }
       var md = (r && r.text) ? String(r.text).trim() : "";
+      var _proofOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
+      var _fuParsed = _proofOn ? SMD_MAIK_PROOF.parseFollowups(md, r && r.followups) : { text: maikStripMarkers(md), followups: [] };
+      md = _fuParsed.text;
+      var _proofFollowups = _fuParsed.followups || [];
       var _refine = maikParseRefine(md); md = _refine.text;   // strip the @@REFINE@@ block; its chips render below
       // Only an EMPTY or a short refusal-only reply becomes the "limited material" card. This regex used to
       // run over the whole answer, so a correct, finished answer that merely said "AJCC 8th does not
@@ -8339,7 +8782,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (question && !document.body.classList.contains("maik-open")) maikNotifyReady(question);
       var _more = maikSplitMore(md); var _concise = maikConciseOn() && !!_more.detail;
       md = _more.detail ? (_more.lead + "\n\n" + _more.detail) : _more.lead;   // strip @@MORE@@; md = full answer (length/cache/Rx)
-      var rendered = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(md) : maikEscH(md);
+      var _hasProofSents = _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
+      var _mdRender = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
+      var _rmdBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase) : _rmdBase(_mdRender);
       /* The model stopped before finishing (the server retried once and it was still cut). Say so rather
        * than leave a sentence or a table stopping mid-line (owner, 2026-10-10). */
       if (r && r.cutShort) rendered += '<div class="maik-cutshort" style="margin-top:8px;font-size:12.5px;opacity:.75">This answer was cut short. Tap Regenerate for the full answer.</div>';
@@ -8354,33 +8800,45 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       var bookSvg = MK.book;
       var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + srcArr.length + ' source' + (srcArr.length > 1 ? 's' : '') + '</summary><ol>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var gradeHTML = "";
+      if (_hasProofSents && srcArr.length) {
+        try {
+          var _proofPayload = SMD_MAIK_PROOF.buildPayload(r, pkg, srcArr);
+          var _proofSrcHTML = (_proofPayload && _proofPayload.sources && _proofPayload.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(_proofPayload) : "";
+          if (_proofSrcHTML) srcHTML = _proofSrcHTML;
+          gradeHTML = SMD_MAIK_PROOF.renderCoverageHTML(r.sentences, !!(_proofPayload && _proofPayload.sources && _proofPayload.sources.length));
+        } catch (e) {}
+      }
       // MaiK attribution row (sparkle + MAIK) atop every answer bubble.
       var attrHTML = '<div class="maik-attr">' + MK.spark + '<span>MaiK</span>' + ((r && r.kb) ? '<span class="maik-kbbadge" title="Answered instantly from the StewardMD Knowledge Base, no external AI call">&#9889; Instant &middot; StewardMD KB</span>' : '') + '</div>';
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
-      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML;
-      var full = attrHTML + eduHTML + rendered + srcHTML;
+      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML + tierNoteHTML;
+      var freeCheckMsg = (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length) ? maikFreeCheckText(r.unsupported) : "";
+      var freeCheckHTML = freeCheckMsg ? '<div class="maik-verify maik-freecheck" role="note">' + maikEscH(freeCheckMsg) + '</div>' : "";
+      var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML + freeCheckHTML;
       if (maikLazyOn() && depth !== "detailed") {
         // Lazy: only the bottom line was fetched (tier 1). The tier-2 detail is fetched on demand when
         // "Know more" is tapped — most reads stop here, so we never spend those output tokens.
         var _lg = "lz" + (++_maikLazySeq); _maikLazyCtx[_lg] = { pkg: pkg, question: question, lead: md };
-        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + gradeHTML + srcHTML + freeCheckHTML;
         var lzb = document.createElement("button"); lzb.className = "maik-know"; lzb.setAttribute("data-lazy-gid", _lg); lzb.textContent = "Know more →";
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
-        var _rmd = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
-        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + srcHTML;
+        var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
+        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
         var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
         // Toggle is handled by the delegated body listener (below) so it keeps working after a
         // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-src") || null);
+        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src,.maik-freecheck") || null);
       } else { think.innerHTML = full; }
+      if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
       // UpToDate-style LLM refinement chips first (primary), then the KB-derived follow-ups.
@@ -8420,8 +8878,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // it (SMD_AI.figures -> /api/ai/figures -> TinyFish). The image is loaded by the phone straight
       // from the source site: nothing hosted, cached or regenerated by us. Hidden when nothing fits,
       // and any image that fails to load removes its own card, so a broken hotlink never shows.
+      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active); } catch (e) {}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
-      var chipsHTML = maikFollowupsHTML(pkg, question, assume);
+      var chipsHTML = (_proofOn && _proofFollowups.length)
+        ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
+        : maikFollowupsHTML(pkg, question, assume);
+      if (_proofOn && _proofFollowups.length && assume && maikIsAssumeRelevant(assume, question, "")) {
+        chipsHTML += '<div class="maik-followups"><button class="maik-fu" data-maik-web="' + maikEscH(question) + '">' + svg("search", "smd-ico") + ' Different topic: search the web</button></div>';
+      }
       if (chipsHTML) think.insertAdjacentHTML("beforeend", chipsHTML);
       // Phase 4 — contextual "open in app" tool chips (interactions / calculators / Drug Index).
       var toolsHTML = maikToolChipsHTML(question);
@@ -8453,14 +8917,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // opt-in per tap) on every grounded answer, so the clinician can reach current literature the
       // static KB may not carry. Live-only (after cache write), mirrors the Rx chip.
       try { if (!active) _maikNextRow(think).appendChild(maikWebChipEl(question)); } catch (e) {}
-      // Phase 3 (deep) — optional grounding advisory. Fire-and-forget; double-gated (client flag +
-      // server MAIK_VERIFY), so this is a no-op unless deliberately enabled. Never blocks the answer.
+      // Phase 3 (deep) — optional legacy grounding advisory. Skipped when the response already
+      // carries a server freeCheck result, and double-gated (client flag + server MAIK_VERIFY) otherwise.
+      // Never blocks the answer.
       try {
-        if (window.SMD_AI && SMD_AI.verifyGrounding) {
+        if (!(r && Array.isArray(r.unsupported)) && window.SMD_AI && SMD_AI.verifyGrounding) {
           SMD_AI.verifyGrounding(md, pkg).then(function (v) {
             if (!v || !v.checked || !v.flagged || !v.flagged.length || !think || !think.isConnected) return;
             var w = document.createElement("div"); w.className = "maik-verify";
-            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited sources. Verify before acting.";
+            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited references. Verify before acting.";
             think.appendChild(w); scroll();
           }).catch(function () {});
         }
@@ -8510,8 +8975,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function runClinical(question, retrieval, depth, active, topicLabel) {
       depth = maikApplyLen(depth);   // the length preference rides the depth channel (Short / Balanced / Detailed)
       var userQ = _maikUserQ || question; _maikUserQ = null;   // what the clinician typed, before any topic prefix
+      var _isProofFu = _maikProofFuCase; _maikProofFuCase = false;
       var cacheKey = maikCacheKey(question, active);
-      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
+      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
       _maikBusy = true; maikSetSendMode(true);
       var think = bubble("ai", maikBufferHTML("Searching StewardMD knowledge", "maik-thinking"));
       // Tie the answer to the CONVERSATION, not this sheet instance. If the user closes MaiK and reopens
@@ -8681,7 +9147,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // paraquat poisoning") must be grounded on its OWN topic, never on the ambient case —
           // otherwise a stale case's differential (e.g. cholangitis) hijacks the answer.
           var caseRef = /\b(this|that|the|my|our|current)\s+(patient|case|pt|dx|diagnosis|condition|scenario)\b|\bthis (patient|case|dx)\b|\b(above|current) (case|patient)\b/.test(maikNorm(question));
-          var findings = (active && caseRef) ? DX._state.f : {};
+          var findings = (active && (caseRef || _isProofFu)) ? DX._state.f : {};
           // BOUND the KB grounding chain. On native (and any heavy signed-in session), startup work
           // (Firestore sync + /api/ghis, /api/watch, /api/push on load) can STARVE the lazy on-device
           // KB warm-up, so StewardRAG.ready() never resolves and the question is NEVER sent — the
@@ -8789,7 +9255,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var paint = function () {
               _paintT = null;
               if (_maikStopped || _streamFinal) return;
-              var _accS = maikStripRefine(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@MORE@@ markers while streaming
+              var _accS = maikStripMarkers(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
@@ -8996,16 +9462,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                   b.dataset.busy = "1";
                   maikActIcon(b, label, label === "Copy" ? "Copied" : label === "Edit" ? "Editing" : "Done"); b.classList.add("done");
                   setTimeout(function () { maikActIcon(b, label); b.classList.remove("done"); delete b.dataset.busy; }, 1200);
-                  try { if (navigator.vibrate) navigator.vibrate(8); } catch (e2) {}
+                  if (label !== "Copy") { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e2) {} }
                 });
                 return b;
               }
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-rfigs,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
-                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
+                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} okMsg(); }, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
               acts.appendChild(act("Regenerate", function () {
                 // Drop the cached render for this question, ask for sampling jitter, and re-run the SAME
@@ -9032,11 +9498,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _pvKB = null;   // the Knowledge Base preview on screen while the model writes (see _strictKB)
           function _gemini() {
             try { _brainEnrichPkg(pkg); } catch (e) {}
+            var _effort = effortTiersOn() ? maikEffortFromDepth(depth) : undefined;
             var _tier = (maikLazyOn() && depth !== "detailed") ? 1 : undefined;   // lazy: bottom line first, except when the doctor asked for detail (audit T17)
             var _regen = _maikRegen; _maikRegen = false;
+            var _proof = (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) ? 1 : undefined;
             var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, tier: _tier, regen: _regen }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen });
+              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }, onDelta)
+              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen });
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -9047,7 +9515,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen }).catch(function () { return r; });
+              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }).catch(function () { return r; });
             });
             return call.then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
@@ -9202,7 +9670,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             if (_pvKB) {
               try {
                 _streamStarted = true; _clearStages();
-                var _pvT = maikParseRefine(String(_pvKB.text).trim()).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
+                var _pvT = maikParseRefine(maikStripMarkers(String(_pvKB.text).trim())).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
                 _pvT = _pvS.detail ? (_pvS.lead + "\n\n" + _pvS.detail) : _pvS.lead;
                 var _pvMd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_pvT) : maikEscH(_pvT);
                 _live().innerHTML = '<div class="maik-kbpreview"><div class="maik-kbpreview-h">From the StewardMD Knowledge Base. MaiK is writing the full answer.</div>' + _pvMd + '</div>';
@@ -9366,7 +9834,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk) {
+    function maikSendRest(q, fromDrugAsk, lazyDone) {
+      if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        var _need = [];
+        if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
+        if (SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) _need.push(SMD_LAZY_BOOT.load("drugs_ddi"));
+        if (_need.length) {
+          Promise.all(_need).then(function () { maikSendRest(q, fromDrugAsk, true); }, function () { maikSendRest(q, fromDrugAsk, true); });
+          return;
+        }
+      }
       // Research Mode (Evidence Review on Cloud; trusted web search + on-device polish on Local).
       if (_researchMode) {
         var _rp = maikPinScope(q);
@@ -9490,7 +9967,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       runClinical(q, q, depth, active, topic);
     }
     // test hook (dev/regression harnesses only — closures are otherwise unreachable)
-    try { window.__MAIK_TEST = { resolveFollowup: maikResolveFollowup, getTopic: function () { return _maikTopic; }, setTopic: function (t) { _maikTopic = t; }, refineHTML: maikRefineHTML, refineCompose: maikRefineCompose, refineKnown: maikRefineKnown, refineRemember: maikRefineRemember, refineForget: function () { _maikRefined = {}; }, doseLookup: maikDoseLookup, buddyBusy: maikBuddyBusy, botSVG: maikBotSVG, docState: function () { return _mkdState ? { x: _mkdState.x, dir: _mkdState.dir, state: _mkdState.state, parked: !!_mkdState.parked } : null; }, docCue: maikDocCue, docClassify: maikDocClassify, route: maikRoute, calcFor: maikCalcFor, calcHTML: maikCalcHTML, toolChipsHTML: maikToolChipsHTML, webChipEl: maikWebChipEl, turns: function () { return _maikTurns.slice(); }, clearCache: function () { _maikCache = {}; }, companion: function () { return _mkc ? _mkc.state() : null; }, buddySet: function (v) { maikBuddySet(v); }, patchStream: (typeof maikPatchStream === "function" ? maikPatchStream : null) }; } catch (e) {}
+    try { window.__MAIK_TEST = { resolveFollowup: maikResolveFollowup, getTopic: function () { return _maikTopic; }, setTopic: function (t) { _maikTopic = t; }, refineHTML: maikRefineHTML, refineCompose: maikRefineCompose, refineKnown: maikRefineKnown, refineRemember: maikRefineRemember, refineForget: function () { _maikRefined = {}; }, doseLookup: maikDoseLookup, buddyBusy: maikBuddyBusy, botSVG: maikBotSVG, docState: function () { return _mkdState ? { x: _mkdState.x, dir: _mkdState.dir, state: _mkdState.state, parked: !!_mkdState.parked } : null; }, docCue: maikDocCue, docClassify: maikDocClassify, route: maikRoute, calcFor: maikCalcFor, calcHTML: maikCalcHTML, toolChipsHTML: maikToolChipsHTML, webChipEl: maikWebChipEl, turns: function () { return _maikTurns.slice(); }, clearCache: function () { _maikCache = {}; }, companion: function () { return _mkc ? _mkc.state() : null; }, buddySet: function (v) { maikBuddySet(v); }, patchStream: (typeof maikPatchStream === "function" ? maikPatchStream : null), effortRead: maikReadEffortState, effortSave: maikSaveEffortState, effortSet: maikSetEffort, effortSync: maikSyncEffortBar, effortFromDepth: maikEffortFromDepth }; } catch (e) {}
     // restore the prior conversation verbatim (questions AND answers) for this session; else empty state
     function maikShowSaved() { if (_maikBodyHTML && /maik-b you/.test(_maikBodyHTML)) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); return true; } return false; }
     if (!maikShowSaved()) {
@@ -9503,7 +9980,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9527,7 +10004,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,.maik-rfigs,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -9540,6 +10017,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); save(); } else if (e.key === "Escape") done(); });
     }
     function maikRewire(host, q) {
+      try { if (window.KBFigure && window.KBFigure.wire && host.querySelector(".maik-rfigs")) window.KBFigure.wire(host, { selector: "img.maik-rfig-img" }); } catch (e) {}
       var rx = host.querySelector(".maik-rx");
       if (rx) rx.addEventListener("click", function () { try { SMD_RX.open({ topic: q, answerText: maikAnswerText(host) }); } catch (e) {} });
       Array.prototype.forEach.call(host.querySelectorAll(".maik-fb-q"), function (s) { if (/^Was this helpful\?$/.test(s.textContent.trim())) s.textContent = ""; });
@@ -9551,7 +10029,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         b.addEventListener("click", function () {
           if (label === "Copy") {
             var txt = maikAnswerText(host), ok = function () { try { toast("Copied"); } catch (e) {} };
-            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok(); } catch (e) { ok(); }
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} ok(); }, ok); else ok(); } catch (e) { ok(); }
           } else if (label === "Regenerate") {
             if (_maikBusy || !q) return;
             try { delete _maikCache[maikCacheKey(q, maikActiveCase())]; } catch (e) {}
@@ -9592,7 +10070,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             }
             return;
           } else return;
-          try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {}
         });
       });
     }
@@ -9663,7 +10141,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);
@@ -9677,12 +10155,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikExpClose() { var p = sheet.querySelector("#maikExpMenu"); if (p) p.remove(); document.removeEventListener("pointerdown", maikExpOutside, true); }
     function maikExpOutside(ev) { var p = sheet.querySelector("#maikExpMenu"), b = sheet.querySelector("#maikExport"); if (p && !p.contains(ev.target) && ev.target !== b && !(b && b.contains(ev.target))) maikExpClose(); }
     function maikCopyText(text) {
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
       maikCopyFallback(text);
     }
-    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
+    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
     function maikExportText(tr) {
-      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); return; } } catch (e) {}
+      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
       try { var blob = new Blob([tr.text], { type: "text/plain" }); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "maik-conversation.txt"; document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 800); toast("Saved conversation."); } catch (e) { maikCopyText(tr.text); }
     }
     function maikExportPDF(tr) {
@@ -9691,6 +10169,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // is why "Save as PDF" was silently giving text). Web: keep print-to-PDF.
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE && SMD_NATIVE.sharePdfFromHtml) {
         toast("Building PDF…");
+        try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
         SMD_NATIVE.sharePdfFromHtml(full, "maik-conversation", "MaiK conversation").catch(function () { toast("Couldn’t make a PDF, so sharing it as text."); maikExportText(tr); });
         return;
       }
@@ -9946,7 +10425,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // continuous slide, not a snap back to open followed by a separate close animation.
       // The sheet owns its motion (data-own-motion, maik-polish.css): clearing the inline offset lets the
       // CSS transition carry it from where the finger let go, down to closed or back up to open.
-      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) close(); }
+      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} close(); } }
       [_grab, hd].forEach(function (el) {
         if (!el) return;
         el.addEventListener("touchstart", start, { passive: true });
@@ -9961,6 +10440,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * through swipe-back.js (it clicks the top "Back" / "Close" control), in the same order. */
     function maikOnKey(ev) {
       if (ev.key !== "Escape" && ev.key !== "Esc") return;
+      if (window.SMD_MAIK_PROOF && SMD_MAIK_PROOF.isOpen && SMD_MAIK_PROOF.isOpen()) {
+        ev.preventDefault();
+        SMD_MAIK_PROOF.closeSheet();
+        return;
+      }
       if (!sheet.isConnected) { document.removeEventListener("keydown", maikOnKey); return; }
       var t = ev.target;
       if (ev.defaultPrevented || (t && t.nodeType === 1 && t !== document.body && t !== document.documentElement && !sheet.contains(t))) return;
@@ -10202,6 +10686,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { qEl.value = sendChip.getAttribute("data-maik-send"); } catch (e) {}
         send(); return;
       }
+      var rfigEl = ev.target && ev.target.closest ? ev.target.closest(".maik-rfig") : null;
+      if (rfigEl) {
+        var rwrap = rfigEl.closest(".maik-rfigs");
+        var rraw = rwrap && rwrap.getAttribute("data-rfigs");
+        if (rraw) {
+          try {
+            var rlist = JSON.parse(rraw);
+            var ridx = parseInt(rfigEl.getAttribute("data-rfig-idx") || "0", 10) || 0;
+            if (Array.isArray(rlist) && rlist.length) {
+              if (window.SMD_IMGLIB && SMD_IMGLIB.openList) SMD_IMGLIB.openList(rlist, ridx);
+              else {
+                var rfItem = rlist[ridx] || rlist[0];
+                maikFigLightbox(rfItem.s, "", "StewardMD", (rfItem.t || "") + (rfItem.c ? " - " + rfItem.c : ""));
+              }
+            }
+          } catch (e) {}
+        }
+        return;
+      }
       var figEl = ev.target && ev.target.closest ? ev.target.closest(".maik-fig") : null;
       if (figEl) { maikFigLightbox(figEl.getAttribute("data-fig-img"), figEl.getAttribute("data-fig-page"), figEl.getAttribute("data-fig-site"), figEl.getAttribute("data-fig-title")); return; }
       // data-maik-calc / data-maik-calcask chips (calculator cards, 2026-09-02) are routed by the shared
@@ -10226,9 +10729,24 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         setTimeout(function () { try { target.open(arg); } catch (e) { toast("Could not open this tool. Please try again."); } }, 180);
         return;
       }
-      // Phase 2 — citation chip → reveal the numbered sources footer in the same answer bubble.
+      // Phase 2 — citation chip → reveal the source sheet (MaiK Proof) or numbered sources footer.
+      var proofOpen = ev.target && ev.target.closest ? ev.target.closest("[data-proof-open]") : null;
+      if (proofOpen) {
+        var pbub = proofOpen.closest(".maik-b.ai") || proofOpen.closest(".maik-b");
+        if (window.SMD_MAIK_PROOF && pbub) SMD_MAIK_PROOF.openSheet(pbub, null, null);
+        return;
+      }
       var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-cite") : null;
-      if (cite) { var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b"); var det = bub && bub.querySelector(".maik-src"); if (det) { det.open = true; try { det.scrollIntoView({ block: "nearest" }); } catch (e) {} } return; }
+      if (cite) {
+        var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
+        if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
+          var cid = parseInt(cite.getAttribute("data-cite"), 10) || null;
+          var sid = cite.getAttribute("data-proof-sent");
+          SMD_MAIK_PROOF.openSheet(bub, cid, sid != null ? parseInt(sid, 10) : null);
+          return;
+        }
+        var det = bub && bub.querySelector(".maik-src"); if (det) { det.open = true; try { det.scrollIntoView({ block: "nearest" }); } catch (e) {} } return;
+      }
       // Sources disclosure ("N sources"): WebKit does NOT fire the native <details> toggle when the
       // <summary> is display:flex (our styling), so the row looks tappable but never opens. Drive it
       // explicitly — works live and after a cached thread is restored, on any WebKit version.
@@ -10276,27 +10794,49 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         var _lgid = know.getAttribute("data-lazy-gid");
         if (_lgid && _maikLazyCtx[_lgid] && window.SMD_AI && SMD_AI.explainGrounded) {
           var _ctx = _maikLazyCtx[_lgid]; know.textContent = "Loading detail…"; know.disabled = true;
-          var _md = function (s) { return maikStripRefine(String(s || "")).replace(/@@\s*MORE\s*@@/gi, "").trim(); };
-          var _paint = function (s) {
+          var _md = function (s) { return maikStripMarkers(String(s || "")).replace(/@@\s*MORE\s*@@/gi, "").trim(); };
+          var _paint = function (s, sents, proofSrcs) {
             if (!kdet || !s) return;
             // Never repeat the bottom line the clinician has just read (owner, 2026-10-10): a model that
             // restates it has its opening paragraphs dropped here too, in case the server could not.
             s = maikDropRepeatedLead(s, _ctx.lead);
-            kdet.innerHTML = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(s) : maikEscH(s);
+            var _pOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
+            var _useS = _pOn && Array.isArray(sents) && sents.length > 0;
+            var _sRen = _useS ? SMD_MAIK_PROOF.stripInlineCites(s) : s;
+            var _kBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+            kdet.innerHTML = _pOn ? SMD_MAIK_PROOF.renderStructuredHTML(_sRen, _kBase) : _kBase(_sRen);
+            if (_useS) {
+              try {
+                var _offset = 0, _dEl = kbub && kbub.querySelector(".maik-proof-data");
+                if (_dEl) { var _cur = JSON.parse(_dEl.textContent || "{}"); if (Array.isArray(_cur.sentences)) _offset = _cur.sentences.length; }
+                SMD_MAIK_PROOF.annotate(kdet, sents, 0, _offset);
+                SMD_MAIK_PROOF.mergePayloadIntoBubble(kbub, sents, proofSrcs);
+                SMD_MAIK_PROOF.updateCoverageBadge(kbub);
+              } catch (e) {}
+            }
             kdet.hidden = false; kdet.removeAttribute("hidden");
           };
           // STREAMED where the platform streams (owner 2026-10-01: "Couldn't load the detail. Ask again",
           // then a second full answer). The whole-answer call waited for up to 6,000 tokens inside a 28 s
           // server deadline; streamed, the detail appears as it is written. A failure keeps THIS button
           // ("Try again") instead of sending the clinician to re-ask, which paid for the answer twice.
-          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead }, _gotAny = false;
+          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead };
+          if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) _opts.proof = 1;
+          var _gotAny = false;
           var _call = (SMD_AI.explainGroundedStream && maikStreamOn())
             ? SMD_AI.explainGroundedStream(_ctx.pkg, _opts, function (acc) { var s = _md(acc); if (s) { _gotAny = true; _paint(s); } })
             : SMD_AI.explainGrounded(_ctx.pkg, _opts);
           _call.then(function (r) {
             var _dt = (r && r.text) ? _md(r.text) : "";
             if (!_dt && !_gotAny) { know.textContent = "Couldn't load the detail. Try again"; know.disabled = false; return; }
-            if (_dt) _paint(_dt);
+            if (_dt) _paint(_dt, r && r.sentences, r && r.proofSources);
+            if (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length && kdet) {
+              var _fcMsg = maikFreeCheckText(r.unsupported);
+              if (_fcMsg) {
+                var _fw = document.createElement("div"); _fw.className = "maik-verify maik-freecheck"; _fw.setAttribute("role", "note");
+                _fw.textContent = _fcMsg; kdet.appendChild(_fw);
+              }
+            }
             if (kdet) { try { kdet.scrollIntoView({ block: "nearest" }); } catch (e) {} }
             try { delete _maikLazyCtx[_lgid]; } catch (e) {}
             know.remove();
@@ -10381,7 +10921,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!utxt) return;
         if (uAct.hasAttribute("data-maik-ucopy")) {
           var uok = function () { try { toast("Copied"); } catch (e) {} };
-          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(uok, uok); else uok(); } catch (e) { uok(); }
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} uok(); }, uok); else uok(); } catch (e) { uok(); }
         } else {
           try { qEl.value = utxt; qEl.focus(); qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
         }
@@ -10404,9 +10944,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (calcId) {
         // With values: re-parse the question at tap time (pure, deterministic) rather than trusting
         // values stored in restored HTML.
-        var calcQ = el.getAttribute("data-maik-calcq"), calcPf = null;
-        if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
-        close(); setTimeout(function () { try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {} }, 180); return;
+        var calcQ = el.getAttribute("data-maik-calcq");
+        close();
+        var goCalc = function () {
+          var calcPf = null;
+          if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
+          try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {}
+        };
+        setTimeout(function () {
+          if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) {
+            SMD_LAZY_BOOT.open("calculators", goCalc, "Calculators");
+          } else goCalc();
+        }, 180);
+        return;
       }
       // "Ask MaiK anyway" on an Edge or calculator card: re-send the SAME question with Edge (rules and
       // route) and the calculator route bypassed for exactly one send (maikSendRest clears the flag).
@@ -10438,12 +10988,33 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (fq) {
         if (_maikBusy) return;
         _maikFollowUp = true;   // a chip under an answer continues that answer's topic (audit T64)
-        var tpc = maikV2() ? maikCanonTopic(fq) : fq;
+        var _isPFu = el.hasAttribute("data-maik-proof-fu");
+        var _fuTop = _isPFu ? (el.getAttribute("data-maik-fu-topic") || (_maikTopic && _maikTopic.topic) || "") : "";
+        var _fuRet = (_isPFu && _fuTop && fq.toLowerCase().indexOf(_fuTop.toLowerCase()) < 0) ? (_fuTop + " " + fq) : fq;
+        var tpc = (_isPFu && _fuTop) ? _fuTop : (maikV2() ? maikCanonTopic(fq) : fq);
         var dp = /(in (more )?detail|detailed|elaborate|in depth)/.test(maikNorm(fq)) ? "detailed" : "concise";
-        runClinical(fq, fq, dp, maikActiveCase(), tpc); return;
+        if (_isPFu) {
+          _maikUserQ = fq;
+          _maikProofFuCase = !!(maikActiveCase() || el.getAttribute("data-maik-fu-active") === "1");
+          _maikHist.push({ q: fq });
+          bubble("you", maikEscH(fq));
+        }
+        runClinical(fq, _fuRet, dp, maikActiveCase(), tpc); return;
       }
       var wq = el.getAttribute("data-maik-web");
       if (wq) { if (_maikBusy) return; el.disabled = true; maikRunWeb(el.closest(".maik-b.ai") || el.parentNode || body, wq, el); }
+    });
+    body.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-proof-cite") : null;
+      if (!cite) return;
+      var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
+      if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
+        ev.preventDefault();
+        var cid = parseInt(cite.getAttribute("data-cite"), 10) || null;
+        var sid = cite.getAttribute("data-proof-sent");
+        SMD_MAIK_PROOF.openSheet(bub, cid, sid != null ? parseInt(sid, 10) : null);
+      }
     });
     /* Speed details (smd_maik_diag) had no switch a TestFlight phone could reach: a long press on the
      * "On-device ..." line under the composer turns the per-answer engine/speed/memory line on or off. */
@@ -10784,6 +11355,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!recActive && !recStopping && mine()) { scMicState("idle"); scPh(""); }
     }
     function scTap() {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
+        SMD_LAZY_BOOT.open("voice", scTap, "Voice intake");
+        return;
+      }
       if (!INLINE_MIC) { openScribeDialog(); return; }
       if (recActive || recStopping) { recStopping = true; scMicState("prep"); try { SMD_VOICE.stop(); } catch (e) {} setTimeout(function () { if (recStopping) scEnd(true); }, 8000); return; }
       var eng = scGetEngine();
@@ -10819,7 +11394,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (micBtn) {
       micBtn.addEventListener("click", function () { if (longPressed) { longPressed = false; return; } scTap(); });
       if (INLINE_MIC) {
-        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; scChooser(false); }, 500); });
+        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.medium(); } catch (e0) {} scChooser(false); }, 500); });
         var scClrLP = function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
         micBtn.addEventListener("pointerup", scClrLP); micBtn.addEventListener("pointerleave", scClrLP); micBtn.addEventListener("pointercancel", scClrLP);
       }
@@ -11114,9 +11689,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><div class="hv-d-row"><h4 style="margin:0">Font size</h4><span class="hv-d-val" id="hvFsv">100%</span></div><input type="range" id="hvFs" min="80" max="200" step="5" value="100" aria-label="Font size percent"><div class="hv-info" style="margin-top:6px">Up to 200% for low vision. Follows your device text size if set larger.</div></div>' +
       '<div class="hv-d-sec"><h4>Display density</h4><div class="hv-seg" id="hvDens"><button data-d="compact">Compact</button><button data-d="default">Default</button><button data-d="comfortable">Comfort</button><button data-d="large">Large</button></div></div>' +
       '<div class="hv-d-sec"><h4>Quick presets</h4><div class="hv-pre" id="hvPre"><button data-p="default">Default</button><button data-p="small">Small screen</button><button data-p="large">Large screen</button><button data-p="senior">Senior friendly</button><button data-p="access">Accessibility XL</button></div></div>' +
-      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto"></button></div></div>' +
-      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics"></button></div></div>' : '') +
-      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds"></button></div></div>' : '') +
+      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto" role="switch" aria-checked="false" aria-label="Optimise for this device"></button></div></div>' +
+      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics" role="switch" aria-checked="false" aria-label="Vibration feedback on tap"></button></div></div>' : '') +
+      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds" role="switch" aria-checked="false" aria-label="Soft interface sounds"></button></div></div>' : '') +
       '<div class="hv-d-sec"><h4>Theme</h4><div class="hv-theme" id="hvTheme">' +
         THEMES.map(function (t) { return '<button class="hv-th" data-t="' + t.id + '" style="--sw-paper:' + t.paper + ';--sw-acc:' + t.accent + '"><span class="hv-th-dot"></span><span class="hv-th-nm">' + t.name + '</span></button>'; }).join("") +
       '</div></div>' +
@@ -11314,7 +11889,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var a = s.querySelector("#hvAuto"); if (a) a.classList.toggle("on", ds.autoFit);
     var hp = s.querySelector("#hvHaptics"); if (hp) hp.classList.toggle("on", !!(window.SMD_HAPTICS && SMD_HAPTICS.enabled()));
     var sn2 = s.querySelector("#hvSounds"); if (sn2) sn2.classList.toggle("on", !!(window.SMD_SOUND && SMD_SOUND.enabled()));
-    [a, hp].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : "Vibration feedback on tap"); } });
+    [a, hp, sn2].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : (b === hp ? "Vibration feedback on tap" : "Soft interface sounds")); } });
     var d = s.querySelector("#hvDet"); if (d) d.textContent = window.innerWidth + "×" + window.innerHeight + " · DPR " + (window.devicePixelRatio || 1).toFixed(2);
     s.querySelectorAll("#hvTheme .hv-th").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === ds.theme); });
     var hcv = s.querySelector("#hvHomeColor"); if (hcv && document.activeElement !== hcv) hcv.value = ds.homeColor || "";
@@ -11709,26 +12284,30 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }, { passive: true });
     }
     // pull to refresh (touch only; native-feeling resistance)
-    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58;
+    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58, ptrArmed = false;
     if (sc && ptr) {
-      sc.addEventListener("touchstart", function (e) { if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
+      sc.addEventListener("touchstart", function (e) { ptrArmed = false; if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
       sc.addEventListener("touchmove", function (e) {
         if (y0 == null) return;
-        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; return; }
+        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; ptrArmed = false; return; }
         pull = Math.min(MAX, dy * 0.45);
         ptr.style.height = pull + "px";
         if (ic) { ic.style.opacity = String(Math.min(1, pull / GO)); ic.style.transform = "rotate(" + (pull / GO) * 270 + "deg)"; }
-        ptr.classList.toggle("is-armed", pull >= GO);
+        var isArmed = pull >= GO;
+        ptr.classList.toggle("is-armed", isArmed);
+        if (isArmed && !ptrArmed) { ptrArmed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e0) {} }
+        else if (!isArmed && ptrArmed) { ptrArmed = false; }
       }, { passive: true });
       sc.addEventListener("touchend", function () {
-        if (y0 == null) return; y0 = null;
+        if (y0 == null) return; y0 = null; ptrArmed = false;
         ptr.style.transition = "";
         if (pull >= GO && _activeTab === "updates") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
-          try { if (window.SMD_haptic) SMD_haptic("light"); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           muLoadFeed(true, true);
         } else if (pull >= GO && _activeTab === "notices") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           fetchNotices().then(function () { renderNotices(); muPtrDone(); });
         } else ptr.style.height = "0px";
         ptr.classList.remove("is-armed"); pull = 0;
@@ -11804,8 +12383,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var sh = body.querySelector("#dtShare");
     if (sh) sh.addEventListener("click", function () {
       var url = it.url || location.href, txt = it.title || "StewardMD medical update";
-      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); }
-      else { try { navigator.clipboard.writeText(txt + " — " + url); toast("Link copied"); } catch (e) {} }
+      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} }
+      else { try { navigator.clipboard.writeText(txt + " — " + url).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); } catch (e) {} }
     });
     var dl = body.querySelector("#dtDelete");
     if (dl) dl.addEventListener("click", function () {
@@ -12598,11 +13177,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-ptr-ic{display:grid;place-items:center;opacity:0}.mu .mu-ptr-ic .smd-ico{width:22px;height:22px}",
       ".mu .mu-ptr.is-armed{color:var(--mu-acc)}.mu .mu-ptr.is-loading .mu-ptr-ic{opacity:1!important;color:var(--mu-acc);animation:muSpin .8s linear infinite}",
       // search + filters
-      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--mu-fill);color:var(--mu-mut)}",
+      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:var(--mu-fill);color:var(--mu-mut)}",
       ".mu .mu-search .smd-ico{width:18px;height:18px;flex:0 0 18px}",
       ".mu .mu-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:400 16px var(--mu-f);color:var(--mu-ink);-webkit-appearance:none;appearance:none}",
       ".mu .mu-search input::placeholder{color:var(--mu-mut);opacity:1}",
-      ".mu .mu-search:focus-within{box-shadow:0 0 0 2px var(--mu-acc)}",
+      ".mu .mu-search:focus-within{box-shadow:none;border-color:color-mix(in srgb,var(--mu-ink) 28%,transparent)}",
       ".mu .mu-filters{display:flex;align-items:center;gap:6px;margin:10px -16px 0}",
       ".mu .mu-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:6px 8px 6px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}.mu .mu-chips::-webkit-scrollbar{display:none}",
       ".mu .mu-chip{position:relative;flex:0 0 auto;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--mu-line);background:var(--mu-surface);color:var(--mu-ink);font:500 14px var(--mu-f);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s,border-color .18s}",
@@ -12613,7 +13192,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-branch{position:relative;flex:0 0 auto;margin-right:16px}",
       ".mu .mu-branch::after{content:'';position:absolute;right:2px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid var(--mu-acc);border-bottom:1.6px solid var(--mu-acc);transform:rotate(45deg);pointer-events:none}",
       ".mu .mu-branch select{height:44px;max-width:130px;padding:0 16px 0 4px;border:0;background:none;font:600 14px var(--mu-f);color:var(--mu-acc);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;cursor:pointer}",
-      ".mu .mu-branch select:focus-visible{outline:2px solid var(--mu-acc);outline-offset:0;border-radius:6px}",
+      ".mu .mu-branch select:focus-visible{outline:none;box-shadow:none}",
       // phone alert status
       ".mu .mu-push:empty{display:none}.mu .mu-push{margin:12px 0 0}",
       ".mu .mu-pstat{display:flex;align-items:center;gap:6px;font:400 13.5px var(--mu-f);color:var(--mu-mut)}",

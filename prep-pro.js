@@ -152,6 +152,9 @@
   // pro-paywall.js doBuy sends iOS purchases to StoreKit (SMD_IAP); web and Android go through Razorpay.
   function storePath() { try { return !!(G.SMD_IAP && G.SMD_IAP.isIOS && G.SMD_IAP.isIOS()); } catch (e) { return false; } }
   function signedIn() { return !!(G.SMD_AUTH && G.SMD_AUTH.currentUser); }
+  function referral2On() {
+    try { return !!(G.SMD_REFERRAL_FLAGS && G.SMD_REFERRAL_FLAGS.bool && G.SMD_REFERRAL_FLAGS.bool("smd_referral2")); } catch (e) { return false; }
+  }
   function refreshEnt() {
     if (!signedIn()) return Promise.resolve(ent());
     return api("GET", "").then(function (x) {
@@ -208,9 +211,12 @@
         (!studentOffer(P.quote, storePath()) ? "" : '<p class="pn-mut pn-small pp-line">Students: verify your college ID for the student price. <button type="button" class="pn-link pp-inl" data-act="pro-verify">Verify</button></p>')) +
       '<h2 class="pn-sec">Free and Pro</h2><table class="pp-cmp"><thead><tr><th scope="col"><span class="pp-sr">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody>' +
       ROWS.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table>" +
-      (pro ? "" : '<h2 class="pn-sec">Referred by a friend?</h2><label class="pn-sl" for="ppRef"><span class="pn-mut pn-small">Their StewardMD ID (optional)</span>' +
+      (pro ? "" : '<h2 class="pn-sec">Referred by a friend?</h2><label class="pn-sl" for="ppRef"><span class="pn-mut pn-small">' +
+        (referral2On() ? "Their invite code or StewardMD ID (optional)" : "Their StewardMD ID (optional)") + "</span>" +
         '<span class="pp-refrow"><input id="ppRef" name="referral" class="pn-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">' +
-        '<button type="button" class="pn-btn sm" data-act="pro-ref">Apply</button></span></label><p class="pn-mut pn-small" id="ppRefMsg" aria-live="polite">' + esc(P.msg) + "</p>") +
+        '<button type="button" class="pn-btn sm" data-act="pro-ref">Apply</button></span></label>' +
+        (referral2On() ? '<p class="pn-mut pn-small">Both you and your friend get 30 extra days of PrepNucleus Pro when you subscribe.</p>' : "") +
+        '<p class="pn-mut pn-small" id="ppRefMsg" aria-live="polite">' + esc(P.msg) + "</p>") +
       // A PrepNucleus code from your college or the team. Not on iOS: Apple allows unlocking only through its own purchase.
       (pro || storePath() ? "" : '<h2 class="pn-sec">Have a code?</h2><label class="pn-sl" for="ppCode"><span class="pn-mut pn-small">A PrepNucleus code from your college or the StewardMD team</span>' +
         '<span class="pp-refrow"><input id="ppCode" name="coupon" class="pn-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="20">' +
@@ -302,11 +308,14 @@
     }
     if (a === "pro-code") return redeemCode(b, H);
     if (a === "pro-ref") {
-      var inp = D.querySelector("#ppRef"), code = String(inp && inp.value || "").trim();
-      if (!code) { P.msg = "Type your friend's StewardMD ID first."; return renderMsg(); }
+      var inp = D.querySelector("#ppRef"), code = String(inp && inp.value || "").trim(), ref2 = referral2On();
+      if (!code) { P.msg = ref2 ? "Type your friend's invite code or StewardMD ID first." : "Type your friend's StewardMD ID first."; return renderMsg(); }
       if (!signedIn()) { P.msg = "Sign in to StewardMD to use a referral."; return renderMsg(); }
       return api("POST", "/prep-referral", { code: code }).then(function (x) {
-        P.msg = x.s === 200 ? "Referral saved. Your friend gets credit when you subscribe." : x.s === 404 && !x.d.error ? "Referrals are not switched on yet." : "That ID did not work. Check it and try again.";
+        P.msg = x.s === 200
+          ? (ref2 ? "Referral saved. You both get 30 extra days of PrepNucleus Pro when you subscribe." : "Referral saved. Your friend gets credit when you subscribe.")
+          : x.s === 404 && !x.d.error ? "Referrals are not switched on yet."
+          : (ref2 ? "That code or ID did not work. Check it and try again." : "That ID did not work. Check it and try again.");
         renderMsg();
       }, function () { P.msg = "No connection. Try again."; renderMsg(); });
     }

@@ -337,10 +337,10 @@
     var C = G.Capacitor, P = (C && C.Plugins) || {}, native = false;
     try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
     if (native && P.Filesystem && P.Share) {
-      P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }).then(function (r) { return P.Share.share({ title: "StewardMD review", url: r.uri, dialogTitle: "Send your review" }); }).catch(function () { toast("Could not open the share sheet."); });
+      P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }).then(function (r) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD review", url: r.uri, dialogTitle: "Send your review" }); }).catch(function () { toast("Could not open the share sheet."); });
       return;
     }
-    try { G.navigator.clipboard.writeText(text).then(function () { toast("Review copied. Paste it into an email to the StewardMD team."); }, function () { toast("Copy is blocked here."); }); } catch (e) { toast("Copy is blocked here."); }
+    try { G.navigator.clipboard.writeText(text).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} toast("Review copied. Paste it into an email to the StewardMD team."); }, function () { toast("Copy is blocked here."); }); } catch (e) { toast("Copy is blocked here."); }
   }
   function onClick(e) {
     var b = e.target && e.target.closest && e.target.closest("[data-rv-act]"); if (!b || !b.closest("#smdReview")) return;

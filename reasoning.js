@@ -1092,28 +1092,38 @@
   // lossless vs the legacy literals -> byte-identical; tamper-provable as KB-driven).
   // Known display fields are assigned; the decision object's known fields are mutated
   // (any other fields preserved) so there is no field-loss risk. Idempotent.
-  var _kbClinicalApplied = false;
+  var _kbClinicalApplied = false, _kbClinicalCoreApplied = false;
   function kbApplyClinical() {
-    if (_kbClinicalApplied) return;
-    if (!(window.KB_CLINICAL && window.KB_CORE && window.SYNDROMES)) return;
-    var clin = window.KB_CLINICAL.syndromes, core = window.KB_CORE.diseases, S = window.SYNDROMES;
+    if (_kbClinicalApplied && _kbClinicalCoreApplied) return;
+    if (!(window.KB_CLINICAL && window.KB_CLINICAL.syndromes && window.SYNDROMES)) return;
+    var clin = window.KB_CLINICAL.syndromes, core = (window.KB_CORE && window.KB_CORE.diseases) || null, S = window.SYNDROMES;
     Object.keys(clin).forEach(function (id) {
-      var c = clin[id], k = core[id], s = S[id]; if (!s) return;
-      s.name = c.name; s.system = c.system;
-      s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
-      s.firstLine = c.firstLine; s.alternatives = c.alternatives;
-      s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
-      s.investigations = c.investigations; s.deescalation = c.deescalation;
-      s.references = c.references; s.regimens = c.regimens;
-      s.antibioticRelevant = c.antibioticRelevant;
-      if (!s.decision) s.decision = {};
-      s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
-      s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      var c = clin[id], k = core ? core[id] : null, s = S[id]; if (!s) return;
+      if (!_kbClinicalApplied) {
+        s.name = c.name; s.system = c.system;
+        s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
+        s.firstLine = c.firstLine; s.alternatives = c.alternatives;
+        s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
+        s.investigations = c.investigations; s.deescalation = c.deescalation;
+        s.references = c.references; s.regimens = c.regimens;
+        s.antibioticRelevant = c.antibioticRelevant;
+        if (!s.decision) s.decision = {};
+        s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
+      }
+      if (k && !_kbClinicalCoreApplied) {
+        s.decision = s.decision || {};
+        s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      }
     });
-    if (window.KB_CLINICAL.ddxNi && window.KB_CLINICAL.ddxNi.length) DDX_NI = window.KB_CLINICAL.ddxNi;
+    if (!_kbClinicalApplied) mergeKbNiV2();
     _kbClinicalApplied = true;
+    if (core) _kbClinicalCoreApplied = true;
   }
   try { kbApplyClinical(); } catch (e) {}
+  try {
+    if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(function () { try { kbApplyClinical(); } catch (e) {} }, function () {});
+    if (window.addEventListener) window.addEventListener("smd-kb-ready", function () { try { kbApplyClinical(); } catch (e) {} });
+  } catch (e) {}
 
   // Bridge generic presenting symptoms to the infection ontology's specific
   // keys so a generic pick still engages the relevant syndromes (infectious
@@ -1202,6 +1212,7 @@
     _niMergedV2 = true;
   }
   function differential() {
+    kbApplyClinical();
     ensureKbV2();
     ensureKbTests();
     mergeKbNiV2();
@@ -2733,12 +2744,12 @@
   function exportSummary() {
     var txt = buildSummary();
     function fallback() {
-      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Summary copied"); }
+      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Summary copied"); }
       catch (e2) { toast("Select the summary text to copy"); }
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { toast("Summary copied to clipboard"); }, fallback);
+        navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Summary copied to clipboard"); }, fallback);
       } else fallback();
     } catch (e) { fallback(); }
   }
@@ -2801,7 +2812,7 @@
       return;
     }
     try {
-      if (navigator.share) { navigator.share({ title: "StewardMD — Clinical Reasoning", text: txt }).catch(function () {}); return; }
+      if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: "StewardMD — Clinical Reasoning", text: txt }).catch(function () {}); return; }
     } catch (e) {}
     exportSummary(); // fallback: copy to clipboard
     toast("Sharing not supported here — copied instead.");
@@ -3116,7 +3127,7 @@
     var srcName = referenceTitle(e.source);
     var references = (e.references || []).map(referenceTitle).filter(function (name, i, all) { return name && all.indexOf(name) === i; });
     if (!references.length && srcName) references.push(srcName);
-    references = references.slice(0, 3);
+    references = references.slice(0, 8);   // Owner 2026-12-12: every reference behind an update is named at the end of the page
     return {
       _id: id, srcKey: "harrison", icon: rIco("book"),
       sourceName: srcName,
@@ -4343,7 +4354,7 @@
         (ix && ix.length ? sec("Key investigations", '<ul class="dx-mgmt-ul">' + ix.slice(0, 8).map(li).join("") + '</ul>') : '') +
         (m && m.dispo ? sec("Disposition", '<p>' + medFormat(m.dispo) + '</p>') : '') +
         (red && red.length ? sec("Red flags", '<ul class="dx-mgmt-ul">' + red.map(li).join("") + '</ul>', "danger") : '') +
-        (m && m.src ? '<p class="dx-mgmt-src">Source: ' + esc(m.src) + '</p>' : '') +
+        (m && m.src ? '<p class="dx-mgmt-src">Reference: ' + esc(m.src) + '</p>' : '') +
       '</div>';
     el.innerHTML = html;
     el.classList.add("on");
@@ -4500,9 +4511,18 @@
   var KBR_DTYPES = { ecg: "ECG", xray: "X-ray", ct: "CT", diagram: "Diagram", ultrasound: "Ultrasound" };
   function kbrDiagram(d) {
     var dsrc = String(d.src || "");
-    var media = dsrc.charAt(0) === "#"
-      ? '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>'
-      : '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" src="' + esc(dsrc) + '" alt="' + esc(d.title) + '" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(dsrc) : "") + '</span>';
+    var media;
+    if (dsrc.charAt(0) === "#") {
+      media = '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>';
+    } else {
+      var url = (window.KBFigure && window.KBFigure.apiUrl)
+        ? window.KBFigure.apiUrl(dsrc)
+        : ((dsrc.charAt(0) === "/" && window.SMD_API_BASE && (dsrc.indexOf("/api/") === 0 || dsrc.indexOf("/assets/") === 0))
+          ? String(window.SMD_API_BASE).replace(/\/$/, "") + dsrc
+          : dsrc);
+      var imgAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+      media = '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs + ' alt="' + esc(d.title) + '" draggable="false" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(url) : "") + '</span>';
+    }
     var ann = (d.annotations && d.annotations.length)
       ? '<dl class="kbr-ann">' + d.annotations.map(function (a) { return '<dt>' + esc(a.label) + '</dt><dd>' + esc(a.description) + '</dd>'; }).join("") + '</dl>' : '';
     return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(d.title) + ' <span class="kbr-kind">' + esc(KBR_DTYPES[d.type] || d.type || "") + '</span></figcaption>' +
@@ -4765,6 +4785,66 @@
     if (row) row.addEventListener("scroll", function () { if (!row.__kbrRaf) row.__kbrRaf = requestAnimationFrame(function () { row.__kbrRaf = 0; coverPartial(); }); }, { passive: true });
     mark();
   }
+  var _txCache = {}, _txPending = {}, _openRefId = "";
+  function kbTxDrug(r) {
+    return {
+      drug: (r && (r.regimenLabel || r.composition || r.drug)) || "",
+      dose: (r && r.dose) || "",
+      route: (r && r.route) || "",
+      frequency: (r && (r.frequency || r.freq)) || "",
+      duration: (r && r.duration) || "",
+      why: (r && r.why) || "",
+      coverage: (r && r.coverage) || ""
+    };
+  }
+  function kbTxToRegimens(tx) {
+    if (!tx) return [];
+    var st = tx.stewardship;
+    if (st && st.regimens && st.regimens.length) {
+      return st.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    if (tx.regimens && tx.regimens.length) {
+      return tx.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    var recs = tx.recommendations || [], groups = [], byLabel = {};
+    for (var i = 0; i < recs.length; i++) {
+      var rec = recs[i], refs = rec && rec.drugRefs;
+      if (!refs || !refs.length) continue;
+      var line = rec.line || "empiric";
+      var label = rec.regimenLabel || (line === "alternative" ? "Alternative" : (line === "definitive" ? "Definitive" : "First-line"));
+      var mapped = refs.map(kbTxDrug).filter(function (d) { return d.drug; });
+      if (!mapped.length) continue;
+      if (!byLabel[label]) { byLabel[label] = { label: label, drugs: [] }; groups.push(byLabel[label]); }
+      Array.prototype.push.apply(byLabel[label].drugs, mapped);
+    }
+    return groups;
+  }
+  function kbTxCached(id) {
+    if (_txCache[id]) return _txCache[id];
+    var rag = window.KB_RAG && window.KB_RAG.treatments && window.KB_RAG.treatments[id];
+    if (rag) { _txCache[id] = rag; return rag; }
+    return null;
+  }
+  function kbTxFetch(id, cb) {
+    if (!id || _txPending[id] || Object.prototype.hasOwnProperty.call(_txCache, id)) return;
+    var url = "/kb/treatments/" + encodeURIComponent(id) + ".json";
+    var p = null;
+    if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
+      p = window.SMD_CONTENT.fetchJSON(url, { optional: true });
+    } else if (typeof fetch === "function") {
+      p = fetch(url).then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; });
+    }
+    if (!p || !p.then) return;
+    _txPending[id] = p;
+    p.then(function (data) {
+      delete _txPending[id];
+      _txCache[id] = data || false;
+      if (data && cb) cb(data);
+    }, function () {
+      delete _txPending[id];
+      _txCache[id] = false;
+    });
+  }
   function openDiseaseRef(id, opts) {
     var K = window.SMD_KBDATA, show = function () { openDiseaseRef0(id, opts); try { var m = root && root.querySelector("#dxMgmt"); if (m) m.removeAttribute("aria-busy"); } catch (e) {} };
     // lite: its full entry and the differential graph ("Related topics") first
@@ -4775,8 +4855,12 @@
     try { var rb = root && root.querySelector("#dxMgmt"); if (rb) { rb.innerHTML = ""; rb.setAttribute("aria-busy", "true"); } } catch (e) {}
   }
   function openDiseaseRef0(id, opts) {
-    kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
-    try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    _openRefId = id;
+    if (!(opts && opts._txRefresh)) {
+      kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
+      try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    }
+    try { kbApplyClinical(); } catch (e) {}
     var syn = (window.SYNDROMES || {})[id];
     var ni = null; (DDX_NI || []).forEach(function (d) { if (d.id === id) ni = d; });
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId && window.KB_ENRICHMENT.byId[id]) || null;
@@ -4802,17 +4886,46 @@
         var line = [d.dose, d.route, d.frequency, d.duration ? "for " + d.duration : ""].filter(Boolean).join(", ");
         return '<li><b>' + esc(d.drug) + '</b>' + (line ? ': ' + esc(line) : '') + (d.why || d.coverage ? '<div class="dx-mgmt-why">' + medFormat(d.why || d.coverage) + '</div>' : '') + '</li>';
       };
-      var regs = (syn.regimens && syn.regimens.length) ? syn.regimens
-        : [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }];
+      var regs = (syn.regimens && syn.regimens.length)
+        ? syn.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; })
+        : [];
+      var txFb = null;
+      if (!regs.length) {
+        txFb = kbTxCached(id);
+        if (txFb) regs = kbTxToRegimens(txFb);
+      }
+      if (!regs.length) {
+        regs = [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }]
+          .filter(function (g) { return g && g.drugs && g.drugs.length; });
+      }
+      if (!regs.length && !txFb) {
+        kbTxFetch(id, function (data) {
+          var box = root && root.querySelector("#dxMgmt");
+          if (_openRefId !== id || !box || !box.classList.contains("on")) return;
+          if (!kbTxToRegimens(data).length) return;
+          var rOpts = { _txRefresh: true };
+          if (opts) for (var ok in opts) if (Object.prototype.hasOwnProperty.call(opts, ok)) rOpts[ok] = opts[ok];
+          openDiseaseRef0(id, rOpts);
+        });
+      }
+      var synDec = syn.decision || {};
+      var decLabel = synDec.label || "", decStatus = synDec.status || "";
+      if (txFb && txFb.decision && txFb.decision.label && (!decLabel || decLabel === "Antibiotics NOT indicated")) {
+        decLabel = txFb.decision.label;
+        decStatus = txFb.decision.status || decStatus;
+      }
+      var stList = (syn.stewardship && syn.stewardship.length) ? syn.stewardship
+        : (txFb && txFb.stewardship && txFb.stewardship.framework ? txFb.stewardship.framework : []);
+      var deesc = syn.deescalation || (txFb && txFb.stewardship && txFb.stewardship.deescalation) || "";
       var P = syn.pathogens || {}, orgs = [].concat(P.veryLikely || [], P.likely || []);
       // The likely organisms are the cause of the syndrome: they open the Causes section of the reader.
       synCauses = orgs.length ? '<p><b>Likely organisms:</b> ' + esc(orgs.join(", ")) + '</p>' : '';
-      synMgmt = (syn.decision && syn.decision.label ? '<p class="dx-mgmt-decision ' + esc(syn.decision.status || "") + '"><b>' + esc(syn.decision.label) + '</b></p>' : '') +
-        regs.filter(function (g) { return g.drugs && g.drugs.length; }).map(function (g) {
+      synMgmt = (decLabel ? '<p class="dx-mgmt-decision ' + esc(decStatus) + '"><b>' + esc(decLabel) + '</b></p>' : '') +
+        regs.map(function (g) {
           return '<div class="dx-mgmt-sec">' + esc(g.label || "Regimen") + '</div><ol class="dx-mgmt-tx">' + g.drugs.map(rx).join("") + '</ol>';
         }).join("") +
-        (syn.stewardship && syn.stewardship.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + syn.stewardship.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
-        (syn.deescalation ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(syn.deescalation) + '</p>' : '');
+        (stList && stList.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + stList.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
+        (deesc ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(deesc) + '</p>' : '');
     }
     /* ONE management place per disease page (owner, 2026-10-01). Since 2026-10-09 it is the
      * "Management and treatment" section of the reader body (kbReaderBodyHTML), in textbook order:
@@ -4825,7 +4938,7 @@
     else {
       if (briefTx && briefTx.length) rdMgmt += '<ol class="dx-mgmt-tx">' + briefTx.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ol>';
       if (dm && dm.dispo) rdMgmt += '<p><b>Disposition.</b> ' + medFormat(dm.dispo) + '</p>';
-      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Source: ' + esc(dm.src) + '</p>';
+      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Reference: ' + esc(dm.src) + '</p>';
       if (!refInf && dm && dm.dx) rdConfirm = '<p><b>How to confirm.</b> ' + medFormat(dm.dx) + '</p>';
       if (refInf && briefTx && dm && dm.ix && dm.ix.length) rdKeyIx = dm.ix.slice(0, 8);
     }
@@ -4852,6 +4965,7 @@
         '<div class="dx-reader-content">' + (rd.body || '<p class="dx-sel-empty">No reference loaded for this disease.</p>') + '</div>' +
       '</div></div>';
     kbDedupeReader(el);
+    try { if (window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el); } catch (e) {}
     try { el.querySelectorAll("[data-act='fig-open']").forEach(function (b) { b.addEventListener("click", function () { if (window.SMD_FIG) window.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); }); }); } catch (e) {}
     try { kbWireJump(el); } catch (e) {}   // the chips are a convenience; never let them block the page
     try { kbWireRelated(el, id, opts); } catch (e) {}
@@ -4861,12 +4975,66 @@
       var kbRead = el.querySelector(".kbr-read"), kbContent = el.querySelector(".dx-reader-content");
       var kbShown = function (s) {
         var f = String(s).split("/").pop();
-        return !!f && [].some.call(el.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(f) >= 0; });
+        return !!f && [].some.call(el.querySelectorAll("img"), function (i) {
+          var u = i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "";
+          return String(u).indexOf(f) >= 0;
+        });
+      };
+      var kbRedrawHome = function (f) {
+        var t = (String((f && f.t) || "") + " " + String((f && f.c) || "")).toLowerCase();
+        if (/\bmri\b|\bct\b|x-?ray|radiograph|ultraso|sonograph|echocardio|\bscan\b|\becg\b|\beeg\b|smear|biops|histolog|micrograph|endoscop|fundus|angiogra|\bpet\b|imaging/.test(t)) return "dx";
+        if (/patho(?:physiolog|genesis)|mechanism|pathway of (?:injury|disease)|life ?cycle|aetiolog|etiolog/.test(t)) return "patho";
+        if (/\btreat|manag|therap|\bdos(?:e|ing)\b|regimen|surgical|procedure/.test(t)) return "mgmt";
+        return "dx";
+      };
+      var insertKbRedraw = function () {
+        if (!window.SMD_IMGLIB || !SMD_IMGLIB.redrawFigsOn || !SMD_IMGLIB.redrawFigsOn() || !SMD_IMGLIB.redrawLinksFor) return Promise.resolve(0);
+        return SMD_IMGLIB.redrawLinksFor("kb", id).then(function (figs) {
+          if (!figs || !figs.length || el.isConnected === false || _openRefId !== id) return 0;
+          var added = 0;
+          figs.slice(0, 2).forEach(function (f) {
+            if (!f || !f.s || kbShown(f.s)) return;
+            var home = kbRedrawHome(f);
+            var sec = el.querySelector("#kbr-" + home) || el.querySelector("#kbr-dx") || el.querySelector("#kbr-mgmt") || el.querySelector("#kbr-patho");
+            if (!sec && kbContent) {
+              sec = document.createElement("section");
+              sec.className = "dx-reader-sec kbr-sec kbr-sec--dx";
+              sec.id = "kbr-dx";
+              sec.setAttribute("tabindex", "-1");
+              sec.innerHTML = "<h3>Diagnosis and investigations</h3>";
+              var rel = kbContent.querySelector("#kbr-related");
+              if (rel) kbContent.insertBefore(sec, rel); else kbContent.appendChild(sec);
+            }
+            if (!sec) return;
+            sec.hidden = false;
+            var chip = el.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
+            if (chip) chip.hidden = false;
+            var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
+            var html = kbrDiagram({ src: f.s, title: f.t || "Figure", type: f.k || "diagram", caption: cap })
+              .replace('<figure class="kbr-fig">', '<figure class="kbr-fig kbr-redraw-fig">');
+            sec.insertAdjacentHTML("beforeend", html);
+            added++;
+          });
+          if (added && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el);
+          return added;
+        }).catch(function () { return 0; });
       };
       // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
       // offline: image-library.js inline); the strip then carries only what is not already on the page.
-      var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
-      if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+      var runImgLib = function () {
+        insertKbRedraw().then(function () {
+          if (el.isConnected === false || _openRefId !== id) return;
+          var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
+          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+        });
+      };
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {
+        SMD_LAZY_BOOT.load("fig_viewer").then(function () {
+          if (el.isConnected !== false) runImgLib();
+        }, function () {});
+      } else {
+        runImgLib();
+      }
     } catch (e) {}
     if (!el.__kbProtoWired) {
       el.__kbProtoWired = true;
@@ -5028,7 +5196,7 @@
       var id = b.getAttribute("data-calc");
       // MEDCALC holds every calculator these chips can name; the shell's SB.calc/openCalc only knows its own short list and does nothing for the rest.
       try {
-        if (window.MEDCALC && MEDCALC.get && MEDCALC.get(id)) {
+        if (window.MEDCALC && (MEDCALC.__lazyBoot || (MEDCALC.get && MEDCALC.get(id)))) {
           MEDCALC.open(id);
           // the calculator sheet (z 870) sits under the pinned disease reader (z 900): lift it while it is open
           var mc = document.getElementById("mcOverlay");
@@ -6060,6 +6228,13 @@
     var orig = window.SB.openRef;
     window.SB.__smdKbWrapped = true;
     window.SB.openRef = function (tab) {
+      try {
+        if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+          ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) {
+            if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+          });
+        }
+      } catch (e) {}
       if (tab === "ilearn") { var ri = orig.call(this, "guidelines"); try { if (window.SMD_ILEARN) SMD_ILEARN.render(); } catch (e) {} return ri; }
       var r = orig.apply(this, arguments);
       if (tab === "syndromes") { try { kbRenderLibrary(); } catch (e) {} }
@@ -6219,10 +6394,10 @@
       '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
-      '<details class="kblib-refine"><summary>Refine by type, source or branch</summary><div class="kblib-filters">' +
+      '<details class="kblib-refine"><summary>Refine by type, collection or branch</summary><div class="kblib-filters">' +
         '<div class="kblib-grp"><span class="kblib-lbl">Type</span>' +
           f(_libState.cls === "all", "cls", "all", "All") + f(_libState.cls === "inf", "cls", "inf", 'Infective') + f(_libState.cls === "ni", "cls", "ni", 'Non-infective') + '</div>' +
-        '<div class="kblib-grp"><span class="kblib-lbl">Source</span>' +
+        '<div class="kblib-grp"><span class="kblib-lbl">Collection</span>' +
           f(_libState.src === "all", "src", "all", "All") + f(_libState.src === "dx", "src", "dx", "Diagnostic") + f(_libState.src === "ref", "src", "ref", "Reference") + '</div></div>' +
       '<div class="kblib-grp" style="margin:8px 0 4px"><span class="kblib-lbl">System</span>' +
         f(_libState.branch === "all", "br", "all", "All") +
@@ -6475,7 +6650,7 @@
     setTimeout(renderImported, 60);
   }
 
-  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential,
+  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential, _applyKbClinical: kbApplyClinical, _txToRegimens: kbTxToRegimens,
     _nextQuestions: nextQuestions,
     _differentiate: differentiate, _dxAsk: dxAskOn, _openAsk: openAsk, // smd_dx_ask
     caseLog: caseLogRead, caseLogExport: caseLogExport, caseLogClear: function () { try { localStorage.removeItem(CASE_LOG_KEY); } catch (e) {} return true; },   // smd_case_log
@@ -7101,7 +7276,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       if (!pkg) return Promise.resolve({ error: "no-package" });
       try { if (window.SMD_MaiK && SMD_MaiK.sourceList && !pkg.sources) pkg.sources = SMD_MaiK.sourceList(pkg); } catch (e) {}
-      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined });
+      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined });
       // A 429 with reason "rate" is a transient 3s throttle, NOT a usage cap — retry ONCE
       // silently after the window so a fast follow-up never surfaces "usage limit reached".
       /* A refusal of a call that went out WITHOUT the sign-in token is retried once with a fresh one
@@ -7295,7 +7470,7 @@
         var NX_FIRST = 12000, NX_STALL = 14000, NX_TOTAL = 30000;   // server: connect 10s, idle 12s
         return aiHeaders().then(function (h) {
           return new Promise(function (resolve) {
-            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, fin = false, nt = null;
+            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, fin = false, nt = null;
             function settle(v) { if (fin) return; fin = true; if (nt) { clearTimeout(nt); nt = null; } resolve(v); }
             // One deterministic ending: abort this request, then take the proven whole-answer fetch.
             // No second request is ever in flight at the same time.
@@ -7312,7 +7487,7 @@
                 if (ev && ev.delta) { acc += ev.delta; armx(NX_STALL); try { if (onDelta) onDelta(acc); } catch (e) {} }
                 // stalled:true means the SERVER hit its idle/total deadline and closed early, so the
                 // text is INCOMPLETE even though a done event arrived. Never surface it as an answer.
-                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; }
+                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; if (ev.tierInfo) sawTierInfo = ev.tierInfo; if (ev.tierNote) sawTierNote = ev.tierNote; }
               }
             }
             function drain() { var txt = xhr.responseText || ""; if (txt.length > idx) { feed(txt.slice(idx)); idx = txt.length; } }
@@ -7324,7 +7499,7 @@
               drain();
               // Only a CLEANLY completed stream may surface as the answer — a truncated clinical
               // answer must never look like a whole one. Anything else falls back to the proven fetch.
-              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut || undefined }); return; }
+              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, followups: doneFollowups || undefined, cutShort: sawCut || undefined, unsupported: sawUnsupported || undefined, tierInfo: sawTierInfo || undefined, tierNote: sawTierNote || undefined }); return; }
               nsBad(true); settle(fallback());
             };
             xhr.onerror = function () { nsBad(true); settle(fallback()); };
@@ -7334,7 +7509,7 @@
             try { xhr.timeout = NX_TOTAL; } catch (e) {}
             armx(NX_FIRST);
             try {
-              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined }));
+              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }));
             } catch (e) { nsBad(true); settle(fallback()); }
           });
         });
@@ -7369,11 +7544,11 @@
       });
       var attempt = aiHeaders().then(function (h) {
         var hh = Object.assign({}, h, { "Accept": "text/event-stream" });
-        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined }), signal: ctrl.signal });
+        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }), signal: ctrl.signal });
       }).then(function (r) {
         var ct = (r.headers && r.headers.get("Content-Type")) || "";
         if (!r.ok || !r.body || ct.indexOf("text/event-stream") < 0) { done(); if (isNative) nsBad(true); return fallback(); }
-        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false;
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null, sawTierInfo2 = null, sawTierNote2 = null;
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) return;
@@ -7384,7 +7559,7 @@
               if (!data) return;
               var ev; try { ev = JSON.parse(data); } catch (e) { return; }
               if (ev && ev.delta) { acc += ev.delta; arm(STALL_MS); try { if (onDelta) onDelta(acc); } catch (e) {} }
-              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; }
+              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; if (ev.tierInfo) sawTierInfo2 = ev.tierInfo; if (ev.tierNote) sawTierNote2 = ev.tierNote; }
             });
             return pump();
           });
@@ -7394,12 +7569,12 @@
         // transient streamed tokens are then replaced by the full answer). Web keeps its lenient behavior.
         return pump().then(function () {
           done();
-          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut2 || undefined }; }
+          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         }).catch(function () {
           done();
-          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut2 || undefined }; }
+          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         });
@@ -7819,7 +7994,7 @@
       closeList(); html.push('<p class="maik-c-p">' + maikEsc(ln) + "</p>");
     });
     closeList();
-    var cites = (citations && citations.length) ? '<div class="maik-cite">Sources: ' + maikEsc(citations.join("; ")) + "</div>" : "";
+    var cites = (citations && citations.length) ? '<div class="maik-cite">References: ' + maikEsc(citations.join("; ")) + "</div>" : "";
     return '<div class="maik-c-body">' + html.join("") + cites + "</div>";
   }
   function maikCSS() {
@@ -7843,6 +8018,8 @@
       ".maik-c-p{font:500 12.5px/1.55 var(--sans);color:var(--ink,#14202b);margin:4px 0}" +
       ".maik-cite{font:600 11px var(--sans);color:var(--slate,#64748b);margin-top:8px;border-top:1px solid rgba(100,116,139,0.18);padding-top:6px}" +
       ".maik-warn{font:700 11.5px var(--sans);color:#b45309;background:#fef3c7;border-radius:8px;padding:8px 10px;margin-top:10px}" +
+      ".maik-verify{margin-top:8px;font:500 12px/1.45 var(--sans,system-ui);color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:8px 11px}" +
+      "body.dark .maik-verify,body.v3-dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}" +
       ".maik-note{font:500 12.5px var(--sans);color:var(--slate,#64748b);padding:4px 0}";
     document.head.appendChild(s);
   }
@@ -7855,7 +8032,18 @@
       'style="background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:8px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer">Upgrade to Pro</button></div></div>';
   }
   function maikCompose(pkg, r) {
-    var body = (r && r.text) ? maikCommentaryHTML(r.text, r.citations)
+    var fcOn = true;
+    try { fcOn = localStorage.getItem("smd_maik_freecheck") !== "0"; } catch (e) {}
+    var fcItems = (fcOn && r && Array.isArray(r.unsupported) && r.unsupported.length)
+      ? r.unsupported.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean)
+      : [];
+    var fcShown = fcItems.length > 8 ? fcItems.slice(0, 8).join(", ") + " (+" + (fcItems.length - 8) + " more)" : fcItems.join(", ");
+    var fcHTML = fcShown ? '<div class="maik-verify maik-freecheck" role="note">Not found in the cited references: ' + maikEsc(fcShown) + '. Check before use.</div>' : "";
+    var tierOn = true;
+    try { tierOn = localStorage.getItem("smd_maik_aitiers") !== "0"; } catch (e) {}
+    var tierNote = (tierOn && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+    var tierNoteHTML = tierNote ? '<div class="maik-note maik-tiernote" role="note" style="font-size:12px;opacity:.8;margin-top:6px">' + maikEsc(tierNote) + '</div>' : "";
+    var body = (r && r.text) ? (maikCommentaryHTML(r.text, r.citations) + tierNoteHTML + fcHTML)
       : (r && r.needsPro) ? maikUpgradeHTML(r)
       : '<div class="maik-note">' + ((r && r.error === "ai-off") ? "MaiK is off — enable AI in Settings." : "MaiK unavailable — the StewardMD assessment above stands. (" + maikEsc((r && r.error) || "no response") + ")") + "</div>";
     return maikAssessmentHTML(pkg) + maikDivider() + maikHeaderHTML() + body + maikDisclaimerHTML();
@@ -8788,7 +8976,7 @@
       ".smd-safety-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin:0 0 12px;padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--paper,#f6f7f5)}" +
       ".smd-safety-inputs label{display:flex;flex-direction:column;gap:4px;font:700 10px var(--sans,system-ui);color:var(--slate-soft,#64748b);text-transform:uppercase;letter-spacing:.05em}" +
       ".smd-safety-inputs input[type=number],.smd-safety-inputs select{width:100%;box-sizing:border-box;padding:8px 9px;border:1px solid var(--line,#d7dee3);border-radius:9px;background:var(--panel,#fff);color:var(--ink,#14202b);font:600 13.5px var(--sans,system-ui);transition:border-color .15s,box-shadow .15s}" +
-      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.16)}" +
+      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:color-mix(in srgb,var(--ink,#14202b) 32%,var(--line,#d7dee3));box-shadow:none}" +
       ".smd-safety-inputs label.chk{grid-column:1/-1;position:relative;flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;background:var(--panel,#fff);border:1px solid var(--line,#e2e8f0);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;transition:border-color .15s,background .15s}" +
       ".smd-safety-inputs label.chk:has(input:checked){border-color:#d97706;background:#fffbeb}" +
       ".smd-safety-inputs label.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}" +
@@ -9238,7 +9426,7 @@
     if (reg.interactions) rows.push(["Interactions", reg.interactions.join("; ")]);
     if (reg.aeWatchlist) rows.push(["Adverse-effect watchlist", reg.aeWatchlist.join("; ")]);
     if (reg.escalation) rows.push(["Escalation", reg.escalation]);
-    if (reg.source) rows.push(["Source", reg.source]);
+    if (reg.source) rows.push(["Reference", reg.source]);
     return '<details class="smd-tb-det"><summary>Show details</summary><ul>' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</li>'; }).join("") + '</ul></details>';
   }
   function smdTbRecalc() {
@@ -9279,7 +9467,7 @@
       }
       // sources
       var srcs = SMD_TB.data().reg;
-      html += '<div class="smd-tb-sec"><b>Sources</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
+      html += '<div class="smd-tb-sec"><b>References</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
       lines.innerHTML = html;
     } catch (e) { /* never break the page */ }
   }

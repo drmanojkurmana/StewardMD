@@ -387,7 +387,7 @@ test("one accent: app tokens only, no borrowed lime/forest colours, no gold/gree
 
 test("the payment line names only the store of the build: Google Play on Android, none on web", async () => {
   const a = (await open("android")).html;
-  assert.ok(text(a).includes("Secure payment via Google Play"), "android names Google Play");
+  assert.ok(text(a).includes("Secure payment via Razorpay"), "android names Razorpay, which is what opens");
   const w = (await open("web")).html;
   assert.ok(!/Secure payment via/.test(w), "web shows no payment-provider line");
   assert.ok(!/PhonePe|netbanking/.test(a + w), "no PhonePe line anywhere");
@@ -413,4 +413,22 @@ test("PrepNucleus add-on: for students and residents, anyone can buy, server pri
 test("PrepNucleus monthly is hidden on iOS until its store product exists", async () => {
   const h = (await open("ios")).html;
   assert.ok(!/data-plan="month"/.test(h), "no monthly button on iOS without a monthly product id");
+});
+
+test("no imaging-AI names or claims in paywall, subscribe.html, or billing plans()", async () => {
+  const IMG_RE = /\b(ThoreX|KardiQ\s*X|SknX|FundX|imaging\s+AI|imaging\/day)\b/i;
+  const r = await open("web");
+  r.tap("showall");
+  for (const id of Object.keys(TIERS)) {
+    const t = text(see(r, id)) + " " + text(r.html);
+    assert.ok(!IMG_RE.test(t), "imaging AI copy leaked on paywall tier " + id);
+  }
+  see(r, "pro");
+  assert.ok(text(r.html).includes("Lab Watch alerts"));
+  see(r, "physicianpro");
+  assert.ok(text(r.html).includes("OncoTree + ONCQIS"));
+  const subHtml = readFileSync(new URL("../subscribe.html", import.meta.url), "utf8");
+  assert.ok(!IMG_RE.test(subHtml), "imaging AI copy leaked in subscribe.html");
+  const { plans } = await import("../functions/api/billing/[[path]].js");
+  assert.ok(!IMG_RE.test(JSON.stringify(plans({}))), "imaging AI copy leaked in billing plans()");
 });

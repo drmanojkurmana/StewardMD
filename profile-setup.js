@@ -270,7 +270,7 @@
       "#" + ROOT_ID + " .pfs-s{font:500 13px/1.45 var(--hfont,system-ui);color:var(--hmut,#64748b);margin:0 0 14px}",
       "#" + ROOT_ID + " .pfs-f{margin:0 0 12px}",
       "#" + ROOT_ID + " .pfs-l{display:block;font:700 11.5px/1 var(--hfont,system-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--hmut,#64748b);margin:0 0 6px}",
-      "#" + ROOT_ID + " .pfs-in,#" + ROOT_ID + " .pfs-pick{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hbd,#e2e8f0);border-radius:12px;font:600 14px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);text-align:left;min-height:46px}",
+      "#" + ROOT_ID + " .pfs-in,#" + ROOT_ID + " .pfs-pick{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hbd,#e2e8f0);border-radius:12px;font:600 16px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);text-align:left;min-height:46px}",
       "#" + ROOT_ID + " .pfs-pick{cursor:pointer}",
       "#" + ROOT_ID + " .pfs-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(15,23,42,.06)}",
       "#" + ROOT_ID + " .pfs-seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font:700 14px var(--hfont,system-ui);color:var(--hmut,#64748b);cursor:pointer}",
@@ -537,6 +537,11 @@
             : f.key === "hospital" ? "Choose your hospital, or type its name."
             : "Please choose one.") + "</div></div>";
       }).join("") +
+      (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()
+        ? '<div class="pfs-f" data-f="referralCode"><label class="pfs-l" for="pfsRefCode">Invite code (optional)</label>' +
+          '<input id="pfsRefCode" class="pfs-in" data-k="referralCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="8-character code" value="' + esc(draft.referralCode || "") + '">' +
+          '<div class="pfs-hint">If a colleague shared an invite code, enter it here. Both of you get 30 days of Pro once your phone and registration are verified.</div></div>'
+        : "") +
       '<div class="pfs-acts">' +
         '<button type="button" class="pfs-btn pfs-later" id="pfsLater">Later</button>' +
         '<button type="button" class="pfs-btn pfs-save" id="pfsSave">Save</button>' +
@@ -602,6 +607,11 @@
     });
     function finishSaved() {
       try { var rk0 = roleKey(draft.role); if (rk0 && window.SMD_ROLE) SMD_ROLE.set(rk0); } catch (e) {}
+      try {
+        if (draft.referralCode && window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() && SMD_REFERRAL.submitCode) {
+          SMD_REFERRAL.submitCode(draft.referralCode);
+        }
+      } catch (e) {}
       close(); toast("Profile saved");
       // phone-verify.js waits for this to ask for the code, so the two sheets never stack.
       try { document.dispatchEvent(new CustomEvent("smd:profile-saved", { detail: { phone: draft.phone } })); } catch (e) {}

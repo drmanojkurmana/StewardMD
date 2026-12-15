@@ -179,9 +179,10 @@
   box-shadow: var(--pn-shadow);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
-.pn-root .st-q:focus {
-  outline: 2px solid var(--pn-km-mint);
-  outline-offset: 1px;
+.pn-root .st-q:focus, .pn-root .st-q:focus-visible {
+  outline: none;
+  box-shadow: var(--pn-shadow);
+  border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-line));
 }
 
 /* Filter Chips Bar */
@@ -1459,7 +1460,7 @@
 .pn-root .st5b-indoc { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--pn-card); border-bottom: 1px solid var(--pn-line); box-sizing: border-box; }
 .pn-root .st5b-indoc-ico { color: var(--pn-mut); display: flex; flex: none; }
 .pn-root .st5b-indoc-q { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid var(--pn-line); background: var(--pn-s1); color: var(--pn-text); font: inherit; font-size: 15px; box-sizing: border-box; }
-.pn-root .st5b-indoc-q:focus { outline: 2px solid var(--pn-km-mint); outline-offset: 1px; }
+.pn-root .st5b-indoc-q:focus, .pn-root .st5b-indoc-q:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-line)); }
 .pn-root .st5b-indoc-count { font-size: 12px; font-weight: 700; color: var(--pn-mut); white-space: nowrap; flex: none; min-width: 52px; text-align: center; }
 .pn-root .st5b-nav { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 12px; border: 1px solid var(--pn-line); background: var(--pn-s1); color: var(--pn-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
 .pn-root .st5b-nav:active { transform: scale(0.96); }
@@ -2179,7 +2180,7 @@ body.st5b-presenting #stTb { display: none !important; }
 .pn-root .st-more-sec-title, .pn-root .st-p3-out-head { color: var(--pn-mut); }
 .pn-root .st-action-ico, .pn-root .st-menu-ico, .pn-root .st-empty-ico { color: var(--pn-pri); }
 .pn-root .st-ai-title { color: var(--pn-text); }
-.pn-root .st-q:focus { outline-color: var(--pn-pri); }
+.pn-root .st-q:focus, .pn-root .st-q:focus-visible { outline: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-line)); }
 .pn-root .st-pg-card.cur, .pn-root .st-p3-nav-card.cur { border-color: var(--pn-pri); background: var(--pn-pri-soft); }
 .pn-root .st-p3-seg-btn.on { background: var(--pn-sel-bg); border-color: transparent; color: var(--pn-sel-ink); }
 .pn-root .st-pg .st-zw-box { border-color: var(--pn-pri); }

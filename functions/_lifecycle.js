@@ -203,7 +203,7 @@ export async function sendProUpsellOnce(env, uid, { email, name } = {}) {
 }
 
 /* ── Promotional series (2026-09-19) ─────────────────────────────────────────────────────────────
- * Seven editions (functions/_promo.js), one every PROMO_EVERY_DAYS (default 4), starting
+ * Six editions (functions/_promo.js), one every PROMO_EVERY_DAYS (default 4), starting
  * PROMO_START_DAYS (default 5) after first sign-in so it never collides with the day-3 upsell.
  * OFF unless PROMO_SERIES_ON=1 (owner decision: marketing cadence is theirs to switch on). Skips
  * anyone unsubscribed, anyone holding a real Pro claim (series marked complete), and never sends the

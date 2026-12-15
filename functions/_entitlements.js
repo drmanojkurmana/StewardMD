@@ -133,6 +133,10 @@ export async function recordTierPurchase(env, uid, planKey, opts, deps) {
   patch.lastPurchaseAt = now;
   if (!(rec && rec.firstPurchaseAt)) patch.firstPurchaseAt = now;
   await write(env, uid, patch, deps);
+  const kv = deps.kv || (typeof usageKv === "function" ? usageKv(env) : null);
+  if (kv && typeof kv.delete === "function") {
+    try { await kv.delete("ai:caprole:" + uid); } catch (e) {}
+  }
   return patch;
 }
 

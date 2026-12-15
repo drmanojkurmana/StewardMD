@@ -380,7 +380,7 @@ html.ins-lock, body.ins-lock { overflow: hidden !important; }
 .ins-given input { width: 92px; border: 1px solid var(--ins-line); background: var(--ins-surface);
   color: var(--ins-ink); border-radius: var(--ins-r-ctl); padding: 10px 12px; font-family: var(--ins-mono);
   font-size: 15px; text-align: right; }
-.ins-given input:focus { outline: 2px solid var(--ins-primary); outline-offset: 1px; }
+.ins-given input:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--ins-ink) 32%, var(--ins-line)); }
 .ins-given .u { font-size: 12px; color: var(--ins-muted); min-width: 34px; }
 
 /* ---- Ask MaiK: a sentence in, a filled calculator out ---- */
@@ -422,7 +422,7 @@ html.ins-lock, body.ins-lock { overflow: hidden !important; }
 /* ---- search across all calculators (18 modes needs findability, not memory) ---- */
 .ins-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ins-line);
   background: var(--ins-surface); border-radius: var(--ins-r-ctl); padding: 0 12px; margin-bottom: 10px; }
-.ins-search:focus-within { border-color: var(--ins-primary); }
+.ins-search:focus-within { border-color: color-mix(in srgb, var(--ins-ink) 32%, var(--ins-line)); }
 .ins-search-ic { color: var(--ins-muted); display: inline-flex; flex: 0 0 auto; }
 .ins-search-in { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--ins-ink);
   font-family: inherit; font-size: 14px; padding: 11px 0; }
@@ -684,7 +684,7 @@ html.ins-lock, body.ins-lock { overflow: hidden !important; }
   font-family: inherit; font-size: 14px; line-height: 1.45; color: var(--ins-ink);
   background: var(--ins-surface);
 }
-.ins-ask-in:focus { outline: 2px solid color-mix(in srgb, var(--ins-primary) 45%, transparent); outline-offset: 1px; }
+.ins-ask-in:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--ins-ink) 32%, var(--ins-line)); }
 .ins-ask-in[disabled] { opacity: .6; }
 .ins-ask-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 9px; }
 .ins-ask-go {

@@ -138,13 +138,63 @@
   // ---- auto-wire: classify every interactive tap ------------------------------------------
   // Broad "is this interactive" selector for closest(); classification then reads the matched
   // element's own classes/attributes to choose intensity.
-  var INTERACTIVE = 'button,a[href],[role="button"],[role="tab"],[role="switch"],' +
+  var INTERACTIVE = 'button,a[href],[role="button"],[role="tab"],[role="switch"],[role="radio"],summary,[tabindex="0"],' +
     'input[type="checkbox"],input[type="radio"],select,[onclick],[data-act],[data-mi],[data-acct],[data-tgl],[data-t],[data-d],[data-p],[data-th],[data-f],[data-h],[data-cs],[data-m],[data-rid],[data-icu-act],' +
+    '[data-bc],[data-rx],[data-v2],[data-tab],[data-abg],.abg-ch[data-org],.abg-cell,tr.abg-drow[data-drug],.abg-dr-prov[data-drug],.asp-region-row[data-drug],' +
+    '[data-dc],[data-ea],[data-nh],[data-fx],[data-sgx],[data-pgl],[data-rmd],[data-mka],[data-hometab],[data-info],[data-pc],[data-sc],[data-nmc],[data-igl],[data-part],[data-onb],[data-ins],' +
+    '[data-sbr-act],[data-sbr-tg],[data-atlas-act],[data-a3d-act],[data-bl-act],[data-dl-act],[data-d-act],[data-q-act]:not([data-q-act="row-stop"]),[data-rv-act],[data-w-act],[data-dv-act],[data-wsq-act],[data-wa-act],[data-oe-act],[data-of-act],[data-ctc-act],[data-iot-act],[data-rec-act],[data-stg-act],[data-ot-act],[data-mk-act],[data-ps-act],[data-hl-act],[data-kit-act],[data-sh-act],' +
+    '[data-maik-q],[data-maik-tool],[data-maik-calc],[data-maik-calcask],[data-maik-kit],[data-maik-effort],[data-maik-tmode],' +
+    '[data-kbp-tab],[data-kbp-go],[data-kbp-open],[data-kbp-jump],[data-ip-tab],[data-ip-go],[data-ip-toggle],[data-dg-sec],[data-dg-slot],[data-dg-route],[data-digest-card],[data-il-go],[data-il-open],[data-il-kind],[data-dz-nav],[data-dz-b],[data-dz-task],[data-dz-filter],[data-neo-drug],[data-neo-dose-open],[data-fl-tab],[data-gr-tab],[data-tdm-tab],[data-inf-mode],[data-prep-pick],[data-proc-grp],[data-proc-mat],[data-proc-guide],[data-bili-g],[data-bili-proto],[data-kbrel],[data-calc],[data-kb],' +
     '.v3-tile,.v4-tile,.rnav-tile,.v3-tab,.rnav-tab,.v3-qc,.v4-qc,.rnav-qc,.rnav-qa-btn,.hv-mi,.sb-main-link,.sb-subitem,.chip,.hv-tg,.smd-nav-sw,.hv-seg button,.hv-th,.hv-fn,.icu-btn,.smdt-b,.rmd-btn,.rmd-chip,.rmd-seg-btn,.rmd-section-item';
 
-  var SELECTION = 'input[type="checkbox"],input[type="radio"],[role="switch"],[role="tab"],[data-tgl],.smd-nav-sw,.hv-tg,.hv-seg button,select,.rmd-chip,.rmd-seg-btn,.rmd-tab-pill,.rmd-man-phone-btn,.rmd-dopt-seg button';
+  var SELECTION = 'input[type="checkbox"],input[type="radio"],[role="switch"],[role="tab"],[role="radio"],[data-tgl],[data-tab],[data-sbr-tg],[data-maik-effort],[data-maik-tmode],.smd-nav-sw,.hv-tg,.hv-seg button,select,.rmd-chip,.rmd-seg-btn,.rmd-tab-pill,.rmd-man-phone-btn,.rmd-dopt-seg button';
   var DESTRUCTIVE = '.rmd-btn-bad,.rmd-icon-danger,.btn-danger,[data-rmd-delete],[data-rmd-sync-action="confirm-discard"],[data-rmd-sync-action="discard"]';
   var PRIMARY = '.v3-primary,.v4-action.primary,.rnav-qa-btn,.smdt-b.pri,.hv-acct-btn,.ku-signin,[data-act="startcase"],[data-act="signin"],[data-acct="signin"],.rmd-btn-primary,.rmd-po-btn,[data-rmd-ai="ask"],[type="submit"],.btn-primary';
+
+  function isTextInput(el) {
+    if (!el || !el.tagName) return false;
+    var tag = String(el.tagName).toUpperCase();
+    if (tag === "TEXTAREA") return true;
+    if (tag === "INPUT") {
+      var tp = String(el.type || "text").toLowerCase();
+      return tp !== "checkbox" && tp !== "radio" && tp !== "button" && tp !== "submit" && tp !== "reset" && tp !== "range" && tp !== "file" && tp !== "color" && tp !== "image";
+    }
+    return !!el.isContentEditable;
+  }
+
+  function isDisabled(el) {
+    return !!(el && (el.disabled || (el.getAttribute && el.getAttribute("aria-disabled") === "true")));
+  }
+
+  function checkLabelTarget(el) {
+    var lbl = el && el.closest ? el.closest("label") : null;
+    if (!lbl) return null;
+    var ctrl = lbl.querySelector ? lbl.querySelector('input[type="checkbox"],input[type="radio"]') : null;
+    if (!ctrl && lbl.htmlFor && document.getElementById) {
+      var f = document.getElementById(lbl.htmlFor);
+      if (f && f.tagName && String(f.tagName).toUpperCase() === "INPUT") {
+        var tp = String(f.type || "").toLowerCase();
+        if (tp === "checkbox" || tp === "radio") ctrl = f;
+      }
+    }
+    return ctrl;
+  }
+
+  function pointerCursorAncestor(el) {
+    if (typeof window.getComputedStyle !== "function") return null;
+    var n = el, depth = 0;
+    while (n && depth <= 4 && n !== document.body && n !== document.documentElement) {
+      if (n.nodeType === 1 || n.getAttribute) {
+        if (isDisabled(n)) return null;
+        if (!isTextInput(n) && !(n.tagName && String(n.tagName).toUpperCase() === "INPUT" && String(n.type || "").toLowerCase() === "range")) {
+          try { if (window.getComputedStyle(n).cursor === "pointer") return n; } catch (e) {}
+        }
+      }
+      n = n.parentElement || n.parentNode;
+      depth++;
+    }
+    return null;
+  }
 
   function semanticIntensity(el) {
     var fx = el.getAttribute ? el.getAttribute("data-smd-fx") : "";
@@ -159,7 +209,7 @@
 
   function fireFor(el) {
     if (!el || !el.matches) return;
-    if (el.disabled || (el.getAttribute && el.getAttribute("aria-disabled") === "true")) return;
+    if (isDisabled(el)) return;
     try {
       if (el.matches(SELECTION)) return selection();
       if (el.matches(DESTRUCTIVE)) return impact(IMPACT.heavy, "heavy");
@@ -171,22 +221,133 @@
     } catch (e) { impact(IMPACT.light, "light"); }
   }
 
+  // ---- scroll-snap pagers/carousels (one selection tick when snapped page changes) -------
+  var lastSnap = typeof WeakMap === "function" ? new WeakMap() : null;
+  function snapInfo(sc) {
+    if (!sc || (sc.nodeType && sc.nodeType !== 1) || typeof window.getComputedStyle !== "function") return null;
+    var cs;
+    try { cs = window.getComputedStyle(sc); } catch (e) { return null; }
+    var sst = (cs && cs.scrollSnapType) || "";
+    if (!sst || sst === "none") return null;
+    var horiz = /\b(x|inline)\b/.test(sst) || (/\bboth\b/.test(sst) && sc.scrollWidth > sc.clientWidth + 2);
+    var vert = /\b(y|block)\b/.test(sst) || (/\bboth\b/.test(sst) && !horiz);
+    if (!horiz && !vert) return null;
+    // Small vertical wheel pickers (clientHeight <= 320, row height 16..80) are handled by picker-haptics.js.
+    if (!horiz && vert && sc.clientHeight <= 320 && sc.children && sc.children.length >= 3) {
+      try {
+        var r0 = sc.children[Math.min(1, sc.children.length - 1)].getBoundingClientRect().height;
+        if (r0 >= 16 && r0 <= 80) return null;
+      } catch (e2) {}
+    }
+    if (horiz && sc.scrollWidth <= sc.clientWidth + 2) return null;
+    if (!horiz && sc.scrollHeight <= sc.clientHeight + 2) return null;
+    return { horiz: horiz, vert: vert };
+  }
+  function snapPageIndex(sc, info) {
+    var pos = info.horiz ? (sc.scrollLeft || 0) : (sc.scrollTop || 0);
+    var kids = sc.children;
+    if (kids && kids.length) {
+      var base = info.horiz ? (sc.offsetLeft || 0) : (sc.offsetTop || 0);
+      var best = 0, bestDist = Infinity;
+      for (var i = 0; i < kids.length && i < 120; i++) {
+        var cPos = (info.horiz ? kids[i].offsetLeft : kids[i].offsetTop) - base;
+        var d = Math.abs(cPos - pos);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      return best;
+    }
+    var span = info.horiz ? (sc.clientWidth || 1) : (sc.clientHeight || 1);
+    return Math.round(pos / span);
+  }
+  function seedSnapContainers(target) {
+    if (!lastSnap || !target) return;
+    var n = target, steps = 0;
+    while (n && steps <= 6 && n !== document.body && n !== document.documentElement) {
+      var info = snapInfo(n);
+      if (info && !lastSnap.has(n)) {
+        lastSnap.set(n, snapPageIndex(n, info));
+      }
+      n = n.parentElement || n.parentNode;
+      steps++;
+    }
+  }
+
   // pointerdown = immediate on-press feedback (feels native); capture so it runs before the
   // app's own handlers and survives stopPropagation.
   document.addEventListener("pointerdown", function (e) {
+    seedSnapContainers(e.target);
     if (!active() || !enabled()) return;
     if (e.pointerType === "" && e.button && e.button !== 0) return;   // ignore non-primary mouse
+    if (isTextInput(e.target)) return;                                // never buzz on focusing a text input/textarea
     var t = e.target && e.target.closest ? e.target.closest(INTERACTIVE) : null;
-    if (t) fireFor(t);
+    if (t) { fireFor(t); return; }
+    var chk = checkLabelTarget(e.target);
+    if (chk) { if (!isDisabled(chk)) selection(); return; }
+    if (pointerCursorAncestor(e.target)) impact(IMPACT.light, "light");
   }, true);
+
+  document.addEventListener("touchstart", function (e) {
+    seedSnapContainers(e.target);
+  }, { capture: true, passive: true });
 
   // Keyboard activation (Enter/Space) for accessibility parity.
   document.addEventListener("keydown", function (e) {
     if (!active() || !enabled()) return;
     if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    if (isTextInput(e.target)) return;
     var t = e.target && e.target.closest ? e.target.closest(INTERACTIVE) : null;
-    if (t) fireFor(t);
+    if (t) { fireFor(t); return; }
+    var chk = checkLabelTarget(e.target);
+    if (chk && !isDisabled(chk)) selection();
   }, true);
+
+  // Typed number inputs: light tap on change commit.
+  document.addEventListener("change", function (e) {
+    if (!active() || !enabled()) return;
+    var t = e.target;
+    if (!t || !t.tagName || String(t.tagName).toUpperCase() !== "INPUT") return;
+    if (t.disabled || t.readOnly) return;
+    var tp = String(t.type || "").toLowerCase();
+    var im = String((t.getAttribute && t.getAttribute("inputmode")) || "").toLowerCase();
+    if (tp === "number" || ((tp === "text" || tp === "tel" || !tp) && (im === "numeric" || im === "decimal"))) {
+      impact(IMPACT.light, "light");
+    }
+  }, true);
+
+  // Scroll-snap pagers/carousels: selection tick when snapped page changes (never during momentum).
+  var hasSnapChange = typeof window !== "undefined" &&
+    ("onscrollsnapchange" in window || (document.documentElement && "onscrollsnapchange" in document.documentElement));
+  if (hasSnapChange) {
+    document.addEventListener("scrollsnapchange", function (e) {
+      if (!active() || !enabled() || !lastSnap) return;
+      var sc = e.target;
+      var info = snapInfo(sc);
+      if (!info) return;
+      var next = e.snapTargetInline || e.snapTargetBlock || snapPageIndex(sc, info);
+      var prev = lastSnap.get(sc);
+      lastSnap.set(sc, next);
+      if (prev !== undefined && prev !== next) selection();
+      else if (prev === undefined && typeof next === "number" && next !== 0) selection();
+    }, true);
+  } else {
+    document.addEventListener("scrollend", function (e) {
+      if (!active() || !enabled() || !lastSnap) return;
+      var sc = e.target;
+      var info = snapInfo(sc);
+      if (!info) return;
+      var next = snapPageIndex(sc, info);
+      var prev = lastSnap.get(sc);
+      lastSnap.set(sc, next);
+      if (prev !== undefined && prev !== next) selection();
+      else if (prev === undefined && next !== 0) selection();
+    }, true);
+  }
+
+  // Context menu (long-press / secondary menu): medium when native menu opens.
+  document.addEventListener("contextmenu", function (e) {
+    if (!active() || !enabled() || e.defaultPrevented) return;
+    impact(IMPACT.medium, "medium");
+  });
 
   // The old toast-text regex buzz is gone: failures are signalled by the code that owns them
   // (SMD_HAPTICS.error()/warning() at the commit, validation and safety-alert points).

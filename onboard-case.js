@@ -105,7 +105,7 @@
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdCase *{box-sizing:border-box}" +
     "#smdCase button{font-family:inherit;color:var(--k-ink)}" +
-    "#smdCase :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
+    "#smdCase :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     ".k-top{padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0;max-width:560px;width:100%;margin:0 auto}" +
     ".k-bars{display:flex;gap:4px}.k-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}" +
     ".k-bars i b{display:block;height:100%;width:100%;background:var(--k-ink);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--k-ease)}.k-bars i.on b{transform:scaleX(1)}" +
@@ -165,7 +165,7 @@
     ".k-sl input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--k-ink);border:0}" +
     ".k-sl .ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--k-dim);font-variant-numeric:tabular-nums}" +
     ".k-dose{margin-top:12px;padding-top:12px;border-top:1px solid var(--k-line)}" +
-    ".k-note{background:#f2f2f0;color:#111;border-radius:16px;padding:16px 18px;margin-top:8px;font:500 .9375rem/1.55 ui-monospace,'SF Mono',Menlo,monospace;white-space:pre-wrap;min-height:190px;-webkit-user-select:text;user-select:text}" +
+    ".k-note{background:#f2f2f0;color:#111;border-radius:16px;padding:16px 18px;margin-top:8px;font:500 .9375rem/1.55 ui-monospace,'SF Mono',Menlo,monospace;white-space:pre-wrap;min-height:190px;-webkit-user-select:none;user-select:none}" +
     ".k-note .cur{display:inline-block;width:2px;height:1.05em;background:#111;vertical-align:-2px;animation:k-blink 1s steps(1) infinite}@keyframes k-blink{50%{opacity:0}}" +
     ".k-sig{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.2);font-family:" + F + ";font-size:.8125rem;color:#555}" +
     ".k-foot{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);max-width:560px;width:100%;margin:0 auto}" +

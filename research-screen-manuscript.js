@@ -5985,8 +5985,9 @@
         if (stPmid) idParts.push("PMID " + stPmid);
         if (stDoi) idParts.push("DOI " + stDoi);
         var rMetaSt = refMetaFor(stPmid, stDoi);
-        var yr = (mRec && mRec.year) ? String(mRec.year) : ((rMetaSt && rMetaSt.year) ? rMetaSt.year : "");
+        var yr = (mRec && mRec.year) ? String(mRec.year) : (stItem.year ? String(stItem.year) : ((rMetaSt && rMetaSt.year) ? rMetaSt.year : ""));
         var journal = resolveJournalName(mRec, stPmid, stDoi);
+        if (journal === "-" && stItem.journal) journal = String(stItem.journal);
         charEntries.push({
           order: resolveRefOrder(stPmid, stDoi, i),
           seq: i,
@@ -6132,6 +6133,14 @@
       var pEst = isRatio ? Math.exp(resObj.pooled.effect) : resObj.pooled.effect;
       var pLo = isRatio ? Math.exp(resObj.pooled.ciLower) : resObj.pooled.ciLower;
       var pHi = isRatio ? Math.exp(resObj.pooled.ciUpper) : resObj.pooled.ciUpper;
+      var predStr = "";
+      if (resObj.predictionInterval && resObj.predictionInterval.lower != null && resObj.predictionInterval.upper != null) {
+        var piLo = isRatio ? Math.exp(resObj.predictionInterval.lower) : resObj.predictionInterval.lower;
+        var piHi = isRatio ? Math.exp(resObj.predictionInterval.upper) : resObj.predictionInterval.upper;
+        if (isFinite(piLo) && isFinite(piHi)) {
+          predStr = "; 95% prediction interval " + Number(piLo).toFixed(2) + " to " + Number(piHi).toFixed(2);
+        }
+      }
       var i2Str = (resObj.heterogeneity && resObj.heterogeneity.i2 != null) ? Number(resObj.heterogeneity.i2).toFixed(1) : "0.0";
 
       figureSvgs.push({
@@ -6144,7 +6153,7 @@
         caption: "Forest plot of individual trial and pooled " + (MEASURE_NAMES[measure] || measure) +
           " (" + modelLabel + ", " + testLabel + " adjustment; k = " + kCount + ", " + measure + " " +
           Number(pEst).toFixed(2) + ", 95% CI " + Number(pLo).toFixed(2) + " to " + Number(pHi).toFixed(2) +
-          ", I2 = " + i2Str + "%)."
+          predStr + ", I2 = " + i2Str + "%)."
       });
 
       if (engine && typeof engine.funnel === "function" && typeof plots.funnelSvg === "function" && engStudies.length >= 2) {
@@ -6164,8 +6173,9 @@
           if (kFun >= 10 && typeof engine.egger === "function") {
             try {
               var eg = engine.egger({ measure: measure, model: modelCode, level: manObj.level || 0.95, studies: engStudies });
-              eggerText = " Egger regression test for funnel asymmetry: intercept = " + Number(eg.est).toFixed(3) +
-                " (t = " + Number(eg.t).toFixed(2) + ", df = " + eg.df + ", p " + formatApaP(eg.p) + ").";
+                var pEg = formatApaP(eg.p);
+                eggerText = " Egger regression test for funnel asymmetry: intercept = " + Number(eg.est).toFixed(3) +
+                " (t = " + Number(eg.t).toFixed(2) + ", df = " + eg.df + ", p " + (pEg.charAt(0) === "." ? ("= " + pEg) : pEg) + ").";
             } catch (eEg) {}
           }
           var funCap = kFun < 10
@@ -6183,6 +6193,81 @@
             caption: funCap
           });
         } catch (eFun) {}
+      }
+
+      if (data.includeSensitivity && engine && typeof engine.run === "function" && engStudies.length >= 2) {
+        try {
+          var sensSpecs = [
+            { name: "Fixed-effect (Inverse-Variance)", model: "fixed", test: "wald" },
+            { name: "Random-effects (DerSimonian-Laird)", model: "random_dl", test: "wald" },
+            { name: "Random-effects (REML, Wald)", model: "random_reml", test: "wald" },
+            { name: "Random-effects (REML + HKSJ)", model: "random_reml", test: "knha" }
+          ];
+          var sensRows = [];
+          var fmtEff = function (v) { return Number(isRatio ? Math.exp(v) : v).toFixed(3); };
+          for (var si2 = 0; si2 < sensSpecs.length; si2++) {
+            var sp = sensSpecs[si2];
+            if (sp.test === "knha" && engStudies.length < 3) continue;
+            var sFit = engine.run({ measure: measure, model: sp.model, test: sp.test, level: confLvl, studies: engStudies });
+            if (!sFit || !sFit.pooled) continue;
+            var sHet = sFit.heterogeneity || {};
+            var sPiTxt = "-";
+            if (sFit.predictionInterval && sFit.predictionInterval.lower != null && sFit.predictionInterval.upper != null) {
+              sPiTxt = fmtEff(sFit.predictionInterval.lower) + " to " + fmtEff(sFit.predictionInterval.upper);
+            }
+              var pHetS = formatApaP(sHet.p);
+              sensRows.push([
+              sp.name,
+              fmtEff(sFit.pooled.effect) + " (" + fmtEff(sFit.pooled.ciLower) + " to " + fmtEff(sFit.pooled.ciUpper) + ")",
+              sPiTxt,
+              "I2=" + Number(sHet.i2 || 0).toFixed(1) + "%, Q=" + Number(sHet.q || 0).toFixed(2) + " (p" + (pHetS.charAt(0) === "." ? ("=" + pHetS) : pHetS) + "), tau2=" + Number(sHet.tau2 || 0).toFixed(4)
+            ]);
+          }
+          var looRangeTxt = "";
+          if (engStudies.length >= 3 && typeof engine.leaveOneOut === "function") {
+            var looRows = engine.leaveOneOut({ measure: measure, model: modelCode, test: testCode, level: confLvl, studies: engStudies });
+            if (looRows && looRows.length) {
+              var lblById = {};
+              var minLoo = Infinity, maxLoo = -Infinity;
+              for (var li2 = 0; li2 < alignedStudies.length; li2++) lblById[alignedStudies[li2].id] = alignedStudies[li2].label;
+              for (var lj = 0; lj < looRows.length; lj++) {
+                var lv = isRatio ? Math.exp(looRows[lj].effect) : looRows[lj].effect;
+                if (isFinite(lv)) {
+                  if (lv < minLoo) minLoo = lv;
+                  if (lv > maxLoo) maxLoo = lv;
+                }
+                looRows[lj].label = lblById[looRows[lj].id] || looRows[lj].id;
+              }
+              if (isFinite(minLoo) && isFinite(maxLoo)) {
+                looRangeTxt = "Leave-one-out pooled " + measure + " range: " + minLoo.toFixed(3) + " to " + maxLoo.toFixed(3) + ".";
+              }
+              if (typeof plots.leaveOneOutSvg === "function") {
+                figureSvgs.push({
+                  id: "leave_one_out",
+                  svg: plots.leaveOneOutSvg(looRows, {
+                    theme: "light",
+                    measure: measure,
+                    title: "Leave-One-Out Sensitivity Analysis (" + modelLabel + ")",
+                    subtitle: "Each row shows pooled estimate and 95% CI after omitting that study",
+                    overall: resObj.pooled,
+                    labelMap: lblById
+                  }),
+                  caption: "Leave-one-out sensitivity plot omitting one study at a time (" + modelLabel + "). " + (looRangeTxt || "")
+                });
+              }
+            }
+          }
+          if (sensRows.length) {
+            tables.push({
+              id: "sensitivity",
+              caption: "Estimator robustness and sensitivity comparison across fixed-effect and random-effects models (" + measure + ").",
+              headers: ["Estimator / Model", "Pooled " + measure + " (95% CI)", "95% Prediction Interval", "Heterogeneity (I2, Q, tau2)"],
+              colWidths: [28, 25, 18, 29],
+              rows: sensRows,
+              footnotes: looRangeTxt ? [looRangeTxt] : []
+            });
+          }
+        } catch (eSens) {}
       }
     }
 
@@ -6413,6 +6498,101 @@
     return { tables: tables, figureSvgs: figureSvgs };
   }
 
+  function buildCaseReportDocxSpec(casefileInput, man) {
+    var tables = [];
+    var figureSvgs = [];
+    var cfScreen = SMD.screens && SMD.screens.casefile;
+    var cfObj = null;
+    if (Array.isArray(casefileInput)) {
+      for (var ci = 0; ci < casefileInput.length; ci++) {
+        var item = casefileInput[ci];
+        var val = (item && item.value) || item;
+        if (val && typeof val === "object" && (val.presenting || val.diagnosis || (val.investigations && val.investigations.length))) {
+          cfObj = val;
+          break;
+        }
+      }
+    } else if (casefileInput && typeof casefileInput === "object") {
+      cfObj = casefileInput.value || casefileInput;
+    }
+    if (!cfObj) return { tables: [], figureSvgs: [] };
+
+    var tlEntries = [];
+    if (cfScreen && typeof cfScreen.buildTimeline === "function") {
+      tlEntries = cfScreen.buildTimeline(cfObj) || [];
+    }
+    function phaseOfTl(txt) {
+      var low = String(txt || "").toLowerCase();
+      if (/^presenting complaint:/.test(low)) return "Presentation";
+      if (/^diagnosis:/.test(low)) return "Diagnosis";
+      if (/^treatment:/.test(low)) return "Intervention";
+      if (/^outcome:/.test(low)) return "Outcome";
+      if (/^follow-up:/.test(low)) return "Follow-up";
+      return "Investigation";
+    }
+    if (tlEntries.length) {
+      var tlRows = [];
+      for (var ti = 0; ti < tlEntries.length; ti++) {
+        var e = tlEntries[ti];
+        var when = (e.day != null ? ("Day " + e.day) : "Undated") + (e.date ? (" (" + e.date + ")") : "");
+        var cleanEvent = String(e.text || "").replace(/^(?:Presenting complaint|Diagnosis|Treatment|Outcome|Follow-up):\s*/i, "");
+        tlRows.push([when, phaseOfTl(e.text), cleanEvent]);
+      }
+      tables.push({
+        id: "case_timeline",
+        caption: "Clinical timeline of presentation, diagnostic workup, therapeutic interventions, and follow-up (CARE Item 7).",
+        headers: ["Timepoint", "CARE Phase", "Clinical Finding / Intervention / Outcome"],
+        colWidths: [19, 17, 64],
+        rows: tlRows,
+        footnotes: ["Day 0 anchored to initial clinical presentation; all patient-identifying fields removed."]
+      });
+    }
+    var invs = Array.isArray(cfObj.investigations) ? cfObj.investigations : [];
+    if (invs.length) {
+      var anchorMs = null;
+      if (cfObj.presentingDate && /^\d{4}-\d{2}-\d{2}$/.test(cfObj.presentingDate)) {
+        var pParts = cfObj.presentingDate.split("-");
+        anchorMs = Date.UTC(parseInt(pParts[0], 10), parseInt(pParts[1], 10) - 1, parseInt(pParts[2], 10));
+      }
+      var invRows = [];
+      for (var ii = 0; ii < invs.length; ii++) {
+        var iv = invs[ii] || {};
+        if (!iv.test && !iv.value) continue;
+        var dLbl = iv.date || "-";
+        if (iv.date && anchorMs != null && /^\d{4}-\d{2}-\d{2}$/.test(iv.date)) {
+          var ip = iv.date.split("-");
+          var ims = Date.UTC(parseInt(ip[0], 10), parseInt(ip[1], 10) - 1, parseInt(ip[2], 10));
+          var diffD = Math.round((ims - anchorMs) / 86400000);
+          dLbl = "Day " + diffD + " (" + iv.date + ")";
+        }
+        invRows.push([dLbl, String(iv.test || "-"), String(iv.value || "-"), String(iv.unit || "-")]);
+      }
+      if (invRows.length) {
+        tables.push({
+          id: "case_investigations",
+          caption: "Serial diagnostic investigations and laboratory progression (CARE Item 8).",
+          headers: ["Timepoint", "Investigation", "Finding / Value", "Unit"],
+          colWidths: [20, 26, 40, 14],
+          rows: invRows,
+          footnotes: ["Serial measurements verified against source clinical record."]
+        });
+      }
+    }
+    if (tlEntries.length && cfScreen && typeof cfScreen.buildTimelineSvg === "function") {
+      var tlSvg = cfScreen.buildTimelineSvg(cfObj, {
+        title: ((man && man.title) ? "Clinical Course Timeline" : "Clinical Timeline (CARE Summary)")
+      });
+      if (tlSvg) {
+        figureSvgs.push({
+          id: "care_timeline",
+          svg: tlSvg,
+          caption: "Chronological CARE clinical timeline illustrating symptom onset, diagnostic evaluation, treatment milestones, and recovery."
+        });
+      }
+    }
+    return { tables: tables, figureSvgs: figureSvgs };
+  }
+
   function withTimeout(promise, ms, fallbackVal) {
     return new Promise(function (resolve) {
       var done = false;
@@ -6615,16 +6795,68 @@
           return { tables: [], figures: figs.concat(savedImages) };
         });
       }
-      if (isPrimaryStudyType(proj) || isCaseProject(proj) || !SMD.api || typeof SMD.api.request !== "function") {
+      if (isCaseProject(proj)) {
+        var readCfP = Promise.resolve((man && man._casefile) ? [man._casefile] : []);
+        if (G.RMDStore && typeof G.RMDStore.list === "function") {
+          readCfP = withTimeout(
+            G.RMDStore.list(localPid, "casefile").then(function (recs) {
+              if (recs && recs.length) return recs;
+              if (mpid && mpid !== localPid) return G.RMDStore.list(mpid, "casefile");
+              return (man && man._casefile) ? [man._casefile] : [];
+            }),
+            2000,
+            (man && man._casefile) ? [man._casefile] : []
+          );
+        }
+        return readCfP.then(function (cfRecs) {
+          var crSpec = buildCaseReportDocxSpec(cfRecs, man);
+          var combinedCrFigs = flowFigs.concat(crSpec.figureSvgs || []);
+          return rasterizeFigures(combinedCrFigs).then(function (figs) {
+            return { tables: crSpec.tables || [], figures: figs.concat(savedImages) };
+          });
+        });
+      }
+      if (isPrimaryStudyType(proj)) {
         return { tables: [], figures: savedImages };
       }
 
-      var base = "/v1/projects/" + encodeURIComponent(mpid);
       var store = SMD.store;
       var storeState = store ? store.getState() : null;
       var localStudies = (store && typeof store.getStudies === "function") ? (store.getStudies(st.projectId) || []) : [];
       var localRuns = (storeState && storeState.runs && storeState.runs[st.projectId]) || [];
       var existingServerRuns = st.serverRuns[st.projectId] || [];
+      var localGradeOutcomes = {};
+      try {
+        var rawGrade = G.localStorage && G.localStorage.getItem("smd_research_grade_v1");
+        var gradeMap = rawGrade ? JSON.parse(rawGrade) : null;
+        var gp = (gradeMap && (gradeMap[localPid] || gradeMap[mpid])) || null;
+        if (gp && gp.outcomes) localGradeOutcomes = gp.outcomes;
+      } catch (e) {}
+
+      if (!SMD.api || typeof SMD.api.request !== "function") {
+        var offlinePrisma = (man && man._prisma) || null;
+        var offlineRecs = (man && Array.isArray(man._includedRecords)) ? man._includedRecords : [];
+        var offlineRob = (man && Array.isArray(man._robAssessments)) ? man._robAssessments : [];
+        var offlineSpec = buildSrDocxSpec({
+          prisma: offlinePrisma,
+          reasons: (man && man._reasons) || [],
+          studies: localStudies,
+          includedRecords: offlineRecs,
+          searches: (man && man._searches) || [],
+          references: man ? orderedReferences(man) : [],
+          robAssessments: offlineRob,
+          robTool: "rob2",
+          runs: localRuns,
+          gradeServerRows: (man && man._gradeServerRows) || [],
+          localGradeOutcomes: localGradeOutcomes,
+          includeSensitivity: true
+        });
+        return rasterizeFigures(flowFigs.concat(offlineSpec.figureSvgs || [])).then(function (figs) {
+          return { tables: offlineSpec.tables || [], figures: figs.concat(savedImages) };
+        });
+      }
+
+      var base = "/v1/projects/" + encodeURIComponent(mpid);
 
       var pPrisma = withTimeout(SMD.api.request("GET", base + "/prisma").then(function (r) { return r && r.prisma ? r.prisma : null; }, function () { return null; }), 4000, null);
       var pReasons = withTimeout(SMD.api.request("GET", base + "/exclusion-reasons").then(function (r) { return (r && r.reasons) || []; }, function () { return []; }), 4000, []);
@@ -6664,14 +6896,6 @@
         mergedRuns.sort(function (a, b) {
           return (Number(b && b.createdTs) || 0) - (Number(a && a.createdTs) || 0);
         });
-
-        var localGradeOutcomes = {};
-        try {
-          var rawGrade = G.localStorage && G.localStorage.getItem("smd_research_grade_v1");
-          var gradeMap = rawGrade ? JSON.parse(rawGrade) : null;
-          var gp = (gradeMap && (gradeMap[localPid] || gradeMap[mpid])) || null;
-          if (gp && gp.outcomes) localGradeOutcomes = gp.outcomes;
-        } catch (e) {}
 
         var robCandidates = mergedStudies.slice(0, 30);
         var robPromises = [];
@@ -6720,7 +6944,8 @@
             robTool: "rob2",
             runs: mergedRuns,
             gradeServerRows: gradeRows,
-            localGradeOutcomes: localGradeOutcomes
+            localGradeOutcomes: localGradeOutcomes,
+            includeSensitivity: true
           });
           return rasterizeFigures(srSpec.figureSvgs).then(function (figs) {
             return { tables: srSpec.tables || [], figures: figs };
@@ -6785,7 +7010,7 @@
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
-    var artType = (activeOpt && activeOpt.articleType) || (activeProj && activeProj.studyType) || "";
+    var artType = (man && man.articleType) || (extras && extras.articleType) || (activeOpt && activeOpt.articleType) || (activeProj && activeProj.studyType) || "";
     var runHead = String(fullTitle || "").replace(/\s+/g, " ").trim();
     if (runHead.length > 52) runHead = runHead.slice(0, 49).replace(/\s+\S*$/, "") + "...";
     var fmObj = {
@@ -6797,6 +7022,8 @@
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
+      coverPage: extras.coverPage || (man && man.coverPage) || null,
+      keyPoints: extras.keyPoints || (man && man.keyPoints) || null,
       tables: filteredExtrasTables,
       figures: extras.figures || [],
       references: refsOut
@@ -9042,6 +9269,7 @@
     _exportDocx: function (c) { return exportDocx(c, false); },
     _exportPdf: function (c) { return exportDocx(c, true); },
     _buildSrDocxSpec: buildSrDocxSpec,
+    _buildCaseReportDocxSpec: buildCaseReportDocxSpec,
     _svgToPngBytes: svgToPngBytes,
     _collectDocxExtras: collectDocxExtras,
     _summarizeMasterChartMeta: summarizeMasterChartMeta,

@@ -36,9 +36,9 @@ export const AI_MODULES = {
   prep_qgen:   { id: "prep_qgen",   label: "PrepNucleus MaiK modules", group: "PrepNucleus", daily: 60, provider: "anthropic" }, // "Create a module with MaiK" (Claude). Unit = requests (one round = generate + verify). The real student limits are in _prep-qgen.js (modules a day, questions a module, daily USD breaker); this is the per-user backstop. env AI_LIMIT_PREP_QGEN / admin KV override.
   prep_tutor:  { id: "prep_tutor",  label: "PrepNucleus Ask MaiK", group: "PrepNucleus", daily: 0, provider: "vertex" }, // Ask MaiK online. daily 0 = unlimited ON PURPOSE: the owner meters it by the student's MaiK Token balance (gateAndCount + AI_COST_CAP_ON), not a count cap.
 };
-import { costCapOn, dailyCostCap, checkCostCap } from "./_credits.js";
+import { costCapOn, dailyCostCap, checkCostCap, resolveCostCapRole } from "./_credits.js";
 import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
-import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey } from "./_counters.js";   // atomic D1 rollups (T53)
+import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey, readMediumSpeed } from "./_counters.js";   // atomic D1 rollups (T53)
 export function isAiModule(m) { return Object.prototype.hasOwnProperty.call(AI_MODULES, m); }
 // Are the per-module daily caps actually being ENFORCED right now? (See checkModuleQuota: at launch
 // they are not.) Exported so the doctor's dashboard can stop drawing "27 / 50" bars for a limit that
@@ -99,12 +99,50 @@ export const MODEL_RATES = {
   // Google's named replacement for 2.5-flash. $0.75 / $3.75 through 2026-12-31, then $1.50 / $7.50 from
   // 2027-01-01 (Gemini API pricing page, read 2026-10-05): update these figures on that date.
   "gemini-3.6-flash":       { in: 0.072, out: 0.360 },
+  // Gemini 3.8 Flash (ai.google.dev/gemini-api/docs/pricing & cloud.google.com/vertex-ai/generative-ai/pricing,
+  // verified 2026-12-09; Vertex model list id "gemini-3.8-flash"):
+  //   - Introductory price through 2026-12-31: $0.75 in / $3.75 out per 1M tokens -> 0.072 / 0.360 INR per 1k (Rs 96/USD).
+  //   - Standard price starting 2027-01-01:     $1.50 in / $7.50 out per 1M tokens -> 0.144 / 0.720 INR per 1k (Rs 96/USD).
+  // Post-2026 increase is enforced automatically via MODEL_RATE_CHANGES below so metering stays real.
+  "gemini-3.8-flash":       { in: 0.072, out: 0.360 },
+  // Gemini 3 Flash Preview: $0.50 in / $3.00 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: cloud.google.com/vertex-ai/generative-ai/pricing & ai.google.dev/gemini-api/docs/pricing (2026-12-09).
+  "gemini-3-flash-preview": { in: 0.048, out: 0.288 },
+  // Runware GPT-6 Luna: $0.10 in / $0.50 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: functions/_runware.js header comment & runware.ai pricing (verified 2026-12-09).
+  "openai:gpt@6-luna":      { in: 0.0096, out: 0.048 },
+  // Runware DeepSeek V4.1 Flash: $0.15 in / $0.60 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: runware.ai/models/deepseek-v4-1-flash-1017 (read 2026-12-10).
+  "deepseek:v4.1@flash-1017": { in: 0.0144, out: 0.0576 },
+  // Runware DeepSeek V4 Flash 0731: $0.076 in / $0.153 out per 1M tokens at Rs 96/USD.
+  // Source: runware.ai/models/deepseek-v4-flash and runware.ai/baseten-alternative (read 2026-12-10).
+  "deepseek:v4@flash":        { in: 0.0073, out: 0.0147 },
+};
+// Dated price changes (effective YYYY-MM-DD UTC, matching MODEL_RETIRES / today()).
+// Keeps metering real when introductory pricing expires without requiring a manual code update.
+export const MODEL_RATE_CHANGES = {
+  "gemini-3.8-flash": [
+    { from: "2027-01-01", in: 0.144, out: 0.720 }, // $1.50 in / $7.50 out per 1M starting 2027-01-01 (Rs 96/USD)
+  ],
 };
 const DEFAULT_RATE = { in: 0.024, out: 0.144 };             // = gemini-3.1-flash-lite (the default model)
-export function modelRate(env, model) {
+export function baseModelRate(model, now) {
+  const base = MODEL_RATES[model];
+  if (!base) return null;
+  let rate = { in: base.in, out: base.out };
+  const changes = MODEL_RATE_CHANGES[model];
+  if (Array.isArray(changes) && changes.length) {
+    const day = today(now);
+    for (const c of changes) {
+      if (c && c.from && day >= c.from) rate = { in: c.in, out: c.out };
+    }
+  }
+  return rate;
+}
+export function modelRate(env, model, now) {
   const up = "AI_RATE_" + String(model || "").toUpperCase().replace(/[^A-Z0-9]/g, "_");
   const rin = env && Number(env[up + "_IN"]), rout = env && Number(env[up + "_OUT"]);
-  const base = MODEL_RATES[model] || DEFAULT_RATE;
+  const base = baseModelRate(model, now) || DEFAULT_RATE;
   return { in: Number.isFinite(rin) && rin >= 0 ? rin : base.in, out: Number.isFinite(rout) && rout >= 0 ? rout : base.out };
 }
 // Is this model's price a real published rate, or our own estimate? A doctor's rate card may only
@@ -120,8 +158,8 @@ export function rateConfirmed(env, model) {
   return Number.isFinite(rin) && rin >= 0 && Number.isFinite(rout) && rout >= 0;
 }
 // extras: { images, audioSeconds } — flat add-ons (image/audio cost, env-overridable).
-export function estCostInr(env, model, inTok, outTok, extras) {
-  const r = modelRate(env, model);
+export function estCostInr(env, model, inTok, outTok, extras, now) {
+  const r = modelRate(env, model, now);
   let cost = (Math.max(0, inTok | 0) / 1000) * r.in + (Math.max(0, outTok | 0) / 1000) * r.out;
   const perImg = (env && Number(env.AI_COST_PER_IMAGE_INR)) || 0.35;
   // Vertex gemini-2.5-flash: 32 audio tokens per second (ai.google.dev/gemini-api/docs/audio) at $1.00
@@ -154,9 +192,20 @@ export const MODEL_RETIRES = {
 function today(now) { return new Date(now == null ? Date.now() : now).toISOString().slice(0, 10); }
 export function isRetiring(model) { return Object.prototype.hasOwnProperty.call(MODEL_RETIRES, String(model || "")); }
 export function isRetired(model, now) { return isRetiring(model) && today(now) >= MODEL_RETIRES[model]; }
-// Models the console may select today (priced and not yet shut down).
-export function allowedModels(now) { return Object.keys(MODEL_RATES).filter((m) => !isRetired(m, now)); }
-export const ALLOWED_MODELS = Object.keys(MODEL_RATES).filter((m) => !isRetiring(m));
+// Models the console may select today (priced Gemini models not yet shut down).
+// Non-Gemini AIR ids (e.g. Runware "openai:gpt@6-luna") sit in MODEL_RATES for metering/costing,
+// but stay excluded from Gemini-only envModel() / console override selection.
+export function allowedModels(now) { return Object.keys(MODEL_RATES).filter((m) => m.indexOf(":") < 0 && !isRetired(m, now)); }
+export const ALLOWED_MODELS = Object.keys(MODEL_RATES).filter((m) => m.indexOf(":") < 0 && !isRetiring(m));
+// Cheapest non-retired Gemini model in MODEL_RATES (ranked by output+input cost, output-first).
+export function cheapestGeminiModel(now) {
+  const candidates = Object.keys(MODEL_RATES).filter((m) => m.indexOf("gemini") === 0 && !isRetired(m, now));
+  candidates.sort((a, b) => {
+    const ra = baseModelRate(a, now) || DEFAULT_RATE, rb = baseModelRate(b, now) || DEFAULT_RATE;
+    return (ra.in + ra.out) - (rb.in + rb.out) || ra.out - rb.out || ra.in - rb.in;
+  });
+  return candidates[0] || MODEL_HARD_DEFAULT;
+}
 // One rule for every env model knob (GEMINI_MODEL, MAIK_ROUTER_MODEL, VISION_MODEL, UPDATES_MODEL, ...):
 // a priced, non-retiring model is used as set; anything else (unset, unknown, retiring) gets `fallback`.
 export function envModel(value, fallback) {
@@ -256,6 +305,12 @@ export function scribeCaps(env) {
 export const SCRIBE_CALL_SEC = { assessment: 0, "opd-scribe": 45, translate: 15 };
 export const SCRIBE_SEC_MAX_CALL = 300;
 export function isScribeKind(kind) { return Object.prototype.hasOwnProperty.call(SCRIBE_CALL_SEC, kind); }
+/* Kinds metered on the dedicated daily scribe counter (_usage.js type "scribe", env SCRIBE_DAILY)
+ * instead of the 10/day OCR cap: every Scribe refine kind plus the MaiK Ask per-turn kinds
+ * (next question + extraction). Image/report extraction kinds stay on "ocr". */
+export function isScribeDailyKind(kind) {
+  return isScribeKind(kind) || kind === "maik-ask-next" || kind === "maik-ask-extract";
+}
 export function scribeChargeSec(kind, sec) {
   if (!isScribeKind(kind)) return 0;
   const n = Number(sec);
@@ -555,7 +610,7 @@ export async function poolKeyFor(store, doctorId) {
 /* deferRecord (optional, T36): check the cap now but DON'T count yet. The result carries commit(), which
  * the caller runs only once an answer was actually generated, so a cache hit or a failed generation
  * never uses up one of the doctor's daily questions. The cap check itself is unchanged. */
-export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord) {
+export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord, uid) {
   const _t = { t0: Date.now() };
   const [, pooled] = await Promise.all([
     warmBillingCfg(store).catch(function () {}),           // live enforce/cost-cap flags (cached 30s)
@@ -569,7 +624,8 @@ export async function gateAndCount(env, store, moduleId, doctorId, subscription,
   if (!q.ok && !ownerExempt) return q;                     // at the per-module daily cap → block
   // Per-user daily AI-COST cap (rupees), then prepaid credits. Inert unless AI_COST_CAP_ON=1.
   if (costCapOn(env) && !ownerExempt) {
-    const cap = await dailyCostCap(env, store, email, null);   // role-based cap wired in Phase 4
+    const capRole = uid ? await resolveCostCapRole(env, store, uid, now) : null;
+    const cap = await dailyCostCap(env, store, email, capRole);
     const cc = await checkCostCap(env, store, doctorId, cap, now);
     if (!cc.ok) return cc;                                 // { ok:false, reason:"ai-cost-cap", resetAt, ... }
   }
@@ -625,6 +681,7 @@ export async function globalUsageReport(env, store, now) {
     const abuseThreshold = await getAbuseThreshold(store, env);
     out.watchlist = out.topDoctors.filter((d) => d.req >= abuseThreshold).slice(0, 10);
     out.abuseThreshold = abuseThreshold;
+    out.mediumSpeed = await readMediumSpeed(env, store, day);
   } catch (e) {}
   return out;
 }

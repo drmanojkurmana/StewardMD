@@ -62,7 +62,7 @@
      tools: the persona's own modules first, in the order they should meet them. */
   var FAMILY = {
     student: { story: "p_student", demo: "student", name: "MBBS student",
-      tools: ["prep", "clinix", "kxlearn", "atlas", "kardia", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
+      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
     intern: { story: "p_intern", demo: "intern", name: "Intern",
       tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
@@ -101,7 +101,7 @@
 
   // A specialty's own module goes first (or right after the family's first).
   var SPEC_FIRST = {
-    "Cardiology": ["kardia", "kardiox"], "Paediatric Cardiology": ["kardia"],
+    "Cardiology": ["kxlearn", "kardiox"], "Paediatric Cardiology": ["kxlearn"],
     "Dermatology, Venereology & Leprosy": ["sknx"],
     "Medical Oncology": ["oncohome", "staging", "oncotree"], "Radiation Oncology": ["oncohome", "staging"], "Surgical Oncology": ["surgx", "staging", "oncohome"],
     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],
@@ -136,18 +136,18 @@
   /* Pro, honestly: only features that are paid in the app today (onboard-v2.js BUDGET "P" items), worded for the
      persona. plan: the tier preselected (pro-paywall.js ids). */
   var L = { cloud: "Cloud MaiK answers for a second check on your cases", sync: "Your cases on your phone and iPad",
-    reads: "Imaging reads on chest X-rays and ECGs", scribe: "MaiK Scribe drafts your discharge summaries",
+    scribe: "MaiK Scribe drafts your discharge summaries",
     scribeOt: "MaiK Scribe turns your spoken notes into a written note", scribeOpd: "MaiK Scribe drafts your OPD notes",
     docs: "Certificates, consent and referral letters ready to sign", opd: "OPD Queue and EMR for your clinic",
     fc: "FollowCare reminders for your patients", rx: "Prescription pad and RxChoice", explain: "MaiK explanations on every question",
     logbook: "Your NMC PG eLogbook" };
   // The paid feature (onboard-v2.js BUDGET, marked "P") behind each line; the test checks every one, so no line is a new promise.
-  var FEATURE = { cloud: "MaiK cloud answers", sync: "Case sync on phone and iPad", reads: "Imaging reads: ThoreX and KardiQ X",
+  var FEATURE = { cloud: "MaiK cloud answers", sync: "Case sync on phone and iPad",
     scribe: "MaiK Scribe", scribeOt: "MaiK Scribe", scribeOpd: "MaiK Scribe for OPD notes", docs: "Clinical Documents",
     opd: "OPD Queue and EMR", fc: "FollowCare", rx: "Prescription pad and RxChoice", explain: "MaiK explanations", logbook: "NMC PG eLogbook" };
   var PRO = {
     student: [L.explain, L.cloud, L.sync], intern: [L.explain, L.cloud, L.sync],
-    medicine: [L.cloud, L.reads, L.scribe], icu: [L.cloud, L.reads, L.sync],
+    medicine: [L.cloud, L.scribe, L.sync], icu: [L.cloud, L.scribe, L.sync],
     surgery: [L.scribeOt, L.docs, L.sync], eye: [L.cloud, L.docs, L.sync],
     anaes: [L.cloud, L.sync, L.scribe], obg: [L.cloud, L.docs, L.sync],
     paeds: [L.cloud, L.sync, L.scribe], desk: [L.cloud, L.sync, L.docs], mo: [L.docs, L.cloud, L.sync], clinic: [L.opd, L.fc, L.scribeOpd]

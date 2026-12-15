@@ -2024,14 +2024,11 @@
   function quickChip(id, label, icon, on) {
     return '<button type="button" class="cbl-quickchip cbl-toggle' + (on ? " on" : "") + '" data-act="setting-toggle" data-id="' + id + '" aria-pressed="' + !!on + '"><span class="cbl-quickicon" aria-hidden="true">' + (ICONS[icon] || "") + '</span><span class="cbl-quicklabel">' + esc(label) + '</span><span class="cbl-quickdot" aria-hidden="true"></span></button>';
   }
-  function settingsTabView() {
-    var pref = prefGet() || { voice: true, metronome: true, lowAlert: true, training: false, compressionRate: 110, cycleMin: 2, headsUpSec: 30, autoResumeSec: 6, rhythmPictures: true, voiceSpeed: 100, breathCue: true, epiIntervalMin: 4, showAmio: true, showLido: true, shockSplit: false, shockWaveform: "biphasic", time24: true };
+  function settingsGridParts(pref) {
     var PrefsApi = (typeof window !== "undefined" && window.CodeBluePrefs) || null;
     var results = settingsQuery ? (PrefsApi && PrefsApi.searchSettings ? PrefsApi.searchSettings(settingsQuery) : localSearchSettings(settingsQuery)) : null;
-    var quick = '<div class="cbl-quick" data-state="quick-toggles">' + quickChip("voice", "Voice", "sound", pref.voice) + quickChip("metronome", "Metronome", "rhythm", pref.metronome) + quickChip("lowAlert", "Low alert", "sound", pref.lowAlert) + quickChip("training", "Training", "check", pref.training) + "</div>";
-    var searchHtml = '<div class="cbl-searchwrap"><span class="cbl-searchicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input id="cblSettingsSearch" class="cbl-input cbl-searchinput" type="search" placeholder="Search settings" aria-label="Search settings" value="' + esc(settingsQuery) + '" data-settings-search /></div>';
-    var navBody, detailBody;
     var emptyDetail = '<div class="cbl-setempty" data-state="settings-empty"><span class="cbl-setemptyicon" aria-hidden="true">' + ICONS.gear + '</span><p>Choose a group</p></div>';
+    var navBody, detailBody;
     if (results) {
       navBody = '<div data-state="settings-results">' + (results.length ? results.map(function (s) { return '<button type="button" class="cbl-setrowbtn cbl-resultrow" data-act="settings-group" data-group="' + esc(s.group) + '"><span class="cbl-resultlabel">' + markMatch(s.label, settingsQuery) + '</span><span class="cbl-setgroup">' + esc(s.group) + "</span></button>"; }).join("") : calmEmpty("settings-no-results", "search", "No settings match that search.")) + "</div>";
       detailBody = settingsGroup ? settingsDetail(settingsGroup, pref) : emptyDetail;
@@ -2040,9 +2037,27 @@
         '<button type="button" class="cbl-btn cbl-resetbtn" data-act="settings-reset">Reset settings</button>';
       detailBody = settingsGroup ? settingsDetail(settingsGroup, pref) : emptyDetail;
     }
+    return { navBody: navBody, detailBody: detailBody };
+  }
+  function updateSettingsGridInPlace() {
+    if (!rootEl) return false;
+    var rootBox = rootEl.querySelector(".cbl-setroot"), paneBox = rootEl.querySelector(".cbl-setpane"), wrap = rootEl.querySelector(".cbl-settings");
+    if (!rootBox || !paneBox || !wrap) return false;
+    var pref = prefGet() || { voice: true, metronome: true, lowAlert: true, training: false, compressionRate: 110, cycleMin: 2, headsUpSec: 30, autoResumeSec: 6, rhythmPictures: true, voiceSpeed: 100, breathCue: true, epiIntervalMin: 4, showAmio: true, showLido: true, shockSplit: false, shockWaveform: "biphasic", time24: true };
+    var parts = settingsGridParts(pref);
+    wrap.classList.toggle("has-detail", !!settingsGroup);
+    rootBox.innerHTML = parts.navBody;
+    paneBox.innerHTML = parts.detailBody;
+    return true;
+  }
+  function settingsTabView() {
+    var pref = prefGet() || { voice: true, metronome: true, lowAlert: true, training: false, compressionRate: 110, cycleMin: 2, headsUpSec: 30, autoResumeSec: 6, rhythmPictures: true, voiceSpeed: 100, breathCue: true, epiIntervalMin: 4, showAmio: true, showLido: true, shockSplit: false, shockWaveform: "biphasic", time24: true };
+    var quick = '<div class="cbl-quick" data-state="quick-toggles">' + quickChip("voice", "Voice", "sound", pref.voice) + quickChip("metronome", "Metronome", "rhythm", pref.metronome) + quickChip("lowAlert", "Low alert", "sound", pref.lowAlert) + quickChip("training", "Training", "check", pref.training) + "</div>";
+    var searchHtml = '<div class="cbl-searchwrap"><span class="cbl-searchicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input id="cblSettingsSearch" class="cbl-input cbl-searchinput" type="search" placeholder="Search settings" aria-label="Search settings" value="' + esc(settingsQuery) + '" data-settings-search /></div>';
+    var parts = settingsGridParts(pref);
     return '<div class="cbl-tabpad cbl-settings' + (settingsGroup ? " has-detail" : "") + '" data-tabpanel="settings" role="tabpanel" aria-label="Settings">' +
       "<h2 class='cbl-h'>Settings</h2>" + searchHtml + quick +
-      '<div class="cbl-settings-grid"><div class="cbl-setroot">' + navBody + '</div><div class="cbl-setpane">' + detailBody + "</div></div>" +
+      '<div class="cbl-settings-grid"><div class="cbl-setroot">' + parts.navBody + '</div><div class="cbl-setpane">' + parts.detailBody + "</div></div>" +
       linkRowView("run") +
       '<p class="cbl-note">Stored on this device only. Training runs never write anywhere.</p></div>';
   }
@@ -2891,8 +2906,8 @@
         var SheetApi = (typeof window !== "undefined" && window.CodeBlueSheet) || null;
         var dtext = SheetApi && SheetApi.renderText ? SheetApi.renderText(SheetApi.parsePayload(dpayload)) : JSON.stringify(dpayload);
         var nav2 = (typeof navigator !== "undefined") ? navigator : {};
-        if (typeof nav2.share === "function") nav2.share({ text: dtext });
-        else if (nav2.clipboard && nav2.clipboard.writeText) nav2.clipboard.writeText(dtext);
+        if (typeof nav2.share === "function") { try { typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.light(); } catch (e0) {} nav2.share({ text: dtext }); }
+        else if (nav2.clipboard && nav2.clipboard.writeText) nav2.clipboard.writeText(dtext).then(function () { try { typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
       } catch (eShare) {}
       return;
     }
@@ -2923,8 +2938,10 @@
         var t = e.target; if (!t || !t.hasAttribute) return;
         if (t.hasAttribute("data-settings-search")) {
           settingsQuery = String(t.value || ""); settingsGroup = null;
-          var val = t.value, pos = t.selectionStart; render();
-          var again = rootEl.querySelector("[data-settings-search]"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (eS) {} }
+          if (!updateSettingsGridInPlace()) {
+            var pos = t.selectionStart; render();
+            var again = rootEl.querySelector("[data-settings-search]"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (eS) {} }
+          }
         }
         if (t.getAttribute && t.getAttribute("data-setting")) { var p2 = {}; p2[t.getAttribute("data-setting")] = Number(t.value); prefSet(p2); }
       });
@@ -2943,8 +2960,10 @@
         }
         if (t.hasAttribute && t.hasAttribute("data-settings-search")) {
           settingsQuery = String(t.value || ""); settingsGroup = null;
-          var pos = t.selectionStart; render();
-          var again = rootEl.querySelector("[data-settings-search]"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (eS) {} }
+          if (!updateSettingsGridInPlace()) {
+            var pos = t.selectionStart; render();
+            var again = rootEl.querySelector("[data-settings-search]"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (eS) {} }
+          }
           return;
         }
         var field = t.getAttribute("data-scene");

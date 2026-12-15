@@ -638,3 +638,20 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - Numbers (Playwright, 4x CPU, 20 conversations / 3.3 MB): localStorage use 3.3 MB -> 0; store ready in the
   background at 4.1-4.5 s after navigation (app boot dominates; nothing waits on it); opening a conversation 32-94 ms
   (async IDB read) vs under 1 ms from localStorage; 8 MB of history saves and reloads (localStorage throws at that size).
+
+## Zero-cost grounding check ([[FreeCheck]], owner decision 2026-12-09, ships ON)
+- Replaced dead `env.AI` reranker and embedding check in `functions/api/ai/[[path]].js` with synchronous `lexicalRank` and pure-JS `freeCheckAnswer` (`kb/ai/maik-freecheck.js` + `kb/ai/maik-freecheck-data.js`, < 5 ms for 2,000 words).
+- `reasoning.js` passes `unsupported` from `/explain` JSON and SSE `done` events (native XHR and ReadableStream). `home.js` (`maikRenderAnswer` and `Know more` detail) and `reasoning.js` (`maikCompose`) show one quiet `.maik-verify.maik-freecheck` line: `Not found in the cited sources: <items>. Check before use.` Never blocks or rewrites the answer.
+- Kill switches: client `smd_maik_freecheck="0"` (`?freecheck=0`), server `MAIK_FREECHECK="0"` / `MAIK_VERIFY="0"`. Tests: `test/maik-freecheck.test.mjs`, `test/run-maik-freecheck-ui.mjs`.
+
+## Answer effort tiers ([[MaiK Effort Tiers]], owner decision 2026-12-09, ships ON)
+- Three-way effort control (`#maikEffortBar`: `Low` / `Medium` / `High`) in `.maik-cmp` (`home.js`, `maik-polish.css`), synced with `#maikLen` / `depth` (`brief` -> Low = Runware `openai:gpt@6-luna`, `normal` -> Medium = `gemini-3.1-flash-lite`, `detailed` -> High = `gemini-3.8-flash`).
+- High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily Detailed limit (2 per day) reached. Answered as Balanced.`).
+- Kill switches: client `smd_maik_aitiers="0"` (`?aitiers=0`), server `MAIK_EFFORT_TIERS="0"`. Tests: `test/ai-effort-tiers.test.mjs`, `test/maik-effort-tiers-client.test.mjs`, `test/run-maik-effort-tiers-ui.mjs`.
+
+## Rust book search on Android (2026-12-13)
+- `local-plugins/capacitor-maik-book/android/`: Java plugin `MaikBook` (same JS surface as iOS: open/search/rows/openVec/vecSearch/close, results as `{json}`) over JNI exports in `rust/maik-book/src/android.rs` (feature `jni`). Registered in `MainActivity` and the capacitor gradle files.
+- `libmaik_book.so` (arm64-v8a, armeabi-v7a, x86_64, 16 KB pages) is COMMITTED in the plugin's `jniLibs`, built by `.github/workflows/maik-book-android.yml` (runner NDK, `scripts/build-maik-book-android.sh`) on push to a claude/ branch or by hand; the container has no NDK.
+- `kb/ai/maik-lite-kb-store.js`: `NATIVE` on Android only when the plugin exists (new Android build). Old Android builds keep the WebView book. A Rust open failure on Android falls back to the WebView build for that session; a library that cannot load sets `smd_maik_book_native_off`="1" for good. `smd_maik_book_native_android`="0" switches it off. iOS unchanged.
+- Native code: reaches phones only with a new Android app build, not OTA. Tests: `test/maik-book-android-jni.test.mjs` (real Java class on a desktop JVM vs JS Book and the iOS C path), `test/maik-kb-guide1.test.mjs` (selection + fallback). Not yet run on a real Android phone.
+

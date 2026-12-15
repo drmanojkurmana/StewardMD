@@ -124,15 +124,16 @@ for (const [name, count] of Object.entries(DECKS)) {
   ok("no Ophthalmós file here that the module does not ship" + (extra.length ? ": " + extra.slice(0, 5).join(", ") : ""), extra.length === 0);
 }
 
-// Explore (ophthalmos-explore.js / .css) loads right after Learn; every Ophthalmós tag carries the oph14 token.
+// Explore (ophthalmos-explore.js / .css) loads right after Learn; every Ophthalmós tag carries the oph16 token.
 {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   const learnJs = html.indexOf("/ophthalmos-learn.js"), exJs = html.indexOf("/ophthalmos-explore.js");
   const learnCss = html.indexOf("/ophthalmos-learn.css"), exCss = html.indexOf("/ophthalmos-explore.css");
-  ok("index.html loads ophthalmos-explore.js right after ophthalmos-learn.js", exJs > learnJs && learnJs > 0 && html.indexOf("<script", learnJs) === html.lastIndexOf("<script", exJs));
+  ok("index.html loads ophthalmos-explore.js right after ophthalmos-learn.js", exJs > learnJs && learnJs > 0 && html.slice(learnJs, exJs).split(".js?v=").length === 2); // nothing loads between them (tag or smd_lazy_boot entry)
   ok("index.html loads ophthalmos-explore.css after ophthalmos-learn.css", exCss > learnCss && learnCss > 0);
   const tags = [...html.matchAll(/\/ophthalmos[\w-]*\.(?:js|css)\?v=([\w.-]+)/g)];
-  ok("every Ophthalmós tag in index.html is ?v=oph14 (" + tags.length + " tags)", tags.length === 22 && tags.every((m) => m[1] === "oph14"));
+  // All tags share oph16-and2 (Android touch-action fix bumped the shared token, 2026-12-15).
+  ok("every Ophthalmós tag in index.html is ?v=oph16 (" + tags.length + " tags)", tags.length === 22 && tags.every((m) => m[1] === "oph16-and2"));
 }
 
 // Learn loads lessons on open: index.json carries a summary for every listed lesson (title, minutes, picture).

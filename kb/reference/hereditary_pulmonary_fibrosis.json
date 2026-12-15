@@ -1,7 +1,7 @@
 {
   "id": "hereditary_pulmonary_fibrosis",
   "name": "Hereditary/familial pulmonary fibrosis",
-  "hyTerms": ["type II pneumocytes","telomere maintenance genes","critically short telomeres","TERT, TERC, RTEL1, PARN","SFTPC, SFTPA2","early greying of hair","unexplained cytopenias","cryptogenic liver disease","autosomal dominant with incomplete penetrance","usual interstitial pneumonia pattern","Telomere length measurement in blood leucocytes","Full blood count","pirfenidone or nintedanib","antifibrotic therapy","pulmonary rehabilitation","lung transplantation assessment","interstitial lung disease multidisciplinary team","Chronic hypersensitivity pneumonitis","Sporadic idiopathic pulmonary fibrosis","acute exacerbation of fibrosis","bone marrow failure","Cryptogenic cirrhosis"],
+  "hyTerms": ["type II pneumocytes","telomere maintenance genes","critically short telomeres","TERT, TERC, RTEL1, PARN","SFTPC, SFTPA2","early greying of hair","unexplained cytopenias","cryptogenic liver disease","autosomal dominant with incomplete penetrance","usual interstitial pneumonia pattern","Telomere length measurement in blood leucocytes","Full blood count","pirfenidone, nintedanib or nerandomilast (FDA approved 2025)","antifibrotic therapy","pulmonary rehabilitation","lung transplantation assessment","interstitial lung disease multidisciplinary team","Chronic hypersensitivity pneumonitis","Sporadic idiopathic pulmonary fibrosis","acute exacerbation of fibrosis","bone marrow failure","Cryptogenic cirrhosis"],
   "aliases": [
     "familial pulmonary fibrosis",
     "familial interstitial pneumonia",
@@ -60,11 +60,13 @@
     ],
     "references": [
       "ATS/ERS/JRS/ALAT clinical practice guideline on idiopathic pulmonary fibrosis",
-      "Standard respiratory medicine and genetics texts"
+      "Standard respiratory medicine and genetics texts",
+      "FDA approval of nerandomilast (Jascayd) for idiopathic pulmonary fibrosis, 7 Oct 2025",
+      "FDA approval of nerandomilast (Jascayd) for progressive pulmonary fibrosis, 19 Dec 2025 (FIBRONEER-ILD: slower FVC decline at 52 weeks)"
     ],
     "crossLinks": [],
     "management": [
-      "Offer antifibrotic therapy with pirfenidone or nintedanib to slow decline in progressive fibrosing, usual-interstitial-pneumonia-pattern disease",
+      "Offer antifibrotic therapy with pirfenidone, nintedanib or nerandomilast (FDA approved 2025) to slow decline in progressive fibrosing, usual-interstitial-pneumonia-pattern disease",
       "Use immunosuppression with caution and generally avoid it where a telomere biology disorder is identified, as it can be harmful in this context",
       "Provide supportive care with supplemental oxygen for hypoxaemia, pulmonary rehabilitation and vaccination",
       "Screen for and monitor extrapulmonary telomere-related complications such as cytopenias and cryptogenic liver disease",
@@ -103,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Offer antifibrotic therapy with pirfenidone or nintedanib to slow decline in progressive fibrosing, usual-interstitial-pneumonia-pattern disease"
+          "action": "Targeted management: Offer antifibrotic therapy with pirfenidone, nintedanib or nerandomilast (FDA approved 2025) to slow decline in progressive fibrosing, usual-interstitial-pneumonia-pattern disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -140,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Offer antifibrotic therapy with pirfenidone or nintedanib to slow decline in progressive fibrosing,",
+          "Offer antifibrotic therapy with pirfenidone, nintedanib or nerandomilast (FDA approved 2025) to slow decline in progressive fibrosing,",
           "Core treatment modality"
         ],
         [
@@ -375,7 +377,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Antifibrotic therapy with pirfenidone or nintedanib to slow decline",
+          "text": "Antifibrotic therapy with pirfenidone, nintedanib or nerandomilast (FDA approved 2025) to slow decline",
           "cite": "c1"
         },
         {

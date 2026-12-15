@@ -48,6 +48,7 @@
  ],
  "aap": {
   "risk_factors": {
+   "text": "Neurotoxicity risk factors counted here: Gestational age below 38 weeks; Albumin below 3.0 g/dL; Isoimmune hemolytic disease, G6PD deficiency or other hemolytic condition; Sepsis; Significant clinical instability in the previous 24 hours.",
    "src": "bili-aap2022-supp",
    "quote": "Hyperbilirubinemia neurotoxicity risk factors include gestational age <38 weeks; albumin <3.0 g/dL; isoimmune hemolytic disease, glucose-6-phosphate dehydrogenase (G6PD) de ﬁciency, or other hemolytic conditions; sepsis; or any signiﬁcant clinical instability in the previous 24 hours.",
    "items": [
@@ -89,7 +90,7 @@
    },
    {
     "id": "escalation",
-    "text": "Escalation-of-care threshold = exchange transfusion threshold minus 2 mg/dL.",
+    "text": "Escalate care once the level comes within 2 mg/dL of the exchange line.",
     "below_exchange": 2,
     "unit": "mg/dL",
     "src": "bili-aap2022-supp",
@@ -97,7 +98,7 @@
    },
    {
     "id": "exchange",
-    "text": "Urgent exchange transfusion at or above the exchange threshold.",
+    "text": "When the level reaches the exchange line or beyond, exchange promptly; do not wait.",
     "src": "bili-aap2022-supp",
     "quote": "An urgent exchange transfusion should be performed for infants if the TSB is at or above the exchange transfusion threshold."
    },
@@ -111,7 +112,7 @@
    },
    {
     "id": "tcb_confirm",
-    "text": "Measure TSB if TcB is at or within 3 mg/dL of the phototherapy threshold, or TcB 15 mg/dL or more.",
+    "text": "Send a serum level when the transcutaneous reading reaches the phototherapy line, comes within 3 mg/dL of it, or reads 15 mg/dL and over.",
     "within": 3,
     "tcb_min": 15,
     "unit": "mg/dL",
@@ -120,7 +121,7 @@
    },
    {
     "id": "no_subtract",
-    "text": "Use total serum bilirubin; do not subtract direct bilirubin.",
+    "text": "Work from the total bilirubin result itself; leave the direct fraction in, do not deduct it.",
     "src": "bili-aap2022-supp",
     "quote": "Use the total serum bilirubin concentration. Do not subtract direct-reacting or conjugated bilirubin from the total serum bilirubin."
    }
@@ -131,6 +132,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 40 weeks or more, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 40 weeks or more and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -310,6 +312,7 @@
      "from_h": 96,
      "tsb": 21.8,
      "unit": "mg/dL",
+     "text": "From 96 hours after birth the threshold stops rising and stays at 21.8 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $96 h (eg, 4 completed days) after birth is 21.8 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -320,6 +323,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 38 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 38 weeks and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -743,6 +747,7 @@
      "from_h": 325,
      "tsb": 21.8,
      "unit": "mg/dL",
+     "text": "From 325 hours after birth the threshold stops rising and stays at 21.8 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $325 h (eg, 13 completed days and 13 h) after birth is 21.8 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -753,6 +758,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 39 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 39 weeks and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -987,6 +993,7 @@
      "from_h": 157,
      "tsb": 21.8,
      "unit": "mg/dL",
+     "text": "From 157 hours after birth the threshold stops rising and stays at 21.8 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $157 h (eg, 6 completed days and 13 h) after birth is 21.8 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -997,6 +1004,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 37 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 37 weeks and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -1449,6 +1457,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 36 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 36 weeks and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -1901,6 +1910,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 35 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 35 weeks and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -2353,6 +2363,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 38 weeks or more, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 38 weeks or more and a hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -2532,6 +2543,7 @@
      "from_h": 96,
      "tsb": 18.2,
      "unit": "mg/dL",
+     "text": "From 96 hours after birth the threshold stops rising and stays at 18.2 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $96 h (eg, 4 completed days) after birth is 18.2 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -2542,6 +2554,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 37 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 37 and an additional hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -2776,6 +2789,7 @@
      "from_h": 151,
      "tsb": 18.2,
      "unit": "mg/dL",
+     "text": "From 151 hours after birth the threshold stops rising and stays at 18.2 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $151 h (eg, 6 completed days and 7 h) after birth is 18.2 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -2786,6 +2800,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 36 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 36 and an additional hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -3238,6 +3253,7 @@
     "set": "phototherapy",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Phototherapy threshold curve for babies born at 35 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 35 and an additional hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -3690,6 +3706,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 38 weeks or more, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 38 weeks or more and no hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -3869,6 +3886,7 @@
      "from_h": 96,
      "tsb": 27.0,
      "unit": "mg/dL",
+     "text": "From 96 hours after birth the threshold stops rising and stays at 27 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $96 h (eg, 4 completed days) after birth is 27 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -3879,6 +3897,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 37 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 37 weeks and no hyperbilirubinemia neurotoxicity risk factor other than gestational age. The threshold is TSB in mg/dL.",
     "when": {
@@ -4113,6 +4132,7 @@
      "from_h": 151,
      "tsb": 27.0,
      "unit": "mg/dL",
+     "text": "From 151 hours after birth the threshold stops rising and stays at 27 mg/dL.",
      "src": "bili-aap2022-supp",
      "quote": "aThe threshold $151 h (eg, 6 completed days and 10 h) after birth is 27.0 mg/dL.",
      "note": "Source marks this hour with footnote a; the threshold stays at this value from this hour onward."
@@ -4123,6 +4143,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 36 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 36 weeks and no hyperbilirubinemia neurotoxicity risk factor other than gestational age. The threshold is TSB in mg/dL.",
     "when": {
@@ -4575,6 +4596,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "none",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 35 weeks, with no neurotoxicity risk factors; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 35 weeks and no hyperbilirubinemia neurotoxicity risk factor other than gestational age. The threshold is TSB in mg/dL.",
     "when": {
@@ -5027,6 +5049,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 38 weeks or more, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 38 weeks or more and any hyperbilirubinemia neurotoxicity risk factors. The threshold is TSB in mg/dL.",
     "when": {
@@ -5478,6 +5501,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 37 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 37 weeks and any additional hyperbilirubinemia neurotoxicity risk factors. The threshold is TSB in mg/dL.",
     "when": {
@@ -5930,6 +5954,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 36 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 36 weeks and any additional hyperbilirubinemia neurotoxicity risk factors. The threshold is TSB in mg/dL.",
     "when": {
@@ -6382,6 +6407,7 @@
     "set": "exchange",
     "neurotoxicity_risk": "any",
     "unit": "mg/dL",
+    "text": "Exchange transfusion threshold curve for babies born at 35 weeks, when a neurotoxicity risk factor is present; values in mg/dL.",
     "src": "bili-aap2022-supp",
     "quote": "Gestational age of 35 weeks and any additional hyperbilirubinemia neurotoxicity risk factor. The threshold is TSB in mg/dL.",
     "when": {
@@ -6840,6 +6866,7 @@
     }
    },
    "unit": "micromol/L",
+   "text": "Babies of 38 weeks gestation or more: phototherapy and exchange thresholds in micromol/L against age in hours.",
    "src": "bili-nice-cg98",
    "quote": "Consensus‑based bilirubin thresholds for management of babies 38 weeks or more gestational age with hyperbilirubinaemia",
    "comparison": "greater than (source prints >value); the 96 row applies from 96 hours onward (source label 96+)",
@@ -6939,6 +6966,7 @@
     "table_src": "bili-nice-cg98"
    },
    "actions": {
+    "text": "Above the phototherapy line: start phototherapy. Above the exchange line: prepare for exchange transfusion, unless the level drops below the line while preparations are under way.",
     "src": "bili-nice-cg98",
     "quote": "Action | Start phototherapy | Perform an exchange transfusion unless the bilirubin level falls below threshold while the treatment is being prepared"
    }
@@ -6952,6 +6980,7 @@
     }
    },
    "unit": "micromol/L",
+   "text": "Each week of gestation from 23 to 37 weeks has a separate chart.",
    "src": "bili-nice-cg98-full",
    "quote": "with a separate graph for each gestational age (from 23 weeks to 37 weeks of gestation)",
    "phototherapy": {
@@ -6959,11 +6988,13 @@
     "formula": "(ga_wk * 10) - 100",
     "ga_multiplier": 10,
     "minus": 100,
+    "text": "From 72 hours of age, the bilirubin threshold in micromol/L equals gestational age in weeks times 10, minus 100.",
     "src": "bili-nice-cg98-full",
     "quote": "bilirubin in micromol/litre = (gestational age × 10) − 100 This formula has been proposed for use in paediatric textbooks for many years. Based on informal consensus, the GDG agreed that this formula should be used for babies aged 72 hours or older.",
     "before": {
      "at_birth": 40,
      "shape": "straight line from the birth value to the formula value at 72 hours",
+     "text": "For the early hours, our chart joins birth to the 72-hour formula value with a straight segment: 40 micromol/L at birth, then the formula value at 72 hours.",
      "src": "bili-nice-cg98-full",
      "quote": "The threshold levels during the first 72 hours were determined by drawing a straight line from a level of 40 micromol/litre (the upper limit of normal for the umbilical cord blood bilirubin) at birth to the formula -based level at 72 hours."
     }
@@ -6972,11 +7003,13 @@
     "from_h": 72,
     "formula": "ga_wk * 10",
     "ga_multiplier": 10,
+    "text": "From 72 hours of age, the exchange threshold in micromol/L equals gestational age in weeks times 10.",
     "src": "bili-nice-cg98-full",
     "quote": "For preterm babies, the GDG again agreed to us e a simple formula (bilirubin in micromol/litre = gestational age × 10) that has been proposed for use in paediatric textbooks for many years. Based on informal consensus , the GDG agreed that this formula should also be used for babies aged 72 hours or older.",
     "before": {
      "at_birth": 80,
      "shape": "straight line from the birth value to the formula value at 72 hours",
+     "text": "For the early hours, our chart joins birth to the 72-hour formula value with a straight segment: 80 micromol/L at birth, then the formula value at 72 hours.",
      "src": "bili-nice-cg98-full",
      "quote": "The threshold levels during the first 72 hours were determined by drawing a straight line from a level of 80 micromol/litre at birth to the formula-based level at 72 hours."
     }
@@ -6985,7 +7018,7 @@
   "rules": [
    {
     "id": "stop_photo",
-    "text": "Stop phototherapy once serum bilirubin is at least 50 micromol/L below the phototherapy threshold.",
+    "text": "Phototherapy can stop when the level sits 50 micromol/L or more below the phototherapy threshold line.",
     "drop": 50,
     "unit": "micromol/L",
     "src": "bili-nice-cg98",
@@ -6993,7 +7026,7 @@
    },
    {
     "id": "rebound",
-    "text": "Repeat serum bilirubin 12 to 18 hours after stopping phototherapy.",
+    "text": "After lights are stopped, recheck the level within 12 to 18 hours for a rebound.",
     "lo_h": 12,
     "hi_h": 18,
     "src": "bili-nice-cg98",
@@ -7011,6 +7044,7 @@
    {
     "id": "intensify_noresponse",
     "no_response_h": 6,
+    "text": "Intensify also if the level has not responded within 6 hours of starting phototherapy, still rising or not falling.",
     "src": "bili-nice-cg98",
     "quote": "the bilirubin level fails to respond to initial phototherapy (that is, the level of serum bilirubin continues to rise, or does not fall, within 6 hours of starting phototherapy)."
    },
@@ -7018,22 +7052,25 @@
     "id": "reduce_intensity",
     "below_exchange": 50,
     "unit": "micromol/L",
+    "text": "Once intensified treatment has pulled the level down to 50 micromol/L short of the exchange line, ease the lights back.",
     "src": "bili-nice-cg98",
     "quote": "If the serum bilirubin level falls during intensified phototherapy to a level 50 micromol/litre below the threshold for which exchange transfusion is indicated reduce the intensity of phototherapy."
    },
    {
     "id": "near_threshold_repeat",
-    "text": "Well baby, 38 weeks or more, over 24 hours old, bilirubin below but within 50 micromol/L of the phototherapy threshold: repeat within 18 hours with risk factors, within 24 hours without.",
+    "text": "Clinically well baby, 38 weeks or more, past 24 hours of age, level under the phototherapy line but within 50 micromol/L of it: recheck in 18 hours if jaundice risk factors are present, otherwise in 24 hours.",
     "src": "bili-nice-cg98",
     "quote": "In babies who are clinically well, have a gestational age of 38 weeks or more and are more than 24 hours old, and who have a bilirubin level that is below the phototherapy threshold but within 50 micromol/litre of the threshold",
     "repeat": [
      {
       "with_risk_h": 18,
+      "text": "Repeat within 18 hours when risk factors for jaundice are present.",
       "src": "bili-nice-cg98",
       "quote": "within 18 hours for babies with risk factors for neonatal jaundice"
      },
      {
       "without_risk_h": 24,
+      "text": "Repeat within 24 hours when no risk factors are present.",
       "src": "bili-nice-cg98",
       "quote": "within 24 hours for babies without risk factors."
      }
@@ -7041,11 +7078,13 @@
    },
    {
     "id": "no_subtract",
+    "text": "Base decisions on total serum bilirubin as measured; do not deduct the conjugated portion first.",
     "src": "bili-nice-cg98",
     "quote": "Do not subtract conjugated bilirubin from total serum bilirubin when making decisions about the management of hyperbilirubinaemia"
    },
    {
     "id": "assay",
+    "text": "Readings differ between manufacturers' assays, so check how your local laboratory measures bilirubin when you use these threshold tables.",
     "src": "bili-nice-cg98",
     "quote": "Note that there is variability between assays from different manufacturers in reported bilirubin measurement. Healthcare professionals should consult their local pathology laboratory when interpreting threshold tables."
    }

@@ -192,7 +192,6 @@
         '<label class="smdea-lbl">Email</label><input class="smdea-in" id="rqEmail" type="email" inputmode="email" autocomplete="email" value="' + esc(_state.reset.email) + '" placeholder="you@hospital.org">' +
         '<div class="smdea-err"></div>' +
         '<button class="smdea-btn" data-ea="reqCode">Send reset code</button>' +
-        '<div style="text-align:center;margin-top:14px;font:500 12.5px var(--sans,system-ui);color:var(--mut,#5a7184)">Prefer a password by email? <button class="smdea-link" data-ea="reqTemp">Email me a temporary password</button></div>' +
         '<button class="smdea-ghost" data-ea="backSignin">Back to sign in</button>' +
       "</div>";
     _el.onclick = function (e) {
@@ -200,7 +199,6 @@
       var a = b.getAttribute("data-ea");
       if (a === "backSignin") return openEmail("signin");
       if (a === "reqCode") return requestReset("otp");
-      if (a === "reqTemp") return requestReset("temp");
     };
     setTimeout(function () { var f = _el.querySelector("#rqEmail"); if (f) f.focus(); }, 60);
   }

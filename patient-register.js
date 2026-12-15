@@ -367,6 +367,7 @@
       var e = w.querySelector(".pr-err");
       w.classList.toggle("bad", !!msg);
       if (e) e.textContent = msg || "";
+      if (msg) { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (x) {} }
     }
     function clearErrs() {
       Array.prototype.forEach.call(host.querySelectorAll(".pr-f, .pr-check"), function (w) {

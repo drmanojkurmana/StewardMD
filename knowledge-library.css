@@ -56,7 +56,7 @@ body.dark .kblib-discover { --kl-accent:#bebaff; }
 .kblib-discover .kblib-sys { color:var(--kl-muted); }
 .kblib-discover .kblib-clear { border:0; background:none; color:var(--kl-accent); min-height:44px; font-size:13px; }
 .kblib-discover .kblib-more { display:block; width:100%; min-height:48px; margin-top:14px; border:1px solid var(--kl-line); border-radius:13px; background:var(--kl-paper); color:var(--kl-accent); font-size:14px; }
-.kblib-discover :is(button,input,summary):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
+.kblib-discover :is(button,summary):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
 @media(min-width:760px) { .kblib-discover .kblib-tiles { grid-template-columns:repeat(4,minmax(0,1fr)); } .kblib-discover .kblib-feature { padding:28px; } }
 @media(max-width:600px) { .kblib-discover .kblib-feature { padding:18px; margin:16px 0; } .kblib-discover .kblib-feature h2 { font-size:24px; } .kblib-discover .kblib-section-heading { margin-top:18px; } }
 @media(max-width:360px) { #sbrefBody:has(.kblib-discover) { padding-inline:14px; } .kblib-discover .kblib-tiles .kblib-f { padding:13px; } }
@@ -96,7 +96,7 @@ body.dark #sbrefBody.kblib-tool-page { --kl-accent:#bebaff; }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-n { font-size:13.5px; line-height:1.4; }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-dom { margin-top:3px; color:var(--kl-muted); }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-go { color:var(--kl-accent); }
-#sbrefBody.kblib-tool-page :is(button,input,select,a):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
+#sbrefBody.kblib-tool-page :is(button,a):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
 @media(max-width:600px) { .kblib-tool-intro { padding-top:22px; } #sbrefBody.kblib-tool-page .sbref-sec { padding:15px; border-radius:16px; } #sbrefBody.kblib-tool-guidelines .sbref-sec { padding:7px 0 0; } }
 @media(max-width:360px) { #sbrefBody.kblib-tool-page { padding-inline:14px; } }
 
@@ -211,7 +211,7 @@ body.dark .smd-kb-logo { filter: brightness(1.9) saturate(.85); }
 .kblib-searchbox svg { position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--slate-soft, #646b77); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search) { width: 100%; min-height: 54px; padding: 12px 14px 12px 46px; border-radius: 14px; font-size: 17px; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search)::placeholder { color: var(--slate-soft, #646b77); opacity: 1; }
-#sbrefOverlay .kblib-searchbox :is(.kblib-search, .kblib-tool-search):focus { outline: none; border-color: var(--kl-accent, #5956a5) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--kl-accent, #5956a5) 16%, transparent) !important; }
+#sbrefOverlay .kblib-searchbox :is(.kblib-search, .kblib-tool-search):focus { outline: none; border-color: color-mix(in srgb, var(--ink, #1d1d1f) 32%, var(--kl-line, #e3e5eb)) !important; box-shadow: none !important; }
 .kblib-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
 .kblib-try > span { font-size: 14px; color: var(--slate-soft, #646b77); margin-right: 2px; }
 .kblib-try button { min-height: 40px; padding: 0 14px; border: 1px solid var(--kl-line, var(--line)); border-radius: 999px; background: transparent; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; transition: background-color 140ms ease-out, transform 140ms ease-out; }
@@ -355,7 +355,7 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
 #dxOverlay #dxMgmt.dx-reader .kbr-step--crit::before { border-color: currentColor; color: var(--rd-red); }
 #dxOverlay #dxMgmt.dx-reader .kbr-branch { font: 500 13px var(--sans, system-ui); color: var(--rd-mut); }
 #dxOverlay #dxMgmt.dx-reader .kbr-act { display: block; margin-top: 2px; }
-#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann { margin: 10px 0 0; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dt { font-weight: 600; font-size: 14px; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dd { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--rd-ink); }
@@ -859,6 +859,11 @@ body.dark #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { color: #f4f5f7; }
 @media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum .dx-chev { transition: none; } }
 /* the figure image's own box, so the watermark overlay (image-viewer.css .smd-wm) covers the picture and its rounded corners */
 #dxOverlay #dxMgmt.dx-reader .kbr-media-host { display: block; border-radius: 12px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(120, 130, 140, 0.14); border: 1px solid var(--rd-line); min-height: 140px; overflow: hidden; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(255, 255, 255, 0.08); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loading { opacity: 0; visibility: hidden; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { opacity: 1; visibility: visible; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { transition: none; } }
 
 /* Reader header and hero, owner photo 2026-11-11: the header carries the StewardMD Knowledge Base mark
    (replacing "Knowledge Library / Clinical disease reference"), Save is a star in the header's right slot,

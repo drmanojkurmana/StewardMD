@@ -2300,7 +2300,7 @@
         var txt = noteText();
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Could not copy"); });
+            navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied"); }, function () { toast("Could not copy"); });
             return;
           }
         } catch (er) {}
@@ -2311,7 +2311,7 @@
         var txt2 = noteText();
         if (!state.note.finalized) { toast("Finalise the note before sharing it"); return; }
         try {
-          if (navigator.share) { navigator.share({ text: txt2 }); return; }
+          if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ text: txt2 }); return; }
         } catch (er) {}
         toast("Sharing is unavailable on this device");
         return;

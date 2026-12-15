@@ -126,9 +126,10 @@
         '<div class="nh-grid"><label>Bilirubin level (TSB)<span class="nh-u"><input inputmode="decimal" data-bili="tsb" value="' + esc(S.tsb) + '"><span>' + esc(unit) + '</span></span></label><label>Age in hours<span class="nh-u"><input inputmode="decimal" data-bili="hours" value="' + esc(S.hours) + '" placeholder="' + esc(d.pnaHours != null ? d.pnaHours + " (from details)" : "") + '"><span>hours</span></span></label></div>' +
         (S.guide === "aap" ? '<div class="nh-work" style="font-family:inherit">Neurotoxicity risk factors (tick any that apply):</div>' + rfs.map(function (r) { if (r.ga_wk) return '<div class="nh-work">' + esc(r.label + " (from the baby details)") + "</div>"; return '<label class="nh-2cl" style="flex-direction:row"><input type="checkbox" data-bili-rf="' + esc(r.id) + '"' + (S.rf[r.id] ? " checked" : "") + "> " + esc(r.label) + "</label>"; }).join("") : "") +
         '<div class="nh-work">Units: AAP uses mg/dL, NICE uses micromol/L. Enter the level in that unit; the app does not convert.</div>' +
-        '<div data-bili-out="1"></div>' + A.actionsHtml("bili") + '<button type="button" class="nh-li" data-bili-proto="' + esc(doc.protocol || "neonatal-jaundice") + '"><span>Newborn jaundice step-by-step guide</span><small>Knowledge Library</small></button></section>';
+        '<div data-bili-out="1"></div>' + (A.redrawSlotHtml ? A.redrawSlotHtml("bili") : "") + A.actionsHtml("bili") + '<button type="button" class="nh-li" data-bili-proto="' + esc(doc.protocol || "neonatal-jaundice") + '"><span>Newborn jaundice step-by-step guide</span><small>Knowledge Library</small></button></section>';
       function paint() { var o = el.querySelector("[data-bili-out]"); if (o) o.innerHTML = out(A, doc, A.neo()); }
       paint();
+      if (A.wireRedraw) A.wireRedraw(el, "bili");
       el.oninput = el.onchange = function (e) { var t = e.target; var k = t.getAttribute && t.getAttribute("data-bili"); var rf = t.getAttribute && t.getAttribute("data-bili-rf"); if (k) S[k] = t.value; else if (rf) S.rf[rf] = t.checked; else return; paint(); };
       el.onclick = function (e) {
         var g = e.target.closest && e.target.closest("[data-bili-g]"); if (g) { S.guide = g.getAttribute("data-bili-g"); S.tsb = ""; screen(el, A); return; }
