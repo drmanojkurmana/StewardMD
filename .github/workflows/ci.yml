@@ -72,6 +72,9 @@ jobs:
           python atlas-pipeline/check_sources.py
           python atlas-pipeline/ontology.py --check
           python atlas-pipeline/test_pipeline.py
+          # Vertebra and rib levels (C1-L5, ribs 1-11) on the whole-body CT pins and the 3D
+          # manifest: fails if a pipeline re-run dropped them (re-run levels.py --write).
+          python atlas-pipeline/levels.py --check
       - name: Atlas data and layout suites
         run: |
           node test/atlas-data.test.mjs
@@ -158,3 +161,22 @@ jobs:
       # App-wide calm focus rings and uninterrupted multi-character typing (no dropped focus/keyboard).
       - name: Input focus & calm-ring UI
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-input-focus-ui.mjs
+
+  # RadioAnatome in a real headless Chrome: the 2D viewer (pins, zoom, flick, quiz, ruler,
+  # search, notes), the 3D body (layers, planes, saved views) and the immersive mode. These
+  # three harnesses existed but nothing ran them, so 7 checks had quietly broken on main by
+  # 2026-12-15. Hermetic: they read the atlas from the checkout, never the media host.
+  atlas-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: RadioAnatome 2D viewer UI harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-atlas-ui.mjs
+      - name: RadioAnatome 3D body UI harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-atlas3d-ui.mjs
+      - name: RadioAnatome immersive UI harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-atlas-imm-ui.mjs

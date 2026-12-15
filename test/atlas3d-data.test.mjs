@@ -35,11 +35,13 @@ ok("provenance doc lists every rejected mesh", provenance.rejected.every((r) => 
 
 // --- parts ---
 const parts = manifest.parts;
+// A level row (VERTEBRA_T7, RIB_7; atlas-pipeline/levels.py) belongs to its family row (THORACIC_VERTEBRA, RIB).
+const fam = (cid) => (cid && manifest.canon[cid] && manifest.canon[cid].parent) || cid;
 const ref = parts.filter((p) => !p[10]), live = parts.filter((p) => p[10] === 1), body = parts.filter((p) => p[10] === 2), atlas = parts.filter((p) => p[10] === 3);
 ok("2,227 BodyParts3D meshes shipped (2,234 upstream minus 7 exact duplicates)", ref.length === 2227 && provenance.rejected.length === 7);
 ok("66 living-CT surfaces appended after them (source flag 1): 38 organs/vessels/muscles, 27 bones, 1 body surface", live.length === 66 && live.every((p, k) => parts[2227 + k] === p));
 ok("every living-CT part has a torso region and a side only where sided; all but the body surface and costal cartilages name a canonical structure", live.every((p) => ["CHEST", "ABDOMEN", "PELVIS", "SPINE", "BODY"].includes(manifest.regions[p[4]]) && (p[11] === null || p[11] === "left" || p[11] === "right")) && live.filter((p) => !p[9]).map((p) => p[1]).sort().join("|") === "Body surface (skin)|Costal cartilages" && live.filter((p) => p[9]).every((p) => onto[p[9]]));
-ok("living skeleton: T10-L5 + S1 vertebrae, sacrum, lower ribs, hip bones, femurs on the bone canonicals", (() => { const sk = live.filter((p) => manifest.systems[p[3]].id === "skeletal"); const c = {}; sk.forEach((p) => { c[p[9] || "none"] = (c[p[9] || "none"] || 0) + 1; }); return sk.length === 27 && c.THORACIC_VERTEBRA === 3 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.RIB === 12 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.none === 1; })());
+ok("living skeleton: T10-L5 + S1 vertebrae, sacrum, lower ribs, hip bones, femurs on the bone canonicals", (() => { const sk = live.filter((p) => manifest.systems[p[3]].id === "skeletal"); const c = {}; sk.forEach((p) => { c[fam(p[9]) || "none"] = (c[fam(p[9]) || "none"] || 0) + 1; }); return sk.length === 27 && c.THORACIC_VERTEBRA === 3 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.RIB === 12 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.none === 1; })());
 ok("the body surface is one integumentary part spanning the whole scan", (() => { const s = live.filter((p) => manifest.systems[p[3]].id === "integumentary"); return s.length === 1 && manifest.regions[s[0][4]] === "BODY" && (s[0][8][4] - s[0][8][1]) > 0.4; })());
 const srcById = Object.fromEntries(manifest.sources.map((x) => [x.id, x]));
 ok("sources: atlas body first (the default), then reference body + living torso CT + living whole-body CT", manifest.sources.map((x) => x.id).join() === "atlas,bp3d,live,body" && srcById.live.modules.length === 3 &&
@@ -52,9 +54,9 @@ ok("whole-body part ids are BODY_<mask stem>, sides only where sided, every cano
   body.filter((p) => !p[9]).map((p) => p[1]).sort().join("|") === "Body surface (skin)|Costal cartilages");
 ok("the whole body runs head to thigh: brain, skull, thyroid, heart, liver, bladder, femurs all present", ["BRAIN", "SKULL", "THYROID_GLAND", "HEART", "LIVER", "URINARY_BLADDER", "FEMUR"].every((k) => (manifest.canon[k].body || []).length));
 // 23 ribs, not 24: this scan's right 12th rib mask is a 182-voxel fragment under body3d.py's 400-voxel floor
-ok("whole-body skeleton: 23 ribs, C1-L5 + S1, skull, shoulder girdles, humeri, hips, femurs", (() => { const c = {}; body.filter((p) => manifest.systems[p[3]].id === "skeletal").forEach((p) => { c[p[9] || "none"] = (c[p[9] || "none"] || 0) + 1; }); return c.RIB === 23 && c.CERVICAL_VERTEBRA === 7 && c.THORACIC_VERTEBRA === 12 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.SKULL === 1 && c.CLAVICLE === 2 && c.SCAPULA === 2 && c.HUMERUS === 2 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.STERNUM === 1; })());
-ok("canon[cid].body lists exactly the flag-2 parts of that structure (and sided lists their side)", Object.entries(manifest.canon).every(([cid, e]) => {
-  const mine = body.map((p) => parts.indexOf(p)).filter((i) => parts[i][9] === cid);
+ok("whole-body skeleton: 23 ribs, C1-L5 + S1, skull, shoulder girdles, humeri, hips, femurs", (() => { const c = {}; body.filter((p) => manifest.systems[p[3]].id === "skeletal").forEach((p) => { c[fam(p[9]) || "none"] = (c[fam(p[9]) || "none"] || 0) + 1; }); return c.RIB === 23 && c.CERVICAL_VERTEBRA === 7 && c.THORACIC_VERTEBRA === 12 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.SKULL === 1 && c.CLAVICLE === 2 && c.SCAPULA === 2 && c.HUMERUS === 2 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.STERNUM === 1; })());
+ok("canon[cid].body lists exactly the flag-2 parts of that structure or of its levels (and sided lists their side)", Object.entries(manifest.canon).every(([cid, e]) => {
+  const mine = body.map((p) => parts.indexOf(p)).filter((i) => parts[i][9] === cid || fam(parts[i][9]) === cid);
   const listed = (e.body || []).slice().sort((a, b) => a - b);
   return listed.join() === mine.join() && ["left", "right"].every((sd) => !e[sd] || !e[sd].body || e[sd].body.every((i) => parts[i][11] === sd && listed.includes(i)));
 }));
@@ -164,7 +166,8 @@ ok("every ontology structure has a mapping row (mapped, explicitly unmapped, or 
   Object.keys(onto).every((k) => canon[k] || (pending[k] && !map.structures[k])) && Object.keys(canon).every((k) => onto[k]));
 ok("every mapping row in bp3d-map.json reached the manifest", Object.keys(map.structures).every((k) => canon[k] && canon[k].kind === map.structures[k].kind));
 const meshKinds = Object.values(canon).filter((e) => e.kind === "concept" || e.kind === "composite");
-ok("67 canonical structures have a mesh (58 full + 9 partial)", meshKinds.length === 67 && manifest.stats.mapped_full === 58 && manifest.stats.mapped_partial === 9);
+const levelRows = Object.entries(canon).filter(([, e]) => e.parent);
+ok("67 canonical structures have a mesh (58 full + 9 partial), plus the vertebra and rib level rows", meshKinds.length - levelRows.length === 67 && manifest.stats.mapped_full === 58 && manifest.stats.mapped_partial === 9);
 ok("7 canonical structures are honestly unmapped with a reason", Object.values(canon).filter((e) => e.kind === "none").length === 7 && Object.values(canon).filter((e) => e.kind === "none").every((e) => e.reason));
 ok("mesh-mapped rows resolve to at least one shipped part", meshKinds.every((e) => e.parts.length && e.parts.every((i) => parts[i])));
 ok("related-only rows carry a note and related parts", Object.values(canon).filter((e) => e.kind === "related").every((e) => e.note && e.related.length));
@@ -175,6 +178,42 @@ ok("index.json mirrors the canonical kinds", Object.keys(index).length === Objec
 ok("ontology.json carries the 3D modality for every mesh-mapped structure",
   Object.keys(canon).every((k) => (onto[k].modality.includes("3D")) === (canon[k].kind === "concept" || canon[k].kind === "composite")));
 ok("ontology.json carries the FMA id for every mapped structure", meshKinds.every((e) => Object.entries(canon).find(([, v]) => v === e) && true) && Object.keys(canon).filter((k) => canon[k].fma).every((k) => onto[k].bp3d && onto[k].bp3d.fma === canon[k].fma));
+
+// --- vertebra and rib levels (levels.py): one row per level, on every body, linked to its CT slices ---
+ok("35 level rows: C1-C7, T1-T12, L1-L5 and ribs 1-11 (the scan has no usable 12th rib on both sides)",
+  levelRows.length === 35 && ["VERTEBRA_C1", "VERTEBRA_T12", "VERTEBRA_L5", "RIB_1", "RIB_11"].every((k) => canon[k]) && !canon.RIB_12);
+ok("every level row has a family row, a BodyParts3D concept FMA and a whole-body mesh",
+  levelRows.every(([k, e]) => canon[e.parent] && !canon[e.parent].parent && /^FMA\d+$/.test(e.fma) && e.parts.length && (e.body || []).length));
+ok("each level's meshes name the level: whole-body T7 and the reference left 7th rib",
+  parts[canon.VERTEBRA_T7.body[0]][0] === "BODY_vertebrae_T7" && parts[canon.VERTEBRA_T7.body[0]][9] === "VERTEBRA_T7" &&
+  canon.RIB_7.left.parts.every((i) => parts[i][1] === "Left seventh rib" && parts[i][9] === "RIB_7"));
+ok("ribs are sided (left and right FMA), vertebrae are not", levelRows.every(([k, e]) => k.startsWith("RIB_") ? (e.left && e.right && e.left.fma !== e.right.fma) : (!e.left && !e.right)));
+ok("the family rows still show every level (search 'rib' lights all ribs)", canon.RIB.body.length === 23 && canon.THORACIC_VERTEBRA.body.length === 12 && canon.CERVICAL_VERTEBRA.body.length === 7);
+ok("Z-Anatomy level bones are linked by their exact names (Vertebra T7, Atlas (C1), Seventh rib)",
+  (canon.VERTEBRA_T7.atlas || []).map((i) => parts[i][1]).join() === "Vertebra T7" && (canon.VERTEBRA_C1.atlas || []).map((i) => parts[i][1]).join() === "Atlas (C1)" &&
+  (canon.RIB_7.atlas || []).length === 2 && (canon.RIB.atlas || []).length >= 22);
+// --- curated Z-Anatomy links (atlas-pipeline/za_links.py) ---
+const zaName = (cid) => (canon[cid].atlas || []).map((i) => parts[i][1]);
+const zaPart = (n) => parts.find((p) => p[10] === 3 && p[1] === n);
+ok("Aorta in the atlas body is the aorta only (ascending, arch, thoracic, abdominal), not its branches",
+  zaName("AORTA").sort().join() === "Abdominal aorta,Aortic arch,Ascending aorta,Thoracic aorta" &&
+  ["Superior mesenteric artery", "Coeliac trunk", "Left renal artery", "Lumbar arteries (left)"].every((n) => zaPart(n)[9] === null && zaPart(n)[2] === ""));
+ok("an atlas-body mesh that carries an FMA carries its own canonical row's FMA (no tap lands on a parent by FMA)",
+  parts.filter((p) => p[10] === 3 && p[2]).every((p) => canon[p[9]] && [canon[p[9]].fma, (canon[p[9]].left || {}).fma, (canon[p[9]].right || {}).fma].includes(p[2])));
+ok("Superior vena cava is the SVC only; brachiocephalic veins and azygos are not filed under it",
+  zaName("SUPERIOR_VENA_CAVA").join() === "Superior vena cava" && zaPart("Left brachiocephalic vein")[9] === "BRACHIOCEPHALIC_VEIN" &&
+  canon.BRACHIOCEPHALIC_VEIN.left.atlas.length === 1 && canon.BRACHIOCEPHALIC_VEIN.right.atlas.length === 1 && zaPart("Azygos vein")[9] === null);
+ok("at least 105 canonical structures show on the atlas body (was 73)", Object.values(canon).filter((e) => (e.atlas || []).length).length >= 105);
+ok("atlas-body sides agree with the mesh names (no left mesh in a right list)",
+  Object.values(canon).every((e) => ["left", "right"].every((s) => ((e[s] || {}).atlas || []).every((i) => !/\((left|right)\)$/.test(parts[i][1]) || parts[i][1].endsWith("(" + s + ")")))));
+ok("composites gather their members: 26 foot bones a side, 5 lung lobes, the whole spine",
+  canon.FOOT.left.atlas.length === 26 && canon.FOOT.right.atlas.length === 26 && zaName("LUNG").length === 5 &&
+  canon.LUNG.left.atlas.length === 2 && canon.LUNG.right.atlas.length === 3 &&
+  canon.VERTEBRAL_COLUMN.atlas.length === 24 + 1 + 1 + 23 && zaPart("Talus (left)")[9] === "TARSAL");
+ok("every atlas-body list points at Z-Anatomy parts only", Object.values(canon).every((e) =>
+  [e.atlas || [], ...["left", "right"].map((s) => (e[s] || {}).atlas || [])].every((l) => l.every((i) => parts[i] && parts[i][10] === 3))));
+ok("every level links to a whole-body CT slice that shows it on its cut plane",
+  levelRows.every(([k]) => (manifest.links[k] || []).some((l) => l.m.startsWith("ct-live-body-") && l.plane === 1)));
 
 // --- CT / MRI links: every link must point at a real module structure with pins ---
 const modules = new Map(catalog.modules.map((m) => [m.id, m]));

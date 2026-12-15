@@ -25,6 +25,12 @@ CT/MRI slice modules, so a structure links both ways between a 3D mesh and the s
   (5,321 parts > 4,096). Search on the atlas body lists only atlas meshes + CT structures; selecting a reference-body
   part or concept switches body. Licence: CC BY-SA 4.0 credit on the About screen and in snapshots; the adapted models
   are share-alike. Before: BodyParts3D looked blocky (one colour per system, no liver/lung surface).
+- **Z-Anatomy links (2026-12-15):** `atlas-pipeline/za_links.py` holds the curated canon -> exact Z-Anatomy mesh table,
+  the UNLINK list (branches za_merge filed under their parent vessel; their stamped parent FMA is cleared too, or the tap
+  still lands on the parent through `fmaToCanon`) and the COMPOSITE rows (foot, hand, lower limb, lung, spine, thoracic
+  cage gather their members' meshes). It runs inside `levels.py` (`--write` / `--check`), so after `za_merge.py merge`
+  ALWAYS run `levels.py --write`. 108 of 132 canon rows show on the atlas body. Still unlinked: brain lobes and cortex,
+  cerebellum, regions, a few with no Z-Anatomy mesh (ileum, caecum, rectum).
 - **Flag:** `smd_atlas3d` · default **ON** (owner's 2026-09-04 no-per-device-gating order) · `?atlas3d=0` / `localStorage smd_atlas3d=0` closes it per device · `DEFAULT_ON` constant in `atlas3d.js`
 - **Entry points:** "3D Anatomy" card at the top of the RadioAnatome catalog · "3D" pill on a slice sheet (only when the structure maps) · `ATLAS3D.open({canon:"KIDNEY"})` / `{region:"BRAIN"}` / `{partId:"FJ3145"}`
 - **Files:** `atlas3d.js` (renderer + UI, ES5, no three.js) · `atlas3d.css` · `atlas/3d/manifest.json` (parts, concepts, systems, canon map, CT/MRI links, `sources`, `planes`, `lod`) · `atlas/3d/index.json` (canonical → kind, 2 KB) · geometry chunks: `<system>-N.bin.gz` (27 reference, 31.8 MB) · `<system>-N.lo.bin.gz` (20 reference LOD at 60% of the triangles, 19.6 MB) · `live-<system>-N.bin.gz` (11 living-CT, 4.5 MB) · `atlas/3d/live.json` + `lod.json` (pipeline outputs merged by the importer) · `atlas/3d/provenance.json`

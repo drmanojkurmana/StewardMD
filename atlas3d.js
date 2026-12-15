@@ -432,6 +432,11 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = "smdAtlas3d"; el.className = "atlas-overlay a3d-overlay";
+      // Every tap in the 3D layer changes the view in place (restore a saved view, pick a search
+      // hit, switch a layer); none is a screen change. view-transitions.js otherwise holds a
+      // full-width row's click and replays it a transition later, so "restore view" landed late
+      // and a second tap in that window acted on the old state.
+      el.setAttribute("data-no-vt", "");
       G.document.body.appendChild(el);
     }
     return el;

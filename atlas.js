@@ -1230,7 +1230,7 @@
         : '<div class="atlas-empty">Not labelled on any slice in this module.</div>';
     } else {
       body = '<p class="atlas-def">' +
-        (s.definition ? esc(s.definition) : "No definition available for this structure.") + "</p>";
+        (s.definition ? esc(s.definition) : "No definition available for this structure.") + "</p>" + livingHtml(id);
     }
 
     return '<div class="atlas-grab"></div>' +
@@ -2301,7 +2301,7 @@
     if (i) { stopCoast(); setSlice(i); }
   }
 
-  /* ---------- clinical notes (flag smd_atlas_notes, default ON: owner decision 2026-09-28) ---------- */
+  /* ---------- clinical notes (flag smd_atlas_notes, default ON: owner decision 2026-09-28; review line 2026-12-15) ---------- */
   // ?atlasnotes=1|0 wins, else localStorage "0"/"off"/"false" turns it off, else ON.
   var NOTES_KEY = "smd_atlas_notes", NOTES_Q = "atlasnotes";
   function notesOn() {
@@ -2323,10 +2323,17 @@
       loadNotes().then(function () { if (_tab === "clinical" && (st.sel === id) && sheetOpen()) openSheet(id); });
       return '<p class="atlas-def">Loading…</p>';
     }
-    var n = (st.notes.notes || {})[id];
+    var notes = st.notes.notes || {}, n = notes[id], from = null;
+    // A level (T7 vertebra, 7th rib) shares its family's note (thoracic vertebra, rib) and says so.
+    var sd = st.atlas && st.atlas.structures && st.atlas.structures[id];
+    if (!n && sd && sd.parent && notes[sd.parent]) { n = notes[sd.parent]; from = (st.atlas.structures[sd.parent] || {}).name || sd.parent; }
     if (!n || (!n.clinical && !n.imaging)) return '<p class="atlas-def">No clinical note for this structure yet.</p>';
-    return (n.clinical ? '<h3 class="atlas-note-h">Clinical</h3><p class="atlas-def">' + esc(n.clinical) + "</p>" : "") +
-      (n.imaging ? '<h3 class="atlas-note-h">Imaging</h3><p class="atlas-def">' + esc(n.imaging) + "</p>" : "");
+    // Notes are drafted with AI and not yet signed off (notes.json review: "ai_drafted"): say so, quietly.
+    var draft = (n.review || st.notes.review) === "ai_drafted";
+    return (from ? '<p class="atlas-note-from">Note for every ' + esc(from.toLowerCase()) + ".</p>" : "") +
+      (n.clinical ? '<h3 class="atlas-note-h">Clinical</h3><p class="atlas-def">' + esc(n.clinical) + "</p>" : "") +
+      (n.imaging ? '<h3 class="atlas-note-h">Imaging</h3><p class="atlas-def">' + esc(n.imaging) + "</p>" : "") +
+      (draft ? '<p class="atlas-note-flag">Drafted with AI. Not yet reviewed by a radiologist.</p>' : "");
   }
   function sheetOpen() { var el = $("atlasSheet"); return !!(el && el.classList.contains("on")); }
 
@@ -2371,6 +2378,40 @@
     if (!G.setTimeout) return runSearch();
     if (_qT) G.clearTimeout(_qT);
     _qT = G.setTimeout(function () { _qT = null; runSearch(); }, 140);
+  }
+  // On a cadaver module, the same structure on a living patient's CT: the living modules come from
+  // one patient's expert masks, and the torso set is radiologist-verified, so they are the better
+  // second look. Rows come from atlas/index.json (structure -> module, slice), loaded on demand.
+  function isLiving(mid) { return /^ct-live-|^mri-brain-/.test(mid || ""); }
+  function livingRows(id) {
+    if (!st.index || isLiving(st.moduleId)) return [];
+    var plane = (st.moduleId || "").split("-").pop(), mods = (st.catalog && st.catalog.modules) || [], byId = {};
+    mods.forEach(function (m) { byId[m.id] = m; });
+    var row = (st.index.structures || []).filter(function (r) { return r.s === id; })[0];
+    var hits = ((row && row.m) || []).filter(function (h) { return isLiving(h[0]) && byId[h[0]] && !byId[h[0]].hidden; });
+    hits.sort(function (a, b) {             // same plane first, then the verified set, then catalog order
+      var pa = a[0].split("-").pop() === plane ? 0 : 1, pb = b[0].split("-").pop() === plane ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      var va = byId[a[0]].verified ? 0 : 1, vb = byId[b[0]].verified ? 0 : 1;
+      if (va !== vb) return va - vb;
+      return mods.indexOf(byId[a[0]]) - mods.indexOf(byId[b[0]]);
+    });
+    return hits.slice(0, 3).map(function (h) { return { m: h[0], i: h[1], meta: byId[h[0]] }; });
+  }
+  function livingHtml(id) {
+    if (isLiving(st.moduleId)) return "";
+    if (!st.index) {
+      loadIndex().then(function () { if (_tab === "definition" && st.sel === id && sheetOpen() && livingRows(id).length) openSheet(id); });
+      return "";
+    }
+    var rows = livingRows(id);
+    if (!rows.length) return "";
+    return '<h3 class="atlas-note-h atlas-live-h">On a living patient\'s CT</h3><div class="atlas-live-row">' +
+      rows.map(function (r) {
+        var t = (r.meta.title || "").replace(/ - (CT|MRI)$/, "") + ", " + ((r.meta.subtitle || "").split(" - ")[0] || "").toLowerCase();
+        return '<button class="atlas-chip" data-atlas-act="open" data-m="' + esc(r.m) + '" data-s="' + esc(id) + '" data-i="' + r.i + '">' +
+          esc(t) + "</button>";
+      }).join("") + "</div>";
   }
   function loadIndex() {
     if (st.index) return Promise.resolve(st.index);

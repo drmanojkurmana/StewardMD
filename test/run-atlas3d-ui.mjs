@@ -34,12 +34,17 @@ async function attach(url) {
   const { result: { targetId } } = await call("Target.createTarget", { url: "about:blank" }); curTarget = targetId;
   const { result: { sessionId: sid } } = await call("Target.attachToTarget", { targetId, flatten: true }); sessionId = sid;
   await call("Runtime.enable", {});
+  // Hermetic: atlas files (slices, CT textures, 3D chunks) come from this checkout's server, not
+  // media.stewardmd.in. Without this the CT-plane checks depended on a live host and failed
+  // wherever it was unreachable (and tested the deployed files, not the ones in the change).
+  await call("Page.enable", {});
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "window.SMD_ATLAS_MEDIA = '';" });
   // A fixed 430x900 phone-sized viewport (headless ignores a window this narrow), so pixel checks and screenshots are stable.
   await call("Emulation.setDeviceMetricsOverride", { width: 430, height: 900, deviceScaleFactor: 1, mobile: false });
   await call("Page.navigate", { url });
   return until(`return !!(window.ATLAS && ATLAS.open && window.ATLAS3D)`, 30000);
 }
-const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
+const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
 const evp = async (e, ms = 60000) => { const r = await call("Runtime.evaluate", { expression: `(async function(){try{${e}}catch(x){return JSON.stringify({__err:String(x&&x.message||x)})}})()`, returnByValue: true, awaitPromise: true, timeout: ms }); return r.result && r.result.result ? r.result.result.value : null; };
 const shot = async (name) => { if (!SHOTS) return; const { mkdirSync, writeFileSync } = await import("node:fs"); mkdirSync(SHOTS, { recursive: true }); const r = await call("Page.captureScreenshot", { format: "png" }); if (r.result && r.result.data) { writeFileSync(join(SHOTS, name + ".png"), Buffer.from(r.result.data, "base64")); console.log("   shot: " + join(SHOTS, name + ".png")); } };
 // Frame signature from a synchronous render + readPixels: a hash, and how many sampled pixels are lit (not background).

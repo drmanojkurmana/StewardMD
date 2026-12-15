@@ -97,7 +97,23 @@
   }
 
   var replaying = false, busy = false;
+  // The tap held for the running transition, until its replay. A second tap that lands before
+  // the replay (a quick double row tap, a tap on Back) used to pass straight through and then
+  // the held one ran AFTER it, so the screen ended on the first row, not the last one tapped
+  // (RadioAnatome "rapid switching" check). Flush the held tap first so taps keep their order.
+  var held = null;
+  function flush(h) {
+    if (!h || h.done) return;
+    h.done = true; replaying = true;
+    try {
+      var ev = new MouseEvent("click", h.init);
+      var ok = h.target.dispatchEvent(ev);
+      // Default action for links (a synthetic event does not navigate on its own in every engine).
+      if (ok && h.row.tagName === "A" && h.row.href && !ev.defaultPrevented) location.href = h.row.href;
+    } finally { replaying = false; }
+  }
   document.addEventListener("click", function (e) {
+    if (!replaying && held && !held.done) flush(held);
     if (replaying || busy || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (reduced()) return;
     var t = e.target; if (!t || !t.closest) return;
@@ -116,25 +132,19 @@
     var target = e.target, init = { bubbles: true, cancelable: true, composed: true, view: window,
       clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY, detail: e.detail || 1 };
     var hero = null;
-    var vt;
+    var vt, mine = held = { target: target, init: init, row: row, done: false };
     try {
       vt = document.startViewTransition(function () {
         title.style.viewTransitionName = "";
-        replaying = true;
-        try {
-          var ev = new MouseEvent("click", init);
-          var ok = target.dispatchEvent(ev);
-          // Default action for links (a synthetic event does not navigate on its own in every engine).
-          if (ok && row.tagName === "A" && row.href && !ev.defaultPrevented) location.href = row.href;
-        } finally { replaying = false; }
+        flush(mine);
         return settled(180).then(function () {
           hero = findHeading(text, row);
           if (hero) hero.style.viewTransitionName = NAME;
         });
       });
     } catch (x) {
-      title.style.viewTransitionName = ""; busy = false; replaying = true;
-      try { target.dispatchEvent(new MouseEvent("click", init)); } finally { replaying = false; }
+      title.style.viewTransitionName = ""; busy = false;
+      flush(mine);
       return;
     }
     var clear = function () { busy = false; if (hero) hero.style.viewTransitionName = ""; title.style.viewTransitionName = ""; };

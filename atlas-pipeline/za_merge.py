@@ -11,6 +11,9 @@ and femurs coincide to the millimetre; checked in prep), so CT links and cut pla
 Like body_merge.py this strips any earlier atlas data first (idempotent), appends at the end, and
 proves nothing outside the atlas body moved. Canon rows gain `atlas` (+ sided) part lists, matched
 by NAME against the FMA concept names the canon already carries, never by similarity guesses.
+
+AFTER THIS: run `python3 levels.py --write`. It re-applies the vertebra/rib levels and the curated
+Z-Anatomy links (za_links.py), which a rebuild of the manifest or the living-CT modules drops.
 """
 import argparse
 import copy

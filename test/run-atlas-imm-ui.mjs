@@ -54,12 +54,15 @@ async function attach(url) {
   const { result: { targetId } } = await call("Target.createTarget", { url: "about:blank" }); curTarget = targetId;
   const { result: { sessionId: sid } } = await call("Target.attachToTarget", { targetId, flatten: true }); sessionId = sid;
   await call("Runtime.enable", {});
+  // Hermetic: atlas files come from this checkout, not media.stewardmd.in (see run-atlas3d-ui.mjs).
+  await call("Page.enable", {});
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "window.SMD_ATLAS_MEDIA = '';" });
   await call("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: true });
   await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await call("Page.navigate", { url });
   return until(`return !!(window.ATLAS && ATLAS.open && window.ATLAS3D)`, 30000);
 }
-const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
+const clearIntro = () => ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
 try {
   let ver, t = 0; while (t++ < 60) { try { ver = await (await fetch(`http://localhost:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }
   ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
@@ -196,7 +199,7 @@ try {
 
   // ---- the whole body as a 3D source, and a whole-body CT row deep-linking into it ----
   await ev(`ATLAS3D.open({src:'body'}); return 1;`);
-  ok(await until(`var s=ATLAS3D._state; return s.src==='body' && [].slice.call(document.querySelectorAll('#a3dSrc .a3d-srcbtn')).map(function(b){return b.textContent;}).join('|')==='Reference|Living CT|Whole body' && !!document.querySelector('#a3dBar [data-a3d-act=immopen][data-m="ct-live-body-axial"]');`, 30000), "3D sources: Reference, Living CT, Whole body; the whole body offers its own Immersive");
+  ok(await until(`var s=ATLAS3D._state; return s.src==='body' && [].slice.call(document.querySelectorAll('#a3dSrc .a3d-srcbtn')).map(function(b){return b.textContent;}).join('|')==='Atlas|Reference|Living CT|Whole body' && !!document.querySelector('#a3dBar [data-a3d-act=immopen][data-m="ct-live-body-axial"]');`, 30000), "3D sources: Atlas, Reference, Living CT, Whole body; the whole body offers its own Immersive");
   await ev(`ATLAS3D.close(); ATLAS3D.open({canon:'THYROID_GLAND', from:{m:'ct-live-body-axial', i:27}}); return 1;`);
   ok(await until(`var s=ATLAS3D._state, b=s.data && s.data.canon.THYROID_GLAND.body; return s.src==='body' && !!s.plane && s.plane.m==='ct-live-body-axial' && s.plane.i===27 && !!b && b.length===1 && s.sel.length===1 && s.sel[0]===b[0];`, 30000), "a whole-body CT row (thyroid, slice 27) opens 3D on the whole body, cut at that slice, thyroid selected");
   await until(`return Object.keys(ATLAS3D._state.loading).length===0;`, 90000);
