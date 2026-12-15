@@ -191,7 +191,8 @@
       "</div>" +
       '<div class="edl-row edl-row-sm">' +
       '<button class="edl-btn" data-act="centre">' + icon("filter_center_focus") + "<span>Centre tip</span></button>" +
-      (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>"
+      (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>" +
+          '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
       "</div></div>" +
@@ -238,6 +239,7 @@
       var cf = $("edlComfort"); if (cf) { cf.style.width = Math.round(s.comfort) + "%"; cf.className = s.comfort < 30 ? "bad" : (s.comfort < 60 ? "warn" : ""); }
       if (r.coached) set("edlCoach", M.coach(s));
       var rb = $("edlRetro"); if (rb) { rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
+      var nb = $("edlNbi"); if (nb) { var nbOn = s.light === "nbi"; nb.classList.toggle("on", nbOn); nb.setAttribute("aria-pressed", nbOn ? "true" : "false"); }
       if (s.msgs.length !== r.msgN) { r.msgN = s.msgs.length; if (s.msgs.length) toastRun(s.msgs[s.msgs.length - 1].text); }
     }
     var tt = $("edlToast"); if (tt && r.msgUntil && t > r.msgUntil) { tt.classList.remove("on"); r.msgUntil = 0; }
@@ -508,6 +510,7 @@
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
+    if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
     if (act === "position" && r) {
       var order = ["left", "supine", "right"], nx = order[(order.indexOf(r.s.position) + 1) % 3];
       M.setPosition(r.s, nx);

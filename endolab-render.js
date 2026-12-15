@@ -468,7 +468,7 @@
       g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
-    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18) drawSaliva(ctx, st, cx, cy, R);
+    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
     // Vignette and the round endoscope frame.
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
     var vig = G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() && soft ? 0.18 : 0.55;   // a real scope's frame is barely vignetted

@@ -433,6 +433,8 @@
     if (st.retro) return 1.25;
     var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
     var rw = M.ringRadius(st, z, s) * z;
+    // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach.
+    if (REAL) return 1.15 * clamp(Math.pow(rw / 0.85, 2.4), 0.6, 9);
     return 1.15 * clamp(Math.pow(rw / 0.85, 1.4), 0.6, 3.2);
   }
 
@@ -520,7 +522,7 @@
     "  }",
     // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
     "  if(wGa>0.0 && tex){",
-    "    alb=mix(alb,tGa,wGa); h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
+    "    alb=mix(alb,uReal>0.5 ? mix(vec3(0.745,0.41,0.385),tGa,0.5) : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.68)*1.7,wGa); } h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
     "  } else if(wGa>0.0){",
     "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
     "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
@@ -605,7 +607,7 @@
     "        float lip=(1.0-smoothstep(0.1,0.2,abs(d-0.95)))*smoothstep(-1.6,-1.0,a)*(1.0-smoothstep(1.0,1.6,a)); h+=0.4*lip;",
     "      } else if(B.x<5.5){",   // a pool of fluid on the dependent wall, flat and shiny
     "        float e=max(abs(u),abs(v))+0.12*(nz-0.5); float inside=1.0-smoothstep(0.82,1.0,e);",
-    "        vec3 fl= B.y<0.5 ? vec3(0.78,0.74,0.42) : vec3(0.36,0.02,0.02);",
+    "        vec3 fl= B.y<0.5 ? (uReal>0.5 ? alb*vec3(0.92,0.95,0.72)+vec3(0.03,0.04,0.0) : vec3(0.78,0.74,0.42)) : vec3(0.36,0.02,0.02);",
     "        alb=mix(alb,fl,inside*B.w); h*=1.0-inside*B.w; spec=mix(spec,2.0,inside*B.w); shin=mix(shin,160.0,inside*B.w);",
     "      } else {",   // residue over a polyp's base
     "        float d=length(vec2(u,v)); float m2=(1.0-smoothstep(0.6,1.0,d))*B.w; alb=mix(alb,vec3(0.6,0.45,0.15),m2*0.6);",
@@ -627,7 +629,7 @@
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
     "  spec*=aa; shin=mix(12.0,shin,aa);",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9; drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0); }",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9; drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-0.85*wGa); }",
     "  vec3 V=normalize(-vPos);",
     "  if(dot(N,V)<0.0 && !obj){ N=-N; Ns=-Ns; }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
@@ -640,7 +642,7 @@
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*att*(1.0-0.7*uContact);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*att*(1.0-0.7*uContact);",
     "  }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
@@ -649,7 +651,7 @@
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*uExp-0.35,0.0)*2.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.9*wGa,0.0)*2.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",
@@ -661,12 +663,12 @@
   var PVS = "attribute vec2 aP; varying vec2 vUv; void main(){ vUv=aP*0.5+0.5; gl_Position=vec4(aP,0.0,1.0); }";
   var PFS = [
     "precision mediump float;",
-    "uniform sampler2D uS; uniform vec2 uPx; uniform float uT;",
+    "uniform sampler2D uS; uniform vec2 uPx; uniform float uT, uRed, uNbi;",
     "varying vec2 vUv;",
     "float hh(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }",
     "vec3 br(vec2 o){ vec3 c=texture2D(uS,vUv+o).rgb; return vec3(max(min(c.r,min(c.g,c.b))-0.8,0.0)); }",
     "void main(){",
-    "  vec3 c=texture2D(uS,vUv).rgb;",
+    "  vec4 s0=texture2D(uS,vUv); vec3 c=s0.rgb;",
     "  vec3 b=texture2D(uS,vUv+vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv-vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv+vec2(0.0,uPx.y)).rgb+texture2D(uS,vUv-vec2(0.0,uPx.y)).rgb;",
     "  c=mix(c,b*0.25,0.4);",
     // The wall right next to the lens is nearer than the focus, so the rim of the view is soft.
@@ -680,6 +682,14 @@
     "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.25,1.0,smoothstep(0.7,0.95,lu))),0.0);",
     "  c=c+vec3(0.012,0.004,0.006)*(1.0-c);",
     "  c=1.0-(1.0-c)*(1.0-c*0.08);",
+    // Where the mesh left a hole (wall nearer than the near plane at the rim, or past the far end in the middle), show
+    // what a scope shows there: an out-of-focus, bright wall at the rim and darkness down the lumen.
+    "  if(s0.a<0.5){ vec4 nb=vec4(0.0); for(int i=0;i<12;i++){ float a=float(i)*0.5236; for(int j=1;j<4;j++){ vec4 q=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*float(j*j)*7.0); nb+=vec4(q.rgb*q.a,q.a); } } c= nb.a>0.5 ? nb.rgb/nb.a*1.05 : vec3(0.03,0.009,0.007); }",
+    // Red-out: with the lens on the wall the whole view goes a soft, even orange-red (measured on real red-out frames).
+    "  c=mix(c,vec3(0.86,0.40,0.22)*(1.08-0.3*rr*rr)+(c-vec3(dot(c,vec3(0.333))))*0.15,smoothstep(0.3,0.9,uRed));",
+    // Narrow Band Imaging: the display's red shows the green (540 nm) light and its green and blue the blue (415 nm) light,
+    // so mucosa turns a near-neutral grey and vessels, which drink both, stand out dark.
+    "  if(uNbi>0.5){ c=vec3(c.g,c.b*0.9+c.g*0.25,c.b*0.95+c.g*0.12)*1.04; }",
     "  c+=(hh(gl_FragCoord.xy*0.37+uT)-0.5)*0.035*(0.4+c);",
     "  gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);",
     "}"
@@ -771,6 +781,7 @@
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         loc.paP = gl.getAttribLocation(post, "aP"); loc.puS = gl.getUniformLocation(post, "uS");
         loc.puPx = gl.getUniformLocation(post, "uPx"); loc.puT = gl.getUniformLocation(post, "uT");
+        loc.puRed = gl.getUniformLocation(post, "uRed"); loc.puNbi = gl.getUniformLocation(post, "uNbi");
       }
     }
     // The frame target, made or resized to the canvas; false if this device cannot render to a texture.
@@ -802,7 +813,7 @@
       var pass = target(W, H);
       gl.bindFramebuffer(gl.FRAMEBUFFER, pass ? fbo : null);
       gl.viewport(0, 0, W, H);
-      if (real) gl.clearColor(0.07, 0.015, 0.012, 1); else gl.clearColor(0, 0, 0, 1);
+      if (real) gl.clearColor(0.07, 0.015, 0.012, pass ? 0 : 1); else gl.clearColor(0, 0, 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       var sc = buildScene(st, t, opts, B);
       if (!B.ni) { if (pass) gl.bindFramebuffer(gl.FRAMEBUFFER, null); return; }
@@ -852,6 +863,7 @@
         gl.useProgram(post);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fTex);
         gl.uniform1i(loc.puS, 0); gl.uniform2f(loc.puPx, 1 / W, 1 / H); gl.uniform1f(loc.puT, (now / 1000) % 97);
+        gl.uniform1f(loc.puRed, real ? clamp(st.contact || 0, 0, 1) : 0); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(loc.paP);
         gl.vertexAttribPointer(loc.paP, 2, gl.FLOAT, false, 0, 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
