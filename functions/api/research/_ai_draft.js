@@ -3608,17 +3608,20 @@ export async function aiDraft(ctx, projectId, body) {
         tier: "T2",
         maxOutputTokens: 4000,
         deadlineMs: task === "manuscript_draft"
-          ? Math.max(12000, 17000 - (Date.now() - draftStartMs))
+          ? Math.max(8500, (hasSectionSplit ? 12500 : 14500) - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
     : (task === "protocol" && input.richSynopsis === true
       ? Object.assign({ tier: "T2", maxOutputTokens: 3400 }, overrideArgs)
       : (task === "case_report_draft"
-        ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 24000 }, overrideArgs)
+        ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 14500 }, overrideArgs)
         : overrideArgs));
   let out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
-  if (out.error && task === "manuscript_draft" && !overrideArgs.model && out.error.status === 502 && (Date.now() - draftStartMs) < 19000) {
-    const leftMs = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+  const canT1Fallback = out.error && (task === "manuscript_draft" || task === "case_report_draft") && !overrideArgs.model &&
+    (out.error.status === 502 || out.error.status === 408 || out.error.status === 504 || out.error.status === 524) &&
+    (Date.now() - draftStartMs) < 18000;
+  if (canT1Fallback) {
+    const leftMs = Math.max(9000, 26500 - (Date.now() - draftStartMs));
     out = await oneCall(ctx, projectId, task, system, prompt, Object.assign({}, overrideArgs, {
       tier: "T1",
       maxOutputTokens: 3200,
