@@ -573,7 +573,7 @@
     "    alb=mix(cSq,cGa,tz); wSq=1.0-tz; wGa=tz; vstr=mix(0.55,0.25,tz);",
     "    if(tex && wZb>0.0){ float rz=(tZb.r-tZb.g)/(dot(tZb,vec3(0.333))+0.01); float tz2=smoothstep(0.3,0.5,rz); wSq=mix(wSq,1.0-tz2,wZb); wGa=1.0-wSq; }",
     "  }",
-    "  float h=0.0, spec=1.0, shin=70.0;",
+    "  float h=0.0, spec=1.0, shin=70.0, dry=0.0;",
     // Squamous: smooth, glossy, fine branching vessels; palisade vessels just above the Z-line.
     "  if(wSq>0.0 && tex){",
     "    alb=mix(alb,tSq*(0.85+0.3*vstr),wSq); h+=wSq*0.1*(hSq-0.5); spec=mix(spec,1.35,wSq); shin=mix(shin,95.0,wSq);",
@@ -667,10 +667,17 @@
     "        else if(B.y<2.5){ alb=mix(alb,mix(alb,vec3(0.95,0.80,0.74),0.5),inside*0.8); h+=inside*0.06*pit; }",
     "        else { float cen=1.0-smoothstep(0.42,0.58,d); alb=mix(alb,alb*vec3(1.0,0.88,0.84),inside); alb=mix(alb,vec3(0.66,0.16,0.16),cen*0.85); h+=inside*0.25-cen*0.55; }",
     "        alb*=1.0-0.08*pit*inside; vstr*=1.0-inside;",
-    "      } else if(B.x<4.5 && B.y>0.5){",   // the glottis: a dark V narrowing to the front, edged by pale vocal cords
-    "        float wv=(0.22+0.6*clamp((u+0.9)/1.8,0.0,1.0))*sqrt(max(0.0,1.0-smoothstep(0.45,0.92,u))); float ok=1.0-smoothstep(0.8,0.95,abs(u));",
-    "        float inn=(1.0-smoothstep(wv-0.16,wv-0.02,abs(v)))*ok; float cord=(1.0-smoothstep(0.04,0.13,abs(abs(v)-wv+0.06)))*ok;",
-    "        alb=mix(alb,vec3(0.05,0.02,0.02),inn*0.95); alb=mix(alb,vec3(0.97,0.95,0.9),cord); h+=0.3*cord-1.2*inn; spec=mix(spec,0.0,inn);",
+    "      } else if(B.x<4.5 && B.y>0.5){",   // the glottis (real video: a V, apex to the front, between two thick ivory
+    // vocal cords, arytenoid mounds at the back ends, a dark trachea with faint rings). The cords part on breathing in.
+    "        float op=0.62+0.38*sin(6.2831853*uTime/4.5), tg=clamp((u+0.85)/1.7,0.0,1.0), aa=fwidth(u)+fwidth(v)+0.01;",
+    "        float w=0.5*op*tg*sqrt(max(0.0,1.0-pow(tg,14.0))), inb=step(-0.85,u)*step(u,0.85);",
+    "        float inn=(1.0-smoothstep(w-aa,w+aa,abs(v)))*inb;",
+    "        float wo=0.72*tg*sqrt(max(0.0,1.0-pow(tg,14.0))), cw=wo-w, cord=(1.0-smoothstep(wo-aa,wo+aa,abs(v)))*(1.0-inn)*inb;",
+    "        float halo=(1.0-smoothstep(w+cw,w+cw+0.3,abs(v)))*(1.0-cord)*(1.0-inn)*smoothstep(-1.1,-0.75,u)*(1.0-smoothstep(0.85,1.15,u));",
+    "        float ary=1.0-smoothstep(0.0,0.34,length(vec2((u-0.92)*0.75,abs(v)-0.4)));",
+    "        float ring=0.5+0.5*sin(tg*26.0); vec3 tra=vec3(0.16,0.07,0.065)*(0.55+0.45*ring)*(1.0-0.6*tg);",
+    "        alb=mix(alb,mix(vec3(0.9,0.86,0.9),vec3(0.82,0.72,0.74),smoothstep(0.0,max(cw,0.01),abs(v)-w)),cord); alb=mix(alb,tra,inn*0.96); alb*=1.0-0.3*halo*(1.0-ary); alb=mix(alb,min(alb*1.08,vec3(1.0)),ary);",
+    "        h+=0.12*cord+0.55*ary-0.9*inn-0.15*halo; spec=mix(spec,0.15,inn); spec=mix(spec,0.35,cord); shin=mix(shin,30.0,cord); dry=max(dry,inn+cord);",
     "      } else if(B.x<4.5){",   // appendiceal orifice: a curved slit with a pale lip
     "        float d=length(vec2(u,v)); float a=atan(v,u);",
     "        float arc=(1.0-smoothstep(0.08,0.16,abs(d-0.75)))*smoothstep(-1.8,-1.2,a)*(1.0-smoothstep(1.2,1.8,a));",
@@ -730,7 +737,7 @@
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
     "  spec*=aa; shin=mix(12.0,shin,aa);",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9; drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-0.85*wGa); }",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9*(1.0-0.7*step(s,15.8)*(1.0-dry)); drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-0.85*wGa)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  vec3 V=normalize(-vPos);",
     "  if(dot(N,V)<0.0 && !obj){ N=-N; Ns=-Ns; }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",

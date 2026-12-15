@@ -57,6 +57,12 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   (s 43 to 57), dark where deep, with a meniscus. Colours from HyperKvasir ulcerative colitis grade 3 blood (no real
   active bleeding footage was available): fresh L 42 / chroma 66 / hue 38 (real 40 to 52 / 57 to 75 / 37), pooled about
   L 12 / chroma 25 to 34 (real 14 to 17 / 28 to 35). Not checked against a real spurting vessel.
+- **Throat (`edl9`, 2026-12-15):** the glottis decal (kind 4 cls 1) is a V with a fixed outer edge (the cords'
+  attachments) and medial edges that part on the 4.5 s breath (`uTime`, same period as the wall's `breath`), ivory
+  cords, a recessed vestibule, arytenoid mounds and a dark trachea with faint rings; edges anti-aliased with `fwidth`,
+  no wet glints inside. Above 15.8 cm the wet specular is cut (`step(s,15.8)`): glare in the top third of the view at
+  10.7 cm went from 14.5% to 1.7% (video2 hypopharynx: median 0.02%, p90 1.25%; the white cords count in this metric).
+  Still simplified: no aryepiglottic folds or epiglottis tip over the glottis.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

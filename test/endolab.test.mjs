@@ -447,3 +447,14 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
 });
+
+test('throat: the glottis is a V between vocal cords that part with breathing; less glare on the pharynx', () => {
+  const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
+  const g = GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1);
+  assert.equal(g.length, 1, 'the glottis is drawn in the hypopharynx');
+  const fs = GL.FS, gl = fs.slice(fs.indexOf('float op='), fs.indexOf('dry=max(dry,inn+cord)') + 30);
+  assert.ok(/float op=0\.62\+0\.38\*sin\(6\.2831853\*uTime\/4\.5\)/.test(gl), 'the cords part on the 4.5 s breath, as the wall breathes');
+  assert.ok(/breath\(t\) \{ return Math\.sin\(TAU \* t \/ 4\.5\)/.test(read('endolab-gl.js')), 'same breath period as the wall');
+  assert.ok(/wo=0\.72\*tg/.test(gl) && /cord=/.test(gl) && /ary=/.test(gl) && /fwidth\(u\)/.test(gl), 'fixed outer V, moving cord edges, arytenoids, anti-aliased edges');
+  assert.ok(/dry=max\(dry,inn\+cord\)/.test(gl) && /\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(fs), 'no wet glints in the glottis, fewer on the pharynx');
+});
