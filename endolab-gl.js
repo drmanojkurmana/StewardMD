@@ -71,6 +71,8 @@
      wallAt returns a radius multiplier m (1 = the model's ring radius) and crest (0 to 1, how much of a fold this is)
      at s cm along the route and patient-frame angle th (radians, 0 at 12 o'clock, clockwise), at time t seconds. */
   var WO = { m: 1, crest: 0 };
+  // How far the gastric body opens out from the tube (real look): 0 at the cardia, about 1 in the body, 0 by the antrum.
+  function stomachOpen(s) { return smooth((s - 41.4) / 2.0) * smooth((55 - s) / 3.0); }
   function wallAt(st, s, th, t, out) {
     out = out || WO;
     var rt = M.ROUTES[st.routeId], seg = M.segAt(rt, s), air = clamp(st.air, 0, 1);
@@ -83,8 +85,8 @@
         // Real look, hypopharynx: the larynx bulges in from the front wall and leaves a crescent of lumen behind it.
         // The epiglottis is a curved rim across it, the inlet a deep dark recess in its middle, and the pyriform
         // fossae pockets on either side. Off on the nearest rings, which must fill the view.
-        var lnr = smooth((s - st.s - 0.5) / 1.2), lwin = smooth((s - 11.0) / 0.6) * smooth((15.8 - s) / 0.7);
-        m *= 1 - 0.65 * lwin * clockMask(th, 12, 3.4) * lnr;
+        var lnr = smooth((s - st.s - 0.5) / 1.2), lwin = smooth((s - 11.0) / 2.2) * smooth((15.8 - s) / 0.9);
+        m *= 1 - 0.42 * lwin * clockMask(th, 12, 3.4) * lnr;
         k = gauss(s - 10.85, 0.22) * clockMask(th, 12, 2.4) * lnr; m *= 1 - 0.3 * k; crest = Math.max(crest, k);
         k = gauss(s - 12.7, 0.5) * Math.pow(clockMask(th, 12, 0.7), 2) * lnr; m *= 1 + 0.0 * k;
         k = gauss(s - 13.7, 0.3) * (clockMask(th, 11.2, 0.45) + clockMask(th, 12.8, 0.45)) * lnr; m *= 1 - 0.08 * k; crest = Math.max(crest, k);
@@ -114,9 +116,18 @@
       }
       // Diaphragmatic pinch, moving with breathing.
       k = gauss(s - 40.5, 0.45); if (k > 0.001) { m *= 1 - 0.3 * k * (0.72 + 0.28 * breath(t)); crest = Math.max(crest, k * 0.6); }
+      if (REAL && s > 41 && s < 56) {
+        // Real look: the body is a cavity, not a wider tube. It opens out past the cardia, the greater curve (7 o'clock)
+        // bulging furthest, and narrows again into the antrum. Off on the nearest rings, which must fill the view.
+        var cav = stomachOpen(s) * smooth((s - st.s - 0.6) / 1.4);
+        m *= 1 + cav * (0.45 + 0.75 * clockMask(th, 7, 4.5));
+        // Thick rugae run along the greater curve, still there with air in.
+        k = Math.pow(0.5 + 0.5 * Math.cos(7 * th + 1.1 * Math.sin(s * 0.8 + th * 1.7) + 0.4 * Math.sin(s * 2.3)), 1.4) * clockMask(th, 7, 4) * smooth((s - 41.8) / 1.5) * smooth((54.5 - s) / 2.0);
+        m *= 1 - 0.25 * k * clamp(1.5 - air, 0.45, 1); crest = Math.max(crest, k);
+      }
       if (s > 41 && s < 55.5) {
         // Rugae: wavy ridges along the greater curve, flatter as the stomach fills with air.
-        var rh = 0.15 * clamp(1.35 - air, 0.25, 1);
+        var rh = (REAL ? 0.06 : 0.15) * clamp(1.35 - air, 0.25, 1);
         var ridge = Math.pow(0.5 + 0.5 * Math.cos(22 * th + 0.9 * Math.sin(s * 1.1) + 0.3 * Math.sin(s * 2.9)), 4);
         mask = clockMask(th, 6, 3.8) * smooth((s - 41.3) / 1.6) * smooth((54.8 - s) / 2.2);
         m *= 1 - rh * ridge * mask; crest = Math.max(crest, ridge * mask);
@@ -348,7 +359,6 @@
     }
     // Landmarks that stand off the wall.
     if (rt.id === "ogd") {
-      if (REAL && st.s < 13.6) dec.push({ s: 11.32, th: 0, hl: 0.2, hw: 0.5, kind: 4, cls: 1, seed: 3, x: 0 });
       if (70.6 > st.s + NEAR && 70.6 < s1) {
         var pf = wallFrame(st, 70.6, clockRad(9), t, sway), pr = 0.35 * M.ringRadius(st, pf.p.z, 70.6) * pf.p.z / M.radiusAt(rt, 70.6) * 0.6;
         ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 1.1, pr, pr * 0.7, 0, 7, [0.93, 0.68, 0.55], 3.3);
@@ -446,7 +456,7 @@
     var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
     var rw = M.ringRadius(st, z, s) * z;
     // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach.
-    if (REAL) return 1.15 * clamp(Math.pow(rw / 0.85, 2.4), 0.6, 9);
+    if (REAL) { rw *= 1 + 0.85 * stomachOpen(s); return 1.15 * clamp(Math.pow(rw / 0.85, 2.4), 0.6, 9); }
     return 1.15 * clamp(Math.pow(rw / 0.85, 1.4), 0.6, 3.2);
   }
 
@@ -534,7 +544,7 @@
     "  }",
     // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
     "  if(wGa>0.0 && tex){",
-    "    alb=mix(alb,uReal>0.5 ? mix(vec3(0.745,0.41,0.385),tGa,0.5) : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.68)*1.7,wGa); } h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
+    "    alb=mix(alb,uReal>0.5 ? mix(vec3(0.745,0.41,0.385),tGa,1.0) : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.68)*1.7,wGa); } h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
     "  } else if(wGa>0.0){",
     "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
     "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
@@ -658,7 +668,7 @@
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*min(att,1.4)*(1.0-0.7*uContact);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.6/uExp) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,shin*0.3)*step(0.0,ndl)*spec*min(att,0.7)*(1.0-0.7*uContact);",
     "  }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
