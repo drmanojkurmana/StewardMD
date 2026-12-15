@@ -56,7 +56,7 @@
     try {
       var v = localStorage.getItem(FLAG_GUIDE);
       if (v === "1" || v === "0") return v === "1";
-      return localStorage.getItem("stewardmd.maikPack") === "maik-clinical";
+      return /^(maik-clinical|clinical-kompact-v1)$/.test(localStorage.getItem("stewardmd.maikPack") || "");   // same rule in maik-engine.js guideBookOn()
     } catch (e) { return false; }
   }
   /* Crash-loop guard (owner 2026-11-30: "app keeps restarting"). A build that runs out of WebView memory kills the page, Capacitor
