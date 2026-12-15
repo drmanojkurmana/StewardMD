@@ -465,7 +465,7 @@
 
     var cmForm = cleanCoverMeta(d.coverMeta);
     h.push('<details class="rmd-proto-cover-form" style="margin:12px 0;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-fill);"' + ((cmForm.candidate || cmForm.guide || cmForm.department || cmForm.institution) ? ' open' : '') + '>');
-    h.push('  <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Thesis Cover Page &amp; Institutional Details (for PDF export)</summary>');
+    h.push('  <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">' + (primaryProj ? "Thesis Cover Page &amp; Institutional Details (for PDF export)" : "Cover Page &amp; Institutional Details (for PDF export)") + '</summary>');
     h.push('  <div class="rmd-form-row" style="margin-top:10px;">');
     h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident, MD/MS Junior Resident"></div>');
     h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
@@ -1428,7 +1428,8 @@
             var svT = savedTopicFor(project.id);
             var ssN = (svT && svT.topic && (svT.topic.sampleSizeExplanation || svT.topic.sampleSizeNote)) || "";
             return {
-              title: st.draft.title,
+              title: st.draft.title || project.title || "",
+              studyType: project.studyType || "",
               framework: st.framework,
               researchQuestion: project.researchQuestion || "",
               richSynopsis: true,

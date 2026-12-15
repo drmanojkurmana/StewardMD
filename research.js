@@ -712,8 +712,8 @@
       return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
-      code === "http_504" || code === "http_524" || code === "http_408" ||
-      status === 504 || status === 524 || status === 408 ||
+      code === "http_502" || code === "http_504" || code === "http_524" || code === "http_408" ||
+      status === 502 || status === 504 || status === 524 || status === 408 ||
       /SocketTimeoutException|timed?\s*out|ETIMEDOUT|origin_response_timeout/i.test(String(code + " " + (e.message || "")));
     if (isTimeout) {
       return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
@@ -1957,10 +1957,11 @@
       "#researchMD .rmd-field label { font: 600 12.5px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
-      "  width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
+      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD input[type=date], #researchMD select, #researchMD textarea {",
+      "  width: 100%; max-width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
+      "#researchMD input[type=date] { display: block; }",
       "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
       "#researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus, #researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus-visible, #researchMD select:focus, #researchMD select:focus-visible, #researchMD textarea:focus, #researchMD textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
@@ -1985,7 +1986,7 @@
       "#researchMD .rmd-project-q { margin: 0; font: 400 14.5px/1.55 var(--rmd-f); color: var(--rmd-mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-meta { display: flex; align-items: center; justify-content: space-between; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 10px; margin-top: 2px; }",
       "#researchMD .rmd-meta-val { font-weight: 700; color: var(--rmd-ink); }",
-      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }",
+      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; }",
       "/* Studies Screen & Two-Pane Layout */",
       "#researchMD .rmd-studies-screen { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; width: 100%; max-width: 100%; min-width: 0; }",
       "#researchMD .rmd-studies-paste-wrap { width: 100%; max-width: 100%; min-width: 0; padding: 10px 14px 4px; }",
@@ -4039,7 +4040,23 @@
           locator: s.locator,
           quote: s.quote || ""
         }).then(function (r) {
-          if (r && r.study) copied.push(r.study);
+          var stCreated = r && r.study;
+          if (!stCreated) return;
+          if (s.verified && !stCreated.verified && stCreated.id) {
+            return SMD.api.request("PUT", "/v1/projects/" + encodeURIComponent(sp.id) + "/studies/" + encodeURIComponent(stCreated.id), {
+              version: stCreated.version || 1,
+              verified: true
+            }).then(function (r2) {
+              var cpRow = {}, ck;
+              if (r2 && r2.study) { copied.push(r2.study); return; }
+              for (ck in stCreated) { if (Object.prototype.hasOwnProperty.call(stCreated, ck)) cpRow[ck] = stCreated[ck]; }
+              cpRow.verified = true;
+              copied.push(cpRow);
+            }, function () {
+              copied.push(stCreated);
+            });
+          }
+          copied.push(stCreated);
         }).catch(function () { failed++; }).then(function () { return copyNext(i + 1); });
       }
       return copyNext(0).then(function () {

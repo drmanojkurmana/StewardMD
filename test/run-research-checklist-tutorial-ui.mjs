@@ -137,10 +137,12 @@ try {
     ws.send(JSON.stringify({ id, method: 'Target.attachToTarget', params: { targetId: target.id, flatten: true } }));
   });
   sid = attach.result.sessionId;
+  await call('Page.bringToFront');
   await call('Runtime.enable');
   await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await call('Page.navigate', { url: `http://127.0.0.1:${PORT}/?research=1` });
-
+  await until('document.readyState !== "loading" && !!window.SMD_LAZY', 30000);
+  await ev('(window.SMD_LAZY && SMD_LAZY.isLazy("research")) ? SMD_LAZY.load("research").then(() => 1) : 1');
   ok(await until('!!(window.SMD_RESEARCH && window.SMD_RESEARCH.tutorial)', 20000), 'ResearchMD tutorial module loaded');
   await ev('SMD_RESEARCH.open({ screen: "projects" }); 1;');
   await ev('SMD_RESEARCH.tutorial.startTutorial(SMD_RESEARCH.tutorial.keyForStudyType("Case Report")); 1;');
@@ -229,6 +231,11 @@ try {
   ok(await until('document.querySelector("[data-rmd-approve]").disabled === false', 4000), 'Approve enables once all checklist items are filled');
   ok(await ev('/Filled 6\\. Partial 0\\. Manual 0\\. Missing 0\\./.test(document.querySelector("[data-rmd-counts]").textContent)'), 'tally updates to Filled 6 after entering last item');
 
+  // MS-Word mobile style: toolbar stays collapsed on 390px phone until an editable field is focused
+  const hiddenBeforeFocusDoc = await ev('getComputedStyle(document.querySelector(".rmd-doc-toolbar")).display === "none"');
+  ok(hiddenBeforeFocusDoc, '390px toolbar is hidden before focus to save screen space');
+  await ev('var b = document.querySelector("[data-doc-body]"); if (b) b.focus(); 1');
+  await sleep(80);
   // Toolbar on 390px phone: one row, 44px targets, More menu with aria-haspopup/aria-expanded, Escape & outside tap close
   const toolbarCheck = await ev(`(()=>{
     var cmds = ["bold","italic","underline","insertUnorderedList","insertOrderedList","undo"];
@@ -250,7 +257,7 @@ try {
       expandedFalse: more.getAttribute("aria-expanded") === "false"
     };
   })()`);
-  ok(toolbarCheck && toolbarCheck.ok && toolbarCheck.hasPopup && toolbarCheck.expandedFalse, '390px toolbar is 1 row with 44px targets and More button');
+    ok(toolbarCheck && toolbarCheck.ok && toolbarCheck.hasPopup && toolbarCheck.expandedFalse, '390px toolbar is 1 row with 44px targets and More button');
 
   ok(await click('[data-doc-more]'), 'More menu button clicked');
   ok(await ev('document.querySelector("[data-doc-more]").getAttribute("aria-expanded") === "true" && document.querySelector("[data-doc-more-menu]").hidden === false'), 'More menu opens with aria-expanded=true');

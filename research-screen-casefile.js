@@ -193,9 +193,14 @@
     if (rowYs.length > 1) {
       s.push('<line x1="' + spineX + '" y1="' + (rowYs[0].y + 16) + '" x2="' + spineX + '" y2="' + (rowYs[rowYs.length - 1].y + 16) + '" stroke="#cbd5e1" stroke-width="2.5"/>');
     }
+    function relativeWhen(txt) {
+      var sTxt = trim(txt);
+      var m = sTxt.match(/\b(Day\s+\d+|Week\s+\d+|Month\s+\d+|Within\s+\d+\s+(?:hours?|days?|weeks?|months?)|At\s+discharge|Discharge|\d+\s+(?:hours?|days?|weeks?|months?)\s+(?:later|after|before|of\s+therapy))\b/i);
+      return m ? m[1] : "Clinical course";
+    }
     for (i = 0; i < rowYs.length; i++) {
       var r = rowYs[i];
-      var dayLbl = r.item.day === null ? "Undated" : (r.item.day === 0 ? "Day 0" : ("Day " + r.item.day));
+      var dayLbl = r.item.day === null ? relativeWhen(r.item.text) : (r.item.day === 0 ? "Day 0" : ("Day " + r.item.day));
       var dateLbl = r.item.date || "";
       s.push('<text x="' + (spineX - 14) + '" y="' + (r.y + 15) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111c44">' + svgEsc(dayLbl) + '</text>');
       if (dateLbl) {
@@ -305,7 +310,7 @@
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
       "#researchMD .rmd-casefile-screen .rmd-btn, #researchMD .rmd-casefile-screen label.rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-casefile-screen input[type=text], #researchMD .rmd-casefile-screen input[type=number], #researchMD .rmd-casefile-screen input[type=date], #researchMD .rmd-casefile-screen select, #researchMD .rmd-casefile-screen textarea { min-height: 44px; }",
-      "#researchMD .rmd-casefile-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-casefile-screen input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "@media (min-width: 900px) {",
       "  #researchMD .rmd-cf-invrow { grid-template-columns: 1fr 1fr 1fr 1fr auto; align-items: end; }",
       "  #researchMD .rmd-cf-invremove { grid-column: auto; }",
