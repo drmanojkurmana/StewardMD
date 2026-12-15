@@ -35,17 +35,18 @@ ok("provenance doc lists every rejected mesh", provenance.rejected.every((r) => 
 
 // --- parts ---
 const parts = manifest.parts;
-const ref = parts.filter((p) => !p[10]), live = parts.filter((p) => p[10] === 1), body = parts.filter((p) => p[10] === 2);
+const ref = parts.filter((p) => !p[10]), live = parts.filter((p) => p[10] === 1), body = parts.filter((p) => p[10] === 2), atlas = parts.filter((p) => p[10] === 3);
 ok("2,227 BodyParts3D meshes shipped (2,234 upstream minus 7 exact duplicates)", ref.length === 2227 && provenance.rejected.length === 7);
 ok("66 living-CT surfaces appended after them (source flag 1): 38 organs/vessels/muscles, 27 bones, 1 body surface", live.length === 66 && live.every((p, k) => parts[2227 + k] === p));
 ok("every living-CT part has a torso region and a side only where sided; all but the body surface and costal cartilages name a canonical structure", live.every((p) => ["CHEST", "ABDOMEN", "PELVIS", "SPINE", "BODY"].includes(manifest.regions[p[4]]) && (p[11] === null || p[11] === "left" || p[11] === "right")) && live.filter((p) => !p[9]).map((p) => p[1]).sort().join("|") === "Body surface (skin)|Costal cartilages" && live.filter((p) => p[9]).every((p) => onto[p[9]]));
 ok("living skeleton: T10-L5 + S1 vertebrae, sacrum, lower ribs, hip bones, femurs on the bone canonicals", (() => { const sk = live.filter((p) => manifest.systems[p[3]].id === "skeletal"); const c = {}; sk.forEach((p) => { c[p[9] || "none"] = (c[p[9] || "none"] || 0) + 1; }); return sk.length === 27 && c.THORACIC_VERTEBRA === 3 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.RIB === 12 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.none === 1; })());
 ok("the body surface is one integumentary part spanning the whole scan", (() => { const s = live.filter((p) => manifest.systems[p[3]].id === "integumentary"); return s.length === 1 && manifest.regions[s[0][4]] === "BODY" && (s[0][8][4] - s[0][8][1]) > 0.4; })());
-ok("sources: reference body + living torso CT + living whole-body CT", manifest.sources.length === 3 && manifest.sources[1].id === "live" && manifest.sources[1].modules.length === 3 &&
-  manifest.sources[2].id === "body" && manifest.sources[2].modules.join() === "ct-live-body-axial,ct-live-body-coronal,ct-live-body-sagittal");
+const srcById = Object.fromEntries(manifest.sources.map((x) => [x.id, x]));
+ok("sources: atlas body first (the default), then reference body + living torso CT + living whole-body CT", manifest.sources.map((x) => x.id).join() === "atlas,bp3d,live,body" && srcById.live.modules.length === 3 &&
+  srcById.body.modules.join() === "ct-live-body-axial,ct-live-body-coronal,ct-live-body-sagittal");
 
 // --- the whole body (s1045, body3d.py -> pack3d.mjs --prefix body- -> body_merge.py), part flag 2 ---
-ok("115 whole-body surfaces appended last (flag 2): 114 expert masks + the body surface", body.length === 115 && parts.length === 2227 + 66 + 115 && body.every((p, k) => parts[2293 + k] === p));
+ok("115 whole-body surfaces appended last (flag 2): 114 expert masks + the body surface", body.length === 115 && parts.length === 2227 + 66 + 115 + atlas.length && body.every((p, k) => parts[2293 + k] === p));
 ok("whole-body part ids are BODY_<mask stem>, sides only where sided, every canonical in the ontology",
   body.every((p) => /^BODY_[A-Za-z0-9_]+$/.test(p[0]) && (p[11] === null || p[11] === "left" || p[11] === "right") && (!p[9] || onto[p[9]])) &&
   body.filter((p) => !p[9]).map((p) => p[1]).sort().join("|") === "Body surface (skin)|Costal cartilages");
@@ -73,7 +74,7 @@ ok("every part has a name, a system and a region; every BodyParts3D part an FMA 
 ok("every part's canonical id exists in the ontology", parts.every((p) => !p[9] || onto[p[9]]));
 const BRAIN_VENTRICLES = ["Third ventricle", "Fourth ventricle", "Left lateral ventricle", "Right lateral ventricle", "Interventricular foramen"];
 ok("brain ventricles are filed under the nervous system (upstream had them under 'cardiac')",
-  parts.filter((p) => BRAIN_VENTRICLES.includes(p[1])).length === 5 && parts.filter((p) => BRAIN_VENTRICLES.includes(p[1])).every((p) => manifest.systems[p[3]].id === "nervous"));
+  ref.filter((p) => BRAIN_VENTRICLES.includes(p[1])).length === 5 && ref.filter((p) => BRAIN_VENTRICLES.includes(p[1])).every((p) => manifest.systems[p[3]].id === "nervous"));
 ok("systems: 15, with colours and descriptions", manifest.systems.length === 15 && manifest.systems.every((s) => /^#[0-9a-f]{6}$/i.test(s.color) && s.desc.length > 40));
 
 // --- chunks: files, checksums, index ranges ---
@@ -87,9 +88,9 @@ ok("whole-body set stays under 8 MB gzipped (streamed per system on a phone)", m
 // (its bundled manifest rejected the new sizes). Hashed names make that impossible.
 ok("living-CT chunk filenames carry their own content hash, so R2 objects are never overwritten",
   manifest.chunks.filter((c) => c.src === 1).every((c) => c.url.endsWith(`.${c.sha256.slice(0, 8)}.bin.gz`)));
-let maxIdxOk = true, sizeOk = true, shaOk = true, triangles = 0;
+let maxIdxOk = true, sizeOk = true, shaOk = true, triangles = 0, atlasTris = 0;
 const partsByChunk = new Map();
-parts.forEach((p, i) => { (partsByChunk.get(p[5]) ?? partsByChunk.set(p[5], []).get(p[5])).push(i); });
+parts.forEach((p, i) => { if (p[10] === 3) return; (partsByChunk.get(p[5]) ?? partsByChunk.set(p[5], []).get(p[5])).push(i); });
 for (const [ci, c] of manifest.chunks.entries()) {
   const gz = readFileSync(join(D3, c.url.split("/").pop()));
   if (createHash("sha256").update(gz).digest("hex") !== c.sha256) shaOk = false;
@@ -106,11 +107,22 @@ for (const [ci, c] of manifest.chunks.entries()) {
     if (pid[idx[p[6]]] !== i) maxIdxOk = false;
     triangles += p[7] / 3;
   }
+  // atlas parts span one chunk per tissue (a muscle's belly and tendon), so the atlas counts by chunk
+  if (c.src === 3) { atlasTris += c.i / 3; for (const v of pid) if (v < 2408 || v >= parts.length || parts[v][10] !== 3) maxIdxOk = false; }
 }
 ok("chunk sha256 checksums match the manifest", shaOk);
 ok("chunk raw/gz sizes match the manifest", sizeOk);
 ok("every index is inside its chunk and every part's vertices carry its own part index", maxIdxOk);
 ok("triangle total matches stats (reference + torso) plus the whole body's own stats", Math.round(triangles) === manifest.stats.triangles + manifest.body.stats.triangles);
+
+// --- the atlas body (Z-Anatomy, za_export.py -> pack3d.mjs --prefix za- -> za_merge.py), part flag 3 ---
+ok("atlas body: 2,913 Z-Anatomy parts appended last (flag 3)", atlas.length === 2913 && atlas.every((p, k) => parts[2408 + k] === p) && manifest.stats.atlas_parts === 2913);
+ok("atlas triangles match its own stats, and the default (non-muscle) set stays under 16 MB gzipped",
+  atlasTris === manifest.atlas.stats.triangles && manifest.chunks.filter((c) => c.src === 3 && c.system !== "muscular").reduce((t, c) => t + c.gz, 0) < 16e6);
+ok("every atlas chunk names a tissue colour the manifest defines, or none", manifest.chunks.filter((c) => c.src === 3).every((c) => !c.tint || /^#[0-9a-f]{6}$/i.test(manifest.tints[c.tint])));
+ok("atlas chunk filenames carry their content hash", manifest.chunks.filter((c) => c.src === 3).every((c) => c.url.endsWith(`.${c.sha256.slice(0, 8)}.bin.gz`)));
+ok("atlas credit names Z-Anatomy, CC BY-SA 4.0 and BodyParts3D", /Z-Anatomy/.test(manifest.atlas.credit) && /CC BY-SA 4\.0/.test(manifest.atlas.credit) && /BodyParts3D/.test(manifest.atlas.credit));
+ok("atlas kidneys and liver map to their canonical rows (CT links reach the atlas body)", ["KIDNEY", "LIVER"].every((k) => (manifest.canon[k].atlas || []).length >= 1) && manifest.canon.KIDNEY.left.atlas.length === 1);
 ok("full set under 40 MB and LOD set under 25 MB gzipped (streamed from R2 per system, never bundled)", manifest.stats.gz_bytes < 40e6 && manifest.lod.stats.gz < 25e6);
 // --- slice planes (living CT): every torso slice registered, on a monotonic line ---
 const planes = manifest.planes;

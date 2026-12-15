@@ -8,6 +8,23 @@ CT/MRI slice modules, so a structure links both ways between a 3D mesh and the s
   A slice opened from those modules lands on this body with the CT image drawn as a textured cut
   plane through the meshes at exactly that level (72 registered planes); a slider walks the slices.
 
+- **Atlas body (2026-12-09, DEFAULT body):** fourth source `"atlas"`, part flag 3, `canon[cid].atlas` (+ sided). Z-Anatomy
+  (LluisV/Z-Anatomy, PC-Version `Resources/Models/FBX`, **CC BY-SA 4.0**, built on BodyParts3D) re-exported: 2,913 parts,
+  8.2M source triangles simplified to 1.54M (ratio 0.15, error 0.006), 62 chunks, 19.4 MB gz (default view without
+  muscles ~14 MB). Same frame as BodyParts3D (kidney centres within 3.3 mm, checked by `za_merge.py prep`), so CT links
+  and cut planes need no fit. Coloured by TISSUE, not system: each part is split per material into sub-meshes (muscle
+  belly vs tendon, bone vs cartilage) that share its part index; chunks carry `tint`, `manifest.tints` maps tint to colour,
+  `drawScene` uses it. Parts span several chunks, so `iStart/iCount` is the FIRST sub only (unused at runtime).
+  Chain: `blender -b --factory-startup --python atlas-pipeline/za_export.py -- <fbx dir> <work>` →
+  `python3 za_merge.py prep --work <work>` → `MESHOPT_DIR=<dir> node pack3d.mjs live --in <work> --out <dir> --base 2408
+  --prefix za- --json za.json --ratio 0.15 --error 0.006` → copy `za-*.bin.gz` + `za.json` into `atlas/3d` →
+  `python3 za_merge.py merge --base 2408 --write` (idempotent, proves nothing else moved). Skipped from the FBX: label
+  objects (`.j`/`.i`), muscle ATTACHMENT patches (`.o*`/`.e*`, origin/insertion areas painted on the bones; a future
+  "show attachments" feature), cross-section helpers. 137 fascia-only parts (fasciae, pleura, omenta, bursae) start
+  hidden (`manifest.atlas.hide`, the Layers > Membranes switch, same mechanism as the living-CT bowel). STATE_W is 128
+  (5,321 parts > 4,096). Search on the atlas body lists only atlas meshes + CT structures; selecting a reference-body
+  part or concept switches body. Licence: CC BY-SA 4.0 credit on the About screen and in snapshots; the adapted models
+  are share-alike. Before: BodyParts3D looked blocky (one colour per system, no liver/lung surface).
 - **Flag:** `smd_atlas3d` · default **ON** (owner's 2026-09-04 no-per-device-gating order) · `?atlas3d=0` / `localStorage smd_atlas3d=0` closes it per device · `DEFAULT_ON` constant in `atlas3d.js`
 - **Entry points:** "3D Anatomy" card at the top of the RadioAnatome catalog · "3D" pill on a slice sheet (only when the structure maps) · `ATLAS3D.open({canon:"KIDNEY"})` / `{region:"BRAIN"}` / `{partId:"FJ3145"}`
 - **Files:** `atlas3d.js` (renderer + UI, ES5, no three.js) · `atlas3d.css` · `atlas/3d/manifest.json` (parts, concepts, systems, canon map, CT/MRI links, `sources`, `planes`, `lod`) · `atlas/3d/index.json` (canonical → kind, 2 KB) · geometry chunks: `<system>-N.bin.gz` (27 reference, 31.8 MB) · `<system>-N.lo.bin.gz` (20 reference LOD at 60% of the triangles, 19.6 MB) · `live-<system>-N.bin.gz` (11 living-CT, 4.5 MB) · `atlas/3d/live.json` + `lod.json` (pipeline outputs merged by the importer) · `atlas/3d/provenance.json`
