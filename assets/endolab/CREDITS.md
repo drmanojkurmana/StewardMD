@@ -9,3 +9,11 @@ No patient text, dates or device marks are in any tile.
 - Reference: Borgli H, Thambawita V, Smedsrud PH, et al. HyperKvasir, a comprehensive multi-class image and video
   dataset for gastrointestinal endoscopy. Sci Data 2020;7:283. doi:10.1038/s41597-020-00622-y
 - Source images used for each tile are listed in SOURCES.json.
+
+## Real photos (Real photo button)
+
+The ph-*.jpg files are real endoscopy photographs from HyperKvasir, shown unchanged except for a centre crop that
+removes the scope-position box and device text, and resizing. They are chosen by sharpness, with near-duplicates
+removed; the HyperKvasir class of each is kept (for example esophagitis-a, esophagitis-b-d, z-line, pylorus,
+retroflex-stomach, polyps, cecum, ileum, retroflex-rectum). Same dataset, licence and reference as above; the source
+file of each photo is listed under "photos" in SOURCES.json.

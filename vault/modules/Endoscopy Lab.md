@@ -38,6 +38,10 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   oesophageal folds, a front-to-back slit when collapsed, a closed sphincter rosette at 40 cm. Saliva bubbles sit on the
   wall. Credits: `assets/endolab/CREDITS.md`, `SOURCES.json`, and a line in the OGD debrief Reference list.
   `build-www.sh` copies `assets/endolab/`. Nothing moves on screen, so the tap test is unchanged.
+- **Real photo (`edl6`, flag `smd_endolab_photos`, default ON; `"0"` hides it):** a Real photo button in the control row
+  opens a sheet of genuine HyperKvasir photos (CC BY 4.0) of what the view shows: a visible finding first (LA grade, polyp),
+  then retroflexion (cardia, rectum), then position (Z-line, pylorus, caecum). 52 photos `assets/endolab/ph-<key>-<n>.jpg`
+  (520 px, about 57 KB each), listed in `SOURCES.json` "photos" and `CREDITS.md`; the debrief adds the reference when used.
 - **Flag + default:** `smd_endolab`, default **ON**. Kill switch `localStorage.smd_endolab = "0"` or `?endolab=0`;
   `?endolab=1` forces it on. The Home tile, the ACT handler and the loader read the same rule.
 - **Data:** localStorage `smd_endolab_v1` = `{ mode: "coached" | "exam", best: { caseId: percent, drill: n } }`. No
@@ -62,4 +66,4 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   the tap test's screen places, inward normals, near ring covers the view, 3D flag and fallback, ES5 and text rules,
   wiring). Frames were checked by rendering with headless-gl.
 - **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
-  (Prague), varices, a lower GI bleed case, landmark photos shown back as thumbnails.
+  (Prague), varices, a lower GI bleed case, landmark photos shown back as thumbnails, real lesion photos on the 3D wall.

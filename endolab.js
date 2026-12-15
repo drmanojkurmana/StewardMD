@@ -18,6 +18,61 @@
     if (!el || el._nbi === on) return;
     el._nbi = on; el.style.filter = on ? "url(#edlNbiF)" : ""; el.style.webkitFilter = on ? "url(#edlNbiF)" : "";
   }
+  /* Real photos (HyperKvasir, CC BY 4.0): what a real scope shows for the finding or landmark in view, to set beside the
+     drawn view. Flag smd_endolab_photos ("0" turns it off). */
+  var PHOTOS = {
+    "la-a": { n: 6, title: "LA grade A oesophagitis" },
+    "la-bd": { n: 6, title: "LA grade B to D oesophagitis", note: "HyperKvasir groups grades B, C and D together." },
+    zline: { n: 6, title: "Z-line" },
+    cardia: { n: 6, title: "Cardia in retroflexion" },
+    pylorus: { n: 6, title: "Pylorus" },
+    polyp: { n: 6, title: "Colorectal polyp" },
+    caecum: { n: 6, title: "Caecum" },
+    ileum: { n: 4, title: "Terminal ileum" },
+    "retro-rectum": { n: 6, title: "Rectum in retroflexion" }
+  };
+  var PHOTO_TOPICS = { ogd: ["la-a", "la-bd", "zline", "cardia", "pylorus"], colon: ["polyp", "caecum", "ileum", "retro-rectum"] };
+  var PHOTO_REF = "Real endoscopy photos from HyperKvasir (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
+  function photosOn() { try { return G.localStorage.getItem("smd_endolab_photos") !== "0"; } catch (e) { return true; } }
+  // The topic that matches the view: a visible finding first, then the landmark the tip is at.
+  function photoKey(s) {
+    for (var i = 0; i < s.findings.length; i++) {
+      var f = s.findings[i]; if (!M.findingVisible(s, f)) continue;
+      if (f.scheme === "la") return f.cls === "A" ? "la-a" : "la-bd";
+      if (f.scheme === "paris") return "polyp";
+    }
+    if (s.routeId === "ogd") {
+      if (s.retro) return "cardia";
+      if (s.s >= 35 && s.s < 41.5) return "zline";
+      if (s.s >= 57 && s.s < 63) return "pylorus";
+    } else {
+      if (s.retro) return "retro-rectum";
+      if (s.s >= 85) return "caecum";
+    }
+    return null;
+  }
+  function openPhoto(key, i) {
+    var r = st.run; if (!r) return;
+    var topics = PHOTO_TOPICS[r.s.routeId] || [], p = key && PHOTOS[key], v = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "";
+    var html = "";
+    if (p) {
+      i = ((i || 0) % p.n + p.n) % p.n; r.photoSeen = true;
+      html += "<h2>Real photo: " + esc(p.title) + "</h2>" +
+        '<img class="edl-ph" src="/assets/endolab/ph-' + key + "-" + (i + 1) + ".jpg?v=" + esc(v) + '" alt="Real endoscopy photo: ' + esc(p.title) + '" width="520" height="520">' +
+        '<div class="edl-ph-nav"><button class="edl-sec" data-act="phgo" data-id="' + key + '" data-i="' + (i - 1) + '" aria-label="Previous photo">' + icon("chevron_left") + "</button>" +
+        "<span>" + (i + 1) + " of " + p.n + "</span>" +
+        '<button class="edl-sec" data-act="phgo" data-id="' + key + '" data-i="' + (i + 1) + '" aria-label="Next photo">' + icon("chevron_right") + "</button></div>" +
+        (p.note ? '<p class="edl-ph-note">' + esc(p.note) + "</p>" : "");
+    } else {
+      html += "<h2>Real photos</h2><p class=\"edl-ph-note\">No real photo matches this view yet. Pick a topic.</p>";
+    }
+    html += '<div class="edl-opts">' + topics.map(function (k) {
+      var on = k === key;
+      return '<button class="edl-opt' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="phgo" data-id="' + k + '" data-i="0">' + esc(PHOTOS[k].title) + "</button>";
+    }).join("") + "</div>" +
+      '<p class="edl-ph-ref">Reference: ' + esc(PHOTO_REF) + "</p>";
+    closeSheet(); openSheet(html, { photo: key });
+  }
   function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
   var IMG_REF = "Mucosa texture from HyperKvasir images (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
   var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
@@ -145,7 +200,7 @@
     var db = s.best.drill;
     var html = top("Close Endoscopy Lab", "Endoscopy Lab", "Steer a scope, spot and grade lesions") +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn, not photographed.</p>' +
+      '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn; Real photo shows genuine endoscopy photos of what you are looking at.</p>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
       '<button role="radio" aria-checked="' + coached + '" class="' + (coached ? "on" : "") + '" data-act="mode" data-id="coached">Coached</button>' +
       '<button role="radio" aria-checked="' + !coached + '" class="' + (!coached ? "on" : "") + '" data-act="mode" data-id="exam">Exam</button></div>' +
@@ -206,6 +261,7 @@
           '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
+      (photosOn() ? '<button class="edl-btn" data-act="realpic">' + icon("image") + "<span>Real photo</span></button>" : "") +
       "</div></div>" +
       '<div class="edl-caps" id="edlCaps"></div>' +
       "</div>";
@@ -432,6 +488,7 @@
     }
     var refs = c.refs.slice(); if (c.goal.bbps) M.SCHEMES.bbps.refs.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
     if (c.route === "ogd" && G.ENDOLAB_GL && G.ENDOLAB_GL.realOn()) refs.push(IMG_REF);
+    if (r && r.photoSeen) refs.push(PHOTO_REF);
     var html = top("Back to cases", "Debrief", c.title) +
       '<div class="edl-scroll"><div class="edl-col">' +
       '<div class="edl-total"><b>' + sc.total + '%</b><span>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
@@ -522,6 +579,8 @@
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
     if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
+    if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }
+    if (act === "phgo" && r) { openPhoto(id, +b.getAttribute("data-i") || 0); return; }
     if (act === "position" && r) {
       var order = ["left", "supine", "right"], nx = order[(order.indexOf(r.s.position) + 1) % 3];
       M.setPosition(r.s, nx);

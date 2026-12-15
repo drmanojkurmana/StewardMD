@@ -338,3 +338,24 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   const f2 = fakeCtx(); const st2 = M.newState('ogd-photo', 2); st2.s = 30; st2.contact = 1; st2.light = 'nbi';
   R.drawOverlay(f2.ctx, st2, { now: 100 }); assert.equal(f2.bad(), 0);
 });
+
+test('real photos: every photo the sheet can show ships, is small, credited, and the button has a kill switch', () => {
+  const ui = read('endolab.js');
+  const block = ui.match(/var PHOTOS = \{([\s\S]*?)\n  \};/)[1];
+  const keys = [...block.matchAll(/"?([a-z-]+)"?: \{ n: (\d+), title: "([^"]+)"/g)].map((m) => [m[1], +m[2], m[3]]);
+  assert.ok(keys.length >= 9, 'topics listed');
+  const src = JSON.parse(read('assets/endolab/SOURCES.json')).photos;
+  for (const [k, n] of keys) for (let i = 1; i <= n; i++) {
+    const name = 'ph-' + k + '-' + i + '.jpg';
+    const b = readFileSync(new URL('../assets/endolab/' + name, import.meta.url));
+    assert.ok(b[0] === 0xff && b[1] === 0xd8 && b.length < 90 * 1024, name + ' is a JPEG under 90 KB');
+    assert.ok(src[name], name + ' has its HyperKvasir source recorded');
+  }
+  // Every topic offered on a route exists, and the photos used put the credit in the debrief.
+  const topics = JSON.parse(ui.match(/var PHOTO_TOPICS = (\{[^;]+\});/)[1].replace(/(\w+):/g, '"$1":'));
+  for (const r of Object.values(topics)) for (const k of r) assert.ok(keys.some((x) => x[0] === k), 'topic ' + k + ' has photos');
+  assert.ok(/HyperKvasir/.test(ui.match(/var PHOTO_REF = "([^"]+)"/)[1]) && /r\.photoSeen\) refs\.push\(PHOTO_REF\)/.test(ui), 'credited in the debrief');
+  assert.ok(/smd_endolab_photos"\) !== "0"/.test(ui) && /photosOn\(\) \? '<button class="edl-btn" data-act="realpic"/.test(ui), 'flag hides the button');
+  assert.ok(/ph-\*\.jpg/.test(read('assets/endolab/CREDITS.md')), 'credits describe the photos');
+});
+
