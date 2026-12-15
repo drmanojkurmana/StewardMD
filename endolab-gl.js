@@ -174,7 +174,7 @@
   /* Screen point (model units, as model.project) of the shaped wall at s, th. */
   function wallScreen(st, s, th, t, sway) {
     var z = s - st.s, c = M.ringCentre(st, z), r = M.ringRadius(st, z, s);
-    var w = wallAt(st, s, th, t), a = th + st.torque;
+    var w = wallAt(st, s, th, t), a = th + M.twist(st);
     var sy = sway * Math.min(1, z / 3);
     return { x: c.x + Math.sin(a) * r * w.m, y: c.y + sy - Math.cos(a) * r * w.m, z: z, cx: c.x, cy: c.y + sy, r: r, m: w.m, crest: w.crest };
   }
@@ -309,7 +309,7 @@
       if (rt.id === "ogd" && sa < 18) vstr = 0.6;
       centres.push([c.x * z, -cy * z, z]);
       for (var j = 0; j < cols; j++) {
-        var th = j / NSEG * TAU, w = wallAt(st, sa, th, t), a = th + st.torque, rr = r * w.m;
+        var th = j / NSEG * TAU, w = wallAt(st, sa, th, t), a = th + M.twist(st), rr = r * w.m;
         var sx = c.x + Math.sin(a) * rr, sy = cy - Math.cos(a) * rr;
         B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, 0,
           pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, vstr,
@@ -399,7 +399,7 @@
   /* Retroflexion: looking back up at the cardia from the gastric body, with the scope's own shaft running into it. */
   function buildRetro(st, t, B) {
     var near = clamp((st.s - 41) / 13, 0, 1), air = clamp(st.air, 0, 1);
-    var cr = 0.32 - near * 0.1, ca = st.torque;            // cardia size and twist
+    var cr = 0.32 - near * 0.1, ca = M.twist(st);            // cardia size and twist
     // Cardia centre on screen: (0, -0.25) turned by the twist.
     var ccx = Math.sin(ca) * 0.25, ccy = -Math.cos(ca) * 0.25;
     var RO = 26, CO = NSEG + 1, base = B.nv, pal = M.PAL.stomach;
@@ -776,7 +776,7 @@
      exposure of a video chip (about 1/50 s) between two poses dt seconds apart, in camera-pass uv: [pan x, pan y
      (uv y is up), roll in radians, zoom]. A jump of more than a quarter second is a pause, not a move. */
   var SHUTTER = 1 / 50, MB_MAX = 0.05;
-  function viewPose(st) { var c = M.ringCentre(st, 3); return { x: c.x, y: c.y, tq: st.torque, s: st.s }; }
+  function viewPose(st) { var c = M.ringCentre(st, 3); return { x: c.x, y: c.y, tq: M.twist(st), s: st.s }; }
   function motionBlur(a, b, dt) {
     if (!a || !b || !(dt > 0.001) || dt > 0.25) return [0, 0, 0, 0];
     var k = SHUTTER / dt, px = (b.x - a.x) * k * 0.485, py = -(b.y - a.y) * k * 0.485;

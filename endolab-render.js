@@ -176,7 +176,7 @@
     // Triradiate fold: a Y of three ridges meeting near the middle.
     ctx.save(); ctx.lineCap = "round";
     for (var k = 0; k < 3; k++) {
-      var a = st.torque + k * 2.094 + 0.3;
+      var a = M.twist(st) + k * 2.094 + 0.3;
       ctx.beginPath(); ctx.moveTo(px + Math.sin(a) * rr * 0.12, py - Math.cos(a) * rr * 0.12); ctx.lineTo(px + Math.sin(a) * rr * 0.95, py - Math.cos(a) * rr * 0.95);
       ctx.strokeStyle = rgb(pal.fold, 0.75); ctx.lineWidth = Math.max(1.5, rr * 0.07); ctx.stroke();
       ctx.strokeStyle = rgb(pal.deep, 0.35); ctx.lineWidth = Math.max(0.8, rr * 0.02); ctx.stroke();
@@ -194,7 +194,7 @@
       if (zP > 0.4 && zP < 9) {
         var c = M.ringCentre(st, zP), r = M.ringRadius(st, zP, 61.6), x = cx + c.x * R, y = cy + c.y * R;
         ctx.save(); ctx.strokeStyle = rgb(M.PAL.stomach.fold, 0.7); ctx.lineWidth = Math.max(1, r * R * 0.12);
-        for (var k = 0; k < 8; k++) { var a = k * 0.785 + st.torque; ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * R * 0.9, y - Math.cos(a) * r * R * 0.9); ctx.lineTo(x + Math.sin(a) * r * R * 1.9, y - Math.cos(a) * r * R * 1.9); ctx.stroke(); }
+        for (var k = 0; k < 8; k++) { var a = k * 0.785 + M.twist(st); ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * R * 0.9, y - Math.cos(a) * r * R * 0.9); ctx.lineTo(x + Math.sin(a) * r * R * 1.9, y - Math.cos(a) * r * R * 1.9); ctx.stroke(); }
         ctx.restore();
       }
       // Major papilla on the medial wall of D2.
@@ -222,7 +222,7 @@
       var ao = M.project(st, 91.2, 3, 0.35);
       if (ao && ao.onScreen && ao.z < 8) {
         var ap = toPx(ao, cx, cy, R), aw = Math.max(2, M.ringRadius(st, ao.z, 91.2) * R * 0.12);
-        ctx.save(); ctx.translate(ap.x, ap.y); ctx.rotate(0.6 + st.torque);
+        ctx.save(); ctx.translate(ap.x, ap.y); ctx.rotate(0.6 + M.twist(st));
         ctx.strokeStyle = "rgba(70,20,20,0.85)"; ctx.lineWidth = Math.max(1, aw * 0.35); ctx.beginPath(); ctx.arc(0, 0, aw, 0.4, 2.7); ctx.stroke();
         ctx.strokeStyle = "rgba(255,220,210,0.5)"; ctx.lineWidth = Math.max(0.8, aw * 0.18); ctx.beginPath(); ctx.arc(0, -aw * 0.15, aw * 1.2, 0.5, 2.6); ctx.stroke();
         ctx.restore();
@@ -416,7 +416,7 @@
     var g = ctx.createRadialGradient(cx, cy + R * 0.2, R * 0.05, cx, cy, R * 1.1);
     g.addColorStop(0, rgb(mix(pal.base, [255, 220, 200], 0.15))); g.addColorStop(0.7, rgb(pal.base)); g.addColorStop(1, rgb(pal.deep));
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(st.torque);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(M.twist(st));
     ctx.lineCap = "round";
     for (var k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(-R * 0.9 + k * R * 0.28, R * 0.95); ctx.quadraticCurveTo(-R * 0.6 + k * R * 0.2, R * 0.3, -R * 0.2 + k * R * 0.07, -R * 0.05); ctx.strokeStyle = rgb(pal.fold, 0.6); ctx.lineWidth = R * 0.05; ctx.stroke(); }
     // Cardia hugging the shaft.

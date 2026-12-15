@@ -394,3 +394,32 @@ test('saliva: foam on the upper oesophagus wall that suction clears, bubbles tha
   const ds = R.drillState(M.drillQuestion(3, 'la')); assert.ok(ds.froth === null && ds.bubbles === null, 'drill stills are clean');
   for (const t of [0, 200, 900]) { const f = fakeCtx(); const s4 = M.newState('ogd-photo', 2); s4.s = 20; s4.t = t; R.draw(f.ctx, s4, { now: 1 }); R.drawOverlay(f.ctx, s4, { now: 1 }); assert.equal(f.bad(), 0); }
 });
+
+test('hand: the idle view is never still but moves like a quiet real hand; the tip lags the wheels; taps stay true', () => {
+  const st = M.newState('ogd-photo', 9); st.s = 28; centreTip(st);
+  const dt = 1 / 30, pans = [], rolls = []; let prev = null;
+  for (let i = 0; i < 30 * 40; i++) {
+    M.step(st, {}, dt);
+    const c = M.ringCentre(st, 3), r = M.twist(st);
+    if (prev) { pans.push(Math.hypot(c.x - prev.x, c.y - prev.y) / dt / 2); rolls.push(Math.abs(r - prev.r) / dt * 57.3); }
+    prev = { x: c.x, y: c.y, r };
+  }
+  const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+  // REAL-Colon 001-011, quietest third of frames: pan 0.004 to 0.07 frame widths/s, roll about 0.1 to 0.5 deg/s.
+  assert.ok(med(pans) > 0.01 && med(pans) < 0.05, 'idle pan ' + med(pans));
+  assert.ok(Math.max(...pans) < 0.09, 'idle never jumps');
+  assert.ok(med(rolls) > 0.03 && med(rolls) < 0.5, 'idle roll ' + med(rolls));
+  assert.ok(pans.filter((x) => x < 1e-4).length === 0, 'never perfectly still');
+  // Lag: a sudden turn of the wheels moves the view about two thirds of the way in 0.15 s and fully by 0.6 s.
+  const o0 = M.lumenOffset(st, 1.5).x; M.setTip(st, st.tipX + 0.3, st.tipY);
+  M.step(st, {}, 0.15); const o1 = M.lumenOffset(st, 1.5).x;
+  for (let i = 0; i < 9; i++) M.step(st, {}, 0.05); const o2 = M.lumenOffset(st, 1.5).x;
+  assert.ok(o0 - o1 > 0.14 && o0 - o1 < 0.26, 'lag at 0.15 s ' + (o0 - o1));
+  assert.ok(Math.abs(o0 - o2 - 0.3) < 0.05, 'caught up ' + (o0 - o2));
+  // Whatever the hand does, the tap test, the 2D drawing and the 3D wall use the same pose.
+  const f = { id: 'x', kind: 'polyp', at: st.s + 3, clock: 4 }, p = M.project(st, f.at, f.clock, 1);
+  const w = GL.wallScreen(st, f.at, M.clockRad(f.clock), 0, 0);
+  assert.ok(Math.abs(w.x - (w.cx + (p.x - w.cx) * w.m)) < 0.06 && Math.abs(p.x - M.ringCentre(st, 3).x - Math.sin(M.clockRad(4) + M.twist(st)) * p.r) < 1e-9, 'one pose for all');
+  assert.ok(/M\.twist\(st\)/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-render.js')), 'the views read the twist with the hand roll');
+  assert.ok(/if \(stillMotion\(\)\) s\.hand = null/.test(read('endolab.js')), 'reduced motion turns the hand off');
+});

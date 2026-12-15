@@ -43,6 +43,12 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   what is left; `salivaStep` takes suction within about 3.5 cm ahead (faster nearer) and thins with a wash. The old
   `clean.oesophagus` hide is gone. Matched to video5a: foam L +12 over the wall (real +9 to +13), contrast about twice
   the wall's, same chroma, hue a few degrees yellower. Drill stills have none.
+- **Hand (`edl7`, 2026-12-15):** `st.hand` (`handStep`): the view lags the wheels by about 0.15 s and an idle hand
+  drifts and trembles (sums of sines, seeded phase). Applied inside `lumenOffset` and `M.twist(st)` (torque plus hand
+  roll), which `project`, `ringCentre`, the 2D layer and the 3D wall all read, so taps stay true; nothing outside the
+  model reads `st.torque` for drawing any more (`lookDir` still uses the set torque). Off with reduced motion. Idle
+  motion matched to the quietest third of REAL-Colon 001-011: pan median 0.025 frame widths/s (real quiet third 0.004
+  to 0.067), roll median about 0.17 deg/s (real 0.1 to 0.5), never fully still.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

@@ -172,6 +172,7 @@
     var c = M.caseById(id); if (!c) return renderHub();
     seed = seed || ((Math.random() * 1e9) | 0) + 1;
     var s = M.newState(id, seed);
+    if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
