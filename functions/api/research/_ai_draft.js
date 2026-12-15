@@ -891,8 +891,13 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     ? new Set(extras.onlySectionIds.map((x) => String(x || "").trim().toLowerCase()))
     : null;
   const singleSecId = extras && extras.singleSectionId ? String(extras.singleSectionId).trim().toLowerCase() : "";
+  if (!byId.size && typeof root.text === "string" && root.text.trim()) {
+    const targetOnlyId = singleSecId || (onlyIds && onlyIds.size === 1 ? Array.from(onlyIds)[0] : "");
+    if (targetOnlyId) byId.set(targetOnlyId, root.text);
+  }
   const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id)) ||
-    (singleSecId && byId.has(singleSecId));
+    (singleSecId && byId.has(singleSecId)) ||
+    (onlyIds && Array.from(onlyIds).some((id) => byId.has(id)));
   if (!hasCore) return null;
   if ((!singleSecId || singleSecId === "declarations") && (!onlyIds || onlyIds.has("declarations"))) {
     if (extras && extras.declarations && !byId.has("declarations")) {
@@ -3387,8 +3392,14 @@ export async function aiDraft(ctx, projectId, body) {
     let backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     const titleSeed = asText(input.title || project.title, 300);
     const questionSeed = asText(input.researchQuestion || project.research_question, 1000);
-    if (!backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
-      backgroundRefs = await fetchBackgroundRefsForTopic(titleSeed, questionSeed, env);
+    const reqSecSet = (Array.isArray(input.sectionIds) && input.sectionIds.length)
+      ? new Set(input.sectionIds.map((x) => String(x || "").trim().toLowerCase()))
+      : (input.draftOption && input.draftOption.sectionId
+        ? new Set([String(input.draftOption.sectionId).trim().toLowerCase()])
+        : null);
+    const needsBgRefs = !reqSecSet || reqSecSet.has("introduction") || reqSecSet.has("discussion");
+    if (needsBgRefs && !backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
+      backgroundRefs = await fetchBackgroundRefsForTopic(titleSeed, questionSeed, env, { targetCount: 10, limit: 12, budgetMs: 2600 });
     }
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
@@ -3437,12 +3448,18 @@ export async function aiDraft(ctx, projectId, body) {
       hasSurvival: hasSurvivalAnalysis,
     });
     const lengthRule = directives.lengthRule;
-    const existingSecsContext = draftOpt.sectionId
+    const existingSecsContext = (draftOpt.sectionId || (Array.isArray(input.sectionIds) && input.sectionIds.length))
       ? (Array.isArray(input.existingSections) && input.existingSections.length
         ? input.existingSections
         : (bits.sections || []).map((s) => ({ id: s.section_id, heading: s.heading, text: s.text })))
-          .filter((s) => s && s.id && String(s.id).toLowerCase() !== draftOpt.sectionId && String(s.text || "").trim())
-          .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
+          .filter((s) => {
+            const sid = String((s && s.id) || "").toLowerCase();
+            if (!sid || !String((s && s.text) || "").trim()) return false;
+            if (draftOpt.sectionId && sid === draftOpt.sectionId) return false;
+            if (Array.isArray(input.sectionIds) && input.sectionIds.some((x) => String(x || "").toLowerCase() === sid)) return false;
+            return true;
+          })
+          .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 350))
           .join("\n")
       : "";
     const hasLogisticInResults = /\blogistic regression\b|\bodds ratio\b|\bOR\s+\d/i.test(savedResults || "");
@@ -3564,9 +3581,9 @@ export async function aiDraft(ctx, projectId, body) {
   const callArgs = (task === "manuscript_draft" || task === "manuscript_expand")
     ? Object.assign({
         tier: "T2",
-        maxOutputTokens: hasSectionSplit ? 2600 : 4000,
+        maxOutputTokens: 4000,
         deadlineMs: task === "manuscript_draft"
-          ? Math.max(15000, 24000 - (Date.now() - draftStartMs))
+          ? Math.max(12000, 17000 - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
     : (task === "protocol" && input.richSynopsis === true
@@ -3574,7 +3591,15 @@ export async function aiDraft(ctx, projectId, body) {
       : (task === "case_report_draft"
         ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 24000 }, overrideArgs)
         : overrideArgs));
-  const out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
+  let out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
+  if (out.error && task === "manuscript_draft" && !overrideArgs.model && out.error.status === 502 && (Date.now() - draftStartMs) < 19000) {
+    const leftMs = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+    out = await oneCall(ctx, projectId, task, system, prompt, Object.assign({}, overrideArgs, {
+      tier: "T1",
+      maxOutputTokens: 3200,
+      deadlineMs: leftMs,
+    }));
+  }
   if (out.error) return out.error;
   let totalCostInr = out.costInr || 0;
   let totalCostMt = out.costMt != null ? out.costMt : inrToMt(totalCostInr);
@@ -3825,6 +3850,33 @@ export async function aiDraft(ctx, projectId, body) {
       onlySectionIds: Array.isArray(input.sectionIds) && input.sectionIds.length ? input.sectionIds : null,
       draftOption: ctxDraftOpt || null,
     });
+    if (!draft && (Date.now() - draftStartMs) < 18500) {
+      const mdLeft = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+      const reqIdsNote = Array.isArray(input.sectionIds) && input.sectionIds.length
+        ? input.sectionIds.join(", ")
+        : (ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "abstract, introduction, methods, results, discussion, declarations");
+      const mdRepairPrompt = prompt + "\n\nYour previous reply did not return a complete valid JSON draft. Return ONLY one COMPLETE valid JSON object {title, keywords, keyPoints, sections:[{id, heading, text}]} containing non-empty text for: " + reqIdsNote + ", keeping JSON concise so it fits inside 3,000 output tokens.";
+      const mdRetry = await oneCall(ctx, projectId, task, system, mdRepairPrompt, Object.assign({ tier: "T1", maxOutputTokens: 3200, deadlineMs: mdLeft }, overrideArgs));
+      if (!mdRetry.error) {
+        totalCostInr += mdRetry.costInr || 0;
+        totalCostMt += mdRetry.costMt != null ? mdRetry.costMt : inrToMt(mdRetry.costInr || 0);
+        usedModel = mdRetry.model || usedModel;
+        const mdParsed2 = extractJson(mdRetry.text);
+        if (mdParsed2) {
+          draft = manuscriptDraft(mdParsed2, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits), measureByRunId, {
+            isMeta: !!(manuscriptDraftCtx && manuscriptDraftCtx.isMeta),
+            searchYear: singleSearchYear,
+            declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
+            appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
+            appendixHeading: "Appendix: Search Strategies and Study Characteristics",
+            stripProspero: !!(manuscriptDraftCtx && !manuscriptDraftCtx.isMeta && !manuscriptDraftCtx.isTrial),
+            singleSectionId: ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "",
+            onlySectionIds: Array.isArray(input.sectionIds) && input.sectionIds.length ? input.sectionIds : null,
+            draftOption: ctxDraftOpt || null,
+          });
+        }
+      }
+    }
     if (draft && (needsClientExpand || (Array.isArray(input.sectionIds) && input.sectionIds.length))) {
       if (needsClientExpand) draft.needsExpansion = true;
       if (expandTargetsObj) draft.expandTargets = expandTargetsObj;

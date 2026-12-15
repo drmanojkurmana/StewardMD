@@ -1700,12 +1700,13 @@
         try {
           var vv = G.visualViewport;
           if (vv && typeof G.innerHeight === "number") {
-            var gap = Math.max(8, Math.round(G.innerHeight - (vv.offsetTop + vv.height) + 8));
+            var kb = Math.round(G.innerHeight - (vv.offsetTop + vv.height));
+            var gap = kb > 40 ? kb + 8 : 56;
             docTb.style.setProperty("--rmd-kb-offset", gap + "px");
             return;
           }
         } catch (eVv) {}
-        docTb.style.setProperty("--rmd-kb-offset", "8px");
+        docTb.style.setProperty("--rmd-kb-offset", "56px");
       }
       function setDocFocused(on) {
         if (docBlurTimer) { clearTimeout(docBlurTimer); docBlurTimer = null; }
