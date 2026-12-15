@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Score and extract REAL-Colon 001-011 frames for Endoscopy Lab.
+
+Uses python3, numpy, and Pillow only (no cv2).
+
+Phase 1 usage:
+    python3 scripts/endolab-realcolon.py score
+"""
+import argparse
+import json
+import math
+import os
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+DEFAULT_SRC = Path("/Users/mkk/Downloads/Approved Images for Reuse/001-011_frames")
+DEFAULT_SCORES = Path(".claude-tmp/rc-scores.json")
+
+_WORKER_CTX = {}
+
+
+def box_blur_2d(arr: np.ndarray, radius: int) -> np.ndarray:
+    """Separable 2D box blur with edge clamping using cumulative sums."""
+    k = 2 * radius + 1
+    p0 = np.pad(arr, ((radius, radius), (0, 0)), mode="edge")
+    c0 = np.vstack([
+        np.zeros((1, arr.shape[1]), dtype=np.float32),
+        np.cumsum(p0, axis=0, dtype=np.float32),
+    ])
+    v = (c0[k:] - c0[:-k]) / k
+    p1 = np.pad(v, ((0, 0), (radius, radius)), mode="edge")
+    c1 = np.hstack([
+        np.zeros((arr.shape[0], 1), dtype=np.float32),
+        np.cumsum(p1, axis=1, dtype=np.float32),
+    ])
+    return (c1[:, k:] - c1[:, :-k]) / k
+
+
+def find_frame_indices(src_dir: Path) -> list[int]:
+    """Return sorted integer frame indices from 001-011_<n>.jpg files."""
+    indices = []
+    for entry in os.scandir(src_dir):
+        name = entry.name
+        if name.startswith("001-011_") and name.endswith(".jpg"):
+            stem = name[len("001-011_"):-len(".jpg")]
+            if stem.isdigit():
+                indices.append(int(stem))
+    indices.sort()
+    return indices
+
+
+def detect_octagon_crop(src_dir: Path, indices: list[int]):
+    """Detect the active octagon bounding square and interior masks."""
+    n = len(indices)
+    sample_idx = [indices[int(i * (n - 1) / 9)] for i in range(10)]
+    mx = None
+    for idx in sample_idx:
+        arr = np.asarray(Image.open(src_dir / f"001-011_{idx}.jpg")).max(axis=2)
+        mx = arr if mx is None else np.maximum(mx, arr)
+
+    active_full = mx > 15
+    valid_cols = np.where(active_full.sum(axis=0) > 50)[0]
+    valid_rows = np.where(active_full.sum(axis=1) > 50)[0]
+    x_min, x_max = int(valid_cols[0]), int(valid_cols[-1]) + 1
+    y_min, y_max = int(valid_rows[0]), int(valid_rows[-1]) + 1
+
+    w = x_max - x_min
+    h = y_max - y_min
+    side = min(w, h)
+    cx_box = (x_min + x_max) // 2
+    cy_box = (y_min + y_max) // 2
+    cx0 = max(0, cx_box - side // 2)
+    cy0 = max(0, cy_box - side // 2)
+    crop_box = (cx0, cy0, cx0 + side, cy0 + side)
+
+    active_crop = active_full[cy0:cy0 + side, cx0:cx0 + side]
+    eroded = np.asarray(
+        Image.fromarray((active_crop * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(8))
+    ) > 250
+
+    yy, xx = np.ogrid[:side, :side]
+    r_inner = 0.455 * side
+    inner_roi = ((xx - side * 0.5) ** 2 + (yy - side * 0.5) ** 2) <= (r_inner ** 2)
+    return crop_box, eroded, inner_roi
+
+
+def _init_worker(src_dir_str: str, crop_box: tuple, eroded: np.ndarray, inner_roi: np.ndarray):
+    _WORKER_CTX["src_dir"] = Path(src_dir_str)
+    _WORKER_CTX["crop_box"] = crop_box
+    _WORKER_CTX["eroded"] = eroded
+    _WORKER_CTX["eroded_lap"] = eroded[1:-1, 1:-1]
+    _WORKER_CTX["inner_roi"] = inner_roi
+    _WORKER_CTX["side"] = crop_box[2] - crop_box[0]
+
+
+def _score_one(idx: int) -> dict:
+    src_dir = _WORKER_CTX["src_dir"]
+    crop_box = _WORKER_CTX["crop_box"]
+    eroded = _WORKER_CTX["eroded"]
+    eroded_lap = _WORKER_CTX["eroded_lap"]
+    inner_roi = _WORKER_CTX["inner_roi"]
+    side = _WORKER_CTX["side"]
+
+    im = Image.open(src_dir / f"001-011_{idx}.jpg").crop(crop_box)
+    arr = np.asarray(im, dtype=np.float32)
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    lum_map = 0.299 * r + 0.587 * g + 0.114 * b
+
+    # Inside vs outside (skin / hair / drape / blown-out white)
+    maxc = np.maximum(np.maximum(r, g), b)
+    minc = np.minimum(np.minimum(r, g), b)
+    sat = (maxc - minc) / (maxc + 1.0)
+    lit = eroded & (maxc > 30.0)
+    lit_nw = lit & (minc < 200.0)
+    if lit_nw.any():
+        rd_nw = float(((r - 0.5 * (g + b)) / (r + g + b + 1.0))[lit_nw].mean())
+    else:
+        rd_nw = 0.0
+    if lit.any():
+        grey_frac = float((sat[lit] < 0.35).mean())
+    else:
+        grey_frac = 1.0
+    white_frac = float((minc[eroded] > 180.0).mean())
+    inside = bool(rd_nw > 0.155 and grey_frac < 0.35 and white_frac < 0.25)
+
+    # Red-out: saturated orange/red pixels with low local variance
+    lb = box_blur_2d(lum_map, 7)
+    l2b = box_blur_2d(lum_map * lum_map, 7)
+    lvar = np.maximum(0.0, l2b - lb * lb)
+    ro_px = (r > 120.0) & (r > 2.0 * g) & (sat > 0.80) & (lvar < 25.0)
+    redout = float(ro_px[eroded].mean())
+
+    # Sharpness: variance of 4-neighbour Laplacian on green channel
+    lap = (
+        -4.0 * g[1:-1, 1:-1]
+        + g[:-2, 1:-1]
+        + g[2:, 1:-1]
+        + g[1:-1, :-2]
+        + g[1:-1, 2:]
+    )
+    lap_var = float(lap[eroded_lap].var())
+
+    # Mean luminance normalised 0..1
+    lum = float(lum_map[eroded].mean() / 255.0)
+
+    # Lumen centre: centroid of darkest 6% after 15 px blur if compact
+    med_inner = float(np.median(lum_map[inner_roi]))
+    lum_fill = np.where(inner_roi, lum_map, med_inner)
+    lum_b15 = np.asarray(
+        Image.fromarray(np.clip(lum_fill, 0.0, 255.0).astype(np.uint8)).filter(
+            ImageFilter.GaussianBlur(15)
+        ),
+        dtype=np.float32,
+    )
+    thresh = float(np.percentile(lum_b15[inner_roi], 6.0))
+    dark = inner_roi & (lum_b15 <= thresh)
+    ys, xs = np.where(dark)
+
+    cx = None
+    cy = None
+    if inside and redout < 0.50 and len(xs) > 0:
+        dark_mean = float(lum_b15[dark].mean())
+        mx_x = float(xs.mean())
+        my_y = float(ys.mean())
+        r_disc = math.sqrt(len(xs) / math.pi)
+        rms = math.sqrt(float(np.mean((xs - mx_x) ** 2 + (ys - my_y) ** 2)))
+        comp = (r_disc / rms) if rms > 0.0 else 0.0
+        contrast_diff = med_inner - dark_mean
+        contrast_ratio = dark_mean / (med_inner + 1e-5)
+        if comp >= 0.62 and contrast_diff >= 28.0 and contrast_ratio <= 0.76:
+            cx = round(mx_x / side, 4)
+            cy = round(my_y / side, 4)
+
+    return {
+        "f": idx,
+        "inside": inside,
+        "redout": round(redout, 4),
+        "raw_lap": lap_var,
+        "lum": round(lum, 4),
+        "cx": cx,
+        "cy": cy,
+    }
+
+
+def cmd_score(args) -> None:
+    src_dir = Path(args.src)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    t0 = time.time()
+    all_indices = find_frame_indices(src_dir)
+    target_indices = [i for i in all_indices if i % args.stride == 0]
+    crop_box, eroded, inner_roi = detect_octagon_crop(src_dir, all_indices)
+
+    workers = args.workers or min(8, os.cpu_count() or 4)
+    with ProcessPoolExecutor(
+        max_workers=workers,
+        initializer=_init_worker,
+        initargs=(str(src_dir), crop_box, eroded, inner_roi),
+    ) as pool:
+        results = list(pool.map(_score_one, target_indices, chunksize=25))
+
+    raw_laps = np.array([r["raw_lap"] for r in results], dtype=np.float64)
+    inside_laps = np.array(
+        [r["raw_lap"] for r in results if r["inside"]], dtype=np.float64
+    )
+    ref = inside_laps if len(inside_laps) else raw_laps
+    lap_min = float(np.min(ref))
+    lap_p99 = float(np.percentile(ref, 99.0))
+    denom = max(1e-6, lap_p99 - lap_min)
+
+    frames_out = []
+    for r in results:
+        sharp = max(0.0, min(1.0, (r["raw_lap"] - lap_min) / denom))
+        frames_out.append({
+            "f": r["f"],
+            "inside": r["inside"],
+            "redout": r["redout"],
+            "sharp": round(sharp, 4),
+            "lum": r["lum"],
+            "cx": r["cx"],
+            "cy": r["cy"],
+        })
+
+    payload = {
+        "source_dir": str(src_dir),
+        "stride": args.stride,
+        "crop_box": list(crop_box),
+        "total_source_frames": len(all_indices),
+        "lap_norm": {
+            "min": round(lap_min, 3),
+            "p99": round(lap_p99, 3),
+            "max": round(float(np.max(ref)), 3),
+        },
+        "frames": frames_out,
+    }
+    with open(out_path, "w") as fh:
+        json.dump(payload, fh, indent=1)
+
+    dt = time.time() - t0
+    inside_cnt = sum(1 for f in frames_out if f["inside"])
+    lumen_cnt = sum(1 for f in frames_out if f["cx"] is not None)
+    redout_cnt = sum(1 for f in frames_out if f["redout"] >= 0.5)
+    print(
+        f"Scored {len(frames_out)} frames (stride={args.stride}) in {dt:.1f}s -> {out_path}\n"
+        f"  crop_box={crop_box}, inside={inside_cnt}/{len(frames_out)}, "
+        f"redout(>=0.5)={redout_cnt}, lumen={lumen_cnt}, "
+        f"lap_norm=[{lap_min:.2f}, p99={lap_p99:.2f}, max={float(np.max(ref)):.2f}]"
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="REAL-Colon 001-011 frame processor")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sc = sub.add_parser("score", help="Phase 1: compute frame scores")
+    sc.add_argument("--src", default=str(DEFAULT_SRC), help="Input frames directory")
+    sc.add_argument("--out", default=str(DEFAULT_SCORES), help="Output JSON path")
+    sc.add_argument("--stride", type=int, default=10, help="Frame stride (default 10)")
+    sc.add_argument("--workers", type=int, default=0, help="Parallel worker count")
+    sc.set_defaults(func=cmd_score)
+    return p
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
