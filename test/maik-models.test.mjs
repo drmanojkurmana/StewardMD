@@ -90,7 +90,7 @@ function fakeModel(n) {
   ok("third tier is MAiK Horizon", M.PACKS["maik-horizon"].label === "MAiK Horizon");
   ok("MAiK Cortex (MedMO-4B) was removed from the offline list", !M.PACKS["medmo-4b"] && !M.caps("medmo-4b"));
   // maik-lite (MedPsy 1.7B) is tier 0: the entry pack, smallest download, offered first.
-  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
+  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,clinical-kompact-v1,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
   ok("MAiK Neural (Q5) present with the exact size", M.totalBytes("maik-neural") === 2829699136);
   // MAiK Clinical (2026-11-30): StewardMD fine-tune of MedGemma 1.5 4B, weights on OUR R2 bucket with verified hashes.
   ok("MAiK Clinical (Q5) on R2 with the exact size and a real sha256",
@@ -99,6 +99,11 @@ function fakeModel(n) {
   ok("MAiK Clinical Compact (Q4) on R2, exact size, real sha256, TEXT-ONLY (never the smallest seeing pack)",
      M.totalBytes("maik-clinical-compact") === 2489894048 && /^[0-9a-f]{64}$/.test(M.PACKS["maik-clinical-compact"].files[0].sha256) &&
      !M.hasVision("maik-clinical-compact"));
+  ok("Clinical Kompact V1 is its own R2 file (never ck544's), text-only, with no MLX build (those weights are ck544)",
+     M.PACKS["clinical-kompact-v1"].label === "Clinical Kompact V1" && M.totalBytes("clinical-kompact-v1") === 2489894048 &&
+     M.PACKS["clinical-kompact-v1"].files[0].sha256 === "5760ae8fe615406dc685e8c4e882e3dfb99f95d55e9bd9ceb13d9125ade02451" &&
+     M.PACKS["clinical-kompact-v1"].files[0].name !== M.PACKS["maik-clinical-compact"].files[0].name &&
+     !M.hasVision("clinical-kompact-v1") && !M.hasMlx("clinical-kompact-v1") && !!M.caps("clinical-kompact-v1"));
   ok("MAiK Clinical packs reuse the MedGemma projector and draft", M.hasVision("maik-clinical") && M.hasDraft("maik-clinical") &&
      M.visionFile("maik-clinical").sha256 === M.visionFile("maik-mxcore").sha256);
   ok("Neural still fits the 8 GB iPhone budget", M.totalBytes("maik-neural") < 3.0e9);
@@ -536,7 +541,7 @@ function loadNative({ script = [], onDisk = 0, freeBytes = 50e9, existingId = nu
   const p = M.PACKS["maik-apex"];
   ok("Apex exists as a fourth tier", !!p && p.tier === 4);
   ok("Apex sits after the MedGemma tiers, before only the 27B Bonsai",
-     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
+     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,clinical-kompact-v1,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
   ok("Apex byte count is the exact verified value", M.totalBytes("maik-apex") === 3156921120);
   ok("Apex carries a real sha256, not null",
      /^[0-9a-f]{64}$/.test(p.files[0].sha256 || "") &&

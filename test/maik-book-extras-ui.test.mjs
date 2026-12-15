@@ -45,6 +45,7 @@ test("cancer level keeps its meaning-search switch: waits for the search pack, t
 test("guideline level: chosen automatically with MAiK Clinical; an explicit Standard choice wins", () => {
   const auto = load({ "stewardmd.maikPack": "maik-clinical" }, true).E.bookExtrasHTML();
   assert.match(lv(auto, "guide"), /aria-checked="true"/);
+  assert.equal(load({ "stewardmd.maikPack": "clinical-kompact-v1" }, true).E.bookExtrasHTML(), auto, "Clinical Kompact V1 gets the same book");
   const off = load({ "stewardmd.maikPack": "maik-clinical", smd_maik_kb_guide1: "0" }, true).E.bookExtrasHTML();
   assert.match(lv(off, "std"), /aria-checked="true"/);
 });

@@ -655,3 +655,11 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - `kb/ai/maik-lite-kb-store.js`: `NATIVE` on Android only when the plugin exists (new Android build). Old Android builds keep the WebView book. A Rust open failure on Android falls back to the WebView build for that session; a library that cannot load sets `smd_maik_book_native_off`="1" for good. `smd_maik_book_native_android`="0" switches it off. iOS unchanged.
 - Native code: reaches phones only with a new Android app build, not OTA. Tests: `test/maik-book-android-jni.test.mjs` (real Java class on a desktop JVM vs JS Book and the iOS C path), `test/maik-kb-guide1.test.mjs` (selection + fallback). Not yet run on a real Android phone.
 
+
+## Clinical Kompact V1 on-device pack (owner decision 2026-12-16)
+- `maik-models.js` `clinical-kompact-v1`: StewardMD fine-tune of MedGemma 1.5 4B (run grpo-rag-full), Q4_K_M, 2.49 GB, R2
+  `stewardmd-models/maik/clinical-kompact-v1-Q4_K_M.gguf`. Added beside MAiK Clinical Compact, which is unchanged. Text only, no MLX build.
+  Like MAiK Clinical it turns the guideline book on by itself (rule in BOTH `maik-engine.js` guideBookOn and `maik-lite-kb-store.js` guideOn).
+- Mac tests of the Q4 file: 77.6% on 539 guideline questions with book notes (69.9% before the notes training round), 68.4% on
+  933 questions without notes (68.5% before). Not yet measured on a phone.
+- wrangler caps `r2 object put` at 300 MiB; bigger files go up as 40 MB multipart parts through a remote R2 binding.
