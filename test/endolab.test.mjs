@@ -458,3 +458,21 @@ test('throat: the glottis is a V between vocal cords that part with breathing; l
   assert.ok(/wo=0\.72\*tg/.test(gl) && /cord=/.test(gl) && /ary=/.test(gl) && /fwidth\(u\)/.test(gl), 'fixed outer V, moving cord edges, arytenoids, anti-aliased edges');
   assert.ok(/dry=max\(dry,inn\+cord\)/.test(gl) && /\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(fs), 'no wet glints in the glottis, fewer on the pharynx');
 });
+
+test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near edge, no seam, villi and folds', () => {
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  const B = GL.buildScene(st, 1).buf, F = GL.FLOATS;
+  // Shaft vertices (zone 5): the far end round the cardia (upper half, as in HyperKvasir and GastroHUN retroflexion),
+  // the near end at the top edge on the same side.
+  let far = null, near = null;
+  for (let k = 0; k < B.nv; k++) { const o = k * F; if (B.v[o + 16] !== 5) continue; const y = -B.v[o + 1] / B.v[o + 2], z = B.v[o + 2]; if (!far || z > far.z) far = { y, z }; if (!near || z < near.z) near = { y, z }; }
+  assert.ok(far.y < -0.2 && near.y < -1, 'shaft from the cardia to the top edge ' + far.y.toFixed(2) + ' ' + near.y.toFixed(2));
+  assert.ok(/41 \+ dc \* 9, th, 2\.1/.test(read('endolab-gl.js')), 'the retroflexed wall is textured round the view, with no seam');
+  assert.ok(/vn\(p\*60\.0\)/.test(GL.FS), 'duodenal villi have a fine grain');
+  // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
+  const d = M.newState('ogd-photo', 1); d.s = 69.5;
+  const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };
+  let deepest = 9; for (let s = 71; s < 73; s += 0.05) deepest = Math.min(deepest, at(s));
+  assert.ok(deepest < 0.78, 'a D2 fold narrows the lumen ' + deepest);
+  assert.ok(at(69.9) > 0.97, 'no fold on the nearest ring');
+});

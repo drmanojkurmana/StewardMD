@@ -140,7 +140,7 @@
         var fp = (s - 66) / 1.4, fk = Math.round(fp);
         d = (fp - fk) * 1.4;
         mask = smooth((0.5 + 0.5 * Math.cos(angGap(th, hash(fk + 7) * TAU)) - 0.12) / 0.25);
-        k = gauss(d, 0.17) * mask; m *= 1 - 0.15 * k; crest = Math.max(crest, k);
+        k = gauss(d, 0.2) * mask * smooth((s - st.s - 0.6) / 0.8); m *= 1 - 0.3 * k; crest = Math.max(crest, k);
       }
     } else {
       if (seg.id === "rectum") {
@@ -442,7 +442,8 @@
     var near = clamp((st.s - 41) / 13, 0, 1), air = clamp(st.air, 0, 1);
     var cr = 0.32 - near * 0.1, ca = M.twist(st);            // cardia size and twist
     // Cardia centre on screen: (0, -0.25) turned by the twist.
-    var ccx = Math.sin(ca) * 0.25, ccy = -Math.cos(ca) * 0.25;
+    // Real retroflexion (HyperKvasir, GastroHUN): the cardia sits near the top with the shaft entering it from the edge.
+    var ccx = Math.sin(ca) * 0.4, ccy = -Math.cos(ca) * 0.4;
     var RO = 26, CO = NSEG + 1, base = B.nv, pal = M.PAL.stomach;
     var rug = 0.12 * clamp(1.35 - air, 0.25, 1);
     for (var i = 0; i < RO; i++) {
@@ -454,13 +455,14 @@
         // A bowl: far in the middle, near at the edge; the cardia stands up as a rosette round the shaft.
         var z = 2.0 + 1.4 * (1 - Math.min(1, rho * rho)) * (1.1 - 0.3 * near);
         var ang = Math.atan2(dx, -dy) - ca;
-        var fold = Math.pow(0.5 + 0.5 * Math.cos(9 * ang + 2 * dc), 4) * smooth((dc - cr * 0.9) / 0.35) * (1 - smooth((dc - 0.9) / 0.4));
+        // A few irregular folds, mostly along the greater curve (the far side from the cardia), not a ring of spokes.
+        var fold = Math.pow(0.5 + 0.5 * Math.cos(5 * ang + 1.4 * Math.sin(3 * ang + 1) + 2 * dc), 6) * (0.35 + 0.65 * smooth((Math.cos(ang) + 0.2) / 1.2)) * smooth((dc - cr * 0.9) / 0.35) * (1 - smooth((dc - 0.9) / 0.4));
         z -= rug * 3 * fold;
         // The cardia: a ring of mucosa standing up round the shaft, gathered into small folds.
         var ros = gauss(dc - cr * 0.95, cr * 0.4) * (0.75 + 0.25 * Math.cos(11 * ang));
         z -= 0.45 * ros;
         z *= 1 + 0.01 * breath(t);
-        B.vert(sx * z, -sy * z, z, 0, 0, 1, 41 + dc * 4, ang, 2.1, 0,
+        B.vert(sx * z, -sy * z, z, 0, 0, 1, 41 + dc * 9, th, 2.1, 0,   // th (round the view) wraps cleanly; ang (round the cardia) would seam
           pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, 0.3, Math.max(fold, ros), 0, 1, z * 0.3);
       }
     }
@@ -468,7 +470,7 @@
     B.grid(base, RO, CO);
     // The shaft: from the cardia towards the bottom edge, coming nearer.
     var p0 = [ccx * 2.4, -ccy * 2.4, 2.4];
-    var bx = Math.sin(ca) * -1.25, by = -Math.cos(ca) * -1.25;   // screen point beyond the opposite edge
+    var bx = Math.sin(ca) * 1.25, by = -Math.cos(ca) * 1.25;   // screen point beyond the near edge, on the cardia's side
     var p1 = [bx * 0.55, -by * 0.55, 0.55];
     var ax = norm([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
     var up = Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
@@ -494,7 +496,7 @@
   /* Automatic exposure, as an endoscope processor does: a wide stomach seen from its middle is lit up more than a
      narrow oesophagus with the wall close to the lens. */
   function exposure(st) {
-    if (st.retro) return 1.25;
+    if (st.retro) return REAL ? 3.2 : 1.25;   // real look: the fundus seen from the body is close and lit (HyperKvasir retroflex L 44)
     var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
     var rw = M.ringRadius(st, z, s) * z;
     // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach.
@@ -596,8 +598,9 @@
     "  }",
     // Duodenal: velvety villi, paler, little shine.
     "  if(wDu>0.0){",
-    "    float fv=fadeF(lod,12.0); float vil=fbm(p*12.0);",
-    "    alb=mix(alb,vec3(0.90,0.67,0.57),wDu*0.55); alb*=1.0-wDu*0.12*vil*fv;",
+    // Villi: a velvet of pale tips on darker gaps (a fine grain close up), over a coarser mottle.
+    "    float fv=fadeF(lod,12.0), fv2=fadeF(lod,60.0); float vil=fbm(p*12.0), tip=smoothstep(0.35,0.75,vn(p*60.0));",
+    "    alb=mix(alb,vec3(0.90,0.67,0.57),wDu*0.55); alb*=1.0-wDu*(0.12*vil*fv+0.16*(0.5-tip)*fv2); alb=mix(alb,alb*0.94+0.04,wDu*0.4*(1.0-fv2));",
     "    h+=wDu*0.12*vil*fv; spec=mix(spec,0.45,wDu); shin=mix(shin,28.0,wDu);",
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
@@ -612,7 +615,7 @@
     "    alb=mix(alb,alb*vec3(1.05,0.82,0.8),wLe*(0.4*lob)); alb*=1.0-wLe*0.12*pit;",
     "    h+=wLe*hs*(0.5*lob+0.06*pit); spec=mix(spec,1.0,wLe); shin=mix(shin,55.0,wLe);",
     "  }",
-    "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.85),wSh*clamp(band,0.0,1.0)); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
+    "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.45),wSh*clamp(band,0.0,1.0)*0.5); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
     "  if(wCl>0.0){ alb=mix(alb,vec3(0.25,0.02,0.03)*(0.8+0.4*fbm(p*3.0)),wCl); h+=wCl*hs*0.4*fbm(p*4.0); spec=mix(spec,1.6,wCl); shin=mix(shin,110.0,wCl); }",
     // Fresh blood (the arterial jet, a welling bead): bright red, smooth, very wet.
     "  if(wBl>0.0){ alb=mix(alb,vec3(0.62,0.05,0.04)*(0.85+0.3*vn(p*4.0+uTime)),wBl); h*=1.0-wBl; vstr*=1.0-wBl; spec=mix(spec,2.4,wBl); shin=mix(shin,170.0,wBl); }",
@@ -732,12 +735,12 @@
     // The wet film: a finer, stronger relief used only for the specular glints.
     "  vec3 pw= uReal>0.5 ? vec3(p.x*4.0,p.y*16.0,p.z*16.0) : p*9.0;",
     "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3:1.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
-    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13:0.06))*(1.0-uContact));",
+    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(wGa,wDu)):0.06))*(1.0-uContact));",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
     "  spec*=aa; shin=mix(12.0,shin,aa);",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9*(1.0-0.7*step(s,15.8)*(1.0-dry)); drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-0.85*wGa)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9*(1.0-0.7*step(s,15.8)*(1.0-dry))*(1.0-0.45*wGa); drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-wGa)*(1.0-wDu)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  vec3 V=normalize(-vPos);",
     "  if(dot(N,V)<0.0 && !obj){ N=-N; Ns=-Ns; }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
@@ -759,7 +762,7 @@
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.9*wGa,0.0)*2.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.4*wGa,0.0)*2.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",

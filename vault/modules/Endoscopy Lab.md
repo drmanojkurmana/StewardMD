@@ -63,6 +63,14 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   no wet glints inside. Above 15.8 cm the wet specular is cut (`step(s,15.8)`): glare in the top third of the view at
   10.7 cm went from 14.5% to 1.7% (video2 hypopharynx: median 0.02%, p90 1.25%; the white cords count in this metric).
   Still simplified: no aryepiglottic folds or epiglottis tip over the glottis.
+- **Retroflexion, pylorus, duodenum (`edl10`, 2026-12-15):** retroflexion now matches HyperKvasir and GastroHUN:
+  the cardia near the top with a plain dark shaft entering it from the near edge, a few irregular fundal folds (no ring
+  of spokes), exposure 3.2 in the real look (sim L 43 vs HyperKvasir retroflex 44), the wall textured round the view
+  (the old cardia-centred angle left a seam). Gastric mucosa: no wet droplets and less fine wet relief (the antrum
+  glittered), broad highlights kept. Duodenum: fine villous grain (`vn(p*60)`), D2 circular folds deeper (0.3) but off
+  the nearest rings. Colour stays matched to GastroHUN (hue 45, chroma 36); HyperKvasir's processor is cooler (hue 35
+  to 38, chroma 22 to 31). Known gap: the sim stomach has almost no glare (real median about 0.7% of the view), as
+  before this change.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band
