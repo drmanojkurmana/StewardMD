@@ -739,3 +739,8 @@ body.dark #thorexRoot .tx-maik-glow{opacity:.16}
 #thorexRoot .tx-maik-txt span{font:500 12.5px/1.4 var(--q-sans,system-ui);color:var(--on-surface-variant,#64748b)}
 #thorexRoot .tx-maik-cta::after{content:"\203A";position:relative;z-index:1;flex:0 0 auto;font:700 21px var(--q-sans,system-ui);color:var(--on-surface-variant,#64748b);line-height:1}
 @media (prefers-reduced-motion: reduce){#thorexRoot .tx-maik-cta,#thorexRoot .tx-maik-glow{animation:none}#thorexRoot .tx-maik-cta{box-shadow:0 4px 18px -8px rgba(124,58,237,.45)}}
+
+/* Home close sits top RIGHT, after the settings gear, like CliniX and ONCQIS (owner 2026-12-16). */
+#thorexRoot .tx-land-head .tx-land-close[data-act="tx-close"] { order: 3; }
+#thorexRoot .tx-land-head .tx-land-gear { order: 2; }
+#thorexRoot .tx-land-head .tx-land-titles { order: 1; }
