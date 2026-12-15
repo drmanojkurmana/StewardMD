@@ -1285,12 +1285,14 @@
       try {
         var vv = G.visualViewport;
         if (vv && typeof G.innerHeight === "number") {
-          var gap = Math.max(8, Math.round(G.innerHeight - (vv.offsetTop + vv.height) + 8));
+          var kb = Math.round(G.innerHeight - (vv.offsetTop + vv.height));
+          /* On iOS without full soft keyboard, FormAssistant bar (~52px) sits at bottom edge. */
+          var gap = kb > 40 ? kb + 8 : 56;
           tbEl.style.setProperty("--rmd-kb-offset", gap + "px");
           return;
         }
       } catch (eVv) {}
-      tbEl.style.setProperty("--rmd-kb-offset", "8px");
+      tbEl.style.setProperty("--rmd-kb-offset", "56px");
     }
     function setFocused(on) {
       if (blurTimer) { clearTimeout(blurTimer); blurTimer = null; }
