@@ -370,7 +370,8 @@ test('lens: fog on entry clears, a wash leaves a drop that slides off, the wall 
 test('saliva: foam on the upper oesophagus wall that suction clears, bubbles that drift and pop', () => {
   const st = M.newState('ogd-photo', 5);
   assert.equal(st.froth.length, M.FOAM.length); assert.equal(st.bubbles.length, M.SALIVA.length);
-  for (const f of M.FOAM) assert.ok(f.at > 19 && f.at < 25, 'foam sits just below the upper sphincter');
+  for (const f of M.FOAM.filter((x) => x.at < 30)) assert.ok(f.at > 19 && f.at < 25, 'foam sits just below the upper sphincter');
+  assert.ok(M.FOAM.some((x) => x.at > 41 && x.at < 55), 'and froth lies on the gastric body');
   // Suction clears the patches just ahead of the tip, not those far down; a wash only thins them.
   st.s = 19.2; const far = st.froth[3];
   for (let i = 0; i < 80; i++) M.step(st, { suction: true }, 0.05);
@@ -497,4 +498,17 @@ test('colon real look: fine vessel tree, deeper haustra kept off the near rings,
   assert.ok(near > 0.95, 'no fold on the nearest ring ' + near);
   const r = M.newState('colon-screen', 3); r.s = 7.6; let nr = 9; for (let j = 0; j < 64; j++) nr = Math.min(nr, GL.wallAt(r, 7.9, j / 64 * Math.PI * 2, 0).m);
   assert.ok(nr > 0.95, 'no valve of Houston on the nearest ring ' + nr);
+});
+
+test('stomach real look: tortuous rugae with shaded valleys, full tile detail, blob highlights, froth on the body', () => {
+  const st = M.newState('ogd-photo', 4); st.s = 44; st.air = 0.55;
+  let lo = 9, val = 0; for (let s = 46; s < 50; s += 0.1) for (let j = 0; j < 64; j++) { const w = GL.wallAt(st, s, j / 64 * Math.PI * 2, 0); lo = Math.min(lo, w.m); val = Math.max(val, w.valley); }
+  assert.ok(lo < 0.75 && val > 0.5, 'rugae stand out and record their valleys ' + lo + ' ' + val);
+  const B = GL.buildScene(st, 0).buf; let vy = 0; for (let k = 0; k < B.nv; k++) vy = Math.max(vy, B.v[k * GL.FLOATS + 15]);
+  assert.ok(vy > 0.3, 'valley depth reaches the shader (aMat.y) on the upper GI route');
+  const fs = GL.FS;
+  assert.ok(/vMat\.y>0\.02 && wCo>0\.5/.test(fs), 'colon residue no longer reads the gastric valley channel');
+  assert.ok(/tGa\/max\(texture2D\(uGaA,uvG,5\.0\)/.test(fs), 'gastric tile keeps its full local detail at the calibrated colour');
+  assert.ok(/wGa\*2\.6\)\*uReal\*smoothstep\(0\.55,0\.8,vn\(vec3\(p\.x\*3\.0/.test(fs) && /grad\*\(0\.4-0\.32\*wGa\*uReal\)/.test(fs), 'coarse wet relief for blob highlights; specular ignores the fine tile relief (no sparkle)');
+  assert.ok(GL.buildScene(Object.assign(M.newState('ogd-photo', 4), { s: 44 }), 0).foam.length >= 1, 'froth on the gastric body is drawn');
 });

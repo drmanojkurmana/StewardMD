@@ -87,6 +87,17 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   gives a few crisp blob glints (sim glare p90 1.0% vs REAL-Colon 2.6%, median 0 vs 0.65%). Left to do: real colon is
   wetter (more glints) and its folds read as concentric rings with dark gaps behind (needs occlusion-like shading); the
   near rectal wall still shows radial streaks at the rim; the triangular transverse colon was not compared.
+- **Stomach body by KID (`edl13`, 2026-12-15):** realism is scored with KID (ResNet-50 features, cubic kernel,
+  unbiased MMD^2, 60 per side, 20 resamples, x1000, lower is closer), not a classifier (a classifier tells two real
+  datasets apart 98% of the time). Stomach sim vs GastroHUN went 127 -> 68 (forward views only) and 65 with a
+  quarter of the views retroflexed as in GastroHUN's station protocol; control HyperKvasir retroflex vs GastroHUN 33,
+  so still about twice the control. Z-line sim vs HyperKvasir 59 -> 48 (control 80), mid oesophagus 67 unchanged
+  (control 78). What moved it: the gastric tile keeps its full local detail at the calibrated colour (divided by its
+  own blurred mip, the biggest gain), tortuous rugae over most of the wall with shaded valleys (valley depth goes to the
+  shader in aMat.y on the upper GI route; colon residue now reads that channel only on colonic mucosa), a coarse wet
+  relief so highlights are blobs (specular ignores the fine tile relief, so no sparkle), and two froth patches on the
+  dependent body. Left: the stomach is still a tube with the dark antrum and pylorus in view; real views show a wide
+  chamber, mucus strands and fluid.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

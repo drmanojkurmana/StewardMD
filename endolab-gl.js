@@ -74,7 +74,7 @@
   function wallAt(st, s, th, t, out) {
     out = out || WO;
     var rt = M.ROUTES[st.routeId], seg = M.segAt(rt, s), air = clamp(st.air, 0, 1);
-    var m = 1, crest = 0, k, d, mask;
+    var m = 1, crest = 0, k, d, mask; out.valley = 0;
     if (seg.shape === "tri") m *= 1 + 0.13 * Math.cos(3 * th + 0.4);
     else if (seg.shape === "slit") m *= 1 + 0.35 * Math.cos(2 * th);
     else m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
@@ -116,9 +116,18 @@
       k = gauss(s - 40.5, 0.45); if (k > 0.001) { m *= 1 - 0.3 * k * (0.72 + 0.28 * breath(t)); crest = Math.max(crest, k * 0.6); }
       if (s > 41 && s < 55.5) {
         // Rugae: wavy ridges along the greater curve, flatter as the stomach fills with air.
-        var rh = 0.15 * clamp(1.35 - air, 0.25, 1);
-        var ridge = Math.pow(0.5 + 0.5 * Math.cos(22 * th + 0.9 * Math.sin(s * 1.1) + 0.3 * Math.sin(s * 2.9)), 4);
-        mask = clockMask(th, 6, 3.8) * smooth((s - 41.3) / 1.6) * smooth((54.8 - s) / 2.2);
+        var rh = 0.15 * clamp(1.35 - air, 0.25, 1), ridge;
+        if (REAL) {
+          // Real look (GastroHUN): thick, tortuous rugae of uneven height over most of the wall (the lesser curve stays
+          // smooth), kept off the nearest rings; the valleys between them are recorded so the shader can darken them.
+          rh = 0.38 * clamp(1.4 - air, 0.4, 1);
+          ridge = Math.pow(0.5 + 0.5 * Math.cos(13 * th + 1.7 * Math.sin(s * 0.9 + 2 * th) + 0.8 * Math.sin(s * 2.3 + 1.3)), 3) * (0.55 + 0.45 * Math.sin(s * 1.7 + 5 * th));
+          mask = clockMask(th, 6, 5.2) * smooth((s - 41.3) / 1.6) * smooth((54.8 - s) / 2.2) * smooth((s - st.s - 0.6) / 1.0);
+          out.valley = mask * (1 - ridge) * rh / 0.38;
+        } else {
+          ridge = Math.pow(0.5 + 0.5 * Math.cos(22 * th + 0.9 * Math.sin(s * 1.1) + 0.3 * Math.sin(s * 2.9)), 4);
+          mask = clockMask(th, 6, 3.8) * smooth((s - 41.3) / 1.6) * smooth((54.8 - s) / 2.2);
+        }
         m *= 1 - rh * ridge * mask; crest = Math.max(crest, ridge * mask);
         // Angulus: the arch of the lesser curve between body and antrum.
         k = gauss(s - 53, 0.55) * clockMask(th, 12, 3.6);
@@ -315,7 +324,7 @@
         var sx = c.x + Math.sin(a) * rr, sy = cy - Math.cos(a) * rr;
         B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, 0,
           pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, vstr,
-          w.crest, obs, zone, rr * z);
+          w.crest, rt.id === "ogd" ? w.valley : obs, zone, rr * z);   // ogd: valley depth between rugae; colon: residue
       }
     }
     var rows = rings.length;
@@ -591,7 +600,7 @@
     "  }",
     // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
     "  if(wGa>0.0 && tex){",
-    "    alb=mix(alb,uReal>0.5 ? mix(vec3(0.745,0.41,0.385),tGa,0.5) : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.68)*1.7,wGa); } h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
+    "    vec3 gDet=mix(vec3(1.0),tGa/max(texture2D(uGaA,uvG,5.0).rgb,vec3(0.05)),uFar>50.0?0.45:1.0); alb=mix(alb,uReal>0.5 ? mix(vec3(0.745,0.41,0.385),tGa,0.5)*gDet : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.6)*1.7,wGa); } h+=wGa*(uReal>0.5?0.32:0.18)*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
     "  } else if(wGa>0.0){",
     "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
     "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
@@ -627,9 +636,11 @@
     "  if(wNo>0.0){ alb=mix(alb,alb*(0.92+0.16*vn(p*9.0)),wNo); h+=wNo*hs*0.2*vn(p*5.0); spec=mix(spec,0.6,wNo); shin=mix(shin,40.0,wNo); }",
     "  if(tex && wZb>0.0){ alb=mix(alb,tZb*(0.92+0.16*hSq),wZb); }",
     // Fold crests catch a little paler colour.
-    "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12+0.3*wCo:0.4));",
+    "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12+0.3*wCo+0.15*wGa:0.4));",
+    // Real look: the valleys between rugae are shadowed (the lights sit beside the lens, so a deep groove gets little).
+    "  if(uReal>0.5 && !obj && wCo<0.5){ alb*=1.0-0.7*clamp(vMat.y,0.0,1.0)*wGa; }",
     // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
-    "  if(!obj && vMat.y>0.02){",
+    "  if(!obj && vMat.y>0.02 && wCo>0.5){",
     "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
     "    vec3 stool=mix(vec3(0.55,0.36,0.10),vec3(0.75,0.60,0.25),vn(p*6.0));",
     "    alb=mix(alb,stool,pch*0.92); h+=pch*0.6*vn(p*5.0); spec=mix(spec,0.55,pch);",
@@ -739,8 +750,8 @@
     "  N=normalize(abs(det)*N-grad*0.22*(1.0-uContact));",
     // The wet film: a finer, stronger relief used only for the specular glints.
     "  vec3 pw= uReal>0.5 ? vec3(p.x*4.0,p.y*16.0,p.z*16.0) : p*9.0;",
-    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0)*(1.0-0.95*wCo*uReal); wet+=wCo*uReal*smoothstep(0.55,0.8,vn(vec3(p.x*3.0,p.y*7.0,p.z*7.0)))*0.6*fadeF(lod,7.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
-    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(max(wGa,wDu),0.8*wCo)):0.06))*(1.0-uContact));",
+    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0)*(1.0-0.95*wCo*uReal); wet+=(wCo*0.6+wGa*2.6)*uReal*smoothstep(0.55,0.8,vn(vec3(p.x*3.0,p.y*7.0,p.z*7.0)))*fadeF(lod,7.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
+    "  vec3 Ns=normalize(abs(det)*N0-(grad*(0.4-0.32*wGa*uReal)+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(max(wGa,wDu),0.8*wCo)):0.06))*(1.0-uContact));",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
@@ -767,7 +778,7 @@
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.4*wGa+0.15*wCo,0.0)*2.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35+0.1*wGa+0.15*wCo,0.0)*2.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",

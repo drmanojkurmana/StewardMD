@@ -228,7 +228,9 @@
      real video: a carpet of tiny bubbles round the lumen), drawn as part of the 3D wall; hl is the half length in cm,
      hw the half width in clock hours. SALIVA: clusters of larger clear bubbles further down, drawn on the 2D layer.
      Each has an amount in the state (st.froth, st.bubbles) that suction near the tip takes away, and a wash thins. */
-  var FOAM = [{ at: 20.0, clock: 6, hl: 1.1, hw: 3.2 }, { at: 21.2, clock: 10.5, hl: 0.9, hw: 2.4 }, { at: 21.9, clock: 2, hl: 1.0, hw: 2.6 }, { at: 23.6, clock: 7.5, hl: 0.7, hw: 1.8 }];
+  var FOAM = [{ at: 20.0, clock: 6, hl: 1.1, hw: 3.2 }, { at: 21.2, clock: 10.5, hl: 0.9, hw: 2.4 }, { at: 21.9, clock: 2, hl: 1.0, hw: 2.6 }, { at: 23.6, clock: 7.5, hl: 0.7, hw: 1.8 },
+    // Swallowed saliva and mucus froth on the dependent wall of the gastric body (GastroHUN: bubbles and strands there).
+    { at: 45.5, clock: 6.5, hl: 1.4, hw: 1.6 }, { at: 48.8, clock: 5, hl: 1.0, hw: 1.2 }];
   var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
   function salivaStep(st, suction, wash, dt) {
     function clear(list, amt) {
