@@ -39,3 +39,12 @@ included. Frame indices, lumen centres and segment boundaries are recorded in rc
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: withdrawal frames selected, cropped, resized.
 - Reference: Biffi et al. 2024, Figshare, doi:10.25452/figshare.plus.22202866
 - Details are recorded under "realcolon" in SOURCES.json.
+
+## Real-video OGD
+
+The og-*.jpg files are real upper GI endoscopy frames extracted from five HyperKvasir labelled videos (`67e7ae14`, `3e3a7ac0`, `7940116d`, `e3f6787b` pre-Lugol, and `e8e36826` without scope shaft), ordered top-down from the upper oesophagus through the Z-line into the gastric body. Each frame is cropped strictly inside the octagonal mask to remove all corner overlays and device text, then resized to 384x384. Frame source IDs, timestamps, lumen centres and segment boundaries are recorded in og.json.
+
+- Dataset: HyperKvasir, labelled videos. https://osf.io/mh9sj
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: clean segments selected, cropped inside the octagon, resized.
+- Reference: Borgli H, Thambawita V, Smedsrud PH, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283. doi:10.1038/s41597-020-00622-y
+- Details are recorded under "realogd" in SOURCES.json.
