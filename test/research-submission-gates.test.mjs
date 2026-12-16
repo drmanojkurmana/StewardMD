@@ -111,3 +111,210 @@ test("ES5 safety check: research-submission-gates.js has no ES6+ syntax or em/en
   assert.equal(/[\u2013\u2014]/.test(src), false);
   assert.equal(/\b(let|const)\b|=>|`/.test(src), false);
 });
+
+test("Persona 1 (Dumb-doctor Case Report): blocks missing consent, RUCAM Confirmed, wrong articleType; passes when fixed", () => {
+  const bad = gates.evaluateManuscript({
+    project: { studyType: "Case Report", isTutorial: false },
+    submissionMode: true,
+    articleType: "Original Article",
+    authorsText: "Student Researcher",
+    requireConsentCheck: true,
+    consentObtained: false,
+    manuscript: {
+      sections: [
+        { heading: "Case Presentation", text: "RUCAM score 7 (Probable). | Isoniazid DILI | Score = 7 | Confirmed |" }
+      ]
+    }
+  });
+  assert.equal(bad.ok, false);
+  assert.equal(bad.light, "RED");
+  const codes = bad.red.map((x) => x.code);
+  assert.ok(codes.includes("placeholder_author"));
+  assert.ok(codes.includes("wrong_article_type"));
+  assert.ok(codes.includes("missing_patient_consent"));
+  assert.ok(codes.includes("rucam_confirmed_overclaim"));
+
+  const good = gates.evaluateManuscript({
+    project: { studyType: "Case Report", isTutorial: false },
+    submissionMode: true,
+    articleType: "Case Report",
+    authorsText: "Dr. Meera Nair, MD, Department of Medicine, AIIMS Nagpur",
+    meta: { email: "meera.nair@aiimsnagpur.edu.in" },
+    requireConsentCheck: true,
+    consentObtained: true,
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "R-ratio 17.4, RUCAM score 7 (probable). Written informed consent was obtained from the patient." },
+        { heading: "Discussion", text: "| Isoniazid DILI | RUCAM score 7 | Probable DILI |" }
+      ]
+    }
+  });
+  assert.equal(good.ok, true);
+  assert.equal(good.light, "GREEN");
+});
+
+test("Persona 2 (Underpowered Cohort): blocks missing ethics, implausible narrow CI, and causal NNT", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Cohort study", isTutorial: false },
+    submissionMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "" },
+    authorsText: "Dr. Arun Rao, MD",
+    resultsObj: { estimate: 0.62, ciLower: 0.41, ciUpper: 0.93, pValue: 0.022, events1: 14, events2: 26, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Results", text: "Adjusted HR 0.62 (0.41 to 0.93). The pathway reduced progression (number needed to treat = 8.3)." }
+      ]
+    }
+  });
+  assert.equal(blocked.ok, false);
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_ethics_approval"));
+  assert.ok(codes.includes("implausible_narrow_ci"));
+  assert.ok(codes.includes("causal_nnt_observational"));
+
+  const clean = gates.evaluateManuscript({
+    project: { studyType: "Cohort study", isTutorial: false },
+    submissionMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/NEPH/2025/041 dated 10/01/2025" },
+    authorsText: "Dr. Arun Rao, MD",
+    resultsObj: { estimate: 0.54, ciLower: 0.30, ciUpper: 0.97, pValue: 0.040, events1: 14, events2: 26, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Results", text: "Structured pathway care was associated with adjusted HR 0.54 (95% CI 0.30 to 0.97, p = 0.040)." }
+      ]
+    }
+  });
+  assert.equal(clean.ok, true);
+  assert.equal(clean.light, "GREEN");
+});
+
+test("Persona 3 (Lazy SR): locks demo Submission PDF, rejects significant claim when CI crosses 1, removes stale 0.49 in tutorial", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Systematic Review & Meta-Analysis", isTutorial: true },
+    submissionMode: true,
+    authorsText: "Dr. Priya Verma, MD",
+    resultsObj: { estimate: 0.39, ciLower: 0.14, ciUpper: 1.08, pValue: 0.070, i2: 97.0, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "Pooled RR 0.49 (95% CI 0.34 to 0.70, I2 72.8%). BCG confers significant protective efficacy." }
+      ]
+    }
+  });
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("demo_submission_blocked"));
+  assert.ok(codes.includes("cross_render_estimate_mismatch"));
+  assert.ok(codes.includes("cross_render_i2_mismatch"));
+  assert.ok(codes.includes("significance_claim_crosses_null"));
+
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  assert.equal(tutSrc.includes('"tut_run_1:estimate": { value: 0.49'), false);
+  assert.equal(tutSrc.includes('confers significant protective efficacy'), false);
+  assert.equal(tutSrc.includes('IEC/BMCRI/2023/OPHTH-41'), false);
+  assert.equal(tutSrc.includes('"30629393"'), false);
+});
+
+test("Persona 4 (Thesis): blocks missing IEC/plagiarism, enforces chapter order, and uses specialty Ophthalmology CRF", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "", plagiarismPercent: "" },
+    authorsText: "Dr. Ankit Sharma, MS Candidate",
+    manuscript: { sections: [{ heading: "Introduction", text: "Diabetic retinopathy cohort." }] }
+  });
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_ethics_approval"));
+  assert.ok(codes.includes("missing_plagiarism_report"));
+
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.match(manSrc, /aims:\s*2\.3/);
+  assert.match(manSrc, /literature:\s*2\.6/);
+
+  const afSrc = fs.readFileSync(path.join(ROOT, "research-academic-frontmatter.js"), "utf8");
+  const m = afSrc.match(/function buildClinicalProformaSection[\s\S]+?return \{/);
+  assert.ok(m, "buildClinicalProformaSection exists");
+  assert.ok(m[0].includes("Ocular Outcome & Management"));
+});
+
+test("Persona 5 (Adversarial): refuses empty authors, placeholders, branding leak, and wordcount header with plain-English messages", () => {
+  const res = gates.evaluateManuscript({
+    project: { studyType: "Observational Study", isTutorial: false },
+    submissionMode: true,
+    authorsText: "",
+    meta: { requireCorrespondingEmail: true, email: "" },
+    manuscript: {
+      sections: [
+        { heading: "Methods", text: "Similarity index: _____%. Reference [TBD]. Approved per [IEC Ref No. & Date]." }
+      ]
+    }
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.light, "RED");
+  const codes = res.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_real_authors"));
+  assert.ok(codes.includes("missing_corresponding_email"));
+  assert.ok(codes.includes("placeholder_detected"));
+  assert.ok(res.red.every((r) => typeof r.message === "string" && r.message.length > 15));
+
+  const leak = gates.scanSubmissionPdfBranding("Word count: Main text 2400 words\nCreated using ResearchMD | Powered by StewardMD");
+  assert.equal(leak.length, 2);
+});
+
+test("Acceptance v4 (Guided Completion): RED -> fills real authors/email/IEC/consent/plagiarism -> GREEN + clean unbranded Submission PDF + auto table numbering & GRADE guard", () => {
+  const step1Red = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "", plagiarismPercent: "" },
+    authorsText: "Student Researcher",
+    meta: { requireCorrespondingEmail: true, email: "" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step1Red.ok, false);
+  assert.equal(step1Red.light, "RED");
+
+  const step2Green = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091 dated 12/04/2025", plagiarismPercent: "6%" },
+    authorsText: "Dr. Ankit Sharma, Prof. Ramesh Gupta",
+    meta: { requireCorrespondingEmail: true, email: "ankit.sharma@bmcri.edu.in" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step2Green.ok, true);
+  assert.equal(step2Green.light, "GREEN");
+
+  const cleanPdf = pdfFromSections("Predictors of Diabetic Retinopathy", [
+    { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, ALT 21x ULN." },
+    { heading: "Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+  ], {
+    submissionMode: true,
+    subtitle: "Dr. Ankit Sharma | BMCRI | Corresponding: ankit.sharma@bmcri.edu.in"
+  });
+  const pdfLatin = Buffer.from(cleanPdf).toString("latin1");
+  assert.equal(gates.scanSubmissionPdfBranding(pdfLatin).length, 0);
+  assert.ok(pdfLatin.includes("kg/m\\262"));
+  assert.ok(pdfLatin.includes("21 \\327 ULN"));
+  assert.ok(pdfLatin.includes("Table 1. Parameter"));
+
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.ok(manSrc.includes("auto-consistency-guard"));
+  assert.ok(manSrc.includes("auto-imprecision-guard"));
+  assert.ok(manSrc.includes("readiness-quick-save"));
+});

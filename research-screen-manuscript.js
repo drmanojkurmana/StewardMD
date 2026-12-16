@@ -130,6 +130,13 @@
     keywords: 1.5,
     introduction: 2,
     background: 2,
+    aims: 2.3,
+    aimsandobjectives: 2.3,
+    aimsandobjective: 2.3,
+    objectives: 2.3,
+    literature: 2.6,
+    reviewofliterature: 2.6,
+    literaturereview: 2.6,
     methods: 3,
     materials: 3,
     materialsandmethods: 3,
@@ -137,9 +144,11 @@
     presentation: 4,
     timeline: 5,
     results: 6,
+    observationsandresults: 6,
     discussion: 7,
     conclusion: 8,
     conclusions: 8,
+    summaryandconclusion: 8,
     patientperspective: 9,
     learningpoints: 10,
     declarations: 11,
@@ -3851,7 +3860,7 @@
 
   function syncDraftSectionsToServer(sectionsList, referencesList) {
     var store = SMD.store;
-    var proj = store ? store.getProject(st.projectId) : null;
+    var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
     var hasSections = !!(sectionsList && sectionsList.length);
     var hasRefs = !!(Array.isArray(referencesList) && referencesList.length);
     if (!SMD.api || (proj && !proj.serverId && proj.practice) || (!hasSections && !hasRefs)) {
@@ -6773,6 +6782,26 @@
         var outKey = String(cand.outcome || "").trim().toLowerCase();
         if (outKey && seenOutcomeKeys[outKey]) continue;
         if (outKey) seenOutcomeKeys[outKey] = true;
+        var cMeasure = (cand.run && cand.run.manifest && cand.run.manifest.measure) || "RR";
+        if (/^(?:RR|OR|HR|MD|SMD|RD)\s+outcome$/i.test(String(cand.outcome || "").trim())) {
+          cand.outcome = "Primary pooled outcome (" + cMeasure + ")";
+        }
+        var cHetI2 = cand.run && cand.run.heterogeneity && Number(cand.run.heterogeneity.i2);
+        if (isFinite(cHetI2) && cHetI2 > 75 && cand.inconsistency && cand.inconsistency.level === "no") {
+          cand.inconsistency = {
+            level: "serious",
+            reason: "Extreme heterogeneity (I2 = " + cHetI2.toFixed(1) + "% > 75%)",
+            by: cand.inconsistency.by || "auto-consistency-guard"
+          };
+        }
+        var cPooled = cand.run && cand.run.pooled;
+        if (cPooled && isFinite(cPooled.ciLower) && isFinite(cPooled.ciUpper) && cPooled.ciLower <= 0 && cPooled.ciUpper >= 0 && cand.imprecision && cand.imprecision.level === "no") {
+          cand.imprecision = {
+            level: "serious",
+            reason: "95% confidence interval crosses the line of no effect",
+            by: cand.imprecision.by || "auto-imprecision-guard"
+          };
+        }
         try {
           var assessed = gradeMod.assessOutcome({
             outcome: cand.outcome,
@@ -7416,6 +7445,107 @@
     return { spec: spec, bytes: bytes };
   }
 
+  function resolveSafeArticleType(man, extras, activeProj, activeOpt) {
+    var stRaw = String((activeProj && (activeProj.studyType || activeProj.study_type)) || "").toLowerCase();
+    var tutKey = String((activeProj && activeProj.tutorialKey) || "").toLowerCase();
+    var cand = (man && man.articleType) || (extras && extras.articleType) || (activeOpt && activeOpt.articleType) || "";
+    var isOrig = !cand || /original\s+article|original\s+research/i.test(String(cand));
+    if (tutKey === "sr" || stRaw.indexOf("systematic review") >= 0 || stRaw.indexOf("meta-analysis") >= 0 || stRaw.indexOf("meta analysis") >= 0 || (activeProj && isSrProjectForPo(activeProj))) {
+      return isOrig ? "Systematic Review & Meta-Analysis" : String(cand);
+    }
+    if (isCaseProject(activeProj) || tutKey === "case" || tutKey === "case-series" || stRaw.indexOf("case report") >= 0 || stRaw.indexOf("case series") >= 0) {
+      if (isOrig) return (tutKey === "case-series" || stRaw.indexOf("series") >= 0) ? "Case Series" : "Case Report";
+      return String(cand);
+    }
+    return String(cand || (activeProj && (activeProj.studyType || activeProj.study_type)) || "Original Research");
+  }
+
+  function evaluateSubmissionReadiness(man, proj, submissionMode) {
+    if (!SMD.gates || typeof SMD.gates.evaluateManuscript !== "function") {
+      return { ok: true, light: "GREEN", red: [], amber: [], green: [], issues: [], isDemo: false };
+    }
+    var mObj = man || defaultManuscript(st.projectId);
+    var pObj = proj || (SMD.store && typeof SMD.store.getProject === "function" ? SMD.store.getProject(st.projectId) : (SMD.store && typeof SMD.store.getActiveProject === "function" ? SMD.store.getActiveProject() : null)) || {};
+    var isDemo = !!(pObj.tutorial || pObj.isTutorial || pObj.isDemo || isDemoProject(pObj));
+    var acMod = acadMod();
+    var manPid = (pObj && (pObj.id || pObj.serverId)) || st.projectId || "";
+    var acMeta = (acMod && typeof acMod.readMeta === "function") ? acMod.readMeta(manPid) : null;
+    var isThesisMode = readThesisMode(manPid) === true || !!(mObj && mObj._fromThesis) || /thesis/i.test(String(pObj.studyType || pObj.study_type || ""));
+    var activeOpt = getActiveDraftOption();
+    var artType = resolveSafeArticleType(mObj, null, pObj, activeOpt);
+
+    var renderedSecs = [];
+    var rawSecs = Array.isArray(mObj.sections) ? mObj.sections : [];
+    for (var si = 0; si < rawSecs.length; si++) {
+      var sItem = rawSecs[si] || {};
+      renderedSecs.push({
+        id: sItem.id,
+        heading: sItem.heading,
+        level: sItem.level,
+        text: plainText(sItem.text || "", mObj)
+      });
+    }
+
+    var resultsObj = null;
+    var run = latestRun();
+    if (run && run.result && run.result.pooled) {
+      var mCode = run.measure || (run.manifest && run.manifest.measure) || "RR";
+      var isRatio = mCode === "RR" || mCode === "OR" || mCode === "HR";
+      var pEst = runFieldValue(run, "estimate");
+      var pLo = runFieldValue(run, "ciLower");
+      var pHi = runFieldValue(run, "ciUpper");
+      var pVal = runFieldValue(run, "p");
+      var pI2 = runFieldValue(run, "i2");
+      if (isFinite(pEst) && isFinite(pLo) && isFinite(pHi)) {
+        resultsObj = { estimate: pEst, ciLower: pLo, ciUpper: pHi, pValue: pVal, i2: pI2, isRatio: isRatio };
+      }
+    } else if (mObj.tokens && typeof mObj.tokens === "object") {
+      var tKeys = Object.keys(mObj.tokens);
+      var tokPref = "";
+      for (var ti = 0; ti < tKeys.length; ti++) {
+        if (/:estimate$/i.test(tKeys[ti])) { tokPref = tKeys[ti].replace(/:estimate$/i, ""); break; }
+      }
+      if (tokPref && mObj.tokens[tokPref + ":estimate"]) {
+        resultsObj = {
+          estimate: Number(mObj.tokens[tokPref + ":estimate"].value),
+          ciLower: mObj.tokens[tokPref + ":ciLower"] ? Number(mObj.tokens[tokPref + ":ciLower"].value) : undefined,
+          ciUpper: mObj.tokens[tokPref + ":ciUpper"] ? Number(mObj.tokens[tokPref + ":ciUpper"].value) : undefined,
+          pValue: mObj.tokens[tokPref + ":p"] ? Number(mObj.tokens[tokPref + ":p"].value) : undefined,
+          i2: mObj.tokens[tokPref + ":i2"] ? Number(mObj.tokens[tokPref + ":i2"].value) : undefined,
+          isRatio: true
+        };
+      }
+    }
+
+    var authList = [];
+    if (Array.isArray(mObj.authors)) authList = mObj.authors.slice();
+    else if (mObj.authors) authList = [String(mObj.authors)];
+    if (isThesisMode && acMeta && acMeta.candidate) authList.push(acMeta.candidate);
+    var authTxt = authList.join(", ");
+    var stRaw = String(pObj.studyType || pObj.study_type || "").toLowerCase();
+    var isCase = isCaseProject(pObj) || stRaw.indexOf("case report") >= 0 || stRaw.indexOf("case series") >= 0;
+    var isSr = isSrProjectForPo(pObj) || stRaw.indexOf("systematic review") >= 0 || stRaw.indexOf("meta-analysis") >= 0 || stRaw.indexOf("meta analysis") >= 0;
+
+    var res = SMD.gates.evaluateManuscript({
+      manuscript: { title: mObj.title, sections: renderedSecs, articleType: artType, authors: mObj.authors, authorsText: authTxt },
+      project: { studyType: pObj.studyType || pObj.study_type, isTutorial: !!pObj.tutorial, isDemo: isDemo },
+      submissionMode: submissionMode !== false,
+      isDemo: isDemo,
+      articleType: artType,
+      authorsText: authTxt,
+      meta: { requireCorrespondingEmail: !isDemo, email: mObj.correspondingEmail || (acMeta && acMeta.email) || "" },
+      academicMeta: acMeta || {},
+      isThesisMode: isThesisMode,
+      requireEthicsCheck: !isDemo && !isCase && !isSr && !mObj.iecWaiver,
+      requireConsentCheck: !isDemo && isCase,
+      consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
+      iecWaiver: !!mObj.iecWaiver,
+      resultsObj: resultsObj
+    });
+    res.isDemo = isDemo;
+    return res;
+  }
+
   function buildPdfBytesFromManuscript(man, extras) {
     extras = applyThesisInstitutionalExtras(man, (SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null), extendPlain(extras || {}, { forPdf: true }));
     var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
@@ -7484,13 +7614,13 @@
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
-    var artType = (man && man.articleType) || (extras && extras.articleType) ||
-      (activeProj && isSrProjectForPo(activeProj) ? "Systematic Review & Meta-Analysis" :
-        (isCaseProject(activeProj) ? "Case Report" :
-          ((activeOpt && activeOpt.articleType) || (activeProj && (activeProj.studyType || activeProj.study_type)) || "Original Research")));
+    var artType = resolveSafeArticleType(man, extras, activeProj, activeOpt);
     var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "").replace(/\s+/g, " ").trim();
-    if (runHead.length > 50) runHead = runHead.slice(0, 50).replace(/\s+\S*$/, "");
+    if (runHead.length > 50) {
+      runHead = runHead.slice(0, 50).replace(/\s+\S*$/, "").replace(/\s+(?:of|in|for|and|to|with|the|a|an)$/i, "");
+    }
     var isSubMode = !!(extras && extras.submissionMode);
+    if (isSubMode && man && man.correspondingEmail) subParts.push("Corresponding: " + man.correspondingEmail);
     var fmObj = {
       articleType: artType,
       runningHead: runHead,
@@ -7550,7 +7680,7 @@
       figures: extras.figures || [],
       references: refsOut,
       submissionMode: isSubMode,
-      watermark: (extras && extras.watermark) ? extras.watermark : (activeProj && activeProj.isTutorial && !isSubMode ? "DEMONSTRATION - NOT FOR SUBMISSION" : "")
+      watermark: (extras && extras.watermark) ? extras.watermark : ((activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)) && !isSubMode) ? "DEMONSTRATION - NOT FOR SUBMISSION" : "")
     });
   }
 
@@ -7558,12 +7688,25 @@
     if (st.exporting) return;
 
     var store = SMD.store;
-    var proj = store ? store.getProject(st.projectId) : null;
+    var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
     if (proj && !proj.serverId) {
       st.exportNotice = "This project is saved on this phone only. Save it to your account to download the file.";
       st.exportNoticeKind = "warn";
       render(container);
       return;
+    }
+
+    if (submissionMode) {
+      var preGate = evaluateSubmissionReadiness(st.manuscript || defaultManuscript(st.projectId), proj, true);
+      if (!preGate.ok && preGate.issues && preGate.issues.length) {
+        st.exportNotice = preGate.issues[0].message;
+        st.exportNoticeKind = "warn";
+        st.gateFailures = preGate.issues.filter(function (x) { return x.severity === "P0"; }).map(function (x) {
+          return { type: x.code, sectionId: "abstract", message: "[Blocker] " + x.message };
+        });
+        render(container);
+        return;
+      }
     }
 
     st.exporting = true;
@@ -7605,11 +7748,11 @@
         showGates(unresolved);
         return Promise.resolve(false);
       }
-      if (submissionMode && SMD.gates && typeof SMD.gates.evaluateManuscript === "function") {
-        var gateEval = SMD.gates.evaluateManuscript({ manuscript: man, project: proj, submissionMode: true });
+      if (submissionMode) {
+        var gateEval = evaluateSubmissionReadiness(man, proj, true);
         if (!gateEval.ok && gateEval.issues && gateEval.issues.length) {
           showGates(gateEval.issues.filter(function (x) { return x.severity === "P0"; }).map(function (x) {
-            return { type: x.code, sectionId: "abstract", message: "[P0 Blocker] " + x.message };
+            return { type: x.code, sectionId: "abstract", message: "[Blocker] " + x.message };
           }));
           return Promise.resolve(false);
         }
@@ -7825,29 +7968,103 @@
 
   function renderPreflightGateHtml(man, isLocked) {
     var pf = computeManuscriptPreflight(man);
+    var store = SMD.store;
+    var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
+    var evalRes = evaluateSubmissionReadiness(man, proj, true);
+    var redList = evalRes.red || [];
+    var amberList = evalRes.amber || [];
+    var greenList = evalRes.green || [];
+    var light = (redList.length > 0 || !pf.ready) ? "RED" : (amberList.length > 0 ? "AMBER" : "GREEN");
+    var lightColor = light === "GREEN" ? "#0E9F6E" : (light === "AMBER" ? "#B45309" : "#DC2626");
+    var lightBg = light === "GREEN" ? "rgba(14, 159, 110, 0.10)" : (light === "AMBER" ? "rgba(217, 119, 6, 0.10)" : "rgba(220, 38, 38, 0.08)");
+    var lightLabel = evalRes.isDemo
+      ? "Submission Readiness: DEMO LOCKED (Watermarked Draft PDF Only)"
+      : (light === "GREEN"
+        ? "Submission Readiness: GREEN - Desk-reject gates passed"
+        : (light === "AMBER"
+          ? ("Submission Readiness: AMBER - " + amberList.length + " wording warning" + (amberList.length === 1 ? "" : "s"))
+          : ("Submission Readiness: RED - " + (redList.length + (!pf.ready ? pf.issues.length : 0)) + " blocker" + ((redList.length + (!pf.ready ? pf.issues.length : 0)) === 1 ? "" : "s") + " before Submission PDF")));
+
     var h = [];
-    h.push('<div class="rmd-preflight-wrap ' + (pf.ready ? 'is-ready' : 'is-warn') + '" data-rmd-preflight="1">');
+    h.push('<div class="rmd-preflight-wrap ' + (light === "GREEN" ? 'is-ready' : 'is-warn') + '" data-rmd-preflight="1" data-rmd-readiness="' + esc(light) + '" style="border-color:' + lightColor + ';background:' + lightBg + ';">');
     h.push('  <div class="rmd-preflight-head">');
     h.push('    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">');
-    h.push('      <span class="rmd-badge ' + (pf.ready ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' +
-      (pf.ready ? 'Pre-submission check: Ready (0 MaiK tokens)' : ('Pre-submission check: ' + pf.issues.length + ' item' + (pf.issues.length === 1 ? '' : 's') + ' to review (0 MaiK tokens)')) + '</span>');
+    h.push('      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + lightColor + ';" aria-hidden="true"></span>');
+    h.push('      <span class="rmd-badge ' + (light === "GREEN" ? 'rmd-badge-pill' : 'rmd-badge-soft') + '" style="color:' + lightColor + ';">' + esc(lightLabel) + '</span>');
     h.push('    </div>');
     if (pf.zeroPvalCount > 0 && !isLocked) {
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="preflight-fix-pvals">Fix p = 0.000 to p &lt; 0.001 (' + pf.zeroPvalCount + ')</button>');
     }
     h.push('  </div>');
-    if (!pf.ready) {
-      h.push('  <details>');
-      h.push('    <summary style="cursor:pointer;font:600 13px/1.4 var(--rmd-f);color:var(--rmd-acc);">Show pre-submission audit details</summary>');
+    if (redList.length || amberList.length || !pf.ready || greenList.length) {
+      h.push('  <details' + (redList.length ? ' open' : '') + '>');
+      h.push('    <summary style="cursor:pointer;font:600 13px/1.4 var(--rmd-f);color:var(--rmd-ink);">Submission readiness checklist (' + redList.length + ' RED, ' + amberList.length + ' AMBER, ' + greenList.length + ' GREEN)</summary>');
       h.push('    <ul class="rmd-preflight-list">');
+      for (var ri = 0; ri < redList.length; ri++) {
+        h.push('      <li class="rmd-preflight-item" style="color:#B91C1C;"><span><strong>[RED Blocker]</strong> ' + esc(redList[ri].message) + '</span></li>');
+      }
       for (var ii = 0; ii < pf.issues.length; ii++) {
         var iss = pf.issues[ii];
-        h.push('      <li class="rmd-preflight-item"><span>' + esc(iss.detail) + '</span>' +
+        h.push('      <li class="rmd-preflight-item" style="color:#B91C1C;"><span><strong>[RED Blocker]</strong> ' + esc(iss.detail) + '</span>' +
           (iss.sectionId ? ('<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-preflight-jump="' + esc(iss.sectionId) + '">Review ' + esc(iss.label) + '</button>') : '') +
           '</li>');
       }
+      for (var ai = 0; ai < amberList.length; ai++) {
+        h.push('      <li class="rmd-preflight-item" style="color:#92400E;"><span><strong>[AMBER Warning]</strong> ' + esc(amberList[ai].message) + '</span></li>');
+      }
+      for (var gi = 0; gi < greenList.length; gi++) {
+        h.push('      <li class="rmd-preflight-item" style="color:#065F46;"><span><strong>[GREEN]</strong> ' + esc(greenList[gi]) + '</span></li>');
+      }
       h.push('    </ul>');
       h.push('  </details>');
+    }
+    if (!evalRes.isDemo && redList.length > 0 && !isLocked) {
+      var hasRedCode = function (codes) {
+        for (var rci = 0; rci < redList.length; rci++) {
+          if (codes.indexOf(redList[rci].code) >= 0) return true;
+        }
+        return false;
+      };
+      var needAuthors = hasRedCode(["placeholder_author", "missing_real_authors", "missing_corresponding_email"]);
+      var needEthics = hasRedCode(["missing_ethics_approval"]);
+      var needConsent = hasRedCode(["missing_patient_consent"]);
+      var needPlag = hasRedCode(["missing_plagiarism_report"]);
+      if (needAuthors || needEthics || needConsent || needPlag) {
+        var acQfMod = acadMod();
+        var qfPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        var qfAc = (acQfMod && typeof acQfMod.readMeta === "function") ? acQfMod.readMeta(qfPid) : {};
+        var curAuthRaw = Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || "");
+        var curAuthClean = /Student\s+Researcher|Clinical\s+Mentor|Author\s+Name/i.test(curAuthRaw) ? "" : curAuthRaw;
+        var curAffilRaw = String((man && man.affiliations) || "");
+        var curAffilClean = /StewardMD\s+Academic\s+Research\s+Collaborative/i.test(curAffilRaw) ? "" : curAffilRaw;
+        var curEmail = String((man && man.correspondingEmail) || (qfAc && qfAc.email) || "");
+        h.push('  <div class="rmd-quickfix-box" data-rmd-quickfix="1" style="margin-top:8px;padding:12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-panel);display:grid;gap:8px;">');
+        h.push('    <div style="font:700 13.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">Quick-Fix Guided Intake (unlocks Submission PDF)</div>');
+        if (needAuthors) {
+          h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Author Full Name(s)<input type="text" id="rmd_qf_authors" class="rmd-input" value="' + esc(curAuthClean) + '" placeholder="e.g. Dr. Meera Nair, Dr. Arun Rao" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Institution / Affiliation<input type="text" id="rmd_qf_affil" class="rmd-input" value="' + esc(curAffilClean) + '" placeholder="e.g. Department of Medicine, AIIMS" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Corresponding Email<input type="email" id="rmd_qf_email" class="rmd-input" value="' + esc(curEmail) + '" placeholder="doctor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
+          h.push('    </div>');
+        }
+        if (needEthics) {
+          h.push('    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">');
+          h.push('      <label style="flex:1 1 240px;font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">IEC / IRB Approval No. &amp; Date<input type="text" id="rmd_qf_iec" class="rmd-input" value="' + esc((qfAc && qfAc.approvalNo) || "") + '" placeholder="e.g. IEC/GMCH/2025/114 dated 14/05/2025" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="display:flex;align-items:center;gap:6px;font:500 12.5px/1.3 var(--rmd-f);color:var(--rmd-ink);min-height:38px;cursor:pointer;"><input type="checkbox" id="rmd_qf_waiver"' + (man && man.iecWaiver ? ' checked' : '') + '> IEC Exempt / Waiver documented</label>');
+          h.push('    </div>');
+        }
+        if (needConsent) {
+          h.push('    <label style="display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_consent"' + (man && man.consentObtained ? ' checked' : '') + '> I confirm signed written informed patient consent for publication is archived on file.</label>');
+        }
+        if (needPlag) {
+          h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Similarity Index (%)<input type="text" id="rmd_qf_plag" class="rmd-input" value="' + esc((qfAc && qfAc.plagiarismPercent) || "") + '" placeholder="e.g. 6%" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Plagiarism Tool<input type="text" id="rmd_qf_plag_tool" class="rmd-input" value="' + esc((qfAc && qfAc.plagiarismTool) || "DrillBit") + '" style="width:100%;margin-top:4px;"></label>');
+          h.push('    </div>');
+        }
+        h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-quick-save">Save &amp; Re-check Readiness</button></div>');
+        h.push('  </div>');
+      }
     }
     h.push('</div>');
     return h.join("\n");
@@ -8337,8 +8554,11 @@
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
       h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export">Download Word file</button>');
+      var isDemoProjBtn = !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo || isDemoProject(proj)));
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download Draft PDF</button>');
-      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-submission-pdf">Submission PDF</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-submission-pdf"' +
+        (isDemoProjBtn ? ' disabled title="Demo project - start a real project with your own data and ethics approval to export a clean Submission PDF."' : '') +
+        '>' + (isDemoProjBtn ? 'Submission PDF (Demo Locked)' : 'Submission PDF') + '</button>');
       if (isPrimaryStudyType(proj)) {
         h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-thesis-setup">College &amp; thesis cover</button>');
       }
@@ -9468,6 +9688,52 @@
     if (btnFixPvals) {
       btnFixPvals.onclick = function () {
         fixPreflightZeroPvals(container);
+      };
+    }
+
+    var btnQuickSave = container.querySelector('[data-rmd="readiness-quick-save"]');
+    if (btnQuickSave) {
+      btnQuickSave.onclick = function () {
+        if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
+        var manObj = st.manuscript;
+        var authEl = container.querySelector("#rmd_qf_authors");
+        var affEl = container.querySelector("#rmd_qf_affil");
+        var emailEl = container.querySelector("#rmd_qf_email");
+        var iecEl = container.querySelector("#rmd_qf_iec");
+        var waiverEl = container.querySelector("#rmd_qf_waiver");
+        var consentEl = container.querySelector("#rmd_qf_consent");
+        var plagEl = container.querySelector("#rmd_qf_plag");
+        var plagToolEl = container.querySelector("#rmd_qf_plag_tool");
+        if (authEl && authEl.value.trim()) {
+          manObj.authors = authEl.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        }
+        if (affEl && affEl.value.trim()) {
+          manObj.affiliations = affEl.value.trim();
+        }
+        if (emailEl && emailEl.value.trim()) {
+          manObj.correspondingEmail = emailEl.value.trim();
+        }
+        if (waiverEl) manObj.iecWaiver = !!waiverEl.checked;
+        if (consentEl) manObj.consentObtained = !!consentEl.checked;
+        var acSaveMod = acadMod();
+        var qPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        if (acSaveMod && typeof acSaveMod.readMeta === "function" && typeof acSaveMod.writeMeta === "function" && qPid) {
+          var acCur = acSaveMod.readMeta(qPid) || {};
+          if (emailEl && emailEl.value.trim()) acCur.email = emailEl.value.trim();
+          if (iecEl && iecEl.value.trim()) acCur.approvalNo = iecEl.value.trim();
+          if (waiverEl && waiverEl.checked && !acCur.approvalNo) acCur.approvalNo = "Exempt / Waived (documented)";
+          if (plagEl && plagEl.value.trim()) acCur.plagiarismPercent = plagEl.value.trim();
+          if (plagToolEl && plagToolEl.value.trim()) acCur.plagiarismTool = plagToolEl.value.trim();
+          if (manObj.authors && manObj.authors.length && !acCur.candidate) acCur.candidate = manObj.authors[0];
+          acSaveMod.writeMeta(qPid, acCur);
+        }
+        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+        var postEval = evaluateSubmissionReadiness(manObj, proj, true);
+        st.exportNotice = postEval.ok
+          ? "Readiness is now GREEN. Clean Submission PDF is unlocked."
+          : ("Saved details. " + (postEval.red && postEval.red[0] ? postEval.red[0].message : "Review remaining blockers."));
+        st.exportNoticeKind = postEval.ok ? "info" : "warn";
+        render(container);
       };
     }
 

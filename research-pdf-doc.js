@@ -20,15 +20,12 @@
       .replace(/\u2295/g, "+")
       .replace(/\u25EF/g, "o")
       .replace(/\u2026/g, "...")
-      .replace(/\u00B1/g, "+/-")
       .replace(/\u2264/g, "<=")
       .replace(/\u2265/g, ">=")
       .replace(/\u2260/g, "!=")
       .replace(/\u2248/g, "~")
       .replace(/\u2192/g, "->")
       .replace(/\u2190/g, "<-")
-      .replace(/\u00D7/g, "x")
-      .replace(/\u00B2/g, "^2")
       .replace(/\u00B3/g, "^3")
       .replace(/[\u00B5\u03BC]/g, "u")
       .replace(/\u00B0/g, " deg")
@@ -56,8 +53,9 @@
     }
     txt = txt
       .replace(/\s*\+\/-\s*/g, " \u00B1 ")
-      .replace(/\bm2\b/g, "m\u00B2")
-      .replace(/\bkg\/m2\b/g, "kg/m\u00B2");
+      .replace(/\bkg\/m\^?2\b/g, "kg/m\u00B2")
+      .replace(/\bm\^2\b|\bm2\b/g, "m\u00B2")
+      .replace(/(\d+(?:\.\d+)?)\s*x\s*(ULN)\b/g, "$1 \u00D7 $2");
     return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\n]/g, " ");
   }
 
@@ -726,7 +724,10 @@
       var cols = headers.length || (rows[0] ? rows[0].length : 0);
       if (!cols) return;
       var colWidths = computeColWidths(headers, rows, contentW, tbl.colWidths);
-      var tblNo = explicitNo || (tbl && tbl.caption ? tblCounter++ : 0);
+      var rawCapCheck = (tbl && tbl.caption) ? stripMdBold(tbl.caption).trim() : "";
+      var explicitCapNumM = rawCapCheck.match(/^Table\s+(\d+)\b/i);
+      var tblNo = explicitNo || (explicitCapNumM ? parseInt(explicitCapNumM[1], 10) : ((rawCapCheck || (!curPageMeta.isFrontMatter && !curSecIsAnnexure && headers.length)) ? tblCounter++ : 0));
+      if (tblNo > 0) tblCounter = Math.max(tblCounter, tblNo + 1);
       var alignRight = [];
       for (var ac = 0; ac < cols; ac++) {
         alignRight.push(isNumericAlignCol(ac, headers[ac], rows));
@@ -776,8 +777,9 @@
       var hdrMeasured = headers.length ? measureRow(headers, true) : null;
       var firstRowMeasured = rows.length ? measureRow(rows[0] || [], false) : null;
       var minKeepPt = (hdrMeasured ? hdrMeasured.rowH : 16) + (firstRowMeasured ? firstRowMeasured.rowH : 16) + 12;
-      if (tbl.caption) {
-        var capClean = stripMdBold(tbl.caption).trim();
+      var effectiveCap = (tbl && tbl.caption) ? tbl.caption : ((!curPageMeta.isFrontMatter && !curSecIsAnnexure && headers.length) ? (stripMdBold(headers[0]).replace(/\s*\(.*?\)\s*$/, "").trim() || "Summary") : "");
+      if (effectiveCap) {
+        var capClean = stripMdBold(effectiveCap).trim();
         var hasPrefix = /^Table\s+\d+\b/i.test(capClean);
         var capStr = "**" + (hasPrefix ? capClean : ("Table " + tblNo + ". " + capClean)) + "**";
         var capLines = wrapStyledLine(capStr, contentW, 10.2);
@@ -925,10 +927,12 @@
       }
     }
 
+    var curSecIsAnnexure = false;
     var secs = Array.isArray(sections) ? sections : [];
     for (var s = 0; s < secs.length; s++) {
       var sec = secs[s];
       if (!sec) continue;
+      curSecIsAnnexure = !!(sec.isAnnexure || /^Annexure\s+/i.test(String(sec.heading || "")));
       var secIsSub = !!(sec.level && Number(sec.level) > 1);
       var secFm = !!sec.isFrontMatter;
       var wantBreak = !!sec.pageBreakBefore || (!secIsSub && acStyle.sectionPageBreak && (s > 0 || curPageMeta.isFrontMatter !== secFm));
@@ -941,6 +945,7 @@
       if (sec.text) addParagraph(sec.text);
       if (sec.table) addTable(sec.table);
     }
+    curSecIsAnnexure = false;
 
     var extraTables = Array.isArray(extras.tables) ? extras.tables : [];
     if (extraTables.length) {
