@@ -120,7 +120,11 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
-  dark frames marked unclear). Pharynx, antrum and duodenum stay drawn. Lesion cases (oesophagitis, ulcer) stay drawn:
+  dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
+  (og-273..296, segments `pharynx` 0-16 cm and `uos` 16-19 cm) are zoom crops of ONE AI Gemini hypopharynx image
+  (`scripts/endolab-pharynx-frames.py`, CC BY-SA 3.0 via its Wikimedia reference; no free real pharynx footage
+  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Only the antrum, pylorus and bulb stay
+  drawn (`covers()` follows the segments that have frames). Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
   HyperKvasir patches (`decal-polyp-N.png`, `decals.json`, colour-matched within 25 %); IIb has no patch and stays
   drawn. Real caecal landmarks: `ao`/`icv` points on rc.json frames; a photo counts when the real one is central.
