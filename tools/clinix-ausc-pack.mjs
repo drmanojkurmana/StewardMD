@@ -62,6 +62,7 @@ export const SHORT = {
 const DRILL = /^(hs(0[1-8]|1[0-6])|rs(0\d|10))$/;
 
 // Each source in SOURCES_AND_LICENSES.txt. ok:false = the pack says to confirm permission (or names no author).
+// 2026-12-16 the owner stated "All clips are mine, ship": own clips are his; the outside sources stay credited as listed.
 export const CREDITS = {
   hls: { cr: "Torabi, Shirani and Reilly, McMaster University, HLS-CMDS dataset. Cut, noise-reduced and levelled", li: "CC BY 4.0", u: "https://zenodo.org/records/15376628", ok: true },
   simtech: { cr: "theSimTech Clinical Audio Database", li: "Free for medical simulation and teaching, with attribution", u: "https://www.thesimtech.org/av-stimuli/audio/", ok: true },
@@ -71,7 +72,7 @@ export const CREDITS = {
   uw: { cr: "University of Washington, Physical Diagnosis Skills heart sound demonstrations", li: "", u: "https://depts.washington.edu/physdx/", ok: false },
   vet: { cr: "Human heart sound teaching recordings, vetkardiyoloji.com sample library", li: "", u: "", ok: false },
   pcs: { cr: "Practical Clinical Skills, Easy Auscultation (Dr Jonathan Keroes)", li: "", u: "", ok: false },
-  own: { cr: "Teaching recording supplied by the course author", li: "Rights to be confirmed before a paid release", u: "", ok: false }
+  own: { cr: "Teaching recording supplied by the course author", li: "", u: "", ok: true }
 };
 export function creditKey(source, module) {
   const s = String(source || "");
@@ -142,6 +143,33 @@ export function cleanMarkers(markers, duration, kind) {
     else if (second) label = "Next recording starts here";
     out.push({ at: +m.at_sec.toFixed(2), label, approx: !!m.approx });
   }
+  return out;
+}
+// Clinical corrections to the pack, owner-approved (2026-12-16, "fix the quiz"). A continuous murmur is not ALWAYS
+// abnormal: a venous hum is a common innocent continuous murmur in children. Applied to every string of a lesson.
+const FIX_TEXT = [
+  [/A continuous murmur is always abnormal\./g, "A continuous murmur is usually abnormal. The common innocent one is a venous hum in children."],
+  [/Continuous = always abnormal\./g, "Continuous = usually abnormal (a venous hum is the innocent exception)."],
+  [/Continuous murmurs are always pathological\./g, "Most continuous murmurs, like a PDA, are abnormal. The common exception is a venous hum, an innocent continuous murmur in children. It is heard near the collarbone and fades when the child lies flat or the neck vein is pressed."]
+];
+const FIX_QUIZ = {
+  hs11: (q) => {
+    if (!/^A continuous murmur is/i.test(q.question)) return q;
+    const options = q.options.map((o) => (o === "Always abnormal" ? "Usually abnormal" : o === "Normal in children" ? "Always innocent" : o));
+    return Object.assign({}, q, { options, answer_index: options.indexOf("Usually abnormal"), answer: "Usually abnormal" });
+  }
+};
+export function fixLesson(lesson) {
+  const walk = (v, k) => {
+    if (k === "src" || k === "peaks") return v;
+    if (typeof v === "string") return FIX_TEXT.reduce((t, f) => t.replace(f[0], f[1]), v);
+    if (Array.isArray(v)) return v.map((x) => walk(x));
+    if (v && typeof v === "object") { const o = {}; for (const key of Object.keys(v)) o[key] = walk(v[key], key); return o; }
+    return v;
+  };
+  const out = walk(lesson);
+  const fq = FIX_QUIZ[out.id];
+  if (fq) out.quiz = (out.quiz || []).map(fq);
   return out;
 }
 const answerText = (s) => (s.sentences_easy || s.sentences || []).filter((x) => !/^correct answer/i.test(x)).map(dropBrand).filter(Boolean).join(" ");
@@ -239,7 +267,7 @@ function build(pack) {
       steps.push(o);
     });
     const sh = SHORT[l.id] || [l.code, l.title];
-    const lesson = undash({
+    const lesson = fixLesson(undash({
       id: l.id, code: l.code, title: l.title, short: sh[0], name: sh[1], category: l.category,
       timing: clean(l.timing), pitch: clean(l.pitch), character: clean(l.character), best_site: clean(l.best_site),
       position: clean(l.position), stethoscope: clean(l.stethoscope), radiates_to: clean(l.radiates_to),
@@ -248,7 +276,7 @@ function build(pack) {
       key_points: l.key_points || [], key_points_easy: l.key_points_easy || l.key_points || [],
       listen_for: clean(l.listen_for),
       steps, quiz: pack.quiz[l.id] || []
-    });
+    }));
     fs.writeFileSync(path.join(ROOT, "clinix", dir, "lessons", l.id + ".json"), JSON.stringify(lesson, null, 1) + "\n");
     index.lessons.push({
       id: l.id, code: l.code, title: lesson.title, short: lesson.short, name: lesson.name, category: lesson.category,

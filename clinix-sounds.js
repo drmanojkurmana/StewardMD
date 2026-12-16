@@ -32,7 +32,7 @@
   /* ---------- the two courses ---------- */
   var COURSES = {
     heart: {
-      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs2", flag: "smd_clinix_heartsounds",
+      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs3", flag: "smd_clinix_heartsounds",
       title: "Heart sounds", unit: "heartbeat", scope: 4, test: "hs09",
       groups: [["Start here", ["hs01"]], ["Valve murmurs", ["hs02", "hs03", "hs04", "hs05", "hs06"]], ["Extra heart sounds", ["hs07", "hs08", "hs13", "hs14"]],
         ["More conditions", ["hs10", "hs11", "hs12", "hs15", "hs16"]]],

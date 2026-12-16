@@ -111,7 +111,7 @@ for (const c of COURSES) test(`${c.id}: every clip names a recorded source, and 
   for (const k of used) assert.ok(ix.credits[k].cr, k + " has a name");
   assert.equal(ix.credits.hls.li, "CC BY 4.0");
   assert.equal(ix.credits.hls.ok, true);
-  const held = c.id === "lung" ? ["mediscuss", "ems", "wiki"] : ["uw", "vet", "pcs", "own"];
+  const held = c.id === "lung" ? ["mediscuss", "ems", "wiki"] : ["uw", "vet", "pcs"];
   for (const k of held) assert.equal(ix.credits[k].ok, false, k + " needs permission or an author before paid release");
   assert.doesNotMatch(JSON.stringify(ix.credits), /heart songs|gemini/i);
 });
@@ -365,4 +365,17 @@ test("the clips are hosted like the other app media", async () => {
 test("the sound credit line says Sound, not Image", () => {
   const a = read("smd-attrib.js");
   assert.match(a, /info\.audio \? "Sound"/);
+});
+
+test("HS11: a continuous murmur is usually, not always, abnormal (venous hum is innocent), owner-approved fix", async () => {
+  const raw = read("clinix/heart-sounds/lessons/hs11.json");
+  assert.doesNotMatch(raw, /always abnormal|always pathological/i);
+  const q = json("clinix/heart-sounds/lessons/hs11.json").quiz.find((x) => /^A continuous murmur is/.test(x.question));
+  assert.equal(q.answer, "Usually abnormal");
+  assert.equal(q.options[q.answer_index], "Usually abnormal");
+  assert.ok(!q.options.includes("Normal in children"), "no second defensible answer");
+  assert.match(q.explanation, /venous hum/i);
+  const { fixLesson } = await import("../tools/clinix-ausc-pack.mjs");
+  const again = fixLesson(json("clinix/heart-sounds/lessons/hs11.json"));
+  assert.deepEqual(again, json("clinix/heart-sounds/lessons/hs11.json"), "fix is stable when the tool runs again");
 });
