@@ -5,10 +5,10 @@ name: iPad header, sidebar and Settings UI
 on:
   pull_request:
     branches: [main]
-    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'index.html', 'test/run-ipad-shell-ui.mjs', '.github/workflows/ipad-shell-ui.yml']
+    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'index.html', 'test/run-ipad-shell-ui.mjs', 'test/print-shots.mjs', '.github/workflows/ipad-shell-ui.yml']
   push:
     branches: [main]
-    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'test/run-ipad-shell-ui.mjs', '.github/workflows/ipad-shell-ui.yml']
+    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'test/run-ipad-shell-ui.mjs', 'test/print-shots.mjs', '.github/workflows/ipad-shell-ui.yml']
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '24'
       - name: Header, sidebar and Settings on iPad and phone
-        run: SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
       - uses: actions/checkout@v4
         if: always() && github.event_name == 'pull_request'
         with:
@@ -32,7 +32,10 @@ jobs:
           path: before-main
       - name: Before pictures (main)
         if: always() && github.event_name == 'pull_request'
-        run: BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
+        run: SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
+      - name: Small copies of the key pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/ipad-shell '(ipad-(1024x1366|1366x1024)-(light|dark)|ipad-820x1180-light|phone-393x852-light)-(header|settings|sidebar|home|menu)\.jpg$'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

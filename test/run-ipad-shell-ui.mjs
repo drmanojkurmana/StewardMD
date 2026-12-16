@@ -89,6 +89,13 @@ async function shot(name, clip) {
   await mkdir(SHOT_DIR, { recursive: true });
   const r = await call('Page.captureScreenshot', clip ? { format: 'png', clip: { ...clip, scale: 1 } } : { format: 'png' });
   if (r.result) await writeFile(join(SHOT_DIR, `${PREFIX}-${name}.png`), Buffer.from(r.result.data, 'base64'));
+  if (process.env.SMALL_SHOTS) {
+    /* a small JPEG copy, for reviewers who can only read the job log (test/print-shots.mjs) */
+    const m = await ev(`({ w: innerWidth, h: innerHeight })`);
+    const c = clip || { x: 0, y: 0, width: m.w, height: m.h };
+    const j = await call('Page.captureScreenshot', { format: 'jpeg', quality: 62, clip: { ...c, scale: 0.5 } });
+    if (j.result) await writeFile(join(SHOT_DIR, `${PREFIX}-${name}.jpg`), Buffer.from(j.result.data, 'base64'));
+  }
 }
 
 const TABLETS = [
@@ -136,7 +143,13 @@ const HEADER = `(() => {
   return {
     inline: !!menu && menu.classList.contains('hrf-inline'),
     moreShown: !!more && !more.hidden && more.getClientRects().length > 0,
-    btns: btns.map(b => { const r = b.getBoundingClientRect(); return { id: b.id || b.className.split(' ')[0], before: lab(b, '::before'), after: lab(b, '::after'), x: r.left, y: r.top, w: r.width, h: r.height }; })
+    btns: btns.map(b => {
+      const r = b.getBoundingClientRect(), pb = getComputedStyle(b, '::before');
+      /* the 38 px icon carries an invisible ::before that reaches 3 px past each side: that is the touch area */
+      const grow = pb.position === 'absolute' ? Math.max(0, -parseFloat(pb.left) || 0) + Math.max(0, -parseFloat(pb.right) || 0) : 0;
+      const growY = pb.position === 'absolute' ? Math.max(0, -parseFloat(pb.top) || 0) + Math.max(0, -parseFloat(pb.bottom) || 0) : 0;
+      return { id: b.id || b.className.split(' ')[0], before: lab(b, '::before'), after: lab(b, '::after'), x: r.left, y: r.top, w: r.width, h: r.height, hitW: r.width + grow, hitH: r.height + growY };
+    })
   };
 })()`;
 const overlaps = (bs) => {
@@ -221,8 +234,8 @@ try {
         ok(words.length === 0, `${tag}: no text label drawn over the header icons ${words.length ? JSON.stringify(words) : ''}`);
         const ov = overlaps(h.btns);
         ok(ov.length === 0, `${tag}: header buttons do not overlap ${ov.length ? JSON.stringify(ov) : ''}`);
-        const small = h.btns.filter(b => b.w < 43.5 || b.h < 43.5).map(b => `${b.id} ${Math.round(b.w)}x${Math.round(b.h)}`);
-        ok(small.length === 0, `${tag}: header buttons are at least 44 px ${small.length ? JSON.stringify(small) : ''}`);
+        const small = h.btns.filter(b => b.hitW < 43.5 || b.hitH < 43.5).map(b => `${b.id} ${Math.round(b.hitW)}x${Math.round(b.hitH)}`);
+        ok(small.length === 0, `${tag}: header buttons have a 44 px touch area ${small.length ? JSON.stringify(small) : ''}`);
       }
       await shot(`${tag}-home`);
       await shot(`${tag}-header`, { x: 0, y: 0, width: size.width, height: 150 });
@@ -255,7 +268,7 @@ try {
       }
       if (!BEFORE && size.name === 'ipad-1024x1366' && !dark) {
         /* Escape closes Settings in split view (it does not just empty the right pane). */
-        await ev(`(document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })), 1)`);
+        await ev(`(document.querySelector('#sbrSettings .sv2-root').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })), 1)`);
         ok(await until(`!document.querySelector('#sbrSettings')`, 2000), `${tag}: Escape closes Settings`);
       }
       if (BEFORE && rows.length) {
@@ -296,7 +309,7 @@ try {
       h = await ev(HEADER);
       if (!BEFORE) {
         const txt = h.btns.map(b => b.before + b.after).join(' | ');
-        ok(/Dark mode/.test(txt) && /Notifications/.test(txt), `${tag}: the "..." menu still names Dark mode and Notifications (${txt})`);
+        ok(new RegExp(dark ? 'Light mode' : 'Dark mode').test(txt) && /Notifications/.test(txt), `${tag}: the "..." menu still names the theme and Notifications (${txt})`);
       }
       await shot(`${tag}-menu`);
       await ev(`(document.querySelector('#homeV2 #hrfMore')?.click(), 1)`);
