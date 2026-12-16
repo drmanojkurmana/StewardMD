@@ -1108,3 +1108,31 @@ html[data-appearance="tinted3d"] #homeV2.rnav .rnav-tile:not(.kx-tile):not(.fx-t
 html[data-appearance="tinted3d"] #homeV2.rnav .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile)::after {
   display: none !important;
 }
+
+/* ---------------- readability fixes (owner 2026-12-16) ----------------
+ * 1. MaiK is a reading surface. The glass material above (60% panel + blur) let the Home
+ *    screen show through it, and on the phone the blur did not hold, so the greeting, the
+ *    "This day in medical history" card and the Clinical Tools tiles sat sharp under MaiK's own
+ *    heading and cards. The sheet itself is now solid in every appearance and every theme
+ *    (its own --mk-bg: white, dark navy, Graphite black). The glass look stays where it reads
+ *    well: MaiK's aurora, its cards, bubbles and composer float frosted over MaiK's own page.
+ * 2. Dark-designed cards and screens keep readable text. The ECG of the Day card was white
+ *    text on a dark gradient; the glass replaced the gradient with a light panel and left the
+ *    text white. KardiQ X analysis and ThoraX processing paint their own dark screen; the glass
+ *    turned the screen and its top bar light under white titles. */
+html[data-appearance] body #maikSheet:not(#_):not(#_) {
+  background: var(--mk-bg, var(--panel, #fff)) !important;
+}
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) { color: var(--kx-text, var(--ink, #0d1b24)) !important; }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-pill { background: color-mix(in srgb, var(--kx-text, var(--ink, #0d1b24)) 9%, transparent); }
+html[data-appearance] body:not(.dark):not(.v3-dark) #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-pill .material-symbols-rounded { color: #b86e00; }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-meta { opacity: 1; color: var(--kx-text-2, var(--slate, #475569)); }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-start { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px color-mix(in srgb, var(--kx-text, #0d1b24) 10%, transparent); }
+html[data-appearance] #kardioxRoot:not(#_):not(#_):has(.kx-analysis),
+html[data-appearance] #thorexRoot:not(#_):not(#_):has(.tx-proc) { background: #0d1922 !important; }
+html[data-appearance] #kardioxRoot:not(#_):not(#_):has(.kx-analysis) .kx-topbar,
+html[data-appearance] #thorexRoot:not(#_):not(#_):has(.tx-proc) .tx-topbar {
+  background: #0d1922 !important;
+  border-color: #16283a !important;
+  box-shadow: none !important;
+}
