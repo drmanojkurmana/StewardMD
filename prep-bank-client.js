@@ -173,11 +173,24 @@
     return Promise.resolve(null);
   }
 
+  /* A live session is used straight away while it has at least SESSION_MIN_LEFT seconds left (a request signed now
+   * reaches the server in a second or two, and the server only checks the session is unexpired on arrival). When it
+   * has less than SESSION_REFRESH_LEFT left, a fresh one is minted in the background, so a picture or question never
+   * waits for the token + session round trips just because ten minutes passed (owner 2026-12-16, slow pictures). */
+  var SESSION_MIN_LEFT = 20, SESSION_REFRESH_LEFT = 120;
   function getSession() {
     var now = Math.floor(Date.now() / 1000);
-    if (_session && _session.expiresAt && _session.expiresAt > now + 30) {
+    if (_session && _session.expiresAt && _session.expiresAt > now + SESSION_MIN_LEFT) {
+      if (_session.expiresAt <= now + SESSION_REFRESH_LEFT && !_sessionP) {
+        mintSession().catch(function () {});
+      }
       return Promise.resolve(_session);
     }
+    if (_sessionP) return _sessionP;
+    return mintSession();
+  }
+
+  function mintSession() {
     if (_sessionP) return _sessionP;
 
     _sessionP = getIdToken().then(function (tok) {

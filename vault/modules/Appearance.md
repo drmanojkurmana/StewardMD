@@ -15,3 +15,10 @@ The user updated the selection to Black: a pure black canvas with near-black rai
 `node test/run-graphite-dark-ui.mjs` verifies light isolation, base/v3/RDS tokens, all six saved accent-theme variants, clinical status colors, contrast, Settings, Knowledge Library, clinical reasoning and SKNX. It produces phone screenshots in `/tmp/stewardmd-graphite/`.
 
 `test/run-more-sheet.mjs` expects the Graphite panel color for the More sheet.
+
+## Readability fixes (owner 2026-12-16, end of appearance.css)
+- `#maikSheet` is solid `--mk-bg` in every appearance: the 60% glass let the home screen show through on the phone.
+  The aurora and the cards inside it keep their glass.
+- KardiQ X `.kx-dc-card` (ECG of the Day) text uses `--kx-text` in glass themes (it was white on near-white).
+- KardiQ analysis and ThoreX processing screens are dark-designed (white h1): their root and top bar stay `#0d1922`.
+- Audit method: scan appearance.css glass selectors against base rules that set white text or dark backgrounds.

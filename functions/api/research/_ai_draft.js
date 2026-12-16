@@ -792,7 +792,7 @@ function buildProjectReferences(bits, extra) {
 }
 
 function sanitizeDraftCitations(text, byKey) {
-  if (!byKey || !byKey.size) return String(text || "");
+  if (!byKey || typeof byKey.has !== "function") return String(text || "");
   return String(text || "")
     .replace(/\[@([A-Za-z0-9_:-]+)\]/g, (full, key) => (byKey.has(key) ? full : ""))
     .replace(/\\cite\{([^}]+)\}/g, (full, raw) => {
@@ -937,7 +937,7 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     }
   }
   const sections = [];
-  const hasKnownRefs = !!(extraRefs && extraRefs.byKey && extraRefs.byKey.size);
+  const hasKnownRefs = !!(extraRefs && extraRefs.byKey && typeof extraRefs.byKey.has === "function");
   const preRefIds = ["abstract", "introduction", "methods", "results", "discussion", "conclusion", "declarations"];
   for (const s of DRAFT_SECTIONS) {
     if (preRefIds.indexOf(s.id) < 0) continue;
@@ -3516,7 +3516,7 @@ export async function aiDraft(ctx, projectId, body) {
             declObsGuidance + "Include protocol access and registration details (or note non-registration). "
           : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
             "Use all study details from Plan, Sample Size, Protocol, Cohort Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
-            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, data sources, and outcomes`, `### Sample size`, `### Statistical analysis`) covering STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
+            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, data sources, and outcomes`, `### Sample size`, `### Statistical analysis`) covering STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, " + (datasetSourceLine ? ("data source (cite [@" + manuscriptRefsContext.datasetRef.key + "])") : "data source") + ", exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
             "In Results, organize with markdown subheadings (`### Participant flow and baseline characteristics`, `### Primary and multivariable analyses`" + (hasSurvivalAnalysis ? ", `### Survival and sensitivity analyses`" : "") + ") covering: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", a clean markdown pipe Table 1 for descriptive baseline characteristics, outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values (ALWAYS format as p < 0.001, never p = 0.000)" + (hasCoxInResults ? " (Table 2)" : "") + ", " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the primary analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the primary analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (hasForestPlotInResults ? ("Reference Figure " + (input.strobe ? "2" : "1") + " (Forest plot of adjusted effect estimates) in Results. ") : "") + (hasKaplanMeierInResults ? ("Reference Figure " + ((input.strobe ? 1 : 0) + (hasForestPlotInResults ? 1 : 0) + 1) + " (Kaplan-Meier survival curve with numbers at risk) in Results. ") : "") +
             "In Discussion, organize with the 5 BMJ/ICMJE markdown subheadings (`### Principal findings`, `### Comparison with existing literature`, `### Mechanisms and clinical implications`, `### Strengths and limitations`, `### Conclusions`) covering key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
             declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. "));
