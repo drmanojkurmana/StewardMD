@@ -2359,12 +2359,12 @@
     { act: "syndromes", ic: "coronavirus", tt: "Syndromes", sub: "Which antibiotic to start", defOn: false },
     { act: "antibiogram", ic: "biotech", tt: "Antibiogram", sub: "Your local resistance", defOn: false },
   ];
-  // Big learning and imaging modules open behind the hearts loader so their first load is hidden. Bedside tools stay instant.
+  // Big learning and imaging modules open behind a loader that fits each one (smd-loader.js) so their first load is hidden. Bedside tools stay instant.
   function modHold(name) {
     try {
       var m = window[name];
       if (!window.SMD_LOADER || !m || !m.open || (m.isOpen && m.isOpen())) return;
-      SMD_LOADER.hold(2400, function () { var t = window[name]; if (t && t.close) t.close(); }, function () { var t = window[name]; return !!(t && t.isOpen && t.isOpen()); });
+      SMD_LOADER.hold(2400, function () { var t = window[name]; if (t && t.close) t.close(); }, function () { var t = window[name]; return !!(t && t.isOpen && t.isOpen()); }, name);
     } catch (e) {}
   }
   function homeToolByAct(a) {

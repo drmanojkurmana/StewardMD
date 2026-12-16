@@ -64,7 +64,7 @@ test("app wiring: index.html loads the line, and no image credit text names an A
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.match(html, /<script src="\/smd-attrib\.js\?v=[^"]+" defer><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="\/smd-attrib\.css\?v=[^"]+">/);
-  const files = ["kb/imglib/gifs.json", "tokos/explorer/credits.json",
+  const files = ["kb/imglib/gifs.json", "ophthalmos/learn/media/credits.json", "tokos/explorer/credits.json",
     "tokos/learn/media/credits.json", "prep/lessons/v1/sps-omphalocele.json"];
   for (const f of files) {
     const text = fs.readFileSync(path.join(ROOT, f), "utf8");

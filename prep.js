@@ -2255,6 +2255,9 @@
       (arena ? '<h2 class="pn-h">Compete</h2><div id="pnCompete">' + G.PREP_ARENA.homeHtml(HOST) + "</div>" : "") +
       (G.PrepPro ? G.PrepPro.homeHtml(HOST) : "") +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
+    // Melting header (prep-lqh.js on liquid-header.js, owner 2026-12-16): added to home as it is, nothing in it changes;
+    // the score ring melts as the content scrolls over it and the title row pins. Off: home exactly as before.
+    if (G.PREP_LQH && G.PREP_LQH.on()) G.PREP_LQH.mounted(root);
     if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);

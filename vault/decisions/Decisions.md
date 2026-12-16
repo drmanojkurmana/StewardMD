@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
+- **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
+  near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
+  Opening over 60 question files in a minute is refused until that minute ends; it no longer locks the account for 24 h.
+- **Why.** Owner: "i dont see images half of time and sometime broken everywhere". Found: one account locked for 24 h by
+  the bulk-download guard (pictures included); refusals without CORS headers, read by the phone as "no connection"; no
+  retry or timeout; Indian traffic answered from Europe; ECGs outside KardiQx had no signed route.
+- **Trade-off.** A copier is held by the hour and day caps (question files 2,000/h and 10,000/day, pictures 3,000/h and
+  10,000/day, overlay files 6,000/h and 20,000/day) instead of a lock. Pictures depend on a second host name.
+- **Status.** PR open, not merged. Screen-tested in a headless browser with dead, silent, busy and refusing servers; not
+  checked on a phone.
+
 ## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
 - **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
   flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
@@ -13043,6 +13055,19 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
 
+## 2026-12-16 - Melting header on PrepNucleus home (owner spec; "Start with PrepNucleus")
+- Built as a reusable engine (`liquid-header.js`) plus a per-screen adapter (`prep-lqh.js`), so other list screens
+  reuse it (owner: "Apply this type of UI transitions all over the APP"). No new library: SVG goo filter + smd-spring.js.
+- Goo technique: SVG blur + alpha threshold (not a shader, not a fade): it runs in every WebView we ship, needs no
+  WebGL context (PREP_TIDE already holds one on this screen), and only shape transforms change per frame.
+- The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
+  first on the sheet.
+- Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
+
 ## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
 - Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
   the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
@@ -13091,3 +13116,40 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   synchronously without CliniX loaded.
 - CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
 - Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.
+
+## 2026-12-16 - Melting content on other modules' home screens (owner: "Ship it and add this to all supported modules")
+- One adapter, `lqh-modules.js`, finds each module's overlay and panel and hands it to `SMD_LIQUID.content()`. No module file
+  is edited (other threads edit CliniX, ONCQIS, MaiK headers the same day), and each screen is unchanged at rest.
+- Module homes have no pinned bar, so there is no header morph: the band sits under the screen's own sticky header or the
+  status bar, opens with the scroll, and the liquid has no lift (the pool forms at the band's top edge).
+- On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
+  ResearchMD (reasons in vault/modules/Liquid Header.md).
+
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.
+
+## 2026-12-16 - CliniX Heart sounds and Lung sounds courses (owner: "build the best interactive heart sounds learning", "For respiratory sounds")
+One engine (clinix-sounds.js) for both, so they look and work the same; the old Sound lab is kept. Clips are AAC in .mp4 because the signed
+media route signs only mp4 among audio-capable types; streamed from R2 for signed-in users like photos, not bundled. No automatic S1 / S2
+labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
+sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
+Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.
+Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
+tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
+so heart clips carry credits too, behind the same small line.
+Owner then said "All clips are mine, ship" and approved the quiz fix: HS11 now teaches that a continuous murmur is usually
+(not always) abnormal, since a venous hum is innocent (fixLesson in the tool, so a rebuild keeps it).
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.

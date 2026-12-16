@@ -6,6 +6,20 @@
    ophthalmos-data.js. Loaded after the other feature files. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var O = G.OPHTHALMOS;
   if (!O || !O._internal) return;
   var I = O._internal, st = O._st, C = G.OPHTHALMOS_CORE, D = G.OPHTHALMOS_DATA, S = G.OPHTHALMOS_STAGE, A = I.ACTIONS, K = I.KEYS;
@@ -572,7 +586,7 @@
       '<figure class="ln-fig"><div class="ln-pic' + (see.img ? "" : " diagram") + '" id="lnPic"' + style + ">" +
       '<button class="ln-pic-b" data-act="lnzoom" aria-label="' + s("enlarge", { x: plain(see.alt) }) + '"><img id="lnImg" src="' + esc(imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '"' +
       (sz ? ' width="' + sz.w + '" height="' + sz.h + '"' : "") + ' decoding="async"></button>' + hots + "</div>" +
-      "<figcaption>" + tx(see.caption) + (see.credit ? ' <span class="oph-credit" lang="en">' + esc(see.credit) + "</span>" : "") + "</figcaption></figure>" +
+      "<figcaption>" + tx(see.caption) + (see.credit ? attribLine({ cr: see.credit }) : "") + "</figcaption></figure>" +
       '<p class="oph-small ln-tap" id="lnTap">' + s("tapPoints") + "</p>" +
       '<ol class="ln-hotlist" id="lnHotList">' + hotList(l) + "</ol>" +
       (hs.length && hs.some(function (h, i) { return !W.hot[i]; }) ? '<button class="oph-btn sec ln-showall" data-act="lnshowall">' + s("showAll") + "</button>" : "") +
@@ -626,12 +640,8 @@
   }
   // Credit as the licence asks: author, licence (linked), source link, "adapted" when changed; originals name MAIKNOWLEDGE LLP.
   function creditHtml(m) {
-    var c = D.mediaCredit(m), parts = [];
-    function a(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
-    if (c.by) parts.push(esc(c.by));
-    parts.push(c.licenceUrl ? a(c.licenceUrl, c.licence) : esc(c.licence));
-    if (c.source) parts.push(a(c.source, /commons\.wikimedia\.org/.test(c.source) ? "Wikimedia Commons" : "Source") + (c.adapted ? ", adapted" : ""));
-    return '<span class="oph-credit" lang="en">' + parts.join(" · ") + "</span>";
+    var c = D.mediaCredit(m);
+    return attribLine({ cr: c.by, li: c.licence + (c.adapted ? ", adapted" : ""), u: c.source || "" });
   }
   // Fill each animation frame painted before its SVG arrived.
   function fillSvgs() {

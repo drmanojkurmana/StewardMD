@@ -53,7 +53,7 @@
   }
   function fail() { try { if (G.toast) G.toast("Anaesthetica could not load. Check your connection and try again."); } catch (e) {} }
   // Full-screen loader with a medical fact while the files download (smd-loader.js).
-  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p; }
+  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "NARKE") : p; }
   function real() { return G.NARKE && G.NARKE !== stub ? G.NARKE : null; }
 
   var stub = {

@@ -120,7 +120,7 @@
       G.PREP_STARTUP.play({ opts: opts, pending: true, pendingPromise: p });
       return p.then(function (v) { G.PREP_STARTUP.ready(); return v; }, function (e) { G.PREP_STARTUP.abort(); throw e; });
     }
-    return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p;
+    return G.SMD_LOADER ? G.SMD_LOADER.during(p, "PREP") : p;
   }
   function real() { return G.PREP && G.PREP !== stub ? G.PREP : null; }
 

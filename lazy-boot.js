@@ -120,9 +120,10 @@
     return m.loading;
   }
 
-  function shown(p) {
+  // name: the module, so the cover shows the loader that fits it (smd-loader.js MODULE_KIND).
+  function shown(p, name) {
     try {
-      return (G.SMD_LOADER && G.SMD_LOADER.during) ? G.SMD_LOADER.during(p) : p;
+      return (G.SMD_LOADER && G.SMD_LOADER.during) ? G.SMD_LOADER.during(p, name) : p;
     } catch (e) { return p; }
   }
 
@@ -134,7 +135,7 @@
   }
 
   function openWith(name, fn, label) {
-    return shown(load(name)).then(function () {
+    return shown(load(name), name).then(function () {
       return typeof fn === "function" ? fn() : undefined;
     }).then(null, function () {
       if (label) toast(label + " could not load. Check your connection and try again.");
@@ -202,7 +203,7 @@
       return function () {
         var args = arguments;
         var p = load(mod);
-        if (useLoader) p = shown(p);
+        if (useLoader) p = shown(p, mod);
         return p.then(function () {
           var real = G[gname];
           if (real && !real.__lazyBoot && typeof real[method] === "function") {
@@ -249,7 +250,7 @@
     (methods || ["open"]).forEach(function (m) {
       stub[m] = function () {
         var args = arguments;
-        return shown(load(mod)).then(function () {
+        return shown(load(mod), mod).then(function () {
           var real = G[globalName];
           if (real && real !== stub && typeof real[m] === "function") {
             return real[m].apply(real, args);
@@ -343,7 +344,7 @@
         // A topic from PrepNucleus (clinix-bridge.js), before CliniX has loaded this session.
         openTopic: function (id, o) {
           if (!stub.isOn() || !id) return false;
-          shown(load("clinix")).then(function () {
+          shown(load("clinix"), "clinix").then(function () {
             var real = G.CLINIX;
             if (real && real !== stub && real.openTopic) real.openTopic(id, o);
           }).then(null, function () { toast("CliniX could not load. Check your connection and try again."); });
@@ -351,7 +352,7 @@
         },
         openDeep: function (id) {
           if (!stub.isOn() || !Object.prototype.hasOwnProperty.call(DEEP_LINKS, id)) return false;
-          shown(load("clinix")).then(function () {
+          shown(load("clinix"), "clinix").then(function () {
             var real = G.CLINIX;
             if (real && real !== stub && real.openDeep) real.openDeep(id);
           }).then(null, function () { toast("CliniX could not load. Check your connection and try again."); });
@@ -360,7 +361,7 @@
       }
     });
     onSignout("clinix", function () {
-      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1"].forEach(function (k) {
+      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1", "smd_clinix_hs_v1", "smd_clinix_rs_v1"].forEach(function (k) {
         try { G.localStorage && G.localStorage.removeItem(k); } catch (e) {}
       });
     });
@@ -485,7 +486,7 @@
         __lazyBoot: true,
         open: function () {
           var args = arguments;
-          return shown(load("queue")).then(function () {
+          return shown(load("queue"), "queue").then(function () {
             var real = G.SMD_PATIENTREG;
             if (real && real !== regStub && real.open) return real.open.apply(real, args);
             throw new Error("Patient check-in did not start");
@@ -514,7 +515,7 @@
         flagOn: function () { return readBoolFlag(["shared"], "smd_shared_clinic", false); },
         open: function () {
           var args = arguments;
-          return shown(load("clinic")).then(function () {
+          return shown(load("clinic"), "clinic").then(function () {
             var real = G.SMD_SHARED;
             if (real && real !== sharedStub && real.open) return real.open.apply(real, args);
             throw new Error("Shared Clinic did not start");
@@ -775,7 +776,7 @@
       syncProps: {
         openFromPush: function (d) {
           if (!readBoolFlag(["share"], "smd_kits_share", true) || !d) return false;
-          shown(load("kits_share")).then(function () {
+          shown(load("kits_share"), "kits_share").then(function () {
             var real = G.SMD_SHARE;
             if (real && real !== stub && real.openFromPush) real.openFromPush(d);
           }).then(null, function () { toast("Colleagues could not load. Check your connection and try again."); });

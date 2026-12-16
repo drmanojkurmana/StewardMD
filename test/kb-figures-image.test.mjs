@@ -256,7 +256,7 @@ test("gated /api/prep/bank src routes through the signed loader, fades in on loa
     globalThis.SMD_REMOTE_MEDIA = {
       key: RM.key,
       isGatedPath: RM.isGatedPath,
-      load: async () => { loadTries++; throw { why: "signin" }; },
+      load: async () => { loadTries++; throw { why: "gone" }; },
     };
     const img2 = mockDomImg({ src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "data-kb-src": "https://stewardmd.in" + raw, "data-smd-rm": "v90/img/fx-4bb531aa10d5fad5.webp" });
     const box2 = mockBox("span", "igl-media-box", [img2]);
@@ -268,9 +268,21 @@ test("gated /api/prep/bank src routes through the signed loader, fades in on loa
     let emptied = false;
     KBFigure.wire(host2, { onEmpty: () => { emptied = true; } });
     await new Promise((r) => setTimeout(r, 30));
-    assert.equal(loadTries, 2, "retries once before removing");
+    assert.equal(loadTries, 1, "a file that does not exist is not asked for again");
     assert.equal(host2.children.length, 0, "failing figure card and caption wrapper are removed");
     assert.equal(emptied, true);
+
+    // 3) A weak connection keeps the figure on the page and hands it to the loader, which tries again by itself
+    const shown = [];
+    globalThis.SMD_REMOTE_MEDIA = { key: RM.key, isGatedPath: RM.isGatedPath, load: async () => { throw { why: "offline" }; }, show: (el, p) => shown.push(p) };
+    const img3 = mockDomImg({ src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "data-kb-src": "https://stewardmd.in" + raw, "data-smd-rm": "v90/img/fx-4bb531aa10d5fad5.webp" });
+    const box3 = mockBox("span", "igl-media-box", [img3]);
+    img3.closest = (s) => box3.closest(s);
+    const host3 = mockBox("div", "dx-reader-content", [mockBox("figure", "igl-inl", [mockBox("div", "igl-strip-row", [mockBox("button", "igl-strip-it", [box3])])])]);
+    KBFigure.wire(host3);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual(shown, ["v90/img/fx-4bb531aa10d5fad5.webp"]);
+    assert.equal(host3.children.length, 1, "the figure stays");
   } finally {
     if (prevBase === undefined) delete globalThis.SMD_API_BASE; else globalThis.SMD_API_BASE = prevBase;
     if (prevRM === undefined) delete globalThis.SMD_REMOTE_MEDIA; else globalThis.SMD_REMOTE_MEDIA = prevRM;

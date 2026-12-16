@@ -252,6 +252,7 @@ test("every redraw figure link resolves to a gated signed bank path (client + se
     Date, Math, Promise, Array, Object, String, Number, Error, encodeURIComponent,
   };
   clientCtx.window.window = clientCtx.window;
+  Object.assign(clientCtx, { setTimeout, clearTimeout });
   vm.runInNewContext(clientCode, clientCtx);
   const PBC = clientCtx.module.exports;
   assert.ok(await PBC.ensureSession());

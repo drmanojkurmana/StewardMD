@@ -53,7 +53,7 @@
   }
   function fail() { try { if (G.toast) G.toast("Tokós could not load. Check your connection and try again."); } catch (e) {} }
   // Full-screen loader with a medical fact while the files download (smd-loader.js).
-  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p; }
+  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "TOKOS") : p; }
   function real() { return G.TOKOS && G.TOKOS !== stub ? G.TOKOS : null; }
 
   var stub = {

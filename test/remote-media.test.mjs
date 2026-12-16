@@ -31,9 +31,13 @@ test("teaching animations (media/anim) load from R2 when left out of the app, an
   }
 });
 
-test("gated bank pictures are claimed (signature dropped), public ones and other images are left alone", () => {
+test("bank pictures are claimed (signature dropped), other images are left alone", () => {
   assert.equal(RM.key("https://stewardmd.in/api/prep/bank/v1/lessons/media/x-y.webp?s=1&exp=2&sig=3", { isGated: gated }), "v1/lessons/media/x-y.webp");
-  for (const s of ["/api/prep/bank/v1/kb/media/x-y.webp", "/clinix-logo.png", "blob:abc", "data:image/png;base64,AA", "/clinix/media/../secret.webp", "/api/prep/bank/v1/lessons/media/../../x.webp"]) {
+  assert.equal(RM.key("/api/prep/bank/v1/kb/media/x-y.webp", { isGated: gated }), "v1/kb/media/x-y.webp", "Knowledge Library figures share the loader");
+  assert.equal(RM.key("https://media.stewardmd.in/v1/kb/media/x-y.webp", {}), "v1/kb/media/x-y.webp");
+  assert.equal(RM.key("https://stewardmd.in/assets/kardiox-learn/5f1cb0c76aa9.jpg", { remoteBundle: true }), "app/assets/kardiox-learn/5f1cb0c76aa9.jpg");
+  assert.equal(RM.key("https://media.stewardmd.in/other/x.webp", {}), null);
+  for (const s of ["/clinix-logo.png", "blob:abc", "data:image/png;base64,AA", "/clinix/media/../secret.webp", "/api/prep/bank/v1/lessons/media/../../x.webp"]) {
     assert.equal(RM.key(s, { remoteBundle: true, isGated: gated }), null, s);
   }
 });
@@ -174,4 +178,15 @@ test("upload content types cover png, jpeg, svg and mp4", () => {
   assert.equal(contentType("a.jpeg"), "image/jpeg");
   assert.equal(contentType("a.webp"), "image/webp");
   assert.equal(contentType("a.json"), "application/json");
+});
+
+test("upload-app-media --only keeps just the named folders (the manual App media upload workflow)", async () => {
+  const { onlyIn } = await import("../tools/upload-app-media.mjs");
+  const files = [
+    { rel: "clinix/heart-sounds/audio/hs02/a.mp4" }, { rel: "clinix/lung-sounds/audio/rs01/b.mp4" },
+    { rel: "clinix/heart-sounds/audiox/c.mp4" }, { rel: "media/anim/x.webp" }
+  ];
+  assert.deepEqual(onlyIn(files, []).length, 4);
+  assert.deepEqual(onlyIn(files, ["clinix/heart-sounds/audio", "clinix/lung-sounds/audio"]).map((f) => f.rel),
+    ["clinix/heart-sounds/audio/hs02/a.mp4", "clinix/lung-sounds/audio/rs01/b.mp4"]);
 });

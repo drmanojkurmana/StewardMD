@@ -431,6 +431,8 @@ if [ "${SMD_REMOTE_MEDIA:-}" = "1" ]; then
   # Tokos explorer mechanism frames stay: they are not under tokos/media or tokos/learn.
   find "$WWW/surgx/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \) -delete 2>/dev/null || true
   find "$WWW/kardia/media/clips" -type f -name '*.mp4' -delete 2>/dev/null || true
+  # CliniX Heart and Lung sounds clips (AAC audio in .mp4, ~12 MB). The lesson JSON stays; clinix-sounds.js resolves each clip.
+  rm -rf "$WWW/clinix/heart-sounds/audio" "$WWW/clinix/lung-sounds/audio"
   find "$WWW/kardia/learn/diagrams" -type f -name '*.svg' -delete 2>/dev/null || true
   find "$WWW/tokos/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true
   find "$WWW/tokos/learn" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true

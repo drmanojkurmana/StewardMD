@@ -139,7 +139,7 @@ jobs:
   # harnesses caught it immediately (29 failures), so they run on every PR.
   clinix-ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -152,6 +152,23 @@ jobs:
       # CliniX daily habit + PrepNucleus bridge: Today card, study plan, Keep going, both hand-offs, one Back.
       - name: CliniX habit and bridge harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-habit-ui.mjs
+      # Pictures of the Today card at 320 / 390 / 430 px and iPad, light and dark, to look at by eye.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinix-habit-screens
+          path: test-artifacts/clinix-habit/
+          if-no-files-found: ignore
+      # CliniX Heart sounds and Lung sounds: every screen of both courses, a real clip playing, layout on 320 / 390 / 430 px
+      # and iPad, light and dark.
+      - name: CliniX heart and lung sounds harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-sounds-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinix-sounds-screens
+          path: test-artifacts/clinix-sounds/
+          if-no-files-found: ignore
       # Lazy boot (default ON for phones): every module opens on demand with 0 uncaught errors.
       - name: Lazy boot UI harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-lazy-boot-ui.mjs
@@ -164,6 +181,32 @@ jobs:
       # App-wide calm focus rings and uninterrupted multi-character typing (no dropped focus/keyboard).
       - name: Input focus & calm-ring UI
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-input-focus-ui.mjs
+
+  # Loading animations (smd-loader.js + skeletons.js): each module gets its own loader (heart for KardiQ X, breathing
+  # lungs for ThoreX, scan line for 3D Anatomy...), checked at 320 / 390 / 430 px and iPad, light and dark, reduced
+  # motion, and that a 3D Anatomy progress bar is never covered. Pictures and frame runs are uploaded for the eye check.
+  loaders-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Loader kinds UI harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-loaders-ui.mjs
+      - name: Touch recording (loaders-touch.mp4)
+        if: always()
+        run: |
+          if ls test-artifacts/loaders/touch/*.png >/dev/null 2>&1 && command -v ffmpeg >/dev/null; then
+            ffmpeg -loglevel error -y -framerate 12 -i test-artifacts/loaders/touch/%04d.png -vf "scale=780:-2" -pix_fmt yuv420p test-artifacts/loaders/loaders-touch.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loader-screens
+          path: test-artifacts/loaders/
+          if-no-files-found: ignore
 
   # RadioAnatome in a real headless Chrome: the 2D viewer (pins, zoom, flick, quiz, ruler,
   # search, notes), the 3D body (layers, planes, saved views) and the immersive mode. These

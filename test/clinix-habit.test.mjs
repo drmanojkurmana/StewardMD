@@ -138,7 +138,8 @@ test("the Today card and the topic's Keep going section render (string level: th
   const rctx = { ...ctx, row: (a, i, t, s) => `<button data-act="${a}">${t}|${s}</button>` };
   let h = H.todayHtml(rctx);
   assert.match(h, /aria-label="Today in CliniX"/);
-  assert.match(h, /<b>0<\/b> day streak/);
+  assert.match(h, /Start a streak today/);
+  assert.doesNotMatch(h, /class="cx-sec cxh-today"/, "the Today card must not take .cx-sec padding (PrepNucleus look drops its bottom padding)");
   assert.match(h, /0 of 3 done/);
   assert.match(h, /data-act="cx-h-learn" data-id="resp-exam"/);
   assert.match(h, /data-act="cx-h-mcq"/);
