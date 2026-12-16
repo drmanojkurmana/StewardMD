@@ -690,9 +690,9 @@ cell:'<ellipse class="a" cx="32" cy="32" rx="28" ry="22"/><ellipse class="b" cx=
     (REG || []).forEach(function (f) {
       if (!f.rx) return;
       f.rx.lastIndex = 0;
-      var m, hits = 0, first = "";
-      while ((m = f.rx.exec(t))) { var nm = String(m[1]).toLowerCase(); if (f.weak[nm] && f.ctx && !f.ctx.test(t)) continue; hits++; if (!first && f.drugs[nm]) first = f.drugs[nm] + "&name=" + encodeURIComponent(nm.charAt(0).toUpperCase() + nm.slice(1)); if (hits > 50) break; }
-      if (hits) out.push({ id: f.id, title: f.title, blurb: f.blurb, hits: hits, query: first, drug: Object.keys(f.drugs).length > 0 });
+      var m, hits = 0, named = 0, first = "";
+      while ((m = f.rx.exec(t))) { var nm = String(m[1]).toLowerCase(); if (f.weak[nm] && f.ctx && !f.ctx.test(t)) continue; hits++; if (f.drugs[nm]) named++; if (!first && f.drugs[nm]) first = f.drugs[nm] + "&name=" + encodeURIComponent(nm.charAt(0).toUpperCase() + nm.slice(1)); if (hits > 50) break; }
+      if (hits) out.push({ id: f.id, title: f.title, blurb: f.blurb, hits: hits, named: named, query: first, drug: Object.keys(f.drugs).length > 0 });
     });
     out.sort(function (a, b) { return b.hits - a.hits; });
     return out.slice(0, max || 1);
@@ -702,7 +702,9 @@ cell:'<ellipse class="a" cx="32" cy="32" rx="28" ry="22"/><ellipse class="b" cx=
      named as a differential or mimic (atrial myxoma showed endocarditis and mitral stenosis). */
   function forArticle(name, text, max) {
     var own = matchText(name, 5).map(function (m) { return m.id; });
-    return matchText(String(name || "") + " " + String(text || ""), 8).filter(function (m) { return m.drug || own.indexOf(m.id) >= 0; }).slice(0, max || 1);
+    // A drug figure needs a named drug, or the class said three times or more: "corticosteroids" said twice in passing on a
+    // lymphoma page pulled both steroid figures (Dec 2026).
+    return matchText(String(name || "") + " " + String(text || ""), 8).filter(function (m) { return own.indexOf(m.id) >= 0 || (m.drug && (m.named > 0 || m.hits >= 3)); }).slice(0, max || 1);
   }
   /* forDrugs(name) -> every figure that names this drug (the generic's first word), each with its preset query; [] when none. */
   function forDrugs(name) {

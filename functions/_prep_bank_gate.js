@@ -12,7 +12,6 @@
  */
 
 import { identify, sha256hex, usageKv } from "./_usage.js";
-import { hitLimit } from "./_ratelimit.js";
 
 export const ALLOWED_ORIGINS = new Set([
   "https://stewardmd.in",
@@ -280,6 +279,27 @@ export async function verifyBankProof(request, env, p, user, waitUntil) {
   return { ok: true, session };
 }
 
+/* All the KV reads a rate check needs go out TOGETHER (owner 2026-12-16, pictures taking about 10 s): the 24 h flag
+ * and the minute, hour and day counters (plus the enumeration counter for module files) used to be read one after
+ * another, four or five KV round trips in front of every picture before R2 was even asked. Same keys, limits, order
+ * of refusals and fail-open behaviour as hitLimit in _ratelimit.js; only the waiting is done once instead of in a row. */
+function rlSlotKey(bucket, hashedId, windowSec, now) {
+  const win = Math.max(60, windowSec | 0);
+  return { key: "rl:" + bucket + ":" + hashedId + ":" + Math.floor(now / 1000 / win), win };
+}
+function kvRead(store, key) {
+  if (!store || !store.get) return Promise.resolve(null);
+  try { return Promise.resolve(store.get(key)).catch(() => null); } catch (e) { return Promise.resolve(null); }
+}
+async function kvBump(store, slot, used, waitUntil) {
+  if (!store || !store.put) return;
+  const put = () => store.put(slot.key, String(used + 1), { expirationTtl: slot.win + 60 });
+  try {
+    if (typeof waitUntil === "function") { try { waitUntil(put().catch(() => {})); } catch (e) {} }
+    else await put();
+  } catch (e) {}
+}
+
 export async function checkBankRateLimits(env, user, p, waitUntil, nowMs) {
   const store = usageKv(env);
   const now = nowMs || Date.now();
@@ -295,44 +315,50 @@ export async function checkBankRateLimits(env, user, p, waitUntil, nowMs) {
     }
   }
 
-  if (store && store.get) {
-    try {
-      const flagged = await store.get(flagKey);
-      if (flagged) {
-        console.warn("[bank-gate] flagged user rejected from store", { user: hashedUid });
-        return { ok: false, status: 429, code: "account-flagged", message: "Account flagged for bulk download. Try again in 24 hours." };
-      }
-    } catch (e) {}
+  const isModuleFile = /\/mcq\/[a-z0-9-]+\.json$/.test(p) || /^overlay\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(p);
+  const sMin = rlSlotKey("pbm", hashedUid, 60, now);
+  const sHr = rlSlotKey("pbh", hashedUid, 3600, now);
+  const sDay = rlSlotKey("pbd", hashedUid, 86400, now);
+  const sEnum = rlSlotKey("pbenum", hashedUid, 60, now);
+  const [flagged, vMin, vHr, vDay, vEnum] = await Promise.all([
+    kvRead(store, flagKey),
+    kvRead(store, sMin.key),
+    kvRead(store, sHr.key),
+    kvRead(store, sDay.key),
+    isModuleFile ? kvRead(store, sEnum.key) : Promise.resolve(null),
+  ]);
+  if (flagged) {
+    console.warn("[bank-gate] flagged user rejected from store", { user: hashedUid });
+    return { ok: false, status: 429, code: "account-flagged", message: "Account flagged for bulk download. Try again in 24 hours." };
   }
 
   // The other files of a module already counted this minute (its overlay sets) are part of the same open.
   if (unitFollower(user.id, p, now)) return { ok: true };
+  if (!store) return { ok: true };
 
   // 2. Burst limits: 120/min, 2,000/h, 10,000/day
-  const rMin = await hitLimit(store, "pbm", user.id, 120, 60, waitUntil, now);
-  if (!rMin.ok) {
-    console.warn("[bank-gate] per-minute limit exceeded", { user: hashedUid, used: rMin.used });
+  const uMin = Number(vMin) || 0, uHr = Number(vHr) || 0, uDay = Number(vDay) || 0;
+  if (uMin >= 120) {
+    console.warn("[bank-gate] per-minute limit exceeded", { user: hashedUid, used: uMin });
     return { ok: false, status: 429, code: "minute-limit", message: "Rate limit exceeded (120 req/min). Please slow down." };
   }
-
-  const rHr = await hitLimit(store, "pbh", user.id, 2000, 3600, waitUntil, now);
-  if (!rHr.ok) {
-    console.warn("[bank-gate] hourly limit exceeded", { user: hashedUid, used: rHr.used });
+  if (uHr >= 2000) {
+    await kvBump(store, sMin, uMin, waitUntil);
+    console.warn("[bank-gate] hourly limit exceeded", { user: hashedUid, used: uHr });
     return { ok: false, status: 429, code: "hour-limit", message: "Hourly question fetch limit reached (2,000 req/h)." };
   }
-
-  const rDay = await hitLimit(store, "pbd", user.id, 10000, 86400, waitUntil, now);
-  if (!rDay.ok) {
-    console.warn("[bank-gate] daily limit exceeded", { user: hashedUid, used: rDay.used });
+  if (uDay >= 10000) {
+    await Promise.all([kvBump(store, sMin, uMin, waitUntil), kvBump(store, sHr, uHr, waitUntil)]);
+    console.warn("[bank-gate] daily limit exceeded", { user: hashedUid, used: uDay });
     return { ok: false, status: 429, code: "daily-limit", message: "Daily question fetch limit reached (10,000 req/day)." };
   }
+  await Promise.all([kvBump(store, sMin, uMin, waitUntil), kvBump(store, sHr, uHr, waitUntil), kvBump(store, sDay, uDay, waitUntil)]);
 
   // 3. Sequential enumeration / bulk-download detection:
   // Triggered when >30 module/overlay question files are requested within 60 seconds
-  const isModuleFile = /\/mcq\/[a-z0-9-]+\.json$/.test(p) || /^overlay\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(p);
   if (isModuleFile) {
-    const rEnum = await hitLimit(store, "pbenum", user.id, 30, 60, waitUntil, now);
-    if (!rEnum.ok) {
+    const uEnum = Number(vEnum) || 0;
+    if (uEnum >= 30) {
       console.warn("[bank-gate] enumeration detected, account flagged 24h", { user: hashedUid, path: p });
       _localFlags.set(flagKey, { exp: now + 86400 * 1000 });
       if (store && store.put) {
@@ -344,6 +370,7 @@ export async function checkBankRateLimits(env, user, p, waitUntil, nowMs) {
       }
       return { ok: false, status: 429, code: "enumeration-detected", message: "Bulk download or sequential enumeration detected. Account flagged for 24 hours." };
     }
+    await kvBump(store, sEnum, uEnum, waitUntil);
   }
 
   return { ok: true };

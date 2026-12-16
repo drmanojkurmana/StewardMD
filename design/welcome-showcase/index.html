@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StewardMD welcome screen showcase</title>
+<!-- Dev-only showcase (design/ is 404'd in production by functions/_middleware.js). Run: npm run welcome:showcase -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Inter Variable';src:url(/assets/fonts/inter-variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--paper:#ecebe6;--ink:#1b1b1a;--mut:#6f6e69;--phone-w:300px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 'Inter Variable',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 60px}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 8px 18px}
+.intro h1{margin:0;font:700 20px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em}
+.intro p{margin:0;color:var(--mut);font-size:13px}
+/* 2 x 2 grid with dotted dividers between the cells, like the reference */
+.grid{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.cell{display:flex;align-items:center;justify-content:center;padding:44px 16px;position:relative}
+.cell:nth-child(odd){border-right:1.5px dotted rgba(0,0,0,.22)}
+.cell:nth-child(-n+2){border-bottom:1.5px dotted rgba(0,0,0,.22)}
+.cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:var(--mut)}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .cell:nth-child(odd){border-right:0}
+  .cell:not(:last-child){border-bottom:1.5px dotted rgba(0,0,0,.22)}
+}
+/* phone mockup */
+.phone{position:relative;width:var(--phone-w);aspect-ratio:9/19.5;border-radius:46px;padding:9px;background:#d9d8d3;
+  box-shadow:0 30px 60px -28px rgba(40,38,30,.45),0 10px 22px -12px rgba(40,38,30,.25),inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000;isolation:isolate}
+.island{position:absolute;top:10px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:20}
+.sb{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;z-index:19;
+  font:600 13px/1 -apple-system,system-ui,sans-serif;color:#fff;pointer-events:none}
+.sb.dark{color:#111}
+.sb i{display:inline-block;width:22px;height:10px;border-radius:3px;border:1.5px solid currentColor;opacity:.9}
+/* next-step placeholder inside the welcome phone */
+.ph-next{position:absolute;inset:0;background:#f6f5f2;color:#141414;display:flex;flex-direction:column;padding:70px 22px 24px;opacity:0;transform:translateX(14%);
+  transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1);font-family:-apple-system,system-ui,sans-serif}
+.ph-next.on{opacity:1;transform:none}
+.ph-next small{font-size:11px;color:#6b6b68;letter-spacing:.02em}
+.ph-next b{font:700 24px/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin:6px 0 16px}
+.ph-next span{display:block;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08);margin-bottom:8px;font-size:14px}
+
+/* --- example 2: glass overview with an arc (illustration only) --- */
+.g2{position:absolute;inset:0;background:linear-gradient(170deg,#9fd3cb 0%,#c9e3df 40%,#e8efe9 65%,#cfe3c9 100%);overflow:hidden}
+.g2 .blob{position:absolute;width:260px;height:260px;right:-90px;top:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(4px);animation:drift 8s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-30px,40px) scale(1.1)}}
+.g2 h3{position:absolute;left:22px;top:62px;margin:0;font:300 30px/1.05 'Inter Variable',system-ui,sans-serif;color:#fff;letter-spacing:-.02em}
+.g2 .chip{position:absolute;left:22px;top:136px;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.55);font-size:10.5px;color:#3d4b49}
+.g2 svg.arc{position:absolute;left:12px;top:150px;width:250px;height:250px}
+.g2 .arc .trk{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2}
+.g2 .arc .val{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:560;stroke-dashoffset:560;animation:fill 2.8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fill{0%{stroke-dashoffset:560}55%,100%{stroke-dashoffset:120}}
+.g2 .big{position:absolute;left:46px;top:252px;font:200 52px/1 'Inter Variable',system-ui,sans-serif;color:#fff}
+.g2 .lab{position:absolute;left:50px;top:312px;font-size:12px;color:#fff;opacity:.9}
+.g2 .ask{position:absolute;left:14px;right:14px;bottom:20px;height:48px;border-radius:24px;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;padding:0 6px 0 16px;font-size:12px;color:#4b5a58}
+.g2 .ask i{margin-left:auto;width:36px;height:36px;border-radius:50%;background:conic-gradient(from 0deg,#7fe3d3,#9ab8ff,#f2c9a6,#7fe3d3);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* --- example 3: a daily plan path (illustration only) --- */
+.g3{position:absolute;inset:0;background:linear-gradient(180deg,#bfe6ff 0%,#dff3e7 55%,#bfe3c4 100%);overflow:hidden}
+.g3 .top{position:absolute;left:16px;right:16px;top:52px;display:flex;justify-content:space-between}
+.g3 .top span{padding:6px 10px;border-radius:12px;background:#fff;font:700 11px/1 system-ui,sans-serif;color:#0f766e;box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}
+.g3 svg{position:absolute;inset:0;width:100%;height:100%}
+.g3 .road{fill:none;stroke:#fff;stroke-width:22;stroke-linecap:round;opacity:.95}
+.g3 .dash{fill:none;stroke:#0f766e;stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round;opacity:.5}
+.g3 .node{fill:#fff;stroke:#0f766e;stroke-width:3}
+.g3 .node.done{fill:#0f766e}
+.g3 .node.now{fill:#f0c060;stroke:#fff;animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.g3 .token{animation:hop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* --- example 4: dark card with a light sweep (illustration only) --- */
+.g4{position:absolute;inset:0;background:#07090f;overflow:hidden;color:#fff}
+.g4 .sweep{position:absolute;left:-40%;top:90px;width:180%;height:200px;background:linear-gradient(100deg,rgba(63,199,179,0) 20%,rgba(63,199,179,.35) 45%,rgba(154,184,255,.35) 55%,rgba(242,201,166,0) 80%);
+  filter:blur(18px);transform:rotate(-12deg);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-30%) rotate(-12deg);opacity:.2}50%{opacity:1}100%{transform:translateX(30%) rotate(-12deg);opacity:.2}}
+.g4 .hd{position:absolute;left:18px;right:18px;top:56px;display:flex;justify-content:space-between;align-items:center;font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em}
+.g4 .hd i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3fd2bf,#0f766e)}
+.g4 .card{position:absolute;left:18px;right:18px;top:118px;height:180px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px;animation:rise 1.2s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.g4 .orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7fe3d3 30%,#0f766e 70%,#062f2b);box-shadow:0 0 30px rgba(63,199,179,.6);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 44px rgba(63,199,179,.85)}}
+.g4 .card b{display:block;margin-top:14px;font:700 20px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
+.g4 .dots{display:flex;gap:5px;margin-top:12px}.g4 .dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:dot 1.2s infinite}
+.g4 .dots i:nth-child(2){animation-delay:.2s}.g4 .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{40%{opacity:1}}
+.g4 .rows{position:absolute;left:18px;right:18px;top:318px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g4 .rows i{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);animation:rise 1s both}
+.g4 .rows i:nth-child(2){animation-delay:.1s}.g4 .rows i:nth-child(3){animation-delay:.2s}.g4 .rows i:nth-child(4){animation-delay:.3s}
+.g4 .bar{position:absolute;left:18px;right:18px;bottom:22px;height:52px;border-radius:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.g2 *,.g3 *,.g4 *{animation:none!important}.g2 .arc .val{stroke-dashoffset:120}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>StewardMD welcome screen</h1>
+    <p>Top left is the real screen from the app (welcome-hero.js), live. The other three are style placeholders.</p>
+  </div>
+  <div class="grid">
+    <div class="cell">
+      <div class="phone"><div class="screen" id="welcomeScreen"><div class="island"></div><div class="sb"><span>9:41</span><i></i></div>
+        <div class="ph-next" id="phNext"><small>For doctors and medical students</small><b>Who are you?</b><span>MBBS student</span><span>Intern</span><span>PG resident</span><span>Consultant</span></div>
+      </div></div>
+      <div class="cap">Welcome (live)</div>
+    </div>
+    <div class="cell">
+      <div class="phone"><div class="screen"><div class="island"></div><div class="sb"><span>9:41</span><i></i></div>
+        <div class="g2"><div class="blob"></div><h3>Unit<br>overview</h3><div class="chip">Example data</div>
+          <svg class="arc" viewBox="0 0 250 250"><circle class="trk" cx="125" cy="125" r="100"/><circle class="val" cx="125" cy="125" r="100" transform="rotate(130 125 125)"/></svg>
+          <div class="big">82%</div><div class="lab">Placeholder figure</div>
+          <div class="ask">Ask MaiK<i></i></div></div>
+      </div></div>
+      <div class="cap">Glass overview (placeholder)</div>
+    </div>
+    <div class="cell">
+      <div class="phone"><div class="screen"><div class="island"></div><div class="sb dark"><span>9:41</span><i></i></div>
+        <div class="g3"><div class="top"><span>Day 4</span><span>Daily plan</span></div>
+          <svg viewBox="0 0 282 611" preserveAspectRatio="none">
+            <path class="road" d="M60 560 C 220 520, 230 450, 140 420 S 40 330, 150 290 S 250 200, 150 160 S 60 110, 120 90"/>
+            <path class="dash" d="M60 560 C 220 520, 230 450, 140 420 S 40 330, 150 290 S 250 200, 150 160 S 60 110, 120 90"/>
+            <circle class="node done" cx="60" cy="560" r="12"/><circle class="node done" cx="188" cy="470" r="12"/>
+            <circle class="node done" cx="92" cy="360" r="12"/><circle class="node now" cx="150" cy="290" r="14"/>
+            <circle class="node" cx="208" cy="215" r="12"/><circle class="node" cx="110" cy="135" r="12"/>
+            <g class="token"><circle cx="150" cy="262" r="10" fill="#0f766e"/><circle cx="150" cy="262" r="4" fill="#fff"/></g>
+          </svg></div>
+      </div></div>
+      <div class="cap">Plan path (placeholder)</div>
+    </div>
+    <div class="cell">
+      <div class="phone"><div class="screen"><div class="island"></div><div class="sb"><span>9:41</span><i></i></div>
+        <div class="g4"><div class="sweep"></div><div class="hd"><span>MAIK</span><i></i></div>
+          <div class="card"><div class="orb"></div><b>Thinking it through</b><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="rows"><i></i><i></i><i></i><i></i></div><div class="bar"></div></div>
+      </div></div>
+      <div class="cap">Dark card (placeholder)</div>
+    </div>
+  </div>
+</div>
+<script src="/welcome-hero.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("welcomeScreen"), next = document.getElementById("phNext"), w = null;
+  function show() {
+    w = window.SMD_WELCOME.mount(host, {
+      embedded: true, focus: false, dots: 3, active: 0,
+      onNext: function () { w.destroy(); next.classList.add("on"); setTimeout(function () { next.classList.remove("on"); setTimeout(show, 450); }, 1800); },
+      onSkip: function () { w.leave(function () { w.destroy(); setTimeout(show, 300); }); }
+    });
+    host.appendChild(next);   // keep the placeholder on top of the freshly mounted screen
+  }
+  show();
+})();
+</script>
+</body>
+</html>

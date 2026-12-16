@@ -13042,3 +13042,90 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Melting header on PrepNucleus home (owner spec; "Start with PrepNucleus")
+- Built as a reusable engine (`liquid-header.js`) plus a per-screen adapter (`prep-lqh.js`), so other list screens
+  reuse it (owner: "Apply this type of UI transitions all over the APP"). No new library: SVG goo filter + smd-spring.js.
+- Goo technique: SVG blur + alpha threshold (not a shader, not a fade): it runs in every WebView we ship, needs no
+  WebGL context (PREP_TIDE already holds one on this screen), and only shape transforms change per frame.
+- The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
+  first on the sheet.
+- Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
+
+## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
+- Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
+  the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
+  images) went through the Pages Function with 4 to 5 KV reads one after another plus an R2 read, never edge-cached
+  (unique signed URL, private answer), and the phone loaded only 4 at a time, so a screen paid several waves of that.
+- Kept: the gate, signed URLs, rate limits and the signed-in-only rule (owner 2026-11-12). Changed: edge cache after the
+  gate, KV reads in parallel, 8 at a time, session warmed early and refreshed in the background. Making app/ media
+  public on media.stewardmd.in (like lesson/KB figures) would be faster still but reverses the signed-in-only choice;
+  not done without the owner's word.
+
+## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
+- Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
+  wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
+  app), questions with a picture left out (battles show text only). Before, battles read the bank files only and, for
+  subjects whose questions live in overlays (most NEET-SS), a small static pool built in October without explanations.
+  `functions/_prep-arena.js drawItems(..., { qbank: true, ovc, fixes })`; the Worker bundles `prep/bank/overlay-counts.json`
+  and reads the MaiK manifest counts from R2 at run time. Fallbacks: bank files only, then the pool. Daily sprints and
+  grand tests are unchanged (no qbank option).
+- Round length 20 s -> 50 s (`prep-arena-worker/src/core.js ROUND_SECS`). Speed points stay 10 + up to 10, linear in the
+  time left of the 50 s. The practice opponent's pauses scale with the round (same share of the round as at 20 s).
+- Ships as: `wrangler deploy` of prep-arena-worker (server half: questions + timer) and an OTA (app half: the home row
+  reads "7 QBank questions, 50 seconds each"; the battle screen already uses the server's `secs`). No store build.
+
+## 2026-12-15 - Welcome screen (owner: "build it", spec "Adapt this as per our app")
+- New full-screen welcome (step 9) sits between the brand logo intro and "Who are you?". The logo intro stays (owner
+  restored it 12-05). Flag `smd_welcome_hero`, default ON, "0" goes back to the old flow.
+- Adapted from his reference (travel app): StewardMD teal instead of blue/pink, a glossy antibiotic capsule with the mark
+  instead of a suitcase (the mark is two capsule halves; the app began as antibiotic stewardship), ring text is the intro's
+  own tagline, no new claims.
+- Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
+
+## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
+- Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
+  source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
+  model or vendor name. Outside (CC BY, CC BY-SA) pictures keep author, licence and source one tap away.
+- Line size 11px, not the 6-8px asked: 8px is not legible on a phone. Tap row 44px (the app's touch-target rule).
+- Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
+  the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
+
+## 2026-12-16 - CliniX daily habit + PrepNucleus bridge (owner: "able to make a plan and complete ... add a bridge ... keeping them as seperate modules")
+- One streak for both modules (a CliniX day or a PrepNucleus day counts), kept in a small shared store `smd_study_days_v1`, so neither module
+  writes the other's store. PrepNucleus counts CliniX days through a read-only `xdays` getter, never saved.
+- The CliniX plan is a queue of topics, not a calendar: a missed day moves the plan instead of piling up overdue work.
+- A topic counts as learnt only after an assessment (station, case, 3 viva answers) or the student's own "Mark as learnt", not after reading.
+- The topic map lives in code (clinix-bridge.js), checked by a unit test against both catalogs, because the PrepNucleus row must render
+  synchronously without CliniX loaded.
+- CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
+- Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.
+
+## 2026-12-16 - Melting content on other modules' home screens (owner: "Ship it and add this to all supported modules")
+- One adapter, `lqh-modules.js`, finds each module's overlay and panel and hands it to `SMD_LIQUID.content()`. No module file
+  is edited (other threads edit CliniX, ONCQIS, MaiK headers the same day), and each screen is unchanged at rest.
+- Module homes have no pinned bar, so there is no header morph: the band sits under the screen's own sticky header or the
+  status bar, opens with the scroll, and the liquid has no lift (the pool forms at the band's top edge).
+- On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
+  ResearchMD (reasons in vault/modules/Liquid Header.md).
+
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.

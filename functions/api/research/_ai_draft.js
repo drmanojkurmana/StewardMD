@@ -792,7 +792,7 @@ function buildProjectReferences(bits, extra) {
 }
 
 function sanitizeDraftCitations(text, byKey) {
-  if (!byKey || !byKey.size) return String(text || "");
+  if (!byKey || typeof byKey.has !== "function") return String(text || "");
   return String(text || "")
     .replace(/\[@([A-Za-z0-9_:-]+)\]/g, (full, key) => (byKey.has(key) ? full : ""))
     .replace(/\\cite\{([^}]+)\}/g, (full, raw) => {
@@ -871,29 +871,53 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
   if (!root || typeof root !== "object" || Array.isArray(root)) return null;
   const title = noEmDash(stripBareNumbers(asText(root.title, 300), allowedNumbers)) || noEmDash(asText(fallbackTitle, 300));
   const byId = new Map();
+  function flattenSecValue(val) {
+    if (typeof val === "string") return val.trim() ? val : "";
+    if (Array.isArray(val)) {
+      const items = val.map((x) => (typeof x === "string" ? x.trim() : asText(x, 600))).filter(Boolean);
+      return items.length ? items.join("; ") : "";
+    }
+    if (val && typeof val === "object") {
+      const parts = [];
+      for (const [hk, hv] of Object.entries(val)) {
+        const sub = typeof hv === "string" ? hv.trim() : (Array.isArray(hv) ? hv.map((x) => asText(x, 300)).filter(Boolean).join("; ") : asText(hv, 800));
+        if (sub) parts.push(String(hk).trim() + ": " + sub);
+      }
+      return parts.length ? parts.join("\n\n") : "";
+    }
+    return "";
+  }
   if (Array.isArray(root.sections)) {
     for (const s of root.sections) {
       if (!s || typeof s !== "object") continue;
       const id = String(s.id || s.sectionId || "").trim().toLowerCase();
-      if (id && typeof s.text === "string" && s.text.trim()) byId.set(id, s.text);
+      const txt = flattenSecValue(s.text);
+      if (id && txt) byId.set(id, txt);
     }
   } else if (root.sections && typeof root.sections === "object") {
     for (const [k, v] of Object.entries(root.sections)) {
-      if (typeof v === "string" && v.trim()) byId.set(String(k).trim().toLowerCase(), v);
+      const txt = flattenSecValue(v);
+      if (txt) byId.set(String(k).trim().toLowerCase(), txt);
     }
   }
   for (const s of DRAFT_SECTIONS) {
-    if (!byId.has(s.id) && typeof root[s.id] === "string" && root[s.id].trim()) {
-      byId.set(s.id, root[s.id]);
+    if (!byId.has(s.id)) {
+      const txt = flattenSecValue(root[s.id]);
+      if (txt) byId.set(s.id, txt);
     }
   }
   const onlyIds = (extras && Array.isArray(extras.onlySectionIds) && extras.onlySectionIds.length)
     ? new Set(extras.onlySectionIds.map((x) => String(x || "").trim().toLowerCase()))
     : null;
   const singleSecId = extras && extras.singleSectionId ? String(extras.singleSectionId).trim().toLowerCase() : "";
-  if (!byId.size && typeof root.text === "string" && root.text.trim()) {
+  if (!byId.size) {
+    const rootTxt = flattenSecValue(root.text);
     const targetOnlyId = singleSecId || (onlyIds && onlyIds.size === 1 ? Array.from(onlyIds)[0] : "");
-    if (targetOnlyId) byId.set(targetOnlyId, root.text);
+    if (targetOnlyId && rootTxt) byId.set(targetOnlyId, rootTxt);
+  }
+  if (!byId.has("keywords")) {
+    const kwInit = flattenSecValue(root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords));
+    if (kwInit) byId.set("keywords", kwInit);
   }
   const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id)) ||
     (singleSecId && byId.has(singleSecId)) ||
@@ -913,7 +937,7 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     }
   }
   const sections = [];
-  const hasKnownRefs = !!(extraRefs && extraRefs.byKey && extraRefs.byKey.size);
+  const hasKnownRefs = !!(extraRefs && extraRefs.byKey && typeof extraRefs.byKey.has === "function");
   const preRefIds = ["abstract", "introduction", "methods", "results", "discussion", "conclusion", "declarations"];
   for (const s of DRAFT_SECTIONS) {
     if (preRefIds.indexOf(s.id) < 0) continue;
@@ -964,15 +988,18 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     });
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
-  if (!sections.length) return null;
-  const out = { title, sections };
-  const rawKw = root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords);
+  const rawKw = root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords) || byId.get("keywords");
   let kwList = [];
   if (Array.isArray(rawKw)) {
     kwList = rawKw.map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
   } else if (typeof rawKw === "string" && rawKw.trim()) {
     kwList = rawKw.split(/[;,]/).map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
   }
+  if (!sections.length && kwList.length && (singleSecId === "keywords" || (onlyIds && onlyIds.has("keywords")))) {
+    sections.push({ id: "keywords", heading: "Keywords", text: kwList.join("; ") });
+  }
+  if (!sections.length) return null;
+  const out = { title, sections };
   if (kwList.length && !sections.some((sec) => String(sec.id || "").toLowerCase() === "keywords")) {
     sections.splice(1, 0, { id: "keywords", heading: "Keywords", text: kwList.join("; ") });
   }
@@ -3489,7 +3516,7 @@ export async function aiDraft(ctx, projectId, body) {
             declObsGuidance + "Include protocol access and registration details (or note non-registration). "
           : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
             "Use all study details from Plan, Sample Size, Protocol, Cohort Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
-            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, data sources, and outcomes`, `### Sample size`, `### Statistical analysis`) covering STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
+            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, data sources, and outcomes`, `### Sample size`, `### Statistical analysis`) covering STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, " + (datasetSourceLine ? ("data source (cite [@" + manuscriptRefsContext.datasetRef.key + "])") : "data source") + ", exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
             "In Results, organize with markdown subheadings (`### Participant flow and baseline characteristics`, `### Primary and multivariable analyses`" + (hasSurvivalAnalysis ? ", `### Survival and sensitivity analyses`" : "") + ") covering: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", a clean markdown pipe Table 1 for descriptive baseline characteristics, outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values (ALWAYS format as p < 0.001, never p = 0.000)" + (hasCoxInResults ? " (Table 2)" : "") + ", " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the primary analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the primary analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (hasForestPlotInResults ? ("Reference Figure " + (input.strobe ? "2" : "1") + " (Forest plot of adjusted effect estimates) in Results. ") : "") + (hasKaplanMeierInResults ? ("Reference Figure " + ((input.strobe ? 1 : 0) + (hasForestPlotInResults ? 1 : 0) + 1) + " (Kaplan-Meier survival curve with numbers at risk) in Results. ") : "") +
             "In Discussion, organize with the 5 BMJ/ICMJE markdown subheadings (`### Principal findings`, `### Comparison with existing literature`, `### Mechanisms and clinical implications`, `### Strengths and limitations`, `### Conclusions`) covering key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
             declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. "));
@@ -3581,17 +3608,20 @@ export async function aiDraft(ctx, projectId, body) {
         tier: "T2",
         maxOutputTokens: 4000,
         deadlineMs: task === "manuscript_draft"
-          ? Math.max(12000, 17000 - (Date.now() - draftStartMs))
+          ? Math.max(8500, (hasSectionSplit ? 12500 : 14500) - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
     : (task === "protocol" && input.richSynopsis === true
       ? Object.assign({ tier: "T2", maxOutputTokens: 3400 }, overrideArgs)
       : (task === "case_report_draft"
-        ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 24000 }, overrideArgs)
+        ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 14500 }, overrideArgs)
         : overrideArgs));
   let out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
-  if (out.error && task === "manuscript_draft" && !overrideArgs.model && out.error.status === 502 && (Date.now() - draftStartMs) < 19000) {
-    const leftMs = Math.max(8000, 26500 - (Date.now() - draftStartMs));
+  const canT1Fallback = out.error && (task === "manuscript_draft" || task === "case_report_draft") && !overrideArgs.model &&
+    (out.error.status === 502 || out.error.status === 408 || out.error.status === 504 || out.error.status === 524) &&
+    (Date.now() - draftStartMs) < 18000;
+  if (canT1Fallback) {
+    const leftMs = Math.max(9000, 26500 - (Date.now() - draftStartMs));
     out = await oneCall(ctx, projectId, task, system, prompt, Object.assign({}, overrideArgs, {
       tier: "T1",
       maxOutputTokens: 3200,

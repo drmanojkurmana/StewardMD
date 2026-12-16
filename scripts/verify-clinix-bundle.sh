@@ -21,7 +21,8 @@ echo "CliniX bundle check: $WWW"
 for f in clinix.js clinix-flags.js clinix-model.js clinix-content.js clinix-store.js \
          clinix-tutor.js clinix-diagrams.js clinix-audio.js clinix-screens.js \
          clinix-engine.js clinix-physiology.js clinix-profile.js clinix-examiner.js \
-         clinix-lexicon.js clinix-dx.js clinix.css; do
+         clinix-lexicon.js clinix-dx.js clinix.css \
+         clinix-habit.js clinix-habit.css clinix-bridge.js; do
   [ -f "$WWW/$f" ] && say "$f" "ok" || bad "$f" "root glob in build-www.sh"
 done
 

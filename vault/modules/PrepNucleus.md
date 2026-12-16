@@ -350,6 +350,16 @@ Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + 
 - **Gotchas:** NEET-SS has no bank items yet, so its events answer 503 `bank-empty` and battles answer `nobody`.
   One active battle per uid holds per exam (one Matchmaker each), not across exams.
 
+## Arena battles from the QBank, 50 s rounds (2026-12-16, `?v=prep272`)
+Owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less." Decision: [[decisions/Decisions]] 2026-12-16.
+- Worker `drawFor`: `drawItems(bank, exam, 7, id, { qbank: true, ovc, fixes })` (bank file + overlay files per module, Review
+  Desk fixes, text-only), then bank files only, then the prebuilt pool. `ovc` = bundled `prep/bank/overlay-counts.json` sets +
+  R2 MaiK manifest counts (`bankFrom().maikCounts()`, pointer re-read every 5 min). Fixes from `PREP_FIX_URL` (default
+  `https://stewardmd.in/api/prep/fix`). Both players get the same 7 (one draw per match, as before).
+- `ROUND_SECS` 50; bot pauses scale by `secs / 20`. Client default `secs` 50; home row "7 QBank questions, 50 seconds each, live".
+- Gotcha: overlay-counts.json is bundled at deploy, so a new non-MaiK overlay set reaches battles on the next `wrangler deploy`.
+- Tests: `test/prep-arena-qbank.test.mjs`; battle/bot tests updated for 50 s.
+
 ## Arena client (2026-10-06, merged into `feat/prepnucleus`)
 Plan: [[plans/PrepNucleus-Arena]] (client half; the server half and its deviations are on `feat/prep-arena-server`).
 - **Home** (refined redesign): sections Today (plan card), Compete (only with `smd_prep_arena`), Practise (Solve next,
@@ -2630,3 +2640,10 @@ one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
   pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
   `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
   not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
+
+## CliniX bridge (2026-12-16, loader `prep273`, flag `smd_clinix_bridge` in clinix-flags.js)
+- Answer feedback / review "Learn more" group gains "<topic> in CliniX" (`cxRowHtml`, act `cxb-topic`) when the module maps to a CliniX topic
+  (`SMD_CX_BRIDGE.forModule`). Home Practise group gains a CliniX row ("CliniX today: <topic>" once a CliniX plan exists, act `cxb-open`).
+- `PREP.goModule(sid, mid)`: used by CliniX when PrepNucleus is already open underneath. Refuses while a run is in progress.
+- Shared streak: `save()` mirrors days to `SMD_STUDY.prepSaved`; `load()` adds a non-enumerable `store.xdays` getter (CliniX days) that
+  specialty-core.js `streak()` now counts. Not saved into smd_prep_v1. See [[CliniX]].

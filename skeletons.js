@@ -53,8 +53,24 @@
     // A value beside its label in a row ("Hospital  Loading…" on the Profile page) is a field, not a placeholder
     // block: no skeleton rows and no loader there (owner 2026-11-11: hearts appeared inside Settings > Profile).
     if (isFieldValue(el)) return false;
+    // A real progress bar, or a note laid over a picture, canvas or video, stays as the module drew it: a loader there
+    // would hide the progress and sit over the content (owner 2026-12-16: hearts over the 3D Anatomy body).
+    if (keepsOwn(el)) return false;
     if (el.getBoundingClientRect().width < 160) return false;
     return !wide || (!!window.SMD_LOADER && aloneOnScreen(el));
+  }
+  function keepsOwn(el) {
+    var PROG = "[role=progressbar],progress";
+    if (el.closest(PROG) || el.querySelector(PROG)) return true;
+    // A block that holds a real picture, canvas or video (not a small icon) is that content with a note on it.
+    var own = el.querySelectorAll("canvas,video,img");
+    for (var j = 0; j < own.length; j++) if (own[j].getBoundingClientRect().width >= 120) return true;
+    for (var n = el, k = 0; n && n !== document.body && k < 4; n = n.parentElement, k++) {
+      if (getComputedStyle(n).position !== "absolute") continue;
+      var par = n.parentElement, media = par ? par.querySelectorAll("canvas,video,img") : [];
+      for (var i = 0; i < media.length; i++) if (!n.contains(media[i])) return true;
+    }
+    return false;
   }
   function isFieldValue(el) {
     var par = el.parentElement; if (!par) return false;
@@ -63,7 +79,7 @@
     if (pcs.display.indexOf("flex") >= 0 && pcs.flexDirection.indexOf("column") === 0) return false;
     return par.textContent.replace(/\s+/g, "").length - el.textContent.replace(/\s+/g, "").length > 0;
   }
-  // A placeholder alone on its screen gets the full-screen loader and a fact instead of rows; everything else keeps
+  // A placeholder alone on its screen gets the loader that fits its module instead of rows; everything else keeps
   // the rows. A screen holding SEVERAL placeholders is a form still filling in (Profile, a settings page), never an
   // empty screen, so it never gets the loader.
   function aloneOnScreen(el) {
@@ -93,7 +109,10 @@
     hosts.push({ el: el, parent: el.parentElement, ld: ld });
   }
   function addLoader(el) {
-    var box = document.createElement("div"); box.innerHTML = window.SMD_LOADER.html();
+    // The loader fits the module the placeholder sits in (smd-loader.js contextKind): lungs in ThoreX, a scan line in
+    // RadioAnatome, a small spinner on bedside screens.
+    var L = window.SMD_LOADER, box = document.createElement("div");
+    box.innerHTML = L.contextKind ? L.html(L.contextKind(el)) : L.html();
     return el.parentNode.insertBefore(box.firstChild, el.nextSibling);
   }
   // Hand-built skeletons and bare spinners that are alone on their screen get the loader too.
@@ -113,7 +132,7 @@
       var b = all[i], p;
       if (!b.isConnected || !b.getClientRects().length || !quiet(b) || b.closest("[data-no-skel],.smd-ld-cover,#smdBootSplash,." + LD_SRC + ",." + HOST)) continue;
       while ((p = b.parentElement) && p !== document.body && quiet(p) && !floating(p)) b = p;
-      if (floating(b) || getComputedStyle(b).display.indexOf("inline") === 0 || b.getBoundingClientRect().width < 160 || !aloneOnScreen(b)) continue;
+      if (floating(b) || getComputedStyle(b).display.indexOf("inline") === 0 || b.getBoundingClientRect().width < 160 || keepsOwn(b) || !aloneOnScreen(b)) continue;
       var ld = addLoader(b);
       b.classList.add(LD_SRC); b.setAttribute("aria-busy", "true");
       hosts.push({ el: b, parent: b.parentElement, ld: ld, busy: true });

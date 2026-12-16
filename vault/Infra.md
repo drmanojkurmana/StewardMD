@@ -12,6 +12,7 @@ tags: [infra]
 
 ## Learning content on R2 (2026-11-12)
 - Bucket `stewardmd-offline`, prefix `prep-bank/app/` mirrors the bundle paths of PrepNucleus lessons + diagrams, CliniX photos and the teaching animations (`media/anim/`: still WebP poster + `.av1.mp4` + HEVC `.mp4` per animation, served as video/mp4; 2026-11-24) (about 5,500 files, 99 MB). Upload: `node tools/upload-app-media.mjs --yes` from a normal `www/` build; verify with `--check` (tool token). Served by `functions/api/prep/bank/[[path]].js`, always signed-in only. Flags: build `SMD_REMOTE_MEDIA=1` (app leaves them out: download 251 -> 175 MB); server `PREP_LESSONS_GATED=1` (bank lessons signed-in only).
+- **Speed (2026-12-16, owner: pictures took ~10 s):** gated pictures and clips are kept in Cloudflare's edge cache by `functions/api/prep/bank/[[path]].js` (`serveGatedMedia`) AFTER the gate passes, key = bank path + `?edge=img1` (no signature), 7 days; the phone still gets `private, max-age=300`, header `X-SMD-Edge: hit|miss`. Bump `EDGE_IMG_VER` to drop every entry. The rate check reads its KV keys in parallel (`checkBankRateLimits`). Phone: `remote-media.js` 8 at a time and starts the bank session when a picture is first claimed; `prep-bank-client.js` refreshes a session with < 2 min left in the background.
 
 ## Apple Hide My Email (private relay) delivery
 Mail to `@privaterelay.appleid.com` is rejected by Apple unless the sender is registered: Apple

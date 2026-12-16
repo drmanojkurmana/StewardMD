@@ -12,7 +12,10 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import { verifyFirebaseClaims } from "../../functions/_fbauth.js";
-import { EXAMS, uidHash, bankFrom, drawItems, drawFromPool } from "../../functions/_prep-arena.js";
+import { EXAMS, uidHash, bankFrom, drawItems, drawFromPool, qbankCounts } from "../../functions/_prep-arena.js";
+// The app's own overlay counts (the same file the app bundle ships, scripts/build-www.sh): which overlay files each QBank
+// module reads. Bundled at deploy; overlay waves published later come from the MaiK manifest in R2 at run time.
+import OVC from "../../prep/bank/overlay-counts.json";
 import { N_ROUNDS, BOT_MIN_MS, BOT_SPAN_MS, ROOM_RE, parseClient, tokenFromProtocol, allowQueue, matchQueue, queueWakeAt, newBattle, battleEvent, wakeAt, sideOf, botFor, botWinsFor } from "./core.js";
 
 const text = (s, status) => new Response(s, { status, headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
@@ -52,6 +55,32 @@ export default {
 };
 
 const send = (ws, msg) => { try { ws.send(JSON.stringify(msg)); } catch (e) {} };
+
+/* The owner's corrections from the Review Desk, read from the public /api/prep/fix (the app reads the same): the index
+ * of modules with fixes (re-read every 5 minutes) and each module's fixes (cached by its edit time). A slow or failed
+ * ask gives none after 2 s, as in the app, so a draw never waits on it. PREP_FIX_URL overrides the address. */
+const FIXES = { at: 0, mods: {}, mod: new Map() };
+const within = (p, ms, fb) => Promise.race([p, new Promise((res) => setTimeout(() => res(fb), ms))]);
+const getJson = (url) => fetch(url, { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+function fixSource(env) {
+  const base = env.PREP_FIX_URL || "https://stewardmd.in/api/prep/fix";
+  return async (mid) => {
+    if (Date.now() - FIXES.at > 300e3) {
+      const j = await within(getJson(base + "?ix=1"), 2000, null);
+      if (j && j.mods && typeof j.mods === "object") { FIXES.mods = j.mods; FIXES.at = Date.now(); }
+      else if (!FIXES.at) FIXES.at = Date.now() - 240e3;   // nothing yet: ask again in a minute, not on every module
+    }
+    const ts = FIXES.mods[mid];
+    if (!ts) return null;
+    const key = mid + "@" + ts;
+    if (FIXES.mod.has(key)) return FIXES.mod.get(key);
+    const j = await within(getJson(base + "?module=" + encodeURIComponent(mid)), 2000, null);
+    if (!j) return null;
+    if (FIXES.mod.size > 300) FIXES.mod.clear();
+    FIXES.mod.set(key, j);
+    return j;
+  };
+}
 
 export class Matchmaker extends DurableObject {
   constructor(ctx, env) {
@@ -126,11 +155,16 @@ export class Matchmaker extends DurableObject {
   }
   async alarm() { await this.pump(); }
 
-  // N_ROUNDS questions for this exam: the bank first, then the exam's prebuilt pool (subjects that live only in overlays,
-  // such as most NEET-SS subjects, have no bank questions and used to end every pairing in "nobody").
+  // N_ROUNDS questions for this exam, the same for both players: from the QBank as the app shows it (bank files plus
+  // overlay files, the owner's corrections applied, text-only), then the bank files alone, then the exam's prebuilt pool.
   async drawFor(id) {
     const bank = bankFrom(this.env.PREP_BANK_R2);
-    let items = await drawItems(bank, this.exam, N_ROUNDS, id);
+    let items = [];
+    try {
+      const ovc = qbankCounts(OVC && OVC.sets, await bank.maikCounts());
+      items = await drawItems(bank, this.exam, N_ROUNDS, id, { qbank: true, ovc, fixes: fixSource(this.env) });
+    } catch (e) { items = []; }
+    if (items.length < N_ROUNDS) items = await drawItems(bank, this.exam, N_ROUNDS, id);
     if (items.length < N_ROUNDS) items = await drawFromPool(bank, this.exam, N_ROUNDS, id);
     return items;
   }

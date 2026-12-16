@@ -6,7 +6,7 @@
    Kill switch (same rule as the home tile in home.js): localStorage smd_endolab = "0" or ?endolab=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "edl28-and2";
+  var V = "edl29-and2";
   var CSS = ["endolab.css"];
   var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab-video.js", "endolab.js"];
   var loading = null, done = {};
@@ -37,7 +37,7 @@
     return loading;
   }
   function fail() { try { if (G.toast) G.toast("Endoscopy Lab could not load. Check your connection and try again."); } catch (e) {} }
-  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p; }
+  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "ENDOLAB") : p; }
   function real() { return G.ENDOLAB && G.ENDOLAB !== stub ? G.ENDOLAB : null; }
 
   var stub = {

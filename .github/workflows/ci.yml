@@ -149,6 +149,16 @@ jobs:
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-ui.mjs
       - name: CliniX case/sandbox harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-case-ui.mjs
+      # CliniX daily habit + PrepNucleus bridge: Today card, study plan, Keep going, both hand-offs, one Back.
+      - name: CliniX habit and bridge harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-habit-ui.mjs
+      # Pictures of the Today card at 320 / 390 / 430 px and iPad, light and dark, to look at by eye.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinix-habit-screens
+          path: test-artifacts/clinix-habit/
+          if-no-files-found: ignore
       # Lazy boot (default ON for phones): every module opens on demand with 0 uncaught errors.
       - name: Lazy boot UI harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-lazy-boot-ui.mjs
@@ -161,6 +171,26 @@ jobs:
       # App-wide calm focus rings and uninterrupted multi-character typing (no dropped focus/keyboard).
       - name: Input focus & calm-ring UI
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-input-focus-ui.mjs
+
+  # Loading animations (smd-loader.js + skeletons.js): each module gets its own loader (heart for KardiQ X, breathing
+  # lungs for ThoreX, scan line for 3D Anatomy...), checked at 320 / 390 / 430 px and iPad, light and dark, reduced
+  # motion, and that a 3D Anatomy progress bar is never covered. Pictures and frame runs are uploaded for the eye check.
+  loaders-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Loader kinds UI harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-loaders-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loader-screens
+          path: test-artifacts/loaders/
+          if-no-files-found: ignore
 
   # RadioAnatome in a real headless Chrome: the 2D viewer (pins, zoom, flick, quiz, ruler,
   # search, notes), the 3D body (layers, planes, saved views) and the immersive mode. These
