@@ -114,12 +114,13 @@ has a visible surface, say so to the owner rather than adding one.
 - **Off switches:** `smd_liquid_header = "0"` (everything), `smd_liquid_<key> = "0"` per module
   (clinix, kardiox, thorex, pglog, surgx, sknx, oncqis, clinic).
 - **Added after "Do and ship all" (2026-12-16):** Home (`#homeV2`, `.v3-main`, on while `.on`, off while tiles are
-  rearranged: `.reordering`), MaiK (`#maikSheet`, `#maikBody`, on while `.on`; `keep()` protects the last "you" bubble
-  and everything after it, so the message being read never melts; the header is outside the panel and stays), OPD Queue
-  (`#smdQueue`, `.q-canvas`, on while `.on`; it repaints its whole screen every 8 s, so the overlay observer takes the new
-  panel in the same microtask, before paint), Ward list (`#ghisPanel`, `#ghisWard`, on while `.open`), ResearchMD
-  (`#researchMD`, `.rmd-shell-body`, projects list only: `.rmd-shell-brand`). Off keys: home, maik, opd, ward, research.
-  Only PrepNucleus stays out of this file (it has prep-lqh.js).
+  rearranged: `.reordering`), OPD Queue (`#smdQueue`, `.q-canvas`, on while `.on`; it repaints its whole screen every
+  8 s, so the overlay observer takes the new panel in the same microtask, before paint), Ward list (`#ghisPanel`,
+  `#ghisWard`, on while `.open`), ResearchMD (`#researchMD`, `.rmd-shell-body`, projects list only: `.rmd-shell-brand`).
+  Off keys: home, opd, ward, research. Only PrepNucleus stays out of this file (it has prep-lqh.js).
+- **MaiK: removed (owner 2026-12-16, after OTA 989, "Remove ... Liquid melting UI in ask maik").** It was `#maikSheet` /
+  `#maikBody` with the newest question and answer kept out. Do not add it back unless he asks. The test fails if any
+  module entry names MaiK.
 - **Display zoom:** the app zooms the page (`documentElement.style.zoom`, 0.95 on small phones; Home adds its own
   `--smd-home-zoom`). Some engines report rects in zoomed px while layout px are not, so `content()` and
   `stickyHeader()` divide rect distances by `k = panel rect height / panel offsetHeight` (tested at 0.95 and 1.1).

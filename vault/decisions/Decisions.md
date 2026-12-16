@@ -13172,3 +13172,7 @@ with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tag
 refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
 build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
 nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
