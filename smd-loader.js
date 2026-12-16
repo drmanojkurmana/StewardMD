@@ -158,7 +158,7 @@
     ATLAS: "scan", atlas: "scan",
     SKNX: "image", sknx: "image", fig_viewer: "image",
     OPHTHALMOS: "eye", ophthalmos: "eye", FUNDX: "eye", fundx: "eye",
-    ENDOLAB: "scope", endolab: "scope",
+    ENDOLAB: "scope", endolab: "scope", ENDOREPORT: "scope", endoreport: "scope",
     research: "think", RESEARCH: "think",
     PREP: "study", prep: "study", CLINIX: "study", clinix: "study"
   };
