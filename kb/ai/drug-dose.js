@@ -78,7 +78,7 @@
     if (rw) {
       var rname = base(rw[2].replace(/[?.!,;:]+/g, " ").trim()).split(/\s+/).slice(0, 3).join(" ");
       // "dose for <condition>" captured "for community acquired" as a drug (audit T45).
-      if (rname && !/^for\b/i.test(rname) && !NOT_A_DRUG.test(rname.split(/\s+/)[0])) return { name: ABBR[rname.toLowerCase()] || rname, section: POP[rw[1].toLowerCase()] || "adult", topic: rw[3] || "" };
+      if (rname && !/^for\b/i.test(rname) && !NOT_A_DRUG.test(rname.split(/\s+/)[0])) return { name: ABBR[rname.toLowerCase()] || rname, section: POP[rw[1].toLowerCase()] || "adult" };
       return null;
     }
     if (!/\bdos(?:e|es|ing|age)\b|\bhow\s+much\b/i.test(s)) return null;
@@ -261,7 +261,7 @@
     deps = deps || {};
     var W = (typeof window !== "undefined") ? window : {};
     var M = deps.MEDAPI || W.MEDAPI, fuzzy = deps.DrugFuzzy || W.DrugFuzzy;
-    var it = intent(q);
+    var it = intent(q), rw = REWRITE.exec(String(q || "").split(/\s+[—–-]\s+/)[0].trim()), topic = (rw && rw[3]) || "";
     if (!it || !M || !M.structured) return Promise.resolve(null);
     return resolve(it.name, { MEDAPI: M, DrugFuzzy: fuzzy }).then(function (hit) {
       if (!hit) return null;
@@ -269,7 +269,7 @@
         if (!resp || !resp.found) return null;
         // Asked inside a disease thread: the label answers only if it lists that use. "dose of magnesium" after acute severe asthma
         // came back as the dietary supplement dose (iPhone 2026-12-16); without a match the normal answer runs.
-        if (it.topic && !covers(resp.data, it.topic)) return null;
+        if (topic && !covers(resp.data, topic)) return null;
         var text = render(hit, it.section, resp, it.name);
         return text ? { text: text, drug: hit.name, section: it.section, engine: "drugdb" } : null;
       }, function () { return null; });

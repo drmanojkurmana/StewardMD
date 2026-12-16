@@ -2358,7 +2358,7 @@
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
         // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
         // asthma (the usual dose is 2 g), and no warning (2026-12-16).
-        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text)) {
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
           if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
             var _free = stripDoseLines(text);
             text = (_free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" : "") + DOSE_LEFT_OUT;
