@@ -352,7 +352,7 @@
   function buildTube(st, t, opts, B, dec) {
     var rt = M.ROUTES[st.routeId], end = M.routeEnd(rt);
     var sway = 0.012 * breath(t);
-    var s0 = Math.ceil((st.s + NEAR) / STEP) * STEP, s1 = Math.min(st.s + FAR, end);
+    var s0 = Math.ceil((st.s + NEAR) / STEP) * STEP, s1 = rt.id === "colon" ? Math.min(st.s + FAR, end) : st.s + FAR;   // the duodenum runs on past the route end; the colon ends at the caecal pole
     var rings = [];
     // A ring just ahead of the tip, so a collapsed lumen still fills the whole view with wall (no black corners).
     if (s0 - st.s > 0.13) rings.push(st.s + 0.12);
@@ -370,6 +370,9 @@
       centres.push([c.x * z, -cy * z, z]);
       for (var j = 0; j < cols; j++) {
         var th = j / NSEG * TAU, w = wallAt(st, sa, th, t), a = th + M.twist(st), rr = r * w.m;
+        // The extra ring at the tip must reach past the octagon's corners (1.17) even in a narrow channel such as the
+        // pylorus, or the view shows black around it.
+        if (ri === 0 && sa < s0 - 1e-6) rr = Math.max(rr, 1.3);
         var sx = c.x + Math.sin(a) * rr, sy = cy - Math.cos(a) * rr;
         B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, -arcOff(rt, sa),
           pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, vstr,
@@ -422,7 +425,7 @@
     if (rt.id === "ogd") {
       if (70.6 > st.s + NEAR && 70.6 < s1) {
         var pf = wallFrame(st, 70.6, clockRad(9), t, sway), pr = 0.35 * M.ringRadius(st, pf.p.z, 70.6) * pf.p.z / M.radiusAt(rt, 70.6) * 0.6;
-        ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 1.1, pr, pr * 0.7, 0, 7, [0.93, 0.68, 0.55], 3.3);
+        ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 1.1, pr, pr * 0.7, 0, 7, [0.88, 0.55, 0.46], 3.3);
         // The hooding fold above it and the longitudinal fold below it.
         ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 2.6, pr * 0.5, pr * 0.32, 0, 2, [0.88, 0.6, 0.42], 4.4);
       }
