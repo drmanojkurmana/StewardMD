@@ -195,6 +195,12 @@ jobs:
           node-version: '22'
       - name: Loader kinds UI harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-loaders-ui.mjs
+      - name: Touch recording (loaders-touch.mp4)
+        if: always()
+        run: |
+          if ls test-artifacts/loaders/touch/*.png >/dev/null 2>&1 && command -v ffmpeg >/dev/null; then
+            ffmpeg -loglevel error -y -framerate 12 -i test-artifacts/loaders/touch/%04d.png -vf "scale=780:-2" -pix_fmt yuv420p test-artifacts/loaders/loaders-touch.mp4
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
