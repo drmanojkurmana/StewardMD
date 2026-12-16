@@ -633,6 +633,12 @@ test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap
       RR.draw(new Proxy(fakeCtx().ctx, { get(t, k) { return k === 'drawImage' ? (im) => out.push(im.src) : t[k]; } }), s2, { now: 100, base: V.base(s2) }); return out.join(' '); };
     assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'bulb ulcer shows the bulb clip');
     assert.match(seen(58.5), /lx-f-IIb-00\.jpg/, 'antral ulcer shows the gastric clip');
+    // Earlier look: the kept -v1 clip, and no bulb clip.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0)] }, 'f-IIb-bulb': { frames: [fr(1)] }, 'f-IIb-v1': { frames: [fr(2)] } } }, 'lx');
+    w.localStorage.getItem = (k) => (k === 'smd_endolab_look' ? 'v1' : null);
+    assert.match(seen(64.2), /lx-f-IIb-v1-00\.jpg/, 'earlier look shows the earlier clip');
+    w.localStorage.getItem = () => null;
+    assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'latest look is back to the bulb clip');
     V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
   }
   for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.15 - 1e-6 && S <= R * 2.15 * 1.1 + 1e-6 && Number.isFinite(dx + dy));

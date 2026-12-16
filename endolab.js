@@ -81,6 +81,7 @@
   function $(id) { return G.document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ls() { try { return G.localStorage; } catch (e) { return null; } }
+  function lookV1() { var l = ls(); return !!l && l.getItem("smd_endolab_look") === "v1"; }
   function loadStore() {
     var d = null; try { d = JSON.parse((ls() && ls().getItem(STORE)) || "null"); } catch (e) { d = null; }
     if (!d || typeof d !== "object") d = {};
@@ -196,7 +197,7 @@
   /* ---------- hub ---------- */
   function renderHub() {
     leave(); st.view = "hub"; st.run = null; st.drill = null;
-    var s = st.store, coached = s.mode !== "exam";
+    var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
     var cards = M.CASES.map(function (c) {
       var b = s.best[c.id];
       return '<button class="edl-card" data-act="case" data-id="' + c.id + '">' +
@@ -212,6 +213,10 @@
       '<button role="radio" aria-checked="' + coached + '" class="' + (coached ? "on" : "") + '" data-act="mode" data-id="coached">Coached</button>' +
       '<button role="radio" aria-checked="' + !coached + '" class="' + (!coached ? "on" : "") + '" data-act="mode" data-id="exam">Exam</button></div>' +
       '<p class="edl-mut edl-small">' + (coached ? "Coached: a tip line guides each move, and each grade is checked as you give it." : "Exam: no tips and no checks until the debrief.") + "</p>" +
+      '<div class="edl-seg" role="radiogroup" aria-label="Look">' +
+      '<button role="radio" aria-checked="' + !v1 + '" class="' + (!v1 ? "on" : "") + '" data-act="look" data-id="latest">Latest look</button>' +
+      '<button role="radio" aria-checked="' + v1 + '" class="' + (v1 ? "on" : "") + '" data-act="look" data-id="v1">Earlier look</button></div>' +
+      '<p class="edl-mut edl-small">' + (v1 ? "Earlier look: the wall textures and lesion clips from before the December update, to compare." : "Latest look: newest wall textures and lesion clips, with duodenal bulb ulcers.") + "</p>" +
       '<h2 class="edl-h2">Cases</h2><div class="edl-cards">' + cards + "</div>" +
       '<h2 class="edl-h2">Quick classify</h2>' +
       '<button class="edl-card" data-act="drill"><span class="edl-card-k">' + icon("bolt") + "Stills · " + DRILL_N + " questions</span>" +
@@ -579,6 +584,7 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
+    if (act === "look") { var l = ls(); if (l) { try { if (id === "v1") l.setItem("smd_endolab_look", "v1"); else l.removeItem("smd_endolab_look"); } catch (e) {} } return renderHub(); }
     if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); return renderHub(); }
     if (act === "case") return startCase(id);
     if (act === "drill") return startDrill();

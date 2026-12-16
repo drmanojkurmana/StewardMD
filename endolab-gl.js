@@ -928,6 +928,9 @@
   }
   var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
   var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  // Look "v1" (Lab home: Look > Earlier) loads the tiles from before the Gemini textures; flat tiles switch the fold layers off.
+  var V1 = { "tex-sq-albedo.jpg": "tex-sq-albedo-v1.jpg", "tex-sq-height.jpg": "tex-sq-height-v1.jpg", "sq_palisade.jpg": "sq_palisade-v1.jpg", "tex-rugae.jpg": "tex-flat.jpg", "tex-duo.jpg": "tex-flat.jpg" };
+  function lookV1() { try { return G.localStorage.getItem("smd_endolab_look") === "v1"; } catch (e) { return false; } }
   var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
 
   function compile(gl, type, src) {
@@ -996,7 +999,7 @@
     if (real && G.Image) TEXF.forEach(function (f, i) {
       var img = new G.Image();
       img.onload = function () { upload(i, img); };
-      img.src = "/assets/endolab/" + f + "?v=" + TEXV;
+      img.src = "/assets/endolab/" + (lookV1() && V1[f] || f) + "?v=" + TEXV;
     });
     var post = null, fbo = null, fTex = null, fDepth = null, fW = 0, fH = 0, quad = null;
     if (real) {

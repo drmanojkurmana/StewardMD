@@ -78,9 +78,13 @@
       .then(function () { lxLoading = false; });
   }
   // A duodenal ulcer (past the pylorus, 62.5 cm) uses its "-bulb" clip when one is loaded.
+  // Look "v1" (Lab home: Look > Earlier) shows the earlier clip ("-v1") where one is kept, and no bulb clips.
+  function lookV1() { try { return G.localStorage.getItem("smd_endolab_look") === "v1"; } catch (e) { return false; } }
   function clipKey(f) {
-    var k = f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null);
-    return k && f.kind === "ulcer" && f.at >= 62.5 && LX && LX.clips && LX.clips[k + "-bulb"] ? k + "-bulb" : k;
+    var k = f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null), cl = LX && LX.clips;
+    if (!k || !cl) return k;
+    if (lookV1()) return cl[k + "-v1"] ? k + "-v1" : k;
+    return f.kind === "ulcer" && f.at >= 62.5 && cl[k + "-bulb"] ? k + "-bulb" : k;
   }
   function clipOf(f) {
     var k = clipKey(f), c = k && LX && LX.clips ? LX.clips[k] : null;
