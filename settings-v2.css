@@ -163,6 +163,37 @@ html body #sbrSettings.sv2 #otaProg:not([hidden]){margin:0 0 28px}
   html body #sbrSettings.sv2 .sv2-flash{animation:none}
 }
 
+/* ---------- iPad: the iPadOS Settings split view (sidebar-redesign.js v2applySplit adds .sv2-split) ----------
+   Owner 2026-12-16: "side bar & settings should be optimised for ipad". A tablet at 768 px and wider keeps the list in a
+   sidebar on the left and shows the chosen page on the right; a tap swaps the right pane, nothing slides or dims.
+   Phones and narrow Split View never get the class, so they keep the drill-down above. */
+html body #sbrSettings.sv2.sv2-split{--sv2-side:340px;--sv2-sel:var(--v2-acc)}
+@media (min-width:1000px){html body #sbrSettings.sv2.sv2-split{--sv2-side:375px}}
+/* dark: the bright dark-mode teal is too light under white text, so the selected row uses the deep teal */
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-split{--sv2-sel:#0e6e63}
+/* the narrow list: short values stay on one line ("All on"), the long profile name is a size smaller */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-val{white-space:nowrap;overflow-wrap:normal;max-width:none;flex:0 0 auto}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-pname{font-size:18px}
+html body #sbrSettings.sv2.sv2-split .sv2-page.sv2-root{right:auto;width:var(--sv2-side);transform:none;pointer-events:auto;box-shadow:none;border-right:.5px solid var(--v2-sep)}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root){left:var(--sv2-side);box-shadow:none;transition:none;transform:none}
+html body #sbrSettings.sv2.sv2-split .sv2-dim{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) [data-sv2-back]{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) .sv2-nav{padding:0 24px}
+/* The list fills its sidebar; the page on the right is a readable column. */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-search{max-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-body{max-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) .sv2-body{max-width:720px;padding:16px max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 28px}
+/* The row whose page is open: filled with the accent, white text, as iPadOS marks the selected row. */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel:active{background:var(--sv2-sel)}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel :is(.sv2-title,.sv2-val,.sv2-sub,.sv2-chev){color:#fff}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#fff;font-weight:600}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel::before,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel+.sv2-row::before{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+/* Trackpad or mouse: the pointer hover a native iPad list shows. Touch never matches, so no sticky tint. */
+@media (any-hover:hover) and (any-pointer:fine){
+  html body #sbrSettings.sv2 button.sv2-row:not(.sv2-sel):hover,html body #sbrSettings.sv2 .sv2-profile:hover{background:var(--v2-press)}
+}
+
 /* ================= Sidebar drawer: solid, never see-through =================
    The drawer was frosted glass in every app look, so the home screen showed through it as mint
    blotches. Solid colours now, beating appearance.css (#sbDrawer:not(#_)) and the older drawer rules. */
@@ -188,3 +219,25 @@ html body #sbMenu[data-sbr] .sbr-list .sbr-val{flex:0 1 auto;max-width:48%;color
 html body #sbMenu[data-sbr] .sbr-list .sbr-chev{flex:0 0 8px;width:8px;height:14px;font-size:0;color:var(--sbr-solid-sub)!important;opacity:.6}
 html body #sbMenu[data-sbr] .sbr-list .sbr-chev svg{display:block;width:8px;height:14px}
 html body #sbMenu[data-sbr] .sbr-status{background:var(--sbr-solid-card)!important;border:0!important}
+
+/* ---------- iPad: the drawer as an iPadOS sidebar (owner 2026-12-16: "side bar ... optimised for ipad") ----------
+   On a tablet the drawer is a 360 px rounded panel that floats 10 px in from the screen edges, below the status bar,
+   with rows at iPad list size (52 px, 17 px text) and a 44 px close button. Phones keep the edge-to-edge drawer. */
+@media (min-width:700px){
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_){
+    top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);
+    width:360px;max-width:calc(100vw - 20px);padding-top:0;padding-left:0;border:0;border-radius:24px;
+    box-shadow:0 24px 60px -12px rgba(0,0,0,.35),0 0 0 .5px var(--sbr-solid-sep);overscroll-behavior:contain;
+  }
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_):not(.open){transform:translateX(calc(-100% - 60px))}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{position:sticky;top:0;z-index:2;min-height:60px;padding:8px 10px 8px 18px;border-radius:24px 24px 0 0;border-bottom:0!important}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-x{min-width:44px;min-height:44px;font-size:26px}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu{padding-left:12px;padding-right:12px}
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row{min-height:52px;padding:10px 16px;font-size:17px}
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row+.sbr-row::before{left:58px}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{padding-left:20px;padding-right:20px}
+  html.smd-tablet body .sb-backdrop.open{background:rgba(8,16,22,.32)}
+}
+@media (min-width:700px) and (any-hover:hover) and (any-pointer:fine){
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row{cursor:pointer}
+}
