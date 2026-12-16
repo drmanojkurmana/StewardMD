@@ -1458,7 +1458,12 @@
         return;
       }
       var key = map[r] || (ACT[r] ? r : null);
-      if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
+      // "home" (widget, Control Center): step back out of every open screen with the app's own back, the same as
+      // swiping back. closeAllModules was called here but is defined nowhere, so this route used to do nothing.
+      if (key === "home") {
+        try { var sb = window.SMD_SWIPE_BACK; for (var gb = 0; sb && sb.goBack && gb < 8; gb++) { if (!sb.goBack()) break; } } catch (e) {}
+        return;
+      }
       // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
       if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
