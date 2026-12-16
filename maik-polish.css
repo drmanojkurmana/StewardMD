@@ -282,3 +282,6 @@ html body #maikSheet.maik-polished .maik-tiernote{margin:0 0 8px;font:500 12px/1
 html body.dark #maikSheet.maik-polished .maik-tiernote,html body.v3-dark #maikSheet.maik-polished .maik-tiernote{color:#94a3b8}
 @media (max-width:350px){html body #maikSheet.maik-polished .maik-effort-opt{padding:0 9px;font-size:12px}html body #maikSheet.maik-polished .maik-effort-meta{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-effort-opt{transition:none}html body #maikSheet.maik-polished .maik-effort-opt:active:not(:disabled){transform:none}}
+/* Answers open in full (owner 2026-12-16): conversations saved before that still carry the old fold and its "Show more" button. */
+html body #maikSheet .maik-collapsed{max-height:none!important;overflow:visible!important}
+html body #maikSheet .maik-more{display:none}

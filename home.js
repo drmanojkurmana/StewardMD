@@ -7446,14 +7446,27 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.classList.remove("maik-open");
       setTimeout(function () { try { if (sheet._maikAtmosphere) sheet._maikAtmosphere.destroy(); } catch (e) {} sheet.remove(); scrim.remove(); }, 380);
     }
+    /* START OF THE ANSWER STAYS ON SCREEN (owner 2026-12-16: "the screen is displaying the end of the answer, let it show the start only
+     * and let the user scroll"). The view keeps the last question at the top; the moment the reader drags it, it is theirs until the next one. */
+    var _viewFor = null, _readerMoved = false;
+    if (body) ["touchmove", "wheel"].forEach(function (n) { body.addEventListener(n, function () { _readerMoved = true; }, { passive: true }); });
     function scroll(smooth) {
       if (!body) return;
       requestAnimationFrame(function () {
         if (!body) return;
-        if (smooth) {
-          try { body.scrollTo({ top: body.scrollHeight, behavior: "smooth" }); return; } catch (e) {}
+        var all = body.querySelectorAll(".maik-b"), a = all[all.length - 1], p = all[all.length - 2], max = body.scrollHeight - body.clientHeight, top = max;
+        if (a) {
+          if (!a.classList.contains("you") && p && p.classList.contains("you")) a = p;
+          if (_viewFor !== a) { _viewFor = a; _readerMoved = false; }
+          if (_readerMoved) return;
+          var t = body.scrollTop + a.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+          if (a.classList.contains("you") && a.offsetHeight > body.clientHeight * 0.4) t += a.offsetHeight - 60;   // a long pasted question: its last lines, then the answer
+          top = Math.min(t, max);
         }
-        body.scrollTop = body.scrollHeight;
+        if (smooth) {
+          try { body.scrollTo({ top: top, behavior: "smooth" }); return; } catch (e) {}
+        }
+        body.scrollTop = top;
       });
     }
     // Prepend the faint centered wordmark watermark (§1 .maik-wm) behind the thread the first time a
@@ -8847,14 +8860,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
-      } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
-        var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
-        var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
-        // Toggle is handled by the delegated body listener (below) so it keeps working after a
-        // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src,.maik-freecheck") || null);
-      } else { think.innerHTML = full; }
+      } else { think.innerHTML = full; }   // always open in full: no "Show more" fold (owner 2026-12-16)
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
@@ -9276,11 +9282,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
-              // than on a line of its own, the box never shrinks mid-stream, and the view follows the
-              // answer only while the doctor is already at the bottom.
-              var _bd = document.getElementById("maikBody"), _pin = !_bd || (_bd.scrollHeight - _bd.scrollTop - _bd.clientHeight) < 96;
+              // than on a line of its own, the box never shrinks mid-stream, and scroll() keeps the start in view.
               maikPatchStream(_live(), rn);   // live bubble, so the typewriter continues even after close→reopen
-              if (_pin) { try { scroll(); } catch (e) {} }
+              try { scroll(); } catch (e) {}
             };
             if (!_paintedOnce) { _paintedOnce = true; paint(); } else { _paintT = setTimeout(paint, 50); }
           };
