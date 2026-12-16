@@ -162,19 +162,21 @@
    * A card's part in the band is liquid: a rect from its cut top down past the band (its bottom edge is out of view,
    * so no rim crosses the card), with its sides pinched in as it rises, and necks that rise from it into a thin pool
    * under the bar. Everything follows the scroll position only, so scrolling back runs it backwards. */
-  function meltCards(items, W, band) {
+  function meltCards(items, W, band, lift, grow) {
     var C = TUNE.cards, out = { rects: [], drops: [], masks: [] }, clearY = band * C.clear, neckY = band * C.neck, pool = 0, i, it;
+    // lift: how far above the band the pool may reach (under a bar). 0 where nothing sits above the band to hide it.
+    var LF = lift == null ? C.lift : lift, GR = grow == null ? 1 : grow;
     // How much liquid each card gives: more as its top goes in, less again as its bottom drains away.
     var amt = items.map(function (x) {
-      if (!x.liquid || x.t >= band || x.b <= -C.lift) return 0;
-      return seg(clamp((band - x.t) / band, 0, 2), 0.04, 0.6) * seg(x.b, 0, neckY + 24);
+      if (!x.liquid || x.t >= band || x.b <= -LF) return 0;
+      return GR * seg(clamp((band - x.t) / band, 0, 2), 0.04, 0.6) * seg(x.b, 0, neckY + 24);
     });
     for (i = 0; i < amt.length; i++) pool = Math.max(pool, amt[i]);
     // The pool: liquid collecting under the bar. Its lip comes down from under the bar as the liquid grows, so it
     // never pops in, and a few beads hang from it.
-    var lip = lerp(-C.lift - 6, 7, pool);
+    var lip = lerp(-LF - 6, 7, pool);
     if (pool > 0) {
-      out.rects.push([-20, -C.lift - 30, W + 40, lip + C.lift + 30, 0]);
+      out.rects.push([-20, -LF - 30, W + 40, lip + LF + 30, 0]);
       for (var bi = 0; bi < 4; bi++) {
         var bx = W * (0.2 + 0.2 * bi), br = 5 * pool * (0.7 + 0.3 * Math.sin(bi * 2.1));
         if (br > 0.6) out.drops.push([bx, lip + br * 0.6, br]);
@@ -182,7 +184,7 @@
     }
     for (i = 0; i < items.length; i++) {
       it = items[i];
-      if (it.t >= band || it.b <= -C.lift) { out.masks.push(null); continue; }
+      if (it.t >= band || it.b <= -LF) { out.masks.push(null); continue; }
       out.masks.push([f2(clearY - it.t), f2(band - it.t)]);
       var a = amt[i];
       if (!(a > 0)) continue;
@@ -559,6 +561,116 @@
     return ctl;
   }
 
-  G.SMD_LIQUID = { on: on, attach: attach, melt: melt, TUNE: TUNE, reduced: reduced,
+  /* content: the same melt on any module's own screen, with no bar and no hero (owner, 2026-12-16: "add this to all
+   * supported modules", each screen exactly as it is at rest). o = { scroller, items: fn -> [elements], top: fn -> px,
+   * active: fn -> bool, fill?: css colour }. The band starts `top` px under the scroller's top edge (under a sticky
+   * header, or under the status bar), and the liquid layer is an element placed over that band in the scroller's parent,
+   * just after the scroller. As a block reaches the band its words fade (a CSS mask), a block with its own background
+   * turns to clear liquid (meltCards with no lift: the pool forms at the band's top edge) and scrolling back undoes it.
+   * Nothing snaps. At rest nothing is touched: a module's first block usually sits just under its header, inside the
+   * band, so the band opens with the scroll (from that block's own top to its full height) and the liquid grows with it.
+   * Returns { measure, apply, destroy, state } or null. */
+  function content(o) {
+    var sc = o && o.scroller;
+    if (!sc || !sc.parentNode) return null;
+    var C = TUNE.cards, S = { dead: false, raf: 0, list: [], st: -1, top: 0, W: 0, y0: 0, rm: reduced(), goo: null, any: false, active: false, frames: 0 };
+    var GONE = "linear-gradient(transparent, transparent)";
+    var host = D.createElement("div");
+    host.className = "lqh-content-goo";
+    host.setAttribute("aria-hidden", "true");
+    host.__pnKeep = host.__lqhHost = true;
+    function hasBg(el) {
+      try { var cs = G.getComputedStyle(el), c = cs.backgroundColor; return cs.backgroundImage !== "none" || !(c === "transparent" || /rgba\([^)]*,\s*0\)$/.test(c)); } catch (e) { return false; }
+    }
+    // A block's own colour when it is mostly opaque (a card), else "" (a tint or a wash is not the card colour).
+    function solid(el) {
+      try {
+        var c = G.getComputedStyle(el).backgroundColor, a = /rgba\([^)]*,\s*([\d.]+)\)$/.exec(c || "");
+        return c && c !== "transparent" && (!a || parseFloat(a[1]) >= 0.5) ? c : "";
+      } catch (e) { return ""; }
+    }
+    function clearMasks() { S.list.forEach(function (c) { c.el.style.webkitMaskImage = c.el.style.maskImage = ""; }); S.list = []; }
+    function measure() {
+      if (S.dead) return;
+      clearMasks();
+      var P = sc.parentNode;
+      if (!P || !sc.isConnected) { destroy(); return; }
+      S.active = sc.clientHeight > 0 && (!o.active || !!o.active());
+      if (!S.active) { if (S.any) { S.any = false; host.classList.remove("lqh-melt"); } S.st = -1; return; }
+      if (G.getComputedStyle(P).position === "static") P.style.position = "relative";
+      if (host.parentNode !== P || host.previousSibling !== sc) P.insertBefore(host, sc.nextSibling);
+      var zi = G.getComputedStyle(sc).zIndex;
+      host.style.zIndex = zi && zi !== "auto" ? zi : "";
+      S.top = Math.max(0, Math.round(o.top ? o.top() || 0 : 0));
+      var pr = P.getBoundingClientRect(), sr = sc.getBoundingClientRect(), W = sc.clientWidth;
+      // The Display setting zooms the page (documentElement.style.zoom, and Home's own zoom on top). Some engines then
+      // report rects in zoomed px while layout px (clientWidth, scrollTop, a style's px) are not: k converts.
+      var k = sc.offsetHeight > 0 && sr.height > 0 ? sr.height / sc.offsetHeight : 1;
+      if (!(k > 0.3 && k < 4) || Math.abs(k - 1) < 0.002) k = 1;
+      S.k = k; S.W = W;
+      host.style.left = Math.round((sr.left - pr.left) / k - P.clientLeft + sc.clientLeft) + "px";
+      host.style.top = Math.round((sr.top - pr.top) / k - P.clientTop + P.scrollTop + sc.clientTop + S.top) + "px";
+      host.style.width = W + "px"; host.style.height = C.band + "px";
+      host.classList.toggle("lqh-rm", S.rm);
+      var els = [], fill = o.fill || "", fillArea = 0;
+      try { els = o.items() || []; } catch (e) {}
+      var y0 = sr.top + (sc.clientTop - sc.scrollTop + S.top) * k, x0 = sr.left + sc.clientLeft * k;
+      S.list = Array.prototype.filter.call(els, function (el) { return el && el.isConnected && el.offsetHeight > 0; }).map(function (el) {
+        var q = el.getBoundingClientRect(), r = 0, liquid = hasBg(el);
+        try { r = parseFloat(G.getComputedStyle(el).borderTopLeftRadius) || 0; } catch (e) {}
+        // The liquid's colour: the screen's main card colour, read from its largest opaque card.
+        if (liquid && !o.fill && q.width * q.height > fillArea) { var sc_ = solid(el); if (sc_) { fill = sc_; fillArea = q.width * q.height; } }
+        return { el: el, y: (q.top - y0) / k, x: (q.left - x0) / k, w: q.width / k, h: q.height / k, r: r, liquid: liquid, mk: "" };
+      });
+      if (fill) host.style.setProperty("--lqh-fill", fill);
+      S.y0 = S.list.reduce(function (mn, c) { return Math.min(mn, c.y); }, C.band);
+      S.y0 = clamp(S.y0, 0, C.band);
+      if (!S.rm && (!S.goo || S.goo.W !== W || S.goo.H !== C.band || !S.goo.svg.isConnected)) S.goo = buildGoo(host, W, C.band, 0, true, 10, 60);
+      S.st = -1;
+      apply();
+    }
+    function apply() {
+      if (S.dead || !S.active) return;
+      var st = sc.scrollTop;
+      if (st === S.st) return;
+      S.st = st; S.frames++;
+      var list = S.list, items = [], m;
+      if (st <= 0) m = { rects: [], drops: [], masks: [] };            // at rest (or pulled down): exactly as it was
+      else {
+        for (var i = 0; i < list.length; i++) { var c = list[i]; items.push({ t: c.y - st, b: c.y + c.h - st, x: c.x, w: c.w, r: c.r, liquid: c.liquid }); }
+        var B = clamp(S.y0 + st, 2, C.band);
+        m = meltCards(items, S.W, B, 0, B / C.band);
+      }
+      for (var k = 0; k < list.length; k++) {
+        // A block wholly past the band is clear: with no bar over it, it would show behind the status bar.
+        var mk = m.masks[k], v = mk ? "linear-gradient(to bottom, transparent " + mk[0] + "px, black " + mk[1] + "px)" : st > 0 && items[k].b <= 0 ? GONE : "";
+        if (v !== list[k].mk) { list[k].mk = v; list[k].el.style.webkitMaskImage = v; list[k].el.style.maskImage = v; }
+      }
+      if (S.rm || !S.goo) return;
+      drawGoo(S.goo, m);
+      var any = m.rects.length > 0;
+      if (any !== S.any) { S.any = any; host.classList.toggle("lqh-melt", any); }
+    }
+    function frame() { S.raf = 0; apply(); }
+    function onScroll() { if (!S.raf) S.raf = requestAnimationFrame(frame); }
+    var mq = null;
+    function onMq() { S.rm = reduced(); S.goo = null; measure(); }
+    function destroy() {
+      if (S.dead) return;
+      S.dead = true;
+      if (S.raf) cancelAnimationFrame(S.raf);
+      sc.removeEventListener("scroll", onScroll);
+      try { if (mq && mq.removeEventListener) mq.removeEventListener("change", onMq); } catch (e) {}
+      clearMasks();
+      if (host.parentNode) host.parentNode.removeChild(host);
+    }
+    sc.addEventListener("scroll", onScroll, { passive: true });
+    try { mq = matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", onMq); } catch (e) {}
+    measure();
+    return { measure: measure, apply: apply, destroy: destroy, state: S, host: host, scroller: sc,
+      scrollTo: function (y) { sc.scrollTop = y; apply(); } };
+  }
+
+  G.SMD_LIQUID = { on: on, attach: attach, content: content, melt: melt, TUNE: TUNE, reduced: reduced,
     bench: function (o) { var c = G.SMD_LIQUID._last && G.SMD_LIQUID._last(); return c ? c.bench(o) : Promise.resolve({ error: "no melting header on screen" }); } };
 })(typeof window !== "undefined" ? window : this);

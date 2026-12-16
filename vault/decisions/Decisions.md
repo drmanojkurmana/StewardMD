@@ -13104,3 +13104,18 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   synchronously without CliniX loaded.
 - CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
 - Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.
+
+## 2026-12-16 - Melting content on other modules' home screens (owner: "Ship it and add this to all supported modules")
+- One adapter, `lqh-modules.js`, finds each module's overlay and panel and hands it to `SMD_LIQUID.content()`. No module file
+  is edited (other threads edit CliniX, ONCQIS, MaiK headers the same day), and each screen is unchanged at rest.
+- Module homes have no pinned bar, so there is no header morph: the band sits under the screen's own sticky header or the
+  status bar, opens with the scroll, and the liquid has no lift (the pool forms at the band's top edge).
+- On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
+  ResearchMD (reasons in vault/modules/Liquid Header.md).
+
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.
