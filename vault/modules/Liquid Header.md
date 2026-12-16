@@ -39,6 +39,19 @@ were dropped for this rule.)
   shrinking it would move the content (a layout change).
 - prep-plan.js rewrites `#pnPlanTop` once the lessons are read: a MutationObserver re-attaches to the new nodes.
 
+## Richer motion and clear liquid (owner, 2026-12-16: "More things can move ... more liquidy more transparent liquid")
+- Moves (prep-lqh.js `MOVES`, pure and tested; every node returns exactly to rest): the ring sinks 10 pt and shrinks
+  to .86 (its own `rotate(-90deg)` kept as `base`), the number sinks 16 pt to .78, the three lines of words drift off
+  one after another, the bar's nucleus mark turns 300 degrees, the search icon tilts and the X turns as the bar collapses.
+  Icons are moved, not their buttons, so the buttons' own press feedback and 44 pt tap size stay.
+- Glass (`attach({ glass: true })`, `liquid-header.js glassFx`, `TUNE.glass`): goo body at 30% of the card colour, a
+  1.5 pt rim in `--lqh-rim` (PrepNucleus: its text colour at 26%), a specular highlight (feSpecularLighting, light from
+  the top left). The disc's own fill fades with the ring, so the clear liquid shows through as it goes.
+- Film (`attach({ film: true })`, `meltDisc(..., wide)`): the goo box is the whole top section; liquid that reaches the
+  content's top edge spreads along it as a rippling bead (12 circles) and thins away. It sits on the edge, never over
+  the content (tested). Pool raised to 24 circles.
+- Cost: glass adds an erode, a blur and a specular pass to the filter. If a phone drops frames, turn `glass` off first.
+
 ## How it works
 - Scroll-driven: every frame is a pure function of scrollTop, so reversal mid-gesture cannot jump. p = scrollTop /
   range (140-200 px); u = melt progress (content top minus hero top).

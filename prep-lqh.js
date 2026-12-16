@@ -5,12 +5,16 @@
  * background and the progress ring with its words stay exactly as they are. Only the scroll behaviour is new:
  *   - the top section (#pnPlanTop: the ring and its words) holds its place while the content under it (Question of
  *     the day, Today's plan, ...) scrolls up over it;
- *   - its words fade first, then the ring's own frosted disc MELTS: it sags, a belly slides down, the neck tears, drops
- *     run off and fall to the rising content's edge, then it is gone (an SVG goo drawn in the disc's own colour, which
- *     takes over from the disc's fill the moment the scroll starts);
- *   - in the same stretch the bar's title slides down into the row of its buttons and the exam line fades: the same
- *     nodes, so the bar ends up a one-row pinned bar with search and close where they were;
+ *   - as it scrolls up, the ring sinks and shrinks while its line, number and words fade (the words one after another);
+ *     then the ring's own frosted disc MELTS into clear liquid: it sags, a belly slides down, the neck tears, drops
+ *     run off, and what reaches the rising content's top edge spreads along it as a rippling bead and thins away
+ *     (an SVG goo drawn as glass: the disc's colour at low strength, a thin rim and a wet highlight);
+ *   - in the same stretch the bar's title slides down into the row of its buttons, the exam line fades, the nucleus
+ *     mark turns, and the search and close icons tilt and settle: the same nodes, so the bar ends up a one-row pinned
+ *     bar with search and close where they were;
  *   - scrolling back re-forms the disc from the drops and the bar opens again. A release mid-way springs to an end.
+ * Owner, later the same day: "More things can move ... more liquidy, more transparent liquid". At rest the screen is
+ * still exactly as it was; only the motion is richer.
  *
  * prep.js renderHome() calls mounted(root) after every paint (idempotent). Off when liquid-header.js is missing or its
  * kill switch is set (localStorage smd_liquid_header = "0"): home then behaves exactly as before. */
@@ -18,12 +22,24 @@
   "use strict";
   var DISC = 50 / 60;                          // the ring's disc: r 50 in its 120 viewBox (prep-plan.js heroHtml)
 
+  function seg(u, a, b) { var t = (u - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  // How each existing node moves (owner, 2026-12-16: "more things can move ... more liquidy"). Pure: progress in,
+  // { x, y, s, r (deg), o } out. u = the melt (the content covering the top section), e = the bar's eased collapse.
+  // Nothing grows or changes colour; every node ends where it started when the scroll comes back.
+  var MOVES = {
+    ring: function (u, tx) { var t = seg(u, 0, 0.42); return { y: 10 * t, s: 1 - 0.14 * t, o: tx.o }; },     // sinks into its own liquid
+    num: function (u, tx) { var t = seg(u, 0, 0.34); return { y: 16 * t, s: 1 - 0.22 * t, o: tx.o }; },
+    word: function (i) { return function (u) { var t = seg(u, 0.02 + 0.06 * i, 0.26 + 0.06 * i); return { x: 14 * t, y: -(10 + 4 * i) * t, o: 1 - t }; }; },
+    wm: function (u) { var t = seg(u, 0, 0.4); return { y: -14 * t, o: 1 - t }; },
+    logo: function (e) { return { r: 300 * e }; },                                                    // the nucleus mark turns
+    icon: function (turn) { return function (e) { return { s: 1 - 0.1 * e, r: turn * e }; }; }       // search tilts, the X turns
+  };
   // The bar's compact place for its title: its middle on the middle of the buttons' row. Pure: boxes in, offset out.
   function titleShift(h1, btn) {
     if (!h1 || !btn) return 0;
     return Math.round((btn.y + btn.h / 2) - (h1.y + h1.h / 2));
   }
-  var seam = { titleShift: titleShift, DISC: DISC };
+  var seam = { titleShift: titleShift, DISC: DISC, MOVES: MOVES };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
 
@@ -31,10 +47,11 @@
   function on() { return !!(G.SMD_LIQUID && G.SMD_LIQUID.on()); }
   function box(el, stop) { var y = 0, h = el.offsetHeight; while (el && el !== stop) { y += el.offsetTop; el = el.offsetParent; } return { y: y, h: h }; }
 
-  // The goo host sits inside the ring, under its svg, the same size as the ring: the disc is drawn there.
-  function gooHost(ring) {
-    var g = ring.querySelector(":scope > .lqh-goo");
-    if (!g) { g = G.document.createElement("span"); g.className = "lqh-goo"; g.setAttribute("aria-hidden", "true"); g.__pnKeep = true; ring.insertBefore(g, ring.firstChild); }
+  // The goo host covers the whole top section, under its content: the disc melts at the ring and its liquid can run
+  // along the edge of the content that rises over it.
+  function gooHost(hero) {
+    var g = hero.querySelector(":scope > .lqh-goo");
+    if (!g) { g = G.document.createElement("span"); g.className = "lqh-goo"; g.setAttribute("aria-hidden", "true"); g.__pnKeep = true; hero.insertBefore(g, hero.firstChild); }
     return g;
   }
 
@@ -46,18 +63,26 @@
     var sheet = hero.nextElementSibling;
     if (!sheet) return;
     hero.classList.add("lqh-hero");
-    var goo = gooHost(ring);
+    var goo = gooHost(hero);
     var h1 = barEl.querySelector(".pn-t h1"), sub = barEl.querySelector(".pn-t p"), btn = Array.prototype.filter.call(barEl.querySelectorAll(":scope > .pn-ib"), function (b) { return b.offsetHeight > 0; })[0];
     var same = ctl && ctl.sc === sc && ctl.bar === barEl && ctl.hero === hero && ctl.ring === ring && ctl.sheet === sheet && sc.isConnected;
     if (same) ctl.measure();
     else {
       if (ctl) ctl.destroy();
       var shift = function () { return titleShift(h1 && box(h1, barEl), btn && box(btn, barEl)); };
-      ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc: { r: DISC }, sheetMin: false,
-        heroIn: [hero.querySelector(".pl-orb .pl-hs"), { el: ring.querySelector(":scope > svg"), still: true }, ring.querySelector(".pl-num"), hero.querySelector(".pl-wm")],
-        morphs: [
-          { el: h1, origin: "0 50%", to: function () { return { y: shift(), s: 0.94 }; } },
-          { el: sub, origin: "0 0", to: function () { return { y: shift() - 6, o: 0 }; } }] });
+      var fades = [{ el: ring.querySelector(":scope > svg"), move: MOVES.ring, base: "rotate(-90deg)" },   // its own rotate stays
+        { el: ring.querySelector(".pl-num"), move: MOVES.num }, { el: hero.querySelector(".pl-wm"), move: MOVES.wm }];
+      Array.prototype.forEach.call(hero.querySelectorAll(".pl-orb .pl-hs > *"), function (w, i) { fades.push({ el: w, move: MOVES.word(i) }); });
+      var morphs = [
+        { el: h1, origin: "0 50%", to: function () { return { y: shift(), s: 0.94 }; } },
+        { el: sub, origin: "0 0", to: function () { return { y: shift() - 6, o: 0 }; } }];
+      Array.prototype.forEach.call(barEl.querySelectorAll(".pn-t h1 .pn-bar-logo"), function (l) { morphs.push({ el: l, origin: "50% 50%", at: MOVES.logo }); });
+      Array.prototype.forEach.call(barEl.querySelectorAll(":scope > .pn-ib > svg"), function (ic) {
+        var turn = ic.parentNode.getAttribute("data-act") === "find" ? -14 : 90;
+        morphs.push({ el: ic, origin: "50% 50%", at: MOVES.icon(turn) });
+      });
+      ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc: { r: DISC, el: ring }, glass: true, film: true,
+        sheetMin: false, heroIn: fades, morphs: morphs });
       if (!ctl) return;
       ctl.sc = sc; ctl.bar = barEl; ctl.hero = hero; ctl.ring = ring; ctl.sheet = sheet;
       // A screen still sliding in, fonts landing late, or Question of the day arriving move things: measure again.
@@ -71,7 +96,7 @@
     if (hero !== moTarget && G.MutationObserver) {
       if (mo) mo.disconnect();
       moTarget = hero;
-      mo = new MutationObserver(function () { if (hero.isConnected) { if (!hero.querySelector(".pl-ring > .lqh-goo")) mounted(root); } else { mo.disconnect(); mo = null; moTarget = null; } });
+      mo = new MutationObserver(function () { if (hero.isConnected) { if (!ctl || !ctl.ring || !ctl.ring.isConnected || !hero.querySelector(":scope > .lqh-goo")) mounted(root); } else { mo.disconnect(); mo = null; moTarget = null; } });
       mo.observe(hero, { childList: true });
     }
   }

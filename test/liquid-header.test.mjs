@@ -142,6 +142,41 @@ test("meltDisc is continuous, stays in the pool and never falls past the content
   }
 });
 
+test("meltDisc film: liquid that reaches the content's edge spreads along it and never over it", () => {
+  const cx = 72, cy = 76, R = 55, wide = 361, floor = 240;
+  const edgeAt = (u) => 160 - u * 172;
+  let maxN = 0, spread = 0;
+  for (let i = 0; i <= 200; i++) {
+    const u = i / 200, e = edgeAt(u), m = L.meltDisc(u, cx, cy, R, e, floor, wide), base = L.meltDisc(u, cx, cy, R, e, floor);
+    maxN = Math.max(maxN, m.drops.length);
+    const film = m.drops.slice(base.drops.length);
+    for (const [x, y, r] of film) {
+      assert.ok(y - r < e, "the film shows above the edge at u=" + u);
+      assert.ok(y <= e + 3, "its middle sits on the edge, not down over the content, at u=" + u);
+      assert.ok(x - r > -L.TUNE.goo.pad && x + r < wide + L.TUNE.goo.pad, "inside the goo box at u=" + u);
+      spread = Math.max(spread, x);
+    }
+  }
+  assert.ok(maxN <= 24, "within the circle pool: " + maxN);
+  assert.ok(spread > wide * 0.75, "it runs out to the far side");
+  assert.equal(L.meltDisc(0, cx, cy, R, edgeAt(0), floor, wide).drops.length, 1, "nothing at rest but the disc");
+  assert.equal(L.meltDisc(1, cx, cy, R, edgeAt(1), floor, wide).drops.length, 0, "nothing left at the end");
+});
+
+test("MOVES: every node moves with the scroll and comes back exactly to where it was", () => {
+  const M = P.MOVES, tx0 = { o: 1, y: 0 }, tx1 = { o: 0, y: -10 };
+  const still = (t) => (t.x || 0) === 0 && (t.y || 0) === 0 && (t.s == null || t.s === 1) && (t.r || 0) === 0;
+  for (const f of [M.ring, M.num, M.wm, M.word(0), M.word(2)]) {
+    const a = f(0, tx0); assert.ok(still(a) && (a.o == null || a.o === 1), "at rest");
+    const z = f(1, tx1); assert.ok(z.o === 0, "gone once covered");
+    assert.ok(!still(f(0.25, { o: 0.3, y: -6 })), "moving in the middle");
+  }
+  assert.ok(M.word(2)(0.1).o > M.word(0)(0.1).o, "the words leave one after another");
+  assert.ok(M.ring(1, tx1).s < 1 && M.ring(1, tx1).s > 0.8, "the ring shrinks a little, never grows");
+  assert.deepEqual(M.logo(0), { r: 0 }); assert.ok(M.logo(1).r > 180, "the mark turns");
+  assert.ok(still(M.icon(90)(0)) && M.icon(90)(1).r === 90 && M.icon(90)(1).s < 1);
+});
+
 test("titleShift: the bar's title moves to the middle of the buttons' row", () => {
   assert.equal(P.titleShift({ y: 4, h: 21 }, { y: 0, h: 44 }), 8);
   assert.equal(P.titleShift(null, { y: 0, h: 44 }), 0);
@@ -160,6 +195,7 @@ test("wiring: files load from index.html; home keeps its own markup and only get
   assert.match(prep, /'<div class="pn-body pn-home" id="pnHome">'/);
   const lq = read("prep-lqh.js");
   assert.ok(!/innerHTML|insertAdjacentHTML/.test(lq), "the adapter writes no markup into the screen");
+  assert.match(lq, /base: "rotate\(-90deg\)"/, "the ring keeps its own rotation while it moves");
   const eng = read("liquid-header.js");
   assert.match(eng, /prefers-reduced-motion: reduce/);
   assert.match(eng, /smd_liquid_header/);
@@ -172,9 +208,11 @@ test("wiring: files load from index.html; home keeps its own markup and only get
   assert.ok(!/—/.test(lq.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "no em-dash in prep-lqh.js strings");
   const css = read("liquid-header.css");
   assert.match(css, /\.lqh-rm \.lqh-goo \{ display: none; \}/);
-  // The goo is the ring disc's own colour and strength (prep.css .rt: card colour at 55%); no colour of its own.
-  assert.match(css, /\.lqh-goo circle, \.pn-root \.pl-ring > \.lqh-goo rect \{ fill: var\(--pn-card\); \}/);
-  assert.match(css, /\.lqh-goo-svg \{ opacity: \.55; \}/);
+  // The goo is the ring disc's own colour (prep.css .rt is the card colour) drawn as clear liquid; no colour of its own.
+  assert.match(css, /\.lqh-goo circle, \.pn-root \.lqh-hero > \.lqh-goo rect \{ fill: var\(--pn-card\); \}/);
+  assert.match(css, /--lqh-rim: color-mix\(in srgb, var\(--pn-text\)/);
+  assert.match(eng, /feSpecularLighting/); assert.match(eng, /operator="erode"/);
+  assert.match(eng, /flood-color: var\(--lqh-rim, /, "the rim falls back to a colour when the screen sets none");
   assert.match(read("prep.css"), /\.pl-orb \.pl-ring \.rt \{ fill: color-mix\(in srgb, var\(--pn-card\) 55%, transparent\)/);
   assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(/i.test(css), "no colour of its own in liquid-header.css");
   assert.ok(!/font-|background:|border-radius|padding|margin/.test(css), "no restyling of the screen");

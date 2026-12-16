@@ -17,10 +17,10 @@
 .lqh-rm .lqh-goo { display: none; }
 
 /* ---------------- PrepNucleus home (prep-lqh.js) ---------------- */
-/* The surface that melts is the progress ring's own frosted disc (prep.css .pl-orb .pl-ring .rt: the card colour at 55%).
- * The goo is drawn in that same colour at that same strength, and takes over from the disc while it melts. */
-.pn-root .pl-ring > .lqh-goo { z-index: 0; }
-.pn-root .pl-ring > .lqh-goo .lqh-goo-svg { opacity: .55; }
-.pn-root .pl-ring > .lqh-goo circle, .pn-root .pl-ring > .lqh-goo rect { fill: var(--pn-card); }
-.pn-root .lqh-melt .pl-orb .pl-ring .rt { fill: transparent; }
-.pn-root .lqh-hero .pl-ring > svg:not(.lqh-goo-svg), .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs { will-change: opacity; }
+/* The goo covers the top section, under its own content (the ring, the words). It is drawn as clear liquid: the ring
+ * disc's own colour (prep.css .pl-orb .pl-ring .rt is the card colour) at low strength, with a thin rim in the screen's
+ * text colour and a white highlight (liquid-header.js glassFx). At rest it is hidden and the disc is drawn as always. */
+.pn-root .lqh-hero > .lqh-goo { z-index: -1; }
+.pn-root .lqh-hero > .lqh-goo circle, .pn-root .lqh-hero > .lqh-goo rect { fill: var(--pn-card); }
+.pn-root { --lqh-rim: color-mix(in srgb, var(--pn-text) 26%, transparent); }
+.pn-root .lqh-hero .pl-ring > svg, .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs > * { will-change: transform, opacity; }

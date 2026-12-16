@@ -40,7 +40,8 @@
     rangeMin: 140, rangeMax: 200,          // the header's collapse is spread over the sheet's travel, held to 140-200 px
     goo: { blur: 8, mul: 20, off: -8, res: 0.5, pad: 64 },
     textFade: 0.32,                        // card text gone by this much melt
-    barBgFrom: 0.72,                       // the bar's own background fades in over the last 28% of the collapse
+    barBgFrom: 0.72,
+    glass: { body: 0.3, rim: 1.5, soft: 3, depth: 5, shine: 0.85, tight: 22, light: 48 },   // clear liquid look (glassFx)                       // the bar's own background fades in over the last 28% of the collapse
     settle: { stiffness: 300, damping: 32, idleMs: 110, flick: 180 },
     radius: 24                             // fallback corner radius; the card's own CSS border-radius wins (each module's style)
   };
@@ -113,7 +114,7 @@
    *   0.35-0.80  three teardrops bud off the belly and fall to the content's edge (which then covers them)
    *   0.65-1.00  what is left of disc and belly shrinks to nothing */
   var DISC_TEARS = [[-0.42, 12, 0.36], [0.04, 15, 0.42], [0.46, 11, 0.5]];       // x / R, r, start
-  function meltDisc(u, cx, cy, R, sl, floor) {
+  function meltDisc(u, cx, cy, R, sl, floor, wide) {
     u = clamp(u, 0, 1);
     var out = { body: null, drops: [], text: { o: 1 - seg(u, 0, TUNE.textFade), y: -10 * seg(u, 0, TUNE.textFade) } };
     var lim = Math.min(sl == null ? 1e9 : sl + 12, floor == null ? 1e9 : floor);   // nothing falls past the content's edge
@@ -133,8 +134,19 @@
       var tr = 8 * hump(u, 0.4, 0.78);
       if (tr > 0.5) out.drops.push([cx + k * R * 0.86, Math.min(cy + R * 0.9 + 36 * seg(u, 0.44, 0.8), lim - tr), tr]);
     }
+    // The film (owner, 2026-12-16: "more liquidy"): what reaches the content's top edge spreads along it as a thin,
+    // rippling bead of liquid, runs out to the far side and thins away. It sits on the edge, never over the content.
+    if (wide && sl != null) {
+      var fl = seg(u, 0.26, 0.5) * (1 - seg(u, 0.8, 1)), run = seg(u, 0.26, 0.82), n = FILM;
+      for (var f = 0; f < n && fl > 0; f++) {
+        var fk = f / (n - 1), x = cx - R * 0.5 + (wide - cx + R * 0.5) * fk * run;
+        var fr = (15 - 5 * fk) * fl * (0.86 + 0.14 * Math.sin(f * 1.9 + u * 11)) * (1 - seg(fk, run * 0.82, run + 0.02) * 0.6);
+        if (fr > 0.5 && x - fr > -TUNE.goo.pad && x + fr < wide + TUNE.goo.pad) out.drops.push([x, Math.min(sl, floor == null ? 1e9 : floor) - fr * (0.42 - 0.18 * Math.sin(fk * 7 + u * 15)), fr]);
+      }
+    }
     return out;
   }
+  var FILM = 12;
 
   // Where a released, quiet scroll should settle: the nearer end, or the end a flick was heading for. end: the
   // collapsed rest position (the sheet against the pinned bar); past it the list scrolls freely.
@@ -152,9 +164,31 @@
   function on() { try { return localStorage.getItem("smd_liquid_header") !== "0"; } catch (e) { return true; } }
   function reduced() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
   function f2(x) { return Math.round(x * 100) / 100; }
+  // One transform string from { x, y, s, r (degrees) }, then a node's own base transform (e.g. a ring's rotate).
+  function tf(t, base) {
+    return "translate3d(" + f2(t.x || 0) + "px," + f2(t.y || 0) + "px,0) scale(" + (Math.round((t.s == null ? 1 : t.s) * 10000) / 10000) + ")" + (t.r ? " rotate(" + f2(t.r) + "deg)" : "") + (base ? " " + base : "");
+  }
 
   /* The goo layer: one SVG, a filter, a body rect and a pool of circles (r = 1, placed by transform). */
-  function buildGoo(host, W, H, R) {
+  var POOL = 24;
+  /* Glass (owner, 2026-12-16: "more transparent liquid"): the goo shape "g" is drawn as clear liquid, not as paint. Its
+   * body is the fill at a low strength (TUNE.glass.body), a thin darker rim gives it an edge you can see on a light
+   * background, and a specular highlight (light from the top left) gives it a wet, rounded shine. The rim colour is the
+   * CSS variable --lqh-rim on the screen (each screen's own token), with a neutral fallback. */
+  function glassFx() {
+    var g = TUNE.glass;
+    return '<feColorMatrix in="g" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + g.body + ' 0" result="body"/>' +
+      '<feMorphology in="g" operator="erode" radius="' + g.rim + '" result="ero"/>' +
+      '<feComposite in="g" in2="ero" operator="out" result="ring"/>' +
+      '<feFlood style="flood-color: var(--lqh-rim, rgba(20, 40, 70, .28))" result="rc"/>' +
+      '<feComposite in="rc" in2="ring" operator="in" result="rim"/>' +
+      '<feGaussianBlur in="g" stdDeviation="' + g.soft + '" result="gs"/>' +
+      '<feSpecularLighting in="gs" surfaceScale="' + g.depth + '" specularConstant="' + g.shine + '" specularExponent="' + g.tight + '" lighting-color="#fff" result="sp">' +
+      '<feDistantLight azimuth="235" elevation="' + g.light + '"/></feSpecularLighting>' +
+      '<feComposite in="sp" in2="g" operator="in" result="hi"/>' +
+      '<feMerge><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="hi"/></feMerge>';
+  }
+  function buildGoo(host, W, H, R, glass) {
     var P = TUNE.goo.pad, res = TUNE.goo.res, id = "lqhGoo" + (++uid);
     var vw = W + 2 * P, vh = H + 2 * P;
     var svg = D.createElementNS(SVGNS, "svg");
@@ -168,10 +202,10 @@
     svg.style.transform = "scale(" + (1 / res) + ")";
     svg.innerHTML = '<defs><filter id="' + id + '" filterUnits="userSpaceOnUse" x="' + (-P) + '" y="' + (-P) + '" width="' + vw + '" height="' + vh + '" color-interpolation-filters="sRGB">' +
       '<feGaussianBlur in="SourceGraphic" stdDeviation="' + TUNE.goo.blur + '" result="b"/>' +
-      '<feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + TUNE.goo.mul + " " + TUNE.goo.off + '"/></filter></defs>' +
+      '<feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + TUNE.goo.mul + " " + TUNE.goo.off + '"' + (glass ? ' result="g"/>' + glassFx() : "/>") + "</filter></defs>" +
       '<g filter="url(#' + id + ')"><rect class="lqh-goo-body" x="0" y="0" width="' + W + '" height="' + H + '" rx="' + (R || TUNE.radius) + '"/></g>';
     var g = svg.querySelector("g"), body = svg.querySelector("rect"), pool = [];
-    for (var i = 0; i < 16; i++) {
+    for (var i = 0; i < POOL; i++) {
       var c = D.createElementNS(SVGNS, "circle");
       c.setAttribute("cx", "0"); c.setAttribute("cy", "0"); c.setAttribute("r", "1");
       c.setAttribute("transform", "scale(0)");
@@ -195,7 +229,10 @@
    *   morphs: [{ el, ph, s1 }] a node laid out compact with a placeholder where it sits expanded (a new header), or
    *           [{ el, to: fn -> { x, y, s, o } }] a node laid out where it already is, moved to its compact place (an
    *           existing screen's own bar, owner 2026-12-16: "add this effect to existing screens without changing them").
-   *   heroIn: the node or nodes that fade early (the hero's text); { el, still: true } fades without moving.
+   *           [{ el, at: fn(e, p) -> { x, y, s, r, o } }] any node of the bar moved with the collapse (base: its own transform).
+   *   heroIn: the node or nodes that fade early (the hero's text); { el, still: true } fades without moving;
+   *           { el, move: fn(u, text) -> { x, y, s, r, o }, base } moves its own way with the melt (staggered words).
+   *   glass:  true draws the goo as clear liquid (glassFx); film: true lets the disc's liquid run along the content's edge.
    *   disc:   { r: fraction of the goo box's half width } melts a round surface (meltDisc) instead of a card.
    *   sheetMin: false leaves the next content's height alone (an existing screen that is long enough already). */
   function attach(o) {
@@ -203,7 +240,7 @@
     if (!sc || !bar || !sheet) return null;
     var S = { range: 0, end: 0, melt: 1, heroTop: 0, barH: 0, p: -1, u: -1, raf: 0, touching: false, idle: 0, stop: null, rm: reduced(),
               trk: G.SMD_SPRING && G.SMD_SPRING.tracker ? G.SMD_SPRING.tracker() : null, goo: null, dead: false, frames: 0 };
-    var morphs = (o.morphs || []).filter(function (m) { return m && m.el && (m.ph || m.to); });
+    var morphs = (o.morphs || []).filter(function (m) { return m && m.el && (m.ph || m.to || m.at); });
     var heroIn = o.heroIn || (hero && hero.querySelector(".lqh-hero-in"));
     // A fade is a node (fades and lifts) or { el, still: true } (fades only: a node whose own transform must stay, like
     // a ring's rotated svg).
@@ -222,7 +259,7 @@
       if (G.getComputedStyle(sc).position === "static") sc.style.position = "relative";   // offsets inside it start at its edge
       var R = bar.offsetParent;
       morphs.forEach(function (m) {
-        if (m.to) { m.t = m.to() || {}; m.el.style.transformOrigin = m.origin || "0 0"; return; }
+        if (m.to || m.at) { m.t = m.to ? m.to() || {} : null; m.el.style.transformOrigin = m.origin || "0 0"; return; }
         var c = off(m.el, R), ph = off(m.ph, R);
         m.dx = ph.x - c.x; m.dy = ph.y - c.y;               // the placeholder's place at scrollTop 0, from the compact place
         m.el.style.transformOrigin = m.origin || "0 0";
@@ -243,9 +280,13 @@
       // The list must be able to travel the whole range even when it is short.
       if (o.sheetMin !== false) sheet.style.minHeight = Math.ceil(sc.clientHeight - S.barH + 1) + "px";
       if (o.disc && gooHost && hero) {
-        var gw = gooHost.offsetWidth, gh = gooHost.offsetHeight;
-        S.disc = { cx: gw / 2, cy: gh / 2, R: gw / 2 * (o.disc.r || 1), top: off(gooHost, hero).y, H: gh };
-        if (!S.rm && (!S.goo || S.goo.W !== gw || S.goo.H !== gh || !S.goo.svg.isConnected)) S.goo = buildGoo(gooHost, gw, gh, 1);
+        var gw = gooHost.offsetWidth, gh = gooHost.offsetHeight, go = off(gooHost, hero), de = o.disc.el, dc;
+        // The disc is the goo box's own middle, or (disc.el) a round element anywhere in the hero: then the goo box can
+        // be the whole hero, so the liquid has room to run along the content's edge.
+        if (de) { var eo = off(de, hero); dc = { x: eo.x - go.x + de.offsetWidth / 2, y: eo.y - go.y + de.offsetHeight / 2, w: de.offsetWidth }; }
+        else dc = { x: gw / 2, y: gh / 2, w: gw };
+        S.disc = { cx: dc.x, cy: dc.y, R: dc.w / 2 * (o.disc.r || 1), top: go.y, H: gh, W: gw };
+        if (!S.rm && (!S.goo || S.goo.W !== gw || S.goo.H !== gh || !S.goo.svg.isConnected)) S.goo = buildGoo(gooHost, gw, gh, 1, !!o.glass);
       } else if (gooHost && hero && !S.rm) {
         var W = Math.round(hero.offsetWidth), H = Math.round(hero.offsetHeight), R = 0;
         try { R = parseFloat(G.getComputedStyle(hero).borderTopLeftRadius) || 0; } catch (e) {}
@@ -266,11 +307,14 @@
         var e = ease(p);
         for (var i = 0; i < morphs.length; i++) {
           var mi = morphs[i], t;
-          if (mi.t) {
+          if (mi.at) {
+            t = mi.at(e, p) || {};
+            if (t.o != null) mi.el.style.opacity = String(f2(t.o));
+          } else if (mi.t) {
             t = { x: lerp(0, mi.t.x || 0, e), y: lerp(0, mi.t.y || 0, e), s: lerp(1, mi.t.s == null ? 1 : mi.t.s, e) };
             if (mi.t.o != null) mi.el.style.opacity = String(f2(lerp(1, mi.t.o, ss(p / 0.6))));
           } else t = morphAt(mi, e);
-          mi.el.style.transform = "translate3d(" + f2(t.x) + "px," + f2(t.y) + "px,0) scale(" + (Math.round(t.s * 10000) / 10000) + ")";
+          mi.el.style.transform = tf(t, mi.base);
         }
         if (barBg) barBg.style.opacity = String(f2(ss((p - TUNE.barBgFrom) / (1 - TUNE.barBgFrom))));
         var pinned = p > 0.985;
@@ -281,9 +325,13 @@
         if (S.rm) {
           hero.style.opacity = String(f2(1 - ss(u / 0.7)));
         } else {
-          var dk = S.disc, m = dk ? meltDisc(u, dk.cx, dk.cy, dk.R, sl - dk.top, dk.H + TUNE.goo.pad - 2) : melt(u, hero.offsetWidth, H, sl);
+          var dk = S.disc, m = dk ? meltDisc(u, dk.cx, dk.cy, dk.R, sl - dk.top, dk.H + TUNE.goo.pad - 2, o.film ? dk.W : 0) : melt(u, hero.offsetWidth, H, sl);
           if (S.goo) drawGoo(S.goo, m);
-          for (var fi = 0; fi < fades.length; fi++) { var fe = fades[fi]; fe.el.style.opacity = String(f2(m.text.o)); if (!fe.still) fe.el.style.transform = "translate3d(0," + f2(m.text.y) + "px,0)"; }
+          for (var fi = 0; fi < fades.length; fi++) {
+            var fe = fades[fi], mv = fe.move ? fe.move(u, m.text) || {} : { y: m.text.y, o: m.text.o };
+            fe.el.style.opacity = String(f2(mv.o == null ? m.text.o : mv.o));
+            if (!fe.still || fe.move) fe.el.style.transform = tf(mv, fe.base);
+          }
         }
         var melting = u > 0;
         if (melting !== S.melting) { S.melting = melting; hero.classList.toggle("lqh-melt", melting); }
