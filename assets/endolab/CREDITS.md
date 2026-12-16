@@ -1,6 +1,6 @@
 # Endoscopy Lab mucosa tiles: Reference
 
-The tiles in this folder (sq_albedo, sq_height, sq_palisade, ga_albedo, ga_height) are made from crops of real
+The tiles sq_albedo, sq_height, ga_albedo and ga_height are made from crops of real
 endoscopy photographs in the HyperKvasir dataset (Z-line class), de-lit and made seamless by texture synthesis.
 No patient text, dates or device marks are in any tile.
 
@@ -10,8 +10,9 @@ No patient text, dates or device marks are in any tile.
   dataset for gastrointestinal endoscopy. Sci Data 2020;7:283. doi:10.1038/s41597-020-00622-y
 - Source images used for each tile are listed in SOURCES.json.
 
-The newer squamous tiles (`tex-sq-albedo.jpg`, `tex-sq-height.jpg`) are quilted seamlessly from clean squamous mucosa
-crops in HyperKvasir (`z-line` class, CC BY 4.0). The newer gastric tiles (`tex-ga-albedo.jpg`, `tex-ga-height.jpg`)
+The squamous tiles (`tex-sq-albedo.jpg`, `tex-sq-height.jpg`) and the palisade tile (`sq_palisade.jpg`) are AI-generated
+teaching textures made with Google Gemini from text prompts, not real patients; their colour is matched to the earlier
+HyperKvasir tiles. The newer gastric tiles (`tex-ga-albedo.jpg`, `tex-ga-height.jpg`)
 are quilted seamlessly from clean gastric mucosa crops in GastroHUN:
 
 - Dataset: GastroHUN, an Endoscopy Dataset of Complete Systematic Screening Protocol for the Stomach.

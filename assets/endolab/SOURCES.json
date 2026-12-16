@@ -3,7 +3,39 @@
  "link": "https://osf.io/mh9sj",
  "licence": "CC BY 4.0",
  "tiles": {
-  "sq_albedo.jpg, sq_height.jpg, sq_palisade.jpg, ga_albedo.jpg, ga_height.jpg": {
+  "zline_band.jpg": {
+   "method": "unwrapped round the lumen centre (depth by the simulator projection law), de-lit, colour-matched at its edges",
+   "images": [
+    "7cc3ee96-b198-4553-ac3e-13b5846147df.jpg"
+   ]
+  },
+  "zline_band_2.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "506bde00-a1e4-4217-982a-59f41d20742f.jpg"
+   ]
+  },
+  "zline_band_3.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
+   ]
+  },
+  "tex-sq-albedo.jpg, tex-sq-height.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt with HyperKvasir frames as style reference; not a real patient",
+   "method": "corner mark patched, wrap seams feathered, rotated so folds run along the tube, colour matched to the earlier HyperKvasir tile, high-passed height"
+  },
+  "tex-ga-albedo.jpg, tex-ga-height.jpg": {
+   "dataset": "GastroHUN, Labeled Images (patient 102)",
+   "link": "https://doi.org/10.6084/m9.figshare.27308133",
+   "licence": "CC BY 4.0",
+   "method": "clean areae gastricae crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
+   "images": [
+    "102/1f744659-ffc0-4089-abeb-bdaa756c8293.jpg",
+    "102/b0d1a2c4-a833-46b9-88ab-bebd78787092.jpg"
+   ]
+  },
+  "sq_albedo.jpg, sq_height.jpg, ga_albedo.jpg, ga_height.jpg": {
    "method": "crops of the images below, de-lit, quilted seamless (made by the agy worker), then high-passed and recoloured",
    "images": [
     "155b1fef-e8fc-463b-8908-3de2997d094f.jpg",
@@ -25,42 +57,9 @@
     "fdf96b04-09fd-485c-8a96-bf8807ef75f0.jpg"
    ]
   },
-  "zline_band.jpg": {
-   "method": "unwrapped round the lumen centre (depth by the simulator projection law), de-lit, colour-matched at its edges",
-   "images": [
-    "7cc3ee96-b198-4553-ac3e-13b5846147df.jpg"
-   ]
-  },
-  "zline_band_2.jpg": {
-   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
-   "images": [
-    "506bde00-a1e4-4217-982a-59f41d20742f.jpg"
-   ]
-  },
-  "zline_band_3.jpg": {
-   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
-   "images": [
-    "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
-   ]
-  },
-  "tex-sq-albedo.jpg, tex-sq-height.jpg": {
-   "dataset": "HyperKvasir labelled images, upper-gi-tract/anatomical-landmarks/z-line",
-   "link": "https://osf.io/mh9sj",
-   "licence": "CC BY 4.0",
-   "method": "clean squamous vessel crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
-   "images": [
-    "01a69add-68c3-4898-b08d-950b10f1af3d.jpg"
-   ]
-  },
-  "tex-ga-albedo.jpg, tex-ga-height.jpg": {
-   "dataset": "GastroHUN, Labeled Images (patient 102)",
-   "link": "https://doi.org/10.6084/m9.figshare.27308133",
-   "licence": "CC BY 4.0",
-   "method": "clean areae gastricae crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
-   "images": [
-    "102/1f744659-ffc0-4089-abeb-bdaa756c8293.jpg",
-    "102/b0d1a2c4-a833-46b9-88ab-bebd78787092.jpg"
-   ]
+  "sq_palisade.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt; not a real patient",
+   "method": "corner mark patched, wrap seams feathered, colour matched to the earlier HyperKvasir tile"
   }
  },
  "photos": {
