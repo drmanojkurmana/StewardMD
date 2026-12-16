@@ -155,6 +155,10 @@ async function assertLegendCredit(page, figSel, imgSel, label, opts = {}) {
 const BANK_CLIENT_STUB = `
   window.PREP_BANK_CLIENT = {
     ensureSession: function () { return Promise.resolve(true); },
+    getSession: function () { return Promise.resolve({ sessionId: "s1" }); },
+    mediaHosts: function () { return [String(window.SMD_API_BASE || "")]; },
+    mediaHostFailed: function () {},
+    clearSession: function () {},
     signImageUrl: function (u) { return u; },
     isGatedPath: function (p) { return !/^(?:health|status)/.test(String(p || "")); }
   };
