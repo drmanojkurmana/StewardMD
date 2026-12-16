@@ -629,7 +629,7 @@
     var apis = [
       window.ATLAS && window.ATLAS.close,
     window.DX && window.DX.close, window.ELYTE && window.ELYTE.close,
-      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close, window.ENDOLAB && window.ENDOLAB.close,
+      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close, window.ENDOLAB && window.ENDOLAB.close, window.ENDOREPORT && window.ENDOREPORT.close,
       window.MEDDB && window.MEDDB.close, window.SB && window.SB.closeRef,
       window.SB && window.SB.close, window.ABG && window.ABG.close,
       window.closeCalc, window.closeMyCases, window.closeSearch

@@ -751,16 +751,17 @@
       self._removeWhisperSubs();
       var done = false;
       function fail(code) { if (done || !current()) return; done = true; self._removeWhisperSubs(); try { if (W.cancel) W.cancel(); } catch (e) {} if (opts.onError) opts.onError(code || "transcription-failure"); }
-      function finalText(txt) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : "")); }
+      // The whole event goes along as a second argument, so a build that reports speech times can pass them on.
+      function finalText(txt, d) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : ""), d || {}); }
 
       self._wSubs = [];
       function on(ev, fn) { try { self._wSubs.push(W.addListener(ev, function (d) { if (current()) fn(d || {}); })); } catch (e) {} }
       on("whisperState", function (d) { if (opts.onStateChange) opts.onStateChange(d.state); });
       on("whisperPartial", function (d) { if (opts.onPartial && d.text != null) opts.onPartial(String(d.text)); });
-      on("whisperFinal", function (d) { finalText(d.text); });
+      on("whisperFinal", function (d) { finalText(d.text, d); });
       // CONTINUOUS CAPTURE (opt-in): a segment transcribed mid-recording by flushWhisper(). The mic
       // is still open and more segments follow, so this must NOT set `done` the way finalText does.
-      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text)); });
+      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text), d); });
       on("whisperError", function (d) { fail(d.code || "transcription-failure"); });
       on("whisperDownloadProgress", function (d) { if (opts.onDownloadProgress) opts.onDownloadProgress(Number(d.progress) || 0); });
 

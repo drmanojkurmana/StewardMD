@@ -13161,3 +13161,14 @@ every surface opaque, search sticky at the top, one row system with values on th
 own group and ask before turning off. Admin tools (AI Control Center, Hospital requests, Mail) moved out of the sidebar into
 Settings > Admin, shown only to owner accounts (same isOwner check as before; the server re-checks). Sidebar is one list.
 Voice models no longer say PrepNucleus or show red "Not installed". See modules/Settings.md.
+
+## 2026-12-16 - Endoscopy Clinical Reporting, validation build (owner: "Build a separate, fully functional Clinical Reporting module ... Do not enable clinical use until physical-device testing and clinical validation are completed")
+A separate module (endoreport-*.js), reached from a card in the Endoscopy Lab hub that shows only when smd_endoreport is on; the
+simulator is unchanged. Every flag defaults off and CLINICAL_VALIDATED is a code constant (false), so no device setting can claim
+validation; screens, PDF pages and signatures say "not for clinical use". Decisions: no automatic photo choice without measured
+speech timing (Whisper gives text only today; the clinician picks from recent views); automatic links are proposals; no voice
+signing; signing needs the app lock, a ticked patient check and a preview of the current revision; reports are encrypted per case
+with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tagged findings (route off unless ENDOREPORT_AI=1,
+refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
+build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
+nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
