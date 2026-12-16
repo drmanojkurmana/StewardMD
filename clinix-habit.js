@@ -249,16 +249,18 @@
     lastCtx = ctx;
     var s = load(), its = items(ctx), done = its.filter(function (x) { return x.done; }).length, sk = ST() ? ST().streak() : 0;
     var q = queueOf(ctx), learnt = q.filter(function (id) { return own(s.learnt, id); }).length;
-    var h = '<section class="cx-sec cxh-today" aria-label="Today in CliniX">' +
+    // The wrap is the .cx-scroll child: on iPad (>= 700px) clinix.css centres every .cx-scroll child with margin auto, which
+    // would wipe a margin set on the card itself and run it to the screen edges. The wrap takes that rule; the card keeps its inset.
+    var h = '<div class="cxh-wrap"><section class="cxh-today" aria-label="Today in CliniX">' +
       '<div class="cxh-top"><div class="cxh-streak' + (sk ? " cxh-streak--on" : "") + '">' + ctx.ic("local_fire_department") +
-      "<span><b>" + sk + "</b> day streak</span></div>" + weekHtml(ctx) + "</div>" +
+      (sk ? "<span><b>" + sk + "</b> day streak</span></div>" : "<span>Start a streak today</span></div>") + weekHtml(ctx) + "</div>" +
       '<div class="cxh-head"><span class="cxh-h">Today</span><span class="cxh-count">' + done + " of " + its.length + " done</span></div>" +
       '<div class="cxh-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + its.length + '" aria-valuenow="' + done + '"><i style="width:' + (its.length ? Math.round(done / its.length * 100) : 0) + '%"></i></div>' +
       '<div class="cxh-items">' + its.map(function (it, i) { return itemHtml(ctx, it, i + 1); }).join("") + "</div>" +
       '<button type="button" class="cxh-plan" data-act="cx-h-plan">' + ctx.ic(s.plan ? "event_note" : "add_task") +
       '<span class="cxh-plan-t">' + (s.plan ? "Your plan: " + learnt + " of " + q.length + " topics learnt" : "Make your study plan") + "</span>" +
       '<span class="cxh-plan-s">' + (s.plan ? planLine(ctx, s, q) : "Pick your exam, minutes a day and systems. Get a daily reminder.") + "</span>" + ctx.ic("chevron_right") + "</button>" +
-      "</section>";
+      "</section></div>";
     G.setTimeout(function () { refresh(ctx); }, 0);
     return h;
   }
@@ -453,7 +455,7 @@
     cssDone = true;
     if (G.document.querySelector('link[href^="/clinix-habit.css"]')) return;
     var l = G.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/clinix-habit.css?v=cxh1";
+    l.rel = "stylesheet"; l.href = "/clinix-habit.css?v=cxh3";
     G.document.head.appendChild(l);
   }
 
