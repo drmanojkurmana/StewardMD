@@ -259,3 +259,9 @@ test("findFigures: a page that reads fine never costs a render call", async () =
     assert.equal(r.length, 1); assert.equal(posts, 0);
   } finally { global.fetch = realFetch; }
 });
+
+test("a figure page must match most of the topic, not one word of it (owner 2026-12-17)", () => {
+  const page = (t) => "<title>" + t + "</title><figure><img src=\"https://x.org/fig1.jpg\" alt=\"Figure 1. Management algorithm\"></figure>";
+  assert.equal(pickFigure(page("Community health worker programme"), "https://x.org/a", "community acquired pneumonia"), null);
+  assert.ok(pickFigure(page("Community-acquired pneumonia in adults"), "https://x.org/a", "community acquired pneumonia"));
+});

@@ -142,6 +142,13 @@
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
+  /** Every stored name of the same disease ("cap" -> "pneumonia", "community acquired pneumonia", ...). */
+  function aliases(name) {
+    var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
+    for (k in _protos || {}) if (p && _protos[k] === p) { out.push(k); if (!n && _names && _names[k]) n = _names[k]; }
+    for (k in _names || {}) if (n && _names[k] === n && out.indexOf(k) < 0) out.push(k);
+    return out;
+  }
   /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
   function topic(history, continues) {
     for (var h = history || [], i = h.length - 1, d; i >= 0; i--) {
@@ -190,7 +197,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);
