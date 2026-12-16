@@ -183,6 +183,7 @@
     try { if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen()) return true; } catch (e) {}
     try { if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) return true; } catch (e) {}
     try { if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) return true; } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) return true; } catch (e) {}
     if (topBackControl()) return true;
     return !!(engineActive() && typeof window._SMD_goBack === "function");
   }
@@ -209,6 +210,7 @@
     try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
     if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; }
     if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) { _last = now; return window.ENDOLAB.back() !== false; } } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) { _last = now; return window.ENDOREPORT.back() !== false; } } catch (e) {}
     // 0b) home's bottom-sheet system (#hvSheet + #hvScrim): the More sheet, the settings sheets,
     // Customize tools, Account. Its rows are `.hv-mi` buttons and it ships NO back/close control, so
     // the BACK_SEL scan below finds nothing inside it and instead clicks a stray match on the home
