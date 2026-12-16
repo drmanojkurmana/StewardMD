@@ -1720,8 +1720,10 @@
       ".smd-sba-pic{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#0F766E}",
       ".smd-sba-ph{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px}",
       ".smd-sba-info{flex:1;min-width:0}",
-      ".smd-sba-name{font-weight:700;font-size:14px;color:var(--ink,#14202b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".smd-sba-email{font-size:12px;color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".smd-sba-name{font-weight:700;font-size:14px;line-height:1.3;color:var(--ink,#14202b);overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}",
+      ".smd-sba-email{font-size:12px;line-height:1.35;color:var(--slate-soft,#5a7184);overflow-wrap:anywhere}",
+      ".smd-sba-hosp{overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}",
+      ".smd-sba-chev{flex:0 0 auto;width:16px;height:16px;margin-left:2px;color:var(--slate-soft,#5a7184);opacity:.7}",
       ".smd-sba-prov{font-size:10.5px;color:#0F766E;font-weight:600;margin-top:1px}",
       ".smd-sba-btn{flex:0 0 auto;border:1px solid var(--line,#d7dee3);background:var(--panel,#fff);color:#0F766E;font-weight:600;font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer}",
       ".smd-sba-btn:active{transform:scale(.96)}",
@@ -13348,15 +13350,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ? '<img class="smd-sba-pic" src="' + smdEsc(a.picture) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=&quot;smd-sba-pic smd-sba-ph&quot;>' + smdEsc(initial) + '</div>\'">'
         : '<div class="smd-sba-pic smd-sba-ph">' + smdEsc(initial) + '</div>';
       // Your photo + name is the way into the profile — tapping your own face should show you
-      // your account, not be decoration. One button wraps the photo and the identity lines; Sign
-      // out stays a separate control beside it.
+      // your account, not be decoration. One button wraps the photo and the identity lines.
+      // Owner 2026-12-16: the Sign out button beside it cut the name to "Manoj Kuma..." and the email
+      // in half. The identity now gets the full width (name up to two lines, email wraps); Sign out
+      // lives in the profile this card opens.
       box.innerHTML = '<button id="smdSbProfile" type="button" aria-label="Open your profile" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit">' + pic +
         '<span class="smd-sba-info"><span class="smd-sba-name" style="display:block">' + smdEsc(a.name || "Signed in") + '</span>' +
         '<span class="smd-sba-email" style="display:block">' + smdEsc(a.email) + '</span>' +
         '<span class="smd-sba-prov" style="display:block">' + acctProviderLabel(a, false) + ' · View profile</span>' +
-        ((a.hospital || a.hospitalName) ? '<span class="smd-sba-hosp" style="display:block;font:600 11.5px var(--sans,system-ui);color:var(--teal,#0e6e63);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + smdEsc(a.hospital || a.hospitalName) + '</span>' : '') +
-        '</span></button>' +
-        '<button class="smd-sba-btn" id="smdSbSignOut" type="button">Sign out</button>';
+        ((a.hospital || a.hospitalName) ? '<span class="smd-sba-hosp" style="display:block;font:600 11.5px var(--sans,system-ui);color:var(--teal,#0e6e63);margin-top:2px">' + smdEsc(a.hospital || a.hospitalName) + '</span>' : '') +
+        '</span><svg class="smd-sba-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     } else {
       box.innerHTML = '<div class="smd-sba-pic smd-sba-ph">?</div>' +
         '<div class="smd-sba-info"><div class="smd-sba-name">Not signed in</div>' +

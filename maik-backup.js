@@ -254,7 +254,7 @@
   function line() {
     var st = API.status();
     if (!st.signedIn) return "Sign in to keep an encrypted copy of your latest 10 MaiK conversations.";
-    if (!st.on) return "Off. MaiK conversations stay only on this phone. On: your latest 10 are kept encrypted on the StewardMD server, so a new phone or a reinstall gets them back.";
+    if (!st.on) return "Off. Conversations stay only on this phone.";
     if (st.busy) return "On. Backing up…";
     if (st.err) return "On. Last backup failed (" + (/HTTP|fetch|Load|network/i.test(st.err) ? "no connection" : st.err) + "). It tries again on its own.";
     if (st.at) return "On. Latest " + st.n + " conversation" + (st.n === 1 ? "" : "s") + ", encrypted. Backed up " + ago(st.at) + ".";

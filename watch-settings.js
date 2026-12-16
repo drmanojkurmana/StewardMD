@@ -313,6 +313,8 @@
     status().then(function (st) { render(bd, st); });
   }
 
-  window.SMD_APPLE_WATCH = { open: open };
+  // status/connLabel/lastSync let Settings show "Connected" and the last sync on its row without opening this page.
+  function lastSync() { try { return parseInt(localStorage.getItem(LS.lastSync) || "0", 10) || 0; } catch (e) { return 0; } }
+  window.SMD_APPLE_WATCH = { open: open, status: status, connLabel: connLabel, lastSync: lastSync };
   if (typeof module !== "undefined" && module.exports) module.exports = { connLabel: connLabel };
 })();
