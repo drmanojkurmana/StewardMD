@@ -93,6 +93,10 @@ has a visible surface, say so to the owner rather than adding one.
 - The bar is kept above the layer: if its z-index is not above 1 (moving background off), the engine sets 2 inline.
 
 ## Other modules (lqh-modules.js, owner 2026-12-16: "Ship it and add this to all supported modules")
+**Now (owner 2026-12-16, after updates 988/989): only KardiQ X and ThoreX home screens, plus PrepNucleus (its own
+file).** His words: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". Taken off: CliniX ("Remove clinix too"), Home, MaiK, OPD
+Queue, Ward list, My Clinic, ResearchMD, PG Logbook, SURGX, SknX, ONCQIS. The notes below describe the mechanism; the
+`open`/`busy`/`keep` options are still in the code but no entry uses them now. Do not add screens back unless he asks.
 `lqh-modules.js` (`window.SMD_LQH_MODULES`) puts the card melt on other modules' home screens through the engine's
 `SMD_LIQUID.content({ scroller, items, top, active })`. No module file is changed and nothing is restyled.
 - **How a screen is found:** each module opens as its own overlay with one scrolling panel. A body `childList` observer
@@ -114,12 +118,13 @@ has a visible surface, say so to the owner rather than adding one.
 - **Off switches:** `smd_liquid_header = "0"` (everything), `smd_liquid_<key> = "0"` per module
   (clinix, kardiox, thorex, pglog, surgx, sknx, oncqis, clinic).
 - **Added after "Do and ship all" (2026-12-16):** Home (`#homeV2`, `.v3-main`, on while `.on`, off while tiles are
-  rearranged: `.reordering`), MaiK (`#maikSheet`, `#maikBody`, on while `.on`; `keep()` protects the last "you" bubble
-  and everything after it, so the message being read never melts; the header is outside the panel and stays), OPD Queue
-  (`#smdQueue`, `.q-canvas`, on while `.on`; it repaints its whole screen every 8 s, so the overlay observer takes the new
-  panel in the same microtask, before paint), Ward list (`#ghisPanel`, `#ghisWard`, on while `.open`), ResearchMD
-  (`#researchMD`, `.rmd-shell-body`, projects list only: `.rmd-shell-brand`). Off keys: home, maik, opd, ward, research.
-  Only PrepNucleus stays out of this file (it has prep-lqh.js).
+  rearranged: `.reordering`), OPD Queue (`#smdQueue`, `.q-canvas`, on while `.on`; it repaints its whole screen every
+  8 s, so the overlay observer takes the new panel in the same microtask, before paint), Ward list (`#ghisPanel`,
+  `#ghisWard`, on while `.open`), ResearchMD (`#researchMD`, `.rmd-shell-body`, projects list only: `.rmd-shell-brand`).
+  Off keys: home, opd, ward, research. Only PrepNucleus stays out of this file (it has prep-lqh.js).
+- **MaiK: removed (owner 2026-12-16, after OTA 989, "Remove ... Liquid melting UI in ask maik").** It was `#maikSheet` /
+  `#maikBody` with the newest question and answer kept out. Do not add it back unless he asks. The test fails if any
+  module entry names MaiK.
 - **Display zoom:** the app zooms the page (`documentElement.style.zoom`, 0.95 on small phones; Home adds its own
   `--smd-home-zoom`). Some engines report rects in zoomed px while layout px are not, so `content()` and
   `stickyHeader()` divide rect distances by `k = panel rect height / panel offsetHeight` (tested at 0.95 and 1.1).

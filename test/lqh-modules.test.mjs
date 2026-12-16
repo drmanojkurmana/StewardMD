@@ -109,12 +109,8 @@ test("every module in the list is a real overlay, panel and home marker in that 
   const win = loadEngine(page);
   const MODS = win.SMD_LQH_MODULES.MODULES;
   const src = {
-    clinix: read("clinix.js") + read("clinix-screens.js"), kardiox: read("kardiox.js") + read("kardiox-screens.js"),
-    thorex: read("thorex.js") + read("thorex-screens.js"), pglog: read("pglog.js") + read("pglog-screens.js"),
-    surgx: read("surgx.js") + read("surgx-screens.js"), sknx: read("sknx.js") + read("sknx-screens.js"),
-    oncqis: read("onco-home.js"), clinic: read("personal-clinic.js"),
-    home: read("home.js") + read("ui-v3.css"), maik: read("home.js"), opd: read("queue.js") + read("queue.css"),
-    ward: read("ghis-ward.js"), research: read("research.js")
+    kardiox: read("kardiox.js") + read("kardiox-screens.js"),
+    thorex: read("thorex.js") + read("thorex-screens.js")
   };
   assert.deepEqual(Array.from(MODS, (m) => m.key).sort(), Object.keys(src).sort());
   for (const m of MODS) {
@@ -126,8 +122,11 @@ test("every module in the list is a real overlay, panel and home marker in that 
     if (m.open) assert.ok(s.includes('classList.add("' + m.open + '")') || s.includes("classList.add('" + m.open + "')"), m.key + " opens with ." + m.open);
     if (m.busy) assert.ok(s.includes(m.busy.slice(1)), m.key + " busy marker " + m.busy);
   }
-  // PrepNucleus has its own (prep-lqh.js).
-  assert.ok(!MODS.some((m) => /smdPrep/.test(m.root)));
+  // Owner 2026-12-16: "Whole app", "Except Prepnucleus", "And where ever it suits". PrepNucleus has its own
+  // (prep-lqh.js); the work screens and lists stay plain.
+  for (const gone of ["clinix", "home", "maik", "opd", "ward", "clinic", "research", "pglog", "surgx", "sknx", "oncqis"])
+    assert.ok(!MODS.some((m) => m.key === gone), gone + " has no melt");
+  assert.ok(!MODS.some((m) => /smdPrep|maik|homeV2|smdQueue|ghisPanel|smdClinic|researchMD|clinixRoot/i.test(m.root + m.scroller)));
 });
 
 test("the sticky header is found and left alone; plain wrappers open up so each card melts by itself", () => {
@@ -217,35 +216,6 @@ test("wiring: loaded after the engine, its own off switch, no module file is cha
   assert.match(body, /maskImage/);
   // The liquid layer's look.
   assert.match(read("liquid-header.css"), /\.lqh-content-goo circle, \.lqh-content-goo rect \{ fill: var\(--lqh-fill, Canvas\); \}/);
-});
-
-test("MaiK: the newest question and everything after it (the answer being read) never melt; older messages do", () => {
-  const page = makePage();
-  const win = loadEngine(page);
-  const { El } = page;
-  const m = win.SMD_LQH_MODULES.MODULES.find((x) => x.key === "maik");
-  const sc = new El("div", { id: "maikBody", box: { x: 0, y: 80, w: 390, h: 700 }, scrollable: true });
-  const wm = new El("img", { cls: "maik-wm", css: { position: "absolute" } });
-  const q1 = new El("div", { cls: "maik-b you" }), a1 = new El("div", { cls: "maik-b ai" });
-  const q2 = new El("div", { cls: "maik-b you" }), acts = new El("div", { cls: "maik-you-acts" }), a2 = new El("div", { cls: "maik-b ai" });
-  sc.append(wm, q1, a1, q2, acts, a2);
-  assert.deepEqual(Array.from(m.keep(sc)), [q2, acts, a2]);
-  // Only answers so far (a restored thread that starts with MaiK): the last one is kept.
-  const sc2 = new El("div", {}); const b1 = new El("div", { cls: "maik-b ai" }), b2 = new El("div", { cls: "maik-b ai" });
-  sc2.append(b1, b2);
-  assert.deepEqual(Array.from(m.keep(sc2)), [b2]);
-  assert.deepEqual(Array.from(m.keep(new El("div", {}))), []);
-});
-
-test("overlays that stay on the page when closed (Ward Sync, MaiK, OPD, Home) only melt while open", () => {
-  const page = makePage();
-  const win = loadEngine(page);
-  const { El } = page;
-  const MODS = win.SMD_LQH_MODULES.MODULES;
-  assert.equal(MODS.find((x) => x.key === "ward").open, "open");
-  for (const k of ["home", "maik", "opd"]) assert.equal(MODS.find((x) => x.key === k).open, "on", k);
-  assert.equal(MODS.find((x) => x.key === "home").busy, ".reordering", "Home stands still while its tiles are rearranged");
-  assert.equal(MODS.find((x) => x.key === "research").home, ".rmd-shell-brand", "ResearchMD: the projects list only");
 });
 
 test("a block that already has its own mask is left alone", () => {
