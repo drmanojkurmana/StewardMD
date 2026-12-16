@@ -185,7 +185,12 @@
         // Antral waves run towards the pylorus; radiating folds converge on it.
         var ap = (t % 7) / 2.6;
         if (ap < 1) { k = gauss(s - (54.5 + ap * 6.6), 0.9); m *= 1 - 0.26 * k; crest = Math.max(crest, k * 0.8); }
-        if (s > 58.6) { k = Math.pow(0.5 + 0.5 * Math.cos(8 * th + 0.2), 6) * smooth((s - 58.6) / 1.6); m *= 1 - 0.13 * k; crest = Math.max(crest, k); }
+        // A few uneven folds that wander and fade out before the ring of the sphincter (eight even ones read as a star).
+        if (s > 58.6) {
+          k = Math.pow(0.5 + 0.5 * Math.cos(3 * th + 0.7 * Math.sin(2 * th + s * 1.3) + 0.9), 5) * (0.55 + 0.45 * Math.sin(5 * th + 1.7))
+            * smooth((s - 58.6) / 1.4) * smooth((61.0 - s) / 0.6);
+          m *= 1 - 0.09 * k; crest = Math.max(crest, k * 0.7);
+        }
       }
       if (s > 60.4 && s < 63.2) {
         // The pylorus opens as each antral wave arrives, then closes.
@@ -841,13 +846,14 @@
     "  float zDamp=1.0-0.85*clamp(wSq*wGa*4.0,0.0,1.0);",
     "  vec3 gNs=(grad*(0.4-0.32*wGa*uReal)*(1.0-0.15*wGa)*zDamp+sign(det)*((dwx*r1+dwy*r2)*(uReal>0.5?0.06*(1.0-0.96*wGa)*(1.0-0.75*max(wDu,0.8*wCo)):0.06)+(dwgx*r1+dwgy*r2)*0.025))*bFade*(1.0-uContact); float gLimS=0.8*abs(det); if(length(gNs)>gLimS) gNs*=gLimS/max(length(gNs),1e-12);",
     "  vec3 Ns=normalize(max(abs(det),1e-10)*N0-gNs);",
+    // Round the pylorus the wall faces the lens: its wet sheen read as white frost there, so it is damped (spec below).
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad*bFade,grad*bFade)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.04);",
     "  float shin0=shin; spec*=aa; shin=mix(24.0,shin,aa);",
-    "  float gaPeak=smoothstep(0.56,0.78,vn(p*3.2+2.1))*(0.35+0.65*smoothstep(0.45,0.72,vn(p*8.0+6.3)));",
+    "  float gaPeak=smoothstep(0.56,0.78,vn(p*3.2+2.1))*(0.35+0.65*smoothstep(0.45,0.72,vn(p*8.0+6.3)))*(1.0-0.8*smoothstep(59.3,60.8,s));",
     "  float gaGlint=clamp(vMat.x*1.35+gaPeak*0.95,0.0,1.0)*(1.0-0.65*clamp(vMat.y,0.0,1.0));",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.85*(1.0-0.7*step(s,15.8)*(1.0-dry)*(1.0-wCo))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=(1.0-0.8*smoothstep(59.3,60.8,s)*(1.0-smoothstep(61.4,62.2,s)))*1.85*(1.0-0.7*step(s,15.8)*(1.0-dry)*(1.0-wCo))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
     "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
     "  vec3 col=vec3(0.0); float hl=0.0;",
