@@ -19,6 +19,8 @@ html body #maikSheet.maik-polished .maik-disc{padding:9px 20px;background:var(--
 html body #maikSheet.maik-polished .maik-disc span{font-size:11px;line-height:1.45;font-weight:400;color:var(--mk-mut)}
 html body #maikSheet.maik-polished .maik-body{padding:22px 20px 64px;gap:18px;overscroll-behavior:contain}
 html body #maikSheet.maik-polished .maik-empty{padding:12px 0;justify-content:center}
+/* The welcome panel leaves with the first question; it used to stay as a blank screen above the chat (owner 2026-12-17). */
+html body #maikSheet .maik-empty:not(#_):has(~ .maik-b){display:none!important}
 html body #maikSheet.maik-polished .maik-hero{align-items:flex-start;margin-bottom:24px}
 html body #maikSheet.maik-polished .maik-hero-logo{padding:0}
 html body #maikSheet.maik-polished .maik-hero-logo img{width:142px;height:auto;max-width:100%}

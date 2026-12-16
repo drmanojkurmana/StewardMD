@@ -74,7 +74,7 @@ test("T58: a tutor turn is never replaced by a passage or given a Source line; a
   const plain = engine({ book: BOOK, text: "- Warfarin is the drug of choice." });
   const rp = await plain.L.answer({ question: "treatment of hypertension" }, { pack: "maik-lite" }, null);
   assert.equal(plain.calls.generate.length, 1);
-  assert.match(rp.text, /^From MaiK's own knowledge \(not in your offline book\):/);
+  assert.match(rp.text, /^From MaiK's own knowledge \(not in the StewardMD Knowledge Base\):/);
   assert.doesNotMatch(rp.text, /reference passage on this topic instead/);
 });
 

@@ -13,7 +13,7 @@
     ["differentials", /\b(?:differentials?|ddx?|dds)\b(?: diagnos[ei]s)?/g],
     ["diagnosis", /\b(?:diagnos(?:is|e|ed|tic|tics)|dx|investigations?|workup|work up|tests?|ix|labs?)\b/g],
     ["features", /\b(?:clinical (?:features|presentation|picture)|features?|symptoms?|signs?|presentation|presents?)\b/g],
-    ["causes", /\b(?:causes?|a?etiology|risk factors?|caused)\b/g],
+    ["causes", /\b(?:causes?|a?etio?lo?gy|risk factors?|caused)\b/g],
     ["red_flags", /\b(?:red flags?|danger signs?|warning signs?)\b/g],
     ["monitoring", /\b(?:monitor(?:ing)?|follow ?up)\b/g]
   ];
@@ -33,12 +33,14 @@
     for (i = 1; i <= a.length; i++) { c = [i]; for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
     return p[b.length];
   }
-  /** {subject, sections[], detail}: what is asked about, and which parts. */
+  var PATH = /\bpatho(?:gen[a-z]*|phys[a-z]*|logy)\b/g;
+  /** {subject, sections[], detail, path}: what is asked about, and which parts. path = how the disease develops, which no card holds. */
   function parse(q) {
-    var s = norm(q), sections = [], detail = false;
+    var s = norm(q), sections = [], detail = false, path = false, t0 = s.replace(PATH, " ");
+    if (t0 !== s) { path = true; s = t0; }
     SECT.forEach(function (x) { var t = s.replace(x[1], " "); if (t !== s) { sections.push(x[0]); s = t; } });
     var d = s.replace(DETAIL, " "); if (d !== s) { detail = true; s = d; }
-    return { subject: s.replace(FILL, " ").replace(/\s+/g, " ").trim(), sections: sections, detail: detail };
+    return { subject: s.replace(FILL, " ").replace(/\s+/g, " ").trim(), sections: sections, detail: detail, path: path };
   }
   /** The stored name a subject means, or null. The whole subject must be a disease name: a word left over means a narrower question.
    *  names = {name: card id}, protos = {name: protocol id}. */
@@ -47,6 +49,10 @@
     function has(k) { return !!(names[k] || protos[k]); }
     if (!subject || subject.length < 2) return null;
     if (has(subject)) return subject;
+    for (var ws = subject.split(" "), n = 1; n < ws.length; n++) {   // one disease named twice: "pneumonia CAP"
+      var a = ws.slice(0, n).join(" "), b = ws.slice(n).join(" ");
+      if ((protos[a] && protos[a] === protos[b]) || (names[a] && names[a] === names[b])) return a;
+    }
     var bare = subject.replace(/^(?:(?:acute|severe|mild|moderate) )+/, "");
     if (bare !== subject && has(bare)) return bare;
     for (var w = 0, more = [" fever", " disease", " infection", " syndrome"]; w < more.length; w++) if (has(bare + more[w])) return bare + more[w];   // "dengue"
@@ -100,7 +106,7 @@
     out.push(ask.sections.length ? "**" + c.n + "**" : ask.detail ? c.s : (/^.*?[a-z)][.](?=\s[A-Z]|$)/.exec(c.s) || [c.s])[0]);
     (ask.sections.length ? want : ["s"].concat(want)).forEach(function (k) { ((c.src || {})[k] || []).forEach(function (s) { if (!seen[s]) { seen[s] = 1; src.push(s); } }); });
     want.forEach(function (k) { out.push("## " + HEAD[k] + "\n" + (k === "treatment" ? treat(c[k]) : c[k].slice(0, cap).map(function (x) { return "- " + lead(x); }).join("\n"))); });
-    if (want.indexOf("treatment") < 0 && !ask.sections.length) out.push("No complete treatment is stored for this condition. Ask for its treatment to search the book.");
+    if (want.indexOf("treatment") < 0 && !ask.sections.length) out.push("No complete treatment is stored for this condition. Ask for its treatment to search the knowledge base.");
     return { text: out.filter(Boolean).join("\n\n"), refs: refs(src) };
   }
   /* Protocol sections by kind. "features"/"causes"/"differentials" are the card's job, so they are not here. */
@@ -156,13 +162,31 @@
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
       if (!key && ask.subject) return null;
+      if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
       if (!key) key = topic(h, continues);
       if (!key) return null;
-      return (P[key] ? getJSON("/kb/clinical-protocols/" + P[key] + ".json").then(function (d) { var t = composeProtocol(d, ask); return t ? { text: t.text, refs: t.refs, id: P[key], name: d.title, protocol: true } : null; }) : Promise.resolve(null)).then(function (r) {
+      // "Causes and treatment": the card gives the parts a protocol does not hold, the protocol always gives the treatment.
+      var own = P[key] ? ask.sections.filter(function (k) { return !KIND[k]; }) : [], mix = own.length && own.length < ask.sections.length;
+      var pAsk = mix ? { sections: ask.sections.filter(function (k) { return !!KIND[k]; }), detail: ask.detail } : ask;
+      return (P[key] ? getJSON("/kb/clinical-protocols/" + P[key] + ".json").then(function (d) {
+        var t = composeProtocol(d, pAsk), id = N[key]; if (!t) return null;
+        var out = { text: t.text, refs: t.refs, id: P[key], name: d.title, protocol: true };
+        if (!mix) return out;
+        for (var k in P) if (!id && P[k] === P[key] && N[k]) id = N[k];
+        return (id ? card(id) : Promise.resolve(null)).then(function (rec) {
+          var c = rec && compose(rec, { sections: own, detail: ask.detail }); if (!c) return null;
+          out.text = "**" + d.title + "**\n\n" + c.text.replace(/^\*\*[^\n]*\n+/, "") + "\n\n" + t.text.replace(/^\*\*[^\n]*\n+/, "");
+          out.refs = c.refs.concat(t.refs.filter(function (x) { return c.refs.indexOf(x) < 0; }));
+          return out;
+        });
+      }) : Promise.resolve(null)).then(function (r) {
         // A protocol that could not be laid out never falls back to the card's treatment.
         var treats = !ask.sections.length || ask.sections.indexOf("treatment") >= 0;
         if (r || !N[key] || (treats && (P[key] || _book.some(function (b) { return N[b] === N[key]; })))) return r;
         return card(N[key]).then(function (rec) { var t = rec && compose(rec, ask); return t ? { text: t.text, refs: t.refs, id: N[key], name: rec.n } : null; });
+      }).then(function (r) {
+        if (r && ask.path) r.text = r.text.replace(/\n\n/, "\n\nHow the disease develops is not in this summary. Ask for its pathogenesis alone to search the knowledge base.\n\n");
+        return r;
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }

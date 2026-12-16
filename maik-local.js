@@ -575,7 +575,7 @@
       parts.push("memory " + (ma / 1e9).toFixed(1) + " GB free after");
     }
     if (typeof d.bookMs === "number" && isFinite(d.bookMs) && d.bookMs >= 0) {
-      parts.push("book " + (d.bookMs / 1000).toFixed(1) + " s");
+      parts.push("knowledge base " + (d.bookMs / 1000).toFixed(1) + " s");
     }
     // What the native engine itself measured (iPhone 2026-12-02: JS showed 22 s to the first word and
     // ~3 tok/s on BOTH engines; these say whether that is prompt size, engine speed or heat).
@@ -1092,7 +1092,7 @@
   // claims are left out unless the owner turns this on, and then they appear under their own heading,
   // never mixed into the Knowledge-Base-backed text.
   function generalKnowledgeAllowed() { try { return localStorage.getItem("smd_maik_general_knowledge") === "1"; } catch (e) { return false; } }
-  var GENERAL_HEAD = "From MaiK's own knowledge (not in your offline book):";
+  var GENERAL_HEAD = "From MaiK's own knowledge (not in the StewardMD Knowledge Base):";
   var ABOUT_MATERIAL = /\b(reference material|provided (text|material|passages?|excerpts?|context)|the (evidence|passages?|excerpts?|context|retrieved \w+))\b/i;
   /** An answer the book does not cover, as the model wrote it, minus any line the book contradicts. */
   function ownAnswer(text, g) {
@@ -1109,7 +1109,7 @@
    * "rasburicase 10-20 mg IV every 12 hours" under the own-knowledge heading; usual dose ~0.2 mg/kg daily).
    * Marked, not removed: showing MaiK's own knowledge under its heading is an owner decision. `dropped`
    * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
-  var DOSE_UNCHECKED = " (dose not checked against your book)";
+  var DOSE_UNCHECKED = " (dose not checked against the Knowledge Base)";
   var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
   function stripDoseLines(s) {
     var dropped = false;
@@ -1149,9 +1149,9 @@
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
   var DOSE_FIG = /\d\s*(?:\*\*)?\s*(?:mg|mcg|µg|g|ml|iu|units?|mmol|meq|u)\b/i;
-  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the offline book. Confirm every dose before treating.";
-  var DOSE_BOOK_OFF = "Doses here were not checked: the offline book is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose before treating.";
-  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in your offline book, so it is not shown. Check the Knowledge Base page before treating.";
+  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the Knowledge Base. Confirm every dose before treating.";
+  var DOSE_BOOK_OFF = "Doses here were not checked: the offline Knowledge Base is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose before treating.";
+  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in the Knowledge Base, so it is not shown. Check the dose before treating.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
   var REGEN_NUDGE = "\nState only the drugs, doses and figures that appear in the reference material above. Where it does not cover part of the question, say that detail varies and to verify it locally; never mention the material.";

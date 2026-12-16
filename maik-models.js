@@ -368,10 +368,10 @@
       tier: 1,
       own: true,
       outline: true,   // named headings after the question (maik-local.js outlineFor)
-      note: "StewardMD's newest 4B fine-tune, trained to answer from the guide book. Text only. Checked against the Knowledge Base. Testing build.",
+      note: "StewardMD's newest 4B fine-tune, trained to answer from the Knowledge Base. Text only. Checked against the Knowledge Base. Testing build.",
       guide: {
         speed: 3, medical: 3, general: 1,
-        bestFor: "Guideline and treatment questions answered from the guide book.",
+        bestFor: "Guideline and treatment questions answered from the Knowledge Base.",
         why: "Same size as MAiK Clinical Compact, with extra training on reading reference notes and answering from them.",
         pick: "Testing build: compare it with MAiK Clinical Compact on your own questions. Text only. Check figures against the Knowledge Base."
       },

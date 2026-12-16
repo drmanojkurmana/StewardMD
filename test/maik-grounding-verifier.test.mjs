@@ -124,7 +124,7 @@ test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept
   assert.equal(r.grounding.verdict, "partial");
   assert.match(r.text, /amoxicillin.*500 mg.*tid/i);
   // One answer (owner 2026-11-30): what the book does not cover stays, labelled, instead of being dropped or rewritten.
-  const [book, own] = r.text.split("From MaiK's own knowledge (not in your offline book):");
+  const [book, own] = r.text.split("From MaiK's own knowledge (not in the StewardMD Knowledge Base):");
   assert.doesNotMatch(book, /azithromycin/, "never in the book-backed part");
   assert.match(own || "", /azithromycin/, "shown under the own-knowledge heading");
   assert.doesNotMatch(r.text, /Left out:/, "the verdict no longer sits inside the clinical text (owner audit 2026-09-19)");
@@ -139,7 +139,7 @@ test("answer(): nothing in the book -> ONE answer, MaiK's own, under the own-kno
   const r = await L.answer({ question: "Treatment of pneumonia?" }, { pack: "maik-lite" }, null);
   assert.equal(calls.generate.length, 1, "one answer (owner 2026-11-30: never two or three)");
   assert.match(calls.generate[0].prompt, /Where it does not, answer from your own medical knowledge/);
-  assert.match(r.text, /^From MaiK's own knowledge \(not in your offline book\):/);
+  assert.match(r.text, /^From MaiK's own knowledge \(not in the StewardMD Knowledge Base\):/);
   assert.match(r.text.replace(/\*\*/g, ""), /Ceftriaxone 2 g IV daily/);
   assert.doesNotMatch(r.text, /linezolid|could not be verified/);
 });

@@ -78,6 +78,19 @@ try {
     await ev(`document.body.classList.add("dark");return 1;`); await sleep(300); await shot(name + "-dark");
     await ev(`document.body.classList.remove("dark");return 1;`);
   }
+  // Every answer is drawn as sheets, the welcome panel leaves, and the word "book" never shows (owner 2026-12-17).
+  await ev(`document.getElementById("maikNew").click(); return 1;`); await sleep(1000);
+  const PLAIN = "Empiric fluoroquinolones are avoided in India.\\n\\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\\n- CAP is an infection of the lung parenchyma.\\n- The most common pathogen is *Streptococcus pneumoniae*.";
+  for (const [q, name, want] of [["Etilogy pathogensis pathophysiology and management of Pneumonia CAP", "sheets-cap", /^Causes\|Outpatient/], ["dengue and malaria together in a farmer", "sheets-model", /^From MaiK's own knowledge$/], ["is it viral or bacterial mostly", "sheets-list", /^Key points$/]]) {
+    await ev(`SMD_AI.explainGrounded=function(p){return SMD_MAIK_CARDS.answer(p.asked||p.question,p.history,SMD_MAIK_LOCAL.continues).then(function(c){return c&&${name === "sheets-cap"}?{text:c.text,refs:c.refs,sources:[],engine:"local"}:{text:${name === "sheets-list"}?"Mostly viral in children.\\n\\n- **Viral**: RSV, influenza.\\n- **Bacterial**: pneumococcus.":"${PLAIN}",sources:[],engine:"local"}})}; document.getElementById("maikQ").value=${JSON.stringify(q)};document.getElementById("maikSend").click();return 1;`); await sleep(3500);
+    const g = JSON.parse(await ev(`var B=document.getElementById("maikBody"),b=[].slice.call(B.querySelectorAll(".maik-b.ai")).pop(),e=B.querySelector(".maik-empty"),y=B.querySelector(".maik-b.you");
+      return JSON.stringify({t:[].map.call(b.querySelectorAll(".maik-sec-title"),function(x){return x.textContent.trim()}).join("|"),empty:e?e.offsetHeight:0,gap:y.offsetTop,text:b.innerText.slice(0,400)})`));
+    await shot(name);
+    ok(want.test(g.t), name + " is drawn as sheets: " + g.t); ok(!g.empty && g.gap < 60, "no blank area above the first question: " + g.gap + " px");
+    if (name === "sheets-model") ok(/Not in the StewardMD Knowledge Base/.test(g.text), "unchecked points say so");
+  }
+  const bk = JSON.parse(await ev(`var S=document.getElementById("maikSheet").cloneNode(true);[].forEach.call(S.querySelectorAll(".smd-books-keep,script,style"),function(x){x.remove()});var o=[];[].forEach.call(S.querySelectorAll("*"),function(x){["aria-label","title","placeholder"].forEach(function(a){o.push(x.getAttribute(a)||"")})});return JSON.stringify((S.textContent+" | "+o.join(" | ")).match(/.{0,40}\\b(?:text)?books?\\b.{0,40}/gi)||[])`));
+  ok(!bk.length, 'the word "book" is nowhere on the screen: ' + JSON.stringify(bk));
 } catch (e) { ok(false, "harness: " + (e && e.message)); }
 try { process.kill(-chrome.pid); } catch {} if (serveProc) serveProc.kill();
 console.log(fails ? fails + " FAILED" : "ALL PASS"); process.exit(fails ? 1 : 0);
