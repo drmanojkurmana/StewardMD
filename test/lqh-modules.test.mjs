@@ -109,7 +109,7 @@ test("every module in the list is a real overlay, panel and home marker in that 
   const win = loadEngine(page);
   const MODS = win.SMD_LQH_MODULES.MODULES;
   const src = {
-    clinix: read("clinix.js") + read("clinix-screens.js"), kardiox: read("kardiox.js") + read("kardiox-screens.js"),
+    kardiox: read("kardiox.js") + read("kardiox-screens.js"),
     thorex: read("thorex.js") + read("thorex-screens.js")
   };
   assert.deepEqual(Array.from(MODS, (m) => m.key).sort(), Object.keys(src).sort());
@@ -124,9 +124,9 @@ test("every module in the list is a real overlay, panel and home marker in that 
   }
   // Owner 2026-12-16: "Whole app", "Except Prepnucleus", "And where ever it suits". PrepNucleus has its own
   // (prep-lqh.js); the work screens and lists stay plain.
-  for (const gone of ["home", "maik", "opd", "ward", "clinic", "research", "pglog", "surgx", "sknx", "oncqis"])
+  for (const gone of ["clinix", "home", "maik", "opd", "ward", "clinic", "research", "pglog", "surgx", "sknx", "oncqis"])
     assert.ok(!MODS.some((m) => m.key === gone), gone + " has no melt");
-  assert.ok(!MODS.some((m) => /smdPrep|maik|homeV2|smdQueue|ghisPanel|smdClinic|researchMD/i.test(m.root + m.scroller)));
+  assert.ok(!MODS.some((m) => /smdPrep|maik|homeV2|smdQueue|ghisPanel|smdClinic|researchMD|clinixRoot/i.test(m.root + m.scroller)));
 });
 
 test("the sticky header is found and left alone; plain wrappers open up so each card melts by itself", () => {

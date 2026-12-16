@@ -93,8 +93,8 @@ has a visible surface, say so to the owner rather than adding one.
 - The bar is kept above the layer: if its z-index is not above 1 (moving background off), the engine sets 2 inline.
 
 ## Other modules (lqh-modules.js, owner 2026-12-16: "Ship it and add this to all supported modules")
-**Now (owner 2026-12-16, after updates 988/989): only CliniX, KardiQ X and ThoreX home screens, plus PrepNucleus (its own
-file).** His words: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". Taken off: Home, MaiK, OPD
+**Now (owner 2026-12-16, after updates 988/989): only KardiQ X and ThoreX home screens, plus PrepNucleus (its own
+file).** His words: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". Taken off: CliniX ("Remove clinix too"), Home, MaiK, OPD
 Queue, Ward list, My Clinic, ResearchMD, PG Logbook, SURGX, SknX, ONCQIS. The notes below describe the mechanism; the
 `open`/`busy`/`keep` options are still in the code but no entry uses them now. Do not add screens back unless he asks.
 `lqh-modules.js` (`window.SMD_LQH_MODULES`) puts the card melt on other modules' home screens through the engine's

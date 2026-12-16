@@ -26,10 +26,9 @@
    * screen alone now" (Home while its tiles are being rearranged). keep(panel): blocks that never melt. */
   /* Owner, 2026-12-16, after it shipped on many screens: "Delete it", "Whole app", "Except Prepnucleus", "And where ever
    * it suits". So it stays only on calm module home screens: a hero card and a few choices, nothing you type into or work
-   * through. Taken off: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD (work screens, lists and forms), PG
+   * through. Taken off: CliniX ("Remove clinix too"), Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD (work screens, lists and forms), PG
    * Logbook (a logbook list), SURGX (patient notes), SknX (camera capture), ONCQIS (search and lists). */
   var MODULES = [
-    { key: "clinix", name: "CliniX", root: "#clinixRoot", scroller: "#clinixScroll, .cx-scroll", home: ".cx-hero" },
     { key: "kardiox", name: "KardiQ X", root: "#kardioxRoot", scroller: "#kxScroll", home: ".kx-landing" },
     { key: "thorex", name: "ThoreX", root: "#thorexRoot", scroller: "#txScroll", home: ".tx-landing" }
   ];
