@@ -179,3 +179,14 @@ test("upload content types cover png, jpeg, svg and mp4", () => {
   assert.equal(contentType("a.webp"), "image/webp");
   assert.equal(contentType("a.json"), "application/json");
 });
+
+test("upload-app-media --only keeps just the named folders (the manual App media upload workflow)", async () => {
+  const { onlyIn } = await import("../tools/upload-app-media.mjs");
+  const files = [
+    { rel: "clinix/heart-sounds/audio/hs02/a.mp4" }, { rel: "clinix/lung-sounds/audio/rs01/b.mp4" },
+    { rel: "clinix/heart-sounds/audiox/c.mp4" }, { rel: "media/anim/x.webp" }
+  ];
+  assert.deepEqual(onlyIn(files, []).length, 4);
+  assert.deepEqual(onlyIn(files, ["clinix/heart-sounds/audio", "clinix/lung-sounds/audio"]).map((f) => f.rel),
+    ["clinix/heart-sounds/audio/hs02/a.mp4", "clinix/lung-sounds/audio/rs01/b.mp4"]);
+});

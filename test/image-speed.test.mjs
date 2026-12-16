@@ -114,7 +114,7 @@ test("rate check: the three counters are read at the same time", async () => {
   const env = { MAIK_KV: store };
   const user = { id: "fb:u-par" };
   const now = Date.now();
-  const r = await gate.checkBankRateLimits(env, user, "app/clinix/media/skills/a.webp", null, now);
+  const r = await gate.checkBankRateLimits(env, user, "v1/anatomy/search.json", null, now);
   assert.equal(r.ok, true);
   assert.ok(peak >= 3, "three KV reads in flight together, got " + peak);
   const counters = [...m.keys()].filter((k) => k.startsWith("rl:"));

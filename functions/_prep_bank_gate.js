@@ -311,9 +311,9 @@ function kvRead(store, key) {
   if (!store || !store.get) return Promise.resolve(null);
   try { return Promise.resolve(store.get(key)).catch(() => null); } catch (e) { return Promise.resolve(null); }
 }
-async function kvBump(store, slot, used, waitUntil) {
+async function kvBump(store, slot, used, waitUntil, add) {
   if (!store || !store.put) return;
-  const put = () => store.put(slot.key, String(used + 1), { expirationTtl: slot.win + 60 });
+  const put = () => store.put(slot.key, String(used + (add || 1)), { expirationTtl: slot.win + 60 });
   try {
     if (typeof waitUntil === "function") { try { waitUntil(put().catch(() => {})); } catch (e) {} }
     else await put();
@@ -326,11 +326,14 @@ async function kvBump(store, slot, used, waitUntil) {
  * Library is dozens of pictures. Each kind now has its own counters, and going over one only refuses that kind until
  * the window ends. Bulk copying is still held by the hour and day caps. Old 24 h locks (KV pbf:*) are no longer read. */
 const LIMITS = {
-  image: [["pim", 60, 600, "minute-limit"], ["pih", 3600, 3000, "hour-limit"], ["pid", 86400, 10000, "daily-limit"]],
-  overlay: [["pom", 60, 1500, "minute-limit"], ["poh", 3600, 6000, "hour-limit"], ["pod", 86400, 20000, "daily-limit"]],
+  image: [["pih", 3600, 3000, "hour-limit"], ["pid", 86400, 10000, "daily-limit"]],
+  overlay: [["poh", 3600, 6000, "hour-limit"], ["pod", 86400, 20000, "daily-limit"]],
   module: [["pbenum", 60, 60, "enumeration-detected"], ["pbh", 3600, 2000, "hour-limit"], ["pbd", 86400, 10000, "daily-limit"]],
   other: [["pbm", 60, 120, "minute-limit"], ["pbh", 3600, 2000, "hour-limit"], ["pbd", 86400, 10000, "daily-limit"]],
 };
+/* KV writes are the costly part of a request (about ten times a read). Pictures and overlay files come in bursts and
+ * have large caps, so one request in SAMPLE, picked at random, counts for SAMPLE: the caps hold on average. */
+const SAMPLE = 20;
 export function bankFileKind(p) {
   if (isImagePath(p)) return "image";
   if (/^overlay\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(p)) return "overlay";
@@ -342,14 +345,15 @@ export async function checkBankRateLimits(env, user, p, waitUntil, nowMs) {
   if (!store) return { ok: true };
   const now = nowMs || Date.now();
   const hashedUid = await sha256hex(user.id);
-  const rules = LIMITS[bankFileKind(p)];
+  const kind = bankFileKind(p), rules = LIMITS[kind];
+  const add = kind === "image" || kind === "overlay" ? SAMPLE : 1;
   const slots = rules.map((r) => rlSlotKey(r[0], hashedUid, r[1], now));
   const used = (await Promise.all(slots.map((sl) => kvRead(store, sl.key)))).map((v) => Number(v) || 0);
   for (let i = 0; i < rules.length; i++) {
     if (used[i] < rules[i][2]) continue;
     console.warn("[bank-gate] limit reached", { user: hashedUid, bucket: rules[i][0], used: used[i] });
-    return { ok: false, status: 429, code: rules[i][3], retryAfter: i ? 600 : 60, message: "Too many files opened at once. Please wait a little and try again." };
+    return { ok: false, status: 429, code: rules[i][3], retryAfter: rules[i][1] > 60 ? 600 : 60, message: "Too many files opened at once. Please wait a little and try again." };
   }
-  await Promise.all(slots.map((sl, i) => kvBump(store, sl, used[i], waitUntil)));
+  if (add === 1 || Math.random() * add < 1) await Promise.all(slots.map((sl, i) => kvBump(store, sl, used[i], waitUntil, add)));
   return { ok: true };
 }

@@ -1,0 +1,43 @@
+name: App media upload
+
+# Uploads learning media that leaves the app bundle (pictures, animations, clips) to R2 at prep-bank/app/<bundle path>,
+# then checks every uploaded file answers 200 for a signed-in request. Manual only: run it after merging new media and
+# BEFORE publishing an OTA, because an OTA build (SMD_REMOTE_MEDIA=1) no longer carries these files.
+# tools/upload-app-media.mjs; `only` limits it to some folders (comma separated, bundle paths). Same key, same bytes, so a
+# re-run is safe.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Folders to upload (comma separated), empty = every media folder"
+        type: string
+        default: "clinix/heart-sounds/audio,clinix/lung-sounds/audio"
+
+concurrency:
+  group: app-media-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install wrangler
+        run: npm install -g wrangler@4.107.0   # pinned to match deploy-worker.yml and ota-stage.yml
+      - name: Build www/ (normal build, so the media is in it)
+        run: npm run build:www
+      - name: Upload to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ONLY: ${{ inputs.only }}
+        run: node tools/upload-app-media.mjs --yes --jobs 16 --only "$ONLY"
+      - name: Every uploaded file answers 200
+        env:
+          SMD_TOOL_TOKEN: ${{ secrets.SMD_TOOL_TOKEN }}
+          ONLY: ${{ inputs.only }}
+        run: node tools/upload-app-media.mjs --check --only "$ONLY"

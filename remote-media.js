@@ -7,7 +7,7 @@
  *       a. a gated bank picture  /api/prep/bank/<path>   (a lesson's v<n>/lessons/media/*; PREP_BANK_CLIENT decides)
  *       b. content that used to ship in the app, when window.SMD_REMOTE_MEDIA_ON === 1 (set by build-www when it leaves
  *          them out): clinix photos, prep lesson diagrams, teaching animations, SurgX, Kardia clips and diagrams,
- *          Tokos and Ophthalmos pictures  ->  bank path app/<path>
+ *          Tokos and Ophthalmos pictures, CliniX Heart and Lung sounds clips  ->  bank path app/<path>
  *   - When it comes near the screen it is read from Cache Storage ("smd-media-v1"); else, for a signed-in user,
  *     fetched once through a short-lived signed URL (prep-bank-client.js, loaded here on demand) and kept in the cache.
  *     A file seen once therefore opens instantly and offline afterwards, and costs one request in its lifetime.
@@ -28,7 +28,9 @@
     "clinix/media/practicals/", "clinix/media/skills/", "prep/lessons/media/", "media/anim/",
     "surgx/media/", "kardia/media/clips/", "kardia/learn/diagrams/",
     "tokos/media/", "tokos/learn/", "ophthalmos/learn/media/", "ophthalmos/learn/diagrams/",
-    "assets/kardiox-learn/"
+    "assets/kardiox-learn/",
+    // CliniX Heart and Lung sounds clips (2026-12-16): AAC audio in .mp4. clinix-sounds.js plays them through resolve(); no element here.
+    "clinix/heart-sounds/audio/", "clinix/lung-sounds/audio/"
   ];
   var MEDIA_EXT = /\.(?:webp|svg|png|jpe?g|mp4)$/i;
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";

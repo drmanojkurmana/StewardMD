@@ -419,6 +419,16 @@ test("gate [ENFORCE=1]: more than 60 question files in a minute is refused until
   assert.equal((await ask("v1/anatomy/mcq/ana-topic-61.json", now + 61000)).ok, true, "open again in the next minute");
 });
 
+test("gate: a screen of pictures or overlay files costs few KV writes, and the caps still count", async () => {
+  const env = { MAIK_KV: kv() }, put = env.MAIK_KV.put, real = Math.random, now = Date.UTC(2026, 11, 16, 6, 0, 0);
+  let writes = 0, n = 0;
+  env.MAIK_KV.put = (k, v) => { writes++; return put(k, v); };
+  Math.random = () => (n++ % 20) / 20;
+  try { for (let i = 0; i < 1000; i++) await gate.checkBankRateLimits(env, { id: "fb:u-w" }, `v90/img/x-${i}.webp`, null, now); } finally { Math.random = real; }
+  assert.equal(writes, 100, "50 counted requests, hour and day");
+  assert.deepEqual([...env.MAIK_KV.m.values()], ["1000", "1000"]);
+});
+
 test("gate: pictures have their own hour and day caps", async () => {
   const env = { MAIK_KV: kv() }, user = { id: "fb:u-pics" }, now = Date.UTC(2026, 11, 16, 6, 0, 0);
   for (let i = 0; i < 400; i++) assert.equal((await gate.checkBankRateLimits(env, user, `v90/img/x-${i}.webp`, null, now)).ok, true);

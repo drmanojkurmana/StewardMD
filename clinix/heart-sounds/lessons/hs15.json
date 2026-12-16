@@ -1,0 +1,179 @@
+{
+ "id": "hs15",
+ "code": "HS15",
+ "title": "Pericardial Friction Rub",
+ "short": "RUB",
+ "name": "Pericardial rub",
+ "category": "pericardium",
+ "timing": "Triphasic: systole, early diastole, atrial contraction",
+ "pitch": "High, scratchy, superficial",
+ "character": "Scratchy grating, squeaky leather",
+ "best_site": "Left lower sternal edge",
+ "position": "Leaning forward, breath held in expiration",
+ "stethoscope": "Diaphragm, pressed firmly",
+ "radiates_to": null,
+ "maneuvers": [
+  "Lean forward; rub persists on breath-holding (unlike pleural rub)"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Inflamed pericardium layers rubbing.",
+  "Scratchy, superficial, triphasic.",
+  "Left lower sternal edge, leaning forward.",
+  "Continues on breath-holding; pleural rub stops."
+ ],
+ "key_points_easy": [
+  "Inflamed pericardium layers rubbing.",
+  "Scratchy, superficial, triphasic.",
+  "Left lower sternal edge, leaning forward.",
+  "Continues on breath-holding; pleural rub stops."
+ ],
+ "listen_for": "Scratchy, superficial, triphasic.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "The pericardium is the sac around the heart. In pericarditis, this sac becomes inflamed and rough. As the heart beats, the rough layers rub together and make a scratchy sound. This is a pericardial friction rub. It sounds superficial, close to your ear, like squeaky leather or sandpaper.",
+   "body_easy": "The pericardium is the sac around the heart. In pericarditis, this sac becomes inflamed and rough. As the heart beats, the rough layers rub together and make a scratchy sound. This is a pericardial friction rub. It sounds superficial, close to your ear, like squeaky leather or sandpaper.",
+   "sentences": [
+    "The pericardium is the sac around the heart.",
+    "In pericarditis, this sac becomes inflamed and rough.",
+    "As the heart beats, the rough layers rub together and make a scratchy sound.",
+    "This is a pericardial friction rub.",
+    "It sounds superficial, close to your ear, like squeaky leather or sandpaper."
+   ],
+   "sentences_easy": [
+    "The pericardium is the sac around the heart.",
+    "In pericarditis, this sac becomes inflamed and rough.",
+    "As the heart beats, the rough layers rub together and make a scratchy sound.",
+    "This is a pericardial friction rub.",
+    "It sounds superficial, close to your ear, like squeaky leather or sandpaper."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Pericardial friction rub, three components.",
+   "cue_easy": "Pericardial friction rub, three components.",
+   "listen_for": "Scratchy sounds in systole and diastole, superficial.",
+   "listen_for_easy": "Scratchy sounds in systole and diastole, superficial.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs15/clip_01.mp4",
+    "dur": 10.16,
+    "peaks": "006669fcffijl79c87ccfjfjje8cdcdqrqstxuzglcbcajutgcefhdb9ca8hee999c8ac88796ceifiggacff9ejjhhh9ccecebcinsspvkoorkekgequtiggfeeac9bcdfeddfa8676afcffijl7ac87ccgkfjje8cdcdqrqstxyzhlbbcajutgcefhcb9ca9heda9bc8ac88896cehfjggacff9ejjhhh9ccecebcinsspvkooriekgequtiggfeeac9bcdfbddfa86668dfffgjlf9c84ccbkfdje8bcddqrqsrtxzelhbcaiutgdefhfb9cc9hfea89caacb8796cehgijgabef9edjhhh9cbceeacinstpvkoormdkkfqutiifgeebccbcdcfcdfc95768efffgjle9c84ccbkfdje8bcddqrqsrtxzelhbcaiutgdefhfb9cb9hfe989caacb8796ceifiigabef9edjhhh9cbdeebcinsspvkoormdkkfqutiiggeeaccbcdcfcdfb85667affegjlf9c86bcckfdjea7cddlrqsrtxzblkbccisuhfcfhfb9ac9ghe9a9caacb8888c8ehiigfbefdebjhhh99cceeechisspvpoorpdikffsuoiggeecac9cdcfcddf95767affegjle9c86bcckfdjea7cddlrqsrtxzbljbccitugecfhfb9ac9hhe9a9caacb8889c8ehijgfbefdecjhhh9acceeeciisspvpoorpdikfgtuoiggeecac9cdcfcddf4",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "Classically the rub has three parts: one in systole, one in early diastole, and one when the atria contract. Sometimes only one or two parts are heard. Hear it best at the left lower sternal edge, with the patient leaning forward and holding the breath out. Press the diaphragm firmly. The rub can come and go from hour to hour, so listen again later if you suspect pericarditis.",
+   "body_easy": "Classically the rub has three parts: one in systole, one in early diastole, and one when the atria contract. Sometimes only one or two parts are heard. Hear it best at the left lower sternal edge, with the patient leaning forward and holding the breath out. Press the diaphragm firmly. The rub can come and go from hour to hour, so listen again later if you suspect pericarditis.",
+   "sentences": [
+    "Classically the rub has three parts: one in systole, one in early diastole, and one when the atria contract.",
+    "Sometimes only one or two parts are heard.",
+    "Hear it best at the left lower sternal edge, with the patient leaning forward and holding the breath out.",
+    "Press the diaphragm firmly.",
+    "The rub can come and go from hour to hour, so listen again later if you suspect pericarditis."
+   ],
+   "sentences_easy": [
+    "Classically the rub has three parts: one in systole, one in early diastole, and one when the atria contract.",
+    "Sometimes only one or two parts are heard.",
+    "Hear it best at the left lower sternal edge, with the patient leaning forward and holding the breath out.",
+    "Press the diaphragm firmly.",
+    "The rub can come and go from hour to hour, so listen again later if you suspect pericarditis."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Pericardial rub, two components, another patient.",
+   "cue_easy": "Pericardial rub, two components, another patient.",
+   "listen_for": "Grating scratchy sound with the heartbeat.",
+   "listen_for_easy": "Grating scratchy sound with the heartbeat.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs15/clip_02.mp4",
+    "dur": 10.45,
+    "peaks": "00665667affegjke9c86bcckgdjda7cdclrqsrtxzbllbcciruigcehfb9ac9fhe899caabb8888b8ehijgfbdfdebjhhh99ccedecfisspvpoorqdikffruoiggeecab9cdcfcddf85686655668affegjke9c76cbbjfdjda8cdcprqsrtxzdlhbcaiutgdefhfa9bc9hfe979ca9cb8789beehijgebef9edjhhh9bbbeebciksspvnoorpdikfqutkicgedcabbcdcfcdff95786665656affffjkk9c86accgkfjha7cdclqrsrtxzljlbccbrujgcfahbaac9bhe899caabb8788b9ehijgg9bfdedjhhhg9ccececcirsspukolrdikgfquoiggfec6b9cadfcddf98586655667affegjke9c86bcbkjdjda7cdclrqsrtxzbklbcchrujgcfhhb9ac9bhe899caabb8888b8ehijgfacfdebjhhh99ccebecbirspupoomrdikffquoiggeecac9cdcfcddf95587665656afeffijk9cb7acbgjfjhd7cdcfqrqstxzpjlbbcakupgcefh7b9cabhe999ca99b8778bbehfjgg8cfd9ejfhhh9cbecebcimsspukooriekgequtiggfed7b8bcdfcddfa8587665656afeffijl9c86acbgkfjha7cdclqrsrtxzojlbccbrujgcfchabac9bhe899caabb8778b9ehijfg9cfdeejhhhh9cbececcirrspvkolrfikgequoiggfec6b3",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Pericardial or pleural rub?",
+   "repeat": false,
+   "body": "Ask the patient to hold the breath. A pericardial rub continues, because the heart keeps beating. A pleural rub stops, because the lungs stop moving. Pericardial rub also follows the heartbeat, while pleural rub follows breathing. If a rub disappears and heart sounds become muffled, fluid may be collecting: pericardial effusion.",
+   "body_easy": "Ask the patient to hold the breath. A pericardial rub continues, because the heart keeps beating. A pleural rub stops, because the lungs stop moving. Pericardial rub also follows the heartbeat, while pleural rub follows breathing. If a rub disappears and heart sounds become muffled, fluid may be collecting: pericardial effusion.",
+   "sentences": [
+    "Ask the patient to hold the breath.",
+    "A pericardial rub continues, because the heart keeps beating.",
+    "A pleural rub stops, because the lungs stop moving.",
+    "Pericardial rub also follows the heartbeat, while pleural rub follows breathing.",
+    "If a rub disappears and heart sounds become muffled, fluid may be collecting: pericardial effusion."
+   ],
+   "sentences_easy": [
+    "Ask the patient to hold the breath.",
+    "A pericardial rub continues, because the heart keeps beating.",
+    "A pleural rub stops, because the lungs stop moving.",
+    "Pericardial rub also follows the heartbeat, while pleural rub follows breathing.",
+    "If a rub disappears and heart sounds become muffled, fluid may be collecting: pericardial effusion."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: pericardial rub = scratchy, triphasic, left sternal edge, leaning forward, continues on breath-holding. Think pericarditis.",
+   "body_easy": "Remember: pericardial rub = scratchy, triphasic, left sternal edge, leaning forward, continues on breath-holding. Think pericarditis.",
+   "sentences": [
+    "Remember: pericardial rub = scratchy, triphasic, left sternal edge, leaning forward, continues on breath-holding.",
+    "Think pericarditis."
+   ],
+   "sentences_easy": [
+    "Remember: pericardial rub = scratchy, triphasic, left sternal edge, leaning forward, continues on breath-holding.",
+    "Think pericarditis."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Pericardial rub is best heard:",
+   "options": [
+    "Apex, left lateral",
+    "Left lower sternal edge, leaning forward",
+    "Second right space",
+    "Axilla"
+   ],
+   "answer_index": 1,
+   "answer": "Left lower sternal edge, leaning forward",
+   "explanation": "Classic position for pericardial rub."
+  },
+  {
+   "question": "On breath-holding, pericardial rub:",
+   "options": [
+    "Stops",
+    "Continues",
+    "Becomes diastolic only",
+    "Turns into wheeze"
+   ],
+   "answer_index": 1,
+   "answer": "Continues",
+   "explanation": "Heart keeps beating; pleural rub stops."
+  }
+ ]
+}
