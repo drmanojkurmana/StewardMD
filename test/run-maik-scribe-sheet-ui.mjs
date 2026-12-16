@@ -173,8 +173,11 @@ const LAYOUT = `(() => {
     if (el.scrollWidth > el.clientWidth + 1) bad.push('cut: ' + el.className + ' "' + el.textContent.trim().slice(0, 30) + '"');
     if (r.right > sr.right + 0.5 || r.left < sr.left - 0.5) bad.push('outside sheet: ' + el.className);
   });
+  /* Auto fit zooms the whole app to 0.9 on phones under 340 px (home.js zoomNowD, documentElement.style.zoom), as on
+   * every other screen, so targets are judged in CSS pixels: the size the sheet asks for before that zoom. */
+  const z = parseFloat(document.documentElement.style.zoom) || parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
   s.querySelectorAll('button').forEach((b) => {
-    const r = b.getBoundingClientRect();
+    const r0 = b.getBoundingClientRect(), r = { width: r0.width / z, height: r0.height / z };
     if (!r.width || b.closest('[hidden]')) return;
     const after = getComputedStyle(b, '::after');
     const grow = after.content && after.content !== 'none' ? Math.max(0, -parseFloat(after.top) || 0) * 2 : 0;
@@ -268,7 +271,7 @@ try {
           await ev(`(window.__tw && window.__tw.onStateChange('recording'), 1)`);
           await sleep(1200);
           const rec = await ev(`document.querySelector('#smdvEng').textContent`);
-          ok(/^Recording 0:0\\d$/.test(rec), `${t}: recording shows a timer (${rec})`);
+          ok(/^Recording 0:0\d$/.test(rec), `${t}: recording shows a timer (${rec})`);
           await shot(`${tag}-3-recording`);
           await ev(`(document.querySelector('#smdvRec').click(), 1)`);
           await sleep(150);
