@@ -1,5 +1,9 @@
 # Endoscopy Lab
 
+**Shown in the app as EndoVision (owner, 2026-12-17).** The hub is EndoVision; the simulator inside it is EndoSim; the
+clinical reporting module ([[Endoscopy Clinical Reporting]]) is EndoScribe. Code names, files, flags (`endolab`,
+`smd_endolab`, `endoreport`) are unchanged.
+
 An endoscopy simulator, in the spirit of the echo lab inside [[Kardia]] (EchoSuite Probe Lab, shown as "Echo Lab"), but
 original in look and content. The trainee drives an endoscope through the upper gut (OGD) or the colon, takes the
 standard photo set, then marks and grades what they see. Every view is built from a model of the route: no photographs,

@@ -34,7 +34,7 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = ROOT_ID; el.className = "erp-overlay";
-      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Endoscopy reports");
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoScribe");
       el.addEventListener("click", onClick);
       el.addEventListener("change", onChange);
       el.addEventListener("keydown", onKey);
@@ -155,10 +155,10 @@
   function renderHub() {
     stopLive(); st.view = "hub"; st.c = null; st.sheet = null; st.tray = []; st.ask = []; st.maik = null; dropUrls();
     if (!storeOK()) {
-      paint(top("Close", "Endoscopy reports", "") + '<div class="erp-scroll"><div class="erp-col"><p class="erp-lead">Secure storage is not available on this device, so reports cannot be kept here.</p></div></div>');
+      paint(top("Close", "EndoScribe", "") + '<div class="erp-scroll"><div class="erp-col"><p class="erp-lead">Secure storage is not available on this device, so reports cannot be kept here.</p></div></div>');
       return;
     }
-    paint(top("Close endoscopy reports", "Endoscopy reports", "OGD and colonoscopy") +
+    paint(top("Close EndoScribe", "EndoScribe", "OGD and colonoscopy") +
       '<div class="erp-scroll"><div class="erp-col">' +
       '<div id="erpRecover"></div>' +
       '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("add") + "New OGD</button>" +

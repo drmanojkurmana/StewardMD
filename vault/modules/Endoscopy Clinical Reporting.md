@@ -1,5 +1,8 @@
 # Endoscopy Clinical Reporting
 
+**Shown in the app as EndoScribe, inside the EndoVision hub (owner, 2026-12-17).** Files and flags keep the
+`endoreport` names.
+
 Real OGD and colonoscopy reports from the procedure room: photographs taken from the endoscopy tower's monitor (or a
 network video source), dictation into structured findings, review, an A4 PDF, and signing. Separate from
 [[Endoscopy Lab]], the simulator, which is unchanged. Plan: `docs/ENDOSCOPY_CLINICAL_REPORTING_PLAN.md`. What still has to be

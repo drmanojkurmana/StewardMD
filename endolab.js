@@ -32,7 +32,7 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = ROOT_ID; el.className = "edl-overlay";
-      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Endoscopy Lab");
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoVision");
       G.document.body.appendChild(el);
     }
     return el;
@@ -130,7 +130,7 @@
         (b != null ? '<span class="edl-card-b">Best ' + b + "%</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>";
     }).join("");
     var db = s.best.drill;
-    var html = top("Close Endoscopy Lab", "Endoscopy Lab", "Steer a scope, spot and grade lesions") +
+    var html = top("Close EndoVision", "EndoVision", "EndoSim: steer a scope, spot and grade lesions") +
       '<div class="edl-scroll"><div class="edl-col">' +
       '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn, not photographed.</p>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
@@ -160,9 +160,9 @@
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<h2 class="edl-h2">Clinical reporting</h2>' +
+    return '<h2 class="edl-h2">EndoScribe</h2>' +
       '<button class="edl-card" data-act="clinical"><span class="edl-card-k">' + icon("description") + "Real procedures · validation build</span>" +
-      '<span class="edl-card-t">Endoscopy reports</span>' +
+      '<span class="edl-card-t">EndoScribe procedure reports</span>' +
       '<span class="edl-card-b edl-mut">Photos from the tower and dictation into an A4 report. Separate from this simulator.</span></button>';
   }
 
