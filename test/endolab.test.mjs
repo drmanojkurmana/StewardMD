@@ -589,6 +589,45 @@ test('real-video OGD: frames run from the top of the oesophagus, only where they
   assert.ok(Math.abs(V.idxAt(dc, M.ROUTES.colon.segments, 46) - 29.5) < 0.6);
 });
 
+test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap spot, no drawn lesion over it', () => {
+  const w = { Image: function () { this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const MM = w.ENDOLAB_MODEL, RR = w.ENDOLAB_RENDER, V = w.ENDOLAB_VIDEO;
+  V.use({ frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } }, 'ogd');
+  const st = MM.newState('ogd-la', 2);
+  st.findings = [{ id: 'la1', kind: 'esoph', scheme: 'la', cls: 'B', at: 38.25, clock: 3, sizeMm: 9, hidden: false }];
+  st.s = 34;
+  assert.equal(V.active(st), false, 'no clip loaded: the lesion case stays drawn');
+  const fr = (k) => ({ les: [0.55 + k * 0.01, 0.6], r: 0.08, lumen: true, cx: 0.4, cy: 0.42, clear: true });
+  V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
+  assert.equal(V.active(st), true, 'clip loaded: real view near the lesion');
+  assert.equal(V.lesionFor(st), st.findings[0], 'the clip is for this finding');
+  st.s = 25; assert.equal(V.lesionFor(st), null, 'far from the lesion: the route video, not the clip');
+  assert.equal(V.active(st), true, 'route video still on away from the lesion');
+  st.s = 34;
+  // The lesion point of the frame (local 0,0 after translate) must land where a tap marks the finding.
+  const tr = [], imgs = [];
+  const f = fakeCtx();
+  const ctx = new Proxy(f.ctx, { get(t, k) {
+    if (k === 'translate') return (x, y) => { tr.push([x, y]); };
+    if (k === 'drawImage') return (im, dx, dy, S) => { imgs.push([im.src, dx, dy, S]); };
+    if (k === 'ellipse' || k === 'stroke') return () => { throw new Error('drawn lesion over a real frame'); };
+    return t[k];
+  } });
+  RR.draw(ctx, st, { now: 100, base: V.base(st) });
+  assert.equal(f.bad(), 0);
+  assert.ok(imgs.length >= 1 && /lx-la-B-0\d\.jpg/.test(imgs[0][0]), 'a lesion clip frame is painted');
+  const W = 300, R = W / 2 * 0.97, p = MM.project(st, 38.25, 3, 1);
+  assert.ok(Math.abs(tr[0][0] - (W / 2 + p.x * R)) < 0.5 && Math.abs(tr[0][1] - (W / 2 + p.y * R)) < 0.5, 'lesion sits on the projected finding');
+  assert.ok(MM.markAt(st, p.x, p.y), 'a tap on the real lesion marks the finding');
+  for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.3 - 1e-6 && Number.isFinite(dx + dy));
+  // A finding with no clip keeps the whole case drawn.
+  const su = MM.newState('ogd-bleed', 2); su.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'Ia', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; su.s = 52;
+  assert.equal(V.active(su), false, 'ulcer with no clip: drawn');
+});
+
 test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks skipped over real frames, photo records real AO in centre', () => {
   // 1. landmarks() maps a known image point through the exact drawFrame transform (including rotation and clamp).
   const makeW = (videoOff) => {

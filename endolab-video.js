@@ -44,6 +44,7 @@
 
   function load(v, route) {
     route = route || "colon"; var c = CFG[route];
+    if (route === "ogd") loadLx(v);
     if (!c || D[route] || loading[route] || typeof G.fetch !== "function") return;
     loading[route] = true; ver = v || "";
     G.fetch("/assets/endolab/" + c.json + "?v=" + ver).then(function (r) { return r.json(); })
@@ -64,10 +65,100 @@
     for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
   }
 
+  /* Real lesion clips (assets/endolab/lx.json, lx-<key>-NN.jpg): a short far-to-near run of frames of one real lesion,
+     shown in place of the route video while the scope closes on an OGD finding. Each frame is placed so its marked
+     lesion sits where the model projects the finding, so a tap on the picture is a tap on the finding. Pasted patches
+     were rejected (owner review 2026-12-16); a finding with no clip keeps the drawn view. */
+  var LX = null, lxLoading = false, lxCache = {}, NEAR = 0.6, FAR = 8;
+  function loadLx(v) {
+    if (LX || lxLoading || typeof G.fetch !== "function") return;
+    lxLoading = true;
+    G.fetch("/assets/endolab/lx.json?v=" + (v || "")).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.clips) LX = d; }, function () {})
+      .then(function () { lxLoading = false; });
+  }
+  function clipKey(f) { return f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null); }
+  function clipOf(f) {
+    var k = clipKey(f), c = k && LX && LX.clips ? LX.clips[k] : null;
+    return c && c.frames && c.frames.length ? c : null;
+  }
+  // The finding whose clip is on screen now, or null.
+  function lesionFor(st) {
+    if (!on() || st.retro || st.routeId !== "ogd" || !st.findings) return null;
+    for (var i = 0; i < st.findings.length; i++) {
+      var f = st.findings[i], z = f.at - st.s;
+      if (!f.hidden && z >= NEAR && z <= FAR && clipOf(f)) return f;
+    }
+    return null;
+  }
+  function allClipped(st) {
+    for (var i = 0; i < st.findings.length; i++) if (!clipOf(st.findings[i])) return false;
+    return true;
+  }
+  function lxImg(key, i) {
+    var id = key + "-" + ("0" + i).slice(-2), im = lxCache[id];
+    if (!im) { im = lxCache[id] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/lx-" + id + ".jpg?v=" + ver; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  // Clip frame index u (fractional) and where each frame goes: lesion point on the finding's projection, turned so
+  // the frame's lumen-to-lesion direction matches the model's, grown until the square covers the view.
+  function lesionStep(st, f, cx, cy, R) {
+    var c = clipOf(f), n = c.frames.length, z = f.at - st.s;
+    var u = Math.max(0, Math.min(n - 1, (FAR - z) / (FAR - NEAR) * (n - 1)));
+    var p = M.project(st, f.at, f.clock, f.kind === "esoph" ? 1 : 0.96) || { x: 0, y: 0 };
+    var lc = M.ringCentre(st, 6), mAng = Math.atan2(p.y - lc.y, p.x - lc.x);
+    return { c: c, n: n, u: u, qx: cx + p.x * R, qy: cy + p.y * R, mAng: mAng, grow: n > 1 ? u / (n - 1) : 1 };
+  }
+  function placeLesion(fr, ls, tq, cx, cy, R) {
+    var lx = fr.les ? fr.les[0] : 0.5, ly = fr.les ? fr.les[1] : 0.5, co = Math.cos(tq), si = Math.sin(tq);
+    var S = R * 2.3 * (1 + 0.15 * ls.grow), qx = ls.qx, qy = ls.qy;
+    for (var k = 0; k < 8; k++) {
+      var ox = (0.5 - lx) * S, oy = (0.5 - ly) * S, icx = qx + ox * co - oy * si, icy = qy + ox * si + oy * co;
+      var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy));
+      if (d <= S / 2 - R * 1.05) break;
+      if (S < R * 5) { S *= 1.2; continue; }
+      // shortcut: past 5R the frame is pulled in, so the lesion drifts off its true spot; only happens when the
+      // finding projects far outside the view, where it cannot be tapped anyway.
+      var lim = Math.max(0, S / 2 - R * 1.05), kk = lim / d; qx -= (icx - cx) * (1 - kk); qy -= (icy - cy) * (1 - kk); break;
+    }
+    return { x: qx, y: qy, lx: lx, ly: ly, S: S };
+  }
+  function lesionAngle(fr, ls, st) {
+    if (fr && fr.lumen && fr.cx != null && fr.les) {
+      var fdx = fr.les[0] - fr.cx, fdy = fr.les[1] - fr.cy;
+      if (fdx * fdx + fdy * fdy > 0.004) return ls.mAng - Math.atan2(fdy, fdx);
+    }
+    return M.twist(st);
+  }
+  function drawLesion(ctx, st, f, cx, cy, R) {
+    var ls = lesionStep(st, f, cx, cy, R), key = clipKey(f), i = Math.floor(ls.u), j = Math.min(i + 1, ls.n - 1);
+    for (var k = Math.max(0, i - 2); k <= Math.min(ls.n - 1, i + 3); k++) lxImg(key, k);
+    var a = lxImg(key, i), b = j > i ? lxImg(key, j) : null;
+    if (!a && !b) return false;
+    var fa = ls.c.frames[i], tqT = lesionAngle(fa, ls, st);
+    var prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
+    var tq = st.vidRot = prev + dq * 0.18;
+    ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    var w = Math.max(0, Math.min(1, (ls.u - i - 0.35) / 0.3)); w = w * w * (3 - 2 * w);
+    var pairs = [[a, fa, 1], [b, ls.c.frames[j], a ? w : 1]];
+    for (var m = 0; m < 2; m++) {
+      var im = pairs[m][0], fr = pairs[m][1]; if (!im) continue;
+      var q = placeLesion(fr, ls, tq, cx, cy, R);
+      ctx.save(); ctx.globalAlpha = pairs[m][2]; ctx.translate(q.x, q.y); ctx.rotate(tq);
+      ctx.drawImage(im, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    return true;
+  }
+
   function active(st) {
     var c = CFG[st.routeId], d = D[st.routeId];
-    if (!on() || !c || !d || st.retro) return false;
-    if (st.routeId === "ogd" && st.findings && st.findings.length) return false;   // real erosion patches looked pasted on (owner review 2026-12-16)
+    if (!on() || !c || st.retro) return false;
+    if (st.routeId === "ogd" && st.findings && st.findings.length) {
+      if (lesionFor(st)) return true;
+      if (!allClipped(st)) return false;   // no real clip for this lesion: keep the drawn view
+    }
+    if (!d) return false;
     return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
   }
 
@@ -107,7 +198,7 @@
 
   // Screen positions [{id, x, y}] of any annotated landmarks ("ao", "icv") on the frame now shown.
   function landmarks(st, cx, cy, R) {
-    if (!active(st)) return [];
+    if (!active(st) || lesionFor(st)) return [];
     var d = D[st.routeId]; if (!d) return [];
     if (cx == null) { cx = 0; cy = 0; R = 1; }
     var sp = frameStep(d, st, cx, cy, R);
@@ -128,6 +219,9 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
+      var lf = lesionFor(st);
+      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
+      if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
       pick(st.routeId);
       var sp = frameStep(data, st, cx, cy, R);
       keep(sp.i);
@@ -147,7 +241,8 @@
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, use: function (d, route) { D[route || "colon"] = d; } };
+  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor,
+    use: function (d, route) { if (route === "lx") LX = d; else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

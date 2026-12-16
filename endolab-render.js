@@ -403,6 +403,7 @@
 
   /* ---------- findings ---------- */
   function drawFindings(ctx, st, cx, cy, R, now, force, real) {
+    if (real && st.routeId === "ogd") return;   // a real OGD view carries its own lesion clip; drawn ones looked pasted
     for (var i = st.findings.length - 1; i >= 0; i--) {
       var f = st.findings[i];
       if (!force && !M.findingVisible(st, f)) {
