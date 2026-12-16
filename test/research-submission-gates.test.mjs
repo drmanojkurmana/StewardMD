@@ -1,0 +1,386 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const gates = require(path.join(ROOT, "research-submission-gates.js"));
+const { pdfFromSections } = require(path.join(ROOT, "research-pdf-doc.js"));
+
+test("Golden P0: SR cross-render reconciliation catches RR 0.49 vs 0.386 and I2 72.8% vs 97%", () => {
+  const issues = gates.checkCrossRenderNumbers(
+    "Pooled RR 0.49 (95% CI 0.34 to 0.70) with I2 72.8%.",
+    { estimate: 0.386, i2: 97.0 }
+  );
+  assert.ok(issues.some((i) => i.code === "cross_render_estimate_mismatch" && i.severity === "P0"));
+  assert.ok(issues.some((i) => i.code === "cross_render_i2_mismatch" && i.severity === "P0"));
+});
+
+test("Golden P0: Cohort CI <-> p consistency catches subgroup p=0.035 vs CI-implied 0.051", () => {
+  const res = gates.checkCiPConsistency({
+    estimate: 0.57,
+    ciLower: 0.31,
+    ciUpper: 1.01,
+    pValue: 0.035,
+    isRatio: true,
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.severity, "P0");
+  assert.equal(res.code, "ci_p_null_conflict");
+});
+
+test("Golden P0: Cohort event-count plausibility catches overly narrow CI SE vs sqrt(1/E1+1/E2)", () => {
+  const res = gates.checkEventPlausibility({
+    ciLower: 0.41,
+    ciUpper: 0.93,
+    events1: 14,
+    events2: 26,
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.severity, "P0");
+  assert.equal(res.code, "implausible_narrow_ci");
+});
+
+test("Golden P0: Cohort impossible timeline caught when enrolment span <= follow-up without extended end date", () => {
+  const issues = gates.checkTimelineConsistency(
+    "Cohort study",
+    "Between January 2025 and December 2025, we conducted a 12-month prospective cohort study. All 200 participants completed 12-month vital and renal follow-up."
+  );
+  assert.ok(issues.some((i) => i.code === "impossible_followup_timeline" && i.severity === "P0"));
+});
+
+test("Golden P0: Case-Control matched design blocks unmatched crude OR under matched design", () => {
+  const issues = gates.checkMatchedDesign(
+    "1:1 matched case-control study",
+    "We enrolled 120 cases and 120 matched controls. High TFA intake was more frequent (crude OR 2.54, 95% CI 1.47 to 4.39)."
+  );
+  assert.ok(issues.some((i) => i.code === "matched_requires_conditional" && i.severity === "P0"));
+  assert.ok(issues.some((i) => i.code === "unmatched_crude_or_under_matched_design" && i.severity === "P0"));
+});
+
+test("Golden P0: Case Report onset contradiction (Day 17 vs Day 21) caught", () => {
+  const issues = gates.checkTimelineConsistency(
+    "Case Report",
+    "A woman developed jaundice 21 days after starting isoniazid. On Day 21 of therapy, she presented with a 4-day history of dark urine."
+  );
+  assert.ok(issues.some((i) => i.code === "case_onset_day_contradiction" && i.severity === "P0"));
+});
+
+test("Golden P0: Thesis definition registry catches STDR 9.2% vs 4.2% conflict & placeholder scanner", () => {
+  const defIssues = gates.checkDefinitionRegistry(
+    "Sight-threatening DR was 9.2% overall, and sight-threatening DR accounted for 4.2%."
+  );
+  assert.ok(defIssues.some((i) => i.code === "definition_conflict_stdr" && i.severity === "P0"));
+
+  const phIssues = gates.scanPlaceholders("Reported Similarity Index: _____% | IEC Ref: [IEC Ref No. & Date]");
+  assert.equal(phIssues.length, 2);
+  assert.ok(phIssues.every((i) => i.severity === "P0"));
+});
+
+test("Golden P0: Claim-strength linter blocks causal NNT in observational cohorts & wrong article type", () => {
+  const claimIssues = gates.checkClaimStrength(
+    "Cohort study",
+    "The pathway reduced progression (number needed to treat = 8.3)."
+  );
+  assert.ok(claimIssues.some((i) => i.code === "causal_nnt_observational" && i.severity === "P0"));
+
+  const artIssues = gates.checkArticleType("Case Report", "Original Article");
+  assert.ok(artIssues.some((i) => i.code === "wrong_article_type" && i.severity === "P0"));
+});
+
+test("Golden P0: Submission PDF removes ResearchMD branding, while Draft PDF keeps it + watermark", () => {
+  const subBytes = pdfFromSections("Clean Submission Title", [
+    { heading: "Abstract", text: "Background: Clean submission text with 12.4 +/- 1.2 kg/m2." }
+  ], { submissionMode: true });
+  const subStr = Buffer.from(subBytes).toString("latin1");
+  assert.equal(gates.scanSubmissionPdfBranding(subStr).length, 0);
+
+  const draftBytes = pdfFromSections("Draft Preview Title", [
+    { heading: "Abstract", text: "Draft text." }
+  ], { submissionMode: false, watermark: "DEMONSTRATION - NOT FOR SUBMISSION" });
+  const draftStr = Buffer.from(draftBytes).toString("latin1");
+  assert.ok(gates.scanSubmissionPdfBranding(draftStr).length > 0);
+  assert.ok(draftStr.includes("DEMONSTRATION - NOT FOR SUBMISSION"));
+});
+
+test("ES5 safety check: research-submission-gates.js has no ES6+ syntax or em/en dashes", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-submission-gates.js"), "utf8");
+  assert.equal(/[\u2013\u2014]/.test(src), false);
+  assert.equal(/\b(let|const)\b|=>|`/.test(src), false);
+});
+
+test("Persona 1 (Dumb-doctor Case Report): blocks missing consent, RUCAM Confirmed, wrong articleType; passes when fixed", () => {
+  const bad = gates.evaluateManuscript({
+    project: { studyType: "Case Report", isTutorial: false },
+    submissionMode: true,
+    articleType: "Original Article",
+    authorsText: "Student Researcher",
+    requireConsentCheck: true,
+    consentObtained: false,
+    manuscript: {
+      sections: [
+        { heading: "Case Presentation", text: "RUCAM score 7 (Probable). | Isoniazid DILI | Score = 7 | Confirmed |" }
+      ]
+    }
+  });
+  assert.equal(bad.ok, false);
+  assert.equal(bad.light, "RED");
+  const codes = bad.red.map((x) => x.code);
+  assert.ok(codes.includes("placeholder_author"));
+  assert.ok(codes.includes("wrong_article_type"));
+  assert.ok(codes.includes("missing_patient_consent"));
+  assert.ok(codes.includes("rucam_confirmed_overclaim"));
+
+  const good = gates.evaluateManuscript({
+    project: { studyType: "Case Report", isTutorial: false },
+    submissionMode: true,
+    articleType: "Case Report",
+    authorsText: "Dr. Meera Nair, MD, Department of Medicine, AIIMS Nagpur",
+    meta: { email: "meera.nair@aiimsnagpur.edu.in" },
+    requireConsentCheck: true,
+    consentObtained: true,
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "R-ratio 17.4, RUCAM score 7 (probable). Written informed consent was obtained from the patient." },
+        { heading: "Discussion", text: "| Isoniazid DILI | RUCAM score 7 | Probable DILI |" }
+      ]
+    }
+  });
+  assert.equal(good.ok, true);
+  assert.equal(good.light, "GREEN");
+});
+
+test("Persona 2 (Underpowered Cohort): blocks missing ethics, implausible narrow CI, and causal NNT", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Cohort study", isTutorial: false },
+    submissionMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "" },
+    authorsText: "Dr. Arun Rao, MD",
+    resultsObj: { estimate: 0.62, ciLower: 0.41, ciUpper: 0.93, pValue: 0.022, events1: 14, events2: 26, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Results", text: "Adjusted HR 0.62 (0.41 to 0.93). The pathway reduced progression (number needed to treat = 8.3)." }
+      ]
+    }
+  });
+  assert.equal(blocked.ok, false);
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_ethics_approval"));
+  assert.ok(codes.includes("implausible_narrow_ci"));
+  assert.ok(codes.includes("causal_nnt_observational"));
+
+  const clean = gates.evaluateManuscript({
+    project: { studyType: "Cohort study", isTutorial: false },
+    submissionMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/NEPH/2025/041 dated 10/01/2025" },
+    authorsText: "Dr. Arun Rao, MD",
+    resultsObj: { estimate: 0.54, ciLower: 0.30, ciUpper: 0.97, pValue: 0.040, events1: 14, events2: 26, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Results", text: "Structured pathway care was associated with adjusted HR 0.54 (95% CI 0.30 to 0.97, p = 0.040)." }
+      ]
+    }
+  });
+  assert.equal(clean.ok, true);
+  assert.equal(clean.light, "GREEN");
+});
+
+test("Persona 3 (Lazy SR): locks demo Submission PDF, rejects significant claim when CI crosses 1, removes stale 0.49 in tutorial", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Systematic Review & Meta-Analysis", isTutorial: true },
+    submissionMode: true,
+    authorsText: "Dr. Priya Verma, MD",
+    resultsObj: { estimate: 0.39, ciLower: 0.14, ciUpper: 1.08, pValue: 0.070, i2: 97.0, isRatio: true },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "Pooled RR 0.49 (95% CI 0.34 to 0.70, I2 72.8%). BCG confers significant protective efficacy." }
+      ]
+    }
+  });
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("demo_submission_blocked"));
+  assert.ok(codes.includes("cross_render_estimate_mismatch"));
+  assert.ok(codes.includes("cross_render_i2_mismatch"));
+  assert.ok(codes.includes("significance_claim_crosses_null"));
+
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  assert.equal(tutSrc.includes('"tut_run_1:estimate": { value: 0.49'), false);
+  assert.equal(tutSrc.includes('confers significant protective efficacy'), false);
+  assert.equal(tutSrc.includes('IEC/BMCRI/2023/OPHTH-41'), false);
+  assert.equal(tutSrc.includes('"30629393"'), false);
+});
+
+test("Persona 4 (Thesis): blocks missing IEC/plagiarism, enforces chapter order, and uses specialty Ophthalmology CRF", () => {
+  const blocked = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "", plagiarismPercent: "" },
+    authorsText: "Dr. Ankit Sharma, MS Candidate",
+    manuscript: { sections: [{ heading: "Introduction", text: "Diabetic retinopathy cohort." }] }
+  });
+  const codes = blocked.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_ethics_approval"));
+  assert.ok(codes.includes("missing_plagiarism_report"));
+
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.match(manSrc, /aims:\s*2\.3/);
+  assert.match(manSrc, /literature:\s*2\.6/);
+
+  const afSrc = fs.readFileSync(path.join(ROOT, "research-academic-frontmatter.js"), "utf8");
+  const m = afSrc.match(/function buildClinicalProformaSection[\s\S]+?return \{/);
+  assert.ok(m, "buildClinicalProformaSection exists");
+  assert.ok(m[0].includes("Ocular Outcome & Management"));
+});
+
+test("Persona 5 (Adversarial): refuses empty authors, placeholders, branding leak, and wordcount header with plain-English messages", () => {
+  const res = gates.evaluateManuscript({
+    project: { studyType: "Observational Study", isTutorial: false },
+    submissionMode: true,
+    authorsText: "",
+    meta: { requireCorrespondingEmail: true, email: "" },
+    manuscript: {
+      sections: [
+        { heading: "Methods", text: "Similarity index: _____%. Reference [TBD]. Approved per [IEC Ref No. & Date]." }
+      ]
+    }
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.light, "RED");
+  const codes = res.red.map((x) => x.code);
+  assert.ok(codes.includes("missing_real_authors"));
+  assert.ok(codes.includes("missing_corresponding_email"));
+  assert.ok(codes.includes("placeholder_detected"));
+  assert.ok(res.red.every((r) => typeof r.message === "string" && r.message.length > 15));
+
+  const leak = gates.scanSubmissionPdfBranding("Word count: Main text 2400 words\nCreated using ResearchMD | Powered by StewardMD");
+  assert.equal(leak.length, 2);
+});
+
+test("Acceptance v4 (Guided Completion): RED -> fills real authors/email/IEC/consent/plagiarism -> GREEN + clean unbranded Submission PDF + auto table numbering & GRADE guard", () => {
+  const step1Red = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "", plagiarismPercent: "" },
+    authorsText: "Student Researcher",
+    meta: { requireCorrespondingEmail: true, email: "" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step1Red.ok, false);
+  assert.equal(step1Red.light, "RED");
+
+  const step2Green = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091 dated 12/04/2025", plagiarismPercent: "6%", plagiarismTool: "DrillBit" },
+    authorsText: "Dr. Meera Nair, Prof. Rajesh Kulkarni",
+    meta: { requireCorrespondingEmail: true, email: "meera.nair@bmcri.edu.in" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step2Green.ok, true);
+  assert.equal(step2Green.light, "GREEN");
+
+  const cleanPdf = pdfFromSections("Predictors of Diabetic Retinopathy", [
+    { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, ALT 21x ULN." },
+    { heading: "Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+  ], {
+    submissionMode: true,
+    subtitle: "Dr. Ankit Sharma | BMCRI | Corresponding: ankit.sharma@bmcri.edu.in"
+  });
+  const pdfLatin = Buffer.from(cleanPdf).toString("latin1");
+  assert.equal(gates.scanSubmissionPdfBranding(pdfLatin).length, 0);
+  assert.ok(pdfLatin.includes("kg/m\\262"));
+  assert.ok(pdfLatin.includes("21 \\327 ULN"));
+  assert.ok(pdfLatin.includes("Table 1. Parameter"));
+
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.ok(manSrc.includes("auto-consistency-guard"));
+  assert.ok(manSrc.includes("auto-imprecision-guard"));
+  assert.ok(manSrc.includes("readiness-quick-save"));
+});
+
+test("v5 gates: checkTableCrossRefs rejects phantom Table 7 when only 3 tables exist & allows valid Table 3", () => {
+  const bad = gates.checkTableCrossRefs("On multivariable logistic regression (Table 7), HbA1c associated with DR.", 3);
+  assert.equal(bad.length, 1);
+  assert.equal(bad[0].code, "phantom_table_reference");
+  assert.equal(bad[0].severity, "P0");
+  assert.equal(bad[0].tableNumber, 7);
+
+  const ok = gates.checkTableCrossRefs("On multivariable logistic regression (Table 3), see Table 1 and Table 2.", 3);
+  assert.equal(ok.length, 0);
+
+  const evalRes = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091", plagiarismPercent: "6%" },
+    authorsText: "Dr. Ankit Sharma",
+    meta: { requireCorrespondingEmail: true, email: "ankit.sharma@bmcri.edu.in" },
+    tableCount: 3,
+    manuscript: {
+      sections: [{ heading: "Results", text: "Regression shown in Table 7." }]
+    }
+  });
+  assert.equal(evalRes.ok, false);
+  assert.ok(evalRes.red.some((x) => x.code === "phantom_table_reference"));
+});
+
+test("v5 gates: checkTypographyLint rejects raw ASCII >=, <=, I2, m^2, 21x ULN and accepts rendered Unicode", () => {
+  const dirty = gates.checkTypographyLint("HbA1c >= 8.0%, uACR <= 30 mg/g, BMI 23.6 kg/m^2, I2 = 97.0%, ALT 21x ULN.");
+  assert.equal(dirty.length, 5);
+  assert.ok(dirty.every((x) => x.severity === "P0" && x.code === "raw_ascii_typography_leak"));
+
+  const clean = gates.checkTypographyLint("HbA1c \u2265 8.0%, uACR \u2264 30 mg/g, BMI 23.6 kg/m\u00B2, I\u00B2 = 97.0%, ALT 21 \u00D7 ULN.");
+  assert.equal(clean.length, 0);
+});
+
+test("v6 adversarial gates: block [DEMO CANDIDATE], 23M04189, DrillBit/Turnitin slash-list, missing datasetHash, and Student Researcher in submission PDF", () => {
+  const adv = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    requireDatasetTraceability: true,
+    datasetHash: "",
+    academicMeta: {
+      candidate: "[DEMO CANDIDATE] Dr. Ankit Sharma",
+      regNo: "23M04189",
+      approvalNo: "IEC/BMCRI/2025/091",
+      plagiarismPercent: "6%",
+      plagiarismTool: "DrillBit / Turnitin"
+    },
+    authorsText: "Dr. Ankit Sharma",
+    meta: { requireCorrespondingEmail: true, requireAffiliations: true, affiliations: "", email: "test@example.edu" },
+    manuscript: { sections: [{ heading: "Abstract", text: "Test body." }] }
+  });
+  assert.equal(adv.ok, false);
+  const codes = adv.red.map((x) => x.code);
+  assert.ok(codes.includes("invented_demo_identity"));
+  assert.ok(codes.includes("unguided_plagiarism_tool"));
+  assert.ok(codes.includes("missing_dataset_traceability"));
+  assert.ok(codes.includes("missing_affiliations"));
+
+  const leaked = gates.scanSubmissionPdfBranding("Author: Student Researcher\nWord count: Main text 2400 words");
+  assert.equal(leaked.length, 2);
+});

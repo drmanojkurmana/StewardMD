@@ -236,14 +236,14 @@
     // Header & Action Bar
     h.push('  <div class="rmd-screen-header">');
     h.push('    <div class="rmd-header-titles">');
-    h.push('      <h2 class="rmd-screen-title">Research Projects</h2>');
+    h.push('      <h2 class="rmd-screen-title">Research projects</h2>');
     h.push('      <p class="rmd-screen-subtitle">Case reports, clinical trials, cohorts, master charts, theses, and systematic reviews</p>');
     h.push('    </div>');
     h.push('    <div class="rmd-header-actions">');
     h.push('      <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="start-guided">New here? Start guided</button>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="new-project">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>');
-    h.push('        <span>New Project</span>');
+    h.push('        <span>New project</span>');
     h.push('      </button>');
     h.push('    </div>');
     h.push('  </div>');
@@ -252,7 +252,7 @@
     h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
     h.push('    <div style="min-width:0;flex:1 1 220px;">');
     h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
-    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real papers, sample size, and your timeline.</p>');
     h.push('    </div>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="find-topic">Find a thesis topic</button>');
     h.push('  </div>');
@@ -264,8 +264,8 @@
       h.push('  <div class="rmd-tut-hub" data-rmd="tut-hub">');
       h.push('    <div class="rmd-tut-hub-head">');
       h.push('      <div>');
-      h.push('        <h3 style="margin:0;font:700 16px var(--rmd-f);color:var(--rmd-ink);">Interactive Tutorials: Learn Any Study Scratch to Published</h3>');
-      h.push('        <p class="rmd-muted" style="margin:3px 0 0;font-size:13px;">Try a real worked example first, free. Practice by clicking and entering yourself or tap Enter &amp; Show Me.</p>');
+      h.push('        <h3 style="margin:0;font:700 18px/1.3 var(--rmd-f);color:var(--rmd-ink);">Learn by example</h3>');
+      h.push('        <p class="rmd-muted" style="margin:4px 0 0;font-size:14px;line-height:1.45;">Walk through a real example step by step, or tap <strong>Do this step for me</strong>.</p>');
       h.push('      </div>');
       var globalDef = tut.isTutorialDefault ? tut.isTutorialDefault("") : true;
       h.push('      <label class="rmd-tut-def"><input type="checkbox" data-rmd-tut-global-def="1"' + (globalDef ? ' checked' : '') + '> Recommend tutorials by default</label>');
@@ -279,12 +279,12 @@
         h.push('          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">');
         h.push('            <span class="rmd-badge rmd-badge-soft">' + esc(ex.checklistLabel) + '</span>');
         if (done) h.push('            <span class="rmd-badge rmd-badge-pill" style="background:var(--rmd-acc);color:#fff;">Published</span>');
-        else if (tut.isTutorialDefault && tut.isTutorialDefault(ex.key)) h.push('            <span class="rmd-badge rmd-badge-pill">Default Tutorial</span>');
+        else if (tut.isTutorialDefault && tut.isTutorialDefault(ex.key)) h.push('            <span class="rmd-badge rmd-badge-pill">Default tutorial</span>');
         h.push('          </div>');
         h.push('          <h4 class="rmd-tut-card-title">' + esc(ex.label) + '</h4>');
         h.push('          <p class="rmd-tut-card-eg">' + esc(ex.exampleBlurb) + '</p>');
         h.push('        </div>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay Example' : 'Try Example Tutorial') + '</button>');
+        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay example' : 'Try example tutorial') + '</button>');
         h.push('      </div>');
       }
       h.push('    </div>');
@@ -736,12 +736,12 @@
         if (ex) {
           h.push('<div class="rmd-start-tut-box" data-rmd="start-tut-box">');
           h.push('  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-          h.push('    <strong style="font-size:14px;color:var(--rmd-ink);">Try Worked Example Tutorial First' + (isDef ? ' (Default)' : '') + '</strong>');
-          h.push('    <span class="rmd-badge rmd-badge-soft">Free · Scratch to Published</span>');
+          h.push('    <strong style="font-size:15px;color:var(--rmd-ink);">Try worked example tutorial first' + (isDef ? ' (default)' : '') + '</strong>');
+          h.push('    <span class="rmd-badge rmd-badge-soft">Free · Scratch to published</span>');
           h.push('  </div>');
-          h.push('  <p class="rmd-muted" style="margin:0;font-size:12.5px;">Practice with our real example (' + esc(ex.shortTitle) + ') where we ask you to click, enter, or tap Enter &amp; Show Me all the way to Published.</p>');
+          h.push('  <p class="rmd-muted" style="margin:0;font-size:13.5px;line-height:1.45;">Walk through a real example (' + esc(ex.shortTitle) + ') step by step to a finished paper.</p>');
           h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
-          h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="start-tut-launch">Try Example Tutorial</button>');
+          h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="start-tut-launch">Try example tutorial</button>');
           h.push('    <label class="rmd-tut-def"><input type="checkbox" data-rmd="start-tut-def"' + (isDef ? ' checked' : '') + '> Default for ' + esc(ex.label) + '</label>');
           h.push('  </div>');
           h.push('</div>');

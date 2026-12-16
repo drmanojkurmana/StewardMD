@@ -1,0 +1,566 @@
+/* StewardMD - ResearchMD Editorial & Submission Gatekeeper Engine
+ * Strict ES5 syntax only; no em/en dashes.
+ * Enforces P0 export blockers and P1 submission quality checks across all 5 study types.
+ */
+(function (G) {
+  "use strict";
+
+  var SMD = (G.SMD_RESEARCH = G.SMD_RESEARCH || {});
+
+  /* Standard normal CDF approximation (Abramowitz & Stegun 7.1.26) */
+  function normCdf(z) {
+    var x = Math.abs(Number(z) || 0) / Math.SQRT2;
+    var t = 1 / (1 + 0.3275911 * x);
+    var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+    var erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+    return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+  }
+
+  function twoSidedPFromZ(z) {
+    var az = Math.abs(Number(z) || 0);
+    return Math.max(1e-12, Math.min(1, 2 * (1 - normCdf(az))));
+  }
+
+  /* 1. CI <-> p <-> SE consistency check (Section 1 P0) */
+  function checkCiPConsistency(opts) {
+    var o = opts || {};
+    var est = Number(o.estimate);
+    var ciL = Number(o.ciLower);
+    var ciU = Number(o.ciUpper);
+    var pVal = Number(o.pValue);
+    var isRatio = o.isRatio !== false;
+    if (!isFinite(est) || !isFinite(ciL) || !isFinite(ciU) || ciU <= ciL) {
+      return { ok: false, severity: "P0", code: "invalid_ci", message: "Confidence interval bounds are missing or invalid." };
+    }
+    var se, z;
+    if (isRatio) {
+      if (est <= 0 || ciL <= 0 || ciU <= 0) {
+        return { ok: false, severity: "P0", code: "invalid_ratio_ci", message: "Ratio measure and CI bounds must be > 0." };
+      }
+      se = (Math.log(ciU) - Math.log(ciL)) / (2 * 1.959964);
+      z = se > 0 ? Math.abs(Math.log(est) / se) : 0;
+    } else {
+      se = (ciU - ciL) / (2 * 1.959964);
+      z = se > 0 ? Math.abs(est / se) : 0;
+    }
+    var impliedP = twoSidedPFromZ(z);
+    if (isFinite(pVal) && pVal > 0 && pVal <= 1) {
+      var crossesNull = isRatio ? (ciL <= 1 && ciU >= 1) : (ciL <= 0 && ciU >= 0);
+      if (crossesNull && pVal < 0.05) {
+        return {
+          ok: false, severity: "P0", code: "ci_p_null_conflict",
+          impliedSe: se, impliedP: impliedP,
+          message: "CI (" + ciL + " to " + ciU + ") crosses null, yet reported p = " + pVal + " (< 0.05; CI-implied p = " + impliedP.toFixed(3) + ")."
+        };
+      }
+      var relDiff = Math.abs(impliedP - pVal) / Math.max(0.005, pVal);
+      if (relDiff > 0.35 && Math.abs(impliedP - pVal) > 0.01) {
+        return {
+          ok: false, severity: "P0", code: "ci_p_mismatch",
+          impliedSe: se, impliedP: impliedP,
+          message: "Reported p = " + pVal + " does not match CI-implied p = " + impliedP.toFixed(3) + " (SE = " + se.toFixed(3) + ")."
+        };
+      }
+    }
+    return { ok: true, impliedSe: se, impliedP: impliedP };
+  }
+
+  /* 2. Event-count SE plausibility check (Section 1 P0) */
+  function checkEventPlausibility(opts) {
+    var o = opts || {};
+    var ciL = Number(o.ciLower);
+    var ciU = Number(o.ciUpper);
+    var e1 = Number(o.events1);
+    var e2 = Number(o.events2);
+    if (!isFinite(ciL) || !isFinite(ciU) || ciL <= 0 || ciU <= ciL || !isFinite(e1) || !isFinite(e2) || e1 <= 0 || e2 <= 0) {
+      return { ok: true };
+    }
+    var impliedSe = (Math.log(ciU) - Math.log(ciL)) / (2 * 1.959964);
+    var eventSe = Math.sqrt((1 / e1) + (1 / e2));
+    if (impliedSe < eventSe * 0.78 && !o.justified) {
+      return {
+        ok: false, severity: "P0", code: "implausible_narrow_ci",
+        impliedSe: impliedSe, eventSe: eventSe,
+        message: "CI-implied SE (" + impliedSe.toFixed(3) + ") is materially narrower than event-based SE sqrt(1/" + e1 + " + 1/" + e2 + ") = " + eventSe.toFixed(3) + "."
+      };
+    }
+    return { ok: true, impliedSe: impliedSe, eventSe: eventSe };
+  }
+
+  /* 3. Cross-render reconciliation check (Section 1 P0) */
+  function checkCrossRenderNumbers(renderedText, resultsObj) {
+    var txt = String(renderedText || "");
+    var issues = [];
+    if (!resultsObj || typeof resultsObj !== "object") return issues;
+    var est = resultsObj.estimate;
+    var i2 = resultsObj.i2;
+    if (est != null && isFinite(Number(est))) {
+      var estNum = Number(est);
+      var reRatio = /\b(?:RR|OR|HR|pooled\s+(?:RR|OR|HR))\s*(?:=|of|was)?\s*(\d+\.\d+)\b/gi;
+      var m;
+      while ((m = reRatio.exec(txt)) !== null) {
+        var found = Number(m[1]);
+        if (isFinite(found) && Math.abs(found - estNum) > 0.04 && (!Array.isArray(resultsObj.allowedEstimates) || resultsObj.allowedEstimates.indexOf(found) < 0)) {
+          issues.push({
+            severity: "P0", code: "cross_render_estimate_mismatch",
+            message: "Rendered estimate " + found + " conflicts with stats engine result " + estNum.toFixed(2) + "."
+          });
+        }
+      }
+    }
+    if (i2 != null && isFinite(Number(i2))) {
+      var i2Num = Number(i2);
+      var reI2 = /\bI2\s*(?:=|of|was)?\s*(\d+(?:\.\d+)?)\s*%/gi;
+      var m2;
+      while ((m2 = reI2.exec(txt)) !== null) {
+        var foundI2 = Number(m2[1]);
+        if (isFinite(foundI2) && Math.abs(foundI2 - i2Num) > 2.0) {
+          issues.push({
+            severity: "P0", code: "cross_render_i2_mismatch",
+            message: "Rendered I2 (" + foundI2 + "%) conflicts with stats engine I2 (" + i2Num.toFixed(1) + "%)."
+          });
+        }
+      }
+    }
+    return issues;
+  }
+
+  /* 4. Matched design enforcement (Section 1 & 8 P0) */
+  function checkMatchedDesign(studyType, text) {
+    var stLow = String(studyType || "").toLowerCase();
+    var txt = String(text || "");
+    var isMatched = /\bmatched\b/i.test(stLow) || /\b1\s*:\s*1\b[^.\n]{0,40}\bmatched\b|\bmatched\s+case[- ]control\b/i.test(txt);
+    if (!isMatched) return [];
+    var issues = [];
+    if (!/\bconditional\s+logistic\b|\bdiscordant\b|\bMcNemar\b/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "matched_requires_conditional",
+        message: "Matched study design declared, but conditional logistic regression or discordant-pair analysis is missing."
+      });
+    }
+    var mUnmatched = txt.match(/\bcrude\s+OR\s+(\d+\.\d+)/i);
+    if (mUnmatched && !/\bdiscordant\s+pairs\b|\bMcNemar\b/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "unmatched_crude_or_under_matched_design",
+        message: "Matched case-control reports crude OR (" + mUnmatched[1] + ") without discordant-pair / McNemar derivation."
+      });
+    }
+    return issues;
+  }
+
+  /* 5. Dates & timeline consistency (Section 1 & 6 P0) */
+  function checkTimelineConsistency(studyType, text) {
+    var txt = String(text || "");
+    var issues = [];
+    var mEnrol = txt.match(/between\s+([A-Za-z]+\s+\d{4})\s+and\s+([A-Za-z]+\s+\d{4})/i);
+    var mFut = txt.match(/(\d+)[- ]month\s+(?:prospective|follow[- ]?up)/i);
+    if (mEnrol && mFut) {
+      var months = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+      var p1 = mEnrol[1].trim().split(/\s+/);
+      var p2 = mEnrol[2].trim().split(/\s+/);
+      var m1 = months[p1[0].toLowerCase()], y1 = Number(p1[1]);
+      var m2 = months[p2[0].toLowerCase()], y2 = Number(p2[1]);
+      var dur = Number(mFut[1]);
+      if (m1 != null && m2 != null && isFinite(y1) && isFinite(y2) && isFinite(dur)) {
+        var spanMonths = (y2 - y1) * 12 + (m2 - m1) + 1;
+        if (spanMonths <= dur && /completed\s+\d+[- ]month\s+(?:vital|renal|follow)/i.test(txt) && !/through\s+[A-Za-z]+\s+\d{4}/i.test(txt)) {
+          issues.push({
+            severity: "P0", code: "impossible_followup_timeline",
+            message: "Enrolment window (" + mEnrol[1] + " to " + mEnrol[2] + ") cannot complete " + dur + "-month follow-up for late enrollees without an extended follow-up end date."
+          });
+        }
+      }
+    }
+    if (/\bcase\b/i.test(String(studyType || ""))) {
+      var mPres = txt.match(/\bDay\s+(\d+)\s+of\s+therapy,\s+she\s+presented\s+with\s+a\s+(\d+)[- ]day\s+history/i);
+      var mStarted = txt.match(/(\d+)\s+days\s+after\s+starting/i);
+      if (mPres && mStarted) {
+        var presDay = Number(mPres[1]);
+        var histDays = Number(mPres[2]);
+        var onsetDay = presDay - histDays;
+        var absDay = Number(mStarted[1]);
+        if (isFinite(onsetDay) && isFinite(absDay) && Math.abs(onsetDay - absDay) > 1 && /\bdeveloped\b[^.\n]{0,40}\b(\d+)\s+days\s+after/i.test(txt)) {
+          issues.push({
+            severity: "P0", code: "case_onset_day_contradiction",
+            message: "Onset day mismatch: Abstract says symptoms started " + absDay + " days after starting therapy, whereas presentation Day " + presDay + " minus " + histDays + "-day history implies Day " + onsetDay + "."
+          });
+        }
+      }
+    }
+    return issues;
+  }
+
+  /* 6. Definition registry conflict check (Section 1 P0) */
+  function checkDefinitionRegistry(text) {
+    var txt = String(text || "");
+    var issues = [];
+    var stdrMatches = [];
+    var reStdr = /sight[- ]threatening\s+(?:DR|diabetic\s+retinopathy)[^.\n]{0,60}?(\d+(?:\.\d+)?)%/gi;
+    var m;
+    while ((m = reStdr.exec(txt)) !== null) {
+      var val = Number(m[1]);
+      if (isFinite(val) && stdrMatches.indexOf(val) < 0) stdrMatches.push(val);
+    }
+    if (stdrMatches.length > 1) {
+      issues.push({
+        severity: "P0", code: "definition_conflict_stdr",
+        message: "Conflicting prevalence values for 'sight-threatening DR' (" + stdrMatches.join("% vs ") + "%). Define STDR once and use consistently."
+      });
+    }
+    return issues;
+  }
+
+  /* 7. Placeholder & identity scanner (Section 2 P0) */
+  function scanPlaceholders(text) {
+    var txt = String(text || "");
+    var patterns = [
+      { re: /_{4,}/g, label: "Blank fill line (____)" },
+      { re: /\[[^\]]*(?:Ref|University|Name of|Medical College|IEC Ref|Insert|TBD|Author)[^\]]*\]/gi, label: "Bracketed placeholder" },
+      { re: /\bTBD\b|\bLorem\s+ipsum\b|\bto\s+be\s+added\b/gi, label: "TBD / draft placeholder" },
+      { re: /DrillBit\s*\/\s*Turnitin/i, label: "Unguided plagiarism software slash-list" }
+    ];
+    var hits = [];
+    for (var i = 0; i < patterns.length; i++) {
+      var m = txt.match(patterns[i].re);
+      if (m && m.length) {
+        hits.push({
+          severity: "P0", code: "placeholder_detected",
+          message: patterns[i].label + " found (" + m[0] + "). Fill or remove before submission export."
+        });
+      }
+    }
+    return hits;
+  }
+
+  function checkAuthorIdentity(authorsText, meta, submissionMode) {
+    var raw = String(authorsText || "").trim();
+    var issues = [];
+    if (submissionMode && !raw) {
+      issues.push({
+        severity: "P0", code: "missing_real_authors",
+        message: "Enter real author full names and institutional affiliations before exporting Submission PDF."
+      });
+    } else if (/\bStudent\s+Researcher\b|\bClinical\s+Mentor\b|\bAuthor\s+Name\b|\bStewardMD\s+Academic\s+Research\s+Collaborative\b/i.test(raw)) {
+      issues.push({
+        severity: "P0", code: "placeholder_author",
+        message: "Placeholder author name ('Student Researcher' / 'Clinical Mentor') must be replaced with real full names, affiliations, and corresponding email."
+      });
+    } else if (/\bAnkit\s+Sharma\b|\b23M04189\b|\[?DEMO\s+(?:CANDIDATE|REG)/i.test(raw)) {
+      issues.push({
+        severity: "P0", code: "invented_demo_identity",
+        message: "Sample/demo candidate identity cannot be exported in a submission package; enter real author names and registration details."
+      });
+    }
+    if (meta && meta.requireAffiliations && !String(meta.affiliations || "").trim()) {
+      issues.push({
+        severity: "P0", code: "missing_affiliations",
+        message: "Institutional affiliation(s) for authors are required before exporting Submission PDF."
+      });
+    }
+    if (meta && meta.requireCorrespondingEmail && !/@/.test(String(meta.email || meta.correspondingEmail || ""))) {
+      issues.push({
+        severity: "P0", code: "missing_corresponding_email",
+        message: "Corresponding author email address is required for submission export."
+      });
+    }
+    return issues;
+  }
+
+  function checkArticleType(studyType, articleType) {
+    var st = String(studyType || "").toLowerCase();
+    var at = String(articleType || "").toLowerCase();
+    if (!at) return [];
+    if (st.indexOf("case report") >= 0 && at.indexOf("original article") >= 0) {
+      return [{ severity: "P0", code: "wrong_article_type", message: "Article type cannot be 'Original Article' for a Case Report." }];
+    }
+    if ((st.indexOf("systematic review") >= 0 || st.indexOf("meta-analysis") >= 0) && at.indexOf("original article") >= 0) {
+      return [{ severity: "P0", code: "wrong_article_type", message: "Article type cannot be 'Original Article' for a Systematic Review / Meta-Analysis." }];
+    }
+    return [];
+  }
+
+  /* 8. Claim-strength linter (Section 3 P0/P1) */
+  function checkClaimStrength(studyType, text, resultsObj) {
+    var st = String(studyType || "").toLowerCase();
+    var txt = String(text || "");
+    var issues = [];
+    var isRandomised = /\b(?:rct|randomi[sz]ed|clinical\s+trial|meta-analysis|systematic\s+review)\b/i.test(st);
+    if (!isRandomised) {
+      if (/\bnumber\s+needed\s+to\s+treat\b|\bNNT\s*=\s*\d/i.test(txt)) {
+        issues.push({
+          severity: "P0", code: "causal_nnt_observational",
+          message: "NNT / causal treatment effect wording is blocked for non-randomised observational studies."
+        });
+      }
+      if (/\b(?:pathway|exposure|intervention)\s+(?:lowered|reduced|prevented|preserved)\b/i.test(txt)) {
+        issues.push({
+          severity: "P1", code: "causal_verb_observational",
+          message: "Causal verb ('reduced/lowered/preserved') detected in non-randomised design; qualify as 'was associated with'."
+        });
+      }
+      if (/\bcross[- ]sectional\b/i.test(txt) && /\bindependent\s+predictors?\b/i.test(txt)) {
+        issues.push({
+          severity: "P1", code: "cross_sectional_predictors",
+          message: "Cross-sectional study uses 'predictors'; use 'correlates / associated factors' unless longitudinal."
+        });
+      }
+    }
+    var isCase = /\bcase\b/i.test(st);
+    if (isCase && /\bRUCAM\b/i.test(txt) && /\|\s*Confirmed\s*\|/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "rucam_confirmed_overclaim",
+        message: "RUCAM establishes causality probability (Probable / Highly Probable), not a 'Confirmed' table label in a DILI case report."
+      });
+    }
+    if (resultsObj && isFinite(Number(resultsObj.ciLower)) && isFinite(Number(resultsObj.ciUpper))) {
+      var isRatio = resultsObj.isRatio !== false;
+      var crossesNull = isRatio ? (Number(resultsObj.ciLower) <= 1 && Number(resultsObj.ciUpper) >= 1) : (Number(resultsObj.ciLower) <= 0 && Number(resultsObj.ciUpper) >= 0);
+      if (crossesNull && /\bsignificant(?:ly)?\s+(?:lowered|reduced|protective|efficacy|benefit)\b/i.test(txt)) {
+        issues.push({
+          severity: "P0", code: "significance_claim_crosses_null",
+          message: "Text claims statistically significant benefit while the primary confidence interval crosses null."
+        });
+      }
+      if (isFinite(Number(resultsObj.i2)) && Number(resultsObj.i2) > 75 && /(?:\bGRADE\s+certainty\s*(?:is|was|:|\|)\s*(?:rated\s+)?High\b|\+\+\+\+\s*High\b)/i.test(txt)) {
+        issues.push({
+          severity: "P1", code: "grade_cap_violated",
+          message: "GRADE certainty cannot be 'High' when I2 > 75%; downgrade for inconsistency."
+        });
+      }
+    }
+    return issues;
+  }
+
+  /* 9. Submission PDF branding scanner (Section 2 & 11 P0) */
+  function scanSubmissionPdfBranding(pdfText) {
+    var txt = String(pdfText || "");
+    var issues = [];
+    if (/Created\s+using[\s\S]{0,120}ResearchMD|Powered\s+by[\s\S]{0,120}StewardMD/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "branding_in_submission_pdf",
+        message: "Product branding ('Created using ResearchMD | Powered by StewardMD') must not appear in submission PDF."
+      });
+    }
+    if (/Word\s+count:\s*Main\s+text/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "wordcount_header_in_submission_pdf",
+        message: "Internal 'Word count:' header must not appear in submission PDF."
+      });
+    }
+    if (/\bStudent\s+Researcher\b|\bClinical\s+Mentor\b/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "placeholder_author_in_submission_pdf",
+        message: "Placeholder author ('Student Researcher' / 'Clinical Mentor') must not appear in submission PDF."
+      });
+    }
+    return issues;
+  }
+
+  /* 10. Master evaluation entry point for Manuscript preflight & export */
+  function evaluateManuscript(opts) {
+    var o = opts || {};
+    var man = o.manuscript || {};
+    var proj = o.project || {};
+    var secs = Array.isArray(man.sections) ? man.sections : [];
+    var fullText = secs.map(function (s) { return (s.heading || "") + "\n" + (s.text || ""); }).join("\n\n");
+    var issues = [];
+    var isDemo = !!(proj.isTutorial || proj.tutorial || proj.isDemo || o.isDemo);
+    var submissionMode = !!o.submissionMode;
+    var stRaw = String(proj.study_type || proj.studyType || "");
+    var stLow = stRaw.toLowerCase();
+    var isCase = stLow.indexOf("case report") >= 0 || stLow.indexOf("case series") >= 0;
+    var isSr = stLow.indexOf("systematic review") >= 0 || stLow.indexOf("meta-analysis") >= 0 || stLow.indexOf("meta analysis") >= 0;
+    var acMeta = o.academicMeta || {};
+
+    if (submissionMode && isDemo) {
+      issues.push({
+        severity: "P0", code: "demo_submission_blocked",
+        message: "Demo project - start a real project with your own data and ethics approval to export a clean Submission PDF."
+      });
+    }
+    if (submissionMode) {
+      issues = issues.concat(scanPlaceholders(fullText));
+      var authTxt = o.authorsText || man.authorsText || (Array.isArray(man.authors) ? man.authors.join(", ") : "");
+      issues = issues.concat(checkAuthorIdentity(authTxt, o.meta || {}, true));
+
+      if (o.requireConsentCheck || (isCase && o.consentObtained === false)) {
+        var hasConsentPhrase = /written\s+informed\s+consent\s+was\s+obtained/i.test(fullText) && !/\[Author:/i.test(fullText);
+        if (o.consentObtained === false || (!o.consentObtained && !hasConsentPhrase)) {
+          issues.push({
+            severity: "P0", code: "missing_patient_consent",
+            message: "Document signed written informed patient consent (or complete Publication Consent) before exporting Submission PDF."
+          });
+        }
+      }
+      if (o.requireEthicsCheck && !isCase && !isSr && !o.iecWaiver) {
+        var iecRef = String(acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || (o.meta && o.meta.approvalNo) || "").trim();
+        var iecOk = iecRef.length >= 4 && !/\[IEC|\[Author:|Pending|____|TBD/i.test(iecRef);
+        if (!iecOk) {
+          issues.push({
+            severity: "P0", code: "missing_ethics_approval",
+            message: "Enter your Institutional Ethics Committee (IEC/IRB) approval number and date before exporting Submission PDF."
+          });
+        }
+      }
+      if (o.isThesisMode && acMeta) {
+        var plagPct = String(acMeta.plagiarismPercent || "").trim();
+        if (!plagPct || /____|TBD|\[/i.test(plagPct)) {
+          issues.push({
+            severity: "P0", code: "missing_plagiarism_report",
+            message: "Enter your verified similarity index (%) from a single selected plagiarism tool before exporting Submission PDF."
+          });
+        }
+        var plagToolVal = String(acMeta.plagiarismTool || "").trim();
+        if (/DrillBit\s*\/\s*Turnitin/i.test(plagToolVal)) {
+          issues.push({
+            severity: "P0", code: "unguided_plagiarism_tool",
+            message: "Select the actual single plagiarism tool used (e.g. DrillBit or Turnitin) rather than an unguided slash-list."
+          });
+        }
+        var acIdentStr = [acMeta.candidate, acMeta.regNo, acMeta.guide, acMeta.hodName, acMeta.principalName].join(" ");
+        if (/\bAnkit\s+Sharma\b|\b23M04189\b|\[?DEMO\s+(?:CANDIDATE|REG|GUIDE|HOD|DEAN)/i.test(acIdentStr + " " + fullText)) {
+          issues.push({
+            severity: "P0", code: "invented_demo_identity",
+            message: "Sample/demo thesis identity fields must be replaced with your real candidate, registration, guide, and institution details."
+          });
+        }
+      }
+      if (o.requireDatasetTraceability && !isDemo) {
+        var dsHash = String(o.datasetHash || man.datasetHash || "").trim();
+        if (dsHash.length < 16) {
+          issues.push({
+            severity: "P0", code: "missing_dataset_traceability",
+            message: "Upload/bind a CSV dataset or master chart so all numerical results are traced to a SHA-256 dataset hash."
+          });
+        }
+      }
+    }
+    issues = issues.concat(checkArticleType(stRaw, o.articleType || man.articleType));
+    issues = issues.concat(checkMatchedDesign(stRaw, fullText));
+    issues = issues.concat(checkTimelineConsistency(stRaw, fullText));
+    issues = issues.concat(checkDefinitionRegistry(fullText));
+    issues = issues.concat(checkClaimStrength(stRaw, fullText, o.resultsObj));
+    if (o.tableCount != null && Number(o.tableCount) >= 0) {
+      issues = issues.concat(checkTableCrossRefs(fullText, Number(o.tableCount)));
+    }
+    if (o.resultsObj) {
+      issues = issues.concat(checkCrossRenderNumbers(fullText, o.resultsObj));
+      if (o.resultsObj.ciLower != null && o.resultsObj.ciUpper != null && o.resultsObj.estimate != null) {
+        var cip = checkCiPConsistency(o.resultsObj);
+        if (!cip.ok) issues.push({ severity: cip.severity || "P0", code: cip.code, message: cip.message });
+      }
+      if (o.resultsObj.events1 > 0 && o.resultsObj.events2 > 0 && o.resultsObj.ciLower > 0 && o.resultsObj.ciUpper > 0) {
+        var evp = checkEventPlausibility(o.resultsObj);
+        if (!evp.ok) issues.push({ severity: evp.severity || "P0", code: evp.code, message: evp.message });
+      }
+    }
+
+    var red = issues.filter(function (x) { return x.severity === "P0"; });
+    var amber = issues.filter(function (x) { return x.severity === "P1"; });
+    var hasCode = function (codes) {
+      for (var ii = 0; ii < issues.length; ii++) {
+        if (codes.indexOf(issues[ii].code) >= 0) return true;
+      }
+      return false;
+    };
+    var green = [];
+    if (!hasCode(["demo_submission_blocked"])) green.push("Real non-demo project");
+    if (!hasCode(["placeholder_author", "missing_real_authors", "missing_corresponding_email"])) green.push("Author identity");
+    if (!hasCode(["wrong_article_type"])) green.push("Article type match");
+    if (!hasCode(["placeholder_detected"])) green.push("Zero unresolved placeholders");
+    if (!hasCode(["missing_ethics_approval", "missing_patient_consent", "missing_plagiarism_report"])) green.push("Ethics / consent / declarations");
+    if (!hasCode(["cross_render_estimate_mismatch", "cross_render_i2_mismatch", "ci_p_null_conflict", "ci_p_mismatch", "implausible_narrow_ci", "matched_requires_conditional", "unmatched_crude_or_under_matched_design"])) {
+      green.push("Numbers, design & CI consistency");
+    }
+    if (!hasCode(["causal_nnt_observational", "significance_claim_crosses_null", "rucam_confirmed_overclaim"])) {
+      green.push("Claim strength matches evidence");
+    }
+    if (!hasCode(["phantom_table_reference", "raw_ascii_typography_leak", "invented_demo_identity", "unguided_plagiarism_tool"])) {
+      green.push("Table cross-references & typography");
+    }
+    if (!hasCode(["missing_dataset_traceability"])) {
+      green.push("Dataset SHA-256 traceability");
+    }
+
+    return {
+      ok: red.length === 0,
+      p0Count: red.length,
+      p1Count: amber.length,
+      light: red.length > 0 ? "RED" : (amber.length > 0 ? "AMBER" : "GREEN"),
+      red: red,
+      amber: amber,
+      green: green,
+      issues: issues
+    };
+  }
+
+  function checkTableCrossRefs(text, tableCount) {
+    var issues = [];
+    var nTables = Number(tableCount || 0);
+    if (!text || nTables < 0) return issues;
+    var rx = /\bTable\s+(\d+)\b/g;
+    var m;
+    var bad = {};
+    while ((m = rx.exec(String(text))) !== null) {
+      var num = parseInt(m[1], 10);
+      if (num > nTables && !bad[num]) {
+        bad[num] = true;
+        issues.push({
+          severity: "P0",
+          code: "phantom_table_reference",
+          tableNumber: num,
+          tableCount: nTables,
+          message: "Manuscript cites Table " + num + ", but only " + nTables + " tables exist in the exported document."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkTypographyLint(renderedPdfText) {
+    var issues = [];
+    var s = String(renderedPdfText || "");
+    if (!s) return issues;
+    var checks = [
+      { rx: />=/g, label: "raw ASCII '>=' instead of typographic '>='" },
+      { rx: /<=/g, label: "raw ASCII '<=' instead of typographic '<='" },
+      { rx: /\bI2\b/g, label: "unformatted 'I2' instead of superscript 'I2'" },
+      { rx: /\bm\^2\b/g, label: "unformatted 'm^2' instead of superscript 'm2'" },
+      { rx: /\d+(?:\.\d+)?\s*x\s*ULN\b/gi, label: "ASCII 'x ULN' instead of multiplication sign" }
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var matches = s.match(checks[i].rx);
+      if (matches && matches.length) {
+        issues.push({
+          severity: "P0",
+          code: "raw_ascii_typography_leak",
+          count: matches.length,
+          sample: matches[0],
+          message: "PDF text contains " + matches.length + " instance(s) of " + checks[i].label + " (sample: '" + matches[0] + "')."
+        });
+      }
+    }
+    return issues;
+  }
+
+  SMD.gates = {
+    checkCiPConsistency: checkCiPConsistency,
+    checkEventPlausibility: checkEventPlausibility,
+    checkCrossRenderNumbers: checkCrossRenderNumbers,
+    checkMatchedDesign: checkMatchedDesign,
+    checkTimelineConsistency: checkTimelineConsistency,
+    checkDefinitionRegistry: checkDefinitionRegistry,
+    scanPlaceholders: scanPlaceholders,
+    checkAuthorIdentity: checkAuthorIdentity,
+    checkArticleType: checkArticleType,
+    checkClaimStrength: checkClaimStrength,
+    scanSubmissionPdfBranding: scanSubmissionPdfBranding,
+    checkTableCrossRefs: checkTableCrossRefs,
+    checkTypographyLint: checkTypographyLint,
+    evaluateManuscript: evaluateManuscript
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = SMD.gates;
+  }
+})(typeof window !== "undefined" ? window : globalThis);

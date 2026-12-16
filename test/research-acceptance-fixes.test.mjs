@@ -339,7 +339,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(rSrc, /function orbHtml\(label, sublabel, steps\)/);
     assert.match(rSrc, /rmd-orb-loader/);
     assert.match(rSrc, /rmd-shimmer-track/);
-    assert.match(rSrc, /font:\s*15\.5px\/1\.6 var\(--rmd-f\)/);
+    assert.match(rSrc, /font:\s*(?:400 )?15(?:\.5)?px\/1\.(?:45|6) var\(--rmd-f\)/);
     assert.match(tSrc, /Researching & finding the best topics for you/);
     assert.match(tSrc, /rmdTopicSnakeSlot/);
     assert.match(tSrc, /fetchEuropePmcFallback/);

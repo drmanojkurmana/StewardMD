@@ -211,7 +211,7 @@ test('wiring: loader at boot, Home tile with kill switch, back gesture, tool gro
   const INDEX = read('index.html'), HOME = read('home.js'), SWIPE = read('swipe-back.js'), TG = read('tool-groups.js'), L = read('endolab-loader.js');
   assert.ok(/<script src="\/endolab-loader\.js\?v=edl[\w-]+" defer><\/script>/.test(INDEX));
   assert.ok(!/src="\/endolab\.js/.test(INDEX), 'endolab.js must load on first open only');
-  assert.ok(/\{ act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab"/.test(HOME));
+  assert.ok(/\{ act: "endolab", ic: "gastroenterology", tt: "EndoVision"/.test(HOME));
   assert.ok(/endolab: function \(\) \{[\s\S]{0,200}homeToolEligible\(t\)/.test(HOME));
   assert.ok(/ENDOLAB\.isOpen\(\)\) return true/.test(SWIPE) && /ENDOLAB\.back\(\)/.test(SWIPE));
   assert.ok(/endolab: "/.test(TG));

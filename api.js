@@ -459,6 +459,7 @@
   function renderList() {
     st.name = null; setTitle("Drugs", false);
     var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; closeDrawer();
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} }
     renderSideList();
     if (isWide()) renderMainPlaceholder();
   }
@@ -1090,6 +1091,8 @@
       if (!nBrands) { bb.style.display = "none"; }
       else { bb.style.display = ""; bb.setAttribute("aria-label", cnt + (nBrands === 1 ? " brand" : " brands") + " available"); bb.innerHTML = dbIco("pills") + '<span class="db-bb-lbl"><b>' + cnt + '</b>' + (nBrands === 1 ? " brand" : " brands") + '</span>'; }
     }
+    // Save sits beside Brands as a bookmark; Renal dose / Dose for a patient join the page's action row.
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, d.composition); } catch (e) {} }
     if (dwOpen) openDrawer();
     loadStructured(d.composition);
     resolveBareCeilingPrice(d);
@@ -1193,7 +1196,7 @@
     root.classList.add("on"); document.body.classList.add("db-lock");
     renderList();
   }
-  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
+  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} } root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
   // Demo-A sheet gesture: 1:1 drag on the grab handle dismisses, with rubber-band resistance.
   function attachSheetGestures() {
     if (!root) return;

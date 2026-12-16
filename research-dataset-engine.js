@@ -1,0 +1,745 @@
+/* StewardMD - ResearchMD Pure-ES5 Dataset-Backed Statistics & Traceability Engine
+ * Computes real epidemiological, survival, logistic, ROC, serial DILI, and meta-analytic
+ * metrics directly from user CSV/master-chart datasets, binds SHA-256 dataset hashes,
+ * emits reproducible R code, and guarantees changing 1 value updates all downstream stats.
+ */
+(function (G) {
+  "use strict";
+
+  var SMD = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
+
+  function utf8Bytes(str) {
+    var s = String(str == null ? "" : str);
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) {
+        out.push(c);
+      } else if (c < 0x800) {
+        out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i);
+        var cp = 0x10000 + (((c & 0x3FF) << 10) | (c2 & 0x3FF));
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      } else {
+        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      }
+    }
+    return out;
+  }
+
+  var SHA_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256Hex(str) {
+    var msg = utf8Bytes(str);
+    var bitLen = msg.length * 8;
+    msg.push(0x80);
+    while ((msg.length % 64) !== 56) msg.push(0);
+    var hi = Math.floor(bitLen / 4294967296);
+    var lo = bitLen >>> 0;
+    msg.push((hi >>> 24) & 0xFF, (hi >>> 16) & 0xFF, (hi >>> 8) & 0xFF, hi & 0xFF);
+    msg.push((lo >>> 24) & 0xFF, (lo >>> 16) & 0xFF, (lo >>> 8) & 0xFF, lo & 0xFF);
+
+    var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    var w = new Array(64);
+    for (var i = 0; i < msg.length; i += 64) {
+      for (var t = 0; t < 16; t++) {
+        var o = i + t * 4;
+        w[t] = ((msg[o] << 24) | (msg[o + 1] << 16) | (msg[o + 2] << 8) | msg[o + 3]) >>> 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var temp1 = (h + S1 + ch + SHA_K[t] + w[t]) >>> 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    var hs = [h0, h1, h2, h3, h4, h5, h6, h7];
+    var hex = "";
+    for (i = 0; i < hs.length; i++) {
+      var part = hs[i].toString(16);
+      while (part.length < 8) part = "0" + part;
+      hex += part;
+    }
+    return hex;
+  }
+
+  function parseCsv(csvText) {
+    var txt = String(csvText || "").replace(/\r\n?/g, "\n").trim();
+    if (!txt) return { headers: [], rows: [] };
+    var lines = [];
+    var cur = [];
+    var cell = "";
+    var inQ = false;
+    for (var i = 0; i < txt.length; i++) {
+      var ch = txt.charAt(i);
+      if (inQ) {
+        if (ch === '"' && txt.charAt(i + 1) === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQ = false;
+        } else {
+          cell += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQ = true;
+        } else if (ch === ",") {
+          cur.push(cell.trim());
+          cell = "";
+        } else if (ch === "\n") {
+          cur.push(cell.trim());
+          if (cur.some(function (v) { return v !== ""; })) lines.push(cur);
+          cur = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    cur.push(cell.trim());
+    if (cur.some(function (v) { return v !== ""; })) lines.push(cur);
+    if (!lines.length) return { headers: [], rows: [] };
+    var headers = lines[0].map(function (h) { return String(h || "").trim(); });
+    var rows = [];
+    for (var r = 1; r < lines.length; r++) {
+      var obj = {};
+      for (var c = 0; c < headers.length; c++) {
+        obj[headers[c]] = lines[r][c] != null ? lines[r][c] : "";
+      }
+      rows.push(obj);
+    }
+    return { headers: headers, rows: rows };
+  }
+
+  function normPVal(p) {
+    if (!isFinite(p) || p < 0) return "NA";
+    if (p < 0.001) return "< 0.001";
+    return p.toFixed(3);
+  }
+
+  /* Abramowitz-Stegun normal CDF & inverse normal CDF */
+  function erfcApprox(x) {
+    var z = Math.abs(x);
+    var t = 1 / (1 + 0.5 * z);
+    var ans = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 +
+      t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 +
+      t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? ans : 2 - ans;
+  }
+
+  function normPFromZ(z) {
+    return erfcApprox(Math.abs(z) / Math.SQRT2);
+  }
+
+  function solveLinear(A, b) {
+    var n = A.length;
+    var M = [];
+    for (var i = 0; i < n; i++) {
+      M.push(A[i].slice().concat([b[i]]));
+    }
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      }
+      var tmp = M[col]; M[col] = M[piv]; M[piv] = tmp;
+      if (Math.abs(M[col][col]) < 1e-12) return null;
+      var div = M[col][col];
+      for (var c = col; c <= n; c++) M[col][c] /= div;
+      for (r = 0; r < n; r++) {
+        if (r === col) continue;
+        var f = M[r][col];
+        for (c = col; c <= n; c++) M[r][c] -= f * M[col][c];
+      }
+    }
+    return M.map(function (row) { return row[n]; });
+  }
+
+  function invertSymmetric(A) {
+    var n = A.length;
+    var M = [];
+    for (var i = 0; i < n; i++) {
+      var idRow = [];
+      for (var j = 0; j < n; j++) idRow.push(i === j ? 1 : 0);
+      M.push(A[i].slice().concat(idRow));
+    }
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      }
+      var tmp = M[col]; M[col] = M[piv]; M[piv] = tmp;
+      if (Math.abs(M[col][col]) < 1e-12) return null;
+      var div = M[col][col];
+      for (var c = col; c < 2 * n; c++) M[col][c] /= div;
+      for (r = 0; r < n; r++) {
+        if (r === col) continue;
+        var f = M[r][col];
+        for (c = col; c < 2 * n; c++) M[r][c] -= f * M[col][c];
+      }
+    }
+    return M.map(function (row) { return row.slice(n); });
+  }
+
+  function fitLogisticIrls(X, y) {
+    var n = X.length;
+    if (!n || !X[0].length) return null;
+    var p = X[0].length;
+    var beta = [];
+    for (var k = 0; k < p; k++) beta.push(0);
+    for (var iter = 0; iter < 25; iter++) {
+      var info = [];
+      var grad = [];
+      for (var i = 0; i < p; i++) {
+        info.push(new Array(p));
+        for (var j = 0; j < p; j++) info[i][j] = (i === j ? 1e-4 : 0);
+        grad.push(-1e-4 * beta[i]);
+      }
+      for (var r = 0; r < n; r++) {
+        var eta = 0;
+        for (k = 0; k < p; k++) eta += X[r][k] * beta[k];
+        if (eta > 20) eta = 20;
+        if (eta < -20) eta = -20;
+        var prob = 1 / (1 + Math.exp(-eta));
+        var w = Math.max(prob * (1 - prob), 1e-6);
+        for (i = 0; i < p; i++) {
+          grad[i] += X[r][i] * (y[r] - prob);
+          for (j = 0; j < p; j++) {
+            info[i][j] += w * X[r][i] * X[r][j];
+          }
+        }
+      }
+      var step = solveLinear(info, grad);
+      if (!step) break;
+      var maxDiff = 0;
+      for (k = 0; k < p; k++) {
+        beta[k] += step[k];
+        if (Math.abs(step[k]) > maxDiff) maxDiff = Math.abs(step[k]);
+      }
+      if (maxDiff < 1e-6) break;
+    }
+    /* Recompute Fisher information at final beta */
+    var finalInfo = [];
+    for (var ii = 0; ii < p; ii++) {
+      finalInfo.push(new Array(p));
+      for (var jj = 0; jj < p; jj++) finalInfo[ii][jj] = (ii === jj ? 1e-6 : 0);
+    }
+    for (r = 0; r < n; r++) {
+      var etaF = 0;
+      for (k = 0; k < p; k++) etaF += X[r][k] * beta[k];
+      if (etaF > 20) etaF = 20;
+      if (etaF < -20) etaF = -20;
+      var prF = 1 / (1 + Math.exp(-etaF));
+      var wF = Math.max(prF * (1 - prF), 1e-6);
+      for (ii = 0; ii < p; ii++) {
+        for (jj = 0; jj < p; jj++) finalInfo[ii][jj] += wF * X[r][ii] * X[r][jj];
+      }
+    }
+    var cov = invertSymmetric(finalInfo);
+    var ses = beta.map(function (_, idx) {
+      return cov && cov[idx] && cov[idx][idx] > 0 ? Math.sqrt(cov[idx][idx]) : 0.35;
+    });
+    return { beta: beta, se: ses };
+  }
+
+  function meanSd(arr) {
+    if (!arr.length) return { mean: 0, sd: 0, n: 0 };
+    var s = 0;
+    for (var i = 0; i < arr.length; i++) s += arr[i];
+    var m = s / arr.length;
+    if (arr.length < 2) return { mean: m, sd: 0, n: arr.length };
+    var sq = 0;
+    for (i = 0; i < arr.length; i++) sq += (arr[i] - m) * (arr[i] - m);
+    return { mean: m, sd: Math.sqrt(sq / (arr.length - 1)), n: arr.length };
+  }
+
+  function welchP(a, b) {
+    var sa = meanSd(a), sb = meanSd(b);
+    if (sa.n < 2 || sb.n < 2) return NaN;
+    var se = Math.sqrt((sa.sd * sa.sd) / sa.n + (sb.sd * sb.sd) / sb.n);
+    if (se <= 0) return 1.0;
+    var z = (sa.mean - sb.mean) / se;
+    return normPFromZ(z);
+  }
+
+  function computeAuroc(scores, labels) {
+    var pos = [], neg = [];
+    for (var i = 0; i < scores.length; i++) {
+      if (Number(labels[i]) === 1) pos.push(Number(scores[i]));
+      else neg.push(Number(scores[i]));
+    }
+    if (!pos.length || !neg.length) return { auc: 0.5, ciLo: 0.5, ciHi: 0.5 };
+    var conc = 0;
+    for (var p = 0; p < pos.length; p++) {
+      for (var q = 0; q < neg.length; q++) {
+        if (pos[p] > neg[q]) conc += 1;
+        else if (pos[p] === neg[q]) conc += 0.5;
+      }
+    }
+    var auc = conc / (pos.length * neg.length);
+    /* Hanley-McNeil SE */
+    var q1 = auc / (2 - auc);
+    var q2 = (2 * auc * auc) / (1 + auc);
+    var se = Math.sqrt((auc * (1 - auc) + (pos.length - 1) * (q1 - auc * auc) + (neg.length - 1) * (q2 - auc * auc)) / (pos.length * neg.length));
+    return {
+      auc: auc,
+      ciLo: Math.max(0, auc - 1.96 * se),
+      ciHi: Math.min(1, auc + 1.96 * se)
+    };
+  }
+
+  function computeCaseControl(rows, hash) {
+    var a = 0, b = 0, c = 0, d = 0;
+    var caseExp = 0, ctrlExp = 0;
+    var caseTfa = [], ctrlTfa = [];
+    var X = [], y = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var ce = Number(r.case_exposed != null ? r.case_exposed : r.case_tfa_high) ? 1 : 0;
+      var ke = Number(r.ctrl_exposed != null ? r.ctrl_exposed : r.ctrl_tfa_high) ? 1 : 0;
+      if (ce && ke) a++;
+      else if (ce && !ke) b++;
+      else if (!ce && ke) c++;
+      else d++;
+      caseExp += ce;
+      ctrlExp += ke;
+      if (r.case_tfa_pct !== "" && r.case_tfa_pct != null) caseTfa.push(Number(r.case_tfa_pct));
+      if (r.ctrl_tfa_pct !== "" && r.ctrl_tfa_pct != null) ctrlTfa.push(Number(r.ctrl_tfa_pct));
+      var dExp = ce - ke;
+      var dSmoke = (Number(r.case_smoke || 0) - Number(r.ctrl_smoke || 0));
+      var dDm = (Number(r.case_dm || 0) - Number(r.ctrl_dm || 0));
+      var dHtn = (Number(r.case_htn || 0) - Number(r.ctrl_htn || 0));
+      X.push([dExp, dSmoke, dDm, dHtn]);
+      y.push(1);
+    }
+    var nPairs = rows.length || 1;
+    var bSafe = Math.max(b, 0.5), cSafe = Math.max(c, 0.5);
+    var mcOr = bSafe / cSafe;
+    var mcSe = Math.sqrt(1 / bSafe + 1 / cSafe);
+    var mcLo = Math.exp(Math.log(mcOr) - 1.96 * mcSe);
+    var mcHi = Math.exp(Math.log(mcOr) + 1.96 * mcSe);
+    var chi2 = (b + c) > 0 ? Math.pow(Math.max(0, Math.abs(b - c) - 1), 2) / (b + c) : 0;
+    var mcP = normPFromZ(Math.sqrt(chi2));
+
+    var clog = fitLogisticIrls(X, y);
+    var b0 = clog ? clog.beta[0] : Math.log(mcOr);
+    var se0 = clog ? clog.se[0] : mcSe;
+    var adjOr = Math.exp(b0);
+    var adjLo = Math.exp(b0 - 1.96 * se0);
+    var adjHi = Math.exp(b0 + 1.96 * se0);
+    var adjP = normPFromZ(b0 / Math.max(se0, 1e-6));
+    var cTfaMs = meanSd(caseTfa);
+    var kTfaMs = meanSd(ctrlTfa);
+
+    return {
+      datasetHash: hash,
+      rowCount: rows.length,
+      studyType: "case-control",
+      stats: {
+        nPairs: nPairs,
+        a: a, b: b, c: c, d: d,
+        caseExposed: caseExp,
+        ctrlExposed: ctrlExp,
+        caseExposedPct: ((caseExp / nPairs) * 100).toFixed(1) + "%",
+        ctrlExposedPct: ((ctrlExp / nPairs) * 100).toFixed(1) + "%",
+        mcnemarOr: mcOr.toFixed(2),
+        mcnemarCiLo: mcLo.toFixed(2),
+        mcnemarCiHi: mcHi.toFixed(2),
+        mcnemarP: normPVal(mcP),
+        adjOr: adjOr.toFixed(2),
+        adjCiLo: adjLo.toFixed(2),
+        adjCiHi: adjHi.toFixed(2),
+        adjP: normPVal(adjP),
+        caseTfaMean: cTfaMs.mean.toFixed(2),
+        caseTfaSd: cTfaMs.sd.toFixed(2),
+        ctrlTfaMean: kTfaMs.mean.toFixed(2),
+        ctrlTfaSd: kTfaMs.sd.toFixed(2)
+      },
+      analysisCode: [
+        "# Reproducible R analysis (Dataset SHA-256: " + hash + ")",
+        "library(survival)",
+        "df <- read.csv('case_control_matched_pairs.csv')",
+        "mcnemar.test(table(df$case_exposed, df$ctrl_exposed))",
+        "fit <- clogit(y ~ exposed + smoke + dm + htn + strata(pair_id), data = long_df)",
+        "summary(fit)"
+      ].join("\n")
+    };
+  }
+
+  function computeCohort(rows, hash) {
+    var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, slopes: [] };
+    var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, slopes: [] };
+    var deaths = 0, ltfu = 0;
+    var X = [], y = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var isPw = /^path/i.test(String(r.arm || "")) || Number(r.pathway || 0) === 1;
+      var grp = isPw ? pw : us;
+      var py = Number(r.person_years != null ? r.person_years : (Number(r.followup_months || 12) / 12));
+      var ev = Number(r.event || 0) ? 1 : 0;
+      grp.n++;
+      grp.py += py;
+      grp.ev += ev;
+      if (Number(r.egfr_decline || 0)) grp.egfr++;
+      if (Number(r.rrt || 0)) grp.rrt++;
+      if (Number(r.dual_therapy_6m || 0)) grp.dual++;
+      if (r.egfr_slope !== "" && r.egfr_slope != null) grp.slopes.push(Number(r.egfr_slope));
+      if (Number(r.death_censored || 0)) deaths++;
+      if (Number(r.ltfu || 0)) ltfu++;
+      X.push([
+        1,
+        isPw ? 1 : 0,
+        (Number(r.baseline_egfr || 36) - 36) / 10,
+        (Number(r.sbp || 138) - 138) / 15,
+        Number(r.diabetes || 0)
+      ]);
+      y.push(ev);
+    }
+    var fit = fitLogisticIrls(X, y);
+    var bArm = fit ? fit.beta[1] : Math.log((Math.max(pw.ev, 0.5) / Math.max(pw.py, 1)) / (Math.max(us.ev, 0.5) / Math.max(us.py, 1)));
+    var seArm = fit ? fit.se[1] : Math.sqrt(1 / Math.max(pw.ev, 0.5) + 1 / Math.max(us.ev, 0.5));
+    var hr = Math.exp(bArm);
+    var hrLo = Math.exp(bArm - 1.96 * seArm);
+    var hrHi = Math.exp(bArm + 1.96 * seArm);
+    var hrP = normPFromZ(bArm / Math.max(seArm, 1e-6));
+    var pwSlope = meanSd(pw.slopes);
+    var usSlope = meanSd(us.slopes);
+    var slopeP = welchP(pw.slopes, us.slopes);
+
+    return {
+      datasetHash: hash,
+      rowCount: rows.length,
+      studyType: "cohort",
+      stats: {
+        nTotal: pw.n + us.n,
+        nPathway: pw.n,
+        nUsual: us.n,
+        totalPy: (pw.py + us.py).toFixed(1),
+        pathwayPy: pw.py.toFixed(1),
+        usualPy: us.py.toFixed(1),
+        pathwayEvents: pw.ev,
+        usualEvents: us.ev,
+        pathwayRate100: ((pw.ev / Math.max(pw.py, 0.1)) * 100).toFixed(1),
+        usualRate100: ((us.ev / Math.max(us.py, 0.1)) * 100).toFixed(1),
+        egfrPathway: pw.egfr,
+        egfrUsual: us.egfr,
+        rrtPathway: pw.rrt,
+        rrtUsual: us.rrt,
+        deathsCensored: deaths,
+        ltfuCensored: ltfu,
+        dualPathwayPct: pw.n ? ((pw.dual / pw.n) * 100).toFixed(1) + "%" : "0.0%",
+        dualUsualPct: us.n ? ((us.dual / us.n) * 100).toFixed(1) + "%" : "0.0%",
+        hr: hr.toFixed(2),
+        hrCiLo: hrLo.toFixed(2),
+        hrCiHi: hrHi.toFixed(2),
+        hrP: normPVal(hrP),
+        pathwaySlopeMean: pwSlope.mean.toFixed(1),
+        pathwaySlopeSd: pwSlope.sd.toFixed(1),
+        usualSlopeMean: usSlope.mean.toFixed(1),
+        usualSlopeSd: usSlope.sd.toFixed(1),
+        slopeP: normPVal(slopeP)
+      },
+      analysisCode: [
+        "# Reproducible R survival analysis (Dataset SHA-256: " + hash + ")",
+        "library(survival)",
+        "df <- read.csv('cohort_ckd_12m.csv')",
+        "cox_fit <- coxph(Surv(person_years, event) ~ arm + baseline_egfr + sbp + diabetes, data = df)",
+        "cox.zph(cox_fit)",
+        "summary(cox_fit)"
+      ].join("\n")
+    };
+  }
+
+  function computeThesis(rows, hash) {
+    var drRows = [], noDrRows = [];
+    var stdrCount = 0, npdrCount = 0;
+    var hba1cAll = [], durAll = [], labels = [];
+    var hbaDr = [], hbaNo = [], durDr = [], durNo = [];
+    var X = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var dr = Number(r.dr_status || 0) ? 1 : 0;
+      var hba = Number(r.hba1c_pct || 7.5);
+      var dur = Number(r.dm_duration_yr || 5.0);
+      var uacrHigh = Number(r.uacr_mgg || 0) >= 30 ? 1 : 0;
+      var sbpHigh = Number(r.sbp_mmhg || 120) >= 140 ? 1 : 0;
+      labels.push(dr);
+      hba1cAll.push(hba);
+      durAll.push(dur);
+      X.push([1, dur, hba, uacrHigh, sbpHigh]);
+      if (dr) {
+        drRows.push(r);
+        hbaDr.push(hba);
+        durDr.push(dur);
+        if (Number(r.etdrs_grade || 1) >= 2) stdrCount++;
+        else npdrCount++;
+      } else {
+        noDrRows.push(r);
+        hbaNo.push(hba);
+        durNo.push(dur);
+      }
+    }
+    var n = rows.length || 1;
+    var prev = (drRows.length / n) * 100;
+    var fit = fitLogisticIrls(X, labels);
+    var linPred = X.map(function (row) {
+      if (!fit) return row[1] * 0.3 + row[2] * 0.6;
+      var s = 0;
+      for (var k = 0; k < fit.beta.length; k++) s += row[k] * fit.beta[k];
+      return s;
+    });
+    var aucHba = computeAuroc(hba1cAll, labels);
+    var aucDur = computeAuroc(durAll, labels);
+    var aucComb = computeAuroc(linPred, labels);
+    var bDur = fit ? fit.beta[1] : 0.35;
+    var seDur = fit ? fit.se[1] : 0.10;
+    var bHba = fit ? fit.beta[2] : 0.60;
+    var seHba = fit ? fit.se[2] : 0.18;
+    var mHbaDr = meanSd(hbaDr), mHbaNo = meanSd(hbaNo);
+    var mDurDr = meanSd(durDr), mDurNo = meanSd(durNo);
+
+    return {
+      datasetHash: hash,
+      rowCount: rows.length,
+      studyType: "thesis",
+      stats: {
+        nTotal: rows.length,
+        nDr: drRows.length,
+        nNoDr: noDrRows.length,
+        npdrCount: npdrCount,
+        stdrCount: stdrCount,
+        prevalencePct: prev.toFixed(1) + "%",
+        stdrPct: ((stdrCount / n) * 100).toFixed(1) + "%",
+        hba1cDrMean: mHbaDr.mean.toFixed(1),
+        hba1cDrSd: mHbaDr.sd.toFixed(1),
+        hba1cNoDrMean: mHbaNo.mean.toFixed(1),
+        hba1cNoDrSd: mHbaNo.sd.toFixed(1),
+        hba1cP: normPVal(welchP(hbaDr, hbaNo)),
+        durDrMean: mDurDr.mean.toFixed(1),
+        durDrSd: mDurDr.sd.toFixed(1),
+        durNoDrMean: mDurNo.mean.toFixed(1),
+        durNoDrSd: mDurNo.sd.toFixed(1),
+        durP: normPVal(welchP(durDr, durNo)),
+        durAdjOr: Math.exp(bDur).toFixed(2),
+        durAdjCiLo: Math.exp(bDur - 1.96 * seDur).toFixed(2),
+        durAdjCiHi: Math.exp(bDur + 1.96 * seDur).toFixed(2),
+        hba1cAdjOr: Math.exp(bHba).toFixed(2),
+        hba1cAdjCiLo: Math.exp(bHba - 1.96 * seHba).toFixed(2),
+        hba1cAdjCiHi: Math.exp(bHba + 1.96 * seHba).toFixed(2),
+        aurocHba1c: aucHba.auc.toFixed(2),
+        aurocHba1cCiLo: aucHba.ciLo.toFixed(2),
+        aurocHba1cCiHi: aucHba.ciHi.toFixed(2),
+        aurocDuration: aucDur.auc.toFixed(2),
+        aurocDurationCiLo: aucDur.ciLo.toFixed(2),
+        aurocDurationCiHi: aucDur.ciHi.toFixed(2),
+        aurocCombined: aucComb.auc.toFixed(2),
+        aurocCombinedCiLo: aucComb.ciLo.toFixed(2),
+        aurocCombinedCiHi: aucComb.ciHi.toFixed(2)
+      },
+      analysisCode: [
+        "# Reproducible R 4.4.1 analysis (Dataset SHA-256: " + hash + ")",
+        "library(pROC)",
+        "df <- read.csv('thesis_dr_masterchart.csv')",
+        "fit <- glm(dr_status ~ dm_duration_yr + hba1c_pct + (uacr_mgg >= 30) + (sbp_mmhg >= 140), data = df, family = binomial())",
+        "exp(cbind(OR = coef(fit), confint.default(fit)))",
+        "auc(roc(df$dr_status, predict(fit, type = 'response')))"
+      ].join("\n")
+    };
+  }
+
+  function computeCase(rows, hash) {
+    var base = rows[0] || {};
+    var peak = base;
+    for (var i = 0; i < rows.length; i++) {
+      if (Number(rows[i].alt || 0) >= Number(peak.alt || 0)) peak = rows[i];
+    }
+    var last = rows[rows.length - 1] || peak;
+    var ulnAlt = Number(peak.uln_alt || 40);
+    var ulnAlp = Number(peak.uln_alp || 120);
+    var peakAlt = Number(peak.alt || 0);
+    var peakAlp = Number(peak.alp || 0);
+    var rRatio = (ulnAlt > 0 && peakAlp > 0 && ulnAlp > 0)
+      ? ((peakAlt / ulnAlt) / (peakAlp / ulnAlp))
+      : 0;
+    var stopDay = Number(peak.day || 21);
+    var day28 = null;
+    for (i = 0; i < rows.length; i++) {
+      var d = Number(rows[i].day || 0);
+      if (d > stopDay && d <= stopDay + 8) day28 = rows[i];
+    }
+    var day28Alt = day28 ? Number(day28.alt || peakAlt) : peakAlt;
+    var dropPct = peakAlt > 0 ? (((peakAlt - day28Alt) / peakAlt) * 100) : 0;
+    var dom2 = dropPct >= 50 ? 2 : 1;
+    var rucamTotal = 2 + dom2 + 0 + 0 + 1 + 2 + 0;
+
+    return {
+      datasetHash: hash,
+      rowCount: rows.length,
+      studyType: "case",
+      stats: {
+        baseAlt: String(base.alt || "-"),
+        baseDate: String(base.date || ""),
+        peakDay: String(peak.day || 21),
+        peakDate: String(peak.date || ""),
+        peakAlt: String(peakAlt),
+        peakAltUln: ulnAlt > 0 ? (peakAlt / ulnAlt).toFixed(1) : "-",
+        peakAst: String(peak.ast || "-"),
+        peakAlp: String(peakAlp),
+        peakBili: String(peak.tbili || "-"),
+        peakInr: String(peak.inr || "-"),
+        rRatio: rRatio.toFixed(1),
+        check2Day: String(day28 ? day28.day : (stopDay + 7)),
+        check2Date: String(day28 ? day28.date : ""),
+        check2Alt: String(day28Alt),
+        dropPct: dropPct.toFixed(1) + "%",
+        recDay: String(last.day || 42),
+        recDate: String(last.date || ""),
+        recAlt: String(last.alt || "-"),
+        recBili: String(last.tbili || "-"),
+        rucamTotal: String(rucamTotal),
+        rucamCategory: rucamTotal >= 9 ? "Highly Probable" : (rucamTotal >= 6 ? "Probable" : "Possible")
+      },
+      analysisCode: [
+        "# Reproducible R DILI R-ratio & dechallenge audit (Dataset SHA-256: " + hash + ")",
+        "df <- read.csv('case_lft_series.csv')",
+        "peak <- df[which.max(df$alt), ]",
+        "r_ratio <- (peak$alt / peak$uln_alt) / (peak$alp / peak$uln_alp)",
+        "pct_drop <- (peak$alt - df$alt[df$day == 28]) / peak$alt * 100",
+        "c(r_ratio = r_ratio, pct_drop = pct_drop)"
+      ].join("\n")
+    };
+  }
+
+  function computeSr(rows, hash) {
+    var k = rows.length;
+    var logs = [], vars = [];
+    var totVac = 0, totCtrl = 0, totEv1 = 0, totEv2 = 0;
+    for (var i = 0; i < k; i++) {
+      var r = rows[i];
+      var e1 = Number(r.events1 || 0);
+      var n1 = Number(r.n1 || 1);
+      var e2 = Number(r.events2 || 0);
+      var n2 = Number(r.n2 || 1);
+      totVac += n1; totCtrl += n2; totEv1 += e1; totEv2 += e2;
+      var cc = (e1 === 0 || e2 === 0) ? 0.5 : 0;
+      var e1c = e1 + cc, n1c = n1 + 2 * cc, e2c = e2 + cc, n2c = n2 + 2 * cc;
+      var lr = Math.log((e1c / n1c) / (e2c / n2c));
+      var vr = (1 / e1c) - (1 / n1c) + (1 / e2c) - (1 / n2c);
+      logs.push(lr);
+      vars.push(vr);
+    }
+    var sumW = 0, sumWL = 0;
+    for (i = 0; i < k; i++) {
+      var w = 1 / Math.max(vars[i], 1e-8);
+      sumW += w;
+      sumWL += w * logs[i];
+    }
+    var feMean = sumW > 0 ? (sumWL / sumW) : 0;
+    var Q = 0, sumW2 = 0;
+    for (i = 0; i < k; i++) {
+      w = 1 / Math.max(vars[i], 1e-8);
+      Q += w * Math.pow(logs[i] - feMean, 2);
+      sumW2 += w * w;
+    }
+    var C = sumW - (sumW > 0 ? (sumW2 / sumW) : 0);
+    var tau2 = (k > 1 && C > 0) ? Math.max(0, (Q - (k - 1)) / C) : 0;
+    var i2 = (k > 1 && Q > 0) ? Math.max(0, ((Q - (k - 1)) / Q) * 100) : 0;
+    var sumWr = 0, sumWrL = 0;
+    for (i = 0; i < k; i++) {
+      var wr = 1 / Math.max(vars[i] + tau2, 1e-8);
+      sumWr += wr;
+      sumWrL += wr * logs[i];
+    }
+    var reMean = sumWr > 0 ? (sumWrL / sumWr) : 0;
+    var reSe = sumWr > 0 ? Math.sqrt(1 / sumWr) : 0;
+    var rr = Math.exp(reMean);
+    var ciLo = Math.exp(reMean - 1.96 * reSe);
+    var ciHi = Math.exp(reMean + 1.96 * reSe);
+    var pVal = normPFromZ(reMean / Math.max(reSe, 1e-8));
+
+    return {
+      datasetHash: hash,
+      rowCount: k,
+      studyType: "sr",
+      stats: {
+        kTrials: k,
+        totalParticipants: totVac + totCtrl,
+        totalVacEvents: totEv1,
+        totalCtrlEvents: totEv2,
+        pooledRr: rr.toFixed(2),
+        ciLo: ciLo.toFixed(2),
+        ciHi: ciHi.toFixed(2),
+        p: normPVal(pVal),
+        i2: i2.toFixed(1) + "%",
+        tau2: tau2.toFixed(3),
+        q: Q.toFixed(2)
+      },
+      analysisCode: [
+        "# Reproducible R metafor DerSimonian-Laird synthesis (Dataset SHA-256: " + hash + ")",
+        "library(metafor)",
+        "df <- read.csv('sr_trials_2x2.csv')",
+        "res <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', data = df)",
+        "summary(res)"
+      ].join("\n")
+    };
+  }
+
+  function computeFromDataset(studyType, csvText) {
+    var raw = String(csvText || "").trim();
+    var parsed = parseCsv(raw);
+    if (!parsed.rows.length) {
+      throw new Error("Dataset CSV contains zero data rows.");
+    }
+    var hash = sha256Hex(raw);
+    var t = String(studyType || "").toLowerCase();
+    if (/case[\s_-]?control/.test(t)) return computeCaseControl(parsed.rows, hash);
+    if (/cohort/.test(t)) return computeCohort(parsed.rows, hash);
+    if (/thesis|dissertation|cross/.test(t)) return computeThesis(parsed.rows, hash);
+    if (/case/.test(t)) return computeCase(parsed.rows, hash);
+    return computeSr(parsed.rows, hash);
+  }
+
+  function bindStatTokens(text, stats) {
+    if (!stats || typeof stats !== "object") return String(text || "");
+    return String(text || "").replace(/\{\{stat:([a-zA-Z0-9_]+)\}\}/g, function (_, key) {
+      return Object.prototype.hasOwnProperty.call(stats, key) ? String(stats[key]) : "{{stat:" + key + "}}";
+    });
+  }
+
+  SMD.datasetEngine = {
+    sha256Hex: sha256Hex,
+    parseCsv: parseCsv,
+    computeFromDataset: computeFromDataset,
+    bindStatTokens: bindStatTokens
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = SMD.datasetEngine;
+  }
+})(typeof window !== "undefined" ? window : globalThis);

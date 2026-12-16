@@ -43,7 +43,10 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "liveStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "livePlay", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveSay", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "liveHush", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "liveHush", returnType: CAPPluginReturnPromise),
+        // APPENDED for Endoscopy Clinical Reporting (positional: keep new methods last).
+        CAPPluginMethod(name: "clockNow", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "audioInputs", returnType: CAPPluginReturnPromise)
     ]
 
     private let engine = WhisperEngine()
@@ -57,8 +60,16 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
     public override func load() {
         engine.onState = { [weak self] s in self?.notifyListeners("whisperState", data: ["state": s]) }
         engine.onPartial = { [weak self] t in self?.notifyListeners("whisperPartial", data: ["text": t]) }
-        engine.onFinal = { [weak self] t in self?.notifyListeners("whisperFinal", data: ["text": t]) }
-        engine.onFlush = { [weak self] t in self?.notifyListeners("whisperFlush", data: ["text": t]) }
+        // Timing keys (only when the session asked for timing) ride alongside `text`; old callers
+        // read `text` and ignore the rest.
+        engine.onFinal = { [weak self] t, timing in
+            var d: [String: Any] = timing; d["text"] = t
+            self?.notifyListeners("whisperFinal", data: d)
+        }
+        engine.onFlush = { [weak self] t, timing in
+            var d: [String: Any] = timing; d["text"] = t
+            self?.notifyListeners("whisperFlush", data: d)
+        }
         // End-of-speech (opt-in VAD): finish this turn exactly as an explicit stopTranscribe() would,
         // so the same language/prompt are used and whisperFinal is emitted on the normal path.
         engine.onEndpoint = { [weak self] in
@@ -137,7 +148,10 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         lastLanguage = call.getString("language") ?? "auto"
         lastPrompt = call.getString("initialPrompt") ?? ""
-        engine.start(modelPath: path, silenceEndpointMs: call.getInt("silenceEndpointMs") ?? 0)
+        engine.start(modelPath: path, silenceEndpointMs: call.getInt("silenceEndpointMs") ?? 0,
+                     allowBluetooth: call.getBool("allowBluetooth") ?? false,
+                     preferredInputUID: call.getString("inputUID"),
+                     timing: call.getBool("timing") ?? false)
         call.resolve(["ok": true])
     }
 
@@ -210,5 +224,18 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func liveHush(_ call: CAPPluginCall) {
         guard #available(iOS 26.0, *) else { call.resolve(["ok": true]); return }
         DispatchQueue.main.async { if self.liveBox != nil { self.live.hush() }; call.resolve(["ok": true]) }
+    }
+
+    // MARK: - Endoscopy Clinical Reporting (appended)
+
+    /// The uptime clock that whisperFinal / whisperFlush timing uses, in ms. JS reads it with its own
+    /// clock before and after the call and keeps the reading only when the round trip was short.
+    @objc func clockNow(_ call: CAPPluginCall) {
+        call.resolve(["uptimeMs": ProcessInfo.processInfo.systemUptime * 1000.0, "clock": "uptime"])
+    }
+
+    /// { inputs: [{ uid, name, type, current }] } — microphones the system offers right now.
+    @objc func audioInputs(_ call: CAPPluginCall) {
+        call.resolve(["inputs": WhisperEngine.audioInputs()])
     }
 }

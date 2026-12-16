@@ -85,8 +85,16 @@ try {
   });
   ok(scrolled.after > scrolled.before + 200 && scrolled.rel >= scrolled.barBottom - 4 && scrolled.rel < 160,
     "tapping the Pearls chip scrolls Pearls to just under the sticky bar (" + JSON.stringify(scrolled) + ")");
-  const sticky = await page.evaluate(() => { const r = document.querySelector(".mp-jump").getBoundingClientRect(); const t = document.querySelector("#dbBody").getBoundingClientRect(); return r.top - t.top; });
-  ok(Math.abs(sticky) < 4, "the jump bar stays stuck to the top while scrolled (" + sticky.toFixed(1) + ")");
+  // On the phone the bar sticks just under the floating Back / Brands buttons, not behind them.
+  const sticky = await page.evaluate(() => { const bar = document.querySelector(".mp-jump"); const r = bar.getBoundingClientRect(); const t = document.querySelector("#dbBody").getBoundingClientRect(); return { d: r.top - t.top, want: parseFloat(getComputedStyle(bar).top) || 0 }; });
+  ok(Math.abs(sticky.d - sticky.want) < 4, "the jump bar stays stuck while scrolled (" + sticky.d.toFixed(1) + " vs " + sticky.want + ")");
+  const spy = await page.evaluate(() => { const on = document.querySelector(".mp-jump .mp-jc.on"); return on ? on.getAttribute("data-mp-jump") : ""; });
+  ok(spy === "pearls", "the tab for the section under the bar is marked current: " + spy);
+  const top = await page.evaluate(() => {
+    const s = document.querySelector(".mp-save"), bb = document.querySelector("#dbBrandBtn");
+    return { inBar: !!(s && s.closest(".db-top")), nextToBrands: !!(s && bb && s.parentNode === bb.parentNode), w: s ? s.getBoundingClientRect().width : 0, inPage: !!document.querySelector("#dbBody .mp-save") };
+  });
+  ok(top.inBar && top.nextToBrands && !top.inPage && top.w >= 36, "Save is a bookmark in the top bar beside Brands (" + JSON.stringify(top) + ")");
   await shot(page, "monoplus-blin-jumped.png");
 
   // Fold and unfold a section.
@@ -99,15 +107,16 @@ try {
     const b2 = tableShown(), ex = h.getAttribute("aria-expanded"), cls = sec.classList.contains("gd-folded");
     h.click(); await new Promise((r) => setTimeout(r, 100));
     const c = tableShown(), ex2 = h.getAttribute("aria-expanded");
+    const toggles = document.querySelectorAll("[data-mp-fold]").length;
     document.querySelector('[data-mp-fold="1"]').click();
     const allFolded = [...document.querySelectorAll("#dbMono .gd-sec[data-sec]")].every((s) => s.classList.contains("gd-folded"));
     document.querySelector('[data-mp-fold="0"]').click();
     const allOpen = [...document.querySelectorAll("#dbMono .gd-sec[data-sec]")].every((s) => !s.classList.contains("gd-folded"));
-    return { a, b2, ex, cls, c, ex2, allFolded, allOpen };
+    return { a, b2, ex, cls, c, ex2, allFolded, allOpen, toggles };
   });
   ok(fold.a && !fold.b2 && fold.cls && fold.ex === "false", "tapping the Dosage header folds it (aria-expanded false)");
   ok(fold.c && fold.ex2 === "true", "tapping it again opens it");
-  ok(fold.allFolded && fold.allOpen, "Fold all and Open all work");
+  ok(fold.allFolded && fold.allOpen && fold.toggles === 1, "one fold toggle folds all, then opens all");
 
   // Save, then the Drugs home shows it under Saved and Recently viewed.
   await page.evaluate(() => document.querySelector(".mp-save").click());

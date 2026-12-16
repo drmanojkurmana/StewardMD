@@ -62,3 +62,39 @@ export function keepItem(sourceType, title, desc) {
   if (sourceType === "drug_approval") return APPROVAL_RE.test(hay);
   return true;
 }
+
+// Card text: the AI summaries are written in light markdown (**bold**, "• " bullets, bold colon-headings).
+// A card shows plain text, so strip that markup and join the lines into running prose.
+export function plainText(md) {
+  return String(md || "")
+    .split(/\r?\n/)
+    .map((ln) => ln
+      .replace(/(^|\s)[*\u2022]\s+(?=\*\*|[A-Z0-9])/g, "$1")   // bullet marks run into one line ("... ** * **Key:**")
+      .replace(/^\s*#{1,6}\s+/, "")                     // heading marks
+      .replace(/^\s*(?:[•\-\*•]|\d+[.)])\s+/, "")   // bullet / numbered-list marks
+      .replace(/\*\*|__/g, "")                          // bold
+      .replace(/(^|[\s(])[*_](\S(?:[^*_]*\S)?)[*_](?=[\s).,;:!?]|$)/g, "$1$2")   // *italic* / _italic_
+      .replace(/`+/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")          // [text](link) -> text
+      .replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .map((ln) => (/[.!?:;…]$/.test(ln) ? ln : ln + "."))   // a bullet or heading ends like a sentence
+    .join(" ")
+    .replace(/:\./g, ":")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+// A short card preview of at most `n` characters: whole sentences when they fit, otherwise cut at the
+// last word boundary with an ellipsis. Never cuts inside a word.
+export function teaser(md, n) {
+  n = Math.max(40, parseInt(n, 10) || 240);
+  const t = plainText(md);
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const lastStop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (lastStop >= n * 0.5) return head.slice(0, lastStop + 1);
+  const sp = head.lastIndexOf(" ");
+  return (sp > 0 ? head.slice(0, sp) : head).replace(/[\s,.;:(\-]+$/, "") + "…";
+}
