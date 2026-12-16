@@ -695,3 +695,7 @@ laryngectomy for nasopharyngeal carcinoma.
 - Reference, KB page, prescription and web research are rows of one list (`.maik-next`). Card answers return `refs` (full book names, `BOOKS` in `maik-cards.js`); the text has
   no source line and no "by AI" line (owner: never show it). A protocol not yet clinician-reviewed says so as the last line inside Reference.
 - The Reference list has class `smd-books-keep`: without it `emoji-icons.js` (smd_nobooks) replaces the real books with a fixed "Harrison, Oxford, Davidson" line.
+
+- **Sheets:** `maik-proof.js` draws every heading as a sheet for every engine; a plain bullet list becomes "Key points"; the model's own points sit under "From MaiK's own knowledge". Visible wording is always "Knowledge Base", never "book".
+- **Related clinical figures** (`kb/ai/maik-figs.js` `aboutTest`): the figure's title must name the disease asked (or the chat's topic on a follow-up); children's, pregnancy and single-site figures need the question to say so; a treatment question gets a treatment figure. Nothing fits = no strip. The online strip (`functions/_figures.js`) needs two thirds of the topic words.
+- **Model test on the Mac:** `~/medgemma-train/chat/bench.mjs` runs 100 synthetic chats through `maik-cards.js` + `maik-local.js` with the real model on port 8090.

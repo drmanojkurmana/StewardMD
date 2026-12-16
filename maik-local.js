@@ -756,7 +756,7 @@
    * the short history, yet the question names no disease of its own, so it is about the one being discussed. A long question is a new case, and
    * "Side effects of linagliptin" names its subject: a drug asked about as a drug stays a fresh question. Only wording that leans on something
    * said before counts: a bare unknown name ("kyasanur forest disease") must never be answered about the older disease. */
-  var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route)\b/i;
+  var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route|which (?:single |one |best |first )?(?:test|investigation|drug|antibiotic|scan|imaging)|what (?:if|next)|next step|mistakes?|refer(?:ral)?|improving|respond(?:ing|s)?|worsen(?:s|ing)?|monitor|symptoms|(?:the|this|that) (?:patient|test|drug|rash|fever|pain)|he|she|they)\b/i;
   function shortAndNoDisease(q) {
     var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
     if (!K || !K.disease || K.disease(q) !== "") return false;
