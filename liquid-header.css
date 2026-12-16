@@ -21,6 +21,12 @@
 .lqh-sheet-goo { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; contain: strict; }
 .lqh-sheet-goo:not(.lqh-melt) { visibility: hidden; }
 .lqh-sheet-goo.lqh-rm { display: none; }
+/* Other modules' home screens (lqh-modules.js): the liquid over the top band of the screen's own panel, drawn in the
+   colour of the screen's own cards (--lqh-fill, read from the first card) as clear glass. */
+.lqh-content-goo { position: absolute; overflow: hidden; pointer-events: none; contain: strict; }
+.lqh-content-goo:not(.lqh-melt) { visibility: hidden; }
+.lqh-content-goo.lqh-rm { display: none; }
+.lqh-content-goo circle, .lqh-content-goo rect { fill: var(--lqh-fill, Canvas); }
 
 /* ---------------- PrepNucleus home (prep-lqh.js) ---------------- */
 /* The goo covers the top section, under its own content (the ring, the words). It is drawn as clear liquid: the ring

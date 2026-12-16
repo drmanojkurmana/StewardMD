@@ -92,6 +92,29 @@ has a visible surface, say so to the owner rather than adding one.
   is in the band. Cost to watch on a phone: masks on 1-2 blocks plus a 393 x 132 pt filtered SVG at half resolution.
 - The bar is kept above the layer: if its z-index is not above 1 (moving background off), the engine sets 2 inline.
 
-## Rollout list (each as the screen already is)
-PG Logbook home, OPD Queue (flag off by default), Ward patient list, My Clinic, ResearchMD projects, SURGX and SknX;
-CliniX/ONCQIS/MaiK after their header work lands; Home Today last.
+## Other modules (lqh-modules.js, owner 2026-12-16: "Ship it and add this to all supported modules")
+`lqh-modules.js` (`window.SMD_LQH_MODULES`) puts the card melt on other modules' home screens through the engine's
+`SMD_LIQUID.content({ scroller, items, top, active })`. No module file is changed and nothing is restyled.
+- **How a screen is found:** each module opens as its own overlay with one scrolling panel. A body `childList` observer
+  finds the overlay; a `childList` observer on the overlay (subtree, ignoring the engine's own layer) re-measures after
+  80 ms and again at 480 ms (entry animations, late images). It is on only while the module's home marker is in the overlay.
+- **Covered:** CliniX (`#clinixRoot`, `.cx-hero`), KardiQ X (`#kardioxRoot`, `.kx-landing`), ThoreX (`#thorexRoot`,
+  `.tx-landing`), PG Logbook (`#pglogRoot`, home `.pgl-head > .pgl-close:first-child`), SURGX (`#surgxRoot`, `.sgx-hero`),
+  SknX (`#sknxRoot`, `.sknx-capture`), ONCQIS (`#smdOncoHome`, `.oh-body`, one screen), My Clinic (`#smdClinic`,
+  `.pc-scroll`, home `.pc-top-acts`). `test/lqh-modules.test.mjs` checks every id and marker against the module's code.
+- **The band:** starts under the screen's own sticky header (a node in the panel stuck at top 0), else under the status
+  bar (`env(safe-area-inset-top)` probe). The liquid layer sits in the panel's parent right after the panel, z-index
+  copied from the panel, so the sticky header and later overlays stay above it.
+- **At rest nothing is touched:** a module's first block usually sits inside the band, so the band opens with the scroll
+  (`B = clamp(firstTop + scrollTop, 2, 96)`) and the liquid grows with it (`meltCards(..., lift 0, grow B / 96)`).
+  `scrollTop <= 0` clears every mask. A block wholly above the band gets a fully clear mask (no bar hides it).
+- **Blocks:** the panel's children; a plain wrapper (no background, two or more children, taller than 140) is opened up so
+  each card, tile and row melts by itself. Sticky, fixed and absolute nodes are skipped. Max 120.
+- **Colour:** `--lqh-fill` from the screen's largest mostly-opaque card; falls back to `Canvas`.
+- **Off switches:** `smd_liquid_header = "0"` (everything), `smd_liquid_<key> = "0"` per module
+  (clinix, kardiox, thorex, pglog, surgx, sknx, oncqis, clinic).
+- **Not covered (2026-12-16):** Home (the app's main page: whole-page scroll, many screens share it), MaiK (a
+  conversation: melting the messages you are reading hurts), OPD Queue and Ward list (live working screens, earlier
+  decided off by default; no clean phone check yet), ResearchMD (manuscript editor with two scrolling panes), PrepNucleus
+  (has its own, prep-lqh.js).
+- **Gotcha:** the mask clips a block's own shadow while it is in the band, as on PrepNucleus.
