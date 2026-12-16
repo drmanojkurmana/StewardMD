@@ -361,7 +361,19 @@ try {
     await closeAll(homeRoot);
     const left = await ev(`window.__uiAudit().root`).catch(() => '');
     if (left && left !== homeRoot) {
-      entry.issues.push({ k: 'stuck', s: 'back did not return to Home (8 tries): ' + left });
+      /* Why back stalled: which full-screen module claims the back step, and which Back/Close controls are on screen. */
+      const why = await ev(`(function () {
+        var W = window, on = [];
+        ['ATLAS','OPHTHALMOS','TOKOS','PREP','NARKE','KARDIA','FUNDX','ENDOLAB','CLINIX','SURGX'].forEach(function (k) { try { if (W[k] && W[k].isOpen && W[k].isOpen()) on.push(k); } catch (e) {} });
+        if (document.body.classList.contains('maik-open')) on.push('maik-open');
+        var sel = '[aria-label^="Back"],[aria-label^="Close"],[aria-label^="back"],[aria-label^="close"],[class*="-back"],[class*="-close"],[data-act="close"],[data-act="back"]';
+        var c = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { var r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(el).visibility !== 'hidden'; }).slice(0, 6).map(function (el) {
+          var r = el.getBoundingClientRect(), h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(1, r.top + r.height / 2)));
+          return el.tagName.toLowerCase() + '.' + String(el.className).split(' ')[0] + (h === el || el.contains(h) ? '' : ' [hidden under ' + (h ? h.tagName.toLowerCase() + '.' + String(h.className).split(' ')[0] : 'nothing') + ']');
+        });
+        return 'open modules: ' + (on.join(',') || 'none') + '; back controls: ' + (c.join(', ') || 'none');
+      })()`).catch(e => 'why failed: ' + e);
+      entry.issues.push({ k: 'stuck', s: 'back did not return to Home (8 tries): ' + left + ' | ' + why });
       /* Reload so one stuck screen does not spoil the rest (and drop the resume-where-you-left-off record). */
       await ev(`(localStorage.removeItem('smd_resume_route'), 1)`).catch(() => 0);
       await call('Page.reload', { ignoreCache: false });

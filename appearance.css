@@ -1146,3 +1146,10 @@ html[data-appearance] body #myCasesPanel:not(#_):not(#_) .mcp-header,
 html[data-appearance] body #miOverlay:not(#_):not(#_) .ddi-head {
   background: var(--panel, #ffffff) !important;
 }
+
+/* 4. Knowledge Library filter chips in dark mode (whole-app UI audit 2026-12-16). Dark mode lifts the
+ *    accent to a light lavender (#bebaff), and the glass rule above painted the selected chip's label
+ *    white on it (1.8:1, hard to read). The selected chip keeps the lavender and gets a deep ink label. */
+html[data-appearance] body.dark #sbrefOverlay:not(#_):not(#_) .kblib-discover .kblib-f.on {
+  color: #17153a !important;
+}

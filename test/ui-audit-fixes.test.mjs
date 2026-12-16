@@ -22,7 +22,7 @@ test("My Cases and Drug Interactions top bars are solid in every glass appearanc
   assert.match(rule, /#myCasesPanel:not\(#_\):not\(#_\) \.mcp-header/);
   assert.match(rule, /#miOverlay:not\(#_\):not\(#_\) \.ddi-head/);
   assert.match(rule, /background: var\(--panel, #ffffff\) !important/);
-  assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia1"/, "cache token bumped so the phone loads the new file");
+  assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia\d"/, "cache token bumped so the phone loads the new file");
 });
 
 test("Neonatal: text on the teal accent stays readable in dark mode (was white on light teal, 2.45:1)", () => {
@@ -37,4 +37,10 @@ test("Neonatal: text on the teal accent stays readable in dark mode (was white o
 
 test("OPD Queue: the Personal clinic button keeps white text on its dark green (was 1.79:1 in dark mode)", () => {
   assert.match(read("queue.js"), /data-q-act="typeclinic" style="margin-top:10px;background:#0b5c56;color:#fff"/);
+});
+
+test("Knowledge Library: the selected filter chip is readable in dark mode (was white on lavender, 1.8:1)", () => {
+  const css = read("appearance.css");
+  assert.match(css.slice(css.indexOf("4. Knowledge Library filter chips")), /body\.dark #sbrefOverlay:not\(#_\):not\(#_\) \.kblib-discover \.kblib-f\.on \{\s*color: #17153a !important;/);
+  assert.match(read("knowledge-library.css"), /body\.dark \.kblib-discover \{ --kl-accent:#bebaff; \}/, "the dark accent this fix is paired with");
 });
