@@ -79,6 +79,7 @@ async function attach(url) {
 }
 
 
+// ev() wraps the text as return (EXPR): use comma expressions, never "a; b".
 const until = async (expr, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(expr)) return true; await sleep(150); } return false; };
 const errors = [];
 
@@ -104,7 +105,7 @@ try {
   /* 1. Flags off: no Today card, no bridge rows. */
   console.log("\n--- habit and bridge flags OFF ---");
   await attach(BASE + "?clinix=1&clinixhabit=0&clinixbridge=0");
-  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
+  await ev("(window.SMD_PREP_ONBOARD = false, window.SMD_PREP_SETUP = false, true)");
   await openCx();
   ok((await ev("!document.querySelector('#clinixRoot .cxh-today')")) === true, "no Today card with smd_clinix_habit off");
   ok((await ev("window.SMD_CX_BRIDGE.prepRowHtml({_s:'medicine',_m:'med-copd'}) === ''")) === true, "no PrepNucleus answer row with smd_clinix_bridge off");
@@ -112,7 +113,7 @@ try {
   /* 2. The Today card, the plan, the topic's Keep going section. */
   console.log("\n--- CliniX Today card and study plan ---");
   await attach(BASE + "?clinix=1");
-  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
+  await ev("(window.SMD_PREP_ONBOARD = false, window.SMD_PREP_SETUP = false, true)");
   ok(await openCx(), "CliniX home renders");
   ok(await until("!!document.querySelector('#clinixRoot .cxh-today')"), "the Today card is on CliniX home");
   ok((await ev("document.querySelectorAll('#clinixRoot .cxh-item').length >= 2")) === true, "it lists today's items");
@@ -125,7 +126,7 @@ try {
   ok(await until("/Topics in order/.test(document.getElementById('clinixRoot').textContent)"), "the plan screen lists the topics in order");
 
   await attach(BASE + "?clinix=1");
-  await ev("window.SMD_PREP_ONBOARD=false; window.SMD_PREP_SETUP=false; true");
+  await ev("(window.SMD_PREP_ONBOARD = false, window.SMD_PREP_SETUP = false, true)");
   await openCx();
   await ev("[...document.querySelectorAll('#clinixRoot .cx-sys')].find(b => b.textContent.includes('Respiratory')).click()");
   await until("!!document.querySelector('#clinixRoot .cx-row--dz')");
@@ -151,7 +152,7 @@ try {
 
   /* 4. PrepNucleus -> a CliniX topic -> one Back returns. */
   console.log("\n--- bridge: a CliniX topic from PrepNucleus ---");
-  await ev("window.CLINIX.close(); true");
+  await ev("(window.CLINIX.close(), true)");
   await sleep(300);
   // Clear the old screen so the next check cannot pass on the COPD screen left from step 3.
   const cleared = await ev("(() => { const sc = document.querySelector('#clinixRoot .cx-scroll'); if (!sc) return 'no scroll host'; sc.innerHTML = ''; return 'cleared'; })()");
