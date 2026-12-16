@@ -116,7 +116,7 @@ async function boot(size) {
   await call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await call('Page.navigate', { url: `http://localhost:${PORT}/?tour=0` });
   await until(`!!document.querySelector('#homeV2 .hrf-head') && !!window.SMD_openSettings && !!window.SB`, 30000);
-  await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k => document.getElementById(k)?.remove()), 1)`);
+  await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','smdOb2Pre'].forEach(k => document.getElementById(k)?.remove()), 1)`);
   await sleep(900);
 }
 async function setTheme(dark) {
@@ -194,6 +194,14 @@ const PANES = `(() => {
     sel: [...ov.querySelectorAll('.sv2-root [data-sv2-go].sv2-sel')].map(b => b.getAttribute('data-sv2-go'))
   };
 })()`;
+/* What the finger would hit at the middle of an element: it must be inside the expected owner, not a cover. */
+const SEEN = (sel, owner) => `(() => {
+  const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return 'missing';
+  const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 30);
+  const hit = document.elementFromPoint(x, y); if (!hit) return 'nothing at ' + Math.round(x) + ',' + Math.round(y);
+  if (hit.closest(${JSON.stringify(owner)})) return 'ok';
+  const c = hit.closest('[id]'); return 'covered by ' + hit.tagName + '.' + String(hit.className).slice(0, 40) + (c ? ' in #' + c.id : '');
+})()`;
 const DRAWER = `(() => {
   const d = document.querySelector('#sbDrawer'); const r = d.getBoundingClientRect(); const cs = getComputedStyle(d);
   const row = d.querySelector('.sbr-list > .sbr-row'); const rr = row ? row.getBoundingClientRect() : null;
@@ -214,7 +222,7 @@ try {
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.removeItem("smd_settings_v2");localStorage.removeItem("smd_settings_split")}catch(e){}` });
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test Tablet"}));localStorage.removeItem("smd_settings_v2");localStorage.removeItem("smd_settings_split")}catch(e){}` });
 
   /* ---------- iPad ---------- */
   for (const size of TABLETS) {
@@ -228,6 +236,8 @@ try {
       /* Header */
       const h = await ev(HEADER);
       if (!BEFORE) {
+        const seen = await ev(SEEN('#homeV2 .hrf-head', '#homeV2'));
+        ok(seen === 'ok', `${tag}: the home header is on screen, nothing covers it (${seen})`);
         ok(h.inline && !h.moreShown, `${tag}: header buttons sit in the header, no "..." (${JSON.stringify({ inline: h.inline, more: h.moreShown })})`);
         ok(h.btns.length >= 2, `${tag}: header shows the theme and notifications buttons (${h.btns.length})`);
         const words = h.btns.filter(b => /[A-Za-z]/.test(b.before + b.after)).map(b => `${b.id}: "${b.before}${b.after}"`);
@@ -283,6 +293,8 @@ try {
       await until(`!!document.querySelector('#sbDrawer.open')`, 3000);
       await sleep(600);
       if (!BEFORE) {
+        const seenD = await ev(SEEN('#sbDrawer', '#sbDrawer'));
+        ok(seenD === 'ok', `${tag}: the sidebar is on screen, nothing covers it (${seenD})`);
         const d = await ev(DRAWER);
         ok(d.w === 360 && d.l >= 9 && d.radius === '24px', `${tag}: sidebar is a 360 px floating rounded panel (${JSON.stringify(d)})`);
         ok(d.row >= 52, `${tag}: sidebar rows are at least 52 px (${d.row})`);
@@ -303,6 +315,7 @@ try {
       await setTheme(dark);
       let h = await ev(HEADER);
       if (!BEFORE) ok(!h.inline && h.moreShown, `${tag}: header keeps the "..." menu`);
+      if (!BEFORE) { const seen = await ev(SEEN('#homeV2 .hrf-head', '#homeV2')); ok(seen === 'ok', `${tag}: the home header is on screen (${seen})`); }
       await shot(`${tag}-home`);
       await ev(`(document.querySelector('#homeV2 #hrfMore')?.click(), 1)`);
       await sleep(350);
