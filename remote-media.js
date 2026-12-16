@@ -32,7 +32,9 @@
   var MEDIA_EXT = /\.(?:webp|svg|png|jpe?g|mp4)$/i;
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   var XLINK = "http://www.w3.org/1999/xlink";
-  var MAX_PARALLEL = 4;
+  /* Pictures in flight at once. 4 made a screen of 16 pictures wait for four waves of server round trips in a row
+   * (owner 2026-12-16: "takes 10 seconds everywhere"); the bank answers over HTTP/2, so 8 share one connection. */
+  var MAX_PARALLEL = 8;
 
   function off() { try { return G.localStorage.getItem("smd_remote_media") === "0"; } catch (e) { return false; } }
   function remoteBundle() { return G.SMD_REMOTE_MEDIA_ON === 1; }
@@ -214,7 +216,7 @@
     if (clientP) return clientP;
     clientP = new Promise(function (res) {
       var s = D.createElement("script");
-      s.src = "/prep-bank-client.js?v=rm1"; s.async = true;
+      s.src = "/prep-bank-client.js?v=img2"; s.async = true;
       s.onload = function () { res(G.PREP_BANK_CLIENT || null); };
       s.onerror = function () { clientP = null; res(null); };
       D.head.appendChild(s);
@@ -224,7 +226,14 @@
 
   /* ---------- cache + fetch, one request per file at a time ---------- */
   var urls = {}, inflight = {}, queue = [], running = 0;
-  function cacheOpen() { return (G.caches && G.caches.open) ? G.caches.open(CACHE) : Promise.reject(new Error("no-cache")); }
+  var cacheP = null;
+  function cacheOpen() {
+    if (cacheP) return cacheP;
+    if (!(G.caches && G.caches.open)) return Promise.reject(new Error("no-cache"));
+    cacheP = G.caches.open(CACHE);
+    cacheP.catch(function () { cacheP = null; });
+    return cacheP;
+  }
   function fromCache(p) {
     return cacheOpen().then(function (c) { return c.match(KEY_BASE + p); }).then(function (r) { return r ? r.blob() : null; }, function () { return null; });
   }
@@ -264,6 +273,18 @@
       pump();
     });
   }
+  /* Sign-in work ahead of the pictures: loading the bank client, reading the ID token and asking the server for a bank
+   * session used to start only when the FIRST picture scrolled near the screen, so every picture on that screen also
+   * waited for those round trips. warm() starts them as soon as a picture of ours is on the page (once at a time;
+   * the client reuses a live session and refreshes one that is about to run out in the background). */
+  var warming = null;
+  function warm() {
+    if (warming) return;
+    warming = client().then(function (C) {
+      return C && C.ensureSession ? C.ensureSession() : null;
+    }).then(function () { warming = null; }, function () { warming = null; });
+  }
+
   /* load(p) -> Promise<objectURL>; rejects with { why: "signin" | "offline" | "gone" }. */
   function load(p) {
     if (urls[p]) return Promise.resolve(urls[p]);
@@ -314,6 +335,7 @@
     el.setAttribute("data-smd-rm-state", "loading");
     if (urls[p]) { el.setAttribute("data-smd-rm-state", "ok"); applySwap(el, "ok", urls[p]); return; }
     applySwap(el, "loading");
+    warm();
     var watch = el;
     if (kind === "source") {
       var v = parentVideo(el);

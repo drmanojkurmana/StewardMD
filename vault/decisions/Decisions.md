@@ -13043,6 +13043,16 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
 
+## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
+- Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
+  the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
+  images) went through the Pages Function with 4 to 5 KV reads one after another plus an R2 read, never edge-cached
+  (unique signed URL, private answer), and the phone loaded only 4 at a time, so a screen paid several waves of that.
+- Kept: the gate, signed URLs, rate limits and the signed-in-only rule (owner 2026-11-12). Changed: edge cache after the
+  gate, KV reads in parallel, 8 at a time, session warmed early and refreshed in the background. Making app/ media
+  public on media.stewardmd.in (like lesson/KB figures) would be faster still but reverses the signed-in-only choice;
+  not done without the owner's word.
+
 ## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
 - Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
   wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
