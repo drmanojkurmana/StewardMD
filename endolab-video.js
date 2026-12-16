@@ -31,7 +31,17 @@
     return knots;
   }
   // The depth range the frames cover: outside it (OGD pharynx, antrum, duodenum) the drawn view is used.
-  function covers(d, segs, s, rev, alias) { var k = knotsOf(d, segs, rev, alias); return s >= k[0][0] && s <= k[k.length - 1][0]; }
+  // Covered = inside a model segment that has frames (OGD: oesophagus to the gastric body, then D2; the antrum, pylorus and
+  // bulb between them have no real footage and stay drawn). With no segment data, the whole span.
+  function covers(d, segs, s, rev, alias) {
+    var any = false; alias = alias || {};
+    for (var i = 0; i < segs.length; i++) {
+      var r = d.segments && d.segments[alias[segs[i].id] || segs[i].id];
+      if (r && r.length === 2 && r[1] >= r[0]) { any = true; if (s >= segs[i].from && s <= segs[i].to) return true; }
+    }
+    if (any) return false;
+    var k = knotsOf(d, segs, rev, alias); return s >= k[0][0] && s <= k[k.length - 1][0];
+  }
   function idxAt(d, segs, s, rev, alias) {
     var n = d.frames.length, knots = knotsOf(d, segs, rev, alias);
     if (s <= knots[0][0]) return knots[0][1];
