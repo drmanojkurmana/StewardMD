@@ -772,9 +772,12 @@
       if (!r || !r.ok) { toast((r && r.text) || "Not confirmed."); return; }
       var res = M.sign(c, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
       if (!res.ok) { toast(res.reason === "unresolved" ? "Some items still need resolving." : "The report could not be signed."); renderReview(); return; }
+      // A signed report takes nothing more: stop the camera and microphone now, not after the save, so they never run on
+      // past signing (and stay stopped if the save fails).
+      stopLive();
       st.settings.signatory = name; st.settings.reg = reg; S.setSetting("brand", stripCal(st.settings)).catch(function () {});
       saveNow().then(function () { S.audit("case-signed", c.id, { revision: c.revision }); return S.setActive(null); }).then(function () {
-        stopLive(); toast("Signed."); renderPreview();
+        toast("Signed."); renderPreview();
       }, function () { toast("Signed, but saving failed. Do not close the app; try Open PDF to keep a copy."); renderPreview(); });
     });
   }

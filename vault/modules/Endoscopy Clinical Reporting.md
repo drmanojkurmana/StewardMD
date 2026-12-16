@@ -21,7 +21,7 @@ reviewed change sets it after validation.
   `ENDOREPORT_AI` (`ENDO_TESTERS` in `functions/api/ai/_endoscopy-report.js`; env `ENDOREPORT_TESTERS` adds more).
   `smd_endoreport_net` stays off. Every other account keeps the off defaults. The not-for-clinical-use marks stay.
 - **Files (root, buildless ES5; `scripts/build-www.sh` copies them as is):**
-  - `endoreport-flags.js`, `endoreport-loader.js`: the only files at boot. The loader injects the rest at token `erp1`.
+  - `endoreport-flags.js`, `endoreport-loader.js`: the only files at boot. The loader injects the rest at its token (`V` in `endoreport-loader.js`).
   - `endoreport-model.js`: vocabulary (sites, observations, classifications, interventions), English, Hindi and Telugu
     word lists with transliterations, voice commands (two-word phrases; bare "pause" is not a command), the case
     contract, findings with evidence and history, corrections, contradiction checks, OGD and colonoscopy templates,
