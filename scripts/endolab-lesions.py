@@ -483,6 +483,122 @@ LA_C_PLAN = {
     "zoom_end": 240.0 / 260.0,
 }
 
+# Forrest ulcer video plans:
+# - f-Ia uses F1/26273843 (246x246, 1.56x) alone; F1/26114903 is excluded because
+#   clearing its top caption strip leaves 228x228 (1.68x > 1.6x limit).
+# - f-Ib and f-IIa combine clean contiguous HyperKvasir video frames (890x890)
+#   with a gentle push-in so the approach is smooth far-to-near with zero upscaling.
+FORREST_VIDEO_PLANS = {
+    "f-Ia": {
+        "src": "PMC12263303 (F1-26273843)",
+        "raw_key": "f-Ia-2627",
+        "still": False,
+        "segments": [
+            {
+                "frames": list(range(459, 467)),
+                "knots": [
+                    (459, 0.45, 0.69, 0.130, 0.38, 0.30),
+                    (463, 0.49, 0.67, 0.135, 0.38, 0.30),
+                    (466, 0.50, 0.65, 0.140, 0.40, 0.31),
+                ],
+            },
+            {
+                "frames": list(range(470, 473)),
+                "knots": [
+                    (470, 0.52, 0.63, 0.145, 0.40, 0.32),
+                    (472, 0.52, 0.62, 0.150, 0.40, 0.33),
+                ],
+            },
+            {
+                "frames": list(range(474, 482)),
+                "knots": [
+                    (474, 0.53, 0.61, 0.150, 0.39, 0.34),
+                    (478, 0.54, 0.60, 0.155, 0.38, 0.35),
+                    (481, 0.55, 0.59, 0.160, 0.38, 0.36),
+                ],
+            },
+            {
+                "frames": list(range(484, 493)),
+                "knots": [
+                    (484, 0.55, 0.59, 0.160, 0.37, 0.37),
+                    (488, 0.55, 0.58, 0.165, 0.37, 0.38),
+                    (492, 0.56, 0.58, 0.170, 0.36, 0.38),
+                ],
+            },
+        ],
+    },
+}
+
+FORREST_PUSH_VIDEO_PLANS = {
+    "f-Ib": {
+        "src": "HyperKvasir 15c365ca",
+        "raw_key": "f-Ib",
+        "frames": [78, 79, 80, 82, 83, 84, 85, 87, 88, 89, 90, 92, 93, 94, 95],
+        "knots": [
+            (78, 0.52, 0.43, 0.170, None, None),
+            (85, 0.53, 0.43, 0.170, None, None),
+            (95, 0.54, 0.42, 0.170, None, None),
+        ],
+        "zoom_end": 0.82,
+        "pull_end": 0.35,
+    },
+    "f-IIa": {
+        "src": "HyperKvasir 53eb5f01",
+        "raw_key": "f-IIa-53eb",
+        "frames": list(range(17, 29)) + list(range(32, 49)),
+        "knots": [
+            (17, 0.42, 0.39, 0.145, 0.73, 0.56),
+            (23, 0.44, 0.39, 0.150, 0.74, 0.57),
+            (28, 0.45, 0.40, 0.155, 0.74, 0.57),
+            (32, 0.46, 0.41, 0.155, 0.72, 0.58),
+            (40, 0.46, 0.42, 0.160, 0.71, 0.59),
+            (48, 0.46, 0.43, 0.165, 0.71, 0.58),
+        ],
+        "zoom_end": 0.84,
+        "pull_end": 0.25,
+    },
+}
+
+# Forrest still push-in plans. Crops strictly exclude all arrows, stars, and captions.
+FORREST_STILL_PLANS = {
+    "f-IIb": {
+        "src": "PMC12202128 (F2)",
+        "path": OESOPH_SRC / "F2/10-1055-a-2610-3096_26114904.jpg",
+        "crop": (79, 0, 663, 584),
+        "les": (0.54, 0.63),
+        "r": 0.19,
+        "lumen": None,
+        "n": 10,
+        "zoom_end": 0.96 ** 9,
+        "pull_end": 0.40,
+        "drift_amp": (0.010, 0.006),
+    },
+    "f-IIc": {
+        "src": "PMC11767534 (Cureus F3)",
+        "path": OESOPH_SRC / "F3/cureus-0016-00000076469-i01.jpg",
+        "crop": (52, 4, 318, 270),
+        "les": (0.406, 0.737),
+        "r": 0.13,
+        "lumen": None,
+        "n": 8,
+        "zoom_end": 240.0 / 266.0,
+        "pull_end": 0.45,
+        "drift_amp": (0.008, 0.005),
+    },
+    "f-III": {
+        "src": "PMC11767534 (Cureus F3)",
+        "path": OESOPH_SRC / "F3/cureus-0016-00000076469-i01.jpg",
+        "crop": (225, 190, 488, 453),
+        "les": (0.384, 0.144),
+        "r": 0.145,
+        "lumen": None,
+        "n": 8,
+        "zoom_end": 240.0 / 263.0,
+        "pull_end": 0.45,
+        "drift_amp": (0.008, 0.005),
+    },
+}
+
 def _crop_and_remap(
     im: Image.Image,
     les: tuple[float, float],
@@ -544,6 +660,12 @@ def _crop_and_remap(
     }
 
 
+def _interp_opt(av: float | None, bv: float | None, t: float) -> float | None:
+    if av is None or bv is None:
+        return None
+    return av + (bv - av) * t
+
+
 def _interpolate_knots(frames: list[int], knots: list[tuple]) -> dict[int, tuple]:
     """Linearly interpolate (lx, ly, r, cx, cy) across sorted frame knots."""
     ks = sorted(knots, key=lambda k: k[0])
@@ -557,7 +679,7 @@ def _interpolate_knots(frames: list[int], knots: list[tuple]) -> dict[int, tuple
             for a, b in zip(ks[:-1], ks[1:]):
                 if a[0] <= f <= b[0]:
                     t = (f - a[0]) / max(1, b[0] - a[0])
-                    out[f] = tuple(av + (bv - av) * t for av, bv in zip(a[1:], b[1:]))
+                    out[f] = tuple(_interp_opt(av, bv, t) for av, bv in zip(a[1:], b[1:]))
                     break
     return out
 
@@ -677,12 +799,13 @@ def _build_video_clip(key: str, plan: dict, out_dir: Path, raw_dir: Path) -> dic
             im = Image.open(fpath).convert("RGB")
             lx, ly, r, cx, cy = interp[fnum]
             sz = _save_shipped_frame(im, out_dir / f"lx-{key}-{idx:02d}.jpg")
+            has_lumen = cx is not None and cy is not None
             records.append({
                 "les": [round(lx, 4), round(ly, 4)],
                 "r": round(r, 4),
-                "lumen": True,
-                "cx": round(cx, 4),
-                "cy": round(cy, 4),
+                "lumen": has_lumen,
+                "cx": round(cx, 4) if has_lumen else None,
+                "cy": round(cy, 4) if has_lumen else None,
                 "clear": True,
                 "_tag": f"f{fnum}",
                 "_bytes": sz,
@@ -693,13 +816,70 @@ def _build_video_clip(key: str, plan: dict, out_dir: Path, raw_dir: Path) -> dic
     return {"src": plan["src"], "still": plan["still"], "frames": records}
 
 
+def _build_push_video_clip(key: str, plan: dict, out_dir: Path, raw_dir: Path) -> dict:
+    """Build a multi-frame video clip with interpolated marks and gentle progressive push-in."""
+    frames = plan["frames"]
+    interp = _interpolate_knots(frames, plan["knots"])
+    n = len(frames)
+    records = []
+    for k, fnum in enumerate(frames):
+        im = Image.open(raw_dir / plan["raw_key"] / f"f_{fnum:05d}.jpg").convert("RGB")
+        lx, ly, r, cx, cy = interp[fnum]
+        lumen = (cx, cy) if (cx is not None and cy is not None) else None
+        t = k / max(1, n - 1)
+        scale = 1.0 + (plan["zoom_end"] - 1.0) * t
+        pull = plan["pull_end"] * t
+        dx = 0.006 * math.sin(k * 0.5)
+        dy = 0.004 * math.cos(k * 0.4)
+        res = _crop_and_remap(im, (lx, ly), r, lumen, scale, pull, dx, dy)
+        if res is None:
+            break
+        out_im, meta = res
+        sz = _save_shipped_frame(out_im, out_dir / f"lx-{key}-{k:02d}.jpg")
+        meta["_tag"] = f"f{fnum}"
+        meta["_bytes"] = sz
+        records.append(meta)
+    sheet = _render_mark_sheet(key, records, out_dir)
+    print(f"Built {key}: {len(records)} frames -> {sheet}")
+    return {"src": plan["src"], "still": False, "frames": records}
+
+
+def _build_still_clip(key: str, plan: dict, out_dir: Path) -> dict:
+    """Build a gentle push-in clip from a single clean still crop."""
+    im_full = Image.open(plan["path"]).convert("RGB")
+    sq = im_full.crop(plan["crop"])
+    n = plan["n"]
+    ax, ay = plan.get("drift_amp", (0.008, 0.005))
+    records = []
+    for k in range(n):
+        t = k / max(1, n - 1)
+        scale = 1.0 + (plan["zoom_end"] - 1.0) * t
+        pull = plan["pull_end"] * t
+        dx = ax * math.sin(k * 0.65)
+        dy = ay * math.cos(k * 0.55)
+        res = _crop_and_remap(sq, plan["les"], plan["r"], plan["lumen"], scale, pull, dx, dy)
+        if res is None:
+            break
+        out_im, meta = res
+        sz = _save_shipped_frame(out_im, out_dir / f"lx-{key}-{k:02d}.jpg")
+        meta["_tag"] = f"s.{k}"
+        meta["_bytes"] = sz
+        records.append(meta)
+    sheet = _render_mark_sheet(key, records, out_dir)
+    print(f"Built {key}: {len(records)} frames -> {sheet}")
+    return {"src": plan["src"], "still": True, "frames": records}
+
+
 def cmd_build(args) -> None:
     """Export shipped lx-<key>-NN.jpg frames and render .claude-tmp/lx-marks-<key>.jpg."""
     out_dir = Path(args.out_dir)
     raw_dir = Path(args.raw_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    available = ["la-A", "la-B", "la-C", "la-D"]
+    available = [
+        "la-A", "la-B", "la-C", "la-D",
+        "f-Ia", "f-Ib", "f-IIa", "f-IIb", "f-IIc", "f-III",
+    ]
     keys = args.keys or available
 
     meta_path = TMP_DIR / "lx-clips-meta.json"
@@ -717,6 +897,12 @@ def cmd_build(args) -> None:
             clips_meta[key] = _build_la_c(out_dir, raw_dir)
         elif key in LA_VIDEO_PLANS:
             clips_meta[key] = _build_video_clip(key, LA_VIDEO_PLANS[key], out_dir, raw_dir)
+        elif key in FORREST_VIDEO_PLANS:
+            clips_meta[key] = _build_video_clip(key, FORREST_VIDEO_PLANS[key], out_dir, raw_dir)
+        elif key in FORREST_PUSH_VIDEO_PLANS:
+            clips_meta[key] = _build_push_video_clip(key, FORREST_PUSH_VIDEO_PLANS[key], out_dir, raw_dir)
+        elif key in FORREST_STILL_PLANS:
+            clips_meta[key] = _build_still_clip(key, FORREST_STILL_PLANS[key], out_dir)
         else:
             raise ValueError(f"Clip plan not yet populated for {key}")
 
