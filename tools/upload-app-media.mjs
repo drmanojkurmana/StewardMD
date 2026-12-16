@@ -7,6 +7,8 @@
  *   node tools/upload-app-media.mjs                    # list what would go up, and the total size
  *   node tools/upload-app-media.mjs --yes [--jobs 6]   # upload (R2 S3 keys from tools/prep-r2-s3.mjs, else wrangler)
  *   node tools/upload-app-media.mjs --check            # every file answers 200 from stewardmd.in (needs the tool token)
+ *   ... --only clinix/heart-sounds/audio,clinix/lung-sounds/audio   # limit an upload or a check to these folders
+ *   GitHub: Actions > "App media upload" (manual) runs the upload and the check with the repo's Cloudflare secrets.
  *   SMD_REMOTE_MEDIA=1 npm run build:www               # ONLY after --check passes: the app stops carrying them
  *
  * Uploads from www/ (not the repo) so R2 holds exactly the shipped bytes: citations stripped (sanitize-sources.mjs) and
@@ -75,9 +77,15 @@ export function listFiles(www) {
   return out;
 }
 
+/* onlyIn(files, ["clinix/heart-sounds/audio"]) keeps the files under those folders; an empty list keeps all. */
+export function onlyIn(files, only) {
+  if (!only || !only.length) return files;
+  return files.filter((f) => only.some((d) => f.rel === d || f.rel.indexOf(d + "/") === 0));
+}
+
 function wrangler(f) {
   return new Promise((res, rej) => {
-    const p = spawn("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${f.key}`, "--file", f.src, "--content-type", contentType(f.src), "--cache-control", "private, max-age=31536000", "--remote"], { stdio: ["ignore", "ignore", "pipe"] });
+    const p = spawn("npx", ["--yes", "wrangler", "r2", "object", "put", `${BUCKET}/${f.key}`, "--file", f.src, "--content-type", contentType(f.src), "--cache-control", "private, max-age=31536000", "--remote"], { stdio: ["ignore", "ignore", "pipe"] });
     let err = ""; p.stderr.on("data", (d) => { err += d; });
     p.on("close", (c) => (c === 0 ? res() : rej(new Error(err.slice(-400)))));
   });
@@ -104,7 +112,9 @@ async function main(argv = process.argv.slice(2)) {
   const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
   const www = path.resolve(ROOT, arg("--from", "www"));
   const jobs = Math.max(1, Math.min(16, Number(arg("--jobs", 6)) || 6));
-  const files = listFiles(www);
+  const only = String(arg("--only", "") || "").split(",").map((x) => x.trim().replace(/\/+$/, "")).filter(Boolean);
+  const files = onlyIn(listFiles(www), only);
+  if (only.length && !files.length) throw new Error("--only matched no files: " + only.join(", "));
   const mb = (files.reduce((a, f) => a + f.bytes, 0) / 1e6).toFixed(1);
 
   if (argv.includes("--check")) {
