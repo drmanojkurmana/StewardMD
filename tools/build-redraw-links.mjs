@@ -98,6 +98,78 @@ const GENERIC_SINGLE = new Set([
   "tenderness", "prolapse", "pressure", "exertion", "exertional", "exercise", "rotational", "osteotomy"
 ].map(stemWord));
 
+/* imgbank8 Phase 2: words that never count as a shared SPECIFIC topic term in the no-orphans fallback
+ * (on top of STOP and GENERIC_SINGLE). A disease, procedure, organ structure, drug or test name must be shared. */
+const FALLBACK_GENERIC = new Set([
+  "skin", "tissue", "pain", "child", "infant", "infantile", "level", "lesion", "facial", "image", "photo", "photograph", "picture",
+  "micrograph", "histology", "histological", "histologic", "histopathology", "histopathological", "section", "view", "finding", "appearance",
+  "patient", "abnormal", "example", "tool", "equipment", "instrument", "device", "surgical", "medical", "clinical", "diagnostic", "examination",
+  "structure", "specimen", "sample", "wall", "region", "area", "left", "right", "anterior", "posterior", "superior", "inferior", "lateral",
+  "medial", "proximal", "distal", "small", "large", "diffuse", "focal", "case", "presence", "swollen", "swelling", "enlarged", "enlargement",
+  "thickening", "thickened", "change", "changes", "site", "part", "body", "organ", "layer", "surface", "shape", "size", "color", "colour"
+].map(stemWord));
+
+/* Cosine floor for a fallback placement. Normal matching accepts a figure from cosine 0.72 (tagCosFloor, figure has a tag hit)
+ * and 0.77 (semFloor, no tag hit). A fallback is kept only at or above this value AND with a shared specific term. */
+export const FALLBACK_COS_FLOOR = 0.70;
+
+/* Kinds that are diagnostic images (a photo or tracing of a real patient or specimen). */
+const DIAG_KINDS = new Set(["clinical_photo", "microscopy", "ecg_tracing", "histopathology", "histology", "xray", "x_ray", "radiograph", "ct", "mri", "ultrasound", "fundus", "imaging"]);
+const DIAG_UNTYPED_KINDS = new Set(["", "other"]);
+const DIAG_TEXT_RE = /\b(clinical photo|clinical photograph|histopatholog\w*|histolog\w*|micrograph|biopsy|x ray|xray|radiograph\w*|ct scan|ct|mri|ultrasound|sonogra\w*|fundus|fundoscop\w*|ecg|electrocardiogra\w*|angiogra\w*|endoscop\w*|dermoscop\w*)\b/;
+/* A caption sentence that mentions a disease only to contrast it does not name THAT disease. */
+const HEDGE_RE = /\b(differential|differentiat\w*|mimic\w*|resembl\w*|look alike|lookalike|simulat\w*|distinguish\w*|confus\w*|versus|vs|rule out|ruled out|unlike|instead of|other than|contrast(?:ed)? with|compared with|as opposed to)\b/;
+
+/* Place buckets that are galleries or procedures rather than a disease or topic page: the diagnostic-name rule does not apply. */
+const DIAG_EXEMPT_BUCKETS = new Set(["atlases", "protocols", "neo", "clinixSkills"]);
+
+export function isDiagnosticFigure(f) {
+  const kind = String((f && f.kind) || "");
+  if (DIAG_KINDS.has(kind)) return true;
+  if (DIAG_UNTYPED_KINDS.has(kind)) return DIAG_TEXT_RE.test(norm((f && f.title) || ""));
+  return false;
+}
+
+/* Word sets in which a place name must appear for a diagnostic image: title + alt + tags (unconditional), and each caption sentence
+ * that is not a differential or look-alike remark. */
+export function figureNameSets(f) {
+  const sets = [];
+  const head = new Set(words([f.title || "", f.alt || "", ...(f.tags || [])].join(" ")));
+  sets.push(head);
+  for (const sent of String(f.caption || "").split(/(?<=[.;!?])\s+/)) {
+    const n = norm(sent);
+    if (!n || HEDGE_RE.test(n)) continue;
+    sets.push(new Set(words(sent)));
+  }
+  return sets;
+}
+
+export function splitSubPhrases(phrases) {
+  const subPhrases = [];
+  for (const p of phrases || []) {
+    for (const part of String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i)) {
+      const n = norm(part);
+      if (!n || n.length < 3) continue;
+      const pws = new Set(words(n).filter((w) => !STOP.has(w) && w.length >= 2));
+      if (pws.size) subPhrases.push({ norm: n, ws: pws });
+    }
+  }
+  return subPhrases;
+}
+
+/* True when the figure's title, alt, tags or a non-hedged caption sentence contains every content word of one name of the place. */
+export function figureNamesPlace(nameSets, subPhrases) {
+  if (!subPhrases || !subPhrases.length) return false;
+  for (const sp of subPhrases) {
+    for (const set of nameSets) {
+      let all = true;
+      for (const w of sp.ws) if (!set.has(w)) { all = false; break; }
+      if (all) return true;
+    }
+  }
+  return false;
+}
+
 const SYS_GROUPS = {
   respiratory: ["Respiratory", "Critical Care", "Emergency and Critical Care", "Anaesthesia", "Radiology", "Paediatrics", "Infectious Diseases", "Physiology", "Medicine", "Clinical Skills", "Pharmacology", "Oncology"],
   cardiovascular: ["Cardiology", "Emergency and Critical Care", "Anaesthesia", "Pharmacology", "Physiology", "Paediatrics", "Medicine", "Clinical Skills", "Radiology", "Dermatology"],
@@ -324,6 +396,8 @@ export function buildMatcher(items, opts = {}) {
       gAtopicDermTitle: /\batopic dermatitis\b/.test(titleNorm),
       gHyperIgeAll: /\bhyper ige\b|\bjob\b/.test(allTextNorm),
       gPlacentaTitle: /\bplacenta\b/.test(titleNorm),
+      isDiag: isDiagnosticFigure(f),
+      nameSets: isDiagnosticFigure(f) ? figureNameSets(f) : null,
       gAtonyAll: /\batony\b/.test(allTextNorm),
       gEcgAll: f.kind === "ecg" || /\becg\b|\belectrocardiogra|\brhythm\b|\btracing\b|\bqrs\b|\bp wave\b|\bt wave\b|\bst segment\b|\binterval\b|\bblock\b|\bfibrillation\b|\bflutter\b|\btachycardia\b/.test(allTextNorm),
     };
@@ -343,7 +417,11 @@ export function buildMatcher(items, opts = {}) {
     const compat = compatSystemsFor(sysHint);
     const isEcgAtlas = !!(placeMeta && placeMeta.bucket === "atlases" && /^ecg\b/.test(String(placeMeta.id || "")));
     const embedWs = new Set(words(embedText || phrases.join(" ")).filter((w) => !STOP.has(w) && w.length >= 3));
+    const subPhrases = splitSubPhrases(phrases);
+    const nameWs = new Set();
+    for (const sp of subPhrases) for (const w of sp.ws) nameWs.add(w);
     return {
+      subPhrases, nameWs, diagGate: !!(placeMeta && placeMeta.diagGate),
       tStr, targetIsCancer, targetIsPreg, targetIsPed, targetIsAdultOnly, compat, isEcgAtlas, embedWs,
       tMale: /\bmale\b|\btestis\b|\btesticular\b|\bscrot|\bprostat|\bpenis\b|\bepididym/.test(tStr),
       tFemale: /\bfemale\b|\buter|\bovari|\bcervi|\bpregnan|\bplacenta|\bobstet|\bgynec|\bamenorrhea/.test(tStr),
@@ -369,6 +447,8 @@ export function buildMatcher(items, opts = {}) {
     if (ctx.tMale && (sys === "Obstetrics and Gynaecology" || item.gFemaleTitle)) return false;
     if (ctx.tFemale && item.gMaleTitle) return false;
     if (!ctx.targetIsPreg && item.gPregTitle) return false;
+    // imgbank8: a diagnostic image goes on a disease/topic page only when it names THAT disease (or a synonym); a look-alike or differential is not a match.
+    if (ctx.diagGate && item.isDiag && !figureNamesPlace(item.nameSets, ctx.subPhrases)) return false;
     if (!strictSubtype) return true;
     if (ctx.targetIsCancer && !item.gCancerAll) return false;
     if (ctx.targetIsPed && item.gAdultTitle && !item.gPedTitle) return false;
@@ -386,15 +466,7 @@ export function buildMatcher(items, opts = {}) {
   }
 
   function matchTargetScored(phrases, sysHint, max = 6, placeVec = null, embedText = "", placeMeta = null) {
-    const subPhrases = [];
-    for (const p of phrases) {
-      for (const part of String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i)) {
-        const n = norm(part);
-        if (!n || n.length < 3) continue;
-        const pws = new Set(words(n).filter((w) => !STOP.has(w) && w.length >= 2));
-        if (pws.size) subPhrases.push({ norm: n, ws: pws });
-      }
-    }
+    const subPhrases = splitSubPhrases(phrases);
     const targetWs = new Set();
     for (const sp of subPhrases) for (const w of sp.ws) targetWs.add(w);
     if (!targetWs.size && !placeVec) return [];
@@ -569,62 +641,69 @@ export function buildMatcher(items, opts = {}) {
     return matchTargetScored(phrases, sysHint, max, placeVec, embedText).map((o) => o.id);
   }
 
+  /* Specific topic terms a figure shares with a place: a disease, procedure, organ structure, drug or test name taken from the figure's
+   * title and tags. Generic words (STOP, GENERIC_SINGLE, FALLBACK_GENERIC such as skin, tissue, pain, child, infant, level, lesion) never count.
+   * The term must be in the place's NAME (title, subtitle, alias), never only in its longer text. */
+  function sharedSpecificTerms(item, ctx) {
+    const out = [];
+    for (const w of item.allWs) {
+      if (w.length < 4 || GENERIC_SINGLE.has(w) || FALLBACK_GENERIC.has(w)) continue;
+      const iw = idf(w);
+      if (iw < 3.6) continue;
+      if (ctx.nameWs.has(w)) out.push(w);
+    }
+    return out;
+  }
+
+  /* No-orphans fallback candidates for ONE figure. A place is kept only when (1) the clinical guards pass, (2) figure and place share a
+   * specific topic term and (3) the cosine is at or above fallbackCosFloor (near the normal 0.72/0.77 floors). Nothing else is relaxed. */
   function scoreFallbackFor(figIdx, placeContexts, placeVecs) {
     const item = figIndex[figIdx];
     if (!item) return [];
     const figVecs = opts.figVecs || null;
     const useVec = !!(figVecs && placeVecs && figVecs.length >= (figIdx + 1) * EMB_DIMS);
     const figOff = figIdx * EMB_DIMS;
+    const cosFloor = opts.fallbackCosFloor != null ? opts.fallbackCosFloor : FALLBACK_COS_FLOOR;
     const figAllWs = item.allWs;
 
-    const runPass = (optsGuard) => {
-      const cands = [];
-      for (let i = 0; i < placeContexts.length; i++) {
-        const pc = placeContexts[i];
-        if (!passesClinicalGuards(item, pc.ctx, optsGuard)) continue;
-        let cos = null;
-        if (useVec) {
-          const pOff = i * EMB_DIMS;
-          let dot = 0;
-          for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[figOff + d] * placeVecs[pOff + d];
-          cos = dot;
-        }
-        let lexBonus = 0;
-        for (const w of figAllWs) {
-          if (pc.ctx.embedWs.has(w)) lexBonus += idf(w) * (item.titleWs.has(w) ? 1.5 : 1.0);
-        }
-        if (lexBonus < 24) {
-          for (const w of item.capAltWs) {
-            if (w.length >= 4 && !GENERIC_SINGLE.has(w) && !figAllWs.has(w) && pc.ctx.embedWs.has(w)) {
-              lexBonus += capAltIdf(w) * 0.4;
-              if (lexBonus >= 24) break;
-            }
-          }
-        }
-        const sysMatchBonus = pc.ctx.compat && pc.ctx.compat.has(item.f.system) ? 0.5 : 0;
-        const score = (cos !== null ? cos * 100 : 0) + Math.min(24, lexBonus) + sysMatchBonus + pc.bucketBoost;
-        cands.push({
-          placeIdx: i,
-          hit: {
-            id: item.f.id,
-            baseId: item.baseId,
-            version: item.version,
-            priority: item.priority,
-            titleNorm: item.titleNorm,
-            tagScore: 0,
-            cosine: cos,
-            score,
-          },
-        });
+    const cands = [];
+    for (let i = 0; i < placeContexts.length; i++) {
+      const pc = placeContexts[i];
+      if (!passesClinicalGuards(item, pc.ctx, { checkCompat: true, strictSubtype: true })) continue;
+      const shared = sharedSpecificTerms(item, pc.ctx);
+      if (!shared.length) continue;
+      let cos = null;
+      if (useVec) {
+        const pOff = i * EMB_DIMS;
+        let dot = 0;
+        for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[figOff + d] * placeVecs[pOff + d];
+        cos = dot;
+        if (cos < cosFloor) continue;
+      } else if (!shared.some((w) => idf(w) >= 5.0)) {
+        continue; // tag-only mode has no cosine: demand a rarer shared term instead
       }
-      cands.sort((a, b) => b.hit.score - a.hit.score || a.placeIdx - b.placeIdx);
-      return cands;
-    };
-
-    let res = runPass({ checkCompat: true, strictSubtype: true });
-    if (!res.length) res = runPass({ checkCompat: false, strictSubtype: true });
-    if (!res.length) res = runPass({ checkCompat: false, strictSubtype: false });
-    return res;
+      let lexBonus = 0;
+      for (const w of figAllWs) {
+        if (pc.ctx.embedWs.has(w)) lexBonus += idf(w) * (item.titleWs.has(w) ? 1.5 : 1.0);
+      }
+      const sysMatchBonus = pc.ctx.compat && pc.ctx.compat.has(item.f.system) ? 0.5 : 0;
+      const score = (cos !== null ? cos * 100 : 0) + Math.min(24, lexBonus) + sysMatchBonus + pc.bucketBoost;
+      cands.push({
+        placeIdx: i,
+        hit: {
+          id: item.f.id,
+          baseId: item.baseId,
+          version: item.version,
+          priority: item.priority,
+          titleNorm: item.titleNorm,
+          tagScore: 0,
+          cosine: cos,
+          score,
+        },
+      });
+    }
+    cands.sort((a, b) => b.hit.score - a.hit.score || a.placeIdx - b.placeIdx);
+    return cands;
   }
 
   return { matchTarget, matchTargetScored, buildTargetContext, scoreFallbackFor };
@@ -760,6 +839,7 @@ export function extractPlaces(root = ROOT) {
     const key = p.bucket + "\0" + p.id;
     if (seen.has(key)) return;
     seen.add(key);
+    if (p.diagGate == null) p.diagGate = !DIAG_EXEMPT_BUCKETS.has(p.bucket);
     places.push(p);
   };
 
@@ -933,6 +1013,7 @@ export function extractPlaces(root = ROOT) {
         phrases,
         embedText: clipText([...phrases.slice(0, 3), summary].filter(Boolean).join(". ")),
         sysHint: compat,
+        diagGate: subDir === "kb/diseases",
         label: `KB (${doc.system || "general"}): ${doc.name}`,
       });
     }
@@ -1178,6 +1259,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     semFloor: opts.semFloor,
     highSemFloor: opts.highSemFloor,
     tagCosFloor: opts.tagCosFloor,
+    fallbackCosFloor: opts.fallbackCosFloor,
   });
 
   const buckets = {
@@ -1200,6 +1282,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   const chosenHits = Array.from({ length: places.length }, () => []);
   const figPlaceCount = new Map();
   const basePlaceCount = new Map();
+  const fallbackHits = new Set();
   const allPairs = [];
 
   for (let i = 0; i < places.length; i++) {
@@ -1279,8 +1362,11 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     }
   }
 
-  // No-orphans fallback: every remaining unplaced distinct figure/photo gets its single highest-scoring place even below the floor.
+  // Fallback (imgbank8): a figure that matched nowhere keeps ONE placement only when it shares a specific topic term with the place and the
+  // cosine is near the normal floor (see scoreFallbackFor). It only fills a free slot: it NEVER evicts a figure that matched normally.
+  // Figures with no acceptable place stay out of the pages (still in the Image Library and Ask MaiK).
   let fallbackCount = 0;
+  let unplacedCount = 0;
   if (opts.noOrphans !== false && places.length > 0 && maxPerPlace >= 1) {
     const placeContexts = places.map((p) => ({
       ctx: buildTargetContext(p.phrases, p.sysHint, p.embedText, p),
@@ -1294,23 +1380,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
           cur.push(hit);
           figPlaceCount.set(hit.id, 1);
           basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
-          return true;
-        }
-        let swapPos = -1;
-        for (let k = cur.length - 1; k >= 0; k--) {
-          if ((figPlaceCount.get(cur[k].id) || 0) >= 2 &&
-              !cur.some((x, xi) => xi !== k && dup(x))) {
-            swapPos = k;
-            break;
-          }
-        }
-        if (swapPos >= 0) {
-          const evicted = cur[swapPos];
-          figPlaceCount.set(evicted.id, figPlaceCount.get(evicted.id) - 1);
-          basePlaceCount.set(evicted.baseId, Math.max(0, (basePlaceCount.get(evicted.baseId) || 1) - 1));
-          cur[swapPos] = hit;
-          figPlaceCount.set(hit.id, 1);
-          basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
+          fallbackHits.add(hit.id + "\0" + placeIdx);
           return true;
         }
       }
@@ -1324,6 +1394,8 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
       const cands = scoreFallbackFor(figIdx, placeContexts, placeVecs);
       if (tryPlaceCandidate(cands, false) || tryPlaceCandidate(cands, true)) {
         fallbackCount++;
+      } else {
+        unplacedCount++;
       }
     }
   }
@@ -1348,6 +1420,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
             score: h.score,
             tagScore: h.tagScore,
             cosine: h.cosine,
+            fallback: fallbackHits.has(h.id + "\0" + i),
           });
         }
       }
@@ -1387,6 +1460,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   };
   if (opts.collectMeta) out._linkMeta = linkMeta;
   Object.defineProperty(out, "_fallbackCount", { value: fallbackCount, enumerable: false });
+  Object.defineProperty(out, "_unplacedCount", { value: unplacedCount, enumerable: false });
   return out;
 }
 
@@ -1420,14 +1494,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const quiet = process.argv.includes("--quiet");
   const semFloor = argVal("--sem-floor") != null ? Number(argVal("--sem-floor")) : undefined;
   const tagCosFloor = argVal("--tag-cos-floor") != null ? Number(argVal("--tag-cos-floor")) : undefined;
+  const fallbackCosFloor = argVal("--fallback-cos-floor") != null ? Number(argVal("--fallback-cos-floor")) : undefined;
   const maxPerPlace = argVal("--max-per-place") != null ? Number(argVal("--max-per-place")) : undefined;
   const maxPlacesPerFig = argVal("--max-places-per-fig") != null ? Number(argVal("--max-places-per-fig")) : undefined;
 
   let data;
   if (tagOnly) {
-    data = buildRedrawLinks(ROOT, { semFloor, tagCosFloor, maxPerPlace, maxPlacesPerFig });
+    data = buildRedrawLinks(ROOT, { semFloor, tagCosFloor, fallbackCosFloor, maxPerPlace, maxPlacesPerFig });
   } else {
-    const res = await buildRedrawLinksWithEmbeddings(ROOT, { semFloor, tagCosFloor, maxPerPlace, maxPlacesPerFig, quiet });
+    const res = await buildRedrawLinksWithEmbeddings(ROOT, { semFloor, tagCosFloor, fallbackCosFloor, maxPerPlace, maxPlacesPerFig, quiet });
     data = res.data;
   }
 
@@ -1442,7 +1517,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       `prep (lessons ${c.lessons}, modules ${c.modules}, atlases ${c.atlases}), ` +
       `kb ${c.kb} (protocols ${c.protocols}), ` +
       `narke ${c.narke}, tokos ${c.tokos}, ophthalmos ${c.ophthalmos}, neo ${c.neo} ` +
-      `(fallback ${data._fallbackCount || 0}) ` +
+      `(fallback ${data._fallbackCount || 0}, left out of pages ${data._unplacedCount || 0}) ` +
       `(${Math.round(Buffer.byteLength(body) / 1024)} KB) -> ${outPath}`
     );
   }

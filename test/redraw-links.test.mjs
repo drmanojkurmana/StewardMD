@@ -18,6 +18,12 @@ import {
   figureBaseId,
   figureLinkPriority,
   buildMatcher,
+  buildRedrawLinks,
+  isDiagnosticFigure,
+  figureNameSets,
+  figureNamesPlace,
+  splitSubPhrases,
+  FALLBACK_COS_FLOOR,
 } from "../tools/build-redraw-links.mjs";
 
 const require = createRequire(import.meta.url);
@@ -554,21 +560,161 @@ test("buildMatcher never places two versions of the same figure and prefers v2 o
   assert.equal(hits.includes("rdf-other-01"), false, "v1 excluded even with a distinct title when v2 matches");
 });
 
-test("redraw-figures-links.json leaves zero orphan distinct figures or photos", () => {
+test("redraw-figures-links.json never links a -g alternate when a premium sibling exists", () => {
+  // imgbank8: the no-orphans rule is gone. A figure with no acceptable place stays out of the pages
+  // (still in the Image Library and Ask MaiK), so "every figure is placed" is deliberately NOT asserted any more.
   const bank = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8")).items;
   const links = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures-links.json", import.meta.url), "utf8"));
-  const allBases = new Set();
-  const placedBases = new Set();
-  for (const f of bank) {
-    const base = figureBaseId(f);
-    allBases.add(base);
-    if (links.figures[f.id]) placedBases.add(base);
-  }
-  assert.equal(placedBases.size, allBases.size, "every distinct base figure and photo is placed at least once");
   for (const id of Object.keys(links.figures)) {
     if (id.endsWith("-g")) {
       const base = id.slice(0, -2);
       assert.equal(bank.some((f) => f.id === base || f.id === base + "-v2"), false, `${id} must not be linked when a premium sibling exists`);
     }
+  }
+});
+
+// ---- imgbank8 Phase 2: placement safety rules -------------------------------------------------------------------------------------
+
+const unitVec8 = (pairs) => {
+  const v = new Float32Array(768);
+  let sum = 0;
+  for (const [, val] of pairs) sum += val * val;
+  const mag = Math.sqrt(sum) || 1;
+  for (const [i, val] of pairs) v[i] = val / mag;
+  return v;
+};
+const vecWithCos8 = (c) => unitVec8([[0, c], [1, Math.sqrt(Math.max(0, 1 - c * c))]]);
+const placeVec8 = unitVec8([[0, 1]]);
+// A bank padded with unrelated figures so that rare words get a realistic idf (the real bank has 8,000+ cards).
+const padBank = (items) => {
+  const out = items.slice();
+  for (let i = 0; i < 400; i++) out.push({ id: "pad-" + i, title: "Padding card " + i, caption: "Filler " + i + ".", tags: ["padding " + i], system: "Medicine", kind: "diagram" });
+  return out;
+};
+
+test("imgbank8: isDiagnosticFigure covers photos, histology, ECG and untyped imaging, not drawings", () => {
+  assert.equal(isDiagnosticFigure({ kind: "clinical_photo", title: "x" }), true);
+  assert.equal(isDiagnosticFigure({ kind: "microscopy", title: "x" }), true);
+  assert.equal(isDiagnosticFigure({ kind: "ecg_tracing", title: "x" }), true);
+  assert.equal(isDiagnosticFigure({ kind: "other", title: "Chest X-ray in pneumonia" }), true);
+  assert.equal(isDiagnosticFigure({ kind: "other", title: "Flow of care" }), false);
+  assert.equal(isDiagnosticFigure({ kind: "flowchart", title: "ECG interpretation algorithm" }), false);
+  assert.equal(isDiagnosticFigure({ kind: "diagram", title: "Histopathology of acantholysis" }), false);
+});
+
+test("imgbank8: a diagnostic image is placed on a disease page only when it names THAT disease or a synonym", () => {
+  const items = padBank([
+    { id: "scab", title: "Scabies burrows in an infant", caption: "Crusted papules and burrows on the palm of an infant.", alt: "Clinical photo showing scabies in an infant.", tags: ["scabies", "burrows", "sarcoptes scabiei"], system: "Dermatology", kind: "clinical_photo" },
+    { id: "facial", title: "Facial skin condition", caption: "Red facial plaques.", alt: "Clinical photo showing facial skin condition.", tags: ["facial skin condition", "plaques"], system: "Dermatology", kind: "clinical_photo" },
+    { id: "lookalike", title: "Erythematous scaly plaques on the elbow", caption: "Plaques that resemble granuloma faciale but are psoriasis.", alt: "Clinical photo showing plaques.", tags: ["psoriasis", "plaques"], system: "Dermatology", kind: "clinical_photo" },
+    { id: "drawn", title: "Scabies life cycle", caption: "Mite life cycle.", tags: ["scabies", "mite"], system: "Dermatology", kind: "diagram" },
+  ]);
+  const figVecs = new Float32Array(items.length * 768);
+  for (let i = 0; i < 4; i++) figVecs.set(vecWithCos8(0.95), i * 768); // the 4 real figures are near-perfect cosine matches, so only the name rule can stop them (padding stays at cosine 0)
+  const { matchTargetScored } = buildMatcher(items, { figVecs });
+  const gated = (id, aliases) => ({ bucket: "kb", id, diagGate: true, aliases });
+  const hit = (phrases, meta) => matchTargetScored(phrases, "dermatology", 12, placeVec8, phrases.join(". "), meta).map((h) => h.id);
+
+  // infantile scabies photo must not land on infantile acropustulosis
+  assert.equal(hit(["Infantile acropustulosis"], gated("infantile_acropustulosis")).includes("scab"), false);
+  // but it does land on the scabies page, and on a synonym alias
+  assert.equal(hit(["Scabies"], gated("scabies")).includes("scab"), true);
+  assert.equal(hit(["Sarcoptes scabiei infestation", "Scabies"], gated("scabies")).includes("scab"), true);
+  // "Facial skin condition" names nothing: it is not placed on granuloma faciale
+  assert.equal(hit(["Granuloma faciale"], gated("granuloma_faciale")).includes("facial"), false);
+  // a look-alike mentioned only in a caption sentence about resemblance is not a match
+  assert.equal(hit(["Granuloma faciale"], gated("granuloma_faciale")).includes("lookalike"), false);
+  assert.equal(hit(["Psoriasis"], gated("psoriasis")).includes("lookalike"), true, "title/tags naming the disease still match");
+  // the rule also applies to NORMAL matches (cosine 0.95 above), and never touches drawings
+  assert.equal(hit(["Scabies"], gated("scabies")).includes("drawn"), true);
+  assert.equal(hit(["Infantile acropustulosis"], gated("infantile_acropustulosis")).includes("drawn"), true, "drawings are not diagnostic images");
+  // exempt places (gallery, protocol, no gate) keep today's behaviour
+  assert.equal(hit(["Infantile acropustulosis"], { bucket: "atlases", id: "derm", diagGate: false }).includes("scab"), true);
+});
+
+test("imgbank8: figureNamesPlace uses title, alt and tags, and ignores differential and look-alike caption sentences", () => {
+  const sets = figureNameSets({ title: "Plaque on the arm", alt: "", tags: ["lichen planus"], caption: "Often mistaken for something else. It mimics psoriasis closely. Shows nummular eczema." });
+  assert.equal(figureNamesPlace(sets, splitSubPhrases(["Lichen planus"])), true, "tag names the disease");
+  assert.equal(figureNamesPlace(sets, splitSubPhrases(["Psoriasis"])), false, "mimic sentence is a differential, not a name");
+  assert.equal(figureNamesPlace(sets, splitSubPhrases(["Nummular eczema"])), true, "a plain caption sentence names it");
+  assert.equal(figureNamesPlace(sets, splitSubPhrases([])), false, "a place with no name never accepts a diagnostic image");
+});
+
+test("imgbank8: fallback needs a shared specific term AND a cosine near the normal floor", () => {
+  assert.ok(FALLBACK_COS_FLOOR >= 0.68 && FALLBACK_COS_FLOOR <= 0.72, "fallback floor sits just under the normal 0.72 tag floor");
+  const items = padBank([
+    { id: "scabies-infant", title: "Infant scabies", caption: "Burrows.", tags: ["infant scabies", "burrows"], system: "Dermatology", kind: "clinical_photo" },
+    { id: "facial", title: "Facial skin condition", caption: "Plaques.", tags: ["facial skin condition"], system: "Dermatology", kind: "clinical_photo" },
+    { id: "villi", title: "Swollen villi in proximal ileum", caption: "Villous oedema.", tags: ["swollen villi", "proximal ileum", "oedema"], system: "Gastroenterology", kind: "microscopy" },
+    { id: "forceps", title: "Fenestrated Surgical Forceps", caption: "Instrument.", tags: ["fenestrated forceps", "surgical instrument"], system: "Surgery", kind: "clinical_photo" },
+    { id: "ltp", title: "Effect of Isoflurane on Long-Term Potentiation", caption: "LTP abolished.", tags: ["isoflurane", "long-term potentiation", "hippocampus"], system: "Anaesthesia", kind: "chart" },
+    { id: "arteries", title: "Arteries of the lower limb", caption: "Limb arteries.", tags: ["limb arteries", "femoral artery"], system: "Anatomy", kind: "anatomy" },
+    { id: "nails", title: "Foot with nail deformities", caption: "Nails.", tags: ["nail deformities", "foot"], system: "Orthopaedics and Rheumatology", kind: "clinical_photo" },
+    { id: "gut", title: "Histology of intestinal tissue", caption: "Tissue.", tags: ["intestinal tissue", "histology"], system: "Gastroenterology", kind: "microscopy" },
+    { id: "pericard", title: "Pericardial tamponade", caption: "Tamponade.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
+  ]);
+  const places = [
+    { id: "infantile_acropustulosis", phrases: ["Infantile acropustulosis"], sys: "dermatology", text: "Infantile acropustulosis. Recurrent itchy pustules on the palms and soles of infants." },
+    { id: "granuloma_faciale", phrases: ["Granuloma faciale"], sys: "dermatology", text: "Granuloma faciale. Red-brown facial plaques with prominent follicles." },
+    { id: "osce.nephrotic.oedema_exam", phrases: ["Nephrotic syndrome oedema examination"], sys: "nephrology", text: "Examine oedema in nephrotic syndrome." },
+    { id: "oph-pachymetry", phrases: ["Pachymetry"], sys: "ophthalmology", text: "Pachymetry measures corneal thickness." },
+    { id: "anti_ampa_receptor_encephalitis", phrases: ["Anti-AMPA receptor encephalitis"], sys: "neurology", text: "Limbic encephalitis with antibodies to the AMPA receptor; hippocampus involvement; amnesia." },
+    { id: "common-carotid", phrases: ["Common carotid artery"], sys: "anatomy", text: "Common carotid artery branches." },
+    { id: "ort-ctev", phrases: ["Congenital talipes equinovarus"], sys: "orthopaedics", text: "CTEV clubfoot. Foot deformity in newborns." },
+    { id: "gastric_neoplasms", phrases: ["Gastric neoplasms"], sys: "gastroenterology", text: "Gastric neoplasms. Tissue from stomach tumours." },
+    { id: "pericardial-window", phrases: ["Pericardial window"], sys: "cardiology", text: "Pericardial window procedure." },
+  ];
+  // Every wrong example sits at cosine 0.90, far above the floor: only the shared-term rule may reject it.
+  const run = (figId, placeId, cos) => {
+    const m = buildMatcher(items, { figVecs: (() => { const v = new Float32Array(items.length * 768); items.forEach((_, i) => v.set(vecWithCos8(cos), i * 768)); return v; })() });
+    const figIdx = items.findIndex((f) => f.id === figId);
+    const pl = places.filter((p) => !placeId || p.id === placeId);
+    const pcs = pl.map((p) => ({ ctx: m.buildTargetContext(p.phrases, p.sys, p.text, { bucket: "kb", id: p.id, diagGate: false }), bucketBoost: 0 }));
+    const pv = new Float32Array(pl.length * 768);
+    pl.forEach((_, i) => pv.set(placeVec8, i * 768));
+    return m.scoreFallbackFor(figIdx, pcs, pv).map((c) => pl[c.placeIdx].id);
+  };
+  assert.deepEqual(run("scabies-infant", "infantile_acropustulosis", 0.90), [], "infant scabies photo is not put on infantile acropustulosis");
+  assert.deepEqual(run("facial", "granuloma_faciale", 0.90), [], "'Facial skin condition' is not put on granuloma faciale");
+  assert.deepEqual(run("villi", "osce.nephrotic.oedema_exam", 0.90), [], "swollen villi are not put on the nephrotic oedema station");
+  assert.deepEqual(run("forceps", "oph-pachymetry", 0.90), [], "surgical forceps are not put on a pachymetry lesson");
+  assert.deepEqual(run("ltp", "anti_ampa_receptor_encephalitis", 0.90), [], "isoflurane LTP graph is not put on AMPA receptor encephalitis (hippocampus is only in the page text)");
+  assert.deepEqual(run("arteries", "common-carotid", 0.90), [], "limb arteries are not put on the common carotid lesson");
+  assert.deepEqual(run("nails", "ort-ctev", 0.90), [], "nail deformities are not put on CTEV");
+  assert.deepEqual(run("gut", "gastric_neoplasms", 0.90), [], "intestinal tissue is not put on gastric neoplasms");
+  // A real shared specific term passes, but only at or above the floor.
+  assert.deepEqual(run("pericard", "pericardial-window", 0.75), ["pericardial-window"], "shared specific term + cosine above floor is kept");
+  assert.deepEqual(run("pericard", "pericardial-window", FALLBACK_COS_FLOOR + 0.001), ["pericardial-window"], "just above the floor is kept");
+  assert.deepEqual(run("pericard", "pericardial-window", FALLBACK_COS_FLOOR - 0.02), [], "below the floor is dropped even with a shared term");
+});
+
+test("imgbank8: the fallback never evicts a figure that matched normally and leaves unplaceable figures off the pages", () => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const pathMod = require("node:path");
+  const root = fs.mkdtempSync(pathMod.join(os.tmpdir(), "redraw-links-"));
+  try {
+    fs.mkdirSync(pathMod.join(root, "kb/imglib"), { recursive: true });
+    const items = padBank([
+      { id: "A", title: "Pericardial effusion on echocardiography", caption: "Echo-free space around the heart.", tags: ["pericardial effusion"], system: "Cardiology", kind: "diagram" },
+      { id: "B", title: "Pericardial tamponade", caption: "Physiology.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
+      { id: "C", title: "Mitral stenosis", caption: "Valve.", tags: ["valve gradient study"], system: "Cardiology", kind: "diagram" },
+    ]);
+    fs.writeFileSync(pathMod.join(root, "kb/imglib/redraw-figures.json"), JSON.stringify({ items }));
+    const mk = (id, phrases, text) => ({ bucket: "kb", id, phrases, embedText: text, sysHint: null, label: id });
+    const places = [
+      mk("P1", ["Pericardial effusion"], "Pericardial effusion tamponade pericardial tamponade"),
+      mk("P2", ["Pericardial effusion"], "Pericardial effusion"),
+      mk("P3", ["Pericardial window"], "Pericardial window"),
+    ];
+    const out = buildRedrawLinks(root, { places, maxPerPlace: 1 });
+    assert.deepEqual(out.kb.P1, ["A"], "A stays on P1: the fallback did not push it out");
+    assert.deepEqual(out.kb.P2, ["A"], "A stays on P2");
+    assert.deepEqual(out.kb.P3, ["B"], "B takes only a free slot with a shared specific term");
+    assert.equal(out._fallbackCount, 1);
+    assert.equal(Object.keys(out.figures).includes("C"), false, "C shares no specific term with any place: it is not placed");
+    assert.ok(out._unplacedCount >= 1, "unplaced figures are counted, not forced onto a page");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
