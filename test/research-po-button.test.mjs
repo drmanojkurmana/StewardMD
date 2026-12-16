@@ -692,7 +692,7 @@ describe("PaperOrchestra UI integration", () => {
     const quoteCall = apiCalls.find((x) => x.method === "GET" && x.path.includes("/jobs/quote"));
     assert.ok(quoteCall, "Server quote requested while confirming");
     assert.match(c.innerHTML, /Server quote: 6,144 MaiK Tokens\*/, "Server quote shown in MaiK Tokens* in confirmation");
-    assert.match(c.innerHTML, /\*Conditions apply/, "Server quote includes *Conditions apply");
+    assert.ok(!/Conditions apply/i.test(c.innerHTML), "Inline quote omits Conditions apply (footer only)");
     assert.doesNotMatch(c.innerHTML, /\$0\.03/, "Confirmation omits USD currency");
 
     c.querySelector('[data-rmd="po-start"]').onclick();

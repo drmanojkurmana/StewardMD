@@ -1101,7 +1101,13 @@
     }
     if (st.filled) {
       counts = st.filled.counts || {};
-      h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">Filled ' + (counts.auto || 0) + '. Partial ' + (counts.partial || 0) + '. Manual ' + (counts.manual || 0) + '. Missing ' + (counts.missing || 0) + '.</p>');
+      var totCnt = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
+      var filledCnt = (counts.auto || 0) + (counts.manual || 0);
+      var needCnt = (counts.partial || 0) + (counts.missing || 0);
+      var cntSummary = needCnt > 0
+        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
+        : ("All " + totCnt + " items filled.");
+      h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">' + esc(cntSummary) + '</p>');
       h.push('<div class="rmd-checklist-layout">');
       h.push('<div class="rmd-checklist-items">');
       items = st.filled.items || [];
@@ -1110,7 +1116,8 @@
         var g = groups[i];
         var j;
         h.push('<section class="rmd-checklist-section" data-rmd-section="' + esc(g.title) + '">');
-        h.push('<h3>' + esc(g.title || "Section") + '</h3>');
+        var dupHead = g.items && g.items.length === 1 && String(g.items[0].title || "").toLowerCase() === String(g.title || "").toLowerCase();
+        if (!dupHead) h.push('<h3>' + esc(g.title || "Section") + '</h3>');
         for (j = 0; j < g.items.length; j++) h.push(itemHtml(g.items[j]));
         h.push('</section>');
       }
@@ -1236,7 +1243,12 @@
     if (st.filled) st.filled.counts = counts;
     el = root.querySelector("[data-rmd-counts]");
     if (el) {
-      el.textContent = "Filled " + counts.auto + ". Partial " + counts.partial + ". Manual " + counts.manual + ". Missing " + counts.missing + ".";
+      var totCnt2 = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
+      var filledCnt2 = (counts.auto || 0) + (counts.manual || 0);
+      var needCnt2 = (counts.partial || 0) + (counts.missing || 0);
+      el.textContent = needCnt2 > 0
+        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
+        : ("All " + totCnt2 + " items filled.");
     }
   }
 

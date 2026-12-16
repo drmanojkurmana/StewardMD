@@ -13172,3 +13172,14 @@ with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tag
 refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
 build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
 nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
+
+## 2026-12-16 - Melt kept only where it suits
+Owner, same evening: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". lqh-modules.js now lists
+only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choices). PrepNucleus keeps its own. Every
+work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
+SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
+Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.

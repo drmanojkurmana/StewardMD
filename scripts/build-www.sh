@@ -157,8 +157,11 @@ if [ -d data/authored ]; then mkdir -p "$WWW/data/authored"; cp data/authored/*.
 # India access on Clinical Bulletins cards (bulletins.js): NLEM 2022 (scripts/india/build_nlem.py) and, when the
 # owner has run scripts/india/fetch-janaushadhi.mjs, the Jan Aushadhi price list. Read offline from the bundle.
 if ls data/india/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/india"; cp data/india/*.json "$WWW/data/india/"; fi
-# ResearchMD consent templates (research-screen-start.js & research-screen-pubconsent.js).
+# ResearchMD consent templates, 58-university guidelines, 208-institution crosswalk & logos.
 [ -f data/research-consent-templates.json ] && mkdir -p "$WWW/data" && cp data/research-consent-templates.json "$WWW/data/"
+[ -f data/indian-medical-universities.json ] && mkdir -p "$WWW/data" && cp data/indian-medical-universities.json "$WWW/data/"
+[ -f data/institution-registry.json ] && mkdir -p "$WWW/data" && cp data/institution-registry.json "$WWW/data/"
+if [ -d assets/india_medical_institution_logos ]; then mkdir -p "$WWW/assets/india_medical_institution_logos"; cp -R assets/india_medical_institution_logos/. "$WWW/assets/india_medical_institution_logos/"; fi
 # CME/CPD state medical council requirements table (cme-store.js fetches /data/cme/councils.json).
 if ls data/cme/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/cme"; cp data/cme/*.json "$WWW/data/cme/"; fi
 
