@@ -111,8 +111,8 @@ describe("BUG-09: checklist approval persists to the project", () => {
   test("Approve saves the approval marker and the screen reloads as approved", async () => {
     const screen = globalThis.SMD_RESEARCH.screens.checklist;
     screen.render(container);
-    for (let i = 0; i < 40 && !/Manual 1/.test(container.innerHTML); i++) await new Promise((r) => setTimeout(r, 5));
-    assert.match(container.innerHTML, /Manual 1\. Missing 0\./, "the filled manual item is counted");
+    for (let i = 0; i < 40 && !/All 1 items filled|Manual 1/.test(container.innerHTML); i++) await new Promise((r) => setTimeout(r, 5));
+    assert.match(container.innerHTML, /All 1 items filled|Manual 1\. Missing 0\./, "the filled manual item is counted");
 
     const approve = container.querySelector("[data-rmd-approve]");
     assert.ok(approve, "Approve control rendered");
