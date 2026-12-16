@@ -223,7 +223,11 @@ const CHECKER = String.raw`window.__uiAudit = function () {
       if (!hasImg && (!bc || bc.a < 0.9)) add('ghost', 'see-through top bar (' + cs.backgroundColor + (bf !== 'none' ? ', blur' : '') + '): ' + label(el).slice(0, 80));
     }
     if (ownText && ownText.length > 1) {
-      var fg = rgba(cs.color), bg = bgOf(el);
+      var pseudoBg = false;
+      for (var pe = el, pd = 0; pe && pd < 3; pe = pe.parentElement, pd++) {
+        ['::before', '::after'].forEach(function (ps) { var pcs = getComputedStyle(pe, ps); var pc = rgba(pcs.backgroundColor); if (pcs.content !== 'none' && ((pc && pc.a > 0.2) || (pcs.backgroundImage && pcs.backgroundImage !== 'none'))) pseudoBg = true; });
+      }
+      var fg = rgba(cs.color), bg = pseudoBg ? null : bgOf(el);
       if (fg && bg && fg.a > 0.5) {
         var L1 = lum(fg), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
         if (ratio < 3) add('contrast', ratio.toFixed(2) + ':1 ' + label(el));
