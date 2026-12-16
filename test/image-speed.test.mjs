@@ -98,7 +98,7 @@ test("edge cache: a signed picture through the real route is still private to th
   assert.equal(await r.text(), "RIFF");
 });
 
-test("rate check: the flag and the three counters are read at the same time, limits unchanged", async () => {
+test("rate check: the three counters are read at the same time", async () => {
   gate.resetBankGateMemory();
   const m = new Map();
   let inFlight = 0, peak = 0;
@@ -114,9 +114,9 @@ test("rate check: the flag and the three counters are read at the same time, lim
   const env = { MAIK_KV: store };
   const user = { id: "fb:u-par" };
   const now = Date.now();
-  const r = await gate.checkBankRateLimits(env, user, "app/clinix/media/skills/a.webp", null, now);
+  const r = await gate.checkBankRateLimits(env, user, "v1/anatomy/search.json", null, now);
   assert.equal(r.ok, true);
-  assert.ok(peak >= 4, "four KV reads in flight together, got " + peak);
+  assert.ok(peak >= 3, "three KV reads in flight together, got " + peak);
   const counters = [...m.keys()].filter((k) => k.startsWith("rl:"));
   assert.equal(counters.length, 3, "minute, hour and day counters each bumped once");
   assert.ok(counters.every((k) => m.get(k) === "1"));
@@ -125,9 +125,9 @@ test("rate check: the flag and the three counters are read at the same time, lim
 function loadClient(fetchImpl, now) {
   const src = fs.readFileSync(new URL("../prep-bank-client.js", import.meta.url), "utf8");
   const G = { SMD_IDTOKEN: () => "tok", fetch: fetchImpl, Date: { now: () => now.t } };
-  const ctx = vm.createContext({ window: G, Math, Promise, Error, Array, String, Number, JSON, parseInt, encodeURIComponent, setTimeout, Date: { now: () => now.t } });
+  const ctx = vm.createContext({ window: G, Math, Promise, Error, Array, String, Number, JSON, parseInt, encodeURIComponent, setTimeout, clearTimeout, Date: { now: () => now.t } });
   vm.runInContext(src, ctx);
-  return G.PREP_BANK_CLIENT;
+  return Object.assign(G.PREP_BANK_CLIENT, { _G: G });
 }
 
 test("bank client: a session with under 2 minutes left is used at once while a new one is minted in the background", async () => {
@@ -160,4 +160,21 @@ test("remote-media: eight pictures in flight and sign-in work started when a pic
   assert.match(src, /var MAX_PARALLEL = 8;/);
   assert.match(src, /applySwap\(el, "loading"\);\s*\n\s*warm\(\);/);
   assert.match(src, /function warm\(\)/);
+});
+
+test("bank client: pictures go to the near host first, and change over when it fails", async () => {
+  const now = { t: Date.now() };
+  const C = loadClient(async () => ({ ok: true, status: 200, json: async () => ({ sessionId: "s1", sessionKey: "k1", expiresAt: Math.floor(now.t / 1000) + 600 }) }), now);
+  assert.deepEqual([...C.mediaHosts()], [""], "nothing changes outside the app");
+  C._G.SMD_API_BASE = "https://stewardmd.in";
+  assert.deepEqual([...C.mediaHosts()], ["https://stewardmd.pages.dev", "https://stewardmd.in"]);
+  await C.getSession();
+  const u = "https://stewardmd.in/api/prep/bank/v90/img/a.webp";
+  assert.match(C.signImageUrl(u), /^https:\/\/stewardmd\.pages\.dev\/api\/prep\/bank\/v90\/img\/a\.webp\?s=s1&/);
+  C.mediaHostFailed("https://stewardmd.pages.dev");
+  assert.match(C.signImageUrl(u), /^https:\/\/stewardmd\.in\//);
+  C.clearSession("older");
+  assert.equal((await C.getSession()).sessionId, "s1", "a refusal of an older session keeps the new one");
+  C._G.localStorage = { getItem: (k) => (k === "smd_media_host" ? "0" : null) };
+  assert.deepEqual([...C.mediaHosts()], ["https://stewardmd.in"]);
 });

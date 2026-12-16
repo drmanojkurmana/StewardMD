@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
+- **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
+  near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
+  Opening over 60 question files in a minute is refused until that minute ends; it no longer locks the account for 24 h.
+- **Why.** Owner: "i dont see images half of time and sometime broken everywhere". Found: one account locked for 24 h by
+  the bulk-download guard (pictures included); refusals without CORS headers, read by the phone as "no connection"; no
+  retry or timeout; Indian traffic answered from Europe; ECGs outside KardiQx had no signed route.
+- **Trade-off.** A copier is held by the hour and day caps (question files 2,000/h and 10,000/day, pictures 3,000/h and
+  10,000/day, overlay files 6,000/h and 20,000/day) instead of a lock. Pictures depend on a second host name.
+- **Status.** PR open, not merged. Screen-tested in a headless browser with dead, silent, busy and refusing servers; not
+  checked on a phone.
+
 ## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
 - **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
   flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
