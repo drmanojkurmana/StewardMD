@@ -46,7 +46,7 @@ try {
   await ev(`SMD_askMaik(""); return 1;`); await sleep(1200);
   await ev(`window.__pk=[]; SMD_AI.explainGrounded=function(p){__pk.push(p);return Promise.resolve({text:"Short answer about it.",engine:"cloud"})}; SMD_AI.explainGroundedStream=function(p){return SMD_AI.explainGrounded(p)}; SMD_MAIK_ENGINE.effective=function(){return "local"}; return 1;`);
   // What the phone does with the package the chat screen builds: which topic it holds, and which card (if any) opens.
-  const CHATS = [["Scrub typhus", ["drug of choice", "duration?", "alternatives", "in pregnancy?", "treatment", "tell me in detail"], "scrub typhus"],
+  const CHATS = [["Scrub typhus", ["pathogenesis", "etiology", "drug of choice", "duration?", "alternatives", "in pregnancy?", "treatment", "tell me in detail"], "scrub typhus"],
     ["Acute severe asthma in adult", ["dose of magnesium?", "he is not improving", "discharge criteria", "why steroids"], "asthma"],
     ["snake bite", ["how much antivenom", "reaction to it?", "what next", "treatment?"], "snake bite"],
     ["DKA", ["when to start potassium?", "what if K is 3.0", "complications", "monitoring"], "dka"]];
@@ -58,7 +58,7 @@ try {
       for (let i = 0; i < 80 && !(await ev(`return __pk.length&&!document.querySelector("#maikBody [data-mg]")?1:0;`)); i++) await sleep(250);
       await ev(`var p=__pk[__pk.length-1];if(!p){window.__out="NO PACKAGE";return 1}SMD_MAIK_CARDS.answer(p.asked||p.question,p.history,SMD_MAIK_LOCAL.continues).then(function(c){window.__out=JSON.stringify({q:p.question,h:(p.history||[]).length,card:c&&c.id,search:SMD_MAIK_LOCAL.ragQuestion(p)})});return 1;`); await sleep(400);
       const out = await ev(`return window.__out;`), o = /^\{/.test(out) ? JSON.parse(out) : { search: "", q: out };
-      const held = o.card ? o.card.replace(/[-_]/g, " ") : o.search.toLowerCase(), want = { "snake bite": /snake ?bite/, dka: /dka|diabetic ketoacidosis/ }[topic] || new RegExp(topic);
+      const held = o.card ? o.card.toLowerCase().replace(/[-_]/g, " ") : o.search.toLowerCase(), want = { "snake bite": /snake ?bite/, dka: /dka|diabetic ketoacidosis/ }[topic] || new RegExp(topic);
       ok(want.test(held) || (!n && o.q === "NO PACKAGE"), `${first} > ${q}: ${JSON.stringify(o)}`); n++;
     }
   }

@@ -136,7 +136,7 @@
   function none() { return {}; }
   /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
   function disease(q) {
-    if (!_names && !_protos) return null;
+    if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
     var w = norm(q).split(" "), n, i, k;
     for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if ((_protos && _protos[k]) || (_names && _names[k])) return k; }
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
