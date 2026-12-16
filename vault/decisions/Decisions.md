@@ -13161,3 +13161,25 @@ every surface opaque, search sticky at the top, one row system with values on th
 own group and ask before turning off. Admin tools (AI Control Center, Hospital requests, Mail) moved out of the sidebar into
 Settings > Admin, shown only to owner accounts (same isOwner check as before; the server re-checks). Sidebar is one list.
 Voice models no longer say PrepNucleus or show red "Not installed". See modules/Settings.md.
+
+## 2026-12-16 - Endoscopy Clinical Reporting, validation build (owner: "Build a separate, fully functional Clinical Reporting module ... Do not enable clinical use until physical-device testing and clinical validation are completed")
+A separate module (endoreport-*.js), reached from a card in the Endoscopy Lab hub that shows only when smd_endoreport is on; the
+simulator is unchanged. Every flag defaults off and CLINICAL_VALIDATED is a code constant (false), so no device setting can claim
+validation; screens, PDF pages and signatures say "not for clinical use". Decisions: no automatic photo choice without measured
+speech timing (Whisper gives text only today; the clinician picks from recent views); automatic links are proposals; no voice
+signing; signing needs the app lock, a ticked patient check and a preview of the current revision; reports are encrypted per case
+with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tagged findings (route off unless ENDOREPORT_AI=1,
+refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
+build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
+nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
+
+## 2026-12-16 - Melt kept only where it suits
+Owner, same evening: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". lqh-modules.js now lists
+only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choices). PrepNucleus keeps its own. Every
+work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
+SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
+Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.
