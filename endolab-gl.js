@@ -73,6 +73,19 @@
   var WO = { m: 1, crest: 0 };
   // How far the gastric body opens out from the tube (real look): 0 at the cardia, about 1 in the body, 0 by the antrum.
   function stomachOpen(s) { return smooth((s - 41.5) / 3.0) * smooth((55 - s) / 3.0); }
+  /* Extra length along the wall where the tube narrows or widens (sqrt(1 + r'^2) - 1, summed from the route start), so tiles
+     keep their scale where the wall turns to face the scope (the antrum into the pylorus) instead of smearing into radial
+     streaks. From the nominal radius only, so it never moves with the scope. Carried in aWall.w as a negative number. */
+  var ARC = {};
+  function arcOff(rt, s) {
+    var tb = ARC[rt.id], d = 0.05, i, n;
+    if (!tb) {
+      tb = ARC[rt.id] = []; n = Math.ceil((rt.end + 2) / d); var acc = 0, r0 = M.radiusAt(rt, 0);
+      for (i = 0; i <= n; i++) { var r1 = M.radiusAt(rt, i * d), dr = (r1 - r0) / d; if (i) acc += d * (Math.sqrt(1 + dr * dr) - 1); tb.push(acc); r0 = r1; }
+    }
+    var x = Math.max(0, s / d); i = Math.min(tb.length - 2, Math.floor(x));
+    return tb[i] + (tb[i + 1] - tb[i]) * Math.min(1, x - i);
+  }
   function wallAt(st, s, th, t, out) {
     out = out || WO;
     var rt = M.ROUTES[st.routeId], seg = M.segAt(rt, s), air = clamp(st.air, 0, 1);
@@ -179,7 +192,7 @@
         var fp = (s - 66) / 1.4, fk = Math.round(fp);
         d = (fp - fk) * 1.4;
         mask = smooth((0.5 + 0.5 * Math.cos(angGap(th, hash(fk + 7) * TAU)) - 0.12) / 0.25);
-        k = gauss(d, 0.2) * mask * smooth((s - st.s - 0.6) / 0.8); m *= 1 - 0.3 * k; crest = Math.max(crest, k);
+        k = gauss(d, 0.22) * mask * smooth((s - st.s - 0.6) / 0.8); m *= 1 - (REAL ? 0.44 : 0.3) * k; crest = Math.max(crest, k);
       }
     } else {
       if (seg.id === "rectum") {
@@ -352,7 +365,7 @@
       for (var j = 0; j < cols; j++) {
         var th = j / NSEG * TAU, w = wallAt(st, sa, th, t), a = th + M.twist(st), rr = r * w.m;
         var sx = c.x + Math.sin(a) * rr, sy = cy - Math.cos(a) * rr;
-        B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, 0,
+        B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, -arcOff(rt, sa),
           pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, vstr,
           w.crest, rt.id === "ogd" ? w.valley : obs, zone, rr * z);   // ogd: valley depth between rugae; colon: residue
       }
@@ -597,12 +610,13 @@
     "  float vstr=vCol.a;",
     // Tiles repeat a whole number of times round the tube, so there is no seam where th wraps. Sampled outside any
     // branch so the mip level stays right.
-    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*0.95, th*(11.0/TAU));",
+    "  float sT= obj ? s : s-min(vWall.w,0.0);",   // texture length along the wall (see arcOff)
+    "  vec2 uvS=vec2(sT*0.9, th*(6.0/TAU)), uvG=vec2(sT*0.95, th*(11.0/TAU));",
     "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
     // Rugae detail (folds run along the tube): the tile against its own blurred mean, so it only adds fold shading.
     "  vec2 uvR=vec2(th*(3.0/TAU), s*0.3); vec3 tRug=texture2D(uRug,uvR).rgb, tRugM=texture2D(uRug,uvR,6.0).rgb;",
     // Duodenal tile: circular folds across the tube (tile horizontal = round the wall), villi as fine grain.
-    "  vec2 uvD=vec2(th*(4.0/TAU), s*0.5); vec3 tDu=texture2D(uDuo,uvD).rgb, tDuM=texture2D(uDuo,uvD,6.0).rgb;",
+    "  vec2 uvD=vec2(th*(4.0/TAU), sT*0.5); vec3 tDu=texture2D(uDuo,uvD).rgb, tDuM=texture2D(uDuo,uvD,6.0).rgb, tDuF=texture2D(uDuo,uvD,3.0).rgb;",
     // Palisade capillaries run along the tube in the last few cm above the Z-line (the tile's vertical = along s).
     "  vec3 tPal=texture2D(uPal,vec2(th*(8.0/TAU), s*0.7)).rgb; float wPal= uZline>0.0 ? (1.0-smoothstep(0.3,4.5,uZline-s))*step(s,uZline+0.3) : 0.0;",
     "  tSq=mix(tSq,tPal,wPal*0.35);",
@@ -657,8 +671,8 @@
     "    alb=mix(alb,vec3(0.90,0.67,0.57),wDu*0.55); alb*=1.0-wDu*(0.12*vil*fv+0.16*(0.5-tip)*fv2); alb=mix(alb,alb*0.94+0.04,wDu*0.4*(1.0-fv2));",
     "    h+=wDu*0.12*vil*fv; spec=mix(spec,0.45,wDu); shin=mix(shin,28.0,wDu);",
     // Real look: tile detail everywhere in the duodenum; its circular folds only beyond the bulb (D2 from 66 cm).
-    "    if(tex){ float wFd= uZline>0.0 ? wDu*smoothstep(65.5,67.5,s) : wDu; vec3 rD=clamp(tDu/max(tDuM,vec3(0.05)),0.6,1.5);",
-    "      alb=mix(alb,tDu*vec3(1.02,0.97,0.93),wDu*0.55); alb*=mix(vec3(1.0),rD,wFd*0.15); h+=wFd*0.6*dot(tDu-tDuM,vec3(0.333)); }",
+    "    if(tex){ float wFd= uZline>0.0 ? wDu*smoothstep(65.5,67.5,s) : wDu; vec3 rD=clamp(tDu/max(tDuF,vec3(0.05)),0.6,1.5);",
+    "      alb=mix(alb,tDuM*vec3(1.02,0.97,0.93),wDu*0.55); alb*=mix(vec3(1.0),rD,wFd*0.3); h+=wFd*0.9*dot(tDu-tDuF,vec3(0.333)); }",
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
     "  if(wCo>0.0){",
