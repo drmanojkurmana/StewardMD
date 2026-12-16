@@ -139,6 +139,6 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   outside author, licence and "Open the source page". The sheet never names a model (`clean()` strips Gemini, Nano
   Banana, Vertex, "authored with Claude" and so on). Used by this viewer and strip, KB figures (`kb-figure.js` splits
   the credit tail off the caption), PrepNucleus, Tokos, CliniX practicals, Kardia clips and echo, SurgX
-  steps via prep. Not Ophthalmos: its files are byte-synced from its own repo (`test/ophthalmos-sync.json`). `kb/dist/imglib/*.json` were patched in place, not rebuilt: a rebuild with shorter credits frees
+  steps via prep. Ophthalmos too (module repo PR 28, same `attribLine` with a tap-to-open fallback outside StewardMD; StewardMD's copies keep their patches, hashes in `test/ophthalmos-sync.json`). `kb/dist/imglib/*.json` were patched in place, not rebuilt: a rebuild with shorter credits frees
   COMMONS_BUDGET bytes, adds Commons items and shifts the redraw indexes that `kb/dist/imglib/place/` points at.
   Tests: `test/smd-attrib.test.mjs`, `test/image-library.test.mjs`.
