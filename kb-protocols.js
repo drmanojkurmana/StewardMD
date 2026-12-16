@@ -560,17 +560,21 @@
   function redrawProtocolHTML(figs) {
     if (!figs || !figs.length || !G.KBFigure) return "";
     return '<section class="kbp-sec kbp-sec-diagrams kbp-redraw-sec" id="kbpRedrawFigs"><h2><span class="kbp-kind">Figures</span>Clinical diagrams</h2>' +
-      figs.slice(0, 2).map(function (f, i) {
+      figs.slice(0, 6).map(function (f, i) {
         var url = G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
         var ar = Number(f.ar);
         var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
-        var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
+        var figCap = G.KBFigure.redrawCaptionHtml
+          ? G.KBFigure.redrawCaptionHtml(f, { captionClass: "kbp-redraw-cap", legendClass: "kbp-diagram-meta smd-rfig-leg" })
+          : ('<figcaption class="smd-rfig-cap kbp-redraw-cap"><b class="smd-rfig-t">' + esc(f.t || "Figure") + "</b>" +
+            '<span class="smd-rfig-leg kbp-diagram-meta">' + esc(f.c || f.t || "") + "</span>" +
+            '<span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>');
         return '<figure class="kbp-diagram-card kbp-redraw-fig" id="kbpRedrawFig' + i + '">' +
           '<span class="kbp-diagram-type">' + esc(f.k || "Diagram") + "</span>" +
           '<span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + attrs + ' alt="' + esc(f.a || f.t || "Figure") + '"' + dims + ' draggable="false" loading="lazy" decoding="async">' +
           (G.SMD_WM ? G.SMD_WM.html(url) : "") + "</span>" +
-          "<figcaption><strong>" + esc(f.t || "Figure") + '</strong><span class="kbp-diagram-meta">' + esc(cap) + "</span></figcaption></figure>";
+          figCap + "</figure>";
       }).join("") + "</section>";
   }
 

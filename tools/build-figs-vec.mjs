@@ -148,7 +148,7 @@ async function ensureServer(url, serverBin, modelPath) {
     "--port", String(port),
     "-c", "8192",
     "-b", "2048",
-    "-ub", "512"
+    "-ub", "2048"
   ], { stdio: ["ignore", "pipe", "pipe"] });
   let stderr = "";
   proc.stderr.on("data", (d) => { stderr = (stderr + d.toString()).slice(-4000); });

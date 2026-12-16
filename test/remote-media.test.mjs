@@ -31,9 +31,13 @@ test("teaching animations (media/anim) load from R2 when left out of the app, an
   }
 });
 
-test("gated bank pictures are claimed (signature dropped), public ones and other images are left alone", () => {
+test("bank pictures are claimed (signature dropped), other images are left alone", () => {
   assert.equal(RM.key("https://stewardmd.in/api/prep/bank/v1/lessons/media/x-y.webp?s=1&exp=2&sig=3", { isGated: gated }), "v1/lessons/media/x-y.webp");
-  for (const s of ["/api/prep/bank/v1/kb/media/x-y.webp", "/clinix-logo.png", "blob:abc", "data:image/png;base64,AA", "/clinix/media/../secret.webp", "/api/prep/bank/v1/lessons/media/../../x.webp"]) {
+  assert.equal(RM.key("/api/prep/bank/v1/kb/media/x-y.webp", { isGated: gated }), "v1/kb/media/x-y.webp", "Knowledge Library figures share the loader");
+  assert.equal(RM.key("https://media.stewardmd.in/v1/kb/media/x-y.webp", {}), "v1/kb/media/x-y.webp");
+  assert.equal(RM.key("https://stewardmd.in/assets/kardiox-learn/5f1cb0c76aa9.jpg", { remoteBundle: true }), "app/assets/kardiox-learn/5f1cb0c76aa9.jpg");
+  assert.equal(RM.key("https://media.stewardmd.in/other/x.webp", {}), null);
+  for (const s of ["/clinix-logo.png", "blob:abc", "data:image/png;base64,AA", "/clinix/media/../secret.webp", "/api/prep/bank/v1/lessons/media/../../x.webp"]) {
     assert.equal(RM.key(s, { remoteBundle: true, isGated: gated }), null, s);
   }
 });

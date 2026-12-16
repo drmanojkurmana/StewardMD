@@ -360,6 +360,9 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dt { font-weight: 600; font-size: 14px; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dd { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-note, #dxOverlay #dxMgmt.dx-reader .kbr-sec .kbv2-foot { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--rd-mut); opacity: 1; }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap { margin-top: 8px; gap: 3px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap .smd-rfig-leg { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--rd-ink); }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap .smd-rfig-cr { font-size: 12px; color: var(--rd-mut); opacity: 1; }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs { font-size: 14px; line-height: 1.5; color: var(--rd-mut); }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs > div { padding: 6px 0; border-bottom: 1px solid var(--rd-line); }

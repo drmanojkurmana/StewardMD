@@ -5030,7 +5030,7 @@
         return SMD_IMGLIB.redrawLinksFor("kb", id).then(function (figs) {
           if (!figs || !figs.length || el.isConnected === false || _openRefId !== id) return 0;
           var added = 0;
-          figs.slice(0, 2).forEach(function (f) {
+          figs.slice(0, 6).forEach(function (f) {
             if (!f || !f.s || kbShown(f.s)) return;
             var home = kbRedrawHome(f);
             var sec = el.querySelector("#kbr-" + home) || el.querySelector("#kbr-dx") || el.querySelector("#kbr-mgmt") || el.querySelector("#kbr-patho");
@@ -5047,9 +5047,16 @@
             sec.hidden = false;
             var chip = el.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
             if (chip) chip.hidden = false;
-            var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
-            var html = kbrDiagram({ src: f.s, title: f.t || "Figure", type: f.k || "diagram", caption: cap })
-              .replace('<figure class="kbr-fig">', '<figure class="kbr-fig kbr-redraw-fig">');
+            var rUrl = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
+            var rAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(rUrl) : ('src="' + esc(rUrl) + '"');
+            var rKind = KBR_DTYPES[f.k] || f.k || "";
+            var rCap = (window.KBFigure && window.KBFigure.redrawCaptionHtml)
+              ? window.KBFigure.redrawCaptionHtml(f, { showTitle: false, captionClass: "kbr-redraw-cap", legendClass: "kbr-note smd-rfig-leg" })
+              : ('<figcaption class="smd-rfig-cap kbr-redraw-cap"><span class="smd-rfig-leg kbr-note">' + esc(f.c || f.t || "") + '</span><span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>');
+            var html = '<figure class="kbr-fig kbr-redraw-fig"><div class="kbr-cap">' + esc(f.t || "Figure") +
+              (rKind ? ' <span class="kbr-kind">' + esc(rKind) + "</span>" : "") + "</div>" +
+              '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + rAttrs + ' alt="' + esc(f.a || f.t || "Figure") + '" draggable="false" loading="lazy">' +
+              (window.SMD_WM ? window.SMD_WM.html(rUrl) : "") + "</span>" + rCap + "</figure>";
             sec.insertAdjacentHTML("beforeend", html);
             added++;
           });

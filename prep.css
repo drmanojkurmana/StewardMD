@@ -2390,9 +2390,15 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
   overflow-wrap: anywhere;
 }
 .pn-root .pn-rfig-c {
-  font-size: 12.5px;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--pn-mut);
   overflow-wrap: anywhere;
+}
+.pn-root .pn-rfig-cr {
+  font-size: 12px;
+  color: var(--pn-mut);
+  opacity: .85;
 }
 .pn-root .pn-rfig-o {
   display: inline-flex;
@@ -2414,7 +2420,8 @@ body.dark .pn-root .pn-rfig .pn-vimg:focus-visible {
 body.dark .pn-root .pn-rfig-t {
   color: var(--pn-km-ink);
 }
-body.dark .pn-root .pn-rfig-c {
+body.dark .pn-root .pn-rfig-c,
+body.dark .pn-root .pn-rfig-cr {
   color: var(--pn-km-mut);
 }
 body.dark .pn-root .pn-rfig-o,
