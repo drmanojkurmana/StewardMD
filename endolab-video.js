@@ -108,6 +108,29 @@
     if (!im) { im = lxCache[id] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/lx-" + id + ".jpg?v=" + ver; }
     return im.complete && im.naturalWidth ? im : null;
   }
+  // A looping clip as a muted inline video (kill switch: localStorage smd_endolab_lxvideo = "0") (drawn to the canvas, so it is hidden off screen). It pauses itself
+  // when no longer drawn. Returns the video once it has a frame, else null (the still loop frames are used).
+  var lxVids = {};
+  function vidOn() { try { return G.localStorage.getItem("smd_endolab_lxvideo") !== "0"; } catch (e) { return true; } }
+  function lxVid(name) {
+    var v = lxVids[name];
+    if (v === undefined) {
+      v = null;
+      try {
+        v = G.document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+        v.src = "/assets/endolab/" + name + "?v=" + ver;
+        G.document.body.appendChild(v);
+      } catch (e) { v = null; }
+      lxVids[name] = v;
+    }
+    if (!v) return null;
+    if (v.paused) { var pr = v.play(); if (pr && pr.then) pr.then(null, function () {}); }
+    clearTimeout(v._idle); v._idle = setTimeout(function () { v.pause(); }, 400);
+    return v.readyState >= 2 && v.videoWidth ? v : null;
+  }
   // Clip frame index u (fractional) and where each frame goes: lesion point on the finding's projection, turned so
   // the frame's lumen-to-lesion direction matches the model's, grown until the square covers the view.
   function lesionStep(st, f, cx, cy, R) {
@@ -140,11 +163,11 @@
   // same far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). seq is the
   // frame order of one cycle (default 0..n-1); neighbours cross-fade. Until every loop frame has loaded, the stills show.
   function drawLoop(ctx, st, f, ls, cx, cy, R) {
-    var lp = ls.c.loop, key = clipKey(f) + "-loop", ok = true;
-    for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false;
+    var lp = ls.c.loop, key = clipKey(f) + "-loop", ok = true, vid = lp.video && vidOn() ? lxVid(lp.video) : null;
+    if (!vid) { for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false; }
     if (!ok) return false;
     var seq = lp.seq || null, len = seq ? seq.length : lp.n, ph = (clock() * lp.fps / 1000) % len, k0 = Math.floor(ph);
-    var im = lxImg(key, seq ? seq[k0] : k0), im2 = lxImg(key, seq ? seq[(k0 + 1) % len] : (k0 + 1) % len), fa = ph - k0, W = im.naturalWidth;
+    var im = vid || lxImg(key, seq ? seq[k0] : k0), im2 = vid || lxImg(key, seq ? seq[(k0 + 1) % len] : (k0 + 1) % len), fa = ph - k0, W = vid ? vid.videoWidth : im.naturalWidth;
     var t = ls.n > 1 ? ls.u / (ls.n - 1) : 1, side = lp.s0 + (lp.s1 - lp.s0) * t, a = 0.5 + 0.35 * t;
     // same crop as the still frames (scripts: gem2lx), so the hand-over from stills is seamless
     var x0 = 0.5 * (1 - a) + lp.ux * a - side / 2, y0 = 0.5 * (1 - a) + lp.uy * a - side / 2;
