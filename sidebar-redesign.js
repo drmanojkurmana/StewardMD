@@ -1215,7 +1215,7 @@
     var ex = document.getElementById("sbrExperimental");
     if (ex && ex.classList.contains("in")) return { el: ex, back: popExperimental };
     // A Settings v2 drill-down page: the list under it moves back into place under the finger.
-    if (v2stack.length > 1 && document.getElementById("sbrSettings") && !document.querySelector("#sbrSettings .sv2-cf")) {
+    if (v2stack.length > 1 && document.getElementById("sbrSettings") && !document.querySelector("#sbrSettings.sv2-split") && !document.querySelector("#sbrSettings .sv2-cf")) {
       var pg = v2stack[v2stack.length - 1], dm = pg.previousElementSibling;
       return { el: pg, under: v2stack[v2stack.length - 2], dim: dm && dm.classList.contains("sv2-dim") ? dm : null, back: v2pop };
     }
@@ -1306,6 +1306,7 @@
     var ov = document.getElementById("sbrSettings");
     if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
     v2stack = [];
+    window.removeEventListener("resize", v2onResize);
     document.body.classList.remove("sbr-set-open");
     if (ov) {
       var target = settingsOpener;
@@ -1729,8 +1730,42 @@
     var h = pg.querySelector(":scope > .sv2-head");
     pg.addEventListener("scroll", function () { if (h) h.classList.toggle("is-scrolled", pg.scrollTop > 2); }, { passive: true });
   }
-  function v2push(ov, id, opener) {
+  /* iPad (owner 2026-12-16: "settings should be optimised for ipad"): the iPadOS Settings split view. On a tablet at
+     768 px and wider the list stays on the left and the chosen page fills the pane on the right; tapping another row
+     swaps the pane instead of stacking pages. Narrow Split View and phones keep the drill-down. Kill switch:
+     localStorage smd_settings_split = "0". */
+  var SV2_SPLIT_MIN = 768;
+  function v2splitOn() {
+    try { return document.documentElement.classList.contains("smd-tablet") && window.innerWidth >= SV2_SPLIT_MIN && localStorage.getItem("smd_settings_split") !== "0"; } catch (e) { return false; }
+  }
+  function v2isSplit(ov) { return !!(ov && ov.classList.contains("sv2-split")); }
+  function v2markSel(ov) {
+    var cur = v2isSplit(ov) && v2stack.length > 1 ? v2stack[v2stack.length - 1].getAttribute("data-sv2-page") : "";
+    [].forEach.call(ov.querySelectorAll(".sv2-root [data-sv2-go]"), function (b) {
+      var on = !!cur && b.getAttribute("data-sv2-go") === cur;
+      b.classList.toggle("sv2-sel", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+  }
+  function v2applySplit(ov) {
+    if (!ov) return;
+    var on = v2splitOn(), was = v2isSplit(ov), root = v2stack[0];
+    ov.classList.toggle("sv2-split", on);
+    if (on && root) { root.classList.remove("sv2-under"); root.removeAttribute("aria-hidden"); }
+    if (on && v2stack.length < 2) v2push(ov, "general", null, true);
+    else if (!on && was && root && v2stack.length > 1) { root.classList.add("sv2-under"); root.setAttribute("aria-hidden", "true"); }
+    v2markSel(ov);
+  }
+  function v2onResize() { v2applySplit(document.getElementById("sbrSettings")); }
+  function v2push(ov, id, opener, quiet) {
     var def = V2PAGES[id] && V2PAGES[id](); if (!def) return null;
+    var split = v2isSplit(ov);
+    // Split view: the right pane holds one page, so the new one replaces whatever is there.
+    if (split) while (v2stack.length > 1) {
+      var old = v2stack.pop(), od = old.previousElementSibling;
+      if (od && od.classList.contains("sv2-dim") && od.parentNode) od.parentNode.removeChild(od);
+      if (old.parentNode) old.parentNode.removeChild(old);
+    }
     var prev = v2top();
     var dim = document.createElement("div"); dim.className = "sv2-dim"; dim.setAttribute("aria-hidden", "true");
     var pg = document.createElement("div"); pg.className = "sv2-page sv2-enter"; pg.setAttribute("data-sv2-page", id);
@@ -1743,8 +1778,9 @@
     try { if (def.wire) def.wire(pg); } catch (e) {}
     void pg.offsetWidth;
     pg.classList.remove("sv2-enter"); dim.classList.add("on");
+    if (split) { v2markSel(ov); return pg; }   // the list stays in view and keeps focus on the row, as on iPadOS
     if (prev) { prev.classList.add("sv2-under"); prev.setAttribute("aria-hidden", "true"); }
-    var b = pg.querySelector("[data-sv2-back]"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+    var b = pg.querySelector("[data-sv2-back]"); if (b && !quiet) try { b.focus({ preventScroll: true }); } catch (e) {}
     return pg;
   }
   function v2pop() {
@@ -1817,6 +1853,8 @@
     ov.appendChild(root); v2stack.push(root); v2onScroll(root);
     document.body.appendChild(ov);
     document.body.classList.add("sbr-set-open");
+    v2applySplit(ov);
+    window.addEventListener("resize", v2onResize);
     void ov.offsetWidth; ov.classList.add("sv2-in");
     edgeSwipe();
     v2fillValues(ov);
@@ -1829,9 +1867,9 @@
         if (e.target && e.target.type === "search" && e.target.value) return;
         e.preventDefault();
         var cf = ov.querySelector(".sv2-cf"); if (cf) { cf.querySelector(".sv2-cf-cancel").click(); return; }
-        if (v2stack.length > 1) v2pop(); else closeSettingsPage();
+        if (v2stack.length > 1 && !v2isSplit(ov)) v2pop(); else closeSettingsPage();
       } else if (e.key === "Tab") {
-        var scope = ov.querySelector(".sv2-cf") || v2top() || ov;
+        var scope = ov.querySelector(".sv2-cf") || (v2isSplit(ov) ? ov : v2top()) || ov;
         var f = [].filter.call(scope.querySelectorAll("button,input,select,summary,a[href],[tabindex='0']"), function (n) { return !n.disabled && n.getClientRects().length; });
         if (!f.length) return;
         if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }

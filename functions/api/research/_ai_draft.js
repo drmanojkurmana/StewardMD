@@ -340,7 +340,26 @@ function protocolDraft(parsed) {
   const rawOps = parsed.operationalDefinitions || parsed.operational_definitions;
   const rawVars = parsed.dataVariables || parsed.data_variables;
   const rawSecObj = parsed.secondaryObjectives || parsed.secondary_objectives;
-  if (typeof parsed.rationale === "string" && parsed.rationale.trim()) out.rationale = noEmDash(asText(parsed.rationale, 3000));
+  if (typeof parsed.introduction === "string" && parsed.introduction.trim()) out.introduction = noEmDash(asText(parsed.introduction, 4500));
+  if (typeof parsed.rationale === "string" && parsed.rationale.trim()) out.rationale = noEmDash(asText(parsed.rationale, 3500));
+  if (typeof parsed.methodology === "string" && parsed.methodology.trim()) out.methodology = noEmDash(asText(parsed.methodology, 4500));
+  if (parsed.literatureReview && typeof parsed.literatureReview === "object" && !Array.isArray(parsed.literatureReview)) {
+    const lrNarrative = typeof parsed.literatureReview.narrative === "string" ? noEmDash(asText(parsed.literatureReview.narrative, 4500)) : "";
+    const rawLrTbl = Array.isArray(parsed.literatureReview.summaryTable) ? parsed.literatureReview.summaryTable : [];
+    const lrTbl = rawLrTbl.map((row) => {
+      if (!row || typeof row !== "object") return null;
+      const ay = noEmDash(asText(row.authorYear || row.study || row.author, 100));
+      const dp = noEmDash(asText(row.designPopulation || row.design || row.population, 180));
+      const kf = noEmDash(asText(row.keyFindings || row.findings || row.result, 260));
+      const cn = noEmDash(asText(row.conclusion || row.summary, 200));
+      return ay && (kf || dp) ? { authorYear: ay, designPopulation: dp, keyFindings: kf, conclusion: cn } : null;
+    }).filter(Boolean).slice(0, 10);
+    if (lrNarrative || lrTbl.length) out.literatureReview = { narrative: lrNarrative, summaryTable: lrTbl };
+  }
+  const rawRoutInv = parsed.routineInvestigations || parsed.routine_investigations;
+  const rawSpecInv = parsed.specialInvestigations || parsed.special_investigations;
+  if (Array.isArray(rawRoutInv)) out.routineInvestigations = rawRoutInv.map((x) => noEmDash(asText(x, 220))).filter(Boolean).slice(0, 16);
+  if (Array.isArray(rawSpecInv)) out.specialInvestigations = rawSpecInv.map((x) => noEmDash(asText(x, 220))).filter(Boolean).slice(0, 16);
   if (typeof parsed.primaryObjective === "string" && parsed.primaryObjective.trim()) out.primaryObjective = noEmDash(asText(parsed.primaryObjective, 1000));
   else if (typeof parsed.primary_objective === "string" && parsed.primary_objective.trim()) out.primaryObjective = noEmDash(asText(parsed.primary_objective, 1000));
   if (Array.isArray(rawSecObj)) out.secondaryObjectives = rawSecObj.map((x) => noEmDash(asText(x, 500))).filter(Boolean).slice(0, 10);
@@ -361,6 +380,8 @@ function protocolDraft(parsed) {
     const ssObj = {};
     if (parsed.sampleSize.targetN != null && isFinite(Number(parsed.sampleSize.targetN))) ssObj.targetN = Number(parsed.sampleSize.targetN);
     if (parsed.sampleSize.method) ssObj.method = noEmDash(asText(parsed.sampleSize.method, 400));
+    if (parsed.sampleSize.formula) ssObj.formula = noEmDash(asText(parsed.sampleSize.formula, 500));
+    if (parsed.sampleSize.workingExample) ssObj.workingExample = noEmDash(asText(parsed.sampleSize.workingExample, 1000));
     if (parsed.sampleSize.justification) ssObj.justification = noEmDash(asText(parsed.sampleSize.justification, 1500));
     if (Object.keys(ssObj).length) out.sampleSize = ssObj;
   } else if (typeof parsed.sampleSizeJustification === "string" && parsed.sampleSizeJustification.trim()) {
@@ -3143,7 +3164,7 @@ export async function aiDraft(ctx, projectId, body) {
     const isObsProto = isPrimaryProto && protoType.indexOf("rct") < 0 && protoType.indexOf("randomized") < 0 && protoType.indexOf("randomised") < 0 && protoType.indexOf("trial") < 0;
     const wantRichProto = input.richSynopsis === true;
     const richSchemaHint = wantRichProto
-      ? (" ALSO include rich postgraduate protocol synopsis fields in the same JSON: rationale (2-3 cohesive paragraphs with Indian clinical relevance), primaryObjective, secondaryObjectives (array of 2-4 concise bullets), inclusionCriteria (array of specific clinical/demographic criteria), exclusionCriteria (array of specific exclusions), operationalDefinitions (array of {term, definition}), sampleSize ({targetN, method, justification}), statisticalPlan (specific statistical tests matched to variables plus multivariable/ROC regression and 'p < 0.05'), ethicsNotes, limitations, and dataVariables (array of 8-14 {key, label, type, unit, coding, sample} variables tailored to this thesis for the Excel Master Chart).")
+      ? (" ALSO include rich Indian postgraduate Plan for Dissertation / thesis protocol fields in the same JSON: introduction (3-4 cohesive paragraphs covering global and Indian disease burden, pathophysiological rationale, local knowledge gap, and study hypothesis), rationale (1-2 paragraphs clinical justification), literatureReview ({narrative: '3-5 paragraph thematic synthesis of existing evidence across global and Indian studies', summaryTable: [{authorYear, designPopulation, keyFindings, conclusion}]} with 8-12 named studies from the supplied studies or verified literature), primaryObjective, secondaryObjectives (array of 3-5 specific clinical/prognostic bullets), inclusionCriteria (array of specific clinical/demographic criteria), exclusionCriteria (array of specific exclusions), methodology (detailed step-by-step clinical/lab recruitment, sampling, measurement/analyzer details, and follow-up schedule), routineInvestigations (array of standard baseline tests), specialInvestigations (array of study-specific biomarkers/imaging/assays), operationalDefinitions (array of {term, definition}), sampleSize ({targetN, method, formula, workingExample, justification}), statisticalPlan (specific tests matched to variables, multivariable/ROC modeling, software, and 'p < 0.05'), ethicsNotes, limitations, and dataVariables (array of 10-16 {key, label, type, unit, coding, sample} variables tailored to this thesis for the Excel Master Chart).")
       : "";
     system = isPrimaryProto
       ? ("You draft a primary clinical study protocol for " + (project.study_type || "an observational study") + ". Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
@@ -3155,7 +3176,7 @@ export async function aiDraft(ctx, projectId, body) {
     if (wantRichProto && input.fetchBackgroundRefs !== false && env.RESEARCH_CONTACT_EMAIL) {
       const pSeed = asText(input.title || project.title || project.research_question, 300);
       if (pSeed) {
-        protocolRefsOut = await fetchBackgroundRefsForTopic(pSeed, asText(input.researchQuestion || project.research_question, 500), env, { targetCount: 6, limit: 8, budgetMs: 3200 });
+        protocolRefsOut = await fetchBackgroundRefsForTopic(pSeed, asText(input.researchQuestion || project.research_question, 500), env, { targetCount: 14, limit: 18, budgetMs: 4200 });
       }
     }
     prompt = "Title: " + (project.title || input.title || "") +
@@ -3612,7 +3633,7 @@ export async function aiDraft(ctx, projectId, body) {
           : 25000,
       }, overrideArgs)
     : (task === "protocol" && input.richSynopsis === true
-      ? Object.assign({ tier: "T2", maxOutputTokens: 3400 }, overrideArgs)
+      ? Object.assign({ tier: "T2", maxOutputTokens: 5000 }, overrideArgs)
       : (task === "case_report_draft"
         ? Object.assign({ tier: "T2", maxOutputTokens: 4000, deadlineMs: 14500 }, overrideArgs)
         : overrideArgs));
@@ -3647,7 +3668,7 @@ export async function aiDraft(ctx, projectId, body) {
       }
     }
     if (draft && Array.isArray(protocolRefsOut) && protocolRefsOut.length) {
-      draft.references = protocolRefsOut.slice(0, 8);
+      draft.references = protocolRefsOut.slice(0, 15);
     }
   }
   else if (task === "search_query") draft = searchDraft(parsed);

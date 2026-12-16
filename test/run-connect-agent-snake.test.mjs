@@ -60,14 +60,23 @@ test("grows and scores when the head reaches food", () => {
   assert.notDeepEqual(next.food, [4, 2]);
 });
 
-test("dies on hitting the wall", () => {
+test("wraps around all four walls without dying", () => {
   const { tick } = loadSnake();
-  const state = baseState({
-    snake: [[4, 2], [3, 2], [2, 2]],
-    dir: "right"
-  });
-  const next = tick(state);
-  assert.equal(next.dead, true);
+  const rightWrap = tick(baseState({ snake: [[4, 2], [3, 2], [2, 2]], dir: "right" }));
+  assert.equal(rightWrap.dead, false);
+  assert.deepEqual(rightWrap.snake[0], [0, 2]);
+
+  const leftWrap = tick(baseState({ snake: [[0, 2], [1, 2], [2, 2]], dir: "left" }));
+  assert.equal(leftWrap.dead, false);
+  assert.deepEqual(leftWrap.snake[0], [4, 2]);
+
+  const bottomWrap = tick(baseState({ snake: [[2, 4], [2, 3], [2, 2]], dir: "down" }));
+  assert.equal(bottomWrap.dead, false);
+  assert.deepEqual(bottomWrap.snake[0], [2, 0]);
+
+  const topWrap = tick(baseState({ snake: [[2, 0], [2, 1], [2, 2]], dir: "up" }));
+  assert.equal(topWrap.dead, false);
+  assert.deepEqual(topWrap.snake[0], [2, 4]);
 });
 
 test("dies on self-collision", () => {

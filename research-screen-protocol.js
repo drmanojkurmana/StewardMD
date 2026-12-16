@@ -68,7 +68,7 @@
     s.textContent = [
       "#researchMD .rmd-proto-screen .rmd-chip { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; }",
       "#researchMD .rmd-proto-screen .rmd-btn-close, #researchMD .rmd-proto-screen .rmd-icon-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }",
-      "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea { min-height: 44px; }",
+      "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea, #researchMD .rmd-proto-screen select { min-height: 44px; }",
       "#researchMD .rmd-mc-proto-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }",
       "#researchMD .rmd-mc-proto-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
       "#researchMD .rmd-mc-proto-actions .rmd-btn { min-height: 44px; }",
@@ -82,7 +82,17 @@
     D.head.appendChild(s);
   }
 
+  function acad() {
+    if (SMD.academic) return SMD.academic;
+    if (typeof require === "function") {
+      try { return require("./research-academic-frontmatter.js"); } catch (e) {}
+    }
+    return null;
+  }
+
   function readCoverMeta(pid) {
+    var a = acad();
+    if (a && typeof a.readMeta === "function") return a.readMeta(pid);
     if (!pid || typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return {};
     try {
       var m = JSON.parse(localStorage.getItem("smd_rmd_proto_cover_v1_" + pid) || "null");
@@ -91,11 +101,15 @@
   }
 
   function writeCoverMeta(pid, meta) {
+    var a = acad();
+    if (a && typeof a.writeMeta === "function") { a.writeMeta(pid, meta); return; }
     if (!pid || !meta || typeof localStorage === "undefined" || !localStorage || typeof localStorage.setItem !== "function") return;
     try { localStorage.setItem("smd_rmd_proto_cover_v1_" + pid, JSON.stringify(meta)); } catch (e) {}
   }
 
   function cleanCoverMeta(src) {
+    var a = acad();
+    if (a && typeof a.cleanMeta === "function") return a.cleanMeta(src);
     var m = src && typeof src === "object" ? src : {};
     return {
       candidate: String(m.candidate || "").trim(),
@@ -565,19 +579,25 @@
     }
     h.push('</div>');
     var viewCover = cleanCoverMeta((c && c.coverMeta) || (project && readCoverMeta(project.id)));
-    h.push('<div class="rmd-card" style="padding:12px 16px;">');
-    h.push('  <details' + ((viewCover.candidate || viewCover.guide || viewCover.department || viewCover.institution) ? '' : ' open') + '>');
-    h.push('    <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Cover Page Details for Protocol PDF' + (viewCover.candidate ? (' — ' + esc(viewCover.candidate)) : ' (add Candidate &amp; Guide name before PDF download)') + '</summary>');
-    h.push('    <div class="rmd-form-row" style="margin-top:10px;">');
-    h.push('      <div class="rmd-field"><label for="rmd_v_cand">Candidate Name</label><input type="text" id="rmd_v_cand" data-rmd-vcover="candidate" maxlength="140" value="' + esc(viewCover.candidate) + '" placeholder="e.g. Dr. A. Resident, MD Postgraduate"></div>');
-    h.push('      <div class="rmd-field"><label for="rmd_v_guide">Thesis Guide</label><input type="text" id="rmd_v_guide" data-rmd-vcover="guide" maxlength="160" value="' + esc(viewCover.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
-    h.push('    </div>');
-    h.push('    <div class="rmd-form-row">');
-    h.push('      <div class="rmd-field"><label for="rmd_v_dept">Department</label><input type="text" id="rmd_v_dept" data-rmd-vcover="department" maxlength="160" value="' + esc(viewCover.department) + '" placeholder="e.g. Department of Cardiology / Medicine"></div>');
-    h.push('      <div class="rmd-field"><label for="rmd_v_inst">Institution</label><input type="text" id="rmd_v_inst" data-rmd-vcover="institution" maxlength="180" value="' + esc(viewCover.institution) + '" placeholder="e.g. Medical College & Hospital"></div>');
-    h.push('    </div>');
-    h.push('  </details>');
-    h.push('</div>');
+    var acMod = acad();
+    var viewTitle = ((c.prospero && c.prospero.reviewTitle) || (project && project.title) || "Thesis Protocol").trim();
+    if (acMod && typeof acMod.renderCoverSetupHtml === "function") {
+      h.push(acMod.renderCoverSetupHtml(viewTitle, viewCover, { docMode: "protocol" }));
+    } else {
+      h.push('<div class="rmd-card" style="padding:12px 16px;">');
+      h.push('  <details' + ((viewCover.candidate || viewCover.guide || viewCover.department || viewCover.institution) ? '' : ' open') + '>');
+      h.push('    <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Cover Page Details for Protocol PDF' + (viewCover.candidate ? (' - ' + esc(viewCover.candidate)) : ' (add Candidate &amp; Guide name before PDF download)') + '</summary>');
+      h.push('    <div class="rmd-form-row" style="margin-top:10px;">');
+      h.push('      <div class="rmd-field"><label for="rmd_v_cand">Candidate Name</label><input type="text" id="rmd_v_cand" data-rmd-vcover="candidate" maxlength="140" value="' + esc(viewCover.candidate) + '" placeholder="e.g. Dr. A. Resident, MD Postgraduate"></div>');
+      h.push('      <div class="rmd-field"><label for="rmd_v_guide">Thesis Guide</label><input type="text" id="rmd_v_guide" data-rmd-vcover="guide" maxlength="160" value="' + esc(viewCover.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
+      h.push('    </div>');
+      h.push('    <div class="rmd-form-row">');
+      h.push('      <div class="rmd-field"><label for="rmd_v_dept">Department</label><input type="text" id="rmd_v_dept" data-rmd-vcover="department" maxlength="160" value="' + esc(viewCover.department) + '" placeholder="e.g. Department of Cardiology / Medicine"></div>');
+      h.push('      <div class="rmd-field"><label for="rmd_v_inst">Institution</label><input type="text" id="rmd_v_inst" data-rmd-vcover="institution" maxlength="180" value="' + esc(viewCover.institution) + '" placeholder="e.g. Medical College & Hospital"></div>');
+      h.push('    </div>');
+      h.push('  </details>');
+      h.push('</div>');
+    }
     var fullSecs = buildCompleteProtocolSections(proto, project);
     h.push('<div class="rmd-card" data-rmd-proto-complete="1">');
     h.push('<h3 class="rmd-card-heading">Complete Thesis Protocol &amp; Synopsis (' + fullSecs.length + ' sections)</h3>');
@@ -665,8 +685,11 @@
       dictTable.push("| " + r2Cells.join(" | ") + " |");
       dictTable.push("| " + r3Cells.join(" | ") + " |");
     }
+    var ssExtraLines = [ssPara];
+    if (synSs && synSs.formula) ssExtraLines.push("**Formula Applied:** " + synSs.formula);
+    if (synSs && synSs.workingExample) ssExtraLines.push("**Worked Sample Size Plug-in:** " + synSs.workingExample);
     var ssTable = [
-      ssPara,
+      ssExtraLines.join("\n\n"),
       "",
       "| Parameter | Prespecified Assumption | Justification / Verification |",
       "|---|---|---|",
@@ -746,11 +769,43 @@
       }
     }
 
+    var introBody = syn.introduction || syn.rationale || top.rationale || top.summary || "Routinely available clinical and laboratory markers may aid risk stratification when integrated with standardized outcome definitions.";
+    var litReviewBody = "";
+    if (syn.literatureReview && typeof syn.literatureReview === "object") {
+      var lrParts = [];
+      if (syn.literatureReview.narrative) lrParts.push(syn.literatureReview.narrative);
+      if (Array.isArray(syn.literatureReview.summaryTable) && syn.literatureReview.summaryTable.length) {
+        lrParts.push("**Summary of Key Evidence Reviewed**");
+        lrParts.push("| Author & Year | Design & Population | Key Findings | Conclusion |");
+        lrParts.push("|---|---|---|---|");
+        for (var lti = 0; lti < syn.literatureReview.summaryTable.length; lti++) {
+          var lrRow = syn.literatureReview.summaryTable[lti];
+          lrParts.push("| " + String(lrRow.authorYear || "-").replace(/\|/g, "/") + " | " + String(lrRow.designPopulation || "-").replace(/\|/g, "/") + " | " + String(lrRow.keyFindings || "-").replace(/\|/g, "/") + " | " + String(lrRow.conclusion || "-").replace(/\|/g, "/") + " |");
+        }
+      }
+      litReviewBody = lrParts.join("\n\n");
+    }
+    if (!litReviewBody) {
+      litReviewBody = top.evidenceSummary || (refs.length && refs[0].indexOf("Verify and insert") < 0 ? ("Published literature retrieved from PubMed / Europe PMC anchors the rationale and benchmark assumptions (Section 24 lists " + refs.length + " verified citation(s)).") : "Published literature was queried via PubMed and Europe PMC. Verified key citations are listed in Section 24; full critical appraisal should be cross-checked in the Search and Screening workspace.");
+    }
+    var methodParts = [
+      syn.methodology || "Following written informed consent and IEC approval, baseline demographics, clinical history, physical parameters, and standardized laboratory investigations will be recorded on a structured Case Record Form."
+    ];
+    if (Array.isArray(syn.routineInvestigations) && syn.routineInvestigations.length) {
+      methodParts.push("**Routine Investigations:** " + syn.routineInvestigations.join("; ") + ".");
+    }
+    if (Array.isArray(syn.specialInvestigations) && syn.specialInvestigations.length) {
+      methodParts.push("**Special Study Investigations / Assays:** " + syn.specialInvestigations.join("; ") + ".");
+    }
+    var methodologyBody = methodParts.join("\n\n");
+    var statBody = (syn.statisticalPlan || "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant.") +
+      (syn.limitations ? ("\n\n**Anticipated Study Limitations & Mitigation:** " + syn.limitations) : "");
+
     return [
       { heading: "1. Title", text: title },
       { heading: "2. Background", text: "Clinical context: investigating " + exp + " in relation to " + outc + " among " + pop + " addresses a practical bedside diagnostic or prognostic need using accessible clinical investigations." },
-      { heading: "3. Introduction", text: (syn.rationale || top.rationale || top.summary || "Routinely available clinical and laboratory markers may aid risk stratification when integrated with standardized outcome definitions.") },
-      { heading: "4. Literature Review", text: (top.evidenceSummary || (refs.length && refs[0].indexOf("Verify and insert") < 0 ? ("Published literature retrieved from PubMed / Europe PMC anchors the rationale and benchmark assumptions (Section 24 lists " + refs.length + " verified citation(s)).") : "Published literature was queried via PubMed and Europe PMC. Verified key citations are listed in Section 24; full critical appraisal should be cross-checked in the Search and Screening workspace.")) },
+      { heading: "3. Introduction", text: introBody },
+      { heading: "4. Literature Review", text: litReviewBody },
       { heading: "5. Rationale", text: (top.whyMatters || syn.rationale || ("Evaluating " + exp + " using standardized hospital workflows provides locally relevant evidence to guide clinical evaluation and follow-up.")) },
       { heading: "6. Research Gap", text: (top.gap || "Local quantitative validation establishing the magnitude, cutoff utility, and confounder adjustment of " + exp + " vs " + outc + " remains limited.") },
       { heading: "7. Research Question", text: (project && project.researchQuestion) || title },
@@ -763,10 +818,10 @@
       { heading: "14. Inclusion and Exclusion Criteria", text: eligText },
       { heading: "15. Sample Size Calculation and Assumptions", text: ssTable },
       { heading: "16. Sampling Technique", text: "Consecutive eligible consenting patients meeting inclusion criteria during the recruitment window (" + ((intake.patientsPerMonth ? intake.patientsPerMonth + " expected eligible patients/month" : "all eligible attendees")).toString() + ")." },
-      { heading: "17. Methodology", text: "Following written informed consent and IEC approval, baseline demographics, clinical history, physical parameters, and standardized laboratory investigations will be recorded on a structured Case Record Form." },
+      { heading: "17. Methodology", text: methodologyBody },
       { heading: "18. Study Variables and Operational Definitions", text: opDefLines.join("\n") },
       { heading: "19. Data Collection Procedure", text: "Standardized clinical and laboratory measurements will be entered into a de-identified master chart (patient names, phone numbers, and MRNs excluded from analysis files) under versioned audit control." },
-      { heading: "20. Statistical Analysis Plan", text: (syn.statisticalPlan || "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant.") },
+      { heading: "20. Statistical Analysis Plan", text: statBody },
       { heading: "21. Ethical Considerations", text: (syn.ethicsNotes ? (syn.ethicsNotes + "\n\n" + ethicsChecklist) : ethicsChecklist) },
       { heading: "22. Informed Consent Requirements", text: "Written informed consent in a language understood by the participant (Patient Information Sheet + signed Consent Form) will be obtained after explaining purpose, procedures, confidentiality, and voluntary withdrawal rights." },
       { heading: "23. Patient Confidentiality", text: "Each participant is assigned a coded study ID. Direct identifiers remain solely in a locked linkage log with the investigator; analysis master charts remain de-identified." },
@@ -1215,49 +1270,100 @@
     });
   }
 
-  function buildProtocolPdfBytes(proto, project, customMeta) {
-    var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
-    if (typeof pdfGen !== "function") throw new Error("PDF exporter unavailable.");
+  function extendMeta() {
+    var out = {};
+    for (var i = 0; i < arguments.length; i++) {
+      var src = arguments[i];
+      if (!src || typeof src !== "object") continue;
+      for (var k in src) {
+        if (Object.prototype.hasOwnProperty.call(src, k) && src[k] !== undefined && src[k] !== "") out[k] = src[k];
+      }
+    }
+    return out;
+  }
+
+  function buildProtocolExportBundle(proto, project, customMeta, opts) {
     customMeta = customMeta || {};
+    opts = opts || {};
+    var isForPdf = !!(opts.forPdf || customMeta.forPdf);
     var c = (proto && proto.content) || {};
-    var cMeta = cleanCoverMeta((c.coverMeta && typeof c.coverMeta === "object") ? c.coverMeta : {});
-    var lsMeta = cleanCoverMeta(project && readCoverMeta(project.id));
-    var effMeta = {
-      candidate: customMeta.candidate || cMeta.candidate || lsMeta.candidate || "[Principal Investigator / Postgraduate Resident]",
-      guide: customMeta.guide || cMeta.guide || lsMeta.guide || "[Thesis Guide / Faculty Supervisor]",
-      coGuide: customMeta.coGuide || cMeta.coGuide || lsMeta.coGuide || "",
-      department: customMeta.department || cMeta.department || lsMeta.department || "",
-      institution: customMeta.institution || cMeta.institution || lsMeta.institution || "",
-      session: customMeta.session || cMeta.session || lsMeta.session || ""
-    };
+    var cMeta = (c.coverMeta && typeof c.coverMeta === "object") ? c.coverMeta : {};
+    var lsMeta = (project && readCoverMeta(project.id)) || {};
+    var mergedRaw = extendMeta(lsMeta, cMeta, customMeta);
+    var effMeta = cleanCoverMeta(mergedRaw);
     var saved = savedTopicFor(project && project.id);
     var top = (saved && saved.topic) || {};
     var intake = (saved && saved.intake) || {};
     var title = (customMeta.title || (c.prospero && c.prospero.reviewTitle) || (project && project.title) || "Thesis Protocol").trim();
-    var secs = buildCompleteProtocolSections(proto, project);
+    var coreSecs = buildCompleteProtocolSections(proto, project);
     var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
     var framework = (c.prospero && c.prospero.framework) || "PICO";
     var setting = customMeta.setting || (effMeta.institution ? ((effMeta.department ? effMeta.department + ", " : "") + effMeta.institution) : (effMeta.department || (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient wards")));
     var duration = customMeta.duration || (intake.months ? (intake.months + " months") : (top.durationMonths ? (top.durationMonths + " months") : "18 months"));
+    var acMod = acad();
+    var exportSecs = [];
+    if (acMod && typeof acMod.buildProtocolFrontSections === "function") {
+      exportSecs = exportSecs.concat(acMod.buildProtocolFrontSections(title, effMeta, { duration: duration }));
+    }
+    if (exportSecs.length && coreSecs.length) {
+      coreSecs[0] = extendMeta(coreSecs[0], { pageBreakBefore: true });
+    }
+    exportSecs = exportSecs.concat(coreSecs);
+    if (acMod && typeof acMod.buildProtocolApprovalSection === "function") {
+      exportSecs.push(acMod.buildProtocolApprovalSection(effMeta));
+    }
+    var schema = buildMasterChartSchema(proto, project);
+    if (acMod && effMeta.includeProforma && typeof acMod.buildClinicalProformaSection === "function") {
+      exportSecs.push(acMod.buildClinicalProformaSection(title, schema.slice(1), effMeta));
+    }
+    if (acMod && effMeta.includeConsent && typeof acMod.buildBilingualConsentSection === "function") {
+      exportSecs.push(acMod.buildBilingualConsentSection(title, effMeta, null, { projectId: project && project.id, forPdf: isForPdf }));
+    }
     var coverFields = [
-      { label: "Document Class", value: "Postgraduate Thesis Protocol (NMC / ICMR Aligned)" },
-      { label: "Candidate", value: effMeta.candidate + (effMeta.session ? (" | " + effMeta.session) : "") },
-      { label: "Supervisor / Guide", value: effMeta.guide + (effMeta.coGuide ? (" | Co-Guide: " + effMeta.coGuide) : "") },
+      { label: "Document Class", value: "Postgraduate Thesis Protocol (NMC / NBEMS / ICMR Aligned)" },
+      { label: "University / Board", value: effMeta.universityName || "Medical University / Examining Body" },
+      { label: "Candidate", value: (effMeta.candidate || "[Principal Investigator]") + (effMeta.regNo ? (" | Reg: " + effMeta.regNo) : "") + (effMeta.session ? (" | " + effMeta.session) : "") },
+      { label: "Supervisor / Guide", value: (effMeta.guide || "[Thesis Guide]") + (effMeta.coGuide ? (" | Co-Guide: " + effMeta.coGuide) : "") },
       { label: "Department & Setting", value: setting },
       { label: "Study Design", value: design + " (" + framework + " framework)" },
       { label: "Study Duration", value: duration },
-      { label: "IEC & CTRI Status", value: customMeta.iecStatus || "IEC clearance pending written approval prior to recruitment" }
+      { label: "IEC & CTRI Status", value: customMeta.iecStatus || effMeta.approvalNo || "IEC clearance pending written approval prior to recruitment" }
     ];
-    return pdfGen(title + " (Thesis Protocol v" + ((proto && proto.version) || 1) + ")", secs, {
+    var coverSpec = (acMod && typeof acMod.buildAcademicCoverSpec === "function")
+      ? acMod.buildAcademicCoverSpec(title, effMeta, {
+          docMode: "protocol",
+          subtitle: "Structured Plan for Dissertation / Protocol | Version " + ((proto && proto.version) || 1),
+          fields: coverFields,
+          toc: exportSecs.map(function (s) { return s.heading; })
+        })
+      : {
+          style: "modern_card",
+          category: "Postgraduate Thesis Protocol (NMC / ICMR Aligned)",
+          title: title,
+          subtitle: "Structured Clinical Research Synopsis | Version " + ((proto && proto.version) || 1),
+          fields: coverFields,
+          toc: exportSecs.map(function (s) { return s.heading; })
+        };
+    var acStyle = (acMod && typeof acMod.buildAcademicStyleOpts === "function")
+      ? acMod.buildAcademicStyleOpts(effMeta, "protocol")
+      : {};
+    return {
+      title: title,
+      sections: exportSecs,
+      coverPage: coverSpec,
+      academicStyle: acStyle
+    };
+  }
+
+  function buildProtocolPdfBytes(proto, project, customMeta) {
+    var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
+    if (typeof pdfGen !== "function") throw new Error("PDF exporter unavailable.");
+    var bundle = buildProtocolExportBundle(proto, project, customMeta, { forPdf: true });
+    return pdfGen(bundle.title + " (Thesis Protocol v" + ((proto && proto.version) || 1) + ")", bundle.sections, {
       subtitle: "IEC & Registration: Pending approval before recruitment",
-      coverPage: {
-        category: "Postgraduate Thesis Protocol (NMC / ICMR 27-Section Synopsis)",
-        title: title,
-        subtitle: "Structured Clinical Research Synopsis | Version " + ((proto && proto.version) || 1),
-        fields: coverFields,
-        toc: secs.map(function (s) { return s.heading; })
-      },
-      keyPoints: customMeta.keyPoints || null
+      coverPage: bundle.coverPage,
+      academicStyle: bundle.academicStyle,
+      keyPoints: customMeta && customMeta.keyPoints ? customMeta.keyPoints : null
     });
   }
 
@@ -1314,30 +1420,53 @@
     on('[data-rmd="proto-docx"]', function () {
       var proto = st.viewedProtocol || st.protocol;
       if (!proto) return;
-      var secs = buildCompleteProtocolSections(proto, project);
-      var docxSecs = secs.map(function (s, idx) { return { id: "sec_" + (idx + 1), heading: s.heading, text: s.text }; });
-      if (typeof SMD.docxFromSections !== "function") {
-        p2().flashNotice(G.document.getElementById("rmdScreenBody"), "Word exporter is loading. Try again.", "error");
-        return;
-      }
-      var title = (project && project.title) || "Thesis Protocol";
-      var bytes = SMD.docxFromSections(title, docxSecs, {});
-      var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".docx";
-      p2().downloadBytes(slug, bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", title);
+      var acHydrate = (SMD.academic && typeof SMD.academic.hydratePackLogosAsync === "function" && project && project.id)
+        ? SMD.academic.hydratePackLogosAsync(project.id).catch(function () { return null; })
+        : Promise.resolve(null);
+      acHydrate.then(function () {
+        var bundle = buildProtocolExportBundle(proto, project, null, { forPdf: false });
+        var docxSecs = bundle.sections.map(function (s, idx) {
+          return {
+            id: "sec_" + (idx + 1),
+            heading: s.heading,
+            text: s.text,
+            isFrontMatter: !!s.isFrontMatter,
+            isAnnexure: !!s.isAnnexure,
+            pageBreakBefore: !!s.pageBreakBefore
+          };
+        });
+        if (typeof SMD.docxFromSections !== "function") {
+          p2().flashNotice(G.document.getElementById("rmdScreenBody"), "Word exporter is loading. Try again.", "error");
+          return;
+        }
+        var title = bundle.title || (project && project.title) || "Thesis Protocol";
+        var bytes = SMD.docxFromSections(title, docxSecs, {
+          preserveSectionOrder: true,
+          coverPage: bundle.coverPage,
+          academicStyle: bundle.academicStyle
+        });
+        var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".docx";
+        p2().downloadBytes(slug, bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", title);
+      });
     });
     on('[data-rmd="proto-pdf"]', function () {
       var proto = st.viewedProtocol || st.protocol;
       if (!proto) return;
-      var bytes;
-      try {
-        bytes = buildProtocolPdfBytes(proto, project);
-      } catch (e) {
-        p2().flashNotice(G.document.getElementById("rmdScreenBody"), "PDF exporter unavailable.", "error");
-        return;
-      }
-      var title = (project && project.title) || "Thesis Protocol";
-      var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".pdf";
-      p2().downloadBytes(slug, bytes, "application/pdf", title);
+      var acHydrate = (SMD.academic && typeof SMD.academic.hydratePackLogosAsync === "function" && project && project.id)
+        ? SMD.academic.hydratePackLogosAsync(project.id).catch(function () { return null; })
+        : Promise.resolve(null);
+      acHydrate.then(function () {
+        var bytes;
+        try {
+          bytes = buildProtocolPdfBytes(proto, project);
+        } catch (e) {
+          p2().flashNotice(G.document.getElementById("rmdScreenBody"), "PDF exporter unavailable.", "error");
+          return;
+        }
+        var title = (project && project.title) || "Thesis Protocol";
+        var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".pdf";
+        p2().downloadBytes(slug, bytes, "application/pdf", title);
+      });
     });
     on('[data-rmd="proto-xlsx-template"]', function () {
       var proto = st.viewedProtocol || st.protocol;
@@ -1443,7 +1572,12 @@
             var pico = dRaw.pico || dRaw.peco || {};
             var outs = dRaw.outcomes || {};
             var synObj = {};
+            if (dRaw.introduction) synObj.introduction = dRaw.introduction;
             if (dRaw.rationale) synObj.rationale = dRaw.rationale;
+            if (dRaw.methodology) synObj.methodology = dRaw.methodology;
+            if (dRaw.literatureReview && typeof dRaw.literatureReview === "object") synObj.literatureReview = dRaw.literatureReview;
+            if (Array.isArray(dRaw.routineInvestigations) && dRaw.routineInvestigations.length) synObj.routineInvestigations = dRaw.routineInvestigations.slice();
+            if (Array.isArray(dRaw.specialInvestigations) && dRaw.specialInvestigations.length) synObj.specialInvestigations = dRaw.specialInvestigations.slice();
             if (dRaw.primaryObjective) synObj.primaryObjective = dRaw.primaryObjective;
             if (Array.isArray(dRaw.secondaryObjectives) && dRaw.secondaryObjectives.length) synObj.secondaryObjectives = dRaw.secondaryObjectives.slice();
             if (Array.isArray(dRaw.inclusionCriteria) && dRaw.inclusionCriteria.length) synObj.inclusionCriteria = dRaw.inclusionCriteria.slice();
@@ -1484,6 +1618,18 @@
           writeCoverMeta(project.id, st.draft.coverMeta);
         };
       }
+    }
+    var acViewMod = acad();
+    var pCur = st.viewedProtocol || st.protocol;
+    var pTitle = ((pCur && pCur.content && pCur.content.prospero && pCur.content.prospero.reviewTitle) || (project && project.title) || "Thesis Protocol").trim();
+    if (acViewMod && typeof acViewMod.bindCoverSetupEvents === "function") {
+      acViewMod.bindCoverSetupEvents(container, project.id, pTitle, {
+        docMode: "protocol",
+        onChange: function (updatedMeta) {
+          if (st.protocol && st.protocol.content) st.protocol.content.coverMeta = updatedMeta;
+        },
+        onReRender: function () { render(container); }
+      });
     }
     var viewCovInputs = container.querySelectorAll("[data-rmd-vcover]");
     for (var vci = 0; vci < viewCovInputs.length; vci++) {
@@ -1532,6 +1678,7 @@
     render: render,
     exportProspero: exportProspero,
     buildCompleteProtocolSections: buildCompleteProtocolSections,
+    buildProtocolExportBundle: buildProtocolExportBundle,
     buildProtocolPdfBytes: buildProtocolPdfBytes,
     _buildProtocolPdfBytes: buildProtocolPdfBytes,
     buildMasterChartSchema: buildMasterChartSchema,
