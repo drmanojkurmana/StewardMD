@@ -13119,3 +13119,13 @@ its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps 
 the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
 are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
 not measured.
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.

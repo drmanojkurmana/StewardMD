@@ -61,7 +61,7 @@
     }, function (e) { m.loading = null; throw e; });
     return m.loading;
   }
-  function shown(p) { try { return G.SMD_LOADER && G.SMD_LOADER.during ? G.SMD_LOADER.during(p) : p; } catch (e) { return p; } }
+  function shown(p, name) { try { return G.SMD_LOADER && G.SMD_LOADER.during ? G.SMD_LOADER.during(p, name) : p; } catch (e) { return p; } }
   function toast(msg) { try { if (G.toast) G.toast(msg); else if (G.SMD_TOAST && G.SMD_TOAST.show) G.SMD_TOAST.show(msg); } catch (e) {} }
   function idle(fn, ms) { if (G.requestIdleCallback) G.requestIdleCallback(fn, { timeout: ms || 4000 }); else setTimeout(fn, 200); }
 
@@ -82,7 +82,7 @@
     var R = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
     G.SMD_RMD_MARK = { svg: mark };
     function stubOpen(opts) {
-      return shown(load("research")).then(function () {
+      return shown(load("research"), "research").then(function () {
         var S = G.SMD_RESEARCH;
         try { delete S.__lazy; } catch (e) {}
         if (S && S.open && S.open !== stubOpen) return S.open(opts);
@@ -107,7 +107,7 @@
       var stub = { __lazy: true, isOpen: function () { return false; }, close: function () {} };
       stub.open = function () {
         var args = arguments;
-        return shown(load(mod)).then(function () {
+        return shown(load(mod), mod).then(function () {
           var real = G[g];
           if (real && real.open && real !== stub) return real.open.apply(real, args);
           throw new Error(label + " did not start");

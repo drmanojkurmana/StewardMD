@@ -1455,6 +1455,9 @@
   }
   function paintProgress() {
     var el = G.document.getElementById("a3dProgress"); if (!el) return;
+    var busy = !st.err && !st.lost && (!st.data || Object.keys(st.loading).length || neededChunks().length);
+    // A scan line passes over the body while its parts stream in (atlas3d.css .a3d-scanning), under the progress pill.
+    if (el.parentNode && el.parentNode.classList) el.parentNode.classList.toggle("a3d-scanning", !!busy);
     el.removeAttribute("role"); el.removeAttribute("aria-valuenow"); el.removeAttribute("aria-valuemin"); el.removeAttribute("aria-valuemax"); el.removeAttribute("aria-label");
     if (st.err) { el.hidden = false; el.className = "a3d-progress err"; el.setAttribute("role", "alert"); el.textContent = st.err; return; }
     if (st.lost) { el.hidden = false; el.className = "a3d-progress"; el.setAttribute("role", "status"); el.textContent = "Restoring the 3D view"; return; }

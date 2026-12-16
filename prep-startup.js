@@ -176,7 +176,7 @@
       if (rec.pending) {
         if (handoffLoader && o.pendingPromise && G.SMD_LOADER) {
           teardown(true);
-          G.SMD_LOADER.during(o.pendingPromise);
+          G.SMD_LOADER.during(o.pendingPromise, "PREP");
         }
         return;
       }
