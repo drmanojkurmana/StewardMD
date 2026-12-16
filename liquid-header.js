@@ -603,20 +603,24 @@
       host.style.zIndex = zi && zi !== "auto" ? zi : "";
       S.top = Math.max(0, Math.round(o.top ? o.top() || 0 : 0));
       var pr = P.getBoundingClientRect(), sr = sc.getBoundingClientRect(), W = sc.clientWidth;
-      S.W = W;
-      host.style.left = Math.round(sr.left - pr.left - P.clientLeft + sc.clientLeft) + "px";
-      host.style.top = Math.round(sr.top - pr.top - P.clientTop + P.scrollTop + sc.clientTop + S.top) + "px";
+      // The Display setting zooms the page (documentElement.style.zoom, and Home's own zoom on top). Some engines then
+      // report rects in zoomed px while layout px (clientWidth, scrollTop, a style's px) are not: k converts.
+      var k = sc.offsetHeight > 0 && sr.height > 0 ? sr.height / sc.offsetHeight : 1;
+      if (!(k > 0.3 && k < 4) || Math.abs(k - 1) < 0.002) k = 1;
+      S.k = k; S.W = W;
+      host.style.left = Math.round((sr.left - pr.left) / k - P.clientLeft + sc.clientLeft) + "px";
+      host.style.top = Math.round((sr.top - pr.top) / k - P.clientTop + P.scrollTop + sc.clientTop + S.top) + "px";
       host.style.width = W + "px"; host.style.height = C.band + "px";
       host.classList.toggle("lqh-rm", S.rm);
       var els = [], fill = o.fill || "", fillArea = 0;
       try { els = o.items() || []; } catch (e) {}
-      var y0 = sr.top + sc.clientTop - sc.scrollTop + S.top, x0 = sr.left + sc.clientLeft;
+      var y0 = sr.top + (sc.clientTop - sc.scrollTop + S.top) * k, x0 = sr.left + sc.clientLeft * k;
       S.list = Array.prototype.filter.call(els, function (el) { return el && el.isConnected && el.offsetHeight > 0; }).map(function (el) {
         var q = el.getBoundingClientRect(), r = 0, liquid = hasBg(el);
         try { r = parseFloat(G.getComputedStyle(el).borderTopLeftRadius) || 0; } catch (e) {}
         // The liquid's colour: the screen's main card colour, read from its largest opaque card.
         if (liquid && !o.fill && q.width * q.height > fillArea) { var sc_ = solid(el); if (sc_) { fill = sc_; fillArea = q.width * q.height; } }
-        return { el: el, y: q.top - y0, x: q.left - x0, w: q.width, h: q.height, r: r, liquid: liquid, mk: "" };
+        return { el: el, y: (q.top - y0) / k, x: (q.left - x0) / k, w: q.width / k, h: q.height / k, r: r, liquid: liquid, mk: "" };
       });
       if (fill) host.style.setProperty("--lqh-fill", fill);
       S.y0 = S.list.reduce(function (mn, c) { return Math.min(mn, c.y); }, C.band);

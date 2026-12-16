@@ -113,8 +113,15 @@ has a visible surface, say so to the owner rather than adding one.
 - **Colour:** `--lqh-fill` from the screen's largest mostly-opaque card; falls back to `Canvas`.
 - **Off switches:** `smd_liquid_header = "0"` (everything), `smd_liquid_<key> = "0"` per module
   (clinix, kardiox, thorex, pglog, surgx, sknx, oncqis, clinic).
-- **Not covered (2026-12-16):** Home (the app's main page: whole-page scroll, many screens share it), MaiK (a
-  conversation: melting the messages you are reading hurts), OPD Queue and Ward list (live working screens, earlier
-  decided off by default; no clean phone check yet), ResearchMD (manuscript editor with two scrolling panes), PrepNucleus
-  (has its own, prep-lqh.js).
+- **Added after "Do and ship all" (2026-12-16):** Home (`#homeV2`, `.v3-main`, on while `.on`, off while tiles are
+  rearranged: `.reordering`), MaiK (`#maikSheet`, `#maikBody`, on while `.on`; `keep()` protects the last "you" bubble
+  and everything after it, so the message being read never melts; the header is outside the panel and stays), OPD Queue
+  (`#smdQueue`, `.q-canvas`, on while `.on`; it repaints its whole screen every 8 s, so the overlay observer takes the new
+  panel in the same microtask, before paint), Ward list (`#ghisPanel`, `#ghisWard`, on while `.open`), ResearchMD
+  (`#researchMD`, `.rmd-shell-body`, projects list only: `.rmd-shell-brand`). Off keys: home, maik, opd, ward, research.
+  Only PrepNucleus stays out of this file (it has prep-lqh.js).
+- **Display zoom:** the app zooms the page (`documentElement.style.zoom`, 0.95 on small phones; Home adds its own
+  `--smd-home-zoom`). Some engines report rects in zoomed px while layout px are not, so `content()` and
+  `stickyHeader()` divide rect distances by `k = panel rect height / panel offsetHeight` (tested at 0.95 and 1.1).
+- **Own masks:** a block that already has a CSS mask (a faded picture) is skipped; an inline mask would replace it.
 - **Gotcha:** the mask clips a block's own shadow while it is in the band, as on PrepNucleus.

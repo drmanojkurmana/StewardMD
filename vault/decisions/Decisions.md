@@ -13113,3 +13113,9 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
   ResearchMD (reasons in vault/modules/Liquid Header.md).
 
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.

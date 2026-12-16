@@ -12,13 +12,20 @@
  * watches for those overlays, and while the module's home screen is showing (its own marker is in the overlay) it hands
  * the panel to the engine. Screens deeper in a module are left alone.
  *
+ * Added after "Do and ship all" (2026-12-16): Home (its main scroll), MaiK (older messages only, never the newest question
+ * and answer), OPD Queue (the queue list, which the module repaints every 8 s), Ward list (the ward list tab of Ward Sync)
+ * and ResearchMD (the projects list, its main pane). Each is unchanged at rest and has its own off switch.
+ *
  * Off switches: localStorage smd_liquid_header = "0" (every melting screen), or smd_liquid_<key> = "0" for one module
  * (keys below). Reduced motion: words still fade, no liquid is drawn. */
 (function (G) {
   "use strict";
 
   /* The modules. root: the overlay. scroller: its scrolling panel. home: a node that is only there on the home screen
-   * (looked for in the whole overlay); null when the overlay has one screen. */
+   * (looked for in the whole overlay); null when the overlay has one screen. open: a class the overlay carries only
+   * while it is open (for overlays that stay on the page, slid away, when closed). busy: a node that means "leave the
+   * screen alone now" (Home while its tiles are being rearranged). keep(panel): blocks that never melt (MaiK: the
+   * newest question and its answer, the message being read). */
   var MODULES = [
     { key: "clinix", name: "CliniX", root: "#clinixRoot", scroller: "#clinixScroll, .cx-scroll", home: ".cx-hero" },
     { key: "kardiox", name: "KardiQ X", root: "#kardioxRoot", scroller: "#kxScroll", home: ".kx-landing" },
@@ -27,8 +34,31 @@
     { key: "surgx", name: "SURGX", root: "#surgxRoot", scroller: "#surgxScroll", home: ".sgx-hero" },
     { key: "sknx", name: "SknX", root: "#sknxRoot", scroller: "#sknxScroll, .sknx-scroll", home: ".sknx-capture" },
     { key: "oncqis", name: "ONCQIS", root: "#smdOncoHome", scroller: ".oh-body", home: null },
-    { key: "clinic", name: "My Clinic", root: "#smdClinic", scroller: ".pc-scroll", home: ".pc-top-acts" }
+    { key: "clinic", name: "My Clinic", root: "#smdClinic", scroller: ".pc-scroll", home: ".pc-top-acts" },
+    // Owner, 2026-12-16 "Do and ship all": the screens first left out.
+    { key: "home", name: "Home", root: "#homeV2", scroller: ".v3-main", home: null, open: "on", busy: ".reordering" },
+    { key: "maik", name: "MaiK", root: "#maikSheet", scroller: "#maikBody", home: null, open: "on", keep: maikKeep },
+    { key: "opd", name: "OPD Queue", root: "#smdQueue", scroller: ".q-canvas", home: null, open: "on" },
+    { key: "ward", name: "Ward list", root: "#ghisPanel", scroller: "#ghisWard", home: null, open: "open" },
+    { key: "research", name: "ResearchMD", root: "#researchMD", scroller: ".rmd-shell-body", home: ".rmd-shell-brand" }
   ];
+
+  /* MaiK: the newest question (the last "you" bubble) and everything after it (its action row, the answer, even while it
+   * is still coming in, and its follow-ups) stay as they are, so the message being read never melts. Older messages melt
+   * as they pass under the top bar. */
+  function maikKeep(sc) {
+    var kids = sc.children, out = [], last = -1;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      var c = kids[i].className;
+      if (typeof c === "string" && /(^|\s)maik-b(\s|$)/.test(c) && /(^|\s)you(\s|$)/.test(c)) { last = i; break; }
+    }
+    if (last < 0) for (var j = kids.length - 1; j >= 0; j--) {
+      var c2 = kids[j].className;
+      if (typeof c2 === "string" && /(^|\s)maik-b(\s|$)/.test(c2)) { last = j; break; }
+    }
+    if (last >= 0) for (var k = last; k < kids.length; k++) out.push(kids[k]);
+    return out;
+  }
 
   var MAX_ITEMS = 120;
 
@@ -46,7 +76,7 @@
   /* The screen's own sticky header inside the panel (KardiQ X, ThoreX, PG Logbook, SknX ...): a node stuck at the top.
    * Returns { h: how far its bottom sits under the panel's top, els: the header nodes }. */
   function stickyHeader(sc) {
-    var out = { h: 0, els: [] }, sr = sc.getBoundingClientRect();
+    var out = { h: 0, els: [] }, sr = sc.getBoundingClientRect(), z = zoomOf(sc, sr);
     (function walk(el, depth) {
       for (var i = 0; i < el.children.length; i++) {
         var k = el.children[i], s;
@@ -55,7 +85,7 @@
           var t = parseFloat(s.top);
           if (t >= 0 && t <= 1) {
             var r = k.getBoundingClientRect();
-            if (r.top - sr.top < 8) { out.h = Math.max(out.h, r.bottom - sr.top); out.els.push(k); }
+            if ((r.top - sr.top) / z < 8) { out.h = Math.max(out.h, (r.bottom - sr.top) / z); out.els.push(k); }
           }
           continue;
         }
@@ -63,6 +93,13 @@
       }
     })(sc, 0);
     return out;
+  }
+
+  /* The Display setting zooms the page; some engines then report rects in zoomed px while layout px are not. The panel's
+   * own rect against its own height is the conversion on any engine (the engine does the same). */
+  function zoomOf(sc, sr) {
+    var k = sc.offsetHeight > 0 && sr.height > 0 ? sr.height / sc.offsetHeight : 1;
+    return k > 0.3 && k < 4 && Math.abs(k - 1) >= 0.002 ? k : 1;
   }
 
   // The status bar's height (env(safe-area-inset-top)), read once from a probe.
@@ -86,6 +123,8 @@
         var k = el.children[i], s;
         if (k.__lqhHost || skip.indexOf(k) >= 0 || !(k.offsetHeight > 0) || !(s = cs(k))) continue;
         if (s.position === "fixed" || s.position === "absolute" || s.position === "sticky" || s.display === "none") continue;
+        // A node that already has a mask of its own (a picture faded at its edge) keeps it: an inline mask would replace it.
+        if ((s.maskImage && s.maskImage !== "none") || (s.webkitMaskImage && s.webkitMaskImage !== "none")) continue;
         if (depth < 4 && k.children.length >= 2 && !hasBg(k) && k.offsetHeight > 140) walk(k, depth + 1);
         else out.push(k);
       }
@@ -98,7 +137,12 @@
     var W = { m: m, root: root, ctl: null, hdr: { h: 0, els: [] }, t: 0, t2: 0, mo: null, ro: null };
     root.__lqhMod = W;
     function panel() { try { return root.querySelector(m.scroller); } catch (e) { return null; } }
-    function isHome() { if (!m.home) return true; try { return !!root.querySelector(m.home); } catch (e) { return false; } }
+    function isHome() {
+      if (m.open && !root.classList.contains(m.open)) return false;
+      try { if (m.busy && root.querySelector(m.busy)) return false; } catch (e) {}
+      if (!m.home) return true;
+      try { return !!root.querySelector(m.home); } catch (e) { return false; }
+    }
     function drop() { if (W.ctl) { W.ctl.destroy(); W.ctl = null; } }
     function observeSizes(sc) {
       if (!W.ro) return;
@@ -118,10 +162,14 @@
           top: function () {
             W.hdr = stickyHeader(sc);
             if (W.hdr.h > 0) return W.hdr.h;
-            var top = sc.getBoundingClientRect().top;
-            return Math.max(0, statusBar() - top);
+            var r = sc.getBoundingClientRect();
+            return Math.max(0, statusBar() - r.top / zoomOf(sc, r));
           },
-          items: function () { return blocks(sc, W.hdr.els); },
+          items: function () {
+            var skip = W.hdr.els;
+            if (m.keep) try { skip = skip.concat(m.keep(sc)); } catch (e) {}
+            return blocks(sc, skip);
+          },
           active: isHome
         });
       } else W.ctl.measure();
@@ -141,7 +189,13 @@
       }
       return false;
     }
-    W.mo = new MutationObserver(function (recs) { for (var i = 0; i < recs.length; i++) if (!ours(recs[i])) { soon(); return; } });
+    W.mo = new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) if (!ours(recs[i])) {
+        // The module redrew its whole screen (OPD Queue repaints every 8 s): take the new panel before it is painted.
+        if (W.ctl && W.ctl.scroller !== panel()) { clearTimeout(W.t); sync(); }
+        soon(); return;
+      }
+    });
     W.mo.observe(root, { childList: true, subtree: true });
     W.mo2 = new MutationObserver(soon);
     W.mo2.observe(root, { attributes: true, attributeFilter: ["hidden", "class", "style", "aria-hidden"] });
