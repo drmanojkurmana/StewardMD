@@ -157,8 +157,12 @@ try {
   await ev("document.getElementById('clinixScroll').innerHTML = ''; true");
   await ev("window.SMD_CX_BRIDGE.openTopic('copd'); true");
   ok(await until("/Keep going/.test((document.getElementById('clinixRoot')||{}).textContent||'')", 20000), "openTopic lands on the COPD screen");
+  await until("window.SMD_CLINIX_SCREENS._state().closeOnBack === 2 && !window.SMD_CLINIX_SCREENS._state().loading", 5000);
+  const before = await ev("JSON.stringify({ stack: SMD_CLINIX_SCREENS._state().stack, cob: SMD_CLINIX_SCREENS._state().closeOnBack })");
   await ev("window.SMD_CLINIX_SCREENS.back(); true");
-  ok(await until("!document.querySelector('#clinixRoot.cx-open')", 5000), "one Back closes CliniX (back to where the student came from)");
+  const closedOk = await until("!document.querySelector('#clinixRoot.cx-open')", 5000);
+  ok(closedOk, "one Back closes CliniX (back to where the student came from)");
+  if (!closedOk) console.log("   before Back: " + before + "  after: " + (await ev("JSON.stringify({ stack: SMD_CLINIX_SCREENS._state().stack, cob: SMD_CLINIX_SCREENS._state().closeOnBack, open: CLINIX.isOpen() })")));
 
   ok(errors.length === 0, "no uncaught errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));
 } catch (e) {
