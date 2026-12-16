@@ -106,7 +106,14 @@ const FALLBACK_GENERIC = new Set([
   "patient", "abnormal", "example", "tool", "equipment", "instrument", "device", "surgical", "medical", "clinical", "diagnostic", "examination",
   "structure", "specimen", "sample", "wall", "region", "area", "left", "right", "anterior", "posterior", "superior", "inferior", "lateral",
   "medial", "proximal", "distal", "small", "large", "diffuse", "focal", "case", "presence", "swollen", "swelling", "enlarged", "enlargement",
-  "thickening", "thickened", "change", "changes", "site", "part", "body", "organ", "layer", "surface", "shape", "size", "color", "colour"
+  "thickening", "thickened", "change", "changes", "site", "part", "body", "organ", "layer", "surface", "shape", "size", "color", "colour",
+  // imgbank8 Phase 3 audit: modifier words that produced wrong fallback links (defect/closure, suspected, clearance, lumbar plexus vs lumbar hernia,
+  // flexion-rotation vs flexion-distraction, avulsion) and similar qualifiers
+  "defect", "closure", "suspected", "clearance", "lumbar", "thoracic", "cervical", "sacral", "flexion", "extension", "rotation", "avulsion",
+  "volume", "distribution", "peak", "onset", "time", "rate", "dose", "concentration", "pressure", "flow", "space", "support", "central", "peripheral",
+  "weight", "vector", "shaft", "birth", "sleep", "beam", "pulse", "resistance", "breathing", "positioning", "tracing", "boundary", "boundaries",
+  "approach", "algorithm", "recording", "recordings", "technique", "method", "principle", "measurement", "monitoring", "classification",
+  "induced", "associated", "related", "mediated", "dependent", "resistant", "refractory", "recurrent", "idiopathic", "unknown", "unspecified"
 ].map(stemWord));
 
 /* Cosine floor for a fallback placement. Normal matching accepts a figure from cosine 0.72 (tagCosFloor, figure has a tag hit)
@@ -147,20 +154,40 @@ export function figureNameSets(f) {
 export function splitSubPhrases(phrases) {
   const subPhrases = [];
   for (const p of phrases || []) {
-    for (const part of String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i)) {
+    const parts = String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i);
+    // imgbank8 Phase 3: remember when a name is only a FRAGMENT of a longer title ("Pterygium and degenerations" -> "degenerations"):
+    // a one-word fragment is too weak to name a disease for a diagnostic image (see figureNamesPlace).
+    const split = parts.filter((x) => x && x.trim()).length > 1;
+    let first = true;
+    for (const part of parts) {
       const n = norm(part);
       if (!n || n.length < 3) continue;
-      const pws = new Set(words(n).filter((w) => !STOP.has(w) && w.length >= 2));
-      if (pws.size) subPhrases.push({ norm: n, ws: pws });
+      const rawWs = words(n);
+      const pws = new Set(rawWs.filter((w, wi) => (!STOP.has(w) && w.length >= 2) || (wi > 0 && /^(type|stage|grade|class|group|factor)$/.test(rawWs[wi - 1]) && /^[1-9ivx]+$/.test(w))));
+      if (pws.size) {
+        subPhrases.push({ norm: n, ws: pws, frag: split, first, acr: /^[A-Z][A-Z0-9]{2,}$/.test(String(part).trim()) });
+        first = false;
+      }
     }
   }
   return subPhrases;
+}
+
+/* A name that may identify a disease for a diagnostic image: a whole name, a fragment of two or more content words, the FIRST fragment of a
+ * title, or an upper-case acronym (DRESS). A later one-word fragment (the "degenerations" of "Pterygium and degenerations") never counts,
+ * and a first one-word fragment that is a generic word (skin, acute, injury) does not either. */
+function strongName(sp) {
+  if (!sp.frag || sp.ws.size >= 2 || sp.acr) return true;
+  if (!sp.first) return false;
+  const w = [...sp.ws][0];
+  return !(GENERIC_SINGLE.has(w) || FALLBACK_GENERIC.has(w));
 }
 
 /* True when the figure's title, alt, tags or a non-hedged caption sentence contains every content word of one name of the place. */
 export function figureNamesPlace(nameSets, subPhrases) {
   if (!subPhrases || !subPhrases.length) return false;
   for (const sp of subPhrases) {
+    if (!strongName(sp)) continue;
     for (const set of nameSets) {
       let all = true;
       for (const w of sp.ws) if (!set.has(w)) { all = false; break; }
@@ -397,7 +424,7 @@ export function buildMatcher(items, opts = {}) {
       gHyperIgeAll: /\bhyper ige\b|\bjob\b/.test(allTextNorm),
       gPlacentaTitle: /\bplacenta\b/.test(titleNorm),
       isDiag: isDiagnosticFigure(f),
-      nameSets: isDiagnosticFigure(f) ? figureNameSets(f) : null,
+      nameSets: figureNameSets(f), // every figure (the fallback needs it too); the gate itself applies to diagnostic images only
       gAtonyAll: /\batony\b/.test(allTextNorm),
       gEcgAll: f.kind === "ecg" || /\becg\b|\belectrocardiogra|\brhythm\b|\btracing\b|\bqrs\b|\bp wave\b|\bt wave\b|\bst segment\b|\binterval\b|\bblock\b|\bfibrillation\b|\bflutter\b|\btachycardia\b/.test(allTextNorm),
     };
@@ -435,6 +462,7 @@ export function buildMatcher(items, opts = {}) {
       tPemphOther: /\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(tStr),
       tPemphVulg: /\bpemphigus vulgaris\b/.test(tStr),
       tHyperIgeJob: /\bhyper ige\b|\bjob syndrome\b/.test(tStr),
+      tAtopicPreg: /\batopic eruption of pregnancy\b|\batopic dermatitis of pregnancy\b/.test(tStr),
       tUterineAtony: /\buterine atony\b/.test(tStr),
     };
   }
@@ -460,6 +488,7 @@ export function buildMatcher(items, opts = {}) {
     if ((item.gPemphVulgTitle && ctx.tPemphOther && !ctx.tPemphVulg) || (item.gPemphOtherTitle && ctx.tPemphVulg)) return false;
     if (ctx.targetIsPed && !item.gPedTitle && item.gAdultFluidCap) return false;
     if (ctx.tHyperIgeJob && item.gAtopicDermTitle && !item.gHyperIgeAll) return false;
+    if (ctx.tAtopicPreg && item.gAtopicDermTitle && !item.gPregTitle) return false;
     if (ctx.tUterineAtony && item.gPlacentaTitle && !item.gAtonyAll) return false;
     if (ctx.isEcgAtlas && !item.gEcgAll) return false;
     return true;
@@ -672,6 +701,10 @@ export function buildMatcher(items, opts = {}) {
       if (!passesClinicalGuards(item, pc.ctx, { checkCompat: true, strictSubtype: true })) continue;
       const shared = sharedSpecificTerms(item, pc.ctx);
       if (!shared.length) continue;
+      // imgbank8 Phase 3 audit: a shared word alone put figures on look-alike pages (cholinergic urticaria, liver abscess, mitral stenosis,
+      // ectopic pregnancy ...). The fallback now also needs the figure to NAME the place: its title, alt, tags or a non-hedged caption
+      // sentence contains every content word of one of the place's names (the rule diagnostic images already follow), whatever the bucket.
+      if (!figureNamesPlace(item.nameSets, pc.ctx.subPhrases)) continue;
       let cos = null;
       if (useVec) {
         const pOff = i * EMB_DIMS;
@@ -699,6 +732,8 @@ export function buildMatcher(items, opts = {}) {
           tagScore: 0,
           cosine: cos,
           score,
+          sharedTerms: shared,
+          sharedIdf: shared.map((w) => Math.round(idf(w) * 100) / 100),
         },
       });
     }
@@ -1013,7 +1048,7 @@ export function extractPlaces(root = ROOT) {
         phrases,
         embedText: clipText([...phrases.slice(0, 3), summary].filter(Boolean).join(". ")),
         sysHint: compat,
-        diagGate: subDir === "kb/diseases",
+        diagGate: true, // kb/reference pages are disease pages too (androgenetic alopecia, cherry angioma ...): the diagnostic-name rule applies
         label: `KB (${doc.system || "general"}): ${doc.name}`,
       });
     }
@@ -1421,6 +1456,8 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
             tagScore: h.tagScore,
             cosine: h.cosine,
             fallback: fallbackHits.has(h.id + "\0" + i),
+            sharedTerms: h.sharedTerms || null,
+            sharedIdf: h.sharedIdf || null,
           });
         }
       }

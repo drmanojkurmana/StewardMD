@@ -638,6 +638,10 @@ test("imgbank8: figureNamesPlace uses title, alt and tags, and ignores different
   assert.equal(figureNamesPlace(sets, splitSubPhrases(["Psoriasis"])), false, "mimic sentence is a differential, not a name");
   assert.equal(figureNamesPlace(sets, splitSubPhrases(["Nummular eczema"])), true, "a plain caption sentence names it");
   assert.equal(figureNamesPlace(sets, splitSubPhrases([])), false, "a place with no name never accepts a diagnostic image");
+  // Phase 3 tightenings: modifier-only fragments, later single-word fragments, and subtype numerals
+  assert.equal(figureNamesPlace(figureNameSets({ title: "Drug-induced acneiform eruption", alt: "", tags: ["drug-induced"], caption: "Steroid acne." }), splitSubPhrases(["Drug-induced and cutaneous lupus"])), false, "modifier-only split fragment never counts");
+  assert.equal(figureNamesPlace(figureNameSets({ title: "Granular corneal dystrophy histology", alt: "", tags: ["granular corneal dystrophy"], caption: "Hyaline deposits." }), splitSubPhrases(["Reis-Bucklers corneal dystrophy", "granular corneal dystrophy type 3"])), false, "type 3 qualifier is preserved so plain granular dystrophy is rejected");
+  assert.equal(figureNamesPlace(figureNameSets({ title: "Myopia with retinal degeneration", alt: "", tags: ["retinal degeneration"], caption: "" }), splitSubPhrases(["Pterygium and degenerations"])), false, "later one-word fragment never counts");
 });
 
 test("imgbank8: fallback needs a shared specific term AND a cosine near the normal floor", () => {
@@ -651,7 +655,8 @@ test("imgbank8: fallback needs a shared specific term AND a cosine near the norm
     { id: "arteries", title: "Arteries of the lower limb", caption: "Limb arteries.", tags: ["limb arteries", "femoral artery"], system: "Anatomy", kind: "anatomy" },
     { id: "nails", title: "Foot with nail deformities", caption: "Nails.", tags: ["nail deformities", "foot"], system: "Orthopaedics and Rheumatology", kind: "clinical_photo" },
     { id: "gut", title: "Histology of intestinal tissue", caption: "Tissue.", tags: ["intestinal tissue", "histology"], system: "Gastroenterology", kind: "microscopy" },
-    { id: "pericard", title: "Pericardial tamponade", caption: "Tamponade.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
+    { id: "pericard", title: "Pericardial tamponade", caption: "Tamponade relieved by pericardial window.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
+    { id: "cholinergic", title: "Cholinergic control of inflammation", caption: "Vagus nerve signaling.", tags: ["cholinergic"], system: "Dermatology", kind: "diagram" },
   ]);
   const places = [
     { id: "infantile_acropustulosis", phrases: ["Infantile acropustulosis"], sys: "dermatology", text: "Infantile acropustulosis. Recurrent itchy pustules on the palms and soles of infants." },
@@ -663,6 +668,7 @@ test("imgbank8: fallback needs a shared specific term AND a cosine near the norm
     { id: "ort-ctev", phrases: ["Congenital talipes equinovarus"], sys: "orthopaedics", text: "CTEV clubfoot. Foot deformity in newborns." },
     { id: "gastric_neoplasms", phrases: ["Gastric neoplasms"], sys: "gastroenterology", text: "Gastric neoplasms. Tissue from stomach tumours." },
     { id: "pericardial-window", phrases: ["Pericardial window"], sys: "cardiology", text: "Pericardial window procedure." },
+    { id: "cholinergic_urticaria", phrases: ["Cholinergic urticaria"], sys: "dermatology", text: "Cholinergic urticaria triggered by heat." },
   ];
   // Every wrong example sits at cosine 0.90, far above the floor: only the shared-term rule may reject it.
   const run = (figId, placeId, cos) => {
@@ -682,7 +688,8 @@ test("imgbank8: fallback needs a shared specific term AND a cosine near the norm
   assert.deepEqual(run("arteries", "common-carotid", 0.90), [], "limb arteries are not put on the common carotid lesson");
   assert.deepEqual(run("nails", "ort-ctev", 0.90), [], "nail deformities are not put on CTEV");
   assert.deepEqual(run("gut", "gastric_neoplasms", 0.90), [], "intestinal tissue is not put on gastric neoplasms");
-  // A real shared specific term passes, but only at or above the floor.
+  assert.deepEqual(run("cholinergic", "cholinergic_urticaria", 0.90), [], "shared single word without naming the place is rejected by fallback");
+  // A real shared specific term + place name passes, but only at or above the floor.
   assert.deepEqual(run("pericard", "pericardial-window", 0.75), ["pericardial-window"], "shared specific term + cosine above floor is kept");
   assert.deepEqual(run("pericard", "pericardial-window", FALLBACK_COS_FLOOR + 0.001), ["pericardial-window"], "just above the floor is kept");
   assert.deepEqual(run("pericard", "pericardial-window", FALLBACK_COS_FLOOR - 0.02), [], "below the floor is dropped even with a shared term");
@@ -697,7 +704,7 @@ test("imgbank8: the fallback never evicts a figure that matched normally and lea
     fs.mkdirSync(pathMod.join(root, "kb/imglib"), { recursive: true });
     const items = padBank([
       { id: "A", title: "Pericardial effusion on echocardiography", caption: "Echo-free space around the heart.", tags: ["pericardial effusion"], system: "Cardiology", kind: "diagram" },
-      { id: "B", title: "Pericardial tamponade", caption: "Physiology.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
+      { id: "B", title: "Pericardial tamponade", caption: "Relieved by pericardial window.", tags: ["tamponade physiology"], system: "Cardiology", kind: "diagram" },
       { id: "C", title: "Mitral stenosis", caption: "Valve.", tags: ["valve gradient study"], system: "Cardiology", kind: "diagram" },
     ]);
     fs.writeFileSync(pathMod.join(root, "kb/imglib/redraw-figures.json"), JSON.stringify({ items }));
