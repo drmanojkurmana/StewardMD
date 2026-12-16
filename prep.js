@@ -2201,13 +2201,8 @@
        Top down: readiness and days to the exam, today's next task and the rest of the plan, practice, subjects, then
        the secondary figures (streak, today, level) and Compete. */
     var qotdSec = (st.qotd && st.qotdDay === today() && st.qotdEx === s.exam ? '<section class="pn-qotd" id="pnQotd">' + qotdHtml(st.qotd) + "</section>" : '<section class="pn-qotd pn-qotd-wait" id="pnQotd" aria-hidden="true"></section>');
-    /* Melting header (prep-lqh.js on liquid-header.js, owner 2026-12-16): a large title, this week's day strip and a dark
-       Today's plan card; the rest of home sits on a sheet that rises over the card and melts it while the title and the
-       strip move up into a pinned bar. Off (kill switch smd_liquid_header = "0", or the files missing): home as before. */
-    var LQ = G.PREP_LQH && G.PREP_LQH.on() ? G.PREP_LQH : null;
-    var barHtml = bar("PrepNucleus", esc(exLabel), "close", '<button type="button" class="pn-ib" data-act="find" aria-label="Search questions, lessons, pearls and IDs">' + ico("search") + '</button><button type="button" class="pn-ib" data-act="menu" aria-label="Menu">' + ico("menu") + "</button>");
-    paint((LQ ? LQ.bar(barHtml, HOST) : barHtml) +
-      tabs + '<div class="pn-body pn-home' + (LQ ? " lqh-scroll" : "") + '" id="pnHome">' + (LQ ? LQ.head(HOST) + '<div class="lqh-sheet pn-home">' : "") +
+    paint(bar("PrepNucleus", esc(exLabel), "close", '<button type="button" class="pn-ib" data-act="find" aria-label="Search questions, lessons, pearls and IDs">' + ico("search") + '</button><button type="button" class="pn-ib" data-act="menu" aria-label="Menu">' + ico("menu") + "</button>") +
+      tabs + '<div class="pn-body pn-home" id="pnHome">' +
       // Readiness, then Question of the day (owner 2026-11-17: under the score, above Today's plan), then Today's plan
       // (prep-plan.js); the older Today card without it. IQoach sits after Practise.
       // Question of the day (prep50): one bank question a day, the same for the whole day; drawn once the subject indexes
@@ -2250,8 +2245,10 @@
       (G.PREP_COHORT && G.PREP_COHORT.enabled() ? '<div id="pnCohortHome">' + G.PREP_COHORT.homeHtml(HOST) + "</div>" : "") +
       (arena ? '<h2 class="pn-h">Compete</h2><div id="pnCompete">' + G.PREP_ARENA.homeHtml(HOST) + "</div>" : "") +
       (G.PrepPro ? G.PrepPro.homeHtml(HOST) : "") +
-      '<p class="pn-note">Practice and progress stay on this device.</p>' + (LQ ? "</div>" : "") + "</div>");
-    if (LQ) LQ.mounted(root, HOST);
+      '<p class="pn-note">Practice and progress stay on this device.</p></div>');
+    // Melting header (prep-lqh.js on liquid-header.js, owner 2026-12-16): added to home as it is, nothing in it changes;
+    // the score ring melts as the content scrolls over it and the title row pins. Off: home exactly as before.
+    if (G.PREP_LQH && G.PREP_LQH.on()) G.PREP_LQH.mounted(root);
     if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);

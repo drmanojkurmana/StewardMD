@@ -1,143 +1,80 @@
-/* StewardMD - prep-lqh.js: PrepNucleus home's melting header (window.PREP_LQH), on the engine in liquid-header.js.
+/* StewardMD - prep-lqh.js: the melting header on PrepNucleus home (window.PREP_LQH), on the engine in liquid-header.js.
  *
- * Owner, 2026-12-16: PrepNucleus "Today's plan" is the first screen. Large header: the PrepNucleus title, this week's
- * day strip (Monday to Sunday, today filled, a dot on each day with practice), then a dark card with the one figure
- * that matters most on this screen: today's plan, "2 of 5 done", the minutes left and what is up next. Tapping the card
- * starts the next task (the same button as the plan's "Up next" row). Under it, the whole home list sits on a sheet
- * that rises over the card and melts it; the title and the strip move up into a compact pinned bar.
+ * Owner, 2026-12-16: "I want you to add this effect to existing screens without changing them". So nothing is added
+ * to the screen and nothing in it is restyled: the bar (logo, "PrepNucleus", the exam, search and close), the live
+ * background and the progress ring with its words stay exactly as they are. Only the scroll behaviour is new:
+ *   - the top section (#pnPlanTop: the ring and its words) holds its place while the content under it (Question of
+ *     the day, Today's plan, ...) scrolls up over it;
+ *   - its words fade first, then the ring's own frosted disc MELTS: it sags, a belly slides down, the neck tears, drops
+ *     run off and fall to the rising content's edge, then it is gone (an SVG goo drawn in the disc's own colour, which
+ *     takes over from the disc's fill the moment the scroll starts);
+ *   - in the same stretch the bar's title slides down into the row of its buttons and the exam line fades: the same
+ *     nodes, so the bar ends up a one-row pinned bar with search and close where they were;
+ *   - scrolling back re-forms the disc from the drops and the bar opens again. A release mid-way springs to an end.
  *
- * prep.js renderHome() asks: on() ? then bar(html) for the bar, head() for the top of the scroller, wraps the rest of
- * home in <div class="lqh-sheet">, and calls mounted(root) after every paint (idempotent). Off when liquid-header.js
- * is missing, its kill switch is set (localStorage smd_liquid_header = "0") or prep-plan.js is not loaded: home then
- * draws exactly as before. Pure parts (week, heroModel) load under node. */
+ * prep.js renderHome() calls mounted(root) after every paint (idempotent). Off when liquid-header.js is missing or its
+ * kill switch is set (localStorage smd_liquid_header = "0"): home then behaves exactly as before. */
 (function (G) {
   "use strict";
-  var DAYS = ["M", "T", "W", "T", "F", "S", "S"], NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  var TS = 0.567, SS = 0.8;                   // the bar's title and strip scales (liquid-header.css --lqh-ts / --lqh-ss)
+  var DISC = 50 / 60;                          // the ring's disc: r 50 in its 120 viewBox (prep-plan.js heroHtml)
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-
-  // This week, Monday first. td: the app's day number (days since 1970 in local time); days: { dayNum: answered }.
-  function week(td, days) {
-    var wd = new Date(td * 864e5).getUTCDay(), mon = td - (wd + 6) % 7, out = [];
-    for (var i = 0; i < 7; i++) {
-      var d = mon + i;
-      out.push({ d: d, label: DAYS[i], name: NAMES[i], date: new Date(d * 864e5).getUTCDate(), n: (days && days[d]) || 0, today: d === td, future: d > td });
-    }
-    return out;
+  // The bar's compact place for its title: its middle on the middle of the buttons' row. Pure: boxes in, offset out.
+  function titleShift(h1, btn) {
+    if (!h1 || !btn) return 0;
+    return Math.round((btn.y + btn.h / 2) - (h1.y + h1.h / 2));
   }
-
-  // The card's one figure, from prep-plan.js snapshot(): { k, big, of, sub, pct, aria, state }.
-  function heroModel(snap) {
-    var items = (snap && snap.items) || [], n = items.length, done = items.filter(function (x) { return x.done; }).length;
-    var days = snap && snap.daysLeft, k = "Today's target" + (days != null && days >= 0 && snap.exam ? " · " + days + (days === 1 ? " day" : " days") + " to " + snap.exam : "");
-    if (!n) {
-      if (snap && snap.planDay) return { k: k, big: "Free day", of: "", sub: "Nothing planned today. Any practice still counts.", pct: 0, state: "empty", aria: "Today's plan: nothing planned today." };
-      return { k: k, big: "Planning", of: "", sub: "Working out today's plan", pct: 0, state: "wait", aria: "Working out today's plan." };
-    }
-    if (done >= n) return { k: k, big: "All done", of: n + " of " + n, sub: "Today's plan is done. Anything more still counts.", pct: 1, state: "done", aria: "Today's plan is done, " + n + " of " + n + "." };
-    var left = 0, next = null;
-    items.forEach(function (x) { if (!x.done) { left += +x.min || 0; if (!next) next = x; } });
-    var sub = (left ? "About " + left + " min to go" : "") + (next ? (left ? " · " : "") + "Up next: " + next.label : "");
-    return { k: k, big: String(done), of: "of " + n + " done", sub: sub, pct: done / n, state: "go",
-      aria: "Today's plan: " + done + " of " + n + " done. " + (left ? "About " + left + " minutes to go. " : "") + (next ? "Start " + next.label + "." : "") };
-  }
-
-  var seam = { week: week, heroModel: heroModel };
+  var seam = { titleShift: titleShift, DISC: DISC };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
 
-  var ctl = null, mo = null, moTarget = null, refT = 0;
-  function on() { return !!(G.SMD_LIQUID && G.SMD_LIQUID.on() && G.PREP_PLAN && G.PREP_PLAN.snapshot); }
+  var ctl = null, mo = null, moTarget = null, ro = null, again = 0;
+  function on() { return !!(G.SMD_LIQUID && G.SMD_LIQUID.on()); }
+  function box(el, stop) { var y = 0, h = el.offsetHeight; while (el && el !== stop) { y += el.offsetTop; el = el.offsetParent; } return { y: y, h: h }; }
 
-  function stripHtml(H) {
-    var s = H.store() || {}, w = week(H.today(), s.days), did = w.filter(function (x) { return x.n > 0 && !x.future; }).length;
-    return '<div class="lqh-strip-row"><div class="lqh-strip" role="img" aria-label="This week: practice on ' + did + " of 7 days" + '">' + w.map(function (x) {
-      return '<span class="lqh-day' + (x.today ? " on" : "") + (x.n > 0 ? " did" : "") + (x.future ? " fut" : "") + '"><small>' + x.label + "</small><b>" + x.date + "</b><i></i></span>";
-    }).join("") + "</div></div>";
-  }
-  // The card is PrepNucleus's own "moment" surface (prep-plan.css .pl-hero: Prussian, amber figure, muted label), so it
-  // reuses those classes (pl-k, pl-num, pl-hl) and the app's ring pattern (pathLength 100, .rt track, .rv value), with
-  // the amber PrepNucleus mark in the ring's middle. Only the layout here is new (liquid-header.css .lqh-hero-in).
-  var MARK = "/prep/art/logo-mark-amber-96.webp";
-  function ringHtml(pct) {
-    var v = Math.round(Math.max(0, Math.min(1, pct)) * 100);
-    return '<span class="lqh-ring"><svg viewBox="0 0 64 64"><circle class="rt" cx="32" cy="32" r="27" pathLength="100"/>' +
-      (v > 0 ? '<circle class="rv" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="' + v + ' 100"/>' : "") + "</svg>" +
-      '<img class="lqh-mark" src="' + MARK + '" alt="" width="28" height="28" decoding="async"></span>';
-  }
-  function heroIn(m) {
-    var num = m.state === "go";                   // a count ("2 of 5 done"); the other states are a word ("All done")
-    return '<span class="lqh-hs"><span class="pl-k">' + esc(m.k) + '</span><span class="pl-num' + (num ? "" : " lqh-word") + '">' + esc(m.big) +
-      (m.of ? "<small>" + esc(m.of) + "</small>" : "") + "</span></span>" + ringHtml(m.pct) +
-      '<span class="pl-hl"><small>' + esc(m.sub) + "</small></span>";
-  }
-  function model(H) { try { return heroModel(G.PREP_PLAN.snapshot(H)); } catch (e) { return heroModel(null); } }
-
-  // The bar: prep.js bar()'s markup with the backdrop layer and the strip added; its title and buttons are unchanged.
-  function bar(html, H) {
-    return String(html).replace(/^<header class="pn-bar/, '<header class="pn-bar lqh-bar').replace(/^(<header[^>]*>)/, '$1<div class="lqh-bar-bg" aria-hidden="true"></div>')
-      .replace(/<\/header>$/, stripHtml(H) + "</header>");
-  }
-  function head(H) {
-    var m = model(H);
-    return '<div class="lqh-head" aria-hidden="true"><span class="lqh-ph lqh-ph-t"></span><span class="lqh-ph lqh-ph-s"></span><span class="lqh-ph lqh-ph-strip"></span></div>' +
-      '<div class="lqh-hero" role="button" tabindex="0" data-state="' + m.state + '" aria-label="' + esc(m.aria) + '"><div class="lqh-goo" aria-hidden="true"></div>' +
-      '<div class="lqh-hero-in" aria-hidden="true">' + heroIn(m) + "</div></div>";
+  // The goo host sits inside the ring, under its svg, the same size as the ring: the disc is drawn there.
+  function gooHost(ring) {
+    var g = ring.querySelector(":scope > .lqh-goo");
+    if (!g) { g = G.document.createElement("span"); g.className = "lqh-goo"; g.setAttribute("aria-hidden", "true"); g.__pnKeep = true; ring.insertBefore(g, ring.firstChild); }
+    return g;
   }
 
-  // The card's tap: the plan's own "Up next" button, so it starts exactly what the row would.
-  function go(root) {
-    var up = root.querySelector("#pnPlanList .pl-upnext");
-    if (up) { up.click(); return; }
-    var list = root.querySelector("#pnPlanList");
-    if (list && list.scrollIntoView) list.scrollIntoView({ block: "start", behavior: G.SMD_LIQUID.reduced() ? "auto" : "smooth" });
-  }
-  function refresh(root, H) {
-    var hero = root.querySelector(".lqh-scroll > .lqh-hero"), inn = hero && hero.querySelector(".lqh-hero-in");
-    if (!inn) return;
-    var m = model(H), html = heroIn(m), h0 = hero.offsetHeight;
-    if (inn.innerHTML !== html) inn.innerHTML = html;
-    hero.setAttribute("aria-label", m.aria); hero.setAttribute("data-state", m.state);
-    if (ctl && hero.offsetHeight !== h0) ctl.measure();
-  }
-
-  function mounted(root, H) {
+  function mounted(root) {
     if (!root || !on()) return;
-    var sc = root.querySelector(":scope > .pn-body.lqh-scroll"), barEl = root.querySelector(":scope > .pn-bar.lqh-bar");
-    if (!sc || !barEl) return;
-    var hero = sc.querySelector(":scope > .lqh-hero"), h1 = barEl.querySelector(".pn-t h1"), sub = barEl.querySelector(".pn-t p"), strip = barEl.querySelector(".lqh-strip");
-    if (ctl && ctl.sc === sc && sc.isConnected && ctl.bar === barEl) ctl.measure();
+    var sc = root.querySelector(":scope > .pn-body.pn-home"), barEl = root.querySelector(":scope > .pn-bar");
+    var hero = sc && sc.querySelector(":scope > #pnPlanTop"), ring = hero && hero.querySelector(".pl-orb .pl-ring");
+    if (!sc || !barEl || !hero || !ring) { if (ctl) { ctl.destroy(); ctl = null; } return; }
+    var sheet = hero.nextElementSibling;
+    if (!sheet) return;
+    hero.classList.add("lqh-hero");
+    var goo = gooHost(ring);
+    var h1 = barEl.querySelector(".pn-t h1"), sub = barEl.querySelector(".pn-t p"), btn = Array.prototype.filter.call(barEl.querySelectorAll(":scope > .pn-ib"), function (b) { return b.offsetHeight > 0; })[0];
+    var same = ctl && ctl.sc === sc && ctl.bar === barEl && ctl.hero === hero && ctl.ring === ring && ctl.sheet === sheet && sc.isConnected;
+    if (same) ctl.measure();
     else {
       if (ctl) ctl.destroy();
-      ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sc.querySelector(":scope > .lqh-sheet"), morphs: [
-        { el: h1, ph: sc.querySelector(".lqh-ph-t"), s1: TS, origin: "0 0" },
-        { el: sub, ph: sc.querySelector(".lqh-ph-s"), s1: 1, origin: "0 0" },
-        { el: strip, ph: sc.querySelector(".lqh-ph-strip"), s1: SS, origin: "50% 0" }] });
+      var shift = function () { return titleShift(h1 && box(h1, barEl), btn && box(btn, barEl)); };
+      ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc: { r: DISC }, sheetMin: false,
+        heroIn: [hero.querySelector(".pl-orb .pl-hs"), { el: ring.querySelector(":scope > svg"), still: true }, ring.querySelector(".pl-num"), hero.querySelector(".pl-wm")],
+        morphs: [
+          { el: h1, origin: "0 50%", to: function () { return { y: shift(), s: 0.94 }; } },
+          { el: sub, origin: "0 0", to: function () { return { y: shift() - 6, o: 0 }; } }] });
       if (!ctl) return;
-      ctl.sc = sc; ctl.bar = barEl;
-      // A screen that was still sliding in when it was measured, or fonts that land late, move the large-header
-      // placeholders: measure again once things have settled.
-      var again = function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); };
-      setTimeout(again, 420);
-      try { if (D().fonts && D().fonts.ready) D().fonts.ready.then(again); } catch (e) {}
+      ctl.sc = sc; ctl.bar = barEl; ctl.hero = hero; ctl.ring = ring; ctl.sheet = sheet;
+      // A screen still sliding in, fonts landing late, or Question of the day arriving move things: measure again.
+      clearTimeout(again);
+      again = setTimeout(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); }, 420);
+      try { if (G.document.fonts && G.document.fonts.ready) G.document.fonts.ready.then(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); }); } catch (e) {}
+      if (ro) ro.disconnect();
+      if (G.ResizeObserver) { ro = new ResizeObserver(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); else if (ro) { ro.disconnect(); ro = null; } }); ro.observe(hero); ro.observe(sheet); }
     }
-    if (hero && !hero.__lqhTap) {
-      hero.__lqhTap = true;
-      hero.addEventListener("click", function () { go(root); });
-      hero.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(root); } });
-    }
-    // prep-plan.js redraws Today's plan once the lessons are read and as tasks are done: keep the card in step.
-    var list = root.querySelector("#pnPlanList");
-    if (list && list !== moTarget && G.MutationObserver) {
+    // prep-plan.js redraws the top section once the lessons are read (new ring, new words): wire the new nodes.
+    if (hero !== moTarget && G.MutationObserver) {
       if (mo) mo.disconnect();
-      moTarget = list;
-      mo = new MutationObserver(function () { clearTimeout(refT); refT = setTimeout(function () { if (list.isConnected) refresh(root, H); else { mo.disconnect(); mo = null; moTarget = null; } }, 60); });
-      mo.observe(list, { childList: true, subtree: true });
+      moTarget = hero;
+      mo = new MutationObserver(function () { if (hero.isConnected) { if (!hero.querySelector(".pl-ring > .lqh-goo")) mounted(root); } else { mo.disconnect(); mo = null; moTarget = null; } });
+      mo.observe(hero, { childList: true });
     }
-    refresh(root, H);
   }
-  function D() { return G.document; }
 
-  G.PREP_LQH = { on: on, bar: bar, head: head, mounted: mounted, _pure: seam, _ctl: function () { return ctl; } };
+  G.PREP_LQH = { on: on, mounted: mounted, _pure: seam, _ctl: function () { return ctl; } };
 })(typeof window !== "undefined" ? window : this);

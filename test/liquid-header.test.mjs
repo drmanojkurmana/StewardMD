@@ -1,4 +1,4 @@
-// Liquid / melting header (liquid-header.js engine, prep-lqh.js PrepNucleus home). Pure maths + wiring contracts.
+// Liquid / melting header (liquid-header.js engine, prep-lqh.js on PrepNucleus home as it is). Pure maths + wiring contracts.
 // node --test --experimental-test-module-mocks --experimental-sqlite test/liquid-header.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -111,49 +111,55 @@ test("settleTarget: ends are left alone, a slow release goes to the nearer end, 
   assert.equal(L.settleTarget(100, 180, 50), 180);
 });
 
-test("week strip: Monday first, today marked, future days flagged, practice counts read", () => {
-  // 2026-12-16 is a Wednesday. Day number = days since 1970-01-01.
-  const td = Math.floor(Date.UTC(2026, 11, 16) / 864e5);
-  const w = P.week(td, { [td]: 12, [td - 2]: 5, [td + 1]: 3 });
-  assert.equal(w.length, 7);
-  assert.equal(w[0].label, "M"); assert.equal(w[0].date, 14);
-  assert.equal(w[2].today, true); assert.equal(w[2].n, 12);
-  assert.equal(w[0].n, 5);
-  assert.equal(w[3].future, true);
-  assert.equal(w[6].date, 20);
-  // A Sunday belongs to the week that started the Monday before.
-  const sun = Math.floor(Date.UTC(2026, 11, 20) / 864e5);
-  assert.equal(P.week(sun, {})[0].date, 14);
-  assert.equal(P.week(sun, {})[6].today, true);
+test("meltDisc: the ring's disc whole at rest, sags and drips in the middle, gone at the end", () => {
+  const cx = 66, cy = 66, R = 55, H = 132, floor = H + L.TUNE.goo.pad - 2;
+  // The content's top edge in the goo box, as on home: 162 px below the ring's top at rest, rising 1:1 with the scroll.
+  const at = (u) => L.meltDisc(u, cx, cy, R, 162 - u * 172, floor);
+  const a = at(0);
+  assert.deepEqual(a.drops, [[cx, cy, R]], "at rest: one circle, exactly the disc");
+  assert.equal(a.text.o, 1);
+  const m = at(0.45);
+  assert.ok(m.drops.length >= 4, "drops separate: " + m.drops.length);
+  assert.ok(m.drops[0][2] < R, "the disc shrinks as it drains");
+  assert.ok(at(0.3).drops.some((d) => d[1] > cy + R * 0.3), "a belly runs down below the disc");
+  assert.ok(m.drops.filter((d) => d[2] < 15).length >= 4, "small drops break off");
+  assert.ok(at(L.TUNE.textFade).text.o === 0, "the number and words are gone before the goo moves much");
+  assert.equal(at(1).drops.length, 0, "nothing left");
 });
 
-test("hero model: the single most important item is today's plan progress", () => {
-  const items = [{ label: "Review 12 due questions", done: true, min: 10 }, { label: "Lesson: Anaemia", done: false, min: 15 }, { label: "20 new questions", done: false, min: 20 }];
-  const m = P.heroModel({ items, daysLeft: 42, exam: "NEET-PG", planDay: "2026-12-16" });
-  assert.equal(m.big, "1"); assert.equal(m.of, "of 3 done");
-  assert.match(m.sub, /About 35 min to go · Up next: Lesson: Anaemia/);
-  assert.match(m.k, /42 days to NEET-PG/);
-  assert.equal(m.state, "go");
-  assert.ok(Math.abs(m.pct - 1 / 3) < 1e-9);
-  const d = P.heroModel({ items: items.map((x) => ({ ...x, done: true })), planDay: "x" });
-  assert.equal(d.state, "done"); assert.equal(d.pct, 1);
-  assert.equal(P.heroModel({ items: [], planDay: null }).state, "wait");
-  assert.equal(P.heroModel({ items: [], planDay: "2026-12-16" }).state, "empty");
-  assert.equal(P.heroModel(null).state, "wait");
-  // No em-dash in app-facing text.
-  for (const x of [m, d]) assert.ok(!/—/.test(x.k + x.big + x.of + x.sub + x.aria));
+test("meltDisc is continuous, stays in the pool and never falls past the content's edge or the box", () => {
+  const cx = 66, cy = 66, R = 55, H = 132, pad = L.TUNE.goo.pad, floor = H + pad - 2, N = 400;
+  let prev = null;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, edge = 162 - u * 172, m = L.meltDisc(u, cx, cy, R, edge, floor);
+    assert.ok(m.drops.length <= 16);
+    for (const [x, y, r] of m.drops) {
+      assert.ok(x - r > -pad - 1 && x + r < 2 * cx + pad + 1, "x in viewBox at u=" + u);
+      assert.ok(y + r <= floor + 1, "inside the box at u=" + u);
+    }
+    if (prev && prev.drops.length && m.drops.length) assert.ok(Math.abs(m.drops[0][2] - prev.drops[0][2]) < 2, "disc radius jump at u=" + u);
+    prev = m;
+  }
 });
 
-test("wiring: files load from index.html, prep.js hooks renderHome behind PREP_LQH.on(), reduced motion handled", () => {
+test("titleShift: the bar's title moves to the middle of the buttons' row", () => {
+  assert.equal(P.titleShift({ y: 4, h: 21 }, { y: 0, h: 44 }), 8);
+  assert.equal(P.titleShift(null, { y: 0, h: 44 }), 0);
+  assert.ok(Math.abs(P.DISC - 50 / 60) < 1e-9, "the disc is the ring's r 50 in its 120 box");
+});
+
+test("wiring: files load from index.html; home keeps its own markup and only gets the mounted hook", () => {
   const html = read("index.html");
   assert.match(html, /<script src="\/liquid-header\.js\?v=[^"]+" defer><\/script>/);
   assert.match(html, /<script src="\/prep-lqh\.js\?v=[^"]+" defer><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="\/liquid-header\.css\?v=[^"]+">/);
   const prep = read("prep.js");
-  assert.match(prep, /var LQ = G\.PREP_LQH && G\.PREP_LQH\.on\(\) \? G\.PREP_LQH : null;/);
-  assert.match(prep, /if \(LQ\) LQ\.mounted\(root, HOST\);/);
-  // The sheet keeps the class pn-home, or prep.css / prep-focus.css / prep-play ".pn-home > X" rules miss its rows.
-  assert.match(prep, /<div class="lqh-sheet pn-home">/);
+  assert.match(prep, /if \(G\.PREP_LQH && G\.PREP_LQH\.on\(\)\) G\.PREP_LQH\.mounted\(root\);/);
+  // Owner 2026-12-16: "add this effect to existing screens without changing them". No new markup on home.
+  assert.ok(!/lqh-sheet|lqh-scroll|LQ\.bar\(|LQ\.head\(/.test(prep), "home's markup is left as it was");
+  assert.match(prep, /'<div class="pn-body pn-home" id="pnHome">'/);
+  const lq = read("prep-lqh.js");
+  assert.ok(!/innerHTML|insertAdjacentHTML/.test(lq), "the adapter writes no markup into the screen");
   const eng = read("liquid-header.js");
   assert.match(eng, /prefers-reduced-motion: reduce/);
   assert.match(eng, /smd_liquid_header/);
@@ -163,13 +169,13 @@ test("wiring: files load from index.html, prep.js hooks renderHome behind PREP_L
   const props = [...apply.matchAll(/\.style\.(\w+)\s*=/g)].map((x) => x[1]);
   assert.ok(props.length > 0);
   for (const p of props) assert.ok(p === "transform" || p === "opacity", "per-frame style write: " + p);
+  assert.ok(!/—/.test(lq.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "no em-dash in prep-lqh.js strings");
   const css = read("liquid-header.css");
-  assert.ok(!/—/.test(read("prep-lqh.js").replace(/\/\*[\s\S]*?\*\//g, "")), "no em-dash in prep-lqh.js strings");
   assert.match(css, /\.lqh-rm \.lqh-goo \{ display: none; \}/);
-  // PrepNucleus's own style (owner 2026-12-16 "use existing logos and style"): the card and goo use its hero tokens,
-  // the card shows its amber mark, and no colour of its own is set for the card.
-  assert.match(css, /\.lqh-goo-svg circle \{ fill: var\(--pn-hero\); \}/);
-  assert.match(css, /background: var\(--pn-hero\); color: var\(--pn-hero-ink\)/);
-  assert.ok(!/--lqh-hero/.test(css), "no card colour of its own");
-  assert.match(read("prep-lqh.js"), /\/prep\/art\/logo-mark-amber-96\.webp/);
+  // The goo is the ring disc's own colour and strength (prep.css .rt: card colour at 55%); no colour of its own.
+  assert.match(css, /\.lqh-goo circle, \.pn-root \.pl-ring > \.lqh-goo rect \{ fill: var\(--pn-card\); \}/);
+  assert.match(css, /\.lqh-goo-svg \{ opacity: \.55; \}/);
+  assert.match(read("prep.css"), /\.pl-orb \.pl-ring \.rt \{ fill: color-mix\(in srgb, var\(--pn-card\) 55%, transparent\)/);
+  assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(/i.test(css), "no colour of its own in liquid-header.css");
+  assert.ok(!/font-|background:|border-radius|padding|margin/.test(css), "no restyling of the screen");
 });

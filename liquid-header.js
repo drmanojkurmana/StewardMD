@@ -106,6 +106,36 @@
     return out;
   }
 
+  /* The melt for a round surface (an existing screen's ring or disc, no card of its own): the disc is a circle of radius
+   * R centred (cx, cy) in the goo box; sl is the next content's top edge in the same box. All circles, no rectangle.
+   *   0.00-0.45  the disc sags: a belly swells under it and slides down, the disc itself rises a little and shrinks
+   *   0.30-0.70  the neck between disc and belly thins and tears; two drips run off the disc's lower sides
+   *   0.35-0.80  three teardrops bud off the belly and fall to the content's edge (which then covers them)
+   *   0.65-1.00  what is left of disc and belly shrinks to nothing */
+  var DISC_TEARS = [[-0.42, 12, 0.36], [0.04, 15, 0.42], [0.46, 11, 0.5]];       // x / R, r, start
+  function meltDisc(u, cx, cy, R, sl, floor) {
+    u = clamp(u, 0, 1);
+    var out = { body: null, drops: [], text: { o: 1 - seg(u, 0, TUNE.textFade), y: -10 * seg(u, 0, TUNE.textFade) } };
+    var lim = Math.min(sl == null ? 1e9 : sl + 12, floor == null ? 1e9 : floor);   // nothing falls past the content's edge
+    var sag = seg(u, 0, 0.45), gone = seg(u, 0.62, 0.98);
+    var rm = R * (1 - 0.34 * sag) * (1 - gone);
+    if (rm > 0.5) out.drops.push([cx, cy - 8 * sag, rm]);
+    var rb = R * 0.64 * seg(u, 0.03, 0.26) * (1 - seg(u, 0.7, 1));
+    var yb = Math.min(cy + R * 0.32 + 46 * seg(u, 0.08, 0.72), lim - rb);
+    if (rb > 0.5) out.drops.push([cx, yb, rb]);
+    for (var i = 0; i < DISC_TEARS.length; i++) {
+      var d = DISC_TEARS[i], r = d[1] * seg(u, d[2], d[2] + 0.1) * (1 - seg(u, d[2] + 0.3, d[2] + 0.45));
+      if (r > 0.5) out.drops.push([cx + d[0] * R * 0.9, Math.min(yb + rb * 0.7 + 48 * seg(u, d[2] + 0.06, d[2] + 0.4), lim - r), r]);
+    }
+    for (var k = -1; k <= 1; k += 2) {
+      var sr = 13 * seg(u, 0.22, 0.36) * (1 - seg(u, 0.56, 0.74)), fall = seg(u, 0.3, 0.7);
+      if (sr > 0.5) out.drops.push([cx + k * R * (0.74 - 0.1 * fall), Math.min(cy + R * 0.5 + 40 * fall, lim - sr), sr]);
+      var tr = 8 * hump(u, 0.4, 0.78);
+      if (tr > 0.5) out.drops.push([cx + k * R * 0.86, Math.min(cy + R * 0.9 + 36 * seg(u, 0.44, 0.8), lim - tr), tr]);
+    }
+    return out;
+  }
+
   // Where a released, quiet scroll should settle: the nearer end, or the end a flick was heading for. end: the
   // collapsed rest position (the sheet against the pinned bar); past it the list scrolls freely.
   function settleTarget(scrollTop, range, velocity) {
@@ -114,7 +144,7 @@
     return scrollTop < range / 2 ? 0 : range;
   }
 
-  var seam = { TUNE: TUNE, melt: melt, morphAt: morphAt, ease: ease, progress: progress, settleTarget: settleTarget, clamp: clamp };
+  var seam = { TUNE: TUNE, melt: melt, meltDisc: meltDisc, morphAt: morphAt, ease: ease, progress: progress, settleTarget: settleTarget, clamp: clamp };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
 
@@ -161,14 +191,24 @@
     goo.used = n;
   }
 
-  /* attach: wire one screen. o = { scroller, bar, barBg?, morphs: [{ el, ph, s1, s0? }], hero, heroIn?, goo?, sheet } */
+  /* attach: wire one screen. o = { scroller, bar, barBg?, morphs, hero, heroIn?, goo?, sheet, disc?, sheetMin? }
+   *   morphs: [{ el, ph, s1 }] a node laid out compact with a placeholder where it sits expanded (a new header), or
+   *           [{ el, to: fn -> { x, y, s, o } }] a node laid out where it already is, moved to its compact place (an
+   *           existing screen's own bar, owner 2026-12-16: "add this effect to existing screens without changing them").
+   *   heroIn: the node or nodes that fade early (the hero's text); { el, still: true } fades without moving.
+   *   disc:   { r: fraction of the goo box's half width } melts a round surface (meltDisc) instead of a card.
+   *   sheetMin: false leaves the next content's height alone (an existing screen that is long enough already). */
   function attach(o) {
     var sc = o.scroller, bar = o.bar, hero = o.hero, sheet = o.sheet;
     if (!sc || !bar || !sheet) return null;
     var S = { range: 0, end: 0, melt: 1, heroTop: 0, barH: 0, p: -1, u: -1, raf: 0, touching: false, idle: 0, stop: null, rm: reduced(),
               trk: G.SMD_SPRING && G.SMD_SPRING.tracker ? G.SMD_SPRING.tracker() : null, goo: null, dead: false, frames: 0 };
-    var morphs = (o.morphs || []).filter(function (m) { return m && m.el && m.ph; });
+    var morphs = (o.morphs || []).filter(function (m) { return m && m.el && (m.ph || m.to); });
     var heroIn = o.heroIn || (hero && hero.querySelector(".lqh-hero-in"));
+    // A fade is a node (fades and lifts) or { el, still: true } (fades only: a node whose own transform must stay, like
+    // a ring's rotated svg).
+    var fades = (!heroIn ? [] : heroIn.length != null ? Array.prototype.slice.call(heroIn) : [heroIn])
+      .map(function (f) { return f && f.el ? f : f ? { el: f } : null; }).filter(function (f) { return f && f.el; });
     var gooHost = o.goo || (hero && hero.querySelector(".lqh-goo"));
     var barBg = o.barBg || bar.querySelector(".lqh-bar-bg");
     sc.classList.add("lqh-on");
@@ -182,6 +222,7 @@
       if (G.getComputedStyle(sc).position === "static") sc.style.position = "relative";   // offsets inside it start at its edge
       var R = bar.offsetParent;
       morphs.forEach(function (m) {
+        if (m.to) { m.t = m.to() || {}; m.el.style.transformOrigin = m.origin || "0 0"; return; }
         var c = off(m.el, R), ph = off(m.ph, R);
         m.dx = ph.x - c.x; m.dy = ph.y - c.y;               // the placeholder's place at scrollTop 0, from the compact place
         m.el.style.transformOrigin = m.origin || "0 0";
@@ -200,15 +241,19 @@
       S.melt = hero ? Math.max(1, shTop - S.heroTop) : 1;
       S.sheetGap = hero ? shTop - (S.heroTop + hero.offsetHeight) : 0;
       // The list must be able to travel the whole range even when it is short.
-      sheet.style.minHeight = Math.ceil(sc.clientHeight - S.barH + 1) + "px";
-      if (gooHost && hero && !S.rm) {
+      if (o.sheetMin !== false) sheet.style.minHeight = Math.ceil(sc.clientHeight - S.barH + 1) + "px";
+      if (o.disc && gooHost && hero) {
+        var gw = gooHost.offsetWidth, gh = gooHost.offsetHeight;
+        S.disc = { cx: gw / 2, cy: gh / 2, R: gw / 2 * (o.disc.r || 1), top: off(gooHost, hero).y, H: gh };
+        if (!S.rm && (!S.goo || S.goo.W !== gw || S.goo.H !== gh || !S.goo.svg.isConnected)) S.goo = buildGoo(gooHost, gw, gh, 1);
+      } else if (gooHost && hero && !S.rm) {
         var W = Math.round(hero.offsetWidth), H = Math.round(hero.offsetHeight), R = 0;
         try { R = parseFloat(G.getComputedStyle(hero).borderTopLeftRadius) || 0; } catch (e) {}
         if (!S.goo || S.goo.W !== W || S.goo.H !== H || S.goo.R !== R || !S.goo.svg.isConnected) { S.goo = buildGoo(gooHost, W, H, R); S.goo.R = R; }
       }
       // A repaint may have reset the classes and inline styles: forget what was written so apply() writes it all again.
       sc.classList.add("lqh-on"); sc.classList.toggle("lqh-rm", S.rm);
-      S.p = S.u = -1; S.pinned = S.gone = S.inert = undefined;
+      S.p = S.u = -1; S.pinned = S.gone = S.inert = S.melting = undefined;
       apply();
     }
 
@@ -220,8 +265,12 @@
       if (p !== S.p) {
         var e = ease(p);
         for (var i = 0; i < morphs.length; i++) {
-          var t = morphAt(morphs[i], e);
-          morphs[i].el.style.transform = "translate3d(" + f2(t.x) + "px," + f2(t.y) + "px,0) scale(" + (Math.round(t.s * 10000) / 10000) + ")";
+          var mi = morphs[i], t;
+          if (mi.t) {
+            t = { x: lerp(0, mi.t.x || 0, e), y: lerp(0, mi.t.y || 0, e), s: lerp(1, mi.t.s == null ? 1 : mi.t.s, e) };
+            if (mi.t.o != null) mi.el.style.opacity = String(f2(lerp(1, mi.t.o, ss(p / 0.6))));
+          } else t = morphAt(mi, e);
+          mi.el.style.transform = "translate3d(" + f2(t.x) + "px," + f2(t.y) + "px,0) scale(" + (Math.round(t.s * 10000) / 10000) + ")";
         }
         if (barBg) barBg.style.opacity = String(f2(ss((p - TUNE.barBgFrom) / (1 - TUNE.barBgFrom))));
         var pinned = p > 0.985;
@@ -232,10 +281,12 @@
         if (S.rm) {
           hero.style.opacity = String(f2(1 - ss(u / 0.7)));
         } else {
-          var m = melt(u, hero.offsetWidth, H, sl);
+          var dk = S.disc, m = dk ? meltDisc(u, dk.cx, dk.cy, dk.R, sl - dk.top, dk.H + TUNE.goo.pad - 2) : melt(u, hero.offsetWidth, H, sl);
           if (S.goo) drawGoo(S.goo, m);
-          if (heroIn) { heroIn.style.opacity = String(f2(m.text.o)); heroIn.style.transform = "translate3d(0," + f2(m.text.y) + "px,0)"; }
+          for (var fi = 0; fi < fades.length; fi++) { var fe = fades[fi]; fe.el.style.opacity = String(f2(m.text.o)); if (!fe.still) fe.el.style.transform = "translate3d(0," + f2(m.text.y) + "px,0)"; }
         }
+        var melting = u > 0;
+        if (melting !== S.melting) { S.melting = melting; hero.classList.toggle("lqh-melt", melting); }
         var gone = u >= 1;
         if (gone !== S.gone) { S.gone = gone; hero.classList.toggle("lqh-gone", gone); }
         var inert = u > TUNE.textFade * 0.6;                     // the card stops taking taps once its text is fading

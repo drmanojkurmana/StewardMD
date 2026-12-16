@@ -1,108 +1,26 @@
-/* StewardMD - liquid-header.css: the melting header (liquid-header.js). Generic lqh-* rules first, then each screen's
- * own layout (PrepNucleus home, prep-lqh.js). Only transform and opacity move; layout never changes while scrolling.
- * The bar is laid out in its COMPACT form; the title and the strip are moved and scaled out to the placeholders in the
- * scroller, so these sizes must agree with prep-lqh.js:
- *   --lqh-ts  title scale in the bar (17 / 30)   --lqh-ss  strip scale in the bar
- *   --lqh-sh  strip height                        --lqh-hh  card height */
+/* StewardMD - liquid-header.css: the melting header (liquid-header.js), ADDED TO A SCREEN AS IT IS.
+ * Owner, 2026-12-16: "add this effect to existing screens without changing them". So nothing here restyles a screen:
+ * no new colour, font, size or layout. These rules only let the top section stay put while the content scrolls over
+ * it, and hand its surface to the goo while it melts. Only transform and opacity move while scrolling. */
 
 /* ---------------- generic ---------------- */
-.lqh-scroll { position: relative; }
-.lqh-bar { --lqh-ts: .567; --lqh-ss: .8; --lqh-sh: 56px; }
-.lqh-bar-bg { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
-.lqh-ph { display: block; pointer-events: none; visibility: hidden; }
-.lqh-hero { position: sticky; z-index: 1; isolation: isolate; contain: layout style; }
-.lqh-goo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* The scroller is its own stacking layer, so the top section can sit UNDER the content that follows it (z-index -1)
+ * without falling behind the screen's background. */
+.lqh-on { isolation: isolate; }
+.lqh-hero { position: sticky; z-index: -1; contain: layout style; }
+.lqh-goo { position: absolute; inset: 0; pointer-events: none; }
 .lqh-goo-svg { position: absolute; transform-origin: 0 0; overflow: visible; pointer-events: none; }
-.lqh-hero-in { position: relative; will-change: transform, opacity; }
-.lqh-sheet { position: relative; z-index: 2; }
 .lqh-gone { visibility: hidden; }
 .lqh-inert { pointer-events: none; }
-/* The goo draws the card once the engine runs; before it does (and with reduced motion) the card is a plain fill. */
-.lqh-on:not(.lqh-rm) .lqh-hero { background: transparent !important; box-shadow: none !important; }
+/* The goo stands in for the surface only while it melts; at rest the screen draws its own surface as always. */
+.lqh-hero:not(.lqh-melt) .lqh-goo { visibility: hidden; }
 .lqh-rm .lqh-goo { display: none; }
 
-/* ---------------- PrepNucleus home ---------------- */
-/* Everything here is PrepNucleus's own style (prep.css tokens): the card is its Prussian "moment" surface (--pn-hero,
- * the same in both themes, like Today's plan's .pl-hero), the figure is amber in the display face, today's day uses
- * the app's selected-state colours, the title keeps the PrepNucleus mark. No colour or font is new. */
-.pn-root .lqh-goo-svg rect, .pn-root .lqh-goo-svg circle { fill: var(--pn-hero); }
-
-/* The bar floats over the scroller in its compact form: one row (title, search, menu, close), the week strip under it. */
-/* !important: prep.css loads after this file and its live-background rules (.pn-tided, .pn-scr) restyle the bar on
- * scroll; here the bar's backdrop is the .lqh-bar-bg layer, which only changes opacity. */
-.pn-root > .pn-bar.lqh-bar {
-  position: absolute !important; top: 0; left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); z-index: 6 !important;
-  flex-wrap: wrap; row-gap: 2px; pointer-events: none;
-  background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: none !important;
-}
-.pn-root > .pn-bar.lqh-bar .pn-ib { pointer-events: auto; position: relative; z-index: 1; }
-.pn-root > .pn-bar.lqh-bar.lqh-pinned { pointer-events: auto; }
-.pn-root .lqh-bar .lqh-bar-bg { background: color-mix(in srgb, var(--pn-bg) 94%, transparent); box-shadow: 0 .5px 0 rgba(19, 32, 61, .14); }
-body.dark .pn-root .lqh-bar .lqh-bar-bg { box-shadow: 0 .5px 0 rgba(255, 255, 255, .08); }
-/* The title is laid out at its large size and scaled down to the bar, so it is never blown up (no blur). The box
- * still takes its large height, so a negative margin hands the difference back. */
-.pn-root .lqh-bar .pn-t { position: relative; z-index: 1; }
-.pn-root .lqh-bar .pn-t h1 {
-  display: flex; font-family: var(--pn-disp); font-size: 30px !important; line-height: 36px !important; letter-spacing: -.024em !important; font-weight: 700 !important;
-  width: calc(100% / var(--lqh-ts)); margin-bottom: calc(36px * (var(--lqh-ts) - 1));
-  will-change: transform; backface-visibility: hidden;
-}
-.pn-root .lqh-bar .pn-t h1 .pn-bar-logo { width: 42px; height: 42px; margin: -3px 0; }   /* 42 x the title scale = the bar's usual 24 px mark; the margin keeps the row 36 px */
-.pn-root .lqh-bar .pn-t h1 { gap: 10px; }
-.pn-root .lqh-bar .pn-t p { will-change: transform; }
-.pn-root .lqh-strip-row { flex: 0 0 100%; order: 9; padding: 0 4px; margin-bottom: calc(var(--lqh-sh) * (var(--lqh-ss) - 1) + 4px); }
-.pn-root .lqh-strip { max-width: 720px; margin: 0 auto; height: var(--lqh-sh); display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-  pointer-events: none; will-change: transform; }
-.pn-root .lqh-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--pn-r-lg);
-  background: var(--pn-card); border: 1px solid var(--pn-card-edge, var(--pn-edge)); box-shadow: var(--pn-elev); color: var(--pn-text); position: relative; }
-.pn-root .lqh-day small { font-size: 11px; font-weight: 600; color: var(--pn-mut); letter-spacing: .02em; }
-.pn-root .lqh-day b { font-family: var(--pn-disp); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.pn-root .lqh-day i { position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 2px; background: transparent; }
-.pn-root .lqh-day.did i { background: var(--pn-c-amber-lo); }
-.pn-root .lqh-day.on { background: var(--pn-sel-bg); color: var(--pn-sel-ink); border-color: var(--pn-sel-edge, transparent); box-shadow: none; }
-.pn-root .lqh-day.on small { color: inherit; opacity: .72; }
-.pn-root .lqh-day.on.did i { background: var(--pn-c-amber); }
-.pn-root .lqh-day.fut { opacity: .55; }
-
-/* The scroller: placeholders where the title, the subtitle and the strip sit when the header is large, the card, then
- * the sheet with the whole home list. The bar's top row (52px + safe area) is kept clear above the large title. */
-.pn-root > .pn-body.lqh-scroll { padding-bottom: 0; padding-top: 0; }
-.pn-root .lqh-scroll > .lqh-head { padding-top: calc(52px + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; gap: 4px; }
-.pn-root .lqh-scroll > .lqh-head > .lqh-ph-t { height: 36px; width: 64%; margin-left: 4px; }
-.pn-root .lqh-scroll > .lqh-head > .lqh-ph-s { height: 18px; width: 50%; margin-left: 4px; }
-.pn-root .lqh-scroll > .lqh-head > .lqh-ph-strip { height: 56px; width: 100%; margin-top: 8px; }
-.pn-root .lqh-scroll > .lqh-hero {
-  min-height: 132px; box-sizing: border-box; border-radius: var(--pn-r-hero, 20px); padding: 18px 18px 14px; margin-top: 2px;
-  background: var(--pn-hero); color: var(--pn-hero-ink); box-shadow: var(--pn-sh-hero); cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-/* The goo is the card's fill while it runs, so the card's own shadow goes with its background (generic rule above). */
-.pn-root .lqh-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; row-gap: 12px; }
-.pn-root .lqh-hs { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.pn-root .lqh-hero .pl-num.lqh-word { font-size: 34px; letter-spacing: -.035em; }
-.pn-root .lqh-hero .pl-hl { margin-top: 0; }
-.pn-root .lqh-hero .pl-hl small { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.pn-root .lqh-ring { position: relative; width: 64px; height: 64px; display: inline-flex; align-items: center; justify-content: center; }
-.pn-root .lqh-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.pn-root .lqh-ring circle { fill: none; stroke-width: 6; }
-.pn-root .lqh-ring .rt { stroke: var(--pn-hero-line); }
-.pn-root .lqh-ring .rv { stroke: var(--pn-hero-acc); stroke-linecap: round; }
-.pn-root .lqh-mark { width: 28px; height: 28px; object-fit: contain; }
-.pn-root .lqh-hero:active .lqh-hero-in { opacity: .85; }
-.pn-root .lqh-hero:focus-visible { outline: 2px solid var(--pn-c-amber); outline-offset: 2px; }
-
-/* The sheet: full width, rounded top, the page colour, a soft shadow so its edge reads against the card. It carries
- * the body's spacing and bottom padding (the body's own is cleared above). It also carries the class pn-home, so the
- * home's ".pn-home > X" rules (prep.css grid tiles and strip, prep-focus.css, prep-play) still reach its rows; the
- * longer selector beats prep.css's 1040 px cap on wide screens, which would otherwise catch the sheet itself. */
-.pn-root .lqh-scroll > .lqh-sheet, .pn-root .pn-body.lqh-scroll > .lqh-sheet.pn-home {
-  max-width: none; margin: 4px -16px 0; padding: 18px 16px calc(36px + env(safe-area-inset-bottom, 0px));
-  background: var(--pn-bg); border-radius: var(--pn-r-xl) var(--pn-r-xl) 0 0; box-shadow: var(--pn-sh-sheet);
-  display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;
-}
-.pn-root .lqh-scroll > .lqh-sheet > * { max-width: 720px; width: 100%; margin-left: auto; margin-right: auto; flex: 0 0 auto; box-sizing: border-box; }
-.pn-root .lqh-scroll > .lqh-sheet::before { content: ""; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px;
-  border-radius: 2px; background: var(--pn-s2); opacity: .9; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pn-root .lqh-hero-in { will-change: auto; }
-}
+/* ---------------- PrepNucleus home (prep-lqh.js) ---------------- */
+/* The surface that melts is the progress ring's own frosted disc (prep.css .pl-orb .pl-ring .rt: the card colour at 55%).
+ * The goo is drawn in that same colour at that same strength, and takes over from the disc while it melts. */
+.pn-root .pl-ring > .lqh-goo { z-index: 0; }
+.pn-root .pl-ring > .lqh-goo .lqh-goo-svg { opacity: .55; }
+.pn-root .pl-ring > .lqh-goo circle, .pn-root .pl-ring > .lqh-goo rect { fill: var(--pn-card); }
+.pn-root .lqh-melt .pl-orb .pl-ring .rt { fill: transparent; }
+.pn-root .lqh-hero .pl-ring > svg:not(.lqh-goo-svg), .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs { will-change: opacity; }

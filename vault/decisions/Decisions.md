@@ -13051,6 +13051,10 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
   first on the sheet.
 - Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
 
 ## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
 - Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
