@@ -145,9 +145,12 @@
   // nearer the middle. Taps are scored on where the lesion is drawn (lesionPoint), so picture and score agree.
   function placeLesion(fr, ls, tq, cx, cy, R) {
     var lx = fr.les ? fr.les[0] : 0.5, ly = fr.les ? fr.les[1] : 0.5, co = Math.cos(tq), si = Math.sin(tq);
-    var S = R * 2.15 * (1 + 0.1 * ls.grow), qx = ls.qx, qy = ls.qy;
+    // The real look's octagon reaches 1.17 R at its corners (endolab-render viewPath), the plain circle 1.02 R:
+    // the turned square must cover that, or a corner of the view shows through as a dark wedge.
+    var oct = !!(G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn()), Rc = R * (oct ? 1.17 : 1.02);
+    var S = Math.max(R * 2.15 * (1 + 0.1 * ls.grow), 2 * Rc + R * 0.04), qx = ls.qx, qy = ls.qy;
     var ox = (0.5 - lx) * S, oy = (0.5 - ly) * S, icx = qx + ox * co - oy * si, icy = qy + ox * si + oy * co;
-    var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy)), lim = Math.max(0, S / 2 - R * 1.02);
+    var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy)), lim = Math.max(0, S / 2 - Rc);
     if (d > lim && d > 0) { var k = lim / d; qx -= (icx - cx) * (1 - k); qy -= (icy - cy) * (1 - k); }
     return { x: qx, y: qy, lx: lx, ly: ly, S: S, r: (fr.r || 0.08) * S };
   }
