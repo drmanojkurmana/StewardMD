@@ -94,6 +94,7 @@ const call = (method, params = {}) => new Promise((resolve) => {
 });
 const ev = async (expression, awaitPromise = false) => {
   const r = await call('Runtime.evaluate', { expression: `(() => { try { return (${expression}); } catch (e) { return { __evalErr: String(e) }; } })()`, returnByValue: true, awaitPromise });
+  if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 400));
   const v = r.result?.result?.value;
   if (v && typeof v === 'object' && v.__evalErr) throw new Error(v.__evalErr);
   return v;
@@ -224,7 +225,7 @@ const CHECKER = String.raw`window.__uiAudit = function () {
     if (im.complete && im.naturalWidth === 0 && src && src.indexOf(location.origin) === 0) add('brokenimg', src.replace(location.origin, ''));
   });
   return { root: label(root).slice(0, 80), issues: out };
-};`;
+}`;
 
 const report = { size: SIZE_NAME, theme: DARK ? 'dark' : 'light', width: SIZE.width, height: SIZE.height, screens: [] };
 
