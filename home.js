@@ -6723,15 +6723,17 @@ body.dark .maik-b.ai{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .maik-figs.one .maik-fig img{height:260px}
 .maik-fig-cap{display:block;padding:7px 9px;font:500 11.5px/1.35 'Inter';color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--mk-bd)}
 .maik-fig-cap b{color:var(--mk-teal);font-weight:700}
-.maik-rfig{flex:0 0 auto;width:min(320px,86%);min-height:44px;display:block;text-align:left;padding:0;cursor:zoom-in;color:inherit;border:1px solid var(--mk-bd);border-radius:12px;overflow:hidden;background:var(--panel,#fff);transition:transform .12s ease,border-color .15s ease}
+.maik-rfig{margin:0;flex:0 0 auto;width:min(320px,86%);min-height:44px;display:flex;flex-direction:column;text-align:left;padding:0;cursor:zoom-in;color:inherit;border:1px solid var(--mk-bd);border-radius:12px;overflow:hidden;background:var(--panel,#fff);transition:transform .12s ease,border-color .15s ease}
 .maik-rfig:active{transform:scale(.985)}
-.maik-rfig:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}
+.maik-rfig-btn{display:block;width:100%;min-height:44px;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left}
+.maik-rfig-btn:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:-2px}
 .maik-figs.one .maik-rfig{width:100%}
 .maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .maik-figs.one .maik-rfig-img{height:220px}
-.maik-rfig-body{display:block;padding:9px 11px;border-top:1px solid var(--mk-bd)}
-.maik-rfig-t{display:block;font:600 12.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin-bottom:3px}
-.maik-rfig-fact{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:450 11.5px/1.4 'Inter',system-ui,sans-serif;color:var(--mk-mut)}
+.maik-rfig-body{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-top:1px solid var(--mk-bd)}
+.maik-rfig-t{display:block;font:600 13.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin:0}
+.maik-rfig-fact{display:block;font:450 13px/1.45 'Inter',system-ui,sans-serif;color:var(--mk-ink);opacity:.88}
+.maik-rfig-cr{display:block;font:500 12px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-mut);opacity:1}
 body.dark .maik-rfig,body.v3-dark #maikSheet .maik-rfig{background:var(--mk-soft)}
 body.dark .maik-rfig-img,body.v3-dark #maikSheet .maik-rfig-img{background:#0f172a}
 /* full-size viewer */
@@ -8492,10 +8494,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var fullImg = (isBank && window.KBFigure && KBFigure.apiUrl) ? KBFigure.apiUrl(img) : img;
       var imgAttrs = (isBank && window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(fullImg) : ('src="' + maikEscH(fullImg) + '" draggable="false"');
       var ov = document.createElement("div"); ov.className = "maik-lb";
+      var lbFoot = isBank
+        ? ((window.KBFigure && window.KBFigure.redrawCaptionHtml)
+            ? window.KBFigure.redrawCaptionHtml({ c: title || "" }, { showTitle: false, captionClass: "maik-lb-foot" })
+            : ('<figcaption class="smd-rfig-cap maik-lb-foot"><span class="smd-rfig-leg">' + maikEscH(title || "") + '</span><span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>'))
+        : ('<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>');
       ov.innerHTML = '<div class="maik-lb-bar"><span class="maik-lb-src">' + maikEscH(site || "") + '</span>' +
         '<button type="button" class="maik-lb-x" aria-label="Close">✕</button></div>' +
         '<div class="maik-lb-wrap"><img ' + imgAttrs + ' alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer" draggable="false"></div>' +
-        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page && !isBank ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>';
+        lbFoot;
       function close() { try { ov.remove(); document.body.classList.remove("maik-lb-on"); } catch (e) {} }
       ov.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       ov.addEventListener("click", function (e) {
@@ -8603,12 +8610,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var imgAttrs = (!rmOff && window.KBFigure && window.KBFigure.imgAttrs)
             ? window.KBFigure.imgAttrs(url)
             : ('src="' + maikEscH(url) + '"');
-          return '<button type="button" class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '" aria-label="View figure: ' + maikEscH(f.t) + '">' +
-            '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" draggable="false" loading="lazy" decoding="async">' +
-            '<span class="maik-rfig-body">' +
-              '<span class="maik-rfig-t">' + maikEscH(f.t) + '</span>' +
-              (f.c ? '<span class="maik-rfig-fact">' + maikEscH(f.c) + '</span>' : '') +
-            '</span></button>';
+          var capHtml = (window.KBFigure && window.KBFigure.redrawCaptionHtml)
+            ? window.KBFigure.redrawCaptionHtml(f, { captionClass: "maik-rfig-body", titleClass: "maik-rfig-t", legendClass: "maik-rfig-fact", creditClass: "maik-rfig-cr" })
+            : ('<figcaption class="smd-rfig-cap maik-rfig-body"><b class="smd-rfig-t maik-rfig-t">' + maikEscH(f.t) + '</b>' +
+              '<span class="smd-rfig-leg maik-rfig-fact">' + maikEscH(f.c || f.t || "") + '</span>' +
+              '<span class="smd-rfig-cr maik-rfig-cr">Credits: StewardMD Original</span></figcaption>');
+          return '<figure class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '">' +
+            '<button type="button" class="maik-rfig-btn" aria-label="View figure: ' + maikEscH(f.t) + '">' +
+              '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" draggable="false" loading="lazy" decoding="async">' +
+            '</button>' + capHtml + '</figure>';
         }).join("");
         if (!cards) return;
         var strip = document.createElement("div");
@@ -10698,7 +10708,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               if (window.SMD_IMGLIB && SMD_IMGLIB.openList) SMD_IMGLIB.openList(rlist, ridx);
               else {
                 var rfItem = rlist[ridx] || rlist[0];
-                maikFigLightbox(rfItem.s, "", "StewardMD", (rfItem.t || "") + (rfItem.c ? " - " + rfItem.c : ""));
+                maikFigLightbox(rfItem.s, "", "Credits: StewardMD Original", rfItem.c || rfItem.t || "");
               }
             }
           } catch (e) {}

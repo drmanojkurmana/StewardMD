@@ -106,7 +106,7 @@
       if (!slot.isConnected || !d || !d.atlases || !d.figures) return;
       var ids = (cat && d.atlases[kind + ":" + cat]) || d.atlases[kind];
       if (!ids || !ids.length) return;
-      var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 2);
+      var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 6);
       if (!figs.length) return;
       slot.innerHTML = '<h2 class="pn-sec">Redrawn reference figures</h2>' + host.redrawFigsHtml(figs, "il-rzoom", "pn-il-rcard");
       if (host.wireRedrawImgs) host.wireRedrawImgs(slot);

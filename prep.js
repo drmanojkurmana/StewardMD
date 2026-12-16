@@ -2944,22 +2944,26 @@
   function redrawFigsHtml(figs, actName, extraCls) {
     if (!figs || !figs.length) return "";
     var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
-    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 2).map(function (f) {
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 6).map(function (f) {
       var u = redrawSrcUrl(f.s), ar = Number(f.ar);
       var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
       var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var leg = f.c || f.t || "";
       var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      var zoomHint = '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>";
+      var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+        ? G.KBFigure.redrawCaptionHtml(f, { titleClass: "pn-rfig-t", legendClass: "pn-rfig-c", creditClass: "pn-rfig-cr", extraHtml: zoomHint })
+        : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t pn-rfig-t">' + esc(f.t) + "</b>" +
+          (leg ? '<span class="smd-rfig-leg pn-rfig-c">' + esc(leg) + "</span>" : "") +
+          '<span class="smd-rfig-cr pn-rfig-cr">Credits: StewardMD Original</span>' + zoomHint + "</figcaption>");
       return '<figure class="pn-vfig pn-rfig' + cls + '">' +
-        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" data-leg="' + esc(leg) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
         '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
-        '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
-        (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
-        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>" +
-        attribLine({ cr: f.o || "StewardMD redrawn figure" }) + "</figcaption></figure>";
+        figCap + "</figure>";
     }).join("") + "</div>";
   }
   function rankFigsByText(figs, text) {
-    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 2) : [];
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 6) : [];
     var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
     for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
     var scored = figs.map(function (f, idx) {
@@ -2968,7 +2972,7 @@
       return { f: f, sc: sc, idx: idx };
     });
     scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
-    return scored.slice(0, 2).map(function (x) { return x.f; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
   }
   function wireRedrawImgs(scope) {
     if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
@@ -2983,8 +2987,9 @@
     var src = redrawSrcUrl(raw);
     if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
     var cap = btn.getAttribute("data-cap") || "";
+    var leg = btn.getAttribute("data-leg") || cap;
     var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
-    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: btn });
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: btn });
     var fig = null;
     if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
     if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
@@ -3044,7 +3049,7 @@
       scored.push({ f: f, sc: best + titleWs.length * 3 });
     }
     scored.sort(function (a, b) { return b.sc - a.sc; });
-    return scored.slice(0, 2).map(function (x) { return x.f; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
   }
   function mcqRedrawFigs(mid, hint, kbId, isPyq) {
     if (!rfData || !rfData.figures) return [];

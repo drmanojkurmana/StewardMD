@@ -38,6 +38,11 @@
     table: "Table",
     flowchart: "Flowchart",
     anatomy: "Anatomy",
+    procedure: "Procedure",
+    clinical_photo: "Clinical photo",
+    photo: "Clinical photo",
+    microscopy: "Clinical photo",
+    ecg_tracing: "Clinical photo",
     other: "Figure"
   };
 
@@ -129,8 +134,8 @@
       ri: String(it.id || ""),
       rn: String(it.t || it.title || ""),
       tg: tags,
-      cr: "StewardMD",
-      li: "StewardMD redrawn figure",
+      cr: "StewardMD original",
+      li: "StewardMD original",
       lk: "redraw",
       rf: 1
     };
@@ -314,10 +319,25 @@
       }
 
       return denseP.then(function (denseHits) {
-        var hits = fuse(bmHits, denseHits, opt);
-        var out = [], i;
-        for (i = 0; i < hits.length; i++) {
-          var item = viewerItem(ctx.items[hits[i].idx]);
+        var lim = (typeof opt.max === "number" && opt.max >= 0) ? opt.max : MAX_RESULTS;
+        var fuseOpt = {}, fk;
+        for (fk in opt) if (Object.prototype.hasOwnProperty.call(opt, fk)) fuseOpt[fk] = opt[fk];
+        fuseOpt.max = lim > 0 ? Math.max(lim * 3, 8) : 0;
+        var hits = fuse(bmHits, denseHits, fuseOpt);
+        var out = [], seen = {}, i;
+        for (i = 0; i < hits.length && out.length < lim; i++) {
+          var raw = ctx.items[hits[i].idx];
+          if (!raw) continue;
+          var rawId = String(raw.id || "");
+          var baseId = rawId.replace(/-(?:v2|g)$/, "");
+          if (seen[baseId]) continue;
+          seen[baseId] = true;
+          if (!/-v2$/.test(rawId) && (baseId + "-v2") in ctx.idToIdx) {
+            raw = ctx.items[ctx.idToIdx[baseId + "-v2"]] || raw;
+          } else if (/-g$/.test(rawId) && (baseId in ctx.idToIdx)) {
+            raw = ctx.items[ctx.idToIdx[baseId]] || raw;
+          }
+          var item = viewerItem(raw);
           if (item) {
             item._score = hits[i].rrf;
             item._bm = hits[i].bm;

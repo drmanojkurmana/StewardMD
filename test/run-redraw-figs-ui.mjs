@@ -3,7 +3,8 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,327) when off vs 17,239 when on
+ *   - Image Library shows base count (15,330) when off vs 20,712 when on
+ *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
  */
@@ -111,9 +112,53 @@ async function assertAntiSave(page, containerSel, imgSel, label) {
   ok(res.ok, `${label}: anti-save (${res.ok ? res.count + " img(s), touch-callout:none, user-select:none, draggable=false, contextmenu prevented, no save/share" : res.reason})`);
 }
 
+async function assertLegendCredit(page, figSel, imgSel, label, opts = {}) {
+  const res = await page.evaluate(({ fSel, iSel, checkAbove }) => {
+    const fig = document.querySelector(fSel);
+    if (!fig) return { ok: false, reason: "missing figure " + fSel };
+    const im = fig.querySelector(iSel);
+    if (!im) return { ok: false, reason: "missing image " + iSel + " inside " + fSel };
+    const cap = fig.querySelector("figcaption");
+    if (!cap) return { ok: false, reason: "missing figcaption inside " + fSel };
+    const legEl = cap.querySelector(".smd-rfig-leg");
+    if (!legEl) return { ok: false, reason: "missing .smd-rfig-leg inside figcaption" };
+    const legText = (legEl.textContent || "").replace(/\s+/g, " ").trim();
+    if (legText.length < 5) return { ok: false, reason: "legend text too short: " + JSON.stringify(legText) };
+    if (/[\u2013\u2014]/.test(legText)) return { ok: false, reason: "legend contains em/en dash: " + legText };
+    const crEl = cap.querySelector(".smd-attrib");
+    if (!crEl) return { ok: false, reason: "missing (i) credit line inside figcaption" };
+    const crText = (crEl.textContent || "").replace(/\s+/g, " ").trim();
+    if (crText !== "Image attribution and license" || !/StewardMD original/i.test(crEl.getAttribute("data-smd-attrib")) || /Credits: StewardMD/i.test(cap.textContent)) {
+      return { ok: false, reason: `credit text mismatch: ${JSON.stringify(crText)}` };
+    }
+    const legCs = getComputedStyle(legEl);
+    const crCs = getComputedStyle(crEl);
+    const legPx = parseFloat(legCs.fontSize) || 0;
+    if (legPx < 12.5 || legPx > 15) {
+      return { ok: false, reason: `legend font-size ${legPx}px outside 13..14px range` };
+    }
+    if (legCs.visibility === "hidden" || legCs.display === "none" || crCs.visibility === "hidden" || crCs.display === "none") {
+      return { ok: false, reason: "legend or credit is hidden" };
+    }
+    if (checkAbove) {
+      const imR = im.getBoundingClientRect();
+      const capR = cap.getBoundingClientRect();
+      if (capR.top < imR.bottom - 6) {
+        return { ok: false, reason: `figcaption top (${capR.top.toFixed(1)}) above img bottom (${imR.bottom.toFixed(1)})` };
+      }
+    }
+    return { ok: true, legLen: legText.length, legPx };
+  }, { fSel: figSel, iSel: imgSel, checkAbove: opts.checkAbove !== false });
+  ok(res.ok, `${label}: legend + credit (${res.ok ? `len=${res.legLen}, ${res.legPx}px, credit behind (i)` : res.reason})`);
+}
+
 const BANK_CLIENT_STUB = `
   window.PREP_BANK_CLIENT = {
     ensureSession: function () { return Promise.resolve(true); },
+    getSession: function () { return Promise.resolve({ sessionId: "s1" }); },
+    mediaHosts: function () { return [String(window.SMD_API_BASE || "")]; },
+    mediaHostFailed: function () {},
+    clearSession: function () {},
     signImageUrl: function (u) { return u; },
     isGatedPath: function (p) { return !/^(?:health|status)/.test(String(p || "")); }
   };
@@ -268,7 +313,7 @@ try {
     page.on("pageerror", (e) => errs.push(String((e && e.message) || e)));
     page.on("request", (req) => {
       const u = req.url();
-      if (/maik-figs-(data|vec)|redraw-figures-links|-redraw\.json|figs-redraw/.test(u)) fetched.push(u);
+      if (/maik-figs-(data|vec)|redraw-figures-links|-redraw(?:-\d+)?\.json|figs-redraw/.test(u)) fetched.push(u);
     });
 
     await page.goto(BASE + "?redrawfigs=0&prep=1", { waitUntil: "load" });
@@ -302,13 +347,13 @@ try {
     await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
 
     // Phase 1 Flag OFF checks: KB disease, Protocol, Neo
-    await page.evaluate(() => { try { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); } catch (e) {} });
+    await page.evaluate(() => { try { window.DX && DX.openRef("copd_exac_ni", { standalone: true }); } catch (e) {} });
     await sleep(400);
     ok(await page.evaluate(() => document.querySelectorAll(".kbr-redraw-fig").length === 0),
       "flag OFF: Knowledge Library renders zero .kbr-redraw-fig");
     await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); } catch (e) {} });
 
-    await page.evaluate(() => { try { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); } catch (e) {} });
+    await page.evaluate(() => { try { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-asthma-adult" }); } catch (e) {} });
     await sleep(400);
     ok(await page.evaluate(() => document.querySelectorAll(".kbp-redraw-fig").length === 0),
       "flag OFF: Clinical Protocol renders zero .kbp-redraw-fig");
@@ -322,9 +367,9 @@ try {
 
     await page.evaluate(() => SMD_IMGLIB.open());
     await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-    await page.waitForFunction(() => /15,327/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-    ok(await page.evaluate(() => /15,327/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
-      "flag OFF: Image Library shows base count (15,327) without Redrawn figures");
+    await page.waitForFunction(() => /15,330/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+    ok(await page.evaluate(() => /15,330/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
+      "flag OFF: Image Library shows base count (15,330) without Redrawn figures");
     await page.evaluate(() => SMD_IMGLIB.close());
 
     ok(fetched.length === 0, "flag OFF: zero redraw data/image network requests (" + JSON.stringify(fetched) + ")");
@@ -376,6 +421,7 @@ try {
     });
     ok(/Seldinger/i.test(maikInfo.title) && maikInfo.fact.length > 20 && maikInfo.w > 100 && maikInfo.btnH >= 44 && !maikInfo.overflow,
       `${theme}: MaiK renders Seldinger figure + fact (${maikInfo.w}x${maikInfo.h}, no overflow)`);
+    await assertLegendCredit(page, "#maikBody .maik-rfigs .maik-rfig", ".maik-rfig-img", `${theme}: MaiK thumbnail`);
     await assertAntiSave(page, "#maikBody .maik-rfigs", ".maik-rfig-img", `${theme}: MaiK thumbnail`);
 
     // Open full-screen viewer from MaiK thumbnail
@@ -391,7 +437,7 @@ try {
       cap: (document.querySelector("#smdImgLib .igl-vcap") || {}).textContent || "",
       w: document.querySelector("#smdImgLib .igl-vimg").naturalWidth,
     }));
-    ok(viewerInfo.open && viewerInfo.w > 100 && /StewardMD/i.test(viewerInfo.credit) && viewerInfo.cap.length > 10,
+    ok(viewerInfo.open && viewerInfo.w > 100 && /StewardMD original/i.test(viewerInfo.credit) && viewerInfo.cap.length > 10,
       `${theme}: tapping MaiK thumbnail opens #smdImgLib viewer (${viewerInfo.credit})`);
     await assertAntiSave(page, "#smdImgLib .igl-viewer", ".igl-vimg", `${theme}: #smdImgLib viewer`);
     await page.evaluate(() => SMD_IMGLIB.back());
@@ -402,6 +448,7 @@ try {
     // 2b. PrepNucleus lesson (med-acs step 6)
     const stepCounts = await openMedAcsLessonStep6(page);
     ok(stepCounts[5] >= 1, `${theme}: PrepNucleus med-acs step 6 shows linked figure (${JSON.stringify(stepCounts)})`);
+    await page.evaluate(() => { const f = document.querySelector("#smdPrep .pn-rfig"); if (f) f.scrollIntoView(); });
     await page.waitForFunction(() => {
       const img = document.querySelector("#smdPrep .pn-rfig-img");
       return !!(img && img.complete && img.naturalWidth > 100);
@@ -424,6 +471,7 @@ try {
     const darkTokenOk = theme === "light" || pnInfo.bg === "rgb(13, 29, 35)";
     ok(/Acute Coronary Syndrome/i.test(pnInfo.title) && pnInfo.w > 100 && pnInfo.btnH >= 44 && !pnInfo.overflow && darkTokenOk,
       `${theme}: PrepNucleus figure loads (${pnInfo.w}x${pnInfo.h}, bg=${pnInfo.bg})`);
+    await assertLegendCredit(page, "#smdPrep .pn-rfig", ".pn-rfig-img", `${theme}: PrepNucleus lesson figure`);
     await assertAntiSave(page, "#smdPrep .pn-rfig", ".pn-rfig-img", `${theme}: PrepNucleus lesson figure`);
 
     // Tap to zoom inside PrepNucleus
@@ -434,6 +482,7 @@ try {
       return !!(im && im.complete && im.naturalWidth > 100);
     }, null, { timeout: 8000 });
     ok(await page.evaluate(() => !!document.querySelector(".pv img") && PREP_VIEWER.isOpen()), `${theme}: PrepNucleus zoom viewer opens with real WebP`);
+    await assertLegendCredit(page, ".pv", ".pv-img", `${theme}: PREP_VIEWER zoom`, { checkAbove: false });
     await assertAntiSave(page, ".pv", ".pv-img", `${theme}: PREP_VIEWER zoom`);
     await page.evaluate(() => { PREP_VIEWER.close(); });
     await page.evaluate(() => { try { PREP.close(); } catch (e) {} });
@@ -454,6 +503,7 @@ try {
       const im = document.querySelector("#clinixScroll .cx-redraw-img");
       return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
     }), `${theme}: CliniX copd pathway renders linked redrawn figure`);
+    await assertLegendCredit(page, "#clinixScroll .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX pathway figure`);
     await assertAntiSave(page, "#clinixScroll .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX pathway figure`);
     await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
 
@@ -461,16 +511,40 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /17,239/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /17,239/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 17,239 total with flag ON`);
+      await page.waitForFunction(() => /20,712/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /20,712/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 20,712 total with flag ON`);
+
+      // Image Library Procedure filter renders animated procedure figure
+      await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');
+      await page.waitForSelector('#smdImgLib .igl-chip[data-k="kind"][data-v="Procedure"]', { timeout: 10000 });
+      await page.click('#smdImgLib .igl-chip[data-k="kind"][data-v="Procedure"]');
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdImgLib .igl-grid .igl-card img");
+        return !!(im && im.complete && im.naturalWidth === 800 && im.naturalHeight === 450);
+      }, null, { timeout: 12000 });
+      const procInfo = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll("#smdImgLib .igl-grid .igl-card"));
+        const im = cards[0] && cards[0].querySelector("img");
+        return {
+          countText: (document.querySelector("#smdImgLib .igl-count") || {}).textContent || "",
+          cards: cards.length,
+          src: im ? (im.getAttribute("data-kb-src") || im.getAttribute("src") || "") : "",
+          w: im ? im.naturalWidth : 0,
+          h: im ? im.naturalHeight : 0,
+        };
+      });
+      ok(procInfo.cards === 3 && /3 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
+        `${theme}: Image Library Procedure filter renders animated procedure WebP (${procInfo.cards} cards, ${procInfo.w}x${procInfo.h})`);
+      await assertAntiSave(page, "#smdImgLib .igl-grid", ".igl-card img", `${theme}: Image Library Procedure card`);
+
       await page.evaluate(() => SMD_IMGLIB.close());
     }
 
-    // 2e. Phase 1 surfaces (light pass): KB disease, Clinical Protocol, CliniX OSCE station, Prep ECG atlas, Neo Bili, Tokós & Ophthalmós Learn
-    if (theme === "light") {
+    // 2e. Phase 1 & 4b surfaces (light & dark): KB disease, Clinical Protocol, CliniX OSCE station, CliniX skill, Prep ECG atlas, Neo Bili, Ophthalmós, Narkē, Tokós
+    {
       // Knowledge Library disease
-      await page.evaluate(() => { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); });
+      await page.evaluate(() => { window.DX && DX.openRef("copd_exac_ni", { standalone: true }); });
       await page.waitForSelector(".kbr-redraw-fig img", { state: "attached", timeout: 12000 });
       await page.evaluate(() => { const f = document.querySelector(".kbr-redraw-fig"); if (f) f.scrollIntoView(); });
       await page.waitForFunction(() => {
@@ -480,12 +554,13 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector(".kbr-redraw-fig img");
         return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
-      }), "light: Knowledge Library COPD_EXACERBATION renders .kbr-redraw-fig WebP");
-      await assertAntiSave(page, ".kbr-redraw-fig", "img.kbr-media", "light: Knowledge Library figure");
+      }), `${theme}: Knowledge Library copd_exac_ni renders .kbr-redraw-fig WebP`);
+      await assertLegendCredit(page, ".kbr-redraw-fig", "img.kbr-media", `${theme}: Knowledge Library figure`);
+      await assertAntiSave(page, ".kbr-redraw-fig", "img.kbr-media", `${theme}: Knowledge Library figure`);
       await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); var r = document.getElementById("dxOverlay"); if (r) r.classList.remove("on", "dx-reference-mode"); document.body.classList.remove("dx-lock"); } catch (e) {} });
 
-      // Clinical Protocol (Orthopaedics: Acute Compartment Syndrome)
-      await page.evaluate(() => { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); });
+      // Clinical Protocol (Respiratory: Acute Asthma in Adults)
+      await page.evaluate(() => { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-asthma-adult" }); });
       await page.waitForSelector(".kbp-redraw-fig img", { state: "attached", timeout: 12000 });
       await page.evaluate(() => { const f = document.querySelector(".kbp-redraw-fig"); if (f) f.scrollIntoView(); });
       await page.waitForFunction(() => {
@@ -495,19 +570,20 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector(".kbp-redraw-fig img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: Clinical Protocol acute-compartment-syndrome renders .kbp-redraw-fig WebP");
-      await assertAntiSave(page, ".kbp-redraw-fig", "img.kbp-diagram-img", "light: Clinical Protocol figure");
+      }), `${theme}: Clinical Protocol acute-asthma-adult renders .kbp-redraw-fig WebP`);
+      await assertLegendCredit(page, ".kbp-redraw-fig", "img.kbp-diagram-img", `${theme}: Clinical Protocol figure`);
+      await assertAntiSave(page, ".kbp-redraw-fig", "img.kbp-diagram-img", `${theme}: Clinical Protocol figure`);
       await page.evaluate(() => { try { document.querySelectorAll(".sb-ov").forEach((el) => el.removeAttribute("open")); var r = document.getElementById("sbref"); if (r) { r.classList.remove("on"); r.hidden = true; } } catch (e) {} });
 
-      // CliniX OSCE station intro (osce.rhd.history) + Skill lesson (skill.approach.hygiene)
+      // CliniX OSCE station intro (osce.caesarean.surgical_steps_complications) + Skill lesson (skill.approach.hygiene)
       await page.evaluate(() => {
         window.CLINIX && CLINIX.open();
         if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); }
       });
       await page.waitForFunction(() => !!(window.SMD_CLINIX_SCREENS), null, { timeout: 15000 });
-      await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("rheumatic-heart-disease"));
-      await page.waitForSelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]', { timeout: 10000 });
-      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]').click());
+      await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("caesarean-section"));
+      await page.waitForSelector('#clinixScroll [data-act="cx-station"][data-id="osce.caesarean.surgical_steps_complications"]', { timeout: 10000 });
+      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-station"][data-id="osce.caesarean.surgical_steps_complications"]').click());
       await page.waitForSelector("#clinixScroll .cx-station .cx-redraw-fig", { timeout: 12000 });
       await page.waitForFunction(() => {
         const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
@@ -516,8 +592,9 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: CliniX OSCE station osce.rhd.history renders .cx-redraw-fig WebP");
-      await assertAntiSave(page, "#clinixScroll .cx-station .cx-redraw-fig", ".cx-redraw-img", "light: CliniX OSCE figure");
+      }), `${theme}: CliniX OSCE station osce.caesarean.surgical_steps_complications renders .cx-redraw-fig WebP`);
+      await assertLegendCredit(page, "#clinixScroll .cx-station .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX OSCE figure`);
+      await assertAntiSave(page, "#clinixScroll .cx-station .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX OSCE figure`);
 
       // Navigate into a CliniX skill lesson (skill.approach.hygiene) via chapter or skills screen
       await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-back"]')?.click());
@@ -538,11 +615,12 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#clinixScroll .cx-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: CliniX skill lesson skill.approach.hygiene renders .cx-redraw-fig WebP");
-      await assertAntiSave(page, "#clinixScroll .cx-redraw-slot .cx-redraw-fig", ".cx-redraw-img", "light: CliniX skill figure");
+      }), `${theme}: CliniX skill lesson skill.approach.hygiene renders .cx-redraw-fig WebP`);
+      await assertLegendCredit(page, "#clinixScroll .cx-redraw-slot .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX skill figure`);
+      await assertAntiSave(page, "#clinixScroll .cx-redraw-slot .cx-redraw-fig", ".cx-redraw-img", `${theme}: CliniX skill figure`);
       await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
 
-      // PrepNucleus ECG Atlas + Flashcards
+      // PrepNucleus ECG Atlas
       await page.evaluate(() => {
         localStorage.setItem("smd_prep", "1");
         localStorage.setItem("smd_prep_onboard", "1");
@@ -559,8 +637,9 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#smdPrep .pn-il-redraw .pn-rfig-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: PrepNucleus ECG atlas renders .pn-il-redraw WebP");
-      await assertAntiSave(page, "#smdPrep .pn-il-redraw", ".pn-rfig-img", "light: Prep ECG atlas figure");
+      }), `${theme}: PrepNucleus ECG atlas renders .pn-il-redraw WebP`);
+      await assertLegendCredit(page, "#smdPrep .pn-il-redraw .pn-rfig", ".pn-rfig-img", `${theme}: Prep ECG atlas figure`);
+      await assertAntiSave(page, "#smdPrep .pn-il-redraw", ".pn-rfig-img", `${theme}: Prep ECG atlas figure`);
       await page.evaluate(() => { try { PREP.close(); } catch (e) {} });
 
       // Neonatal Bilirubin
@@ -574,21 +653,22 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#neoHub .nh-redraw-img");
         return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
-      }), "light: Neonatal Bilirubin renders .nh-redraw-fig WebP");
-      await assertAntiSave(page, "#neoHub .nh-redraw-fig", ".nh-redraw-img", "light: Neonatal Bilirubin figure");
+      }), `${theme}: Neonatal Bilirubin renders .nh-redraw-fig WebP`);
+      await assertLegendCredit(page, "#neoHub .nh-redraw-fig", ".nh-redraw-img", `${theme}: Neonatal Bilirubin figure`);
+      await assertAntiSave(page, "#neoHub .nh-redraw-fig", ".nh-redraw-img", `${theme}: Neonatal Bilirubin figure`);
       await page.evaluate(() => { try { SMD_NEO_HUB.close(); } catch (e) {} });
 
-      // Ophthalmós Learn lesson (retina-macula) -> advance to "See it" step where .oph-redraw-img mounts
+      // Ophthalmós Learn lesson (amd-basics) -> advance to "See it" step where .oph-redraw-img mounts
       await page.evaluate(() => { window.OPHTHALMOS && OPHTHALMOS.open(); });
       await page.waitForSelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"], #smdOphthalmos [data-act="lesson"]', { timeout: 20000 });
       await page.evaluate(() => {
         var pk = document.querySelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"]');
         if (pk) pk.click();
       });
-      await page.waitForSelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"], #smdOphthalmos .ln-unit', { timeout: 12000 });
+      await page.waitForSelector('#smdOphthalmos [data-act="lesson"][data-l="amd-basics"], #smdOphthalmos .ln-unit', { timeout: 12000 });
       await page.evaluate(() => {
         document.querySelectorAll('#smdOphthalmos .ln-unit').forEach((d) => { d.open = true; });
-        var r = document.querySelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"]');
+        var r = document.querySelector('#smdOphthalmos [data-act="lesson"][data-l="amd-basics"]');
         if (r) r.click();
       });
       for (let stp = 0; stp < 5; stp++) {
@@ -609,8 +689,9 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#smdOphthalmos .oph-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: Ophthalmós lesson renders .oph-redraw-img WebP");
-      await assertAntiSave(page, "#smdOphthalmos .oph-redraw-fig", ".oph-redraw-img", "light: Ophthalmós figure");
+      }), `${theme}: Ophthalmós lesson renders .oph-redraw-img WebP`);
+      await assertLegendCredit(page, "#smdOphthalmos .oph-redraw-fig", ".oph-redraw-img", `${theme}: Ophthalmós figure`);
+      await assertAntiSave(page, "#smdOphthalmos .oph-redraw-fig", ".oph-redraw-img", `${theme}: Ophthalmós figure`);
       await page.evaluate(() => { try { OPHTHALMOS.close(); } catch (e) {} });
 
       // Narkē Learn lesson (as2-bls-adult) -> advance to "See it" step where .sp-redraw-img mounts
@@ -644,8 +725,9 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#smdNarke .sp-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: Narkē lesson as2-bls-adult renders .sp-redraw-img WebP");
-      await assertAntiSave(page, "#smdNarke .sp-redraw-fig", ".sp-redraw-img", "light: Narkē figure");
+      }), `${theme}: Narkē lesson as2-bls-adult renders .sp-redraw-img WebP`);
+      await assertLegendCredit(page, "#smdNarke .sp-redraw-fig", ".sp-redraw-img", `${theme}: Narkē figure`);
+      await assertAntiSave(page, "#smdNarke .sp-redraw-fig", ".sp-redraw-img", `${theme}: Narkē figure`);
       await page.evaluate(() => { try { NARKE.close(); } catch (e) {} });
 
       // Tokós Learn lesson (ob5-classification) -> advance to "See it" step where .sp-redraw-img mounts
@@ -679,8 +761,9 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#smdTokos .sp-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: Tokós lesson ob5-classification renders .sp-redraw-img WebP");
-      await assertAntiSave(page, "#smdTokos .sp-redraw-fig", ".sp-redraw-img", "light: Tokós figure");
+      }), `${theme}: Tokós lesson ob5-classification renders .sp-redraw-img WebP`);
+      await assertLegendCredit(page, "#smdTokos .sp-redraw-fig", ".sp-redraw-img", `${theme}: Tokós figure`);
+      await assertAntiSave(page, "#smdTokos .sp-redraw-fig", ".sp-redraw-img", `${theme}: Tokós figure`);
       await page.evaluate(() => { try { TOKOS.close(); } catch (e) {} });
     }
 

@@ -79,7 +79,7 @@
     if (!redrawData || !redrawData[b] || !redrawData.figures || !key) return [];
     var ids = redrawData[b][key];
     if (!ids || !ids.length) return [];
-    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 2);
+    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 6);
   }
   function redrawSrcUrl(raw) {
     var s = String(raw || "");
@@ -94,12 +94,15 @@
       var u = redrawSrcUrl(f.s), ar = Number(f.ar);
       var st = (ar > 0 && isFinite(ar)) ? ' style="--cx-ar:' + ar.toFixed(4) + '"' : "";
       var attrs = (window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var capHtml = (window.KBFigure && KBFigure.redrawCaptionHtml)
+        ? KBFigure.redrawCaptionHtml(f, { captionClass: "cx-media-cap", creditClass: "cx-media-cr", extraHtml: '<span class="cx-media-src">Tap to enlarge</span>' })
+        : ('<figcaption class="smd-rfig-cap cx-media-cap"><b class="smd-rfig-t">' + esc(f.t) + "</b>" +
+          (f.c ? '<span class="smd-rfig-leg">' + esc(f.c) + "</span>" : "") +
+          '<span class="smd-rfig-cr cx-media-cr">Credits: StewardMD Original</span><span class="cx-media-src">Tap to enlarge</span></figcaption>');
       return '<figure class="cx-media cx-redraw-fig">' +
         '<button type="button" class="cx-redraw-btn" data-act="cx-rfig" data-rf-key="' + esc(key) + '" data-rf-bucket="' + esc(b) + '" data-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
         '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
-        '<figcaption class="cx-media-cap"><b>' + esc(f.t) + "</b>" +
-        (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-        '<span class="cx-media-src">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+        capHtml + "</figure>";
     }).join("") + "</div>";
   }
   function wireRedrawSlot(host, key, bucket) {
@@ -4747,7 +4750,7 @@
         if (window.PREP_VIEWER && PREP_VIEWER.open) {
           var im = t.querySelector ? t.querySelector("img") : null;
           var rs = (im && im.currentSrc) || (im && im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src").charAt(0) !== "#" ? im.getAttribute("src") : "") || redrawSrcUrl(ritem.s);
-          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, from: t });
+          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, legend: ritem.c || ritem.t, isRedraw: true, from: t });
         }
         return;
       }
