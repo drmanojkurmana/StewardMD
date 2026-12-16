@@ -7,6 +7,8 @@
  *   7. smd_ob2_persona = "0" brings back the shared story (the old flow).
  *   5. Signing out brings it back for the next person.
  *   6. A signed-in phone never sees it.
+ *   0. Owner 2026-12-16: the welcome screen (welcome-hero.js) comes first: headline, Skip top right, the capsule and
+ *      the turning tagline ring, dots and the arrow; the arrow goes on to "Who are you?", Skip goes to sign-in.
  * Run: node test/serve.mjs . 8962 & node test/run-onboard-pre-ui.mjs */
 import { createRequire } from "node:module";
 const require = createRequire("/usr/lib/node_modules/");
@@ -23,14 +25,56 @@ async function open(seed, path = "") {
 const skipIntro = async (p) => { await p.waitForTimeout(1500); await p.evaluate(() => { const s = document.getElementById("introPosterSkip"); if (s) s.click(); }); };
 // The dust ghost (onboard-flow.js) is a frozen copy of a leaving screen for about a second: it is not the screen.
 const has = (p, sel) => p.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => !x.closest(".smd-dust-ghost")); return !!(e && e.isConnected && getComputedStyle(e).display !== "none"); }, sel);
+// The welcome screen comes first (welcome-hero.js); the arrow goes on to "Who are you?".
+const passWelcome = async (p) => { if (await waitFor(p, "#ob2Root .wh-root", 6000)) { await p.click("#ob2Root .wh-next"); await p.waitForTimeout(700); } };
 const tapField = (p) => p.mouse.click(p.viewportSize().width / 2, p.viewportSize().height * 0.55);
 const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await has(p, sel)) return true; await p.waitForTimeout(150); } return false; };
 
+// 0: the welcome screen
+{
+  const p = await open({});
+  await skipIntro(p);
+  ok(await waitFor(p, "#ob2Root .wh-root"), "welcome screen after the brand intro");
+  const w = await p.evaluate(() => {
+    const q = (s) => document.querySelector("#ob2Root " + s), r = (s) => q(s) && q(s).getBoundingClientRect();
+    const sk = r(".wh-skip"), nx = r(".wh-next"), dt = r(".wh-dots"), t = q(".wh-title");
+    return { title: t && t.textContent, skipRight: innerWidth - sk.right, skipTop: sk.top, skipH: sk.height, nextRight: innerWidth - nx.right, nextBottom: innerHeight - nx.bottom,
+      nextH: nx.height, dotsLeft: dt.left, letters: document.querySelectorAll("#ob2Root .wh-ch").length, pill: getComputedStyle(document.getElementById("smdOb2Pre")).display,
+      ring: getComputedStyle(q(".wh-ring")).animationName };
+  });
+  ok(w.title === "Welcome toStewardMD!", "headline " + w.title);
+  ok(w.skipRight < 30 && w.skipTop < 70 && w.skipH >= 44, "Skip top right, 44 px tall " + JSON.stringify(w));
+  ok(w.nextRight < 40 && w.nextBottom < 80 && w.nextH >= 44 && w.dotsLeft < 40, "dots bottom left, arrow bottom right");
+  ok(w.letters > 15, "tagline ring built (" + w.letters + " letters)");
+  ok(w.ring === "whSpin", "ring turns");
+  ok(w.pill === "none", "the Sign in pill steps aside for Skip");
+  await p.click("#ob2Root .wh-next");
+  ok(await waitFor(p, "#ob2Root .obp-role"), "the arrow goes on to Who are you?");
+  ok(!(await has(p, "#ob2Root .wh-root")) && (await has(p, "#smdOb2Pre button")), "welcome gone, Sign in pill back");
+  ok(p._errs.length === 0, "no page errors " + p._errs.join(" | "));
+  await p.context().close();
+}
+{
+  const p = await open({});
+  await skipIntro(p);
+  ok(await waitFor(p, "#ob2Root .wh-root"), "welcome up (skip path)");
+  await p.click("#ob2Root .wh-skip"); await p.waitForTimeout(900);
+  ok(!(await has(p, "#ob2Root")) && !(await has(p, "#smdOb2Pre")), "Skip closes the onboarding");
+  const ret = await p.evaluate(() => localStorage.getItem("smd_ob2_returning"));
+  ok(ret === "1", "Skip is the same as Sign in (marked returning)");
+  await p.context().close();
+}
+{
+  const p = await open({ smd_welcome_hero: "0" });
+  await skipIntro(p);
+  ok(await waitFor(p, "#ob2Root .obp-role") && !(await has(p, "#ob2Root .wh-root")), "flag off: straight to Who are you?");
+  await p.context().close();
+}
 // 1 + 2
 {
   const p = await open({});
   ok(!(await has(p, "#smdOb2Pre")), "not shown during the brand intro");
-  await skipIntro(p);
+  await skipIntro(p); await passWelcome(p);
   ok(await waitFor(p, "#ob2Root .obp-role"), "who-are-you screen after the brand intro");
   ok(await has(p, "#smdOb2Pre button"), "Sign in shown on the who screen");
   const pos = await p.evaluate(() => { const r = document.querySelector("#smdOb2Pre button").getBoundingClientRect(); return { right: innerWidth - r.right, top: r.top, h: r.height, z: getComputedStyle(document.getElementById("smdOb2Pre")).zIndex }; });
@@ -51,7 +95,7 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   // Owner 2026-12-05: until someone is signed in, a new app run (fresh sessionStorage) shows it again.
   await p.evaluate(() => sessionStorage.removeItem("smd_ob2_pre_done"));
   await p.reload(); await skipIntro(p); await p.waitForTimeout(2500);
-  ok((await has(p, "#smdOb2Pre")), "comes back on the next open while not signed in");
+  ok((await has(p, "#smdOb2Pre")) || (await has(p, "#ob2Root .wh-root")), "comes back on the next open while not signed in");
   await p.evaluate(() => { localStorage.setItem("stewardmd_account", JSON.stringify({ type: "google", email: "a@x.in", name: "A" })); sessionStorage.removeItem("smd_ob2_pre_done"); });
   await p.reload(); await skipIntro(p); await p.waitForTimeout(2500);
   ok(!(await has(p, "#smdOb2Pre")) && !(await has(p, "#smdStory")), "never shown once signed in");
@@ -62,7 +106,7 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
 // 3 + 4 + 5
 {
   const p = await open({});
-  await skipIntro(p);
+  await skipIntro(p); await passWelcome(p);
   ok(await waitFor(p, "#ob2Root .obp-role"), "who screen up (full path)");
   ok(!(await has(p, '#ob2Root [data-a="skipall"]')), "no Skip setup before sign-in");
   const overlap = await p.evaluate(() => { const a = document.querySelector("#smdOb2Pre button").getBoundingClientRect(); const h = document.querySelector("#ob2Root .ob2-prog").getBoundingClientRect(); return a.bottom > h.top; });
@@ -146,7 +190,7 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
 // 7: the flag off brings back the shared story
 {
   const p = await open({ smd_ob2_persona: "0" });
-  await skipIntro(p);
+  await skipIntro(p); await passWelcome(p);
   ok(await waitFor(p, "#smdStory.ss-ob2"), "flag off: the shared story plays");
   ok(!(await has(p, "#ob2Root .obp-role")), "flag off: no who screen");
   await p.context().close();

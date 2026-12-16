@@ -271,9 +271,9 @@ try {
   ok(await ev(`var w=__ws[0]; return /\\/battle\\?exam=neet-pg$/.test(w.url) && w.protocols[0]==="smd-arena" && w.protocols[1]==="tok-asha" && w.sent[0].t==="queue";`) === true, "socket: /battle?exam=, protocols smd-arena + the ID token, {t:queue}");
   ok(await ev(`return /Finding an opponent/.test(document.querySelector("#smdPrep .pn-body").textContent);`) === true, "matchmaking state");
   await shot("battle-queue");
-  await ev(`__ws[0].emit({t:"waiting"}); __ws[0].emit({t:"match",id:"b1",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:20}); return 1;`);
+  await ev(`__ws[0].emit({t:"waiting"}); __ws[0].emit({t:"match",id:"b1",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:50}); return 1;`);
   ok(await until(`return /Rohan Mehta/.test(document.querySelector("#smdPrep .pn-vs").textContent);`, 3000), "match: versus header with the opponent");
-  ok(await ev(`var v=document.querySelector("#smdPrep .pn-vsi"); if(!v) return false; var av=v.querySelectorAll(".pn-av"); return av.length===2 && av[1].textContent==="RM" && /Rating 1240/.test(v.textContent) && !!v.querySelector(".pn-bolt") && /7 questions, 20 seconds each/.test(v.textContent);`) === true, "the VS screen: both players, initials in rings, the rating and a bolt between them");
+  ok(await ev(`var v=document.querySelector("#smdPrep .pn-vsi"); if(!v) return false; var av=v.querySelectorAll(".pn-av"); return av.length===2 && av[1].textContent==="RM" && /Rating 1240/.test(v.textContent) && !!v.querySelector(".pn-bolt") && /7 questions, 50 seconds each/.test(v.textContent);`) === true, "the VS screen: both players, initials in rings, the rating and a bolt between them");
   if (process.env.STRIP) await strip("vs-intro", [0, 80, 160, 240, 320, 420, 560, 760]);
   await sleep(700); await shot("battle-vs");
   const q = (i) => `__ws[0].emit({t:"q",i:${i},q:"Battle question ${i + 1}: drug of choice for absence seizures in a 7 year old?",o:["Ethosuximide","Phenytoin","Carbamazepine","Gabapentin"],deadline:Date.now()+20000}); return 1;`;
@@ -299,11 +299,11 @@ try {
   await shot("battle-nobody");
   await click("#smdPrep [data-act=a-again]");
   await until(`return window.__ws.length===3 && __ws[2].sent.length===1;`, 5000);
-  await ev(`__ws[2].emit({t:"match",id:"b2",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:20}); __ws[2].emit({t:"q",i:0,q:"Q",o:["a","b","c","d"],deadline:Date.now()+20000}); __ws[2].drop(); return 1;`);
+  await ev(`__ws[2].emit({t:"match",id:"b2",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:50}); __ws[2].emit({t:"q",i:0,q:"Q",o:["a","b","c","d"],deadline:Date.now()+20000}); __ws[2].drop(); return 1;`);
   ok(await until(`return /Reconnecting/.test(document.querySelector("#smdPrep .pn-body").textContent);`, 3000), "a drop mid-battle shows Reconnecting");
   await shot("battle-reconnect");
   ok(await until(`return window.__ws.length===4;`, 4000) && await ev(`return __ws[3].sent.length;`) === 0, "the client reconnects once, without queueing again");
-  await ev(`__ws[3].emit({t:"match",id:"b2",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:20,resume:true,score:[12,10]}); __ws[3].emit(${JSON.stringify({ t: "q", i: 2, q: "Resumed question 3", o: ["a", "b", "c", "d"] }).replace("}", ",deadline:Date.now()+15000}")}); return 1;`);
+  await ev(`__ws[3].emit({t:"match",id:"b2",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:50,resume:true,score:[12,10]}); __ws[3].emit(${JSON.stringify({ t: "q", i: 2, q: "Resumed question 3", o: ["a", "b", "c", "d"] }).replace("}", ",deadline:Date.now()+15000}")}); return 1;`);
   ok(await until(`return /Round 3 of 7/.test(document.querySelector("#smdPrep .pn-t h1").textContent) && document.querySelector("#smdPrep .pn-vs-s").textContent.replace(/\s/g,"")==="1210";`, 3000), "match resume restores the score and the open question");
   await ev(`__ws[3].emit({t:"end",score:[12,10],result:"win",rating:{before:1188,after:1203},forfeit:"opp"}); return 1;`);
   ok(await until(`var t=document.querySelector("#smdPrep .pn-final"); return !!t && /You won/.test(t.textContent) && /Rohan Mehta left the battle/.test(t.textContent) && t.textContent.indexOf("(+15)")>=0;`, 3000), "a forfeit end says who left");
@@ -319,7 +319,7 @@ try {
   ok(await until(`return /Too many tries/.test(document.querySelector("#smdPrep .pn-body").textContent);`, 3000), "slow: the queue rate limit");
   await click("#smdPrep [data-act=a-again]");
   await until(`return window.__ws.length===7 && __ws[6].sent.length===1;`, 5000);
-  await ev(`__ws[6].emit({t:"match",id:"b3",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:20}); __ws[6].drop(); return 1;`);
+  await ev(`__ws[6].emit({t:"match",id:"b3",opp:{name:"Rohan Mehta",rating:1240},n:7,secs:50}); __ws[6].drop(); return 1;`);
   await until(`return window.__ws.length===8;`, 4000);
   await ev(`__ws[7].drop(); return 1;`);
   ok(await until(`return /Connection lost/.test(document.querySelector("#smdPrep .pn-body").textContent);`, 3000), "when the reconnect fails too: Connection lost with Try again");

@@ -45,3 +45,6 @@ image→signal digitisation loses the diagnosis → pivot to IMAGE-based model (
   full reload. Not in CI (no browser job); run it by hand when touching the library/lesson screens.
 
 Deps: [[AI Control Center]] (ecg cap 10/day) · [[Infra]] R2.
+
+- **Home close (2026-12-16):** the landing close X sits top right after the gear (CSS `order` on `[data-act="kardiox-close"]`);
+  the History screen reuses `.kx-land-close` as Back and stays left.

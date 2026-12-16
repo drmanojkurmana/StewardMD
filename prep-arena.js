@@ -99,7 +99,7 @@
   /* Battle state from the server's messages (protocol in the plan). Unknown or malformed messages leave it unchanged.
      phase: queue (connecting or waiting) -> match -> q (a question) -> r (its result) -> ... -> end; or nobody, or lost
      (the socket closed before the end). */
-  function battleNew() { return { phase: "queue", waiting: false, opp: null, n: 7, secs: 20, i: -1, q: "", o: [], deadline: 0, got: 0, pick: -1, a: -1, you: null, them: null, score: [0, 0], result: null, rating: null, forfeit: null }; }
+  function battleNew() { return { phase: "queue", waiting: false, opp: null, n: 7, secs: 50, i: -1, q: "", o: [], deadline: 0, got: 0, pick: -1, a: -1, you: null, them: null, score: [0, 0], result: null, rating: null, forfeit: null }; }
   function isInt(x) { return typeof x === "number" && isFinite(x) && Math.floor(x) === x; }
   function battleStep(b, m, now) {
     if (!m || typeof m !== "object" || typeof m.t !== "string") return b;
@@ -111,7 +111,7 @@
     // match; with resume:true (a reconnect, also after "lost") it carries the score so far and the open question follows.
     if (m.t === "match" && m.opp && (b.phase === "queue" || b.phase === "lost" || m.resume)) {
       x.phase = "match"; x.opp = { name: String(m.opp.name || "Doctor").slice(0, 40), rating: Number(m.opp.rating) || 0 };
-      x.n = isInt(m.n) && m.n > 0 ? m.n : 7; x.secs = Number(m.secs) > 0 ? Number(m.secs) : 20; x.id = String(m.id || ""); x.resumed = !!m.resume;
+      x.n = isInt(m.n) && m.n > 0 ? m.n : 7; x.secs = Number(m.secs) > 0 ? Number(m.secs) : 50; x.id = String(m.id || ""); x.resumed = !!m.resume;
       if (m.resume && Array.isArray(m.score) && m.score.length === 2) x.score = [Number(m.score[0]) || 0, Number(m.score[1]) || 0];
       return x;
     }
@@ -229,7 +229,7 @@
     return '<div class="pn-group">' +
       H.row("a-event", H.ico("bolt"), "Daily sprint", '<span class="pn-cd"' + cdAttr(d) + ">" + esc(line(d)) + "</span>", ' data-k="daily"') +
       H.row("a-event", H.ico("cal"), "Weekly grand test", '<span class="pn-cd"' + cdAttr(w) + ">" + esc(line(w)) + "</span>", ' data-k="weekly"') +
-      H.row("a-battle", H.ico("versus"), "1v1 battle", "7 questions, 20 seconds each, live") +
+      H.row("a-battle", H.ico("versus"), "1v1 battle", "7 QBank questions, 50 seconds each, live") +
       H.row("a-boards", H.ico("trophy"), "Leaderboard", "Today's sprint, this week, all time") + "</div>";
   }
   function homeMounted(host) {

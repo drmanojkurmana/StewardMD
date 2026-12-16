@@ -13042,3 +13042,34 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
+- Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
+  the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
+  images) went through the Pages Function with 4 to 5 KV reads one after another plus an R2 read, never edge-cached
+  (unique signed URL, private answer), and the phone loaded only 4 at a time, so a screen paid several waves of that.
+- Kept: the gate, signed URLs, rate limits and the signed-in-only rule (owner 2026-11-12). Changed: edge cache after the
+  gate, KV reads in parallel, 8 at a time, session warmed early and refreshed in the background. Making app/ media
+  public on media.stewardmd.in (like lesson/KB figures) would be faster still but reverses the signed-in-only choice;
+  not done without the owner's word.
+
+## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
+- Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
+  wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
+  app), questions with a picture left out (battles show text only). Before, battles read the bank files only and, for
+  subjects whose questions live in overlays (most NEET-SS), a small static pool built in October without explanations.
+  `functions/_prep-arena.js drawItems(..., { qbank: true, ovc, fixes })`; the Worker bundles `prep/bank/overlay-counts.json`
+  and reads the MaiK manifest counts from R2 at run time. Fallbacks: bank files only, then the pool. Daily sprints and
+  grand tests are unchanged (no qbank option).
+- Round length 20 s -> 50 s (`prep-arena-worker/src/core.js ROUND_SECS`). Speed points stay 10 + up to 10, linear in the
+  time left of the 50 s. The practice opponent's pauses scale with the round (same share of the round as at 20 s).
+- Ships as: `wrangler deploy` of prep-arena-worker (server half: questions + timer) and an OTA (app half: the home row
+  reads "7 QBank questions, 50 seconds each"; the battle screen already uses the server's `secs`). No store build.
+
+## 2026-12-15 - Welcome screen (owner: "build it", spec "Adapt this as per our app")
+- New full-screen welcome (step 9) sits between the brand logo intro and "Who are you?". The logo intro stays (owner
+  restored it 12-05). Flag `smd_welcome_hero`, default ON, "0" goes back to the old flow.
+- Adapted from his reference (travel app): StewardMD teal instead of blue/pink, a glossy antibiotic capsule with the mark
+  instead of a suitcase (the mark is two capsule halves; the app began as antibiotic stewardship), ring text is the intro's
+  own tagline, no new claims.
+- Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.

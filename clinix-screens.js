@@ -2146,8 +2146,8 @@
       html += "</ul>";
     }
 
-    html += '<div style="margin:16px 16px 8px;"><button type="button" class="cx-btn cx-btn--primary" style="width:100%;" data-act="cx-script-gen" data-id="' + esc(cd.id || state.diseaseId || "breathlessness") + '">' +
-      ic("record_voice_over") + ' Generate Ward Round Spoken Script</button></div>';
+    html += '<div style="margin:16px 16px 8px;"><button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-gen" data-id="' + esc(cd.id || state.diseaseId || "breathlessness") + '">' +
+      ic("record_voice_over") + '<span>Generate ward round script</span></button></div>';
 
     html += '<div class="cx-nav"><button type="button" class="cx-btn cx-btn--ghost" data-act="cx-case-retry">Try again</button>' +
       '<button type="button" class="cx-btn cx-btn--primary" data-act="cx-back">Done</button></div>';
@@ -2853,12 +2853,13 @@
 
     var html = header(p.title, p.subtitle, "cx-back");
 
-    // Action banner: Present Case to Consultant
-    html += '<div class="cx-sec"><div class="cx-notice" style="background:var(--cx-teach-soft);border:1px solid rgba(29,78,216,.2);margin-bottom:12px;">' +
-      ic("record_voice_over") + '<div><b>Present to Consultant</b>' +
-      '<span>Ready for university ward rounds or exam presentation? Generate the exact spoken script.</span></div>' +
-      '<button type="button" class="cx-btn cx-btn--primary" style="margin-top:8px;width:100%;" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
-      ic("assignment") + ' Generate Spoken Presentation Script</button></div></div>';
+    // Action card: Present to Consultant. The text sits on top and the button runs the card's full width
+    // underneath (owner 2026-12-16: it used to squeeze in beside the text as a four-line blob).
+    html += '<div class="cx-sec"><div class="cx-present">' +
+      '<div class="cx-present-top">' + ic("record_voice_over") + '<div class="cx-present-txt"><b>Present to Consultant</b>' +
+      '<span>Ready for ward rounds or an exam presentation? Get the exact spoken script, and hear it read aloud.</span></div></div>' +
+      '<button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
+      ic("assignment") + '<span>Generate spoken script</span></button></div></div>';
 
     if (redrawFigsOn()) html += '<div class="cx-sec cx-redraw-sec"><div class="cx-redraw-slot" data-rf-key="' + esc(p.id) + '"></div></div>';
 
@@ -3273,7 +3274,48 @@
 
   function openScript(id) {
     state.scriptData = generateScriptForPresentation(id);
+    scriptVoiceStop();
+    try { if (window.SMD_SPEAK && SMD_SPEAK.load) SMD_SPEAK.load(); } catch (e) {}   // the voice file is ready by the Read aloud tap
     go("script");
+  }
+
+  /* Read aloud uses PrepNucleus Voice mode's reader (owner 2026-12-16): SMD_SPEAK.say(..., { natural: true }) waits for the
+     on-device Phonon voice (a first download shows "Getting the natural voice", one time, 65 MB, then it works offline),
+     shapes the text like the lessons do, and falls back to the phone's own voice only when Phonon cannot run here.
+     Nothing leaves the phone. The whole script is read, not the first 1500 characters. */
+  function scriptText(sd) {
+    var out = [];
+    if (sd && sd.sections) for (var i = 0; i < sd.sections.length; i++) out.push(String(sd.sections[i].heading || "").replace(/^\d+\.\s*/, "") + ". " + sd.sections[i].text);
+    return out.join("\n\n");
+  }
+  function scriptVoiceStop() {
+    if (!state.scriptVoice) return;
+    state.scriptVoice = null; state.scriptVoiceDl = null;
+    try { if (window.SMD_SPEAK) SMD_SPEAK.stop(); } catch (e) {}
+  }
+  function scriptVoicePaint() {
+    var root = document.getElementById("clinixRoot"); if (!root) return;
+    var btn = root.querySelector('[data-act="cx-script-read"]'), dl = root.querySelector(".cx-script-dl");
+    var on = !!state.scriptVoice, pct = state.scriptVoiceDl;
+    if (btn) { btn.setAttribute("aria-pressed", String(on)); btn.innerHTML = ic(on ? "stop_circle" : "record_voice_over") + "<span>" + (on ? "Stop reading" : "Read aloud") + "</span>"; }
+    if (dl) {
+      dl.hidden = pct == null;
+      var fill = dl.querySelector(".cx-script-dl-fill"), t = dl.querySelector(".cx-script-dl-pct");
+      if (fill) fill.style.width = Math.round((pct || 0) * 100) + "%";
+      if (t) t.textContent = Math.round((pct || 0) * 100) + "%";
+    }
+  }
+  function scriptReadToggle() {
+    var SP = window.SMD_SPEAK;
+    if (state.scriptVoice) { scriptVoiceStop(); scriptVoicePaint(); return; }
+    if (!SP) { toast("Reading aloud is not available on this device"); return; }
+    var txt = scriptText(state.scriptData); if (!txt) return;
+    var run = {}; state.scriptVoice = run; state.scriptVoiceDl = null;
+    SP.unlock();   // inside the tap: iOS lets audio start only from a tap
+    scriptVoicePaint();
+    SP.say(txt, { natural: true, rate: 0.95, onProgress: function (p) { if (state.scriptVoice !== run) return; state.scriptVoiceDl = p; scriptVoicePaint(); } })
+      .then(function () { if (state.scriptVoice === run) { state.scriptVoice = null; state.scriptVoiceDl = null; scriptVoicePaint(); } },
+        function () { if (state.scriptVoice === run) { state.scriptVoice = null; state.scriptVoiceDl = null; scriptVoicePaint(); toast("Reading aloud is not available on this device"); } });
   }
 
   function renderScript(host) {
@@ -3282,10 +3324,15 @@
 
     var html = header(sd.title, "Formal spoken presentation for examiners & ward rounds", "cx-back");
 
+    var reading = !!state.scriptVoice, pct = state.scriptVoiceDl;
     html += '<div class="cx-script-bar">' +
-      '<button type="button" class="cx-btn cx-btn--primary" style="flex:1;" data-act="cx-script-copy">' + ic("content_copy") + ' Copy Full Script</button>' +
-      '<button type="button" class="cx-btn cx-btn--ghost" style="flex:1;" data-act="cx-script-read">' + ic("record_voice_over") + ' Read Aloud</button>' +
-      '</div>';
+      '<button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-copy">' + ic("content_copy") + '<span>Copy script</span></button>' +
+      '<button type="button" class="cx-btn cx-btn--ghost cx-present-btn" aria-pressed="' + reading + '" data-act="cx-script-read">' + ic(reading ? "stop_circle" : "record_voice_over") + '<span>' + (reading ? "Stop reading" : "Read aloud") + '</span></button>' +
+      '</div>' +
+      // First use only: the one-time natural voice download, as in PrepNucleus Voice mode.
+      '<div class="cx-script-dl" role="status"' + (pct == null ? " hidden" : "") + '><div class="cx-script-dl-t"><b>Getting the natural voice</b>' +
+      '<span>One time, 65 MB. Reading starts when it is ready. <span class="cx-script-dl-pct">' + Math.round((pct || 0) * 100) + '%</span></span></div>' +
+      '<div class="cx-script-dl-bar"><div class="cx-script-dl-fill" style="width:' + Math.round((pct || 0) * 100) + '%"></div></div></div>';
 
     html += '<div class="cx-script-box">';
     for (var i = 0; i < sd.sections.length; i++) {
@@ -3993,6 +4040,7 @@
     if (!SCREENS[key]) return;
     stopAudio();
     vivaStopListening();
+    scriptVoiceStop();
     if (key !== "spotter") stopSpotterTimer();
     if (state.stack[state.stack.length - 1] !== key) state.stack.push(key);
     show(key);
@@ -4004,12 +4052,13 @@
     stopTimer();
     stopAudio();
     stopSpotterTimer();
+    scriptVoiceStop();
     if (state.stack.length <= 1) { haptic("light"); closeMod(); return; }
     state.stack.pop();
     show(state.stack[state.stack.length - 1] || "home");
   }
 
-  function closeMod() { stopAudio(); vivaStopListening(); stopSpotterTimer(); try { if (window.CLINIX && CLINIX.close) CLINIX.close(); } catch (e) {} }
+  function closeMod() { stopAudio(); vivaStopListening(); stopSpotterTimer(); scriptVoiceStop(); try { if (window.CLINIX && CLINIX.close) CLINIX.close(); } catch (e) {} }
 
   /* Audio must never outlive the screen that started it. A breath sound still playing after the
    * student has moved on is disorienting and reads as a bug. */
@@ -4945,26 +4994,7 @@
         } catch (e) { toast("Copied"); }
         haptic("tap"); return;
       }
-      case "cx-script-read": {
-        // The app's standard voice (smd-speak.js: Phonon 31M, the system voice until it is ready).
-        try {
-          var SP = window.SMD_SPEAK;
-          if (SP && SP.speaking()) { SP.stop(); toast("Audio paused"); }
-          else if (SP) {
-            var fullTxt = "";
-            var sdat = state.scriptData;
-            if (sdat && sdat.sections) {
-              for (var sdi = 0; sdi < sdat.sections.length; sdi++) fullTxt += sdat.sections[sdi].heading + ". " + sdat.sections[sdi].text + " ";
-            }
-            SP.unlock();
-            SP.say(fullTxt.substring(0, 1500), { rate: 0.95 }).catch(function () { toast("Speech is not available on this device"); });
-            toast("Narrating presentation script...");
-          } else {
-            toast("Speech synthesis not supported on this device");
-          }
-        } catch (e) {}
-        haptic("tap"); return;
-      }
+      case "cx-script-read": scriptReadToggle(); haptic("tap"); return;
       case "cx-abg": haptic("tap"); openAbg(); return;
       case "cx-abg-preset": {
         var pre = ABG_PRESETS[id];

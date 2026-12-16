@@ -1752,3 +1752,9 @@
   padding: 6px 10px; font-size: 11px; font-weight: 600; color: var(--kx-text-2);
   background: var(--kx-surf-2); border-top: 1px solid var(--kx-hairline);
 }
+
+/* Home close sits top RIGHT, after the settings gear, like CliniX and ONCQIS (owner 2026-12-16).
+   Only the home close moves; the History screen reuses .kx-land-close as Back and stays left. */
+#kardioxRoot .kx-land-head .kx-land-close[data-act="kardiox-close"] { order: 3; }
+#kardioxRoot .kx-land-head .kx-land-gear { order: 2; }
+#kardioxRoot .kx-land-head .kx-land-titles { order: 1; }

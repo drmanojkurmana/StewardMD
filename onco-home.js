@@ -440,7 +440,9 @@
 
   // Round icon key (the visible label stays for screen readers and tests).
   function backLabel() { return st.mode ? '<span class="material-symbols-rounded" aria-hidden="true">arrow_back</span><span class="oh-sr">Back</span>' : '<span class="material-symbols-rounded" aria-hidden="true">close</span><span class="oh-sr">Close</span>'; }
-  function renderResults() { var box = document.getElementById("ohResults"); if (box) box.innerHTML = bodyHtml(st); var el = document.getElementById("smdOncoHome"); var back = el && el.querySelector ? el.querySelector(".oh-back") : null; if (back) back.innerHTML = backLabel(); }
+  // At the ONCQIS home the key is Close and sits top-right beside Search (owner 2026-12-16, as CliniX); inside a list it
+  // is Back and stays top-left. .oh-top--end moves it with CSS order, so the button and its handler never change.
+  function renderResults() { var box = document.getElementById("ohResults"); if (box) box.innerHTML = bodyHtml(st); var el = document.getElementById("smdOncoHome"); var back = el && el.querySelector ? el.querySelector(".oh-back") : null; if (back) back.innerHTML = backLabel(); var top = el && el.querySelector ? el.querySelector(".oh-top") : null; if (top && top.classList) top.classList.toggle("oh-top--end", !st.mode); }
 
   // Protocols now open through the ONE universal sheet (SMD_PROTOSHEET), which carries its own
   // Ward Sync fetch + Assign handoff - so no separate per-patient matrix jump lives here.
@@ -522,7 +524,7 @@
     el.innerHTML =
       // Header in the PrepNucleus pattern: round keys, mark + name + subtitle. Transparent over the
       // large title at rest; a frosted bar fades in behind it once the page scrolls (.oh-scrolled).
-      '<div class="oh-top"><button class="oh-back" data-oh-act="close" aria-label="Close">' + backLabel() + '</button>' +
+      '<div class="oh-top' + (st.mode ? "" : " oh-top--end") + '"><button class="oh-back" data-oh-act="close" aria-label="Close">' + backLabel() + '</button>' +
       '<div class="oh-title">' + oqMark("oh-title-mark") + '<span class="oh-title-txt"><b>ONCQIS</b><small>The Cancer Library</small></span></div>' +
       '<button class="oh-hbtn" data-oh-act="find" aria-label="Search">' + ms("search") + '</button></div>' +
       '<div class="oh-body">' + heroHtml() +
