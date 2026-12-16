@@ -12,7 +12,7 @@ No patient text, dates or device marks are in any tile.
 
 The squamous tiles (`tex-sq-albedo.jpg`, `tex-sq-height.jpg`) and the palisade tile (`sq_palisade.jpg`) are AI-generated
 teaching textures made with Google Gemini from text prompts, not real patients; their colour is matched to the earlier
-HyperKvasir tiles. The gastric body fold tile (`tex-rugae.jpg`) is also an AI-generated Gemini teaching texture. The newer gastric tiles (`tex-ga-albedo.jpg`, `tex-ga-height.jpg`)
+HyperKvasir tiles. The gastric body fold tile (`tex-rugae.jpg`) and the duodenal tile (`tex-duo.jpg`) are also an AI-generated Gemini teaching texture. The newer gastric tiles (`tex-ga-albedo.jpg`, `tex-ga-height.jpg`)
 are quilted seamlessly from clean gastric mucosa crops in GastroHUN:
 
 - Dataset: GastroHUN, an Endoscopy Dataset of Complete Systematic Screening Protocol for the Stomach.

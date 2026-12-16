@@ -575,7 +575,7 @@
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
     "uniform vec4 uFoamA[4]; uniform vec4 uFoamB;",
     // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
-    "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug;",
+    "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug, uDuo;",
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
     "float h3(vec3 p){ p=fract(p*0.3183099+vec3(0.71,0.113,0.419)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
     "float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);",
@@ -601,6 +601,8 @@
     "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
     // Rugae detail (folds run along the tube): the tile against its own blurred mean, so it only adds fold shading.
     "  vec2 uvR=vec2(th*(3.0/TAU), s*0.3); vec3 tRug=texture2D(uRug,uvR).rgb, tRugM=texture2D(uRug,uvR,6.0).rgb;",
+    // Duodenal tile: circular folds across the tube (tile horizontal = round the wall), villi as fine grain.
+    "  vec2 uvD=vec2(th*(4.0/TAU), s*0.5); vec3 tDu=texture2D(uDuo,uvD).rgb, tDuM=texture2D(uDuo,uvD,6.0).rgb;",
     // Palisade capillaries run along the tube in the last few cm above the Z-line (the tile's vertical = along s).
     "  vec3 tPal=texture2D(uPal,vec2(th*(8.0/TAU), s*0.7)).rgb; float wPal= uZline>0.0 ? (1.0-smoothstep(0.3,4.5,uZline-s))*step(s,uZline+0.3) : 0.0;",
     "  tSq=mix(tSq,tPal,wPal*0.35);",
@@ -654,6 +656,9 @@
     "    float fv=fadeF(lod,12.0), fv2=fadeF(lod,60.0); float vil=fbm(p*12.0), tip=smoothstep(0.35,0.75,vn(p*60.0));",
     "    alb=mix(alb,vec3(0.90,0.67,0.57),wDu*0.55); alb*=1.0-wDu*(0.12*vil*fv+0.16*(0.5-tip)*fv2); alb=mix(alb,alb*0.94+0.04,wDu*0.4*(1.0-fv2));",
     "    h+=wDu*0.12*vil*fv; spec=mix(spec,0.45,wDu); shin=mix(shin,28.0,wDu);",
+    // Real look: tile detail everywhere in the duodenum; its circular folds only beyond the bulb (D2 from 66 cm).
+    "    if(tex){ float wFd= uZline>0.0 ? wDu*smoothstep(65.5,67.5,s) : wDu; vec3 rD=clamp(tDu/max(tDuM,vec3(0.05)),0.6,1.5);",
+    "      alb=mix(alb,tDu*vec3(1.02,0.97,0.93),wDu*0.55); alb*=mix(vec3(1.0),rD,wFd*0.15); h+=wFd*0.6*dot(tDu-tDuM,vec3(0.333)); }",
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
     "  if(wCo>0.0){",
@@ -922,7 +927,7 @@
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
   }
   var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
-  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
   var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
 
   function compile(gl, type, src) {
@@ -967,7 +972,7 @@
     var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
     var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
     var dead = false;
-    ["uTex", "uReal", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uTex", "uReal", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug", "uDuo"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
     // Real look: four mucosa tiles on units 0 to 3 (a 1 pixel grey stand-in until each loads), and the camera pass.
     var real = realOn(), texs = [], texReady = 0;
@@ -1070,9 +1075,9 @@
       gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
       gl.uniform3f(loc.uWb, 1, real ? 0.94 + 0.10 * hp(4) : 1, real ? 0.82 + 0.12 * hp(5) : 1);
       var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
-      for (var tu = 0; tu < 7; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : tu === 5 ? zb : 5]); }
+      for (var tu = 0; tu < 8; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : tu === 5 ? zb : tu - 1]); }
       gl.activeTexture(gl.TEXTURE0);
-      gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5); gl.uniform1i(loc.uRug, 6);
+      gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5); gl.uniform1i(loc.uRug, 6); gl.uniform1i(loc.uDuo, 7);
       gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
       gl.uniform3f(loc.uSq, sq[0] / 255, sq[1] / 255, sq[2] / 255);
       gl.uniform3f(loc.uGa, ga[0] / 255, ga[1] / 255, ga[2] / 255);
