@@ -73,6 +73,23 @@
     list.forEach(function (t) { if (t[0] !== last) { out += (last < 0 ? "" : "\n") + "**" + LINE[t[0]] + "**\n"; last = t[0]; } out += "- " + lead(t[1]) + "\n"; });
     return out.trim();
   }
+  /* Full book names for the Reference row (owner 2026-12-17): one line per book, no year, no vague "2024 Guideline". */
+  var BOOKS = [[/harrison/i, "Harrison's Principles of Internal Medicine"], [/cmdt|current medical diagnosis/i, "Current Medical Diagnosis & Treatment (CMDT)"], [/nelson/i, "Nelson Textbook of Pediatrics"],
+    [/\bAPI\b/, "API Textbook of Medicine"], [/sabiston/i, "Sabiston Textbook of Surgery"], [/devita/i, "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology"], [/grainger/i, "Grainger & Allison's Diagnostic Radiology"],
+    [/washington/i, "The Washington Manual of Medical Therapeutics"], [/oxford trop/i, "Oxford Handbook of Tropical Medicine"], [/oxford/i, "Oxford Handbook of Clinical Medicine"], [/davidson/i, "Davidson's Principles and Practice of Medicine"],
+    [/miller/i, "Miller's Anesthesia"], [/marino/i, "Marino's The ICU Book"], [/braunwald/i, "Braunwald's Heart Disease"], [/parsons/i, "Parsons' Diseases of the Eye"], [/khanna/i, "Illustrated Synopsis of Dermatology and Sexually Transmitted Diseases (Neena Khanna)"],
+    [/maheshwari/i, "Essential Orthopaedics (Maheshwari)"], [/williams/i, "Williams Obstetrics"], [/ten teachers/i, "Gynaecology by Ten Teachers"],
+    [/mohfw/i, "Standard Treatment Guidelines, Ministry of Health and Family Welfare, India"], [/\bicmr\b/i, "Indian Council of Medical Research (ICMR) guidelines"], [/\biap\b|iapindia/i, "Indian Academy of Pediatrics (IAP) guidelines"]];
+  function refs(list) {
+    var out = [];
+    (list || []).join(";").replace(/standard textbooks:/ig, "").split(";").forEach(function (s) {
+      var t = String(s).replace(/\s+/g, " ").trim(), full = "", i;
+      for (i = 0; i < BOOKS.length && !full; i++) if (BOOKS[i][0].test(t)) full = BOOKS[i][1];
+      if (!full && /^[^()]{4,90}$/.test(t) && /[A-Z]{3,}/.test(t.replace(/\b(?:REPORT|PPP)\b/g, "")) && /\d{4}|guideline/i.test(t)) full = t.replace(/, (\d{4})$/, " $1").replace(/\b(\d{4}) \1$/, "$1");   // a named body: "KDIGO 2024"
+      if (full && out.indexOf(full) < 0) out.push(full);
+    });
+    return out;
+  }
   function compose(c, ask) {
     var want = ask.sections.length ? ask.sections : ask.detail ? LONG : SHORT, cap = ask.detail || ask.sections.length ? 12 : 5, out = [], src = [], seen = {};
     for (var i = 0; i < ask.sections.length; i++) if (!c[ask.sections[i]]) return null;   // the card does not hold what was asked: let the book and model try
@@ -84,9 +101,7 @@
     (ask.sections.length ? want : ["s"].concat(want)).forEach(function (k) { ((c.src || {})[k] || []).forEach(function (s) { if (!seen[s]) { seen[s] = 1; src.push(s); } }); });
     want.forEach(function (k) { out.push("## " + HEAD[k] + "\n" + (k === "treatment" ? treat(c[k]) : c[k].slice(0, cap).map(function (x) { return "- " + lead(x); }).join("\n"))); });
     if (want.indexOf("treatment") < 0 && !ask.sections.length) out.push("No complete treatment is stored for this condition. Ask for its treatment to search the book.");
-    if (src.length) out.push("Sources: " + src.slice(0, 8).join(", ") + ".");
-    out.push("Key points taken from these books by AI. They may be incomplete.");
-    return out.filter(Boolean).join("\n\n");
+    return { text: out.filter(Boolean).join("\n\n"), refs: refs(src) };
   }
   /* Protocol sections by kind. "features"/"causes"/"differentials" are the card's job, so they are not here. */
   var KIND = { treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
@@ -101,9 +116,9 @@
     if (!ask.sections.length) out.push(p.summary);
     secs.forEach(function (s) { out.push("## " + s.title + "\n" + s.items.map(function (x) { return "- " + lead(x); }).join("\n")); });
     if (drugs.length) out.push("## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"));
-    out.push("Sources: " + (p.sources || []).slice(0, 5).map(function (s) { return cell(s.org + " " + (s.year || "")); }).join(", ") + ".");
-    if (!p.review || p.review.status !== "clinician_reviewed") out.push("StewardMD protocol, drafted with AI from these sources. Clinician review is pending.");
-    return out.filter(Boolean).join("\n\n");
+    var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
+    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
+    return { text: out.filter(Boolean).join("\n\n"), refs: R };
   }
   function getJSON(path) { return root.fetch(path).then(function (r) { if (!r.ok) throw new Error("cards " + r.status); return r.json(); }); }
   function names() { return _names ? Promise.resolve(_names) : getJSON("/kb/cards/names.json").then(function (j) { return (_names = j); }); }
@@ -113,6 +128,22 @@
     });
   }
   function none() { return {}; }
+  /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
+  function disease(q) {
+    if (!_names && !_protos) return null;
+    var w = norm(q).split(" "), n, i, k;
+    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if ((_protos && _protos[k]) || (_names && _names[k])) return k; }
+    var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
+    return m || "";
+  }
+  /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
+  function topic(history, continues) {
+    for (var h = history || [], i = h.length - 1, d; i >= 0; i--) {
+      d = disease(h[i] && h[i].q); if (d) return d;
+      if (!continues || !continues(h[i].q, h.slice(0, i))) return "";
+    }
+    return "";
+  }
   function card(id) {
     var h = 0, i; for (i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 64;
     var p = _shards[h] ? Promise.resolve(_shards[h]) : getJSON("/kb/cards/" + (h < 10 ? "0" : "") + h + ".json").then(function (j) { _shards = {}; return (_shards[h] = j); });   // one shard kept
@@ -123,19 +154,19 @@
   function answer(question, history, continues) {
     var ask = parse(question);
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
-      var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [], i, p;
+      var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
       if (!key && ask.subject) return null;
-      for (i = h.length - 1; !key && i >= 0; i--) { p = parse(h[i] && h[i].q); if (p.subject) { key = match(p.subject, N, P); if (!key && !(continues && continues(h[i].q, h.slice(0, i)))) return null; } }
+      if (!key) key = topic(h, continues);
       if (!key) return null;
-      return (P[key] ? getJSON("/kb/clinical-protocols/" + P[key] + ".json").then(function (d) { var t = composeProtocol(d, ask); return t ? { text: t, id: P[key], name: d.title, protocol: true } : null; }) : Promise.resolve(null)).then(function (r) {
+      return (P[key] ? getJSON("/kb/clinical-protocols/" + P[key] + ".json").then(function (d) { var t = composeProtocol(d, ask); return t ? { text: t.text, refs: t.refs, id: P[key], name: d.title, protocol: true } : null; }) : Promise.resolve(null)).then(function (r) {
         // A protocol that could not be laid out never falls back to the card's treatment.
         var treats = !ask.sections.length || ask.sections.indexOf("treatment") >= 0;
         if (r || !N[key] || (treats && (P[key] || _book.some(function (b) { return N[b] === N[key]; })))) return r;
-        return card(N[key]).then(function (rec) { var t = rec && compose(rec, ask); return t ? { text: t, id: N[key], name: rec.n } : null; });
+        return card(N[key]).then(function (rec) { var t = rec && compose(rec, ask); return t ? { text: t.text, refs: t.refs, id: N[key], name: rec.n } : null; });
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, norm: norm };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

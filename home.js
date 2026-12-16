@@ -7655,7 +7655,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       t = t.replace(/^(treat(ment of|ing)?|manage(ment of)?|management of|rx( of)?|mx( of)?|do we treat|to treat|assess(ment of)?|evaluate)\s+/i, "").trim();
       t = t.replace(/\b(management|treatment)\b/gi, "").replace(/\s+/g, " ").trim();
       // "it ..." is never a topic of its own: the thread keeps the one it had ("it indetail" was saved as the topic, 2026-12-16).
-      if (/^(it|its|this|that|them|these|those)\b/i.test(t) && typeof _maikTopic !== "undefined" && _maikTopic && _maikTopic.topic) return _maikTopic.topic;
+      // Nor is "reaction to it", nor a short question that names no disease ("when to start potassium"): the second became the topic and the
+      // disease was lost from the third question on (owner 2026-12-17: "its forgetting").
+      if (typeof _maikTopic !== "undefined" && _maikTopic && _maikTopic.topic) {
+        if (/^(it|its|this|that|them|these|those)\b/i.test(t) || /^(\S+\s+){1,4}(it|them|this|that)$/i.test(t)) return _maikTopic.topic;
+        try { if (SMD_MAIK_CARDS.disease(q) === "" && SMD_MAIK_LOCAL.continues(q, _maikTurns)) return _maikTopic.topic; } catch (e) {}
+      }
       return t || String(q || "").trim();
     }
     // Generic clinical/request words: a message made ONLY of these has no subject of its own and is a
@@ -7681,7 +7686,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Provide a detailed, complete clinical answer on " + t.topic + " covering: " + askD + ". Write it in full, with a section for each aspect asked.", depth: "detailed", topic: t.topic, retrieval: t.topic + " " + askD };
       }
       if (/(antibiotic|antibiotics|abx|antimicrobial|drug of choice|which agent)/.test(n) && wc <= 7) {
-        return { question: "Empiric antimicrobial therapy for " + t.topic + " — agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
+        return { question: "Empiric antimicrobial therapy for " + t.topic + " — agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
       }
       if (/^(dose|dosage|doses|how much)\b/.test(n) || (/\bdose\b/.test(n) && wc <= 6)) {
         var _pop = /\b(paediatric|pediatric|child|neonat)/i.test(n) ? "Paediatric" : (/\b(renal|dialysis|ckd)\b/i.test(n) ? "Renal-adjusted" : (/\b(hepatic|liver)\b/i.test(n) ? "Hepatic-adjusted" : (/\bpregnan/i.test(n) ? "Pregnancy" : "Adult")));
@@ -7701,13 +7706,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: _pop + " doses for the first-line regimen for " + t.topic + ": each drug with dose, route, frequency and duration. Verify locally.", depth: "concise", topic: t.topic, retrieval: t.topic + " first line regimen drug dose route frequency duration" };
       }
       if (/^(what next|whats next|next|next steps?|then( what)?|and then|what to do next)\b/.test(n) || (/\bnext\b/.test(n) && wc <= 4)) {
-        return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: "next steps for " + t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
+        return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
       }
       if (/\b(in pregnancy|pregnan)/.test(n) && wc <= 5) {
-        return { question: t.topic + " — management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
+        return { question: t.topic + " — management considerations in pregnancy.", depth: "concise", topic: t.topic, retrieval: t.topic + " pregnancy management" };
       }
       if (/\b(renal (failure|impairment)|ckd|dialysis|kidney)\b/.test(n) && wc <= 6) {
-        return { question: t.topic + " — management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
+        return { question: t.topic + " — management considerations with renal impairment.", depth: "concise", topic: t.topic, retrieval: t.topic + " renal impairment dose adjustment" };
       }
       var m = q.match(/^(what about|how about|and)\s+(.+)/i);
       if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + " — " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
@@ -7734,7 +7739,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (toksF.length && toksF.every(function (w) { return GENERIC_FU.test(w); })) {
           var ask = q.replace(/^\s*(ok(ay)?|yes|yeah|yep|sure|please|pls)[,!. ]*/i, "").replace(/\?+$/, "").trim();
           if (!ask) return null;                                    // bare "ok"/"yes" → let the ack handling reply
-          return { question: t.topic + " — " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
+          return { question: t.topic + " — " + ask + ".", depth: "concise", topic: t.topic, retrieval: t.topic + " " + ask };
         }
       }
       return null;
@@ -7936,7 +7941,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }).catch(function () { if (_stopped) return; _fsResumeW(); _webFail(); });
     }
     function maikWebChipEl(q) {
-      var rb = document.createElement("button"); rb.className = "maik-chip maik-webchip"; rb.innerHTML = svg("search", "smd-ico") + " Research";
+      var rb = document.createElement("button"); rb.className = "maik-chip maik-webchip"; rb.innerHTML = svg("search", "smd-ico") + " Research on the web";
       rb.setAttribute("data-maik-web", q);   // delegated body listener: survives a reopened thread
       return rb;
     }
@@ -8606,7 +8611,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // A site badge or icon is not a figure: anything under 240 x 140 real pixels goes.
           im.addEventListener("load", function () { if (im.naturalWidth && (im.naturalWidth < 240 || im.naturalHeight < 140)) drop(); });
         });
-        var before = bubble.querySelector(".maik-refine, .maik-followups, .maik-proof-fu");
+        var before = bubble.querySelector(".maik-next, .maik-refine, .maik-followups, .maik-proof-fu");
         bubble.insertBefore(strip, before || null);
         _persist();
         function _persist() { try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {} }
@@ -8647,7 +8652,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         strip.className = "maik-figs maik-rfigs" + (cleanList.length === 1 ? " one" : "");
         strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
         strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
-        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-next, .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
         strip.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         bubble.insertBefore(strip, before || null);
         try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = maikCleanHtmlForStore(bubble.innerHTML); } catch (e) {}
@@ -8800,6 +8805,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _fuParsed = _proofOn ? SMD_MAIK_PROOF.parseFollowups(md, r && r.followups) : { text: maikStripMarkers(md), followups: [] };
       md = _fuParsed.text;
       var _proofFollowups = _fuParsed.followups || [];
+      // The on-device model's "Reference: ..." line belongs in the Reference row, not in the answer.
+      var _refLine = "";
+      if (r && r.engine === "local") md = md.replace(/\n\nReference: ([^\n]+)/, function (m, t) { _refLine = t; return ""; });
       var _refine = maikParseRefine(md); md = _refine.text;   // strip the @@REFINE@@ block; its chips render below
       // Only an EMPTY or a short refusal-only reply becomes the "limited material" card. This regex used to
       // run over the whole answer, so a correct, finished answer that merely said "AJCC 8th does not
@@ -8825,13 +8833,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // numbered list (identical numbering to what the model was given) so citations line up.
       // A drug-database answer has exactly one source; the KB titles the package carried would be
       // borrowed authority (owner transcript 2026-09-19: "4 sources" under an ondansetron dose).
-      var srcArr = (r && r.engine === "drugdb") ? ["StewardMD Drugs Database (official label)"]
+      var srcArr = (r && r.refs && r.refs.length) ? r.refs : _refLine ? [_refLine] : (r && r.engine === "drugdb") ? ["StewardMD Drugs Database (official label)"]
         : (r && r.engine === "codedb") ? ["StewardMD ICD and scheme databases (reference data, no AI)"]
         : (pkg && pkg.sources && pkg.sources.length) ? pkg.sources.map(function (s) { return s.title; })
         : ((window.SMD_MaiK && SMD_MaiK.sourceList) ? SMD_MaiK.sourceList(pkg).map(function (s) { return s.title; })
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
+      srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
       var bookSvg = MK.book;
-      var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + srcArr.length + ' source' + (srcArr.length > 1 ? 's' : '') + '</summary><ol>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
       var gradeHTML = "";
       if (_hasProofSents && srcArr.length) {
         try {
@@ -8890,12 +8899,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _kbNm = _maikKbName || topicLabel || "this topic";
           think.insertAdjacentHTML("beforeend",
             '<button type="button" class="maik-kbmore" data-kb-more="' + maikEscH(_maikKbId) + '">' +
-              '<span class="maik-kbmore-ic">' + MK.spark + '</span>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>' +
               '<span>Read more in StewardMD KB<span class="maik-kbmore-sub">' + maikEscH(_kbNm) + '</span></span>' +
-              '<span class="maik-kbmore-go" aria-hidden="true">→</span>' +
             '</button>');
         }
       } catch (e) {}
+      // Reference and the KB page open the list that prescription and web research join below.
+      [":scope > .maik-src", ":scope > .maik-kbmore"].forEach(function (s) { var el = think.querySelector(s); if (el) _maikNextRow(think).appendChild(el); });
       var refineHTML = maikRefineHTML(question, _refine.chips);
       if (refineHTML) think.insertAdjacentHTML("beforeend", refineHTML);
       // Related figures (owner, 2026-09-18): the search-result image from a trusted medical page with
@@ -8907,8 +8917,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
       var chipsHTML = (_proofOn && _proofFollowups.length)
         ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
-        : maikFollowupsHTML(pkg, question, assume);
-      if (_proofOn && _proofFollowups.length && assume && maikIsAssumeRelevant(assume, question, "")) {
+        : maikFollowupsHTML(pkg, question, active ? assume : null);   // without a case the list's own web row does the same search
+      if (active && _proofOn && _proofFollowups.length && assume &&maikIsAssumeRelevant(assume, question, "")) {
         chipsHTML += '<div class="maik-followups"><button class="maik-fu" data-maik-web="' + maikEscH(question) + '">' + svg("search", "smd-ico") + ' Different topic: search the web</button></div>';
       }
       if (chipsHTML) think.insertAdjacentHTML("beforeend", chipsHTML);
@@ -8932,7 +8942,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           _rxc.className = "maik-chip maik-rx";
           // Owner, 2026-11-14: the footer under an answer was overwhelming. Prescription and Research
           // now share one quiet row; the pre-fill is said once, in the label, not in brackets.
-          _rxc.textContent = _isTx ? "℞ Prescribe from this" : "℞ Create prescription";
+          _rxc.innerHTML = '<span class="maik-rowic" aria-hidden="true">℞</span> ' + (_isTx ? "Prescribe from this" : "Create prescription");
           if (_isTx) _rxc.setAttribute("aria-label", "Create prescription, pre-filled from this answer");
           _rxc.addEventListener("click", function () { try { SMD_RX.open({ topic: topicLabel || question, pkg: pkg, answerText: md }); } catch (e) {} });
           _maikNextRow(think).appendChild(_rxc);
@@ -9211,6 +9221,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         })
         .then(function (pkg) {
           if (pkg && question) pkg.question = question;
+          if (pkg && _maikLocalTurn) pkg.asked = userQ;   // the typed words: "treatment" opens the protocol, the rewritten sentence does not
           /* CAPTURE THE KB DISEASE ID HERE, while the package still has one.
            *
            * The "Read more in StewardMD KB" chip needs the disease id, and this is the last point

@@ -10,9 +10,14 @@ globalThis.fetch = async (p) => ({ ok: true, json: async () => /names/.test(p) ?
 const ask = (q, h) => C.answer(q, h || [], L.continues), seen = [{ q: "Scrub typhus" }];
 
 test("a disease name gets headings, bullets, bold and book names", async () => {
-  const t = (await ask("Scrub typhus")).text;
-  assert.match(t, /## Clinical features\n- /); assert.match(t, /\*\*First line\*\*\n- \*\*Doxycycline 100 mg/); assert.match(t, /Sources: .*CMDT 2025/);
+  const r = await ask("Scrub typhus"), t = r.text;
+  assert.match(t, /## Clinical features\n- /); assert.match(t, /\*\*First line\*\*\n- \*\*Doxycycline 100 mg/);
+  assert.deepEqual(r.refs, ["Indian Council of Medical Research (ICMR) guidelines", "Current Medical Diagnosis & Treatment (CMDT)"]); assert.doesNotMatch(t, /Sources|by AI/);
   assert.doesNotMatch(t, /6\*\*/, "bold never cuts a number range");
+});
+test("references are full book names, once each, without vague or broken entries", () => {
+  assert.deepEqual(C.refs(["Standard textbooks: Harrison's 2025; Oxford Handbook 2021", "Harrison's 2022", "2024 Guideline", "minimum 12 weeks post-treatment) (MoHFW", "KDIGO, 2024", "axonal form"]),
+    ["Harrison's Principles of Internal Medicine", "Oxford Handbook of Clinical Medicine", "Standard Treatment Guidelines, Ministry of Health and Family Welfare, India", "KDIGO 2024"]);
 });
 test("typos and follow-ups stay on the same disease", async () => {
   assert.equal((await ask("scrub tyhpus")).id, "st");
@@ -41,7 +46,7 @@ test("real data: a clinical protocol always wins over a card, in order and with 
   globalThis.fetch = async (p) => ({ ok: fs.existsSync(new URL("." + p, root)), json: async () => read(p) });
   const map = read("/kb/cards/protocols.json");
   for (const id of Object.keys(map).filter((k) => k !== "_book")) for (const n of map[id]) for (const q of [n, "treatment of " + n]) {
-    const r = await R.answer(q, [], null); assert.equal(r && r.id, id, q); assert.ok(r.text.length > 300 && !/undefined|null/.test(r.text), q);
+    const r = await R.answer(q, [], null); assert.equal(r && r.id, id, q); assert.ok(r.text.length > 300 && !/undefined|null|by AI|Sources:/.test(r.text) && r.refs.length, q);
   }
   const t = async (q, h) => (await R.answer(q, h || [], null) || {}).text || "";
   const k = await t("hyperkalemia management"); assert.match(k, /calcium gluconate/i); assert.match(k, /insulin/); assert.match(k, /\| Drug \| Dose \| Notes \|/);

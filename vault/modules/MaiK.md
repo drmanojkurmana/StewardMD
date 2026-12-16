@@ -685,5 +685,13 @@ laryngectomy for nasopharyngeal carcinoma.
 - `maik-cards.js` answers a plain disease question without the model. Order: clinical protocol (`kb/clinical-protocols/<id>.json`, steps plus drug and dose table), then encyclopedia card (`kb/cards/NN.json`), then the book and model.
 - `kb/cards/protocols.json` is hand-written: protocol id to the names that open it. Its `_book` list holds emergencies with no protocol whose card treatment is too thin; those go to the book and model. Add a protocol for one, then move its names out of `_book`.
 - Why: the cards' emergency treatment had holes (hyperkalaemia without insulin, DKA with insulin listed before fluids). A card with no first-line treatment never answers a treatment question.
-- Every answer carries its sources and says it is AI-drafted or may be incomplete. The protocols are `ai_drafted`; clinician review is pending.
+- The protocols are `ai_drafted`; clinician review is pending (shown inside Reference, see below).
 - The chat keeps the last question at the top while the answer streams; there is no "Show more" fold (`test/run-maik-answer-start-ui.mjs`).
+
+## Follow-ups and the list under an answer (2026-12-17)
+- The topic of a chat changes only when a question names its own disease. "reaction to it?", "when to start potassium" and "what next" keep the earlier one
+  (`maikCanonTopic` + `SMD_MAIK_CARDS.disease` + `continues()`); `maikResolveFollowup` no longer turns the topic into "next steps for X" or "antibiotics for X".
+  `pkg.asked` carries the typed words, so "treatment" late in a chat opens the protocol. Test: `test/run-maik-long-chat-ui.mjs` (4 long chats on the real screen).
+- Reference, KB page, prescription and web research are rows of one list (`.maik-next`). Card answers return `refs` (full book names, `BOOKS` in `maik-cards.js`); the text has
+  no source line and no "by AI" line (owner: never show it). A protocol not yet clinician-reviewed says so as the last line inside Reference.
+- The Reference list has class `smd-books-keep`: without it `emoji-icons.js` (smd_nobooks) replaces the real books with a fixed "Harrison, Oxford, Davidson" line.

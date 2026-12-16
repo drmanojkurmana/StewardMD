@@ -749,8 +749,25 @@
     if (!subj.length) return true;
     if (CORRECTION.test(String(q || ""))) return true;
     var prev = hist.slice(-HISTORY_TURNS * 2).map(function (h) { return String(h.text || h.content || ""); }).join(" ").toLowerCase();
-    for (var i = 0; i < subj.length; i++) if (prev.indexOf(subj[i].slice(0, Math.min(subj[i].length, 6))) === -1) return false;
+    for (var i = 0; i < subj.length; i++) if (prev.indexOf(subj[i].slice(0, Math.min(subj[i].length, 6))) === -1) return shortAndNoDisease(q);
     return true;
+  }
+  /* "dose of magnesium?", "how much antivenom", "why calcium", "discharge criteria" (owner 2026-12-17: "its forgetting"): the new word is not in
+   * the short history, yet the question names no disease of its own, so it is about the one being discussed. A long question is a new case, and
+   * "Side effects of linagliptin" names its subject: a drug asked about as a drug stays a fresh question. Only wording that leans on something
+   * said before counts: a bare unknown name ("kyasanur forest disease") must never be answered about the older disease. */
+  var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route)\b/i;
+  function shortAndNoDisease(q) {
+    var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
+    if (!K || !K.disease || K.disease(q) !== "") return false;
+    return LEANS.test(q) && String(q).trim().split(/\s+/).length <= 8 && !/\b(?:side|adverse) effects?\b|\binteractions?\b|\bmechanism\b|\bmoa\b/i.test(q);
+  }
+  /** The disease under discussion when the question itself does not name it: kept through any number of follow-ups (the prompt holds only the last
+   *  two turns, the book search only the last question). "" otherwise. */
+  function heldTopic(pkg) {
+    var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS, q = pkg && pkg.question || "", h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; });
+    if (!K || !K.topic || !h.length || !continues(q, h) || K.disease(q)) return "";
+    return K.topic(h, continues);
   }
   /* What a follow-up refers to is the previous answer's opening line and its bullets (the drug list),
    * not its footer. Keep those, drop citations, the source line and the verify line, then cap. */
@@ -791,6 +808,7 @@
      * the 4K budget of HISTORY_TURNS until measured (the 8K window itself stays). */
     if (continues(question, hist)) {
       L.push("Recent conversation:");
+      var held = heldTopic(pkg); if (held) L.push("Topic under discussion: " + held);
       // An aspect-only follow-up ("Drugs?", "side effects?") is about the answer just given. Showing
       // the exchange before it too made "Drugs?" after a CFS answer come back about carvedilol from the
       // varices turn (owner transcript, 2026-09-21). Corrections and named subjects keep both turns.
@@ -1147,6 +1165,7 @@
     if (!continues(q, hist)) return q;
     var prevQ = "";
     for (var i = hist.length - 1; i >= 0; i--) if (hist[i].role !== "assistant") { prevQ = String(hist[i].text || hist[i].content || ""); break; }
+    var held = heldTopic(pkg); if (held && (" " + prevQ.toLowerCase() + " ").indexOf(" " + held + " ") < 0) prevQ = held + " " + prevQ;
     return prevQ ? (clip(prevQ, 160) + " " + q) : q;
   }
   /** Resolves {evidenceText, passages, RAG} from the on-device book index, or null if ungrounded
@@ -1970,10 +1989,10 @@
     // CARD ANSWERS (maik-cards.js): a plain disease question is laid out from its checked card, no model run, so it also works on a hot phone.
     var CARDS = (typeof window !== "undefined") && window.SMD_MAIK_CARDS;
     if (CARDS && !(opts && (opts._noCard || opts.mode || opts.systemOverride || (opts.images && opts.images.length))) && ragEligible(packId)) {
-      return CARDS.answer(pkg && pkg.question, pkg && pkg.history, continues).then(function (c) {
+      return CARDS.answer(pkg && (pkg.asked || pkg.question), pkg && pkg.history, continues).then(function (c) {
         if (!c) { var o = {}, k; for (k in (opts || {})) o[k] = opts[k]; o._noCard = true; return answer(pkg, o, onDelta); }
         if (onDelta) try { onDelta(c.text); } catch (e) {}
-        return { text: c.text, checked: true, card: c.id, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null, model: (models() && models().PACKS[packId] && models().PACKS[packId].label) || packId };
+        return { text: c.text, checked: true, card: c.id, refs: c.refs, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null, model: (models() && models().PACKS[packId] && models().PACKS[packId].label) || packId };
       });
     }
     if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
