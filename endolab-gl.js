@@ -874,6 +874,11 @@
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tp=mix(vec3(0.0,0.4,0.45),vec3(0.0,0.38,0.34),wGa); vec3 tint=pow(vec3(clamp(lm*mix(1.1,1.65,wGa),0.02,1.0)),tp); col*=mix(vec3(1.0),tint,mix(0.45,0.42,wGa)); }",
     "  float fz=smoothstep(uFar-6.0+1.0*wGa,uFar-0.8,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0004,0.00006,0.00005)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
+    // Real look past the real footage (antrum, pylorus, bulb): a white-balance gain towards the colour of the real frames
+    // either side (HyperKvasir stomach and D2 are pinker and less orange than the drawn wall: measured chromaticity
+    // 0.45/0.28/0.27 and 0.41/0.32/0.27 against drawn 0.56/0.25/0.19 and 0.52/0.28/0.20). Brightness is kept.
+    "  if(uReal>0.5 && s>53.0){ float Yc=dot(col,vec3(0.299,0.587,0.114)); vec3 gc=mix(vec3(1.0),mix(vec3(0.81,1.11,1.40),vec3(0.78,1.14,1.36),smoothstep(62.0,64.0,s)),smoothstep(53.0,55.0,s));",
+    "    col*=gc; col*=Yc/max(dot(col,vec3(0.299,0.587,0.114)),1e-5); }",
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
