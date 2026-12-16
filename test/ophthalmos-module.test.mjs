@@ -132,8 +132,8 @@ for (const [name, count] of Object.entries(DECKS)) {
   ok("index.html loads ophthalmos-explore.js right after ophthalmos-learn.js", exJs > learnJs && learnJs > 0 && html.slice(learnJs, exJs).split(".js?v=").length === 2); // nothing loads between them (tag or smd_lazy_boot entry)
   ok("index.html loads ophthalmos-explore.css after ophthalmos-learn.css", exCss > learnCss && learnCss > 0);
   const tags = [...html.matchAll(/\/ophthalmos[\w-]*\.(?:js|css)\?v=([\w.-]+)/g)];
-  // Shared token: oph21 (redrawn figures legend + credit).
-  ok("every Ophthalmós tag in index.html is ?v=oph21 (" + tags.length + " tags)", tags.length === 22 && tags.every((m) => m[1] === "oph21"));
+  // Shared token: oph21-and2 (redrawn figures legend + credit).
+  ok("every Ophthalmós tag in index.html is ?v=oph21-and2 (" + tags.length + " tags)", tags.length === 22 && tags.every((m) => m[1] === "oph21-and2"));
 }
 
 // Learn loads lessons on open: index.json carries a summary for every listed lesson (title, minutes, picture).
