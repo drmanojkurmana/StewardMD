@@ -663,3 +663,13 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - Mac tests of the Q4 file: 77.6% on 539 guideline questions with book notes (69.9% before the notes training round), 68.4% on
   933 questions without notes (68.5% before). Not yet measured on a phone.
 - wrangler caps `r2 object put` at 300 MiB; bigger files go up as 40 MB multipart parts through a remote R2 binding.
+
+## Clinical Kompact V1 phone faults and fixes (iPhone 15 Pro, 2026-12-16, branch maik-kompact-convo)
+Ward-round test through the real chat box over USB. Faults and where each is fixed:
+- "Per standard international guidelines" opener: training habit (a fifth of the rows). `dropOpener()` in maik-local.js; a named guideline (NICE 2024) stays.
+- One paragraph: the model ignores layout rules in the system prompt but follows named headings after the question. `outlineFor()` (pack flag `outline`), only with book passages: from memory, long answers invented doses (hyperkalaemia "insulin 10 U/kg"). `breakUp()` is the net for a block of 4 or more sentences.
+- Lost topic: "indetail" read as a new subject. `maikDeslang()` / `unglue()`; "if not improving", "he is allergic to" now continue; a Knowledge Base card sets the topic.
+- Wrong dose with no warning while the book switch was off (magnesium 4 g for asthma). An unchecked dose is now removed (book on) or carries a warning (book off).
+- "dose of magnesium" after asthma opened the supplement label. `drug-dose.js covers()`: the label must list that use, else the book answers.
+- Heat: "Stopped early" note sat inside the medical text and hid a half-written line. `STOPPED_HOT`, `dropHalfLine()`. Serious heat = about 2 words a second, so a warm phone gets 4 to 6 bullets.
+Open: the model itself should be retrained on chat-style, multi-turn answers; these are app-side fixes.

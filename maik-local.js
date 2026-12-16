@@ -2241,7 +2241,7 @@
         // transcript 2026-09-20). Finish at the last complete sentence and flag it in the result.
         // The engine's "Stopped early: too hot" note is not medicine: it sat inside the claim check, hid the half-written last line from
         // finishCut and came out under "own knowledge" (iPhone 2026-12-16). Take it off here, put it back last.
-        var hotStop = STOPPED_HOT.test(text); if (hotStop) text = dropHalfLine(text.replace(STOPPED_HOT, ""));
+        var hotStop = STOPPED_HOT.test(text); if (hotStop) { text = dropHalfLine(text.replace(STOPPED_HOT, "")); if (!text.trim()) return { error: TOO_HOT }; }   // nothing written: say why, no second try on a hot phone
         var cut = finishCut(text); text = cut.text;
         // A leaked fine-tuning template is not an answer. MAiK Cortex (MedMO-4B) answered "Hi" with
         // "##Instruction: If you are a doctor... Question: ... ##Options:" (owner transcript,
