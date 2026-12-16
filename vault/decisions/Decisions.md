@@ -5,6 +5,33 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · MaiK Scribe: the device picks the voice model and fetches it by itself
+- **Decision.** The Scribe sheet has no engine, tier or remove-model buttons. `voiceTier()` is automatic
+  (`smd_voice_tier_mode` unset/"auto"): iOS with 7 GB or more RAM gets the best model, everything else the standard
+  one; Settings > Voice models keeps Automatic / Standard / Best for a manual pick. Opening Scribe downloads the model
+  for the chosen language in the background (Wi-Fi only, off with `smd_voice_autodl="0"`); English uses live phone
+  speech until it is ready. Language defaults to English and is remembered (`smd_scribe_lang`).
+- **Why.** Owner: "give Audio Model as per device ... good one gets better models automatically downloaded ... single
+  button ... premium simple and classic UI". His iPad showed "Transcription took too long" with Pro + Auto: Auto routed
+  to the Telugu model pinned to Telugu, the needed model was missing, and a fixed 45 s guard gave up.
+- **Trade-off.** This sets aside "Nothing downloads without a tap" (2026-09-11, on-device packs) for the Scribe voice
+  model only. App Store builds cannot bundle the models, so "at install" became "first launch (one-tap sheet) or first
+  Scribe open". The beam-5 decode speed on device needs a native rebuild; not changed here.
+- **Status.** PR open, not merged, not phone-tested.
+
+## 2026-12-16 · Alerts: clean card text, weekly picks in Notifications
+- **Decision.** Alerts cards show plain text cut at a sentence or word boundary (`teaser()` in `functions/_updates_util.js`,
+  `nTeaser()` in `home.js`, same rules, tested for parity); the server rebuilds `body` from `summary` on read, so rows
+  stored with the old raw 240-character slice are fixed without a migration. The card link reads "Reference". The
+  Notifications tab (`?notices=1`) lists hand-published items plus up to 5 crawl items a week, picked by the Monday
+  06:00 UTC digest cron (`pickWeeklyNotices`, table `update_notices`, made on first use): stored in the last 7 days,
+  from an enabled registry source, with a reference link, most important first. `POST /api/updates/weekly-notices` runs it by hand.
+- **Why.** Owner (screenshot): raw `**` and `*` marks, text cut mid-word, newest item July; "automatic every week updates".
+  The tab only listed items published by hand, so it went quiet when nobody published.
+- **Trade-off.** No extra push for weekly picks (the daily crawl already queues one). The daily crawl itself could not be
+  checked from the cloud session (stewardmd.in not reachable); a quiet week picks nothing.
+- **Status.** Merged (PR 3105).
+
 ## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
 - **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
   near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
@@ -13172,3 +13199,14 @@ with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tag
 refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
 build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
 nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
+
+## 2026-12-16 - Melt kept only where it suits
+Owner, same evening: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". lqh-modules.js now lists
+only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choices). PrepNucleus keeps its own. Every
+work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
+SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
+Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.

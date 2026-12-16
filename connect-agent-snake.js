@@ -62,10 +62,10 @@
       dead: false,
       random: state.random
     };
-    if (nx < 0 || nx >= state.cols || ny < 0 || ny >= state.rows) {
-      out.dead = true;
-      return out;
-    }
+    if (nx < 0) nx = state.cols - 1;
+    else if (nx >= state.cols) nx = 0;
+    if (ny < 0) ny = state.rows - 1;
+    else if (ny >= state.rows) ny = 0;
     var ate = nx === state.food[0] && ny === state.food[1];
     var body = ate ? state.snake : state.snake.slice(0, state.snake.length - 1);
     if (occupied(body, nx, ny)) {
@@ -115,7 +115,7 @@
       ink: '#111C44', mut: '#475069', cardBg: 'rgba(255, 253, 249, 0.92)', line: '#D8E0F0', accent: '#1B41BF'
     }
   };
-  var GRID = 14, TICK_MS = Math.round(1000 / 7);
+  var GRID = 14, TICK_MS = Math.round(1000 / 5.5);
 
   function roundRectPath(ctx, x, y, w, h, r) {
     var rad = Math.min(r, w / 2, h / 2);
@@ -286,6 +286,7 @@
     }
 
     function interpPt(a, b, t) {
+      if (Math.abs(b[0] - a[0]) > 1 || Math.abs(b[1] - a[1]) > 1) return [b[0], b[1]];
       return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     }
 
@@ -357,7 +358,13 @@
         ctx.lineWidth = cell * 0.72;
         ctx.beginPath();
         ctx.moveTo(pts[0][0], pts[0][1]);
-        for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j][0], pts[j][1]);
+        for (var j = 1; j < pts.length; j++) {
+          if (Math.abs(pts[j][0] - pts[j - 1][0]) > cell * 2 || Math.abs(pts[j][1] - pts[j - 1][1]) > cell * 2) {
+            ctx.moveTo(pts[j][0], pts[j][1]);
+          } else {
+            ctx.lineTo(pts[j][0], pts[j][1]);
+          }
+        }
         ctx.stroke();
       }
       for (var s = pts.length - 1; s >= 0; s--) {
@@ -434,7 +441,7 @@
         ctx.font = '700 14px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(!started ? 'Tap or swipe to play Snake' : ('Score ' + state.score + ' - Tap to play again'), size / 2, size / 2);
+        ctx.fillText(!started ? 'Swipe or tap to steer (walls wrap!)' : ('Score ' + state.score + ' - Tap to play again'), size / 2, size / 2);
         ctx.textAlign = 'left';
       }
 
@@ -455,35 +462,60 @@
       if (timer) { clearInterval(timer); timer = null; }
       if (rafId && window.cancelAnimationFrame) { window.cancelAnimationFrame(rafId); rafId = null; }
     }
-    function onCanvasTap() {
+    var touchSwiped = false;
+    function steerByTap(clientX, clientY) {
+      var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+      if (!rect || !rect.width || !rect.height) return;
+      var tx = ((clientX - rect.left) / rect.width) * size;
+      var ty = ((clientY - rect.top) / rect.height) * size;
+      var hx = (state.snake[0][0] + 0.5) * cell;
+      var hy = (state.snake[0][1] + 0.5) * cell;
+      var dx = tx - hx;
+      var dy = ty - hy;
+      if (state.dir === 'left' || state.dir === 'right') {
+        requestDir(dy < 0 ? 'up' : 'down');
+      } else {
+        requestDir(dx < 0 ? 'left' : 'right');
+      }
+    }
+    function onCanvasTap(e) {
       if (!started) { started = true; lastTickTs = Date.now(); startLoops(); draw(); return; }
-      if (state.dead) { restart(); }
+      if (state.dead) { restart(); return; }
+      if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        steerByTap(e.clientX, e.clientY);
+      }
     }
     function onTouchStart(e) {
       var t = e.changedTouches[0];
       touchX = t.clientX; touchY = t.clientY;
+      touchSwiped = false;
     }
-    function onTouchEnd(e) {
-      var t = e.changedTouches[0];
+    function onTouchMove(e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
       var dx = t.clientX - touchX, dy = t.clientY - touchY;
-      if (Math.abs(dx) < 20 && Math.abs(dy) < 20) { onCanvasTap(); return; }
+      if (Math.abs(dx) < 16 && Math.abs(dy) < 16) return;
+      touchSwiped = true;
+      touchX = t.clientX; touchY = t.clientY;
       if (Math.abs(dx) > Math.abs(dy)) requestDir(dx > 0 ? 'right' : 'left');
       else requestDir(dy > 0 ? 'down' : 'up');
     }
-    function onKeyDown(e) {
-      if (!document.body.contains(canvas)) return;
-      var k = e.key;
-      var map = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
-      if (map[k]) { e.preventDefault(); requestDir(map[k]); }
+    function onTouchEnd(e) {
+      var t = e.changedTouches[0];
+      if (touchSwiped) return;
+      var dx = t.clientX - touchX, dy = t.clientY - touchY;
+      if (Math.abs(dx) < 16 && Math.abs(dy) < 16) { onCanvasTap(t); return; }
+      if (Math.abs(dx) > Math.abs(dy)) requestDir(dx > 0 ? 'right' : 'left');
+      else requestDir(dy > 0 ? 'down' : 'up');
     }
     function onVisibility() {
       if (document.hidden) stopLoops();
       else if (started && !state.dead) startLoops();
     }
     canvas.addEventListener('click', onCanvasTap);
-    canvas.addEventListener('touchstart', onTouchStart);
-    canvas.addEventListener('touchend', onTouchEnd);
-    document.addEventListener('keydown', onKeyDown);
+    canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+    canvas.addEventListener('touchmove', onTouchMove, { passive: true });
+    canvas.addEventListener('touchend', onTouchEnd, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     updateHud();
     draw();
@@ -492,8 +524,8 @@
         stopLoops();
         canvas.removeEventListener('click', onCanvasTap);
         canvas.removeEventListener('touchstart', onTouchStart);
+        canvas.removeEventListener('touchmove', onTouchMove);
         canvas.removeEventListener('touchend', onTouchEnd);
-        document.removeEventListener('keydown', onKeyDown);
         document.removeEventListener('visibilitychange', onVisibility);
       }
     };

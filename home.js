@@ -11997,7 +11997,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
 
   /* ---- data ---- */
   function fetchNotices() {
-    return fetch(NOTIF_API + "?auto=0&limit=50", { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); })
+    // notices=1: items published by hand plus the most important new updates the weekly job picks (server side).
+    return fetch(NOTIF_API + "?notices=1&limit=50", { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); })
       .then(function (j) { _notifItems = (j && j.items) || []; return _notifItems; }).catch(function () { _notifItems = _notifItems || []; return _notifItems; });
   }
   function fetchFeed(reset) {
@@ -12028,30 +12029,51 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
   /* ---- Tab 1: app notices ---- */
   function nItemHTML(it) {
     var hi = it.importance === "high" || it.importance === "critical";
-    var link = it.url ? '<a class="mu-srclink" href="' + nEsc(it.url) + '" target="_blank" rel="noopener noreferrer">Read source</a>' : "";
-    return '<li class="mu-row mu-row-static">' +
+    var link = it.url ? '<a class="mu-srclink" href="' + nEsc(it.url) + '" target="_blank" rel="noopener noreferrer">Reference</a>' : "";
+    // Plain-text preview of the full summary (markdown stripped, never cut mid-word); tap the row for the whole update.
+    var lead = nTeaser(it.summary || it.body, 280);
+    var tap = it.id ? ' data-uid="' + nEsc(it.id) + '" role="button" tabindex="0"' : "";
+    return '<li class="mu-row mu-row-static"' + tap + '>' +
       '<div class="mu-line1"><span class="mu-kind">' + nEsc((NCAT_TXT[it.category] || "Update")) + '</span>' +
         (hi ? '<span class="mu-imp">Important</span>' : "") + '<time class="mu-when">' + nEsc(nWhen(it.ts)) + '</time></div>' +
       '<h3 class="mu-title">' + nEsc(it.title) + '</h3>' +
-      (it.body ? '<p class="mu-lead mu-lead-full">' + nEsc(it.body) + '</p>' : "") +
+      (lead ? '<p class="mu-lead mu-lead-full">' + nEsc(lead) + '</p>' : "") +
       ((it.source || link) ? '<div class="mu-src">' + (it.source ? nEsc(it.source) : "") + link + '</div>' : "") +
       '</li>';
   }
   function renderNotices() {
     var body = _notifRoot && _notifRoot.querySelector("#ntfNotices"); if (!body) return;
-    var items = _notifItems || [];
+    var items = (_notifItems || []).slice().sort(function (x, y) { return (y.ts || 0) - (x.ts || 0); });
     body.innerHTML = items.length ? '<ul class="mu-group">' + items.map(nItemHTML).join("") + '</ul>'
-      : '<div class="mu-empty"><b>No notifications</b><span>Announcements from the StewardMD team will appear here.</span></div>';
+      : '<div class="mu-empty"><b>No notifications</b><span>Announcements from the StewardMD team and each week\u2019s most important medical updates appear here.</span></div>';
     muReveal(body);
   }
 
   /* ---- Tab 2: medical updates feed ---- */
-  // Teaser: first line of the summary, markdown stripped, cut at a word boundary.
+  // Summaries are light markdown (**bold**, "• " bullets, bold colon-headings). Cards show plain text:
+  // strip the markup and join the lines into prose. Same rules as functions/_updates_util.js plainText().
+  function nPlain(src) {
+    return String(src || "").split(/\r?\n/).map(function (ln) {
+      return ln.replace(/(^|\s)[*\u2022]\s+(?=\*\*|[A-Z0-9])/g, "$1")
+        .replace(/^\s*#{1,6}\s+/, "")
+        .replace(/^\s*(?:[•\-\*\u2022]|\d+[.)])\s+/, "")
+        .replace(/\*\*|__/g, "")
+        .replace(/(^|[\s(])[*_](\S(?:[^*_]*\S)?)[*_](?=[\s).,;:!?]|$)/g, "$1$2")
+        .replace(/`+/g, "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/\s+/g, " ").trim();
+    }).filter(Boolean).map(function (ln) { return /[.!?:;\u2026]$/.test(ln) ? ln : ln + "."; })
+      .join(" ").replace(/:\./g, ":").replace(/\s+([.,;:!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  }
+  // Teaser: plain text, whole sentences when they fit, else cut at a word boundary with an ellipsis.
   function nTeaser(src, n) {
-    var t = String(src || "").split("\n")[0].replace(/\*\*/g, "").replace(/^[•\-\*]\s+/, "").trim();
+    var t = nPlain(src);
     if (t.length <= n) return t;
-    t = t.slice(0, n); var sp = t.lastIndexOf(" ");
-    return (sp > n * 0.6 ? t.slice(0, sp) : t).replace(/[\s,.;:]+$/, "") + "\u2026";
+    var head = t.slice(0, n);
+    var stop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+    if (stop >= n * 0.5) return head.slice(0, stop + 1);
+    var sp = head.lastIndexOf(" ");
+    return (sp > 0 ? head.slice(0, sp) : head).replace(/[\s,.;:(\-]+$/, "") + "\u2026";
   }
   var _feedPrevSeen = 0;   // seen-timestamp captured when the panel opened, so unread rows can be marked
   var TYPE_TXT = { guideline: "Guideline", drug_approval: "Drug approval", safety_alert: "Safety alert", trial: "Trial" };
@@ -12205,6 +12227,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     sc.addEventListener("scroll", function () {
       if (_activeTab !== "updates" || _feedEnd || _feedLoading) return;
       if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 120) fetchFeed(false).then(renderFeed);
+    });
+    // Notifications rows open the same detail page; the Reference link keeps its own tap.
+    var nl = _notifRoot.querySelector("#ntfNotices");
+    nl.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) return;
+      var row = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (row) openDetail(row.getAttribute("data-uid"));
+    });
+    nl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest && e.target.closest("a")) return;
+      var row = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (row) { e.preventDefault(); openDetail(row.getAttribute("data-uid")); }
     });
     _notifRoot.querySelector("#ntfFeed").addEventListener("click", function (e) {
       var card = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (card) openDetail(card.getAttribute("data-uid"));
@@ -13226,7 +13259,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-row-static{display:block;padding:14px 20px}",
       ".mu .mu-dcol{display:flex;flex-direction:column;align-items:center;padding-top:2px;font:500 12px/1.2 var(--mu-f);color:var(--mu-mut);text-transform:uppercase;letter-spacing:.02em}",
       ".mu .mu-dcol b{font:600 22px/1 var(--mu-f);letter-spacing:-.02em;color:var(--mu-ink);font-variant-numeric:tabular-nums}",
-      ".mu .mu-row-static{cursor:default}",
+      ".mu .mu-row-static{cursor:default}.mu .mu-row-static[data-uid]{cursor:pointer}",
       ".mu .mu-row[data-uid]:active{background:var(--mu-press)}",
       "@media (hover:hover){.mu .mu-row[data-uid]:hover{background:var(--mu-press)}}",
       ".mu .mu-row:focus-visible{outline:2px solid var(--mu-acc);outline-offset:-2px}",

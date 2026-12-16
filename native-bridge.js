@@ -806,7 +806,11 @@
             if (!current()) return;
             if (fr && fr.installed) {
               try { console.info("[SV-native] " + modelKey + " missing -> using installed " + FB); } catch (e) {}
-              modelKey = FB; m = WHISPER_MODELS[FB]; begin();
+              modelKey = FB; m = WHISPER_MODELS[FB];
+              // The caller pinned a language only because of the model it asked for (the Telugu specialist
+              // under Auto): on the multilingual fallback, decode the language it really meant.
+              if (opts.fallbackLanguage) lang = opts.fallbackLanguage;
+              begin();
             } else { startDownload(); }
           }).catch(function () { startDownload(); });
           return;

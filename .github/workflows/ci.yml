@@ -237,6 +237,26 @@ jobs:
           path: test-artifacts/settings-v2/
           if-no-files-found: ignore
 
+  # MaiK Scribe sheet in a real headless Chrome (voice.js openDialog): small phone, large phone, iPad portrait and
+  # landscape, light and dark, for each place it opens. No big rows (Fast/Clinical, model tiers, remove model, debug),
+  # nothing cut or off screen, tap targets, contrast, the language picker and the recording / writing states.
+  maik-scribe-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: MaiK Scribe sheet UI harness
+        run: SHOT_DIR=test-artifacts/maik-scribe CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-maik-scribe-sheet-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maik-scribe-screens
+          path: test-artifacts/maik-scribe/
+          if-no-files-found: ignore
+
   # Endoscopy Clinical Reporting in a real headless Chrome: a synthetic endoscopy tower drawn on a canvas stands in for
   # the phone camera, and timed speech is replayed, through the real app with the clinical flag on (and off). Synthetic
   # data only. It does not test a phone, a microphone, AirPods or any tower hardware.

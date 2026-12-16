@@ -1,0 +1,36 @@
+Integrate the institution logo pack into our AI thesis engine.
+
+The pack (india_medical_institution_logos) contains all logos in index.json (v2, state-by-state expanded), each an 800x800
+white-square PNG, in three folders:
+- 01_medical_universities/ (58)
+- 02_aiims_and_national_institutes/ (36)
+- 03_medical_colleges/ (114)
+plus index.json / index.csv with: name, full_name (college FULL official
+name), category, city, state, university_full_name (FULL affiliating
+university name), university_city, university_state, filename, filepath,
+search_terms, source URLs, notes. Print full_name + city/state and
+university_full_name + university city/state on the thesis title page.
+
+Requirements:
+1. Copy the logo folders into the app's static/assets directory and load
+   index.json as the institution registry. Do not rename files.
+2. Institution picker: searchable dropdown/autocomplete over name + city +
+   state + search_terms, grouped by category, showing a small logo thumbnail
+   next to each institution. Fuzzy match must handle abbreviations and common
+   variants (e.g. "AIIMS Delhi" -> AIIMS New Delhi, "PGI Chandigarh" ->
+   PGIMER Chandigarh, "RUHS" -> Rajasthan University of Health Sciences Jaipur,
+   "MAMC" -> Maulana Azad Medical College). Add an aliases map for these.
+3. Thesis title page: place the selected institution's logo centred above the
+   institution name, sized by height (not stretched), on white. Also use it in
+   the certificate/declaration page header if the template has one.
+4. Fallback order when the exact college is not in the pack:
+   college logo -> affiliating medical university logo -> no logo (never use a
+   wrong institution's logo, never use a generic AIIMS logo for a non-AIIMS
+   college). Let the user upload a custom logo, which overrides the pack.
+5. Keep a "logo missing" log of institution names users searched for that had
+   no match, so we can expand the pack later. missing.txt lists known gaps.
+6. Verify: generate sample title pages for AIIMS New Delhi, PGIMER Chandigarh,
+   NIMHANS Bengaluru, JIPMER Puducherry, RUHS Jaipur and one medical college,
+   and confirm each logo is correct, sharp enough, and not distorted.
+Report back: where assets were placed, how matching/aliases work, and the
+sample pages generated.
