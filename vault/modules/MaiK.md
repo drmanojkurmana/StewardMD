@@ -673,3 +673,10 @@ Ward-round test through the real chat box over USB. Faults and where each is fix
 - "dose of magnesium" after asthma opened the supplement label. `drug-dose.js covers()`: the label must list that use, else the book answers.
 - Heat: "Stopped early" note sat inside the medical text and hid a half-written line. `STOPPED_HOT`, `dropHalfLine()`. Serious heat = about 2 words a second, so a warm phone gets 4 to 6 bullets.
 Open: the model itself should be retrained on chat-style, multi-turn answers; these are app-side fixes.
+
+### Card answers (2026-12-16, same branch, inert until the card data ships)
+`maik-cards.js`: a plain disease question ("scrub typhus", "treatment?", "tell me in detail") is laid out from its checked encyclopedia card, with
+headings, bold, bullets and book names. No model run: about 10 ms, works on a hot phone. Anything narrower returns null and the model answers.
+Data = `kb/cards/` (names.json + 64 shards, 16 MB, 5.4 MB zipped) built by medgemma-train `lookup/enc_pack.py`; NOT in the repo yet (owner yes needed).
+No data, or the book switch off = old behaviour. Why not let the model draw dose tables: asked for one it invented total-body irradiation and
+laryngectomy for nasopharyngeal carcinoma.

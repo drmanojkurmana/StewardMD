@@ -839,7 +839,7 @@
     if (heatLevel() >= 1) return "\n\nAnswer in 4 to 6 short bullet points, the most important first.";   // a warm phone writes about 2 words a second
     if (/\b(?:difference|compare|versus|vs)\b/i.test(q)) return "\n\nAnswer as a Markdown table with one row per feature.";
     var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
-    return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Leave out a heading the reference material says nothing about.";
+    return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Start every bullet with its key term in **bold**. Give a dose only if the reference material states it. Leave out a heading the reference material says nothing about.";
   }
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
@@ -1966,8 +1966,17 @@
   function answer(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
-    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     var packId = (opts && opts.pack) || currentPack();
+    // CARD ANSWERS (maik-cards.js): a plain disease question is laid out from its checked card, no model run, so it also works on a hot phone.
+    var CARDS = (typeof window !== "undefined") && window.SMD_MAIK_CARDS;
+    if (CARDS && !(opts && (opts._noCard || opts.mode || opts.systemOverride || (opts.images && opts.images.length))) && ragEligible(packId)) {
+      return CARDS.answer(pkg && pkg.question, pkg && pkg.history, continues).then(function (c) {
+        if (!c) { var o = {}, k; for (k in (opts || {})) o[k] = opts[k]; o._noCard = true; return answer(pkg, o, onDelta); }
+        if (onDelta) try { onDelta(c.text); } catch (e) {}
+        return { text: c.text, checked: true, card: c.id, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null, model: (models() && models().PACKS[packId] && models().PACKS[packId].label) || packId };
+      });
+    }
+    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
     if (images.length && !visionReady(packId)) {
@@ -2046,6 +2055,8 @@
           "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question
           + outlineFor(pkg && pkg.question, packId, opts);
       }
+      // Nothing found in the book: points, but short. Asked to write long from memory this model invents treatment.
+      else if (!images.length && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
       // Regenerate-on-evidence (claim-level grounding found nothing it could support the first time).
