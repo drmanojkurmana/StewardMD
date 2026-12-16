@@ -1407,6 +1407,11 @@ html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first{font-weight:700}
 #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn{position:relative;width:38px;min-width:38px;height:38px;padding:0;justify-content:center;border-radius:19px;color:#fff;background:transparent}
 #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn .rds-icon{color:#fff}
 #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn::before{content:"";position:absolute;inset:-3px}
+/* The menu's text labels ("Dark mode", "Notifications", "Privacy mode") are ID selectors, so they outranked the strip
+   above and printed over the iPad header icons (owner screenshot 2026-12-16). Same IDs here, plus the inline class,
+   so the inline icons only ever carry the empty 44 px hit area. The phone menu keeps its labels. */
+html #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline :is(#v4ThemeBtn,#v3BellBtn,.smd-pv-btn,.rds-icon-btn)::before,
+html body.dark #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline :is(#v4ThemeBtn,#v3BellBtn,.smd-pv-btn,.rds-icon-btn)::before{content:"";position:absolute;inset:-3px;width:auto;height:auto;background:none}
 #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn:active{background:rgba(255,255,255,.14)}
 #homeV2#homeV2#homeV2.rnav .hrf-head #hrfMore[hidden]{display:none}
 /* The theme's accent for surfaces outside home (sidebar drawer, Clinical Progress). Also set in sidebar-redesign.js;

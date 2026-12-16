@@ -1,0 +1,41 @@
+name: iPad header, sidebar and Settings UI
+# Owner 2026-12-16: the iPad home header printed "Dark mode" and "Notifications" over its icons, and the sidebar
+# and Settings were phone layouts on the iPad. This runs test/run-ipad-shell-ui.mjs in a real headless Chrome as an
+# iPad (touch, large screen) and as a phone, and keeps pictures of main next to the branch for the PR.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'index.html', 'test/run-ipad-shell-ui.mjs', '.github/workflows/ipad-shell-ui.yml']
+  push:
+    branches: [main]
+    paths: ['home.js', 'redesign-system.css', 'settings-v2.css', 'sidebar-redesign.js', 'ipad-account.css', 'ipad-native.css', 'test/run-ipad-shell-ui.mjs', '.github/workflows/ipad-shell-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Header, sidebar and Settings on iPad and phone
+        run: SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/ipad-shell node test/run-ipad-shell-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipad-shell-screens
+          path: test-output/ipad-shell/
+          if-no-files-found: ignore

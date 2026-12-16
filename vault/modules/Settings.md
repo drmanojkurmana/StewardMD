@@ -83,6 +83,26 @@ The existing `test/run-graphite-dark-ui.mjs` harness has a syntax issue that pre
 category's groups on the right. Same `settings-ui.js` nodes and handlers; CSS only. Experimental keeps its centred column.
 Phones and Split View (507 px) are unchanged.
 
+## iPad: Settings v2 split view, floating sidebar, clean header icons (owner 2026-12-16)
+Owner sent an iPad screenshot of the home header reading "DarkNotifications mode": the "..." menu's text labels
+(`redesign-system.css`, `#homeV2#homeV2#homeV2.rnav .hrf-menu #v4ThemeBtn::before{content:"Dark mode"}`, 4 IDs)
+outranked the iPad inline strip (3 IDs) after the 2026-12-12 a11y change removed the old `content:none!important`.
+The strip now repeats the same IDs plus `.hrf-inline`, so iPad header icons carry only the empty 44 px hit area;
+the phone menu keeps its labels.
+
+Settings v2 on a tablet (`html.smd-tablet`) at 768 px and wider is the iPadOS split view (`sidebar-redesign.js`
+`v2applySplit`, `settings-v2.css` `.sv2-split`): the list is a 320 px column (375 px from 1100 px), the chosen page
+fills the right pane, General opens first, tapping a row swaps the pane (never stacks), the row is marked
+(`.sv2-sel`, `aria-current`), there is no back button and the edge swipe does not pop. Escape closes Settings.
+Resizing below 768 px (narrow Split View) goes back to the drill-down. Kill switch: `localStorage smd_settings_split = "0"`.
+The legacy split in `ipad-account.css` only applies to the old Settings.
+
+The sidebar drawer on a tablet (700 px and wider) is a floating rounded panel: 360 px, 10 px from the edges, 24 px
+corners, 52 px rows, sticky header. Phones keep the 286 px drawer. A pinned always-on sidebar was not done: it
+would reflow every screen under it.
+
+Checked by `test/run-ipad-shell-ui.mjs` (workflow `ipad-shell-ui.yml`, with before pictures of main).
+
 ## Home ignores Display size (owner 2026-11-11)
 Home (`#homeV2`, incl. the StewardMD Pro banner) always draws at the Auto fit size for the device, whatever font size,
 preset or density the user picks; every other screen still follows them. `home.js` `homeFitD()` (called from
