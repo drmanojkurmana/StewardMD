@@ -165,8 +165,24 @@
   // A clip with "loop" {n, fps, ux, uy, ur, lx, ly, s0, s1, seq?} plays lx-<key>-loop-NN.jpg in time (a live spurt), cut with the
   // same far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). seq is the
   // frame order of one cycle (default 0..n-1); neighbours cross-fade. Until every loop frame has loaded, the stills show.
-  function drawLoop(ctx, st, f, ls, cx, cy, R) {
-    var lp = ls.c.loop, key = clipKey(f) + "-loop", ok = true, vid = lp.video && vidOn() ? lxVid(lp.video) : null;
+  // A clip with "wash" {video, ux, uy, ur, s0, s1} plays that video once when the trainee washes at the lesion (water on an
+  // adherent clot that stays put), over the stills, fading back to them at the end. Same crop rule as "loop".
+  function washVid(st, f, w) {
+    var v = lxVids[w.video], ws = st.lxWash;
+    if (v === undefined) { lxVid(w.video); v = lxVids[w.video]; if (v) { v.loop = false; v.pause(); } }   // preload while the lesion shows
+    if (!v) return null;
+    if (st.washing > 0 && (!ws || ws.id !== f.id || ws.done)) {
+      try { v.currentTime = 0; } catch (e) {}
+      var pr = v.play(); if (pr && pr.then) pr.then(null, function () {});
+      ws = st.lxWash = { id: f.id, done: false };
+    }
+    if (!v || !ws || ws.id !== f.id || ws.done) return null;
+    if (v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) { ws.done = true; return null; }
+    clearTimeout(v._idle); v._idle = setTimeout(function () { v.pause(); if (st.lxWash) st.lxWash.done = true; }, 400);
+    return v.readyState >= 2 && v.videoWidth ? v : null;
+  }
+  function drawLoop(ctx, st, f, ls, cx, cy, R, lpW, vidW) {
+    var lp = lpW || ls.c.loop, key = clipKey(f) + "-loop", ok = true, vid = vidW || (lp.video && vidOn() ? lxVid(lp.video) : null);
     if (!vid) { for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false; }
     if (!ok) return false;
     var seq = lp.seq || null, len = seq ? seq.length : lp.n, ph = (clock() * lp.fps / 1000) % len, k0 = Math.floor(ph);
@@ -178,8 +194,10 @@
     if (lp.lx != null) { var lu = (lp.lx - x0) / side, lv = (lp.ly - y0) / side; if (lu > 0.05 && lu < 0.95 && lv > 0.05 && lv < 0.95) { fr.lumen = true; fr.cx = lu; fr.cy = lv; } }
     var tqT = lesionAngle(fr, ls, st), prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
     var tq = st.vidRot = prev + dq * 0.18, q = placeLesion(fr, ls, tq, cx, cy, R);
-    ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq);
+    var al = 1;
+    if (vidW) { var dur = vid.duration || 6; al = Math.max(0, Math.min(1, (dur - vid.currentTime) / 0.6, vid.currentTime / 0.25)); }
+    else { ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(q.x, q.y); ctx.rotate(tq);
     ctx.drawImage(im, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S);
     if (im2 !== im && fa > 0.01) { ctx.globalAlpha = fa; ctx.drawImage(im2, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.globalAlpha = 1; }
     ctx.restore();
@@ -206,6 +224,8 @@
       ctx.drawImage(im, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
     }
     ctx.globalAlpha = 1;
+    var wv = ls.c.wash && vidOn() ? washVid(st, f, ls.c.wash) : null;
+    if (wv) { var keep = st.lxPt; drawLoop(ctx, st, f, ls, cx, cy, R, ls.c.wash, wv); st.lxPt = keep; }
     if (lead) st.lxPt = { id: f.id, x: (lead.x - cx) / R, y: (lead.y - cy) / R, r: lead.r / R };
     return true;
   }
