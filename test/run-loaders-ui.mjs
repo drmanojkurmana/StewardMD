@@ -168,7 +168,7 @@ try {
   const tap = async (p) => { await mouse("mousePressed", p); await sleep(40); await mouse("mouseReleased", p); };
   const open = async (kind) => {
     await ev(`HARNESS.clear()`); await ev(`HARNESS.cover("${kind}")`); await sleep(750);
-    await ev(`window.__behind = 0; document.body.onclick = () => { window.__behind++; }`);
+    await ev(`(window.__behind = 0, document.body.onclick = () => { window.__behind++; }, 1)`);
   };
   const hint = () => ev(`(document.querySelector(".smd-ld-hint") || {}).textContent || ""`);
 
@@ -194,13 +194,13 @@ try {
     await mouse("mouseMoved", await at(".smd-ld-st", fx, fy)); await film(4, 70);
   }
   await mouse("mouseMoved", await at(".smd-ld-st", 0.98, 0.5)); await sleep(260);
-  ok(await ev(`/translate\(1[0-9]/.test(document.querySelector(".smd-ld-eye .ir").style.transform)`), "eye: the iris follows the finger");
+  ok(await ev(`/translate\(1[0-9]/.test(document.querySelector(".smd-ld-ey .ir").style.transform)`), "eye: the iris follows the finger");
 
   await open("scan"); await film(4);
-  const top = await at(".smd-ld-scan", 0.5, 0.1);
+  const top = await at(".smd-ld-sc", 0.5, 0.1);
   await mouse("mousePressed", top);
   for (let i = 1; i <= 8; i++) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
-  ok(await ev(`(() => { const b = document.querySelector(".smd-ld-scan"); return b.classList.contains("man") && /translateY\(\d{2}/.test(b.querySelector("u").style.transform); })()`), "scan: the line follows a drag down the body");
+  ok(await ev(`(() => { const b = document.querySelector(".smd-ld-sc"); return b.classList.contains("man") && /translateY\(\d{2}/.test(b.querySelector("u").style.transform); })()`), "scan: the line follows a drag down the body");
   for (let i = 7; i >= 3; i--) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
   await mouse("mouseReleased", { x: top.x, y: top.y + 42 }); await film(6);
   ok(await ev(`window.__behind === 0`), "scan: dragging never reaches the screen behind");
@@ -210,9 +210,9 @@ try {
   ok(/Card 4\./.test(await hint()), "study: each tap deals a card and counts it");
 
   await open("scope"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
-  ok(await ev(`document.querySelector(".smd-ld-scope").classList.contains("zoom")`), "scope: a tap travels further in");
+  ok(await ev(`document.querySelector(".smd-ld-sco").classList.contains("zoom")`), "scope: a tap travels further in");
   await open("pulse"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
-  ok(await ev(`document.querySelector(".smd-ld-pulse").classList.contains("done") && !document.querySelector(".smd-ld-fact")`), "pulse: a tap shows the check, still with nothing to read");
+  ok(await ev(`document.querySelector(".smd-ld-pl").classList.contains("done") && !document.querySelector(".smd-ld-fact")`), "pulse: a tap shows the check, still with nothing to read");
   await film(10);
 
   await reduce(true); await open("heart");

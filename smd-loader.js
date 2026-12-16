@@ -248,33 +248,33 @@
     ".smd-ld-lung.man g{animation:none;transform:scale(.96,.97)}" +
     ".smd-ld-lung.man.in g{transform:scale(1.17,1.12);transition-duration:1.9s}" +
     /* scan and image: a line sweeps down and back, the shape fills in behind it; a finger can take the line */
-    ".smd-ld-scan{position:relative;width:124px;height:156px;color:var(--ld-acc)}" +
-    ".smd-ld-scan.img{width:156px;height:124px}" +
-    ".smd-ld-scan svg{position:absolute;left:50%;top:18px;width:62px;height:120px;margin-left:-31px}" +
-    ".smd-ld-scan.img svg{top:22px;width:104px;height:80px;margin-left:-52px}" +
-    ".smd-ld-scan .s0{opacity:.15}" +
-    ".smd-ld-scan .s1{opacity:.82;animation:smdLdFill 2.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}" +
-    ".smd-ld-scan u{position:absolute;left:12px;right:12px;top:18px;height:2px;border-radius:2px;background:var(--ld-acc);text-decoration:none;animation:smdLdLine 2.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}" +
-    ".smd-ld-scan u:after{content:'';position:absolute;right:-6px;top:50%;width:11px;height:11px;margin-top:-5.5px;box-sizing:border-box;border-radius:50%;background:var(--ld-card);border:2px solid var(--ld-acc)}" +
-    ".smd-ld-scan.img u{top:22px;animation-name:smdLdLine2}" +
-    ".smd-ld-scan.man .s1,.smd-ld-scan.man u{animation:none}" +
-    ".smd-ld-scan b{position:absolute;width:18px;height:18px;border:2px solid var(--ld-acc);opacity:.75}" +
-    ".smd-ld-scan .tl{left:0;top:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}" +
-    ".smd-ld-scan .tr{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}" +
-    ".smd-ld-scan .bl{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 8px}" +
-    ".smd-ld-scan .br{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 8px 0}" +
+    ".smd-ld-sc{position:relative;width:124px;height:156px;color:var(--ld-acc)}" +
+    ".smd-ld-sc.img{width:156px;height:124px}" +
+    ".smd-ld-sc svg{position:absolute;left:50%;top:18px;width:62px;height:120px;margin-left:-31px}" +
+    ".smd-ld-sc.img svg{top:22px;width:104px;height:80px;margin-left:-52px}" +
+    ".smd-ld-sc .s0{opacity:.15}" +
+    ".smd-ld-sc .s1{opacity:.82;animation:smdLdFill 2.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}" +
+    ".smd-ld-sc u{position:absolute;left:12px;right:12px;top:18px;height:2px;border-radius:2px;background:var(--ld-acc);text-decoration:none;animation:smdLdLine 2.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}" +
+    ".smd-ld-sc u:after{content:'';position:absolute;right:-6px;top:50%;width:11px;height:11px;margin-top:-5.5px;box-sizing:border-box;border-radius:50%;background:var(--ld-card);border:2px solid var(--ld-acc)}" +
+    ".smd-ld-sc.img u{top:22px;animation-name:smdLdLine2}" +
+    ".smd-ld-sc.man .s1,.smd-ld-sc.man u{animation:none}" +
+    ".smd-ld-sc b{position:absolute;width:18px;height:18px;border:2px solid var(--ld-acc);opacity:.75}" +
+    ".smd-ld-sc .tl{left:0;top:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}" +
+    ".smd-ld-sc .tr{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}" +
+    ".smd-ld-sc .bl{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 8px}" +
+    ".smd-ld-sc .br{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 8px 0}" +
     /* eye: the pupil widens and narrows; the iris follows a finger */
-    ".smd-ld-eye{width:150px;height:88px;overflow:visible}" +
-    ".smd-ld-eye .ir{transition:transform .2s " + EASE + "}" +
-    ".smd-ld-eye .pu{transform-box:fill-box;transform-origin:center;animation:smdLdPu 2.6s cubic-bezier(.45,0,.55,1) -1.3s infinite alternate}" +
+    ".smd-ld-ey{width:150px;height:88px;overflow:visible}" +
+    ".smd-ld-ey .ir{transition:transform .2s " + EASE + "}" +
+    ".smd-ld-ey .pu{transform-box:fill-box;transform-origin:center;animation:smdLdPu 2.6s cubic-bezier(.45,0,.55,1) -1.3s infinite alternate}" +
     /* scope: rings move out of the lumen; a tap travels further in */
-    ".smd-ld-scope{position:relative;width:128px;height:128px;transition:transform .8s " + SPRING + "}" +
-    ".smd-ld-scope.zoom{transform:scale(1.32)}" +
-    ".smd-ld-scope i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ld-acc);opacity:0;animation:smdLdRing 2.4s cubic-bezier(.3,0,.7,1) infinite}" +
-    ".smd-ld-scope i:nth-child(2){animation-delay:-.6s}.smd-ld-scope i:nth-child(3){animation-delay:-1.2s}.smd-ld-scope i:nth-child(4){animation-delay:-1.8s}" +
-    ".smd-ld-scope em{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#33181a}" +
+    ".smd-ld-sco{position:relative;width:128px;height:128px;transition:transform .8s " + SPRING + "}" +
+    ".smd-ld-sco.zoom{transform:scale(1.32)}" +
+    ".smd-ld-sco i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ld-acc);opacity:0;animation:smdLdRing 2.4s cubic-bezier(.3,0,.7,1) infinite}" +
+    ".smd-ld-sco i:nth-child(2){animation-delay:-.6s}.smd-ld-sco i:nth-child(3){animation-delay:-1.2s}.smd-ld-sco i:nth-child(4){animation-delay:-1.8s}" +
+    ".smd-ld-sco em{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#33181a}" +
     /* think: a slowly turning sparkle over three typing dots; a tap twirls it */
-    ".smd-ld-think{display:flex;flex-direction:column;align-items:center;gap:20px}" +
+    ".smd-ld-thk{display:flex;flex-direction:column;align-items:center;gap:20px}" +
     ".smd-ld-tw{display:block}" +
     ".smd-ld-tw.go{animation:smdLdTwirl 1s cubic-bezier(.34,1.3,.64,1)}" +
     ".smd-ld-spk{display:block;width:54px;height:54px;color:var(--ld-acc);animation:smdLdSpk 3.2s cubic-bezier(.45,0,.55,1) infinite}" +
@@ -291,16 +291,16 @@
     ".smd-ld-deck b{display:block;height:7px;border-radius:4px;background:var(--ld-line)}" +
     ".smd-ld-deck b:first-child{width:46%;background:var(--ld-acc);opacity:.8}.smd-ld-deck b:nth-child(2){width:88%}.smd-ld-deck b:nth-child(3){width:64%}" +
     /* pulse: a small spinner, nothing to read; a tap turns it into a check for a moment */
-    ".smd-ld-pulse{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:120px;height:108px}" +
+    ".smd-ld-pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:120px;height:108px}" +
     ".smd-ld-sw{position:relative;width:46px;height:46px;transition:transform .6s " + SPRING + "}" +
     ".smd-ld-sp{position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:3px solid rgba(128,128,128,.22);border-top-color:var(--ld-acc);animation:smdLdSpin .85s linear infinite;transition:border-color .35s ease}" +
     ".smd-ld-ck{position:absolute;inset:0;width:46px;height:46px}" +
     ".smd-ld-ck path{stroke:var(--ld-acc);stroke-dasharray:34;stroke-dashoffset:34;transition:stroke-dashoffset .5s " + EASE + " .12s}" +
     ".smd-ld-ok{font-family:" + SERIF + ";font-style:italic;font-size:18px;line-height:1.2;opacity:0;transform:translateY(5px);transition:opacity .4s ease .1s,transform .5s " + SPRING + " .1s}" +
-    ".smd-ld-pulse.done .smd-ld-sw{transform:scale(1.12)}" +
-    ".smd-ld-pulse.done .smd-ld-sp{animation:none;border-color:var(--ld-acc)}" +
-    ".smd-ld-pulse.done .smd-ld-ck path{stroke-dashoffset:0}" +
-    ".smd-ld-pulse.done .smd-ld-ok{opacity:.85;transform:none}" +
+    ".smd-ld-pl.done .smd-ld-sw{transform:scale(1.12)}" +
+    ".smd-ld-pl.done .smd-ld-sp{animation:none;border-color:var(--ld-acc)}" +
+    ".smd-ld-pl.done .smd-ld-ck path{stroke-dashoffset:0}" +
+    ".smd-ld-pl.done .smd-ld-ok{opacity:.85;transform:none}" +
     /* the full-screen cover: warm off-white, or the app's dark, with a back arrow in a hairline circle */
     ".smd-ld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}" +
     LIGHT_SEL + "{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(env(safe-area-inset-top,0px),60px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;overflow:auto;background:#faf9f6;color:#27313c;--ld-card:#fff;--ld-edge:rgba(58,48,36,.13);--ld-line:rgba(39,49,60,.14);transition:opacity .2s ease}" +
@@ -333,7 +333,7 @@
     "@keyframes smdLdDealNow{0%{transform:none;opacity:1}38%{transform:translate(74px,-8px) rotate(15deg);opacity:0}39%{transform:translate(5px,4px) rotate(3.5deg) scale(.96);opacity:0}100%{transform:none;opacity:1}}" +
     /* Reduced motion: everything holds still, with no entrance and no touch effects. The negative delays above pause each
        loader on a readable frame. */
-    "@media (prefers-reduced-motion:reduce){.smd-ld *{animation-play-state:paused!important}.smd-ld-st,.smd-ld-fact,.smd-ld-hint{animation:none}.smd-ld-scope i{opacity:.5}.smd-ld-fact,.smd-ld-lung g,.smd-ld-scope,.smd-ld-eye .ir{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.smd-ld *{animation-play-state:paused!important}.smd-ld-st,.smd-ld-fact,.smd-ld-hint{animation:none}.smd-ld-sco i{opacity:.5}.smd-ld-fact,.smd-ld-lung g,.smd-ld-sco,.smd-ld-ey .ir{transition:none}}";
   var st = document.createElement("style"); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 
@@ -391,22 +391,22 @@
       return svg(150, 88, '<defs><radialGradient id="' + id + '" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#2b9c8c"/><stop offset="1" stop-color="#12685e"/></radialGradient></defs>' +
         '<path d="M8 44C32 10 118 10 142 44 118 78 32 78 8 44z" stroke="currentColor" stroke-opacity=".45" stroke-width="3"/>' +
         '<g class="ir"><circle cx="75" cy="44" r="23" fill="url(#' + id + ')"/><circle class="pu" cx="75" cy="44" r="9" fill="#0c1a20"/>' +
-        '<circle cx="83" cy="36" r="4" fill="#fff" fill-opacity=".85"/></g>', "smd-ld-eye");
+        '<circle cx="83" cy="36" r="4" fill="#fff" fill-opacity=".85"/></g>', "smd-ld-ey");
     },
-    scope: function () { return '<div class="smd-ld-scope"><i></i><i></i><i></i><i></i><em></em></div>'; },
+    scope: function () { return '<div class="smd-ld-sco"><i></i><i></i><i></i><i></i><em></em></div>'; },
     think: function () {
-      return '<div class="smd-ld-think"><span class="smd-ld-tw"><svg class="smd-ld-spk" viewBox="0 0 24 24"><path fill="currentColor" d="' + STAR + '"/></svg></span>' +
+      return '<div class="smd-ld-thk"><span class="smd-ld-tw"><svg class="smd-ld-spk" viewBox="0 0 24 24"><path fill="currentColor" d="' + STAR + '"/></svg></span>' +
         '<div class="smd-ld-dots"><i></i><i></i><i></i></div></div>';
     },
     study: function () { var c = "<b></b><b></b><b></b>"; return '<div class="smd-ld-deck"><i class="c3">' + c + '</i><i class="c2">' + c + '</i><i class="c1">' + c + "</i></div>"; },
     pulse: function () {
-      return '<div class="smd-ld-pulse"><div class="smd-ld-sw"><div class="smd-ld-sp"></div><svg class="smd-ld-ck" viewBox="0 0 46 46" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24l6.5 6.5L33 17"/></svg></div>' +
+      return '<div class="smd-ld-pl"><div class="smd-ld-sw"><div class="smd-ld-sp"></div><svg class="smd-ld-ck" viewBox="0 0 46 46" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24l6.5 6.5L33 17"/></svg></div>' +
         '<span class="smd-ld-ok">Ready</span></div>';
     }
   };
   function scanBox(cls, w, h, glyph, top, box) {
     var g = svg(w, h, glyph).replace('fill="none"', 'fill="currentColor"');
-    return '<div class="smd-ld-scan' + cls + '" data-top="' + top + '" data-h="' + h + '" data-box="' + box + '">' + g.replace("<svg", '<svg class="s0"') + g.replace("<svg", '<svg class="s1"') +
+    return '<div class="smd-ld-sc' + cls + '" data-top="' + top + '" data-h="' + h + '" data-box="' + box + '">' + g.replace("<svg", '<svg class="s0"') + g.replace("<svg", '<svg class="s1"') +
       '<u></u><b class="tl"></b><b class="tr"></b><b class="bl"></b><b class="br"></b></div>';
   }
 
@@ -440,6 +440,7 @@
     if (kind === "pulse") withFact = false;
     var f = "", hint = HINT[kind];
     if (withFact) { if (!timer) next(); arm(); f = '<p class="smd-ld-fact">' + fact + "</p>"; }
+    /* The root carries smd-ld-<kind>, so no inner part may use a class of that form (scan, eye, scope, think, pulse). */
     return '<div class="smd-ld smd-ld-' + kind + (withFact ? "" : " nofact") + (pageDark() ? " dk" : "") + '" data-no-skel data-kind="' + kind + '" style="--ld-acc:' + ACCENT[kind] + '">' +
       '<div class="smd-ld-st' + (kind === "scan" || kind === "image" || kind === "eye" ? " drag" : "") + '" data-ld="' + kind + '">' + DIAL +
       '<div class="smd-ld-vis" aria-hidden="true">' + VIS[kind]() + "</div></div>" + f +
@@ -475,7 +476,7 @@
     },
     capno: function (stage, s) { s.fast = !s.fast; setRate(stage.querySelector(".smd-ld-tr"), s.fast ? 2.6 : 1); say(s, s.fast ? "Running faster. Tap again to settle it." : HINT[s.kind]); },
     scope: function (stage, s) {
-      var sc = stage.querySelector(".smd-ld-scope"); s.zoom = !s.zoom;
+      var sc = stage.querySelector(".smd-ld-sco"); s.zoom = !s.zoom;
       sc.classList.toggle("zoom", s.zoom); setRate(sc, s.zoom ? 2.3 : 1);
       say(s, s.zoom ? "Further in. Tap again to pull back." : HINT.scope);
     },
@@ -490,13 +491,13 @@
       say(s, "Card " + s.n + ". Tap to deal again.");
     },
     pulse: function (stage, s) {
-      var p = stage.querySelector(".smd-ld-pulse"); p.classList.add("done");
+      var p = stage.querySelector(".smd-ld-pl"); p.classList.add("done");
       clearTimeout(s.doneT); s.doneT = setTimeout(function () { p.classList.remove("done"); }, 1700);
     }
   };
   TAP.ctg = TAP.capno;
   function scanAt(stage, s, e) {
-    var box = stage.querySelector(".smd-ld-scan"), r = box.getBoundingClientRect();
+    var box = stage.querySelector(".smd-ld-sc"), r = box.getBoundingClientRect();
     var top = +box.getAttribute("data-top"), h = +box.getAttribute("data-h"), all = +box.getAttribute("data-box");
     s.p = clamp(((e.clientY - r.top) / r.height * all - top) / h, 0, 1);
     box.classList.add("man");
@@ -508,13 +509,13 @@
     clearTimeout(s.resumeT);
     s.resumeT = setTimeout(function () {
       /* Hand the line back to the sweep where the finger left it. */
-      var box = stage.querySelector(".smd-ld-scan"), u = box.querySelector("u"), f = box.querySelector(".s1"), d = (-(s.p || 0.5) * 2.4).toFixed(2) + "s";
+      var box = stage.querySelector(".smd-ld-sc"), u = box.querySelector("u"), f = box.querySelector(".s1"), d = (-(s.p || 0.5) * 2.4).toFixed(2) + "s";
       box.classList.remove("man"); u.style.transform = ""; f.style.webkitClipPath = ""; f.style.clipPath = "";
       u.style.animationDelay = d; f.style.animationDelay = d;
     }, 3400);
   }
   function look(stage, e) {
-    var eye = stage.querySelector(".smd-ld-eye"), iris = eye.querySelector(".ir"), r = eye.getBoundingClientRect();
+    var eye = stage.querySelector(".smd-ld-ey"), iris = eye.querySelector(".ir"), r = eye.getBoundingClientRect();
     var gx = e ? clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1) * 16 : 0;
     var gy = e ? clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1) * 7.5 : 0;
     iris.style.transform = "translate(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px)";
