@@ -12,9 +12,8 @@
  * watches for those overlays, and while the module's home screen is showing (its own marker is in the overlay) it hands
  * the panel to the engine. Screens deeper in a module are left alone.
  *
- * Added after "Do and ship all" (2026-12-16): Home (its main scroll), OPD Queue (the queue list, which the module
- * repaints every 8 s), Ward list (the ward list tab of Ward Sync) and ResearchMD (the projects list, its main pane). Each
- * is unchanged at rest and has its own off switch. MaiK had it too, and the owner asked for it to be taken off there.
+ * It was on many more screens for a few hours on 2026-12-16 (updates 988 and 989); the owner then asked for it to stay
+ * only where it suits. The list below is that list.
  *
  * Off switches: localStorage smd_liquid_header = "0" (every melting screen), or smd_liquid_<key> = "0" for one module
  * (keys below). Reduced motion: words still fade, no liquid is drawn. */
@@ -25,21 +24,14 @@
    * (looked for in the whole overlay); null when the overlay has one screen. open: a class the overlay carries only
    * while it is open (for overlays that stay on the page, slid away, when closed). busy: a node that means "leave the
    * screen alone now" (Home while its tiles are being rearranged). keep(panel): blocks that never melt. */
+  /* Owner, 2026-12-16, after it shipped on many screens: "Delete it", "Whole app", "Except Prepnucleus", "And where ever
+   * it suits". So it stays only on calm module home screens: a hero card and a few choices, nothing you type into or work
+   * through. Taken off: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD (work screens, lists and forms), PG
+   * Logbook (a logbook list), SURGX (patient notes), SknX (camera capture), ONCQIS (search and lists). */
   var MODULES = [
     { key: "clinix", name: "CliniX", root: "#clinixRoot", scroller: "#clinixScroll, .cx-scroll", home: ".cx-hero" },
     { key: "kardiox", name: "KardiQ X", root: "#kardioxRoot", scroller: "#kxScroll", home: ".kx-landing" },
-    { key: "thorex", name: "ThoreX", root: "#thorexRoot", scroller: "#txScroll", home: ".tx-landing" },
-    { key: "pglog", name: "PG Logbook", root: "#pglogRoot", scroller: "#pglogScroll", home: ".pgl-head > .pgl-close:first-child" },
-    { key: "surgx", name: "SURGX", root: "#surgxRoot", scroller: "#surgxScroll", home: ".sgx-hero" },
-    { key: "sknx", name: "SknX", root: "#sknxRoot", scroller: "#sknxScroll, .sknx-scroll", home: ".sknx-capture" },
-    { key: "oncqis", name: "ONCQIS", root: "#smdOncoHome", scroller: ".oh-body", home: null },
-    { key: "clinic", name: "My Clinic", root: "#smdClinic", scroller: ".pc-scroll", home: ".pc-top-acts" },
-    // Owner, 2026-12-16 "Do and ship all": the screens first left out.
-    { key: "home", name: "Home", root: "#homeV2", scroller: ".v3-main", home: null, open: "on", busy: ".reordering" },
-    // MaiK is left out (owner, 2026-12-16, after it shipped there: remove the melt from Ask MaiK).
-    { key: "opd", name: "OPD Queue", root: "#smdQueue", scroller: ".q-canvas", home: null, open: "on" },
-    { key: "ward", name: "Ward list", root: "#ghisPanel", scroller: "#ghisWard", home: null, open: "open" },
-    { key: "research", name: "ResearchMD", root: "#researchMD", scroller: ".rmd-shell-body", home: ".rmd-shell-brand" }
+    { key: "thorex", name: "ThoreX", root: "#thorexRoot", scroller: "#txScroll", home: ".tx-landing" }
   ];
 
   var MAX_ITEMS = 120;
