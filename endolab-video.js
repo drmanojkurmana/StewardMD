@@ -135,8 +135,29 @@
     }
     return M.twist(st);
   }
+  function clock() { return G.performance && G.performance.now ? G.performance.now() : new Date().getTime(); }
+  // A clip with "loop" {n, fps, ux, uy, ur, s0, s1} plays lx-<key>-loop-NN.jpg in time (a live spurt), cut with the same
+  // far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). Until every
+  // loop frame has loaded, the still frames are shown.
+  function drawLoop(ctx, st, f, ls, cx, cy, R) {
+    var lp = ls.c.loop, key = clipKey(f) + "-loop", ok = true;
+    for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false;
+    if (!ok) return false;
+    var im = lxImg(key, Math.floor(clock() * lp.fps / 1000) % lp.n), W = im.naturalWidth;
+    var t = ls.n > 1 ? ls.u / (ls.n - 1) : 1, side = lp.s0 + (lp.s1 - lp.s0) * t, a = 0.5 + 0.35 * t;
+    var x0 = Math.max(0, Math.min(1 - side, 0.5 * (1 - a) + lp.ux * a - side / 2)), y0 = Math.max(0, Math.min(1 - side, 0.5 * (1 - a) + lp.uy * a - side / 2));
+    var fr = { les: [(lp.ux - x0) / side, (lp.uy - y0) / side], r: lp.ur / side, lumen: false };
+    var tqT = lesionAngle(fr, ls, st), prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
+    var tq = st.vidRot = prev + dq * 0.18, q = placeLesion(fr, ls, tq, cx, cy, R);
+    ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq);
+    ctx.drawImage(im, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
+    st.lxPt = { id: f.id, x: (q.x - cx) / R, y: (q.y - cy) / R, r: q.r / R };
+    return true;
+  }
   function drawLesion(ctx, st, f, cx, cy, R) {
     var ls = lesionStep(st, f, cx, cy, R), key = clipKey(f), i = Math.floor(ls.u), j = Math.min(i + 1, ls.n - 1);
+    if (ls.c.loop && drawLoop(ctx, st, f, ls, cx, cy, R)) return true;
     for (var k = Math.max(0, i - 2); k <= Math.min(ls.n - 1, i + 3); k++) lxImg(key, k);
     var a = lxImg(key, i), b = j > i ? lxImg(key, j) : null;
     if (!a && !b) return false;

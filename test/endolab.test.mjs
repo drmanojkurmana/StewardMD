@@ -639,6 +639,17 @@ test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap
     assert.match(seen(64.2), /lx-f-IIb-v1-00\.jpg/, 'earlier look shows the earlier clip');
     w.localStorage.getItem = () => null;
     assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'latest look is back to the bulb clip');
+    // A clip with a time loop plays its loop frames (the live spurt), cropped from the source.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0), fr(1)], loop: { n: 3, fps: 12, ux: 0.5, uy: 0.55, ur: 0.2, s0: 0.84, s1: 0.4 } } } }, 'lx');
+    {
+      const s3 = MM.newState('ogd-bleed', 1); s3.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'IIb', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; s3.s = 56; const calls = [];
+      RR.draw(new Proxy(fakeCtx().ctx, { get(t, k) { return k === 'drawImage' ? (...args) => calls.push(args) : t[k]; } }), s3, { now: 100, base: V.base(s3) });
+      const lc = calls.find((c) => /lx-f-IIb-loop-0\d\.jpg/.test(c[0].src));
+      assert.ok(lc && lc.length === 9, 'a loop frame is drawn with a source crop');
+      assert.ok(lc[3] > 0 && lc[3] <= 384 && lc[1] >= 0 && lc[1] + lc[3] <= 384 + 1e-6, 'the crop stays inside the frame');
+      assert.ok(V.lesionPoint(s3, s3.findings[0]), 'taps still score on the drawn lesion');
+    }
+    V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
     V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
   }
   for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.15 - 1e-6 && S <= R * 2.15 * 1.1 + 1e-6 && Number.isFinite(dx + dy));
