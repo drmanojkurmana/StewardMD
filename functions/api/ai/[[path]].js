@@ -136,7 +136,7 @@ import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
-import { verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -161,13 +161,21 @@ import { opdSuggestPrompt, sanitizeOpdSuggest } from "./_opd-suggest.js";
 import { icdSuggestPrompt, sanitizeIcdSuggest } from "./_icd-suggest.js";
 import * as icdRepo from "../../_icd_repo.js";
 import { surgxNotePrompt, sanitizeSurgxNote } from "./_surgx-note.js";
-import { checkPayload as endoCheckPayload, looksIdentifying as endoLooksIdentifying, endoReportPrompt, sanitizeEndoReport } from "./_endoscopy-report.js";
+import { checkPayload as endoCheckPayload, looksIdentifying as endoLooksIdentifying, endoReportPrompt, sanitizeEndoReport, endoTester } from "./_endoscopy-report.js";
 import { handlePrepTeach } from "./_prep-teach.js";   // PrepNucleus "Ask MaiK online": metered by the MT balance
 import { handlePrepGenerate } from "./_prep-generate.js";   // PrepNucleus Layer C (vault/plans/PrepNucleus-LayerC.md)
 import { handlePrepQgen } from "./_prep-qgen.js";   // PrepNucleus MaiK modules (Claude; flag PREP_QGEN_ON)
 import { quotaOn, quotaKv, consumeScribeSession, quotaRefusal, state as quotaState, consume as quotaConsume } from "../../_quota.js";
 import { getEntitlement, effectiveTierFor } from "../../_entitlements.js";
 import { sttFallbackOn, planClass, monthlyCredits, chargeCredits, signinBody } from "../../_stt_fallback.js";
+
+// Endoscopy Clinical Reporting: MaiK wording is off for everyone unless ENDOREPORT_AI="1", except the tester accounts in
+// _endoscopy-report.js, proven by a verified Firebase token (never by an email the client claims).
+async function endoCloudAllowed(request, env) {
+  if (String(env && env.ENDOREPORT_AI) === "1") return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  return !!(claims && endoTester(verifiedEmailOf(claims), env));
+}
 // The effective Gemini model. The admin "switch models" control (KV override, validated to a priced
 // model by setModelOverride) wins; otherwise the exact prior behaviour (env.GEMINI_MODEL || default).
 // env.__modelOverride is stamped once per request in onRequest from the KV override.
@@ -2824,7 +2832,7 @@ export async function onRequest(context) {
       if (!transcript && body.kind !== "maik-ask-next") return json({ error: "no transcript" }, 400);
       // Endoscopy reports: refuse while switched off, or for a bad or identifying payload, before any quota is counted.
       if (body.kind === "endoscopy-report") {
-        if (String(env && env.ENDOREPORT_AI) !== "1") return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
         const pre = endoCheckPayload(body.payload);
         if (!pre.ok) return json({ error: pre.error }, 400);
         const why = endoLooksIdentifying(pre.payload);
@@ -2985,7 +2993,7 @@ export async function onRequest(context) {
         // Endoscopy Clinical Reporting: MaiK words a draft from minimised, ID-tagged findings. Off unless the
         // server sets ENDOREPORT_AI="1" (a clinical feature that is not validated yet). The reply is checked here
         // (_endoscopy-report.js) and again on the phone, and only ever shown as suggestions.
-        if (String(env && env.ENDOREPORT_AI) !== "1") return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
         const chk = endoCheckPayload(body.payload);
         if (!chk.ok) return json({ error: chk.error }, 400);
         const ident = endoLooksIdentifying(chk.payload);

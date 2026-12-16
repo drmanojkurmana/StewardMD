@@ -85,6 +85,9 @@ exact model and firmware. Record results in a compatibility table with limitatio
 
 ## 6. Switching it on
 
+Tester accounts (owner's own, listed in `endoreport-flags.js` and `functions/api/ai/_endoscopy-report.js`) already have
+the module and the MaiK step on, for device testing only. That is not a clinical switch-on; for everyone else:
+
 1. Device testing (section 3) passed and written up.
 2. Clinical sign-off (section 5).
 3. A reviewed code change sets `CLINICAL_VALIDATED = true` and flips the flag defaults, with the evidence linked in

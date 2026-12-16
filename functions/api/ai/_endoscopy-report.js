@@ -16,6 +16,17 @@
  *   validateMaik) and shows what survives as suggestions the clinician accepts or ignores. Nothing is applied by itself.
  */
 
+/* Tester accounts that may use MaiK wording while ENDOREPORT_AI is not "1" (owner 2026-12-16: "Complete all make it
+ * shipping and use ready so I will test now"). Only a VERIFIED Firebase email counts (the caller checks the token).
+ * ENDOREPORT_TESTERS (comma-separated) can add accounts; it cannot remove these. Everyone else gets 403 until ENDOREPORT_AI=1. */
+export const ENDO_TESTERS = ["drmanojkurmana@gmail.com", "mkkmanojkumar0@gmail.com"];
+export function endoTester(email, env) {
+  const e = String(email || "").trim().toLowerCase();
+  if (!e) return false;
+  const extra = (env && env.ENDOREPORT_TESTERS) ? String(env.ENDOREPORT_TESTERS).split(",") : [];
+  return ENDO_TESTERS.concat(extra).map((x) => String(x).trim().toLowerCase()).filter(Boolean).indexOf(e) >= 0;
+}
+
 export const SITES = ["oes_upper", "oes_mid", "oes_lower", "oesophagus", "gej", "cardia", "fundus", "body", "incisura", "antrum", "pylorus", "bulb", "d2", "duodenum", "stomach",
   "ti", "icv", "ao", "caecum", "ascending", "hepatic", "transverse", "splenic", "descending", "sigmoid", "rectosigmoid", "rectum", "anal", "colon"];
 const OBS_WORDS = {

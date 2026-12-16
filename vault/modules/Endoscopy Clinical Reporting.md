@@ -15,6 +15,11 @@ reviewed change sets it after validation.
   `smd_endoreport_cloud` (`?endoreportcloud=1`, offers MaiK wording), `smd_endoreport_net` (`?endoreportnet=1`, offers a
   WebRTC network source). Server: `ENDOREPORT_AI=1` must also be set or `/api/ai/extract` kind `endoscopy-report` answers
   403 before any quota is counted.
+- **Tester accounts (2026-12-16, owner asked to test on his phone):** when `drmanojkurmana@gmail.com` or
+  `mkkmanojkumar0@gmail.com` is signed in, `smd_endoreport` and `smd_endoreport_cloud` default on for that phone
+  (`TESTERS` in `endoreport-flags.js`), and the server lets those verified Firebase emails use the MaiK step without
+  `ENDOREPORT_AI` (`ENDO_TESTERS` in `functions/api/ai/_endoscopy-report.js`; env `ENDOREPORT_TESTERS` adds more).
+  `smd_endoreport_net` stays off. Every other account keeps the off defaults. The not-for-clinical-use marks stay.
 - **Files (root, buildless ES5; `scripts/build-www.sh` copies them as is):**
   - `endoreport-flags.js`, `endoreport-loader.js`: the only files at boot. The loader injects the rest at token `erp1`.
   - `endoreport-model.js`: vocabulary (sites, observations, classifications, interventions), English, Hindi and Telugu

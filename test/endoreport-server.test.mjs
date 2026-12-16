@@ -3,7 +3,7 @@
 //   node --test test/endoreport-server.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPayload, looksIdentifying, sanitizeEndoReport, endoReportPrompt } from '../functions/api/ai/_endoscopy-report.js';
+import { checkPayload, looksIdentifying, sanitizeEndoReport, endoReportPrompt, endoTester } from '../functions/api/ai/_endoscopy-report.js';
 
 const { onRequest } = await import(new URL('../functions/api/ai/[[path]].js', import.meta.url));
 
@@ -27,9 +27,9 @@ globalThis.fetch = async (u, i) => {
   if (String(u).includes('generateContent')) { modelCalls++; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(modelReply) }] } }] }), { headers: { 'Content-Type': 'application/json' } }); }
   return realFetch(u, i);
 };
-async function call(body, envExtra) {
+async function call(body, envExtra, extraHeaders) {
   const env = Object.assign({ APP_GATE_KEY: 'app-secret', MAIK_KV: fakeKv(), AI_PROVIDER: 'developer', GEMINI_API_KEY: 'k' }, envExtra || {});
-  const req = new Request('https://stewardmd.in/api/ai/extract', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-SMD-App': 'app-secret', 'X-SMD-Device': 'dev-endoreport-test' }, body: JSON.stringify(body) });
+  const req = new Request('https://stewardmd.in/api/ai/extract', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', 'X-SMD-App': 'app-secret', 'X-SMD-Device': 'dev-endoreport-test' }, extraHeaders || {}), body: JSON.stringify(body) });
   const r = await onRequest({ request: req, env, params: { path: ['extract'] }, waitUntil: () => {} });
   let j = null; try { j = await r.json(); } catch (e) {}
   return { status: r.status, json: j };
@@ -92,4 +92,19 @@ test('the prompt carries only the minimised payload', () => {
   const prompt = endoReportPrompt(chk.payload);
   assert.ok(!/Ravi|991122/.test(prompt)); assert.ok(prompt.includes('f0a1b2c3'));
   assert.equal(looksIdentifying(chk.payload), '');
+});
+
+test('tester accounts: only listed, verified emails; a token that merely claims a tester email is refused', async () => {
+  assert.equal(endoTester('drmanojkurmana@gmail.com', {}), true);
+  assert.equal(endoTester('MKKmanojkumar0@gmail.com ', {}), true);
+  assert.equal(endoTester('someone@example.com', {}), false);
+  assert.equal(endoTester('', {}), false);
+  assert.equal(endoTester('someone@example.com', { ENDOREPORT_TESTERS: 'a@b.c, someone@example.com' }), true);
+  // An unsigned token whose payload says a tester email does not verify, so the route stays off and no model is called.
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const forged = b64({ alg: 'RS256', kid: 'x' }) + '.' + b64({ email: 'drmanojkurmana@gmail.com', email_verified: true, aud: 'stewardmd-498ec', iss: 'https://securetoken.google.com/stewardmd-498ec', sub: 'u1', exp: Math.floor(Date.now() / 1000) + 600 }) + '.sig';
+  modelCalls = 0;
+  const r = await call(body(), {}, { Authorization: 'Bearer ' + forged });
+  assert.equal(r.status, 403); assert.equal(r.json.error, 'disabled');
+  assert.equal(modelCalls, 0);
 });

@@ -9,10 +9,11 @@ const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const INDEX = read('index.html');
 const MODULE = ['endoreport-model.js', 'endoreport-sync.js', 'endoreport-store.js', 'endoreport-capture.js', 'endoreport-voice.js', 'endoreport-pdf.js', 'endoreport.js'];
 
-function boot(search, stored) {
+function boot(search, stored, email) {
   const ls = new Map(Object.entries(stored || {}));
   const w = { location: { search: search || '' }, localStorage: { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)) } };
   w.window = w;
+  if (email !== undefined) w.SMD_AUTH = { currentUser: email ? { email } : null };
   vm.runInNewContext(read('endoreport-flags.js'), { window: w, location: w.location, localStorage: w.localStorage, module: undefined });
   vm.runInNewContext(read('endoreport-loader.js'), { window: w });
   return w;
@@ -32,6 +33,22 @@ test('with the flag off, opening does nothing and loads nothing', () => {
   assert.equal(w.ENDOREPORT_LOADER.enabled(), false);
   assert.equal(w.ENDOREPORT.open(), false);
   assert.equal(w.ENDOREPORT.isOpen(), false);
+});
+
+test('tester accounts get the module and the MaiK step on by default; nobody else does; network sources stay off', () => {
+  for (const e of ['drmanojkurmana@gmail.com', 'MKKmanojkumar0@gmail.com']) {
+    const F = boot('', {}, e).SMD_ENDOREPORT_FLAGS;
+    assert.equal(F.isTester(), true, e);
+    assert.equal(F.bool('smd_endoreport'), true, e); assert.equal(F.bool('smd_endoreport_cloud'), true, e);
+    assert.equal(F.bool('smd_endoreport_net'), false, e);
+    assert.equal(F.CLINICAL_VALIDATED, false);
+  }
+  for (const e of ['someone@example.com', 'stewardmd.in@gmail.com', 'kdiwakar45@gmail.com', '']) {
+    const F = boot('', {}, e).SMD_ENDOREPORT_FLAGS;
+    assert.equal(F.bool('smd_endoreport'), false, e); assert.equal(F.bool('smd_endoreport_cloud'), false, e);
+  }
+  // A tester can still switch it off on the phone.
+  assert.equal(boot('', { smd_endoreport: '0' }, 'drmanojkurmana@gmail.com').SMD_ENDOREPORT_FLAGS.bool('smd_endoreport'), false);
 });
 
 test('a tester turns it on per device, by query or local setting', () => {
