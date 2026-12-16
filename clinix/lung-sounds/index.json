@@ -1,0 +1,544 @@
+{
+ "v": 1,
+ "built": "2026-12-16",
+ "lessons": [
+  {
+   "id": "rs01",
+   "code": "RS01",
+   "title": "Vesicular Breath Sounds (Normal)",
+   "short": "VES",
+   "name": "Vesicular",
+   "category": "normal",
+   "timing": "Inspiration longer than expiration (about 3:1)",
+   "best_site": "Over most of both lungs (peripheral lung fields)",
+   "listen_for": "Soft rustling. Breathing in is longer. Breathing out is short and fades away.",
+   "core": 9,
+   "full": 9,
+   "clips": 5,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs02",
+   "code": "RS02",
+   "title": "Bronchovesicular Breath Sounds",
+   "short": "BV",
+   "name": "Bronchovesicular",
+   "category": "normal",
+   "timing": "Inspiration and expiration about equal (1:1)",
+   "best_site": "1st and 2nd intercostal spaces in front; between the shoulder blades at the back",
+   "listen_for": "Medium pitch. Breathing in and out are about equal.",
+   "core": 5,
+   "full": 5,
+   "clips": 1,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs03",
+   "code": "RS03",
+   "title": "Bronchial and Tracheal Breathing",
+   "short": "BR",
+   "name": "Bronchial",
+   "category": "normal / abnormal if in wrong place",
+   "timing": "Expiration equal to or longer than inspiration, with a gap between them",
+   "best_site": "Normal only over the trachea and manubrium (top of breastbone)",
+   "listen_for": "Loud, hollow, tubular. Notice the gap between breathing in and out.",
+   "core": 5,
+   "full": 5,
+   "clips": 1,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs04",
+   "code": "RS04",
+   "title": "Diminished and Harsh Breath Sounds",
+   "short": "DIM",
+   "name": "Diminished or harsh",
+   "category": "abnormal intensity",
+   "timing": "Same timing as vesicular, but softer or harsher",
+   "best_site": "Any lung field; compare sides",
+   "listen_for": "Very soft breath sounds. In real life, compare with the other side.",
+   "core": 6,
+   "full": 6,
+   "clips": 2,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs05",
+   "code": "RS05",
+   "title": "Wheeze",
+   "short": "WHZ",
+   "name": "Wheeze",
+   "category": "abnormal (adventitious)",
+   "timing": "Mostly expiration; can be both phases if severe",
+   "best_site": "Over both lungs in asthma; one area if single airway blocked",
+   "listen_for": "High musical whistling, loudest on expiration.",
+   "core": 9,
+   "full": 9,
+   "clips": 5,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs06",
+   "code": "RS06",
+   "title": "Rhonchi",
+   "short": "RHO",
+   "name": "Rhonchi",
+   "category": "abnormal (adventitious)",
+   "timing": "Inspiration and expiration",
+   "best_site": "Over larger airways; often widespread",
+   "listen_for": "Low, coarse, snoring-like sound in both phases.",
+   "core": 8,
+   "full": 8,
+   "clips": 4,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs07",
+   "code": "RS07",
+   "title": "Fine Crackles (Crepitations)",
+   "short": "FC",
+   "name": "Fine crackles",
+   "category": "abnormal (adventitious)",
+   "timing": "Late inspiration",
+   "best_site": "Lung bases first; both sides in fibrosis and heart failure",
+   "listen_for": "Small, soft, high pops, mostly late in inspiration.",
+   "core": 8,
+   "full": 8,
+   "clips": 4,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs08",
+   "code": "RS08",
+   "title": "Coarse Crackles (Crepitations)",
+   "short": "CC",
+   "name": "Coarse crackles",
+   "category": "abnormal (adventitious)",
+   "timing": "Early inspiration, sometimes both phases",
+   "best_site": "Over affected area; may be widespread in bronchiectasis",
+   "listen_for": "Loud, low, bubbling pops.",
+   "core": 9,
+   "full": 9,
+   "clips": 5,
+   "quiz": 2,
+   "mins": 3
+  },
+  {
+   "id": "rs09",
+   "code": "RS09",
+   "title": "Stridor",
+   "short": "STR",
+   "name": "Stridor",
+   "category": "abnormal: emergency",
+   "timing": "Mainly inspiration; biphasic if narrowing is severe/fixed",
+   "best_site": "Loudest over neck/trachea; often heard without stethoscope",
+   "listen_for": "Harsh high sound on breathing in, loudest over the neck.",
+   "core": 6,
+   "full": 6,
+   "clips": 2,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs10",
+   "code": "RS10",
+   "title": "Pleural Friction Rub",
+   "short": "RUB",
+   "name": "Pleural rub",
+   "category": "abnormal (adventitious)",
+   "timing": "Both inspiration and expiration",
+   "best_site": "Over inflamed pleura; often lower lateral chest",
+   "listen_for": "Creaking, grating sound in both breathing in and out.",
+   "core": 8,
+   "full": 8,
+   "clips": 4,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs11",
+   "code": "RS11",
+   "title": "Vocal Resonance: Bronchophony and Egophony",
+   "short": "VR",
+   "name": "Voice sounds",
+   "category": "abnormal voice sounds",
+   "timing": "While patient speaks",
+   "best_site": "Over consolidation or above pleural effusion",
+   "listen_for": "Words are distinct instead of muffled: solid lung conducts voice.",
+   "core": 6,
+   "full": 6,
+   "clips": 2,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs12",
+   "code": "RS12",
+   "title": "Putting It Together: Common Conditions",
+   "short": "MIX",
+   "name": "Conditions",
+   "category": "combined examples",
+   "timing": "Mixed",
+   "best_site": "Depends on condition",
+   "listen_for": "Hollow bronchial sound plus end-inspiratory crackles.",
+   "core": 6,
+   "full": 6,
+   "clips": 2,
+   "quiz": 2,
+   "mins": 2
+  },
+  {
+   "id": "rs13",
+   "code": "RS13",
+   "title": "Review Session: Identify the Sound",
+   "short": "Test",
+   "name": "Review",
+   "category": "review",
+   "timing": "Mixed",
+   "best_site": "Mixed",
+   "listen_for": null,
+   "core": 12,
+   "full": 12,
+   "clips": 10,
+   "quiz": 0,
+   "mins": 3
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Auscultation",
+   "meaning": "Listening to body sounds with a stethoscope."
+  },
+  {
+   "term": "Inspiration",
+   "meaning": "Breathing in."
+  },
+  {
+   "term": "Expiration",
+   "meaning": "Breathing out."
+  },
+  {
+   "term": "Vesicular",
+   "meaning": "Normal soft rustling breath sound over most of the lungs."
+  },
+  {
+   "term": "Bronchovesicular",
+   "meaning": "Medium breath sound, normal near main bronchi."
+  },
+  {
+   "term": "Bronchial breathing",
+   "meaning": "Loud hollow breath sound; normal over trachea, abnormal over lung."
+  },
+  {
+   "term": "Trachea",
+   "meaning": "The windpipe."
+  },
+  {
+   "term": "Alveoli",
+   "meaning": "Tiny air sacs where oxygen enters the blood."
+  },
+  {
+   "term": "Adventitious sounds",
+   "meaning": "Extra abnormal sounds added to breath sounds: crackles, wheeze, rhonchi, rub."
+  },
+  {
+   "term": "Crackles / crepitations",
+   "meaning": "Short popping sounds, mainly on inspiration. Also called rales."
+  },
+  {
+   "term": "Fine crackles",
+   "meaning": "Soft, high, Velcro-like pops. Fibrosis, early heart failure."
+  },
+  {
+   "term": "Coarse crackles",
+   "meaning": "Loud, low, bubbling pops. Bronchiectasis, secretions."
+  },
+  {
+   "term": "Wheeze",
+   "meaning": "High musical whistling from narrowed airways, mainly expiratory."
+  },
+  {
+   "term": "Rhonchi",
+   "meaning": "Low snoring sounds from mucus in larger airways."
+  },
+  {
+   "term": "Stridor",
+   "meaning": "Harsh loud inspiratory sound from narrowed upper airway. Emergency."
+  },
+  {
+   "term": "Pleural rub",
+   "meaning": "Creaking sound from inflamed pleural layers rubbing."
+  },
+  {
+   "term": "Pleura",
+   "meaning": "Two thin layers around the lung."
+  },
+  {
+   "term": "Consolidation",
+   "meaning": "Lung becomes solid as alveoli fill with fluid/pus, e.g. pneumonia."
+  },
+  {
+   "term": "Pleural effusion",
+   "meaning": "Fluid collecting around the lung in the pleural space."
+  },
+  {
+   "term": "Pneumothorax",
+   "meaning": "Air collecting around the lung, causing collapse."
+  },
+  {
+   "term": "Bronchophony",
+   "meaning": "Voice too loud and clear through chest over consolidation."
+  },
+  {
+   "term": "Egophony",
+   "meaning": "Spoken E heard as nasal A over compressed/consolidated lung."
+  },
+  {
+   "term": "Intercostal space",
+   "meaning": "Space between two ribs."
+  },
+  {
+   "term": "Diaphragm of stethoscope",
+   "meaning": "Large flat side; best for breath sounds."
+  }
+ ],
+ "clips": [
+  {
+   "lesson": "rs01",
+   "src": "clinix/lung-sounds/audio/rs01/step_02_rs01_clip_01.mp4",
+   "dur": 15,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs01",
+   "src": "clinix/lung-sounds/audio/rs01/step_04_rs01_clip_02.mp4",
+   "dur": 12.86,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs01",
+   "src": "clinix/lung-sounds/audio/rs01/step_06_rs01_clip_03.mp4",
+   "dur": 10.05,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs01",
+   "src": "clinix/lung-sounds/audio/rs01/step_07_rs01_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  },
+  {
+   "lesson": "rs01",
+   "src": "clinix/lung-sounds/audio/rs01/step_08_rs01_clip_05.mp4",
+   "dur": 15,
+   "step": "s08"
+  },
+  {
+   "lesson": "rs02",
+   "src": "clinix/lung-sounds/audio/rs02/step_02_rs02_clip_01.mp4",
+   "dur": 15,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs03",
+   "src": "clinix/lung-sounds/audio/rs03/step_02_rs03_clip_01.mp4",
+   "dur": 15,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs04",
+   "src": "clinix/lung-sounds/audio/rs04/step_02_rs04_clip_01.mp4",
+   "dur": 15,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs04",
+   "src": "clinix/lung-sounds/audio/rs04/step_04_rs04_clip_02.mp4",
+   "dur": 15,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs05",
+   "src": "clinix/lung-sounds/audio/rs05/step_02_rs05_clip_01.mp4",
+   "dur": 10.39,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs05",
+   "src": "clinix/lung-sounds/audio/rs05/step_04_rs05_clip_02.mp4",
+   "dur": 15,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs05",
+   "src": "clinix/lung-sounds/audio/rs05/step_06_rs05_clip_03.mp4",
+   "dur": 10.05,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs05",
+   "src": "clinix/lung-sounds/audio/rs05/step_07_rs05_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  },
+  {
+   "lesson": "rs05",
+   "src": "clinix/lung-sounds/audio/rs05/step_08_rs05_clip_05.mp4",
+   "dur": 15,
+   "step": "s08"
+  },
+  {
+   "lesson": "rs06",
+   "src": "clinix/lung-sounds/audio/rs06/step_02_rs06_clip_01.mp4",
+   "dur": 14.3,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs06",
+   "src": "clinix/lung-sounds/audio/rs06/step_04_rs06_clip_02.mp4",
+   "dur": 10.05,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs06",
+   "src": "clinix/lung-sounds/audio/rs06/step_06_rs06_clip_03.mp4",
+   "dur": 15,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs06",
+   "src": "clinix/lung-sounds/audio/rs06/step_07_rs06_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  },
+  {
+   "lesson": "rs07",
+   "src": "clinix/lung-sounds/audio/rs07/step_02_rs07_clip_01.mp4",
+   "dur": 10.05,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs07",
+   "src": "clinix/lung-sounds/audio/rs07/step_04_rs07_clip_02.mp4",
+   "dur": 15,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs07",
+   "src": "clinix/lung-sounds/audio/rs07/step_06_rs07_clip_03.mp4",
+   "dur": 15,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs07",
+   "src": "clinix/lung-sounds/audio/rs07/step_07_rs07_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  },
+  {
+   "lesson": "rs08",
+   "src": "clinix/lung-sounds/audio/rs08/step_02_rs08_clip_01.mp4",
+   "dur": 12.14,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs08",
+   "src": "clinix/lung-sounds/audio/rs08/step_04_rs08_clip_02.mp4",
+   "dur": 13.95,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs08",
+   "src": "clinix/lung-sounds/audio/rs08/step_06_rs08_clip_03.mp4",
+   "dur": 23.15,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs08",
+   "src": "clinix/lung-sounds/audio/rs08/step_07_rs08_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  },
+  {
+   "lesson": "rs08",
+   "src": "clinix/lung-sounds/audio/rs08/step_08_rs08_clip_05.mp4",
+   "dur": 15,
+   "step": "s08"
+  },
+  {
+   "lesson": "rs09",
+   "src": "clinix/lung-sounds/audio/rs09/step_02_rs09_clip_01.mp4",
+   "dur": 15.37,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs09",
+   "src": "clinix/lung-sounds/audio/rs09/step_04_rs09_clip_02.mp4",
+   "dur": 14.04,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs10",
+   "src": "clinix/lung-sounds/audio/rs10/step_02_rs10_clip_01.mp4",
+   "dur": 10.43,
+   "step": "s02"
+  },
+  {
+   "lesson": "rs10",
+   "src": "clinix/lung-sounds/audio/rs10/step_04_rs10_clip_02.mp4",
+   "dur": 19.82,
+   "step": "s04"
+  },
+  {
+   "lesson": "rs10",
+   "src": "clinix/lung-sounds/audio/rs10/step_06_rs10_clip_03.mp4",
+   "dur": 15,
+   "step": "s06"
+  },
+  {
+   "lesson": "rs10",
+   "src": "clinix/lung-sounds/audio/rs10/step_07_rs10_clip_04.mp4",
+   "dur": 15,
+   "step": "s07"
+  }
+ ],
+ "credits": {
+  "hls": {
+   "cr": "Torabi, Shirani and Reilly, McMaster University, HLS-CMDS dataset. Cut, noise-reduced and levelled",
+   "li": "CC BY 4.0",
+   "u": "https://zenodo.org/records/15376628",
+   "ok": true
+  },
+  "simtech": {
+   "cr": "theSimTech Clinical Audio Database",
+   "li": "Free for medical simulation and teaching",
+   "u": "https://www.thesimtech.org/av-stimuli/audio/",
+   "ok": true
+  },
+  "mediscuss": {
+   "cr": "MEDiscuss Respiratory Auscultation, Prof. Shashikiran Umakanth, Manipal",
+   "li": "",
+   "u": "https://mediscuss.org/respiratory-auscultation/",
+   "ok": false
+  },
+  "ems": {
+   "cr": "EMSUK Learning",
+   "li": "",
+   "u": "https://www.emsuklearning.co.uk/breathing-sounds/",
+   "ok": false
+  },
+  "wiki": {
+   "cr": "Wikimedia Commons contributor",
+   "li": "Free licence, author not recorded in the pack",
+   "u": "",
+   "ok": false
+  }
+ }
+}

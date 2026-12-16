@@ -1,0 +1,489 @@
+{
+ "id": "hs06",
+ "code": "HS06",
+ "title": "Mitral Stenosis",
+ "short": "MS",
+ "category": "Diastolic murmur",
+ "timing": "Diastolic, after an opening snap",
+ "pitch": "Low-pitched",
+ "character": "Rumbling; opening snap is high-pitched",
+ "best_site": "Cardiac apex",
+ "position": "Left lateral",
+ "stethoscope": "Bell, applied lightly",
+ "radiates_to": "Localised at the apex",
+ "maneuvers": [
+  "Mild exercise (a few sit-ups) makes it louder"
+ ],
+ "key_points": [
+  "The most difficult murmur to identify: low-pitched, rumbling, diastolic.",
+  "Bell lightly at the apex, patient in left lateral position.",
+  "Opening snap (thickened mitral valve) soon after S2 is the clue to search for it.",
+  "Mild exercise increases heart rate/output and makes the murmur easier to hear.",
+  "Above 90 bpm systole and diastole equalise: palpate the carotid to time systole."
+ ],
+ "key_points_easy": [
+  "Narrow mitral valve: low rumbling diastolic murmur.",
+  "Bell lightly at apex, patient on left side.",
+  "Opening snap after S2 is the clue.",
+  "Mild exercise makes it louder."
+ ],
+ "listen_for": "A low rumbling diastolic murmur at the apex, often preceded by a sharp opening snap after S2.",
+ "steps": [
+  {
+   "id": "hs06_step_01",
+   "type": "text",
+   "title": "The hardest murmur",
+   "repeat": false,
+   "body": "Mitral stenosis. This murmur is by far the most difficult murmur to correctly identify. The diastolic murmur is low-pitched and rumbling in character. The low-pitched requires the clinician to use the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "Mitral stenosis means the mitral valve is narrow. This is the most difficult murmur to identify. Many students miss it. The murmur is in diastole, when the heart relaxes and fills. It is low-pitched and rumbling, like a low rolling sound. Low sounds need the bell of the stethoscope. Put the bell lightly on the apex (tip of the heart). Do not press hard. Ask the patient to lie on the left side. This is the left lateral position.",
+   "sentences": [
+    "Mitral stenosis.",
+    "This murmur is by far the most difficult murmur to correctly identify.",
+    "The diastolic murmur is low-pitched and rumbling in character.",
+    "The low-pitched requires the clinician to use the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "Mitral stenosis means the mitral valve is narrow.",
+    "This is the most difficult murmur to identify.",
+    "Many students miss it.",
+    "The murmur is in diastole, when the heart relaxes and fills.",
+    "It is low-pitched and rumbling, like a low rolling sound.",
+    "Low sounds need the bell of the stethoscope.",
+    "Put the bell lightly on the apex (tip of the heart).",
+    "Do not press hard.",
+    "Ask the patient to lie on the left side.",
+    "This is the left lateral position."
+   ]
+  },
+  {
+   "id": "hs06_step_02",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": false,
+   "cue": "Listen to a patient with mitral stenosis. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to mitral stenosis. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "Three normal beats, then the low rumbling diastolic murmur is added.",
+   "listen_for_easy": "Three normal beats, then the low rumbling diastolic murmur is added.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_02_hs06_clip_01.mp4",
+    "dur": 21.05,
+    "peaks": "00000000000000000000000000005emlb2110000000000000000017gh82000000000000000000000000000000000000000000018imi4110000000000000000003chd410000000000000000000000000000000000000000005emlb2110000000000000000017gh8200000000000000000000000000000000000000001138tzs611100000000000005chd4101emmh6247479996676696686555434587857568841czyi41100000000000000007ghb4005emmb1367579966676995786553443887877669622lzyi311000000000000000002chf71008jmi6147479996687696686655444587857568842atzs5111000000000000000017gh83005emmc136757a956676995886553443888777669628lzyc21100000000000000000005chd4101dmlg634747aa96676696686556434587867569942izyi4110000000000000000017gh83005emlb136757a956686995786464443888767669625lzyg211000000000000000002che61018imi6147479996676696686656434587857568841ctzs5110000000000000000017gh82006imlb137769a956686995786553443888777669628qzu721100000000000000000000007gha4005dmmc1377579956676995786564443887867669722lzyh311000000000000000002che71018jmi6147479a966877a6686655434587857568841btzs5110000000000000000017gh82005gmlc1377589956786995886553443887877669728lzxb21100000000000000000005cgd4101dmlf534746a996676795786555434687867568841lzyi3110000000000000000017gh83005emlb137756a9566869a5786454443888767669626lzyf211000000000000000003chd51018jmi6147479a96686696686655434587857468931ctzr4110000000000000000017gh81006imlb1367699956686995886453443888777669629szs621100000000000000000029gh81007jmi6137669a96668597584645444488777469962atzs5111000000000000000004che4101dlmi6247479a96686696686655434687857469941czzj4110000000000000000017gh82005hmlc1367589956676996786463443887777669628ozw9211000000000000000005che4001dmmd5257469996676996786555434787867568841lzyi31100000000000000111111110000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_03",
+   "type": "text",
+   "title": "The opening snap",
+   "repeat": false,
+   "body": "This diastolic murmur is often accompanied by a high-pitched sound, namely an opening snap, which can serve as a useful clue to the presence of mitral stenosis. This opening snap is secondary to the thickened mitral valve and occurs at the apex very soon after the second heart sound.",
+   "body_easy": "Often, there is one more sound: the opening snap. It is a short, sharp, high-pitched sound. It is a very useful clue for mitral stenosis. Why does it happen? The mitral valve is thick and stiff. When it opens, it makes a snap. You hear it at the apex, very soon after the second heart sound (S2).",
+   "sentences": [
+    "This diastolic murmur is often accompanied by a high-pitched sound, namely an opening snap, which can serve as a useful clue to the presence of mitral stenosis.",
+    "This opening snap is secondary to the thickened mitral valve and occurs at the apex very soon after the second heart sound."
+   ],
+   "sentences_easy": [
+    "Often, there is one more sound: the opening snap.",
+    "It is a short, sharp, high-pitched sound.",
+    "It is a very useful clue for mitral stenosis.",
+    "Why does it happen? The mitral valve is thick and stiff.",
+    "When it opens, it makes a snap.",
+    "You hear it at the apex, very soon after the second heart sound (S2)."
+   ]
+  },
+  {
+   "id": "hs06_step_04",
+   "type": "audio",
+   "title": "Opening snap only",
+   "repeat": false,
+   "cue": "I will begin with three normal beats and then add the opening snap.",
+   "cue_easy": "First, 3 normal beats. Then only the opening snap starts. Listen for the sharp sound after S2.",
+   "listen_for": "Three normal beats, then only the opening snap is added: a sharp sound soon after S2.",
+   "listen_for_easy": "Three normal beats, then only the opening snap is added: a sharp sound soon after S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_04_hs06_clip_02.mp4",
+    "dur": 12.5,
+    "peaks": "000011100000000000000000000008uzsjje5110000000000000000003fnj952211110000000000000000000000000000000000000avyhjg73110000000000000110009nng74211111100000000000000000000000000000000000007tzrjje5110000000000000000004ink9532111101011000000000001000000000000000001005kwvh4110000000000000000009moj6004kwvh510000000000000000000000000000000011brwq6211000000000000000003honb201brwq810000000000000000000000000000000011brwq6111000000000000000003hok8201brwq91000000000000000000000000000000012kwvn5110000000000000000007hoj6102kwvn810000000000000000000000000000000010arwqc211000000000000000003anoc2109rwrd10000000000000000000000000000000011arwq6211000000000000000002hooc201arwq91000000000000000000000000000000011arwq9211000000000000000003fnoc2019rwqa110000000000000000000000000000000106jwvh4110000000000000000009moj6105kwvh510000000000000000000000000000000018kwvh311000000000000000001anoe5008kwvh21000000000000000000000000000000000102kwvh4110000000000000000007hoj6102jwvi7100000000000000000000000000000000001000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_05",
+   "type": "text",
+   "title": "How to search for it",
+   "repeat": false,
+   "body": "The presence of an opening snap should alert the clinician to conduct a careful search using the bell of the stethoscope at the cardiac apex with the patient in the left lateral position. Only in this way will the low-pitched rumbling murmur of mitral stenosis be heard.",
+   "body_easy": "If you hear an opening snap, search carefully for the murmur. Use the bell of the stethoscope. Put it lightly on the apex. Ask the patient to lie on the left side. Only in this way will you hear the low, rumbling murmur of mitral stenosis. Wrong position = missed murmur.",
+   "sentences": [
+    "The presence of an opening snap should alert the clinician to conduct a careful search using the bell of the stethoscope at the cardiac apex with the patient in the left lateral position.",
+    "Only in this way will the low-pitched rumbling murmur of mitral stenosis be heard."
+   ],
+   "sentences_easy": [
+    "If you hear an opening snap, search carefully for the murmur.",
+    "Use the bell of the stethoscope.",
+    "Put it lightly on the apex.",
+    "Ask the patient to lie on the left side.",
+    "Only in this way will you hear the low, rumbling murmur of mitral stenosis.",
+    "Wrong position = missed murmur."
+   ]
+  },
+  {
+   "id": "hs06_step_06",
+   "type": "audio",
+   "title": "Opening snap + murmur",
+   "repeat": false,
+   "cue": "I will start with three normal beats and then add an opening snap and finally the murmur of mitral stenosis.",
+   "cue_easy": "First, 3 normal beats. Then the opening snap starts. Finally, the full mitral stenosis murmur starts.",
+   "listen_for": "Three normal beats, then the opening snap, and finally the full MS murmur.",
+   "listen_for_easy": "Three normal beats, then the opening snap, and finally the full MS murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_06_hs06_clip_03.mp4",
+    "dur": 27.66,
+    "peaks": "01111232200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008swiig83100000000000000000007kmg8421111100000000000000000000000000000000000009tvghf72100000000000000100009llb53211100100000000000000000000000000000000000007rwiig92100000000000000000006jmf7321111101010000001000000000000000001002grqe3110000000000000000006fkg5002grqe6100000000000000000000000000000000118mrm7211000000000000000002dkka2008mrm7100000000000000000000000000000000119mrm5210000000000000000002fki92019mrm71000000000000000000000000000000011grrl4110000000000000000006ekg5101gqrm71000000000000000000000000000000007puhhf821000000000000000003che41018imi6147469a96686696686656434587857468841ctzp4110000000000000000017gh83005dmlb1367579956686995786454443888767669627lzye211000000000000000005chd4101dmlg6347469996686696686655434687867568941izyi31100000000000000000002agh81007imi6137679a966686a7584656344488887568961atzs5110000000000000000005chd4101dlmi6247479a96686796686556434587857569942czzi4110000000000000000017gh82005imlb136768a956686995786454443888777669629pzv921100000000000000002chd62018jmi6147469996686696686656434587857568842ctzs4110000000000000000017gg94005emlc1377579956676995786454443887767668623lzyh311000000000000000004chd4101clmi6247469a96687696686656434687757568941czzj411000000000000000000027gh81007jmi91377699956676995876553443887775679629tzs6111000000000000000003che41018jmi6147469a96676796686655434587757469942ctzp4110000000000000000017gh83005emlc137757a956676995786553443888767669627lzye211000000000000000005chd4101dmmh634746aa96676696686656434587867569942izyi41100000000000000000002bhh81007jmi6137679a96677696684655444487877568951atzs5111000000000000000006fhd4004emlc437757a996686995786554444887867568732lzyi311000000000000000002che61018jmi6147369a96686696686656434587857468941ctzs411000000000000000000017gh82005hmlc136758a956676995886553443887877669629nzw9211000000000000000002chg81008imi6147379996687696686655444587757569942atzs5111000000000000000007ghc4005emlb1377579976686995786564443887867569622lzyi311000000000000000003cgd41018jmi6147469996676796686656434587857469941ctzq41100000000000000000000005chd4101dmld5357479996686995786665434787867569932lzyi411000000000000000000",
+    "markers": [
+     {
+      "at": 2.53,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_07",
+   "type": "text",
+   "title": "Exercise makes it louder",
+   "repeat": false,
+   "body": "The murmur of mitral stenosis becomes louder when the patient performs even mild exercise such as a few sit-ups. The increased heart rate and increased cardiac output makes it easier to appreciate this murmur.",
+   "body_easy": "Ask the patient to do mild exercise, like a few sit-ups. The murmur becomes louder. Exercise makes the heart beat faster. It also increases cardiac output (the amount of blood the heart pumps). More flow across the narrow valve makes the murmur easier to hear.",
+   "sentences": [
+    "The murmur of mitral stenosis becomes louder when the patient performs even mild exercise such as a few sit-ups.",
+    "The increased heart rate and increased cardiac output makes it easier to appreciate this murmur."
+   ],
+   "sentences_easy": [
+    "Ask the patient to do mild exercise, like a few sit-ups.",
+    "The murmur becomes louder.",
+    "Exercise makes the heart beat faster.",
+    "It also increases cardiac output (the amount of blood the heart pumps).",
+    "More flow across the narrow valve makes the murmur easier to hear."
+   ]
+  },
+  {
+   "id": "hs06_step_08",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": false,
+   "cue": "Listen to a patient with mitral stenosis.",
+   "cue_easy": "Now listen to mitral stenosis.",
+   "listen_for": "Listen again for the low-pitched rumble at the apex.",
+   "listen_for_easy": "Listen again for the low-pitched rumble at the apex.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_08_hs06_clip_04.mp4",
+    "dur": 22.38,
+    "peaks": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003dmlb3110000000000000000006fhd4000000000000000000000000000000000000000000017imi6110000000000000000002agh810000000000000000000000000000000000000000004dmlb2110000000000000000006fgd400000000000000000000000000000000000000001113lzyh31100000000000002chg81018imi61474699966876a6686655444587857569841atzs51100000000000000002cgd61018imi6147469996676696686655434587857468941ctzs5110000000000000000007gga3005dmlb137757a9566769a5786554443887777668623lzyh311000000000000000004chd4101clmi6247469996676696686556434587757469931cyzk411000000000000000000027gh81007imi91377699956676995876564443887775679629tzs6211000000000000000003chd41018imi6147469a96676696686655434587857468841ctzq4111000000000000000017gh83005dmlb1377579956676995786564443888777668627lzye211000000000000000005cgd4101dmmh634746aa96686696686555434687767568941hzyi31100000000000000000000005chd4101dmle5357479996676895786655434687767569842lzyi4110000000000000000027gh81007imja1377699956686995876553442887775669628tzs6211000000000000000006fgd4004emlc236756a986676995786554443887867568732lzyi31100000000000000000002chd61018imi6147469996676696686655434587857568942ctzs4111000000000000000005chd4102dmlc4367479996686995786554444887867568831lzyi3110000000000000000028gg81007imi7137779996667698585645344388777568962atzs6111000000000000000007ggb4005dmlb136756a956685995786554443887867669622lzyi21100000000000000000017gh82005gmlb1367589956676995886553443888777669628lzxb211000000000000000002chg81008jmi6147469996677696586655444587767568942atzs5111000000000000000007ghd4005emlb1367579986676995786554443887867569622lzyi311000000000000000003chd51018imi6147479996676696686555434587757569941ctzr411000000000000001000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs06_step_09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, the murmur of mitral stenosis is a diastolic, low-pitched rumbling murmur heard best with the bell of the stethoscope at the cardiac apex. The presence of an opening snap can be a useful clue to search for the murmur of mitral stenosis.",
+   "body_easy": "Remember: mitral stenosis = a diastolic, low-pitched, rumbling murmur. Hear it with the bell at the apex. An opening snap is your clue to search for it.",
+   "sentences": [
+    "To recap, the murmur of mitral stenosis is a diastolic, low-pitched rumbling murmur heard best with the bell of the stethoscope at the cardiac apex.",
+    "The presence of an opening snap can be a useful clue to search for the murmur of mitral stenosis."
+   ],
+   "sentences_easy": [
+    "Remember: mitral stenosis = a diastolic, low-pitched, rumbling murmur.",
+    "Hear it with the bell at the apex.",
+    "An opening snap is your clue to search for it."
+   ]
+  },
+  {
+   "id": "hs06_step_10",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": false,
+   "cue": "Listen once again to a patient with typical mitral stenosis.",
+   "cue_easy": "Listen again to mitral stenosis.",
+   "listen_for": "Final listen: opening snap clue plus rumbling diastolic murmur.",
+   "listen_for_easy": "Final listen: opening snap clue plus rumbling diastolic murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_10_hs06_clip_05.mp4",
+    "dur": 21.56,
+    "peaks": "00110000000000000000000000000000000000000000000000000000000000001dmlc3110000000000000000005cgd4000000000000000000000000000000000000000000006imi91100000000000000000027gg810000000000000000000000000000000000000000001emlc3110000000000000000005cgd400000000000000000000000000000000000000001113lzyi31100000000000002bgh81007imi6137579996677696584655444487777569951atzs51110000000000000000006ehd4003emlc3367569996676995786564443887867569832lzyi311000000000000000002agg81007jmi6137669996677697584645444487877569951atzs5111000000000000000007gha4005dmlb1367569956676995886454443887767669622lzyh31100000000000000000004cgd4101bkmi6247469996676696686556434587757468842cxzm4110000000000000000007ggc4005emlb136756a976686995886554443887767568612lzyi311000000000000000002chg81008imi6147469a96677696585655444587767568841atzs5111000000000000000017gh83005dmlc1367579956676995886564443887777669626lzye21100000000000000000005cgd4101emmh6247469996676696686556434587757568842ezyi4110000000000000000017gg81006imlb1367699956676995886553443887777669729szs6211000000000000000005chd4002emlb5367479996676995786565444887767569832lzyi31100000000000000000002chg71008imi6147479996677696686656444687857568941atzs5110000000000000000005cge4101dmlf634747a996676895786655434687867568842lzxi3110000000000000000027gh81006imj9137769a956676996886553443887775669729tzs6111000000000000000006fhd4004dmlb3367579986675995786554444887867568732lzyi41100000000000000000017gh83005emlb1377569956686995786464443887777668625lzyf211000000000000000002agh81007jmi6137669996678697584645444488877568851atzs5111000000000000000005dhd4003dmlb4367479996676995786554444887767569832lzyi311000000000000000002che71018jmi6147469a96677696686655434687757568841btzs511000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs06_step_11",
+   "type": "text",
+   "title": "Fast heart rate pearl",
+   "repeat": false,
+   "body": "At heart rates above 90 beats per minute, systole and diastole become equal in duration, and it can be easy to mistake a diastolic murmur for one occurring in systole. One way to avoid this confusion is to palpate the carotid artery to establish the onset of systole.",
+   "body_easy": "Be careful when the heart rate is fast. Above 90 beats per minute, systole and diastole become equal in length. Then a diastolic murmur can sound like a systolic murmur. How to avoid this mistake? Feel the carotid pulse in the neck while you listen. The carotid pulse tells you when systole starts.",
+   "sentences": [
+    "At heart rates above 90 beats per minute, systole and diastole become equal in duration, and it can be easy to mistake a diastolic murmur for one occurring in systole.",
+    "One way to avoid this confusion is to palpate the carotid artery to establish the onset of systole."
+   ],
+   "sentences_easy": [
+    "Be careful when the heart rate is fast.",
+    "Above 90 beats per minute, systole and diastole become equal in length.",
+    "Then a diastolic murmur can sound like a systolic murmur.",
+    "How to avoid this mistake? Feel the carotid pulse in the neck while you listen.",
+    "The carotid pulse tells you when systole starts."
+   ]
+  },
+  {
+   "id": "hs06_step_12",
+   "type": "text",
+   "title": "The hardest murmur",
+   "repeat": true,
+   "body": "This murmur is by far the most difficult murmur to correctly identify. The diastolic murmur is low-pitched and rumbling in character. The low-pitched requires the clinician to use the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "Mitral stenosis means the mitral valve is narrow. This is the most difficult murmur to identify. Many students miss it. The murmur is in diastole, when the heart relaxes and fills. It is low-pitched and rumbling, like a low rolling sound. Low sounds need the bell of the stethoscope. Put the bell lightly on the apex (tip of the heart). Do not press hard. Ask the patient to lie on the left side. This is the left lateral position.",
+   "sentences": [
+    "This murmur is by far the most difficult murmur to correctly identify.",
+    "The diastolic murmur is low-pitched and rumbling in character.",
+    "The low-pitched requires the clinician to use the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "Mitral stenosis means the mitral valve is narrow.",
+    "This is the most difficult murmur to identify.",
+    "Many students miss it.",
+    "The murmur is in diastole, when the heart relaxes and fills.",
+    "It is low-pitched and rumbling, like a low rolling sound.",
+    "Low sounds need the bell of the stethoscope.",
+    "Put the bell lightly on the apex (tip of the heart).",
+    "Do not press hard.",
+    "Ask the patient to lie on the left side.",
+    "This is the left lateral position."
+   ]
+  },
+  {
+   "id": "hs06_step_13",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": true,
+   "cue": "Listen to a patient with mitral stenosis. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to mitral stenosis. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "Three normal beats, then the low rumbling diastolic murmur is added.",
+   "listen_for_easy": "Three normal beats, then the low rumbling diastolic murmur is added.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_13_hs06_clip_06.mp4",
+    "dur": 21.21,
+    "peaks": "000010000000000000000000000007jmi71100000000000000000029gh8200000000000000000000000000000000000000000002emlc3110000000000000000005che400000000000000000000000000000000000000000017imi6210000000000000000002agh810000000000000000000000000000000000000000113btzs511100000000000007ghd4005emlb2367579986676995886554443887867568622lzyi31100000000000000017gh81006imlb1367699956676aa5886553443888876669629tzs6211000000000000000005che4101emmh6347479a96686696686655434587857569942ezyi4110000000000000000029gh81006imi7137769a96667698585645344488877568861atzs611100000000000000000007ghb4005dmlb1367579966676995886564443887867669622lzyi3110000000000000000027gh81007imi91377799956686995876463443887775679629tzs6211000000000000000005chd4101emle5347479996676895786666434687867568842lzyi411000000000000000002cgg81007imi6137569a96678796585655444587877569941atzs511000000000000000000000017gh81007imla1377699956676995886553443888776669629tzs6211000000000000000005chd4101emmg634747aa966767a6686555434587867568841izyi311000000000000000002agh81007jmi6137669a96677697684655444488887569951atzs511100000000000000000017gha4005dmlc136756a956676995786554443887877668622lzyh3110000000000000000027gh82007jmi81377699956686995866453443887775689629tzs6211000000000000000005chd4101dmld535737a996686995786565444787867569931lzyi311000000000000000002chg81007imi6147479996688696585656444587867569941atzs51100000000000000000003cgd41018jmi6147469a96686696686555434587757469942ctzq4110000000000000000006fhe4004dmlc337756a986686995887554444887867569722lzyi311000000000000000002bgh81007imi6137569a96678696584656444587777568951atzs5111000000000000000017gh93005dmmb1377569956676995886454443888867668624lzyh3110000000000000011111111001110000000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_14",
+   "type": "text",
+   "title": "The opening snap",
+   "repeat": true,
+   "body": "This diastolic murmur is often accompanied by a high-pitched sound, namely an opening snap, which can serve as a useful clue to the presence of mitral stenosis. This opening snap is secondary to the thickened mitral valve and occurs at the apex very soon after the second heart sound.",
+   "body_easy": "Often, there is one more sound: the opening snap. It is a short, sharp, high-pitched sound. It is a very useful clue for mitral stenosis. Why does it happen? The mitral valve is thick and stiff. When it opens, it makes a snap. You hear it at the apex, very soon after the second heart sound (S2).",
+   "sentences": [
+    "This diastolic murmur is often accompanied by a high-pitched sound, namely an opening snap, which can serve as a useful clue to the presence of mitral stenosis.",
+    "This opening snap is secondary to the thickened mitral valve and occurs at the apex very soon after the second heart sound."
+   ],
+   "sentences_easy": [
+    "Often, there is one more sound: the opening snap.",
+    "It is a short, sharp, high-pitched sound.",
+    "It is a very useful clue for mitral stenosis.",
+    "Why does it happen? The mitral valve is thick and stiff.",
+    "When it opens, it makes a snap.",
+    "You hear it at the apex, very soon after the second heart sound (S2)."
+   ]
+  },
+  {
+   "id": "hs06_step_15",
+   "type": "audio",
+   "title": "Opening snap only",
+   "repeat": true,
+   "cue": "I will begin with three normal beats and then add the opening snap.",
+   "cue_easy": "First, 3 normal beats. Then only the opening snap starts. Listen for the sharp sound after S2.",
+   "listen_for": "Three normal beats, then only the opening snap is added: a sharp sound soon after S2.",
+   "listen_for_easy": "Three normal beats, then only the opening snap is added: a sharp sound soon after S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_15_hs06_clip_07.mp4",
+    "dur": 12.98,
+    "peaks": "00000000000000000000000000000000000000011100000000000000000000002jzuhje5110000000000000000002fnj8422111110000000000000000000000000000000000009vyqjjc3110000000000000110004hni84211111010000000000000000000000000000000000002izthje5110000000000000000001enk9532111100111000000000001000000000000000001102kwvo5110000000000000000007hoj6102kwwp8100000000000000000000000000000000109rwre211000000000000000003anoc2109rwse11000000000000000000000000000000011arwq8211000000000000000002fnoc201arwq91000000000000000000000000000000012brwq5110000000000000000005hoj6201brwq8100000000000000000000000000000000108nwvh311000000000000000001anoc3108lwvh100000000000000000000000000000000119rwuf311000000000000000002anoc2009rwvf20000000000000000000000000000000109qwvg311000000000000000002anoc2009qwvg110000000000000000000000000000000112jwvn5110000000000000000007hoj6102kwvo810000000000000000000000000000000013kwvh4110000000000000000007iok6102kwvh70000000000000000000000000000000000102iuwq5110000000000000000006hok6201gswq9100000000000000000000000000000000001000000000",
+    "markers": [
+     {
+      "at": 2.48,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_16",
+   "type": "text",
+   "title": "How to search for it",
+   "repeat": true,
+   "body": "The presence of an opening snap should alert the clinician to conduct a careful search using the bell of the stethoscope at the cardiac apex with the patient in the left lateral position. Only in this way will the low-pitched rumbling murmur of mitral stenosis be heard.",
+   "body_easy": "If you hear an opening snap, search carefully for the murmur. Use the bell of the stethoscope. Put it lightly on the apex. Ask the patient to lie on the left side. Only in this way will you hear the low, rumbling murmur of mitral stenosis. Wrong position = missed murmur.",
+   "sentences": [
+    "The presence of an opening snap should alert the clinician to conduct a careful search using the bell of the stethoscope at the cardiac apex with the patient in the left lateral position.",
+    "Only in this way will the low-pitched rumbling murmur of mitral stenosis be heard."
+   ],
+   "sentences_easy": [
+    "If you hear an opening snap, search carefully for the murmur.",
+    "Use the bell of the stethoscope.",
+    "Put it lightly on the apex.",
+    "Ask the patient to lie on the left side.",
+    "Only in this way will you hear the low, rumbling murmur of mitral stenosis.",
+    "Wrong position = missed murmur."
+   ]
+  },
+  {
+   "id": "hs06_step_17",
+   "type": "audio",
+   "title": "Opening snap + murmur",
+   "repeat": true,
+   "cue": "I will start with three normal beats and then add an opening snap and finally the murmur of mitral stenosis.",
+   "cue_easy": "First, 3 normal beats. Then the opening snap starts. Finally, the full mitral stenosis murmur starts.",
+   "listen_for": "Three normal beats, then the opening snap, and finally the full MS murmur.",
+   "listen_for_easy": "Three normal beats, then the opening snap, and finally the full MS murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_17_hs06_clip_08.mp4",
+    "dur": 27.77,
+    "peaks": "001111123210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002hwrgid6210000000000000000001dllc632111110000000000000000000000000000000000002jvohhb3110000000000000010003glh74211110110000000000000000000000000000000000001hwrgid6210000000000000000001dmlc6321111001100000001000000000000000001008mrnc2110000000000000000028jka2008mroc100000000000000000000000000000000101grqf3110000000000000000006ekg5101grqg610000000000000000000000000000000015grqe3110000000000000000008jkg5005grqe40000000000000000000000000000000107jrqe3110000000000000000018jka3006hrqe1000000000000000000000000000000001guqfhc621000000000000000017gh83005dmmc136756a956686995786454443888867668625lzyg211000000000000000002chd61018imi6147479996676696686655434587857569941ctzs5110000000000000000017gh82106imlb1377599956676996786553443888777669628pzv821100000000000000000005chd4101dmld535747a996676995786655444787867569932lzyi4110000000000000000017gh83005emlc137757a956676995786564443888777669628lzyc211000000000000000003chd41018imi6147479a96686696686655434587857468941ctzp411000000000000000007ghc4005emlb1367579966676995786554443887877568622lzyi311000000000000000002cgg81008imi6147469996687696686655444587757568841atzs5111000000000000000017gh83005dmlb137757a956686995786454443888777669627lzyd21100000000000000000005chd4101emmh6347469996676696686555434587767568941hzyi4110000000000000000017gh83005emlb136757a956676995786554443887767669624lzyh311000000000000000002che61018imi6147479a96676696686655434587857569942ctzs4110000000000000000017gh82006imlc136758a956675995786553443887777669629pzv821100000000000000000005chd4002dmlc5367469996676996786555444887867568832lzyi3110000000000000000027gh81006jmi8137769a966676985866553443887775688619tzs6211000000000000000007ghc4005dmlb137757a966686995786564443887867669622lzyi31100000000000000000003chd41017imi6147469a96676796686555434587757468941ctzq4110000000000000000006fhd4004dmlc336757a996686995786554443887767569732lzyi311000000000000000002bgh81007jmi6137579996677696584656444587877568952atzs5111000000000000000007gg93005dmlb1367579956676995786564443887867669624lzyh31100000000000000000000027gh81007imka1377699956676995886563443888775669629tzs62110000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.53,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs06_step_18",
+   "type": "text",
+   "title": "Exercise makes it louder",
+   "repeat": true,
+   "body": "The murmur of mitral stenosis becomes louder when the patient performs even mild exercise such as a few sit-ups. The increased heart rate and increased cardiac output makes it easier to appreciate this Listen to a patient with mitral stenosis.",
+   "body_easy": "Ask the patient to do mild exercise, like a few sit-ups. The murmur becomes louder. Exercise makes the heart beat faster. It also increases cardiac output (the amount of blood the heart pumps). More flow across the narrow valve makes the murmur easier to hear.",
+   "sentences": [
+    "The murmur of mitral stenosis becomes louder when the patient performs even mild exercise such as a few sit-ups.",
+    "The increased heart rate and increased cardiac output makes it easier to appreciate this Listen to a patient with mitral stenosis."
+   ],
+   "sentences_easy": [
+    "Ask the patient to do mild exercise, like a few sit-ups.",
+    "The murmur becomes louder.",
+    "Exercise makes the heart beat faster.",
+    "It also increases cardiac output (the amount of blood the heart pumps).",
+    "More flow across the narrow valve makes the murmur easier to hear."
+   ]
+  },
+  {
+   "id": "hs06_step_19",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": true,
+   "cue": "Listen again for the low-pitched rumble at the apex.",
+   "cue_easy": "Listen again for the low-pitched rumble at the apex.",
+   "listen_for": "Listen again for the low-pitched rumble at the apex.",
+   "listen_for_easy": "Listen again for the low-pitched rumble at the apex.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_19_hs06_clip_09.mp4",
+    "dur": 22.38,
+    "peaks": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004dmlc3110000000000000000007ghd4000000000000000000000000000000000000000000017imi4110000000000000000002chh810000000000000000000000000000000000000000004dmlb3110000000000000000007ggc400000000000000000000000000000000000000001115lzyf31100000000000002che71018imi61474699966776a6686756434587757569841btzs51100000000000000003cgd51018imi6147469996676696686655434587857469941ctzs4110000000000000000017gh83005dmlc136757a956676995886554443888777668625lzyg311000000000000000005chd4101dmmh6247469996676696686555434687757569941czyi411000000000000000000027gh81007imi8137769a956676985866563443887775689619tzs6111000000000000000004chd4101ajmi6247469a96676696686655434587857468842cwzn4110000000000000000017gh82005fmlb1367589966686995786463443888777669628lzyc211000000000000000005chd4001dmlf634737a996676796786555434687867569942kzyi31100000000000000000000005che4101dmlc5367479996676995786655444787867569832lzyi3110000000000000000027gh81007imi81377699956686995866553442887775679628tzs6211000000000000000007ghc4005emlb137756a976686995786564443887777568622lzyi31100000000000000000003chd51018imi6147479a96676696686655434587857468941ctzr4110000000000000000006fhe4004dmlc4367569996686995786554444887867568732lzyi311000000000000000002agh81007imi6137679996677697584645344487777468952btzs5111000000000000000007gh94005dmlb137756a956686995786564443888867669623lzyh21100000000000000000017gh82006imlb137759a956686995886553443888777669629pzv8211000000000000000002chf72018jmi6147369996677696686655434587757568941btzs5111000000000000000007ghc4005emlb1367569966676995786454443887867669622lzyi311000000000000000003chd41019imi6147469996676696686555434587857469941cuzp411000000000000001000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs06_step_20",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, the murmur of mitral stenosis is a diastolic, low-pitched rumbling murmur heard best with the bell of the stethoscope at the cardiac apex. The presence of an opening snap can be a useful clue to search for the murmur of mitral stenosis.",
+   "body_easy": "Remember: mitral stenosis = a diastolic, low-pitched, rumbling murmur. Hear it with the bell at the apex. An opening snap is your clue to search for it.",
+   "sentences": [
+    "In summary, the murmur of mitral stenosis is a diastolic, low-pitched rumbling murmur heard best with the bell of the stethoscope at the cardiac apex.",
+    "The presence of an opening snap can be a useful clue to search for the murmur of mitral stenosis."
+   ],
+   "sentences_easy": [
+    "Remember: mitral stenosis = a diastolic, low-pitched, rumbling murmur.",
+    "Hear it with the bell at the apex.",
+    "An opening snap is your clue to search for it."
+   ]
+  },
+  {
+   "id": "hs06_step_21",
+   "type": "audio",
+   "title": "Mitral stenosis murmur",
+   "repeat": true,
+   "cue": "Listen once again to a patient with typical mitral stenosis.",
+   "cue_easy": "Listen again to mitral stenosis.",
+   "listen_for": "Final listen: opening snap clue plus rumbling diastolic murmur.",
+   "listen_for_easy": "Final listen: opening snap clue plus rumbling diastolic murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs06/step_21_hs06_clip_10.mp4",
+    "dur": 21.61,
+    "peaks": "0001211000000000000000000000000000000000000000000000000000000000005dmlc2110000000000000000007gha3000000000000000000000000000000000000000000018imi4110000000000000000002cgf710000000000000000000000000000000000000000005dmlb2110000000000000000007gha400000000000000000000000000000000000000001128lzxb21100000000000003chd51018imi6147479996686696686555434687757468941ctzr41100000000000000000017gh83005emlc1367579956686995786464443888767669626lzyf311000000000000000002cgd51018jmi6147469996676696686656434587857469941ctzr4110000000000000000017gh82006imlb1367699956676995886453443887777669629szs621100000000000000000005cgd4101dmlc535746a996676995886555444887767568832lzyi4110000000000000000017gg82005gmlb136758a956686995886453443888777668628lzxb211000000000000000004che4101ajmi6247469996676696686655434587757468841cwzn4110000000000000000027gh81007imja1377799956676995886563443887875668628tzs621100000000000000000006ehd4004emlb3367569996676995886564444887767569732lzyi311000000000000000002bgh81007imi6137669996677696584655344488877568951atzs5111000000000000000007gh93005emlb1367579956676996786464443887767669623lzyh21100000000000000000004chd4101ckmi6247479996676696686656434687857468941cyzl4110000000000000000007ggc4005dmlb136757a976676995786454443887867568622lzyi311000000000000000002chg81008imi6147369996677696686655444587767469942atzs5111000000000000000017gh83005dmlc1367579956675995886454443888777668627lzye21100000000000000000027gh81006imka1377699956686995886463443887776669629tzs6211000000000000000002chd51018imi6147469996686696686655434587857568841ctzs4110000000000000000017gh83005dmlb136757a956675995786454443887767669724lzyh211000000000000000005chd4101dmmi6247469996676696686555434687857568941czzi41100000000000000000000000000000000",
+    "markers": []
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "How is the MS murmur best heard?",
+   "options": [
+    "Diaphragm at the base, sitting forward",
+    "Bell lightly at the apex, left lateral position",
+    "Bell at the second right space",
+    "Diaphragm at the axilla"
+   ],
+   "answer_index": 1,
+   "answer": "Bell lightly at the apex, left lateral position",
+   "explanation": "Low pitch needs the bell applied lightly at the apex with the patient in the left lateral position."
+  },
+  {
+   "question": "The opening snap in MS occurs:",
+   "options": [
+    "Just before S1",
+    "Very soon after S2",
+    "In mid-systole",
+    "Only after exercise"
+   ],
+   "answer_index": 1,
+   "answer": "Very soon after S2",
+   "explanation": "The thickened mitral valve opens with a snap very soon after S2: the clue to search for the rumble."
+  },
+  {
+   "question": "At heart rates above 90, to avoid mistaking diastole for systole:",
+   "options": [
+    "Ask the patient to hold breath",
+    "Palpate the carotid to establish onset of systole",
+    "Use the diaphragm",
+    "Sit the patient up"
+   ],
+   "answer_index": 1,
+   "answer": "Palpate the carotid to establish onset of systole",
+   "explanation": "Systole and diastole become equal in duration; carotid palpation establishes systole."
+  }
+ ]
+}

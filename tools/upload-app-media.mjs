@@ -32,6 +32,8 @@ export const SOURCES = [
   { dir: "tokos/learn", re: /^(?:[a-z0-9_-]{1,40}\/){1,2}[a-z0-9_-]{2,80}\.(?:webp|svg|png|jpe?g)$/, skip: /\.json$/i },
   { dir: "ophthalmos/learn/media", re: /^[a-z0-9_-]{2,40}\/[a-z0-9_-]{2,80}\.(?:webp|svg|png|jpe?g)$/, skip: /\.json$/i },
   { dir: "ophthalmos/learn/diagrams", re: /^[a-z0-9_-]{2,80}\.svg$/ },
+  { dir: "clinix/heart-sounds/audio", re: /^hs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
+  { dir: "clinix/lung-sounds/audio", re: /^rs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
 ];
 const MEDIA_EXT = /\.(?:json|svg|webp|png|jpe?g|mp4)$/i;
 export function contentType(f) {

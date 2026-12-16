@@ -1,0 +1,391 @@
+{
+ "id": "rs13",
+ "code": "RS13",
+ "title": "Review Session: Identify the Sound",
+ "short": "Test",
+ "name": "Review",
+ "category": "review",
+ "timing": "Mixed",
+ "pitch": "Mixed",
+ "best_site": "Mixed",
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "10 sounds. Decide first, then check."
+ ],
+ "key_points_easy": [
+  "10 sounds. Decide first, then check."
+ ],
+ "listen_for": null,
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "How this review works",
+   "repeat": false,
+   "body": "This is the review session. You will hear 10 respiratory sounds, one by one. Decide what each sound is, then check the answer. Use three questions: Is it normal or extra? When is it heard, breathing in or out? Where is it loudest?",
+   "body_easy": "This is the review session. You will hear 10 respiratory sounds, one by one. Decide what each sound is, then check the answer. Use three questions: Is it normal or extra? When is it heard, breathing in or out? Where is it loudest?",
+   "sentences": [
+    "This is the review session.",
+    "You will hear 10 respiratory sounds, one by one.",
+    "Decide what each sound is, then check the answer.",
+    "Use three questions: Is it normal or extra? When is it heard, breathing in or out? Where is it loudest?"
+   ],
+   "sentences_easy": [
+    "This is the review session.",
+    "You will hear 10 respiratory sounds, one by one.",
+    "Decide what each sound is, then check the answer.",
+    "Use three questions: Is it normal or extra? When is it heard, breathing in or out? Where is it loudest?"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "question",
+   "title": "Question 1",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs01/step_02_rs01_clip_01.mp4",
+    "dur": 15,
+    "peaks": "001111111111111111345545444555455545446567797aaabfbggjjnnprtxqtuyxwxywtuuwrxpxrvxrwwsuvrwtsvstuponqsprpttvmtnsommmnegihiifigfdbededc99888778cdghglkosmqytwwrvrzsxwrusmvptmkiihdb967665665455553555556555555455555553455565555555555566655555565556566646555667689defiijkpotpsvuvvxyzsyxxztvxvqpvsxvrvxyrpwsqumtpspsrproprspnkpmlknknljnlmikhhjjffeefddefac99a975979agginmqorpqrstqmrtssrrosnpnonigfcd98876776665655566556555565666555555554331000000000000000000000000000000001111111111111111334545444455455544546565779aaabecegjijopjtqxruyxtxyswvqwrxvxwvvxwtwtvrwqtovtupopqosrnttvntqspnmmnggihiiifigebe9dbdc99868789dchglkosrqyrwswvvuzqxsupsqvtpnkfifc9767665655555545454566555554545555534455655565555555665655455655565565665556647889ecifijoptosvuuvxyzvwyxwzvxxqqvtytvtvxypwrsquptpsmsrosporrpkpmklnknklnmmmikhjjfcfefddafacb97a776999cghnmmqorpqstpqrtssrrosskopnigged988576766665655666565555566656555545543310000000000000000000000000000000011111111111111111345545444554545445446567799aabcebggjionptsxrtuytwypwtvwwrxpwqvxxtvtvrwtttvsupppmqsprpttvlunsnnmmnegihiififeddddddc99888679cdghklosrmqytwwsvrzsxpuprmvqtnkhihdb867665665545553555556555555455555543455565556555555656655555565556566666556567889defiijopntosuuvvxyxmha",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   },
+   "answer": "Vesicular Breath Sounds",
+   "answer_lesson": "rs01",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Normal sound over most of both lungs."
+  },
+  {
+   "id": "s04",
+   "type": "question",
+   "title": "Question 2",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs02/step_02_rs02_clip_01.mp4",
+    "dur": 15,
+    "peaks": "00122345554555556545687bfffipuntvxvrurzyvtrwsuktruwrqzwtrtspstwsprnprsqrtvwnorrumpsqsmrwqpsgrsurnquqsmrmsosmnnlliigkgjeegdeaba997764555888bcddhljikjqnojmrrqkpstunuqsqhntvutqttyvrrwvtnqvtvpruvstnpmrnwmlqtohmlmigkhff9hf79ca864555454555564565565666655455555444544555454544aefgjllmovtsvzvvutwywyqwxrwrnqvurtwrpsmqmwsrooptoortrnruuorlrqunuqutowkprrtrstovsnriokpmlknpqihkjjafeeea9aab645555799deilplkptyttvxtuuytqvusxnuuuuqwsyuvqosrvporstsrqsuwuuutxwortwqpqjqojjpomgjfbeged9786566556565555545544333222000000000000000000000000000000000122345555555556545587bbffiptptvxvvuszywtrswujtrvwrpqzustrsptwssrnprnsrtvwnorrumpsqsmrrwnsirsurnmumsmrmsoskmnmljiikgjedfge9ba997765555688bcddhiljgkqpoolrrqjpstunuqqskntvutqttyvrrvwtnqvtvpkruvsmpornwtmqtoomkmmfkheffhfe9ca8665554545455645653656566545555554445445545545546efcjlllovrtuzvvutwyyyqwxrwlrqvurtwwpspnqwvroontlprqtnruuorlrquququutwjprrtrstorvqriokpmlkknqiikhjffedeaaa8b645555589deilolkntystvxtvuytlvusxmutuulwsyuvqorrvqprsrtrqsvwuuutxwrrtwqpqlqojjpomijefegee9986666456565555555544333222000000000000000000000000000000000112344555554556455578bbffippttrvxvruzsyqtqwvjtrvwrmqzwsrtsqtwtsrnorqsrtvwnoorumpsqsmqowosirsurnmuqsmrmroskmnmljiikgjhdfgecba9997665536889cddhhljffc7",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   },
+   "answer": "Bronchovesicular Breath Sounds",
+   "answer_lesson": "rs02",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Medium pitch and loudness."
+  },
+  {
+   "id": "s06",
+   "type": "question",
+   "title": "Question 3",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs03/step_02_rs03_clip_01.mp4",
+    "dur": 15,
+    "peaks": "001111111111111111123233233333333488beijqrtvwwwwwuvxvwvvtvpvsvsvtusvuvtuuuvsttuuwuvuruvvtvqvuwtwrutvsuvuwwutwuvtvtvwuvsrtqstrsosnrmnkmkkggafba97654456degkiktutvtvwvwyxxuxvvttxxvuvsyvwwxwwxvuuwxuvwxuvwsttuzywtvwxwuvvsqpuqposqnponlkhidgd9754444435444534444533334344433443433334344444338cchhousvvrxyxwwtxvtvvuwvuuwssuuqsutvvruvqvuutvvuuutttvutrvsusvtuuvtuuvuuuuvssturturutsssntsqpsmojjjihhgdebb7745437aadekmtsssvvsuwxwvwwxuwwvuqtwwruuwwwvuvuuwrtvwvvvvvuuttrsswutrtvtsuusrrqmononjkjjgedda78443433333333333333330000000000000000000000000000000001111111111111111112323332333333348abfjirrtvwwwtwvtxtwvsvusvuvrvuutvsvsutuvsttuuwuvtruvtvuvvuwuvsutvquvuwwsuwqvvvvwqvostqqstrsoskrmnjmkgggdfa986654456dekjklturvtvwvyuxxuxvvttxxvuvwyvvxxwxxvuuwxvwwxvuwsttuzwttvxwwvvvsqpuqosspopolhkhidgb9744444435434534443533334343434444433334344444368cehmouuvuywyxwwxvwuvuwuvvuwstutsruvuvsuvvuuutvvqutsttvusvtpuvusuuvtutvsuuuvsturuttuttrsstssqpsmojjjhhgfebbb7754437aaefkrtsrswuuuwxwvwxvuwwvustwvuruwwvvvvuvwtvswvvvwuuuttrswvtttrvssuuprrpomoonjkjggecd878443433333333333333310000000000000000000000000000000001111111111111111122333332333333348bbfjjrrvuwwwtwvuwwvvsvuvtuvqvuutvpvrutvttsuuqwvusuvvtvuvquwuwsuvsutvwvwtuwvvvvvwtvpstmkea",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   },
+   "answer": "Bronchial and Tracheal Breathing",
+   "answer_lesson": "rs03",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Loud, high, hollow, tubular."
+  },
+  {
+   "id": "s08",
+   "type": "question",
+   "title": "Question 4",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs04/step_02_rs04_clip_01.mp4",
+    "dur": 15,
+    "peaks": "00234334344555678798bcaeddeijelioilppmnpomoknkmosupnoolnmmksloltnlllikhkgliglieokkjjfigbddeddcddb9b8acaa77656667bedggekllmsiosqmqltgplplpingnieefb97554444443344333333434433443333334343333333333333333344433333433343333344333434699fafdjjikomlmnlnoquwkttrwvlrqlsttrwpstuqzqrquprnrkrnoqkqjmphnfkjlhmilljkkhkehhf9eecec9caacb79755a8acihmomsqporurqpsstqtsnqpkpkomfgdb8966555544445454554444454555455444444444444333323222110000000000000000000000000000000002334344343545578798c9dedeeijelojkpkpnnpomoinknoumpnoolnmmlsloitnlligkhklgillionkkjjficddedddcddb9b8c8a877656677degfgfkllmsispqqoothplplpgnnjiebfb96554444433343323334443433443333334343333333333333333343433333433343333344333445697fbfdjjikoglnlknoqvqtttrwvqrpmtktpwpstumzqrmurlrqirmqmqlmlphnikjljmlelkkhkgghhfebeebcbcaacb79756a8acihmomsqpprurqpssttosnqpkpomhfgdb8965555544454455554444455555555444434444444333323222110000000000000000000000000000000003234343343545778988cadedeihjlkojkppmnnpompjnkomumpnomlnmllsonstjlligkhklgillhojkkjjfibddedcddcdb9b9c7a76765657bebgegfkljmsosqmqlrtpnlppinhnieefd97655443443344332333444343343333333434333333333333333344433333343334333334333344579cfffjjgkgohlnlknoqvptstwqvqrpmtltqwsturpzsrunrnroqrmqmqkmlphnkjkljmkjlkkgkgggc83",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   },
+   "answer": "Diminished and Harsh Breath Sounds",
+   "answer_lesson": "rs04",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Diminished: effusion, pneumothorax, emphysema, collapse."
+  },
+  {
+   "id": "s10",
+   "type": "question",
+   "title": "Question 5",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_02_rs05_clip_01.mp4",
+    "dur": 10.39,
+    "peaks": "00000000000000000000000000001357569ijedeeeeiedggeicfdihhryrotroaoljjjupifjggieiediedbec988444566334234432445453442344343345444644444433447676454655543545794334567664321332133232332222123211115532332344222336543232212532343232355453544444422121112322334325aaefdloknrpopvyrrrloswvqvxrpmlmkifdgjheghgjlpjllhjkmjmmpgggnhghegfcdidjda443323743223456444423333334354554643546435565345242211123443554433212221211112443222144544353216536ajprsvwtosmieeggfbab997chliihljhihhhkgjhljdeejhqrkkymemkgecfg9dhbecdedkjlmfngilidghfdkefcddeb8b4544443432322433232234453433555543445456522334566532112434a998996565655433322221222224222111121331244435554358irwpnpmoqtnlefjhfcgda6678b8688b89877a98468jhfedddegccfgcibdeihktzok311000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "wiki",
+    "looped": false
+   },
+   "answer": "Wheeze",
+   "answer_lesson": "rs05",
+   "options": [
+    "Wheeze",
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "High, musical, continuous."
+  },
+  {
+   "id": "s12",
+   "type": "question",
+   "title": "Question 6",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs06/step_02_rs06_clip_01.mp4",
+    "dur": 14.3,
+    "peaks": "0000000000000000000000000000000011111122333443334455658c7ab9agfkgmgohhggegf9dbljibfiiiddefwtncjghgfdegeheeckngchigkpacic876746653555abcciejcefb9dccc87666665ddjcggceda9jmadfdge9hhbdefchgfaaa9a77baefkddefcd7beaa87fhdee87bdccbaceddadc68egce888baghcefgc9a99bcdd799a786997686ab8569c8chccdcba89897acc98666889ca79b886778798675579abcac9786845776885677555655677488756756589b9575875756576443455534544445489967b76bbdcaecaccjokeciqhjhjrgqpoozvmlmngdklkogjiokppmgphjdfgkkqochhihnlmrshhbc8b986654446deecdffdchaa87565548cilljhdclfeikhjcaimmppijlhkhgkblldijdf9bgjffe9bhlhfdada9aaed78cc8a99674868899dfda9cebb88f8dc9cg88986888c798788a88cd868b9979acdca777a768888a7a98acc668598687986898a9895cd67a87989865758767558996647887aa69757877767878979788964665445554454455455543543434444444434223343233344436a7a8a99felglnjnjgeheafgaebjlkcffjjideeguxqkejfhhfdfhdheecckneghjgfoecfi88677553435449aabhdhdcea9cebc97766555ddjfgggbdaahmbdedfe9fhfadfchhfdaaaa77acbfldeef9c6beba77ehbfda69dc6ba9cebdad68egcc886c9dgaeehd9b899dad79aa7879986997c9558b8bgbcdcb789896cab9654887b97a8676566575543476877655452443453433323323332432332223431222121111111111100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "ems",
+    "looped": false
+   },
+   "answer": "Rhonchi",
+   "answer_lesson": "rs06",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Rhonchi",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Low-pitched, coarse, snoring."
+  },
+  {
+   "id": "s14",
+   "type": "question",
+   "title": "Question 7",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs07/step_02_rs07_clip_01.mp4",
+    "dur": 10.05,
+    "peaks": "25789b899ba76867866577655678787766777664767757556676665657677887888aaabd9cccbedfdfcaccdbcffbfddhceddddbeddedledkgeheiimhdcghjeefjgecdkfdg9e9aalgdfjfc9bahebaaa8big9b97a85665665666555587b9766666676567574755546654756675656775665665555466567986565664556657665675566566765555676687685565656655656ac96564676658655685565646755656547665545758765565756658af9befehjgdgnikupqjitornjphotkiqmqshwgelzrsutmmfnkmoqrehirldejmhgdabbffe9dbcbaegfcbaa9a999bb9b9b89999gc8667555556556654645555557465458546665886876665786867998cbcddkgfceefdcbaddccffgchdcgdfdegcdeegfcjbdjhgihiijjccdgddbelgeeegfef9e88bjieghd88eahh7aa89bjdca77a64757656676656666666667766567567668675565786665589a855663665557655978997856676556577644667775676476665565677576564476656666765555567665765567667665546665466655566668ba755666655486a8cebeddjgegiokimb100",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   },
+   "answer": "Fine Crackles",
+   "answer_lesson": "rs07",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Fine Crackles",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Coarse Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Short discontinuous pops = crepitations."
+  },
+  {
+   "id": "s16",
+   "type": "question",
+   "title": "Question 8",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs08/step_02_rs08_clip_01.mp4",
+    "dur": 12.14,
+    "peaks": "110011000000550000000000000405454444445444444444444444444444466666664468cd9799bclinonjonpnjjfolmgagijnffeedbbdheadecibqmo77779aqba8767779a98ihmm7767ge677d7674769a89c77n977777a7777a7977777786999aa7999677797cc9a6a877797796977898889797977777774777777767879bc9ghkgieileomgeehdcimigbwp9cbe8gcd8bcddarvdrc987899qq8976447678767778oc97777978a979777777974777977777777778767777777996977747446779a766777767977779777778778a77aacaadiliheecnbjcfifffecdbceddbrh7aa99a9a76baac9sancdabqcc977977afopbf66446777777bb77977cc79a9899a7979999787979779be77876779aa9877a7879777697697679777a777a7999c7797747747496779977797779c9gieijmkiaiiloiohiegcehedgdeqdb8abbacbabbfdcesjp679nsc7799abotgb7777l9767779a7997aa7a9799c99aa97ce99ba77ba99a99777a7b867b9897979ac9aa9abac7bccebb7bac97a99aa7bac79aa7a77accaccffggjjlljhgmilpkjknihokhmpqliiplkdiiwp767aaccccdaadgsetdiavu97abhxzaam9a676c6677698c7bd9aeb79bababgeadcbcgabb9699ac99a79799b99a7a79a9a97ab79b99a99a989aaa779a9bab88bbbadcacccaaahigea55544455444444332",
+    "markers": [],
+    "credit": "simtech",
+    "looped": false
+   },
+   "answer": "Coarse Crackles",
+   "answer_lesson": "rs08",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Coarse Crackles",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Stridor",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Low, loud, bubbling pops."
+  },
+  {
+   "id": "s18",
+   "type": "question",
+   "title": "Question 9",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs09/step_02_rs09_clip_01.mp4",
+    "dur": 15.37,
+    "peaks": "00000000000000000000000000000000000000000001112122syrpqvvstvhd9bdefghfhddceffijjkmlkormjnnrtqpfa8411111226loqsqsmlqrpvttpyrqyrtppxywtsjulmmyyd53211111100000000000000000000000111113232111111188662226acecabcccbcdegggfghhggrqpprslefekikmlfmjilmlmgnhhilmlhfdfaca852111235dpppkmlnnljopigmjgeefgihgjhkyyuqvturuyyd632211121121111112111253221111100000111114859deff7ebdfhkiqrssqpebccdggeeddedeghlhgjnjijfih7212265243243apsslmnnkfigihffhhnlpjtlltkmsryssilrush53211111111112111111119aaghnuulolghjjhhhjkgda9abdddffhjgggjgkkknihffb9a766476452122129ggcbaabccaabceigeffisokzxtwxxushgei3432211111111126qqpjlmnc5116fkmjiklkhcccba9aa9bddebfhmrpmlmnnlhffmplb65233aoqnmqonmkijfffeedfflxprwvrnowwrvqspxzuo6411111011111110000000111126jkghhhhgdeefcffffieeflltkildtpnmiendghiegihijjheagfehhljhfc534jllefgeedefghghuqrlsywuwvwzystqgioi72211111111000111252111111121132433433222222223312homgggjlkbccdeehigcgfhfddcafeifgfedgiaehbkd89621224ilkkjifdecddffkfeihifjrxttttrxxvuldhfhf8422111111111111111111137dfjjhdffjmjeaa998885466386ba6a6baa9648bba7daqqd824211126535gnmjfjhhighghghhhlszywvtxtvtvrmmqnoa621211110000111112221248e9967dcfgfkronoq7hoqnheddcbbaabccedefefhhijg87cd9ff6ecb92213224juwvnggfihgjhihjiggggffeddeiytpoopsqqrh3321111101000000000000000000000000",
+    "markers": [],
+    "credit": "wiki",
+    "looped": false
+   },
+   "answer": "Stridor",
+   "answer_lesson": "rs09",
+   "options": [
+    "Stridor",
+    "Vesicular Breath Sounds",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Pleural Friction Rub"
+   ],
+   "explain": "Harsh, loud, high-pitched."
+  },
+  {
+   "id": "s20",
+   "type": "question",
+   "title": "Question 10",
+   "repeat": false,
+   "cue": "Identify the sound, then reveal the answer.",
+   "cue_easy": "Decide what the sound is. Then check the answer.",
+   "listen_for": "Normal or extra? Inspiration or expiration? Where loudest?",
+   "listen_for_easy": "Normal or extra? Breathing in or out? Where is it loudest?",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs10/step_02_rs10_clip_01.mp4",
+    "dur": 10.43,
+    "peaks": "000000000000000000000000002232313355678a98ceccihfahenckcfpjqspmjouwholsrxrlqopmopbxxtvqrwzvnqttdqiqnjiojjukrgkkank6421111122357dfnjsumrknflkimgnpphkmnhocffealrfcgga9mheec565552122234221111000000000000000000000000000000000000000000000000022323223556688a8ce8ciigfheojkfgpnkspmmmuwfnmrsyrmqppmlpgwytvnrwzunrqtdripohjnjgpur9kjkin64211111224459fnksuqqkncllimgmepjkjngpkcfeairjfdga7mleaf565552222124321000000011000000000000000000000000000000000000011012233323555686a8aeacgigfghnlhkfpnesplmluwchorsytnoqplmpkextvmrwzuvnrtdqjnpfjnjjmuriiklen85211111223359fgnsuupqnmlkkmgnipjjjogoocfeadrnfcga7mlgde6564522222243211100000000000000000000000000000000000000000022323223556688a8ce8dhigfhfokkffpnksplmnuwfomrsyrmqpplmpgwxtvnrwzvnqqtdqiqohjnjhqur9kjkin64211111223459fnjsuqqknclkimgnfpjkjogojcfeairjfcga7mleae565552222224321111000000000000000000000000",
+    "markers": [],
+    "credit": "ems",
+    "looped": false
+   },
+   "answer": "Pleural Friction Rub",
+   "answer_lesson": "rs10",
+   "options": [
+    "Vesicular Breath Sounds",
+    "Pleural Friction Rub",
+    "Bronchovesicular Breath Sounds",
+    "Bronchial and Tracheal Breathing",
+    "Diminished and Harsh Breath Sounds",
+    "Wheeze",
+    "Rhonchi",
+    "Fine Crackles",
+    "Coarse Crackles",
+    "Stridor"
+   ],
+   "explain": "Creaking/grating, superficial."
+  },
+  {
+   "id": "s22",
+   "type": "text",
+   "title": "Closing",
+   "repeat": false,
+   "body": "Well done. If you missed any sounds, go back to that lesson and listen again. Compare the sounds side by side: vesicular with bronchial, wheeze with rhonchi, fine crackles with coarse crackles, stridor with wheeze.",
+   "body_easy": "Well done. If you missed any sounds, go back to that lesson and listen again. Compare the sounds side by side: vesicular with bronchial, wheeze with rhonchi, fine crackles with coarse crackles, stridor with wheeze.",
+   "sentences": [
+    "Well done.",
+    "If you missed any sounds, go back to that lesson and listen again.",
+    "Compare the sounds side by side: vesicular with bronchial, wheeze with rhonchi, fine crackles with coarse crackles, stridor with wheeze."
+   ],
+   "sentences_easy": [
+    "Well done.",
+    "If you missed any sounds, go back to that lesson and listen again.",
+    "Compare the sounds side by side: vesicular with bronchial, wheeze with rhonchi, fine crackles with coarse crackles, stridor with wheeze."
+   ]
+  }
+ ],
+ "quiz": []
+}

@@ -1,0 +1,491 @@
+{
+ "id": "hs04",
+ "code": "HS04",
+ "title": "Innocent Systolic Murmur",
+ "short": "Innocent",
+ "category": "Systolic murmur",
+ "timing": "Systolic, peaks early in systole",
+ "pitch": "Soft, grade 1-2",
+ "character": "Early-peaking ejection murmur",
+ "best_site": "Second right intercostal space (sometimes second left) in adults",
+ "position": null,
+ "stethoscope": null,
+ "radiates_to": null,
+ "maneuvers": [
+  "Handgrip: no change (MR increases)"
+ ],
+ "key_points": [
+  "Increased flow across a normal aortic or pulmonic valve; no structural abnormality.",
+  "Heard in up to 50% of normal individuals: the commonest murmur in general practice.",
+  "Peaks early in systole, usually grade 1 or 2; AS peaks late and is harsher.",
+  "Normal carotid pulse (AS: delayed upstroke).",
+  "No change with handgrip; MR increases."
+ ],
+ "key_points_easy": [
+  "Normal flow across a normal valve. Not a disease.",
+  "Very common: up to 50% of normal people.",
+  "Peaks early in systole; soft, grade 1-2.",
+  "Normal carotid pulse. No change with handgrip."
+ ],
+ "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+ "steps": [
+  {
+   "id": "hs04_step_01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Innocent systolic murmurs. Innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve. These murmurs occur in the absence of any structural or physiologic abnormalities in the cardiovascular system. In adults, they are usually heard in the second right intercostal space or sometimes in the second left intercostal space.",
+   "body_easy": "An innocent murmur is a normal sound. It is not a disease. It happens because blood flows faster across a normal aortic or pulmonic valve. The heart has no structural problem. The heart is working normally. In adults, you usually hear it in the second right intercostal space (between the ribs, right of the breastbone, near the top). Sometimes you hear it in the second left intercostal space.",
+   "sentences": [
+    "Innocent systolic murmurs.",
+    "Innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve.",
+    "These murmurs occur in the absence of any structural or physiologic abnormalities in the cardiovascular system.",
+    "In adults, they are usually heard in the second right intercostal space or sometimes in the second left intercostal space."
+   ],
+   "sentences_easy": [
+    "An innocent murmur is a normal sound.",
+    "It is not a disease.",
+    "It happens because blood flows faster across a normal aortic or pulmonic valve.",
+    "The heart has no structural problem.",
+    "The heart is working normally.",
+    "In adults, you usually hear it in the second right intercostal space (between the ribs, right of the breastbone, near the top).",
+    "Sometimes you hear it in the second left intercostal space."
+   ]
+  },
+  {
+   "id": "hs04_step_02",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": false,
+   "cue": "Listen to an innocent systolic murmur. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to the innocent systolic murmur. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_02_hs04_clip_01.mp4",
+    "dur": 22.7,
+    "peaks": "0000000000000000000001010019mpk62000000000000000000000000dyxg10000000110100000000000000000000000000001111amrpa31000000000000000000000006sxd310000000000000000000000000000000000010000006hnk831100000000000000000000002lsk421000000000000000000000000000000000000003dlle523af8d9ddb7b8c874221214rzi4360000000000000000000000000000000000010001ailh5238f7eeddc7b8c774221214rzi446000000000000000000000000000000000000000110018ilh5238f7adddc7b8c874221214rzi54600000000000000000000000000000000000000011003dlla323ef8d9dcc9cbb75322211ezua26000000000000000000000000000000000000000010003dlla323df8d9ddc9b9b763222219yzi46100000000000000000000000000000000000000010018ilh5338f9adadc7c7c874221213rzl64600000000000000000000000000000000000000001003dlla323cf8dadcb9bbc75322211ezud36100000000000000000000000000000000000000010003dlla323df8dadcc8c8c774222217vzi4650000000000000000000000000000000000000001100001001bklh523af8ddcdc7c7b764221214rzi436000000000000000000000000000000000000000110017ilh5238fbadadc8c7c874221213rzo646000000000000000000000000000000000000000010018ilh5238fcaeadc8c7c884321212qzt83610000000000000000000000000000000000000001003dlla323df8d9dcc9cbc77322221bzzh46100000000000000000000000000000000000000010003dllc323af8eadcb8c8c764221214rzi43600000000000000000000000000000000000000010018ilh5336fcad9ddac8c874221211ozu83610000000000000000000000000000000000000001003dlla323df8dadcc8c9c773222218xzi46300000000000000000000000000000000000000010002dlle423af8daddc7c8c864222214rzi446000000000000000000000000000000000000000110017ilh5337fbadadd9c8c874221212qzu83600000000000000000000000000000000000000001003dlla323df8dadccacac76322221byzh46100000000000000000000000000000000000000010003dlld423af8eadcc7b8c774221214rzi44600000000000000000000000000000000000000010000019mpk9789i8cgffe9e9e99531101mxt83310000000111110110101000000000000000000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs04_step_03",
+   "type": "text",
+   "title": "How common it is",
+   "repeat": false,
+   "body": "By definition, an innocent systolic murmur is one that occurs in an otherwise normal cardiovascular examination. These murmurs can be heard in up to 50% of normal individuals and are, by far, the most common murmur you will hear in a general medical population.",
+   "body_easy": "By definition, everything else in the heart examination is normal. This murmur is very common. Up to 50% of normal people have it. That means up to half of normal people. In general practice, this is the murmur you will hear most often.",
+   "sentences": [
+    "By definition, an innocent systolic murmur is one that occurs in an otherwise normal cardiovascular examination.",
+    "These murmurs can be heard in up to 50% of normal individuals and are, by far, the most common murmur you will hear in a general medical population."
+   ],
+   "sentences_easy": [
+    "By definition, everything else in the heart examination is normal.",
+    "This murmur is very common.",
+    "Up to 50% of normal people have it.",
+    "That means up to half of normal people.",
+    "In general practice, this is the murmur you will hear most often."
+   ]
+  },
+  {
+   "id": "hs04_step_04",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": false,
+   "cue": "A soft systolic murmur that peaks early in systole, then fades.",
+   "cue_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_04_hs04_clip_02.mp4",
+    "dur": 23.88,
+    "peaks": "00122221112121111211111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101001ampk62000000000000000000000000eyu810000000110100000000000000000000000000001112dori621000000000000000000000006sxd310000000000000000000000000000000000010000006hmk831100000000000000000000007qse311000000000000000000000000000000000000003dlla323cf9d9dcc9b8c873222219xzi4620000000000000000000000000000000000010003dllb423bf8eaddc7b8c774221214rzi44600000000000000000000000000000000000000010002dllf523af8daddc7b8c764221214rzi44600000000000000000000000000000000000000010007ilk9324ef8d9dccb5cb75321211ezu826000000000000000000000000000000000000000010003dlla323ef8d9ddc9bbb74322211ezua2600000000000000000000000000000000000000001002cllg523af8daddc7c7c764221214rzi44600000000000000000000000000000000000000011006hlla324ef8dadccc9cb75321211ezu836100000000000000000000000000000000000000010003dlla323df8dadcc9cbb76322211fzud3610000000000000000000000000000000000000001100001003dlla323bf8e9ddc7c8b764221214rzi44600000000000000000000000000000000000000010001bklh523af8dcddb7c7c774221214rzi446000000000000000000000000000000000000000110018ilg5238f7bdddc7c7c774221214rzi44600000000000000000000000000000000000000011003dlla323ff8e9dccacbb75322211ezu836100000000000000000000000000000000000000010003dlla323cf8dadcb9cbc86322221czzh46100000000000000000000000000000000000000010018ilh5338f7adcdc7c7c874221214rzi53600000000000000000000000000000000000000011003dlla323df8d9dcc9cbc75322211ezvb36100000000000000000000000000000000000000010003dlla323cf8daddc9c8c873222219xzi462000000000000000000000000000000000000000110018ilg5238f7adcdc7c8c774221214rzi44610000000000000000000000000000000000000011003dlla323ff8d9ddcacbc74322211ezu936000000000000000000000000000000000000000010003dlla323cf8e9dcb9cac87322221byzh4610000000000000000000000000000000000000001000013fppi968diagcffe9e9e98521103qxh5331000000011111011100100000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs04_step_05",
+   "type": "text",
+   "title": "Innocent vs aortic stenosis",
+   "repeat": false,
+   "body": "On occasion, it can be challenging to distinguish an innocent systolic murmur from that of aortic stenosis. One way to separate these two murmurs is by the character of the sound. Innocent systolic murmurs peak early in systole and are usually grade 1 or 2, while aortic stenosis peaks late in systole and is more harsh.",
+   "body_easy": "Sometimes it is hard to tell an innocent murmur from aortic stenosis. Listen to the shape of the sound. An innocent murmur peaks early in systole. It becomes loudest soon after S1, then fades. It is usually soft, grade 1 or 2. Aortic stenosis peaks late in systole. It is also more harsh (rough). Remember: early peak = innocent. Late peak = aortic stenosis.",
+   "sentences": [
+    "On occasion, it can be challenging to distinguish an innocent systolic murmur from that of aortic stenosis.",
+    "One way to separate these two murmurs is by the character of the sound.",
+    "Innocent systolic murmurs peak early in systole and are usually grade 1 or 2, while aortic stenosis peaks late in systole and is more harsh."
+   ],
+   "sentences_easy": [
+    "Sometimes it is hard to tell an innocent murmur from aortic stenosis.",
+    "Listen to the shape of the sound.",
+    "An innocent murmur peaks early in systole.",
+    "It becomes loudest soon after S1, then fades.",
+    "It is usually soft, grade 1 or 2.",
+    "Aortic stenosis peaks late in systole.",
+    "It is also more harsh (rough).",
+    "Remember: early peak = innocent.",
+    "Late peak = aortic stenosis."
+   ]
+  },
+  {
+   "id": "hs04_step_06",
+   "type": "audio",
+   "title": "Early-peaking innocent murmur",
+   "repeat": false,
+   "cue": "Listen to the early peaking of an innocent systolic murmur.",
+   "cue_easy": "Listen for the early peak. The murmur is loudest soon after S1, then it fades.",
+   "listen_for": "Notice the murmur peaks early in systole.",
+   "listen_for_easy": "Notice the murmur peaks early in systole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_06_hs04_clip_03.mp4",
+    "dur": 24.22,
+    "peaks": "000111211111111111111010000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000010000000000000000000000000110004gqpc40000000000000000000000003qyi510000001111000000000000000000000000000001116jrqg52100000000000000000000001hxp620000000000000000000000000000000000010000002blme42100000000000000000000001hsr9311000000000000000000000000000000000000018ilh5235fd9e9dcbb6cb74221211fzu83610000000000000000000000000000000000010007ilk9325ff8eaddcc6cb74321211ezu836100000000000000000000000000000000000000010005glla324ef7d9dcbbacc74322211ezu83610000000000000000000000000000000000000001001ajlh5338f8ddddc7b8b764221214rzi446000000000000000000000000000000000000000110018ilh5238fbadadc8c7b874221213rzq74600000000000000000000000000000000000000001004ella323ef8daddcccbc75322211ezv826100000000000000000000000000000000000000010018ilh5338f7cdcdc8b7b774221214rzi436000000000000000000000000000000000000000110018ilg5238fcadadc8c7b874221212rzt83610000000000000000000000000000000000000001100010007ilj9325ef8e9cdcc6bb74321211ezv836000000000000000000000000000000000000000010003dlla323ef8daddcbcbc75322211ezv826100000000000000000000000000000000000000010003dlla323df9daddb9cbc86322211ezud26100000000000000000000000000000000000000010017ilh5238fbad9dc7c7c874221213rzn636000000000000000000000000000000000000000010017ilg5235fb9dadcbc7ca74321211kzv83600000000000000000000000000000000000000001003dlla323df8d9ddb9cbc77322221ezxf36000000000000000000000000000000000000000010017ilh5238fbadadc7b7c874221212rzr836000000000000000000000000000000000000000010017ilh5235fe8eaddcc6cb74221211fzv836100000000000000000000000000000000000000011003dlla323df8daddc9cbc75322211ezvd36000000000000000000000000000000000000000010018ilg5338fbadadc8c7c874221213rzo736000000000000000000000000000000000000000010018ilh5235fcae9dccb7cb74321211jyu83600000000000000000000000000000000000000001000016kppc968hiagcffeeaed8632100dxwe331000000001111110110010000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs04_step_07",
+   "type": "text",
+   "title": "The carotid clue",
+   "repeat": false,
+   "body": "Since both innocent systolic murmurs and aortic stenosis have similar means of production, it is not only the shape of the sound that allows one to distinguish them, but also the associated clinical findings. Aortic stenosis is often associated with a delayed carotid upstroke, while an innocent systolic murmur has a normal carotid pulse.",
+   "body_easy": "Both murmurs come from blood flowing across a valve. So do not use the sound alone. Also check the other clinical signs. In aortic stenosis, the carotid pulse in the neck rises slowly. In an innocent murmur, the carotid pulse is normal. A normal carotid pulse supports an innocent murmur.",
+   "sentences": [
+    "Since both innocent systolic murmurs and aortic stenosis have similar means of production, it is not only the shape of the sound that allows one to distinguish them, but also the associated clinical findings.",
+    "Aortic stenosis is often associated with a delayed carotid upstroke, while an innocent systolic murmur has a normal carotid pulse."
+   ],
+   "sentences_easy": [
+    "Both murmurs come from blood flowing across a valve.",
+    "So do not use the sound alone.",
+    "Also check the other clinical signs.",
+    "In aortic stenosis, the carotid pulse in the neck rises slowly.",
+    "In an innocent murmur, the carotid pulse is normal.",
+    "A normal carotid pulse supports an innocent murmur."
+   ]
+  },
+  {
+   "id": "hs04_step_08",
+   "type": "audio",
+   "title": "Compare: innocent vs aortic stenosis",
+   "repeat": false,
+   "cue": "Listen to the early peaking of an innocent systolic murmur and compare that with the late peaking of aortic stenosis. I will begin with three normal beats before each murmur.",
+   "cue_easy": "Compare two murmurs. First: innocent murmur, peaks early. Second: aortic stenosis, peaks late and sounds harsh. There are 3 normal beats before each murmur.",
+   "listen_for": "First the early-peaking innocent murmur, then the late-peaking, harsher AS murmur. Three normal beats before each.",
+   "listen_for_easy": "First the early-peaking innocent murmur, then the late-peaking, harsher AS murmur. Three normal beats before each.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_08_hs04_clip_04.mp4",
+    "dur": 32.78,
+    "peaks": "000111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001antqa31100000000000000000000000ftwn831110000000000000000000000000000000000000001antqa31100000000000000000000001kuwm7311000000000000000000000000000000000000000002fqsrc31000000000000000000000001hwvg6aa93100000000000000000000000000000000000000000000000014chjc646b9bd7b97a88554211101102pzk520000000000000000000000000000000000110017hkg5237faad9cb8c7c774221213qxn746000000000000000000000000000000000000000010017hkg5237fb9c9cc8b7b864221212qys83600000000000000000000000000000000000000001003dkka323cf8d9dcb9bab76322221byyh46100000000000000000000000000000000000000010003dkkb323af8d9ccb7b8b764221214qyh44600000000000000000000000000000000000000010017hkg5237fb9c9ccab7b874221201nyt83510000000000000000000000000000000000000001003ckka323cf8d9ccb9b8b763222218wxh46300000000000000000000000000000000000000010003dkke423ae8d9ccb7c8c764221214qyh436000000000000000000000000000000000000000111000002ahh93226578e999c8a646211110000dzw910000000000000000001000000000000000000000000015dhib536b9dc7ba8a87454211101103qzk42100000000000000000000000000000000000000016ehd4234668eaaacba6465111100008yzj420000000000000000000000000000000000000000002agh83236578ea9ad8a746211110000czw920000000000000000001000000000000000000000000115ehib536b9dc7ba7a77454211101103pzk42100000000000000000000000000000000000000006egd4224668eaaacaa6465111100008yzj4200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000010000000000000amrti521000000000000000000000008twnc42110000000000000000000000000000000000000000anttj52100000000000000000000000auwma4211000000000000000000000000000000000000000018lssc31100000000000000000000000fuwp97a93100000000000000000000000000000000000000000000000015ddhie66a8lfhojinvponutoli84iuvg8421111000000000000100000000000000111011100111111113cijc6cebhinmkprxwqgtxoga4muvk9432100000000000001100000000000000000000000005dbihd56a9lflnjinvpokusoli64iuvh741000000000000000000111000000110011111110011111015eaifa57adlgoiklvvpoqutoie6apvsf7422110000000000000100000000000001111111100111101118gjia6edfihmhkprwvqitxog56mvsd6422000000000000001000000000000000000000000005daiga58adlfohjlvspoutsoie5apvpb53100000000000000000010000000011011111110001110102aefie55a9lfgnjilvqnousrlic5iuvna532111000000000000110000000000001111011100111100113cijg6debfihmkkpwwrjixofa5esvk9432100000000000001101000000000000000000000002aefie56a9lfgojilvploutoli85iuvh8420000000000000000001101000001100101011100101112aeeiga59allfoiklvopoumtnie5apvpb632111000000000000010000000000000000000000",
+    "markers": [
+     {
+      "at": 2.48,
+      "label": "Murmur starts about here",
+      "approx": true
+     },
+     {
+      "at": 19.72,
+      "label": "Aortic stenosis recording starts here",
+      "approx": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs04_step_09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, innocent systolic murmurs are due to increased flow across the normal aortic or pulmonic valve and are heard in the second right intercostal space or sometimes in the second left intercostal space. They occur in up to 50% of normal individuals and are the most common murmur heard in a general medical population.",
+   "body_easy": "Remember: innocent murmur = extra flow across a normal valve. Hear it in the second right, or sometimes second left, intercostal space. Up to 50% of normal people have it. It is the commonest murmur in general practice.",
+   "sentences": [
+    "To recap, innocent systolic murmurs are due to increased flow across the normal aortic or pulmonic valve and are heard in the second right intercostal space or sometimes in the second left intercostal space.",
+    "They occur in up to 50% of normal individuals and are the most common murmur heard in a general medical population."
+   ],
+   "sentences_easy": [
+    "Remember: innocent murmur = extra flow across a normal valve.",
+    "Hear it in the second right, or sometimes second left, intercostal space.",
+    "Up to 50% of normal people have it.",
+    "It is the commonest murmur in general practice."
+   ]
+  },
+  {
+   "id": "hs04_step_10",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": false,
+   "cue": "Listen once again to an innocent systolic murmur.",
+   "cue_easy": "Listen once again to an innocent systolic murmur.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_10_hs04_clip_05.mp4",
+    "dur": 23.43,
+    "peaks": "00011110000000000000000000000000000000000000000000000000000000000000000000001010019mqk62000000000000000000000000eyu910000000110100000000000000000000000000001112dprk821000000000000000000000006sxd310000000000000000000000000000000000010000006hnk831100000000000000000000006qsh421000000000000000000000000000000000000003dlla323cf9e9dcb8b8c874222215tzi4650000000000000000000000000000000000010003dlle523bf8eaddc7b8c774221214rzi44600000000000000000000000000000000000000010002cllh523af8dbddc7b8b874221214rzi44600000000000000000000000000000000000000010006hlla324ef8d9ddcc9cb75321211ezu826000000000000000000000000000000000000000010003dlla323df8daddc9cbc75322211ezvd3600000000000000000000000000000000000000001001bjlh5239f8ddddc7c7c764221214rzi44600000000000000000000000000000000000000011005flla323ef8dadcccbbc75322211ezu836100000000000000000000000000000000000000010003dlla323df8dadcc9cbc76322221ezxf3611000000000000000000000000000000000000001100001003dlld423bf8eaddc8c8b764221214rzi436000000000000000000000000000000000000000100019ilh5238f7ddddc7c7c774221214rzi446000000000000000000000000000000000000000110017ilg5238f7adbdc7c8c884221214rzi54610000000000000000000000000000000000000011003dlla323df8daddc9cbb75322211ezub36000000000000000000000000000000000000000010003dlla323cf8e9dcb9c8c764222219xzi46300000000000000000000000000000000000000010017ilg5238faadadb8c8c884221213rzn63600000000000000000000000000000000000000001003dlla323df9d9dcc9ccc76322221ezve36000000000000000000000000000000000000000010003dlla323cf9daddc8c8c864222216tzi466000000000000000000000000000000000000000110018ilg5338f8adbdc7c8c774221214rzi54600000000000000000000000000000000000000011003dlla323df8dadccacbc74322211ezuc36000000000000000000000000000000000000000010003dlla323df8e9dcc9c8c873222218wzi4630000000000000000000000000000000000000001000012eppj978di9gcffe9e9e98531103qxn63310000000111110111001000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs04_step_11",
+   "type": "text",
+   "title": "Handgrip test",
+   "repeat": false,
+   "body": "A quick way to differentiate the source of an apical systolic murmur is a handgrip maneuver. Innocent systolic murmurs do not change with a handgrip maneuver, but the murmur of mitral regurgitation will increase with this simple maneuver.",
+   "body_easy": "Use the handgrip test. Ask the patient to squeeze both fists tightly. An innocent murmur does not change. But a mitral regurgitation murmur becomes louder. This is a quick way to separate the two.",
+   "sentences": [
+    "A quick way to differentiate the source of an apical systolic murmur is a handgrip maneuver.",
+    "Innocent systolic murmurs do not change with a handgrip maneuver, but the murmur of mitral regurgitation will increase with this simple maneuver."
+   ],
+   "sentences_easy": [
+    "Use the handgrip test.",
+    "Ask the patient to squeeze both fists tightly.",
+    "An innocent murmur does not change.",
+    "But a mitral regurgitation murmur becomes louder.",
+    "This is a quick way to separate the two."
+   ]
+  },
+  {
+   "id": "hs04_step_12",
+   "type": "text",
+   "title": "What it is",
+   "repeat": true,
+   "body": "Innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve. These murmurs occur in the absence of any structural or physiologic abnormalities in the cardiovascular system. In adults, they are usually heard in the second right intercostal space or sometimes in the second left intercostal space.",
+   "body_easy": "An innocent murmur is a normal sound. It is not a disease. It happens because blood flows faster across a normal aortic or pulmonic valve. The heart has no structural problem. The heart is working normally. In adults, you usually hear it in the second right intercostal space (between the ribs, right of the breastbone, near the top). Sometimes you hear it in the second left intercostal space.",
+   "sentences": [
+    "Innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve.",
+    "These murmurs occur in the absence of any structural or physiologic abnormalities in the cardiovascular system.",
+    "In adults, they are usually heard in the second right intercostal space or sometimes in the second left intercostal space."
+   ],
+   "sentences_easy": [
+    "An innocent murmur is a normal sound.",
+    "It is not a disease.",
+    "It happens because blood flows faster across a normal aortic or pulmonic valve.",
+    "The heart has no structural problem.",
+    "The heart is working normally.",
+    "In adults, you usually hear it in the second right intercostal space (between the ribs, right of the breastbone, near the top).",
+    "Sometimes you hear it in the second left intercostal space."
+   ]
+  },
+  {
+   "id": "hs04_step_13",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": true,
+   "cue": "Listen to an innocent systolic murmur. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to the innocent systolic murmur. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_13_hs04_clip_06.mp4",
+    "dur": 22.88,
+    "peaks": "00001111000000000000000000000000001010019mqk620000000000000000000000009wyh200000001101000000000000000000000000000011107jrpa31000000000000000000000006sxd310000000000000000000000000000000000010000006hnk931100000000000000000000001hsk421000000000000000000000000000000000000002cllg523af8eaddb8b7c874221214rzi43610000000000000000000000000000000000100017ilh5238f6aeddc7c8c774221214rzi446000000000000000000000000000000000000000110018ilh5238fbadadb7b8c874221213rzn64600000000000000000000000000000000000000001003dlla323df8d9ddc9cbb76322211ezve36100000000000000000000000000000000000000010003dlla323cf8daddc8c8b764221215szi46600000000000000000000000000000000000000010017ilh5238fcadadd7c8b874221212rzr74600000000000000000000000000000000000000001003dlla323df8d9dcc9bbc76322221dzyg46100000000000000000000000000000000000000010003dlla323bf8dadcc7c8b764221214rzi45610000000000000000000000000000000000000011000010018ilh5238f7cdcdb7c7b774221214rzi446000000000000000000000000000000000000000110018ilg5238fcadadd8c7c874321212rzt836000000000000000000000000000000000000000010017ilh5236fcadaddbc8c974322211mzu83600000000000000000000000000000000000000001003dlla323df8d9ddc9c8b774222217vzi46500000000000000000000000000000000000000010002dllf423af8eacdb8c8c765221214rzi43600000000000000000000000000000000000000010018ilh5235fc9d9ddbc7cb74221211izu83600000000000000000000000000000000000000001003dlla323bf8dadcc7b9c774221214rzi45600000000000000000000000000000000000000010002cllg523af8daddc7c8c864222214rzi446000000000000000000000000000000000000000110018ilg5335fbadaddbc8ca74221211lzu83600000000000000000000000000000000000000001003dlla323df9dadcc8c8c764222216uzi46500000000000000000000000000000000000000010002dllf523af8eaddc7b8c764221214rzi44600000000000000000000000000000000000000010000019lpk9779ibcgcfe9e9e98531100gyt823100000000111101101010000000000000000000000",
+    "markers": [
+     {
+      "at": 2.48,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs04_step_14",
+   "type": "text",
+   "title": "How common it is",
+   "repeat": true,
+   "body": "By definition, an innocent systolic murmur is one that occurs in an otherwise normal cardiovascular examination. These murmurs can be heard in up to 50% of normal individuals and are, by far, the most common murmur you will hear in a general medical population.",
+   "body_easy": "By definition, everything else in the heart examination is normal. This murmur is very common. Up to 50% of normal people have it. That means up to half of normal people. In general practice, this is the murmur you will hear most often.",
+   "sentences": [
+    "By definition, an innocent systolic murmur is one that occurs in an otherwise normal cardiovascular examination.",
+    "These murmurs can be heard in up to 50% of normal individuals and are, by far, the most common murmur you will hear in a general medical population."
+   ],
+   "sentences_easy": [
+    "By definition, everything else in the heart examination is normal.",
+    "This murmur is very common.",
+    "Up to 50% of normal people have it.",
+    "That means up to half of normal people.",
+    "In general practice, this is the murmur you will hear most often."
+   ]
+  },
+  {
+   "id": "hs04_step_15",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": true,
+   "cue": "A soft systolic murmur that peaks early in systole, then fades.",
+   "cue_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_15_hs04_clip_07.mp4",
+    "dur": 23.88,
+    "peaks": "01122211122211111211111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110004gppd41000000000000000000000002qyq710000001111000000000000000000000000000011114iqri52100000000000000000000001hxp620000000000000000000000000000000000010000002blme42100000000000000000000000crsa310000000000000000000000000000000000000008ili8225ef9e9dcbb6cb75221211ezv82610000000000000000000000000000000000010005glla324ff8eaddccbcc75321211ezv836000000000000000000000000000000000000000010003dlla323ef8daedcabbc75322211ezu836000000000000000000000000000000000000000010018ilh5338f7beddc7c7b774221214rzi446000000000000000000000000000000000000000110018ilg5337fcadadd9b7b874221211pzu83600000000000000000000000000000000000000001003dlla323df8d9ddc9cbb75322211ezvb26100000000000000000000000000000000000000010018ilh5238f99dadc8b7c874221213rzl536000000000000000000000000000000000000000110018ilg5235fbadadcbc7c974321211mzu83600000000000000000000000000000000000000001100010006hlla324ef8e9ddcc9bb75322211ezv826000000000000000000000000000000000000000010003dlla223df8daddc9cbc75322211ezud36000000000000000000000000000000000000000010003dlla323df9daddc9cbc77322221dzyg36100000000000000000000000000000000000000010017ilh5238fcad9dc8c7b874221212qzt836000000000000000000000000000000000000000010018ilh6325ff8eaddcc6cb74321211ezv83600000000000000000000000000000000000000001003dlla323df8d9ddb9cac87322221byzh46000000000000000000000000000000000000000010017ilh5237fbadadcbb7c874321211ozv836000000000000000000000000000000000000000010017ili8325ef8daddcc6cb74322211ezv836100000000000000000000000000000000000000011003dlla323cf8d9ddc9cbc76322221czzh46000000000000000000000000000000000000000010018ilh5337fbadadc8c7c874221212qzt836000000000000000000000000000000000000000010018ilh7225ff8eadccb6cb74321211eyu82600000000000000000000000000000000000000001000014fppc968hiagcffedede8542100axxh4320000000011111101100100000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs04_step_16",
+   "type": "text",
+   "title": "Innocent vs aortic stenosis",
+   "repeat": true,
+   "body": "On occasion, it can be challenging to distinguish an innocent systolic murmur from that of aortic stenosis. One way to separate these two murmurs is by the character of the sound. Innocent systolic murmurs peak early in systole and are usually grade 1 or 2, while aortic stenosis peaks late in systole and is more harsh.",
+   "body_easy": "Sometimes it is hard to tell an innocent murmur from aortic stenosis. Listen to the shape of the sound. An innocent murmur peaks early in systole. It becomes loudest soon after S1, then fades. It is usually soft, grade 1 or 2. Aortic stenosis peaks late in systole. It is also more harsh (rough). Remember: early peak = innocent. Late peak = aortic stenosis.",
+   "sentences": [
+    "On occasion, it can be challenging to distinguish an innocent systolic murmur from that of aortic stenosis.",
+    "One way to separate these two murmurs is by the character of the sound.",
+    "Innocent systolic murmurs peak early in systole and are usually grade 1 or 2, while aortic stenosis peaks late in systole and is more harsh."
+   ],
+   "sentences_easy": [
+    "Sometimes it is hard to tell an innocent murmur from aortic stenosis.",
+    "Listen to the shape of the sound.",
+    "An innocent murmur peaks early in systole.",
+    "It becomes loudest soon after S1, then fades.",
+    "It is usually soft, grade 1 or 2.",
+    "Aortic stenosis peaks late in systole.",
+    "It is also more harsh (rough).",
+    "Remember: early peak = innocent.",
+    "Late peak = aortic stenosis."
+   ]
+  },
+  {
+   "id": "hs04_step_17",
+   "type": "audio",
+   "title": "Early-peaking innocent murmur",
+   "repeat": true,
+   "cue": "Listen to the early peaking of an innocent systolic murmur.",
+   "cue_easy": "Listen for the early peak. The murmur is loudest soon after S1, then it fades.",
+   "listen_for": "Notice the murmur peaks early in systole.",
+   "listen_for_easy": "Notice the murmur peaks early in systole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_17_hs04_clip_08.mp4",
+    "dur": 25.4,
+    "peaks": "000111211111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000101001amqk72000000000000000000000000eyu810000000110100000000000000000000000000001112dori621000000000000000000000006sxd300000000000000000000000000000000000010000006hnk831100000000000000000000007qse311000000000000000000000000000000000000003dlla323cf9e9dcc9b9c873222219xzi4620000000000000000000000000000000000010003dllb423bf8eaddc7c8c774221214rzi44600000000000000000000000000000000000000010002dllf423bf8daddc7b8c863221214rzi44600000000000000000000000000000000000000010007ilk9324ef8d9dccb5cb75321211ezv826000000000000000000000000000000000000000010003dlla323ef8d9ddc9cbb75322211ezva2600000000000000000000000000000000000000001002cllg523af8daddc7c7c764221214rzi44600000000000000000000000000000000000000011006hlla324ef8d9dccc9cb75322211ezu836100000000000000000000000000000000000000010003dlla323df8dadccacbc75322211fzvd3610000000000000000000000000000000000000001100001003dlla323bf8e9ddc7c8b764221214rzi44600000000000000000000000000000000000000010002bklh523af8dcddc8c7c764221214rzi446000000000000000000000000000000000000000110018ilh5238f7ceddc7c8b884221214rzi44610000000000000000000000000000000000000011003dlla323ff8d9dccacbb75322211ezv836100000000000000000000000000000000000000010003dlla323cf8eadcb9cbc86422221czzh46100000000000000000000000000000000000000010018ilh5238f7adcdb8c8c874221214rzi53600000000000000000000000000000000000000011003dlla323df9d9dcc9bbc75322211ezvb36100000000000000000000000000000000000000010003dlla323cf8daddc9c8c863222219xzi462000000000000000000000000000000000000000110018ilh5238f7bdddc7c8c774221214rzi44610000000000000000000000000000000000000011003dlla323ff8daddcacbc74322211ezu826100000000000000000000000000000000000000010003dlla323df8eadcc9bbc87322221byzh4600000000000000000000000000000000000000001000013fppi968diagbffe9e9e98521103qyh53310000000111110111001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs04_step_18",
+   "type": "text",
+   "title": "The carotid clue",
+   "repeat": true,
+   "body": "Since both innocent systolic murmurs and aortic stenosis have similar means of production, it is not only the shape of the sound that allows one to distinguish them, but also the associated clinical findings. Aortic stenosis is often associated with a delayed carotid upstroke while an innocent systolic murmur has a normal carotid pulse.",
+   "body_easy": "Both murmurs come from blood flowing across a valve. So do not use the sound alone. Also check the other clinical signs. In aortic stenosis, the carotid pulse in the neck rises slowly. In an innocent murmur, the carotid pulse is normal. A normal carotid pulse supports an innocent murmur.",
+   "sentences": [
+    "Since both innocent systolic murmurs and aortic stenosis have similar means of production, it is not only the shape of the sound that allows one to distinguish them, but also the associated clinical findings.",
+    "Aortic stenosis is often associated with a delayed carotid upstroke while an innocent systolic murmur has a normal carotid pulse."
+   ],
+   "sentences_easy": [
+    "Both murmurs come from blood flowing across a valve.",
+    "So do not use the sound alone.",
+    "Also check the other clinical signs.",
+    "In aortic stenosis, the carotid pulse in the neck rises slowly.",
+    "In an innocent murmur, the carotid pulse is normal.",
+    "A normal carotid pulse supports an innocent murmur."
+   ]
+  },
+  {
+   "id": "hs04_step_19",
+   "type": "audio",
+   "title": "Compare: innocent vs aortic stenosis",
+   "repeat": true,
+   "cue": "Listen to the early peaking of an innocent systolic murmur and compare that with the late peaking of aortic stenosis. I will begin with three normal beats before each murmur.",
+   "cue_easy": "Compare two murmurs. First: innocent murmur, peaks early. Second: aortic stenosis, peaks late and sounds harsh. There are 3 normal beats before each murmur.",
+   "listen_for": "First the early-peaking innocent murmur, then the late-peaking, harsher AS murmur. Three normal beats before each.",
+   "listen_for_easy": "First the early-peaking innocent murmur, then the late-peaking, harsher AS murmur. Three normal beats before each.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_19_hs04_clip_09.mp4",
+    "dur": 32.83,
+    "peaks": "000111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000antti421000000000000000000000008twn932110000000000000000000000000000000000000000antsi52100000000000000000000000auwm8321100000000000000000000000000000000000000001alsrb31000000000000000000000000hwwp97a93100000000000000000000000000000000000000000000000012ahjc6469bac9ba5a78654211110101mzw931000000000000000000000000000000000010017hkg6225ff8d9ccbc6cb74321211exu826000000000000000000000000000000000000000010007hkj9324ee8d9ccbb5cb74321211eyt82610000000000000000000000000000000000000001002ckkf423af8daccb7b8b764221214qyh436000000000000000000000000000000000000000100017hkg5238f6adccb7b7b764221214qyh44600000000000000000000000000000000000000011006hkk9325ef8c9ccbb6bb74321211eyt82610000000000000000000000000000000000000001002ckkg523af8daccb7b7b764221214qxh446000000000000000000000000000000000000000100017hkg5238e99d9db8c7c864221213qxk5360000000000000000000000000000000000000000110000016ehd4226678e999caa646311110000dzwb20000000000000000001000000000000000000000000012agic636bbad9ca5a78454211111111pzt83100000000000000000000000000000000000000006ehg8234668dea9aca6446111110003qzj4200000000000000000000000000000000000000000016ehd4236678ea9ada9646311110000czwa10000000000000000001000000000000000000000000012agic646babd9ba5a77554211111101pzs82100000000000000000000000000000000000000006egg8224668eea9aca6446111110003qzj52000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100001100000000000004hrti521100000000000000000000005pwue421100000000000000000000000000000000000000004hrtj521000000000000000000000009swtd4211000000000000000000000000000000000000000018lsrj621000000000000000000000006rwp97aa6100000000000000000000000000000000000000000000000002adfie56a9kffokilvplousolib5iuvma532111000000000000110000000000000011011100101101113cijf6cebfhimkkrxvqjixogb4esvk94321000000000000011000000000000000000000000029dfie56a9lffnjilvqoousoli85iuvh841000000000000000000110000000110011101110010111015ecihd56a8lfjokjnvpokutoli94iuvh7422111000000000000100000000000000111111000111101113cijc6cedhimhkprwvqftxog76mvuj8432100000000000001110000000000000000000000005daiga56a8lfoijkuvpojusoki55luuh84100000000000000000011110000011001111110001101102adfif959aljgohjkvopoumsnie5apvpb5321110000000000000100000000000011111111001111001018gjh6debfiimfkoswrjitxff5esvrd632200000000000000100000000000000000000000002aefie7599ljgoijlvlpountnia5dpvpb5300000000000000000001000000011001010111001011115eahga57adlfoikluwpoqutnie6apvsf7422110000000000000101000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.48,
+      "label": "Murmur starts about here",
+      "approx": true
+     },
+     {
+      "at": 19.71,
+      "label": "Aortic stenosis recording starts here",
+      "approx": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs04_step_20",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve and are heard in the second right intercostal space or sometimes in the second left intercostal space. They occur in up to 50% of normal individuals and are the most common murmur heard in a general medical population.",
+   "body_easy": "Remember: innocent murmur = extra flow across a normal valve. Hear it in the second right, or sometimes second left, intercostal space. Up to 50% of normal people have it. It is the commonest murmur in general practice.",
+   "sentences": [
+    "In summary, innocent systolic murmurs are due to increased flow across a normal aortic or pulmonic valve and are heard in the second right intercostal space or sometimes in the second left intercostal space.",
+    "They occur in up to 50% of normal individuals and are the most common murmur heard in a general medical population."
+   ],
+   "sentences_easy": [
+    "Remember: innocent murmur = extra flow across a normal valve.",
+    "Hear it in the second right, or sometimes second left, intercostal space.",
+    "Up to 50% of normal people have it.",
+    "It is the commonest murmur in general practice."
+   ]
+  },
+  {
+   "id": "hs04_step_21",
+   "type": "audio",
+   "title": "Innocent Systolic Murmur: listen",
+   "repeat": true,
+   "cue": "Listen once again to an innocent systolic murmur.",
+   "cue_easy": "Listen once again to an innocent systolic murmur.",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "listen_for_easy": "A soft systolic murmur that peaks early in systole, then fades.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs04/step_21_hs04_clip_10.mp4",
+    "dur": 23.43,
+    "peaks": "0000111110000000000000000000000000000000000000000000000000000000000000000000001010019mpk62000000000000000000000000eyuc10000000110100000000000000000000000000001111cprn931000000000000000000000006swd410000000000000000000000000000000000010000006hnk831100000000000000000000004qsj421000000000000000000000000000000000000003dlla323af9eadcb8b8c874221214rzi4460000000000000000000000000000000000010002cllg523bf8eaddc7c8c774221214rzi54600000000000000000000000000000000000000010001ajlh5238f7ddddc7b8c864221214rzi44600000000000000000000000000000000000000011004flla323ef8d9ddccbbc75322211ezu826000000000000000000000000000000000000000010003dlla323df8d9ddcacbb76322221dzyg45000000000000000000000000000000000000000010018ilh5238f7cdddc7c7c774221214rzi44600000000000000000000000000000000000000011003dlla323ef8d9dccacbc75322211ezu836000000000000000000000000000000000000000010003dlla323df8dadcc9cbc77322221czzh4601000000000000000000000000000000000000001100001002dllf523af8e9cdc7c8b764221214rzi446000000000000000000000000000000000000000100018ilh5238f7adddb7c7c774221214rzi446000000000000000000000000000000000000000110018ilh5238fbaeadc7c8c874221213rzn64600000000000000000000000000000000000000001003dlla323df8d9dcc9bbb76322211ezve36000000000000000000000000000000000000000010003dlla323bf8daddb8c8c864221215tzi46600000000000000000000000000000000000000010017ilg5338fcadadd8c7c874221212rzr73600000000000000000000000000000000000000001003dlla323df8d9dcc9bbc77322221dzyg46000000000000000000000000000000000000000010003dlla323af8daddc7c8c864221214rzi456000000000000000000000000000000000000000110018ilg5338fbadadc7c7c874221213rzo74600000000000000000000000000000000000000001003dlla323df8dadccacbc76322221ezwf36000000000000000000000000000000000000000010003dlla323bf8eadcc7c8c774221214ryi4560000000000000000000000000000000000000001000002cnpk978bh9gfffe9e9e97531102qxr733100000001111101110010000000000000000000000",
+    "markers": []
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "An innocent systolic murmur peaks:",
+   "options": [
+    "Late in systole",
+    "Early in systole",
+    "In diastole",
+    "At S2"
+   ],
+   "answer_index": 1,
+   "answer": "Early in systole",
+   "explanation": "Innocent murmurs peak early and are grade 1-2; AS peaks late and is harsher."
+  },
+  {
+   "question": "How common are innocent systolic murmurs?",
+   "options": [
+    "Rare, under 1%",
+    "Up to 50% of normal individuals",
+    "Only in children",
+    "Only in pregnancy"
+   ],
+   "answer_index": 1,
+   "answer": "Up to 50% of normal individuals",
+   "explanation": "They are by far the most common murmur in a general medical population."
+  },
+  {
+   "question": "With handgrip, an innocent murmur:",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Does not change",
+    "Becomes holosystolic"
+   ],
+   "answer_index": 2,
+   "answer": "Does not change",
+   "explanation": "Innocent murmurs do not change with handgrip; MR increases."
+  }
+ ]
+}

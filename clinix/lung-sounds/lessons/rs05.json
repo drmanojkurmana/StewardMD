@@ -1,0 +1,237 @@
+{
+ "id": "rs05",
+ "code": "RS05",
+ "title": "Wheeze",
+ "short": "WHZ",
+ "name": "Wheeze",
+ "category": "abnormal (adventitious)",
+ "timing": "Mostly expiration; can be both phases if severe",
+ "pitch": "High, musical, whistling",
+ "best_site": "Over both lungs in asthma; one area if single airway blocked",
+ "causes": [
+  "Asthma",
+  "COPD",
+  "Bronchitis",
+  "Foreign body or tumour blocking one airway (monophonic)"
+ ],
+ "compare_with": "Wheeze is high and musical. Rhonchi are low and snoring. Stridor is in the neck, on inspiration.",
+ "key_points": [
+  "High, musical, continuous.",
+  "Mostly on expiration.",
+  "Polyphonic = asthma. Monophonic = one airway blocked.",
+  "Silent chest in severe asthma = danger."
+ ],
+ "key_points_easy": [
+  "High, musical, continuous.",
+  "Mostly on expiration.",
+  "Polyphonic = asthma. Monophonic = one airway blocked.",
+  "Silent chest in severe asthma = danger."
+ ],
+ "listen_for": "High musical whistling, loudest on expiration.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "A wheeze is a musical, whistling sound. It is continuous, not broken into pops. It happens when air pushes through narrowed airways. The airway wall vibrates, like a reed in a musical instrument. Wheeze is usually heard when breathing out (expiration), because airways become narrower during expiration.",
+   "body_easy": "A wheeze is a musical, whistling sound. It is continuous, not broken into pops. It happens when air pushes through narrowed airways. The airway wall vibrates, like a reed in a musical instrument. Wheeze is usually heard when breathing out (expiration), because airways become narrower during expiration.",
+   "sentences": [
+    "A wheeze is a musical, whistling sound.",
+    "It is continuous, not broken into pops.",
+    "It happens when air pushes through narrowed airways.",
+    "The airway wall vibrates, like a reed in a musical instrument.",
+    "Wheeze is usually heard when breathing out (expiration), because airways become narrower during expiration."
+   ],
+   "sentences_easy": [
+    "A wheeze is a musical, whistling sound.",
+    "It is continuous, not broken into pops.",
+    "It happens when air pushes through narrowed airways.",
+    "The airway wall vibrates, like a reed in a musical instrument.",
+    "Wheeze is usually heard when breathing out (expiration), because airways become narrower during expiration."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to wheezing through a stethoscope.",
+   "cue_easy": "Now listen to wheezing through a stethoscope.",
+   "listen_for": "High musical whistling, loudest on expiration.",
+   "listen_for_easy": "High musical whistling, loudest on expiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_02_rs05_clip_01.mp4",
+    "dur": 10.39,
+    "peaks": "00000000000000000000000000001357569ijedeeeeiedggeicfdihhryrotroaoljjjupifjggieiediedbec988444566334234432445453442344343345444644444433447676454655543545794334567664321332133232332222123211115532332344222336543232212532343232355453544444422121112322334325aaefdloknrpopvyrrrloswvqvxrpmlmkifdgjheghgjlpjllhjkmjmmpgggnhghegfcdidjda443323743223456444423333334354554643546435565345242211123443554433212221211112443222144544353216536ajprsvwtosmieeggfbab997chliihljhihhhkgjhljdeejhqrkkymemkgecfg9dhbecdedkjlmfngilidghfdkefcddeb8b4544443432322433232234453433555543445456522334566532112434a998996565655433322221222224222111121331244435554358irwpnpmoqtnlefjhfcgda6678b8688b89877a98468jhfedddegccfgcibdeihktzok311000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "wiki",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Polyphonic and monophonic",
+   "repeat": false,
+   "body": "If many airways are narrowed, you hear many notes together. This is a polyphonic wheeze. Asthma is the classic cause. If only one airway is blocked, you hear one single note. This is a monophonic wheeze. Think of a foreign body or a tumour blocking one airway.",
+   "body_easy": "If many airways are narrowed, you hear many notes together. This is a polyphonic wheeze. Asthma is the classic cause. If only one airway is blocked, you hear one single note. This is a monophonic wheeze. Think of a foreign body or a tumour blocking one airway.",
+   "sentences": [
+    "If many airways are narrowed, you hear many notes together.",
+    "This is a polyphonic wheeze.",
+    "Asthma is the classic cause.",
+    "If only one airway is blocked, you hear one single note.",
+    "This is a monophonic wheeze.",
+    "Think of a foreign body or a tumour blocking one airway."
+   ],
+   "sentences_easy": [
+    "If many airways are narrowed, you hear many notes together.",
+    "This is a polyphonic wheeze.",
+    "Asthma is the classic cause.",
+    "If only one airway is blocked, you hear one single note.",
+    "This is a monophonic wheeze.",
+    "Think of a foreign body or a tumour blocking one airway."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen to another wheeze example.",
+   "cue_easy": "Listen to another wheeze example.",
+   "listen_for": "Continuous musical sound as air leaves through narrow airways.",
+   "listen_for_easy": "Continuous musical sound as air leaves through narrow airways.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_04_rs05_clip_02.mp4",
+    "dur": 15,
+    "peaks": "00123434454455444445789bceefffhfhfghghghhdhhhghgffhehfgfhhhgdeac8a656oqstttvvtvwwxvuwxxwyuxzwyxwwwvxwwwxwzxyxxxwwxxwvyvywywzyyvtxwvwwuuuvuuvuutuvvtvsvqsvtusvttqtrnqsrpttsppmrprhggkknkptunppe9665444444444333434333433334478adhglknnmlolknklklmknlonnnonmnlpkqmmjkhkfecab875qvvvuuusssstsurtrtqsrttstsqrqrrurusqstusrqtrsrsrstrqpsrststrqqrssrqqsnpoossqsrqrrosqttrprpqupopprnqqtspnppnllnokmnmnoooke6543333233223333333333559c9dedcddedehdiggggghgfihhggigkjgkjhhhfedc9976548gjjlkorllttttsorrttssrrrnrljnnnqpjmoslrspprpnhnkrqrpqprpqprpqpqqrprqqqqqpppppolromrqrpsqsrqpqlplnkmmlljiighggfecebcbbba5311111110000000000000000000000000000000000123343445455444445779bcecffehfghghgghghehehgghhfgegfgbhfhgdeabaa966lqstttuvvtwuxxuwxvxyxvxzyxvwuwxvxwwxuzyxxxwwwxxwvyvywyzxyvvvxwwuwuvuvtvutuuvtvvsvrqvsupsvrtrtnoqsrttuslprlridgikknkrunmpja6654444443443334343333433343479adhflnnmloojknllllmlnkomnonmnlplqmmljklhfccab75mtvuvuurssstquttrqtssrtstsqqrrqurusqrsuqsrstsssrsrtpqspststrqqrrsqroqsnposqssrqrrossttrpqrpupmpprqmqtrpnompllmnomnnlnoloh65433332332233333333335599caebdddeeedhcieggghhffighggihkgkgjhfhedda9966449jjlkmprkpttttoprttssrrrnrllnnlqpljnsprqsnrpnmjnprqqqpqrqorropoqrrprqpqqpopoppmprmmrorpspsoqqqmpnnmimlkiiihfgde964",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Silent chest warning",
+   "repeat": false,
+   "body": "In very severe asthma, the wheeze may disappear. This is not improvement. It means so little air is moving that no sound is made. Doctors call this a silent chest. It is a danger sign. The patient needs urgent treatment.",
+   "body_easy": "In very severe asthma, the wheeze may disappear. This is not improvement. It means so little air is moving that no sound is made. Doctors call this a silent chest. It is a danger sign. The patient needs urgent treatment.",
+   "sentences": [
+    "In very severe asthma, the wheeze may disappear.",
+    "This is not improvement.",
+    "It means so little air is moving that no sound is made.",
+    "Doctors call this a silent chest.",
+    "It is a danger sign.",
+    "The patient needs urgent treatment."
+   ],
+   "sentences_easy": [
+    "In very severe asthma, the wheeze may disappear.",
+    "This is not improvement.",
+    "It means so little air is moving that no sound is made.",
+    "Doctors call this a silent chest.",
+    "It is a danger sign.",
+    "The patient needs urgent treatment."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "One more wheeze, from a teaching manikin.",
+   "cue_easy": "One more wheeze, from a teaching manikin.",
+   "listen_for": "Clear musical wheeze on expiration.",
+   "listen_for_easy": "Clear musical wheeze on expiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_06_rs05_clip_03.mp4",
+    "dur": 10.05,
+    "peaks": "5bjpmjrsstvsttropmlkljlnhfjkjlmkhmkikdgiikjghihgfegeddffedfedcddedddbccb999bba99d8887988876767888655555443433433222222244358753323332333336643334465679abdfffggifffmompknqmoomoomompnojmikjkkkhjdeihhicgda8adbbbcaa89777976566545444332223222321222232232232223222225787524223223333332222232322232223222344444656767778a78ab8ac9abbbcddcdcecfedeeceedfkghhhhgjjhmmlnnkmkpjkollmhmsnnklopjhtomqinlknmrqlrkmnponlillkhomjkjkjiomjmhonokigfaffgeljmlijrruurqxwvyzxxwvtrojnmlnrimklkonklnllfhgiklkhkkhhffgeeeffbedfddcfegcdcdcdabadbabhga99a98877877866655555444544343332322444333223233233334333343223456659bbbfgfghjjcilmqqoqrqnrpppooptopqkojljlknjgeejkjhhiebbedabcd9a9a7a999666655454322233332223333222322332222232232233222333323223322222222233322232232224434544555675778779989a8aa89abcbbabbdcbbdbcbbdhefgfghhgfjiiljgihd7110",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "audio",
+   "title": "Listen 4",
+   "repeat": false,
+   "cue": "Best-quality wheeze example, left middle chest (manikin).",
+   "cue_easy": "Best-quality wheeze example, left middle chest (manikin).",
+   "listen_for": "Clear musical wheeze, loudest on expiration.",
+   "listen_for_easy": "Clear musical wheeze, loudest on expiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_07_rs05_clip_04.mp4",
+    "dur": 15,
+    "peaks": "00111023343333122wzrlb7434334434433322224ecba322333334445676664334343344344434433433232333423333333222322223232322222222222222221222221222332111111111111111101111010011111111111111111111001110111112223333333323445545555444455454433444433343223332232222122322322223211111111111110111011111011111111101110111111122122211000000111101111122111111011111111111111111111112111111222222122222221222222223323333333333334333332333332333243333332433333322332322332232343223323232322221112222233343444445566666654433333332333333333332223333233322222222222222222222222122221111211111111111111111111221111100101010010000001000000000011112211110111111122222222223443335444333333433333333332322332222222221333211111111111111111011111111110000000011001111211000111111111111000111000111111111111111111011111111111111111111111111122211112112111122122222222222223222232222222222222222232323323233233222222222222222222233333333222212222222322333333444444443333223223222222322222222222223432222221222122222121122222211111112111111111111111111111111010001111111011111100110111010110111111111111111222222222233332333332333323333323322222212222121111111111111111111111111100000111111111111100111000001000011110000111111000000",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s08",
+   "type": "audio",
+   "title": "Listen 5",
+   "repeat": false,
+   "cue": "Another wheeze example, right lower chest.",
+   "cue_easy": "Another wheeze example, right lower chest.",
+   "listen_for": "Musical whistling through narrowed airways.",
+   "listen_for_easy": "Musical whistling through narrowed airways.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs05/step_08_rs05_clip_05.mp4",
+    "dur": 15,
+    "peaks": "01236778abdeb7addc8bc67769959a649a95bec9b9cc978ab8aeb99aa8cbc9cab9aacb9b9aedbcfdhfciihhhfiidgigffffkiicdeehjdhhdhekgeijjmjijgggjdgffhdghgfjfeechidgefdgdfed8b9cbddfljfimnpokorrvzyxwsqmkljljllfahijjjiejiihcfhjjilighefddccdddcbdeecddccdcbacb998aaaafheb9a87788677886676876579856654466668655445333445334323544442455646766acceghbhgjkghmornllnllljnjljmllkjijigggheeb9eeed9bbcaabaa8698889987866565666cb666544456587653566623534444435555443455754355445545536a66443446533444344435656558a6a96667856897989989978a9cabaacd9aaecdfdeeffciighggfhgkefhghehfiiiehhfdhkhifjghhhklhjkighhggffigefiffgdgehhffehjhfddcababdfefigcjjlllinnprstrqokkiihiiijgcgihjjigkihhcehhihgfggeeeeccceddcededcdcccbbacb99aaaa99b889898778777776688765898645443433234434433443aca555775543344444578659b7cdcceefdeejmjkkkkjkjmmjjkjkjighggfpqfdda8dbbb9a877798768875555565454544334644554323445995685674256533ffab86674434644434abbbeb88754543434334333353554554655666766767897788899788ba89bbacab99aabbcbbccebfgbigghfgfgefdefddbecgdfcdfdeifhfegeeffgkghfefgfgfeegdcdebedddcdnqkeeifeccc8a9bcdcdhfcghkkkgkklmoponliihighfghdceghhjignnpojjiiggfdffdccdccaccbacccbcbbbbaabaa9b999989a8876768877767676565555766554434444366354344354334555476454453545467478a9efgkhd95",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s09",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: wheeze = high, musical, continuous, mostly expiratory. Many notes = asthma. One note = one blocked airway.",
+   "body_easy": "Remember: wheeze = high, musical, continuous, mostly expiratory. Many notes = asthma. One note = one blocked airway.",
+   "sentences": [
+    "Remember: wheeze = high, musical, continuous, mostly expiratory.",
+    "Many notes = asthma.",
+    "One note = one blocked airway."
+   ],
+   "sentences_easy": [
+    "Remember: wheeze = high, musical, continuous, mostly expiratory.",
+    "Many notes = asthma.",
+    "One note = one blocked airway."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Wheeze is produced by:",
+   "options": [
+    "Fluid in alveoli",
+    "Air through narrowed airways",
+    "Inflamed pleura",
+    "Voice transmission"
+   ],
+   "answer_index": 1,
+   "answer": "Air through narrowed airways",
+   "explanation": "Narrowed airway walls vibrate like a reed."
+  },
+  {
+   "question": "A monophonic (single-note) wheeze suggests:",
+   "options": [
+    "Asthma",
+    "One blocked airway, e.g. foreign body",
+    "Pulmonary oedema",
+    "Pleural effusion"
+   ],
+   "answer_index": 1,
+   "answer": "One blocked airway, e.g. foreign body",
+   "explanation": "Single airway obstruction gives a single note."
+  }
+ ]
+}

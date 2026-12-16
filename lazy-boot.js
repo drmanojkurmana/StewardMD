@@ -360,7 +360,7 @@
       }
     });
     onSignout("clinix", function () {
-      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1"].forEach(function (k) {
+      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1", "smd_clinix_hs_v1", "smd_clinix_rs_v1"].forEach(function (k) {
         try { G.localStorage && G.localStorage.removeItem(k); } catch (e) {}
       });
     });

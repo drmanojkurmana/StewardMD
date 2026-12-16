@@ -1,0 +1,455 @@
+{
+ "id": "hs02",
+ "code": "HS02",
+ "title": "Mitral Regurgitation",
+ "short": "MR",
+ "category": "Systolic murmur",
+ "timing": "Holosystolic (pansystolic): S1 to S2",
+ "pitch": "High-pitched",
+ "character": "Blowing, plateau-shaped, constant intensity",
+ "best_site": "Cardiac apex",
+ "position": null,
+ "stethoscope": null,
+ "radiates_to": "Axilla (left sternal edge if posterior papillary muscle involvement)",
+ "maneuvers": [
+  "Handgrip increases the murmur"
+ ],
+ "key_points": [
+  "Holosystolic, plateau-shaped murmur of constant intensity, best at the apex.",
+  "High-pitched and blowing; can become harsh when loud.",
+  "Intensity follows the LV-to-LA pressure gradient in systole.",
+  "Typically radiates to the axilla.",
+  "Handgrip increases MR; an ejection murmur does not increase."
+ ],
+ "key_points_easy": [
+  "Leaking mitral valve: blood goes backward in systole.",
+  "Flat (plateau) murmur from S1 to S2, loudest at the apex.",
+  "Travels to the armpit (axilla).",
+  "Handgrip makes it louder."
+ ],
+ "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+ "steps": [
+  {
+   "id": "hs02_step_01",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": false,
+   "body": "Mitral regurgitation. The characteristic auscultatory finding of mitral regurgitation is a holosystolic murmur of constant intensity, which is heard best at the cardiac apex. This murmur is high-pitched and blowing in character.",
+   "body_easy": "In mitral regurgitation, the mitral valve does not close fully. Blood leaks backward into the left atrium. This leak makes a murmur (an extra sound). The murmur lasts through all of systole. Systole is when the heart squeezes. Doctors call this holosystolic. The sound stays at the same loudness. You hear it best at the apex. The apex is the tip of the heart. The sound is high-pitched and blowing, like air blowing through a small gap.",
+   "sentences": [
+    "Mitral regurgitation.",
+    "The characteristic auscultatory finding of mitral regurgitation is a holosystolic murmur of constant intensity, which is heard best at the cardiac apex.",
+    "This murmur is high-pitched and blowing in character."
+   ],
+   "sentences_easy": [
+    "In mitral regurgitation, the mitral valve does not close fully.",
+    "Blood leaks backward into the left atrium.",
+    "This leak makes a murmur (an extra sound).",
+    "The murmur lasts through all of systole.",
+    "Systole is when the heart squeezes.",
+    "Doctors call this holosystolic.",
+    "The sound stays at the same loudness.",
+    "You hear it best at the apex.",
+    "The apex is the tip of the heart.",
+    "The sound is high-pitched and blowing, like air blowing through a small gap."
+   ]
+  },
+  {
+   "id": "hs02_step_02",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": false,
+   "cue": "Listen to a patient with mitral regurgitation. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to mitral regurgitation. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_02_hs02_clip_01.mp4",
+    "dur": 23.25,
+    "peaks": "0000000000000000000000000001jzwijh93100000000000000000009klc532111100000000000000000000000000000000000003lyqijc4110000000000000010003glja5221111000000000000000000000000000000000000001izvijg9210000000000000000001bkld632111110000000000000011110000000000000000000009qwujeda9ab9dddaab9d9cjchlomd630000000000000000000001000000010000000000000000001fswsdedcdh9bfbdeacdc99bbhppi942111000000110000000000001000000000000000000000000005mvrh7aaaafcc9da9gba9ddcflpof73210000000100000000000000000000000000000000000000001bsvrfffbbaagcebc9cb99bbbgopia52200000010000000000001000000000000000000000000000006iuuo99a9cbdaaebgb8e8aaddlpme84211000000000000000000000001100100000000000000000000btvshfdgdaad8a7efc9a9cccenplb521100000000010000000000000000000000000000000000008lvtkbffgcabca9efd9a9cbadmple732100000000010000000000000001000000000000000000000000bqvsgafdedcajd8cbbcbaaabfnpja53210000000000100000000000000000000000000000009mvujbea9bb9bdc99b9daajcglpme7300000000000001000000000000001000000000000000000101buvrdfbgeaac8a7efc99acccgmolb531100000000010000000000000001000000000000000000000004guvma8gcedccjd9c8ccbabablppja521100000000011000000000000000000000000000000002iuuqca999cbdaeagb8de9aadhopi942110000000000000000000000001001000000000000000000008lvukbfcgcaaca9efd9a9cb9enpnf842100000000010000000000000000000000000000000000002lvupbfbgcaaca99fe9a8ccccjpog8321100000000110000000000000010000000000000000000000006qvsia9fedbcjha8cbbcab8bckpnf73210000000000100000000000000000000000000000002mvvo9eaabbbadc98b9bd9jcehpoi84000000000000010000000000000011000000000000000001008lvukbffgbabc99efd999cbadmplb632100000000010000000000000001000000000000000000000000dsvsg9gcedccjd9c9acbababfopja52110000000000100000000000000000000000000000009mvujeda9bb9ddc9ab9eabjcglpmc6300000000000001000000000000001000000000000000000000108mvtj8eb9ab8adc99b9ccajcgmooh840000000000000000000000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs02_step_03",
+   "type": "text",
+   "title": "Why it is loud",
+   "repeat": false,
+   "body": "The intensity of the mitral regurgitation murmur is directly related to the pressure gradient between the left ventricle and the left atrium in systole. If this murmur gets loud, it can become harsh.",
+   "body_easy": "Why is the murmur loud? In systole, pressure in the left ventricle is much higher than pressure in the left atrium. This pressure difference pushes blood backward through the leaking valve. A bigger pressure difference makes a louder murmur. If the murmur becomes very loud, it can sound harsh (rough).",
+   "sentences": [
+    "The intensity of the mitral regurgitation murmur is directly related to the pressure gradient between the left ventricle and the left atrium in systole.",
+    "If this murmur gets loud, it can become harsh."
+   ],
+   "sentences_easy": [
+    "Why is the murmur loud? In systole, pressure in the left ventricle is much higher than pressure in the left atrium.",
+    "This pressure difference pushes blood backward through the leaking valve.",
+    "A bigger pressure difference makes a louder murmur.",
+    "If the murmur becomes very loud, it can sound harsh (rough)."
+   ]
+  },
+  {
+   "id": "hs02_step_04",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": false,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_04_hs02_clip_02.mp4",
+    "dur": 23.76,
+    "peaks": "00334444222222200000000000000000000000000000000000000000008uzjjh92110000000000000000007jmc632111110000000000000000000000000000000000000fvyhjg72100000000000000100009llb53211101100000000000000000000000000000000000008tzjji93100000000000000000006jld632111110000000000000000110000000000000000000005mvtj7ea9bb9adca9b9cd9jcdlpph8410000000000000000000010000000000000000000000000019svsdaecchaafcdeabddc9cbhopmd63211000000010100000000001000000000000000000000000003euvocabaafbcbea9gba9ddcbipog842100000001000000000000000001000000000000000000000008svrg9fb8baegfbcabb99bbbelpne63210000011000000000001000000000000000000000000000000000bsvsg59a7cadaedgaa9e9a9dhookd63210000000000000000000000001001100000000000000000002luuqbgbgcaada99fe9a9cbbbjpog732110000000001000000000000000000000000000000000001buvqdfbgb9bd9a9efc9acccbipokb531100000000010000000000000001000000000000000000000005gvvma7gceaccjd7d8dcaababkpof942100000000001000000000000000000000000000000000110aswreaecchaaecdeacddb9bbhppmd63111000000010000000000000000000000000000000000000003huvocabaafbccda9gba9ddccipof732100000001000000000000000001000000000000000000000008rvqfcfb8badgfbcbbb88bbbglpne63200000011000000000001000000100000000000000000000000000bsvtg5a96cadaedfb99e9a9dhooic62210000000000000000000000001001100000000000000000002mvupbfbgcaada99fd9a8ccbcjpog832110000000011000000000000000000000000000000000002buvrdfbgcaac9a9efbaaccccjpojb521100000000010100000000000001000000000000000000000005hvvma7fce9ccjd7c9ccbababkpnf74210000000000100000000000000000000000000000002cuwpceaaabbadd98abadajhchpoib5200000000000010000000000000000000000000000000001103lvul8fbfcb9ca9bfd9a8ccacjpog8421100000000110000000000000010000000000000000000000009qvsg9dgedcajf9acbcc9b8bdnpof73210000000000100000000000000000000000000000004mwuj8ebabbaadca9b9cdajcejpoh9400000000000001010000000000001000000000000000000000113mvvpaeaabbbadca8baac9jcdhooh9400000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_05",
+   "type": "text",
+   "title": "Plateau shape, S1 to S2",
+   "repeat": false,
+   "body": "The classic murmur of mitral regurgitation is plateau-shaped and holosystolic, extending from the first heart sound all the way to the second heart sound. The duration of this murmur reflects the fact that a significant gradient exists between the left ventricle and the left atrium throughout all of systole.",
+   "body_easy": "This murmur has a flat shape. Doctors call it plateau-shaped. It starts with the first heart sound (S1). It continues without a gap. It ends at the second heart sound (S2). Why does it last so long? The pressure difference between the left ventricle and left atrium stays high through all of systole. So blood keeps leaking through all of systole.",
+   "sentences": [
+    "The classic murmur of mitral regurgitation is plateau-shaped and holosystolic, extending from the first heart sound all the way to the second heart sound.",
+    "The duration of this murmur reflects the fact that a significant gradient exists between the left ventricle and the left atrium throughout all of systole."
+   ],
+   "sentences_easy": [
+    "This murmur has a flat shape.",
+    "Doctors call it plateau-shaped.",
+    "It starts with the first heart sound (S1).",
+    "It continues without a gap.",
+    "It ends at the second heart sound (S2).",
+    "Why does it last so long? The pressure difference between the left ventricle and left atrium stays high through all of systole.",
+    "So blood keeps leaking through all of systole."
+   ]
+  },
+  {
+   "id": "hs02_step_06",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": false,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_06_hs02_clip_03.mp4",
+    "dur": 23.38,
+    "peaks": "00000000000000000000000buzjji93100000000000000000007kmc532111110000000000000000000000000000000000002lyxijg7211000000000000010001clmc5321111100000000000000000000000000000000000000ctzjji92100000000000000000006jmd632111110001000000000001110000000000000000000009mwuj8eaaab9bdd99b8daajdgmpmg84100000000000000000000100000000100000000000001007qwvlaecbhd9beaecbddc8cbcmpmd63111000000010000000000001000000000000000000000000001duvocab9ae9ccda9egbaddcbiopkb52110000001100010000000000001000000000000000000000007ivvnagccbaegfebcbb99bbbclpne642100000010000000000010000000000000000000000000000000007sutk89a9cadaaegca8e9baddlpne63210000000000000000000000001100101000000000000000001cuvrdfbgcaac9a9efc9bccccjpokc52110000000001010000000000000000000000000000000000buvtkffgebacca7efd9a9dcbdnplb521100000000010000000000000001000000000000000000000002gvvmb8gdedccje9c8ccbababfopja5211000000000010000000000000000000000000000000000111bswsdeebchaaecceacddb9bbhppib63211000000010000000000000000000000000000000000000003mvuo9aaaafcbcda8hba9ddcbipog73210000000100000000000000000100000000000000000000000bsvrgfgc8bagdfccbcb99bbbgopme63200000010000000000001000000000000000000000000000000001csvsg59a6cacaeagb98eaaadhopj952110000000000000000000000001001000000000000000000003mvul8fbgcbada9bfdab8dcackppg832100000000011010000000000010000000000000000000002cuvrdfbgcaacba9efb99dcccjpog8421100000000010000000000000010000000000000000000000006pvvna9gceacikb7cacc9abbclpof73210000000000100000000000000000000000000000002fvwpceaa9bbadd98baadajfehppi93100000000000010000000000000001000000000000000001007lvulbfcgcaada9efd998cc9dnpog842100000000010000000000000001000000000000000000000000brvsg9ffedcbjeacdacc9b9cfopjc63210000000000100000000000000000000000000000009mwuj8ea9bb9aec99b8ddajcgmpoh8400000000000001000000000000001100000000000000000000114mwuj8ebaabaadca8b9cdajceipph840000000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_07",
+   "type": "text",
+   "title": "Where it radiates",
+   "repeat": false,
+   "body": "The murmur of mitral regurgitation is most prominent at the cardiac apex and typically radiates to the axilla. However, in patients with primary involvement of the posterior papillary muscle, the regurgitant jet may strike the left atrial wall adjacent to the aortic root, causing this systolic murmur to be transmitted to the left sternal edge.",
+   "body_easy": "You hear this murmur best at the apex (tip of the heart). The sound usually travels to the axilla (the armpit). Sometimes it travels to a different place. If the back papillary muscle is the main problem, the leaking jet hits the wall of the left atrium near the aortic root. Then the murmur can be heard at the left sternal edge (the left side of the breastbone).",
+   "sentences": [
+    "The murmur of mitral regurgitation is most prominent at the cardiac apex and typically radiates to the axilla.",
+    "However, in patients with primary involvement of the posterior papillary muscle, the regurgitant jet may strike the left atrial wall adjacent to the aortic root, causing this systolic murmur to be transmitted to the left sternal edge."
+   ],
+   "sentences_easy": [
+    "You hear this murmur best at the apex (tip of the heart).",
+    "The sound usually travels to the axilla (the armpit).",
+    "Sometimes it travels to a different place.",
+    "If the back papillary muscle is the main problem, the leaking jet hits the wall of the left atrium near the aortic root.",
+    "Then the murmur can be heard at the left sternal edge (the left side of the breastbone)."
+   ]
+  },
+  {
+   "id": "hs02_step_08",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": false,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_08_hs02_clip_04.mp4",
+    "dur": 23.36,
+    "peaks": "0000000000000000000000000000000000000000000000000000000002jzuhje5110000000000000000002eli8421111100000000000000000000000000000000000007ryqijc4110000000000000010003glh74211101000000000000000000000000000000000000001izuhje5110000000000000000001dmj842111110000000000000000111000000000000000000001cuvpcebb9ab8dc9aabad9ijchppmd6300000000000000000000110000000100000000000000001bswrdeebchaafcdeacddb9bbhppjc63211000000010000000000001000000000000000000000000003mvvo9aa9afcbbda8gaa9ddcbipof73210000000101000000000000000100000100000000000000000bsvrfcfb8bagdebcbbb99bbbgopne63200000011000000000001000000100000000000000000000000001bsusg69a6cbcaeaga99eabadhnoia52210000000000000000000000001001000000000000000000002lvtl9fbfcaada9bfd9b8dcacjpog832100000000011000000000000000000000000000000000002buvrdfbgbaac9a9efb99ccccjpog8421100000000010000000000000011000000000000000000000005mvvma9gce9chjb7c9ccbabackpnf73210000000000100000000000000000000000000000000000105jwvl8edbhhbbeadebcdc8bbbmppi94211000000010000000000000000000000000000000000000001asvsiaa9afacbec99gbaedccfnpkb53110000000111000000000000001000000000000000000000003ivvnbfbbbaegdfbcbc989bbbkopja52100000010000010000010000000000000000000000000000000006iuuo9999bbdaafbgb8f7aaedlpne84211000000000000000000000001100100000000000000000000buvsifdge9ac9a7fgd9a9dccemplb521100000000010000000000000000000000000000000000008lvtlbffgbacda9efd9a9cc9enple732100000000010010000000000001000000000000000000000000bqvshafdedcajd9ccbcbbbabgopja53210000000000100000000000000000000000000000009mwtj8ea9ab9bdca9b9daajcgmpme8400000000000001000000000000000000000000000000000101buvrdfbgdaac8a8efc9aacbchnqlc531100000000010100000000000001000000000000000000000004gvvna8gcedccjd9d8ccaabbbkppja5221000000000100000000000000000000000000000001cuwpceaa9bb9dd99bb9daijchnpmd530000000000001100000000000000100000000000000000010111cuvtieba9ab9dcaaabacafjcgmpmd63000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, the murmur of mitral regurgitation is systolic, maximum at the cardiac apex, and plateau-shaped in character.",
+   "body_easy": "Remember: mitral regurgitation = a systolic murmur, loudest at the apex, flat (plateau) in shape, from S1 to S2.",
+   "sentences": [
+    "To recap, the murmur of mitral regurgitation is systolic, maximum at the cardiac apex, and plateau-shaped in character."
+   ],
+   "sentences_easy": [
+    "Remember: mitral regurgitation = a systolic murmur, loudest at the apex, flat (plateau) in shape, from S1 to S2."
+   ]
+  },
+  {
+   "id": "hs02_step_10",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": false,
+   "cue": "Listen once again to a patient with classic mitral regurgitation.",
+   "cue_easy": "Listen again to mitral regurgitation.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_10_hs02_clip_05.mp4",
+    "dur": 25.34,
+    "peaks": "0012100000000000000000000000000000000000000000000000000000000000000008tzjji92110000000000000000007klc532111100000000000000000000000000000000000001gvyhjg72100000000000000100019llc53211110000000000000000000000000000000000000008tzjjia2100000000000000000006jld632111110001000000000000010000000000000000000006mvtj8eb9bb9add99b9ceajcdlooh84100000000000000000000100000000100000000000001107jvulaedahdabeaeeaddb8bbcmpmd74211000000010000000000001000000000000000000000000001cuvqgab9bfabcea9agbaddccfnpkb52110000001110010000000000001000000000000000000000006ivun9fcbbaegfebcbb89ccbclpng942100000010000000000010000000000000000000000000000000006pvuo8999cbdabeegb9e9aaddlpmd63211000000000000000000000001100100000000000000000001buvrdfbgdaac9a8efcaaadbcioplc531100000000010100000000000000000000000000000000008pvuleffecacca7efd9a9dcaenplc521100000000010100000000000001000000000000000000000001gvvsf9gcedccjd9c9bcbababfopja4221000000000010000000000000000000000000000000000110bswrebecchaaecceacddc9bbhppmd63211000000010000000000000000000000000000000000000003juvobabaafbccda9gba9ddcbipof732100000001000000000000000000000000000000000000000008svqfdfb8baggeccbcb99bbbgmpne63200000011000000000001000000000000000000000000000000001bsusg59a7cadafdgba8e9badhopib53210000000000000000000000001001100000000000000000002lvuobfbgbbada99fdab8cbbcjpog832110000000011000000000000010000000000000000000002cuvrdfbgcaac9a9efb99cdbcjpoib521100000000010000000000000011000000000000000000000005gvvm97gcd9cbjd8c8ccaaaaclpnf74211000000000100000000000000000000000000000003cuvpceba9bbadca8bbad9jfchppib6200000000000010000000000000001000000000000000001104mutk8fbgca9ca9bfd9a8ccackpog8321100000000110000000000000010000000000000000000000009rvsgaffedcaje9acaccaa8beopnf63110000000000100000000000000000000000000000005mwuj7ea9bcaadc99c9cdajcdkpph9400000000000001000000000000001100000000000000000000103mvup9eaabbbadc99baacajcehoph940000000000000000000000000000000000000000000000000000000010000000000000000000000000001011000000000000000000000000000000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_11",
+   "type": "text",
+   "title": "Handgrip test",
+   "repeat": false,
+   "body": "When confronted with an apical systolic murmur of uncertain origin, a quick and efficient way to identify mitral regurgitation as the source for the murmur is a handgrip maneuver. The murmur of mitral regurgitation will increase in response to handgrip, whereas an ejection murmur will not.",
+   "body_easy": "Sometimes you hear a systolic murmur at the apex, but you are not sure of the cause. Use the handgrip test. Ask the patient to squeeze both fists tightly. If it is mitral regurgitation, the murmur becomes louder. If it is an ejection murmur (blood going forward out of the heart), it does not become louder.",
+   "sentences": [
+    "When confronted with an apical systolic murmur of uncertain origin, a quick and efficient way to identify mitral regurgitation as the source for the murmur is a handgrip maneuver.",
+    "The murmur of mitral regurgitation will increase in response to handgrip, whereas an ejection murmur will not."
+   ],
+   "sentences_easy": [
+    "Sometimes you hear a systolic murmur at the apex, but you are not sure of the cause.",
+    "Use the handgrip test.",
+    "Ask the patient to squeeze both fists tightly.",
+    "If it is mitral regurgitation, the murmur becomes louder.",
+    "If it is an ejection murmur (blood going forward out of the heart), it does not become louder."
+   ]
+  },
+  {
+   "id": "hs02_step_12",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": true,
+   "body": "The characteristic auscultatory finding of mitral regurgitation is a holosystolic murmur of constant intensity, which is heard best at the cardiac apex. This murmur is high-pitched and blowing in character.",
+   "body_easy": "In mitral regurgitation, the mitral valve does not close fully. Blood leaks backward into the left atrium. This leak makes a murmur (an extra sound). The murmur lasts through all of systole. Systole is when the heart squeezes. Doctors call this holosystolic. The sound stays at the same loudness. You hear it best at the apex. The apex is the tip of the heart. The sound is high-pitched and blowing, like air blowing through a small gap.",
+   "sentences": [
+    "The characteristic auscultatory finding of mitral regurgitation is a holosystolic murmur of constant intensity, which is heard best at the cardiac apex.",
+    "This murmur is high-pitched and blowing in character."
+   ],
+   "sentences_easy": [
+    "In mitral regurgitation, the mitral valve does not close fully.",
+    "Blood leaks backward into the left atrium.",
+    "This leak makes a murmur (an extra sound).",
+    "The murmur lasts through all of systole.",
+    "Systole is when the heart squeezes.",
+    "Doctors call this holosystolic.",
+    "The sound stays at the same loudness.",
+    "You hear it best at the apex.",
+    "The apex is the tip of the heart.",
+    "The sound is high-pitched and blowing, like air blowing through a small gap."
+   ]
+  },
+  {
+   "id": "hs02_step_13",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": true,
+   "cue": "Listen to a patient with mitral regurgitation. I will start with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to mitral regurgitation. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_13_hs02_clip_06.mp4",
+    "dur": 23.43,
+    "peaks": "00000000000000000000000000000000000000000002jzuhje5110000000000000000002eli8421111100000000000000000000000000000000000005pyqijc4110000000000000010003glh74211101000000000000000000000000000000000000002izuhje5110000000000000000001dlj842211111000000000000000000000000000000000000001cuwpceaa9ab9dc8abb9d9ijchnplc630000000000000000000011000000010000000000000000004jwvl8edbeibbfbdebcdb8bbbmpph942110000000100000000000000000000000000000000000000009mvrh7b9aeaccdd99gbaddbcfnpkb52110000000110000000000000000000000000000000000000002ivunbfcbbaeg8fbc9c988bbbhopia42100000010000000000010000000000000000000000000000000006iuuo998acbd9bebgb8e8aaddlpnh9421100000000000000000000000110010000000000000000003lvuk8fbgcaada9bfd9a8ccbcjpog842100000000011000000000000010000000000000000000002cuvrdfbgcaaca99efb9adbccjpog8421100000000010000000000000010000000000000000000000006nuuma9gce9chjc8c8bc9abbbkpof73210000000000100000000000000000000000000000002duwpceba9bbaed98b9ad9jfehpph84100000000000010000000000000001000000000000000001107lvulbfcgba9caaefd9a8dc9dmpog832100000000011000000000000001000000000000000000000000bqvsg9ggddcajeabcbcb9b9bgopjd63210000000000100000000000000000000000000000008mwuj8ea9bb9adc99b9deajcglpoh8400000000000001000000000000001000000000000000010001btvrdfbgdaac8a8efc9abdccjpplc521100000000010000000000000100000000000000000000009rvukffgebacba7efd9a9cc9dnplb521100000000010000000000000001000000000000000000000002gvvqdagdedcbjd8c8bcbaaabfnpja4211000000000010000000000000000000000000000000buwuheaa9bb9eda99bad9dkcgmpmc6200000000000001000000000000001000000000000000000102cuvrdfbgca9c8a8efb99ccccipoia531100000000010000000000000011000000000000000000000005gvvm97gce9ccjd7c8ccaabbbkpne74211000000000100000000000000000000000000000002cuvpcdba9abadd98abae9jfbhppha510000000000001000000000000000100000000000000000010101cuvpcebb9ab9dc99abacaijchopmd63000000000000000000000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.48,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs02_step_14",
+   "type": "text",
+   "title": "Why it is loud",
+   "repeat": true,
+   "body": "The intensity of the mitral regurgitation murmur is directly related to the pressure gradient between the left ventricle and the left atrium in systole. If this murmur gets loud, it can become harsh.",
+   "body_easy": "Why is the murmur loud? In systole, pressure in the left ventricle is much higher than pressure in the left atrium. This pressure difference pushes blood backward through the leaking valve. A bigger pressure difference makes a louder murmur. If the murmur becomes very loud, it can sound harsh (rough).",
+   "sentences": [
+    "The intensity of the mitral regurgitation murmur is directly related to the pressure gradient between the left ventricle and the left atrium in systole.",
+    "If this murmur gets loud, it can become harsh."
+   ],
+   "sentences_easy": [
+    "Why is the murmur loud? In systole, pressure in the left ventricle is much higher than pressure in the left atrium.",
+    "This pressure difference pushes blood backward through the leaking valve.",
+    "A bigger pressure difference makes a louder murmur.",
+    "If the murmur becomes very loud, it can sound harsh (rough)."
+   ]
+  },
+  {
+   "id": "hs02_step_15",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": true,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_15_hs02_clip_07.mp4",
+    "dur": 23.72,
+    "peaks": "01244322222220000000000000000000000000000000000000000001jzxjjh93100000000000000000009jmc532111100000000000000000000000000000000000003lyqijc4110000000000000010003glja5221110000000000000000000000000000000000000001izwijh9310000000000000000001akld632111110000000000000000010000000000000000000009ovtjeda9bb9ddd99b8dacjcglpmc531000000000000000000001000000000000000000000000001eswsdedbdh9bfbdeabdd99cchppi942111000000110100000000001000000000000000000000000005mvsh8baaafcb9da9gba9ddcelpof73210000000100000000000000000100000000000000000000001bsvqfffbbabgcebcabb99bbbgopia53200000010000000000001000000100000000000000000000000002ivusc99a7cbdaeagb8ce9aadhooi942110000000000000000000000001001000000000000000000007lvtkbfcgca9da9efd9a8cb9dmpng732100000000010000000000000000000000000000000000002lvvqbebgcb9da99fda99cbbbipog8421100000000010000000000000010000000000000000000000006qvsja9gdeccjha8daccab9bbkpnf632100000000001000000000000000000000000000000000111htvreedbdhabebdeacdb89cchppi942111000000110000000000000000000000000000000000000006mvsh7aaaafcc9ea9gba9ddcempof73210000000101000000000000000000000000000000000000001brvrfffbbaagcfcc9bb88bbbgopj942100000010000000000001000000100000000000000000000000002ivuqca9abcbdaeafb9ce9badhnoi942210000000000000000000000001001000000000000000000008lvtlbfcgcaaca9efd9b9ccaenpmf832100000000010000000000000000000000000000000000002lvupbfbgcaaca9afe9a8dcccjpog8321100000000110000000000000010000000000000000000000006rvshabfeebcjga8cacc9b9bdlpof63210000000000100000000000000000000000000000002mwuo9daabbaadca8baad9jcehpoh84000000000000010000000000000000000000000000000001008lvulbfefbacca9efe9a9ccaemplb532100000000010000000000000001000000000000000000000000etvsgagdedcbjd9c9bcaababgnpja42110000000000100000000000000000000000000000009mwujeeb9bb8ddcaab9d9cjcgmpmc6300000000000001000000000000001000000000000000000000119mvtj8ea9bb8adca9b9cbajbgmpng841000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_16",
+   "type": "text",
+   "title": "Plateau shape, S1 to S2",
+   "repeat": true,
+   "body": "The classic murmur of mitral regurgitation is plateau-shaped and holosystolic, extending from the first heart sound all the way to the second heart sound. The duration of this murmur reflects the fact that a significant gradient exists between the left ventricle and the left atrium throughout all of systole.",
+   "body_easy": "This murmur has a flat shape. Doctors call it plateau-shaped. It starts with the first heart sound (S1). It continues without a gap. It ends at the second heart sound (S2). Why does it last so long? The pressure difference between the left ventricle and left atrium stays high through all of systole. So blood keeps leaking through all of systole.",
+   "sentences": [
+    "The classic murmur of mitral regurgitation is plateau-shaped and holosystolic, extending from the first heart sound all the way to the second heart sound.",
+    "The duration of this murmur reflects the fact that a significant gradient exists between the left ventricle and the left atrium throughout all of systole."
+   ],
+   "sentences_easy": [
+    "This murmur has a flat shape.",
+    "Doctors call it plateau-shaped.",
+    "It starts with the first heart sound (S1).",
+    "It continues without a gap.",
+    "It ends at the second heart sound (S2).",
+    "Why does it last so long? The pressure difference between the left ventricle and left atrium stays high through all of systole.",
+    "So blood keeps leaking through all of systole."
+   ]
+  },
+  {
+   "id": "hs02_step_17",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": true,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_17_hs02_clip_08.mp4",
+    "dur": 23.38,
+    "peaks": "000000000000000000000001fwzjji93100000000000000000007klc632111110000000000000000000000000000000000002lytijf6211000000000000010002ellb5321111100000000000000000000000000000000000001fxzjji92110000000000000000006jld632111110001000000000000010000000000000000000009mwujbea9bb9bdc99b9dabjcgmpme84000000000000000000000100000000100000000000001018swvkaecbhbaeeadcaddc9bbcmpmd63211000000010000000000001000000000000000000000000001duvocab9af8ccda9dgbaddcaippkb52110000001100000000000000001000000000000000000000006mvvn9fbcbaegfdcbbb98bbbclpne632100000010000000000010000000000000000000000000000000007sutg79a9cadacegcb8e9baddkomd63210000000000000000000000001000101000000000000000002cuurdfbgcaac8a9efb9accccjpohb52110000000001000000000000000000000000000000000000buvrhfdgeaac8a6efc999dcbemplb531100000000010000000000000001000000000000000000000002gvvma8gdeccbje9c8bcaababiopja5211000000000110000000000000000000000000000000000111bsvrdedbdh9aecceabdd99bbhopi953211000000110000000000000000000000000000000000000003mvsm9aaaafbc9da8gba9ddcbipof73210000000100000000000000000100000000000000000000000bsvrfffb8bbgdfccacb98bbagopkc63200000010000000000001000000000000000000000000000000001guusd99a8cacaeagb99eaaadhnpi942110000000000000000000000001001000000000000000000005lvulbfbgcbaca9bfd9b8ccacmpog832100000000011010000000000010000000000000000000002huvrcfbgcaacba9fe999dcccjpog8321100000000010000000000000011000000000000000000000006qvvl99gceccija7cacc9b9bblpof73210000000000100000000000000000000000000000003kuwpcdaaabbadd97baadajcdhpph93100000000000010100000000000001000000000000000001008mvtkbfdgcbaca9efd999cc9enpmf832100000000010000000000000001000000000000000000000000aqvsgagdedcbjd9dcbcbabbbfnpja53210000000000100000000000000000000000000000009mvtj8da9bb8bdc99b8daajcgmpmf8400000000000001000000000000001100000000000000000010115mwuj8eb9bb9adca9b9cdajcdloph83000000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_18",
+   "type": "text",
+   "title": "Where it radiates",
+   "repeat": true,
+   "body": "The murmur of mitral regurgitation is most prominent at the cardiac apex and typically radiates to the axilla. However, in patients with primary involvement of the posterior papillary muscle, the regurgitant jet may strike the left atrial wall adjacent to the aortic root, causing this systolic murmur to be transmitted to the left sternal edge.",
+   "body_easy": "You hear this murmur best at the apex (tip of the heart). The sound usually travels to the axilla (the armpit). Sometimes it travels to a different place. If the back papillary muscle is the main problem, the leaking jet hits the wall of the left atrium near the aortic root. Then the murmur can be heard at the left sternal edge (the left side of the breastbone).",
+   "sentences": [
+    "The murmur of mitral regurgitation is most prominent at the cardiac apex and typically radiates to the axilla.",
+    "However, in patients with primary involvement of the posterior papillary muscle, the regurgitant jet may strike the left atrial wall adjacent to the aortic root, causing this systolic murmur to be transmitted to the left sternal edge."
+   ],
+   "sentences_easy": [
+    "You hear this murmur best at the apex (tip of the heart).",
+    "The sound usually travels to the axilla (the armpit).",
+    "Sometimes it travels to a different place.",
+    "If the back papillary muscle is the main problem, the leaking jet hits the wall of the left atrium near the aortic root.",
+    "Then the murmur can be heard at the left sternal edge (the left side of the breastbone)."
+   ]
+  },
+  {
+   "id": "hs02_step_19",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": true,
+   "cue": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "cue_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_19_hs02_clip_09.mp4",
+    "dur": 23.8,
+    "peaks": "022100000000000000000000000000000000000000000000000000000008uzqjid5110000000000000000004gli842111110000000000000000000000000000000000000avyhjg72100000000000000100009lle63211100000000000000000000000000000000000000008tzpjid5110000000000000000004imj842111110000100000000001111000000000000000000002iuvpceba9bb9dca8baad9jddhpph84000000000000000000000100000000100000000000000112jwvrdedbdhabebdebbdb89bchooi942111000000100000000000000000000000000000000000000009mvsh7aaaefcbbe98gaa9ddcfnpmf73210000000110000000000000000000000000000000000000001huvrdffbaabgafbc9bb99bbbgopja42100000010000000000001000000000000000000000000000000002iuuo998accccaeafb8edabbdinoi942110000000000000000000000011001000000000000000000009lvtkafdgbacca9efd9b9cb9emplc632100000000010000000000000000000000000000000000002lvtkafbgbaac99afd998ccacjpog7321000000000110000000000000010000000000000000000000008qusgadgedcajg98cacc9b8bdnpnf63210000000000100000000000000000000000000000000001007swvkaecbhabdeaecbddc9bbbmpmd63211000000010000000000000000000000000000000000000001cuvocaa9ae8cbda9egbaddcbippkb52110000001111000000000000000000000000000000000000006jvun9fbbaaegfdbccb99bbaclpne632100000010000000000010000000000000000000000000000000007sush8999cacabegcb8e9a9ddlond63211000000000000000000000001000100000000000000000002cuvrdfbgbaac9aaffbaacdcbjpoja52110000000001010000000000010000000000000000000000buvsifdge9ad9a7egd998cbcenplc521100000000010100000000000001000000000000000000000002gvvna8fdedccjdac8bcabaabhnpja5211000000000010000000000000000000000000000001cuvrhebaaab8dcaaabadafjcgmolc5200000000000011000000000000001000000000000000001102buvrdfbgbaaca99efb9acbbcjpog8421100000000010000000000000010000000000000000000000006ovuma9fce9cgjb7cacc9abbbkpnf73210000000000100000000000000000000000000000003euwpceaa9bbadc98ba9d9jfdhooh9400000000000001000000000000000100000000000000000010112cuvpcdaaabbadda8bbacajjcippjc630000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs02_step_20",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, the murmur of mitral regurgitation is systolic, maximum at the cardiac apex, and plateau-shaped in character.",
+   "body_easy": "Remember: mitral regurgitation = a systolic murmur, loudest at the apex, flat (plateau) in shape, from S1 to S2.",
+   "sentences": [
+    "In summary, the murmur of mitral regurgitation is systolic, maximum at the cardiac apex, and plateau-shaped in character."
+   ],
+   "sentences_easy": [
+    "Remember: mitral regurgitation = a systolic murmur, loudest at the apex, flat (plateau) in shape, from S1 to S2."
+   ]
+  },
+  {
+   "id": "hs02_step_21",
+   "type": "audio",
+   "title": "Mitral Regurgitation: listen",
+   "repeat": true,
+   "cue": "Listen once again to a patient with classic mitral regurgitation.",
+   "cue_easy": "Listen again to mitral regurgitation.",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "listen_for_easy": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs02/step_21_hs02_clip_10.mp4",
+    "dur": 23.93,
+    "peaks": "01154110000000000000000000000000000000000000000000000000000000000000008uzjjh92110000000000000000007kmg732111110000000000000000000000000000000000000avyhjg72110000000000000100008llc53211110000000000000000000000000000000000000008tzjji92100000000000000000006jme732111110001000000000000010000000000000000000003mwtn9ebabbaadc98baadajcdhooh84100000000000000000000100000000100000000000001106jvul8edbhgabeaceacdb8bbcmpoh94211000000010000000000001000000000000000000000000000btvshaa9bfabbea98gbbddccfnpkb53110000000100010000000000001000000000000000000000003ivunafcbaaefdfbcab899ccbkopja42100000010000000000010000000000000000000000000000000006hvuo8999cbdaaeagb9e8aaddlpmd84210000000000000000000000001100100000000000000000001buvrgfdge9ac9a7efc9a9cbcdnplc531100000000010000000000000000000000000000000000008lvtkbfffcabca9efd9a9ccaenpld732100000000010010000000000001000000000000000000000000aqvsg9gdedcajd9ccbcbababfopja43210000000000100000000000000000000000000000000001118svrgaecbhaaeecebcddc9bbdmpmd63111000000010000000000000000000000000000000000000003cuvocabaaf9cbd98gdb9ddc9ipof952110000001000000000000000001000000000000000000000007svrjafb8aadgeccbcc98bbbckpne63210000011000000000001000000000000000000000000000000001asusg59a9cadafegba8e9b9dfopne63210000000000000000000000001000100000000000000000002guvqcfbgcbaca99ff99acbbcjpog832110000000001000000000000010000000000000000000001btvrdfbgeaac8a9efc99adcbioplb531100000000010000000000000001000000000000000000000005gvvma8gcebcbjd9c8ccaaaackpoja4211000000000100000000000000000000000000000001cuvpcebb9bb8dd9abb9d9ijbhopmc6300000000000011000000000000001000000000000000001102luupbfbgba9ca9afe9a8dcbcjpog8321100000000110000000000000010000000000000000000000006qvshacgddccjg98caccab8bdkpnf63210000000000100000000000000000000000000000003mvuo9eaabbaadd98baadajceiooh8400000000000001000000000000001100000000000000000000113guvpceaa9bbadc98baacajfehpph841000000000000000000000000000000000000000",
+    "markers": []
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Where is the murmur of mitral regurgitation heard best?",
+   "options": [
+    "Second right intercostal space",
+    "Cardiac apex",
+    "Left sternal edge",
+    "Base of the heart"
+   ],
+   "answer_index": 1,
+   "answer": "Cardiac apex",
+   "explanation": "It is maximum at the cardiac apex and typically radiates to the axilla."
+  },
+  {
+   "question": "What is the shape/timing of the MR murmur?",
+   "options": [
+    "Early diastolic decrescendo",
+    "Diamond-shaped ejection",
+    "Holosystolic plateau, S1 to S2",
+    "Late systolic click"
+   ],
+   "answer_index": 2,
+   "answer": "Holosystolic plateau, S1 to S2",
+   "explanation": "A significant LV-LA gradient exists throughout systole, so the murmur is plateau-shaped and holosystolic."
+  },
+  {
+   "question": "What does handgrip do to the MR murmur?",
+   "options": [
+    "Decreases it",
+    "Increases it",
+    "No change",
+    "Makes it diastolic"
+   ],
+   "answer_index": 1,
+   "answer": "Increases it",
+   "explanation": "Handgrip increases MR, whereas an ejection murmur does not increase: a quick way to identify an apical systolic murmur."
+  }
+ ]
+}

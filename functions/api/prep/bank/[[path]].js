@@ -88,7 +88,7 @@ const TESTS_RE = /^v\d{1,3}\/tests\/(?:index\.json|[a-z0-9-]{2,60}\/[a-z0-9_-]{2
 const CREDITS_RE = /^image-credits\.json$/;
 /* Content that used to ship inside the app and now loads from R2 on first open (owner 2026-11-12), at the SAME path it
  * had in the bundle under app/: PrepNucleus lessons and diagrams, CliniX photos, teaching animations, and the SurgX,
- * Kardia, Tokos and Ophthalmos pictures and clips. JSON manifests stay in the app. Gated like the question bank
+ * Kardia, Tokos and Ophthalmos pictures and clips, and the CliniX Heart and Lung sounds clips. JSON manifests stay in the app. Gated like the question bank
  * (signed-in user; pictures and clips through short-lived signed URLs). tools/upload-app-media.mjs puts them there.
  * ProbeLab is not here: its iframe does not use this route. */
 const APP_RE = new RegExp("^app/(?:" + [
@@ -103,6 +103,9 @@ const APP_RE = new RegExp("^app/(?:" + [
   "tokos\\/learn\\/(?:[a-z0-9_-]{1,40}\\/){1,2}[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/media\\/[a-z0-9_-]{2,40}\\/[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/diagrams\\/[a-z0-9_-]{2,80}\\.svg",
+  // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-heart-pack.mjs, tools/clinix-lung-pack.mjs), one folder per lesson.
+  "clinix\\/heart-sounds\\/audio\\/hs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
+  "clinix\\/lung-sounds\\/audio\\/rs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
 ].join("|") + ")$");
 // On-phone search vectors (kb/ai/embed-local.js): the EmbeddingGemma disease vectors,
 // v<n>/kb/kb-vectors-q5.json (the id list plus dims/scale) and v<n>/kb/kb-vectors-q5.i8

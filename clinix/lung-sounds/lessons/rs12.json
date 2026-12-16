@@ -1,0 +1,172 @@
+{
+ "id": "rs12",
+ "code": "RS12",
+ "title": "Putting It Together: Common Conditions",
+ "short": "MIX",
+ "name": "Conditions",
+ "category": "combined examples",
+ "timing": "Mixed",
+ "pitch": "Mixed",
+ "best_site": "Depends on condition",
+ "causes": [
+  "Lobar pneumonia: bronchial breathing + crackles",
+  "Pulmonary oedema: fine basal crackles",
+  "Bronchiectasis: coarse crackles + wheeze"
+ ],
+ "compare_with": "Real patients often have two sounds together. Name each sound, then think of the condition.",
+ "key_points": [
+  "Pneumonia: bronchial breathing + crackles, one lobe.",
+  "Oedema: fine crackles, both bases.",
+  "Bronchiectasis: coarse crackles + wheeze.",
+  "Name each sound first, then diagnose."
+ ],
+ "key_points_easy": [
+  "Pneumonia: bronchial breathing + crackles, one lobe.",
+  "Oedema: fine crackles, both bases.",
+  "Bronchiectasis: coarse crackles + wheeze.",
+  "Name each sound first, then diagnose."
+ ],
+ "listen_for": "Hollow bronchial sound plus end-inspiratory crackles.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "Lobar pneumonia",
+   "repeat": false,
+   "body": "In lobar pneumonia, one lobe becomes solid with consolidation. So you hear bronchial breathing over that lobe: loud, hollow, with a gap. You may also hear crackles at the end of inspiration. Bronchial breathing plus crackles in one area is classic for lobar pneumonia.",
+   "body_easy": "In lobar pneumonia, one lobe becomes solid with consolidation. So you hear bronchial breathing over that lobe: loud, hollow, with a gap. You may also hear crackles at the end of inspiration. Bronchial breathing plus crackles in one area is classic for lobar pneumonia.",
+   "sentences": [
+    "In lobar pneumonia, one lobe becomes solid with consolidation.",
+    "So you hear bronchial breathing over that lobe: loud, hollow, with a gap.",
+    "You may also hear crackles at the end of inspiration.",
+    "Bronchial breathing plus crackles in one area is classic for lobar pneumonia."
+   ],
+   "sentences_easy": [
+    "In lobar pneumonia, one lobe becomes solid with consolidation.",
+    "So you hear bronchial breathing over that lobe: loud, hollow, with a gap.",
+    "You may also hear crackles at the end of inspiration.",
+    "Bronchial breathing plus crackles in one area is classic for lobar pneumonia."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Listen to lobar pneumonia: bronchial breathing with crackles.",
+   "cue_easy": "Listen to lobar pneumonia: bronchial breathing with crackles.",
+   "listen_for": "Hollow bronchial sound plus end-inspiratory crackles.",
+   "listen_for_easy": "Hollow bronchial sound plus end-inspiratory crackles.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs12/step_02_rs12_clip_01.mp4",
+    "dur": 15,
+    "peaks": "003367gijotuvswywuxzvptwwutxuxzwvvwpwtvtyuvyvxutxqsrswwrsrrvsuqsnimtwqoumxvtoutuutftf9bgfhllqnkgrslkvuqsuujlrqsqppxuvnuvuttotppstorqomlplgkgbec98754343343444433434444444434343434443438cgikprttuxqwptuvsstuustwwtvvrvtsquqsvwrprwrttustounsolpqrnuuxsmosrploqquvonkhlmcabbikmjhliqpjlonrkmmohpnntrrkqpkkropqqmmmopklmprkgjijggeeb7954444334343434333334333343330000000000000000000000000000000003457egjmttvuuyywxzvptuwutxuxzwvvwowtvtyuvyvxutxqsrswwtsrrvsunsnimtwqqumxvtoutuutftf9agfhlloqkhrslknvqsuuplorsqppxuvntvuttotspstprqoolplklgbec98754343343443433434444444434443434443435cgikprttrwxwntuvsstuvutwwtvvrtvsqsusrwrprwrqtusttuptqopqrouuxqsosrpmoqquvmolhdmcabbfkmjgkjqpjmonrkmlohpnntrrpqqlkrppqqmlmnpkjmprkgjijggcea9954444334343434333334333343330000000000000000000000000000000003456egjnotvuuwywxzvqtuwutxuxzwvvwoxttvyuvyuxsuxssrswwssrsvuuosqjmtqwqumxvtoutuutetfcbdghllpqkkrspknvqsquulorsqqpxuvnuwutsortpstqrqkolpglkkbecb9754343344343433444444444434443444443435cgiiprtptwxwntuvsstuvutwwtvvqtvsqsusrvwprwrqttrptuptqoppqruuxqsmsropoqquvsolhdmcabbfkmjhljqpjmoorkmlohpnntrrpqqlkronpqmmmopkkmprkgjijggbeb9954444334343434333334333343330000000000000000000000000000000003456egjnotvuuwywxzvqtuwutxuxzwvvwswttvyuvyxxutmg6",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Pulmonary oedema",
+   "repeat": false,
+   "body": "In pulmonary oedema, fluid collects in the alveoli, usually from heart failure. You hear fine crackles at both lung bases. As it worsens, crackles rise higher up the chest. Fine basal crackles on both sides should make you think of heart failure.",
+   "body_easy": "In pulmonary oedema, fluid collects in the alveoli, usually from heart failure. You hear fine crackles at both lung bases. As it worsens, crackles rise higher up the chest. Fine basal crackles on both sides should make you think of heart failure.",
+   "sentences": [
+    "In pulmonary oedema, fluid collects in the alveoli, usually from heart failure.",
+    "You hear fine crackles at both lung bases.",
+    "As it worsens, crackles rise higher up the chest.",
+    "Fine basal crackles on both sides should make you think of heart failure."
+   ],
+   "sentences_easy": [
+    "In pulmonary oedema, fluid collects in the alveoli, usually from heart failure.",
+    "You hear fine crackles at both lung bases.",
+    "As it worsens, crackles rise higher up the chest.",
+    "Fine basal crackles on both sides should make you think of heart failure."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen to crackles as heard in pneumonia.",
+   "cue_easy": "Listen to crackles as heard in pneumonia.",
+   "listen_for": "Popping crackles during inspiration.",
+   "listen_for_easy": "Popping crackles during inspiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs12/step_04_rs12_clip_02.mp4",
+    "dur": 15,
+    "peaks": "0001111111ffgekffgfihjojmnlmmmemnpopilknmljlknkhmdghhjhehfffgrtsuutqrhemsqvtusssmqgsjiqupssmnqfuqpndeli6555567768777775887888878977997999b9a99bb8899aa889999776666756564445534333343333333333333433333333334343334334433343334444444443343455889adeheiiliokonnopommnlooommokpmoonppmlpnqooooqnpoqrooppqsmqqqppntmwyxzwkvxqrpnuupvmkingsqmgpqeppvtsurdumqolnf7544447565788587766667687785798676877878778777666677667564465534443444344344333333333333443333333333333233333333333333333333333433344577aa9ceegehijhkkkmjkmikhkkkkmilklmjlmjmlnlmknljmllllkllolkjlikjkikmjnvuouvssrusstvslijurtuisstnqeqjjqtpssmoqftk75555676676687779777788667797899877baa8a88a8aaa9a879767768767455444444323333333332333333333333333333333433334333333333222211000000000000000000000000000000000011111119ffgdkffgfijjojnimhmminpmopillnmlklmnigmgfhhjhghfffrrtsuutqrhemstvtusssmqfsfoqupsrmoqfuqpndflh6545567768777776887878878977999989b8a99bb879aaa889989776667756564445534333343332333333333433333333343343334334433343334444444443343455889bdehfiiliokonnopommnonoommokpmoonppllpnqooooqnpnrooppospoqqqpptorwyxzukvxqrppuupvmdknnsnmhqqepuvtusonumqllnb7444475565868787756676687785797676878778778777666767667654465544443443444343333333333334343333333333221",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Bronchiectasis",
+   "repeat": false,
+   "body": "In bronchiectasis, damaged wide airways collect infected mucus. You hear coarse crackles, often with wheeze mixed in. The sounds may change after coughing up mucus. Coarse crackles plus daily purulent sputum is the classic story.",
+   "body_easy": "In bronchiectasis, damaged wide airways collect infected mucus. You hear coarse crackles, often with wheeze mixed in. The sounds may change after coughing up mucus. Coarse crackles plus daily purulent sputum is the classic story.",
+   "sentences": [
+    "In bronchiectasis, damaged wide airways collect infected mucus.",
+    "You hear coarse crackles, often with wheeze mixed in.",
+    "The sounds may change after coughing up mucus.",
+    "Coarse crackles plus daily purulent sputum is the classic story."
+   ],
+   "sentences_easy": [
+    "In bronchiectasis, damaged wide airways collect infected mucus.",
+    "You hear coarse crackles, often with wheeze mixed in.",
+    "The sounds may change after coughing up mucus.",
+    "Coarse crackles plus daily purulent sputum is the classic story."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: pneumonia = bronchial + crackles, one area. Heart failure = fine crackles, both bases. Bronchiectasis = coarse crackles + wheeze.",
+   "body_easy": "Remember: pneumonia = bronchial + crackles, one area. Heart failure = fine crackles, both bases. Bronchiectasis = coarse crackles + wheeze.",
+   "sentences": [
+    "Remember: pneumonia = bronchial + crackles, one area.",
+    "Heart failure = fine crackles, both bases.",
+    "Bronchiectasis = coarse crackles + wheeze."
+   ],
+   "sentences_easy": [
+    "Remember: pneumonia = bronchial + crackles, one area.",
+    "Heart failure = fine crackles, both bases.",
+    "Bronchiectasis = coarse crackles + wheeze."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Bronchial breathing + crackles over one lobe suggests:",
+   "options": [
+    "Asthma",
+    "Lobar pneumonia",
+    "Pneumothorax",
+    "Normal"
+   ],
+   "answer_index": 1,
+   "answer": "Lobar pneumonia",
+   "explanation": "Consolidation transmits bronchial sound; crackles from secretions."
+  },
+  {
+   "question": "Fine crackles at both bases, rising upwards, suggest:",
+   "options": [
+    "Bronchiectasis",
+    "Pulmonary oedema",
+    "Croup",
+    "Pleurisy"
+   ],
+   "answer_index": 1,
+   "answer": "Pulmonary oedema",
+   "explanation": "Fluid in alveoli from heart failure."
+  }
+ ]
+}

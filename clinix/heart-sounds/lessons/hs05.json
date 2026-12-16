@@ -1,0 +1,459 @@
+{
+ "id": "hs05",
+ "code": "HS05",
+ "title": "Aortic Regurgitation",
+ "short": "AR",
+ "category": "Diastolic murmur",
+ "timing": "Early diastolic, decrescendo",
+ "pitch": "High-pitched",
+ "character": "Decrescendo, can be faint",
+ "best_site": "Third or fourth left intercostal space",
+ "position": "Leaning forward, held expiration",
+ "stethoscope": null,
+ "radiates_to": "Lower right of sternum suggests significant aortic root disease",
+ "maneuvers": [
+  "Leaning forward in held expiration",
+  "Tightening both fists (handgrip) increases it"
+ ],
+ "key_points": [
+  "Diastolic, high-pitched, decrescendo murmur at the 3rd/4th left intercostal space.",
+  "Longer murmur generally means more severe regurgitation.",
+  "Heard to the lower right of the sternum: think aortic root disease.",
+  "Wide pulse pressure accompanies significant AR.",
+  "Faint: lean the patient forward, held expiration; fist clenching increases it."
+ ],
+ "key_points_easy": [
+  "Leaking aortic valve: blood goes backward in diastole.",
+  "High-pitched decrescendo murmur, 3rd/4th left space.",
+  "Longer murmur = more severe leak.",
+  "Lean forward, breathe out and hold. Wide pulse pressure."
+ ],
+ "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+ "steps": [
+  {
+   "id": "hs05_step_01",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": false,
+   "body": "Aortic regurgitation. The classic murmur of aortic regurgitation is a diastolic, decrescendo murmur, usually heard in the third or fourth left intercostal space. This murmur has a high-pitched character.",
+   "body_easy": "In aortic regurgitation, the aortic valve does not close fully. In diastole, blood leaks backward into the left ventricle. Diastole is when the heart relaxes and fills. The murmur is diastolic. It is decrescendo: it starts loud, then slowly becomes softer. You usually hear it in the third or fourth left intercostal space (between the ribs, left of the breastbone). The sound is high-pitched.",
+   "sentences": [
+    "Aortic regurgitation.",
+    "The classic murmur of aortic regurgitation is a diastolic, decrescendo murmur, usually heard in the third or fourth left intercostal space.",
+    "This murmur has a high-pitched character."
+   ],
+   "sentences_easy": [
+    "In aortic regurgitation, the aortic valve does not close fully.",
+    "In diastole, blood leaks backward into the left ventricle.",
+    "Diastole is when the heart relaxes and fills.",
+    "The murmur is diastolic.",
+    "It is decrescendo: it starts loud, then slowly becomes softer.",
+    "You usually hear it in the third or fourth left intercostal space (between the ribs, left of the breastbone).",
+    "The sound is high-pitched."
+   ]
+  },
+  {
+   "id": "hs05_step_02",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": false,
+   "cue": "Listen to a patient with typical aortic regurgitation. I will begin with three normal beats, and then add the murmur.",
+   "cue_easy": "Now listen to typical aortic regurgitation. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_02_hs05_clip_01.mp4",
+    "dur": 22.83,
+    "peaks": "0000000000000000000010000002pxvm81000000000000000000000006nom9100000000000000000000000000000000000000000006rxwl61000000000000000000000008lok71000000000000000000000000000000000000000000003rwul71000000000000000000000006npm91000000000000000000000000000000000000000011bxzsa3000000000000000000001epsoi98977776555554443323334323233322100000000000108rzxi41000000000000000000019msrk989687475545444433333343233323322000000000012mzxp91000000000000000000006fpsmh78977576554544443323334233333222000000001000108mzxi41000000000000000000019mssj98a6765765554544433333432333233220000000000000108lzxi40000000000000000000019lsrk98a676576555444443323343233323322000000000012lzyra1000000000000000000006fqsnh78a77577555544443333334333333222000000001111dxzs91000000000000000000004fqsmh789784665545444433233342233332321000000000000011dxzsa2000000000000000000004fqsnh789775765545444433233343233332321000000000107lzxi40000000000000000000018msrkc69977576555544443323343233323232000000000011gxzsa1000000000000000000006fqsnh78a77576555544443323334323333232100000001100107lzxi41000000000000000000018msrkd699775765545443433233432333232320000000000000107lzxi41000000000000000000018msrkd7a977576545544343333343233323232000000000011dxzsa1000000000000000000005fqsnh78a78576545544443323334223333232100000001111cxzra4000000000000000000001eqsnh98a787765445544433233342233332222000000000000011cxzs93000000000000000000001eqsni989776765455444433233343232333222000000000108lzxi41000000000000000000018msrkc7a97757755555434333334223332323200000000108mzxi41000000000000000000019msrk98a6765765554444433233432333233220000000001108xzwh41000000000000000000019msrk98a7777755454544333333422333333220000000000000108xzwh40000000000000000000019mrrk989777775555444433333342233333322000000000014lzxi71000000000000000000007lsrmd7a97757654554434332333423323323200000000000000000000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs05_step_03",
+   "type": "text",
+   "title": "Length and severity",
+   "repeat": false,
+   "body": "The severity of aortic regurgitation is directly related to the amount of blood that refluxes back into the left ventricle during diastole. In most patients, the longer this murmur lasts, the more severe the regurgitation.",
+   "body_easy": "How severe is the leak? It depends on how much blood leaks back into the left ventricle in diastole. More leaking blood = more severe regurgitation. In most patients, a longer murmur means a more severe leak. Remember: longer murmur = worse aortic regurgitation.",
+   "sentences": [
+    "The severity of aortic regurgitation is directly related to the amount of blood that refluxes back into the left ventricle during diastole.",
+    "In most patients, the longer this murmur lasts, the more severe the regurgitation."
+   ],
+   "sentences_easy": [
+    "How severe is the leak? It depends on how much blood leaks back into the left ventricle in diastole.",
+    "More leaking blood = more severe regurgitation.",
+    "In most patients, a longer murmur means a more severe leak.",
+    "Remember: longer murmur = worse aortic regurgitation."
+   ]
+  },
+  {
+   "id": "hs05_step_04",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": false,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_04_hs05_clip_02.mp4",
+    "dur": 23.93,
+    "peaks": "001121122211111111111111000100000000000000000000000000000000000000000000000000000000000000000000000002ewxp92000000000000000000000004gpm9300000000000000000000000000000000000000000003jxwl72000000000000000000000002koka3000000000000000000000000000000000000000000003ewwo82000000000000000000000004hom931000000000000000000000000000000000000000108rzxi40000000000000000000019msrk98a6775766554444333333432333233220000000000012lzyr91000000000000000000006fqsnh78a77576554554443333334333223232000000000010axzrc4000000000000000000001eqsrj98a77676545544443323334223333322100000000100012lzzs91000000000000000000006fqsng789774765555444433233343232332220000000000000012lzzsa1000000000000000000006eqsnh68a774765555444433233343233342320000000000109xzse4000000000000000000001dpsrk989776765545444433233342232333321000000001108ozxi40000000000000000000019lsrk98a6765765454444333233422333233220000000000000108nzxi41000000000000000000019mrrk99a677576655454433333342233323322000000000012lzxqa2000000011000000000006fqsnh789685765445444433333342332332320000000000108mzxi41000000000000000000008msrkb89777577545544443333342233323232000000000011jxzsa1000000000000000000006fqsmh78977576545544443323334323233232100000001100108lzxi41000000000000000000008msrkc698785765445544433333432333232320000000000000108lzxi41000000000000000000018lsrkc69877576554544343333343233323232000000000011fxzra2000000000000000000006eqsmh78977477555544443323334223334232100000001111dxzsa3100000000000000000001eqsnh98a776765545434433233343233332322000000000000010cxzra3000000000000000000001eqsmh98a776765445444433233342233342222000000000108lzxi41000000000000000000018msrka8967757654554444332334323332322200001107lzxi41000000000000000000018msrkd6a8785765545442433333432333232320000000000000107lzxi51000000000000000000018msrkc6a978576554544243323343233223232000000000011dxzra1000000000000000000005fqsng7897757654554444332333432333323210000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_05",
+   "type": "text",
+   "title": "Root disease and pulse pressure",
+   "repeat": false,
+   "body": "If this diastolic murmur is also heard to the lower right of the sternum, this finding suggests that the patient has significant aortic root disease. Typically, a wide pulse pressure accompanies significant aortic regurgitation.",
+   "body_easy": "Listen at the lower right side of the sternum (breastbone) also. If you hear the murmur there, think of aortic root disease. The aortic root is the first part of the aorta, just above the valve. Also check the blood pressure. In severe aortic regurgitation, pulse pressure is wide. Pulse pressure = systolic pressure minus diastolic pressure. A big difference is a clue.",
+   "sentences": [
+    "If this diastolic murmur is also heard to the lower right of the sternum, this finding suggests that the patient has significant aortic root disease.",
+    "Typically, a wide pulse pressure accompanies significant aortic regurgitation."
+   ],
+   "sentences_easy": [
+    "Listen at the lower right side of the sternum (breastbone) also.",
+    "If you hear the murmur there, think of aortic root disease.",
+    "The aortic root is the first part of the aorta, just above the valve.",
+    "Also check the blood pressure.",
+    "In severe aortic regurgitation, pulse pressure is wide.",
+    "Pulse pressure = systolic pressure minus diastolic pressure.",
+    "A big difference is a clue."
+   ]
+  },
+  {
+   "id": "hs05_step_06",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": false,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_06_hs05_clip_03.mp4",
+    "dur": 23.17,
+    "peaks": "00000000000000000000000000000000010000001ewxp92000000000000000000000002gom9300000000000000000000000000000000000000000002jxwma2000000000000000000000002kond3000000000000000000000000000000000000000000002ewxo82000000000000000000000002gpn931000000000000000000000000000000000000000108lzxi41000000000000000000018mrrk98967757655555444332334223332323200000000000108xzxi41000000000000000000019msrk98a777775555444433333342233333322000000000012lzxi81000000000000000000007ksrmg79977576555544343323334233233232000000001000108wzxi40000000000000000000019msrk9897766755554444333333422333333220000000000000108wzxi40000000000000000000019lsrk989777575555444433333343233333222000000000012lzxm92000000000000000000006hqrnh79978476545544443333334233323232000000001011dxzsa1000000000000000000006epsmg78a784765545544433233343233332221000000000000011dxzsa1000000000000000000006fpsnh78a785765555544433233342233332321000000000109xzxi40000000000000000000019msrk989787775545454433333343233333322000000000107lzxi41000000000000000000017lsrkd69877576555544243323343233323232000000000011dxzs91000000000000000000005fqsmh78977476555544443323334223223232100000001100106lzxi51000000000000000000008msrkd699775765555442433233432333332220000000000000106lzxi51000000000000000000018lsrkd69877576555554243333343233333232000000000011dxzsa2000000000000000000004fqsmh69977477555544443323334223333222100000001110axzrc3000000000000000000001eqsrk98a777765555444433233342233333221000000000000010axzrc4000000000000000000001epsrk989776765555444433233343233333321000000000107lzxi41000000000000000000018msrkd6a87757655454434332334323332323200001114lzxi71000000000000000000007mrrnd799775765545443433333342333332320000000000000114lzxi71000000000000000000007msrmd79978577545544343333334233333232000000000011dxzsa2000000000000000000002fpsmh88a7757655454444332333422333323210000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_07",
+   "type": "text",
+   "title": "How to hear it better",
+   "repeat": false,
+   "body": "This murmur can be faint and is heard best with the patient leaning forward in held expiration. The murmur can be increased by having the patient tighten both fists.",
+   "body_easy": "This murmur can be very soft. It is easy to miss. To hear it best, ask the patient to lean forward. Ask them to breathe out and hold the breath. This is called held expiration. You can also ask the patient to tighten both fists. This makes the murmur louder.",
+   "sentences": [
+    "This murmur can be faint and is heard best with the patient leaning forward in held expiration.",
+    "The murmur can be increased by having the patient tighten both fists."
+   ],
+   "sentences_easy": [
+    "This murmur can be very soft.",
+    "It is easy to miss.",
+    "To hear it best, ask the patient to lean forward.",
+    "Ask them to breathe out and hold the breath.",
+    "This is called held expiration.",
+    "You can also ask the patient to tighten both fists.",
+    "This makes the murmur louder."
+   ]
+  },
+  {
+   "id": "hs05_step_08",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": false,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_08_hs05_clip_04.mp4",
+    "dur": 23.94,
+    "peaks": "0012211343432000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000002hwxp91000000000000000000000006gom9100000000000000000000000000000000000000000006jxwl61000000000000000000000006lok72000000000000000000000000000000000000000000003iwwn81000000000000000000000006gpm911000000000000000000000000000000000000000109xzwh40000000000000000000019msrk9897877755555444333333432333333220000000012lzxp91000000000000000000006gprnh78977476555544443323334233233232000000000011bxzsa3000000000000000000001eqsni99a77676554544443323334223233332200000000100012lzyqa1000000000000000000006fqsnh78a784765545444433233343333342320000000000000012lzyra1000000000000000000006fqsmg79977476555544443333334333333232000000000010axzsb4000000000000000000002eqsrk989776775545444433233342233233322000000001108uzxi41000000000000000000019msrj98a7765755454544333333432333233220000000000000108tzxi40000000000000000000019msrk98a677575555454433323343233323222000000000012lzxo91000000000000000000006gqsnh69a775765555444433333342332332320000000000000108rzxi40000000000000000000019msrk98a687576555544433323343233323322000000000012lzxp91000000000000000000006gpsnh78977476555544443333334333333232000000001000108lzxi41000000000000000000019msrk9896765765555444433333432333233220000000000000108lzxi41000000000000000000019msrk989677576545544443323342233323322000000000012lzyra1000000000000000000006fpsnh79a77476555544443333334333233232000000001111dxzra2000000000000000000004fpsmh789785765545444433233343233332321000000000000011dxzsa2000000000000000000003eqsmh79a775765555444433233343233332321000000000108tzxi41000000000000000000019msrk98967657555544443333334223332332200001108lzxi41000000000000000000018msrka896775765455444433233422333232320000000000000108lzxi40000000000000000000018msrja89677576555554443323343233323232000000000011kyzsa1000000000000000000006fqsmh7897847755554444332333432333323200000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, the murmur of aortic regurgitation is a diastolic decrescendo murmur, which is high-pitched in character. This murmur is heard in the third or fourth left intercostal space, with the patient leaning forward.",
+   "body_easy": "Remember: aortic regurgitation = a high-pitched, diastolic, decrescendo murmur. Hear it in the third or fourth left intercostal space. Ask the patient to lean forward.",
+   "sentences": [
+    "To recap, the murmur of aortic regurgitation is a diastolic decrescendo murmur, which is high-pitched in character.",
+    "This murmur is heard in the third or fourth left intercostal space, with the patient leaning forward."
+   ],
+   "sentences_easy": [
+    "Remember: aortic regurgitation = a high-pitched, diastolic, decrescendo murmur.",
+    "Hear it in the third or fourth left intercostal space.",
+    "Ask the patient to lean forward."
+   ]
+  },
+  {
+   "id": "hs05_step_10",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": false,
+   "cue": "Listen once again to a patient with typical aortic regurgitation.",
+   "cue_easy": "Listen again to aortic regurgitation.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_10_hs05_clip_05.mp4",
+    "dur": 23.45,
+    "peaks": "0111000000000000000000000000000000000000000000000000000000000000000000000000010000009oxvh41000000000000000000000009nog410000000000000000000000000000000000000000000avxsc5100000000000000000000000aoog6100000000000000000000000000000000000000000000brwuf31000000000000000000000009oog41000000000000000000000000000000000000000011dxzsa1000000000000000000006fpsnh789775765545444433233342233332321000000011dxzsa2000000000000000000003epsnh88a775765555444433233342233332321000000000108szxi40000000000000000000019msrj98967657655544443332334323332322200000000100011dxzra2000000000000000000002fqsnh98a785765555444433233343233332321000000000000011dxzra2000000000000000000002fqsmh98a776775555444433233343233332321000000000108mzxi40000000000000000000019lsrk98a687576545544443333342233323322000000001106lzxi61000000000000000000008msrkd698774765555442433333442333332320000000000000106lzxi61000000000000000000008msrkd79877576545544243323344233234232000000000011dxzsa2000000000000000000004eqsmh78a775765555444433233342232332321000000000000011dxzsa2000000000000000000003fqsnh88a785765555444433233343233332221000000000108rzxi40000000000000000000019msrk98a68757655544443332334323332332200000000100010dxzsa2000000000000000000002eqsnh989775775555444433233343233332321000000000000010dxzsa2000000000000000000002fqsmg98a776765555444433233342233332321000000000107lzxi41000000000000000000019msrk989577576545444443323343233323322000000001105lzxi61000000000000000000007msrkd6a8774775455442433233442333332220000000000000105lzxi61000000000000000000008lsrld79978576544544243333344233323232000000000011dxzsa2000000000000000000004eqsnh7897747655454444332333422323323210000110dxzsa3000000000000000000001epsnh989776765455544433233342233232322000000000000010dxzra3000000000000000000002fqsng989776765555444433233343233332222000000000108lzxi41000000000000000000018msrka8967757655554444333334223332323000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_11",
+   "type": "text",
+   "title": "Pulse pressure pearl",
+   "repeat": false,
+   "body": "Typically, a wide pulse pressure accompanies significant aortic regurgitation. However, it has been shown that the decrease in the diastolic pressure is a better indicator of the severity of this lesion than the increase in the systolic pressure.",
+   "body_easy": "In severe aortic regurgitation, pulse pressure is wide. But which number matters more? Studies show the fall in diastolic pressure is the better sign of severity. It is more useful than the rise in systolic pressure. So watch the diastolic pressure closely.",
+   "sentences": [
+    "Typically, a wide pulse pressure accompanies significant aortic regurgitation.",
+    "However, it has been shown that the decrease in the diastolic pressure is a better indicator of the severity of this lesion than the increase in the systolic pressure."
+   ],
+   "sentences_easy": [
+    "In severe aortic regurgitation, pulse pressure is wide.",
+    "But which number matters more? Studies show the fall in diastolic pressure is the better sign of severity.",
+    "It is more useful than the rise in systolic pressure.",
+    "So watch the diastolic pressure closely."
+   ]
+  },
+  {
+   "id": "hs05_step_12",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": true,
+   "body": "The classic murmur of aortic regurgitation is a diastolic, decrescendo murmur, usually heard in the third or fourth left intercostal space. This murmur has a high-pitched character.",
+   "body_easy": "In aortic regurgitation, the aortic valve does not close fully. In diastole, blood leaks backward into the left ventricle. Diastole is when the heart relaxes and fills. The murmur is diastolic. It is decrescendo: it starts loud, then slowly becomes softer. You usually hear it in the third or fourth left intercostal space (between the ribs, left of the breastbone). The sound is high-pitched.",
+   "sentences": [
+    "The classic murmur of aortic regurgitation is a diastolic, decrescendo murmur, usually heard in the third or fourth left intercostal space.",
+    "This murmur has a high-pitched character."
+   ],
+   "sentences_easy": [
+    "In aortic regurgitation, the aortic valve does not close fully.",
+    "In diastole, blood leaks backward into the left ventricle.",
+    "Diastole is when the heart relaxes and fills.",
+    "The murmur is diastolic.",
+    "It is decrescendo: it starts loud, then slowly becomes softer.",
+    "You usually hear it in the third or fourth left intercostal space (between the ribs, left of the breastbone).",
+    "The sound is high-pitched."
+   ]
+  },
+  {
+   "id": "hs05_step_13",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": true,
+   "cue": "Listen to a patient with typical aortic regurgitation. I will begin with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to typical aortic regurgitation. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_13_hs05_clip_06.mp4",
+    "dur": 22.89,
+    "peaks": "000000000000000000000000001000001bwxpd4000000000000000000000002foof400000000000000000000000000000000000000000001ixxsc2000000000000000000000002bood3000000000000000000000000000000000000000000001ewwoc3000000000000000000000002gpof41000000000000000000000000000000000000000106lzxi51000000000000000000007msrkd6987757655554434332334423323323200000000000001kyzsa1000000000000000000006fqsmh789784765445444433233343233332320000000000119xzrf4000000000000000000001cnsrk98977676554544443333334223333322200000000100011hxzsa1000000000000000000006fqsnh789774765555444433233343233332321000000000000011hxzra1000000000000000000006eqsnh78a775765555444433233343232332221000000000109xzvg4000000000000000000001amsrk98a786775555444433333343233333222000000001108lzxi41000000000000000000018msrk9896775765555444433333422333232320000000000000108lzxi40000000000000000000018msrk98a677576555544443333343233323232000000000011dxzsa2000000000000000000004fqsmh789775765545444433233342232332321000000000108vzxi40000000000000000000019msrk98a77657555554443332334323332332200000000100011dxzsa2000000000000000000003eqsnh889775765555444433233343233332321000000000000011dxzsa2000000000000000000003fqsmh88a775765545444433233342233332321000000000108qzxi41000000000000000000019msrk98a677576545444433323342233323322000000001106mzxi51000000000000000000007lsrkd698775765545542433333432333232320000000000000106lzxi51000000000000000000018msrkd6a877576555544343323343233333232000000000011dxzsa1000000000000000000004fqsng78a7757655555444332333422333323210000000011hxzra1000000000000000000006fqsng78a775765555444433233343233332321000000001012lzxo91000000000000000000006hqsnh68a774765545544433233342332332320000000000000012lzxo91000000000000000000006gpsmh78a77576555544443323334233233232000000000010bxzs93000000000000000000001eqsng98a7767655454344332333422322323220000000000000000000000",
+    "markers": [
+     {
+      "at": 2.53,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hs05_step_14",
+   "type": "text",
+   "title": "Length and severity",
+   "repeat": true,
+   "body": "The severity of aortic regurgitation is directly related to the amount of blood that refluxes back into the left ventricle during diastole. In most patients, the length of this murmur is related to the severity of the leak.",
+   "body_easy": "How severe is the leak? It depends on how much blood leaks back into the left ventricle in diastole. More leaking blood = more severe regurgitation. In most patients, a longer murmur means a more severe leak. Remember: longer murmur = worse aortic regurgitation.",
+   "sentences": [
+    "The severity of aortic regurgitation is directly related to the amount of blood that refluxes back into the left ventricle during diastole.",
+    "In most patients, the length of this murmur is related to the severity of the leak."
+   ],
+   "sentences_easy": [
+    "How severe is the leak? It depends on how much blood leaks back into the left ventricle in diastole.",
+    "More leaking blood = more severe regurgitation.",
+    "In most patients, a longer murmur means a more severe leak.",
+    "Remember: longer murmur = worse aortic regurgitation."
+   ]
+  },
+  {
+   "id": "hs05_step_15",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": true,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_15_hs05_clip_07.mp4",
+    "dur": 23,
+    "peaks": "0000000000000000000001000000cwxpb4100000000000000000000002gpne400000000000000000000000000000000000000000002jxxsc2000000000000000000000002booe3000000000000000000000000000000000000000000001ewwob3000000000000000000000002gpne40000000000000000000000000000000000000000107lzxi41000000000000000000018msrkd6a8775765545443433333432333232320000000000011dxzsa2000000000000000000004fqsnh789774765555444433233343232232221000000000108uzxi41000000000000000000019mrrj98977757555544443332334223332332200000000100011dxzsa2000000000000000000003fqsng889775765545444433233342233332321000000000000011dxzsa2000000000000000000003eqsnh88a775765555434433233343233332321000000000108qzxi41000000000000000000019msrk989676576545444433333342233323322000000001106mzxi51000000000000000000018msrkd6a9774775445443433233432333332320000000000000106lzxi51000000000000000000018mrrkd6a877576554554243333343233333232000000000011dxzra2000000001000000000004fqsnh799685765545444433233342232332321000000000013mzxi71000000000000000000007lsrnf79977476555544343333334233233232000000000010dxzsa3000000000000000000001fqsmh98977676545544443323334323233232100000000100012lzxl81000000000000000000006issnh799785765445543433333343333332220000000000000012lzxl81000000000000000000006irsnh79977576545544443323334233323232000000000011dxzra3000000000000000000001epsmh989776775555444433233342233342321000000001108xzwh41000000000000000000019msrk98a7767654454544333333432333333220000000000000109xzwh40000000000000000000019msrk98a776775545544433333343233333322000000000013lzxi71000000000000000000007lsrmd7997757654454434332333423333322200001012lzxp91000000000000000000006fqsmh79a785765555444433333343333332320000000000000012lzxp91000000000000000000006fpsng78a77576555544443323334233223232000000000010bxzr93000000000000000000001eqsoj9897767654554444332333432333333220000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_16",
+   "type": "text",
+   "title": "Root disease and pulse pressure",
+   "repeat": true,
+   "body": "If this diastolic murmur is also heard to the lower right of the sternum, this finding suggests that the patient has significant aortic root disease. Typically a wide pulse pressure accompanies significant aortic regurgitation.",
+   "body_easy": "Listen at the lower right side of the sternum (breastbone) also. If you hear the murmur there, think of aortic root disease. The aortic root is the first part of the aorta, just above the valve. Also check the blood pressure. In severe aortic regurgitation, pulse pressure is wide. Pulse pressure = systolic pressure minus diastolic pressure. A big difference is a clue.",
+   "sentences": [
+    "If this diastolic murmur is also heard to the lower right of the sternum, this finding suggests that the patient has significant aortic root disease.",
+    "Typically a wide pulse pressure accompanies significant aortic regurgitation."
+   ],
+   "sentences_easy": [
+    "Listen at the lower right side of the sternum (breastbone) also.",
+    "If you hear the murmur there, think of aortic root disease.",
+    "The aortic root is the first part of the aorta, just above the valve.",
+    "Also check the blood pressure.",
+    "In severe aortic regurgitation, pulse pressure is wide.",
+    "Pulse pressure = systolic pressure minus diastolic pressure.",
+    "A big difference is a clue."
+   ]
+  },
+  {
+   "id": "hs05_step_17",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": true,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_17_hs05_clip_08.mp4",
+    "dur": 23.21,
+    "peaks": "0001211000000000000000000000000000000000000005pxvh71000000000000000000000006noj8100000000000000000000000000000000000000000006vxvk60000000000000000000000008lol70000000000000000000000000000000000000000000006rxuf61000000000000000000000007opk81000000000000000000000000000000000000000011dxzsa3000000000000000000002fpsnh9897767655554444332333422333323210000000000011fxzsa1000000000000000000006fqsmg78a775775445444433233342233332321000000000109xzwh41000000000000000000019msrk98977677555554443333334223333332200000000100011dxzsa1000000000000000000005eprmh789774765555444433233342233232321000000000000011dxzsa1000000000000000000005fpsmh789775765555444433233343232232221000000000108xzxi40000000000000000000019mrrk989786775555444433333342233333322000000001108lzxi41000000000000000000018msrjb7a8784765455444433333432333232220000000000000108lzxi41000000000000000000018msrkc6a877576554544343333343233323232000000000011gxzsa1000000000000000000006eqsmh78a78576554544443323334323333232100000000010bxzsa4000000000000000000001eqspk989776765455444433233342232333322000000000108lzxi41000000000000000000017msrkc6997757655454434333334323322323200000000100010axzsd4000000000000000000001eqsrk989776765555444433233343233333222000000000000010axzsd4000000000000000000001dpsrk989776765555444433233343233333322000000000107lzxi40000000000000000000018msrkd6a977577555544243323343233323222000000001012lzxp91000000000000000000006fqsnh78a775765555444433233342333332220000000000000012lzxp91000000000000000000006fqsmg78a77576554544443333334233233232000000000010bxzsa4100000000000000000001eproj98a77776554554443323334223333332200001109xztf4000000000000000000001bmrrj9897767755454444333333432333333220000000000000109xztg4000000000000000000001bmsrk999776775455544433333342233333322000000000105lzxi61000000000000000000008lsrkd7a977576544544243333344233333232000000000000000000000000000000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_18",
+   "type": "text",
+   "title": "How to hear it better",
+   "repeat": true,
+   "body": "This murmur can be faint and is heard best with the patient leaning forward in held expiration. The murmur can be increased by having the patient tighten both fists.",
+   "body_easy": "This murmur can be very soft. It is easy to miss. To hear it best, ask the patient to lean forward. Ask them to breathe out and hold the breath. This is called held expiration. You can also ask the patient to tighten both fists. This makes the murmur louder.",
+   "sentences": [
+    "This murmur can be faint and is heard best with the patient leaning forward in held expiration.",
+    "The murmur can be increased by having the patient tighten both fists."
+   ],
+   "sentences_easy": [
+    "This murmur can be very soft.",
+    "It is easy to miss.",
+    "To hear it best, ask the patient to lean forward.",
+    "Ask them to breathe out and hold the breath.",
+    "This is called held expiration.",
+    "You can also ask the patient to tighten both fists.",
+    "This makes the murmur louder."
+   ]
+  },
+  {
+   "id": "hs05_step_19",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": true,
+   "cue": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "cue_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_19_hs05_clip_09.mp4",
+    "dur": 23.98,
+    "peaks": "01111121233343000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000bwxug4000000000000000000000000cnog400000000000000000000000000000000000000000000dvxsc2000000000000000000000002bood3100000000000000000000000000000000000000000001ewwte3000000000000000000000001dopg41000000000000000000000000000000000000000013lzxi71000000000000000000017lsrmf799775765455443433333342332332320000000010bxzsa4100000000000000000001eqsoj989776765555444433233342232333322000000000108lzxi41000000000000000000018msrkd7a87757655554434332334323332323200000000100010axzrc4000000000000000000001epsrk98a777765545444433233343233333322000000000000010axzsd4100000000000000000001eqsrk989786765555444433233343233333322000000000107lzxi41000000000000000000018msrkd69977576555544343333343233323232000000001012lzxp91000000000000000000006gqsnh78a784765555444433333342333332320000000000000012lzxp91000000000000000000006gqsnh78977576555544443323334333333232000000000010bxzsa3000000000000000000001epsni989776765545444433233342232333322000000000000012mzxq91000000000000000000006fqsng78978576555544443323334233333232000000000011bxzsa3100000000000000000001eprpk98977676555544443323334323333332200000000100012lzzra2000000000000000000006fqsng78a775765545444433333343333332220000000000000012lzzra1000000000000000000006eqsnh78a77576555544443323334233333232000000000010axzsd4000000000000000000001epsrk98a776765555444433233343233333322000000001108szxi41000000000000000000019lsrk9896765765554444333233432332233220000000000000107rzxi41000000000000000000019msrk98a677576555544433333343233323322000000000012lzxp91000000000000000000006fqsnh7897757654554444333333423333323200001011jxzra1000000000000000000006fqsnh789775775455444433233343233332220000000000000011jxzsa1000000000000000000006fqsng789775765455544433233343232332321000000000109xztf4000000000000000000001cmsrk98a786775545544433333343233333322000000000000000000000000100000000000000",
+    "markers": []
+   }
+  },
+  {
+   "id": "hs05_step_20",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, the murmur of aortic regurgitation is a diastolic decrescendo murmur which is high-pitched in character. This murmur is heard in the third or fourth left intercostal space with the patient leaning forward.",
+   "body_easy": "Remember: aortic regurgitation = a high-pitched, diastolic, decrescendo murmur. Hear it in the third or fourth left intercostal space. Ask the patient to lean forward.",
+   "sentences": [
+    "In summary, the murmur of aortic regurgitation is a diastolic decrescendo murmur which is high-pitched in character.",
+    "This murmur is heard in the third or fourth left intercostal space with the patient leaning forward."
+   ],
+   "sentences_easy": [
+    "Remember: aortic regurgitation = a high-pitched, diastolic, decrescendo murmur.",
+    "Hear it in the third or fourth left intercostal space.",
+    "Ask the patient to lean forward."
+   ]
+  },
+  {
+   "id": "hs05_step_21",
+   "type": "audio",
+   "title": "Aortic Regurgitation: listen",
+   "repeat": true,
+   "cue": "Listen once again to a patient with typical aortic regurgitation.",
+   "cue_easy": "Listen again to aortic regurgitation.",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "listen_for_easy": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs05/step_21_hs05_clip_10.mp4",
+    "dur": 23.73,
+    "peaks": "0000000000000000000000000000000000000000000000000000000000000000000000000000010000001ewxp93000000000000000000000002gom9300000000000000000000000000000000000000000002jxwl92000000000000000000000002konc3000000000000000000000000000000000000000000002ewwo82000000000000000000000002gpm930000000000000000000000000000000000000000108lzxj41000000000000000000018msrk9896775765455544433333422333232320000000107lzxi41000000000000000000018lsrkc69877576554544343323343233323232000000000011dxzs91000000000000000000005fqsnh78977577554544443323334323333222100000001100107lzxi51000000000000000000008msrkd6a8785765555542433333432333232320000000000000106lzxi51000000000000000000007msrkd5a877576555544343333343233333232000000000011dxzsa1000000000000000000005fpsnh78a78476554544443323334223323232100000001111axzsb4000000000000000000001eqsqk989777765545444433233343233333322000000000000010axzsb4000000000000000000001epsrk989776765555444433233342233333322000000000108mzxi41000000000000000000017msrkd6a9775765545442433233432333232320000000000000107lzxi41000000000000000000017msrkd6a877576554544343333343233323222000000000011dxzra1000000000000000000005fqsnh78a77476555544443323334323333232100000001100106lzxi51000000000000000000017msrkd6a8775775555443433333432333232320000000000000106lzxi51000000000000000000018msrkc69977576555544243323343233333232000000000011dxzr92100000000000000000004fqsmh78977576554544443323334223333232100000001110axzrb3000000000000000000001eqsqk99a787765555444433233343233333222000000000000011axzrc4100000000000000000001eqsqka89776765555444433233342232233321000000000107lzxi41000000000000000000017msrkd6987757655454434333334323332323200001114lzxi61000000000000000000007lsrmc799775765445443433333342333332320000000000000114lzxi71000000000000000000008msrmc79977576544544343323334233333222000000000011dxzsa2000000000000000000003fqsmh88a77576544544443323334323333232000000000000000000000000000000000000000000",
+    "markers": []
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "The classic AR murmur is:",
+   "options": [
+    "Holosystolic plateau",
+    "Diastolic decrescendo",
+    "Low-pitched rumbling",
+    "Diamond-shaped systolic"
+   ],
+   "answer_index": 1,
+   "answer": "Diastolic decrescendo",
+   "explanation": "AR is a high-pitched diastolic decrescendo murmur."
+  },
+  {
+   "question": "AR heard to the lower right of the sternum suggests:",
+   "options": [
+    "Mitral stenosis",
+    "Significant aortic root disease",
+    "Innocent murmur",
+    "Pulmonary hypertension"
+   ],
+   "answer_index": 1,
+   "answer": "Significant aortic root disease",
+   "explanation": "That finding suggests significant aortic root disease."
+  },
+  {
+   "question": "Best position to hear a faint AR murmur?",
+   "options": [
+    "Left lateral",
+    "Leaning forward in held expiration",
+    "Supine, legs raised",
+    "Standing"
+   ],
+   "answer_index": 1,
+   "answer": "Leaning forward in held expiration",
+   "explanation": "Leaning forward in held expiration; tightening both fists also increases it."
+  }
+ ]
+}

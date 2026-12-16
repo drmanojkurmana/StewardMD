@@ -1,0 +1,180 @@
+{
+ "id": "rs09",
+ "code": "RS09",
+ "title": "Stridor",
+ "short": "STR",
+ "name": "Stridor",
+ "category": "abnormal: emergency",
+ "timing": "Mainly inspiration; biphasic if narrowing is severe/fixed",
+ "pitch": "High, harsh, loud",
+ "best_site": "Loudest over neck/trachea; often heard without stethoscope",
+ "causes": [
+  "Croup (children)",
+  "Epiglottitis",
+  "Foreign body",
+  "Laryngeal oedema / allergy",
+  "Tracheal narrowing"
+ ],
+ "compare_with": "Stridor = neck, inspiration, harsh. Wheeze = chest, expiration, musical.",
+ "key_points": [
+  "Harsh, loud, high-pitched.",
+  "Loudest over neck, on inspiration.",
+  "Upper airway narrowing: croup, foreign body, oedema.",
+  "Medical emergency."
+ ],
+ "key_points_easy": [
+  "Harsh, loud, high-pitched.",
+  "Loudest over neck, on inspiration.",
+  "Upper airway narrowing: croup, foreign body, oedema.",
+  "Medical emergency."
+ ],
+ "listen_for": "Harsh high sound on breathing in, loudest over the neck.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Stridor is a loud, harsh, high-pitched sound. It comes from a narrowed upper airway: the larynx (voice box) or trachea (windpipe). It is loudest over the neck. Often you can hear it without a stethoscope, just standing near the patient. It is mainly heard when breathing in.",
+   "body_easy": "Stridor is a loud, harsh, high-pitched sound. It comes from a narrowed upper airway: the larynx (voice box) or trachea (windpipe). It is loudest over the neck. Often you can hear it without a stethoscope, just standing near the patient. It is mainly heard when breathing in.",
+   "sentences": [
+    "Stridor is a loud, harsh, high-pitched sound.",
+    "It comes from a narrowed upper airway: the larynx (voice box) or trachea (windpipe).",
+    "It is loudest over the neck.",
+    "Often you can hear it without a stethoscope, just standing near the patient.",
+    "It is mainly heard when breathing in."
+   ],
+   "sentences_easy": [
+    "Stridor is a loud, harsh, high-pitched sound.",
+    "It comes from a narrowed upper airway: the larynx (voice box) or trachea (windpipe).",
+    "It is loudest over the neck.",
+    "Often you can hear it without a stethoscope, just standing near the patient.",
+    "It is mainly heard when breathing in."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to stridor in a young child with croup.",
+   "cue_easy": "Now listen to stridor in a young child with croup.",
+   "listen_for": "Harsh high sound on breathing in, loudest over the neck.",
+   "listen_for_easy": "Harsh high sound on breathing in, loudest over the neck.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs09/step_02_rs09_clip_01.mp4",
+    "dur": 15.37,
+    "peaks": "00000000000000000000000000000000000000000001112122syrpqvvstvhd9bdefghfhddceffijjkmlkormjnnrtqpfa8411111226loqsqsmlqrpvttpyrqyrtppxywtsjulmmyyd53211111100000000000000000000000111113232111111188662226acecabcccbcdegggfghhggrqpprslefekikmlfmjilmlmgnhhilmlhfdfaca852111235dpppkmlnnljopigmjgeefgihgjhkyyuqvturuyyd632211121121111112111253221111100000111114859deff7ebdfhkiqrssqpebccdggeeddedeghlhgjnjijfih7212265243243apsslmnnkfigihffhhnlpjtlltkmsryssilrush53211111111112111111119aaghnuulolghjjhhhjkgda9abdddffhjgggjgkkknihffb9a766476452122129ggcbaabccaabceigeffisokzxtwxxushgei3432211111111126qqpjlmnc5116fkmjiklkhcccba9aa9bddebfhmrpmlmnnlhffmplb65233aoqnmqonmkijfffeedfflxprwvrnowwrvqspxzuo6411111011111110000000111126jkghhhhgdeefcffffieeflltkildtpnmiendghiegihijjheagfehhljhfc534jllefgeedefghghuqrlsywuwvwzystqgioi72211111111000111252111111121132433433222222223312homgggjlkbccdeehigcgfhfddcafeifgfedgiaehbkd89621224ilkkjifdecddffkfeihifjrxttttrxxvuldhfhf8422111111111111111111137dfjjhdffjmjeaa998885466386ba6a6baa9648bba7daqqd824211126535gnmjfjhhighghghhhlszywvtxtvtvrmmqnoa621211110000111112221248e9967dcfgfkronoq7hoqnheddcbbaabccedefefhhijg87cd9ff6ecb92213224juwvnggfihgjhihjiggggffeddeiytpoopsqqrh3321111101000000000000000000000000",
+    "markers": [],
+    "credit": "wiki",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Why it is an emergency",
+   "repeat": false,
+   "body": "Stridor means the upper airway is partly blocked. The block can become complete. So stridor is a medical emergency. In children, the commonest cause is croup, a viral swelling below the vocal cords. Other causes are epiglottitis, a foreign body, allergic swelling, and narrowing of the trachea.",
+   "body_easy": "Stridor means the upper airway is partly blocked. The block can become complete. So stridor is a medical emergency. In children, the commonest cause is croup, a viral swelling below the vocal cords. Other causes are epiglottitis, a foreign body, allergic swelling, and narrowing of the trachea.",
+   "sentences": [
+    "Stridor means the upper airway is partly blocked.",
+    "The block can become complete.",
+    "So stridor is a medical emergency.",
+    "In children, the commonest cause is croup, a viral swelling below the vocal cords.",
+    "Other causes are epiglottitis, a foreign body, allergic swelling, and narrowing of the trachea."
+   ],
+   "sentences_easy": [
+    "Stridor means the upper airway is partly blocked.",
+    "The block can become complete.",
+    "So stridor is a medical emergency.",
+    "In children, the commonest cause is croup, a viral swelling below the vocal cords.",
+    "Other causes are epiglottitis, a foreign body, allergic swelling, and narrowing of the trachea."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen to inspiratory stridor again.",
+   "cue_easy": "Listen to inspiratory stridor again.",
+   "listen_for": "Harsh inspiratory sound from narrowed upper airway.",
+   "listen_for_easy": "Harsh inspiratory sound from narrowed upper airway.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs09/step_04_rs09_clip_02.mp4",
+    "dur": 14.04,
+    "peaks": "000010000000000000000000000000000000000003323333233332222222222232222227a9dcbceaeeiffffnmiiinnkgknltqnqkprmrpqtpmonqnshnnrpqrnkonnmjpnmklgkijklgeacc964444442222222332222222222446aacda98777677744776645446474544644446456644424444444444444444442442224222222332222222222222332222323889bfgfgcdddefkmghjlkpkmnhjlpnrtupqnqonmkstmqonpqmnosnkrrjigjhidgiebdce8acabb9784444222222222222223222222266776688bbba74456466646444464444444444442444444452444444422444444422442244222224444422222222222222322222888cjhcaaefegiiomgpjhkjkmqlsuqrqsqmroijilinnnkgkelmhrqoonsttqlooogmnmgnjigca9b844444242222222322222242222444667biceb7776876466647744665444446444444446454444644664444444444444424424422224242222243222223222232332222247aba8dfggegclkkoknnwuyxxutopwyzuquvwwusntuppmmnkmjomjifhkjjjigddbbdb7a7644444244444444422223222332232232442466789cbchccd9a778445646777644764444464444444644466424244444444442424224444444422222242242222222222222323222224666cdcc99a97b7b9eebhhbfilkjjklnpqnppsxspirsvqlmosqtroppjhlhgefdde9a97464444442424423222322222222442478ee9977776647476654664476647666456666766466644564666664464446464444544446444444244223332223332323321",
+    "markers": [],
+    "credit": "simtech",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Stridor or wheeze?",
+   "repeat": false,
+   "body": "Students often confuse stridor with wheeze. Use two questions. Where is it loudest? Stridor is loudest in the neck; wheeze is loudest in the chest. When is it heard? Stridor is mainly on inspiration; wheeze is mainly on expiration. If stridor is heard in both phases, the narrowing is severe or fixed.",
+   "body_easy": "Students often confuse stridor with wheeze. Use two questions. Where is it loudest? Stridor is loudest in the neck; wheeze is loudest in the chest. When is it heard? Stridor is mainly on inspiration; wheeze is mainly on expiration. If stridor is heard in both phases, the narrowing is severe or fixed.",
+   "sentences": [
+    "Students often confuse stridor with wheeze.",
+    "Use two questions.",
+    "Where is it loudest? Stridor is loudest in the neck; wheeze is loudest in the chest.",
+    "When is it heard? Stridor is mainly on inspiration; wheeze is mainly on expiration.",
+    "If stridor is heard in both phases, the narrowing is severe or fixed."
+   ],
+   "sentences_easy": [
+    "Students often confuse stridor with wheeze.",
+    "Use two questions.",
+    "Where is it loudest? Stridor is loudest in the neck; wheeze is loudest in the chest.",
+    "When is it heard? Stridor is mainly on inspiration; wheeze is mainly on expiration.",
+    "If stridor is heard in both phases, the narrowing is severe or fixed."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: stridor = harsh, loud, neck, inspiration. Upper airway block. Emergency.",
+   "body_easy": "Remember: stridor = harsh, loud, neck, inspiration. Upper airway block. Emergency.",
+   "sentences": [
+    "Remember: stridor = harsh, loud, neck, inspiration.",
+    "Upper airway block.",
+    "Emergency."
+   ],
+   "sentences_easy": [
+    "Remember: stridor = harsh, loud, neck, inspiration.",
+    "Upper airway block.",
+    "Emergency."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Stridor indicates narrowing of:",
+   "options": [
+    "Small bronchioles",
+    "Upper airway (larynx/trachea)",
+    "Alveoli",
+    "Pleura"
+   ],
+   "answer_index": 1,
+   "answer": "Upper airway (larynx/trachea)",
+   "explanation": "Upper airway obstruction causes stridor."
+  },
+  {
+   "question": "Stridor is usually loudest:",
+   "options": [
+    "At lung bases",
+    "Over the neck",
+    "Between shoulder blades",
+    "Over the heart"
+   ],
+   "answer_index": 1,
+   "answer": "Over the neck",
+   "explanation": "Loudest over trachea/larynx."
+  }
+ ]
+}

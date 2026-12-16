@@ -1,0 +1,211 @@
+{
+ "id": "rs07",
+ "code": "RS07",
+ "title": "Fine Crackles (Crepitations)",
+ "short": "FC",
+ "name": "Fine crackles",
+ "category": "abnormal (adventitious)",
+ "timing": "Late inspiration",
+ "pitch": "High, soft, very short pops",
+ "best_site": "Lung bases first; both sides in fibrosis and heart failure",
+ "causes": [
+  "Pulmonary fibrosis (Velcro crackles)",
+  "Early pulmonary oedema / heart failure",
+  "Pneumonia",
+  "Atelectasis"
+ ],
+ "compare_with": "Fine = small, high, Velcro-like. Coarse = bigger, low, bubbling.",
+ "key_points": [
+  "Short discontinuous pops = crepitations.",
+  "Fine: soft, high, Velcro-like.",
+  "Late inspiration, lung bases.",
+  "Fibrosis, early heart failure, pneumonia."
+ ],
+ "key_points_easy": [
+  "Short discontinuous pops = crepitations.",
+  "Fine: soft, high, Velcro-like.",
+  "Late inspiration, lung bases.",
+  "Fibrosis, early heart failure, pneumonia."
+ ],
+ "listen_for": "Small, soft, high pops, mostly late in inspiration.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What crackles are",
+   "repeat": false,
+   "body": "Crackles are short popping sounds. Doctors also call them crepitations or rales. They are discontinuous: pop, pop, pop, not one continuous sound. Most crackles are heard when breathing in. They happen when closed small airways suddenly snap open, or when air bubbles through fluid.",
+   "body_easy": "Crackles are short popping sounds. Doctors also call them crepitations or rales. They are discontinuous: pop, pop, pop, not one continuous sound. Most crackles are heard when breathing in. They happen when closed small airways suddenly snap open, or when air bubbles through fluid.",
+   "sentences": [
+    "Crackles are short popping sounds.",
+    "Doctors also call them crepitations or rales.",
+    "They are discontinuous: pop, pop, pop, not one continuous sound.",
+    "Most crackles are heard when breathing in.",
+    "They happen when closed small airways suddenly snap open, or when air bubbles through fluid."
+   ],
+   "sentences_easy": [
+    "Crackles are short popping sounds.",
+    "Doctors also call them crepitations or rales.",
+    "They are discontinuous: pop, pop, pop, not one continuous sound.",
+    "Most crackles are heard when breathing in.",
+    "They happen when closed small airways suddenly snap open, or when air bubbles through fluid."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to fine crackles.",
+   "cue_easy": "Now listen to fine crackles.",
+   "listen_for": "Small, soft, high pops, mostly late in inspiration.",
+   "listen_for_easy": "Small, soft, high pops, mostly late in inspiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs07/step_02_rs07_clip_01.mp4",
+    "dur": 10.05,
+    "peaks": "25789b899ba76867866577655678787766777664767757556676665657677887888aaabd9cccbedfdfcaccdbcffbfddhceddddbeddedledkgeheiimhdcghjeefjgecdkfdg9e9aalgdfjfc9bahebaaa8big9b97a85665665666555587b9766666676567574755546654756675656775665665555466567986565664556657665675566566765555676687685565656655656ac96564676658655685565646755656547665545758765565756658af9befehjgdgnikupqjitornjphotkiqmqshwgelzrsutmmfnkmoqrehirldejmhgdabbffe9dbcbaegfcbaa9a999bb9b9b89999gc8667555556556654645555557465458546665886876665786867998cbcddkgfceefdcbaddccffgchdcgdfdegcdeegfcjbdjhgihiijjccdgddbelgeeegfef9e88bjieghd88eahh7aa89bjdca77a64757656676656666666667766567567668675565786665589a855663665557655978997856676556577644667775676476665565677576564476656666765555567665765567667665546665466655566668ba755666655486a8cebeddjgegiokimb100",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Fine crackles",
+   "repeat": false,
+   "body": "Fine crackles are soft, high-pitched and very short. They sound like Velcro being pulled apart. They also sound like rubbing hair between your fingers near your ear. They come from the smallest airways and alveoli. They are usually heard late in inspiration, near the end of breathing in.",
+   "body_easy": "Fine crackles are soft, high-pitched and very short. They sound like Velcro being pulled apart. They also sound like rubbing hair between your fingers near your ear. They come from the smallest airways and alveoli. They are usually heard late in inspiration, near the end of breathing in.",
+   "sentences": [
+    "Fine crackles are soft, high-pitched and very short.",
+    "They sound like Velcro being pulled apart.",
+    "They also sound like rubbing hair between your fingers near your ear.",
+    "They come from the smallest airways and alveoli.",
+    "They are usually heard late in inspiration, near the end of breathing in."
+   ],
+   "sentences_easy": [
+    "Fine crackles are soft, high-pitched and very short.",
+    "They sound like Velcro being pulled apart.",
+    "They also sound like rubbing hair between your fingers near your ear.",
+    "They come from the smallest airways and alveoli.",
+    "They are usually heard late in inspiration, near the end of breathing in."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen to fine crackles in pulmonary oedema (fluid in the lungs).",
+   "cue_easy": "Listen to fine crackles in pulmonary oedema (fluid in the lungs).",
+   "listen_for": "Fine pops at the lung bases from fluid in alveoli.",
+   "listen_for_easy": "Fine pops at the lung bases from fluid in alveoli.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs07/step_04_rs07_clip_02.mp4",
+    "dur": 15,
+    "peaks": "0013444433343435544449fhnhjlnoovvutxtvspxuqswnwuwpvtjlqaaccjkjhgimiggolkqwvuskmnlsvvunrqusqorttloqmpurtkqmmidjfa654444444434434444454445cgonnppsvwwsqxrvztuvpvuquuvtuvtsg9bcecgkemgnihjkkiokruorqqonpmwvlkmtwpujortlumqxuupqqnlgbc544444444443444344434447dhjjlqplttvvstvwssqtusrmksumvuukmca9cghgdghijeeilnpiqopqpqpqnpkttmprrrrnriilolplorsppnqokb54443000000000000000000000000000000000014434433343445544449fknjjnnopvvuuxtvnpxqqswpwwspvtjlqaacckkghgjmfggolkqvtusimnlsvvrmrutsqlrutlqnmputtrqmmidjd6454344444434444444454446cjoopjpsvwussxsvzuvupvuruuvtvvtrg9bdedgkemgnjhjkkkonruqrqjoppuwvlmmuwpujortqunqxlupqnnlgbc544444444443444444444449djhjlqpltvtvstwrssqtusrkssumvuumk9a9cghgdghijeeimnpmqopqqqoqnpktshprrrqqriljolplortppqpjka54443000000000000000000000000000000000134434433443454544459fknjknmotvvuxwtvnpxmquwpwwsqvmjqda9cckjchimifgmokkwvmusimnosvvrrputsqlrutnqlmputnrommidjd6554344444444444444454447cjoopnpsvwurxxswzuvuvsuruvttvvtrgbadegkiemgnjhjkgonnruqrqjoppwuvlmlwnusnrtpurmqxlupqknkgcb544444444443444444444449djhlpqpltvsvsuwrsqtturrksumpvuumk7a8ehhggfhijehklnpmqopqqnppkpltspqrnrmrrhkjooplosnppqpjka54443000000000000000000000000000000000134443433443455444459gmnjlnlouvvsxwuvnpxmqwtwwwrqvijqaacbekjehimhc95",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Causes",
+   "repeat": false,
+   "body": "Fine crackles at both lung bases suggest pulmonary fibrosis, where the lung tissue becomes scarred and stiff. Fine crackles also occur in early heart failure, when fluid collects in the alveoli. This is pulmonary oedema. Other causes are pneumonia and atelectasis, where small areas of lung have collapsed.",
+   "body_easy": "Fine crackles at both lung bases suggest pulmonary fibrosis, where the lung tissue becomes scarred and stiff. Fine crackles also occur in early heart failure, when fluid collects in the alveoli. This is pulmonary oedema. Other causes are pneumonia and atelectasis, where small areas of lung have collapsed.",
+   "sentences": [
+    "Fine crackles at both lung bases suggest pulmonary fibrosis, where the lung tissue becomes scarred and stiff.",
+    "Fine crackles also occur in early heart failure, when fluid collects in the alveoli.",
+    "This is pulmonary oedema.",
+    "Other causes are pneumonia and atelectasis, where small areas of lung have collapsed."
+   ],
+   "sentences_easy": [
+    "Fine crackles at both lung bases suggest pulmonary fibrosis, where the lung tissue becomes scarred and stiff.",
+    "Fine crackles also occur in early heart failure, when fluid collects in the alveoli.",
+    "This is pulmonary oedema.",
+    "Other causes are pneumonia and atelectasis, where small areas of lung have collapsed."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Best-quality fine crackles example, left upper chest (manikin).",
+   "cue_easy": "Best-quality fine crackles example, left upper chest (manikin).",
+   "listen_for": "Soft, high, Velcro-like pops late in inspiration.",
+   "listen_for_easy": "Soft, high, Velcro-like pops late in inspiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs07/step_06_rs07_clip_03.mp4",
+    "dur": 15,
+    "peaks": "0035676566646667663434444554454444333323323322212232222222212223222223222222222211233333343445547665667877555667789889778879897988a9be9eebeegefdebfedaeckjecfghgec9d889mjeijbabdjig998888j9c75a8546565445564343345455645323333233422344477633443433442222345423323222442233332333434432322244343434664532323333233444333224454322333333233333333332355444233333334322233433444337769cebceejkhjloumzrvpkrnolijrquolxjpstxtdjszkrwonfjrntotqhhtogggijfidb9efgdbcdf9ddjceb8888cb9b9b9a898887666465554443322323332233331333323443443233243335556578687bc9cccddfcieebe9dccdihcgffdfebdfedhbdhfinfjjggjlknkdcfggefgmlhdggiffaae77iojdkhc98cjif58887cnbe85c854433332453233446654233333223222244223222444333223333332323334322344333443222222444354434423332333224433322333443322334433123333234422233244233454442232222432344323322333343148869ceceggifhgkutlztxrksnonhrrruqiylpstztfnxxjswpnfjqlustriisohghijgidc9ddhdcecebdchcec988aaabb8a9968788867545566433122333432245343332344323331222312233665658777bbcdbbbcbgdhddac8cadfhgbgdfdedbedddfbfgenifjggkgijmiddefeffenjiehfiffaff8aogjbjib7bciie7887bgmae85c7444332344565433334224444333344333343323323332355533232211243432323443233324323433333333343223212223454221244244533353322232233323477321",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "audio",
+   "title": "Listen 4",
+   "repeat": false,
+   "cue": "Another fine crackles example.",
+   "cue_easy": "Another fine crackles example.",
+   "listen_for": "Small fine pops; compare with coarse crackles in next lesson.",
+   "listen_for_easy": "Small fine pops; compare with coarse crackles in next lesson.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs07/step_07_rs07_clip_04.mp4",
+    "dur": 15,
+    "peaks": "01442433434343334542336454222235565333233444553576457466556543664786553663444334566997624355346775577457665796455555345777634554345556764775545542255545546787786779a9dbaebb97aca99a8ab98c8cdabb88c969a9968caaaba98cb778886756565674446677865644556646555545554432335433333244443324543433233544435634b84552332344545343455354455767455533657aa76555675667545765976889757a9965667dfb98677878768744978767555686624454685543644443aeb7334543334435635432243434423334432333233232232134233323345323442333444dgd55332222233334533333434332333345453885433343465332235348ca63321122223332323333321232423233323333544444545665667a87a9b7798886879996a78a79767a858a795897a99666966666666443455454444445456334443456554344454223342344323245442332333223332332222233222222343333333433333543345464444344655445554555445454666cdd9c7856868545655769765577565644495665654448ed64355884533442232224332223222223322232322232223222322333334222233234333322222222232333233233344243332323323223122222223323223223323533423232334323243333322334432444212433322433222223232222334444665775677b67a996698875968987a8a979767b87bb8758a9998766a667557663335443445476564444434444443343433332323344441221223323323233333211232322221123333235343333pzpg834434444331",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s08",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: fine crackles = soft, high, Velcro-like, late inspiration. Think fibrosis and early heart failure.",
+   "body_easy": "Remember: fine crackles = soft, high, Velcro-like, late inspiration. Think fibrosis and early heart failure.",
+   "sentences": [
+    "Remember: fine crackles = soft, high, Velcro-like, late inspiration.",
+    "Think fibrosis and early heart failure."
+   ],
+   "sentences_easy": [
+    "Remember: fine crackles = soft, high, Velcro-like, late inspiration.",
+    "Think fibrosis and early heart failure."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Fine crackles sound like:",
+   "options": [
+    "Snoring",
+    "Velcro being pulled apart",
+    "Musical whistling",
+    "Leather creaking"
+   ],
+   "answer_index": 1,
+   "answer": "Velcro being pulled apart",
+   "explanation": "Classic description of fine crackles."
+  },
+  {
+   "question": "Fine crackles at both bases suggest:",
+   "options": [
+    "Asthma",
+    "Pulmonary fibrosis or heart failure",
+    "Pneumothorax",
+    "Foreign body"
+   ],
+   "answer_index": 1,
+   "answer": "Pulmonary fibrosis or heart failure",
+   "explanation": "Bibasal fine crackles: fibrosis / pulmonary oedema."
+  }
+ ]
+}

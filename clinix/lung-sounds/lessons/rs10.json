@@ -1,0 +1,213 @@
+{
+ "id": "rs10",
+ "code": "RS10",
+ "title": "Pleural Friction Rub",
+ "short": "RUB",
+ "name": "Pleural rub",
+ "category": "abnormal (adventitious)",
+ "timing": "Both inspiration and expiration",
+ "pitch": "Creaking, grating, superficial",
+ "best_site": "Over inflamed pleura; often lower lateral chest",
+ "causes": [
+  "Pleurisy (pleuritis)",
+  "Pneumonia reaching pleura",
+  "Pulmonary embolism/infarction",
+  "Early pleural effusion"
+ ],
+ "compare_with": "Rub = creaking in both phases, stops when breath held. Crackles = pops, mainly inspiration.",
+ "key_points": [
+  "Creaking/grating, superficial.",
+  "Both inspiration and expiration.",
+  "Stops when breath is held.",
+  "Pleurisy; often with pleuritic pain."
+ ],
+ "key_points_easy": [
+  "Creaking/grating, superficial.",
+  "Both inspiration and expiration.",
+  "Stops when breath is held.",
+  "Pleurisy; often with pleuritic pain."
+ ],
+ "listen_for": "Creaking, grating sound in both breathing in and out.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "The pleura are two thin layers around the lung. Normally they slide over each other silently. When they are inflamed, they become rough. As they rub during breathing, they make a creaking, grating sound. It sounds like leather being bent, or walking on fresh snow. This is a pleural friction rub.",
+   "body_easy": "The pleura are two thin layers around the lung. Normally they slide over each other silently. When they are inflamed, they become rough. As they rub during breathing, they make a creaking, grating sound. It sounds like leather being bent, or walking on fresh snow. This is a pleural friction rub.",
+   "sentences": [
+    "The pleura are two thin layers around the lung.",
+    "Normally they slide over each other silently.",
+    "When they are inflamed, they become rough.",
+    "As they rub during breathing, they make a creaking, grating sound.",
+    "It sounds like leather being bent, or walking on fresh snow.",
+    "This is a pleural friction rub."
+   ],
+   "sentences_easy": [
+    "The pleura are two thin layers around the lung.",
+    "Normally they slide over each other silently.",
+    "When they are inflamed, they become rough.",
+    "As they rub during breathing, they make a creaking, grating sound.",
+    "It sounds like leather being bent, or walking on fresh snow.",
+    "This is a pleural friction rub."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to a pleural friction rub.",
+   "cue_easy": "Now listen to a pleural friction rub.",
+   "listen_for": "Creaking, grating sound in both breathing in and out.",
+   "listen_for_easy": "Creaking, grating sound in both breathing in and out.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs10/step_02_rs10_clip_01.mp4",
+    "dur": 10.43,
+    "peaks": "000000000000000000000000002232313355678a98ceccihfahenckcfpjqspmjouwholsrxrlqopmopbxxtvqrwzvnqttdqiqnjiojjukrgkkank6421111122357dfnjsumrknflkimgnpphkmnhocffealrfcgga9mheec565552122234221111000000000000000000000000000000000000000000000000022323223556688a8ce8ciigfheojkfgpnkspmmmuwfnmrsyrmqppmlpgwytvnrwzunrqtdripohjnjgpur9kjkin64211111224459fnksuqqkncllimgmepjkjngpkcfeairjfdga7mleaf565552222124321000000011000000000000000000000000000000000000011012233323555686a8aeacgigfghnlhkfpnesplmluwchorsytnoqplmpkextvmrwzuvnrtdqjnpfjnjjmuriiklen85211111223359fgnsuupqnmlkkmgnipjjjogoocfeadrnfcga7mlgde6564522222243211100000000000000000000000000000000000000000022323223556688a8ce8dhigfhfokkffpnksplmnuwfomrsyrmqpplmpgwxtvnrwzvnqqtdqiqohjnjhqur9kjkin64211111223459fnjsuqqknclkimgnfpjkjogojcfeairjfcga7mleae565552222224321111000000000000000000000000",
+    "markers": [],
+    "credit": "ems",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Key features",
+   "repeat": false,
+   "body": "A rub is heard in both inspiration and expiration, because the layers rub in both directions. It sounds close to the ear, superficial, as if just under the stethoscope. The patient often has sharp chest pain that is worse on breathing in. This pain is called pleuritic pain.",
+   "body_easy": "A rub is heard in both inspiration and expiration, because the layers rub in both directions. It sounds close to the ear, superficial, as if just under the stethoscope. The patient often has sharp chest pain that is worse on breathing in. This pain is called pleuritic pain.",
+   "sentences": [
+    "A rub is heard in both inspiration and expiration, because the layers rub in both directions.",
+    "It sounds close to the ear, superficial, as if just under the stethoscope.",
+    "The patient often has sharp chest pain that is worse on breathing in.",
+    "This pain is called pleuritic pain."
+   ],
+   "sentences_easy": [
+    "A rub is heard in both inspiration and expiration, because the layers rub in both directions.",
+    "It sounds close to the ear, superficial, as if just under the stethoscope.",
+    "The patient often has sharp chest pain that is worse on breathing in.",
+    "This pain is called pleuritic pain."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen again to the creaking quality.",
+   "cue_easy": "Listen again to the creaking quality.",
+   "listen_for": "Superficial creaking, like leather rubbing.",
+   "listen_for_easy": "Superficial creaking, like leather rubbing.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs10/step_04_rs10_clip_02.mp4",
+    "dur": 19.82,
+    "peaks": "0001000222222222121212222113499a9caca979baaa8b89aacbaa9aca9c99879abaaa8aabb699a88aaa9caaaa9bfdaaacceadfdabibelijfnfgkfehqgjonmiviupyllvoklndclkqimhb9cgmwqzjkkd8becabbaaa678869998b788797bb6b99a899b68889987a77a9d9jhhfnioflfmsphfmsnlgdbaa9dc8ecb9a99b8bb988bbbb989daaadeqgmlgdb8abc8999eaceabb99bbab9bha989b8aaa98ccbbc99bbba97acc9c8878ba769bb9997aba7998aa8bca9798abb9cba9bdccdbc7788d9adhdifbhsetlenqngmgnmefixqnhnhc99aca9aaa868ba9877a9aa88a9cb9cda9dba887bbecb88ebe977fgageipebb9a9a7ac8787fsqmrmfbdb7ba8aa9c89aaef8bebca876acdabab8caac89998cb79a88969888d99aaacb989c8cc98cbac9abb988bb78a9aa8887887779baab68876a98b8b9aa99cgbd9adbaca98addabd7dbc9ecbcaakeecjfcbokknqhgjtsocdfbmlhkefddcdaaeba8789b8bca99ab99b998b9bbccbddc9a9dcbfgccdohdcfie9aababaaa7adaeqlkfeb87bccc989898999ba68ba98ab9ba9dogifd899abaa7a9aa9a87676868a876b97786898677aa887cc9a88777767baa879bc888aca8798aad8ab8afeabdefhfbdffefdjjgfeecdeegghkgdifjqolthmsjdisrhgfdbd7ablhrjmmicabadda7dbabdcbab79aa9ba7ac99cbad88adcb9dehafcebdbcelgijgdabb9a788bb9dppm9aa8ab98a7ba9aadb8bbeb88babb889a8adjgge8a8469abcc9cdd9679b987a9a979b8896886969c88a9979898abb87788aa8999879a9bc898999898c9abbfebbfekedddeegcfef999eddecdkjfobpnfinlwkmhfddbgkcacadbcab8bb89bfdeebcdaa89998b7b7fajmb9ba9mhicjdcbb9a99987ab775875a98a78689aa879cdddg9c9a787979997888bb8a868a889eab9a9edc9aacaa9aeb9a9a78ab8a7a89cf99989b9acacc8a9bcaacd99887ab9aaaabdaa7aab96ab7df9cfffaedebekcedomhdgccfhmhckfknabklllgbca9799ba7777b89a88a77ab879cb7beaacb998758abdabbffaec9cbbb897a9689ghmkkbc969769b78a798b878b897a987cba9ccdbfb7a8abaa9dabca989a97899888ababcb9gd8ba8ab8bbcbc8b7bc88889698b9979856532111",
+    "markers": [],
+    "credit": "simtech",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "The breath-hold test",
+   "repeat": false,
+   "body": "Ask the patient to hold the breath. A pleural rub stops, because the layers stop moving. This separates a rub from a pericardial rub from the heart, which continues. Also remember: if pain and rub suddenly disappear, fluid may have collected between the layers. That is a pleural effusion separating the layers, not always improvement.",
+   "body_easy": "Ask the patient to hold the breath. A pleural rub stops, because the layers stop moving. This separates a rub from a pericardial rub from the heart, which continues. Also remember: if pain and rub suddenly disappear, fluid may have collected between the layers. That is a pleural effusion separating the layers, not always improvement.",
+   "sentences": [
+    "Ask the patient to hold the breath.",
+    "A pleural rub stops, because the layers stop moving.",
+    "This separates a rub from a pericardial rub from the heart, which continues.",
+    "Also remember: if pain and rub suddenly disappear, fluid may have collected between the layers.",
+    "That is a pleural effusion separating the layers, not always improvement."
+   ],
+   "sentences_easy": [
+    "Ask the patient to hold the breath.",
+    "A pleural rub stops, because the layers stop moving.",
+    "This separates a rub from a pericardial rub from the heart, which continues.",
+    "Also remember: if pain and rub suddenly disappear, fluid may have collected between the layers.",
+    "That is a pleural effusion separating the layers, not always improvement."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Best-quality pleural rub example, left upper chest (manikin).",
+   "cue_easy": "Best-quality pleural rub example, left upper chest (manikin).",
+   "listen_for": "Creaking in both inspiration and expiration.",
+   "listen_for_easy": "Creaking in both inspiration and expiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs10/step_06_rs10_clip_03.mp4",
+    "dur": 15,
+    "peaks": "029fqggejsgcjfdki9gj8477bbbb9adcff88778aaba99876aa5789db6ba8ffbjfbca8befbhfghb88fe9bb9a889a7hjiilhbnifjgfhjehkukhluqizkkrokmneiskflkfhlmjijihiigfgknkigfhnmddggbegfechgeb9aed99eb65b9b9a768bbe9aba98a8b9ad9cb899ed9887579ab9b998ccaea86a8dbcc49dacabab9879a879npzcigehgc9ac9c89c98ccc6dd7bdfedhfb7dh99ba5accc588ce8869ced9bffab6bcaa79877ge678cgd7889967787bb8a99a77798ad9c97a8798ca86a8886a998a9bbccbfegdljegdfllihgifjlihlqgcsjlitljetngidigkikjfgmkdlohherkkejb9cddcd8679cbb9abcdaab88eda8788878ge8aaacea87bb7c87a8a8878afe9cde798bb88dde89babfc8856kkddaagedcesnjmqjlviitjlegiknjeilfiojhglnkghjjjjkiggfedcjifhhdcbhhhdba8eigb866ee87bbabd9dcaadc7aaaac9b9ac8acc78d8cc98869acb99997cbdfd6b99adcaca8e957dad8a9ddb8bccc88888behij7878868cjmf78877afiig9ge78b8687b88bfcaed8a9b7adfd7baaadb998566aeee7a7a8697876478959b9857988bcdbffb8c7b9a798769ce9e9ccfhefijfggfgddljkmllhlkihrpliqkhhrimfrmfjdggnngkkhohflmhheohcbjcehgfhheeadg9cba879a9758ab8575bfc8b8898bcaa76cd7ab7ab97cd7aba8b8eeeaaedabb88cdbedfd97ljkdebbecbdiwniotnvokjvmhimojikhekhojkmmkhfenjinljhfjkkiceegefdcffifdbdabb79aebhgeebcb9effdaagljc6ab85699a99855989b9b8a7ac9569ab65ceb8458fgc776569dc9gea88bb9dhmjc66879994887c88dgecb8bbcbb9aefdd66bcec7edbcdaaeaopkd6787cacd9977kigd",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "audio",
+   "title": "Listen 4",
+   "repeat": false,
+   "cue": "Another pleural rub example.",
+   "cue_easy": "Another pleural rub example.",
+   "listen_for": "Superficial grating, like leather rubbing.",
+   "listen_for_easy": "Superficial grating, like leather rubbing.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs10/step_07_rs10_clip_04.mp4",
+    "dur": 15,
+    "peaks": "01344332333325423332223332332434345522334333332323222337ldcc9cageeixmljvliwlllwllkinlllkkljklkilinjhmlhmjlkjigfgeghjhffdcddbcc99674442442233334331333332223543446423343323222223222223333333223232233344333422232222333243422333222222322223322222233234343222332222233223312224443322233233333332332233344222322222333223322223333532334333322243669997bcbdghdgehkghjkfjgijimmjfjwjdwkggrljhrofhdjkojhgijphhhqgifnqedhba887aa5423344442333322214322223333223343322332222223233232322222234255333544333332247mcdebdggdekxnljwmjzcmyrnlmimnklmllmmmmimlpkjnnhmlniihjgiffhjhffdeegbcc98bc8565133354433333343222332322332224444433333332244334344344344333223322323432222212333222222233333222222222322222223222223333233233232322356bc7443333223333322321221233432232332232222222112223223222322222222345688779bacegefdfjfgjjijghkkmnifjvkeulhhrkkislhhdikmjhhilrhhhpfienoc9ga8866bb452332122222222223332233222244233332332322222312223222233222322222222223233556bjdccacgfddjykmkvjqvljtoiejijilhjiijikifkkkfhkgfkljhhfgeheeehfdecb9baa8766633322122224322222222445553332332222212122212122222222222122212232333333322112221222322232222222222222322222212222212222322322211222222334122222222222122221222222222221212222333222212221222222222111",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s08",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: pleural rub = creaking, both phases, stops on breath-holding. Think pleurisy.",
+   "body_easy": "Remember: pleural rub = creaking, both phases, stops on breath-holding. Think pleurisy.",
+   "sentences": [
+    "Remember: pleural rub = creaking, both phases, stops on breath-holding.",
+    "Think pleurisy."
+   ],
+   "sentences_easy": [
+    "Remember: pleural rub = creaking, both phases, stops on breath-holding.",
+    "Think pleurisy."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Pleural rub is heard:",
+   "options": [
+    "Only inspiration",
+    "Only expiration",
+    "Both phases",
+    "Only when speaking"
+   ],
+   "answer_index": 2,
+   "answer": "Both phases",
+   "explanation": "Layers rub in both directions."
+  },
+  {
+   "question": "Pleural rub stops when:",
+   "options": [
+    "Patient coughs",
+    "Patient holds breath",
+    "Patient speaks",
+    "Patient lies flat"
+   ],
+   "answer_index": 1,
+   "answer": "Patient holds breath",
+   "explanation": "No movement, no friction sound."
+  }
+ ]
+}

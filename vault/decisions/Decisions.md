@@ -13119,3 +13119,10 @@ its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps 
 the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
 are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
 not measured.
+
+## 2026-12-16 - CliniX Heart sounds and Lung sounds courses (owner: "build the best interactive heart sounds learning", "For respiratory sounds")
+One engine (clinix-sounds.js) for both, so they look and work the same; the old Sound lab is kept. Clips are AAC in .mp4 because the signed
+media route signs only mp4 among audio-capable types; streamed from R2 for signed-in users like photos, not bundled. No automatic S1 / S2
+labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
+sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
+Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.

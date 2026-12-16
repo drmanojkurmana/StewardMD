@@ -139,7 +139,7 @@ jobs:
   # harnesses caught it immediately (29 failures), so they run on every PR.
   clinix-ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -158,6 +158,16 @@ jobs:
         with:
           name: clinix-habit-screens
           path: test-artifacts/clinix-habit/
+          if-no-files-found: ignore
+      # CliniX Heart sounds and Lung sounds: every screen of both courses, a real clip playing, layout on 320 / 390 / 430 px
+      # and iPad, light and dark.
+      - name: CliniX heart and lung sounds harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-sounds-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinix-sounds-screens
+          path: test-artifacts/clinix-sounds/
           if-no-files-found: ignore
       # Lazy boot (default ON for phones): every module opens on demand with 0 uncaught errors.
       - name: Lazy boot UI harness

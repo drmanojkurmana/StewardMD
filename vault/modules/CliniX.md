@@ -419,3 +419,29 @@ Keep going section and PrepNucleus rows are gone; nothing else changes.
 - Tests: test/clinix-bridge.test.mjs, test/clinix-habit.test.mjs; real browser: test/run-clinix-habit-ui.mjs (CI clinix-ui job, 23 checks
   green on 2026-12-16).
 - Not done: prep-nudges.js streak nudges still look only at PrepNucleus days; PrepNucleus and CliniX reminders are separate.
+
+## Heart sounds and Lung sounds courses (2026-12-16, owner: "the heart sounds module is so boring ... build the best interactive heart sounds learning", then "For respiratory sounds")
+Built from the owner's two recorded packs (zips). Flags (clinix-flags.js, default ON): `smd_clinix_heartsounds` (`?clinixheart=`),
+`smd_clinix_lungsounds` (`?clinixlung=`). Off = that row on CliniX home ("Learn to listen") is hidden. The old Sound lab stays as it was.
+- ONE engine for both: `clinix-sounds.js` (`SMD_CLINIX_SOUNDS`, lazy, in clinix.js SCRIPTS before clinix-screens.js) + `clinix-sounds.css`
+  (classes `cxhs-*`, injected on first render). COURSES config per course: screen prefix (hs / rs), store key (`smd_clinix_hs_v1`,
+  `smd_clinix_rs_v1`, wiped on sign-out), lesson groups, drill pool, timing answers (`whenOf`), compare pairs, PrepNucleus topic per lesson.
+  Screens `hs hsl hsd hsc hsg` / `rs rsl rsd rsc rsg` (home, lesson, drill, compare, glossary) are routed by clinix-screens.js (`sndCtx()`);
+  buttons are `data-act="cx-snd-*"`.
+- Lesson = the pack's steps: read, then hear the clip it describes. Player: a live trace (last 4 s heart / 6 s lung, 0.2 s grid) and the whole
+  clip below (tap to jump), Slow (0.75x, pitch kept) and Repeat. Then "What to remember", facts, a drawing of one heartbeat or one breath
+  with where the sound falls, a where-to-listen map, and the pack MCQs. hs09 / rs13 are the listening tests (choices, answer + why).
+  Drills: Name the sound, Time the sound (systole / early / late diastole; breathing in / out / both). Spaced review 1/3/7/14/30.
+- Data: `tools/clinix-heart-pack.mjs` and `tools/clinix-lung-pack.mjs` turn the unpacked zips into `clinix/heart-sounds/` and
+  `clinix/lung-sounds/` (index.json, lessons/*.json, audio/<lesson>/*.mp4). Audio is mono AAC in an .mp4 container (40k / 48k, 22.05 kHz):
+  the signed-URL route only signs webp|svg|png|jpg|mp4. Peaks 80 a second, base-36. Heart 79 clips 8.8 MB, lung 37 clips 3.2 MB.
+- Hosting: like the other app media. `remote-media.js` BUNDLE_PREFIXES, `APP_RE` in functions/api/prep/bank/[[path]].js,
+  `tools/upload-app-media.mjs` SOURCES; `build-www.sh` drops both audio folders when SMD_REMOTE_MEDIA=1. So R2 upload must come
+  BEFORE any OTA built that way, or the clips will not play.
+- Credits: lung clips carry `credit` (index.json `credits`); shown behind the small "Sound attribution and license" line (smd-attrib.js `audio:1`).
+  Heart pack names no source, so no line. Licences: HLS-CMDS CC BY 4.0 and SimTech are fine; MEDiscuss (13 clips) and EMSUK (2) say
+  "confirm permission before commercial release"; 3 Wikimedia clips have no author recorded. Owner to decide before paid release.
+- Not auto-labelled: S1 / S2 detection was tried and was not reliable; markers come from the pack (relabelled where the pack's label misled).
+  The heart pack has no hs01 (normal heart sounds); owner said go ahead without it.
+- Tests: test/clinix-sounds.test.mjs (packs, helpers, every screen and button through render/act); real browser: test/run-clinix-sounds-ui.mjs
+  (CI clinix-ui job; layout at 320 / 390 / 430 / 820, light and dark; screenshots artifact clinix-sounds-screens).

@@ -1,0 +1,630 @@
+{
+ "v": 1,
+ "built": "2026-12-16",
+ "lessons": [
+  {
+   "id": "hs02",
+   "code": "HS02",
+   "title": "Mitral Regurgitation",
+   "short": "MR",
+   "category": "Systolic murmur",
+   "timing": "Holosystolic (pansystolic): S1 to S2",
+   "best_site": "Cardiac apex",
+   "listen_for": "A constant blowing murmur filling all of systole, from S1 to S2, with no gap.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 4
+  },
+  {
+   "id": "hs03",
+   "code": "HS03",
+   "title": "Aortic Stenosis",
+   "short": "AS",
+   "category": "Systolic murmur",
+   "timing": "Systolic ejection, ends before A2",
+   "best_site": "Second right intercostal space",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 5
+  },
+  {
+   "id": "hs04",
+   "code": "HS04",
+   "title": "Innocent Systolic Murmur",
+   "short": "Innocent",
+   "category": "Systolic murmur",
+   "timing": "Systolic, peaks early in systole",
+   "best_site": "Second right intercostal space (sometimes second left) in adults",
+   "listen_for": "A soft systolic murmur that peaks early in systole, then fades.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 5
+  },
+  {
+   "id": "hs05",
+   "code": "HS05",
+   "title": "Aortic Regurgitation",
+   "short": "AR",
+   "category": "Diastolic murmur",
+   "timing": "Early diastolic, decrescendo",
+   "best_site": "Third or fourth left intercostal space",
+   "listen_for": "A high-pitched blowing murmur starting right after S2 and fading through diastole.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 4
+  },
+  {
+   "id": "hs06",
+   "code": "HS06",
+   "title": "Mitral Stenosis",
+   "short": "MS",
+   "category": "Diastolic murmur",
+   "timing": "Diastolic, after an opening snap",
+   "best_site": "Cardiac apex",
+   "listen_for": "A low rumbling diastolic murmur at the apex, often preceded by a sharp opening snap after S2.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 4
+  },
+  {
+   "id": "hs07",
+   "code": "HS07",
+   "title": "Fourth Heart Sound (S4)",
+   "short": "S4",
+   "category": "Extra heart sound",
+   "timing": "Late diastole, shortly before S1",
+   "best_site": "Cardiac apex / point of maximum impulse",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "core": 12,
+   "full": 24,
+   "clips": 6,
+   "quiz": 3,
+   "mins": 4
+  },
+  {
+   "id": "hs08",
+   "code": "HS08",
+   "title": "Third Heart Sound (S3)",
+   "short": "S3",
+   "category": "Extra heart sound",
+   "timing": "Early diastole, shortly after S2",
+   "best_site": "Cardiac apex",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "core": 11,
+   "full": 21,
+   "clips": 5,
+   "quiz": 3,
+   "mins": 4
+  },
+  {
+   "id": "hs09",
+   "code": "HS09",
+   "title": "Review Session: Identify the Sound",
+   "short": "Review",
+   "category": "Quiz",
+   "timing": "Mixed",
+   "best_site": "Given per question",
+   "listen_for": "Identify the sound before revealing the answer.",
+   "core": 16,
+   "full": 16,
+   "clips": 7,
+   "quiz": 0,
+   "mins": 5
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Systole",
+   "meaning": "When the heart squeezes and pushes blood out. Between S1 and S2."
+  },
+  {
+   "term": "Diastole",
+   "meaning": "When the heart relaxes and fills with blood. Between S2 and the next S1."
+  },
+  {
+   "term": "S1 / S2",
+   "meaning": "The first and second normal heart sounds: lub-dub."
+  },
+  {
+   "term": "Murmur",
+   "meaning": "An extra sound made by turbulent (rough, fast) blood flow."
+  },
+  {
+   "term": "Apex",
+   "meaning": "The tip of the heart, on the left side of the chest."
+  },
+  {
+   "term": "Intercostal space",
+   "meaning": "The space between two ribs. Used to say where to put the stethoscope."
+  },
+  {
+   "term": "Stenosis",
+   "meaning": "A valve is narrow, so blood finds it hard to pass."
+  },
+  {
+   "term": "Regurgitation",
+   "meaning": "A valve does not close fully, so blood leaks backward."
+  },
+  {
+   "term": "Holosystolic",
+   "meaning": "Lasting through all of systole, from S1 to S2."
+  },
+  {
+   "term": "Decrescendo",
+   "meaning": "Starts loud, then slowly becomes softer."
+  },
+  {
+   "term": "Diamond-shaped",
+   "meaning": "Starts soft, becomes loud, then soft again. Also called crescendo-decrescendo."
+  },
+  {
+   "term": "Plateau-shaped",
+   "meaning": "Stays at the same loudness from start to end."
+  },
+  {
+   "term": "Pressure gradient",
+   "meaning": "The difference in pressure between two places. Bigger difference = faster flow."
+  },
+  {
+   "term": "Carotid upstroke",
+   "meaning": "The rise of the pulse in the neck artery. Slow rise suggests aortic stenosis."
+  },
+  {
+   "term": "Pulse pressure",
+   "meaning": "Systolic pressure minus diastolic pressure."
+  },
+  {
+   "term": "Ejection fraction",
+   "meaning": "The percentage of blood in the ventricle pushed out with each beat."
+  },
+  {
+   "term": "Compliance",
+   "meaning": "How easily the ventricle stretches to fill. Low compliance = stiff ventricle."
+  },
+  {
+   "term": "Opening snap",
+   "meaning": "A short sharp sound when a thick, stiff mitral valve opens, soon after S2."
+  },
+  {
+   "term": "Gallop",
+   "meaning": "Three heart sounds in a row, like a horse galloping. S3 gallop or S4 gallop."
+  },
+  {
+   "term": "Bell of stethoscope",
+   "meaning": "The small side, held lightly. Best for low-pitched sounds like S3, S4 and mitral stenosis."
+  },
+  {
+   "term": "Left lateral position",
+   "meaning": "Patient lying on the left side. Brings the heart closer to the chest wall."
+  },
+  {
+   "term": "Axilla",
+   "meaning": "The armpit. The mitral regurgitation murmur usually travels there."
+  },
+  {
+   "term": "Handgrip maneuver",
+   "meaning": "Patient squeezes both fists tightly. Makes MR and AR louder; innocent murmur does not change."
+  }
+ ],
+ "clips": [
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_02_hs02_clip_01.mp4",
+   "dur": 23.25,
+   "step": "hs02_step_02"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_04_hs02_clip_02.mp4",
+   "dur": 23.76,
+   "step": "hs02_step_04"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_06_hs02_clip_03.mp4",
+   "dur": 23.38,
+   "step": "hs02_step_06"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_08_hs02_clip_04.mp4",
+   "dur": 23.36,
+   "step": "hs02_step_08"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_10_hs02_clip_05.mp4",
+   "dur": 25.34,
+   "step": "hs02_step_10"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_13_hs02_clip_06.mp4",
+   "dur": 23.43,
+   "step": "hs02_step_13"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_15_hs02_clip_07.mp4",
+   "dur": 23.72,
+   "step": "hs02_step_15"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_17_hs02_clip_08.mp4",
+   "dur": 23.38,
+   "step": "hs02_step_17"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_19_hs02_clip_09.mp4",
+   "dur": 23.8,
+   "step": "hs02_step_19"
+  },
+  {
+   "lesson": "hs02",
+   "src": "clinix/heart-sounds/audio/hs02/step_21_hs02_clip_10.mp4",
+   "dur": 23.93,
+   "step": "hs02_step_21"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_02_hs03_clip_01.mp4",
+   "dur": 24.03,
+   "step": "hs03_step_02"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_04_hs03_clip_02.mp4",
+   "dur": 24.18,
+   "step": "hs03_step_04"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_06_hs03_clip_03.mp4",
+   "dur": 23.38,
+   "step": "hs03_step_06"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_08_hs03_clip_04.mp4",
+   "dur": 24.58,
+   "step": "hs03_step_08"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_10_hs03_clip_05.mp4",
+   "dur": 24.18,
+   "step": "hs03_step_10"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_13_hs03_clip_06.mp4",
+   "dur": 24.08,
+   "step": "hs03_step_13"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_15_hs03_clip_07.mp4",
+   "dur": 24.13,
+   "step": "hs03_step_15"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_17_hs03_clip_08.mp4",
+   "dur": 23.85,
+   "step": "hs03_step_17"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_19_hs03_clip_09.mp4",
+   "dur": 24.98,
+   "step": "hs03_step_19"
+  },
+  {
+   "lesson": "hs03",
+   "src": "clinix/heart-sounds/audio/hs03/step_21_hs03_clip_10.mp4",
+   "dur": 24.13,
+   "step": "hs03_step_21"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_02_hs04_clip_01.mp4",
+   "dur": 22.7,
+   "step": "hs04_step_02"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_04_hs04_clip_02.mp4",
+   "dur": 23.88,
+   "step": "hs04_step_04"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_06_hs04_clip_03.mp4",
+   "dur": 24.22,
+   "step": "hs04_step_06"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_10_hs04_clip_05.mp4",
+   "dur": 23.43,
+   "step": "hs04_step_10"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_13_hs04_clip_06.mp4",
+   "dur": 22.88,
+   "step": "hs04_step_13"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_15_hs04_clip_07.mp4",
+   "dur": 23.88,
+   "step": "hs04_step_15"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_17_hs04_clip_08.mp4",
+   "dur": 25.4,
+   "step": "hs04_step_17"
+  },
+  {
+   "lesson": "hs04",
+   "src": "clinix/heart-sounds/audio/hs04/step_21_hs04_clip_10.mp4",
+   "dur": 23.43,
+   "step": "hs04_step_21"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_02_hs05_clip_01.mp4",
+   "dur": 22.83,
+   "step": "hs05_step_02"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_04_hs05_clip_02.mp4",
+   "dur": 23.93,
+   "step": "hs05_step_04"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_06_hs05_clip_03.mp4",
+   "dur": 23.17,
+   "step": "hs05_step_06"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_08_hs05_clip_04.mp4",
+   "dur": 23.94,
+   "step": "hs05_step_08"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_10_hs05_clip_05.mp4",
+   "dur": 23.45,
+   "step": "hs05_step_10"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_13_hs05_clip_06.mp4",
+   "dur": 22.89,
+   "step": "hs05_step_13"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_15_hs05_clip_07.mp4",
+   "dur": 23,
+   "step": "hs05_step_15"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_17_hs05_clip_08.mp4",
+   "dur": 23.21,
+   "step": "hs05_step_17"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_19_hs05_clip_09.mp4",
+   "dur": 23.98,
+   "step": "hs05_step_19"
+  },
+  {
+   "lesson": "hs05",
+   "src": "clinix/heart-sounds/audio/hs05/step_21_hs05_clip_10.mp4",
+   "dur": 23.73,
+   "step": "hs05_step_21"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_02_hs06_clip_01.mp4",
+   "dur": 21.05,
+   "step": "hs06_step_02"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_06_hs06_clip_03.mp4",
+   "dur": 27.66,
+   "step": "hs06_step_06"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_08_hs06_clip_04.mp4",
+   "dur": 22.38,
+   "step": "hs06_step_08"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_10_hs06_clip_05.mp4",
+   "dur": 21.56,
+   "step": "hs06_step_10"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_13_hs06_clip_06.mp4",
+   "dur": 21.21,
+   "step": "hs06_step_13"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_17_hs06_clip_08.mp4",
+   "dur": 27.77,
+   "step": "hs06_step_17"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_19_hs06_clip_09.mp4",
+   "dur": 22.38,
+   "step": "hs06_step_19"
+  },
+  {
+   "lesson": "hs06",
+   "src": "clinix/heart-sounds/audio/hs06/step_21_hs06_clip_10.mp4",
+   "dur": 21.61,
+   "step": "hs06_step_21"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_02_hs07_clip_01.mp4",
+   "dur": 16.93,
+   "step": "hs07_step_02"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_04_hs07_clip_02.mp4",
+   "dur": 16.73,
+   "step": "hs07_step_04"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_06_hs07_clip_03.mp4",
+   "dur": 16.35,
+   "step": "hs07_step_06"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_08_hs07_clip_04.mp4",
+   "dur": 16.58,
+   "step": "hs07_step_08"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_10_hs07_clip_05.mp4",
+   "dur": 16.35,
+   "step": "hs07_step_10"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_12_hs07_clip_06.mp4",
+   "dur": 16.98,
+   "step": "hs07_step_12"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_14_hs07_clip_07.mp4",
+   "dur": 16.78,
+   "step": "hs07_step_14"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_16_hs07_clip_08.mp4",
+   "dur": 16.68,
+   "step": "hs07_step_16"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_18_hs07_clip_09.mp4",
+   "dur": 16.35,
+   "step": "hs07_step_18"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_20_hs07_clip_10.mp4",
+   "dur": 16.58,
+   "step": "hs07_step_20"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_22_hs07_clip_11.mp4",
+   "dur": 16.25,
+   "step": "hs07_step_22"
+  },
+  {
+   "lesson": "hs07",
+   "src": "clinix/heart-sounds/audio/hs07/step_24_hs07_clip_12.mp4",
+   "dur": 17.03,
+   "step": "hs07_step_24"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_02_hs08_clip_01.mp4",
+   "dur": 18.94,
+   "step": "hs08_step_02"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_04_hs08_clip_02.mp4",
+   "dur": 19.48,
+   "step": "hs08_step_04"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_06_hs08_clip_03.mp4",
+   "dur": 19.3,
+   "step": "hs08_step_06"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_08_hs08_clip_04.mp4",
+   "dur": 19.4,
+   "step": "hs08_step_08"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_10_hs08_clip_05.mp4",
+   "dur": 19.23,
+   "step": "hs08_step_10"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_13_hs08_clip_06.mp4",
+   "dur": 18.88,
+   "step": "hs08_step_13"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_15_hs08_clip_07.mp4",
+   "dur": 19.53,
+   "step": "hs08_step_15"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_17_hs08_clip_08.mp4",
+   "dur": 19.25,
+   "step": "hs08_step_17"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_19_hs08_clip_09.mp4",
+   "dur": 19.48,
+   "step": "hs08_step_19"
+  },
+  {
+   "lesson": "hs08",
+   "src": "clinix/heart-sounds/audio/hs08/step_21_hs08_clip_10.mp4",
+   "dur": 19.28,
+   "step": "hs08_step_21"
+  }
+ ]
+}

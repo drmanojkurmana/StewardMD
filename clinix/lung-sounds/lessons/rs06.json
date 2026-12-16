@@ -1,0 +1,207 @@
+{
+ "id": "rs06",
+ "code": "RS06",
+ "title": "Rhonchi",
+ "short": "RHO",
+ "name": "Rhonchi",
+ "category": "abnormal (adventitious)",
+ "timing": "Inspiration and expiration",
+ "pitch": "Low, coarse, snoring/rattling",
+ "best_site": "Over larger airways; often widespread",
+ "causes": [
+  "Bronchitis",
+  "Secretions (mucus) in larger airways",
+  "Pneumonia",
+  "COPD"
+ ],
+ "compare_with": "Rhonchi = low snoring. Wheeze = high whistling. Rhonchi often change or clear after coughing.",
+ "key_points": [
+  "Low-pitched, coarse, snoring.",
+  "Mucus in larger airways.",
+  "Often change/clear after cough.",
+  "Bronchitis, COPD, pneumonia."
+ ],
+ "key_points_easy": [
+  "Low-pitched, coarse, snoring.",
+  "Mucus in larger airways.",
+  "Often change/clear after cough.",
+  "Bronchitis, COPD, pneumonia."
+ ],
+ "listen_for": "Low, coarse, snoring-like sound in both phases.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Rhonchi are low-pitched, continuous sounds. They sound coarse, like snoring or rattling. They come from the larger airways. Mucus or secretions partly block the airway, and air bubbling past makes the sound vibrate.",
+   "body_easy": "Rhonchi are low-pitched, continuous sounds. They sound coarse, like snoring or rattling. They come from the larger airways. Mucus or secretions partly block the airway, and air bubbling past makes the sound vibrate.",
+   "sentences": [
+    "Rhonchi are low-pitched, continuous sounds.",
+    "They sound coarse, like snoring or rattling.",
+    "They come from the larger airways.",
+    "Mucus or secretions partly block the airway, and air bubbling past makes the sound vibrate."
+   ],
+   "sentences_easy": [
+    "Rhonchi are low-pitched, continuous sounds.",
+    "They sound coarse, like snoring or rattling.",
+    "They come from the larger airways.",
+    "Mucus or secretions partly block the airway, and air bubbling past makes the sound vibrate."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to rhonchi.",
+   "cue_easy": "Now listen to rhonchi.",
+   "listen_for": "Low, coarse, snoring-like sound in both phases.",
+   "listen_for_easy": "Low, coarse, snoring-like sound in both phases.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs06/step_02_rs06_clip_01.mp4",
+    "dur": 14.3,
+    "peaks": "0000000000000000000000000000000011111122333443334455658c7ab9agfkgmgohhggegf9dbljibfiiiddefwtncjghgfdegeheeckngchigkpacic876746653555abcciejcefb9dccc87666665ddjcggceda9jmadfdge9hhbdefchgfaaa9a77baefkddefcd7beaa87fhdee87bdccbaceddadc68egce888baghcefgc9a99bcdd799a786997686ab8569c8chccdcba89897acc98666889ca79b886778798675579abcac9786845776885677555655677488756756589b9575875756576443455534544445489967b76bbdcaecaccjokeciqhjhjrgqpoozvmlmngdklkogjiokppmgphjdfgkkqochhihnlmrshhbc8b986654446deecdffdchaa87565548cilljhdclfeikhjcaimmppijlhkhgkblldijdf9bgjffe9bhlhfdada9aaed78cc8a99674868899dfda9cebb88f8dc9cg88986888c798788a88cd868b9979acdca777a768888a7a98acc668598687986898a9895cd67a87989865758767558996647887aa69757877767878979788964665445554454455455543543434444444434223343233344436a7a8a99felglnjnjgeheafgaebjlkcffjjideeguxqkejfhhfdfhdheecckneghjgfoecfi88677553435449aabhdhdcea9cebc97766555ddjfgggbdaahmbdedfe9fhfadfchhfdaaaa77acbfldeef9c6beba77ehbfda69dc6ba9cebdad68egcc886c9dgaeehd9b899dad79aa7879986997c9558b8bgbcdcb789896cab9654887b97a8676566575543476877655452443453433323323332432332223431222121111111111100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "ems",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "The cough test",
+   "repeat": false,
+   "body": "Rhonchi often change after the patient coughs. Coughing moves the mucus, so the sound may clear or move to another place. This helps you separate rhonchi from wheeze. Wheeze does not clear with coughing, because the airway itself is narrow.",
+   "body_easy": "Rhonchi often change after the patient coughs. Coughing moves the mucus, so the sound may clear or move to another place. This helps you separate rhonchi from wheeze. Wheeze does not clear with coughing, because the airway itself is narrow.",
+   "sentences": [
+    "Rhonchi often change after the patient coughs.",
+    "Coughing moves the mucus, so the sound may clear or move to another place.",
+    "This helps you separate rhonchi from wheeze.",
+    "Wheeze does not clear with coughing, because the airway itself is narrow."
+   ],
+   "sentences_easy": [
+    "Rhonchi often change after the patient coughs.",
+    "Coughing moves the mucus, so the sound may clear or move to another place.",
+    "This helps you separate rhonchi from wheeze.",
+    "Wheeze does not clear with coughing, because the airway itself is narrow."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Listen again, manikin example.",
+   "cue_easy": "Listen again, manikin example.",
+   "listen_for": "Low rattling sound, different from high musical wheeze.",
+   "listen_for_easy": "Low rattling sound, different from high musical wheeze.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs06/step_04_rs06_clip_02.mp4",
+    "dur": 10.05,
+    "peaks": "25aabbdacbbdaaceba9cbabcdb8cba9accb99aba89b98a898a8a99a99a9a988a8779778556565554552343423433343434433444533343443333524333344334533554444454434435354444444333334343334335443443343543433344444433335444334443343445444432335434334554343343523443354444433467869ababdebcdiffjgkihkikjmkijlmfeiliikimjhmghfkjniegkhhilmiimlehlihlimhikgghjikidhjffhdhfcedabacaaba889777665433433434343334445436423334244354444333446566477887b9898aab8979b99b89abacbb9abbbbabbccb9daba9bbabbdd9bb89acccaaab99aa9acca7b8aaa9bb8a9998a887766656556556644433343433344433454454334334344344543433434433n9544664446555666524656664534443554335434555f446566545654a4445z97ncc646444453443344454444b53465433555435343333543456576456i655466777a9bcbdcaefffhghfghgjilegchecceghgebacbcadgdccbdddccfbdbcebbdeccgbcdacbcccdaabbbabda9988888978876646565441000",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Causes",
+   "repeat": false,
+   "body": "The commonest cause is bronchitis, where the airways make extra mucus. Rhonchi also occur in COPD and pneumonia. If rhonchi are heard in one place only and do not clear, think of a blocked airway in that area.",
+   "body_easy": "The commonest cause is bronchitis, where the airways make extra mucus. Rhonchi also occur in COPD and pneumonia. If rhonchi are heard in one place only and do not clear, think of a blocked airway in that area.",
+   "sentences": [
+    "The commonest cause is bronchitis, where the airways make extra mucus.",
+    "Rhonchi also occur in COPD and pneumonia.",
+    "If rhonchi are heard in one place only and do not clear, think of a blocked airway in that area."
+   ],
+   "sentences_easy": [
+    "The commonest cause is bronchitis, where the airways make extra mucus.",
+    "Rhonchi also occur in COPD and pneumonia.",
+    "If rhonchi are heard in one place only and do not clear, think of a blocked airway in that area."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Best-quality rhonchi example, left upper chest (manikin).",
+   "cue_easy": "Best-quality rhonchi example, left upper chest (manikin).",
+   "listen_for": "Low, coarse, snoring sound.",
+   "listen_for_easy": "Low, coarse, snoring sound.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs06/step_06_rs06_clip_03.mp4",
+    "dur": 15,
+    "peaks": "02aadcabedcabbabefgfdgjiccfheeddfegiffefgefggfgedffcccdccfccccfcb6889979bddca99ba8647a987fea86989acdc87degea5bda9865877678baa8dc8ab8abbc8968a9567aa9ca897884567958a98799a98a667778a95665588fd958bea849866567666baddaa9aggc99befac9889a978876537856697b99d8cicdgeheekjljeiigjoemnkpiihggdijlmigkjlnekfklkheeghgjeneghgehkgigcmegpifiggiggfhiffgigijfbbfcdgffcbea9cbb7bca6568ddceab955987a97bed9c99dhie589987bcdiigllhceededfhfkfkkfiifeejgjghiigiiimmgigiglggjlhchhhfehjfgjffeighjhdehjijhggfjigfgijglleejdfejkhedcbffbaa7aacdadfc79b9ab8777967a9ca8767ced98acjid7aaaadc866774688875886988bcb98cb847eefgc679eeb6dca866699799eec865666ceded78b999986bdd88cd695ba99897cb96787997765897888969dc88668588769988fgb989bbbadgffeigeidnkkmfniilejghdiihkkkpmgilgjhgjiikkljjghlfikhihjhkggnegoijikegjnimgeddkeimedgaa9bbcb889bcbda767ca65499a867645787a6bbeqwztkddca8489ee8478b79abbbadedfhcefjgdglhfjhghfdhhgjghjjhjmklgiemjfedmgeghfhgijfehegfgfkifghijiigfihgcfgjgjghfiigfcdgeg9bccb7cfecbb8787665acaaa99bfec99bcd999675777878559a868bfge778eca7778a9a8a88dec987757779987bc966595aa6cfihc78687cc7ba6aaaa745789b856468677986bbc989578efdabc6bda79a868788de86778a9ab87758bbaabcffgcdacdhggjkkgjlkjfjjfjfhhggjigekghpkhlefijiijkgigglgkjejikgejjjfhkjjgc94",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "audio",
+   "title": "Listen 4",
+   "repeat": false,
+   "cue": "Another rhonchi example, left middle chest.",
+   "cue_easy": "Another rhonchi example, left middle chest.",
+   "listen_for": "Low rattling in both phases.",
+   "listen_for_easy": "Low rattling in both phases.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs06/step_07_rs06_clip_04.mp4",
+    "dur": 15,
+    "peaks": "03kmptxouyvvxssppstmknurqozpqrxnpppmqrjltqqpnvoprpimqqlprskntlnskookgimmjjljhhjfbdd9eb8da8a77865555677346546644555444456532444544445565437867869899a9aa9bbbaba89ebcbbccd9cccaddcedbcbbbbbfaaacdbababaabb98bcbccbbba99ca9a999a8aabdbcbdba99a97897756755666664444243543465343333543466534444235568755236643777687534542223433223428fa65654344442234445534444443445653356533334442997645522445577aa72433332324434553223455422332246532233468857bccdffdceijihnkilqklllkifllgfgnklhnijoleiiijijffkjijlngjjgfhljiinihlohhkijkfefjjhfkeegfe9adcca8b9aa68767642454432124442355565323765555434443332354879ec98889ccc9baa9aa89b89a9aac99acbbhfgecbccdcbdaa9bcaab9babbaacddba99ba898a9a9999a8a9abab9cb9a9a977888666565aefeec953543434343222212232453333443444442665556775334566554433444322233224543223245874444544433444553466ab9656426676323333334332434588775344345434343223444436623554433322455566455556a99aca8bacfedieejiigghgfdfgcegonheifekgeegdffddcgedegffhgcedgihfjgfliefhfffbbdfeebfcdedb88a99988778655544443456333444332445433322323446654342577756667799878baaa9aabbb9bb9ababda9bbcddddeebccccbbebc9dbbccabcbbabbdddbaadbaabbbba9a9b89aabcbababadb988779985665666576423443223223344455554314432123emjgd67765323344234543454344322233333323332",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s08",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: rhonchi = low, coarse, snoring. From mucus in big airways. Often clear after coughing.",
+   "body_easy": "Remember: rhonchi = low, coarse, snoring. From mucus in big airways. Often clear after coughing.",
+   "sentences": [
+    "Remember: rhonchi = low, coarse, snoring.",
+    "From mucus in big airways.",
+    "Often clear after coughing."
+   ],
+   "sentences_easy": [
+    "Remember: rhonchi = low, coarse, snoring.",
+    "From mucus in big airways.",
+    "Often clear after coughing."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Rhonchi differ from wheeze because rhonchi are:",
+   "options": [
+    "Higher pitched",
+    "Lower pitched and snoring",
+    "Only inspiratory",
+    "Discontinuous pops"
+   ],
+   "answer_index": 1,
+   "answer": "Lower pitched and snoring",
+   "explanation": "Rhonchi are low; wheeze is high and musical."
+  },
+  {
+   "question": "Rhonchi often change after:",
+   "options": [
+    "Holding breath",
+    "Coughing",
+    "Lying flat",
+    "Speaking"
+   ],
+   "answer_index": 1,
+   "answer": "Coughing",
+   "explanation": "Cough moves secretions in large airways."
+  }
+ ]
+}
