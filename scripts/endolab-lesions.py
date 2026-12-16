@@ -911,9 +911,142 @@ def cmd_build(args) -> None:
     print(f"Saved intermediate clip metadata -> {meta_path}")
 
 
+_CLIP_ORDER = [
+    "la-A", "la-B", "la-C", "la-D",
+    "f-Ia", "f-Ib", "f-IIa", "f-IIb", "f-IIc", "f-III",
+]
+
+
+def _clean_frame_record(rec: dict) -> dict:
+    """Return the public lx.json frame schema without internal debug keys."""
+    has_lumen = bool(rec.get("lumen")) and rec.get("cx") is not None and rec.get("cy") is not None
+    return {
+        "les": [round(float(rec["les"][0]), 4), round(float(rec["les"][1]), 4)],
+        "r": round(float(rec["r"]), 4),
+        "lumen": has_lumen,
+        "cx": round(float(rec["cx"]), 4) if has_lumen else None,
+        "cy": round(float(rec["cy"]), 4) if has_lumen else None,
+        "clear": bool(rec.get("clear", True)),
+    }
+
+
 def cmd_check(args) -> None:
-    """Placeholder for Phase 4 full shipped verification."""
-    raise NotImplementedError("Run full verification in Phase 4")
+    """Write assets/endolab/lx.json from clip metadata, verify every shipped frame, and render lx-shipped.jpg."""
+    out_dir = Path(args.out_dir)
+    json_path = Path(args.json_out)
+    meta_path = Path(args.meta)
+    sheet_path = Path(args.sheet)
+
+    if not args.no_write_json:
+        with open(meta_path) as fh:
+            clips_meta = json.load(fh)
+        clips_out = {}
+        for key in _CLIP_ORDER:
+            if key not in clips_meta:
+                continue
+            entry = clips_meta[key]
+            clips_out[key] = {
+                "src": entry["src"],
+                "still": bool(entry["still"]),
+                "frames": [_clean_frame_record(fr) for fr in entry["frames"]],
+            }
+        payload = {"licence": "CC BY 4.0", "clips": clips_out}
+        with open(json_path, "w") as fh:
+            json.dump(payload, fh, separators=(",", ":"))
+            fh.write("\n")
+        print(f"Wrote {json_path} ({len(clips_out)} clips)")
+
+    with open(json_path) as fh:
+        lx = json.load(fh)
+    if lx.get("licence") != "CC BY 4.0":
+        raise AssertionError(f"Unexpected licence in {json_path}: {lx.get('licence')}")
+    clips = lx.get("clips", {})
+
+    expected_files: list[str] = []
+    frame_items: list[tuple[str, int, dict]] = []
+    for key, clip in clips.items():
+        frames = clip.get("frames", [])
+        if not frames:
+            raise AssertionError(f"Clip {key} has 0 frames")
+        for idx, fr in enumerate(frames):
+            fname = f"lx-{key}-{idx:02d}.jpg"
+            expected_files.append(fname)
+            frame_items.append((key, idx, fr))
+            lx_pt = fr.get("les")
+            if not (isinstance(lx_pt, list) and len(lx_pt) == 2 and 0.0 <= lx_pt[0] <= 1.0 and 0.0 <= lx_pt[1] <= 1.0):
+                raise AssertionError(f"Invalid les on {fname}: {lx_pt}")
+            if not (isinstance(fr.get("r"), (int, float)) and 0.0 < fr["r"] <= 0.5):
+                raise AssertionError(f"Invalid r on {fname}: {fr.get('r')}")
+            if fr.get("lumen"):
+                if fr.get("cx") is None or fr.get("cy") is None:
+                    raise AssertionError(f"lumen=true missing cx/cy on {fname}")
+            else:
+                if fr.get("cx") is not None or fr.get("cy") is not None:
+                    raise AssertionError(f"lumen=false has non-null cx/cy on {fname}")
+
+    actual_files = sorted(p.name for p in out_dir.glob("lx-*.jpg"))
+    if actual_files != sorted(expected_files):
+        missing = sorted(set(expected_files) - set(actual_files))
+        extra = sorted(set(actual_files) - set(expected_files))
+        raise AssertionError(f"Shipped file mismatch: missing={missing[:5]}, extra={extra[:5]}")
+
+    sizes: list[int] = []
+    bad_dims: list[tuple[str, tuple[int, int]]] = []
+    non_prog: list[str] = []
+    oversize: list[tuple[str, int]] = []
+
+    cols = args.cols
+    tile = args.tile_size
+    lh = 20
+    pad = 3
+    n = len(frame_items)
+    rows = math.ceil(n / cols)
+    sheet = Image.new("RGB", (cols * (tile + pad) + pad, rows * (tile + lh + pad) + pad), (18, 18, 22))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default(size=12)
+
+    for k, (key, idx, fr) in enumerate(frame_items):
+        fpath = out_dir / f"lx-{key}-{idx:02d}.jpg"
+        sz = os.path.getsize(fpath)
+        sizes.append(sz)
+        if sz >= _MAX_FRAME_BYTES:
+            oversize.append((fpath.name, sz))
+        im = Image.open(fpath)
+        if im.size != (_OUT_SIZE, _OUT_SIZE):
+            bad_dims.append((fpath.name, im.size))
+        if not im.info.get("progressive"):
+            non_prog.append(fpath.name)
+
+        r_idx, c_idx = k // cols, k % cols
+        x0 = pad + c_idx * (tile + pad)
+        y0 = pad + r_idx * (tile + lh + pad)
+        sheet.paste(im.convert("RGB").resize((tile, tile), Image.Resampling.BILINEAR), (x0, y0))
+        draw.rectangle((x0, y0 + tile, x0 + tile - 1, y0 + tile + lh - 1), fill=(28, 30, 36))
+        draw.text((x0 + 3, y0 + tile + 3), f"{key}-{idx:02d} {sz/1024:.1f}K", fill=(235, 240, 245), font=font)
+
+    sheet_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(sheet_path, "JPEG", quality=88)
+
+    total_bytes = sum(sizes)
+    if bad_dims or non_prog or oversize or total_bytes >= 5 * 1024 * 1024:
+        raise AssertionError(
+            f"Validation failed: bad_dims={bad_dims}, non_prog={non_prog}, "
+            f"oversize={oversize}, total_bytes={total_bytes}"
+        )
+
+    print(
+        f"Checked {n} shipped frames across {len(clips)} clips -> {sheet_path} ({sheet.width}x{sheet.height})\n"
+        f"  dims!={_OUT_SIZE}: {len(bad_dims)}, non-progressive: {len(non_prog)}, >=40KB: {len(oversize)}\n"
+        f"  min={min(sizes)} B ({min(sizes)/1024:.1f} KB), median={int(np.median(sizes))} B, "
+        f"max={max(sizes)} B ({max(sizes)/1024:.1f} KB)\n"
+        f"  total={total_bytes} B ({total_bytes/(1024*1024):.3f} MB)"
+    )
+    for key, clip in clips.items():
+        ksizes = [os.path.getsize(out_dir / f"lx-{key}-{i:02d}.jpg") for i in range(len(clip["frames"]))]
+        print(
+            f"  {key:6s}: {len(ksizes):2d} frames, still={str(clip['still']):5s}, "
+            f"max={max(ksizes)/1024:.1f} KB, sum={sum(ksizes)/1024:.1f} KB, src={clip['src']}"
+        )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -946,6 +1079,13 @@ def build_parser() -> argparse.ArgumentParser:
     bd.set_defaults(func=cmd_build)
 
     ck = sub.add_parser("check", help="Verify shipped assets and render lx-shipped.jpg")
+    ck.add_argument("--out-dir", default=str(OUT_DIR))
+    ck.add_argument("--json-out", default=str(OUT_DIR / "lx.json"))
+    ck.add_argument("--meta", default=str(TMP_DIR / "lx-clips-meta.json"))
+    ck.add_argument("--sheet", default=str(TMP_DIR / "lx-shipped.jpg"))
+    ck.add_argument("--cols", type=int, default=12)
+    ck.add_argument("--tile-size", type=int, default=180)
+    ck.add_argument("--no-write-json", action="store_true")
     ck.set_defaults(func=cmd_check)
     return p
 

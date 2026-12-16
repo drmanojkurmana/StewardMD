@@ -166,5 +166,79 @@
    "decal-la-cd-5.png": "23b0e0b5-f02b-49f2-8c90-a8fecde0c64f.jpg",
    "decal-la-cd-6.png": "3b94383e-35ca-42d6-8db9-b79bbd833637.jpg"
   }
+ },
+ "lesions": {
+  "list": "lx.json",
+  "licence": "CC BY 4.0",
+  "sources": {
+   "HyperKvasir": {
+    "source": "HyperKvasir labelled images (esophagitis-a) and labelled videos (upper-gi-tract)",
+    "licence": "CC BY 4.0",
+    "citation": "Borgli et al. 2020, Sci Data 7:283, doi:10.1038/s41597-020-00622-y",
+    "link": "https://osf.io/mh9sj",
+    "clips": ["la-A", "la-D", "f-Ib", "f-IIa"],
+    "items": {
+     "la-A": [
+      "20bd67e4-a6c8-4a74-b444-7eaebfe25c2d.jpg",
+      "b4679a04-c473-4151-bab8-cb7315e67783.jpg",
+      "d406f6aa-b65a-4e3b-906d-7d6109f2e37a.jpg"
+     ],
+     "la-D": "cedf4c7b-4f47-4ac8-a576-e7faa968b1b0.avi",
+     "f-Ib": "15c365ca-a3c1-465b-949a-d2262a086f81.avi",
+     "f-IIa": "53eb5f01-b575-4aba-95f2-14161cb69146.avi"
+    }
+   },
+   "PMC11147669": {
+    "source": "Yang Y, Zhang X, Wu K, Zhou C, Huang X. A novel endoscopic approach for the treatment of hiatal hernia combined with refractory gastroesophageal reflux disease. Endoscopy 2024",
+    "licence": "CC BY 4.0",
+    "citation": "PMC11147669, doi:10.1055/a-2318-3222",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11147669/",
+    "clips": ["la-B"],
+    "items": {
+     "la-B": "23227872-845167a1-pmcvs_normal.mp4"
+    }
+   },
+   "PMC12202123": {
+    "source": "Tsai MC, Wang CC, Hung HY, Liang KW, Kornelius E, Su HJ. Severe adverse effect of antireflux band mucosectomy. Endoscopy 2025;57(S 01):E642-E643",
+    "licence": "CC BY 4.0",
+    "citation": "PMC12202123, doi:10.1055/a-2615-6258",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202123/",
+    "clips": ["la-C"],
+    "items": {
+     "la-C": "26162188-ada96a30-pmcvs_normal.mp4"
+    }
+   },
+   "PMC12263303": {
+    "source": "Saegusa M, Fukuchi T, Kondo S, Iwase S, Maeda S. Successful hemostasis of spurting gastric ulcer bleeding using self-assembling peptide gel. Endoscopy 2025;57(S 01):E768-E769",
+    "licence": "CC BY 4.0",
+    "citation": "PMC12263303, doi:10.1055/a-2627-3791",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12263303/",
+    "clips": ["f-Ia"],
+    "items": {
+     "f-Ia": "26273843-8fa7715c-pmcvs_normal.mp4"
+    }
+   },
+   "PMC12202128": {
+    "source": "Al Alawi S, Bessissow T, Fallone CA, Jacques J, Barkun A. Hemostatic powder's battle against a spurting bleeding ulcer: can it win? Endoscopy 2025",
+    "licence": "CC BY 4.0",
+    "citation": "PMC12202128, doi:10.1055/a-2610-3096",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202128/",
+    "clips": ["f-IIb"],
+    "items": {
+     "f-IIb": "10-1055-a-2610-3096_26114904.jpg"
+    }
+   },
+   "PMC11767534": {
+    "source": "Maia C, Rocha J, Cardoso H, Antunes T, Almeida JS. Rapidly Progressive Glomerulonephritis Associated With Anti-glomerular Basement Membrane Disease: A Rare Diagnosis. Cureus 2024",
+    "licence": "CC BY 4.0",
+    "citation": "PMC11767534, doi:10.7759/cureus.76469",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11767534/",
+    "clips": ["f-IIc", "f-III"],
+    "items": {
+     "f-IIc": "cureus-0016-00000076469-i01.jpg",
+     "f-III": "cureus-0016-00000076469-i01.jpg"
+    }
+   }
+  }
  }
 }
