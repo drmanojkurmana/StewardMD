@@ -31,7 +31,8 @@
     "/clinix-examiner.js?v=cx10a927-lazy1",
     "/clinix-practicals.js?v=cxp1-lazy1",
     "/clinix-osce-exam.js?v=cx1-osceexam1",
-    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2-cme1-rdf3-rdfon1-pres1"
+    "/clinix-habit.js?v=cxh1",
+    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2-cme1-rdf3-rdfon1-pres1-hab1"
   ];
 
   function flags() { try { return (typeof window !== "undefined" && window.SMD_CLINIX_FLAGS) || null; } catch (e) { return null; } }
@@ -125,7 +126,7 @@
 
   /* Progress is per person. clinix-screens.js wires this itself, but with lazy loading it is absent
    * until the first open, so a sign-out before then must still clear the previous account's data. */
-  var STORE_KEYS = ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1"];
+  var STORE_KEYS = ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1"];
   function wipeUnloaded() {
     if (window.SMD_CLINIX_WIPE) return;      // screens loaded: it handles sign-out
     for (var i = 0; i < STORE_KEYS.length; i++) { try { localStorage.removeItem(STORE_KEYS[i]); } catch (e) {} }
@@ -146,13 +147,29 @@
 
   function close() {
     var el = document.getElementById(ROOT_ID);
-    if (el) el.classList.remove("cx-open");
+    if (el) { el.classList.remove("cx-open"); el.classList.remove("cx-away"); el.style.display = ""; }
     document.documentElement.classList.remove("cx-lock");
   }
 
   function isOpen() {
     var el = document.getElementById(ROOT_ID);
     return !!(el && el.classList.contains("cx-open"));
+  }
+
+  /* Stepped away to PrepNucleus (clinix-bridge.js openPrep): CliniX stays open with its screen and state kept, only
+   * hidden, so PrepNucleus and every sheet it opens sit on top as usual. away(false) shows it again. */
+  function away(on) {
+    var el = document.getElementById(ROOT_ID);
+    if (!el) return;
+    var a = !!on && el.classList.contains("cx-open");
+    el.classList.toggle("cx-away", a);
+    el.style.display = a ? "none" : "";
+    if (el.classList.contains("cx-open")) document.documentElement.classList.toggle("cx-lock", !a);
+  }
+  // Open and visible: the back gesture belongs to CliniX (swipe-back.js), not to PrepNucleus underneath.
+  function isOnTop() {
+    var el = document.getElementById(ROOT_ID);
+    return !!(el && el.classList.contains("cx-open") && !el.classList.contains("cx-away"));
   }
 
   /* Deep links other modules can open. "tokos-osce" is the Tokos OSCE and viva stations (the obgyn-osce
@@ -169,7 +186,21 @@
     return true;
   }
 
-  var API = { open: open, close: close, isOn: on, isOpen: isOpen, load: load, openDeep: openDeep, DEEP_LINKS: DEEP_LINKS, SCRIPTS: SCRIPTS };
+  /* A topic by its CliniX id (clinix-bridge.js: a PrepNucleus question's "Learn it in CliniX"). The Pro lock is enforced
+   * inside openDisease(), as for a tap on the card. o.closeOnBack: one Back from the topic closes CliniX again. */
+  function openTopic(id, o) {
+    if (!on() || !id) return false;
+    away(false);
+    open();
+    load().then(function (ok) {
+      var S = window.SMD_CLINIX_SCREENS;
+      if (!ok || !isOpen() || !S) return;
+      if (S.openTopic) S.openTopic(String(id), o || {}); else if (S.openDisease) S.openDisease(String(id));
+    });
+    return true;
+  }
+
+  var API = { open: open, close: close, isOn: on, isOpen: isOpen, isOnTop: isOnTop, away: away, load: load, openDeep: openDeep, openTopic: openTopic, DEEP_LINKS: DEEP_LINKS, SCRIPTS: SCRIPTS };
   if (typeof window !== "undefined") { window.CLINIX = API; window.SMD_CLINIX = API; }
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();

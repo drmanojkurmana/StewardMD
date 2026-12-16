@@ -340,6 +340,15 @@
             return (G.CLINIX && G.CLINIX !== stub && G.CLINIX.load) ? G.CLINIX.load() : true;
           });
         },
+        // A topic from PrepNucleus (clinix-bridge.js), before CliniX has loaded this session.
+        openTopic: function (id, o) {
+          if (!stub.isOn() || !id) return false;
+          shown(load("clinix")).then(function () {
+            var real = G.CLINIX;
+            if (real && real !== stub && real.openTopic) real.openTopic(id, o);
+          }).then(null, function () { toast("CliniX could not load. Check your connection and try again."); });
+          return true;
+        },
         openDeep: function (id) {
           if (!stub.isOn() || !Object.prototype.hasOwnProperty.call(DEEP_LINKS, id)) return false;
           shown(load("clinix")).then(function () {
@@ -351,7 +360,7 @@
       }
     });
     onSignout("clinix", function () {
-      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1"].forEach(function (k) {
+      ["smd_clinix_skills_v1", "smd_clinix_pos_v1", "smd_clinix_log_v1", "smd_clinix_practicals_v1", "smd_clinix_habit_v1"].forEach(function (k) {
         try { G.localStorage && G.localStorage.removeItem(k); } catch (e) {}
       });
     });

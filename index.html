@@ -25,7 +25,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2665,7 +2665,7 @@ window.openExternal = function (u) {
 <link rel="stylesheet" href="/search.css?v=us2-ipad1-seg1-grouped1">
 <script src="/search.js?v=us2-nodash1-kbproto2-kits1-alltools1-neo1-pf1-adultref1-mkai1-mkw1-krd1-problem1-seg1-grouped1-fu2-kbw1-paywallcut2-usearchkb1-lb2" defer></script>
 <script src="/asp-region.js?v=gold363-abg7-r4-fu1" defer></script>
-<script src="/swipe-back.js?v=gold482-edgeback-gestnav1-wsqp1-energy1-pip1-tokos2-pf14-prep1-nrk1-krd1-gest2-swg1-home2-hvp1-held1-hit1-nofab1-fu1-hap1-edl1" defer></script>
+<script src="/swipe-back.js?v=gold482-edgeback-gestnav1-wsqp1-energy1-pip1-tokos2-pf14-prep1-nrk1-krd1-gest2-swg1-home2-hvp1-held1-hit1-nofab1-fu1-hap1-edl1-cxb1" defer></script>
 <!-- Premium motion layer (iOS-like). Each is generic, additive and has its own kill switch
      (localStorage smd_sheet_drag / smd_sheet_depth / smd_view_tx / smd_large_title / smd_pull_refresh /
      smd_picker_haptics / smd_skeletons / smd_peek / smd_live_activity = "0"). smd-spring.js first (shared
@@ -2815,7 +2815,10 @@ window.openExternal = function (u) {
      licence gates), and store before screens (screens read window.SMD_CLINIX_PROGRESS at mount).
      Content itself is NOT bundled here - it is lazily fetched from /clinix/*.json on first open,
      deliberately unlike kardiox-content-pack.js which parses 1.9 MB on every page load. -->
-<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1"]);</script>
+<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2-hab1","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1-hab1"]);</script>
+<!-- CliniX <-> PrepNucleus bridge and the shared study streak (small, always loaded so PrepNucleus can link to CliniX and
+     the CliniX reminders keep rolling before CliniX is first opened). Flags smd_clinix_bridge / smd_clinix_habit. -->
+<script src="/clinix-bridge.js?v=cxb1" defer></script>
 <!-- SURGX (SURGˣ) · Surgical Intelligence (additive, flag-gated smd_surgx; ON for testers, flip to
      false before any non-tester release - see surgx-flags.js). Scoped #surgxRoot + .sgx-* +
      SMD_SURGX_* globals. Flag off = clinix-style total no-op: surgx.js never mounts the root and
@@ -3261,7 +3264,7 @@ window.openExternal = function (u) {
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep272" defer></script>
+<script src="/prep-loader.js?v=prep273" defer></script>
 <script src="/smd-speak.js?v=speak2-natural1" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
 <script src="/narke-loader.js?v=nrk16" defer></script>

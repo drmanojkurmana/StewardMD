@@ -13082,3 +13082,12 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
   the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
 
+## 2026-12-16 - CliniX daily habit + PrepNucleus bridge (owner: "able to make a plan and complete ... add a bridge ... keeping them as seperate modules")
+- One streak for both modules (a CliniX day or a PrepNucleus day counts), kept in a small shared store `smd_study_days_v1`, so neither module
+  writes the other's store. PrepNucleus counts CliniX days through a read-only `xdays` getter, never saved.
+- The CliniX plan is a queue of topics, not a calendar: a missed day moves the plan instead of piling up overdue work.
+- A topic counts as learnt only after an assessment (station, case, 3 viva answers) or the student's own "Mark as learnt", not after reading.
+- The topic map lives in code (clinix-bridge.js), checked by a unit test against both catalogs, because the PrepNucleus row must render
+  synchronously without CliniX loaded.
+- CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
+- Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.

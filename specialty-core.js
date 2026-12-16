@@ -158,9 +158,12 @@
   }
 
   // A day covered by a PrepNucleus streak freeze (store.frz.used, prep-play.js) keeps the streak alive without adding to it.
+  // store.xdays (PrepNucleus only, prep.js load(): the CliniX study days, clinix-bridge.js) count as study days too, so
+  // the streak is one across both modules. Other specialty stores have no xdays and are unchanged.
   function streak(store, today) {
-    var n = 0, fz = store.frz && store.frz.used, on = function (d) { return store.days[d] || (fz && fz.indexOf(d) >= 0); };
-    for (var d = store.days[today] ? today : today - 1; on(d); d--) if (store.days[d]) n++;
+    var x = store.xdays || null, did = function (d) { return store.days[d] || (x && x[d]); };
+    var n = 0, fz = store.frz && store.frz.used, on = function (d) { return did(d) || (fz && fz.indexOf(d) >= 0); };
+    for (var d = did(today) ? today : today - 1; on(d); d--) if (did(d)) n++;
     return n;
   }
 

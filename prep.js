@@ -864,9 +864,16 @@
     if (!s.ps || typeof s.ps !== "object") s.ps = {};
     // Saved practice sets expire 7 days after they were made: gone on the first load after that.
     if (psPurge(s.ps, Date.now()).length) { st.store = s; save(); }
+    // The study streak is shared with CliniX (clinix-bridge.js): specialty-core.js streak() also counts store.xdays, the
+    // CliniX study days. A getter, not a field: never saved, never synced, and absent (prep-only streak) without the bridge.
+    try { if (G.SMD_CX_BRIDGE && G.SMD_CX_BRIDGE.xdays && !Object.getOwnPropertyDescriptor(s, "xdays")) Object.defineProperty(s, "xdays", { get: function () { return G.SMD_CX_BRIDGE.xdays(); }, enumerable: false, configurable: true }); } catch (e) {}
     return (st.store = s);
   }
-  function save() { try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); } }
+  function save() {
+    try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); }
+    // CliniX shows the same streak: it reads PrepNucleus's study days from this mirror (clinix-bridge.js).
+    try { if (G.SMD_STUDY && G.SMD_STUDY.prepSaved) G.SMD_STUDY.prepSaved(st.store); } catch (e) {}
+  }
 
   /* ---------- data ---------- */
   function isBankUrl(u) {
@@ -2230,6 +2237,8 @@
       // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
       (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
+      // CliniX (clinix-bridge.js): today's CliniX topic, one tap into the clinical side.
+      (G.SMD_CX_BRIDGE ? G.SMD_CX_BRIDGE.prepHomeRow(row) : "") +
       "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
       coachHomeHtml() +
@@ -3166,6 +3175,8 @@
     // The kind line under the title, so the row reads like its Learn more neighbours.
     return m ? '<div class="pn-figrow">' + F.chipHtml(m, "pn-chip pn-figchip", "fig-open").replace(/<\/b><\/button>$/, "</b><small>Interactive figure</small></button>") + "</div>" : "";
   }
+  // CliniX (clinix-bridge.js): the clinical-reasoning topic this question's module maps to, as a Learn more row.
+  function cxRowHtml(it) { try { return G.SMD_CX_BRIDGE && it && !it._gone ? G.SMD_CX_BRIDGE.prepRowHtml(it) : ""; } catch (e) { return ""; } }
   // The Learn more group: one titled section holding the rows; nothing at all when there is nothing in it.
   function lmGroup(inner) {
     return inner ? '<section class="pn-lm" aria-label="Learn more"><h3 class="pn-lm-h">Learn more</h3><div class="pn-lm-list">' + inner + "</div></section>" : "";
@@ -3297,7 +3308,7 @@
         // targets, the interactive figure and Ask MaiK as one grouped list, every row the same height, icon and chevron.
         // Ask MaiK (prep-ask.js): on every answer, right or wrong, on this phone or online. Without prep-ask.js the
         // older offline-only button, shown only when MaiK runs on this phone.
-        lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) +
+        lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) +
         (G.PREP_ASK ? askBtn("ask", "Ask MaiK") :
           !ok && !tup && G.PREP_TEACHER && G.PREP_TEACHER.ready && G.PREP_TEACHER.ready() ? '<button type="button" class="pn-btn" data-act="teach">Why is ' + L[chosen] + " wrong? Ask MaiK offline</button>" : "")) +
         whyRowHtml(it, chosen, r.i) +
@@ -3792,7 +3803,7 @@
         whyHtml(it, xo, why, L, a) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
           return "<li" + (k === a ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === a ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(rs[k], it) + "</span></p></li>";
         }).join("") + "</ul>" : "") + pearlHtml(it, xo);
-      ex += lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it));
+      ex += lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it));
       var rid = G.PREP_IDS && it._s !== "deck" && !it._gone ? G.PREP_IDS.ofItem(it) : null;
       // My-coaching capture: a timed exam shows no chips during the run; flagged questions are tagged here instead.
       var tagRow = r.mark[i] && !it._gone ? '<div class="pn-mtag" role="group" aria-label="How sure were you?"><span class="pn-mut pn-small">Marked for review: how sure were you? (optional)</span><div class="pn-wrap">' + [["guessing", "Guessing"], ["confident", "Confident"], ["confused", "Confused"]].map(function (t) {
@@ -4397,7 +4408,7 @@
       whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L, r.ans[i]) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
         return "<li" + (k === r.ans[i] ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === r.ans[i] ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(xo.r[k], it) + "</span></p></li>";
       }).join("") + "</ul>" : "") + pearlHtml(it, xo);
-    var rvLm = (RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "");
+    var rvLm = (RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) + (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "");
     var sRv = load(), rvBm = it._s !== "deck" && !it._py && !!(sRv.bm && sRv.bm[it.id]);
     var rvActs = (it._s === "deck" || it._py ? "" : '<button type="button" class="pn-ib' + (rvBm ? " on" : "") + '" data-act="rvbookmark" aria-pressed="' + rvBm + '" aria-label="' + (rvBm ? "Remove bookmark" : "Bookmark this question") + '">' + ico("bm", rvBm) + "</button>") + (rid ? G.PREP_IDS.shareBtn(rid) : "");
     paint(bar("Review", esc(r.title), "back", rvActs) + '<div class="pn-body pn-run pn-rv">' + pager + '<div class="pn-qw' + enter + '" id="pnRvQ">' + tu + (G.PREP_PYQ ? G.PREP_PYQ.chips(it, HOST) : "") + '<div class="pn-q">' + lfStem(it.q) + "</div>" + (G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST) : "") + (G.PREP_RAD ? G.PREP_RAD.figure(it, HOST) : "") + '<ol class="pn-opts">' + it.o.map(function (o, k) {
@@ -5443,6 +5454,7 @@
     if (a.indexOf("n-") === 0 && G.PREP_NAV) return G.PREP_NAV.act(a, b, HOST);
     if (a.indexOf("t2-") === 0 && G.PREP_TESTS) return G.PREP_TESTS.act(a, b, HOST);
     if (a.indexOf("x-") === 0 && G.PREP_TOOLS) return G.PREP_TOOLS.act(a, b, HOST);
+    if (a.indexOf("cxb-") === 0) { if (G.SMD_CX_BRIDGE) G.SMD_CX_BRIDGE.act(a, b, HOST); return; }
     if (a.indexOf("tt-") === 0 && G.PREP_TT) return G.PREP_TT.act(a, b, HOST);
     if (a.indexOf("fo-") === 0 && G.PREP_FOCUS) return G.PREP_FOCUS.act(a, b, HOST);
     if (a.indexOf("wl-") === 0 && G.PREP_WELCOME) return G.PREP_WELCOME.act(a, b, HOST);
@@ -5822,6 +5834,13 @@
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.
+    // CliniX (clinix-bridge.js) while PrepNucleus is open underneath it: this module's screen, from home. A run in progress is left alone.
+    goModule: function (sid, mid) {
+      if (!st.open || !subjectById(sid)) return false;
+      if (st.run && !st.run.done && st.stack.length && st.stack[st.stack.length - 1] !== renderHome) return false;
+      st.stack = [renderHome]; push(function () { renderSubject(sid); }); push(function () { renderModule(sid, mid); });
+      return true;
+    },
     refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, opened: function () { return st.openP || Promise.resolve(); }, _pure: PURE, _tableFit: tableFit, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
   G.PREP = API_OBJ;
 })(typeof window !== "undefined" ? window : this);
