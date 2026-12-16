@@ -249,9 +249,9 @@
     lastCtx = ctx;
     var s = load(), its = items(ctx), done = its.filter(function (x) { return x.done; }).length, sk = ST() ? ST().streak() : 0;
     var q = queueOf(ctx), learnt = q.filter(function (id) { return own(s.learnt, id); }).length;
-    var h = '<section class="cx-sec cxh-today" aria-label="Today in CliniX">' +
+    var h = '<section class="cxh-today" aria-label="Today in CliniX">' +
       '<div class="cxh-top"><div class="cxh-streak' + (sk ? " cxh-streak--on" : "") + '">' + ctx.ic("local_fire_department") +
-      "<span><b>" + sk + "</b> day streak</span></div>" + weekHtml(ctx) + "</div>" +
+      (sk ? "<span><b>" + sk + "</b> day streak</span></div>" : "<span>Start a streak today</span></div>") + weekHtml(ctx) + "</div>" +
       '<div class="cxh-head"><span class="cxh-h">Today</span><span class="cxh-count">' + done + " of " + its.length + " done</span></div>" +
       '<div class="cxh-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + its.length + '" aria-valuenow="' + done + '"><i style="width:' + (its.length ? Math.round(done / its.length * 100) : 0) + '%"></i></div>' +
       '<div class="cxh-items">' + its.map(function (it, i) { return itemHtml(ctx, it, i + 1); }).join("") + "</div>" +
@@ -453,7 +453,7 @@
     cssDone = true;
     if (G.document.querySelector('link[href^="/clinix-habit.css"]')) return;
     var l = G.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/clinix-habit.css?v=cxh1";
+    l.rel = "stylesheet"; l.href = "/clinix-habit.css?v=cxh2";
     G.document.head.appendChild(l);
   }
 

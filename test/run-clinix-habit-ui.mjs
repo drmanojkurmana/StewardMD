@@ -8,7 +8,7 @@
  * Linux: CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome node test/run-clinix-ui.mjs
  */
 import { spawn } from "node:child_process";
-import { rmSync } from "node:fs";
+import { rmSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 // Node 22's built-in WebSocket, same as test/run-abx-ui.mjs. Do not import "ws": it is not a
@@ -119,6 +119,53 @@ try {
   ok((await ev("document.querySelectorAll('#clinixRoot .cxh-item').length >= 2")) === true, "it lists today's items");
   ok((await ev("document.querySelectorAll('#clinixRoot .cxh-wd').length")) === 7, "seven day dots");
   ok((await ev("getComputedStyle(document.querySelector('#clinixRoot .cxh-today')).display !== 'none'")) === true, "clinix-habit.css is applied");
+  /* Layout: every part of the Today card sits INSIDE the card with real padding (owner screenshot 2026-12-16: the study
+   * plan box ran past the card's bottom edge because .cx-sec padding from the PrepNucleus look outranked the card's own).
+   * Small, mid and large phones and an iPad, light and dark. Screenshots go to test-artifacts/clinix-habit/ (CI uploads them). */
+  const shots = join(HERE, "..", "test-artifacts", "clinix-habit");
+  try { mkdirSync(shots, { recursive: true }); } catch {}
+  const GEO = `(() => {
+    const card = document.querySelector('#clinixRoot .cxh-today'); if (!card) return { err: 'no card' };
+    const c = card.getBoundingClientRect(), cs = getComputedStyle(card), bad = [];
+    const vw = document.documentElement.clientWidth;
+    if (c.left < 8 || c.right > vw - 8) bad.push('card not inside the screen: ' + Math.round(c.left) + '..' + Math.round(c.right) + ' of ' + vw);
+    if (parseFloat(cs.paddingBottom) < 10) bad.push('card bottom padding ' + cs.paddingBottom);
+    [...card.children].forEach((el) => {
+      const r = el.getBoundingClientRect(), n = el.className || el.tagName;
+      if (r.left < c.left + 10 || r.right > c.right - 10) bad.push(n + ' side gap ' + Math.round(r.left - c.left) + '/' + Math.round(c.right - r.right));
+      if (r.top < c.top + 10 || r.bottom > c.bottom - 10) bad.push(n + ' top/bottom gap ' + Math.round(r.top - c.top) + '/' + Math.round(c.bottom - r.bottom));
+    });
+    const plan = card.querySelector('.cxh-plan'), last = card.querySelector('.cxh-item:last-child');
+    if (plan && last && plan.getBoundingClientRect().top < last.getBoundingClientRect().bottom + 6) bad.push('study plan box touches the last row');
+    card.querySelectorAll('*').forEach((el) => { if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') bad.push('sideways overflow in ' + el.className); });
+    card.querySelectorAll('.cxh-t, .cxh-s, .cxh-plan-t, .cxh-plan-s, .cxh-streak span').forEach((el) => {
+      const r = el.getBoundingClientRect(); if (r.right > c.right - 6) bad.push('text runs to the card edge: ' + el.textContent.slice(0, 30));
+    });
+    const wk = card.querySelector('.cxh-week').getBoundingClientRect(), sk = card.querySelector('.cxh-streak').getBoundingClientRect();
+    if (wk.top < sk.bottom - 2 && wk.left < sk.right) bad.push('streak and week dots overlap');
+    const prev = card.previousElementSibling, next = card.nextElementSibling;
+    if (prev && prev.getBoundingClientRect().bottom > c.top + 1) bad.push('overlaps the block above');
+    if (next && next.getBoundingClientRect().top < c.bottom - 1) bad.push('overlaps the block below');
+    return { bad, h: Math.round(c.height) };
+  })()`;
+  for (const [w, h, label] of [[320, 640, "small phone"], [390, 844, "phone"], [430, 932, "large phone"], [820, 1180, "iPad"]]) {
+    for (const dark of [false, true]) {
+      await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: w < 700 });
+      await ev(`(document.body.classList.toggle('dark', ${dark}), true)`);
+      await sleep(400);
+      await ev("(document.querySelector('#clinixRoot .cxh-today').scrollIntoView({ block: 'center' }), true)");
+      await sleep(250);
+      const g = await ev(GEO);
+      ok(g && g.bad && g.bad.length === 0, `Today card lays out cleanly: ${label} ${w}px, ${dark ? "dark" : "light"}` + (g && g.bad && g.bad.length ? " -> " + g.bad.join("; ") : g && g.err ? " -> " + g.err : ""));
+      try {
+        const shot = await call("Page.captureScreenshot", { format: "png" });
+        writeFileSync(join(shots, `today-${w}-${dark ? "dark" : "light"}.png`), Buffer.from(shot.result.data, "base64"));
+      } catch {}
+    }
+  }
+  await call("Emulation.clearDeviceMetricsOverride");
+  await ev("(document.body.classList.remove('dark'), true)");
+  await sleep(300);
   await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-plan\"]').click()");
   ok(await until("!!document.querySelector('#clinixRoot [data-act=\"cx-h-save\"]')"), "Make your study plan opens the setup");
   await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-save\"]').click()");
