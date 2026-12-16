@@ -197,7 +197,21 @@ const CHECKER = String.raw`window.__uiAudit = function () {
         var hit = document.elementFromPoint(cx, cy);
         if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) {
           var hcs = getComputedStyle(hit);
-          if (hcs.pointerEvents !== 'none') add('covered', label(el) + ' is under ' + label(hit));
+          /* Under a fixed or sticky bar is normal while the list can still scroll it out from under the bar. */
+          var bar = null;
+          for (var b = hit; b && b !== document.body; b = b.parentElement) { var bp = getComputedStyle(b).position; if (bp === 'fixed' || bp === 'sticky') { bar = b; break; } }
+          var reveal = false;
+          if (bar && !bar.contains(el)) {
+            for (var sc = el.parentElement; sc && sc !== document.body; sc = sc.parentElement) {
+              var scs = getComputedStyle(sc);
+              if (/(auto|scroll)/.test(scs.overflowY) && sc.scrollHeight > sc.clientHeight + 2) {
+                var below = bar.getBoundingClientRect().top > H / 2;
+                reveal = below ? sc.scrollTop < sc.scrollHeight - sc.clientHeight - 2 : sc.scrollTop > 2;
+                break;
+              }
+            }
+          }
+          if (hcs.pointerEvents !== 'none' && !reveal) add('covered', label(el) + ' is under ' + label(hit));
         }
       }
     }
@@ -257,7 +271,7 @@ try {
   /* A signed-in, returning doctor: skip intro, onboarding and the account gate; turn on the tools that are off by default. */
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `try {
     localStorage.setItem('smd_onboarded', '1'); localStorage.setItem('smd_onboard_v2_done', '1'); localStorage.setItem('smd_intro_seen', '1');
-    localStorage.setItem('smd_opd_queue', '1'); localStorage.setItem('smd_theme', ${JSON.stringify(DARK ? 'dark' : 'light')});
+    localStorage.setItem('smd_opd_queue', '1'); localStorage.removeItem('smd_resume_route'); localStorage.setItem('smd_theme', ${JSON.stringify(DARK ? 'dark' : 'light')});
   } catch (e) {}` });
   await call('Page.navigate', { url: `http://localhost:${PORT}/` });
   const loaded = await until('!!(window.SMD_openRoute && window.SB)', 40000);
@@ -268,11 +282,19 @@ try {
   await ev(CHECKER);
   report.bootErrors = errBuf.splice(0);
 
-  const closeAll = async () => {
-    try { await ev(`(window.SMD_openRoute('home'), 1)`); } catch {}
-    await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-    await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-    await sleep(700);
+  /* Leave a screen the way a user does: the app's own back (swipe back / Android back), a few times. */
+  const closeAll = async (homeRoot) => {
+    for (let i = 0; i < 8; i++) {
+      const root = await ev(`window.__uiAudit ? window.__uiAudit().root : ''`).catch(() => '');
+      if (root === homeRoot) return true;
+      const went = await ev(`!!(window.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack())`).catch(() => false);
+      if (!went) {
+        await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+        await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      }
+      await sleep(500);
+    }
+    return false;
   };
   const homeRoot = await ev(`window.__uiAudit().root`);
 
@@ -311,11 +333,12 @@ try {
       entry.crash = String(e).slice(0, 300);
     }
     entry.errors = errBuf.splice(0).filter((x) => !/\/api\/|Failed to load resource|net::ERR|404/.test(x));
-    await closeAll();
+    await closeAll(homeRoot);
     const left = await ev(`window.__uiAudit().root`).catch(() => '');
     if (left && left !== homeRoot) {
-      entry.issues.push({ k: 'stuck', s: 'still on top after going Home: ' + left });
-      /* Reload so one stuck screen does not spoil the rest. */
+      entry.issues.push({ k: 'stuck', s: 'back did not return to Home (8 tries): ' + left });
+      /* Reload so one stuck screen does not spoil the rest (and drop the resume-where-you-left-off record). */
+      await ev(`(localStorage.removeItem('smd_resume_route'), 1)`).catch(() => 0);
       await call('Page.reload', { ignoreCache: false });
       await until('!!(window.SMD_openRoute && window.SB)', 40000);
       await sleep(1200);
