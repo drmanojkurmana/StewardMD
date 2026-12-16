@@ -1,0 +1,97 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = "/Volumes/WD BLACK SN7100 1TB Media/po-wire/wt/scifixU";
+const ds = require(path.join(ROOT, "research-dataset-engine.js"));
+
+test("v6 datasetEngine computes SHA-256 hash & real statistics for all 5 types; mutating 1 row changes hash + bound numbers", () => {
+  const ccCsv1 = [
+    "pair_id,case_exposed,ctrl_exposed,case_smoke,ctrl_smoke,case_dm,ctrl_dm,case_htn,ctrl_htn,case_tfa_pct,ctrl_tfa_pct",
+    "1,1,0,1,0,0,0,0,0,2.8,1.1",
+    "2,1,0,0,0,1,0,0,0,2.6,1.2",
+    "3,1,0,0,0,0,0,1,0,3.1,1.4",
+    "4,0,1,0,1,0,0,0,0,1.4,2.4",
+    "5,1,1,1,1,0,0,1,1,2.5,2.3",
+    "6,0,0,0,0,0,0,0,0,1.1,1.0",
+    "7,1,0,1,0,1,0,0,0,3.4,1.3",
+    "8,1,0,0,0,0,0,0,0,2.9,1.2"
+  ].join("\n");
+  const ccCsv2 = ccCsv1.replace("8,1,0,0,0,0,0,0,0,2.9,1.2", "8,0,1,0,0,0,0,0,0,1.5,2.7");
+  const rCc1 = ds.computeFromDataset("case-control", ccCsv1);
+  const rCc2 = ds.computeFromDataset("case-control", ccCsv2);
+  assert.notEqual(rCc1.datasetHash, rCc2.datasetHash);
+  assert.notEqual(rCc1.stats.mcnemarOr, rCc2.stats.mcnemarOr);
+  assert.notEqual(rCc1.stats.adjOr, rCc2.stats.adjOr);
+  assert.match(ds.bindStatTokens("Matched OR {{stat:mcnemarOr}}, adj OR {{stat:adjOr}}", rCc1.stats), /Matched OR 5\.00, adj OR/);
+
+  const cohCsv1 = [
+    "id,arm,person_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    "1,pathway,1.0,0,0,0,0,0,1,-1.5,38,136,1",
+    "2,pathway,1.0,0,0,0,0,0,1,-1.8,40,132,0",
+    "3,pathway,0.7,1,1,0,0,0,1,-5.2,29,146,1",
+    "4,pathway,1.0,0,0,0,0,0,0,-1.4,42,130,0",
+    "5,usual,0.6,1,1,0,0,0,0,-4.9,30,148,1",
+    "6,usual,0.5,1,0,1,0,0,0,-6.1,24,152,1",
+    "7,usual,1.0,0,0,0,0,0,1,-2.2,44,134,0",
+    "8,usual,0.8,1,1,0,0,0,0,-4.3,34,142,0"
+  ].join("\n");
+  const cohCsv2 = cohCsv1.replace("4,pathway,1.0,0,0,0,0,0,0,-1.4,42,130,0", "4,pathway,0.6,1,1,0,0,0,0,-5.4,42,130,0");
+  const rCoh1 = ds.computeFromDataset("cohort", cohCsv1);
+  const rCoh2 = ds.computeFromDataset("cohort", cohCsv2);
+  assert.notEqual(rCoh1.datasetHash, rCoh2.datasetHash);
+  assert.notEqual(rCoh1.stats.hr, rCoh2.stats.hr);
+
+  const thCsv1 = [
+    "id,dr_status,etdrs_grade,dm_duration_yr,hba1c_pct,uacr_mgg,sbp_mmhg",
+    "1,0,0,3.2,6.8,14,126",
+    "2,0,0,8.5,8.4,35,142",
+    "3,0,0,5.0,7.2,22,132",
+    "4,0,0,4.5,7.1,16,130",
+    "5,1,1,6.0,7.5,20,128",
+    "6,1,2,10.2,9.1,68,148",
+    "7,1,1,7.8,8.0,32,138",
+    "8,1,3,12.0,9.6,110,154"
+  ].join("\n");
+  const thCsv2 = thCsv1.replace("2,0,0,8.5,8.4,35,142", "2,1,1,4.0,7.0,15,124");
+  const rTh1 = ds.computeFromDataset("thesis", thCsv1);
+  const rTh2 = ds.computeFromDataset("thesis", thCsv2);
+  assert.notEqual(rTh1.datasetHash, rTh2.datasetHash);
+  assert.notEqual(rTh1.stats.prevalencePct, rTh2.stats.prevalencePct);
+  assert.notEqual(rTh1.stats.aurocCombined, rTh2.stats.aurocCombined);
+
+  const caseCsv1 = [
+    "day,date,alt,ast,alp,tbili,inr,uln_alt,uln_alp",
+    "0,2026-09-01,22,20,78,0.7,1.0,40,120",
+    "21,2026-09-22,840,690,145,6.2,1.3,40,120",
+    "28,2026-09-29,410,290,124,3.1,1.1,40,120",
+    "42,2026-10-13,38,34,84,0.9,1.0,40,120"
+  ].join("\n");
+  const caseCsv2 = caseCsv1.replace("28,2026-09-29,410", "28,2026-09-29,520");
+  const rCase1 = ds.computeFromDataset("case", caseCsv1);
+  const rCase2 = ds.computeFromDataset("case", caseCsv2);
+  assert.notEqual(rCase1.datasetHash, rCase2.datasetHash);
+  assert.notEqual(rCase1.stats.dropPct, rCase2.stats.dropPct);
+
+  const srCsv1 = [
+    "study,events1,n1,events2,n2",
+    "Aronson 1948,4,123,11,139",
+    "Ferguson 1949,6,306,29,303",
+    "Hart 1977,62,13598,248,12867",
+    "Madras 1980,505,88391,499,88391"
+  ].join("\n");
+  const srCsv2 = srCsv1.replace("Madras 1980,505", "Madras 1980,410");
+  const rSr1 = ds.computeFromDataset("sr", srCsv1);
+  const rSr2 = ds.computeFromDataset("sr", srCsv2);
+  assert.notEqual(rSr1.datasetHash, rSr2.datasetHash);
+  assert.notEqual(rSr1.stats.pooledRr, rSr2.stats.pooledRr);
+});
+
+test("v6 source guard: research-dataset-engine.js stays pure ES5", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-dataset-engine.js"), "utf8");
+  assert.equal(/\b(?:let|const)\s+[a-zA-Z_$]/.test(src), false);
+  assert.equal(/`/.test(src), false);
+});

@@ -1051,6 +1051,8 @@
     var dept = resolvedDepartment(meta);
     var specTxt = (meta.specialty || meta.department || title || "").toLowerCase();
     var inst = meta.institution || "[Teaching Hospital / Institute]";
+    var isOphthCrf = /ophthalm|ocular|eye\b|b[\s-]*scan|choroid|retina|cataract|glaucoma|cornea/.test(specTxt);
+    var isObgCrf = /obstet|gyn|preg|matern|antenat|labour|fetal/.test(specTxt);
     var lines = [
       "**CASE RECORD FORM / STUDY PROFORMA**",
       "**Study Title:** " + title,
@@ -1058,7 +1060,9 @@
       "",
       "| Administrative Field | Entry Slot |",
       "|---|---|",
-      "| Participant Study ID (De-identified) | Study Code: PT-______   DOA: ____/____/202__   DOD: ____/____/202__ |",
+      isOphthCrf
+        ? "| Participant Study ID (De-identified) | Study Code: PT-______   OPD Reg: OP-______   Visit Date: ____/____/202__ |"
+        : "| Participant Study ID (De-identified) | Study Code: PT-______   DOA: ____/____/202__   DOD: ____/____/202__ |",
       "| Demographics & Contact (Offline Log Only) | Age: ____ yrs   Sex: [ ] M  [ ] F  [ ] Other   Occupation: __________ |",
       "| Socioeconomic & Consent | Residence: [ ] Rural  [ ] Urban   Written Consent Obtained: [ ] Yes  [ ] No |",
       "",
@@ -1067,10 +1071,16 @@
       "| Clinical Domain | Observations / Recordings |",
       "|---|---|",
       "| Presenting Complaints & Duration | _______________________________________________________________ |",
-      "| Past & Comorbidity History | DM [ ]  HTN [ ]  CAD [ ]  CKD [ ]  COPD/Asthma [ ]  TB [ ]  Other: ____________ |",
-      "| Personal, Drug & Exposure History | Diet: Veg/Mixed   Smoking: Yes/No   Alcohol: Yes/No   Drug Hx: _______________ |",
-      "| General Examination | Appearance / Build / Nutrition   Pallor [ ]  Icterus [ ]  Cyanosis [ ]  Clubbing [ ]  LN [ ]  Edema [ ] |",
-      "| Baseline Vitals & Anthropometry | PR: ___/min  BP: ___/___ mmHg  RR: ___/min  Temp: ___ F  SpO2: ___%  BMI: ___ kg/m2 |"
+      isOphthCrf
+        ? "| Past & Comorbidity History | DM Duration (yrs): ____   HTN [ ]  CAD [ ]  Nephropathy [ ]  Neuropathy [ ]  Hyperlipidemia [ ] |"
+        : "| Past & Comorbidity History | DM [ ]  HTN [ ]  CAD [ ]  CKD [ ]  COPD/Asthma [ ]  TB [ ]  Other: ____________ |",
+      "| Personal, Drug & Treatment History | Smoking: Never/Past/Current   Alcohol: Yes/No   Antidiabetic Rx: OHA / Insulin / Both |",
+      isOphthCrf
+        ? "| Systemic & Anthropometric Baseline | Height: ___ cm   Weight: ___ kg   BMI: ___ kg/m2   BP: ___/___ mmHg |"
+        : "| General Examination | Appearance / Build / Nutrition   Pallor [ ]  Icterus [ ]  Cyanosis [ ]  Clubbing [ ]  LN [ ]  Edema [ ] |",
+      isOphthCrf
+        ? "| Systemic Macro- & Microvascular Check | Foot Ulcer [ ]  Peripheral Pulses Intact [ ]  Pallor [ ]  Pedal Edema [ ] |"
+        : "| Baseline Vitals & Anthropometry | PR: ___/min  BP: ___/___ mmHg  RR: ___/min  Temp: ___ F  SpO2: ___%  BMI: ___ kg/m2 |"
     ];
     if (/ophthalm|ocular|eye\b|b[\s-]*scan|choroid|retina|cataract|glaucoma|cornea/.test(specTxt)) {
       lines.push("");
@@ -1203,7 +1213,22 @@
     lines.push("**VERNACULAR TRANSLATION BLOCK (" + lang.toUpperCase() + (lang2 ? (" & " + lang2.toUpperCase()) : "") + ")**");
     lines.push("");
     if (forPdf) {
-      lines.push("Native Unicode vernacular text for " + lang + (lang2 ? (" and " + lang2) : "") + " (with statement checkboxes and signature blocks) is embedded automatically in the Word (.docx) export of this document for clean regional printing without PDF font substitution.");
+      var lowLang = String(lang || "").toLowerCase();
+      if (lowLang.indexOf("kannada") >= 0) {
+        var knTplBlock = (saved && saved.translatedText)
+          ? String(saved.translatedText).trim()
+          : vernacularTemplateBlock("Kannada", title, pi + piContact, dept + ", " + inst, tpls);
+        if (knTplBlock && /[\u0C80-\u0CFF]/.test(knTplBlock)) {
+          lines.push(knTplBlock);
+        } else {
+          lines.push("**\u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF \u0CAA\u0CA4\u0CCD\u0CB0 (\u0C95\u0CA8\u0CCD\u0CA8\u0CA1) - \u0CAD\u0CBE\u0C97\u0CB5\u0CB9\u0CBF\u0CB8\u0CC1\u0CB5\u0CB5\u0CB0 \u0CAE\u0CBE\u0CB9\u0CBF\u0CA4\u0CBF \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB2\u0CBF\u0C96\u0CBF\u0CA4 \u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF:**");
+          lines.push("- [ ] \u0C88 \u0CB8\u0C82\u0CB6\u0CCB\u0CA7\u0CA8\u0CBE \u0C85\u0CA7\u0CCD\u0CAF\u0CAF\u0CA8\u0CA6 \u0C89\u0CA6\u0CCD\u0CA6\u0CC7\u0CB6, \u0CB5\u0CBF\u0CA7\u0CBE\u0CA8 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB8\u0C82\u0CAD\u0CBE\u0CB5\u0CCD\u0CAF \u0C85\u0CAA\u0CBE\u0CAF\u0C97\u0CB3 \u0CAC\u0C97\u0CCD\u0C97\u0CC6 \u0CA8\u0CA8\u0CCD\u0CA8 \u0CAD\u0CBE\u0CB7\u0CC6\u0CAF\u0CB2\u0CCD\u0CB2\u0CBF (\u0C95\u0CA8\u0CCD\u0CA8\u0CA1) \u0CB8\u0C82\u0CAA\u0CC2\u0CB0\u0CCD\u0CA3\u0CB5\u0CBE\u0C97\u0CBF \u0CB5\u0CBF\u0CB5\u0CB0\u0CBF\u0CB8\u0CB2\u0CBE\u0C97\u0CBF\u0CA6\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CA8\u0CA8\u0CCD\u0CA8 \u0C8E\u0CB2\u0CCD\u0CB2\u0CBE \u0CAA\u0CCD\u0CB0\u0CB6\u0CCD\u0CA8\u0CC6\u0C97\u0CB3\u0CBF\u0C97\u0CC6 \u0CB8\u0CAE\u0CBE\u0CA7\u0CBE\u0CA8\u0C95\u0CB0 \u0C89\u0CA4\u0CCD\u0CA4\u0CB0 \u0CB8\u0CBF\u0C95\u0CCD\u0C95\u0CBF\u0CA6\u0CC6.");
+          lines.push("- [ ] \u0C88 \u0C85\u0CA7\u0CCD\u0CAF\u0CAF\u0CA8\u0CA6\u0CB2\u0CCD\u0CB2\u0CBF \u0CA8\u0CA8\u0CCD\u0CA8 \u0CAD\u0CBE\u0C97\u0CB5\u0CB9\u0CBF\u0CB8\u0CC1\u0CB5\u0CBF\u0C95\u0CC6 \u0CB8\u0C82\u0CAA\u0CC2\u0CB0\u0CCD\u0CA3 \u0CB8\u0CCD\u0CB5\u0CAF\u0C82\u0CAA\u0CCD\u0CB0\u0CC7\u0CB0\u0CBF\u0CA4\u0CB5\u0CBE\u0C97\u0CBF\u0CA6\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CAF\u0CBE\u0CB5 \u0CB8\u0CAE\u0CAF\u0CA6\u0CB2\u0CCD\u0CB2\u0CBE\u0CA6\u0CB0\u0CC2 \u0C95\u0CBE\u0CB0\u0CA3 \u0CA8\u0CC0\u0CA1\u0CA6\u0CC6 \u0CB9\u0CBF\u0C82\u0CA6\u0C95\u0CCD\u0C95\u0CC6 \u0CAA\u0CA1\u0CC6\u0CAF\u0CB2\u0CC1 \u0CA8\u0CA8\u0C97\u0CC6 \u0CB8\u0CCD\u0CB5\u0CBE\u0CA4\u0C82\u0CA4\u0CCD\u0CB0\u0CCD\u0CAF\u0CB5\u0CBF\u0CA6\u0CC6.");
+          lines.push("- [ ] \u0CA8\u0CA8\u0CCD\u0CA8 \u0CB5\u0CC8\u0CAF\u0C95\u0CCD\u0CA4\u0CBF\u0C95 \u0C97\u0CC1\u0CB0\u0CC1\u0CA4\u0CC1 \u0C97\u0CCB\u0CAA\u0CCD\u0CAF\u0CB5\u0CBE\u0C97\u0CBF\u0CB0\u0CC1\u0CA4\u0CCD\u0CA4\u0CA6\u0CC6; \u0CB5\u0CC8\u0CA6\u0CCD\u0CAF\u0C95\u0CC0\u0CAF \u0CA6\u0CBE\u0C96\u0CB2\u0CC6\u0C97\u0CB3\u0CA8\u0CCD\u0CA8\u0CC1 \u0CA8\u0CC8\u0CA4\u0CBF\u0C95 \u0CB8\u0CAE\u0CBF\u0CA4\u0CBF \u0CAA\u0CB0\u0CBF\u0CB6\u0CC0\u0CB2\u0CA8\u0CC6\u0C97\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB5\u0CC8\u0C9C\u0CCD\u0C9E\u0CBE\u0CA8\u0CBF\u0C95 \u0CAA\u0CCD\u0CB0\u0C95\u0C9F\u0CA3\u0CC6\u0C97\u0CC6 \u0CA8\u0CBE\u0CA8\u0CC1 \u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF \u0CA8\u0CC0\u0CA1\u0CC1\u0CA4\u0CCD\u0CA4\u0CC7\u0CA8\u0CC6.");
+        }
+      } else {
+        lines.push("Participant confirmed explanation in " + lang + (lang2 ? (" / " + lang2) : "") + " (WinAnsi PDF transliteration notice: use Word (.docx) export to print native Brahmic/Indic Unicode script sheets for participant signatures).");
+      }
     } else if (saved && saved.translatedText) {
       lines.push(String(saved.translatedText).trim());
     } else {
@@ -1436,14 +1461,14 @@
       tocRows.push("| " + (rawThesis.bodyChaptersInOrder.length + 1) + " | Annexures (Clinical Proforma, Consent Form, Masterchart Key) | - |");
     } else {
       tocRows.push("| 1 | Introduction | 1 |");
-      tocRows.push("| 2 | Aims and Objectives | - |");
-      tocRows.push("| 3 | Review of Literature | - |");
-      tocRows.push("| 4 | Materials and Methods | - |");
-      tocRows.push("| 5 | Observations and Results (Tables & Graphs) | - |");
-      tocRows.push("| 6 | Discussion | - |");
-      tocRows.push("| 7 | Summary and Conclusion | - |");
-      tocRows.push("| 8 | Bibliography / References | - |");
-      tocRows.push("| 9 | Annexures (Clinical Proforma, Consent Form, Key to Masterchart) | - |");
+      tocRows.push("| 2 | Aims and Objectives | 2 |");
+      tocRows.push("| 3 | Review of Literature | 3 |");
+      tocRows.push("| 4 | Material and Methods | 4 |");
+      tocRows.push("| 5 | Observations and Results (Tables & Graphs) | 5 |");
+      tocRows.push("| 6 | Discussion | 6 |");
+      tocRows.push("| 7 | Summary and Conclusion | 7 |");
+      tocRows.push("| 8 | References | 8 |");
+      tocRows.push("| 9 | Annexures I-III (CRF Proforma, Consent Form, Key to Masterchart) | 9 |");
     }
     prelims.push({
       heading: "Table of Contents",

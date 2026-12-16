@@ -216,7 +216,8 @@
     var patterns = [
       { re: /_{4,}/g, label: "Blank fill line (____)" },
       { re: /\[[^\]]*(?:Ref|University|Name of|Medical College|IEC Ref|Insert|TBD|Author)[^\]]*\]/gi, label: "Bracketed placeholder" },
-      { re: /\bTBD\b|\bLorem\s+ipsum\b|\bto\s+be\s+added\b/gi, label: "TBD / draft placeholder" }
+      { re: /\bTBD\b|\bLorem\s+ipsum\b|\bto\s+be\s+added\b/gi, label: "TBD / draft placeholder" },
+      { re: /DrillBit\s*\/\s*Turnitin/i, label: "Unguided plagiarism software slash-list" }
     ];
     var hits = [];
     for (var i = 0; i < patterns.length; i++) {
@@ -243,6 +244,17 @@
       issues.push({
         severity: "P0", code: "placeholder_author",
         message: "Placeholder author name ('Student Researcher' / 'Clinical Mentor') must be replaced with real full names, affiliations, and corresponding email."
+      });
+    } else if (/\bAnkit\s+Sharma\b|\b23M04189\b|\[?DEMO\s+(?:CANDIDATE|REG)/i.test(raw)) {
+      issues.push({
+        severity: "P0", code: "invented_demo_identity",
+        message: "Sample/demo candidate identity cannot be exported in a submission package; enter real author names and registration details."
+      });
+    }
+    if (meta && meta.requireAffiliations && !String(meta.affiliations || "").trim()) {
+      issues.push({
+        severity: "P0", code: "missing_affiliations",
+        message: "Institutional affiliation(s) for authors are required before exporting Submission PDF."
       });
     }
     if (meta && meta.requireCorrespondingEmail && !/@/.test(String(meta.email || meta.correspondingEmail || ""))) {
@@ -309,7 +321,7 @@
           message: "Text claims statistically significant benefit while the primary confidence interval crosses null."
         });
       }
-      if (isFinite(Number(resultsObj.i2)) && Number(resultsObj.i2) > 75 && /\bGRADE\s+Certainty[^|\n]*High\b/i.test(txt)) {
+      if (isFinite(Number(resultsObj.i2)) && Number(resultsObj.i2) > 75 && /(?:\bGRADE\s+certainty\s*(?:is|was|:|\|)\s*(?:rated\s+)?High\b|\+\+\+\+\s*High\b)/i.test(txt)) {
         issues.push({
           severity: "P1", code: "grade_cap_violated",
           message: "GRADE certainty cannot be 'High' when I2 > 75%; downgrade for inconsistency."
@@ -333,6 +345,12 @@
       issues.push({
         severity: "P0", code: "wordcount_header_in_submission_pdf",
         message: "Internal 'Word count:' header must not appear in submission PDF."
+      });
+    }
+    if (/\bStudent\s+Researcher\b|\bClinical\s+Mentor\b/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "placeholder_author_in_submission_pdf",
+        message: "Placeholder author ('Student Researcher' / 'Clinical Mentor') must not appear in submission PDF."
       });
     }
     return issues;
@@ -389,7 +407,30 @@
         if (!plagPct || /____|TBD|\[/i.test(plagPct)) {
           issues.push({
             severity: "P0", code: "missing_plagiarism_report",
-            message: "Enter your verified similarity index (%) from DrillBit / Turnitin / iThenticate before exporting Submission PDF."
+            message: "Enter your verified similarity index (%) from a single selected plagiarism tool before exporting Submission PDF."
+          });
+        }
+        var plagToolVal = String(acMeta.plagiarismTool || "").trim();
+        if (/DrillBit\s*\/\s*Turnitin/i.test(plagToolVal)) {
+          issues.push({
+            severity: "P0", code: "unguided_plagiarism_tool",
+            message: "Select the actual single plagiarism tool used (e.g. DrillBit or Turnitin) rather than an unguided slash-list."
+          });
+        }
+        var acIdentStr = [acMeta.candidate, acMeta.regNo, acMeta.guide, acMeta.hodName, acMeta.principalName].join(" ");
+        if (/\bAnkit\s+Sharma\b|\b23M04189\b|\[?DEMO\s+(?:CANDIDATE|REG|GUIDE|HOD|DEAN)/i.test(acIdentStr + " " + fullText)) {
+          issues.push({
+            severity: "P0", code: "invented_demo_identity",
+            message: "Sample/demo thesis identity fields must be replaced with your real candidate, registration, guide, and institution details."
+          });
+        }
+      }
+      if (o.requireDatasetTraceability && !isDemo) {
+        var dsHash = String(o.datasetHash || man.datasetHash || "").trim();
+        if (dsHash.length < 16) {
+          issues.push({
+            severity: "P0", code: "missing_dataset_traceability",
+            message: "Upload/bind a CSV dataset or master chart so all numerical results are traced to a SHA-256 dataset hash."
           });
         }
       }
@@ -399,6 +440,9 @@
     issues = issues.concat(checkTimelineConsistency(stRaw, fullText));
     issues = issues.concat(checkDefinitionRegistry(fullText));
     issues = issues.concat(checkClaimStrength(stRaw, fullText, o.resultsObj));
+    if (o.tableCount != null && Number(o.tableCount) >= 0) {
+      issues = issues.concat(checkTableCrossRefs(fullText, Number(o.tableCount)));
+    }
     if (o.resultsObj) {
       issues = issues.concat(checkCrossRenderNumbers(fullText, o.resultsObj));
       if (o.resultsObj.ciLower != null && o.resultsObj.ciUpper != null && o.resultsObj.estimate != null) {
@@ -431,6 +475,12 @@
     if (!hasCode(["causal_nnt_observational", "significance_claim_crosses_null", "rucam_confirmed_overclaim"])) {
       green.push("Claim strength matches evidence");
     }
+    if (!hasCode(["phantom_table_reference", "raw_ascii_typography_leak", "invented_demo_identity", "unguided_plagiarism_tool"])) {
+      green.push("Table cross-references & typography");
+    }
+    if (!hasCode(["missing_dataset_traceability"])) {
+      green.push("Dataset SHA-256 traceability");
+    }
 
     return {
       ok: red.length === 0,
@@ -442,6 +492,55 @@
       green: green,
       issues: issues
     };
+  }
+
+  function checkTableCrossRefs(text, tableCount) {
+    var issues = [];
+    var nTables = Number(tableCount || 0);
+    if (!text || nTables < 0) return issues;
+    var rx = /\bTable\s+(\d+)\b/g;
+    var m;
+    var bad = {};
+    while ((m = rx.exec(String(text))) !== null) {
+      var num = parseInt(m[1], 10);
+      if (num > nTables && !bad[num]) {
+        bad[num] = true;
+        issues.push({
+          severity: "P0",
+          code: "phantom_table_reference",
+          tableNumber: num,
+          tableCount: nTables,
+          message: "Manuscript cites Table " + num + ", but only " + nTables + " tables exist in the exported document."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkTypographyLint(renderedPdfText) {
+    var issues = [];
+    var s = String(renderedPdfText || "");
+    if (!s) return issues;
+    var checks = [
+      { rx: />=/g, label: "raw ASCII '>=' instead of typographic '>='" },
+      { rx: /<=/g, label: "raw ASCII '<=' instead of typographic '<='" },
+      { rx: /\bI2\b/g, label: "unformatted 'I2' instead of superscript 'I2'" },
+      { rx: /\bm\^2\b/g, label: "unformatted 'm^2' instead of superscript 'm2'" },
+      { rx: /\d+(?:\.\d+)?\s*x\s*ULN\b/gi, label: "ASCII 'x ULN' instead of multiplication sign" }
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var matches = s.match(checks[i].rx);
+      if (matches && matches.length) {
+        issues.push({
+          severity: "P0",
+          code: "raw_ascii_typography_leak",
+          count: matches.length,
+          sample: matches[0],
+          message: "PDF text contains " + matches.length + " instance(s) of " + checks[i].label + " (sample: '" + matches[0] + "')."
+        });
+      }
+    }
+    return issues;
   }
 
   SMD.gates = {
@@ -456,6 +555,8 @@
     checkArticleType: checkArticleType,
     checkClaimStrength: checkClaimStrength,
     scanSubmissionPdfBranding: scanSubmissionPdfBranding,
+    checkTableCrossRefs: checkTableCrossRefs,
+    checkTypographyLint: checkTypographyLint,
     evaluateManuscript: evaluateManuscript
   };
 

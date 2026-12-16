@@ -287,9 +287,9 @@ test("Acceptance v4 (Guided Completion): RED -> fills real authors/email/IEC/con
     submissionMode: true,
     isThesisMode: true,
     requireEthicsCheck: true,
-    academicMeta: { approvalNo: "IEC/BMCRI/2025/091 dated 12/04/2025", plagiarismPercent: "6%" },
-    authorsText: "Dr. Ankit Sharma, Prof. Ramesh Gupta",
-    meta: { requireCorrespondingEmail: true, email: "ankit.sharma@bmcri.edu.in" },
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091 dated 12/04/2025", plagiarismPercent: "6%", plagiarismTool: "DrillBit" },
+    authorsText: "Dr. Meera Nair, Prof. Rajesh Kulkarni",
+    meta: { requireCorrespondingEmail: true, email: "meera.nair@bmcri.edu.in" },
     manuscript: {
       sections: [
         { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
@@ -317,4 +317,70 @@ test("Acceptance v4 (Guided Completion): RED -> fills real authors/email/IEC/con
   assert.ok(manSrc.includes("auto-consistency-guard"));
   assert.ok(manSrc.includes("auto-imprecision-guard"));
   assert.ok(manSrc.includes("readiness-quick-save"));
+});
+
+test("v5 gates: checkTableCrossRefs rejects phantom Table 7 when only 3 tables exist & allows valid Table 3", () => {
+  const bad = gates.checkTableCrossRefs("On multivariable logistic regression (Table 7), HbA1c associated with DR.", 3);
+  assert.equal(bad.length, 1);
+  assert.equal(bad[0].code, "phantom_table_reference");
+  assert.equal(bad[0].severity, "P0");
+  assert.equal(bad[0].tableNumber, 7);
+
+  const ok = gates.checkTableCrossRefs("On multivariable logistic regression (Table 3), see Table 1 and Table 2.", 3);
+  assert.equal(ok.length, 0);
+
+  const evalRes = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091", plagiarismPercent: "6%" },
+    authorsText: "Dr. Ankit Sharma",
+    meta: { requireCorrespondingEmail: true, email: "ankit.sharma@bmcri.edu.in" },
+    tableCount: 3,
+    manuscript: {
+      sections: [{ heading: "Results", text: "Regression shown in Table 7." }]
+    }
+  });
+  assert.equal(evalRes.ok, false);
+  assert.ok(evalRes.red.some((x) => x.code === "phantom_table_reference"));
+});
+
+test("v5 gates: checkTypographyLint rejects raw ASCII >=, <=, I2, m^2, 21x ULN and accepts rendered Unicode", () => {
+  const dirty = gates.checkTypographyLint("HbA1c >= 8.0%, uACR <= 30 mg/g, BMI 23.6 kg/m^2, I2 = 97.0%, ALT 21x ULN.");
+  assert.equal(dirty.length, 5);
+  assert.ok(dirty.every((x) => x.severity === "P0" && x.code === "raw_ascii_typography_leak"));
+
+  const clean = gates.checkTypographyLint("HbA1c \u2265 8.0%, uACR \u2264 30 mg/g, BMI 23.6 kg/m\u00B2, I\u00B2 = 97.0%, ALT 21 \u00D7 ULN.");
+  assert.equal(clean.length, 0);
+});
+
+test("v6 adversarial gates: block [DEMO CANDIDATE], 23M04189, DrillBit/Turnitin slash-list, missing datasetHash, and Student Researcher in submission PDF", () => {
+  const adv = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    requireDatasetTraceability: true,
+    datasetHash: "",
+    academicMeta: {
+      candidate: "[DEMO CANDIDATE] Dr. Ankit Sharma",
+      regNo: "23M04189",
+      approvalNo: "IEC/BMCRI/2025/091",
+      plagiarismPercent: "6%",
+      plagiarismTool: "DrillBit / Turnitin"
+    },
+    authorsText: "Dr. Ankit Sharma",
+    meta: { requireCorrespondingEmail: true, requireAffiliations: true, affiliations: "", email: "test@example.edu" },
+    manuscript: { sections: [{ heading: "Abstract", text: "Test body." }] }
+  });
+  assert.equal(adv.ok, false);
+  const codes = adv.red.map((x) => x.code);
+  assert.ok(codes.includes("invented_demo_identity"));
+  assert.ok(codes.includes("unguided_plagiarism_tool"));
+  assert.ok(codes.includes("missing_dataset_traceability"));
+  assert.ok(codes.includes("missing_affiliations"));
+
+  const leaked = gates.scanSubmissionPdfBranding("Author: Student Researcher\nWord count: Main text 2400 words");
+  assert.equal(leaked.length, 2);
 });
