@@ -264,7 +264,7 @@ async function one(c) {
     d.figures = (d.figures || []).concat([{ id: name, type: "image", title: figTitle, src: `v1/kb/media/${name}.webp`, alt: meta.alt, caption: meta.caption, ar }]);
     fs.writeFileSync(c.file, JSON.stringify(d, null, 2) + "\n");
     patchBucket(c.id, d);
-    const src = best.kind === "commons" ? `${best.credit.author}; ${best.credit.page}` : "StewardMD (original, AI-generated with Vertex Gemini image)";
+    const src = best.kind === "commons" ? `${best.credit.author}; ${best.credit.page}` : "StewardMD original";
     fs.appendFileSync(path.join(REPO, "prep/lessons/media/ATTRIBUTION.md"), `| ${name}.webp (R2) | ${meta.caption} | ${src} | ${best.kind === "commons" ? best.credit.licenceName || best.credit.licence : "CC BY 4.0 (StewardMD original)"} |\n`);
     fs.appendFileSync(KEYS, c.id + "\n"); shippedKeys.add(c.id);
     state.shipped++; state[best.kind === "commons" ? "commons" : "ai"]++;

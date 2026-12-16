@@ -50,6 +50,8 @@
   function attributionLink(vis) {
     if (!vis || vis.kind !== "image") return "";
     var label = creditOf(vis);
+    // The app-wide line (smd-attrib.js, owner 2026-12-16); this module's own sheet stays as the fallback.
+    if (root.SMD_ATTRIB) return root.SMD_ATTRIB.link({ cr: label, li: vis.licence || vis.license || "", u: vis.sourceUrl || "" });
     return '<button type="button" class="pn-pearl-credit" data-pearl-credit="' + esc(label) + '" data-pearl-src="' + esc(vis.src || "") + '" aria-haspopup="dialog" aria-label="Image attribution and licence">Image Attribution and License (i)</button>';
   }
   function sheetHtml(credit, src) {

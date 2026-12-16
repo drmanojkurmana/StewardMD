@@ -73,7 +73,7 @@ try {
   await ev(`var c=TOKOS._st.session.list[0].c; document.querySelector('[data-act=us-pick][data-o="'+c.group+'"]').click(); return 1;`);
   await ev(`document.querySelector('[data-act=us-check]').click(); return 1;`);
   ok(await until(`return !!document.querySelector('.tus-verdict.ok');`), "the right plane is marked Correct");
-  ok(await ev(`return /FETAL_PLANES_DB/.test(document.querySelector('.tus-credit').textContent) && /CC BY 4\\.0/.test(document.querySelector('.tus-credit').textContent);`) === true, "the reveal credits the image (dataset and licence)");
+  ok(await ev(`var b = document.querySelector('.tus-credit .smd-attrib'), c = b ? b.getAttribute('data-smd-attrib') : ''; return /FETAL_PLANES_DB/.test(c) && /CC BY 4\\.0/.test(c);`) === true, "the reveal credits the image (dataset and licence)");
   ok(await ev(`return document.querySelectorAll('.tok-why li').length >= 2 && !!document.querySelector('.tus-src a[href^="https://doi.org/"]');`) === true, "what defines the plane is listed with its sources");
   ok(await ev(`var s=JSON.parse(localStorage.getItem('smd_tokos_v1')); return Object.keys(s.cards).some(function(k){return k.indexOf('fetal-planes.mbbs:')===0;});`) === true, "spaced repetition card saved under fetal-planes.mbbs");
   await shot("03-planes-reveal-right-paper");

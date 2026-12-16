@@ -387,7 +387,7 @@ try {
     }, null, { timeout: 10000 });
     const viewerInfo = await page.evaluate(() => ({
       open: !document.getElementById("smdImgLib").hidden,
-      credit: (document.querySelector("#smdImgLib .igl-vcredit") || {}).textContent || "",
+      credit: ((document.querySelector("#smdImgLib .igl-vcredit .smd-attrib") || { getAttribute: function () { return ""; } }).getAttribute("data-smd-attrib")) || "",
       cap: (document.querySelector("#smdImgLib .igl-vcap") || {}).textContent || "",
       w: document.querySelector("#smdImgLib .igl-vimg").naturalWidth,
     }));
