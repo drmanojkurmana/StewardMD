@@ -16,7 +16,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const json = (p) => JSON.parse(read(p));
 const COURSES = [
-  { id: "heart", dir: "clinix/heart-sounds", pre: "hs", lessons: ["hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08", "hs09"], test: "hs09", testQ: 7 },
+  { id: "heart", dir: "clinix/heart-sounds", pre: "hs", lessons: ["hs01", "hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08", "hs10", "hs11", "hs12", "hs13", "hs14", "hs15", "hs16", "hs09"], test: "hs09", testQ: 7 },
   { id: "lung", dir: "clinix/lung-sounds", pre: "rs", lessons: ["rs01", "rs02", "rs03", "rs04", "rs05", "rs06", "rs07", "rs08", "rs09", "rs10", "rs11", "rs12", "rs13"], test: "rs13", testQ: 10 }
 ];
 const BAD_TEXT = /[–—]|\s-\s|gemini|heart songs/i;
@@ -100,17 +100,26 @@ for (const c of COURSES) {
   });
 }
 
-test("lung: every clip names a recorded source, and the sources that need permission are marked", () => {
-  const ix = json("clinix/lung-sounds/index.json");
+for (const c of COURSES) test(`${c.id}: every clip names a recorded source, and the sources that need permission are marked`, () => {
+  const ix = json(`${c.dir}/index.json`);
   const used = new Set();
-  for (const id of COURSES[1].lessons) for (const s of json(`clinix/lung-sounds/lessons/${id}.json`).steps) if (s.audio) {
+  for (const id of c.lessons) for (const s of json(`${c.dir}/lessons/${id}.json`).steps) if (s.audio) {
     assert.ok(ix.credits[s.audio.credit], id + " " + s.id + " credit " + s.audio.credit);
     used.add(s.audio.credit);
   }
+  assert.deepEqual([...used].sort(), Object.keys(ix.credits).sort(), "every listed source is used");
   for (const k of used) assert.ok(ix.credits[k].cr, k + " has a name");
   assert.equal(ix.credits.hls.li, "CC BY 4.0");
   assert.equal(ix.credits.hls.ok, true);
-  for (const k of ["mediscuss", "ems", "wiki"]) assert.equal(ix.credits[k].ok, false, k + " needs permission or an author before paid release");
+  const held = c.id === "lung" ? ["mediscuss", "ems", "wiki"] : ["uw", "vet", "pcs", "own"];
+  for (const k of held) assert.equal(ix.credits[k].ok, false, k + " needs permission or an author before paid release");
+  assert.doesNotMatch(JSON.stringify(ix.credits), /heart songs|gemini/i);
+});
+
+test("both: the lesson order is the pack's (HS01 first, the HS09 review last; RS01 to RS13)", () => {
+  assert.deepEqual(json("clinix/heart-sounds/index.json").lessons.map((l) => l.id), COURSES[0].lessons);
+  const h = json("clinix/heart-sounds/lessons/hs02.json");
+  assert.ok(h.steps.some((s) => !s.repeat && /^more patients/i.test(s.title)), "HS02 core ends with more patients");
 });
 
 /* ---------- 2. pure helpers ---------- */
@@ -164,7 +173,7 @@ test("time drill answers come from each lesson's own timing line", () => {
   }
 });
 test("site maps cover the lessons with a single listening place", () => {
-  for (const id of ["hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08"]) assert.ok(P.HEART_SITE[id], id);
+  for (const id of ["hs01", "hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08", "hs10", "hs11", "hs12", "hs13", "hs14", "hs15", "hs16"]) assert.ok(P.HEART_SITE[id], id);
   for (const id of ["rs01", "rs02", "rs03", "rs04", "rs05", "rs06", "rs07", "rs08", "rs09", "rs10"]) assert.ok(P.LUNG_SITE[id], id);
 });
 

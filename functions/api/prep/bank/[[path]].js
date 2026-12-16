@@ -103,7 +103,7 @@ const APP_RE = new RegExp("^app/(?:" + [
   "tokos\\/learn\\/(?:[a-z0-9_-]{1,40}\\/){1,2}[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/media\\/[a-z0-9_-]{2,40}\\/[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/diagrams\\/[a-z0-9_-]{2,80}\\.svg",
-  // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-heart-pack.mjs, tools/clinix-lung-pack.mjs), one folder per lesson.
+  // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-ausc-pack.mjs), one folder per lesson.
   "clinix\\/heart-sounds\\/audio\\/hs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
   "clinix\\/lung-sounds\\/audio\\/rs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
 ].join("|") + ")$");

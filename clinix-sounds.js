@@ -13,7 +13,7 @@
  *   hsg / rsg   Glossary (terms in lesson text are tappable as well)
  *
  * CONTENT: every word, answer and timing comes from the owner's packs (clinix/heart-sounds/, clinix/lung-sounds/, built by
- * tools/clinix-heart-pack.mjs and tools/clinix-lung-pack.mjs). The drawings (timing of one cycle, where to listen) draw what
+ * tools/clinix-ausc-pack.mjs). The drawings (timing of one cycle, where to listen) draw what
  * the pack states for each lesson and say they are drawings, not the recording. S1 and S2 are not labelled on the trace:
  * finding them automatically was tested and was not reliable enough to teach from.
  * AUDIO: clinix/<course>/audio/<lesson>/<clip>.mp4 (AAC only). In a build with SMD_REMOTE_MEDIA=1 the clips are not in the app;
@@ -32,29 +32,37 @@
   /* ---------- the two courses ---------- */
   var COURSES = {
     heart: {
-      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs1", flag: "smd_clinix_heartsounds",
+      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs2", flag: "smd_clinix_heartsounds",
       title: "Heart sounds", unit: "heartbeat", scope: 4, test: "hs09",
-      groups: [["Lessons", ["hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08"]]],
-      drill: ["hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08"],
-      hero: "Seven sounds every clinician should know",
+      groups: [["Start here", ["hs01"]], ["Valve murmurs", ["hs02", "hs03", "hs04", "hs05", "hs06"]], ["Extra heart sounds", ["hs07", "hs08", "hs13", "hs14"]],
+        ["More conditions", ["hs10", "hs11", "hs12", "hs15", "hs16"]]],
+      drill: ["hs01", "hs02", "hs03", "hs04", "hs05", "hs06", "hs07", "hs08", "hs10", "hs11", "hs12", "hs13", "hs14", "hs15", "hs16"],
+      hero: "From normal lub-dub to every murmur that matters",
       tip: "Heart sounds are low-pitched and a phone speaker loses most of them.",
-      nameCue: "Each recording starts with a few normal beats. Listen for what changes.",
+      nameCue: "Find S1 and S2 first. Then listen for what is added.",
       timeQ: "When does the extra sound come?", timeCue: "Find S1 and S2 first, then place the extra sound or murmur.",
       when: [["sys", "In systole", "Between S1 and S2"], ["early", "Early in diastole", "Starts soon after S2"], ["late", "Late in diastole", "Just before S1"]],
-      whenOf: { hs02: "sys", hs03: "sys", hs04: "sys", hs05: "early", hs06: "early", hs08: "early", hs07: "late" },
+      // From each lesson's own timing line. Normal, continuous (PDA), two-timing (snap and click), triphasic (rub) and
+      // ASD (murmur plus split S2) are left out of this drill.
+      whenOf: { hs02: "sys", hs03: "sys", hs04: "sys", hs10: "sys", hs12: "sys", hs13: "sys", hs05: "early", hs06: "early", hs08: "early", hs07: "late" },
       pairs: [
+        ["hs01", "hs02", 0],
         ["hs02", "hs03", "Both systolic. MR is a flat murmur filling systole at the apex. AS rises and falls and stops before S2, at the base."],
+        ["hs02", "hs10", 0],
+        ["hs03", "hs12", 0],
         ["hs05", "hs06", "Both diastolic. AR is high-pitched and fades from S2. MS is a low rumble after an opening snap, at the apex."],
         ["hs08", "hs07", "Both low extra sounds, best with the bell at the apex. S3 comes just after S2, S4 just before S1."],
-        ["hs04", "hs03", "Both systolic at the base. The innocent murmur is soft and peaks early. AS is harsh and peaks later."]
+        ["hs04", "hs03", "Both systolic at the base. The innocent murmur is soft and peaks early. AS is harsh and peaks later."],
+        ["hs11", "hs10", 0],
+        ["hs15", "hs01", 0]
       ],
       prep: { hs02: "rheumatic-heart-disease", hs03: "rheumatic-heart-disease", hs05: "rheumatic-heart-disease", hs06: "rheumatic-heart-disease",
-        hs04: "cvs-exam", hs07: "cvs-exam", hs08: "congestive-cardiac-failure" },
+        hs01: "cvs-exam", hs04: "cvs-exam", hs07: "cvs-exam", hs08: "congestive-cardiac-failure", hs13: "cvs-exam", hs14: "cvs-exam" },
       prepAll: ["cvs-exam", "Cardiovascular examination MCQs"],
       wave: "M0 20 H40 L44 8 L48 32 L52 20 H92 L95 12 L98 28 L101 20 H160 L164 8 L168 32 L172 20 H212 L215 12 L218 28 L221 20 H300"
     },
     lung: {
-      id: "lung", pre: "rs", key: "smd_clinix_rs_v1", base: "/clinix/lung-sounds/", dataV: "rs1", flag: "smd_clinix_lungsounds",
+      id: "lung", pre: "rs", key: "smd_clinix_rs_v1", base: "/clinix/lung-sounds/", dataV: "rs2", flag: "smd_clinix_lungsounds",
       title: "Lung sounds", unit: "breath", scope: 6, test: "rs13",
       groups: [["Normal breath sounds", ["rs01", "rs02", "rs03", "rs04"]], ["Added sounds", ["rs05", "rs06", "rs07", "rs08", "rs09", "rs10"]],
         ["Putting it together", ["rs11", "rs12"]]],
@@ -445,6 +453,17 @@
     }
     else if (id === "hs08") { extra = bar(s2 + 32, 22, "cxhs-dg-x") + lab(s2 + 32, "S3", "cxhs-dg-l cxhs-dg-lx"); note = "Extra low sound just after S2"; }
     else if (id === "hs07") { extra = bar(s1b - 24, 22, "cxhs-dg-x") + lab(s1b - 24, "S4", "cxhs-dg-l cxhs-dg-lx"); note = "Extra low sound just before S1"; }
+    else if (id === "hs01") { note = "Normal: S1 starts systole, S2 starts diastole"; }
+    else if (id === "hs10") { extra = '<rect class="cxhs-dg-m" x="' + (s1 + 7) + '" y="' + (y - 28) + '" width="' + (s2 - s1 - 14) + '" height="28" rx="2"/>'; note = "Harsh murmur from S1 right up to S2 (pansystolic)"; }
+    else if (id === "hs11") { extra = '<path class="cxhs-dg-m" d="M' + (s1 + 7) + " " + y + " L" + s2 + " " + (y - 32) + " L" + (s1b - 7) + " " + y + ' Z"/>'; note = "Continuous murmur through systole and diastole, loudest at S2"; }
+    else if (id === "hs12") { extra = '<path class="cxhs-dg-m" d="M' + (s1 + 12) + " " + y + " L" + ((s1 + s2) / 2) + " " + (y - 32) + " L" + (s2 - 12) + " " + y + ' Z"/>'; note = "Diamond-shaped ejection murmur in systole"; }
+    else if (id === "hs13") { var ck = s1 + 70; extra = bar(ck, 26, "cxhs-dg-x") + lab(ck, "C", "cxhs-dg-l cxhs-dg-lx") + '<rect class="cxhs-dg-m" x="' + (ck + 6) + '" y="' + (y - 16) + '" width="' + (s2 - ck - 12) + '" height="16" rx="2"/>'; note = "Click (C) in mid to late systole, then a late systolic murmur"; }
+    else if (id === "hs14") { extra = bar(s1 + 18, 24, "cxhs-dg-x") + lab(s1 + 20, "EC", "cxhs-dg-l cxhs-dg-lx") + bar(s2 + 22, 24, "cxhs-dg-x") + lab(s2 + 24, "OS", "cxhs-dg-l cxhs-dg-lx"); note = "Ejection click (EC) just after S1; opening snap (OS) just after S2"; }
+    else if (id === "hs15") {
+      var zz = function (a, len) { var d = "M" + a + " " + (y - 4); for (var q = 0; q < len; q += 6) d += " L" + (a + q + 3) + " " + (y - 20) + " L" + (a + q + 6) + " " + (y - 4); return '<path class="cxhs-dg-w" d="' + d + '"/>'; };
+      extra = zz(s1 + 24, 60) + zz(s2 + 14, 36) + zz(s1b - 50, 30); note = "Three scratchy parts: systole, early diastole and atrial contraction";
+    }
+    else if (id === "hs16") { extra = '<path class="cxhs-dg-m" d="M' + (s1 + 14) + " " + y + " L" + ((s1 + s2) / 2 - 6) + " " + (y - 18) + " L" + (s2 - 18) + " " + y + ' Z"/>' + bar(s2 + 12, 30) + '<text x="' + (s2 + 12) + '" y="' + (y - 36) + '" class="cxhs-dg-l cxhs-dg-lx" text-anchor="middle">P2</text>'; note = "Soft ejection murmur, and S2 split into two (A2, P2) with the gap fixed"; }
     else return "";
     var br = function (x1, x2, t) { return '<path class="cxhs-dg-br" d="M' + x1 + " 24 L" + x1 + " 18 L" + x2 + " 18 L" + x2 + ' 24"/><text x="' + ((x1 + x2) / 2) + '" y="13" class="cxhs-dg-t" text-anchor="middle">' + t + "</text>"; };
     return svgFig("0 0 320 100", "Diagram of one heartbeat. " + note,
@@ -491,7 +510,8 @@
   // Where to listen: a front view (and for the lungs a back view) with the pack's best site marked.
   var HEART_AREAS = { A: [44, 38, "Aortic area: 2nd right space"], P: [76, 38, "Pulmonary area: 2nd left space"], E: [78, 56, "3rd or 4th left space"],
     T: [66, 76, "Lower left sternal edge"], M: [94, 88, "Apex"] };
-  var HEART_SITE = { hs02: ["M"], hs03: ["A"], hs04: ["A", "P"], hs05: ["E"], hs06: ["M"], hs07: ["M"], hs08: ["M"] };
+  var HEART_SITE = { hs01: ["M", "A", "P"], hs02: ["M"], hs03: ["A"], hs04: ["A", "P"], hs05: ["E"], hs06: ["M"], hs07: ["M"], hs08: ["M"],
+    hs10: ["T"], hs11: ["P"], hs12: ["T", "M"], hs13: ["M"], hs14: ["M", "A"], hs15: ["T"], hs16: ["P"] };
   var LUNG_SITE = { rs01: "periph", rs02: "bv", rs03: "trachea", rs04: "periph", rs05: "periph", rs06: "central", rs07: "bases", rs08: "periph", rs09: "neck", rs10: "lateral" };
   function torso(dx, label, inner) {
     return '<g transform="translate(' + dx + ' 0)"><path class="cxhs-mp-body" d="M44 6 h32 v10 c18 2 34 8 38 20 l4 76 h-116 l4 -76 c4 -12 20 -18 38 -20 z"/>' + inner +
@@ -981,7 +1001,7 @@
     cssDone = true;
     if (G.document.querySelector('link[href^="/clinix-sounds.css"]')) return;
     var l = G.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd1";
+    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd2";
     G.document.head.appendChild(l);
   }
 

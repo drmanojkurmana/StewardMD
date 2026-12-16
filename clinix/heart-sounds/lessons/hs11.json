@@ -1,0 +1,177 @@
+{
+ "id": "hs11",
+ "code": "HS11",
+ "title": "Patent Ductus Arteriosus (PDA)",
+ "short": "PDA",
+ "name": "Patent ductus arteriosus",
+ "category": "congenital",
+ "timing": "Continuous, through systole and diastole, peaking at S2",
+ "pitch": "Machinery-like",
+ "character": "Continuous machinery murmur",
+ "best_site": "Left upper sternal edge, below left clavicle (2nd left intercostal space)",
+ "position": "Supine/sitting",
+ "stethoscope": "Diaphragm",
+ "radiates_to": "Back",
+ "maneuvers": [],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Ductus stays open after birth; aorta to pulmonary artery shunt.",
+  "Continuous machinery murmur through S2.",
+  "Best below left clavicle.",
+  "Bounding pulse, wide pulse pressure."
+ ],
+ "key_points_easy": [
+  "Ductus stays open after birth; aorta to pulmonary artery shunt.",
+  "Continuous machinery murmur through S2.",
+  "Best below left clavicle.",
+  "Bounding pulse, wide pulse pressure."
+ ],
+ "listen_for": "Continuous machinery murmur through S2.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Before birth, a vessel called the ductus arteriosus connects the aorta to the pulmonary artery. It should close soon after birth. If it stays open, it is a patent ductus arteriosus. Aortic pressure is higher than pulmonary pressure in both systole and diastole. So blood flows through the ductus all the time, without stopping.",
+   "body_easy": "Before birth, a vessel called the ductus arteriosus connects the aorta to the pulmonary artery. It should close soon after birth. If it stays open, it is a patent ductus arteriosus. Aortic pressure is higher than pulmonary pressure in both systole and diastole. So blood flows through the ductus all the time, without stopping.",
+   "sentences": [
+    "Before birth, a vessel called the ductus arteriosus connects the aorta to the pulmonary artery.",
+    "It should close soon after birth.",
+    "If it stays open, it is a patent ductus arteriosus.",
+    "Aortic pressure is higher than pulmonary pressure in both systole and diastole.",
+    "So blood flows through the ductus all the time, without stopping."
+   ],
+   "sentences_easy": [
+    "Before birth, a vessel called the ductus arteriosus connects the aorta to the pulmonary artery.",
+    "It should close soon after birth.",
+    "If it stays open, it is a patent ductus arteriosus.",
+    "Aortic pressure is higher than pulmonary pressure in both systole and diastole.",
+    "So blood flows through the ductus all the time, without stopping."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Patent ductus arteriosus: continuous machinery murmur.",
+   "cue_easy": "Patent ductus arteriosus: continuous machinery murmur.",
+   "listen_for": "Murmur continues through S2 into diastole, no silence.",
+   "listen_for_easy": "Murmur continues through S2 into diastole, no silence.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs11/clip_01.mp4",
+    "dur": 9.87,
+    "peaks": "00enkgeaaipnqrmjnpniqkoojjjqhlkifjheief8igfffiecdeigffphhibmpuvzpmfilogelgcdhcghhefa7ff89dekjieonmevmnopvjffb6dfjsspplmhfggolhknjfkjfjiifjgigikiehkidnhokfinmjl8fjqrmsoleolkjnsmjillifjigfhicdihlgjgfimokgfaaipnprnjnpniqkoojjjqhlkifjieief8ihfffiecdciggfphhibmpuvzpmfilogelgcdhcghhefb7ff89dekjieonmevmnopvjffc5dfjsrpplmhfggolhknjfkjgjiifjgigikiehkidniolfinmil8fjqrmsoleolkknsmjikljgjigfhjcdihlgjgfimenjgeaanpnqrmlnpniqkokhijqilkifjgeief8idfffiecdiigcfphhi9mpuvzpmfilogelgdehcghhefa8ff89dekjieonmevmnpovjffb7dfjsspnlmhgeiojhknjfkjfjiifjfihikihhkidniokfinmjl8fjqrmsoliolkksrmjillifjigfhicdiilgjgfimojgeaampnprmjnpniqkokiijqilkifjgeief8iefffiecdiigcfphhiampuvzpmfilogelgdehcghhefa8ff89dekiieonmevmnpovjffb7dfjsrpolmhgeioihknjfkjfjiifjgihikihhkidniokfinmjl8fjqrmsolgolkkssmjilljfjigfhicdiilgjgfim2",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "Because flow never stops, the murmur is continuous. It runs through systole, through S2, and into diastole. It is loudest around S2. Doctors call it a machinery murmur, like a washing machine. Hear it best below the left clavicle. A continuous murmur is always abnormal. Also check the pulse: it is often bounding, with a wide pulse pressure.",
+   "body_easy": "Because flow never stops, the murmur is continuous. It runs through systole, through S2, and into diastole. It is loudest around S2. Doctors call it a machinery murmur, like a washing machine. Hear it best below the left clavicle. A continuous murmur is always abnormal. Also check the pulse: it is often bounding, with a wide pulse pressure.",
+   "sentences": [
+    "Because flow never stops, the murmur is continuous.",
+    "It runs through systole, through S2, and into diastole.",
+    "It is loudest around S2.",
+    "Doctors call it a machinery murmur, like a washing machine.",
+    "Hear it best below the left clavicle.",
+    "A continuous murmur is always abnormal.",
+    "Also check the pulse: it is often bounding, with a wide pulse pressure."
+   ],
+   "sentences_easy": [
+    "Because flow never stops, the murmur is continuous.",
+    "It runs through systole, through S2, and into diastole.",
+    "It is loudest around S2.",
+    "Doctors call it a machinery murmur, like a washing machine.",
+    "Hear it best below the left clavicle.",
+    "A continuous murmur is always abnormal.",
+    "Also check the pulse: it is often bounding, with a wide pulse pressure."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "PDA, another patient.",
+   "cue_easy": "PDA, another patient.",
+   "listen_for": "Continuous murmur peaking at S2.",
+   "listen_for_easy": "Continuous murmur peaking at S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs11/clip_02.mp4",
+    "dur": 16.21,
+    "peaks": "02a4334455349a64356a8ejfnpmomijhklkigailec889bdgaf988998da98876c89a457988935888a6ac9769987ab798a8nnlpmjhfqlbetpfabfh8dbb76bbaeh6888688637655534675534444434555544447954546776aeeiikninpvvohlojidfc9576daaak868b7856ee77563565654455757667445565456a544557acdlfifhqznksi8iidakfed6867eefc87a99a768865565674534544444447766566776a886579agbhdlopmpsjolggfjkdac9be5a8fdqf8788edd886976aa779a6a97898997756758475766787afhkrllompmhmcfhhca989667aa7bb346bb98888957ab6654636543344346665559a565573bhhihieijhjhhcecghde89a7778d7gg785ac7877566565564555433434555643355259a4687898ddjnnngfpidegqebab797ec8a69bd9d8d8aa98687997a787664565757599ae0000000000000000000000000000000002b5432445445a944468a9jjfplmojjhflhkfgaleec889bgadf68699cda9687c98a457898975586a6acb766988aba97aahnmmpmehqnjartfbaehecdb967badhg788568847765554575534434433455554445995555776adediknjinsvkohoej8fcb877dca9kg887b5857e67556565664454675757645565445a8444575cdjliehjzxnsrdiiiagkfe67877ebf889a9aa58786565474554554244447776666575aa58676acgghhmpmpqsgogdgfkedc99e9aa8fnqa868eedb789875aa699aa596898977667588765765869fekqrlmohphimfhghaa796668a97b6467b698889557b8664654654344444665455a7655677ehhiiifjhjjhgbefhcec8a7675dd7ga785c8877566666563555443433545663355535a6468889dddlnndgjpgedqncb7b79be88a98d8ddad9a896687959a876645667675899ae0000000000000000000000000000000",
+    "markers": [],
+    "credit": "vet",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "PDA, third example.",
+   "cue_easy": "PDA, third example.",
+   "listen_for": "Machinery quality, systole and diastole both noisy.",
+   "listen_for_easy": "Machinery quality, systole and diastole both noisy.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs11/clip_03.mp4",
+    "dur": 14.53,
+    "peaks": "7hpdc77bbcca7a9845756686464543475969877479a98dhmmfjafppmj89c5744566776554443322543458667abaedlfgaamnstkvmbgieh8a75a847765579744455666788b9346dba9kvjfnjsdirsmgnee9776557777665345766978479859cgh7fjdbdfhfrua4679686568336754487665744677899689bfacakpdheihfeca6a7dbb67754424423333343443456765bcdeg6bqmbilhgrole89965663566565555533554455787878888agfb8gc86hifa9cda67454666696675535744365435355988458769d8779jzkfiggggbbcaa8599665434563343443334334659955b97bhgbgnllkbegcgccfba8875657a75456665566569a8cc656668fgdcecmqkfcgmc69a783565566465344345567557556a859996667egdae9epkkjkcfacd8ab59776455555344442545445653586a8878fceca6kfcfe9gaihfa9b986ba88878626533352234554456678657c8bbie8bba99qozccffca97a79b856555443433364467757ab66a989bbf5c9dglkstedb7a888c8a6568665545333343355553466888a7587echiiad7eegkpadgeaj85ab735533743553333455344759686555bbbbbdagdgnrdadc8a8a8765554444444644335644445446777b9bb8c8vobfd9jkih7cb787677533655436853452234333565a955799cbff66edkcgjfdde785699a87875444443234346743777556666654aadgce9dqmphb96b884654646867546534444456345367875557667dfa8shac7adh9de9678746546444333446676ee64486968655hg2222222222222222222222222222222222222222226ankghjgiklqdd87bbcba9910",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: PDA = continuous machinery murmur through S2, below left clavicle, bounding pulse. Continuous = always abnormal.",
+   "body_easy": "Remember: PDA = continuous machinery murmur through S2, below left clavicle, bounding pulse. Continuous = always abnormal.",
+   "sentences": [
+    "Remember: PDA = continuous machinery murmur through S2, below left clavicle, bounding pulse.",
+    "Continuous = always abnormal."
+   ],
+   "sentences_easy": [
+    "Remember: PDA = continuous machinery murmur through S2, below left clavicle, bounding pulse.",
+    "Continuous = always abnormal."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "The PDA murmur is:",
+   "options": [
+    "Holosystolic",
+    "Continuous machinery",
+    "Early diastolic",
+    "Late systolic click"
+   ],
+   "answer_index": 1,
+   "answer": "Continuous machinery",
+   "explanation": "Flow continues in systole and diastole."
+  },
+  {
+   "question": "A continuous murmur is:",
+   "options": [
+    "Normal in children",
+    "Always abnormal",
+    "Only in pregnancy",
+    "Innocent if soft"
+   ],
+   "answer_index": 1,
+   "answer": "Always abnormal",
+   "explanation": "Continuous murmurs are always pathological."
+  }
+ ]
+}

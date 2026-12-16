@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 2,
  "built": "2026-12-16",
  "lessons": [
   {
@@ -16,7 +16,7 @@
    "full": 9,
    "clips": 5,
    "quiz": 2,
-   "mins": 2
+   "mins": 3
   },
   {
    "id": "rs02",
@@ -80,7 +80,7 @@
    "full": 9,
    "clips": 5,
    "quiz": 2,
-   "mins": 2
+   "mins": 3
   },
   {
    "id": "rs06",
@@ -213,8 +213,12 @@
  ],
  "glossary": [
   {
-   "term": "Auscultation",
-   "meaning": "Listening to body sounds with a stethoscope."
+   "term": "Intercostal space",
+   "meaning": "The space between two ribs. Used to say where to put the stethoscope."
+  },
+  {
+   "term": "Bell of stethoscope",
+   "meaning": "The small side, held lightly. Best for low-pitched sounds like S3, S4 and mitral stenosis."
   },
   {
    "term": "Inspiration",
@@ -301,12 +305,12 @@
    "meaning": "Spoken E heard as nasal A over compressed/consolidated lung."
   },
   {
-   "term": "Intercostal space",
-   "meaning": "Space between two ribs."
-  },
-  {
    "term": "Diaphragm of stethoscope",
    "meaning": "Large flat side; best for breath sounds."
+  },
+  {
+   "term": "Pericardial rub",
+   "meaning": "Scratchy sound from inflamed pericardium layers rubbing. Continues on breath-holding."
   }
  ],
  "clips": [
@@ -510,34 +514,34 @@
   }
  ],
  "credits": {
-  "hls": {
-   "cr": "Torabi, Shirani and Reilly, McMaster University, HLS-CMDS dataset. Cut, noise-reduced and levelled",
-   "li": "CC BY 4.0",
-   "u": "https://zenodo.org/records/15376628",
-   "ok": true
-  },
-  "simtech": {
-   "cr": "theSimTech Clinical Audio Database",
-   "li": "Free for medical simulation and teaching",
-   "u": "https://www.thesimtech.org/av-stimuli/audio/",
-   "ok": true
-  },
   "mediscuss": {
    "cr": "MEDiscuss Respiratory Auscultation, Prof. Shashikiran Umakanth, Manipal",
    "li": "",
    "u": "https://mediscuss.org/respiratory-auscultation/",
    "ok": false
   },
-  "ems": {
-   "cr": "EMSUK Learning",
-   "li": "",
-   "u": "https://www.emsuklearning.co.uk/breathing-sounds/",
-   "ok": false
+  "simtech": {
+   "cr": "theSimTech Clinical Audio Database",
+   "li": "Free for medical simulation and teaching, with attribution",
+   "u": "https://www.thesimtech.org/av-stimuli/audio/",
+   "ok": true
+  },
+  "hls": {
+   "cr": "Torabi, Shirani and Reilly, McMaster University, HLS-CMDS dataset. Cut, noise-reduced and levelled",
+   "li": "CC BY 4.0",
+   "u": "https://zenodo.org/records/15376628",
+   "ok": true
   },
   "wiki": {
    "cr": "Wikimedia Commons contributor",
    "li": "Free licence, author not recorded in the pack",
    "u": "",
+   "ok": false
+  },
+  "ems": {
+   "cr": "EMSUK Learning",
+   "li": "",
+   "u": "https://www.emsuklearning.co.uk/breathing-sounds/",
    "ok": false
   }
  }

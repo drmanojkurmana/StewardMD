@@ -162,7 +162,7 @@ jobs:
       # CliniX Heart sounds and Lung sounds: every screen of both courses, a real clip playing, layout on 320 / 390 / 430 px
       # and iPad, light and dark.
       - name: CliniX heart and lung sounds harness
-        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-sounds-ui.mjs
+        run: SOUNDS_PREVIEW=1 CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-sounds-ui.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

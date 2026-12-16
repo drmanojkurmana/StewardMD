@@ -36,9 +36,9 @@ body.dark #clinixRoot .cxhs-card { box-shadow: 0 0 0 1px var(--cx-line); }
   background: linear-gradient(135deg, var(--cxhs-acc) 0%, color-mix(in srgb, var(--cxhs-acc) 70%, #000) 100%); }
 body.dark #clinixRoot .cxhs-hero { background: linear-gradient(135deg, #0f3a47 0%, #082630 100%); color: #e6f3f7; }
 #clinixRoot .cxhs-hero-top { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
-#clinixRoot .cxhs-hero-txt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+#clinixRoot .cxhs-hero-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 #clinixRoot .cxhs-hero-txt b { font-size: 19px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
-#clinixRoot .cxhs-hero-txt span { font-size: 14px; line-height: 1.4; opacity: .88; }
+#clinixRoot .cxhs-hero-txt span { font-size: 14px; line-height: 1.4; opacity: .88; overflow-wrap: anywhere; }
 #clinixRoot .cxhs-hero .cxhs-ring { --ring-bg: rgba(255, 255, 255, .22); --ring-fg: currentColor; color: inherit; }
 #clinixRoot .cxhs-beat { display: block; width: 100%; height: 34px; margin: 10px 0 12px; position: relative; z-index: 1; }
 #clinixRoot .cxhs-beat path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .7;
@@ -46,7 +46,8 @@ body.dark #clinixRoot .cxhs-hero { background: linear-gradient(135deg, #0f3a47 0
 @keyframes cxhsTrace { to { stroke-dashoffset: -600; } }
 #clinixRoot .cxhs-go { width: 100%; justify-content: center; position: relative; z-index: 1; min-height: 48px; gap: 6px;
   background: var(--cx-surface) !important; color: var(--cx-ink) !important; border: 0; }
-#clinixRoot .cxhs-go span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#clinixRoot .cxhs-go { box-sizing: border-box; max-width: 100%; height: auto; padding-top: 10px; padding-bottom: 10px; }
+#clinixRoot .cxhs-go span:last-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.3; }
 
 #clinixRoot .cxhs-ring { --p: 0; --ring-bg: var(--cx-surface-2); --ring-fg: var(--cxhs-acc); flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; color: var(--cx-ink);
@@ -77,8 +78,8 @@ body.dark #clinixRoot .cxhs-hero .cxhs-ring::before { background: #0c3340; }
 #clinixRoot .cxhs-lrow-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 #clinixRoot .cxhs-lrow-txt b { font-size: 15.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 #clinixRoot .cxhs-lrow-txt span { font-size: 13px; color: var(--cx-muted); line-height: 1.35; }
-#clinixRoot .cxhs-badge { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  font-size: 12.5px; font-weight: 800; letter-spacing: .01em; background: var(--cx-tile, var(--cx-teach-soft)); color: var(--cx-tile-ink, var(--cxhs-acc)); text-align: center; line-height: 1.05; padding: 2px; overflow: hidden; }
+#clinixRoot .cxhs-badge { flex: 0 0 auto; min-width: 44px; width: auto; max-width: 68px; white-space: nowrap; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; letter-spacing: 0; background: var(--cx-tile, var(--cx-teach-soft)); color: var(--cx-tile-ink, var(--cxhs-acc)); text-align: center; line-height: 1.05; padding: 2px 5px; }
 #clinixRoot .cxhs-lrow--done .cxhs-badge { background: var(--cx-ok); color: #fff; }
 body.dark #clinixRoot .cxhs-lrow--done .cxhs-badge { color: #06171d; }
 #clinixRoot .cxhs-badge--sm { flex-basis: auto; width: auto; min-width: 32px; height: 24px; border-radius: 7px; padding: 0 7px; font-size: 11.5px; }
@@ -218,7 +219,7 @@ body.dark #clinixRoot .cxhs-mp-body { fill: #0f2b35; }
 #clinixRoot .cxhs-fb--bad > .material-symbols-rounded { color: var(--cx-bad); }
 #clinixRoot .cxhs-fb > div { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
 #clinixRoot .cxhs-fb b { font-size: 15px; }
-#clinixRoot .cxhs-link { border: 0; background: transparent; padding: 6px 0 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--cxhs-acc); cursor: pointer; text-align: left; min-height: 32px; }
+#clinixRoot .cxhs-link { display: inline-flex; align-items: center; border: 0; background: transparent; padding: 4px 0; margin-top: 2px; font: inherit; font-size: 14px; font-weight: 700; color: var(--cxhs-acc); cursor: pointer; text-align: left; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
 
 #clinixRoot .cxhs-score { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
 #clinixRoot .cxhs-score .cxhs-ring { flex-basis: 88px; width: 88px; height: 88px; }

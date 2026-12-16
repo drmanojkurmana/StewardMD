@@ -432,16 +432,21 @@ Built from the owner's two recorded packs (zips). Flags (clinix-flags.js, defaul
   clip below (tap to jump), Slow (0.75x, pitch kept) and Repeat. Then "What to remember", facts, a drawing of one heartbeat or one breath
   with where the sound falls, a where-to-listen map, and the pack MCQs. hs09 / rs13 are the listening tests (choices, answer + why).
   Drills: Name the sound, Time the sound (systole / early / late diastole; breathing in / out / both). Spaced review 1/3/7/14/30.
-- Data: `tools/clinix-heart-pack.mjs` and `tools/clinix-lung-pack.mjs` turn the unpacked zips into `clinix/heart-sounds/` and
-  `clinix/lung-sounds/` (index.json, lessons/*.json, audio/<lesson>/*.mp4). Audio is mono AAC in an .mp4 container (40k / 48k, 22.05 kHz):
-  the signed-URL route only signs webp|svg|png|jpg|mp4. Peaks 80 a second, base-36. Heart 79 clips 8.8 MB, lung 37 clips 3.2 MB.
+- Data: `tools/clinix-ausc-pack.mjs <part1> <part2>` turns the owner's auscultation pack v3 (sent 2026-12-16 in two zips, each with its
+  own filtered lessons.json / quiz.json, so they are MERGED by code, never unzipped over each other) into `clinix/heart-sounds/` and
+  `clinix/lung-sounds/` (index.json, lessons/*.json, audio/<lesson>/*.mp4). Order is the pack's: HS01, HS02-HS08, HS10-HS16, HS09 review;
+  RS01-RS13. 29 lessons, 159 clips (heart 13 MB, lung 3.4 MB), 62 MCQs, glossary split per course by which lessons use each term.
+  Audio is mono AAC in an .mp4 container (40k / 48k, 22.05 kHz): the signed-URL route only signs webp|svg|png|jpg|mp4. Peaks 80 a
+  second, base-36, recomputed from each clip (the pack's pcg/*.svg are from the same audio but coarser, so not shipped).
 - Hosting: like the other app media. `remote-media.js` BUNDLE_PREFIXES, `APP_RE` in functions/api/prep/bank/[[path]].js,
   `tools/upload-app-media.mjs` SOURCES; `build-www.sh` drops both audio folders when SMD_REMOTE_MEDIA=1. So R2 upload must come
   BEFORE any OTA built that way, or the clips will not play.
-- Credits: lung clips carry `credit` (index.json `credits`); shown behind the small "Sound attribution and license" line (smd-attrib.js `audio:1`).
-  Heart pack names no source, so no line. Licences: HLS-CMDS CC BY 4.0 and SimTech are fine; MEDiscuss (13 clips) and EMSUK (2) say
-  "confirm permission before commercial release"; 3 Wikimedia clips have no author recorded. Owner to decide before paid release.
+- Credits: every clip carries `credit` (index.json `credits`); shown behind the small "Sound attribution and license" line (smd-attrib.js
+  `audio:1`). ok:true: HLS-CMDS (CC BY 4.0), theSimTech. ok:false (pack says confirm before a paid release): MEDiscuss, EMSUK,
+  Wikimedia (no author recorded), Univ. of Washington, vetkardiyoloji library, Practical Clinical Skills, and `own` = the original
+  HS02-HS09 recordings whose rights the pack says to confirm. `node tools/clinix-ausc-pack.mjs --held <parts>` lists those clips.
 - Not auto-labelled: S1 / S2 detection was tried and was not reliable; markers come from the pack (relabelled where the pack's label misled).
-  The heart pack has no hs01 (normal heart sounds); owner said go ahead without it.
+- Quiz keys: the pack's QUIZ_KEY_REVIEW says all correct. Flagged to the owner 2026-12-16: HS11 Q2 keys "a continuous murmur is always
+  abnormal", but a venous hum is a common innocent continuous murmur.
 - Tests: test/clinix-sounds.test.mjs (packs, helpers, every screen and button through render/act); real browser: test/run-clinix-sounds-ui.mjs
   (CI clinix-ui job; layout at 320 / 390 / 430 / 820, light and dark; screenshots artifact clinix-sounds-screens).

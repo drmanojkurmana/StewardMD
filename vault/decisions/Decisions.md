@@ -13126,3 +13126,6 @@ media route signs only mp4 among audio-capable types; streamed from R2 for signe
 labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
 sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
 Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.
+Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
+tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
+so heart clips carry credits too, behind the same small line.

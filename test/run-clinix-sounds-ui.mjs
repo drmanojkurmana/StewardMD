@@ -106,6 +106,16 @@ const GEO = `(() => {
   return { bad: [...new Set(bad)].slice(0, 8) };
 })()`;
 const SIZES = [[320, 640, "small phone"], [390, 844, "phone"], [430, 932, "large phone"], [820, 1180, "iPad"]];
+// SOUNDS_PREVIEW=1 prints a small JPEG of each screen to the log between markers, so a preview can be pulled from the
+// job log where the artifact store cannot be reached. Off by default.
+async function preview(name) {
+  if (!process.env.SOUNDS_PREVIEW) return;
+  try {
+    const m = await ev("JSON.stringify([innerWidth, innerHeight])"), [w, h] = JSON.parse(m);
+    const s = await call("Page.captureScreenshot", { format: "jpeg", quality: 62, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
+    console.log(`@@PREVIEW ${name} ${s.result.data} @@`);
+  } catch {}
+}
 async function layout(label, file) {
   for (const [w, h, size] of SIZES) {
     for (const dark of [false, true]) {
@@ -114,6 +124,7 @@ async function layout(label, file) {
       await sleep(350);
       const g = await ev(GEO);
       ok(g && g.bad && g.bad.length === 0, `${label}: ${size} ${w}px ${dark ? "dark" : "light"}` + (g && g.bad && g.bad.length ? " -> " + g.bad.join("; ") : ""));
+      if (w === 390 && !dark) await preview(file);
       if (w === 390 || w === 820) {
         try {
           const full = await call("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
@@ -169,6 +180,7 @@ try {
     ok(played, `${course}: the recording plays and the time moves` + (played ? "" : " -> " + why));
     await sleep(1200);
     try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `${pre}-playing-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
+    await preview(`${pre}-playing`);
     const lit = await ev("(() => { const c = document.querySelector('#clinixRoot canvas.cxhs-scope'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })()");
     ok(lit > 500, `${course}: the live trace draws (${lit} pixels)`);
     await click('[data-act="cx-snd-loop"]');
@@ -189,10 +201,12 @@ try {
     await layout(`${course} summary`, `${pre}-summary`);
     await scrollTo('.cxhs-figs');
     try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `${pre}-figures-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
+    await preview(`${pre}-figures`);
     if (await ev("!!document.querySelector('#clinixRoot .cxhs-term')")) {
       await click('.cxhs-term');
       ok(await until("!!document.querySelector('#clinixRoot .cxhs-pop')"), `${course}: a glossary word opens its meaning`);
       try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `${pre}-glossary-pop-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
+      await preview(`${pre}-glossary-pop`);
       await click('.cxhs-pop [data-act="cx-snd-pop-close"]');
       ok(await until("!document.querySelector('#clinixRoot .cxhs-pop')"), `${course}: and closes`);
     }
@@ -236,19 +250,19 @@ try {
     await layout(`${course} compare`, `${pre}-compare`);
     await ev("SMD_CLINIX_SCREENS.back()");
     await until("!!document.querySelector('#clinixRoot .cxhs-hero')");
-    if (course === "lung") {
-      // A lung recording's source sits behind the small line, like a picture's.
-      await click('.cxhs-lrow[data-id="rs01"]');
+    {
+      // Each recording's source sits behind the small line, like a picture's.
+      const first = course === "lung" ? "rs01" : "hs01";
+      await click(`.cxhs-lrow[data-id="${first}"]`);
       await until("!!document.querySelector('#clinixRoot .cxhs-step')");
       await click('[data-act="cx-snd-next"]');
-      ok(await until("!!document.querySelector('#clinixRoot .smd-attrib')"), "lung: Sound attribution and license line under the player");
-      ok((await ev("document.querySelector('#clinixRoot .smd-attrib').textContent.indexOf('Sound attribution and license') === 0")) === true, "lung: it says Sound, not Image");
+      ok(await until("!!document.querySelector('#clinixRoot .smd-attrib')"), `${course}: Sound attribution and license line under the player`);
+      ok((await ev("document.querySelector('#clinixRoot .smd-attrib').textContent.indexOf('Sound attribution and license') === 0")) === true, `${course}: it says Sound, not Image`);
       await click('.smd-attrib');
-      ok(await until("!!document.querySelector('.smd-attrib-sheet')"), "lung: tapping it shows the source and licence");
-      try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `rs-attribution-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
+      ok(await until("!!document.querySelector('.smd-attrib-sheet')"), `${course}: tapping it shows the source and licence`);
+      try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `${pre}-attribution-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
+      await preview(`${pre}-attribution`);
       await ev("(document.querySelector('.smd-attrib-sheet [data-smd-attrib-close]').click(), true)");
-    } else {
-      ok((await ev("!document.querySelector('#clinixRoot .smd-attrib')")) === true, "heart: no credit line (no source recorded in the pack)");
     }
     await ev("(window.CLINIX.close(), true)"); await sleep(300); await openCx();
   }
