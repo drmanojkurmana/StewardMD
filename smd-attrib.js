@@ -101,9 +101,12 @@
     ensureCss();
     var d = describe(info);
     if (!d.who && !d.li && !d.u) return "";
-    var data = { cr: str(info.cr), li: str(info.li), u: d.u, ai: d.ai ? 1 : 0, o: info.o === "stewardmd" ? "stewardmd" : "", video: info.video ? 1 : 0 };
+    var data = { cr: str(info.cr), li: str(info.li), u: d.u, ai: d.ai ? 1 : 0, o: info.o === "stewardmd" ? "stewardmd" : "", video: info.video ? 1 : 0, audio: info.audio ? 1 : 0 };
     return '<button type="button" class="smd-attrib' + (extraClass ? " " + esc(extraClass) : "") + '" data-smd-attrib="' +
-      esc(JSON.stringify(data)) + '" aria-haspopup="dialog">' + (info.video ? "Video" : "Image") + " attribution and license" + ICON + "</button>";
+      esc(JSON.stringify(data)) + '" aria-haspopup="dialog">' + kind(info) + " attribution and license" + ICON + "</button>";
+  }
+  /* What the line is about: a picture, a video, or a recorded sound (CliniX heart and lung sounds). */
+  function kind(info) { return info && info.video ? "Video" : info && info.audio ? "Sound" : "Image";
   }
 
   /* ---------------- the sheet ---------------- */
@@ -125,13 +128,13 @@
     close();
     var d = describe(info), rows = "";
     rows += '<p class="smd-attrib-who">' + esc(d.who || "Source not recorded") + "</p>";
-    if (d.ai) rows += '<p class="smd-attrib-ai">AI-generated ' + (info && info.video ? "video" : "image") + "</p>";
+    if (d.ai) rows += '<p class="smd-attrib-ai">AI-generated ' + kind(info).toLowerCase() + "</p>";
     if (d.li) rows += '<p class="smd-attrib-li">License: ' + esc(d.li) + "</p>";
     var wrap = doc.createElement("div");
     wrap.className = "smd-attrib-sheet";
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
-    var head = (info && info.video ? "Video" : "Image") + " attribution and license";
+    var head = kind(info) + " attribution and license";
     wrap.setAttribute("aria-label", head);
     wrap.innerHTML = '<div class="smd-attrib-card"><h3>' + head + "</h3>" + rows +
       '<div class="smd-attrib-btns">' + (d.u ? '<button type="button" class="smd-attrib-src" data-smd-attrib-src="' + esc(d.u) + '">Open the source page</button>' : "") +

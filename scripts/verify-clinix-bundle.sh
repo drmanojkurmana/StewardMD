@@ -22,14 +22,16 @@ for f in clinix.js clinix-flags.js clinix-model.js clinix-content.js clinix-stor
          clinix-tutor.js clinix-diagrams.js clinix-audio.js clinix-screens.js \
          clinix-engine.js clinix-physiology.js clinix-profile.js clinix-examiner.js \
          clinix-lexicon.js clinix-dx.js clinix.css \
-         clinix-habit.js clinix-habit.css clinix-bridge.js; do
+         clinix-habit.js clinix-habit.css clinix-bridge.js \
+         clinix-sounds.js clinix-sounds.css; do
   [ -f "$WWW/$f" ] && say "$f" "ok" || bad "$f" "root glob in build-www.sh"
 done
 
 for f in manifest.json skills/core.json skills/respiratory.json skills/obgyn.json systems/obgyn.json \
          skills/anaesthesia.json systems/anaesthesia.json \
          diseases/copd.json diseases/pleural-effusion.json media/manifest.json \
-         dx-vocabulary.json presentations/breathlessness.json; do
+         dx-vocabulary.json presentations/breathlessness.json \
+         heart-sounds/index.json heart-sounds/lessons/hs02.json lung-sounds/index.json lung-sounds/lessons/rs01.json; do
   [ -f "$WWW/clinix/$f" ] && say "clinix/$f" "ok" || bad "clinix/$f" "cp -R clinix in build-www.sh"
 done
 

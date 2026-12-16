@@ -74,6 +74,16 @@
       desc: "PrepNucleus <-> CliniX links (owner 2026-12-16): a topic's MCQs in PrepNucleus, a PrepNucleus answer's " +
         "CliniX topic, the CliniX row on PrepNucleus home (clinix-bridge.js). Off (?clinixbridge=0): no cross links."
     },
+    smd_clinix_heartsounds: {
+      type: "bool", def: true, query: "clinixheart",
+      desc: "Heart sounds course (owner 2026-12-16, his recorded lessons): step lessons that explain then play each sound, " +
+        "a live trace, timing drawings, drills, compare and the listening test (clinix-sounds.js). Off (?clinixheart=0): the row is hidden."
+    },
+    smd_clinix_lungsounds: {
+      type: "bool", def: true, query: "clinixlung",
+      desc: "Lung sounds course (owner 2026-12-16, his recorded lessons), the same engine as the heart course, with a breath " +
+        "drawing and a chest map (clinix-sounds.js). Off (?clinixlung=0): the row is hidden."
+    },
     smd_clinix_haptics: {
       type: "bool", def: true, query: "clinixhaptics",
       desc: "Haptic feedback on lesson turns and answer checks (iOS native only)."

@@ -1,0 +1,565 @@
+{
+ "id": "hs03",
+ "code": "HS03",
+ "title": "Aortic Stenosis",
+ "short": "AS",
+ "name": "Aortic stenosis",
+ "category": "Systolic murmur",
+ "timing": "Systolic ejection, ends before A2",
+ "pitch": "Harsh",
+ "character": "Diamond-shaped (crescendo-decrescendo)",
+ "best_site": "Second right intercostal space",
+ "position": "Sitting up, leaning forward",
+ "stethoscope": null,
+ "radiates_to": "May be heard at the apex with a pitch change (Gallavardin phenomenon)",
+ "maneuvers": [
+  "Sitting up and leaning forward makes it louder"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Harsh, diamond-shaped systolic murmur at the second right intercostal space.",
+  "Ends before the aortic component of S2.",
+  "Later peaking = more severe stenosis; duration also reflects severity.",
+  "Significant AS: carotid upstroke is delayed and decreased.",
+  "At the apex the pitch may change (Gallavardin) but the diamond shape remains."
+ ],
+ "key_points_easy": [
+  "Narrow aortic valve: harsh diamond-shaped systolic murmur.",
+  "Later peak = worse stenosis.",
+  "Carotid pulse rises slowly and feels weak.",
+  "Lean the patient forward to hear it best."
+ ],
+ "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": false,
+   "body": "Aortic stenosis. The murmur of aortic stenosis is systolic and harsh in quality. This murmur is heard with the patient leaning forward and the stethoscope at the second right intercostal space.",
+   "body_easy": "In aortic stenosis, the aortic valve is narrow. Blood must push through a small opening. This makes a harsh (rough) murmur in systole. Systole is when the heart squeezes. To hear it best, ask the patient to lean forward. Put the stethoscope in the second right intercostal space. This is the space between the ribs, just right of the breastbone, near the top.",
+   "sentences": [
+    "Aortic stenosis.",
+    "The murmur of aortic stenosis is systolic and harsh in quality.",
+    "This murmur is heard with the patient leaning forward and the stethoscope at the second right intercostal space."
+   ],
+   "sentences_easy": [
+    "In aortic stenosis, the aortic valve is narrow.",
+    "Blood must push through a small opening.",
+    "This makes a harsh (rough) murmur in systole.",
+    "Systole is when the heart squeezes.",
+    "To hear it best, ask the patient to lean forward.",
+    "Put the stethoscope in the second right intercostal space.",
+    "This is the space between the ribs, just right of the breastbone, near the top."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen to a patient with typical aortic stenosis. I will begin with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to typical aortic stenosis. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_02_hs03_clip_01.mp4",
+    "dur": 24.03,
+    "peaks": "00012232323332422222210000000000000000000000000000000000000000000000000100000000apxvh4100000001010000000000003lxuc500000000000000000000000000000000000000000000008wyte5100000000000100000000003rwwh400000000100000000000000000000000000000000003sxwn8100000000001010000000001ewxl51000000000000000000000000000110100000000100001000117ebjga49admgphkmxurpwpuojf6arwrb5321110000000000000101000000000101111111100111001018gki76ffeijojlqtyxsjuzqf67owte64210000000000000011100000000000000000000004degjf66a9mgjpljmxrqowuqmi95jwxh841000000000000000000111100000111111101110011111101afejha4aaemgpikmwqqqvpupje6arwqb6321110000000000000111000000000011111111001111001018gki77edhjioilqtyysjvzqg67oxue6321000000000000001010000000000000000000000006ebjga68bemhpiklxuqprwupie6arxre731000000000000000000110000000111111111110011111112aegiha4abmkgpjlmwqqqwouoje5arwrb6321110000000000000101000000000011111111001111101018gki66fegiioilquyxtjvzqg66owue6321000000000000001100000000000000000000000018ebiga6aadmhpiklxuqqwpuoje6aqwqb63100000000000000000010100000011011111110011111100005ecjie67a8mgjpkjpxqplwupmj64jwxi841000000000000000000111000000110111111110011111112aegjf84abmkhpjllxprpvouojc5arwqc5321110000000000000101000000000011110111001111101018hki66fdgjjoilptyxskvzng57oxue732100000000000000101000000000000000000000002aeejha6abimgphkmxqrqwouoje5arwrc631000000000000000000101000001110111111100111101102aegje64aamehpjlmxmqqwusojc5hswqb632111000000000000010000000000010111011100111101112bhki66edgjjohlqtysojvzng6cqxue732100000000000000101000000000000000000000002aegjha5aamlhpjkmxqqpvnuoje5arwqb6310000000000000000001010000011101111111001111112aefif95abmjhpjlmxlqpvqtoic5erwqc632111000000000000011100000000000111011100111111112ahki6dediioilquyxrkvzpg77nwui8432000000000000001111000000000000000000000005ebjha4aamlgojlmwqqpvnuoje5arwqb6300000000000000000001100000011111111111001111115ebjha87admgpjklwxqprvupjf6arxwi8432110000000000000100000000000000000000000",
+    "markers": [
+     {
+      "at": 2.53,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Diamond shape and severity",
+   "repeat": false,
+   "body": "This murmur has a diamond shape and ends before the aortic component of the second heart sound. This murmur is due to the pressure gradient between the left ventricle and the aorta in systole. The severity of the stenosis is related to the duration of the murmur and especially to the delay in the peaking of this murmur. The later the murmur peaks, the more severe the stenosis.",
+   "body_easy": "This murmur is diamond-shaped. It starts soft, becomes louder, then becomes soft again. It ends before the second heart sound (S2). Why? In systole, pressure in the left ventricle is higher than pressure in the aorta. Blood pushes through the narrow valve and makes this sound. A longer murmur means more severe (worse) stenosis. The most useful sign is late peaking. If the murmur reaches its loudest point late, the stenosis is severe. Remember: later peak = worse stenosis.",
+   "sentences": [
+    "This murmur has a diamond shape and ends before the aortic component of the second heart sound.",
+    "This murmur is due to the pressure gradient between the left ventricle and the aorta in systole.",
+    "The severity of the stenosis is related to the duration of the murmur and especially to the delay in the peaking of this murmur.",
+    "The later the murmur peaks, the more severe the stenosis."
+   ],
+   "sentences_easy": [
+    "This murmur is diamond-shaped.",
+    "It starts soft, becomes louder, then becomes soft again.",
+    "It ends before the second heart sound (S2).",
+    "Why? In systole, pressure in the left ventricle is higher than pressure in the aorta.",
+    "Blood pushes through the narrow valve and makes this sound.",
+    "A longer murmur means more severe (worse) stenosis.",
+    "The most useful sign is late peaking.",
+    "If the murmur reaches its loudest point late, the stenosis is severe.",
+    "Remember: later peak = worse stenosis."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_04_hs03_clip_02.mp4",
+    "dur": 24.18,
+    "peaks": "0011221110000000000000000000000000000000000000000000000000000000000000000000000010000000cxyre4000000001011000000000008txuc20000000000000000000000000000000000000000000000dwytc200000000000100000000000bsxs920000000010000000000000000000000000000000000bsxvf3000000000011100000000004myuc41000000000000000010000000000000000000000010000000002aegjga4abmlgpjlmxqqpwnuoje6arwrc63211100000000000001110000000000011111110011100005efgjf67a9mgjpljmyrpowuqmj96jwxi841000000000000000000111000000110111101110011111102aeejha4abimhpilmxqqqwovojf5arxrc5321110000000000000111000000000001111111001111001018hli67edgjioilqtyxsjvzqg57oxue6422000000000000001110000000000000000000000006ebjha67bemgpikmxurqvwupjf6arwrc631000000000000000000101000000111111111110011111112afgjga5aamlhpjklxqrqwouojf5arxrb6321110000000000000110000000000111111111001111001018hki77edgiioimqtyysjvzoh67oxue6321000000000000001000000000000000000000000019fcjha69aemhpiklxuqpwpuoje6brwrb63100000000000000000011100000111011111110011111101018gki87dfdijpjlruyysjvzqg67oxue7422000000000000001111000000000000000000000006ebjhb67bemhpjlmwxrprwuqlf6arxwi841000000000000000000101000000111011111110011111102aegjf65a9mghpljmxqpqvusmjc5jwwpb632111000000000000110100000000000111011100111111114djkh6efdgjjofmqtyskkvzfg5ftxte732200000000000000101000000000000000000000002aegjf76abmkgpjkmxmrqwpupib5erxrc630000000000000000000101000001110111011100111110112afgjf66a9mggpkjmxqmqwuqmjc5jwxj9532111000000000000110100000000001111011100101111114dkkd5efchjjojlqtyskkvzgg6fuxmb632100000000000000101000000000000000000000002afgjf66abmehpkkmxlqqwusojb5jvxrc5300000000000000000001000000011001110111001011112aegjf67a9mghpkjmxqmqwuqmjc5jwxma532111000000000000110100000000001111011100101111113djkf6fdgiioilquyyskvyqg67oxue6422000000000000001010000000000000000000000006eajhb5abmegpikmwmrqwutojb5htxrb6300000000000000000001010000011011110111001111115fbjha89bemhpilmxurqwpuojf6arxrc5321110000000000000101000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Intensity and the carotid",
+   "repeat": false,
+   "body": "The intensity of the murmur of aortic stenosis correlates with the severity of obstruction across the aortic valve as long as the cardiac output is maintained. In significant aortic stenosis, the carotid upstroke is both delayed and decreased. This finding helps to separate significant aortic stenosis from innocent systolic murmurs.",
+   "body_easy": "If the heart is still pumping well, a louder murmur usually means a tighter valve. But check the carotid pulse in the neck. In severe aortic stenosis, the carotid pulse rises slowly and feels weak. Doctors call this a delayed and decreased carotid upstroke. This helps you separate severe aortic stenosis from an innocent murmur. In an innocent murmur, the carotid pulse is normal.",
+   "sentences": [
+    "The intensity of the murmur of aortic stenosis correlates with the severity of obstruction across the aortic valve as long as the cardiac output is maintained.",
+    "In significant aortic stenosis, the carotid upstroke is both delayed and decreased.",
+    "This finding helps to separate significant aortic stenosis from innocent systolic murmurs."
+   ],
+   "sentences_easy": [
+    "If the heart is still pumping well, a louder murmur usually means a tighter valve.",
+    "But check the carotid pulse in the neck.",
+    "In severe aortic stenosis, the carotid pulse rises slowly and feels weak.",
+    "Doctors call this a delayed and decreased carotid upstroke.",
+    "This helps you separate severe aortic stenosis from an innocent murmur.",
+    "In an innocent murmur, the carotid pulse is normal."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_06_hs03_clip_03.mp4",
+    "dur": 23.38,
+    "peaks": "00210000000000000000000000000111000000apxvh4100000001010000000000003lxuc500000000000000000000000000000000000000000000008vytf5100000000000100000000003rxwh400000000100000000000000000000000000000000003sxxo8100000000001000000000001evxl51000000010000000000000000000000010000000015feijf66b9mgipkjpxqpovuqmj94jwwi843211100000000000011110000000000011111110000002aegje66aamggpkkmxqrqwusmia5jvwqb630000000000000000000110000001100111011100111111016ebjga48bdmgpjkmwxqqrwupjf5arwvh8432110000000000000101000000000010111111100111111118gkkb6eedijoilqtyxsgvyqg76oxvk9432100000000000001111000000000000000000000006eajga66a9mgpjllwxqqlwuqmi65mwxi8410000000000000000001110000001110111111100111111116ebjhb48bemgpikmxuqqsvupjf6arwrd6322110000000000000100000000000011111111100111101018gki86efeijojlqtyysjvzph67oxuf7422000000000000001011000000000000000000000006fbjha56admhpjkmwxqppvuqmh69qwwi8410000000000000000001111000001110111111100111111111114cjke5dfcgjjojlqtxskkvzfg6fuxnb632100000000000000100000000000000000000000002afgje56abmegpilmxmrpwusoja5iuxrb631000000000000000000110000001100111011100111111016ebjha47bemhpjkmwxrpqvtqlf59qxxi8432110000000000000100000000000010111111100111111118hkkc6efbijnjlqtyxshvzqgb5oxxl9532100000000000001110000000000000000000000006ebjhd66a9mhppljoxqplvuqmj64jvwi8410000000000000000001100000001110111111100111111115ebjha48bemgpiklwwqprvupjf5arxsg7332110000000000000111000000000111111111100111101118gkia6dfeijoilqtyxskuyqg67oxui843200000000000000100100000000000000000000005ebjha66admgpjkmwxrprwupjf6arwwi84100000000000000000010100000011101111111001111115ebjha48aemgpikmxuqqrvupjf6arwrd6322110000000000000100000000000011111111100111101018hki8dfbgijolmtyxskkzqgb5ftxl9532100000000000001110000000000000000000000003aegjf66bcmgpjlmxxrpnwuqmi69qwwi8410000000000000000001000000001110111111100111113aegje68b9mgjpkjmxqqovuqmjc5jvwi8422111000000000000111000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Gallavardin phenomenon",
+   "repeat": false,
+   "body": "On occasion, the murmur of aortic stenosis can be heard at the cardiac apex with a change in pitch, a phenomenon described by Gallavardin. Despite this change in pitch, the murmur of aortic stenosis retains its diamond shape.",
+   "body_easy": "Sometimes you can also hear this murmur at the apex (tip of the heart). At the apex, the pitch (how high the sound is) changes. This is called the Gallavardin phenomenon. But one thing does not change: the diamond shape stays the same. So even at the apex, look for the diamond shape.",
+   "sentences": [
+    "On occasion, the murmur of aortic stenosis can be heard at the cardiac apex with a change in pitch, a phenomenon described by Gallavardin.",
+    "Despite this change in pitch, the murmur of aortic stenosis retains its diamond shape."
+   ],
+   "sentences_easy": [
+    "Sometimes you can also hear this murmur at the apex (tip of the heart).",
+    "At the apex, the pitch (how high the sound is) changes.",
+    "This is called the Gallavardin phenomenon.",
+    "But one thing does not change: the diamond shape stays the same.",
+    "So even at the apex, look for the diamond shape."
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_08_hs03_clip_04.mp4",
+    "dur": 24.58,
+    "peaks": "00011111111011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010100000002exxq9100000001011000000000000dvxm520000000000000000000000000000000000000000000005jyxl6200000000000100000000001exxj710000000010000000000000000000000000000000001fxxob3000000000010100000000008wxuc1100000000000000010000000000010000000000010000000002aegjf65aamehpjlmwmrqwusnjc5jwxrb5321110000000000001110000000000011100003begjf66a9mhhpkjmyrqpwuqmja5jwxi8410000000000000000001101000001111111011100101111018ecjga49aemhphlmxurqwpuoje6arxrb6321110000000000000101000000000111111111001111001018hki67fdgjjojlqtyxskvzqg67oxue7321000000000000001010000000000000000000000006ebjha67aemgpjkmwxrqrwupjf5arxtg841000000000000000000101000000111111111110011111112affihb5aalmgpjlmxqqqwoupje5arxrb6321110000000000000101000000000011111111001111101018hki77fdgjioilqtyysjvzqg66nxue7421000000000000001110000000000000000000000006ebjha69bemhpiklxuqqvtuojf6arwrc631000000000000000000101000000110111111110111111111001111101018hki67edgjioilqtyyskvyqg67nxue7422000000000000001010000000000000000000000018ebjga6abemhpilmxuqpwpuoje6arxrb631000000000000000000101000000111111111110111101114dfgje67b9mgjpkjmxqqowupmic5jwxi8432111000000000000100100000000110111011100111100114dkkd5efcgjjolmqyxskkzpgf5fuxl9532100000000000000111000000000000000000000002aegje67b9mghpljmyrmqvuqmia5jwxla530000000000000000000101000001101111011100101111115eeijf56b9mgjpkjpxrpowuqmj84jwxi8422111000000000000111100000000111111011100111111114dkkc6decgjjomltyytkkzphb5fuxl9532100000000000001101000000000000000000000003aegjf66a9mggpljmxqqowuqmj95jwxi84100000000000000000011110000011001110111001011114cegjf67a9ngjplkpxqppwuqmjc5jwxi8432111000000000000111100000000101111011100111111113djkc6fdgjjoilqtyssjvzmg6aoxud742100000000000000101000000000000000000000002aegjha7a9mggpljmwrnqwuqmj96jwwi8420000000000000000001110000001101111011100111112afgjhb8aamlhpjllwqqqwouoje5arwqc632111000000000000010100000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, the murmur of aortic stenosis is a harsh, diamond-shaped systolic murmur heard best at the second right intercostal space. This murmur stops before the second heart sound and may be associated with a delayed carotid upstroke.",
+   "body_easy": "Remember: aortic stenosis = a harsh, diamond-shaped systolic murmur, heard best in the second right intercostal space. It stops before S2. The carotid pulse may rise slowly (delayed upstroke).",
+   "sentences": [
+    "To recap, the murmur of aortic stenosis is a harsh, diamond-shaped systolic murmur heard best at the second right intercostal space.",
+    "This murmur stops before the second heart sound and may be associated with a delayed carotid upstroke."
+   ],
+   "sentences_easy": [
+    "Remember: aortic stenosis = a harsh, diamond-shaped systolic murmur, heard best in the second right intercostal space.",
+    "It stops before S2.",
+    "The carotid pulse may rise slowly (delayed upstroke)."
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen once again to a patient with a significant aortic stenosis.",
+   "cue_easy": "Listen again to a significant aortic stenosis.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_10_hs03_clip_05.mp4",
+    "dur": 24.18,
+    "peaks": "012100000000000000000000000000000000000000000000000000000000000000000000000000001000000002pxxp9100000001011000000000000dvxm510000000000000000000000000000000000000000000006jyxl5100000000000100000000001exwi510000000010000000000000000000000000000000002fxxo8200000000001000000000000awxm9100000000000000010000000000010000000000010000000014degjf56b9mgipkjmxqpowuqmjb6jwxh843211100000000000011000000000001111101000005ebjha68aemgpjlmwxrprvupif6arxvh741000000000000000000101000000110011111110011111102aegje56a9mggpkjmxrmqwupmjc5jwxna532111000000000000111100000000001111011100111111113djkg6eedgjioglqtyskjvzfg6ftwqd742200000000000000100000000000000000000000002afgje56aanegpjlmxmqqwvtnjb5gsxrb530000000000000000000110000001100111011100111111013aegje67b9mggpkjmxqppwupmjc5jwwi8432111000000000000110000000000101111011100111111114djlc5efbhjjollqtxskjzzfg6fuxm9432100000000000000101000000000000000000000002aegjf56aamggpllmxqqqwusmja5jwwqb6300000000000000000001000000011011110111001011100101111113djki6dfcgjjohlqtysjjvzgg5fuxte742100000000000000100000000000000000000000002aegje86abmkhpikmxmqqvnuoia5crxrb630000000000000000000101000001111111011100111111115ebjha46a9mgpjllwxqplwuqmi65mvwi8432111000000000000111000000000010111111100111111116djkc6efbhjjnlltyysivypgb4jtxm9532100000000000001101000000000000000000000006eeijf67a8mhjpkjpyrqnwuqmj64jvxi8410000000000000000001110000001100111111100111111016eajha46bcmgpjklxxqpqwuqmg69rwxi8422110000000000000101000000000011111111100111111118gkkc6dfbiiomlqtyxsgvzqgb5nxxl9532000000000000001110000000000000000000000005eajhd66b9nhopljpxqqlvupmj64jvwi84100000000000000000011110000011101111111001111115ebjgb57b9mgpjllwxrqlvupmj67pwxi8432111000000000000111000000000011111111100111111117gjkcdfbgijollqtyskkyzfg6fuxla532100000000000000110000000000000000000000002aegjf57a9mgjpljpxrqlwuqmj64jwwi8410000000000000000001101000001110111111100111112aegjf67bamghpkkmxqmqwuqmjc5jwwma5321110000000000001100000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s11",
+   "type": "text",
+   "title": "Positioning pearl",
+   "repeat": false,
+   "body": "Proper positioning of the patient remains crucial for accurate cardiac auscultation. In many patients, the murmur of aortic stenosis is significantly louder when the patient is sitting up and leaning forward. Proper patient positioning requires only a few seconds but pays enormous dividends for the clinician who invests this time.",
+   "body_easy": "Patient position matters a lot. Always take a few seconds to position the patient correctly. For aortic stenosis, sit the patient up and ask them to lean forward. The murmur often becomes much louder. A few seconds of good positioning can make the diagnosis easy.",
+   "sentences": [
+    "Proper positioning of the patient remains crucial for accurate cardiac auscultation.",
+    "In many patients, the murmur of aortic stenosis is significantly louder when the patient is sitting up and leaning forward.",
+    "Proper patient positioning requires only a few seconds but pays enormous dividends for the clinician who invests this time."
+   ],
+   "sentences_easy": [
+    "Patient position matters a lot.",
+    "Always take a few seconds to position the patient correctly.",
+    "For aortic stenosis, sit the patient up and ask them to lean forward.",
+    "The murmur often becomes much louder.",
+    "A few seconds of good positioning can make the diagnosis easy."
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "text",
+   "title": "More patients: same sound, different recordings",
+   "repeat": false,
+   "body": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "body_easy": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "sentences": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ],
+   "sentences_easy": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "audio",
+   "title": "More patients 1",
+   "repeat": false,
+   "cue": "Aortic stenosis, early example, another patient.",
+   "cue_easy": "Aortic stenosis, early example, another patient.",
+   "listen_for": "Diamond-shaped ejection murmur.",
+   "listen_for_easy": "Diamond-shaped ejection murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/clip_06.mp4",
+    "dur": 9.42,
+    "peaks": "0112czxzvvokce99b97321111111118pomlkga4321111111111111111111111111119pzzvvvojghea78741111111114gpkmlkha332111111111111111111111111111czvzvvtlge89b97421111111118ppmmkgb6321111111111111111111111111119pzzvvvojfheaa8741111111112cpomlkha331111111111111111111111111111czwzvvvnked9ab7421111111116jpmmkie7321111111111111111111111111115ozzvvvojfhe8a87421111111128pomlkha231211111111111111111111111111cyzzvvvoked9ab7421111111116hpkmljg9331111111111111111111111111113hzzvvvojfhe8a87421111111118pomlkha2311111111111111111111111111119pzzvvvoked96b7431111111116hpkmlkg9332111111111111111111111111112czzzvvojdhe8a87421111111118pomlkha2311111111111111111111111111119pzzvvvokde97b8531111111114gpkmlkga332111111111111111111111111111czxzvvqlhhe8a88421111111118pomlkha43111",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s14",
+   "type": "audio",
+   "title": "More patients 2",
+   "repeat": false,
+   "cue": "Aortic stenosis, late/severe example.",
+   "cue_easy": "Aortic stenosis, late/severe example.",
+   "listen_for": "Longer murmur, late peak: more severe.",
+   "listen_for_easy": "Longer murmur, late peak: more severe.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/clip_07.mp4",
+    "dur": 9.32,
+    "peaks": "0112czyzwvoic4422114798aeajkb48nomkjga4321111111111111111111111111119pzzvvvof652211256a9ebelb86hokmkjha33211111111111111111111111116ozzvwvof64421114798edgjka38nomkjga332111111111111111111111111111czvzvvunf54221126aaebddkc87nommjhc632111111111111111111111111119pzzvwvof64221145798eajkba6hokmkjg9331111111111111111111111111113czzxvvof844221136a9ebdjla58nomkkha23211111111111111111111111111czvzvvtme4422114799aeajkb58nomljhb6321111111111111111111111111119pzzvvvof643211256a9ebdke84eommkkha33211111111111111111111111113gzzvwvof74422114798cebjkb38nomkjha232111111111111111111111111111czzzvvvof65221126aaecdekb86hokmkjf843111111111111111111111111119pzzvvvof64321134798eajkdb5fokmkjha331111111111111111111111111111czyzvvojc45221136a9ebdjkb58nomkkha4421",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s15",
+   "type": "audio",
+   "title": "More patients 3",
+   "repeat": false,
+   "cue": "Mid-systolic murmur at right upper sternal border (manikin).",
+   "cue_easy": "Mid-systolic murmur at right upper sternal border (manikin).",
+   "listen_for": "Ejection murmur in the aortic area.",
+   "listen_for_easy": "Ejection murmur in the aortic area.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/clip_08.mp4",
+    "dur": 15,
+    "peaks": "012445566433453544755344467756558766467779967887665555444445645567644444554444456795636655435666457a76667667985779574754553335554698535247775467628676869736644886559696546468b87687554436623454554ccb76434475324566443876367633575777777976566778866a95578ba952ajmga98555654667424344555777788763458776548a66566889a579ba85446653444779ffed8aegcb8765744767797877673556667668aa966657897797ca854443332336466676557776788754476995bedca747778889798768699a7688965764577865994574344666333343554475874555543466677787a96678889867aa65555442456867764343224554442455445747663553367567568667766788567988744332453354445653334445546533433477753446644546678b77677778a65969ba738865654553554554433456433177777694457465676767a98585669898668945459878633464664323465243dnmcaa9998dhffb755776cbca9ca775698a878987954543326ac887989943434534433236659a5667755456568668a77576889a67987553irzpb7776666557753333232322434697657754556657559a79577588a65988666443343335544hqvocc9ef87733324448a97687445466675599b666568998896946344566dc8aa7464654444442453454459955665455666879ba9676667898798a87542542224677665655424644443334344aa6677433667867579989777788975aa7674344535445445467755432245332365676756653356668778b9866888a965a996642232434637756455",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s16",
+   "type": "text",
+   "title": "What it sounds like",
+   "repeat": true,
+   "body": "The murmur of aortic stenosis is systolic and harsh in quality. This murmur is heard with the patient leaning forward and the stethoscope at the second right intercostal space.",
+   "body_easy": "In aortic stenosis, the aortic valve is narrow. Blood must push through a small opening. This makes a harsh (rough) murmur in systole. Systole is when the heart squeezes. To hear it best, ask the patient to lean forward. Put the stethoscope in the second right intercostal space. This is the space between the ribs, just right of the breastbone, near the top.",
+   "sentences": [
+    "The murmur of aortic stenosis is systolic and harsh in quality.",
+    "This murmur is heard with the patient leaning forward and the stethoscope at the second right intercostal space."
+   ],
+   "sentences_easy": [
+    "In aortic stenosis, the aortic valve is narrow.",
+    "Blood must push through a small opening.",
+    "This makes a harsh (rough) murmur in systole.",
+    "Systole is when the heart squeezes.",
+    "To hear it best, ask the patient to lean forward.",
+    "Put the stethoscope in the second right intercostal space.",
+    "This is the space between the ribs, just right of the breastbone, near the top."
+   ]
+  },
+  {
+   "id": "s17",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen to a patient with typical aortic stenosis. I will begin with three normal beats and then add the murmur.",
+   "cue_easy": "Now listen to typical aortic stenosis. First, 3 normal beats. Then the murmur starts. Notice the change.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_13_hs03_clip_06.mp4",
+    "dur": 24.08,
+    "peaks": "0023223232323242222221000000000000000000000000000000000000000000000000111000000awyvh4100000001010000000000008lxuc20000000000000000000000000000000000000000000000dwytc2100000000001000000000007sxs9300000000100000000000000000000000000000000009sxvf5100000000001000000000003mxuh5100000000000000000010000000000010000000000010000000012aegjf649amegpikmxmqqwusojc5jvwrc532111000000000000011110000000011111011100111101113djli7cfcgjjoimqtysjjvzhg6etxue74210000000000000011100000000000000000000005fbjha67bemgpjlmxxrqswupjf6arwvh841000000000000000000101000000111111111110011111012afgjf56b9mggpljmxrmqwuqmjc5jwxnb632111000000000000111100000000001111011100101101114djkh6efchjiogmqtyskjvzgg5fuxrd632100000000000000101000000000000000000000002aegjf66abmfgpjkmxmrqwutoia5gsxrb631000000000000000000100000001101111011100111111112aegjf67bamhhpljnxqpqwvqmjc6kwxi8422111000000000000111100000000001101011100101110113cjld5dfbgijpllquytkkzzfg6fuxl9432100000000000000100000000000000000000000012aegif56aamghpkkmypqpwusmja6jvwqb63100000000000000000011100000110111101110011111000017ebjha69admhpiklxurpwpuoje6arxrc631000000000000000000100000000111111111110111101114dfgjf56a9mhjpljmxrqovuqmjc5jwwi8432111000000000000111000000000010111011100111111114djkd5eebgjjollqyxskkzqgg6fuxm9532100000000000000101000000000000000000000002aegje56a9mggpkjmxqmqwvqmja5jvxma530000000000000000000110000001100111011100101111115eeijf67bamhipljoxrqowvqmj94jwwi8432111000000000000110000000000100111011100111111113djkc6debgjjomltyyskkzqhb4fuxla432100000000000001101000000000000000000000003aegjf67b9mghpkjmxqqpwuqmj95jwxi74100000000000000000011100000011011110111001011114cegif67b9mhipkkpxrpowuqmjc5kwxi8432111000000000000111000000000011111011100111111114djkc6fdgjjoimqtysskwzmg6aoxue632100000000000000101000000000000000000000002aegjha7b9mggplkmxqmqwuqmja5jwxi9520000000000000000001110000001101111011100111112afgjha89anlgpjlmxqqqwnuoje5arxrb632111000000000000011000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.53,
+      "label": "Murmur starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s18",
+   "type": "text",
+   "title": "Diamond shape and severity",
+   "repeat": true,
+   "body": "This murmur has a diamond shape and ends before the aortic component of the second heart sound. This murmur is due to the pressure gradient between the left ventricle and the aorta in systole. The severity of the stenosis is related to the duration of the murmur and especially to the delay in the peaking of this murmur. The later the murmur peaks, the more severe the stenosis.",
+   "body_easy": "This murmur is diamond-shaped. It starts soft, becomes louder, then becomes soft again. It ends before the second heart sound (S2). Why? In systole, pressure in the left ventricle is higher than pressure in the aorta. Blood pushes through the narrow valve and makes this sound. A longer murmur means more severe (worse) stenosis. The most useful sign is late peaking. If the murmur reaches its loudest point late, the stenosis is severe. Remember: later peak = worse stenosis.",
+   "sentences": [
+    "This murmur has a diamond shape and ends before the aortic component of the second heart sound.",
+    "This murmur is due to the pressure gradient between the left ventricle and the aorta in systole.",
+    "The severity of the stenosis is related to the duration of the murmur and especially to the delay in the peaking of this murmur.",
+    "The later the murmur peaks, the more severe the stenosis."
+   ],
+   "sentences_easy": [
+    "This murmur is diamond-shaped.",
+    "It starts soft, becomes louder, then becomes soft again.",
+    "It ends before the second heart sound (S2).",
+    "Why? In systole, pressure in the left ventricle is higher than pressure in the aorta.",
+    "Blood pushes through the narrow valve and makes this sound.",
+    "A longer murmur means more severe (worse) stenosis.",
+    "The most useful sign is late peaking.",
+    "If the murmur reaches its loudest point late, the stenosis is severe.",
+    "Remember: later peak = worse stenosis."
+   ]
+  },
+  {
+   "id": "s19",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_15_hs03_clip_07.mp4",
+    "dur": 24.13,
+    "peaks": "011122111000000000000000000000000000000000000000000000000000000000000000000000001000009pyvh4100000001011000000000003lxue500000000000000100000000000000000000000000000007wyti5100000000000100000000003nxxi400000000100000000000000000000000000000000003qxxo8100000000001000000000000ewxm51000000000000000011011000000000000000000010000000002aegjha49bmkhpjlmxqrqwouojf6arwrc63211100000000000001110000000000111111110011100004dfgjf66a9mhjqljmxrppwuqmja6jwxi8410000000000000000001110000001101111011100111111019edjha5aaemgphlmxqrqwpupjf6arxrc5321110000000000000111000000000011111111001111001018gli76edgjioilqtyxsjvzqg67oxue6321000000000000001010000000000000000000000006ebjha67bemgpikmxurqswupjf6arxre641000000000000000000101000000111111111110011111102aegjga5aamlgpjlmxqrqwouoje5arxrb6321110000000000000110000000000011111111001111101018gli77fdhiioimqtyysjvzqh67oxue7421000000000000001010000000000000000000000018fbjha6aaemhpillxuqqwpuojf6brxrb63100000000000000000011100000011011111111001111111018gki97dfeijpjlquyysjvzqg67owug8432000000000000001001000000000000000000000006ebjha66acmgpjlmxxrqnwuqni69qwxi841000000000000000000111000000111011111110011111102aegjf54aamfhpllmxqqqvusmjc5kvxqc632111000000000000111100000000000111011100111111113djki6eedgjjohmrtyskkvzfg5ftxue742200000000000000101000000000000000000000002aegjf96abmkgpjlmxmrqwoupib5crxrb631000000000000000000111000001110111011100111111112afgje66a9mggpkkmxrmqwuqmjc5jwwla532111000000000000110100000000000111011100101111114djkf6efdgjjnglqtzskkvzgg5fuxoc632100000000000000111000000000000000000000002aegjf66abmehpjlmxmqqwvtojb5huxrc5300000000000000000001000000011011110111001111112aegjf66b9mghpkjmxqmpwvrmjc5jwxob632111000000000000110100000000001111011100101111113djkg6fdgjioilqtyyskvyqg67oxue6422000000000000001110000000000000000000000006eajha4abmhgpjlmwmrqwtuoja5frxrb5300000000000000000001110000011011110111001111115ebjha89aemgpikmxuqpwpuoje6arxrb63221100000000000001000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s20",
+   "type": "text",
+   "title": "Intensity and the carotid",
+   "repeat": true,
+   "body": "The intensity of the murmur of aortic stenosis correlates with the severity of obstruction across the aortic valve as long as the cardiac output is maintained. In significant aortic stenosis, the carotid upstroke is both delayed and decreased. This finding helps to separate significant aortic stenosis from innocent systolic murmurs.",
+   "body_easy": "If the heart is still pumping well, a louder murmur usually means a tighter valve. But check the carotid pulse in the neck. In severe aortic stenosis, the carotid pulse rises slowly and feels weak. Doctors call this a delayed and decreased carotid upstroke. This helps you separate severe aortic stenosis from an innocent murmur. In an innocent murmur, the carotid pulse is normal.",
+   "sentences": [
+    "The intensity of the murmur of aortic stenosis correlates with the severity of obstruction across the aortic valve as long as the cardiac output is maintained.",
+    "In significant aortic stenosis, the carotid upstroke is both delayed and decreased.",
+    "This finding helps to separate significant aortic stenosis from innocent systolic murmurs."
+   ],
+   "sentences_easy": [
+    "If the heart is still pumping well, a louder murmur usually means a tighter valve.",
+    "But check the carotid pulse in the neck.",
+    "In severe aortic stenosis, the carotid pulse rises slowly and feels weak.",
+    "Doctors call this a delayed and decreased carotid upstroke.",
+    "This helps you separate severe aortic stenosis from an innocent murmur.",
+    "In an innocent murmur, the carotid pulse is normal."
+   ]
+  },
+  {
+   "id": "s21",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_17_hs03_clip_08.mp4",
+    "dur": 23.85,
+    "peaks": "0000000000000000000000000000100102exxq9100000000100000000000000cvwm620000000000000000000000000000000000000000000002jxwl8200000000000100000000000ewwp810000000010000000000000000000000000000000001exxse3000000000010000000000008rxuc11000000000000000010101000000000100000000100000000018ebiha49bemgpiklxuqpvpuoje6arwqb532111000000000000010100000000000111111100000005ebjha56a9mgpjklwxrplwuqmi66mvwh841000000000000000000111000000110011111110011111102aegjf54abmegpjkmxmqpvtsojc5htwqb632111000000000000011100000000001111011100111111112bhki68fdfijoilptysljvylg5crxue732100000000000000101000000000000000000000002aegjga6aamkgpiklxqqqwnuoje5arwrb630000000000000000000100000001111111011100111111102aegjf55b9mggpkjmwqpqvusmjc5jvwqb632111000000000000111000000000001111011100101111113djkh6efdgjjoglptyskjvzfh5fuxtd632100000000000000111000000000000000000000002afgjf85aamkgojkmxmqpvnuoia5dqwqc6300000000000000000001010000011111110111001111111111118gkkc7debiioilqtxxsgvyqga5oxxl9532100000000000001100000000000000000000000005eaigc67b9mgppkjpwqplvtpmj64jvwi841000000000000000000110000000111011111110011111102aegjf749bmkgpikmxmrpvqtojc5eqwqc632111000000000000010000000000001111011100111111112ahki66fdgijnhlqtyrsjuzmg6aowte742200000000000000101000000000000000000000002aegigb69amlhpjlmxqqpvntoje5arwqc531000000000000000000101000001111111111100111101102aegje55abmegpikmwmrpvusnjc5ivxrb632111000000000000010100000000010111011100101101113cjki6dfdhjioilptysjjuyhg6etwue64210000000000000010100000000000000000000002aegjf669bmhgpjklxmqpvtuoja5frwqb6300000000000000000001100000011011110111001111112aegje54a9mfgokjmxqpqvusmjc5jvwqc632111000000000000110100000000001111011100111101113djki6fdghiojmqtyysjvyqg67nxue6421000000000000001100000000000000000000000005ebjga4abmkgpikmwmqpvnuojb5drwqb5310000000000000000001000000011111110111001111115ebiha78aemgpikmwuqpvvupjf6aqwqc5321110000000000000111000000000000000000000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s22",
+   "type": "text",
+   "title": "Gallavardin phenomenon",
+   "repeat": true,
+   "body": "On occasion, the murmur of aortic stenosis can be heard at the cardiac apex with a change in pitch, a phenomenon described by Gallavardin. Despite this change in pitch, the murmur of aortic stenosis retains its diamond shape.",
+   "body_easy": "Sometimes you can also hear this murmur at the apex (tip of the heart). At the apex, the pitch (how high the sound is) changes. This is called the Gallavardin phenomenon. But one thing does not change: the diamond shape stays the same. So even at the apex, look for the diamond shape.",
+   "sentences": [
+    "On occasion, the murmur of aortic stenosis can be heard at the cardiac apex with a change in pitch, a phenomenon described by Gallavardin.",
+    "Despite this change in pitch, the murmur of aortic stenosis retains its diamond shape."
+   ],
+   "sentences_easy": [
+    "Sometimes you can also hear this murmur at the apex (tip of the heart).",
+    "At the apex, the pitch (how high the sound is) changes.",
+    "This is called the Gallavardin phenomenon.",
+    "But one thing does not change: the diamond shape stays the same.",
+    "So even at the apex, look for the diamond shape."
+   ]
+  },
+  {
+   "id": "s23",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "cue_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_19_hs03_clip_09.mp4",
+    "dur": 24.98,
+    "peaks": "000111111111011000000000000000000000000000000000000000000000000000000000001000000100000000000000000000000000000000000000000000000000000000000000000010104pxvh7100000001010000000000002kxwk510000000000000100000000000000000000000000000006vywl6100000000000100000000003ewwi410000000010000000000000000000000000000000003fxxo8100000000001000000000000dwxm51000000000000000000010000000000000000000000110010000015eajga46aemhpjllwwrpsvuqjf6arwwi74311100000000000001110000000000101000018ebjha69aemhpiklxurpwpuoje6arxqc531000000000000000000101000000111111111110011101114degje66a9mgjpkjmxqqowuqmjc5jvwi8422111000000000000111100000000000111011100111111114djkc5eebgjjollqyxskjzqfd5fuwl9532100000000000000101000000000000000000000002aefie56a9mggpkjmxrlpvuqlj95jvwka530000000000000000001110000001101111011100101111015eeiif66a9mgipkjowqpowupmj94jvwi8422111000000000000110100000000010111111100111111114djkd6eebgijolltxxtkkzqgb4ftwl9432000000000000001101000000000000000000000003begjf67a9mhgpkjlxqpovupmi95jvwi841000000000000000000110100000110011101110011111111100111111114djkd7efbgikolmtyxskmyqgb4ftwl9532100000000000001111000000000000000000000004cegjf66a9mhjpkjmxqppvtqmia5jwwi8410000000000000000001100000001110111011100111111019eejga4abemgphklwqqqvpuoie6aqwrc6321110000000000000101000000000001111111001111001018gki76fdgjiojmqtyyskvypg67oxue6422000000000000001010000000000000000000000005ebjga67bemhpikmxuqqrvupif6arxqd641000000000000000000101000000110111110110011111112aegjga5aamkgpjlmwrqpvotoje5arwqc6321110000000000000111000000000111111111001111111018gki76fdgjioilqtyxsjvyqg56owue7321000000000000001000000000000000000000000018eajga6aadmgphlmxuqqwpuoje5aqwqc63100000000000000000011100000011011111111001110119eciga4aammgpjllxqqpvntoje5aqwqb6321110000000000000101000000000011111111001111101018gki6dfbhikokntyyrgvyqfa4kuxl9532100000000000001110000000000000000000000006edjjf59aemgpilmwurpwtuojf6arwqb5300000000000000000001011000001111111111100111115edjje77a9mhpoljpxqplwtqmj74jvwi84321110000000000001110000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s24",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, the murmur of aortic stenosis is a harsh, diamond-shaped systolic murmur heard best at the second right intercostal space. This murmur stops before the second heart sound and may be associated with a delayed carotid upstroke.",
+   "body_easy": "Remember: aortic stenosis = a harsh, diamond-shaped systolic murmur, heard best in the second right intercostal space. It stops before S2. The carotid pulse may rise slowly (delayed upstroke).",
+   "sentences": [
+    "In summary, the murmur of aortic stenosis is a harsh, diamond-shaped systolic murmur heard best at the second right intercostal space.",
+    "This murmur stops before the second heart sound and may be associated with a delayed carotid upstroke."
+   ],
+   "sentences_easy": [
+    "Remember: aortic stenosis = a harsh, diamond-shaped systolic murmur, heard best in the second right intercostal space.",
+    "It stops before S2.",
+    "The carotid pulse may rise slowly (delayed upstroke)."
+   ]
+  },
+  {
+   "id": "s25",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen once again to a patient with a significant aortic stenosis.",
+   "cue_easy": "Listen again to a significant aortic stenosis.",
+   "listen_for": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "listen_for_easy": "A harsh systolic murmur that rises then falls (diamond shape) and stops before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs03/step_21_hs03_clip_10.mp4",
+    "dur": 24.13,
+    "peaks": "0112222220000000000000000000000000000000000000000000000000000000000000000000000000010102hxxq9100000001010000000000000dvxm510000000000000100000000000000000000000000000005jywl6200000000000100000000001ewwi710000000010000000000000000000000000000000001fxxo93000000000010000000000008wxsc200000000000000011010000000010000000000010100000002aefjga4abmmhpjllxrrpwouojf6arxrb63211100000000000001000000000000111111100002aegjf67a9mggpljmxrmpwupmi95jvxj9520000000000000000001111000001100111011100101111016ebjga48bemhphkmxurqwvupjf6arxrb6321110000000000000101000000000001111111100111101018gki87eeejjojlptyysjvzqh67owue7422000000000000001000000000000000000000000006fbjga66bdngpillwxrqrwuqkf6arxxi8410000000000000000001100000001100111111100111111119ecjha5abdmhpikmxuqpwpuoje5arwrb6321110000000000000100000000000011111111001111101018hli66edhjioilqtxxsjvzqg67oxue6322100000000000001110000000000000000000000006ebjha68aemhpillxwqqswupjf6arxrf74100000000000000000011100000011111111111001110100111111118glia6eeeiioilptyysjvyqg67oxui9432000000000000001101000000000000000000000005ebjga66b9mgpjklxxqqlwuqmj68pwxi841000000000000000000101000000111111111110011111102aegje54aamegpjlmxmqqwusnjc5jvwrc532211000000000000110100000000001111011100111111113djki6dfdgijnimqtyskkvzgg6etxue742200000000000000111000000000000000000000002affjf96aamkhpiklyqrqwouojd5arxrc631000000000000000000110000001110111011100111111112aegjf56b9mggpkjmxqmqwuqmjc5jwxnb532111000000000000111100000000001111011100111111114djkg6dfdgijoflrtyskkvzfg5fuxqd642100000000000000101000000000000000000000002aegjf66abmehpjlmxmqqwutpjb5gswqb5300000000000000000001110000011011110111001111112aegjf65b9mggplkmxrpqvusmjb5jvxpc632111000000000000111100000000001111011100101111114dkki6fdgiioilqtyxskvzrg57oxue6321000000000000001110000000000000000000000006eajga5abnkgpjlmwlrqwpvoja5drwqc6300000000000000000001010000011101110111001111116ebjha89bdmhpilmxuqqwtupjf6arwrb63211100000000000001000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Which feature best indicates severe aortic stenosis?",
+   "options": [
+    "Louder murmur",
+    "Later peaking of the murmur",
+    "Higher pitch at the apex",
+    "Radiation to the axilla"
+   ],
+   "answer_index": 1,
+   "answer": "Later peaking of the murmur",
+   "explanation": "The later the murmur peaks, the more severe the stenosis."
+  },
+  {
+   "question": "In significant AS, the carotid upstroke is:",
+   "options": [
+    "Brisk and bounding",
+    "Delayed and decreased",
+    "Normal",
+    "Absent"
+   ],
+   "answer_index": 1,
+   "answer": "Delayed and decreased",
+   "explanation": "A delayed, decreased carotid upstroke helps separate significant AS from an innocent systolic murmur."
+  },
+  {
+   "question": "The Gallavardin phenomenon is:",
+   "options": [
+    "Murmur louder with handgrip",
+    "AS murmur heard at the apex with changed pitch, diamond shape retained",
+    "Opening snap after S2",
+    "Murmur radiating to the axilla"
+   ],
+   "answer_index": 1,
+   "answer": "AS murmur heard at the apex with changed pitch, diamond shape retained",
+   "explanation": "At the apex the pitch changes but the diamond shape is retained."
+  }
+ ]
+}

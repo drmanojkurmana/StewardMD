@@ -1,0 +1,632 @@
+{
+ "id": "hs07",
+ "code": "HS07",
+ "title": "Fourth Heart Sound (S4)",
+ "short": "S4",
+ "name": "Fourth heart sound",
+ "category": "Extra heart sound",
+ "timing": "Late diastole, shortly before S1",
+ "pitch": "Low-pitched",
+ "character": "Faint; palpable S4 feels like a double impulse",
+ "best_site": "Cardiac apex / point of maximum impulse",
+ "position": "Left lateral",
+ "stethoscope": "Bell, applied lightly",
+ "radiates_to": "Localised at the apex",
+ "maneuvers": [
+  "A few sit-ups increase loudness"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Extra sound in late diastole, shortly before S1; low-pitched, bell at apex, left lateral.",
+  "Originates in the ventricular wall but needs forceful atrial contraction to be audible.",
+  "Not a sign of heart failure: it indicates abnormal (decreased) ventricular compliance.",
+  "Common cause: hypertension; also AS, cardiomyopathy, ischaemic heart disease post-MI.",
+  "Mnemonic: Tennessee, S4-S1 interval matches the first two syllables.",
+  "A palpable S4 (double impulse) is definitely abnormal."
+ ],
+ "key_points_easy": [
+  "S4: extra sound just before S1. Think Tennessee.",
+  "Means a stiff ventricle. NOT heart failure.",
+  "Common cause: high blood pressure.",
+  "Bell at apex, left side. Felt S4 = definitely abnormal."
+ ],
+ "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Fourth heart sound. The fourth heart sound is an extra heart sound that occurs in late diastole shortly before the first heart sound. It is a low-pitched sound and requires the use of the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "The fourth heart sound is also called S4. It is an extra heart sound. It comes in late diastole, just before the first heart sound (S1). Diastole is when the heart relaxes and fills. S4 is low-pitched and soft. Use the bell of the stethoscope. Put it lightly on the apex (tip of the heart). Ask the patient to lie on the left side (left lateral position).",
+   "sentences": [
+    "Fourth heart sound.",
+    "The fourth heart sound is an extra heart sound that occurs in late diastole shortly before the first heart sound.",
+    "It is a low-pitched sound and requires the use of the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "The fourth heart sound is also called S4.",
+    "It is an extra heart sound.",
+    "It comes in late diastole, just before the first heart sound (S1).",
+    "Diastole is when the heart relaxes and fills.",
+    "S4 is low-pitched and soft.",
+    "Use the bell of the stethoscope.",
+    "Put it lightly on the apex (tip of the heart).",
+    "Ask the patient to lie on the left side (left lateral position)."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen to a fourth heart sound. I will begin with three normal beats and then add the fourth heart sound.",
+   "cue_easy": "Now listen to the fourth heart sound. First, 3 normal beats. Then the fourth heart sound starts. Notice the extra sound.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_02_hs07_clip_01.mp4",
+    "dur": 16.93,
+    "peaks": "0012323233443331000000000000000000000000000000000000000000000000000000000000012fswyj855532221110000000011116kng44432211110000000000000000000000001erxtg754221111000000000000004iml644222111111000000000000000000000004kxxrb53322111100000000000001anod4443222211000000000000000029hqhda724ktzpa64333221111000000000012fqpa45443222211110000000000025fqnda732jtzuf644332221110000000000017mqk45533222211110000000000025gqnda732jtzue644432211110000000000017nqk55533222211110000000000027hqhda723ktzpa64333211111000000000012fqpa45333222111110000000000002aqqhda624nxzoa64433221111000000000012fqpa45333222211110000000000027hqhda722ktzpa64343221111000000000002fqqg55433222111110000000000027hqhda722ktzpa64333221111000000000002fqpf5543322221111000000000002apqhda624lvzpa64333221111000000000002fqpa45333222111110000000000012aqnhb842aszwg664323211111000000000013mqn84533322221111000000000002aiqhda724ktzpa64333222111000000000012fqpa4543322221111000000000002ajqhda624ktzpa64333211111000000000012fqpa4533322211111000000000002aqnhc9529szwi864423221111000000000012jqpa4533322221111000000000002apqhda624luzpa64433211111000000000012fqpa45333222211110000000000027hqkda722ktzpa64433221111000000000002dqqi55533222211110000000000027hqjda722ktzpa64433221111000000000002eqqh4543322211111000000000002ahqhda724ktzpa64343211111000000000012fqpa453332221111100000000000000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.58,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Why it is audible",
+   "repeat": false,
+   "body": "Although the fourth heart sound originates in the ventricular wall, it requires a forceful atrial contraction to be audible. The fourth heart sound can be increased in loudness by having the patient perform a few sit-ups.",
+   "body_easy": "S4 comes from the wall of the ventricle. But it needs one more thing to be heard: a strong squeeze of the atrium. The atrium pushes blood into a stiff ventricle, and this makes the sound. To make S4 louder, ask the patient to do a few sit-ups.",
+   "sentences": [
+    "Although the fourth heart sound originates in the ventricular wall, it requires a forceful atrial contraction to be audible.",
+    "The fourth heart sound can be increased in loudness by having the patient perform a few sit-ups."
+   ],
+   "sentences_easy": [
+    "S4 comes from the wall of the ventricle.",
+    "But it needs one more thing to be heard: a strong squeeze of the atrium.",
+    "The atrium pushes blood into a stiff ventricle, and this makes the sound.",
+    "To make S4 louder, ask the patient to do a few sit-ups."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_04_hs07_clip_02.mp4",
+    "dur": 16.73,
+    "peaks": "0122221130000000000000000000000000000000000000000000000000001arxyj785533221110000000010113inm644322111100000000000000000000000015jvxo754222111000000000000003gml844222111111000000000000000000000002dsxsd53232111100000000000001anod4443222211100000000000000027hqmda732ktzpc64433221111000000000001bpqj55533222211110000000000012aqofa742aszwg654333221111000000000016nqk54533322211110000000000012aqoea742aszwg654433221111000000000016nqk54533322211110000000000024fqnda732htzvf644432211110000000000017mqk555332222111100000000000027hqhda723ktzpa64333222111000000000002fqpb45333222211110000000000012dqoda732bszwh634432211111000000000018mqk54533222211110000000000012dqnda732bszwg634332211110000000000017nqk54533222211110000000000027hqhda722ktzpa64333221111000000000002fqpd55333222211110000000000002aoqhda624ktzpa64333211111000000000002fqpa45433222211110000000000027hqlda722ktzpb64433221111000000000002cqqi45533222111110000000000027hrkda732ktzpa64433221111000000000002dqqi55533222211110000000000029hqhda724ktzpa64333221111000000000012fqpa45433222111110000000000027hqhda722ktzpa64343221111000000000012fqpe55333222211110000000000012bqnda732aszwh634332211111000000000017nqk44533222211110000000000012cqoda732aszwg634332211111000000000017mqk44533222211110000000000027hqlda722ktzpb64443221111000000000002cqqj55533222211110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Not heart failure: stiff ventricle",
+   "repeat": false,
+   "body": "The fourth heart sound is not a sign of heart failure. Rather, it is an indication that ventricular compliance is abnormal. This abnormal ventricular compliance reflects a ventricle that is stiffer than normal and thus requires a more forceful atrial contraction for adequate ventricular filling. A common cause of a fourth heart sound is hypertension. Other causes include aortic stenosis, cardiomyopathy, and ischemic heart disease, especially after myocardial infarction.",
+   "body_easy": "Important: S4 is NOT a sign of heart failure. It means the ventricle is stiff. Doctors say ventricular compliance is abnormal. Compliance means how easily the ventricle stretches to fill. A stiff ventricle does not stretch easily. So the atrium must squeeze harder to fill it. A common cause is hypertension (high blood pressure). Other causes are aortic stenosis, cardiomyopathy (heart muscle disease), and ischemic heart disease (poor blood supply to the heart), especially after a heart attack.",
+   "sentences": [
+    "The fourth heart sound is not a sign of heart failure.",
+    "Rather, it is an indication that ventricular compliance is abnormal.",
+    "This abnormal ventricular compliance reflects a ventricle that is stiffer than normal and thus requires a more forceful atrial contraction for adequate ventricular filling.",
+    "A common cause of a fourth heart sound is hypertension.",
+    "Other causes include aortic stenosis, cardiomyopathy, and ischemic heart disease, especially after myocardial infarction."
+   ],
+   "sentences_easy": [
+    "Important: S4 is NOT a sign of heart failure.",
+    "It means the ventricle is stiff.",
+    "Doctors say ventricular compliance is abnormal.",
+    "Compliance means how easily the ventricle stretches to fill.",
+    "A stiff ventricle does not stretch easily.",
+    "So the atrium must squeeze harder to fill it.",
+    "A common cause is hypertension (high blood pressure).",
+    "Other causes are aortic stenosis, cardiomyopathy (heart muscle disease), and ischemic heart disease (poor blood supply to the heart), especially after a heart attack."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_06_hs07_clip_03.mp4",
+    "dur": 16.35,
+    "peaks": "0000000000000000000000000000015kuyrd85453222110000000011111cmn944332211100000000000000000000000013jvxrc542221110000000000000016jmf444221111110000000000000000000000019nxwl533321111000000000000015jok4443322221100000000000000012aqnga742aszwh664333221111000000000015nqk54543322211110000000000002aqqhda624lvzpa64333221111000000000012fqpa4533322221111000000000002aqqhda624mwzpa64333221111000000000012fqpa4533322221111000000000012aqohb852aszwg664333211111000000000013mqm845333222111110000000000012bqnda742aszwh634332221111000000000017mqk44533222211110000000000002aqnhc9529szwi864423221111000000000012jqpa4533322221111000000000002aqnhc9529szwh864323211111000000000012kqp95533322221111000000000012aqnda742aszwh644332211111000000000017mqk545333222111100000000000026gqmda732ktzsd644332211110000000000019oqk45533222211110000000000012aqnfa742aszwg664333221111000000000015mqk44533322211110000000000012aqofa742aszwg654333211111000000000016nqk54533322211110000000000023eqnda732fszwg634332211110000000000018mqk45543222211110000000000012aqoda742aszwg644332211111000000000017mqk54533322211110000000000002aqphca528szyk964323211111000000000012gqpa4533322221111000000000002aqohc9528szyk964323211111000000000012hqpa4533322221111000000000012aqnga742aszwg664433221111000000000015nqk545333222111100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Palpable S4",
+   "repeat": false,
+   "body": "There is controversy over the significance of an audible fourth heart sound in patients over 50. Although a fourth heart sound may be audible in otherwise normal older persons, experts agree that if a fourth heart sound is palpable as well as audible, then it is an abnormal finding and suggests decreased ventricular compliance. A palpable fourth heart sound feels like a double impulse at the cardiac apex.",
+   "body_easy": "In people over 50, doctors sometimes disagree about the meaning of a soft S4. A soft S4 can be heard in some normal older people. But all experts agree on one point: if you can FEEL the S4 as well as hear it, it is abnormal. It means the ventricle is stiff. A palpable (felt) S4 feels like a double push at the apex.",
+   "sentences": [
+    "There is controversy over the significance of an audible fourth heart sound in patients over 50.",
+    "Although a fourth heart sound may be audible in otherwise normal older persons, experts agree that if a fourth heart sound is palpable as well as audible, then it is an abnormal finding and suggests decreased ventricular compliance.",
+    "A palpable fourth heart sound feels like a double impulse at the cardiac apex."
+   ],
+   "sentences_easy": [
+    "In people over 50, doctors sometimes disagree about the meaning of a soft S4.",
+    "A soft S4 can be heard in some normal older people.",
+    "But all experts agree on one point: if you can FEEL the S4 as well as hear it, it is abnormal.",
+    "It means the ventricle is stiff.",
+    "A palpable (felt) S4 feels like a double push at the apex."
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_08_hs07_clip_04.mp4",
+    "dur": 16.58,
+    "peaks": "0111131110000000000000000000000000000000000000001arxypc85543221110000000011111cmn944332111100000000000000000000000015jvxo754222111000000000000001gml944322111111000000000000000000000001dsxsd533321111000000000000015lok4443222211100000000000000012dqoda732bszwh634332211110000000000017mqk44543222211110000000000012aqohb952aszwg664323211111000000000012mqo84533322211111000000000012aqohb852aszwg664323221111000000000012mqn84533322221111000000000012aqnda742aszwg644332211111000000000017mqk545333222111100000000000026gqmda732ktzsd644332211110000000000019oqk45533222211110000000000012aqnfa742aszwh654333221111000000000015mqk44533322211110000000000012aqnfa742aszwg654333211111000000000016mqk44533322211110000000000025gqnda732jtzue644332211110000000000017mqk555332222111100000000000027hrhda723ktzpa64333212111000000000012fqpa45333222211110000000000012eqnda732dszwg634332211110000000000017mqk54533222211110000000000023ernda732eszwg634332211110000000000018nqk55533222211110000000000027hqhda722ktzpa64333221111000000000012fqqf45433222111110000000000025fqnda732jtzuf644432211110000000000017mqk55533222211110000000000012aqnga742aszwg664333211111000000000014mqk54533322211110000000000012aqoga742aszwg664333211111000000000015mqk54533322211110000000000012dqoda732dszwg634432211110000000000017mqk54533222211110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s09",
+   "type": "text",
+   "title": "Tennessee mnemonic",
+   "repeat": false,
+   "body": "A fourth heart sound is normally faint, and it is heard best at the point of maximum impulse with a patient in the left lateral position. This position brings the heart closer to the chest wall and can dramatically improve the loudness of a fourth heart sound. A popular mnemonic device to recall the timing of a fourth heart sound is the word Tennessee. The timing interval between the first and second syllable of Tennessee, mimics the timing interval between the fourth heart sound and the first heart sound.",
+   "body_easy": "S4 is normally very soft. Hear it best at the point of maximum impulse. This is the place where you feel the heartbeat strongest, at the apex. Ask the patient to lie on the left side. This brings the heart closer to the chest wall. S4 can become much louder. To remember the timing, say the word Tennessee. The gap between Ten- and -nes- is like the gap between S4 and S1. Ten-nes-see = S4-S1-S2.",
+   "sentences": [
+    "A fourth heart sound is normally faint, and it is heard best at the point of maximum impulse with a patient in the left lateral position.",
+    "This position brings the heart closer to the chest wall and can dramatically improve the loudness of a fourth heart sound.",
+    "A popular mnemonic device to recall the timing of a fourth heart sound is the word Tennessee.",
+    "The timing interval between the first and second syllable of Tennessee, mimics the timing interval between the fourth heart sound and the first heart sound."
+   ],
+   "sentences_easy": [
+    "S4 is normally very soft.",
+    "Hear it best at the point of maximum impulse.",
+    "This is the place where you feel the heartbeat strongest, at the apex.",
+    "Ask the patient to lie on the left side.",
+    "This brings the heart closer to the chest wall.",
+    "S4 can become much louder.",
+    "To remember the timing, say the word Tennessee.",
+    "The gap between Ten- and -nes- is like the gap between S4 and S1.",
+    "Ten-nes-see = S4-S1-S2."
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_10_hs07_clip_05.mp4",
+    "dur": 16.35,
+    "peaks": "0000000000000000000000000012kuyxh855532221110000000011116kng43432211100000000000000000000000001erxtg553221110000000000000016jmg444222111111000000000000000000000015mxwl753322111100000000000001gooc443322221100000000000000002apqhda624lvzpa64333221111000000000012fqpa45333222211110000000000027hrjda722ktzpa64433221111000000000002eqqh55533222211110000000000027hrjda722ktzpa64333221111000000000002eqqh5543322211111000000000002aiqhda624ktzpa64333211111000000000012fqpa45333222111110000000000002aqnhc9529szwi864423221111000000000012jqpa45333222211110000000000027hrhda723ktzpa64333221111000000000012fqpa45333222211110000000000027hrhda724ktzpa64333211111000000000012fqpa4533322221111000000000002aqphc9528szyk964323211111000000000002gqpa45333222111110000000000012arnga742aszwh664333211111000000000015nqk45533322211110000000000002aqrhda624nxzpa64333211111000000000012fqpa4533322221111000000000002aqrhda625oxzoa64333211111000000000012fqpa4533322221111000000000012aqoha842aszwh564433221111000000000013nql74533322211111000000000002aqphca528rzyl964423221111000000000012gqpa55333222211110000000000027hqhda723ktzpa64343221111000000000012fqpa45333222111110000000000027hrhda723ktzpa64333211111000000000012fqpa4533322221111000000000002aqqhda624mwzpa64333221111000000000012fqpa45333222211110000000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s11",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, a fourth heart sound is a low-pitched, late diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position. Although a fourth heart sound is not a sign of heart failure, it does indicate abnormal ventricular compliance, especially when it is palpable.",
+   "body_easy": "Remember: S4 = a low-pitched, late diastolic sound, just before S1. Hear it with the bell at the apex, patient on the left side. S4 is not heart failure. It means a stiff ventricle, especially if you can feel it.",
+   "sentences": [
+    "To recap, a fourth heart sound is a low-pitched, late diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position.",
+    "Although a fourth heart sound is not a sign of heart failure, it does indicate abnormal ventricular compliance, especially when it is palpable."
+   ],
+   "sentences_easy": [
+    "Remember: S4 = a low-pitched, late diastolic sound, just before S1.",
+    "Hear it with the bell at the apex, patient on the left side.",
+    "S4 is not heart failure.",
+    "It means a stiff ventricle, especially if you can feel it."
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen once again to a fourth heart sound.",
+   "cue_easy": "Listen once again to a fourth heart sound.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_12_hs07_clip_06.mp4",
+    "dur": 16.98,
+    "peaks": "000000000000000000000000000000000000000000000000000000000000000000000000000000012fsxyj855532221110000000011116kng44432211110000000000000000000000001erxsg654221111000000000000004iml644222111101000000000000000000000014kxxrb53322111100000000000001anod4443222211000000000000000029hqhda724ktzpa64333211111000000000012fqpa45333222211110000000000025grnda732jtzuf644332211110000000000017mqk45533222211110000000000025gqnda732jtzue644332211110000000000017nqk55533222211110000000000027hqhda723ktzpa64333221111000000000012fqpa55333222211110000000000002aqqhda625oxzoa64333221111000000000012fqpa45433222211110000000000027hqhda722ktzpa64333222111000000000002fqqg55433222211110000000000027hrhda722ktzpa64333221111000000000002fqpf5543322211111000000000002apqhda624lvzpa64333211111000000000002fqpa45333222111110000000000012arnhb852aszwh664423221111000000000013mqn84533322221111000000000002aiqhda724ktzpa64343221111000000000002fqpa4533322221111000000000002ajqhda624ktzpa64333211111000000000012fqpa4533322221111000000000002aqnhc9529szwi864323221111000000000012jqpa4533322211111000000000002apqhda624lvzpa64433211111000000000012fqpa45433222211110000000000027hqjda722ktzpa64433221111000000000002dqqi45533222111110000000000027hqjda722ktzpa64433221111000000000002eqqh4544322221111000000000002ahqhda624ktzpa64333221111000000000012fqpa45433222211110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s13",
+   "type": "text",
+   "title": "More patients: same sound, different recordings",
+   "repeat": false,
+   "body": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "body_easy": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "sentences": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ],
+   "sentences_easy": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "audio",
+   "title": "More patients 1",
+   "repeat": false,
+   "cue": "S4 gallop, another patient.",
+   "cue_easy": "S4 gallop, another patient.",
+   "listen_for": "Extra sound just before S1: Ten-nes-see.",
+   "listen_for_easy": "Extra sound just before S1: Ten-nes-see.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/clip_07.mp4",
+    "dur": 9.42,
+    "peaks": "0112gcba864byyzvvvnf652211111111111116hpkmkjg9331111111111111111111169b95544gyzvvvnf7442211111111111118pomkjga231111111111111111111179b75548pyzvvvnf6432111111111111128pomkjga331111111111111111111179b75439pyzvvvnf642211111111111113fplmkjga33111111111111111111117ba7543apyzvvvnf642211111111111116hpkmkjg933111111111111111111127ba7543byyzvvvnf642211111111111116hplmkjf832111111111111111111129ba6543byvzvvsle442211111111111118ppmmjgb632111111111111111111169ba5544byzzvvnhb442211111111111118pomkjga331111111111111111111169b85544iyzvvvnf6442211111111111118pomkjga231111111111111111111179b75548pyzvvvnf6432111111111111129pomkkga331111111111111111111179b75439pyzvvvnf642211111111111113gplmkjga33111111111111111111117ba7543aryzvvvnf642211111111111116hpkmkjg93311",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s15",
+   "type": "audio",
+   "title": "More patients 2",
+   "repeat": false,
+   "cue": "S4 example.",
+   "cue_easy": "S4 example.",
+   "listen_for": "Low extra sound in late diastole.",
+   "listen_for_easy": "Low extra sound in late diastole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/clip_08.mp4",
+    "dur": 16.58,
+    "peaks": "1dbba864bxyzvvvnf652211111111111116hokmkjg9332111111111111111111169b95544eyzwvvnf8442211111111111118pomkjga23111111111111111111112bpmca74aqyzvvvnf652221111111111116hpkmkjg933111111111111111111115cga5444byzyvvnf9452211111111111118pomkjga332211111111111111111119mmid96bqyzvvvnf642211111111111115hokmkjga33211111111111111111119enj9854byyzvvnib452211111111111118pomkjga43121111111111111111111cjl7332apyzvvvnf642211100000000000000000000000000000001bgba864apyzvvvnf652211111111111113fommkjga332211111111111111111139ba5543bywzvvrld442211111111111118pomljgb63221111111111111111111apmfa75aqyzvvvnf653211111111111112cpomkjga33211111111111111111111cgg5543byuzvvtme452211111111111118opmmjhc632211111111111111111116lmid96bpyzvvvnf6432211111111111128oomkjga33212111111111111111112enk9854byvzvvunf552211111111111116kpmmjie732211111111111111111119gld5337nyzvvvnf6442111000000000000000000000000000000017gba8646lyzvvvnf6542211111111111128oomkjga232211111111111111111117ba7543byyzvvvnf642211111111111116hpkmkjg93221111111111111111111appgc975gyzvvvnf7542211111111111118pomkjga23211111111111111111111cdg9543auyzvvvnf652211111111111116hpkmkjg933211111111111111111112hmkd986byzyvvnf9442211111111111118oomkjga23212111111111111111112dnkd854aqyzvvvnf652211111111111116hpkmkjga33211111111111111111114gle6334cyzzvvngb4422111000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s16",
+   "type": "audio",
+   "title": "More patients 3",
+   "repeat": false,
+   "cue": "S4 at left upper sternal border (manikin).",
+   "cue_easy": "S4 at left upper sternal border (manikin).",
+   "listen_for": "S4 before S1.",
+   "listen_for_easy": "S4 before S1.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/clip_09.mp4",
+    "dur": 14.99,
+    "peaks": "035655654368c9436aehe3342332122227bcb5322123333222233331222222222221232333334676436a99922211222222276882212235656567665564222212222222123221223685335a79855664432223489bda5446546765444333443355445342343444433228bfige9efrzzka5444334325djnme944344432324432334323345433222332342238ahgd5agpxvlb6454344233binne8634244233453333333212332222222333322226cihe8bgmwyre76223222238fknha96644333332233233223422333333333333315aehf69egosld76343233226djlg8532333222333332222332333243222333234324bdgf8aefnrmc85444332226bgljc653333333335432234543232322122222232347bggc6fcnqqha5312123434agkjc6444433422223233232232333331222243222436bhgb69elqphb7423332333bcilf864332344653335226986111233223222334457agge7aggorne75332344338ejlh9443344324577554322333324432233333333359ghf7afhqvnd75423322229aimlc8544322222233333332122323423222222332369fhhc6gdnxuia654abb9333ahmlb853322233122334433344443233233322232448ahgc59doutia74232344239hkkea543423222222233323343343243444222332335bhhf78fhptpd85232232339fimi978974323333554333322333333322332233334aehg98ghtwqd84233322326chmld752333323323344333233343222333222323324beihb6fenvuhb7422222223chnld852223222223222432221345555453322334558ciia8ceowula9445533222cimme7534323331224432322323322321",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s17",
+   "type": "text",
+   "title": "What it is",
+   "repeat": true,
+   "body": "The fourth heart sound is an extra heart sound that occurs in late diastole shortly before the first heart sound. It is a low-pitched sound and requires the use of the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "The fourth heart sound is also called S4. It is an extra heart sound. It comes in late diastole, just before the first heart sound (S1). Diastole is when the heart relaxes and fills. S4 is low-pitched and soft. Use the bell of the stethoscope. Put it lightly on the apex (tip of the heart). Ask the patient to lie on the left side (left lateral position).",
+   "sentences": [
+    "The fourth heart sound is an extra heart sound that occurs in late diastole shortly before the first heart sound.",
+    "It is a low-pitched sound and requires the use of the bell of the stethoscope applied lightly to the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "The fourth heart sound is also called S4.",
+    "It is an extra heart sound.",
+    "It comes in late diastole, just before the first heart sound (S1).",
+    "Diastole is when the heart relaxes and fills.",
+    "S4 is low-pitched and soft.",
+    "Use the bell of the stethoscope.",
+    "Put it lightly on the apex (tip of the heart).",
+    "Ask the patient to lie on the left side (left lateral position)."
+   ]
+  },
+  {
+   "id": "s18",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen to a fourth heart sound. I will begin with three normal beats and then add the fourth heart sound.",
+   "cue_easy": "Now listen to the fourth heart sound. First, 3 normal beats. Then the fourth heart sound starts. Notice the extra sound.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_14_hs07_clip_07.mp4",
+    "dur": 16.78,
+    "peaks": "000332233234433300000000000000000000000000000000000000000000000012juyyj855532221110000000011116kng43432211110000000000000000000000001erxtg653221110000000000000016jmj544222111111000000000000000000000015nxwm953322111100000000000001cnod444322221100000000000000002anrhda624ktzpa64333221111000000000012fqpa45333222211110000000000027hrmda732ktzpc64433221111000000000002bpqj45533222211110000000000027hqlda732ktzpb64443221111000000000002cpqj55533222111110000000000028hqhda724ktzpa64333221111000000000002fqpa45333222211110000000000002aqqhca527rzzl964323221111000000000012fqpa45433222211110000000000027hqhda723ktzpa64333221111000000000012fqpb55333222211110000000000027hqhda723ktzpa64333211111000000000012fqpa4533322221111000000000002aqqhda626qzzna64333211111000000000012fqpa45333222211110000000000012aqnha742aszwh664333211111000000000014mqk64533322221110000000000002aoqhda624ktzpa64333221111000000000012fqpa4533322221111000000000002apqhda624ktzpa64333211111000000000012fqpa5533322221111000000000012aqnhb952aszwh664323221111000000000012mqo84533322221111000000000002arqhda626pzzna64333211111000000000012fqpa45433222211110000000000027hqhda722ktzpa64333221111000000000002fqpe45433222211110000000000027hqhda722ktzpa64333221111000000000002fqpd4534322221111000000000002aoqhda624ktzpa64333211111000000000012fqpa4543322211111000000000000000000000000000000000000",
+    "markers": [
+     {
+      "at": 2.58,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s19",
+   "type": "text",
+   "title": "Why it is audible",
+   "repeat": true,
+   "body": "Although the fourth heart sound originates in the ventricular wall, it requires a forceful atrial contraction to be audible. The fourth heart sound can be increased in loudness by having the patient perform a few sit-ups.",
+   "body_easy": "S4 comes from the wall of the ventricle. But it needs one more thing to be heard: a strong squeeze of the atrium. The atrium pushes blood into a stiff ventricle, and this makes the sound. To make S4 louder, ask the patient to do a few sit-ups.",
+   "sentences": [
+    "Although the fourth heart sound originates in the ventricular wall, it requires a forceful atrial contraction to be audible.",
+    "The fourth heart sound can be increased in loudness by having the patient perform a few sit-ups."
+   ],
+   "sentences_easy": [
+    "S4 comes from the wall of the ventricle.",
+    "But it needs one more thing to be heard: a strong squeeze of the atrium.",
+    "The atrium pushes blood into a stiff ventricle, and this makes the sound.",
+    "To make S4 louder, ask the patient to do a few sit-ups."
+   ]
+  },
+  {
+   "id": "s20",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_16_hs07_clip_08.mp4",
+    "dur": 16.68,
+    "peaks": "01121130000000000000000000000000000000000000000000000001arwyqc85543221110000000011111cmn944332111100000000000000000000000015jvxo754222111000000000000001gmla44322111111000000000000000000000001dsxsd533321111000000000000015kok4443222211100000000000000012cqnda732aszwg634332211111000000000017mqk54533222211110000000000012aqnhb952aszwg664323221111000000000012lqo94533322221111000000000012aqnhb952aszwg664323221111000000000012mqo84533322221111000000000012aqnda742aszwg644332211111000000000017mqk545333222111100000000000026gqnda732jtzte644332211110000000000018nqk45533222211110000000000012aqnga742aszwg664333221111000000000015mqk54533322211110000000000012aqnga742aszwg664333211111000000000015mqk54533322211110000000000025fqnda732itzvf644332211110000000000017mqk555332222111100000000000027hqhda723ktzpa64333211111000000000002fqpa45333222211110000000000012dqnda732cszwg634432211110000000000018mqk45533222211110000000000012dqoda732dszwg634332211110000000000017mqk44533222211110000000000027hqida722ktzpa64333221111000000000002eqqg45433222211110000000000025fqnda732itzvf644332211110000000000017mqk55533222211110000000000012aqnga742aszwh664333211111000000000014mqk64533322211110000000000012aqnga742aszwg664333211111000000000014mqk54533322211110000000000012dqnda732bszwg634332211110000000000017mqk545332222111100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s21",
+   "type": "text",
+   "title": "Not heart failure: stiff ventricle",
+   "repeat": true,
+   "body": "The fourth heart sound is not a sign of heart failure. Rather, it is an indication that ventricular compliance is abnormal. This abnormal ventricular compliance reflects a ventricle that is stiffer than normal and thus requires a more forceful atrial contraction for adequate ventricular filling. A common cause of a fourth heart sound is hypertension. Other causes include aortic stenosis, cardiomyopathy, and ischemic heart disease, especially after myocardial infarction.",
+   "body_easy": "Important: S4 is NOT a sign of heart failure. It means the ventricle is stiff. Doctors say ventricular compliance is abnormal. Compliance means how easily the ventricle stretches to fill. A stiff ventricle does not stretch easily. So the atrium must squeeze harder to fill it. A common cause is hypertension (high blood pressure). Other causes are aortic stenosis, cardiomyopathy (heart muscle disease), and ischemic heart disease (poor blood supply to the heart), especially after a heart attack.",
+   "sentences": [
+    "The fourth heart sound is not a sign of heart failure.",
+    "Rather, it is an indication that ventricular compliance is abnormal.",
+    "This abnormal ventricular compliance reflects a ventricle that is stiffer than normal and thus requires a more forceful atrial contraction for adequate ventricular filling.",
+    "A common cause of a fourth heart sound is hypertension.",
+    "Other causes include aortic stenosis, cardiomyopathy, and ischemic heart disease, especially after myocardial infarction."
+   ],
+   "sentences_easy": [
+    "Important: S4 is NOT a sign of heart failure.",
+    "It means the ventricle is stiff.",
+    "Doctors say ventricular compliance is abnormal.",
+    "Compliance means how easily the ventricle stretches to fill.",
+    "A stiff ventricle does not stretch easily.",
+    "So the atrium must squeeze harder to fill it.",
+    "A common cause is hypertension (high blood pressure).",
+    "Other causes are aortic stenosis, cardiomyopathy (heart muscle disease), and ischemic heart disease (poor blood supply to the heart), especially after a heart attack."
+   ]
+  },
+  {
+   "id": "s22",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_18_hs07_clip_09.mp4",
+    "dur": 16.35,
+    "peaks": "0000000000000000000000000000013kuyrd854532221110000000011118lnf44432211100000000000000000000000001erxtg543221110000000000000016jmf444222111110000000000000000000000017nxwl553322111100000000000002jok5443322221100000000000000002aqohc9529szwi864323221111000000000012jqpa45333222211110000000000027hqhda723ktzpa64333221111000000000012fqpa55333222211110000000000027hqhda724ktzpa64333221111000000000012fqpa4533322221111000000000002aqqhda626pyzna64333221111000000000002fqpa45333222111110000000000012aqnha742aszwg664333221111000000000014mqk64533322221110000000000002anqhda624ktzpa64333211111000000000012fqpa4533322221111000000000002aoqhda624ktzpa64333211111000000000012fqpa4533322221111000000000012aqnha842aszwh664333211111000000000013mql745333222111110000000000012bqoda742aszwh634332211111000000000017mqk44533222211110000000000012aqnhc9529szwh764423211111000000000012kqp94533322221111000000000002arnhc952aszwg764323221111000000000012lqp95533322221111000000000012aqoea742aszwg654332221111000000000017nqk45533322211110000000000012aqoha852aszwg664433221111000000000013mqm75533322221111000000000002akqhda624ktzpa64333211111000000000012fqpa4533322221111000000000002alqhda624ktzpa64333211111000000000012fqpa4543322221111000000000002aqohc9529szwh764423221111000000000012kqp945333222111110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s23",
+   "type": "text",
+   "title": "Palpable S4",
+   "repeat": true,
+   "body": "There is controversy over the significance of an audible fourth heart sound in patients over 50. Although a fourth heart sound may be audible in otherwise normal older persons, experts agree that if a fourth heart sound is palpable as well as audible, then it is an abnormal finding and suggests decreased ventricular compliance. A palpable fourth heart sound feels like a double impulse at the cardiac apex.",
+   "body_easy": "In people over 50, doctors sometimes disagree about the meaning of a soft S4. A soft S4 can be heard in some normal older people. But all experts agree on one point: if you can FEEL the S4 as well as hear it, it is abnormal. It means the ventricle is stiff. A palpable (felt) S4 feels like a double push at the apex.",
+   "sentences": [
+    "There is controversy over the significance of an audible fourth heart sound in patients over 50.",
+    "Although a fourth heart sound may be audible in otherwise normal older persons, experts agree that if a fourth heart sound is palpable as well as audible, then it is an abnormal finding and suggests decreased ventricular compliance.",
+    "A palpable fourth heart sound feels like a double impulse at the cardiac apex."
+   ],
+   "sentences_easy": [
+    "In people over 50, doctors sometimes disagree about the meaning of a soft S4.",
+    "A soft S4 can be heard in some normal older people.",
+    "But all experts agree on one point: if you can FEEL the S4 as well as hear it, it is abnormal.",
+    "It means the ventricle is stiff.",
+    "A palpable (felt) S4 feels like a double push at the apex."
+   ]
+  },
+  {
+   "id": "s24",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_20_hs07_clip_10.mp4",
+    "dur": 16.58,
+    "peaks": "0011131100000000000000000000000000000000000000013kuyrd854532221110000000011118lnf44432211100000000000000000000000011erxsg543221110000000000000016jmf444222111110000000000000000000000017mxwl553322111100000000000002jok5443322221100000000000000002aqnhc9529szwi864323221111000000000012jqpa45333222211110000000000027hqhda724ktzpa64333221111000000000002fqpa45333222211110000000000027hqhda724ktzpa64333221111000000000012fqpa4533322221111000000000002aqqhda526pyzna64333211111000000000012fqpa45333222111110000000000012aqnha742aszwh664333211111000000000014mqk64533322221110000000000002aoqhda624ktzpa64333221111000000000002fqpa4533322211111000000000002aoqhda624ktzpa64333211111000000000012fqpa4533322221111000000000012aqnha842aszwh664333211111000000000013mql745333222111110000000000012cqnda732aszwg634332211111000000000017mqk54533222211110000000000012aqnhc9529szwg764423221111000000000012kqp95533322211111000000000012aqohb952aszwg764323211111000000000012lqp94533322221111000000000012aqnea742aszwg654332211111000000000017mqk44533322211110000000000012aqnha842aszwg564333211111000000000013mql75533322221111000000000002akqhda624ktzpa64333211111000000000012fqpa4533322211111000000000002alqhda624ktzpa64333211111000000000012fqpa4533322221111000000000012aqnhc9529szwg764323221111000000000012kqp945333222111110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s25",
+   "type": "text",
+   "title": "Tennessee mnemonic",
+   "repeat": true,
+   "body": "A fourth heart sound is normally faint, and it is heard best at the point of maximum impulse with a patient in the left lateral position. This position brings the heart closer to the chest wall and can dramatically improve the loudness of a fourth heart sound. The popular mnemonic device to recall the timing of a fourth heart sound is the word Tennessee. The timing interval between the first and second syllable of Tennessee, mimics the timing interval between the fourth heart sound and the first heart sound.",
+   "body_easy": "S4 is normally very soft. Hear it best at the point of maximum impulse. This is the place where you feel the heartbeat strongest, at the apex. Ask the patient to lie on the left side. This brings the heart closer to the chest wall. S4 can become much louder. To remember the timing, say the word Tennessee. The gap between Ten- and -nes- is like the gap between S4 and S1. Ten-nes-see = S4-S1-S2.",
+   "sentences": [
+    "A fourth heart sound is normally faint, and it is heard best at the point of maximum impulse with a patient in the left lateral position.",
+    "This position brings the heart closer to the chest wall and can dramatically improve the loudness of a fourth heart sound.",
+    "The popular mnemonic device to recall the timing of a fourth heart sound is the word Tennessee.",
+    "The timing interval between the first and second syllable of Tennessee, mimics the timing interval between the fourth heart sound and the first heart sound."
+   ],
+   "sentences_easy": [
+    "S4 is normally very soft.",
+    "Hear it best at the point of maximum impulse.",
+    "This is the place where you feel the heartbeat strongest, at the apex.",
+    "Ask the patient to lie on the left side.",
+    "This brings the heart closer to the chest wall.",
+    "S4 can become much louder.",
+    "To remember the timing, say the word Tennessee.",
+    "The gap between Ten- and -nes- is like the gap between S4 and S1.",
+    "Ten-nes-see = S4-S1-S2."
+   ]
+  },
+  {
+   "id": "s26",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "cue_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_22_hs07_clip_11.mp4",
+    "dur": 16.25,
+    "peaks": "000000000000000000000000015kuyrd85353212110000000001111bmnc44432211100000000000000000000000002ftxsg543221110000000000000016jmf444221111110000000000000000000000017mxwl543322111000000000000012jok4443322221100000000000000012aqnhb852aszwg564323211111000000000013mqn845333222211110000000000029hqhda724ktzpa64333221111000000000002fqpa4533322221111000000000002aiqhda624ktzpa64343221111000000000012fqpa4533322221111000000000002aqohc9529szxj864323211111000000000012iqpa45333222111110000000000012aqofa742aszwg654433221111000000000016mqk44533322211110000000000002aqqhda625oyzoa64433211111000000000002fqpa4533322221111000000000002aqqhda626pyzna64333211111000000000012fqpa4533322221111000000000012aqnga742aszwh664333221111000000000015mqk545333222111100000000000023eqnda732eszwg634332211110000000000017mqk45533222211110000000000012aqoha842aszwg664323221111000000000013mqm74533322211111000000000012aqoha842aszwg664333211111000000000013nql74533322221111000000000012bqnda742aszwh634332221111000000000018mqk44533322211110000000000012aqnga742aszwh664433211111000000000015mqk54533322211110000000000002aqqhda624lvzpa64333211111000000000012fqpa4543322221111000000000002aqqhda624mwzpa64333211111000000000002fqpa4533322221111000000000012aqnhb852aszwg564423221111000000000013mqn74533322211111000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s27",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, a fourth heart sound is a low-pitched, late diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position. Although a fourth heart sound is not a sign of heart failure, it does indicate abnormal ventricular compliance, especially when it is palpable.",
+   "body_easy": "Remember: S4 = a low-pitched, late diastolic sound, just before S1. Hear it with the bell at the apex, patient on the left side. S4 is not heart failure. It means a stiff ventricle, especially if you can feel it.",
+   "sentences": [
+    "In summary, a fourth heart sound is a low-pitched, late diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position.",
+    "Although a fourth heart sound is not a sign of heart failure, it does indicate abnormal ventricular compliance, especially when it is palpable."
+   ],
+   "sentences_easy": [
+    "Remember: S4 = a low-pitched, late diastolic sound, just before S1.",
+    "Hear it with the bell at the apex, patient on the left side.",
+    "S4 is not heart failure.",
+    "It means a stiff ventricle, especially if you can feel it."
+   ]
+  },
+  {
+   "id": "s28",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen once again to a fourth heart sound.",
+   "cue_easy": "Listen once again to a fourth heart sound.",
+   "listen_for": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "listen_for_easy": "An extra low thud just before S1: Ten-nes-see rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs07/step_24_hs07_clip_12.mp4",
+    "dur": 17.03,
+    "peaks": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000019pvyrd85553222110000000011111cmn944332111100000000000000000000000014jvxo754222111000000000000001dmmd44422111111000000000000000000000001dsxtg533321111000000000000015jok4443222211100000000000000012aqnda742aszwg644332221111000000000017mqk54543322211110000000000002aqohc9529szxj864323221111000000000012iqpa4533322221111000000000002aqohc9529szwi864323211111000000000012jqpa4533322221111000000000012aqnfa742aszwh654333211111000000000016mqk545333222111100000000000024fqnda732htzwg634332221110000000000017mqk45533222211110000000000012aqnha742aszwh664333221111000000000013mqk74533322211111000000000012aqnha742aszwg664333211111000000000014mqk64533322211110000000000023eqnda732eszwg634332211110000000000017mqk555332222111100000000000027hqhda722ktzpa64343221111000000000002fqpe45433222211110000000000012bqnda732aszwg634332211111000000000017mqk45533222211110000000000012bqnda742aszwg634332211111000000000018mqk54533222211110000000000027hqlda732ktzpb64433221111000000000002cpqj55533222111110000000000023eqnda732eszwg634332211110000000000017nqk55533222211110000000000012aqnhb842aszwh564323211111000000000013nqm84533322211111000000000012aqnha842aszwg664333211111000000000013mqm74543322221111000000000012broda732aszwg634432211111000000000017mqk44533322211110000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "An S4 occurs:",
+   "options": [
+    "Early diastole, after S2",
+    "Late diastole, shortly before S1",
+    "Mid-systole",
+    "With the opening snap"
+   ],
+   "answer_index": 1,
+   "answer": "Late diastole, shortly before S1",
+   "explanation": "S4 is a late diastolic sound shortly before S1: think Tennessee."
+  },
+  {
+   "question": "An S4 mainly indicates:",
+   "options": [
+    "Heart failure with low ejection fraction",
+    "Abnormal ventricular compliance (stiff ventricle)",
+    "Volume overload",
+    "Mitral stenosis"
+   ],
+   "answer_index": 1,
+   "answer": "Abnormal ventricular compliance (stiff ventricle)",
+   "explanation": "S4 is not a sign of heart failure; it reflects a stiffer ventricle needing forceful atrial contraction."
+  },
+  {
+   "question": "A common cause of S4 is:",
+   "options": [
+    "Hypertension",
+    "Anaemia",
+    "Fever",
+    "Mitral regurgitation"
+   ],
+   "answer_index": 0,
+   "answer": "Hypertension",
+   "explanation": "Hypertension is a common cause; also AS, cardiomyopathy and ischaemic heart disease."
+  }
+ ]
+}

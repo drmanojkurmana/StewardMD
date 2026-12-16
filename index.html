@@ -25,7 +25,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6-ld1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-ld1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6-ld1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-hs1-ld1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2442,7 +2442,7 @@ window.openExternal = function (u) {
 <script src="/clinical-nlp.js?v=gold363-nlpv2a-kbv2a-nlp2r-allon-r79" defer></script>
 <script src="/id-token.js?v=idtok2-quota1" defer></script>
 <script>window.SMD_REMOTE_MEDIA_ON=0;/* build-www SMD_REMOTE_MEDIA=1 flips this to 1 once lesson files, lesson diagrams and CliniX photos are on R2 and left out of the app */</script>
-<script src="/remote-media.js?v=rm4-img2" defer></script>
+<script src="/remote-media.js?v=rm4-img2-hs1" defer></script>
 <link rel="stylesheet" href="/reasoning-workspace.css?v=kbbrand2-fr1-dxask2-simple1-taste1-priorsw-r20-hdr1-dxclear1-hyb1">
 <link rel="stylesheet" href="/knowledge-library.css?v=klall6-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1">
 <link rel="stylesheet" href="/kb-head.css?v=kbh2">
@@ -2821,7 +2821,7 @@ window.openExternal = function (u) {
      licence gates), and store before screens (screens read window.SMD_CLINIX_PROGRESS at mount).
      Content itself is NOT bundled here - it is lazily fetched from /clinix/*.json on first open,
      deliberately unlike kardiox-content-pack.js which parses 1.9 MB on every page load. -->
-<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2-hab1","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1-hab3"]);</script>
+<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2-hab1-hs1","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1-hab3-hs3"]);</script>
 <!-- CliniX <-> PrepNucleus bridge and the shared study streak (small, always loaded so PrepNucleus can link to CliniX and
      the CliniX reminders keep rolling before CliniX is first opened). Flags smd_clinix_bridge / smd_clinix_habit. -->
 <script src="/clinix-bridge.js?v=cxb1" defer></script>
@@ -3258,7 +3258,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: RadioAnatome scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("atlas",["/atlas.js?v=atlas6-lvl1","/atlas3d.js?v=a3d22-lvl1-scan1"]);</script>
 <script>/* smd_lazy_boot: Ophthalmós scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("ophthalmos",["/ophthalmos-core.js?v=oph16-and2-attr1","/ophthalmos-data.js?v=oph16-and2-attr1","/ophthalmos-stage.js?v=oph16-and2-attr1","/ophthalmos.js?v=oph16-and2-attr1","/ophthalmos-screens.js?v=oph16-and2-attr1","/ophthalmos-mcq.js?v=oph16-and2-attr1","/ophthalmos-notes.js?v=oph16-and2-attr1","/ophthalmos-retino-model.js?v=oph16-and2-attr1","/ophthalmos-retino.js?v=oph16-and2-attr1","/ophthalmos-neuro.js?v=oph16-and2-attr1","/ophthalmos-tools-model.js?v=oph16-and2-attr1","/ophthalmos-tools.js?v=oph16-and2-attr1","/ophthalmos-learn.js?v=oph16-and2-attr1","/ophthalmos-explore.js?v=oph16-and2-attr1"]);</script>
 <script>/* smd_lazy_boot: Figures & Image Library */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fig_viewer",["/fig-guide.js?v=fig18","/fig-viewer.js?v=fig19-kbtidy1","/ilearn.js?v=il1-md1","/image-library.js?v=imglib7-video1-zoom2-inl2-attr2-kbimg1-rdf2-rdfon1-kbtidy1"]);</script>
-<script src="/smd-attrib.js?v=attr3" defer></script>
+<script src="/smd-attrib.js?v=attr4" defer></script>
 <script src="/image-watermark.js?v=wm4" defer></script>
 <script src="/image-zoom.js?v=iz2-nosave1" defer></script>
 <script src="/prep-viewer.js?v=pv-wm2-nosave1" defer></script>
