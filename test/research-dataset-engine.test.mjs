@@ -95,3 +95,62 @@ test("v6 source guard: research-dataset-engine.js stays pure ES5", () => {
   assert.equal(/\b(?:let|const)\s+[a-zA-Z_$]/.test(src), false);
   assert.equal(/`/.test(src), false);
 });
+
+test("v7 single source of truth: changing 1 CSV row updates Abstract, Body, Table text, AND stats identically to 2dp; separation stabilized", () => {
+  const tplAbs = "Primary hazard ratio {{stat:hr}} (95% CI {{stat:hrCiLo}}-{{stat:hrCiHi}}, p = {{stat:hrPVal}}).";
+  const tplBody = "Across {{stat:totalPy}} person-years, adjusted Cox model yielded HR {{stat:hr}} (p = {{stat:hrPVal}}).";
+  const tplTable = "| Composite | {{stat:hr}} ({{stat:hrCiLo}}-{{stat:hrCiHi}}) | {{stat:hrPVal}} |";
+
+  const coh1 = [
+    "id,arm,followup_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    "1,pathway,1.0,0,0,0,0,0,1,-1.5,38,136,1",
+    "2,pathway,1.0,0,0,0,0,0,1,-1.8,40,132,0",
+    "3,pathway,0.7,1,1,0,0,0,1,-5.2,29,146,1",
+    "4,pathway,1.0,0,0,0,0,0,0,-1.4,42,130,0",
+    "5,usual,0.6,1,1,0,0,0,0,-4.9,30,148,1",
+    "6,usual,0.5,1,0,1,0,0,0,-6.1,24,152,1",
+    "7,usual,1.0,0,0,0,0,0,1,-2.2,44,134,0",
+    "8,usual,0.8,1,1,0,0,0,0,-4.3,34,142,0"
+  ].join("\n");
+  const coh2 = coh1.replace("4,pathway,1.0,0,0,0,0,0,0,-1.4,42,130,0", "4,pathway,0.6,1,1,0,0,0,0,-5.4,42,130,0");
+
+  const r1 = ds.computeFromDataset("cohort", coh1);
+  const r2 = ds.computeFromDataset("cohort", coh2);
+
+  assert.match(r1.analysisCode, /cohort_dataset\.csv/);
+  assert.match(r1.analysisCode, /Surv\(followup_years,\s*event\)/);
+
+  const abs1 = ds.bindStatTokens(tplAbs, r1.stats);
+  const body1 = ds.bindStatTokens(tplBody, r1.stats);
+  const tbl1 = ds.bindStatTokens(tplTable, r1.stats);
+  assert.ok(abs1.includes(r1.stats.hr));
+  assert.ok(body1.includes(r1.stats.hr));
+  assert.ok(tbl1.includes(r1.stats.hr));
+
+  const abs2 = ds.bindStatTokens(tplAbs, r2.stats);
+  const body2 = ds.bindStatTokens(tplBody, r2.stats);
+  const tbl2 = ds.bindStatTokens(tplTable, r2.stats);
+  assert.notEqual(abs1, abs2);
+  assert.notEqual(body1, body2);
+  assert.notEqual(tbl1, tbl2);
+  assert.ok(abs2.includes(r2.stats.hr));
+  assert.ok(body2.includes(r2.stats.hr));
+  assert.ok(tbl2.includes(r2.stats.hr));
+
+  // Perfectly separable Thesis dataset must trigger ridge stabilization (no e+33 or OR > 50)
+  const sepThesis = [
+    "id,dr_status,etdrs_grade,dm_duration_yr,hba1c_pct,uacr_mgg,sbp_mmhg",
+    "1,0,0,2.0,6.2,10,120",
+    "2,0,0,3.0,6.5,12,122",
+    "3,0,0,4.0,6.8,14,124",
+    "4,0,0,4.5,7.0,15,126",
+    "5,1,2,10.0,9.0,80,150",
+    "6,1,2,11.0,9.2,90,154",
+    "7,1,3,12.0,9.6,110,158",
+    "8,1,3,13.0,9.8,120,160"
+  ].join("\n");
+  const rSep = ds.computeFromDataset("thesis", sepThesis);
+  assert.equal(rSep.stats.separationDetected, true);
+  assert.ok(Number(rSep.stats.durAdjOr) < 50);
+  assert.ok(Number(rSep.stats.hba1cAdjOr) < 50);
+});

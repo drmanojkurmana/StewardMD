@@ -434,6 +434,15 @@
           });
         }
       }
+      if (!isDemo) {
+        issues = issues.concat(checkDummyAttachments({
+          iecLetterName: o.iecLetterName || man.iecLetterName,
+          consentFileName: o.consentFileName || man.consentFileName
+        }));
+        if (o.datasetStats || man.datasetStats) {
+          issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
+        }
+      }
     }
     issues = issues.concat(checkArticleType(stRaw, o.articleType || man.articleType));
     issues = issues.concat(checkMatchedDesign(stRaw, fullText));
@@ -478,7 +487,7 @@
     if (!hasCode(["phantom_table_reference", "raw_ascii_typography_leak", "invented_demo_identity", "unguided_plagiarism_tool"])) {
       green.push("Table cross-references & typography");
     }
-    if (!hasCode(["missing_dataset_traceability"])) {
+    if (!hasCode(["missing_dataset_traceability", "separation_or_implausible_stat", "dummy_attachment_blocked", "pdf_package_stat_mismatch"])) {
       green.push("Dataset SHA-256 traceability");
     }
 
@@ -492,6 +501,108 @@
       green: green,
       issues: issues
     };
+  }
+
+  function checkStatisticalSanity(statsObj) {
+    var issues = [];
+    if (!statsObj || typeof statsObj !== "object") return issues;
+    if (statsObj.separationDetected) {
+      issues.push({
+        severity: "P0",
+        code: "separation_or_implausible_stat",
+        message: "Complete or quasi-complete separation detected in logistic/survival regression; check predictors and avoid exporting unstable estimates."
+      });
+    }
+    var ratioKeys = ["adjOr", "adjCiHi", "mcnemarOr", "mcnemarCiHi", "hr", "hrCiHi", "durAdjOr", "durAdjCiHi", "hba1cAdjOr", "hba1cAdjCiHi"];
+    for (var i = 0; i < ratioKeys.length; i++) {
+      var rk = ratioKeys[i];
+      if (statsObj[rk] == null) continue;
+      var rawVal = String(statsObj[rk]);
+      var numVal = Number(rawVal);
+      if (/e\+/i.test(rawVal) || (isFinite(numVal) && numVal > 50)) {
+        issues.push({
+          severity: "P0",
+          code: "separation_or_implausible_stat",
+          field: rk,
+          message: "Implausible regression estimate or upper CI (" + rk + " = " + rawVal + " > 50); model separation or overflow must be resolved before submission."
+        });
+      }
+    }
+    var aucKeys = ["aurocCombined", "aurocHba1c", "aurocDuration"];
+    for (var j = 0; j < aucKeys.length; j++) {
+      var ak = aucKeys[j];
+      if (statsObj[ak] == null) continue;
+      var aVal = Number(statsObj[ak]);
+      if (isFinite(aVal) && aVal >= 0.995) {
+        issues.push({
+          severity: "P0",
+          code: "separation_or_implausible_stat",
+          field: ak,
+          message: "AUROC (" + ak + " = " + statsObj[ak] + ") indicates perfect separation or data leakage and is blocked for submission."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkDummyAttachments(man) {
+    var issues = [];
+    if (!man || typeof man !== "object") return issues;
+    var rx = /dummy|mock|fake|placeholder|sample_temp/i;
+    if (man.iecLetterName && rx.test(String(man.iecLetterName))) {
+      issues.push({
+        severity: "P0",
+        code: "dummy_attachment_blocked",
+        message: "Dummy IEC attachment filename ('" + man.iecLetterName + "') is blocked from submission export."
+      });
+    }
+    if (man.consentFileName && rx.test(String(man.consentFileName))) {
+      issues.push({
+        severity: "P0",
+        code: "dummy_attachment_blocked",
+        message: "Dummy consent attachment filename ('" + man.consentFileName + "') is blocked from submission export."
+      });
+    }
+    return issues;
+  }
+
+  function checkPdfVsPackageReconciliation(renderedPdfText, statsObj, studyType) {
+    var issues = [];
+    var txt = String(renderedPdfText || "");
+    if (!txt || !statsObj || typeof statsObj !== "object") return issues;
+    var st = String(studyType || "").toLowerCase();
+    var required = [];
+    if (/case[\s_-]?control/.test(st)) {
+      if (statsObj.mcnemarOr) required.push({ key: "mcnemarOr", val: String(statsObj.mcnemarOr) });
+      if (statsObj.adjOr) required.push({ key: "adjOr", val: String(statsObj.adjOr) });
+    } else if (/cohort/.test(st)) {
+      if (statsObj.hr) required.push({ key: "hr", val: String(statsObj.hr) });
+      if (statsObj.totalPy) required.push({ key: "totalPy", val: String(statsObj.totalPy) });
+    } else if (/thesis|dissertation|cross/.test(st)) {
+      if (statsObj.prevalencePct) required.push({ key: "prevalencePct", val: String(statsObj.prevalencePct) });
+      if (statsObj.aurocCombined) required.push({ key: "aurocCombined", val: String(statsObj.aurocCombined) });
+      if (statsObj.durAdjOr) required.push({ key: "durAdjOr", val: String(statsObj.durAdjOr) });
+      if (statsObj.hba1cAdjOr) required.push({ key: "hba1cAdjOr", val: String(statsObj.hba1cAdjOr) });
+    } else if (/case/.test(st)) {
+      if (statsObj.rRatio) required.push({ key: "rRatio", val: String(statsObj.rRatio) });
+      if (statsObj.peakAlt) required.push({ key: "peakAlt", val: String(statsObj.peakAlt) });
+    } else {
+      if (statsObj.pooledRr) required.push({ key: "pooledRr", val: String(statsObj.pooledRr) });
+      if (statsObj.i2) required.push({ key: "i2", val: String(statsObj.i2).replace(/%$/, "") });
+    }
+    for (var i = 0; i < required.length; i++) {
+      var item = required[i];
+      if (txt.indexOf(item.val) < 0) {
+        issues.push({
+          severity: "P0",
+          code: "pdf_package_stat_mismatch",
+          field: item.key,
+          expected: item.val,
+          message: "Submission PDF text does not match dataset-recomputed supplement stat " + item.key + " = " + item.val + "."
+        });
+      }
+    }
+    return issues;
   }
 
   function checkTableCrossRefs(text, tableCount) {
@@ -557,6 +668,9 @@
     scanSubmissionPdfBranding: scanSubmissionPdfBranding,
     checkTableCrossRefs: checkTableCrossRefs,
     checkTypographyLint: checkTypographyLint,
+    checkStatisticalSanity: checkStatisticalSanity,
+    checkDummyAttachments: checkDummyAttachments,
+    checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     evaluateManuscript: evaluateManuscript
   };
 

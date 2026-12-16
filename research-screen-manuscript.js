@@ -7646,7 +7646,17 @@
     var isSr = isSrProjectForPo(pObj) || stRaw.indexOf("systematic review") >= 0 || stRaw.indexOf("meta-analysis") >= 0 || stRaw.indexOf("meta analysis") >= 0;
 
     var res = SMD.gates.evaluateManuscript({
-      manuscript: { title: mObj.title, sections: renderedSecs, articleType: artType, authors: mObj.authors, authorsText: authTxt, datasetHash: mObj.datasetHash || "" },
+      manuscript: {
+        title: mObj.title,
+        sections: renderedSecs,
+        articleType: artType,
+        authors: mObj.authors,
+        authorsText: authTxt,
+        datasetHash: mObj.datasetHash || "",
+        datasetStats: mObj.datasetStats || null,
+        iecLetterName: mObj.iecLetterName || "",
+        consentFileName: mObj.consentFileName || ""
+      },
       project: { studyType: pObj.studyType || pObj.study_type, isTutorial: !!pObj.tutorial, isDemo: isDemo },
       submissionMode: submissionMode !== false,
       isDemo: isDemo,
@@ -7664,6 +7674,7 @@
       requireConsentCheck: !isDemo && isCase,
       requireDatasetTraceability: !isDemo,
       datasetHash: mObj.datasetHash || "",
+      datasetStats: mObj.datasetStats || null,
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj
@@ -8021,7 +8032,14 @@
     var emailStr = String((man && man.correspondingEmail) || (acMeta && acMeta.email) || "");
     var titleStr = effectiveManTitle(man) || (man && man.title) || "Manuscript";
     var stType = String((proj && (proj.studyType || proj.study_type)) || "Original Study");
+    var isSrPkg = /\b(systematic\s+review|meta[- ]?analysis|meta\s+analysis)\b/i.test(stType);
     var dsHash = String((man && man.datasetHash) || "");
+    var ethicsTxt = isSrPkg
+      ? "Exempt - Secondary evidence synthesis of published aggregate trial data"
+      : (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "Confirmed on file"));
+    var consentTxt = isSrPkg
+      ? "Not applicable (secondary synthesis of published trials; no direct patient recruitment)"
+      : (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "Not applicable");
 
     var coverLetter = [
       "Date: " + new Date().toISOString().slice(0, 10),
@@ -8034,8 +8052,8 @@
       "Authors: " + authorsStr,
       "Affiliations: " + affStr,
       "Corresponding Author Email: " + emailStr,
-      "Ethics Approval: " + (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "Confirmed on file")),
-      "Patient Consent: " + (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "Confirmed / Not applicable"),
+      "Ethics Approval: " + ethicsTxt,
+      "Patient Consent: " + consentTxt,
       "Dataset SHA-256 Hash: " + (dsHash || "Unavailable"),
       "",
       "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
@@ -8052,8 +8070,8 @@
       "Corresponding Author: " + emailStr,
       "Funding: None declared (update if grant-funded).",
       "Conflicts of Interest: None declared.",
-      "Ethics Approval: " + (man && man.iecWaiver ? "Exempt / Waived" : ((acMeta && acMeta.approvalNo) || "Confirmed")),
-      "Consent Documentation: " + (man && man.consentObtained ? "Written informed consent archived" : "Not applicable"),
+      "Ethics Approval: " + ethicsTxt,
+      "Consent Documentation: " + consentTxt,
       "Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "DrillBit") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "Verified"),
       "Dataset Traceability (SHA-256): " + dsHash
     ].join("\n");

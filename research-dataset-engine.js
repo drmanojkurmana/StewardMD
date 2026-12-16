@@ -207,27 +207,29 @@
     return M.map(function (row) { return row.slice(n); });
   }
 
-  function fitLogisticIrls(X, y) {
+  function fitLogisticIrls(X, y, ridgeLambda, hasIntercept) {
     var n = X.length;
     if (!n || !X[0].length) return null;
     var p = X[0].length;
+    var lam = ridgeLambda != null ? Number(ridgeLambda) : 1e-4;
     var beta = [];
     for (var k = 0; k < p; k++) beta.push(0);
-    for (var iter = 0; iter < 25; iter++) {
+    for (var iter = 0; iter < 30; iter++) {
       var info = [];
       var grad = [];
       for (var i = 0; i < p; i++) {
+        var pen = (hasIntercept && i === 0) ? 1e-6 : lam;
         info.push(new Array(p));
-        for (var j = 0; j < p; j++) info[i][j] = (i === j ? 1e-4 : 0);
-        grad.push(-1e-4 * beta[i]);
+        for (var j = 0; j < p; j++) info[i][j] = (i === j ? pen : 0);
+        grad.push(-pen * beta[i]);
       }
       for (var r = 0; r < n; r++) {
         var eta = 0;
         for (k = 0; k < p; k++) eta += X[r][k] * beta[k];
-        if (eta > 20) eta = 20;
-        if (eta < -20) eta = -20;
+        if (eta > 15) eta = 15;
+        if (eta < -15) eta = -15;
         var prob = 1 / (1 + Math.exp(-eta));
-        var w = Math.max(prob * (1 - prob), 1e-6);
+        var w = Math.max(prob * (1 - prob), 1e-5);
         for (i = 0; i < p; i++) {
           grad[i] += X[r][i] * (y[r] - prob);
           for (j = 0; j < p; j++) {
@@ -244,19 +246,19 @@
       }
       if (maxDiff < 1e-6) break;
     }
-    /* Recompute Fisher information at final beta */
     var finalInfo = [];
     for (var ii = 0; ii < p; ii++) {
+      var penF = (hasIntercept && ii === 0) ? 1e-6 : lam;
       finalInfo.push(new Array(p));
-      for (var jj = 0; jj < p; jj++) finalInfo[ii][jj] = (ii === jj ? 1e-6 : 0);
+      for (var jj = 0; jj < p; jj++) finalInfo[ii][jj] = (ii === jj ? penF : 0);
     }
     for (r = 0; r < n; r++) {
       var etaF = 0;
       for (k = 0; k < p; k++) etaF += X[r][k] * beta[k];
-      if (etaF > 20) etaF = 20;
-      if (etaF < -20) etaF = -20;
+      if (etaF > 15) etaF = 15;
+      if (etaF < -15) etaF = -15;
       var prF = 1 / (1 + Math.exp(-etaF));
-      var wF = Math.max(prF * (1 - prF), 1e-6);
+      var wF = Math.max(prF * (1 - prF), 1e-5);
       for (ii = 0; ii < p; ii++) {
         for (jj = 0; jj < p; jj++) finalInfo[ii][jj] += wF * X[r][ii] * X[r][jj];
       }
@@ -265,7 +267,21 @@
     var ses = beta.map(function (_, idx) {
       return cov && cov[idx] && cov[idx][idx] > 0 ? Math.sqrt(cov[idx][idx]) : 0.35;
     });
-    return { beta: beta, se: ses };
+    var sep = false;
+    for (var si = (hasIntercept ? 1 : 0); si < p; si++) {
+      if (Math.abs(beta[si]) > 3.5 || ses[si] > 2.0) {
+        sep = true;
+        break;
+      }
+    }
+    if (sep && ridgeLambda == null) {
+      var penalized = fitLogisticIrls(X, y, 0.25, hasIntercept);
+      if (penalized) {
+        penalized.separationDetected = true;
+        return penalized;
+      }
+    }
+    return { beta: beta, se: ses, separationDetected: sep };
   }
 
   function meanSd(arr) {
@@ -347,7 +363,7 @@
     var chi2 = (b + c) > 0 ? Math.pow(Math.max(0, Math.abs(b - c) - 1), 2) / (b + c) : 0;
     var mcP = normPFromZ(Math.sqrt(chi2));
 
-    var clog = fitLogisticIrls(X, y);
+    var clog = fitLogisticIrls(X, y, null, false);
     var b0 = clog ? clog.beta[0] : Math.log(mcOr);
     var se0 = clog ? clog.se[0] : mcSe;
     var adjOr = Math.exp(b0);
@@ -379,13 +395,18 @@
         caseTfaMean: cTfaMs.mean.toFixed(2),
         caseTfaSd: cTfaMs.sd.toFixed(2),
         ctrlTfaMean: kTfaMs.mean.toFixed(2),
-        ctrlTfaSd: kTfaMs.sd.toFixed(2)
+        ctrlTfaSd: kTfaMs.sd.toFixed(2),
+        separationDetected: !!(clog && clog.separationDetected)
       },
       analysisCode: [
         "# Reproducible R analysis (Dataset SHA-256: " + hash + ")",
         "library(survival)",
-        "df <- read.csv('case_control_matched_pairs.csv')",
+        "df <- read.csv('case-control_dataset.csv')",
         "mcnemar.test(table(df$case_exposed, df$ctrl_exposed))",
+        "long_df <- rbind(",
+        "  data.frame(pair_id = df$pair_id, y = 1, exposed = df$case_exposed, smoke = df$case_smoke, dm = df$case_dm, htn = df$case_htn),",
+        "  data.frame(pair_id = df$pair_id, y = 0, exposed = df$ctrl_exposed, smoke = df$ctrl_smoke, dm = df$ctrl_dm, htn = df$ctrl_htn)",
+        ")",
         "fit <- clogit(y ~ exposed + smoke + dm + htn + strata(pair_id), data = long_df)",
         "summary(fit)"
       ].join("\n")
@@ -401,7 +422,7 @@
       var r = rows[i];
       var isPw = /^path/i.test(String(r.arm || "")) || Number(r.pathway || 0) === 1;
       var grp = isPw ? pw : us;
-      var py = Number(r.person_years != null ? r.person_years : (Number(r.followup_months || 12) / 12));
+      var py = Number(r.followup_years != null && r.followup_years !== "" ? r.followup_years : (r.person_years != null ? r.person_years : (Number(r.followup_months || 12) / 12)));
       var ev = Number(r.event || 0) ? 1 : 0;
       grp.n++;
       grp.py += py;
@@ -421,7 +442,7 @@
       ]);
       y.push(ev);
     }
-    var fit = fitLogisticIrls(X, y);
+    var fit = fitLogisticIrls(X, y, null, true);
     var bArm = fit ? fit.beta[1] : Math.log((Math.max(pw.ev, 0.5) / Math.max(pw.py, 1)) / (Math.max(us.ev, 0.5) / Math.max(us.py, 1)));
     var seArm = fit ? fit.se[1] : Math.sqrt(1 / Math.max(pw.ev, 0.5) + 1 / Math.max(us.ev, 0.5));
     var hr = Math.exp(bArm);
@@ -463,13 +484,14 @@
         pathwaySlopeSd: pwSlope.sd.toFixed(1),
         usualSlopeMean: usSlope.mean.toFixed(1),
         usualSlopeSd: usSlope.sd.toFixed(1),
-        slopeP: normPVal(slopeP)
+        slopeP: normPVal(slopeP),
+        separationDetected: !!(fit && fit.separationDetected)
       },
       analysisCode: [
         "# Reproducible R survival analysis (Dataset SHA-256: " + hash + ")",
         "library(survival)",
-        "df <- read.csv('cohort_ckd_12m.csv')",
-        "cox_fit <- coxph(Surv(person_years, event) ~ arm + baseline_egfr + sbp + diabetes, data = df)",
+        "df <- read.csv('cohort_dataset.csv')",
+        "cox_fit <- coxph(Surv(followup_years, event) ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = df)",
         "cox.zph(cox_fit)",
         "summary(cox_fit)"
       ].join("\n")
@@ -507,7 +529,7 @@
     }
     var n = rows.length || 1;
     var prev = (drRows.length / n) * 100;
-    var fit = fitLogisticIrls(X, labels);
+    var fit = fitLogisticIrls(X, labels, null, true);
     var linPred = X.map(function (row) {
       if (!fit) return row[1] * 0.3 + row[2] * 0.6;
       var s = 0;
@@ -549,9 +571,11 @@
         durAdjOr: Math.exp(bDur).toFixed(2),
         durAdjCiLo: Math.exp(bDur - 1.96 * seDur).toFixed(2),
         durAdjCiHi: Math.exp(bDur + 1.96 * seDur).toFixed(2),
+        durPVal: normPVal(normPFromZ(bDur / Math.max(seDur, 1e-6))),
         hba1cAdjOr: Math.exp(bHba).toFixed(2),
         hba1cAdjCiLo: Math.exp(bHba - 1.96 * seHba).toFixed(2),
         hba1cAdjCiHi: Math.exp(bHba + 1.96 * seHba).toFixed(2),
+        hba1cAdjP: normPVal(normPFromZ(bHba / Math.max(seHba, 1e-6))),
         aurocHba1c: aucHba.auc.toFixed(2),
         aurocHba1cCiLo: aucHba.ciLo.toFixed(2),
         aurocHba1cCiHi: aucHba.ciHi.toFixed(2),
@@ -560,12 +584,13 @@
         aurocDurationCiHi: aucDur.ciHi.toFixed(2),
         aurocCombined: aucComb.auc.toFixed(2),
         aurocCombinedCiLo: aucComb.ciLo.toFixed(2),
-        aurocCombinedCiHi: aucComb.ciHi.toFixed(2)
+        aurocCombinedCiHi: aucComb.ciHi.toFixed(2),
+        separationDetected: !!(fit && fit.separationDetected)
       },
       analysisCode: [
         "# Reproducible R 4.4.1 analysis (Dataset SHA-256: " + hash + ")",
         "library(pROC)",
-        "df <- read.csv('thesis_dr_masterchart.csv')",
+        "df <- read.csv('thesis_dataset.csv')",
         "fit <- glm(dr_status ~ dm_duration_yr + hba1c_pct + (uacr_mgg >= 30) + (sbp_mmhg >= 140), data = df, family = binomial())",
         "exp(cbind(OR = coef(fit), confint.default(fit)))",
         "auc(roc(df$dr_status, predict(fit, type = 'response')))"
@@ -627,7 +652,7 @@
       },
       analysisCode: [
         "# Reproducible R DILI R-ratio & dechallenge audit (Dataset SHA-256: " + hash + ")",
-        "df <- read.csv('case_lft_series.csv')",
+        "df <- read.csv('case_dataset.csv')",
         "peak <- df[which.max(df$alt), ]",
         "r_ratio <- (peak$alt / peak$uln_alt) / (peak$alp / peak$uln_alp)",
         "pct_drop <- (peak$alt - df$alt[df$day == 28]) / peak$alt * 100",
@@ -703,7 +728,7 @@
       analysisCode: [
         "# Reproducible R metafor DerSimonian-Laird synthesis (Dataset SHA-256: " + hash + ")",
         "library(metafor)",
-        "df <- read.csv('sr_trials_2x2.csv')",
+        "df <- read.csv('sr_dataset.csv')",
         "res <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', data = df)",
         "summary(res)"
       ].join("\n")

@@ -384,3 +384,70 @@ test("v6 adversarial gates: block [DEMO CANDIDATE], 23M04189, DrillBit/Turnitin 
   const leaked = gates.scanSubmissionPdfBranding("Author: Student Researcher\nWord count: Main text 2400 words");
   assert.equal(leaked.length, 2);
 });
+
+test("v7 gates: checkStatisticalSanity, checkDummyAttachments, and checkPdfVsPackageReconciliation block contradictions & separation", () => {
+  const sepRes = gates.checkStatisticalSanity({
+    separationDetected: true,
+    hr: "0.33",
+    hrCiLo: "0.00",
+    hrCiHi: "3.47e+33",
+    aurocCombined: "1.00"
+  });
+  assert.ok(sepRes.length >= 1);
+  assert.ok(sepRes.some((x) => x.code === "separation_or_implausible_stat" && x.severity === "P0"));
+
+  const okStats = gates.checkStatisticalSanity({
+    separationDetected: false,
+    hr: "0.54",
+    hrCiLo: "0.30",
+    hrCiHi: "0.97",
+    adjOr: "2.35",
+    aurocCombined: "0.87"
+  });
+  assert.equal(okStats.length, 0);
+
+  const badDummy = gates.checkDummyAttachments({
+    iecLetterName: "IEC_Approval_Letter.pdf",
+    consentFileName: "dummy_consent.pdf"
+  });
+  assert.equal(badDummy.length, 1);
+  assert.equal(badDummy[0].code, "dummy_attachment_blocked");
+  assert.equal(badDummy[0].severity, "P0");
+
+  const okFiles = gates.checkDummyAttachments({
+    iecLetterName: "IEC_Approval_Letter.pdf",
+    consentFileName: "Signed_Patient_Consent.pdf"
+  });
+  assert.equal(okFiles.length, 0);
+
+  const mismatch = gates.checkPdfVsPackageReconciliation(
+    "Conditional logistic regression gave adjusted OR 2.35 (95% CI 1.38-4.01, p = 0.002).",
+    { adjOr: "1.74", adjCiLo: "0.71", adjCiHi: "4.29", mcnemarOr: "3.08" },
+    "case-control"
+  );
+  assert.ok(mismatch.length >= 1);
+  assert.ok(mismatch.every((x) => x.code === "pdf_package_stat_mismatch" && x.severity === "P0"));
+
+  const matched = gates.checkPdfVsPackageReconciliation(
+    "Matched McNemar OR 3.08; adjusted OR 1.74 (95% CI 0.71-4.29, p = 0.226).",
+    { adjOr: "1.74", adjCiLo: "0.71", adjCiHi: "4.29", mcnemarOr: "3.08" },
+    "case-control"
+  );
+  assert.equal(matched.length, 0);
+
+  const evalBlocked = gates.evaluateManuscript({
+    project: { studyType: "Cohort Study", isTutorial: false },
+    submissionMode: true,
+    requireEthicsCheck: true,
+    authorsText: "Dr. Meera Nair",
+    consentFileName: "dummy_consent.pdf",
+    iecLetterName: "IEC_Approval_Letter.pdf",
+    academicMeta: { approvalNo: "IEC/2025/01" },
+    datasetStats: { separationDetected: true, hr: "0.33", hrCiHi: "3.47e+33" },
+    manuscript: { sections: [{ heading: "Results", text: "Test body." }] }
+  });
+  assert.equal(evalBlocked.ok, false);
+  const evalCodes = evalBlocked.red.map((x) => x.code);
+  assert.ok(evalCodes.includes("separation_or_implausible_stat"));
+  assert.ok(evalCodes.includes("dummy_attachment_blocked"));
+});
