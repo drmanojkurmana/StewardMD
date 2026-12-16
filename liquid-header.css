@@ -15,6 +15,12 @@
 /* The goo stands in for the surface only while it melts; at rest the screen draws its own surface as always. */
 .lqh-hero:not(.lqh-melt) .lqh-goo { visibility: hidden; }
 .lqh-rm .lqh-goo { display: none; }
+/* The liquid layer over the scroller's top band (cards melting under the bar). The engine places it; it sits after the
+ * scroller in the same layer, so it is drawn over the content and under the bar, and it never takes a tap. Its bottom
+ * edge clips the liquid, so the part of a card still solid below the band shows no liquid outline. */
+.lqh-sheet-goo { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; contain: strict; }
+.lqh-sheet-goo:not(.lqh-melt) { visibility: hidden; }
+.lqh-sheet-goo.lqh-rm { display: none; }
 
 /* ---------------- PrepNucleus home (prep-lqh.js) ---------------- */
 /* The goo covers the top section, under its own content (the ring, the words). It is drawn as clear liquid: the ring
@@ -22,5 +28,7 @@
  * text colour and a white highlight (liquid-header.js glassFx). At rest it is hidden and the disc is drawn as always. */
 .pn-root .lqh-hero > .lqh-goo { z-index: -1; }
 .pn-root .lqh-hero > .lqh-goo circle, .pn-root .lqh-hero > .lqh-goo rect { fill: var(--pn-card); }
+/* The cards melt into the same clear liquid, in the cards' own colour. */
+.pn-root > .lqh-sheet-goo circle, .pn-root > .lqh-sheet-goo rect { fill: var(--pn-card); }
 .pn-root { --lqh-rim: color-mix(in srgb, var(--pn-text) 26%, transparent); }
 .pn-root .lqh-hero .pl-ring > svg, .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs > * { will-change: transform, opacity; }

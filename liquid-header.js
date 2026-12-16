@@ -40,14 +40,20 @@
     rangeMin: 140, rangeMax: 200,          // the header's collapse is spread over the sheet's travel, held to 140-200 px
     goo: { blur: 8, mul: 20, off: -8, res: 0.5, pad: 64 },
     textFade: 0.32,                        // card text gone by this much melt
-    barBgFrom: 0.72,
-    glass: { body: 0.3, rim: 1.5, soft: 3, depth: 5, shine: 0.85, tight: 22, light: 48 },   // clear liquid look (glassFx)                       // the bar's own background fades in over the last 28% of the collapse
+    barBgFrom: 0.72,                       // the bar's own background fades in over the last 28% of the collapse
+    glass: { body: 0.3, rim: 1.5, soft: 3, depth: 5, shine: 0.85, tight: 22, light: 48 },   // clear liquid look (glassFx)
+    // Cards melting under the pinned bar (owner 2026-12-16: "every above should turn liquid as we swipe up"): a card
+    // whose top enters the top band turns to clear liquid there. band: the band's height under the bar; clear: where in
+    // the band the card is all liquid (its text gone); neck: where its liquid stops and necks up into the pool; lift: how far above the band's top the liquid may rise, under
+    // the frosted bar; streams: where along a card the liquid necks up into the bar.
+    cards: { band: 96, clear: 0.4, neck: 0.34, lift: 36, streams: [0.14, 0.38, 0.62, 0.86] },
     settle: { stiffness: 300, damping: 32, idleMs: 110, flick: 180 },
     radius: 24                             // fallback corner radius; the card's own CSS border-radius wins (each module's style)
   };
 
   /* ---------------- pure maths ---------------- */
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function f2(x) { return Math.round(x * 100) / 100; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function ss(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }            // smoothstep
   function seg(u, a, b) { return ss((u - a) / (b - a)); }                        // 0 before a, 1 after b
@@ -148,6 +154,62 @@
   }
   var FILM = 12;
 
+  /* meltCards: the content turning to liquid as it reaches the pinned bar. Coordinates are the scroller's view: y = 0
+   * is its top edge (the bar's bottom), the band is 0..band. items: [{ t, b, x, w, r, liquid }] each block's top and
+   * bottom in view, its left and width, its corner radius, and whether it is a card (a surface to melt) or only text
+   * (which just fades). Returns { rects: [[x, y, w, h, r]], drops: [[x, y, r]], masks: [null | [a, b]] } where a mask
+   * [a, b] is in the block's own coordinates: clear above a, solid below b (a CSS mask, so only paint changes).
+   * A card's part in the band is liquid: a rect from its cut top down past the band (its bottom edge is out of view,
+   * so no rim crosses the card), with its sides pinched in as it rises, and necks that rise from it into a thin pool
+   * under the bar. Everything follows the scroll position only, so scrolling back runs it backwards. */
+  function meltCards(items, W, band) {
+    var C = TUNE.cards, out = { rects: [], drops: [], masks: [] }, clearY = band * C.clear, neckY = band * C.neck, pool = 0, i, it;
+    // How much liquid each card gives: more as its top goes in, less again as its bottom drains away.
+    var amt = items.map(function (x) {
+      if (!x.liquid || x.t >= band || x.b <= -C.lift) return 0;
+      return seg(clamp((band - x.t) / band, 0, 2), 0.04, 0.6) * seg(x.b, 0, neckY + 24);
+    });
+    for (i = 0; i < amt.length; i++) pool = Math.max(pool, amt[i]);
+    // The pool: liquid collecting under the bar. Its lip comes down from under the bar as the liquid grows, so it
+    // never pops in, and a few beads hang from it.
+    var lip = lerp(-C.lift - 6, 7, pool);
+    if (pool > 0) {
+      out.rects.push([-20, -C.lift - 30, W + 40, lip + C.lift + 30, 0]);
+      for (var bi = 0; bi < 4; bi++) {
+        var bx = W * (0.2 + 0.2 * bi), br = 5 * pool * (0.7 + 0.3 * Math.sin(bi * 2.1));
+        if (br > 0.6) out.drops.push([bx, lip + br * 0.6, br]);
+      }
+    }
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      if (it.t >= band || it.b <= -C.lift) { out.masks.push(null); continue; }
+      out.masks.push([f2(clearY - it.t), f2(band - it.t)]);
+      var a = amt[i];
+      if (!(a > 0)) continue;
+      // The card's liquid: from its cut top (held at the neck line once it passes it) down past the band, sides
+      // pinched in, its top edge a wave that moves with the scroll.
+      var q = clamp((band - it.t) / band, 0, 2), inset = 7 * ss(q);
+      var top = Math.min(Math.max(it.t, neckY), it.b), bot = Math.min(it.b, band + 30), iw = it.w - 2 * inset;
+      if (bot - top > 1 && iw > 0) {
+        out.rects.push([it.x + inset, top, iw, bot - top, it.r]);
+        for (var wk = 0; wk < 6; wk++) {
+          var wr = (7 + 5 * Math.sin(wk * 1.9 + it.t * 0.08)) * a;
+          if (wr > 0.6) out.drops.push([it.x + inset + iw * (wk + 0.5) / 6, top + 2, wr]);
+        }
+      }
+      // Necks: liquid drawn up from the card into the pool, thinner as it rises, swaying as you scroll.
+      var rise = top - lip;
+      if (rise > 0) for (var k = 0; k < C.streams.length; k++) {
+        var sx = it.x + it.w * C.streams[k] + 8 * Math.sin(k * 2.3 + it.t * 0.05);
+        for (var j = 0; j < 3; j++) {
+          var jk = (j + 1) / 3, rr = (9 - 3 * jk) * a * (0.7 + 0.3 * Math.sin(k * 1.7 + j + it.t * 0.07));
+          if (rr > 0.6) out.drops.push([sx + 3 * Math.sin(j * 1.3 + k + it.t * 0.03), top - rise * jk * seg(a, 0.1, 0.9), rr]);
+        }
+      }
+    }
+    return out;
+  }
+
   // Where a released, quiet scroll should settle: the nearer end, or the end a flick was heading for. end: the
   // collapsed rest position (the sheet against the pinned bar); past it the list scrolls freely.
   function settleTarget(scrollTop, range, velocity) {
@@ -156,14 +218,13 @@
     return scrollTop < range / 2 ? 0 : range;
   }
 
-  var seam = { TUNE: TUNE, melt: melt, meltDisc: meltDisc, morphAt: morphAt, ease: ease, progress: progress, settleTarget: settleTarget, clamp: clamp };
+  var seam = { TUNE: TUNE, melt: melt, meltDisc: meltDisc, meltCards: meltCards, morphAt: morphAt, ease: ease, progress: progress, settleTarget: settleTarget, clamp: clamp };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
 
   var D = G.document, SVGNS = "http://www.w3.org/2000/svg", uid = 0;
   function on() { try { return localStorage.getItem("smd_liquid_header") !== "0"; } catch (e) { return true; } }
   function reduced() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
-  function f2(x) { return Math.round(x * 100) / 100; }
   // One transform string from { x, y, s, r (degrees) }, then a node's own base transform (e.g. a ring's rotate).
   function tf(t, base) {
     return "translate3d(" + f2(t.x || 0) + "px," + f2(t.y || 0) + "px,0) scale(" + (Math.round((t.s == null ? 1 : t.s) * 10000) / 10000) + ")" + (t.r ? " rotate(" + f2(t.r) + "deg)" : "") + (base ? " " + base : "");
@@ -188,7 +249,7 @@
       '<feComposite in="sp" in2="g" operator="in" result="hi"/>' +
       '<feMerge><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="hi"/></feMerge>';
   }
-  function buildGoo(host, W, H, R, glass) {
+  function buildGoo(host, W, H, R, glass, nRect, nPool) {
     var P = TUNE.goo.pad, res = TUNE.goo.res, id = "lqhGoo" + (++uid);
     var vw = W + 2 * P, vh = H + 2 * P;
     var svg = D.createElementNS(SVGNS, "svg");
@@ -204,8 +265,13 @@
       '<feGaussianBlur in="SourceGraphic" stdDeviation="' + TUNE.goo.blur + '" result="b"/>' +
       '<feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + TUNE.goo.mul + " " + TUNE.goo.off + '"' + (glass ? ' result="g"/>' + glassFx() : "/>") + "</filter></defs>" +
       '<g filter="url(#' + id + ')"><rect class="lqh-goo-body" x="0" y="0" width="' + W + '" height="' + H + '" rx="' + (R || TUNE.radius) + '"/></g>';
-    var g = svg.querySelector("g"), body = svg.querySelector("rect"), pool = [];
-    for (var i = 0; i < POOL; i++) {
+    var g = svg.querySelector("g"), body = svg.querySelector("rect"), pool = [], rects = [body];
+    for (var ri = 1; ri < (nRect || 1); ri++) {
+      var rc = D.createElementNS(SVGNS, "rect");
+      rc.setAttribute("class", "lqh-goo-body"); rc.setAttribute("width", "0"); rc.setAttribute("height", "0");
+      g.appendChild(rc); rects.push(rc);
+    }
+    for (var i = 0; i < (nPool || POOL); i++) {
       var c = D.createElementNS(SVGNS, "circle");
       c.setAttribute("cx", "0"); c.setAttribute("cy", "0"); c.setAttribute("r", "1");
       c.setAttribute("transform", "scale(0)");
@@ -214,10 +280,22 @@
     host.innerHTML = "";
     svg.__pnKeep = true;                   // an in-place repaint of the screen walks past it (prep.js morphKids)
     host.appendChild(svg);
-    return { svg: svg, body: body, pool: pool, W: W, H: H, used: 0 };
+    // With several rects (meltCards) every rect starts empty: the first draw sizes the ones in use.
+    if (rects.length > 1) { body.setAttribute("width", "0"); body.setAttribute("height", "0"); }
+    return { svg: svg, body: body, rects: rects, pool: pool, W: W, H: H, used: 0, rused: 0 };
   }
   function drawGoo(goo, m) {
-    if (m.body) goo.body.setAttribute("transform", "translate(" + f2(m.body[0]) + " " + f2(m.body[1]) + ") scale(" + f2(m.body[2] * 1000) / 1000 + " " + f2(m.body[3] * 1000) / 1000 + ")");
+    if (m.rects) {
+      // Several liquid surfaces (meltCards): each rect by its own box, so a corner radius stays round.
+      var rn = Math.min(m.rects.length, goo.rects.length);
+      for (var ri = 0; ri < rn; ri++) {
+        var q = m.rects[ri], re = goo.rects[ri];
+        re.setAttribute("x", String(f2(q[0]))); re.setAttribute("y", String(f2(q[1])));
+        re.setAttribute("width", String(f2(q[2]))); re.setAttribute("height", String(f2(q[3]))); re.setAttribute("rx", String(f2(q[4])));
+      }
+      for (var rj = rn; rj < goo.rused; rj++) { goo.rects[rj].setAttribute("width", "0"); goo.rects[rj].setAttribute("height", "0"); }
+      goo.rused = rn;
+    } else if (m.body) goo.body.setAttribute("transform", "translate(" + f2(m.body[0]) + " " + f2(m.body[1]) + ") scale(" + f2(m.body[2] * 1000) / 1000 + " " + f2(m.body[3] * 1000) / 1000 + ")");
     else goo.body.setAttribute("transform", "scale(0)");
     var n = Math.min(m.drops.length, goo.pool.length);
     for (var i = 0; i < n; i++) { var d = m.drops[i]; goo.pool[i].setAttribute("transform", "translate(" + f2(d[0]) + " " + f2(d[1]) + ") scale(" + f2(d[2]) + ")"); }
@@ -234,7 +312,10 @@
    *           { el, move: fn(u, text) -> { x, y, s, r, o }, base } moves its own way with the melt (staggered words).
    *   glass:  true draws the goo as clear liquid (glassFx); film: true lets the disc's liquid run along the content's edge.
    *   disc:   { r: fraction of the goo box's half width } melts a round surface (meltDisc) instead of a card.
-   *   sheetMin: false leaves the next content's height alone (an existing screen that is long enough already). */
+   *   sheetMin: false leaves the next content's height alone (an existing screen that is long enough already).
+   *   cards:  { host, items: fn -> [elements] } melts the content itself as it reaches the pinned bar (meltCards): host is
+   *           an empty element the engine places over the scroller's top band, under the bar; items are the blocks that
+   *           melt (a block with its own background is a card and turns to liquid; any other block only fades). */
   function attach(o) {
     var sc = o.scroller, bar = o.bar, hero = o.hero, sheet = o.sheet;
     if (!sc || !bar || !sheet) return null;
@@ -250,6 +331,7 @@
     var barBg = o.barBg || bar.querySelector(".lqh-bar-bg");
     sc.classList.add("lqh-on");
     if (S.rm) sc.classList.add("lqh-rm");
+    var cardsO = o.cards && o.cards.host && o.cards.items ? o.cards : null;
 
     // Layout offsets up to the bar's and the scroller's shared offset parent. Offsets ignore transforms, so a screen
     // that is still sliding in (prep-motion.js moves the body and the title on a push or a pop) measures true; and an
@@ -292,17 +374,62 @@
         try { R = parseFloat(G.getComputedStyle(hero).borderTopLeftRadius) || 0; } catch (e) {}
         if (!S.goo || S.goo.W !== W || S.goo.H !== H || S.goo.R !== R || !S.goo.svg.isConnected) { S.goo = buildGoo(gooHost, W, H, R); S.goo.R = R; }
       }
+      if (cardsO) measureCards();
       // A repaint may have reset the classes and inline styles: forget what was written so apply() writes it all again.
       sc.classList.add("lqh-on"); sc.classList.toggle("lqh-rm", S.rm);
-      S.p = S.u = -1; S.pinned = S.gone = S.inert = S.melting = undefined;
+      S.p = S.u = S.st = -1; S.pinned = S.gone = S.inert = S.melting = undefined;
       apply();
+    }
+
+    // The melting content: where each block sits in the scroller (content terms, so the same at any scroll position),
+    // and the liquid layer over the top band, placed in the bar's offset parent just under the bar.
+    function bg(el) {
+      try { var cs = G.getComputedStyle(el), c = cs.backgroundColor; return cs.backgroundImage !== "none" || !(c === "transparent" || /rgba\([^)]*,\s*0\)$/.test(c)); } catch (e) { return false; }
+    }
+    function measureCards() {
+      var C = TUNE.cards, host = cardsO.host, W = sc.clientWidth, Hh = C.band + C.lift, P = bar.parentNode;
+      (S.cards || []).forEach(function (c) { c.el.style.webkitMaskImage = c.el.style.maskImage = ""; });
+      if (G.getComputedStyle(P).position === "static") P.style.position = "relative";
+      if (host.parentNode !== P) P.appendChild(host);              // the bar's own layer, after the scroller: under the bar
+      // The bar must stay over the liquid (it is with PrepNucleus's moving background on; make sure without it).
+      if (!(parseInt(G.getComputedStyle(bar).zIndex, 10) > 1)) { bar.style.zIndex = "2"; if (G.getComputedStyle(bar).position === "static") bar.style.position = "relative"; S.barZ = true; }
+      var so = off(sc, P);
+      host.style.left = Math.round(so.x + sc.clientLeft) + "px"; host.style.top = Math.round(so.y + sc.clientTop - C.lift) + "px";
+      host.style.width = W + "px"; host.style.height = Hh + "px";
+      host.classList.toggle("lqh-rm", S.rm);
+      var els = [];
+      try { els = cardsO.items() || []; } catch (e) {}
+      S.cards = Array.prototype.filter.call(els, function (el) { return el && el.isConnected && el.offsetHeight > 0; }).map(function (el) {
+        var q = off(el, sc), r = 0;
+        try { r = parseFloat(G.getComputedStyle(el).borderTopLeftRadius) || 0; } catch (e) {}
+        return { el: el, y: q.y, x: q.x, w: el.offsetWidth, h: el.offsetHeight, r: r, liquid: bg(el), mk: "" };
+      });
+      if (!S.rm && (!S.cgoo || S.cgoo.W !== W || S.cgoo.H !== Hh || !S.cgoo.svg.isConnected)) S.cgoo = buildGoo(host, W, Hh, 0, !!o.glass, 6, 48);
+    }
+    function applyCards(st) {
+      var C = TUNE.cards, W = sc.clientWidth, list = S.cards, items = [];
+      for (var i = 0; i < list.length; i++) { var c = list[i]; items.push({ t: c.y - st, b: c.y + c.h - st, x: c.x, w: c.w, r: c.r, liquid: c.liquid }); }
+      var m = meltCards(items, W, C.band);
+      for (var k = 0; k < list.length; k++) {
+        var mk = m.masks[k], v = mk ? "linear-gradient(to bottom, transparent " + mk[0] + "px, black " + mk[1] + "px)" : "";
+        if (v !== list[k].mk) { list[k].mk = v; list[k].el.style.webkitMaskImage = v; list[k].el.style.maskImage = v; }
+      }
+      if (S.rm || !S.cgoo) return;
+      // The liquid layer starts C.lift above the scroller's top: shift the view's y into its own.
+      var L = C.lift, shifted = { rects: m.rects.map(function (r) { return [r[0], r[1] + L, r[2], r[3], r[4]]; }),
+        drops: m.drops.map(function (d) { return [d[0], d[1] + L, d[2]]; }) };
+      drawGoo(S.cgoo, shifted);
+      var any = m.rects.length > 0;
+      if (any !== S.cAny) { S.cAny = any; cardsO.host.classList.toggle("lqh-melt", any); }
     }
 
     function apply() {
       if (S.dead) return;
       var st = sc.scrollTop, p = progress(st, S.range), u = progress(st, S.melt);
-      if (p === S.p && u === S.u) return;
+      if (p === S.p && u === S.u && st === S.st) return;
       S.frames++;
+      if (cardsO && S.cards && st !== S.st) applyCards(st);
+      S.st = st;
       if (p !== S.p) {
         var e = ease(p);
         for (var i = 0; i < morphs.length; i++) {
@@ -364,7 +491,7 @@
     function onUp() { S.touching = false; armIdle(); }
     function onResize() { if (sc.isConnected) measure(); else destroy(); }
     var mq = null;
-    function onMq() { S.rm = reduced(); sc.classList.toggle("lqh-rm", S.rm); if (!S.rm) S.goo = null; measure(); }
+    function onMq() { S.rm = reduced(); sc.classList.toggle("lqh-rm", S.rm); if (!S.rm) S.goo = S.cgoo = null; measure(); }
 
     sc.addEventListener("scroll", onScroll, { passive: true });
     sc.addEventListener("touchstart", onDown, { passive: true });
@@ -385,6 +512,10 @@
       G.removeEventListener("touchend", onUp); G.removeEventListener("touchcancel", onUp); G.removeEventListener("pointerup", onUp);
       G.removeEventListener("resize", onResize);
       try { if (mq && mq.removeEventListener) mq.removeEventListener("change", onMq); } catch (e) {}
+      // Leave the content as it was: no masks, no liquid layer.
+      (S.cards || []).forEach(function (c) { c.el.style.webkitMaskImage = c.el.style.maskImage = ""; });
+      if (cardsO && cardsO.host.parentNode) cardsO.host.parentNode.removeChild(cardsO.host);
+      if (S.barZ) bar.style.zIndex = "";
     }
 
     /* bench(): an honest frame-rate check on the device itself (run from the debugger, test/run-liquid-header-fps.mjs).

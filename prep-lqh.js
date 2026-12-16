@@ -55,6 +55,28 @@
     return g;
   }
 
+  // The content that melts as it reaches the bar (owner 2026-12-16: "every above should turn liquid as we swipe up"):
+  // Question of the day, then each block of Today's plan (its heading lines, the plan card, its foot line), then
+  // anything else on home. A block with its own background melts into liquid; a text line fades.
+  function meltItems(sc, hero) {
+    var out = [];
+    Array.prototype.forEach.call(sc.children, function (c) {
+      if (c === hero || c.__pnKeep || c.hidden) return;
+      if (c.id === "pnPlanList") Array.prototype.forEach.call(c.children, function (k) {
+        if (k.classList.contains("pl-plan")) Array.prototype.forEach.call(k.children, function (x) { out.push(x); });
+        else out.push(k);
+      });
+      else out.push(c);
+    });
+    return out;
+  }
+  var sheetHost = null;
+  function sheetGoo() {
+    if (!sheetHost) { sheetHost = G.document.createElement("span"); sheetHost.className = "lqh-sheet-goo"; sheetHost.setAttribute("aria-hidden", "true"); sheetHost.__pnKeep = true; }
+    return sheetHost;
+  }
+  var smo = null, smoTarget = null, smoT = 0;
+
   function mounted(root) {
     if (!root || !on()) return;
     var sc = root.querySelector(":scope > .pn-body.pn-home"), barEl = root.querySelector(":scope > .pn-bar");
@@ -82,7 +104,8 @@
         morphs.push({ el: ic, origin: "50% 50%", at: MOVES.icon(turn) });
       });
       ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc: { r: DISC, el: ring }, glass: true, film: true,
-        sheetMin: false, heroIn: fades, morphs: morphs });
+        sheetMin: false, heroIn: fades, morphs: morphs,
+        cards: { host: sheetGoo(), items: function () { return meltItems(sc, hero); } } });
       if (!ctl) return;
       ctl.sc = sc; ctl.bar = barEl; ctl.hero = hero; ctl.ring = ring; ctl.sheet = sheet;
       // A screen still sliding in, fonts landing late, or Question of the day arriving move things: measure again.
@@ -90,7 +113,19 @@
       again = setTimeout(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); }, 420);
       try { if (G.document.fonts && G.document.fonts.ready) G.document.fonts.ready.then(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); }); } catch (e) {}
       if (ro) ro.disconnect();
-      if (G.ResizeObserver) { ro = new ResizeObserver(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); else if (ro) { ro.disconnect(); ro = null; } }); ro.observe(hero); ro.observe(sheet); }
+      if (G.ResizeObserver) { ro = new ResizeObserver(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); else if (ro) { ro.disconnect(); ro = null; } }); ro.observe(hero); ro.observe(sheet); var pl = sc.querySelector(":scope > #pnPlanList"); if (pl) ro.observe(pl); }
+    }
+    // Today's plan and Question of the day are redrawn after the first paint (lessons read, the question picked):
+    // measure the melting blocks again when the content changes.
+    if (sc !== smoTarget && G.MutationObserver) {
+      if (smo) smo.disconnect();
+      smoTarget = sc;
+      smo = new MutationObserver(function () {
+        if (!sc.isConnected) { smo.disconnect(); smo = null; smoTarget = null; return; }
+        clearTimeout(smoT);
+        smoT = setTimeout(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); }, 60);
+      });
+      smo.observe(sc, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     }
     // prep-plan.js redraws the top section once the lessons are read (new ring, new words): wire the new nodes.
     if (hero !== moTarget && G.MutationObserver) {

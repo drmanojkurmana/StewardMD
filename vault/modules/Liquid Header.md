@@ -77,6 +77,21 @@ has a visible surface, say so to the owner rather than adding one.
 - The SVG filter is the one real cost (CPU raster in WebKit). If a phone drops frames, lower `TUNE.goo.res` (0.35) or
   the blur, before anything else.
 
+## The content melts at the bar (owner, 2026-12-16: "every above should turn liquid as we swipe up")
+- Engine option `cards: { host, items }` (liquid-header.js `meltCards`, pure and tested). A block whose top enters
+  the 96 pt band under the pinned bar turns to clear liquid there: its text fades first (a CSS mask on the block,
+  clear above 40% of the band, solid again at the band's bottom, so the block below the band reads as always), its
+  surface is drawn by a second goo layer (`.lqh-sheet-goo`, placed by the engine in the bar's parent, after the
+  scroller: over the content, under the bar, `pointer-events: none`). The liquid stops at the neck line (34% of the
+  band) and necks up into a thin pool under the bar; its top edge waves and the necks sway with the scroll position.
+  A block with no background of its own (a heading line) only fades.
+- PrepNucleus home items (prep-lqh.js `meltItems`): Question of the day, each child of #pnPlanList (and each child
+  of `.pl-plan`), then anything else on home. A MutationObserver on the scroller re-measures when the plan or the
+  question is redrawn.
+- Per frame the content only gets `mask-image` (paint, no layout). The mask clips the block's own shadow while it
+  is in the band. Cost to watch on a phone: masks on 1-2 blocks plus a 393 x 132 pt filtered SVG at half resolution.
+- The bar is kept above the layer: if its z-index is not above 1 (moving background off), the engine sets 2 inline.
+
 ## Rollout list (each as the screen already is)
 PG Logbook home, OPD Queue (flag off by default), Ward patient list, My Clinic, ResearchMD projects, SURGX and SknX;
 CliniX/ONCQIS/MaiK after their header work lands; Home Today last.
