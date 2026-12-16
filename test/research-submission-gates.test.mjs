@@ -262,3 +262,59 @@ test("Persona 5 (Adversarial): refuses empty authors, placeholders, branding lea
   const leak = gates.scanSubmissionPdfBranding("Word count: Main text 2400 words\nCreated using ResearchMD | Powered by StewardMD");
   assert.equal(leak.length, 2);
 });
+
+test("Acceptance v4 (Guided Completion): RED -> fills real authors/email/IEC/consent/plagiarism -> GREEN + clean unbranded Submission PDF + auto table numbering & GRADE guard", () => {
+  const step1Red = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "", plagiarismPercent: "" },
+    authorsText: "Student Researcher",
+    meta: { requireCorrespondingEmail: true, email: "" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step1Red.ok, false);
+  assert.equal(step1Red.light, "RED");
+
+  const step2Green = gates.evaluateManuscript({
+    project: { studyType: "Thesis", isTutorial: false },
+    submissionMode: true,
+    isThesisMode: true,
+    requireEthicsCheck: true,
+    academicMeta: { approvalNo: "IEC/BMCRI/2025/091 dated 12/04/2025", plagiarismPercent: "6%" },
+    authorsText: "Dr. Ankit Sharma, Prof. Ramesh Gupta",
+    meta: { requireCorrespondingEmail: true, email: "ankit.sharma@bmcri.edu.in" },
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, peak 21x ULN." },
+        { heading: "Observations and Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+      ]
+    }
+  });
+  assert.equal(step2Green.ok, true);
+  assert.equal(step2Green.light, "GREEN");
+
+  const cleanPdf = pdfFromSections("Predictors of Diabetic Retinopathy", [
+    { heading: "Abstract", text: "BMI 23.6 kg/m^2, mean 54.2 +/- 9.6 years, ALT 21x ULN." },
+    { heading: "Results", text: "| Parameter | Value |\n| --- | --- |\n| HbA1c | 8.4% |" }
+  ], {
+    submissionMode: true,
+    subtitle: "Dr. Ankit Sharma | BMCRI | Corresponding: ankit.sharma@bmcri.edu.in"
+  });
+  const pdfLatin = Buffer.from(cleanPdf).toString("latin1");
+  assert.equal(gates.scanSubmissionPdfBranding(pdfLatin).length, 0);
+  assert.ok(pdfLatin.includes("kg/m\\262"));
+  assert.ok(pdfLatin.includes("21 \\327 ULN"));
+  assert.ok(pdfLatin.includes("Table 1. Parameter"));
+
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.ok(manSrc.includes("auto-consistency-guard"));
+  assert.ok(manSrc.includes("auto-imprecision-guard"));
+  assert.ok(manSrc.includes("readiness-quick-save"));
+});

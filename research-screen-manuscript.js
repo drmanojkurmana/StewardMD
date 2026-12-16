@@ -6782,6 +6782,26 @@
         var outKey = String(cand.outcome || "").trim().toLowerCase();
         if (outKey && seenOutcomeKeys[outKey]) continue;
         if (outKey) seenOutcomeKeys[outKey] = true;
+        var cMeasure = (cand.run && cand.run.manifest && cand.run.manifest.measure) || "RR";
+        if (/^(?:RR|OR|HR|MD|SMD|RD)\s+outcome$/i.test(String(cand.outcome || "").trim())) {
+          cand.outcome = "Primary pooled outcome (" + cMeasure + ")";
+        }
+        var cHetI2 = cand.run && cand.run.heterogeneity && Number(cand.run.heterogeneity.i2);
+        if (isFinite(cHetI2) && cHetI2 > 75 && cand.inconsistency && cand.inconsistency.level === "no") {
+          cand.inconsistency = {
+            level: "serious",
+            reason: "Extreme heterogeneity (I2 = " + cHetI2.toFixed(1) + "% > 75%)",
+            by: cand.inconsistency.by || "auto-consistency-guard"
+          };
+        }
+        var cPooled = cand.run && cand.run.pooled;
+        if (cPooled && isFinite(cPooled.ciLower) && isFinite(cPooled.ciUpper) && cPooled.ciLower <= 0 && cPooled.ciUpper >= 0 && cand.imprecision && cand.imprecision.level === "no") {
+          cand.imprecision = {
+            level: "serious",
+            reason: "95% confidence interval crosses the line of no effect",
+            by: cand.imprecision.by || "auto-imprecision-guard"
+          };
+        }
         try {
           var assessed = gradeMod.assessOutcome({
             outcome: cand.outcome,
@@ -7513,11 +7533,13 @@
       isDemo: isDemo,
       articleType: artType,
       authorsText: authTxt,
-      meta: { email: mObj.correspondingEmail || (acMeta && acMeta.email) || "" },
+      meta: { requireCorrespondingEmail: !isDemo, email: mObj.correspondingEmail || (acMeta && acMeta.email) || "" },
       academicMeta: acMeta || {},
       isThesisMode: isThesisMode,
-      requireEthicsCheck: !isDemo && !isCase && !isSr,
+      requireEthicsCheck: !isDemo && !isCase && !isSr && !mObj.iecWaiver,
       requireConsentCheck: !isDemo && isCase,
+      consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
+      iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj
     });
     res.isDemo = isDemo;
@@ -7594,8 +7616,11 @@
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(man, extras, activeProj, activeOpt);
     var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "").replace(/\s+/g, " ").trim();
-    if (runHead.length > 50) runHead = runHead.slice(0, 50).replace(/\s+\S*$/, "");
+    if (runHead.length > 50) {
+      runHead = runHead.slice(0, 50).replace(/\s+\S*$/, "").replace(/\s+(?:of|in|for|and|to|with|the|a|an)$/i, "");
+    }
     var isSubMode = !!(extras && extras.submissionMode);
+    if (isSubMode && man && man.correspondingEmail) subParts.push("Corresponding: " + man.correspondingEmail);
     var fmObj = {
       articleType: artType,
       runningHead: runHead,
@@ -7992,6 +8017,54 @@
       }
       h.push('    </ul>');
       h.push('  </details>');
+    }
+    if (!evalRes.isDemo && redList.length > 0 && !isLocked) {
+      var hasRedCode = function (codes) {
+        for (var rci = 0; rci < redList.length; rci++) {
+          if (codes.indexOf(redList[rci].code) >= 0) return true;
+        }
+        return false;
+      };
+      var needAuthors = hasRedCode(["placeholder_author", "missing_real_authors", "missing_corresponding_email"]);
+      var needEthics = hasRedCode(["missing_ethics_approval"]);
+      var needConsent = hasRedCode(["missing_patient_consent"]);
+      var needPlag = hasRedCode(["missing_plagiarism_report"]);
+      if (needAuthors || needEthics || needConsent || needPlag) {
+        var acQfMod = acadMod();
+        var qfPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        var qfAc = (acQfMod && typeof acQfMod.readMeta === "function") ? acQfMod.readMeta(qfPid) : {};
+        var curAuthRaw = Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || "");
+        var curAuthClean = /Student\s+Researcher|Clinical\s+Mentor|Author\s+Name/i.test(curAuthRaw) ? "" : curAuthRaw;
+        var curAffilRaw = String((man && man.affiliations) || "");
+        var curAffilClean = /StewardMD\s+Academic\s+Research\s+Collaborative/i.test(curAffilRaw) ? "" : curAffilRaw;
+        var curEmail = String((man && man.correspondingEmail) || (qfAc && qfAc.email) || "");
+        h.push('  <div class="rmd-quickfix-box" data-rmd-quickfix="1" style="margin-top:8px;padding:12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-panel);display:grid;gap:8px;">');
+        h.push('    <div style="font:700 13.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">Quick-Fix Guided Intake (unlocks Submission PDF)</div>');
+        if (needAuthors) {
+          h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Author Full Name(s)<input type="text" id="rmd_qf_authors" class="rmd-input" value="' + esc(curAuthClean) + '" placeholder="e.g. Dr. Meera Nair, Dr. Arun Rao" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Institution / Affiliation<input type="text" id="rmd_qf_affil" class="rmd-input" value="' + esc(curAffilClean) + '" placeholder="e.g. Department of Medicine, AIIMS" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Corresponding Email<input type="email" id="rmd_qf_email" class="rmd-input" value="' + esc(curEmail) + '" placeholder="doctor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
+          h.push('    </div>');
+        }
+        if (needEthics) {
+          h.push('    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">');
+          h.push('      <label style="flex:1 1 240px;font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">IEC / IRB Approval No. &amp; Date<input type="text" id="rmd_qf_iec" class="rmd-input" value="' + esc((qfAc && qfAc.approvalNo) || "") + '" placeholder="e.g. IEC/GMCH/2025/114 dated 14/05/2025" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="display:flex;align-items:center;gap:6px;font:500 12.5px/1.3 var(--rmd-f);color:var(--rmd-ink);min-height:38px;cursor:pointer;"><input type="checkbox" id="rmd_qf_waiver"' + (man && man.iecWaiver ? ' checked' : '') + '> IEC Exempt / Waiver documented</label>');
+          h.push('    </div>');
+        }
+        if (needConsent) {
+          h.push('    <label style="display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_consent"' + (man && man.consentObtained ? ' checked' : '') + '> I confirm signed written informed patient consent for publication is archived on file.</label>');
+        }
+        if (needPlag) {
+          h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Similarity Index (%)<input type="text" id="rmd_qf_plag" class="rmd-input" value="' + esc((qfAc && qfAc.plagiarismPercent) || "") + '" placeholder="e.g. 6%" style="width:100%;margin-top:4px;"></label>');
+          h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Plagiarism Tool<input type="text" id="rmd_qf_plag_tool" class="rmd-input" value="' + esc((qfAc && qfAc.plagiarismTool) || "DrillBit") + '" style="width:100%;margin-top:4px;"></label>');
+          h.push('    </div>');
+        }
+        h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-quick-save">Save &amp; Re-check Readiness</button></div>');
+        h.push('  </div>');
+      }
     }
     h.push('</div>');
     return h.join("\n");
@@ -9615,6 +9688,52 @@
     if (btnFixPvals) {
       btnFixPvals.onclick = function () {
         fixPreflightZeroPvals(container);
+      };
+    }
+
+    var btnQuickSave = container.querySelector('[data-rmd="readiness-quick-save"]');
+    if (btnQuickSave) {
+      btnQuickSave.onclick = function () {
+        if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
+        var manObj = st.manuscript;
+        var authEl = container.querySelector("#rmd_qf_authors");
+        var affEl = container.querySelector("#rmd_qf_affil");
+        var emailEl = container.querySelector("#rmd_qf_email");
+        var iecEl = container.querySelector("#rmd_qf_iec");
+        var waiverEl = container.querySelector("#rmd_qf_waiver");
+        var consentEl = container.querySelector("#rmd_qf_consent");
+        var plagEl = container.querySelector("#rmd_qf_plag");
+        var plagToolEl = container.querySelector("#rmd_qf_plag_tool");
+        if (authEl && authEl.value.trim()) {
+          manObj.authors = authEl.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        }
+        if (affEl && affEl.value.trim()) {
+          manObj.affiliations = affEl.value.trim();
+        }
+        if (emailEl && emailEl.value.trim()) {
+          manObj.correspondingEmail = emailEl.value.trim();
+        }
+        if (waiverEl) manObj.iecWaiver = !!waiverEl.checked;
+        if (consentEl) manObj.consentObtained = !!consentEl.checked;
+        var acSaveMod = acadMod();
+        var qPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        if (acSaveMod && typeof acSaveMod.readMeta === "function" && typeof acSaveMod.writeMeta === "function" && qPid) {
+          var acCur = acSaveMod.readMeta(qPid) || {};
+          if (emailEl && emailEl.value.trim()) acCur.email = emailEl.value.trim();
+          if (iecEl && iecEl.value.trim()) acCur.approvalNo = iecEl.value.trim();
+          if (waiverEl && waiverEl.checked && !acCur.approvalNo) acCur.approvalNo = "Exempt / Waived (documented)";
+          if (plagEl && plagEl.value.trim()) acCur.plagiarismPercent = plagEl.value.trim();
+          if (plagToolEl && plagToolEl.value.trim()) acCur.plagiarismTool = plagToolEl.value.trim();
+          if (manObj.authors && manObj.authors.length && !acCur.candidate) acCur.candidate = manObj.authors[0];
+          acSaveMod.writeMeta(qPid, acCur);
+        }
+        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+        var postEval = evaluateSubmissionReadiness(manObj, proj, true);
+        st.exportNotice = postEval.ok
+          ? "Readiness is now GREEN. Clean Submission PDF is unlocked."
+          : ("Saved details. " + (postEval.red && postEval.red[0] ? postEval.red[0].message : "Review remaining blockers."));
+        st.exportNoticeKind = postEval.ok ? "info" : "warn";
+        render(container);
       };
     }
 
