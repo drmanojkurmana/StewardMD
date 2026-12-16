@@ -64,8 +64,32 @@
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
   }
   /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
+  /* No AI model or vendor name in a credit (owner 2026-12-16: "No gemini anywhere, I should see only StewardMD
+     ORIGINAL"). The data is cleaned at the source too; this keeps an older cached index or a new source honest.
+     "MAIKNOWLEDGE LLP (original SVG authored with Claude)" -> "MAIKNOWLEDGE LLP"; "AI-generated with Google Gemini,
+     2026-11" -> "" (the licence line "StewardMD original" then stands alone). */
+  var AI_NAME = /\b(?:gemini|nano[\s-]?banana|imagen|vertex\s*ai|openai|chatgpt|gpt-?\d|dall[\s-]?e|midjourney|stable\s+diffusion|firefly)\b|\b(?:with|by)\s+claude\b|\bclaude\s+ai\b|\bai[\s-]generated\b/i;
+  function cleanCredit(s) {
+    s = String(s || "").trim();
+    if (!AI_NAME.test(s)) return s;
+    s = s.replace(/\s*\([^)]*\)/g, function (m) { return AI_NAME.test(m) ? "" : m; }).trim();
+    return AI_NAME.test(s) ? "" : s;
+  }
+  /* The teaching animations are AI-made (kb/imglib/gifs.json note); the sheet says "AI-generated", never which model. */
+  function isAiMade(e) { return !!(e && (e.f === "Animations" || e.k === "Animation")); }
+  /* Caption without its credit tail, and the one attribution line for a picture (smd-attrib.js). */
+  function capText(e) { var A = G.SMD_ATTRIB; return A ? A.splitCaption(e && e.c).text : (e && e.c) || ""; }
+  function attribLine(e, cls) {
+    var A = G.SMD_ATTRIB; if (!A || !e) return "";
+    var sp = A.splitCaption(e.c);
+    return A.link({ cr: e.cr || sp.cr, li: e.li || sp.li, u: e.u, o: e.o, ai: isAiMade(e) || sp.ai }, cls);
+  }
   function attributionText(e) {
-    return [e && e.cr, e && e.li].filter(Boolean).join(" · ");
+    var cr = cleanCredit(e && e.cr), li = cleanCredit(e && e.li);
+    // "StewardMD" + "StewardMD original" reads twice; the licence line already names the maker.
+    if (cr && li && li.toLowerCase().indexOf(cr.toLowerCase()) === 0) cr = "";
+    var out = [cr, li].filter(Boolean).join(" · ");
+    return out || (e && e.o === "stewardmd" && (e.cr || e.li) ? "StewardMD original" : "");
   }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {
@@ -439,7 +463,9 @@
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
-    var credit = attributionText(e);
+    // The credit is never printed: one small line opens it (owner 2026-12-16). A caption that ends in its own credit
+    // ("... . Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.") gives that tail to the sheet too.
+    var sp = { text: capText(e) }, credit = attribLine(e, "smd-attrib-dark");
     v.hidden = false;
     v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
       '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +
@@ -449,9 +475,9 @@
       '<div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
         : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
-      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(e.c) + "</p>" +
+      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(sp.text) + "</p>" +
       '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
-      (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : "") + viewerLinks(e) + "</div>";
+      viewerLinks(e) + (credit ? '<div class="igl-vcredit">' + credit + "</div>" : "") + "</div>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);
   }
@@ -955,8 +981,8 @@
             return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
               stripImgHTML(e) +
               (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
-              '<span class="igl-strip-t">' + esc(list.length === 1 ? (e.c || e.t) : e.t) + "</span></button>";
-          }).join("") + "</div>";
+              '<span class="igl-strip-t">' + esc(list.length === 1 ? (capText(e) || e.t) : e.t) + "</span></button>";
+          }).join("") + "</div>" + (list.length === 1 ? attribLine(list[0]) : "");
           fig.addEventListener("click", function (ev) {
             var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
             if (b) openList(list, +b.getAttribute("data-i"));
