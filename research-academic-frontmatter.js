@@ -1110,7 +1110,13 @@
       }
     }
     lines.push("");
-    lines.push("**Clinical Course, Complications & Final Outcome:** Recovery [ ]  ICU/Ventilation [ ]  Mortality [ ]  Duration (days): ____");
+    if (/ophthalm|ocular|eye\b|b[\s-]*scan|choroid|retina|cataract|glaucoma|cornea/.test(specTxt)) {
+      lines.push("**Ocular Outcome & Management:** BCVA RE: ____  LE: ____   ETDRS Grade: ________   Anti-VEGF [ ]  Laser PRP [ ]  Observation [ ]   Follow-up IOP (RE/LE): ___ / ___ mmHg");
+    } else if (/obstet|gyn|preg|matern|antenat|labour|fetal/.test(specTxt)) {
+      lines.push("**Maternal & Perinatal Outcome:** Live Birth [ ]  NICU Admission [ ]  Maternal Complication: ________   Discharge POD: ____");
+    } else {
+      lines.push("**Clinical Course, Complications & Final Outcome:** Recovery [ ]  ICU/Ventilation [ ]  Mortality [ ]  Duration (days): ____");
+    }
     lines.push("");
     lines.push("**Recorded by (Signature):** ___________________  |  **Date:** ___/___/202__");
     return {

@@ -231,10 +231,15 @@
     return hits;
   }
 
-  function checkAuthorIdentity(authorsText, meta) {
-    var raw = String(authorsText || "");
+  function checkAuthorIdentity(authorsText, meta, submissionMode) {
+    var raw = String(authorsText || "").trim();
     var issues = [];
-    if (/\bStudent\s+Researcher\b|\bClinical\s+Mentor\b|\bAuthor\s+Name\b|\bStewardMD\s+Academic\s+Research\s+Collaborative\b/i.test(raw)) {
+    if (submissionMode && !raw) {
+      issues.push({
+        severity: "P0", code: "missing_real_authors",
+        message: "Enter real author full names and institutional affiliations before exporting Submission PDF."
+      });
+    } else if (/\bStudent\s+Researcher\b|\bClinical\s+Mentor\b|\bAuthor\s+Name\b|\bStewardMD\s+Academic\s+Research\s+Collaborative\b/i.test(raw)) {
       issues.push({
         severity: "P0", code: "placeholder_author",
         message: "Placeholder author name ('Student Researcher' / 'Clinical Mentor') must be replaced with real full names, affiliations, and corresponding email."
@@ -288,6 +293,13 @@
         });
       }
     }
+    var isCase = /\bcase\b/i.test(st);
+    if (isCase && /\bRUCAM\b/i.test(txt) && /\|\s*Confirmed\s*\|/i.test(txt)) {
+      issues.push({
+        severity: "P0", code: "rucam_confirmed_overclaim",
+        message: "RUCAM establishes causality probability (Probable / Highly Probable), not a 'Confirmed' table label in a DILI case report."
+      });
+    }
     if (resultsObj && isFinite(Number(resultsObj.ciLower)) && isFinite(Number(resultsObj.ciUpper))) {
       var isRatio = resultsObj.isRatio !== false;
       var crossesNull = isRatio ? (Number(resultsObj.ciLower) <= 1 && Number(resultsObj.ciUpper) >= 1) : (Number(resultsObj.ciLower) <= 0 && Number(resultsObj.ciUpper) >= 0);
@@ -334,31 +346,100 @@
     var secs = Array.isArray(man.sections) ? man.sections : [];
     var fullText = secs.map(function (s) { return (s.heading || "") + "\n" + (s.text || ""); }).join("\n\n");
     var issues = [];
-    var isDemo = !!(proj.isTutorial || proj.isDemo || o.isDemo);
+    var isDemo = !!(proj.isTutorial || proj.tutorial || proj.isDemo || o.isDemo);
     var submissionMode = !!o.submissionMode;
+    var stRaw = String(proj.study_type || proj.studyType || "");
+    var stLow = stRaw.toLowerCase();
+    var isCase = stLow.indexOf("case report") >= 0 || stLow.indexOf("case series") >= 0;
+    var isSr = stLow.indexOf("systematic review") >= 0 || stLow.indexOf("meta-analysis") >= 0 || stLow.indexOf("meta analysis") >= 0;
+    var acMeta = o.academicMeta || {};
 
     if (submissionMode && isDemo) {
       issues.push({
         severity: "P0", code: "demo_submission_blocked",
-        message: "Demo / tutorial projects cannot be exported as Submission PDF. Start a real project with your own data and ethics approval."
+        message: "Demo project - start a real project with your own data and ethics approval to export a clean Submission PDF."
       });
     }
     if (submissionMode) {
       issues = issues.concat(scanPlaceholders(fullText));
-      issues = issues.concat(checkAuthorIdentity(o.authorsText || (man.authorsText || ""), o.meta || {}));
+      var authTxt = o.authorsText || man.authorsText || (Array.isArray(man.authors) ? man.authors.join(", ") : "");
+      issues = issues.concat(checkAuthorIdentity(authTxt, o.meta || {}, true));
+
+      if (o.requireConsentCheck || (isCase && o.consentObtained === false)) {
+        var hasConsentPhrase = /written\s+informed\s+consent\s+was\s+obtained/i.test(fullText) && !/\[Author:/i.test(fullText);
+        if (o.consentObtained === false || (!o.consentObtained && !hasConsentPhrase)) {
+          issues.push({
+            severity: "P0", code: "missing_patient_consent",
+            message: "Document signed written informed patient consent (or complete Publication Consent) before exporting Submission PDF."
+          });
+        }
+      }
+      if (o.requireEthicsCheck && !isCase && !isSr && !o.iecWaiver) {
+        var iecRef = String(acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || (o.meta && o.meta.approvalNo) || "").trim();
+        var iecOk = iecRef.length >= 4 && !/\[IEC|\[Author:|Pending|____|TBD/i.test(iecRef);
+        if (!iecOk) {
+          issues.push({
+            severity: "P0", code: "missing_ethics_approval",
+            message: "Enter your Institutional Ethics Committee (IEC/IRB) approval number and date before exporting Submission PDF."
+          });
+        }
+      }
+      if (o.isThesisMode && acMeta) {
+        var plagPct = String(acMeta.plagiarismPercent || "").trim();
+        if (!plagPct || /____|TBD|\[/i.test(plagPct)) {
+          issues.push({
+            severity: "P0", code: "missing_plagiarism_report",
+            message: "Enter your verified similarity index (%) from DrillBit / Turnitin / iThenticate before exporting Submission PDF."
+          });
+        }
+      }
     }
-    issues = issues.concat(checkArticleType(proj.study_type || proj.studyType, o.articleType || man.articleType));
-    issues = issues.concat(checkMatchedDesign(proj.study_type || proj.studyType, fullText));
-    issues = issues.concat(checkTimelineConsistency(proj.study_type || proj.studyType, fullText));
+    issues = issues.concat(checkArticleType(stRaw, o.articleType || man.articleType));
+    issues = issues.concat(checkMatchedDesign(stRaw, fullText));
+    issues = issues.concat(checkTimelineConsistency(stRaw, fullText));
     issues = issues.concat(checkDefinitionRegistry(fullText));
-    issues = issues.concat(checkClaimStrength(proj.study_type || proj.studyType, fullText, o.resultsObj));
+    issues = issues.concat(checkClaimStrength(stRaw, fullText, o.resultsObj));
     if (o.resultsObj) {
       issues = issues.concat(checkCrossRenderNumbers(fullText, o.resultsObj));
+      if (o.resultsObj.ciLower != null && o.resultsObj.ciUpper != null && o.resultsObj.estimate != null) {
+        var cip = checkCiPConsistency(o.resultsObj);
+        if (!cip.ok) issues.push({ severity: cip.severity || "P0", code: cip.code, message: cip.message });
+      }
+      if (o.resultsObj.events1 > 0 && o.resultsObj.events2 > 0 && o.resultsObj.ciLower > 0 && o.resultsObj.ciUpper > 0) {
+        var evp = checkEventPlausibility(o.resultsObj);
+        if (!evp.ok) issues.push({ severity: evp.severity || "P0", code: evp.code, message: evp.message });
+      }
     }
+
+    var red = issues.filter(function (x) { return x.severity === "P0"; });
+    var amber = issues.filter(function (x) { return x.severity === "P1"; });
+    var hasCode = function (codes) {
+      for (var ii = 0; ii < issues.length; ii++) {
+        if (codes.indexOf(issues[ii].code) >= 0) return true;
+      }
+      return false;
+    };
+    var green = [];
+    if (!hasCode(["demo_submission_blocked"])) green.push("Real non-demo project");
+    if (!hasCode(["placeholder_author", "missing_real_authors", "missing_corresponding_email"])) green.push("Author identity");
+    if (!hasCode(["wrong_article_type"])) green.push("Article type match");
+    if (!hasCode(["placeholder_detected"])) green.push("Zero unresolved placeholders");
+    if (!hasCode(["missing_ethics_approval", "missing_patient_consent", "missing_plagiarism_report"])) green.push("Ethics / consent / declarations");
+    if (!hasCode(["cross_render_estimate_mismatch", "cross_render_i2_mismatch", "ci_p_null_conflict", "ci_p_mismatch", "implausible_narrow_ci", "matched_requires_conditional", "unmatched_crude_or_under_matched_design"])) {
+      green.push("Numbers, design & CI consistency");
+    }
+    if (!hasCode(["causal_nnt_observational", "significance_claim_crosses_null", "rucam_confirmed_overclaim"])) {
+      green.push("Claim strength matches evidence");
+    }
+
     return {
-      ok: issues.filter(function (x) { return x.severity === "P0"; }).length === 0,
-      p0Count: issues.filter(function (x) { return x.severity === "P0"; }).length,
-      p1Count: issues.filter(function (x) { return x.severity === "P1"; }).length,
+      ok: red.length === 0,
+      p0Count: red.length,
+      p1Count: amber.length,
+      light: red.length > 0 ? "RED" : (amber.length > 0 ? "AMBER" : "GREEN"),
+      red: red,
+      amber: amber,
+      green: green,
       issues: issues
     };
   }
