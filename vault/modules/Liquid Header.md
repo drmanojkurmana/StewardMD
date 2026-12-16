@@ -33,6 +33,12 @@ of UI transitions all over the APP". He picked PrepNucleus Today's plan as the f
   strip are translated/scaled out to placeholders in the scroller (FLIP). Measured with offsetLeft/Top, not
   getBoundingClientRect, because prep-motion.js slides the bar title and body on push/pop.
 - The card is `position: sticky` at its own offset, so it stays put while the sheet (z above) covers it.
+- Each screen keeps its OWN style (owner 2026-12-16: "Use existing logos and style ... for other modules also"). On
+  PrepNucleus the card is its Prussian moment surface (`--pn-hero`, `--pn-hero-ink/-mut/-acc/-line`, `--pn-r-hero`,
+  `--pn-sh-hero`), the figure uses `.pl-num`/`.pl-k`/`.pl-hl` from prep-plan.css, the ring holds the amber mark
+  (`prep/art/logo-mark-amber-96.webp`), today's day uses `--pn-sel-*`, the title keeps the bar's mark at 42 px (24 px
+  once scaled into the bar). The engine reads the card's CSS border-radius for the goo, so a module's own radius carries
+  over. A new screen's adapter should only use that module's tokens and logo files.
 - Reduced motion: no goo, no settle; the card cross-fades, the header still collapses with the finger.
 - prep.js repaints home in place (patchHtml): it strips inline styles and classes, so `mounted()` re-measures after
   every paint; the goo SVG carries `__pnKeep` so the patch leaves it.

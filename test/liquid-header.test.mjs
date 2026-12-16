@@ -166,4 +166,10 @@ test("wiring: files load from index.html, prep.js hooks renderHome behind PREP_L
   const css = read("liquid-header.css");
   assert.ok(!/—/.test(read("prep-lqh.js").replace(/\/\*[\s\S]*?\*\//g, "")), "no em-dash in prep-lqh.js strings");
   assert.match(css, /\.lqh-rm \.lqh-goo \{ display: none; \}/);
+  // PrepNucleus's own style (owner 2026-12-16 "use existing logos and style"): the card and goo use its hero tokens,
+  // the card shows its amber mark, and no colour of its own is set for the card.
+  assert.match(css, /\.lqh-goo-svg circle \{ fill: var\(--pn-hero\); \}/);
+  assert.match(css, /background: var\(--pn-hero\); color: var\(--pn-hero-ink\)/);
+  assert.ok(!/--lqh-hero/.test(css), "no card colour of its own");
+  assert.match(read("prep-lqh.js"), /\/prep\/art\/logo-mark-amber-96\.webp/);
 });

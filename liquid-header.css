@@ -22,9 +22,10 @@
 .lqh-rm .lqh-goo { display: none; }
 
 /* ---------------- PrepNucleus home ---------------- */
-.pn-root { --lqh-hero: #13203d; --lqh-hero-ink: #fff; --lqh-hero-mut: rgba(255, 255, 255, .72); --lqh-ring: var(--pn-c-amber); }
-body.dark .pn-root { --lqh-hero: #26365f; --lqh-hero-mut: rgba(255, 255, 255, .7); }
-.pn-root .lqh-goo-svg rect, .pn-root .lqh-goo-svg circle { fill: var(--lqh-hero); }
+/* Everything here is PrepNucleus's own style (prep.css tokens): the card is its Prussian "moment" surface (--pn-hero,
+ * the same in both themes, like Today's plan's .pl-hero), the figure is amber in the display face, today's day uses
+ * the app's selected-state colours, the title keeps the PrepNucleus mark. No colour or font is new. */
+.pn-root .lqh-goo-svg rect, .pn-root .lqh-goo-svg circle { fill: var(--pn-hero); }
 
 /* The bar floats over the scroller in its compact form: one row (title, search, menu, close), the week strip under it. */
 /* !important: prep.css loads after this file and its live-background rules (.pn-tided, .pn-scr) restyle the bar on
@@ -42,24 +43,24 @@ body.dark .pn-root .lqh-bar .lqh-bar-bg { box-shadow: 0 .5px 0 rgba(255, 255, 25
  * still takes its large height, so a negative margin hands the difference back. */
 .pn-root .lqh-bar .pn-t { position: relative; z-index: 1; }
 .pn-root .lqh-bar .pn-t h1 {
-  display: flex; font-size: 30px !important; line-height: 36px !important; letter-spacing: -.024em !important; font-weight: 700 !important;
+  display: flex; font-family: var(--pn-disp); font-size: 30px !important; line-height: 36px !important; letter-spacing: -.024em !important; font-weight: 700 !important;
   width: calc(100% / var(--lqh-ts)); margin-bottom: calc(36px * (var(--lqh-ts) - 1));
   will-change: transform; backface-visibility: hidden;
 }
-.pn-root .lqh-bar .pn-t h1 .pn-bar-logo { width: 34px; height: 34px; }
+.pn-root .lqh-bar .pn-t h1 .pn-bar-logo { width: 42px; height: 42px; margin: -3px 0; }   /* 42 x the title scale = the bar's usual 24 px mark; the margin keeps the row 36 px */
 .pn-root .lqh-bar .pn-t h1 { gap: 10px; }
 .pn-root .lqh-bar .pn-t p { will-change: transform; }
 .pn-root .lqh-strip-row { flex: 0 0 100%; order: 9; padding: 0 4px; margin-bottom: calc(var(--lqh-sh) * (var(--lqh-ss) - 1) + 4px); }
 .pn-root .lqh-strip { max-width: 720px; margin: 0 auto; height: var(--lqh-sh); display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
   pointer-events: none; will-change: transform; }
-.pn-root .lqh-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px;
-  background: var(--pn-card); box-shadow: var(--pn-elev); color: var(--pn-text); position: relative; }
+.pn-root .lqh-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--pn-r-lg);
+  background: var(--pn-card); border: 1px solid var(--pn-card-edge, var(--pn-edge)); box-shadow: var(--pn-elev); color: var(--pn-text); position: relative; }
 .pn-root .lqh-day small { font-size: 11px; font-weight: 600; color: var(--pn-mut); letter-spacing: .02em; }
-.pn-root .lqh-day b { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.pn-root .lqh-day b { font-family: var(--pn-disp); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .pn-root .lqh-day i { position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 2px; background: transparent; }
 .pn-root .lqh-day.did i { background: var(--pn-c-amber-lo); }
-.pn-root .lqh-day.on { background: var(--lqh-hero); color: #fff; box-shadow: none; }
-.pn-root .lqh-day.on small { color: rgba(255, 255, 255, .7); }
+.pn-root .lqh-day.on { background: var(--pn-sel-bg); color: var(--pn-sel-ink); border-color: var(--pn-sel-edge, transparent); box-shadow: none; }
+.pn-root .lqh-day.on small { color: inherit; opacity: .72; }
 .pn-root .lqh-day.on.did i { background: var(--pn-c-amber); }
 .pn-root .lqh-day.fut { opacity: .55; }
 
@@ -71,21 +72,23 @@ body.dark .pn-root .lqh-bar .lqh-bar-bg { box-shadow: 0 .5px 0 rgba(255, 255, 25
 .pn-root .lqh-scroll > .lqh-head > .lqh-ph-s { height: 18px; width: 50%; margin-left: 4px; }
 .pn-root .lqh-scroll > .lqh-head > .lqh-ph-strip { height: 56px; width: 100%; margin-top: 8px; }
 .pn-root .lqh-scroll > .lqh-hero {
-  min-height: 132px; box-sizing: border-box; border-radius: 24px; padding: 18px 18px 16px; margin-top: 2px;
-  background: var(--lqh-hero); color: var(--lqh-hero-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  min-height: 132px; box-sizing: border-box; border-radius: var(--pn-r-hero, 20px); padding: 18px 18px 14px; margin-top: 2px;
+  background: var(--pn-hero); color: var(--pn-hero-ink); box-shadow: var(--pn-sh-hero); cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.pn-root .lqh-hero-in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; }
-.pn-root .lqh-k { grid-column: 1 / -1; font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--pn-c-amber); }
-.pn-root .lqh-big { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.pn-root .lqh-big small { font-size: 17px; font-weight: 600; color: var(--lqh-hero-mut); letter-spacing: 0; }
-.pn-root .lqh-sub { grid-column: 1; font-size: 14px; line-height: 1.35; color: var(--lqh-hero-mut); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.pn-root .lqh-ring { grid-column: 2; grid-row: 2 / span 2; width: 64px; height: 64px; }
-.pn-root .lqh-ring circle { fill: none; stroke-width: 7; }
-.pn-root .lqh-ring .t { stroke: rgba(255, 255, 255, .14); }
-.pn-root .lqh-ring .v { stroke: var(--lqh-ring); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
-.pn-root .lqh-ring text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+/* The goo is the card's fill while it runs, so the card's own shadow goes with its background (generic rule above). */
+.pn-root .lqh-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; row-gap: 12px; }
+.pn-root .lqh-hs { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pn-root .lqh-hero .pl-num.lqh-word { font-size: 34px; letter-spacing: -.035em; }
+.pn-root .lqh-hero .pl-hl { margin-top: 0; }
+.pn-root .lqh-hero .pl-hl small { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pn-root .lqh-ring { position: relative; width: 64px; height: 64px; display: inline-flex; align-items: center; justify-content: center; }
+.pn-root .lqh-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.pn-root .lqh-ring circle { fill: none; stroke-width: 6; }
+.pn-root .lqh-ring .rt { stroke: var(--pn-hero-line); }
+.pn-root .lqh-ring .rv { stroke: var(--pn-hero-acc); stroke-linecap: round; }
+.pn-root .lqh-mark { width: 28px; height: 28px; object-fit: contain; }
 .pn-root .lqh-hero:active .lqh-hero-in { opacity: .85; }
-.pn-root .lqh-hero:focus-visible { outline: 2px solid var(--pn-c-amber); outline-offset: 3px; }
+.pn-root .lqh-hero:focus-visible { outline: 2px solid var(--pn-c-amber); outline-offset: 2px; }
 
 /* The sheet: full width, rounded top, the page colour, a soft shadow so its edge reads against the card. It carries
  * the body's spacing and bottom padding (the body's own is cleared above). It also carries the class pn-home, so the
@@ -93,7 +96,7 @@ body.dark .pn-root .lqh-bar .lqh-bar-bg { box-shadow: 0 .5px 0 rgba(255, 255, 25
  * longer selector beats prep.css's 1040 px cap on wide screens, which would otherwise catch the sheet itself. */
 .pn-root .lqh-scroll > .lqh-sheet, .pn-root .pn-body.lqh-scroll > .lqh-sheet.pn-home {
   max-width: none; margin: 4px -16px 0; padding: 18px 16px calc(36px + env(safe-area-inset-bottom, 0px));
-  background: var(--pn-bg); border-radius: 26px 26px 0 0; box-shadow: var(--pn-sh-sheet);
+  background: var(--pn-bg); border-radius: var(--pn-r-xl) var(--pn-r-xl) 0 0; box-shadow: var(--pn-sh-sheet);
   display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;
 }
 .pn-root .lqh-scroll > .lqh-sheet > * { max-width: 720px; width: 100%; margin-left: auto; margin-right: auto; flex: 0 0 auto; box-sizing: border-box; }

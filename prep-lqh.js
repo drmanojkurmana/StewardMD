@@ -56,15 +56,21 @@
       return '<span class="lqh-day' + (x.today ? " on" : "") + (x.n > 0 ? " did" : "") + (x.future ? " fut" : "") + '"><small>' + x.label + "</small><b>" + x.date + "</b><i></i></span>";
     }).join("") + "</div></div>";
   }
+  // The card is PrepNucleus's own "moment" surface (prep-plan.css .pl-hero: Prussian, amber figure, muted label), so it
+  // reuses those classes (pl-k, pl-num, pl-hl) and the app's ring pattern (pathLength 100, .rt track, .rv value), with
+  // the amber PrepNucleus mark in the ring's middle. Only the layout here is new (liquid-header.css .lqh-hero-in).
+  var MARK = "/prep/art/logo-mark-amber-96.webp";
   function ringHtml(pct) {
-    var r = 26, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
-    return '<svg class="lqh-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="' + r + '"/>' +
-      '<circle class="v" cx="32" cy="32" r="' + r + '" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
-      '<text x="32" y="33">' + Math.round(pct * 100) + "%</text></svg>";
+    var v = Math.round(Math.max(0, Math.min(1, pct)) * 100);
+    return '<span class="lqh-ring"><svg viewBox="0 0 64 64"><circle class="rt" cx="32" cy="32" r="27" pathLength="100"/>' +
+      (v > 0 ? '<circle class="rv" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="' + v + ' 100"/>' : "") + "</svg>" +
+      '<img class="lqh-mark" src="' + MARK + '" alt="" width="28" height="28" decoding="async"></span>';
   }
   function heroIn(m) {
-    return '<span class="lqh-k">' + esc(m.k) + '</span><span class="lqh-big">' + esc(m.big) + (m.of ? " <small>" + esc(m.of) + "</small>" : "") + "</span>" +
-      ringHtml(m.pct) + '<span class="lqh-sub">' + esc(m.sub) + "</span>";
+    var num = m.state === "go";                   // a count ("2 of 5 done"); the other states are a word ("All done")
+    return '<span class="lqh-hs"><span class="pl-k">' + esc(m.k) + '</span><span class="pl-num' + (num ? "" : " lqh-word") + '">' + esc(m.big) +
+      (m.of ? "<small>" + esc(m.of) + "</small>" : "") + "</span></span>" + ringHtml(m.pct) +
+      '<span class="pl-hl"><small>' + esc(m.sub) + "</small></span>";
   }
   function model(H) { try { return heroModel(G.PREP_PLAN.snapshot(H)); } catch (e) { return heroModel(null); } }
 

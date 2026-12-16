@@ -42,7 +42,7 @@
     textFade: 0.32,                        // card text gone by this much melt
     barBgFrom: 0.72,                       // the bar's own background fades in over the last 28% of the collapse
     settle: { stiffness: 300, damping: 32, idleMs: 110, flick: 180 },
-    radius: 24                             // the card's corner radius (the goo rounds it, this sets the scale)
+    radius: 24                             // fallback corner radius; the card's own CSS border-radius wins (each module's style)
   };
 
   /* ---------------- pure maths ---------------- */
@@ -124,7 +124,7 @@
   function f2(x) { return Math.round(x * 100) / 100; }
 
   /* The goo layer: one SVG, a filter, a body rect and a pool of circles (r = 1, placed by transform). */
-  function buildGoo(host, W, H) {
+  function buildGoo(host, W, H, R) {
     var P = TUNE.goo.pad, res = TUNE.goo.res, id = "lqhGoo" + (++uid);
     var vw = W + 2 * P, vh = H + 2 * P;
     var svg = D.createElementNS(SVGNS, "svg");
@@ -139,7 +139,7 @@
     svg.innerHTML = '<defs><filter id="' + id + '" filterUnits="userSpaceOnUse" x="' + (-P) + '" y="' + (-P) + '" width="' + vw + '" height="' + vh + '" color-interpolation-filters="sRGB">' +
       '<feGaussianBlur in="SourceGraphic" stdDeviation="' + TUNE.goo.blur + '" result="b"/>' +
       '<feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ' + TUNE.goo.mul + " " + TUNE.goo.off + '"/></filter></defs>' +
-      '<g filter="url(#' + id + ')"><rect class="lqh-goo-body" x="0" y="0" width="' + W + '" height="' + H + '" rx="' + TUNE.radius + '"/></g>';
+      '<g filter="url(#' + id + ')"><rect class="lqh-goo-body" x="0" y="0" width="' + W + '" height="' + H + '" rx="' + (R || TUNE.radius) + '"/></g>';
     var g = svg.querySelector("g"), body = svg.querySelector("rect"), pool = [];
     for (var i = 0; i < 16; i++) {
       var c = D.createElementNS(SVGNS, "circle");
@@ -202,8 +202,9 @@
       // The list must be able to travel the whole range even when it is short.
       sheet.style.minHeight = Math.ceil(sc.clientHeight - S.barH + 1) + "px";
       if (gooHost && hero && !S.rm) {
-        var W = Math.round(hero.offsetWidth), H = Math.round(hero.offsetHeight);
-        if (!S.goo || S.goo.W !== W || S.goo.H !== H || !S.goo.svg.isConnected) S.goo = buildGoo(gooHost, W, H);
+        var W = Math.round(hero.offsetWidth), H = Math.round(hero.offsetHeight), R = 0;
+        try { R = parseFloat(G.getComputedStyle(hero).borderTopLeftRadius) || 0; } catch (e) {}
+        if (!S.goo || S.goo.W !== W || S.goo.H !== H || S.goo.R !== R || !S.goo.svg.isConnected) { S.goo = buildGoo(gooHost, W, H, R); S.goo.R = R; }
       }
       // A repaint may have reset the classes and inline styles: forget what was written so apply() writes it all again.
       sc.classList.add("lqh-on"); sc.classList.toggle("lqh-rm", S.rm);
