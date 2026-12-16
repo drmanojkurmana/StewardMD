@@ -172,6 +172,8 @@ const CHECKER = String.raw`window.__uiAudit = function () {
     var interactive = tag === 'BUTTON' || tag === 'A' || tag === 'SELECT' || (tag === 'INPUT' && el.type !== 'hidden') || el.getAttribute('role') === 'button';
     if (!ownText && !interactive && !(cs.position === 'fixed' || cs.position === 'sticky')) continue;
     if (!vis(el)) continue;
+    /* Visually hidden labels (screen-reader text, a hidden word under a drawn wordmark) are not cut text. */
+    if (r.width <= 2 || r.height <= 2 || (cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none') || el.closest('.sr-only,.visually-hidden,[class*="sr-only"]')) continue;
     /* Inside a sideways scroller (chips, carousels): off-screen is expected there. */
     var inScroller = false, clipAnc = null;
     for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
@@ -182,13 +184,13 @@ const CHECKER = String.raw`window.__uiAudit = function () {
     if (ownText && !inScroller) {
       var clip = clipAnc ? clipAnc.getBoundingClientRect() : { left: 0, right: W };
       var right = Math.min(W, clip.right), left = Math.max(0, clip.left);
-      if (r.right > right + 2 && r.left < right) add('overflow', 'runs off the edge by ' + Math.round(r.right - right) + 'px: ' + label(el));
+      if (r.right > right + 2 && r.left < right) add('overflow', 'runs off the edge by ' + Math.round(r.right - right) + 'px (box ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + Math.round(right) + '): ' + label(el));
       else if (r.left < left - 2 && r.right > left) add('overflow', 'starts off the left edge: ' + label(el));
     }
     if (ownText && /(hidden|clip)/.test(cs.overflowX + cs.overflowY)) {
       var wide = el.scrollWidth > el.clientWidth + 1, tall = el.scrollHeight > el.clientHeight + 2 && !(cs.webkitLineClamp && cs.webkitLineClamp !== 'none');
       if (wide && cs.textOverflow === 'ellipsis') add('truncated', label(el));
-      else if (wide || tall) add('clipped', (wide ? 'too wide: ' : 'too tall: ') + label(el));
+      else if (wide || tall) add('clipped', (wide ? 'too wide ' + el.scrollWidth + '>' + el.clientWidth + ': ' : 'too tall ' + el.scrollHeight + '>' + el.clientHeight + ': ') + label(el));
     }
     if (interactive && !el.disabled) {
       if ((r.width < 24 || r.height < 24) && (ownText || el.querySelector('svg,img,i,span'))) add('tiny', Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + label(el));
