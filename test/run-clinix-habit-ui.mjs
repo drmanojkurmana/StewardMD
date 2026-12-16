@@ -74,7 +74,7 @@ async function attach(url) {
     if (ready) break;
     await sleep(400);
   }
-  await ev(`["introPoster","splash","accountGate","introOverlay"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); }); true`);
+  await ev(`(["introPoster","splash","accountGate","introOverlay"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); }), true)`);
   await sleep(300);
 }
 
