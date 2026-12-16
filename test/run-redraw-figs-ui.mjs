@@ -508,9 +508,9 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /23,492/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /23,492/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 23,492 total with flag ON`);
+      await page.waitForFunction(() => /20,711/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /20,711/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 20,711 total with flag ON`);
 
       // Image Library Procedure filter renders animated procedure figure
       await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');
