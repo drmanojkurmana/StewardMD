@@ -76,12 +76,18 @@
   /* Extra length along the wall where the tube narrows or widens (sqrt(1 + r'^2) - 1, summed from the route start), so tiles
      keep their scale where the wall turns to face the scope (the antrum into the pylorus) instead of smearing into radial
      streaks. From the nominal radius only, so it never moves with the scope. Carried in aWall.w as a negative number. */
+  // Nominal radius, with the caecal dome closing (as wallAt), so the surface pattern converges with the wall at the pole.
+  function nomR(rt, s) {
+    var r = M.radiusAt(rt, s);
+    if (rt.id === "colon" && s > 89.5) { var u = Math.min(1, (s - 89.5) / 2.5); r *= Math.max(0.02, Math.sqrt(Math.max(0, 1 - u * u))); }
+    return r;
+  }
   var ARC = {};
   function arcOff(rt, s) {
     var tb = ARC[rt.id], d = 0.05, i, n;
     if (!tb) {
-      tb = ARC[rt.id] = []; n = Math.ceil((rt.end + 2) / d); var acc = 0, r0 = M.radiusAt(rt, 0);
-      for (i = 0; i <= n; i++) { var r1 = M.radiusAt(rt, i * d), dr = (r1 - r0) / d; if (i) acc += d * (Math.sqrt(1 + dr * dr) - 1); tb.push(acc); r0 = r1; }
+      tb = ARC[rt.id] = []; n = Math.ceil((rt.end + 2) / d); var acc = 0, r0 = nomR(rt, 0);
+      for (i = 0; i <= n; i++) { var r1 = nomR(rt, i * d), dr = (r1 - r0) / d; if (i) acc += d * (Math.sqrt(1 + dr * dr) - 1); tb.push(acc); r0 = r1; }
     }
     var x = Math.max(0, s / d); i = Math.min(tb.length - 2, Math.floor(x));
     return tb[i] + (tb[i + 1] - tb[i]) * Math.min(1, x - i);
@@ -357,7 +363,7 @@
     for (var ri = 0; ri < rings.length; ri++) {
       var sa = rings[ri], z = sa - st.s, c = M.ringCentre(st, z), r = M.ringRadius(st, z, sa);
       var cy = c.y + sway * Math.min(1, z / 3);
-      var pal = palAt(rt, sa), zone = zoneAt(rt, sa), rn = M.radiusAt(rt, sa);
+      var pal = palAt(rt, sa), zone = zoneAt(rt, sa), rn = nomR(rt, sa);
       var obs = M.obscured(st, sa);
       var vstr = zone === 0 ? 0.55 : (zone === 1 ? 0.3 : (zone === 2 ? 0.12 : 0.9));
       if (rt.id === "ogd" && sa < 18) vstr = 0.6;
@@ -430,7 +436,7 @@
         ellipsoid(B, vf.o, vf.tS, vf.b, vf.n, vr * 0.95, vr * 0.18, vr * 0.12, vr * 0.12, 7, [0.6, 0.32, 0.22], 6.1);
       }
       // Appendiceal orifice: a crescent slit high on the pole.
-      dec.push({ s: 91.8, th: clockRad(3), hl: 0.32, hw: 0.42, kind: 4, cls: 0, seed: 9, x: 0 });
+      dec.push({ s: 91.1, th: clockRad(3), hl: 0.32, hw: 0.3, kind: 4, cls: 0, seed: 9, x: 0 });
     }
     // Keep only what fits the shader.
     if (dec.length > NDEC) dec.length = NDEC;
@@ -680,6 +686,8 @@
     "    float big= uReal>0.5 ? vessel(p*2.3,0.011)*fadeF(lod,2.3) : vessel(p*1.4,0.018)*fadeF(lod,1.4), mid= uReal>0.5 ? vessel(p*4.8,0.022)*fadeF(lod,4.8) : vessel(p*3.2,0.03)*fadeF(lod,3.2), fine=vessel(p*(uReal>0.5?10.0:7.0),0.05)*fadeF(lod,10.0);",
     "    alb=mix(alb,uReal>0.5 ? vec3(0.66,0.27,0.3) : vec3(0.60,0.20,0.27),wCo*vstr*clamp(uReal>0.5 ? big*0.6+mid*0.5+fine*0.3 : big*0.75+mid*0.45+fine*0.25,0.0,1.0));",
     "    h+=wCo*(uReal>0.5?0.012:0.06)*fbm(p*10.0)*fadeF(lod,10.0); spec=mix(spec,1.5,wCo); shin=mix(shin,60.0,wCo);",
+    // The very tip of the caecal dome is a single point: its normals ring into a bullseye glint, so it stays matt.
+    "    float apex=wCo*smoothstep(91.2,91.9,s); spec*=1.0-0.9*apex; h*=1.0-apex;",
     "  }",
     // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
     "  if(wLe>0.0){",
@@ -701,9 +709,10 @@
     "  if(uReal>0.5 && !obj && wCo<0.5){ float vy=clamp(vMat.y,0.0,1.0); float pyl=smoothstep(59.5,61.5,s); float lesV=(uZline>0.0)?(1.0-smoothstep(41.0,42.2,s))*smoothstep(37.5,39.0,s):0.0; alb*=1.0-0.82*vy*wSq*smoothstep(37.5,39.0,s); alb*=mix(vec3(1.0),mix(vec3(0.84,0.62,0.56),vec3(0.24,0.14,0.13),max(pyl,lesV*0.85)),vy*wGa*mix(0.46,1.0,max(pyl,lesV))); }",
     // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
     "  if(!obj && vMat.y>0.02 && wCo>0.5){",
-    "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
-    "    vec3 stool=mix(vec3(0.55,0.36,0.10),vec3(0.75,0.60,0.25),vn(p*6.0));",
-    "    alb=mix(alb,stool,pch*0.92); h+=pch*0.6*vn(p*5.0); spec=mix(spec,0.55,pch);",
+    // Soft wet edges: a thin see-through film first, thicker paste inside (no cut-out edge).
+    "    float n=fbm(p*1.1+2.0)+0.06*vn(p*9.0); float t0=1.0-vMat.y*0.75; float pch=smoothstep(t0-0.035,t0+0.035,n), thk=smoothstep(t0,t0+0.12,n);",
+    "    vec3 stool=mix(vec3(0.50,0.34,0.13),vec3(0.70,0.57,0.28),vn(p*6.0)); stool=mix(stool,vec3(0.62,0.55,0.26),0.35*(1.0-thk));",
+    "    alb=mix(alb,stool,pch*(0.55+0.4*thk)); h+=thk*0.45*vn(p*5.0); spec=mix(spec,0.9,pch);",
     "    alb=mix(alb,alb*vec3(0.95,0.9,0.6),vMat.y*0.35);",
     "  }",
     // Decals on the wall: erosions, ulcers, flat lesions, the appendiceal orifice, fluid pools.
@@ -759,9 +768,10 @@
     "        h+=0.12*cord+0.55*ary-0.9*inn-0.15*halo; spec=mix(spec,0.15,inn); spec=mix(spec,0.35,cord); shin=mix(shin,30.0,cord); dry=max(dry,inn+cord);",
     "      } else if(B.x<4.5){",   // appendiceal orifice: a curved slit with a pale lip
     "        float d=length(vec2(u,v)); float a=atan(v,u);",
-    "        float arc=(1.0-smoothstep(0.08,0.16,abs(d-0.75)))*smoothstep(-1.8,-1.2,a)*(1.0-smoothstep(1.2,1.8,a));",
-    "        alb=mix(alb,vec3(0.22,0.06,0.06),arc); h-=0.9*arc;",
-    "        float lip=(1.0-smoothstep(0.1,0.2,abs(d-0.95)))*smoothstep(-1.6,-1.0,a)*(1.0-smoothstep(1.0,1.6,a)); h+=0.4*lip;",
+    // Real look: a shadowed pink crescent with soft edges, not a black cut (a deep groove threw hard glints).
+    "        float arc=(1.0-smoothstep(0.03,0.2,abs(d-0.75)))*smoothstep(-1.9,-1.1,a)*(1.0-smoothstep(1.1,1.9,a));",
+    "        alb=mix(alb,alb*vec3(0.5,0.34,0.36),arc); h-=0.12*arc; spec*=1.0-0.8*arc;",
+    "        float lip=(1.0-smoothstep(0.08,0.3,abs(d-0.97)))*smoothstep(-1.7,-0.9,a)*(1.0-smoothstep(0.9,1.7,a)); h+=0.08*lip; alb=mix(alb,min(alb*1.08,vec3(1.0)),lip*0.5);",
     "      } else if(B.x<5.5){",   // a pool of fluid on the dependent wall: deepest along its middle, a soft ragged
     // edge with a bright meniscus, the surface flat and mirror-like. Blood is fresh red at the thin edge and near black
     // where deep (real pooled blood: L about 15).
