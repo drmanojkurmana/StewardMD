@@ -619,10 +619,14 @@ test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap
   RR.draw(ctx, st, { now: 100, base: V.base(st) });
   assert.equal(f.bad(), 0);
   assert.ok(imgs.length >= 1 && /lx-la-B-0\d\.jpg/.test(imgs[0][0]), 'a lesion clip frame is painted');
-  const W = 300, R = W / 2 * 0.97, p = MM.project(st, 38.25, 3, 1);
-  assert.ok(Math.abs(tr[0][0] - (W / 2 + p.x * R)) < 0.5 && Math.abs(tr[0][1] - (W / 2 + p.y * R)) < 0.5, 'lesion sits on the projected finding');
-  assert.ok(MM.markAt(st, p.x, p.y), 'a tap on the real lesion marks the finding');
-  for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.3 - 1e-6 && Number.isFinite(dx + dy));
+  const W = 300, R = W / 2 * 0.97, lp = V.lesionPoint(st, st.findings[0]);
+  assert.ok(lp, 'the drawn lesion position is known');
+  const last = tr[tr.length - 1];
+  assert.ok(Math.abs(tr[0][0] - (W / 2 + lp.x * R)) < 0.5 || Math.abs(last[0] - (W / 2 + lp.x * R)) < 0.5, 'lesionPoint is where the lesion was drawn');
+  assert.ok(MM.markAt(st, lp.x, lp.y), 'a tap on the drawn lesion marks the finding');
+  assert.equal(MM.markAt(st, -lp.x, -lp.y - 0.9), null, 'a tap far from it does not');
+  // Frames stay near route-video size (no forced zoom).
+  for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.15 - 1e-6 && S <= R * 2.15 * 1.1 + 1e-6 && Number.isFinite(dx + dy));
   // A finding with no clip keeps the whole case drawn.
   const su = MM.newState('ogd-bleed', 2); su.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'Ia', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; su.s = 52;
   assert.equal(V.active(su), false, 'ulcer with no clip: drawn');

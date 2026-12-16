@@ -109,19 +109,16 @@
     var lc = M.ringCentre(st, 6), mAng = Math.atan2(p.y - lc.y, p.x - lc.x);
     return { c: c, n: n, u: u, qx: cx + p.x * R, qy: cy + p.y * R, mAng: mAng, grow: n > 1 ? u / (n - 1) : 1 };
   }
+  // Frame size stays close to the route video's (no zooming in to force the fit); the lesion goes on the finding's
+  // projection when the square still covers the view there, otherwise the frame is pulled in and the lesion sits
+  // nearer the middle. Taps are scored on where the lesion is drawn (lesionPoint), so picture and score agree.
   function placeLesion(fr, ls, tq, cx, cy, R) {
     var lx = fr.les ? fr.les[0] : 0.5, ly = fr.les ? fr.les[1] : 0.5, co = Math.cos(tq), si = Math.sin(tq);
-    var S = R * 2.3 * (1 + 0.15 * ls.grow), qx = ls.qx, qy = ls.qy;
-    for (var k = 0; k < 8; k++) {
-      var ox = (0.5 - lx) * S, oy = (0.5 - ly) * S, icx = qx + ox * co - oy * si, icy = qy + ox * si + oy * co;
-      var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy));
-      if (d <= S / 2 - R * 1.05) break;
-      if (S < R * 5) { S *= 1.2; continue; }
-      // shortcut: past 5R the frame is pulled in, so the lesion drifts off its true spot; only happens when the
-      // finding projects far outside the view, where it cannot be tapped anyway.
-      var lim = Math.max(0, S / 2 - R * 1.05), kk = lim / d; qx -= (icx - cx) * (1 - kk); qy -= (icy - cy) * (1 - kk); break;
-    }
-    return { x: qx, y: qy, lx: lx, ly: ly, S: S };
+    var S = R * 2.15 * (1 + 0.1 * ls.grow), qx = ls.qx, qy = ls.qy;
+    var ox = (0.5 - lx) * S, oy = (0.5 - ly) * S, icx = qx + ox * co - oy * si, icy = qy + ox * si + oy * co;
+    var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy)), lim = Math.max(0, S / 2 - R * 1.02);
+    if (d > lim && d > 0) { var k = lim / d; qx -= (icx - cx) * (1 - k); qy -= (icy - cy) * (1 - k); }
+    return { x: qx, y: qy, lx: lx, ly: ly, S: S, r: (fr.r || 0.08) * S };
   }
   function lesionAngle(fr, ls, st) {
     if (fr && fr.lumen && fr.cx != null && fr.les) {
@@ -140,15 +137,22 @@
     var tq = st.vidRot = prev + dq * 0.18;
     ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     var w = Math.max(0, Math.min(1, (ls.u - i - 0.35) / 0.3)); w = w * w * (3 - 2 * w);
-    var pairs = [[a, fa, 1], [b, ls.c.frames[j], a ? w : 1]];
+    var pairs = [[a, fa, 1], [b, ls.c.frames[j], a ? w : 1]], lead = null;
     for (var m = 0; m < 2; m++) {
       var im = pairs[m][0], fr = pairs[m][1]; if (!im) continue;
       var q = placeLesion(fr, ls, tq, cx, cy, R);
+      if (pairs[m][2] >= 0.5 || !lead) lead = q;
       ctx.save(); ctx.globalAlpha = pairs[m][2]; ctx.translate(q.x, q.y); ctx.rotate(tq);
       ctx.drawImage(im, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
     }
     ctx.globalAlpha = 1;
+    if (lead) st.lxPt = { id: f.id, x: (lead.x - cx) / R, y: (lead.y - cy) / R, r: lead.r / R };
     return true;
+  }
+  // Where the lesion of finding f is drawn now, in view units (-1..1), or null when no clip shows it.
+  function lesionPoint(st, f) {
+    var p = st.lxPt;
+    return p && f && p.id === f.id && lesionFor(st) === f ? p : null;
   }
 
   function active(st) {
@@ -241,7 +245,7 @@
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor,
+  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor, lesionPoint: lesionPoint,
     use: function (d, route) { if (route === "lx") LX = d; else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

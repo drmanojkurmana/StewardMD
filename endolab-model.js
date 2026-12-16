@@ -621,7 +621,11 @@
   function hitTest(st, x, y) {
     var best = null, bd = 1e9;
     for (var i = 0; i < st.findings.length; i++) {
-      var f = st.findings[i]; if (!findingVisible(st, f)) continue;
+      var f = st.findings[i];
+      // A real lesion clip on screen: score the tap on where its lesion is drawn.
+      var V = G.ENDOLAB_VIDEO, lp = V && V.lesionPoint ? V.lesionPoint(st, f) : null;
+      if (lp) { var dl = len(x - lp.x, y - lp.y); if (dl < lp.r + 0.16 && dl < bd) { bd = dl; best = f; } continue; }
+      if (!findingVisible(st, f)) continue;
       var p = project(st, f.at, f.clock, f.kind === "esoph" ? 1 : 0.96);
       var d = len(x - p.x, y - p.y), lim = findingRadius(st, f, p) + 0.16;
       if (f.kind === "esoph") lim += 0.12;

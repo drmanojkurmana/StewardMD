@@ -176,7 +176,12 @@
     "licence": "CC BY 4.0",
     "citation": "Borgli et al. 2020, Sci Data 7:283, doi:10.1038/s41597-020-00622-y",
     "link": "https://osf.io/mh9sj",
-    "clips": ["la-A", "la-D", "f-Ib", "f-IIa"],
+    "clips": [
+     "la-A",
+     "la-D",
+     "f-Ib",
+     "f-IIa"
+    ],
     "items": {
      "la-A": [
       "20bd67e4-a6c8-4a74-b444-7eaebfe25c2d.jpg",
@@ -193,7 +198,9 @@
     "licence": "CC BY 4.0",
     "citation": "PMC11147669, doi:10.1055/a-2318-3222",
     "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11147669/",
-    "clips": ["la-B"],
+    "clips": [
+     "la-B"
+    ],
     "items": {
      "la-B": "23227872-845167a1-pmcvs_normal.mp4"
     }
@@ -203,7 +210,9 @@
     "licence": "CC BY 4.0",
     "citation": "PMC12202123, doi:10.1055/a-2615-6258",
     "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202123/",
-    "clips": ["la-C"],
+    "clips": [
+     "la-C"
+    ],
     "items": {
      "la-C": "26162188-ada96a30-pmcvs_normal.mp4"
     }
@@ -213,7 +222,9 @@
     "licence": "CC BY 4.0",
     "citation": "PMC12263303, doi:10.1055/a-2627-3791",
     "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12263303/",
-    "clips": ["f-Ia"],
+    "clips": [
+     "f-Ia"
+    ],
     "items": {
      "f-Ia": "26273843-8fa7715c-pmcvs_normal.mp4"
     }
@@ -223,22 +234,21 @@
     "licence": "CC BY 4.0",
     "citation": "PMC12202128, doi:10.1055/a-2610-3096",
     "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202128/",
-    "clips": ["f-IIb"],
+    "clips": [
+     "f-IIb"
+    ],
     "items": {
      "f-IIb": "10-1055-a-2610-3096_26114904.jpg"
     }
-   },
-   "PMC11767534": {
-    "source": "Maia C, Rocha J, Cardoso H, Antunes T, Almeida JS. Rapidly Progressive Glomerulonephritis Associated With Anti-glomerular Basement Membrane Disease: A Rare Diagnosis. Cureus 2024",
-    "licence": "CC BY 4.0",
-    "citation": "PMC11767534, doi:10.7759/cureus.76469",
-    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11767534/",
-    "clips": ["f-IIc", "f-III"],
-    "items": {
-     "f-IIc": "cureus-0016-00000076469-i01.jpg",
-     "f-III": "cureus-0016-00000076469-i01.jpg"
-    }
    }
+  },
+  "gemini-ai": {
+   "source": "AI-generated teaching images (Google Gemini)",
+   "licence": "Generated for StewardMD; not real patients",
+   "clips": [
+    "f-IIc",
+    "f-III"
+   ]
   }
  }
 }
