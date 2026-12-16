@@ -483,6 +483,18 @@
           LANGS.map(function (l) { return '<button type="button" class="smdv-lang' + (l[0] === dictLang ? " on" : "") + '" role="radio" aria-checked="' + (l[0] === dictLang) + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
+    // Voice model, opposite the language (owner 2026-12-16: "Give model selection option too on other side
+    // opposite to english"). Same choice as Settings > Voice models: Automatic (default) / Standard / Best.
+    // iOS only, like Settings: Android always runs the Standard models.
+    var showModel = hasW && !android;
+    var modelBtn = showModel
+      ? '<button type="button" class="smdv-langbtn smdv-modelbtn" id="smdvModelBtn" aria-expanded="false" aria-controls="smdvModels"><span class="smdv-sr">Voice model: </span><span id="smdvModelName">' + esc(modelLabel()) + '</span>' + SV_ICON.chev + '</button>'
+      : "";
+    var modelMenu = showModel
+      ? '<div class="smdv-langs smdv-models" id="smdvModels" role="radiogroup" aria-label="Voice model" hidden>' +
+          MODEL_CHOICES.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join("") +
+        '</div>'
+      : "";
     root.innerHTML =
       '<div class="smdv-scrim" data-act="close"></div>' +
       '<div class="smdv-sheet" role="dialog" aria-modal="true" aria-labelledby="smdvTtl">' +
@@ -497,8 +509,9 @@
         '</div>' +
         '<label class="smdv-sr" for="smdvTa">Transcript</label>' +
         '<textarea class="smdv-ta" id="smdvTa" rows="4" placeholder="Your words appear here. You can edit them."></textarea>' +
-        langMenu +
-        '<div class="smdv-ft">' + langBtn +
+        langMenu + modelMenu +
+        (langBtn || modelBtn ? '<div class="smdv-opts">' + langBtn + modelBtn + '</div>' : "") +
+        '<div class="smdv-ft">' +
           '<button type="button" class="smdv-extract" id="smdvExtract" disabled>' + (target === "text" ? "Use this text" : "Extract &amp; fill") + '</button>' +
         '</div>' +
         '<p class="smdv-disc" id="smdvDisc"></p>' +
@@ -517,6 +530,8 @@
     var reviewEl = root.querySelector("#smdvReview");
     var langMenuEl = root.querySelector("#smdvLangs");
     var langBtnEl = root.querySelector("#smdvLangBtn");
+    var modelMenuEl = root.querySelector("#smdvModels");
+    var modelBtnEl = root.querySelector("#smdvModelBtn");
     var kind = target === "icu" ? "monitor" : "reasoning";
     var recording = false, base = "";
     var force = null;                         // set only when an engine fails: "fast" for the rest of this sheet
@@ -588,17 +603,36 @@
     function refreshExtract() { extractBtn.disabled = !ta.value.trim(); }
     ta.addEventListener("input", function () { base = ta.value; refreshExtract(); });
 
-    function setLangMenu(open) {
-      if (!langMenuEl || !langBtnEl) return;
-      langMenuEl.hidden = !open; langBtnEl.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) { var on = langMenuEl.querySelector(".smdv-lang.on"); if (on) try { on.focus(); } catch (e) {} }
+    // One small menu open at a time: the language list or the model list, each under its own button.
+    function setMenu(menu, btn, open) {
+      if (!menu || !btn) return;
+      menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var on = menu.querySelector(".smdv-lang.on"); if (on) try { on.focus(); } catch (e) {} }
     }
+    function setLangMenu(open) { if (open) setMenu(modelMenuEl, modelBtnEl, false); setMenu(langMenuEl, langBtnEl, open); }
+    function setModelMenu(open) { if (open) setMenu(langMenuEl, langBtnEl, false); setMenu(modelMenuEl, modelBtnEl, open); }
     root.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { if (langMenuEl && !langMenuEl.hidden) { setLangMenu(false); try { langBtnEl.focus(); } catch (x) {} } else close(); }
+      if (e.key !== "Escape") return;
+      if (langMenuEl && !langMenuEl.hidden) { setLangMenu(false); try { langBtnEl.focus(); } catch (x) {} }
+      else if (modelMenuEl && !modelMenuEl.hidden) { setModelMenu(false); try { modelBtnEl.focus(); } catch (x) {} }
+      else close();
     });
     root.addEventListener("click", function (e) {
       if (e.target.closest("#smdvLangBtn")) { setLangMenu(langMenuEl.hidden); return; }
-      var b = e.target.closest("[data-act],[data-kind],[data-lang]"); if (!b) return;
+      if (e.target.closest("#smdvModelBtn")) { setModelMenu(modelMenuEl.hidden); return; }
+      var b = e.target.closest("[data-act],[data-kind],[data-lang],[data-model]"); if (!b) return;
+      var md = b.getAttribute("data-model");
+      if (md) {
+        if (recording) { stop(); recording = false; clearTimers(); paint("idle"); }
+        setSheetTier(md);
+        [].forEach.call(root.querySelectorAll(".smdv-model"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+        var mn = root.querySelector("#smdvModelName"); if (mn) mn.textContent = modelLabel();
+        setModelMenu(false);
+        force = null;                      // a new model gets a fresh try
+        checkInstalled().then(autoDownload);
+        updateDiag(); paintDisc();
+        return;
+      }
       if (b.getAttribute("data-act") === "close") return close();
       var kk = b.getAttribute("data-kind");
       if (kk) { kind = kk; [].forEach.call(root.querySelectorAll(".smdv-kind"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); return; }
@@ -889,11 +923,13 @@
       ".smdv-langs[hidden]{display:none}",
       ".smdv-lang{flex:1 1 0;min-width:0;min-height:36px;border:0;border-radius:8px;background:none;color:var(--sv-ink);font:500 14px var(--sans);cursor:pointer;padding:0 4px;white-space:nowrap}",
       ".smdv-lang.on{background:var(--sv-card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}",
-      ".smdv-ft{display:flex;align-items:center;gap:12px;margin-top:14px}",
+      ".smdv-opts{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}",
+      ".smdv-modelbtn{margin-left:auto;padding:0 2px 0 6px}",
+      ".smdv-ft{display:flex;align-items:center;gap:12px;margin-top:10px}",
       ".smdv-langbtn{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 6px 0 2px;border:0;background:none;color:var(--sv-sub);font:500 15px var(--sans);cursor:pointer;white-space:nowrap}",
       ".smdv-langbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}",
       ".smdv-langbtn[aria-expanded='true'] svg{transform:rotate(180deg)}",
-      ".smdv-extract{margin-left:auto;min-width:148px;min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font:600 15.5px var(--sans);letter-spacing:.005em;cursor:pointer;transition:opacity .2s ease,transform .15s ease}",
+      ".smdv-extract{flex:1 1 auto;width:100%;min-width:148px;min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font:600 15.5px var(--sans);letter-spacing:.005em;cursor:pointer;transition:opacity .2s ease,transform .15s ease}",
       ".smdv-extract:active{transform:scale(.98)}",
       ".smdv-extract:disabled{opacity:.38;cursor:default;transform:none}",
       ".smdv-disc{margin:14px 0 0;padding-top:12px;border-top:.5px solid var(--sv-hair);font:400 12.5px/1.5 var(--sans);color:var(--sv-sub)}",
@@ -992,6 +1028,21 @@
   function tierChoice() {
     if (!tierManual()) return "auto";
     try { return localStorage.getItem("smd_voice_tier") === "ultimate" ? "ultimate" : "base"; } catch (e) { return "base"; }
+  }
+  // The sheet's model button: the same choice as Settings, saved the same way.
+  var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
+  function sheetTierChoice() { return tiersFlagOn() ? tierChoice() : "base"; }
+  function setSheetTier(t) {
+    try {
+      localStorage.setItem("smd_voice_tiers", "1");
+      if (t === "auto") localStorage.setItem(TIER_MODE_KEY, "auto");
+      else { localStorage.setItem(TIER_MODE_KEY, "manual"); localStorage.setItem("smd_voice_tier", t === "ultimate" ? "ultimate" : "base"); }
+    } catch (e) {}
+  }
+  // What the button says: the model in use, and "Auto" when the device chose it.
+  function modelLabel() {
+    var name = tiersFlagOn() && voiceTier() === "ultimate" ? "Best" : "Standard";
+    return tiersFlagOn() && !tierManual() ? "Auto · " + name : name;
   }
   function tierLine() {
     var noun = deviceNoun(), name = voiceTier() === "ultimate" ? "Best" : "Standard";

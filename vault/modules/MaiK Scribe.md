@@ -15,6 +15,9 @@ Whisper only; consultation audio never leaves the phone.
   `smd_scribe_flush="1"` turns on continuous decode in the sheet (DEFAULT OFF, unproven on a device). The wait for a
   transcript grows with the recording (`decodeWaitMs`) and never cancels it. Auto language now decodes as "auto" when it
   falls back to the multilingual model (native-bridge `fallbackLanguage`). Layout harness: `test/run-maik-scribe-sheet-ui.mjs`.
+  Owner same day: "Give model selection option too on other side opposite to english": a quiet model button sits
+  opposite the language button (iOS only, like Settings), Automatic / Standard / Best, saved with the same keys as
+  Settings; it reads "Auto · Best" / "Auto · Standard" when automatic.
 - `smd_scribe_live` — DEFAULT ON, localStorage only. Live-draft cadence (refineEveryChunks 2 instead
   of 8, plus an idle-speech-triggered refine); OFF restores the original ~2 min cadence byte-identically.
   Cost-guarded independently via `smd_scribe_live_mingap_ms` (default 45000) — see `gatedRefine`.

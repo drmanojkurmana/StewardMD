@@ -3,7 +3,8 @@
  * Owner 2026-12-16: "Remove big buttons ... Audio Model as per device ... keep it premium simple and
  * classic UI", plus "I dont want ui mistakes pls". At a small phone, a large phone and an iPad (portrait
  * and landscape), light and dark, for each place the sheet opens (Dx My Patient, ICU, text/chat):
- *   - no Fast/Clinical, Base/Pro/Ultimate, "Remove Clinical model" or debug rows; four controls only
+ *   - no Fast/Clinical, Base/Pro/Ultimate, "Remove Clinical model" or debug rows; five quiet controls only
+ *   - language on the left and the model (Automatic / Standard / Best) on the right, in one row
  *   - nothing cut, nothing off screen, no sideways scroll, tap targets big enough, text >= 16px in the box
  *   - text contrast at least 4.5:1
  *   - the language picker opens cleanly; recording shows a timer; "Writing it down" after stop
@@ -167,7 +168,7 @@ const LAYOUT = `(() => {
   if (sr.left < -0.5 || sr.right > innerWidth + 0.5) bad.push('sheet off screen ' + Math.round(sr.left) + '..' + Math.round(sr.right));
   if (s.scrollWidth > s.clientWidth + 1) bad.push('sheet scrolls sideways ' + s.scrollWidth + '>' + s.clientWidth);
   if (sr.top < 0) bad.push('sheet taller than the screen (top ' + Math.round(sr.top) + ')');
-  s.querySelectorAll('.smdv-ttl,.smdv-sub,.smdv-status,.smdv-hint,.smdv-kind,.smdv-lang,.smdv-langbtn,.smdv-extract,.smdv-disc').forEach((el) => {
+  s.querySelectorAll('.smdv-ttl,.smdv-sub,.smdv-status,.smdv-hint,.smdv-kind,.smdv-lang,.smdv-langbtn,.smdv-modelbtn,.smdv-extract,.smdv-disc').forEach((el) => {
     const r = el.getBoundingClientRect();
     if (!r.width || el.closest('[hidden]')) return;
     if (el.scrollWidth > el.clientWidth + 1) bad.push('cut: ' + el.className + ' "' + el.textContent.trim().slice(0, 30) + '"');
@@ -253,7 +254,9 @@ try {
         const big = await ev(`document.querySelectorAll('#smdvSheet .smdv-modes,#smdvSheet .smdv-tiers,#smdvSheet #smdvModelMgr,#smdvSheet .smdv-diag').length`);
         ok(big === 0, `${t}: no Fast/Clinical, tier, remove-model or debug rows`);
         const nb = await ev(`[...document.querySelectorAll('#smdvSheet .smdv-sheet button')].filter(b => b.getBoundingClientRect().width && !b.closest('[hidden]') && !b.classList.contains('smdv-kind')).length`);
-        ok(nb === 4, `${t}: four controls (close, mic, language, main button): ${nb}`);
+        ok(nb === 5, `${t}: five controls (close, mic, language, model, main button): ${nb}`);
+        const row = await ev(`(() => { const l = document.querySelector('#smdvLangBtn').getBoundingClientRect(), m = document.querySelector('#smdvModelBtn').getBoundingClientRect(), s = document.querySelector('#smdvSheet .smdv-sheet').getBoundingClientRect(); return { same: Math.abs(l.top - m.top) < 2, gap: Math.round(m.left - l.right), left: Math.round(l.left - s.left), right: Math.round(s.right - m.right) }; })()`);
+        ok(row.same && row.gap > 12 && Math.abs(row.left - row.right) < 8, `${t}: language left, model right, same row ${JSON.stringify(row)}`);
         const lay = await ev(LAYOUT);
         ok(lay.length === 0, `${t}: layout ${lay.length ? JSON.stringify(lay) : 'clean'}`);
         const con = await ev(CONTRAST);
@@ -266,6 +269,14 @@ try {
           ok(lay2.length === 0, `${t}: language picker open ${lay2.length ? JSON.stringify(lay2) : 'clean'}`);
           await shot(`${tag}-2-language`);
           await ev(`(document.querySelector('[data-lang="en"]').click(), 1)`);
+          await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
+          await sleep(200);
+          const lay4 = await ev(LAYOUT);
+          ok(lay4.length === 0, `${t}: model picker open ${lay4.length ? JSON.stringify(lay4) : 'clean'}`);
+          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best', `${t}: model choices`);
+          await shot(`${tag}-2b-model`);
+          await ev(`(document.querySelector('[data-model="auto"]').click(), 1)`);
+          ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Auto · Best', `${t}: model button reads Auto · Best`);
           await ev(`(document.querySelector('#smdvRec').click(), 1)`);
           await sleep(100);
           await ev(`(window.__tw && window.__tw.onStateChange('recording'), 1)`);
