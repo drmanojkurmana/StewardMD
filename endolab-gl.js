@@ -558,6 +558,8 @@
     if (st.retro) return REAL ? 3.2 : 1.25;   // real look: the fundus seen from the body is close and lit (HyperKvasir retroflex L 44)
     var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
     var rw = M.ringRadius(st, z, s) * z;
+    // Colon: the caecal pole is a wall straight ahead, so gain drops as the tip nears it (else it blows out white).
+    if (rt.id === "colon") rw *= clamp((M.routeEnd(rt) - st.s) / 2.2, 0.32, 1);
     // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach,
     // stepping down slightly when the tip is steered close to a wall so near mucosa does not blow out.
     if (REAL) {
