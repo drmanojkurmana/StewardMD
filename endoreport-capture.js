@@ -5,8 +5,9 @@
    - "camera":  the phone's rear camera pointed at the endoscopy monitor (label "monitor-photo").
    - "whep":    a WebRTC stream received from a device on the local network (label "digital"). Receive only, no
                 internet relay servers, local addresses only.
-   - "native":  the native capture component (manual shutter, RTSP, USB capture), used only when the app build
-                includes it. This build reports it as not available unless the component answers.
+   - "native":  an external capture device through the native EndoCapture component (label "digital"). Offered only
+                when the app build includes the component; it reports no device when the system lists none. RTSP is
+                not supported by any source in this build.
    - "import":  still images the clinician picks from the processor's own export (label "import").
    - "none":    dictation only.
 
@@ -76,16 +77,16 @@
     if (src.kind === "camera") p = startCamera(src);
     else if (src.kind === "whep") p = startWhep(src);
     else if (src.kind === "element") p = Promise.resolve({ video: src.element, stream: src.element.srcObject || null });
-    else if (src.kind === "native") p = Promise.reject(new Error(nativeAvailable() ? "native-not-wired" : "native-unavailable"));
+    else if (src.kind === "native") p = nativeAvailable() ? startNative(src) : Promise.reject(new Error("native-unavailable"));
     else p = Promise.reject(new Error("unknown-source"));
     return p.then(function (r) {
-      self.video = r.video; self.stream = r.stream; self.pc = r.pc || null;
+      self.video = r.video; self.stream = r.stream; self.pc = r.pc || null; self.nat = r.nat || null;
       if (self.stream && self.stream.getVideoTracks) self.stream.getVideoTracks().forEach(function (t) {
         t.onended = function () { self.feedLost("ended"); };
         t.onmute = function () { self.feedLost("muted"); };
         t.onunmute = function () { self.lostSince = 0; self.setStatus({ state: "live" }); };
       });
-      self.setStatus({ state: "live", label: src.label || "", origin: src.kind === "whep" ? "digital" : (src.kind === "element" ? (src.origin || "monitor-photo") : "monitor-photo") });
+      self.setStatus({ state: "live", label: src.label || "", origin: (src.kind === "whep" || src.kind === "native") ? "digital" : (src.kind === "element" ? (src.origin || "monitor-photo") : "monitor-photo") });
       self.timer = G.setInterval(function () { self.tick(); }, Math.round(1000 / self.fps));
       return self.status;
     }, function (e) {
@@ -99,8 +100,51 @@
     if (/NotFound|Overconstrained/i.test(m)) return "No camera could be opened.";
     if (m === "native-unavailable") return "The native capture component is not part of this app build.";
     if (m === "native-not-wired") return "The native capture component is present but not enabled in this build.";
+    if (m === "no-device") return "No capture device is connected. Connect it, then try again.";
+    if (m === "native-unsupported") return "This phone does not offer external capture devices.";
     if (/whep/i.test(m)) return "The network stream did not answer. Check the device address and that it is on the same network.";
     return "The image source could not start.";
+  }
+  // External capture device through the native EndoCapture component. Frames arrive as small JPEGs and are
+  // drawn into a canvas that stands in for a video element: tick() reads videoWidth, videoHeight and readyState
+  // from it like any video. readyState drops below 2 when no frame has come for 1.5 s, which tick() reports as a
+  // lost feed. Nothing here keeps frames beyond the canvas; the ring buffer does that as for every other source.
+  function startNative(src) {
+    var N = nativePlugin(), subs = [], last = 0, painting = false, alive = true;
+    var cv = G.document.createElement("canvas"); cv.width = 2; cv.height = 2;
+    var shim = {
+      el: cv, videoWidth: 0, videoHeight: 0, srcObject: null,
+      play: function () { return Promise.resolve(); },
+      pause: function () {}
+    };
+    Object.defineProperty(cv, "videoWidth", { get: function () { return shim.videoWidth; } });
+    Object.defineProperty(cv, "videoHeight", { get: function () { return shim.videoHeight; } });
+    Object.defineProperty(cv, "readyState", { get: function () { return shim.videoWidth && (Date.now() - last) < 1500 ? 4 : 1; } });
+    cv.play = shim.play; cv.pause = shim.pause;
+    function onFrame(d) {
+      if (!alive || painting || !d || !d.jpeg) return;
+      painting = true;
+      var im = new G.Image();
+      im.onload = function () {
+        painting = false; if (!alive) return;
+        if (cv.width !== im.width || cv.height !== im.height) { cv.width = im.width; cv.height = im.height; }
+        cv.getContext("2d").drawImage(im, 0, 0);
+        shim.videoWidth = im.width; shim.videoHeight = im.height; last = Date.now();
+      };
+      im.onerror = function () { painting = false; };
+      im.src = "data:image/jpeg;base64," + d.jpeg;
+    }
+    function add(ev, fn) { try { var h = N.addListener(ev, fn); if (h && h.then) h.then(function (x) { subs.push(x); }); else subs.push(h); } catch (e) {} }
+    cv.stopNative = function () { alive = false; subs.forEach(function (h) { try { h.remove(); } catch (e) {} }); subs = []; try { N.stop(); } catch (e) {} };
+    add("endoFrame", onFrame);
+    return Promise.resolve(N.listSources()).then(function (r) {
+      var list = (r && r.sources) || [];
+      if (!list.length) throw new Error(r && r.supported === false ? "native-unsupported" : "no-device");
+      var pick = src.deviceId && list.filter(function (x) { return x.id === src.deviceId; })[0] || list[0];
+      return N.start({ id: pick.id, maxWidth: 960, fps: 6 }).then(function () {
+        return { video: cv, stream: null, nat: { name: pick.name } };
+      });
+    }).catch(function (e) { cv.stopNative(); throw new Error((e && (e.code || e.message)) || "no-device"); });
   }
   function startCamera(src) {
     var md = G.navigator && G.navigator.mediaDevices;
@@ -293,7 +337,8 @@
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
     if (this.stream && this.stream.getTracks) this.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
     if (this.pc) { try { this.pc.close(); } catch (e) {} this.pc = null; }
-    if (this.video) { try { this.video.pause(); this.video.srcObject = null; } catch (e) {} }
+    if (this.video && this.video.stopNative) { try { this.video.stopNative(); } catch (e) {} }
+    else if (this.video) { try { this.video.pause(); this.video.srcObject = null; } catch (e) {} }
     this.video = null; this.stream = null; this.prevLuma = null;
     this.ring.clear(this.caseId);
     this.setStatus({ state: why === "restart" ? "starting" : "idle", warnings: [] });

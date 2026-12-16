@@ -769,8 +769,14 @@
       function begin() {
         if (!current()) return;
         try { console.info("[SV-native] startTranscribe model=" + modelKey + " lang=" + lang); } catch (e) {}
-        W.startTranscribe({ model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
-            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 })
+        var sargs = { model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
+            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 };
+        // Opt-in extras (Endoscopy Clinical Reporting). Sent only when asked for, so every other
+        // caller's startTranscribe call is byte-for-byte what it was. Older binaries ignore them.
+        if (opts.timing) sargs.timing = true;
+        if (opts.allowBluetooth) sargs.allowBluetooth = true;
+        if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }
       // Ensure the model is installed (download only if missing), then start recording.
@@ -823,6 +829,19 @@
     flushWhisper: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushTranscribe) W.flushTranscribe(); } catch (e) {} },
     // Does THIS build's native plugin support flush-without-stopping? False on every older binary,
     // which is why the continuous-capture path stays inert until the app is rebuilt.
+    // The uptime clock that timed whisperFinal / whisperFlush events use (ms). Rejects on binaries
+    // without clockNow, which is every build before the endoscopy reporting native change.
+    whisperClock: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.clockNow === "function")) return Promise.reject(new Error("clock-unavailable"));
+      return W.clockNow();
+    },
+    // Microphones the system offers now: [{ uid, name, type, current }]. [] where the build cannot list them.
+    whisperInputs: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.audioInputs === "function")) return Promise.resolve([]);
+      return W.audioInputs().then(function (r) { return (r && r.inputs) || []; }).catch(function () { return []; });
+    },
     whisperCanFlush: function () { var P = plugins(); var W = P && P.Whisper; return !!(W && typeof W.flushTranscribe === "function"); },
     // Abort with no transcription (release native resources).
     // Bumps the session token too: a session still checking/loading its model must not start the mic later.
