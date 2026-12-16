@@ -5,6 +5,20 @@
    Loaded after ophthalmos-screens.js. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var O = G.OPHTHALMOS, I = O._internal, st = O._st, S = G.OPHTHALMOS_STAGE, D = G.OPHTHALMOS_DATA;
   var esc = I.esc, ico = I.ico, fmt = I.fmt;
   var GROUPS = [
@@ -72,7 +86,7 @@
       var m = b.img;
       return '<figure class="oph-fig"><button class="oph-fig-b" data-act="zoomfig" data-k="' + k + '" aria-label="Enlarge: ' + esc(m.alt) + '">' +
         '<img src="' + esc(I.imgUrl(m.src)) + '" alt="' + esc(m.alt) + '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async"></button>' +
-        "<figcaption>" + md(m.caption) + ' <span class="oph-credit">' + esc(m.credit) + "</span></figcaption></figure>";
+        "<figcaption>" + md(m.caption) + attribLine({ cr: m.credit }) + "</figcaption></figure>";
     }
     return "";
   }
@@ -144,7 +158,7 @@
             var cap = (f.t || "") + (f.c ? ": " + f.c : "");
             return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="zoomrfig" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
               '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + attribLine({ cr: f.o || "StewardMD redrawn figure" }) + "</figcaption></figure>";
           }).join("");
           if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(rfSlot, { selector: "img.oph-redraw-img" });
         });
