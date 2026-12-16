@@ -47,7 +47,9 @@ function makePage() {
       const sticky = this.css.position === "sticky";
       while (n) { if (n.scrollable && !sticky) dy += n.scrollTop; n = n.parentNode; }
       const y = this.box.y - dy;
-      return { left: this.box.x, top: y, width: this.box.w, height: this.box.h, right: this.box.x + this.box.w, bottom: y + this.box.h };
+      // page.zoom: an engine that reports rects in zoomed px (the Display setting) while layout px stay as they are.
+      const z = page.zoom || 1;
+      return { left: this.box.x * z, top: y * z, width: this.box.w * z, height: this.box.h * z, right: (this.box.x + this.box.w) * z, bottom: (y + this.box.h) * z };
     }
   }
   const page = { body: new El("body", { box: { x: 0, y: 0, w: 390, h: 844 } }), El };
@@ -110,18 +112,22 @@ test("every module in the list is a real overlay, panel and home marker in that 
     clinix: read("clinix.js") + read("clinix-screens.js"), kardiox: read("kardiox.js") + read("kardiox-screens.js"),
     thorex: read("thorex.js") + read("thorex-screens.js"), pglog: read("pglog.js") + read("pglog-screens.js"),
     surgx: read("surgx.js") + read("surgx-screens.js"), sknx: read("sknx.js") + read("sknx-screens.js"),
-    oncqis: read("onco-home.js"), clinic: read("personal-clinic.js")
+    oncqis: read("onco-home.js"), clinic: read("personal-clinic.js"),
+    home: read("home.js") + read("ui-v3.css"), maik: read("home.js"), opd: read("queue.js") + read("queue.css"),
+    ward: read("ghis-ward.js"), research: read("research.js")
   };
   assert.deepEqual(Array.from(MODS, (m) => m.key).sort(), Object.keys(src).sort());
   for (const m of MODS) {
     const s = src[m.key];
-    assert.ok(s.includes('"' + m.root.slice(1) + '"'), m.key + " overlay id " + m.root);
+    assert.ok(new RegExp("[\"'\\\\]" + m.root.slice(1) + "[\"'\\\\]").test(s), m.key + " overlay id " + m.root);
     const first = m.scroller.split(",")[0].trim();
     assert.ok(s.includes(first.slice(1)), m.key + " panel " + first);
     if (m.home) for (const c of m.home.match(/\.[a-z][\w-]*/g)) assert.ok(s.includes(c.slice(1)), m.key + " home marker " + c);
+    if (m.open) assert.ok(s.includes('classList.add("' + m.open + '")') || s.includes("classList.add('" + m.open + "')"), m.key + " opens with ." + m.open);
+    if (m.busy) assert.ok(s.includes(m.busy.slice(1)), m.key + " busy marker " + m.busy);
   }
-  // PrepNucleus has its own (prep-lqh.js) and Home is not in the list.
-  assert.ok(!MODS.some((m) => /smdPrep|homeV2/.test(m.root)));
+  // PrepNucleus has its own (prep-lqh.js).
+  assert.ok(!MODS.some((m) => /smdPrep/.test(m.root)));
 });
 
 test("the sticky header is found and left alone; plain wrappers open up so each card melts by itself", () => {
@@ -211,4 +217,64 @@ test("wiring: loaded after the engine, its own off switch, no module file is cha
   assert.match(body, /maskImage/);
   // The liquid layer's look.
   assert.match(read("liquid-header.css"), /\.lqh-content-goo circle, \.lqh-content-goo rect \{ fill: var\(--lqh-fill, Canvas\); \}/);
+});
+
+test("MaiK: the newest question and everything after it (the answer being read) never melt; older messages do", () => {
+  const page = makePage();
+  const win = loadEngine(page);
+  const { El } = page;
+  const m = win.SMD_LQH_MODULES.MODULES.find((x) => x.key === "maik");
+  const sc = new El("div", { id: "maikBody", box: { x: 0, y: 80, w: 390, h: 700 }, scrollable: true });
+  const wm = new El("img", { cls: "maik-wm", css: { position: "absolute" } });
+  const q1 = new El("div", { cls: "maik-b you" }), a1 = new El("div", { cls: "maik-b ai" });
+  const q2 = new El("div", { cls: "maik-b you" }), acts = new El("div", { cls: "maik-you-acts" }), a2 = new El("div", { cls: "maik-b ai" });
+  sc.append(wm, q1, a1, q2, acts, a2);
+  assert.deepEqual(Array.from(m.keep(sc)), [q2, acts, a2]);
+  // Only answers so far (a restored thread that starts with MaiK): the last one is kept.
+  const sc2 = new El("div", {}); const b1 = new El("div", { cls: "maik-b ai" }), b2 = new El("div", { cls: "maik-b ai" });
+  sc2.append(b1, b2);
+  assert.deepEqual(Array.from(m.keep(sc2)), [b2]);
+  assert.deepEqual(Array.from(m.keep(new El("div", {}))), []);
+});
+
+test("overlays that stay on the page when closed (Ward Sync, MaiK, OPD, Home) only melt while open", () => {
+  const page = makePage();
+  const win = loadEngine(page);
+  const { El } = page;
+  const MODS = win.SMD_LQH_MODULES.MODULES;
+  assert.equal(MODS.find((x) => x.key === "ward").open, "open");
+  for (const k of ["home", "maik", "opd"]) assert.equal(MODS.find((x) => x.key === k).open, "on", k);
+  assert.equal(MODS.find((x) => x.key === "home").busy, ".reordering", "Home stands still while its tiles are rearranged");
+  assert.equal(MODS.find((x) => x.key === "research").home, ".rmd-shell-brand", "ResearchMD: the projects list only");
+});
+
+test("a block that already has its own mask is left alone", () => {
+  const page = makePage();
+  const win = loadEngine(page);
+  const { El } = page;
+  const sc = new El("div", { box: { x: 0, y: 0, w: 390, h: 800 }, scrollable: true });
+  const a = new El("div", { box: { x: 0, y: 0, w: 390, h: 100 } });
+  const b = new El("div", { box: { x: 0, y: 100, w: 390, h: 100 }, css: { maskImage: "linear-gradient(black, transparent)" } });
+  const c = new El("div", { box: { x: 0, y: 200, w: 390, h: 100 }, css: { maskImage: "none", webkitMaskImage: "none" } });
+  sc.append(a, b, c);
+  assert.deepEqual(Array.from(win.SMD_LQH_MODULES.blocks(sc, [])), [a, c]);
+});
+
+test("with the Display zoom on (rects in zoomed px) the melt lands exactly where it does without it", () => {
+  const run = (zoom) => {
+    const page = makePage();
+    page.zoom = zoom;
+    const win = loadEngine(page);
+    const s = kardiqScreen(page);
+    const LQ = win.SMD_LIQUID, MM = win.SMD_LQH_MODULES;
+    let hdr = { els: [] };
+    const ctl = LQ.content({ scroller: s.sc, top: () => (hdr = MM.stickyHeader(s.sc)).h, items: () => MM.blocks(s.sc, hdr.els), active: () => true });
+    const out = [ctl.host.style.top];
+    for (const y of [0, 60, 230, 700]) { ctl.scrollTo(y); out.push([s.cta, s.t1, s.t2, s.words].map((e) => e.style.maskImage || "").join("|")); }
+    ctl.destroy();
+    return out;
+  };
+  const plain = run(1);
+  assert.deepEqual(run(0.95), plain);
+  assert.deepEqual(run(1.1), plain);
 });
