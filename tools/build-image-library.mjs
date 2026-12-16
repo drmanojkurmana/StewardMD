@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { placement } from "../kb/tools/kb-placement.mjs";
+import ATTRIB from "../smd-attrib.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -219,6 +220,9 @@ export function buildAll(root = ROOT) {
     if (!e.s || !e.c) return;
     if (seen.has(e.s)) { dupes++; return; }
     seen.add(e.s);
+    // Owner 2026-12-16: no AI model name in any credit.
+    const cr = ATTRIB.clean(e.cr);
+    if (e.cr && cr !== e.cr) e.cr = cr || (e.o === "stewardmd" ? "StewardMD" : "");
     items.push(e);
   };
   const taxSubjects = {};

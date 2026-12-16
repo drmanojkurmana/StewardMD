@@ -430,7 +430,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
 
     const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
     assert.doesNotMatch(mSrc.replace(/\/\*[\s\S]*?\*\//g, ""), /PaperOrchestra|Google/i);
-    assert.match(mSrc, /Ask MaiK vs Ask MaiK Pro/);
+    assert.match(mSrc, /Ask MaiK vs MaiK ResearchOrchestra/);
     assert.match(mSrc, /SGLT2 inhibitor meta-analysis/);
     assert.match(mSrc, /loadingHtml\("Loading manuscript"/);
 

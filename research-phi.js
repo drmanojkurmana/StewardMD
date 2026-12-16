@@ -118,10 +118,15 @@
       add("aadhaar", ah[0]);
     }
 
-    // 4. 6-digit PIN codes after a place word
+    // 4. 6-digit PIN codes after a place word (skip decimals like 217500.0 and lab/measurement units)
     var pinRe = /\b(?:PIN(?:\s*code)?|pincode|postal\s*code|zip(?:\s*code)?|city|district|nagar|colony|road|street|state|mumbai|delhi|bengaluru|bangalore|hyderabad|chennai|kolkata|pune|ahmedabad|jaipur|lucknow|chandigarh|kochi|indore|bhopal|patna|kanpur|nagpur|at|in|near)\b[ \t:#.-]*([1-9]\d{5})\b/gi;
     var pi;
     while ((pi = pinRe.exec(s)) !== null) {
+      var dStart = pi.index + pi[0].lastIndexOf(pi[1]);
+      var dEnd = pi.index + pi[0].length;
+      if (isDecimalBoundary(s, dStart, dEnd)) continue;
+      var pinTail = s.slice(dEnd);
+      if (UNIT_AFTER_RE.test(pinTail) || /^\s*(?:kiloplatelets?|platelets?|cells?|wbc|rbc|copies|\/u?l|\/mm3)\b/i.test(pinTail)) continue;
       add("pin", pi[0]);
     }
 

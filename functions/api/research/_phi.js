@@ -155,6 +155,50 @@ const BIRTH_RE = new RegExp(BIRTH_LABEL, "i");
 const PATIENT_RE = new RegExp(PATIENT_LABEL, "i");
 const ADMISSION_RE = new RegExp(ADMISSION_LABEL, "i");
 
+const NON_NAME_CLINICAL_WORDS = new Set([
+  "a", "across", "acute", "admission", "admitted", "adult", "adults", "after",
+  "against", "age", "albumin", "among", "an", "anaemia", "analysis", "and",
+  "anemia", "association", "at", "audit", "baseline", "bedside", "before",
+  "between", "biomarker", "biomarkers", "blood", "body", "by", "cancer",
+  "cardiac", "care", "case", "cases", "characteristics", "chart", "chronic",
+  "clearance", "clinical", "cohort", "committee", "comparison", "complete",
+  "concentration", "condition", "confidentiality", "confounding", "congestion",
+  "consent", "control", "controls", "count", "course", "creatinine",
+  "critical", "cross", "data", "death", "deaths", "demographic", "department",
+  "design", "diabetes", "diagnosed", "diagnosis", "diagnostic", "diastolic",
+  "discharged", "disease", "disorders", "duration", "during", "effect",
+  "ejection", "electrolyte", "eligible", "enrolled", "enrolment", "ethics",
+  "event", "events", "evidence", "examination", "excluded", "exposed",
+  "exposure", "factor", "factors", "failure", "findings", "follow",
+  "followup", "for", "fraction", "from", "general", "global", "group",
+  "groups", "guide", "guideline", "guidelines", "heart", "hospital",
+  "hypertension", "in", "incidence", "included", "index", "info",
+  "information", "inpatient", "intensive", "intervention", "interventions",
+  "into", "kidney", "lactate", "left", "level", "levels", "liver",
+  "logistic", "long", "lung", "markers", "master", "mean", "measure",
+  "measures", "median", "medical", "medicine", "meta", "method", "methods",
+  "model", "models", "months", "mortality", "multivariable", "national",
+  "negative", "observational", "of", "on", "or", "original", "outcome",
+  "outcomes", "outpatient", "overall", "participant", "participants",
+  "patient", "patients", "per", "percentage", "phosphokinase", "platelets",
+  "population", "positive", "post", "predictive", "predictor", "predictors",
+  "prevalence", "primary", "procalcitonin", "prospective", "protocol",
+  "public", "pulmonary", "quality", "randomised", "randomized", "range",
+  "rate", "ratio", "ratios", "receiver", "recorded", "reference",
+  "regression", "related", "relationship", "relative", "renal", "report",
+  "research", "response", "results", "retrospective", "review", "risk",
+  "sample", "scale", "score", "scores", "screening", "secondary",
+  "sectional", "sepsis", "serum", "setting", "severity", "sex", "sheet",
+  "shock", "signs", "sleep", "smoking", "sodium", "stage", "statistical",
+  "status", "stroke", "studies", "study", "subgroup", "subgroups",
+  "summary", "surgery", "survival", "syndrome", "systematic", "systolic",
+  "table", "tertiary", "test", "tests", "the", "therapy", "thesis", "this",
+  "through", "time", "to", "total", "treatment", "trial", "trials", "type",
+  "unadjusted", "under", "unexposed", "unit", "university", "using",
+  "value", "values", "variable", "variables", "ventricular", "versus",
+  "visual", "with", "within", "without", "workup", "years"
+]);
+
 function validNameNearLabel(m, text) {
   const phrase = m[0];
   if (/\s+(?:Patient|Patients)$/i.test(phrase)) return false;
@@ -162,6 +206,8 @@ function validNameNearLabel(m, text) {
     const rest = phrase.replace(/^(?:Patient|Patients)\s+/i, "").trim().split(/\s+/);
     if (rest.length < 2) return false;
   }
+  const nonStop = phrase.toLowerCase().split(/\s+/).filter((w) => !NON_NAME_CLINICAL_WORDS.has(w));
+  if (nonStop.length < 2) return false;
   const end = m.index + phrase.length;
   if (!near(text, m.index, end, PATIENT_RE)) return false;
   return PATIENT_RE.test(sameLineSentence(text, m.index, end));

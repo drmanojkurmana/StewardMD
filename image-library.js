@@ -64,10 +64,32 @@
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
   }
   /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
+  /* No AI model or vendor name in a credit (owner 2026-12-16: "No gemini anywhere, I should see only StewardMD
+     ORIGINAL"). The data is cleaned at the source too; this keeps an older cached index or a new source honest.
+     "MAIKNOWLEDGE LLP (original SVG authored with Claude)" -> "MAIKNOWLEDGE LLP"; "AI-generated with Google Gemini,
+     2026-11" -> "" (the licence line "StewardMD original" then stands alone). */
+  var AI_NAME = /\b(?:gemini|nano[\s-]?banana|imagen|vertex\s*ai|openai|chatgpt|gpt-?\d|dall[\s-]?e|midjourney|stable\s+diffusion|firefly)\b|\b(?:with|by)\s+claude\b|\bclaude\s+ai\b|\bai[\s-]generated\b/i;
+  function cleanCredit(s) {
+    s = String(s || "").trim();
+    if (!AI_NAME.test(s)) return s;
+    s = s.replace(/\s*\([^)]*\)/g, function (m) { return AI_NAME.test(m) ? "" : m; }).trim();
+    return AI_NAME.test(s) ? "" : s;
+  }
+  /* The teaching animations are AI-made (kb/imglib/gifs.json note); the sheet says "AI-generated", never which model. */
+  function isAiMade(e) { return !!(e && (e.f === "Animations" || e.k === "Animation")); }
+  /* Caption without its credit tail, and the one attribution line for a picture (smd-attrib.js). */
+  function capText(e) { var A = G.SMD_ATTRIB; return A ? A.splitCaption(e && e.c).text : (e && e.c) || ""; }
+  function attribLine(e, cls) {
+    var A = G.SMD_ATTRIB; if (!A || !e) return "";
+    var sp = A.splitCaption(e.c);
+    return A.link({ cr: e.cr || sp.cr, li: e.li || sp.li, u: e.u, o: e.o, ai: isAiMade(e) || sp.ai }, cls);
+  }
   function attributionText(e) {
-    var cr = e && e.cr, li = e && e.li;
-    if (cr && li && String(cr).toLowerCase() === String(li).toLowerCase()) return cr;
-    return [cr, li].filter(Boolean).join(" · ");
+    var cr = cleanCredit(e && e.cr), li = cleanCredit(e && e.li);
+    // "StewardMD" + "StewardMD original" reads twice; the licence line already names the maker.
+    if (cr && li && li.toLowerCase().indexOf(cr.toLowerCase()) === 0) cr = "";
+    var out = [cr, li].filter(Boolean).join(" · ");
+    return out || (e && e.o === "stewardmd" && (e.cr || e.li) ? "StewardMD original" : "");
   }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {
@@ -98,6 +120,39 @@
     });
     // all: the shorter topics inside them follow, as a top-up ("community acquired pneumonia" then "pneumonia").
     return all ? longest.concat(found.filter(function (k) { return longest.indexOf(k) < 0; })) : longest;
+  }
+  /* Strict top-up (Knowledge Library reader, Dec 2026): when a disease's own topic is thin, related() tops up from the
+     shorter topics inside its name. "Angioimmunoblastic T-cell lymphoma" topped up from "t cell" (cytokine diagrams) and
+     from "lymphoma" (hepatosplenic and cutaneous T-cell lymphoma pictures). headWord is the last word of the page's name;
+     a strict top-up only uses parent topics ending in it, and foreignHead(text, own, head) is true when the text names a
+     different kind of that head ("Hepatosplenic T-cell lymphoma" on the AITL page): a word right before the head, walking
+     back past the page's own words, that the page's name does not have, unless the whole name stands right there. A plain
+     "Lymphoma", "Lymph node with lymphoma" or "Pneumococcal lobar pneumonia" (on Lobar pneumonia) stays. */
+  var HEAD_STOP = { of: 1, the: 1, a: 1, an: 1, and: 1, or: 1, with: 1, without: 1, in: 1, on: 1, for: 1, to: 1, from: 1, by: 1, at: 1, vs: 1, versus: 1, showing: 1, after: 1, before: 1 };
+  // spellings and accents differ between a picture and its page ("Hypokalemic" / "Hypokalaemic", "Behcet" / "Behçet")
+  function kindWords(s) {
+    var t = String(s || ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return topicWords(t.replace(/\([^)]*\)/g, " ")).map(kindNorm);
+  }
+  function kindNorm(w) { return String(w).replace(/ae|oe/g, "e").replace(/([^aeiou])our$/, "$1or").replace(/is(e|ed|ing|ation)$/, "iz$1"); }
+  function headWord(name) {
+    var w = kindWords(name), h = w.length ? w[w.length - 1] : "";
+    return h.length < 3 || /^(?:\d+|[ivx]+|type|stage|grade|class)$/.test(h) ? "" : h;   // "Diabetes mellitus type 2": no head
+  }
+  function foreignHead(text, own, head) {
+    if (!head) return false;
+    own = (own || []).map(kindNorm);
+    var mine = {}; own.forEach(function (w) { mine[w] = 1; });
+    var n = own.length;
+    return String(text || "").split(/[,:;()\[\]|]+|\s[-\u2013\u2014]\s/).some(function (seg) {
+      var w = kindWords(seg);
+      for (var i = 0; i < w.length; i++) {
+        if (w[i] !== head) continue;
+        if (n && w.slice(i - n + 1, i + 1).join(" ") === own.join(" ")) continue;   // "Pneumococcal lobar pneumonia" on Lobar pneumonia
+        for (var j = i - 1; j >= 0 && !HEAD_STOP[w[j]]; j--) if (!mine[w[j]]) return true;
+      }
+      return false;
+    });
   }
   /* blockKey(text): the key a rendered paragraph is filed under in the placement map (tools/extract-image-blocks.mjs
      calls this same function). Lowercase letters and digits only, then FNV-1a, base 36. */
@@ -172,6 +227,8 @@
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
+    headWord: headWord,
+    foreignHead: foreignHead,
     blockKey: blockKey,
     PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
@@ -416,13 +473,9 @@
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
-    var credit = attributionText(e);
-    var isRf = isBankEntry(e);
-    var capMeta = isRf
-      ? ((G.KBFigure && G.KBFigure.redrawCaptionInnerHtml)
-          ? G.KBFigure.redrawCaptionInnerHtml(e, { showTitle: false, legendClass: "igl-vcap", creditClass: "igl-vcredit" })
-          : ('<span class="smd-rfig-leg igl-vcap">' + esc(e.c || e.t || "") + '</span><span class="smd-rfig-cr igl-vcredit">Credits: StewardMD Original</span>'))
-      : ('<p class="igl-vcap">' + esc(e.c) + "</p>" + (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : ""));
+    // The credit is never printed: one small line opens it (owner 2026-12-16). A caption that ends in its own credit
+    // ("... . Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.") gives that tail to the sheet too.
+    var sp = { text: capText(e) }, credit = attribLine(e, "smd-attrib-dark");
     v.hidden = false;
     v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
       '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +
@@ -432,9 +485,9 @@
       '<figure class="igl-vfig"><div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
         : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
-      '<figcaption class="igl-vmeta"><h2>' + esc(e.t) + "</h2>" + capMeta +
+      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(sp.text) + "</p>" +
       '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
-      viewerLinks(e) + "</figcaption></figure>";
+      viewerLinks(e) + (credit ? '<div class="igl-vcredit">' + credit + "</div>" : "") + "</div>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);
   }
@@ -805,8 +858,9 @@
     if (!topicsP) topicsP = fetchJSON(BASE + "topics.json").catch(function (e) { topicsP = null; throw e; });
     return topicsP;
   }
-  /* related(phrases) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no repeats. */
-  function related(phrases, max) {
+  /* related(phrases, max, strict) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no
+     repeats. strict (Knowledge Library reader; true or the disease id): only the same kind of thing (see foreignHead). */
+  function related(phrases, max, strict) {
     max = max || 12;
     var rf = syncCacheMode();
     return loadTopics().then(function (T) {
@@ -820,11 +874,37 @@
           var id = x[0] + ":" + x[1]; if (seen[id]) return; seen[id] = 1; refs.push(x);
         });
       }
-      take(main, max);
-      if (refs.length < Math.ceil(max / 2)) take(extra, Math.ceil(max / 2));   // a thin specific topic tops up from its parent
+      var half = Math.ceil(max / 2), head = strict ? headWord((phrases || [])[0]) : "";
+      var ends = function (k) { var w = k.split(" "); return w[w.length - 1] === head; };
+      // strict only when the name's last word is itself a topic ending ("lymphoma", "pneumonia"); "Diabetes mellitus type 2"
+      // keeps the plain rule
+      if (!head || !main.concat(extra).some(ends)) strict = false;
+      if (!strict) {
+        take(main, max);
+        if (refs.length < half) take(extra, half);   // a thin specific topic tops up from its parent
+      } else {
+        // "Diffuse large B-cell lymphoma" also matched the one-word topic "diffuse" (systemic sclerosis, adenomyosis)
+        var lone = function (k) { return k.indexOf(" ") < 0 && !ends(k); }, kept = main.filter(function (k) { return !lone(k); });
+        if (kept.length) main = kept;
+        extra = extra.filter(ends);
+        var whole = kindWords((phrases || [])[0]).join(" "), trusted = 0;
+        main.forEach(function (k) { if (kindWords(k).join(" ") === whole) trusted = 1; });
+        take(main, max + 24);
+        var nMain = refs.length;
+        if (nMain < max * 2) take(extra, nMain + half + 24);   // top-up candidates only when the own topic is thin
+      }
       var slugs = []; refs.forEach(function (x) { var s = T.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
       return Promise.all(slugs.map(loadSystem)).then(function () {
-        return refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; }).filter(Boolean);
+        var list = refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; });
+        if (!strict) return list.filter(Boolean);
+        var own = kindWords((phrases || [])[0]), pageId = typeof strict === "string" ? strict : "";
+        // a picture filed under this very disease (ka) always fits
+        var fit = function (e) { return e && ((pageId && e.ka === pageId) || (!foreignHead(e.t, own, head) && !foreignHead(e.kn, own, head))); };
+        // pictures of the disease's own full-name topic are kept as they are; a parent topic ("pneumonia" on Lobar pneumonia) is
+        // filtered
+        var out = list.slice(0, nMain).filter(function (e) { return trusted ? !!e : fit(e); }).slice(0, max);
+        list.slice(nMain).forEach(function (e) { if (out.length < half && fit(e)) out.push(e); });
+        return out;
       });
     });
   }
@@ -833,7 +913,7 @@
   function strip(host, phrases, opts) {
     opts = opts || {};
     if (!host || !enabled()) return Promise.resolve(0);
-    return related(phrases, opts.max).then(function (list) {
+    return related(phrases, opts.max, opts.strict || false).then(function (list) {
       if (opts.skip) list = list.filter(function (e) { return !opts.skip(e.s); });
       var old = host.querySelector(":scope > .igl-strip"); if (old) old.parentNode.removeChild(old);
       if (!list.length || !host.isConnected) return 0;
@@ -921,8 +1001,8 @@
             return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
               stripImgHTML(e) +
               (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
-              '<span class="igl-strip-t">' + esc(list.length === 1 ? (e.c || e.t) : e.t) + "</span></button>";
-          }).join("") + "</div>";
+              '<span class="igl-strip-t">' + esc(list.length === 1 ? (capText(e) || e.t) : e.t) + "</span></button>";
+          }).join("") + "</div>" + (list.length === 1 ? attribLine(list[0]) : "");
           fig.addEventListener("click", function (ev) {
             var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
             if (b) openList(list, +b.getAttribute("data-i"));

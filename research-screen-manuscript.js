@@ -872,7 +872,7 @@
         var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
         inner += '<div style="margin-top:10px;display:grid;gap:10px;width:100%;">';
         if (typeof SMD.orbHtml === "function") {
-          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
+          inner += SMD.orbHtml("MaiK ResearchOrchestra is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
         }
         inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
         inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
@@ -881,7 +881,7 @@
         if (typeof SMD.snakeOfferHtml === "function") {
           inner += SMD.snakeOfferHtml("rmdPoSnakeSlot", {
             title: "Manuscript Wait Snake",
-            subtitle: "Play while Ask MaiK Pro drafts your manuscript"
+            subtitle: "Play while MaiK ResearchOrchestra drafts your manuscript"
           });
         } else {
           inner += '  <div id="rmdPoSnakeSlot" class="rmd-po-snake-slot"></div>';
@@ -1137,7 +1137,7 @@
         : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls; *Conditions apply). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
-    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. Ask MaiK Pro writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
+    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. MaiK ResearchOrchestra writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
     h.push('  <p class="rmd-po-cost-note" data-rmd-po-quote>' + sentence + '</p>');
     h.push('  <div class="rmd-po-confirm-actions">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="po-start">Start draft</button>');
@@ -1159,7 +1159,7 @@
     if (!isPoEnabled()) return "";
     var opt = getActiveDraftOption();
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
-    var btnLabel = opt && opt.sectionId ? "Draft section (Ask MaiK Pro)" : "Full draft (Ask MaiK Pro)";
+    var btnLabel = opt && opt.sectionId ? "Draft section (MaiK ResearchOrchestra)" : "Full draft (MaiK ResearchOrchestra)";
     var h = [];
     h.push('<div class="rmd-po-block">');
     h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-po-btn" data-rmd="full-draft-po"' + (isPoActive ? ' disabled="disabled"' : '') + '>' + esc(btnLabel) + '</button>');
@@ -3010,7 +3010,7 @@
   function renderMaikComparisonHtml() {
     var h = [];
     h.push('<div class="rmd-maik-compare" data-rmd="maik-compare">');
-    h.push('  <div class="rmd-maik-compare-head">Ask MaiK vs Ask MaiK Pro: Time, Cost and Quality</div>');
+    h.push('  <div class="rmd-maik-compare-head">Ask MaiK vs MaiK ResearchOrchestra: Time, Cost and Quality</div>');
     h.push('  <div class="rmd-maik-compare-grid">');
     h.push('    <div class="rmd-maik-compare-col">');
     h.push('      <div class="rmd-maik-compare-title">Ask MaiK <span class="rmd-badge rmd-badge-soft">Fast draft</span></div>');
@@ -3022,7 +3022,7 @@
     h.push('      </ul>');
     h.push('    </div>');
     h.push('    <div class="rmd-maik-compare-col rmd-maik-compare-col-pro">');
-    h.push('      <div class="rmd-maik-compare-title">Ask MaiK Pro <span class="rmd-badge rmd-badge-pill">Multi-pass</span></div>');
+    h.push('      <div class="rmd-maik-compare-title">MaiK ResearchOrchestra <span class="rmd-badge rmd-badge-pill">Multi-pass</span></div>');
     h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
     h.push('        <li><strong>Processing:</strong> Up to 16 passes (single section) or 64 passes (full paper). Plans outline, writes section by section, critiques prose, and runs number and citation checks (resumable).</li>');
     h.push('        <li><strong>Time:</strong> 1 to 4 minutes.</li>');
@@ -3034,7 +3034,7 @@
     h.push('  <div class="rmd-maik-compare-example" data-rmd="maik-compare-example">');
     h.push('    <div class="rmd-maik-compare-ex-title">Example: 12-trial SGLT2 inhibitor meta-analysis (pooled RR 0.72, 95% CI 0.61 to 0.85, I2 = 18%)</div>');
     h.push('    <p><strong>Ask MaiK (15 to 30s):</strong> Writes a 4-section draft stating the pooled RR 0.72 (95% CI 0.61 to 0.85) and key background findings in one pass; you manually cross-check individual trial event counts, subgroups, and certainty wording.</p>');
-    h.push('    <p><strong>Ask MaiK Pro (1 to 4 min):</strong> Allocates section word budgets, drafts from your verified extraction table, checks every 2x2 study count, sensitivity range, RoB 2 domain, and GRADE rating against your saved run, and automatically rewrites any unverified claim before finishing.</p>');
+    h.push('    <p><strong>MaiK ResearchOrchestra (1 to 4 min):</strong> Allocates section word budgets, drafts from your verified extraction table, checks every 2x2 study count, sensitivity range, RoB 2 domain, and GRADE rating against your saved run, and automatically rewrites any unverified claim before finishing.</p>');
     h.push('  </div>');
     h.push('</div>');
     return h.join("\n");
@@ -3089,7 +3089,7 @@
       var showPoCard = isPoEnabled() && srForPo;
       if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
-        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Ask MaiK Pro (Deep multi-pass section)' : 'Ask MaiK Pro (Deep multi-pass paper)') + '</div>');
+        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'MaiK ResearchOrchestra (Deep multi-pass section)' : 'MaiK ResearchOrchestra (Deep multi-pass paper)') + '</div>');
         h.push('      <div class="rmd-draft-opt-desc">Plans, writes, critiques, and cross-checks every pooled statistic and citation against your locked protocol, verified studies, and saved analysis on this phone.</div>');
         h.push(poBlockHtml());
         h.push('    </div>');
@@ -3350,7 +3350,8 @@
       input.sectionId = draftOpt.sectionId;
       var exList = [];
       for (var esi = 0; esi < secs.length; esi++) {
-        if (secs[esi] && secs[esi].id && secs[esi].id !== draftOpt.sectionId && String(secs[esi].text || "").trim()) {
+        var esId = secs[esi] && String(secs[esi].id || "").toLowerCase();
+        if (esId && esId !== draftOpt.sectionId && esId !== "references" && esId !== "keywords" && String(secs[esi].text || "").trim()) {
           exList.push({ id: secs[esi].id, heading: secs[esi].heading || secs[esi].id, text: String(secs[esi].text).slice(0, 800) });
         }
       }
@@ -3612,7 +3613,7 @@
       var hasMcOrLargeRes = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1000));
       var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
       var pass1Payload = isSplitWhole
-        ? es5Extend(input, { sectionIds: hasMcOrLargeRes ? ["abstract", "introduction", "methods"] : ["abstract", "methods", "results"] })
+        ? es5Extend(input, hasMcOrLargeRes ? { sectionIds: ["abstract"], fetchBackgroundRefs: false } : { sectionIds: ["abstract", "methods", "results"] })
         : input;
 
       function mergeDraftPassInto(targetRes, nextRes) {
@@ -3654,10 +3655,20 @@
         return targetRes;
       }
 
-      return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-        task: "manuscript_draft",
-        input: pass1Payload
-      }).then(function (res) {
+      function callSplitDraftPass(payload, retriesLeft) {
+        return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+          task: "manuscript_draft",
+          input: payload
+        }).catch(function (err) {
+          var isToutErr = err && (err.status === 408 || err.status === 504 || err.status === 524 || err.code === "timeout" || err.code === "http_408" || err.code === "http_504");
+          if (isSplitWhole && isToutErr && retriesLeft > 0) {
+            return callSplitDraftPass(payload, retriesLeft - 1);
+          }
+          throw err;
+        });
+      }
+
+      return callSplitDraftPass(pass1Payload, 1).then(function (res) {
         var d1 = res && (res.draft || res);
         var secs1 = (d1 && Array.isArray(d1.sections)) ? d1.sections : [];
         var present1 = {};
@@ -3666,19 +3677,19 @@
           if (cid1 && String(secs1[c1].text || "").trim()) present1[cid1] = true;
         }
 
-        function buildFollowPassInput(secIds, withBgRefs) {
+        function buildFollowPassInput(secIds, withBgRefs, sourceRes) {
           var fp = es5Extend(input, {
-            sectionIds: secIds,
-            existingSections: secs1.map(function (s1) {
-              return { id: s1.id, heading: s1.heading, text: String(s1.text || "").slice(0, 350) };
-            })
+            sectionIds: secIds
           });
+          var srcDraft = sourceRes ? (sourceRes.draft || sourceRes) : d1;
           fp.fetchBackgroundRefs = false;
           if (withBgRefs) {
-            if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
+            if (srcDraft && Array.isArray(srcDraft.backgroundRefs) && srcDraft.backgroundRefs.length) {
+              fp.backgroundRefs = srcDraft.backgroundRefs;
+            } else if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
               fp.backgroundRefs = d1.backgroundRefs;
-            } else if (d1 && Array.isArray(d1.references) && d1.references.length) {
-              fp.backgroundRefs = d1.references.filter(function (rf) { return rf && !rf.studyId; });
+            } else if (srcDraft && Array.isArray(srcDraft.references) && srcDraft.references.length) {
+              fp.backgroundRefs = srcDraft.references.filter(function (rf) { return rf && !rf.studyId; });
             }
           } else {
             fp.backgroundRefs = [];
@@ -3689,28 +3700,41 @@
         var pass2Promise;
         if (isSplitWhole && hasMcOrLargeRes) {
           var pChain = Promise.resolve(res);
+          if (!present1.methods) {
+            pChain = pChain.then(function (acc) {
+              return callSplitDraftPass(buildFollowPassInput(["methods"], false, acc), 1).then(function (resM) { return mergeDraftPassInto(acc, resM); });
+            });
+          }
+          if (!present1.introduction) {
+            pChain = pChain.then(function (acc) {
+              var introIn = es5Extend(input, { sectionIds: ["introduction"], fetchBackgroundRefs: true });
+              return callSplitDraftPass(introIn, 1).then(function (resI) {
+                var di = resI && (resI.draft || resI);
+                if (di && Array.isArray(di.backgroundRefs) && di.backgroundRefs.length && d1) {
+                  d1.backgroundRefs = di.backgroundRefs;
+                }
+                return mergeDraftPassInto(acc, resI);
+              });
+            });
+          }
           if (!present1.results) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["results"], false)
-              }).then(function (resR) { return mergeDraftPassInto(acc, resR); });
+              return callSplitDraftPass(buildFollowPassInput(["results"], false, acc), 1).then(function (resR) { return mergeDraftPassInto(acc, resR); });
             });
           }
           if (!present1.discussion) {
             pChain = pChain.then(function (acc) {
-              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-                task: "manuscript_draft",
-                input: buildFollowPassInput(["discussion", "declarations"], true)
-              }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+              return callSplitDraftPass(buildFollowPassInput(["discussion"], true, acc), 1).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+            });
+          }
+          if (!present1.declarations) {
+            pChain = pChain.then(function (acc) {
+              return callSplitDraftPass(buildFollowPassInput(["declarations"], false, acc), 1).then(function (resDec) { return mergeDraftPassInto(acc, resDec); });
             });
           }
           pass2Promise = pChain;
         } else if (isSplitWhole && !(present1.introduction && present1.discussion)) {
-          pass2Promise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
-            task: "manuscript_draft",
-            input: buildFollowPassInput(["introduction", "discussion", "declarations"], true)
-          }).then(function (res2) { return mergeDraftPassInto(res, res2); });
+          pass2Promise = callSplitDraftPass(buildFollowPassInput(["introduction", "discussion", "declarations"], true), 1).then(function (res2) { return mergeDraftPassInto(res, res2); });
         } else {
           pass2Promise = Promise.resolve(res);
         }
@@ -7565,9 +7589,18 @@
     return h.join("\n");
   }
 
+  function exportNoticeBannerHtml() {
+    if (!st.exportNotice) return "";
+    var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
+      (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
+    var spinHtml = st.exporting ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
+    return '<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '" style="display:flex;align-items:center;gap:10px;margin:8px 0;">' + spinHtml + '<span>' + esc(st.exportNotice) + '</span></div>';
+  }
+
   function jumpToSection(container, secId) {
     st.selectedSectionId = secId;
     st.viewMode = "editor";
+    st.phoneTab = "detail";
     render(container);
     setTimeout(function () {
       var editor = container.querySelector("#rmdSectionEditor");
@@ -8068,6 +8101,9 @@
       h.push('<div class="rmd-phone-notice">');
       h.push('  Tap a section to read, edit, or approve.');
       h.push('</div>');
+      if (st.phoneTab === "sections" && st.exportNotice) {
+        h.push('<div style="padding:0 12px;">' + exportNoticeBannerHtml() + '</div>');
+      }
     }
 
     /* Unified Draft your paper card (collapses to Redraft once draft exists) */
@@ -8164,10 +8200,7 @@
       h.push('</div>');
     }
     if (st.exportNotice) {
-      var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
-        (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
-      var spinHtml = st.exporting ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
-      h.push('<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '" style="display:flex;align-items:center;gap:10px;">' + spinHtml + '<span>' + esc(st.exportNotice) + '</span></div>');
+      h.push(exportNoticeBannerHtml());
     }
     if (st.consentBlocked) {
       h.push('<div style="margin: 0 0 12px;">');

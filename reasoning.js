@@ -4550,7 +4550,45 @@
     var txt = String(mgmt || "").replace(/<[^>]*>/g, " ") + " " + (i < 0 ? "" : b.slice(i, j < 0 ? b.length : j)).replace(/<[^>]*>/g, " ");
     var ms = F.forArticle ? F.forArticle(name, txt, 2) : F.matchText(String(name || "") + " " + txt, 2);
     if (!ms.length) return "";
-    return '<div class="kbr-figrow"><span class="kbr-figlab">Interactive figures</span>' + ms.map(function (m) { return F.chipHtml(m, "kbr-figchip", "fig-open"); }).join("") + "</div>";
+    // Cards like the rest of the reader (owner 2026-12-16, "UI looks ugly"): a play tile, the title left-aligned on two lines
+    // at most, one line of what it shows, a chevron. Same data-act/data-f/data-q as chipHtml, so the click wiring is unchanged.
+    return '<section class="kbr-figrow" aria-label="Interactive figures"><h3 class="kbr-figlab">Interactive figures</h3>' + ms.map(function (m) {
+      var sub = String(m.blurb || "").replace(/\s+/g, " ").replace(/^interactive figure:\s*/i, "").trim();
+      sub = sub ? sub.charAt(0).toUpperCase() + sub.slice(1) : "Interactive figure";
+      return '<button type="button" class="kbr-figcard" data-act="fig-open" data-f="' + esc(m.id) + '" data-q="' + esc(m.query || "") + '">' +
+        '<span class="kbr-figcard-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>' +
+        '<span class="kbr-figcard-tx"><b>' + esc(m.title) + '</b><small>' + esc(sub) + '</small></span>' +
+        '<span class="kbr-figcard-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+    }).join("") + "</section>";
+  }
+  /* The "Pictures and animations" row scrolls sideways; two arrow buttons beside its heading move it a card-width at a
+     time, so the pictures can always be reached even where a swipe is taken by the page (owner 2026-12-16: "Scroll
+     horizontal not working", Android). They hide when the row fits, and dim at either end. */
+  function kbStripNav(host) {
+    var box = host && host.querySelector(":scope > .igl-strip"), row = box && box.querySelector(".igl-strip-row"), h = box && box.querySelector(".igl-strip-h");
+    if (!row || !h || box.querySelector(".kbr-strip-nav")) return;
+    var head = document.createElement("div"); head.className = "kbr-strip-head";
+    h.parentNode.insertBefore(head, h); head.appendChild(h);
+    var nav = document.createElement("div"); nav.className = "kbr-strip-nav";
+    nav.innerHTML = '<button type="button" class="kbr-strip-btn" data-d="-1" aria-label="Previous pictures"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="kbr-strip-btn" data-d="1" aria-label="More pictures"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    head.appendChild(nav);
+    var btns = nav.querySelectorAll("button");
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth;
+      nav.hidden = max <= 4;
+      btns[0].disabled = row.scrollLeft <= 2;
+      btns[1].disabled = row.scrollLeft >= max - 2;
+    }
+    nav.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".kbr-strip-btn") : null; if (!b) return;
+      var card = row.querySelector(".igl-strip-it"), step = card ? card.getBoundingClientRect().width + 10 : row.clientWidth * 0.8;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { row.scrollBy({ left: +b.getAttribute("data-d") * step, behavior: reduce ? "auto" : "smooth" }); } catch (e) { row.scrollLeft += +b.getAttribute("data-d") * step; }
+    });
+    row.addEventListener("scroll", sync, { passive: true });
+    if (window.ResizeObserver) { try { new ResizeObserver(sync).observe(row); } catch (e) {} }
+    sync(); setTimeout(sync, 400);
   }
   function kbReaderBodyHTML(id, H, o) {
     evEnsure();   // the bold high-yield styles and the other-source viewers' toggles
@@ -5032,7 +5070,7 @@
         insertKbRedraw().then(function () {
           if (el.isConnected === false || _openRefId !== id) return;
           var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
-          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { return SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown, strict: id || true }); }).then(function (n) { if (n) kbStripNav(kbRead); });
         });
       };
       if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {

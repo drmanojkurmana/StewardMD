@@ -10,6 +10,9 @@
    Pure helpers (validate, topics, search, exam picks, due topics) load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var EXAM_N = 30, EXAM_SEC = 90;
 
   /* ================= pure ================= */

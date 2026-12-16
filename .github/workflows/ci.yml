@@ -149,6 +149,9 @@ jobs:
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-ui.mjs
       - name: CliniX case/sandbox harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-case-ui.mjs
+      # CliniX daily habit + PrepNucleus bridge: Today card, study plan, Keep going, both hand-offs, one Back.
+      - name: CliniX habit and bridge harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-habit-ui.mjs
       # Lazy boot (default ON for phones): every module opens on demand with 0 uncaught errors.
       - name: Lazy boot UI harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-lazy-boot-ui.mjs

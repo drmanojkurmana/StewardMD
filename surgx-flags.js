@@ -52,8 +52,8 @@
     },
     smd_surgx_step_images: {
       type: "bool", def: true, query: "surgxstepimg",
-      desc: "Show a teaching picture inside each procedure step (appendicectomy first, AI-generated " +
-        "with Gemini, 2026-11-20 owner experiment). Off = steps are text only, exactly as before."
+      desc: "Show a teaching picture inside each procedure step (appendicectomy first, StewardMD " +
+        "original, 2026-11-20 owner experiment). Off = steps are text only, exactly as before."
     },
     smd_surgx_haptics: {
       type: "bool", def: true, query: "surgxhaptics",

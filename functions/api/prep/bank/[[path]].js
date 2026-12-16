@@ -223,6 +223,67 @@ async function serveR2Object(env, p, request, cacheControl) {
   return withCors(request, new Response(obj.body, { status: 200, headers: bankResponseHeaders(p, obj, cacheControl) }));
 }
 
+/* EDGE CACHE FOR GATED PICTURES AND CLIPS (owner 2026-12-16: "None of the image loads in 1s takes 10 seconds
+ * everywhere"). A gated picture used to be read from R2 on EVERY request: the signed URL is unique each time, the
+ * answer is private, and a Pages Function response is never cached unless the function puts it there itself (the
+ * same finding as the OTA files, functions/api/ota). From India each R2 read added a long first-byte wait, and the
+ * phone loads four pictures at a time, so a screen of pictures took seconds per wave.
+ * Now, AFTER the request has passed the gate (signature or app proof, rate limits), the bytes come from Cloudflare's
+ * edge cache in that data centre, keyed by the bank path without the signature. The cache is only ever read by this
+ * function after the gate, exactly like the OTA files, and the phone still gets the same private Cache-Control.
+ * The key carries a version (edge=img1) so entries can be dropped wholesale by bumping it. Entries live 7 days: an
+ * app/ picture re-uploaded under the same name shows its new bytes within a week (the phone keeps its own copy
+ * forever anyway, remote-media.js). Range requests skip the cache (Cache API does not store 206). */
+const EDGE_IMG_VER = "img1";
+const EDGE_IMG_TTL = 7 * 86400;
+function edgeCache() {
+  return typeof caches !== "undefined" && caches && caches.default ? caches.default : null;
+}
+export function edgeImageKeyUrl(requestUrl, p) {
+  let origin = "https://stewardmd.in";
+  try { origin = new URL(requestUrl).origin; } catch (e) {}
+  return origin + "/api/prep/bank/" + p + "?edge=" + EDGE_IMG_VER;
+}
+function privateCopy(headers, cacheControl, edgeState) {
+  const h = new Headers(headers);
+  h.set("Cache-Control", cacheControl);
+  if (cacheControl.includes("private")) h.set("Vary", "Authorization, Origin");
+  h.set("X-SMD-Edge", edgeState);
+  return h;
+}
+async function serveGatedMedia(env, p, request, cacheControl, waitUntil, cacheImpl) {
+  const edge = cacheImpl !== undefined ? cacheImpl : edgeCache();
+  const ranged = !!(request && request.headers && request.headers.get("Range"));
+  const keyReq = edge && !ranged ? new Request(edgeImageKeyUrl(request && request.url, p), { method: "GET" }) : null;
+  if (keyReq) {
+    const hit = await edge.match(keyReq).catch(() => null);
+    if (hit && hit.ok) {
+      return withCors(request, new Response(hit.body, { status: 200, headers: privateCopy(hit.headers, cacheControl, "hit") }));
+    }
+  }
+  const got = await getBankObject(env, p);
+  if (got.error) return got.error;
+  const { obj } = got;
+  const headers = bankResponseHeaders(p, obj, cacheControl);
+  const body = obj.body;
+  if (!keyReq || !body || typeof body.tee !== "function") {
+    return withCors(request, new Response(body, { status: 200, headers }));
+  }
+  // One copy of the stream goes to the phone, the other into the edge cache (never buffered whole here).
+  const [toPhone, toEdge] = body.tee();
+  const edgeHeaders = new Headers(headers);
+  edgeHeaders.set("Cache-Control", "public, max-age=" + EDGE_IMG_TTL);
+  edgeHeaders.delete("Vary");
+  if (obj.size) edgeHeaders.set("Content-Length", String(obj.size));
+  const put = Promise.resolve()
+    .then(() => edge.put(keyReq, new Response(toEdge, { status: 200, headers: edgeHeaders })))
+    .catch(() => {});
+  if (typeof waitUntil === "function") { try { waitUntil(put); } catch (e) {} }
+  headers.set("X-SMD-Edge", "miss");
+  return withCors(request, new Response(toPhone, { status: 200, headers }));
+}
+export { serveGatedMedia as _serveGatedMedia };
+
 /* Gated JSON for a signed-in user: buffer, embed per-user watermark in explanation fields, re-emit.
  * No extra KV/R2 reads. Missing secret -> unmarked body (logged once inside watermarkJsonText). */
 async function serveGatedJsonWatermarked(env, p, request, cacheControl, user) {
@@ -353,7 +414,7 @@ export async function onRequestGet(ctx) {
         if (enforced) return rateLimited(rl);
         console.warn("[bank-gate-shadow] would-deny: rate limit", { path: p, user: imgAuth.uid });
       }
-      return serveR2Object(env, p, reqObj, "private, max-age=300");
+      return serveGatedMedia(env, p, reqObj, "private, max-age=300", waitUntil);
     }
   }
 
@@ -400,6 +461,7 @@ export async function onRequestGet(ctx) {
   if (!isImg && user && !user.guest && /\.json$/i.test(p)) {
     return serveGatedJsonWatermarked(env, p, reqObj, cc, user);
   }
+  if (isImg) return serveGatedMedia(env, p, reqObj, cc, waitUntil);
   return serveR2Object(env, p, reqObj, cc);
 }
 

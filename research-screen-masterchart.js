@@ -476,6 +476,7 @@
   function pad3(n) { return ("00" + n).slice(-3); }
 
   function sampleChart() {
+    updateFlags();
     var seed = 20261124;
     function rnd() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -486,17 +487,48 @@
       var v = rnd();
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
     }
+    var rows = [], i, age, sex, bmi, mobile;
+    if (mc.isCaseControl) {
+      var ccCols = ["Sl No", "Name", "Mobile", "Age", "Sex", "Case_Control_Group", "Smoking_Exposure", "Hypertension", "BMI", "Serum_CRP_mg_L"];
+      for (i = 0; i < 180; i++) {
+        var isCase = i < 60;
+        age = Math.min(82, Math.max(22, Math.round((isCase ? 56 : 54) + norm() * 11)));
+        sex = rnd() < 0.56 ? "Male" : "Female";
+        var smoke = rnd() < (isCase ? 0.62 : 0.28) ? "Yes" : "No";
+        var htn = rnd() < (isCase ? 0.52 : 0.30) ? "Yes" : "No";
+        bmi = Math.min(40, Math.max(17, Math.round(((isCase ? 27.8 : 25.1) + norm() * 3.8) * 10) / 10));
+        var crp = Math.max(0.4, Math.round(((isCase ? 14.5 : 4.8) + Math.abs(norm()) * 6.5) * 10) / 10);
+        mobile = "98" + String(10000000 + Math.floor(rnd() * 90000000));
+        rows.push([String(i + 1), "Patient " + pad3(i + 1), mobile, String(age), sex, isCase ? "Case" : "Control", smoke, htn, String(bmi), String(crp)]);
+      }
+      return { columns: ccCols, rows: rows };
+    }
+    if (mc.isCohort) {
+      var cohCols = ["Sl No", "Name", "Mobile", "Age", "Sex", "Cohort_Group", "Baseline_HbA1c", "FollowUp_HbA1c", "Systolic_BP", "FollowUp_Months", "Outcome_Event"];
+      for (i = 0; i < 200; i++) {
+        var exposed = i % 2 === 0;
+        age = Math.min(82, Math.max(20, Math.round(52 + norm() * 11)));
+        sex = rnd() < 0.54 ? "Male" : "Female";
+        var bA1c = Math.max(5.2, Math.round((exposed ? 8.8 : 6.7 + norm() * 0.7) * 10) / 10);
+        var fA1c = Math.max(5.0, Math.round((bA1c - (exposed ? 0.5 : 0.3) + norm() * 0.6) * 10) / 10);
+        var sbp = Math.min(200, Math.max(96, Math.round((exposed ? 146 : 128) + norm() * 14)));
+        var ev = rnd() < (exposed ? 0.34 : 0.14);
+        var fuMo = Math.max(2, Math.min(36, Math.round(ev ? (4 + rnd() * 22) : (20 + rnd() * 16))));
+        mobile = "98" + String(10000000 + Math.floor(rnd() * 90000000));
+        rows.push([String(i + 1), "Patient " + pad3(i + 1), mobile, String(age), sex, exposed ? "Exposed" : "Unexposed", String(bA1c), String(fA1c), String(sbp), String(fuMo), ev ? "Yes" : "No"]);
+      }
+      return { columns: cohCols, rows: rows };
+    }
     var columns = ["Sl No", "Name", "Mobile", "Age", "Sex", "Group", "Diabetes", "BMI",
       "Baseline HbA1c", "HbA1c at 12 weeks", "Hospital stay days", "Complication"];
-    var rows = [];
-    for (var i = 0; i < 200; i++) {
+    for (i = 0; i < 200; i++) {
       var group = i % 2 === 0 ? "Drug A" : "Drug B";
-      var age = Math.round(45 + norm() * 12);
+      age = Math.round(45 + norm() * 12);
       if (age < 18) age = 18;
       if (age > 80) age = 80;
-      var sex = rnd() < 0.52 ? "Male" : "Female";
+      sex = rnd() < 0.52 ? "Male" : "Female";
       var diabetes = rnd() < 0.4 ? "Yes" : "No";
-      var bmi = Math.round((26 + norm() * 4) * 10) / 10;
+      bmi = Math.round((26 + norm() * 4) * 10) / 10;
       if (bmi < 15) bmi = 15;
       var base = Math.round((8.6 + norm() * 1.1) * 10) / 10;
       if (base < 5.5) base = 5.5;
@@ -506,7 +538,7 @@
       var stay = Math.max(1, Math.round(2 + Math.pow(rnd(), 3) * 25));
       var pComp = 0.10 + (diabetes === "Yes" ? 0.18 : 0) + (age > 60 ? 0.10 : 0) + (group === "Drug B" ? 0.08 : 0);
       var comp = rnd() < pComp ? "Yes" : "No";
-      var mobile = "98" + String(10000000 + Math.floor(rnd() * 90000000));
+      mobile = "98" + String(10000000 + Math.floor(rnd() * 90000000));
       rows.push([String(i + 1), "Patient " + pad3(i + 1), mobile, String(age), sex, group,
         diabetes, String(bmi), String(base), String(h12), String(stay), comp]);
     }
@@ -2214,7 +2246,9 @@
     var bi;
     var outPat = mc.isDiagnostic
       ? /\b(diag\w*|ref\w*|truth|gold|disease|positive|status|case|outcome|death|died|mortal\w*|event)\b/i
-      : /\b(death|died|mortal\w*|event|outcome|status|complic\w*|recur\w*|relapse|infect\w*|surviv\w*|readmiss\w*|target)\b/i;
+      : (mc.isCaseControl
+        ? /\b(case[_ ]?control|case|disease|status|outcome|death|died|mortal\w*|event|diagnosis|target)\b/i
+        : /\b(death|died|mortal\w*|event|outcome|status|complic\w*|recur\w*|relapse|infect\w*|surviv\w*|readmiss\w*|target)\b/i);
     for (bi = bins.length - 1; bi >= 0; bi--) {
       if (bins[bi] !== timeCol && outPat.test(bins[bi] + " " + humanColumnLabel(bins[bi]))) {
         outcomeCol = bins[bi];
@@ -3201,7 +3235,8 @@
     var sfOn = statFileEnabled();
     h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
     h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
-    h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">Try with a sample thesis</button>';
+    var sampleLabel = mc.isCaseControl ? "Try a sample case-control sheet" : (mc.isCohort ? "Try a sample cohort sheet" : "Try with a sample thesis");
+    h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
     if (loadLocal(mc.pid)) {
       h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="use-saved">Use the chart saved on this phone</button>';
     }
@@ -4897,7 +4932,8 @@
   function handleAction(act) {
     mc.notice = "";
     if (act === "sample") {
-      adoptTable(sampleChart(), "Sample thesis master chart", true);
+      var sampleTitle = mc.isCaseControl ? "Sample case-control master chart" : (mc.isCohort ? "Sample cohort master chart" : "Sample thesis master chart");
+      adoptTable(sampleChart(), sampleTitle, true);
     } else if (act === "open-iec") {
       if (SMD.navigate) SMD.navigate("iec", {});
     } else if (act === "use-saved") {

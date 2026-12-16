@@ -4,6 +4,9 @@
    Mirrors prep-lessons.js: subjectButton(box, sid, topics, host), act(a, el, host). */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   /* ================= pure ================= */
   // The KardiqX Learn-ECG entries, live (kardiox-content.js is loaded by the app shell).
@@ -154,7 +157,7 @@
       '<div class="pn-il-body"><h3>' + esc(c.dx || "") + "</h3>" +
       (c.finding ? '<p class="pn-il-find">' + esc(c.finding) + "</p>" : "") +
       (c.reason ? '<p class="pn-il-why">' + esc(c.reason) + "</p>" : "") +
-      (cred ? '<button type="button" class="pn-chip pn-img-credit-chip" data-act="il-credit" data-i="' + i + '">' + esc(cred) + "</button>" : "") + "</div></article>";
+      (cred ? attribLine({ cr: c.credit, li: c.licence, u: c.sourceUrl || "" }) : "") + "</div></article>";
   }
   function drawEye(host) {
     var esc = host.esc;

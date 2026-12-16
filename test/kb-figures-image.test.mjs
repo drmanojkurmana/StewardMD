@@ -294,3 +294,13 @@ test("redrawCaptionHtml renders figcaption with legend and exact Credits: Stewar
   assert.match(escaped, /A &lt;script&gt; &amp; B/);
   assert.match(escaped, /Credits: StewardMD Original/);
 });
+
+test("redrawCaptionHtml keeps the credit behind the (i) line when smd-attrib.js is loaded", async () => {
+  const prev = globalThis.SMD_ATTRIB;
+  globalThis.SMD_ATTRIB = (await import("../smd-attrib.js")).default;
+  try {
+    const html = KBFigure.redrawCaptionHtml({ t: "Mitral stenosis", c: "Opening snap." });
+    assert.match(html, /class="smd-attrib"/);
+    assert.equal(/StewardMD/i.test(html.replace(/data-smd-attrib="[^"]*"/, "")), false, "no printed credit");
+  } finally { if (prev === undefined) delete globalThis.SMD_ATTRIB; else globalThis.SMD_ATTRIB = prev; }
+});

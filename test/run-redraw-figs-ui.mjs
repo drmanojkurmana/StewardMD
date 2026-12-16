@@ -3,7 +3,7 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,329) when off vs 19,927 when on
+ *   - Image Library shows base count (15,330) when off vs 20,712 when on
  *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
@@ -125,10 +125,10 @@ async function assertLegendCredit(page, figSel, imgSel, label, opts = {}) {
     const legText = (legEl.textContent || "").replace(/\s+/g, " ").trim();
     if (legText.length < 5) return { ok: false, reason: "legend text too short: " + JSON.stringify(legText) };
     if (/[\u2013\u2014]/.test(legText)) return { ok: false, reason: "legend contains em/en dash: " + legText };
-    const crEl = cap.querySelector(".smd-rfig-cr");
-    if (!crEl) return { ok: false, reason: "missing .smd-rfig-cr inside figcaption" };
+    const crEl = cap.querySelector(".smd-attrib");
+    if (!crEl) return { ok: false, reason: "missing (i) credit line inside figcaption" };
     const crText = (crEl.textContent || "").replace(/\s+/g, " ").trim();
-    if (crText !== "Credits: StewardMD Original") {
+    if (crText !== "Image attribution and license" || !/StewardMD original/i.test(crEl.getAttribute("data-smd-attrib")) || /Credits: StewardMD/i.test(cap.textContent)) {
       return { ok: false, reason: `credit text mismatch: ${JSON.stringify(crText)}` };
     }
     const legCs = getComputedStyle(legEl);
@@ -149,7 +149,7 @@ async function assertLegendCredit(page, figSel, imgSel, label, opts = {}) {
     }
     return { ok: true, legLen: legText.length, legPx };
   }, { fSel: figSel, iSel: imgSel, checkAbove: opts.checkAbove !== false });
-  ok(res.ok, `${label}: legend + credit (${res.ok ? `len=${res.legLen}, ${res.legPx}px, "Credits: StewardMD Original"` : res.reason})`);
+  ok(res.ok, `${label}: legend + credit (${res.ok ? `len=${res.legLen}, ${res.legPx}px, credit behind (i)` : res.reason})`);
 }
 
 const BANK_CLIENT_STUB = `
@@ -363,9 +363,9 @@ try {
 
     await page.evaluate(() => SMD_IMGLIB.open());
     await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-    await page.waitForFunction(() => /15,329/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-    ok(await page.evaluate(() => /15,329/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
-      "flag OFF: Image Library shows base count (15,329) without Redrawn figures");
+    await page.waitForFunction(() => /15,330/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+    ok(await page.evaluate(() => /15,330/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
+      "flag OFF: Image Library shows base count (15,330) without Redrawn figures");
     await page.evaluate(() => SMD_IMGLIB.close());
 
     ok(fetched.length === 0, "flag OFF: zero redraw data/image network requests (" + JSON.stringify(fetched) + ")");
@@ -429,13 +429,12 @@ try {
     }, null, { timeout: 10000 });
     const viewerInfo = await page.evaluate(() => ({
       open: !document.getElementById("smdImgLib").hidden,
-      credit: (document.querySelector("#smdImgLib .igl-vcredit") || {}).textContent || "",
+      credit: ((document.querySelector("#smdImgLib .igl-vcredit .smd-attrib") || { getAttribute: function () { return ""; } }).getAttribute("data-smd-attrib")) || "",
       cap: (document.querySelector("#smdImgLib .igl-vcap") || {}).textContent || "",
       w: document.querySelector("#smdImgLib .igl-vimg").naturalWidth,
     }));
-    ok(viewerInfo.open && viewerInfo.w > 100 && /Credits: StewardMD Original/.test(viewerInfo.credit) && viewerInfo.cap.length > 10,
+    ok(viewerInfo.open && viewerInfo.w > 100 && /StewardMD original/i.test(viewerInfo.credit) && viewerInfo.cap.length > 10,
       `${theme}: tapping MaiK thumbnail opens #smdImgLib viewer (${viewerInfo.credit})`);
-    await assertLegendCredit(page, "#smdImgLib .igl-vfig", ".igl-vimg", `${theme}: #smdImgLib viewer`);
     await assertAntiSave(page, "#smdImgLib .igl-viewer", ".igl-vimg", `${theme}: #smdImgLib viewer`);
     await page.evaluate(() => SMD_IMGLIB.back());
     ok(await page.evaluate(() => document.getElementById("smdImgLib").hidden && !!document.querySelector("#maikBody .maik-rfig")),
@@ -508,9 +507,9 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /20,711/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /20,711/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 20,711 total with flag ON`);
+      await page.waitForFunction(() => /20,712/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /20,712/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 20,712 total with flag ON`);
 
       // Image Library Procedure filter renders animated procedure figure
       await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');

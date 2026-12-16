@@ -7,6 +7,9 @@
    validateLesson, nextLesson, finishLesson, learnDue) is in specialty-data.js. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var SP = G.SPECIALTY || (G.SPECIALTY = {});
   if (!SP.features) SP.features = {};
 
@@ -478,7 +481,7 @@
         '<figure class="ln-fig"><div class="ln-pic' + (see.img ? "" : " diagram") + '" id="lnPic"' + style + ">" +
         '<button type="button" class="ln-pic-b" data-act="lnzoom" aria-label="' + s("enlarge", { x: plain(see.alt) }) + '"><img id="lnImg" src="' + esc(imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '"' +
         (sz ? ' width="' + sz.w + '" height="' + sz.h + '"' : "") + ' decoding="async"></button>' + hots + "</div>" +
-        "<figcaption>" + tx(see.caption) + (see.credit ? ' <span class="sp-credit" lang="en">' + esc(see.credit) + "</span>" : "") + "</figcaption></figure>" +
+        "<figcaption>" + tx(see.caption) + (see.credit ? attribLine({ cr: see.credit }) : "") + "</figcaption></figure>" +
         (hs.length ? '<p class="sp-small ln-tap" id="lnTap">' + s("tapPoints") + "</p>" : "") +
         '<ol class="ln-hotlist" id="lnHotList">' + hotList(l) + "</ol>" +
         (hs.length && hs.some(function (h, i) { return !W.hot[i]; }) ? '<button type="button" class="sp-btn sec ln-showall" data-act="lnshowall">' + s("showAll") + "</button>" : "") +
@@ -533,12 +536,8 @@
     }
     // Credit as the licence asks: author, licence (linked), source link, "adapted" when changed; originals name the owner.
     function creditHtml(m) {
-      var c = D.mediaCredit(m), parts = [];
-      function a(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
-      if (c.by) parts.push(esc(c.by));
-      parts.push(c.licenceUrl ? a(c.licenceUrl, c.licence) : esc(c.licence));
-      if (c.source) parts.push(a(c.source, /commons\.wikimedia\.org/.test(c.source) ? "Wikimedia Commons" : "Source") + (c.adapted ? ", adapted" : ""));
-      return '<span class="sp-credit" lang="en">' + parts.join(" · ") + "</span>";
+      var c = D.mediaCredit(m);
+      return attribLine({ cr: c.by, li: c.licence + (c.adapted ? ", adapted" : ""), u: c.source });
     }
     function fillSvgs() {
       Array.prototype.forEach.call(G.document.querySelectorAll("#" + cfg.rootId + " .ln-anim[data-m]:empty"), function (el) {

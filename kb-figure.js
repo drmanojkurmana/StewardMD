@@ -196,6 +196,17 @@
     return u;
   }
 
+  /* Split a trailing credit off the caption: the credit shows only on tap of the small
+   * attribution line (smd-attrib.js, owner 2026-12-16). */
+  function capParts(fig) {
+    var A = root.SMD_ATTRIB;
+    if (!A) return { text: String(fig.caption), line: "" };
+    var sp = A.splitCaption(String(fig.caption));
+    var info = { cr: fig.credit || sp.cr || "", li: fig.licence || fig.license || sp.li || "", u: fig.sourceUrl || "", ai: sp.ai };
+    if (!info.cr && !info.li) info.o = "stewardmd";
+    return { text: sp.text || String(fig.caption), line: A.link(info) };
+  }
+
   /* imageHTML(fig, src) -> the figure card for a validated image entry. Same card as the
    * reader's clinical diagrams (kbp-diagram-card), same img behaviour as lesson step
    * images: lazy, async decode, reserved box from ar (no layout jump), alt text, and the
@@ -204,11 +215,11 @@
     if (!isImage(fig)) return "";
     var ar = Number(fig.ar);
     var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
-    var rawSrc = String(src || fig.src);
+    var rawSrc = String(src || fig.src), cp = capParts(fig);
     return '<figure class="kbp-diagram-card"><span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + imgAttrs(rawSrc) +
       ' alt="' + esc(fig.alt) + '"' + dims + ' draggable="false" loading="lazy" decoding="async">' + (root.SMD_WM ? root.SMD_WM.html(rawSrc) : "") + "</span>" +
       "<figcaption><strong>" + esc(fig.title || fig.id || "Figure") + "</strong>" +
-      '<span class="kbp-diagram-meta">' + esc(fig.caption) + "</span></figcaption></figure>";
+      '<span class="kbp-diagram-meta">' + esc(cp.text) + "</span>" + cp.line + "</figcaption></figure>";
   }
 
   /* imageKbrHTML(fig, src) -> the same illustration in the disease reader's own idiom
@@ -217,12 +228,12 @@
     if (!isImage(fig)) return "";
     var ar = Number(fig.ar);
     var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
-    var rawSrc = String(src || fig.src);
+    var rawSrc = String(src || fig.src), cp = capParts(fig);
     return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(fig.title || fig.id || "Figure") + "</figcaption>" +
       // the StewardMD watermark overlay (image-watermark.js) sits on the image's own box
       '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs(rawSrc) + ' alt="' + esc(fig.alt) + '"' + dims + ' draggable="false" loading="lazy" decoding="async">' +
       (root.SMD_WM ? root.SMD_WM.html(rawSrc) : "") + "</span>" +
-      '<p class="kbr-note">' + esc(fig.caption) + "</p></figure>";
+      '<p class="kbr-note">' + esc(cp.text) + "</p>" + cp.line + "</figure>";
   }
 
   var _clientP = null;
@@ -233,7 +244,7 @@
     if (!doc || !doc.head) return Promise.resolve(null);
     _clientP = new Promise(function (res) {
       var s = doc.createElement("script");
-      s.src = "/prep-bank-client.js?v=rm1";
+      s.src = "/prep-bank-client.js?v=img2";
       s.async = true;
       s.onload = function () { res(root.PREP_BANK_CLIENT || null); };
       s.onerror = function () { _clientP = null; res(null); };
@@ -285,7 +296,8 @@
     var out = "";
     if (title) out += '<b class="' + esc(tCls) + '">' + esc(title) + "</b>";
     if (legend) out += '<span class="' + esc(lCls) + '">' + esc(legend) + "</span>";
-    if (credit) out += '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
+    // Owner 2026-12-16: the credit shows only when the (i) line is tapped; the printed text is the fallback without smd-attrib.js.
+    if (credit) out += root.SMD_ATTRIB ? root.SMD_ATTRIB.link({ cr: credit.replace(/^Credits:\s*/i, "") }) : '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
     if (opts.extraHtml) out += String(opts.extraHtml);
     return out;
   }

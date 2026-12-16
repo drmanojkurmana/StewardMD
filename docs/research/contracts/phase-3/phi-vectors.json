@@ -937,6 +937,22 @@
       "expect": "allow",
       "category": "house_label",
       "note": "capital Flat but no locality"
+    },
+    {
+      "id": "clean-title-001",
+      "text": "Association Between Bedside Signs of Congestion at Admission and In-Hospital Mortality Among Adults Admitted With Acute Heart Failure",
+      "expect": "allow",
+      "category": "patient_name",
+      "mode": "user",
+      "note": "Title-Cased clinical thesis title near Admitted must not self-block"
+    },
+    {
+      "id": "clean-title-002",
+      "text": "Cohort Group Exposed Unexposed Outcome Event FollowUp Months among patients in the Meta-Analysis Global Group",
+      "expect": "allow",
+      "category": "patient_name",
+      "mode": "user",
+      "note": "Clinical variables and research consortium phrases near patients stay allowed"
     }
   ]
 }

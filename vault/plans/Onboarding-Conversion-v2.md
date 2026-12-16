@@ -19,6 +19,14 @@ demo, toolkit and Pro screen follow that persona. Files: `onboard-persona.js` (m
 `onboard-story.js` (`p_<family>` tracks, shapes eye, scalpel, clipboard, lungs, ctg, baby, cap), steps 10 to 12 in
 `onboard-v2.js`. Off: `smd_ob2_persona = "0"`. See [[Decisions]] "Persona onboarding".
 
+**Welcome screen (2026-12-15):** full-screen welcome before "Who are you?" for signed-out users (step 9 in
+`onboard-v2.js` runPre, after the brand logo intro). File `welcome-hero.js` (`window.SMD_WELCOME`): teal gradient to warm
+sand, floating 3D antibiotic capsule with the StewardMD mark, ring of "CLINICAL DECISION SUPPORT" text spinning in 3D
+around it (CSS keyframes, transform/opacity only), dots + white arrow pill, Skip top right (= finishPre("signin")). The
+glass Sign in pill hides on this screen only. Reduced motion: still ring, no float. Off: `smd_welcome_hero = "0"`
+(or `?wh=0`), default ON. Showcase page: `design/welcome-showcase/` (`npm run welcome:showcase`). Events
+ob2_welcome_view/next/skip. See [[Decisions]] "Welcome screen".
+
 Goal: 2x free-to-paid conversion within 14 days of install among phone-verified accounts, without breaking
 the guardrails in section 9. This is a target, not a forecast.
 

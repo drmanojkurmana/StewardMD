@@ -17,6 +17,9 @@
  */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
   var VER = "neo3-ui5";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
