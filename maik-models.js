@@ -367,6 +367,7 @@
       draft: DRAFT_GEMMA3,
       tier: 1,
       own: true,
+      outline: true,   // named headings after the question (maik-local.js outlineFor)
       note: "StewardMD's newest 4B fine-tune, trained to answer from the guide book. Text only. Checked against the Knowledge Base. Testing build.",
       guide: {
         speed: 3, medical: 3, general: 1,

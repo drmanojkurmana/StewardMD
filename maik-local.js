@@ -712,7 +712,7 @@
    * (the topic-bleed bug that made history opt-in stays fixed); "Side effects of linagliptin" after a
    * linagliptin answer, "tell me the exact definition", and a correction that names a different drug
    * ("wrong, it's nitrofurantoin") all carry the previous turns. */
-  var REFER = /^(it|its|it's|that|this|those|these|them|they|same|above|earlier|previous|previously|said|told|mentioned|answer|wrong|incorrect|correct|right|actually|instead|rather|no|not|isnt|isn't|wasnt|wasn't|exact|exactly|definition|define|defined|explain|elaborate|detail|details|detailed|meaning|mean|means|clarify|example|examples|summary|summarise|summarize|brief|briefly|again|repeat|simpler|simple|short|shorter|longer|list|name|names|criteria|classification|classify|types|type|stages|stage|staging|grading|grade|causes|cause|etiology|aetiology|workup|investigations|investigation|tests|test|diagnosis|diagnose|differential|management|treatment|treat|therapy|regimen|drugs|drug|medication|medications|medicine|medicines|first|second|line|options|option|next|step|steps|approach|guideline|guidelines|evidence|source|sources|reference|patient|patients|should|would|could|can|be|do|does|did|was|were|yes|which|one|ones|each|every|all|only|just|now|still|too|much|many|long|when|where|who|whom|whose|mandatory|indicated|indication|indications|recommended|required|needed|necessary|eligible|candidates|candidate|contraindicated)$/;
+  var REFER = /^(it|its|it's|that|this|those|these|them|they|same|above|earlier|previous|previously|said|told|mentioned|answer|wrong|incorrect|correct|right|actually|instead|rather|no|not|isnt|isn't|wasnt|wasn't|exact|exactly|definition|define|defined|explain|elaborate|detail|details|detailed|meaning|mean|means|clarify|example|examples|summary|summarise|summarize|brief|briefly|again|repeat|simpler|simple|short|shorter|longer|list|name|names|criteria|classification|classify|types|type|stages|stage|staging|grading|grade|causes|cause|etiology|aetiology|workup|investigations|investigation|tests|test|diagnosis|diagnose|differential|management|treatment|treat|therapy|regimen|drugs|drug|medication|medications|medicine|medicines|first|second|line|options|option|next|step|steps|approach|guideline|guidelines|evidence|source|sources|reference|patient|patients|should|would|could|can|be|do|does|did|was|were|yes|which|one|ones|each|every|all|only|just|now|still|too|much|many|long|when|where|who|whom|whose|mandatory|indicated|indication|indications|recommended|required|needed|necessary|eligible|candidates|candidate|contraindicated|choice|improve|improves|improving|improved|respond|responds|responding|response|fail|fails|failed|failing|refractory|worse|worsens|worsening|deteriorates|deteriorating|persists|persistent|start|starting|started|begin|stop|stopping|stopped|add|adding|hold|switch|switching|change|escalate|taper|continue|allergic|allergy|intolerant|prepare|preparing|preparation|giving|better|target|targets|goal|goals|after|before|during|without|available|unavailable|work|works|working)$/;   // how the patient is doing, what to do with the drug: "if not improving" after asthma was answered about amoxicillin (iPhone 2026-12-16)
   var CORRECTION = /\b(?:wrong|incorrect|not right|actually|instead|should be|isn'?t it|you said|i think it'?s|drug of choice|first[- ]line is)\b|^\s*no\b/i;
   function subjectTokens(q) {
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z0-9'\s-]/g, " ").split(/\s+/).filter(Boolean), out = [];
@@ -732,9 +732,18 @@
     return out;
   }
   /** Does `q` continue the conversation in `hist`? See the note above. */
+  // "indetail", "detials": typed on the phone after nasopharyngeal carcinoma, counted as a new subject, so the history was dropped and
+  // the model invented a painkiller (2026-12-16). Same rule as maikDeslang() in home.js.
+  function unglue(q) {
+    return String(q == null ? "" : q).replace(/\b(in|more|about|explain)(details?|depth|brief)\b/gi, "$1 $2").replace(/\b(?:detials?|deatils?|detalis?|detaile|detal)\b/gi, "detail");
+  }
+  // "about it", "treat them": the object is in the previous turn, whatever else is misspelt around it.
+  var POINTS_AT = /\b(?:about|explain|treat|manage|diagnose|prevent|describe|elaborate)\s+(?:it|them)\b/i;
   function continues(q, hist) {
+    q = unglue(q);
     hist = histTurns(hist);
     if (!hist.length) return false;
+    if (POINTS_AT.test(q)) return true;
     if (isFollowUp(q)) return true;
     var subj = subjectTokens(q);
     if (!subj.length) return true;
@@ -817,6 +826,19 @@
      */
     if (packId && noThinkPack(packId)) L.push("/no_think");
     return { history: H.length ? H.join("\n") + "\n" : "", question: L.join("\n") };
+  }
+  /* SECTIONS (owner 2026-12-16: "why doesn't it answer like ChatGPT"). Clinical Kompact V1 ignores layout rules in its system prompt (its last
+   * training rounds were multiple choice) but follows named headings placed right after the question: the same asthma question went from one
+   * 35-word block to four headings. ONLY with book passages: asked to write long from memory it invented "insulin 10 U/kg" and "10 L saline"
+   * for hyperkalaemia, and without passages there is no claim check to catch that. */
+  function outlineFor(q, packId, opts) {
+    q = String(q || "");
+    var pk = (models() && models().PACKS[packId]) || {};
+    if (!pk.outline || (opts && (opts.systemOverride || opts.mode || opts.depth === "brief")) || VALUE_Q.test(q)) return "";
+    if (/\b(?:dos(?:e|es|age|ing)|how much|duration|how long|when to|what if|if not|which|contraindicat\w*|drug of choice|allerg\w*|side effects?)\b/i.test(q) && !/\bcovering:/.test(q)) return "\n\nAnswer exactly that, in 2 to 5 short bullet points.";
+    if (/\b(?:difference|compare|versus|vs)\b/i.test(q)) return "\n\nAnswer as a Markdown table with one row per feature.";
+    var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
+    return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Leave out a heading the reference material says nothing about.";
   }
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
@@ -1084,6 +1106,21 @@
     }).filter(function (ln) { return ln !== null; }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
     return { text: out, dropped: dropped };
   }
+  // "Per standard international guidelines, ..." names no guideline: it is a habit from training (a fifth of its rows opened that way), not a
+  // source. Cut on screen and in the answer (owner 2026-12-16: "why this as per international guidelines text always").
+  function dropOpener(s) {
+    return String(s || "").replace(/(^|\n|[.!?]\s+)(\s*(?:[-*•]\s+)?)(?:as\s+)?per\s+(?:the\s+)?(?:current\s+|standard\s+|international\s+|established\s+|clinical\s+){1,3}guidelines?,\s*([a-z]?)/gi, function (m, a, b, c) { return a + b + c.toUpperCase(); });
+  }
+  /* LINE BREAKS (owner 2026-12-16: "like a single paragraph"). The multiple-choice training rounds taught the 4B to write one block and it
+   * ignores the layout rules in its prompt. An answer that came back as one block of four or more sentences is set as a lead sentence plus
+   * bullets. Words, figures and citations are untouched; an answer that already has line breaks is left alone. */
+  function breakUp(s) {
+    s = String(s || "");
+    if (/\n/.test(s.trim())) return s;
+    var parts = s.trim().replace(/((?:[a-z]{3}|\d|[%)\]*]|\b(?:mg|ml|kg|g|iv|im|IV|IM))[.!?](?:\s*\[\d+(?:,\s*\d+)*\])*)\s+(?=[A-Z])/g, "$1\n").split("\n");
+    if (parts.length < 4) return s;
+    return parts[0] + "\n\n" + parts.slice(1).map(function (x) { return "- " + x; }).join("\n");
+  }
   function dropAttribution(s) {
     return String(s || "").replace(/(^|\n)(\s*(?:[-*•]\s+)?)Per [^,\n]{3,90},\s*([a-z]?)/g, function (m, a, b, c) {
       return a + b + (c ? c.toUpperCase() : "");
@@ -1092,6 +1129,9 @@
   // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
+  var DOSE_FIG = /\d\s*(?:\*\*)?\s*(?:mg|mcg|µg|g|ml|iu|units?|mmol|meq|u)\b/i;
+  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the offline book. Confirm every dose before treating.";
+  var DOSE_BOOK_OFF = "Doses here were not checked: the offline book is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose before treating.";
   var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in your offline book, so it is not shown. Check the Knowledge Base page before treating.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
@@ -1993,7 +2033,8 @@
         // tokens on every turn of a thread, so the engine can keep its KV and prefill only the rest.
         var parts = buildPromptParts(pkg, packId) || { history: "", question: prompt };
         prompt = parts.history + "Reference material from the StewardMD Knowledge Base:\n" + grounding.evidenceText +
-          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question;
+          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question
+          + outlineFor(pkg && pkg.question, packId, opts);
       }
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
@@ -2034,6 +2075,7 @@
       // Settled lines lose any talk about the reference material; the line still being written waits.
       var _mtSrc = null, _mtOut = "";
       function liveScrub(s) {
+        s = breakUp(dropOpener(s));
         var cut = s.lastIndexOf("\n");
         if (cut < 0) return s;
         var done = s.slice(0, cut);
@@ -2227,7 +2269,7 @@
             _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
           return { error: EMPTY_ANSWER };
         }
-        text = clean;
+        text = breakUp(dropOpener(clean));
         // RAG safety net: every number/drug the answer states must be backed by the retrieved
         // book text or the question itself. A doctor-supplied figure ("glucose 32 mg/dL") is not
         // a hallucination; anything else the model adds without support is exactly the failure
@@ -2314,6 +2356,14 @@
         // A regenerate that ended up with no passages is never presented as checked (T57). With the
         // evidence carried through opts._grounding this cannot happen today; it stays as the net.
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
+        // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
+        // asthma (the usual dose is 2 g), and no warning (2026-12-16).
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text)) {
+          if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
+            var _free = stripDoseLines(text);
+            text = (_free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" : "") + DOSE_LEFT_OUT;
+          } else text += "\n\n" + (ragLinkedPref() ? DOSE_NO_BOOK : DOSE_BOOK_OFF);
+        }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
         // value the book never states): the model answered from its own knowledge, so say so.
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
@@ -4184,7 +4234,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
