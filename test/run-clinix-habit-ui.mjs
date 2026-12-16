@@ -143,10 +143,14 @@ try {
     });
     const wk = card.querySelector('.cxh-week').getBoundingClientRect(), sk = card.querySelector('.cxh-streak').getBoundingClientRect();
     if (wk.top < sk.bottom - 2 && wk.left < sk.right) bad.push('streak and week dots overlap');
-    const prev = card.previousElementSibling, next = card.nextElementSibling;
+    const prev = card.parentElement.previousElementSibling, next = card.parentElement.nextElementSibling;
     if (prev && prev.getBoundingClientRect().bottom > c.top + 1) bad.push('overlaps the block above');
     if (next && next.getBoundingClientRect().top < c.bottom - 1) bad.push('overlaps the block below');
-    return { bad, h: Math.round(c.height) };
+    const pr = plan ? plan.getBoundingClientRect() : c;
+    const info = 'card ' + Math.round(c.left) + '..' + Math.round(c.right) + ' of ' + vw + ', h ' + Math.round(c.height) +
+      ', plan box gaps L' + Math.round(pr.left - c.left) + ' R' + Math.round(c.right - pr.right) + ' B' + Math.round(c.bottom - pr.bottom) +
+      ', pad ' + cs.padding + ', streak "' + card.querySelector('.cxh-streak').textContent.trim() + '"';
+    return { bad, h: Math.round(c.height), info };
   })()`;
   for (const [w, h, label] of [[320, 640, "small phone"], [390, 844, "phone"], [430, 932, "large phone"], [820, 1180, "iPad"]]) {
     for (const dark of [false, true]) {
@@ -156,6 +160,7 @@ try {
       await ev("(document.querySelector('#clinixRoot .cxh-today').scrollIntoView({ block: 'center' }), true)");
       await sleep(250);
       const g = await ev(GEO);
+      if (g && g.info) console.log("   " + g.info);
       ok(g && g.bad && g.bad.length === 0, `Today card lays out cleanly: ${label} ${w}px, ${dark ? "dark" : "light"}` + (g && g.bad && g.bad.length ? " -> " + g.bad.join("; ") : g && g.err ? " -> " + g.err : ""));
       try {
         const shot = await call("Page.captureScreenshot", { format: "png" });
