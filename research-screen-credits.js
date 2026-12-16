@@ -164,7 +164,7 @@
     h.push('<div class="rmd-kpi-card rmd-kpi-highlight">');
     h.push('<span class="rmd-kpi-lbl">Balance</span>');
     h.push('<span class="rmd-kpi-val" id="rmdBalanceVal">' + fmtMicroUsd(st.balanceMicroUsd) + '</span>');
-    h.push('<span class="rmd-kpi-sub">*Conditions apply (MaiK Tokens only)</span>');
+    h.push('<span class="rmd-kpi-sub">MaiK Tokens only*</span>');
     h.push('</div></div>');
     h.push('</div>');
 
@@ -193,12 +193,12 @@
       h.push('<div style="flex:1">');
       var packTok = Number(pack.tokens || 0);
       h.push('<div class="rmd-row-title">' + esc(cleanPackLabel(pack.label, packTok)) + '</div>');
-      h.push('<div class="rmd-row-meta">' + esc(packTok.toLocaleString("en-IN")) + ' MaiK Tokens* (*Conditions apply)</div>');
+      h.push('<div class="rmd-row-meta">' + esc(packTok.toLocaleString("en-IN")) + ' MaiK Tokens*</div>');
       h.push('</div></div></label>');
     }
     h.push('</div>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="buy-credits"' + (st.busy ? " disabled" : "") + '>Buy Credits</button>');
-    h.push('<p class="rmd-muted" style="margin-top:10px;font-size:12.5px;">*Conditions apply: MaiK Token estimates are indicative only. Actual consumption can sometimes be 10x to 100x higher depending on input complexity, verification passes, automatic retries, and upstream AI model behaviour not controlled by MaiKnowledge LLP. See Terms of Use.</p>');
+    h.push('<p class="rmd-muted" style="margin-top:10px;font-size:12.5px;">Note: MaiK Token estimates shown are indicative only and may be falsely high or low depending on input complexity, verification passes, retries, and upstream AI model behaviour. See footer conditions and Terms of Use.</p>');
     h.push('</div>');
 
     h.push('</div></div>');
@@ -241,7 +241,7 @@
     h.push('<p class="rmd-muted">Deterministic accounting from token usage logs and ledger settlement records.</p>');
 
     h.push('<div class="rmd-kpi-grid">');
-    h.push('<div class="rmd-kpi-card"><span class="rmd-kpi-lbl">Total Charged</span><span class="rmd-kpi-val" id="rmdTotalChargedVal">' + fmtMicroUsd(rep.totalChargedMicroUsd) + '</span><span class="rmd-kpi-sub">*Conditions apply</span></div>');
+    h.push('<div class="rmd-kpi-card"><span class="rmd-kpi-lbl">Total Charged</span><span class="rmd-kpi-val" id="rmdTotalChargedVal">' + fmtMicroUsd(rep.totalChargedMicroUsd) + '</span><span class="rmd-kpi-sub">MaiK Tokens*</span></div>');
     h.push('<div class="rmd-kpi-card"><span class="rmd-kpi-lbl">AI Calls</span><span class="rmd-kpi-val">' + (rep.ai ? rep.ai.calls : 0) + '</span><span class="rmd-kpi-sub">calls</span></div>');
     h.push('<div class="rmd-kpi-card"><span class="rmd-kpi-lbl">Tokens In</span><span class="rmd-kpi-val">' + (rep.ai ? rep.ai.tokensIn.toLocaleString() : "0") + '</span><span class="rmd-kpi-sub">prompt tokens</span></div>');
     h.push('<div class="rmd-kpi-card"><span class="rmd-kpi-lbl">Tokens Out</span><span class="rmd-kpi-val">' + (rep.ai ? rep.ai.tokensOut.toLocaleString() : "0") + '</span><span class="rmd-kpi-sub">completion tokens</span></div>');

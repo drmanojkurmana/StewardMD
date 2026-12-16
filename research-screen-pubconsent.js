@@ -1478,7 +1478,7 @@
 
       h.push('<div class="rmd-consent-saved-view">');
       h.push('<div class="rmd-consent-saved-head">');
-      h.push("<h3>Consent Document (" + esc(sLangName) + ")</h3>");
+      h.push("<h3>Consent document (" + esc(sLangName) + ")</h3>");
       h.push('<div class="rmd-consent-saved-actions">');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
@@ -1503,7 +1503,7 @@
         h.push("</div>");
       } else {
         h.push('<div class="rmd-consent-selected-block" id="rmd-pubconsent-selected-block" lang="en" dir="ltr">');
-        h.push("<h4>English Version</h4>");
+        h.push("<h4>English version</h4>");
         h.push('<div class="rmd-consent-preview rmd-consent-rich-view" id="rmd_pubconsent_english_preview" lang="en" dir="ltr">' + engSavedHtml + "</div>");
         h.push("</div>");
       }
@@ -1528,7 +1528,7 @@
       h.push("<h4>Ask MaiK to draft consent</h4>");
       h.push('<p class="rmd-ai-cost" data-rmd-cost-task="publication_consent" data-rmd-cost-free="' + (pcIsFree ? "1" : "0") + '">' + esc(pcCostTxt) + '</p>');
       if (!pcIsFree && SMD.pricing && SMD.pricing.ensureLoaded) SMD.pricing.ensureLoaded();
-      h.push('<div><label class="rmd-pc-field-label" for="rmd-maik-lang">Language:</label>');
+      h.push('<div><label class="rmd-pc-field-label" for="rmd-maik-lang">Language</label>');
       h.push('<select id="rmd-maik-lang" class="rmd-select">' + langOptionsHtml(initLangCode) + "</select></div>");
 
       h.push('<div><label class="rmd-pc-check-label">');
@@ -1551,7 +1551,7 @@
       h.push("</div>");
 
       h.push('<div id="rmd-maik-english-container">');
-      h.push('<label class="rmd-pc-field-label" id="rmd-maik-english-label" for="rmd-maik-english">Consent Document:</label>');
+      h.push('<label class="rmd-pc-field-label" id="rmd-maik-english-label" for="rmd-maik-english">Consent document</label>');
       h.push('<div id="rmd-maik-english-host"></div>');
       h.push("</div>");
 
@@ -1561,7 +1561,7 @@
       // 2. Do-it-myself / Edit Section
       h.push('<div id="rmd-manual-consent-panel" class="rmd-card-sub"' + (editing ? "" : ' style="display:none;"') + ">");
       h.push("<h4>" + (editing ? "Edit consent document" : "Write consent document") + "</h4>");
-      h.push('<div><label class="rmd-pc-field-label" for="rmd-manual-lang">Language:</label>');
+      h.push('<div><label class="rmd-pc-field-label" for="rmd-manual-lang">Language</label>');
       h.push('<select id="rmd-manual-lang" class="rmd-select">' + langOptionsHtml(initLangCode) + "</select></div>");
 
       h.push('<div id="rmd-manual-local-container" style="display:none;">');
@@ -1745,7 +1745,7 @@
       } else {
         localContainer.style.display = "none";
         if (engLabel) {
-          engLabel.textContent = (prefix === "maik") ? "Consent Document:" : "English Consent Form:";
+          engLabel.textContent = (prefix === "maik") ? "Consent document" : "English consent form";
         }
       }
     }
@@ -1925,7 +1925,7 @@
             }
             if (statusEl) {
               var pcChg = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "* (*Conditions apply).")) : "";
+              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "*.")) : "";
               statusEl.innerHTML = '<span class="rmd-pc-status-info">Draft loaded below. Review or format it, then tap Save consent.' + esc(pcChgStr) + '</span>';
             }
           } else {

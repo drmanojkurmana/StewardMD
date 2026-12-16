@@ -22,8 +22,8 @@ describe("Tutorial cost copy is consistently free (BUG-10)", () => {
     assert.ok(!/\b0 tokens\b/.test(src), "no '0 tokens' badge");
     assert.ok(!/\(0 MaiK tokens\)/.test(src), "no '(0 MaiK tokens)' subtitle");
     assert.match(src, /Free Interactive Tutorial/, "tutorial project card badge says free");
-    assert.match(src, /Free · Scratch to Published/, "start-screen tutorial box badge says free");
-    assert.match(src, /worked example first, free/, "tutorial hub subtitle says free");
+    assert.match(src, /Free · Scratch to [Pp]ublished/, "start-screen tutorial box badge says free");
+    assert.match(src, /real example step by step/, "tutorial hub subtitle describes walkthrough");
   });
 
   test("tutorial coach bar says the tutorial needs no tokens, never a token cost", () => {

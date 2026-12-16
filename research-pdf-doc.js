@@ -54,7 +54,11 @@
     if (typeof txt.normalize === "function") {
       txt = txt.normalize("NFKD").replace(/[\u0300-\u036F]/g, "");
     }
-    return txt.replace(/[^\x20-\x7E\n]/g, " ");
+    txt = txt
+      .replace(/\s*\+\/-\s*/g, " \u00B1 ")
+      .replace(/\bm2\b/g, "m\u00B2")
+      .replace(/\bkg\/m2\b/g, "kg/m\u00B2");
+    return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\n]/g, " ");
   }
 
   function stripMdBold(s) {
@@ -68,7 +72,12 @@
     return asciiSafe(s)
       .replace(/\\/g, "\\\\")
       .replace(/\(/g, "\\(")
-      .replace(/\)/g, "\\)");
+      .replace(/\)/g, "\\)")
+      .replace(/\u00B0/g, "\\260")
+      .replace(/\u00B1/g, "\\261")
+      .replace(/\u00B2/g, "\\262")
+      .replace(/\u00B5/g, "\\265")
+      .replace(/\u00D7/g, "\\327");
   }
 
   /* Approximate average character width in Helvetica (points) for wrapping. */
@@ -278,36 +287,77 @@
     return weights.map(function (wt) { return (wt / sumW) * totalW; });
   }
 
+  function toRoman(num) {
+    var n = Math.floor(Number(num) || 0);
+    if (n <= 0) return "";
+    var vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+    var syms = ["m", "cm", "d", "cd", "c", "xc", "l", "xl", "x", "ix", "v", "iv", "i"];
+    var out = "";
+    for (var i = 0; i < vals.length; i++) {
+      while (n >= vals[i]) { out += syms[i]; n -= vals[i]; }
+    }
+    return out;
+  }
+
   function buildPdfBytes(title, sections, extras) {
     extras = extras || {};
+    var acStyle = (extras.academicStyle && typeof extras.academicStyle === "object") ? extras.academicStyle : {};
+    var useTimes = acStyle.fontFamily === "times";
     var pageW = 595.28;
-    var marginL = 54;
-    var marginR = 54;
-    var topY = 780;
-    var bottomY = 58;
+    var marginL = Number(acStyle.marginLeftPt) >= 36 ? Number(acStyle.marginLeftPt) : 54;
+    var marginR = Number(acStyle.marginRightPt) >= 36 ? Number(acStyle.marginRightPt) : 54;
+    var topY = Number(acStyle.marginTopPt) >= 36 ? Math.max(660, 841.89 - Number(acStyle.marginTopPt)) : 780;
+    var bottomY = Number(acStyle.marginBottomPt) >= 36 ? Math.max(48, Math.min(120, Number(acStyle.marginBottomPt))) : 58;
     var contentW = pageW - marginL - marginR;
+    var bodySizePt = Number(acStyle.bodySizePt || acStyle.bodyFontSizePt) >= 9 ? Number(acStyle.bodySizePt || acStyle.bodyFontSizePt) : (useTimes ? 11.5 : 11);
+    var bodyLineMult = Number(acStyle.lineSpacing) >= 1.0 && Number(acStyle.lineSpacing) <= 2.5 ? Number(acStyle.lineSpacing) : 1.44;
+
+    function fontId(isBold, isItalic, forceTimes) {
+      var tm = (forceTimes != null) ? !!forceTimes : useTimes;
+      if (tm) return (isBold && isItalic) ? "F8" : (isBold ? "F6" : (isItalic ? "F7" : "F5"));
+      return (isBold && isItalic) ? "F4" : (isBold ? "F2" : (isItalic ? "F3" : "F1"));
+    }
 
     var pages = [];
     var pageImgRefs = [];
+    var pageMeta = [];
     var curOps = [];
     var curImgs = {};
+    var curPageMeta = { isCover: false, isFrontMatter: false, drawDoubleBorder: !!acStyle.doubleBorder, drawBorder: !!acStyle.pageBorder };
     var y = topY;
 
     var imgObjs = [];
     var imgCounter = 0;
 
-    function newPage() {
+    function extendObj(dst, src) {
+      var out = {};
+      var k;
+      if (dst) for (k in dst) if (Object.prototype.hasOwnProperty.call(dst, k)) out[k] = dst[k];
+      if (src) for (k in src) if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k];
+      return out;
+    }
+
+    function newPage(nextMeta) {
       if (curOps.length) {
         pages.push(curOps);
         pageImgRefs.push(curImgs);
+        pageMeta.push(curPageMeta);
       }
       curOps = [];
       curImgs = {};
+      curPageMeta = extendObj({
+        isCover: false,
+        isFrontMatter: false,
+        drawDoubleBorder: !!acStyle.doubleBorder,
+        drawBorder: !!acStyle.pageBorder
+      }, nextMeta || {});
       y = topY;
     }
 
     function ensureSpace(needPt) {
-      if (y - needPt < bottomY) newPage();
+      if (y - needPt < bottomY) {
+        newPage({ isCover: false, isFrontMatter: curPageMeta.isFrontMatter });
+      }
     }
 
     function drawText(x, yPos, txt, fontKey, size, r, g, b) {
@@ -315,12 +365,25 @@
       curOps.push("BT /" + fontKey + " " + size + " Tf " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td (" + pdfEsc(txt) + ") Tj ET");
     }
 
+    function drawCenteredLines(text, yPos, size, fKey, widthLim, stepPt, r, g, b, isBold) {
+      var effW = widthLim * 0.86;
+      var lines = wrapLines(text, effW, size, !!isBold);
+      var yy = yPos;
+      for (var i = 0; i < lines.length; i++) {
+        var lw = estWidthPt(lines[i], size, !!isBold);
+        var cx = Math.max(marginL, (pageW - lw) / 2);
+        drawText(cx, yy, lines[i], fKey, size, r, g, b);
+        yy -= stepPt;
+      }
+      return yy;
+    }
+
     function drawStyledLine(x, yPos, runs, size, r, g, b) {
       var col = (r != null) ? (r.toFixed(2) + " " + g.toFixed(2) + " " + b.toFixed(2) + " rg ") : "0.12 0.16 0.23 rg ";
       var cmds = ["BT " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td"];
       for (var i = 0; i < runs.length; i++) {
         var run = runs[i];
-        var fk = (run.bold && run.italic) ? "F4" : (run.bold ? "F2" : (run.italic ? "F3" : "F1"));
+        var fk = fontId(run.bold, run.italic);
         cmds.push("/" + fk + " " + size + " Tf (" + pdfEsc(run.text) + ") Tj");
       }
       cmds.push("ET");
@@ -345,77 +408,176 @@
     // Optional Academic Cover Page (for PG Thesis Protocols, Theses, Full Reports)
     if (extras.coverPage && typeof extras.coverPage === "object") {
       var cp = extras.coverPage;
-      // Top institutional accent bar
-      drawRect(0, 826, pageW, 16, "0.118 0.251 0.686", null);
-      drawRect(0, 822, pageW, 4, "0.016 0.357 0.263", null);
-      y = 776;
-      if (cp.category) {
-        drawText(marginL, y, String(cp.category).toUpperCase(), "F2", 9.5, 0.118, 0.251, 0.686);
-        y -= 20;
-      }
-      var cpTitleLines = wrapLines(cp.title || titleText, contentW, 18, true);
-      for (var ctl = 0; ctl < cpTitleLines.length; ctl++) {
-        drawText(marginL, y, cpTitleLines[ctl], "F2", 18, 0.067, 0.110, 0.267);
-        y -= 24;
-      }
-      if (cp.subtitle || extras.subtitle) {
-        var cpSubLines = wrapLines(cp.subtitle || extras.subtitle, contentW, 10.5, false);
-        for (var csl = 0; csl < cpSubLines.length; csl++) {
-          drawText(marginL, y, cpSubLines[csl], "F3", 10.5, 0.30, 0.35, 0.43);
-          y -= 15;
+      var cpStyle = cp.style || "modern_card";
+      if (cpStyle !== "modern_card") {
+        curPageMeta = {
+          isCover: true,
+          isFrontMatter: false,
+          drawDoubleBorder: !!cp.doubleBorder,
+          drawBorder: !!cp.doubleBorder || !!acStyle.pageBorder
+        };
+        var covW = pageW - 144;
+        var fB = fontId(true, false, true);
+        var fI = fontId(false, true, true);
+        var fR = fontId(false, false, true);
+        var cy = 748;
+        var quotedTitle = "\"" + String(cp.title || titleText).replace(/^"+|"+$/g, "").toUpperCase() + "\"";
+        cy = drawCenteredLines(quotedTitle, cy, 13.5, fB, covW, 18.5, 0.05, 0.05, 0.05, true);
+        cy -= 8;
+
+        function placeCenteredLogo(logoObj, maxW, maxH, scalePct) {
+          if (!logoObj || !logoObj.jpegBytes || !logoObj.jpegBytes.length) return;
+          var pct = Math.max(50, Math.min(200, Number(scalePct) || 115)) / 100;
+          var effW = maxW * pct;
+          var effH = maxH * pct;
+          var lw0 = Number(logoObj.width) || 120;
+          var lh0 = Number(logoObj.height) || 120;
+          var sc = Math.min(effW / lw0, effH / lh0);
+          var dw = Math.max(24, lw0 * sc);
+          var dh = Math.max(24, lh0 * sc);
+          var lx = (pageW - dw) / 2;
+          var ly = cy - dh;
+          imgCounter++;
+          var lName = "Im" + imgCounter;
+          imgObjs.push({ name: lName, width: Math.round(lw0), height: Math.round(lh0), jpegBytes: logoObj.jpegBytes });
+          curImgs[lName] = true;
+          curOps.push("q " + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + lx.toFixed(2) + " " + ly.toFixed(2) + " cm /" + lName + " Do Q");
+          cy = ly - 16;
         }
-      }
-      y -= 8;
-      curOps.push("1.2 w 0.118 0.251 0.686 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
-      y -= 18;
-      var cpFields = Array.isArray(cp.fields) ? cp.fields : [];
-      if (cpFields.length) {
-        var cardRows = [];
-        var totalCardH = 14;
-        for (var cfi = 0; cfi < cpFields.length; cfi++) {
-          var cf = cpFields[cfi];
-          if (!cf || !cf.value) continue;
-          var cfValLines = wrapLines(String(cf.value), contentW - 150, 9.8, false);
-          if (!cfValLines.length) cfValLines = ["-"];
-          var rowH = Math.max(16, cfValLines.length * 13.5 + 4);
-          cardRows.push({ label: String(cf.label || ""), lines: cfValLines, h: rowH });
-          totalCardH += rowH;
+
+        placeCenteredLogo(cp.universityLogo, 96, 82, cp.universityLogoScale);
+        if (!cp.universityLogo) cy -= 8;
+
+        if (cp.docHeading) {
+          cy = drawCenteredLines(cp.docHeading, cy, 12.5, fB, covW, 17, 0.05, 0.05, 0.05, true);
+          cy -= 4;
         }
-        if (cardRows.length) {
-          drawRect(marginL, y - totalCardH + 12, contentW, totalCardH, "0.972 0.978 0.992", "0.84 0.87 0.93");
-          drawRect(marginL, y - totalCardH + 12, 3, totalCardH, "0.118 0.251 0.686", null);
-          y -= 6;
-          for (var cri = 0; cri < cardRows.length; cri++) {
-            var cr = cardRows[cri];
-            drawText(marginL + 12, y, cr.label, "F2", 9.5, 0.067, 0.110, 0.267);
-            for (var cln = 0; cln < cr.lines.length; cln++) {
-              drawText(marginL + 138, y - cln * 13.5, cr.lines[cln], "F1", 9.8, 0.15, 0.20, 0.28);
-            }
-            y -= cr.h;
+        if (cp.submittedVerb) {
+          cy = drawCenteredLines(cp.submittedVerb, cy, 11, fI, covW, 15, 0.15, 0.15, 0.15, false);
+        }
+        var uFull = (cp.universityName || "") + (cp.universityCity ? (", " + cp.universityCity) : "");
+        if (uFull) {
+          cy = drawCenteredLines(uFull.toUpperCase(), cy, 12.5, fB, covW, 17, 0.05, 0.05, 0.05, true);
+          cy -= 8;
+        }
+        if (cp.fulfillmentLine) {
+          cy = drawCenteredLines(cp.fulfillmentLine, cy, 10.5, fI, covW, 14.5, 0.15, 0.15, 0.15, false);
+          cy -= 2;
+        }
+        if (cp.degreeLine) {
+          cy = drawCenteredLines(cp.degreeLine, cy, 12, fB, covW, 16, 0.05, 0.05, 0.05, true);
+          cy -= 12;
+        }
+        if (cp.candidate) {
+          cy = drawCenteredLines("By", cy, 10.5, fI, covW, 14, 0.15, 0.15, 0.15, false);
+          cy = drawCenteredLines(cp.candidate.toUpperCase(), cy, 12.5, fB, covW, 16, 0.05, 0.05, 0.05, true);
+        }
+        if (cp.regNo) {
+          cy = drawCenteredLines("Registration No.: " + cp.regNo, cy, 10.5, fR, covW, 14, 0.15, 0.15, 0.15, false);
+        }
+        if (cp.dateOfJoining) {
+          cy = drawCenteredLines("Date of Joining: " + cp.dateOfJoining, cy, 10, fR, covW, 13.5, 0.15, 0.15, 0.15, false);
+        }
+        cy -= 12;
+        if (cp.guide) {
+          cy = drawCenteredLines("Under the Guidance of", cy, 10.5, fI, covW, 14, 0.15, 0.15, 0.15, false);
+          cy = drawCenteredLines(cp.guide, cy, 11.5, fB, covW, 15.5, 0.05, 0.05, 0.05, true);
+        }
+        if (cp.coGuide) {
+          cy = drawCenteredLines("Co-Guide: " + cp.coGuide, cy, 10.5, fR, covW, 14.5, 0.10, 0.10, 0.10, false);
+        }
+        cy -= 10;
+        if (cpStyle === "dual_logo_bordered" || cpStyle === "nbems_dual") {
+          placeCenteredLogo(cp.collegeLogo, 96, 72, cp.collegeLogoScale);
+        }
+        var footY = Math.min(cy, 170);
+        if (footY < 105) footY = 105;
+        cy = footY;
+        if (cp.department) {
+          cy = drawCenteredLines(cp.department.toUpperCase(), cy, 11, fB, covW, 15, 0.05, 0.05, 0.05, true);
+        }
+        if (cp.institution) {
+          cy = drawCenteredLines(cp.institution.toUpperCase() + (cp.place ? (", " + cp.place.toUpperCase()) : ""), cy, 11, fB, covW, 15, 0.05, 0.05, 0.05, true);
+        }
+        if (cp.session) {
+          cy -= 4;
+          drawCenteredLines(cp.session, cy, 11.5, fB, covW, 15, 0.05, 0.05, 0.05, true);
+        }
+        newPage({ isCover: false, isFrontMatter: !!(secs && secs[0] && secs[0].isFrontMatter) });
+      } else {
+        curPageMeta = { isCover: true, isFrontMatter: false, drawDoubleBorder: false, drawBorder: false };
+        // Top institutional accent bar (modern_card)
+        drawRect(0, 826, pageW, 16, "0.118 0.251 0.686", null);
+        drawRect(0, 822, pageW, 4, "0.016 0.357 0.263", null);
+        y = 776;
+        if (cp.category) {
+          drawText(marginL, y, String(cp.category).toUpperCase(), fontId(true, false), 9.5, 0.118, 0.251, 0.686);
+          y -= 20;
+        }
+        var cpTitleLines = wrapLines(cp.title || titleText, contentW, 18, true);
+        for (var ctl = 0; ctl < cpTitleLines.length; ctl++) {
+          drawText(marginL, y, cpTitleLines[ctl], fontId(true, false), 18, 0.067, 0.110, 0.267);
+          y -= 24;
+        }
+        if (cp.subtitle || extras.subtitle) {
+          var cpSubLines = wrapLines(cp.subtitle || extras.subtitle, contentW, 10.5, false);
+          for (var csl = 0; csl < cpSubLines.length; csl++) {
+            drawText(marginL, y, cpSubLines[csl], fontId(false, true), 10.5, 0.30, 0.35, 0.43);
+            y -= 15;
           }
-          y -= 16;
         }
-      }
-      var tocList = Array.isArray(cp.toc) ? cp.toc : [];
-      if (tocList.length && y > bottomY + 120) {
-        drawText(marginL, y, "DOCUMENT CONTENTS", "F2", 9.5, 0.118, 0.251, 0.686);
-        y -= 14;
-        var halfCol = Math.ceil(tocList.length / 2);
-        var colW2 = (contentW - 16) / 2;
-        var tocStartY = y;
-        var tocMaxRows = Math.min(halfCol, Math.floor((y - bottomY - 12) / 12.5));
-        for (var ti2 = 0; ti2 < tocList.length; ti2++) {
-          var colIdx = ti2 < halfCol ? 0 : 1;
-          var rowIdx = ti2 < halfCol ? ti2 : (ti2 - halfCol);
-          if (rowIdx >= tocMaxRows) continue;
-          var txPos = marginL + colIdx * (colW2 + 16);
-          var tyPos = tocStartY - rowIdx * 12.5;
-          var tocTxt = asciiSafe(stripMdBold(String(tocList[ti2] || ""))).trim();
-          if (estWidthPt(tocTxt, 8.3, false) > colW2) tocTxt = tocTxt.slice(0, 46) + "...";
-          drawText(txPos, tyPos, tocTxt, "F1", 8.3, 0.22, 0.27, 0.36);
+        y -= 8;
+        curOps.push("1.2 w 0.118 0.251 0.686 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
+        y -= 18;
+        var cpFields = Array.isArray(cp.fields) ? cp.fields : [];
+        if (cpFields.length) {
+          var cardRows = [];
+          var totalCardH = 14;
+          for (var cfi = 0; cfi < cpFields.length; cfi++) {
+            var cf = cpFields[cfi];
+            if (!cf || !cf.value) continue;
+            var cfValLines = wrapLines(String(cf.value), contentW - 150, 9.8, false);
+            if (!cfValLines.length) cfValLines = ["-"];
+            var rowH = Math.max(16, cfValLines.length * 13.5 + 4);
+            cardRows.push({ label: String(cf.label || ""), lines: cfValLines, h: rowH });
+            totalCardH += rowH;
+          }
+          if (cardRows.length) {
+            drawRect(marginL, y - totalCardH + 12, contentW, totalCardH, "0.972 0.978 0.992", "0.84 0.87 0.93");
+            drawRect(marginL, y - totalCardH + 12, 3, totalCardH, "0.118 0.251 0.686", null);
+            y -= 6;
+            for (var cri = 0; cri < cardRows.length; cri++) {
+              var cr = cardRows[cri];
+              drawText(marginL + 12, y, cr.label, fontId(true, false), 9.5, 0.067, 0.110, 0.267);
+              for (var cln = 0; cln < cr.lines.length; cln++) {
+                drawText(marginL + 138, y - cln * 13.5, cr.lines[cln], fontId(false, false), 9.8, 0.15, 0.20, 0.28);
+              }
+              y -= cr.h;
+            }
+            y -= 16;
+          }
         }
+        var tocList = Array.isArray(cp.toc) ? cp.toc : [];
+        if (tocList.length && y > bottomY + 120) {
+          drawText(marginL, y, "DOCUMENT CONTENTS", fontId(true, false), 9.5, 0.118, 0.251, 0.686);
+          y -= 14;
+          var halfCol = Math.ceil(tocList.length / 2);
+          var colW2 = (contentW - 16) / 2;
+          var tocStartY = y;
+          var tocMaxRows = Math.min(halfCol, Math.floor((y - bottomY - 12) / 12.5));
+          for (var ti2 = 0; ti2 < tocList.length; ti2++) {
+            var colIdx = ti2 < halfCol ? 0 : 1;
+            var rowIdx = ti2 < halfCol ? ti2 : (ti2 - halfCol);
+            if (rowIdx >= tocMaxRows) continue;
+            var txPos = marginL + colIdx * (colW2 + 16);
+            var tyPos = tocStartY - rowIdx * 12.5;
+            var tocTxt = asciiSafe(stripMdBold(String(tocList[ti2] || ""))).trim();
+            if (estWidthPt(tocTxt, 8.3, false) > colW2) tocTxt = tocTxt.slice(0, 46) + "...";
+            drawText(txPos, tyPos, tocTxt, fontId(false, false), 8.3, 0.22, 0.27, 0.36);
+          }
+        }
+        newPage({ isCover: false, isFrontMatter: !!(secs && secs[0] && secs[0].isFrontMatter) });
       }
-      newPage();
     } else {
       // Document Title Block
       var titleLines = wrapLines(titleText, contentW, 15, true);
@@ -489,11 +651,23 @@
       y -= 14;
     }
 
-    function addHeading(heading, sizePt, isSubheading) {
-      var sz = sizePt || (isSubheading ? 11.5 : 13.8);
-      var hLines = wrapLines(heading, contentW - (isSubheading ? 0 : 8), sz, true);
+    function addHeading(heading, sizePt, isSubheading, centeredAcademic) {
+      var sz = sizePt || (isSubheading ? 11.5 : (centeredAcademic ? 15.0 : 13.8));
+      var hLines = wrapLines(heading, contentW - ((isSubheading || centeredAcademic) ? 0 : 8), sz, true);
       ensureSpace(hLines.length * (sz + 4.5) + (isSubheading ? 44 : 56));
-      y -= (isSubheading ? 6 : 10);
+      y -= (isSubheading ? 6 : (centeredAcademic ? 14 : 10));
+      if (centeredAcademic && !isSubheading) {
+        var useLeft = acStyle.headingAlign === "left";
+        for (var ci0 = 0; ci0 < hLines.length; ci0++) {
+          var lw0 = estWidthPt(hLines[ci0], sz, true);
+          var hx0 = useLeft ? marginL : Math.max(marginL, marginL + (contentW - lw0) / 2);
+          drawText(hx0, y, hLines[ci0], fontId(true, false), sz, 0.067, 0.110, 0.267);
+          y -= (sz + 5.5);
+        }
+        curOps.push("0.75 w 0.25 0.30 0.38 RG " + marginL.toFixed(2) + " " + (y + 2).toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + (y + 2).toFixed(2) + " l S");
+        y -= 18;
+        return;
+      }
       if (!isSubheading) {
         var barH = hLines.length * (sz + 4) + 2;
         curOps.push("0.118 0.251 0.686 rg " + marginL.toFixed(2) + " " + (y - barH + sz + 1).toFixed(2) + " 2.50 " + barH.toFixed(2) + " re f");
@@ -501,9 +675,9 @@
       var tx = isSubheading ? marginL : (marginL + 8);
       for (var i = 0; i < hLines.length; i++) {
         if (isSubheading) {
-          drawText(tx, y, hLines[i], "F2", sz, 0.118, 0.251, 0.686);
+          drawText(tx, y, hLines[i], fontId(true, false), sz, 0.118, 0.251, 0.686);
         } else {
-          drawText(tx, y, hLines[i], "F2", sz, 0.067, 0.110, 0.267);
+          drawText(tx, y, hLines[i], fontId(true, false), sz, 0.067, 0.110, 0.267);
         }
         y -= (sz + 4.5);
       }
@@ -517,8 +691,9 @@
 
     function addStyledParagraph(text, indentPt, sizePt, extraGapPt) {
       var ix = indentPt || 0;
-      var sz = sizePt || 11;
-      var lineH = sz * 1.44;
+      var isFm = !!curPageMeta.isFrontMatter;
+      var sz = sizePt || (isFm ? Math.max(12.2, bodySizePt) : bodySizePt);
+      var lineH = sz * (isFm ? Math.max(1.72, bodyLineMult) : bodyLineMult);
       var raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return;
       var lines = wrapStyledLine(raw, contentW - ix, sz);
@@ -527,7 +702,7 @@
         drawStyledLine(marginL + ix, y, lines[i], sz, 0.10, 0.14, 0.22);
         y -= lineH;
       }
-      y -= (extraGapPt != null ? extraGapPt : 7);
+      y -= (extraGapPt != null ? extraGapPt : (isFm ? 13 : 7));
     }
 
     var tblCounter = 1;
@@ -556,26 +731,31 @@
       for (var ac = 0; ac < cols; ac++) {
         alignRight.push(isNumericAlignCol(ac, headers[ac], rows));
       }
+      var isFmTbl = !!curPageMeta.isFrontMatter;
+      var tFontSz = isFmTbl ? 9.8 : 8.2;
+      var tLineH = isFmTbl ? 13.5 : 10.5;
+      var tPadH = isFmTbl ? 12 : 6;
+      var tMinRowH = isFmTbl ? 25 : 16;
       function measureRow(cells, isHdr) {
         var wrappedCols = [];
         var maxL = 1;
         for (var c = 0; c < cols; c++) {
           var cw = Math.max(24, (colWidths[c] || (contentW / cols)) - 8);
-          var wl = wrapLines(cells[c] != null ? String(cells[c]) : "", cw, 8.2, isHdr);
+          var wl = wrapLines(cells[c] != null ? String(cells[c]) : "", cw, tFontSz, isHdr);
           if (!wl.length) wl = [""];
           wrappedCols.push(wl);
           if (wl.length > maxL) maxL = wl.length;
         }
-        return { wrappedCols: wrappedCols, rowH: Math.max(16, maxL * 10.5 + 6) };
+        return { wrappedCols: wrappedCols, rowH: Math.max(tMinRowH, maxL * tLineH + tPadH) };
       }
       function drawBooktabsRule(yLine, weightPt, rgbStr) {
         curOps.push(weightPt.toFixed(2) + " w " + rgbStr + " RG " + marginL.toFixed(2) + " " + yLine.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + yLine.toFixed(2) + " l S");
       }
       function drawMeasuredRow(mRow, isHdr, rowIndex) {
-        var boxY = y - mRow.rowH + 10;
+        var boxY = y - mRow.rowH + (isFmTbl ? 13 : 10);
         var fillCol = isHdr ? "0.95 0.96 0.99" : ((rowIndex % 2 === 1) ? "0.985 0.987 0.994" : null);
         if (fillCol) drawRect(marginL, boxY, contentW, mRow.rowH, fillCol, null);
-        if (isHdr) drawBooktabsRule(y + 10, 1.1, "0.07 0.11 0.27");
+        if (isHdr) drawBooktabsRule(y + (isFmTbl ? 13 : 10), 1.1, "0.07 0.11 0.27");
         var cx = marginL;
         for (var c2 = 0; c2 < cols; c2++) {
           var lines = mRow.wrappedCols[c2];
@@ -583,15 +763,15 @@
           for (var l = 0; l < lines.length; l++) {
             var tx2 = cx + 4;
             if (alignRight[c2]) {
-              var lw = estWidthPt(lines[l], 8.2, isHdr);
+              var lw = estWidthPt(lines[l], tFontSz, isHdr);
               if (lw <= cw2 - 10) tx2 = Math.max(cx + 4, cx + cw2 - 5 - lw);
             }
-            drawText(tx2, y - l * 10.5, lines[l], isHdr ? "F2" : "F1", 8.2, 0.07, 0.11, 0.27);
+            drawText(tx2, y - l * tLineH, lines[l], fontId(isHdr, false), tFontSz, 0.07, 0.11, 0.27);
           }
           cx += cw2;
         }
         y -= mRow.rowH;
-        if (isHdr) drawBooktabsRule(y + 10, 0.65, "0.45 0.50 0.60");
+        if (isHdr) drawBooktabsRule(y + (isFmTbl ? 13 : 10), 0.65, "0.45 0.50 0.60");
       }
       var hdrMeasured = headers.length ? measureRow(headers, true) : null;
       var firstRowMeasured = rows.length ? measureRow(rows[0] || [], false) : null;
@@ -638,7 +818,7 @@
           var fnLines = wrapLines(fnTxt, contentW, 8.2, false);
           for (var fli = 0; fli < fnLines.length; fli++) {
             ensureSpace(12);
-            drawText(marginL, y, fnLines[fli], "F3", 8.2, 0.30, 0.35, 0.43);
+            drawText(marginL, y, fnLines[fli], fontId(false, true), 8.2, 0.30, 0.35, 0.43);
             y -= 11;
           }
         }
@@ -749,7 +929,15 @@
     for (var s = 0; s < secs.length; s++) {
       var sec = secs[s];
       if (!sec) continue;
-      if (sec.heading) addHeading(sec.heading, null, !!(sec.level && Number(sec.level) > 1));
+      var secIsSub = !!(sec.level && Number(sec.level) > 1);
+      var secFm = !!sec.isFrontMatter;
+      var wantBreak = !!sec.pageBreakBefore || (!secIsSub && acStyle.sectionPageBreak && (s > 0 || curPageMeta.isFrontMatter !== secFm));
+      if (wantBreak && curOps.length && y < topY - 4) {
+        newPage({ isCover: false, isFrontMatter: secFm });
+      } else if (curOps.length === 0 || y >= topY - 4) {
+        curPageMeta.isFrontMatter = secFm;
+      }
+      if (sec.heading) addHeading(sec.heading, null, secIsSub, useTimes && secFm);
       if (sec.text) addParagraph(sec.text);
       if (sec.table) addTable(sec.table);
     }
@@ -806,10 +994,12 @@
     if (curOps.length) {
       pages.push(curOps);
       pageImgRefs.push(curImgs);
+      pageMeta.push(curPageMeta);
     }
     if (!pages.length) {
       pages.push(["BT /F1 11 Tf 0.1 0.1 0.1 rg 54 780 Td (" + pdfEsc(titleText) + ") Tj ET"]);
       pageImgRefs.push({});
+      pageMeta.push({ isCover: false, isFrontMatter: false });
     }
 
     /* Brand vector logos for every-page footer (matches research.js RMD_MARK_PATHS and index.html sbs-logo-trace). */
@@ -893,36 +1083,70 @@
       return estWidthPt(text, size, bold);
     }
 
-    // Running header (p>=2) and branded footer + "Page X of Y" on EVERY page
+    // Running header (p>=2, body pages) and branded footer + optional borders & Roman/Arabic numbering on EVERY page
     var totalPages = pages.length;
     var shortHdr = titleText.length > 68 ? titleText.slice(0, 65) + "..." : titleText;
+    var useRomanFm = !!acStyle.romanFrontMatter;
+    var frontMatterOrd = 0;
+    var bodyOrd = 0;
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
       var pOps = pages[pIdx];
-      if (pIdx > 0) {
-        pOps.push("BT /F3 8.5 Tf 0.42 0.48 0.56 rg " + marginL + " 812 Td (" + pdfEsc(shortHdr) + ") Tj ET");
+      var pm = pageMeta[pIdx] || {};
+      if (pm.drawBorder || pm.drawDoubleBorder) {
+        if (pm.isCover && pm.drawDoubleBorder) {
+          pOps.push("q 1.6 w 0.10 0.10 0.12 RG 36 48 " + (pageW - 72).toFixed(2) + " " + (841.89 - 84).toFixed(2) + " re S Q");
+          pOps.push("q 0.65 w 0.10 0.10 0.12 RG 41 53 " + (pageW - 82).toFixed(2) + " " + (841.89 - 94).toFixed(2) + " re S Q");
+        } else if (!pm.isCover && pm.drawBorder) {
+          pOps.push("q 0.55 w 0.78 0.81 0.87 RG 40 50 " + (pageW - 80).toFixed(2) + " " + (841.89 - 90).toFixed(2) + " re S Q");
+        }
+      }
+      if (pIdx > 0 && !pm.isCover && !pm.isFrontMatter) {
+        pOps.push("BT /" + fontId(false, true) + " 8.5 Tf 0.42 0.48 0.56 rg " + marginL + " 812 Td (" + pdfEsc(shortHdr) + ") Tj ET");
         pOps.push("q 0.88 0.90 0.94 RG 0.35 w " + marginL + " 805 m " + (pageW - marginR).toFixed(2) + " 805 l S Q");
       }
-      pOps.push("q 0.85 0.88 0.92 RG 0.45 w " + marginL + " 44 m " + (pageW - marginR).toFixed(2) + " 44 l S Q");
-      var fxCur = marginL;
+      if (!pm.isCover) {
+        pOps.push("q 0.85 0.88 0.92 RG 0.45 w " + marginL + " 44 m " + (pageW - marginR).toFixed(2) + " 44 l S Q");
+      }
+      var isSubmissionPdf = !!extras.submissionMode;
+      var wmText = String(extras.watermark || "").trim();
+      if (wmText) {
+        pOps.push("q 0.90 0.91 0.94 rg BT /F2 26 Tf 0.707 0.707 -0.707 0.707 115 240 Tm (" + pdfEsc(wmText) + ") Tj ET Q");
+      }
+      var fxCur = pm.isCover ? 36 : marginL;
       var fSize = 8.0;
       var fyBase = 29.5;
-      var rmdW = drawResearchMdLogo(pOps, fxCur, 28.0, 9.8);
-      fxCur += rmdW + 4.0;
-      fxCur += drawFooterText(pOps, fxCur, fyBase, "Created using", fSize, false, 0.40, 0.45, 0.53) + 3.2;
-      fxCur += drawFooterText(pOps, fxCur, fyBase, "ResearchMD", fSize, true, 0.118, 0.251, 0.686) + 4.5;
-      fxCur += drawFooterText(pOps, fxCur, fyBase, "|  Powered by", fSize, false, 0.40, 0.45, 0.53) + 4.0;
-      var smdW = drawStewardMdLogo(pOps, fxCur, 27.6, 10.5);
-      fxCur += smdW + 3.5;
-      drawFooterText(pOps, fxCur, fyBase, "StewardMD", fSize, true, 0.016, 0.357, 0.263);
-      var ftr = "Page " + (pIdx + 1) + " of " + totalPages;
-      var ftrW = estWidthPt(ftr, 8.2, false);
-      drawFooterText(pOps, pageW - marginR - ftrW, fyBase, ftr, 8.2, false, 0.40, 0.45, 0.53);
+      if (!isSubmissionPdf) {
+        var rmdW = drawResearchMdLogo(pOps, fxCur, 28.0, 9.8);
+        fxCur += rmdW + 4.0;
+        fxCur += drawFooterText(pOps, fxCur, fyBase, "Created using", fSize, false, 0.40, 0.45, 0.53) + 3.2;
+        fxCur += drawFooterText(pOps, fxCur, fyBase, "ResearchMD", fSize, true, 0.118, 0.251, 0.686) + 4.5;
+        fxCur += drawFooterText(pOps, fxCur, fyBase, "|  Powered by", fSize, false, 0.40, 0.45, 0.53) + 4.0;
+        var smdW = drawStewardMdLogo(pOps, fxCur, 27.6, 10.5);
+        fxCur += smdW + 3.5;
+        drawFooterText(pOps, fxCur, fyBase, "StewardMD", fSize, true, 0.016, 0.357, 0.263);
+      }
+      var ftr = "";
+      if (useRomanFm && pm.isCover) {
+        ftr = "";
+      } else if (useRomanFm && pm.isFrontMatter) {
+        frontMatterOrd++;
+        ftr = toRoman(frontMatterOrd);
+      } else if (useRomanFm) {
+        bodyOrd++;
+        ftr = String(bodyOrd);
+      } else {
+        ftr = "Page " + (pIdx + 1) + " of " + totalPages;
+      }
+      if (ftr) {
+        var ftrW = estWidthPt(ftr, 8.5, false);
+        drawFooterText(pOps, pageW - (pm.isCover ? 36 : marginR) - ftrW, fyBase, ftr, 8.5, false, 0.25, 0.30, 0.38);
+      }
     }
 
     // Assemble PDF 1.4 objects (binary-safe chunks for optional JPEG XObjects)
     var objs = [];
     var pageObjIds = [];
-    var nextId = 7;
+    var nextId = 11;
     var imgObjIdByName = {};
     for (var ii = 0; ii < imgObjs.length; ii++) {
       var im = imgObjs[ii];
@@ -947,7 +1171,7 @@
       if (imKeys.length) {
         xobjRes = " /XObject << " + imKeys.map(function (k) { return "/" + k + " " + imgObjIdByName[k] + " 0 R"; }).join(" ") + " >>";
       }
-      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
+      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R /F7 9 0 R /F8 10 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
       objs.push({ id: contentObjId, body: "<< /Length " + streamStr.length + " >>\nstream\n" + streamStr + "\nendstream" });
     }
     var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
@@ -957,7 +1181,11 @@
       { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>" },
       { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>" },
       { id: 5, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>" },
-      { id: 6, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>" }
+      { id: 6, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>" },
+      { id: 7, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>" },
+      { id: 8, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>" },
+      { id: 9, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>" },
+      { id: 10, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>" }
     ].concat(objs);
     allObjs.sort(function (a, b) { return a.id - b.id; });
 

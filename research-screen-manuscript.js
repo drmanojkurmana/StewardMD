@@ -150,6 +150,8 @@
 
   function sectionTemplateRank(sec) {
     if (!sec || typeof sec !== "object") return 50;
+    if (sec.isFrontMatter) return -10;
+    if (sec.isAnnexure) return 96;
     var normId = String(sec.id || "").toLowerCase().replace(/^\d+[-_.\s]*/, "").replace(/[^a-z0-9]+/g, "");
     if (Object.prototype.hasOwnProperty.call(TEMPLATE_SECTION_RANK, normId)) return TEMPLATE_SECTION_RANK[normId];
     var normHead = String(sec.heading || sec.label || "").toLowerCase().replace(/^\d+[-_.\s]*/, "").replace(/[^a-z0-9]+/g, "");
@@ -865,7 +867,7 @@
       }
       inner = '<span class="rmd-po-status-text' + stateClass + '">' + esc(statusText) + '</span>';
       if (st.poActualMt != null && (st.poStatus === "succeeded" || st.poStatus === "failed" || st.poStatus === "cancelled")) {
-        inner += ' <span class="rmd-ai-charged" role="status">Charged: ' + esc(poMtText(st.poActualMt)) + ' MaiK Tokens* (*Conditions apply)</span>';
+        inner += ' <span class="rmd-ai-charged" role="status">Charged: ' + esc(poMtText(st.poActualMt)) + ' MaiK Tokens*</span>';
       }
       if (isJobActive) {
         if (!st.poStartedAt) st.poStartedAt = Date.now();
@@ -1116,12 +1118,12 @@
     var calls = poCallBudgetFor(opt);
     var tokText = poQuoteTokensText(opt);
     if (tokText) {
-      return "Server quote: " + tokText + "* (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply).";
+      return "Server quote: " + tokText + "* (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
     if (st.poQuoteMicroUsd != null) {
-      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply).";
+      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
-    return "Cost shown before the draft starts in MaiK Tokens* (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply). The server quotes this job separately from Ask MaiK.";
+    return "Cost shown before the draft starts in MaiK Tokens* (" + poOptionSummary(opt) + ", up to " + calls + " model calls). The server quotes this job separately from Ask MaiK.";
   }
 
   function poConfirmHtml() {
@@ -1131,10 +1133,10 @@
     var q = st.poConfirm.quote;
     var tokText = poQuoteTokensText(opt);
     var sentence = tokText
-      ? "The server quotes " + esc(tokText) + "* for up to " + calls + " model calls (*Conditions apply)."
+      ? "The server quotes " + esc(tokText) + "* for up to " + calls + " model calls."
       : (q != null
-        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to " + calls + " model calls (*Conditions apply)."
-        : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls; *Conditions apply). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
+        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to " + calls + " model calls."
+        : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
     h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. MaiK ResearchOrchestra writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
@@ -2909,7 +2911,7 @@
           syncDraftSectionsToServer(syncedList);
           if (findSectionById("casePresentation")) st.selectedSectionId = "casePresentation";
           var crMt = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-          st.saveNotice = "Drafted by MaiK. Review and verify every clinical detail before approving." + (crMt != null ? (" Charged: " + (SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(crMt) : (crMt + " MaiK Tokens")) + (crMt === 0 ? " (cached or free)." : "* (*Conditions apply).")) : "");
+          st.saveNotice = "Drafted by MaiK. Review and verify every clinical detail before approving." + (crMt != null ? (" Charged: " + (SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(crMt) : (crMt + " MaiK Tokens")) + (crMt === 0 ? " (cached or free)." : "*.")) : "");
           closeModal();
           render(container);
         } else {
@@ -3017,7 +3019,7 @@
     h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
     h.push('        <li><strong>Processing:</strong> 1 to 2 AI passes. Writes your chosen section or full paper directly from your study summary.</li>');
     h.push('        <li><strong>Time:</strong> 15 to 30 seconds.</li>');
-    h.push('        <li><strong>Cost:</strong> Lower MaiK Tokens* (1 to 2 calls; *Conditions apply).</li>');
+    h.push('        <li><strong>Cost:</strong> Lower MaiK Tokens* (1 to 2 calls).</li>');
     h.push('        <li><strong>Quality:</strong> Clean, readable first draft for fast outlines, quick section edits, or manual polishing.</li>');
     h.push('      </ul>');
     h.push('    </div>');
@@ -3026,7 +3028,7 @@
     h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
     h.push('        <li><strong>Processing:</strong> Up to 16 passes (single section) or 64 passes (full paper). Plans outline, writes section by section, critiques prose, and runs number and citation checks (resumable).</li>');
     h.push('        <li><strong>Time:</strong> 1 to 4 minutes.</li>');
-    h.push('        <li><strong>Cost:</strong> Higher MaiK Tokens* (quoted upfront before confirmation; *Conditions apply).</li>');
+    h.push('        <li><strong>Cost:</strong> Higher MaiK Tokens* (quoted upfront before confirmation).</li>');
     h.push('        <li><strong>Quality:</strong> Submission-grade synthesis where every pooled effect, CI, study count, RoB rating, and citation is checked against your locked analysis, rewriting any sentence that drifts.</li>');
     h.push('      </ul>');
     h.push('    </div>');
@@ -4361,12 +4363,12 @@
       }
     }
     function recordGroup(grp) {
-      var parts = String(grp || "").split(",");
+      var parts = String(grp || "").split(/[,;]/);
       for (var p = 0; p < parts.length; p++) recordKey(parts[p]);
     }
     for (i = 0; i < scanList.length; i++) {
       var txt = String(scanList[i]);
-      var tokRe = /\[(@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*)\]|\\cite\{([^}]+)\}/g;
+      var tokRe = /\[(@[A-Za-z0-9_:-]+(?:\s*[,;]\s*@?[A-Za-z0-9_:-]+)*)\]|\\cite\{([^}]+)\}/g;
       var m;
       while ((m = tokRe.exec(txt)) !== null) {
         recordGroup(m[1] != null ? m[1] : m[2]);
@@ -4389,7 +4391,7 @@
       if (refs[i] && refs[i].key) numByKey[refs[i].key] = i + 1;
     }
     function formatKeyGroup(rawGroup) {
-      var parts = String(rawGroup || "").split(",");
+      var parts = String(rawGroup || "").split(/[,;]/);
       var nums = [];
       var unresolved = [];
       var seen = {};
@@ -4409,7 +4411,7 @@
       if (unresolved.length) out.push("[" + unresolved.join(", ") + "]");
       return out.join(" ");
     }
-    var res = String(text || "").replace(/\[(@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*)\]/g, function (full, grp) {
+    var res = String(text || "").replace(/\[(@[A-Za-z0-9_:-]+(?:\s*[,;]\s*@?[A-Za-z0-9_:-]+)*)\]/g, function (full, grp) {
       var formatted = formatKeyGroup(grp);
       return formatted || full;
     });
@@ -5696,7 +5698,13 @@
       if (figures[fi] && figures[fi].bytes && figures[fi].bytes.length) validFigures.push(figures[fi]);
     }
     var parts = [];
-    var orderedSections = sortSections(man.sections || []);
+    var orderedSections = extras.preserveSectionOrder ? (man.sections || []).slice() : sortSections(man.sections || []);
+    if (Array.isArray(extras.frontMatterSections) && extras.frontMatterSections.length) {
+      orderedSections = extras.frontMatterSections.concat(orderedSections);
+    }
+    if (Array.isArray(extras.annexureSections) && extras.annexureSections.length) {
+      orderedSections = orderedSections.concat(extras.annexureSections);
+    }
     var titleFromSec = "";
     for (var tsi = 0; tsi < orderedSections.length; tsi++) {
       if (orderedSections[tsi] && String(orderedSections[tsi].id || "").toLowerCase() === "title") {
@@ -5704,16 +5712,97 @@
         break;
       }
     }
-    parts.push(docxParagraph(titleFromSec || man.title || "Manuscript", true, 32, "Title"));
-    if (man.authors && man.authors.length) {
-      /* F-10: an AI tool name is rejected from the byline. */
-      var humanAuthors = [];
-      for (var a = 0; a < man.authors.length; a++) {
-        if (!isAiAuthorName(man.authors[a])) humanAuthors.push(man.authors[a]);
-      }
-      if (humanAuthors.length) parts.push(docxParagraph(humanAuthors.join(", "), false, 0));
+    var docPrSeq = 0;
+    function docxCenteredPara(text, bold, sizeHalf, italic, beforeTw, afterTw) {
+      if (!text) return "";
+      var pPr = '<w:pPr><w:jc w:val="center"/>' +
+        ((beforeTw != null || afterTw != null) ? ('<w:spacing' + (beforeTw != null ? (' w:before="' + beforeTw + '"') : '') + (afterTw != null ? (' w:after="' + afterTw + '"') : '') + '/>') : '') +
+        '</w:pPr>';
+      var rPr = (bold ? "<w:b/>" : "") + (italic ? "<w:i/>" : "") + (sizeHalf ? ('<w:sz w:val="' + sizeHalf + '"/><w:szCs w:val="' + sizeHalf + '"/>') : "");
+      return "<w:p>" + pPr + "<w:r>" + (rPr ? "<w:rPr>" + rPr + "</w:rPr>" : "") + '<w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
     }
-    if (man.affiliations) parts.push(docxParagraph(man.affiliations, false, 0));
+    function docxInlineLogoXml(relId, nameStr, wPx, hPx) {
+      var pw = Number(wPx) || 180;
+      var ph = Number(hPx) || 180;
+      var maxEmu = 1200000;
+      var scale = Math.min(maxEmu / (pw * 9525), maxEmu / (ph * 9525));
+      var cx = Math.max(300000, Math.round(pw * 9525 * scale));
+      var cy = Math.max(300000, Math.round(ph * 9525 * scale));
+      docPrSeq++;
+      return "<w:p><w:pPr><w:jc w:val=\"center\"/><w:spacing w:before=\"120\" w:after=\"120\"/></w:pPr><w:r><w:drawing>" +
+        '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+        '<wp:docPr id="' + (900 + docPrSeq) + '" name="' + xmlEsc(nameStr) + '"/>' +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:nvPicPr><pic:cNvPr id="' + (900 + docPrSeq) + '" name="' + xmlEsc(nameStr) + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="' + xmlEsc(relId) + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+        '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+    }
+    var acStyle = (extras && extras.academicStyle && typeof extras.academicStyle === "object") ? extras.academicStyle : {};
+    var useTimes = acStyle.fontFamily === "times";
+    var docRels = [];
+    var mediaFiles = [];
+    var hasPngMedia = false;
+    var hasJpgMedia = false;
+    var cpDocx = (extras && extras.coverPage && typeof extras.coverPage === "object") ? extras.coverPage : null;
+    if (cpDocx && cpDocx.style && cpDocx.style !== "modern_card") {
+      function attachCoverLogo(logoObj, baseName) {
+        if (!logoObj) return;
+        var bytes = logoObj.pngBytes || logoObj.jpegBytes;
+        if (!bytes || !bytes.length) return;
+        var ext = logoObj.pngBytes ? "png" : "jpg";
+        if (ext === "png") hasPngMedia = true;
+        else hasJpgMedia = true;
+        var fname = baseName + "." + ext;
+        var relId = "rIdCov" + (docRels.length + 1);
+        docRels.push('<Relationship Id="' + relId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + fname + '"/>');
+        mediaFiles.push({ name: "word/media/" + fname, data: bytes });
+        parts.push(docxInlineLogoXml(relId, fname, logoObj.width, logoObj.height));
+      }
+      var rawTitleUp = "\"" + String(cpDocx.title || man.title || "Dissertation").replace(/^"+|"+$/g, "").toUpperCase() + "\"";
+      parts.push(docxCenteredPara(rawTitleUp, true, 28, false, 120, 180));
+      attachCoverLogo(cpDocx.universityLogo, "cover_univ");
+      if (cpDocx.docHeading) parts.push(docxCenteredPara(cpDocx.docHeading, true, 26, false, 100, 60));
+      if (cpDocx.submittedVerb) parts.push(docxCenteredPara(cpDocx.submittedVerb, false, 22, true, 20, 40));
+      var uFullDocx = (cpDocx.universityName || "") + (cpDocx.universityCity ? (", " + cpDocx.universityCity) : "");
+      if (uFullDocx) parts.push(docxCenteredPara(uFullDocx.toUpperCase(), true, 26, false, 20, 140));
+      if (cpDocx.fulfillmentLine) parts.push(docxCenteredPara(cpDocx.fulfillmentLine, false, 22, true, 40, 40));
+      if (cpDocx.degreeLine) parts.push(docxCenteredPara(cpDocx.degreeLine, true, 24, false, 20, 160));
+      if (cpDocx.candidate) {
+        parts.push(docxCenteredPara("By", false, 22, true, 60, 20));
+        parts.push(docxCenteredPara(cpDocx.candidate.toUpperCase(), true, 26, false, 0, 40));
+      }
+      if (cpDocx.regNo) parts.push(docxCenteredPara("Registration No.: " + cpDocx.regNo, false, 22, false, 0, 20));
+      if (cpDocx.dateOfJoining) parts.push(docxCenteredPara("Date of Joining: " + cpDocx.dateOfJoining, false, 20, false, 0, 100));
+      if (cpDocx.guide) {
+        parts.push(docxCenteredPara("Under the Guidance of", false, 22, true, 120, 20));
+        parts.push(docxCenteredPara(cpDocx.guide, true, 24, false, 0, 40));
+      }
+      if (cpDocx.coGuide) parts.push(docxCenteredPara("Co-Guide: " + cpDocx.coGuide, false, 22, false, 0, 100));
+      if (cpDocx.style === "dual_logo_bordered" || cpDocx.style === "nbems_dual") {
+        attachCoverLogo(cpDocx.collegeLogo, "cover_college");
+      }
+      if (cpDocx.department) parts.push(docxCenteredPara(cpDocx.department.toUpperCase(), true, 22, false, 180, 20));
+      if (cpDocx.institution) parts.push(docxCenteredPara((cpDocx.institution + (cpDocx.place ? (", " + cpDocx.place) : "")).toUpperCase(), true, 22, false, 0, 40));
+      if (cpDocx.session) parts.push(docxCenteredPara(cpDocx.session, true, 24, false, 80, 0));
+      parts.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+    } else {
+      parts.push(docxParagraph(titleFromSec || man.title || "Manuscript", true, 32, "Title"));
+      if (man.authors && man.authors.length) {
+        /* F-10: an AI tool name is rejected from the byline. */
+        var humanAuthors = [];
+        for (var a = 0; a < man.authors.length; a++) {
+          if (!isAiAuthorName(man.authors[a])) humanAuthors.push(man.authors[a]);
+        }
+        if (humanAuthors.length) parts.push(docxParagraph(humanAuthors.join(", "), false, 0));
+      }
+      if (man.affiliations) parts.push(docxParagraph(man.affiliations, false, 0));
+    }
     var hasPopulatedRefsSection = false;
     var hasRefsArr = Array.isArray(man.references) && man.references.length > 0;
     var appendixSections = [];
@@ -5731,6 +5820,10 @@
     for (var i = 0; i < bodySections.length; i++) {
       var sec = bodySections[i];
       var sid = String(sec.id || "").toLowerCase();
+      var secIsSub = !!(sec.level && Number(sec.level) > 1);
+      if (sec.pageBreakBefore || (acStyle.sectionPageBreak && !secIsSub && i > 0)) {
+        parts.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      }
       var isRefsSec = (sid === "references" || /(?:^|-)references$/.test(sid));
       if (isRefsSec && hasRefsArr) {
         hasPopulatedRefsSection = true;
@@ -5746,7 +5839,11 @@
       if (isRefsSec && String(sec.text || "").trim()) {
         hasPopulatedRefsSection = true;
       }
-      parts.push(docxParagraph(sec.heading || sec.id, true, 28, "Heading1"));
+      if (sec.isFrontMatter && useTimes && (sec.heading || sec.id)) {
+        parts.push(docxCenteredPara(sec.heading || sec.id, true, 28, false, 120, 140));
+      } else {
+        parts.push(docxParagraph(sec.heading || sec.id, true, 28, "Heading1"));
+      }
       var secPlain = plainText(sec.text, man);
       bodyTextForRefs += secPlain + "\n";
       appendSectionBodyBlocks(parts, secPlain, sec.heading || sec.id, tableCounter);
@@ -5780,9 +5877,8 @@
         if (tblXml) parts.push(tblXml);
       }
     }
-    var docRels = [];
-    var mediaFiles = [];
     if (validFigures.length) {
+      hasPngMedia = true;
       parts.push(docxParagraph("Figures", true, 28, "Heading1"));
       for (var fgi = 0; fgi < validFigures.length; fgi++) {
         var figObj = validFigures[fgi];
@@ -5802,17 +5898,36 @@
         parts.push(docxParagraph(aLines[aj], false, 0));
       }
     }
-    parts.push(docxParagraph(aiDisclosureText(man.ai), false, 0));
+    if (!acStyle.suppressDisclosure && !extras.suppressDisclosure) {
+      parts.push(docxParagraph(aiDisclosureText(man.ai), false, 0));
+    }
     var stylesRelId = "rId" + (docRels.length + 1);
     var footerRelId = "rId" + (docRels.length + 2);
     docRels.push('<Relationship Id="' + stylesRelId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
     docRels.push('<Relationship Id="' + footerRelId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
+    var useArial = !useTimes && /arial/i.test(String(acStyle.fontLabel || ""));
+    var normalSz = Number(acStyle.bodySize) >= 16 ? Number(acStyle.bodySize) : (Number(acStyle.bodyFontSizePt) >= 8 ? Math.round(Number(acStyle.bodyFontSizePt) * 2) : (useTimes ? 24 : 22));
+    var h1Sz = Number(acStyle.heading1Size) >= 18 ? Number(acStyle.heading1Size) : (Number(acStyle.chapterHeadingSizePt) >= 9 ? Math.round(Number(acStyle.chapterHeadingSizePt) * 2) : 28);
+    var normalFontXml = useTimes
+      ? '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+      : (useArial ? '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' : "");
+    var normalLineTw = (acStyle.lineSpacing === 2 || acStyle.lineSpacing === 2.0)
+      ? 480
+      : ((acStyle.lineSpacing >= 1.45) ? 360 : (acStyle.lineSpacing >= 1.1 ? Math.round(Number(acStyle.lineSpacing) * 240) : 276));
+    var normalSpaceXml = (useTimes || useArial || acStyle.lineSpacing >= 1.1) ? ('<w:pPr><w:spacing w:line="' + normalLineTw + '" w:lineRule="auto" w:after="120"/></w:pPr>') : "";
+    var marLeftTw = Number(acStyle.marginLeftPt) >= 36 ? Math.round(Number(acStyle.marginLeftPt) * 20) : 1440;
+    var marRightTw = Number(acStyle.marginRightPt) >= 36 ? Math.round(Number(acStyle.marginRightPt) * 20) : 1440;
+    var marTopTw = Number(acStyle.marginTopPt) >= 36 ? Math.round(Number(acStyle.marginTopPt) * 20) : 1440;
+    var marBottomTw = Number(acStyle.marginBottomPt) >= 36 ? Math.round(Number(acStyle.marginBottomPt) * 20) : 1440;
+    var pgBordersXml = acStyle.doubleBorder
+      ? '<w:pgBorders w:offsetFrom="page"><w:top w:val="double" w:sz="6" w:space="24" w:color="111827"/><w:left w:val="double" w:sz="6" w:space="24" w:color="111827"/><w:bottom w:val="double" w:sz="6" w:space="24" w:color="111827"/><w:right w:val="double" w:sz="6" w:space="24" w:color="111827"/></w:pgBorders>'
+      : "";
     var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>' + normalSpaceXml + '<w:rPr>' + normalFontXml + '<w:sz w:val="' + normalSz + '"/><w:szCs w:val="' + normalSz + '"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr>' + normalFontXml + '<w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/></w:pPr><w:rPr>' + normalFontXml + '<w:b/><w:sz w:val="' + h1Sz + '"/><w:szCs w:val="' + h1Sz + '"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/></w:pPr><w:rPr>' + normalFontXml + '<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>' +
       '</w:styles>';
     var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
@@ -5835,13 +5950,14 @@
       ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' +
       parts.join("") +
       '<w:sectPr><w:footerReference w:type="default" r:id="' + footerRelId + '"/><w:pgSz w:w="11906" w:h="16838"/>' +
-      '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+      '<w:pgMar w:top="' + marTopTw + '" w:right="' + marRightTw + '" w:bottom="' + marBottomTw + '" w:left="' + marLeftTw + '"/>' + pgBordersXml + '</w:sectPr>' +
       "</w:body></w:document>";
     var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
-      (validFigures.length ? '<Default Extension="png" ContentType="image/png"/>' : "") +
+      (hasPngMedia ? '<Default Extension="png" ContentType="image/png"/>' : "") +
+      (hasJpgMedia ? '<Default Extension="jpg" ContentType="image/jpeg"/>' : "") +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
@@ -7184,11 +7300,133 @@
     }).catch(function () { return { tables: [], figures: [] }; });
   }
 
+  function acadMod() {
+    if (G.SMD && G.SMD.academic) return G.SMD.academic;
+    if (SMD.academic) return SMD.academic;
+    if (typeof require === "function") {
+      try { return require("./research-academic-frontmatter.js"); } catch (e) {}
+    }
+    return null;
+  }
+
+  function readThesisMode(pid) {
+    if (!pid || typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return null;
+    try {
+      var v = localStorage.getItem("smd_rmd_thesis_mode_" + pid);
+      if (v === "1") return true;
+      if (v === "0") return false;
+      return null;
+    } catch (e) { return null; }
+  }
+
+  function writeThesisMode(pid, on) {
+    if (!pid || typeof localStorage === "undefined" || !localStorage || typeof localStorage.setItem !== "function") return;
+    try { localStorage.setItem("smd_rmd_thesis_mode_" + pid, on ? "1" : "0"); } catch (e) {}
+  }
+
+  function extendPlain() {
+    var out = {};
+    for (var i = 0; i < arguments.length; i++) {
+      var s = arguments[i];
+      if (!s || typeof s !== "object") continue;
+      for (var k in s) {
+        if (Object.prototype.hasOwnProperty.call(s, k)) out[k] = s[k];
+      }
+    }
+    return out;
+  }
+
+  function applyThesisInstitutionalExtras(man, proj, baseExtras) {
+    var extras = extendPlain(baseExtras || {});
+    var ac = acadMod();
+    if (!ac) return extras;
+    var pid = (proj && (proj.id || proj.serverId)) || (man && man.projectId) || st.projectId || "";
+    var storedMeta = pid ? ac.readMeta(pid) : ac.cleanMeta({});
+    var explicitMeta = (man && man._thesisMeta) || extras.thesisMeta || null;
+    var meta = explicitMeta ? ac.cleanMeta(extendPlain(storedMeta, explicitMeta)) : storedMeta;
+    var savedToggle = readThesisMode(pid);
+    var isThesisProj = !!(proj && /\bthesis\b|\bdissertation\b/i.test(String(proj.studyType || proj.study_type || "")));
+    var autoPrimary = !!(isPrimaryStudyType(proj) && (isThesisProj || meta.universityId));
+    var enabled = extras.includeThesisFrontMatter === true || savedToggle === true || !!(man && man._fromThesis) || (savedToggle !== false && autoPrimary);
+    if (!enabled) return extras;
+    var title = (effectiveManTitle(man) || (man && man.title) || (proj && proj.title) || "Postgraduate Dissertation").trim();
+    if (!extras.coverPage) {
+      extras.coverPage = ac.buildAcademicCoverSpec(title, meta, { docMode: "thesis" });
+    }
+    if (!extras.academicStyle) {
+      extras.academicStyle = ac.buildAcademicStyleOpts(meta, "thesis");
+    }
+    if (!extras.frontMatterSections) {
+      extras.frontMatterSections = ac.buildThesisPreliminarySections(title, meta, {
+        abbreviations: extras.abbreviations || null
+      });
+    }
+    if (!extras.annexureSections) {
+      var anns = [];
+      var protoScr = SMD.screens && SMD.screens.protocol;
+      var protoVars = (protoScr && typeof protoScr.buildMasterChartSchema === "function")
+        ? protoScr.buildMasterChartSchema({ content: {} }, proj).slice(1)
+        : [];
+      if (meta.includeProforma && typeof ac.buildClinicalProformaSection === "function") {
+        anns.push(extendPlain(ac.buildClinicalProformaSection(title, protoVars, meta), { isAnnexure: true }));
+      }
+      if (meta.includeConsent && typeof ac.buildBilingualConsentSection === "function") {
+        anns.push(extendPlain(ac.buildBilingualConsentSection(title, meta, null, { projectId: pid, forPdf: !!extras.forPdf }), { isAnnexure: true }));
+      }
+      if (protoVars.length) {
+        var keyLines = [
+          "| Variable Code | Label | Unit | Coding / Operational Definition |",
+          "|---|---|---|---|"
+        ];
+        for (var ki = 0; ki < protoVars.length; ki++) {
+          var pv = protoVars[ki] || {};
+          keyLines.push("| " + String(pv.key || "-").replace(/\|/g, "/") + " | " + String(pv.label || "-").replace(/\|/g, "/") + " | " + String(pv.unit || "-").replace(/\|/g, "/") + " | " + String(pv.coding || pv.definition || "-").replace(/\|/g, "/") + " |");
+        }
+        anns.push({
+          heading: "Annexure III. Key to Masterchart",
+          isAnnexure: true,
+          pageBreakBefore: true,
+          text: keyLines.join("\n")
+        });
+      }
+      if (anns.length) extras.annexureSections = anns;
+    }
+    return extras;
+  }
+
+  function buildStandaloneAbstractDocx(man, proj, customMeta) {
+    var ac = acadMod();
+    if (!ac || typeof ac.buildStandaloneAbstractSpec !== "function") {
+      throw new Error("University abstract helper unavailable.");
+    }
+    var spec = ac.buildStandaloneAbstractSpec(man, proj, customMeta);
+    var absStyle = extendPlain(spec.academicStyle || {}, { suppressDisclosure: true });
+    var absSections = (spec.sections || []).map(function (s, idx) {
+      return {
+        id: "abs_sec_" + (idx + 1),
+        heading: s.heading,
+        text: s.text
+      };
+    });
+    var bytes = buildDocxBytes({ title: spec.title, sections: absSections }, {
+      preserveSectionOrder: true,
+      academicStyle: absStyle,
+      suppressDisclosure: true
+    });
+    return { spec: spec, bytes: bytes };
+  }
+
   function buildPdfBytesFromManuscript(man, extras) {
-    extras = extras || {};
+    extras = applyThesisInstitutionalExtras(man, (SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null), extendPlain(extras || {}, { forPdf: true }));
     var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
     if (typeof pdfGen !== "function") throw new Error("PDF generator unavailable.");
-    var orderedSections = sortSections((man && man.sections) || []);
+    var orderedSections = extras.preserveSectionOrder ? ((man && man.sections) || []).slice() : sortSections((man && man.sections) || []);
+    if (Array.isArray(extras.frontMatterSections) && extras.frontMatterSections.length) {
+      orderedSections = extras.frontMatterSections.concat(orderedSections);
+    }
+    if (Array.isArray(extras.annexureSections) && extras.annexureSections.length) {
+      orderedSections = orderedSections.concat(extras.annexureSections);
+    }
     var secList = [];
     var refsOut = [];
     var hasRefsArr = Array.isArray(man && man.references) && man.references.length > 0;
@@ -7198,7 +7436,14 @@
       var sId = String(sItem.id || "").toLowerCase();
       if (sId === "title") continue;
       if ((sId === "references" || /(?:^|-)references$/.test(sId)) && hasRefsArr) continue;
-      secList.push({ heading: sItem.heading || sItem.id, text: plainText(sItem.text, man) });
+      secList.push({
+        heading: sItem.heading || sItem.id,
+        text: plainText(sItem.text, man),
+        level: sItem.level,
+        isFrontMatter: !!sItem.isFrontMatter,
+        isAnnexure: !!sItem.isAnnexure,
+        pageBreakBefore: !!sItem.pageBreakBefore
+      });
     }
     if (hasRefsArr) {
       for (var ri = 0; ri < man.references.length; ri++) {
@@ -7239,16 +7484,17 @@
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
-    var artType = (man && man.articleType) || (extras && extras.articleType) || (activeOpt && activeOpt.articleType) ||
-      (activeProj && isSrProjectForPo(activeProj) ? "Systematic Review & Meta-Analysis (PRISMA 2020)" :
-        (isCaseProject(activeProj) ? "Case Report (CARE)" :
-          ((activeProj && activeProj.studyType) || "Original Research")));
-    var runHead = String(fullTitle || "").replace(/\s+/g, " ").trim();
-    if (runHead.length > 52) runHead = runHead.slice(0, 49).replace(/\s+\S*$/, "") + "...";
+    var artType = (man && man.articleType) || (extras && extras.articleType) ||
+      (activeProj && isSrProjectForPo(activeProj) ? "Systematic Review & Meta-Analysis" :
+        (isCaseProject(activeProj) ? "Case Report" :
+          ((activeOpt && activeOpt.articleType) || (activeProj && (activeProj.studyType || activeProj.study_type)) || "Original Research")));
+    var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "").replace(/\s+/g, " ").trim();
+    if (runHead.length > 50) runHead = runHead.slice(0, 50).replace(/\s+\S*$/, "");
+    var isSubMode = !!(extras && extras.submissionMode);
     var fmObj = {
       articleType: artType,
       runningHead: runHead,
-      wordCountSummary: wcPdf.body > 0 ? ("Main text " + wcPdf.body + " words" + (refsOut.length ? (" | References " + refsOut.length) : "")) : "",
+      wordCountSummary: (!isSubMode && wcPdf.body > 0) ? ("Main text " + wcPdf.body + " words" + (refsOut.length ? (" | References " + refsOut.length) : "")) : "",
       keywords: kwSec ? String(plainText(kwSec.text, man) || "").replace(/\s+/g, " ").trim() : ""
     };
     var resolvedKeyPoints = extras.keyPoints || (man && man.keyPoints) || null;
@@ -7298,14 +7544,17 @@
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
       coverPage: extras.coverPage || (man && man.coverPage) || null,
-      keyPoints: resolvedKeyPoints,
+      academicStyle: extras.academicStyle || (man && man.academicStyle) || null,
+      keyPoints: extras.coverPage ? null : resolvedKeyPoints,
       tables: filteredExtrasTables,
       figures: extras.figures || [],
-      references: refsOut
+      references: refsOut,
+      submissionMode: isSubMode,
+      watermark: (extras && extras.watermark) ? extras.watermark : (activeProj && activeProj.isTutorial && !isSubMode ? "DEMONSTRATION - NOT FOR SUBMISSION" : "")
     });
   }
 
-  function exportDocx(container, wantPdf) {
+  function exportDocx(container, wantPdf, submissionMode) {
     if (st.exporting) return;
 
     var store = SMD.store;
@@ -7356,27 +7605,42 @@
         showGates(unresolved);
         return Promise.resolve(false);
       }
+      if (submissionMode && SMD.gates && typeof SMD.gates.evaluateManuscript === "function") {
+        var gateEval = SMD.gates.evaluateManuscript({ manuscript: man, project: proj, submissionMode: true });
+        if (!gateEval.ok && gateEval.issues && gateEval.issues.length) {
+          showGates(gateEval.issues.filter(function (x) { return x.severity === "P0"; }).map(function (x) {
+            return { type: x.code, sectionId: "abstract", message: "[P0 Blocker] " + x.message };
+          }));
+          return Promise.resolve(false);
+        }
+      }
       var slug = SMD.p2.fileSlug(man.title, "manuscript");
-      return collectDocxExtras(man, proj).then(function (extras) {
-        if (wantPdf) {
-          var pdfBytes = buildPdfBytesFromManuscript(man, extras);
-          return SMD.p2.downloadBytes(slug + "-draft.pdf", pdfBytes, "application/pdf", man.title);
-        }
-        var bytes = buildDocxBytes(man, extras);
-        var decoded = "";
-        if (typeof G.TextDecoder === "function" && bytes && bytes.length) {
-          try { decoded = new G.TextDecoder().decode(bytes); } catch (e) {}
-        }
-        if (decoded && (/\{\{run:[^}]*\}\}/i.test(decoded) || /\[result pending\]/i.test(decoded))) {
-          showGates([{
-            type: "unresolved_token",
-            sectionId: "results",
-            message: "Export blocked: the rendered Word file contains unresolved analysis tokens."
-          }]);
-          return false;
-        }
-        return SMD.p2.downloadBytes(slug + "-draft.docx", bytes,
-          "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
+      return collectDocxExtras(man, proj).then(function (extrasRaw) {
+        var acHydrate = (SMD.academic && typeof SMD.academic.hydratePackLogosAsync === "function" && proj && proj.id)
+          ? SMD.academic.hydratePackLogosAsync(proj.id).catch(function () { return null; })
+          : Promise.resolve(null);
+        return acHydrate.then(function () {
+          var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: !!wantPdf, submissionMode: !!submissionMode }));
+          if (wantPdf) {
+            var pdfBytes = buildPdfBytesFromManuscript(man, extras);
+            return SMD.p2.downloadBytes(slug + "-draft.pdf", pdfBytes, "application/pdf", man.title);
+          }
+          var bytes = buildDocxBytes(man, extras);
+          var decoded = "";
+          if (typeof G.TextDecoder === "function" && bytes && bytes.length) {
+            try { decoded = new G.TextDecoder().decode(bytes); } catch (e) {}
+          }
+          if (decoded && (/\{\{run:[^}]*\}\}/i.test(decoded) || /\[result pending\]/i.test(decoded))) {
+            showGates([{
+              type: "unresolved_token",
+              sectionId: "results",
+              message: "Export blocked: the rendered Word file contains unresolved analysis tokens."
+            }]);
+            return false;
+          }
+          return SMD.p2.downloadBytes(slug + "-draft.docx", bytes,
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
+        });
       }).then(function (ok) {
         if (ok === false) return;
         st.exporting = false;
@@ -7776,15 +8040,25 @@
       "#researchMD .rmd-cite-search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }",
       "#researchMD .rmd-cite-search-row input[type=text] { flex: 1 1 200px; min-width: 0; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; font: 400 13.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "#researchMD .rmd-cite-card .rmd-btn { min-height: 44px; }",
+      "@media (min-width: 768px) and (max-width: 1023px) {",
+      "  #researchMD .rmd-man-left { flex: 0 0 250px; }",
+      "  #researchMD .rmd-man-actions { gap: 8px; }",
+      "  #researchMD .rmd-man-actions .rmd-btn { padding: 8px 12px; font-size: 13px; }",
+      "}",
+      "@media (min-width: 1024px) {",
+      "  #researchMD .rmd-man-left { flex: 0 0 320px; }",
+      "}",
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-manuscript-screen { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }",
       "  #researchMD .rmd-man-topbar { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }",
       "  #researchMD .rmd-man-topbar-info { flex: 0 0 auto; width: 100%; gap: 4px; }",
       "  #researchMD .rmd-man-title { font-size: 16px; }",
-      "  #researchMD .rmd-man-actions { width: 100%; flex-wrap: wrap; overflow: visible; padding: 0; gap: 8px; }",
-      "  #researchMD .rmd-man-actions .rmd-btn { flex: 0 1 auto; white-space: nowrap; min-height: 44px; padding: 8px 14px; max-width: 100%; }",
+      "  #researchMD .rmd-man-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow: visible; padding: 0; gap: 8px; }",
+      "  #researchMD .rmd-man-actions .rmd-btn { width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: center; text-align: center; min-height: 44px; padding: 8px 8px; font-size: 12.5px; }",
+      "  #researchMD .rmd-man-actions .rmd-man-more-wrap { width: 100%; display: block; min-width: 0; }",
+      "  #researchMD .rmd-man-actions .rmd-man-more-wrap > .rmd-btn { width: 100%; }",
       "  #researchMD .rmd-man-actions .rmd-btn:focus-visible { outline-offset: -2px; }",
-      "  #researchMD .rmd-man-more-menu { left: 0; right: auto; }",
+      "  #researchMD .rmd-man-more-menu { left: auto; right: 0; }",
       "  #researchMD .rmd-man-ai-wrap { margin: 12px 16px 0; }",
       "  #researchMD .rmd-man-phone-bar { display: flex; position: sticky; top: 0; z-index: 20; background: var(--rmd-panel); }",
       "  #researchMD .rmd-man-phone-btn { min-height: 44px; }",
@@ -8054,21 +8328,24 @@
     h.push('<div class="rmd-man-topbar">');
     h.push('  <div class="rmd-man-topbar-info">');
     h.push('    <h3 class="rmd-man-title">' + esc(effectiveManTitle(man) || "ResearchMD Manuscript") + '</h3>');
-    h.push('    <p class="rmd-man-meta">Version ' + esc(verNum) + ' &#183; ' + esc(statusText) + '</p>');
-    if (wcParts.length) {
-      h.push('    <p class="rmd-man-wordcounts" data-rmd-wordcounts="1">' + wcParts.join(" &#183; ") + '</p>');
-    }
+    var metaParts = ['Version ' + esc(verNum), esc(statusText)];
+    if (wcParts.length) metaParts.push(wcParts.join(" &#183; "));
+    h.push('    <p class="rmd-man-meta" data-rmd-wordcounts="1">' + metaParts.join(" &#183; ") + '</p>');
     h.push('  </div>');
 
     /* Stage-matched action buttons */
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
       h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export">Download Word file</button>');
-      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download PDF</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download Draft PDF</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-submission-pdf">Submission PDF</button>');
+      if (isPrimaryStudyType(proj)) {
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-thesis-setup">College &amp; thesis cover</button>');
+      }
       if (allApproved && !isApproved) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-approve">Mark as final</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-approve">Mark as final</button>');
       } else if (isApproved && !isLocked) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-lock">Lock this version</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-lock">Lock this version</button>');
       }
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="to-format-check">Journal format check</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-mode-editor">Editor</button>');
@@ -8077,6 +8354,8 @@
       h.push('      <div id="rmdManMoreMenu" class="rmd-man-more-menu" role="menu"' + (st.moreMenuOpen ? '' : ' hidden') + '>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-versions-toggle">Earlier versions (' + st.versions.length + ')</button>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-diff-toggle">See what changed</button>');
+      h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-thesis-setup">University Thesis &amp; Logos</button>');
+      h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-abstract-docx">Download University Abstract (.docx)</button>');
       h.push('      </div>');
       h.push('    </div>');
     } else if (st.versions.length > 1) {
@@ -8085,11 +8364,31 @@
       h.push('      <div id="rmdManMoreMenu" class="rmd-man-more-menu" role="menu"' + (st.moreMenuOpen ? '' : ' hidden') + '>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-versions-toggle">Earlier versions (' + st.versions.length + ')</button>');
       h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-diff-toggle">See what changed</button>');
+      h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-thesis-setup">University Thesis &amp; Logos</button>');
+      h.push('        <button type="button" role="menuitem" class="rmd-man-menu-item" data-rmd="manuscript-abstract-docx">Download University Abstract (.docx)</button>');
       h.push('      </div>');
       h.push('    </div>');
     }
     h.push('  </div>');
     h.push('</div>');
+
+    /* Optional University / NBEMS Thesis Cover, Logos & Certificates drawer (above tabs on mobile so tapping opens in view) */
+    var acManMod = acadMod();
+    var manPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+    var thesisOn = readThesisMode(manPid) === true || !!(man && man._fromThesis);
+    if (st.thesisSetupOpen && acManMod && typeof acManMod.renderCoverSetupHtml === "function") {
+      var curAcMeta = acManMod.readMeta(manPid);
+      h.push('<div style="margin:12px 16px;" data-rmd-man-thesis-panel="1">');
+      h.push('<div class="rmd-banner rmd-banner-info" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">');
+      h.push('<label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;"><input type="checkbox" data-rmd-man-thesis-toggle="1"' + (thesisOn ? ' checked' : '') + '> Export Word &amp; PDF as Full University / NBEMS Thesis (Cover, Certificates, Plagiarism, Annexures)</label>');
+      h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;">');
+      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-abstract-docx">University Abstract (.docx)</button>');
+      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-thesis-close">Done</button>');
+      h.push('</div>');
+      h.push('</div>');
+      h.push(acManMod.renderCoverSetupHtml(effectiveManTitle(man) || "Postgraduate Dissertation", curAcMeta, { docMode: "thesis", openByDefault: true }));
+      h.push('</div>');
+    }
 
     /* Phone segmented control and single notice directly below header */
     if (phone) {
@@ -8126,8 +8425,11 @@
     /* Left pane: section list */
     var leftHideClass = (phone && st.phoneTab !== "sections") ? " rmd-phone-hide" : "";
     h.push('<div class="rmd-man-left' + leftHideClass + '">');
-    h.push('  <div class="rmd-pane-header">');
+    h.push('  <div class="rmd-pane-header" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">');
     h.push('    <span class="rmd-role-tag">Sections of your paper</span>');
+    if (!isLocked) {
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="section-add" style="padding:4px 8px;font-size:12px;">+ Add section</button>');
+    }
     h.push('  </div>');
     h.push('  <div class="rmd-section-list">');
 
@@ -8392,6 +8694,13 @@
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
         }
         h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
+        if (curSec) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="section-move-up" title="Move section up">Move up</button>');
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="section-move-down" title="Move section down">Move down</button>');
+          if (curSec.id !== "abstract" && curSec.id !== "references") {
+            h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="section-remove" title="Remove this section">Remove</button>');
+          }
+        }
         h.push('    </div>');
       } else if (!isLocked && phone) {
         h.push('    <div class="rmd-editor-actions" style="margin-top:8px;">');
@@ -8414,6 +8723,46 @@
       if (st.caseReportMissingNumbers && st.caseReportMissingNumbers.length) {
         h.push('  <div class="rmd-numbers-warning rmd-missing-number-flag" style="margin: 8px 0; padding: 10px; background: rgba(245,159,0,0.1); border: 1px solid #f59f00; border-radius: 4px; color: #fcc419; font-size: 13px;">');
         h.push('    <strong>Verification warning:</strong> This number is not in your case file. Check it: ' + esc(st.caseReportMissingNumbers.join(", ")));
+        h.push('  </div>');
+      }
+
+      if (curSec && curSec.id === "references") {
+        var refList = (man && Array.isArray(man.references)) ? man.references : [];
+        h.push('  <div class="rmd-ref-verifier" data-rmd="ref-verifier-box" style="margin:10px 0;padding:12px;border:1px solid var(--rmd-line,#cbd5e1);border-radius:8px;background:var(--rmd-fill,#f8fafc);">');
+        h.push('    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">');
+        h.push('      <div><strong style="font-size:13px;color:var(--rmd-ink);">Auto Reference Verifier (PubMed &amp; Crossref)</strong>');
+        h.push('      <div class="rmd-muted" style="font-size:12px;">Checks every reference against PubMed PMID &amp; Crossref DOI to catch fake or hallucinated citations (' + refList.length + ' total).</div></div>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="verify-refs"' + (st.refVerifyBusy ? ' disabled' : '') + '>' + (st.refVerifyBusy ? 'Verifying...' : 'Verify All References') + '</button>');
+        h.push('    </div>');
+        if (st.refVerifySummary) {
+          h.push('    <div class="rmd-banner rmd-banner-info" style="margin:6px 0;font-size:12px;">' + esc(st.refVerifySummary) + '</div>');
+        }
+        if (refList.length) {
+          h.push('    <div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">');
+          for (var rvi = 0; rvi < refList.length; rvi++) {
+            var rf = refList[rvi] || {};
+            var vSt = st.refVerifyResults && st.refVerifyResults[rf.key || String(rvi)];
+            var badgeHtml = '<span class="rmd-badge rmd-badge-soft">Pending check</span>';
+            if (vSt) {
+              if (vSt.status === "verified") {
+                badgeHtml = '<span class="rmd-badge rmd-badge-pill" style="background:#dcfce7;color:#166534;">Verified (' + esc(vSt.source || "PMID/DOI") + ')</span>';
+              } else if (vSt.status === "mismatch" || vSt.status === "not_found") {
+                badgeHtml = '<span class="rmd-badge rmd-badge-warn" style="background:#fee2e2;color:#991b1b;">' + esc(vSt.reason || "Possible fake / not found") + '</span>';
+              } else {
+                badgeHtml = '<span class="rmd-badge rmd-badge-warn">' + esc(vSt.reason || "No PMID/DOI") + '</span>';
+              }
+            } else if (rf.pmid || rf.doi) {
+              badgeHtml = '<span class="rmd-badge rmd-badge-soft">' + (rf.pmid ? ('PMID: ' + esc(rf.pmid)) : ('DOI: ' + esc(rf.doi))) + ' (click Verify)</span>';
+            }
+            h.push('      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 8px;background:#fff;border:1px solid var(--rmd-line,#e2e8f0);border-radius:6px;font-size:12px;">');
+            h.push('        <div style="flex:1;min-width:0;"><strong>[' + (rvi + 1) + ']</strong> ' + esc(rf.title || rf.citation || rf.key || "") + '<div style="margin-top:3px;">' + badgeHtml + '</div></div>');
+            if (!isLocked) {
+              h.push('        <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-ref-del="' + rvi + '" style="padding:2px 6px;font-size:11px;">Remove</button>');
+            }
+            h.push('      </div>');
+          }
+          h.push('    </div>');
+        }
         h.push('  </div>');
       }
 
@@ -8536,7 +8885,7 @@
           h.push('        <h5 class="rmd-card-heading" style="margin:0;">Before and after review</h5>');
           h.push('        <span class="rmd-muted">' + (hChangedList.length ? (hChangedList.length + ' paragraph' + (hChangedList.length === 1 ? '' : 's') + ' with phrasing edits (' + hPending + ' pending, ' + hAccepted + ' accepted)') : 'No AI-phrasing tells found.') + '</span>');
           if (hDraft.costMt != null) {
-            h.push('        <div class="rmd-muted">Charged: ' + esc(SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(hDraft.costMt) : (hDraft.costMt + ' MaiK Tokens')) + (hDraft.costMt === 0 ? ' (cached or free)' : '* (*Conditions apply)') + '</div>');
+            h.push('        <div class="rmd-muted">Charged: ' + esc(SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(hDraft.costMt) : (hDraft.costMt + ' MaiK Tokens')) + (hDraft.costMt === 0 ? ' (cached or free)' : '*') + '</div>');
           }
           h.push('      </div>');
           h.push('      <div class="rmd-polish-head-actions" style="flex-wrap:wrap;">');
@@ -8821,6 +9170,152 @@
       };
     }
 
+    var btnSecAdd = container.querySelector('[data-rmd="section-add"]');
+    if (btnSecAdd) {
+      btnSecAdd.onclick = function () {
+        var name = typeof G.prompt === "function" ? G.prompt("New section heading (e.g. Case Series, Limitations, Acknowledgements):", "Custom Section") : "Custom Section";
+        if (!name || !String(name).trim()) return;
+        var cleanHeading = String(name).trim();
+        var slugId = "sec_" + cleanHeading.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") + "_" + Date.now().toString(36).slice(-3);
+        st.manuscript = st.manuscript || defaultManuscript(st.projectId);
+        st.manuscript.sections = st.manuscript.sections || [];
+        var refIdx = -1;
+        for (var ri = 0; ri < st.manuscript.sections.length; ri++) {
+          if (st.manuscript.sections[ri].id === "references") { refIdx = ri; break; }
+        }
+        var newSec = { id: slugId, heading: cleanHeading, level: 1, text: "" };
+        if (refIdx >= 0) st.manuscript.sections.splice(refIdx, 0, newSec);
+        else st.manuscript.sections.push(newSec);
+        st.selectedSectionId = slugId;
+        syncDraftSectionsToServer(st.manuscript.sections, st.manuscript.references);
+        render(container);
+      };
+    }
+
+    var btnMoveUp = container.querySelector('[data-rmd="section-move-up"]');
+    if (btnMoveUp) {
+      btnMoveUp.onclick = function () {
+        var secs = (st.manuscript && st.manuscript.sections) || [];
+        for (var i = 1; i < secs.length; i++) {
+          if (secs[i].id === st.selectedSectionId) {
+            var tmp = secs[i - 1]; secs[i - 1] = secs[i]; secs[i] = tmp;
+            syncDraftSectionsToServer(secs, st.manuscript.references);
+            render(container);
+            break;
+          }
+        }
+      };
+    }
+
+    var btnMoveDown = container.querySelector('[data-rmd="section-move-down"]');
+    if (btnMoveDown) {
+      btnMoveDown.onclick = function () {
+        var secs = (st.manuscript && st.manuscript.sections) || [];
+        for (var i = 0; i < secs.length - 1; i++) {
+          if (secs[i].id === st.selectedSectionId) {
+            var tmp = secs[i + 1]; secs[i + 1] = secs[i]; secs[i] = tmp;
+            syncDraftSectionsToServer(secs, st.manuscript.references);
+            render(container);
+            break;
+          }
+        }
+      };
+    }
+
+    var btnSecRemove = container.querySelector('[data-rmd="section-remove"]');
+    if (btnSecRemove) {
+      btnSecRemove.onclick = function () {
+        var secs = (st.manuscript && st.manuscript.sections) || [];
+        if (secs.length <= 1) return;
+        st.manuscript.sections = secs.filter(function (s) { return s.id !== st.selectedSectionId; });
+        st.selectedSectionId = st.manuscript.sections[0] ? st.manuscript.sections[0].id : "abstract";
+        syncDraftSectionsToServer(st.manuscript.sections, st.manuscript.references);
+        render(container);
+      };
+    }
+
+    var btnVerifyRefs = container.querySelector('[data-rmd="verify-refs"]');
+    if (btnVerifyRefs) {
+      btnVerifyRefs.onclick = function () {
+        var refs = (st.manuscript && Array.isArray(st.manuscript.references)) ? st.manuscript.references : [];
+        if (!refs.length || typeof G.fetch !== "function") return;
+        st.refVerifyBusy = true;
+        st.refVerifyResults = st.refVerifyResults || {};
+        render(container);
+        var jobs = refs.map(function (rf, idx) {
+          var keyId = rf.key || String(idx);
+          var pmid = rf.pmid ? String(rf.pmid).replace(/[^0-9]/g, "") : "";
+          var doi = rf.doi ? String(rf.doi).trim() : "";
+          var refText = String(rf.title || rf.citation || "").toLowerCase();
+          if (pmid) {
+            return G.fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=" + encodeURIComponent(pmid) + "&retmode=json")
+              .then(function (r) { return r.json(); })
+              .then(function (data) {
+                var rec = data && data.result && data.result[pmid];
+                if (!rec || rec.error || !rec.title) {
+                  st.refVerifyResults[keyId] = { status: "not_found", reason: "PMID " + pmid + " not found in PubMed" };
+                } else {
+                  var words = String(rec.title).toLowerCase().split(/\W+/).filter(function (w) { return w.length > 4; });
+                  var hits = 0;
+                  for (var wi = 0; wi < words.length; wi++) { if (refText.indexOf(words[wi]) >= 0) hits++; }
+                  if (words.length >= 3 && hits === 0) {
+                    st.refVerifyResults[keyId] = { status: "mismatch", reason: "PMID title mismatch (possible fake/wrong PMID)" };
+                  } else {
+                    st.refVerifyResults[keyId] = { status: "verified", source: "PubMed PMID " + pmid };
+                  }
+                }
+              }).catch(function () {
+                st.refVerifyResults[keyId] = { status: "unverified", reason: "Offline / PubMed unreachable" };
+              });
+          }
+          if (doi) {
+            return G.fetch("https://api.crossref.org/works/" + encodeURIComponent(doi))
+              .then(function (r) { if (!r.ok) throw new Error("not_found"); return r.json(); })
+              .then(function (data) {
+                var msg = data && data.message;
+                if (!msg || !msg.title || !msg.title.length) {
+                  st.refVerifyResults[keyId] = { status: "not_found", reason: "DOI not found in Crossref" };
+                } else {
+                  st.refVerifyResults[keyId] = { status: "verified", source: "Crossref DOI" };
+                }
+              }).catch(function () {
+                st.refVerifyResults[keyId] = { status: "not_found", reason: "DOI not found / unreachable" };
+              });
+          }
+          st.refVerifyResults[keyId] = { status: "unverified", reason: "No PMID or DOI - verify manually" };
+          return Promise.resolve();
+        });
+        Promise.all(jobs).then(function () {
+          st.refVerifyBusy = false;
+          var okCnt = 0, badCnt = 0;
+          for (var k in st.refVerifyResults) {
+            if (st.refVerifyResults[k].status === "verified") okCnt++;
+            else if (st.refVerifyResults[k].status === "mismatch" || st.refVerifyResults[k].status === "not_found") badCnt++;
+          }
+          st.refVerifySummary = okCnt + " verified in PubMed/Crossref" + (badCnt ? (", " + badCnt + " flagged as fake/mismatched!") : ".");
+          render(container);
+        });
+      };
+    }
+
+    var delRefBtns = container.querySelectorAll("[data-rmd-ref-del]");
+    for (var dr = 0; dr < delRefBtns.length; dr++) {
+      delRefBtns[dr].onclick = function () {
+        var idx = Number(this.getAttribute("data-rmd-ref-del"));
+        if (!st.manuscript || !Array.isArray(st.manuscript.references) || isNaN(idx)) return;
+        st.manuscript.references.splice(idx, 1);
+        var refText = rebuildReferencesSectionText(st.manuscript.references);
+        for (var si = 0; si < st.manuscript.sections.length; si++) {
+          if (st.manuscript.sections[si].id === "references") {
+            st.manuscript.sections[si].text = refText;
+            break;
+          }
+        }
+        syncDraftSectionsToServer(st.manuscript.sections, st.manuscript.references);
+        render(container);
+      };
+    }
+
     var btnInsert = container.querySelector('[data-rmd="insert-result"]');
     if (btnInsert) {
       btnInsert.onclick = function () {
@@ -8858,7 +9353,72 @@
     var btnExportPdf = container.querySelector('[data-rmd="manuscript-export-pdf"]');
     if (btnExportPdf) {
       btnExportPdf.onclick = function () {
-        exportDocx(container, true);
+        exportDocx(container, true, false);
+      };
+    }
+    var btnExportSubPdf = container.querySelector('[data-rmd="manuscript-export-submission-pdf"]');
+    if (btnExportSubPdf) {
+      btnExportSubPdf.onclick = function () {
+        exportDocx(container, true, true);
+      };
+    }
+
+    var thesisSetupBtns = container.querySelectorAll('[data-rmd="manuscript-thesis-setup"]');
+    for (var tsi = 0; tsi < thesisSetupBtns.length; tsi++) {
+      thesisSetupBtns[tsi].onclick = function () {
+        st.moreMenuOpen = false;
+        st.thesisSetupOpen = !st.thesisSetupOpen;
+        var mpid0 = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        if (st.thesisSetupOpen && mpid0 && readThesisMode(mpid0) == null) writeThesisMode(mpid0, true);
+        render(container);
+        if (st.thesisSetupOpen) {
+          var thesisPanelEl = container.querySelector('[data-rmd-man-thesis-panel="1"]');
+          if (thesisPanelEl && typeof thesisPanelEl.scrollIntoView === "function") {
+            thesisPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+      };
+    }
+    var btnThesisClose = container.querySelector('[data-rmd="manuscript-thesis-close"]');
+    if (btnThesisClose) {
+      btnThesisClose.onclick = function () {
+        st.thesisSetupOpen = false;
+        render(container);
+      };
+    }
+    var chkThesisMode = container.querySelector('[data-rmd-man-thesis-toggle]');
+    if (chkThesisMode) {
+      chkThesisMode.onchange = function () {
+        var mpid1 = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+        writeThesisMode(mpid1, !!this.checked);
+      };
+    }
+    var acManBind = acadMod();
+    if (st.thesisSetupOpen && acManBind && typeof acManBind.bindCoverSetupEvents === "function") {
+      var mpid2 = (proj && (proj.id || proj.serverId)) || st.projectId || "";
+      acManBind.bindCoverSetupEvents(container, mpid2, effectiveManTitle(st.manuscript || defaultManuscript(st.projectId)) || "Postgraduate Dissertation", {
+        docMode: "thesis",
+        onReRender: function () { render(container); }
+      });
+    }
+    var absDocxBtns = container.querySelectorAll('[data-rmd="manuscript-abstract-docx"]');
+    for (var adi = 0; adi < absDocxBtns.length; adi++) {
+      absDocxBtns[adi].onclick = function () {
+        st.moreMenuOpen = false;
+        try {
+          var manAbs = st.manuscript || defaultManuscript(st.projectId);
+          var outAbs = buildStandaloneAbstractDocx(manAbs, proj);
+          var absSlug = SMD.p2.fileSlug(outAbs.spec.title, "dissertation") + "-university-abstract.docx";
+          SMD.p2.downloadBytes(absSlug, outAbs.bytes,
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            outAbs.spec.title + " Abstract");
+          st.exportNotice = "University structured abstract (.docx, " + outAbs.spec.wordCount + " words, " + (outAbs.spec.ruleSource || "University standard") + ") is ready.";
+          st.exportNoticeKind = "info";
+        } catch (errAbs) {
+          st.exportNotice = SMD.p2.friendlyError(errAbs).message;
+          st.exportNoticeKind = "error";
+        }
+        render(container);
       };
     }
 
@@ -9469,6 +10029,7 @@
         var cur = byId[man.sections[j].id];
         if (cur && cur.text != null) man.sections[j].text = cur.text;
       }
+      man._fromThesis = true;
       return man;
     } catch (e) { return null; }
   }
@@ -9572,6 +10133,8 @@
     _findUnresolvedTokens: findUnresolvedTokens,
     _manuscriptWordCounts: manuscriptWordCounts,
     _buildDocxBytes: buildDocxBytes,
+    _applyThesisInstitutionalExtras: applyThesisInstitutionalExtras,
+    _buildStandaloneAbstractDocx: buildStandaloneAbstractDocx,
     _buildPdfBytes: buildPdfBytesFromManuscript,
     _exportDocx: function (c) { return exportDocx(c, false); },
     _exportPdf: function (c) { return exportDocx(c, true); },
