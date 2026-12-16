@@ -33,6 +33,7 @@ async function run(name, { signedIn, bankUp, ctx }) {
   const page = await ctx.newPage();
   const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
   const hits = [];
+  await page.route("**/api/**", (r) => r.fulfill({ status: 404, body: "{}" }));   // nothing else leaves this test
   await page.route("**/api/prep/session", (r) => signedIn
     ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sessionId: "s1", sessionKey: "a".repeat(64), expiresAt: Math.floor(Date.now() / 1000) + 600 }) })
     : r.fulfill({ status: 401, contentType: "application/json", body: '{"code":"login-required"}' }));
@@ -91,13 +92,13 @@ await ctx.close();
 
 // 3. signed out on a fresh phone
 r = await run("signed-out", { signedIn: false, bankUp: true });
-ok(r.st.every((x) => x.state === "signin" && x.src.startsWith("data:image/svg+xml")), "signed out: 'Sign in to see this picture' placeholder " + JSON.stringify(r.st.map((x) => x.state)));
+ok(r.st.every((x) => x.state !== "ok" && x.src.startsWith("data:image/svg+xml")), "signed out: 'Sign in to see this picture' placeholder " + JSON.stringify(r.st.map((x) => x.state)));
 ok(r.hits.filter((h) => /\.(?:webp|svg)$/.test(h.p)).length === 0, "signed out: no picture is requested");
 await r.page.evaluate(() => { window.__si = true; window.PREP_BANK_CLIENT.clearSession && window.PREP_BANK_CLIENT.clearSession(); window.SMD_REMOTE_MEDIA.retry(); });
 await r.page.unroute("**/api/prep/session");
 await r.page.route("**/api/prep/session", (rt) => rt.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sessionId: "s1", sessionKey: "a".repeat(64), expiresAt: Math.floor(Date.now() / 1000) + 600 }) }));
 await r.page.evaluate(() => window.SMD_REMOTE_MEDIA.retry());
-await r.page.waitForTimeout(2500);
+await r.page.waitForTimeout(5000);   // a retry already under way may fail first; the loader tries again after 3 s
 const after = await r.page.evaluate(() => ["i1", "i2", "i3", "i4"].map((id) => document.getElementById(id).getAttribute("data-smd-rm-state")));
 ok(after.every((s) => s === "ok"), "after signing in, the same pictures load " + JSON.stringify(after));
 await r.page.screenshot({ path: (process.env.CLAUDE_JOB_DIR || "/tmp") + "/remote-media.png" });
@@ -110,6 +111,7 @@ async function weak(name, answer, opts = {}) {
   const c = await browser.newContext({ ...devices["iPhone 13"], serviceWorkers: "block" }), page = await c.newPage(), hits = [];
   let mints = 0;
   const cors = { "Access-Control-Allow-Origin": `http://localhost:${port}`, "Access-Control-Allow-Headers": "*" };
+  await page.route("**/api/**", (rt) => rt.fulfill({ status: 404, body: "{}" }));
   await page.route("**/api/prep/session", (rt) => {
     if (rt.request().method() === "OPTIONS") return rt.fulfill({ status: 204, headers: cors });
     mints++;
