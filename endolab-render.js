@@ -673,7 +673,7 @@
       g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
-    if (st.routeId === "ogd" && st.s < 41 && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
+    if (st.routeId === "ogd" && st.s < 41 && st.s > 18 && !(st.contact > 0.5) && !real) drawSaliva(ctx, st, cx, cy, R);   // a real frame has its own saliva
     if (lens) drawLens(ctx, st, cx, cy, R, lens === "full");
     // Vignette and the round endoscope frame.
     if (real) return;   // a real video frame carries its own vignette

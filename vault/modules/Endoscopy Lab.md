@@ -118,6 +118,12 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   turned so its own lumen lies where the model's lumen is (so the coach and the picture agree), grows as you push and
   dissolves briefly into the next. It replaces only `drawTunnel` in `ENDOLAB_RENDER.draw` (`opts.base`); landmarks,
   polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
+- **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
+  from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
+  dark frames marked unclear). Pharynx, antrum and duodenum stay drawn. Lesion cases (oesophagitis, ulcer) stay drawn:
+  real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
+  HyperKvasir patches (`decal-polyp-N.png`, `decals.json`, colour-matched within 25 %); IIb has no patch and stays
+  drawn. Real caecal landmarks: `ao`/`icv` points on rc.json frames; a photo counts when the real one is central.
 - **Flag + default:** `smd_endolab`, default **ON**. Kill switch `localStorage.smd_endolab = "0"` or `?endolab=0`;
   `?endolab=1` forces it on. The Home tile, the ACT handler and the loader read the same rule.
 - **Data:** localStorage `smd_endolab_v1` = `{ mode: "coached" | "exam", best: { caseId: percent, drill: n } }`. No

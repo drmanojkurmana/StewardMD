@@ -64,16 +64,10 @@
     for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
   }
 
-  // OGD: real frames when every finding has a real decal patch (esoph); lesions with no patch (ulcer) stay drawn.
-  function hasDrawnOnly(st) {
-    if (!st.findings || !st.findings.length) return false;
-    for (var i = 0; i < st.findings.length; i++) if (st.findings[i].kind !== "esoph") return true;
-    return false;
-  }
   function active(st) {
     var c = CFG[st.routeId], d = D[st.routeId];
     if (!on() || !c || !d || st.retro) return false;
-    if (st.routeId === "ogd" && hasDrawnOnly(st)) return false;
+    if (st.routeId === "ogd" && st.findings && st.findings.length) return false;   // real erosion patches looked pasted on (owner review 2026-12-16)
     return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
   }
 

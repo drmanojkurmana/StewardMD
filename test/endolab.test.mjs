@@ -324,7 +324,7 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   assert.ok(/uRed/.test(GL.PFS) && /uNbi/.test(GL.PFS) && /s0\.a<0\.5/.test(GL.PFS), 'red-out, NBI and hole fill are in the camera pass');
   const ui = read('endolab.js');
   assert.ok(/data-act="nbi"/.test(ui) && /r\.s\.light = r\.s\.light === "nbi" \? "white" : "nbi"/.test(ui), 'NBI button toggles the light');
-  assert.ok(/!\(st\.contact > 0\.5\)\) drawSaliva/.test(r), 'no saliva over a red-out');
+  assert.ok(/!\(st\.contact > 0\.5\) && !real\) drawSaliva/.test(r), 'no saliva over a red-out or a real frame');
   // The real look draws the octagonal frame of a video processor; the stage drops its round mask.
   assert.ok(/function viewPath[\s\S]*?lineTo/.test(r) && /\.edl-oct \.edl-canvas \{ border-radius: 0; \}/.test(read('endolab.css')), 'octagonal view');
   // NBI off the camera pass (2D layer, 2D fallback, no pass) uses a CSS colour matrix that must equal the shader's.
@@ -712,9 +712,9 @@ test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks
 
 test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, skips drawn path when loaded, colour-matches within 25%', () => {
   const decalsJson = JSON.parse(read('assets/endolab/decals.json'));
-  assert.equal(decalsJson.polyp.length, 8, '8 polyp decals');
-  assert.equal(decalsJson['la-ab'].length, 6, '6 LA A/B decals');
-  assert.equal(decalsJson['la-cd'].length, 6, '6 LA C/D decals');
+  // Owner review 2026-12-16: three flat-disc polyps and every LA erosion patch looked pasted on and were dropped.
+  assert.equal(decalsJson.polyp.length, 5, '5 polyp decals');
+  assert.equal(decalsJson['la-ab'].length + decalsJson['la-cd'].length, 0, 'no LA erosion patches');
   assert.ok(Array.isArray(decalsJson.ulcer), 'ulcer list present');
 
   const srcJson = JSON.parse(read('assets/endolab/SOURCES.json')).decals.images;
@@ -816,7 +816,7 @@ test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, s
   // Once loaded: with real base, every Paris type with a decal uses drawImage and skips drawPolyp.
   imgReady = true;
   env.R.useDecals(decalsJson);
-  for (const cls of ['Ip', 'Isp', 'Is', 'IIa', 'IIb', 'IIc']) {
+  for (const cls of ['Ip', 'Isp', 'Is', 'IIa', 'IIc']) {
     stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls, at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
     const withDecal = countDraws(env.R, stPolyp, () => true);
     assert.equal(withDecal.drawnImgs.length, 1, `${cls} draws a decal image`);
@@ -826,25 +826,22 @@ test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, s
     assert.equal(withDecal.rects, 1, `${cls} skips drawn plaque speckles (only canvas clear)`);
   }
 
+  // IIb (flat) has no patch since the owner review: it falls back to the drawn polyp.
+  stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'IIb', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  assert.equal(countDraws(env.R, stPolyp, () => true).drawnImgs.length, 0, 'IIb falls back to the drawn polyp');
+
   // Without real base (drawn mode): drawPolyp runs, drawImage does not.
   stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'Is', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
   const drawnMode = countDraws(env.R, stPolyp, null);
   assert.equal(drawnMode.drawnImgs.length, 0, 'drawn mode does not use decals');
   assert.ok(drawnMode.ellipses > 0, 'drawn mode uses drawn polyp');
 
-  // OGD oesophagitis: real video stays active for esoph (unlike ulcer), and renders LA decal instead of drawEsoph.
+  // OGD lesion cases stay on the drawn view: the real erosion patches looked pasted on (owner review 2026-12-16).
   env.V.use({ frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } }, 'ogd');
-  const stLa = env.M.newState('ogd-la', 2);
-  stLa.s = 37; stLa.lens = null; stLa.hand = null;
-  const bLa = env.M.bendAt(env.M.ROUTES.ogd, stLa.s + 1.5);
-  stLa.tipX = bLa.x; stLa.tipY = bLa.y;
-  assert.equal(env.V.active(stLa), true, 'OGD video stays active for esoph findings');
-  const laDraw = countDraws(env.R, stLa, () => true);
-  assert.equal(laDraw.drawnImgs.length, 1, 'esoph draws a decal image');
-  assert.ok(/decal-la-(ab|cd)-/.test(laDraw.drawnImgs[0].src), 'picked LA decal');
-  assert.equal(laDraw.fills, 0, 'esoph skips drawn streak bands');
+  const stLa = env.M.newState('ogd-la', 2); stLa.s = 37;
+  assert.equal(env.V.active(stLa), false, 'OGD video stays off for the oesophagitis case');
   const stUlc = env.M.newState('ogd-bleed', 2); stUlc.s = 37;
-  assert.equal(env.V.active(stUlc), false, 'OGD video stays off for ulcer findings (no decals)');
+  assert.equal(env.V.active(stUlc), false, 'OGD video stays off for the ulcer case');
 
   // Colour-matching: sampled frame colour shifts the patch towards it by at most 25%.
   const envTint = makeEnv(true);
