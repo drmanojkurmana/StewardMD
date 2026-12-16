@@ -8,6 +8,9 @@
    Pure functions exported under node for unit tests; registers on host in the browser. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var node = typeof module !== "undefined" && module.exports;
 
   /* ================= Pure logic & algorithms ================= */
@@ -268,7 +271,12 @@
     } else {
       line = "temporary placeholder image, to be replaced before release";
     }
-    return '<p class="tok-instr-credit">' + esc(w.credit) + ": " + esc(line) + "</p>";
+    void w;
+    var info = cr && typeof cr === "object" && cr.generated ? { cr: "StewardMD", o: "stewardmd", ai: true }
+      : cr && typeof cr === "object" ? { cr: [cr.title, cr.author && ("by " + cr.author)].filter(Boolean).join(", "), li: cr.licence, u: cr.url || "" }
+      : { cr: line };
+    var html = attribLine(info);
+    return html ? '<p class="tok-instr-credit">' + html + "</p>" : "";
   }
 
   /* ================= Atlas Views ================= */

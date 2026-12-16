@@ -614,7 +614,7 @@
       if (typeof document === "undefined" || !document.createElement || !document.head) return Promise.resolve(null);
       return new Promise(function (resolve) {
         var s = document.createElement("script");
-        s.src = "/prep-bank-client.js?v=dp1";
+        s.src = "/prep-bank-client.js?v=img2";
         s.async = true;
         s.onload = function () { resolve(getPrepBankClient()); };
         s.onerror = function () { resolve(null); };

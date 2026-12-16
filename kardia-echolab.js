@@ -530,7 +530,7 @@
         '<div class="kel-real-row"><div class="kel-real-switch" role="group" aria-label="Image source">' +
         '<button type="button" class="kel-real-btn" id="krdRealSim" data-kel-real="simulated" aria-pressed="false">Simulated</button>' +
         '<button type="button" class="kel-real-btn" id="krdRealReal" data-kel-real="real" aria-pressed="true">Real</button></div>' +
-        '<button type="button" class="kel-real-label" id="krdRealLabel" aria-expanded="false">Real patient</button></div>' +
+        '<button type="button" class="kel-real-label" id="krdRealLabel" aria-haspopup="dialog">Real patient</button></div>' +
         '<p class="kel-real-credit" id="krdRealCredit" hidden></p>' +
         '<p class="kel-real-note" id="krdRealNote" role="status"></p>';
       realEls = { video: video, mask: mask, bar: bar,
@@ -540,9 +540,8 @@
       realEls.simBtn.addEventListener("click", function () { setRealPref("simulated"); });
       realEls.realBtn.addEventListener("click", function () { setRealPref("real"); });
       realEls.label.addEventListener("click", function () {
-        var open = realEls.credit.hidden;
-        realEls.credit.hidden = !open;
-        realEls.label.setAttribute("aria-expanded", String(open));
+        var btn = realEls.credit.querySelector("[data-smd-attrib]");
+        if (btn) btn.click();
       });
       video.addEventListener("error", function () { onRealClipFailed(); });
       return realEls;
@@ -623,15 +622,11 @@
         var attr = "";
         try { attr = G.KARDIA_CLIPS._pure.attributionLine(realClip); } catch (e) {}
         realEls.label.textContent = "Real patient: " + (realClip.title || "clip");
-        realEls.credit.innerHTML = "";
-        realEls.credit.textContent = attr;
-        if (realClip.licenceUrl) {
-          realEls.credit.appendChild(doc.createTextNode(" "));
-          var a = doc.createElement("a");
-          a.href = realClip.licenceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-          a.textContent = realClip.licence || "licence";
-          realEls.credit.appendChild(a);
-        }
+        // The credit shows only on tap of the small attribution line (smd-attrib.js, owner 2026-12-16).
+        var line = G.SMD_ATTRIB ? G.SMD_ATTRIB.link({ cr: attr || realClip.attribution || realClip.author || "",
+          li: realClip.licence, u: realClip.sourceUrl || realClip.source || "", video: true }) : "";
+        realEls.credit.innerHTML = line;
+        realEls.credit.hidden = !line;
       }
       var note = "";
       if (realStatus === "offline" && !realOfflineSaid) {

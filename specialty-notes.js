@@ -6,6 +6,9 @@
    one at a time. Read state: store.read[id] = the day the note was read to its sources. Pure checks load under node. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
@@ -93,7 +96,7 @@
         var m = b.img;
         return '<figure class="nt-fig"><button type="button" class="nt-fig-b" data-act="zoomfig" data-k="' + k + '" aria-label="' + s("enlarge", { x: D.t(m.alt, L()) }) + '">' +
           '<img src="' + I.esc(I.imgUrl(m.src)) + '" alt="' + I.esc(D.t(m.alt, L())) + '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async"></button>' +
-          "<figcaption>" + tt(m.caption) + ' <span class="sp-credit" lang="en">' + I.esc(D.t(m.credit, "en")) + "</span></figcaption></figure>";
+          "<figcaption>" + tt(m.caption) + attribLine({ cr: D.t(m.credit, "en") }) + "</figcaption></figure>";
       }
       return "";
     }

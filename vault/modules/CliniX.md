@@ -385,3 +385,13 @@ station in `skills/obgyn.json` / `systems/obgyn.json` if wanted).
   the official CBME 2024 list in `origin/feat/tokos2-nmc`. CliniX ignores the field; the Tokos mapping file can read it.
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
+
+## Present to Consultant card, spoken script voice, home close (2026-12-16)
+- **Card:** `renderPresentation` and the case-end button use `.cx-present` / `.cx-present-btn` (clinix.css): icon + one-line
+  label ("Generate spoken script", "Generate ward round script"), full width on phone, beside the text on iPad (>= 720px).
+  The old long label wrapped into a 4-line blob that overflowed the card.
+- **Read aloud:** the script screen reads through `SMD_SPEAK.say(txt, { natural: true, onProgress })`, the same way PrepNucleus
+  Voice mode reads (Phonon 31M on-device voice, waits for it, one-time 65 MB download shows a progress card `.cx-script-dl`,
+  system voice only as a fallback). No 1500-character cut. Stops on go/back/close. See smd-speak.js header.
+- **Home close:** `.cx-hero-close` is top RIGHT (owner 2026-12-16); the hero lost its 66px top gap so the logo and heading sit higher.
+- The viva voice (`speakText`) still uses the native TTS plugin directly.

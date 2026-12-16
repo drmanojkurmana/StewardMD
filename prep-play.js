@@ -690,7 +690,7 @@
         }).join("") + "</ol>" +
         (shown ? '<section class="pn-fb ' + ((mine ? mine.ok : x.ans === x.pick.a) ? "ok" : "no") + '" role="status"><p class="pn-verdict"><b>' + ((mine ? mine.ok : x.ans === x.pick.a) ? "Right" + (mine ? " in " + (mine.ms / 1000).toFixed(1) + " s" : "") : x.ans === -1 ? "Time up" : "Not this time") + "</b></p>" +
           "<p><b>" + esc(it.dx) + "</b></p>" + (it.finding ? "<p>" + esc(it.finding) + "</p>" : "") + (it.reason ? '<p class="pn-mut">' + esc(it.reason) + "</p>" : "") +
-          (it.credit ? '<p class="pn-mut pn-small">Image: ' + esc(it.credit) + (it.licence ? " · " + esc(it.licence) : "") + "</p>" : "") + "</section>" + boardHtml() : "");
+          (it.credit && G.SMD_ATTRIB ? '<p class="pn-mut pn-small">' + G.SMD_ATTRIB.link({ cr: it.credit, li: it.licence, u: it.sourceUrl || "" }) + "</p>" : "") + "</section>" + boardHtml() : "");
     }
     H.paint(H.bar("Spot diagnosis", esc(x.day), "back") + '<div class="pn-body pv-spot">' + body + "</div>");
   }

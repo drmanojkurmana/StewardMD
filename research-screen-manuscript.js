@@ -7589,9 +7589,18 @@
     return h.join("\n");
   }
 
+  function exportNoticeBannerHtml() {
+    if (!st.exportNotice) return "";
+    var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
+      (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
+    var spinHtml = st.exporting ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
+    return '<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '" style="display:flex;align-items:center;gap:10px;margin:8px 0;">' + spinHtml + '<span>' + esc(st.exportNotice) + '</span></div>';
+  }
+
   function jumpToSection(container, secId) {
     st.selectedSectionId = secId;
     st.viewMode = "editor";
+    st.phoneTab = "detail";
     render(container);
     setTimeout(function () {
       var editor = container.querySelector("#rmdSectionEditor");
@@ -8092,6 +8101,9 @@
       h.push('<div class="rmd-phone-notice">');
       h.push('  Tap a section to read, edit, or approve.');
       h.push('</div>');
+      if (st.phoneTab === "sections" && st.exportNotice) {
+        h.push('<div style="padding:0 12px;">' + exportNoticeBannerHtml() + '</div>');
+      }
     }
 
     /* Unified Draft your paper card (collapses to Redraft once draft exists) */
@@ -8188,10 +8200,7 @@
       h.push('</div>');
     }
     if (st.exportNotice) {
-      var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
-        (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
-      var spinHtml = st.exporting ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
-      h.push('<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '" style="display:flex;align-items:center;gap:10px;">' + spinHtml + '<span>' + esc(st.exportNotice) + '</span></div>');
+      h.push(exportNoticeBannerHtml());
     }
     if (st.consentBlocked) {
       h.push('<div style="margin: 0 0 12px;">');
