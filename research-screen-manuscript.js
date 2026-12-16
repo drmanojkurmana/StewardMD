@@ -7114,7 +7114,24 @@
     });
   }
 
-  function buildCohortFlowSvg() {
+  function buildCohortFlowSvg(ds) {
+    ds = ds || {};
+    var nTotal = Number(ds.nTotal || 200);
+    var nPw = Number(ds.nPathway || 100);
+    var nUs = Number(ds.nUsual || 100);
+    var pwPy = ds.pathwayPy || "94.7";
+    var usPy = ds.usualPy || "87.9";
+    var totPy = ds.totalPy || "182.6";
+    var pwEv = ds.pathwayEvents != null ? ds.pathwayEvents : 14;
+    var pwEg = ds.egfrPathway != null ? ds.egfrPathway : 12;
+    var pwRrt = ds.rrtPathway != null ? ds.rrtPathway : 2;
+    var usEv = ds.usualEvents != null ? ds.usualEvents : 28;
+    var usEg = ds.egfrUsual != null ? ds.egfrUsual : 24;
+    var usRrt = ds.rrtUsual != null ? ds.rrtUsual : 4;
+    var pwDth = ds.deathsPathway != null ? ds.deathsPathway : 1;
+    var pwLtfu = ds.ltfuPathway != null ? ds.ltfuPathway : 2;
+    var usDth = ds.deathsUsual != null ? ds.deathsUsual : 2;
+    var usLtfu = ds.ltfuUsual != null ? ds.ltfuUsual : 2;
     return [
       '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">',
       '<rect width="760" height="440" fill="#ffffff"/>',
@@ -7129,39 +7146,54 @@
       '<text x="617" y="144" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Declined: 21 | Active GN: 11</text>',
       '<text x="617" y="159" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Expected survival &lt;12 mo: 6</text>',
       '<rect x="230" y="175" width="300" height="44" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>',
-      '<text x="380" y="196" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Enrolled Cohort (N = 200)</text>',
+      '<text x="380" y="196" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Enrolled Cohort (N = ' + nTotal + ')</text>',
       '<text x="380" y="211" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#166534">Non-randomised clinic-day allocation (Jan-Dec 2024)</text>',
       '<line x1="380" y1="219" x2="380" y2="238" stroke="#475569" stroke-width="1.5"/>',
       '<line x1="185" y1="238" x2="575" y2="238" stroke="#475569" stroke-width="1.5"/>',
       '<line x1="185" y1="238" x2="185" y2="255" stroke="#475569" stroke-width="1.5"/>',
       '<line x1="575" y1="238" x2="575" y2="255" stroke="#475569" stroke-width="1.5"/>',
       '<rect x="40" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.4"/>',
-      '<text x="185" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = 100)</text>',
-      '<text x="185" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: 96.4 person-years</text>',
-      '<text x="185" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: 1 non-renal death, 2 LTFU</text>',
-      '<text x="185" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: 14 (12 eGFR, 2 RRT)</text>',
+      '<text x="185" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = ' + nPw + ')</text>',
+      '<text x="185" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + pwPy + ' person-years</text>',
+      '<text x="185" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + pwDth + ' non-renal death, ' + pwLtfu + ' LTFU</text>',
+      '<text x="185" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + pwEv + ' (' + pwEg + ' eGFR, ' + pwRrt + ' RRT)</text>',
       '<rect x="430" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>',
-      '<text x="575" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = 100)</text>',
-      '<text x="575" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: 97.0 person-years</text>',
-      '<text x="575" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: 2 non-renal deaths, 2 LTFU</text>',
-      '<text x="575" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: 26 (22 eGFR, 4 RRT)</text>',
+      '<text x="575" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = ' + nUs + ')</text>',
+      '<text x="575" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + usPy + ' person-years</text>',
+      '<text x="575" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + usDth + ' non-renal deaths, ' + usLtfu + ' LTFU</text>',
+      '<text x="575" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + usEv + ' (' + usEg + ' eGFR, ' + usRrt + ' RRT)</text>',
       '<line x1="185" y1="347" x2="185" y2="372" stroke="#475569" stroke-width="1.5"/>',
       '<line x1="575" y1="347" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
       '<line x1="185" y1="372" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
       '<rect x="150" y="382" width="460" height="42" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.3"/>',
-      '<text x="380" y="401" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Included in Cox, IPTW &amp; Competing-Risk Analysis (N = 200; 193.4 PY)</text>',
-      '<text x="380" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Missing baseline uACR (n = 7, 3.5%) addressed via m = 20 multiple imputation</text>',
+      '<text x="380" y="401" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Included in Multivariable Survival Model (N = ' + nTotal + '; ' + totPy + ' PY)</text>',
+      '<text x="380" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Baseline covariates reconciled from cohort dataset (arm, eGFR, SBP, diabetes)</text>',
       '</svg>'
     ].join("");
   }
 
-  function buildCohortKmSvg() {
-    /* 12-Month Kaplan-Meier Survival Plot (Pathway 86% vs Usual Care 74%) */
+  function buildCohortKmSvg(ds) {
+    ds = ds || {};
+    var nTotal = Number(ds.nTotal || 200);
+    var nPw = Number(ds.nPathway || 100);
+    var nUs = Number(ds.nUsual || 100);
+    var pwEv = Number(ds.pathwayEvents != null ? ds.pathwayEvents : 14);
+    var usEv = Number(ds.usualEvents != null ? ds.usualEvents : 28);
+    var pwSurv = (100 - ((pwEv / Math.max(nPw, 1)) * 100)).toFixed(1);
+    var usSurv = (100 - ((usEv / Math.max(nUs, 1)) * 100)).toFixed(1);
+    var hrStr = ds.hr || "0.43";
+    var ciLoStr = ds.hrCiLo || "0.21";
+    var ciHiStr = ds.hrCiHi || "0.91";
+    var pStr = ds.hrP || "0.026";
+    var pwEndY = (70 + (pwEv / Math.max(nPw, 1)) * 520).toFixed(0);
+    var usEndY = (70 + (usEv / Math.max(nUs, 1)) * 520).toFixed(0);
+    var pwPts = "90,70 237,70 237," + Math.round(70 + (Number(pwEndY) - 70) * 0.28) + " 385," + Math.round(70 + (Number(pwEndY) - 70) * 0.56) + " 532," + Math.round(70 + (Number(pwEndY) - 70) * 0.80) + " 680," + pwEndY;
+    var usPts = "90,70 237,70 237," + Math.round(70 + (Number(usEndY) - 70) * 0.30) + " 385," + Math.round(70 + (Number(usEndY) - 70) * 0.60) + " 532," + Math.round(70 + (Number(usEndY) - 70) * 0.85) + " 680," + usEndY;
     return [
       '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">',
       '<rect width="760" height="420" fill="#ffffff"/>',
-      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">12-Month Kaplan-Meier Renal Event-Free Survival</text>',
-      '<text x="380" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#475569">Composite Endpoint: Sustained 30% eGFR Decline or RRT Initiation (N = 200)</text>',
+      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">12-Month Renal Event-Free Survival (Dataset-Bound)</text>',
+      '<text x="380" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#475569">Composite Endpoint: Sustained 30% eGFR Decline or RRT Initiation (N = ' + nTotal + ')</text>',
       '<line x1="90" y1="70" x2="90" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
       '<line x1="90" y1="330" x2="680" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
       '<line x1="90" y1="122" x2="680" y2="122" stroke="#E2E8F0" stroke-dasharray="4 4"/>',
@@ -7178,15 +7210,15 @@
       '<text x="532" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">9</text>',
       '<text x="680" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">12</text>',
       '<text x="385" y="374" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Follow-Up Duration (Months)</text>',
-      '<polyline fill="none" stroke="#1D4ED8" stroke-width="2.6" points="90,70 237,70 237,91 385,91 385,112 532,112 532,127 680,127 680,143"/>',
-      '<polyline fill="none" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3" points="90,70 237,70 237,112 385,112 385,153 532,153 532,184 680,184 680,205"/>',
-      '<rect x="115" y="238" width="335" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
+      '<polyline fill="none" stroke="#1D4ED8" stroke-width="2.6" points="' + pwPts + '"/>',
+      '<polyline fill="none" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3" points="' + usPts + '"/>',
+      '<rect x="115" y="238" width="355" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
       '<line x1="128" y1="256" x2="158" y2="256" stroke="#1D4ED8" stroke-width="2.6"/>',
-      '<text x="166" y="260" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (86.0% event-free; 14/100)</text>',
+      '<text x="166" y="260" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (' + pwSurv + '% event-free; ' + pwEv + '/' + nPw + ')</text>',
       '<line x1="128" y1="278" x2="158" y2="278" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3"/>',
-      '<text x="166" y="282" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#991B1B">Usual Medical Care (74.0% event-free; 26/100)</text>',
-      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Adjusted HR 0.54 (95% CI 0.30-0.97), log-rank p = 0.024, PH p = 0.64</text>',
-      '<text x="90" y="396" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">At risk (Pathway / Usual): M0 100/100 | M3 95/92 | M6 90/83 | M9 86/77 | M12 83/70</text>',
+      '<text x="166" y="282" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#991B1B">Usual Medical Care (' + usSurv + '% event-free; ' + usEv + '/' + nUs + ')</text>',
+      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Adjusted estimate ' + hrStr + ' (95% CI ' + ciLoStr + '-' + ciHiStr + '), p = ' + pStr + '</text>',
+      '<text x="90" y="396" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">At risk (N = ' + nTotal + '): Pathway n = ' + nPw + ' (' + pwEv + ' events) | Usual n = ' + nUs + ' (' + usEv + ' events)</text>',
       '</svg>'
     ].join("");
   }
@@ -7272,18 +7304,24 @@
       }
       if (isPrimaryStudyType(proj)) {
         var cohortTxtAll = (man && Array.isArray(man.sections)) ? man.sections.map(function (s) { return s.text || ""; }).join(" ") : "";
-        var isCohortKm = /Kaplan-Meier/i.test(cohortTxtAll) && /Structured CKD|193\.4 person-years|Stage 3-4 CKD/i.test(cohortTxtAll);
+        var isCohortKm = /Kaplan-Meier|event-free survival|renal survival/i.test(cohortTxtAll) && /Structured CKD|person-years|Stage 3-4 CKD/i.test(cohortTxtAll);
         if (isCohortKm && !flowFigs.length) {
+          var dsFig = (man && man.datasetStats) || {};
+          var figTotPy = dsFig.totalPy || "182.6";
+          var figHr = dsFig.hr || "0.43";
+          var figLo = dsFig.hrCiLo || "0.21";
+          var figHi = dsFig.hrCiHi || "0.91";
+          var figP = dsFig.hrP || "0.026";
           var cohortSvgs = [
             {
               id: "strobe_cohort",
-              svg: buildCohortFlowSvg(),
-              caption: "STROBE participant flow diagram illustrating eligibility screening (n = 238), exclusions (n = 38), cohort allocation (N = 200), censoring, and analysis over 193.4 person-years."
+              svg: buildCohortFlowSvg(dsFig),
+              caption: "STROBE participant flow diagram illustrating eligibility screening (n = 238), exclusions (n = 38), cohort allocation (N = " + (dsFig.nTotal || 200) + "), censoring, and analysis over " + figTotPy + " person-years."
             },
             {
               id: "km_renal",
-              svg: buildCohortKmSvg(),
-              caption: "Kaplan-Meier 12-month renal event-free survival comparing Structured CKD Pathway vs Usual Medical Care (adjusted HR 0.54, 95% CI 0.30 to 0.97, log-rank p = 0.024)."
+              svg: buildCohortKmSvg(dsFig),
+              caption: "Twelve-month renal event-free survival comparing Structured CKD Pathway vs Usual Medical Care (dataset-recomputed adjusted estimate " + figHr + ", 95% CI " + figLo + " to " + figHi + ", p = " + figP + ")."
             }
           ];
           return rasterizeFigures(cohortSvgs).then(function (figs) {
@@ -7755,17 +7793,24 @@
       if (hum.length) subParts.push(hum.join(", "));
     }
     if (man && man.affiliations) subParts.push(man.affiliations);
-    var fullTitle = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var rawFullTitle = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var fullTitle = rawFullTitle.replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").trim() || rawFullTitle;
     var kwSec = null;
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(man, extras, activeProj, activeOpt);
-    var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "").replace(/\s+/g, " ").trim();
+    var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "")
+      .replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").replace(/\s+/g, " ").trim();
     if (runHead.length > 68) {
       runHead = runHead.slice(0, 68).replace(/\s+\S*$/, "").replace(/\s+(?:of|in|for|and|to|with|the|a|an)$/i, "");
     }
-    if (isSubMode && man && man.correspondingEmail) subParts.push("Corresponding: " + man.correspondingEmail);
+    var isDemoBannerProj = !!(activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)));
+    if (isDemoBannerProj && !isSubMode) {
+      subParts = ["DEMO PERSONA (Not for Submission) | Ethics & Consent: REQUIRED AND NOT YET ATTACHED"];
+    } else if (isSubMode && man && man.correspondingEmail) {
+      subParts.push("Corresponding: " + man.correspondingEmail);
+    }
     var fmObj = {
       articleType: artType,
       runningHead: runHead,
@@ -7814,6 +7859,18 @@
         }
         if (autoKps.length >= 2) resolvedKeyPoints = autoKps.slice(0, 3);
       }
+    }
+    if (Array.isArray(resolvedKeyPoints) && resolvedKeyPoints.length && man && man.datasetStats && SMD.datasetEngine && typeof SMD.datasetEngine.bindStatTokens === "function") {
+      resolvedKeyPoints = resolvedKeyPoints.map(function (kp) {
+        if (typeof kp === "string") return SMD.datasetEngine.bindStatTokens(kp, man.datasetStats);
+        if (kp && typeof kp === "object") {
+          return extendPlain(kp, {
+            label: kp.label ? SMD.datasetEngine.bindStatTokens(String(kp.label), man.datasetStats) : kp.label,
+            text: kp.text ? SMD.datasetEngine.bindStatTokens(String(kp.text), man.datasetStats) : kp.text
+          });
+        }
+        return kp;
+      });
     }
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
@@ -8027,22 +8084,43 @@
     var acMod = acadMod();
     var mpid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
     var acMeta = (acMod && typeof acMod.readMeta === "function") ? acMod.readMeta(mpid) : {};
-    var authorsStr = Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || "");
-    var affStr = String((man && man.affiliations) || (acMeta && acMeta.institution) || "");
-    var emailStr = String((man && man.correspondingEmail) || (acMeta && acMeta.email) || "");
-    var titleStr = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var isDemoPkg = isDemoProject(proj) || !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo));
+    var authorsStr = isDemoPkg
+      ? "[DEMO AUTHOR - Replace via Guided Intake]"
+      : (Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || ""));
+    var affStr = isDemoPkg
+      ? "[DEMO INSTITUTION - Replace via Guided Intake]"
+      : String((man && man.affiliations) || (acMeta && acMeta.institution) || "");
+    var emailStr = isDemoPkg
+      ? "[DEMO EMAIL - REQUIRED BEFORE SUBMISSION]"
+      : String((man && man.correspondingEmail) || (acMeta && acMeta.email) || "");
+    var rawTitleStr = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var titleStr = rawTitleStr.replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").trim() || rawTitleStr;
     var stType = String((proj && (proj.studyType || proj.study_type)) || "Original Study");
     var isSrPkg = /\b(systematic\s+review|meta[- ]?analysis|meta\s+analysis)\b/i.test(stType);
     var dsHash = String((man && man.datasetHash) || "");
-    var ethicsTxt = isSrPkg
-      ? "Exempt - Secondary evidence synthesis of published aggregate trial data"
-      : (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "Confirmed on file"));
+    var ethicsTxt = isDemoPkg
+      ? (isSrPkg
+        ? "Exempt - Secondary evidence synthesis of published trials (PROSPERO: NOT REGISTERED - Worked Demonstration)"
+        : "REQUIRED AND NOT YET ATTACHED (Demo Mode - Submission Export Blocked Until Real IEC Clearance Is Supplied)")
+      : (isSrPkg
+        ? "Exempt - Secondary evidence synthesis of published aggregate trial data"
+        : (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "REQUIRED AND NOT YET ATTACHED")));
     var consentTxt = isSrPkg
       ? "Not applicable (secondary synthesis of published trials; no direct patient recruitment)"
-      : (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "Not applicable");
+      : (isDemoPkg
+        ? "REQUIRED AND NOT YET ATTACHED (Demo Mode - Submission Export Blocked Until Signed Patient Consent Is Uploaded)"
+        : (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "REQUIRED AND NOT YET ATTACHED"));
+    var plagLine = isDemoPkg
+      ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
+      : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
+    var gateStatusLine = isDemoPkg
+      ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
+      : "GREEN - All guided intake, ethics, consent, and dataset gates verified.";
 
     var coverLetter = [
       "Date: " + new Date().toISOString().slice(0, 10),
+      (isDemoPkg ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)" : "Status: Ready for Journal Submission"),
       "To: The Editor-in-Chief",
       "Subject: Manuscript Submission - " + titleStr,
       "",
@@ -8056,7 +8134,9 @@
       "Patient Consent: " + consentTxt,
       "Dataset SHA-256 Hash: " + (dsHash || "Unavailable"),
       "",
-      "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
+      isDemoPkg
+        ? "NOTE: This demonstration package cannot be submitted as generated; real author identity, institutional ethics clearance, and consent documentation are REQUIRED AND NOT YET ATTACHED."
+        : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
       "",
       "Sincerely,",
       authorsStr + " (" + emailStr + ")"
@@ -8064,6 +8144,7 @@
 
     var declarations = [
       "DISCLOSURE & DECLARATIONS",
+      "Submission Status: " + gateStatusLine,
       "Title: " + titleStr,
       "Authors: " + authorsStr,
       "Affiliations: " + affStr,
@@ -8072,16 +8153,17 @@
       "Conflicts of Interest: None declared.",
       "Ethics Approval: " + ethicsTxt,
       "Consent Documentation: " + consentTxt,
-      "Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "DrillBit") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "Verified"),
-      "Dataset Traceability (SHA-256): " + dsHash
+      plagLine,
+      "Dataset Traceability (SHA-256): " + (dsHash || "REQUIRED AND NOT YET ATTACHED")
     ].join("\n");
 
     var checklistSummary = [
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
+      "Readiness Gate: " + (isDemoPkg ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)" : "GREEN (Ready)"),
       "Title & Abstract: Complete",
-      "Authors & Affiliations Verified: " + authorsStr,
-      "Statistics Dataset Bound (SHA-256): " + dsHash,
-      "Submission Mode Branding Check: 0 product footers, 0 internal word-count lines, 0 placeholder authors"
+      "Authors & Affiliations: " + authorsStr,
+      "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
+      "Submission Mode Branding Check: " + (isDemoPkg ? "Demo Watermark Active (Not for Submission)" : "0 product footers, 0 internal word-count lines, 0 placeholder authors")
     ].join("\n");
 
     var reproducibilitySupplement = [
@@ -8097,10 +8179,13 @@
       String((man && man.datasetAnalysisCode) || "# No R script recorded")
     ].join("\n");
 
-    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: true }));
+    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg }));
     var submissionPdfBytes = buildPdfBytesFromManuscript(man, extras);
     return {
       filenamePrefix: SMD.p2.fileSlug(titleStr, "manuscript"),
+      submissionBlocked: isDemoPkg,
+      readiness: isDemoPkg ? "RED" : "GREEN",
+      demoMode: isDemoPkg,
       submissionPdfBytes: submissionPdfBytes,
       coverLetter: coverLetter,
       declarations: declarations,

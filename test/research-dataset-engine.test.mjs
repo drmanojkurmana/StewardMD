@@ -154,3 +154,50 @@ test("v7 single source of truth: changing 1 CSV row updates Abstract, Body, Tabl
   assert.ok(Number(rSep.stats.durAdjOr) < 50);
   assert.ok(Number(rSep.stats.hba1cAdjOr) < 50);
 });
+
+test("v8 deep binding: computeCase separates Day 42 from Day 96 and Cohort/CaseControl/Thesis recompute baseline Table 1 vars", () => {
+  const caseCsv = [
+    "day,date,alt,ast,alp,tbili,inr,uln_alt,uln_alp",
+    "0,2026-08-11,22,20,78,0.7,1.0,40,120",
+    "21,2026-09-01,840,690,145,6.2,1.3,40,120",
+    "28,2026-09-08,410,290,124,3.1,1.1,40,120",
+    "42,2026-09-22,38,34,84,0.9,1.0,40,120",
+    "96,2026-11-15,24,22,76,0.6,1.0,40,120"
+  ].join("\n");
+  const rCase = ds.computeFromDataset("case", caseCsv);
+  assert.equal(rCase.stats.day42Day, "42");
+  assert.equal(rCase.stats.day42Alt, "38");
+  assert.equal(rCase.stats.day42Bili, "0.9");
+  assert.equal(rCase.stats.recDay, "96");
+  assert.equal(rCase.stats.recAlt, "24");
+  assert.equal(rCase.stats.recBili, "0.6");
+
+  const coh1 = [
+    "id,arm,followup_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    "1,pathway,1.0,0,0,0,0,0,1,-1.5,38,136,1",
+    "2,pathway,1.0,0,0,0,0,0,1,-1.8,42,132,0",
+    "3,usual,0.6,1,1,0,0,0,0,-4.9,30,148,1",
+    "4,usual,1.0,0,0,0,0,0,1,-2.2,40,134,0"
+  ].join("\n");
+  const coh2 = coh1.replace("1,pathway,1.0,0,0,0,0,0,1,-1.5,38,136,1", "1,pathway,1.0,0,0,0,0,0,1,-1.5,52,150,0");
+  const rc1 = ds.computeFromDataset("cohort", coh1);
+  const rc2 = ds.computeFromDataset("cohort", coh2);
+  assert.equal(rc1.stats.egfrPathwayMean, "40.0");
+  assert.equal(rc2.stats.egfrPathwayMean, "47.0");
+  assert.notEqual(rc1.stats.dmPathwayPct, rc2.stats.dmPathwayPct);
+  assert.notEqual(rc1.stats.sbpPathwayMean, rc2.stats.sbpPathwayMean);
+
+  const thCsv = [
+    "id,dr_status,etdrs_grade,dm_duration_yr,hba1c_pct,uacr_mgg,sbp_mmhg",
+    "1,0,0,3.2,6.8,14,126",
+    "2,0,0,5.0,7.2,35,142",
+    "3,1,1,8.0,8.2,48,148",
+    "4,1,2,10.2,9.1,68,154"
+  ].join("\n");
+  const rTh = ds.computeFromDataset("thesis", thCsv);
+  assert.equal(rTh.stats.microalbDrPct, "100.0%");
+  assert.equal(rTh.stats.microalbNoDrPct, "50.0%");
+  assert.equal(rTh.stats.htnDrPct, "100.0%");
+  assert.equal(rTh.stats.htnNoDrPct, "50.0%");
+  assert.ok(Number(rTh.stats.uacrDrMean) > Number(rTh.stats.uacrNoDrMean));
+});

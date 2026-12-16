@@ -450,4 +450,8 @@ test("v7 gates: checkStatisticalSanity, checkDummyAttachments, and checkPdfVsPac
   const evalCodes = evalBlocked.red.map((x) => x.code);
   assert.ok(evalCodes.includes("separation_or_implausible_stat"));
   assert.ok(evalCodes.includes("dummy_attachment_blocked"));
+
+  const mdLeak = gates.checkTypographyLint("Author Contributions: Data Availability:** Available on request.");
+  assert.equal(mdLeak.length, 1);
+  assert.equal(mdLeak[0].code, "raw_ascii_typography_leak");
 });

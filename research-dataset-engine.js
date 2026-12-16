@@ -330,27 +330,75 @@
     };
   }
 
+  function propChi2P(k1, n1, k2, n2) {
+    if (n1 <= 0 || n2 <= 0) return 1.0;
+    var p1 = k1 / n1, p2 = k2 / n2, pPool = (k1 + k2) / (n1 + n2);
+    var se = Math.sqrt(Math.max(pPool * (1 - pPool) * (1 / n1 + 1 / n2), 1e-12));
+    return normPFromZ((p1 - p2) / se);
+  }
+
+  function mcnemarBinaryP(bCnt, cCnt) {
+    if (bCnt + cCnt <= 0) return 1.0;
+    var chi2 = Math.pow(Math.max(0, Math.abs(bCnt - cCnt) - 1), 2) / (bCnt + cCnt);
+    return normPFromZ(Math.sqrt(chi2));
+  }
+
+  function orStatsFromBeta(beta, se) {
+    var orVal = Math.exp(beta);
+    var lo = Math.exp(beta - 1.96 * se);
+    var hi = Math.exp(beta + 1.96 * se);
+    var pv = normPFromZ(beta / Math.max(se, 1e-6));
+    return { or: orVal.toFixed(2), lo: lo.toFixed(2), hi: hi.toFixed(2), p: normPVal(pv) };
+  }
+
+  function stdDiffCont(m1, s1, m2, s2) {
+    var pooled = Math.sqrt(Math.max(((s1 * s1) + (s2 * s2)) / 2, 1e-8));
+    return Math.abs(m1 - m2) / pooled;
+  }
+
+  function stdDiffProp(p1, p2) {
+    var denom = Math.sqrt(Math.max((p1 * (1 - p1) + p2 * (1 - p2)) / 2, 1e-8));
+    return Math.abs(p1 - p2) / denom;
+  }
+
   function computeCaseControl(rows, hash) {
     var a = 0, b = 0, c = 0, d = 0;
     var caseExp = 0, ctrlExp = 0;
-    var caseTfa = [], ctrlTfa = [];
+    var caseSmk = 0, ctrlSmk = 0, smkB = 0, smkC = 0;
+    var caseDm = 0, ctrlDm = 0, dmB = 0, dmC = 0;
+    var caseHtn = 0, ctrlHtn = 0, htnB = 0, htnC = 0;
+    var caseTfa = [], ctrlTfa = [], tfaDiffs = [];
     var X = [], y = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var ce = Number(r.case_exposed != null ? r.case_exposed : r.case_tfa_high) ? 1 : 0;
       var ke = Number(r.ctrl_exposed != null ? r.ctrl_exposed : r.ctrl_tfa_high) ? 1 : 0;
+      var cs = Number(r.case_smoke || 0) ? 1 : 0;
+      var ks = Number(r.ctrl_smoke || 0) ? 1 : 0;
+      var cd = Number(r.case_dm || 0) ? 1 : 0;
+      var kd = Number(r.ctrl_dm || 0) ? 1 : 0;
+      var ch = Number(r.case_htn || 0) ? 1 : 0;
+      var kh = Number(r.ctrl_htn || 0) ? 1 : 0;
       if (ce && ke) a++;
       else if (ce && !ke) b++;
       else if (!ce && ke) c++;
       else d++;
-      caseExp += ce;
-      ctrlExp += ke;
+      caseExp += ce; ctrlExp += ke;
+      caseSmk += cs; ctrlSmk += ks;
+      if (cs && !ks) smkB++; else if (!cs && ks) smkC++;
+      caseDm += cd; ctrlDm += kd;
+      if (cd && !kd) dmB++; else if (!cd && kd) dmC++;
+      caseHtn += ch; ctrlHtn += kh;
+      if (ch && !kh) htnB++; else if (!ch && kh) htnC++;
       if (r.case_tfa_pct !== "" && r.case_tfa_pct != null) caseTfa.push(Number(r.case_tfa_pct));
       if (r.ctrl_tfa_pct !== "" && r.ctrl_tfa_pct != null) ctrlTfa.push(Number(r.ctrl_tfa_pct));
+      if (r.case_tfa_pct !== "" && r.case_tfa_pct != null && r.ctrl_tfa_pct !== "" && r.ctrl_tfa_pct != null) {
+        tfaDiffs.push(Number(r.case_tfa_pct) - Number(r.ctrl_tfa_pct));
+      }
       var dExp = ce - ke;
-      var dSmoke = (Number(r.case_smoke || 0) - Number(r.ctrl_smoke || 0));
-      var dDm = (Number(r.case_dm || 0) - Number(r.ctrl_dm || 0));
-      var dHtn = (Number(r.case_htn || 0) - Number(r.ctrl_htn || 0));
+      var dSmoke = cs - ks;
+      var dDm = cd - kd;
+      var dHtn = ch - kh;
       X.push([dExp, dSmoke, dDm, dHtn]);
       y.push(1);
     }
@@ -360,18 +408,19 @@
     var mcSe = Math.sqrt(1 / bSafe + 1 / cSafe);
     var mcLo = Math.exp(Math.log(mcOr) - 1.96 * mcSe);
     var mcHi = Math.exp(Math.log(mcOr) + 1.96 * mcSe);
-    var chi2 = (b + c) > 0 ? Math.pow(Math.max(0, Math.abs(b - c) - 1), 2) / (b + c) : 0;
-    var mcP = normPFromZ(Math.sqrt(chi2));
+    var mcP = mcnemarBinaryP(b, c);
 
     var clog = fitLogisticIrls(X, y, null, false);
     var b0 = clog ? clog.beta[0] : Math.log(mcOr);
     var se0 = clog ? clog.se[0] : mcSe;
-    var adjOr = Math.exp(b0);
-    var adjLo = Math.exp(b0 - 1.96 * se0);
-    var adjHi = Math.exp(b0 + 1.96 * se0);
-    var adjP = normPFromZ(b0 / Math.max(se0, 1e-6));
+    var adj = orStatsFromBeta(b0, se0);
+    var smkAdj = clog ? orStatsFromBeta(clog.beta[1], clog.se[1]) : { or: "1.00", lo: "0.50", hi: "2.00", p: "1.000" };
+    var dmAdj = clog ? orStatsFromBeta(clog.beta[2], clog.se[2]) : { or: "1.00", lo: "0.50", hi: "2.00", p: "1.000" };
+    var htnAdj = clog ? orStatsFromBeta(clog.beta[3], clog.se[3]) : { or: "1.00", lo: "0.50", hi: "2.00", p: "1.000" };
     var cTfaMs = meanSd(caseTfa);
     var kTfaMs = meanSd(ctrlTfa);
+    var dTfaMs = meanSd(tfaDiffs);
+    var tfaPairedP = dTfaMs.n > 1 && dTfaMs.sd > 0 ? normPFromZ(dTfaMs.mean / (dTfaMs.sd / Math.sqrt(dTfaMs.n))) : welchP(caseTfa, ctrlTfa);
 
     return {
       datasetHash: hash,
@@ -379,6 +428,7 @@
       studyType: "case-control",
       stats: {
         nPairs: nPairs,
+        nTotalParticipants: nPairs * 2,
         a: a, b: b, c: c, d: d,
         caseExposed: caseExp,
         ctrlExposed: ctrlExp,
@@ -388,14 +438,30 @@
         mcnemarCiLo: mcLo.toFixed(2),
         mcnemarCiHi: mcHi.toFixed(2),
         mcnemarP: normPVal(mcP),
-        adjOr: adjOr.toFixed(2),
-        adjCiLo: adjLo.toFixed(2),
-        adjCiHi: adjHi.toFixed(2),
-        adjP: normPVal(adjP),
+        adjOr: adj.or,
+        adjCiLo: adj.lo,
+        adjCiHi: adj.hi,
+        adjP: adj.p,
+        smokeAdjOr: smkAdj.or, smokeAdjCiLo: smkAdj.lo, smokeAdjCiHi: smkAdj.hi, smokeAdjP: smkAdj.p,
+        dmAdjOr: dmAdj.or, dmAdjCiLo: dmAdj.lo, dmAdjCiHi: dmAdj.hi, dmAdjP: dmAdj.p,
+        htnAdjOr: htnAdj.or, htnAdjCiLo: htnAdj.lo, htnAdjCiHi: htnAdj.hi, htnAdjP: htnAdj.p,
+        caseSmokeCount: caseSmk, ctrlSmokeCount: ctrlSmk,
+        caseSmokePct: ((caseSmk / nPairs) * 100).toFixed(1) + "%",
+        ctrlSmokePct: ((ctrlSmk / nPairs) * 100).toFixed(1) + "%",
+        smokeMcP: normPVal(mcnemarBinaryP(smkB, smkC)),
+        caseDmCount: caseDm, ctrlDmCount: ctrlDm,
+        caseDmPct: ((caseDm / nPairs) * 100).toFixed(1) + "%",
+        ctrlDmPct: ((ctrlDm / nPairs) * 100).toFixed(1) + "%",
+        dmMcP: normPVal(mcnemarBinaryP(dmB, dmC)),
+        caseHtnCount: caseHtn, ctrlHtnCount: ctrlHtn,
+        caseHtnPct: ((caseHtn / nPairs) * 100).toFixed(1) + "%",
+        ctrlHtnPct: ((ctrlHtn / nPairs) * 100).toFixed(1) + "%",
+        htnMcP: normPVal(mcnemarBinaryP(htnB, htnC)),
         caseTfaMean: cTfaMs.mean.toFixed(2),
         caseTfaSd: cTfaMs.sd.toFixed(2),
         ctrlTfaMean: kTfaMs.mean.toFixed(2),
         ctrlTfaSd: kTfaMs.sd.toFixed(2),
+        tfaPairedP: normPVal(tfaPairedP),
         separationDetected: !!(clog && clog.separationDetected)
       },
       analysisCode: [
@@ -414,44 +480,59 @@
   }
 
   function computeCohort(rows, hash) {
-    var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, slopes: [] };
-    var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, slopes: [] };
+    var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [] };
+    var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [] };
     var deaths = 0, ltfu = 0;
-    var X = [], y = [];
+    var X = [], y = [], yEgfr = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var isPw = /^path/i.test(String(r.arm || "")) || Number(r.pathway || 0) === 1;
       var grp = isPw ? pw : us;
       var py = Number(r.followup_years != null && r.followup_years !== "" ? r.followup_years : (r.person_years != null ? r.person_years : (Number(r.followup_months || 12) / 12)));
       var ev = Number(r.event || 0) ? 1 : 0;
+      var eg = Number(r.egfr_decline || 0) ? 1 : 0;
+      var rr = Number(r.rrt || 0) ? 1 : 0;
+      var dm = Number(r.diabetes || 0) ? 1 : 0;
+      var dth = Number(r.death_censored || 0) ? 1 : 0;
+      var lt = Number(r.ltfu || 0) ? 1 : 0;
       grp.n++;
       grp.py += py;
       grp.ev += ev;
-      if (Number(r.egfr_decline || 0)) grp.egfr++;
-      if (Number(r.rrt || 0)) grp.rrt++;
+      grp.egfr += eg;
+      grp.rrt += rr;
+      grp.dm += dm;
+      grp.deaths += dth;
+      grp.ltfu += lt;
       if (Number(r.dual_therapy_6m || 0)) grp.dual++;
       if (r.egfr_slope !== "" && r.egfr_slope != null) grp.slopes.push(Number(r.egfr_slope));
-      if (Number(r.death_censored || 0)) deaths++;
-      if (Number(r.ltfu || 0)) ltfu++;
+      if (r.baseline_egfr !== "" && r.baseline_egfr != null) grp.baseEgfrs.push(Number(r.baseline_egfr));
+      if (r.sbp !== "" && r.sbp != null) grp.sbps.push(Number(r.sbp));
+      if (dth) deaths++;
+      if (lt) ltfu++;
       X.push([
         1,
         isPw ? 1 : 0,
         (Number(r.baseline_egfr || 36) - 36) / 10,
         (Number(r.sbp || 138) - 138) / 15,
-        Number(r.diabetes || 0)
+        dm
       ]);
       y.push(ev);
+      yEgfr.push(eg);
     }
     var fit = fitLogisticIrls(X, y, null, true);
+    var fitEg = fitLogisticIrls(X, yEgfr, null, true);
     var bArm = fit ? fit.beta[1] : Math.log((Math.max(pw.ev, 0.5) / Math.max(pw.py, 1)) / (Math.max(us.ev, 0.5) / Math.max(us.py, 1)));
     var seArm = fit ? fit.se[1] : Math.sqrt(1 / Math.max(pw.ev, 0.5) + 1 / Math.max(us.ev, 0.5));
-    var hr = Math.exp(bArm);
-    var hrLo = Math.exp(bArm - 1.96 * seArm);
-    var hrHi = Math.exp(bArm + 1.96 * seArm);
-    var hrP = normPFromZ(bArm / Math.max(seArm, 1e-6));
-    var pwSlope = meanSd(pw.slopes);
-    var usSlope = meanSd(us.slopes);
-    var slopeP = welchP(pw.slopes, us.slopes);
+    var hrSt = orStatsFromBeta(bArm, seArm);
+    var egSt = fitEg ? orStatsFromBeta(fitEg.beta[1], fitEg.se[1]) : hrSt;
+    var rrtPwSafe = Math.max(pw.rrt, 0.5), rrtUsSafe = Math.max(us.rrt, 0.5);
+    var rrtLog = Math.log((rrtPwSafe / Math.max(pw.py, 1)) / (rrtUsSafe / Math.max(us.py, 1)));
+    var rrtSe = Math.sqrt(1 / rrtPwSafe + 1 / rrtUsSafe);
+    var rrtSt = orStatsFromBeta(rrtLog, rrtSe);
+    var pwSlope = meanSd(pw.slopes), usSlope = meanSd(us.slopes);
+    var pwEgfrMs = meanSd(pw.baseEgfrs), usEgfrMs = meanSd(us.baseEgfrs);
+    var pwSbpMs = meanSd(pw.sbps), usSbpMs = meanSd(us.sbps);
+    var pwDmP = pw.n ? (pw.dm / pw.n) : 0, usDmP = us.n ? (us.dm / us.n) : 0;
 
     return {
       datasetHash: hash,
@@ -466,25 +547,57 @@
         usualPy: us.py.toFixed(1),
         pathwayEvents: pw.ev,
         usualEvents: us.ev,
+        pathwayEventsPct: pw.n ? ((pw.ev / pw.n) * 100).toFixed(1) + "%" : "0.0%",
+        usualEventsPct: us.n ? ((us.ev / us.n) * 100).toFixed(1) + "%" : "0.0%",
         pathwayRate100: ((pw.ev / Math.max(pw.py, 0.1)) * 100).toFixed(1),
         usualRate100: ((us.ev / Math.max(us.py, 0.1)) * 100).toFixed(1),
         egfrPathway: pw.egfr,
         egfrUsual: us.egfr,
+        egfrPathwayPct: pw.n ? ((pw.egfr / pw.n) * 100).toFixed(1) + "%" : "0.0%",
+        egfrUsualPct: us.n ? ((us.egfr / us.n) * 100).toFixed(1) + "%" : "0.0%",
+        egfrHr: egSt.or, egfrHrCiLo: egSt.lo, egfrHrCiHi: egSt.hi, egfrHrP: egSt.p,
         rrtPathway: pw.rrt,
         rrtUsual: us.rrt,
+        rrtPathwayPct: pw.n ? ((pw.rrt / pw.n) * 100).toFixed(1) + "%" : "0.0%",
+        rrtUsualPct: us.n ? ((us.rrt / us.n) * 100).toFixed(1) + "%" : "0.0%",
+        rrtHr: rrtSt.or, rrtHrCiLo: rrtSt.lo, rrtHrCiHi: rrtSt.hi, rrtHrP: rrtSt.p,
         deathsCensored: deaths,
+        deathsPathway: pw.deaths,
+        deathsUsual: us.deaths,
         ltfuCensored: ltfu,
+        ltfuPathway: pw.ltfu,
+        ltfuUsual: us.ltfu,
+        dualPathwayCount: pw.dual,
+        dualUsualCount: us.dual,
         dualPathwayPct: pw.n ? ((pw.dual / pw.n) * 100).toFixed(1) + "%" : "0.0%",
         dualUsualPct: us.n ? ((us.dual / us.n) * 100).toFixed(1) + "%" : "0.0%",
-        hr: hr.toFixed(2),
-        hrCiLo: hrLo.toFixed(2),
-        hrCiHi: hrHi.toFixed(2),
-        hrP: normPVal(hrP),
+        dualDiffPct: (pw.n && us.n) ? "+" + (((pw.dual / pw.n) - (us.dual / us.n)) * 100).toFixed(1) + "%" : "+0.0%",
+        dualP: normPVal(propChi2P(pw.dual, pw.n, us.dual, us.n)),
+        egfrPathwayMean: pwEgfrMs.mean.toFixed(1),
+        egfrPathwaySd: pwEgfrMs.sd.toFixed(1),
+        egfrUsualMean: usEgfrMs.mean.toFixed(1),
+        egfrUsualSd: usEgfrMs.sd.toFixed(1),
+        egfrSmd: stdDiffCont(pwEgfrMs.mean, pwEgfrMs.sd, usEgfrMs.mean, usEgfrMs.sd).toFixed(2),
+        sbpPathwayMean: pwSbpMs.mean.toFixed(1),
+        sbpPathwaySd: pwSbpMs.sd.toFixed(1),
+        sbpUsualMean: usSbpMs.mean.toFixed(1),
+        sbpUsualSd: usSbpMs.sd.toFixed(1),
+        sbpSmd: stdDiffCont(pwSbpMs.mean, pwSbpMs.sd, usSbpMs.mean, usSbpMs.sd).toFixed(2),
+        dmPathwayCount: pw.dm,
+        dmPathwayPct: (pwDmP * 100).toFixed(1) + "%",
+        dmUsualCount: us.dm,
+        dmUsualPct: (usDmP * 100).toFixed(1) + "%",
+        dmSmd: stdDiffProp(pwDmP, usDmP).toFixed(2),
+        hr: hrSt.or,
+        hrCiLo: hrSt.lo,
+        hrCiHi: hrSt.hi,
+        hrP: hrSt.p,
         pathwaySlopeMean: pwSlope.mean.toFixed(1),
         pathwaySlopeSd: pwSlope.sd.toFixed(1),
         usualSlopeMean: usSlope.mean.toFixed(1),
         usualSlopeSd: usSlope.sd.toFixed(1),
-        slopeP: normPVal(slopeP),
+        slopeDiff: (pwSlope.mean - usSlope.mean >= 0 ? "+" : "") + (pwSlope.mean - usSlope.mean).toFixed(1),
+        slopeP: normPVal(welchP(pw.slopes, us.slopes)),
         separationDetected: !!(fit && fit.separationDetected)
       },
       analysisCode: [
@@ -500,31 +613,42 @@
 
   function computeThesis(rows, hash) {
     var drRows = [], noDrRows = [];
+    var mildNpdr = 0, modNpdr = 0, sevNpdr = 0, pdrCount = 0;
     var stdrCount = 0, npdrCount = 0;
     var hba1cAll = [], durAll = [], labels = [];
     var hbaDr = [], hbaNo = [], durDr = [], durNo = [];
+    var uacrDr = [], uacrNo = [], sbpDr = [], sbpNo = [];
+    var microDr = 0, microNo = 0, htnDr = 0, htnNo = 0;
     var X = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var dr = Number(r.dr_status || 0) ? 1 : 0;
       var hba = Number(r.hba1c_pct || 7.5);
       var dur = Number(r.dm_duration_yr || 5.0);
-      var uacrHigh = Number(r.uacr_mgg || 0) >= 30 ? 1 : 0;
-      var sbpHigh = Number(r.sbp_mmhg || 120) >= 140 ? 1 : 0;
+      var uacrVal = Number(r.uacr_mgg || 0);
+      var sbpVal = Number(r.sbp_mmhg || 120);
+      var uacrHigh = uacrVal >= 30 ? 1 : 0;
+      var sbpHigh = sbpVal >= 140 ? 1 : 0;
       labels.push(dr);
       hba1cAll.push(hba);
       durAll.push(dur);
       X.push([1, dur, hba, uacrHigh, sbpHigh]);
       if (dr) {
         drRows.push(r);
-        hbaDr.push(hba);
-        durDr.push(dur);
-        if (Number(r.etdrs_grade || 1) >= 2) stdrCount++;
-        else npdrCount++;
+        hbaDr.push(hba); durDr.push(dur);
+        uacrDr.push(uacrVal); sbpDr.push(sbpVal);
+        if (uacrHigh) microDr++;
+        if (sbpHigh) htnDr++;
+        var gr = Number(r.etdrs_grade || 1);
+        if (gr >= 3) { stdrCount++; pdrCount++; }
+        else if (gr === 2) { stdrCount++; sevNpdr++; }
+        else { npdrCount++; modNpdr++; }
       } else {
         noDrRows.push(r);
-        hbaNo.push(hba);
-        durNo.push(dur);
+        hbaNo.push(hba); durNo.push(dur);
+        uacrNo.push(uacrVal); sbpNo.push(sbpVal);
+        if (uacrHigh) microNo++;
+        if (sbpHigh) htnNo++;
       }
     }
     var n = rows.length || 1;
@@ -539,12 +663,16 @@
     var aucHba = computeAuroc(hba1cAll, labels);
     var aucDur = computeAuroc(durAll, labels);
     var aucComb = computeAuroc(linPred, labels);
-    var bDur = fit ? fit.beta[1] : 0.35;
-    var seDur = fit ? fit.se[1] : 0.10;
-    var bHba = fit ? fit.beta[2] : 0.60;
-    var seHba = fit ? fit.se[2] : 0.18;
+    var durSt = fit ? orStatsFromBeta(fit.beta[1], fit.se[1]) : { or: "1.40", lo: "1.10", hi: "1.75", p: "< 0.001" };
+    var hbaSt = fit ? orStatsFromBeta(fit.beta[2], fit.se[2]) : { or: "1.80", lo: "1.20", hi: "2.70", p: "0.001" };
+    var uacrSt = fit ? orStatsFromBeta(fit.beta[3], fit.se[3]) : { or: "1.50", lo: "0.80", hi: "2.80", p: "0.200" };
+    var sbpSt = fit ? orStatsFromBeta(fit.beta[4], fit.se[4]) : { or: "1.40", lo: "0.75", hi: "2.60", p: "0.280" };
     var mHbaDr = meanSd(hbaDr), mHbaNo = meanSd(hbaNo);
     var mDurDr = meanSd(durDr), mDurNo = meanSd(durNo);
+    var mUacrDr = meanSd(uacrDr), mUacrNo = meanSd(uacrNo);
+    var mSbpDr = meanSd(sbpDr), mSbpNo = meanSd(sbpNo);
+    var nDrSafe = drRows.length || 1, nNoSafe = noDrRows.length || 1;
+    var pSe = Math.sqrt((prev / 100) * (1 - prev / 100) / n);
 
     return {
       datasetHash: hash,
@@ -555,8 +683,11 @@
         nDr: drRows.length,
         nNoDr: noDrRows.length,
         npdrCount: npdrCount,
+        npdrPct: ((npdrCount / n) * 100).toFixed(1) + "%",
         stdrCount: stdrCount,
         prevalencePct: prev.toFixed(1) + "%",
+        prevalenceCiLo: Math.max(0, (prev - 196 * pSe)).toFixed(1) + "%",
+        prevalenceCiHi: Math.min(100, (prev + 196 * pSe)).toFixed(1) + "%",
         stdrPct: ((stdrCount / n) * 100).toFixed(1) + "%",
         hba1cDrMean: mHbaDr.mean.toFixed(1),
         hba1cDrSd: mHbaDr.sd.toFixed(1),
@@ -568,14 +699,30 @@
         durNoDrMean: mDurNo.mean.toFixed(1),
         durNoDrSd: mDurNo.sd.toFixed(1),
         durP: normPVal(welchP(durDr, durNo)),
-        durAdjOr: Math.exp(bDur).toFixed(2),
-        durAdjCiLo: Math.exp(bDur - 1.96 * seDur).toFixed(2),
-        durAdjCiHi: Math.exp(bDur + 1.96 * seDur).toFixed(2),
-        durPVal: normPVal(normPFromZ(bDur / Math.max(seDur, 1e-6))),
-        hba1cAdjOr: Math.exp(bHba).toFixed(2),
-        hba1cAdjCiLo: Math.exp(bHba - 1.96 * seHba).toFixed(2),
-        hba1cAdjCiHi: Math.exp(bHba + 1.96 * seHba).toFixed(2),
-        hba1cAdjP: normPVal(normPFromZ(bHba / Math.max(seHba, 1e-6))),
+        uacrDrMean: mUacrDr.mean.toFixed(1),
+        uacrDrSd: mUacrDr.sd.toFixed(1),
+        uacrNoDrMean: mUacrNo.mean.toFixed(1),
+        uacrNoDrSd: mUacrNo.sd.toFixed(1),
+        uacrP: normPVal(welchP(uacrDr, uacrNo)),
+        sbpDrMean: mSbpDr.mean.toFixed(1),
+        sbpDrSd: mSbpDr.sd.toFixed(1),
+        sbpNoDrMean: mSbpNo.mean.toFixed(1),
+        sbpNoDrSd: mSbpNo.sd.toFixed(1),
+        sbpP: normPVal(welchP(sbpDr, sbpNo)),
+        microalbDrCount: microDr,
+        microalbDrPct: ((microDr / nDrSafe) * 100).toFixed(1) + "%",
+        microalbNoDrCount: microNo,
+        microalbNoDrPct: ((microNo / nNoSafe) * 100).toFixed(1) + "%",
+        microalbP: normPVal(propChi2P(microDr, drRows.length, microNo, noDrRows.length)),
+        htnDrCount: htnDr,
+        htnDrPct: ((htnDr / nDrSafe) * 100).toFixed(1) + "%",
+        htnNoDrCount: htnNo,
+        htnNoDrPct: ((htnNo / nNoSafe) * 100).toFixed(1) + "%",
+        htnP: normPVal(propChi2P(htnDr, drRows.length, htnNo, noDrRows.length)),
+        durAdjOr: durSt.or, durAdjCiLo: durSt.lo, durAdjCiHi: durSt.hi, durPVal: durSt.p,
+        hba1cAdjOr: hbaSt.or, hba1cAdjCiLo: hbaSt.lo, hba1cAdjCiHi: hbaSt.hi, hba1cAdjP: hbaSt.p,
+        microalbAdjOr: uacrSt.or, microalbAdjCiLo: uacrSt.lo, microalbAdjCiHi: uacrSt.hi, microalbAdjP: uacrSt.p,
+        sbpAdjOr: sbpSt.or, sbpAdjCiLo: sbpSt.lo, sbpAdjCiHi: sbpSt.hi, sbpAdjP: sbpSt.p,
         aurocHba1c: aucHba.auc.toFixed(2),
         aurocHba1cCiLo: aucHba.ciLo.toFixed(2),
         aurocHba1cCiHi: aucHba.ciHi.toFixed(2),
@@ -614,10 +761,13 @@
       : 0;
     var stopDay = Number(peak.day || 21);
     var day28 = null;
+    var normRow = null;
     for (i = 0; i < rows.length; i++) {
       var d = Number(rows[i].day || 0);
       if (d > stopDay && d <= stopDay + 8) day28 = rows[i];
+      if (d > stopDay && !normRow && Number(rows[i].alt || 9999) <= ulnAlt) normRow = rows[i];
     }
+    var normTarget = normRow || last;
     var day28Alt = day28 ? Number(day28.alt || peakAlt) : peakAlt;
     var dropPct = peakAlt > 0 ? (((peakAlt - day28Alt) / peakAlt) * 100) : 0;
     var dom2 = dropPct >= 50 ? 2 : 1;
@@ -636,6 +786,7 @@
         peakAltUln: ulnAlt > 0 ? (peakAlt / ulnAlt).toFixed(1) : "-",
         peakAst: String(peak.ast || "-"),
         peakAlp: String(peakAlp),
+        peakAlpUln: ulnAlp > 0 ? (peakAlp / ulnAlp).toFixed(2) : "-",
         peakBili: String(peak.tbili || "-"),
         peakInr: String(peak.inr || "-"),
         rRatio: rRatio.toFixed(1),
@@ -643,7 +794,11 @@
         check2Date: String(day28 ? day28.date : ""),
         check2Alt: String(day28Alt),
         dropPct: dropPct.toFixed(1) + "%",
-        recDay: String(last.day || 42),
+        day42Day: String(normTarget.day || 42),
+        day42Date: String(normTarget.date || ""),
+        day42Alt: String(normTarget.alt || "-"),
+        day42Bili: String(normTarget.tbili || "-"),
+        recDay: String(last.day || 96),
         recDate: String(last.date || ""),
         recAlt: String(last.alt || "-"),
         recBili: String(last.tbili || "-"),

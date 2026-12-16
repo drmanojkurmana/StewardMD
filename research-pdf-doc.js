@@ -240,7 +240,8 @@
     return String(s == null ? "" : s)
       .replace(/\*\*\*([^*]+?)\*\*\*/g, "$1")
       .replace(/\*\*([^*]+?)\*\*/g, "$1")
-      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1");
+      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1")
+      .replace(/\*\*/g, "");
   }
 
   function pdfEsc(s) {
@@ -270,7 +271,7 @@
     var m;
     while ((m = re.exec(s)) !== null) {
       if (m.index > last) {
-        out.push({ text: s.slice(last, m.index), bold: false, italic: false });
+        out.push({ text: s.slice(last, m.index).replace(/\*\*/g, ""), bold: false, italic: false });
       }
       if (m[1]) out.push({ text: m[1], bold: true, italic: true });
       else if (m[2]) out.push({ text: m[2], bold: true, italic: false });
@@ -278,7 +279,7 @@
       last = re.lastIndex;
     }
     if (last < s.length) {
-      out.push({ text: s.slice(last), bold: false, italic: false });
+      out.push({ text: s.slice(last).replace(/\*\*/g, ""), bold: false, italic: false });
     }
     if (!out.length) out.push({ text: "", bold: false, italic: false });
     return out;

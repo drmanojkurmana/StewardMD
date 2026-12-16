@@ -637,7 +637,8 @@
       { rx: /<=/g, label: "raw ASCII '<=' instead of typographic '<='" },
       { rx: /\bI2\b/g, label: "unformatted 'I2' instead of superscript 'I2'" },
       { rx: /\bm\^2\b/g, label: "unformatted 'm^2' instead of superscript 'm2'" },
-      { rx: /\d+(?:\.\d+)?\s*x\s*ULN\b/gi, label: "ASCII 'x ULN' instead of multiplication sign" }
+      { rx: /\d+(?:\.\d+)?\s*x\s*ULN\b/gi, label: "ASCII 'x ULN' instead of multiplication sign" },
+      { rx: /\*\*/g, label: "raw markdown '**' bold delimiter" }
     ];
     for (var i = 0; i < checks.length; i++) {
       var matches = s.match(checks[i].rx);
