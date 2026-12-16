@@ -9,8 +9,7 @@
  * 3. Images: short-lived HMAC-signed URLs (5 min TTL) for <img> tags.
  * 4. Cache-Control: gated responses are strictly private, no-store (or private, max-age=300
  *    for images), never public or immutable.
- * 5. Rate limits: 120/min burst, 2,000/h, 10,000/day, with 24h account flagging on
- *    sequential enumeration / bulk download.
+ * 5. Rate limits per kind of file (questions, overlays, pictures), see _prep_bank_gate.js.
  * 6. Public paths: lessons and cards (v<n>/lessons/..., v<n>/cards/...), image-credits.json,
  *    and health probe stay public.
  * 7. Rollout safety: PREP_BANK_ENFORCE env var (default OFF = shadow logging; 1 = enforce).
@@ -103,6 +102,7 @@ const APP_RE = new RegExp("^app/(?:" + [
   "tokos\\/learn\\/(?:[a-z0-9_-]{1,40}\\/){1,2}[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/media\\/[a-z0-9_-]{2,40}\\/[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/diagrams\\/[a-z0-9_-]{2,80}\\.svg",
+  "assets\\/kardiox-learn\\/[a-z0-9_-]{2,80}\\.(?:jpg|png)",
 ].join("|") + ")$");
 // On-phone search vectors (kb/ai/embed-local.js): the EmbeddingGemma disease vectors,
 // v<n>/kb/kb-vectors-q5.json (the id list plus dims/scale) and v<n>/kb/kb-vectors-q5.i8
@@ -131,7 +131,7 @@ function notAllowed(status, code, message) {
 function rateLimited(rl) {
   return new Response(JSON.stringify({ error: "rate-limited", code: rl.code || "rate-limited", message: rl.message || "Rate limit exceeded" }), {
     status: 429,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": "60" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": String(rl.retryAfter || 60) },
   });
 }
 
@@ -175,7 +175,17 @@ function contentTypeFor(p, obj) {
   return "application/json; charset=utf-8";
 }
 
+/* The ECG atlas is deployed with the site, not in R2, and the site refuses it to the public (functions/_middleware.js),
+ * so only KardiQx could show it, through /api/ecg-atlas. Here the same files pass this gate like every other picture. */
+async function getAtlasObject(env, p) {
+  if (!env || !env.ASSETS) return { error: notFound() };
+  const r = await env.ASSETS.fetch(new Request("https://stewardmd.in/" + p.slice(4))).catch(() => null);
+  if (!r || !r.ok || !/^image\//.test(r.headers.get("Content-Type") || "")) return { error: notFound() };
+  return { obj: { body: r.body, size: Number(r.headers.get("Content-Length")) || 0 } };
+}
+
 async function getBankObject(env, p) {
+  if (p.startsWith("app/assets/kardiox-learn/")) return getAtlasObject(env, p);
   const bucket = env && env.PREP_BANK_R2;
   if (!bucket || !bucket.get) {
     return {
@@ -330,7 +340,14 @@ async function toolOK(env, request) {
   return diff === 0;
 }
 
+/* Refusals carry the CORS headers too. Without them the phone cannot read a 401 or 429: it looks like a dead network,
+ * so the app said "Connect to load this picture" instead of renewing the session or waiting. */
 export async function onRequestGet(ctx) {
+  const r = await handleGet(ctx);
+  return r.status >= 400 && ctx.request ? withCors(ctx.request, r) : r;
+}
+
+async function handleGet(ctx) {
   const { env, params, request, waitUntil } = ctx;
   const p = bankPath(params);
   if (!p) return notFound();
@@ -361,7 +378,7 @@ export async function onRequestGet(ctx) {
   if (classification === "public") {
     const isShortCache = /(?:manifest|(?:pyq(?:-ssb?)?|lessons|cards|ids|links|quality|maik|tests)\/index)\.json$/.test(p);
     const cc = isShortCache ? "public, max-age=300" : "public, max-age=31536000, immutable";
-    return serveR2Object(env, p, request, cc);
+    return isImagePath(p) ? serveGatedMedia(env, p, request, cc, waitUntil) : serveR2Object(env, p, request, cc);
   }
 
   // Tools credential: a repo tool or CI job holding the secret reads the bank without a user login (read-only GET).

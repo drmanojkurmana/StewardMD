@@ -244,7 +244,7 @@
     if (!doc || !doc.head) return Promise.resolve(null);
     _clientP = new Promise(function (res) {
       var s = doc.createElement("script");
-      s.src = "/prep-bank-client.js?v=img2";
+      s.src = "/prep-bank-client.js?v=img3";
       s.async = true;
       s.onload = function () { res(root.PREP_BANK_CLIENT || null); };
       s.onerror = function () { _clientP = null; res(null); };
@@ -406,8 +406,15 @@
           img.setAttribute("src", resolvedUrl);
         }, onFailure);
       }
-      function onFailure() {
+      function onFailure(e) {
         if (done) return;
+        // The shared loader already tried several times. A file that does not exist goes away; anything else stays
+        // on the page and comes back by itself (owner 2026-12-16: pictures vanished on a weak connection).
+        var RM = root.SMD_REMOTE_MEDIA;
+        if (bp && e && e.why) {
+          if (e.why === "gone") return failFinal();
+          if (RM && RM.show) { RM.show(img, bp); return; }
+        }
         if (retries < 1) {
           retries++;
           if (bp) {

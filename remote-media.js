@@ -12,7 +12,7 @@
  *     fetched once through a short-lived signed URL (prep-bank-client.js, loaded here on demand) and kept in the cache.
  *     A file seen once therefore opens instantly and offline afterwards, and costs one request in its lifetime.
  *   - Signed out: a "Sign in to see this picture" placeholder. Offline before first view: "Connect to load this picture".
- *     Both retry when the account changes or the phone comes back online.
+ *     Both retry by themselves after a few seconds, and when the account changes or the phone comes back online.
  *   - Code that draws its own picture (canvas Image, or a fetch of SVG text) calls SMD_REMOTE_MEDIA.resolve(path).
  *     That returns a blob URL when this loader is on, or the same path when it is off.
  * Kill switch: localStorage smd_remote_media = "0" leaves every picture and clip alone (they must then be in the app).
@@ -27,7 +27,8 @@
   var BUNDLE_PREFIXES = [
     "clinix/media/practicals/", "clinix/media/skills/", "prep/lessons/media/", "media/anim/",
     "surgx/media/", "kardia/media/clips/", "kardia/learn/diagrams/",
-    "tokos/media/", "tokos/learn/", "ophthalmos/learn/media/", "ophthalmos/learn/diagrams/"
+    "tokos/media/", "tokos/learn/", "ophthalmos/learn/media/", "ophthalmos/learn/diagrams/",
+    "assets/kardiox-learn/"
   ];
   var MEDIA_EXT = /\.(?:webp|svg|png|jpe?g|mp4)$/i;
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -35,6 +36,11 @@
   /* Pictures in flight at once. 4 made a screen of 16 pictures wait for four waves of server round trips in a row
    * (owner 2026-12-16: "takes 10 seconds everywhere"); the bank answers over HTTP/2, so 8 share one connection. */
   var MAX_PARALLEL = 8;
+  var TRIES = 3, TIMEOUT_MS = 20000, CLIP_TIMEOUT_MS = 90000;
+  var HEAL_MS = [3000, 6000, 12000, 30000, 60000, 120000];   // waits before a failed picture is tried again by itself
+  // Knowledge Library figures need no sign-in. Lesson and library figures may also be addressed at media.stewardmd.in.
+  var KB_PUBLIC_RE = /^v\d{1,3}\/kb\/media\/[a-z0-9-]{2,80}\.webp$/;
+  var MEDIA_HOST_RE = /^https:\/\/media\.stewardmd\.in\/(v\d{1,3}\/(?:lessons|kb)\/media\/[a-z0-9-]{2,80}\.(?:webp|svg))$/;
 
   function off() { try { return G.localStorage.getItem("smd_remote_media") === "0"; } catch (e) { return false; } }
   function remoteBundle() { return G.SMD_REMOTE_MEDIA_ON === 1; }
@@ -71,12 +77,14 @@
     var s = String(src || "");
     if (!s || /^(?:data|blob):/i.test(s)) return null;
     s = s.split("#")[0].split("?")[0];
+    var pub = s.match(MEDIA_HOST_RE);
+    if (pub) return pub[1];
     s = s.replace(/^[a-z][a-z0-9+.-]*:\/\/[^\/]+/i, "");
     var m = s.match(/(?:^|\/)api\/prep\/bank\/(.+)$/);
     if (m) {
       var p = m[1];
       if (/\.\.|\/\//.test(p) || !MEDIA_EXT.test(p)) return null;
-      return opts.isGated && opts.isGated(p) ? p : null;
+      return KB_PUBLIC_RE.test(p) || (opts.isGated && opts.isGated(p)) ? p : null;
     }
     if (!opts.remoteBundle) return null;
     var rel = bundleRel(s);
@@ -120,8 +128,8 @@
       '<text x="320" y="186" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="600" fill="#5a7184" text-anchor="middle">' + text + "</text></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
-  var NOTE_SIGNIN = note("Sign in to see this picture"), NOTE_OFFLINE = note("Connect to load this picture"), NOTE_GONE = note("Picture not available");
-  function noteFor(why) { return why === "signin" ? NOTE_SIGNIN : why === "gone" ? NOTE_GONE : NOTE_OFFLINE; }
+  var NOTE_SIGNIN = note("Sign in to see this picture"), NOTE_OFFLINE = note("Connect to load this picture"), NOTE_GONE = note("Picture not available"), NOTE_BUSY = note("This picture will load shortly");
+  function noteFor(why) { return why === "signin" ? NOTE_SIGNIN : why === "gone" ? NOTE_GONE : why === "busy" ? NOTE_BUSY : NOTE_OFFLINE; }
   function playIf(el) {
     if (!el || !motionOk()) {
       if (el && el.removeAttribute) el.removeAttribute("autoplay");
@@ -216,7 +224,7 @@
     if (clientP) return clientP;
     clientP = new Promise(function (res) {
       var s = D.createElement("script");
-      s.src = "/prep-bank-client.js?v=img2"; s.async = true;
+      s.src = "/prep-bank-client.js?v=img3"; s.async = true;
       s.onload = function () { res(G.PREP_BANK_CLIENT || null); };
       s.onerror = function () { clientP = null; res(null); };
       D.head.appendChild(s);
@@ -241,35 +249,70 @@
     var b = blob.type ? blob : new G.Blob([blob], { type: typeOf(p) });
     return (urls[p] = G.URL.createObjectURL(b));
   }
+  // The next file to fetch: one whose picture is on the screen now, else the oldest request.
+  var els = {};   // bank path -> the element that asked for it last
+  function onScreen(p) {
+    var el = els[p];
+    if (!el || !el.isConnected || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (G.innerHeight || 0) && (r.width > 0 || r.height > 0);
+  }
   function pump() {
-    while (running < MAX_PARALLEL && queue.length) { running++; queue.shift()(); }
+    while (running < MAX_PARALLEL && queue.length) {
+      var at = 0;
+      for (var i = 0; i < queue.length; i++) if (onScreen(queue[i].p)) { at = i; break; }
+      running++;
+      queue.splice(at, 1)[0].run();
+    }
+  }
+  function timedFetch(url, ms) {
+    // The WebView's own fetch, not the CapacitorHttp bridge: the bridge hands every body back as text, which
+    // corrupts image bytes. The bank answers the app's origin with CORS headers (functions/_prep_bank_gate.js).
+    var F = (typeof G.CapacitorWebFetch === "function") ? G.CapacitorWebFetch : G.fetch;
+    var ctl = G.AbortController ? new G.AbortController() : null, t;
+    var late = new Promise(function (_, rej) { t = setTimeout(function () { if (ctl) ctl.abort(); rej({ why: "offline", host: 1 }); }, ms); });
+    var got = F(url, ctl ? { credentials: "omit", signal: ctl.signal } : { credentials: "omit" }).then(function (r) {
+      if (r.ok) return r.blob();
+      throw r.status === 404 ? { why: "gone" } : r.status === 401 || r.status === 403 ? { why: "signin", session: 1 } :
+        r.status === 429 ? { why: "busy" } : { why: "offline", host: 1 };
+    }, function () { throw { why: "offline", host: 1 }; });
+    return Promise.race([got, late]).then(function (b) { clearTimeout(t); return b; }, function (e) { clearTimeout(t); throw e && e.why ? e : { why: "offline", host: 1 }; });
+  }
+  // A session, or the reason there is none: really signed out, or only no answer from the server.
+  function sessionFor(C) {
+    return C.getSession().then(null, function (e) {
+      throw { why: e && (e.code === "login-required" || e.status === 401) ? "signin" : "offline" };
+    });
+  }
+  /* One file, up to TRIES times: a refused session is renewed once, a host that fails hands over to the other one. */
+  function attempt(p, n) {
+    var ms = /\.mp4$/i.test(p) ? CLIP_TIMEOUT_MS : TIMEOUT_MS;
+    return client().then(function (C) {
+      if (!C) throw { why: "offline" };
+      var host = C.mediaHosts()[0], url = apiBase() + "/api/prep/bank/" + p;
+      var used = "";
+      return (KB_PUBLIC_RE.test(p) ? Promise.resolve() : sessionFor(C)).then(function (sess) {
+        used = sess ? sess.sessionId : "";
+        return timedFetch(KB_PUBLIC_RE.test(p) ? host + "/api/prep/bank/" + p : C.signImageUrl(url), ms);
+      }).then(null, function (e) {
+        if (e.host) C.mediaHostFailed(host);
+        if (e.session) C.clearSession(used);
+        if ((e.host || e.session) && n + 1 < TRIES) return attempt(p, n + 1);
+        throw e;
+      });
+    });
   }
   function fetchOne(p) {
     return new Promise(function (resolveOne, reject) {
-      queue.push(function () {
-        client().then(function (C) {
-          if (!C) throw { why: "offline" };
-          return C.ensureSession().then(function (sess) {
-            if (!sess) throw { why: "signin" };
-            var signed = C.signImageUrl(apiBase() + "/api/prep/bank/" + p);
-            // The WebView's own fetch, not the CapacitorHttp bridge: the bridge hands every body back as text, which
-            // corrupts image bytes. The bank answers the app's origin with CORS headers (functions/_prep_bank_gate.js).
-            var F = (typeof G.CapacitorWebFetch === "function") ? G.CapacitorWebFetch : G.fetch;
-            return F(signed, { credentials: "omit" });
-          });
-        }).then(function (r) {
-          if (r.status === 401 || r.status === 403) throw { why: "signin" };
-          if (r.status === 404) throw { why: "gone" };
-          if (!r.ok) throw { why: "offline" };
-          return r.blob();
-        }).then(function (b) {
+      queue.push({ p: p, run: function () {
+        attempt(p, 0).then(function (b) {
           if (!b || !b.size) throw { why: "gone" };
           var typed = b.type && /^(?:image|video)\//.test(b.type) ? b : new G.Blob([b], { type: typeOf(p) });
           cacheOpen().then(function (c) { return c.put(KEY_BASE + p, new G.Response(typed, { headers: { "Content-Type": typed.type } })); }).catch(function () {});
           return typed;
         }).then(resolveOne, function (e) { reject(e && e.why ? e : { why: "offline" }); })
           .then(function () { running--; pump(); }, function () { running--; pump(); });
-      });
+      } });
       pump();
     });
   }
@@ -285,7 +328,7 @@
     }).then(function () { warming = null; }, function () { warming = null; });
   }
 
-  /* load(p) -> Promise<objectURL>; rejects with { why: "signin" | "offline" | "gone" }. */
+  /* load(p) -> Promise<objectURL>; rejects with { why: "signin" | "offline" | "busy" | "gone" }. */
   function load(p) {
     if (urls[p]) return Promise.resolve(urls[p]);
     if (inflight[p]) return inflight[p];
@@ -296,8 +339,16 @@
 
   /* ---------- img, video, source, and SVG image ---------- */
   var waiting = [];   // elements showing a sign-in / offline note, retried on account change or reconnect
+  var healN = 0, healT = null;
+  // Failed pictures come back by themselves: the connection on a ward drops for seconds, not until the app is reopened.
+  function heal() {
+    if (healT || !waiting.length || healN >= HEAL_MS.length) return;
+    healT = setTimeout(function () { healT = null; retryNow(); }, HEAL_MS[healN++]);
+  }
   function show(el, p) {
+    els[p] = el;
     load(p).then(function (u) {
+      healN = 0;
       if (el.getAttribute("data-smd-rm") !== p) return;
       el.setAttribute("data-smd-rm-state", "ok");
       applySwap(el, "ok", u);
@@ -307,6 +358,7 @@
       el.setAttribute("data-smd-rm-state", why);
       applySwap(el, "fail", why);
       if (why !== "gone" && waiting.indexOf(el) < 0) waiting.push(el);
+      heal();
     });
   }
   var io = G.IntersectionObserver ? new G.IntersectionObserver(function (entries) {
@@ -351,7 +403,8 @@
       for (var i = 0; i < l.length; i++) claim(l[i]);
     }
   }
-  function retryWaiting() {
+  function retryWaiting() { healN = 0; clearTimeout(healT); healT = null; retryNow(); }
+  function retryNow() {
     var w = waiting; waiting = [];
     w.forEach(function (el) {
       if (!el.isConnected) return;
@@ -377,6 +430,6 @@
     D.addEventListener("visibilitychange", function () { if (D.visibilityState === "visible" && waiting.length) retryWaiting(); });
   }
 
-  G.SMD_REMOTE_MEDIA = { key: key, load: load, claim: claim, retry: retryWaiting, resolve: resolve, isGatedPath: gatedTest, CACHE: CACHE, _prefixes: BUNDLE_PREFIXES };
+  G.SMD_REMOTE_MEDIA = { key: key, load: load, show: show, claim: claim, retry: retryWaiting, resolve: resolve, isGatedPath: gatedTest, CACHE: CACHE, _prefixes: BUNDLE_PREFIXES };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
 })(typeof window !== "undefined" ? window : globalThis);
