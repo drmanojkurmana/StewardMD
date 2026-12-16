@@ -594,7 +594,7 @@
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
     "uniform vec4 uFoamA[4]; uniform vec4 uFoamB;",
     // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
-    "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug, uDuo;",
+    "uniform float uTex, uReal, uCoT; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug, uDuo;",
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
     "float h3(vec3 p){ p=fract(p*0.3183099+vec3(0.71,0.113,0.419)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
     "float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);",
@@ -681,14 +681,20 @@
     "      alb=mix(alb,tDuM*vec3(1.02,0.97,0.93),wDu*0.55); alb*=mix(vec3(1.0),rD,wFd*0.3); h+=wFd*0.9*dot(tDu-tDuF,vec3(0.333)); }",
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
-    "  if(wCo>0.0){",
+    "  if(wCo>0.0 && uCoT>0.5){",
+    // Latest look: an AI-generated colonic mucosa tile (branching submucosal vessels). Only its detail is used, as a
+    // ratio to its own blurred colour, so the palette, lighting and prep tint stay the model's.
+    "    vec2 uvC=vec2(th*(5.0/TAU), sT*0.42); vec3 tC=texture2D(uDuo,uvC).rgb, tCM=texture2D(uDuo,uvC,6.0).rgb;",
+    "    vec3 rC=clamp(tC/max(tCM,vec3(0.05)),0.55,1.3); float apC=1.0-smoothstep(90.6,91.6,s); alb*=mix(vec3(1.0),rC,wCo*vstr*0.95*apC); h+=wCo*(0.06*dot(tC-tCM,vec3(0.333))*apC+0.012*fbm(p*10.0)*fadeF(lod,10.0));",
+    "    spec=mix(spec,1.5,wCo); shin=mix(shin,60.0,wCo);",
+    "  } else if(wCo>0.0){",
     // Real look: a finer, denser branching tree (real colon vessels are delicate, not thick loops).
     "    float big= uReal>0.5 ? vessel(p*2.3,0.011)*fadeF(lod,2.3) : vessel(p*1.4,0.018)*fadeF(lod,1.4), mid= uReal>0.5 ? vessel(p*4.8,0.022)*fadeF(lod,4.8) : vessel(p*3.2,0.03)*fadeF(lod,3.2), fine=vessel(p*(uReal>0.5?10.0:7.0),0.05)*fadeF(lod,10.0);",
     "    alb=mix(alb,uReal>0.5 ? vec3(0.66,0.27,0.3) : vec3(0.60,0.20,0.27),wCo*vstr*clamp(uReal>0.5 ? big*0.6+mid*0.5+fine*0.3 : big*0.75+mid*0.45+fine*0.25,0.0,1.0));",
     "    h+=wCo*(uReal>0.5?0.012:0.06)*fbm(p*10.0)*fadeF(lod,10.0); spec=mix(spec,1.5,wCo); shin=mix(shin,60.0,wCo);",
     // The very tip of the caecal dome is a single point: its normals ring into a bullseye glint, so it stays matt.
-    "    float apex=wCo*smoothstep(91.2,91.9,s); spec*=1.0-0.9*apex; h*=1.0-apex;",
     "  }",
+    "  if(wCo>0.0){ float apex=wCo*smoothstep(90.4,91.4,s); spec*=1.0-0.97*apex; h*=1.0-apex; }",
     // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
     "  if(wLe>0.0){",
     // Real adenomas (HyperKvasir polyps): pinker and redder than the wall, lobulated, a gyriform pit pattern edged by
@@ -951,7 +957,7 @@
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
   }
   var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
-  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "tex-colon.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
   // Look "v1" (Lab home: Look > Earlier) loads the tiles from before the Gemini textures; flat tiles switch the fold layers off.
   var V1 = { "tex-sq-albedo.jpg": "tex-sq-albedo-v1.jpg", "tex-sq-height.jpg": "tex-sq-height-v1.jpg", "sq_palisade.jpg": "sq_palisade-v1.jpg", "tex-rugae.jpg": "tex-flat.jpg", "tex-duo.jpg": "tex-flat.jpg" };
   function lookV1() { try { return G.localStorage.getItem("smd_endolab_look") === "v1"; } catch (e) { return false; } }
@@ -999,7 +1005,7 @@
     var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
     var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
     var dead = false;
-    ["uTex", "uReal", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug", "uDuo"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uTex", "uReal", "uCoT", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug", "uDuo"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
     // Real look: four mucosa tiles on units 0 to 3 (a 1 pixel grey stand-in until each loads), and the camera pass.
     var real = realOn(), texs = [], texReady = 0;
@@ -1102,10 +1108,11 @@
       gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
       gl.uniform3f(loc.uWb, 1, real ? 0.94 + 0.10 * hp(4) : 1, real ? 0.82 + 0.12 * hp(5) : 1);
       var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
-      for (var tu = 0; tu < 8; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : tu === 5 ? zb : tu - 1]); }
+      for (var tu = 0; tu < 8; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : tu === 5 ? zb : tu === 7 && st.routeId === "colon" ? 7 : tu - 1]); }
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5); gl.uniform1i(loc.uRug, 6); gl.uniform1i(loc.uDuo, 7);
-      gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
+      gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0);
+      gl.uniform1f(loc.uCoT, real && texReady >= TEXF.length && st.routeId === "colon" && !lookV1() ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
       gl.uniform3f(loc.uSq, sq[0] / 255, sq[1] / 255, sq[2] / 255);
       gl.uniform3f(loc.uGa, ga[0] / 255, ga[1] / 255, ga[2] / 255);
       gl.uniform3f(loc.uL0, -0.16, -0.1, 0.0);
