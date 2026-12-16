@@ -1051,6 +1051,8 @@
     var dept = resolvedDepartment(meta);
     var specTxt = (meta.specialty || meta.department || title || "").toLowerCase();
     var inst = meta.institution || "[Teaching Hospital / Institute]";
+    var isOphthCrf = /ophthalm|ocular|eye\b|b[\s-]*scan|choroid|retina|cataract|glaucoma|cornea/.test(specTxt);
+    var isObgCrf = /obstet|gyn|preg|matern|antenat|labour|fetal/.test(specTxt);
     var lines = [
       "**CASE RECORD FORM / STUDY PROFORMA**",
       "**Study Title:** " + title,
@@ -1058,7 +1060,9 @@
       "",
       "| Administrative Field | Entry Slot |",
       "|---|---|",
-      "| Participant Study ID (De-identified) | Study Code: PT-______   DOA: ____/____/202__   DOD: ____/____/202__ |",
+      isOphthCrf
+        ? "| Participant Study ID (De-identified) | Study Code: PT-______   OPD Reg: OP-______   Visit Date: ____/____/202__ |"
+        : "| Participant Study ID (De-identified) | Study Code: PT-______   DOA: ____/____/202__   DOD: ____/____/202__ |",
       "| Demographics & Contact (Offline Log Only) | Age: ____ yrs   Sex: [ ] M  [ ] F  [ ] Other   Occupation: __________ |",
       "| Socioeconomic & Consent | Residence: [ ] Rural  [ ] Urban   Written Consent Obtained: [ ] Yes  [ ] No |",
       "",
@@ -1067,10 +1071,16 @@
       "| Clinical Domain | Observations / Recordings |",
       "|---|---|",
       "| Presenting Complaints & Duration | _______________________________________________________________ |",
-      "| Past & Comorbidity History | DM [ ]  HTN [ ]  CAD [ ]  CKD [ ]  COPD/Asthma [ ]  TB [ ]  Other: ____________ |",
-      "| Personal, Drug & Exposure History | Diet: Veg/Mixed   Smoking: Yes/No   Alcohol: Yes/No   Drug Hx: _______________ |",
-      "| General Examination | Appearance / Build / Nutrition   Pallor [ ]  Icterus [ ]  Cyanosis [ ]  Clubbing [ ]  LN [ ]  Edema [ ] |",
-      "| Baseline Vitals & Anthropometry | PR: ___/min  BP: ___/___ mmHg  RR: ___/min  Temp: ___ F  SpO2: ___%  BMI: ___ kg/m2 |"
+      isOphthCrf
+        ? "| Past & Comorbidity History | DM Duration (yrs): ____   HTN [ ]  CAD [ ]  Nephropathy [ ]  Neuropathy [ ]  Hyperlipidemia [ ] |"
+        : "| Past & Comorbidity History | DM [ ]  HTN [ ]  CAD [ ]  CKD [ ]  COPD/Asthma [ ]  TB [ ]  Other: ____________ |",
+      "| Personal, Drug & Treatment History | Smoking: Never/Past/Current   Alcohol: Yes/No   Antidiabetic Rx: OHA / Insulin / Both |",
+      isOphthCrf
+        ? "| Systemic & Anthropometric Baseline | Height: ___ cm   Weight: ___ kg   BMI: ___ kg/m2   BP: ___/___ mmHg |"
+        : "| General Examination | Appearance / Build / Nutrition   Pallor [ ]  Icterus [ ]  Cyanosis [ ]  Clubbing [ ]  LN [ ]  Edema [ ] |",
+      isOphthCrf
+        ? "| Systemic Macro- & Microvascular Check | Foot Ulcer [ ]  Peripheral Pulses Intact [ ]  Pallor [ ]  Pedal Edema [ ] |"
+        : "| Baseline Vitals & Anthropometry | PR: ___/min  BP: ___/___ mmHg  RR: ___/min  Temp: ___ F  SpO2: ___%  BMI: ___ kg/m2 |"
     ];
     if (/ophthalm|ocular|eye\b|b[\s-]*scan|choroid|retina|cataract|glaucoma|cornea/.test(specTxt)) {
       lines.push("");
@@ -1203,7 +1213,16 @@
     lines.push("**VERNACULAR TRANSLATION BLOCK (" + lang.toUpperCase() + (lang2 ? (" & " + lang2.toUpperCase()) : "") + ")**");
     lines.push("");
     if (forPdf) {
-      lines.push("Native Unicode vernacular text for " + lang + (lang2 ? (" and " + lang2) : "") + " (with statement checkboxes and signature blocks) is embedded automatically in the Word (.docx) export of this document for clean regional printing without PDF font substitution.");
+      var lowLang = String(lang || "").toLowerCase();
+      if (lowLang.indexOf("kannada") >= 0) {
+        lines.push("**Sammata Patra (Kannada Transliterated Consent Summary for PDF Preview):**");
+        lines.push("- [ ] Nannage i samshodhana adhyayanada uddesha, vidhana mattu apayagala bagge nannade bhasheyalli (Kannada) sampurnavagi vivarisalagide.");
+        lines.push("- [ ] Nanna bhagavahisuvike sampurna svayichchhikavagide mattu yava samayadalladaru karana nidadae hindakke tegedukollalu svatantrya ide.");
+        lines.push("- [ ] Nanna vaisakthika guruthu gopyavagirutthade; vaidyakeya dakhalegalu parikshisalu mattu vaijnanika prakatanege nanna sammati ide.");
+        lines.push("(Note: WinAnsi PDF displays Latin transliteration; export Word (.docx) to print full native Kannada Unicode glyphs for participant signatures.)");
+      } else {
+        lines.push("Participant confirmed explanation in " + lang + (lang2 ? (" / " + lang2) : "") + " (WinAnsi PDF transliteration notice: use Word (.docx) export to print native Brahmic/Indic Unicode script sheets for participant signatures).");
+      }
     } else if (saved && saved.translatedText) {
       lines.push(String(saved.translatedText).trim());
     } else {
@@ -1436,14 +1455,14 @@
       tocRows.push("| " + (rawThesis.bodyChaptersInOrder.length + 1) + " | Annexures (Clinical Proforma, Consent Form, Masterchart Key) | - |");
     } else {
       tocRows.push("| 1 | Introduction | 1 |");
-      tocRows.push("| 2 | Aims and Objectives | - |");
-      tocRows.push("| 3 | Review of Literature | - |");
-      tocRows.push("| 4 | Materials and Methods | - |");
-      tocRows.push("| 5 | Observations and Results (Tables & Graphs) | - |");
-      tocRows.push("| 6 | Discussion | - |");
-      tocRows.push("| 7 | Summary and Conclusion | - |");
-      tocRows.push("| 8 | Bibliography / References | - |");
-      tocRows.push("| 9 | Annexures (Clinical Proforma, Consent Form, Key to Masterchart) | - |");
+      tocRows.push("| 2 | Aims and Objectives | 2 |");
+      tocRows.push("| 3 | Review of Literature | 3 |");
+      tocRows.push("| 4 | Material and Methods | 4 |");
+      tocRows.push("| 5 | Observations and Results (Tables & Graphs) | 5 |");
+      tocRows.push("| 6 | Discussion | 6 |");
+      tocRows.push("| 7 | Summary and Conclusion | 7 |");
+      tocRows.push("| 8 | References | 8 |");
+      tocRows.push("| 9 | Annexures I-III (CRF Proforma, Consent Form, Key to Masterchart) | 9 |");
     }
     prelims.push({
       heading: "Table of Contents",

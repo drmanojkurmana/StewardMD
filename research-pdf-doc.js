@@ -20,8 +20,6 @@
       .replace(/\u2295/g, "+")
       .replace(/\u25EF/g, "o")
       .replace(/\u2026/g, "...")
-      .replace(/\u2264/g, "<=")
-      .replace(/\u2265/g, ">=")
       .replace(/\u2260/g, "!=")
       .replace(/\u2248/g, "~")
       .replace(/\u2192/g, "->")
@@ -53,10 +51,14 @@
     }
     txt = txt
       .replace(/\s*\+\/-\s*/g, " \u00B1 ")
+      .replace(/>=/g, "\u2265")
+      .replace(/<=/g, "\u2264")
+      .replace(/\btau\^?2\b/g, "\u03C4\u00B2")
+      .replace(/\bI\^?2\b/g, "I\u00B2")
       .replace(/\bkg\/m\^?2\b/g, "kg/m\u00B2")
-      .replace(/\bm\^2\b|\bm2\b/g, "m\u00B2")
+      .replace(/\bm\^?2\b/g, "m\u00B2")
       .replace(/(\d+(?:\.\d+)?)\s*x\s*(ULN)\b/g, "$1 \u00D7 $2");
-    return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\n]/g, " ");
+    return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\u2264\u2265\u03C4\n]/g, " ");
   }
 
   function stripMdBold(s) {
@@ -358,9 +360,24 @@
       }
     }
 
+    function emitSymbolRuns(rawStr, baseFk, size) {
+      var s = asciiSafe(rawStr);
+      var parts = s.split(/([\u2264\u2265\u03C4])/);
+      var out = [];
+      for (var pi = 0; pi < parts.length; pi++) {
+        var p = parts[pi];
+        if (!p) continue;
+        if (p === "\u2264") out.push("/F9 " + size + " Tf (\\243) Tj");
+        else if (p === "\u2265") out.push("/F9 " + size + " Tf (\\263) Tj");
+        else if (p === "\u03C4") out.push("/F9 " + size + " Tf (\\164) Tj");
+        else out.push("/" + baseFk + " " + size + " Tf (" + pdfEsc(p) + ") Tj");
+      }
+      return out.join(" ");
+    }
+
     function drawText(x, yPos, txt, fontKey, size, r, g, b) {
       var col = (r != null) ? (r.toFixed(2) + " " + g.toFixed(2) + " " + b.toFixed(2) + " rg ") : "0.07 0.11 0.27 rg ";
-      curOps.push("BT /" + fontKey + " " + size + " Tf " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td (" + pdfEsc(txt) + ") Tj ET");
+      curOps.push("BT " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td " + emitSymbolRuns(txt, fontKey, size) + " ET");
     }
 
     function drawCenteredLines(text, yPos, size, fKey, widthLim, stepPt, r, g, b, isBold) {
@@ -382,7 +399,7 @@
       for (var i = 0; i < runs.length; i++) {
         var run = runs[i];
         var fk = fontId(run.bold, run.italic);
-        cmds.push("/" + fk + " " + size + " Tf (" + pdfEsc(run.text) + ") Tj");
+        cmds.push(emitSymbolRuns(run.text, fk, size));
       }
       cmds.push("ET");
       curOps.push(cmds.join(" "));
@@ -848,18 +865,39 @@
         }
       }
       var i = 0;
+      var pendingCapTxt = "";
+      function extractCleanTableCaption(rawLine) {
+        var s = stripMdBold(rawLine).trim();
+        if (!s || s.length > 210) return "";
+        if (/^(?:Table\s+\d+[:.\s-]|Serial |Updated |Differential |Paired |Multivariable |Dose-response |Baseline |Twelve-month |Characteristics |Summary |Comparison )/i.test(s) || /\(Table\s+\d+\)\.?$/i.test(s)) {
+          return s.replace(/^Table\s+\d+\s*[:.\-\u2013]\s*/i, "").replace(/\s*\(Table\s+\d+\)\.?$/i, ".").replace(/\.\.$/, ".").trim();
+        }
+        return "";
+      }
       while (i < rawLines.length) {
         var ln = rawLines[i].trim();
         if (!ln) {
+          if (paraBuf.length === 1 && i + 2 < rawLines.length && isPipeTableRow(rawLines[i + 1].trim()) && isPipeSepRow(rawLines[i + 2].trim())) {
+            var candCap = extractCleanTableCaption(paraBuf[0]);
+            if (candCap) {
+              pendingCapTxt = candCap;
+              paraBuf.pop();
+            }
+          }
           flushPara();
           i++;
           continue;
         }
         // Detect Markdown pipe table (header row + separator row)
         if (isPipeTableRow(ln) && i + 1 < rawLines.length && isPipeSepRow(rawLines[i + 1])) {
-          var capTxt = "";
-          if (paraBuf.length === 1 && /^\*?\*?Table\s+\d+/i.test(stripMdBold(paraBuf[0]))) {
-            capTxt = paraBuf.pop();
+          var capTxt = pendingCapTxt;
+          pendingCapTxt = "";
+          if (!capTxt && paraBuf.length >= 1) {
+            var candInline = extractCleanTableCaption(paraBuf[paraBuf.length - 1]);
+            if (candInline) {
+              capTxt = candInline;
+              paraBuf.pop();
+            }
           }
           flushPara();
           var headers = parsePipeCells(ln);
@@ -1151,7 +1189,7 @@
     // Assemble PDF 1.4 objects (binary-safe chunks for optional JPEG XObjects)
     var objs = [];
     var pageObjIds = [];
-    var nextId = 11;
+    var nextId = 12;
     var imgObjIdByName = {};
     for (var ii = 0; ii < imgObjs.length; ii++) {
       var im = imgObjs[ii];
@@ -1176,7 +1214,7 @@
       if (imKeys.length) {
         xobjRes = " /XObject << " + imKeys.map(function (k) { return "/" + k + " " + imgObjIdByName[k] + " 0 R"; }).join(" ") + " >>";
       }
-      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R /F7 9 0 R /F8 10 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
+      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R /F7 9 0 R /F8 10 0 R /F9 11 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
       objs.push({ id: contentObjId, body: "<< /Length " + streamStr.length + " >>\nstream\n" + streamStr + "\nendstream" });
     }
     var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
@@ -1190,7 +1228,8 @@
       { id: 7, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>" },
       { id: 8, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>" },
       { id: 9, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>" },
-      { id: 10, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>" }
+      { id: 10, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>" },
+      { id: 11, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>" }
     ].concat(objs);
     allObjs.sort(function (a, b) { return a.id - b.id; });
 

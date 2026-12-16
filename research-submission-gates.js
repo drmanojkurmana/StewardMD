@@ -399,6 +399,9 @@
     issues = issues.concat(checkTimelineConsistency(stRaw, fullText));
     issues = issues.concat(checkDefinitionRegistry(fullText));
     issues = issues.concat(checkClaimStrength(stRaw, fullText, o.resultsObj));
+    if (o.tableCount != null && Number(o.tableCount) >= 0) {
+      issues = issues.concat(checkTableCrossRefs(fullText, Number(o.tableCount)));
+    }
     if (o.resultsObj) {
       issues = issues.concat(checkCrossRenderNumbers(fullText, o.resultsObj));
       if (o.resultsObj.ciLower != null && o.resultsObj.ciUpper != null && o.resultsObj.estimate != null) {
@@ -431,6 +434,9 @@
     if (!hasCode(["causal_nnt_observational", "significance_claim_crosses_null", "rucam_confirmed_overclaim"])) {
       green.push("Claim strength matches evidence");
     }
+    if (!hasCode(["phantom_table_reference", "raw_ascii_typography_leak"])) {
+      green.push("Table cross-references & typography");
+    }
 
     return {
       ok: red.length === 0,
@@ -442,6 +448,55 @@
       green: green,
       issues: issues
     };
+  }
+
+  function checkTableCrossRefs(text, tableCount) {
+    var issues = [];
+    var nTables = Number(tableCount || 0);
+    if (!text || nTables < 0) return issues;
+    var rx = /\bTable\s+(\d+)\b/g;
+    var m;
+    var bad = {};
+    while ((m = rx.exec(String(text))) !== null) {
+      var num = parseInt(m[1], 10);
+      if (num > nTables && !bad[num]) {
+        bad[num] = true;
+        issues.push({
+          severity: "P0",
+          code: "phantom_table_reference",
+          tableNumber: num,
+          tableCount: nTables,
+          message: "Manuscript cites Table " + num + ", but only " + nTables + " tables exist in the exported document."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkTypographyLint(renderedPdfText) {
+    var issues = [];
+    var s = String(renderedPdfText || "");
+    if (!s) return issues;
+    var checks = [
+      { rx: />=/g, label: "raw ASCII '>=' instead of typographic '>='" },
+      { rx: /<=/g, label: "raw ASCII '<=' instead of typographic '<='" },
+      { rx: /\bI2\b/g, label: "unformatted 'I2' instead of superscript 'I2'" },
+      { rx: /\bm\^2\b/g, label: "unformatted 'm^2' instead of superscript 'm2'" },
+      { rx: /\d+(?:\.\d+)?\s*x\s*ULN\b/gi, label: "ASCII 'x ULN' instead of multiplication sign" }
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var matches = s.match(checks[i].rx);
+      if (matches && matches.length) {
+        issues.push({
+          severity: "P0",
+          code: "raw_ascii_typography_leak",
+          count: matches.length,
+          sample: matches[0],
+          message: "PDF text contains " + matches.length + " instance(s) of " + checks[i].label + " (sample: '" + matches[0] + "')."
+        });
+      }
+    }
+    return issues;
   }
 
   SMD.gates = {
@@ -456,6 +511,8 @@
     checkArticleType: checkArticleType,
     checkClaimStrength: checkClaimStrength,
     scanSubmissionPdfBranding: scanSubmissionPdfBranding,
+    checkTableCrossRefs: checkTableCrossRefs,
+    checkTypographyLint: checkTypographyLint,
     evaluateManuscript: evaluateManuscript
   };
 
