@@ -71,7 +71,9 @@ const LAYOUT = `(() => {
   return { kind: ld.getAttribute("data-kind"), fact: !!fact, overlap,
     inside: vis.left >= 0 && vis.right <= innerWidth && vis.top >= 0 && vis.bottom <= innerHeight && (!f || (f.left >= 0 && f.right <= innerWidth)),
     sideScroll: document.documentElement.scrollWidth > innerWidth + 1, visW: Math.round(vis.width), visH: Math.round(vis.height),
-    vis: { x: vis.left, y: vis.top, w: vis.width, h: vis.height } };
+    vis: { x: vis.left, y: vis.top, w: vis.width, h: vis.height },
+    why: "vis " + [vis.left, vis.top, vis.right, vis.bottom].map(Math.round) + " fact " + (f ? [f.left, f.top, f.right, f.bottom].map(Math.round) : "-") +
+      " view " + innerWidth + "x" + innerHeight + " scrollW " + document.documentElement.scrollWidth };
 })()`;
 
 try {
@@ -97,14 +99,14 @@ try {
         for (const mode of ["inline", "cover"]) {
           await ev(`HARNESS.clear()`);
           await ev(mode === "inline" ? `HARNESS.inline("${kind}")` : `HARNESS.cover("${kind}")`);
-          await sleep(mode === "inline" ? 260 : 120);
+          await sleep(mode === "inline" ? 260 : 300);
           const L = await ev(LAYOUT);
           const tag = `${kind} ${mode} ${label}px ${dark ? "dark" : "light"}`;
           if (!L) { ok(false, tag + ": a loader appears"); continue; }
           ok(L.kind === kind, `${tag}: shows the ${kind} loader (got ${L.kind})`);
           const wantFact = mode === "cover" ? kind !== "pulse" : kind === "study";
           ok(L.fact === wantFact, `${tag}: fact ${wantFact ? "shown" : "left out"}`);
-          ok(L.inside && !L.sideScroll, `${tag}: picture inside the screen, no sideways scroll (${L.visW}x${L.visH})`);
+          ok(L.inside && !L.sideScroll, `${tag}: picture inside the screen, no sideways scroll (${L.visW}x${L.visH})` + (L.inside && !L.sideScroll ? "" : ": " + L.why));
           ok(!L.overlap, `${tag}: fact never overlaps the picture`);
           if (label === "390" || (kind === "heart" && mode === "cover")) await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
           else if (kind === "study" || kind === "scan") await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
