@@ -562,7 +562,7 @@
     // stepping down slightly when the tip is steered close to a wall so near mucosa does not blow out.
     if (REAL) {
       var tip = Math.sqrt((st.tipX || 0) * (st.tipX || 0) + (st.tipY || 0) * (st.tipY || 0));
-      rw *= (1 + 0.78 * stomachOpen(s)) * (1 - 0.28 * clamp(tip, 0, 1) * (rw > 1.0 ? 1 : 0));
+      rw *= (1 + 0.78 * (rt.id === "ogd" ? stomachOpen(s) : 0)) * (1 - 0.28 * clamp(tip, 0, 1) * (rw > 1.0 ? 1 : 0));
       return 1.18 * clamp(Math.pow(rw / 0.85, 2.15), 0.6, 5.2);
     }
     return 1.15 * clamp(Math.pow(rw / 0.85, 1.4), 0.6, 3.2);
@@ -713,7 +713,7 @@
     "    float n=fbm(p*1.1+2.0)+0.06*vn(p*9.0); float t0=1.0-vMat.y*0.75; float pch=smoothstep(t0-0.035,t0+0.035,n), thk=smoothstep(t0,t0+0.12,n);",
     "    vec3 stool=mix(vec3(0.50,0.34,0.13),vec3(0.70,0.57,0.28),vn(p*6.0)); stool=mix(stool,vec3(0.62,0.55,0.26),0.35*(1.0-thk));",
     "    alb=mix(alb,stool,pch*(0.55+0.4*thk)); h+=thk*0.45*vn(p*5.0); spec=mix(spec,0.9,pch);",
-    "    alb=mix(alb,alb*vec3(0.95,0.9,0.6),vMat.y*0.35);",
+    "    alb=mix(alb,alb*vec3(0.86,0.72,0.46),vMat.y*0.4);",
     "  }",
     // Decals on the wall: erosions, ulcers, flat lesions, the appendiceal orifice, fluid pools.
     "  if(!obj){",
