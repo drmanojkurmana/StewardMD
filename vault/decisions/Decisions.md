@@ -5,6 +5,19 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · Alerts: clean card text, weekly picks in Notifications
+- **Decision.** Alerts cards show plain text cut at a sentence or word boundary (`teaser()` in `functions/_updates_util.js`,
+  `nTeaser()` in `home.js`, same rules, tested for parity); the server rebuilds `body` from `summary` on read, so rows
+  stored with the old raw 240-character slice are fixed without a migration. The card link reads "Reference". The
+  Notifications tab (`?notices=1`) lists hand-published items plus up to 5 crawl items a week, picked by the Monday
+  06:00 UTC digest cron (`pickWeeklyNotices`, table `update_notices`, made on first use): stored in the last 7 days,
+  from an enabled registry source, with a reference link, most important first. `POST /api/updates/weekly-notices` runs it by hand.
+- **Why.** Owner (screenshot): raw `**` and `*` marks, text cut mid-word, newest item July; "automatic every week updates".
+  The tab only listed items published by hand, so it went quiet when nobody published.
+- **Trade-off.** No extra push for weekly picks (the daily crawl already queues one). The daily crawl itself could not be
+  checked from the cloud session (stewardmd.in not reachable); a quiet week picks nothing.
+- **Status.** Draft PR, not merged.
+
 ## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
 - **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
   near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.

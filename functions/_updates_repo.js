@@ -8,6 +8,8 @@
  * writes require D1 and surface a clear "no-db" error.
  */
 
+import { teaser } from "./_updates_util.js";
+
 export function hasDb(env) { return !!env.UPDATES_DB; }
 function db(env) { return env.UPDATES_DB; }
 function legacyKv(env) { return env.UPDATES_KV || env.GHIS_KV || env.CASES_KV || null; }
@@ -26,7 +28,9 @@ export function rowToItem(r) {
     type: r.type,
     category: r.category || typeCategory(r.type),
     title: r.title,
-    body: r.body || (r.summary ? String(r.summary).slice(0, 240) : ""),
+    // Card preview: plain text from the full summary, whole sentences or a word-boundary cut with an ellipsis.
+    // Rows stored before this carried a raw 240-character slice of markdown, so it is rebuilt on read.
+    body: teaser(r.summary || r.body || "", 240),
     summary: r.summary || "",
     organization: r.organization || r.source_id || "",
     source: r.organization || r.source_id || "StewardMD",
@@ -54,7 +58,7 @@ export async function getFeed(env, opts) {
   opts = opts || {};
   if (!hasDb(env)) {
     let items = await legacyItems(env);
-    if (opts.auto === "0" || opts.auto === 0) items = items.filter((x) => !x.auto);
+    if (opts.notices === "1" || opts.notices === 1 || opts.notices === true || opts.auto === "0" || opts.auto === 0) items = items.filter((x) => !x.auto);
     else if (opts.auto === "1" || opts.auto === 1) items = items.filter((x) => x.auto);
     return { items, nextCursor: null };
   }
@@ -67,7 +71,11 @@ export async function getFeed(env, opts) {
     where.push("(lower(title) LIKE ? OR lower(summary) LIKE ? OR lower(keywords) LIKE ?)");
     binds.push(like, like, like);
   }
-  if (opts.auto === "0" || opts.auto === "1" || opts.auto === 0 || opts.auto === 1) { where.push("auto = ?"); binds.push(parseInt(opts.auto, 10)); }
+  const notices = opts.notices === "1" || opts.notices === 1 || opts.notices === true;
+  if (notices) {
+    // Notifications tab: hand-published items plus the crawl items picked by the weekly job.
+    where.push("(auto = 0 OR id IN (SELECT update_id FROM update_notices))");
+  } else if (opts.auto === "0" || opts.auto === "1" || opts.auto === 0 || opts.auto === 1) { where.push("auto = ?"); binds.push(parseInt(opts.auto, 10)); }
   if (opts.before) {
     const parts = String(opts.before).split("_");
     const p = parseInt(parts[0], 10) || 0, cid = parts.slice(1).join("_") || "";
@@ -83,6 +91,7 @@ export async function getFeed(env, opts) {
     "AND b.source_hash = updates.content_hash AND b.review_due_ts > ? " +
     "AND (b.second_required = 0 OR (b.cosigned_hash = b.body_hash AND b.cosigned_uid != '' AND b.cosigned_uid != b.signed_uid) " +
     "OR COALESCE((SELECT value FROM bulletin_settings WHERE key = 'second_reader'), '1') = '0')) AS signed_bulletin";
+  if (notices) { try { await ensureNoticeSchema(env); } catch (e) {} }
   let rs;
   try { rs = await db(env).prepare("SELECT *, " + SIGNED + " FROM updates" + tail).bind(Date.now(), ...binds, limit + 1).all(); }
   catch (e) { rs = await db(env).prepare("SELECT * FROM updates" + tail).bind(...binds, limit + 1).all(); }
@@ -151,6 +160,7 @@ export async function deleteUpdate(env, id) {
   if (!hasDb(env)) throw new Error("no-db");
   await db(env).prepare("DELETE FROM updates WHERE id = ?").bind(id).run();
   await db(env).prepare("DELETE FROM update_versions WHERE update_id = ?").bind(id).run();
+  try { await db(env).prepare("DELETE FROM update_notices WHERE update_id = ?").bind(id).run(); } catch (e) {}   // table made on first weekly run
 }
 
 /* ---------------- version history ---------------- */
@@ -302,4 +312,52 @@ export async function getLatestDigest(env) {
   if (!r) return null;
   let data = null; try { data = r.summary_json ? JSON.parse(r.summary_json) : null; } catch (e) {}
   return { week_key: r.week_key, data, created_ts: r.created_ts };
+}
+
+/* ---------------- weekly Notifications picks ---------------- */
+// The Notifications tab used to list only items the owner published by hand, so it went quiet whenever nobody
+// did. Once a week (Monday cron, with the digest) the most important NEW crawl items of the past 7 days are
+// added to it. Only items from an enabled source in the curated registry, with a reference link, qualify:
+// their text is our own AI summary (functions/_summarize.js), never the publisher's wording.
+// Table created on first use (same pattern as functions/_bulletins_schema.js), so going live needs no migration.
+export const NOTICE_DDL = [
+  "CREATE TABLE IF NOT EXISTS update_notices ( update_id TEXT PRIMARY KEY, week_key TEXT NOT NULL, picked_ts INTEGER NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_update_notices_week ON update_notices(week_key)",
+];
+const _noticeReady = new WeakMap();
+export function ensureNoticeSchema(env) {
+  const d = db(env);
+  let p = _noticeReady.get(d);
+  if (!p) {
+    p = d.batch(NOTICE_DDL.map((q) => d.prepare(q))).catch((e) => { _noticeReady.delete(d); throw e; });
+    _noticeReady.set(d, p);
+  }
+  return p;
+}
+
+const IMP_RANK = { critical: 0, high: 1, normal: 2 };
+// Picks up to `max` crawl items stored in the last 7 days (not picked before), most important first, then newest.
+// Returns { ok, week, picked: [ids] }. Nothing new this week -> picked is empty and the tab stays as it was.
+export async function pickWeeklyNotices(env, opts) {
+  if (!hasDb(env)) return { ok: false, error: "no-db" };
+  opts = opts || {};
+  const now = opts.now || Date.now();
+  const max = Math.max(1, Math.min(10, parseInt(opts.max, 10) || parseInt(env.UPDATES_WEEKLY_NOTICES_MAX, 10) || 5));
+  const since = now - 7 * 86400000, freshFloor = now - 60 * 86400000;
+  await ensureNoticeSchema(env);
+  const rs = await db(env).prepare(
+    "SELECT u.* FROM updates u JOIN sources s ON s.id = u.source_id AND s.enabled = 1 " +
+    "WHERE u.auto = 1 AND u.created_ts >= ? AND u.published_ts >= ? AND u.official_url != '' AND u.summary != '' " +
+    "AND u.id NOT IN (SELECT update_id FROM update_notices) " +
+    "ORDER BY CASE u.importance WHEN 'critical' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, u.published_ts DESC LIMIT ?"
+  ).bind(since, freshFloor, max * 3).all();
+  const rows = (rs.results || []).slice()
+    .sort((a, b) => ((IMP_RANK[a.importance] ?? 2) - (IMP_RANK[b.importance] ?? 2)) || ((b.published_ts || 0) - (a.published_ts || 0)))
+    .slice(0, max);
+  const week = isoWeekKey(now);
+  if (rows.length) {
+    await db(env).batch(rows.map((r) => db(env).prepare(
+      "INSERT OR IGNORE INTO update_notices (update_id, week_key, picked_ts) VALUES (?,?,?)").bind(r.id, week, now)));
+  }
+  return { ok: true, week, picked: rows.map((r) => r.id) };
 }
