@@ -680,3 +680,10 @@ headings, bold, bullets and book names. No model run: about 10 ms, works on a ho
 Data = `kb/cards/` (names.json + 64 shards, 16 MB, 5.4 MB zipped) built by medgemma-train `lookup/enc_pack.py`; NOT in the repo yet (owner yes needed).
 No data, or the book switch off = old behaviour. Why not let the model draw dose tables: asked for one it invented total-body irradiation and
 laryngectomy for nasopharyngeal carcinoma.
+
+### Card answers: protocols first (2026-12-16)
+- `maik-cards.js` answers a plain disease question without the model. Order: clinical protocol (`kb/clinical-protocols/<id>.json`, steps plus drug and dose table), then encyclopedia card (`kb/cards/NN.json`), then the book and model.
+- `kb/cards/protocols.json` is hand-written: protocol id to the names that open it. Its `_book` list holds emergencies with no protocol whose card treatment is too thin; those go to the book and model. Add a protocol for one, then move its names out of `_book`.
+- Why: the cards' emergency treatment had holes (hyperkalaemia without insulin, DKA with insulin listed before fluids). A card with no first-line treatment never answers a treatment question.
+- Every answer carries its sources and says it is AI-drafted or may be incomplete. The protocols are `ai_drafted`; clinician review is pending.
+- The chat keeps the last question at the top while the answer streams; there is no "Show more" fold (`test/run-maik-answer-start-ui.mjs`).

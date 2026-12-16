@@ -35,3 +35,20 @@ test("the assistant shows the card without running the model, and only with the 
   globalThis.localStorage.getItem = (k) => (k === "smd_maik_rag_linked" ? "0" : null);
   assert.notEqual((await L.answer({ question: "Scrub typhus", history: [] }, { pack: "maik-lite" }).catch(() => ({}))).card, "st");
 });
+test("real data: a clinical protocol always wins over a card, in order and with its dose table", async () => {
+  const fs = await import("node:fs"), root = new URL("../", import.meta.url), read = (p) => JSON.parse(fs.readFileSync(new URL("." + p, root)));
+  delete require.cache[require.resolve("../maik-cards.js")]; const R = require("../maik-cards.js"), old = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: fs.existsSync(new URL("." + p, root)), json: async () => read(p) });
+  const map = read("/kb/cards/protocols.json");
+  for (const id of Object.keys(map).filter((k) => k !== "_book")) for (const n of map[id]) for (const q of [n, "treatment of " + n]) {
+    const r = await R.answer(q, [], null); assert.equal(r && r.id, id, q); assert.ok(r.text.length > 300 && !/undefined|null/.test(r.text), q);
+  }
+  const t = async (q, h) => (await R.answer(q, h || [], null) || {}).text || "";
+  const k = await t("hyperkalemia management"); assert.match(k, /calcium gluconate/i); assert.match(k, /insulin/); assert.match(k, /\| Drug \| Dose \| Notes \|/);
+  const d = await t("DKA treatment"); assert.ok(d.search(/0\.9% sodium chloride|crystalloid/i) < d.search(/0\.1 units?\/kg/i), "fluids before insulin"); assert.match(d, /potassium/i);
+  assert.equal((await R.answer("dka in a child", [], null)).id, "paediatric-dka");
+  assert.notEqual((await R.answer("chronic pancreatitis treatment", [], null) || {}).id, "acute-pancreatitis");
+  assert.match(await t("treatment?", [{ q: "hyperkalemia" }]), /insulin/);
+  for (const q of map._book) assert.equal(await R.answer(q + " treatment", [], null), null, "thin emergency card goes to the book: " + q);
+  globalThis.fetch = old;
+});
