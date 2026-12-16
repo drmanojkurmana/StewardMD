@@ -684,7 +684,35 @@ def _interpolate_knots(frames: list[int], knots: list[tuple]) -> dict[int, tuple
     return out
 
 
+def _fill_scope_corners(im: Image.Image) -> Image.Image:
+    """Paint the scope's black octagon corners with the nearby mucosa, so a rotated frame shows no hard edge."""
+    a = np.asarray(im.convert("RGB")).astype(np.float32)
+    h, w = a.shape[:2]
+    yy, xx = np.ogrid[:h, :w]
+    # Corner zones only (outside a centred circle), and only where the pixel is near black.
+    far = ((xx - w * 0.5) ** 2 + (yy - h * 0.5) ** 2) > (0.44 * min(h, w)) ** 2
+    hole = far & (a.mean(axis=2) < 40)
+    if not hole.any():
+        return im
+    hole = far & (_box_blur_2d(hole.astype(np.float32), 3) > 0)  # take the dark anti-aliased rim too
+    known = (~hole).astype(np.float32)
+    out = a.copy()
+    for r in (4, 10, 24, 60):  # normalised blur at growing radii fills from the edge inward
+        k = _box_blur_2d(known, r)
+        for c in range(3):
+            v = _box_blur_2d(a[:, :, c] * known, r) / np.maximum(k, 1e-3)
+            out[:, :, c] = np.where(hole & (k > 0.02), v, out[:, :, c])
+        known = np.maximum(known, (k > 0.02).astype(np.float32) * hole)
+        a = out.copy()
+    # Feather the seam: soften the filled area's border by mixing a light blur.
+    soft = np.stack([_box_blur_2d(out[:, :, c], 3) for c in range(3)], axis=2)
+    m = _box_blur_2d(hole.astype(np.float32), 6)[:, :, None]
+    out = out * (1 - m) + soft * m
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def _save_shipped_frame(im: Image.Image, out_path: Path) -> int:
+    im = _fill_scope_corners(im)
     if im.size != (_OUT_SIZE, _OUT_SIZE):
         im = im.resize((_OUT_SIZE, _OUT_SIZE), Image.Resampling.LANCZOS)
     im.save(out_path, "JPEG", quality=_JPEG_QUALITY, progressive=True, optimize=True)
@@ -1077,6 +1105,10 @@ def build_parser() -> argparse.ArgumentParser:
     bd.add_argument("--out-dir", default=str(OUT_DIR))
     bd.add_argument("--keys", nargs="*", default=None)
     bd.set_defaults(func=cmd_build)
+
+    fc = sub.add_parser("fill-corners", help="Paint scope corners in already shipped lx-* frames (in place)")
+    fc.add_argument("--out-dir", default=str(OUT_DIR))
+    fc.set_defaults(func=lambda a: [print(f.name, _save_shipped_frame(Image.open(f).copy(), f)) for f in sorted(Path(a.out_dir).glob("lx-*-[0-9][0-9].jpg"))])
 
     ck = sub.add_parser("check", help="Verify shipped assets and render lx-shipped.jpg")
     ck.add_argument("--out-dir", default=str(OUT_DIR))
