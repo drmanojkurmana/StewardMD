@@ -1136,3 +1136,13 @@ html[data-appearance] #thorexRoot:not(#_):not(#_):has(.tx-proc) .tx-topbar {
   border-color: #16283a !important;
   box-shadow: none !important;
 }
+
+/* 3. Top bars stay solid (whole-app UI audit, owner 2026-12-16: "I dont want ui mistakes pls").
+ *    The glass material made the My Cases and Drug Interactions top bars 60% see-through, so the
+ *    list scrolled up underneath showed through behind the title and the Back button (the same
+ *    ghosting fixed in MaiK above and in Settings). The bar now takes the screen's own solid panel
+ *    colour in every appearance and theme; the cards below keep their glass. */
+html[data-appearance] body #myCasesPanel:not(#_):not(#_) .mcp-header,
+html[data-appearance] body #miOverlay:not(#_):not(#_) .ddi-head {
+  background: var(--panel, #ffffff) !important;
+}

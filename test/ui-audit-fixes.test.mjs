@@ -13,3 +13,14 @@ test("the stewardmd://home route steps back out of open screens (closeAllModules
   assert.ok(!/closeAllModules\s*&&\s*closeAllModules\(\)/.test(home), "no call to the missing closeAllModules");
   assert.match(home, /key === "home"\) \{[\s\S]{0,400}SMD_SWIPE_BACK[\s\S]{0,200}goBack\(\)/);
 });
+
+test("My Cases and Drug Interactions top bars are solid in every glass appearance (no ghosting)", () => {
+  const css = read("appearance.css");
+  const i = css.indexOf("3. Top bars stay solid");
+  assert.ok(i > 0, "readability rule 3 is present");
+  const rule = css.slice(i);
+  assert.match(rule, /#myCasesPanel:not\(#_\):not\(#_\) \.mcp-header/);
+  assert.match(rule, /#miOverlay:not\(#_\):not\(#_\) \.ddi-head/);
+  assert.match(rule, /background: var\(--panel, #ffffff\) !important/);
+  assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia1"/, "cache token bumped so the phone loads the new file");
+});

@@ -142,7 +142,11 @@ const CHECKER = String.raw`window.__uiAudit = function () {
     }
     return best || document.body;
   }
-  function rgba(str) { var m = String(str).match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+  function rgba(str) {
+    /* color-mix() and friends come back as color(srgb r g b / a) with 0..1 channels. */
+    var k = String(str).match(/color\(srgb\s+([^)]+)\)/);
+    if (k) { var q = k[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return { r: q[0] * 255, g: q[1] * 255, b: q[2] * 255, a: q.length > 3 ? q[3] : 1 }; }
+    var m = String(str).match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
   function lum(c) { function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
   function bgOf(el) {
     var layers = [];
@@ -181,6 +185,19 @@ const CHECKER = String.raw`window.__uiAudit = function () {
       if (/(auto|scroll)/.test(acs.overflowX)) { inScroller = true; break; }
       if (!clipAnc && /(hidden|clip)/.test(acs.overflowX)) clipAnc = a;
     }
+    /* What the user can actually see of it: the viewport cut down by every ancestor that clips (scroll boxes too).
+       Nothing visible = hidden on purpose (a collapsed chip row, a list scrolled past), so it is not checked at all. */
+    var vr = { l: 0, t: 0, r: W, b: H };
+    for (var va = el.parentElement; va && va !== document.documentElement; va = va.parentElement) {
+      var vcs = getComputedStyle(va);
+      if (/(hidden|clip|auto|scroll)/.test(vcs.overflowX + vcs.overflowY)) {
+        var vb = va.getBoundingClientRect();
+        if (vcs.overflowX !== 'visible') { vr.l = Math.max(vr.l, vb.left); vr.r = Math.min(vr.r, vb.right); }
+        if (vcs.overflowY !== 'visible') { vr.t = Math.max(vr.t, vb.top); vr.b = Math.min(vr.b, vb.bottom); }
+      }
+    }
+    var seenW = Math.min(r.right, vr.r) - Math.max(r.left, vr.l), seenH = Math.min(r.bottom, vr.b) - Math.max(r.top, vr.t);
+    if (seenW < 4 || seenH < 4) continue;
     if (ownText && !inScroller) {
       var clip = clipAnc ? clipAnc.getBoundingClientRect() : { left: 0, right: W };
       var right = Math.min(W, clip.right), left = Math.max(0, clip.left);
@@ -195,7 +212,7 @@ const CHECKER = String.raw`window.__uiAudit = function () {
     if (interactive && !el.disabled) {
       if ((r.width < 24 || r.height < 24) && (ownText || el.querySelector('svg,img,i,span'))) add('tiny', Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + label(el));
       var cx = Math.min(W - 1, Math.max(0, r.left + r.width / 2)), cy = Math.min(H - 1, Math.max(0, r.top + r.height / 2));
-      if (r.top >= 0 && r.bottom <= H) {
+      if (r.top >= 0 && r.bottom <= H && cx >= vr.l && cx <= vr.r && cy >= vr.t && cy <= vr.b) {
         var hit = document.elementFromPoint(cx, cy);
         if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) {
           var hcs = getComputedStyle(hit);
@@ -228,9 +245,11 @@ const CHECKER = String.raw`window.__uiAudit = function () {
         ['::before', '::after'].forEach(function (ps) { var pcs = getComputedStyle(pe, ps); var pc = rgba(pcs.backgroundColor); if (pcs.content !== 'none' && ((pc && pc.a > 0.2) || (pcs.backgroundImage && pcs.backgroundImage !== 'none'))) pseudoBg = true; });
       }
       var fg = rgba(cs.color), bg = pseudoBg ? null : bgOf(el);
-      if (fg && bg && fg.a > 0.5) {
+      /* A disabled control is allowed to look faded (it says "not yet"); WCAG leaves it out too. */
+      var off = el.disabled || el.getAttribute('aria-disabled') === 'true' || !!el.closest('button:disabled,[aria-disabled="true"]');
+      if (fg && bg && fg.a > 0.5 && !off) {
         var L1 = lum(fg), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-        if (ratio < 3) add('contrast', ratio.toFixed(2) + ':1 ' + label(el));
+        if (ratio < 3) add('contrast', ratio.toFixed(2) + ':1 (' + cs.color + ' on rgb(' + [bg.r, bg.g, bg.b].map(Math.round).join(',') + ')) ' + label(el));
       }
       if (/—/.test(ownText) && !el.closest('.mk-ans,.maik-ans,[data-maik-out],.mk-msg-ai,.maik-msg')) add('emdash', label(el));
       if (/gemini/i.test(ownText)) add('gemini', label(el));
