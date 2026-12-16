@@ -233,7 +233,7 @@
     if (!doc || !doc.head) return Promise.resolve(null);
     _clientP = new Promise(function (res) {
       var s = doc.createElement("script");
-      s.src = "/prep-bank-client.js?v=rm1";
+      s.src = "/prep-bank-client.js?v=img2";
       s.async = true;
       s.onload = function () { res(root.PREP_BANK_CLIENT || null); };
       s.onerror = function () { _clientP = null; res(null); };
