@@ -13074,6 +13074,14 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   own tagline, no new claims.
 - Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
 
+## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
+- Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
+  source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
+  model or vendor name. Outside (CC BY, CC BY-SA) pictures keep author, licence and source one tap away.
+- Line size 11px, not the 6-8px asked: 8px is not legible on a phone. Tap row 44px (the app's touch-target rule).
+- Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
+  the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
+
 ## 2026-12-16 - CliniX daily habit + PrepNucleus bridge (owner: "able to make a plan and complete ... add a bridge ... keeping them as seperate modules")
 - One streak for both modules (a CliniX day or a PrepNucleus day counts), kept in a small shared store `smd_study_days_v1`, so neither module
   writes the other's store. PrepNucleus counts CliniX days through a read-only `xdays` getter, never saved.

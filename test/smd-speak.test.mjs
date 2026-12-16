@@ -69,8 +69,60 @@ test("wiring: PrepReels, CliniX and FundX speak through SMD_SPEAK; Code Blue kee
   assert.match(read("index.html"), /<script src="\/smd-speak\.js\?v=[^"]+" defer><\/script>/);
   assert.match(read("prep-medigram.js"), /G\.SMD_SPEAK\.say\(/);
   assert.doesNotMatch(read("prep-medigram.js"), /speechSynthesis/);
-  assert.match(read("clinix-screens.js"), /SP\.say\(fullTxt/);
+  assert.match(read("clinix-screens.js"), /SP\.say\(txt, \{ natural: true/, "the CliniX spoken script reads the PrepNucleus way");
   assert.match(read("fundx.js"), /window\.SMD_SPEAK\.say\(text/);
   assert.match(read("prep-voice.js"), /if \(G\.PREP_VOICE\) return;/, "a second copy of prep-voice.js never replaces the loaded model");
   assert.doesNotMatch(read("codeblue-audio.js"), /SMD_SPEAK/);
+});
+
+/* Natural reads: the PrepNucleus Voice mode way (CliniX spoken script, owner 2026-12-16).
+   Wait for Phonon (showing a first download's progress), one voice per read, system voice only as a fallback. */
+function loadingVoice(said, opts = {}) {
+  let st = opts.state || "loading";
+  return { available: () => true, state: () => st, usable: () => st === "ready", saved: () => !!opts.saved, progress: () => 0,
+    init: () => Promise.resolve(st === "ready"), unlock() {}, stop() {}, prefetch() {},
+    download: (cb) => { if (cb) { cb(0.4); cb(1); } st = opts.failDownload ? "error" : "ready"; return opts.failDownload ? Promise.reject(new Error("net")) : Promise.resolve(); },
+    say: (t) => { if (opts.failAll) return Promise.reject(new Error("audio")); said.push(t); return Promise.resolve(); } };
+}
+
+test("voiceChoice matches PrepNucleus: phonon when ready, wait while loading, system on error or none", () => {
+  assert.equal(P.voiceChoice(null), "system");
+  assert.equal(P.voiceChoice({ available: false }), "system");
+  assert.equal(P.voiceChoice({ available: true, state: "error" }), "system");
+  assert.equal(P.voiceChoice({ available: true, state: "ready", usable: true }), "phonon");
+  assert.equal(P.voiceChoice({ available: true, state: "ready", usable: false }), "system");
+  assert.equal(P.voiceChoice({ available: true, state: "loading" }), "wait");
+  assert.ok(P.watchdogMs("x".repeat(10000), 1) <= 60000);
+});
+
+test("natural read waits for the first download, reports its progress, then Phonon reads it all", async () => {
+  const said = [], seen = [];
+  const { S, sys } = boot(loadingVoice(said));
+  await S.say("One. Two.", { natural: true, onProgress: (p) => seen.push(p) });
+  assert.deepEqual(said, ["One.", "Two."]);
+  assert.deepEqual(sys, [], "no phone voice while the natural voice loads");
+  assert.deepEqual(seen, [0, 0.4, 1, null]);
+  assert.equal(S.engine(), "phonon");
+});
+
+test("natural read with the voice already saved loads quietly (no progress card)", async () => {
+  const said = [], seen = [];
+  const { S } = boot(loadingVoice(said, { saved: true }));
+  await S.say("Quiet.", { natural: true, onProgress: (p) => seen.push(p) });
+  assert.deepEqual(said, ["Quiet."]);
+  assert.deepEqual(seen, [null]);
+});
+
+test("natural read falls back to the system voice when the download fails", async () => {
+  const said = [];
+  const { S, sys } = boot(loadingVoice(said, { failDownload: true }));
+  await S.say("Back up.", { natural: true });
+  assert.deepEqual(said, []);
+  assert.deepEqual(sys, ["Back up."]);
+});
+
+test("natural read: Phonon failing twice moves the rest of the read to the system voice", async () => {
+  const { S, sys } = boot(loadingVoice([], { state: "ready", failAll: true }));
+  await S.say("A one. B two.", { natural: true });
+  assert.deepEqual(sys, ["A one.", "B two."]);
 });

@@ -10,6 +10,9 @@
    Pure helpers (validate, topics, search, exam picks, due topics) load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var EXAM_N = 30, EXAM_SEC = 90;
 
   /* ================= pure ================= */
@@ -475,7 +478,7 @@
             var cap = (f.t || "") + (f.c ? ": " + f.c : "");
             return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '"' + arS + ">" +
               '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + attribLine({ cr: f.o || "StewardMD redrawn figure" }) + "</figcaption></figure>";
           }).join("") + "</div>";
           if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.sp-redraw-img" });
         });

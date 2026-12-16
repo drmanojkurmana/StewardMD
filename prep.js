@@ -16,6 +16,9 @@
    Flag: smd_prep (default OFF; "1" or ?prep=1 turns it on, "0" off). Pure helpers load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   /* ================= pure ================= */
   var EXAMS = [
@@ -2948,7 +2951,8 @@
         '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
         '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
         (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
-        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></span></figcaption></figure>";
+        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>" +
+        attribLine({ cr: f.o || "StewardMD redrawn figure" }) + "</figcaption></figure>";
     }).join("") + "</div>";
   }
   function rankFigsByText(figs, text) {

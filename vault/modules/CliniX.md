@@ -386,6 +386,16 @@ station in `skills/obgyn.json` / `systems/obgyn.json` if wanted).
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
 
+## Present to Consultant card, spoken script voice, home close (2026-12-16)
+- **Card:** `renderPresentation` and the case-end button use `.cx-present` / `.cx-present-btn` (clinix.css): icon + one-line
+  label ("Generate spoken script", "Generate ward round script"), full width on phone, beside the text on iPad (>= 720px).
+  The old long label wrapped into a 4-line blob that overflowed the card.
+- **Read aloud:** the script screen reads through `SMD_SPEAK.say(txt, { natural: true, onProgress })`, the same way PrepNucleus
+  Voice mode reads (Phonon 31M on-device voice, waits for it, one-time 65 MB download shows a progress card `.cx-script-dl`,
+  system voice only as a fallback). No 1500-character cut. Stops on go/back/close. See smd-speak.js header.
+- **Home close:** `.cx-hero-close` is top RIGHT (owner 2026-12-16); the hero lost its 66px top gap so the logo and heading sit higher.
+- The viva voice (`speakText`) still uses the native TTS plugin directly.
+
 ## Daily habit and the PrepNucleus bridge (2026-12-16, owner: "make CliniX interactive ... able to make a plan and complete ... add a bridge between Prepnucleus and CliniX")
 Flags (clinix-flags.js, both default ON): `smd_clinix_habit` (`?clinixhabit=`), `smd_clinix_bridge` (`?clinixbridge=`). Off = the Today card, plan,
 Keep going section and PrepNucleus rows are gone; nothing else changes.
@@ -406,6 +416,6 @@ Keep going section and PrepNucleus rows are gone; nothing else changes.
   underneath, `PREP.goModule` + close CliniX. PrepNucleus -> CliniX: `CLINIX.openTopic(id, {closeOnBack:true})`; one Back closes CliniX.
   swipe-back.js gives Back to CliniX first when `CLINIX.isOnTop()`.
 - Honest rules (owner 2026-11-27): no fake urgency, no guilt copy, no badges on clinical screens. Celebrations fire once each (SMD_CELEBRATE keys).
-- Tests: test/clinix-bridge.test.mjs, test/clinix-habit.test.mjs; real browser: test/run-clinix-habit-ui.mjs (written 2026-12-16 in a box with
-  no Chrome: not yet run, run it on the Mac).
+- Tests: test/clinix-bridge.test.mjs, test/clinix-habit.test.mjs; real browser: test/run-clinix-habit-ui.mjs (CI clinix-ui job, 23 checks
+  green on 2026-12-16).
 - Not done: prep-nudges.js streak nudges still look only at PrepNucleus days; PrepNucleus and CliniX reminders are separate.
