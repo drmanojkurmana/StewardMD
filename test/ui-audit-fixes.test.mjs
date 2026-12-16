@@ -44,3 +44,15 @@ test("Knowledge Library: the selected filter chip is readable in dark mode (was 
   assert.match(css.slice(css.indexOf("4. Knowledge Library filter chips")), /body\.dark #sbrefOverlay:not\(#_\):not\(#_\) \.kblib-discover \.kblib-f\.on \{\s*color: #17153a !important;/);
   assert.match(read("knowledge-library.css"), /body\.dark \.kblib-discover \{ --kl-accent:#bebaff; \}/, "the dark accent this fix is paired with");
 });
+
+test("back swipe presses the real button when the back icon is an SVG", () => {
+  const s = read("swipe-back.js");
+  assert.match(s, /instanceof HTMLElement/, "SVG matches are mapped to their button");
+  assert.match(s, /press\(ctrl\)/, "goBack presses through a helper that works for any element");
+  assert.match(read("index.html"), /swipe-back\.js\?v=[^"]*-uia\d"/, "cache token bumped");
+});
+
+test("AgentConnect Done button can be reached by the back swipe", () => {
+  assert.match(read("home.js"), /closeBtn\.setAttribute\("data-act", "close"\)/);
+  assert.match(read("index.html"), /\/home\.js\?v=[^"]*-uia2"/, "cache token bumped");
+});

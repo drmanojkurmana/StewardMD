@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['test/run-app-ui-audit.mjs', 'test/ui-audit-annotate.mjs', '.github/workflows/app-ui-audit.yml']
+    paths: ['test/run-app-ui-audit.mjs', 'test/ui-audit-annotate.mjs', 'test/ui-audit-fixes.test.mjs', '.github/workflows/app-ui-audit.yml']
 permissions:
   contents: read
 jobs:

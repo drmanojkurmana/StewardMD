@@ -862,6 +862,7 @@
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.textContent = "Done";
+      closeBtn.setAttribute("data-act", "close"); // lets the back swipe close this screen
       closeBtn.style.cssText = "background:var(--panel,#fff);color:var(--ink,#17252b);border:1px solid var(--line,#dfe6e4);border-radius:12px;min-height:42px;padding:8px 20px;font:600 14px var(--sans,sans-serif);cursor:pointer;flex-shrink:0";
 
       function closeHub() {
