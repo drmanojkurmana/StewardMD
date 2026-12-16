@@ -37,3 +37,21 @@ test("a dose asked inside a disease thread is not answered from a label that lac
   assert.match((await D.answer(q, { MEDAPI: api("Severe asthma", "2 g IV over 20 minutes") })).text, /2 g IV/);
   assert.ok(await D.answer("dose of magnesium", { MEDAPI: api("Dietary supplementation", "310-420 mg") }));
 });
+
+test("a heat stop drops the half-written line and an empty heading", () => {
+  assert.equal(M.dropHalfLine("**Diagnosis**\n- Biopsy is the gold standard.\n- Imaging"), "**Diagnosis**\n- Biopsy is the gold standard.");
+  assert.equal(M.dropHalfLine("- Start fluids.\n\n**Treatment**\n- Give insulin 0."), "- Start fluids.");
+  assert.equal(M.dropHalfLine("- Start fluids.\n- Give insulin."), "- Start fluids.\n- Give insulin.");
+});
+
+test("only Clinical Kompact gets the layout request, a single-fact question stays short", () => {
+  globalThis.SMD_MAIK_MODELS = { PACKS: { k: { outline: true }, other: {} } };
+  assert.match(M.outlineFor("Scrub typhus", "k", {}), /## .*Overview/);
+  assert.match(M.outlineFor("Septic shock management", "k", {}), /Immediate steps/);
+  assert.match(M.outlineFor("when to start potassium", "k", {}), /exactly that/);
+  assert.match(M.outlineFor("Difference between Crohns and ulcerative colitis", "k", {}), /table/);
+  assert.equal(M.outlineFor("Scrub typhus", "other", {}), "");
+  assert.equal(M.outlineFor("Scrub typhus", "k", { depth: "brief" }), "");
+  M.noteHeat({ thermalEnd: "serious" });
+  assert.match(M.outlineFor("Scrub typhus", "k", {}), /4 to 6 short/);
+});

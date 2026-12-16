@@ -836,6 +836,7 @@
     var pk = (models() && models().PACKS[packId]) || {};
     if (!pk.outline || (opts && (opts.systemOverride || opts.mode || opts.depth === "brief")) || VALUE_Q.test(q)) return "";
     if (/\b(?:dos(?:e|es|age|ing)|how much|duration|how long|when to|what if|if not|which|contraindicat\w*|drug of choice|allerg\w*|side effects?)\b/i.test(q) && !/\bcovering:/.test(q)) return "\n\nAnswer exactly that, in 2 to 5 short bullet points.";
+    if (heatLevel() >= 1) return "\n\nAnswer in 4 to 6 short bullet points, the most important first.";   // a warm phone writes about 2 words a second
     if (/\b(?:difference|compare|versus|vs)\b/i.test(q)) return "\n\nAnswer as a Markdown table with one row per feature.";
     var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
     return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Leave out a heading the reference material says nothing about.";
@@ -1953,6 +1954,15 @@
     return 0;
   }
   var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
+  var STOPPED_HOT = /\s*_?Stopped early: the phone is too hot[\s\S]*$/i;
+  // Stopped mid-line: the half line goes ("- Imaging", "- Give insulin 0."), and a heading left with nothing under it.
+  function dropHalfLine(s) {
+    var ln = String(s || "").replace(/\s+$/, "").split("\n");
+    if (ln.length > 1 && !/[a-z)\]%][.!?]\**$/i.test(ln[ln.length - 1])) ln.pop();
+    while (ln.length > 1 && (!ln[ln.length - 1].trim() || /^\s*(?:#{1,4}\s.*|\*\*[^*]+\*\*:?)\s*$/.test(ln[ln.length - 1]))) ln.pop();
+    return ln.join("\n");
+  }
+  var HOT_NOTE = "This answer stopped early because the phone is too hot. Let it cool, then ask for the rest.";
   function answer(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
@@ -2229,6 +2239,9 @@
         var text = stripReasoning((r && r.text) || acc || "");
         // nPredict ran out mid-word ("Intralesional vinblas" with the verify line glued on, owner
         // transcript 2026-09-20). Finish at the last complete sentence and flag it in the result.
+        // The engine's "Stopped early: too hot" note is not medicine: it sat inside the claim check, hid the half-written last line from
+        // finishCut and came out under "own knowledge" (iPhone 2026-12-16). Take it off here, put it back last.
+        var hotStop = STOPPED_HOT.test(text); if (hotStop) text = dropHalfLine(text.replace(STOPPED_HOT, ""));
         var cut = finishCut(text); text = cut.text;
         // A leaked fine-tuning template is not an answer. MAiK Cortex (MedMO-4B) answered "Hi" with
         // "##Instruction: If you are a doctor... Question: ... ##Options:" (owner transcript,
@@ -2369,6 +2382,7 @@
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(text);
+        if (hotStop) text += "\n\n" + HOT_NOTE;
         var out = {
           text: text,
           checked: !!groundingOut,   // the claim check ran on this text
@@ -4234,7 +4248,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
