@@ -5,7 +5,10 @@
  * skeletons.js) and as the full-screen cover, in light and dark, on 320 / 390 / 430 px phones and an iPad:
  *   - the right kind appears for the module, and only the study loader shows a fact inline
  *   - the picture sits inside the screen, nothing scrolls sideways, and the fact never overlaps the picture
+ *   - each kind but the spinner shows its touch hint, clear of the picture, the line and the back button
  *   - with reduced motion every loader holds still
+ *   - touch (2026-12-16 classic premium): heart tap, breath hold, eye follow, scan drag, study deal, scope, spinner check,
+ *     never passed to the screen behind, and nothing under reduced motion (frames for loaders-touch.mp4)
  *   - a progress bar, or a note laid over a canvas or picture, keeps its own look and gets no loader
  * Pictures and short frame runs go to test-artifacts/loaders/ (CI uploads them) for the eye check.
  *
@@ -65,10 +68,15 @@ const SIZES = [["320", 320, 568, true], ["390", 390, 844, true], ["430", 430, 93
 /* Layout facts for the loader on screen now. */
 const LAYOUT = `(() => {
   const ld = document.querySelector(".smd-ld"); if (!ld) return null;
-  const vis = ld.querySelector(".smd-ld-vis").getBoundingClientRect(), fact = ld.querySelector(".smd-ld-fact");
-  const f = fact ? fact.getBoundingClientRect() : null;
-  const overlap = f ? !(f.top >= vis.bottom - 0.5 || f.bottom <= vis.top + 0.5 || f.left >= vis.right || f.right <= vis.left) : false;
-  return { kind: ld.getAttribute("data-kind"), fact: !!fact, overlap,
+  /* The picture is the whole dial, so the line and the hint must clear the dial, not just the instrument on it. */
+  const vis = ld.querySelector(".smd-ld-dial").getBoundingClientRect(), fact = ld.querySelector(".smd-ld-fact"), hint = ld.querySelector(".smd-ld-hint");
+  const f = fact ? fact.getBoundingClientRect() : null, hb = hint ? hint.getBoundingClientRect() : null;
+  const hit = (a, b) => !!(a && b) && !(a.top >= b.bottom - 0.5 || a.bottom <= b.top + 0.5 || a.left >= b.right || a.right <= b.left);
+  const back = document.querySelector(".smd-ld-cover .smd-ld-back"), bb = back ? back.getBoundingClientRect() : null;
+  return { kind: ld.getAttribute("data-kind"), fact: !!fact, overlap: hit(f, vis), hint: !!hint,
+    hintClear: !hb || (!hit(hb, vis) && !hit(hb, f) && hb.left >= 0 && hb.right <= innerWidth && hb.bottom <= Math.max(innerHeight, ld.getBoundingClientRect().bottom)),
+    backClear: !bb || (!hit(bb, vis) && !hit(bb, f)),
+    serif: !f || /Georgia|serif/i.test(getComputedStyle(fact).fontFamily),
     inside: vis.left >= 0 && vis.right <= innerWidth && vis.top >= 0 && vis.bottom <= innerHeight && (!f || (f.left >= 0 && f.right <= innerWidth)),
     sideScroll: document.documentElement.scrollWidth > innerWidth + 1, visW: Math.round(vis.width), visH: Math.round(vis.height),
     vis: { x: vis.left, y: vis.top, w: vis.width, h: vis.height },
@@ -108,6 +116,10 @@ try {
           ok(L.fact === wantFact, `${tag}: fact ${wantFact ? "shown" : "left out"}`);
           ok(L.inside && !L.sideScroll, `${tag}: picture inside the screen, no sideways scroll (${L.visW}x${L.visH})` + (L.inside && !L.sideScroll ? "" : ": " + L.why));
           ok(!L.overlap, `${tag}: fact never overlaps the picture`);
+          ok(L.hint === (kind !== "pulse"), `${tag}: touch hint ${kind !== "pulse" ? "shown" : "left out (the spinner has nothing to read)"}`);
+          ok(L.hintClear, `${tag}: hint clear of the picture and the line, inside the screen` + (L.hintClear ? "" : ": " + L.why));
+          ok(L.backClear, `${tag}: back button clear of the picture and the line`);
+          ok(L.serif, `${tag}: the line is set in serif`);
           if (label === "390" || (kind === "heart" && mode === "cover")) await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
           else if (kind === "study" || kind === "scan") await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
         }
@@ -145,7 +157,71 @@ try {
   ok(await ev(`!document.querySelector(".smd-skel-host,.smd-ld-src")`), "3D Anatomy: the progress pill and the CT note stay visible as drawn");
   await shot("3d-anatomy-progress-kept-390-light.png");
 
-  // 5. Unknown modules and old callers: html() with no kind is the quiet spinner with nothing to read.
+  // 5. Touch: each loader answers a finger, only as a delight layer, and the tap never reaches the screen behind.
+  //    Frames go to touch/ and CI joins them into loaders-touch.mp4.
+  mkdirSync(join(OUT, "touch"), { recursive: true });
+  await size(390, 844, true); await ev(`HARNESS.theme(false)`);
+  let fr = 0;
+  const film = async (n, gap) => { for (let i = 0; i < n; i++) { await shot(`touch/${String(fr++).padStart(4, "0")}.png`); await sleep(gap || 80); } };
+  const at = async (sel, fx, fy) => ev(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width * ${fx}, y: r.top + r.height * ${fy} }; })()`);
+  const mouse = (type, p) => call("Input.dispatchMouseEvent", { type, x: p.x, y: p.y, button: "left", buttons: type === "mouseReleased" ? 0 : 1, clickCount: 1 });
+  const tap = async (p) => { await mouse("mousePressed", p); await sleep(40); await mouse("mouseReleased", p); };
+  const open = async (kind) => {
+    await ev(`HARNESS.clear()`); await ev(`HARNESS.cover("${kind}")`); await sleep(750);
+    await ev(`(window.__behind = 0, document.body.onclick = () => { window.__behind++; }, window.__pe = {}, window.__peOn || (window.__peOn = 1,
+      ["pointerdown", "pointermove", "pointerup"].forEach(t => addEventListener(t, e => { __pe[t] = (__pe[t] || 0) + 1; __pe.last = t + " " + (e.target.className.baseVal || e.target.className) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY); }, true))), 1)`);
+  };
+  const hint = () => ev(`(document.querySelector(".smd-ld-hint") || {}).textContent || ""`);
+
+  await open("heart"); await film(6);
+  await tap(await at(".smd-ld-st", 0.5, 0.45)); await sleep(60);
+  ok(await ev(`document.querySelectorAll(".smd-ld-burst").length >= 8`), "heart: a tap throws a burst of small hearts");
+  ok(/tachycardia/.test(await hint()), "heart: the hint answers the tap");
+  ok(await ev(`document.querySelector(".smd-ld-beat").getAnimations()[0].playbackRate > 2`), "heart: it races after a tap");
+  await film(14);
+  ok(await ev(`window.__behind === 0`), "heart: the tap never reaches the screen behind");
+
+  await open("breath"); await film(4);
+  const lung = await at(".smd-ld-st", 0.5, 0.5);
+  await mouse("mousePressed", lung); await sleep(120);
+  ok(await ev(`document.querySelector(".smd-ld-lung").classList.contains("in")`), "breath: press and hold breathes in");
+  await film(14, 110);
+  await mouse("mouseReleased", lung); await sleep(60);
+  ok(await ev(`!document.querySelector(".smd-ld-lung").classList.contains("in")`), "breath: letting go breathes out");
+  await film(12, 110);
+
+  await open("eye"); await film(4);
+  for (const [fx, fy] of [[0.05, 0.5], [0.3, 0.2], [0.95, 0.45], [0.7, 0.85], [0.5, 0.5]]) {
+    await mouse("mouseMoved", await at(".smd-ld-st", fx, fy)); await film(4, 70);
+  }
+  await mouse("mouseMoved", await at(".smd-ld-st", 0.98, 0.5)); await sleep(260);
+  ok(await ev(`parseFloat(document.querySelector(".smd-ld-ey .ir").style.transform.split("(")[1]) >= 10`), "eye: the iris follows the finger: " + JSON.stringify(await ev(`({ pe: __pe, t: document.querySelector(".smd-ld-ey .ir").style.transform })`)));
+
+  await open("scan"); await film(4);
+  const top = await at(".smd-ld-sc", 0.5, 0.1);
+  await mouse("mousePressed", top);
+  for (let i = 1; i <= 8; i++) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
+  ok(await ev(`(() => { const b = document.querySelector(".smd-ld-sc"); return b.classList.contains("man") && parseFloat(b.querySelector("u").style.transform.split("(")[1]) >= 40; })()`), "scan: the line follows a drag down the body: " + JSON.stringify(await ev(`({ pe: __pe, c: document.querySelector(".smd-ld-sc").className, t: document.querySelector(".smd-ld-sc u").style.transform })`)));
+  for (let i = 7; i >= 3; i--) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
+  await mouse("mouseReleased", { x: top.x, y: top.y + 42 }); await film(6);
+  ok(await ev(`window.__behind === 0`), "scan: dragging never reaches the screen behind");
+
+  await open("study"); await film(4);
+  for (let i = 0; i < 3; i++) { await tap(await at(".smd-ld-st", 0.5, 0.5)); await film(10, 90); }
+  ok(/Card 4\./.test(await hint()), "study: each tap deals a card and counts it");
+
+  await open("scope"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
+  ok(await ev(`document.querySelector(".smd-ld-sco").classList.contains("zoom")`), "scope: a tap travels further in");
+  await open("pulse"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
+  ok(await ev(`document.querySelector(".smd-ld-pl").classList.contains("done") && !document.querySelector(".smd-ld-fact")`), "pulse: a tap shows the check, still with nothing to read");
+  await film(10);
+
+  await reduce(true); await open("heart");
+  await tap(await at(".smd-ld-st", 0.5, 0.45)); await sleep(60);
+  ok(await ev(`!document.querySelector(".smd-ld-burst")`), "reduced motion: a tap stays still");
+  await reduce(false); await ev(`HARNESS.clear()`);
+
+  // 6. Unknown modules and old callers: html() with no kind is the quiet spinner with nothing to read.
   ok(await ev(`/data-kind="pulse"/.test(SMD_LOADER.html()) && !/smd-ld-fact/.test(SMD_LOADER.html())`), "html() with no kind is the spinner, no fact");
   ok(await ev(`SMD_LOADER.kindFor("THOREX") === "breath" && SMD_LOADER.kindFor("ward") === "pulse"`), "module names map to their loader");
 } catch (e) {
