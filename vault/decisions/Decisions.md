@@ -5,6 +5,20 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · MaiK Scribe: the device picks the voice model and fetches it by itself
+- **Decision.** The Scribe sheet has no engine, tier or remove-model buttons. `voiceTier()` is automatic
+  (`smd_voice_tier_mode` unset/"auto"): iOS with 7 GB or more RAM gets the best model, everything else the standard
+  one; Settings > Voice models keeps Automatic / Standard / Best for a manual pick. Opening Scribe downloads the model
+  for the chosen language in the background (Wi-Fi only, off with `smd_voice_autodl="0"`); English uses live phone
+  speech until it is ready. Language defaults to English and is remembered (`smd_scribe_lang`).
+- **Why.** Owner: "give Audio Model as per device ... good one gets better models automatically downloaded ... single
+  button ... premium simple and classic UI". His iPad showed "Transcription took too long" with Pro + Auto: Auto routed
+  to the Telugu model pinned to Telugu, the needed model was missing, and a fixed 45 s guard gave up.
+- **Trade-off.** This sets aside "Nothing downloads without a tap" (2026-09-11, on-device packs) for the Scribe voice
+  model only. App Store builds cannot bundle the models, so "at install" became "first launch (one-tap sheet) or first
+  Scribe open". The beam-5 decode speed on device needs a native rebuild; not changed here.
+- **Status.** PR open, not merged, not phone-tested.
+
 ## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
 - **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
   near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.

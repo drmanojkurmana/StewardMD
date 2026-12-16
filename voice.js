@@ -24,10 +24,10 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function blobToDataURL(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(b); }); }
 
-  // Clinical Dictation (on-device Whisper) is ON by default — the Fast/Clinical selector shows in
-  // MaiK Scribe on native builds (web is inert: gated by the native-plugin check below). Selecting
-  // Clinical downloads the model on first use; a "Remove Clinical model" control frees the storage.
-  // Users can still opt out by setting smd_whisper_clinical_dictation="0".
+  // Clinical Dictation (on-device Whisper) is ON by default on native builds (web is inert: gated by
+  // the native-plugin check below). Since 2026-12-16 the MaiK Scribe sheet picks it by itself (no
+  // Fast/Clinical buttons) and downloads the device's model in the background; models are removed in
+  // Settings > Voice models. Users can still opt out by setting smd_whisper_clinical_dictation="0".
   function whisperFlagOn() { try { var v = localStorage.getItem("smd_whisper_clinical_dictation"); return v !== "0" && v !== "false"; } catch (e) { return true; } }
   // Available only when the REAL native Whisper plugin is registered AND the flag is enabled.
   // NOTE: gate on Capacitor.Plugins.Whisper — NOT on SMD_NATIVE.transcribeWhisper, which is a JS
@@ -60,7 +60,48 @@
   //   PRO      : Small INT8 (en/hi/auto) + verified Telugu Small INT8 (te)
   //   ULTIMATE : Large-v3-Turbo Q5 (en/hi/auto) + verified Telugu Small INT8 (te)
   function tiersFlagOn() { try { return localStorage.getItem("smd_voice_tiers") !== "0"; } catch (e) { return true; } }
-  function voiceTier() { try { var t = localStorage.getItem("smd_voice_tier"); return (t === "pro" || t === "ultimate") ? t : "base"; } catch (e) { return "base"; } }
+  /* AUTOMATIC MODEL BY DEVICE (owner 2026-12-16: "Audio Model as per device: small processor and ram use
+   * base, where as good one gets better models automatically"). Nobody picks a tier any more:
+   *   - iPhone / iPad with 7 GB of memory or more (iPhone 15 Pro and later, M-series iPads): "ultimate",
+   *     which routes English / Hindi to the large-v3-turbo weights (Metal makes them fast there).
+   *   - every other device, Android included (its CPU build already sends "ultimate" to small), and any
+   *     device whose memory could not be read: "base". Unknown memory never upgrades.
+   * Memory comes from the native Llama / Mlx plugin's available().totalMemory (ProcessInfo.physicalMemory),
+   * read once at load and cached, so the synchronous pickModel() is right from the next launch on.
+   * A manual choice still exists, quietly, in Settings > Voice models (smd_voice_tier_mode = "manual").
+   * "pro" carried the same models as "base", so a stored "pro" now reads as "base". */
+  var TIER_MODE_KEY = "smd_voice_tier_mode", TIER_AUTO_CACHE = "smd_voice_tier_auto";
+  var ULTIMATE_MIN_BYTES = 7e9;   // 8 GB devices report about 7.5 to 8.6e9; 6 GB ones about 5.6 to 6.4e9
+  function tierManual() { try { return localStorage.getItem(TIER_MODE_KEY) === "manual"; } catch (e) { return false; } }
+  // Pure: what a device should run. dev = { platform: "ios"|"android"|"web", totalMemory: bytes|0 }.
+  function tierForDevice(dev) {
+    dev = dev || {};
+    if (dev.platform !== "ios") return "base";
+    var t = Number(dev.totalMemory) || 0;
+    return t >= ULTIMATE_MIN_BYTES ? "ultimate" : "base";
+  }
+  var _autoTier = null;
+  function autoTier() {
+    if (_autoTier) return _autoTier;
+    try { var c = localStorage.getItem(TIER_AUTO_CACHE); if (c === "ultimate" || c === "base") return c; } catch (e) {}
+    return "base";
+  }
+  function capPlatform() { try { var C = window.Capacitor; return C ? (typeof C.getPlatform === "function" ? C.getPlatform() : C.platform) || "web" : "web"; } catch (e) { return "web"; } }
+  function refreshDeviceTier() {
+    var P = null; try { P = window.Capacitor && window.Capacitor.Plugins; } catch (e) {}
+    var src = P && ((P.Llama && P.Llama.available) ? P.Llama : (P.Mlx && P.Mlx.available) ? P.Mlx : null);
+    var plat = capPlatform();
+    var p = src ? Promise.resolve().then(function () { return src.available(); }).then(function (a) { return Number(a && a.totalMemory) || 0; }, function () { return 0; }) : Promise.resolve(0);
+    return p.then(function (mem) {
+      _autoTier = tierForDevice({ platform: plat, totalMemory: mem });
+      try { if (plat !== "web") localStorage.setItem(TIER_AUTO_CACHE, _autoTier); } catch (e) {}
+      return { tier: _autoTier, platform: plat, totalMemory: mem };
+    });
+  }
+  function voiceTier() {
+    if (tierManual()) { try { return localStorage.getItem("smd_voice_tier") === "ultimate" ? "ultimate" : "base"; } catch (e) { return "base"; } }
+    return autoTier();
+  }
   // Hindi specialist route — smd_voice_hi_model, DEFAULT OFF. The Hindi fine-tuned weights are NOT
   // published yet (native-bridge WHISPER_MODELS carries the key with an empty sha256, which fails
   // closed), so nothing may route to them until the file is hosted and the SHA pinned. Flipping this
@@ -235,6 +276,11 @@
           var decodeLang = (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
           var wstop = window.SMD_NATIVE.transcribeWhisper({
             language: decodeLang, model: wModel, initialPrompt: opts.initialPrompt || buildInitialPrompt(reqLang),
+            // "te" above is pinned only because of the Telugu specialist. If that file is missing and the
+            // native side falls back to the multilingual model, decode "auto" there (the one model where it
+            // is safe): forcing Telugu onto English speech in the multilingual model is what ran so slowly
+            // that the sheet gave up with "Transcription took too long" (owner's iPad, 2026-12-16).
+            fallbackLanguage: decodeLang !== reqLang ? (reqLang || "auto") : undefined,
             silenceEndpointMs: Number(opts.silenceEndpointMs) || 0,   // >0 = auto-stop on end-of-speech (MaiK Ask)
             onPartial: dropGarbled(opts.onPartial), onFinal: dropGarbled(opts.onFinal),
             // CONTINUOUS CAPTURE: a segment transcribed while the mic stays open (see flush below).
@@ -344,6 +390,76 @@
   var root = null;
   function close() { if (root) { stop(); root.classList.remove("on"); setTimeout(function () { if (root && !root.classList.contains("on")) { root.remove(); root = null; } }, 200); } }
 
+  /* MaiK Scribe sheet (owner 2026-12-16: "Remove big buttons ... Audio Model as per device ... keep it
+   * premium simple and classic UI"). One round mic, the text, one primary button. No engine, tier or
+   * model buttons: the engine and the model are chosen for the device (see engineFor() below and
+   * voiceTier() above), the model downloads by itself in the background, and the language is one
+   * quiet text button that opens a small picker. The engine/model in use is still recorded for
+   * device debugging, on the sheet's data-sv attribute and the console, never on screen. */
+  var SCRIBE_LANG_KEY = "smd_scribe_lang";
+  var LANGS = [["en", "English"], ["auto", "Auto"], ["hi", "हिंदी"], ["te", "తెలుగు"]];
+  function langName(l) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === l) return LANGS[i][1]; return "English"; }
+  function savedLang() { try { var l = localStorage.getItem(SCRIBE_LANG_KEY); return (l === "auto" || l === "hi" || l === "te") ? l : "en"; } catch (e) { return "en"; } }
+  function deviceNoun() {
+    var ua = navigator.userAgent || "";
+    if (/iPad/i.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1)) return "iPad";
+    if (/iPhone|iPod/i.test(ua)) return "iPhone";
+    return "phone";
+  }
+  // Background model download, shared by the sheet and Settings so one model never downloads twice.
+  var _dlProm = {}, _dlPct = {};
+  function ensureModel(key, onProgress) {
+    var N = window.SMD_NATIVE;
+    if (!(N && N.downloadWhisperModel)) return Promise.reject(new Error("whisper-unavailable"));
+    if (_dlProm[key]) { if (onProgress) _dlProm[key]._subs.push(onProgress); return _dlProm[key]; }
+    _dlInFlight[key] = true; _dlPct[key] = 0;
+    var subs = onProgress ? [onProgress] : [];
+    var p = N.downloadWhisperModel(key, { onProgress: function (v) { _dlPct[key] = v || 0; subs.forEach(function (f) { try { f(v || 0); } catch (e) {} }); } })
+      .then(function (r) { _dlInFlight[key] = false; delete _dlProm[key]; return r; },
+            function (e) { _dlInFlight[key] = false; delete _dlProm[key]; throw e; });
+    p._subs = subs;
+    _dlProm[key] = p;
+    return p;
+  }
+  // May the sheet start a big download on its own? Not when the owner turned it off, and not when the
+  // phone says it is on mobile data or in data saver. iOS reports no connection type: allowed there.
+  function autoDownloadOK() {
+    try { if (localStorage.getItem("smd_voice_autodl") === "0") return false; } catch (e) {}
+    try { var c = navigator.connection; if (c && (c.saveData || c.type === "cellular")) return false; } catch (e) {}
+    return true;
+  }
+  // Pure: which engine a dictation uses. Exposed for tests.
+  //   - no on-device model plugin (or flag off): the phone's own speech ("fast").
+  //   - Hindi, Telugu or Auto: only the on-device model decodes these ("clinical").
+  //   - English on iPhone / iPad: the on-device model once it is on the device (medical words, accents),
+  //     the phone's own live speech until then. English on Android: the phone's own live speech, because
+  //     the CPU-only model is slow there (several seconds a clip).
+  function scribeEngine(s) {
+    s = s || {};
+    if (s.force) return s.force;
+    if (!s.whisper) return "fast";
+    if (s.lang && s.lang !== "en") return "clinical";
+    if (s.android) return "fast";
+    return s.ready ? "clinical" : "fast";
+  }
+  // Pure: how long to wait for a transcript after the doctor stops, in ms, from the seconds of audio
+  // the decoder has to read. Was a fixed 45 s, which a long clip (or a slow language) overran while
+  // the decode was still going: "Transcription took too long". Exposed for tests.
+  function decodeWaitMs(sec) {
+    sec = Math.max(0, Number(sec) || 0);
+    return { soft: Math.round(Math.max(15, 12 + 0.5 * sec) * 1000), hard: Math.round(Math.min(180, Math.max(45, 20 + 2.5 * sec)) * 1000) };
+  }
+  // Continuous capture inside the sheet: transcribe every 20 s while the mic stays open, so stopping only
+  // decodes the last few seconds. Needs a native build with flushTranscribe and is unproven on a device,
+  // so it is OFF until the owner turns it on ("1").
+  function scribeFlushOn() { try { return localStorage.getItem("smd_scribe_flush") === "1"; } catch (e) { return false; } }
+  var SV_ICON = {
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" class="smdv-fill"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>'
+  };
+
   function openDialog(opts) {
     opts = opts || {};
     var target = (opts.target === "icu" || opts.target === "text") ? opts.target : "reasoning";
@@ -352,268 +468,355 @@
     if (root) root.remove();
     root = document.createElement("div");
     root.className = "smdv"; root.id = "smdvSheet";
+    var hasW = whisperAvailable();
+    var android = isAndroidNative();
+    var dictLang = hasW ? savedLang() : "en";
+    var noun = deviceNoun();
     var kindSel = target === "icu"
-      ? '<div class="smdv-kinds">' + ICU_KINDS.map(function (k, i) { return '<button class="smdv-kind' + (i === 0 ? " on" : "") + '" data-kind="' + k[0] + '">' + esc(k[1]) + '</button>'; }).join("") + '</div>'
+      ? '<div class="smdv-kinds" role="group" aria-label="What you are dictating">' + ICU_KINDS.map(function (k, i) { return '<button type="button" class="smdv-kind' + (i === 0 ? " on" : "") + '" data-kind="' + k[0] + '" aria-pressed="' + (i === 0) + '">' + esc(k[1]) + '</button>'; }).join("") + '</div>'
       : "";
-    // Fast/Clinical engine selector — shown ONLY when Whisper is available (flag on + native plugin).
-    // Flag off / web ⇒ empty ⇒ MaiK Scribe is byte-for-byte unchanged (Fast only).
-    var modeSel = whisperAvailable()
-      ? '<div class="smdv-modes" role="tablist" aria-label="Dictation engine">' +
-          '<button class="smdv-mode on" data-mode="fast" role="tab">' + vcIco("spark") + ' Fast</button>' +
-          '<button class="smdv-mode" data-mode="clinical" role="tab">' + vcIco("pulse") + ' Clinical</button>' +
-        '</div><div class="smdv-mode-hint" id="smdvModeHint"></div>' +
-        '<div class="smdv-model-mgr" id="smdvModelMgr"></div>'
+    var langBtn = hasW
+      ? '<button type="button" class="smdv-langbtn" id="smdvLangBtn" aria-expanded="false" aria-controls="smdvLangs"><span class="smdv-sr">Language: </span><span id="smdvLangName">' + esc(langName(dictLang)) + '</span>' + SV_ICON.chev + '</button>'
       : "";
-    // Clinical (Whisper) dictation language. English default (unchanged); Auto / Telugu switch to the
-    // MULTILINGUAL model so Telugu + code-switch decode. Picking a non-English language auto-selects
-    // the Clinical engine (Fast / native STT can't guarantee Telugu).
-    var langSel = whisperAvailable()
-      ? '<div class="smdv-langs" role="group" aria-label="Dictation language">' +
-          '<button class="smdv-lang on" data-lang="en">English</button>' +
-          '<button class="smdv-lang" data-lang="auto">Auto</button>' +
-          '<button class="smdv-lang" data-lang="hi">हिंदी</button>' +
-          '<button class="smdv-lang" data-lang="te">తెలుగు</button>' +
+    var langMenu = hasW
+      ? '<div class="smdv-langs" id="smdvLangs" role="radiogroup" aria-label="Dictation language" hidden>' +
+          LANGS.map(function (l) { return '<button type="button" class="smdv-lang' + (l[0] === dictLang ? " on" : "") + '" role="radio" aria-checked="' + (l[0] === dictLang) + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
-    // Steward Voice tier selector — only when the tier models are enabled (smd_voice_tiers).
-    var tierSel = (whisperAvailable() && tiersFlagOn())
-      ? '<div class="smdv-tiers" role="group" aria-label="Voice model tier">' +
-          '<button class="smdv-tier' + (voiceTier() === "base" ? " on" : "") + '" data-tier="base">Base</button>' +
-          '<button class="smdv-tier' + (voiceTier() === "pro" ? " on" : "") + '" data-tier="pro">Pro</button>' +
-          '<button class="smdv-tier' + (voiceTier() === "ultimate" ? " on" : "") + '" data-tier="ultimate">Ultimate</button>' +
+    // Voice model, opposite the language (owner 2026-12-16: "Give model selection option too on other side
+    // opposite to english"). Same choice as Settings > Voice models: Automatic (default) / Standard / Best.
+    // iOS only, like Settings: Android always runs the Standard models.
+    var showModel = hasW && !android;
+    var modelBtn = showModel
+      ? '<button type="button" class="smdv-langbtn smdv-modelbtn" id="smdvModelBtn" aria-expanded="false" aria-controls="smdvModels"><span class="smdv-sr">Voice model: </span><span id="smdvModelName">' + esc(modelLabel()) + '</span>' + SV_ICON.chev + '</button>'
+      : "";
+    var modelMenu = showModel
+      ? '<div class="smdv-langs smdv-models" id="smdvModels" role="radiogroup" aria-label="Voice model" hidden>' +
+          MODEL_CHOICES.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
     root.innerHTML =
       '<div class="smdv-scrim" data-act="close"></div>' +
-      '<div class="smdv-sheet" role="dialog" aria-modal="true" aria-label="MaiK Scribe voice intake">' +
-        '<div class="smdv-hd"><span class="smdv-ttl">' + vcIco("mic") + ' MaiK Scribe</span><button class="smdv-x" data-act="close" aria-label="Close">' + vcIco("close") + '</button></div>' +
-        '<div class="smdv-sub">' + (target === "icu" ? "Speak this patient’s vitals, labs, ABG or ventilator settings." : target === "text" ? "Speak your question or notes. Tap ✓ to drop the text into the chat." : "Describe your patient in plain speech: symptoms, signs, key numbers.") + '</div>' +
-        modeSel +
-        tierSel +
-        langSel +
+      '<div class="smdv-sheet" role="dialog" aria-modal="true" aria-labelledby="smdvTtl">' +
+        '<div class="smdv-grab" aria-hidden="true"></div>' +
+        '<div class="smdv-hd"><h2 class="smdv-ttl" id="smdvTtl">MaiK Scribe</h2><button type="button" class="smdv-x" data-act="close" aria-label="Close">' + SV_ICON.close + '</button></div>' +
+        '<p class="smdv-sub">' + (target === "icu" ? "Speak this patient’s vitals, labs, ABG or ventilator settings." : target === "text" ? "Speak your question or notes, then add the text to the chat." : "Describe your patient in plain speech: symptoms, signs and key numbers.") + '</p>' +
         kindSel +
-        '<button class="smdv-rec" id="smdvRec">' + vcIco("mic") + ' Tap to speak</button>' +
-        '<div class="smdv-eng" id="smdvEng"></div>' +
-        '<div class="smdv-diag" id="smdvDiag"></div>' +
-        '<textarea class="smdv-ta" id="smdvTa" rows="4" placeholder="Your words appear here. You can edit before extracting."></textarea>' +
-        '<div class="smdv-disc">On-device speech stays private (only text is used). AI transcription/extraction sends audio/text to the server, the same as Photo scan. Nothing is applied until you review &amp; confirm.</div>' +
-        '<button class="smdv-extract" id="smdvExtract" disabled>' + (target === "text" ? vcIco("check") + " Use this text" : "Extract &amp; fill") + '</button>' +
+        '<div class="smdv-stage">' +
+          '<button type="button" class="smdv-mic" id="smdvRec" aria-label="Start dictation"><span class="smdv-arc" aria-hidden="true"></span>' + SV_ICON.mic + '</button>' +
+          '<div class="smdv-status" id="smdvEng" aria-live="polite">Tap to speak</div>' +
+          '<div class="smdv-hint" id="smdvHint" aria-live="polite"></div>' +
+        '</div>' +
+        '<label class="smdv-sr" for="smdvTa">Transcript</label>' +
+        '<textarea class="smdv-ta" id="smdvTa" rows="4" placeholder="Your words appear here. You can edit them."></textarea>' +
+        langMenu + modelMenu +
+        (langBtn || modelBtn ? '<div class="smdv-opts">' + langBtn + modelBtn + '</div>' : "") +
+        '<div class="smdv-ft">' +
+          '<button type="button" class="smdv-extract" id="smdvExtract" disabled>' + (target === "text" ? "Use this text" : "Extract &amp; fill") + '</button>' +
+        '</div>' +
+        '<p class="smdv-disc" id="smdvDisc"></p>' +
         '<div class="smdv-review" id="smdvReview"></div>' +
       '</div>';
     document.body.appendChild(root);
-    requestAnimationFrame(function () { root.classList.add("on"); });
+    requestAnimationFrame(function () { if (root) root.classList.add("on"); });
 
-    // Offer a "Remove Clinical model" control if any Whisper model is downloaded (frees storage).
-    if (whisperAvailable() && window.SMD_NATIVE && window.SMD_NATIVE.whisperModelInstalled) {
-      window.SMD_NATIVE.whisperModelInstalled().then(function (r) {
-        var mgr = root && root.querySelector("#smdvModelMgr");
-        if (!mgr || !r || !r.installed) return;
-        var mb = r.bytes ? Math.round(r.bytes / 1048576) : null;
-        mgr.innerHTML = '<button class="smdv-model-del" data-act="delmodel">' + vcIco("trash") + ' Remove Clinical model' + (mb ? " (frees ~" + mb + " MB)" : "") + '</button>';
-      }).catch(function () {});
-    }
-
+    var sheet = root.querySelector(".smdv-sheet");
     var ta = root.querySelector("#smdvTa");
     var recBtn = root.querySelector("#smdvRec");
     var engEl = root.querySelector("#smdvEng");
+    var hintEl = root.querySelector("#smdvHint");
+    var discEl = root.querySelector("#smdvDisc");
     var extractBtn = root.querySelector("#smdvExtract");
     var reviewEl = root.querySelector("#smdvReview");
+    var langMenuEl = root.querySelector("#smdvLangs");
+    var langBtnEl = root.querySelector("#smdvLangBtn");
+    var modelMenuEl = root.querySelector("#smdvModels");
+    var modelBtnEl = root.querySelector("#smdvModelBtn");
     var kind = target === "icu" ? "monitor" : "reasoning";
-    var engineMode = "fast";                 // Fast is always the default; only changes if the user picks Clinical
-    var dictLang = "en";                     // Clinical dictation language: en | auto | hi | te
     var recording = false, base = "";
-    // Diagnostic line — shows exactly which engine/tier/model/language will run, so device
-    // logs & screenshots pin down any remaining native issue at a glance.
-    var diagEl = root.querySelector("#smdvDiag");
-    function diagText() {
-      if (engineMode === "clinical" && whisperPluginPresent()) {
-        var mk = whisperModel(dictLang);
-        return "StewardVoice · " + (tiersFlagOn() ? voiceTier() : "lite") + " · " + (MODEL_CODE[mk] || mk) + " · " + dictLang;
-      }
-      if (window.SMD_NATIVE && window.SMD_NATIVE.transcribe) {
-        if (!speechOnDeviceOn()) return "Fast · on-device STT · " + dictLang;
-        var lm = window.SMD_NATIVE.lastSpeechMode;   // set once a session reports its real mode
-        return "Fast · " + (lm ? (lm.onDevice ? "on-device STT" : "device STT (cloud)") : "device STT") + " · " + dictLang;
-      }
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR && !isIOS()) return "Fast · browser STT";
-      return "AI · server";
+    var force = null;                         // set only when an engine fails: "fast" for the rest of this sheet
+    var inst = {};                            // model key -> installed (filled in below)
+    var dlNote = "";                          // the quiet "getting the voice model ready" line
+
+    function enModelKeys() { var k = whisperModel("en"); return k === PROBE_MODEL ? [k] : [k, PROBE_MODEL]; }
+    function readyFor(lang) {
+      // The native side falls back to an installed multilingual model when the routed one is missing,
+      // so English is ready when either is on the device.
+      var keys = lang === "en" ? enModelKeys() : [whisperModel(lang), PROBE_MODEL];
+      for (var i = 0; i < keys.length; i++) if (inst[keys[i]]) return true;
+      return false;
     }
-    function updateDiag() { if (diagEl) diagEl.textContent = diagText(); }
-    updateDiag();
+    function engineFor() { return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") }); }
+    function diagText() {
+      var e = engineFor();
+      if (e === "clinical") return "StewardVoice · " + voiceTier() + " · " + (MODEL_CODE[whisperModel(dictLang)] || whisperModel(dictLang)) + " · " + dictLang;
+      return "Device speech · " + dictLang;
+    }
+    function updateDiag() { try { sheet.setAttribute("data-sv", diagText()); } catch (e) {} }
+    function paintDisc() {
+      if (!discEl) return;
+      var where = engineFor() === "clinical" ? "on this " + noun : "on this " + noun + " when it can";
+      discEl.textContent = (target === "text"
+        ? "Your voice becomes text " + where + ". Nothing is sent until you tap Use this text."
+        : "Your voice becomes text " + where + ". MaiK reads only the text, and nothing is added until you review it.");
+    }
+    function setHint(t) { if (hintEl) hintEl.textContent = t || ""; }
+    function quietLine() { return lastState === "idle" || lastState === "" ? dlNote : null; }
+
+    // What is already on the device, then the background download of the model this device should run.
+    // Only the model for the language in use: one download at a time, never two big ones at once.
+    function wantKeys() { var k = whisperModel(dictLang); return k ? [k] : []; }
+    function checkInstalled() {
+      var N = window.SMD_NATIVE;
+      if (!(hasW && N && N.whisperModelInstalled)) return Promise.resolve();
+      var keys = enModelKeys().concat([whisperModel(dictLang)]).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      return Promise.all(keys.map(function (k) {
+        return N.whisperModelInstalled(k).then(function (r) { inst[k] = !!(r && r.installed); }, function () {});
+      })).then(function () { updateDiag(); paintDisc(); });
+    }
+    function autoDownload() {
+      if (!hasW || !autoDownloadOK()) return;
+      wantKeys().forEach(function (key) {
+        if (inst[key] || !WHISPER_MB(key)) return;
+        // English on Android dictates with the phone's own speech, so it never needs a download.
+        if (android && key === whisperModel("en") && dictLang === "en") return;
+        var label = "Getting the voice model for this " + noun + " ready";
+        function show(v) {
+          dlNote = label + ", " + Math.round((v || 0) * 100) + "%";
+          if (root && quietLine() !== null) setHint(dlNote);
+        }
+        show(_dlPct[key] || 0);
+        ensureModel(key, show).then(function () {
+          inst[key] = true; dlNote = "";
+          if (root && quietLine() !== null) setHint("Voice model ready.");
+          updateDiag(); paintDisc();
+        }, function () {
+          dlNote = "";
+          if (root && quietLine() !== null) setHint("");
+        });
+      });
+    }
+    function WHISPER_MB(key) { return (MODEL_META[key] && MODEL_META[key].mb) || 0; }
+    updateDiag(); paintDisc();
+    checkInstalled().then(autoDownload);
 
     function refreshExtract() { extractBtn.disabled = !ta.value.trim(); }
     ta.addEventListener("input", function () { base = ta.value; refreshExtract(); });
 
+    // One small menu open at a time: the language list or the model list, each under its own button.
+    function setMenu(menu, btn, open) {
+      if (!menu || !btn) return;
+      menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var on = menu.querySelector(".smdv-lang.on"); if (on) try { on.focus(); } catch (e) {} }
+    }
+    function setLangMenu(open) { if (open) setMenu(modelMenuEl, modelBtnEl, false); setMenu(langMenuEl, langBtnEl, open); }
+    function setModelMenu(open) { if (open) setMenu(langMenuEl, langBtnEl, false); setMenu(modelMenuEl, modelBtnEl, open); }
+    root.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (langMenuEl && !langMenuEl.hidden) { setLangMenu(false); try { langBtnEl.focus(); } catch (x) {} }
+      else if (modelMenuEl && !modelMenuEl.hidden) { setModelMenu(false); try { modelBtnEl.focus(); } catch (x) {} }
+      else close();
+    });
     root.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-act],[data-kind],[data-mode],[data-lang],[data-tier]"); if (!b) return;
-      if (b.getAttribute("data-act") === "close") return close();
-      if (b.getAttribute("data-act") === "delmodel") {
-        if (!window.confirm("Remove the downloaded Clinical Dictation model? It will re-download next time you use Clinical.")) return;
-        var mgr = root.querySelector("#smdvModelMgr");
-        if (window.SMD_NATIVE && window.SMD_NATIVE.deleteWhisperModel) {
-          window.SMD_NATIVE.deleteWhisperModel().then(function () {
-            if (mgr) mgr.innerHTML = '<div class="smdv-model-gone">Clinical model removed.</div>';
-            try { (window.toast || function () {})("Clinical model removed."); } catch (e) {}
-          }).catch(function () { try { (window.toast || function () {})("Couldn’t remove the model."); } catch (e) {} });
-        }
+      if (e.target.closest("#smdvLangBtn")) { setLangMenu(langMenuEl.hidden); return; }
+      if (e.target.closest("#smdvModelBtn")) { setModelMenu(modelMenuEl.hidden); return; }
+      var b = e.target.closest("[data-act],[data-kind],[data-lang],[data-model]"); if (!b) return;
+      var md = b.getAttribute("data-model");
+      if (md) {
+        if (recording) { stop(); recording = false; clearTimers(); paint("idle"); }
+        setSheetTier(md);
+        [].forEach.call(root.querySelectorAll(".smdv-model"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+        var mn = root.querySelector("#smdvModelName"); if (mn) mn.textContent = modelLabel();
+        setModelMenu(false);
+        force = null;                      // a new model gets a fresh try
+        checkInstalled().then(autoDownload);
+        updateDiag(); paintDisc();
         return;
       }
+      if (b.getAttribute("data-act") === "close") return close();
       var kk = b.getAttribute("data-kind");
       if (kk) { kind = kk; [].forEach.call(root.querySelectorAll(".smdv-kind"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); return; }
-      var mm = b.getAttribute("data-mode");
-      if (mm) {
-        if (recording) { stop(); recording = false; setState("idle"); }   // switching engine mid-session stops the current one
-        engineMode = mm;
-        [].forEach.call(root.querySelectorAll(".smdv-mode"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-        var hint = root.querySelector("#smdvModeHint");
-        if (hint) hint.textContent = mm === "clinical" ? "On-device medical dictation: first use downloads the model. Better for long notes, accents & drug names. Hindi / Telugu / Auto use the on-device multilingual model." : "";
-      }
       var lg = b.getAttribute("data-lang");
       if (lg) {
-        if (recording) { stop(); recording = false; setState("idle"); }
+        if (recording) { stop(); recording = false; clearTimers(); paint("idle"); }
         dictLang = lg;
-        [].forEach.call(root.querySelectorAll(".smdv-lang"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-        // Telugu / Hindi / Auto can only be decoded by the on-device multilingual model → force Clinical.
-        if (lg !== "en" && engineMode !== "clinical") {
-          engineMode = "clinical";
-          [].forEach.call(root.querySelectorAll(".smdv-mode"), function (x) { x.classList.toggle("on", x.getAttribute("data-mode") === "clinical"); });
-        }
+        try { localStorage.setItem(SCRIBE_LANG_KEY, lg); } catch (x) {}
+        [].forEach.call(root.querySelectorAll(".smdv-lang"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+        var nm = root.querySelector("#smdvLangName"); if (nm) nm.textContent = langName(lg);
+        setLangMenu(false);
+        if (lg !== "en") force = null;     // a non-English pick always needs the on-device model
+        checkInstalled().then(autoDownload);
+        updateDiag(); paintDisc();
       }
-      var tr = b.getAttribute("data-tier");
-      if (tr) {
-        if (recording) { stop(); recording = false; setState("idle"); }
-        try { localStorage.setItem("smd_voice_tier", tr); } catch (e) {}
-        [].forEach.call(root.querySelectorAll(".smdv-tier"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-      }
-      if (mm || lg || tr) updateDiag();   // reflect the new engine/language/tier in the diagnostic line
     });
 
-    // ── Honest record→transcribe state machine. Record-mode engines (Clinical Whisper / AI) capture
-    // until the user taps Done, THEN transcribe on-device (seconds) — so we must (a) confirm listening
-    // with a live timer, (b) hard-cap the duration, (c) show a clear "Transcribing… please wait" after
-    // Done instead of snapping to idle, and (d) tell the user when nothing was heard. ──
-    var activeMode = null, elapsed = 0, timerId = null, autoStopId = null, fallbackId = null, txGuardId = null, lastState = "";
-    var MAX_REC_MS = 90000;   // record-mode can never run forever
+    // ── Record → transcribe state machine. Record-mode engines (the on-device model, the server
+    // recorder) capture until the doctor taps again, THEN transcribe, so: (a) confirm listening with a
+    // live timer, (b) cap the duration, (c) say "Writing it down" after the tap instead of snapping to
+    // idle, (d) say when nothing was heard, and (e) wait in proportion to the clip, not a fixed 45 s. ──
+    var activeMode = null, elapsed = 0, sinceFlush = 0, timerId = null, autoStopId = null, fallbackId = null, txGuardId = null, txSoftId = null, flushId = null, lastState = "";
+    var flushing = false;
+    function maxRecMs() { return flushing ? 180000 : 90000; }
     function clearTimers() {
       if (timerId) clearInterval(timerId); if (autoStopId) clearTimeout(autoStopId);
       if (fallbackId) clearTimeout(fallbackId); if (txGuardId) clearTimeout(txGuardId);
-      timerId = autoStopId = fallbackId = txGuardId = null;
+      if (txSoftId) clearTimeout(txSoftId); if (flushId) clearInterval(flushId);
+      timerId = autoStopId = fallbackId = txGuardId = txSoftId = flushId = null;
     }
     function fmt(s) { var m = Math.floor(s / 60), ss = s % 60; return m + ":" + (ss < 10 ? "0" : "") + ss; }
+    function micLook(look, label) {
+      recBtn.className = "smdv-mic" + (look ? " " + look : "");
+      recBtn.innerHTML = '<span class="smdv-arc" aria-hidden="true"></span>' + (look === "live" ? SV_ICON.stop : SV_ICON.mic);
+      recBtn.setAttribute("aria-label", label);
+      recBtn.disabled = look === "busy";
+    }
     function paint(state, engine, note) {
       lastState = state;
+      if (sheet) sheet.setAttribute("data-state", state);
       if (state === "recording") {
-        recBtn.innerHTML = vcIco("stop") + " Done: tap to transcribe"; recBtn.classList.add("live");
-        engEl.innerHTML = '<span class="smdv-dot"></span> Recording ' + fmt(elapsed) + ", speak, then tap Done";
-      } else if (state === "listening") {   // stream engines (Fast): text appears live as you speak
-        recBtn.innerHTML = vcIco("stop") + " Listening… tap to stop"; recBtn.classList.add("live");
-        // No engine yet (the tap paints before listen() returns): neutral until the plugin reports its mode.
-        engEl.innerHTML = '<span class="smdv-dot"></span> ' + (engine || (speechOnDeviceOn() ? "Device speech" : "On-device")) + " · speak now";
+        micLook("live", "Stop and write it down");
+        engEl.textContent = "Recording " + fmt(elapsed);
+        setHint("Tap when you are done.");
+      } else if (state === "listening") {   // stream engines: the words appear live as you speak
+        micLook("live", "Stop dictation");
+        engEl.textContent = "Listening";
+        setHint("Speak now. Tap to stop.");
       } else if (state === "transcribing") {
-        recBtn.innerHTML = vcIco("hourglass") + " Transcribing…"; recBtn.classList.remove("live");
-        engEl.innerHTML = '<span class="smdv-spin"></span> Transcribing on-device, a few seconds. Please wait…';
+        micLook("busy", "Writing it down");
+        engEl.textContent = "Writing it down";
+        setHint(note || "");
       } else if (state === "downloading") {
-        recBtn.innerHTML = vcIco("download") + " Downloading model…"; recBtn.classList.remove("live");
-        engEl.textContent = note || "Downloading the voice model (first use)…";
+        micLook("busy", "Getting the voice model ready");
+        engEl.textContent = "Getting the voice model ready";
+        setHint(note || "First use only. You can type meanwhile.");
       } else if (state === "preparing") {
-        recBtn.innerHTML = vcIco("hourglass") + " Preparing…"; recBtn.classList.remove("live");
-        engEl.textContent = "Getting the on-device model ready…";
+        micLook("busy", "Getting ready");
+        engEl.textContent = "Getting ready";
+        setHint("");
       } else if (state === "empty") {
-        recBtn.innerHTML = vcIco("mic") + " Tap to speak"; recBtn.classList.remove("live");
-        engEl.textContent = note || "Didn't catch any speech. Tap the mic and try again.";
+        micLook("", "Start dictation");
+        engEl.textContent = "Didn’t catch that";
+        setHint(note || "Tap the mic and try again.");
       } else {   // idle
-        recBtn.innerHTML = vcIco("mic") + " Tap to speak"; recBtn.classList.remove("live");
-        engEl.textContent = (note != null) ? note : "";
+        micLook("", "Start dictation");
+        engEl.textContent = "Tap to speak";
+        setHint(note != null && note !== "" ? note : dlNote);
       }
     }
-    var setState = paint;   // listen()'s onState + other handlers call setState(...)
+    var setState = paint;   // listen()'s onState and the other handlers call setState(...)
     function startRecTimer() {
       if (timerId || !recording) return;
       paint("recording");
-      timerId = setInterval(function () { if (!recording) return; elapsed++; paint("recording"); }, 1000);
-      if (!autoStopId) autoStopId = setTimeout(function () { if (recording) finishRecording(); }, MAX_REC_MS);
+      timerId = setInterval(function () { if (!recording) return; elapsed++; sinceFlush++; paint("recording"); }, 1000);
+      if (!autoStopId) autoStopId = setTimeout(function () { if (recording) finishRecording(); }, maxRecMs());
     }
-    function stopRecTimer() { if (timerId) { clearInterval(timerId); timerId = null; } if (autoStopId) { clearTimeout(autoStopId); autoStopId = null; } }
+    function stopRecTimer() { if (timerId) { clearInterval(timerId); timerId = null; } if (autoStopId) { clearTimeout(autoStopId); autoStopId = null; } if (flushId) { clearInterval(flushId); flushId = null; } }
     // Map whatever the native engine reports into our display + timer.
     function onEngineState(s, engine) {
       s = String(s || "").toLowerCase();
       if (/download/.test(s)) { stopRecTimer(); paint("downloading", engine); }
       else if (/prepar|load|init/.test(s)) { stopRecTimer(); paint("preparing", engine); }
-      else if (/transcrib|process|decod/.test(s)) { stopRecTimer(); paint("transcribing", engine); }
+      else if (/transcrib|process|decod/.test(s)) { stopRecTimer(); if (lastState !== "transcribing") paint("transcribing", engine); }
       else if (/record|listen|captur|speak/.test(s)) { startRecTimer(); }
     }
-    function finishRecording() {   // user tapped Done, or hit the max-duration cap
+    function finishRecording() {   // the doctor tapped the mic again, or the duration cap was reached
       if (!recording) return;
       recording = false; stopRecTimer(); if (fallbackId) { clearTimeout(fallbackId); fallbackId = null; }
       stop();
       if (activeMode === "record") {
         paint("transcribing");
-        // safety: if the native transcription never calls back, don't leave the user hanging
-        txGuardId = setTimeout(function () { paint("idle", null, "Transcription took too long. Tap the mic to try again."); }, 45000);
-      } else { paint("idle"); }   // stream engines already delivered text live
+        var w = decodeWaitMs(sinceFlush);
+        txSoftId = setTimeout(function () { if (lastState === "transcribing") setHint("Longer recordings take a little more time."); }, w.soft);
+        // Safety net only: the decode is NOT cancelled, so a transcript that lands later is still added.
+        txGuardId = setTimeout(function () { if (lastState === "transcribing") paint("idle", null, "This is taking longer than usual. Your words will appear here when ready, or tap the mic to try again."); }, w.hard);
+      } else { paint("idle"); }   // stream engines already delivered the text live
+    }
+    function append(t) {
+      t = t ? String(t).trim() : "";
+      if (!t) return false;
+      base = ((base ? base + " " : "") + t).trim(); ta.value = base; refreshExtract();
+      return true;
+    }
+    function errText(err, engine) {
+      return (err === "mic-denied" || err === "mic-permission-denied") ? "Microphone access is off. Turn it on in Settings, StewardMD, Microphone." :
+        (err === "recording-failure" || err === "transcription-failure") ? "Couldn’t start recording. Close other apps using the mic, then tap to try again." :
+        err === "model-download-failed" ? "The voice model didn’t download. Tap to try again, or type." :
+        err === "model-unpublished" ? "That language model isn’t available yet. Pick English or Auto." :
+        (err === "model-corrupted" || err === "model-missing") ? "The voice model needs to download again. Tap to try again." :
+        (err === "insufficient-storage" || err === "low-memory") ? "Not enough free space for the voice model. Free some space, or type." :
+        err === "no-voice-engine" ? "Speech isn’t available on this device. You can type instead." :
+        // stt-unavailable is emitted by listen(). Every code this file can emit names itself here: the
+        // Rx pad used to keep a SECOND copy of this mapping, and two copies drift.
+        err === "stt-unavailable" ? "Dictation isn’t available on this build of the app." :
+        err === "stt-unavailable-ondevice" ? "This phone can't recognise speech without sending the audio off the device. Pick a language to use the on-device voice model, or type." :
+        // Local answer engine selected: audio may not go to a cloud transcriber (2026-09-11).
+        err === "stt-unavailable-local" ? "Cloud dictation is off while the on-device answer engine is selected. Pick a language to use the on-device voice model, or switch the answer engine to MaiK Cloud in Settings." :
+        err === "stt-fallback-exhausted" ? "Your dictation credits are used up. The on-device voice model is free and unlimited." :
+        err === "stt-fallback-signin" ? "Sign in and verify your mobile number to use cloud dictation. The on-device voice model is free." :
+        err === "stt-unavailable-offline" ? "No connection for cloud dictation. The on-device voice model works offline." :
+        err === "clinical-unavailable" ? "The on-device voice model isn’t ready. Tap to speak with the " + noun + "’s own speech." :
+        "Couldn’t capture audio. Tap to try again.";
     }
 
     recBtn.addEventListener("click", function () {
       if (recording) { finishRecording(); return; }
+      if (lastState === "transcribing" || lastState === "preparing" || lastState === "downloading") return;
+      setLangMenu(false);
       base = ta.value ? ta.value.trim() : "";
-      recording = true; activeMode = null; elapsed = 0; clearTimers();
-      paint(engineMode === "clinical" ? "preparing" : "listening", engineMode === "clinical" ? "Clinical (on-device)" : "");
+      recording = true; activeMode = null; elapsed = 0; sinceFlush = 0; flushing = false; clearTimers();
+      var eng = engineFor();
+      var wantModel = eng === "clinical" ? whisperModel(dictLang) : null;
+      // A model this sheet is still downloading: wait for it rather than starting a second transfer.
+      if (eng === "clinical" && !readyFor(dictLang) && _dlProm[wantModel]) {
+        recording = false;
+        paint("idle", null, dlNote || "Getting the voice model ready. You can type meanwhile.");
+        return;
+      }
+      paint(eng === "clinical" ? "preparing" : "listening", "");
+      updateDiag();
+      try { console.info("[MaiK Scribe] " + diagText()); } catch (e) {}
       var handle = listen({
-        engine: engineMode,                    // "fast" (stream) | "clinical" (Whisper, record→transcribe)
+        engine: eng,                           // "fast" (stream) | "clinical" (on-device model, record→transcribe)
         language: dictLang,                    // en | auto | hi | te
         onPartial: function (t) { ta.value = (base ? base + " " : "") + t; refreshExtract(); },
+        onFlush: function (t) { append(t); },  // a segment written down while the mic stays open
         onFinal: function (t) {
           clearTimers(); recording = false;
-          t = t ? String(t).trim() : "";
-          if (t) { base = ((base ? base + " " : "") + t).trim(); ta.value = base; refreshExtract(); paint("idle", null, ""); }
+          if (append(t)) paint("idle", null, "");
+          else if (ta.value.trim()) paint("idle", null, "");
           else { refreshExtract(); paint("empty"); }
         },
-        onDownloadProgress: function (p) { paint("downloading", null, "Downloading voice model… " + Math.round((p || 0) * 100) + "%"); },
+        onDownloadProgress: function (p) { paint("downloading", null, Math.round((p || 0) * 100) + "%. First use only. You can type meanwhile."); },
         onError: function (err) {
           clearTimers(); recording = false;
-          if (err === "clinical-unavailable") {
-            engineMode = "fast";
-            [].forEach.call(root.querySelectorAll(".smdv-mode"), function (x) { x.classList.toggle("on", x.getAttribute("data-mode") === "fast"); });
-            paint("idle", null, "On-device Clinical model isn't ready. Switched to Fast. Tap to speak."); return;
-          }
-          paint("idle", null,
-            (err === "mic-denied" || err === "mic-permission-denied") ? "Microphone access is off. Enable it in Settings → StewardMD → Microphone." :
-            (err === "recording-failure" || err === "transcription-failure") ? "Couldn't start recording. Check mic access, close other mic apps, then tap to try again." :
-            err === "model-download-failed" ? "Model download failed. Retry, or download it in Settings ▸ Voice models." :
-            (err === "model-corrupted" || err === "model-missing") ? "Voice model not on device. Download it in Settings ▸ Voice models, then try again." :
-            (err === "insufficient-storage" || err === "low-memory") ? "Not enough space/memory for the voice model. Free space, or use Fast mode." :
-            err === "no-voice-engine" ? "No speech engine available on this device." :
-            // stt-unavailable is emitted by listen() but had no sentence of its own, so it landed on
-            // the generic fallback. Every code this file can emit now names itself: the Rx pad used
-            // to keep a SECOND copy of this mapping, and two copies drift.
-            err === "stt-unavailable" ? "Dictation isn't available on this build of the app." :
-            err === "stt-unavailable-ondevice" ? "This phone can't recognise speech without sending the audio off the device. Use Clinical dictation (on the phone), or type." :
-            // Local answer engine selected: audio may not go to a cloud transcriber (2026-09-11).
-            err === "stt-unavailable-local" ? "Cloud dictation is off while the on-device answer engine is selected. Use Clinical dictation (on the phone), or switch the answer engine to MaiK Cloud in Settings." :
-            err === "stt-fallback-exhausted" ? "Your dictation credits are used up. Top up, or use Clinical dictation on the phone: it is free and unlimited." :
-            err === "stt-fallback-signin" ? "Sign in and verify your mobile number to use cloud dictation. Clinical dictation on the phone is free." :
-            err === "stt-unavailable-offline" ? "No connection for cloud dictation. Use Clinical dictation (on the phone) until the network is back." :
-            "Couldn't capture audio. Tap to try again.");
+          // The on-device model could not run for English: dictate with the phone's own speech instead.
+          if (eng === "clinical" && dictLang === "en" && /clinical-unavailable|model-|insufficient-storage|low-memory/.test(String(err))) force = "fast";
+          if (err === "clinical-unavailable") force = "fast";
+          updateDiag(); paintDisc();
+          paint("idle", null, errText(err, eng));
         },
         onState: onEngineState
       });
-      activeMode = handle && handle.mode;   // 'record' (Clinical/AI) | 'stream' (Fast)
-      if (!handle) { recording = false; return; }
+      activeMode = handle && handle.mode;   // 'record' (on-device model / server) | 'stream' (phone speech)
+      if (!handle) { recording = false; if (lastState !== "idle") paint("idle"); return; }
       if (activeMode === "stream") paint("listening", handle.engine);
       else if (activeMode === "record") {
-        // Record mode: if the model is already installed the native side begins capturing immediately.
-        // A short fallback guarantees a visible "Recording" + timer even if the engine emits no state
-        // (unless a download/prepare state has taken over).
+        // If the model is installed the native side starts capturing at once. This makes sure the doctor
+        // sees "Recording" and the timer even if the engine reports no state (unless a download or
+        // prepare state has taken over).
         fallbackId = setTimeout(function () {
           if (recording && !timerId && lastState !== "downloading" && lastState !== "transcribing") startRecTimer();
         }, 2000);
+        if (typeof handle.flush === "function" && scribeFlushOn()) {
+          flushing = true;
+          flushId = setInterval(function () { if (recording && timerId) { sinceFlush = 0; try { handle.flush(); } catch (e) {} } }, 20000);
+        }
       }
     });
 
     extractBtn.addEventListener("click", function () {
       var transcript = ta.value.trim(); if (!transcript) return;
-      stop(); recording = false; setState("idle");
+      stop(); recording = false; clearTimers(); setState("idle");
       if (target === "text") { if (opts.onText) { try { opts.onText(transcript); } catch (e) {} } close(); return; }
       extractBtn.disabled = true; extractBtn.textContent = "Extracting…";
       var catalog = (target === "reasoning" && window.DX && window.DX.findingCatalog) ? window.DX.findingCatalog() : null;
@@ -625,8 +828,8 @@
           else reviewIcu(res, kind, opts);
         });
     });
+    try { recBtn.focus({ preventScroll: true }); } catch (e) {}
   }
-
   function errMsg(e) {
     if (e === "ai-off") return "AI is not available on this build.";
     if (e === "quota") return "AI usage limit reached. Try again later.";
@@ -642,13 +845,13 @@
     var pt = res.patient || null;
     if (!keys.length && !unmatched.length) { reviewEl.innerHTML = '<div class="smdv-err">No findings recognised. Try rephrasing, or add them by hand.</div>'; return; }
     function render() {
-      var chips = keys.map(function (k) { return '<span class="smdv-chip" data-k="' + esc(k) + '">' + esc(labelOf[k] || k) + '<button class="smdv-chip-x" data-rm="' + esc(k) + '" aria-label="Remove">' + vcIco("close") + '</button></span>'; }).join("");
+      var chips = keys.map(function (k) { return '<span class="smdv-chip" data-k="' + esc(k) + '">' + esc(labelOf[k] || k) + '<button class="smdv-chip-x" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(labelOf[k] || k) + '">' + SV_ICON.close + '</button></span>'; }).join("");
       reviewEl.innerHTML =
         (pt && (pt.age || pt.sex) ? '<div class="smdv-pt">Patient: ' + esc([pt.age ? pt.age + "y" : "", pt.sex || ""].filter(Boolean).join(" ")) + '</div>' : "") +
-        '<div class="smdv-rv-h">Findings heard (' + keys.length + '). Tap ✕ to remove any that are wrong:</div>' +
+        '<div class="smdv-rv-h">Findings heard (' + keys.length + '). Remove any that are wrong.</div>' +
         '<div class="smdv-chips">' + (chips || '<span class="smdv-muted">none</span>') + '</div>' +
         (unmatched.length ? '<div class="smdv-rv-h">Heard but not matched, add by hand if needed:</div><div class="smdv-unm">' + unmatched.map(function (u) { return '<span class="smdv-unmatched">' + esc(u) + '</span>'; }).join("") + '</div>' : "") +
-        '<button class="smdv-apply" id="smdvApply"' + (keys.length ? "" : " disabled") + '>' + vcIco("plus") + ' Add ' + keys.length + ' finding' + (keys.length === 1 ? "" : "s") + ' to reasoning</button>';
+        '<button class="smdv-apply" id="smdvApply"' + (keys.length ? "" : " disabled") + '>Add ' + keys.length + ' finding' + (keys.length === 1 ? "" : "s") + ' to reasoning</button>';
       [].forEach.call(reviewEl.querySelectorAll("[data-rm]"), function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-rm"); keys = keys.filter(function (x) { return x !== k; }); render(); }); });
       var ap = reviewEl.querySelector("#smdvApply");
       if (ap) ap.addEventListener("click", function () {
@@ -676,60 +879,80 @@
     if (document.getElementById("smdv-css")) return;
     var s = document.createElement("style"); s.id = "smdv-css";
     s.textContent = [
-      ".smdv{position:fixed;inset:0;z-index:17000;font-family:var(--sans,-apple-system,'Segoe UI',Roboto,system-ui,sans-serif);opacity:0;transition:opacity .2s;pointer-events:none}",
+      // MaiK Scribe sheet: calm, classic, few controls (owner 2026-12-16). Its own colour tokens, so the
+      // app's theme variables cannot repaint it into the old look; dark mode is set below.
+      ".smdv{position:fixed;inset:0;z-index:17000;font-family:var(--sans,-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif);opacity:0;transition:opacity .22s ease;pointer-events:none;-webkit-tap-highlight-color:transparent}",
       ".smdv.on{opacity:1;pointer-events:auto}",
-      ".smdv-scrim{position:absolute;inset:0;background:rgba(8,15,26,.55)}",
-      ".smdv-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--panel,#fff);color:var(--ink,#0f172a);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(14px);transition:transform .22s}",
+      ".smdv-scrim{position:absolute;inset:0;background:rgba(12,14,16,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}",
+      ".smdv-sheet{--sv-bg:#fbfaf7;--sv-card:#ffffff;--sv-ink:#1c1b19;--sv-sub:#6b6965;--sv-hair:rgba(28,27,25,.12);--sv-hair2:rgba(28,27,25,.06);--sv-accent:#0f766e;--sv-accent-ink:#ffffff;--sv-accent-text:#0f766e;--sv-live:#b42318;--sv-serif:Georgia,'Iowan Old Style','Times New Roman',serif;" +
+        "position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;box-sizing:border-box;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--sv-bg);color:var(--sv-ink);border-radius:22px 22px 0 0;padding:8px 22px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--sv-hair),0 -18px 48px rgba(0,0,0,.18);transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}",
       ".smdv.on .smdv-sheet{transform:none}",
-      ".smdv-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}",
-      ".smdv-ttl{font:800 17px var(--sans)}",
-      ".smdv-x{border:none;background:none;font:600 18px var(--sans);color:var(--slate-soft,#64748b);cursor:pointer;padding:4px 8px}",
-      ".smdv-sub{font:500 13px/1.5 var(--sans);color:var(--slate-soft,#64748b);margin-bottom:12px}",
-      ".smdv-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}",
-      ".smdv-kind{border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--ink,#0f172a);font:700 12.5px var(--sans);padding:8px 13px;border-radius:999px;cursor:pointer}",
-      ".smdv-kind.on{background:var(--teal,#0f766e);color:#fff;border-color:var(--teal,#0f766e)}",
-      ".smdv-modes{display:flex;gap:6px;margin-bottom:8px}",
-      ".smdv-mode{flex:1;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--ink,#0f172a);font:800 13px var(--sans);padding:10px;border-radius:12px;cursor:pointer}",
-      ".smdv-mode.on{background:var(--teal,#0f766e);color:#fff;border-color:var(--teal,#0f766e)}",
-      ".smdv-langs{display:flex;gap:6px;margin-bottom:8px}",
-      ".smdv-lang{flex:1;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--ink,#0f172a);font:700 12.5px var(--sans);padding:8px;border-radius:10px;cursor:pointer}",
-      ".smdv-lang.on{background:var(--teal,#0f766e);color:#fff;border-color:var(--teal,#0f766e)}",
-      ".smdv-tiers{display:flex;gap:6px;margin-bottom:8px}",
-      ".smdv-tier{flex:1;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--ink,#0f172a);font:800 12.5px var(--sans);padding:8px;border-radius:10px;cursor:pointer}",
-      ".smdv-tier.on{background:var(--teal,#0f766e);color:#fff;border-color:var(--teal,#0f766e)}",
-      ".smdv-mode-hint{font:600 11px/1.4 var(--sans);color:var(--slate-soft,#64748b);margin:-2px 0 10px;min-height:0}",
-      ".smdv-model-mgr{margin:-2px 0 10px;min-height:0}",
-      ".smdv-model-del{border:1px solid var(--line,#e2e8f0);background:transparent;color:var(--slate-soft,#64748b);font:700 11.5px var(--sans);padding:7px 11px;border-radius:10px;cursor:pointer}",
-      ".smdv-model-del:active{transform:scale(.97)}",
-      ".smdv-model-gone{font:600 11.5px var(--sans);color:var(--slate-soft,#64748b);padding:4px 0}",
-      ".smdv-rec{width:100%;border:none;border-radius:14px;background:var(--teal,#0f766e);color:#fff;font:800 15px var(--sans);padding:15px;cursor:pointer;margin-bottom:8px}",
-      ".smdv-rec.live{background:#b91c1c;animation:smdvpulse 1.3s infinite}",
-      "@keyframes smdvpulse{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.5)}50%{box-shadow:0 0 0 8px rgba(185,28,28,0)}}",
-      ".smdv-eng{font:600 11.5px var(--sans);color:var(--slate-soft,#64748b);text-align:center;min-height:15px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px}",
-      ".smdv-dot{width:9px;height:9px;border-radius:999px;background:#e5484d;display:inline-block;animation:smdvdot 1.1s ease-in-out infinite}",
-      "@keyframes smdvdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}",
-      ".smdv-spin{width:12px;height:12px;border-radius:999px;border:2px solid var(--line,#cbd5e1);border-top-color:var(--teal,#0f766e);display:inline-block;animation:smdvspin .8s linear infinite}",
+      "@media (min-width:700px){.smdv-sheet{bottom:max(24px,env(safe-area-inset-bottom));border-radius:22px;padding-bottom:22px;box-shadow:0 0 0 .5px var(--sv-hair),0 24px 64px rgba(0,0,0,.22)}.smdv-grab{display:none}}",
+      ".smdv-grab{width:36px;height:5px;border-radius:3px;background:var(--sv-hair);margin:2px auto 8px}",
+      ".smdv-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+      ".smdv-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}",
+      ".smdv-ttl{margin:0;font:400 23px/1.2 var(--sv-serif);letter-spacing:-.005em;color:var(--sv-ink)}",
+      ".smdv-x{position:relative;flex:0 0 auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--sv-hair2);color:var(--sv-sub);cursor:pointer;padding:0}",
+      ".smdv-x::after{content:'';position:absolute;inset:-6px}",
+      ".smdv-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}",
+      ".smdv-sub{margin:6px 0 0;font:400 14.5px/1.45 var(--sans);color:var(--sv-sub)}",
+      ".smdv-kinds{display:flex;margin:16px 0 0;padding:2px;border-radius:10px;background:var(--sv-hair2);box-shadow:inset 0 0 0 .5px var(--sv-hair)}",
+      ".smdv-kind{flex:1 1 0;min-width:0;min-height:36px;border:0;border-radius:8px;background:none;color:var(--sv-ink);font:500 13.5px var(--sans);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;transition:background-color .18s ease}",
+      ".smdv-kind.on{background:var(--sv-card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}",
+      ".smdv-stage{display:flex;flex-direction:column;align-items:center;padding:22px 0 16px}",
+      ".smdv-mic{position:relative;width:76px;height:76px;border:0;border-radius:50%;background:var(--sv-accent);color:var(--sv-accent-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 22px -8px rgba(15,118,110,.55);transition:transform .15s ease,background-color .2s ease}",
+      ".smdv-mic:active{transform:scale(.96)}",
+      ".smdv-mic:focus-visible{outline:2px solid var(--sv-accent);outline-offset:4px}",
+      ".smdv-mic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}",
+      ".smdv-mic svg .smdv-fill{fill:currentColor;stroke:none}",
+      ".smdv-mic.live{background:var(--sv-live);box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 22px -8px rgba(180,35,24,.6)}",
+      ".smdv-mic.live::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--sv-live);opacity:0;animation:smdvring 1.6s ease-out infinite}",
+      "@keyframes smdvring{0%{transform:scale(.92);opacity:.55}100%{transform:scale(1.22);opacity:0}}",
+      ".smdv-mic.busy{background:var(--sv-card);color:var(--sv-sub);box-shadow:0 0 0 .5px var(--sv-hair);cursor:default}",
+      ".smdv-mic:disabled{opacity:1}",
+      ".smdv-arc{position:absolute;inset:-5px;border-radius:50%;border:1.5px solid transparent;pointer-events:none}",
+      ".smdv-mic.busy .smdv-arc{border-top-color:var(--sv-accent);animation:smdvspin 1s linear infinite}",
       "@keyframes smdvspin{to{transform:rotate(360deg)}}",
-      "@media (prefers-reduced-motion:reduce){.smdv-rec.live,.smdv-dot,.smdv-spin{animation:none!important}}",
-      ".smdv-diag{font:700 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:var(--slate-soft,#64748b);text-align:center;margin:-2px 0 8px}",
-      ".smdv-ta{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#e2e8f0);border-radius:12px;padding:11px 13px;font:500 14px/1.5 var(--sans);background:var(--panel,#fff);color:var(--ink,#0f172a);resize:vertical;margin-bottom:8px}",
-      ".smdv-disc{font:500 11px/1.5 var(--sans);color:var(--slate-soft,#64748b);margin-bottom:12px}",
-      ".smdv-extract{width:100%;border:1.5px solid var(--teal,#0f766e);background:var(--teal-soft,#e3f1ee);color:var(--teal,#0f766e);font:800 14px var(--sans);padding:13px;border-radius:12px;cursor:pointer}",
-      ".smdv-extract:disabled{opacity:.5;cursor:default}",
-      ".smdv-review{margin-top:14px}",
-      ".smdv-err{background:#fdebe1;border:1px solid #f3b88e;color:#b5460f;border-radius:10px;padding:10px 12px;font:600 12.5px/1.5 var(--sans)}",
-      ".smdv-rv-h{font:700 12.5px var(--sans);color:var(--ink,#0f172a);margin:10px 0 7px}",
-      ".smdv-pt{font:700 12.5px var(--sans);color:var(--teal,#0f766e);margin-bottom:4px}",
+      ".smdv-status{margin-top:14px;font:400 18px/1.3 var(--sv-serif);color:var(--sv-ink);text-align:center;font-variant-numeric:tabular-nums}",
+      ".smdv-hint{margin-top:4px;min-height:19px;max-width:440px;font:400 13px/1.45 var(--sans);color:var(--sv-sub);text-align:center}",
+      "@media (prefers-reduced-motion:reduce){.smdv,.smdv-sheet,.smdv-mic{transition:none!important}.smdv-mic.live::before{animation:none!important;opacity:.4}.smdv-mic.busy .smdv-arc{animation-duration:3s!important}}",
+      ".smdv-ta{display:block;width:100%;box-sizing:border-box;min-height:104px;border:0;border-radius:14px;padding:13px 15px;font:400 16px/1.5 var(--sans);background:var(--sv-card);color:var(--sv-ink);box-shadow:inset 0 0 0 .5px var(--sv-hair),0 1px 2px rgba(0,0,0,.03);resize:vertical;outline:none;-webkit-appearance:none;appearance:none}",
+      ".smdv-ta::placeholder{color:var(--sv-sub);opacity:.75}",
+      ".smdv-ta:focus{box-shadow:inset 0 0 0 1.5px var(--sv-accent)}",
+      ".smdv-langs{display:flex;margin:12px 0 0;padding:2px;border-radius:10px;background:var(--sv-hair2);box-shadow:inset 0 0 0 .5px var(--sv-hair)}",
+      ".smdv-langs[hidden]{display:none}",
+      ".smdv-lang{flex:1 1 0;min-width:0;min-height:36px;border:0;border-radius:8px;background:none;color:var(--sv-ink);font:500 14px var(--sans);cursor:pointer;padding:0 4px;white-space:nowrap}",
+      ".smdv-lang.on{background:var(--sv-card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}",
+      ".smdv-opts{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}",
+      ".smdv-modelbtn{margin-left:auto;padding:0 2px 0 6px}",
+      ".smdv-ft{display:flex;align-items:center;gap:12px;margin-top:10px}",
+      ".smdv-langbtn{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 6px 0 2px;border:0;background:none;color:var(--sv-sub);font:500 15px var(--sans);cursor:pointer;white-space:nowrap}",
+      ".smdv-langbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}",
+      ".smdv-langbtn[aria-expanded='true'] svg{transform:rotate(180deg)}",
+      ".smdv-extract{flex:1 1 auto;width:100%;min-width:148px;min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font:600 15.5px var(--sans);letter-spacing:.005em;cursor:pointer;transition:opacity .2s ease,transform .15s ease}",
+      ".smdv-extract:active{transform:scale(.98)}",
+      ".smdv-extract:disabled{opacity:.38;cursor:default;transform:none}",
+      ".smdv-disc{margin:14px 0 0;padding-top:12px;border-top:.5px solid var(--sv-hair);font:400 12.5px/1.5 var(--sans);color:var(--sv-sub)}",
+      ".smdv-review{margin-top:6px}",
+      ".smdv-review:empty{display:none}",
+      ".smdv-err{margin-top:10px;background:rgba(180,35,24,.07);box-shadow:inset 0 0 0 .5px rgba(180,35,24,.3);color:var(--sv-live);border-radius:12px;padding:11px 13px;font:500 13.5px/1.5 var(--sans)}",
+      ".smdv-rv-h{font:600 13.5px var(--sans);color:var(--sv-ink);margin:14px 0 8px}",
+      ".smdv-pt{font:600 13.5px var(--sans);color:var(--sv-accent-text);margin-top:12px}",
       ".smdv-chips{display:flex;flex-wrap:wrap;gap:7px}",
-      ".smdv-chip{display:inline-flex;align-items:center;gap:5px;background:var(--teal-soft,#e3f1ee);color:var(--teal,#0f766e);border:1px solid var(--teal,#0f766e);border-radius:999px;padding:5px 6px 5px 11px;font:700 12.5px var(--sans)}",
-      ".smdv-chip-x{border:none;background:rgba(15,118,110,.18);color:var(--teal,#0f766e);width:18px;height:18px;border-radius:999px;font:700 11px var(--sans);cursor:pointer;line-height:1}",
+      ".smdv-chip{display:inline-flex;align-items:center;gap:4px;background:var(--sv-card);color:var(--sv-ink);box-shadow:inset 0 0 0 .5px var(--sv-hair);border-radius:999px;padding:4px 4px 4px 12px;font:500 13.5px var(--sans)}",
+      ".smdv-chip-x{position:relative;display:flex;align-items:center;justify-content:center;border:0;background:var(--sv-hair2);color:var(--sv-sub);width:24px;height:24px;border-radius:50%;cursor:pointer;padding:0}",
+      ".smdv-chip-x::after{content:'';position:absolute;inset:-8px}",
+      ".smdv-chip-x svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}",
       ".smdv-unm{display:flex;flex-wrap:wrap;gap:6px}",
-      ".smdv-unmatched{background:var(--bg,#f1f5f9);border:1px dashed var(--line,#cbd5e1);color:var(--slate,#334155);border-radius:8px;padding:4px 9px;font:600 12px var(--sans)}",
-      ".smdv-muted{color:var(--slate-soft,#64748b);font:600 12.5px var(--sans)}",
-      ".smdv-apply{width:100%;margin-top:12px;border:none;border-radius:12px;background:var(--teal,#0f766e);color:#fff;font:800 14px var(--sans);padding:13px;cursor:pointer}",
-      ".smdv-apply:disabled{opacity:.5;cursor:default}",
-      "body.dark .smdv-sheet{--panel:#132030;--ink:#e8edf2}",
-      "body.dark .smdv-unmatched{background:#0d1b26}",
+      ".smdv-unmatched{background:transparent;border:1px dashed var(--sv-hair);color:var(--sv-sub);border-radius:8px;padding:4px 9px;font:500 12.5px var(--sans)}",
+      ".smdv-muted{color:var(--sv-sub);font:500 13px var(--sans)}",
+      ".smdv-apply{width:100%;min-height:48px;margin-top:14px;border:0;border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font:600 15.5px var(--sans);cursor:pointer}",
+      ".smdv-apply:disabled{opacity:.38;cursor:default}",
+      "body:is(.dark,.v3-dark) .smdv-sheet{--sv-bg:#15181b;--sv-card:#1d2125;--sv-ink:#eceae6;--sv-sub:#9c9a95;--sv-hair:rgba(255,255,255,.14);--sv-hair2:rgba(255,255,255,.07);--sv-accent:#0f766e;--sv-accent-ink:#ffffff;--sv-accent-text:#5ec2b3;--sv-live:#e5484d;box-shadow:0 -1px 0 var(--sv-hair),0 -18px 48px rgba(0,0,0,.5)}",
+      "body:is(.dark,.v3-dark) .smdv-scrim{background:rgba(0,0,0,.6)}",
+      "body:is(.dark,.v3-dark) .smdv-kind.on,body:is(.dark,.v3-dark) .smdv-lang.on{background:#3a3f45;box-shadow:none}",
+      "body:is(.dark,.v3-dark) .smdv-mic.busy{background:var(--sv-card)}",
+      "body:is(.dark,.v3-dark) .smdv-err{background:rgba(229,72,77,.12);box-shadow:inset 0 0 0 .5px rgba(229,72,77,.4);color:#ff8a8d}",
       // Settings dashboard (sidebar) — glass-card, StewardVoice-branded
       ".smdv-ms{font:600 12.5px var(--sans)}",
       ".smdv-ms-note{font:600 12px var(--sans);color:var(--slate-soft,#64748b);padding:10px 12px;border:1px dashed var(--line,#cbd5e1);border-radius:12px;text-align:center}",
@@ -779,20 +1002,53 @@
   function modelSettingsHTML() {
     injectCSS();   // the dashboard lives in the sidebar (dialog never opened) — ensure its styles exist
     if (!whisperPluginPresent()) return '<div class="smdv-ms-note">On-device StewardVoice models are available in the iOS app only.</div>';
-    var on = tiersFlagOn(), tier = voiceTier();
+    var on = tiersFlagOn(), choice = tierChoice(), noun = deviceNoun();
+    // Automatic is the default (owner 2026-12-16): the device's memory picks Standard or Best. Choosing
+    // one by hand is still possible here, quietly. Android runs Standard models either way, so it shows
+    // only what is in use.
+    var picker = isAndroidNative()
+      ? '<div class="smdv-ms-hint smdv-ms-auto" data-smdv-ms-auto>Chosen automatically for this ' + noun + '.</div>'
+      : '<div class="smdv-ms-tiers" role="radiogroup" aria-label="Voice model">' +
+          [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]].map(function (t) {
+            var sel = on && choice === t[0];
+            return '<button type="button" role="radio" aria-checked="' + sel + '" class="smdv-ms-tier' + (sel ? " on" : "") + '" data-smdv-ms-tier="' + t[0] + '">' + t[1] + "</button>";
+          }).join("") +
+        '</div><div class="smdv-ms-hint smdv-ms-auto" data-smdv-ms-auto>' + esc(tierLine()) + '</div>';
     return '<div class="smdv-ms" data-smdv-ms>' +
       // Owner 2026-12-07: "show downloaded models ... under downloaded list and management".
-      '<div class="smdv-ms-sub">Downloaded on this phone</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
+      '<div class="smdv-ms-sub">Downloaded on this ' + noun + '</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
       '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
       '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
-      '<div class="smdv-ms-tiers">' +
-        ["base", "pro", "ultimate"].map(function (t) {
-          return '<button class="smdv-ms-tier' + (on && tier === t ? " on" : "") + '" data-smdv-ms-tier="' + t + '">' + t.charAt(0).toUpperCase() + t.slice(1) + "</button>";
-        }).join("") +
-      '</div>' +
+      picker +
       '<div class="smdv-ms-models" data-smdv-ms-models></div>' +
       '<div class="smdv-ms-foot" data-smdv-ms-foot></div>' +
     '</div>';
+  }
+  // The Settings choice: "auto" unless a tier was picked by hand.
+  function tierChoice() {
+    if (!tierManual()) return "auto";
+    try { return localStorage.getItem("smd_voice_tier") === "ultimate" ? "ultimate" : "base"; } catch (e) { return "base"; }
+  }
+  // The sheet's model button: the same choice as Settings, saved the same way.
+  var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
+  function sheetTierChoice() { return tiersFlagOn() ? tierChoice() : "base"; }
+  function setSheetTier(t) {
+    try {
+      localStorage.setItem("smd_voice_tiers", "1");
+      if (t === "auto") localStorage.setItem(TIER_MODE_KEY, "auto");
+      else { localStorage.setItem(TIER_MODE_KEY, "manual"); localStorage.setItem("smd_voice_tier", t === "ultimate" ? "ultimate" : "base"); }
+    } catch (e) {}
+  }
+  // What the button says: the model in use, and "Auto" when the device chose it.
+  function modelLabel() {
+    var name = tiersFlagOn() && voiceTier() === "ultimate" ? "Best" : "Standard";
+    return tiersFlagOn() && !tierManual() ? "Auto · " + name : name;
+  }
+  function tierLine() {
+    var noun = deviceNoun(), name = voiceTier() === "ultimate" ? "Best" : "Standard";
+    if (!tiersFlagOn()) return "Multilingual voice is off.";
+    return tierManual() ? name + ", chosen by you. Tap Automatic to let the app choose."
+      : name + ", chosen automatically for this " + noun + ".";
   }
   // Which voice models are mid-download. Module scope on purpose: renderModels() rebuilds the cards,
   // so per-card state cannot be trusted to remember an in-flight transfer.
@@ -880,11 +1136,10 @@
     function tiersUsing(key) {
       return Object.keys(TIER_MODELS).filter(function (t) { return (TIER_MODELS[t] || []).indexOf(key) !== -1; });
     }
-    function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
     function renderModels() {
       if (!tiersFlagOn()) {
-        modelsEl.innerHTML = '<div class="smdv-ms-note">Pick a tier above to turn on multilingual voice.</div>';
+        modelsEl.innerHTML = '<div class="smdv-ms-note">Tap Automatic above to turn on multilingual voice.</div>';
         footEl.innerHTML = ""; return;
       }
       var tier = voiceTier();
@@ -906,20 +1161,17 @@
         // Open the groups this tier actually uses; the rest stay collapsed but reachable.
         var inUse = b.keys.some(function (k) { return activeKeys.indexOf(k) !== -1; });
         var body = b.keys.map(function (k) {
-          // One plain sentence (owner 2026-12-16): "Used by: Base · Pro in use now" read as a contradiction.
-          var tiers = tiersUsing(k).map(cap1);
-          var used = !tiers.length ? "Not part of any tier"
-            : "Part of the " + (tiers.length === 1 ? tiers[0] : tiers.slice(0, -1).join(", ") + " and " + tiers[tiers.length - 1]) + (tiers.length === 1 ? " tier" : " tiers");
+          // One plain sentence (owner 2026-12-16). Tier names are gone from this screen: the device picks.
+          var mine = activeKeys.indexOf(k) !== -1;
           return card(k) +
-            '<div class="smdv-ms-used">' + used +
-              (activeKeys.indexOf(k) !== -1 ? '. <b class="smdv-ms-now">Your current tier uses it</b>' : "") + '</div>';
+            '<div class="smdv-ms-used">' + (mine ? '<b class="smdv-ms-now">In use on this ' + deviceNoun() + '</b>' : "Not needed on this " + deviceNoun() + " right now") + '</div>';
         }).join("");
         return '<details class="smdv-grp"' + (inUse ? " open" : "") + '>' +
           '<summary>' +
             '<span class="smdv-grp-cv" aria-hidden="true">▸</span>' +
             '<span class="smdv-grp-tx">' + b.g.title +
               (b.g.note ? '<span class="smdv-grp-nt">' + b.g.note + '</span>' : "") + '</span>' +
-            (inUse ? '<span class="smdv-grp-badge">active tier</span>' : "") +
+            (inUse ? '<span class="smdv-grp-badge">in use</span>' : "") +
           '</summary>' + body + '</details>';
       }).join("");
 
@@ -931,15 +1183,19 @@
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del],[data-delnv]"); if (!b) return;
       var t = b.getAttribute("data-smdv-ms-tier");
-      if (t) {   // picking a tier turns tiers ON and selects it
-        try { localStorage.setItem("smd_voice_tiers", "1"); localStorage.setItem("smd_voice_tier", t); } catch (e2) {}
-        [].forEach.call(box.querySelectorAll(".smdv-ms-tier"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-        renderModels(); return;
+      if (t) {   // a choice turns multilingual voice ON: Automatic follows the device, the others are fixed
+        try {
+          localStorage.setItem("smd_voice_tiers", "1");
+          if (t === "auto") localStorage.setItem(TIER_MODE_KEY, "auto");
+          else { localStorage.setItem(TIER_MODE_KEY, "manual"); localStorage.setItem("smd_voice_tier", t); }
+        } catch (e2) {}
+        [].forEach.call(box.querySelectorAll(".smdv-ms-tier"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+        paintAutoLine(); renderModels(); return;
       }
       if (b.hasAttribute("data-smdv-ms-off")) {
         try { localStorage.setItem("smd_voice_tiers", "0"); } catch (e2) {}
-        [].forEach.call(box.querySelectorAll(".smdv-ms-tier"), function (x) { x.classList.remove("on"); });
-        renderModels(); return;
+        [].forEach.call(box.querySelectorAll(".smdv-ms-tier"), function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+        paintAutoLine(); renderModels(); return;
       }
       if (b.hasAttribute("data-delnv")) {
         if (!window.confirm("Delete the natural reading voice? Voice mode downloads it again when needed.")) return;
@@ -954,14 +1210,15 @@
         // renderModels() rebuilds the cards from scratch (on a tier change, or a status refresh) and
         // restores it mid-download - so the click itself has to check. The native downloader now
         // refuses duplicates too; this just avoids the pointless round trip and the confusing toast.
-        _dlInFlight = _dlInFlight || {};
-        if (_dlInFlight[key]) { (window.toast || function () {})("Already downloading this model."); return; }
-        _dlInFlight[key] = true;
+        // ensureModel() shares one transfer per model with the MaiK Scribe sheet, which may already be
+        // fetching this model in the background: a second tap follows that transfer instead.
+        var already = !!_dlInFlight[key];
         var prog = el.querySelector("[data-prog]"), pct = el.querySelector("[data-pct]"), fill = el.querySelector("[data-fill]"), st = el.querySelector("[data-st]");
         b.style.display = "none"; prog.style.display = ""; st.textContent = "Downloading…"; st.className = "smdv-st dl";
-        N.downloadWhisperModel(key, { onProgress: function (p) { var v = Math.round((p || 0) * 100); pct.textContent = v + "%"; fill.style.width = v + "%"; } })
-          .then(function () { _dlInFlight[key] = false; (window.toast || function () {})("StewardVoice model ready."); refreshStatus(key); renderHave(); })
-          .catch(function () { _dlInFlight[key] = false; prog.style.display = "none"; b.style.display = ""; st.textContent = "Download failed. Tap to retry"; st.className = "smdv-st off"; });
+        if (already) (window.toast || function () {})("Already downloading this model.");
+        ensureModel(key, function (p) { var v = Math.round((p || 0) * 100); pct.textContent = v + "%"; fill.style.width = v + "%"; })
+          .then(function () { if (!already) (window.toast || function () {})("StewardVoice model ready."); refreshStatus(key); renderHave(); })
+          .catch(function () { prog.style.display = "none"; b.style.display = ""; st.textContent = "Download failed. Tap to retry"; st.className = "smdv-st off"; });
         return;
       }
       if (b.hasAttribute("data-del")) {
@@ -970,6 +1227,9 @@
         return;
       }
     });
+    function paintAutoLine() { var a = box.querySelector("[data-smdv-ms-auto]"); if (a && !isAndroidNative()) a.textContent = tierLine(); }
+    // The device's memory may be read after this screen first paints (cold start): repaint when it is.
+    refreshDeviceTier().then(function () { if (box.isConnected) { paintAutoLine(); renderModels(); } }, function () {});
     renderModels(); renderPrep(); renderHave();
   }
 
@@ -980,5 +1240,19 @@
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
     initialPrompt: function (lang) { return buildInitialPrompt(lang); },             // decoder priming per language (exposed for tests)
     isGarbled: isGarbled,                                                            // corrupt-decoder guard (exposed for tests)
+    tierForDevice: tierForDevice,                                                    // pure: which tier a device runs (exposed for tests)
+    refreshDeviceTier: refreshDeviceTier,                                            // re-read device memory; resolves { tier, platform, totalMemory }
+    voiceTier: voiceTier,                                                            // the tier in use now (automatic unless chosen in Settings)
+    scribeEngine: scribeEngine,                                                      // pure: which engine the Scribe sheet uses (exposed for tests)
+    decodeWaitMs: decodeWaitMs,                                                      // pure: how long the sheet waits for a transcript (exposed for tests)
+    ensureModel: ensureModel,                                                        // shared background download of one model
     available: function () { return { native: !!(window.SMD_NATIVE && window.SMD_NATIVE.transcribe), webspeech: !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !isIOS(), aistt: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder), whisper: whisperAvailable() }; } };
+  // Read this device's memory once at start-up, so the tier (and the model the first-launch download
+  // offers) matches the device from the first dictation on. Plugins register after this file loads on
+  // some builds, so try again shortly if the first read found nothing.
+  try {
+    refreshDeviceTier().then(function (r) {
+      if (r && !r.totalMemory && r.platform !== "web") setTimeout(function () { try { refreshDeviceTier(); } catch (e) {} }, 4000);
+    }, function () {});
+  } catch (e) {}
 })();
