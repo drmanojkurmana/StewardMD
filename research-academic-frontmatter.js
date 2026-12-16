@@ -1215,11 +1215,17 @@
     if (forPdf) {
       var lowLang = String(lang || "").toLowerCase();
       if (lowLang.indexOf("kannada") >= 0) {
-        lines.push("**Sammata Patra (Kannada Transliterated Consent Summary for PDF Preview):**");
-        lines.push("- [ ] Nannage i samshodhana adhyayanada uddesha, vidhana mattu apayagala bagge nannade bhasheyalli (Kannada) sampurnavagi vivarisalagide.");
-        lines.push("- [ ] Nanna bhagavahisuvike sampurna svayichchhikavagide mattu yava samayadalladaru karana nidadae hindakke tegedukollalu svatantrya ide.");
-        lines.push("- [ ] Nanna vaisakthika guruthu gopyavagirutthade; vaidyakeya dakhalegalu parikshisalu mattu vaijnanika prakatanege nanna sammati ide.");
-        lines.push("(Note: WinAnsi PDF displays Latin transliteration; export Word (.docx) to print full native Kannada Unicode glyphs for participant signatures.)");
+        var knTplBlock = (saved && saved.translatedText)
+          ? String(saved.translatedText).trim()
+          : vernacularTemplateBlock("Kannada", title, pi + piContact, dept + ", " + inst, tpls);
+        if (knTplBlock && /[\u0C80-\u0CFF]/.test(knTplBlock)) {
+          lines.push(knTplBlock);
+        } else {
+          lines.push("**\u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF \u0CAA\u0CA4\u0CCD\u0CB0 (\u0C95\u0CA8\u0CCD\u0CA8\u0CA1) - \u0CAD\u0CBE\u0C97\u0CB5\u0CB9\u0CBF\u0CB8\u0CC1\u0CB5\u0CB5\u0CB0 \u0CAE\u0CBE\u0CB9\u0CBF\u0CA4\u0CBF \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB2\u0CBF\u0C96\u0CBF\u0CA4 \u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF:**");
+          lines.push("- [ ] \u0C88 \u0CB8\u0C82\u0CB6\u0CCB\u0CA7\u0CA8\u0CBE \u0C85\u0CA7\u0CCD\u0CAF\u0CAF\u0CA8\u0CA6 \u0C89\u0CA6\u0CCD\u0CA6\u0CC7\u0CB6, \u0CB5\u0CBF\u0CA7\u0CBE\u0CA8 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB8\u0C82\u0CAD\u0CBE\u0CB5\u0CCD\u0CAF \u0C85\u0CAA\u0CBE\u0CAF\u0C97\u0CB3 \u0CAC\u0C97\u0CCD\u0C97\u0CC6 \u0CA8\u0CA8\u0CCD\u0CA8 \u0CAD\u0CBE\u0CB7\u0CC6\u0CAF\u0CB2\u0CCD\u0CB2\u0CBF (\u0C95\u0CA8\u0CCD\u0CA8\u0CA1) \u0CB8\u0C82\u0CAA\u0CC2\u0CB0\u0CCD\u0CA3\u0CB5\u0CBE\u0C97\u0CBF \u0CB5\u0CBF\u0CB5\u0CB0\u0CBF\u0CB8\u0CB2\u0CBE\u0C97\u0CBF\u0CA6\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CA8\u0CA8\u0CCD\u0CA8 \u0C8E\u0CB2\u0CCD\u0CB2\u0CBE \u0CAA\u0CCD\u0CB0\u0CB6\u0CCD\u0CA8\u0CC6\u0C97\u0CB3\u0CBF\u0C97\u0CC6 \u0CB8\u0CAE\u0CBE\u0CA7\u0CBE\u0CA8\u0C95\u0CB0 \u0C89\u0CA4\u0CCD\u0CA4\u0CB0 \u0CB8\u0CBF\u0C95\u0CCD\u0C95\u0CBF\u0CA6\u0CC6.");
+          lines.push("- [ ] \u0C88 \u0C85\u0CA7\u0CCD\u0CAF\u0CAF\u0CA8\u0CA6\u0CB2\u0CCD\u0CB2\u0CBF \u0CA8\u0CA8\u0CCD\u0CA8 \u0CAD\u0CBE\u0C97\u0CB5\u0CB9\u0CBF\u0CB8\u0CC1\u0CB5\u0CBF\u0C95\u0CC6 \u0CB8\u0C82\u0CAA\u0CC2\u0CB0\u0CCD\u0CA3 \u0CB8\u0CCD\u0CB5\u0CAF\u0C82\u0CAA\u0CCD\u0CB0\u0CC7\u0CB0\u0CBF\u0CA4\u0CB5\u0CBE\u0C97\u0CBF\u0CA6\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CAF\u0CBE\u0CB5 \u0CB8\u0CAE\u0CAF\u0CA6\u0CB2\u0CCD\u0CB2\u0CBE\u0CA6\u0CB0\u0CC2 \u0C95\u0CBE\u0CB0\u0CA3 \u0CA8\u0CC0\u0CA1\u0CA6\u0CC6 \u0CB9\u0CBF\u0C82\u0CA6\u0C95\u0CCD\u0C95\u0CC6 \u0CAA\u0CA1\u0CC6\u0CAF\u0CB2\u0CC1 \u0CA8\u0CA8\u0C97\u0CC6 \u0CB8\u0CCD\u0CB5\u0CBE\u0CA4\u0C82\u0CA4\u0CCD\u0CB0\u0CCD\u0CAF\u0CB5\u0CBF\u0CA6\u0CC6.");
+          lines.push("- [ ] \u0CA8\u0CA8\u0CCD\u0CA8 \u0CB5\u0CC8\u0CAF\u0C95\u0CCD\u0CA4\u0CBF\u0C95 \u0C97\u0CC1\u0CB0\u0CC1\u0CA4\u0CC1 \u0C97\u0CCB\u0CAA\u0CCD\u0CAF\u0CB5\u0CBE\u0C97\u0CBF\u0CB0\u0CC1\u0CA4\u0CCD\u0CA4\u0CA6\u0CC6; \u0CB5\u0CC8\u0CA6\u0CCD\u0CAF\u0C95\u0CC0\u0CAF \u0CA6\u0CBE\u0C96\u0CB2\u0CC6\u0C97\u0CB3\u0CA8\u0CCD\u0CA8\u0CC1 \u0CA8\u0CC8\u0CA4\u0CBF\u0C95 \u0CB8\u0CAE\u0CBF\u0CA4\u0CBF \u0CAA\u0CB0\u0CBF\u0CB6\u0CC0\u0CB2\u0CA8\u0CC6\u0C97\u0CC6 \u0CAE\u0CA4\u0CCD\u0CA4\u0CC1 \u0CB5\u0CC8\u0C9C\u0CCD\u0C9E\u0CBE\u0CA8\u0CBF\u0C95 \u0CAA\u0CCD\u0CB0\u0C95\u0C9F\u0CA3\u0CC6\u0C97\u0CC6 \u0CA8\u0CBE\u0CA8\u0CC1 \u0CB8\u0CAE\u0CCD\u0CAE\u0CA4\u0CBF \u0CA8\u0CC0\u0CA1\u0CC1\u0CA4\u0CCD\u0CA4\u0CC7\u0CA8\u0CC6.");
+        }
       } else {
         lines.push("Participant confirmed explanation in " + lang + (lang2 ? (" / " + lang2) : "") + " (WinAnsi PDF transliteration notice: use Word (.docx) export to print native Brahmic/Indic Unicode script sheets for participant signatures).");
       }
