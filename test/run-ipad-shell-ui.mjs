@@ -256,7 +256,7 @@ try {
       if (!BEFORE) {
         ok(p.split, `${tag}: Settings is a split view`);
         const root = p.vis.find(v => v.id === 'root'), det = p.vis.find(v => v.id !== 'root');
-        const side = size.width >= 1100 ? 375 : 320;
+        const side = size.width >= 1000 ? 375 : 340;
         ok(root && root.l === 0 && Math.abs(root.w - side) <= 1, `${tag}: the list is a ${side} px column on the left (${JSON.stringify(root)})`);
         ok(det && Math.abs(det.l - side) <= 1 && Math.abs(det.l + det.w - size.width) <= 1, `${tag}: the page fills the right pane (${JSON.stringify(det)})`);
         ok(!p.back, `${tag}: the right pane has no back button`);

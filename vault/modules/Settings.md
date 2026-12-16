@@ -91,7 +91,7 @@ The strip now repeats the same IDs plus `.hrf-inline`, so iPad header icons carr
 the phone menu keeps its labels.
 
 Settings v2 on a tablet (`html.smd-tablet`) at 768 px and wider is the iPadOS split view (`sidebar-redesign.js`
-`v2applySplit`, `settings-v2.css` `.sv2-split`): the list is a 320 px column (375 px from 1100 px), the chosen page
+`v2applySplit`, `settings-v2.css` `.sv2-split`): the list is a 340 px column (375 px from 1000 px), the chosen page
 fills the right pane, General opens first, tapping a row swaps the pane (never stacks), the row is marked
 (`.sv2-sel`, `aria-current`), there is no back button and the edge swipe does not pop. Escape closes Settings.
 Resizing below 768 px (narrow Split View) goes back to the drill-down. Kill switch: `localStorage smd_settings_split = "0"`.

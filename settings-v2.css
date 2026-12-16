@@ -167,8 +167,13 @@ html body #sbrSettings.sv2 #otaProg:not([hidden]){margin:0 0 28px}
    Owner 2026-12-16: "side bar & settings should be optimised for ipad". A tablet at 768 px and wider keeps the list in a
    sidebar on the left and shows the chosen page on the right; a tap swaps the right pane, nothing slides or dims.
    Phones and narrow Split View never get the class, so they keep the drill-down above. */
-html body #sbrSettings.sv2.sv2-split{--sv2-side:320px}
-@media (min-width:1100px){html body #sbrSettings.sv2.sv2-split{--sv2-side:375px}}
+html body #sbrSettings.sv2.sv2-split{--sv2-side:340px;--sv2-sel:var(--v2-acc)}
+@media (min-width:1000px){html body #sbrSettings.sv2.sv2-split{--sv2-side:375px}}
+/* dark: the bright dark-mode teal is too light under white text, so the selected row uses the deep teal */
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-split{--sv2-sel:#0e6e63}
+/* the narrow list: short values stay on one line ("All on"), the long profile name is a size smaller */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-val{white-space:nowrap;overflow-wrap:normal;max-width:none;flex:0 0 auto}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-pname{font-size:18px}
 html body #sbrSettings.sv2.sv2-split .sv2-page.sv2-root{right:auto;width:var(--sv2-side);transform:none;pointer-events:auto;box-shadow:none;border-right:.5px solid var(--v2-sep)}
 html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root){left:var(--sv2-side);box-shadow:none;transition:none;transform:none}
 html body #sbrSettings.sv2.sv2-split .sv2-dim{display:none}
@@ -179,7 +184,7 @@ html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-search{max-width:none;paddin
 html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-body{max-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
 html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) .sv2-body{max-width:720px;padding:16px max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 28px}
 /* The row whose page is open: filled with the accent, white text, as iPadOS marks the selected row. */
-html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel:active{background:var(--v2-acc)}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel:active{background:var(--sv2-sel)}
 html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel :is(.sv2-title,.sv2-val,.sv2-sub,.sv2-chev){color:#fff}
 html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#fff;font-weight:600}
 html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel::before,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel+.sv2-row::before{display:none}
