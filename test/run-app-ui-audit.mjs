@@ -362,6 +362,7 @@ try {
     const left = await ev(`window.__uiAudit().root`).catch(() => '');
     if (left && left !== homeRoot) {
       /* Why back stalled: which full-screen module claims the back step, and which Back/Close controls are on screen. */
+      await sleep(600);
       const why = await ev(`(function () {
         var W = window, on = [];
         ['ATLAS','OPHTHALMOS','TOKOS','PREP','NARKE','KARDIA','FUNDX','ENDOLAB','CLINIX','SURGX'].forEach(function (k) { try { if (W[k] && W[k].isOpen && W[k].isOpen()) on.push(k); } catch (e) {} });
@@ -371,7 +372,12 @@ try {
           var r = el.getBoundingClientRect(), h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(1, r.top + r.height / 2)));
           return el.tagName.toLowerCase() + '.' + String(el.className).split(' ')[0] + (h === el || el.contains(h) ? '' : ' [hidden under ' + (h ? h.tagName.toLowerCase() + '.' + String(h.className).split(' ')[0] : 'nothing') + ']');
         });
-        return 'open modules: ' + (on.join(',') || 'none') + '; back controls: ' + (c.join(', ') || 'none');
+        /* One more back step, watching which element it presses. */
+        var pressed = [], orig = HTMLElement.prototype.click;
+        HTMLElement.prototype.click = function () { pressed.push(this.tagName.toLowerCase() + '#' + (this.id || '') + '.' + String(this.className).split(' ').slice(0, 2).join('.')); return orig.apply(this, arguments); };
+        var ret; try { ret = W.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack(); } finally { HTMLElement.prototype.click = orig; }
+        var mine = [].slice.call(document.querySelectorAll('[aria-label="Back"]')).filter(function (el) { var r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).map(function (el) { return el.tagName.toLowerCase() + '#' + el.id + ' z' + getComputedStyle(el.closest('[style],[class]') || el).zIndex; });
+        return 'open modules: ' + (on.join(',') || 'none') + '; goBack returned ' + ret + ' and pressed ' + (pressed.join(' > ') || 'nothing') + '; Back-labelled: ' + (mine.join(', ') || 'none') + '; back controls: ' + (c.join(', ') || 'none');
       })()`).catch(e => 'why failed: ' + e);
       entry.issues.push({ k: 'stuck', s: 'back did not return to Home (8 tries): ' + left + ' | ' + why });
       /* Reload so one stuck screen does not spoil the rest (and drop the resume-where-you-left-off record). */
