@@ -13043,6 +13043,19 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
 
+## 2026-12-16 - Melting header on PrepNucleus home (owner spec; "Start with PrepNucleus")
+- Built as a reusable engine (`liquid-header.js`) plus a per-screen adapter (`prep-lqh.js`), so other list screens
+  reuse it (owner: "Apply this type of UI transitions all over the APP"). No new library: SVG goo filter + smd-spring.js.
+- Goo technique: SVG blur + alpha threshold (not a shader, not a fade): it runs in every WebView we ship, needs no
+  WebGL context (PREP_TIDE already holds one on this screen), and only shape transforms change per frame.
+- The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
+  first on the sheet.
+- Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
+
 ## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
 - Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
   the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
