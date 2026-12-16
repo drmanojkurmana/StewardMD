@@ -13129,3 +13129,15 @@ Wikimedia clips need the owner's decision before paid release. Behind smd_clinix
 Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
 tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
 so heart clips carry credits too, behind the same small line.
+Owner then said "All clips are mine, ship" and approved the quiz fix: HS11 now teaches that a continuous murmur is usually
+(not always) abnormal, since a venous hum is innocent (fixLesson in the tool, so a rebuild keeps it).
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.
