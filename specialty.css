@@ -89,6 +89,8 @@ body.sp-lock { overflow: hidden; }
 .sp-root .sp-note { font-size: 13px; color: var(--sp-mut); margin: 24px 0 0; line-height: 1.5; max-width: 62ch; }
 .sp-root .sp-lede { font-size: 16px; line-height: 1.5; margin: 4px 0 8px; color: var(--sp-text); }
 .sp-root .sp-credit { font-size: 12px; color: var(--sp-mut); }
+.sp-root .sp-redraw-fig .smd-rfig-t { font-size: 14px; color: var(--sp-text); }
+.sp-root .sp-redraw-fig .smd-rfig-leg, .sp-root .sp-zcap .smd-rfig-leg { font-size: 13.5px; line-height: 1.48; color: var(--sp-text); }
 .sp-root .sp-credit a { color: var(--sp-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--sp-link-line); overflow-wrap: anywhere; }
 
 /* ---- hub ---- */

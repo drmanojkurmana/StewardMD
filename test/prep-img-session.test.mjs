@@ -10,7 +10,7 @@ const KEY = "ab".repeat(32);
 function loadClient() {
   const calls = [];
   const sandbox = {
-    console,
+    console, setTimeout, clearTimeout,
     SMD_IDTOKEN: () => "tok-test",
     SMD_DEVICEID: () => "dev-test",
     fetch: async (url) => {

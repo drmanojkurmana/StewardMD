@@ -5,6 +5,33 @@ tags: [module, settings, ui]
 
 Settings has a scoped presentation refresh that preserves StewardMD’s existing theme, fonts, teal accent, saved preferences and clinical behavior. It does not introduce a new global design system.
 
+## Settings v2 (2026-12-16, owner review) - Apple-style drill-down
+
+Owner: "Fix settings page and sidebar. Keep apple design like structure for settings." Flag `smd_settings_v2`,
+**default ON**; set it to `0` to get the older one-scroll page back (everything below this section).
+
+- Built in `sidebar-redesign.js` (`openSettingsV2`, `V2PAGES`, `v2row`/`v2toggle`/`v2group`); styled by `settings-v2.css`
+  (loaded after `settings-ui.css`). Shell `#sbrSettings.sv2` with `data-settings-ui="v2"`, so the legacy enhancer's
+  frosted rules can't apply. All surfaces opaque (light #f2f2f7 / dark #000, cards #fff / #1c1c1e).
+- Root page: profile card (full name + email, wraps), grouped inset lists. Drill-down pages: Notifications, General,
+  Safety and clinical, MaiK answers, Image engine, Voice models, Subscription, Software update, About and legal, Admin tools.
+  Appearance, Apple Watch, Wear OS, AI usage, Invite still open their own screens (PUSH map).
+- Page stack: `v2push`/`v2pop`; the page underneath slides to -30% and is dimmed, never shown through. Edge swipe back
+  works through `pushedTop` (v2 branch).
+- Search is a sticky box at the top of the root page (`.sv2-search`), not a floating bar. It searches a static index, so it
+  finds settings on pages that are not built yet.
+- One row: icon tile, title, value or badge on the right, chevron or switch. Values: theme name, notifications (phone only,
+  from SMD_pushDiagnostics), watch status + last sync (SMD_APPLE_WATCH), version, safety "All on" / "N off".
+- Clinical safety group (`.sv2-risk`): safety, GHIS ward sync, My Clinic. Turning one OFF asks first (`v2confirm`,
+  Cancel focused). What each switch does is unchanged.
+- Admin: one "Admin tools" row in its own group, only when `isOwner()` (= `SMD_isOwner`, signed-in email on the owner
+  list, mirrored by `functions/_adminauth.js`). The server checks every admin call again.
+- Sidebar (same flag): one inset list (Specialty, Guidelines, Help, App tour, Settings). Account, help and legal rows
+  moved into Settings. The drawer is opaque (no glass). The account card has no Sign out button (Sign out is in Profile).
+- Browser check: `test/run-settings-v2-ui.mjs` (4 sizes x light/dark, opaque, no cut text, admin hidden, confirm).
+  The older UI scripts that open Settings (`run-settings-push-ui`, `run-settings-ota`, etc.) drive the legacy layout;
+  run them with `smd_settings_v2=0` or teach them the drill-down pages.
+
 ## Architecture and rollback
 
 - `sidebar-redesign.js` remains the Settings and Experimental page builder and action/toggle owner (`SMD_openSettings`, `SMD_openExperimental`, `SMD_SETTINGS_INDEX`).

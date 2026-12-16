@@ -136,7 +136,7 @@ import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
-import { verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -161,12 +161,21 @@ import { opdSuggestPrompt, sanitizeOpdSuggest } from "./_opd-suggest.js";
 import { icdSuggestPrompt, sanitizeIcdSuggest } from "./_icd-suggest.js";
 import * as icdRepo from "../../_icd_repo.js";
 import { surgxNotePrompt, sanitizeSurgxNote } from "./_surgx-note.js";
+import { checkPayload as endoCheckPayload, looksIdentifying as endoLooksIdentifying, endoReportPrompt, sanitizeEndoReport, endoTester } from "./_endoscopy-report.js";
 import { handlePrepTeach } from "./_prep-teach.js";   // PrepNucleus "Ask MaiK online": metered by the MT balance
 import { handlePrepGenerate } from "./_prep-generate.js";   // PrepNucleus Layer C (vault/plans/PrepNucleus-LayerC.md)
 import { handlePrepQgen } from "./_prep-qgen.js";   // PrepNucleus MaiK modules (Claude; flag PREP_QGEN_ON)
 import { quotaOn, quotaKv, consumeScribeSession, quotaRefusal, state as quotaState, consume as quotaConsume } from "../../_quota.js";
 import { getEntitlement, effectiveTierFor } from "../../_entitlements.js";
 import { sttFallbackOn, planClass, monthlyCredits, chargeCredits, signinBody } from "../../_stt_fallback.js";
+
+// Endoscopy Clinical Reporting: MaiK wording is off for everyone unless ENDOREPORT_AI="1", except the tester accounts in
+// _endoscopy-report.js, proven by a verified Firebase token (never by an email the client claims).
+async function endoCloudAllowed(request, env) {
+  if (String(env && env.ENDOREPORT_AI) === "1") return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  return !!(claims && endoTester(verifiedEmailOf(claims), env));
+}
 // The effective Gemini model. The admin "switch models" control (KV override, validated to a priced
 // model by setModelOverride) wins; otherwise the exact prior behaviour (env.GEMINI_MODEL || default).
 // env.__modelOverride is stamped once per request in onRequest from the KV override.
@@ -223,7 +232,7 @@ const MODULE_FOR = {
   "prep-qgen": "prep_qgen",
 };
 function moduleLimitMsg(mod, limit) {
-  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions", scribe: "MaiK Scribe refines" }[mod] || "AI requests";
+  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", endo_report: "endoscopy report drafts", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions", scribe: "MaiK Scribe refines" }[mod] || "AI requests";
   return "Daily limit reached: " + limit + " " + label + " per day. This resets at midnight. (Configurable per hospital.)";
 }
 /* Owner Google login OR the admin token. The token is accepted from the X-Admin-Token HEADER only and
@@ -1819,6 +1828,8 @@ export async function onRequest(context) {
     // Documentation load is a different thing from photo scanning and is metered separately, so a
     // long operating list never exhausts the allowance for scanning a drug chart.
     if (seg === "extract" && body && body.kind === "surgx-note") _mod = "surgx_note";
+    // Endoscopy Clinical Reporting drafts meter under their own bucket, apart from photo scanning.
+    if (seg === "extract" && body && body.kind === "endoscopy-report") _mod = "endo_report";
     // Scribe refines + MaiK Ask turns likewise meter under "scribe" here (daily 0 in the registry:
     // the binding daily count cap is the SCRIBE_DAILY counter in _usage.js checkQuota below), so
     // they neither burn nor are blocked by the shared "ocr" module allowance.
@@ -2819,6 +2830,14 @@ export async function onRequest(context) {
       const transcript = String(body.transcript || "").slice(0, MAX_IN_CHARS).trim();
       // maik-ask-next generates a question from ctx (no patient transcript yet); every other kind needs one.
       if (!transcript && body.kind !== "maik-ask-next") return json({ error: "no transcript" }, 400);
+      // Endoscopy reports: refuse while switched off, or for a bad or identifying payload, before any quota is counted.
+      if (body.kind === "endoscopy-report") {
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        const pre = endoCheckPayload(body.payload);
+        if (!pre.ok) return json({ error: pre.error }, 400);
+        const why = endoLooksIdentifying(pre.payload);
+        if (why) return json({ error: "identifier", reason: why }, 422);
+      }
       // Quota routing by kind (audit 01-ai P0): Scribe refines and MaiK Ask turns draw on their
       // own daily counter (type "scribe", env SCRIBE_DAILY: 60 Pro/verified, 15 otherwise);
       // image/report extraction stays on the 10/day "ocr" counter. One shared counter meant a
@@ -2969,6 +2988,23 @@ export async function onRequest(context) {
         await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
         const clean = sanitizeSurgxNote(parseJsonLoose(text), allowed);
         return json({ kind: "surgx-note", fields: clean.fields, dropped: clean.dropped, mode: "surgx-note" });
+      }
+      if (body.kind === "endoscopy-report") {
+        // Endoscopy Clinical Reporting: MaiK words a draft from minimised, ID-tagged findings. Off unless the
+        // server sets ENDOREPORT_AI="1" (a clinical feature that is not validated yet). The reply is checked here
+        // (_endoscopy-report.js) and again on the phone, and only ever shown as suggestions.
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        const chk = endoCheckPayload(body.payload);
+        if (!chk.ok) return json({ error: chk.error }, 400);
+        const ident = endoLooksIdentifying(chk.payload);
+        if (ident) return json({ error: "identifier", reason: ident }, 422);
+        const prompt = endoReportPrompt(chk.payload);
+        let text;
+        try { text = await gen([{ text: prompt }], MAX_OUT); }
+        catch (e) { await recordUsage(gate, { inTok: estTokens(prompt.length), outTok: 0, status: "failed" }); throw e; }
+        await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
+        const clean = sanitizeEndoReport(parseJsonLoose(text), chk.payload);
+        return json({ kind: "endoscopy-report", ...clean, mode: "endoscopy-report" });
       }
       if (body.kind === "maik-ask-next") {
         // MaiK Ask: pathway-chosen target + patient language -> ONE natural history question. The client

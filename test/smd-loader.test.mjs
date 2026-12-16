@@ -38,3 +38,27 @@ test("a placeholder takes its kind from the module root it sits in, by exact id 
   assert.equal(kindOfTokens(["tx-row", "w-card", "smdWard"]), "");
   assert.equal(kindOfTokens(["constructor", "toString"]), "");
 });
+
+test("funny lines are short, safe as HTML, and come about one in four, never two in a row", () => {
+  const { JOKES, FACTS: F, nextLine } = createRequire(import.meta.url)("../smd-loader.js");
+  assert.ok(JOKES.length >= 10);
+  assert.equal(new Set(JOKES).size, JOKES.length);
+  for (const j of JOKES) {
+    assert.ok(j.length <= 110, "too long: " + j);
+    assert.ok(!/[<>&—–]/.test(j), "bad character: " + j);
+    assert.ok(!F.includes(j), "also a fact: " + j);
+  }
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const st = {}, seen = new Map(); let jokes = 0, prev = false;
+  for (let i = 0; i < 4000; i++) {
+    const l = nextLine(st, rnd), j = JOKES.includes(l);
+    assert.ok(j || F.includes(l));
+    assert.ok(!(j && prev), "two funny lines in a row");
+    if (j) jokes++; prev = j;
+  }
+  assert.ok(jokes / 4000 > 0.17 && jokes / 4000 < 0.3, "share of funny lines " + jokes / 4000);
+  // No repeat until the pile has run out: the first FACTS.length facts are all different.
+  const st2 = {}, facts = [];
+  while (facts.length < F.length) { const l = nextLine(st2, rnd); if (!JOKES.includes(l)) facts.push(l); }
+  assert.equal(new Set(facts).size, F.length);
+});

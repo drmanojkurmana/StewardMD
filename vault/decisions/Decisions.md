@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
+- **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
+  near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
+  Opening over 60 question files in a minute is refused until that minute ends; it no longer locks the account for 24 h.
+- **Why.** Owner: "i dont see images half of time and sometime broken everywhere". Found: one account locked for 24 h by
+  the bulk-download guard (pictures included); refusals without CORS headers, read by the phone as "no connection"; no
+  retry or timeout; Indian traffic answered from Europe; ECGs outside KardiQx had no signed route.
+- **Trade-off.** A copier is held by the hour and day caps (question files 2,000/h and 10,000/day, pictures 3,000/h and
+  10,000/day, overlay files 6,000/h and 20,000/day) instead of a lock. Pictures depend on a second host name.
+- **Status.** PR open, not merged. Screen-tested in a headless browser with dead, silent, busy and refusing servers; not
+  checked on a phone.
+
 ## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
 - **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
   flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
@@ -13120,6 +13132,18 @@ the melt; ResearchMD only on the projects list (deeper screens have editors and 
 are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
 not measured.
 
+## 2026-12-16 - CliniX Heart sounds and Lung sounds courses (owner: "build the best interactive heart sounds learning", "For respiratory sounds")
+One engine (clinix-sounds.js) for both, so they look and work the same; the old Sound lab is kept. Clips are AAC in .mp4 because the signed
+media route signs only mp4 among audio-capable types; streamed from R2 for signed-in users like photos, not bundled. No automatic S1 / S2
+labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
+sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
+Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.
+Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
+tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
+so heart clips carry credits too, behind the same small line.
+Owner then said "All clips are mine, ship" and approved the quiz fix: HS11 now teaches that a continuous murmur is usually
+(not always) abnormal, since a venous hum is innocent (fixLesson in the tool, so a rebuild keeps it).
+
 ## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
 Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
 smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
@@ -13129,3 +13153,22 @@ passed to during()/hold(), or from the module root around an inline placeholder 
 cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
 or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
 Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.
+
+## 2026-12-16 - Settings v2: Apple-style drill-down, opaque surfaces, admin behind owner check
+Owner review of Settings + sidebar (ghosting, floating search over rows, name cut, admin console in prod, duplicates, endless
+scroll). Settings is now grouped inset lists with drill-down pages (flag smd_settings_v2, default on, legacy kept behind 0),
+every surface opaque, search sticky at the top, one row system with values on the right. Clinical-risk switches sit in their
+own group and ask before turning off. Admin tools (AI Control Center, Hospital requests, Mail) moved out of the sidebar into
+Settings > Admin, shown only to owner accounts (same isOwner check as before; the server re-checks). Sidebar is one list.
+Voice models no longer say PrepNucleus or show red "Not installed". See modules/Settings.md.
+
+## 2026-12-16 - Endoscopy Clinical Reporting, validation build (owner: "Build a separate, fully functional Clinical Reporting module ... Do not enable clinical use until physical-device testing and clinical validation are completed")
+A separate module (endoreport-*.js), reached from a card in the Endoscopy Lab hub that shows only when smd_endoreport is on; the
+simulator is unchanged. Every flag defaults off and CLINICAL_VALIDATED is a code constant (false), so no device setting can claim
+validation; screens, PDF pages and signatures say "not for clinical use". Decisions: no automatic photo choice without measured
+speech timing (Whisper gives text only today; the clinician picks from recent views); automatic links are proposals; no voice
+signing; signing needs the app lock, a ticked patient check and a preview of the current revision; reports are encrypted per case
+with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tagged findings (route off unless ENDOREPORT_AI=1,
+refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
+build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
+nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.

@@ -122,8 +122,8 @@
     // Size is the same q8_0 small geometry as the Telugu specialist; confirm against the published
     // file when it lands (see the TODO in native-bridge.js WHISPER_MODELS).
     "hindi-small-q8_0":    { label: "StewardVoice · Hindi", tag: "हिंदी specialist", mb: 252 },
-    // PrepNucleus Voice mode's always-on listener (option A to D, next, repeat, stop).
-    "tiny-q5_1":           { label: "Voice mode listener", tag: "PrepNucleus", mb: 31 },
+    // The hands-free quiz listener (option A to D, next, repeat, stop). Owner 2026-12-16: no module names on voice models.
+    "tiny-q5_1":           { label: "Hands-free quiz listener", tag: "Quiz commands", mb: 31 },
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
@@ -758,7 +758,7 @@
       ".smdv-card-t{font:700 13.5px var(--sans);color:var(--ink,#0f172a)}",
       ".smdv-card-s{font:600 11px var(--sans);color:var(--slate-soft,#64748b);margin-top:3px}",
       ".smdv-card-tag{color:var(--teal,#0f766e);font-weight:700}",
-      ".smdv-st.off{color:#c2410c}.smdv-st.ok{color:var(--teal,#0f766e)}.smdv-st.dl{color:var(--slate,#475569)}",
+      ".smdv-st.off{color:#c2410c}.smdv-st.ok{color:var(--teal,#0f766e)}.smdv-st.dl{color:var(--slate,#475569)}.smdv-st.no{color:var(--slate-soft,#64748b);font-weight:500}",
       ".smdv-card-btn{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--teal,#0f766e);cursor:pointer}",
       ".smdv-card-btn svg{width:18px;height:18px}",
       ".smdv-card-btn.del{color:#c2410c;border-color:#f0c9b4}",
@@ -783,7 +783,7 @@
     return '<div class="smdv-ms" data-smdv-ms>' +
       // Owner 2026-12-07: "show downloaded models ... under downloaded list and management".
       '<div class="smdv-ms-sub">Downloaded on this phone</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
-      '<div class="smdv-ms-sub">PrepNucleus Voice mode <em>· listens for option A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
+      '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
       '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
       '<div class="smdv-ms-tiers">' +
         ["base", "pro", "ultimate"].map(function (t) {
@@ -825,7 +825,8 @@
       if (!(N && N.whisperModelInstalled)) { st.textContent = "Native app only"; st.className = "smdv-st"; dl.style.display = "none"; return; }
       N.whisperModelInstalled(key).then(function (r) {
         var ok = r && r.installed;
-        st.textContent = ok ? "Installed" : "Not installed"; st.className = "smdv-st " + (ok ? "ok" : "off");
+        // "Not downloaded" in quiet grey: it is a choice, not an error (owner 2026-12-16: red "Not installed" on every card read as broken).
+        st.textContent = ok ? "Installed" : "Not downloaded"; st.className = "smdv-st " + (ok ? "ok" : "no");
         dl.style.display = ok ? "none" : ""; del.style.display = ok ? "" : "none";
         prog.style.display = "none"; el.classList.toggle("installed", !!ok);
       }).catch(function () { st.textContent = "Status unavailable"; });
@@ -836,7 +837,7 @@
     function nvCard() {
       var have = nvHave();
       return '<div class="smdv-card' + (have ? " installed" : "") + '" data-nv="1"><div class="smdv-card-top"><div class="smdv-card-info"><div class="smdv-card-t">Natural reading voice</div>' +
-        '<div class="smdv-card-s"><span class="smdv-card-tag">PrepNucleus</span> · ~65 MB · <b class="smdv-st ' + (have ? "ok" : "off") + '">' + (have ? "Installed" : "Downloads when Voice mode starts") + "</b></div></div>" +
+        '<div class="smdv-card-s"><span class="smdv-card-tag">Read aloud</span> · ~65 MB · <b class="smdv-st ' + (have ? "ok" : "no") + '">' + (have ? "Installed" : "Downloads when Voice mode starts") + "</b></div></div>" +
         (have ? '<button class="smdv-card-btn del" data-delnv aria-label="Delete">' + vcIco("trash") + "</button>" : "") + "</div></div>";
     }
     // Every model on the phone, whatever list it belongs to, with its size and a delete button.
@@ -905,10 +906,13 @@
         // Open the groups this tier actually uses; the rest stay collapsed but reachable.
         var inUse = b.keys.some(function (k) { return activeKeys.indexOf(k) !== -1; });
         var body = b.keys.map(function (k) {
-          var used = tiersUsing(k).map(cap1).join(" · ");
+          // One plain sentence (owner 2026-12-16): "Used by: Base · Pro in use now" read as a contradiction.
+          var tiers = tiersUsing(k).map(cap1);
+          var used = !tiers.length ? "Not part of any tier"
+            : "Part of the " + (tiers.length === 1 ? tiers[0] : tiers.slice(0, -1).join(", ") + " and " + tiers[tiers.length - 1]) + (tiers.length === 1 ? " tier" : " tiers");
           return card(k) +
-            '<div class="smdv-ms-used">Used by: ' + (used || "not in any tier") +
-              (activeKeys.indexOf(k) !== -1 ? ' <b class="smdv-ms-now">in use now</b>' : "") + '</div>';
+            '<div class="smdv-ms-used">' + used +
+              (activeKeys.indexOf(k) !== -1 ? '. <b class="smdv-ms-now">Your current tier uses it</b>' : "") + '</div>';
         }).join("");
         return '<details class="smdv-grp"' + (inUse ? " open" : "") + '>' +
           '<summary>' +

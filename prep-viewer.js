@@ -58,13 +58,18 @@
     if (V) finish(true);
     var host = D.getElementById("smdPrep") || D.body;
     var el = D.createElement("div");
-    el.className = "pv"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", o.caption ? "Image: " + o.caption : "Image viewer");
+    var rfigCap = (o.isRedraw || o.legend || o.credit)
+      ? (G.KBFigure && G.KBFigure.redrawCaptionHtml
+          ? G.KBFigure.redrawCaptionHtml({ c: o.legend || o.caption || "" }, { showTitle: false, captionClass: "pv-rfig-cap", legendClass: "pv-rfig-leg", creditClass: "pv-rfig-cr", credit: o.credit })
+          : '<figcaption class="smd-rfig-cap pv-rfig-cap"><span class="smd-rfig-leg pv-rfig-leg">' + esc(o.legend || o.caption || "") + '</span><span class="smd-rfig-cr pv-rfig-cr">' + esc(o.credit || "Credits: StewardMD Original") + "</span></figcaption>")
+      : "";
+    el.className = "pv" + (rfigCap ? " pv-has-rfig" : ""); el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", o.caption ? "Image: " + o.caption : "Image viewer");
     el.innerHTML = '<div class="pv-scrim" aria-hidden="true"></div>' +
       '<div class="pv-stage"><img class="pv-img" src="' + esc(o.src) + '" alt="' + esc(o.alt || o.caption || "Image") + '" draggable="false" decoding="async"></div>' +
       '<div class="pv-top"><p class="pv-cap">' + esc(o.caption || "") + '</p>' +
         (typeof o.onReport === "function" ? '<button type="button" class="pv-b pv-rep" data-pv="report" aria-label="Report this image">Report</button>' : "") +
         '<button type="button" class="pv-b pv-x" data-pv="close" aria-label="Close image">' + svg("close") + "</button></div>" +
-      '<div class="pv-bot"><div class="pv-zb" role="group" aria-label="Zoom"><button type="button" class="pv-b" data-pv="out" aria-label="Zoom out">' + svg("minus") + '</button><button type="button" class="pv-b pv-pct" data-pv="fit" aria-label="Zoom 100%. Fit to screen"><span>100%</span></button><button type="button" class="pv-b" data-pv="in" aria-label="Zoom in">' + svg("plus") + "</button></div>" +
+      '<div class="pv-bot">' + rfigCap + '<div class="pv-zb" role="group" aria-label="Zoom"><button type="button" class="pv-b" data-pv="out" aria-label="Zoom out">' + svg("minus") + '</button><button type="button" class="pv-b pv-pct" data-pv="fit" aria-label="Zoom 100%. Fit to screen"><span>100%</span></button><button type="button" class="pv-b" data-pv="in" aria-label="Zoom in">' + svg("plus") + "</button></div>" +
       '<p class="pv-hint">Pinch or double tap to zoom. Swipe down to close.</p></div>';
     host.appendChild(el);
     V = { el: el, stage: el.querySelector(".pv-stage"), img: el.querySelector(".pv-img"), pct: el.querySelector(".pv-pct span"), s: 1, t: { x: 0, y: 0 }, dy: 0, opts: o, from: o.from || D.activeElement, pts: {}, g: null, tap: null };

@@ -415,10 +415,11 @@ try {
   /* 7. Settings search (.settings-search input) */
   if (await ev(`typeof window.SMD_openSettings === 'function'`)) {
     await ev(`(window.SMD_openSettings(), 1)`);
-    if (await until(`!!document.querySelector('.settings-search input')`, 4000)) {
-      await testInput('Settings search', '.settings-search input', 'the');
-    }
-    await ev(`(document.querySelector('.sbr-set-head button, #v3DisplayModal .sh-x, #settingsSheet button[aria-label="Close"]')?.click(), 1)`);
+    /* Settings v2 keeps its search box in .sv2-search; the legacy layout in .settings-search */
+    const setQ = await until(`!!document.querySelector('.sv2-search input, .settings-search input')`, 4000)
+      && await ev(`document.querySelector('.sv2-search input') ? '.sv2-search input' : '.settings-search input'`);
+    if (setQ) await testInput('Settings search', setQ, 'the');
+    await ev(`(document.querySelector('#sbrSettings [data-sset="close"], .sbr-set-head button, #v3DisplayModal .sh-x, #settingsSheet button[aria-label="Close"]')?.click(), 1)`);
   }
 
   /* 8. OPD EMR fields (load lazy opd_emr bundle if needed, open noStore assess view) */

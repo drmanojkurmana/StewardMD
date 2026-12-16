@@ -244,7 +244,7 @@
     if (!doc || !doc.head) return Promise.resolve(null);
     _clientP = new Promise(function (res) {
       var s = doc.createElement("script");
-      s.src = "/prep-bank-client.js?v=img2";
+      s.src = "/prep-bank-client.js?v=img3";
       s.async = true;
       s.onload = function () { res(root.PREP_BANK_CLIENT || null); };
       s.onerror = function () { _clientP = null; res(null); };
@@ -274,6 +274,40 @@
     });
   }
 
+  var REDRAW_CREDIT = "Credits: StewardMD Original";
+
+  function redrawLegendOf(fig) {
+    if (!fig) return "";
+    var c = typeof fig.c === "string" ? fig.c : (typeof fig.caption === "string" ? fig.caption : "");
+    c = c.replace(/\s+/g, " ").trim();
+    if (c) return c;
+    var t = typeof fig.t === "string" ? fig.t : (typeof fig.title === "string" ? fig.title : "");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  function redrawCaptionInnerHtml(fig, opts) {
+    opts = opts || {};
+    var title = (opts.showTitle !== false && fig && (fig.t || fig.title)) ? String(fig.t || fig.title).trim() : "";
+    var legend = (opts.legend != null ? String(opts.legend) : redrawLegendOf(fig)).trim();
+    var credit = String(opts.credit || REDRAW_CREDIT).trim();
+    var tCls = "smd-rfig-t" + (opts.titleClass ? " " + opts.titleClass : "");
+    var lCls = "smd-rfig-leg" + (opts.legendClass ? " " + opts.legendClass : "");
+    var cCls = "smd-rfig-cr" + (opts.creditClass ? " " + opts.creditClass : "");
+    var out = "";
+    if (title) out += '<b class="' + esc(tCls) + '">' + esc(title) + "</b>";
+    if (legend) out += '<span class="' + esc(lCls) + '">' + esc(legend) + "</span>";
+    // Owner 2026-12-16: the credit shows only when the (i) line is tapped; the printed text is the fallback without smd-attrib.js.
+    if (credit) out += root.SMD_ATTRIB ? root.SMD_ATTRIB.link({ cr: credit.replace(/^Credits:\s*/i, "") }) : '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
+    if (opts.extraHtml) out += String(opts.extraHtml);
+    return out;
+  }
+
+  function redrawCaptionHtml(fig, opts) {
+    opts = opts || {};
+    var capCls = "smd-rfig-cap" + (opts.captionClass ? " " + opts.captionClass : "");
+    return '<figcaption class="' + esc(capCls) + '">' + redrawCaptionInnerHtml(fig, opts) + "</figcaption>";
+  }
+
   function ensureLoadCSS() {
     var doc = root.document;
     if (!doc || !doc.head || doc.getElementById("kbFigLoadCSS")) return;
@@ -285,6 +319,10 @@
       ".kb-fig-loading .smd-wm{opacity:0}" +
       "img.kb-img-loading{opacity:0;visibility:hidden}" +
       "img.kb-img-loaded{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}" +
+      ".smd-rfig-cap{display:flex;flex-direction:column;gap:4px;margin:0}" +
+      ".smd-rfig-t{display:block;font-size:14px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}" +
+      ".smd-rfig-leg{display:block;font-size:13.5px;line-height:1.48;overflow-wrap:anywhere}" +
+      ".smd-rfig-cr{display:block;font-size:12px;font-weight:500;line-height:1.35;opacity:.78;overflow-wrap:anywhere}" +
       "img[data-kb-src],img[data-smd-rm],img[src*=\"/api/prep/bank/\"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}" +
       "@media (prefers-reduced-motion:reduce){img.kb-img-loaded{transition:none}}";
     doc.head.appendChild(st);
@@ -348,8 +386,16 @@
     var sel = opts.selector || "img.kbr-media, img.kbp-diagram-img, .igl-strip-it img";
     var imgs = container.querySelectorAll(sel);
     for (var i = 0; i < imgs.length; i++) (function (img) {
-      if (img._kbFigWired) return;
-      img._kbFigWired = 1;
+      var rawSrc = img.getAttribute("data-kb-src") || img.getAttribute("src") || "";
+      if (!rawSrc || rawSrc.charAt(0) === "#") return;
+      var fullUrl = apiUrl(rawSrc);
+      var bp = img.getAttribute("data-smd-rm") || gatedBankPath(fullUrl);
+      var curAttr = img.getAttribute("src") || "";
+      var rmState = img.getAttribute("data-smd-rm-state") || "";
+      // Re-wire if a DOM morpher (e.g. consecutive lesson steps) reused this <img> for a new URL or reset src to BLANK
+      if (img._kbFigWired === fullUrl && (!bp || (curAttr && curAttr !== BLANK) || rmState === "loading")) return;
+      img._kbFigWired = fullUrl;
+      if (img._kbIo) { try { img._kbIo.disconnect(); } catch (e) {} img._kbIo = null; }
       try {
         img.draggable = false;
         if (img.setAttribute) img.setAttribute("draggable", "false");
@@ -364,12 +410,7 @@
         img._kbCtx = 1;
         img.addEventListener("contextmenu", function (e) { if (e && e.preventDefault) e.preventDefault(); });
       }
-      var rawSrc = img.getAttribute("data-kb-src") || img.getAttribute("src") || "";
-      if (!rawSrc || rawSrc.charAt(0) === "#") return;
-      var fullUrl = apiUrl(rawSrc);
-      var bp = img.getAttribute("data-smd-rm") || gatedBankPath(fullUrl);
       var box = (img.closest && img.closest(".kbr-media-host, .kbp-diagram-host, .igl-media-box")) || img.parentNode;
-      var curAttr = img.getAttribute("src") || "";
       if (!bp && curAttr && curAttr !== BLANK && img.complete && img.naturalWidth > 0) {
         if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
         if (box && box.classList) box.classList.remove("kb-fig-loading");
@@ -380,34 +421,41 @@
 
       var retries = 0, done = false, io = null;
       function markLoaded() {
-        if (done) return;
+        if (done || img._kbFigWired !== fullUrl) return;
         done = true;
-        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; img._kbIo = null; }
         if (box && box.classList) box.classList.remove("kb-fig-loading");
         if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
       }
       function failFinal() {
-        if (done) return;
+        if (done || img._kbFigWired !== fullUrl) return;
         done = true;
-        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; img._kbIo = null; }
         img.setAttribute("data-smd-rm-state", "fail");
         removeFigureCard(img, container, opts);
       }
       function attemptGated() {
-        if (done || (img.isConnected === false)) return;
+        if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
         if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
         img.setAttribute("data-kb-src", fullUrl);
         img.setAttribute("data-smd-rm", bp);
         img.setAttribute("data-smd-rm-state", "loading");
         loadGatedUrl(fullUrl, bp).then(function (resolvedUrl) {
-          if (done || (img.isConnected === false)) return;
+          if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
           if (!resolvedUrl) return onFailure();
           img.setAttribute("data-smd-rm-state", "ok");
           img.setAttribute("src", resolvedUrl);
         }, onFailure);
       }
-      function onFailure() {
-        if (done) return;
+      function onFailure(e) {
+        if (done || img._kbFigWired !== fullUrl) return;
+        // The shared loader already tried several times. A file that does not exist goes away; anything else stays
+        // on the page and comes back by itself (owner 2026-12-16: pictures vanished on a weak connection).
+        var RM = root.SMD_REMOTE_MEDIA;
+        if (bp && e && e.why) {
+          if (e.why === "gone") return failFinal();
+          if (RM && RM.show) { RM.show(img, bp); return; }
+        }
         if (retries < 1) {
           retries++;
           if (bp) {
@@ -418,7 +466,7 @@
           var C = root.PREP_BANK_CLIENT;
           if (C && C.mediaFallback && C.mediaFallback(img)) return;
           root.setTimeout(function () {
-            if (done || (img.isConnected === false)) return;
+            if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
             img.removeAttribute("src");
             img.setAttribute("src", fullUrl);
           }, 150);
@@ -426,12 +474,17 @@
         }
         failFinal();
       }
-      img.addEventListener("load", function () {
+      img._kbOnLoad = function () {
         var cur = img.getAttribute("src") || "";
         if (!cur || cur === BLANK) return;
         markLoaded();
-      });
-      img.addEventListener("error", onFailure);
+      };
+      img._kbOnError = onFailure;
+      if (!img._kbLoadBound && img.addEventListener) {
+        img._kbLoadBound = 1;
+        img.addEventListener("load", function () { if (img._kbOnLoad) img._kbOnLoad(); });
+        img.addEventListener("error", function () { if (img._kbOnError) img._kbOnError(); });
+      }
 
       if (bp) {
         if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
@@ -443,11 +496,13 @@
               if (entries[j].isIntersecting) {
                 try { io.disconnect(); } catch (e) {}
                 io = null;
+                img._kbIo = null;
                 attemptGated();
                 break;
               }
             }
           }, { rootMargin: "400px 0px" });
+          img._kbIo = io;
           io.observe(box || img);
         } else {
           attemptGated();
@@ -457,6 +512,10 @@
   }
 
   var api = {
+    REDRAW_CREDIT: REDRAW_CREDIT,
+    redrawLegendOf: redrawLegendOf,
+    redrawCaptionInnerHtml: redrawCaptionInnerHtml,
+    redrawCaptionHtml: redrawCaptionHtml,
     render: render,
     wrap: wrap,
     isImage: isImage,

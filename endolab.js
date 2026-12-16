@@ -229,8 +229,21 @@
       "<li><b>Air, Suction, Wash:</b> hold. Air opens the lumen, suction clears fluid, wash clears residue and blood.</li>" +
       "<li><b>Photo:</b> records the landmarks in view. <b>Tap a lesion</b> on the image to mark and grade it.</li>" +
       "<li><b>Keyboard:</b> arrows steer, W and S push and pull, Q and E twist, A air, X suction, R wash, space photo.</li></ul></details>" +
+      clinicalCard() +
       "</div></div>";
     paint(html);
+  }
+
+  // Clinical Reporting is a separate module (endoreport-*.js). Its card shows only when its clinical flag is on, so with
+  // the flag off (the default) this hub is exactly as before.
+  function clinicalCard() {
+    var L = G.ENDOREPORT_LOADER; var on = false;
+    try { on = !!(L && L.enabled()); } catch (e) { on = false; }
+    if (!on) return "";
+    return '<h2 class="edl-h2">Clinical reporting</h2>' +
+      '<button class="edl-card" data-act="clinical"><span class="edl-card-k">' + icon("description") + "Real procedures · validation build</span>" +
+      '<span class="edl-card-t">Endoscopy reports</span>' +
+      '<span class="edl-card-b edl-mut">Photos from the tower and dictation into an A4 report. Separate from this simulator.</span></button>';
   }
 
   /* ---------- run ---------- */
@@ -585,6 +598,7 @@
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
     if (act === "look") { var l = ls(); if (l) { try { if (id === "v1") l.setItem("smd_endolab_look", "v1"); else l.removeItem("smd_endolab_look"); } catch (e) {} } return renderHub(); }
+    if (act === "clinical") { close(); try { if (G.ENDOREPORT) G.ENDOREPORT.open(); } catch (e) {} return; }
     if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); return renderHub(); }
     if (act === "case") return startCase(id);
     if (act === "drill") return startDrill();

@@ -139,7 +139,7 @@ jobs:
   # harnesses caught it immediately (29 failures), so they run on every PR.
   clinix-ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -158,6 +158,16 @@ jobs:
         with:
           name: clinix-habit-screens
           path: test-artifacts/clinix-habit/
+          if-no-files-found: ignore
+      # CliniX Heart sounds and Lung sounds: every screen of both courses, a real clip playing, layout on 320 / 390 / 430 px
+      # and iPad, light and dark.
+      - name: CliniX heart and lung sounds harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-clinix-sounds-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clinix-sounds-screens
+          path: test-artifacts/clinix-sounds/
           if-no-files-found: ignore
       # Lazy boot (default ON for phones): every module opens on demand with 0 uncaught errors.
       - name: Lazy boot UI harness
@@ -185,12 +195,61 @@ jobs:
           node-version: '22'
       - name: Loader kinds UI harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-loaders-ui.mjs
+      - name: Touch recording (loaders-touch.mp4)
+        if: always()
+        run: |
+          if ls test-artifacts/loaders/touch/*.png >/dev/null 2>&1 && command -v ffmpeg >/dev/null; then
+            ffmpeg -loglevel error -y -framerate 12 -i test-artifacts/loaders/touch/%04d.png -vf "scale=780:-2" -pix_fmt yuv420p test-artifacts/loaders/loaders-touch.mp4
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: loader-screens
           path: test-artifacts/loaders/
           if-no-files-found: ignore
+
+  # Settings v2 + sidebar (owner 2026-12-16: Apple-style Settings, no see-through screens, "no UI mistakes"): small and
+  # large phone, iPad portrait and landscape, light and dark. Checks opaque surfaces, search at the top, no cut text on
+  # every drill-down page, admin hidden from normal accounts, the clinical-safety confirm, and the sidebar. Takes
+  # "before" pictures from the commit before the redesign so the two can be compared side by side.
+  settings-v2-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Settings v2 UI harness
+        run: SHOT_DIR=test-artifacts/settings-v2 CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-settings-v2-ui.mjs
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          ref: 906bc13f7e1dfd813b019d8ced049ad2d568e785
+          path: before-redesign
+      - name: Before pictures (the older Settings and sidebar)
+        if: always()
+        run: BEFORE_ROOT="$PWD/before-redesign" SHOT_DIR=test-artifacts/settings-v2 CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-settings-v2-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settings-v2-screens
+          path: test-artifacts/settings-v2/
+          if-no-files-found: ignore
+
+  # Endoscopy Clinical Reporting in a real headless Chrome: a synthetic endoscopy tower drawn on a canvas stands in for
+  # the phone camera, and timed speech is replayed, through the real app with the clinical flag on (and off). Synthetic
+  # data only. It does not test a phone, a microphone, AirPods or any tower hardware.
+  endoreport-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Endoscopy reporting replay harness
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-endoreport-ui.mjs
 
   # RadioAnatome in a real headless Chrome: the 2D viewer (pins, zoom, flick, quiz, ruler,
   # search, notes), the 3D body (layers, planes, saved views) and the immersive mode. These

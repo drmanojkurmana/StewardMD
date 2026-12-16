@@ -33,6 +33,15 @@
 @media (hover: hover) and (pointer: fine) { .pv-b:hover { background: rgba(255, 255, 255, .22); } }
 @media (prefers-reduced-motion: reduce) { .pv-b, .pv-top, .pv-bot { transition: none; } }
 .pv-rep { padding: 0 14px; font-size: 13px; }
+.smd-rfig-cap { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.smd-rfig-t { display: block; font-size: 14px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.smd-rfig-leg { display: block; font-size: 13.5px; line-height: 1.48; overflow-wrap: anywhere; }
+.smd-rfig-cr { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; opacity: .78; overflow-wrap: anywhere; }
+.pv.pv-has-rfig .pv-stage { padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px)); }
+.pv-rfig-cap { width: 100%; max-width: 560px; text-align: center; pointer-events: auto; }
+.pv-rfig-leg { font-size: 13.5px; line-height: 1.45; color: #e2e8f0; }
+.pv-rfig-cr { font-size: 12px; color: #94a3b8; opacity: 1; }
+.pv.pv-zoomed .pv-rfig-cap { opacity: 0; pointer-events: none; }
 
 /* Report this image (image-zoom.js). A card above everything, light and dark, 44 px targets. */
 .izr { position: fixed; inset: 0; z-index: 2147483001; display: flex; align-items: flex-end; justify-content: center; font-family: var(--sans, -apple-system, "Segoe UI", Roboto, sans-serif); }

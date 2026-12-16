@@ -142,6 +142,7 @@
     workspace: function () { if (window.SMD_WS && SMD_WS.open) SMD_WS.open(); else toast("Workspaces loading…"); },
     // Account, help and legal rows (2026-10-14, owner): they live in the sidebar now; home.js owns the handlers.
     subscription: function () { more("subscription"); },
+    notifprefs: function () { more("notifprefs"); },
     aiusage: function () { more("aiusage"); },
     aictl: function () { more("aictl"); },
     disclaimer: function () { more("disclaimer"); },
@@ -158,7 +159,7 @@
     { id: "safety", title: "Organ-safety overlay", sub: "Renal / hepatic / QT flags on advice", def: true, key: "smd_safety_overlay" },
     { id: "ai", title: "Ask Maik - Medical AI", sub: "Grounded knowledge assistant", def: true, key: "smd_ai" },
     { id: "ghis", title: "GHIS Ward Sync", sub: "Live inpatient labs & radiology", def: true, key: "smd_ghis_ward" },
-    { id: "clinic", title: "My Clinic (on-device EMR)", sub: "Personal clinic: local patients + consults, back up to Drive", def: false, key: "smd_personal_clinic" }
+    { id: "clinic", title: "My Clinic (on-device EMR)", sub: "Personal clinic: local patients + consults, back up to Drive", def: true, key: "smd_personal_clinic" }
   ];
 
   var EXP_TOGGLES = [
@@ -312,8 +313,8 @@
       "html body #hvSheet#hvSheet.sbr-pushed .hv-sheet-wrap>*{transform:none!important}",
       "html body #hvSheet#hvSheet.sbr-pushed .hv-sheet-wrap{padding-top:4px!important;margin-top:0!important}",
       "html body #hvSheet#hvSheet.sbr-pushed .hv-grab,html body #hvSheet#hvSheet.sbr-pushed .settings-done,html body #hvSheet#hvSheet.sbr-pushed .sbr-nav-src{display:none!important}",
-      ".sbr-nav{position:sticky;top:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;min-height:calc(env(safe-area-inset-top,0px) + 58px);padding:calc(env(safe-area-inset-top,0px) + 7px) 68px 7px;margin:0;background:transparent;transition:background-color .2s ease,box-shadow .2s ease}",
-      ".sbr-nav.is-scrolled{background:color-mix(in srgb,var(--sbr-push-bg,#f2f2f7) 80%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 .5px 0 rgba(60,60,67,.29)}",
+      ".sbr-nav{position:sticky;top:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;min-height:calc(env(safe-area-inset-top,0px) + 58px);padding:calc(env(safe-area-inset-top,0px) + 7px) 68px 7px;margin:0;background:var(--sbr-push-bg,#f2f2f7);transition:box-shadow .2s ease}",
+      ".sbr-nav.is-scrolled{background:var(--sbr-push-bg,#f2f2f7);box-shadow:0 .5px 0 rgba(60,60,67,.29)}",
       "body.dark .sbr-nav.is-scrolled,body.v3-dark .sbr-nav.is-scrolled{box-shadow:0 .5px 0 rgba(84,84,88,.65)}",
       ".sbr-nav-t{min-width:0;max-width:100%;height:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 17px/44px -apple-system,BlinkMacSystemFont,'SF Pro Text',var(--sans,system-ui),sans-serif;letter-spacing:-.01em;color:var(--sbr-push-ink,#000)}",
       // One round Back button for every page in the stack, the iOS 26 shape from the recording.
@@ -685,7 +686,7 @@
         var lbl = function (v) { try { return SMD_OTA.versionLabel ? SMD_OTA.versionLabel(v) : String(v); } catch (e) { return String(v); } };
         if (r.status === "available") { pending = r; if (statusEl) statusEl.textContent = "Update available: " + lbl(r.version); if (installBtn) installBtn.style.display = ""; checkBtn.style.display = "none"; }
         else if (r.status === "uptodate") { pending = null; if (statusEl) statusEl.textContent = "You're up to date (" + lbl(r.current) + ")"; if (installBtn) installBtn.style.display = "none"; }
-        else { if (statusEl) statusEl.textContent = "Couldn't check — " + (r.error || "try again"); }
+        else { if (statusEl) statusEl.textContent = "Couldn't check. " + (r.error || "Try again."); }
       });
     });
     if (installBtn) installBtn.addEventListener("click", function () {
@@ -708,11 +709,11 @@
           // nothing about what to do next.
           var code = res && res.error;
           if (statusEl) statusEl.textContent =
-            code === "network" ? "Download failed — check connection and try again" :
+            code === "network" ? "Download failed. Check your connection and try again." :
             code === "storage" ? "Not enough space to download the update" :
-            code === "checksum" ? "Update didn't verify — try again later" :
+            code === "checksum" ? "Update didn't verify. Try again later." :
             code === "missing" ? "That update is no longer available" :
-            "Couldn't apply the update — try again later";
+            "Couldn't apply the update. Try again later.";
         }
       });
     });
@@ -748,10 +749,36 @@
       el.title = cur ? "Bundle " + cur : "Built-in bundle";
     } catch (e) {}
   }
+  /* Sidebar v2 (owner 2026-12-16 review): one solid inset list with icon tiles and no one-item section headings.
+     Subscription, AI usage, the legal pages and the owner tools moved into Settings, so nothing is listed twice. */
+  var SBR_CHEV = '<span class="sbr-chev" aria-hidden="true"><svg viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  function sbrRow(act, icon, color, label, val) {
+    return '<button class="sbr-row" data-sbr-act="' + act + '"><span class="sbr-tile" style="--tile:' + color + '" aria-hidden="true">' + svg(icon) + "</span>" +
+      '<span class="sbr-lbl">' + label + "</span>" + (val ? '<span class="sbr-val">' + val + "</span>" : "") + SBR_CHEV + "</button>";
+  }
+  function wsListV2() {
+    if (!(window.SMD_WS && SMD_WS.active)) return "";
+    var name = "";
+    try {
+      var id = SMD_WS.active(), reg = SMD_WS.registry || [];
+      for (var i = 0; i < reg.length; i++) { if (reg[i] && reg[i].id === id) { name = reg[i].name || reg[i].label || ""; break; } }
+    } catch (e) {}
+    return '<div class="sbr-list">' + sbrRow("workspace", "steth", "#5856d6", "Specialty", subEsc(name || "Choose")) + "</div>";
+  }
+  function menuV2() {
+    return wsListV2() +
+      '<div class="sbr-list">' +
+        sbrRow("guidelines", "book", "var(--sbr-acc,#0e6e63)", "Guidelines and protocols") +
+        sbrRow("help", "help", "#007aff", "Help and support") +
+        sbrRow("tour", "play", "#ff9500", "App tour") +
+        sbrRow("settings", "gear", "#8e8e93", "Settings") +
+      "</div>" +
+      '<div class="sbr-status"><b></b>System online</div>';
+  }
   function build(menu) {
     paintHeaderVersion();
     menu.setAttribute("data-sbr", "1");
-    menu.innerHTML =
+    menu.innerHTML = v2On() ? menuV2() :
       wsRow() +
       // MENU LAYOUT (2026-10-14, owner; reverses the 2026-10-12 split): the sidebar is Reference plus the account, help and
       // legal rows that used to sit in the More sheet (home.js openMore now holds only the Clinical rows). There is no
@@ -778,7 +805,7 @@
     // Unread counts the rows used to carry in the More sheet.
     try {
       var un = window.SMD_BUGS && SMD_BUGS.unread ? SMD_BUGS.unread() : 0, hr = menu.querySelector('[data-sbr-act="help"]');
-      if (un && hr) hr.insertAdjacentHTML("beforeend", '<span class="sbr-badge">' + un + " new</span>");
+      if (un && hr) { var hc = hr.querySelector(".sbr-list .sbr-chev"); if (hc) hc.insertAdjacentHTML("beforebegin", '<span class="sbr-badge">' + un + " new</span>"); else hr.insertAdjacentHTML("beforeend", '<span class="sbr-badge">' + un + " new</span>"); }
       var mr = menu.querySelector('[data-sbr-act="mail"]');
       if (mr && window.SMD_MAIL && SMD_MAIL.checkUnread) SMD_MAIL.checkUnread().then(function (n) { if (n && mr.isConnected) mr.insertAdjacentHTML("beforeend", '<span class="sbr-badge">' + n + "</span>"); });
     } catch (e) {}
@@ -803,7 +830,11 @@
       var r = t.closest("[data-sbr-act]");
       if (r) {
         var a = r.getAttribute("data-sbr-act");
-        if (a === "settings") { closeSB(); setTimeout(openSettingsPage, 60); return; }
+        if (a === "settings") {
+          // The drawer goes at once, then Settings slides in solid: no fading drawer showing through it.
+          if (v2On()) { closeSBNow(); openSettingsPage(); } else { closeSB(); setTimeout(openSettingsPage, 60); }
+          return;
+        }
         closeSB(); setTimeout(function () { try { ACT[a] && ACT[a](); } catch (x) {} }, 60);
       }
     }, false);
@@ -1040,7 +1071,8 @@
      somewhere; all settings should be there"). Settings stays open underneath; whatever the row opens is raised
      above it, and the shared sheet (Profile, Appearance, Hospital requests) becomes a full-screen page that slides in
      from the right with "Settings" to go back. Closing it shows Settings exactly where it was. */
-  var PUSH = { profile: 1, invite: 1, account: 1, notifications: 1, appearance: 1, applewatch: 1, wearos: 1, offlinedb: 1, mail: 1, hospadmin: 1, aictl: 1, clinic: 1, workspace: 1 };
+  var PUSH = { profile: 1, invite: 1, account: 1, notifications: 1, notifprefs: 1, appearance: 1, applewatch: 1, wearos: 1, offlinedb: 1, mail: 1, hospadmin: 1, aictl: 1, clinic: 1, workspace: 1,
+    subscription: 1, aiusage: 1, ack: 1, disclaimer: 1, privacy: 1, terms: 1 };
   var CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var raised = [], pushWatch = null, sheetObs = null, cleanupT = null;
   function visibleFixed(n) {
@@ -1182,6 +1214,11 @@
     if (sh && sh.classList.contains("sbr-pushed") && sh.classList.contains("on")) return { el: sh, back: popSheet };
     var ex = document.getElementById("sbrExperimental");
     if (ex && ex.classList.contains("in")) return { el: ex, back: popExperimental };
+    // A Settings v2 drill-down page: the list under it moves back into place under the finger.
+    if (v2stack.length > 1 && document.getElementById("sbrSettings") && !document.querySelector("#sbrSettings .sv2-cf")) {
+      var pg = v2stack[v2stack.length - 1], dm = pg.previousElementSibling;
+      return { el: pg, under: v2stack[v2stack.length - 2], dim: dm && dm.classList.contains("sv2-dim") ? dm : null, back: v2pop };
+    }
     return null;
   }
   function edgeSwipe() {
@@ -1189,13 +1226,13 @@
     var g = null;
     function setT(el, v) { if (v == null) { el.style.removeProperty("transform"); el.style.removeProperty("transition"); } else { el.style.setProperty("transform", v, "important"); el.style.setProperty("transition", "none", "important"); } }
     function frame(p) {
-      var w = innerWidth, set = document.getElementById("sbrSettings"), d = document.getElementById("sbrDim");
+      var w = innerWidth, set = g.top.under || document.getElementById("sbrSettings"), d = g.top.under ? g.top.dim : document.getElementById("sbrDim");
       setT(g.top.el, "translateX(" + Math.round(p * w) + "px)");
       if (set) setT(set, "translateX(" + (-30 * (1 - p)).toFixed(2) + "%)");
       if (d) { d.style.setProperty("opacity", String(1 - p), "important"); d.style.setProperty("transition", "none", "important"); }
     }
     function release(done) {
-      var t = g.top, set = document.getElementById("sbrSettings"), d = document.getElementById("sbrDim");
+      var t = g.top, set = t.under || document.getElementById("sbrSettings"), d = t.under ? t.dim : document.getElementById("sbrDim");
       [t.el, set, d].forEach(function (el) { if (el) { el.style.removeProperty("transition"); } });
       // Let the class transitions run from where the finger left them.
       requestAnimationFrame(function () {
@@ -1268,6 +1305,7 @@
     try { var hs = document.getElementById("hvSheet"); if (hs) hs.removeAttribute("data-own-motion"); } catch (e) {}
     var ov = document.getElementById("sbrSettings");
     if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    v2stack = [];
     document.body.classList.remove("sbr-set-open");
     if (ov) {
       var target = settingsOpener;
@@ -1277,6 +1315,7 @@
   }
 
   function openSettingsPage() {
+    if (v2On()) return openSettingsV2();
     injectCSS();
     closeSettingsPage();
     settingsOpener = document.activeElement;
@@ -1388,6 +1427,453 @@
       }
     }, false);
   }
+  /* ---- Settings v2 (owner 2026-12-16: "Fix settings page and sidebar. Keep apple design like structure for
+     settings"). iOS Settings: grouped inset lists, each area a drill-down page with its own opaque nav bar,
+     one row style (tile, title, value, chevron or switch), values on the right, search sticky at the top.
+     Clinical-safety switches sit in their own marked group and ask before turning off. Admin is one row,
+     shown only to an owner account. Styles: settings-v2.css. smd_settings_v2 = "0" restores the old page. ---- */
+  function v2On() { try { return localStorage.getItem("smd_settings_v2") !== "0"; } catch (e) { return true; } }
+  var CHEV_R = '<span class="sv2-chev" aria-hidden="true"><svg viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var V2T = { red: "#ff3b30", blue: "#007aff", grey: "#8e8e93", green: "#34c759", orange: "#ff9500", purple: "#5856d6", indigo: "#5e5ce6", teal: "#30b0c7", pink: "#ff2d55", ink: "#636366", risk: "#d70015", amber: "#ff9f0a" };
+  var V2RISK = {
+    safety: { t: "Turn off the organ-safety overlay?", b: "Kidney, liver and QT warnings will stop showing on drug advice until you turn it back on." },
+    ghis: { t: "Turn off ward sync?", b: "Live ward labs and radiology will stop updating on this phone until you turn it back on." },
+    clinic: { t: "Turn off My Clinic?", b: "My Clinic will be hidden until you turn it back on." }
+  };
+  // Plain, sentence-case wording for the rows. The switches keep their ids, keys and what they do.
+  var V2TG = {
+    safety: { title: "Organ-safety overlay", sub: "Kidney, liver and QT warnings on drug advice", icon: "shield" },
+    ghis: { title: "Ward sync (GHIS)", sub: "Live ward labs and radiology", icon: "refresh" },
+    clinic: { title: "My Clinic", sub: "Your own clinic records, kept on this phone", icon: "steth" },
+    reason: { title: "Reasoning v2", sub: "Live differential while you work", icon: "interact" },
+    ai: { title: "Ask MaiK", sub: "Medical AI assistant", icon: "spark" },
+    swipeback: { title: "Swipe from the left edge", sub: "Goes back, or opens the menu on Home", icon: "lines" }
+  };
+  function advT(id) { for (var i = 0; i < ADV_TOGGLES.length; i++) if (ADV_TOGGLES[i].id === id) return ADV_TOGGLES[i]; return null; }
+  function v2esc(s) { return subEsc(s); }
+  function v2tile(icon, color) { return '<span class="sv2-tile" style="--tile:' + color + '" aria-hidden="true">' + svg(icon) + "</span>"; }
+  function v2row(o) {
+    var a = o.go ? ' data-sv2-go="' + o.go + '"' : (o.act ? ' data-sbr-act="' + o.act + '"' : "");
+    var tag = o.stat ? "div" : "button";
+    return "<" + tag + (o.stat ? "" : ' type="button"') + ' class="sv2-row' + (o.stat ? " sv2-static" : "") + (o.cls ? " " + o.cls : "") + '"' + a + (o.id ? ' id="' + o.id + '"' : "") + (o.attrs || "") + ">" +
+      v2tile(o.icon, o.color) +
+      '<span class="sv2-text"><span class="sv2-title">' + o.title + "</span>" + (o.sub ? '<span class="sv2-sub">' + o.sub + "</span>" : "") + "</span>" +
+      (o.badge ? '<span class="sv2-badge' + (o.badgeCls ? " " + o.badgeCls : "") + '">' + o.badge + "</span>" : "") +
+      '<span class="sv2-val' + (o.valCls ? " " + o.valCls : "") + '"' + (o.valKey ? ' data-sv2-val="' + o.valKey + '"' : "") + ">" + (o.val || "") + "</span>" +
+      (o.stat ? "" : CHEV_R) + "</" + tag + ">";
+  }
+  function v2toggle(t, color, extraCls) {
+    var w = V2TG[t.id] || {}, on = flag(t.key, t.def), title = w.title || t.title, sub = w.sub || t.sub;
+    var off = !on && V2RISK[t.id];
+    return '<div class="sv2-row sv2-tgrow' + (off ? " is-off" : "") + (extraCls ? " " + extraCls : "") + '" data-sv2-key="' + t.id + '">' + v2tile(w.icon || "sliders", color) +
+      '<span class="sv2-text"><span class="sv2-title">' + title + '</span><span class="sv2-sub" data-sv2-sub="' + t.id + '">' + (off ? "Off. " + sub : sub) + "</span></span>" +
+      '<button type="button" class="sbr-sw' + (on ? " on" : "") + '" data-sbr-tg="' + t.id + '" data-sbr-key="' + t.key + '" role="switch" aria-checked="' + on + '" aria-label="' + title + '"><span></span></button></div>';
+  }
+  function v2group(head, rows, foot, cls) {
+    if (!rows) return "";
+    return '<section class="sv2-group' + (cls ? " " + cls : "") + '">' + (head ? '<h3 class="sv2-gh">' + head + "</h3>" : "") +
+      '<div class="sv2-card">' + rows + "</div>" + (foot ? '<p class="sv2-foot">' + foot + "</p>" : "") + "</section>";
+  }
+  function v2detail(html) { return html ? '<section class="sv2-group"><div class="sv2-card"><div class="settings-detail">' + html + "</div></div></section>" : ""; }
+  function v2nav(title, root) {
+    return '<header class="sv2-head"><div class="sv2-nav">' +
+      (root
+        ? '<button type="button" class="sbr-round-back" data-sset="close" aria-label="Back">' + CHEV_L + "</button>"
+        : '<button type="button" class="sbr-round-back" data-sv2-back="1" aria-label="Back to Settings">' + CHEV_L + "</button>") +
+      '<h2 class="sv2-nav-t">' + title + "</h2></div>" +
+      (root ? '<label class="sv2-search"><span class="sbr-vh">Search settings</span><input type="search" data-sv2-q placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search settings"></label>' : "") +
+      "</header>";
+  }
+
+  // ---- What each row shows on the right ----
+  function v2user() { try { return (window.SMD_AUTH && SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
+  function v2themeName() {
+    var id = "classic";
+    try { var d = JSON.parse(localStorage.getItem("smd_display_v1") || "{}"); if (d && d.theme) id = d.theme; } catch (e) {}
+    var names = { classic: "Classic", blue: "Clinical Blue", ocean: "Ocean", tiranga: "Tiranga", amber: "Warm Amber", slate: "Slate", contrast: "High-Contrast" };
+    return names[id] || "";
+  }
+  function v2safetyVal() {
+    var n = 0; ["safety", "ghis", "clinic"].forEach(function (id) { var t = advT(id); if (t && !flag(t.key, t.def)) n++; });
+    return n ? { t: n + " off", warn: true } : { t: "All on", warn: false };
+  }
+  function v2version() {
+    try { if (window.SMD_OTA && SMD_OTA.versionLabel) return SMD_OTA.versionLabel(); } catch (e) {}
+    return "";
+  }
+  function v2ago(ms) {
+    var s = Math.max(0, (Date.now() - ms) / 1000);
+    if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    return Math.floor(s / 86400) + " d ago";
+  }
+  function v2setVal(ov, key, text, warn) {
+    [].forEach.call(ov.querySelectorAll('[data-sv2-val="' + key + '"]'), function (el) { el.textContent = text || ""; el.classList.toggle("warn", !!warn); });
+  }
+  function v2fillValues(ov) {
+    var sv = v2safetyVal(); v2setVal(ov, "safety", sv.t, sv.warn);
+    v2setVal(ov, "appearance", v2themeName());
+    try {
+      if (window.SMD_pushDiagnostics) SMD_pushDiagnostics().then(function (d) {
+        if (!d || !d.native) return;
+        var p = d.permission, t = p === "granted" ? "On" : p === "denied" ? "Off" : (p === "prompt" || p === "prompt-with-rationale") ? "Not set up" : "";
+        v2setVal(ov, "notifications", t);
+        var foot = ov.querySelector("[data-sv2-notif-foot]");
+        if (foot) { foot.hidden = p !== "denied"; }
+      }, function () {});
+    } catch (e) {}
+    try {
+      if (watchPlat() === "ios" && window.SMD_APPLE_WATCH && SMD_APPLE_WATCH.status) {
+        SMD_APPLE_WATCH.status().then(function (st) {
+          var lbl = SMD_APPLE_WATCH.connLabel ? SMD_APPLE_WATCH.connLabel(st).text : "";
+          lbl = String(lbl || "").replace(/^Paired\s*—\s*app not installed$/, "App not installed");
+          v2setVal(ov, "watch", lbl);
+          var ls = SMD_APPLE_WATCH.lastSync ? SMD_APPLE_WATCH.lastSync() : 0, sub = ov.querySelector("[data-sv2-watch-sub]");
+          if (sub) { sub.textContent = ls ? "Last sync " + v2ago(ls) : ""; sub.hidden = !ls; }
+        }, function () {});
+      }
+    } catch (e) {}
+  }
+
+  // ---- Root list ----
+  function v2profileHTML() {
+    var u = v2user(), name = "", mail = "";
+    try { if (u) { name = u.displayName || ""; mail = u.email || ""; } } catch (e) {}
+    var init = (name || mail || "?").replace(/^\s+/, "").charAt(0).toUpperCase() || "?";
+    var title = u ? (name || mail || "Your profile") : "Profile and sign in";
+    var sub = u ? (name && mail ? mail : "StewardMD ID and verification") : "Sign in to keep your profile and plan";
+    return '<section class="sv2-group"><div class="sv2-card"><button type="button" class="sv2-profile" data-sbr-act="profile" aria-label="Profile, ID and verification">' +
+      '<span class="sv2-avatar" aria-hidden="true">' + v2esc(init) + "</span>" +
+      '<span class="sv2-text"><span class="sv2-pname">' + v2esc(title) + '</span><span class="sv2-pmail">' + v2esc(sub) + "</span></span>" + CHEV_R + "</button></div></section>";
+  }
+  function v2hasVoice() { try { return !!((window.SMD_VOICE && SMD_VOICE.modelSettingsHTML) || (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice"))); } catch (e) { return false; } }
+  function v2rootHTML() {
+    var p = watchPlat(), watch = "";
+    if (p === "ios") watch = v2row({ act: "applewatch", icon: "watch", color: V2T.ink, title: "Apple Watch", valKey: "watch" }).replace('<span class="sv2-title">Apple Watch</span>', '<span class="sv2-title">Apple Watch</span><span class="sv2-sub" data-sv2-watch-sub hidden></span>');
+    else if (p === "android") watch = v2row({ act: "wearos", icon: "watch", color: V2T.ink, title: "Wear OS" });
+    var prefs =
+      v2row({ go: "notifications", icon: "bell", color: V2T.red, title: "Notifications", valKey: "notifications" }) +
+      v2row({ act: "appearance", icon: "sun", color: V2T.blue, title: "Appearance", valKey: "appearance", val: v2themeName() }) +
+      v2row({ go: "general", icon: "gear", color: V2T.grey, title: "General" }) + watch;
+    var sv = v2safetyVal();
+    var clinical =
+      v2row({ go: "safety", icon: "shield", color: V2T.risk, title: "Safety and clinical", valKey: "safety", val: sv.t, valCls: sv.warn ? "warn" : "" }) +
+      v2row({ act: "experimental", icon: "flask", color: V2T.purple, title: "Experimental features", badge: "Beta", badgeCls: "beta" });
+    var ai = "";
+    try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML) ai += v2row({ go: "maik", icon: "spark", color: V2T.indigo, title: "MaiK answers" }); } catch (e) {}
+    try { if (window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML) ai += v2row({ go: "image", icon: "atlas", color: V2T.teal, title: "Image engine" }); } catch (e) {}
+    if (v2hasVoice()) ai += v2row({ go: "voice", icon: "chat", color: V2T.orange, title: "Voice models" });
+    var acct =
+      (autopayFlagOn() ? v2row({ go: "subscription", icon: "award", color: V2T.amber, title: "Subscription" }) : v2row({ act: "subscription", icon: "award", color: V2T.amber, title: "Subscription" })) +
+      v2row({ act: "aiusage", icon: "trend", color: V2T.teal, title: "AI usage" }) +
+      (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() ? v2row({ act: "invite", icon: "invite", color: V2T.green, title: "Invite colleagues" }) : "");
+    var sys =
+      ((function () { try { return window.SMD_OTA && SMD_OTA.available(); } catch (e) { return false; } })() ? v2row({ go: "update", icon: "refresh", color: V2T.grey, title: "Software update", val: v2version() }) : "") +
+      v2row({ go: "about", icon: "info", color: V2T.grey, title: "About and legal" });
+    var admin = isOwner() ? v2group("Admin", v2row({ go: "admin", icon: "lock", color: V2T.ink, title: "Admin tools" }), "Only owner accounts see this.") : "";
+    return v2profileHTML() + v2group("", prefs) + v2group("Clinical", clinical) + v2group("AI", ai) + v2group("Account", acct) + v2group("", sys) + admin;
+  }
+
+  // ---- Drill-down pages ----
+  var V2PAGES = {
+    notifications: function () {
+      return { title: "Notifications", html:
+        v2group("", v2row({ stat: true, icon: "bell", color: V2T.red, title: "Allowed on this phone", valKey: "notifications" }),
+          "Notifications are off in your phone's settings. Turn them on there to get alerts.", "") .replace('<p class="sv2-foot">', '<p class="sv2-foot" data-sv2-notif-foot hidden>') +
+        v2group("", v2row({ act: "notifprefs", icon: "sliders", color: V2T.grey, title: "Choose what you get" }) +
+          v2row({ act: "notifications", icon: "mail", color: V2T.blue, title: "Notification inbox" })) };
+    },
+    general: function () {
+      var rows = v2toggle({ id: "swipeback", key: "smd_swipe_back", def: true, title: "Swipe from the left edge", sub: "" }, V2T.grey);
+      try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML) rows += SMD_MAIK_BACKUP.settingsHTML(); } catch (e) {}
+      try {
+        if (window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML && SMD_WA_SHARE.settingsHTML()) rows += SMD_WA_SHARE.settingsHTML();
+        else if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("rx") && !SMD_LAZY_BOOT.loaded("rx")) rows += '<div id="sbrLazyWashareSlot"></div>';
+      } catch (e) {}
+      var dg = "";
+      try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML) { var h = SMD_DIGEST_UI.settingsHTML(); if (h) dg = '<section class="sv2-group"><h3 class="sv2-gh">Daily digest</h3><div class="sv2-card" data-digest-card>' + h + "</div></section>"; } } catch (e) {}
+      return { title: "General", html: v2group("", rows) + dg, wire: function (pg) {
+        try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(pg); } catch (e) {}
+        try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.wireSettings) SMD_DIGEST_UI.wireSettings(pg); } catch (e) {}
+        try { if (window.SMD_WA_SHARE && SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(pg); } catch (e) {}
+        try {
+          if (pg.querySelector("#sbrLazyWashareSlot")) SMD_LAZY_BOOT.load("rx").then(function () {
+            var slot = pg.querySelector("#sbrLazyWashareSlot"); if (!slot) return;
+            var h = window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML ? SMD_WA_SHARE.settingsHTML() : "";
+            if (h) { slot.outerHTML = h; if (SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(pg); } else slot.remove();
+          }, function () {});
+        } catch (e) {}
+      } };
+    },
+    safety: function () {
+      var risk = ["safety", "ghis", "clinic"].map(function (id) { return v2toggle(advT(id), V2T.risk); }).join("");
+      var tools = v2toggle(advT("reason"), V2T.purple) + v2toggle(advT("ai"), V2T.indigo);
+      try { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) tools += v2row({ act: "offlinedb", icon: "pills", color: V2T.blue, title: "Offline drug database", badge: "Pro" }); } catch (e) {}
+      return { title: "Safety and clinical", html:
+        v2group("Clinical safety", risk, "These change the warnings and patient data you see. Turning one off asks you first.", "sv2-risk") +
+        v2group("Clinical tools", tools) };
+    },
+    maik: function () {
+      return { title: "MaiK answers", html: v2detail(window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML ? SMD_MAIK_ENGINE.settingsHTML() : ""),
+        wire: function (pg) { try { if (SMD_MAIK_ENGINE.wireSettings) SMD_MAIK_ENGINE.wireSettings(pg); } catch (e) {} } };
+    },
+    image: function () {
+      return { title: "Image engine", html: v2detail(window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML ? SMD_IMAGE_ENGINE.settingsHTML() : ""),
+        wire: function (pg) { try { if (SMD_IMAGE_ENGINE.wireSettings) SMD_IMAGE_ENGINE.wireSettings(pg); } catch (e) {} } };
+    },
+    voice: function () {
+      var ready = !!(window.SMD_VOICE && SMD_VOICE.modelSettingsHTML);
+      return { title: "Voice models", html: ready ? v2detail(SMD_VOICE.modelSettingsHTML()) : '<div id="sbrLazyVoiceSlot"><p class="sv2-empty">Loading voice models…</p></div>',
+        wire: function (pg) {
+          if (ready) { try { if (SMD_VOICE.wireModelSettings) SMD_VOICE.wireModelSettings(pg); } catch (e) {} return; }
+          try {
+            SMD_LAZY_BOOT.load("voice").then(function () {
+              var slot = pg.querySelector("#sbrLazyVoiceSlot");
+              if (slot && window.SMD_VOICE && SMD_VOICE.modelSettingsHTML) { slot.outerHTML = v2detail(SMD_VOICE.modelSettingsHTML()); if (SMD_VOICE.wireModelSettings) SMD_VOICE.wireModelSettings(pg); }
+            }, function () { var slot = pg.querySelector("#sbrLazyVoiceSlot"); if (slot) slot.innerHTML = '<p class="sv2-empty">Voice models could not load. Check your connection and try again.</p>'; });
+          } catch (e) {}
+        } };
+    },
+    subscription: function () {
+      var card = subSectionHTML().replace(/^<div class="sbr-sec"[^>]*>[^<]*<\/div>/, "");
+      return { title: "Subscription", html:
+        v2group("", v2row({ act: "subscription", icon: "award", color: V2T.amber, title: "Plans and billing" })) +
+        (card ? '<section class="sv2-group settings-group"><h3 class="sv2-gh">UPI AutoPay</h3><div class="sv2-card">' + card + "</div></section>" : ""),
+        wire: function () { try { wireSubSection(document.getElementById("sbrSettings")); } catch (e) {} } };
+    },
+    update: function () {
+      var on = false; try { on = !!SMD_OTA.isAuto(); } catch (e) {}
+      var ver = "", cur = null;
+      try { cur = SMD_OTA.currentVersion(); } catch (e) {}
+      try { ver = SMD_OTA.versionLabel ? SMD_OTA.versionLabel() : ""; } catch (e) {}
+      var verTxt = ver ? (ver + (cur ? " (bundle " + cur + ")" : " (built-in)")) : (cur ? String(cur) : "current");
+      return { title: "Software update", html:
+        v2group("", v2row({ stat: true, icon: "info", color: V2T.grey, title: "Version", val: v2esc(verTxt) }) +
+          '<div class="sv2-row sv2-tgrow">' + v2tile("download", V2T.blue) + '<span class="sv2-text"><span class="sv2-title">Automatic updates</span><span class="sv2-sub">Download new versions in the background</span></span>' +
+          '<button type="button" class="sbr-sw' + (on ? " on" : "") + '" data-ota-auto="1" role="switch" aria-checked="' + on + '" aria-label="Automatic updates"><span></span></button></div>') +
+        '<section class="sv2-group"><div class="sv2-card">' +
+          '<button type="button" class="sv2-row" id="otaCheck">' + v2tile("refresh", V2T.green) + '<span class="sv2-text"><span class="sv2-title">Check for updates</span></span>' + CHEV_R + "</button>" +
+          '<button type="button" class="sv2-row" id="otaInstall" style="display:none">' + v2tile("download", V2T.blue) + '<span class="sv2-text"><span class="sv2-title">Download and install</span></span>' + CHEV_R + "</button>" +
+        '</div><p class="sv2-foot" id="otaStatus">You are on version ' + v2esc(verTxt) + ".</p></section>" +
+        '<div id="otaProg" hidden></div>',
+        wire: function (pg) { try { wireOtaSection(pg); } catch (e) {} } };
+    },
+    about: function () {
+      return { title: "About and legal", html: v2group("",
+        v2row({ act: "ack", icon: "award", color: V2T.grey, title: "About and acknowledgements" }) +
+        v2row({ act: "disclaimer", icon: "shield", color: V2T.grey, title: "Medical disclaimer" }) +
+        v2row({ act: "privacy", icon: "lock", color: V2T.grey, title: "Privacy policy" }) +
+        v2row({ act: "terms", icon: "book", color: V2T.grey, title: "Terms of use" })) };
+    },
+    admin: function () {
+      if (!isOwner()) return null;
+      var rows = "";
+      try { if (window.SMD_moreAct) rows += v2row({ act: "aictl", icon: "lines", color: V2T.ink, title: "AI Control Center" }); } catch (e) {}
+      rows += v2row({ act: "hospadmin", icon: "shield", color: V2T.orange, title: "Hospital requests" });
+      try { if (window.SMD_MAIL && SMD_MAIL.enabled && SMD_MAIL.enabled()) rows += v2row({ act: "mail", icon: "mail", color: V2T.blue, title: "Mail" }); } catch (e) {}
+      return { title: "Admin tools", html: v2group("", rows, "Only owner accounts see this page. The server checks every admin action again.") };
+    }
+  };
+
+  // ---- Search: a static index so it finds settings on pages that are not built yet ----
+  function v2index() {
+    var L = [
+      { t: "Profile, ID and verification", k: "account name email sign out stewardmd id hospital", act: "profile", in: "Settings" },
+      { t: "Notifications", k: "alerts push inbox", go: "notifications", in: "Settings" },
+      { t: "Appearance", k: "theme dark mode font size display colour color text", act: "appearance", in: "Settings" },
+      { t: "Swipe from the left edge", k: "gesture back menu", go: "general", in: "General" },
+      { t: "Safety and clinical", k: "clinical", go: "safety", in: "Settings" },
+      { t: "Experimental features", k: "beta research access code", act: "experimental", in: "Settings" },
+      { t: "Subscription", k: "plan pro billing upi autopay", act: autopayFlagOn() ? null : "subscription", go: autopayFlagOn() ? "subscription" : null, in: "Account" },
+      { t: "AI usage", k: "tokens credits limit", act: "aiusage", in: "Account" },
+      { t: "About and legal", k: "acknowledgements disclaimer privacy terms", go: "about", in: "Settings" }
+    ];
+    if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML) L.push({ t: "Back up MaiK history", k: "backup conversations", go: "general", in: "General" });
+    if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML) L.push({ t: "Twice-daily digest", k: "morning rounds night duty reminder", go: "general", in: "General" });
+    if (window.SMD_WA_SHARE || (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("rx"))) L.push({ t: "WhatsApp footer signature", k: "share", go: "general", in: "General" });
+    var wp = watchPlat();
+    if (wp === "ios") L.push({ t: "Apple Watch", k: "watch wearable", act: "applewatch", in: "Settings" });
+    if (wp === "android") L.push({ t: "Wear OS", k: "watch wearable", act: "wearos", in: "Settings" });
+    ADV_TOGGLES.forEach(function (t) { var w = V2TG[t.id] || {}; L.push({ t: w.title || t.title, k: (t.sub || "") + " " + t.title, go: "safety", in: "Safety and clinical" }); });
+    if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) L.push({ t: "Offline drug database", k: "drugs pro", go: "safety", in: "Safety and clinical" });
+    EXP_TOGGLES.forEach(function (t) { L.push({ t: t.title, k: t.sub, act: "experimental", in: "Experimental features" }); });
+    if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML) L.push({ t: "MaiK answers", k: "maik cloud edge on-device knowledge base model", go: "maik", in: "AI" });
+    if (window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML) L.push({ t: "Image engine", k: "images pictures model", go: "image", in: "AI" });
+    if (v2hasVoice()) L.push({ t: "Voice models", k: "dictation scribe whisper speech read aloud", go: "voice", in: "AI" });
+    if (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()) L.push({ t: "Invite colleagues", k: "referral", act: "invite", in: "Account" });
+    try { if (window.SMD_OTA && SMD_OTA.available()) L.push({ t: "Software update", k: "ota version check automatic updates", go: "update", in: "Settings" }); } catch (e) {}
+    if (isOwner()) L.push({ t: "Admin tools", k: "ai control center hospital requests mail owner", go: "admin", in: "Admin" });
+    return L;
+  }
+  function v2search(ov, q) {
+    var res = ov.querySelector(".sv2-results"); if (!res) return;
+    q = String(q || "").trim().toLowerCase();
+    if (!q) { ov.removeAttribute("data-searching"); res.hidden = true; res.innerHTML = ""; return; }
+    ov.setAttribute("data-searching", "");
+    var words = q.split(/\s+/), hits = v2index().filter(function (e) {
+      var hay = (e.t + " " + (e.k || "") + " " + e.in).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    res.hidden = false;
+    res.innerHTML = hits.length
+      ? v2group("Results", hits.slice(0, 30).map(function (e, i) {
+          return '<button type="button" class="sv2-row" data-sv2-hit="' + i + '"><span class="sv2-text"><span class="sv2-title">' + v2esc(e.t) + '</span><span class="sv2-sub">' + v2esc(e.in) + "</span></span>" + CHEV_R + "</button>";
+        }).join(""))
+      : '<p class="sv2-empty" role="status">No settings match “' + v2esc(q) + "”.</p>";
+    res.__hits = hits;
+  }
+
+  // ---- Page stack ----
+  var v2stack = [];
+  function v2top() { return v2stack[v2stack.length - 1] || null; }
+  function v2onScroll(pg) {
+    var h = pg.querySelector(":scope > .sv2-head");
+    pg.addEventListener("scroll", function () { if (h) h.classList.toggle("is-scrolled", pg.scrollTop > 2); }, { passive: true });
+  }
+  function v2push(ov, id, opener) {
+    var def = V2PAGES[id] && V2PAGES[id](); if (!def) return null;
+    var prev = v2top();
+    var dim = document.createElement("div"); dim.className = "sv2-dim"; dim.setAttribute("aria-hidden", "true");
+    var pg = document.createElement("div"); pg.className = "sv2-page sv2-enter"; pg.setAttribute("data-sv2-page", id);
+    pg.setAttribute("role", "region"); pg.setAttribute("aria-label", def.title);
+    pg.innerHTML = v2nav(def.title, false) + '<div class="sv2-body">' + def.html + "</div>";
+    pg.__opener = opener || null;
+    var cf = ov.querySelector(".sv2-cf");
+    ov.insertBefore(dim, cf || null); ov.insertBefore(pg, cf || null);
+    v2stack.push(pg); v2onScroll(pg);
+    try { if (def.wire) def.wire(pg); } catch (e) {}
+    void pg.offsetWidth;
+    pg.classList.remove("sv2-enter"); dim.classList.add("on");
+    if (prev) { prev.classList.add("sv2-under"); prev.setAttribute("aria-hidden", "true"); }
+    var b = pg.querySelector("[data-sv2-back]"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+    return pg;
+  }
+  function v2pop() {
+    if (v2stack.length < 2) return;
+    var pg = v2stack.pop(), prev = v2top(), dim = pg.previousElementSibling;
+    pg.classList.add("sv2-enter");
+    if (dim && dim.classList.contains("sv2-dim")) dim.classList.remove("on"); else dim = null;
+    prev.classList.remove("sv2-under"); prev.removeAttribute("aria-hidden");
+    var ov = document.getElementById("sbrSettings"); if (ov) v2fillValues(ov);
+    setTimeout(function () { if (pg.parentNode) pg.parentNode.removeChild(pg); if (dim && dim.parentNode) dim.parentNode.removeChild(dim); }, 480);
+    var o = pg.__opener; if (o && o.isConnected) try { o.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function v2flash(pg, title) {
+    if (!pg) return;
+    var rows = pg.querySelectorAll(".sv2-row,.sbr-tg");
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].textContent || "").toLowerCase().indexOf(title.toLowerCase()) >= 0) {
+        var r = rows[i]; try { r.scrollIntoView({ block: "center" }); } catch (e) {}
+        r.classList.remove("sv2-flash"); void r.offsetWidth; r.classList.add("sv2-flash");
+        return;
+      }
+    }
+  }
+
+  // ---- Confirm before a clinical-safety switch goes off ----
+  function v2confirm(ov, id, onYes) {
+    var m = V2RISK[id]; if (!m) { onYes(); return; }
+    var old = ov.querySelector(".sv2-cf"); if (old) old.remove();
+    var back = document.activeElement;
+    var cf = document.createElement("div"); cf.className = "sv2-cf"; cf.setAttribute("role", "alertdialog"); cf.setAttribute("aria-modal", "true");
+    cf.setAttribute("aria-labelledby", "sv2cfT"); cf.setAttribute("aria-describedby", "sv2cfB");
+    cf.innerHTML = '<div class="sv2-cf-scrim"></div><div class="sv2-cf-box"><div class="sv2-cf-msg"><h4 id="sv2cfT">' + m.t + '</h4><p id="sv2cfB">' + m.b + "</p></div>" +
+      '<button type="button" class="sv2-cf-off">Turn off</button></div><button type="button" class="sv2-cf-cancel">Cancel</button>';
+    ov.appendChild(cf);
+    function done(yes) { cf.remove(); if (yes) onYes(); if (back && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} }
+    cf.querySelector(".sv2-cf-off").addEventListener("click", function (e) { e.stopPropagation(); done(true); });
+    cf.querySelector(".sv2-cf-cancel").addEventListener("click", function (e) { e.stopPropagation(); done(false); });
+    cf.querySelector(".sv2-cf-scrim").addEventListener("click", function (e) { e.stopPropagation(); done(false); });
+    try { cf.querySelector(".sv2-cf-cancel").focus({ preventScroll: true }); } catch (e) {}
+  }
+  function v2applyToggle(ov, sw, id, key, on) {
+    setToggle(id, key, on);
+    sw.classList.toggle("on", on); sw.setAttribute("aria-checked", on);
+    if (V2RISK[id]) {
+      var row = sw.closest(".sv2-row"), sub = row && row.querySelector("[data-sv2-sub]"), w = V2TG[id] || {};
+      if (row) row.classList.toggle("is-off", !on);
+      if (sub && w.sub) sub.textContent = on ? w.sub : "Off. " + w.sub;
+    }
+    v2fillValues(ov);
+  }
+
+  // Sidebar → Settings: the drawer goes at once (no fade while Settings comes in), so nothing shows through.
+  function closeSBNow() {
+    var els = [document.getElementById("sbDrawer"), document.getElementById("sbBackdrop")].filter(Boolean);
+    els.forEach(function (el) { el.style.setProperty("transition", "none", "important"); });
+    closeSB();
+    els.forEach(function (el) { void el.offsetWidth; });
+    setTimeout(function () { els.forEach(function (el) { el.style.removeProperty("transition"); }); }, 50);
+  }
+
+  function openSettingsV2() {
+    injectCSS();
+    closeSettingsPage();
+    settingsOpener = document.activeElement;
+    v2stack = [];
+    var ov = document.createElement("div"); ov.id = "sbrSettings"; ov.className = "sbr-set-ov sv2";
+    ov.setAttribute("data-settings-ui", "v2"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Settings");
+    var root = document.createElement("div"); root.className = "sv2-page sv2-root"; root.setAttribute("data-sv2-page", "root");
+    root.innerHTML = v2nav("Settings", true) + '<div class="sv2-body"><div class="sv2-results" hidden aria-live="polite"></div><div class="sv2-groups">' + v2rootHTML() + "</div></div>";
+    ov.appendChild(root); v2stack.push(root); v2onScroll(root);
+    document.body.appendChild(ov);
+    document.body.classList.add("sbr-set-open");
+    void ov.offsetWidth; ov.classList.add("sv2-in");
+    edgeSwipe();
+    v2fillValues(ov);
+    var closeBtn = root.querySelector("[data-sset=close]"); if (closeBtn) try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
+    var q = root.querySelector("[data-sv2-q]");
+    if (q) q.addEventListener("input", function () { root.scrollTop = 0; v2search(ov, q.value); });
+
+    ov.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (e.target && e.target.type === "search" && e.target.value) return;
+        e.preventDefault();
+        var cf = ov.querySelector(".sv2-cf"); if (cf) { cf.querySelector(".sv2-cf-cancel").click(); return; }
+        if (v2stack.length > 1) v2pop(); else closeSettingsPage();
+      } else if (e.key === "Tab") {
+        var scope = ov.querySelector(".sv2-cf") || v2top() || ov;
+        var f = [].filter.call(scope.querySelectorAll("button,input,select,summary,a[href],[tabindex='0']"), function (n) { return !n.disabled && n.getClientRects().length; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    ov.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest(".sv2-cf")) return;
+      if (t.closest("[data-sset=close]")) { closeSettingsPage(); return; }
+      if (t.closest("[data-sv2-back]")) { v2pop(); return; }
+      var hit = t.closest("[data-sv2-hit]");
+      if (hit) {
+        var res = ov.querySelector(".sv2-results"), entry = res && res.__hits && res.__hits[+hit.getAttribute("data-sv2-hit")];
+        if (!entry) return;
+        if (entry.go) { var pg = entry.go === "root" ? null : v2push(ov, entry.go, hit); setTimeout(function () { v2flash(pg, entry.t); }, 480); return; }
+        if (entry.act) { runAct(entry.act); }
+        return;
+      }
+      var go = t.closest("[data-sv2-go]");
+      if (go) { v2push(ov, go.getAttribute("data-sv2-go"), go); return; }
+      var sw = t.closest("[data-sbr-tg]");
+      if (sw) {
+        var id = sw.getAttribute("data-sbr-tg"), key = sw.getAttribute("data-sbr-key"), on = !sw.classList.contains("on");
+        if (!on && V2RISK[id]) { v2confirm(ov, id, function () { v2applyToggle(ov, sw, id, key, false); }); return; }
+        v2applyToggle(ov, sw, id, key, on);
+        return;
+      }
+      var r = t.closest("[data-sbr-act]");
+      if (r) runAct(r.getAttribute("data-sbr-act"));
+    }, false);
+
+    function runAct(a) {
+      if (a === "settings") return;
+      if (a === "experimental") { openExperimentalPage(); return; }
+      if (PUSH[a]) { pushFromSettings(a); return; }
+      closeSettingsPage();
+      setTimeout(function () { try { ACT[a] && ACT[a](); } catch (x) {} }, 60);
+    }
+  }
+
   try {
     if (typeof window !== "undefined") {
       window.SMD_openSettings = openSettingsPage;

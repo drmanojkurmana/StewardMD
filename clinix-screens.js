@@ -50,6 +50,7 @@
   function P() { try { return window.SMD_CLINIX_PROGRESS || null; } catch (e) { return null; } }
   // The daily habit (clinix-habit.js): Today card, study plan, spaced review. Optional: absent, every call site no-ops.
   function HB() { try { return window.SMD_CLINIX_HABIT || null; } catch (e) { return null; } }
+  function SND() { try { return window.SMD_CLINIX_SOUNDS || null; } catch (e) { return null; } }
   function flag(k) { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool(k)); } catch (e) { return false; } }
   var redrawData = null, redrawPromise = null;
   function redrawFigsOn() {
@@ -78,7 +79,7 @@
     if (!redrawData || !redrawData[b] || !redrawData.figures || !key) return [];
     var ids = redrawData[b][key];
     if (!ids || !ids.length) return [];
-    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 2);
+    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 6);
   }
   function redrawSrcUrl(raw) {
     var s = String(raw || "");
@@ -93,12 +94,15 @@
       var u = redrawSrcUrl(f.s), ar = Number(f.ar);
       var st = (ar > 0 && isFinite(ar)) ? ' style="--cx-ar:' + ar.toFixed(4) + '"' : "";
       var attrs = (window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var capHtml = (window.KBFigure && KBFigure.redrawCaptionHtml)
+        ? KBFigure.redrawCaptionHtml(f, { captionClass: "cx-media-cap", creditClass: "cx-media-cr", extraHtml: '<span class="cx-media-src">Tap to enlarge</span>' })
+        : ('<figcaption class="smd-rfig-cap cx-media-cap"><b class="smd-rfig-t">' + esc(f.t) + "</b>" +
+          (f.c ? '<span class="smd-rfig-leg">' + esc(f.c) + "</span>" : "") +
+          '<span class="smd-rfig-cr cx-media-cr">Credits: StewardMD Original</span><span class="cx-media-src">Tap to enlarge</span></figcaption>');
       return '<figure class="cx-media cx-redraw-fig">' +
         '<button type="button" class="cx-redraw-btn" data-act="cx-rfig" data-rf-key="' + esc(key) + '" data-rf-bucket="' + esc(b) + '" data-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
         '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
-        '<figcaption class="cx-media-cap"><b>' + esc(f.t) + "</b>" +
-        (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-        '<span class="cx-media-src">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+        capHtml + "</figure>";
     }).join("") + "</div>";
   }
   function wireRedrawSlot(host, key, bucket) {
@@ -389,6 +393,14 @@
       row("cx-chief", "military_tech", "Chief's ward round", "A strict professor's viva under exam pressure") +
       row("cx-spotter", "timer", "Spotter arena", "Name what you see, 60 seconds a round") +
       "</div></section>";
+    // Heart and lung sounds courses (clinix-sounds.js): the owner's recorded lessons, each behind its own flag.
+    var snd = SND(), hsOn = !!(snd && snd.on("heart")), rsOn = !!(snd && snd.on("lung"));
+    if (hsOn || rsOn) {
+      html += '<section class="cx-sec"><div class="cx-sec-h">Learn to listen</div><div class="cx-rows">' +
+        (hsOn ? row("cx-hs", "cardiology", "Heart sounds", sndSub("heart", "Murmurs and extra sounds, explained then heard")) : "") +
+        (rsOn ? row("cx-rs", "pulmonology", "Lung sounds", sndSub("lung", "Breath sounds, wheeze, crackles and more")) : "") +
+        "</div></section>";
+    }
     html += '<section class="cx-sec"><div class="cx-sec-h">Tools to explore</div><div class="cx-rows">' +
       row("cx-abg", "science", "ABG simulator", "Winter's formula, anion gap and mixed disorders") +
       row("cx-soundlab", "hearing", "Auscultation sound lab", "Heart and lung sounds to listen and compare") +
@@ -3974,6 +3986,35 @@
     hplan: function (h) { if (HB()) HB().renderPlan(h, habitCtx()); else h.innerHTML = header("Study plan"); },
     hsetup: function (h) { if (HB()) HB().renderSetup(h, habitCtx()); else h.innerHTML = header("Study plan"); }
   };
+  // Heart sounds (hs, hsl, hsd, hsc, hsg) and Lung sounds (rs, ...): clinix-sounds.js draws them.
+  ["hs", "hsl", "hsd", "hsc", "hsg", "rs", "rsl", "rsd", "rsc", "rsg"].forEach(function (k) {
+    SCREENS[k] = function (h) { if (SND()) SND().render(k, h, sndCtx()); else h.innerHTML = header(k.charAt(0) === "h" ? "Heart sounds" : "Lung sounds"); };
+  });
+
+  /* What clinix-sounds.js may use from the screens. */
+  function sndCtx() {
+    return {
+      ic: ic, esc: esc, header: header, row: row, go: go, back: back, repaint: repaint, toast: toast, haptic: haptic, celebrate: celebrate,
+      top: function () { return state.stack[state.stack.length - 1] || "home"; },
+      // Back to a screen already on the stack (the course home), else open it.
+      toScreen: function (key) {
+        var i = state.stack.lastIndexOf(key);
+        if (i < 0) return go(key);
+        stopAudio(); state.stack.length = i + 1; show(key);
+      },
+      note: function (kind) { habitNote(kind, null); },
+      prepOn: function () { try { var B = window.SMD_CX_BRIDGE; return !!(B && B.on && B.on() && B.openPrep); } catch (e) { return false; } },
+      openPrep: function (id) { try { var B = window.SMD_CX_BRIDGE; return !!(B && B.openPrep(id)); } catch (e) { return false; } }
+    };
+  }
+  // A course row's second line: where the student is, once they have started.
+  function sndSub(cid, dflt) {
+    try {
+      var st = SND().store(cid), n = 0, k;
+      for (k in st.done) if (st.done[k]) n++;
+      return n ? n + (n === 1 ? " lesson done" : " lessons done") + ", listen and test your ear" : dflt;
+    } catch (e) { return dflt; }
+  }
 
   /* What clinix-habit.js may use from the screens. */
   function habitCtx() {
@@ -4125,6 +4166,7 @@
 
   function stopAudio() {
     state.audioKind = null;
+    try { if (SND()) SND().stop(); } catch (e) {}
     try { if (window.SMD_CLINIX_AUDIO) SMD_CLINIX_AUDIO.stopAll(); } catch (e) {}
   }
   function playAudio(kind) {
@@ -4708,7 +4750,7 @@
         if (window.PREP_VIEWER && PREP_VIEWER.open) {
           var im = t.querySelector ? t.querySelector("img") : null;
           var rs = (im && im.currentSrc) || (im && im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src").charAt(0) !== "#" ? im.getAttribute("src") : "") || redrawSrcUrl(ritem.s);
-          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, from: t });
+          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, legend: ritem.c || ritem.t, isRedraw: true, from: t });
         }
         return;
       }
@@ -5087,6 +5129,7 @@
       }
       case "cx-chief-retry": openChief(); return;
       case "cx-soundlab": haptic("tap"); openSoundLab(); return;
+      case "cx-hs": case "cx-rs": haptic("tap"); if (SND()) SND().open(act === "cx-hs" ? "heart" : "lung", sndCtx()); return;
       case "cx-practicals":
         haptic("tap");
         if (PRACTICALS()) PRACTICALS().setSubject(null);
@@ -5099,6 +5142,7 @@
         return;
       default: {
         if (act.indexOf("cx-h-") === 0 && HB() && HB().act(act, t, habitCtx())) return;
+        if (act.indexOf("cx-snd-") === 0 && SND() && SND().act(act, t, sndCtx())) return;
         var Prac = PRACTICALS();
         if (Prac && act.indexOf("cx-prac-") === 0) {
           if (Prac.handleAction(act, t, state, {
@@ -5222,7 +5266,7 @@
   }
 
   /* Progress is per person and must not survive into the next account on this device. */
-  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} try { if (HB()) HB().wipe(); } catch (e) {} }
+  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} try { if (HB()) HB().wipe(); } catch (e) {} try { if (SND()) SND().wipe(); } catch (e) {} }
   var _signoutWired = false;
   function wireSignout() {
     if (_signoutWired || typeof window === "undefined") return;
