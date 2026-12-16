@@ -24,3 +24,17 @@ test("My Cases and Drug Interactions top bars are solid in every glass appearanc
   assert.match(rule, /background: var\(--panel, #ffffff\) !important/);
   assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia1"/, "cache token bumped so the phone loads the new file");
 });
+
+test("Neonatal: text on the teal accent stays readable in dark mode (was white on light teal, 2.45:1)", () => {
+  const js = read("neo-hub.js");
+  assert.match(js, /body\.dark #neoHub,body\.v3-dark #neoHub\{[^}]*--nh-on-acc:#06211e/);
+  assert.match(js, /#neoHub \.nh-btn\.pri\{background:var\(--nh-acc\);color:var\(--nh-on-acc,#fff\)\}/);
+  assert.match(js, /\.nh-beta\{[^}]*color:var\(--nh-on-acc,#fff\)/);
+  assert.ok(!/background:var\(--nh-acc\)[^}]*color:#fff\}/.test(js) && !/color:#fff;background:var\(--nh-acc\)/.test(js), "no fixed white text on the accent");
+  const flags = read("neo-flags.js"), ver = flags.match(/var VER = "([^"]+)"/)[1];
+  assert.ok(read("index.html").includes("neo-flags.js?v=" + ver + '"'), "neo-flags token matches VER");
+});
+
+test("OPD Queue: the Personal clinic button keeps white text on its dark green (was 1.79:1 in dark mode)", () => {
+  assert.match(read("queue.js"), /data-q-act="typeclinic" style="margin-top:10px;background:#0b5c56;color:#fff"/);
+});

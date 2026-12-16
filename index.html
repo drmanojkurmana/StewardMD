@@ -2580,7 +2580,7 @@ window.openExternal = function (u) {
 <!-- Neonatal layer (neo-*.js): master flag smd_neo, DEFAULT ON under a Beta label (owner 2026-10-01); off: Settings > Experimental Features, ?neo=0.
      neo-flags.js loads the rest only when the flag is on. Data: data/neo/*.json (quoted sources,
      ai_drafted). vault/modules/Neonatal.md -->
-<script src="/neo-flags.js?v=neo3-pm1-iso1-ui3-gir1-lic3-rdf6" defer></script>
+<script src="/neo-flags.js?v=neo3-pm1-iso1-ui3-gir1-lic3-rdf6-uia1" defer></script>
 <!-- Adult normal values (adult-ref.js): sourced adult lab reference ranges, data/ref/adult-ref-values.json,
      review pending. Search "Adult normal values"; MaiK value questions use it as evidence. -->
 <script>/* smd_lazy_boot: Adult normal values */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("adult_ref",["/adult-ref.js?v=aref3"]);</script>
@@ -2889,7 +2889,7 @@ window.openExternal = function (u) {
 <!-- Shared OPD patient check-in sheet (ABDM-ready). Used by queue.js AND the staff web console
      (opd.html), so the two registration forms can never drift apart. -->
 <link rel="stylesheet" href="/patient-register.css?v=preg3-abdm-fr1-find1">
-<script>/* smd_lazy_boot: OPD Queue + Patient Check-in scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("queue",["/patient-register.js?v=preg9-sid1-sid1-off2-pm1-nfcios1-find1-hap1","/opd-pulse-model.js?v=2","/opd-offline-desk.js?v=3","/opd-live.js?v=1","/queue.js?v=fdesk4-pulse1-profilex1-sid1-phi1-fu1-prio1-off2-live1-pm1-la1-find1-q2d-wa1-p1clinic1-lb1-hap1"]);</script>
+<script>/* smd_lazy_boot: OPD Queue + Patient Check-in scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("queue",["/patient-register.js?v=preg9-sid1-sid1-off2-pm1-nfcios1-find1-hap1","/opd-pulse-model.js?v=2","/opd-offline-desk.js?v=3","/opd-live.js?v=1","/queue.js?v=fdesk4-pulse1-profilex1-sid1-phi1-fu1-prio1-off2-live1-pm1-la1-find1-q2d-wa1-p1clinic1-lb1-hap1-uia1"]);</script>
 <!-- Unified NFC bridge (native Capacitor NfcPlugin + Web NFC). The file-tag tap listener below
      (smdNfcBoot) routes a tapped folder to the patient's full chart, or offers to write a UHID
      to a blank tag. No-op on browsers without NFC. -->
