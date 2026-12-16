@@ -195,13 +195,13 @@ try {
     await mouse("mouseMoved", await at(".smd-ld-st", fx, fy)); await film(4, 70);
   }
   await mouse("mouseMoved", await at(".smd-ld-st", 0.98, 0.5)); await sleep(260);
-  ok(await ev(`/translate\(1[0-9]/.test(document.querySelector(".smd-ld-ey .ir").style.transform)`), "eye: the iris follows the finger: " + JSON.stringify(await ev(`({ pe: __pe, t: document.querySelector(".smd-ld-ey .ir").style.transform })`)));
+  ok(await ev(`parseFloat(document.querySelector(".smd-ld-ey .ir").style.transform.split("(")[1]) >= 10`), "eye: the iris follows the finger: " + JSON.stringify(await ev(`({ pe: __pe, t: document.querySelector(".smd-ld-ey .ir").style.transform })`)));
 
   await open("scan"); await film(4);
   const top = await at(".smd-ld-sc", 0.5, 0.1);
   await mouse("mousePressed", top);
   for (let i = 1; i <= 8; i++) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
-  ok(await ev(`(() => { const b = document.querySelector(".smd-ld-sc"); return b.classList.contains("man") && /translateY\(\d{2}/.test(b.querySelector("u").style.transform); })()`), "scan: the line follows a drag down the body: " + JSON.stringify(await ev(`({ pe: __pe, c: document.querySelector(".smd-ld-sc").className, t: document.querySelector(".smd-ld-sc u").style.transform })`)));
+  ok(await ev(`(() => { const b = document.querySelector(".smd-ld-sc"); return b.classList.contains("man") && parseFloat(b.querySelector("u").style.transform.split("(")[1]) >= 40; })()`), "scan: the line follows a drag down the body: " + JSON.stringify(await ev(`({ pe: __pe, c: document.querySelector(".smd-ld-sc").className, t: document.querySelector(".smd-ld-sc u").style.transform })`)));
   for (let i = 7; i >= 3; i--) { await mouse("mouseMoved", { x: top.x, y: top.y + i * 14 }); await film(2, 50); }
   await mouse("mouseReleased", { x: top.x, y: top.y + 42 }); await film(6);
   ok(await ev(`window.__behind === 0`), "scan: dragging never reaches the screen behind");
