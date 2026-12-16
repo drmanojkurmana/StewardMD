@@ -626,6 +626,15 @@ test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap
   assert.ok(MM.markAt(st, lp.x, lp.y), 'a tap on the drawn lesion marks the finding');
   assert.equal(MM.markAt(st, -lp.x, -lp.y - 0.9), null, 'a tap far from it does not');
   // Frames stay near route-video size (no forced zoom).
+  {
+    // A bulb ulcer takes the -bulb clip when there is one; a gastric ulcer keeps the plain clip.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0)] }, 'f-IIb-bulb': { frames: [fr(1)] } } }, 'lx');
+    const seen = (at) => { const s2 = MM.newState('ogd-bleed', 1); s2.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'IIb', at, clock: 6, sizeMm: 12, hidden: false }]; s2.s = at - 1; const out = [];
+      RR.draw(new Proxy(fakeCtx().ctx, { get(t, k) { return k === 'drawImage' ? (im) => out.push(im.src) : t[k]; } }), s2, { now: 100, base: V.base(s2) }); return out.join(' '); };
+    assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'bulb ulcer shows the bulb clip');
+    assert.match(seen(58.5), /lx-f-IIb-00\.jpg/, 'antral ulcer shows the gastric clip');
+    V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
+  }
   for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.15 - 1e-6 && S <= R * 2.15 * 1.1 + 1e-6 && Number.isFinite(dx + dy));
   // A finding with no clip keeps the whole case drawn.
   const su = MM.newState('ogd-bleed', 2); su.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'Ia', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; su.s = 52;

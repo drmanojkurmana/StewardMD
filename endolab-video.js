@@ -77,7 +77,11 @@
       .then(function (d) { if (d && d.clips) LX = d; }, function () {})
       .then(function () { lxLoading = false; });
   }
-  function clipKey(f) { return f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null); }
+  // A duodenal ulcer (past the pylorus, 62.5 cm) uses its "-bulb" clip when one is loaded.
+  function clipKey(f) {
+    var k = f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null);
+    return k && f.kind === "ulcer" && f.at >= 62.5 && LX && LX.clips && LX.clips[k + "-bulb"] ? k + "-bulb" : k;
+  }
   function clipOf(f) {
     var k = clipKey(f), c = k && LX && LX.clips ? LX.clips[k] : null;
     return c && c.frames && c.frames.length ? c : null;
