@@ -136,22 +136,27 @@
     return M.twist(st);
   }
   function clock() { return G.performance && G.performance.now ? G.performance.now() : new Date().getTime(); }
-  // A clip with "loop" {n, fps, ux, uy, ur, s0, s1} plays lx-<key>-loop-NN.jpg in time (a live spurt), cut with the same
-  // far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). Until every
-  // loop frame has loaded, the still frames are shown.
+  // A clip with "loop" {n, fps, ux, uy, ur, lx, ly, s0, s1, seq?} plays lx-<key>-loop-NN.jpg in time (a live spurt), cut with the
+  // same far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). seq is the
+  // frame order of one cycle (default 0..n-1); neighbours cross-fade. Until every loop frame has loaded, the stills show.
   function drawLoop(ctx, st, f, ls, cx, cy, R) {
     var lp = ls.c.loop, key = clipKey(f) + "-loop", ok = true;
     for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false;
     if (!ok) return false;
-    var im = lxImg(key, Math.floor(clock() * lp.fps / 1000) % lp.n), W = im.naturalWidth;
+    var seq = lp.seq || null, len = seq ? seq.length : lp.n, ph = (clock() * lp.fps / 1000) % len, k0 = Math.floor(ph);
+    var im = lxImg(key, seq ? seq[k0] : k0), im2 = lxImg(key, seq ? seq[(k0 + 1) % len] : (k0 + 1) % len), fa = ph - k0, W = im.naturalWidth;
     var t = ls.n > 1 ? ls.u / (ls.n - 1) : 1, side = lp.s0 + (lp.s1 - lp.s0) * t, a = 0.5 + 0.35 * t;
-    var x0 = Math.max(0, Math.min(1 - side, 0.5 * (1 - a) + lp.ux * a - side / 2)), y0 = Math.max(0, Math.min(1 - side, 0.5 * (1 - a) + lp.uy * a - side / 2));
+    // same crop as the still frames (scripts: gem2lx), so the hand-over from stills is seamless
+    var x0 = 0.5 * (1 - a) + lp.ux * a - side / 2, y0 = 0.5 * (1 - a) + lp.uy * a - side / 2;
     var fr = { les: [(lp.ux - x0) / side, (lp.uy - y0) / side], r: lp.ur / side, lumen: false };
+    if (lp.lx != null) { var lu = (lp.lx - x0) / side, lv = (lp.ly - y0) / side; if (lu > 0.05 && lu < 0.95 && lv > 0.05 && lv < 0.95) { fr.lumen = true; fr.cx = lu; fr.cy = lv; } }
     var tqT = lesionAngle(fr, ls, st), prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
     var tq = st.vidRot = prev + dq * 0.18, q = placeLesion(fr, ls, tq, cx, cy, R);
     ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq);
-    ctx.drawImage(im, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
+    ctx.drawImage(im, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S);
+    if (im2 !== im && fa > 0.01) { ctx.globalAlpha = fa; ctx.drawImage(im2, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.globalAlpha = 1; }
+    ctx.restore();
     st.lxPt = { id: f.id, x: (q.x - cx) / R, y: (q.y - cy) / R, r: q.r / R };
     return true;
   }
