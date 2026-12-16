@@ -62,6 +62,9 @@
   function keepsOwn(el) {
     var PROG = "[role=progressbar],progress";
     if (el.closest(PROG) || el.querySelector(PROG)) return true;
+    // A block that holds a real picture, canvas or video (not a small icon) is that content with a note on it.
+    var own = el.querySelectorAll("canvas,video,img");
+    for (var j = 0; j < own.length; j++) if (own[j].getBoundingClientRect().width >= 120) return true;
     for (var n = el, k = 0; n && n !== document.body && k < 4; n = n.parentElement, k++) {
       if (getComputedStyle(n).position !== "absolute") continue;
       var par = n.parentElement, media = par ? par.querySelectorAll("canvas,video,img") : [];
