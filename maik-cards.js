@@ -139,6 +139,9 @@
    * "when do I refer" after pneumonia was answered about the kidney (100-chat test, 2026-12-17). */
   var ADDS = /^(?:(?:and|but|also|now|so|if|what if)\s+)*(?:(?:he|she|they)(?:'s|\s+(?:is|has|had|was|have))?\s+(?:also\s+|a\s+|known\s+|case of\s+|with\s+)*|(?:the\s+)?(?:patient|pt)\s+(?:also|is also|has also)\s+)/i;
   function adds(q) { q = String(q || "").trim(); return ADDS.test(q) && q.split(/\s+/).length <= 9; }
+  /* "Not very naive, in medical terms": HOW to explain the illness being discussed. The model words it again; a stored page cannot (owner 2026-12-17). */
+  var HOW = /\b(?:terms(?! of)|terminology|language|jargon|naive|simpl(?:y|er|e|ify)|layman|technical|rephrase|reword|rewrite|easier|english|hindi|telugu|tamil|kannada|malayalam|marathi|bengali|same (?:topic|thing|question)|i mean|i meant)\b/i;
+  function how(q) { q = String(q || "").trim(); return HOW.test(q) && q.split(/\s+/).length <= 14 && !named(q); }
   function disease(q) { var d = named(q); return d && adds(q) ? "" : d; }
   function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
@@ -175,7 +178,7 @@
     var ask = parse(question);
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
-      if (h.length && adds(question)) return null;   // the model weighs both illnesses
+      if (h.length && (adds(question) || how(question))) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
       if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
       if (!key) key = topic(h, continues);
@@ -205,7 +208,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -69,5 +69,10 @@ test("a second illness joins the case, and a disease with no summary still holds
     assert.equal(await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes), null);
     assert.equal(C.topic([{ q: "measles" }, { q: "pathogenesis" }], first), "measles");
     assert.equal(C.topic([{ q: "he has gout" }], first), "gout");
+    // the owner's alcohol withdrawal chat, 2026-12-17
+    for (const q of ["Not very naive in medical terms", "I mean explain in medicsl terms the same topic", "explain in hindi"]) {
+      assert.equal(C.how(q), true, q); assert.equal(await C.answer(q, [{ q: "gout" }], yes), null, q);
+    }
+    assert.equal(C.how("explain gout in simple terms"), false); assert.equal(C.how("treatment in terms of dose"), false);
   } finally { globalThis.fetch = was; }
 });

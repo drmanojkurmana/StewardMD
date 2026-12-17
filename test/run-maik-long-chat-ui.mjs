@@ -45,6 +45,15 @@ try {
   await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); try{localStorage.setItem("smd_druglink_ask","0")}catch(e){} return 1;`);
   await ev(`SMD_askMaik(""); return 1;`); await sleep(1200);
   await ev(`window.__pk=[]; SMD_AI.explainGrounded=function(p){__pk.push(p);return Promise.resolve({text:"Short answer about it.",engine:"cloud"})}; SMD_AI.explainGroundedStream=function(p){return SMD_AI.explainGrounded(p)}; SMD_MAIK_ENGINE.effective=function(){return "local"}; return 1;`);
+  // HOW to explain is a follow-up, on MaiK Cloud too: it defined the word "naive" instead (owner transcript 2026-12-17).
+  await ev(`window.__eff=SMD_MAIK_ENGINE.effective; SMD_MAIK_ENGINE.effective=function(){return "cloud"}; document.getElementById("maikNew").click(); return 1;`); await sleep(1200);
+  for (const [q, first] of [["Alcohol withdrawal explain simply", 1], ["Not very naive in medical terms"], ["I mean explain in medicsl terms the same topic"], ["treatment"]]) {
+    await ev(`window.__pk=[];document.getElementById("maikQ").value=${JSON.stringify(q)};document.getElementById("maikSend").click();return 1;`);
+    for (let i = 0; i < 80 && !(await ev(`return __pk.length&&!document.querySelector("#maikBody [data-mg]")?1:0;`)); i++) await sleep(250);
+    const p = JSON.parse(await ev(`var p=__pk[__pk.length-1]||{};return JSON.stringify({q:p.question||"",nt:!!p.newTopic,h:(p.history||[]).length});`));
+    ok(/alcohol withdrawal/i.test(p.q) && (first || (!p.nt && p.h > 0 && !/simply/.test(p.q))), `cloud: "${q}" is asked as: ${p.q} (history ${p.h}, new topic ${p.nt})`);
+  }
+  await ev(`SMD_MAIK_ENGINE.effective=window.__eff; return 1;`);
   // What the phone does with the package the chat screen builds: which topic it holds, and which card (if any) opens.
   const CHATS = [["Scrub typhus", ["pathogenesis", "etiology", "drug of choice", "duration?", "alternatives", "in pregnancy?", "treatment", "tell me in detail"], "scrub typhus"],
     ["Acute severe asthma in adult", ["dose of magnesium?", "he is not improving", "discharge criteria", "why steroids"], "asthma"],

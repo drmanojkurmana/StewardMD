@@ -760,6 +760,7 @@
   function shortAndNoDisease(q) {
     var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
     if (!K || !K.disease || K.disease(q) !== "") return false;
+    if (K.how && K.how(q)) return true;
     return LEANS.test(q) && String(q).trim().split(/\s+/).length <= 8 && !/\b(?:side|adverse) effects?\b|\binteractions?\b|\bmechanism\b|\bmoa\b/i.test(q);
   }
   /** The disease under discussion when the question itself does not name it: kept through any number of follow-ups (the prompt holds only the last
