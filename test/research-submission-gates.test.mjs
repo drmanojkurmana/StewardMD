@@ -844,9 +844,14 @@ test("v19 gates + HARD RULE 2: unverified_prospero_id_in_manuscript, unverified_
   assert.ok(guidedEval.red.length >= 1);
   for (const issue of guidedEval.red) {
     assert.ok(issue.guidance && issue.guidance.plainEnglishWhat && issue.guidance.plainEnglishWhy && issue.guidance.exactNextStep && issue.guidance.inAppHelp);
-    assert.ok(issue.guidance.walkthroughVideo && issue.guidance.walkthroughVideo.oembedVerified === true && issue.guidance.walkthroughVideo.url.startsWith("https://www.youtube.com/watch?v="));
+    if (issue.guidance.walkthroughVideo) {
+      assert.ok(issue.guidance.walkthroughVideo.oembedVerified === true && issue.guidance.walkthroughVideo.url.startsWith("https://www.youtube.com/watch?v="));
+    } else {
+      assert.ok(issue.guidance.walkthroughVideoNote);
+    }
   }
   const prospIssue = guidedEval.red.find((i) => /prospero|prospective/i.test(i.code));
+  assert.ok(prospIssue && prospIssue.guidance.walkthroughVideo && prospIssue.guidance.walkthroughVideo.oembedVerified === true);
   assert.ok(prospIssue && prospIssue.guidance.iDontHaveOnePath && Array.isArray(prospIssue.guidance.iDontHaveOnePath.steps) && prospIssue.guidance.prefilledFields.studyTitle === "BCG Systematic Review");
 });
 
@@ -908,4 +913,70 @@ test("v20 gates: bespoke_search_clause_detected, checkGuidanceQuality (generic_g
   assert.equal(prismaSplit.recordsFromRegisters, 1);
   assert.equal(prismaSplit.recordsIdentified, 3);
   assert.equal(prismaSplit.duplicatesRemoved, 1);
+});
+
+test("v21 gates: unresolved_template_variable, synthetic_screening_provenance, prisma_arm_double_count, unverified_sentinel_lock & video topic validation", () => {
+  const { computePrismaFromRecords } = require("../research-dataset-engine.js");
+  const tplIssues = gates.scanUnresolvedTemplateVariables([
+    "Clean title page",
+    "Discussion reports (${pSensRet}/${pSensTot}) and ${dp.recordsFromDatabases} with undefined / NaN and [object Object]."
+  ], { docType: "manuscript" });
+  assert.ok(tplIssues.some((e) => e.code === "unresolved_template_variable" && e.page === 2 && e.line === 1 && e.sample === "${pSensRet}"));
+  const gTpl = gates.buildGuidedRecovery(tplIssues[0], { studyType: "sr", title: "BCG SR" });
+  assert.equal(gTpl.walkthroughVideo, null);
+  assert.match(gTpl.plainEnglishWhat, /page 2.*line 1/i);
+
+  const syntheticRows = Array.from({ length: 6 }, (_, i) => ({
+    record_id: "R" + i,
+    reviewer1_timestamp: new Date(1700000000000 + i * 45000).toISOString(),
+    reviewer2_timestamp: new Date(1700000000000 + i * 45000 + 15000).toISOString()
+  }));
+  assert.ok(gates.checkScreeningProvenanceIntegrity(syntheticRows, null, "Screened").some((e) => e.code === "synthetic_screening_provenance"));
+  assert.ok(gates.checkScreeningProvenanceIntegrity([], { isFixtureScreening: true, timestampsBackfilled: false }, "All records were screened independently in duplicate with timestamped reviewer provenance.").some((e) => e.code === "synthetic_screening_provenance"));
+  assert.equal(gates.checkScreeningProvenanceIntegrity([
+    { record_id: "R1", reviewer1_timestamp: "", reviewer2_timestamp: "" }
+  ], { isFixtureScreening: true, timestampsBackfilled: false, screeningModeUsed: "single_reviewer_ai_assisted_triage_fixture" }, "Screened under disclosed single-reviewer automated triage fixture under PRISMA 2020 Item 8.").length, 0);
+
+  const pubmedOverlapExports = [
+    { database: "PubMed (MEDLINE)", sourceType: "database", fileName: "pm1.csv", fileSha256: "h1", records: [{ pmid: "1", title: "T1" }, { pmid: "2", title: "T2" }] },
+    { database: "PubMed (MEDLINE PICO-Only General Strategy)", sourceType: "database", fileName: "pm2.csv", fileSha256: "h2", records: [{ pmid: "2", title: "T2" }, { pmid: "3", title: "T3" }] },
+    { database: "ClinicalTrials.gov", sourceType: "register", fileName: "ct.csv", fileSha256: "h3", records: [{ nct_id: "NCT1", title: "Study 1" }] }
+  ];
+  const scr3 = [
+    { record_id: "r1", pmid: "1", consensus_stage: "included" },
+    { record_id: "r2", pmid: "2", consensus_stage: "excluded_title_abstract" },
+    { record_id: "r3", pmid: "3", consensus_stage: "excluded_title_abstract" },
+    { record_id: "ct1", nct_id: "NCT1", consensus_stage: "excluded_title_abstract" }
+  ];
+  const uPrisma = computePrismaFromRecords(pubmedOverlapExports, scr3);
+  assert.equal(uPrisma.rawDatabaseArmSum, 4);
+  assert.equal(uPrisma.recordsFromDatabases, 3);
+  assert.equal(uPrisma.recordsFromRegisters, 1);
+  assert.equal(uPrisma.recordsIdentified, 4);
+  assert.equal(uPrisma.duplicatesRemoved, 0);
+  assert.equal(gates.checkPrismaRecordDerivation(uPrisma, pubmedOverlapExports, scr3).length, 0);
+  const dblPrisma = Object.assign({}, uPrisma, { recordsIdentified: 5, recordsFromDatabases: 4, duplicatesRemoved: 1 });
+  assert.ok(gates.checkPrismaRecordDerivation(dblPrisma, pubmedOverlapExports, scr3).some((e) => e.code === "prisma_arm_double_count"));
+
+  assert.ok(gates.checkGuidanceQuality([
+    { code: "missing_real_authors", plainEnglishWhat: "Author names empty.", prefilledFields: {}, walkthroughVideo: gates.VERIFIED_WALKTHROUGH_VIDEOS.declarations },
+    { code: "missing_corresponding_email", plainEnglishWhat: "Email empty.", prefilledFields: {}, walkthroughVideo: gates.VERIFIED_WALKTHROUGH_VIDEOS.declarations },
+    { code: "cohort_balance_contradiction", plainEnglishWhat: "SMD mismatch.", prefilledFields: {}, walkthroughVideo: gates.VERIFIED_WALKTHROUGH_VIDEOS.dataset }
+  ]).filter((e) => e.code === "guidance_video_topic_mismatch").length === 3);
+
+  const realCtx21 = { studyType: "case", title: "DILI Case", authorsText: "Dr. M. Nair", institution: "St. John's", pico: { population: "Adults", intervention: "INH", comparator: "None", outcome: "DILI" } };
+  const cleanGuides21 = [
+    "missing_real_authors", "missing_corresponding_email", "demo_submission_blocked",
+    "cohort_balance_contradiction", "matched_requires_conditional",
+    "unresolved_template_variable", "synthetic_screening_provenance", "prisma_arm_double_count", "unverified_sentinel_lock"
+  ].map((c) => gates.buildGuidedRecovery({ code: c, message: "Flagged " + c }, realCtx21));
+  assert.equal(gates.checkGuidanceQuality(cleanGuides21).length, 0);
+
+  assert.ok(gates.checkSentinelLockEvidence("Tested against externally locked sentinels.", null, "2026-12-17T12:00:00Z").some((e) => e.code === "unverified_sentinel_lock"));
+  assert.ok(gates.checkSentinelLockEvidence("2/5 sensitivity against sentinels from Colditz 1994 and Mangtani 2014 locked pre-query.", null, "2026-12-17T12:00:00Z").some((e) => e.code === "unverified_sentinel_lock"));
+  assert.equal(gates.checkSentinelLockEvidence("Tested against externally locked sentinels.", {
+    lockedAt: "2026-12-17T11:55:00Z",
+    sentinelListSha256: "abc123",
+    sentinelList: ["18891458", "326347"]
+  }, "2026-12-17T12:00:00Z").length, 0);
 });

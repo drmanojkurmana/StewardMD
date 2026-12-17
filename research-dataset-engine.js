@@ -1188,35 +1188,114 @@
     };
   }
 
+  function canonicalPrismaSource(dbLabel, isRegister) {
+    var s = String(dbLabel || "").trim();
+    if (/pubmed|medline/i.test(s)) return "PubMed (MEDLINE)";
+    if (/openalex/i.test(s)) return "OpenAlex";
+    if (/clinicaltrials\.gov/i.test(s)) return "ClinicalTrials.gov";
+    if (/crossref/i.test(s)) return "Crossref";
+    if (/europe\s*pmc/i.test(s)) return "Europe PMC";
+    return s || (isRegister ? "Trials Register" : "Bibliographic Database");
+  }
+
+  function normPrismaTitle(t) {
+    return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
   function computePrismaFromRecords(searchExports, screeningRecords) {
     var exps = Array.isArray(searchExports) ? searchExports : [];
     var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
-    var recordsIdentified = 0;
-    var recordsFromDatabases = 0;
-    var recordsFromRegisters = 0;
+    var rawArmTotalIdentified = 0;
+    var rawDatabaseArmSum = 0;
+    var rawRegisterArmSum = 0;
     var byDatabase = [];
     var byRegister = [];
+    var canonBuckets = {};
+    var canonOrder = [];
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
-      var recCount = Array.isArray(ex.records) ? ex.records.length : 0;
+      var recs = Array.isArray(ex.records) ? ex.records : [];
+      var recCount = recs.length;
       var dbLabel = String(ex.database || ex.name || ("Database " + (ei + 1)));
       var isRegister = String(ex.sourceType || "").toLowerCase() === "register" || /clinicaltrials\.gov|ctri|isrctn|trials?\s*register/i.test(dbLabel);
-      recordsIdentified += recCount;
+      rawArmTotalIdentified += recCount;
       var entryObj = {
         database: dbLabel,
+        canonicalDatabase: canonicalPrismaSource(dbLabel, isRegister),
         sourceType: isRegister ? "register" : "database",
         fileName: String(ex.fileName || ""),
         fileSha256: String(ex.fileSha256 || ""),
         records: recCount
       };
       if (isRegister) {
-        recordsFromRegisters += recCount;
+        rawRegisterArmSum += recCount;
         byRegister.push(entryObj);
       } else {
-        recordsFromDatabases += recCount;
+        rawDatabaseArmSum += recCount;
         byDatabase.push(entryObj);
       }
+      var cKey = (isRegister ? "register::" : "database::") + entryObj.canonicalDatabase;
+      if (!canonBuckets[cKey]) {
+        canonBuckets[cKey] = {
+          database: entryObj.canonicalDatabase,
+          sourceType: entryObj.sourceType,
+          uniqueRecords: 0,
+          rawArmSum: 0,
+          withinDatabaseOverlap: 0,
+          arms: [],
+          seenPmid: {},
+          seenDoi: {},
+          seenNct: {},
+          seenTitle: {}
+        };
+        canonOrder.push(cKey);
+      }
+      var bkt = canonBuckets[cKey];
+      bkt.rawArmSum += recCount;
+      bkt.arms.push(entryObj.fileName || dbLabel);
+      for (var ri = 0; ri < recs.length; ri++) {
+        var r = recs[ri] || {};
+        var rp = r.pmid != null ? String(r.pmid).trim() : "";
+        var rd = r.doi != null ? String(r.doi).trim().toLowerCase() : "";
+        var rnct = (r.nct_id != null ? String(r.nct_id) : (r.nctId != null ? String(r.nctId) : "")).trim().toUpperCase();
+        var rt = normPrismaTitle(r.title);
+        if ((rp && bkt.seenPmid[rp]) || (rd && bkt.seenDoi[rd]) || (rnct && bkt.seenNct[rnct]) || (rt && bkt.seenTitle[rt])) {
+          continue;
+        }
+        if (rp) bkt.seenPmid[rp] = true;
+        if (rd) bkt.seenDoi[rd] = true;
+        if (rnct) bkt.seenNct[rnct] = true;
+        if (rt) bkt.seenTitle[rt] = true;
+        bkt.uniqueRecords++;
+      }
     }
+    var byCanonicalDatabase = [];
+    var byCanonicalRegister = [];
+    var databaseUnionRecords = 0;
+    var registerUnionRecords = 0;
+    for (var ci = 0; ci < canonOrder.length; ci++) {
+      var cb = canonBuckets[canonOrder[ci]];
+      cb.withinDatabaseOverlap = Math.max(0, cb.rawArmSum - cb.uniqueRecords);
+      var outCanon = {
+        database: cb.database,
+        sourceType: cb.sourceType,
+        uniqueRecords: cb.uniqueRecords,
+        rawArmSum: cb.rawArmSum,
+        withinDatabaseOverlap: cb.withinDatabaseOverlap,
+        arms: cb.arms
+      };
+      if (cb.sourceType === "register") {
+        registerUnionRecords += cb.uniqueRecords;
+        byCanonicalRegister.push(outCanon);
+      } else {
+        databaseUnionRecords += cb.uniqueRecords;
+        byCanonicalDatabase.push(outCanon);
+      }
+    }
+    var recordsFromDatabases = databaseUnionRecords;
+    var recordsFromRegisters = registerUnionRecords;
+    var recordsIdentified = recordsFromDatabases + recordsFromRegisters;
+    var withinDatabaseOverlapRemoved = Math.max(0, (rawDatabaseArmSum - recordsFromDatabases) + (rawRegisterArmSum - recordsFromRegisters));
     var recordsScreened = scr.length;
     var duplicatesRemoved = Math.max(0, recordsIdentified - recordsScreened);
     var recordsExcluded = 0;
@@ -1245,6 +1324,11 @@
       recordsFromDatabases: recordsFromDatabases,
       recordsFromRegisters: recordsFromRegisters,
       recordsFromOtherSources: recordsFromRegisters,
+      rawArmTotalIdentified: rawArmTotalIdentified,
+      rawDatabaseArmSum: rawDatabaseArmSum,
+      rawRegisterArmSum: rawRegisterArmSum,
+      withinDatabaseOverlapRemoved: withinDatabaseOverlapRemoved,
+      withinDatabaseOverlapDisclosed: true,
       duplicatesRemoved: duplicatesRemoved,
       recordsDuplicatesRemoved: duplicatesRemoved,
       recordsScreened: recordsScreened,
@@ -1256,6 +1340,8 @@
       studiesIncluded: studiesIncluded,
       byDatabase: byDatabase,
       byRegister: byRegister,
+      byCanonicalDatabase: byCanonicalDatabase,
+      byCanonicalRegister: byCanonicalRegister,
       exclusionBreakdown: exclusionBreakdown
     };
   }

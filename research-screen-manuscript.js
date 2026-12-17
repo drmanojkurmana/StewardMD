@@ -7936,6 +7936,8 @@
       prismaCounts: mObj.prismaCounts || ((mObj.searchExports && mObj.screeningRecords && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") ? SMD.datasetEngine.computePrismaFromRecords(mObj.searchExports, mObj.screeningRecords) : undefined),
       searchExports: mObj.searchExports,
       screeningRecords: mObj.screeningRecords,
+      screeningProvenance: mObj.screeningProvenance || null,
+      sentinelLock: mObj.sentinelLock || null,
       requirePrismaRecordDerivation: !isDemo && isSr,
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,

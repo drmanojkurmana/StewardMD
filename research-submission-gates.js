@@ -456,6 +456,13 @@
           }));
         }
         issues = issues.concat(scanManuscriptQaLanguage(fullText, { isThesisMode: !!o.isThesisMode }));
+        issues = issues.concat(scanUnresolvedTemplateVariables(Array.isArray(o.pdfPages) ? o.pdfPages : fullText, { docType: "manuscript", pages: Array.isArray(o.pdfPages) ? o.pdfPages : null }));
+        if (o.coverLetterText) {
+          issues = issues.concat(scanUnresolvedTemplateVariables(o.coverLetterText, { docType: "cover_letter" }));
+        }
+        if (o.checklistText) {
+          issues = issues.concat(scanUnresolvedTemplateVariables(o.checklistText, { docType: "checklist" }));
+        }
         if (o.datasetStats && Array.isArray(o.datasetStats.trials) && Array.isArray(o.references) && o.references.length) {
           issues = issues.concat(checkIdentifierConsistency(o.datasetStats.trials, o.references, fullText));
         }
@@ -473,11 +480,17 @@
             sentinelIdentifiers: o.sentinelIdentifiers || (o.srSearchLog && o.srSearchLog.sentinelIdentifiers) || null
           }));
         }
+        if (o.requireSearchExportIntegrity || o.sentinelLock !== undefined) {
+          issues = issues.concat(checkSentinelLockEvidence(fullText, o.sentinelLock || man.sentinelLock || null, o.executedAt || man.executedAt || ""));
+        }
         if (o.requireDocumentDepth || o.enforceDepthGate) {
           issues = issues.concat(checkDocumentDepth(o.studyType || (man && man.studyType) || (o.isThesisMode ? "thesis" : ""), (man && man.sections) || o.sections, Array.isArray(o.references) ? o.references.length : o.refCount));
         }
         if (o.requirePrismaRecordDerivation || o.prismaCounts !== undefined || o.searchExports !== undefined || o.screeningRecords !== undefined) {
           issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
+        }
+        if (o.requirePrismaRecordDerivation || o.screeningProvenance !== undefined) {
+          issues = issues.concat(checkScreeningProvenanceIntegrity(o.screeningRecords || man.screeningRecords, o.screeningProvenance || man.screeningProvenance || null, fullText));
         }
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkCohortBalanceConsistency(fullText, o.datasetStats || man.datasetStats));
@@ -816,6 +829,183 @@
     return issues;
   }
 
+  function scanUnresolvedTemplateVariables(textOrPages, opts) {
+    var issues = [];
+    var docType = typeof opts === "string" ? opts : ((opts && opts.docType) || "manuscript");
+    var docLabelMap = {
+      manuscript: "manuscript",
+      cover_letter: "cover letter",
+      checklist: "checklist",
+      caption: "caption",
+      declaration: "declaration"
+    };
+    var docLabel = docLabelMap[docType] || String(docType || "manuscript");
+    var pagesArr = Array.isArray(textOrPages)
+      ? textOrPages
+      : (opts && Array.isArray(opts.pages) ? opts.pages : null);
+    var blocks = pagesArr ? pagesArr : [String(textOrPages || "")];
+    var patList = [
+      /\$\{[A-Za-z0-9_.$?()[\]]+\}?/g,
+      /\{\{[^}\r\n]{1,160}\}\}/g,
+      /\bundefined\b/g,
+      /\bNaN\b/g,
+      /\[object\s+[A-Za-z]+\]/g
+    ];
+    for (var pi = 0; pi < blocks.length; pi++) {
+      var pageNum = pagesArr ? (pi + 1) : null;
+      var lines = String(blocks[pi] || "").split(/\r?\n/);
+      for (var li = 0; li < lines.length; li++) {
+        var ln = lines[li];
+        if (!ln) continue;
+        for (var ri = 0; ri < patList.length; ri++) {
+          var rx = patList[ri];
+          rx.lastIndex = 0;
+          var m = rx.exec(ln);
+          if (m && m[0]) {
+            issues.push({
+              severity: "P0",
+              code: "unresolved_template_variable",
+              docType: docType,
+              page: pageNum,
+              line: li + 1,
+              sample: m[0],
+              message: "Unresolved template or code expression ('" + m[0] + "') leaked into editor-facing " + docLabel + (pageNum ? " (page " + pageNum + ", line " + (li + 1) + ")" : " (line " + (li + 1) + ")") + "."
+            });
+            break;
+          }
+        }
+      }
+    }
+    return issues;
+  }
+
+  function canonicalPrismaSourceGate(dbLabel, isRegister) {
+    var s = String(dbLabel || "").trim();
+    if (/pubmed|medline/i.test(s)) return "PubMed (MEDLINE)";
+    if (/openalex/i.test(s)) return "OpenAlex";
+    if (/clinicaltrials\.gov/i.test(s)) return "ClinicalTrials.gov";
+    if (/crossref/i.test(s)) return "Crossref";
+    if (/europe\s*pmc/i.test(s)) return "Europe PMC";
+    return s || (isRegister ? "Trials Register" : "Bibliographic Database");
+  }
+
+  function normPrismaTitleGate(t) {
+    return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function checkScreeningProvenanceIntegrity(screeningRecords, screeningProvenance, manuscriptText) {
+    var issues = [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
+    if (prov && prov.timestampsBackfilled === true) {
+      issues.push({
+        severity: "P0",
+        code: "synthetic_screening_provenance",
+        message: "Screening provenance marks timestampsBackfilled=true; backfilled human screening timestamps are prohibited."
+      });
+    }
+    var t1 = [];
+    var pairDiffs = [];
+    for (var i = 0; i < scr.length; i++) {
+      var r = scr[i] || {};
+      var ts1 = r.reviewer1_timestamp ? Date.parse(String(r.reviewer1_timestamp)) : NaN;
+      var ts2 = r.reviewer2_timestamp ? Date.parse(String(r.reviewer2_timestamp)) : NaN;
+      if (isFinite(ts1)) t1.push(ts1);
+      if (isFinite(ts1) && isFinite(ts2)) pairDiffs.push((ts2 - ts1) / 1000);
+    }
+    function analyzeRegularity(vals) {
+      if (vals.length < 4) return null;
+      var sum = 0;
+      var freq = {};
+      var maxFreq = 0;
+      var modeKey = "";
+      for (var k = 0; k < vals.length; k++) {
+        sum += vals[k];
+        var rk = String(Math.round(vals[k]));
+        freq[rk] = (freq[rk] || 0) + 1;
+        if (freq[rk] > maxFreq) { maxFreq = freq[rk]; modeKey = rk; }
+      }
+      var mu = sum / vals.length;
+      var vSum = 0;
+      for (var m = 0; m < vals.length; m++) {
+        var d = vals[m] - mu;
+        vSum += d * d;
+      }
+      var sd = Math.sqrt(vSum / vals.length);
+      var ratio = maxFreq / vals.length;
+      var cov = Math.abs(mu) > 0 ? (sd / Math.abs(mu)) : 0;
+      if (sd < 0.5 || cov < 0.05 || ratio >= 0.80) {
+        return { mu: Number(mu.toFixed(2)), sd: Number(sd.toFixed(3)), modeSec: modeKey, modeRatio: Number(ratio.toFixed(2)) };
+      }
+      return null;
+    }
+    if (t1.length >= 5) {
+      var dts = [];
+      for (var j = 1; j < t1.length; j++) dts.push((t1[j] - t1[j - 1]) / 1000);
+      var reg1 = analyzeRegularity(dts);
+      if (reg1) {
+        issues.push({
+          severity: "P0",
+          code: "synthetic_screening_provenance",
+          sample: reg1,
+          message: "Reviewer-1 timestamps show constant machine-generated spacing (mean " + reg1.mu + "s, SD " + reg1.sd + "s, mode " + reg1.modeSec + "s across " + Math.round(reg1.modeRatio * 100) + "% of decisions); remove synthetic timestamps or use real timestamped screening events / disclosed single-reviewer triage."
+        });
+      }
+    }
+    var regPair = analyzeRegularity(pairDiffs);
+    if (regPair) {
+      issues.push({
+        severity: "P0",
+        code: "synthetic_screening_provenance",
+        sample: regPair,
+        message: "Reviewer-1 vs Reviewer-2 timestamp offsets are mechanically constant (mean +" + regPair.mu + "s, SD " + regPair.sd + "s); remove synthetic dual-reviewer timestamps or disclose single-reviewer triage."
+      });
+    }
+    var isFixtureOrSingle = !!(prov && (prov.isFixtureScreening === true || /single_reviewer|fixture|triage|automated/i.test(String(prov.screeningModeUsed || ""))));
+    var txt = String(manuscriptText || "");
+    if (isFixtureOrSingle && txt) {
+      var claimsDualHuman = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps/i.test(txt);
+      var disclosesSingle = /single[- ]reviewer|automated\s+triage|deterministic\s+triage|fixture\s+screening/i.test(txt);
+      if (claimsDualHuman || !disclosesSingle) {
+        issues.push({
+          severity: "P0",
+          code: "synthetic_screening_provenance",
+          message: "Screening provenance reflects fixture/single-reviewer triage, but manuscript text claims independent duplicate human screening or omits single-reviewer disclosure."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkSentinelLockEvidence(manuscriptText, sentinelLock, executedAt) {
+    var issues = [];
+    var txt = String(manuscriptText || "");
+    var claimsLocked = /(?:(?:externally[- ]locked|pre[- ]?locked|locked(?:\s+(?:pre[- ]?query|before\s+query))?)\s+sentinel|sentinel[s]?(?:\s+trials?)?[^.\n]{0,80}\blocked\b)/i.test(txt);
+    if (!claimsLocked && !sentinelLock) return issues;
+    if (claimsLocked) {
+      if (!sentinelLock || typeof sentinelLock !== "object" || !sentinelLock.lockedAt || !sentinelLock.sentinelListSha256 || !Array.isArray(sentinelLock.sentinelList) || !sentinelLock.sentinelList.length) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_sentinel_lock",
+          message: "Manuscript claims externally locked sentinels without pre-query sr-sentinel-lock evidence (lockedAt timestamp and SHA-256 hash)."
+        });
+        return issues;
+      }
+      var lockMs = Date.parse(String(sentinelLock.lockedAt));
+      var execMs = executedAt ? Date.parse(String(executedAt)) : NaN;
+      if (!isFinite(lockMs) || (isFinite(execMs) && lockMs >= execMs)) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_sentinel_lock",
+          lockedAt: String(sentinelLock.lockedAt || ""),
+          executedAt: String(executedAt || ""),
+          message: "Sentinel list lock timestamp (" + String(sentinelLock.lockedAt || "missing") + ") must precede live search execution (" + String(executedAt || "unknown") + ")."
+        });
+      }
+    }
+    return issues;
+  }
+
   function checkChecklistPageRefs(checklistItems, pdfPages) {
     var issues = [];
     var items = Array.isArray(checklistItems) ? checklistItems : [];
@@ -953,20 +1143,78 @@
       });
       return issues;
     }
-    var recIdentified = 0;
+    var rawArmTotal = 0;
+    var rawDbArmSum = 0;
+    var rawRegArmSum = 0;
+    var canonMap = {};
+    var canonList = [];
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
-      if (!ex.fileName || !ex.fileSha256 || !Array.isArray(ex.records) || !ex.records.length) {
+      var recs = Array.isArray(ex.records) ? ex.records : [];
+      var dbName = String(ex.database || ex.name || ("Export " + (ei + 1)));
+      var isReg = String(ex.sourceType || "").toLowerCase() === "register" || /clinicaltrials\.gov|ctri|isrctn|trials?\s*register/i.test(dbName);
+      if (!ex.fileName || !ex.fileSha256 || !recs.length) {
         issues.push({
           severity: "P0",
           code: "prisma_not_derived",
-          database: String(ex.database || ("Export " + (ei + 1))),
-          message: "Database search export for " + String(ex.database || ("Export " + (ei + 1))) + " lacks record rows or file SHA-256 hash."
+          database: dbName,
+          message: "Database search export for " + dbName + " lacks record rows or file SHA-256 hash."
         });
       } else {
-        recIdentified += ex.records.length;
+        rawArmTotal += recs.length;
+        if (isReg) rawRegArmSum += recs.length;
+        else rawDbArmSum += recs.length;
+        var cSrc = canonicalPrismaSourceGate(dbName, isReg);
+        var cKey = (isReg ? "reg::" : "db::") + cSrc;
+        if (!canonMap[cKey]) {
+          canonMap[cKey] = {
+            sourceType: isReg ? "register" : "database",
+            seenPmid: {},
+            seenDoi: {},
+            seenNct: {},
+            seenTitle: {},
+            uniqueCount: 0
+          };
+          canonList.push(cKey);
+        }
+        var cb = canonMap[cKey];
+        for (var rIdx = 0; rIdx < recs.length; rIdx++) {
+          var rec = recs[rIdx] || {};
+          var rp = rec.pmid != null ? String(rec.pmid).trim() : "";
+          var rd = rec.doi != null ? String(rec.doi).trim().toLowerCase() : "";
+          var rn = (rec.nct_id != null ? String(rec.nct_id) : (rec.nctId != null ? String(rec.nctId) : "")).trim().toUpperCase();
+          var rt = normPrismaTitleGate(rec.title);
+          if ((rp && cb.seenPmid[rp]) || (rd && cb.seenDoi[rd]) || (rn && cb.seenNct[rn]) || (rt && cb.seenTitle[rt])) {
+            continue;
+          }
+          if (rp) cb.seenPmid[rp] = true;
+          if (rd) cb.seenDoi[rd] = true;
+          if (rn) cb.seenNct[rn] = true;
+          if (rt) cb.seenTitle[rt] = true;
+          cb.uniqueCount++;
+        }
       }
     }
+    var unionDbTotal = 0;
+    var unionRegTotal = 0;
+    for (var ci = 0; ci < canonList.length; ci++) {
+      var cObj = canonMap[canonList[ci]];
+      if (cObj.sourceType === "register") unionRegTotal += cObj.uniqueCount;
+      else unionDbTotal += cObj.uniqueCount;
+    }
+    var unionTotal = unionDbTotal + unionRegTotal;
+    if (rawArmTotal > unionTotal && (Number(prismaCounts.recordsIdentified) === rawArmTotal || Number(prismaCounts.recordsFromDatabases) === rawDbArmSum)) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_arm_double_count",
+        rawArmTotal: rawArmTotal,
+        canonicalUnionTotal: unionTotal,
+        rawDbArmSum: rawDbArmSum,
+        canonicalDbUnion: unionDbTotal,
+        message: "PRISMA identification double-counts overlapping query arms from the same database (" + rawDbArmSum + " summed database hits vs " + unionDbTotal + " unique records in canonical database unions; total " + unionTotal + " including " + unionRegTotal + " register records). Report unique per-database union counts in PRISMA flow and state sibling arm overlap separately."
+      });
+    }
+    var recIdentified = unionTotal;
     var recScreened = scr.length;
     var dupRemoved = recIdentified - recScreened;
     if (dupRemoved < 0) {
@@ -1752,8 +2000,7 @@
         next: "Tap 'Make a copy for me' or start a new Real Project, fill in your own authors/institution/email, upload real ethics and consent PDFs, and bind your CSV dataset.",
         help: "Open ResearchMD -> Projects -> Start Real Project (or Copy Tutorial to My Project) -> Follow Steps 1 to 5.",
         tpl: "Demo-to-Real Guided Conversion Checklist",
-        ex: "Replace [DEMO AUTHOR] with your real author block, upload signed IEC + Consent PDFs, and attach your own CSV dataset.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+        ex: "Replace [DEMO AUTHOR] with your real author block, upload signed IEC + Consent PDFs, and attach your own CSV dataset."
       },
       unverified_prospero: {
         what: "Your PROSPERO systematic review ID is missing or lacks a live registry verification log.",
@@ -1876,15 +2123,13 @@
         what: "A placeholder/stub filename was attached (" + String(it.message || "stub file") + ") instead of a real document.",
         why: "Dummy or empty filenames in declarations expose unfinished test files to editors.",
         next: "Remove the dummy file and upload a genuine multi-line signed PDF.",
-        help: "Open ResearchMD -> Ethics & Consent -> Replace stub file with scanned PDF.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+        help: "Open ResearchMD -> Ethics & Consent -> Replace stub file with scanned PDF."
       },
       invalid_upload_document: {
         what: "The uploaded PDF (" + String(it.fileName || "file") + ") is blank, corrupted, or unrelated (e.g. a non-study document).",
         why: "Upload gates verify that every attached compliance PDF contains real readable pages relevant to ethics or consent.",
         next: "Export a clean, text-readable or clearly scanned PDF of your genuine IEC or Consent document and upload it again.",
-        help: "Open ResearchMD -> Ethics & Consent -> Preview PDF pages after upload.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+        help: "Open ResearchMD -> Ethics & Consent -> Preview PDF pages after upload."
       },
       missing_dataset_traceability: {
         what: "Your manuscript is missing a bound CSV dataset or SHA-256 dataset hash.",
@@ -1892,43 +2137,37 @@
         next: "Upload your de-identified CSV dataset in Step 4 so ResearchMD computes and locks all statistics automatically.",
         help: "Open ResearchMD -> Data & Stats -> Upload CSV File -> Verify Green SHA-256 Lock.",
         tpl: "Tidy Medical Research CSV Schema Template (snake_case headers, numeric-only value cells)",
-        ex: "id,arm,age,sex,event (Row 1 headers; no commas or unit text inside numeric columns).",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        ex: "id,arm,age,sex,event (Row 1 headers; no commas or unit text inside numeric columns)."
       },
       separation_or_implausible_stat: {
         what: "A regression model produced an extreme/separated estimate (" + String(it.field || "OR/AUROC") + "), indicating zero-cell separation or data leakage.",
         why: "Sending OR > 50, scientific-notation CIs, or AUROC >= 0.995 causes immediate statistical peer-review rejection.",
         next: "Check your CSV predictors for sparse zero-count cells or outcome leakage, remove/collapse collinear variables, or apply penalized regression.",
-        help: "Open ResearchMD -> Data & Stats -> Inspect Predictor Cross-Tabulation & Separation Alert.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        help: "Open ResearchMD -> Data & Stats -> Inspect Predictor Cross-Tabulation & Separation Alert."
       },
       pdf_package_stat_mismatch: {
         what: "A headline number in the PDF (" + String(it.field || "statistic") + ") disagrees with the dataset-recomputed value (" + String(it.expected || "") + ").",
         why: "Even small discrepancies between manuscript text and statistical tables/supplements look like copy-paste errors or fabrication.",
         next: "Replace manual digits with ResearchMD's live bound statistic tokens and regenerate the PDF.",
-        help: "Open ResearchMD -> Manuscript -> Click 'Sync Numbers from Bound Dataset'.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        help: "Open ResearchMD -> Manuscript -> Click 'Sync Numbers from Bound Dataset'."
       },
       cohort_balance_contradiction: {
         what: "Manuscript text claims baseline covariates are balanced ('all SMD <= 0.10'), contradicting Table 1 (max SMD = " + String(it.maxBaselineSmd || "> 0.10") + ").",
         why: "Statistical reviewers check Table 1 standardized mean differences directly against narrative claims.",
         next: "Update the text to state the exact maximum baseline SMD accurately (e.g., naming imbalanced covariates and confirming multivariable adjustment).",
-        help: "Open ResearchMD -> Results -> Auto-insert computed Table 1 SMD summary.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        help: "Open ResearchMD -> Results -> Auto-insert computed Table 1 SMD summary."
       },
       matched_requires_conditional: {
         what: "Manuscript declares a 1:1 matched case-control design but omits conditional logistic regression or McNemar discordant-pair results.",
         why: "Using unmatched tests on individually matched pairs biases odds ratios toward the null and violates STROBE.",
         next: "Report both McNemar discordant-pair OR and multivariable conditional logistic regression adjusted OR from your matched dataset.",
-        help: "Open ResearchMD -> Data & Stats -> Select '1:1 Matched Conditional Model' & re-sync Results.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        help: "Open ResearchMD -> Data & Stats -> Select '1:1 Matched Conditional Model' & re-sync Results."
       },
       unmatched_crude_or_under_matched_design: {
         what: "Matched case-control text reports an unmatched crude OR without discordant-pair / McNemar derivation.",
         why: "Reviewers reject matched studies that compute crude ORs ignoring pair matching.",
         next: "Use ResearchMD's bound McNemar discordant-pair counts and conditional logistic aOR.",
-        help: "Open ResearchMD -> Results -> Replace crude OR sentence with McNemar discordant-pair output.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+        help: "Open ResearchMD -> Results -> Replace crude OR sentence with McNemar discordant-pair output."
       },
       bespoke_search_clause_detected: {
         what: "The PICO-only general search query for " + String(it.database || "PubMed") + " includes a bespoke title, publication-type, or author clause tailored to known trials.",
@@ -2060,22 +2299,19 @@
         what: "Author field still contains a placeholder name such as 'Student Researcher' or 'Demo Author'.",
         why: "Submitting with default placeholder authorship causes immediate administrative rejection.",
         next: "Enter all real author full names, credentials, and affiliations in Step 1.",
-        help: "Open ResearchMD -> Authors -> Replace Placeholder Names.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+        help: "Open ResearchMD -> Authors -> Replace Placeholder Names."
       },
       missing_real_authors: {
         what: "Lead/co-author names are empty.",
         why: "Every manuscript and cover letter requires at least one named responsible author.",
         next: "Type author full names (e.g. 'Dr. First Last, MD') in Step 1.",
-        help: "Open ResearchMD -> Authors -> Enter Author Names.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+        help: "Open ResearchMD -> Authors -> Enter Author Names."
       },
       missing_corresponding_email: {
         what: "Corresponding author institutional email address is missing or invalid.",
         why: "Journals communicate editorial decisions exclusively via the corresponding author's verified email.",
         next: "Enter a valid institutional email address (name@institution.edu / .ac.in) in Step 1.",
-        help: "Open ResearchMD -> Authors -> Corresponding Email.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+        help: "Open ResearchMD -> Authors -> Corresponding Email."
       },
       case_onset_day_contradiction: {
         what: "Case timeline states contradictory symptom-onset days between presentation history and therapy start day.",
@@ -2099,15 +2335,44 @@
         what: "Similarity tool name (e.g., DrillBit or Turnitin) or verified similarity percentage is missing.",
         why: "Indian medical universities require an attested plagiarism check report certificate with exact percentage.",
         next: "Select the exact tool used by your library (DrillBit or Turnitin) and enter your certificate percentage.",
-        help: "Open ResearchMD -> Plagiarism Certificate -> Select Tool & Enter %.",
-        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+        help: "Open ResearchMD -> Plagiarism Certificate -> Select Tool & Enter %."
       },
       invented_demo_identity: {
         what: "Thesis frontmatter still contains a sample candidate/registration ID without demo labelling or real user entry.",
         why: "Submitting another candidate's or sample registration ID violates university examination rules.",
         next: "Enter your own candidate name, university registration number, guide, co-guide, HOD, and Dean.",
-        help: "Open ResearchMD -> Thesis Cover Setup -> Replace Sample Candidate Fields.",
+        help: "Open ResearchMD -> Thesis Cover Setup -> Replace Sample Candidate Fields."
+      },
+      missing_coi_statement: {
+        what: "Conflicts of Interest / Funding declaration is missing from Declarations.",
+        why: "ICMJE journals require an explicit Conflicts of Interest disclosure on every submission.",
+        next: "Declare any financial/non-financial competing interests or confirm 'The authors declare no competing interests.'",
+        help: "Open ResearchMD -> Declarations -> Conflicts of Interest Statement.",
         video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      unresolved_template_variable: {
+        what: "Unresolved code/template expression ('" + String(it.sample || "${...}") + "') appeared in editor-facing " + String(it.docType || "manuscript") + (it.page ? " (page " + it.page + ", line " + it.line + ")" : " (line " + String(it.line || "?") + ")") + ".",
+        why: "Submitting raw template strings like ${...}, {{stat:...}}, undefined, or NaN causes immediate editorial embarrassment and rejection.",
+        next: "Fix template string interpolation on " + (it.page ? "page " + it.page + " " : "") + "line " + String(it.line || "?") + " so real bound values render cleanly before export.",
+        help: "Open ResearchMD -> Readiness -> Tap 'Inspect Unresolved Template Expression' to jump to the flagged line."
+      },
+      synthetic_screening_provenance: {
+        what: "Screening provenance contains machine-regular intervals or unlabelled fixture screening presented as independent duplicate human screening.",
+        why: "Equally spaced timestamps or unlabelled fixture screening misrepresented as independent dual human screening constitute fabricated provenance.",
+        next: "Record genuine real-time screening timestamps from separate reviewers, OR use ResearchMD's disclosed single-reviewer + automated triage workflow with zero backfilled timestamps.",
+        help: "Open ResearchMD -> Screening Provenance -> Switch to Real Event Logging or Disclosed Single-Reviewer Triage."
+      },
+      prisma_arm_double_count: {
+        what: "PRISMA recordsIdentified double-counts multiple overlapping query arms from the same bibliographic database.",
+        why: "PRISMA 2020 counts unique records retrieved per database, not raw sums across overlapping sibling query strategies on the same database.",
+        next: "Use ResearchMD's canonical per-database unique union count for PRISMA identification and report sibling query arms as supplementary overlap strategies.",
+        help: "Open ResearchMD -> PRISMA Flow -> Apply Canonical Per-Database Union Counts."
+      },
+      unverified_sentinel_lock: {
+        what: "Manuscript describes 'externally locked sentinels' without an archived pre-query sr-sentinel-lock record preceding search execution.",
+        why: "Claiming sentinels were locked before querying requires a hash-verified, pre-execution timestamped lock record; otherwise describe them as sentinels from prior SRs.",
+        next: "Archive sr-sentinel-lock.json with SHA-256 and a timestamp strictly earlier than executedAt, or replace 'locked' phrasing with 'sentinels from prior systematic reviews'.",
+        help: "Open ResearchMD -> Sentinel Validation -> Lock Sentinel List Before Live Search Execution."
       }
     };
 
@@ -2205,29 +2470,43 @@
         });
       }
       var vidUrl = g.walkthroughVideo && g.walkthroughVideo.url ? String(g.walkthroughVideo.url) : "";
-      if (vidUrl) {
-        var isCsvVid = vidUrl.indexOf("2KatvaeCCOA") >= 0;
-        var isDeclVid = vidUrl.indexOf("r_KltaMwFHk") >= 0;
-        var isProspVid = vidUrl.indexOf("DDKRoxA5dJ8") >= 0;
-        var isIecVid = vidUrl.indexOf("gLMsDWzJYR0") >= 0;
-        var isConVid = vidUrl.indexOf("A1aDecT7ONE") >= 0;
-        var isOrcidVid = vidUrl.indexOf("77cJic21JSU") >= 0;
-        var isCtriVid = vidUrl.indexOf("5bBJJEakklU") >= 0;
+      var vidTitle = g.walkthroughVideo && g.walkthroughVideo.title ? String(g.walkthroughVideo.title) : "";
+      if (vidUrl || vidTitle) {
+        var isCsvVid = vidUrl.indexOf("2KatvaeCCOA") >= 0 || /\bspss\b|import\s+csv/i.test(vidTitle);
+        var isDeclVid = vidUrl.indexOf("r_KltaMwFHk") >= 0 || /conflict(?:s)?\s+of\s+interest|\bcoi\b/i.test(vidTitle);
+        var isProspVid = vidUrl.indexOf("DDKRoxA5dJ8") >= 0 || /\bprospero\b/i.test(vidTitle);
+        var isIecVid = vidUrl.indexOf("gLMsDWzJYR0") >= 0 || /ethics\s+committee|\biec\b|\birb\b/i.test(vidTitle);
+        var isConVid = vidUrl.indexOf("A1aDecT7ONE") >= 0 || /informed\s+consent|patient\s+consent/i.test(vidTitle);
+        var isOrcidVid = vidUrl.indexOf("77cJic21JSU") >= 0 || /\borcid\b/i.test(vidTitle);
+        var isCtriVid = vidUrl.indexOf("5bBJJEakklU") >= 0 || /\bctri\b/i.test(vidTitle);
         var mismatch = false;
-        if (isCsvVid && !/dataset|separation|stat|balance|matched/i.test(code)) mismatch = true;
-        if (isDeclVid && !/demo_submission_blocked|author|email|plagiarism|declaration|identity/i.test(code)) mismatch = true;
+        if (isCsvVid && !/spss|csv_import/i.test(code)) mismatch = true;
+        if (isDeclVid && !/coi|conflict/i.test(code)) mismatch = true;
         if (isProspVid && !/prospero|prospective/i.test(code)) mismatch = true;
-        if (isIecVid && !/ethics|iec|waiver|dummy_attachment|invalid_upload/i.test(code)) mismatch = true;
+        if (isIecVid && !/ethics|iec|waiver/i.test(code)) mismatch = true;
         if (isConVid && !/consent/i.test(code)) mismatch = true;
         if (isOrcidVid && !/orcid/i.test(code)) mismatch = true;
         if (isCtriVid && !/ctri/i.test(code)) mismatch = true;
+        if (!isCsvVid && !isDeclVid && !isProspVid && !isIecVid && !isConVid && !isOrcidVid && !isCtriVid && vidTitle) {
+          var codeTokens = code.toLowerCase().split(/[^a-z0-9]+/);
+          var tlLow = vidTitle.toLowerCase();
+          var sharedTok = false;
+          for (var cti = 0; cti < codeTokens.length; cti++) {
+            if (codeTokens[cti] && codeTokens[cti].length >= 4 && tlLow.indexOf(codeTokens[cti]) >= 0) {
+              sharedTok = true;
+              break;
+            }
+          }
+          if (!sharedTok) mismatch = true;
+        }
         if (mismatch) {
           issues.push({
             severity: "P0",
             code: "guidance_video_topic_mismatch",
             targetCode: code,
             videoUrl: vidUrl,
-            message: "Guided recovery for '" + code + "' attaches topic-mismatched video (" + vidUrl + "); match topic or omit external video."
+            videoTitle: vidTitle,
+            message: "Guided recovery for '" + code + "' attaches topic-mismatched video ('" + vidTitle + "', " + vidUrl + "); match exact topic or omit video."
           });
         }
       }
@@ -2278,6 +2557,9 @@
     inspectPdfBytes: inspectPdfBytes,
     validateUploadedDocument: validateUploadedDocument,
     scanManuscriptQaLanguage: scanManuscriptQaLanguage,
+    scanUnresolvedTemplateVariables: scanUnresolvedTemplateVariables,
+    checkScreeningProvenanceIntegrity: checkScreeningProvenanceIntegrity,
+    checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,
     checkProsperoVerificationLog: checkProsperoVerificationLog,
