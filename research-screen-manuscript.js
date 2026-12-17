@@ -8364,9 +8364,14 @@
     var plagLine = isDemoPkg
       ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
       : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
+    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
+    var isGateRed = !isDemoPkg && gateSnapshot && gateSnapshot.ok === false;
+    var firstRedMsg = (isGateRed && gateSnapshot.red && gateSnapshot.red[0]) ? gateSnapshot.red[0].message : "Resolve flagged submission blockers in Readiness Gates before submitting.";
     var gateStatusLine = isDemoPkg
       ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
-      : "GREEN - All guided intake, ethics, consent, and dataset gates verified.";
+      : (isGateRed
+        ? ("SUBMISSION BLOCKED (RED READINESS): " + firstRedMsg)
+        : "GREEN - All guided intake, ethics, consent, and dataset gates verified.");
 
     var coverEthicsTxt = isDemoPkg
       ? ((isCasePkg || isSrPkg) ? "Exempt / Not required for secondary evidence (Author confirmation REQUIRED AND NOT YET ATTACHED)" : "REQUIRED AND NOT YET ATTACHED")
@@ -8377,7 +8382,11 @@
 
     var coverLetter = [
       "Date: " + new Date().toISOString().slice(0, 10),
-      (isDemoPkg ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)" : "Status: Ready for Journal Submission"),
+      (isDemoPkg
+        ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("Status: SUBMISSION BLOCKED (RED READINESS - PREVIEW DRAFT ONLY): " + firstRedMsg)
+          : "Status: Ready for Journal Submission")),
       "To: The Editor-in-Chief",
       "Subject: Manuscript Submission - " + titleStr,
       "",
@@ -8392,7 +8401,9 @@
       "",
       isDemoPkg
         ? "NOTE: This demonstration package cannot be submitted as generated; real author identity, institutional ethics clearance, and consent documentation are REQUIRED AND NOT YET ATTACHED."
-        : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
+        : (isGateRed
+          ? ("NOTE: Submission export is currently BLOCKED (RED readiness). Complete remaining wizard steps before sending to a journal: " + firstRedMsg)
+          : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal."),
       "",
       "Sincerely,",
       authorsStr + " (" + emailStr + ")"
@@ -8415,7 +8426,11 @@
 
     var checklistSummary = [
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
-      "Readiness Gate: " + (isDemoPkg ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)" : "GREEN (Ready)"),
+      "Readiness Gate: " + (isDemoPkg
+        ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("RED (BLOCKED - " + (gateSnapshot.red || []).map(function (r) { return r.code; }).join(", ") + ")")
+          : "GREEN (Ready)")),
       "Title & Abstract: Complete",
       "Authors & Affiliations: " + authorsStr,
       "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
@@ -8454,7 +8469,6 @@
       /^Submission Mode Branding Check:[^\n]*/m,
       scanReportLine
     );
-    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
     var guidedRecoveryList = [];
     if (gateSnapshot && Array.isArray(gateSnapshot.red)) {
       for (var gri = 0; gri < gateSnapshot.red.length; gri++) {
