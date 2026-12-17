@@ -291,6 +291,18 @@
     var out = [], lines = String(text || "").replace(/\r/g, "").split("\n");
     for (var li = 0; li < lines.length; li++) {
       var line = lines[li];
+      // Layout is not a claim: a heading keeps its marks, a table row is checked whole (2026-12-17: every table was broken, most headings lost).
+      var mHead = /^\s*(#{1,6}\s+)(.*\S)/.exec(line);
+      if (mHead) {
+        var hp = mHead[2].replace(/\*\*|__|`/g, "");
+        out.push({ line: li, prefix: mHead[1], text: mHead[2], plain: hp, refs: [], kind: namesDrug(hp) && /\d/.test(hp) ? "claim" : "meta", head: mHead[1].trim().length, last: true });
+        continue;
+      }
+      if (/^\s*\|/.test(line)) {
+        var rp = line.replace(CITE, " ").replace(/\*\*|__|`/g, "").replace(/\|/g, " ").replace(/\s+/g, " ").trim(), first = !li || !/^\s*\|/.test(lines[li - 1]), rule = !/[a-z0-9]/i.test(rp);
+        out.push({ line: li, prefix: "", text: line.replace(CITE, " ").trim(), plain: rp, refs: [], kind: rule || (first && !(namesDrug(rp) && /\d/.test(rp))) ? "meta" : "claim", row: rule ? "rule" : first ? "top" : "row", last: true });
+        continue;
+      }
       var mBullet = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(line);
       var prefix = mBullet ? mBullet[1] : "";
       var body = line.slice(prefix.length).replace(/^#+\s*/, "").trim();
@@ -393,6 +405,31 @@
    * opts: allowGeneral, inlineRefs, expand(q), drugs[] (tagger names), lexicon (drug-lexicon.js shape
    *       { generics[], brands{} } or a plain array of names; absent = suffix rule only).
    */
+  /** "| **RMSF** | tick bite | no eschar |" as a plain statement: "**RMSF**: tick bite; no eschar". */
+  function rowText(t) {
+    var c = t.replace(/^\s*\||\|\s*$/g, "").split("|").map(function (x) { return x.trim(); }).filter(Boolean);
+    return c.length > 1 ? c[0] + ": " + c.slice(1).join("; ") : c.join("");
+  }
+  /** A table that lost its header or all its rows, and a heading that lost everything under it, do not stay behind. */
+  function tidyLayout(items) {
+    var out = [], i, j;
+    for (i = 0; i < items.length; i++) {
+      if (!items[i].row) { out.push(items[i]); continue; }
+      var rows = [], top = null, rule = null;
+      for (; i < items.length && items[i].row; i++) { if (items[i].row === "top") top = items[i]; else if (items[i].row === "rule") rule = items[i]; else rows.push(items[i]); }
+      i--;
+      if (top && rows.length) { out.push(top); if (rule) out.push(rule); out = out.concat(rows); }
+      else if (top && !rule) out.push(top);
+      else rows.forEach(function (r) { r.prefix = "- "; r.out = rowText(r.out); out.push(r); });
+    }
+    for (i = out.length - 1; i >= 0; i--) {
+      if (!out[i].head) continue;
+      for (j = i + 1; j < out.length && out[j].kind === "blank"; j++);
+      if (j >= out.length || (out[j].head && out[j].head <= out[i].head) || /^verify against/i.test(out[j].plain || "")) out.splice(i, 1);
+    }
+    return out;
+  }
+
   function groundAnswer(answer, passages, question, opts) {
     try { return groundOnce(answer, passages, question, opts || {}); }
     // The per-call lexicon and tagger names never leak into a later standalone facts() call.
@@ -422,13 +459,15 @@
       if (v.status === "supported" || v.status === "clinician" || v.status === "meta") {
         if (v.status === "supported" && opts.inlineRefs !== false && v.refs.length) {
           v.refs.slice(0, 2).forEach(function (n) { cites[n] = passages[n - 1]; });
-          c.out = c.text + " [" + v.refs.slice(0, 2).join(",") + "]";
+          var mark = " [" + v.refs.slice(0, 2).join(",") + "]";
+          c.out = c.row ? c.text.replace(/\s*\|?\s*$/, mark + " |") : c.text + mark;
         } else c.out = c.text;
         kept.push(c);
-      } else if (v.status === "unsupported" && opts.allowGeneral) { general.push(c); }
+      } else if (v.status === "unsupported" && opts.allowGeneral && !c.head && c.row !== "top") { general.push(c); }
       else removed.push(c);
     }
     // rebuild lines: a bullet whose every sentence was removed disappears with it
+    kept = tidyLayout(kept);
     var lines = [], cur = null;
     for (var k = 0; k < kept.length; k++) {
       var kc = kept[k];
@@ -443,7 +482,7 @@
     var verdict = supported === 0 ? "ungrounded" : (stats.unsupported + stats.contradicted === 0 ? "grounded" : "partial");
     return {
       text: text,
-      general: general.map(function (g) { return "- " + g.text; }).join("\n"),
+      general: general.map(function (g) { return "- " + (g.row ? rowText(g.text) : g.text); }).join("\n"),
       removed: removed.map(function (r) { return { text: r.text, status: r.status, why: r.why }; }),
       claims: claims.filter(function (c) { return c.kind !== "blank"; }).map(function (c) { return { text: c.text, status: c.status, refs: c.refsOut || [], why: c.why || [] }; }),
       stats: stats, verdict: verdict, citations: cites
