@@ -1339,20 +1339,49 @@
     return issues;
   }
 
+  var INTERNAL_QA_PROVENANCE_RX = /(?:-phase1-guided-completion|-guided-flow|-intake-provenance|-sentinel-lock|-dedup-reconciliation|-query-construction-log|-screening-provenance|-search-log|-identifier-verification|-prospero-verification|-prospero-live-check|gate-tests)\.(?:json|html)$/i;
+
+  function checkEditorPackagePurity(editorFiles) {
+    var issues = [];
+    var arr = Array.isArray(editorFiles) ? editorFiles : [];
+    var leaked = [];
+    for (var i = 0; i < arr.length; i++) {
+      var fn = String(arr[i] || "");
+      if (INTERNAL_QA_PROVENANCE_RX.test(fn)) {
+        leaked.push(fn);
+      }
+    }
+    if (leaked.length) {
+      issues.push({
+        severity: "P0",
+        code: "internal_artefact_in_editor_files",
+        leakedFiles: leaked,
+        message: "Internal ResearchMD QA/provenance file(s) (" + leaked.join(", ") + ") must NOT be listed inside editorSubmissionFiles / editor-facing submissionFiles; move them to internalQaAndProvenanceFiles."
+      });
+    }
+    return issues;
+  }
+
   function checkExportedFolderCompleteness(opts) {
     var issues = [];
     var o = opts && typeof opts === "object" ? opts : {};
     var presentMap = (o.presentFileHashes && typeof o.presentFileHashes === "object") ? o.presentFileHashes : {};
-    var subFiles = Array.isArray(o.submissionFiles) ? o.submissionFiles : [];
+    var editorFiles = Array.isArray(o.editorSubmissionFiles) ? o.editorSubmissionFiles : (Array.isArray(o.submissionFiles) ? o.submissionFiles : []);
+    var internalFiles = Array.isArray(o.internalQaAndProvenanceFiles) ? o.internalQaAndProvenanceFiles : [];
+    var allDeclared = editorFiles.concat(internalFiles);
     var subSet = {};
     var missingOrBad = [];
-    for (var si = 0; si < subFiles.length; si++) {
-      var sf = String(subFiles[si] || "");
+    for (var si = 0; si < allDeclared.length; si++) {
+      var sf = String(allDeclared[si] || "");
       if (!sf) continue;
       subSet[sf] = true;
       if (!presentMap[sf]) {
-        missingOrBad.push(sf + " (listed in submissionFiles but missing in folder)");
+        missingOrBad.push(sf + " (listed in package files but missing in folder)");
       }
+    }
+    var purityErrs = checkEditorPackagePurity(editorFiles);
+    for (var pi = 0; pi < purityErrs.length; pi++) {
+      issues.push(purityErrs[pi]);
     }
     var fields = Array.isArray(o.intakeFields) ? o.intakeFields : [];
     for (var fi = 0; fi < fields.length; fi++) {
@@ -1364,15 +1393,15 @@
       } else if (f.fileSha256 && String(presentMap[fn]) !== String(f.fileSha256)) {
         missingOrBad.push(fn + " (SHA-256 mismatch vs intake provenance)");
       }
-      if (subFiles.length && !subSet[fn]) {
-        missingOrBad.push(fn + " (present in intake provenance but omitted from submissionFiles)");
+      if (allDeclared.length && !subSet[fn]) {
+        missingOrBad.push(fn + " (present in intake provenance but omitted from submissionFiles / internalQaAndProvenanceFiles)");
       }
     }
     var claimTxt = String(o.coverLetterText || "") + "\n" + String(o.manuscriptText || "");
     if (/ethics\s+(?:approval|exemption|waiver)\s+(?:confirmed|approved)|approved\s+under\s+IEC/i.test(claimTxt)) {
       var hasEthicsFile = false;
       for (var pKey in presentMap) {
-        if (Object.prototype.hasOwnProperty.call(presentMap, pKey) && /(?:iec|ethics|waiver)[^/]*\.pdf$/i.test(pKey) && (!subFiles.length || subSet[pKey])) {
+        if (Object.prototype.hasOwnProperty.call(presentMap, pKey) && /(?:iec|ethics|waiver)[^/]*\.pdf$/i.test(pKey) && (!allDeclared.length || subSet[pKey])) {
           hasEthicsFile = true;
           break;
         }
@@ -1384,7 +1413,7 @@
     if (/written\s+informed\s+consent\s+confirmed/i.test(claimTxt) && !/consent\s*:\s*not\s+applicable/i.test(claimTxt)) {
       var hasConsentFile = false;
       for (var cKey in presentMap) {
-        if (Object.prototype.hasOwnProperty.call(presentMap, cKey) && /consent[^/]*\.pdf$/i.test(cKey) && (!subFiles.length || subSet[cKey])) {
+        if (Object.prototype.hasOwnProperty.call(presentMap, cKey) && /consent[^/]*\.pdf$/i.test(cKey) && (!allDeclared.length || subSet[cKey])) {
           hasConsentFile = true;
           break;
         }
@@ -3048,6 +3077,64 @@
         help: "Open ResearchMD -> Intake Step 1 -> Enter Institutional Affiliation.",
         tpl: "Institutional Affiliation Format",
         ex: "Department of General Medicine, Government Medical College & Hospital."
+      },
+      phase1_plain_english_placeholder_leak: {
+        what: "Phase 1 plain-English summary contains an unbound placeholder ('" + String(it.sample || "?") + "' or double percent '%%').",
+        why: "Non-researcher clinicians rely on the plain-English summary screen to understand their real findings; '?' or '%%' breaks statistical trust.",
+        next: "Recompute stats through SMD.dataset.computeFromDataset and bind the exact statistical object keys into Phase 1 plain-English summaries.",
+        help: "Open ResearchMD -> Data & Stats -> Re-bind Dataset Results Object.",
+        tpl: "Single-Source-of-Truth Plain-English Results Binding",
+        ex: "Use stats.adjCiLo, stats.adjCiHi, stats.b/c discordant pairs, and strip trailing '%' before formatting I^2."
+      },
+      unsourced_journal_profile: {
+        what: "Selected target journal profile ('" + String(it.journalName || it.profileId || "") + "') lacks a verified source URL, retrieval date, or actual-vs-limit word/table counts.",
+        why: "Submitting under invented or generic journal caps risks immediate formatting desk-rejection.",
+        next: "Select a sourced real journal profile (e.g., JAMA Network Open, BMJ Open, The BMJ, Journal of Medical Case Reports, or RGUHS) or mark as an advisory template.",
+        help: "Open ResearchMD -> Step 1 Target Journal Limits -> Load Verified Journal Profile.",
+        tpl: "Sourced Journal Instructions & Actual-vs-Limit Comparison Table",
+        ex: "Each real journal profile includes official sourceUrl, limitsVerifiedDate, actualMetrics, and pass/fail limit comparisons."
+      },
+      readiness_traffic_light_mismatch: {
+        what: "Package readiness (" + String(it.packageReadiness || "") + ") contradicts Phase 1 traffic light (" + String(it.trafficLight || "") + ").",
+        why: "Showing GREEN on the export bundle while Phase 1 surfaces AMBER wording warnings or RED blockers hides important cautions from the submitting clinician.",
+        next: "Derive package.readiness and submissionBlocked directly from the unified traffic-light evaluator so AMBER stays AMBER (unblocked with warnings).",
+        help: "Open ResearchMD -> Readiness Evaluator -> Synchronize Package Traffic Light.",
+        tpl: "Unified Traffic-Light Readiness Contract (RED / AMBER / GREEN)",
+        ex: "RED blocks export; AMBER warns honestly (e.g. HKSJ crossing 1.0 or baseline imbalance) while keeping submissionBlocked=false; GREEN has 0 issues."
+      },
+      batch_signed_declarations: {
+        what: "All 5 submission declarations carry identical/same-second timestamps or lack signer identity & session provenance.",
+        why: "Auto-stamping all 5 ICMJE declarations in 1 millisecond mimics fabricated sign-off rather than individual clinician attestation.",
+        next: "Sign each declaration step individually inside the Declarations wizard (recording >=1s distinct timestamps, signer email, and session provenance).",
+        help: "Open ResearchMD -> Declarations -> Confirm Each Declaration Step Individually.",
+        tpl: "Individual ICMJE 5-Part Declaration Sign-Off Provenance",
+        ex: "Funding, COI, CRediT, Data Availability, and AI-Use signed sequentially with distinct timestamps and signer identity.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      unconfirmed_ethics_extraction: {
+        what: "Uploaded ethics/waiver PDF lacks an extracted Ref No., date, or institution and has not been explicitly confirmed by the clinician.",
+        why: "Single-case waivers and IRB exemption letters vary widely in layout; ResearchMD requires clinician confirmation when automated extraction leaves fields blank.",
+        next: "Review the extracted waiver/IEC details in Ethics & Consent, fill/confirm any missing fields (or generate a guided IRB Waiver PDF), and save confirmation.",
+        help: "Open ResearchMD -> Ethics & Consent -> Confirm Extracted Waiver Details / Guided Waiver Creator.",
+        tpl: "Clinician Ethics/Waiver Extraction Confirmation & Guided IRB Waiver Template",
+        ex: "Confirm extracted waiver status with explicit confirmedByUser=true timestamp and signer name.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      internal_artefact_in_editor_files: {
+        what: "Editor-facing submission file list includes internal ResearchMD QA or provenance JSON/HTML files (" + (Array.isArray(it.leakedFiles) ? it.leakedFiles.join(", ") : "internal JSON") + ").",
+        why: "Journal submission portals should receive only manuscript, cover letter, checklist, data/code, and compliance PDFs - never internal ResearchMD audit JSONs.",
+        next: "Separate files into editorSubmissionFiles (manuscript, cover letter, checklist, dataset CSV, analysis.R, IEC/consent PDFs) and internalQaAndProvenanceFiles.",
+        help: "Open ResearchMD -> Export Package -> Split Editor Submission Bundle vs Internal Reproducibility Archive.",
+        tpl: "Clean Editor Submission File Manifest (Zero Internal QA JSON)",
+        ex: "Keep sr-phase1-guided-completion.json, *-guided-flow.json, and *-intake-provenance.json in internalQaAndProvenanceFiles only."
+      },
+      ambiguous_study_route: {
+        what: "Your intake answers conflict or leave key design elements undefined (" + String(it.message || "ambiguous design choice") + ").",
+        why: "Silent misrouting (for example putting a 1-patient case into a Thesis template or a single-visit survey into Cohort person-years) leads to wrong statistics and desk rejection.",
+        next: "Read the candidate designs shown below, pick the one matching your actual collected data, or define your PICO question first before creating the project.",
+        help: "Open ResearchMD -> 5-Question Route Wizard -> Select Clarified Study Design.",
+        tpl: "Plain-English Study Design Clarification Card",
+        ex: "Choose between Longitudinal Cohort (follow-up over months/years) vs Cross-Sectional (single-visit survey) before proceeding."
       }
     };
 
@@ -3156,7 +3243,7 @@
         var isCtriVid = vidUrl.indexOf("5bBJJEakklU") >= 0 || /\bctri\b/i.test(vidTitle);
         var mismatch = false;
         if (isCsvVid && !/spss|csv_import/i.test(code)) mismatch = true;
-        if (isDeclVid && !/coi|conflict|unsigned_declarations/i.test(code)) mismatch = true;
+        if (isDeclVid && !/coi|conflict|unsigned_declarations|batch_signed_declarations/i.test(code)) mismatch = true;
         if (isProspVid && !/prospero|prospective/i.test(code)) mismatch = true;
         if (isIecVid && !/ethics|iec|waiver/i.test(code)) mismatch = true;
         if (isConVid && !/consent/i.test(code)) mismatch = true;
@@ -3239,6 +3326,7 @@
     checkScreeningScopeConsistency: checkScreeningScopeConsistency,
     checkScreeningCsvEventBinding: checkScreeningCsvEventBinding,
     checkGreenCrossArtefactConsistency: checkGreenCrossArtefactConsistency,
+    checkEditorPackagePurity: checkEditorPackagePurity,
     checkExportedFolderCompleteness: checkExportedFolderCompleteness,
     checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,

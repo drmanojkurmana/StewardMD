@@ -1320,3 +1320,24 @@ test("v27 gates: full-text exclusion misattribution blocked & all 8 previously e
     assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
   }
 });
+
+test("v28 gates: editor package purity & all 7 new Phase 1 guidedRecovery cards pass quality check", () => {
+  const dirtyEditorErrs = gates.checkEditorPackagePurity(["case.pdf", "case-cover-letter.pdf", "case-phase1-guided-completion.json", "case-intake-provenance.json"]);
+  assert.ok(dirtyEditorErrs.some((e) => e.code === "internal_artefact_in_editor_files" && e.leakedFiles.length === 2));
+  assert.equal(gates.checkEditorPackagePurity(["case.pdf", "case-cover-letter.pdf", "case-checklist.pdf", "case-analysis.R", "case_dataset.csv"]).length, 0);
+
+  const v28Codes = [
+    "phase1_plain_english_placeholder_leak",
+    "unsourced_journal_profile",
+    "readiness_traffic_light_mismatch",
+    "batch_signed_declarations",
+    "unconfirmed_ethics_extraction",
+    "internal_artefact_in_editor_files",
+    "ambiguous_study_route"
+  ];
+  const cards = v28Codes.map((c) => gates.buildGuidedRecovery({ code: c, message: "v28 gate " + c }, { title: "Real Clinical Study Title", institution: "CMC Vellore" }));
+  assert.equal(gates.checkGuidanceQuality(cards).length, 0, "All v28 guidedRecovery cards must pass checkGuidanceQuality");
+  for (const card of cards) {
+    assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
+  }
+});

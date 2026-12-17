@@ -183,20 +183,24 @@
 
   var JOURNAL_PROFILES = {
     "case": {
-      defaultProfileId: "jama_case_report",
+      defaultProfileId: "journal_of_medical_case_reports",
       profiles: {
-        "jama_case_report": {
-          profileId: "jama_case_report",
-          journalName: "Clinical Case Reports / Indexed Case Journal (CARE)",
+        "journal_of_medical_case_reports": {
+          profileId: "journal_of_medical_case_reports",
+          journalName: "Journal of Medical Case Reports (BMC)",
+          sourceUrl: "https://jmedicalcasereports.biomedcentral.com/submission-guidelines/preparing-your-manuscript/case-report",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "case",
           articleType: "Case Report",
-          minMainWords: 1200,
-          maxMainWords: 3500,
+          minMainWords: 1000,
+          maxMainWords: null,
+          advisoryMaxMainWords: 3500,
           maxAbstractWords: 350,
           minReferences: 10,
-          maxReferences: 35,
-          maxTablesFigures: 5,
-          abstractFormat: "Structured (Background, Case Presentation, Conclusion)",
+          maxReferences: null,
+          maxTablesFigures: null,
+          abstractFormat: "Structured (Background, Case presentation, Conclusions), max 350 words",
           checklistStandard: "CARE 2013 Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IEC approval or formal institutional IRB exemption/waiver letter required",
@@ -204,7 +208,10 @@
         },
         "bmj_case_reports": {
           profileId: "bmj_case_reports",
-          journalName: "BMJ Case Reports (CARE)",
+          journalName: "BMJ Case Reports",
+          sourceUrl: "https://casereports.bmj.com/pages/authors/",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "case",
           articleType: "Case Report",
           minMainWords: 1000,
@@ -213,20 +220,83 @@
           minReferences: 8,
           maxReferences: 25,
           maxTablesFigures: 4,
-          abstractFormat: "Unstructured / Summary Box + Learning Points",
+          abstractFormat: "Summary + Background, Case presentation, Global health problem list/Learning points",
           checklistStandard: "CARE 2013 Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IEC exemption or patient consent confirmation required",
           consentMode: "Signed BMJ patient consent PDF required"
+        },
+        "generic_case_template": {
+          profileId: "generic_case_template",
+          journalName: "Generic Case Report Advisory Template (Verify Target Journal Instructions)",
+          sourceUrl: "",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: true,
+          routeKey: "case",
+          articleType: "Case Report",
+          minMainWords: 1000,
+          maxMainWords: 3500,
+          maxAbstractWords: 350,
+          minReferences: 10,
+          maxReferences: 35,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Background, Case Presentation, Conclusion)",
+          checklistStandard: "CARE 2013 Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC exemption or consent confirmation required",
+          consentMode: "De-identified written informed patient consent required"
         }
       }
     },
     "cohort": {
-      defaultProfileId: "kidney_int_rep_cohort",
+      defaultProfileId: "jama_network_open",
       profiles: {
-        "kidney_int_rep_cohort": {
-          profileId: "kidney_int_rep_cohort",
-          journalName: "Kidney International Reports / Clinical Cohort Journal (STROBE)",
+        "jama_network_open": {
+          profileId: "jama_network_open",
+          journalName: "JAMA Network Open",
+          sourceUrl: "https://jamanetwork.com/journals/jamanetworkopen/pages/instructions-for-authors",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
+          routeKey: "cohort",
+          articleType: "Original Investigation",
+          minMainWords: 1200,
+          maxMainWords: 3000,
+          maxAbstractWords: 350,
+          minReferences: 12,
+          maxReferences: null,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Importance, Objective, Design/Setting/Participants, Exposures, Main Outcomes and Measures, Results, Conclusions and Relevance), max 350 words",
+          checklistStandard: "STROBE Cohort Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC/IRB approval number, date, and signed PDF required",
+          consentMode: "Written informed consent or approved retrospective IEC waiver required"
+        },
+        "bmj_open_cohort": {
+          profileId: "bmj_open_cohort",
+          journalName: "BMJ Open",
+          sourceUrl: "https://bmjopen.bmj.com/pages/authors/",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
+          routeKey: "cohort",
+          articleType: "Original Research",
+          minMainWords: 1200,
+          maxMainWords: 4000,
+          maxAbstractWords: 300,
+          minReferences: 10,
+          maxReferences: null,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Objectives, Design, Setting, Participants, Interventions, Primary and secondary outcome measures, Results, Conclusions), max 300 words",
+          checklistStandard: "STROBE Cohort Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC/IRB approval PDF required",
+          consentMode: "Written consent or ethics-approved de-identified waiver"
+        },
+        "generic_cohort_template": {
+          profileId: "generic_cohort_template",
+          journalName: "Generic Observational Cohort Advisory Template (Verify Target Journal Instructions)",
+          sourceUrl: "",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: true,
           routeKey: "cohort",
           articleType: "Original Article (Cohort Study)",
           minMainWords: 1500,
@@ -238,34 +308,60 @@
           abstractFormat: "Structured (Background, Methods, Results, Conclusions)",
           checklistStandard: "STROBE Cohort Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
-          ethicsMode: "IEC/IRB approval number, date, and signed PDF required",
-          consentMode: "Written informed consent or approved retrospective IEC waiver required"
-        },
-        "jama_netw_open_cohort": {
-          profileId: "jama_netw_open_cohort",
-          journalName: "JAMA Network Open (STROBE Cohort)",
-          routeKey: "cohort",
-          articleType: "Original Investigation (Cohort)",
-          minMainWords: 1800,
-          maxMainWords: 3500,
-          maxAbstractWords: 350,
-          minReferences: 15,
-          maxReferences: 55,
-          maxTablesFigures: 6,
-          abstractFormat: "Structured (Importance, Objective, Design/Setting/Participants, Exposure, Main Outcomes, Results, Conclusions)",
-          checklistStandard: "STROBE Cohort Checklist",
-          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IEC/IRB approval PDF required",
-          consentMode: "Written consent or ethics-approved de-identified waiver"
+          consentMode: "Written informed consent or approved IEC waiver"
         }
       }
     },
     "case-control": {
-      defaultProfileId: "ejpc_case_control",
+      defaultProfileId: "bmj_open",
       profiles: {
-        "ejpc_case_control": {
-          profileId: "ejpc_case_control",
-          journalName: "Preventive Cardiology / Epidemiologic Case-Control Journal (STROBE)",
+        "bmj_open": {
+          profileId: "bmj_open",
+          journalName: "BMJ Open",
+          sourceUrl: "https://bmjopen.bmj.com/pages/authors/",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
+          routeKey: "case-control",
+          articleType: "Original Research",
+          minMainWords: 1200,
+          maxMainWords: 4000,
+          maxAbstractWords: 300,
+          minReferences: 10,
+          maxReferences: null,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Objectives, Design, Setting, Participants, Primary and secondary outcome measures, Results, Conclusions), max 300 words",
+          checklistStandard: "STROBE Case-Control Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC/IRB approval number, date, and signed PDF required",
+          consentMode: "Signed written informed consent PDF required"
+        },
+        "ijmr": {
+          profileId: "ijmr",
+          journalName: "Indian Journal of Medical Research (IJMR)",
+          sourceUrl: "https://journals.lww.com/ijmr/Pages/informationforauthors.aspx",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
+          routeKey: "case-control",
+          articleType: "Original Article",
+          minMainWords: 1500,
+          maxMainWords: 3000,
+          maxAbstractWords: 250,
+          minReferences: 12,
+          maxReferences: 35,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Background & Objectives, Methods, Results, Interpretation & Conclusions), max 250 words",
+          checklistStandard: "STROBE Case-Control Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC/IRB approval PDF required",
+          consentMode: "Signed written informed consent PDF required"
+        },
+        "generic_case_control_template": {
+          profileId: "generic_case_control_template",
+          journalName: "Generic Case-Control Advisory Template (Verify Target Journal Instructions)",
+          sourceUrl: "",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: true,
           routeKey: "case-control",
           articleType: "Original Article (Matched Case-Control Study)",
           minMainWords: 1500,
@@ -277,73 +373,86 @@
           abstractFormat: "Structured (Background, Methods, Results, Conclusions)",
           checklistStandard: "STROBE Case-Control Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
-          ethicsMode: "IEC/IRB approval number, date, and signed PDF required",
-          consentMode: "Signed written informed consent PDF required"
-        },
-        "ijmr_case_control": {
-          profileId: "ijmr_case_control",
-          journalName: "Indian Journal of Medical Research (IJMR Case-Control)",
-          routeKey: "case-control",
-          articleType: "Original Article",
-          minMainWords: 1500,
-          maxMainWords: 4000,
-          maxAbstractWords: 250,
-          minReferences: 12,
-          maxReferences: 40,
-          maxTablesFigures: 6,
-          abstractFormat: "Structured (Background & Objectives, Methods, Results, Interpretation & Conclusions)",
-          checklistStandard: "STROBE Case-Control Checklist",
-          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IEC/IRB approval PDF required",
           consentMode: "Signed written informed consent PDF required"
         }
       }
     },
     "sr": {
-      defaultProfileId: "lancet_id_sr",
+      defaultProfileId: "the_bmj_sr",
       profiles: {
-        "lancet_id_sr": {
-          profileId: "lancet_id_sr",
-          journalName: "Infectious Diseases / Evidence Synthesis Journal (PRISMA 2020)",
+        "the_bmj_sr": {
+          profileId: "the_bmj_sr",
+          journalName: "The BMJ",
+          sourceUrl: "https://www.bmj.com/about-bmj/resources-authors/article-types",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "sr",
-          articleType: "Systematic Review and Meta-Analysis",
+          articleType: "Research (Systematic Review and Meta-Analysis)",
           minMainWords: 1500,
-          maxMainWords: 6000,
-          maxAbstractWords: 450,
-          minReferences: 15,
-          maxReferences: 80,
-          maxTablesFigures: 10,
-          abstractFormat: "Structured (Importance, Objective, Data Sources, Synthesis, Results, Conclusion)",
+          maxMainWords: null,
+          advisoryMaxMainWords: 4500,
+          maxAbstractWords: 400,
+          minReferences: 12,
+          maxReferences: null,
+          maxTablesFigures: null,
+          abstractFormat: "PRISMA-structured abstract, up to 400 words",
           checklistStandard: "PRISMA 2020 Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IRB exemption / waiver letter or secondary-data ethics confirmation required",
           consentMode: "Not applicable (aggregate published trial summary counts)"
         },
-        "bmj_sr": {
-          profileId: "bmj_sr",
-          journalName: "BMJ / Systematic Reviews (PRISMA 2020)",
+        "systematic_reviews_bmc": {
+          profileId: "systematic_reviews_bmc",
+          journalName: "Systematic Reviews (BMC)",
+          sourceUrl: "https://systematicreviewsjournal.biomedcentral.com/submission-guidelines/preparing-your-manuscript/research",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "sr",
-          articleType: "Systematic Review and Meta-Analysis",
-          minMainWords: 1800,
-          maxMainWords: 5500,
-          maxAbstractWords: 400,
-          minReferences: 18,
-          maxReferences: 75,
-          maxTablesFigures: 8,
-          abstractFormat: "Structured PRISMA Abstract",
+          articleType: "Research (Systematic Review)",
+          minMainWords: 1500,
+          maxMainWords: null,
+          maxAbstractWords: 350,
+          minReferences: 15,
+          maxReferences: null,
+          maxTablesFigures: null,
+          abstractFormat: "Structured (Background, Methods, Results, Conclusions), max 350 words",
           checklistStandard: "PRISMA 2020 Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IRB exemption attestation required",
           consentMode: "Not applicable (published aggregate data)"
+        },
+        "generic_sr_template": {
+          profileId: "generic_sr_template",
+          journalName: "Generic Systematic Review Advisory Template (Verify Target Journal Instructions)",
+          sourceUrl: "",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: true,
+          routeKey: "sr",
+          articleType: "Systematic Review and Meta-Analysis",
+          minMainWords: 1500,
+          maxMainWords: 6000,
+          maxAbstractWords: 400,
+          minReferences: 15,
+          maxReferences: 80,
+          maxTablesFigures: 10,
+          abstractFormat: "Structured PRISMA Abstract",
+          checklistStandard: "PRISMA 2020 Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IRB exemption attestation required",
+          consentMode: "Not applicable (aggregate published trial counts)"
         }
       }
     },
     "thesis": {
-      defaultProfileId: "rguhs_md_ms_thesis",
+      defaultProfileId: "rguhs_pg_dissertation",
       profiles: {
-        "rguhs_md_ms_thesis": {
-          profileId: "rguhs_md_ms_thesis",
-          journalName: "RGUHS / Indian Postgraduate Medical Dissertation Pack",
+        "rguhs_pg_dissertation": {
+          profileId: "rguhs_pg_dissertation",
+          journalName: "Rajiv Gandhi University of Health Sciences (RGUHS)",
+          sourceUrl: "https://www.rguhs.ac.in/",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "thesis",
           articleType: "Postgraduate MD/MS Dissertation (STROBE / Cross-Sectional)",
           minMainWords: 5500,
@@ -351,16 +460,19 @@
           maxAbstractWords: 500,
           minReferences: 30,
           maxReferences: 150,
-          maxTablesFigures: 20,
+          maxTablesFigures: 25,
           abstractFormat: "Structured University Dissertation Synopsis + Chapter Format",
           checklistStandard: "University Dissertation / STROBE Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "Institutional Ethics Committee approval number, date, and PDF required + verified Plagiarism Certificate (DrillBit/Turnitin)",
           consentMode: "Signed Bilingual Informed Consent (English + Regional Script) required"
         },
-        "ntruhs_md_ms_thesis": {
-          profileId: "ntruhs_md_ms_thesis",
-          journalName: "Dr. NTRUHS / PG Medical Dissertation Pack",
+        "ntruhs_pg_dissertation": {
+          profileId: "ntruhs_pg_dissertation",
+          journalName: "Dr. NTR University of Health Sciences (NTRUHS)",
+          sourceUrl: "https://drntr.uhsap.in/",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: false,
           routeKey: "thesis",
           articleType: "Postgraduate MD/MS Dissertation",
           minMainWords: 5500,
@@ -368,7 +480,27 @@
           maxAbstractWords: 500,
           minReferences: 30,
           maxReferences: 150,
-          maxTablesFigures: 20,
+          maxTablesFigures: 25,
+          abstractFormat: "Structured University Dissertation Format",
+          checklistStandard: "University Dissertation / STROBE Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "IEC approval PDF + University Plagiarism Certificate required",
+          consentMode: "Signed Bilingual Informed Consent required"
+        },
+        "generic_thesis_template": {
+          profileId: "generic_thesis_template",
+          journalName: "Generic Indian PG Medical Dissertation Template (Verify University Circular)",
+          sourceUrl: "",
+          limitsVerifiedDate: "2026-12-17",
+          isGenericTemplate: true,
+          routeKey: "thesis",
+          articleType: "Postgraduate MD/MS Dissertation",
+          minMainWords: 5500,
+          maxMainWords: 25000,
+          maxAbstractWords: 500,
+          minReferences: 30,
+          maxReferences: 150,
+          maxTablesFigures: 25,
           abstractFormat: "Structured University Dissertation Format",
           checklistStandard: "University Dissertation / STROBE Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
@@ -399,6 +531,54 @@
 
   function recommendStudyRoute(answers) {
     var a = answers || {};
+    var ambiguities = [];
+    var candidates = [];
+
+    if ((a.q2_comparison === "cross_sectional_predictors" || a.q3_outcomeTiming === "point_prevalence") && a.q5_goal === "journal_cohort") {
+      ambiguities.push("You selected a single-timepoint prevalence/predictor structure while asking for a longitudinal Cohort journal article.");
+      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", plainEnglishWhenToPick: "Pick Cohort only if patients were followed over months/years for new outcomes (person-years / KM)." });
+      candidates.push({ routeKey: "thesis", label: "Cross-Sectional Survey / Study (STROBE)", plainEnglishWhenToPick: "Pick Cross-Sectional if all variables and outcomes were measured at a single clinic visit." });
+    } else if (a.q2_comparison === "exposed_vs_unexposed_followup" && a.q3_outcomeTiming === "point_prevalence") {
+      ambiguities.push("You indicated exposed vs unexposed follow-up groups alongside single-visit prevalence timing.");
+      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", plainEnglishWhenToPick: "Pick Cohort when follow-up time (months/person-years) separates exposure from outcome." });
+      candidates.push({ routeKey: "case-control", label: "Matched Case-Control Study (STROBE)", plainEnglishWhenToPick: "Pick Case-Control if you started by identifying outcomes/cases vs non-cases and looked backward." });
+    }
+
+    if (a.q5_goal === "pg_thesis" && (a.q1_dataSource === "single_patient" || a.q4_sampleSizeBand === "1" || a.q2_comparison === "none_single_case")) {
+      ambiguities.push("A single-patient clinical episode cannot fulfill a Postgraduate MD/MS/DNB Dissertation, which requires a sample dataset and master chart.");
+      candidates.push({ routeKey: "case", label: "Single-Patient Case Report (CARE)", plainEnglishWhenToPick: "Pick Case Report if you only have 1 interesting patient and want a journal case report." });
+      candidates.push({ routeKey: "thesis", label: "Postgraduate Dissertation (Thesis)", plainEnglishWhenToPick: "Pick Thesis if you are enrolling >= 50-100+ consecutive patients under IEC thesis protocol." });
+    }
+
+    if ((a.q1_dataSource === "published_papers" || a.q5_goal === "journal_sr") && (a.q2_comparison === "none_single_case" || a.q3_outcomeTiming === "serial_case_days" || a.picoDefined === false)) {
+      ambiguities.push("Systematic Review & Meta-Analysis requires an explicit PICO question and comparative trial arms rather than single-patient timelines.");
+      candidates.push({ routeKey: "sr", label: "Systematic Review & Meta-Analysis (PRISMA 2020)", plainEnglishWhenToPick: "Define P (population), I (intervention), C (control), O (outcome) first before searching databases." });
+      candidates.push({ routeKey: "case", label: "Clinical Case Report (CARE)", plainEnglishWhenToPick: "Pick Case Report instead if summarizing your own single hospital patient with serial lab days." });
+    }
+
+    if (ambiguities.length) {
+      var ambIssue = [{
+        severity: "P0",
+        code: "ambiguous_study_route",
+        ambiguityReasons: ambiguities,
+        candidateRoutes: candidates,
+        message: "Clarify conflicting study answers before picking a template: " + ambiguities.join(" ")
+      }];
+      attachGuidance(ambIssue, { studyType: "intake", title: "Study Design Route Clarification" });
+      return {
+        needsClarification: true,
+        routeKey: null,
+        studyType: null,
+        reportingGuideline: null,
+        recommendedScreen: null,
+        ambiguityReasons: ambiguities,
+        candidateRoutes: candidates,
+        clarificationQuestion: "Your answers point to more than one design. Pick which situation matches your real data below so ResearchMD never puts you in the wrong checklist or statistics model:",
+        issues: ambIssue,
+        journalProfile: null
+      };
+    }
+
     var routeKey = "cohort";
     var rationale = "";
     if (a.q5_goal === "pg_thesis") {
@@ -440,11 +620,15 @@
     };
     var profile = loadJournalProfile(routeKey, a.journalId);
     return {
+      needsClarification: false,
       routeKey: routeKey,
       studyType: studyTypeMap[routeKey],
       reportingGuideline: guidelineMap[routeKey],
       recommendedScreen: screenMap[routeKey],
       plainEnglishRationale: rationale,
+      ambiguityReasons: [],
+      candidateRoutes: [],
+      issues: [],
       journalProfile: profile
     };
   }
@@ -457,6 +641,23 @@
     var mainWords = Number(m.mainWords || 0);
     var absWords = Number(m.abstractWords || 0);
     var refs = Number(m.referencesCount || 0);
+    var tablesCnt = Number(m.tablesCount || 0);
+    var figuresCnt = Number(m.figuresCount || 0);
+    var tablesFiguresCnt = m.tablesAndFiguresCount != null ? Number(m.tablesAndFiguresCount) : (tablesCnt + figuresCnt);
+    var actualMetrics = {
+      mainWords: mainWords,
+      abstractWords: absWords,
+      referencesCount: refs,
+      tablesCount: tablesCnt,
+      figuresCount: figuresCnt,
+      tablesAndFiguresCount: tablesFiguresCnt
+    };
+    var comparisons = [
+      { field: "mainWords", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
+      { field: "abstractWords", actual: absWords, minLimit: null, maxLimit: p.maxAbstractWords || null, status: (p.maxAbstractWords && absWords > p.maxAbstractWords) ? "RED" : "PASS" },
+      { field: "referencesCount", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
+      { field: "tablesAndFiguresCount", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
+    ];
 
     if (p.maxMainWords && mainWords > p.maxMainWords) {
       issues.push({
@@ -512,13 +713,71 @@
       });
     }
 
+    if (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) {
+      issues.push({
+        severity: "P0",
+        code: "journal_limit_exceeded",
+        limitField: "tablesAndFiguresCount",
+        actual: tablesFiguresCnt,
+        limit: p.maxTablesFigures,
+        journalName: p.journalName,
+        message: "Combined tables + figures count (" + tablesFiguresCnt + ") exceeds " + p.journalName + " cap (" + p.maxTablesFigures + ")."
+      });
+    }
+
     attachGuidance(issues, clonePlain(context || { title: p.journalName, studyType: p.routeKey }));
     return {
       withinLimits: issues.length === 0,
+      actualMetrics: actualMetrics,
+      comparisons: comparisons,
       journalProfile: p,
       issues: issues,
       warnings: warnings
     };
+  }
+
+  function checkJournalProfileSourcing(journalProfile, checkRes, context) {
+    var p = journalProfile || {};
+    var issues = [];
+    var ctx = context || { title: p.journalName || "Journal Profile", studyType: p.routeKey || "" };
+    if (!p.isGenericTemplate) {
+      if (!/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(String(p.sourceUrl || "")) || !String(p.limitsVerifiedDate || "").trim()) {
+        issues.push({
+          severity: "P0",
+          code: "unsourced_journal_profile",
+          profileId: p.profileId || "",
+          journalName: p.journalName || "",
+          message: "Named journal profile '" + String(p.journalName || p.profileId || "unknown") + "' lacks an official instructions sourceUrl or limitsVerifiedDate."
+        });
+      }
+      var pidLow = String(p.profileId || "").toLowerCase();
+      var jNameLow = String(p.journalName || "").toLowerCase();
+      if ((pidLow.indexOf("jama") >= 0 && jNameLow.indexOf("jama") < 0) ||
+          (pidLow.indexOf("bmj") >= 0 && jNameLow.indexOf("bmj") < 0) ||
+          (pidLow.indexOf("lancet") >= 0 && jNameLow.indexOf("lancet") < 0) ||
+          (pidLow.indexOf("ijmr") >= 0 && jNameLow.indexOf("ijmr") < 0) ||
+          (pidLow.indexOf("rguhs") >= 0 && jNameLow.indexOf("rguhs") < 0) ||
+          (pidLow.indexOf("ntruhs") >= 0 && jNameLow.indexOf("ntruhs") < 0) ||
+          /\//.test(String(p.journalName || "").replace(/MD\/MS/g, "").replace(/https?:\/\/\S+/g, ""))) {
+        issues.push({
+          severity: "P0",
+          code: "unsourced_journal_profile",
+          profileId: p.profileId || "",
+          journalName: p.journalName || "",
+          message: "Journal profile ID ('" + String(p.profileId || "") + "') does not match journalName ('" + String(p.journalName || "") + "') or uses a generic slash label."
+        });
+      }
+    }
+    if (!checkRes || !checkRes.actualMetrics || !Array.isArray(checkRes.comparisons) || !checkRes.comparisons.length) {
+      issues.push({
+        severity: "P0",
+        code: "unsourced_journal_profile",
+        profileId: p.profileId || "",
+        message: "Journal limits check is missing actualMetrics and per-field limit comparisons."
+      });
+    }
+    attachGuidance(issues, ctx);
+    return issues;
   }
 
   /* ── 2. Identity, Ethics, Consent & Signed Declarations Capture ── */
@@ -546,10 +805,12 @@
     { key: "aiUse", label: "AI Assistance Disclosure Statement" }
   ];
 
-  function validateSignedDeclarations(declObj, context) {
+  function validateSignedDeclarations(declObj, context, signingMeta) {
     var d = (declObj && typeof declObj === "object") ? declObj : {};
+    var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
     var missing = [];
     var unsigned = [];
+    var parsedTimes = [];
     var i;
     for (i = 0; i < REQUIRED_DECLARATIONS.length; i++) {
       var item = REQUIRED_DECLARATIONS[i];
@@ -558,6 +819,13 @@
         missing.push(item.label + " (" + item.key + ")");
       } else if (entry.confirmedByUser !== true || !String(entry.signedAt || "").trim()) {
         unsigned.push(item.label + " (" + item.key + ")");
+      } else {
+        var ms = Date.parse(String(entry.signedAt).trim());
+        if (isNaN(ms)) {
+          unsigned.push(item.label + " (" + item.key + " invalid timestamp)");
+        } else {
+          parsedTimes.push(ms);
+        }
       }
     }
     var issues = [];
@@ -572,14 +840,46 @@
         unsignedDeclarations: unsigned,
         message: "Submission declarations are incomplete (" + parts.join("; ") + "). Explicit clinician sign-off is required before export."
       });
-      attachGuidance(issues, context);
     }
+
+    var signerId = String(sm.signerIdentity || (d.funding && d.funding.signedBy) || "").trim();
+    var sessId = String(sm.sessionId || "").trim();
+    var provMode = String(sm.signingProvenanceMode || "").trim();
+    var sortedTimes = parsedTimes.slice().sort(function (a, b) { return a - b; });
+    var minGapMs = null;
+    for (i = 1; i < sortedTimes.length; i++) {
+      var gap = sortedTimes[i] - sortedTimes[i - 1];
+      if (minGapMs === null || gap < minGapMs) minGapMs = gap;
+    }
+    var distinctTimestamps = sortedTimes.length === REQUIRED_DECLARATIONS.length && minGapMs !== null && minGapMs >= 1000;
+    if (!missing.length && !unsigned.length) {
+      if (!distinctTimestamps || !signerId || !sessId || !provMode) {
+        issues.push({
+          severity: "P0",
+          code: "batch_signed_declarations",
+          distinctTimestamps: distinctTimestamps,
+          minGapMs: minGapMs,
+          signerIdentity: signerId,
+          sessionId: sessId,
+          signingProvenanceMode: provMode,
+          message: "All 5 declarations must record distinct individual confirmation timestamps (>=1s apart), signer identity, and authenticated session provenance (batch-stamped or unattributed signing blocked)."
+        });
+      }
+    }
+    attachGuidance(issues, context);
     return {
       ok: issues.length === 0,
       requiredCount: REQUIRED_DECLARATIONS.length,
       signedCount: REQUIRED_DECLARATIONS.length - missing.length - unsigned.length,
       missing: missing,
       unsigned: unsigned,
+      distinctTimestamps: distinctTimestamps,
+      minGapSec: minGapMs !== null ? Math.round((minGapMs / 1000) * 10) / 10 : null,
+      signingProvenance: {
+        signerIdentity: signerId,
+        sessionId: sessId,
+        signingProvenanceMode: provMode || "UNSPECIFIED"
+      },
       issues: issues
     };
   }
@@ -608,22 +908,37 @@
 
     var ethicsText = String(o.ethicsText || "");
     var extracted = extractEthicsLetterFields(ethicsText);
+    var needsUserExtractionConfirm = false;
+    var extConf = (o.ethicsExtractionConfirmation && typeof o.ethicsExtractionConfirmation === "object") ? o.ethicsExtractionConfirmation : null;
     if (!o.hasEthicsOrWaiver) {
       issues.push({ severity: "P0", code: "missing_ethics_approval", message: "IEC approval reference/waiver PDF is required." });
-    } else if (o.expectedIecNumber && extracted.extractedIecNumber) {
-      var expParsed = extractEthicsLetterFields(String(o.expectedIecNumber));
-      var rawExpCode = expParsed.extractedIecNumber || String(o.expectedIecNumber).replace(/\s+(?:dated|on)\s+.*$/i, "").trim();
-      var normExp = rawExpCode.toUpperCase().replace(/\s+/g, "");
-      var normExt = String(extracted.extractedIecNumber).toUpperCase().replace(/\s+/g, "");
-      var dateMismatch = !!(expParsed.extractedDate && extracted.extractedDate && expParsed.extractedDate !== extracted.extractedDate);
-      if (normExp !== normExt || dateMismatch) {
-        issues.push({
-          severity: "P0",
-          code: "ethics_extraction_mismatch",
-          expected: o.expectedIecNumber,
-          extracted: extracted.extractedIecNumber + (extracted.extractedDate ? (" dated " + extracted.extractedDate) : ""),
-          message: "Entered IEC reference (" + o.expectedIecNumber + ") disagrees with extracted PDF number (" + extracted.extractedIecNumber + (extracted.extractedDate ? (" dated " + extracted.extractedDate) : "") + ")."
-        });
+    } else {
+      if (o.expectedIecNumber && extracted.extractedIecNumber) {
+        var expParsed = extractEthicsLetterFields(String(o.expectedIecNumber));
+        var rawExpCode = expParsed.extractedIecNumber || String(o.expectedIecNumber).replace(/\s+(?:dated|on)\s+.*$/i, "").trim();
+        var normExp = rawExpCode.toUpperCase().replace(/\s+/g, "");
+        var normExt = String(extracted.extractedIecNumber).toUpperCase().replace(/\s+/g, "");
+        var dateMismatch = !!(expParsed.extractedDate && extracted.extractedDate && expParsed.extractedDate !== extracted.extractedDate);
+        if (normExp !== normExt || dateMismatch) {
+          issues.push({
+            severity: "P0",
+            code: "ethics_extraction_mismatch",
+            expected: o.expectedIecNumber,
+            extracted: extracted.extractedIecNumber + (extracted.extractedDate ? (" dated " + extracted.extractedDate) : ""),
+            message: "Entered IEC reference (" + o.expectedIecNumber + ") disagrees with extracted PDF number (" + extracted.extractedIecNumber + (extracted.extractedDate ? (" dated " + extracted.extractedDate) : "") + ")."
+          });
+        }
+      }
+      if (!extracted.extractedIecNumber || !extracted.extractedDate || !extracted.extractedInstitution) {
+        needsUserExtractionConfirm = true;
+        if (!extConf || extConf.confirmedByUser !== true || !String(extConf.confirmedAt || "").trim()) {
+          issues.push({
+            severity: "P0",
+            code: "unconfirmed_ethics_extraction",
+            extractedEthics: extracted,
+            message: "Uploaded ethics/waiver PDF is missing an automatically extracted IEC Ref No., date, or institution; clinician must review and confirm (or create a guided IRB waiver) before export."
+          });
+        }
       }
     }
 
@@ -632,7 +947,7 @@
       issues.push({ severity: "P0", code: "missing_patient_consent", message: "Signed de-identified patient consent confirmation & PDF required." });
     }
 
-    var declCheck = validateSignedDeclarations(o.declarations, ctx);
+    var declCheck = validateSignedDeclarations(o.declarations, ctx, o.signingMeta);
     for (var di = 0; di < declCheck.issues.length; di++) {
       issues.push(declCheck.issues[di]);
     }
@@ -641,9 +956,14 @@
     return {
       ok: issues.length === 0,
       extractedEthics: extracted,
+      extractionConfirmationRequired: needsUserExtractionConfirm,
+      ethicsExtractionConfirmation: extConf,
       declarationsSummary: {
         signedCount: declCheck.signedCount,
         requiredCount: declCheck.requiredCount,
+        distinctTimestamps: declCheck.distinctTimestamps,
+        minGapSec: declCheck.minGapSec,
+        signingProvenance: declCheck.signingProvenance,
         ok: declCheck.ok
       },
       issues: issues
@@ -958,7 +1278,8 @@
     var headline = "";
 
     if (rk === "sr") {
-      headline = "Across " + String(s.kTrials || "included") + " trials (" + String(s.totalParticipants || "N") + " participants), the standard DerSimonian-Laird pooled risk ratio is " + String(s.pooledRr || "?") + " (95% CI " + String(s.ciLo || "?") + " to " + String(s.ciHi || "?") + "), with I^2 = " + String(s.i2 || "?") + "%.";
+      var i2Clean = String(s.i2 != null ? s.i2 : "").replace(/%$/, "").trim();
+      headline = "Across " + String(s.kTrials) + " trials (" + String(s.totalParticipants) + " participants), the standard DerSimonian-Laird pooled risk ratio is " + String(s.pooledRr) + " (95% CI " + String(s.ciLo) + " to " + String(s.ciHi) + ", p = " + String(s.p) + "), with I^2 = " + i2Clean + "%.";
       summaryBullets.push(headline);
       if (Number(s.hksjCiHi) >= 1.0 && Number(s.hksjCiLo) <= 1.0) {
         badNewsSignals.push({
@@ -967,15 +1288,20 @@
           plainEnglish: "Under the small-sample HKSJ interval (" + String(s.hksjCiLo) + " to " + String(s.hksjCiHi) + ", p = " + String(s.hksjP) + "), statistical significance disappears and the 95% prediction interval crosses 1.0 (" + String(s.piLo) + " to " + String(s.piHi) + ")."
         });
       }
-      if (parseFloat(String(s.i2 || "0")) >= 75) {
+      if (parseFloat(i2Clean || "0") >= 75) {
         badNewsSignals.push({
           code: "extreme_heterogeneity",
           severity: "AMBER",
-          plainEnglish: "Trials disagree widely across latitudes/populations (I^2 = " + String(s.i2) + "%), so one pooled number does not apply uniformly to every hospital setting (GRADE certainty = Low)."
+          plainEnglish: "Trials disagree widely across latitudes/populations (I^2 = " + i2Clean + "%), so one pooled number does not apply uniformly to every hospital setting (GRADE certainty = Low)."
         });
       }
     } else if (rk === "cohort") {
-      headline = "Across " + String(s.nTotal || v.rowCount || "?") + " patients (" + String(s.totalPy || "?") + " person-years), the adjusted odds ratio is " + String(s.hr || "?") + " (95% CI " + String(s.ciLo || "?") + " to " + String(s.ciHi || "?") + ", p = " + String(s.p || "?") + ").";
+      var cEst = s.adjOr != null ? s.adjOr : s.hr;
+      var cLo = s.adjCiLo != null ? s.adjCiLo : (s.hrCiLo != null ? s.hrCiLo : s.ciLo);
+      var cHi = s.adjCiHi != null ? s.adjCiHi : (s.hrCiHi != null ? s.hrCiHi : s.ciHi);
+      var cP = s.adjP != null ? s.adjP : (s.hrP != null ? s.hrP : s.p);
+      var cTotalEv = s.totalEvents != null ? Number(s.totalEvents) : (Number(s.pathwayEvents || 0) + Number(s.usualEvents || 0));
+      headline = "Across " + String(s.nTotal || v.rowCount) + " patients (" + String(s.totalPy) + " person-years; " + String(s.pathwayEvents || 0) + " vs " + String(s.usualEvents || 0) + " events), the multivariable adjusted odds ratio is " + String(cEst) + " (95% CI " + String(cLo) + " to " + String(cHi) + ", p = " + String(cP) + "; unadjusted log-rank p = " + String(s.logRankP || cP) + ").";
       summaryBullets.push(headline);
       if (Number(s.maxBaselineSmd) > 0.10) {
         badNewsSignals.push({
@@ -984,25 +1310,43 @@
           plainEnglish: "Baseline groups differ slightly before adjustment (maximum standardized mean difference = " + String(s.maxBaselineSmd) + " > 0.10), so you must report the adjusted model honestly rather than claiming perfect balance."
         });
       }
-      if (Number(s.totalEvents || 0) > 0 && Number(s.totalEvents) < 20) {
+      if (cTotalEv > 0 && cTotalEv < 20) {
         badNewsSignals.push({
           code: "sparse_events",
           severity: "AMBER",
-          plainEnglish: "Only " + String(s.totalEvents) + " total outcome events occurred, limiting statistical power for subgroup claims."
+          plainEnglish: "Only " + String(cTotalEv) + " total outcome events occurred, limiting statistical power for subgroup claims."
+        });
+      }
+      if (cHi != null && cLo != null && Number(cLo) <= 1.0 && Number(cHi) >= 1.0) {
+        badNewsSignals.push({
+          code: "null_finding_confidence_interval",
+          severity: "AMBER",
+          plainEnglish: "The primary 95% confidence interval crosses 1.0, meaning your data do NOT prove a statistically significant difference."
         });
       }
     } else if (rk === "case-control") {
-      headline = "Across matched pairs (" + String(s.discExpCase || "?") + " vs " + String(s.discExpCtrl || "?") + " discordant pairs), McNemar matched OR is " + String(s.mcnemarOr || "?") + " and conditional adjusted OR is " + String(s.adjOr || "?") + " (95% CI " + String(s.ciLo || "?") + " to " + String(s.ciHi || "?") + ").";
+      var ccExpCase = s.discExpCase != null ? s.discExpCase : s.b;
+      var ccExpCtrl = s.discExpCtrl != null ? s.discExpCtrl : s.c;
+      var ccLo = s.adjCiLo != null ? s.adjCiLo : s.ciLo;
+      var ccHi = s.adjCiHi != null ? s.adjCiHi : s.ciHi;
+      headline = "Across " + String(s.nPairs || Math.floor((v.rowCount || 0) / 2)) + " matched pairs (" + String(ccExpCase) + " vs " + String(ccExpCtrl) + " discordant pairs), McNemar matched OR is " + String(s.mcnemarOr) + " (p = " + String(s.mcnemarP) + ") and conditional adjusted OR is " + String(s.adjOr) + " (95% CI " + String(ccLo) + " to " + String(ccHi) + ", p = " + String(s.adjP) + ").";
       summaryBullets.push(headline);
-      if ((Number(s.discExpCase || 0) + Number(s.discExpCtrl || 0)) > 0 && (Number(s.discExpCase || 0) + Number(s.discExpCtrl || 0)) < 25) {
+      if ((Number(ccExpCase || 0) + Number(ccExpCtrl || 0)) > 0 && (Number(ccExpCase || 0) + Number(ccExpCtrl || 0)) < 25) {
         badNewsSignals.push({
           code: "modest_discordant_pairs",
           severity: "AMBER",
           plainEnglish: "Statistical power in a matched study depends only on discordant pairs; confidence intervals will remain fairly wide."
         });
       }
+      if (ccHi != null && ccLo != null && Number(ccLo) <= 1.0 && Number(ccHi) >= 1.0) {
+        badNewsSignals.push({
+          code: "null_finding_confidence_interval",
+          severity: "AMBER",
+          plainEnglish: "The primary 95% confidence interval crosses 1.0, meaning your data do NOT prove a statistically significant difference."
+        });
+      }
     } else if (rk === "thesis") {
-      headline = "In " + String(s.nTotal || v.rowCount || "?") + " participants, outcome prevalence is " + String(s.prevalencePct || "?") + " (" + String(s.nDr || "?") + "/" + String(s.nTotal || "?") + ") and combined predictive AUROC is " + String(s.aurocCombined || "?") + ".";
+      headline = "In " + String(s.nTotal || v.rowCount) + " participants, diabetic retinopathy prevalence is " + String(s.prevalencePct) + " (" + String(s.nDr) + "/" + String(s.nTotal) + "; STDR " + String(s.stdrPct) + "), duration adjusted OR is " + String(s.durAdjOr) + ", HbA1c adjusted OR is " + String(s.hba1cAdjOr) + ", and combined AUROC is " + String(s.aurocCombined) + ".";
       summaryBullets.push(headline);
       if (Number(s.aurocCombined) >= 0.995) {
         badNewsSignals.push({
@@ -1012,16 +1356,8 @@
         });
       }
     } else {
-      headline = "Case lab trajectory spans " + String(s.rowCount || v.rowCount || "?") + " timepoints (peak ALT " + String(s.peakAlt || "?") + " U/L, R-ratio " + String(s.rRatio || "?") + ").";
+      headline = "Case lab trajectory spans " + String(s.rowCount || v.rowCount) + " timepoints (peak ALT " + String(s.peakAlt) + " U/L, R-ratio " + String(s.rRatio) + ", Week-1 fall " + String(s.dropPct) + ", Day-" + String(s.recDay) + " ALT " + String(s.recAlt) + " U/L; RUCAM " + String(s.rucamTotal) + ", " + String(s.rucamCategory) + ").";
       summaryBullets.push(headline);
-    }
-
-    if (s.ciHi != null && s.ciLo != null && Number(s.ciLo) <= 1.0 && Number(s.ciHi) >= 1.0 && rk !== "sr") {
-      badNewsSignals.push({
-        code: "null_finding_confidence_interval",
-        severity: "AMBER",
-        plainEnglish: "The primary 95% confidence interval crosses 1.0, meaning your data do NOT prove a statistically significant difference."
-      });
     }
 
     var options = [
@@ -1054,6 +1390,60 @@
       options: options,
       positioningNote: POSITIONING_PROMISE
     };
+  }
+
+  function checkPhase1PlaceholderLeak(phase1Obj, context) {
+    var issues = [];
+    var ctx = context || { title: (phase1Obj && phase1Obj.studyKey) || "Phase 1 Summary" };
+    var strings = [];
+    function collectStr(v) {
+      if (v == null) return;
+      if (typeof v === "string") strings.push(v);
+      else if (Array.isArray(v)) {
+        for (var ai = 0; ai < v.length; ai++) collectStr(v[ai]);
+      } else if (typeof v === "object") {
+        for (var k in v) {
+          if (Object.prototype.hasOwnProperty.call(v, k)) collectStr(v[k]);
+        }
+      }
+    }
+    var target = (phase1Obj && phase1Obj.step3_plainEnglishResultsAndBadNewsEarly) ? phase1Obj.step3_plainEnglishResultsAndBadNewsEarly : phase1Obj;
+    collectStr(target);
+    var combined = strings.join("\n");
+    var m = combined.match(/\?\s*(?:to|vs|\)|,|%)|=\s*\?|\(\?|\?\s+pairs|%%|\bundefined\b|\bNaN\b|\{\{|\$\{/);
+    if (m) {
+      issues.push({
+        severity: "P0",
+        code: "phase1_plain_english_placeholder_leak",
+        sample: m[0],
+        message: "Phase 1 plain-English summary contains unbound placeholder or formatting leak ('" + m[0] + "')."
+      });
+      attachGuidance(issues, ctx);
+    }
+    return issues;
+  }
+
+  function checkTrafficLightPackageSync(packageObj, phase1Obj, context) {
+    var issues = [];
+    var p = packageObj || {};
+    var tl = (phase1Obj && phase1Obj.step5_submissionReadinessTrafficLight) ? phase1Obj.step5_submissionReadinessTrafficLight : (phase1Obj || {});
+    var pkgLight = String(p.readiness || "").toUpperCase();
+    var tlLight = String(tl.light || "").toUpperCase();
+    var pkgBlocked = !!p.submissionBlocked;
+    var tlBlocked = !!tl.submissionBlocked;
+    if ((pkgLight && tlLight && pkgLight !== tlLight) || pkgBlocked !== tlBlocked) {
+      issues.push({
+        severity: "P0",
+        code: "readiness_traffic_light_mismatch",
+        packageReadiness: pkgLight,
+        trafficLight: tlLight,
+        packageBlocked: pkgBlocked,
+        trafficBlocked: tlBlocked,
+        message: "Submission package readiness (" + pkgLight + ", blocked=" + pkgBlocked + ") disagrees with Phase 1 traffic light (" + tlLight + ", blocked=" + tlBlocked + ")."
+      });
+      attachGuidance(issues, context || { title: p.filenamePrefix || "Submission Package" });
+    }
+    return issues;
   }
 
   /* ── 4. Traffic-Light Aggregator ── */
@@ -1152,11 +1542,14 @@
     recommendStudyRoute: recommendStudyRoute,
     loadJournalProfile: loadJournalProfile,
     checkJournalLimits: checkJournalLimits,
+    checkJournalProfileSourcing: checkJournalProfileSourcing,
     extractEthicsLetterFields: extractEthicsLetterFields,
     validateSignedDeclarations: validateSignedDeclarations,
     validateIdentityEthicsConsent: validateIdentityEthicsConsent,
     validateDatasetPipeline: validateDatasetPipeline,
     buildPlainEnglishResults: buildPlainEnglishResults,
+    checkPhase1PlaceholderLeak: checkPhase1PlaceholderLeak,
+    checkTrafficLightPackageSync: checkTrafficLightPackageSync,
     evaluatePhase1Readiness: evaluatePhase1Readiness
   };
 
