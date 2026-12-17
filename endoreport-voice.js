@@ -72,7 +72,8 @@
     var self = this;
     this.stop();
     var avail = this.available();
-    this.engine = engine || (avail.live ? "live" : (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : "typed")));
+    // Whisper writes the report (more accurate on medical words, takes the vocabulary prompt); Apple live only when Whisper is absent.
+    this.engine = engine || (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : (avail.live ? "live" : "typed")));
     if (this.engine === "typed") { this.set("typed"); return this.engine; }
     var gen = ++this.gen;
     function emit(text, timing) {

@@ -11,7 +11,7 @@ import vm from 'node:vm';
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
-function world({ live = true, startFails = null } = {}) {
+function world({ live = true, startFails = null, whisper = false } = {}) {
   const w = { Math, JSON, Date, Promise, setTimeout, clearTimeout, setInterval: () => 1, clearInterval: () => {} };
   w.window = w;
   const subs = {}; const calls = { liveStart: 0, liveStop: 0, whisper: 0 };
@@ -24,7 +24,7 @@ function world({ live = true, startFails = null } = {}) {
     W.liveStop = () => { calls.liveStop++; return Promise.resolve({ ok: true }); };
   }
   w.Capacitor = { Plugins: { Whisper: W } };
-  w.SMD_NATIVE = {
+  if (whisper) w.SMD_NATIVE = {
     transcribeWhisper() { calls.whisper++; return () => {}; },
     whisperCanFlush: () => true, flushWhisper() {}, stopWhisper() {}, cancelWhisper() {}
   };
@@ -42,7 +42,7 @@ function session(w, extra = {}) {
   return { s, got };
 }
 
-test('English picks the live engine; words show while spoken and settle into utterances', async () => {
+test('with no Whisper in the build, English uses the live engine; words show while spoken and settle into utterances', async () => {
   const { w, calls, fire } = world();
   const { s, got } = session(w);
   assert.equal(s.start(), 'live');
@@ -85,17 +85,17 @@ test('pause stops the live recogniser; resume opens it again; stop drops every l
 });
 
 test('when the live recogniser cannot start, dictation moves to Whisper by itself', async () => {
-  const { w, calls } = world({ startFails: 'live-unavailable' });
+  const { w, calls } = world({ startFails: 'live-unavailable', whisper: true });
   const { s, got } = session(w);
-  s.start(); await tick();
+  s.start('live'); await tick();
   assert.equal(s.engine, 'whisper-flush');
   assert.equal(calls.whisper, 1);
   assert.equal(got.errors.length, 0, 'no error shown: the fallback is silent and works');
 });
 
 test('a live error before listening falls back too; after listening it is shown', async () => {
-  const a = world(); const A = session(a.w);
-  A.s.start(); a.fire('liveError', { code: 'recogniser-failed' });
+  const a = world({ whisper: true }); const A = session(a.w);
+  A.s.start('live'); a.fire('liveError', { code: 'recogniser-failed' });
   assert.equal(A.s.engine, 'whisper-flush');
   const b = world(); const B = session(b.w);
   B.s.start(); b.fire('liveState', { state: 'listening' }); b.fire('liveError', { code: 'recogniser-failed' });
@@ -103,18 +103,18 @@ test('a live error before listening falls back too; after listening it is shown'
 });
 
 test('microphone permission off is shown, not hidden behind a fallback', async () => {
-  const { w, calls } = world({ startFails: 'mic-permission-denied' });
+  const { w, calls } = world({ startFails: 'mic-permission-denied', whisper: true });
   const { s, got } = session(w);
-  s.start(); await tick();
+  s.start('live'); await tick();
   assert.equal(s.state, 'error'); assert.equal(calls.whisper, 0);
   assert.match(got.errors[0], /Microphone permission is off/);
 });
 
-test('Hindi, Telugu and mixed stay on Whisper; builds without liveStart use Whisper', () => {
-  for (const language of ['hi', 'te', 'mixed']) {
-    const { w } = world(); const { s } = session(w, { language });
+test('Whisper writes the report whenever the build has it, in every language', () => {
+  for (const language of ['en', 'hi', 'te', 'mixed']) {
+    const { w } = world({ whisper: true }); const { s } = session(w, { language });
     assert.equal(s.start(), 'whisper-flush', language);
   }
-  const { w } = world({ live: false }); const { s } = session(w);
+  const { w } = world({ live: false, whisper: true }); const { s } = session(w);
   assert.equal(s.start(), 'whisper-flush');
 });
