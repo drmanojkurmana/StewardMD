@@ -1417,12 +1417,14 @@
       if (F.mods.indexOf(a) !== -1) return false;
       return cited.some(function (c) { return String(c.p.heading || "").toLowerCase().indexOf(a) !== -1; });
     });
-    cited.forEach(function (c) {
+    cited.forEach(function (c, ci) {
       c.anchorN = nAnchor ? F.anchors.filter(function (a) { return c.hay.indexOf(a) !== -1; }).length : 0;
       c.expN = nExp ? F.expansion.filter(function (x) { return c.hay.indexOf(x) !== -1; }).length : 0;
       var topicN = headAnchors.length ? headAnchors.filter(function (a) { return c.hay.indexOf(a) !== -1; }).length : c.anchorN;
-      c.supported = (topicN > 0) || (c.expN > 0);
-      var bm = Math.min(1, c.score / best);
+      // Guideline library (F.mixed): `cited` arrives in the order keyword + meaning search agreed on, so that order is the
+      // signal. A leading page BOTH searches found counts as on topic even without the topic word ("whiplash" vs "neck sprain").
+      c.supported = (topicN > 0) || (c.expN > 0) || !!(F.mixed && ci < 5 && c.both);
+      var bm = F.mixed ? 1 - ci / cited.length : Math.min(1, c.score / best);
       var aCov = nAnchor ? c.anchorN / nAnchor : 0;
       var eCov = nExp ? c.expN / nExp : 0;
       var s = 0.50 * bm + 0.34 * aCov + 0.16 * eCov;
@@ -1452,7 +1454,8 @@
     // filling the whole window is how a broad question comes back narrow.
     var perHead = {}, out = [];
     for (var i = 0; i < kept.length && out.length < F.topk; i++) {
-      var h = String(kept[i].p.heading || "").toLowerCase().split(">")[0].trim() || ("_" + i);
+      // In the library the part before ">" is the whole SOURCE (Nelson, NTEP), not a chapter: limit by the full heading there.
+      var h = String(kept[i].p.heading || "").toLowerCase(); h = (F.mixed ? h : h.split(">")[0]).trim() || ("_" + i);
       if ((perHead[h] || 0) >= 2) continue;
       perHead[h] = (perHead[h] || 0) + 1;
       out.push(kept[i]);
@@ -1623,9 +1626,11 @@
       // searchP/loadRows: the native book (iOS guideline book) searches in Rust and fetches passages on demand; the JS book
       // answers the same calls synchronously wrapped in promises.
       var isValue = VALUE_Q.test(question);
+      var both = {};   // rows found by the keyword search AND the meaning search
       function searchP(qq, k) { return bk.searchP ? bk.searchP(qq, k) : Promise.resolve(bk.search(qq, k)); }
       return searchP(q, dense ? BV.POOL : TK * 4).then(function (h0) {
         var hits = dense ? BV.fuse(h0, dense, TK * 4, RAG.MIN_SCORE) : h0;
+        if (GUIDE && dense) { var kw = {}; h0.forEach(function (h) { kw[h[1]] = 1; }); dense.forEach(function (d) { if (kw[d[1]]) both[d[1]] = 1; }); }
         if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
         // A value question also searches its own words: the expansion ("valve") pushed the passage with
         // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
@@ -1642,11 +1647,11 @@
       if (!hits) return null;
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
-        return { score: h[0], p: p, hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
+        return { score: h[0], p: p, both: both[h[1]], hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
       }).filter(function (c) { return !isIndexPage(c.p.text); });
       var kept = rerankPassages(cited, {
         anchors: anchors, expansion: expansion, mods: A.mods,
-        treat: TREAT_Q.test(question), value: isValue, topk: TK
+        treat: TREAT_Q.test(question), value: isValue, topk: TK, mixed: !!(GUIDE && dense)
       });
       // Every candidate failed the floor: supported by neither an anchor nor RAG #1's vocabulary.
       if (!kept.length) return null;

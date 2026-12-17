@@ -27,3 +27,11 @@ test("a figure answers the question asked in the chat, or nothing is shown", asy
   assert.match(await ask("pathogenesis", "pulmonary embolism"), /Pathophysiology of pulmonary embolism/i);
   assert.match(await ask("which single test is most useful", "hyperkalemia"), /ECG/);
 });
+
+test("library search: a page both searches found survives without the topic word; one search alone is not enough", () => {
+  const c = (heading, both, score) => ({ score, both, p: { heading, text: heading }, hay: heading.toLowerCase() });
+  const F = { anchors: ["whiplash"], expansion: [], mods: [], topk: 5 }, pool = () => [c("Guide > Neck sprain", true, 1), c("Guide > Dermatitis", false, 9), c("Guide > Whiplash", false, 2)];
+  const heads = (mixed) => M.rerankPassages(pool(), { ...F, mixed }).map((x) => x.p.heading);
+  assert.deepEqual(heads(true).sort(), ["Guide > Neck sprain", "Guide > Whiplash"]);
+  assert.deepEqual(heads(false), ["Guide > Whiplash"]);
+});
