@@ -24,6 +24,8 @@
   var renamePid = "";
   var renameBusy = false;
   var startBusy = false;
+  var phase1RouteResult = null;
+  var phase1SelectedStudyType = "";
 
   var START_CHOICES = [
     {
@@ -258,6 +260,42 @@
     h.push('  </div>');
     h.push('  <div id="rmdTopicEntryErr"></div>');
 
+    // Phase 1 Additive 5-Question Plain-English Route Recommender + Journal Limit Loader
+    if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
+      var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
+      h.push('  <details class="rmd-card" data-rmd="phase1-route-wizard"' + (phase1RouteResult ? ' open' : '') + ' style="margin-bottom:14px;">');
+      h.push('    <summary style="cursor:pointer;font:700 15px/1.35 var(--rmd-f);color:var(--rmd-ink);">Not sure which design? Answer 5 plain questions -&gt; (Recommends Study Route &amp; Journal Limits)</summary>');
+      h.push('    <p class="rmd-muted" style="margin:6px 0 10px;font-size:13px;">' + esc(SMD.phase1.POSITIONING_PROMISE || "We catch the mistakes that get papers rejected before review.") + '</p>');
+      h.push('    <div style="display:grid;gap:8px;">');
+      for (var pqi = 0; pqi < p1Qs.length; pqi++) {
+        var pq = p1Qs[pqi];
+        h.push('      <label style="font:600 12.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">' + esc(pq.prompt));
+        h.push('        <select id="rmd_p1_' + esc(pq.id) + '" class="rmd-input" style="width:100%;margin-top:4px;">');
+        for (var poi = 0; poi < pq.options.length; poi++) {
+          var po = pq.options[poi];
+          h.push('          <option value="' + esc(po.value) + '">' + esc(po.label) + '</option>');
+        }
+        h.push('        </select>');
+        h.push('      </label>');
+      }
+      h.push('    </div>');
+      h.push('    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="phase1-recommend-route">Recommend Study Route &amp; Load Journal Limits</button>');
+      if (phase1RouteResult) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phase1-start-recommended">Use Recommended Route: ' + esc(phase1RouteResult.studyType) + '</button>');
+      }
+      h.push('    </div>');
+      if (phase1RouteResult) {
+        var jProf = phase1RouteResult.journalProfile || {};
+        h.push('    <div data-rmd="phase1-route-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-panel);font-size:13px;">');
+        h.push('      <div><strong>Recommended Route:</strong> ' + esc(phase1RouteResult.studyType) + ' (' + esc(phase1RouteResult.reportingGuideline) + ')</div>');
+        h.push('      <div style="margin-top:4px;">' + esc(phase1RouteResult.plainEnglishRationale) + '</div>');
+        h.push('      <div style="margin-top:6px;"><strong>Loaded Target Journal Limits (' + esc(jProf.journalName || "") + '):</strong> Article Type = ' + esc(jProf.articleType || "") + ', Main Body = ' + esc(String(jProf.minMainWords || "")) + '-' + esc(String(jProf.maxMainWords || "")) + ' words, Abstract &lt;= ' + esc(String(jProf.maxAbstractWords || "")) + ' words, References = ' + esc(String(jProf.minReferences || "")) + '-' + esc(String(jProf.maxReferences || "")) + ', Standard = ' + esc(jProf.checklistStandard || "") + '.</div>');
+        h.push('    </div>');
+      }
+      h.push('  </details>');
+    }
+
     // Interactive Tutorials Hub across every study design
     var tut = SMD.tutorial;
     if (tut && tut.EXAMPLES && tut.EXAMPLES.length) {
@@ -395,15 +433,16 @@
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design</label>');
       h.push('          <select id="rmd_proj_type" name="studyType">');
-      h.push('            <option value="Systematic Review & Meta-Analysis" selected>Systematic Review &amp; Meta-Analysis (PRISMA)</option>');
-      h.push('            <option value="Case Report">Case Report (CARE)</option>');
-      h.push('            <option value="Case Series">Case Series (CARE)</option>');
-      h.push('            <option value="Cohort study">Cohort Study (STROBE)</option>');
-      h.push('            <option value="Case-Control study">Case-Control Study (STROBE)</option>');
+      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review &amp; Meta-Analysis (PRISMA)</option>');
+      h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
+      h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
+      h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
+      h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
       h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
       h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Accuracy Study (STARD)</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
+      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>Postgraduate Dissertation (Thesis)</option>');
       h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
       h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');
       h.push('            <option value="Observational Cohort Synthesis">Observational Cohort Synthesis</option>');
@@ -463,6 +502,29 @@
     var newBtns = container.querySelectorAll('[data-rmd="new-project"]');
     for (var i = 0; i < newBtns.length; i++) {
       newBtns[i].onclick = function () {
+        showCreateModal = true;
+        renderProjects(container);
+      };
+    }
+
+    var p1RecBtn = container.querySelector('[data-rmd="phase1-recommend-route"]');
+    if (p1RecBtn && SMD.phase1 && typeof SMD.phase1.recommendStudyRoute === "function") {
+      p1RecBtn.onclick = function () {
+        var ans = {};
+        var qs = SMD.phase1.INTAKE_QUESTIONS || [];
+        for (var qi = 0; qi < qs.length; qi++) {
+          var selEl = container.querySelector("#rmd_p1_" + qs[qi].id);
+          if (selEl) ans[qs[qi].id] = selEl.value;
+        }
+        phase1RouteResult = SMD.phase1.recommendStudyRoute(ans);
+        phase1SelectedStudyType = phase1RouteResult ? phase1RouteResult.studyType : "";
+        renderProjects(container);
+      };
+    }
+    var p1UseBtn = container.querySelector('[data-rmd="phase1-start-recommended"]');
+    if (p1UseBtn) {
+      p1UseBtn.onclick = function () {
+        phase1SelectedStudyType = phase1RouteResult ? phase1RouteResult.studyType : "";
         showCreateModal = true;
         renderProjects(container);
       };

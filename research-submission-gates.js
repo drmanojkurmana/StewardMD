@@ -1256,6 +1256,9 @@
       if (mTxt) {
         problems.push("manuscript retains stale fixture/RED phrasing ('" + mTxt[0] + "')");
       }
+      if (/automated\s+(?:TA\s+)?pre-?filtering[\s\S]{0,60}full-?text\s+exclusion/i.test(txt)) {
+        problems.push("GREEN manuscript misattributes full-text exclusions to automated TA pre-filtering (full-text exclusions must be attributed to clinician evaluation)");
+      }
     }
     if (sProv) {
       var revs = Array.isArray(sProv.reviewers) ? sProv.reviewers : [];
@@ -2793,13 +2796,17 @@
         what: "Reporting checklist item '" + String(it.item || "") + "' cites PDF page " + String(it.citedPage || "") + ", which does not match where '" + String(it.expectedAnchor || it.section || "content") + "' appears.",
         why: "Wrong page numbers on PRISMA/STROBE/CARE checklists frustrate journal editorial staff.",
         next: "Click 'Auto-Derive Checklist Page Numbers' from your final rendered PDF before downloading the checklist.",
-        help: "Open ResearchMD -> Checklist -> Click 'Re-index Page Numbers from Final PDF'."
+        help: "Open ResearchMD -> Checklist -> Click 'Re-index Page Numbers from Final PDF'.",
+        tpl: "PDF-Indexed Reporting Checklist Page Reference Map",
+        ex: "Re-index checklist items against actual final PDF text coordinates so every cited page p.N matches the rendered PDF."
       },
       missing_package_file: {
         what: "Submission bundle is missing declared file '" + String(it.fileName || "package file") + "'.",
         why: "Declarations claim that the manuscript, cover letter, checklist, dataset CSV, and analysis script are packaged together.",
         next: "Re-run Package Export so all declared artefacts are written cleanly to your submission folder.",
-        help: "Open ResearchMD -> Package Export -> Generate Complete Zip Bundle."
+        help: "Open ResearchMD -> Package Export -> Generate Complete Zip Bundle.",
+        tpl: "Complete Journal Submission Package File Manifest",
+        ex: "Include manuscript PDF, cover-letter PDF, checklist PDF, bound dataset CSV, and analysis.R script together."
       },
       placeholder_author: {
         what: "Author field still contains a placeholder name such as 'Student Researcher' or 'Demo Author'.",
@@ -2951,6 +2958,96 @@
         help: "Open ResearchMD -> Ethics & Package -> Attach or Guided-Create Waiver/IEC PDF.",
         tpl: "Pre-Filled Institutional Ethics / IRB Exemption Request & Waiver Attestation",
         ex: "Secondary synthesis of aggregate published trial summary data for '" + String(titleTxt || "Systematic Review") + "' qualifies for IRB exemption / waiver; attach signed institutional waiver PDF before final upload."
+      },
+      generic_guidance_text: {
+        what: "A readiness guidance card reused placeholder or generic copy instead of specific instructions for this exact failure (" + String(it.targetCode || code) + ").",
+        why: "Non-researcher clinicians need exact instructions telling them which field to fix and where to find the real document, never vague boilerplate.",
+        next: "Replace placeholder/generic text in buildGuidedRecovery with exact field-level instructions pre-filled from '" + String(titleTxt || "the active workspace") + "'.",
+        help: "Open ResearchMD -> Readiness Drawer -> Inspect Code-Specific Fix Card.",
+        tpl: "Code-Specific Guided Recovery Schema",
+        ex: "Explain what field failed, why journals check it, the exact next tap, and real pre-filled workspace values."
+      },
+      placeholder_prefill_in_guidance: {
+        what: "Guided recovery pre-filled fields still contain generic placeholder text (e.g. 'Your Medical Institution' or placeholder PICO strings).",
+        why: "Unreplaced placeholder pre-fills confuse clinicians and leak template stubs when registering protocols or ethics requests.",
+        next: "Bind the real study title, author names, institution, and PICO summary from '" + String(titleTxt || "this study") + "' into prefilledFields.",
+        help: "Open ResearchMD -> Intake -> Verify Real Project Prefills.",
+        tpl: "Real-Workspace Prefill Binding",
+        ex: "Populate prefilledFields.studyTitle and prefilledFields.institution directly from saved user intake."
+      },
+      guidance_video_topic_mismatch: {
+        what: "A guided fix card attached a walkthrough video whose topic (" + String(it.videoTitle || "unrelated tutorial") + ") does not match gate '" + String(it.targetCode || code) + "'.",
+        why: "Showing an SPSS or COI video on an author-email or baseline-balance error misleads a clinician trying to fix the problem.",
+        next: "Match walkthroughVideo strictly to the exact gate topic (or set walkthroughVideo to null and rely on the in-app step-by-step fix card).",
+        help: "Open ResearchMD -> Help Media Validator -> Omit Mismatched Video / Use In-App Card.",
+        tpl: "Verified Exact-Topic Video Mapping Rule",
+        ex: "Only attach PROSPERO/ORCID/CTRI/IEC/Consent/COI videos to matching codes; use in-app cards everywhere else."
+      },
+      branding_in_submission_pdf: {
+        what: "Clean Submission PDF still contains app footer/watermark text ('Created using ResearchMD | Powered by StewardMD').",
+        why: "Submission manuscripts must be completely unbranded to avoid immediate editorial desk-rejection.",
+        next: "Switch from Draft Preview to Clean Unbranded Submission Package export and verify brandingScanPass is true.",
+        help: "Open ResearchMD -> Export -> Select Clean Unbranded Submission Package.",
+        tpl: "Unbranded Submission Export Checklist",
+        ex: "Ensure header/footer branding and draft watermarks are stripped only in verified GREEN submission exports."
+      },
+      wordcount_header_in_submission_pdf: {
+        what: "Submission PDF contains an internal 'Word count: Main text...' tracking header.",
+        why: "Internal drafting metadata headers clutter journal manuscripts and signal unfinalized export templates.",
+        next: "Re-export in Clean Submission Mode so internal word-count headers move strictly into the package metadata JSON.",
+        help: "Open ResearchMD -> Export -> Regenerate Clean Submission PDF.",
+        tpl: "Submission Header Strip Rule",
+        ex: "Report word counts cleanly in the Cover Letter / Title Page rather than internal app status bars."
+      },
+      placeholder_author_in_submission_pdf: {
+        what: "Submission PDF prints a default placeholder author ('Student Researcher' or 'Clinical Mentor').",
+        why: "Submitting with sample placeholder names causes immediate administrative rejection.",
+        next: "Enter all real author full names, credentials, institutional affiliations, and corresponding email in Intake Step 1.",
+        help: "Open ResearchMD -> Intake Step 1 -> Authors & Affiliations.",
+        tpl: "ICMJE Author Block Template",
+        ex: "Dr. First Last, MD, Department of Medicine, Teaching Hospital (first.last@hospital.edu)."
+      },
+      unsigned_declarations: {
+        what: "One or more mandatory submission declarations are missing or lack explicit clinician sign-off (" + String(it.message || "Funding, COI, CRediT, Data, AI-Use") + ").",
+        why: "ICMJE and medical universities require explicit user confirmation and timestamped sign-off for Funding, Conflicts of Interest, CRediT roles, Data Availability, and AI Assistance before submission.",
+        next: "Review the 5 pre-filled declarations in ResearchMD -> Declarations, tick 'I confirm this declaration', and click Save & Sign.",
+        help: "Open ResearchMD -> Guided Completion -> Signed Declarations (Funding, COI, CRediT, Data, AI-Use).",
+        tpl: "ICMJE 5-Part Signed Submission Declarations Template",
+        ex: "All 5 declarations (funding, coi, credit, dataAvailability, aiUse) carry non-empty wording, confirmedByUser=true, and an ISO timestamp.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      journal_limit_exceeded: {
+        what: "Manuscript length or reference count exceeds the loaded target journal limits (" + String(it.journalName || "target journal") + ": " + String(it.actual || "") + " vs max " + String(it.limit || "") + ").",
+        why: "Journals automatically screen word-count, abstract-length, and reference caps at submission intake.",
+        next: "Trim tight repetition in Introduction/Discussion or switch to an Article Type/Journal profile with matching limits.",
+        help: "Open ResearchMD -> Target Journal Profile -> Check Word & Reference Caps.",
+        tpl: "Journal Article-Type Limit Compliance Checklist",
+        ex: "Target max main words, abstract limit, and reference cap loaded at Step 1 remain GREEN prior to export."
+      },
+      dataset_validation_failed: {
+        what: "Dataset validation caught structural or biological errors (" + String(it.message || "duplicate IDs, impossible values, date inversions, or missing required columns") + ").",
+        why: "Running statistics on duplicate rows, inverted dates, events > N, or impossible lab values produces invalid results and desk-rejection.",
+        next: "Open your Excel/CSV sheet, fix the flagged row(s)/column(s), and re-upload your corrected CSV to recompute statistics.",
+        help: "Open ResearchMD -> Data & Stats -> Fix Flagged Dataset Rows & Re-run Pipeline.",
+        tpl: "Tidy Clinical Dataset Pre-Flight Validation Rules",
+        ex: "Unique IDs, chronological dates, 0 <= events <= n, age 0-120, HbA1c 3-25%, no 100% empty columns."
+      },
+      ethics_extraction_mismatch: {
+        what: "IEC approval reference entered manually (" + String(it.expected || "") + ") differs from the number extracted from your uploaded ethics PDF (" + String(it.extracted || "") + ").",
+        why: "Discrepancies between intake text and the attached PDF certificate raise administrative/ethics queries.",
+        next: "Confirm the exact Ref No. printed on your signed IEC PDF or replace the uploaded PDF with the matching certificate.",
+        help: "Open ResearchMD -> Ethics & Consent -> Confirm Extracted IEC Details.",
+        tpl: "Extracted Ethics Metadata Confirmation Prompt",
+        ex: "Match IEC Ref No. extracted from uploaded PDF verbatim before locking submission readiness.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      missing_affiliations: {
+        what: "Author institutional affiliation is missing.",
+        why: "Journals and cover letters require full department and institution details for every listed author.",
+        next: "Enter your department, institution, and city in Intake Step 1 -> Institution / Affiliation.",
+        help: "Open ResearchMD -> Intake Step 1 -> Enter Institutional Affiliation.",
+        tpl: "Institutional Affiliation Format",
+        ex: "Department of General Medicine, Government Medical College & Hospital."
       }
     };
 
@@ -3059,7 +3156,7 @@
         var isCtriVid = vidUrl.indexOf("5bBJJEakklU") >= 0 || /\bctri\b/i.test(vidTitle);
         var mismatch = false;
         if (isCsvVid && !/spss|csv_import/i.test(code)) mismatch = true;
-        if (isDeclVid && !/coi|conflict/i.test(code)) mismatch = true;
+        if (isDeclVid && !/coi|conflict|unsigned_declarations/i.test(code)) mismatch = true;
         if (isProspVid && !/prospero|prospective/i.test(code)) mismatch = true;
         if (isIecVid && !/ethics|iec|waiver/i.test(code)) mismatch = true;
         if (isConVid && !/consent/i.test(code)) mismatch = true;

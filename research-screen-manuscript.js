@@ -8702,7 +8702,24 @@
       h.push('    <summary style="cursor:pointer;font:600 13px/1.4 var(--rmd-f);color:var(--rmd-ink);">Submission readiness checklist (' + redList.length + ' RED, ' + amberList.length + ' AMBER, ' + greenList.length + ' GREEN)</summary>');
       h.push('    <ul class="rmd-preflight-list">');
       for (var ri = 0; ri < redList.length; ri++) {
-        h.push('      <li class="rmd-preflight-item" style="color:#B91C1C;"><span><strong>[RED Blocker]</strong> ' + esc(redList[ri].message) + '</span></li>');
+        var rItem = redList[ri];
+        var rGuide = rItem && rItem.guidance ? rItem.guidance : null;
+        h.push('      <li class="rmd-preflight-item" style="color:#B91C1C;"><span><strong>[RED Blocker]</strong> ' + esc(rItem.message) + '</span>');
+        if (rGuide) {
+          h.push('        <details class="rmd-guided-fix-card" style="margin-top:4px;padding:6px 8px;border:1px solid rgba(185,28,28,0.25);border-radius:6px;background:rgba(255,255,255,0.85);font-size:12px;color:var(--rmd-ink);">');
+          h.push('          <summary style="cursor:pointer;font-weight:600;color:#991B1B;">How to fix this (' + esc(rGuide.code || "guided step") + ')</summary>');
+          if (rGuide.plainEnglishWhat) h.push('          <div style="margin-top:4px;"><strong>What is wrong:</strong> ' + esc(rGuide.plainEnglishWhat) + '</div>');
+          if (rGuide.plainEnglishWhy) h.push('          <div style="margin-top:2px;"><strong>Why it matters:</strong> ' + esc(rGuide.plainEnglishWhy) + '</div>');
+          if (rGuide.exactNextStep) h.push('          <div style="margin-top:2px;"><strong>Next step:</strong> ' + esc(rGuide.exactNextStep) + '</div>');
+          if (rGuide.templateName) h.push('          <div style="margin-top:2px;"><strong>Template:</strong> ' + esc(rGuide.templateName) + '</div>');
+          if (rGuide.exampleText) h.push('          <div style="margin-top:2px;"><strong>Example:</strong> ' + esc(rGuide.exampleText) + '</div>');
+          if (rGuide.inAppHelp) h.push('          <div style="margin-top:2px;"><strong>Where in app:</strong> ' + esc(rGuide.inAppHelp) + '</div>');
+          if (rGuide.walkthroughVideo && rGuide.walkthroughVideo.url) {
+            h.push('          <div style="margin-top:3px;"><a href="' + esc(rGuide.walkthroughVideo.url) + '" target="_blank" rel="noopener">Watch verified guide: ' + esc(rGuide.walkthroughVideo.title || rGuide.walkthroughVideo.url) + '</a></div>');
+          }
+          h.push('        </details>');
+        }
+        h.push('      </li>');
       }
       for (var ii = 0; ii < pf.issues.length; ii++) {
         var iss = pf.issues[ii];
@@ -8763,8 +8780,42 @@
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Plagiarism Software<select id="rmd_qf_plag_tool" class="rmd-input" style="width:100%;margin-top:4px;">' + ['DrillBit', 'Turnitin', 'iThenticate', 'Ouriginal'].map(function (tOpt) { return '<option value="' + tOpt + '"' + (curPlagTool === tOpt ? ' selected' : '') + '>' + tOpt + '</option>'; }).join('') + '</select></label>');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Dataset / Master Chart CSV<input type="file" id="rmd_qf_dataset_file" accept=".csv,text/csv" style="width:100%;margin-top:4px;font-size:11px;">' + ((man && man.datasetHash) ? ('<span style="color:#065F46;font-family:monospace;">SHA256: ' + esc(man.datasetHash.slice(0, 12)) + '... (' + esc(man.datasetRowCount || 0) + ' rows)</span>') : '<span style="color:#92400E;">Upload CSV to recompute &amp; bind stats</span>') + '</label>');
         h.push('    </div>');
+        if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
+          var p1Decls = SMD.phase1.REQUIRED_DECLARATIONS;
+          var savedDecls = (man && man.signedDeclarations && typeof man.signedDeclarations === "object") ? man.signedDeclarations : {};
+          h.push('    <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);display:grid;gap:4px;">');
+          h.push('      <div style="font:600 12px/1.3 var(--rmd-f);color:var(--rmd-ink);">Signed Submission Declarations (ICMJE 5-Part Sign-Off)</div>');
+          h.push('      <div style="display:flex;flex-wrap:wrap;gap:10px;">');
+          for (var pdi = 0; pdi < p1Decls.length; pdi++) {
+            var pdItem = p1Decls[pdi];
+            var isChk = !!(savedDecls[pdItem.key] && savedDecls[pdItem.key].confirmedByUser);
+            h.push('        <label style="display:flex;align-items:center;gap:5px;font:500 11.5px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_decl_' + esc(pdItem.key) + '"' + (isChk ? ' checked' : '') + '> ' + esc(pdItem.label) + '</label>');
+          }
+          h.push('      </div>');
+          h.push('    </div>');
+        }
         h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-quick-save">Save &amp; Re-check Readiness</button></div>');
         h.push('  </div>');
+      }
+    }
+    if (!evalRes.isDemo && SMD.phase1 && typeof SMD.phase1.buildPlainEnglishResults === "function" && man && man.datasetStats) {
+      var p1Pe = SMD.phase1.buildPlainEnglishResults(proj && (proj.studyType || proj.study_type), man.datasetStats, { rowCount: man.datasetRowCount });
+      if (p1Pe && p1Pe.headlinePlainEnglish) {
+        h.push('  <details style="margin-top:8px;padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.65);font-size:12.5px;color:var(--rmd-ink);"' + (p1Pe.hasBadNews ? ' open' : '') + '>');
+        h.push('    <summary style="cursor:pointer;font-weight:600;">Plain-English Results Summary' + (p1Pe.hasBadNews ? ' (Bad News Early Alerts)' : '') + '</summary>');
+        h.push('    <div style="margin-top:6px;">' + esc(p1Pe.headlinePlainEnglish) + '</div>');
+        if (p1Pe.hasBadNews && Array.isArray(p1Pe.badNewsSignals)) {
+          for (var bsi = 0; bsi < p1Pe.badNewsSignals.length; bsi++) {
+            h.push('    <div style="margin-top:4px;color:#92400E;"><strong>[Notice]</strong> ' + esc(p1Pe.badNewsSignals[bsi].plainEnglish) + '</div>');
+          }
+          h.push('    <div style="margin-top:6px;font-weight:600;">Your options before submission:</div>');
+          h.push('    <ul style="margin:4px 0 0 18px;padding:0;">');
+          for (var oi = 0; oi < (p1Pe.options || []).length; oi++) {
+            h.push('      <li><strong>' + esc(p1Pe.options[oi].label) + ':</strong> ' + esc(p1Pe.options[oi].actionText) + '</li>');
+          }
+          h.push('    </ul>');
+        }
+        h.push('  </details>');
       }
     }
     h.push('</div>');
@@ -10421,6 +10472,22 @@
       if (emailEl && emailEl.value.trim()) manObj.correspondingEmail = emailEl.value.trim();
       if (waiverEl) manObj.iecWaiver = !!waiverEl.checked;
       if (consentEl) manObj.consentObtained = !!consentEl.checked;
+      if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
+        manObj.signedDeclarations = manObj.signedDeclarations && typeof manObj.signedDeclarations === "object" ? manObj.signedDeclarations : {};
+        var nowIso = new Date().toISOString();
+        for (var dsi = 0; dsi < SMD.phase1.REQUIRED_DECLARATIONS.length; dsi++) {
+          var dk = SMD.phase1.REQUIRED_DECLARATIONS[dsi].key;
+          var dcEl = container.querySelector("#rmd_qf_decl_" + dk);
+          if (dcEl) {
+            var prevSt = (manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].statement) || (SMD.phase1.REQUIRED_DECLARATIONS[dsi].label + " confirmed by corresponding author.");
+            manObj.signedDeclarations[dk] = {
+              statement: prevSt,
+              confirmedByUser: !!dcEl.checked,
+              signedAt: dcEl.checked ? ((manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].signedAt) || nowIso) : ""
+            };
+          }
+        }
+      }
       var acSaveMod = acadMod();
       var qPid = (curProj && (curProj.id || curProj.serverId)) || st.projectId || "";
       if (acSaveMod && typeof acSaveMod.readMeta === "function" && typeof acSaveMod.writeMeta === "function" && qPid) {
