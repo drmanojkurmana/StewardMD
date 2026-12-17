@@ -165,5 +165,32 @@ const wl = P.wrapLines(BP3D, 300, mono);
 ok("wrapLines keeps every word, in order, within the width", wl.join(" ") === BP3D && wl.length > 1 && wl.every((l) => mono(l) <= 300 || !/ /.test(l)));
 ok("wrapLines: short text is one line, empty is none", P.wrapLines("a b", 300, mono).length === 1 && P.wrapLines("", 300, mono).length === 0);
 
+// --- the whole-body living-CT model is off by default (owner, 2026-12-17) ---
+{
+  const mb = {
+    systems: [{ id: "skeletal", name: "Skeleton", color: "#e2d9ba", desc: "bones" }], regions: ["THORAX"],
+    sources: [{ id: "atlas", short: "Atlas" }, { id: "bp3d", short: "Reference" }, { id: "live", short: "Living CT", modules: ["ct-live-torso-axial"] }, { id: "body", short: "Whole body", modules: ["ct-live-body-axial", "ct-live-body-coronal"] }],
+    chunks: [{ id: "a", src: 0, system: "skeletal" }, { id: "b", src: 1, system: "skeletal" }, { id: "c", src: 2, system: "skeletal" }, { id: "za-skeletal-bone-0", src: 3, system: "skeletal", i: 300 }],
+    parts: [["P0", "Rib", "", 0, 0, 0, 0, 3, [0, 0, 0, 1, 1, 1], "RIB", 0], ["P1", "Rib", "", 0, 0, 1, 0, 3, [0, 0, 0, 1, 1, 1], "RIB", 1], ["P2", "Rib", "", 0, 0, 2, 0, 3, [0, 0, 0, 1, 1, 1], "RIB", 2], ["P3", "Rib", "", 0, 0, 3, 0, 3, [0, 0, 0, 1, 1, 1], "RIB", 3]],
+    concepts: [], links: {},
+    planes: { "ct-live-torso-axial": { a: 1 }, "ct-live-body-axial": { a: 2 }, "ct-live-body-coronal": { a: 3 } },
+    canon: { RIB: { kind: "concept", name: "Rib", parts: [0], live: [1], body: [2], atlas: [3] } },
+    body: { frame: "s1045" },
+    atlas: { lod: { chunks: [{ id: "za-skeletal-bone-0-lo", of: "za-skeletal-bone-0", system: "skeletal", i: 150 }] } },
+  };
+  const nb = P.withoutBody(mb);
+  ok("withoutBody drops the Whole body tab, its chunks, its planes and canon links", nb.sources.map((x) => x.id).join() === "atlas,bp3d,live" &&
+    !nb.chunks.some((c) => c.src === 2) && !nb.planes["ct-live-body-axial"] && !nb.planes["ct-live-body-coronal"] && nb.planes["ct-live-torso-axial"] &&
+    !("body" in nb.canon.RIB) && nb.canon.RIB.live.length === 1 && nb.canon.RIB.atlas.length === 1 && nb.body === null && nb.noBody === true);
+  ok("withoutBody leaves the input manifest untouched", mb.sources.length === 4 && mb.chunks.length === 4 && mb.canon.RIB.body.length === 1 && mb.planes["ct-live-body-axial"]);
+  const dn = P.parseManifest(nb);
+  ok("search never offers a whole-body mesh once it is off", dn.noBody && P.search("rib", dn, 30, 2).length === 0 && P.search("rib", dn, 30, 1).length === 1 &&
+    P.search("rib", P.parseManifest(mb), 30, 2).length === 1);
+  ok("atlasLod: used when it covers every atlas chunk", (P.atlasLod(dn) || []).length === 1 && P.atlasLod(dn)[0].lod === true && P.atlasLod(dn)[0].src === 3);
+  const stale = P.parseManifest(Object.assign({}, nb, { atlas: { lod: { chunks: [{ id: "x-lo", of: "gone", system: "skeletal" }] } } }));
+  ok("atlasLod: a stale LOD (a full chunk it does not cover) is ignored, full detail loads", P.atlasLod(stale) === null && P.atlasLod(P.parseManifest(Object.assign({}, nb, { atlas: {} }))) === null);
+}
+ok("whole-body flag defaults OFF", /BODY_DEFAULT_ON = false/.test(SRC));
+
 console.log(`atlas3d-pure: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

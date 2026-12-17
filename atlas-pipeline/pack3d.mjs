@@ -9,6 +9,8 @@
  *          live.json (parts + chunks) for bp3d_import.py to merge.
  *   lod    read the shipped BodyParts3D chunks from manifest.json and write a mobile LOD set
  *          (<system>-N.lo.bin.gz, ~40% of the triangles, 0.4% error bound) + lod.json.
+ *   atlas-lod  the same for the Z-Anatomy atlas body (za-*.lo.bin.gz) + atlas-lod.json;
+ *          merge it with `python3 za_merge.py lod --write`.
  *
  * Usage:  node pack3d.mjs live --in work/live3d --out atlas/3d --base 2227
  *         node pack3d.mjs live --in work/body3d --out atlas/3d --base 2293 --prefix body- --json body.json
@@ -144,7 +146,8 @@ if (mode === "live") {
   const packer = new Packer("", ".lo.bin.gz");
   let tris = 0, src = 0;
   const bySystem = new Map();
-  manifest.parts.forEach((p, i) => { if (p[10] === 1) return; const c = manifest.chunks[p[5]]; (bySystem.get(c.system) ?? bySystem.set(c.system, []).get(c.system)).push(i); });
+  // BodyParts3D only (src 0): living CT has one level, the atlas body has its own atlas-lod set
+  manifest.parts.forEach((p, i) => { if (p[10]) return; const c = manifest.chunks[p[5]]; (bySystem.get(c.system) ?? bySystem.set(c.system, []).get(c.system)).push(i); });
   const raws = new Map();
   const raw = (ci) => { if (!raws.has(ci)) { const c = manifest.chunks[ci]; raws.set(ci, gunzipSync(fs.readFileSync(path.join(OUT, c.url.split("/").pop())))); } return raws.get(ci); };
   const partsLo = new Array(manifest.parts.length).fill(null);
@@ -170,6 +173,50 @@ if (mode === "live") {
   packer.write();
   fs.writeFileSync(path.join(OUT, "lod.json"), JSON.stringify({ ratio, error, chunks: packer.chunks, parts: partsLo, stats: { sourceTriangles: src, triangles: tris, gz: packer.chunks.reduce((s, c) => s + c.gz, 0) } }));
   console.log(JSON.stringify({ sourceTriangles: src, triangles: tris, chunks: packer.chunks.length, gzMB: +(packer.chunks.reduce((s, c) => s + c.gz, 0) / 1e6).toFixed(1) }));
+} else if (mode === "atlas-lod") {
+  // Mobile LOD for the Z-Anatomy atlas body (src 3). One source chunk -> one LOD chunk with the same
+  // system and tissue tint (the viewer colours per chunk), each part's sub-mesh simplified on its own
+  // (a part can span several tinted chunks, so this works per chunk and per pid, not per part row).
+  // `of` names the full chunk an LOD chunk stands in for; the viewer swaps only a complete set.
+  const manifest = JSON.parse(fs.readFileSync(path.join(OUT, "manifest.json"), "utf8"));
+  const ratio = +opt("ratio", 0.4), error = +opt("error", 0.004);
+  const packer = new Packer("", ".lo.bin.gz");
+  let tris = 0, src = 0, maxErr = 0;
+  const srcChunks = manifest.chunks.filter((c) => c.src === 3);
+  const lodChunks = [];
+  for (const c of srcChunks) {
+    const buf = gunzipSync(fs.readFileSync(path.join(OUT, c.url.split("/").pop())));
+    const posAll = new Float32Array(buf.buffer, buf.byteOffset + c.pos, c.v * 3);
+    const pidAll = new Uint16Array(buf.buffer, buf.byteOffset + c.pid, c.v);
+    const idxAll = new Uint32Array(buf.buffer, buf.byteOffset + c.idx, c.i);
+    const byPid = new Map();
+    for (let t = 0; t < idxAll.length; t += 3) {
+      const pid = pidAll[idxAll[t]];
+      (byPid.get(pid) ?? byPid.set(pid, []).get(pid)).push(idxAll[t], idxAll[t + 1], idxAll[t + 2]);
+    }
+    packer.begin(c.system, c.tint || null);
+    packer.cur.name = c.id + "-lo";
+    for (const [pid, list] of byPid) {
+      const remap = new Map(), pos = [];
+      const idx = new Uint32Array(list.length);
+      for (let k = 0; k < list.length; k++) {
+        let nv = remap.get(list[k]);
+        if (nv === undefined) { nv = remap.size; remap.set(list[k], nv); pos.push(posAll[list[k] * 3], posAll[list[k] * 3 + 1], posAll[list[k] * 3 + 2]); }
+        idx[k] = nv;
+      }
+      src += idx.length / 3;
+      const s = simplify(new Float32Array(pos), idx, ratio, error, 24);
+      maxErr = Math.max(maxErr, s.err); tris += s.idx.length / 3;
+      packer.cur.bytes = 0;                               // one LOD chunk per source chunk, never split
+      packer.add(c.system, pid, s.pos, smoothNormals(s.pos, s.idx), s.idx, c.tint || null);
+    }
+    packer.flush();
+    lodChunks.push({ ...packer.chunks[packer.chunks.length - 1], src: 3, of: c.id });
+  }
+  packer.write();
+  const stats = { sourceTriangles: src, triangles: tris, maxError: maxErr, gz: lodChunks.reduce((s, c) => s + c.gz, 0), sourceGz: srcChunks.reduce((s, c) => s + c.gz, 0) };
+  fs.writeFileSync(path.join(OUT, "atlas-lod.json"), JSON.stringify({ ratio, error, chunks: lodChunks, stats }));
+  console.log(JSON.stringify({ chunks: lodChunks.length, sourceTriangles: src, triangles: tris, maxError: +maxErr.toFixed(4), gzMB: +(stats.gz / 1e6).toFixed(1), sourceGzMB: +(stats.sourceGz / 1e6).toFixed(1) }));
 } else {
-  console.error("usage: pack3d.mjs live|lod ..."); process.exit(2);
+  console.error("usage: pack3d.mjs live|lod|atlas-lod ..."); process.exit(2);
 }

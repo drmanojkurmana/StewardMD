@@ -148,8 +148,21 @@ CT/MRI slice modules, so a structure links both ways between a 3D mesh and the s
   (without it a coronal cut hid the liver entirely).
 - **LOD:** `*.lo.bin.gz` (meshoptimizer `simplify`, 60% triangles, error 0.004) is the default on
   touch devices (`isTouch()`), full detail on desktop; the Layers panel switch persists in
-  `localStorage smd_atlas3d_lod`. Only the reference body has an LOD set; the living body is
-  4.5 MB as is.
+  `localStorage smd_atlas3d_lod`. The reference body and (since 2026-12-17) the Atlas body have LOD sets;
+  the living bodies have one level. Atlas LOD: `MESHOPT_DIR=<dir with meshoptimizer> node atlas-pipeline/pack3d.mjs
+  atlas-lod --out atlas/3d --error 0.006` (one `za-*-lo.<hash>.lo.bin.gz` per full atlas chunk, same system + tint,
+  simplified per part inside each chunk; 1.54M -> 0.92M triangles, 19.4 -> 11.8 MB gz) then
+  `python3 atlas-pipeline/za_merge.py lod --write` (-> `manifest.atlas.lod`, each chunk carries `of` = its full chunk).
+  `atlasLod()` in atlas3d.js uses it only when it covers EVERY full atlas chunk, so a stale LOD after a Z-Anatomy
+  rebuild falls back to full detail instead of showing a body with pieces missing. meshoptimizer 1.3.0 was installed
+  outside the repo (`/tmp/meshopt`), not in package.json. New `.lo.bin.gz` files also need the R2 upload below;
+  until then phones fetch them from the committed copy (`dataBases()` fallback).
+- **Whole-body living-CT model OFF by default (owner, 2026-12-17):** flag `smd_atlas3d_wholebody` / `?a3dbody=1`,
+  default off (`BODY_DEFAULT_ON` in atlas3d.js). `withoutBody()` strips the `body` source, its chunks (src 2), its
+  CT planes and `canon.*.body` before `parseManifest`, so the Whole body tab, whole-body meshes in search, Show in 3D
+  at a whole-body slice and the whole-body Immersive all go; Immersive CT opens on the living torso. The 2D
+  whole-body CT modules (and their T1-L5 / rib labels) stay. The data stays in the manifest, so the flag brings it
+  back on one device. The reference/atlas all-regions chip reads "All" while it is off.
 - **Search is unified:** a query lists the RadioAnatome structure (CT/MRI) first, then FMA
   concepts, then meshes; the pure test pins that order.
 - **Human Atlas mis-files brain ventricles as `cardiac`** (and choroid plexus / flexor
