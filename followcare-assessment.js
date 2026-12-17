@@ -33,7 +33,7 @@
   }
 
   var MSG = {
-    green: function (n) { return "Good — you appear to be recovering well. Please continue your medicines and instructions." + (n ? " Your next check-in is on day " + n + "." : " Your follow-up is complete if you have no new concerns."); },
+    green: function (n) { return "Good: you appear to be recovering well. Please continue your medicines and instructions." + (n ? " Your next check-in is on day " + n + "." : " Your follow-up is complete if you have no new concerns."); },
     yellow: function (n) { return "Thanks. A few things need watching. Please keep following your instructions and take your medicines. We'll check in again" + (n ? " on day " + n + "." : " soon."); },
     orange: function () { return "Some of your answers are concerning. Please contact your treating team today to arrange a review. If you feel much worse, seek medical care sooner."; },
     red: function () { return "Your answers suggest you may need urgent medical attention. Please seek urgent medical care now or call your local emergency number. Your care team is being notified."; }

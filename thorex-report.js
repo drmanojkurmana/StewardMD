@@ -175,12 +175,12 @@
     var consider = findings.filter(function (f) { return tierOfItem(f) === "consider"; });
     var low = findings.filter(function (f) { return tierOfItem(f) === "low"; });
     var parts = [];
-    if (diag.length) parts.push("Findings support " + labelsOf(diag) + " (>75% AI confidence) — may be read as a working diagnosis pending radiologist confirmation.");
-    if (consider.length) parts.push("Differential consideration" + (consider.length > 1 ? "s" : "") + ": " + labelsOf(consider) + " (50–75% AI confidence) — correlate clinically.");
+    if (diag.length) parts.push("Findings support " + labelsOf(diag) + " (>75% AI confidence): may be read as a working diagnosis pending radiologist confirmation.");
+    if (consider.length) parts.push("Differential consideration" + (consider.length > 1 ? "s" : "") + ": " + labelsOf(consider) + " (50–75% AI confidence): correlate clinically.");
     if (!diag.length && !consider.length) {
       // Nothing above 50% → say plainly the study may be normal (a hyperinflated-but-borderline film reads clean).
-      var normal = "No finding reached a confidence level suggesting an acute abnormality — the study may be normal.";
-      if (low.length) normal += " Low-confidence (≤50%): " + labelsOf(low) + " — likely incidental/borderline; correlate only if clinically relevant.";
+      var normal = "No finding reached a confidence level suggesting an acute abnormality: the study may be normal.";
+      if (low.length) normal += " Low-confidence (≤50%): " + labelsOf(low) + ": likely incidental/borderline; correlate only if clinically relevant.";
       parts.push(normal);
     } else if (low.length) {
       parts.push("Low-confidence (≤50%): " + labelsOf(low) + ".");
@@ -241,7 +241,7 @@
     if (worst === "warn") return "timely";
     return "routine";
   }
-  var URGENCY_TEXT = { urgent: "Urgent — correlate immediately.", timely: "Timely correlation.", routine: "Routine." };
+  var URGENCY_TEXT = { urgent: "Urgent: correlate immediately.", timely: "Timely correlation.", routine: "Routine." };
 
   /* ══════════════════════════════════════ Follow-up ══════════════════════════════════════════════ */
   function buildFollowUp(findings, bucket) {
@@ -333,7 +333,7 @@
 
   /* ══════════════════════════════════════ Plain-text render ═════════════════════════════════════ */
   function renderText(sections, educational) {
-    var lines = ["THOREX AI — STRUCTURED CHEST RADIOGRAPH REPORT", ""];
+    var lines = ["THOREX AI: STRUCTURED CHEST RADIOGRAPH REPORT", ""];
     SECTION_ORDER.forEach(function (key) {
       var s = sections[key];
       lines.push(s.title.toUpperCase());
@@ -446,7 +446,7 @@
     // footer (avoids the disclaimer repeating in every sub-section). The plain-text report + the
     // professional export document each still carry it (standalone artifacts).
     return '<div class="tx-report">' +
-      '<h3 class="tx-report-title">ThoreX AI — Radiology report</h3>' +
+      '<h3 class="tx-report-title">ThoreX AI: Radiology report</h3>' +
       body + eduHtml +
     '</div>';
   }
@@ -510,7 +510,7 @@
 
     return '<!doctype html><html><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>StewardMD — AI Chest X-ray Report</title><style>' + PRO_CSS + '</style></head><body>' +
+      '<title>StewardMD: AI Chest X-ray Report</title><style>' + PRO_CSS + '</style></head><body>' +
       '<div class="page">' +
         '<div class="hdr">' +
           (logo ? '<img class="logo" src="' + esc(logo) + '" alt="StewardMD logo" />' : '') +
@@ -531,7 +531,7 @@
         (aiDdx ? '<h2>AI best-fit diagnosis (correlated with history)</h2><div class="aibox">' + esc(aiDdx).replace(/\n/g, '<br>') + '</div><div class="aibrand">MaiK AI &middot; decision support &middot; correlate clinically</div>' : '') +
         '<h2>Differential diagnosis</h2><ul class="ddx">' + ddxList + '</ul>' +
         '<h2>Advice</h2><ul class="advice">' + advice + '</ul>' +
-        '<div class="warn"><b>&#9888; IMPORTANT — AI-generated screening, not a diagnosis.</b>' +
+        '<div class="warn"><b>&#9888; IMPORTANT: AI-generated screening, not a diagnosis.</b>' +
           '<span>' + esc(MANDATORY_DISCLAIMER) + ' Confidence percentages are the model&rsquo;s raw scores, not calibrated probabilities of disease. This automated report is for clinical decision support and research/education and must be confirmed by a qualified radiologist / physician before any clinical decision.</span></div>' +
         '<div class="sign"><div class="sig"><div class="sig-line"></div>AI-generated &middot; no physician signature</div>' +
           '<div class="sig"><div class="sig-line"></div>Reviewing radiologist / physician</div></div>' +

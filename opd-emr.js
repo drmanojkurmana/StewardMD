@@ -189,7 +189,7 @@
     var tl = buildTimeline(st);
     if (!tl.length) {
       if (!st.ticketId) return "";   // nothing recorded + no history + not a queue visit -> hide
-      return section("history", "Timeline", "", "", "No entries yet — the visit's history (labs, prescriptions, assessment) will appear here as it is documented.");
+      return section("history", "Timeline", "", "", "No entries yet: the visit's history (labs, prescriptions, assessment) will appear here as it is documented.");
     }
     var rows = tl.map(function (e) {
       var ico = TL_ICON[String(e.kind || "").toLowerCase()] || "history";
@@ -1039,7 +1039,7 @@
       "<span><b>Not enough information for a working diagnosis yet.</b> The list below is only what these findings are compatible with; no treatment is suggested." +
       ((s.nextFindings && s.nextFindings.length) ? " Most useful next: " + esc(s.nextFindings.slice(0, 5).join(", ")) + "." : "") + "</span></div>";
     // Never-guess: when the top possibilities are genuinely close, say so instead of presenting a confident dx.
-    if (s.lowConfidence) body += '<div class="oe-ai-lowconf" style="font:500 12.5px/1.45 system-ui;padding:9px 11px;border-radius:8px;margin:2px 0 8px;background:#fff8e1;color:#7a5b00;display:flex;gap:6px;align-items:flex-start">' + ms("help") + "<span>MaiK is not confident here — the leading possibilities are close. Treat this as a checklist, not an answer; add discriminating findings (exam, labs) to narrow it.</span></div>";
+    if (s.lowConfidence) body += '<div class="oe-ai-lowconf" style="font:500 12.5px/1.45 system-ui;padding:9px 11px;border-radius:8px;margin:2px 0 8px;background:#fff8e1;color:#7a5b00;display:flex;gap:6px;align-items:flex-start">' + ms("help") + "<span>MaiK is not confident here: the leading possibilities are close. Treat this as a checklist, not an answer; add discriminating findings (exam, labs) to narrow it.</span></div>";
     if (s.provisionalDx) body += aiGroup("Provisional diagnosis", scribeRow("dx", 0, { label: s.provisionalDx, why: s.provisionalWhy, accepted: !!s.acceptedDx }), null, 1);
     if (s.ddx && s.ddx.length) body += aiGroup("Differential", s.ddx.map(function (d, i) { return scribeRow("ddx", i, { label: d.label, score: d.score, why: d.why, accepted: !!(s.acceptedDdx && s.acceptedDdx[i]) }); }).join(""), null, s.ddx.length);
     if (s.investigations && s.investigations.length) body += aiGroup("Investigations to consider", s.investigations.map(function (d, i) { return scribeRow("inv", i, { label: d.label, accepted: !!(s.acceptedInv && s.acceptedInv[i]) }); }).join(""), "inv", s.investigations.length);
@@ -1291,7 +1291,7 @@
       // (queue.js listens for smd:consult-end), so sign-off happens here rather than back in GHIS.
       // The swipe below still works; it was the ONLY way to finish before, which is easy to miss.
       '<button class="oe-btn primary" data-oe-act="consult-authorise">' + ms("verified") + "Authorise &amp; sign off</button>" +
-      '<div class="oe-swipe" id="oeSwipe" role="button" tabindex="0" aria-label="Close consult — swipe, or press Enter"><div class="oe-swipe-fill"></div><span class="oe-swipe-txt">Swipe to close consult</span><div class="oe-swipe-knob" id="oeSwipeKnob">' + ms("chevron_right") + "</div></div>" +
+      '<div class="oe-swipe" id="oeSwipe" role="button" tabindex="0" aria-label="Close consult: swipe, or press Enter"><div class="oe-swipe-fill"></div><span class="oe-swipe-txt">Swipe to close consult</span><div class="oe-swipe-knob" id="oeSwipeKnob">' + ms("chevron_right") + "</div></div>" +
       '<button class="oe-btn" data-oe-act="rx-share">' + ms("share") + "Share prescription (WhatsApp / print)</button>" +
       (waShareOn() ? '<button class="oe-btn" data-oe-act="wa-followup">' + ms("chat") + "Send follow-up / diet sheet on WhatsApp</button>" : "") +
       rxcButton() +
@@ -2005,7 +2005,7 @@
       st.clinicSummary = { loading: true }; paint();
       maikSummarise(tl).then(function (r) {
         if (r && r.text) st.clinicSummary = { ai: true, text: r.text, consults: tl.length };
-        else { st.clinicSummary = buildClinicSummary(tl); if (st.clinicSummary && r && r.over) st.clinicSummary.capNote = "Daily MaiK summary limit reached (15/day) — showing the on-device overview.";
+        else { st.clinicSummary = buildClinicSummary(tl); if (st.clinicSummary && r && r.over) st.clinicSummary.capNote = "Daily MaiK summary limit reached (15/day): showing the on-device overview.";
                else if (st.clinicSummary && r && r.capability) st.clinicSummary.capNote = r.capability + " Showing the deterministic overview."; }
         paint();
       }, function () { st.clinicSummary = buildClinicSummary(tl); paint(); });
@@ -2141,7 +2141,7 @@
     if (!m) return "";
     if (m === "searching") return '<div class="oe-search-note">' + ms("hourglass_top") + "Searching GHIS…</div>";
     if (m === "none") return '<div class="oe-search-note">' + ms("search_off") + "No matches. Try a different term or spelling.</div>";
-    if (m === "offghis") return '<div class="oe-search-note">' + ms("info") + "Search looks up hospital (GHIS) services — not available for this record.</div>";
+    if (m === "offghis") return '<div class="oe-search-note">' + ms("info") + "Search looks up hospital (GHIS) services, not available for this record.</div>";
     if (m === "login") return '<div class="oe-search-note err">' + ms("lock") + "Ward Sync (GHIS) session is not active. <button class=\"oe-linkbtn\" data-oe-act=\"ghis-reconnect\">Reconnect</button> to search.</div>";
     return '<div class="oe-search-note err">' + ms("error") + "Search failed. Check your connection and try again.</div>";
   }

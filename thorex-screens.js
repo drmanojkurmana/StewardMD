@@ -266,7 +266,7 @@
           "</div>" +
           '<div class="tx-tip" role="note">' +
             '<span class="tx-tip-ic" aria-hidden="true">' + ic("tips_and_updates") + "</span>" +
-            '<span class="tx-tip-txt">Frontal view, patient upright when possible, whole chest in frame, avoid glare — ThoreX auto-enhances the image before analysis.</span>' +
+            '<span class="tx-tip-txt">Frontal view, patient upright when possible, whole chest in frame, avoid glare: ThoreX auto-enhances the image before analysis.</span>' +
           "</div>" +
           '<div class="tx-src-foot">' + ic("lock") + "Encrypted upload &middot; deleted after analysis</div>" +
         "</div>" +
@@ -282,7 +282,7 @@
         '<div class="tx-perm-sheet" role="document">' +
           '<span class="tx-perm-icon">' + ic("clinical_notes") + "</span>" +
           '<h2 class="tx-perm-title" id="txClinTitle">Add clinical details?</h2>' +
-          '<p class="tx-perm-body" id="txClinBody">Optional — a short history makes the ThoreX AI report more accurate. Type it, or dictate with MaiK Scribe.</p>' +
+          '<p class="tx-perm-body" id="txClinBody">Optional: a short history makes the ThoreX AI report more accurate. Type it, or dictate with MaiK Scribe.</p>' +
           '<div class="tx-clin-dlg-field">' +
             '<button type="button" class="tx-clin-mic" data-act="tx-scribe" aria-label="Dictate clinical details with MaiK Scribe">' + ic("mic") + "<span>MaiK Scribe</span></button>" +
             '<textarea class="tx-clin-ta" data-hook="clinCtx" rows="3" placeholder="e.g. 62M, smoker, breathless 3 days, febrile — symptoms, history, key numbers">' + esc(state.clinicalContext || "") + "</textarea>" +
@@ -303,7 +303,7 @@
         '<div class="tx-perm-sheet" role="document">' +
           '<span class="tx-perm-icon">' + ic("photo_camera") + "</span>" +
           '<h2 class="tx-perm-title" id="txPermTitle">Allow camera access?</h2>' +
-          '<p class="tx-perm-body" id="txPermBody">ThoreX uses the camera to capture chest X-ray images for analysis. Images are processed then deleted — nothing is saved to your camera roll.</p>' +
+          '<p class="tx-perm-body" id="txPermBody">ThoreX uses the camera to capture chest X-ray images for analysis. Images are processed then deleted: nothing is saved to your camera roll.</p>' +
           '<div class="tx-perm-assure">' + ic("lock") + "<span>Encrypted &amp; deleted after use</span></div>" +
           '<button class="tx-perm-allow" type="button" data-act="tx-cam-allow">Allow camera</button>' +
           '<button class="tx-perm-deny" type="button" data-act="tx-cam-deny">Not now</button>' +
@@ -413,7 +413,7 @@
           '<h2 class="tx-proc-title">Analyzing your chest X-ray&hellip;</h2>' +
           '<p class="tx-proc-sub">ThoreX is checking quality and running detection</p>' +
           '<div class="tx-firstrun" role="status">' + ic("hourglass_top") +
-            "<span>First scan takes longer — the AI models download in the background. Later scans run instantly.</span>" +
+            "<span>First scan takes longer: the AI models download in the background. Later scans run instantly.</span>" +
           "</div>" +
           '<div class="tx-stages">' + STAGES.map(function (s, i) { return stageRow(i); }).join("") + "</div>" +
           '<div class="tx-proc-foot">' + ic("lock") + "<span>Encrypted &middot; deleted immediately after analysis</span></div>" +
@@ -552,7 +552,7 @@
           '<span class="tx-pill tx-pill--info">' + esc(d.confidence || "") + "</span></div>" +
           '<div class="tx-corr-diff-just">' + esc(d.justification || "") + "</div></li>";
       }).join("") + "</ul>") :
-      ('<p class="tx-report-p">' + esc((res.reasoning && res.reasoning[0]) || "Insufficient correlating data — enter labs/ABG to refine.") + "</p>");
+      ('<p class="tx-report-p">' + esc((res.reasoning && res.reasoning[0]) || "Insufficient correlating data: enter labs/ABG to refine.") + "</p>");
     var narrative = res.narrative ?
       '<div class="tx-why-ai" data-hook="corrNarrative">' +
         '<div class="tx-why-ai-label">' + ic("auto_awesome") + "<span>Educational &middot; AI-generated &middot; not a diagnosis</span></div>" +
@@ -688,14 +688,14 @@
           : "";
         findingsHtml = '<div class="tx-clean">' + ic("check_circle") +
             '<b class="tx-clean-title">Possibly normal</b>' +
-            '<span class="tx-clean-sub">No finding reached above 50% confidence. Please confirm with a radiologist / physician — this does not exclude disease.</span>' +
+            '<span class="tx-clean-sub">No finding reached above 50% confidence. Please confirm with a radiologist / physician: this does not exclude disease.</span>' +
             lowNote +
           "</div>";
       } else if (!findings.length) {
         findingsHtml = p.educational ? ""
           : '<div class="tx-clean">' + ic("check_circle") +
               '<b class="tx-clean-title">Possibly normal</b>' +
-              '<span class="tx-clean-sub">AI screening found nothing above the operating threshold. Please confirm with a radiologist / physician — this does not exclude disease.</span>' +
+              '<span class="tx-clean-sub">AI screening found nothing above the operating threshold. Please confirm with a radiologist / physician: this does not exclude disease.</span>' +
             "</div>";
       } else {
         // Findings present — compact, capped list with a "Show all" expander to kill the long scroll.
@@ -778,7 +778,7 @@
     var report = buildReportSafe(a, { context: (a && a.__context) || "", engineScope: "both" });
     var reportSection = report ?
       '<button class="tx-report-toggle" type="button" data-act="tx-report-toggle" aria-expanded="true" aria-controls="txReportBody">' +
-        ic("description") + '<span class="tx-report-toggle-txt">ThoreX AI — Radiology report</span>' + ic("expand_more") +
+        ic("description") + '<span class="tx-report-toggle-txt">ThoreX AI: Radiology report</span>' + ic("expand_more") +
       "</button>" +
       '<div class="tx-report-wrap" id="txReportBody" data-hook="reportBody">' + aiDxSection + report.html + "</div>"
       : "";
@@ -801,7 +801,7 @@
     var phiNote = hasImage
       ? (a.__phiMasked
           ? '<div class="tx-phi tx-phi--on">' + ic("shield") + "<span>Identifiers masked on-device before analysis (on-device &amp; cloud fallback)</span></div>"
-          : '<div class="tx-phi tx-phi--off">' + ic("privacy_tip") + "<span>No identifiers auto-detected — verify the image before analysis / sharing</span></div>")
+          : '<div class="tx-phi tx-phi--off">' + ic("privacy_tip") + "<span>No identifiers auto-detected: verify the image before analysis / sharing</span></div>")
       : "";
     var xrayViewer = hasImage ?
       '<div class="tx-xray" data-hook="txXray">' +
@@ -1350,7 +1350,7 @@
     try { if (window.SMD_THOREX_MODEL_CACHE && window.SMD_THOREX_MODEL_CACHE.clearModels) jobs.push(Promise.resolve(window.SMD_THOREX_MODEL_CACHE.clearModels())); } catch (e) {}
     try { if (window.SMD_NATIVE && window.SMD_NATIVE.deleteWhisperModel) jobs.push(Promise.resolve(window.SMD_NATIVE.deleteWhisperModel()).catch(function () {})); } catch (e) {}
     toast("Removing downloaded models…");
-    Promise.all(jobs).then(function () { toast("Downloaded models removed — they re-download on your next scan."); })
+    Promise.all(jobs).then(function () { toast("Downloaded models removed: they re-download on your next scan."); })
       .catch(function () { toast("Couldn’t remove all models."); });
   }
 
@@ -1394,7 +1394,7 @@
         var name = filename + ".html";
         P.Filesystem.writeFile({ path: name, data: html, directory: "CACHE", encoding: "utf8" })
           .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-          .then(function (r) { return P.Share.share({ title: "StewardMD — CXR report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
+          .then(function (r) { return P.Share.share({ title: "StewardMD: CXR report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
           .catch(function () { toast("Export unavailable on this device."); });
         return;
       }
@@ -1410,7 +1410,7 @@
       var N = window.SMD_NATIVE;
       if (N && N.sharePdfFromHtml) {
         toast("Building PDF…");
-        N.sharePdfFromHtml(html, name, "StewardMD — CXR report").catch(function () { nativeShareHtml(html, name); });
+        N.sharePdfFromHtml(html, name, "StewardMD: CXR report").catch(function () { nativeShareHtml(html, name); });
         return;
       }
       nativeShareHtml(html, name);
@@ -1517,7 +1517,7 @@
     var R = window.SMD_THOREX_REPORT;
     if (!R || !R.buildProDocument) {
       var rep = buildReportSafe(a, { context: (a && a.__context) || "" });
-      exportHtmlDoc("<!doctype html><html><head><meta charset=utf-8><title>ThoreX — CXR result</title></head><body>" + (rep ? rep.html : legacyExportHtml(a)) + "</body></html>", "StewardMD-CXR-report");
+      exportHtmlDoc("<!doctype html><html><head><meta charset=utf-8><title>ThoreX: CXR result</title></head><body>" + (rep ? rep.html : legacyExportHtml(a)) + "</body></html>", "StewardMD-CXR-report");
       return;
     }
     chooseExportScope(a, function (scope) {
