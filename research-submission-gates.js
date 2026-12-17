@@ -491,6 +491,10 @@
         }
         if (o.requirePrismaRecordDerivation || !!(o.screeningProvenance || man.screeningProvenance || (Array.isArray(o.screeningRecords || man.screeningRecords) && (o.screeningRecords || man.screeningRecords).length > 0))) {
           issues = issues.concat(checkScreeningProvenanceIntegrity(o.screeningRecords || man.screeningRecords, o.screeningProvenance || man.screeningProvenance || null, fullText, o.executedAt || man.executedAt || ""));
+          issues = issues.concat(checkScreeningScopeConsistency(fullText, o.screeningProvenance || man.screeningProvenance || null, null));
+        }
+        if (o.redBannerCheckPdfText !== undefined) {
+          issues = issues.concat(checkRedPreviewBanner(o.redBannerCheckPdfText, o.redBannerExpectBlocked !== false, o.redBannerDocType || "manuscript"));
         }
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkCohortBalanceConsistency(fullText, o.datasetStats || man.datasetStats));
@@ -1076,6 +1080,65 @@
           code: "synthetic_screening_provenance",
           message: "Single-reviewer wizard workflow must not claim duplicate independent human screening and must disclose automated TA pre-filtering under PRISMA 2020 Item 8."
         });
+      }
+    }
+    return issues;
+  }
+
+  function checkRedPreviewBanner(pdfText, isBlocked, docType) {
+    var issues = [];
+    var firstPage = String(pdfText || "").split("\f")[0] || "";
+    var docLabel = String(docType || "manuscript");
+    var hasBanner = /PREVIEW\s*[-\u2013\u2014]\s*SUBMISSION\s+BLOCKED\s*:/i.test(firstPage);
+    if (isBlocked && !hasBanner) {
+      issues.push({
+        severity: "P0",
+        code: "missing_red_preview_banner",
+        docType: docLabel,
+        message: "RED preview " + docLabel + " is missing the mandatory first-page 'PREVIEW - SUBMISSION BLOCKED: <reason> - Complete: <guided step>' warning banner."
+      });
+    } else if (isBlocked === false && hasBanner) {
+      issues.push({
+        severity: "P0",
+        code: "red_banner_in_green_export",
+        docType: docLabel,
+        message: "GREEN submission " + docLabel + " still retains a 'PREVIEW - SUBMISSION BLOCKED' warning banner."
+      });
+    }
+    return issues;
+  }
+
+  function checkScreeningScopeConsistency(manuscriptText, screeningProvenance, guidedRecoveryList) {
+    var issues = [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
+    if (!prov || !prov.taExclusionPolicy) return issues;
+    var policy = String(prov.taExclusionPolicy || "");
+    var txt = String(manuscriptText || "");
+    if (policy === "automated_only_by_design_prisma_item_8" && txt) {
+      var claimsTaPendingOrHuman = /pending\s+real\s+clinician\s+screening\s+confirmation\s+across\s+\d+\s+title\/abstract|all\s+\d+\s+title\/abstract\s+exclusions\s+were\s+human[- ]confirmed|every\s+title\/abstract\s+exclusion\s+confirmed\s+by\s+(?:the\s+)?clinician/i.test(txt);
+      var disclosesAutoTaByDesign = /automated[- ]only\s+by\s+design|automatically\s+by\s+design|title\/abstract\s+exclusions\s+(?:are|were)\s+automated[- ]only/i.test(txt);
+      if (claimsTaPendingOrHuman || !disclosesAutoTaByDesign) {
+        issues.push({
+          severity: "P0",
+          code: "screening_scope_mismatch",
+          message: "Screening scope mismatch: provenance sets taExclusionPolicy='automated_only_by_design_prisma_item_8' (clinician scope limited to flagged full-text/borderline decisions), so manuscript text must state TA exclusion is automated-only by design and must not claim TA exclusions are pending or completed human confirmation."
+        });
+      }
+    }
+    if (Array.isArray(guidedRecoveryList)) {
+      var reqCount = prov.derivedProvenance && typeof prov.derivedProvenance.requiredClinicianCount === "number" ? prov.derivedProvenance.requiredClinicianCount : 21;
+      for (var gi = 0; gi < guidedRecoveryList.length; gi++) {
+        var gr = guidedRecoveryList[gi];
+        if (!gr) continue;
+        var combined = String(gr.plainEnglishWhat || "") + " " + String(gr.exactNextStep || "");
+        if (/all\s+(?:3[0-9]{2}|[4-9][0-9]{2})\s+title\/abstract/i.test(combined) && reqCount < 100) {
+          issues.push({
+            severity: "P0",
+            code: "screening_scope_mismatch",
+            message: "Guided recovery text demands clinician review of all TA exclusions while requiredClinicianCount is " + reqCount + " under automated-only TA policy."
+          });
+          break;
+        }
       }
     }
     return issues;
@@ -2568,27 +2631,47 @@
       },
       fixture_screening_in_green: {
         what: "Automated/fixture screening triage cannot be exported as a GREEN journal submission.",
-        why: "Presenting pre-filtered fixture screening decisions as completed clinician work risks accidental publication misconduct.",
-        next: "Open the Step 3 Screening Wizard, confirm or override each pre-filtered decision record-by-record with live session progress (every full-text and conflict decision gets an individual authenticated timestamp), then copy the PRISMA 2020 Item 8 single-reviewer disclosure.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> Record-by-Record Confirm/Override Queue (Progress Bar -> Complete).",
-        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated Pre-Filter Disclosure Template",
-        ex: "Records were pre-filtered using automated keyword rules and adjudicated individually via single-reviewer wizard evaluation under PRISMA 2020 Item 8."
+        why: "Presenting pre-filtered fixture triage decisions as completed clinician work risks accidental publication misconduct.",
+        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged full-text and borderline-discrepancy records with live session progress (359 straightforward title/abstract exclusions are automated-only by design under PRISMA 2020 Item 8), then copy the PRISMA 2020 Item 8 disclosure.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (TA exclusions automated-only by design).",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "Title/abstract filtering assigned 359 exclusions automatically by design under PRISMA 2020 Item 8; all 21 flagged full-text candidates and borderline discrepancies were confirmed or overridden individually via single-reviewer wizard evaluation."
       },
       batch_timestamp_events: {
         what: "Screening wizard events share identical or sub-second batch timestamps rather than plausible human review times.",
-        why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening.",
-        next: "Review and adjudicate full-text articles and discrepancies one by one inside the Step 3 Screening Wizard so each decision carries its own genuine session timestamp.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume Individual Full-Text Verification.",
-        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated Pre-Filter Disclosure Template",
-        ex: "Each borderline discrepancy and full-text candidate was individually confirmed or overridden by the reviewer in the interactive screening queue."
+        why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening of the 21 flagged decisions.",
+        next: "Review and adjudicate the 21 flagged full-text candidates and discrepancies one by one inside the Step 3 Screening Wizard (359 TA exclusions remain automated-only by design under PRISMA 2020 Item 8).",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume 21-Record Individual Confirmation Queue.",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "Under automated-only TA design (PRISMA 2020 Item 8), each of the 21 flagged full-text and borderline discrepancy decisions was individually confirmed or overridden in the interactive screening queue."
       },
       relabel_fixture_as_real: {
         what: "Screening provenance claims real clinician screening without verifiable authenticated human wizard events.",
         why: "Relabelling automated or same-run fixture decisions as verified human screening creates fabricated audit trails.",
-        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for every full-text and conflict record, or leave the package in Demo/RED status.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated Clinician Screening Session.",
-        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated Pre-Filter Disclosure Template",
-        ex: "Pre-filtered exclusions were confirmed and all full-text articles were individually verified during an authenticated single-reviewer session."
+        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged full-text and borderline-discrepancy decisions (TA exclusions remain automated-only by design under PRISMA 2020 Item 8), or keep the package in RED preview mode.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated 21-Record Screening Session.",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "While 359 title/abstract exclusions were automated-only by design under PRISMA 2020 Item 8, all 21 flagged full-text and borderline-discrepancy decisions were confirmed during an authenticated single-reviewer session."
+      },
+      missing_red_preview_banner: {
+        what: "A RED / submission-blocked preview file (" + String(it.docType || "manuscript") + ") is missing its visible first-page 'PREVIEW - SUBMISSION BLOCKED' warning banner.",
+        why: "Without an unmistakable page-1 warning banner on the PDF and checklist themselves, an unsuspecting clinician could upload a blocked preview directly to a journal portal.",
+        next: "Re-export the RED preview via ResearchMD Package Export so the page-1 'PREVIEW - SUBMISSION BLOCKED' banner is stamped automatically onto the manuscript, cover letter, declarations, and checklist until all RED blockers clear.",
+        help: "Open ResearchMD -> Readiness Gates -> Preview Banner Enforcer."
+      },
+      red_banner_in_green_export: {
+        what: "A GREEN submission-ready file (" + String(it.docType || "manuscript") + ") still contains a 'PREVIEW - SUBMISSION BLOCKED' banner.",
+        why: "Journal submissions that passed every readiness gate must never carry leftover preview/blocked warning banners.",
+        next: "Re-run Clean Submission Package Export after resolving all RED gates so the preview banner is removed automatically.",
+        help: "Open ResearchMD -> Export -> Export Clean Unbranded Submission Package."
+      },
+      screening_scope_mismatch: {
+        what: "Manuscript text, provenance policy (taExclusionPolicy), and guided recovery disagree on whether title/abstract exclusions are automated-only by design or pending human confirmation.",
+        why: "Contradicting screening scope between methods/abstract and wizard guidance confuses authors and desk-rejects PRISMA 2020 Item 8 reporting.",
+        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that the 359 TA exclusions are automated-only by design under PRISMA 2020 Item 8 while the 21 flagged full-text/borderline decisions require individual clinician confirmation.",
+        help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
+        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter + 21-Record Clinician Queue Disclosure",
+        ex: "Title/abstract filtering (359 exclusions) was automated-only by design under PRISMA 2020 Item 8; individual clinician confirmation covered all 21 flagged full-text and borderline-discrepancy records."
       }
     };
 
@@ -2776,6 +2859,8 @@
     scanUnresolvedTemplateVariables: scanUnresolvedTemplateVariables,
     deriveScreeningProvenance: deriveScreeningProvenance,
     checkScreeningProvenanceIntegrity: checkScreeningProvenanceIntegrity,
+    checkRedPreviewBanner: checkRedPreviewBanner,
+    checkScreeningScopeConsistency: checkScreeningScopeConsistency,
     checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,

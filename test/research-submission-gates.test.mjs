@@ -1119,3 +1119,36 @@ test("v23 gates: event-derived screening provenance (relabel_fixture_as_real, ba
   });
   assert.equal((nonSrEval.red || []).some((r) => r.code === "synthetic_screening_provenance" || r.code === "fixture_screening_in_green"), false);
 });
+
+test("v24 gates: checkRedPreviewBanner, checkScreeningScopeConsistency, and guided recovery entries", () => {
+  assert.ok(gates.checkRedPreviewBanner("Title\nAbstract\nBody without warning", true, "manuscript").some((e) => e.code === "missing_red_preview_banner"));
+  assert.equal(gates.checkRedPreviewBanner("PREVIEW - SUBMISSION BLOCKED: Automated triage fixture - Complete: Open Wizard\fPage 2", true, "manuscript").length, 0);
+  assert.ok(gates.checkRedPreviewBanner("PREVIEW - SUBMISSION BLOCKED: Leftover warning\fPage 2", false, "checklist").some((e) => e.code === "red_banner_in_green_export"));
+  assert.equal(gates.checkRedPreviewBanner("PRISMA 2020 Checklist\nClean submission checklist", false, "checklist").length, 0);
+
+  const provObj = {
+    taExclusionPolicy: "automated_only_by_design_prisma_item_8",
+    derivedProvenance: { requiredClinicianCount: 21 }
+  };
+  assert.ok(gates.checkScreeningScopeConsistency(
+    "Methods: pending real clinician screening confirmation across 359 title/abstract exclusions.",
+    provObj,
+    null
+  ).some((e) => e.code === "screening_scope_mismatch"));
+  assert.ok(gates.checkScreeningScopeConsistency(
+    "Methods: records screened with PRISMA 2020 Item 8.",
+    provObj,
+    [{ plainEnglishWhat: "Review all 359 title/abstract exclusions.", exactNextStep: "Confirm all 359 title/abstract decisions." }]
+  ).some((e) => e.code === "screening_scope_mismatch"));
+  assert.equal(gates.checkScreeningScopeConsistency(
+    "Methods: Title/abstract filtering assigned 359 exclusions automatically by design under PRISMA 2020 Item 8, scoping clinician verification to 21 flagged full-text and borderline-discrepancy records.",
+    provObj,
+    [{ plainEnglishWhat: "Automated triage fixture.", exactNextStep: "Confirm 21 flagged decisions (359 TA exclusions automated-only by design)." }]
+  ).length, 0);
+
+  for (const codeName of ["missing_red_preview_banner", "red_banner_in_green_export", "screening_scope_mismatch"]) {
+    const g = gates.buildGuidedRecovery({ code: codeName, message: codeName, docType: "checklist" }, { studyType: "sr", title: "BCG SR" });
+    assert.equal(g.walkthroughVideo, null);
+    assert.ok(g.plainEnglishWhat && g.exactNextStep);
+  }
+});
