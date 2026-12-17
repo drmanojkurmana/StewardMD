@@ -13249,3 +13249,12 @@ a body-level full-screen layer smaller than the glass, in one shared file instea
   animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
   is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
 Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-17 - Tokós gets a Clinic tab for bedside use
+Owner: "Change UI Ux to make it both usefull for teaching learning and clinical purpose rather than just learning type
+now", then "Build it . Make it perfect. No failures. Use latest standard guidelines values only no hallucinations. Merge
+and Ota". Tokós keeps Learn and Test and gains a third tab, Clinic (emergency cards, doses, dating, quick references,
+grouped calculators). Every clinical value was checked against a current named guideline and cites it; anything that could
+not be confirmed from a readable current guideline was left out, not guessed (list in modules/Tokós.md). The shared
+engine gains `host.registerHome`. Kill switch `smd_tokos_clinic`. Engine and Tokós headings now say "Reference", not
+"Sources", per the owner's standing rule.

@@ -1,0 +1,320 @@
+/* Tokós Clinic: a bedside home beside Learn and Test (host.registerHome). ES5.
+   One screen a doctor can use on the ward: four emergency cards (numbered steps, drug doses with cautions, the
+   guideline each line comes from), a dating line (gestational age and EDD from the LMP), quick reference cards,
+   the calculators grouped by when they are used, and the bedside explorers. Search filters everything as you type.
+   Every clinical value lives in tokos/clinic.json, each with the named guideline it was checked against; a value that
+   could not be confirmed from a current guideline was left out rather than guessed (the decision log lists them).
+   Clinical text stays in English so doses read exactly as the guideline gives them; the screen chrome is bilingual.
+   Kill switch: localStorage smd_tokos_clinic = "0", or ?tokosclinic=0 for this load. All content is review "ai_drafted".
+   Pure helpers are exported under node (module.exports) and as window.TOKOS_CLINIC in the browser. */
+(function (G) {
+  "use strict";
+  var node = typeof module !== "undefined" && module.exports;
+
+  /* ================= pure helpers ================= */
+  var DAY = 86400000;
+  // "YYYY-MM-DD" -> days since 1970-01-01 (UTC), or null for anything that is not a real calendar date.
+  function dayNum(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], t = Date.UTC(y, mo - 1, d), x = new Date(t);
+    if (x.getUTCFullYear() !== y || x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d) return null;
+    return Math.round(t / DAY);
+  }
+  function dayStr(n) {
+    var x = new Date(n * DAY);
+    return x.getUTCFullYear() + "-" + ("0" + (x.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + x.getUTCDate()).slice(-2);
+  }
+  // Gestational age today and EDD (LMP + 280 days, Naegele's rule for a 28-day cycle). err: "bad" (not a date),
+  // "future" (LMP after today) or "far" (more than 44 weeks ago, so not a current pregnancy).
+  function dating(lmp, today) {
+    var a = dayNum(lmp), b = dayNum(today);
+    if (a == null || b == null) return { err: "bad" };
+    var days = b - a;
+    if (days < 0) return { err: "future" };
+    if (days > 44 * 7) return { err: "far" };
+    return { weeks: Math.floor(days / 7), days: days % 7, edd: dayStr(a + 280), toGo: a + 280 - b };
+  }
+  // "2027-07-15" -> "15 Jul 2027": day first, month in letters, so no reader confuses day and month.
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDate(str) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || "")); return m ? +m[3] + " " + MON[+m[2] - 1] + " " + m[1] : ""; }
+  // Lower-case words of the query must all appear in the text.
+  function matches(q, text) {
+    var words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean), t = String(text || "").toLowerCase();
+    for (var i = 0; i < words.length; i++) if (t.indexOf(words[i]) < 0) return false;
+    return true;
+  }
+  // Checks the clinic data. known: {tools: [], drills: [], explorers: []} ids the app has (any list may be omitted).
+  // Returns a list of problems; an empty list means the data is fit to show.
+  function validate(d, known) {
+    var p = [];
+    known = known || {};
+    if (!d || typeof d !== "object") return ["no data"];
+    var refs = d.refs || {};
+    Object.keys(refs).forEach(function (k) {
+      var r = refs[k];
+      if (!r || !r.label || !r.short) p.push("ref " + k + ": label and short are required");
+      if (!r || !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(r.url || "")) p.push("ref " + k + ": url must be https");
+    });
+    function refList(where, list, mayBeEmpty) {
+      if (!Array.isArray(list)) return p.push(where + ": refs missing");
+      if (!list.length && !mayBeEmpty) p.push(where + ": no reference");
+      list.forEach(function (k) { if (!refs[k]) p.push(where + ": unknown ref " + k); });
+    }
+    function has(kind, id) { return !known[kind] || known[kind].indexOf(id) >= 0; }
+    (d.emergencies || []).forEach(function (e) {
+      var w = "emergency " + e.id;
+      if (!e.id || !e.title || !e.recognise || !Array.isArray(e.steps) || !e.steps.length) p.push(w + ": id, title, recognise and steps are required");
+      refList(w + " recognise", e.recogniseRefs, !!e.recogniseGeneric);
+      (e.steps || []).forEach(function (x, i) { if (!x.t) p.push(w + " step " + (i + 1) + ": text missing"); refList(w + " step " + (i + 1), x.refs, !!x.generic); });
+      (e.drugs || []).forEach(function (x) { if (!x.name || !x.dose) p.push(w + ": drug name and dose required"); refList(w + " drug " + x.name, x.refs, false); });
+      if (e.drill && !has("drills", e.drill)) p.push(w + ": unknown drill " + e.drill);
+      if (e.tool && !has("tools", e.tool)) p.push(w + ": unknown tool " + e.tool);
+    });
+    (d.quick || []).forEach(function (q) {
+      var w = "reference " + q.id;
+      if (!q.id || !q.title || !q.group || !Array.isArray(q.rows) || !q.rows.length) p.push(w + ": id, title, group and rows are required");
+      (q.rows || []).forEach(function (r) { if (!Array.isArray(r) || r.length !== 2 || !r[0] || !r[1]) p.push(w + ": each row is [label, value]"); });
+      refList(w, q.refs, false);
+      if (q.tool && !has("tools", q.tool)) p.push(w + ": unknown tool " + q.tool);
+    });
+    (d.calcGroups || []).forEach(function (g) { (g.tools || []).forEach(function (id) { if (!has("tools", id)) p.push("calculators " + g.title + ": unknown tool " + id); }); });
+    (d.explorers || []).forEach(function (id) { if (!has("explorers", id)) p.push("explorers: unknown " + id); });
+    if (d.dating && d.dating.tool && !has("tools", d.dating.tool)) p.push("dating: unknown tool " + d.dating.tool);
+    return p;
+  }
+
+  var API = { dayNum: dayNum, dayStr: dayStr, dating: dating, fmtDate: fmtDate, matches: matches, validate: validate };
+  if (node) { module.exports = API; return; }
+  G.TOKOS_CLINIC = API;
+
+  /* ================= the Clinic home ================= */
+  var host = G.TOKOS;
+  if (!host || !host.registerHome || !G.document) return;
+  var I = host._internal, st = host._st, A = I.ACTIONS, esc = I.esc, ico = I.ico;
+
+  function T(en, hi) { return { en: en, hi: hi }; }
+  var STR = {
+    clinic: T("Clinic", "क्लिनिक"),
+    clinicLine: T("Bedside: emergencies, doses, calculators", "बेडसाइड: आपात स्थिति, खुराक, कैलकुलेटर"),
+    sub: T("Bedside reference", "बेडसाइड संदर्भ"),
+    search: T("Search emergencies, references, calculators", "आपात स्थिति, संदर्भ, कैलकुलेटर खोजें"),
+    noHits: T("Nothing matches. Try another word.", "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ।"),
+    emerg: T("Emergencies", "आपात स्थिति"),
+    dating: T("Dates", "तिथियाँ"),
+    lmp: T("First day of last period (LMP)", "अंतिम माहवारी का पहला दिन (LMP)"),
+    ga: T("Gestational age today: {w} weeks {d} days", "आज गर्भावधि: {w} सप्ताह {d} दिन"),
+    edd: T("EDD: {e}", "प्रसव की अनुमानित तिथि (EDD): {e}"),
+    future: T("That date is after today.", "यह तिथि आज के बाद की है।"),
+    far: T("That is more than 44 weeks ago. Check the date.", "यह 44 सप्ताह से पहले की है। तिथि जाँचें।"),
+    bad: T("Enter a date.", "तिथि दर्ज करें।"),
+    eddTool: T("Full EDD calculator", "पूरा EDD कैलकुलेटर"),
+    quick: T("Quick reference", "त्वरित संदर्भ"),
+    calcs: T("Calculators", "कैलकुलेटर"),
+    explore: T("Bedside explorers", "बेडसाइड एक्सप्लोरर"),
+    recognise: T("Recognise", "पहचानें"),
+    steps: T("Steps", "कदम"),
+    drugs: T("Drugs and doses", "दवाएँ और खुराक"),
+    caution: T("Caution", "सावधानी"),
+    reference: T("Reference", "संदर्भ"),
+    refShort: T("Ref", "संदर्भ"),
+    drill: T("Practise the drill", "ड्रिल का अभ्यास करें"),
+    openTool: T("Open the calculator", "कैलकुलेटर खोलें"),
+    backClinic: T("Back to Clinic", "क्लिनिक पर वापस"),
+    loading: T("Loading the clinic", "क्लिनिक लोड हो रहा है"),
+    loadErr: T("The clinic could not load. Check your connection and try again.", "क्लिनिक लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"),
+    retry: T("Try again", "फिर से कोशिश करें"),
+    note: T("Values checked against the named guidelines on {d}. A draft awaiting review by an obstetrician: follow your unit's protocol.",
+      "मान {d} को नामित दिशानिर्देशों से जाँचे गए। प्रसूति विशेषज्ञ की समीक्षा बाकी है: अपनी यूनिट के प्रोटोकॉल का पालन करें।"),
+    enNote: T("", "क्लिनिकल पाठ अंग्रेज़ी में है, ताकि खुराक दिशानिर्देश के शब्दों से मेल खाए।")
+  };
+  function L() { return I.lang(); }
+  function s(key, v) {
+    var o = STR[key];
+    return esc(o ? (o[L()] || o.en) : key).replace(/\{(\w)\}/g, function (m, x) { return v && v[x] != null ? esc(v[x]) : m; });
+  }
+  function en(text) { return L() === "hi" ? '<span lang="en">' + esc(text) + "</span>" : esc(text); }
+
+  function enabled() {
+    try {
+      var q = (G.location.search.match(/[?&]tokosclinic=([^&]+)/) || [])[1];
+      if (q != null) return !(q === "0" || q === "off" || q === "false");
+      return G.localStorage.getItem("smd_tokos_clinic") !== "0";
+    } catch (e) { return true; }
+  }
+
+  var C = { data: null, loading: null, err: false, q: "" };
+  function known() {
+    return {
+      tools: host._tools.map(function (x) { return x.id; }),
+      drills: host._sims.map(function (x) { return x.id; }),
+      explorers: host._explore.map(function (x) { return x.id; })
+    };
+  }
+  function load() {
+    if (C.loading) return C.loading;
+    C.err = false;
+    C.loading = I.getJSON("clinic.json").then(function (d) { C.data = d; return d; }, function () { C.err = true; C.loading = null; return null; });
+    return C.loading;
+  }
+  function onClinic() { return I.root() && st.view === "hub" && st.prefs && st.prefs.tab === "clinic"; }
+  function todayStr() { var x = new Date(); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+  function tool(id) { for (var i = 0; i < host._tools.length; i++) if (host._tools[i].id === id) return host._tools[i]; return null; }
+  function sim(id) { for (var i = 0; i < host._sims.length; i++) if (host._sims[i].id === id) return host._sims[i]; return null; }
+  function exp(id) { for (var i = 0; i < host._explore.length; i++) if (host._explore[i].id === id) return host._explore[i]; return null; }
+  function em(id) { var r = null; (C.data.emergencies || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function qref(id) { var r = null; (C.data.quick || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function plain(o) { return o && typeof o === "object" ? (o.en || "") + " " + (o.hi || "") : String(o || ""); }
+
+  function frame(sub, body, focusSel) {
+    I.paint(I.markTop(sub) + '<div class="sp-scroll sp-pad"><div class="sp-col tcl">' + (host._learn ? host._learn.tabs("clinic") : "") + body + "</div></div>", focusSel);
+  }
+  function render(focusSel) {
+    st.view = "hub";
+    if (!C.data) {
+      if (C.err) {
+        return frame(s("sub"), '<div class="sp-err" role="alert"><p>' + s("loadErr") + '</p><button type="button" class="sp-btn pri" data-act="tclretry">' +
+          ico("refresh") + " " + s("retry") + "</button></div>", "[data-act=tclretry]");
+      }
+      frame(s("sub"), '<div class="sp-loading" aria-busy="true"><span class="sp-sk sp-sk-a"></span><span class="sp-sk sp-sk-b"></span><span class="sp-sr" role="status">' + s("loading") + "</span></div>", focusSel);
+      load().then(function () { if (onClinic()) render(focusSel); });
+      return;
+    }
+    var d = C.data;
+    var grid = (d.emergencies || []).map(function (e) {
+      var k = [e.title, e.line, e.id, e.recognise].concat((e.drugs || []).map(function (x) { return x.name; }), e.steps.map(function (x) { return x.t; })).join(" ");
+      return '<li data-k="' + esc(k) + '"><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '">' +
+        '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
+    }).join("");
+    var dt = d.dating ? '<section class="tcl-date" data-sec="1" aria-labelledby="tclDateH"><h2 class="sp-h2" id="tclDateH">' + s("dating") + "</h2>" +
+      '<div class="tcl-date-b" data-k="dates lmp edd gestational age due date naegele"><label for="tclLmp">' + s("lmp") + "</label>" +
+      '<input type="date" id="tclLmp" max="' + todayStr() + '" value="' + esc(C.lmp || "") + '">' +
+      '<p class="tcl-date-out" id="tclDateOut" role="status" aria-live="polite">' + datingHtml() + "</p>" +
+      '<p class="sp-small">' + en(d.dating.note) + "</p>" +
+      (d.dating.tool && tool(d.dating.tool) ? '<button type="button" class="sp-btn sec" data-act="tcltool" data-t="' + esc(d.dating.tool) + '">' + ico("calc") + " " + s("eddTool") + "</button>" : "") +
+      "</div></section>" : "";
+    var groups = [];
+    (d.quick || []).forEach(function (q) { if (groups.indexOf(q.group) < 0) groups.push(q.group); });
+    var quick = groups.map(function (g) {
+      return '<h3 class="tcl-h3">' + en(g) + '</h3><ul class="sp-rows">' + d.quick.filter(function (q) { return q.group === g; }).map(function (q) {
+        var k = q.title + " " + g + " " + q.rows.map(function (r) { return r.join(" "); }).join(" ");
+        return I.row("tclref", ' data-t="' + esc(q.id) + '"', I.tile("list"), en(q.title), en(q.rows[0][0] + ": " + q.rows[0][1]), "").replace("<li>", '<li data-k="' + esc(k) + '">');
+      }).join("") + "</ul>";
+    }).join("");
+    var calcs = (d.calcGroups || []).map(function (g) {
+      var rows = g.tools.map(tool).filter(Boolean).map(function (x) {
+        return I.row("tcltool", ' data-t="' + esc(x.id) + '"', I.tile(x.icon || "calc"), I.tx(x.title), x.sub ? I.tx(x.sub) : "", "")
+          .replace("<li>", '<li data-k="' + esc(plain(x.title) + " " + plain(x.sub) + " " + g.title + " " + x.id) + '">');
+      }).join("");
+      return rows ? '<h3 class="tcl-h3">' + en(g.title) + '</h3><ul class="sp-rows">' + rows + "</ul>" : "";
+    }).join("");
+    var exs = (d.explorers || []).map(exp).filter(Boolean).map(function (x) {
+      return I.row("exopen", ' data-x="' + esc(x.id) + '"', I.tile(x.icon || "compass"), I.tx(x.title), I.tx(x.line), "")
+        .replace("<li>", '<li data-k="' + esc(plain(x.title) + " " + plain(x.line)) + '">');
+    }).join("");
+    frame(s("sub"),
+      '<div class="tcl-search"><span aria-hidden="true">' + ico("search") + '</span><input type="search" id="tclQ" autocomplete="off" aria-label="' + s("search") +
+        '" placeholder="' + s("search") + '" value="' + esc(C.q) + '"></div>' +
+      '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" +
+      (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
+      '<section data-sec="1" aria-labelledby="tclEmH"><h2 class="sp-h2" id="tclEmH">' + s("emerg") + '</h2><ul class="tcl-grid">' + grid + "</ul></section>" +
+      dt +
+      (quick ? '<section data-sec="1" aria-labelledby="tclQrH"><h2 class="sp-h2" id="tclQrH">' + s("quick") + "</h2>" + quick + "</section>" : "") +
+      (calcs ? '<section data-sec="1" aria-labelledby="tclCaH"><h2 class="sp-h2" id="tclCaH">' + s("calcs") + "</h2>" + calcs + "</section>" : "") +
+      (exs ? '<section data-sec="1" aria-labelledby="tclExH"><h2 class="sp-h2" id="tclExH">' + s("explore") + '</h2><ul class="sp-rows">' + exs + "</ul></section>" : "") +
+      '<p class="sp-note">' + s("note", { d: fmtDate(d.checked) }) + "</p>", focusSel);
+    wire();
+  }
+  function datingHtml() {
+    if (!C.lmp) return "";
+    var r = dating(C.lmp, todayStr());
+    if (r.err) return s(r.err);
+    return "<b>" + s("ga", { w: r.weeks, d: r.days }) + "</b><br>" + s("edd", { e: fmtDate(r.edd) });
+  }
+  function wire() {
+    var q = G.document.getElementById("tclQ"), lmp = G.document.getElementById("tclLmp");
+    if (q) { q.addEventListener("input", function () { C.q = q.value; filter(); }); if (C.q) filter(); }
+    if (lmp) lmp.addEventListener("change", function () { C.lmp = lmp.value; var o = G.document.getElementById("tclDateOut"); if (o) o.innerHTML = datingHtml(); });
+  }
+  function filter() {
+    var el = I.root(), any = false;
+    if (!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll(".tcl [data-k]"), function (x) { x.hidden = !matches(C.q, x.getAttribute("data-k")); });
+    Array.prototype.forEach.call(el.querySelectorAll(".tcl [data-sec]"), function (sec) {
+      var shown = Array.prototype.some.call(sec.querySelectorAll("[data-k]"), function (x) { return !x.hidden; });
+      sec.hidden = !shown; if (shown) any = true;
+      Array.prototype.forEach.call(sec.querySelectorAll("ul"), function (ul) {
+        var vis = Array.prototype.some.call(ul.children, function (x) { return !x.hidden; }), h = ul.previousElementSibling;
+        ul.hidden = !vis; if (h && h.classList.contains("tcl-h3")) h.hidden = !vis;
+      });
+    });
+    var n = G.document.getElementById("tclNone");
+    if (n) n.hidden = any;
+  }
+
+  /* ---------- emergency and reference cards ---------- */
+  function refChips(list) {
+    if (!list || !list.length) return "";
+    return ' <span class="tcl-ref">' + s("refShort") + ": " + list.map(function (k) { return esc(C.data.refs[k].short); }).join(", ") + "</span>";
+  }
+  function refSection(keys) {
+    var seen = [];
+    keys.forEach(function (k) { if (seen.indexOf(k) < 0 && C.data.refs[k]) seen.push(k); });
+    if (!seen.length) return "";
+    return '<h2 class="sp-h2">' + s("reference") + '</h2><ul class="sp-sources">' + seen.map(function (k) {
+      var r = C.data.refs[k];
+      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + en(r.label) + "</a></li>";
+    }).join("") + "</ul>";
+  }
+  function card(view, again, title, sub, body, focusSel) {
+    I.leave();
+    st.view = view; st.again = again;
+    I.paint(I.top(D_t(STR.backClinic), en(title), sub ? en(sub) : "", I.langBtn()) +
+      '<div class="sp-scroll sp-pad"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + body +
+      '<p class="sp-note">' + s("note", { d: fmtDate(C.data.checked) }) + "</p></div></div>", focusSel);
+  }
+  function D_t(o) { return o[L()] || o.en; }
+  function openEm(id, focusSel) {
+    var e = C.data && em(id);
+    if (!e) return;
+    var keys = (e.recogniseRefs || []).slice();
+    var steps = e.steps.map(function (x) { keys = keys.concat(x.refs); return "<li>" + en(x.t) + refChips(x.refs) + "</li>"; }).join("");
+    var drugs = (e.drugs || []).map(function (x) {
+      keys = keys.concat(x.refs);
+      return '<li class="tcl-drug"><b>' + en(x.name) + "</b><p>" + en(x.dose) + refChips(x.refs) + "</p>" +
+        (x.caution ? '<p class="tcl-caution"><span aria-hidden="true">' + ico("warn") + "</span><b>" + s("caution") + ":</b> " + en(x.caution) + "</p>" : "") + "</li>";
+    }).join("");
+    var acts = (e.drill && sim(e.drill) ? '<button type="button" class="sp-btn pri sp-wide" data-act="tcldrill" data-t="' + esc(e.drill) + '">' + ico("target") + " " + s("drill") + "</button>" : "") +
+      (e.tool && tool(e.tool) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcltool" data-t="' + esc(e.tool) + '">' + ico("calc") + " " + s("openTool") + "</button>" : "");
+    card("tclem", function (f) { openEm(id, f); }, e.title, e.line,
+      '<section class="tcl-recog"><h2 class="sp-h2">' + s("recognise") + "</h2><p>" + en(e.recognise) + refChips(e.recogniseRefs) + "</p></section>" +
+      '<h2 class="sp-h2">' + s("steps") + '</h2><ol class="tcl-steps">' + steps + "</ol>" +
+      (drugs ? '<h2 class="sp-h2">' + s("drugs") + '</h2><ul class="tcl-drugs">' + drugs + "</ul>" : "") +
+      (acts ? '<div class="tcl-acts">' + acts + "</div>" : "") + refSection(keys), focusSel);
+  }
+  function openRef(id, focusSel) {
+    var q = C.data && qref(id);
+    if (!q) return;
+    var rows = q.rows.map(function (r) { return '<tr><th scope="row">' + en(r[0]) + "</th><td>" + en(r[1]) + "</td></tr>"; }).join("");
+    card("tclref", function (f) { openRef(id, f); }, q.title, q.group,
+      '<table class="tcl-table"><tbody>' + rows + "</tbody></table>" +
+      (q.tool && tool(q.tool) ? '<div class="tcl-acts"><button type="button" class="sp-btn sec sp-wide" data-act="tcltool" data-t="' + esc(q.tool) + '">' + ico("calc") + " " + s("openTool") + "</button></div>" : "") +
+      refSection(q.refs), focusSel);
+  }
+
+  A.tclretry = function () { C.loading = null; C.err = false; render("[data-act=tab][data-t=clinic]"); };
+  A.tclem = function (b) { openEm(b.getAttribute("data-t")); };
+  A.tclref = function (b) { openRef(b.getAttribute("data-t")); };
+  // A calculator or drill opened from here comes back here: to the card it was opened from, or to the Clinic home.
+  function goFrom(x) {
+    if (!x || !x.open) return;
+    var from = st.view === "hub" ? null : st.again;
+    x.open();
+    if (st.view !== "hub") I.setRet(function () { if (from) from(); else I.renderHub(); }, D_t(STR.backClinic));
+  }
+  A.tcltool = function (b) { goFrom(tool(b.getAttribute("data-t"))); };
+  A.tcldrill = function (b) { goFrom(sim(b.getAttribute("data-t"))); };
+
+  host.registerHome({ id: "clinic", icon: "steth", title: STR.clinic, line: STR.clinicLine, enabled: enabled, render: render });
+  host._clinicHome = { load: load, state: C, known: known, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
+})(typeof window !== "undefined" ? window : this);

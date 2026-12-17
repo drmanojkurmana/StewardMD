@@ -1,0 +1,640 @@
+{
+ "v": 1,
+ "review": {
+  "status": "ai_drafted",
+  "checked": "2026-12-17",
+  "note": "Every value was read in the reference named beside it on the date above. Pending obstetrician review in the Review Desk."
+ },
+ "refs": {
+  "who-pph-2025": {
+   "label": "WHO, FIGO and ICM. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage, 2025 (recommendations 22, 24, 25, 27, 29)",
+   "url": "https://www.who.int/publications/i/item/9789240115637",
+   "short": "WHO 2025"
+  },
+  "icmr-pph-2025": {
+   "label": "ICMR and MoHFW. Standard Treatment Workflow: Postpartum haemorrhage, December 2025",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedpostpartumhaemorrhage.pdf",
+   "short": "ICMR 2025"
+  },
+  "rcog-gtg52": {
+   "label": "RCOG Green-top Guideline 52. Prevention and management of postpartum haemorrhage, 2016 (carboprost interval)",
+   "url": "https://www.rcog.org.uk/en/guidelines-research-services/guidelines/gtg52/",
+   "short": "RCOG GTG 52"
+  },
+  "fogsi-hdp-2019": {
+   "label": "FOGSI, Gestosis and ICOG. Hypertensive disorders in pregnancy: Good Clinical Practice Recommendations, 2019",
+   "url": "https://icogonline.org/wp-content/uploads/pdf/gcpr/hdp_fogsi_gestosis_icog_gcpr_2019.pdf",
+   "short": "FOGSI 2019"
+  },
+  "nice-ng133": {
+   "label": "NICE NG133. Hypertension in pregnancy: diagnosis and management (recommendations 1.1, 1.2, 1.3.9, 1.8.4)",
+   "url": "https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+   "short": "NICE NG133"
+  },
+  "nhs-scot-sd-2026": {
+   "label": "NHS Scotland Right Decisions. Shoulder dystocia, February 2026 (based on RCOG Green-top Guideline 42)",
+   "url": "https://www.rightdecisions.scot.nhs.uk/media/qpdfnxiy/shoulder-dystocia-february-2026.pdf",
+   "short": "NHS Scotland 2026"
+  },
+  "rcog-gtg50": {
+   "label": "RCOG Green-top Guideline 50. Umbilical cord prolapse, 2014 (sections 4.5 and 4.6), as applied by NHS Scotland Right Decisions",
+   "url": "https://www.rightdecisions.scot.nhs.uk/maternity-gynaecology-guidelines/maternity/common-obstetric-problems-intrapartum-labour-ward/umbilical-cord-prolapse-344/",
+   "short": "RCOG GTG 50"
+  },
+  "who-anc-2016": {
+   "label": "WHO recommendations on antenatal care for a positive pregnancy experience, 2016",
+   "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+   "short": "WHO 2016"
+  },
+  "mohfw-gdm-2018": {
+   "label": "MoHFW, Government of India. National Guidelines for Diagnosis and Management of Gestational Diabetes Mellitus, 2018 (sections 4.4, 4.5, 4.7)",
+   "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCH_MH_Guidelines/Gestational-Diabetes-Mellitus.pdf",
+   "short": "MoHFW 2018"
+  },
+  "ada-2026-s15": {
+   "label": "American Diabetes Association. Standards of Care in Diabetes 2026, Section 15: Management of diabetes in pregnancy (recommendations 15.8, 15.9, 15.23)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690181",
+   "short": "ADA 2026"
+  },
+  "cdc-vax-preg": {
+   "label": "CDC. Guidelines for vaccinating pregnant women (updated August 2025)",
+   "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
+   "short": "CDC 2025"
+  },
+  "cdc-spr-2024-ec": {
+   "label": "CDC. U.S. Selected Practice Recommendations for Contraceptive Use, 2024: Emergency contraception",
+   "url": "https://www.cdc.gov/contraception/hcp/usspr/emergency-contraception.html",
+   "short": "CDC 2024"
+  },
+  "asrm-2026": {
+   "label": "ASRM Practice Committee. Fertility evaluation of infertile women: a committee opinion, 2026",
+   "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026/",
+   "short": "ASRM 2026"
+  }
+ },
+ "emergencies": [
+  {
+   "id": "pph",
+   "icon": "droplet",
+   "title": "Postpartum haemorrhage",
+   "line": "First-response bundle, tranexamic acid, uterotonics",
+   "recognise": "Treat as PPH when measured blood loss reaches 300 mL with any abnormal sign (pulse above 100, shock index above 1, systolic BP below 100 mmHg or diastolic below 60 mmHg), or reaches 500 mL, whichever comes first within 24 hours of birth.",
+   "recogniseRefs": [
+    "who-pph-2025"
+   ],
+   "steps": [
+    {
+     "t": "Call for help. Two wide-bore IV lines (16 to 18 gauge). Indwelling catheter.",
+     "refs": [
+      "icmr-pph-2025"
+     ]
+    },
+    {
+     "t": "Start the whole first-response bundle at once: uterine Massage, an Oxytocic drug, Tranexamic acid, IV fluids, Vaginal and genital tract examination, Escalation if bleeding continues.",
+     "refs": [
+      "who-pph-2025"
+     ]
+    },
+    {
+     "t": "Bleeding not controlled: bimanual compression, intrauterine balloon tamponade, non-pneumatic anti-shock garment or external aortic compression while you escalate to a senior or a higher centre.",
+     "refs": [
+      "who-pph-2025"
+     ]
+    },
+    {
+     "t": "Theatre: exploration under GA, uterine compression sutures, uterine, ovarian and internal iliac artery ligation, hysterectomy.",
+     "refs": [
+      "icmr-pph-2025"
+     ]
+    }
+   ],
+   "drugs": [
+    {
+     "name": "Oxytocin",
+     "dose": "IV oxytocin is the first uterotonic for treatment. Infusion 20 IU in 500 mL Ringer lactate or normal saline at 40 to 60 drops a minute, then 5 to 10 IU an hour. No more than 100 IU in 24 hours.",
+     "refs": [
+      "who-pph-2025",
+      "icmr-pph-2025"
+     ]
+    },
+    {
+     "name": "Tranexamic acid",
+     "dose": "1 g IV at 1 mL a minute (over 10 minutes), within 3 hours of birth. Second 1 g if bleeding continues after 30 minutes or restarts within 24 hours. Not started after 3 hours.",
+     "refs": [
+      "who-pph-2025"
+     ]
+    },
+    {
+     "name": "Methylergometrine",
+     "dose": "0.2 mg IM or slow IV. Repeat after 15 minutes, up to 5 doses (1 mg).",
+     "caution": "Contraindicated in hypertension, severe anaemia and heart disease.",
+     "refs": [
+      "icmr-pph-2025"
+     ]
+    },
+    {
+     "name": "Carboprost",
+     "dose": "250 micrograms IM. Repeat every 20 minutes, up to 8 doses (2 mg). RCOG allows repeats at intervals of not less than 15 minutes.",
+     "caution": "Contraindicated in asthma.",
+     "refs": [
+      "icmr-pph-2025",
+      "rcog-gtg52"
+     ]
+    },
+    {
+     "name": "Misoprostol",
+     "dose": "800 micrograms sublingually or rectally, when oxytocin is unavailable or bleeding does not respond.",
+     "refs": [
+      "who-pph-2025",
+      "icmr-pph-2025"
+     ]
+    }
+   ],
+   "drill": "pph",
+   "tool": null
+  },
+  {
+   "id": "eclampsia",
+   "icon": "bolt",
+   "title": "Eclampsia and severe hypertension",
+   "line": "Magnesium sulphate, its checks, and BP control",
+   "recognise": "Severe hypertension: systolic above 160 mmHg or diastolic above 110 mmHg. Eclampsia: a fit in a woman with pre-eclampsia.",
+   "recogniseRefs": [
+    "nice-ng133"
+   ],
+   "steps": [
+    {
+     "t": "Call for help. Left lateral, protect the airway, oxygen.",
+     "refs": [],
+     "generic": true
+    },
+    {
+     "t": "Magnesium sulphate, Pritchard: 4 g slow IV (4 ampoules of 50% in 12 mL water, about 1 g a minute) plus 5 g deep IM in each buttock. Then 5 g deep IM every 4 hours in alternate buttocks.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    },
+    {
+     "t": "Magnesium sulphate, Zuspan: 4 g slow IV, then 1 g an hour (5 g in 500 mL Ringer lactate at 100 mL an hour, by pump if possible). NICE continues the infusion for 24 hours.",
+     "refs": [
+      "fogsi-hdp-2019",
+      "nice-ng133"
+     ]
+    },
+    {
+     "t": "Before every maintenance dose: patellar reflexes present, respiratory rate above 16 a minute, urine above 100 mL in the last 4 hours. If any is missing, withhold the dose.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    },
+    {
+     "t": "Another fit: a further 2 to 4 g IV over 5 to 15 minutes.",
+     "refs": [
+      "nice-ng133"
+     ]
+    },
+    {
+     "t": "Magnesium toxicity: stop magnesium, give 10 mL of 10% calcium gluconate slow IV over 10 minutes with ECG monitoring, oxygen, intubate if needed.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    },
+    {
+     "t": "Lower the BP alongside magnesium. FOGSI aims below 140/90; NICE aims for 135/85.",
+     "refs": [
+      "fogsi-hdp-2019",
+      "nice-ng133"
+     ]
+    }
+   ],
+   "drugs": [
+    {
+     "name": "Nifedipine",
+     "dose": "10 to 30 mg by mouth, never sublingual. Repeat in 30 to 45 minutes if BP is not controlled. Maximum 120 mg.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    },
+    {
+     "name": "Labetalol",
+     "dose": "10 to 20 mg slow IV, then 20 to 80 mg every 20 to 30 minutes. Maximum 300 mg. Or an infusion from 1 to 2 mg a minute.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    },
+    {
+     "name": "Hydralazine",
+     "dose": "5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes (infusion 0.5 to 10 mg an hour). Change drug if 20 mg IV or 30 mg IM has not worked.",
+     "refs": [
+      "fogsi-hdp-2019"
+     ]
+    }
+   ],
+   "drill": "eclampsia",
+   "tool": "mgso4"
+  },
+  {
+   "id": "shoulder",
+   "icon": "baby",
+   "title": "Shoulder dystocia",
+   "line": "Manoeuvres in order, what to avoid, what to record",
+   "recognise": "The head is born but the shoulders do not follow with gentle traction.",
+   "recogniseRefs": [],
+   "steps": [
+    {
+     "t": "Call for help: an obstetric and neonatal emergency. Note the time the head was born.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "McRoberts: lie her flat, buttocks to the end of the bed, thighs to her abdomen.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Continuous suprapubic pressure, hand in a CPR-like grip.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Consider an episiotomy for access. It is not mandatory.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Deliver the posterior arm: whole hand into the sacral hollow.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Internal rotation: pressure on the front of the baby's posterior shoulder.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Roll her onto hands and knees and try again.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "If all fail: further manoeuvres such as cephalic replacement (Zavanelli) and caesarean birth.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Never use fundal pressure, excessive force on the head, or downward traction.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    },
+    {
+     "t": "Record: who was present, each manoeuvre with its order and time, time of birth of head and of body, which shoulder was anterior, Apgar scores and paired cord gases.",
+     "refs": [
+      "nhs-scot-sd-2026"
+     ]
+    }
+   ],
+   "drugs": [],
+   "drill": "shoulder",
+   "tool": null,
+   "recogniseGeneric": true
+  },
+  {
+   "id": "cord",
+   "icon": "warn",
+   "title": "Cord prolapse",
+   "line": "Lift the presenting part, position, deliver",
+   "recognise": "Cord seen or felt at or below the presenting part after the membranes have ruptured.",
+   "recogniseRefs": [],
+   "steps": [
+    {
+     "t": "Call for help. Stop any oxytocin infusion.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    },
+    {
+     "t": "Lift the presenting part off the cord with fingers in the vagina, or by filling the bladder: 500 to 750 mL of saline through a catheter, then clamp it. Empty the bladder before any birth.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    },
+    {
+     "t": "Knee-chest, or left lateral with head down and a pillow under the left hip.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    },
+    {
+     "t": "Handle loops of cord outside the vagina as little as possible, to prevent vasospasm. Do not push the cord back above the presenting part.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    },
+    {
+     "t": "Tocolysis can help: terbutaline 0.25 mg subcutaneously.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    },
+    {
+     "t": "Cervix not fully dilated: category 1 caesarean, aiming for birth within 30 minutes. Fully dilated: vaginal birth, usually operative, if it can be quick and safe.",
+     "refs": [
+      "rcog-gtg50"
+     ]
+    }
+   ],
+   "drugs": [],
+   "drill": null,
+   "tool": null,
+   "recogniseGeneric": true
+  }
+ ],
+ "quick": [
+  {
+   "id": "anc",
+   "group": "Pregnancy",
+   "title": "Antenatal contacts (WHO)",
+   "rows": [
+    [
+     "Contacts",
+     "At least 8"
+    ],
+    [
+     "First",
+     "In the first 12 weeks"
+    ],
+    [
+     "Then at",
+     "20, 26, 30, 34, 36, 38 and 40 weeks"
+    ],
+    [
+     "Ultrasound",
+     "One scan before 24 weeks"
+    ]
+   ],
+   "refs": [
+    "who-anc-2016"
+   ]
+  },
+  {
+   "id": "gdm",
+   "group": "Pregnancy",
+   "title": "Gestational diabetes (India)",
+   "rows": [
+    [
+     "Test",
+     "75 g glucose by mouth whatever the time of the last meal; plasma glucose at 2 hours"
+    ],
+    [
+     "GDM",
+     "2-hour value 140 mg/dL or more"
+    ],
+    [
+     "When",
+     "First antenatal contact; repeat at 24 to 28 weeks if negative"
+    ],
+    [
+     "Start",
+     "Diet (MNT) and exercise for 2 weeks"
+    ],
+    [
+     "Add medicine",
+     "If the 2-hour post-meal value stays 120 mg/dL or more; metformin can start from 20 weeks"
+    ],
+    [
+     "Targets (ADA)",
+     "Fasting below 95; 1 hour below 140 or 2 hours below 120 mg/dL"
+    ],
+    [
+     "HbA1c (ADA)",
+     "Below 6% ideally; below 7% if needed to avoid hypoglycaemia"
+    ]
+   ],
+   "refs": [
+    "mohfw-gdm-2018",
+    "ada-2026-s15"
+   ],
+   "tool": "dipsi"
+  },
+  {
+   "id": "htn",
+   "group": "Pregnancy",
+   "title": "Hypertension in pregnancy (NICE)",
+   "rows": [
+    [
+     "Hypertension",
+     "140/90 mmHg or more"
+    ],
+    [
+     "Severe",
+     "Above 160 systolic or above 110 diastolic"
+    ],
+    [
+     "Pre-eclampsia",
+     "New hypertension after 20 weeks with, for example, significant proteinuria"
+    ],
+    [
+     "Proteinuria",
+     "uPCR 30 mg/mmol or more, or uACR 8 mg/mmol or more"
+    ],
+    [
+     "BP target",
+     "135/85 mmHg"
+    ],
+    [
+     "Drugs",
+     "Labetalol first; nifedipine if unsuitable; methyldopa if both unsuitable"
+    ]
+   ],
+   "refs": [
+    "nice-ng133"
+   ]
+  },
+  {
+   "id": "aspirin",
+   "group": "Pregnancy",
+   "title": "Aspirin for pre-eclampsia risk",
+   "rows": [
+    [
+     "Dose",
+     "75 to 150 mg once a day from 12 weeks until birth (NICE); FOGSI also 75 to 150 mg"
+    ],
+    [
+     "Give if",
+     "1 high-risk factor, or more than 1 moderate-risk factor"
+    ],
+    [
+     "High risk",
+     "Hypertensive disease in a previous pregnancy, chronic kidney disease, SLE or antiphospholipid syndrome, type 1 or 2 diabetes, chronic hypertension"
+    ],
+    [
+     "Moderate risk",
+     "First pregnancy, age 40 or more, more than 10 years since the last pregnancy, BMI 35 or more at booking, family history of pre-eclampsia, multiple pregnancy"
+    ],
+    [
+     "Diabetes (ADA)",
+     "100 to 150 mg a day from 12 to 16 weeks"
+    ],
+    [
+     "Calcium (FOGSI)",
+     "1 to 1.5 g a day if dietary calcium is low"
+    ]
+   ],
+   "refs": [
+    "nice-ng133",
+    "fogsi-hdp-2019",
+    "ada-2026-s15"
+   ]
+  },
+  {
+   "id": "vaccines",
+   "group": "Pregnancy",
+   "title": "Vaccines in pregnancy (CDC)",
+   "rows": [
+    [
+     "Tdap",
+     "Every pregnancy, best at 27 to 36 weeks"
+    ],
+    [
+     "Influenza",
+     "Inactivated vaccine, any time in pregnancy in the flu season"
+    ],
+    [
+     "RSV (Abrysvo)",
+     "One dose at 32+0 to 36+6 weeks, in the RSV season"
+    ],
+    [
+     "Never in pregnancy",
+     "MMR, varicella, live attenuated (nasal) influenza"
+    ]
+   ],
+   "refs": [
+    "cdc-vax-preg"
+   ]
+  },
+  {
+   "id": "ec",
+   "group": "Gynaecology",
+   "title": "Emergency contraception (CDC 2024)",
+   "rows": [
+    [
+     "Copper IUD",
+     "Within 5 days of unprotected sex; the most effective option"
+    ],
+    [
+     "Ulipristal 30 mg",
+     "Single dose, as soon as possible within 5 days; better than levonorgestrel at 3 to 5 days"
+    ],
+    [
+     "Levonorgestrel 1.5 mg",
+     "Single dose, as soon as possible within 5 days"
+    ],
+    [
+     "After ulipristal",
+     "Start or restart hormonal contraception no sooner than 5 days later"
+    ]
+   ],
+   "refs": [
+    "cdc-spr-2024-ec"
+   ],
+   "tool": "mec"
+  },
+  {
+   "id": "infertility",
+   "group": "Gynaecology",
+   "title": "When and how to start an infertility work-up (ASRM)",
+   "rows": [
+    [
+     "Under 35",
+     "After 12 months of trying"
+    ],
+    [
+     "35 or older",
+     "After 6 months"
+    ],
+    [
+     "Over 40",
+     "Evaluate and treat sooner"
+    ],
+    [
+     "Ovulation",
+     "Confirm ovulatory status"
+    ],
+    [
+     "Tubes",
+     "HSG or contrast sonography (HyCoSy)"
+    ],
+    [
+     "Uterus",
+     "Transvaginal ultrasound, saline sonography, HSG or hysteroscopy"
+    ],
+    [
+     "Ovarian reserve",
+     "AMH, antral follicle count or day 3 FSH with estradiol can guide; never use them to deny treatment"
+    ],
+    [
+     "Partner",
+     "At least one semen analysis at the start"
+    ]
+   ],
+   "refs": [
+    "asrm-2026"
+   ]
+  }
+ ],
+ "calcGroups": [
+  {
+   "title": "Pregnancy",
+   "tools": [
+    "edd",
+    "weightgain",
+    "dipsi",
+    "ganzoni",
+    "antid"
+   ]
+  },
+  {
+   "title": "Labour and birth",
+   "tools": [
+    "bishop",
+    "vbac",
+    "efw",
+    "apgar"
+   ]
+  },
+  {
+   "title": "Acute care",
+   "tools": [
+    "mgso4",
+    "meows"
+   ]
+  },
+  {
+   "title": "Gynaecology",
+   "tools": [
+    "mec",
+    "rmi"
+   ]
+  }
+ ],
+ "explorers": [
+  "palm-coein",
+  "ovarian-triage",
+  "cervical-screening",
+  "popq"
+ ],
+ "dating": {
+  "tool": "edd",
+  "note": "EDD here is LMP plus 280 days, for a regular 28-day cycle. Confirm or correct the dates with an early scan."
+ },
+ "checked": "2026-12-17"
+}

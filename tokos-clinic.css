@@ -1,0 +1,54 @@
+/* Tokós Clinic home (tokos-clinic.js): the bedside tab beside Learn and Test. Reads the engine's --sp-* tokens, so it
+   follows the host's light and dark themes. Emergencies are marked by a red outline and icon, not by a red fill, so text
+   keeps the theme's contrast. Touch targets are at least 44 px. */
+.tok-root .tcl-search { position: relative; margin: 16px 0 4px; }
+.tok-root .tcl-search span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--sp-mut); display: inline-flex; pointer-events: none; }
+.tok-root .tcl-search span svg { width: 18px; height: 18px; }
+.tok-root .tcl-search input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px 0 42px; border-radius: 12px; border: 1px solid var(--sp-line);
+  background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.tok-root .tcl-search input:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 1px; }
+.tok-root .tcl-none { margin: 16px 0 0; }
+.tok-root .tcl-ennote { margin: 8px 0 0; }
+.tok-root .tcl [hidden] { display: none !important; }
+
+.tok-root .tcl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tok-root .tcl-em { width: 100%; height: 100%; min-height: 104px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  text-align: left; padding: 12px; border-radius: 14px; border: 1.5px solid var(--sp-bad);
+  background: var(--sp-s1); color: var(--sp-text); font: inherit; cursor: pointer; transition: transform 140ms var(--sp-ease); }
+.tok-root .tcl-em:active { transform: scale(0.97); }
+.tok-root .tcl-em:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.tok-root .tcl-em-i { color: var(--sp-bad); display: inline-flex; }
+.tok-root .tcl-em-i svg { width: 22px; height: 22px; }
+.tok-root .tcl-em b { font-size: 15px; line-height: 1.25; }
+.tok-root .tcl-em > span:last-child { font-size: 12.5px; line-height: 1.35; color: var(--sp-mut); }
+
+.tok-root .tcl-date-b { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: var(--sp-s1); }
+.tok-root .tcl-date-b label { font-size: 14px; font-weight: 600; }
+.tok-root .tcl-date-b input { min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--sp-line); background: var(--sp-bg);
+  color: var(--sp-text); font: inherit; font-size: 16px; box-sizing: border-box; max-width: 260px; }
+.tok-root .tcl-date-out { margin: 0; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.tok-root .tcl-date-out:empty { display: none; }
+.tok-root .tcl-date-b .sp-btn { align-self: flex-start; }
+.tok-root .tcl-h3 { font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+
+/* ---- emergency and reference cards ---- */
+.tok-root .tcl-recog { padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--sp-bad); background: var(--sp-s1); margin-top: 16px; }
+.tok-root .tcl-recog .sp-h2 { margin-top: 0; }
+.tok-root .tcl-recog p { margin: 0; }
+.tok-root .tcl-steps { margin: 0; padding: 0; list-style: none; counter-reset: tcl; }
+.tok-root .tcl-steps li { counter-increment: tcl; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--sp-line); line-height: 1.5; }
+.tok-root .tcl-steps li::before { content: counter(tcl); position: absolute; left: 0; top: 9px; width: 30px; height: 30px; border-radius: 15px;
+  background: var(--sp-text); color: var(--sp-bg); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.tok-root .tcl-drugs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tok-root .tcl-drug { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-card); }
+.tok-root .tcl-drug > b { font-size: 16px; }
+.tok-root .tcl-drug p { margin: 6px 0 0; line-height: 1.5; }
+.tok-root .tcl-caution { color: var(--sp-bad); display: flex; gap: 6px; align-items: flex-start; }
+.tok-root .tcl-caution span { display: inline-flex; flex: 0 0 auto; margin-top: 2px; }
+.tok-root .tcl-caution svg { width: 16px; height: 16px; }
+.tok-root .tcl-ref { font-size: 12px; color: var(--sp-mut); white-space: nowrap; }
+.tok-root .tcl-acts { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.tok-root .tcl-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.tok-root .tcl-table th, .tok-root .tcl-table td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--sp-line); line-height: 1.45; }
+.tok-root .tcl-table th { font-weight: 600; width: 36%; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .tok-root .tcl-em { transition: none; } .tok-root .tcl-em:active { transform: none; } }
