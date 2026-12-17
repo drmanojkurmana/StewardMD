@@ -419,4 +419,15 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   });
   assert.equal(strict403.ok, false);
   assert.ok(strict403.issues.some((i) => i.code === "guideline_excerpt_not_in_capture"));
+
+  // v35: checkJournalLimits with UNVERIFIED profile must return PASS_UNVERIFIED, never plain PASS
+  const unvProf = phase1.loadJournalProfile("cross_sectional");
+  unvProf.limitsVerifiedStatus = "UNVERIFIED";
+  unvProf.limitsVerifiedDate = null;
+  const unvLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, unvProf);
+  assert.equal(unvLim.withinLimitsStatus, "PASS_UNVERIFIED");
+  assert.equal(unvLim.withinLimitsVerified, false);
+  assert.ok(unvLim.withinLimitsQualifier && /UNVERIFIED/i.test(unvLim.withinLimitsQualifier));
+  assert.ok(unvLim.comparisons.every((c) => c.status === "PASS_UNVERIFIED"));
+  assert.ok(unvProf.excerptHashNote && /NOT live capture/i.test(unvProf.excerptHashNote));
 });

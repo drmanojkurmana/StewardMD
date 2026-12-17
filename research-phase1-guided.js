@@ -629,6 +629,10 @@
     if (cloned && cloned.guidelineExcerpt && !cloned.guidelineExcerptSha256) {
       cloned.guidelineExcerptSha256 = getSha256(cloned.guidelineExcerpt);
     }
+    if (cloned && cloned.guidelineExcerptSha256) {
+      cloned.excerptTextSha256Only = cloned.guidelineExcerptSha256;
+      cloned.excerptHashNote = "Hash of profile excerpt text only (NOT live capture evidence; see capturedSourceSha256 in guideline-source.txt).";
+    }
     return cloned;
   }
 
@@ -831,11 +835,13 @@
       tablesAndFiguresCount: tablesFiguresCnt,
       countingMethod: String(m.countingMethod || p.countingMethod || "Main body prose only (excluding title, abstract, references, tables, figures).")
     };
+    var isUnverified = String(p.limitsVerifiedStatus || "").toUpperCase() === "UNVERIFIED";
+    var passLabel = isUnverified ? "PASS_UNVERIFIED" : "PASS";
     var comparisons = [
-      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
-      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : "PASS" },
-      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
-      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
+      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : passLabel },
+      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : passLabel },
+      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : passLabel },
+      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : passLabel }
     ];
 
     if (absWords < 50) {
@@ -918,6 +924,10 @@
     attachGuidance(issues, clonePlain(context || { title: p.journalName, studyType: p.routeKey }));
     return {
       withinLimits: issues.length === 0,
+      withinLimitsStatus: issues.length === 0 ? passLabel : "FAIL",
+      withinLimitsVerified: !isUnverified,
+      limitsVerifiedStatus: isUnverified ? "UNVERIFIED" : (p.limitsVerifiedStatus || "VERIFIED"),
+      withinLimitsQualifier: isUnverified ? "Counts fit cached limits, but target journal/university limits are UNVERIFIED against the live source page. Check the official URL before submitting." : null,
       actualMetrics: actualMetrics,
       comparisons: comparisons,
       journalProfile: p,

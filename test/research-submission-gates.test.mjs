@@ -1423,4 +1423,13 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
     sbpP: 0.695
   });
   assert.equal(okNarr.length, 0);
+
+  // v35: checkEtdrsMappingConsistency catches overlapping ETDRS ranges & NPDR/STDR count mismatch
+  const badEtdrs = "Methods: graded per ETDRS criteria (grade 0 = no DR; grades 1-3 = NPDR; grades 3-4 or CSMO = STDR). Results: NPDR (n = 31), STDR (n = 14).";
+  const etdrsIssues = gates.checkEtdrsMappingConsistency(badEtdrs, { npdrCount: 31, stdrCount: 14 });
+  assert.ok(etdrsIssues.length >= 1);
+  assert.ok(etdrsIssues.every((i) => i.code === "etdrs_mapping_contradiction" && i.guidance));
+  assert.equal(gates.checkGuidanceQuality(etdrsIssues.map((i) => i.guidance)).length, 0);
+  const okEtdrs = "Methods: ETDRS grade 0 = no DR; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable STDR. Results: NPDR (n = 31), STDR (n = 14).";
+  assert.equal(gates.checkEtdrsMappingConsistency(okEtdrs, { npdrCount: 31, stdrCount: 14 }).length, 0);
 });

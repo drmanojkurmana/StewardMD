@@ -3304,6 +3304,14 @@
         help: "Open ResearchMD -> Results & Discussion -> Sync Narrative to Fitted Model.",
         tpl: "Model-Bound Sentence: [Predictor] showed aOR [value] (95% CI [low]-[high], p [sig/ns]).",
         ex: "Microalbuminuria was strongly and significantly associated with DR (aOR 12.42, p < 0.001), whereas hypertension (aOR 0.81, p = 0.695) was inverse and non-significant."
+      },
+      etdrs_mapping_contradiction: {
+        what: "Your ETDRS grade definitions overlap or contradict the dataset NPDR/STDR counts (" + String(it.detail || it.message || "ETDRS grade mapping mismatch") + ").",
+        why: "Assigning the same ETDRS grade (such as grade 3) to both NPDR and STDR, or stating definitions that do not match the dataset counts, causes reviewers to reject the outcome classification.",
+        next: "Tap 'Sync ETDRS Definitions to Dataset' so Methods states the exact non-overlapping mapping used by the dataset (grade 0 = no DR; grade 1 = NPDR; grades 2-3 = STDR).",
+        help: "Open ResearchMD -> Methods -> ETDRS Grading Definition Sync.",
+        tpl: "Non-Overlapping ETDRS Mapping: grade 0 = no DR | grade 1 = NPDR | grades 2-3 = STDR",
+        ex: "ETDRS grade 0 = no diabetic retinopathy; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable/sight-threatening DR (STDR)."
       }
     };
 
@@ -3521,6 +3529,72 @@
     return issues;
   }
 
+  function checkEtdrsMappingConsistency(manuscriptText, stats, context) {
+    var txt = String(manuscriptText || "");
+    var st = stats || {};
+    var issues = [];
+
+    function extractGrades(pattern) {
+      var m = txt.match(pattern);
+      if (!m) return [];
+      var lo = Number(m[1]);
+      var hi = m[2] != null ? Number(m[2]) : lo;
+      var out = [];
+      if (isFinite(lo) && isFinite(hi) && hi >= lo && hi - lo <= 10) {
+        for (var g = lo; g <= hi; g++) out.push(g);
+      }
+      return out;
+    }
+
+    var npdrGrades = extractGrades(/ETDRS[^.]{0,160}grades?\s*(\d)(?:\s*[-]\s*(\d))?[^.;\n]{0,80}(?:non-proliferative|\bNPDR\b)/i);
+    if (!npdrGrades.length) {
+      npdrGrades = extractGrades(/grades?\s*(\d)(?:\s*[-]\s*(\d))?\s*=\s*[^.;\n]{0,60}(?:non-proliferative|\bNPDR\b)/i);
+    }
+    var stdrGrades = extractGrades(/grades?\s*(\d)(?:\s*[-]\s*(\d))?[^.;\n]{0,80}(?:sight-threatening|\bSTDR\b)/i);
+    if (npdrGrades.length && stdrGrades.length) {
+      var overlap = [];
+      for (var i = 0; i < npdrGrades.length; i++) {
+        if (stdrGrades.indexOf(npdrGrades[i]) !== -1) overlap.push(npdrGrades[i]);
+      }
+      if (overlap.length) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "ETDRS grade(s) " + overlap.join(", ") + " appear in both NPDR (" + npdrGrades.join(",") + ") and STDR (" + stdrGrades.join(",") + ") definitions",
+          message: "ETDRS mapping contradiction: grade(s) " + overlap.join(", ") + " overlap between NPDR and STDR definitions in Methods."
+        });
+      }
+    }
+
+    if (st.npdrCount != null) {
+      var npdrM = txt.match(/NPDR\s*(?:\(|,)?\s*n\s*=\s*(\d+)/i);
+      if (npdrM && Number(npdrM[1]) !== Number(st.npdrCount)) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "NPDR count n=" + npdrM[1] + " contradicts dataset npdrCount=" + st.npdrCount,
+          message: "ETDRS mapping contradiction: stated NPDR count (" + npdrM[1] + ") does not match dataset count (" + st.npdrCount + ")."
+        });
+      }
+    }
+    if (st.stdrCount != null) {
+      var stdrM = txt.match(/STDR\s*(?:\(|,)?\s*n\s*=\s*(\d+)/i);
+      if (stdrM && Number(stdrM[1]) !== Number(st.stdrCount)) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "STDR count n=" + stdrM[1] + " contradicts dataset stdrCount=" + st.stdrCount,
+          message: "ETDRS mapping contradiction: stated STDR count (" + stdrM[1] + ") does not match dataset count (" + st.stdrCount + ")."
+        });
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "ETDRS Mapping Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3564,6 +3638,7 @@
     attachGuidedRecovery: attachGuidedRecovery,
     checkGuidanceQuality: checkGuidanceQuality,
     checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
+    checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
