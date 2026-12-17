@@ -296,7 +296,7 @@
       // A DIGITISED photo strip is too unreliable to CONFIRM AF: digitisation noise mimics irregular R-R,
       // so a regular ECG can read as "irregular". Report the observation + explicitly defer AF to the
       // clinician's read of the original trace — NEVER a confident/urgent AF from a photo.
-      if (reg === "irregular") { v = "Irregular R-R, ~" + bpm + " bpm — rhythm not confirmable from a photo (read the trace)"; sev = "info"; detail = "R-R appeared irregular on the digitised strip, but digitisation noise can mimic irregularity — atrial fibrillation cannot be confirmed from an image; confirm the rhythm on the original ECG."; }
+      if (reg === "irregular") { v = "Irregular R-R, ~" + bpm + " bpm: rhythm not confirmable from a photo (read the trace)"; sev = "info"; detail = "R-R appeared irregular on the digitised strip, but digitisation noise can mimic irregularity: atrial fibrillation cannot be confirmed from an image; confirm the rhythm on the original ECG."; }
       else if (bpm < 50) { v = "Marked bradycardia, ~" + bpm + " bpm"; sev = "warn"; }
       else if (bpm < 60) { v = "Bradycardia, ~" + bpm + " bpm"; sev = "info"; }
       else if (bpm > 120) { v = "Tachycardia, ~" + bpm + " bpm"; sev = "warn"; }
@@ -331,7 +331,7 @@
       var rhyOk = rhy && !rhy.unreliable, rhyUnclear = rhy && rhy.unreliable;
       var findings = [];
       if (rhyOk) findings.push({ id: "rhy0", title: rhy.verdict, detail: rhy.detail, matched: true, weight: rhy.severity === "warn" ? 0.5 : 0.3, severity: rhy.severity, evidence: [] });
-      if (axisCat) findings.push({ id: "axis0", title: "QRS axis: " + axisCat + (axisDeg != null ? " (~" + Math.round(axisDeg) + "°)" : ""), detail: "From limb-lead net QRS direction (I vs aVF). Advisory — direction is gain-independent; confirm on the trace.", matched: true, weight: 0.2, severity: "info", evidence: [] });
+      if (axisCat) findings.push({ id: "axis0", title: "QRS axis: " + axisCat + (axisDeg != null ? " (~" + Math.round(axisDeg) + "°)" : ""), detail: "From limb-lead net QRS direction (I vs aVF). Advisory: direction is gain-independent; confirm on the trace.", matched: true, weight: 0.2, severity: "info", evidence: [] });
 
       stage(onStage, "report", 100);
       var deferNote = "ST-segment, QRS-width and conduction (BBB) analysis were NOT computed: a " + recon.layout +
@@ -345,11 +345,11 @@
         findings: findings, differentials: [],
         clinicalInterpretation: "Layout " + recon.layout + " (partial): the 12-lead neural ensemble was NOT run (no continuous 10 s x 12). " +
           (rhyOk ? ("Rhythm from the lead-II strip: " + rhy.verdict.toLowerCase() + ". ")
-            : rhyUnclear ? ("A rhythm strip is present but R-peak detection was unreliable (detected ~" + (rp.rrMs ? rp.rrMs.length + 1 : 0) + " beats" + (rp.bpm != null ? ", ~" + rp.bpm + " bpm" : "") + " — image quality / grid noise), so rate + rhythm are NOT reported — read the strip directly. ")
+            : rhyUnclear ? ("A rhythm strip is present but R-peak detection was unreliable (detected ~" + (rp.rrMs ? rp.rrMs.length + 1 : 0) + " beats" + (rp.bpm != null ? ", ~" + rp.bpm + " bpm" : "") + ", image quality / grid noise), so rate + rhythm are NOT reported, read the strip directly. ")
             : (strip ? "" : "No continuous rhythm strip. ")) +
           (axisCat ? ("Limb-lead QRS axis: " + axisCat + (axisDeg != null ? " (~" + Math.round(axisDeg) + "°)" : "") + ". ") : "") +
-          deferNote + " Decision support only — clinician review required.",
-        whatToVerify: [(recon.warnings || []).join(" "), "Rhythm read from lead II only; confirm P-waves + the full 12-lead. Morphology/ST NOT assessed — read the trace directly."].filter(Boolean).join(" "),
+          deferNote + " Decision support only: clinician review required.",
+        whatToVerify: [(recon.warnings || []).join(" "), "Rhythm read from lead II only; confirm P-waves + the full 12-lead. Morphology/ST NOT assessed: read the trace directly."].filter(Boolean).join(" "),
         schemaVersion: "1.0"
       };
       var a = models.makeAnalysis(raw);

@@ -662,7 +662,7 @@
           '</div>' +
           '<div class="kx-rpt-empty">' + ic("monitor_heart") +
             '<div class="kx-rpt-empty-t">This doesn’t look like an ECG</div>' +
-            '<div class="kx-rpt-empty-s">' + esc(a.clinicalInterpretation || "Upload a clear photo of a printed 12-lead ECG — the pink/red grid should fill the frame.") + '</div>' +
+            '<div class="kx-rpt-empty-s">' + esc(a.clinicalInterpretation || "Upload a clear photo of a printed 12-lead ECG: the pink/red grid should fill the frame.") + '</div>' +
           '</div>' +
         '</div>';
       wire(host, ctx);
@@ -823,7 +823,7 @@
       '<div class="kx-mlab">' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Production</span><b>' + esc(cmp.prod.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.prod.conf || 0) * 100) + '%</span></div>' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Candidate</span><b>' + esc(cmp.candidate.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.candidate.conf || 0) * 100) + '%</span></div>' +
-        '<div class="kx-mlab-note">' + (cmp.agree ? 'Both models agree.' : 'Models disagree — the production reading above is authoritative.') + ' Candidate is an unvalidated experimental model; not for diagnosis.</div>' +
+        '<div class="kx-mlab-note">' + (cmp.agree ? 'Both models agree.' : 'Models disagree: the production reading above is authoritative.') + ' Candidate is an unvalidated experimental model; not for diagnosis.</div>' +
       '</div>' : '';
 
     // DEV: on-device (canvas + ONNX) vs cloud parity, with a running agreement tally (flag smd_kardiox_parity).
@@ -832,7 +832,7 @@
       '<div class="kx-mlab">' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Cloud</span><b>' + esc(par.cloud) + '</b></div>' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">On-device</span><b>' + esc(par.onDevice) + '</b><span class="kx-mlab-c kx-data">' + (par.agree ? 'match' : 'differ') + '</span></div>' +
-        '<div class="kx-mlab-note">Running agreement ' + (par.tally ? par.tally.agree + '/' + par.tally.total : '') + (par.agreementPct != null ? ' (' + par.agreementPct + '%)' : '') + '. On-device runs fully offline — no upload.</div>' +
+        '<div class="kx-mlab-note">Running agreement ' + (par.tally ? par.tally.agree + '/' + par.tally.total : '') + (par.agreementPct != null ? ' (' + par.agreementPct + '%)' : '') + '. On-device runs fully offline: no upload.</div>' +
       '</div>') : '';
 
     var body =
@@ -1471,7 +1471,7 @@
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-odimage" role="switch" aria-checked="' + (onOdImg ? 'true' : 'false') + '">'
         + '<span class="kx-sr-ic">' + ic('phonelink_lock') + '</span>'
-        + '<span class="kx-sr-body"><b class="kx-sr-title">On-device image model (no upload)</b><span class="kx-sr-sub">Run the 19-class + MI models on THIS phone — the ECG photo never leaves the device. Downloads ~86MB once.</span></span>'
+        + '<span class="kx-sr-body"><b class="kx-sr-title">On-device image model (no upload)</b><span class="kx-sr-sub">Run the 19-class + MI models on THIS phone: the ECG photo never leaves the device. Downloads ~86MB once.</span></span>'
         + '<span class="kx-sr-toggle' + (onOdImg ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-parity" role="switch" aria-checked="' + (onParity ? 'true' : 'false') + '">'
@@ -1529,7 +1529,7 @@
           + '</button>'
           + '<button type="button" class="kx-settings-row" data-act="kx-toggle-pdf" role="switch" aria-checked="' + (onPdf ? 'true' : 'false') + '">'
             + '<span class="kx-sr-ic">' + ic('picture_as_pdf') + '</span>'
-            + '<span class="kx-sr-body"><b class="kx-sr-title">Import ECG PDF</b><span class="kx-sr-sub">Read a digital ECG PDF (Apple Watch / 12-lead export) — exact signal, highest trust.</span></span>'
+            + '<span class="kx-sr-body"><b class="kx-sr-title">Import ECG PDF</b><span class="kx-sr-sub">Read a digital ECG PDF (Apple Watch / 12-lead export): exact signal, highest trust.</span></span>'
             + '<span class="kx-sr-toggle' + (onPdf ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
           + '</button>'
           + odRow
@@ -1997,8 +1997,8 @@
       var img = kxImg(vm && (vm.ecgImage || vm.ecgImageUrl));
       if (img) {
         return '<figure class="kx-ecg kx-lesson-strip kx-lesson-strip--img">' +
-          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ' — example tracing') + '" loading="lazy">' +
-          '<figcaption class="kx-lesson-ecg-cap">Example ECG — illustrative</figcaption>' +
+          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ': example tracing') + '" loading="lazy">' +
+          '<figcaption class="kx-lesson-ecg-cap">Example ECG: illustrative</figcaption>' +
         '</figure>';
       }
       var pts = (vm && vm.ecgStrip) ? vm.ecgStrip : DEFAULT_STRIP;   // per-diagnosis strip; default only pre-hydration
@@ -2883,16 +2883,16 @@
       ["Vent. rate", m.ventRateBpm!=null?m.ventRateBpm+" bpm":"—"], ["Rhythm", m.rhythm&&m.rhythm!=="-"?m.rhythm:"—"],
       ["PR", m.prMs!=null?m.prMs+" ms":"—"], ["QRS", m.qrsMs!=null?m.qrsMs+" ms":"—"],
       ["QTc", m.qtcMs!=null?m.qtcMs+" ms":"—"], ["Axis", m.axisDeg!=null?m.axisDeg+"°":"—"]];
-    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?" — "+e(f.detail):"")+"</li>";}).join("");
-    var diff = (a.differentials||[]).map(function(d){return "<li>"+e(d.label)+" — "+Math.round((d.probability||0)*100)+"%</li>";}).join("");
+    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?": "+e(f.detail):"")+"</li>";}).join("");
+    var diff = (a.differentials||[]).map(function(d){return "<li>"+e(d.label)+": "+Math.round((d.probability||0)*100)+"%</li>";}).join("");
     var frag = document.createElement("div");
-    frag.innerHTML = "<h2>KardiQ X AI — ECG Report</h2><table style='border-collapse:collapse'>"+
+    frag.innerHTML = "<h2>KardiQ X AI: ECG Report</h2><table style='border-collapse:collapse'>"+
       rows.map(function(r){return "<tr><td style='padding:2px 10px 2px 0'><b>"+e(r[0])+"</b></td><td>"+e(r[1])+"</td></tr>";}).join("")+"</table>"+
       (find?"<h3>Findings</h3><ul>"+find+"</ul>":"")+(diff?"<h3>Differentials</h3><ul>"+diff+"</ul>":"")+
       "<h3>Clinical interpretation</h3><p>"+e(a.clinicalInterpretation||"")+"</p>"+
       (a.physicianNote?"<h3>Physician note</h3><p>"+e(a.physicianNote)+"</p>":"")+
-      "<p style='color:#888;font-size:12px'>AI decision support — not a diagnosis. Confirm clinically.</p>";
-    var title = "KardiQ X — ECG " + (a.verdict||"report");
+      "<p style='color:#888;font-size:12px'>AI decision support, not a diagnosis. Confirm clinically.</p>";
+    var title = "KardiQ X: ECG " + (a.verdict||"report");
     try {
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE && window.SMD_NATIVE.saveHtmlFile) { window.SMD_NATIVE.saveHtmlFile(frag, title, "KardiQ-X-ECG-report").catch(function(){ toast("Export unavailable."); }); return; }
       if (window.SMD_NATIVE && window.SMD_NATIVE.exportPdf) { window.SMD_NATIVE.exportPdf(frag.innerText || "", title); return; }
@@ -2976,20 +2976,20 @@
     Promise.resolve(P.ecgStore.deleteAll()).then(function () { toast("Local ECGs cleared."); state.analysis = null; show("settings"); }).catch(function () { toast("Couldn't clear ECGs."); });
   }
   function toggleConfidence() { try { var F = window.SMD_KARDIOX_FLAGS; if (F) { F.set("smd_kardiox_confidence", !F.bool("smd_kardiox_confidence")); toast("Confidence display " + (F.bool("smd_kardiox_confidence") ? "on" : "off") + "."); show("settings"); } } catch (e) {} }
-  function toggleAcs() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_acs"); F.set("smd_kardiox_acs", on); toast(on ? "Clinical context on — open an ECG result and tap Add clinical context." : "Clinical context off."); show("settings"); } catch (e) {} }
-  function toggleFeedback() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_feedback"); F.set("smd_kardiox_feedback", on); toast(on ? "Thanks — a Confirm/Correct card will appear on results (consent-gated)." : "Model-improvement feedback off."); show("settings"); } catch (e) {} }
-  function togglePdf() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_pdf"); F.set("smd_kardiox_pdf", on); toast(on ? "ECG PDF import on — use the Import ECG PDF button." : "ECG PDF import off."); show("settings"); } catch (e) {} }
+  function toggleAcs() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_acs"); F.set("smd_kardiox_acs", on); toast(on ? "Clinical context on: open an ECG result and tap Add clinical context." : "Clinical context off."); show("settings"); } catch (e) {} }
+  function toggleFeedback() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_feedback"); F.set("smd_kardiox_feedback", on); toast(on ? "Thanks: a Confirm/Correct card will appear on results (consent-gated)." : "Model-improvement feedback off."); show("settings"); } catch (e) {} }
+  function togglePdf() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_pdf"); F.set("smd_kardiox_pdf", on); toast(on ? "ECG PDF import on: use the Import ECG PDF button." : "ECG PDF import off."); show("settings"); } catch (e) {} }
   function toggleOdImage() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_ondevice_image"); F.set("smd_kardiox_ondevice_image", on);
     try { var P = window.SMD_KARDIOX_PROVIDERS; if (P && P.use && P.liveProviders) P.use(P.liveProviders()); } catch (e) {}   // rebuild so chooseAnalyzer picks the on-device path
-    toast(on ? "On-device image model ON — ECGs analysed on this phone, no upload (first run downloads ~86MB)." : "On-device image model off — using the India cloud."); show("settings"); } catch (e) {} }
-  function toggleParity() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_parity"); F.set("smd_kardiox_parity", on); toast(on ? "On-device parity check ON — analyse an ECG to see on-device vs cloud agreement." : "Parity check off."); show("settings"); } catch (e) {} }
+    toast(on ? "On-device image model ON: ECGs analysed on this phone, no upload (first run downloads ~86MB)." : "On-device image model off: using the India cloud."); show("settings"); } catch (e) {} }
+  function toggleParity() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_parity"); F.set("smd_kardiox_parity", on); toast(on ? "On-device parity check ON: analyse an ECG to see on-device vs cloud agreement." : "Parity check off."); show("settings"); } catch (e) {} }
   function toggleOndevice() {
     try {
       var F = window.SMD_KARDIOX_FLAGS; if (!F) return;
       var on = !F.bool("smd_kardiox_ondevice"); F.set("smd_kardiox_ondevice", on);
       var PR = window.SMD_KARDIOX_PROVIDERS, installed = PR && PR.ondeviceInstalled && PR.ondeviceInstalled();
       if (PR && PR.checkModels) PR.checkModels();                      // rebuild the active assembly for the new flag
-      toast(on ? (installed ? "On-device analysis on (offline)." : "On-device on — download the model above to use it.") : "On-device analysis off (using server).");
+      toast(on ? (installed ? "On-device analysis on (offline)." : "On-device on: download the model above to use it.") : "On-device analysis off (using server).");
       show("settings");
     } catch (e) {}
   }
@@ -2998,7 +2998,7 @@
       var F = window.SMD_KARDIOX_FLAGS; if (!F) return;
       var on = !F.bool("smd_kardiox_learned"); F.set("smd_kardiox_learned", on);
       try { var PR = window.SMD_KARDIOX_PROVIDERS; if (PR && PR.checkModels) PR.checkModels(); } catch (e) {}
-      toast(on ? "Learned digitiser ON (beta) — analyse an ECG to test segmentation." : "Learned digitiser off.");
+      toast(on ? "Learned digitiser ON (beta): analyse an ECG to test segmentation." : "Learned digitiser off.");
       show("settings");
     } catch (e) {}
   }

@@ -27,7 +27,7 @@ const REDACT_FN_BODY = REASONING_SRC.slice(
 );
 
 /* Owner decision 27 Nov 2026. Verbatim legal copy shown in the dialog. */
-const TITLE = "Before you send \u2014 patient information check";
+const TITLE = "Before you send: patient information check";
 const BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
 const CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
 const BUTTON = "False detection, ignore and go ahead";

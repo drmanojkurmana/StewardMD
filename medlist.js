@@ -779,7 +779,7 @@
     card.appendChild(el("div", { cls: "ml-ward-ic", html: mlIco("hospital") }));
     var body = el("div", { cls: "ml-ward-body" });
     if (w.ready) {
-      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync — " + ptInitials(w.pt.name) }));
+      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync: " + ptInitials(w.pt.name) }));
       body.appendChild(el("div", { cls: "ml-ward-d", text: "Last sync: not fetched" }));
     } else {
       body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync" }));
@@ -904,7 +904,7 @@
     function drawState(node, kind) {
       var box = el("div", { cls: "ml-state" + (kind === "offline" ? " ml-state-offline" : "") });
       if (kind === "loading") { box.innerHTML = '<span class="ml-spin" aria-hidden="true"></span>'; box.appendChild(el("span", { text: " Searching…" })); }
-      else if (kind === "offline") { box.appendChild(el("span", { text: "Search unavailable — showing offline clinical index." })); box.appendChild(el("span", { cls: "ml-state-sub", text: "Type the medicine name manually if it isn't listed." })); }
+      else if (kind === "offline") { box.appendChild(el("span", { text: "Search unavailable: showing offline clinical index." })); box.appendChild(el("span", { cls: "ml-state-sub", text: "Type the medicine name manually if it isn't listed." })); }
       else { box.appendChild(el("span", { text: "No medicines found." })); box.appendChild(el("span", { cls: "ml-state-sub", text: "Check spelling, or add it via Type / Paste." })); }
       node.appendChild(box);
     }
@@ -928,7 +928,7 @@
       var wrap = el("div", { cls: "ml-index-results" });
       rows.forEach(function (r) { wrap.appendChild(resultRow(r, q)); });
       out.appendChild(wrap);
-      if (offline) { var note = el("div", { cls: "ml-state ml-state-offline" }); note.appendChild(el("span", { cls: "ml-state-sub", text: "Online brand search unavailable — showing on-device matches." })); out.appendChild(note); }
+      if (offline) { var note = el("div", { cls: "ml-state ml-state-offline" }); note.appendChild(el("span", { cls: "ml-state-sub", text: "Online brand search unavailable: showing on-device matches." })); out.appendChild(note); }
     }
     var searchTimer = null;
     function run() {
@@ -1011,7 +1011,7 @@
   }
 
   function buildManualSheet() {
-    var s = buildSheet({ title: "Type a medicine", sub: "One medicine — we parse dose, route and frequency" });
+    var s = buildSheet({ title: "Type a medicine", sub: "One medicine: we parse dose, route and frequency" });
     var input = el("input", { cls: "ml-input", type: "text", placeholder: "e.g. metformin 500 mg BD",
       attrs: { "data-ml-manual-input": "1", autocomplete: "off" } });
     input.value = _manualState.value || "";
@@ -1195,7 +1195,7 @@
           }).catch(function () { scanProgress("Could not open this PDF.", true); });
         };
         fr.readAsArrayBuffer(file);
-      }).catch(function () { scanProgress("PDF support unavailable offline — try a photo.", true); });
+      }).catch(function () { scanProgress("PDF support unavailable offline: try a photo.", true); });
       return;
     }
     // image: compress client-side BEFORE any AI call (raw file never sent)
@@ -1274,7 +1274,7 @@
     header.appendChild(el("h2", { cls: "ml-title", text: "Review scanned medicines" }));
     header.appendChild(el("p", { cls: "ml-subtitle", text: "Verify each row against the source. Nothing is added until you confirm." }));
     header.appendChild(el("div", { cls: "ml-advisory",
-      text: "Extracted for review only — confirm every medicine, strength, route, and frequency. Illegible or unmapped rows need manual review." }));
+      text: "Extracted for review only: confirm every medicine, strength, route, and frequency. Illegible or unmapped rows need manual review." }));
     _root.appendChild(header);
 
     var body = el("div", { cls: "ml-body" });
@@ -1317,7 +1317,7 @@
       card.appendChild(edit);
 
       if (flagged) {
-        var flag = el("div", { cls: "ml-scan-flag", html: mlIco("warn") + " Review manually — not confidently mapped" });
+        var flag = el("div", { cls: "ml-scan-flag", html: mlIco("warn") + " Review manually, not confidently mapped" });
         card.appendChild(flag);
         if (entry.candidates && entry.candidates.length) {
           renderCandidateChips(card, entry.candidates, function (c) {
@@ -1580,7 +1580,7 @@
         renderExplanation(explainOut, String(text || ""));
         explainBtn.textContent = "Explanation shown";
       }).catch(function () {
-        renderExplanation(explainOut, "Couldn't load explanation — the interaction result stands.", true);
+        renderExplanation(explainOut, "Couldn't load explanation: the interaction result stands.", true);
         explainBtn.disabled = false;
         explainBtn.textContent = "Explain in plain language";
       });
@@ -1638,7 +1638,7 @@
     if (!isError) {
       container.appendChild(el("div", { cls: "mlr-explain-label", text: "Explanation" }));
       container.appendChild(el("div", { cls: "mlr-explain-note",
-        text: "AI explanation of this rule — the interaction finding above is unchanged." }));
+        text: "AI explanation of this rule: the interaction finding above is unchanged." }));
     }
     container.appendChild(el("div", { cls: "mlr-explain-body", text: text }));
   }
@@ -1712,7 +1712,7 @@
       var warn = el("div", { cls: "mlr-coverage-warn" });
       warn.appendChild(el("div", { cls: "mlr-coverage-warn-title", html: mlIco("warn") + " Not fully checked" }));
       if (unchecked.length) warn.appendChild(el("div", { cls: "mlr-coverage-warn-line",
-        text: "Not recognised — NOT checked for any interaction: " + unchecked.join(", ") + ". Verify the name/spelling or check these manually." }));
+        text: "Not recognised, NOT checked for any interaction: " + unchecked.join(", ") + ". Verify the name/spelling or check these manually." }));
       if (unclassified.length) warn.appendChild(el("div", { cls: "mlr-coverage-warn-line",
         text: "Limited class coverage for: " + unclassified.map(cap).join(", ") + "." }));
       if (noRuleCoverage.length) warn.appendChild(el("div", { cls: "mlr-coverage-warn-line",
@@ -1733,8 +1733,8 @@
     // ---- grouped sections (duplicates shown once, in their own section) ----
     var minorFindings = _hideMinor ? [] : res.minor.filter(notDuplicate);
     var monitoring = res.monitor.filter(notDuplicate).concat(res.moderate.filter(notDuplicate), minorFindings);
-    resultsSection(main, "Critical — act now", res.critical);
-    resultsSection(main, "Major — review before prescribing", res.major);
+    resultsSection(main, "Critical: act now", res.critical);
+    resultsSection(main, "Major: review before prescribing", res.major);
     resultsSection(main, "Review required", monitoring);
     resultsSection(main, "Duplicate therapy", (res.duplicates || []).slice());
 
@@ -1750,7 +1750,7 @@
           ? "Safety not established: some medicines could not be checked"
           : "Safety not established: no matching rule" }));
       none.appendChild(el("div", { cls: "mlr-none-sub",
-        text: "This is a screen against an open, non-exhaustive dataset — it does NOT confirm the combination is safe. Absence of a finding is not clearance. Verify important decisions against the drug label, a pharmacist, or local protocol." }));
+        text: "This is a screen against an open, non-exhaustive dataset: it does NOT confirm the combination is safe. Absence of a finding is not clearance. Verify important decisions against the drug label, a pharmacist, or local protocol." }));
       main.appendChild(none);
     }
 

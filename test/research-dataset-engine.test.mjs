@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const ROOT = "/Volumes/WD BLACK SN7100 1TB Media/po-wire/wt/scifixU";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ds = require(path.join(ROOT, "research-dataset-engine.js"));
 
 test("v6 datasetEngine computes SHA-256 hash & real statistics for all 5 types; mutating 1 row changes hash + bound numbers", () => {

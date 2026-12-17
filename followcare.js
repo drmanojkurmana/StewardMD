@@ -548,7 +548,7 @@
   function renderHospitalSetup(body, prefill) {
     body.innerHTML = "";
     body.appendChild(h("button", { "class": "fc-btn sec", onclick: function () { renderDashboard(body); }, text: "‹ Back" }));
-    body.appendChild(h("div", { style: "margin:12px 0;color:var(--slate,#5a7184);font-size:14px", text: "Set your hospital once — every patient you enroll is recorded under it." }));
+    body.appendChild(h("div", { style: "margin:12px 0;color:var(--slate,#5a7184);font-size:14px", text: "Set your hospital once: every patient you enroll is recorded under it." }));
     var hid = h("input", { type: "text", placeholder: "Hospital ID (e.g. GIMSR)" });
     var hnm = h("input", { type: "text", placeholder: "Hospital name (optional)" });
     var err = h("div", { role: "alert", tabindex: "-1" });   // role=alert -> VoiceOver announces errors
@@ -580,7 +580,7 @@
     body.innerHTML = "";
     body.appendChild(h("button", { "class": "fc-btn sec", onclick: function () { renderDashboard(body); }, text: "‹ Back" }));
     body.appendChild(h("div", { style: "margin:8px 0 4px;color:var(--slate,#5a7184);font-size:12.5px", text: "Hospital: " + (hosp.hospitalName || hosp.hospitalId) }));
-    if (prefill.name || pfPathway) body.appendChild(h("div", { style: "margin:0 0 8px;color:#0e6e63;font-size:12.5px;font-weight:600", text: "Pre-filled from discharge" + (form.phone ? "" : " — add the patient's mobile number") }));
+    if (prefill.name || pfPathway) body.appendChild(h("div", { style: "margin:0 0 8px;color:#0e6e63;font-size:12.5px;font-weight:600", text: "Pre-filled from discharge" + (form.phone ? "" : ": add the patient's mobile number") }));
     var errBox = h("div", { role: "alert", tabindex: "-1" });   // role=alert -> VoiceOver announces errors as they appear
     function loadPathwaysThen(render) { if (PATHWAYS) return render(PATHWAYS); API.pathways().then(function (r) { PATHWAYS = (r.body && r.body.pathways) || []; render(PATHWAYS); }); }
     loadPathwaysThen(function (pw) {
@@ -633,8 +633,8 @@
             // offer copy/share as a backup (or the manual path when the channel isn't configured).
             var dv = res.body.delivered, ch = res.body.channel === "whatsapp" ? "WhatsApp" : "SMS";
             var banner = dv === "sent" ? { t: "✓ Link sent to the patient on " + ch, bg: "#e7f6ee", fg: "#127a52", bd: "#bfe3cf" }
-              : dv === "not_configured" ? { t: "Messaging channel not set up — share the link manually below.", bg: "#fdf1dc", fg: "#8a5a00", bd: "#f0d59b" }
-              : { t: "Couldn't auto-send — please share the link manually below.", bg: "#fdf1dc", fg: "#8a5a00", bd: "#f0d59b" };
+              : dv === "not_configured" ? { t: "Messaging channel not set up: share the link manually below.", bg: "#fdf1dc", fg: "#8a5a00", bd: "#f0d59b" }
+              : { t: "Couldn't auto-send: please share the link manually below.", bg: "#fdf1dc", fg: "#8a5a00", bd: "#f0d59b" };
             out.appendChild(h("div", { style: "border-radius:12px;padding:11px 13px;font-size:13px;font-weight:650;background:" + banner.bg + ";color:" + banner.fg + ";border:1px solid " + banner.bd, text: banner.t }));
             out.appendChild(h("div", { "class": "fc-link", text: res.body.link }));
             out.appendChild(h("button", { "class": "fc-btn sec", style: "margin-top:8px", onclick: function () { shareLink(res.body.link); }, text: dv === "sent" ? "Copy / share again" : "Copy / share link" }));
@@ -652,7 +652,7 @@
   }
   function field(label, input) { return h("div", { "class": "fc-field" }, [h("label", { text: label }), input]); }
   function enrollError(code) {
-    var M = { bad_pathway: "Please choose a valid recovery pathway.", bad_phone: "Please enter a valid mobile number.", missing_tenant: "Missing hospital. Please set your hospital first.", missing_hospitalId: "Missing hospital. Please set your hospital first.", hospital_not_set: "Please set your hospital before enrolling patients.", hospital_mismatch: "That hospital does not match your account.", consent_required: "Please confirm the patient was informed and consented.", guardian_required: "Enter the guardian's mobile number for a minor.", not_configured: "FollowCare isn't fully set up yet — please try again later.", signin_required: "Please sign in to enroll a patient." };
+    var M = { bad_pathway: "Please choose a valid recovery pathway.", bad_phone: "Please enter a valid mobile number.", missing_tenant: "Missing hospital. Please set your hospital first.", missing_hospitalId: "Missing hospital. Please set your hospital first.", hospital_not_set: "Please set your hospital before enrolling patients.", hospital_mismatch: "That hospital does not match your account.", consent_required: "Please confirm the patient was informed and consented.", guardian_required: "Enter the guardian's mobile number for a minor.", not_configured: "FollowCare isn't fully set up yet: please try again later.", signin_required: "Please sign in to enroll a patient." };
     return M[code] || "Could not create the recovery link.";
   }
   // Plain words for a refused hospital bind. A 403 here means the hospital already exists and this
@@ -790,7 +790,7 @@
       body.appendChild(h("div", { style: "margin:2px 0 14px;color:var(--slate,#5a7184);font-size:12px", text: "Maximum 1 call per patient per day (fixed for safety)." }));
 
       body.appendChild(h("div", { style: "margin:12px 0 6px;font-weight:800;font-size:15px;color:#0e6e63", text: "Emergency / Ambulance" }));
-      body.appendChild(h("div", { style: "margin:0 0 10px;color:var(--slate,#5a7184);font-size:12.5px", text: "If a patient explicitly asks for an ambulance on a call, notify this contact. The AI never dispatches — it only notifies." }));
+      body.appendChild(h("div", { style: "margin:0 0 10px;color:var(--slate,#5a7184);font-size:12.5px", text: "If a patient explicitly asks for an ambulance on a call, notify this contact. The AI never dispatches: it only notifies." }));
       var aEnable = h("input", { type: "checkbox" }); aEnable.checked = !!a.enabled;
       body.appendChild(h("label", { style: "display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:10px" }, [aEnable, document.createTextNode("Enable ambulance notifications")]));
       var aName = h("input", { type: "text", value: a.contactName || "", placeholder: "Contact name (e.g. ER desk)" });
@@ -873,7 +873,7 @@
           var b = (r && r.body) || {};
           /* Queued and DIALLED are different things, and saying "queued" for a call the dialer
            * never took is how this looked fine while no phone rang. The server reports which. */
-          if (b.ok && b.dialed) { toast("Calling now — your phone should ring"); return; }
+          if (b.ok && b.dialed) { toast("Calling now: your phone should ring"); return; }
           if (b.ok) {
             tErr.appendChild(h("div", { "class": "fc-err",
               text: "Queued, but the dialer did not pick it up" + (b.dialError ? " (" + b.dialError + ")" : "") + ". The call was not placed." }));
@@ -981,7 +981,7 @@
         var box = h("div", { style: "margin:12px 0;padding:12px 14px;border:1px solid var(--line,#dbe4e2);border-radius:12px;background:var(--panel,#fff)" }, [
           h("div", { style: "font-weight:800;font-size:13px;color:#0e6e63;margin-bottom:6px", text: "Recovery Intelligence" }),
           twTxt ? h("div", { style: "font-size:13px;margin-bottom:3px", text: twTxt }) : null,
-          prTxt ? h("div", { style: "font-size:13px;margin-bottom:3px", text: prTxt + (pr.reasons && pr.reasons.length ? " — " + pr.reasons.slice(0, 2).join("; ") : "") }) : null,
+          prTxt ? h("div", { style: "font-size:13px;margin-bottom:3px", text: prTxt + (pr.reasons && pr.reasons.length ? ": " + pr.reasons.slice(0, 2).join("; ") : "") }) : null,
           (pv.actions && pv.actions.length) ? h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184);margin-top:4px", text: "Suggested (doctor decides): " + pv.actions.join(" · ") }) : null
         ]);
         body.appendChild(box);
@@ -1091,7 +1091,7 @@
             var d = r.body && r.body.draft; if (d) { ta.value = d; form.body = d; }
           }, function () { ai.disabled = false; ai.textContent = "✨ Suggest a draft (you approve)"; });
         });
-        wrap.appendChild(h("div", { "class": "fc-ai-draft", text: "AI can suggest a draft. You must review and approve before it is sent — nothing is sent automatically." }));
+        wrap.appendChild(h("div", { "class": "fc-ai-draft", text: "AI can suggest a draft. You must review and approve before it is sent: nothing is sent automatically." }));
         wrap.appendChild(ai);
       }
       wrap.appendChild(ta);
@@ -1264,7 +1264,7 @@
     }
     if (c.type === "earlier_review" && p.when) return h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184)", text: "Review: " + String(p.when).replace(/_/g, " ") });
     if (c.type === "education" && p.ref) return h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184)", text: "Material: " + p.ref });
-    if (c.type === "close_episode" && p.reason) return h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184)", text: "Closed: " + String(p.reason).replace(/_/g, " ") + (p.notes ? " — " + p.notes : "") });
+    if (c.type === "close_episode" && p.reason) return h("div", { style: "font-size:12.5px;color:var(--slate,#5a7184)", text: "Closed: " + String(p.reason).replace(/_/g, " ") + (p.notes ? ": " + p.notes : "") });
     return null;
   }
 

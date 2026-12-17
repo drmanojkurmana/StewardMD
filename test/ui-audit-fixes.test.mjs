@@ -22,7 +22,7 @@ test("My Cases and Drug Interactions top bars are solid in every glass appearanc
   assert.match(rule, /#myCasesPanel:not\(#_\):not\(#_\) \.mcp-header/);
   assert.match(rule, /#miOverlay:not\(#_\):not\(#_\) \.ddi-head/);
   assert.match(rule, /background: var\(--panel, #ffffff\) !important/);
-  assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia\d"/, "cache token bumped so the phone loads the new file");
+  assert.match(read("index.html"), /appearance\.css\?v=[^"]*-uia\d[\w-]*"/, "cache token bumped so the phone loads the new file");
 });
 
 test("Neonatal: text on the teal accent stays readable in dark mode (was white on light teal, 2.45:1)", () => {
@@ -49,10 +49,10 @@ test("back swipe presses the real button when the back icon is an SVG", () => {
   const s = read("swipe-back.js");
   assert.match(s, /instanceof HTMLElement/, "SVG matches are mapped to their button");
   assert.match(s, /press\(ctrl\)/, "goBack presses through a helper that works for any element");
-  assert.match(read("index.html"), /swipe-back\.js\?v=[^"]*-uia\d"/, "cache token bumped");
+  assert.match(read("index.html"), /swipe-back\.js\?v=[^"]*-uia\d[\w-]*"/, "cache token bumped");
 });
 
 test("AgentConnect Done button can be reached by the back swipe", () => {
   assert.match(read("home.js"), /closeBtn\.setAttribute\("data-act", "close"\)/);
-  assert.match(read("index.html"), /\/home\.js\?v=[^"]*-uia2"/, "cache token bumped");
+  assert.match(read("index.html"), /\/home\.js\?v=[^"]*-uia2[\w-]*"/, "cache token bumped");
 });

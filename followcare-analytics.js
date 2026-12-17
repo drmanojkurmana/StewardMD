@@ -109,10 +109,10 @@
     var out = [], dz = byDisease(eps), q = quality(eps);
     Object.keys(dz).forEach(function (k) {
       var d = dz[k];
-      if (d.total >= 5 && d.recoveredPct < 60) out.push(k + ": recovery completion is " + d.recoveredPct + "% across " + d.total + " episodes — review discharge counselling and follow-up cadence.");
-      if (d.total >= 5 && d.highRiskPct >= 30) out.push(k + ": " + d.highRiskPct + "% of episodes are high readmission-risk — consider earlier review for this cohort.");
+      if (d.total >= 5 && d.recoveredPct < 60) out.push(k + ": recovery completion is " + d.recoveredPct + "% across " + d.total + " episodes: review discharge counselling and follow-up cadence.");
+      if (d.total >= 5 && d.highRiskPct >= 30) out.push(k + ": " + d.highRiskPct + "% of episodes are high readmission-risk: consider earlier review for this cohort.");
     });
-    if (q.escalationRatePct >= 25) out.push("About " + q.escalationRatePct + "% of all episodes escalated for review — check whether red-flag thresholds match your protocols.");
+    if (q.escalationRatePct >= 25) out.push("About " + q.escalationRatePct + "% of all episodes escalated for review: check whether red-flag thresholds match your protocols.");
     if (!out.length) out.push("No cohort-level concerns detected in the current period.");
     return out;
   }

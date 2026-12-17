@@ -104,8 +104,8 @@
       { label: "Atrial flutter (variable)", probability: 0.06 },
       { label: "MAT", probability: 0.03 }
     ],
-    clinicalInterpretation: "Irregularly irregular narrow-complex tachycardia with absent P waves and a fibrillatory baseline — consistent with atrial fibrillation with RVR. No ST-segment elevation. Borderline QTc; review rate-control agents.",
-    redFlag: { title: "Anticoagulation check", body: "New AF with RVR — assess CHA₂DS₂-VASc & rate control. Confirm onset <48h before cardioversion." },
+    clinicalInterpretation: "Irregularly irregular narrow-complex tachycardia with absent P waves and a fibrillatory baseline: consistent with atrial fibrillation with RVR. No ST-segment elevation. Borderline QTc; review rate-control agents.",
+    redFlag: { title: "Anticoagulation check", body: "New AF with RVR: assess CHA₂DS₂-VASc & rate control. Confirm onset <48h before cardioversion." },
     whatToVerify: "Confirm no flutter waves in inferior leads and correlate with pulse & symptoms.",
     educationalRef: "atrial-fibrillation-01"
   };

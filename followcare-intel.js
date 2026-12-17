@@ -45,7 +45,7 @@
   function predictDeterioration(history, latest, pathway) {
     history = (history || []).slice().sort(function (a, b) { return a.dayOffset - b.dayOffset; });
     var reasons = [], score = 0;                                // 0..100 likelihood of near-term deterioration
-    if (latest && latest.escalation === "red") { return { likelihood: "high", windowHours: 24, reasons: ["Current red-flag finding"], _note: "already critical — urgent evaluation advised" }; }
+    if (latest && latest.escalation === "red") { return { likelihood: "high", windowHours: 24, reasons: ["Current red-flag finding"], _note: "already critical: urgent evaluation advised" }; }
     if (history.length >= 2) {
       var last = history[history.length - 1].score, prev = history[history.length - 2].score;
       var slope = last - prev;
