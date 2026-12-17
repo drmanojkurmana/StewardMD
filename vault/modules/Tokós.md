@@ -17,6 +17,25 @@ model list in `tokos/models.json` (`tokos-models/<id>.js`; `build-www.sh` copies
 `index.json`, `glossary.json` and `media/credits.json` (checked by `test/tokos-learn-content.test.mjs`) and
 `docs/tokos/competency-coverage.md` (NMC OG codes taught; 131 of 142 at integration).
 
+**Clinic tab (2026-12-17, `tokos-clinic.js`, `tokos-clinic.css`, `tokos/clinic.json`):** owner asked for Tokós to serve
+clinical use as well as teaching ("rather than just learning type now"). A third hub tab, Clinic, beside Learn and Test
+(also offered on the first-run screen; the last tab is remembered). One bedside screen: search across everything; four
+emergency cards (PPH, eclampsia and severe hypertension, shoulder dystocia, cord prolapse) with numbered steps, drug cards
+with cautions, a "Practise the drill" button and a Reference list; a dating line (GA today and EDD from the LMP, LMP plus
+280 days); seven quick reference tables (antenatal contacts, GDM, hypertension, aspirin, vaccines, emergency contraception,
+infertility work-up); the calculators grouped Pregnancy / Labour and birth / Acute care / Gynaecology; the bedside
+explorers. Every value in `clinic.json` names the guideline it was checked against on 2026-12-17 (WHO/FIGO/ICM PPH 2025,
+ICMR PPH STW Dec 2025, RCOG GTG 52 and 50, FOGSI HDP 2019, NICE NG133, NHS Scotland shoulder dystocia Feb 2026, WHO ANC
+2016, MoHFW GDM 2018, ADA Standards 2026 s15, CDC vaccines 2025, CDC US SPR 2024, ASRM 2026). Left out because the current
+guideline text could not be read: GBS intrapartum prophylaxis, BPP scoring and liquor (AFI/SVP) cut-offs, ACOG acute
+severe-hypertension doses, India's Td schedule, Doppler/MCA-PSV/biometry tables. Clinical text stays English (a Hindi
+note says why); chrome is bilingual. Kill switch `smd_tokos_clinic = "0"` or `?tokosclinic=0` (the hub falls back to
+Test). `test/tokos-clinic.test.mjs` fails any value without a reference, any link to a missing calculator, drill or
+explorer, an em dash or the word "source"; `test/run-tokos-ui.mjs` drives the tab at 390 px. Loader token `tok21`.
+Same change: every Tokós and engine heading that said "Sources" now says "Reference"; the Wikipedia lines were removed
+from the EDD and Bishop calculators. The carboprost line in the PPH drill (every 20 minutes, up to 8 doses) matches ICMR
+Dec 2025 and is correct.
+
 **Integrated 2026-09-30 (branch `feat/tokos2`):** 40 units / 227 lessons, 9,196-question bank, 13 calculators, 6 drills,
 labour room simulator (`tokos-sim-labour.js`), 6 explorers (`tokos-explore-ui.js`), CTG + fetal planes + HC biometry
 clinics (`tokos-clinic-us.js`), and an "OSCE and viva stations" entry that calls `CLINIX.openDeep("tokos-osce")`. The loader
