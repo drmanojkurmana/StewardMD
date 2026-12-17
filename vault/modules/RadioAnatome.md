@@ -25,6 +25,7 @@ across modules, recents, bookmarks, per-module offline download, Axial/Coronal/S
 the same point with a scout line, tablet side panel, review-gated Clinical tab.
 
 ## Gotchas
+- **Screen size after full screen / background (2026-12-17):** the overlay is a fixed inset:0 body child, so the shared `screen-fit.js` guard re-checks it after every size, full screen or resume event and repairs leftovers from stopped animations, then sends one `resize` (the atlas resize listener redraws the viewer). Logs in `window.SMD_FIT.log`. See Decisions 2026-12-17.
 
 - **Image paths are immutable. Never rewrite the bytes of an existing `.webp`.** `_headers` serves
   `/*.webp` immutable for a year and installed apps bundle their own `atlas.json` while fetching

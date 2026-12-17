@@ -13218,3 +13218,19 @@ Owner, on a screenshot of 3D Anatomy with the Whole body tab and the whole-body 
 anything" rule for that one model only. The 2D whole-body CT modules stay. Same day, "Install meshoptimizer": the
 Atlas (Z-Anatomy) body gets a phone LOD (40% fewer triangles, 19.4 -> 11.8 MB), used on touch devices like the
 reference body's. Details: modules/RadioAnatome 3D.md.
+
+## 2026-12-17 - Every screen locked to fit the glass (screen-fit.js)
+Owner (RadioAnatome, CT brain, "only sometimes"): after full screen the app came back with white bands top and bottom,
+"like when we minimise and maximise window", and "make sure the app always locked in fit to screen" for every module.
+Not reproduced here (no device, no headless browser in the cloud session), so the fix covers every mechanism that leaves
+a body-level full-screen layer smaller than the glass, in one shared file instead of per module:
+- In the app (Capacitor native), Element.requestFullscreen only reports success and fires fullscreenchange. Android's
+  BridgeWebChromeClient cancels the custom view at once and iOS shows its own banner; both leave the page mis-sized
+  (the same reason kardia-unbrand.js and surgx-screens.js already emulate it). Video players keep their own button.
+- html and body get overscroll-behavior: none (no rubber band or stretch of the whole page; inner scrollers unchanged).
+- After resize, rotation, full screen change, return from background, page show, and on a tap (at most every 1.5 s):
+  a fixed inset:0 body child that is smaller than the glass (measured against a hidden fixed probe, so the app zoom
+  cannot fake a gap) gets leftover inline transform / scale / translate / clip-path and finished fill-forwards
+  animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
+  is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
+Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.

@@ -43,6 +43,13 @@
   // overlay header has BOTH (e.g. insulin: aria-label="Back" then aria-label="Close"), swipe-back must
   // click Back — clicking Close dumped the user to home instead of the previous screen.
   var BACK_ONLY = '[data-act="back"],[aria-label^="Back"],[aria-label^="back"],.step-nav-back,[class*="-back"],[class*="-sback"]';
+  // Click the control; an element without .click() (an SVG) gets a real bubbling click so its button's handler still runs.
+  function press(el) {
+    try {
+      if (typeof el.click === "function") el.click();
+      else el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    } catch (e) {}
+  }
   function isBack(el) { try { return !!(el.matches && el.matches(BACK_ONLY)); } catch (e) { return false; } }
 
   function onScreen(el) {
@@ -73,7 +80,13 @@
   // The element goBack() activates at step 1: the top-most overlay's control, preferring a Back control
   // (step one screen back) over a Close control (dismiss to home). null when no overlay control is on screen.
   function topBackControl() {
-    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).filter(function (el) { return onScreen(el) && interactive(el); });
+    // An icon inside a Back button can match the pattern too (Drugs' "db-back-ic", Scheme Search / ICD's "r2-backic"
+    // SVGs). An SVG has no .click(), so back pressed nothing and those screens never closed by swipe or Android back
+    // (whole-app UI audit 2026-12-16). Such a match stands for the button that holds it.
+    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).map(function (el) {
+      if (typeof HTMLElement !== "undefined" && !(el instanceof HTMLElement)) return el.closest ? el.closest('button,a,[role="button"],[data-act],[onclick]') : null;
+      return el;
+    }).filter(function (el, i, all) { return el && all.indexOf(el) === i && onScreen(el) && interactive(el); });
     if (!els.length) return null;
     // A control the user can actually see wins over one buried under another screen. onScreen() passes a covered
     // control (owner 2026-11-22: Android back in SURGX steps went home, i.e. a "Back to home" control left on a layer
@@ -225,7 +238,7 @@
     // the control found when the drag started is the one to press (owner recording 2026-11-20: from Settings the swipe
     // found nothing, fell through to "open the menu", and Settings slid back over an open menu with its scroll lock).
     var ctrl = topBackControl() || (_heldCtrl && _heldCtrl.isConnected ? _heldCtrl : null);
-    if (ctrl) { _last = now; try { ctrl.click(); } catch (e) {} return true; }
+    if (ctrl) { _last = now; press(ctrl); return true; }
     // 2) clinical engine (incl. the Clinical Decision output, which has no visible Back button)
     if (engineActive() && typeof window._SMD_goBack === "function") {
       _last = now;

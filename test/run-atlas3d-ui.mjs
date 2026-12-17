@@ -150,7 +150,8 @@ try {
   const through = await ev(`var c=document.getElementById('a3dCanvas'); return ATLAS3D._pickAt(c.width/2, c.height*0.45);`);
   ok(through !== hit, "a tap on the faded part passes through to what is behind (" + hit + " -> " + through + ")");
   await ev(`document.querySelector('#a3dBar [data-a3d-act=undo]').click(); return 1;`);
-  ok(await ev(`var s=ATLAS3D._state, c=document.getElementById('a3dCanvas'); return !s.faded[` + hit + `] && s.hist.length===0 && ATLAS3D._pickAt(c.width/2, c.height*0.45)===` + hit + `;`) === true, "Undo restores the part (picked again) and empties the history");
+  // undo() re-renders on the next frames (applyState, ensureChunks, invalidate), so the GPU pick can lag one frame behind: wait for it
+  ok(await until(`var s=ATLAS3D._state, c=document.getElementById('a3dCanvas'); return !s.faded[` + hit + `] && s.hist.length===0 && ATLAS3D._pickAt(c.width/2, c.height*0.45)===` + hit + `;`), "Undo restores the part (picked again) and empties the history");
   await ev(`ATLAS3D._select([` + hit + `], {kind:'part', i:` + hit + `}, {noFocus:true}); return 1;`);
   await ev(`document.querySelector('#a3dSheet [data-a3d-act=isolate]').click(); return 1;`);
   ok(await ev(`return ATLAS3D._state.isolate===true && ATLAS3D._state.hist.length===1;`) === true, "Isolate is recorded in the history");
