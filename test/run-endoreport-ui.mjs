@@ -248,6 +248,39 @@ try {
   ok(await ev(`return ENDOREPORT_STORE.listCases().then(function(r){ return r.length === 2 && r.every(function(x){ return !x.unreadable; }); });`) === true, "both reports are listed and readable after restart");
   ok(await ev(`return ENDOREPORT_STORE.wipe().then(function(){ return ENDOREPORT_STORE.listCases(); }).then(function(r){ return r.length === 0; });`) === true, "wiping removes every report from the device");
 
+  /* ---- 9b. live dictation: the recording bar shows state, level and words as they are spoken ---- */
+  // A stand-in for the Whisper plugin's live recogniser (iOS 26 SpeechAnalyzer); the test fires its events by hand.
+  await ev(`var subs={}; window.__live={ starts:0, stops:0, fire:function(e,d){ (subs[e]||[]).slice().forEach(function(f){ f(d); }); } };
+    window.Capacitor = window.Capacitor || {}; window.Capacitor.Plugins = window.Capacitor.Plugins || {};
+    window.Capacitor.Plugins.Whisper = { addListener:function(e,f){ (subs[e]=subs[e]||[]).push(f); return { remove:function(){ subs[e]=(subs[e]||[]).filter(function(x){return x!==f;}); } }; },
+      liveStart:function(){ window.__live.starts++; return Promise.resolve({ok:true}); }, liveStop:function(){ window.__live.stops++; return Promise.resolve({ok:true}); } };
+    while (ENDOREPORT.isOpen()) { if (!ENDOREPORT.back()) break; } ENDOREPORT.open(); return 1;`);
+  await waitFor(`document.querySelector('[data-act="new"][data-id="ogd"]')`);
+  await click('[data-act="new"][data-id="ogd"]');
+  await waitFor(`document.getElementById("erpNewForm")`);
+  await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Delta"; f.mrn.value="TEST-0004"; f.id2.value="IP-TEST-4"; f.querySelector('input[name=source][value=none]').checked=true; f.querySelector('button[type=submit]').click(); return 1;`);
+  ok(await waitFor(`document.getElementById("erpRec") && window.__live.starts===1`), "live dictation starts the live recogniser");
+  ok(await ev(`return document.getElementById("erpRecLab").textContent;`) === "Starting microphone", "the bar says the microphone is starting");
+  await ev(`window.__live.fire("liveState",{state:"listening"}); window.__live.fire("liveLevel",{level:0.08}); return 1;`);
+  ok(await ev(`return document.getElementById("erpRecLab").textContent==="Recording" && document.getElementById("erpRec").classList.contains("erp-rec-on");`) === true, "while listening the bar says Recording with the red dot");
+  ok(await ev(`return document.querySelectorAll("#erpMeter i.on").length >= 3 && !document.getElementById("erpMeter").hidden;`) === true, "the level meter lights when sound comes in");
+  await ev(`window.__live.fire("liveText",{text:"antrum single eight millimetre",final:false}); return 1;`);
+  ok(await ev(`return document.querySelector("#erpLive .erp-rec-now").textContent==="antrum single eight millimetre";`) === true, "words show on screen while they are being spoken");
+  await ev(`window.__live.fire("liveText",{text:"Antrum, single 8 mm ulcer, clean base.",final:true}); return 1;`);
+  ok(await waitFor(`ENDOREPORT_MODEL.liveFindings(ENDOREPORT._state().c).length===1`), "settled words become a finding");
+  ok(await ev(`return !document.querySelector("#erpLive .erp-rec-now") && /8 mm ulcer/.test(document.getElementById("erpLive").textContent);`) === true, "the live line keeps the last settled words");
+  ok(await ev(`return document.getElementById("erpRec").getBoundingClientRect().width <= window.innerWidth && document.documentElement.scrollWidth <= window.innerWidth;`) === true, "the bar fits the phone width with no sideways scroll");
+  { await ev(`["splash","smdBootSplash"].forEach(function(id){ var sp=document.getElementById(id); if (sp) sp.style.display="none"; }); var ov=document.querySelector(".erp-overlay"); if (ov) ov.style.zIndex="2147483647"; return 1;`); const s = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync((process.env.CLAUDE_JOB_DIR || "/tmp") + "/endoscribe-recording.png", Buffer.from((s.result || s).data, "base64")); }
+  await click('#erpPause');
+  ok(await ev(`return document.getElementById("erpRecLab").textContent==="Paused" && window.__live.stops>=1 && /Resume/.test(document.getElementById("erpPause").textContent);`) === true, "Pause stops the recogniser and the bar says Paused");
+  await click('#erpPause');
+  ok(await waitFor(`window.__live.starts===2`), "Resume opens the recogniser again");
+  await ev(`window.__live.fire("liveState",{state:"listening"}); window.__live.fire("liveError",{code:"recogniser-failed"}); return 1;`);
+  ok(await ev(`return document.getElementById("erpRecLab").textContent==="Microphone stopped" && document.getElementById("erpPause").getAttribute("data-act")==="retryvoice";`) === true, "a failure says the microphone stopped and offers Try again");
+  await click('#erpPause');
+  ok(await waitFor(`window.__live.starts===3`), "Try again starts dictation again");
+  await ev(`ENDOREPORT.close(); delete window.Capacitor.Plugins.Whisper; return ENDOREPORT_STORE.wipe().then(function(){return 1;});`);
+
   /* ---- 10. the simulator still works with the flag on ---- */
   await ev(`window.ENDOLAB.open(); return 1;`);
   ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "the Endoscopy Lab simulator still opens with its own cases");

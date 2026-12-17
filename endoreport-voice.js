@@ -3,6 +3,9 @@
    leaves the phone and there is no cloud fallback.
 
    Engines:
+   - "live": English only. Apple's on-device streaming recogniser (Whisper plugin liveStart, iOS 26+): words show
+     as they are spoken (onPartial), settled text becomes utterances, and the microphone level drives the meter
+     (onLevel). No model download of ours. If it cannot start on this phone, the session moves to Whisper by itself.
    - "whisper-flush": the microphone stays open; what was said so far is transcribed every few seconds without
      stopping. Whole sentences are released; the unfinished end waits for the next piece. Used when the app build's
      Whisper component supports flushing.
@@ -24,9 +27,12 @@
    clinician turns them on (allowBluetooth), because hands-free Bluetooth lowers the phone's playback quality. */
 (function (G) {
   "use strict";
-  var FLUSH_MS = 4000;
+  var FLUSH_MS = 3000;
 
   function nat() { return G.SMD_NATIVE || null; }
+  function liveW() { try { var W = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper; return W && typeof W.liveStart === "function" && typeof W.addListener === "function" ? W : null; } catch (e) { return null; } }
+  // The live recogniser falls back to US English for a locale it lacks, so Hindi, Telugu and mixed stay on Whisper.
+  function livePresent(lang) { return !!liveW() && (lang || "en") === "en"; }
   function whisperPresent() { try { return !!(nat() && nat().transcribeWhisper && G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper); } catch (e) { return false; } }
   function canFlush() { try { return !!(nat() && nat().whisperCanFlush && nat().whisperCanFlush()); } catch (e) { return false; } }
   function langCode(l) { return l === "hi" ? "hi" : (l === "te" ? "te" : (l === "mixed" ? "" : "en")); }
@@ -49,7 +55,11 @@
     this.onUtterance = opts.onUtterance || function () {};
     this.onState = opts.onState || function () {};
     this.onError = opts.onError || function () {};
-    this.clock = opts.clock || null;          // the capture pipeline's Clock, when there is video
+    this.onPartial = opts.onPartial || function () {};   // words heard but not settled yet ("" clears)
+    this.onLevel = opts.onLevel || function () {};       // microphone level 0..1 (live engine only)
+    this.onProgress = opts.onProgress || function () {}; // speech model download 0..1 (Whisper only)
+    this.subs = []; this.liveFailed = false;
+    this.clock = opts.clock || null;         // the capture pipeline's Clock, when there is video
     this.allowBluetooth = !!opts.allowBluetooth;
     this.inputUID = opts.inputUID || null;
     this.map = null;                          // { offset, rtt } uptime ms -> clock ms, from syncClock
@@ -57,12 +67,12 @@
     this.state = "idle"; this.engine = null; this.timer = null; this.cancel = null; this.gen = 0;
   }
   Session.prototype.set = function (s, extra) { this.state = s; try { this.onState(s, extra || {}); } catch (e) {} };
-  Session.prototype.available = function () { return { whisper: whisperPresent(), flush: whisperPresent() && canFlush(), typed: true }; };
+  Session.prototype.available = function () { return { live: livePresent(this.language) && !this.liveFailed, whisper: whisperPresent(), flush: whisperPresent() && canFlush(), typed: true }; };
   Session.prototype.start = function (engine) {
     var self = this;
     this.stop();
     var avail = this.available();
-    this.engine = engine || (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : "typed"));
+    this.engine = engine || (avail.live ? "live" : (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : "typed")));
     if (this.engine === "typed") { this.set("typed"); return this.engine; }
     var gen = ++this.gen;
     function emit(text, timing) {
@@ -82,6 +92,43 @@
         var restTiming = sp.done.length ? NONE : startTiming;
         if (final) emit(sp.rest, restTiming); else self.pend = { text: sp.rest, timing: restTiming };
       }
+      if (gen === self.gen) { try { self.onPartial(self.pend ? self.pend.text : ""); } catch (e) {} }
+    }
+    if (this.engine === "live") {
+      var W = liveW(), opened = false;
+      var on = function (ev, fn) { try { self.subs.push(W.addListener(ev, function (d) { if (gen === self.gen) fn(d || {}); })); } catch (e) {} };
+      // Could not open on this phone (older iOS, no recogniser): carry on with Whisper rather than stop.
+      var fallBack = function () {
+        if (gen !== self.gen) return;
+        self.liveFailed = true;
+        self.start(whisperPresent() ? (canFlush() ? "whisper-flush" : "whisper-loop") : "typed");
+      };
+      on("liveState", function (d) {
+        if (d.state === "listening") { opened = true; self.set("listening"); }
+        else if (d.state === "downloading") self.set("downloading");
+        else if (d.state === "interrupted") self.set("interrupted");
+      });
+      on("liveText", function (d) {
+        var t = String(d.text || "");
+        if (d.final) piece(t, NONE, true); else { try { self.onPartial(t); } catch (e) {} }
+      });
+      on("liveLevel", function (d) { try { self.onLevel(Math.max(0, Math.min(1, Number(d.level) || 0))); } catch (e) {} });
+      on("liveError", function (d) {
+        var code = String(d.code || "error");
+        if (!opened && !/permission|denied/i.test(code)) return fallBack();
+        self.set("error", { code: code });
+        try { self.onError(errorText(code)); } catch (e) {}
+      });
+      this.set("starting");
+      try {
+        W.liveStart({ locale: "en-IN" }).then(null, function (e) {
+          var code = String((e && e.code) || "start-failed");
+          if (gen !== self.gen) return;
+          if (/permission|denied/i.test(code)) { self.set("error", { code: code }); try { self.onError(errorText(code)); } catch (x) {} return; }
+          fallBack();
+        });
+      } catch (e) { fallBack(); }
+      return this.engine;
     }
     function deliver(txt, d, final) {
       if (gen !== self.gen) return;
@@ -102,6 +149,8 @@
           allowBluetooth: self.allowBluetooth,
           inputUID: self.inputUID || undefined,
           onStateChange: function (s) { if (gen === self.gen) self.set(s === "recording" ? "listening" : s); },
+          onDownloadProgress: function (p) { if (gen === self.gen) { try { self.onProgress(p); } catch (e) {} } },
+          onPartial: function (t) { if (gen === self.gen && t) { try { self.onPartial((self.pend ? self.pend.text + " " : "") + t); } catch (e) {} } },
           onFlush: function (txt, d) { deliver(txt, d, false); },
           onFinal: function (txt, d) {
             if (gen !== self.gen) return;
@@ -179,7 +228,14 @@
     if (this.engine === "typed") { this.set("paused"); return; }
     this.set("paused");
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
+    if (this.engine === "live") { this.dropLive(); return; }
     try { nat().stopWhisper(); } catch (e) {}   // what was said before the pause is still transcribed
+  };
+  Session.prototype.dropLive = function () {
+    var subs = this.subs; this.subs = [];
+    subs.forEach(function (s) { try { if (s && typeof s.remove === "function") s.remove(); else if (s && typeof s.then === "function") s.then(function (h) { try { if (h && h.remove) h.remove(); } catch (e) {} }); } catch (e) {} });
+    var W = liveW(); try { if (W && W.liveStop) W.liveStop(); } catch (e) {}
+    try { this.onPartial(""); this.onLevel(0); } catch (e) {}
   };
   Session.prototype.resume = function () {
     if (this.state !== "paused") return;
@@ -190,7 +246,8 @@
   Session.prototype.stop = function () {
     this.gen++;
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
-    if (this.engine && this.engine !== "typed") { try { nat().cancelWhisper(); } catch (e) {} }
+    if (this.engine === "live" || this.subs.length) this.dropLive();
+    else if (this.engine && this.engine !== "typed") { try { nat().cancelWhisper(); } catch (e) {} }
     this.pend = null;
     this.set("stopped");
   };
@@ -205,5 +262,5 @@
   // Microphones the phone offers now, for the microphone choice. [] on builds that cannot list them.
   function inputs() { try { return (nat() && nat().whisperInputs) ? nat().whisperInputs() : Promise.resolve([]); } catch (e) { return Promise.resolve([]); } }
   function canTime() { try { var W = G.Capacitor.Plugins.Whisper; return !!(W && typeof W.clockNow === "function"); } catch (e) { return false; } }
-  G.ENDOREPORT_VOICE = { Session: Session, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
+  G.ENDOREPORT_VOICE = { Session: Session, livePresent: livePresent, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
 })(typeof window !== "undefined" ? window : this);

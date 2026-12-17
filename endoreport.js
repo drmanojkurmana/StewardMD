@@ -269,6 +269,16 @@
     paint(top("Leave capture", c.procedure === "colon" ? "Colonoscopy" : "OGD", patientLine(c),
       '<button class="erp-finish" data-act="toreview">Review</button>') +
       '<div class="erp-live">' +
+      // The recording bar: always on top while capturing, so the clinician sees at a glance whether the phone hears them.
+      '<section class="erp-rec" id="erpRec" data-state="starting" aria-label="Dictation">' +
+        '<div class="erp-rec-row"><span class="erp-rec-dot" aria-hidden="true"></span>' +
+        '<span class="erp-rec-lab" id="erpRecLab" role="status" aria-live="polite">Starting microphone</span>' +
+        '<span class="erp-rec-time" id="erpRecTime"></span>' +
+        '<span class="erp-meter" id="erpMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
+        '<span class="erp-rec-sp"></span>' +
+        (V.canTime() ? '<button type="button" class="erp-rec-ic" data-act="mic" aria-label="Choose microphone">' + icon("headset_mic") + "</button>" : "") +
+        '<button type="button" class="erp-rec-btn" data-act="pausevoice" id="erpPause">' + icon("pause") + "Pause</button></div>" +
+        '<p class="erp-rec-live" id="erpLive"></p></section>' +
       (src === "none" ? "" : '<div class="erp-stage" id="erpStage"><div class="erp-vid" id="erpVid"></div><svg class="erp-quad" id="erpQuad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>' +
         '<div class="erp-lost" id="erpLost" hidden>' + icon("videocam_off") + "<span>No picture. Check the monitor and the camera.</span></div></div>") +
       '<div class="erp-chips" id="erpChips"></div>' +
@@ -276,14 +286,66 @@
         '<button class="erp-btn" data-act="prevview">' + icon("history") + "Previous view</button>" +
         '<button class="erp-btn" data-act="calibrate">' + icon("crop_free") + "Screen corners</button></div>") +
       '<div id="erpAsk"></div><div id="erpTray"></div>' +
-      '<div class="erp-row3"><button class="erp-btn" data-act="pausevoice" id="erpPause">' + icon("pause") + "Pause</button>" +
-      '<button class="erp-btn" data-act="undo">' + icon("undo") + "Undo</button>" +
+      '<div class="erp-row2"><button class="erp-btn" data-act="undo">' + icon("undo") + "Undo</button>" +
       '<button class="erp-btn" data-act="toreview">' + icon("checklist") + "Finish</button></div>" +
       '<form class="erp-type" id="erpType"><input id="erpTypeIn" placeholder="Type a finding, for example: antrum, 8 mm ulcer, clean base" autocomplete="off" spellcheck="false"><button class="erp-btn" type="submit">Add</button></form>' +
       '<h2 class="erp-h2">Findings</h2><div id="erpFind" class="erp-find"></div>' +
       '<h2 class="erp-h2">What was heard</h2><ol id="erpHeard" class="erp-heard" reversed></ol>' +
       "</div>");
-    paintFindings(); paintHeard(); paintAsk(); paintTray(); paintChips();
+    paintFindings(); paintHeard(); paintAsk(); paintTray(); paintChips(); paintRec();
+  }
+  // Recording bar. State words are what the clinician needs to act on; the meter shows the phone hears sound.
+  var REC = {
+    starting: ["", "Starting microphone"], downloading: ["", "Getting speech ready"], listening: ["on", "Recording"],
+    paused: ["warn", "Paused"], interrupted: ["warn", "Paused by the phone (a call or another app)"], resuming: ["", "Starting microphone"],
+    error: ["bad", "Microphone stopped"], stopped: ["", "Microphone off"], typed: ["", "Typing only: this build has no dictation"]
+  };
+  function paintRec() {
+    var bar = $("erpRec"); if (!bar) return;
+    var v = st.voice, s = v ? v.state : "stopped", r = REC[s] || ["", s];
+    bar.setAttribute("data-state", s);
+    bar.className = "erp-rec" + (r[0] ? " erp-rec-" + r[0] : "");
+    var lab = r[1];
+    if (s === "downloading" && st.recPct != null) lab += " " + Math.round(st.recPct * 100) + "%";
+    var l = $("erpRecLab"); if (l && l.textContent !== lab) l.textContent = lab;
+    var b = $("erpPause");
+    if (b) {
+      var retry = s === "error" || s === "stopped" || s === "interrupted";
+      var html = retry ? icon("mic") + "Try again" : (s === "paused" ? icon("mic") + "Resume" : icon("pause") + "Pause");
+      if (b.innerHTML !== html) b.innerHTML = html;
+      b.setAttribute("data-act", retry ? "retryvoice" : "pausevoice");
+      b.disabled = s === "typed";
+    }
+    var m = $("erpMeter"); if (m) m.hidden = !(v && v.engine === "live" && s === "listening");
+    if (s === "listening" && !st.recAt) st.recAt = Date.now();
+    if (s !== "listening") st.recAt = 0;
+    if (s !== "listening") paintLevel(0);
+    paintRecTime(); paintLiveText();
+  }
+  function paintRecTime() {
+    var t = $("erpRecTime"); if (!t) return;
+    var sec = st.recAt ? Math.floor((Date.now() - st.recAt) / 1000) : -1;
+    var txt = sec < 0 ? "" : Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+    if (t.textContent !== txt) t.textContent = txt;
+  }
+  // The meter: five bars, each lighting at a higher level. Level from the live engine is RMS (quiet speech ~0.02-0.1).
+  function paintLevel(v) {
+    var m = $("erpMeter"); if (!m) return;
+    var x = Math.min(1, Math.sqrt(Math.max(0, v) * 8)), bars = m.children;
+    for (var i = 0; i < bars.length; i++) { var on = x > (i + 0.5) / bars.length; if (bars[i].className !== (on ? "on" : "")) bars[i].className = on ? "on" : ""; }
+  }
+  // What the phone is hearing now (not settled) after the last settled words; a prompt while nothing has been said.
+  function paintLiveText() {
+    var p = $("erpLive"); if (!p) return;
+    var v = st.voice, s = v ? v.state : "";
+    var html;
+    if (st.recPartial) html = (st.recLast ? '<span class="erp-rec-last">' + esc(st.recLast) + "</span> " : "") + '<span class="erp-rec-now">' + esc(st.recPartial) + "</span>";
+    else if (st.recLast) html = '<span class="erp-rec-last">' + esc(st.recLast) + "</span>";
+    else if (s === "listening") html = '<span class="erp-mut">' + (v.engine === "live" ? "Speak now. Your words appear here as you say them." : "Speak now. Your words appear here a few seconds after you say them.") + "</span>";
+    else if (s === "downloading") html = '<span class="erp-mut">First use on this phone: the speech model is being set up. Stay on Wi-Fi.</span>';
+    else if (s === "error" || s === "stopped") html = '<span class="erp-mut">Nothing is being heard. Tap Try again, or type below.</span>';
+    else html = "";
+    if (p.innerHTML !== html) p.innerHTML = html;
   }
   function startSources() {
     var c = st.c; if (!c) return;
@@ -314,16 +376,22 @@
       clock: st.pipe ? st.pipe.clock : null,      // speech times go on the capture clock when the build reports them
       allowBluetooth: mic.bt,
       inputUID: mic.uid,
-      onUtterance: onUtterance,
-      onState: function () { paintChips(); var b = $("erpPause"); if (b) b.innerHTML = st.voice && st.voice.state === "paused" ? icon("mic") + "Resume" : icon("pause") + "Pause"; },
-      onError: function (t) { toast(t); }
+      onUtterance: function (u) { st.recLast = u.text; onUtterance(u); paintLiveText(); },
+      onPartial: function (t) { st.recPartial = t || ""; paintLiveText(); },
+      onLevel: function (lv) { paintLevel(lv); },
+      onProgress: function (p) { st.recPct = p; paintRec(); },
+      onState: function () { paintChips(); paintRec(); },
+      onError: function (t) { toast(t); paintRec(); }
     });
+    st.recPartial = ""; st.recLast = ""; st.recPct = null; st.recAt = 0;
+    if (!st.recTick) st.recTick = setInterval(paintRecTime, 1000);
     st.voice.start();
-    paintChips();
+    paintChips(); paintRec();
   }
   function stopLive() {
     if (st.pipe) { try { st.pipe.stop("leave"); } catch (e) {} st.pipe = null; }
     if (st.voice) { try { st.voice.stop(); } catch (e) {} st.voice = null; }
+    if (st.recTick) { clearInterval(st.recTick); st.recTick = null; }
     st.src = null; st.calib = null;
   }
   function leaveLive() {
@@ -423,15 +491,8 @@
       if (s.state === "live") out.push(chip("", "timer", Math.min(30, Math.round(((s.buffered || 0) / st.pipe.fps))) + " s kept"));
       if (!st.pipe.quad) out.push(chip("warn", "crop_free", "Screen corners not set"));
     }
-    if (st.voice) {
-      var vs = st.voice.state, eng = st.voice.engine;
-      var vl = eng === "typed" ? "Typing only (no dictation in this build)" : ({ listening: "Listening", paused: "Paused", starting: "Starting dictation", error: "Dictation stopped", downloading: "Downloading speech model" }[vs] || vs);
-      var vchip = chip(vs === "listening" ? "ok" : (vs === "error" ? "bad" : ""), eng === "typed" ? "keyboard" : "mic", vl);
-      // Builds that can list microphones make the dictation chip open the microphone choice.
-      if (eng !== "typed" && V.canTime()) vchip = vchip.replace('<span class="erp-chip', '<button type="button" data-act="mic" aria-label="Choose microphone" class="erp-chip').replace(/<\/span>$/, "</button>");
-      out.push(vchip);
-      if (st.pipe) out.push(chip("", "image_search", st.voice.timed() ? "Photo for each finding: matched to when you spoke" : "Photo for each finding: you choose"));
-    }
+    // Dictation state lives in the recording bar (paintRec); only the photo-matching mode is shown here.
+    if (st.voice && st.pipe) out.push(chip("", "image_search", st.voice.timed() ? "Photo for each finding: matched to when you spoke" : "Photo for each finding: you choose"));
     box.innerHTML = out.join("");
   }
   function chip(tone, ic, text) { return '<span class="erp-chip ' + (tone ? "erp-" + tone : "") + '">' + icon(ic) + esc(text) + "</span>"; }
@@ -912,6 +973,7 @@
     if (act === "mic") return micSheet();
     if (act === "micbt") { var mp = micPref(); mp.bt = !mp.bt; if (!mp.bt) mp.uid = null; saveMic(mp); restartVoice(); return micSheet(); }
     if (act === "micuse") { var mq = micPref(); mq.uid = id || null; saveMic(mq); closeSheet(); restartVoice(); return; }
+    if (act === "retryvoice") { if (st.voice) restartVoice(); else if (st.c) startVoice(); return; }
     if (act === "pausevoice") { if (!st.voice) return; if (st.voice.state === "paused") st.voice.resume(); else st.voice.pause(); return; }
     if (act === "undo") { if (c) { M.undoLast(c); save(); paintFindings(); paintHeard(); paintTray(); } return; }
     if (act === "dismissask") { st.ask.splice(Number(id), 1); paintAsk(); return; }
