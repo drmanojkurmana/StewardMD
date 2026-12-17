@@ -57,3 +57,17 @@ test("real data: a clinical protocol always wins over a card, in order and with 
   for (const q of map._book) assert.equal(await R.answer(q + " treatment", [], null), null, "thin emergency card goes to the book: " + q);
   globalThis.fetch = old;
 });
+
+test("a second illness joins the case, and a disease with no summary still holds the chat (100-chat test, 2026-12-17)", async () => {
+  const req = createRequire(import.meta.url), was = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  try {
+    const C = req("../maik-cards.js"), yes = () => true, first = (q, h) => h.length > 0; await C.answer("dka", [], null);
+    assert.equal(C.disease("he also has chronic kidney disease stage 4"), "");
+    assert.equal(C.disease("chronic kidney disease stage 4"), "chronic kidney disease");
+    assert.equal(C.topic([{ q: "scrub typhus" }, { q: "he also has chronic kidney disease stage 4" }], yes), "scrub typhus");
+    assert.equal(await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes), null);
+    assert.equal(C.topic([{ q: "measles" }, { q: "pathogenesis" }], first), "measles");
+    assert.equal(C.topic([{ q: "he has gout" }], first), "gout");
+  } finally { globalThis.fetch = was; }
+});

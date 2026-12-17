@@ -1182,6 +1182,8 @@
    * same speed: this is a filter after search, and it SHRINKS the prompt (700-char passages, a weak
    * third passage dropped), which is where on-device latency actually goes. */
   var GENERIC_Q = /^(management|treatment|treat|therapy|regimen|regimens|dose|dosing|dosage|doses|route|duration|first|line|drug|drugs|agent|agents|class|choice|adult|patient|patients|clinical|medical|topic|topics|learn|learning|teach|today|question|questions|answer|complete|detailed|provide|considerations|principles|verify|locally|empiric|severity|host|adjustment|culture|directed|escalation|steps|monitoring|ongoing|next|approach|options|guideline|guidelines|what|when|which|how|should|give|use|used|with|without|versus|compare|comparison|prefer|each|non|woman|women|man|men|male|female|young|old|older|year|years|uncomplicated|complicated|simple|case|cases|standard|usual|typical|common|adults|hour|hours|minutes|days|weeks|months|outpatient|inpatient|newly|diagnosed|start|starting|isolated|normal|positive|known|flare|safe|causes|interpret|worry|parents|tell|bring|down|decide|slow|progression|step|now|pt|what)$/;
+  // How a question is put, never what it is about: "what mistakes should I avoid" after osteoporosis was searched on "mistakes" (2026-12-17).
+  var FRAME_Q = /^(?:mistakes?|avoid|mimics?|close|revising|revise|rounds|explain|tell|like|single|useful|useless|negative|positive|tests?|refer|referral|improving|improve|hours|ward|work|why|happen|happens|does|symptoms?|simple|shorter|table|word|words|say|know|worry|worried|else|also|stage)$/;
   var MODIFIER_Q = /^(pregnancy|pregnant|lactation|lactating|breastfeeding|renal|hepatic|liver|kidney|paediatric|pediatric|child|children|neonate|neonatal|elderly|geriatric|dialysis|ckd|impairment|failure|obese|obesity)$/;
   var INTRO_HEAD = /definition|glossary|introduction|epidemiolog|etiolog|pathogenesis|classification|history|overview/i;
   // "how to slow progression of CKD" and "Rx?" are treatment questions too (bench 2026-10-02).
@@ -1250,7 +1252,7 @@
       seen[w] = 1;
       // "non-pregnant" is not a request for pregnancy material.
       if (MODIFIER_Q.test(w)) { if (before !== "non" && before !== "not") mods.push(w.slice(0, 5)); return; }
-      if (GENERIC_Q.test(w)) return;
+      if (GENERIC_Q.test(w) || FRAME_Q.test(w)) return;
       var idf = bk.idfOf ? bk.idfOf(w) : 1;
       if (idf === undefined) return;   // unknown to the book: cannot anchor on it
       if (drugSet && drugSet.has(w)) drugs.push(w); else topic.push([idf, w]);

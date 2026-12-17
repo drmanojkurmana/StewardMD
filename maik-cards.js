@@ -135,7 +135,12 @@
   }
   function none() { return {}; }
   /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
-  function disease(q) {
+  /* "He also has chronic kidney disease": a second illness in the patient being discussed, not a new subject. It took over the chat, so
+   * "when do I refer" after pneumonia was answered about the kidney (100-chat test, 2026-12-17). */
+  var ADDS = /^(?:(?:and|but|also|now|so|if|what if)\s+)*(?:(?:he|she|they)(?:'s|\s+(?:is|has|had|was|have))?\s+(?:also\s+|a\s+|known\s+|case of\s+|with\s+)*|(?:the\s+)?(?:patient|pt)\s+(?:also|is also|has also)\s+)/i;
+  function adds(q) { q = String(q || "").trim(); return ADDS.test(q) && q.split(/\s+/).length <= 9; }
+  function disease(q) { var d = named(q); return d && adds(q) ? "" : d; }
+  function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
     var w = norm(q).split(" "), n, i, k;
     for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if ((_protos && _protos[k]) || (_names && _names[k])) return k; }
@@ -152,8 +157,10 @@
   /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
   function topic(history, continues) {
     for (var h = history || [], i = h.length - 1, d; i >= 0; i--) {
-      d = disease(h[i] && h[i].q); if (d) return d;
-      if (!continues || !continues(h[i].q, h.slice(0, i))) return "";
+      d = (i ? disease : named)(h[i] && h[i].q); if (d) return d;
+      if (!continues || !continues(h[i].q, h.slice(0, i))) {   // a disease with no stored summary ("measles") still holds the chat
+        d = parse(h[i].q).subject || ""; return /[a-z]{4}/.test(d) && d.split(" ").length <= 4 && !/^(?:hello|thanks?|thank you|good )/.test(d) ? d : "";
+      }
     }
     return "";
   }
@@ -168,6 +175,7 @@
     var ask = parse(question);
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
+      if (h.length && adds(question)) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
       if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
       if (!key) key = topic(h, continues);
