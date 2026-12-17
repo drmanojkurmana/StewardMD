@@ -495,9 +495,10 @@
         "rguhs_pg_dissertation": {
           profileId: "rguhs_pg_dissertation",
           journalName: "Rajiv Gandhi University of Health Sciences (RGUHS)",
-          sourceUrl: "https://www.rguhs.ac.in/rguhs_academics/diss_guidelines.html",
-          sourceCircularOrSection: "Notification No. RGUHSB/RRAC/AUTH(MEET)/15/212SYN/2026 (25.05.2026) & Circular RGU/PG-MED/May-2025/28/2024-25 (10.02.2025)",
-          guidelineExcerpt: "RGUHS PG Dissertation (MD/MS): A4 paper, Times New Roman 12pt, 1.5 line spacing, Vancouver or APA 7th references, required frontmatter + chapters (Introduction, Objectives, Review of Literature, Materials & Methods, Results, Discussion, Conclusion, Bibliography, Annexures), bilingual consent, and university plagiarism check (<=10% similarity); no fixed upper word cap.",
+          sourceUrl: "https://www.rguhs.ac.in/",
+          guidelineCaptureUrl: "https://www.rguhs.ac.in/",
+          sourceCircularOrSection: "RGUHS Official Portal (https://www.rguhs.ac.in/) - Postgraduate Dissertation Format",
+          guidelineExcerpt: "Rajiv Gandhi University of Health Sciences, Karnataka, Bangalore, India (A State Health Science University, Govt. of Karnataka) - Postgraduate MD/MS Dissertation format with required chapters, IEC approval, bilingual consent, and university plagiarism check.",
           limitsVerifiedDate: "2026-12-17",
           countingMethod: "Main body chapters (Introduction through Summary & Conclusion) + separate Abstract section word count; frontmatter, references, and annexures counted separately.",
           isGenericTemplate: false,
@@ -692,9 +693,12 @@
 
     var routeKey = "cohort";
     var rationale = "";
-    if (a.q5_goal === "pg_thesis") {
+    if (a.q5_goal === "pg_thesis" || a.q5_goal === "thesis") {
       routeKey = "thesis";
       rationale = "Selected Postgraduate University Dissertation format (RGUHS/NTRUHS chapters, bilingual consent, Master Chart analysis, and >=30 references).";
+    } else if (a.q5_goal === "journal_cross_sectional" || a.q5_goal === "cross_sectional") {
+      routeKey = "cross_sectional";
+      rationale = "Selected Cross-Sectional Journal Study (STROBE Cross-Sectional checklist, single-visit prevalence/predictors, BMJ Open research format).";
     } else if (a.q1_dataSource === "single_patient" || a.q2_comparison === "none_single_case" || a.q4_sampleSizeBand === "1" || a.q5_goal === "journal_case_report") {
       routeKey = "case";
       rationale = "A single clinical episode without a comparator group fits a CARE Case Report with serial lab timeline and RUCAM/diagnostic scoring.";
@@ -713,11 +717,13 @@
       "cohort": "Cohort study",
       "case-control": "Case-Control study",
       "sr": "Systematic Review & Meta-Analysis",
+      "cross_sectional": "Cross-Sectional study",
       "thesis": "Postgraduate Dissertation (Thesis)"
     };
     var guidelineMap = {
       "case": "CARE 2013",
       "cohort": "STROBE Cohort",
+      "cross_sectional": "STROBE Cross-Sectional",
       "case-control": "STROBE Case-Control",
       "sr": "PRISMA 2020",
       "thesis": "University PG Dissertation / STROBE"
@@ -1674,6 +1680,13 @@
     }
 
     var isQaSim = !!(p.signingProvenance && /QA_SIMULATED/i.test(String(p.signingProvenance.signingProvenanceMode || "")));
+    if (isQaSim) {
+      red.push({
+        severity: "P0",
+        code: "qa_simulated_signing_export_blocked",
+        message: "Submission export is blocked under QA_SIMULATED_AUTHENTICATED_SESSION until real per-author authenticated signing is completed (preview export remains available)."
+      });
+    }
 
     if (p.identityCheck) {
       if (Array.isArray(p.identityCheck.issues) && p.identityCheck.issues.length) {
@@ -1732,6 +1745,7 @@
       light: light,
       displayLight: isQaSim ? (light + " (QA_SIMULATED)") : light,
       submissionBlocked: red.length > 0,
+      previewAllowed: true,
       qaSimulatedReadiness: isQaSim,
       verificationBasis: isQaSim ? String(p.signingProvenance.signingProvenanceMode) : "AUTHENTICATED_CLINICIAN_SESSION",
       positioning: POSITIONING_PROMISE,
@@ -1864,11 +1878,13 @@
         if (rowObj.sex) sigParts.push("sex=" + rowObj.sex);
         if (rowObj.sbp) sigParts.push("sbp=" + rowObj.sbp);
         if (rowObj.baseline_egfr) sigParts.push("egfr=" + rowObj.baseline_egfr);
-        if (rowObj.year && rowObj.arm_n_tx) sigParts.push("year=" + rowObj.year + "|n_tx=" + rowObj.arm_n_tx);
-        if (rowObj.day && rowObj.alt_u_l) sigParts.push("day=" + rowObj.day + "|alt=" + rowObj.alt_u_l);
-        if (sigParts.length >= 2 || (sigParts.length === 1 && (/year=|day=/.test(sigParts[0])))) {
+        if (rowObj.case_age && rowObj.case_sex) sigParts.push("case_age=" + rowObj.case_age + "|case_sex=" + rowObj.case_sex);
+        if (rowObj.dm_duration_yr && rowObj.sbp_mmhg) sigParts.push("dur=" + rowObj.dm_duration_yr + "|sbp=" + rowObj.sbp_mmhg);
+        if (rowObj.year && (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1)) sigParts.push("year=" + rowObj.year + "|n_tx=" + (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1));
+        if (rowObj.day && (rowObj.alt_u_l || rowObj.alt)) sigParts.push("day=" + rowObj.day + "|alt=" + (rowObj.alt_u_l || rowObj.alt));
+        if (sigParts.length >= 2 || (sigParts.length === 1 && (/year=|day=|case_age=|dur=/.test(sigParts[0])))) {
           var sigKey = sigParts.join("|");
-          var recId = rowObj.id || rowObj.study_id || rowObj.pair_id || rowObj.day || ("row_" + (dr + 1));
+          var recId = rowObj.id || rowObj.study_id || rowObj.pair_id || ("row_" + (dr + 1));
           if (seenProfiles[sigKey] && seenProfiles[sigKey].id !== recId) {
             duplicatePatientRows.push({ firstId: seenProfiles[sigKey].id, duplicateId: recId, row: dr + 1, signature: sigKey });
           } else {
@@ -1944,6 +1960,11 @@
     return digits.charAt(15) === expected;
   }
 
+  var EXAMPLE_ORCID_BLOCKLIST = {
+    "0000-0002-1825-0097": true,
+    "0000-0000-0000-0000": true
+  };
+
   function validateEmailAndOrcid(email, orcid, context) {
     var issues = [];
     var em = String(email || "").trim();
@@ -1958,14 +1979,43 @@
       });
     }
     var orc = String(orcid || "").trim();
-    if (orc && !isValidOrcidChecksum(orc)) {
-      issues.push({
-        severity: "P0",
-        code: "typo_email_or_orcid",
-        field: "orcid",
-        value: orc,
-        message: "ORCID iD '" + orc + "' failed ISO 7064 Mod 11-2 checksum validation; re-check your 16 digits at orcid.org."
-      });
+    if (orc) {
+      if (EXAMPLE_ORCID_BLOCKLIST[orc]) {
+        issues.push({
+          severity: "P0",
+          code: "example_or_shared_orcid",
+          field: "orcid",
+          value: orc,
+          suggestedOneTapFix: "Clear the public example ORCID (" + orc + ") and enter each author's real ORCID iD or leave blank.",
+          message: "ORCID iD '" + orc + "' is a public placeholder/example ORCID and cannot be submitted as an author's real identifier."
+        });
+      } else if (!isValidOrcidChecksum(orc)) {
+        issues.push({
+          severity: "P0",
+          code: "typo_email_or_orcid",
+          field: "orcid",
+          value: orc,
+          message: "ORCID iD '" + orc + "' failed ISO 7064 Mod 11-2 checksum validation; re-check your 16 digits at orcid.org."
+        });
+      }
+    }
+    if (Array.isArray(context && context.authorOrcids)) {
+      var seenOc = {};
+      for (var oi = 0; oi < context.authorOrcids.length; oi++) {
+        var aoc = String(context.authorOrcids[oi] || "").trim();
+        if (!aoc) continue;
+        if (EXAMPLE_ORCID_BLOCKLIST[aoc] || seenOc[aoc]) {
+          issues.push({
+            severity: "P0",
+            code: "example_or_shared_orcid",
+            field: "orcid",
+            value: aoc,
+            message: "Duplicate or example ORCID '" + aoc + "' assigned across multiple authors; each author must have a distinct real ORCID or leave blank."
+          });
+          break;
+        }
+        seenOc[aoc] = true;
+      }
     }
     attachGuidance(issues, context || { title: "Author Identity Check" });
     return { ok: issues.length === 0, issues: issues };

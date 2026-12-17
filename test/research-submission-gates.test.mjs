@@ -1394,5 +1394,7 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   assert.match(tblCard.exactNextStep, /Supplementary/i);
   const skipCard = gates.buildGuidedRecovery({ code: "skipped_required_step", message: "step3" }, { title: "Cohort Study" });
   assert.doesNotMatch(skipCard.exampleText, /Step 3 \(Ethics\)/i);
-  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard]).length, 0);
+  const exOrcidCard = gates.buildGuidedRecovery({ code: "example_or_shared_orcid", value: "0000-0002-1825-0097" }, { title: "Cohort Study" });
+  const qaBlockCard = gates.buildGuidedRecovery({ code: "qa_simulated_signing_export_blocked", message: "QA_SIMULATED" }, { title: "Cohort Study" });
+  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard]).length, 0);
 });

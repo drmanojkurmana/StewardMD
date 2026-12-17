@@ -3255,6 +3255,23 @@
         help: "Open ResearchMD -> Session Resume Banner -> Continue Next Unfinished Step.",
         tpl: "Guided Step Order: 1 Route -> 2 Intake -> 3 Ethics -> 4 Dataset -> 5 Results -> 6 Manuscript -> 7 Export",
         ex: "All completed fields are saved on device; tap Step 3 (step3_dataset_upload_and_stats) to resume in under 2 minutes."
+      },
+      example_or_shared_orcid: {
+        what: "A public example ORCID (0000-0002-1825-0097) or identical shared ORCID was entered across authors (" + String(it.value || "") + ").",
+        why: "Submitting a public sample ORCID or another co-author's ORCID misattributes authorship in journal portals and Crossref metadata.",
+        next: "Clear the example ORCID and enter each author's own 16-digit ORCID from orcid.org/my-orcid, or leave ORCID blank and tap 'Create ORCID in 2 minutes'.",
+        help: "Open ResearchMD -> Author Intake -> Per-Author ORCID Field.",
+        tpl: "Distinct Per-Author ORCID (or Blank Optional)",
+        ex: "Author 1: own ORCID from orcid.org/my-orcid; Author 2: own ORCID or blank (never 0000-0002-1825-0097).",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.orcid
+      },
+      qa_simulated_signing_export_blocked: {
+        what: "Submission export is blocked because declarations were signed in QA_SIMULATED_AUTHENTICATED_SESSION rather than by real per-author authentication.",
+        why: "A doctor must not download a QA-simulated package as submission-ready without each co-author attesting individually.",
+        next: "Tap 'Sign for Real (1 tap per author)' in Declarations so each co-author signs individually, or download the Preview PDF only.",
+        help: "Open ResearchMD -> Declarations -> Sign for Real (1 Tap Per Author).",
+        tpl: "Per-Author Authenticated Declaration Sign-off",
+        ex: "Each listed co-author signs their own declaration row (Preview PDF remains available while blocked)."
       }
     };
 

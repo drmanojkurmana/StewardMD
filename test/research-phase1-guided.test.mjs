@@ -343,7 +343,11 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
     signingProvenance: { signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION", signerIdentity: "Dr. A <a@b.org>", sessionId: "s1" }
   });
   assert.equal(qaReady.qaSimulatedReadiness, true);
-  assert.equal(qaReady.displayLight, "GREEN (QA_SIMULATED)");
+  assert.equal(qaReady.submissionBlocked, true);
+  assert.equal(qaReady.previewAllowed, true);
+  assert.equal(qaReady.light, "RED");
+  assert.equal(qaReady.displayLight, "RED (QA_SIMULATED)");
+  assert.ok(qaReady.red.some((i) => i.code === "qa_simulated_signing_export_blocked"));
   assert.equal(qaReady.green.some((g) => /Real author identity/i.test(g)), false);
   assert.ok(qaReady.green.some((g) => /QA-SIMULATED/i.test(g)));
 
@@ -351,8 +355,21 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(ambCross.candidateRoutes.some((r) => r.routeKey === "cross_sectional"));
   assert.equal(ambCross.candidateRoutes.some((r) => r.routeKey === "thesis"), false);
 
+  const directCross = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cross_sectional" });
+  assert.equal(directCross.routeKey, "cross_sectional");
+  assert.equal(directCross.journalProfile.profileId, "bmj_open_cross_sectional");
+
   const thesisProf = phase1.loadJournalProfile("thesis");
-  assert.match(thesisProf.sourceUrl, /diss_guidelines/i);
+  assert.equal(thesisProf.sourceUrl, "https://www.rguhs.ac.in/");
+  assert.doesNotMatch(thesisProf.sourceCircularOrSection, /RGUHSB\/RRAC/);
+
+  const exOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "0000-0002-1825-0097");
+  assert.equal(exOrcid.ok, false);
+  assert.ok(exOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
+
+  const dupOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "", { authorOrcids: ["0000-0001-5109-3700", "0000-0001-5109-3700"] });
+  assert.equal(dupOrcid.ok, false);
+  assert.ok(dupOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
 
   const messySr = phase1.ingestMessySpreadsheet([
     ["Systematic Review Extraction Sheet"],
