@@ -87,17 +87,17 @@
 
 #clinixRoot .cx-hero {
   position: relative;
-  /* Top padding clears the close button below, so the wordmark never sits under it. */
-  padding: calc(env(safe-area-inset-top, 0px) + 56px) 20px 24px;
+  /* The wordmark shares the top row with the close button (owner 2026-12-16: "logo and
+     heading go up"); the mark keeps clear of it with its own right padding. */
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 20px 24px;
   background: var(--cx-primary-2);
   color: #fff;
 }
-/* Top-LEFT, not top-right. CliniX puts a close button top-left so the wordmark
-   never sits under it. Putting the close here also means "leave this screen" is
-   in the same place on every CliniX screen, since every other one has its back
-   button top-left. */
-#clinixRoot .cx-hero-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 8px; color: rgba(255,255,255,.9); }
-#clinixRoot .cx-hero-mark { display: flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+/* Top-RIGHT (owner 2026-12-16), the same place as the close button on every other CliniX
+   screen (header(): back on the left, close on the right). The wordmark moves up into the
+   same row, so the hero no longer opens with an empty band above the logo. */
+#clinixRoot .cx-hero-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 8px; left: auto; color: rgba(255,255,255,.9); }
+#clinixRoot .cx-hero-mark { display: flex; align-items: center; gap: 8px; min-height: 40px; padding-right: 48px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
 #clinixRoot .cx-hero-logo { flex: 0 0 auto; filter: brightness(0) invert(1); }
 #clinixRoot .cx-hero-tag { margin-top: 4px; font-size: 13px; opacity: .84; }
 
@@ -250,7 +250,7 @@
   background: var(--cx-surface); border: 1px solid var(--cx-line);
   border-radius: var(--cx-r-ctl); color: var(--cx-ink); resize: vertical;
 }
-#clinixRoot .cx-input:focus { outline: 2px solid var(--cx-primary); outline-offset: -1px; }
+#clinixRoot .cx-input:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); }
 
 #clinixRoot .cx-fb { margin-top: 16px; padding: 14px; border-radius: var(--cx-r-ctl); }
 #clinixRoot .cx-fb--ok { background: var(--cx-ok-bg); }
@@ -1210,7 +1210,7 @@ html.cx-lock .mc-overlay { z-index: 1300; }
   transition: border-color var(--cx-dur, .2s) var(--cx-ease, ease), box-shadow var(--cx-dur, .2s) var(--cx-ease, ease);
 }
 #clinixRoot .cx-input:focus {
-  outline: none; border-color: var(--cx-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25);
+  outline: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); box-shadow: none;
 }
 
 /* ── Bedside Simulation Cockpit & Vitals Monitor ───────────────────────────── */
@@ -1697,11 +1697,11 @@ body.dark #clinixRoot.cx-pn .cx-back, body.dark #clinixRoot.cx-pn .cx-close { ba
 /* Home banner (owner 2026-10-16): first a dark Juniper band; the owner found it too dark and asked for a light,
    lively gradient (Marrow-like). So the banner is the page itself: a sage-to-Candle sky with a peach glow at the
    top right (the --cx-wash on the root), dark Juniper type, frosted chips. Nothing animates. */
-#clinixRoot.cx-pn .cx-hero { margin: 0; padding: calc(env(safe-area-inset-top, 0px) + 66px) 22px 14px; color: var(--cx-ink); background: transparent; }
-#clinixRoot.cx-pn .cx-hero-close { top: calc(env(safe-area-inset-top, 0px) + 12px); left: 16px; background: rgba(255, 255, 255, .62); box-shadow: 0 1px 2px rgba(16, 48, 59, .10); color: var(--cx-ink); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#clinixRoot.cx-pn .cx-hero { margin: 0; padding: calc(env(safe-area-inset-top, 0px) + 12px) 22px 14px; color: var(--cx-ink); background: transparent; }
+#clinixRoot.cx-pn .cx-hero-close { top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px; left: auto; background: rgba(255, 255, 255, .62); box-shadow: 0 1px 2px rgba(16, 48, 59, .10); color: var(--cx-ink); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 body.dark #clinixRoot.cx-pn .cx-hero-close { background: rgba(239, 233, 215, .10); box-shadow: none; }
 #clinixRoot.cx-pn .cx-hero-close:active { background: rgba(255, 255, 255, .85); }
-#clinixRoot.cx-pn .cx-hero-mark { font-family: var(--cx-disp); font-size: 32px; font-weight: 750; letter-spacing: -.03em; gap: 12px; line-height: 1.05; }
+#clinixRoot.cx-pn .cx-hero-mark { font-family: var(--cx-disp); font-size: 32px; font-weight: 750; letter-spacing: -.03em; gap: 12px; line-height: 1.05; min-height: 40px; padding-right: 52px; }
 #clinixRoot.cx-pn .cx-hero-logo { width: 40px !important; filter: brightness(0) saturate(100%) invert(20%) sepia(71%) saturate(1786%) hue-rotate(167deg) brightness(91%) contrast(101%); }
 body.dark #clinixRoot.cx-pn .cx-hero-logo { filter: brightness(0) invert(.95); }
 #clinixRoot.cx-pn .cx-hero-tag { margin-top: 10px; max-width: 32ch; font-size: 15px; line-height: 1.45; color: var(--cx-muted); opacity: 1; }
@@ -2090,3 +2090,54 @@ body.dark #clinixRoot .cx-prac-results-card {
 #clinixRoot .cx-chips--scroll .cx-chip { flex: 0 0 auto; white-space: nowrap; }
 #clinixRoot .cx-subh { padding: 12px 4px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cx-primary); }
 #clinixRoot .cx-sec-n { font-size: 12px; font-weight: 600; color: var(--cx-muted, #64748b); }
+
+/* Redrawn clinical figures (smd_redraw_figs flag) inside disease pathway & presentation screens */
+#clinixRoot .cx-redraw-slot { padding: 0 16px; }
+#clinixRoot .cx-redraw-sec .cx-redraw-slot { padding: 0; }
+#clinixRoot .cx-redraw-slot:empty { display: none; }
+#clinixRoot .cx-redraw-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+#clinixRoot .cx-redraw-fig { margin: 0; }
+#clinixRoot .cx-redraw-btn { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
+#clinixRoot .cx-redraw-btn:focus-visible { outline: 2px solid var(--cx-primary); outline-offset: 2px; border-radius: var(--cx-r); }
+#clinixRoot .cx-redraw-box { display: block; width: 100%; max-height: 240px; aspect-ratio: var(--cx-ar, 16 / 10); overflow: hidden; background: #fff; }
+body.dark #clinixRoot .cx-redraw-box { background: #141a20; }
+#clinixRoot .cx-redraw-img { display: block; width: 100%; height: 100%; max-height: 240px; object-fit: contain; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+#clinixRoot .cx-redraw-fig .cx-media-cap b { color: var(--cx-ink); font-size: 13.5px; line-height: 1.35; }
+#clinixRoot .cx-redraw-fig .smd-rfig-leg { font-size: 13.5px; line-height: 1.45; color: var(--cx-ink); }
+#clinixRoot .cx-redraw-fig .cx-media-cr { font-size: 12px; color: var(--cx-muted, #64748b); opacity: 1; }
+
+/* Present to Consultant card + spoken-script buttons (owner 2026-12-16).
+   The button used to wrap into a 4-line blob that spilled out of the card. Now: icon + short label on
+   one line, full card width, centred. Colours come from the CliniX tokens, so dark mode follows. */
+#clinixRoot .cx-present {
+  padding: 16px; background: var(--cx-teach-soft); border-radius: var(--cx-r);
+  display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+}
+#clinixRoot .cx-present-top { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+#clinixRoot .cx-present-top > .material-symbols-rounded { flex: 0 0 auto; font-size: 26px; color: var(--cx-teach); margin-top: 1px; }
+#clinixRoot .cx-present-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+#clinixRoot .cx-present-txt b { font-size: 16px; font-weight: 700; color: var(--cx-ink); }
+#clinixRoot .cx-present-txt span { font-size: 14px; line-height: 1.45; color: var(--cx-muted); }
+#clinixRoot .cx-present-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 48px; min-width: 0; padding: 12px 16px;
+  white-space: nowrap; line-height: 1.2; text-align: center; box-sizing: border-box;
+}
+#clinixRoot .cx-present-btn > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+#clinixRoot .cx-present-btn .material-symbols-rounded { flex: 0 0 auto; font-size: 20px; }
+#clinixRoot .cx-script-bar .cx-present-btn { width: auto; flex: 1 1 0; }
+@media (min-width: 720px) {
+  #clinixRoot .cx-present { flex-direction: row; align-items: center; gap: 18px; }
+  #clinixRoot .cx-present-top { flex: 1 1 auto; }
+  #clinixRoot .cx-present > .cx-present-btn { width: auto; flex: 0 0 auto; padding: 12px 22px; }
+}
+
+/* One-time natural voice download, same wording as PrepNucleus voice mode */
+#clinixRoot .cx-script-dl { margin: 0 16px 12px; padding: 12px 14px; background: var(--cx-teach-soft); border-radius: var(--cx-r-ctl); }
+#clinixRoot .cx-script-dl[hidden] { display: none; }
+#clinixRoot .cx-script-dl-t { font-size: 14px; line-height: 1.4; color: var(--cx-ink); }
+#clinixRoot .cx-script-dl-t b { display: block; font-weight: 700; }
+#clinixRoot .cx-script-dl-bar { margin-top: 10px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--cx-teach) 18%, transparent); overflow: hidden; }
+#clinixRoot .cx-script-dl-fill { height: 100%; width: 0; border-radius: inherit; background: var(--cx-teach); transition: width .3s ease; }
+#clinixRoot .cx-script-dl-pct { margin-left: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cx-teach); }
+@media (prefers-reduced-motion: reduce) { #clinixRoot .cx-script-dl-fill { transition: none; } }

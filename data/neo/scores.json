@@ -106,6 +106,7 @@
    "name": "Finnegan Neonatal Abstinence Scoring Tool (FNAST, 21-item modified Finnegan)",
    "purpose": "Severity of neonatal abstinence syndrome (neonatal opioid withdrawal); guides start of pharmacologic therapy.",
    "type": "sum",
+   "text": "Finnegan Neonatal Abstinence Scoring Tool (FNAST, 21-item modified Finnegan). Severity of neonatal abstinence syndrome (neonatal opioid withdrawal); guides start of pharmacologic therapy.",
    "src": "sc-finnegan-jamanet",
    "quote": "The FNAST, a comprehensive 21-item assessment tool, was developed for research and subsequently integrated into clinical practice",
    "items": [
@@ -116,12 +117,14 @@
       {
        "label": "Excessive",
        "points": 2,
+       "text": "High-pitched crying: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "High-pitched crying | | Excessive | 2 | 187 (44.1)"
       },
       {
        "label": "Continuous",
        "points": 3,
+       "text": "High-pitched crying: option 2 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Continuous | 3 | 28 (6.6)"
       }
@@ -134,18 +137,21 @@
       {
        "label": "Less than 3 h",
        "points": 1,
+       "text": "Sleeps after feeding, h: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Sleeps after feeding, h | | <3 | 1 | 83 (19.6)"
       },
       {
        "label": "Less than 2 h",
        "points": 2,
+       "text": "Sleeps after feeding, h: option 2 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "<2 | 2 | 96 (22.6)"
       },
       {
        "label": "Less than 1 h",
        "points": 3,
+       "text": "Sleeps after feeding, h: option 3 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "<1 | 3 | 79 (18.6)"
       }
@@ -158,12 +164,14 @@
       {
        "label": "Hyperactive",
        "points": 2,
+       "text": "Moro reflex: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Moro reflex | | Hyperactive | 2 | 127 (30.0)"
       },
       {
        "label": "Markedly hyperactive",
        "points": 3,
+       "text": "Moro reflex: option 2 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Markedly hyperactive | 3 | 8 (1.9)"
       }
@@ -176,12 +184,14 @@
       {
        "label": "Mild",
        "points": 1,
+       "text": "Tremors when disturbed: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Tremors when disturbed | | Mild | 1 | 201 (47.4)"
       },
       {
        "label": "Moderate to severe",
        "points": 2,
+       "text": "Tremors when disturbed: option 2 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Moderate to severe | 2 | 145 (34.2)"
       }
@@ -194,12 +204,14 @@
       {
        "label": "Mild",
        "points": 3,
+       "text": "Tremors when undisturbed: option 1 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Tremors when undisturbed | | Mild | 3 | 88 (20.8)"
       },
       {
        "label": "Moderate to severe",
        "points": 4,
+       "text": "Tremors when undisturbed: option 2 scores 4 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Moderate to severe | 4 | 58 (13.7)"
       }
@@ -212,6 +224,7 @@
       {
        "label": "Present",
        "points": 2,
+       "text": "Increased muscle tone: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Increased muscle tone | 2 | 389 (91.8)"
       }
@@ -224,6 +237,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Excoriation: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Excoriation | 1 | 104 (24.5)"
       }
@@ -236,6 +250,7 @@
       {
        "label": "Present",
        "points": 3,
+       "text": "Myoclonic jerks: option 1 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Myoclonic jerks | 3 | 13 (3.1)"
       }
@@ -248,6 +263,7 @@
       {
        "label": "Present",
        "points": 5,
+       "text": "Generalized convulsions: option 1 scores 5 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Generalized convulsions | 5 | 0"
       }
@@ -260,6 +276,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Sweating: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Sweating | 1 | 26 (6.1)"
       }
@@ -272,12 +289,14 @@
       {
        "label": "37.2-38.3",
        "points": 1,
+       "text": "Body temperature, °C: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Body temperature, °C | | 37.2-38.3 | 1 | 129 (30.4)"
       },
       {
        "label": "38.4 or more",
        "points": 2,
+       "text": "Body temperature, °C: option 2 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "≥38.4 | 2 | 0"
       }
@@ -290,6 +309,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Yawning >3 times/scoring interval: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Yawning >3 times/scoring interval | 1 | 21 (5.0)"
       }
@@ -302,6 +322,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Mottling: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Mottling | 1 | 124 (29.2)"
       }
@@ -314,6 +335,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Nasal stuffiness: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Nasal stuffiness | 1 | 59 (13.9)"
       }
@@ -326,6 +348,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Sneezing >3 times/scoring interval: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Sneezing >3 times/scoring interval | 1 | 148 (34.9)"
       }
@@ -338,6 +361,7 @@
       {
        "label": "Present",
        "points": 2,
+       "text": "Nasal flaring: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Nasal flaring | 2 | 17 (4.0)"
       }
@@ -350,12 +374,14 @@
       {
        "label": ">60/min",
        "points": 1,
+       "text": "Respiratory rate: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Respiratory rate | | >60/min | 1 | 138 (32.6)"
       },
       {
        "label": ">60/min with retractions",
        "points": 2,
+       "text": "Respiratory rate: option 2 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": ">60/min with retractions | 2 | 20 (4.7)"
       }
@@ -368,6 +394,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Excessive sucking: option 1 scores 1 point.",
        "src": "sc-finnegan-jamanet",
        "quote": "Excessive sucking | 1 | 196 (46.2)"
       }
@@ -380,6 +407,7 @@
       {
        "label": "Present",
        "points": 2,
+       "text": "Poor feeding: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Poor feeding | 2 | 100 (23.6)"
       }
@@ -392,6 +420,7 @@
       {
        "label": "Present",
        "points": 2,
+       "text": "Regurgitation: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Regurgitation | 2 | 76 (17.9)"
       }
@@ -404,6 +433,7 @@
       {
        "label": "Present",
        "points": 3,
+       "text": "Projectile vomiting: option 1 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Projectile vomiting | 3 | 0"
       }
@@ -416,12 +446,14 @@
       {
        "label": "Loose",
        "points": 2,
+       "text": "Stools: option 1 scores 2 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Stools | | Loose | 2 | 88 (20.8)"
       },
       {
        "label": "Watery",
        "points": 3,
+       "text": "Stools: option 2 scores 3 points.",
        "src": "sc-finnegan-jamanet",
        "quote": "Watery | 3 | 16 (3.8)"
       }
@@ -468,6 +500,7 @@
    "name": "Capurro somatic method (gestational age estimate)",
    "purpose": "Estimate gestational age at birth from 5 physical characteristics when dates are unknown; suitable from 29 weeks.",
    "type": "formula",
+   "text": "Capurro somatic method (gestational age estimate). Estimate gestational age at birth from 5 physical characteristics when dates are unknown; suitable from 29 weeks.",
    "src": "sc-capurro-msbr",
    "quote": "É bastante adequado para bebês com 29 semanas de gestação ou mais.",
    "items": [
@@ -478,6 +511,7 @@
       {
        "label": "Flat, shapeless, pinna not curved",
        "points": 0,
+       "text": "Ear form (Forma da orelha): option 1 scores 0 points.",
        "src": "sc-capurro-msbr",
        "quote": "Chata, disforme. Pavilhão não encurvado 0",
        "label_pt": "Chata, disforme. Pavilhão não encurvado"
@@ -485,6 +519,7 @@
       {
        "label": "Pinna partly curved at upper rim",
        "points": 8,
+       "text": "Ear form (Forma da orelha): option 2 scores 8 points.",
        "src": "sc-capurro-msbr",
        "quote": "Pavilhão parcialmente encurvado na borda superior 8",
        "label_pt": "Pavilhão parcialmente encurvado na borda superior"
@@ -492,6 +527,7 @@
       {
        "label": "Pinna curved along whole upper rim",
        "points": 16,
+       "text": "Ear form (Forma da orelha): option 3 scores 16 points.",
        "src": "sc-capurro-msbr",
        "quote": "Pavilhão encurvado em toda a borda superior 16",
        "label_pt": "Pavilhão encurvado em toda a borda superior"
@@ -499,6 +535,7 @@
       {
        "label": "Pinna fully curved",
        "points": 24,
+       "text": "Ear form (Forma da orelha): option 4 scores 24 points.",
        "src": "sc-capurro-msbr",
        "quote": "Pavilhão totalmente encurvado 24",
        "label_pt": "Pavilhão totalmente encurvado"
@@ -512,6 +549,7 @@
       {
        "label": "Not palpable",
        "points": 0,
+       "text": "Breast gland size (Tamanho da glândula mamária): option 1 scores 0 points.",
        "src": "sc-capurro-msbr",
        "quote": "Não palpável 0",
        "label_pt": "Não palpável"
@@ -519,6 +557,7 @@
       {
        "label": "Palpable, under 5 mm",
        "points": 5,
+       "text": "Breast gland size (Tamanho da glândula mamária): option 2 scores 5 points.",
        "src": "sc-capurro-msbr",
        "quote": "Palpável: menor que 5mm 5",
        "label_pt": "Palpável: menor que 5mm"
@@ -526,6 +565,7 @@
       {
        "label": "Palpable, 5 to 10 mm",
        "points": 10,
+       "text": "Breast gland size (Tamanho da glândula mamária): option 3 scores 10 points.",
        "src": "sc-capurro-msbr",
        "quote": "Palpável: entre 5 e 10mm 10",
        "label_pt": "Palpável: entre 5 e 10mm"
@@ -533,6 +573,7 @@
       {
        "label": "Palpable, over 10 mm",
        "points": 15,
+       "text": "Breast gland size (Tamanho da glândula mamária): option 4 scores 15 points.",
        "src": "sc-capurro-msbr",
        "quote": "Palpável: maior que 10mm 15",
        "label_pt": "Palpável: maior que 10mm"
@@ -546,6 +587,7 @@
       {
        "label": "Barely visible",
        "points": 0,
+       "text": "Areola formation (Formação da aréola mamária): option 1 scores 0 points.",
        "src": "sc-capurro-msbr",
        "quote": "Apenas visível 0",
        "label_pt": "Apenas visível"
@@ -553,6 +595,7 @@
       {
        "label": "Diameter under 7.5 mm, areola smooth and flat",
        "points": 5,
+       "text": "Areola formation (Formação da aréola mamária): option 2 scores 5 points.",
        "src": "sc-capurro-msbr",
        "quote": "Diâmetro menor que 7,5mm. Aréola lisa e chata 5",
        "label_pt": "Diâmetro menor que 7,5mm. Aréola lisa e chata"
@@ -560,6 +603,7 @@
       {
        "label": "Diameter over 7.5 mm, areola stippled, edge not raised",
        "points": 10,
+       "text": "Areola formation (Formação da aréola mamária): option 3 scores 10 points.",
        "src": "sc-capurro-msbr",
        "quote": "Diâmetro maior que 7,5mm. Aréola ponteaguda e borda não elevada 10",
        "label_pt": "Diâmetro maior que 7,5mm. Aréola ponteaguda e borda não elevada"
@@ -567,6 +611,7 @@
       {
        "label": "Diameter over 7.5 mm, areola stippled, edge raised",
        "points": 15,
+       "text": "Areola formation (Formação da aréola mamária): option 4 scores 15 points.",
        "src": "sc-capurro-msbr",
        "quote": "Diâmetro maior que 7,5mm. Aréola ponteaguda e borda elevada 15",
        "label_pt": "Diâmetro maior que 7,5mm. Aréola ponteaguda e borda elevada"
@@ -580,6 +625,7 @@
       {
        "label": "Very thin, gelatinous",
        "points": 0,
+       "text": "Skin texture (Textura da pele): option 1 scores 0 points.",
        "src": "sc-capurro-msbr",
        "quote": "Muito fina e gelatinosa 0",
        "label_pt": "Muito fina e gelatinosa"
@@ -587,6 +633,7 @@
       {
        "label": "Thin and smooth",
        "points": 5,
+       "text": "Skin texture (Textura da pele): option 2 scores 5 points.",
        "src": "sc-capurro-msbr",
        "quote": "Fina e lisa 5",
        "label_pt": "Fina e lisa"
@@ -594,6 +641,7 @@
       {
        "label": "Somewhat thicker, slight superficial peeling",
        "points": 10,
+       "text": "Skin texture (Textura da pele): option 3 scores 10 points.",
        "src": "sc-capurro-msbr",
        "quote": "Algo mais grossa. Discreta descamação superficial 10",
        "label_pt": "Algo mais grossa. Discreta descamação superficial"
@@ -601,6 +649,7 @@
       {
        "label": "Thick, superficial cracks, peeling of hands and feet",
        "points": 15,
+       "text": "Skin texture (Textura da pele): option 4 scores 15 points.",
        "src": "sc-capurro-msbr",
        "quote": "Grossa, marcas superficiais, descamação nas mãos e pés 15",
        "label_pt": "Grossa, marcas superficiais, descamação nas mãos e pés"
@@ -608,6 +657,7 @@
       {
        "label": "Thick, wrinkled, deep cracks",
        "points": 20,
+       "text": "Skin texture (Textura da pele): option 5 scores 20 points.",
        "src": "sc-capurro-msbr",
        "quote": "Grossa, enrugada, com marcas profundas 20",
        "label_pt": "Grossa, enrugada, com marcas profundas"
@@ -621,6 +671,7 @@
       {
        "label": "No creases",
        "points": 0,
+       "text": "Plantar creases (Pregas plantares): option 1 scores 0 points.",
        "src": "sc-capurro-msbr",
        "quote": "Sem pregas 0",
        "label_pt": "Sem pregas"
@@ -628,6 +679,7 @@
       {
        "label": "Faint marks on anterior half",
        "points": 5,
+       "text": "Plantar creases (Pregas plantares): option 2 scores 5 points.",
        "src": "sc-capurro-msbr",
        "quote": "Marcas maldefinidas na metade anterior 5",
        "label_pt": "Marcas maldefinidas na metade anterior"
@@ -635,6 +687,7 @@
       {
        "label": "Well-defined marks on anterior half, creases on anterior third",
        "points": 10,
+       "text": "Plantar creases (Pregas plantares): option 3 scores 10 points.",
        "src": "sc-capurro-msbr",
        "quote": "Marcas bem definidas na metade anterior. Sulcos no 1/3 anterior 10",
        "label_pt": "Marcas bem definidas na metade anterior. Sulcos no 1/3 anterior"
@@ -642,6 +695,7 @@
       {
        "label": "Creases on anterior half",
        "points": 15,
+       "text": "Plantar creases (Pregas plantares): option 4 scores 15 points.",
        "src": "sc-capurro-msbr",
        "quote": "Sulcos na metade anterior 15",
        "label_pt": "Sulcos na metade anterior"
@@ -649,6 +703,7 @@
       {
        "label": "Creases over more than anterior half",
        "points": 20,
+       "text": "Plantar creases (Pregas plantares): option 5 scores 20 points.",
        "src": "sc-capurro-msbr",
        "quote": "Sulcos em mais da 1/2 anterior 20",
        "label_pt": "Sulcos em mais da 1/2 anterior"
@@ -680,6 +735,7 @@
    "name": "N-PASS pain/agitation score",
    "purpose": "Pain and agitation in term and preterm infants, including ventilated and post-operative infants.",
    "type": "sum",
+   "text": "N-PASS pain/agitation score. Pain and agitation in term and preterm infants, including ventilated and post-operative infants.",
    "src": "sc-npass-guidelines",
    "quote": "Pain is scored from 0 ® +2 for each behavioral and physiological criteria, then summed",
    "items": [
@@ -690,18 +746,21 @@
       {
        "label": "Not irritable - appropriate crying; Cries briefly with normal stimuli; Easily consoled; Normal for gestational age",
        "points": 0,
+       "text": "Crying / irritability: option 1 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Not irritable  appropriate crying ˜ Cries briefly with normal stimuli ˜ Easily consoled ˜ Normal for gestational age"
       },
       {
        "label": "Infant is irritable/crying at intervals - but can be consoled; If intubated - intermittent silent cry",
        "points": 1,
+       "text": "Crying / irritability: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "+1 Û Infant is irritable/crying at intervals  but can be consoled ˜ If intubated  intermittent silent cry"
       },
       {
        "label": "Any of the following: Cry is high-pitched; Infant cries inconsolably; If intubated - silent continuous cry",
        "points": 2,
+       "text": "Crying / irritability: option 3 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "+2 Û Any of the following: ˜ Cry is high-pitched ˜ Infant cries inconsolably ˜ If intubated  silent continuous cry"
       }
@@ -714,18 +773,21 @@
       {
        "label": "Behavior and state are gestational age appropriate",
        "points": 0,
+       "text": "Behavior / state: option 1 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Behavior and state are gestational age appropriate"
       },
       {
        "label": "Any of the following: Restless, squirming; Awakens frequently/easily with minimal or no stimuli",
        "points": 1,
+       "text": "Behavior / state: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "+1 Û Any of the following: ˜ Restless, squirming ˜ Awakens frequently/easily with minimal or no stimuli"
       },
       {
        "label": "Any of the following: Kicking; Arching; Constantly awake; No movement or minimal arousal with stimulation (inappropriate for gestational age or clinical situation, i.e. post-operative)",
        "points": 2,
+       "text": "Behavior / state: option 3 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "+2 Û Any of the following: ˜ Kicking ˜ Arching ˜ Constantly awake ˜ No movement or minimal arousal with stimulation (inappropriate for gestational age or clinical situation, i.e. post-operative)"
       }
@@ -738,18 +800,21 @@
       {
        "label": "Face is relaxed at rest but not lax - normal expression with stimuli",
        "points": 0,
+       "text": "Facial expression: option 1 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Face is relaxed at rest but not lax  normal expression with stimuli"
       },
       {
        "label": "Any pain face expression observed intermittently",
        "points": 1,
+       "text": "Facial expression: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "+1 Û Any pain face expression observed intermittently"
       },
       {
        "label": "Any pain face expression is continual",
        "points": 2,
+       "text": "Facial expression: option 3 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "+2 Û Any pain face expression is continual"
       }
@@ -762,18 +827,21 @@
       {
        "label": "Relaxed hands and feet - normal palmar or sole grasp elicited - appropriate tone for gestational age",
        "points": 0,
+       "text": "Extremities / tone: option 1 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Relaxed hands and feet  normal palmar or sole grasp elicited  appropriate tone for gestational age"
       },
       {
        "label": "Intermittent (<30 seconds duration) observation of toes and/or hands as clenched or fingers splayed; Body is not tense",
        "points": 1,
+       "text": "Extremities / tone: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "+1 Û Intermittent (<30 seconds duration) observation of toes and/or hands as clenched or fingers splayed ˜ Body is not tense"
       },
       {
        "label": "Any of the following: Frequent (≥30 seconds duration) observation of toes and/or hands as clenched, or fingers splayed; Body is tense/stiff",
        "points": 2,
+       "text": "Extremities / tone: option 3 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "+2 Û Any of the following: ˜ Frequent (≥30 seconds duration) observation of toes and/or hands as clenched, or fingers splayed ˜ Body is tense/stiff"
       }
@@ -786,18 +854,21 @@
       {
        "label": "Vital signs and/or oxygen saturations are within normal limits with normal variability - or normal for gestational age",
        "points": 0,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 1 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Vital signs and/or oxygen saturations are within normal limits with normal variability  or normal for gestational age"
       },
       {
        "label": "Any of the following: HR, RR, and/or BP are 10-20% above baseline; With care/stimuli infant desaturates minimally to moderately (SaO 2 76-85%) and recovers quickly (within 2 minutes)",
        "points": 1,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "+1 Û Any of the following: ˜ HR, RR, and/or BP are 10-20% above baseline ˜ With care/stimuli infant desaturates minimally to moderately (SaO 2 76-85%) and recovers quickly (within 2 minutes)"
       },
       {
        "label": "Any of the following: HR, RR, and/or BP are > 20% above baseline; With care/stimuli infant desaturates severely (SaO 2 < 75%) and recovers slowly (> 2 minutes); Infant is out of syynchrony with the ventilator - fighting the ventalator",
        "points": 2,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 3 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "+2 Û Any of the following: ˜ HR, RR, and/or BP are > 20% above baseline ˜ With care/stimuli infant desaturates severely (SaO 2 < 75%) and recovers slowly (> 2 minutes) ˜ Infant is out of syynchrony with the ventilator - fighting the ventalator"
       }
@@ -810,18 +881,21 @@
       {
        "label": "Less than 28 weeks",
        "points": 3,
+       "text": "Preterm correction (gestational / corrected age): option 1 scores 3 points.",
        "src": "sc-npass-site",
        "quote": "+3 if < 28 weeks Gestation / corrected age."
       },
       {
        "label": "28 to 31 weeks",
        "points": 2,
+       "text": "Preterm correction (gestational / corrected age): option 2 scores 2 points.",
        "src": "sc-npass-site",
        "quote": "+2 if 28 - 31 weeks gestation / corrected age."
       },
       {
        "label": "32 to 35 weeks",
        "points": 1,
+       "text": "Preterm correction (gestational / corrected age): option 3 scores 1 point.",
        "src": "sc-npass-site",
        "quote": "+1 if 32 - 35 weeks gestation / corrected age."
       }
@@ -861,6 +935,7 @@
    "purpose": "Depth of sedation; scored separately from pain.",
    "type": "sum",
    "negate": true,
+   "text": "N-PASS sedation score. Depth of sedation; scored separately from pain.",
    "src": "sc-npass-guidelines",
    "quote": "Sedation is scored from 0 ® -2 for each behavioral and physiological criteria, then summed and noted as a negative score (0 ® -10)",
    "items": [
@@ -871,18 +946,21 @@
       {
        "label": "No response to painful stimuli, e.g.: No cry with needle sticks; No reaction to ETT or nares suctioning; No response to care giving",
        "points": 2,
+       "text": "Crying / irritability: option 1 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "-2 Û No response to painful stimuli, e.g.: ˜ No cry with needle sticks ˜ No reaction to ETT or nares suctioning ˜ No response to care giving"
       },
       {
        "label": "Moans, sighs, or cries (audible or silent) minimally to painful stimuli, e.g. needle sticks, ETT or nares suctioning, care giving",
        "points": 1,
+       "text": "Crying / irritability: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "-1 Û Moans, sighs, or cries (audible or silent) minimally to painful stimuli, e.g. needle sticks, ETT or nares suctioning, care giving"
       },
       {
        "label": "Not irritable - appropriate crying; Cries briefly with normal stimuli; Easily consoled; Normal for gestational age",
        "points": 0,
+       "text": "Crying / irritability: option 3 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Not irritable  appropriate crying ˜ Cries briefly with normal stimuli ˜ Easily consoled ˜ Normal for gestational age"
       }
@@ -895,18 +973,21 @@
       {
        "label": "Does not arouse or react to any stimuli: Eyes continually shut or open; No spontaneous movement",
        "points": 2,
+       "text": "Behavior / state: option 1 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "-2 Û Does not arouse or react to any stimuli: ˜ Eyes continually shut or open ˜ No spontaneous movement"
       },
       {
        "label": "Little spontaneous movement, arouses briefly and/or minimally to any stimuli: Opens eyes briefly; Reacts to suctioning; Withdraws to pain",
        "points": 1,
+       "text": "Behavior / state: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "-1 Û Little spontaneous movement, arouses briefly and/or minimally to any stimuli: ˜ Opens eyes briefly ˜ Reacts to suctioning ˜ Withdraws to pain"
       },
       {
        "label": "Behavior and state are gestational age appropriate",
        "points": 0,
+       "text": "Behavior / state: option 3 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Behavior and state are gestational age appropriate"
       }
@@ -919,18 +1000,21 @@
       {
        "label": "Any of the following: Mouth is lax; Drooling; No facial expression at rest or with stimuli",
        "points": 2,
+       "text": "Facial expression: option 1 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "-2 Û Any of the following: ˜ Mouth is lax ˜ Drooling ˜ No facial expression at rest or with stimuli"
       },
       {
        "label": "Minimal facial expression with stimuli",
        "points": 1,
+       "text": "Facial expression: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "-1 Û Minimal facial expression with stimuli"
       },
       {
        "label": "Face is relaxed at rest but not lax - normal expression with stimuli",
        "points": 0,
+       "text": "Facial expression: option 3 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Face is relaxed at rest but not lax  normal expression with stimuli"
       }
@@ -943,18 +1027,21 @@
       {
        "label": "Any of the following: No palmar or planter grasp can be elicited; Flaccid tone",
        "points": 2,
+       "text": "Extremities / tone: option 1 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "-2 Û Any of the following: ˜ No palmar or planter grasp can be elicited ˜ Flaccid tone"
       },
       {
        "label": "Any of the following: Weak palmar or planter grasp can be elicited; Decreased tone",
        "points": 1,
+       "text": "Extremities / tone: option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "-1 Û Any of the following: ˜ Weak palmar or planter grasp can be elicited ˜ Decreased tone"
       },
       {
        "label": "Relaxed hands and feet - normal palmar or sole grasp elicited - appropriate tone for gestational age",
        "points": 0,
+       "text": "Extremities / tone: option 3 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Relaxed hands and feet  normal palmar or sole grasp elicited  appropriate tone for gestational age"
       }
@@ -967,18 +1054,21 @@
       {
        "label": "Any of the following: No variability in vital signs with stimuli; Hypoventilation; Apnea; Ventilated infant - no spontaneous respiratory effort",
        "points": 2,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 1 scores 2 points.",
        "src": "sc-npass-criteria",
        "quote": "-2 Û Any of the following: ˜ No variability in vital signs with stimuli ˜ Hypoventilation ˜ Apnea ˜ Ventilated infant  no spontaneous respiratory effort"
       },
       {
        "label": "Vital signs show little variability with stimuli - less than 10% from baseline",
        "points": 1,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 2 scores 1 point.",
        "src": "sc-npass-criteria",
        "quote": "-1 Û Vital signs show little variability with stimuli  less than 10% from baseline"
       },
       {
        "label": "Vital signs and/or oxygen saturations are within normal limits with normal variability - or normal for gestational age",
        "points": 0,
+       "text": "Vital signs (HR, BP, RR, SpO2): option 3 scores 0 points.",
        "src": "sc-npass-criteria",
        "quote": "0 Û Vital signs and/or oxygen saturations are within normal limits with normal variability  or normal for gestational age"
       }
@@ -1000,7 +1090,7 @@
      "quote": "“Light sedation” ® score of -5 to –2 as goal"
     },
     {
-     "text": "Deep sedation is not recommended without ventilatory support.",
+     "text": "Avoid aiming for deep sedation in a baby who is not ventilated.",
      "src": "sc-npass-guidelines",
      "quote": "Deep sedation is not recommended unless an infant is receiving ventilatory support, related to the high potential for apnea and hypoventilation"
     }
@@ -1011,6 +1101,7 @@
    "name": "Rodwell haematological scoring system (HSS) for neonatal sepsis",
    "purpose": "Early diagnosis of neonatal sepsis from the blood count and peripheral smear.",
    "type": "sum",
+   "text": "Rodwell haematological scoring system (HSS) for neonatal sepsis. Early diagnosis of neonatal sepsis from the blood count and peripheral smear.",
    "src": "sc-rodwell-makkar2013",
    "quote": "Minimum score that can be obtained is 0 and maximum score, 8.",
    "items": [
@@ -1021,6 +1112,7 @@
       {
        "label": "Abnormal",
        "points": 1,
+       "text": "Abnormal total leukocyte count: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1033,12 +1125,14 @@
       {
        "label": "Abnormal",
        "points": 1,
+       "text": "Abnormal total PMN (neutrophil) count: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       },
       {
        "label": "Abnormal, with no mature PMNs seen on smear",
        "points": 2,
+       "text": "Abnormal total PMN (neutrophil) count: option 2 scores 2 points.",
        "src": "sc-rodwell-makkar2013",
        "quote": "An abnormal total PMN count is assigned score of two instead of 1, if no mature polymorphs are seen on the peripheral smear to compensate for the low I:M ratio"
       }
@@ -1051,6 +1145,7 @@
       {
        "label": "Elevated",
        "points": 1,
+       "text": "Elevated immature PMN count: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1063,6 +1158,7 @@
       {
        "label": "Elevated",
        "points": 1,
+       "text": "Elevated immature to total (I:T) PMN ratio: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1075,6 +1171,7 @@
       {
        "label": "0.3 or more",
        "points": 1,
+       "text": "Immature to mature (I:M) PMN ratio 0.3 or more: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1087,6 +1184,7 @@
       {
        "label": "150,000/mm3 or less",
        "points": 1,
+       "text": "Platelet count 150,000/mm3 or less: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1099,6 +1197,7 @@
       {
        "label": "Present",
        "points": 1,
+       "text": "Pronounced degenerative or toxic changes in PMNs: option 1 scores 1 point.",
        "src": "sc-rodwell-makkar2013",
        "quote": "HSS assigns a score of 1 for each of seven findings significantly associated with sepsis: Abnormal total leukocyte count, abnormal total PMN count, elevated immature PMN count, elevated immature to total (I:T) PMN ratio, immature to mature (I:M) PMN ratio ≥0.3, platelet count ≤150,000/mm 3 , and pronounced degenerative or toxic changes in PMNs."
       }
@@ -1140,6 +1239,7 @@
    "name": "Children's Coma Score (Raimondi and Hirschauer, 1984)",
    "purpose": "Coma scoring for infants and toddlers (GCS variant with ocular response).",
    "type": "sum",
+   "text": "Children's Coma Score (Raimondi and Hirschauer, 1984). Coma scoring for infants and toddlers (GCS variant with ocular response).",
    "src": "sc-raimondi-jml2008",
    "quote": "Maximum CCS assignable is 11, and minimal 3.",
    "items": [
@@ -1150,24 +1250,28 @@
       {
        "label": "Pursuit",
        "points": 4,
+       "text": "Ocular response: option 1 scores 4 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Pursuit 4"
       },
       {
        "label": "Extra ocular muscles (EOM) intact, reactive pupils",
        "points": 3,
+       "text": "Ocular response: option 2 scores 3 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Extra ocular muscles (EOM) intact, reactive pupils 3"
       },
       {
        "label": "Fixed pupils or EOM impaired",
        "points": 2,
+       "text": "Ocular response: option 3 scores 2 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Fixed pupils or EOM impaired 2"
       },
       {
        "label": "Fixed pupils or EOM paralyzed",
        "points": 1,
+       "text": "Ocular response: option 4 scores 1 point.",
        "src": "sc-raimondi-jml2008",
        "quote": "Fixed pupils or EOM paralyzed 1"
       }
@@ -1180,18 +1284,21 @@
       {
        "label": "Cries",
        "points": 3,
+       "text": "Verbal response: option 1 scores 3 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Cries 3"
       },
       {
        "label": "Spontaneous respiration",
        "points": 2,
+       "text": "Verbal response: option 2 scores 2 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Spontaneous respiration 2"
       },
       {
        "label": "Apnea",
        "points": 1,
+       "text": "Verbal response: option 3 scores 1 point.",
        "src": "sc-raimondi-jml2008",
        "quote": "Apnea 1"
       }
@@ -1204,24 +1311,28 @@
       {
        "label": "Flexes and extends",
        "points": 4,
+       "text": "Motor response: option 1 scores 4 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Flexes and extends 4"
       },
       {
        "label": "Withdraws from painful stimuli",
        "points": 3,
+       "text": "Motor response: option 2 scores 3 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Withdraws from painful stimuli 3"
       },
       {
        "label": "Hypertonic",
        "points": 2,
+       "text": "Motor response: option 3 scores 2 points.",
        "src": "sc-raimondi-jml2008",
        "quote": "Hypertonic 2"
       },
       {
        "label": "Flaccid",
        "points": 1,
+       "text": "Motor response: option 4 scores 1 point.",
        "src": "sc-raimondi-jml2008",
        "quote": "Flaccid 1"
       }
@@ -1244,42 +1355,49 @@
    "name": "Ramsay sedation scale",
    "purpose": "Level of sedation (3 awake and 3 asleep levels). Derived in adult ICU patients; not validated in neonates.",
    "type": "single",
+   "text": "Ramsay sedation scale. Level of sedation (3 awake and 3 asleep levels). Derived in adult ICU patients; not validated in neonates.",
    "src": "sc-ramsay1974",
    "quote": "Sixlevelsofsedationwere formulated; threewiththepatientawakeandthreewiththepatientasleep.",
    "levels": [
     {
      "level": 1,
      "label": "Awake: anxious and agitated or restless or both",
+     "text": "Level 1 of this scale: Awake: anxious and agitated or restless or both.",
      "src": "sc-ramsay1974",
      "quote": "Awakelevelswere: 1,patientanxiousandagitatedorrestless or both;"
     },
     {
      "level": 2,
      "label": "Awake: co-operative, orientated and tranquil",
+     "text": "Level 2 of this scale: Awake: co-operative, orientated and tranquil.",
      "src": "sc-ramsay1974",
      "quote": "2,patientco-operative,orientated,andtranquil;"
     },
     {
      "level": 3,
      "label": "Awake: responds to commands only",
+     "text": "Level 3 of this scale: Awake: responds to commands only.",
      "src": "sc-ramsay1974",
      "quote": "3, patientrespondstocommandsonly."
     },
     {
      "level": 4,
      "label": "Asleep: brisk response to light glabellar tap or loud auditory stimulus",
+     "text": "Level 4 of this scale: Asleep: brisk response to light glabellar tap or loud auditory stimulus.",
      "src": "sc-ramsay1974",
      "quote": "auditorystimulus:Level4,a briskresponse;"
     },
     {
      "level": 5,
      "label": "Asleep: sluggish response to light glabellar tap or loud auditory stimulus",
+     "text": "Level 5 of this scale: Asleep: sluggish response to light glabellar tap or loud auditory stimulus.",
      "src": "sc-ramsay1974",
      "quote": "5,a sluggish response;"
     },
     {
      "level": 6,
      "label": "Asleep: no response to light glabellar tap or loud auditory stimulus",
+     "text": "Level 6 of this scale: Asleep: no response to light glabellar tap or loud auditory stimulus.",
      "src": "sc-ramsay1974",
      "quote": "and6,no response."
     }
@@ -1305,6 +1423,7 @@
    "name": "Therapeutic hypothermia eligibility (NICHD NRN criteria, as endorsed by AAP 2014)",
    "purpose": "Screen infants with suspected hypoxic-ischaemic encephalopathy for whole-body cooling.",
    "type": "criteria",
+   "text": "Therapeutic hypothermia eligibility (NICHD NRN criteria, as endorsed by AAP 2014). Screen infants with suspected hypoxic-ischaemic encephalopathy for whole-body cooling.",
    "src": "sc-aap2014-hypothermia",
    "quote": "Infants offered hypothermia should meet inclusion criteria outlined in published clinical trials (see Table 1).",
    "groups": [
@@ -1316,12 +1435,14 @@
       {
        "id": "ga",
        "label": "Gestational age 36 weeks or more",
+       "text": "Eligibility item: Gestational age 36 weeks or more.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "All infants with a gestational age ≥ 36 weeks will be screened for study entry"
       },
       {
        "id": "time",
        "label": "Can start cooling (randomise) by 6 hours of age",
+       "text": "Eligibility item: Can start cooling (randomise) by 6 hours of age.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Inability to randomize by 6 hours of age"
       }
@@ -1335,12 +1456,14 @@
       {
        "id": "b1",
        "label": "pH 7.0 or less, or base deficit 16 mEq/L or more, on cord or any postnatal sample within 1 hour of age",
+       "text": "Eligibility item: pH 7.0 or less, or base deficit 16 mEq/L or more, on cord or any postnatal sample within 1 hour of age.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "They have a pH ≤ 7.0 or a base deficit ≥ 16m mEq/ L on umbilical cord or any postnatal sample within 1 hour of age."
       },
       {
        "id": "b2",
        "label": "pH 7.01 to 7.15, base deficit 10 to 15.9 mEq/L, or no blood gas, AND an acute perinatal event AND either 10-minute Apgar 5 or less or assisted ventilation from birth for at least 10 minutes",
+       "text": "Eligibility item: pH 7.01 to 7.15, base deficit 10 to 15.9 mEq/L, or no blood gas, AND an acute perinatal event AND either 10-minute Apgar 5 or less or assisted ventilation from birth for at least 10 minutes.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "If, during this interval, they have a pH between 7.01 and 7.15, a base deficit is between 10 and 15.9 mEq/L, or a blood gas is not available, AND they have an acute perinatal event AND either a 10-minute Apgar score ≤ 5 or assisted ventilation initiated at birth and continued for at least 10 minutes."
       }
@@ -1351,42 +1474,49 @@
      "label": "C. Moderate or severe encephalopathy: 1 or more signs in at least 3 of these 6 categories",
      "rule": "min",
      "min": 3,
+     "text": "At least 3 of the listed signs in this group must be present.",
      "src": "sc-nichd-cooling-nct01192776",
      "quote": "For this study, encephalopathy is defined as the presence of 1 or more signs in 3 of the following 6 categories:",
      "items": [
       {
        "id": "consciousness",
        "label": "Level of consciousness: lethargy, stupor or coma",
+       "text": "Eligibility item: Level of consciousness: lethargy, stupor or coma.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Level of consciousness: lethargy, stupor or coma;"
       },
       {
        "id": "activity",
        "label": "Spontaneous activity: decreased, absent",
+       "text": "Eligibility item: Spontaneous activity: decreased, absent.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Spontaneous activity: decreased, absent;"
       },
       {
        "id": "posture",
        "label": "Posture: distal flexion, decerebrate",
+       "text": "Eligibility item: Posture: distal flexion, decerebrate.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Posture: distal flexion, decerebrate;"
       },
       {
        "id": "tone",
        "label": "Tone: hypotonia, flaccid or hypertonia, rigid",
+       "text": "Eligibility item: Tone: hypotonia, flaccid or hypertonia, rigid.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "tone: hypotonia, flaccid or hypertonia, rigid;"
       },
       {
        "id": "reflexes",
        "label": "Primitive reflexes: suck weak or absent; Moro incomplete or flaccid",
+       "text": "Eligibility item: Primitive reflexes: suck weak or absent; Moro incomplete or flaccid.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Primitive reflexes: a) suck, weak, absent; b) Moro, incomplete, flaccid;"
       },
       {
        "id": "autonomic",
        "label": "Autonomic: pupils constricted, unequal, skew deviation or non reactive; bradycardia or variable heart rate; periodic breathing or apnea",
+       "text": "Eligibility item: Autonomic: pupils constricted, unequal, skew deviation or non reactive; bradycardia or variable heart rate; periodic breathing or apnea.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Autonomic nervous system: a) pupils: constricted, unequal, skew deviation or non reactive to light; b) heart rate: bradycardia, variable heart rate or c) respiration: periodic breathing, apnea."
       }
@@ -1400,24 +1530,28 @@
       {
        "id": "no-anomaly",
        "label": "No major congenital abnormality",
+       "text": "Eligibility item: No major congenital abnormality.",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Major congenital abnormality"
       },
       {
        "id": "no-chromosomal",
        "label": "No major chromosomal abnormality (including trisomy 21)",
+       "text": "Eligibility item: No major chromosomal abnormality (including trisomy 21).",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Major chromosomal abnormality (including Trisomy 21)"
       },
       {
        "id": "no-iugr",
        "label": "Not severely growth restricted (birth weight above 1800 g)",
+       "text": "Eligibility item: Not severely growth restricted (birth weight above 1800 g).",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Severe growth restriction (≤ 1800gm birth weight)"
       },
       {
        "id": "not-moribund",
        "label": "Not moribund (further intensive treatment planned)",
+       "text": "Eligibility item: Not moribund (further intensive treatment planned).",
        "src": "sc-nichd-cooling-nct01192776",
        "quote": "Infant is moribund and will not receive any further aggressive treatment"
       }
@@ -1447,7 +1581,7 @@
      "quote": "Eligibility criteria include a pH of ≤7.0 or a base deficit of ≥16 mmol/L in a sample of umbilical cord blood or blood obtained during the first hour after birth, history of an acute perinatal event, a 10-minute Apgar score of <5, or assisted ventilation initiated at birth and continued for at least 10 minutes."
     },
     {
-     "text": "AAP 2014: moderate to severe encephalopathy on neurologic examination is essential; EEG or aEEG abnormality also needed if head cooling is used.",
+     "text": "AAP 2014: the baby must show moderate or severe encephalopathy on examination; with selective head cooling, the EEG or aEEG background must also be abnormal.",
      "src": "sc-aap2014-hypothermia",
      "quote": "In addition, a neurologic examination demonstrating moderate to severe encephalopathy is essential. If preferential head cooling is used, an abnormal background activity on either EEG or aEEG also is required."
     },

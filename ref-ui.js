@@ -87,12 +87,13 @@
         document.body.appendChild(ta); ta.select();
         var ok = document.execCommand("copy");
         document.body.removeChild(ta);
+        if (ok) hap("success");
         return !!ok;
       } catch (e) { return false; }
     }
     try {
       if (G.navigator && navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(); });
+        return navigator.clipboard.writeText(text).then(function () { hap("success"); return true; }, function () { return legacy(); });
       }
     } catch (e) {}
     return Promise.resolve(legacy());

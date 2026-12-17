@@ -106,6 +106,39 @@
     } catch (e) { return true; }
   }
 
+  // Zero-cost answer grounding check (owner decision 2026-12-09, ships ON).
+  // Kill-switch: ?freecheck=0 (persists) or localStorage smd_maik_freecheck="0"; ?freecheck=1 re-enables.
+  function freeCheckOn() {
+    try {
+      var q = location.search || "";
+      if (/[?&]freecheck=0\b/.test(q)) localStorage.setItem("smd_maik_freecheck", "0");
+      else if (/[?&]freecheck=1\b/.test(q)) localStorage.removeItem("smd_maik_freecheck");
+      return localStorage.getItem("smd_maik_freecheck") !== "0";
+    } catch (e) { return true; }
+  }
+  function maikFreeCheckText(items) {
+    if (!items || !items.length) return "";
+    var clean = [];
+    for (var i = 0; i < items.length; i++) {
+      var s = String(items[i] == null ? "" : items[i]).trim();
+      if (s) clean.push(s);
+    }
+    if (!clean.length) return "";
+    var shown = clean.length > 8 ? clean.slice(0, 8).join(", ") + " (+" + (clean.length - 8) + " more)" : clean.join(", ");
+    return "Not found in the cited references: " + shown + ". Check before use.";
+  }
+
+  // MaiK answer effort tiers (owner decision 2026-12-09, ships ON).
+  // Kill-switch: ?aitiers=0 (persists) or localStorage smd_maik_aitiers="0"; ?aitiers=1 re-enables.
+  function effortTiersOn() {
+    try {
+      var q = location.search || "";
+      if (/[?&]aitiers=0\b/.test(q)) localStorage.setItem("smd_maik_aitiers", "0");
+      else if (/[?&]aitiers=1\b/.test(q)) localStorage.removeItem("smd_maik_aitiers");
+      return localStorage.getItem("smd_maik_aitiers") !== "0";
+    } catch (e) { return true; }
+  }
+
   function flagged() { return true; }  // Classic UI removed — Advanced (by MaiK) is the only UI.
 
   /* WARD SYNC OPENS WARDSYNQ. One decision, for all three places the app offers it: the top
@@ -128,6 +161,9 @@
     try { return (localStorage.getItem("smd_opd_workplace") || "").indexOf("wardsynq:") === 0; } catch (e) { return false; }
   }
   function openWardSync() {
+    if (!wardsynqWorkplace()) {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("icu") && !SMD_LAZY_BOOT.loaded("icu")) SMD_LAZY_BOOT.load("icu").catch(function () {}); } catch (e) {}
+    }
     /* Every reference goes through `window.`, and the call uses the SAME reference the guard
      * tested. Checking window.WARD and then calling a bare WARD leans on it also being a global:
      * where it is not, the bare name throws, the catch below swallows it, and the button does
@@ -250,13 +286,13 @@
       if (setBody && !setBody.querySelector("[data-smd-adv]")) {
         var engineBody = swRow("reason", "Reasoning v2", "Live differential in the workflow", flag("smd_reason_v2", true)) +
           swRow("safety", "Organ-safety overlay", "Renal / hepatic / QT flags on antibiotic advice", flag("smd_safety_overlay", true)) +
-          '<div class="smd-nav-note">' + svg("flask", "smd-ico") + ' Experimental — for clinician review.</div>';
-        var aiBody = swRow("ai", "MaiK — Medical AI Knowledge", "Grounded clinical knowledge assistant", flag("smd_ai", true)) +
+          '<div class="smd-nav-note">' + svg("flask", "smd-ico") + ' Experimental: for clinician review.</div>';
+        var aiBody = swRow("ai", "MaiK: Medical AI Knowledge", "Grounded clinical knowledge assistant", flag("smd_ai", true)) +
           swRow("maikperf", "Show AI response time", "Prints MaiK first-token + full-answer time under each answer (diagnostics)", flag("smd_maik_perf", false)) +
           ((window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML)
             ? '<div class="smd-nav-row" style="display:block">' + SMD_MAIK_ENGINE.settingsHTML() + '</div>'
             : "") +
-          '<div class="smd-nav-note">AI advisory — clinician confirmation required.</div>';
+          '<div class="smd-nav-note">AI advisory: clinician confirmation required.</div>';
         var wardBody = swRow("ghis", "GHIS Ward Sync", "Live inpatient labs & radiology", flag("smd_ghis_ward", true)) +
           (window.SMD_IS_NATIVE ? swRow("autofetch", "Auto-fetch reports", "Keep a linked patient's labs/imaging fresh on launch & resume · GHIS login stored on THIS device only (Keychain/Keystore), per-patient consent · turn on/off per patient from the Ward Sync bar", flag("smd_autofetch", false)) : "") +
           '<button class="smd-nav-btn" data-open-ghis="1">' + svg("hospital", "smd-ico") + ' Open Ward Sync</button>' +
@@ -285,10 +321,10 @@
               '<button class="smd-nav-btn" id="otaInstall" style="display:none">' + svg("download", "smd-ico") + ' Download &amp; install</button>';
           }
         } catch (e) {}
-        var xaBody = '<div class="smd-nav-note">Private beta — unlock with an access code from the StewardMD team. One code activates one device.</div>' +
-          '<button class="smd-nav-btn' + (xaActive ? ' on' : '') + '" data-xa-open="fundx">' + (xaActive ? '🟢 FundX AI — enabled' : '🔬 FundX AI — enter access code') + '</button>' +
-          '<button class="smd-nav-btn' + (kxActive ? ' on' : '') + '" data-xa-open="kardiox">' + (kxActive ? '🟢 KardioX AI — enabled' : '🫀 KardioX AI — enter access code') + '</button>' +
-          '<button class="smd-nav-btn' + (txActive ? ' on' : '') + '" data-xa-open="thorex">' + (txActive ? '🟢 ThoreX AI — enabled' : '🫁 ThoreX AI — enter access code') + '</button>' +
+        var xaBody = '<div class="smd-nav-note">Private beta: unlock with an access code from the StewardMD team. One code activates one device.</div>' +
+          '<button class="smd-nav-btn' + (xaActive ? ' on' : '') + '" data-xa-open="fundx">' + (xaActive ? '🟢 FundX AI: enabled' : '🔬 FundX AI: enter access code') + '</button>' +
+          '<button class="smd-nav-btn' + (kxActive ? ' on' : '') + '" data-xa-open="kardiox">' + (kxActive ? '🟢 KardioX AI: enabled' : '🫀 KardioX AI: enter access code') + '</button>' +
+          '<button class="smd-nav-btn' + (txActive ? ' on' : '') + '" data-xa-open="thorex">' + (txActive ? '🟢 ThoreX AI: enabled' : '🫁 ThoreX AI: enter access code') + '</button>' +
           '<button class="smd-nav-btn' + (sxActive ? ' on' : '') + '" data-xa-open="sknx">' + (sxActive ? 'SknX AI: enabled' : 'SknX AI: enter access code') + '</button>';
         setBody.insertAdjacentHTML("beforeend",
           (otaBlk ? group("update", "Software Update", otaBlk, false) : "") +
@@ -322,7 +358,7 @@
                 // Turning the MASTER switch off also stops it working for every patient, but a
                 // patient's individual enable + saved device credential are left alone (so
                 // re-enabling here resumes exactly where they left off — no need to re-consent).
-                if (!nv) { try { toast("Auto-fetch off. Per-patient settings are kept — turn this back on to resume."); } catch (e) {} }
+                if (!nv) { try { toast("Auto-fetch off. Per-patient settings are kept: turn this back on to resume."); } catch (e) {} }
               }
               else if (k === "whisper") { localStorage.setItem("smd_whisper_clinical_dictation", nv ? "1" : "0"); }
               else if (k === "maikperf") { localStorage.setItem("smd_maik_perf", nv ? "1" : "0"); }
@@ -477,6 +513,8 @@
     interact: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
     // ── ICU-flagship line icons (PART 1). 24×24, currentColor, ~1.75 stroke; consistent with the above.
     heart: '<path d="M12 21s-7-4.5-9.3-8.9A5 5 0 0 1 12 6.2 5 5 0 0 1 21.3 12C19 16.5 12 21 12 21Z"/>',
+    // Code Blue mark (owner's logo, 2026-12-10): cross outline broken by an ECG trace ending in a square lead.
+    codeblue: '<path d="M3 10.5V9h6V3h6v6h6v1.5M21 13.5V15h-6v6H9v-6H3v-1.5"/><path d="M1.5 12H8l1.4-2.2 1.6 3.6L13 4l1.8 13 1.4-5H20"/><rect x="20" y="11" width="2.5" height="2" fill="currentColor"/>',
     pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
     hemo: '<path d="M3 12h3l1.6-3.5L11 16l2-4 1 2h4"/><path d="M12 20.5C9 18.6 4.5 15.3 3.3 11"/><path d="M20.7 11A5 5 0 0 0 12 7.4"/>',
     droplet: '<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/>',
@@ -591,7 +629,7 @@
     var apis = [
       window.ATLAS && window.ATLAS.close,
     window.DX && window.DX.close, window.ELYTE && window.ELYTE.close,
-      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close,
+      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close, window.ENDOLAB && window.ENDOLAB.close, window.ENDOREPORT && window.ENDOREPORT.close,
       window.MEDDB && window.MEDDB.close, window.SB && window.SB.closeRef,
       window.SB && window.SB.close, window.ABG && window.ABG.close,
       window.closeCalc, window.closeMyCases, window.closeSearch
@@ -658,7 +696,7 @@
       '<div class="smd-or">or</div>' +
       '<button type="button" class="reason-btn" id="smdReasonBtn">' +
         '<span class="rb-title">Generate Clinical Reasoning</span>' +
-        '<span class="rb-sub">Work through the full differential — including non-infective causes</span>' +
+        '<span class="rb-sub">Work through the full differential, including non-infective causes</span>' +
       '</button>' +
       '<div class="decision-legend">' +
         '<div class="dl-row"><span class="dl-dot dl-red"></span><span><b>Clinical Decision</b> · quick antibiotic answer: yes / no &amp; which agent</span></div>' +
@@ -708,7 +746,7 @@
         if (!b) return;
         var a = b.getAttribute("data-cs");
         try { console.log("[smd] case-share click:", a); } catch (x) {}
-        if (a === "share") { try { shareCase(); } catch (er) { try { console.error("[smd] shareCase err", er); } catch (z) {} toast("Share error — try again"); } }
+        if (a === "share") { try { shareCase(); } catch (er) { try { console.error("[smd] shareCase err", er); } catch (z) {} toast("Share error: try again"); } }
         else if (a === "pdf") { try { printCase(); } catch (er) {} }
       }, true);
     }
@@ -722,13 +760,13 @@
     var out = document.getElementById("outputArea");
     var t = out ? (out.innerText || out.textContent || "") : "";
     t = t.replace(/\n{3,}/g, "\n\n").trim();
-    return "StewardMD — Clinical decision\n\n" + t + "\n\nDecision support only — verify against clinical judgment & local protocol.";
+    return "StewardMD: Clinical decision\n\n" + t + "\n\nDecision support only: verify against clinical judgment & local protocol.";
   }
   function shareCase(out) {
     if (window.CASESHARE && CASESHARE.shareCurrent) { try { CASESHARE.shareCurrent(); return; } catch (e) {} }
     var txt = caseText();
-    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); return; } } catch (e) {}
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); toast("Case copied to clipboard"); return; } } catch (e) {}
+    try { if (navigator.share) { navigator.share({ title: "StewardMD: Clinical decision", text: txt }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Case copied to clipboard"); return; } } catch (e) {}
     toast("Sharing not supported here");
   }
   // Build the full differential (all DDs) from the reasoning engine for the current findings.
@@ -742,7 +780,7 @@
       if (!d) return "";
       function e(x) { return String(x == null ? "" : x).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); }
       function rows(a) { return (a || []).slice(0, 15).map(function (r, i) { return '<div style="display:flex;justify-content:space-between;gap:10px;font:500 12.5px/1.7 sans-serif;padding:1px 0"><span>' + (i + 1) + ". " + e(r.name) + '</span><span style="color:#64748B">' + (r.score != null ? r.score + "/100" : "") + "</span></div>"; }).join("") || '<div style="font-size:12px;color:#888">—</div>'; }
-      return '<div style="margin-top:18px;padding-top:12px;border-top:1px solid #E2E8F0"><div style="font:800 13px sans-serif;margin-bottom:6px">Full differential — infectious</div>' + rows(d.inf) + '<div style="font:800 13px sans-serif;margin:12px 0 6px">Non-infectious</div>' + rows(d.ni) + '<div style="font:500 10px sans-serif;color:#888;margin-top:8px">Reasoning differential (decision support) — not a confirmed diagnosis.</div></div>';
+      return '<div style="margin-top:18px;padding-top:12px;border-top:1px solid #E2E8F0"><div style="font:800 13px sans-serif;margin-bottom:6px">Full differential: infectious</div>' + rows(d.inf) + '<div style="font:800 13px sans-serif;margin:12px 0 6px">Non-infectious</div>' + rows(d.ni) + '<div style="font:500 10px sans-serif;color:#888;margin-top:8px">Reasoning differential (decision support), not a confirmed diagnosis.</div></div>';
     } catch (err) { return ""; }
   }
   function printCase() {
@@ -759,8 +797,8 @@
           var nbar = nclone.querySelector("#smdCaseShare"); if (nbar) nbar.remove();
           var nfrag = nclone.innerHTML;
           try { var ndh = caseDifferentialHTML(); if (ndh) nfrag += ndh; } catch (e) {}
-          window.SMD_NATIVE.saveHtmlFile(nfrag, "StewardMD — Clinical decision", "StewardMD-clinical-decision").catch(function () { toast("Save unavailable"); });
-        } catch (e) { window.SMD_NATIVE.exportPdf(caseText(), "StewardMD — Clinical decision").catch(function () { toast("Save unavailable"); }); }
+          window.SMD_NATIVE.saveHtmlFile(nfrag, "StewardMD: Clinical decision", "StewardMD-clinical-decision").catch(function () { toast("Save unavailable"); });
+        } catch (e) { window.SMD_NATIVE.exportPdf(caseText(), "StewardMD: Clinical decision").catch(function () { toast("Save unavailable"); }); }
         return;
       }
       var old = document.getElementById("smdPrintArea"); if (old) old.remove();
@@ -824,6 +862,7 @@
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.textContent = "Done";
+      closeBtn.setAttribute("data-act", "close"); // lets the back swipe close this screen
       closeBtn.style.cssText = "background:var(--panel,#fff);color:var(--ink,#17252b);border:1px solid var(--line,#dfe6e4);border-radius:12px;min-height:42px;padding:8px 20px;font:600 14px var(--sans,sans-serif);cursor:pointer;flex-shrink:0";
 
       function closeHub() {
@@ -1061,8 +1100,11 @@
     reasoning: function () { openDxChooser(); },
     search: function () { if (typeof openSearch === "function") openSearch(); else if (window.MEDDB) MEDDB.openList(); },
     cases: function () { if (typeof openMyCases === "function") openMyCases(); else toast("My Cases unavailable"); },
-    calculators: function () { if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
-    guidelines: function () { if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…"); },
+    calculators: function (opts) { if (opts && opts.id && window.MEDCALC && MEDCALC.open) MEDCALC.open(opts.id); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
+    guidelines: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…");
+    },
     drugs: function () { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else toast("Drugs database loading…"); },
     govschemes: function () { if (window.SMD_GOVSCHEMES) SMD_GOVSCHEMES.open(); },
     docs: function () { if (window.SMD_DOCS && SMD_DOCS.open) SMD_DOCS.open(); else toast("Documents loading…"); },
@@ -1126,6 +1168,13 @@
       modHold("TOKOS");
       if (window.TOKOS && TOKOS.open) TOKOS.open(); else toast("Tokós loading…");
     },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): same quiet no-op when its flag is off.
+    endolab: function () {
+      var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
+      if (!t || !homeToolEligible(t)) return;
+      modHold("ENDOLAB");
+      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("EndoVision loading…");
+    },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): same quiet no-op when its flag is off.
     // opts: PREP.open options from a nudge tap (plan, due reviews, a subject, friends); an open PrepNucleus reopens there.
     prep: function (opts) {
@@ -1143,13 +1192,15 @@
       modHold("NARKE");
       if (window.NARKE && NARKE.open) NARKE.open(); else toast("Anaesthetica loading…");
     },
-    // Kardia (Echo and ECG learning on the specialty engine), the same quiet no-op as Tokós/Narkē
-    // when its flag is off: the Home tile hides and every entry refuses silently.
+    // Old Kardia entry points redirect into KardiQ X; deep links and explicit tab opens keep working.
     kardia: function (opts) {
-      var t = HOME_TOOLS.filter(function (x) { return x.act === "kardia"; })[0];
-      if (!t || !homeToolEligible(t)) return;
-      modHold("KARDIA");
-      if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("Kardia loading…");
+      if (opts && (opts.deep || opts.tab)) {
+        modHold("KARDIA");
+        if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("KardiQ X loading…");
+        return;
+      }
+      if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) { ACT.kardiox(); return; }
+      ACT.kxlearn();
     },
     oncohome: function () { if (window.SMD_ONCOHOME && SMD_ONCOHOME.open) SMD_ONCOHOME.open(); else toast("ONCQIS loading…"); },
     oncotree: function () { if (window.SMD_ONCOTREE && SMD_ONCOTREE.open) SMD_ONCOTREE.open(); else toast("OncoTree loading…"); },
@@ -1187,7 +1238,7 @@
         tile("icu", "ICU &amp; Ward", "Critical care &amp; inpatients", "icu", true) +
         (queueOn ? tile("list", "OPD Queue", "Outpatient visits", "opd") : "") +
         tile("ward", "Ward Sync", "Labs &amp; imaging (GHIS)", "ward") +
-        tile("heart", "Code Blue", "Resuscitation timer and practice", "codeblue") +
+        tile("codeblue", "Code Blue", "Resuscitation timer and practice", "codeblue") +
         tile("heart", "FollowCare", "Post-discharge follow-up", "fc") +
         (wardsynqWorkplace()
           ? tile("receipt_long", "Hospital Billing", "OPD & IPD cashier & bills", "billing")
@@ -1253,7 +1304,10 @@
       if (window.SMD_RX && SMD_RX.openVerify) { try { SMD_RX.openVerify(); } catch (e) { toast("Verification unavailable"); } }
       else toast("Prescription pad loading…");
     },
-    syndromes: function () { if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…"); },
+    syndromes: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…");
+    },
     askai: function () { openAskAi(); },
     antibiogram: function () { if (window.ABG && ABG.open) ABG.open(); else toast("Antibiogram loading…"); },
     theme: function () { if (window.SB && SB.toggleTheme) SB.toggleTheme(); else document.body.classList.toggle("dark"); },
@@ -1312,6 +1366,10 @@
       // code-gated via SMD_XACCESS: PGLOG.open() checks smd_pglog itself and is a complete no-op
       // when off.
       if (window.PGLOG && PGLOG.open) PGLOG.open(); else toast("NMC Logbook loading…");
+    },
+    cme: function () {
+      // CME/CPD credit tracker (flag smd_cme, default OFF). CME.open() checks smd_cme itself.
+      if (window.CME && CME.open) CME.open(); else toast("CME tracker loading…");
     },
     surgx: function () {
       // SURGX (SURGˣ) — Surgical Intelligence. Like SknX/CliniX it is not code-gated via
@@ -1378,9 +1436,13 @@
       var r = String(route || "").toLowerCase().replace(/^\/+/, "").replace(/[/?#].*$/, "");
       var map = { criticallabs: "icu", patients: "icu", tasks: "icu", ward: "ward",
                   askai: "askai", drugs: "drugs", drugmenu: "drugmenu", calculators: "calculators",
-                  antibiogram: "antibiogram", home: "home",
+                  antibiogram: "antibiogram", home: "home", colleagues: "kxinbox",
                   // PrepNucleus widget, Live Activity and reminder taps; ACT.prep keeps the smd_prep flag.
                   prep: "prep" };
+      if (r === "digest") {
+        try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.openSheet) SMD_DIGEST_UI.openSheet(opts); } catch (e) {}
+        return;
+      }
       // The "Before you delete us" Home Screen quick action lands here. It is not an ACT overlay,
       // so it is handled before the ACT lookup. SMD_openFeedback is referenced across the app but
       // defined nowhere, so this mirrors the sidebar's three-step chain (sidebar-redesign.js
@@ -1397,9 +1459,14 @@
         return;
       }
       var key = map[r] || (ACT[r] ? r : null);
-      if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
-      // PrepNucleus and Kardia take link opts (a shared id / a stable deep link); every other entry opens as before.
-      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia") ACT[key](opts); else ACT[key](); } catch (e) {} }
+      // "home" (widget, Control Center): step back out of every open screen with the app's own back, the same as
+      // swiping back. closeAllModules was called here but is defined nowhere, so this route used to do nothing.
+      if (key === "home") {
+        try { var sb = window.SMD_SWIPE_BACK; for (var gb = 0; sb && sb.goBack && gb < 8; gb++) { if (!sb.goBack()) break; } } catch (e) {}
+        return;
+      }
+      // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
+      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
   } catch (e) {}
   // --- Resume where you left off. iOS suspends a backgrounded app and, under memory pressure,
@@ -1659,8 +1726,10 @@
       ".smd-sba-pic{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#0F766E}",
       ".smd-sba-ph{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px}",
       ".smd-sba-info{flex:1;min-width:0}",
-      ".smd-sba-name{font-weight:700;font-size:14px;color:var(--ink,#14202b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".smd-sba-email{font-size:12px;color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".smd-sba-name{font-weight:700;font-size:14px;line-height:1.3;color:var(--ink,#14202b);overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}",
+      ".smd-sba-email{font-size:12px;line-height:1.35;color:var(--slate-soft,#5a7184);overflow-wrap:anywhere}",
+      ".smd-sba-hosp{overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}",
+      ".smd-sba-chev{flex:0 0 auto;width:16px;height:16px;margin-left:2px;color:var(--slate-soft,#5a7184);opacity:.7}",
       ".smd-sba-prov{font-size:10.5px;color:#0F766E;font-weight:600;margin-top:1px}",
       ".smd-sba-btn{flex:0 0 auto;border:1px solid var(--line,#d7dee3);background:var(--panel,#fff);color:#0F766E;font-weight:600;font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer}",
       ".smd-sba-btn:active{transform:scale(.96)}",
@@ -1699,7 +1768,7 @@
       ".hv-pf-v.unset{font-weight:500;color:var(--hmut,#64748b)}",
       ".hv-pf-edit{flex:0 0 auto;border:0;background:none;color:var(--hp,#0F766E);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:6px 2px 6px 6px;min-height:34px}",
       ".hv-pf-in{flex:1;min-width:0;border:1px solid var(--hp,#0F766E);border-radius:8px;padding:8px 10px;font:500 14px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a)}",
-      ".hv-pf-in:focus{outline:none;box-shadow:0 0 0 3px var(--hps,rgba(15,118,110,.14))}",
+      ".hv-pf-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--hink,#0f172a) 36%,var(--hbd,#e2e8f0))}",
       ".hv-pf-ok{flex:0 0 auto;border:0;border-radius:8px;background:var(--hp,#0F766E);color:#fff;font:600 12.5px var(--hfont,system-ui);padding:9px 12px;cursor:pointer}",
       ".hv-pf-cancel{flex:0 0 auto;border:0;background:none;color:var(--hmut,#64748b);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:9px 4px}",
       // The ID block: monospaced, generously tracked, sized to be read out loud over a phone.
@@ -1876,10 +1945,7 @@
       "body.ui-v2 .db-comp-name{font:700 15px/1.3 var(--sans)!important;color:var(--ink)!important}body.ui-v2 .db-comp-sub{font:500 12.5px var(--sans)!important;color:var(--slate-soft)!important;margin-top:3px}",
       "body.ui-v2 .db-gen{font:800 22px/1.2 var(--sans)!important;color:var(--ink)!important;letter-spacing:-.01em}",
       "body.ui-v2 .db-chip{border-radius:999px!important;background:var(--teal-soft)!important;color:var(--teal)!important;font:700 11.5px var(--sans)!important;padding:5px 11px!important}",
-      "body.ui-v2 .db-drawer{background:var(--panel)!important;border-left:1px solid var(--line)!important;border-radius:18px 0 0 18px!important}",
-      "body.ui-v2 .db-brand{border-radius:14px!important;border:1px solid var(--line)!important;background:var(--panel)!important;padding:13px 14px!important;margin-bottom:10px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}",
-      "body.ui-v2 .db-brand-name{font:700 14.5px var(--sans)!important;color:var(--ink)!important}body.ui-v2 .db-brand-mfr{font:500 12px var(--sans)!important;color:var(--slate-soft)!important}body.ui-v2 .db-brand-price{font:800 15px var(--sans)!important;color:var(--teal)!important}",
-      "body.ui-v2 .db-tier,body.ui-v2 .db-sort{border-radius:999px!important;border:1px solid var(--line)!important;font:600 12px var(--sans)!important;padding:6px 12px!important}body.ui-v2 .db-tier.on,body.ui-v2 .db-sort.on{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}",
+      "body.ui-v2 .db-drawer{background:var(--panel)!important;border-left:1px solid var(--line)!important}",
       /* ---- Calculators (mc-*) v3 polish ---- */
       "body.ui-v2 #mcOverlay,body.ui-v2 .mc-overlay{font-family:var(--sans)!important;background:var(--paper)!important}",
       "body.ui-v2 .mc-top{background:var(--panel)!important;border-bottom:1px solid var(--line)!important}",
@@ -2026,7 +2092,7 @@
       '</header>' +
       '<main class="v3-main"><div class="v3-stack">' +
         '<div class="v4-greet"><div class="ey">' + dateV4() + '</div><div class="hi">' + greetLineV4() + '</div><div class="q">What would you like to do?</div></div>' +
-        '<section class="v4-hero" data-act="about" role="button" tabindex="0" aria-label="About & Acknowledgements" style="cursor:pointer"><div class="v4-hero-bd"><div class="v4-hero-tt">Steward<span class="v3-md">MD</span></div><span class="v4-hero-tag">Clinical decision support</span><p class="v4-hero-p">Evidence-based decisions at the point of care — antimicrobials, differentials, ICU &amp; more.</p></div><div class="v4-hero-logo"><img src="/logo.png" alt="StewardMD"></div></section>' +
+        '<section class="v4-hero" data-act="about" role="button" tabindex="0" aria-label="About & Acknowledgements" style="cursor:pointer"><div class="v4-hero-bd"><div class="v4-hero-tt">Steward<span class="v3-md">MD</span></div><span class="v4-hero-tag">Clinical decision support</span><p class="v4-hero-p">Evidence-based decisions at the point of care: antimicrobials, differentials, ICU &amp; more.</p></div><div class="v4-hero-logo"><img src="/logo.png" alt="StewardMD"></div></section>' +
         '<div class="v4-qrow">' +
           '<button class="v4-qc" data-act="syndromes" aria-label="Syndromes">' + svg("syndromes") + '<span>Syndromes</span></button>' +
           '<button class="v4-qc" data-act="hospital" aria-label="Hospital: OPD, ICU, Ward, FollowCare">' + svg("hospital") + '<span>Hospital</span></button>' +
@@ -2165,14 +2231,6 @@
       return earlyAccessTier();
     } catch (e) { return false; }
   }
-  // Kardia (kardia.js on the specialty engine): ON for everyone (owner 2026-10-26). kardia-flags.js loads only when
-  // Kardia opens, so this fallback must match its default: on unless ?kardia=0 or localStorage smd_kardia = "0".
-  function kardiaOn() {
-    try {
-      if (window.SMD_KARDIA_FLAGS && SMD_KARDIA_FLAGS.bool) return !!SMD_KARDIA_FLAGS.bool("smd_kardia");
-    } catch (e) {}
-    try { var q = (location.search.match(/[?&]kardia=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardia") !== "0"; } catch (e) { return true; }
-  }
   // ---- Home "Clinical tools" registry (data-driven so users can customise the grid) ----------
   // eligible(): flag/entitlement gate — a locked/off tool never shows and never appears in Customize.
   // defOn: shown by default; users show/hide via the "Add Tool" -> Customize sheet (saved on device,
@@ -2194,21 +2252,18 @@
   var HOME_TOOLS = [
     { act: "retinalscan", ic: "visibility", tt: "FundX AI", sub: "AI reads a retina photo", feat: true, beta: true, anim: "eye",
       eligible: function () { return expTileOn("smd_fundx", "fundx", null); } },
-    // Kardia (WP8) replaces the KardiQ X tile while smd_kardia is on; with the flag off the
-    // KardiQ X tile reads exactly as before (kardiaOn() is false, so this changes nothing).
-    { act: "kardia", ic: "cardiology", tt: "Kardia", sub: "Learn echo and ECG", feat: true,
-      eligible: function () { return kardiaOn(); } },
-    { act: "kardiox", ic: "cardiology", tt: "KardiQ X AI", sub: "AI reads an ECG", feat: true, beta: true, anim: "ecg",
-      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX") && !kardiaOn(); } },
+    // One KardiQ X tile on Home (owner 2026-12-09): Kardia learning (echo lessons, cases, ProbeLab, AngioLAB,
+    // MCQs) lives inside KardiQ X Learn, so there is no separate Kardia Home tile.
+    { act: "kardiox", ic: "cardiology", tt: "KardiQ X", sub: "AI ECG, echo, cases & labs", feat: true, beta: true, anim: "ecg",
+      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX"); } },
     { act: "thorex", ic: "pulmonology", tt: "ThoreX AI", sub: "AI reads a chest X-ray", feat: true, beta: true, anim: "cxr",
       eligible: function () { return expTileOn("smd_thorex", "thorex", "THOREX"); } },
     { act: "sknx", ic: "dermatology", tt: "SknX AI", sub: "AI checks a skin lesion", feat: true, beta: true, anim: "derm",
       eligible: function () { return expTileOn("smd_sknx", "sknx", "SKNX"); } },
-    // Learn ECG (KardiQ X atlas + quiz, no AI). Open to every user without the AI access code (audit
-    // finding 11, owner decision 2026-09-26). eligible() reads the kill switch directly because
-    // home.js loads before kardiox-flags.js: ?kxlearn=0 or localStorage smd_kardiox_learn=0 hides it.
-    { act: "kxlearn", ic: "ecg_heart", tt: "Learn ECG", sub: "Read ECGs, then quiz",
-      eligible: function () { try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
+    // KardiQ X Learn (ECG atlas, echo lessons, cases, ProbeLab/AngioLAB, MCQs; no AI). Open to every user
+    // without the AI access code. Hidden when the AI-enabled KardiQ X tile above is visible.
+    { act: "kxlearn", ic: "cardiology", tt: "KardiQ X", sub: "ECG, echo, cases & labs", feat: true,
+      eligible: function () { if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) return false; try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
     { act: "clinix", ic: "school", anim: "clinix", tt: "CliniX", sub: "Exam skills, step by step", feat: true,
       eligible: function () { try { if (window.CLINIX && CLINIX.isOn) return CLINIX.isOn(); var q = (location.search.match(/[?&]clinix=([^&]+)/) || [])[1]; return q != null ? (q === "1" || q === "on" || q === "true") : (localStorage.getItem("smd_clinix") !== "0"); } catch (e) { return true; } } },
     // SURGX (SURGˣ) — Surgical Intelligence. eligible() reads localStorage DIRECTLY rather than
@@ -2221,6 +2276,8 @@
     // does not exist yet at tile-render time. Same fallback pattern as SURGX/ThoreX/CliniX above.
     { act: "pglog", ic: "history_edu", tt: "NMC eLOGBook", sub: "Log cases, get them signed", feat: true,
       eligible: pglogOn },
+    { act: "cme", ic: "verified_user", tt: "CME Credits", sub: "Log CPD hours for renewal", feat: true,
+      eligible: cmeOn },
     { act: "followcare", ic: "health_and_safety", tt: "FollowCare", sub: "Follow up after discharge",
       eligible: function () { try { var q = (location.search.match(/[?&]fc=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); if (window.FollowCare && FollowCare.enabled) return FollowCare.enabled(); if (window.SMD_FOLLOWCARE_FLAGS && SMD_FOLLOWCARE_FLAGS.on) return SMD_FOLLOWCARE_FLAGS.on(); return localStorage.getItem("smd_followcare") !== "0"; } catch (e) { return true; } } },
     { act: "maitri", ic: "support_agent", tt: "MAiTRI", sub: "Recovery help for patients", feat: true, anim: "maitri",
@@ -2266,6 +2323,11 @@
     // obstetrician approves each case in the Review Desk.
     { act: "tokos", ic: "monitor_heart", tt: "Tokós", sub: "Learn O&G and CTG",
       eligible: function () { try { var q = (location.search.match(/[?&]tokos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_tokos") !== "0"; } catch (e) { return true; } } },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
+    // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
+    // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
+    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
+      eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
     { act: "prep", ic: "quiz", anim: "prep", tt: "PrepNucleus", sub: "NEET-PG and exam questions",
@@ -2305,12 +2367,12 @@
     { act: "syndromes", ic: "coronavirus", tt: "Syndromes", sub: "Which antibiotic to start", defOn: false },
     { act: "antibiogram", ic: "biotech", tt: "Antibiogram", sub: "Your local resistance", defOn: false },
   ];
-  // Big learning and imaging modules open behind the hearts loader so their first load is hidden. Bedside tools stay instant.
+  // Big learning and imaging modules open behind a loader that fits each one (smd-loader.js) so their first load is hidden. Bedside tools stay instant.
   function modHold(name) {
     try {
       var m = window[name];
       if (!window.SMD_LOADER || !m || !m.open || (m.isOpen && m.isOpen())) return;
-      SMD_LOADER.hold(2400, function () { var t = window[name]; if (t && t.close) t.close(); }, function () { var t = window[name]; return !!(t && t.isOpen && t.isOpen()); });
+      SMD_LOADER.hold(2400, function () { var t = window[name]; if (t && t.close) t.close(); }, function () { var t = window[name]; return !!(t && t.isOpen && t.isOpen()); }, name);
     } catch (e) {}
   }
   function homeToolByAct(a) {
@@ -2336,6 +2398,18 @@
     return out;
   }
   // Universal search reads the same registry the home grid renders, filtered by eligibility.
+  /* Onboarding v2 (owner 2026-12-04): pin the tool for the doctor's chosen job as the FIRST Home tile. It is an ordinary
+   * pin: shown via smd_home_tools, first in smd_home_tools_order, so the user hides it from All tools or drags it away
+   * exactly like any other tile. Skipped when the tool is not eligible or is locked for the role. -> true if pinned. */
+  window.SMD_HOME_PIN = function (act) {
+    var t = homeToolByAct(act); if (!t || !homeToolEligible(t) || roleLocked(t.act)) return false;
+    var p = homeToolPrefsForWrite(); p[t.act] = true;
+    try { localStorage.setItem("smd_home_tools", JSON.stringify(p)); } catch (e) { return false; }
+    var order = orderedHomeTools().map(function (x) { return x.act; }).filter(function (x) { return x !== t.act; });
+    order.unshift(t.act); setToolOrder(order);
+    try { var g = document.getElementById("rnavToolsGrid"); if (g) g.innerHTML = renderHomeToolsGrid(); } catch (e) {}
+    return true;
+  };
   window.SMD_HOME_TOOLS = function () { return HOME_TOOLS.filter(function (t) { return homeToolEligible(t) && !roleLocked(t.act); }).map(function (t) { return { act: t.act, tt: t.tt, sub: t.sub || "", ic: t.ic || "" }; }); };
   // Drops `dragEl` into `container` (list or 2D grid) at whichever slot the pointer is over, on
   // every move, and persists the resulting order on release. Shared by the Customize-tools sheet
@@ -2400,16 +2474,24 @@
     var pending=null;
     function clearPress(){clearTimeout(_pressT);_pressT=null;pending=null;}
     root.addEventListener("contextmenu",function(e){if(e.target.closest("#rnavToolsGrid"))e.preventDefault();});
-    root.addEventListener("touchmove",function(e){if(_dragActive&&e.cancelable)e.preventDefault();},{passive:false});
+    /* FASTUP (smd_fastup / smd_fastup_touch): this non-passive touchmove sat on the whole document, so iOS waited on JS
+       before every scroll (vault/modules/Premium Motion.md). With the flag on it is attached at pointerdown on a reorder
+       tile or handle only, and taken off when that touch ends with no drag running. */
+    var _touchLazy=false;try{_touchLazy=!!(window.SMD_FASTUP&&SMD_FASTUP.on("touch"));}catch(e){}
+    var _moveArmed=false;
+    function blockMove(e){if(_dragActive&&e.cancelable)e.preventDefault();}
+    function armMove(on){if(!_touchLazy||on===_moveArmed)return;if(!on&&_dragActive)return;_moveArmed=on;if(on)root.addEventListener("touchmove",blockMove,{passive:false});else root.removeEventListener("touchmove",blockMove,{passive:false});}
+    if(!_touchLazy)root.addEventListener("touchmove",blockMove,{passive:false});
+    else{var _disarm=function(){setTimeout(function(){armMove(false);},0);};root.addEventListener("touchend",_disarm,{passive:true});root.addEventListener("touchcancel",_disarm,{passive:true});}
     root.addEventListener("pointermove",function(e){if(pending&&e.pointerId===pending.id&&Math.hypot(e.clientX-pending.x,e.clientY-pending.y)>9)clearPress();},{passive:true});
     root.addEventListener("pointerup",clearPress);root.addEventListener("pointercancel",clearPress);window.addEventListener("blur",clearPress);
     root.addEventListener("pointerdown",function(e){
       if(e.isPrimary===false){clearPress();if(_dragCancel)_dragCancel();return;}if(e.button>0)return;
       var handle=e.target.closest(".hv-drag"),row=handle&&handle.closest(".hv-tool-tog");
-      if(row){e.preventDefault();return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
+      if(row){e.preventDefault();armMove(true);return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
       var tile=e.target.closest("#rnavToolsGrid .rnav-tile:not(.addtool):not([data-reorder-ghost])"),grid=tile&&tile.parentElement;
-      if(!grid)return;clearPress();
-      function start(){clearPress();homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
+      if(!grid)return;clearPress();armMove(true);
+      function start(){clearPress();if(!_reorderMode){try{window.SMD_HAPTICS&&SMD_HAPTICS.medium();}catch(x){}}homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
       if(_reorderMode){e.preventDefault();start();return;}
       pending={id:e.pointerId,x:e.clientX,y:e.clientY};_pressT=setTimeout(start,450);
     });
@@ -2984,15 +3066,15 @@
         '<button class="v3-avatar" data-act="more" aria-label="Account">G</button>' +
       '</header>' +
       '<main class="v3-main"><div class="v3-stack">' +
-        '<section class="v3-card v3-hero"><div style="flex:1;min-width:0"><h1 class="v3-h-hero">Steward<span class="v3-md">MD</span></h1><span class="v3-tag">Clinical decision support for doctors</span><p>StewardMD is a clinical decision-support platform for doctors — structured case review, clinical workflow and decision support.</p></div><div class="v3-shield" style="background:none;box-shadow:none"><img src="/logo.png" alt="StewardMD logo" style="width:62px;height:62px;object-fit:contain"></div></section>' +
+        '<section class="v3-card v3-hero"><div style="flex:1;min-width:0"><h1 class="v3-h-hero">Steward<span class="v3-md">MD</span></h1><span class="v3-tag">Clinical decision support for doctors</span><p>StewardMD is a clinical decision-support platform for doctors: structured case review, clinical workflow and decision support.</p></div><div class="v3-shield" style="background:none;box-shadow:none"><img src="/logo.png" alt="StewardMD logo" style="width:62px;height:62px;object-fit:contain"></div></section>' +
         '<div class="v3-qrow">' +
           '<button class="v3-qc" data-act="more">' + svg("user") + '<span>Account</span></button>' +
           '<button class="v3-qc" data-act="search">' + svg("search") + '<span>Search</span></button>' +
           '<button class="v3-qc" data-act="icu">' + svg("icu") + '<span>ICU</span></button>' +
           '<button class="v3-qc" data-act="theme">' + svg("sun") + '<span>Theme</span></button>' +
         '</div>' +
-        '<button class="v3-primary" data-act="startcase"><div class="ic">' + svg("stcase") + '</div><div style="flex:1;min-width:0"><div class="tt">Start a Case</div><div class="sub">New clinical decision — choose Simple or Advanced</div></div><div class="arr">' + svg("arrow") + '</div></button>' +
-        '<button class="v3-secondary" data-act="reasoning"><div class="ic">' + svg("reasoning") + '</div><div style="flex:1;min-width:0"><div class="tt">Dx My Patient</div><div class="sub">Reason through your patient — live differential, confidence &amp; next steps</div></div><div class="arr">' + svg("chev") + '</div></button>' +
+        '<button class="v3-primary" data-act="startcase"><div class="ic">' + svg("stcase") + '</div><div style="flex:1;min-width:0"><div class="tt">Start a Case</div><div class="sub">New clinical decision: choose Simple or Advanced</div></div><div class="arr">' + svg("arrow") + '</div></button>' +
+        '<button class="v3-secondary" data-act="reasoning"><div class="ic">' + svg("reasoning") + '</div><div style="flex:1;min-width:0"><div class="tt">Dx My Patient</div><div class="sub">Reason through your patient: live differential, confidence &amp; next steps</div></div><div class="arr">' + svg("chev") + '</div></button>' +
         '<div class="v3-sec-label">Quick access</div>' +
         '<div class="v3-grid">' +
           '<button class="v3-tile" data-act="cases"><div class="ic">' + svg("folder") + '</div><div style="min-width:0"><div class="tt">My Cases</div><div class="sub">Saved assessments</div></div></button>' +
@@ -3126,7 +3208,15 @@
       var els = h.querySelectorAll(".ai-anim, .ai-clinix-img, .tx-tile-lungs, .ai-live, .ai-brandmark");
       for (var i = 0; i < els.length; i++) if (!_aiSeen.has(els[i])) { _aiSeen.add(els[i]); _aiIO.observe(els[i]); }
     }
-    function scheduleFab() { if (_fabRaf) return; _fabRaf = requestAnimationFrame(function () { _fabRaf = 0; if (_fabScrolling) return; try { refreshTileAnim(); } catch (e) {} if (fab && fab.isConnected) refreshFab(); }); }
+    /* FASTUP 2.x (smd_fastup / smd_fastup_home): boot fires dozens of transitionend/animationend events; each
+     * used to cost a forced style + layout pass here (getComputedStyle + elementFromPoint). With the flag on a burst
+     * of events collapses into one check 150 ms after the last one. */
+    var _fabQuiet = (function () { try { return !!(window.SMD_FASTUP && SMD_FASTUP.on("home")); } catch (e) { return false; } })(), _fabQT = 0;
+    function scheduleFab(e) {
+      if (_fabQuiet && e && (e.type === "transitionend" || e.type === "animationend")) { clearTimeout(_fabQT); _fabQT = setTimeout(scheduleFabNow, 150); return; }
+      scheduleFabNow();
+    }
+    function scheduleFabNow() { if (_fabRaf) return; _fabRaf = requestAnimationFrame(function () { _fabRaf = 0; if (_fabScrolling) return; try { refreshTileAnim(); } catch (e) {} if (fab && fab.isConnected) refreshFab(); }); }
     ["click", "hashchange", "transitionend", "animationend"].forEach(function (ev) { window.addEventListener(ev, scheduleFab, true); });
     document.addEventListener("visibilitychange", scheduleFab, true);
     // Capture-phase catches scrolls on inner scroll containers too (ICU, Ward Sync, drawers).
@@ -3188,7 +3278,7 @@
         // Past the threshold: leave the transform at its dragged offset and let dialog-motion.js's
         // Motion-driven close (.hv-sheet is in its SEL) carry it the rest of the way down — one
         // continuous slide, not a snap back to open followed by a separate close animation.
-        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) closeSheet(); else sh.style.transform = ""; }
+        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} closeSheet(); } else sh.style.transform = ""; }
         sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
       })(s);
       try { injectCSS(); } catch (e) {}
@@ -3297,6 +3387,14 @@
       return localStorage.getItem("smd_pglog") !== "0";
     } catch (e) { return true; }
   }
+  function cmeOn() {
+    try {
+      if (window.SMD_CME_FLAGS && SMD_CME_FLAGS.bool) return SMD_CME_FLAGS.bool("smd_cme");
+      var q = (location.search.match(/[?&]cme=([^&]+)/) || [])[1];
+      if (q != null) return (q === "1" || q === "on" || q === "true");
+      return localStorage.getItem("smd_cme") === "1";
+    } catch (e) { return false; }
+  }
   // One flag check for every Govt Schemes entry point (HOME_TOOLS tile, Hospital hub, More sheet).
   function oncqisOn() { try { if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.bool) return SMD_QUEUE_FLAGS.bool("smd_onco_home"); return localStorage.getItem("smd_onco_home") !== "0"; } catch (e) { return true; } }
   function govschemesOn() { return !!(window.SMD_GOVSCHEMES_FLAGS && SMD_GOVSCHEMES_FLAGS.bool("smd_govt_schemes")); }
@@ -3357,6 +3455,7 @@
       // the flag object does not exist yet when this sheet is built. Flag off = the row is absent,
       // not a row that opens nothing.
       (pglogOn() ? mi("book", "NMC eLOGBook", "Digital Residency Logbook &amp; Competency Portfolio Powered by AI", "pglog") : "") +
+      (cmeOn() ? mi("award", "CME Credits", "Track CPD hours for State Medical Council renewal", "cme") : "") +
       // AgentConnect: unified onboarding hub for doctor EMR login, IT protocol feeds, and WardSynq hospital ID.
       ((window.SMD_CONNECT_AGENT_BOOT && window.SMD_CONNECT_AGENT_BOOT.enabled)
         ? mi("hub", "AgentConnect", "Connect your hospital's EMR", "agentconnect")
@@ -3458,7 +3557,7 @@
       document.getElementById("aiUsageBody").innerHTML =
         '<div class="ai-usage-err"><div>Your usage could not be loaded.</div>' +
         '<button id="aiuRetry" type="button" class="aiu-retry">Try again</button>' +
-        '<div class="ai-usage-note" style="text-align:center">Your AI features are unaffected — this screen only reports usage.</div></div>';
+        '<div class="ai-usage-note" style="text-align:center">Your AI features are unaffected: this screen only reports usage.</div></div>';
       var rt = document.getElementById("aiuRetry"); if (rt) rt.onclick = aiuLoad;   // retry in place, no reopen
     }
     tokP.then(function (t) {
@@ -3912,7 +4011,7 @@
         '<div class="hv-acct-name">Guest mode</div>' +
         '<div class="hv-acct-email">Cases stay on this device only</div>' +
         '<button class="hv-acct-btn" data-acct="signin" type="button">Sign in to save your cases</button>' +
-        '<div class="hv-acct-note">Sign in with Google or Apple to sync your cases across devices, keep them safe, and share by code. Your current cases move with you. Signing in also issues your StewardMD ID — the ID colleagues add you to a unit by.</div>' +
+        '<div class="hv-acct-note">Sign in with Google or Apple to sync your cases across devices, keep them safe, and share by code. Your current cases move with you. Signing in also issues your StewardMD ID: the ID colleagues add you to a unit by.</div>' +
         '<button data-acct="erase" type="button" ' + dangerBtn.replace("margin-top:10px", "margin-top:12px") + '>Erase all data on this device</button></div>');
       var gs = sheetEl();
       var gsi = gs.querySelector('[data-acct="signin"]');
@@ -3968,6 +4067,7 @@
         row("Hospital / college", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
         row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
         row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+        (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
         row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
         row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         row("Phone", "phone", { value: "", placeholder: "Loading…", edit: false }) +
@@ -4049,6 +4149,7 @@
           row("Hospital", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
           row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
           row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+          (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
           row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
           row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         '</div>' +
@@ -4058,6 +4159,11 @@
           nav("subscription", "hub-t-amber", "award", "Subscription", "Plans &amp; billing", isPro ? "Pro" : "Free") +
           nav("aiusage", "hub-t-indigo", "trend", "AI usage", "MaiK tokens, today’s spend", null) +
         '</div>' +
+
+        (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() ?
+          '<div class="hv-pf-sec">Invite colleagues</div>' +
+          '<div class="hv-pf-card" id="pfReferralCard"></div>' +
+          '<p class="hv-pf-note">Colleagues who verify their mobile number and medical registration with your code give you both 30 days of Pro.</p>' : "") +
 
         (window.SMD_APPLOCK ?
           '<div class="hv-pf-sec">Security</div>' +
@@ -4103,6 +4209,7 @@
     if (!profileHubOn()) acctFillVerified(s);   // the hub shows status in its own row, once
     acctFillProfessional(s);
     if (profileHubOn()) acctWireHub(s);
+    try { if (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() && SMD_REFERRAL.mountProfileCard) SMD_REFERRAL.mountProfileCard(s); } catch (e) {}
   }
   // The hub's call to action: only when BOTH answers are in and neither is verified.
   function hubCta(root) {
@@ -4203,6 +4310,18 @@
   // Exported so every account surface opens the SAME page: the sidebar identity block, the More
   // sheet, and Settings → Account (sidebar-redesign.js, which lives outside this closure).
   try { window.SMD_openProfile = openAccount; } catch (e) {}
+  function openInviteSheet() {
+    var R = window.SMD_REFERRAL;
+    if (!(R && R.enabled && R.enabled())) return false;
+    openSheet('<div class="hv-sh-t">Invite colleagues</div><div class="hv-pf hub">' +
+      '<div class="hv-pf-card" id="refSheetCard"></div>' +
+      '<p class="hv-pf-note">Share your code with colleagues. Once they sign up and complete both mobile and registration verification, you both receive 30 days of Pro.</p>' +
+    '</div>');
+    var s = sheetEl();
+    if (R.mountProfileCard) R.mountProfileCard(s);
+    return true;
+  }
+  try { window.SMD_openInviteSheet = openInviteSheet; } catch (e) {}
 
   // Re-render the sheet live when auth resolves (sign-in can outlast a fixed timeout).
   function acctWatchAuth() {
@@ -4227,8 +4346,8 @@
         copy.hidden = false;
         copy.onclick = function () {
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id);
-            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
+            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } document.body.removeChild(t); }
             if (window.toast) toast("StewardMD ID copied");
           } catch (e) {}
         };
@@ -4302,6 +4421,7 @@
     }
     function offline(msg, why) {
       ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: msg, edit: false }); });
+      if (cmeOn()) setRow("stateCouncil", "", { placeholder: msg, edit: false });
       regFromVerify(function (rn) { setRow("regno", rn, { edit: false }); });
       // The Mobile number row only paints from the profile doc, so without this it said Checking for
       // good. The account's phoneVerified claim is the server's own answer; show that instead.
@@ -4354,7 +4474,10 @@
      * so the server could answer, but a missing Firestore SDK used to end here on "Offline" without
      * asking it. With a uid, boot Firestore in the background AND carry on to the cache + server read. */
     if ((!uid || !fdb) && typeof window.SMD_loadFirebase === "function" && !(uid && acctFillProfessional._bootFailed)) {
-      if (!uid) ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+      if (!uid) {
+        ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+        if (cmeOn()) setRow("stateCouncil", "", { placeholder: "Loading…", edit: false });
+      }
       var since = acctFillProfessional._bootAt || 0;
       if (since && Date.now() - since < BOOT_MS) { if (!uid) return; }   // a live boot will refill the sheet
       else if (acctFillProfessional._bootFailed) { offline("Offline"); return; }   // Retry clears this
@@ -4495,6 +4618,48 @@
         if (R0) setRow("role", R0.labelOf(R0.current() || d.role), R0.isVerified() ? { edit: false } : { editLabel: (R0.current() || d.role) ? "Change" : "Choose" });
       } catch (e) {}
       setRow("speciality", d.speciality, { editLabel: d.speciality ? "Change" : "Choose" });
+      function paintStateCouncilRow(val) {
+        if (!cmeOn() || !document.body.contains(card)) return;
+        if (!val) { setRow("stateCouncil", "", { editLabel: "Choose" }); return; }
+        if (window.SMD_CME_STORE && SMD_CME_STORE.loadCouncils && window.SMD_CME_MODEL) {
+          SMD_CME_STORE.loadCouncils().then(function (cd) {
+            if (!document.body.contains(card)) return;
+            var c = SMD_CME_MODEL.findCouncil(cd, val);
+            setRow("stateCouncil", c ? c.name : val, { editLabel: "Change" });
+            wire();
+          }).catch(function () {
+            if (!document.body.contains(card)) return;
+            setRow("stateCouncil", val, { editLabel: "Change" });
+            wire();
+          });
+        } else {
+          setRow("stateCouncil", val, { editLabel: "Change" });
+        }
+      }
+      if (cmeOn()) {
+        var scVal = d.stateCouncil || "";
+        if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+          SMD_LAZY_BOOT.load("cme").then(function () {
+            if (!document.body.contains(card)) return;
+            var cur = d.stateCouncil || "";
+            if (!cur && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+              SMD_CME_STORE.loadState().then(function (sr) {
+                var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+                if (id) paintStateCouncilRow(id);
+              }).catch(function () {});
+            }
+            paintStateCouncilRow(cur);
+          }).catch(function () {});
+        } else if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+          try {
+            SMD_CME_STORE.loadState().then(function (sr) {
+              var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+              if (id) paintStateCouncilRow(id);
+            });
+          } catch (e) {}
+        }
+        paintStateCouncilRow(scVal);
+      }
       if (d.gender === "male" || d.gender === "female") { try { if (window.SMD_GENDER) SMD_GENDER.set(d.gender); else localStorage.setItem("smd_gender", d.gender); } catch (e) {} }
       setRow("gender", acctGenderLabel(), { editLabel: "Change" });
       setRow("city", d.city);
@@ -4542,7 +4707,7 @@
           btn.onclick = function () {
             var f = btn.getAttribute("data-edit");
             if (f === "hospital") {
-              openHospitalPicker(function (h) { save({ hospital: h }).then(function () { d.hospital = h; setRow("hospital", h, { editLabel: "Change" }); wire(); if (window.toast) toast("Hospital updated"); }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); }); });
+              openHospitalPicker(function (h) { save({ hospital: h }).then(function () { d.hospital = h; setRow("hospital", h, { editLabel: "Change" }); wire(); if (window.toast) toast("Hospital updated"); }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); }); });
               return;
             }
             // Degree and speciality are CHOICES, not free text: the option lists live in
@@ -4569,10 +4734,39 @@
               });
               return;
             }
+            if (f === "stateCouncil") {
+              var openCouncilPicker = function () {
+                var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
+                if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
+                CS.loadCouncils().then(function (cd) {
+                  var list = (cd && cd.councils) || [];
+                  var labels = list.map(function (c) { return c.name; });
+                  if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
+                  openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
+                    var c = CM ? CM.findCouncil(cd, pickedName) : null;
+                    var cid = c ? c.id : pickedName;
+                    if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
+                    save({ stateCouncil: cid }).then(function () {
+                      if (window.toast) toast("State council updated");
+                      openAccount();
+                    }).catch(function () {
+                      if (window.toast) toast("Saved on this device");
+                      openAccount();
+                    });
+                  });
+                });
+              };
+              if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+                SMD_LAZY_BOOT.load("cme").then(openCouncilPicker, function () { if (window.toast) toast("Still loading, try again in a moment"); });
+              } else {
+                openCouncilPicker();
+              }
+              return;
+            }
             if (f === "degree" || f === "speciality") {
               var PS = window.SMD_PROFILE_SETUP;
               var opts = PS ? (f === "degree" ? PS.DEGREES : PS.SPECIALITIES) : null;
-              if (!opts) { if (window.toast) toast("Still loading — try again in a moment"); return; }
+              if (!opts) { if (window.toast) toast("Still loading: try again in a moment"); return; }
               openChoicePicker(f === "degree" ? "Choose your degree" : "Choose your speciality", opts, function (val) {
                 var obj = {}; obj[f] = val;
                 save(obj).then(function () {
@@ -4580,7 +4774,7 @@
                   // The picker replaced this sheet's contents, so re-open Profile to show the result
                   // rather than writing into a card that is no longer on screen.
                   openAccount();
-                }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); openAccount(); });
+                }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); openAccount(); });
               });
               return;
             }
@@ -4595,7 +4789,7 @@
                     if (window.SMD_VERIFY && SMD_VERIFY.openPanel) { closeSheet(); setTimeout(function () { SMD_VERIFY.openPanel(); }, 80); return; }
                   } catch (e) {}
                   restore(); setRow("regno", val, { placeholder: "Awaiting certificate" }); wire();
-                }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); restore(); });
+                }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); restore(); });
               });
               return;
             }
@@ -4605,7 +4799,7 @@
               save(obj).then(function () {
                 d[f] = val; restore(); setRow(f, val); wire();
                 if (window.toast) toast(label + " updated");
-              }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); restore(); });
+              }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); restore(); });
             });
           };
         });
@@ -4613,12 +4807,13 @@
       wire();
     }
   }
-  // Submit a "please add this hospital" request → admin review (functions/api/hospital-request).
+  // Submit a "please add this hospital" request → admin review (functions/api/hospital-add-requests/[[path]].js).
+  // Bare /api/hospital-request is the Ward Sync EMR email handler (ghis-ward.js), not this feature.
   // Attaches the Firebase ID token when signed in so the admin sees who asked. Resolves true/false.
   function submitHospitalRequest(name) {
     var base = (window.SMD_API_BASE || "");
     function go(headers) {
-      return fetch(base + "/api/hospital-request", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
+      return fetch(base + "/api/hospital-add-requests", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
         .then(function (r) { return r.ok; }).catch(function () { return false; });
     }
     var h = { "Content-Type": "application/json" };
@@ -4653,7 +4848,7 @@
         '<button data-hadm-decline="' + smdEsc(r.id) + '" style="flex:1;border:1px solid var(--hbd,#e2e8f0);background:none;color:var(--hink,#0f172a);font:600 12px system-ui;border-radius:9px;padding:8px;cursor:pointer">Decline</button></div></div>';
     }
     function load() {
-      hospAdminAuthedFetch("/api/hospital-request").then(function (r) { return r.json(); }).then(function (j) {
+      hospAdminAuthedFetch("/api/hospital-add-requests").then(function (r) { return r.json(); }).then(function (j) {
         if (!j || j.error) { lst.innerHTML = '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">' + (j && j.error === "forbidden" ? "Owner sign-in required." : "Couldn't load requests.") + '</div>'; return; }
         var rq = j.requests || [];
         lst.innerHTML = rq.length ? rq.map(row).join("") : '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">No pending requests.</div>';
@@ -4665,9 +4860,9 @@
       var id = ap ? ap.getAttribute("data-hadm-approve") : (dc ? dc.getAttribute("data-hadm-decline") : null);
       if (!id) return;
       var btn = ap || dc; btn.disabled = true; btn.textContent = "…";
-      hospAdminAuthedFetch("/api/hospital-request/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
+      hospAdminAuthedFetch("/api/hospital-add-requests/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
         .then(function (r) { return r.json(); }).then(function (j) {
-          if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved — added to directory" : "Declined"); } catch (e) {} load(); }
+          if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved: added to directory" : "Declined"); } catch (e) {} load(); }
           else { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; }
         }).catch(function () { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; });
     });
@@ -4745,8 +4940,8 @@
           var name = (inp ? inp.value.trim() : ""); if (!name) return;
           rq.disabled = true; rq.textContent = "Sending…";
           submitHospitalRequest(name).then(function (ok) {
-            rq.textContent = ok ? "✓ Requested — we'll review it" : "Couldn't send — try again";
-            if (ok) { try { if (window.toast) toast("Hospital requested — you can use it now; we'll verify and add it."); } catch (e) {} setTimeout(function () { closeSheet(); try { onPick(name); } catch (e) {} }, 900); }
+            rq.textContent = ok ? "✓ Requested: we'll review it" : "Couldn't send: try again";
+            if (ok) { try { if (window.toast) toast("Hospital requested: you can use it now; we'll verify and add it."); } catch (e) {} setTimeout(function () { closeSheet(); try { onPick(name); } catch (e) {} }, 900); }
             else rq.disabled = false;
           });
           return;
@@ -4769,6 +4964,8 @@
       }
       kill.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     } catch (e) {}
+    // MaiK history lives in IndexedDB (maik-store.js): every account's, after the loop so its wipe marker survives the reload
+    try { if (window.SMD_MKSTORE && SMD_MKSTORE.wipe) SMD_MKSTORE.wipe(["smd_maik_"]); } catch (e) {}
     try { if (window.SMD_RECENT && SMD_RECENT.clear) SMD_RECENT.clear(); } catch (e) {}
   }
   function doDeleteAccount() {
@@ -4848,7 +5045,7 @@
       '<p style="font:500 13px/1.6 var(--hfont,sans-serif);color:var(--hmut,#667);text-align:center;margin:0 0 16px">' +
       (guest
         ? "This permanently erases all saved cases and settings stored on this device. This cannot be undone."
-        : "This permanently deletes your StewardMD account and all saved cases — from this device and the cloud. This cannot be undone.") + '</p>' +
+        : "This permanently deletes your StewardMD account and all saved cases: from this device and the cloud. This cannot be undone.") + '</p>' +
       '<button id="smdDelYes" type="button" style="width:100%;background:var(--hdanger,#c0392b);color:#fff;border:none;border-radius:12px;padding:14px;font:800 15px var(--hfont,sans-serif);cursor:pointer;margin-bottom:10px">Yes, delete everything</button>' +
       '<button class="hv-back" data-close="1" type="button">Cancel</button>');
     var s = sheetEl();
@@ -4935,12 +5132,12 @@
         '<li><b>v10.0</b> · Reliability and polish: faster, flicker-free assessment; an editable profile with a searchable hospital directory; and a broad bug-fix sweep across the app and watch.</li>' +
         // Only SHIPPED, flag-ON work belongs here. Anything still behind a default-OFF flag is not
         // released and must not be announced as though it were.
-        '<li><b>v10.1</b> · NMC eLOGBook: the residency logbook and portfolio — postings, signed assessments, monthly authentication, configured targets, role-based access for faculty and residents, and an offline mirror so a ward with no signal still records the work.</li>' +
+        '<li><b>v10.1</b> · NMC eLOGBook: the residency logbook and portfolio; postings, signed assessments, monthly authentication, configured targets, role-based access for faculty and residents, and an offline mirror so a ward with no signal still records the work.</li>' +
         '<li><b>v10.2</b> · Insulin dosing support: basal initiation, correction, meal and combined boluses with the working shown step by step, an insulin library and guided conversion, active-insulin (IOB) accounting, and safety interrupts that stop an unsafe dose rather than footnoting it.</li>' +
         '<li><b>v10.3</b> · Field-report sweep: buttons that used to fail silently now say what is wrong; long AI steps show what they are working on instead of a frozen line; the notification and update prompts wait until you are signed in and on the home screen; and the surgical evidence review reads as prose rather than raw markup.</li>' +
       '</ul></div>' +
       '<div class="smd-vh-item"><div class="smd-vh-ver"><span class="smd-vh-now">v11 · Enterprise, Inpatient &amp; Universal Search (current)</span></div><ul>' +
-        '<li><b>v11.0</b> · Universal Search across clinical guidelines, the drug index, ICD-10, and bedside calculators — one search box for the whole engine.</li>' +
+        '<li><b>v11.0</b> · Universal Search across clinical guidelines, the drug index, ICD-10, and bedside calculators: one search box for the whole engine.</li>' +
         '<li><b>v11.1</b> · WardSynQ inpatient collaborative command centre: digital twin, bed board, shift handovers, and discharge workflow.</li>' +
         '<li><b>v11.2</b> · OncoTree comprehensive guideline navigation covering all 65 cancer types and 124+ chemo protocols, with cycle timeline, organ dose adjustment, and DDI sentry.</li>' +
         '<li><b>v11.3</b> · Scribe 1.8 ambient multilingual clinical note generation with ICD auto-suggestion.</li>' +
@@ -5120,13 +5317,13 @@
     openSheet('<div class="hv-sh-t">Subscription</div>' +
       '<div style="text-align:center;padding:6px 4px 2px">' +
         '<div style="font:800 30px/1 var(--hfont);color:var(--hp)"><span style="text-decoration:line-through;color:var(--hmut);font-size:19px;font-weight:700">₹999 / year</span>&nbsp;&nbsp;Free</div>' +
-        '<div style="font:600 13px var(--hfont);color:var(--hmut);margin-top:7px">Free for all doctors for now — full access while we test.</div>' +
+        '<div style="font:600 13px var(--hfont);color:var(--hmut);margin-top:7px">Free for all doctors for now: full access while we test.</div>' +
       '</div>' +
       '<div style="margin-top:14px;border:1px solid var(--hbd);border-radius:14px;padding:14px;background:var(--hbg)">' +
         '<div style="font:700 12px var(--hfont);text-transform:uppercase;letter-spacing:.05em;color:var(--hmut);margin-bottom:8px">Included</div>' +
-        '<div style="font:500 13px/1.9 var(--hfont);color:var(--hink)">' + svg("check", "smd-ico") + ' Full antibiotic decision engine<br>' + svg("check", "smd-ico") + ' 1,465-drug database — doses &amp; brands<br>' + svg("check", "smd-ico") + ' 400+ calculators · guidelines · ICU tools<br>' + svg("check", "smd-ico") + ' Clinical Reasoning</div>' +
+        '<div style="font:500 13px/1.9 var(--hfont);color:var(--hink)">' + svg("check", "smd-ico") + ' Full antibiotic decision engine<br>' + svg("check", "smd-ico") + ' 1,465-drug database: doses &amp; brands<br>' + svg("check", "smd-ico") + ' 400+ calculators · guidelines · ICU tools<br>' + svg("check", "smd-ico") + ' Clinical Reasoning</div>' +
       '</div>' +
-      '<button class="hv-reset" style="background:var(--hp);color:#fff;border-color:var(--hp);margin-top:14px" data-close="1">Continue — it\'s free</button>');
+      '<button class="hv-reset" style="background:var(--hp);color:#fff;border-color:var(--hp);margin-top:14px" data-close="1">Continue: it\'s free</button>');
     var subClose = sheetEl().querySelector("[data-close]");
     if (subClose) subClose.addEventListener("click", closeSheet);
   }
@@ -5135,7 +5332,7 @@
     // case in THAT engine instead of the Internal Medicine chooser. IM → falls through below.
     try { if (window.SMD_WS && SMD_WS.startActiveCase && SMD_WS.startActiveCase()) return; } catch (e) {}
     openSheet('<div class="hv-sh-t">Dx My Patient</div>' +
-      '<p style="font:500 13px/1.5 var(--hfont);color:var(--hmut);text-align:center;margin:0 0 16px">Reason through a patient — live differential, confidence &amp; next steps.</p>' +
+      '<p style="font:500 13px/1.5 var(--hfont);color:var(--hmut);text-align:center;margin:0 0 16px">Reason through a patient: live differential, confidence &amp; next steps.</p>' +
       '<button id="dxAddNew" style="width:100%;background:var(--hp);color:#fff;border:none;border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("plus") + ' Add New Patient<div style="font:500 11.5px var(--hfont);opacity:.9;margin-top:2px">Enter symptoms &amp; findings manually</div></button>' +
       '<button id="dxImportPt" style="width:100%;background:var(--hpanel);color:var(--hink);border:1px solid var(--hbd);border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("hospital") + ' Import Patient<div style="font:500 11.5px var(--hfont);color:var(--hmut);margin-top:2px">Pull labs · imaging · culture from Ward Sync, then add symptoms</div></button>' +
       '<button class="hv-back" data-close="1">Close</button>');
@@ -5143,7 +5340,7 @@
     var addN = s.querySelector("#dxAddNew");
     if (addN) addN.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.DX && DX.openWorkspace) DX.openWorkspace(); else toast("Clinical reasoning is loading…"); } catch (e) {} });
     var imp = s.querySelector("#dxImportPt");
-    if (imp) imp.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.GHIS && GHIS.startImport) GHIS.startImport(); else toast("Ward Sync is loading — try again in a moment."); } catch (e) {} });
+    if (imp) imp.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.GHIS && GHIS.startImport) GHIS.startImport(); else toast("Ward Sync is loading: try again in a moment."); } catch (e) {} });
     var c = s.querySelector("[data-close]");
     if (c) c.addEventListener("click", closeSheet);
   }
@@ -5159,7 +5356,8 @@
   var _maikHist = [];
   var MAIK_LS = "smd_maik_thread";
   // ── On-device conversation history (account-scoped) — a privacy feature: your MaiK history is
-  //    saved ONLY on this device (localStorage), never uploaded. Keyed per account (or per device
+  //    saved on this device (IndexedDB through maik-store.js since 2026-12-07; localStorage before), never uploaded
+  //    unless the doctor turns on the encrypted backup of the latest 10 in Settings (maik-backup.js). Keyed per account (or per device
   //    when signed out), so each doctor sees only their own conversations on their own phone. ──
   function maikAcctKey() {
     try {
@@ -5173,6 +5371,19 @@
   function maikConvKey() { return "smd_maik_convos_" + maikAcctKey(); }
   function maikThreadKey() { return MAIK_LS + "_" + maikAcctKey(); }   /* per-account active thread (was global smd_maik_thread -> leaked across accounts) */
   function maikActiveKey() { return "smd_maik_active_" + maikAcctKey(); }
+  /* MaiK history storage (owner 2026-12-07): conversations, their html, the open thread and saved answers go through
+   * SMD_MKSTORE (maik-store.js, IndexedDB; smd_maik_idb="0" puts them back in localStorage). This shim is the old
+   * localStorage behaviour, used only if maik-store.js did not load. */
+  var MKS = window.SMD_MKSTORE || {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    getAsync: function (k) { try { return Promise.resolve(localStorage.getItem(k)); } catch (e) { return Promise.resolve(null); } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function (p) { var a = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(p) === 0) a.push(k); } } catch (e) {} return a; },
+    whenReady: function (fn) { try { fn(); } catch (e) {} }, ready: true, mode: "ls"
+  };
+  var _mksErrAt = 0;
+  try { window.addEventListener("smd-mkstore-error", function () { var n = Date.now(); if (n - _mksErrAt < 60000) return; _mksErrAt = n; try { toast("Couldn’t save MaiK history: this device’s storage is full."); } catch (e) {} }); } catch (e) {}
   /* ABOUT ME: the doctor's preferences memory (owner, 2026-09-25). What mem0 would give, without its
    * cost: the DOCTOR (speciality, where they work, guidelines, a short note), never the patient, kept
    * on this device per account, and sent with each answer as one line of roughly 50 to 100 tokens.
@@ -5183,8 +5394,16 @@
   /* SAVED ANSWERS (owner ask 2026-10-02): "save this answer as a topic to read later". On this device,
    * per account, like conversations: [{id, topic, q, html, ts}], newest first. */
   function maikSavedKey() { return "smd_maik_saved_" + maikAcctKey(); }
-  function maikSavedLoad() { try { var a = JSON.parse(localStorage.getItem(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function maikSavedStore(a) { try { localStorage.setItem(maikSavedKey(), JSON.stringify((a || []).slice(0, 300))); return true; } catch (e) { return false; } }
+  function maikSavedLoad() { try { var a = JSON.parse(MKS.get(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function maikSavedStore(a) {
+    try {
+      var cleaned = (a || []).slice(0, 300).map(function (r) {
+        if (!r || typeof r.html !== "string") return r;
+        return { id: r.id, topic: r.topic, q: r.q, html: maikCleanHtmlForStore(r.html), ts: r.ts };
+      });
+      return MKS.set(maikSavedKey(), JSON.stringify(cleaned)) !== false;
+    } catch (e) { return false; }
+  }
   function maikMeLoad() { try { var m = JSON.parse(localStorage.getItem(maikMeKey()) || "{}"); return (m && typeof m === "object") ? m : {}; } catch (e) { return {}; } }
   function maikMeStore(m) { try { localStorage.setItem(maikMeKey(), JSON.stringify(m || {})); } catch (e) {} }
   // A patient's identity must never ride along: long digit runs (MRN, UHID, phone) and record words are refused.
@@ -5203,30 +5422,41 @@
   function maikConvHtml(rec) {
     if (!rec) return "";
     if (rec.html) return rec.html;   // written before the split index (audit T48)
-    try { return localStorage.getItem(maikConvHtmlKey(rec.id)) || ""; } catch (e) { return ""; }
+    try { return MKS.get(maikConvHtmlKey(rec.id)) || ""; } catch (e) { return ""; }
   }
-  function maikLoadConvos() { try { return JSON.parse(localStorage.getItem(maikConvKey()) || "[]") || []; } catch (e) { return []; } }
+  // The html of a conversation is read from IndexedDB on demand (it is the bulk of the history).
+  function maikConvHtmlAsync(rec) {
+    if (!rec) return Promise.resolve("");
+    if (rec.html) return Promise.resolve(rec.html);
+    return MKS.getAsync(maikConvHtmlKey(rec.id)).then(function (h) { return h || ""; }, function () { return ""; });
+  }
+  function maikLoadConvos() { try { return JSON.parse(MKS.get(maikConvKey()) || "[]") || []; } catch (e) { return []; } }
   function maikStoreConvos(list) {
     list = list || [];
     var keep = list.slice(0, 200), drop = list.slice(200);
     // Move any inline html to its own key, then write a small index (audit T48).
-    keep.forEach(function (r) { if (r && r.html) { try { localStorage.setItem(maikConvHtmlKey(r.id), r.html); } catch (e) {} } });
-    drop.forEach(function (r) { try { if (r) localStorage.removeItem(maikConvHtmlKey(r.id)); } catch (e) {} });
-    try { localStorage.setItem(maikConvKey(), JSON.stringify(keep.map(function (r) { return { id: r.id, title: r.title, ts: r.ts }; }))); } catch (e) {}
+    keep.forEach(function (r) { if (r && r.html) MKS.set(maikConvHtmlKey(r.id), r.html); });
+    drop.forEach(function (r) { if (r) MKS.remove(maikConvHtmlKey(r.id)); });
+    MKS.set(maikConvKey(), JSON.stringify(keep.map(function (r) { return { id: r.id, title: r.title, ts: r.ts }; })));
   }
   function maikDeleteConv(id) {
-    try { localStorage.removeItem(maikConvHtmlKey(id)); } catch (e) {}
-    maikStoreConvos(maikLoadConvos().filter(function (c) { return c.id !== id; }));
+    MKS.whenReady(function () {
+      MKS.remove(maikConvHtmlKey(id));
+      maikStoreConvos(maikLoadConvos().filter(function (c) { return c.id !== id; }));
+      try { if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.deleted(id); } catch (e) {}
+    });
   }
   /* SIGN-OUT (audit T29): conversations, the active thread, About me and the route cache (which holds
    * question text) belong to the account that is leaving. signout-fix.js dispatches smd:signout before
    * its reload, while the account is still the signed-in one, so the keys below are that account's. */
   function maikWipeAccount() {
     try {
-      var acct = maikAcctKey(), pre = "smd_maik_convh_" + acct + "_", dead = [];
-      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(pre) === 0) dead.push(k); }
-      dead.concat([maikConvKey(), maikThreadKey(), maikActiveKey(), maikMeKey(), maikSavedKey(), "smd_maik_routes"]).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-      _maikTurns = []; _maikTopic = null; _maikBodyHTML = "";
+      var acct = maikAcctKey(), pre = "smd_maik_convh_" + acct + "_";
+      // MKS.keys lists both stores; MKS.remove clears the key from IndexedDB and localStorage.
+      if (MKS.wipe) MKS.wipe([pre, "=" + maikConvKey(), "=" + maikThreadKey(), "=" + maikSavedKey()]);
+      else MKS.keys(pre).concat([maikConvKey(), maikThreadKey(), maikSavedKey()]).forEach(function (k) { MKS.remove(k); });
+      [maikActiveKey(), maikMeKey(), maikEffortCacheKey(), "smd_maik_routes"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      _maikTurns = []; _maikTopic = null; _maikBodyHTML = ""; _maikEffortState = null;
     } catch (e) {}
   }
   try { window.addEventListener("smd:signout", maikWipeAccount); } catch (e) {}
@@ -5241,31 +5471,72 @@
     try {
       if (!html || !/maik-b you/.test(html)) return;   // only persist a conversation once it has a question
       if (!_maikConvId) maikSetActive(maikNewConvId());
-      var list = maikLoadConvos(), i = -1;
-      for (var k = 0; k < list.length; k++) if (list[k].id === _maikConvId) { i = k; break; }
-      try { localStorage.setItem(maikConvHtmlKey(_maikConvId), html); } catch (e) {}
-      var rec = { id: _maikConvId, title: maikConvTitle(html), ts: Date.now() };
-      if (i >= 0) list[i] = rec; else list.unshift(rec);
-      list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-      maikStoreConvos(list);
+      var id = _maikConvId, ts = Date.now();
+      // The index is read, changed and written back: wait for the store's first load so it is never rebuilt from nothing.
+      MKS.whenReady(function () {
+        try {
+          var list = maikLoadConvos(), i = -1;
+          for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
+          MKS.set(maikConvHtmlKey(id), maikCleanHtmlForStore(html));
+          var rec = { id: id, title: maikConvTitle(html), ts: ts };
+          if (i >= 0) list[i] = rec; else list.unshift(rec);
+          list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+          maikStoreConvos(list);
+          try { if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.changed(); } catch (e) {}
+        } catch (e) {}
+      });
     } catch (e) {}
+  }
+  var MAIK_BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function maikCleanHtmlForStore(h) {
+    var s = String(h || "");
+    if (!s) return s;
+    if (s.indexOf("data-kb-src") >= 0 || s.indexOf("sig=") >= 0 || s.indexOf("blob:") >= 0) {
+      s = s.replace(/(<img\b[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)("[^>]*?\bdata-kb-src=)/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/(<img\b[^>]*?\bdata-kb-src=[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)(")/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/([?&])s=[^&"'\s<>]+&exp=\d+&sig=[0-9a-fA-F]+/g, "");
+    }
+    return s;
   }
   var _maikSaveTimer = null;
   function maikSaveThread(h) {
-    _maikBodyHTML = h || "";
+    _maikBodyHTML = maikCleanHtmlForStore(h || "");
     if (_maikSaveTimer) clearTimeout(_maikSaveTimer);
     _maikSaveTimer = setTimeout(function () {
       _maikSaveTimer = null;
-      try { localStorage.setItem(maikThreadKey(), _maikBodyHTML); } catch (e) {}
+      MKS.set(maikThreadKey(), _maikBodyHTML);
       try { maikUpsertConv(_maikBodyHTML); } catch (e) {}
     }, 120);
   }
   function maikFlushThread(h) {
     if (_maikSaveTimer) { clearTimeout(_maikSaveTimer); _maikSaveTimer = null; }
-    var target = (h != null) ? h : (_maikBodyHTML || "");
-    try { localStorage.setItem(maikThreadKey(), target); } catch (e) {}
+    var target = maikCleanHtmlForStore((h != null) ? h : (_maikBodyHTML || ""));
+    MKS.set(maikThreadKey(), target);
     try { maikUpsertConv(target); } catch (e) {}
   }
+  /* The opt-in server backup of the latest 10 (maik-backup.js) reads and restores conversations through these.
+   * apply() writes what it restored from the server and drops what another phone deleted, in one index write. */
+  try {
+    if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.bind({
+      list: function () { return maikLoadConvos(); },
+      html: function (rec) { return maikConvHtmlAsync(rec); },
+      apply: function (imports, removes) {
+        var gone = {}; (removes || []).forEach(function (id) { gone[id] = 1; MKS.remove(maikConvHtmlKey(id)); });
+        var list = maikLoadConvos().filter(function (c) { return c && !gone[c.id]; });
+        (imports || []).forEach(function (r) {
+          if (!r || !r.id || typeof r.html !== "string") return;
+          MKS.set(maikConvHtmlKey(r.id), r.html);
+          list = list.filter(function (c) { return c.id !== r.id; });
+          list.push({ id: r.id, title: r.title || maikConvTitle(r.html), ts: +r.ts || Date.now() });
+        });
+        list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        maikStoreConvos(list);
+      },
+      refresh: function () { try { window.dispatchEvent(new CustomEvent("smd-maik-history")); } catch (e) {} }
+    });
+  } catch (e) {}
+  function maikBackupOn() { try { return !!(window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.isOn()); } catch (e) { return false; } }
+  function maikPrivLine() { return maikBackupOn() ? "Saved on this device. Your latest 10 are also backed up, encrypted (Settings)." : "Saved only on this device. Your history never leaves your phone."; }
   function maikAcctLabel() { try { var a = (window.SMD_ACCOUNT && SMD_ACCOUNT.profile && SMD_ACCOUNT.profile()) || null; return (a && a.email) || (window.SMD_AUTH && SMD_AUTH.currentUser && SMD_AUTH.currentUser.email) || ""; } catch (e) { return ""; } }
   function maikAgo(ts) { var s = Math.max(0, (Date.now() - (ts || 0)) / 1000); if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago"; if (s < 604800) return Math.floor(s / 86400) + "d ago"; try { return new Date(ts).toLocaleDateString(); } catch (e) { return ""; } }
   // ── V4: Universal Semantic Router — cached, runs on EVERY query so retrieval always keys off ONE
@@ -5299,7 +5570,10 @@
     } catch (e) { return true; }
   }
   // full rendered conversation (questions + answers); persisted device-local so it survives reloads/app relaunch (cleared with the New button). It is the app's own escaped markup, restored the same way the in-session copy already was.
-  var _maikBodyHTML = (function () { try { return localStorage.getItem(maikThreadKey()) || ""; } catch (e) { return ""; } })();
+  var _maikBodyHTML = (function () { try { return MKS.get(maikThreadKey()) || ""; } catch (e) { return ""; } })();
+  // The store loads IndexedDB in the background: once ready, the open thread comes from there (a MaiK sheet opened
+  // before that shows it too, see maikShowSaved).
+  MKS.whenReady(function () { try { if (!_maikBodyHTML) _maikBodyHTML = MKS.get(maikThreadKey()) || ""; } catch (e) {} });
   var _maikBusy = false;          // idempotency guard: one in-flight provider call at a time
   /* STOP BUTTON.
    *
@@ -5358,6 +5632,7 @@
   }
   var _maikUserQ = null;          // the text the clinician actually typed for the send in flight (Edit/Regenerate must reuse THIS, never the topic-prefixed rewrite)
   var _maikFollowUp = false;      // true when the send in flight was resolved as a follow-up on _maikTopic; false = a new question (pkg.newTopic tells the server)
+  var _maikProofFuCase = false;   // true when the send in flight came from a Phase 3 follow-up chip on an active case
   // Factors the clinician has ALREADY answered in this conversation. The model re-emits its
   // @@REFINE@@ line on every answer, so after "renal function: creatinine 1.2" the next answer
   // asked for "renal impairment" again — the reported "it asks me to specify what I just
@@ -6004,6 +6279,166 @@
     cKnow: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1 6-1 9.5 1 3.5-2 6.5-2 9.5-1v13c-3-1-6-1-9.5 1-3.5-2-6.5-2-9.5-1Z"/><path d="M12 6.5v13"/><path d="M15 10h3.5M15 13h2.5M5.5 10H9M5.5 13H8"/></svg>',
     cDrug: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 9.1 14 14.9"/></svg>'
   };
+  var MAIK_EFFORT = ["low", "medium", "high"];
+  var MAIK_EFFORT_LABEL = { low: "Low", medium: "Medium", high: "High" };
+  var MAIK_LEN_TO_EFFORT = { short: "low", medium: "medium", long: "high" };
+  var MAIK_EFFORT_TO_LEN = { low: "short", medium: "medium", high: "long" };
+  var _maikEffortState = null;
+  function maikIstDay(now) {
+    try { return new Date((now || Date.now()) + 19800000).toISOString().slice(0, 10); } catch (e) { return ""; }
+  }
+  function maikEffortCacheKey() { return "smd_maik_effort_state_" + maikAcctKey(); }
+  function maikEffortFromDepth(depth) {
+    var d = String(depth == null ? "" : depth).trim().toLowerCase();
+    if (d === "brief" || d === "short") return "low";
+    if (d === "detailed" || d === "long") return "high";
+    return "medium";
+  }
+  function maikEffortPref() { return MAIK_LEN_TO_EFFORT[maikLenPref()] || "medium"; }
+  function maikNormEffortState(info, known) {
+    var can = !!(info && info.canUseHigh);
+    var lim = (info && info.highLimit != null && isFinite(+info.highLimit)) ? Math.max(0, Math.floor(+info.highLimit)) : 2;
+    var used = (info && info.highUsed != null && isFinite(+info.highUsed)) ? Math.max(0, Math.floor(+info.highUsed)) : 0;
+    var rem = (info && info.highRemaining != null && isFinite(+info.highRemaining))
+      ? Math.max(0, Math.floor(+info.highRemaining))
+      : (can ? Math.max(0, lim - used) : 0);
+    return {
+      acct: maikAcctKey(),
+      day: maikIstDay(),
+      enabled: info && info.enabled === false ? false : true,
+      canUseHigh: can,
+      highLimit: lim,
+      highUsed: used,
+      highRemaining: can ? rem : 0,
+      known: !!known
+    };
+  }
+  function maikReadEffortState() {
+    var acct = maikAcctKey(), day = maikIstDay();
+    if (_maikEffortState && _maikEffortState.acct === acct && _maikEffortState.day === day) return _maikEffortState;
+    try {
+      var ps = window.SMD_PRO && window.SMD_PRO.proState && window.SMD_PRO.proState();
+      if (ps && ps.effortTiers && typeof ps.effortTiers === "object") {
+        _maikEffortState = maikNormEffortState(ps.effortTiers, true);
+        try { localStorage.setItem(maikEffortCacheKey(), JSON.stringify(_maikEffortState)); } catch (e) {}
+        return _maikEffortState;
+      }
+    } catch (e) {}
+    try {
+      var raw = JSON.parse(localStorage.getItem(maikEffortCacheKey()) || "null");
+      if (raw && raw.day === day && (!raw.acct || raw.acct === acct)) {
+        _maikEffortState = maikNormEffortState(raw, raw.known !== false);
+        return _maikEffortState;
+      }
+    } catch (e) {}
+    var paidGuess = false;
+    try {
+      var ps2 = window.SMD_PRO && window.SMD_PRO.proState && window.SMD_PRO.proState();
+      if (ps2) paidGuess = !!(ps2.pro && !ps2.trial && !ps2.promo) || !!(ps2.tier && String(ps2.tier).toLowerCase() !== "free");
+      else if (window.SMD_PRO && window.SMD_PRO.tierSync) { var ts = String(window.SMD_PRO.tierSync() || "").toLowerCase(); paidGuess = !!(ts && ts !== "free"); }
+    } catch (e) {}
+    return maikNormEffortState({ enabled: true, canUseHigh: paidGuess, highLimit: 2, highUsed: 0, highRemaining: paidGuess ? 2 : 0 }, false);
+  }
+  function maikSaveEffortState(info) {
+    if (!info || typeof info !== "object") return;
+    _maikEffortState = maikNormEffortState(info, true);
+    try { localStorage.setItem(maikEffortCacheKey(), JSON.stringify(_maikEffortState)); } catch (e) {}
+    try { maikSyncEffortBar(); } catch (e) {}
+  }
+  function maikRefreshEffortState() {
+    if (!effortTiersOn()) return;
+    try {
+      var base = (typeof window !== "undefined" && window.SMD_API_BASE) ? window.SMD_API_BASE : "";
+      var u = (window.SMD_AUTH && SMD_AUTH.currentUser) || (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) || null;
+      var tokP = (u && typeof u.getIdToken === "function") ? u.getIdToken(false).catch(function () { return null; }) : Promise.resolve(null);
+      tokP.then(function (tk) {
+        var hdrs = tk ? { "Authorization": "Bearer " + tk } : {};
+        return fetch(base + "/api/ai/usage", { headers: hdrs });
+      }).then(function (r) { return (r && r.ok) ? r.json() : null; }).then(function (d) {
+        if (d && d.effortTiers) maikSaveEffortState(d.effortTiers);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function maikEffortBarVisible(st) {
+    if (!effortTiersOn()) return false;
+    if (st && st.enabled === false) return false;
+    try {
+      var E = window.SMD_MAIK_ENGINE;
+      if (E && typeof E.effective === "function" && E.effective() !== "cloud") return false;
+    } catch (e) {}
+    return true;
+  }
+  function maikEffortMetaText(st) {
+    if (!st || !st.canUseHigh) return "High: Pro only";
+    return st.highRemaining + "/" + st.highLimit + " High left";
+  }
+  function maikEffortMetaAria(st) {
+    if (!st || !st.canUseHigh) return "High effort is for paying subscribers only";
+    return st.highRemaining + " of " + st.highLimit + " High effort answers left today";
+  }
+  function maikSyncEffortBar() {
+    var bar = document.getElementById("maikEffortBar");
+    if (!bar) return;
+    var st = maikReadEffortState();
+    var show = maikEffortBarVisible(st);
+    bar.hidden = !show;
+    if (!show) return;
+    var cur = maikEffortPref();
+    if (!st.canUseHigh && cur === "high") cur = "medium";
+    var opts = bar.querySelectorAll("[data-maik-effort]");
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i], t = b.getAttribute("data-maik-effort");
+      var on = (t === cur);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.classList.toggle("on", on);
+      if (t === "high") {
+        b.disabled = !st.canUseHigh;
+        b.classList.toggle("locked", !st.canUseHigh);
+        var lk = b.querySelector(".maik-effort-lock");
+        if (lk) lk.hidden = !!st.canUseHigh;
+        b.title = st.canUseHigh
+          ? ("High effort (" + st.highRemaining + " of " + st.highLimit + " left today)")
+          : "High effort is for paying subscribers only";
+      }
+    }
+    var meta = bar.querySelector("#maikEffortMeta");
+    if (meta) {
+      meta.textContent = maikEffortMetaText(st);
+      meta.setAttribute("aria-label", maikEffortMetaAria(st));
+    }
+  }
+  function maikSetEffort(tier) {
+    if (MAIK_EFFORT.indexOf(tier) < 0) return false;
+    var st = maikReadEffortState();
+    if (tier === "high" && !st.canUseHigh) return false;
+    var len = MAIK_EFFORT_TO_LEN[tier] || "medium";
+    try { localStorage.setItem("smd_maik_len", len); } catch (e) {}
+    try { var b = document.getElementById("maikLen"); if (b) b.textContent = MAIK_LEN_LABEL[len]; } catch (e) {}
+    try { maikHaptic("pick"); } catch (e) {}
+    maikSyncEffortBar();
+    return true;
+  }
+  function maikEffortBarHTML() {
+    var st = maikReadEffortState();
+    var show = maikEffortBarVisible(st);
+    var cur = maikEffortPref();
+    if (!st.canUseHigh && cur === "high") cur = "medium";
+    function btn(tier, lbl) {
+      var on = (cur === tier);
+      var locked = (tier === "high" && !st.canUseHigh);
+      return '<button type="button" class="maik-effort-opt' + (on ? " on" : "") + (locked ? " locked" : "") + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" data-maik-effort="' + tier + '"' + (locked ? ' disabled title="High effort is for paying subscribers only"' : '') + '>' +
+        '<span>' + lbl + '</span>' +
+        (tier === "high" ? '<span class="maik-effort-lock" aria-hidden="true"' + (locked ? "" : " hidden") + '>' + MK.lock + '</span>' : '') +
+      '</button>';
+    }
+    return '<div class="maik-effort" id="maikEffortBar"' + (show ? "" : " hidden") + '>' +
+      '<div class="maik-effort-seg" role="radiogroup" aria-label="Answer effort">' +
+        btn("low", "Low") + btn("medium", "Medium") + btn("high", "High") +
+      '</div>' +
+      '<span class="maik-effort-meta" id="maikEffortMeta" aria-label="' + maikEscH(maikEffortMetaAria(st)) + '">' + maikEscH(maikEffortMetaText(st)) + '</span>' +
+    '</div>';
+  }
+
   // §3 sheet shell — markup verbatim from IMPLEMENTATION.md (kept the app's extract label so it
   // stays consistent with the extract handler's own text; #maikClose replaces the old #maikX id).
   /* ANSWER LENGTH PREFERENCE. "medium" (balanced) is the default: a lead sentence plus the essential
@@ -6053,7 +6488,7 @@
           '<div class="maik-side-srch">' + MK.search + '<input id="maikSideSearch" type="search" placeholder="Search conversations" autocomplete="off" spellcheck="false"></div>' +
           '<div class="maik-side-lbl">Your conversations</div>' +
           '<div class="maik-side-list" id="maikSideList"></div>' +
-          '<div class="maik-side-priv">' + MK.lock + '<span>Saved only on this device. Your history never leaves your phone.</span></div>' +
+          '<div class="maik-side-priv">' + MK.lock + '<span id="maikSidePriv">' + maikPrivLine() + '</span></div>' +
           '<div class="maik-side-acct" id="maikSideAcct"></div>' +
         '</aside>' +
       '</div>' +
@@ -6089,6 +6524,7 @@
           '<button class="maik-extract" id="maikExtract" type="button" title="Extract findings for Clinical Reasoning" aria-label="Extract findings for Clinical Reasoning">' + svg("brain", "smd-ico") + '<span class="mx-l">Findings</span></button>' +
           '<button class="maik-send" id="maikSend" type="button" title="Send" aria-label="Send">' + MK.send + '</button>' +
         '</div>' +
+        // No separate Low/Medium/High bar (owner 2026-12-10): Short / Balanced / Detailed already pick the tier.
       // Disclaimer follows the ENGINE. Saying "Grounded" while the on-device model answers from its
       // own weights, with no StewardMD sources, is simply untrue.
       '<div class="maik-disc">' + MK.shield + '<span>' +
@@ -6158,7 +6594,7 @@
       ".maik-me-lbl{display:block;margin:12px 0 6px;font:700 13px 'Inter',system-ui;color:var(--mk-ink,#0f172a)}" +
       ".maik-me-in{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--mk-bd,rgba(148,163,184,.35));border-radius:12px;background:var(--mk-field,rgba(148,163,184,.12));font:500 16px/1.4 'Inter',system-ui;color:var(--mk-ink,#0f172a);resize:vertical}" +
       ".maik-me-in::placeholder{color:var(--mk-faint,#94a3b8)}" +
-      ".maik-me-in:focus{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:1px}" +
+      ".maik-me-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--mk-ink,#0f172a) 34%,var(--mk-bd,rgba(148,163,184,.35)))}" +
       ".maik-me-chips{display:flex;flex-wrap:wrap;gap:8px}" +
       ".maik-me-chip{min-height:44px;padding:0 14px;border:1px solid rgba(148,163,184,.55);border-radius:22px;background:transparent;font:600 14px 'Inter',system-ui;color:var(--mk-ink,#0f172a);white-space:nowrap;cursor:pointer}" +
       ".maik-me-chip.on{background:var(--mk-teal,#0e6e63);border-color:var(--mk-teal,#0e6e63);color:#fff}" +
@@ -6209,10 +6645,12 @@ body.dark #maikSheet{
   --mk-userbub:linear-gradient(140deg,#0f766e,#0b5a53);--mk-userink:#eafff9;--mk-usersh:0 4px 12px rgba(0,0,0,.35);
   box-shadow:0 -8px 40px rgba(0,0,0,.6)}
 
-.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab}
+.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab;touch-action:none}
 
 /* header (shared) */
-.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto}
+/* touch-action:none on grab+header: the sheet-dismiss drag starts here (touch handlers, home.js) and the
+   browser must never claim a downward drag from the header as its own scroll on Android (2026-12-15). */
+.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto;touch-action:none}
 .maik-hd-row{display:flex;align-items:center;gap:11px}
 .maik-logo-wrap{position:relative;display:flex;align-items:center;flex:0 0 auto}
 .maik-logo-glow{position:absolute;left:-8px;right:-8px;top:-4px;bottom:-4px;border-radius:50%;background:radial-gradient(ellipse,var(--mk-glow),transparent 70%)}
@@ -6225,7 +6663,7 @@ body.dark #maikSheet{
 .maik-hd-btn,.maik-mic,.maik-img,.maik-research,.maik-send{position:relative}
 .maik-hd-btn::after,.maik-mic::after,.maik-img::after,.maik-research::after,.maik-send::after{content:"";position:absolute;inset:-5px;border-radius:50%}
 
-/* disclaimer (shared, wraps — never clips) */
+/* disclaimer (shared, wraps: never clips) */
 .maik-disc{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--mk-soft);border-top:1px solid var(--mk-bd);border-bottom:1px solid var(--mk-bd);flex:0 0 auto}
 .maik-disc svg{flex:0 0 auto}
 /* The one sentence telling the clinician to verify independently must clear WCAG AA:
@@ -6235,7 +6673,7 @@ body.dark #maikSheet{
 body.dark #maikSheet .maik-disc span,body.v3-dark #maikSheet .maik-disc span{color:var(--mk-mut)}
 body.dark #maikSheet .maik-disc .maik-hot,body.v3-dark #maikSheet .maik-disc .maik-hot{color:#fbbf24}
 
-/* body (shared scroll area) — 56px bottom padding keeps the last bubble's chips and citations
+/* body (shared scroll area): 56px bottom padding keeps the last bubble's chips and citations
    clear of the Live Doctor's strip above the composer (sprite is 44px tall + 9px hit inset),
    so he can never cover or out-tap them (R5 #1). */
 .maik-body{position:relative;flex:1;overflow-y:auto;padding:14px 14px 56px;display:flex;flex-direction:column;gap:10px}
@@ -6293,6 +6731,19 @@ body.dark .maik-b.ai{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .maik-figs.one .maik-fig img{height:260px}
 .maik-fig-cap{display:block;padding:7px 9px;font:500 11.5px/1.35 'Inter';color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--mk-bd)}
 .maik-fig-cap b{color:var(--mk-teal);font-weight:700}
+.maik-rfig{margin:0;flex:0 0 auto;width:min(320px,86%);min-height:44px;display:flex;flex-direction:column;text-align:left;padding:0;cursor:zoom-in;color:inherit;border:1px solid var(--mk-bd);border-radius:12px;overflow:hidden;background:var(--panel,#fff);transition:transform .12s ease,border-color .15s ease}
+.maik-rfig:active{transform:scale(.985)}
+.maik-rfig-btn{display:block;width:100%;min-height:44px;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left}
+.maik-rfig-btn:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:-2px}
+.maik-figs.one .maik-rfig{width:100%}
+.maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.maik-figs.one .maik-rfig-img{height:220px}
+.maik-rfig-body{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-top:1px solid var(--mk-bd)}
+.maik-rfig-t{display:block;font:600 13.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin:0}
+.maik-rfig-fact{display:block;font:450 13px/1.45 'Inter',system-ui,sans-serif;color:var(--mk-ink);opacity:.88}
+.maik-rfig-cr{display:block;font:500 12px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-mut);opacity:1}
+body.dark .maik-rfig,body.v3-dark #maikSheet .maik-rfig{background:var(--mk-soft)}
+body.dark .maik-rfig-img,body.v3-dark #maikSheet .maik-rfig-img{background:#0f172a}
 /* full-size viewer */
 body.maik-lb-on{overflow:hidden}
 .maik-lb{position:fixed;inset:0;z-index:3000;background:rgba(9,17,22,.94);display:flex;flex-direction:column;animation:mkLbIn .16s ease}
@@ -6300,7 +6751,7 @@ body.maik-lb-on{overflow:hidden}
 .maik-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#e8f1ef;font:700 12px/1 'Inter'}
 .maik-lb-x{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer}
 .maik-lb-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 10px;overflow:auto}
-.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer}
+.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .maik-lb-foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom));color:#b9cbc7;font:500 12px/1.45 'Inter';text-align:center}
 .maik-lb-foot span{display:block;margin-top:3px;color:#7fd6c4;font-weight:700}
 /* Research: one primary action, visibly not a chip. Own class, because .maik-research is the
@@ -6322,7 +6773,7 @@ body.maik-lb-on{overflow:hidden}
 .maik-fu:hover{border-color:var(--mk-teal);color:var(--mk-teal);box-shadow:0 5px 16px var(--mk-glow);transform:translateY(-1px)}
 .maik-fu:active{transform:translateY(0);box-shadow:none}
 body.dark .maik-fu{background:var(--mk-field)}
-/* Refinement group — UpToDate-style "adjust the answer for this factor" affordance */
+/* Refinement group: UpToDate-style "adjust the answer for this factor" affordance */
 .maik-refine{margin-top:13px;padding-top:12px;border-top:1px solid var(--mk-bd)}
 .maik-refine-lbl{display:block;font:700 10.5px/1.2 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mut);margin:0 0 10px}
 .maik-refine .maik-fu{color:var(--mk-teal);background:var(--mk-tsoft);border-color:transparent}
@@ -6358,16 +6809,16 @@ body.dark .maik-fu{background:var(--mk-field)}
 .maik-dose-note{font:500 12px/1.45 'Inter';color:var(--mk-mut);margin-top:5px}
 .maik-dose-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 /* #maikSheet-scoped: body.dark .maik-fu outranks a bare class and repainted this as a plain chip.
-   (No backticks in this block — the whole stylesheet is one JS template literal.) */
+   (No backticks in this block: the whole stylesheet is one JS template literal.) */
 .maik-dose-go,#maikSheet .maik-dose-go{color:#fff;background:var(--mk-teal);border-color:transparent}
 .maik-dose-go:hover,#maikSheet .maik-dose-go:hover{color:#fff;background:var(--mk-teal);filter:brightness(1.06)}
-/* Phase 4 — "open in app" tool chips: bordered action chips with a trailing chevron */
+/* Phase 4, "open in app" tool chips: bordered action chips with a trailing chevron */
 .maik-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
 .maik-tools-lbl{width:100%;font:700 10px/1.2 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mut);margin-bottom:1px}
 .maik-tool{color:var(--mk-teal);border-color:var(--mk-bd)}
 .maik-tool::after{content:"›";font:800 14px/1 'Inter';margin-left:1px;opacity:.6}
 .maik-tool:hover::after{opacity:1}
-/* Phase 3 — grounding advisory (flag-gated; appears only on flagged claims) */
+/* Phase 3: grounding advisory (flag-gated; appears only on flagged claims) */
 .maik-conf{margin-top:9px;font:700 10.5px/1.3 'Inter';letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px}
 .maik-conf::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
 .maik-kbpreview-h{margin-bottom:6px;font:700 10.5px/1.3 'Inter';letter-spacing:.02em;color:var(--mk-teal,#0e6e63)}
@@ -6383,8 +6834,8 @@ body.dark .maik-conf-lower{color:#f4bcbc;background:rgba(232,90,90,.14)}
 .maik-fb-b:hover{background:var(--mk-teal,#0e6e63);color:#fff;border-color:var(--mk-teal,#0e6e63)}
 .maik-fb-reason{flex-basis:100%;width:100%;font:500 13px/1.4 'Inter';color:var(--mk-ink,#14202b);background:var(--mk-card,#fff);border:1px solid var(--mk-bd);border-radius:10px;padding:8px 10px;resize:vertical;box-sizing:border-box}
 .maik-fb-reasonrow{flex-basis:100%;display:flex;gap:8px}
-.maik-verify{margin-top:10px;font:600 11.5px/1.45 'Inter';color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:8px 11px}
-body.dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
+.maik-verify{margin-top:8px;font:500 12px/1.45 'Inter',var(--sans,system-ui);color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+body.dark .maik-verify,body.v3-dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
 
 /* composer (shared) */
 .maik-cmp{padding:6px 14px 15px;flex:0 0 auto}
@@ -6426,7 +6877,7 @@ body.dark .maik-exp{box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .maik-exp .ic{color:var(--mk-teal);display:flex;flex:0 0 auto}
 .maik-ta{flex:1;border:none;background:transparent;outline:none;resize:none;font:500 14px 'Inter';color:var(--mk-ink);max-height:88px;padding:8px 0}
 .maik-ta::placeholder{color:var(--mk-faint)}
-.maik-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--mk-send);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:0 6px 16px rgba(15,118,110,.5)}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu,#maikSheet .maik-more,#maikSheet [role=button],#maikSheet label{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}#maikSheet button,#maikSheet .maik-hd,#maikSheet .maik-cmp,#maikSheet .maik-disc,#maikSheet .maik-chip,#maikSheet .maik-fu{-webkit-user-select:none;user-select:none}#maikSheet .maik-b,#maikSheet .maik-b *{-webkit-user-select:text;user-select:text}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu{touch-action:manipulation}.maik-send{transition:transform .09s ease,box-shadow .12s ease,background .12s ease}.maik-send:active{transform:scale(.88);box-shadow:0 2px 6px rgba(15,118,110,.45)}.maik-mic:active,.maik-img:active,.maik-research:active{transform:scale(.9)}.maik-chip:active,.maik-fu:active{transform:scale(.97);opacity:.85}#maikSheet button:focus{outline:none}#maikSheet button:focus-visible{outline:none}
+.maik-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--mk-send);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;box-shadow:0 6px 16px rgba(15,118,110,.5)}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu,#maikSheet .maik-more,#maikSheet [role=button],#maikSheet label{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}#maikSheet button,#maikSheet .maik-hd,#maikSheet .maik-cmp,#maikSheet .maik-disc,#maikSheet .maik-chip,#maikSheet .maik-fu{-webkit-user-select:none;user-select:none}#maikSheet .maik-b,#maikSheet .maik-b *{-webkit-user-select:none;user-select:none}#maikSheet button,#maikSheet .maik-chip,#maikSheet .maik-fu{touch-action:manipulation}.maik-send{transition:transform .09s ease,box-shadow .12s ease,background .12s ease}.maik-send:active{transform:scale(.88);box-shadow:0 2px 6px rgba(15,118,110,.45)}.maik-mic:active,.maik-img:active,.maik-research:active{transform:scale(.9)}.maik-chip:active,.maik-fu:active{transform:scale(.97);opacity:.85}#maikSheet button:focus{outline:none}#maikSheet button:focus-visible{outline:none}
 .maik-send:active{transform:scale(.94)}
 
 @keyframes maikGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.92;transform:scale(1.08)}}
@@ -6463,16 +6914,16 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .maik-thinking{color:var(--mk-mut);font:500 12.5px 'Inter'}
 .maik-thinking .d{display:inline-block;animation:maikThink 1.3s ease-in-out infinite}
 .maik-thinking .d2{animation-delay:.18s}.maik-thinking .d3{animation-delay:.36s}
-/* Live activity light — a small pulsing StewardMD-green dot shown beside any "Searching/Researching…"
+/* Live activity light: a small pulsing StewardMD-green dot shown beside any "Searching/Researching…"
    loader to signal that MaiK is actively using AI / the internet. Pure CSS glow pulse (battery-safe). */
 .maik-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16c60c;vertical-align:middle;margin-right:5px;box-shadow:0 0 6px 1px rgba(22,198,12,.75);animation:maikLive 1.35s ease-in-out infinite}
 @keyframes maikLive{0%{box-shadow:0 0 0 0 rgba(22,198,12,.6);opacity:1}70%{box-shadow:0 0 0 7px rgba(22,198,12,0);opacity:.65}100%{box-shadow:0 0 0 0 rgba(22,198,12,0);opacity:1}}
 @keyframes maikThink{0%,100%{opacity:.45}50%{opacity:1}}
-/* Buffering loader — polished skeleton shimmer + stage label (replaces the plain dots). */
+/* Buffering loader: polished skeleton shimmer + stage label (replaces the plain dots). */
 .maik-buffer{display:block}
 .maik-buffer-head{display:flex;align-items:center;gap:9px;font:700 11px/1.2 'Inter';letter-spacing:.02em;color:var(--mk-teal);margin-bottom:10px}
 .maik-buffer-head .smd-ico{width:15px;height:15px;flex:none;color:var(--mk-teal);animation:maikSpark 1.5s ease-in-out infinite}
-/* Medibot — the vector robot that listens to its own chest while MaiK generates. */
+/* Medibot: the vector robot that listens to its own chest while MaiK generates. */
 .maik-bot{flex:none;overflow:visible}
 .mkb-bob{animation:mkbBob 3.4s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes mkbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -6486,7 +6937,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .mkb-ping.p2{animation-delay:-1.05s}
 .mkb-tick{transform-box:fill-box;transform-origin:50% 100%;animation:mkbTick 3.1s cubic-bezier(.42,0,.58,1) infinite}
 @keyframes mkbTick{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-/* Stetho walkers — dark-teal pixel characters crossing the composer's top edge. */
+/* Stetho walkers: dark-teal pixel characters crossing the composer's top edge. */
 .maik-cmp{position:relative}
 .mkw{position:absolute;left:16px;top:-34px;height:34px;pointer-events:none;z-index:1}
 /* A dark-teal body is deliberately quiet; the glow is what keeps it legible on the
@@ -6528,7 +6979,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .maik-sk span::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);animation:maikShimmer 1.15s linear infinite}
 @keyframes maikShimmer{100%{transform:translateX(100%)}}
 @keyframes maikSpark{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
-/* "Answer ready" tappable toast — shown when a query finishes while MaiK is closed (background run). */
+/* "Answer ready" tappable toast: shown when a query finishes while MaiK is closed (background run). */
 .maik-ready-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,18px);z-index:18000;background:var(--mk-teal,#0f766e);color:#fff;font:600 13px/1.25 'Inter';padding:12px 18px;border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .26s,transform .26s;cursor:pointer;max-width:88vw;display:flex;align-items:center;gap:8px}
 .maik-ready-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* tables */
@@ -6540,7 +6991,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
    ~25px hit area so it is actually tappable one-handed (R5 #5). */
 .maik-cite{cursor:pointer;padding:0 1px;line-height:0;position:relative}
 .maik-cite::after{content:"";position:absolute;inset:-8px}
-/* expandable <details> sources — the app uses <details class="maik-src">, so make it a
+/* expandable <details> sources: the app uses <details class="maik-src">, so make it a
    disclosure block (overrides the spec's flat flex row while keeping its border/spacing/teal) */
 .maik-src{display:block}
 .maik-src summary{cursor:pointer;color:var(--mk-teal);display:flex;align-items:center;gap:5px;list-style:none;font:600 10.5px 'Inter'}
@@ -6552,7 +7003,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 /* Concise-first "Know more →" pill + the revealed tier-2 detail. */
 .maik-know{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;max-width:100%;white-space:nowrap;margin:11px 0 2px;padding:8px 15px;border:1px solid var(--mk-teal);background:var(--mk-tsoft);color:var(--mk-teal);border-radius:999px;font:700 12.5px 'Inter';cursor:pointer;transition:background .15s,color .15s}
 .maik-know:hover{background:var(--mk-teal);color:#fff}
-/* "Read more in StewardMD KB" — the free, curated, offline route out of a generated answer.
+/* "Read more in StewardMD KB": the free, curated, offline route out of a generated answer.
    It GLOWS (owner's word) because it has to win attention against the refine chips below it, which
    look similar and cost tokens. The pulse runs three times and stops: a control that never stops
    moving becomes furniture, and an indefinite animation next to clinical text is a distraction.
@@ -6681,8 +7132,8 @@ body #maikSheet .maik-np-card .maik-np-fallback-btn:focus-visible{outline:2px so
    Presentation-only. Re-points the --mk-* tokens to one restrained clinical
    palette and reshapes the answer from a chat bubble into an evidence READOUT
    (teal grounding spine, hairline structure, tabular numerals, aligned data
-   tables). No DOM/logic change — flag-off is unchanged MaiK. */
-/* font: system-first (San Francisco / Segoe / Roboto) — the look approved in the
+   tables). No DOM/logic change: flag-off is unchanged MaiK. */
+/* font: system-first (San Francisco / Segoe / Roboto); the look approved in the
    demo; renders identically whether or not the Inter webfont is present. */
 body.mk2 #maikSheet,body.mk2 #maikSheet *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
 body.mk2 #maikSheet{
@@ -6727,7 +7178,7 @@ body.mk2 #maikSheet .maik-hd{background:transparent;border-bottom:1px solid var(
 /* premium easing (expo-out) on the sheet + sidebar reveal */
 body.mk2 #maikSheet{transition:transform .3s cubic-bezier(.22,1,.36,1)}
 body.mk2 #maikSheet .maik-side{transition:transform .3s cubic-bezier(.22,1,.36,1)}
-/* welcome / empty state — calmer glow, hairline cards, staggered reveal */
+/* welcome / empty state: calmer glow, hairline cards, staggered reveal */
 body.mk2 #maikSheet .maik-h1{letter-spacing:-.025em}
 body.mk2 #maikSheet .maik-hero-glow{animation-duration:4.6s}
 body.mk2 #maikSheet .maik-card{border-color:var(--mk-bd);background:var(--mk-bg);box-shadow:none;border-radius:12px;animation:mk2rise .34s cubic-bezier(.22,1,.36,1) both}
@@ -6736,9 +7187,9 @@ body.mk2 #maikSheet .maik-cards .maik-card:nth-child(3){animation-delay:.1s}
 body.mk2 #maikSheet .maik-cards .maik-card:nth-child(4){animation-delay:.15s}
 body.mk2 #maikSheet .maik-card:hover{border-color:var(--mk-teal);background:var(--mk-soft);box-shadow:none}
 @media (prefers-reduced-motion:reduce){body.mk2 #maikSheet .maik-card{animation:none}}
-/* composer — slightly less pill, instrument-grade */
+/* composer: slightly less pill, instrument-grade */
 body.mk2 #maikSheet .maik-cmp-in{border-radius:16px}
-/* conversations sidebar — re-skin + FIX the pre-existing --mk-soft-as-text contrast */
+/* conversations sidebar: re-skin + FIX the pre-existing --mk-soft-as-text contrast */
 body.mk2 #maikSheet .maik-side{background:var(--mk-bg);border-right:1px solid var(--mk-bd);box-shadow:2px 0 30px rgba(15,23,42,.14)}
 body.mk2.dark #maikSheet .maik-side,body.mk2.v3-dark #maikSheet .maik-side{box-shadow:2px 0 30px rgba(0,0,0,.5)}
 body.mk2 #maikSheet .maik-side-hd{border-bottom:1px solid var(--mk-bd);padding-bottom:11px}
@@ -6797,6 +7248,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     // Warm-up (fire-and-forget, zero tokens): kick off the KB load + wake the backend Worker NOW, while
     // the clinician is still reading/typing, so the FIRST question isn't stuck behind a cold start.
+    try {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi", "voice"].forEach(function (m) {
+          if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+        });
+      }
+    } catch (e) {}
     try { if (window.StewardRAG && StewardRAG.ready) StewardRAG.ready(); } catch (e) {}
     try { fetch("/api/ai/health", { method: "GET" }).catch(function () {}); } catch (e) {}
     var body = sheet.querySelector("#maikBody"), qEl = sheet.querySelector("#maikQ"), sendBtn = sheet.querySelector("#maikSend");
@@ -6806,6 +7264,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // Reopened while an answer is still generating (close() keeps it busy): show Stop, not Send.
     if (_maikBusy) setTimeout(function () { try { maikSetSendMode(true); } catch (e) {} }, 0);
     try { var _lenBtn = sheet.querySelector("#maikLen"); if (_lenBtn) _lenBtn.addEventListener("click", function (ev) { ev.preventDefault(); maikCycleLen(); }); } catch (e) {}
+    try {
+      var _effBar = sheet.querySelector("#maikEffortBar");
+      if (_effBar) {
+        _effBar.addEventListener("click", function (ev) {
+          var b = ev.target && ev.target.closest ? ev.target.closest("[data-maik-effort]") : null;
+          if (!b || b.disabled) return;
+          ev.preventDefault();
+          maikSetEffort(b.getAttribute("data-maik-effort"));
+        });
+        _effBar.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+          var cur = ev.target && ev.target.closest ? ev.target.closest("[data-maik-effort]") : null;
+          if (!cur) return;
+          var avail = Array.prototype.filter.call(_effBar.querySelectorAll("[data-maik-effort]"), function (x) { return !x.disabled; });
+          var idx = avail.indexOf(cur);
+          if (idx < 0 || avail.length < 2) return;
+          ev.preventDefault();
+          var next = avail[(idx + (ev.key === "ArrowRight" ? 1 : avail.length - 1)) % avail.length];
+          maikSetEffort(next.getAttribute("data-maik-effort"));
+          try { next.focus(); } catch (e) {}
+        });
+      }
+      maikSyncEffortBar();
+      maikRefreshEffortState();
+    } catch (e) {}
+    var _onProEffort = function () { try { maikSyncEffortBar(); } catch (e) {} };
+    var _onEngEffort = function () { try { maikSyncEffortBar(); } catch (e) {} };
+    try { window.addEventListener("smd:pro", _onProEffort); window.addEventListener("smd:maik-engine", _onEngEffort); } catch (e) {}
     // Drug names in questions and answers: bold yellow, tap opens the monograph (drug-link.js).
     try { if (window.SMD_DRUGLINK && body) SMD_DRUGLINK.watch(body); } catch (e) {}
 
@@ -6927,6 +7413,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var next = MAIK_LEN[(MAIK_LEN.indexOf(maikLenPref()) + 1) % MAIK_LEN.length];
       try { localStorage.setItem("smd_maik_len", next); } catch (e) {}
       try { var b = document.getElementById("maikLen"); if (b) b.textContent = MAIK_LEN_LABEL[next]; } catch (e) {}
+      try { maikSyncEffortBar(); } catch (e) {}
       try { maikHaptic("pick"); } catch (e) {}
       try { toast(next === "short" ? "Short answers: to the point." : next === "long" ? "Detailed answers: everything, in full." : "Balanced answers."); } catch (e) {}
     }
@@ -6957,6 +7444,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _inFlight = false; try { _inFlight = !!(body && body.querySelector("[data-mg]")); } catch (e) {}
       if (!_inFlight) _maikBusy = false;
       document.removeEventListener("keydown", maikOnKey);
+      try { window.removeEventListener("smd:pro", _onProEffort); window.removeEventListener("smd:maik-engine", _onEngEffort); } catch (e) {}
       // Release the on-device model shortly after close (after any in-flight answer finishes; the
       // release never cuts a running generation), so it stops holding memory and heating the phone.
       try { if (window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.sheetClosed) SMD_MAIK_LOCAL.sheetClosed(); } catch (e) {}
@@ -7181,7 +7669,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Provide a detailed, complete clinical answer on " + t.topic + " covering: " + askD + ". Write it in full, with a section for each aspect asked.", depth: "detailed", topic: t.topic, retrieval: t.topic + " " + askD };
       }
       if (/(antibiotic|antibiotics|abx|antimicrobial|drug of choice|which agent)/.test(n) && wc <= 7) {
-        return { question: "Empiric antimicrobial therapy for " + t.topic + " — agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
+        return { question: "Empiric antimicrobial therapy for " + t.topic + ": agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
       }
       if (/^(dose|dosage|doses|how much)\b/.test(n) || (/\bdose\b/.test(n) && wc <= 6)) {
         var _pop = /\b(paediatric|pediatric|child|neonat)/i.test(n) ? "Paediatric" : (/\b(renal|dialysis|ckd)\b/i.test(n) ? "Renal-adjusted" : (/\b(hepatic|liver)\b/i.test(n) ? "Hepatic-adjusted" : (/\bpregnan/i.test(n) ? "Pregnancy" : "Adult")));
@@ -7192,7 +7680,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         var _drug = q.replace(/\?+/g, " ").replace(/\b(dose|dosage|doses|dosing|of|the|a|an|in|for|adult|paediatric|pediatric|child|neonatal|neonate|renal|dialysis|ckd|hepatic|liver|pregnancy|pregnant|how|much|what|whats|is|are|please|pls|plz|give|me|and|standard|its|it|treatment|treatments|therapy|regimen|regimens|drug|drugs|medication|medications|agent|agents|antibiotic|antibiotics|tell|ok|okay|so|can|could|you|show|us|kindly)\b/gi, " ").replace(/\s+/g, " ").trim();
         // A drug conversation ("metoprolol" then "dose?") still means that drug (audit T21).
         if (!_drug && t.lastDrug && String(t.topic).toLowerCase().indexOf(String(t.lastDrug).toLowerCase()) >= 0) _drug = t.lastDrug;
-        if (_drug) return { question: _pop + " dosing of " + _drug + " for " + t.topic + " \u2014 dose, route, titration and renal-adjustment principles. Verify locally.", depth: "concise", topic: t.topic, retrieval: _drug + " " + t.topic + " dose dosing route renal adjustment" };
+        if (_drug) return { question: _pop + " dosing of " + _drug + " for " + t.topic + ": dose, route, titration and renal-adjustment principles. Verify locally.", depth: "concise", topic: t.topic, retrieval: _drug + " " + t.topic + " dose dosing route renal adjustment" };
         // No drug named and none remembered: "and the dose?" right after a treatment answer means the
         // first-line drug for the topic we are on. Asking "which drug?" back was the single most
         // assistant-unlike thing in the owner's live battery (2026-09-04); ChatGPT resolves it in one hop.
@@ -7204,20 +7692,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: "next steps for " + t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
       }
       if (/\b(in pregnancy|pregnan)/.test(n) && wc <= 5) {
-        return { question: t.topic + " — management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
+        return { question: t.topic + ": management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
       }
       if (/\b(renal (failure|impairment)|ckd|dialysis|kidney)\b/.test(n) && wc <= 6) {
-        return { question: t.topic + " — management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
+        return { question: t.topic + ": management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
       }
       var m = q.match(/^(what about|how about|and)\s+(.+)/i);
-      if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + " — " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
+      if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + ": " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
       // Affirmative reply to MaiK's own closing question -> continue on the offered content (or, if the
       // exact offer wasn't captured, the topic's management). Gated on t.offer/askedMore so a stray
       // "ok"/"yes" with no pending question still falls through to the casual acknowledgement.
       if ((t.offer || t.askedMore) && /^(?:y|yes|yeah|yep|yup|sure|ok|okay|okey|please|pls|do it|go ahead|go on|both|either|sounds good|yes please|please do|go for it)\s*\??$/.test(n)) {
         var off = (t.offer || "").trim();
-        if (off) return { question: t.topic + " — " + off + ".", depth: "detailed", topic: t.topic + " · " + off, retrieval: t.topic + " " + off };
-        return { question: "Continue with the management and treatment of " + t.topic + " — key steps, medications, and monitoring.", depth: "detailed", topic: "management of " + t.topic, retrieval: t.topic + " management treatment medications monitoring" };
+        if (off) return { question: t.topic + ": " + off + ".", depth: "detailed", topic: t.topic + " · " + off, retrieval: t.topic + " " + off };
+        return { question: "Continue with the management and treatment of " + t.topic + ": key steps, medications, and monitoring.", depth: "detailed", topic: "management of " + t.topic, retrieval: t.topic + " management treatment medications monitoring" };
       }
       // GENERIC continuation — a short message made ONLY of generic clinical words
       // ("ok first line treatment?", "complications?", "yes investigations") stays ON
@@ -7234,7 +7722,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (toksF.length && toksF.every(function (w) { return GENERIC_FU.test(w); })) {
           var ask = q.replace(/^\s*(ok(ay)?|yes|yeah|yep|sure|please|pls)[,!. ]*/i, "").replace(/\?+$/, "").trim();
           if (!ask) return null;                                    // bare "ok"/"yes" → let the ack handling reply
-          return { question: t.topic + " — " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
+          return { question: t.topic + ": " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
         }
       }
       return null;
@@ -7713,6 +8201,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       return blocks.slice(i).join("\n\n").replace(/^\s+/, "");
     }
     function maikStripRefine(s) { return String(s == null ? "" : s).replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*REFINE:[\s\S]*$/i, "").replace(/\s+$/, ""); }
+    function maikStripMarkers(s) { return maikStripRefine(String(s == null ? "" : s).replace(/@@\s*FOLLOWUP:[\s\S]*?@@/gi, "").replace(/@@\s*FOLLOWUP:[\s\S]*$/i, "")); }
     function maikParseRefine(md) {
       var chips = [], m = String(md == null ? "" : md).match(/@@REFINE:\s*([\s\S]*?)@@/i);
       if (m && m[1]) chips = m[1].split("|").map(function (s) { return s.trim().replace(/^[-•]\s*/, ""); }).filter(Boolean).slice(0, 6);
@@ -7741,7 +8230,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       chips = (chips || []).filter(function (c) { return !maikRefineKnown(c); });
       if (!chips.length) return "";
       var h = '<div class="maik-refine"><div class="maik-refine-lbl">Refine for this patient</div><div class="maik-followups">';
-      chips.forEach(function (c) { h += '<button class="maik-fu" data-maik-refine="' + maikEscH(c) + '" data-maik-baseq="' + maikEscH(String(question || "")) + '" data-maik-q="' + maikEscH(String(question || "") + " — " + c) + '">' + maikEscH(c) + '</button>'; });
+      chips.forEach(function (c) { h += '<button class="maik-fu" data-maik-refine="' + maikEscH(c) + '" data-maik-baseq="' + maikEscH(String(question || "")) + '" data-maik-q="' + maikEscH(String(question || "") + ": " + c) + '">' + maikEscH(c) + '</button>'; });
       // ONE commit for the group. Tapping chips only STAGES them, so a patient who is 71, on
       // 1.2 creatinine and hypo-prone is described in one question instead of three separate
       // answers that each know a third of the story.
@@ -8009,17 +8498,27 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // clicks on it it takes to web").
     function maikFigLightbox(img, page, site, title) {
       if (!img) return;
+      var isBank = /\/api\/prep\/bank\//.test(String(img || "")) || !!(window.KBFigure && KBFigure.gatedBankPath && KBFigure.gatedBankPath(img));
+      var fullImg = (isBank && window.KBFigure && KBFigure.apiUrl) ? KBFigure.apiUrl(img) : img;
+      var imgAttrs = (isBank && window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(fullImg) : ('src="' + maikEscH(fullImg) + '" draggable="false"');
       var ov = document.createElement("div"); ov.className = "maik-lb";
+      var lbFoot = isBank
+        ? ((window.KBFigure && window.KBFigure.redrawCaptionHtml)
+            ? window.KBFigure.redrawCaptionHtml({ c: title || "" }, { showTitle: false, captionClass: "maik-lb-foot" })
+            : ('<figcaption class="smd-rfig-cap maik-lb-foot"><span class="smd-rfig-leg">' + maikEscH(title || "") + '</span><span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>'))
+        : ('<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>');
       ov.innerHTML = '<div class="maik-lb-bar"><span class="maik-lb-src">' + maikEscH(site || "") + '</span>' +
         '<button type="button" class="maik-lb-x" aria-label="Close">✕</button></div>' +
-        '<div class="maik-lb-wrap"><img src="' + maikEscH(img) + '" alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer"></div>' +
-        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + '<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span></div>';
+        '<div class="maik-lb-wrap"><img ' + imgAttrs + ' alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer" draggable="false"></div>' +
+        lbFoot;
       function close() { try { ov.remove(); document.body.classList.remove("maik-lb-on"); } catch (e) {} }
+      ov.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       ov.addEventListener("click", function (e) {
         if (e.target.closest(".maik-lb-x") || e.target === ov || e.target.closest(".maik-lb-bar") === null && e.target === ov) { close(); return; }
-        if (e.target.tagName === "IMG" && page) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
+        if (e.target.tagName === "IMG" && page && !isBank) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
       });
       document.body.appendChild(ov); document.body.classList.add("maik-lb-on");
+      if (isBank && window.KBFigure && KBFigure.wire) { try { KBFigure.wire(ov, { selector: "img" }); } catch (e) {} }
       try { ov.querySelector(".maik-lb-x").focus(); } catch (e) {}
     }
     // One row for the answer's next steps (prescription, research), created on first use.
@@ -8093,10 +8592,53 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // A site badge or icon is not a figure: anything under 240 x 140 real pixels goes.
           im.addEventListener("load", function () { if (im.naturalWidth && (im.naturalWidth < 240 || im.naturalHeight < 140)) drop(); });
         });
-        var before = bubble.querySelector(".maik-refine, .maik-followups");
+        var before = bubble.querySelector(".maik-refine, .maik-followups, .maik-proof-fu");
         bubble.insertBefore(strip, before || null);
         _persist();
         function _persist() { try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {} }
+      }).catch(function () {});
+    }
+    function maikRedrawFigsStrip(bubble, question, cacheKey, active) {
+      var F = window.SMD_MAIK_FIGS;
+      if (!F || !F.flagOn || !F.flagOn() || !question || !bubble) return;
+      if (bubble.querySelector(".maik-rfigs")) return;
+      F.search(question).then(function (figs) {
+        if (!figs || !figs.length || !bubble || !bubble.isConnected || bubble.querySelector(".maik-rfigs")) return;
+        var rmOff = false;
+        try { rmOff = localStorage.getItem("smd_remote_media") === "0"; } catch (e) {}
+        var cleanList = figs.slice(0, 2).map(function (f) {
+          return {
+            id: f.id, s: f.s, t: f.t, c: f.c, a: f.a, ar: f.ar, k: f.k,
+            o: f.o, f: f.f, ri: f.ri, rn: f.rn, tg: f.tg,
+            cr: f.cr, li: f.li, lk: f.lk, rf: 1
+          };
+        });
+        var cards = cleanList.map(function (f, idx) {
+          var url = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
+          var imgAttrs = (!rmOff && window.KBFigure && window.KBFigure.imgAttrs)
+            ? window.KBFigure.imgAttrs(url)
+            : ('src="' + maikEscH(url) + '"');
+          var capHtml = (window.KBFigure && window.KBFigure.redrawCaptionHtml)
+            ? window.KBFigure.redrawCaptionHtml(f, { captionClass: "maik-rfig-body", titleClass: "maik-rfig-t", legendClass: "maik-rfig-fact", creditClass: "maik-rfig-cr" })
+            : ('<figcaption class="smd-rfig-cap maik-rfig-body"><b class="smd-rfig-t maik-rfig-t">' + maikEscH(f.t) + '</b>' +
+              '<span class="smd-rfig-leg maik-rfig-fact">' + maikEscH(f.c || f.t || "") + '</span>' +
+              '<span class="smd-rfig-cr maik-rfig-cr">Credits: StewardMD Original</span></figcaption>');
+          return '<figure class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '">' +
+            '<button type="button" class="maik-rfig-btn" aria-label="View figure: ' + maikEscH(f.t) + '">' +
+              '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" draggable="false" loading="lazy" decoding="async">' +
+            '</button>' + capHtml + '</figure>';
+        }).join("");
+        if (!cards) return;
+        var strip = document.createElement("div");
+        strip.className = "maik-figs maik-rfigs" + (cleanList.length === 1 ? " one" : "");
+        strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
+        strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
+        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        strip.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        bubble.insertBefore(strip, before || null);
+        try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = maikCleanHtmlForStore(bubble.innerHTML); } catch (e) {}
+        try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {}
+        try { if (!rmOff && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(strip, { selector: "img.maik-rfig-img" }); } catch (e) {}
       }).catch(function () {});
     }
     function maikRenderAnswer(think, r, pkg, active, cacheKey, topicLabel, question, depth, assume) {
@@ -8167,8 +8709,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // true for the WHOLE animation, so the follow-up chips were visible but taps silently no-op'd
       // until the next turn cleared it ("tapped First-line treatment, nothing; sent Hi, then it worked").
       _maikBusy = false; maikSetSendMode(false);
+      try { if (r && r.tierInfo) maikSaveEffortState(r.tierInfo); } catch (e) {}
       var _npNote = _maikTurnNotice; _maikTurnNotice = "";
       var npNoteHTML = _npNote ? ('<div class="maik-np-notice" style="font:500 11.5px/1.35 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin:0 0 8px">' + maikEscH(_npNote) + '</div>') : "";
+      var _tierNote = (effortTiersOn() && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+      var tierNoteHTML = _tierNote ? ('<div class="maik-tiernote" role="note">' + maikEscH(_tierNote) + '</div>') : "";
       /* Quota: say WHICH limit (owner, 2026-10-10, an owner account saw the bare "usage limit reached"
        * and nobody could tell which of ~10 limits fired). The server's own message when it sent one,
        * and the limit's code underneath in small type. */
@@ -8237,6 +8782,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return;
       }
       var md = (r && r.text) ? String(r.text).trim() : "";
+      var _proofOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
+      var _fuParsed = _proofOn ? SMD_MAIK_PROOF.parseFollowups(md, r && r.followups) : { text: maikStripMarkers(md), followups: [] };
+      md = _fuParsed.text;
+      var _proofFollowups = _fuParsed.followups || [];
       var _refine = maikParseRefine(md); md = _refine.text;   // strip the @@REFINE@@ block; its chips render below
       // Only an EMPTY or a short refusal-only reply becomes the "limited material" card. This regex used to
       // run over the whole answer, so a correct, finished answer that merely said "AJCC 8th does not
@@ -8251,7 +8800,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (question && !document.body.classList.contains("maik-open")) maikNotifyReady(question);
       var _more = maikSplitMore(md); var _concise = maikConciseOn() && !!_more.detail;
       md = _more.detail ? (_more.lead + "\n\n" + _more.detail) : _more.lead;   // strip @@MORE@@; md = full answer (length/cache/Rx)
-      var rendered = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(md) : maikEscH(md);
+      var _hasProofSents = _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
+      var _mdRender = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
+      var _rmdBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase) : _rmdBase(_mdRender);
       /* The model stopped before finishing (the server retried once and it was still cut). Say so rather
        * than leave a sentence or a table stopping mid-line (owner, 2026-10-10). */
       if (r && r.cutShort) rendered += '<div class="maik-cutshort" style="margin-top:8px;font-size:12.5px;opacity:.75">This answer was cut short. Tap Regenerate for the full answer.</div>';
@@ -8266,33 +8818,45 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       var bookSvg = MK.book;
       var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + srcArr.length + ' source' + (srcArr.length > 1 ? 's' : '') + '</summary><ol>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var gradeHTML = "";
+      if (_hasProofSents && srcArr.length) {
+        try {
+          var _proofPayload = SMD_MAIK_PROOF.buildPayload(r, pkg, srcArr);
+          var _proofSrcHTML = (_proofPayload && _proofPayload.sources && _proofPayload.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(_proofPayload) : "";
+          if (_proofSrcHTML) srcHTML = _proofSrcHTML;
+          gradeHTML = SMD_MAIK_PROOF.renderCoverageHTML(r.sentences, !!(_proofPayload && _proofPayload.sources && _proofPayload.sources.length));
+        } catch (e) {}
+      }
       // MaiK attribution row (sparkle + MAIK) atop every answer bubble.
       var attrHTML = '<div class="maik-attr">' + MK.spark + '<span>MaiK</span>' + ((r && r.kb) ? '<span class="maik-kbbadge" title="Answered instantly from the StewardMD Knowledge Base, no external AI call">&#9889; Instant &middot; StewardMD KB</span>' : '') + '</div>';
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
-      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML;
-      var full = attrHTML + eduHTML + rendered + srcHTML;
+      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML + tierNoteHTML;
+      var freeCheckMsg = (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length) ? maikFreeCheckText(r.unsupported) : "";
+      var freeCheckHTML = freeCheckMsg ? '<div class="maik-verify maik-freecheck" role="note">' + maikEscH(freeCheckMsg) + '</div>' : "";
+      var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML + freeCheckHTML;
       if (maikLazyOn() && depth !== "detailed") {
         // Lazy: only the bottom line was fetched (tier 1). The tier-2 detail is fetched on demand when
         // "Know more" is tapped — most reads stop here, so we never spend those output tokens.
         var _lg = "lz" + (++_maikLazySeq); _maikLazyCtx[_lg] = { pkg: pkg, question: question, lead: md };
-        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + gradeHTML + srcHTML + freeCheckHTML;
         var lzb = document.createElement("button"); lzb.className = "maik-know"; lzb.setAttribute("data-lazy-gid", _lg); lzb.textContent = "Know more →";
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
-        var _rmd = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
-        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + srcHTML;
+        var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
+        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
         var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
         // Toggle is handled by the delegated body listener (below) so it keeps working after a
         // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-src") || null);
+        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src,.maik-freecheck") || null);
       } else { think.innerHTML = full; }
+      if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
       // UpToDate-style LLM refinement chips first (primary), then the KB-derived follow-ups.
@@ -8332,8 +8896,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // it (SMD_AI.figures -> /api/ai/figures -> TinyFish). The image is loaded by the phone straight
       // from the source site: nothing hosted, cached or regenerated by us. Hidden when nothing fits,
       // and any image that fails to load removes its own card, so a broken hotlink never shows.
+      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active); } catch (e) {}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
-      var chipsHTML = maikFollowupsHTML(pkg, question, assume);
+      var chipsHTML = (_proofOn && _proofFollowups.length)
+        ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
+        : maikFollowupsHTML(pkg, question, assume);
+      if (_proofOn && _proofFollowups.length && assume && maikIsAssumeRelevant(assume, question, "")) {
+        chipsHTML += '<div class="maik-followups"><button class="maik-fu" data-maik-web="' + maikEscH(question) + '">' + svg("search", "smd-ico") + ' Different topic: search the web</button></div>';
+      }
       if (chipsHTML) think.insertAdjacentHTML("beforeend", chipsHTML);
       // Phase 4 — contextual "open in app" tool chips (interactions / calculators / Drug Index).
       var toolsHTML = maikToolChipsHTML(question);
@@ -8365,14 +8935,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // opt-in per tap) on every grounded answer, so the clinician can reach current literature the
       // static KB may not carry. Live-only (after cache write), mirrors the Rx chip.
       try { if (!active) _maikNextRow(think).appendChild(maikWebChipEl(question)); } catch (e) {}
-      // Phase 3 (deep) — optional grounding advisory. Fire-and-forget; double-gated (client flag +
-      // server MAIK_VERIFY), so this is a no-op unless deliberately enabled. Never blocks the answer.
+      // Phase 3 (deep) — optional legacy grounding advisory. Skipped when the response already
+      // carries a server freeCheck result, and double-gated (client flag + server MAIK_VERIFY) otherwise.
+      // Never blocks the answer.
       try {
-        if (window.SMD_AI && SMD_AI.verifyGrounding) {
+        if (!(r && Array.isArray(r.unsupported)) && window.SMD_AI && SMD_AI.verifyGrounding) {
           SMD_AI.verifyGrounding(md, pkg).then(function (v) {
             if (!v || !v.checked || !v.flagged || !v.flagged.length || !think || !think.isConnected) return;
             var w = document.createElement("div"); w.className = "maik-verify";
-            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited sources. Verify before acting.";
+            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited references. Verify before acting.";
             think.appendChild(w); scroll();
           }).catch(function () {});
         }
@@ -8422,8 +8993,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function runClinical(question, retrieval, depth, active, topicLabel) {
       depth = maikApplyLen(depth);   // the length preference rides the depth channel (Short / Balanced / Detailed)
       var userQ = _maikUserQ || question; _maikUserQ = null;   // what the clinician typed, before any topic prefix
+      var _isProofFu = _maikProofFuCase; _maikProofFuCase = false;
       var cacheKey = maikCacheKey(question, active);
-      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
+      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
       _maikBusy = true; maikSetSendMode(true);
       var think = bubble("ai", maikBufferHTML("Searching StewardMD knowledge", "maik-thinking"));
       // Tie the answer to the CONVERSATION, not this sheet instance. If the user closes MaiK and reopens
@@ -8593,7 +9165,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // paraquat poisoning") must be grounded on its OWN topic, never on the ambient case —
           // otherwise a stale case's differential (e.g. cholangitis) hijacks the answer.
           var caseRef = /\b(this|that|the|my|our|current)\s+(patient|case|pt|dx|diagnosis|condition|scenario)\b|\bthis (patient|case|dx)\b|\b(above|current) (case|patient)\b/.test(maikNorm(question));
-          var findings = (active && caseRef) ? DX._state.f : {};
+          var findings = (active && (caseRef || _isProofFu)) ? DX._state.f : {};
           // BOUND the KB grounding chain. On native (and any heavy signed-in session), startup work
           // (Firestore sync + /api/ghis, /api/watch, /api/push on load) can STARVE the lazy on-device
           // KB warm-up, so StewardRAG.ready() never resolves and the question is NEVER sent — the
@@ -8617,8 +9189,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _E = window.SMD_MAIK_ENGINE;
             _ragOff = !!(_E && _E.effective && _E.effective() === "local" && _E.ragLinked && !_E.ragLinked());
           } catch (e) {}
+          // FASTUP 1.1b: the on-device KB answer (MaiKKB.compose, clinicalDialogue) reads every disease's text,
+          // which launch no longer loads: wait for it here too (StewardRAG.ready() waits on the other arm).
+          var _kbFull = (window.SMD_KBDATA && SMD_KBDATA.full) ? SMD_KBDATA.full() : Promise.resolve(true);
           var groundP = _ragOff
-            ? Promise.resolve({ question: question, grounding: [] })
+            ? Promise.resolve({ question: question, grounding: [] }).then(function (x) { return _kbFull.then(function () { return x; }); })
             : window.StewardRAG
             ? Promise.resolve(StewardRAG.ready()).then(function () { return StewardRAG.buildPackage(window.SMD_REASON.assess(findings), { question: retrieval || question }); })
             : Promise.reject(new Error("no-kb"));
@@ -8698,7 +9273,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var paint = function () {
               _paintT = null;
               if (_maikStopped || _streamFinal) return;
-              var _accS = maikStripRefine(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@MORE@@ markers while streaming
+              var _accS = maikStripMarkers(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
@@ -8905,16 +9480,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                   b.dataset.busy = "1";
                   maikActIcon(b, label, label === "Copy" ? "Copied" : label === "Edit" ? "Editing" : "Done"); b.classList.add("done");
                   setTimeout(function () { maikActIcon(b, label); b.classList.remove("done"); delete b.dataset.busy; }, 1200);
-                  try { if (navigator.vibrate) navigator.vibrate(8); } catch (e2) {}
+                  if (label !== "Copy") { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e2) {} }
                 });
                 return b;
               }
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-rfigs,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
-                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
+                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} okMsg(); }, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
               acts.appendChild(act("Regenerate", function () {
                 // Drop the cached render for this question, ask for sampling jitter, and re-run the SAME
@@ -8941,11 +9516,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _pvKB = null;   // the Knowledge Base preview on screen while the model writes (see _strictKB)
           function _gemini() {
             try { _brainEnrichPkg(pkg); } catch (e) {}
+            var _effort = effortTiersOn() ? maikEffortFromDepth(depth) : undefined;
             var _tier = (maikLazyOn() && depth !== "detailed") ? 1 : undefined;   // lazy: bottom line first, except when the doctor asked for detail (audit T17)
             var _regen = _maikRegen; _maikRegen = false;
+            var _proof = (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) ? 1 : undefined;
             var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, tier: _tier, regen: _regen }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen });
+              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }, onDelta)
+              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen });
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -8956,7 +9533,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen }).catch(function () { return r; });
+              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }).catch(function () { return r; });
             });
             return call.then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
@@ -9111,7 +9688,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             if (_pvKB) {
               try {
                 _streamStarted = true; _clearStages();
-                var _pvT = maikParseRefine(String(_pvKB.text).trim()).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
+                var _pvT = maikParseRefine(maikStripMarkers(String(_pvKB.text).trim())).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
                 _pvT = _pvS.detail ? (_pvS.lead + "\n\n" + _pvS.detail) : _pvS.lead;
                 var _pvMd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_pvT) : maikEscH(_pvT);
                 _live().innerHTML = '<div class="maik-kbpreview"><div class="maik-kbpreview-h">From the StewardMD Knowledge Base. MaiK is writing the full answer.</div>' + _pvMd + '</div>';
@@ -9275,7 +9852,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk) {
+    function maikSendRest(q, fromDrugAsk, lazyDone) {
+      if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        var _need = [];
+        if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
+        if (SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) _need.push(SMD_LAZY_BOOT.load("drugs_ddi"));
+        if (_need.length) {
+          Promise.all(_need).then(function () { maikSendRest(q, fromDrugAsk, true); }, function () { maikSendRest(q, fromDrugAsk, true); });
+          return;
+        }
+      }
       // Research Mode (Evidence Review on Cloud; trusted web search + on-device polish on Local).
       if (_researchMode) {
         var _rp = maikPinScope(q);
@@ -9399,15 +9985,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       runClinical(q, q, depth, active, topic);
     }
     // test hook (dev/regression harnesses only — closures are otherwise unreachable)
-    try { window.__MAIK_TEST = { resolveFollowup: maikResolveFollowup, getTopic: function () { return _maikTopic; }, setTopic: function (t) { _maikTopic = t; }, refineHTML: maikRefineHTML, refineCompose: maikRefineCompose, refineKnown: maikRefineKnown, refineRemember: maikRefineRemember, refineForget: function () { _maikRefined = {}; }, doseLookup: maikDoseLookup, buddyBusy: maikBuddyBusy, botSVG: maikBotSVG, docState: function () { return _mkdState ? { x: _mkdState.x, dir: _mkdState.dir, state: _mkdState.state, parked: !!_mkdState.parked } : null; }, docCue: maikDocCue, docClassify: maikDocClassify, route: maikRoute, calcFor: maikCalcFor, calcHTML: maikCalcHTML, toolChipsHTML: maikToolChipsHTML, webChipEl: maikWebChipEl, turns: function () { return _maikTurns.slice(); }, clearCache: function () { _maikCache = {}; }, companion: function () { return _mkc ? _mkc.state() : null; }, buddySet: function (v) { maikBuddySet(v); }, patchStream: (typeof maikPatchStream === "function" ? maikPatchStream : null) }; } catch (e) {}
+    try { window.__MAIK_TEST = { resolveFollowup: maikResolveFollowup, getTopic: function () { return _maikTopic; }, setTopic: function (t) { _maikTopic = t; }, refineHTML: maikRefineHTML, refineCompose: maikRefineCompose, refineKnown: maikRefineKnown, refineRemember: maikRefineRemember, refineForget: function () { _maikRefined = {}; }, doseLookup: maikDoseLookup, buddyBusy: maikBuddyBusy, botSVG: maikBotSVG, docState: function () { return _mkdState ? { x: _mkdState.x, dir: _mkdState.dir, state: _mkdState.state, parked: !!_mkdState.parked } : null; }, docCue: maikDocCue, docClassify: maikDocClassify, route: maikRoute, calcFor: maikCalcFor, calcHTML: maikCalcHTML, toolChipsHTML: maikToolChipsHTML, webChipEl: maikWebChipEl, turns: function () { return _maikTurns.slice(); }, clearCache: function () { _maikCache = {}; }, companion: function () { return _mkc ? _mkc.state() : null; }, buddySet: function (v) { maikBuddySet(v); }, patchStream: (typeof maikPatchStream === "function" ? maikPatchStream : null), effortRead: maikReadEffortState, effortSave: maikSaveEffortState, effortSet: maikSetEffort, effortSync: maikSyncEffortBar, effortFromDepth: maikEffortFromDepth }; } catch (e) {}
     // restore the prior conversation verbatim (questions AND answers) for this session; else empty state
-    if (_maikBodyHTML && /maik-b you/.test(_maikBodyHTML)) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); } else { emptyState(); }
+    function maikShowSaved() { if (_maikBodyHTML && /maik-b you/.test(_maikBodyHTML)) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); return true; } return false; }
+    if (!maikShowSaved()) {
+      emptyState();
+      // opened before the history store finished loading: show the thread once it has, unless a question was asked meanwhile
+      if (!MKS.ready) MKS.whenReady(function () { try { if (body.isConnected && !body.querySelector(".maik-b.you")) maikShowSaved(); } catch (e) {} });
+    }
     /* A REOPENED CONVERSATION (owner, 2026-09-24): a saved thread comes back as HTML, which carries
      * no memory and no listeners, so MaiK forgot the conversation and Copy / Regenerate / Edit /
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9428,9 +10019,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { inp.focus(); inp.select(); } catch (e) {}
       function done() { try { row.remove(); } catch (e) {} }
       function save() {
+        if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,.maik-rfigs,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -9443,6 +10035,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); save(); } else if (e.key === "Escape") done(); });
     }
     function maikRewire(host, q) {
+      try { if (window.KBFigure && window.KBFigure.wire && host.querySelector(".maik-rfigs")) window.KBFigure.wire(host, { selector: "img.maik-rfig-img" }); } catch (e) {}
       var rx = host.querySelector(".maik-rx");
       if (rx) rx.addEventListener("click", function () { try { SMD_RX.open({ topic: q, answerText: maikAnswerText(host) }); } catch (e) {} });
       Array.prototype.forEach.call(host.querySelectorAll(".maik-fb-q"), function (s) { if (/^Was this helpful\?$/.test(s.textContent.trim())) s.textContent = ""; });
@@ -9454,7 +10047,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         b.addEventListener("click", function () {
           if (label === "Copy") {
             var txt = maikAnswerText(host), ok = function () { try { toast("Copied"); } catch (e) {} };
-            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok(); } catch (e) { ok(); }
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} ok(); }, ok); else ok(); } catch (e) { ok(); }
           } else if (label === "Regenerate") {
             if (_maikBusy || !q) return;
             try { delete _maikCache[maikCacheKey(q, maikActiveCase())]; } catch (e) {}
@@ -9495,7 +10088,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             }
             return;
           } else return;
-          try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {}
         });
       });
     }
@@ -9566,7 +10159,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);
@@ -9580,12 +10173,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikExpClose() { var p = sheet.querySelector("#maikExpMenu"); if (p) p.remove(); document.removeEventListener("pointerdown", maikExpOutside, true); }
     function maikExpOutside(ev) { var p = sheet.querySelector("#maikExpMenu"), b = sheet.querySelector("#maikExport"); if (p && !p.contains(ev.target) && ev.target !== b && !(b && b.contains(ev.target))) maikExpClose(); }
     function maikCopyText(text) {
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
       maikCopyFallback(text);
     }
-    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
+    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Copied conversation."); } catch (e) { toast("Couldn’t export: please try again."); } }
     function maikExportText(tr) {
-      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); return; } } catch (e) {}
+      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
       try { var blob = new Blob([tr.text], { type: "text/plain" }); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "maik-conversation.txt"; document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 800); toast("Saved conversation."); } catch (e) { maikCopyText(tr.text); }
     }
     function maikExportPDF(tr) {
@@ -9594,6 +10187,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // is why "Save as PDF" was silently giving text). Web: keep print-to-PDF.
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE && SMD_NATIVE.sharePdfFromHtml) {
         toast("Building PDF…");
+        try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
         SMD_NATIVE.sharePdfFromHtml(full, "maik-conversation", "MaiK conversation").catch(function () { toast("Couldn’t make a PDF, so sharing it as text."); maikExportText(tr); });
         return;
       }
@@ -9627,22 +10221,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikSideEls() { return { wrap: sheet.querySelector("#maikSideWrap"), list: sheet.querySelector("#maikSideList"), acct: sheet.querySelector("#maikSideAcct"), search: sheet.querySelector("#maikSideSearch") }; }
     function maikRenderSide(filter) {
       var e = maikSideEls(); if (!e.list) return;
+      try { var pv = sheet.querySelector("#maikSidePriv"); if (pv) pv.textContent = maikPrivLine(); } catch (x) {}
       var q = String(filter || "").toLowerCase().trim();
       var convos = maikLoadConvos().filter(function (c) { return c && c.title && (!q || c.title.toLowerCase().indexOf(q) >= 0); });
       e.list.innerHTML = convos.length ? convos.map(function (c) {
         return '<div class="maik-side-item' + (c.id === _maikConvId ? " active" : "") + '"><button class="maik-side-open" type="button" data-conv="' + c.id + '"><span class="maik-side-t">' + maikEscH(c.title) + '</span><span class="maik-side-d">' + maikAgo(c.ts) + '</span></button><button class="maik-side-del" type="button" data-del="' + c.id + '" aria-label="Delete conversation">' + MK.trash + '</button></div>';
       }).join("") : ('<div class="maik-side-empty">' + (q ? "No matching conversations." : "No saved conversations yet. Ask MaiK anything to start.") + '</div>');
-      if (e.acct) { var em = maikAcctLabel(); e.acct.innerHTML = em ? ('<div class="maik-side-av">' + maikEscH(em.slice(0, 2).toUpperCase()) + '</div><div class="maik-side-em"><b>' + maikEscH(em) + '</b><span>Signed in &middot; history on this device</span></div>') : '<div class="maik-side-av">?</div><div class="maik-side-em"><b>Guest</b><span>History saved on this device</span></div>'; }
+      if (e.acct) { var em = maikAcctLabel(); e.acct.innerHTML = em ? ('<div class="maik-side-av">' + maikEscH(em.slice(0, 2).toUpperCase()) + '</div><div class="maik-side-em"><b>' + maikEscH(em) + '</b><span>Signed in &middot; ' + (maikBackupOn() ? "latest 10 backed up" : "history on this device") + '</span></div>') : '<div class="maik-side-av">?</div><div class="maik-side-em"><b>Guest</b><span>History saved on this device</span></div>'; }
     }
     function maikOpenSide() { var e = maikSideEls(); if (!e.wrap) return; try { maikMeShow(false); maikBuddyShow(false); maikBgShow(false); maikSavedShow(false); } catch (e2) {} maikRenderSide(""); if (e.search) e.search.value = ""; e.wrap.hidden = false; requestAnimationFrame(function () { e.wrap.classList.add("open"); }); }
     function maikCloseSide() { var e = maikSideEls(); if (!e.wrap) return; e.wrap.classList.remove("open"); setTimeout(function () { try { e.wrap.hidden = true; } catch (x) {} }, 220); }
     function maikOpenConv(id) {
       var rec = maikLoadConvos().filter(function (c) { return c.id === id; })[0]; if (!rec) return;
-      maikSetActive(id); _maikBodyHTML = maikConvHtml(rec); _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikCache = {};
-      if (body) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); }
-      try { localStorage.setItem(maikThreadKey(), _maikBodyHTML); } catch (e) {}
-      maikCloseSide();
+      // the html is read from IndexedDB on demand (a few ms); a second tap meanwhile wins
+      var tok = (_maikOpenTok = (_maikOpenTok || 0) + 1);
+      return maikConvHtmlAsync(rec).then(function (h) {
+        if (tok !== _maikOpenTok) return;
+        maikSetActive(id); _maikBodyHTML = h; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikCache = {};
+        if (body) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); }
+        MKS.set(maikThreadKey(), _maikBodyHTML);
+        maikCloseSide();
+      });
     }
+    var _maikOpenTok = 0;
+    // conversations restored from the backup (or deleted on another phone) show in an open list
+    (function () {
+      function onHist() { if (!sheet.isConnected) { window.removeEventListener("smd-maik-history", onHist); return; } var e = maikSideEls(); if (e.wrap && !e.wrap.hidden) maikRenderSide(e.search ? e.search.value : ""); }
+      try { window.addEventListener("smd-maik-history", onHist); } catch (x) {}
+    })();
     var _menuBtn = sheet.querySelector("#maikMenu"); if (_menuBtn) _menuBtn.addEventListener("click", maikOpenSide);
     var _sideClose = sheet.querySelector("#maikSideClose"); if (_sideClose) _sideClose.addEventListener("click", maikCloseSide);
     var _sideOv = sheet.querySelector("#maikSideOv"); if (_sideOv) _sideOv.addEventListener("click", maikCloseSide);
@@ -9695,9 +10301,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var t = ev.target && ev.target.closest ? ev.target.closest("[data-sv-back],[data-sv-del]") : null; if (!t) return;
       if (t.hasAttribute("data-sv-back")) { maikSavedShow(false); return; }
       var id = t.getAttribute("data-sv-del");
-      maikSavedStore(maikSavedLoad().filter(function (r) { return r && r.id !== id; }));
-      maikSavedShow(true);
-      try { toast("Deleted"); } catch (e) {}
+      MKS.whenReady(function () {
+        maikSavedStore(maikSavedLoad().filter(function (r) { return r && r.id !== id; }));
+        maikSavedShow(true);
+        try { toast("Deleted"); } catch (e) {}
+      });
     });
     /* ---- MaiK buddy chooser. Classic stays the default until the owner picks one of the three. ---- */
     var MAIK_BD_SHORT = { attending: "Attending", oncall: "On-Call", bot: "Bot", classic: "Classic", off: "Standing" };
@@ -9835,7 +10443,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // continuous slide, not a snap back to open followed by a separate close animation.
       // The sheet owns its motion (data-own-motion, maik-polish.css): clearing the inline offset lets the
       // CSS transition carry it from where the finger let go, down to closed or back up to open.
-      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) close(); }
+      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} close(); } }
       [_grab, hd].forEach(function (el) {
         if (!el) return;
         el.addEventListener("touchstart", start, { passive: true });
@@ -9850,6 +10458,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * through swipe-back.js (it clicks the top "Back" / "Close" control), in the same order. */
     function maikOnKey(ev) {
       if (ev.key !== "Escape" && ev.key !== "Esc") return;
+      if (window.SMD_MAIK_PROOF && SMD_MAIK_PROOF.isOpen && SMD_MAIK_PROOF.isOpen()) {
+        ev.preventDefault();
+        SMD_MAIK_PROOF.closeSheet();
+        return;
+      }
       if (!sheet.isConnected) { document.removeEventListener("keydown", maikOnKey); return; }
       var t = ev.target;
       if (ev.defaultPrevented || (t && t.nodeType === 1 && t !== document.body && t !== document.documentElement && !sheet.contains(t))) return;
@@ -10029,7 +10642,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       chip.className = "maik-fu";
       chip.setAttribute("data-maik-refine", label);
       chip.setAttribute("data-maik-baseq", baseq);
-      chip.setAttribute("data-maik-q", baseq + " — " + label);
+      chip.setAttribute("data-maik-q", baseq + ": " + label);
       chip.textContent = label;
       if (row.parentNode) row.parentNode.replaceChild(chip, row);
       maikRefineSync(group);
@@ -10057,7 +10670,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!parts.length) return "";
       var baseq = group.getAttribute("data-maik-baseq") || "";
       if (!baseq) { var b = group.querySelector("[data-maik-baseq]"); baseq = (b && b.getAttribute("data-maik-baseq")) || ""; }
-      return (baseq ? baseq + " — " : "") + parts.join(" · ");
+      return (baseq ? baseq + ": " : "") + parts.join(" · ");
     }
     function maikRefineAsk(group) {
       if (!group || _maikBusy) return;
@@ -10091,6 +10704,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { qEl.value = sendChip.getAttribute("data-maik-send"); } catch (e) {}
         send(); return;
       }
+      var rfigEl = ev.target && ev.target.closest ? ev.target.closest(".maik-rfig") : null;
+      if (rfigEl) {
+        var rwrap = rfigEl.closest(".maik-rfigs");
+        var rraw = rwrap && rwrap.getAttribute("data-rfigs");
+        if (rraw) {
+          try {
+            var rlist = JSON.parse(rraw);
+            var ridx = parseInt(rfigEl.getAttribute("data-rfig-idx") || "0", 10) || 0;
+            if (Array.isArray(rlist) && rlist.length) {
+              if (window.SMD_IMGLIB && SMD_IMGLIB.openList) SMD_IMGLIB.openList(rlist, ridx);
+              else {
+                var rfItem = rlist[ridx] || rlist[0];
+                maikFigLightbox(rfItem.s, "", "Credits: StewardMD Original", rfItem.c || rfItem.t || "");
+              }
+            }
+          } catch (e) {}
+        }
+        return;
+      }
       var figEl = ev.target && ev.target.closest ? ev.target.closest(".maik-fig") : null;
       if (figEl) { maikFigLightbox(figEl.getAttribute("data-fig-img"), figEl.getAttribute("data-fig-page"), figEl.getAttribute("data-fig-site"), figEl.getAttribute("data-fig-title")); return; }
       // data-maik-calc / data-maik-calcask chips (calculator cards, 2026-09-02) are routed by the shared
@@ -10115,9 +10747,24 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         setTimeout(function () { try { target.open(arg); } catch (e) { toast("Could not open this tool. Please try again."); } }, 180);
         return;
       }
-      // Phase 2 — citation chip → reveal the numbered sources footer in the same answer bubble.
+      // Phase 2 — citation chip → reveal the source sheet (MaiK Proof) or numbered sources footer.
+      var proofOpen = ev.target && ev.target.closest ? ev.target.closest("[data-proof-open]") : null;
+      if (proofOpen) {
+        var pbub = proofOpen.closest(".maik-b.ai") || proofOpen.closest(".maik-b");
+        if (window.SMD_MAIK_PROOF && pbub) SMD_MAIK_PROOF.openSheet(pbub, null, null);
+        return;
+      }
       var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-cite") : null;
-      if (cite) { var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b"); var det = bub && bub.querySelector(".maik-src"); if (det) { det.open = true; try { det.scrollIntoView({ block: "nearest" }); } catch (e) {} } return; }
+      if (cite) {
+        var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
+        if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
+          var cid = parseInt(cite.getAttribute("data-cite"), 10) || null;
+          var sid = cite.getAttribute("data-proof-sent");
+          SMD_MAIK_PROOF.openSheet(bub, cid, sid != null ? parseInt(sid, 10) : null);
+          return;
+        }
+        var det = bub && bub.querySelector(".maik-src"); if (det) { det.open = true; try { det.scrollIntoView({ block: "nearest" }); } catch (e) {} } return;
+      }
       // Sources disclosure ("N sources"): WebKit does NOT fire the native <details> toggle when the
       // <summary> is display:flex (our styling), so the row looks tappable but never opens. Drive it
       // explicitly — works live and after a cached thread is restored, on any WebKit version.
@@ -10165,27 +10812,49 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         var _lgid = know.getAttribute("data-lazy-gid");
         if (_lgid && _maikLazyCtx[_lgid] && window.SMD_AI && SMD_AI.explainGrounded) {
           var _ctx = _maikLazyCtx[_lgid]; know.textContent = "Loading detail…"; know.disabled = true;
-          var _md = function (s) { return maikStripRefine(String(s || "")).replace(/@@\s*MORE\s*@@/gi, "").trim(); };
-          var _paint = function (s) {
+          var _md = function (s) { return maikStripMarkers(String(s || "")).replace(/@@\s*MORE\s*@@/gi, "").trim(); };
+          var _paint = function (s, sents, proofSrcs) {
             if (!kdet || !s) return;
             // Never repeat the bottom line the clinician has just read (owner, 2026-10-10): a model that
             // restates it has its opening paragraphs dropped here too, in case the server could not.
             s = maikDropRepeatedLead(s, _ctx.lead);
-            kdet.innerHTML = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(s) : maikEscH(s);
+            var _pOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
+            var _useS = _pOn && Array.isArray(sents) && sents.length > 0;
+            var _sRen = _useS ? SMD_MAIK_PROOF.stripInlineCites(s) : s;
+            var _kBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+            kdet.innerHTML = _pOn ? SMD_MAIK_PROOF.renderStructuredHTML(_sRen, _kBase) : _kBase(_sRen);
+            if (_useS) {
+              try {
+                var _offset = 0, _dEl = kbub && kbub.querySelector(".maik-proof-data");
+                if (_dEl) { var _cur = JSON.parse(_dEl.textContent || "{}"); if (Array.isArray(_cur.sentences)) _offset = _cur.sentences.length; }
+                SMD_MAIK_PROOF.annotate(kdet, sents, 0, _offset);
+                SMD_MAIK_PROOF.mergePayloadIntoBubble(kbub, sents, proofSrcs);
+                SMD_MAIK_PROOF.updateCoverageBadge(kbub);
+              } catch (e) {}
+            }
             kdet.hidden = false; kdet.removeAttribute("hidden");
           };
           // STREAMED where the platform streams (owner 2026-10-01: "Couldn't load the detail. Ask again",
           // then a second full answer). The whole-answer call waited for up to 6,000 tokens inside a 28 s
           // server deadline; streamed, the detail appears as it is written. A failure keeps THIS button
           // ("Try again") instead of sending the clinician to re-ask, which paid for the answer twice.
-          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead }, _gotAny = false;
+          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead };
+          if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) _opts.proof = 1;
+          var _gotAny = false;
           var _call = (SMD_AI.explainGroundedStream && maikStreamOn())
             ? SMD_AI.explainGroundedStream(_ctx.pkg, _opts, function (acc) { var s = _md(acc); if (s) { _gotAny = true; _paint(s); } })
             : SMD_AI.explainGrounded(_ctx.pkg, _opts);
           _call.then(function (r) {
             var _dt = (r && r.text) ? _md(r.text) : "";
             if (!_dt && !_gotAny) { know.textContent = "Couldn't load the detail. Try again"; know.disabled = false; return; }
-            if (_dt) _paint(_dt);
+            if (_dt) _paint(_dt, r && r.sentences, r && r.proofSources);
+            if (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length && kdet) {
+              var _fcMsg = maikFreeCheckText(r.unsupported);
+              if (_fcMsg) {
+                var _fw = document.createElement("div"); _fw.className = "maik-verify maik-freecheck"; _fw.setAttribute("role", "note");
+                _fw.textContent = _fcMsg; kdet.appendChild(_fw);
+              }
+            }
             if (kdet) { try { kdet.scrollIntoView({ block: "nearest" }); } catch (e) {} }
             try { delete _maikLazyCtx[_lgid]; } catch (e) {}
             know.remove();
@@ -10270,7 +10939,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!utxt) return;
         if (uAct.hasAttribute("data-maik-ucopy")) {
           var uok = function () { try { toast("Copied"); } catch (e) {} };
-          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(uok, uok); else uok(); } catch (e) { uok(); }
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} uok(); }, uok); else uok(); } catch (e) { uok(); }
         } else {
           try { qEl.value = utxt; qEl.focus(); qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
         }
@@ -10293,9 +10962,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (calcId) {
         // With values: re-parse the question at tap time (pure, deterministic) rather than trusting
         // values stored in restored HTML.
-        var calcQ = el.getAttribute("data-maik-calcq"), calcPf = null;
-        if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
-        close(); setTimeout(function () { try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {} }, 180); return;
+        var calcQ = el.getAttribute("data-maik-calcq");
+        close();
+        var goCalc = function () {
+          var calcPf = null;
+          if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
+          try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {}
+        };
+        setTimeout(function () {
+          if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) {
+            SMD_LAZY_BOOT.open("calculators", goCalc, "Calculators");
+          } else goCalc();
+        }, 180);
+        return;
       }
       // "Ask MaiK anyway" on an Edge or calculator card: re-send the SAME question with Edge (rules and
       // route) and the calculator route bypassed for exactly one send (maikSendRest clears the flag).
@@ -10327,12 +11006,33 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (fq) {
         if (_maikBusy) return;
         _maikFollowUp = true;   // a chip under an answer continues that answer's topic (audit T64)
-        var tpc = maikV2() ? maikCanonTopic(fq) : fq;
+        var _isPFu = el.hasAttribute("data-maik-proof-fu");
+        var _fuTop = _isPFu ? (el.getAttribute("data-maik-fu-topic") || (_maikTopic && _maikTopic.topic) || "") : "";
+        var _fuRet = (_isPFu && _fuTop && fq.toLowerCase().indexOf(_fuTop.toLowerCase()) < 0) ? (_fuTop + " " + fq) : fq;
+        var tpc = (_isPFu && _fuTop) ? _fuTop : (maikV2() ? maikCanonTopic(fq) : fq);
         var dp = /(in (more )?detail|detailed|elaborate|in depth)/.test(maikNorm(fq)) ? "detailed" : "concise";
-        runClinical(fq, fq, dp, maikActiveCase(), tpc); return;
+        if (_isPFu) {
+          _maikUserQ = fq;
+          _maikProofFuCase = !!(maikActiveCase() || el.getAttribute("data-maik-fu-active") === "1");
+          _maikHist.push({ q: fq });
+          bubble("you", maikEscH(fq));
+        }
+        runClinical(fq, _fuRet, dp, maikActiveCase(), tpc); return;
       }
       var wq = el.getAttribute("data-maik-web");
       if (wq) { if (_maikBusy) return; el.disabled = true; maikRunWeb(el.closest(".maik-b.ai") || el.parentNode || body, wq, el); }
+    });
+    body.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-proof-cite") : null;
+      if (!cite) return;
+      var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
+      if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
+        ev.preventDefault();
+        var cid = parseInt(cite.getAttribute("data-cite"), 10) || null;
+        var sid = cite.getAttribute("data-proof-sent");
+        SMD_MAIK_PROOF.openSheet(bub, cid, sid != null ? parseInt(sid, 10) : null);
+      }
     });
     /* Speed details (smd_maik_diag) had no switch a TestFlight phone could reach: a long press on the
      * "On-device ..." line under the composer turns the per-answer engine/speed/memory line on or off. */
@@ -10673,6 +11373,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!recActive && !recStopping && mine()) { scMicState("idle"); scPh(""); }
     }
     function scTap() {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
+        SMD_LAZY_BOOT.open("voice", scTap, "Voice intake");
+        return;
+      }
       if (!INLINE_MIC) { openScribeDialog(); return; }
       if (recActive || recStopping) { recStopping = true; scMicState("prep"); try { SMD_VOICE.stop(); } catch (e) {} setTimeout(function () { if (recStopping) scEnd(true); }, 8000); return; }
       var eng = scGetEngine();
@@ -10708,7 +11412,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (micBtn) {
       micBtn.addEventListener("click", function () { if (longPressed) { longPressed = false; return; } scTap(); });
       if (INLINE_MIC) {
-        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; scChooser(false); }, 500); });
+        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.medium(); } catch (e0) {} scChooser(false); }, 500); });
         var scClrLP = function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
         micBtn.addEventListener("pointerup", scClrLP); micBtn.addEventListener("pointerleave", scClrLP); micBtn.addEventListener("pointercancel", scClrLP);
       }
@@ -10735,11 +11439,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { DX.addFindings(keys); } catch (e) {}
         var labelOf = {}; catalog.forEach(function (c) { labelOf[c.key] = c.label || c.key; });
         var names = keys.map(function (k) { return labelOf[k] || k; });
-        var d = bubble("ai", '<div class="maik-welcome">Added <b>' + names.length + '</b> finding' + (names.length === 1 ? "" : "s") + ' to Clinical Reasoning — <i>' + maikEscH(names.join(", ")) + '</i>. Nothing is diagnosed automatically; open the workspace to review the differential.</div>');
+        var d = bubble("ai", '<div class="maik-welcome">Added <b>' + names.length + '</b> finding' + (names.length === 1 ? "" : "s") + ' to Clinical Reasoning: <i>' + maikEscH(names.join(", ")) + '</i>. Nothing is diagnosed automatically; open the workspace to review the differential.</div>');
         var ob = document.createElement("button"); ob.className = "maik-chip"; ob.style.marginTop = "8px"; ob.textContent = "Open Clinical Reasoning →";
         ob.addEventListener("click", function () { close(); try { if (window.DX && DX.openWorkspace) DX.openWorkspace(); else if (window.DX && DX.open) DX.open({ workspace: true }); } catch (e) {} });
         d.appendChild(ob); scroll(); extractBtn.classList.remove("show");
-      }).catch(function () { exIdle(); toast("Couldn’t extract findings right now — please try again."); });
+      }).catch(function () { exIdle(); toast("Couldn’t extract findings right now: please try again."); });
     });
     qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikBuddyCue("typing"); });
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
@@ -10914,6 +11618,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var _inv = 1 / z;
     var _sh = document.getElementById("hvSheet"); if (_sh) _sh.style.zoom = _inv;
     var _scr = document.getElementById("hvScrim"); if (_scr) _scr.style.zoom = _inv;
+    // Launch logo (owner 2026-12-07): the native launch logo is drawn at 107 pt, 64.8 pt above centre. The boot splash
+    // it hands over to stays out of the app zoom so the two line up and the logo does not shrink when this runs.
+    var _sb = document.getElementById("smdBootSplash"); if (_sb && _sb.classList.contains("sbs-held")) _sb.style.zoom = _inv;
   }
   window.SMD_ZOOM = { prep: prepZoomD, now: zoomOfD, apply: zoomNowD };
   try {
@@ -11000,9 +11707,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><div class="hv-d-row"><h4 style="margin:0">Font size</h4><span class="hv-d-val" id="hvFsv">100%</span></div><input type="range" id="hvFs" min="80" max="200" step="5" value="100" aria-label="Font size percent"><div class="hv-info" style="margin-top:6px">Up to 200% for low vision. Follows your device text size if set larger.</div></div>' +
       '<div class="hv-d-sec"><h4>Display density</h4><div class="hv-seg" id="hvDens"><button data-d="compact">Compact</button><button data-d="default">Default</button><button data-d="comfortable">Comfort</button><button data-d="large">Large</button></div></div>' +
       '<div class="hv-d-sec"><h4>Quick presets</h4><div class="hv-pre" id="hvPre"><button data-p="default">Default</button><button data-p="small">Small screen</button><button data-p="large">Large screen</button><button data-p="senior">Senior friendly</button><button data-p="access">Accessibility XL</button></div></div>' +
-      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto"></button></div></div>' +
-      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics"></button></div></div>' : '') +
-      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds"></button></div></div>' : '') +
+      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto" role="switch" aria-checked="false" aria-label="Optimise for this device"></button></div></div>' +
+      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics" role="switch" aria-checked="false" aria-label="Vibration feedback on tap"></button></div></div>' : '') +
+      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds" role="switch" aria-checked="false" aria-label="Soft interface sounds"></button></div></div>' : '') +
       '<div class="hv-d-sec"><h4>Theme</h4><div class="hv-theme" id="hvTheme">' +
         THEMES.map(function (t) { return '<button class="hv-th" data-t="' + t.id + '" style="--sw-paper:' + t.paper + ';--sw-acc:' + t.accent + '"><span class="hv-th-dot"></span><span class="hv-th-nm">' + t.name + '</span></button>'; }).join("") +
       '</div></div>' +
@@ -11029,9 +11736,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><h4>Font</h4><div class="hv-fonts" id="hvFont">' +
         FONTS.map(function (f) { return '<button class="hv-fn" data-f="' + f.id + '" data-font="' + f.id + '">' + f.name + '</button>'; }).join("") +
       '</div></div>' +
-      '<div class="hv-d-sec"><h4>Headings</h4><div class="hv-seg" id="hvHead"><button data-h="default">Default</button><button data-h="script">Script</button></div><div class="hv-info" style="margin-top:6px">Decorative — titles only; never doses.</div></div>' +
+      '<div class="hv-d-sec"><h4>Headings</h4><div class="hv-seg" id="hvHead"><button data-h="default">Default</button><button data-h="script">Script</button></div><div class="hv-info" style="margin-top:6px">Decorative: titles only; never doses.</div></div>' +
       '<button class="hv-reset" id="hvReset">Reset to defaults</button>' +
-      '<div class="hv-info" style="margin-top:12px">Changes readability &amp; spacing only — never medical content. Saved on this device.</div>');
+      '<div class="hv-info" style="margin-top:12px">Changes readability &amp; spacing only: never medical content. Saved on this device.</div>');
     var s = sheetEl();
     if (window.SMD_SETTINGS_UI && SMD_SETTINGS_UI.enabled()) {
       s.classList.add("settings-display");
@@ -11200,7 +11907,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var a = s.querySelector("#hvAuto"); if (a) a.classList.toggle("on", ds.autoFit);
     var hp = s.querySelector("#hvHaptics"); if (hp) hp.classList.toggle("on", !!(window.SMD_HAPTICS && SMD_HAPTICS.enabled()));
     var sn2 = s.querySelector("#hvSounds"); if (sn2) sn2.classList.toggle("on", !!(window.SMD_SOUND && SMD_SOUND.enabled()));
-    [a, hp].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : "Vibration feedback on tap"); } });
+    [a, hp, sn2].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : (b === hp ? "Vibration feedback on tap" : "Soft interface sounds")); } });
     var d = s.querySelector("#hvDet"); if (d) d.textContent = window.innerWidth + "×" + window.innerHeight + " · DPR " + (window.devicePixelRatio || 1).toFixed(2);
     s.querySelectorAll("#hvTheme .hv-th").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === ds.theme); });
     var hcv = s.querySelector("#hvHomeColor"); if (hcv && document.activeElement !== hcv) hcv.value = ds.homeColor || "";
@@ -11296,7 +12003,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
 
   /* ---- data ---- */
   function fetchNotices() {
-    return fetch(NOTIF_API + "?auto=0&limit=50", { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); })
+    // notices=1: items published by hand plus the most important new updates the weekly job picks (server side).
+    return fetch(NOTIF_API + "?notices=1&limit=50", { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); })
       .then(function (j) { _notifItems = (j && j.items) || []; return _notifItems; }).catch(function () { _notifItems = _notifItems || []; return _notifItems; });
   }
   function fetchFeed(reset) {
@@ -11327,30 +12035,51 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
   /* ---- Tab 1: app notices ---- */
   function nItemHTML(it) {
     var hi = it.importance === "high" || it.importance === "critical";
-    var link = it.url ? '<a class="mu-srclink" href="' + nEsc(it.url) + '" target="_blank" rel="noopener noreferrer">Read source</a>' : "";
-    return '<li class="mu-row mu-row-static">' +
+    var link = it.url ? '<a class="mu-srclink" href="' + nEsc(it.url) + '" target="_blank" rel="noopener noreferrer">Reference</a>' : "";
+    // Plain-text preview of the full summary (markdown stripped, never cut mid-word); tap the row for the whole update.
+    var lead = nTeaser(it.summary || it.body, 280);
+    var tap = it.id ? ' data-uid="' + nEsc(it.id) + '" role="button" tabindex="0"' : "";
+    return '<li class="mu-row mu-row-static"' + tap + '>' +
       '<div class="mu-line1"><span class="mu-kind">' + nEsc((NCAT_TXT[it.category] || "Update")) + '</span>' +
         (hi ? '<span class="mu-imp">Important</span>' : "") + '<time class="mu-when">' + nEsc(nWhen(it.ts)) + '</time></div>' +
       '<h3 class="mu-title">' + nEsc(it.title) + '</h3>' +
-      (it.body ? '<p class="mu-lead mu-lead-full">' + nEsc(it.body) + '</p>' : "") +
+      (lead ? '<p class="mu-lead mu-lead-full">' + nEsc(lead) + '</p>' : "") +
       ((it.source || link) ? '<div class="mu-src">' + (it.source ? nEsc(it.source) : "") + link + '</div>' : "") +
       '</li>';
   }
   function renderNotices() {
     var body = _notifRoot && _notifRoot.querySelector("#ntfNotices"); if (!body) return;
-    var items = _notifItems || [];
+    var items = (_notifItems || []).slice().sort(function (x, y) { return (y.ts || 0) - (x.ts || 0); });
     body.innerHTML = items.length ? '<ul class="mu-group">' + items.map(nItemHTML).join("") + '</ul>'
-      : '<div class="mu-empty"><b>No notifications</b><span>Announcements from the StewardMD team will appear here.</span></div>';
+      : '<div class="mu-empty"><b>No notifications</b><span>Announcements from the StewardMD team and each week\u2019s most important medical updates appear here.</span></div>';
     muReveal(body);
   }
 
   /* ---- Tab 2: medical updates feed ---- */
-  // Teaser: first line of the summary, markdown stripped, cut at a word boundary.
+  // Summaries are light markdown (**bold**, "• " bullets, bold colon-headings). Cards show plain text:
+  // strip the markup and join the lines into prose. Same rules as functions/_updates_util.js plainText().
+  function nPlain(src) {
+    return String(src || "").split(/\r?\n/).map(function (ln) {
+      return ln.replace(/(^|\s)[*\u2022]\s+(?=\*\*|[A-Z0-9])/g, "$1")
+        .replace(/^\s*#{1,6}\s+/, "")
+        .replace(/^\s*(?:[•\-\*\u2022]|\d+[.)])\s+/, "")
+        .replace(/\*\*|__/g, "")
+        .replace(/(^|[\s(])[*_](\S(?:[^*_]*\S)?)[*_](?=[\s).,;:!?]|$)/g, "$1$2")
+        .replace(/`+/g, "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/\s+/g, " ").trim();
+    }).filter(Boolean).map(function (ln) { return /[.!?:;\u2026]$/.test(ln) ? ln : ln + "."; })
+      .join(" ").replace(/:\./g, ":").replace(/\s+([.,;:!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  }
+  // Teaser: plain text, whole sentences when they fit, else cut at a word boundary with an ellipsis.
   function nTeaser(src, n) {
-    var t = String(src || "").split("\n")[0].replace(/\*\*/g, "").replace(/^[•\-\*]\s+/, "").trim();
+    var t = nPlain(src);
     if (t.length <= n) return t;
-    t = t.slice(0, n); var sp = t.lastIndexOf(" ");
-    return (sp > n * 0.6 ? t.slice(0, sp) : t).replace(/[\s,.;:]+$/, "") + "\u2026";
+    var head = t.slice(0, n);
+    var stop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+    if (stop >= n * 0.5) return head.slice(0, stop + 1);
+    var sp = head.lastIndexOf(" ");
+    return (sp > 0 ? head.slice(0, sp) : head).replace(/[\s,.;:(\-]+$/, "") + "\u2026";
   }
   var _feedPrevSeen = 0;   // seen-timestamp captured when the panel opened, so unread rows can be marked
   var TYPE_TXT = { guideline: "Guideline", drug_approval: "Drug approval", safety_alert: "Safety alert", trial: "Trial" };
@@ -11505,6 +12234,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (_activeTab !== "updates" || _feedEnd || _feedLoading) return;
       if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 120) fetchFeed(false).then(renderFeed);
     });
+    // Notifications rows open the same detail page; the Reference link keeps its own tap.
+    var nl = _notifRoot.querySelector("#ntfNotices");
+    nl.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) return;
+      var row = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (row) openDetail(row.getAttribute("data-uid"));
+    });
+    nl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest && e.target.closest("a")) return;
+      var row = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (row) { e.preventDefault(); openDetail(row.getAttribute("data-uid")); }
+    });
     _notifRoot.querySelector("#ntfFeed").addEventListener("click", function (e) {
       var card = e.target.closest && e.target.closest(".mu-row[data-uid]"); if (card) openDetail(card.getAttribute("data-uid"));
     });
@@ -11595,26 +12335,30 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }, { passive: true });
     }
     // pull to refresh (touch only; native-feeling resistance)
-    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58;
+    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58, ptrArmed = false;
     if (sc && ptr) {
-      sc.addEventListener("touchstart", function (e) { if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
+      sc.addEventListener("touchstart", function (e) { ptrArmed = false; if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
       sc.addEventListener("touchmove", function (e) {
         if (y0 == null) return;
-        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; return; }
+        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; ptrArmed = false; return; }
         pull = Math.min(MAX, dy * 0.45);
         ptr.style.height = pull + "px";
         if (ic) { ic.style.opacity = String(Math.min(1, pull / GO)); ic.style.transform = "rotate(" + (pull / GO) * 270 + "deg)"; }
-        ptr.classList.toggle("is-armed", pull >= GO);
+        var isArmed = pull >= GO;
+        ptr.classList.toggle("is-armed", isArmed);
+        if (isArmed && !ptrArmed) { ptrArmed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e0) {} }
+        else if (!isArmed && ptrArmed) { ptrArmed = false; }
       }, { passive: true });
       sc.addEventListener("touchend", function () {
-        if (y0 == null) return; y0 = null;
+        if (y0 == null) return; y0 = null; ptrArmed = false;
         ptr.style.transition = "";
         if (pull >= GO && _activeTab === "updates") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
-          try { if (window.SMD_haptic) SMD_haptic("light"); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           muLoadFeed(true, true);
         } else if (pull >= GO && _activeTab === "notices") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           fetchNotices().then(function () { renderNotices(); muPtrDone(); });
         } else ptr.style.height = "0px";
         ptr.classList.remove("is-armed"); pull = 0;
@@ -11641,7 +12385,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     var rows = pr("Class", ph.drug_class) + pr("Indications", ph.indications) + pr("Dose", ph.dose) + pr("Duration", ph.duration) + pr("Contraindications", ph.contraindications);
     if (!rows) return "";
-    return '<div class="dt-sec"><h4>💊 Prescribing snapshot</h4>' + rows + '<div style="margin-top:8px;font-size:11.5px;opacity:.6">AI-summarised — verify against the official label before prescribing.</div></div>';
+    return '<div class="dt-sec"><h4>💊 Prescribing snapshot</h4>' + rows + '<div style="margin-top:8px;font-size:11.5px;opacity:.6">AI-summarised: verify against the official label before prescribing.</div></div>';
   }
   function renderDetail(data) {
     var body = _detailRoot && _detailRoot.querySelector("#dtBody"); if (!body) return;
@@ -11690,8 +12434,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var sh = body.querySelector("#dtShare");
     if (sh) sh.addEventListener("click", function () {
       var url = it.url || location.href, txt = it.title || "StewardMD medical update";
-      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); }
-      else { try { navigator.clipboard.writeText(txt + " — " + url); toast("Link copied"); } catch (e) {} }
+      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} }
+      else { try { navigator.clipboard.writeText(txt + ": " + url).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); } catch (e) {} }
     });
     var dl = body.querySelector("#dtDelete");
     if (dl) dl.addEventListener("click", function () {
@@ -11704,7 +12448,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           .then(function (j) {
             if (j && j.ok) { if (window.toast) toast("Deleted"); if (_detailRoot) _detailRoot.classList.remove("on"); try { fetchFeed(true).then(renderFeed); } catch (e) {} }
             else { dl.disabled = false; if (window.toast) toast(j && j.error === "unauthorised" ? "Not an owner account" : "Couldn't delete"); }
-          }, function () { dl.disabled = false; if (window.toast) toast("Couldn't delete — check connection"); });
+          }, function () { dl.disabled = false; if (window.toast) toast("Couldn't delete: check connection"); });
       }, function () { dl.disabled = false; });
     });
   }
@@ -12157,7 +12901,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           toast("Phone alerts enabled ✅"); renderPushRow();
         });
       });
-    }).catch(function () { toast("Couldn't enable notifications — try again."); renderPushRow(); });
+    }).catch(function () { toast("Couldn't enable notifications: try again."); renderPushRow(); });
   }
   function disablePush() {
     navigator.serviceWorker.ready.then(function (reg) {
@@ -12484,11 +13228,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-ptr-ic{display:grid;place-items:center;opacity:0}.mu .mu-ptr-ic .smd-ico{width:22px;height:22px}",
       ".mu .mu-ptr.is-armed{color:var(--mu-acc)}.mu .mu-ptr.is-loading .mu-ptr-ic{opacity:1!important;color:var(--mu-acc);animation:muSpin .8s linear infinite}",
       // search + filters
-      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--mu-fill);color:var(--mu-mut)}",
+      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:var(--mu-fill);color:var(--mu-mut)}",
       ".mu .mu-search .smd-ico{width:18px;height:18px;flex:0 0 18px}",
       ".mu .mu-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:400 16px var(--mu-f);color:var(--mu-ink);-webkit-appearance:none;appearance:none}",
       ".mu .mu-search input::placeholder{color:var(--mu-mut);opacity:1}",
-      ".mu .mu-search:focus-within{box-shadow:0 0 0 2px var(--mu-acc)}",
+      ".mu .mu-search:focus-within{box-shadow:none;border-color:color-mix(in srgb,var(--mu-ink) 28%,transparent)}",
       ".mu .mu-filters{display:flex;align-items:center;gap:6px;margin:10px -16px 0}",
       ".mu .mu-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:6px 8px 6px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}.mu .mu-chips::-webkit-scrollbar{display:none}",
       ".mu .mu-chip{position:relative;flex:0 0 auto;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--mu-line);background:var(--mu-surface);color:var(--mu-ink);font:500 14px var(--mu-f);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s,border-color .18s}",
@@ -12499,7 +13243,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-branch{position:relative;flex:0 0 auto;margin-right:16px}",
       ".mu .mu-branch::after{content:'';position:absolute;right:2px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid var(--mu-acc);border-bottom:1.6px solid var(--mu-acc);transform:rotate(45deg);pointer-events:none}",
       ".mu .mu-branch select{height:44px;max-width:130px;padding:0 16px 0 4px;border:0;background:none;font:600 14px var(--mu-f);color:var(--mu-acc);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;cursor:pointer}",
-      ".mu .mu-branch select:focus-visible{outline:2px solid var(--mu-acc);outline-offset:0;border-radius:6px}",
+      ".mu .mu-branch select:focus-visible{outline:none;box-shadow:none}",
       // phone alert status
       ".mu .mu-push:empty{display:none}.mu .mu-push{margin:12px 0 0}",
       ".mu .mu-pstat{display:flex;align-items:center;gap:6px;font:400 13.5px var(--mu-f);color:var(--mu-mut)}",
@@ -12521,7 +13265,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-row-static{display:block;padding:14px 20px}",
       ".mu .mu-dcol{display:flex;flex-direction:column;align-items:center;padding-top:2px;font:500 12px/1.2 var(--mu-f);color:var(--mu-mut);text-transform:uppercase;letter-spacing:.02em}",
       ".mu .mu-dcol b{font:600 22px/1 var(--mu-f);letter-spacing:-.02em;color:var(--mu-ink);font-variant-numeric:tabular-nums}",
-      ".mu .mu-row-static{cursor:default}",
+      ".mu .mu-row-static{cursor:default}.mu .mu-row-static[data-uid]{cursor:pointer}",
       ".mu .mu-row[data-uid]:active{background:var(--mu-press)}",
       "@media (hover:hover){.mu .mu-row[data-uid]:hover{background:var(--mu-press)}}",
       ".mu .mu-row:focus-visible{outline:2px solid var(--mu-acc);outline-offset:-2px}",
@@ -12609,7 +13353,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (body.querySelector("#smdRecentCasesBtn")) return;
     var b = document.createElement("button");
     b.id = "smdRecentCasesBtn"; b.type = "button";
-    b.innerHTML = window.icon("clock") + " Recent Cases <span style=\"font-weight:600;opacity:.7\">— last 5 you worked on</span>";
+    b.innerHTML = window.icon("clock") + " Recent Cases <span style=\"font-weight:600;opacity:.7\">: last 5 you worked on</span>";
     b.style.cssText = "display:block;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line,#E2E8F0);border-radius:12px;background:var(--panel,#fff);color:var(--teal,#0F766E);font:700 13px var(--sans,'Inter',system-ui,sans-serif);cursor:pointer;text-align:left";
     b.addEventListener("click", function () { if (window.SMD_openRecentCases) window.SMD_openRecentCases(); else toast("Recent cases loading…"); });
     var bar = body.querySelector(".mcp-storage-bar");
@@ -12655,19 +13399,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ? '<img class="smd-sba-pic" src="' + smdEsc(a.picture) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=&quot;smd-sba-pic smd-sba-ph&quot;>' + smdEsc(initial) + '</div>\'">'
         : '<div class="smd-sba-pic smd-sba-ph">' + smdEsc(initial) + '</div>';
       // Your photo + name is the way into the profile — tapping your own face should show you
-      // your account, not be decoration. One button wraps the photo and the identity lines; Sign
-      // out stays a separate control beside it.
+      // your account, not be decoration. One button wraps the photo and the identity lines.
+      // Owner 2026-12-16: the Sign out button beside it cut the name to "Manoj Kuma..." and the email
+      // in half. The identity now gets the full width (name up to two lines, email wraps); Sign out
+      // lives in the profile this card opens.
       box.innerHTML = '<button id="smdSbProfile" type="button" aria-label="Open your profile" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit">' + pic +
         '<span class="smd-sba-info"><span class="smd-sba-name" style="display:block">' + smdEsc(a.name || "Signed in") + '</span>' +
         '<span class="smd-sba-email" style="display:block">' + smdEsc(a.email) + '</span>' +
         '<span class="smd-sba-prov" style="display:block">' + acctProviderLabel(a, false) + ' · View profile</span>' +
-        ((a.hospital || a.hospitalName) ? '<span class="smd-sba-hosp" style="display:block;font:600 11.5px var(--sans,system-ui);color:var(--teal,#0e6e63);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + smdEsc(a.hospital || a.hospitalName) + '</span>' : '') +
-        '</span></button>' +
-        '<button class="smd-sba-btn" id="smdSbSignOut" type="button">Sign out</button>';
+        ((a.hospital || a.hospitalName) ? '<span class="smd-sba-hosp" style="display:block;font:600 11.5px var(--sans,system-ui);color:var(--teal,#0e6e63);margin-top:2px">' + smdEsc(a.hospital || a.hospitalName) + '</span>' : '') +
+        '</span><svg class="smd-sba-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     } else {
       box.innerHTML = '<div class="smd-sba-pic smd-sba-ph">?</div>' +
         '<div class="smd-sba-info"><div class="smd-sba-name">Not signed in</div>' +
-        '<div class="smd-sba-email">Guest mode — cloud sync off</div></div>' +
+        '<div class="smd-sba-email">Guest mode: cloud sync off</div></div>' +
         '<button class="smd-sba-btn" id="smdSbSignIn" type="button">Sign in</button>';
     }
   }

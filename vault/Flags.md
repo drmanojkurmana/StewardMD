@@ -259,7 +259,7 @@ default (ON) is what you get.
 | `smd_dose_calc` | **ON** | [[Dose Calculator]]. Owner 2026-09-28: monograph doses are verified, so the calculator ships on. Off per device with `smd_dose_calc = "0"` or `?dosecalc=0`. |
 | `smd_prep` | **ON** | [[PrepNucleus]] exam prep. Owner 2026-10-06: "Merge deploy on for all as app still not published for public." Off per device: `?prep=0` or `smd_prep = "0"`. |
 | `smd_prep_arena` | **ON** | PrepNucleus Arena (battles, daily/weekly events, boards, social). Same owner decision. Off: `?arena=0` or `smd_prep_arena = "0"`. |
-| `smd_prep_pro_enforce` | OFF | PrepNucleus free-tier limits and paywall. Stays OFF until a real payment test (owner). |
+| `smd_prep_pro_enforce` | **ON** | PrepNucleus free-tier limits and paywall. Owner 2026-12-04: "Turn ON now" (before a real payment test; risk noted in [[decisions/Decisions]]). Kill switch per device: `smd_prep_pro_enforce = "0"`. |
 | `smd_prep_sound` | OFF | PrepNucleus Sound (focus ambience + provider handoff). Requires `smd_prep`. Opt-in per device: `smd_prep_sound = "1"` or `?sound=1`; off leaves PrepNucleus unchanged. `smd_prep_sound_spotify` (mini-player) is reserved for job rs-spotify. See [[PrepNucleus-Sound]]. |
 | `smd_prep_focus` | OFF | PrepNucleus Focus (timer, Pomodoro, stopwatch, app blocking via native `SmdFocus`). Requires `smd_prep`. Opt-in: `smd_prep_focus = "1"` or `?focus=1`; off keeps the Play Focus room. See [[plans/PrepNucleus-Focus]]. |
 | `smd_onboard_story` | OFF | Onboarding particle story (`onboard-story.js`): clinician track after the welcome role picker, prep track on the first PrepNucleus open. Once per device per track (`smd_story_seen_<track>`). Opt-in: `smd_onboard_story = "1"` or `?story=1` (also replays). Off: welcome and PrepNucleus onboarding as before. Figures: NEET-PG 2025 2,30,114 appeared (NBEMS), 52,244 PG seats (NMC, Nov 2025); refresh each exam year in `STATS`. |
@@ -385,7 +385,7 @@ Set in Cloudflare (env or the billing-cfg KV, which wins). These are not `localS
 | `VERIFY_NAME_ONLY_MATCH` | **OFF** | Auto-verify a certificate whose registration NUMBER could not be read but whose NAME could, when the register returns exactly ONE agreeing row (council-narrowed). A loosening of the rule, so the owner turns it on; `_verify_match.js` `uniqueNameMatch`, added 2026-09-02. Everything else in that change (core-first queries, D1 on empty, initials, 0.5 confidence floor) is unconditional. |
 | `VERIFIED_PRO_DAYS` | `7` | Length of the free Pro window a doctor earns by verifying. |
 | `UNVERIFIED_PURGE_ON` | **ON** | **DESTRUCTIVE, ARMED 2026-08-27 (owner).** The 7-day unverified-account sweep acts. Set `0` for report-only. Warning emails send either way. |
-| `UNVERIFIED_PURGE_HARD_DELETE` | **ON** | **IRREVERSIBLE, ARMED 2026-08-27 (owner).** Deletes the Firebase user, after `purgeUserData()` removes their cases, verification record, budget cache and Firestore profile/directory entry. Set `0` to *disable* the account instead (reversible). |
+| `UNVERIFIED_PURGE_HARD_DELETE` | **ON** | **IRREVERSIBLE, ARMED 2026-08-27 (owner).** Deletes the Firebase user, after `purgeUserData()` removes their cases, verification record, budget cache, Firestore profile/directory entry, and (since 2026-12-07) their PREP_ARENA_DB rows: MaiK history backup, PrepNucleus sync, own decks, Arena, social and play. Set `0` to *disable* the account instead (reversible). |
 | `AI_BUDGET_ON` | **ON** | Per-tier AI allowances (`_aibudget.js`). Default ON since 2026-08-27, so verification is worth something: unverified **0**, verified-not-Pro 5k, Pro 1M, physician 3M. Set `0` for the legacy flat caps. `BUDGET_FREE_TOKENS` / `BUDGET_PRO_TOKENS` / `BUDGET_PROMAX_TOKENS` tune each rung. |
 | `UNVERIFIED_PURGE_DAYS` | `7` | Age at which an unverified account is removed. |
 | `UNVERIFIED_WARN_DAYS` | `5` | Age at which the single warning email goes out. Nobody is removed who was never warned. |
@@ -487,3 +487,17 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_drug_drafts` | OFF | Shows the 126 StewardMD-authored draft drug monographs (`data/authored/`) for catalogue molecules with no US/Canadian/EU label. Owner's clinical call to turn on after review. See [[Scan-Meds and Drug Index]]. |
+| `smd_mono_plus` | **ON** | Richer drug page (`drug-mono-plus.js`, 2026-12-13): boxed-warning card and header badges, jump chips + tap-to-fold sections, Strengths, Before-the-first-dose checklist, infusion steps, lab calendar, Save + Recently viewed, Check interactions button. Off per device with `smd_mono_plus = "0"` or `?monoplus=0`; off renders the page exactly as before. See [[Scan-Meds and Drug Index]]. |
+
+## WhatsApp Share, added 2026-12-09 (`washare-flags.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_wa_share` | OFF | Master switch for WhatsApp send on Rx pad, OPD EMR, Clinical Documents, Colleagues, and Settings (`?washare=1`). Zero StewardMD server traffic; colleague mode de-identifies via `SMD_redactPHI` + `stripIdentifiers`. See [[WhatsApp Share]]. |
+| `smd_wa_share_footer` | **ON** | Appends `'Sent via StewardMD'` in the WhatsApp footer (`?washarefoot=0`, toggleable in Settings when `smd_wa_share` is ON). |
+
+## Lazy Boot, added 2026-12-12 (`lazy-boot.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_lazy_boot` | OFF | Defers 39 module script blocks (241 scripts) in `index.html` until first open (`?lazyboot=1` / `?smd_lazy_boot=1`). Default OFF while owner tests on phone; per-module kill switch `smd_lazy_boot_<name>="0"` (`?lazyboot_<name>=0`) restores eager load for any single module. See [[Lazy Boot]]. |

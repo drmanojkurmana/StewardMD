@@ -68,9 +68,9 @@ try {
   // a new answer is written the new way
   await ev(`window.SMD_AI.explainGroundedStream = window.SMD_AI.explainGrounded = function () { return Promise.resolve({ text: "Losartan 50 mg daily is an alternative.", mode: "grounded" }); }; return 1;`);
   await ev(`var e = document.getElementById("maikQ"); e.value = "what about losartan"; document.getElementById("maikSend").click(); return 1;`); await sleep(2500);
-  const idx = JSON.parse(await ev(`return localStorage.getItem("smd_maik_convos_d_auditb")`) || "[]");
+  const idx = JSON.parse(await ev(`var k = "smd_maik_convos_d_auditb"; return window.SMD_MKSTORE ? SMD_MKSTORE.get(k) : localStorage.getItem(k)`) || "[]");
   ok(idx.length >= 1 && idx.every((r) => !("html" in r)), `the conversation index holds no HTML (${idx.length} entries)`);
-  const own = await ev(`return localStorage.getItem("smd_maik_convh_d_auditb_old1") || ""`);
+  const own = await ev(`var k = "smd_maik_convh_d_auditb_old1"; return (window.SMD_MKSTORE ? SMD_MKSTORE.get(k) : localStorage.getItem(k)) || ""`);
   const ownTxt = own.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   ok(/amlodipine 5 mg/.test(ownTxt) && /losartan/i.test(ownTxt), "the conversation's HTML (old answer plus the new turn) lives under its own key");
 

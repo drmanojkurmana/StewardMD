@@ -910,7 +910,7 @@
       "#researchMD .rmd-checklist-btn { appearance: none; min-height: 48px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rmd-line, #e5ddce); background: var(--rmd-panel, #fffdf9); color: var(--rmd-ink, #e3ecea); font: 600 14px/1.2 var(--rmd-f, system-ui, sans-serif); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; }",
       "#researchMD .rmd-checklist-btn-primary { background: var(--rmd-acc-grad, #1b41bf); border-color: transparent; color: #fff; box-shadow: var(--rmd-lift, none); }",
       "#researchMD .rmd-checklist-btn[disabled], #researchMD .rmd-checklist-btn-primary[disabled] { background: var(--rmd-panel, #fffdf9); border: 1px dashed var(--rmd-line, #c6d0cf); color: var(--rmd-mut, #485458); box-shadow: none; cursor: not-allowed; opacity: 1; }",
-      "#researchMD .rmd-checklist-screen :focus-visible { outline: 2px solid var(--rmd-acc, #1b41bf); outline-offset: 2px; }",
+      "#researchMD .rmd-checklist-screen :focus-visible:not(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]), textarea, select, [contenteditable]) { outline: 2px solid var(--rmd-acc, #1b41bf); outline-offset: 2px; }",
       "#researchMD .rmd-checklist-counts { margin: 0 0 12px; font: 600 13px/1.4 var(--rmd-f, system-ui, sans-serif); }",
       "#researchMD .rmd-checklist-note, #researchMD .rmd-checklist-approved { margin: 0 0 12px; color: var(--rmd-mut, #93a4a8); font-size: 13px; }",
       "#researchMD .rmd-checklist-approved { color: var(--rmd-acc, #1b41bf); }",
@@ -1101,7 +1101,13 @@
     }
     if (st.filled) {
       counts = st.filled.counts || {};
-      h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">Filled ' + (counts.auto || 0) + '. Partial ' + (counts.partial || 0) + '. Manual ' + (counts.manual || 0) + '. Missing ' + (counts.missing || 0) + '.</p>');
+      var totCnt = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
+      var filledCnt = (counts.auto || 0) + (counts.manual || 0);
+      var needCnt = (counts.partial || 0) + (counts.missing || 0);
+      var cntSummary = needCnt > 0
+        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
+        : ("All " + totCnt + " items filled.");
+      h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">' + esc(cntSummary) + '</p>');
       h.push('<div class="rmd-checklist-layout">');
       h.push('<div class="rmd-checklist-items">');
       items = st.filled.items || [];
@@ -1110,7 +1116,8 @@
         var g = groups[i];
         var j;
         h.push('<section class="rmd-checklist-section" data-rmd-section="' + esc(g.title) + '">');
-        h.push('<h3>' + esc(g.title || "Section") + '</h3>');
+        var dupHead = g.items && g.items.length === 1 && String(g.items[0].title || "").toLowerCase() === String(g.title || "").toLowerCase();
+        if (!dupHead) h.push('<h3>' + esc(g.title || "Section") + '</h3>');
         for (j = 0; j < g.items.length; j++) h.push(itemHtml(g.items[j]));
         h.push('</section>');
       }
@@ -1236,7 +1243,12 @@
     if (st.filled) st.filled.counts = counts;
     el = root.querySelector("[data-rmd-counts]");
     if (el) {
-      el.textContent = "Filled " + counts.auto + ". Partial " + counts.partial + ". Manual " + counts.manual + ". Missing " + counts.missing + ".";
+      var totCnt2 = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
+      var filledCnt2 = (counts.auto || 0) + (counts.manual || 0);
+      var needCnt2 = (counts.partial || 0) + (counts.missing || 0);
+      el.textContent = needCnt2 > 0
+        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
+        : ("All " + totCnt2 + " items filled.");
     }
   }
 

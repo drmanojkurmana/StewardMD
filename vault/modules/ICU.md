@@ -12,7 +12,7 @@ calculators, guided clinical workflow, imaging import, alerts, Lab Watch.
 - `icu.js` — the dashboard (INF/ICU merged; `INF.openDashboard` aliased to `ICU.open`)
 - `clinical-vocab.js` (`SMD_VOCAB`) — reusable engine-safe finding vocab (documentation-only chips)
 - unit registry: `UNIT_REGISTRY`/`SMD_UNITS` + `fmtLab` + `unitSystem` pref
-- collab: `icu-collab.js` (Firestore rounds/tasks/timeline/notifs)
+- collab: `icu-collab.js` (Firestore rounds/tasks/timeline/notifs) + `icu-crypto.js` (at-rest AES-256-GCM encryption for shared patient PHI) + `functions/_icu_crypto.js` + `functions/api/icu/[[path]].js` (`POST /api/icu/group-key`)
 
 ## Sub-features / branches
 - Guided Clinical Workflow (findings→working dx→Deep Review) — LIVE, flag `smd_icu_dxflow`
@@ -79,6 +79,7 @@ calculators, guided clinical workflow, imaging import, alerts, Lab Watch.
   BOTH `icu.js` and `icu-collab.js` (only "0" = solo). Settings switch = `grpSetMode()`, in place, no reload
   (2026-10-28; it used to `location.reload()` the whole app). `grpStopAll()` is the one teardown for every shared-unit
   listener/timer. Test: `test/run-icu-grptoggle.mjs`.
+- ICU collab at-rest encryption (2026-12-12, `secicu`, ships ON with no flag) — `icu-crypto.js` loads before `icu-collab.js` in `index.html` (and is copied into `www/` by `scripts/build-www.sh`). Shared patient PHI (`name`, `dx`, `bed`, `state`) is encrypted on-device with AES-256-GCM (`eg1:...`) using the per-group key from `POST /api/icu/group-key` (membership-gated, derived from `ICU_GROUP_KEY_SECRET`), failing closed on writes if the key is unavailable. Readers accept both encrypted and legacy plaintext docs; opening a group or patient safely migrates plaintext docs by writing `enc` first (confirming the write) before deleting plaintext fields (`FieldValue.delete()`), preserving `expiresAt` and `severity`. When a doc has BOTH `enc` and plaintext fields, plaintext is newest (an older-bundle device saved over a stale `enc`): readers show the plaintext values, and migration re-encrypts FROM the plaintext before stripping it (the old `enc` is never decrypted and trusted). `upsertPatient` on the new client encrypts first and sends only delete sentinels for `name`/`dx`/`bed`/`state`, never plaintext values. Deploy requirement: `ICU_GROUP_KEY_SECRET` must be set as a Cloudflare Pages secret. Tests: `test/icu-collab-encrypt.test.mjs`, `test/icu-crypto.test.mjs`, `test/run-icu-encrypt-ui.mjs`.
 - Alert-safety fix — `fix/icu-alert-safety` committed NOT pushed
 - Lab Watch — needs Google/Apple sign-in for 24/7
 

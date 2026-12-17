@@ -99,6 +99,9 @@
     return c;
   }
   var MINUTES = [15, 30, 60, 90, 120];
+  // The first-open goals (prep-ob2.js: 5, 10, 20 min) are kept too; Settings lists the current one beside MINUTES.
+  var OB_MINUTES = [5, 10, 20];
+  function minsWith(cur) { return MINUTES.indexOf(cur) >= 0 || OB_MINUTES.indexOf(cur) < 0 ? MINUTES : [cur].concat(MINUTES).sort(function (a, b) { return a - b; }); }
   /* Blueprints: marks per subject as published. FMGE: NBEMS FMGE October 2026 information bulletin, section 12.2
      (pre and para clinical 100, clinical 200). Radiotherapy (5) has no subject in the bank and is left out. */
   var BLUEPRINT = {
@@ -110,7 +113,11 @@
 
   function choiceOf(id) { for (var i = 0; i < EXAM_CHOICES.length; i++) if (EXAM_CHOICES[i].id === id) return EXAM_CHOICES[i]; return null; }
   function emptyCfg() { return { ob: 0, exam: null, date: null, min: 30, rem: null }; }
-  function needsOnboard(store) { return !(store && store.pl && store.pl.ob); }
+  // v2 first open (prep-ob2.js, flag smd_prep_ob2 default ON): shown until pl.ob2, while nothing is answered yet.
+  function needsOnboard(store) {
+    if (!NODE && G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.needs(store);
+    return !(store && store.pl && store.pl.ob);
+  }
   // "YYYY-MM-DD" -> local day number on the same scale as SPECIALTY_CORE.dayNum; null when not a date.
   function dayOfDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
   // Days to the exam: null without a date or once it has passed; 0 on the day.
@@ -666,10 +673,10 @@
     out.date = step ? calBody :
       '<button type="button" class="pl-cell" data-act="p-f-calopen" aria-expanded="' + !!P.calOpen + '" aria-controls="plCalBox"><span class="pn-rb"><b>' + (c.date ? esc(dateLabel(c.date)) : "Not decided yet") + "</b><small>" + (c.date ? (left > 1 ? "In " + left + " days" : left === 1 ? "Tomorrow" : "Today") : "Pick the day to count down to") + '</small></span><span class="pl-chev" aria-hidden="true">' + ic("chev") + "</span></button>" +
       '<div id="plCalBox" class="pl-calbox' + (P.calJust ? " pl-in" : "") + '"' + (P.calOpen ? "" : " hidden") + ">" + calBody + "</div>";
-    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + MINUTES.map(function (m) {
+    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + minsWith(c.min).map(function (m) {
       var on = c.min === m;
       return '<button type="button" class="pl-opt' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-act="p-f-min" data-v="' + m + '"><span class="pn-rb"><b>' + minLabel(m) + "</b><small>About " + m + " questions, or reviews and a lesson</small></span><span class=\"pl-dot\" aria-hidden=\"true\">" + (on ? ic("check") : "") + "</span></button>";
-    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", MINUTES.map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
+    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", minsWith(c.min).map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
     var rt = /^(\d{2}):(\d{2})$/.exec(c.rem || "") || [0, "07", "30"];
     out.rem = '<div class="pl-time' + (c.rem ? "" : " off") + '" role="group" aria-label="Reminder time">' + spin("h", +rt[1], 24, "Hour", !c.rem) + '<b class="pl-tsep" aria-hidden="true">:</b>' + spin("m", Math.round(+rt[2] / 5) * 5 % 60, 60, "Minutes", !c.rem) + "</div>" +
       '<div class="pn-wrap">' + chip("p-f-norem", "1", !c.rem, "No reminder") + "</div>" +
@@ -764,7 +771,7 @@
   function apply(c) {
     var s = store(), ch = choiceOf((c || {}).exam);
     c = normalizePlan({ exam: ch ? ch.id : null, group: c.group, subject: c.subject, date: c.date || null,
-      min: MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
+      min: MINUTES.indexOf(c.min) >= 0 || OB_MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
     s.pl = { ob: 1, exam: c.exam, date: c.date, min: c.min, rem: c.rem };
     if (c.group) s.pl.group = c.group;
     if (c.subject) s.pl.subject = c.subject;
@@ -783,6 +790,7 @@
   ];
   function onboard(h) {
     H = h;
+    if (G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.open(h);
     if (!P.ob) { P.ob = { i: 0, sub: null, c: { exam: null, date: null, min: 30, rem: null } }; P.cal = null; }
     var o = P.ob;
     // NEET-SS asks the group on its own pages after the exam step: Step 1 who you are, Step 2 your shortlist.
@@ -860,6 +868,7 @@
   function act(a, b, h) {
     H = h;
     var v = b.getAttribute("data-v");
+    if (a.indexOf("p-o2-") === 0) return G.PREP_OB2 ? G.PREP_OB2.act(a, b, h) : false;
     if (a === "p-why") return whySheet();
     if (a === "p-settings") return settingsSheet();
     // Study buddy (prep-buddy.js): look, energy, show or hide; saved at once, the sheet redraws in place.
@@ -933,6 +942,7 @@
   // PREP.back() asks first: a sheet closes; inside onboarding a step goes back.
   function back() {
     if (P.sheet) { closeSheet(); return true; }
+    if (G.PREP_OB2 && G.PREP_OB2.active() && H && H.stack().length === 1) return G.PREP_OB2.back();
     if (P.ob && H && H.stackTop && H.stack().length === 1 && (P.ob.i > 0 || (P.ob.i === 0 && P.ob.sub))) {
       if (P.ob.i === 0) P.ob.sub = P.ob.sub === "spec" ? "who" : null;
       else P.ob.i--;
@@ -940,7 +950,7 @@
     }
     return false;
   }
-  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
+  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_OB2) G.PREP_OB2.leave(); if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
 
   /* ensure(h): today's plan made (ReWise's Start buttons use its items). One make at a time. */
   var making = null;
@@ -950,5 +960,5 @@
     if (!making) making = lessonList().then(function (lessons) { making = null; return planValid(store()) ? store().pt : makePlan(lessons); }, function () { making = null; });
     return making;
   }
-  G.PREP_PLAN = { ensure: ensure, needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  G.PREP_PLAN = { ensure: ensure, needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, applyPlan: apply, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

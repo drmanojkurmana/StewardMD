@@ -35,14 +35,39 @@
 .pn-root .pv-boss-end.won .pn-big { color: var(--pn-ok); }
 .pn-root .pv-boss-end.lost .pn-big { color: var(--pn-bad); }
 
-/* Voice: status on its own line (heard text stays readable), controls on one row, 44px targets, 8px gaps. */
-.pn-root .pv-voicebar { display: flex; flex-direction: column; gap: 2px; padding: 6px 16px 8px; background: var(--pn-pri-soft); color: var(--pn-pri-ink); font-weight: 600; }
-.pn-root .pv-vstat { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
-.pn-root .pv-vbtns { display: flex; align-items: center; gap: 8px; }
-.pn-root .pv-vbtns .pv-vspd { margin-right: auto; font-variant-numeric: tabular-nums; }
-.pn-root .pv-voicebar .pn-link { min-height: 44px; }
-/* The one-time natural-voice download card inside Voice mode (reuses the lessons' .pn-vdl rows and track). */
-.pn-root #pvVoiceDl .pv-vdl { margin: 10px 12px 0; padding: 12px 14px; border-radius: var(--pn-r-lg); background: var(--pn-s1); border: 1px solid var(--pn-edge); }
+/* Voice dock (owner 2026-12-07, after Gemini Live: "it should mix into the lower screen rather than separate"). No box:
+   the light rises out of the bottom edge of the screen, full width, and fades up into the page; the state, the words
+   just heard and the round buttons float on it. A flex child at the foot of the PrepNucleus column, so the question
+   scrolls above it; the light reaches a little above it, never taking taps (pointer-events: none). */
+.pn-root .pv-vdock { position: relative; z-index: 1; flex: 0 0 auto; width: 100%; padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: transparent; }
+.pn-root .pv-vpill { position: static; display: flex; align-items: center; gap: 8px; max-width: 720px; min-height: 56px; margin: 0 auto; color: var(--pn-text); }
+.pn-root .pv-vwave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% + 120px); z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 60%, transparent); mask-image: linear-gradient(to top, #000 60%, transparent); }
+.pn-root .pv-vwave:not(.pv-vliq) { filter: blur(16px) saturate(1.35); transform: translateZ(0); }
+.pn-root .pv-vtx, .pn-root .pv-vb { position: relative; z-index: 1; }
+.pn-root .pv-vtx { text-shadow: 0 1px 10px var(--pn-bg, #f3f1ec), 0 0 2px var(--pn-bg, #f3f1ec); flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 4px; }
+.pn-root #pvVoiceT { font-weight: 650; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+.pn-root #pvVoiceS { font-size: 13px; line-height: 1.3; color: var(--pn-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-root .pv-vb { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--pn-edge); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pn-card); color: var(--pn-text); box-shadow: var(--pn-shadow); font: 650 14px/1 var(--pn-num); font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: transform var(--pn-d-press) var(--pn-ease); -webkit-tap-highlight-color: transparent; }
+.pn-root .pv-vb:active { transform: scale(.94); }
+.pn-root .pv-vb:focus-visible { outline: 2px solid var(--pn-ring); outline-offset: 2px; }
+.pn-root .pv-vgo { background: #42cdb5; border-color: #42cdb5; color: #071318; }
+@media (prefers-reduced-motion: reduce) { .pn-root .pv-vb { transition: none; } }
+/* iPad (owner 2026-12-08): a taller sea, a bigger caption and larger buttons; the dock lines up with the content column. */
+@media (min-width: 700px) {
+  .pn-root .pv-vdock { padding: 16px 28px calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .pn-root .pv-vpill { max-width: 880px; min-height: 72px; gap: 14px; }
+  .pn-root .pv-vwave { height: calc(100% + 200px); }
+  .pn-root #pvVoiceT { font-size: 24px; line-height: 1.25; }
+  .pn-root #pvVoiceS { font-size: 15px; }
+  .pn-root .pv-vb { width: 56px; height: 56px; font-size: 15px; }
+}
+@media (min-width: 700px) and (min-height: 1000px) { .pn-root .pv-vwave { height: calc(100% + 280px); } }
+/* Voice on: each choice carries its number too, so "option 2" and "option B" both read off the screen. */
+.pn-root.pv-von .pn-opt .pn-l { width: auto; min-width: 30px; padding: 0 7px; gap: 4px; }
+.pn-root.pv-von .pn-opt .pn-l::after { content: attr(data-n); font-weight: 500; opacity: .7; }
 
 /* Focus room */
 .pn-root .pv-focus .pn-panel { display: flex; flex-direction: column; gap: 12px; }

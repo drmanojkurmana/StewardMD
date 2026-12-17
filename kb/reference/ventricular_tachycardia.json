@@ -58,16 +58,17 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "Zeppenfeld K, et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J 2022;43:3997-4126"
     ],
     "crossLinks": [],
     "management": [
       "Treat haemodynamically unstable sustained VT with immediate synchronised cardioversion, and pulseless VT as cardiac arrest with defibrillation and resuscitation",
-      "Manage stable monomorphic VT with intravenous antiarrhythmics such as amiodarone, lidocaine or procainamide while maintaining readiness to cardiovert",
+      "Terminate even well-tolerated sustained monomorphic VT promptly, because it can deteriorate quickly; synchronised cardioversion is an option when sedation risk is low, and where the cause is unknown, intravenous procainamide is preferred over amiodarone (avoid procainamide in severe heart failure, acute infarction or end-stage kidney disease)",
       "For polymorphic VT and torsades de pointes, correct hypokalaemia and hypomagnesaemia, give intravenous magnesium, withdraw QT-prolonging drugs and treat underlying ischaemia",
       "Address reversible substrate and precipitants, including coronary revascularisation for ischaemia and correction of electrolyte disturbance",
-      "Implant a defibrillator for secondary prevention in patients with structural heart disease or impaired ventricular function, supported by beta-blocker therapy",
-      "Offer catheter ablation for recurrent scar-related monomorphic VT, with adjunctive antiarrhythmic drug therapy",
+      "Implant a defibrillator for secondary prevention after sustained VT with structural heart disease, supported by beta-blocker therapy; in ischaemic heart disease with well-tolerated monomorphic VT and LVEF of 40% or more, successful ablation at an expert centre can be considered as an alternative to an ICD",
+      "In ischaemic heart disease with recurrent symptomatic monomorphic VT or ICD shocks despite amiodarone, catheter ablation is recommended in preference to escalating antiarrhythmic drugs, and it can be considered as first-line therapy instead of amiodarone",
       "Refer to electrophysiology and pursue genetic evaluation and family screening where an inherited arrhythmia syndrome such as long QT is suspected"
     ]
   },
@@ -293,7 +294,7 @@
           "parameter": "Intravenous antiarrhythmics",
           "cells": [
             {
-              "text": "Stable monomorphic VT: amiodarone, lidocaine or procainamide"
+              "text": "Stable monomorphic VT: terminate promptly; procainamide preferred over amiodarone if cause unknown, or cardioversion"
             }
           ],
           "cite": "c1"
@@ -361,7 +362,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Intravenous amiodarone, lidocaine or procainamide for stable monomorphic VT",
+          "text": "Prompt termination of stable monomorphic VT: intravenous procainamide (preferred if cause unknown) or amiodarone, or cardioversion",
           "cite": "c1"
         },
         {

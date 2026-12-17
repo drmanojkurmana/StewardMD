@@ -122,14 +122,15 @@
     ],
     "severityClassification": "Histologic classification (WHO/Table 397-1): follicular cell-derived (benign follicular/oncocytic adenoma; low-risk neoplasms including NIFTP; malignant - papillary, follicular, oncocytic, differentiated/poorly differentiated high-grade, anaplastic), C-cell-derived medullary carcinoma, mixed medullary-follicular, lymphoma, and others. Staging uses the AJCC/UICC 8th-edition TNM system (tumor size and extrathyroidal invasion, regional nodal metastases, distant metastases) for differentiated and anaplastic cancers. Sonographic risk stratification uses ACR TI-RADS levels TR1 (benign) to TR5 (highly suspicious). FNA cytology uses the six-tier Bethesda System v3 (I nondiagnostic ~13%, II benign ~4%, III AUS ~22%, IV follicular neoplasm ~30%, V suspicious for malignancy ~74%, VI malignant ~97% malignancy risk). MTC risk in MEN 2 is further stratified by specific RET mutation.",
     "references": [
-      "Harrison 22e p.3040-3050"
+      "Harrison 22e p.3040-3050",
+      "Ringel MD et al: 2025 American Thyroid Association management guidelines for adult patients with differentiated thyroid cancer. Thyroid 35:841, 2025"
     ],
     "crossLinks": [
       "multiple_endocrine_neoplasia",
       "hyperthyroidism"
     ],
     "management": [
-      "Surgery is the mainstay for malignant nodules, with lobectomy or total thyroidectomy according to size and risk and lymph-node dissection for nodal disease",
+      "Surgery is the mainstay for malignant nodules: under the 2025 ATA guideline lobectomy is the recommended operation for low-risk differentiated cancer confined to one lobe and 2 cm or less, lobectomy or total thyroidectomy is a shared choice for 2 to 4 cm, and total thyroidectomy with lymph-node dissection is advised for tumours over 4 cm, extrathyroidal extension or nodal disease",
       "Give radioactive iodine ablation of residual differentiated disease after total thyroidectomy in appropriate risk groups",
       "Provide TSH-suppressive levothyroxine for differentiated cancer, with lifelong thyroid hormone replacement after thyroidectomy",
       "Treat medullary carcinoma with total thyroidectomy and central-compartment node dissection, screening for and treating any associated phaeochromocytoma before operating and undertaking RET testing",
@@ -162,7 +163,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Surgery is the mainstay for malignant nodules, with lobectomy or total thyroidectomy according to size and risk and lymph-node dissection for nodal disease"
+          "action": "Targeted management: Surgery is the mainstay for malignant nodules: under the 2025 ATA guideline lobectomy is the recommended operation for low-risk differentiated cancer confined to one lobe and 2 cm or less, lobectomy or total thyroidectomy is a shared choice for 2 to 4 cm, and total thyroidectomy with lymph-node dissection is advised for tumours over 4 cm, extrathyroidal extension or nodal disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -204,7 +205,7 @@
         ],
         [
           "Management Strategy",
-          "Surgery is the mainstay for malignant nodules, with lobectomy or total thyroidectomy according to size and risk and lymph-node",
+          "Surgery: lobectomy for low-risk cancer of 2 cm or less, lobectomy or total thyroidectomy for 2 to 4 cm, total thyroidectomy above 4 cm or with spread (ATA 2025)",
           "Core treatment modality"
         ],
         [

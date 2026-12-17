@@ -7,13 +7,18 @@
  *   prepReferrer, prepReferralCredited    referee side of a referral (referrer uid; credited once)
  *   prepCheckoutAt                        last PrepNucleus order created while unpaid (win-back "abandon")
  *   prepOfferShownAt, prepOfferEnded      win-back offer: first shown time; ended by dismiss/use
+ *   prepGrantExp, prepGrantForever,       free access given by the owner (admin) or by a PrepNucleus coupon. Kept
+ *   prepGrantSource, prepGrantAt,         APART from the paid prepProExp so removing a grant can never take away
+ *   prepGrantBy, prepGrantNote            time someone paid for. Source: "admin" or "coupon:<CODE>".
  * Every read-modify-write is guarded on the doc's updateTime (or exists:false) and retried, so two
  * webhook deliveries of one payment cannot both extend or both pay the referral.
  * All IO is deps-injectable (fsGet / fsCommit / getUserClaims), same style as _entitlements.js. */
 import * as FS from "./_fbfirestore.js";
-import { getUserClaims } from "./_fbadmin.js";
+import { getUserClaims, lookupUserByUid } from "./_fbadmin.js";
+import { emailPrepConfirmation } from "./_email.js";
 import { cfgPrice, cfgFlag } from "./_billingcfg.js";
-import { normalizeSmdId } from "./_entitlements.js";
+import { normalizeSmdId, resolveOr404 } from "./_entitlements.js";
+import { usageKv } from "./_usage.js";
 
 const DAY = 86400000, HOUR = 3600000, MIN = 60000;
 const COLL = "entitlements/";
@@ -62,12 +67,69 @@ export function prepCfg(env) {
  * Store subscriptions auto-renew and are cancelled in the store, so we return its manage link. */
 export function prepProView(rec, now, env) {
   now = now || Date.now();
-  const until = +(rec && rec.prepProExp) || 0;
-  const source = (rec && rec.prepProSource) || null, plat = rec && rec.prepProPlatform;
+  const paidUntil = +(rec && rec.prepProExp) || 0;
+  const paidSource = (rec && rec.prepProSource) || null, plat = rec && rec.prepProPlatform;
+  const g = grantView(rec, now);
   const st = prepCfg(env).store;
-  const manageUrl = source !== "iap" ? null : plat === "ios" ? "https://apps.apple.com/account/subscriptions"
+  const manageUrl = paidSource !== "iap" ? null : plat === "ios" ? "https://apps.apple.com/account/subscriptions"
     : "https://play.google.com/store/account/subscriptions?sku=" + encodeURIComponent(st.productId) + "&package=" + encodeURIComponent(st.androidPackage);
-  return { active: until > now, until: until || null, source, autoRenews: source === "iap", manageUrl };
+  // A live grant that outlasts the paid time is what the user holds now; paid time still renews/cancels as before.
+  const grantWins = g.active && (g.forever || g.until > paidUntil);
+  const active = paidUntil > now || g.active;
+  const v = {
+    active,
+    until: grantWins ? (g.forever ? null : g.until) : (paidUntil || null),
+    source: grantWins ? g.source : paidSource,
+    autoRenews: paidSource === "iap", manageUrl,
+  };
+  if (g.active) v.grant = { until: g.forever ? null : g.until, source: g.source };
+  return v;
+}
+
+// Pure: the free grant on a record (admin or coupon).
+export function grantView(rec, now) {
+  now = now || Date.now();
+  const r = rec || {};
+  const forever = r.prepGrantForever === true;
+  const until = +r.prepGrantExp || 0;
+  const active = forever || until > now;
+  return { active, forever, until: forever ? null : (until || null), source: r.prepGrantSource || null };
+}
+
+/* Give free PrepNucleus Pro (owner action or a coupon). opts: { days | forever, source, by, note, now }.
+ * Days add to an existing live grant (never shorten it); forever replaces it. Paid time is untouched. */
+export async function grantPrep(env, uid, opts, deps) {
+  opts = opts || {};
+  if (!uid) return { ok: false, error: "uid-required" };
+  const now = opts.now || Date.now();
+  const forever = opts.forever === true;
+  const days = forever ? 0 : Math.floor(+opts.days || 0);
+  if (!forever && !(days > 0)) return { ok: false, error: "bad_days" };
+  const source = String(opts.source || "admin").slice(0, 60);
+  return rmw(env, uid, deps, (d, rec) => {
+    const cur = grantView(rec, now);
+    const patch = { prepGrantSource: source, prepGrantAt: now, prepGrantBy: opts.by ? String(opts.by).slice(0, 120) : null, prepGrantNote: String(opts.note || "").slice(0, 200) };
+    if (forever || cur.forever) { patch.prepGrantForever = true; patch.prepGrantExp = 0; }
+    else { patch.prepGrantForever = false; patch.prepGrantExp = Math.max(cur.active ? cur.until : 0, now) + days * DAY; }
+    const next = Object.assign({}, rec, patch);
+    return { writes: [guarded(env, uid, d, patch)], result: { ok: true, uid, grant: grantView(next, now), prepPro: prepProView(next, now, env) } };
+  });
+}
+
+/* Remove a free grant. onlySource: remove only when the grant still came from that source (a coupon revoke
+ * must not remove an owner grant given later). Paid time is never touched. */
+export async function revokePrepGrant(env, uid, opts, deps) {
+  opts = opts || {};
+  if (!uid) return { ok: false, error: "uid-required" };
+  const now = opts.now || Date.now();
+  return rmw(env, uid, deps, (d, rec) => {
+    const cur = grantView(rec, now);
+    if (!cur.active) return { result: { ok: true, uid, removed: false, prepPro: prepProView(rec, now, env) } };
+    if (opts.onlySource && cur.source !== opts.onlySource) return { result: { ok: true, uid, removed: false, reason: "other-source", prepPro: prepProView(rec, now, env) } };
+    const patch = { prepGrantExp: 0, prepGrantForever: false, prepGrantRevokedAt: now, prepGrantRevokedBy: opts.by ? String(opts.by).slice(0, 120) : null };
+    const next = Object.assign({}, rec, patch);
+    return { writes: [guarded(env, uid, d, patch)], result: { ok: true, uid, removed: true, prepPro: prepProView(next, now, env) } };
+  });
 }
 
 // Pure win-back state. eligible = may be shown now; active = shown and inside its window.
@@ -188,26 +250,37 @@ export async function markCheckout(env, uid, deps, now) {
     ? { result: null } : { result: null, writes: [guarded(env, uid, d, { prepCheckoutAt: now })] }));
 }
 
-// POST prep-referral {code}: code = the referrer's StewardMD ID.
+// POST prep-referral {code}: code = the referrer's StewardMD ID (or personal referral code when REFERRAL2_ON=1).
 export async function recordReferral(env, uid, code, deps) {
   const x = io(deps);
   const id = normalizeSmdId(code);
   if (!id) return { ok: false, error: "code-required", status: 400 };
   const dir = await x.get(env, "doctorDirectory/" + id);
-  const refUid = dir && dir.fields && dir.fields.uid;
+  let refUid = dir && dir.fields && dir.fields.uid;
+  let storedCode = id;
+  if (!refUid && String((env && env.REFERRAL2_ON) || "") === "1") {
+    const kv = (deps && deps.kv) || usageKv(env);
+    const norm = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (kv && norm) {
+      try {
+        const hit = await kv.get("ref:code:" + norm, "json");
+        if (hit && hit.uid) { refUid = hit.uid; storedCode = norm; }
+      } catch (e) {}
+    }
+  }
   if (!refUid) return { ok: false, error: "unknown-code", status: 404 };
   if (refUid === uid) return { ok: false, error: "self-referral", status: 400 };
   return rmw(env, uid, deps, (d, rec) => {
     if (rec.prepFirstPaidAt) return { result: { ok: false, error: "already-paid", status: 409 } };
     if (rec.prepReferrer) return { result: rec.prepReferrer === refUid ? { ok: true, already: true } : { ok: false, error: "already-referred", status: 409 } };
-    return { result: { ok: true }, writes: [guarded(env, uid, d, { prepReferrer: refUid, prepReferrerCode: id })] };
+    return { result: { ok: true }, writes: [guarded(env, uid, d, { prepReferrer: refUid, prepReferrerCode: storedCode })] };
   });
 }
 
 // Fulfil one verified PrepNucleus payment. planKey "prep:year[:<priceReason>]" (one year of prep_pro)
 // or "prep:month" (one month).
 // ref = the payment's stable id (Razorpay order id / store transaction hash): a replay is a no-op.
-// The referee's FIRST paid purchase credits the referrer in the SAME atomic commit.
+// The referee's FIRST paid purchase credits the referrer (and the referee too when REFERRAL2_ON=1) in the SAME atomic commit.
 export async function fulfilPrep(env, uid, planKey, opts, deps) {
   opts = opts || {};
   const now = opts.now || Date.now();
@@ -217,22 +290,27 @@ export async function fulfilPrep(env, uid, planKey, opts, deps) {
   const days = +opts.days > 0 ? +opts.days : (parts[1] === "month" ? cfg.monthDays : cfg.days);
   const ref = String(opts.ref || "").slice(0, 120);
   if (!ref) return { ok: false, reason: "ref-required" };
+  const twoSided = String((env && env.REFERRAL2_ON) || "") === "1";
   return rmw(env, uid, deps, async (d, rec, x) => {
     const refs = Array.isArray(rec.prepPaidRefs) ? rec.prepPaidRefs : [];
     if (refs.indexOf(ref) >= 0) return { result: Object.assign({ ok: true, already: true }, { prepPro: prepProView(rec, now, env) }) };
-    const exp = Math.max(+rec.prepProExp || 0, now) + days * DAY;
+    const canCredit = !rec.prepFirstPaidAt && rec.prepReferrer && !rec.prepReferralCredited && rec.prepReferrer !== uid;
+    const bonusDays = (canCredit && twoSided) ? cfg.referralDays : 0;
+    const exp = Math.max(+rec.prepProExp || 0, now) + (days + bonusDays) * DAY;
     const patch = { prepProExp: exp, prepProSource: opts.source || "razorpay", prepProPlatform: opts.platform || null, prepPaidRefs: refs.concat(ref).slice(-20), prepFirstPaidAt: rec.prepFirstPaidAt || now };
     patch.prepOfferEnded = true;   // one offer ever; a paying account never sees it again
     const writes = [];
     let credited = null;
-    if (!rec.prepFirstPaidAt && rec.prepReferrer && !rec.prepReferralCredited && rec.prepReferrer !== uid) {
+    if (canCredit) {
       patch.prepReferralCredited = true;
       const rd = await x.get(env, COLL + rec.prepReferrer);
       const rr = (rd && rd.fields) || {};
       const rexp = Math.max(+rr.prepProExp || 0, now) + cfg.referralDays * DAY;
       // Keep the referrer's paid source label if they hold paid time; otherwise it is referral time.
       writes.push(guarded(env, rec.prepReferrer, rd, { prepProExp: rexp, prepProSource: (+rr.prepProExp || 0) > now ? (rr.prepProSource || "referral") : "referral" }));
-      credited = { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp };
+      credited = twoSided
+        ? { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp, refereeDays: cfg.referralDays, refereeUntil: exp }
+        : { referrer: rec.prepReferrer, days: cfg.referralDays, until: rexp };
     }
     writes.unshift(guarded(env, uid, d, patch));
     return { writes, result: { ok: true, prepPro: prepProView(Object.assign({}, rec, patch), now, env), referralCredit: credited } };
@@ -259,4 +337,32 @@ export function prepAddonPlan(env, now) {
     launchUntil: c.launchEndsAt > now ? c.launchEndsAt : null,
     productId: c.store.productId, monthProductId: c.store.monthProductId || null,
   };
+}
+
+// Owner endpoint body (POST /api/entitlements/admin/prep-grant|prep-revoke|prep-status): PrepNucleus access without
+// payment (owner, 2026-12-04), for any account found by uid, StewardMD ID, email or registration number.
+export async function adminPrep(env, seg, body, deps) {
+  const r = await resolveOr404(env, body, deps); if (r.error) return { ok: false, error: r.error };
+  if (seg === "prep-status") return { ok: true, uid: r.uid, prepPro: prepProView(await getPrepRecord(env, r.uid, deps), Date.now(), env) };
+  if (seg === "prep-revoke") return revokePrepGrant(env, r.uid, { by: body && body.updatedBy }, deps);
+  const g = await grantPrep(env, r.uid, { forever: body && body.forever === true, days: body && body.days, source: "admin", by: body && body.updatedBy, note: body && body.note }, deps);
+  // The confirmation email goes out unless the owner unticks "Email them" (notify:false).
+  if (g && g.ok && !(body && body.notify === false)) {
+    const n = await notifyPrep(env, r.uid, { how: "admin", until: g.grant && g.grant.until, forever: !!(g.grant && g.grant.forever) }, deps);
+    g.emailed = !!(n && n.ok);
+  }
+  return g;
+}
+
+/* Send the PrepNucleus Pro confirmation (functions/_email.js emailPrepConfirmation) to the account's email.
+ * info: { how: "paid" | "admin" | "coupon", until, forever, plan, amountPaise, method, platform, ref, code }.
+ * Never throws: a failed email must never fail the purchase or the grant. */
+export async function notifyPrep(env, uid, info, deps) {
+  try {
+    const look = (deps && deps.lookupUser) || lookupUserByUid;
+    const u = await look(env, uid);
+    if (!u || !u.email) return { ok: false, reason: "no-email" };
+    const send = (deps && deps.sendPrepEmail) || emailPrepConfirmation;
+    return (await send(env, Object.assign({ email: u.email, name: u.name || "" }, info))) || { ok: false };
+  } catch (e) { return { ok: false }; }
 }

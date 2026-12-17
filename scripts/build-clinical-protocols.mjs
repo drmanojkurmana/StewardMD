@@ -70,7 +70,7 @@ export const SUBJECTS = [
 ];
 export const POPULATIONS = ["Adults", "Children", "Neonates", "Pregnancy", "Adults and children", "All ages"];
 export const SECTION_KINDS = ["recognise", "immediate", "investigations", "treatment", "monitoring", "escalate", "disposition", "special", "prevention", "pitfalls"];
-export const REVIEW_STATUS = ["ai_drafted", "reviewed", "approved"];
+export const REVIEW_STATUS = ["ai_drafted", "pending_owner_review", "reviewed", "approved"];
 // Labels are app-facing text (filter chips, row and reader pills).
 export const BASES = [["international", "International"], ["india", "India"]];
 const TOP_KEYS = ["id", "title", "subject", "population", "basis", "counterpart", "setting", "aliases", "summary", "sections", "drugs", "sources", "review", "tables", "algorithms", "calculators", "diagrams", "citations", "flowcharts", "valueTables", "figures"];

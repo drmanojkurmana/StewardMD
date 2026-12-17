@@ -83,17 +83,19 @@
     ],
     "prognosis": "Many patients, particularly those with anti-NMDAR or anti-LGI1 encephalitis, achieve substantial or full recovery with prompt immunotherapy and tumor removal when applicable, though recovery may take many months and some residual cognitive or behavioral deficits can persist. Relapses occur in a meaningful minority, and outcomes are generally worse with delayed treatment, intracellular (onconeural) antibody syndromes, or need for prolonged intensive care.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Autoimmune and Paraneoplastic Encephalitis (Nervous System Disorders section)"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Autoimmune and Paraneoplastic Encephalitis (Nervous System Disorders section)",
+      "Abboud H, et al. Autoimmune encephalitis: proposed best practice recommendations for diagnosis and acute management. J Neurol Neurosurg Psychiatry 2021;92(7):757-768",
+      "Abboud H, et al. Autoimmune encephalitis: proposed recommendations for symptomatic and long-term management. J Neurol Neurosurg Psychiatry 2021;92(8):897-907"
     ],
     "crossLinks": [
       "STATUS_EPILEPTICUS"
     ],
     "management": [
       "First-line immunotherapy with corticosteroids, intravenous immunoglobulin and/or plasma exchange.",
-      "Second-line immunotherapy with rituximab or cyclophosphamide for treatment-refractory disease.",
+      "Second-line immunotherapy for disease that does not respond to first-line treatment, with rituximab the preferred agent and cyclophosphamide an alternative; tocilizumab has been used as rescue therapy, and an oral corticosteroid taper can bridge to longer-term treatment.",
       "Search for and removal of an associated tumour, particularly ovarian teratoma in anti-NMDA-receptor disease, which aids recovery.",
       "Symptomatic management with antiseizure medication, control of dyskinesias and psychiatric symptoms, and intensive-care support for autonomic instability and reduced consciousness.",
-      "Monitoring for relapse and periodic repeat tumour screening after recovery.",
+      "Monitoring for relapse, with tumour screening at presentation and repeated at any definite relapse, and maintenance immunosuppression (rituximab preferred for neuronal surface antibody disease; rituximab, mycophenolate or azathioprine in seronegative disease) after a second attack.",
       "Multidisciplinary neurology, oncology, psychiatry and intensive-care management, with early escalation for status epilepticus or autonomic and respiratory compromise."
     ]
   },
@@ -296,7 +298,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "The 2016 Graus consensus criteria are referenced in the source opened but not reproduced there, so their items are not listed."
+      "footnote": "The 2016 Graus consensus criteria are marked in the reference opened but not reproduced there, so their items are not listed."
     },
     {
       "id": "AUTOIMMUNE_ENCEPHALITIS-ddx",
@@ -545,7 +547,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Second line: rituximab or cyclophosphamide",
+          "text": "Second line: rituximab preferred, or cyclophosphamide",
           "cite": "c2"
         },
         {

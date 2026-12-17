@@ -61,17 +61,18 @@
     "references": [
       "British Society for Haematology guideline on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies",
       "Hoffbrand's Essential Haematology",
-      "International Society on Thrombosis and Haemostasis guidelines on TTP"
+      "International Society on Thrombosis and Haemostasis guidelines on TTP",
+      "Zheng XL, Vesely SK, Cataland SR, et al. ISTH guidelines for treatment of thrombotic thrombocytopenic purpura. J Thromb Haemost. 2020;18(10):2496-2502."
     ],
     "crossLinks": [],
     "management": [
       "Start plasma exchange urgently on clinical suspicion without waiting for the ADAMTS13 result, as it is the definitive mainstay of treatment",
       "Give corticosteroid immunosuppression for acquired autoantibody-mediated disease",
-      "Add the anti-von Willebrand factor agent caplacizumab to reduce microthrombosis, with rituximab for refractory or relapsing immune disease",
+      "Add the anti-von Willebrand factor agent caplacizumab to reduce exacerbations (it does not correct ADAMTS13, so immunosuppression continues), and add rituximab to steroids and plasma exchange in the first acute event as well as in relapse (ISTH 2020)",
       "Manage congenital (Upshaw-Schulman) disease with plasma infusion or recombinant ADAMTS13 replacement",
       "Avoid platelet transfusion unless there is life-threatening haemorrhage, since it may aggravate microvascular thrombosis",
       "Provide supportive care with folate, red cell transfusion for symptomatic anaemia and organ support for neurological or cardiac involvement",
-      "Monitor ADAMTS13 activity long term under haematology follow-up to detect and pre-empt relapse"
+      "Monitor ADAMTS13 activity long term under haematology follow-up, and consider pre-emptive rituximab when activity falls low in remission without symptoms (ISTH 2020)"
     ]
   },
   "review": {
@@ -218,7 +219,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Caplacizumab to reduce microthrombosis; rituximab if refractory",
+          "text": "Caplacizumab; rituximab in first event and relapse",
           "cite": "c1"
         },
         {
@@ -448,7 +449,7 @@
           "parameter": "Rituximab",
           "cells": [
             {
-              "text": "Refractory or relapsing immune disease"
+              "text": "First acute event and relapse, added to steroids and plasma exchange (ISTH 2020)"
             }
           ],
           "cite": "c1"
@@ -475,7 +476,7 @@
           "parameter": "Long-term ADAMTS13 monitoring",
           "cells": [
             {
-              "text": "Detect and pre-empt relapse"
+              "text": "Pre-emptive rituximab if activity falls low in remission"
             }
           ],
           "cite": "c1"

@@ -77,6 +77,9 @@ instant it does, unless you also block those two URLs at the network layer (CDP 
 `Fetch.failRequest`). Drive everything after that via real DOM clicks (`document.querySelector(...).click()`),
 never by calling an internal function name directly — there isn't one to call.
 
+## Default ON (2026-12-05)
+Automatic updates are ON by default on every phone (`isAuto()` true unless `smd_ota_auto` = "0"; a one-time `smd_ota_auto_mig1` switches older "0" phones on). Every cold open checks and downloads; the bundle applies on the next open (`next()`). Statements below that say "opt-in" describe the earlier posture. See [[Decisions]].
+
 ## Phase 2 — the native client (built)
 - `native-ota.js` (`window.SMD_OTA`) — implements the contract `home.js`'s Settings page has
   carried DORMANT since before the 1 Aug teardown: `{available, isAuto, setAuto, currentVersion,

@@ -10,7 +10,7 @@
 
   var NAME = "research-thesis-auto";
   var VERSION = "rmd1";
-  var MT_PER_INR = 2000;
+  var MT_PER_INR = 6000;
 
   var STEP_ORDER = [
     { id: "chapters", label: "Read and split chapters", ai: false },

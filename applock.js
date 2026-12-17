@@ -514,6 +514,20 @@
     promptSetup: promptSetup,
     manage: manage,
     grace: graceOn,
+    // Re-check the person at a sensitive step (signing an endoscopy report). Uses the method they set for the app
+    // lock: biometrics, or their PIN (same attempt limits as the lock screen). Resolves { ok, code, text }.
+    // No method set: { ok:false, code:"no-method" } so the caller refuses; it never passes without a check.
+    confirmIdentity: function (reason, pin) {
+      var m = method();
+      if (m === "biometric") return verifyBiometric(reason || "Confirm it is you");
+      if (m !== "pin") return Promise.resolve({ ok: false, code: "no-method", text: "Set an app lock (PIN or Face ID) in Settings first." });
+      var wait = blockedMs();
+      if (wait) return Promise.resolve({ ok: false, code: "blocked", text: "Too many wrong PINs. Try again in " + Math.ceil(wait / 60000) + " min." });
+      return verifyPin(String(pin || "")).then(function (ok) {
+        if (ok) { clearFails(); return { ok: true }; }
+        recordFail(); return { ok: false, code: "wrong-pin", text: "Wrong PIN. Try again." };
+      });
+    },
     _relockDue: relockDue, // test seam
   };
 })();

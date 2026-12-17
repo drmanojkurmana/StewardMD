@@ -601,14 +601,42 @@
     var P = plugins(); if (!P) return null;
     return (_engine === "mlx" && P.Mlx) ? P.Mlx : (P.Llama || null);
   }
+  /* MaiK Clinical 2 (MedGemma 2, Gemma 4 architecture): the shipped llama.cpp (b11696) loads the weights
+   * but llama_chat_apply_template does not recognise the Gemma 4 template, so the native engine falls back
+   * to raw "system\n\nuser" text and the model rambles. A pack with chatFormat "gemma4" gets its turns
+   * written here; with system "" the native fallback passes the text through unchanged (it tokenizes with
+   * special tokens on). Measured on the b11696 macOS slice 2026-12-04: correct, terminated answers.
+   * shortcut: assumes the native template stays unrecognised; when a llama.cpp update recognises Gemma 4,
+   * drop chatFormat from the pack (else the turns would be wrapped twice). */
+  function gemma4Turns(a, pkOverride) {
+    if (!a || typeof a !== "object") return a;
+    var M = models(), pk = pkOverride || (M && M.PACKS && _loadedPack && M.PACKS[String(_loadedPack).split("#")[0]]);
+    if (!pk || pk.chatFormat !== "gemma4" || _engine === "mlx") return a;
+    var o = {}; for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+    var sys = String(a.system || "").trim();
+    o.prompt = (sys ? "<|turn>system\n" + sys + "<turn|>\n" : "") + "<|turn>user\n" + String(a.prompt || "") + "<turn|>\n<|turn>model\n";
+    o.system = "";
+    o.prefillEmptyThink = false;   // Gemma 4 thinks only when asked (enable_thinking off by default)
+    return o;
+  }
   function llama() {
     var P = plugins();
     if (!P || !P.Llama) return null;
-    if (!P.Mlx) return P.Llama;
+    if (!P.Mlx) {
+      // Plain forwarding object (not Object.create: Capacitor plugins are proxies). Every method maik-local calls.
+      if (!_g4) {
+        _g4 = {};
+        ["available", "load", "cancel", "release", "releaseEmbed", "generateWithImage", "addListener"].forEach(function (m) {
+          _g4[m] = function (a, b) { var Q = plugins().Llama; return typeof Q[m] === "function" ? Q[m](a, b) : Promise.resolve(null); };
+        });
+        _g4.generate = function (a) { return plugins().Llama.generate(gemma4Turns(a)); };
+      }
+      return _g4;
+    }
     if (!_adapter) {
       var fwd = function (m) { return function (a) { return activePlugin()[m](a); }; };
       _adapter = {
-        available: fwd("available"), load: fwd("load"), generate: fwd("generate"),
+        available: fwd("available"), load: fwd("load"), generate: function (a) { return activePlugin().generate(gemma4Turns(a)); },
         cancel: fwd("cancel"), release: fwd("release"),
         // Images are llama.cpp only (engineFor() never picks MLX for a vision load).
         generateWithImage: function (a) { return plugins().Llama.generateWithImage(a); },
@@ -720,7 +748,7 @@
   var CARRY_CAP = 700;
   function carry(text, cap) {
     var lines = String(text == null ? "" : text).replace(/\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g, "").split(/\n+/).map(function (s) { return s.trim(); })
-      .filter(function (s) { return s && !/^source:/i.test(s) && !/^verify against local protocol/i.test(s) && !/^left out:/i.test(s) && !/^not in the stewardmd knowledge base/i.test(s); });
+      .filter(function (s) { return s && !/^(?:source|reference):/i.test(s) && !/^verify against local protocol/i.test(s) && !/^left out:/i.test(s) && !/^not in the stewardmd knowledge base/i.test(s); });
     if (!lines.length) return "";
     var keep = [lines[0]];
     for (var i = 1; i < lines.length; i++) if (/^([-*•]|\d+[.)])\s/.test(lines[i]) || /\d/.test(lines[i])) keep.push(lines[i].replace(/^([-*•]|\d+[.)])\s+/, ""));
@@ -825,6 +853,7 @@
 
   // ── model lifecycle ─────────────────────────────────────────────────────
   var _loadedPack = null;
+  var _g4 = null;   // llama() wrapper that applies gemma4Turns (see above)
   // Who loaded the llama plugin last: "maik" (here) or "edge" (edge-router.js llamaAdapter).
   function llamaHeldByOther() { try { var h = window.SMD_LLAMA_HOLDER; return !!h && h !== "maik"; } catch (e) { return false; } }
   function ensureLoaded(packId, loadOpts) {
@@ -889,7 +918,8 @@
         var avail = 0, need = 0;
         try {
           avail = (a && Number(a.availableMemory)) || 0;
-          need = _engine === "mlx" ? (M.mlxBytes(packId) || 0) : (M.totalBytes(packId) || 0) + draftBytes(M, packId);
+          var _pkL = M.PACKS && M.PACKS[String(packId).split("#")[0]];   // loadBytes: measured resident size, see maik-clinical-2
+          need = _engine === "mlx" ? (M.mlxBytes(packId) || 0) : ((_pkL && _pkL.loadBytes) || M.totalBytes(packId) || 0) + draftBytes(M, packId);
           // An image answer also maps the vision projector (0.6 to 1 GB, not mmap'd, freed after the
           // answer): count it when this load is for one (audit T61, 2026-09-25).
           if (loadOpts && loadOpts.vision) { var cv = M.caps ? M.caps(packId) : null; need += (cv && cv.visionBytes) || 0; }
@@ -1815,8 +1845,8 @@
   function sourceLine(grounding) {
     var refs = [];
     ((grounding && grounding.passages) || []).forEach(function (p) { (p.ref ? p.sources || [] : []).forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); }); });
-    return refs.length ? "Source: StewardMD adult reference ranges (" + refs.join("; ") + "). Ranges vary by laboratory; use the patient's own lab range."
-      : "Source: StewardMD Knowledge Base - based on standard medical resources.";
+    return refs.length ? "Reference: StewardMD adult reference ranges (" + refs.join("; ") + "). Ranges vary by laboratory; use the patient's own lab range."
+      : "Reference: StewardMD Knowledge Base - based on standard medical resources.";
   }
   function curatedPassages(pkg, protos, drugPs) {
     var topic = routerTopic(pkg), gs = (pkg && pkg.grounding) || [];
@@ -2260,7 +2290,7 @@
             // 2026-09-19: offline answers should read like MaiK's, not like a log).
             // With an own-knowledge part the plain source line read as if all of it was checked
             // (iPhone 2026-12-02), so name what the source covers.
-            text += "\n\n" + (g.general ? "Source for the checked part: StewardMD Knowledge Base." : sourceLine(grounding));
+            text += "\n\n" + (g.general ? "Reference for the checked part: StewardMD Knowledge Base." : sourceLine(grounding));
           }
           groundingOut = { verdict: g.verdict, stats: g.stats, claims: g.claims, removed: g.removed, citations: g.citations };
         } else if (grounding) {
@@ -3430,7 +3460,7 @@
     try { if (RAG && RAG.drugsOf) drugs = Array.from(RAG.drugsOf(t)); } catch (e) { drugs = []; }
     if (!drugs.length) { var seen = {}, m; DRUG_FALLBACK_RE.lastIndex = 0; while ((m = DRUG_FALLBACK_RE.exec(t)) !== null) { var w = m[0].toLowerCase(); if (!seen[w]) { seen[w] = 1; drugs.push(w); } } }
     return t.split("\n").map(function (line) {
-      if (/^\s*Source:/i.test(line) || /^\s*Verify against/i.test(line)) return line;
+      if (/^\s*(?:Source|Reference):/i.test(line) || /^\s*Verify against/i.test(line)) return line;
       var out = line.replace(DOSE_RE, "**$1**").replace(DURATION_RE, "**$1**");
       drugs.forEach(function (d) {
         var re = new RegExp("(^|[^\\w*])(" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w*])", "gi");
@@ -4157,7 +4187,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

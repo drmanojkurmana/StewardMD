@@ -113,6 +113,7 @@ export async function sendNativeToAll(env, msg, opts) {
   if (opts && opts.uid) toks = toks.filter((t) => t.uid === opts.uid);
   if (opts && opts.workspace) toks = toks.filter((t) => !t.workspaces || !t.workspaces.length || t.workspaces.indexOf(opts.workspace) >= 0);
   if (opts && opts.platform) toks = toks.filter((t) => t.platform === opts.platform);
+  if (opts && typeof opts.filter === "function") toks = toks.filter(opts.filter);   // e.g. the weekly updates cap
   return sendNativeToTokens(env, toks, msg);
 }
 

@@ -76,6 +76,8 @@ async function attach(url) {
   const { result: { targetId } } = await call("Target.createTarget", { url: "about:blank" });
   const { result: { sessionId: sid } } = await call("Target.attachToTarget", { targetId, flatten: true }); sessionId = sid;
   await call("Runtime.enable", {}); await call("Page.enable", {});
+  // Hermetic: atlas files come from this checkout, not media.stewardmd.in (see run-atlas3d-ui.mjs).
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: "window.SMD_ATLAS_MEDIA = '';" });
   await viewport(390, 844, true);
   await call("Page.navigate", { url });
   return until(`return !!(window.ATLAS && ATLAS.open && ATLAS._pure && ATLAS._pure.zoomAt)`, 30000);
@@ -89,17 +91,25 @@ const overlap = (a, b) => !!(a && b && a.l < b.r - 0.5 && a.r > b.l + 0.5 && a.t
 // Display text-size setting), which scales viewport px but not the stage's layout px.
 const pinsVp = () => ev(`var st=document.getElementById('atlasStage'), r=st.getBoundingClientRect(), k=r.width/st.clientWidth; return ATLAS._placed().filter(function(p){return p.vis}).map(function(p){return {s:p.s,x:r.left+p.x*k,y:r.top+p.y*k,px:p.px,py:p.py}});`);
 // Every drawn dot sits where the TRANSFORMED image says its structure is.
-const pinDrift = () => ev(`
-  var img=document.getElementById('atlasImg').getBoundingClientRect(), v=ATLAS._view(), max=0, n=0;
+// Pins pop in and the slice settles with short CSS animations after every redraw. Measuring
+// mid-animation read a dot 370 px off and a label past the stage edge on a slow runner (all
+// pre-existing failures on main, 2026-12-15), though the app was right a moment later. Wait for
+// the finite animations inside the viewer to end (looping ones are ignored), at most 2 s.
+const quiet = () => until(`var r=document.getElementById('smdAtlas'); return !r || document.getAnimations().every(function(a){ var t=a.effect&&a.effect.target, et=a.effect&&a.effect.getComputedTiming().endTime; return a.playState!=='running' || et===Infinity || !t || !r.contains(t); })`, 2000);
+const pinDrift = async () => { await quiet(); return pinDrift0(); };
+const pinDrift0 = () => ev(`
+  var img=document.getElementById('atlasImg').getBoundingClientRect(), v=ATLAS._view(), max=0, n=0, w=null;
   var dots=[].slice.call(document.querySelectorAll('#atlasOv circle.atlas-dot'));
   var pl=ATLAS._placed().filter(function(p){return p.vis});
   dots.forEach(function(d,i){ var p=pl[i]; if(!p) return; var b=d.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2;
     var a=p.px/100, b=p.py/100; if(v.flip.x) a=1-a; if(v.flip.y) b=1-b; var ex=img.left+a*img.width, ey=img.top+b*img.height;
-    max=Math.max(max, Math.abs(cx-ex), Math.abs(cy-ey)); n++; });
-  return {max:max, n:n, dots:dots.length};`);
+    var m=Math.max(Math.abs(cx-ex), Math.abs(cy-ey)); if(m>max){max=m; w={s:p.s, d:d.getAttribute('data-atlas-s'), c:[cx,cy], e:[ex,ey], img:[img.left,img.top,img.width,img.height], z:ATLAS._state.z, D:v.D, tf:document.getElementById('atlasImg').style.transform};} n++; });
+  return {max:max, n:n, dots:dots.length, worst:w};`);
 
 try {
-  let ver, t = 0; while (t++ < 60) { try { ver = await (await fetch(`http://localhost:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }
+  // A cold CI runner can take well over 12 s to start Chrome (seen 2026-12-17 on main), so wait up to 30 s.
+  let ver, t = 0; while (t++ < 150) { try { ver = await (await fetch(`http://localhost:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }
+  if (!ver) throw new Error("Chrome did not open its debug port within 30 s");
   ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
 
@@ -212,9 +222,14 @@ try {
   const afterSlow = await ev(`return ATLAS._state.slice`);
   ok(afterSlow - REF >= 8 && afterSlow - REF <= 11, "unzoomed vertical drag scrubs slices (" + REF + " -> " + afterSlow + ")");
   await ev(`ATLAS._setSlice(3); return 1;`); await sleep(400);
-  await touch("touchStart", [[cx, cy + 60]]);
-  for (let i = 1; i <= 5; i++) { await sleep(12); await touch("touchMove", [[cx, cy + 60 - i * 14]]); }
-  await touch("touchEnd", []);
+  // Each event carries its own timestamp (12 ms apart), so the flick speed the app measures does
+  // not depend on how fast this machine relays CDP calls (a slow runner spaced them ~65 ms apart,
+  // too slow to count as a flick, and the check failed with no momentum at all).
+  const T0 = Date.now() / 1000;
+  const tt = (type, pts, t) => call("Input.dispatchTouchEvent", { type, timestamp: T0 + t, touchPoints: pts.map((p, i) => ({ x: p[0], y: p[1], id: i, radiusX: 4, radiusY: 4, force: 1 })) });
+  await tt("touchStart", [[cx, cy + 60]], 0);
+  for (let i = 1; i <= 5; i++) await tt("touchMove", [[cx, cy + 60 - i * 14]], i * 0.012);
+  await tt("touchEnd", [], 0.07);
   await sleep(900);
   // The finger itself moved 70 px = 5 slices (3 -> 8); anything past 8 is momentum, and the
   // velocity cap keeps it from running the whole stack.
@@ -239,7 +254,7 @@ try {
   ok(flipped.length && flipped.every((x, i) => Math.abs(x - (2 * (v.D.x + v.D.w / 2) - unflipped[i])) < 0.01), "flipX mirrors every pin about the image centre" + (process.env.DIAG ? JSON.stringify({v, u: unflipped.slice(0,3), f: flipped.slice(0,3)}) : ""));
   ok(/scale\(-[0-9.]+, *[0-9.]+\)/.test(await ev(`return document.getElementById('atlasImg').style.transform`)), "flipX mirrors the image itself");
   dr = await pinDrift();
-  ok(dr.max < 1.5, "flipped: pins stay on their mirrored structures (max drift " + dr.max.toFixed(2) + " px)");
+  ok(dr.max < 1.5, "flipped: pins stay on their mirrored structures (max drift " + dr.max.toFixed(2) + " px)" + (dr.max >= 1.5 ? " " + JSON.stringify(dr.worst) : ""));
   ok(await ev(`return [].slice.call(document.querySelectorAll('#atlasOv .atlas-orient')).map(function(e){return e.textContent}).join('')==='RLAP'`), "orientation letters are drawn from module.orient");
   await shot("390-flip-orient.png");
   // flipX + flipY together: the 180-degree turn the knee, foot and hand modules carry.
@@ -305,11 +320,12 @@ try {
   ok(await ready(), "module reopens with mm + windows");
   await ev(`ATLAS._setSlice(${REF}); return 1;`); await ready();
   await ev(`document.querySelector('#atlasTools [data-atlas-act=ruler]').click(); return 1;`);
+  await quiet();
   const ir = await rect("#atlasImg");
   await tap(ir.l + ir.w * 0.25, ir.t + ir.h * 0.5); await sleep(400);
   await tap(ir.l + ir.w * 0.75, ir.t + ir.h * 0.5); await sleep(200);
   const mmTxt = await ev(`return document.getElementById('atlasHud').textContent`);
-  ok(/^\s*(19[5-9]|20[0-5])(\.\d)? mm\s*$/.test(mmTxt), "ruler: half the image width of a 400 mm image reads ~200 mm (" + mmTxt.trim() + ")");
+  ok(/^\s*(19[5-9]|20[0-5])(\.\d)? mm\s*$/.test(mmTxt), "ruler: half the image width of a 400 mm image reads ~200 mm (" + mmTxt.trim() + ")" + (process.env.DIAG ? JSON.stringify(ir) + await ev(`return JSON.stringify({z:ATLAS._state.z, D:ATLAS._view().D, r:ATLAS._state.ruler})`) : ""));
   await pinch(ir.l + ir.w / 2, ir.t + ir.h / 2, 40, 100);
   ok((await ev(`return document.getElementById('atlasHud').textContent`)).includes(mmTxt.trim()), "the measurement is unchanged by zoom");
   await ev(`document.querySelector('#atlasHud .atlas-zoom') && document.querySelector('#atlasHud .atlas-zoom').click(); document.querySelector('#atlasTools [data-atlas-act=ruler]').click(); return 1;`);
@@ -337,9 +353,18 @@ try {
   ok(await ev(`var b=document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="ct-head-axial"] .atlas-beta'); return !!b && /^Beta/.test(b.textContent) && /unverified, may contain mistakes/.test(b.textContent) && !document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="ct-live-torso-axial"] .atlas-beta')`), "an unverified module's row says Beta (with the full meaning for screen readers); a verified one does not");
   // Tap a module, back, tap another, back, tap a third: all within one tick, while the first two
   // module fetches are still in flight (1.5 s and 0.7 s) and the last resolves at once.
-  await ev(`['ct-head-axial','ct-abdomen-axial','ct-knee-axial'].forEach(function(id, i){ if (i) ATLAS.back(); document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="'+id+'"]').click(); }); return 1;`);
+  // Each tap waits only until the viewer takes it (a frame or two: view-transitions.js plays the
+  // row's morph first), not for the module's data. Firing back() in the same tick as a held tap
+  // closed the whole atlas instead (back() from the catalog), which is not something a finger can do.
+  // The last module is one no later step uses: the offline check below needs ct-knee-axial
+  // never opened before, or the service worker may already hold its files.
+  for (const [i, id] of ["ct-head-axial", "ct-abdomen-axial", "ct-thorax-axial"].entries()) {
+    if (i) await ev(`ATLAS.back(); return 1;`);
+    await ev(`document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="${id}"]').click(); return 1;`);
+    await until(`return ATLAS._state.moduleId==='${id}' && ATLAS._state.view==='viewer'`, 1000);
+  }
   await sleep(2200);
-  ok(await ev(`var s=ATLAS._state; return s.moduleId==='ct-knee-axial' && !!s.atlas && s.atlas.id==='ct-knee-axial' && /ct-knee-axial/.test(document.getElementById('atlasImg').getAttribute('src'))`), "rapid switching (slow, slower, fast) ends on the LAST module" + (process.env.DIAG ? await ev('var s=ATLAS._state; return JSON.stringify({m:s.moduleId, a:s.atlas&&s.atlas.id, v:s.view, src:(document.getElementById("atlasImg")||{}).src, rows:document.querySelectorAll("#smdAtlas .atlas-row").length})') : ""));
+  ok(await ev(`var s=ATLAS._state; return s.moduleId==='ct-thorax-axial' && !!s.atlas && s.atlas.id==='ct-thorax-axial' && /ct-thorax-axial/.test(document.getElementById('atlasImg').getAttribute('src'))`), "rapid switching (slow, slower, fast) ends on the LAST module" + (process.env.DIAG ? await ev('var s=ATLAS._state; return JSON.stringify({m:s.moduleId, a:s.atlas&&s.atlas.id, v:s.view, src:(document.getElementById("atlasImg")||{}).src, rows:document.querySelectorAll("#smdAtlas .atlas-row").length})') : ""));
   ok(await ev(`var f=document.querySelector('#smdAtlas .atlas-foot'); return !!f && f.classList.contains('is-beta') && /Beta · Unverified, may contain mistakes/.test(f.textContent) && !!document.querySelector('#smdAtlas .atlas-sub .atlas-beta')`), "an unverified module's viewer says Beta in the header and the footer");
   await ev(`window.fetch=window.__of; return 1;`);
   await ev(`ATLAS.openAt('ct-live-torso-axial','kidney',5); return 1;`);
@@ -382,7 +407,8 @@ try {
   await sleep(700); await shot("390-sheet-opaque.png");
   await ev(`ATLAS._select(null); document.querySelector('#atlasTools [data-atlas-act=mode][data-v=labels]').click(); return 1;`);
   ok(await ev(`var l=document.querySelector('#atlasOv text.atlas-lab'); return !!l && getComputedStyle(l).fontSize==='12px'`), "labels are 12 px");
-  ok(await ev(`var s=document.getElementById('atlasStage').getBoundingClientRect(); return [].slice.call(document.querySelectorAll('#atlasOv text.atlas-lab')).every(function(t){var b=t.getBoundingClientRect(); return b.left>=s.left-0.5 && b.right<=s.right+0.5;})`), "every 12 px label fits inside the stage horizontally");
+  await quiet();
+  ok(await ev(`var s=document.getElementById('atlasStage').getBoundingClientRect(); return [].slice.call(document.querySelectorAll('#atlasOv text.atlas-lab')).every(function(t){var b=t.getBoundingClientRect(); return b.left>=s.left-0.5 && b.right<=s.right+0.5;})`), "every 12 px label fits inside the stage horizontally" + (process.env.DIAG ? await ev(`var s=document.getElementById('atlasStage').getBoundingClientRect(); return JSON.stringify({s:[s.left,s.right], bad:[].slice.call(document.querySelectorAll('#atlasOv text.atlas-lab')).map(function(t){var b=t.getBoundingClientRect(); return [t.textContent,b.left|0,b.right|0]}).filter(function(a){return a[1]<s.left-0.5||a[2]>s.right+0.5})})`) : ""));
   await ev(`document.querySelector('#atlasTools [data-atlas-act=mode][data-v=pins]').click(); ATLAS.close(); return 1;`);
 
   // ---- B1: search ----
@@ -580,10 +606,26 @@ try {
   await ev(`document.querySelector('#atlasSheet [data-tab=clinical]').click(); return 1;`);
   const NOTES = JSON.parse(readFileSync(join(HERE, "../atlas/notes.json"), "utf8")).notes.liver;
   ok(await until(`var b=document.querySelector('#atlasSheet .atlas-sheet-body'); return !!b && b.textContent.indexOf(${JSON.stringify(NOTES.clinical.slice(0, 40))})>=0 && b.textContent.indexOf(${JSON.stringify(NOTES.imaging.slice(0, 40))})>=0`), "the Clinical tab shows the clinical and imaging notes");
-  ok(await ev(`var b=document.querySelector('#atlasSheet .atlas-sheet-body'); return !/Draft|pending clinical review/i.test(b.textContent) && !b.querySelector('.atlas-badge')`), "no draft / pending-review badge on the notes");
+  // He asked on 2026-12-15 for the AI-drafted notes to say so: one small line, no badge.
+  ok(await ev(`var b=document.querySelector('#atlasSheet .atlas-sheet-body'), f=b.querySelector('.atlas-note-flag'); return !!f && f.textContent==='Drafted with AI. Not yet reviewed by a radiologist.' && !b.querySelector('.atlas-badge') && !/pending clinical review/i.test(b.textContent)`), "AI-drafted notes carry one small 'not yet reviewed' line (no badge)");
   ok(await ev(`return window.__nf===1`), "notes.json is fetched once");
   await ev(`var sh=document.getElementById('atlasSheet'); sh.classList.add('full'); ATLAS._draw(); return 1;`); await sleep(350);
   await shot("390-notes-tab.png");
+  // A vertebra level (2026-12-15): the whole-body CT names T7, and its sheet shows the thoracic
+  // vertebra note, saying where the note comes from.
+  const T7 = IDX.structures.find((r) => r.s === "vertebra-t7").m.find((m) => m[0] === "ct-live-body-axial");
+  await ev(`ATLAS.openAt('ct-live-body-axial', 'vertebra-t7', ${T7[1]}); return 1;`); await ready();
+  ok(await until(`var h=document.querySelector('#atlasSheet .atlas-sheet-h, #atlasSheet h2'); return ATLAS._state.locked==='vertebra-t7' && !!document.querySelector('#atlasSheet [data-tab=clinical]')`), "a vertebra level (T7) opens locked on the whole-body CT, with a Clinical tab");
+  await ev(`document.querySelector('#atlasSheet [data-tab=clinical]').click(); return 1;`);
+  ok(await until(`var b=document.querySelector('#atlasSheet .atlas-sheet-body'), f=b&&b.querySelector('.atlas-note-from'); return !!f && f.textContent==='Note for every thoracic vertebra.'`), "the T7 sheet shows the thoracic vertebra note and says so");
+  // A cadaver structure points to the same structure on a living patient's CT.
+  await ev(`ATLAS.openAt('ct-abdomen-coronal', 'aorta', 11); return 1;`); await ready();
+  await until(`return !!document.querySelector('#atlasSheet [data-tab=definition]')`);
+  await ev(`document.querySelector('#atlasSheet [data-tab=definition]').click(); return 1;`);
+  ok(await until(`var c=[].slice.call(document.querySelectorAll('#atlasSheet .atlas-live-row [data-atlas-act=open]')); return c.length>=1 && c.length<=3 && c.every(function(b){return /^(ct-live-|mri-brain-)/.test(b.getAttribute('data-m')) && b.getAttribute('data-s')==='aorta'})`), "a cadaver structure's sheet links to it on a living patient's CT (1 to 3 chips)");
+  await ev(`document.querySelector('#atlasSheet .atlas-live-row [data-atlas-act=open]').click(); return 1;`);
+  ok(await until(`return /^ct-live-/.test(ATLAS._state.moduleId) && ATLAS._state.locked==='aorta'`), "tapping it opens the living CT with the aorta locked");
+  ok(await ev(`ATLAS.openAt('ct-live-torso-axial', 'liver', ${REF}); return 1;`) && await until(`return ATLAS._state.locked==='liver' && !document.querySelector('#atlasSheet .atlas-live-row')`), "a living module's sheet has no living-CT pointer");
   await ev(`ATLAS.close(); try{localStorage.setItem('smd_atlas_notes','0')}catch(e){} return 1;`);
   ok(await attach(BASE), "reload with localStorage smd_atlas_notes=0 and no query");
   await clearIntro(); await settleZoom();

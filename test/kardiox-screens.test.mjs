@@ -146,5 +146,28 @@ delete globalThis.SMD_askMaik;
 ok("no navigation to a stale numeric screen id (must use semantic SCREENS keys)",
    !/\.nav\(\s*['"][0-9]/.test(read("kardiox-screens.js")));
 
+// ── Kardia learning modules inside KardiQ X Learn (owner 2026-12-09) ─────────────────────────
+{
+  const kardiaCalls = [];
+  let kxClassOps = [];
+  rootEl.classList = { add(c) { kxClassOps.push("+" + c); }, remove(c) { kxClassOps.push("-" + c); }, toggle() {}, contains() { return false; } };
+  globalThis.KARDIA = {
+    open(opts) { kardiaCalls.push(opts); return true; }
+  };
+  R.mountLearn(host);
+  await delay(50);
+  for (const [tab, label] of [["learn", "Echo & POCUS lessons"], ["cases", "Patient cases"], ["echo", "ProbeLab"], ["angio", "AngioLAB"], ["practice", "MCQs & drills"], ["calc", "Echo calculators"]]) {
+    ok(host._html.includes(`data-act="kx-kardia" data-tab="${tab}"`) && host._html.includes(label),
+       `KardiQ X Learn renders Kardia entry: ${label} (${tab})`);
+  }
+  kxClassOps = [];
+  if (kxClick) kxClick({ target: { closest: () => ({ getAttribute: (k) => k === "data-act" ? "kx-kardia" : k === "data-tab" ? "cases" : null }) } });
+  ok(kardiaCalls.length === 1 && kardiaCalls[0].tab === "cases" && typeof kardiaCalls[0].onClose === "function",
+     "tapping Patient cases inside KardiQ X Learn opens KARDIA.open({ tab: 'cases', onClose }) even in learnOnly mode");
+  ok(kxClassOps.includes("-kx-open"), "KardiQ X overlay hides while Kardia is open");
+  kardiaCalls[0].onClose();
+  ok(kxClassOps.includes("+kx-open"), "KardiQ X overlay restores when Kardia closes");
+}
+
 console.log(`\nkardiox-screens: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

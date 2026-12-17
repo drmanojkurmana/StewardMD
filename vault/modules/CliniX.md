@@ -385,3 +385,68 @@ station in `skills/obgyn.json` / `systems/obgyn.json` if wanted).
   the official CBME 2024 list in `origin/feat/tokos2-nmc`. CliniX ignores the field; the Tokos mapping file can read it.
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
+
+## Present to Consultant card, spoken script voice, home close (2026-12-16)
+- **Card:** `renderPresentation` and the case-end button use `.cx-present` / `.cx-present-btn` (clinix.css): icon + one-line
+  label ("Generate spoken script", "Generate ward round script"), full width on phone, beside the text on iPad (>= 720px).
+  The old long label wrapped into a 4-line blob that overflowed the card.
+- **Read aloud:** the script screen reads through `SMD_SPEAK.say(txt, { natural: true, onProgress })`, the same way PrepNucleus
+  Voice mode reads (Phonon 31M on-device voice, waits for it, one-time 65 MB download shows a progress card `.cx-script-dl`,
+  system voice only as a fallback). No 1500-character cut. Stops on go/back/close. See smd-speak.js header.
+- **Home close:** `.cx-hero-close` is top RIGHT (owner 2026-12-16); the hero lost its 66px top gap so the logo and heading sit higher.
+- The viva voice (`speakText`) still uses the native TTS plugin directly.
+
+## Daily habit and the PrepNucleus bridge (2026-12-16, owner: "make CliniX interactive ... able to make a plan and complete ... add a bridge between Prepnucleus and CliniX")
+Flags (clinix-flags.js, both default ON): `smd_clinix_habit` (`?clinixhabit=`), `smd_clinix_bridge` (`?clinixbridge=`). Off = the Today card, plan,
+Keep going section and PrepNucleus rows are gone; nothing else changes.
+- `clinix-habit.js` (lazy, in clinix.js SCRIPTS before clinix-screens.js) + `clinix-habit.css` (injected on first render, scoped to #clinixRoot).
+  Store `smd_clinix_habit_v1` (wiped on sign-out). Today card on CliniX home: Learn (one lesson in the plan topic), Practise
+  (station, case or 3 viva answers), Review (spaced review 1/3/7/14/30 days after learnt), 10 MCQs in PrepNucleus (bridge).
+  Ticks come only from `note(kind, topic)`, called by clinix-screens.js when a lesson / station / case / viva / spotter / ward round finishes.
+  Study plan (screens `hsetup`, `hplan`): goal, optional exam date, minutes a day, systems, reminders. A QUEUE of topics, never fixed dates.
+  A topic is learnt after an assessment in it or "Mark as learnt" (topic screen, Keep going section). Pace line is plain arithmetic.
+- `clinix-bridge.js` (BOOT-loaded, own script tag after the clinix lazy-boot block: the PrepNucleus rows need it without CliniX open).
+  `SMD_CX_BRIDGE.TOPICS`: all 117 CliniX topics -> PrepNucleus `subject|module` (first = main). Test checks it against
+  clinix/manifest.json and prep/taxonomy.json: a renamed topic or module fails CI. `SMD_STUDY` (`smd_study_days_v1`): CliniX days + a mirror of
+  PrepNucleus days -> ONE streak. Reminders: Capacitor LocalNotifications (already in the native build, no store build), ids 2147483200-210,
+  daily at the chosen time naming that day's topic, skipped once the day is done; evening one at 21:00 only with a streak and nothing studied.
+  Permission is asked only when the student turns the reminder on.
+- Hand-off: CliniX -> PrepNucleus hides CliniX (`CLINIX.away(true)`, class cx-away) instead of lifting #smdPrep over z 1250 (prep has body-level
+  overlays at 886-925 that would end up under CliniX). A watcher brings CliniX back when #smdPrep goes. If PrepNucleus is already open
+  underneath, `PREP.goModule` + close CliniX. PrepNucleus -> CliniX: `CLINIX.openTopic(id, {closeOnBack:true})`; one Back closes CliniX.
+  swipe-back.js gives Back to CliniX first when `CLINIX.isOnTop()`.
+- Honest rules (owner 2026-11-27): no fake urgency, no guilt copy, no badges on clinical screens. Celebrations fire once each (SMD_CELEBRATE keys).
+- Tests: test/clinix-bridge.test.mjs, test/clinix-habit.test.mjs; real browser: test/run-clinix-habit-ui.mjs (CI clinix-ui job, 23 checks
+  green on 2026-12-16).
+- Not done: prep-nudges.js streak nudges still look only at PrepNucleus days; PrepNucleus and CliniX reminders are separate.
+
+## Heart sounds and Lung sounds courses (2026-12-16, owner: "the heart sounds module is so boring ... build the best interactive heart sounds learning", then "For respiratory sounds")
+Built from the owner's two recorded packs (zips). Flags (clinix-flags.js, default ON): `smd_clinix_heartsounds` (`?clinixheart=`),
+`smd_clinix_lungsounds` (`?clinixlung=`). Off = that row on CliniX home ("Learn to listen") is hidden. The old Sound lab stays as it was.
+- ONE engine for both: `clinix-sounds.js` (`SMD_CLINIX_SOUNDS`, lazy, in clinix.js SCRIPTS before clinix-screens.js) + `clinix-sounds.css`
+  (classes `cxhs-*`, injected on first render). COURSES config per course: screen prefix (hs / rs), store key (`smd_clinix_hs_v1`,
+  `smd_clinix_rs_v1`, wiped on sign-out), lesson groups, drill pool, timing answers (`whenOf`), compare pairs, PrepNucleus topic per lesson.
+  Screens `hs hsl hsd hsc hsg` / `rs rsl rsd rsc rsg` (home, lesson, drill, compare, glossary) are routed by clinix-screens.js (`sndCtx()`);
+  buttons are `data-act="cx-snd-*"`.
+- Lesson = the pack's steps: read, then hear the clip it describes. Player: a live trace (last 4 s heart / 6 s lung, 0.2 s grid) and the whole
+  clip below (tap to jump), Slow (0.75x, pitch kept) and Repeat. Then "What to remember", facts, a drawing of one heartbeat or one breath
+  with where the sound falls, a where-to-listen map, and the pack MCQs. hs09 / rs13 are the listening tests (choices, answer + why).
+  Drills: Name the sound, Time the sound (systole / early / late diastole; breathing in / out / both). Spaced review 1/3/7/14/30.
+- Data: `tools/clinix-ausc-pack.mjs <part1> <part2>` turns the owner's auscultation pack v3 (sent 2026-12-16 in two zips, each with its
+  own filtered lessons.json / quiz.json, so they are MERGED by code, never unzipped over each other) into `clinix/heart-sounds/` and
+  `clinix/lung-sounds/` (index.json, lessons/*.json, audio/<lesson>/*.mp4). Order is the pack's: HS01, HS02-HS08, HS10-HS16, HS09 review;
+  RS01-RS13. 29 lessons, 159 clips (heart 13 MB, lung 3.4 MB), 62 MCQs, glossary split per course by which lessons use each term.
+  Audio is mono AAC in an .mp4 container (40k / 48k, 22.05 kHz): the signed-URL route only signs webp|svg|png|jpg|mp4. Peaks 80 a
+  second, base-36, recomputed from each clip (the pack's pcg/*.svg are from the same audio but coarser, so not shipped).
+- Hosting: like the other app media. `remote-media.js` BUNDLE_PREFIXES, `APP_RE` in functions/api/prep/bank/[[path]].js,
+  `tools/upload-app-media.mjs` SOURCES; `build-www.sh` drops both audio folders when SMD_REMOTE_MEDIA=1. So R2 upload must come
+  BEFORE any OTA built that way, or the clips will not play.
+- Credits: every clip carries `credit` (index.json `credits`); shown behind the small "Sound attribution and license" line (smd-attrib.js
+  `audio:1`). ok:true: HLS-CMDS (CC BY 4.0), theSimTech. ok:false (pack says confirm before a paid release): MEDiscuss, EMSUK,
+  Wikimedia (no author recorded), Univ. of Washington, vetkardiyoloji library, Practical Clinical Skills, and `own` = the original
+  HS02-HS09 recordings whose rights the pack says to confirm. `node tools/clinix-ausc-pack.mjs --held <parts>` lists those clips.
+- Not auto-labelled: S1 / S2 detection was tried and was not reliable; markers come from the pack (relabelled where the pack's label misled).
+- Quiz keys: the pack's QUIZ_KEY_REVIEW says all correct. Flagged to the owner 2026-12-16: HS11 Q2 keys "a continuous murmur is always
+  abnormal", but a venous hum is a common innocent continuous murmur.
+- Tests: test/clinix-sounds.test.mjs (packs, helpers, every screen and button through render/act); real browser: test/run-clinix-sounds-ui.mjs
+  (CI clinix-ui job; layout at 320 / 390 / 430 / 820, light and dark; screenshots artifact clinix-sounds-screens).

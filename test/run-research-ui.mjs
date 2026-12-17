@@ -151,8 +151,11 @@ try {
 
   // Viewport 1: Phone (375 x 812)
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
-  await call('Page.navigate', { url: `http://localhost:${PORT}/?research=1` });
+  await call('Page.navigate', { url: `http://localhost:${PORT}/?research=1${process.env.SMD_QS || ''}` });
 
+  // FASTUP 1.2: with ?fastuplazy=1 ResearchMD loads on first use; load it here so the rest runs unchanged
+  await until("document.readyState !== 'loading' && !!window.SMD_LAZY", 30000);
+  await ev(`(window.SMD_LAZY && SMD_LAZY.isLazy('research')) ? SMD_LAZY.load('research').then(() => 1) : 1`);
   ok(await until('!!window.SMD_RESEARCH && !!window.SMD_RESEARCH_ENGINE', 30000), 'app loaded with ResearchMD and stats engine');
 
   // 1. Feature Flag Tests
@@ -544,9 +547,10 @@ try {
     const btn = document.querySelector('[data-rmd="baujat-export-btn"]');
     const sel = document.querySelector('[data-rmd="baujat-export-format"]');
     const bauBtn = document.querySelector('[data-rmd="sens-baujat"]');
-    const bRect = btn ? btn.getBoundingClientRect() : null;
-    const sRect = sel ? sel.getBoundingClientRect() : null;
-    const bauRect = bauBtn ? bauBtn.getBoundingClientRect() : null;
+    /* Layout height, not getBoundingClientRect: the press animation (btn-motion.js) scales a just-tapped button. */
+    const bRect = btn ? { height: btn.offsetHeight } : null;
+    const sRect = sel ? { height: sel.offsetHeight } : null;
+    const bauRect = bauBtn ? { height: bauBtn.offsetHeight } : null;
     return {
       points: svg ? svg.querySelectorAll('circle.bj-point').length : 0,
       helpOk: !!(help && /How to read this:/.test(help.textContent || '')),

@@ -230,10 +230,11 @@ body.opd {
   border-radius: var(--r);
 }
 
+.opd-scan input:focus,
 .opd-scan input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 1px;
-  border-color: var(--focus);
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--ink) 32%, var(--hair));
 }
 
 .opd-scan .state {

@@ -102,15 +102,19 @@ test("medical-kind groups show own subjects plus the medical core and Biostatist
   }
 });
 
-test("Medical Oncology and Critical Care groups show only their own subjects: no General Medicine, no medical core, no Biostatistics", () => {
+test("Medical Oncology and Critical Care groups: their own subjects plus Biostatistics, no General Medicine or medical core (owner 2026-12-07)", () => {
   const onc = GROUPS.groups.find((x) => x.id === "medical-oncology");
-  assert.deepEqual(onc.subjects, ["ss-medical-oncology"]);
+  assert.deepEqual(new Set(onc.subjects), new Set(["ss-medical-oncology", "ss-biostatistics"]));
   const cc = GROUPS.groups.find((x) => x.id === "critical-care");
-  assert.deepEqual(new Set(cc.subjects), new Set(["ss-critical-care", "ss-pulmonology"]));
+  assert.deepEqual(new Set(cc.subjects), new Set(["ss-critical-care", "ss-pulmonology", "ss-biostatistics"]));
   for (const g of [onc, cc]) {
-    assert.ok(!g.subjects.includes("ss-general-medicine") && !g.subjects.includes("ss-biostatistics") && !g.subjects.includes("ss-cardiology"), g.id + " has no medical core");
+    assert.ok(!g.subjects.includes("ss-general-medicine") && !g.subjects.includes("ss-cardiology"), g.id + " has no medical core");
     assert.equal(g.kind, "only");
   }
+});
+
+test("every NEET-SS group holds Biostatistics (owner 2026-12-07)", () => {
+  for (const g of GROUPS.groups) assert.ok(g.subjects.includes("ss-biostatistics"), g.id);
 });
 
 test("INI-SS Medical Oncology is the course plus General Medicine (and Biostatistics), not the whole medical tab", () => {

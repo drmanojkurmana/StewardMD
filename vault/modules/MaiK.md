@@ -608,3 +608,58 @@ Tests: `test/maik-figures.test.mjs` (+4), `run-maik-convo-fixes-ui.mjs`, `run-ma
   has not reached the mic in 8 s and no download is under way, cancels it (`SMD_NATIVE.cancelWhisper()`,
   which now bumps the session token so a pending model check cannot start the mic later) and falls back to
   Fast. `recGen` drops late callbacks from the replaced session. UI test: `test/run-maik-mic-reset-ui.mjs`.
+
+## History in IndexedDB + opt-in encrypted backup of the latest 10 (2026-12-07)
+Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the user option in settings".
+- **Store**: `maik-store.js` (`window.SMD_MKSTORE`, loaded before the home bundle). Conversations (index
+  `smd_maik_convos_<acct>`, html `smd_maik_convh_<acct>_<id>`), the open thread (`smd_maik_thread_<acct>`) and saved
+  answers (`smd_maik_saved_<acct>`) live in IndexedDB `smd_maik`/`kv` under the same key strings. About me, the active
+  id and the route cache stay in localStorage. Small keys are read into memory at start (`get` is synchronous); the
+  html keys are only listed and read with `getAsync` when a conversation is opened (`maikConvHtmlAsync`).
+- **Migration**: every start moves those keys from localStorage to IDB and removes them only after the transaction
+  commits. A key written straight to localStorage later (older code, old tests) is adopted on the next `get`.
+- **Before ready**: reads fall back to localStorage/pending writes; read-modify-write paths (`maikUpsertConv`, saved
+  answers save/delete, conversation delete) wait with `whenReady` so an index is never rebuilt from nothing.
+- **Sign-out**: `maikWipeAccount` calls `SMD_MKSTORE.wipe(rules)`. signout-fix.js reloads right after the event, which
+  can abort an IDB transaction, so the rules are written to localStorage `smd_maik_wipe` first and finished at the
+  next start. Erase all data / account delete (`smdWipeLocalData`) wipes every account's MaiK keys the same way.
+- **Kill switch**: localStorage `smd_maik_idb = "0"`: back to localStorage, and whatever is in IDB is copied back (what
+  fits; the rest stays in IDB). A failed IDB write fires `smd-mkstore-error` and home toasts once a minute.
+- **Backup** (`maik-backup.js`, `window.SMD_MAIK_BACKUP`; server `functions/api/maik/backup/[[path]].js`): OFF by
+  default. Settings > Preferences "Back up MaiK history" (needs sign-in). On: the newest 10 conversations, encrypted
+  on the phone (AES-GCM, HKDF(uid, server salt, "maik-backup-v1"), the prep-sync model and its stated limits), one
+  blob per user in D1 `maik_backup` (PREP_ARENA_DB; the endpoint creates the table; migration 0010 for the record),
+  1 MB cap (the oldest are left out to fit). Requests (cost): one GET per launch (PUT only if the phone has something new), then one PUT for a session's changes when the app goes to the background or at most every 10 min, none when unchanged; off sends nothing.
+  Merge: newer ts wins, server-only conversations are restored (new phone, reinstall), deletions travel as 180-day
+  tombstones. Off: DELETE (retried next start if offline). Account delete purges the row (`purgeUserData`).
+  The MaiK list footer says "never leaves your phone" only while the backup is off.
+- Tests: `test/run-maik-idb-ui.mjs` (32 checks, both phones against a fake server), `test/maik-backup.test.mjs`,
+  `test/maik-backup-route.test.mjs`. Old UI tests that read these keys from localStorage now read `SMD_MKSTORE`.
+- Numbers (Playwright, 4x CPU, 20 conversations / 3.3 MB): localStorage use 3.3 MB -> 0; store ready in the
+  background at 4.1-4.5 s after navigation (app boot dominates; nothing waits on it); opening a conversation 32-94 ms
+  (async IDB read) vs under 1 ms from localStorage; 8 MB of history saves and reloads (localStorage throws at that size).
+
+## Zero-cost grounding check ([[FreeCheck]], owner decision 2026-12-09, ships ON)
+- Replaced dead `env.AI` reranker and embedding check in `functions/api/ai/[[path]].js` with synchronous `lexicalRank` and pure-JS `freeCheckAnswer` (`kb/ai/maik-freecheck.js` + `kb/ai/maik-freecheck-data.js`, < 5 ms for 2,000 words).
+- `reasoning.js` passes `unsupported` from `/explain` JSON and SSE `done` events (native XHR and ReadableStream). `home.js` (`maikRenderAnswer` and `Know more` detail) and `reasoning.js` (`maikCompose`) show one quiet `.maik-verify.maik-freecheck` line: `Not found in the cited sources: <items>. Check before use.` Never blocks or rewrites the answer.
+- Kill switches: client `smd_maik_freecheck="0"` (`?freecheck=0`), server `MAIK_FREECHECK="0"` / `MAIK_VERIFY="0"`. Tests: `test/maik-freecheck.test.mjs`, `test/run-maik-freecheck-ui.mjs`.
+
+## Answer effort tiers ([[MaiK Effort Tiers]], owner decision 2026-12-09, ships ON)
+- Three-way effort control (`#maikEffortBar`: `Low` / `Medium` / `High`) in `.maik-cmp` (`home.js`, `maik-polish.css`), synced with `#maikLen` / `depth` (`brief` -> Low = Runware `openai:gpt@6-luna`, `normal` -> Medium = `gemini-3.1-flash-lite`, `detailed` -> High = `gemini-3.8-flash`).
+- High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily Detailed limit (2 per day) reached. Answered as Balanced.`).
+- Kill switches: client `smd_maik_aitiers="0"` (`?aitiers=0`), server `MAIK_EFFORT_TIERS="0"`. Tests: `test/ai-effort-tiers.test.mjs`, `test/maik-effort-tiers-client.test.mjs`, `test/run-maik-effort-tiers-ui.mjs`.
+
+## Rust book search on Android (2026-12-13)
+- `local-plugins/capacitor-maik-book/android/`: Java plugin `MaikBook` (same JS surface as iOS: open/search/rows/openVec/vecSearch/close, results as `{json}`) over JNI exports in `rust/maik-book/src/android.rs` (feature `jni`). Registered in `MainActivity` and the capacitor gradle files.
+- `libmaik_book.so` (arm64-v8a, armeabi-v7a, x86_64, 16 KB pages) is COMMITTED in the plugin's `jniLibs`, built by `.github/workflows/maik-book-android.yml` (runner NDK, `scripts/build-maik-book-android.sh`) on push to a claude/ branch or by hand; the container has no NDK.
+- `kb/ai/maik-lite-kb-store.js`: `NATIVE` on Android only when the plugin exists (new Android build). Old Android builds keep the WebView book. A Rust open failure on Android falls back to the WebView build for that session; a library that cannot load sets `smd_maik_book_native_off`="1" for good. `smd_maik_book_native_android`="0" switches it off. iOS unchanged.
+- Native code: reaches phones only with a new Android app build, not OTA. Tests: `test/maik-book-android-jni.test.mjs` (real Java class on a desktop JVM vs JS Book and the iOS C path), `test/maik-kb-guide1.test.mjs` (selection + fallback). Not yet run on a real Android phone.
+
+
+## Clinical Kompact V1 on-device pack (owner decision 2026-12-16)
+- `maik-models.js` `clinical-kompact-v1`: StewardMD fine-tune of MedGemma 1.5 4B (run grpo-rag-full), Q4_K_M, 2.49 GB, R2
+  `stewardmd-models/maik/clinical-kompact-v1-Q4_K_M.gguf`. Added beside MAiK Clinical Compact, which is unchanged. Text only, no MLX build.
+  Like MAiK Clinical it turns the guideline book on by itself (rule in BOTH `maik-engine.js` guideBookOn and `maik-lite-kb-store.js` guideOn).
+- Mac tests of the Q4 file: 77.6% on 539 guideline questions with book notes (69.9% before the notes training round), 68.4% on
+  933 questions without notes (68.5% before). Not yet measured on a phone.
+- wrangler caps `r2 object put` at 300 MiB; bigger files go up as 40 MB multipart parts through a remote R2 binding.

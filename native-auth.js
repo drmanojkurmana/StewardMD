@@ -55,7 +55,7 @@
   // ---- Native Google → app's Firebase web session -------------------------
   async function signInWithGoogle() {
     var P = plugin(); if (!P) throw new Error("Google sign-in is unavailable on this device.");
-    var F = await ensureFbAsync(); if (!F) throw new Error("Authentication is not ready yet — please try again.");
+    var F = await ensureFbAsync(); if (!F) throw new Error("Authentication is not ready yet: please try again.");
     var res = await P.signInWithGoogle();
     var cred = (res && res.credential) || {};
     var idToken = cred.idToken || (res && res.idToken);
@@ -86,7 +86,7 @@
   // nonce in credential.nonce, which Firebase needs to verify the identity token.
   async function signInWithApple() {
     var P = plugin(); if (!P) throw new Error("Sign in with Apple is unavailable on this device.");
-    var F = await ensureFbAsync(); if (!F) throw new Error("Authentication is not ready yet — please try again.");
+    var F = await ensureFbAsync(); if (!F) throw new Error("Authentication is not ready yet: please try again.");
     var res = await P.signInWithApple();
     var cred = (res && res.credential) || {};
     if (!cred.idToken) throw new Error("Apple returned no identity token: " + JSON.stringify(res || {}).slice(0, 180));

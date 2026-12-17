@@ -188,11 +188,10 @@
     shell().innerHTML =
       '<div class="smdea-card">' +
         '<div class="smdea-h">Reset your password</div>' +
-        '<div class="smdea-sub">Enter your account email — we’ll send a 6-digit code to reset it.</div>' +
+        '<div class="smdea-sub">Enter your account email: we’ll send a 6-digit code to reset it.</div>' +
         '<label class="smdea-lbl">Email</label><input class="smdea-in" id="rqEmail" type="email" inputmode="email" autocomplete="email" value="' + esc(_state.reset.email) + '" placeholder="you@hospital.org">' +
         '<div class="smdea-err"></div>' +
         '<button class="smdea-btn" data-ea="reqCode">Send reset code</button>' +
-        '<div style="text-align:center;margin-top:14px;font:500 12.5px var(--sans,system-ui);color:var(--mut,#5a7184)">Prefer a password by email? <button class="smdea-link" data-ea="reqTemp">Email me a temporary password</button></div>' +
         '<button class="smdea-ghost" data-ea="backSignin">Back to sign in</button>' +
       "</div>";
     _el.onclick = function (e) {
@@ -200,7 +199,6 @@
       var a = b.getAttribute("data-ea");
       if (a === "backSignin") return openEmail("signin");
       if (a === "reqCode") return requestReset("otp");
-      if (a === "reqTemp") return requestReset("temp");
     };
     setTimeout(function () { var f = _el.querySelector("#rqEmail"); if (f) f.focus(); }, 60);
   }
@@ -260,14 +258,14 @@
                 busy(false);
                 applyUser((cred && cred.user) || a.currentUser);
                 close();
-                toast("Password reset — signed in");
+                toast("Password reset: signed in");
               }).catch(function () {
                 busy(false);
                 openEmail("signin");
-                toast("Password reset — please sign in");
+                toast("Password reset: please sign in");
               });
             }
-            busy(false); openEmail("signin"); toast("Password reset — please sign in");
+            busy(false); openEmail("signin"); toast("Password reset: please sign in");
           });
         } else {
           busy(false);
@@ -305,7 +303,7 @@
       var a = auth();
       if (!a) {
         busy(false);
-        err("Authentication is not ready yet — please try again.");
+        err("Authentication is not ready yet: please try again.");
         return;
       }
       var p = isSignup ? a.createUserWithEmailAndPassword(email, pw) : a.signInWithEmailAndPassword(email, pw);
@@ -333,14 +331,14 @@
 
   function authErr(e, isSignup) {
     var c = (e && e.code) || "";
-    if (c === "auth/email-already-in-use") return "That email already has an account — try signing in instead.";
+    if (c === "auth/email-already-in-use") return "That email already has an account: try signing in instead.";
     if (c === "auth/invalid-email") return "That email doesn’t look right.";
     if (c === "auth/weak-password") return "Please choose a stronger password (8+ characters).";
     if (c === "auth/wrong-password" || c === "auth/invalid-credential") return "Incorrect email or password.";
-    if (c === "auth/user-not-found") return "No account found — create one instead.";
+    if (c === "auth/user-not-found") return "No account found: create one instead.";
     if (c === "auth/too-many-requests") return "Too many attempts. Please wait a minute and try again.";
     if (c === "auth/operation-not-allowed") return "Email sign-in isn’t enabled yet. Please contact support.";
-    if (c === "auth/network-request-failed") return "Network error — check your connection.";
+    if (c === "auth/network-request-failed") return "Network error: check your connection.";
     return (e && e.message) || "Something went wrong. Please try again.";
   }
 

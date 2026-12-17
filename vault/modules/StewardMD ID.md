@@ -183,7 +183,8 @@ One Firestore doc, two writers — keep them in step:
   It owns the shared `DEGREES` / `SPECIALITIES` lists (`window.SMD_PROFILE_SETUP`), which the
   Profile card's chooser also reads, so the two surfaces can never offer different options.
 - Institutions come from `hospitals-in.js` (`window.SMD_HOSPITALS`, ~2,400 entries) with a
-  request-to-add flow via `functions/api/hospital-request`.
+  request-to-add flow via `functions/api/hospital-add-requests` (bare `/api/hospital-request`
+  is the Ward Sync EMR email handler; see Home Tools.md).
 
 **Gotcha, and it bit us:** this card broke exactly the way the bullet above warns. It read
 `window.SMD_DB` once at open, found it absent (lazy SDK), and showed every row as "Offline" with a

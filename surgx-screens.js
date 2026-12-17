@@ -1732,8 +1732,12 @@
   /* One shared picture bank (owner 2026-11-23): the Image Library's pictures and animations for this operation's topic. */
   function relatedPictures(r) {
     var box = r === "procedure" && document.getElementById("sgxRelated"), p = state.proc;
-    if (!box || !p || !p.title || !window.SMD_IMGLIB || !window.SMD_IMGLIB.strip) return;
-    window.SMD_IMGLIB.strip(box, [p.title].concat(p.aliases || []));
+    var names = p && p.title ? [p.title].concat(p.aliases || []) : [];
+    // Owner 2026-12-03: every chapter also gets the bank pictures its lines illustrate, placed after that line.
+    var cards = r === "procedure" && p && p.id && window.SMD_IMGLIB && window.SMD_IMGLIB.inline && document.querySelector(".sgx-wrap");
+    if (cards) window.SMD_IMGLIB.inline(cards, { screen: "sgx", id: p.id });
+    if (!box || !names.length || !window.SMD_IMGLIB || !window.SMD_IMGLIB.strip) return;
+    window.SMD_IMGLIB.strip(box, names);
   }
   function render() {
     fsClose();
@@ -2296,7 +2300,7 @@
         var txt = noteText();
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Could not copy"); });
+            navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied"); }, function () { toast("Could not copy"); });
             return;
           }
         } catch (er) {}
@@ -2307,7 +2311,7 @@
         var txt2 = noteText();
         if (!state.note.finalized) { toast("Finalise the note before sharing it"); return; }
         try {
-          if (navigator.share) { navigator.share({ text: txt2 }); return; }
+          if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ text: txt2 }); return; }
         } catch (er) {}
         toast("Sharing is unavailable on this device");
         return;

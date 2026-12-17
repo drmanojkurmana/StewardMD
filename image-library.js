@@ -13,6 +13,13 @@
       return G.localStorage.getItem("smd_imglib") !== "0";
     } catch (e) { return true; }
   }
+  function redrawFigsOn() {
+    try {
+      var q = (G.location.search.match(/[?&]redrawfigs=([^&]+)/) || [])[1];
+      if (q != null) return q === "1" || q === "on" || q === "true";
+      return G.localStorage.getItem("smd_redraw_figs") !== "0";
+    } catch (e) { return false; }
+  }
   function imgUrl(src) {
     var s = String(src || "");
     if (/^https?:\/\//.test(s)) return s;
@@ -22,6 +29,30 @@
     }
     return s;
   }
+  var BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function gatedBankPath(url) {
+    if (G.KBFigure && G.KBFigure.gatedBankPath) return G.KBFigure.gatedBankPath(url);
+    var RM = G.SMD_REMOTE_MEDIA;
+    if (RM && RM.key) return RM.key(url, { remoteBundle: G.SMD_REMOTE_MEDIA_ON === 1, isGated: RM.isGatedPath });
+    return null;
+  }
+  function libImgAttrs(src) {
+    var url = imgUrl(src);
+    return gatedBankPath(url) ? 'src="' + BLANK_IMG + '" data-kb-src="' + esc(url) + '"' : 'src="' + esc(url) + '"';
+  }
+  function stripImgHTML(e) {
+    var url = imgUrl(e.s), alt = esc(e.a || e.t);
+    var ar = Number(e.ar);
+    var style = (ar > 0 && isFinite(ar)) ? ' style="--igl-ar:' + ar.toFixed(4) + '"' : "";
+    var attrs = (G.KBFigure && G.KBFigure.imgAttrs)
+      ? G.KBFigure.imgAttrs(url)
+      : libImgAttrs(e.s);
+    return '<span class="igl-media-box kb-fig-loading"' + style + '><img class="kb-img-loading" ' + attrs +
+      ' alt="' + alt + '" draggable="false" loading="lazy" decoding="async"></span>';
+  }
+  function imgMatchSrc(i) {
+    return String(i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "");
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -29,8 +60,36 @@
   /* Pure helpers, unit tested in test/image-library.test.mjs. */
   function matches(e, q) {
     if (!q) return true;
-    var hay = ((e.t || "") + " " + (e.c || "")).toLowerCase();
+    var hay = ((e.t || "") + " " + (e.c || "") + (e.tg && e.tg.length ? " " + e.tg.join(" ") : "")).toLowerCase();
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+  }
+  /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
+  /* No AI model or vendor name in a credit (owner 2026-12-16: "No gemini anywhere, I should see only StewardMD
+     ORIGINAL"). The data is cleaned at the source too; this keeps an older cached index or a new source honest.
+     "MAIKNOWLEDGE LLP (original SVG authored with Claude)" -> "MAIKNOWLEDGE LLP"; "AI-generated with Google Gemini,
+     2026-11" -> "" (the licence line "StewardMD original" then stands alone). */
+  var AI_NAME = /\b(?:gemini|nano[\s-]?banana|imagen|vertex\s*ai|openai|chatgpt|gpt-?\d|dall[\s-]?e|midjourney|stable\s+diffusion|firefly)\b|\b(?:with|by)\s+claude\b|\bclaude\s+ai\b|\bai[\s-]generated\b/i;
+  function cleanCredit(s) {
+    s = String(s || "").trim();
+    if (!AI_NAME.test(s)) return s;
+    s = s.replace(/\s*\([^)]*\)/g, function (m) { return AI_NAME.test(m) ? "" : m; }).trim();
+    return AI_NAME.test(s) ? "" : s;
+  }
+  /* The teaching animations are AI-made (kb/imglib/gifs.json note); the sheet says "AI-generated", never which model. */
+  function isAiMade(e) { return !!(e && (e.f === "Animations" || e.k === "Animation")); }
+  /* Caption without its credit tail, and the one attribution line for a picture (smd-attrib.js). */
+  function capText(e) { var A = G.SMD_ATTRIB; return A ? A.splitCaption(e && e.c).text : (e && e.c) || ""; }
+  function attribLine(e, cls) {
+    var A = G.SMD_ATTRIB; if (!A || !e) return "";
+    var sp = A.splitCaption(e.c);
+    return A.link({ cr: e.cr || sp.cr, li: e.li || sp.li, u: e.u, o: e.o, ai: isAiMade(e) || sp.ai }, cls);
+  }
+  function attributionText(e) {
+    var cr = cleanCredit(e && e.cr), li = cleanCredit(e && e.li);
+    // "StewardMD" + "StewardMD original" reads twice; the licence line already names the maker.
+    if (cr && li && li.toLowerCase().indexOf(cr.toLowerCase()) === 0) cr = "";
+    var out = [cr, li].filter(Boolean).join(" · ");
+    return out || (e && e.o === "stewardmd" && (e.cr || e.li) ? "StewardMD original" : "");
   }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {
@@ -62,6 +121,53 @@
     // all: the shorter topics inside them follow, as a top-up ("community acquired pneumonia" then "pneumonia").
     return all ? longest.concat(found.filter(function (k) { return longest.indexOf(k) < 0; })) : longest;
   }
+  /* Strict top-up (Knowledge Library reader, Dec 2026): when a disease's own topic is thin, related() tops up from the
+     shorter topics inside its name. "Angioimmunoblastic T-cell lymphoma" topped up from "t cell" (cytokine diagrams) and
+     from "lymphoma" (hepatosplenic and cutaneous T-cell lymphoma pictures). headWord is the last word of the page's name;
+     a strict top-up only uses parent topics ending in it, and foreignHead(text, own, head) is true when the text names a
+     different kind of that head ("Hepatosplenic T-cell lymphoma" on the AITL page): a word right before the head, walking
+     back past the page's own words, that the page's name does not have, unless the whole name stands right there. A plain
+     "Lymphoma", "Lymph node with lymphoma" or "Pneumococcal lobar pneumonia" (on Lobar pneumonia) stays. */
+  var HEAD_STOP = { of: 1, the: 1, a: 1, an: 1, and: 1, or: 1, with: 1, without: 1, in: 1, on: 1, for: 1, to: 1, from: 1, by: 1, at: 1, vs: 1, versus: 1, showing: 1, after: 1, before: 1 };
+  // spellings and accents differ between a picture and its page ("Hypokalemic" / "Hypokalaemic", "Behcet" / "Behçet")
+  function kindWords(s) {
+    var t = String(s || ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return topicWords(t.replace(/\([^)]*\)/g, " ")).map(kindNorm);
+  }
+  function kindNorm(w) { return String(w).replace(/ae|oe/g, "e").replace(/([^aeiou])our$/, "$1or").replace(/is(e|ed|ing|ation)$/, "iz$1"); }
+  function headWord(name) {
+    var w = kindWords(name), h = w.length ? w[w.length - 1] : "";
+    return h.length < 3 || /^(?:\d+|[ivx]+|type|stage|grade|class)$/.test(h) ? "" : h;   // "Diabetes mellitus type 2": no head
+  }
+  function foreignHead(text, own, head) {
+    if (!head) return false;
+    own = (own || []).map(kindNorm);
+    var mine = {}; own.forEach(function (w) { mine[w] = 1; });
+    var n = own.length;
+    return String(text || "").split(/[,:;()\[\]|]+|\s[-\u2013\u2014]\s/).some(function (seg) {
+      var w = kindWords(seg);
+      for (var i = 0; i < w.length; i++) {
+        if (w[i] !== head) continue;
+        if (n && w.slice(i - n + 1, i + 1).join(" ") === own.join(" ")) continue;   // "Pneumococcal lobar pneumonia" on Lobar pneumonia
+        for (var j = i - 1; j >= 0 && !HEAD_STOP[w[j]]; j--) if (!mine[w[j]]) return true;
+      }
+      return false;
+    });
+  }
+  /* blockKey(text): the key a rendered paragraph is filed under in the placement map (tools/extract-image-blocks.mjs
+     calls this same function). Lowercase letters and digits only, then FNV-1a, base 36. */
+  function blockKey(text) {
+    var s = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+    return h.toString(36);
+  }
+  /* Which blocks of each module's screen a picture may follow (SMD_IMGLIB.inline and tools/extract-image-blocks.mjs). */
+  var PLACE_PROFILES = {
+    kb: { exclude: "#kbr-ddx, #kbr-protocols, #kbr-refs, #kbr-related" },
+    cx: { exclude: ".cx-rail" },
+    sgx: { blocks: ".sgx-item, .sgx-step .w, .sgx-step .how li" },
+    les: { exclude: ".pn-qc, .pn-pearl-head" }
+  };
   /* A teaching animation ships as a still poster (media/anim/NAME.webp) plus NAME.av1.mp4 and NAME.mp4 (HEVC).
      animBase(e) -> "…/media/anim/NAME" or null; animSrc picks AV1 when the phone can play it, else HEVC. */
   function animBase(e) {
@@ -114,11 +220,17 @@
 
   var PURE = {
     enabled: enabled,
+    redrawFigsOn: redrawFigsOn,
     imgUrl: imgUrl,
     matches: matches,
+    attributionText: attributionText,
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
+    headWord: headWord,
+    foreignHead: foreignHead,
+    blockKey: blockKey,
+    PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
     animSrc: animSrc,
     zoomAt: PURE_MATH.zoomAt,
@@ -131,12 +243,17 @@
     shouldSwipeNav: shouldSwipeNav
   };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
-  if (!enabled()) { G.SMD_IMGLIB = { enabled: enabled, open: function () { return false; }, close: function () {}, back: function () { return false; }, _pure: PURE }; return; }
+  if (!enabled()) { G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, open: function () { return false; }, close: function () {}, back: function () { return false; }, _pure: PURE }; return; }
 
   var BASE = "/kb/dist/imglib/";
-  var ix = null, cache = {}, loading = {};
+  var ix = null, cache = {}, loading = {}, cacheRf = null;
   var S = null; /* { view, slug, name, items, shown, q, from, kind, origin, vi, scale } */
 
+  function syncCacheMode() {
+    var rf = redrawFigsOn();
+    if (cacheRf !== rf) { cache = {}; loading = {}; cacheRf = rf; }
+    return rf;
+  }
   function fetchJSON(url) {
     if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
       return window.SMD_CONTENT.fetchJSON(url);
@@ -148,10 +265,28 @@
     return fetchJSON(BASE + "index.json").then(function (j) { ix = j; return j; });
   }
   function loadSystem(slug) {
+    var rf = syncCacheMode();
     if (cache[slug]) return Promise.resolve(cache[slug]);
     if (loading[slug]) return loading[slug];
-    loading[slug] = fetchJSON(BASE + slug + ".json").then(function (j) {
-      cache[slug] = j.items || []; delete loading[slug]; return cache[slug];
+    var p = !rf
+      ? fetchJSON(BASE + slug + ".json").then(function (j) { return j.items || []; })
+      : loadIndex().then(function (meta) {
+          var sys = (meta.systems || []).filter(function (s) { return s.slug === slug; })[0];
+          var baseP = fetchJSON(BASE + slug + ".json");
+          if (!sys || !sys.redrawCount) return baseP.then(function (j) { return j.items || []; });
+          var redPs = [fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; })];
+          var parts = sys.redrawParts || 1;
+          for (var pi = 2; pi <= parts; pi++) {
+            redPs.push(fetchJSON(BASE + slug + "-redraw-" + pi + ".json").catch(function () { return { items: [] }; }));
+          }
+          return Promise.all([baseP].concat(redPs)).then(function (res) {
+            var out = res[0].items || [];
+            for (var ri = 1; ri < res.length; ri++) out = out.concat(res[ri].items || []);
+            return out;
+          });
+        });
+    loading[slug] = p.then(function (items) {
+      cache[slug] = items; delete loading[slug]; return items;
     }, function (e) { delete loading[slug]; throw e; });
     return loading[slug];
   }
@@ -183,6 +318,9 @@
       '<div class="igl-body"></div><div class="igl-viewer" hidden></div>';
     G.document.body.appendChild(r);
     r.addEventListener("click", onClick);
+    r.addEventListener("contextmenu", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".igl-viewer, .igl-card, .igl-sys, img, video")) ev.preventDefault();
+    });
     var q = r.querySelector(".igl-q"), t = null;
     q.addEventListener("input", function () {
       clearTimeout(t);
@@ -219,14 +357,17 @@
 
   function paintSystems() {
     var r = root(); if (!r || !ix) return;
+    var rf = redrawFigsOn();
+    var total = rf ? ix.total : (ix.baseTotal != null ? ix.baseTotal : ix.total);
     r.querySelector(".igl-title").textContent = "Image Library";
-    r.querySelector(".igl-count").textContent = ix.total.toLocaleString() + " images";
+    r.querySelector(".igl-count").textContent = total.toLocaleString() + " images";
     r.querySelector(".igl-tools").hidden = true;
     r.querySelector(".igl-body").innerHTML = '<p class="igl-intro">Every captioned image in the app, in one place. Pick a system to browse, or search across all of them.</p>' +
       '<div class="igl-sysgrid">' + ix.systems.map(function (s) {
+        var count = rf ? s.count : (s.baseCount != null ? s.baseCount : s.count);
         return '<button type="button" class="igl-sys" data-igl="sys" data-v="' + esc(s.slug) + '">' +
-          '<span class="igl-sysimg"><img src="' + esc(imgUrl(s.sample)) + '" alt="" loading="lazy" decoding="async"></span>' +
-          '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + s.count.toLocaleString() + " images</span></button>";
+          '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" draggable="false" loading="lazy" decoding="async"></span>' +
+          '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + count.toLocaleString() + " images</span></button>";
       }).join("") + "</div>";
   }
 
@@ -241,13 +382,17 @@
     r.querySelector(".igl-body").innerHTML =
       (shown.length ? '<div class="igl-grid">' + shown.map(function (e, i) {
         return '<button type="button" class="igl-card" data-igl="open" data-i="' + i + '">' +
-          '<span class="igl-thumb smd-wm-host"><img src="' + esc(imgUrl(e.s)) +
-          '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
+          '<span class="igl-thumb smd-wm-host"><img ' + libImgAttrs(e.s) +
+          ' alt="' + esc(e.a || e.t) + '" draggable="false" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
           '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc(e.f) + " · " + esc(e.k) + "</span></button>";
       }).join("") + "</div>" : '<p class="igl-empty">No images match. Try a shorter search or clear a filter.</p>') +
       (list.length > S.shown ? '<button type="button" class="igl-more" data-igl="more">Show more (' +
         (list.length - S.shown).toLocaleString() + " left)</button>" : "");
     S.list = list;
+    var gImgs = r.querySelectorAll(".igl-card img");
+    for (var gi = 0; gi < gImgs.length; gi++) {
+      try { gImgs[gi].style.webkitTouchCallout = "none"; } catch (x) {}
+    }
   }
 
   function openSystem(slug, name) {
@@ -270,8 +415,12 @@
   var LINK_LABEL = { kb: "Read the article", lesson: "Open the lesson", ecg: "Open in KardiqX", eye: "Open in Ophthalmós",
     ophthalmos: "Open in Ophthalmós", prep: "Open in PrepNucleus", clinix: "Open in CliniX", tokos: "Open in Tokós", narke: "Open in Narkē",
     commons: "Open on Wikimedia Commons" };
+  function isBankEntry(e) {
+    return !!(e && (e.rf === 1 || e.lk === "redraw" || /\/api\/prep\/bank\//.test(String(e.s || ""))));
+  }
   /* A Commons file page opens outside the app (Capacitor Browser in the app, a new window in the test harness). */
   function openExternal(url) {
+    if (/\/api\/prep\/bank\//.test(String(url || ""))) return false;
     try { var P = G.Capacitor && G.Capacitor.Plugins; if (P && P.Browser && P.Browser.open) { P.Browser.open({ url: url }); return true; } } catch (x) {}
     try { if (G.open && G.open(url, "_blank")) return true; } catch (x) {}
     return false;
@@ -296,7 +445,7 @@
     var file = String(e.s || "").split("/").pop(), tries = 0;
     (function find() {
       var ov = document.getElementById("dxOverlay"), img = null;
-      if (ov && file) img = [].filter.call(ov.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(file) >= 0 && i.getClientRects().length; })[0];
+      if (ov && file) img = [].filter.call(ov.querySelectorAll("img"), function (i) { return imgMatchSrc(i).indexOf(file) >= 0 && i.getClientRects().length; })[0];
       if (img) { try { img.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { img.scrollIntoView(); } return; }
       if (++tries < 25) setTimeout(find, 200);
     })();
@@ -308,7 +457,7 @@
       if ((e.lk === "eye" || e.lk === "ophthalmos") && G.OPHTHALMOS && G.OPHTHALMOS.open) { close(); G.OPHTHALMOS.open(); return; }
       if ((e.lk === "lesson" || e.lk === "prep") && G.PREP && G.PREP.open) { close(); G.PREP.open({}); return; }
       if (e.lk === "clinix" && G.CLINIX && G.CLINIX.open) { close(); G.CLINIX.open(); return; }
-      if (e.lk === "commons" && /^https:\/\/commons\.wikimedia\.org\//.test(String(e.u || "")) && openExternal(e.u)) return;
+      if (!isBankEntry(e) && e.lk === "commons" && /^https:\/\/commons\.wikimedia\.org\//.test(String(e.u || "")) && openExternal(e.u)) return;
     } catch (x) {}
     try { if (G.toast) G.toast("Open it from " + (e.f || "its module") + ": " + (e.rn || e.t)); } catch (x) {}
   }
@@ -317,26 +466,28 @@
     var out = "";
     if (e.ls) out += '<button type="button" class="igl-vlink" data-igl="vlesson">Open the lesson' + (isPro() ? "" : ' <span class="igl-pro">Pro</span>') + "</button>";
     if (e.ka) out += '<button type="button" class="igl-vlink' + (e.ls ? " igl-vlink2" : "") + '" data-igl="varticle">Read the article</button>';
-    if (!out) out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
+    if (!out && !isBankEntry(e)) out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
     return '<div class="igl-vlinks">' + out + "</div>";
   }
   function paintViewer() {
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
-    var credit = [e.cr, e.li].filter(Boolean).join(" · ");
+    // The credit is never printed: one small line opens it (owner 2026-12-16). A caption that ends in its own credit
+    // ("... . Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.") gives that tail to the sheet too.
+    var sp = { text: capText(e) }, credit = attribLine(e, "smd-attrib-dark");
     v.hidden = false;
     v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
       '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +
       '<button type="button" class="igl-vnav" data-igl="vprev" aria-label="Previous image">‹ Prev</button>' +
       '<button type="button" class="igl-vnav" data-igl="vnext" aria-label="Next image">Next ›</button>' +
       (G.SMD_IMGZOOM ? '<button type="button" class="igl-vnav" data-igl="vreport" aria-label="Report this image">Report</button>' : "") + '</div>' +
-      '<div class="igl-vstage">' + (animBase(e)
+      '<figure class="igl-vfig"><div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
-        : '<img class="igl-vimg" src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
-      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(e.c) + "</p>" +
+        : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
+      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(sp.text) + "</p>" +
       '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
-      (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : "") + viewerLinks(e) + "</div>";
+      viewerLinks(e) + (credit ? '<div class="igl-vcredit">' + credit + "</div>" : "") + "</div>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);
   }
@@ -477,12 +628,14 @@
     S.scale = 1;
 
     stage.style.touchAction = "none";
+    img.draggable = false;
     img.style.transformOrigin = "50% 50%";
     img.style.willChange = "transform";
     img.style.pointerEvents = "none";
     img.style.userSelect = "none";
     if (img.style.webkitUserSelect !== undefined) img.style.webkitUserSelect = "none";
     if (img.style.webkitUserDrag !== undefined) img.style.webkitUserDrag = "none";
+    try { img.style.webkitTouchCallout = "none"; } catch (x) {}
 
     var onPointerDown = function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -575,7 +728,10 @@
     stage.addEventListener("wheel", onWheel, { passive: false });
     stage.addEventListener("touchmove", onPrevent, { passive: false });
     stage.addEventListener("gesturestart", onPrevent);
+    stage.addEventListener("contextmenu", onPrevent);
+    img.addEventListener("contextmenu", onPrevent);
     v.addEventListener("gesturestart", onPrevent);
+    v.addEventListener("contextmenu", onPrevent);
     v.addEventListener("touchmove", onTouchMove, { passive: false });
 
     V.onResize = function () {
@@ -583,8 +739,8 @@
     };
     G.addEventListener("resize", V.onResize);
 
-    if (img.complete && img.naturalWidth) viewerFit(V);
-    else img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { if (!V.destroyed) { viewerFit(V); viewerApply(V, false); } });
+    img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { if (!V.destroyed) { viewerFit(V); viewerApply(V, false); } });
+    if (img.complete && (img.naturalWidth > 1 || img.videoWidth > 1)) viewerFit(V);
 
     v._cleanup = function () {
       V.destroyed = true;
@@ -596,7 +752,10 @@
       stage.removeEventListener("wheel", onWheel);
       stage.removeEventListener("touchmove", onPrevent);
       stage.removeEventListener("gesturestart", onPrevent);
+      stage.removeEventListener("contextmenu", onPrevent);
+      img.removeEventListener("contextmenu", onPrevent);
       v.removeEventListener("gesturestart", onPrevent);
+      v.removeEventListener("contextmenu", onPrevent);
       v.removeEventListener("touchmove", onTouchMove);
     };
   }
@@ -651,6 +810,8 @@
       kind: opts.kind || "", origin: "", vi: 0, scale: 1 };
     root().hidden = false;
     root().classList.remove("igl-top");
+    var v = root().querySelector(".igl-viewer");
+    if (v) v.hidden = true;
     G.document.body.classList.add("igl-open");
     var q = root().querySelector(".igl-q"); if (q) q.value = "";
     loadIndex().then(function () {
@@ -669,7 +830,15 @@
     return true;
   }
   function close() {
-    var r = root(); if (r) r.hidden = true;
+    var r = root();
+    if (r) {
+      var v = r.querySelector(".igl-viewer");
+      if (v) {
+        if (v._cleanup) { try { v._cleanup(); } catch (x) {} }
+        v.hidden = true;
+      }
+      r.hidden = true;
+    }
     G.document.body.classList.remove("igl-open");
     G.document.removeEventListener("keydown", onKey);
   }
@@ -689,9 +858,11 @@
     if (!topicsP) topicsP = fetchJSON(BASE + "topics.json").catch(function (e) { topicsP = null; throw e; });
     return topicsP;
   }
-  /* related(phrases) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no repeats. */
-  function related(phrases, max) {
+  /* related(phrases, max, strict) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no
+     repeats. strict (Knowledge Library reader; true or the disease id): only the same kind of thing (see foreignHead). */
+  function related(phrases, max, strict) {
     max = max || 12;
+    var rf = syncCacheMode();
     return loadTopics().then(function (T) {
       var has = function (k) { return Object.prototype.hasOwnProperty.call(T.t, k); };
       var main = topicKeys(phrases, has), extra = topicKeys(phrases, has, true).slice(main.length);
@@ -699,14 +870,41 @@
       function take(keys, cap) {
         for (var r = 0; r < 16 && refs.length < cap; r++) keys.forEach(function (k) {
           var x = T.t[k][r]; if (!x || refs.length >= cap) return;
+          if (!rf && T.bc && x[1] >= T.bc[x[0]]) return;
           var id = x[0] + ":" + x[1]; if (seen[id]) return; seen[id] = 1; refs.push(x);
         });
       }
-      take(main, max);
-      if (refs.length < Math.ceil(max / 2)) take(extra, Math.ceil(max / 2));   // a thin specific topic tops up from its parent
+      var half = Math.ceil(max / 2), head = strict ? headWord((phrases || [])[0]) : "";
+      var ends = function (k) { var w = k.split(" "); return w[w.length - 1] === head; };
+      // strict only when the name's last word is itself a topic ending ("lymphoma", "pneumonia"); "Diabetes mellitus type 2"
+      // keeps the plain rule
+      if (!head || !main.concat(extra).some(ends)) strict = false;
+      if (!strict) {
+        take(main, max);
+        if (refs.length < half) take(extra, half);   // a thin specific topic tops up from its parent
+      } else {
+        // "Diffuse large B-cell lymphoma" also matched the one-word topic "diffuse" (systemic sclerosis, adenomyosis)
+        var lone = function (k) { return k.indexOf(" ") < 0 && !ends(k); }, kept = main.filter(function (k) { return !lone(k); });
+        if (kept.length) main = kept;
+        extra = extra.filter(ends);
+        var whole = kindWords((phrases || [])[0]).join(" "), trusted = 0;
+        main.forEach(function (k) { if (kindWords(k).join(" ") === whole) trusted = 1; });
+        take(main, max + 24);
+        var nMain = refs.length;
+        if (nMain < max * 2) take(extra, nMain + half + 24);   // top-up candidates only when the own topic is thin
+      }
       var slugs = []; refs.forEach(function (x) { var s = T.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
       return Promise.all(slugs.map(loadSystem)).then(function () {
-        return refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; }).filter(Boolean);
+        var list = refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; });
+        if (!strict) return list.filter(Boolean);
+        var own = kindWords((phrases || [])[0]), pageId = typeof strict === "string" ? strict : "";
+        // a picture filed under this very disease (ka) always fits
+        var fit = function (e) { return e && ((pageId && e.ka === pageId) || (!foreignHead(e.t, own, head) && !foreignHead(e.kn, own, head))); };
+        // pictures of the disease's own full-name topic are kept as they are; a parent topic ("pneumonia" on Lobar pneumonia) is
+        // filtered
+        var out = list.slice(0, nMain).filter(function (e) { return trusted ? !!e : fit(e); }).slice(0, max);
+        list.slice(nMain).forEach(function (e) { if (out.length < half && fit(e)) out.push(e); });
+        return out;
       });
     });
   }
@@ -715,7 +913,7 @@
   function strip(host, phrases, opts) {
     opts = opts || {};
     if (!host || !enabled()) return Promise.resolve(0);
-    return related(phrases, opts.max).then(function (list) {
+    return related(phrases, opts.max, opts.strict || false).then(function (list) {
       if (opts.skip) list = list.filter(function (e) { return !opts.skip(e.s); });
       var old = host.querySelector(":scope > .igl-strip"); if (old) old.parentNode.removeChild(old);
       if (!list.length || !host.isConnected) return 0;
@@ -725,7 +923,7 @@
       box.innerHTML = '<h3 class="igl-strip-h">Pictures and animations</h3><div class="igl-strip-row">' +
         list.map(function (e, i) {
           return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
-            '<img src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' +
+            stripImgHTML(e) +
             (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
             '<span class="igl-strip-t">' + esc(e.t) + "</span></button>";
         }).join("") + "</div>";
@@ -733,10 +931,112 @@
         var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
         if (b) openList(list, +b.getAttribute("data-i"));
       });
+      box.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
       if (opts.before && opts.before.parentNode === host) host.insertBefore(box, opts.before); else host.appendChild(box);
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(box);
       return list.length;
     }, function () { return 0; });
   }
+  /* inline(host, opts) (owner 2026-12-03: "understand content and concept and place them"): bank pictures inside the
+     reading text, after the paragraph or list they illustrate. Which picture goes after which paragraph is decided
+     offline by meaning (tools/extract-image-blocks.mjs + tools/place-images.py: a sentence-embedding model finds
+     candidates, a cross-encoder judges each paragraph and picture together) and shipped as kb/dist/imglib/place/.
+     The phone only looks the paragraph up: opts.screen ("kb", "cx", "sgx", "les") and opts.id name the screen,
+     each paragraph's key is blockKey(its text). opts.key files every block under one key (a lesson step's index).
+     opts.skip(src, entry) leaves a picture out. A picture shows once per screen and never twice beside what the
+     screen already shows. Off with ?imginline=0 or localStorage smd_imginline "0". */
+  function inlineOn() {
+    try {
+      var q = (G.location.search.match(/[?&]imginline=([^&]+)/) || [])[1];
+      if (q != null) return q !== "0" && q !== "off" && q !== "false";
+      return G.localStorage.getItem("smd_imginline") !== "0";
+    } catch (e) { return true; }
+  }
+  /* blocksOf(host, opts): the text blocks pictures may follow; the offline extractor reads the same ones. */
+  function blocksOf(host, opts) {
+    var skipSel = ".igl-strip, .igl-inl, figure, button" + (opts.exclude ? ", " + opts.exclude : "");
+    return [].filter.call(host.querySelectorAll(opts.blocks || "p, li, dd"), function (b) { return !b.closest(skipSel) && b.textContent.trim().length > 20; });
+  }
+  var placeIx = null, placeShards = {};
+  function placeFor(screen, id) {
+    if (!placeIx) placeIx = fetchJSON(BASE + "place/index.json").catch(function (e) { placeIx = null; throw e; });
+    return placeIx.then(function (ix) {
+      var n = ix.n && ix.n[screen];
+      if (!n) return { ix: ix, map: {} };
+      var f = screen + "-" + (parseInt(blockKey(id), 36) % n);
+      if (!placeShards[f]) placeShards[f] = fetchJSON(BASE + "place/" + f + ".json").catch(function () { return {}; });
+      return placeShards[f].then(function (sh) { return { ix: ix, map: sh[id] || {} }; });
+    });
+  }
+  function inline(host, opts) {
+    opts = opts || {};
+    if (!host || !opts.screen || opts.id == null || !enabled() || !inlineOn()) return Promise.resolve(0);
+    return placeFor(opts.screen, String(opts.id)).then(function (P) {
+      [].forEach.call(host.querySelectorAll(".igl-inl"), function (n) { n.parentNode.removeChild(n); });
+      var prof = PLACE_PROFILES[opts.screen] || {}, places = [], slugs = [], done = {};
+      blocksOf(host, { blocks: opts.blocks || prof.blocks, exclude: opts.exclude || prof.exclude }).forEach(function (b) {
+        var k = opts.key != null ? String(opts.key) : blockKey(b.textContent), refs = P.map[k];
+        if (!refs || done[k]) return;
+        done[k] = 1;
+        var at = b.tagName === "LI" ? (b.closest("ul, ol") || b) : b;   // after the whole list, not inside it
+        var last = places[places.length - 1];
+        if (last && last.at === at) last.refs = last.refs.concat(refs); else places.push({ at: at, refs: refs });
+        refs.forEach(function (x) { var s = P.ix.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
+      });
+      if (!places.length) return 0;
+      var shown = [].map.call(host.querySelectorAll("img"), function (i) { return imgMatchSrc(i).split("/").pop(); });
+      return Promise.all(slugs.map(loadSystem)).then(function () {
+        var count = 0, seen = {};
+        places.forEach(function (p) {
+          var list = p.refs.map(function (x) { return (cache[P.ix.sys[x[0]]] || [])[x[1]]; }).filter(function (e) {
+            var f = e && String(e.s).split("/").pop();
+            if (!e || seen[f] || shown.indexOf(f) >= 0 || (opts.skip && opts.skip(e.s, e))) return false;
+            seen[f] = 1;
+            return true;
+          });
+          if (!list.length || !p.at.isConnected) return;
+          var fig = G.document.createElement("figure");
+          fig.className = "igl-inl" + (list.length === 1 ? " igl-inl-one" : "");
+          fig.innerHTML = '<div class="igl-strip-row">' + list.map(function (e, i) {
+            return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
+              stripImgHTML(e) +
+              (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
+              '<span class="igl-strip-t">' + esc(list.length === 1 ? (capText(e) || e.t) : e.t) + "</span></button>";
+          }).join("") + "</div>" + (list.length === 1 ? attribLine(list[0]) : "");
+          fig.addEventListener("click", function (ev) {
+            var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
+            if (b) openList(list, +b.getAttribute("data-i"));
+          });
+          fig.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+          p.at.parentNode.insertBefore(fig, p.at.nextSibling);
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(fig);
+          count += list.length;
+        });
+        return count;
+      });
+    }).catch(function () { return 0; });
+  }
+  var redrawLinksP = null;
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (!redrawLinksP) {
+      redrawLinksP = fetchJSON("/kb/imglib/redraw-figures-links.json").catch(function () {
+        redrawLinksP = null;
+        return null;
+      });
+    }
+    return redrawLinksP;
+  }
+  function redrawLinksFor(bucket, id) {
+    if (!redrawFigsOn() || !bucket || !id) return Promise.resolve([]);
+    return loadRedrawLinks().then(function (data) {
+      if (!data || !data[bucket] || !data.figures) return [];
+      var ids = data[bucket][id];
+      if (!ids || !ids.length) return [];
+      return ids.map(function (fid) { return data.figures[fid]; }).filter(Boolean).slice(0, 6);
+    });
+  }
+
   function openList(list, i) {
     ensureRoot();
     S = { view: "strip", slug: "", name: "", items: list, shown: list.length, list: list, q: "", from: "", kind: "", origin: "", vi: i || 0, scale: 1 };
@@ -747,5 +1047,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, openList: openList, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksFor: redrawLinksFor, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);

@@ -178,3 +178,66 @@ test('cookie helpers keep the freshest value, so a POST carries the antiforgery 
   jarSet(jar, 'h', { headers: { getSetCookie: () => ['X=2; Path=/'], get: () => null } });
   assert.equal(jarHeader(jar, 'h'), 'X=2', 'last write wins, as in the hand-built jar');
 });
+
+test('loginWithRecipe rejects private IP, http, off-allow-list, and unsafe redirects before fetching target', async () => {
+  const fetched = [];
+  const res = (status, body, headers = {}) => ({
+    status,
+    headers: { get: (k) => headers[String(k).toLowerCase()] || null, getSetCookie: () => [] },
+    text: async () => body,
+  });
+  const fetchImpl = async (url) => {
+    fetched.push(url);
+    if (url === 'https://sso.example/redir-private') return res(302, '', { location: 'http://169.254.169.254/latest/meta-data/' });
+    if (url === 'https://sso.example/redir-offlist') return res(302, '', { location: 'https://evil.example/steal' });
+    return res(200, '');
+  };
+
+  for (const bad of [
+    { origin: 'http://emr.example', steps: [{ method: 'GET', url: 'https://sso.example/' }] },
+    { origin: 'https://emr.example', steps: [{ method: 'GET', url: 'http://sso.example/' }] },
+    { origin: 'https://emr.example', steps: [{ method: 'GET', url: 'https://127.0.0.1/admin' }] },
+    { origin: 'https://emr.example', steps: [{ method: 'GET', url: 'https://169.254.169.254/latest/meta-data/' }] },
+    { origin: 'https://emr.example', steps: [{ method: 'GET', url: 'https://{{host}}/login' }] },
+  ]) {
+    await assert.rejects(
+      () => loginWithRecipe({ recipe: bad, userId: 'd', password: 'p', fetchImpl }),
+      (e) => e.klass === 'bad-url'
+    );
+  }
+  assert.equal(fetched.length, 0, 'blocked step/origin URLs never hit fetchImpl');
+
+  // Off-allow-list rejection
+  await assert.rejects(
+    () => loginWithRecipe({ recipe: { origin: EMR, steps: [{ method: 'GET', url: 'https://other.example/x' }] }, userId: 'd', password: 'p', fetchImpl, allowedOrigins: [EMR] }),
+    (e) => e.klass === 'bad-url'
+  );
+  assert.equal(fetched.length, 0);
+
+  // Redirect to private/http URL blocked
+  await assert.rejects(
+    () => loginWithRecipe({ recipe: { origin: EMR, steps: [{ method: 'GET', url: 'https://sso.example/redir-private', follow: true }] }, userId: 'd', password: 'p', fetchImpl, allowedOrigins: [SSO, EMR] }),
+    (e) => e.klass === 'bad-url'
+  );
+  assert.deepEqual(fetched, ['https://sso.example/redir-private']);
+
+  // Redirect to off-allow-list URL blocked
+  fetched.length = 0;
+  await assert.rejects(
+    () => loginWithRecipe({ recipe: { origin: EMR, steps: [{ method: 'GET', url: 'https://sso.example/redir-offlist', follow: true }] }, userId: 'd', password: 'p', fetchImpl, allowedOrigins: [SSO, EMR] }),
+    (e) => e.klass === 'bad-url'
+  );
+  assert.deepEqual(fetched, ['https://sso.example/redir-offlist']);
+});
+
+test('adapterReq rejects private IP, http, userinfo @host trick, and cross-origin absolute path', async () => {
+  const fetched = [];
+  const fetchImpl = async (url) => { fetched.push(url); return { status: 200, headers: { get: () => null, getSetCookie: () => [] }, text: async () => '[]' }; };
+  const session = { cookie: 'S=1', csrf: 'c', referer: '/' };
+
+  await assert.rejects(() => adapterReq({ origin: 'http://emr.example', session, method: 'GET', path: '/x', fetchImpl }), (e) => e.klass === 'bad-url');
+  await assert.rejects(() => adapterReq({ origin: 'https://127.0.0.1', session, method: 'GET', path: '/x', fetchImpl }), (e) => e.klass === 'bad-url');
+  await assert.rejects(() => adapterReq({ origin: EMR, session, method: 'GET', path: '@evil.example/steal', fetchImpl }), (e) => e.klass === 'bad-url');
+  await assert.rejects(() => adapterReq({ origin: EMR, session, method: 'GET', path: 'https://evil.example/steal', fetchImpl }), (e) => e.klass === 'bad-url');
+  assert.equal(fetched.length, 0);
+});

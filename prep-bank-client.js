@@ -132,11 +132,30 @@
     return s.replace(/^\/+/, "");
   }
 
+  /* PICTURE HOST (owner 2026-12-16, slow pictures). stewardmd.in is answered from Europe for Indian networks, while the
+   * same deployment at stewardmd.pages.dev is answered from India (measured: 20 pictures in 2 s against 12 to 60 s).
+   * Pictures go there first. If that host fails, the next ones start at stewardmd.in, and the other way round.
+   * Kill switch: localStorage smd_media_host = "0". */
+  var MAIN_HOST = "https://stewardmd.in", NEAR_HOST = "https://stewardmd.pages.dev";
+  var _hosts = [NEAR_HOST, MAIN_HOST];
+  function mediaHosts() {
+    var base = String(G.SMD_API_BASE || "").replace(/\/$/, ""), killed = false;
+    try { killed = G.localStorage.getItem("smd_media_host") === "0"; } catch (e) {}
+    return base !== MAIN_HOST || killed ? [base] : _hosts.slice();
+  }
+  function mediaHostFailed(host) { if (_hosts[0] === host) _hosts.reverse(); }
+  function toHost(u, host) {
+    var s = String(u);
+    return s.indexOf(MAIN_HOST + "/api/") === 0 ? host + s.slice(MAIN_HOST.length) : s.indexOf(NEAR_HOST + "/api/") === 0 ? host + s.slice(NEAR_HOST.length) : s;
+  }
+
   // Session state (held in memory only, never written to disk or localStorage)
   var _session = null;
   var _sessionP = null;
 
-  function clearSession() {
+  // clearSession(id) drops only that session: pictures refused together must not throw away the new one.
+  function clearSession(id) {
+    if (typeof id === "string" && id && (!_session || _session.sessionId !== id)) return;
     _session = null;
     _sessionP = null;
   }
@@ -173,14 +192,30 @@
     return Promise.resolve(null);
   }
 
+  /* A live session is used straight away while it has at least SESSION_MIN_LEFT seconds left (a request signed now
+   * reaches the server in a second or two, and the server only checks the session is unexpired on arrival). When it
+   * has less than SESSION_REFRESH_LEFT left, a fresh one is minted in the background, so a picture or question never
+   * waits for the token + session round trips just because ten minutes passed (owner 2026-12-16, slow pictures). */
+  var SESSION_MIN_LEFT = 20, SESSION_REFRESH_LEFT = 120;
   function getSession() {
     var now = Math.floor(Date.now() / 1000);
-    if (_session && _session.expiresAt && _session.expiresAt > now + 30) {
+    if (_session && _session.expiresAt && _session.expiresAt > now + SESSION_MIN_LEFT) {
+      if (_session.expiresAt <= now + SESSION_REFRESH_LEFT && !_sessionP) {
+        mintSession().catch(function () {});
+      }
       return Promise.resolve(_session);
     }
     if (_sessionP) return _sessionP;
+    return mintSession();
+  }
 
-    _sessionP = getIdToken().then(function (tok) {
+  function mintSession() {
+    if (_sessionP) return _sessionP;
+
+    // A request that never answers must not hold every later picture and question behind it.
+    var late;
+    var timeout = new Promise(function (_, rej) { late = setTimeout(function () { rej(new Error("Bank session timed out")); }, 20000); });
+    _sessionP = Promise.race([timeout, getIdToken().then(function (tok) {
       if (!tok) {
         throw { error: "unauthorized", code: "login-required", message: "Sign in to access question bank" };
       }
@@ -219,11 +254,13 @@
             expiresAt: data.expiresAt || (Math.floor(Date.now() / 1000) + 600),
             uid: data.uid || ""
           };
+          clearTimeout(late);
           _sessionP = null;
           return _session;
         });
       });
-    }).catch(function (err) {
+    })]).catch(function (err) {
+      clearTimeout(late);
       _sessionP = null;
       throw err;
     });
@@ -304,7 +341,8 @@
     markResigned(imgEl);
     return ensureSession().then(function (sess) {
       if (!sess) return false;
-      var signed = signImageUrl(raw);
+      var hosts = mediaHosts();
+      var signed = toHost(signImageUrl(raw), hosts[hosts.length - 1]);   // the second try uses the other host
       if (!signed || signed === raw || signed.indexOf("sig=") < 0) return false;
       try { if (imgEl.setAttribute) imgEl.setAttribute("src", signed); } catch (e) {}
       try { imgEl.src = signed; } catch (e) {}
@@ -326,7 +364,7 @@
     var sig = hmacSha256Hex(_session.sessionKey, p + ":" + exp);
     var query = "s=" + encodeURIComponent(_session.sessionId) + "&exp=" + exp + "&sig=" + sig;
     var sep = urlOrPath.indexOf("?") >= 0 ? "&" : "?";
-    return urlOrPath + sep + query;
+    return toHost(urlOrPath, mediaHosts()[0]) + sep + query;
   }
 
   /* Sign-in lost (owner 2026-11-07): the saved account still shows "signed in" but Firebase has no user, so no token
@@ -417,6 +455,8 @@
   }
 
   var CLIENT = {
+    mediaHosts: mediaHosts,
+    mediaHostFailed: mediaHostFailed,
     publicMediaUrl: publicMediaUrl,
     mediaFallback: mediaFallback,
     classifyBankPath: classifyBankPath,

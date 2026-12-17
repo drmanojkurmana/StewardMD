@@ -66,8 +66,8 @@
       "kind": "prevention",
       "title": "Prevention: dose and technique",
       "items": [
-        "Calculate the maximum dose before drawing up, using lean body weight in obesity; toxicity of different local anaesthetics is additive.",
-        "Lidocaine (lignocaine) plain 4.5 mg/kg (max 300 mg), with adrenaline 7 mg/kg (max 500 mg); bupivacaine about 2 mg/kg (max 150 to 175 mg depending on labelling); levobupivacaine 2 mg/kg (max 150 mg); ropivacaine 3 mg/kg (max 200 mg); prilocaine 6 mg/kg (max 400 mg). Figures differ between US and UK labelling; the Anaesthesia kit's dose tool uses the UK figures (lidocaine plain 3 mg/kg, max 200 mg; bupivacaine max 150 mg).",
+        "Calculate the maximum dose before drawing up, using lean (ideal) body weight in obesity; do not apply a separate 70 kg weight cutoff, and toxicity of different local anaesthetics is additive.",
+        "Maximum adult single doses (UK MHRA/emc SmPC section 4.2, BNF / BJA Education 2020 Table 1, and US FDA DailyMed Citanest Forte): lidocaine plain 3 mg/kg, max 200 mg (US FDA Xylocaine / ASRA labels allow plain 4.5 mg/kg (max 300 mg)); lidocaine with adrenaline 7 mg/kg (max 500 mg); bupivacaine plain or with adrenaline 2 mg/kg (max 150 mg; US FDA Marcaine up to 175/225 mg); levobupivacaine 2 mg/kg (max 150 mg); ropivacaine 3 mg/kg (max 200 mg) plain or with adrenaline (field/epidural; 225 to 300 mg major plexus); prilocaine plain 6 mg/kg (max 400 mg), with adrenaline 8 mg/kg (max 600 mg).",
         "Use ultrasound guidance for peripheral blocks (reduces LAST risk by about 60%), aspirate before each injection, and inject in aliquots under 5 mL with pauses of 30 to 45 seconds.",
         "Consider an adrenaline-containing test dose as an intravascular marker: heart rate rise of 10 beats/min or more, or systolic rise of 15 mmHg or more.",
         "Stock a LAST kit with 20% lipid emulsion and the checklist wherever large-volume local anaesthetic is given, including labour wards, dental, dermatology and day-care theatres."
@@ -116,13 +116,28 @@
     },
     {
       "name": "Lidocaine (lignocaine) maximum dose",
-      "dose": "Plain 4.5 mg/kg (max 300 mg); with adrenaline 7 mg/kg (max 500 mg)",
-      "notes": "Some references allow 5 mg/kg plain."
+      "dose": "Plain 3 mg/kg (max 200 mg per UK SmPC / BNF and BJA Education 2020); with adrenaline 7 mg/kg (max 500 mg per UK SmPC 2397)",
+      "notes": "US FDA Xylocaine / ASRA labels allow 4.5 mg/kg (max 300 mg) for lidocaine plain. Dose on lean (ideal) body weight in obesity; do not cap dosing weight at 70 kg."
     },
     {
-      "name": "Bupivacaine maximum dose",
-      "dose": "About 2 mg/kg (max 150 mg per UK labelling, 175 mg in some references)",
-      "notes": "Most cardiotoxic; resuscitation can be prolonged."
+      "name": "Bupivacaine maximum dose (plain and with adrenaline)",
+      "dose": "2 mg/kg in any 4 hours, max 150 mg single dose (plain or with adrenaline, UK SmPC 6621 / BNF and BJA Education 2020)",
+      "notes": "US FDA Marcaine labels allow 175 mg plain or 225 mg with epinephrine. Most cardiotoxic; resuscitation can be prolonged."
+    },
+    {
+      "name": "Levobupivacaine maximum dose",
+      "dose": "2 mg/kg, max 150 mg single surgical dose (UK SmPC 13644 and BJA Education 2020)",
+      "notes": "No commercial premix with adrenaline; max 400 mg/24 hours per UK SmPC."
+    },
+    {
+      "name": "Ropivacaine maximum dose (plain and with adrenaline)",
+      "dose": "3 mg/kg, max 200 mg single dose for field block, minor nerve block, and 1% lumbar epidural (UK/EU Naropin SmPC 4.2 and BJA Education 2020)",
+      "notes": "Adrenaline adds little prolongation for ropivacaine. Naropin SmPC major brachial plexus block labels allow 225 to 300 mg (surgical epidural 0.75% up to 250 mg; 770 to 800 mg/24 hours)."
+    },
+    {
+      "name": "Prilocaine maximum dose (plain and with adrenaline)",
+      "dose": "Plain 6 mg/kg (max 400 mg per UK SmPC / BNF); with adrenaline 8 mg/kg (max 600 mg per US FDA DailyMed Citanest Forte label and BJA Education 2020)",
+      "notes": "Doses above 400 mg increase the risk of methaemoglobinaemia (treat with methylene blue 1 to 2 mg/kg IV)."
     }
   ],
   "sources": [
@@ -139,6 +154,24 @@
       "url": "https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf?sfvrsn=33b348e_2"
     },
     {
+      "org": "BJA Education / UK MHRA (emc) SmPC",
+      "title": "Taylor A, McLeod G. Basic pharmacology of local anaesthetics. BJA Educ 2020; 20: 34 to 41, corrected Table 1 (corrigendum, BJA Educ 2020; 20: 140), alongside UK emc SmPCs section 4.2",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808059/"
+    },
+    {
+      "org": "electronic medicines compendium (emc)",
+      "title": "Lidocaine 1% with Adrenaline 1:200,000 (product 2397), Bupivacaine and Adrenaline 0.5% (product 6621), and Levobupivacaine 5 mg/ml (product 13644) Summaries of Product Characteristics, section 4.2",
+      "year": 2026,
+      "url": "https://www.medicines.org.uk/emc/product/6621/smpc"
+    },
+    {
+      "org": "US National Library of Medicine (DailyMed)",
+      "title": "Citanest Forte Dental (prilocaine and epinephrine) prescribing information: max 8 mg/kg, not more than 600 mg",
+      "year": 2026,
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60c8710b-ae55-4fdf-e053-2991aa0adc75"
+    },
+    {
       "org": "Local and Regional Anesthesia (El-Boghdadly, Pawa, Chin)",
       "title": "Local anesthetic systemic toxicity: current perspectives",
       "year": 2018,
@@ -152,8 +185,8 @@
     }
   ],
   "review": {
-    "status": "ai_drafted",
-    "compiled": "2026-09-25"
+    "status": "pending_owner_review",
+    "compiled": "2026-12-09"
   },
   "algorithms": [
     {

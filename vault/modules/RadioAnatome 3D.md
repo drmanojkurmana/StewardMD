@@ -8,6 +8,29 @@ CT/MRI slice modules, so a structure links both ways between a 3D mesh and the s
   A slice opened from those modules lands on this body with the CT image drawn as a textured cut
   plane through the meshes at exactly that level (72 registered planes); a slider walks the slices.
 
+- **Atlas body (2026-12-09, DEFAULT body):** fourth source `"atlas"`, part flag 3, `canon[cid].atlas` (+ sided). Z-Anatomy
+  (LluisV/Z-Anatomy, PC-Version `Resources/Models/FBX`, **CC BY-SA 4.0**, built on BodyParts3D) re-exported: 2,913 parts,
+  8.2M source triangles simplified to 1.54M (ratio 0.15, error 0.006), 62 chunks, 19.4 MB gz (default view without
+  muscles ~14 MB). Same frame as BodyParts3D (kidney centres within 3.3 mm, checked by `za_merge.py prep`), so CT links
+  and cut planes need no fit. Coloured by TISSUE, not system: each part is split per material into sub-meshes (muscle
+  belly vs tendon, bone vs cartilage) that share its part index; chunks carry `tint`, `manifest.tints` maps tint to colour,
+  `drawScene` uses it. Parts span several chunks, so `iStart/iCount` is the FIRST sub only (unused at runtime).
+  Chain: `blender -b --factory-startup --python atlas-pipeline/za_export.py -- <fbx dir> <work>` →
+  `python3 za_merge.py prep --work <work>` → `MESHOPT_DIR=<dir> node pack3d.mjs live --in <work> --out <dir> --base 2408
+  --prefix za- --json za.json --ratio 0.15 --error 0.006` → copy `za-*.bin.gz` + `za.json` into `atlas/3d` →
+  `python3 za_merge.py merge --base 2408 --write` (idempotent, proves nothing else moved). Skipped from the FBX: label
+  objects (`.j`/`.i`), muscle ATTACHMENT patches (`.o*`/`.e*`, origin/insertion areas painted on the bones; a future
+  "show attachments" feature), cross-section helpers. 137 fascia-only parts (fasciae, pleura, omenta, bursae) start
+  hidden (`manifest.atlas.hide`, the Layers > Membranes switch, same mechanism as the living-CT bowel). STATE_W is 128
+  (5,321 parts > 4,096). Search on the atlas body lists only atlas meshes + CT structures; selecting a reference-body
+  part or concept switches body. Licence: CC BY-SA 4.0 credit on the About screen and in snapshots; the adapted models
+  are share-alike. Before: BodyParts3D looked blocky (one colour per system, no liver/lung surface).
+- **Z-Anatomy links (2026-12-15):** `atlas-pipeline/za_links.py` holds the curated canon -> exact Z-Anatomy mesh table,
+  the UNLINK list (branches za_merge filed under their parent vessel; their stamped parent FMA is cleared too, or the tap
+  still lands on the parent through `fmaToCanon`) and the COMPOSITE rows (foot, hand, lower limb, lung, spine, thoracic
+  cage gather their members' meshes). It runs inside `levels.py` (`--write` / `--check`), so after `za_merge.py merge`
+  ALWAYS run `levels.py --write`. 108 of 132 canon rows show on the atlas body. Still unlinked: brain lobes and cortex,
+  cerebellum, regions, a few with no Z-Anatomy mesh (ileum, caecum, rectum).
 - **Flag:** `smd_atlas3d` · default **ON** (owner's 2026-09-04 no-per-device-gating order) · `?atlas3d=0` / `localStorage smd_atlas3d=0` closes it per device · `DEFAULT_ON` constant in `atlas3d.js`
 - **Entry points:** "3D Anatomy" card at the top of the RadioAnatome catalog · "3D" pill on a slice sheet (only when the structure maps) · `ATLAS3D.open({canon:"KIDNEY"})` / `{region:"BRAIN"}` / `{partId:"FJ3145"}`
 - **Files:** `atlas3d.js` (renderer + UI, ES5, no three.js) · `atlas3d.css` · `atlas/3d/manifest.json` (parts, concepts, systems, canon map, CT/MRI links, `sources`, `planes`, `lod`) · `atlas/3d/index.json` (canonical → kind, 2 KB) · geometry chunks: `<system>-N.bin.gz` (27 reference, 31.8 MB) · `<system>-N.lo.bin.gz` (20 reference LOD at 60% of the triangles, 19.6 MB) · `live-<system>-N.bin.gz` (11 living-CT, 4.5 MB) · `atlas/3d/live.json` + `lod.json` (pipeline outputs merged by the importer) · `atlas/3d/provenance.json`
@@ -125,8 +148,21 @@ CT/MRI slice modules, so a structure links both ways between a 3D mesh and the s
   (without it a coronal cut hid the liver entirely).
 - **LOD:** `*.lo.bin.gz` (meshoptimizer `simplify`, 60% triangles, error 0.004) is the default on
   touch devices (`isTouch()`), full detail on desktop; the Layers panel switch persists in
-  `localStorage smd_atlas3d_lod`. Only the reference body has an LOD set; the living body is
-  4.5 MB as is.
+  `localStorage smd_atlas3d_lod`. The reference body and (since 2026-12-17) the Atlas body have LOD sets;
+  the living bodies have one level. Atlas LOD: `MESHOPT_DIR=<dir with meshoptimizer> node atlas-pipeline/pack3d.mjs
+  atlas-lod --out atlas/3d --error 0.006` (one `za-*-lo.<hash>.lo.bin.gz` per full atlas chunk, same system + tint,
+  simplified per part inside each chunk; 1.54M -> 0.92M triangles, 19.4 -> 11.8 MB gz) then
+  `python3 atlas-pipeline/za_merge.py lod --write` (-> `manifest.atlas.lod`, each chunk carries `of` = its full chunk).
+  `atlasLod()` in atlas3d.js uses it only when it covers EVERY full atlas chunk, so a stale LOD after a Z-Anatomy
+  rebuild falls back to full detail instead of showing a body with pieces missing. meshoptimizer 1.3.0 was installed
+  outside the repo (`/tmp/meshopt`), not in package.json. New `.lo.bin.gz` files also need the R2 upload below;
+  until then phones fetch them from the committed copy (`dataBases()` fallback).
+- **Whole-body living-CT model OFF by default (owner, 2026-12-17):** flag `smd_atlas3d_wholebody` / `?a3dbody=1`,
+  default off (`BODY_DEFAULT_ON` in atlas3d.js). `withoutBody()` strips the `body` source, its chunks (src 2), its
+  CT planes and `canon.*.body` before `parseManifest`, so the Whole body tab, whole-body meshes in search, Show in 3D
+  at a whole-body slice and the whole-body Immersive all go; Immersive CT opens on the living torso. The 2D
+  whole-body CT modules (and their T1-L5 / rib labels) stay. The data stays in the manifest, so the flag brings it
+  back on one device. The reference/atlas all-regions chip reads "All" while it is off.
 - **Search is unified:** a query lists the RadioAnatome structure (CT/MRI) first, then FMA
   concepts, then meshes; the pure test pins that order.
 - **Human Atlas mis-files brain ventricles as `cardiac`** (and choroid plexus / flexor

@@ -89,9 +89,10 @@
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-.tok-root .tok-instr-search:focus {
-  border-color: var(--tk-acc);
-  box-shadow: 0 0 0 1px var(--tk-acc);
+.tok-root .tok-instr-search:focus, .tok-root .tok-instr-search:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--tk-text) 32%, transparent);
 }
 
 /* ---- Atlas Card Grid (phone: 1 col, iPad portrait: 2 col, landscape: 3 col) ---- */

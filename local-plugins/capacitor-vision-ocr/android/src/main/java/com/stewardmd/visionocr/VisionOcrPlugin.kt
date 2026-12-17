@@ -1,6 +1,13 @@
 package com.stewardmd.visionocr
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
+import android.print.SmdPdfWriter
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import java.io.File
 import android.graphics.BitmapFactory
 import android.util.Base64
 import com.getcapacitor.JSArray
@@ -21,8 +28,9 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Android counterpart to VisionOcrPlugin.swift. iOS has Apple Vision for detectText/htmlToPdf;
- * Android has none of that (ML Kit covers plain OCR via a separate plugin - see native-bridge.js).
+ * Android counterpart to VisionOcrPlugin.swift. iOS has Apple Vision for detectText; Android has none of that
+ * (ML Kit covers plain OCR via a separate plugin - see native-bridge.js). htmlToPdf matches iOS: the same HTML
+ * document rendered by an offscreen WebView and written to an A4 PDF by Android's own print engine.
  * This exposes readDigits plus the ResearchMD whole-PDF job methods (startPdfJob and friends,
  * see PdfOcrJob.kt). readDigits uses the on-device DigitReader model (CRNN-CTC, 1.5M params, converted
  * from the same best.pt checkpoint as the iOS Core ML build - see spec.json in the training job
@@ -167,6 +175,61 @@ class VisionOcrPlugin : Plugin() {
             prev = best
         }
         return Pair(text.toString(), confs.minOrNull() ?: 0.0)
+    }
+
+    // htmlToPdf: the WebView must stay referenced until the PDF is written.
+    private var pdfWebView: WebView? = null
+
+    /** htmlToPdf({ html, filename }) -> { uri, path } of an A4 .pdf in the cache directory (FASTUP 3.4 fallback). */
+    @SuppressLint("SetJavaScriptEnabled")
+    @PluginMethod
+    fun htmlToPdf(call: PluginCall) {
+        val html = call.getString("html")
+        if (html.isNullOrEmpty()) { call.reject("Missing html"); return }
+        val name = (call.getString("filename") ?: "StewardMD-report").replace(Regex("[^\\w.-]+"), "-").removeSuffix(".pdf")
+        val main = Handler(Looper.getMainLooper())
+        main.post {
+            var settled = false
+            fun finish(ok: File?, err: String?) {
+                if (settled) return
+                settled = true
+                pdfWebView?.destroy()
+                pdfWebView = null
+                if (ok != null) {
+                    val ret = JSObject()
+                    ret.put("uri", "file://" + ok.absolutePath)
+                    ret.put("path", ok.absolutePath)
+                    call.resolve(ret)
+                } else call.reject(err ?: "pdf-failed")
+            }
+            try {
+                val wv = WebView(activity ?: context)
+                pdfWebView = wv
+                wv.settings.javaScriptEnabled = false   // a static document: no scripts run
+                wv.settings.allowFileAccess = false
+                wv.webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(view: WebView, url: String?) {
+                        // let images and layout settle a beat before paginating (as on iOS)
+                        main.postDelayed({
+                            if (settled) return@postDelayed
+                            try {
+                                val dir = File(context.cacheDir, "pdf").apply { mkdirs() }
+                                val out = File(dir, "$name.pdf")
+                                val adapter = view.createPrintDocumentAdapter(name)
+                                SmdPdfWriter.write(adapter, out, object : SmdPdfWriter.Done {
+                                    override fun ok(file: File) { main.post { finish(file, null) } }
+                                    override fun fail(message: String) { main.post { finish(null, message) } }
+                                })
+                            } catch (e: Exception) { finish(null, "print: " + e.message) }
+                        }, 300)
+                    }
+                }
+                wv.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+                main.postDelayed({ finish(null, "timeout") }, 30000)
+            } catch (e: Exception) {
+                finish(null, "webview: " + e.message)
+            }
+        }
     }
 
     /** readDigits({ base64Image, boxes:[{x,y,w,h}] normalized top-left }) -> { available, reads:[{x,y,w,h,text,conf}], ms }. */

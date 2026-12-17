@@ -17,12 +17,12 @@ import { fakeIndexedDB } from "./fake-idb.mjs";
 const CLAIMS = { "tok-a": { sub: "uid-alpha-123" }, "tok-b": { sub: "uid-beta-456" } };
 const realAuth = await import("../functions/_fbauth.js");
 mock.module("../functions/_fbauth.js", { namedExports: { ...realAuth, verifiedClaimsFor: async (req) => CLAIMS[(req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "")] || null } });
-const { handle, DECK_BLOB_MAX, DECKS_MAX } = await import("../functions/api/prep/decks/[[path]].js");
+const { handle, DECK_BLOB_MAX, DECKS_MAX, IMP_MAX } = await import("../functions/api/prep/decks/[[path]].js");
 const req = createRequire(import.meta.url);
 const DKP = req("../prep-decks.js");
 const SRP = req("../prep-source.js");
 
-const SQL = fs.readFileSync(new URL("../prep-arena-worker/migrations/0004_prep_decks.sql", import.meta.url), "utf8");
+const SQL = ["0004_prep_decks.sql", "0009_prep_decks_imported.sql"].map((f) => fs.readFileSync(new URL("../prep-arena-worker/migrations/" + f, import.meta.url), "utf8")).join("\n");
 function d1() {
   const db = new DatabaseSync(":memory:");
   db.exec(SQL);
@@ -35,7 +35,7 @@ function d1() {
   });
   return { db, prepare: (sql) => stmt(sql) };
 }
-const call = (env, method, tok, path = "", body) => handle(new Request("https://x/api/prep/decks" + (path ? "/" + path : ""), { method, headers: tok ? { Authorization: "Bearer " + tok } : {}, body }), env, path);
+const call = (env, method, tok, path = "", body, extra = {}, now) => handle(new Request("https://x/api/prep/decks" + (path ? "/" + path : ""), { method, headers: { ...(tok ? { Authorization: "Bearer " + tok } : {}), ...extra }, body }), env, path, now);
 const blobOf = (n) => Buffer.from(Uint8Array.from({ length: n }, (_, i) => i & 255)).toString("base64");
 
 /* ---------------- 1. the route ---------------- */
@@ -77,6 +77,27 @@ test("route: PUT needs the salt first, stores per user, GET returns it, DELETE r
   assert.equal((await call(env, "PUT", "tok-a", "gen_" + "0".repeat(12), blobOf(41))).status, 200, "an existing deck still updates at the cap");
 });
 
+test("route: imported decks sync within 500 questions a month; a new one pushes the oldest out of the account", async () => {
+  const env = { PREP_ARENA_DB: d1() }, imp = (c) => "imp_" + c.repeat(12);
+  const DEC = Date.UTC(2026, 11, 10), JAN = Date.UTC(2027, 0, 10);
+  const put = (id, n, created, now = DEC) => call(env, "PUT", "tok-a", id, blobOf(60), { "X-Prep-Count": String(n), "X-Prep-Created": String(created) }, now);
+  await call(env, "GET", "tok-a");
+  assert.equal((await call(env, "PUT", "tok-a", imp("a"), blobOf(60))).status, 400, "an imported deck says how many questions it has");
+  assert.equal((await put(imp("a"), IMP_MAX + 1, 1)).status, 413);
+  assert.equal((await put(imp("a"), 200, 1)).status, 200);
+  assert.equal((await put(imp("b"), 200, 2)).status, 200);
+  assert.equal((await put(imp("a"), 200, 1)).status, 200, "an update is not charged again");
+  assert.equal((await put(imp("c"), 200, 3)).status, 429, "over 500 new questions this month");
+  assert.equal((await put(imp("c"), 100, 3)).status, 200, "exactly 500 this month");
+  assert.equal((await put(imp("d"), 300, 4, JAN)).status, 200, "next month: room again, the oldest (a, b) leave the account");
+  const ids = (await (await call(env, "GET", "tok-a")).json()).decks.map((d) => d.id).sort();
+  assert.deepEqual(ids, [imp("c"), imp("d")]);
+  assert.equal((await call(env, "GET", "tok-a", imp("a"))).status, 404);
+  assert.equal((await put(imp("a"), 200, 1, JAN)).status, 410, "a deck pushed out is not taken back");
+  assert.equal((await put(imp("e"), 150, 2, JAN)).status, 409, "an older deck never pushes out a newer one");
+  assert.equal((await call(env, "PUT", "tok-a", "gen_" + "a".repeat(12), blobOf(60))).status, 200, "generated decks are not counted");
+});
+
 /* ---------------- 2. the pure payload ---------------- */
 test("backup payload: questions, cards and unused facts with only their cited sentences; no images, no other page text, title scrubbed", () => {
   const m = DKP.newManifest({ id: "gen_" + "b".repeat(12), title: "Call 98765 43210 notes", exam: "neet-pg", profileV: 1, pv: "p1", model: "m", source: { type: "pdf", name: "x.pdf", pages: [1, 2], sha: "s" } });
@@ -94,6 +115,7 @@ test("backup payload: questions, cards and unused facts with only their cited se
   const back = DKP.fromPayload(JSON.parse(txt));
   assert.equal(back.m.noSrc, true); assert.equal(back.items[0]._s, "deck"); assert.equal(back.items[0]._m, "deck-" + m.id);
   assert.equal(DKP.fromPayload({ v: 1, m: { id: "../x" } }), null);
+  assert.ok(DKP.fromPayload({ v: 1, m: { id: "imp_" + "c".repeat(12) }, items: [] }), "an imported module comes back too");
   assert.equal(DKP.fromPayload({ v: 2, m: { id: m.id } }), null);
 });
 
@@ -212,8 +234,30 @@ test("a deleted deck stays deleted: file and account copies go, restore never br
   assert.deepEqual(J(await A.DK.listDecks()), []);
   assert.equal(A.files.has("prep-decks/" + id + ".json"), false);
   assert.ok(A.calls.includes("DELETE " + id));
-  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT COUNT(*) AS n FROM prep_decks").get().n, 0);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT COUNT(*) AS n FROM prep_decks WHERE gone = 0").get().n, 0);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT length(blob) AS b FROM prep_decks WHERE gone = 2").get().b, 0, "a tombstone, no content");
   assert.deepEqual(J(await A.DK.restore()), { files: 0, account: 0 });
+});
+
+test("delete is everywhere: a deck deleted on one phone leaves the others; one made again later comes back", async () => {
+  const env = { PREP_ARENA_DB: d1() }, id = "gen_" + "6".repeat(12);
+  const A = phone({ env, idb: fakeIndexedDB() });
+  await makeDeck(A.DK, id);
+  await settle(200);
+  const B = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  assert.equal(J(await B.DK.restore()).account, 1);
+  await new Promise((r) => setTimeout(r, 5));
+  await A.DK.deleteDeck(id);
+  await settle(100);
+  await B.DK.autoSync(true);
+  assert.deepEqual(J(await B.DK.listDecks()), [], "phone B removed its copy");
+  assert.equal((await call(env, "PUT", "tok-a", id, blobOf(60), { "X-Prep-Created": "1" })).status, 410, "an old copy elsewhere is not uploaded again");
+  // The same PDF made again after the delete (same id, newer created): it syncs and comes back on phone B.
+  await new Promise((r) => setTimeout(r, 5));
+  await makeDeck(A.DK, id);
+  await settle(200);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT gone FROM prep_decks WHERE id = ?").get(id).gone, 0, "revived");
+  assert.equal(J(await B.DK.autoSync(true)).restored.account, 1);
 });
 
 test("a browser without IndexedDB says so (durable false) instead of pretending decks are kept", async () => {
@@ -235,4 +279,30 @@ test("backup keeps a MaiK module grounding text and page range; restore brings t
   const p2 = DKP.backupPayload(m, [], [], [], [], SRP.prepScrub);
   assert.equal(p2.ground, undefined);
   assert.equal(DKP.fromPayload(JSON.parse(JSON.stringify(p2))).src, null);
+});
+
+test("imported module: syncs to a second phone with autoSync, a fixed answer key travels, badges say where each deck lives", async () => {
+  const env = { PREP_ARENA_DB: d1() }, id = "imp_" + "7".repeat(12);
+  const A = phone({ env, idb: fakeIndexedDB() });
+  await makeDeck(A.DK, id);
+  await settle(200);
+  assert.ok(A.calls.includes("PUT " + id), "an imported deck is backed up: " + A.calls.join(","));
+  assert.equal(A.DK.where(id), "acct");
+  // The student fixes the key on phone A (prep-import.js setKey): a0 keeps the original.
+  const it = J(await A.DK.items(id)).find((x) => x.id === "q_1");
+  it.a0 = it.a; it.a = 3;
+  await A.DK.putItems([it]); await A.DK.putDeck(J(await A.DK.getDeck(id))); A.DK.changed(id);
+  await settle(200);
+  const B = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  const r = J(await B.DK.autoSync(true));
+  assert.equal(r.restored.account, 1, "phone B gets it without opening Your decks");
+  const got = J(await B.DK.items(id)).find((x) => x.id === "q_1");
+  assert.deepEqual([got.a, got.a0], [3, 1], "the corrected key came with it");
+  assert.equal(B.DK.where(id), "acct");
+  assert.equal(J(await B.DK.autoSync(false)), null, "at most every 10 minutes unless forced");
+  // Another phone pushes it out of the account: phone A keeps the deck and its badge turns phone-only.
+  env.PREP_ARENA_DB.db.prepare("UPDATE prep_decks SET gone = 1 WHERE id = ?").run(id);
+  await A.DK.backup.push([]);
+  assert.equal(A.DK.where(id), "phone");
+  assert.equal((await A.DK.listDecks()).length, 1, "never off a phone");
 });

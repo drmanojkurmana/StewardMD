@@ -6,7 +6,7 @@
  *
  * One NICU workspace: the baby record (neo-patient.js) is pinned at the top of every screen and
  * editable in one tap; the tools (neo-*.js) register here and read the same record. Shared pieces:
- * lazy data loader for data/neo/*.json, Draft badge, source line (title, licence, verbatim quote),
+ * lazy data loader for data/neo/*.json, Draft badge, source line (title, licence, own-words summary),
  * "No data on file", independent second check for high-alert drugs, Copy / Print (infusion-actions.js
  * SMD_PRINT, WebView-safe). Nothing here stores patient data: the record is memory only.
  *
@@ -17,8 +17,11 @@
  */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
-  var VER = "neo3-ui3";
+  var VER = "neo3-ui5";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
 
   function on() { return !!(FL() && FL().on()); }
@@ -47,13 +50,18 @@
     var rv = (doc && doc.review) || {};
     if (rv.status === "verified") return '<span class="nh-ok">Verified</span>';
     if (rv.status && rv.status !== "ai_drafted" && rv.by) return '<span class="nh-ok">Reviewed by ' + esc(rv.by) + (rv.date ? ", " + esc(rv.date) : "") + "</span>";
-    return '<span class="nh-draft" title="AI-drafted from the cited sources; not yet approved by a neonatologist">Draft</span>';
+    return '<span class="nh-draft" title="AI-drafted from the cited references; not yet approved by a neonatologist">Draft</span>';
   }
+  /* Licence fix (licneo): the app shows our own-words summary (`text`), never the verbatim
+   * source quote (`quote` stays in the data file as internal provenance for validate.mjs).
+   * Where no summary exists yet, the screen says so plainly instead of quoting the source. */
+  var SRC_PENDING = "Our own-words summary of this source is being prepared. The cited source details are shown below.";
   function srcLine(doc, item) {
     if (!doc || !item || !item.src) return "";
     var s = (doc.sources || {})[item.src] || {};
+    var own = (typeof item.text === "string" && item.text.replace(/\s/g, "")) ? item.text : SRC_PENDING;
     return '<details class="nh-src"><summary>Where this comes from</summary><div style="font-weight:600;color:var(--nh-ink)">' + esc(s.title || item.src) + "</div>" +
-      (item.quote ? '<blockquote>"' + esc(item.quote) + '"</blockquote>' : "") +
+      '<blockquote>' + esc(own) + "</blockquote>" +
       '<div class="nh-srcm">' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.publisher || s.url) + "</a>" : "") + (s.licence ? " · Licence: " + esc(s.licence) : "") + (s.accessed ? " · Accessed " + esc(s.accessed) : "") + "</div></details>";
   }
   function noData(what) { return '<div class="nh-none">No data on file' + (what ? " for " + esc(what) : "") + ".</div>"; }
@@ -94,9 +102,9 @@
     if (D.getElementById("nhCss")) return;
     var s = D.createElement("style"); s.id = "nhCss";
     var rules = [
-      "#neoHub{--nh-bg:#f4f7f6;--nh-panel:#fff;--nh-ink:#12202a;--nh-mut:#5b6b75;--nh-line:#dce4e2;--nh-acc:#0f766e;--nh-acc-soft:#e3f2ef;--nh-warn:#9a5b00;--nh-warn-soft:#fff3dd;--nh-bad:#b42318;--nh-bad-soft:#fdecea;--nh-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--nh-mono:ui-monospace,'SF Mono',Menlo,monospace;position:fixed;inset:0;z-index:10040;background:var(--nh-bg);color:var(--nh-ink);font:15px/1.45 var(--nh-f);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}",
+      "#neoHub{--nh-bg:#f4f7f6;--nh-panel:#fff;--nh-ink:#12202a;--nh-mut:#5b6b75;--nh-line:#dce4e2;--nh-acc:#0f766e;--nh-on-acc:#fff;--nh-acc-soft:#e3f2ef;--nh-warn:#9a5b00;--nh-warn-soft:#fff3dd;--nh-bad:#b42318;--nh-bad-soft:#fdecea;--nh-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--nh-mono:ui-monospace,'SF Mono',Menlo,monospace;position:fixed;inset:0;z-index:10040;background:var(--nh-bg);color:var(--nh-ink);font:15px/1.45 var(--nh-f);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}",
       "#neoHub[hidden]{display:none!important}",
-      "body.dark #neoHub,body.v3-dark #neoHub{--nh-bg:#0d1417;--nh-panel:#151f23;--nh-ink:#e3ecea;--nh-mut:#93a4a8;--nh-line:#26363b;--nh-acc:#37b8a6;--nh-acc-soft:#153430;--nh-warn:#f0b454;--nh-warn-soft:#352812;--nh-bad:#ff7b6e;--nh-bad-soft:#3a1714}",
+      "body.dark #neoHub,body.v3-dark #neoHub{--nh-bg:#0d1417;--nh-panel:#151f23;--nh-ink:#e3ecea;--nh-mut:#93a4a8;--nh-line:#26363b;--nh-acc:#37b8a6;--nh-on-acc:#06211e;--nh-acc-soft:#153430;--nh-warn:#f0b454;--nh-warn-soft:#352812;--nh-bad:#ff7b6e;--nh-bad-soft:#3a1714}",
       "#neoHub *{box-sizing:border-box}",
       "#neoHub .nh-top{display:grid;grid-template-columns:minmax(64px,1fr) auto minmax(44px,1fr);align-items:center;gap:8px;min-height:56px;padding:calc(env(safe-area-inset-top,0px) + 4px) 12px 4px;border-bottom:1px solid var(--nh-line);background:var(--nh-panel)}",
       "#neoHub .nh-x{border:0;background:none;color:var(--nh-acc);font:600 16px var(--nh-f);padding:6px 4px;min-height:44px;min-width:44px;cursor:pointer;text-align:left}",
@@ -111,15 +119,15 @@
       "#neoHub .nh-u{display:flex;align-items:center;gap:6px}#neoHub .nh-u input{flex:1;min-width:0}#neoHub .nh-u span{flex:0 0 auto;font:600 13px var(--nh-f);color:var(--nh-mut)}",
       "#neoHub input,#neoHub select{width:100%;font:500 16px var(--nh-f);color:var(--nh-ink);background:var(--nh-bg);border:1.5px solid var(--nh-line);border-radius:10px;padding:10px 11px;min-height:44px;-webkit-appearance:none;appearance:none;min-width:0}",
       "#neoHub input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;-webkit-appearance:checkbox;appearance:auto;flex:0 0 auto}",
-      "#neoHub input:focus,#neoHub select:focus{outline:none;border-color:var(--nh-acc)}",
+      "#neoHub input:focus,#neoHub select:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--nh-ink) 34%,var(--nh-line))}",
       "#neoHub .nh-full{grid-column:1/-1}",
-      "#neoHub .nh-seg{display:flex;border:1.5px solid var(--nh-line);border-radius:10px;overflow:hidden;min-height:44px}#neoHub .nh-seg button{flex:1;border:0;background:var(--nh-bg);color:var(--nh-ink);font:600 14px var(--nh-f);cursor:pointer;min-height:44px}#neoHub .nh-seg button+button{border-left:1.5px solid var(--nh-line)}#neoHub .nh-seg button[aria-pressed=true]{background:var(--nh-acc);color:#fff}",
+      "#neoHub .nh-seg{display:flex;border:1.5px solid var(--nh-line);border-radius:10px;overflow:hidden;min-height:44px}#neoHub .nh-seg button{flex:1;border:0;background:var(--nh-bg);color:var(--nh-ink);font:600 14px var(--nh-f);cursor:pointer;min-height:44px}#neoHub .nh-seg button+button{border-left:1.5px solid var(--nh-line)}#neoHub .nh-seg button[aria-pressed=true]{background:var(--nh-acc);color:var(--nh-on-acc,#fff)}",
       // Tabs that wrap (growth has six): a grid of pills, never a sideways scroll at 360 px.
-      "#neoHub .nh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#neoHub .nh-tabs button{border:1.5px solid var(--nh-line);border-radius:10px;background:var(--nh-bg);color:var(--nh-ink);font:600 13.5px var(--nh-f);min-height:44px;padding:4px 6px;cursor:pointer;line-height:1.2}#neoHub .nh-tabs button[aria-pressed=true]{background:var(--nh-acc);border-color:var(--nh-acc);color:#fff}",
-      "#neoHub .nh-btn{border:1.5px solid var(--nh-acc);color:var(--nh-acc);background:transparent;border-radius:10px;font:600 14px var(--nh-f);padding:8px 12px;min-height:44px;cursor:pointer}#neoHub .nh-btn.pri{background:var(--nh-acc);color:#fff}",
+      "#neoHub .nh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#neoHub .nh-tabs button{border:1.5px solid var(--nh-line);border-radius:10px;background:var(--nh-bg);color:var(--nh-ink);font:600 13.5px var(--nh-f);min-height:44px;padding:4px 6px;cursor:pointer;line-height:1.2}#neoHub .nh-tabs button[aria-pressed=true]{background:var(--nh-acc);border-color:var(--nh-acc);color:var(--nh-on-acc,#fff)}",
+      "#neoHub .nh-btn{border:1.5px solid var(--nh-acc);color:var(--nh-acc);background:transparent;border-radius:10px;font:600 14px var(--nh-f);padding:8px 12px;min-height:44px;cursor:pointer}#neoHub .nh-btn.pri{background:var(--nh-acc);color:var(--nh-on-acc,#fff)}",
       "#neoHub .nh-tools{display:grid;grid-template-columns:1fr;gap:0;background:var(--nh-panel);border:1px solid var(--nh-line);border-radius:12px;overflow:hidden}",
       "#neoHub .nh-tool{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:2px;text-align:left;border:0;border-top:1px solid var(--nh-line);background:var(--nh-panel);color:var(--nh-ink);border-radius:0;padding:10px 12px;min-height:64px;cursor:pointer;font:600 15px var(--nh-f);line-height:1.3;min-width:0;width:100%;transition:background-color .12s ease}#neoHub .nh-tool:first-child{border-top:0}#neoHub .nh-tool small{grid-column:2;grid-row:2;font:400 12.5px var(--nh-f);color:var(--nh-mut)}#neoHub .nh-tool .material-symbols-rounded{grid-column:1;grid-row:1/3;color:var(--nh-acc);font-size:20px;line-height:1}#neoHub .nh-tool::after{content:'›';grid-column:3;grid-row:1/3;color:var(--nh-mut);font:400 22px var(--nh-f);line-height:1}",
-      "#neoHub .nh-beta{grid-column:3;justify-self:end;display:inline-block;vertical-align:middle;font:700 10px var(--nh-f);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--nh-acc);border-radius:6px;padding:3px 6px;margin:0}",
+      "#neoHub .nh-beta{grid-column:3;justify-self:end;display:inline-block;vertical-align:middle;font:700 10px var(--nh-f);letter-spacing:.06em;text-transform:uppercase;color:var(--nh-on-acc,#fff);background:var(--nh-acc);border-radius:6px;padding:3px 6px;margin:0}",
       "#neoHub .nh-draft{font:700 10.5px var(--nh-f);letter-spacing:.05em;text-transform:uppercase;color:var(--nh-warn);background:var(--nh-warn-soft);border-radius:999px;padding:3px 8px}",
       "#neoHub .nh-ok{font:700 10.5px var(--nh-f);color:var(--nh-acc);background:var(--nh-acc-soft);border-radius:999px;padding:3px 8px}",
       "#neoHub .nh-val{font:700 24px/1.2 var(--nh-f);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#neoHub .nh-lbl{font:700 11px var(--nh-f);letter-spacing:.06em;text-transform:uppercase;color:var(--nh-acc)}",
@@ -131,7 +139,7 @@
       "#neoHub .nh-answer{background:var(--nh-acc-soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}#neoHub .nh-answer .nh-val{color:var(--nh-ink)}",
       "#neoHub .nh-gloss dt{font:700 13px var(--nh-f);margin-top:8px}#neoHub .nh-gloss dd{margin:2px 0 0;font:500 13px/1.45 var(--nh-f);color:var(--nh-mut)}",
       "#neoHub details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font:600 13.5px var(--nh-f);color:var(--nh-acc)}",
-      "#neoHub .nh-chip{display:inline-block;font:700 11px var(--nh-f);border-radius:999px;padding:2px 8px;white-space:nowrap}#neoHub .nh-chip.calc{color:#fff;background:var(--nh-acc)}#neoHub .nh-chip.mono{color:var(--nh-acc);background:var(--nh-acc-soft)}#neoHub .nh-chip.info{color:var(--nh-warn);background:var(--nh-warn-soft)}#neoHub .nh-chip.none{color:var(--nh-mut);background:var(--nh-bg);border:1px solid var(--nh-line)}",
+      "#neoHub .nh-chip{display:inline-block;font:700 11px var(--nh-f);border-radius:999px;padding:2px 8px;white-space:nowrap}#neoHub .nh-chip.calc{color:var(--nh-on-acc,#fff);background:var(--nh-acc)}#neoHub .nh-chip.mono{color:var(--nh-acc);background:var(--nh-acc-soft)}#neoHub .nh-chip.info{color:var(--nh-warn);background:var(--nh-warn-soft)}#neoHub .nh-chip.none{color:var(--nh-mut);background:var(--nh-bg);border:1px solid var(--nh-line)}",
       "#neoHub .nh-row{border-top:1px solid var(--nh-line);padding-top:10px;display:flex;flex-direction:column;gap:6px;min-width:0}#neoHub .nh-row:first-child{border-top:0;padding-top:0}",
       "#neoHub .nh-note{font:500 13px var(--nh-f);color:var(--nh-warn);background:var(--nh-warn-soft);border-radius:9px;padding:7px 10px}#neoHub .nh-note.bad{color:var(--nh-bad);background:var(--nh-bad-soft);font-weight:700}#neoHub .nh-note.info{color:var(--nh-mut);background:var(--nh-bg)}",
       "#neoHub .nh-none{font:600 14px var(--nh-f);color:var(--nh-mut);background:var(--nh-bg);border:1px dashed var(--nh-line);border-radius:10px;padding:10px 12px}",
@@ -144,9 +152,15 @@
       "#neoHub .nh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}",
       "#neoHub .nh-list{display:flex;flex-direction:column;min-width:0}#neoHub .nh-li>span{min-width:0;overflow-wrap:anywhere}#neoHub .nh-li>.nh-chip{flex-shrink:0}#neoHub .nh-li{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;border-top:1px solid var(--nh-line);background:none;color:var(--nh-ink);font:600 15px var(--nh-f);padding:11px 2px;min-height:44px;cursor:pointer;width:100%}#neoHub .nh-li:first-child{border-top:0}#neoHub .nh-li small{font:500 12.5px var(--nh-f);color:var(--nh-mut)}",
       "#neoHub svg{max-width:100%;height:auto;display:block}",
+      "#neoHub .nh-redraw-slot:empty{display:none}",
+      "#neoHub .nh-redraw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}",
+      "#neoHub .nh-redraw-fig{margin:0;background:var(--nh-bg);border:1px solid var(--nh-line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}",
+      "#neoHub .nh-redraw-btn{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}",
+      "body.dark #neoHub .nh-redraw-btn,body.v3-dark #neoHub .nh-redraw-btn{background:#141a20}",
+      "#neoHub .nh-redraw-img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}",
+      "#neoHub .nh-redraw-fig figcaption{font:500 12.5px/1.4 var(--nh-f);color:var(--nh-mut);display:flex;flex-direction:column;gap:2px}#neoHub .nh-redraw-fig figcaption b{color:var(--nh-ink);font-size:13px}",
       "#neoHub .nh-foot{font:500 12px var(--nh-f);color:var(--nh-mut);text-align:center;padding:4px 8px}",
-      "#neoHub :focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
-      "#neoHub input:focus-visible,#neoHub select:focus-visible{box-shadow:0 0 0 2px var(--nh-acc-soft)}",
+      "#neoHub :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
       "#neoHub .nh-btn{transition:background-color .12s ease,border-color .12s ease}",
       "#neoHub .nh-tool:active,#neoHub .nh-btn:not(:disabled):active{background:var(--nh-acc-soft)}#neoHub .nh-btn:disabled{opacity:.5;cursor:not-allowed}",
       "@media(hover:hover){#neoHub .nh-tool:hover{background:var(--nh-bg)}#neoHub .nh-btn:not(:disabled):hover{background:var(--nh-acc-soft)}#neoHub .nh-btn.pri:not(:disabled):hover{opacity:.88}}",
@@ -155,8 +169,8 @@
     ];
     // The same look for the neonatal block the dose calculator embeds (.neo-blk inside #doseCalc).
     var blk = rules.filter(function (r) { return /^#neoHub /.test(r) && !/nh-top|nh-body|nh-baby|nh-x|nh-t\{/.test(r); }).map(function (r) { return r.replace(/#neoHub /g, ".neo-blk "); });
-    blk.push(".neo-blk{--nh-bg:#f4f7f6;--nh-panel:#fff;--nh-ink:#12202a;--nh-mut:#5b6b75;--nh-line:#dce4e2;--nh-acc:#0f766e;--nh-acc-soft:#e3f2ef;--nh-warn:#9a5b00;--nh-warn-soft:#fff3dd;--nh-bad:#b42318;--nh-bad-soft:#fdecea;--nh-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--nh-mono:ui-monospace,'SF Mono',Menlo,monospace;display:flex;flex-direction:column;gap:10px;min-width:0}");
-    blk.push("body.dark .neo-blk,body.v3-dark .neo-blk{--nh-bg:#0d1417;--nh-panel:#151f23;--nh-ink:#e3ecea;--nh-mut:#93a4a8;--nh-line:#26363b;--nh-acc:#37b8a6;--nh-acc-soft:#153430;--nh-warn:#f0b454;--nh-warn-soft:#352812;--nh-bad:#ff7b6e;--nh-bad-soft:#3a1714}");
+    blk.push(".neo-blk{--nh-bg:#f4f7f6;--nh-panel:#fff;--nh-ink:#12202a;--nh-mut:#5b6b75;--nh-line:#dce4e2;--nh-acc:#0f766e;--nh-on-acc:#fff;--nh-acc-soft:#e3f2ef;--nh-warn:#9a5b00;--nh-warn-soft:#fff3dd;--nh-bad:#b42318;--nh-bad-soft:#fdecea;--nh-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--nh-mono:ui-monospace,'SF Mono',Menlo,monospace;display:flex;flex-direction:column;gap:10px;min-width:0}");
+    blk.push("body.dark .neo-blk,body.v3-dark .neo-blk{--nh-bg:#0d1417;--nh-panel:#151f23;--nh-ink:#e3ecea;--nh-mut:#93a4a8;--nh-line:#26363b;--nh-acc:#37b8a6;--nh-on-acc:#06211e;--nh-acc-soft:#153430;--nh-warn:#f0b454;--nh-warn-soft:#352812;--nh-bad:#ff7b6e;--nh-bad-soft:#3a1714}");
     s.textContent = rules.concat(blk).join("\n");
     D.head.appendChild(s);
   }
@@ -295,7 +309,7 @@
     css();
     if (!root) {
       root = D.createElement("div"); root.id = "neoHub"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Neonatal tools");
-      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="Beta: AI-drafted from cited sources, awaiting neonatologist review">Beta</span></div><div class="nh-body"></div>';
+      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="Beta: AI-drafted from cited references, awaiting neonatologist review">Beta</span></div><div class="nh-body"></div>';
       root.addEventListener("click", onClick);
       root.addEventListener("input", onInput);
       root.addEventListener("change", onInput);
@@ -320,7 +334,47 @@
     }));
   }
 
-  API = { css: css, data: data, dataOrNull: dataOrNull, esc: esc, clean: clean, fmt: fmt, badge: badge, srcLine: srcLine, noData: noData, note: note, secondCheckHtml: secondCheckHtml, actionsHtml: actionsHtml, setSheet: setSheet, go: go, neo: function () { return neo().derived(); }, record: function () { return neo(); }, featureOn: featureOn, toast: toast, root: function () { return root; } };
+  function redrawSlotHtml(key) {
+    if (!key || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn())) return "";
+    return '<div class="nh-redraw-slot" data-rf-key="' + esc(key) + '"></div>';
+  }
+  function wireRedraw(scope, key) {
+    if (!scope || !key || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slot = scope.querySelector ? scope.querySelector('.nh-redraw-slot[data-rf-key="' + key + '"]') : null;
+    if (!slot || slot.getAttribute("data-rf-done")) return;
+    slot.setAttribute("data-rf-done", "1");
+    G.SMD_IMGLIB.redrawLinksFor("neo", key).then(function (figs) {
+      if (!slot.isConnected || !figs || !figs.length) return;
+      var list = figs.slice(0, 6);
+      slot.innerHTML = '<div class="nh-redraw-grid" role="group" aria-label="Redrawn clinical figures">' + list.map(function (f, i) {
+        var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+        var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml(f, { extraHtml: '<span class="nh-work">Tap to enlarge</span>' })
+          : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+            (f.c ? '<span class="smd-rfig-leg">' + esc(f.c) + "</span>" : "") +
+            '<span class="smd-rfig-cr">Credits: StewardMD Original</span><span class="nh-work">Tap to enlarge</span></figcaption>');
+        return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
+          '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+          figCap + "</figure>";
+      }).join("") + "</div>";
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.nh-redraw-img" });
+      [].forEach.call(slot.querySelectorAll("[data-rf-i]"), function (b) {
+        b.addEventListener("click", function () {
+          var idx = parseInt(b.getAttribute("data-rf-i"), 10) || 0;
+          var item = list[idx];
+          if (!item) return;
+          if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList) { G.SMD_IMGLIB.openList(list, idx); return; }
+          if (G.PREP_VIEWER && G.PREP_VIEWER.open) {
+            var u = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(item.s) : item.s;
+            G.PREP_VIEWER.open({ src: u, alt: item.a || item.t || "", caption: item.c || item.t || "", legend: item.c || item.t || "", isRedraw: true, from: b });
+          }
+        });
+      });
+    });
+  }
+
+  API = { css: css, data: data, dataOrNull: dataOrNull, esc: esc, clean: clean, fmt: fmt, badge: badge, srcLine: srcLine, noData: noData, note: note, secondCheckHtml: secondCheckHtml, actionsHtml: actionsHtml, redrawSlotHtml: redrawSlotHtml, wireRedraw: wireRedraw, setSheet: setSheet, go: go, neo: function () { return neo().derived(); }, record: function () { return neo(); }, featureOn: featureOn, toast: toast, root: function () { return root; } };
   G.SMD_NEO_HUB = { open: open, close: close, isOpen: isOpen, register: register, on: on, api: API, searchItems: searchItems, tools: visibleTools, VER: VER };
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen() && !(G.SMD_DOSECALC && D.getElementById("doseCalc") && !D.getElementById("doseCalc").hidden)) close(); }, false);
 })(window);

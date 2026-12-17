@@ -387,12 +387,19 @@
     var totalHeight = opts.height || (topPadding + (items.length * rowHeight) + bottomPadding);
 
     var compact = totalWidth < 820;
+    var maxDataLen = 0;
+    for (var dl = 0; dl < rows.length; dl++) {
+      if (rows[dl] && rows[dl].dataStr && rows[dl].dataStr.length > maxDataLen) {
+        maxDataLen = rows[dl].dataStr.length;
+      }
+    }
     var colStudyX = 15;
-    var colDataX = compact ? 165 : 215;
-    var colEffectX = compact ? 285 : 365;
+    var colDataX = compact ? 155 : 200;
+    var neededEffX = colDataX + Math.round(maxDataLen * (fontSize * 0.66)) + 16;
+    var colEffectX = Math.max(compact ? 290 : 370, neededEffX);
     var colWeightX = totalWidth - 18;
     var plotRight = colWeightX - 68;
-    var plotLeft = compact ? 420 : 510;
+    var plotLeft = Math.max(compact ? 425 : 515, colEffectX + 132);
     var plotWidth = Math.max(60, plotRight - plotLeft);
 
     function xCoord(val) {
@@ -1308,6 +1315,7 @@
   /* Colour-blind safe Okabe-Ito / Cochrane palette and distinct symbols */
   var JUDGMENT_MAP = {
     low: { key: "low", label: "Low risk of bias", color: "#009E73", symbol: "+", textColor: "#ffffff" },
+    some: { key: "some_concerns", label: "Some concerns", color: "#E69F00", symbol: "?", textColor: "#ffffff" },
     some_concerns: { key: "some_concerns", label: "Some concerns", color: "#E69F00", symbol: "?", textColor: "#ffffff" },
     moderate: { key: "moderate", label: "Moderate", color: "#E69F00", symbol: "?", textColor: "#ffffff" },
     unclear: { key: "unclear", label: "Unclear", color: "#E69F00", symbol: "?", textColor: "#ffffff" },

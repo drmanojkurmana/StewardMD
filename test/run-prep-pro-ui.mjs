@@ -41,6 +41,12 @@ const STUB = `(function(){
   window.fetch = function (u, o) {
     var url = String(u && u.url || u), m = (o && o.method) || "GET";
     if (url.indexOf("/api/support") >= 0) { window.__calls.push(m + " support " + ((o && o.body) || "")); return Promise.resolve(new Response("{\\"ok\\":true}", { status: 200, headers: { "Content-Type": "application/json" } })); }
+    if (url.indexOf("/api/billing/coupon/redeem") >= 0) {
+      var cc = JSON.parse((o && o.body) || "{}").code; window.__calls.push(m + " redeem " + cc);
+      var rr = cc === "PREPSTU26" ? [200, { ok: true, type: "prep", code: cc }] : cc === "STUONLY" ? [403, { ok: false, reason: "students-only" }] : [404, { ok: false, reason: "not-found" }];
+      if (rr[0] === 200) window.__ent.pro = { active: true, until: Date.now() + 365 * 864e5, source: "coupon:PREPSTU26", autoRenews: false };
+      return Promise.resolve(new Response(JSON.stringify(rr[1]), { status: rr[0], headers: { "Content-Type": "application/json" } }));
+    }
     if (url.indexOf("/api/entitlements") < 0) return f0.apply(this, arguments);
     var p = url.split("/api/entitlements")[1] || "", E = window.__ent, code = 200, body;
     window.__calls.push(m + " " + p);
@@ -105,7 +111,9 @@ try {
   };
 
   ok(await openHome(), "PrepNucleus opens with the fixture bank");
-  ok(await ev(`return !!window.PrepPro && PrepPro.status().enforce === false;`) === true, "PrepPro loaded, enforcement OFF by default");
+  ok(await ev(`return !!window.PrepPro && PrepPro.status().enforce === true;`) === true, "PrepPro loaded, enforcement ON by default (owner 2026-12-04)");
+  await ev(`localStorage.setItem("smd_prep_pro_enforce","0"); return 1;`);
+  ok(await ev(`return PrepPro.status().enforce === false;`) === true, "kill switch: smd_prep_pro_enforce=0 turns it off");
   ok(await ev(`return !!document.querySelector("#smdPrep [data-act=pro-open]") && !document.querySelector("#smdPrep .pp-offer");`) === true, "flag off: home shows the PrepNucleus Pro row and nothing else");
   ok(await ev(`return !document.querySelector("#smdPrep [data-act=soc-open]") || typeof PrepSocial === "object";`) === true, "social rows only when prep-social.js loaded");
 
@@ -172,6 +180,18 @@ try {
   ok(/Rs 5,999/.test(lt) && !/Launch price/.test(lt) && !/% off/.test(lt) && await ev(`return !document.querySelector("#ppPricing s");`) === true, "after launch: list price, no strike, no launch line");
   ok(/verify your college ID/.test(lt), "after launch: student (Rs 4,799) beats list, so the verify line shows");
 
+  // ---- PrepNucleus code (owner, 2026-12-04): "Have a code?" on Android, gives Pro with no payment
+  ok(/Have a code\?/.test(lt) && !!(await ev(`return !!document.querySelector("#ppPricing #ppCode");`)), "Have a code? box on the pricing screen");
+  await ev(`document.getElementById("ppCode").value="nope"; return 1;`); await click("#ppPricing [data-act=pro-code]");
+  ok(await until(`return /Code not recognised/.test(document.getElementById("ppCodeMsg").textContent);`, 3000), "an unknown code says so next to the box");
+  await ev(`document.getElementById("ppCode").value="STUONLY"; return 1;`); await click("#ppPricing [data-act=pro-code]");
+  ok(await until(`return /verified medical students and interns/.test(document.getElementById("ppCodeMsg").textContent);`, 3000), "a students-only code tells a non-student why");
+  await ev(`document.getElementById("ppCode").value="PREPSTU26"; return 1;`); await click("#ppPricing [data-act=pro-code]");
+  ok(await until(`return /PrepNucleus Pro is active/.test((document.getElementById("ppPricing")||{}).innerText||"");`, 5000), "a PrepNucleus code turns Pro on, no payment");
+  ok(/Given to you free of charge/.test(await text()) && !(await ev(`return !!document.querySelector("#ppPricing [data-act=pro-buy]");`)), "free access says nothing to pay or cancel, and no buy button");
+  ok(await ev(`return PrepPro.can("questions",{items:[{_m:"ana-brachial-plexus",_s:"anatomy"}]});`) === true, "the code unlocks capped modules");
+  await ev(`window.__ent.pro=null; try{localStorage.removeItem("smd_prep_pro");}catch(e){} PrepPro._p.ent=null; return 1;`);
+
   // ---- iOS store path with a win-back quote: the store's price only, no offer fetch, store cancel link
   await ev(`window.SMD_IAP={isIOS:function(){return true;},available:function(){return true;}}; window.__calls.length=0; window.__ent.offer={kind:"winback",finalPaise:99900,listPaise:599900,basePaise:149900,saveRupees:500,expiresAt:Date.now()+864e5,productId:"prep_pro_year"}; window.__ent.quote={plan:"year",productId:"prep_pro_year",listPaise:599900,firstYearPaise:99900,storeFirstYearPaise:149900,renewalPaise:599900,priceReason:"winback",offPct:83,firstYear:true,studentVerified:false,studentPaise:479920,launchEndsAt:${LAUNCH_END}}; return 1;`);
   await click("#smdPrep [data-act=back]"); await click("#smdPrep [data-act=pro-open]");
@@ -180,6 +200,7 @@ try {
   ok(/Rs 1,499/.test(it) && /Launch price until 31 Mar 2027/.test(it) && !/Rs 999/.test(it) && !/83%/.test(it) && !/website|stewardmd\.in/i.test(it) && !/verify your college ID/.test(it), "iOS: store price (launch intro), no win-back or student price, no web steering");
   ok(await ev(`return !document.querySelector("#smdPrep .pp-offer") && window.__calls.indexOf("GET /prep-offer")<0;`) === true, "iOS: no win-back card and the offer window is never started");
   ok(await ev(`var a=document.querySelector("#ppPricing a.pp-cancel"); return !!a && a.href==="https://apps.apple.com/account/subscriptions" && a.offsetHeight>=44;`) === true, "iOS: Cancel anytime links to App Store subscriptions (44px)");
+  ok(await ev(`return !document.querySelector("#ppPricing #ppCode");`) === true, "iOS: no code box (Apple allows unlocking only through its own purchase)");
   await shot("pricing-ios");
   await ev(`delete window.SMD_IAP; window.__ent.quote=null; return 1;`);
 

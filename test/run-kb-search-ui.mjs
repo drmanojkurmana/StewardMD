@@ -30,7 +30,7 @@ try {
   const created = await call("Target.createTarget", { url: "about:blank" });
   sid = (await call("Target.attachToTarget", { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call("Emulation.setDeviceMetricsOverride", { width: 360, height: 780, deviceScaleFactor: 2, mobile: true });
-  await call("Page.navigate", { url: `http://localhost:${PORT}/` });
+  await call("Page.navigate", { url: `http://localhost:${PORT}/${process.env.SMD_QS || ""}` });
   for (let i = 0; i < 120; i++) { if (await ev("!!window.SB?.__smdKbWrapped && !!window.SMD_KBSEARCH && Object.keys(window.KB_ENRICHMENT?.byId||{}).length>4000")) break; await sleep(250); }
   await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove());document.body.classList.remove('dark');SB.openRef('syndromes')`);
   await sleep(600);

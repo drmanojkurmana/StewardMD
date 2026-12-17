@@ -247,7 +247,18 @@
   }
 
   /* ---- Image Compression (JPEG 0.85, max 2048 px long edge; PNG preserved for transparency) ---- */
+  // FASTUP 3.6: off the main thread (img-worker.js via SMD_IMG.fast, same steps); the code below runs when the
+  // worker path is off or fails.
   function compressImage(fileOrDataUrl) {
+    var IM = G.SMD_IMG;
+    if (IM && IM.fastOn && IM.fastOn()) {
+      var png = typeof fileOrDataUrl === "string" ? fileOrDataUrl.indexOf("data:image/png") === 0 : !!(fileOrDataUrl && fileOrDataUrl.type === "image/png");
+      return IM.fast(fileOrDataUrl, { maxEdge: 2048, quality: 0.85, type: png ? "png" : "jpeg", white: !png, smooth: "medium" })
+        .then(function (r) { return { data: r.dataUrl, w: r.w, h: r.h, ratio: r.h / r.w }; }, function () { return compressImageMain(fileOrDataUrl); });
+    }
+    return compressImageMain(fileOrDataUrl);
+  }
+  function compressImageMain(fileOrDataUrl) {
     return new Promise(function (resolve, reject) {
       var isPng = false;
       if (typeof fileOrDataUrl === "string") {

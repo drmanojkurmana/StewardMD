@@ -813,6 +813,7 @@
       /* Rich Consent Editor */
       "#researchMD .rmd-pubconsent-screen .rmd-ce-box, .rmd-pubconsent-screen .rmd-ce-box { border: 1px solid var(--rmd-line, #e5ddce); border-radius: 10px; background: var(--rmd-panel, #fffdf9); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-toolbar, .rmd-pubconsent-screen .rmd-ce-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--rmd-line, #e5ddce); min-width: 0; max-width: 100%; direction: ltr; }",
+      "#researchMD .rmd-pubconsent-screen .rmd-ce-toolbar::-webkit-scrollbar, .rmd-pubconsent-screen .rmd-ce-toolbar::-webkit-scrollbar { display: none; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-group, .rmd-pubconsent-screen .rmd-ce-group { display: inline-flex; flex-wrap: wrap; gap: 4px; padding-right: 6px; border-right: 1px solid var(--rmd-line, #e5ddce); }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-group:last-child, .rmd-pubconsent-screen .rmd-ce-group:last-child { border-right: 0; padding-right: 0; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-btn, .rmd-pubconsent-screen .rmd-ce-btn { appearance: none; min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 8px; background: var(--rmd-panel, #fffdf9); color: var(--rmd-ink, #111c44); font: 600 13px/1.2 var(--rmd-f, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; touch-action: manipulation; transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, border-color 140ms ease; }",
@@ -821,7 +822,7 @@
       "#researchMD .rmd-pubconsent-screen .rmd-ce-btn[aria-pressed=\"true\"], .rmd-pubconsent-screen .rmd-ce-btn[aria-pressed=\"true\"] { background: var(--rmd-acc-soft, #e4e9f8); color: var(--rmd-acc, #1b41bf); border-color: var(--rmd-acc, #1b41bf); }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-btn svg, .rmd-pubconsent-screen .rmd-ce-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body, .rmd-pubconsent-screen .rmd-ce-body { min-height: 180px; max-height: 360px; overflow-y: auto; padding: 12px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 8px; background: var(--rmd-bg, #f8f1e4); color: var(--rmd-ink, #111c44); font-size: 15px; line-height: 1.6; outline: none; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }",
-      "#researchMD .rmd-pubconsent-screen .rmd-ce-body:focus, .rmd-pubconsent-screen .rmd-ce-body:focus { border-color: var(--rmd-acc, #1b41bf); box-shadow: 0 0 0 2px var(--rmd-acc-soft, #e4e9f8); }",
+      "#researchMD .rmd-pubconsent-screen .rmd-ce-body:focus, #researchMD .rmd-pubconsent-screen .rmd-ce-body:focus-visible, .rmd-pubconsent-screen .rmd-ce-body:focus, .rmd-pubconsent-screen .rmd-ce-body:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink, #111c44) 30%, var(--rmd-line, #e5ddce)); }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body[data-empty=\"true\"]:before, .rmd-pubconsent-screen .rmd-ce-body[data-empty=\"true\"]:before { content: attr(data-placeholder); color: var(--rmd-mut, #5b607a); pointer-events: none; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body p, #researchMD .rmd-pubconsent-screen .rmd-consent-rich-view p, .rmd-pubconsent-screen .rmd-ce-body p, .rmd-pubconsent-screen .rmd-consent-rich-view p { margin: 0 0 8px; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body p:last-child, #researchMD .rmd-pubconsent-screen .rmd-consent-rich-view p:last-child, .rmd-pubconsent-screen .rmd-ce-body p:last-child, .rmd-pubconsent-screen .rmd-consent-rich-view p:last-child { margin-bottom: 0; }",
@@ -836,6 +837,10 @@
       "  #researchMD .rmd-pubconsent-screen .rmd-card-sub, .rmd-pubconsent-screen .rmd-card-sub { padding: 12px; }",
       "  #researchMD .rmd-pubconsent-screen .rmd-select, #researchMD .rmd-pubconsent-screen .rmd-input, .rmd-pubconsent-screen .rmd-select, .rmd-pubconsent-screen .rmd-input { max-width: 100%; }",
       "  #researchMD .rmd-pubconsent-screen .rmd-ce-box, .rmd-pubconsent-screen .rmd-ce-box { padding: 8px; }",
+      "  #researchMD .rmd-pubconsent-screen .rmd-ce-box:not(.is-focused) .rmd-ce-toolbar, .rmd-pubconsent-screen .rmd-ce-box:not(.is-focused) .rmd-ce-toolbar { display: none; }",
+      "  #researchMD .rmd-pubconsent-screen .rmd-ce-box.is-focused .rmd-ce-toolbar, .rmd-pubconsent-screen .rmd-ce-box.is-focused .rmd-ce-toolbar { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--rmd-kb-offset, 8px)); z-index: 65; display: flex; flex-wrap: nowrap; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 4px; padding: 6px 8px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 14px; background: var(--rmd-panel, #fffdf9); box-shadow: 0 8px 28px rgba(17, 28, 68, 0.18); }",
+      "  #researchMD .rmd-pubconsent-screen .rmd-ce-group, .rmd-pubconsent-screen .rmd-ce-group { flex: 0 0 auto; flex-wrap: nowrap; }",
+      "  #researchMD .rmd-pubconsent-screen .rmd-ce-btn, .rmd-pubconsent-screen .rmd-ce-btn { flex: 0 0 auto; }",
       "  #researchMD .rmd-pubconsent-screen .rmd-consent-preview, #researchMD .rmd-pubconsent-screen .rmd-consent-preview-local, .rmd-pubconsent-screen .rmd-consent-preview, .rmd-pubconsent-screen .rmd-consent-preview-local { max-height: none; overflow-y: visible; }",
       "  #researchMD .rmd-pubconsent-screen .rmd-ce-body, .rmd-pubconsent-screen .rmd-ce-body { max-height: none; overflow-y: visible; }",
       "}",
@@ -1273,10 +1278,51 @@
       else if (k === "z") { e.preventDefault(); execFormat(e.shiftKey ? "redo" : "undo"); }
       else if (k === "y") { e.preventDefault(); execFormat("redo"); }
     });
+    var blurTimer = null;
+    var tbEl = box.querySelector(".rmd-ce-toolbar");
+    function updateKbOffset() {
+      if (!tbEl) return;
+      try {
+        var vv = G.visualViewport;
+        if (vv && typeof G.innerHeight === "number") {
+          var kb = Math.round(G.innerHeight - (vv.offsetTop + vv.height));
+          /* On iOS without full soft keyboard, FormAssistant bar (~52px) sits at bottom edge. */
+          var gap = kb > 40 ? kb + 8 : 56;
+          tbEl.style.setProperty("--rmd-kb-offset", gap + "px");
+          return;
+        }
+      } catch (eVv) {}
+      tbEl.style.setProperty("--rmd-kb-offset", "56px");
+    }
+    function setFocused(on) {
+      if (blurTimer) { clearTimeout(blurTimer); blurTimer = null; }
+      if (on) {
+        updateKbOffset();
+        if (box.classList) box.classList.add("is-focused");
+        else if (String(box.className || "").indexOf("is-focused") < 0) box.className += " is-focused";
+      } else {
+        if (box.classList) box.classList.remove("is-focused");
+        else box.className = String(box.className || "").replace(/\bis-focused\b/g, "").replace(/\s+/g, " ").trim();
+      }
+    }
+    if (G.visualViewport && typeof G.visualViewport.addEventListener === "function") {
+      G.visualViewport.addEventListener("resize", updateKbOffset);
+      G.visualViewport.addEventListener("scroll", updateKbOffset);
+    }
+
     body.addEventListener("keyup", function () { saveSelection(); updateToolbarState(); });
     body.addEventListener("mouseup", function () { saveSelection(); updateToolbarState(); });
-    body.addEventListener("focus", function () { saveSelection(); updateToolbarState(); });
-    body.addEventListener("blur", function () { saveSelection(); });
+    body.addEventListener("focus", function () { setFocused(true); saveSelection(); updateToolbarState(); });
+    body.addEventListener("blur", function () {
+      saveSelection();
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(function () {
+        blurTimer = null;
+        if (!D.contains(box)) return;
+        if (D.activeElement && box.contains(D.activeElement)) return;
+        setFocused(false);
+      }, 180);
+    });
 
     body.addEventListener("paste", function (ev) {
       var clip = ev.clipboardData || G.clipboardData;
@@ -1432,7 +1478,7 @@
 
       h.push('<div class="rmd-consent-saved-view">');
       h.push('<div class="rmd-consent-saved-head">');
-      h.push("<h3>Consent Document (" + esc(sLangName) + ")</h3>");
+      h.push("<h3>Consent document (" + esc(sLangName) + ")</h3>");
       h.push('<div class="rmd-consent-saved-actions">');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
@@ -1457,7 +1503,7 @@
         h.push("</div>");
       } else {
         h.push('<div class="rmd-consent-selected-block" id="rmd-pubconsent-selected-block" lang="en" dir="ltr">');
-        h.push("<h4>English Version</h4>");
+        h.push("<h4>English version</h4>");
         h.push('<div class="rmd-consent-preview rmd-consent-rich-view" id="rmd_pubconsent_english_preview" lang="en" dir="ltr">' + engSavedHtml + "</div>");
         h.push("</div>");
       }
@@ -1482,7 +1528,7 @@
       h.push("<h4>Ask MaiK to draft consent</h4>");
       h.push('<p class="rmd-ai-cost" data-rmd-cost-task="publication_consent" data-rmd-cost-free="' + (pcIsFree ? "1" : "0") + '">' + esc(pcCostTxt) + '</p>');
       if (!pcIsFree && SMD.pricing && SMD.pricing.ensureLoaded) SMD.pricing.ensureLoaded();
-      h.push('<div><label class="rmd-pc-field-label" for="rmd-maik-lang">Language:</label>');
+      h.push('<div><label class="rmd-pc-field-label" for="rmd-maik-lang">Language</label>');
       h.push('<select id="rmd-maik-lang" class="rmd-select">' + langOptionsHtml(initLangCode) + "</select></div>");
 
       h.push('<div><label class="rmd-pc-check-label">');
@@ -1505,7 +1551,7 @@
       h.push("</div>");
 
       h.push('<div id="rmd-maik-english-container">');
-      h.push('<label class="rmd-pc-field-label" id="rmd-maik-english-label" for="rmd-maik-english">Consent Document:</label>');
+      h.push('<label class="rmd-pc-field-label" id="rmd-maik-english-label" for="rmd-maik-english">Consent document</label>');
       h.push('<div id="rmd-maik-english-host"></div>');
       h.push("</div>");
 
@@ -1515,7 +1561,7 @@
       // 2. Do-it-myself / Edit Section
       h.push('<div id="rmd-manual-consent-panel" class="rmd-card-sub"' + (editing ? "" : ' style="display:none;"') + ">");
       h.push("<h4>" + (editing ? "Edit consent document" : "Write consent document") + "</h4>");
-      h.push('<div><label class="rmd-pc-field-label" for="rmd-manual-lang">Language:</label>');
+      h.push('<div><label class="rmd-pc-field-label" for="rmd-manual-lang">Language</label>');
       h.push('<select id="rmd-manual-lang" class="rmd-select">' + langOptionsHtml(initLangCode) + "</select></div>");
 
       h.push('<div id="rmd-manual-local-container" style="display:none;">');
@@ -1699,7 +1745,7 @@
       } else {
         localContainer.style.display = "none";
         if (engLabel) {
-          engLabel.textContent = (prefix === "maik") ? "Consent Document:" : "English Consent Form:";
+          engLabel.textContent = (prefix === "maik") ? "Consent document" : "English consent form";
         }
       }
     }
@@ -1879,7 +1925,7 @@
             }
             if (statusEl) {
               var pcChg = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "* (*Conditions apply).")) : "";
+              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "*.")) : "";
               statusEl.innerHTML = '<span class="rmd-pc-status-info">Draft loaded below. Review or format it, then tap Save consent.' + esc(pcChgStr) + '</span>';
             }
           } else {
@@ -1966,6 +2012,7 @@
         var sCode = langCodeFor(sName);
         var textToCopy = (sCode !== "en" && sName !== "English" && saved.local) ? saved.local : (saved.english || "");
         var markCopied = function () {
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
           copyBtn.textContent = "Copied!";
           setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
         };

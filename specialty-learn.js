@@ -7,6 +7,9 @@
    validateLesson, nextLesson, finishLesson, learnDue) is in specialty-data.js. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var SP = G.SPECIALTY || (G.SPECIALTY = {});
   if (!SP.features) SP.features = {};
 
@@ -385,7 +388,7 @@
       // Each step rises in once (6 px, 200 ms); keyboard steps and reduced motion skip the rise.
       var art = G.document.getElementById("lnArt");
       if (!noAnim && art) { art.classList.add("sp-reveal", "pre"); G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { art.classList.remove("pre"); }); }); }
-      if (key === "see") { wireSee(l); fillSvgs(); }
+      if (key === "see") { wireSee(l); fillSvgs(); wireRedrawSee(l); }
       var ban = G.document.querySelector("#" + cfg.rootId + " .ln-banner img");
       if (ban) ban.addEventListener("error", function () { ban.parentNode.hidden = true; });
     }
@@ -478,11 +481,39 @@
         '<figure class="ln-fig"><div class="ln-pic' + (see.img ? "" : " diagram") + '" id="lnPic"' + style + ">" +
         '<button type="button" class="ln-pic-b" data-act="lnzoom" aria-label="' + s("enlarge", { x: plain(see.alt) }) + '"><img id="lnImg" src="' + esc(imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '"' +
         (sz ? ' width="' + sz.w + '" height="' + sz.h + '"' : "") + ' decoding="async"></button>' + hots + "</div>" +
-        "<figcaption>" + tx(see.caption) + (see.credit ? ' <span class="sp-credit" lang="en">' + esc(see.credit) + "</span>" : "") + "</figcaption></figure>" +
+        "<figcaption>" + tx(see.caption) + (see.credit ? attribLine({ cr: see.credit }) : "") + "</figcaption></figure>" +
         (hs.length ? '<p class="sp-small ln-tap" id="lnTap">' + s("tapPoints") + "</p>" : "") +
         '<ol class="ln-hotlist" id="lnHotList">' + hotList(l) + "</ol>" +
         (hs.length && hs.some(function (h, i) { return !W.hot[i]; }) ? '<button type="button" class="sp-btn sec ln-showall" data-act="lnshowall">' + s("showAll") + "</button>" : "") +
-        moreHtml(l);
+        moreHtml(l) +
+        (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()
+          ? '<div class="sp-redraw-slot" data-rf-key="lesson:' + esc(l.id) + '"></div>'
+          : "");
+    }
+    function wireRedrawSee(l) {
+      if (!l || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+      var slot = G.document.querySelector("#" + cfg.rootId + ' .sp-redraw-slot[data-rf-key="lesson:' + l.id + '"]');
+      if (!slot) return;
+      G.SMD_IMGLIB.redrawLinksFor(cfg.id, "lesson:" + l.id).then(function (figs) {
+        if (!slot.isConnected || !figs || !figs.length || !W.les || W.les.id !== l.id) return;
+        var html = '<h3 class="ln-moreh">' + s("more") + '</h3><div class="ln-more">' + figs.slice(0, 6).map(function (f) {
+          var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+          var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+          var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
+          var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+          var leg = f.c || f.t || "";
+          var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+            ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "sp-credit" })
+            : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+              (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+              '<span class="smd-rfig-cr sp-credit" lang="en">Credits: StewardMD Original</span></figcaption>');
+          return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
+            '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+            figCap + "</figure>";
+        }).join("") + "</div>";
+        slot.innerHTML = html;
+        if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.sp-redraw-img" });
+      });
     }
     /* ---------- More pictures: image-library items under the main one, each with its caption and credit ---------- */
     function moreHtml(l) {
@@ -505,12 +536,8 @@
     }
     // Credit as the licence asks: author, licence (linked), source link, "adapted" when changed; originals name the owner.
     function creditHtml(m) {
-      var c = D.mediaCredit(m), parts = [];
-      function a(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
-      if (c.by) parts.push(esc(c.by));
-      parts.push(c.licenceUrl ? a(c.licenceUrl, c.licence) : esc(c.licence));
-      if (c.source) parts.push(a(c.source, /commons\.wikimedia\.org/.test(c.source) ? "Wikimedia Commons" : "Source") + (c.adapted ? ", adapted" : ""));
-      return '<span class="sp-credit" lang="en">' + parts.join(" · ") + "</span>";
+      var c = D.mediaCredit(m);
+      return attribLine({ cr: c.by, li: c.licence + (c.adapted ? ", adapted" : ""), u: c.source });
     }
     function fillSvgs() {
       Array.prototype.forEach.call(G.document.querySelectorAll("#" + cfg.rootId + " .ln-anim[data-m]:empty"), function (el) {
@@ -581,7 +608,12 @@
       var l = W.les, mid = b && b.getAttribute && b.getAttribute("data-m"), m = mid && W.media && W.media[mid], r = root();
       var pic = G.document.getElementById("lnPic"), see, sz;
       if (!l || W.zoom) return;
-      if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
+      if (b && b.getAttribute && b.getAttribute("data-rf-src")) {
+        var im = b.querySelector("img");
+        var live = (im && (im.currentSrc || im.src)) || b.getAttribute("data-rf-src");
+        see = { img: true, alt: b.getAttribute("data-rf-alt") || "", caption: b.getAttribute("data-rf-cap") || "", legend: b.getAttribute("data-rf-leg") || "", isRedraw: true, src: live };
+        sz = { w: (im && im.naturalWidth) || 800, h: (im && im.naturalHeight) || 600 };
+      } else if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
       else {
         see = l.see;
         if (!pic || pic.classList.contains("err")) return;
@@ -592,11 +624,17 @@
       z.setAttribute("role", "dialog");
       z.setAttribute("aria-modal", "true");
       z.setAttribute("aria-label", D.t(STR.enlarged, L()));
+      var zCap = see.isRedraw
+        ? ((G.KBFigure && G.KBFigure.redrawCaptionHtml)
+            ? G.KBFigure.redrawCaptionHtml({ c: see.legend || see.caption }, { showTitle: false, captionClass: "sp-zcap", creditClass: "sp-credit" })
+            : ('<figcaption class="smd-rfig-cap sp-zcap"><span class="smd-rfig-leg">' + esc(see.legend || see.caption) + '</span><span class="smd-rfig-cr sp-credit">Credits: StewardMD Original</span></figcaption>'))
+        : ('<p class="sp-zcap">' + tx(see.caption) + "</p>");
       z.innerHTML = I.top(rawS("closeImg"), s("enlarged"), s("zoomHint"),
           '<button type="button" class="sp-icon" data-act="lnzin" aria-label="' + s("zoomIn") + '">' + (ico("plus") || "+") + "</button>" +
           '<button type="button" class="sp-icon" data-act="lnzfit" aria-label="' + s("fit") + '">' + (ico("target") || "=") + "</button>") +
-        '<div class="sp-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" decoding="async"></div>' +
-        '<p class="sp-zcap">' + tx(see.caption) + "</p>";
+        '<div class="sp-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" draggable="false" decoding="async"></div>' +
+        zCap;
+      z.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       Array.prototype.forEach.call(r.children, function (c) { c.inert = true; });
       r.appendChild(z);
       W.zoom = z; W.zoomFrom = b && b.nodeType === 1 ? b : null;

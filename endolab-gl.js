@@ -1,0 +1,873 @@
+/* endolab-gl.js - Endoscopy Lab: the 3D endoscopic view, drawn with WebGL 1. ES5, no libraries, no images.
+   window.ENDOLAB_GL = { supported(), create(canvas), buildScene(st, t, opts), wallAt(st, s, th, t) }.
+
+   How it works:
+   - The gut is a tube mesh rebuilt every frame from ENDOLAB_MODEL. Each ring sits at a fixed place along the route
+     (so the wall does not swim as the scope moves) and is placed with model.ringCentre and model.ringRadius, the same
+     numbers model.project uses for the tap test. A ring point at screen position (x, y) and depth z goes into the scene
+     at (x * z, -y * z, z), so the camera's perspective divide puts it back exactly where the 2D renderer and the tap
+     test expect it, and the shading still sees a real 3D surface.
+   - The wall is shaped in 3D: lengthwise oesophageal folds when the air is low, gastric rugae that flatten with air, the
+     angulus, radiating antral folds, a pylorus that opens and closes, circular folds in D2, the valves of Houston,
+     staggered haustral crescents, the triangular transverse colon and a domed caecal pole with the triradiate fold.
+   - It moves: an oesophageal peristaltic wave, aortic and left atrial pulsation, breathing at the diaphragmatic pinch,
+     antral waves towards the pylorus.
+   - Light comes from two light guides beside the lens and falls off with distance, so near wall is bright and the far
+     lumen goes dark. The surface is wet (sharp specular glints), with a red glow through the mucosa, procedural vessels,
+     areae gastricae, villi, the Z-line, lesions drawn on the wall in their own coordinates, polyps as raised shapes.
+   - Things that are not part of the wall (the bleeding jet, wash, bubbles, the frame, marks) are drawn on top by
+     ENDOLAB_RENDER.drawOverlay on a transparent 2D canvas.
+   Flag: localStorage smd_endolab3d = "0" or ?endolab3d=0 turns the 3D view off and the 2D drawing is used.
+   Real look (flag smd_endolab_real, default on; "0" or ?endolabreal=0 turns it off): the squamous and gastric lining
+   use real mucosa tiles (assets/endolab/, made from HyperKvasir photos, CC BY 4.0) in place of the drawn detail, and
+   the frame goes through a camera pass (glare bloom, slight softness, sensor grain) with exposure that lags like a
+   real video processor. Nothing moves on screen, so the tap test is unchanged. Until the tiles load, the drawn
+   look is used. */
+(function (G) {
+  "use strict";
+  var M = G.ENDOLAB_MODEL;
+  var TAU = Math.PI * 2;
+  var NEAR = 0.3, FAR = 12, STEP = 0.12, NSEG = 64;
+  var FLOATS = 18;              // pos3 nrm3 wall4 col4 mat4
+  var MAXV = 20000, MAXI = 120000;
+  var NDEC = 10;
+  var REAL = realOn();          // read once at load, like the 3D flag
+
+  /* ---------- small maths ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function gauss(x, w) { return Math.exp(-(x * x) / (w * w)); }
+  function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function clockRad(h) { return (h % 12) / 12 * TAU; }
+  function angGap(a, b) { var d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }
+  function angMask(th, a, half) { var d = Math.abs(angGap(th, a)) / half; return d >= 1 ? 0 : 0.5 + 0.5 * Math.cos(d * Math.PI); }
+  function clockMask(th, clock, halfHours) { return angMask(th, clockRad(clock), halfHours / 12 * TAU); }
+  function beat(t) { var p = Math.sin(TAU * 1.2 * t); return p > 0 ? p * p * p * p : 0; }
+  function breath(t) { return Math.sin(TAU * t / 4.5); }
+
+  function enabled() {
+    try {
+      var q = (G.location.search.match(/[?&]endolab3d=([^&]+)/) || [])[1];
+      if (q != null) return q === "1" || q === "on" || q === "true";
+      return G.localStorage.getItem("smd_endolab3d") !== "0";
+    } catch (e) { return true; }
+  }
+
+  /* Tissue zones: 0 squamous (pharynx, oesophagus), 1 gastric, 2 duodenal, 3 colonic, 4 raised lesion, 5 scope shaft,
+     6 clot, 7 papilla or valve lip. The shader blends neighbouring zones, so a ring between two zones mixes them. */
+  function zoneAt(rt, s) {
+    if (rt.id === "colon") return 3;
+    if (s < 39.15) return 0;
+    var seg = M.segAt(rt, s);
+    return seg.pal === "duodenum" ? 2 : 1;
+  }
+  function palAt(rt, s) {
+    if (rt.id === "ogd" && s >= 39.15 && s < 41) return M.PAL.stomach;
+    return M.PAL[M.segAt(rt, s).pal];
+  }
+
+  /* ---------- the wall's shape ----------
+     wallAt returns a radius multiplier m (1 = the model's ring radius) and crest (0 to 1, how much of a fold this is)
+     at s cm along the route and patient-frame angle th (radians, 0 at 12 o'clock, clockwise), at time t seconds. */
+  var WO = { m: 1, crest: 0 };
+  function wallAt(st, s, th, t, out) {
+    out = out || WO;
+    var rt = M.ROUTES[st.routeId], seg = M.segAt(rt, s), air = clamp(st.air, 0, 1);
+    var m = 1, crest = 0, k, d, mask;
+    if (seg.shape === "tri") m *= 1 + 0.13 * Math.cos(3 * th + 0.4);
+    else if (seg.shape === "slit") m *= 1 + 0.35 * Math.cos(2 * th);
+    else m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
+    if (rt.id === "ogd") {
+      if (s > 18.5 && s < 39.3) {
+        // A collapsed oesophagus lies in lengthwise folds; air smooths them out.
+        var col = clamp((0.8 - air) / 0.5, 0, 1);
+        if (col > 0 && REAL) {
+          // Real look: folds of uneven height and spacing, and the collapsed lumen flattened front to back into a slit.
+          k = Math.pow(0.5 + 0.5 * Math.cos(6 * th + 1.1 * Math.sin(2 * th + 1.3) + 0.6 * Math.sin(s * 0.8)), 3) * (0.55 + 0.45 * Math.sin(3 * th + s * 0.35 + 2.1));
+          var slit = Math.pow(Math.cos(th - 0.35), 2) * smooth((s - st.s - 0.9) / 2.2);   // not on the nearest rings, which must fill the view
+          m *= (1 - 0.17 * col * k) * (1 - 0.2 * col * slit); crest = Math.max(crest, col * k);
+        } else if (col > 0) { k = Math.pow(0.5 + 0.5 * Math.cos(7 * th + 0.6 * Math.sin(s * 0.8)), 3); m *= 1 - 0.16 * col * k; crest = Math.max(crest, col * k); }
+        // Primary peristalsis: a ring of contraction runs down every 9 seconds.
+        var ph = (t % 9) / 4;
+        if (ph < 1) { k = gauss(s - (19 + ph * 20.5), 1.1) * (1 - 0.55 * air); m *= 1 - 0.34 * k; crest = Math.max(crest, k); }
+        // The aorta presses on the left wall at about 25 cm and the left atrium on the front wall at about 32 cm.
+        m *= 1 - 0.075 * gauss(s - 25, 1.4) * clockMask(th, 9.5, 2) * (0.35 + 0.65 * beat(t));
+        m *= 1 - 0.055 * gauss(s - 32, 1.2) * clockMask(th, 12, 2.5) * (0.4 + 0.6 * beat(t - 0.12));
+      }
+      // Real look: the lower oesophageal sphincter keeps the junction closed into a rosette of about five folds that
+      // meet in the middle (grooves between them stay a little open); air opens it. Off on the nearest rings.
+      if (REAL) {
+        var les = gauss(s - 40.0, 0.8) * (1 - 0.2 * air) * smooth((s - st.s - 0.8) / 1.5);
+        if (les > 0.001) { var fr = Math.pow(0.5 + 0.5 * Math.cos(5 * th + 0.8 * Math.sin(3 * th + 0.7)), 2); m *= 1 - les * (0.72 + 0.24 * fr); crest = Math.max(crest, les * fr); }
+      }
+      // Diaphragmatic pinch, moving with breathing.
+      k = gauss(s - 40.5, 0.45); if (k > 0.001) { m *= 1 - 0.3 * k * (0.72 + 0.28 * breath(t)); crest = Math.max(crest, k * 0.6); }
+      if (s > 41 && s < 55.5) {
+        // Rugae: wavy ridges along the greater curve, flatter as the stomach fills with air.
+        var rh = 0.15 * clamp(1.35 - air, 0.25, 1);
+        var ridge = Math.pow(0.5 + 0.5 * Math.cos(22 * th + 0.9 * Math.sin(s * 1.1) + 0.3 * Math.sin(s * 2.9)), 4);
+        mask = clockMask(th, 6, 3.8) * smooth((s - 41.3) / 1.6) * smooth((54.8 - s) / 2.2);
+        m *= 1 - rh * ridge * mask; crest = Math.max(crest, ridge * mask);
+        // Angulus: the arch of the lesser curve between body and antrum.
+        k = gauss(s - 53, 0.55) * clockMask(th, 12, 3.6);
+        m *= 1 - 0.4 * k; crest = Math.max(crest, k);
+      }
+      if (s > 54 && s < 61.6) {
+        // Antral waves run towards the pylorus; radiating folds converge on it.
+        var ap = (t % 7) / 2.6;
+        if (ap < 1) { k = gauss(s - (54.5 + ap * 6.6), 0.9); m *= 1 - 0.26 * k; crest = Math.max(crest, k * 0.8); }
+        if (s > 58.6) { k = Math.pow(0.5 + 0.5 * Math.cos(8 * th + 0.2), 6) * smooth((s - 58.6) / 1.6); m *= 1 - 0.13 * k; crest = Math.max(crest, k); }
+      }
+      if (s > 60.4 && s < 63.2) {
+        // The pylorus opens as each antral wave arrives, then closes.
+        var open = 0.5 + 0.5 * (0.5 + 0.5 * Math.cos(TAU * ((t % 7) / 7 - 0.42)));
+        m *= lerp(1, open, gauss(s - 61.75, 0.6));
+      }
+      if (s > 66.2) {
+        // Circular folds of the duodenum, each round most of the wall, offset from the next.
+        var fp = (s - 66) / 1.4, fk = Math.round(fp);
+        d = (fp - fk) * 1.4;
+        mask = smooth((0.5 + 0.5 * Math.cos(angGap(th, hash(fk + 7) * TAU)) - 0.12) / 0.25);
+        k = gauss(d, 0.17) * mask; m *= 1 - 0.15 * k; crest = Math.max(crest, k);
+      }
+    } else {
+      if (seg.id === "rectum") {
+        // Valves of Houston: three half-moon shelves on alternating sides.
+        var vs = [[5, 3], [8, 9], [11, 3]];
+        for (var i = 0; i < 3; i++) { k = gauss(s - vs[i][0], 0.38) * clockMask(th, vs[i][1], 4.6); m *= 1 - 0.32 * k; crest = Math.max(crest, k); }
+      } else if (seg.foldKind === "haustra") {
+        // Haustral folds: three crescents per round, staggered along the bowel; in the transverse colon they line
+        // the three flat sides of the triangle.
+        var fh = 0.3 * (1.25 - 0.5 * air);
+        for (var j = 0; j < 3; j++) {
+          var hp = (s - seg.from) / seg.folds - j / 3, hk = Math.round(hp);
+          d = (hp - hk) * seg.folds;
+          var a0 = seg.shape === "tri" ? 0.914 + j * TAU / 3 : j * TAU / 3 + hash(hk * 3 + j + seg.from) * 0.9;
+          k = gauss(d, 0.3) * angMask(th, a0, 1.45);
+          m *= 1 - fh * k; crest = Math.max(crest, k);
+        }
+      }
+      if (s > 89.5) {
+        // The caecal pole: the bowel ends in a dome; the triradiate fold rises on it.
+        var u = clamp((s - 89.5) / 2.5, 0, 1);
+        m *= Math.sqrt(Math.max(0, 1 - u * u));
+        k = Math.pow(0.5 + 0.5 * Math.cos(3 * (th - 0.3)), 10) * smooth((u - 0.15) / 0.3) * (1 - smooth((u - 0.85) / 0.15));
+        m *= 1 - 0.14 * k; crest = Math.max(crest, k);
+      }
+    }
+    out.m = m; out.crest = crest;
+    return out;
+  }
+
+  /* Screen point (model units, as model.project) of the shaped wall at s, th. */
+  function wallScreen(st, s, th, t, sway) {
+    var z = s - st.s, c = M.ringCentre(st, z), r = M.ringRadius(st, z, s);
+    var w = wallAt(st, s, th, t), a = th + st.torque;
+    var sy = sway * Math.min(1, z / 3);
+    return { x: c.x + Math.sin(a) * r * w.m, y: c.y + sy - Math.cos(a) * r * w.m, z: z, cx: c.x, cy: c.y + sy, r: r, m: w.m, crest: w.crest };
+  }
+
+  /* ---------- mesh building ---------- */
+  function Buf() { this.v = new Float32Array(MAXV * FLOATS); this.i = new Uint16Array(MAXI); this.nv = 0; this.ni = 0; }
+  Buf.prototype.reset = function () { this.nv = 0; this.ni = 0; };
+  Buf.prototype.vert = function (px, py, pz, nx, ny, nz, w0, w1, w2, w3, c0, c1, c2, c3, m0, m1, m2, m3) {
+    if (this.nv >= MAXV) return -1;
+    var o = this.nv * FLOATS, v = this.v;
+    v[o] = px; v[o + 1] = py; v[o + 2] = pz; v[o + 3] = nx; v[o + 4] = ny; v[o + 5] = nz;
+    v[o + 6] = w0; v[o + 7] = w1; v[o + 8] = w2; v[o + 9] = w3;
+    v[o + 10] = c0; v[o + 11] = c1; v[o + 12] = c2; v[o + 13] = c3;
+    v[o + 14] = m0; v[o + 15] = m1; v[o + 16] = m2; v[o + 17] = m3;
+    return this.nv++;
+  };
+  Buf.prototype.tri = function (a, b, c) { if (this.ni + 3 > MAXI || a < 0 || b < 0 || c < 0) return; var i = this.i; i[this.ni++] = a; i[this.ni++] = b; i[this.ni++] = c; };
+  // Grid of (rows x cols) vertices from base, quads joined.
+  Buf.prototype.grid = function (base, rows, cols) {
+    for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {
+      var a = base + r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      this.tri(a, d, b); this.tri(b, d, e);
+    }
+  };
+  // Recompute normals of a grid from its positions, facing towards ref (a function giving the inside point).
+  Buf.prototype.gridNormals = function (base, rows, cols, inward) {
+    var v = this.v;
+    function P(r, c) { return (base + r * cols + c) * FLOATS; }
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var r0 = Math.max(0, r - 1), r1 = Math.min(rows - 1, r + 1);
+      var c0 = c - 1, c1 = c + 1;
+      if (c0 < 0) c0 = inward.wrap ? cols - 2 : 0;
+      if (c1 > cols - 1) c1 = inward.wrap ? 1 : cols - 1;
+      var a = P(r1, c), b = P(r0, c), e = P(r, c1), f = P(r, c0), o = P(r, c);
+      var ux = v[a] - v[b], uy = v[a + 1] - v[b + 1], uz = v[a + 2] - v[b + 2];
+      var wx = v[e] - v[f], wy = v[e + 1] - v[f + 1], wz = v[e + 2] - v[f + 2];
+      var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      var l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      if (l < 1e-9) { nx = -v[o]; ny = -v[o + 1]; nz = -v[o + 2]; l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; }
+      nx /= l; ny /= l; nz /= l;
+      var ix = inward.x(r, c) - v[o], iy = inward.y(r, c) - v[o + 1], iz = inward.z(r, c) - v[o + 2];
+      if (nx * ix + ny * iy + nz * iz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      v[o + 3] = nx; v[o + 4] = ny; v[o + 5] = nz;
+    }
+  };
+
+  /* Ellipsoid (or a cylinder when cyl) in a local frame at origin o with axes tS (along the bowel), b (across) and n
+     (into the lumen). sx, sy, sz are the half-sizes; lift moves the centre along n. Object coordinates go to the
+     shader as wall coordinates so the surface pattern stays still. */
+  function ellipsoid(B, o, tS, b, n, sx, sy, sz, lift, zone, col, seed, cyl) {
+    var NL = cyl ? 2 : 9, NA = 18, base = B.nv;
+    for (var i = 0; i <= NL; i++) {
+      var ph = cyl ? i / NL : i / NL * Math.PI;   // from the top (into the lumen) to the bottom
+      var cz = cyl ? 1 - 2 * ph : Math.cos(ph), sr = cyl ? 1 : Math.sin(ph);
+      for (var j = 0; j <= NA; j++) {
+        var a = j / NA * TAU, lx = Math.cos(a) * sr, ly = Math.sin(a) * sr, lz = cz;
+        var px = o[0] + tS[0] * lx * sx + b[0] * ly * sy + n[0] * (lz * sz + lift);
+        var py = o[1] + tS[1] * lx * sx + b[1] * ly * sy + n[1] * (lz * sz + lift);
+        var pz = o[2] + tS[2] * lx * sx + b[2] * ly * sy + n[2] * (lz * sz + lift);
+        var gx = lx / sx, gy = ly / sy, gz = cyl ? 0 : lz / sz;
+        var nx = tS[0] * gx + b[0] * gy + n[0] * gz, ny = tS[1] * gx + b[1] * gy + n[1] * gz, nz = tS[2] * gx + b[2] * gy + n[2] * gz;
+        var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        B.vert(px, py, pz, nx / l, ny / l, nz / l, lx * 3 + seed, ly * 3, lz * 3, 1, col[0], col[1], col[2], 0, 0, 0, zone, Math.max(sx, sy));
+      }
+    }
+    for (var r = 0; r < NL; r++) for (var c = 0; c < NA; c++) {
+      var q = base + r * (NA + 1) + c, q2 = q + NA + 1;
+      B.tri(q, q + 1, q2); B.tri(q + 1, q2 + 1, q2);
+    }
+  }
+
+  /* A frame on the wall at s, th: origin, along-bowel tangent, across, and inward normal, in scene units. */
+  function wallFrame(st, s, th, t, sway) {
+    var p = wallScreen(st, s, th, t, sway), q = wallScreen(st, s + 0.06, th, t, sway);
+    var o = [p.x * p.z, -p.y * p.z, p.z], o2 = [q.x * q.z, -q.y * q.z, q.z];
+    var cIn = [p.cx * p.z, -p.cy * p.z, p.z];
+    var n = norm([cIn[0] - o[0], cIn[1] - o[1], cIn[2] - o[2]]);
+    var tS = norm([o2[0] - o[0], o2[1] - o[1], o2[2] - o[2]]);
+    var b = norm(cross(n, tS)); tS = norm(cross(b, n));
+    return { o: o, n: n, tS: tS, b: b, p: p, worldPerScreen: p.z };
+  }
+  function norm(a) { var l = Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+
+  function shown(st, f, force) {
+    if (force) return true;
+    if (M.findingVisible(st, f)) return true;
+    var z = f.at - st.s;
+    return !f.hidden && !st.retro && z > 0.6 && z < 9;
+  }
+
+  var FORREST = { Ia: 0, Ib: 1, IIa: 2, IIb: 3, IIc: 4, III: 5 };
+  var FLAT = { IIa: 1, IIb: 2, IIc: 3 };
+
+  /* Everything in the scene for this frame. Pure (no GL): returns the vertex and index buffers and the wall decals. */
+  function buildScene(st, t, opts, B) {
+    opts = opts || {}; B = B || new Buf(); B.reset();
+    var dec = [];
+    if (st.retro) buildRetro(st, t, B);
+    else buildTube(st, t, opts, B, dec);
+    return { buf: B, decals: dec, retro: !!st.retro };
+  }
+
+  function buildTube(st, t, opts, B, dec) {
+    var rt = M.ROUTES[st.routeId], end = M.routeEnd(rt);
+    var sway = 0.012 * breath(t);
+    var s0 = Math.ceil((st.s + NEAR) / STEP) * STEP, s1 = Math.min(st.s + FAR, end);
+    var rings = [];
+    // A ring just ahead of the tip, so a collapsed lumen still fills the whole view with wall (no black corners).
+    if (s0 - st.s > 0.13) rings.push(st.s + 0.12);
+    for (var s = s0; s < s1 - 1e-6; s += STEP) rings.push(s);
+    rings.push(s1);
+    if (rings.length < 2) return;
+    var cols = NSEG + 1, base = B.nv, centres = [];
+    for (var ri = 0; ri < rings.length; ri++) {
+      var sa = rings[ri], z = sa - st.s, c = M.ringCentre(st, z), r = M.ringRadius(st, z, sa);
+      var cy = c.y + sway * Math.min(1, z / 3);
+      var pal = palAt(rt, sa), zone = zoneAt(rt, sa), rn = M.radiusAt(rt, sa);
+      var obs = M.obscured(st, sa);
+      var vstr = zone === 0 ? 0.55 : (zone === 1 ? 0.3 : (zone === 2 ? 0.12 : 0.9));
+      if (rt.id === "ogd" && sa < 18) vstr = 0.6;
+      centres.push([c.x * z, -cy * z, z]);
+      for (var j = 0; j < cols; j++) {
+        var th = j / NSEG * TAU, w = wallAt(st, sa, th, t), a = th + st.torque, rr = r * w.m;
+        var sx = c.x + Math.sin(a) * rr, sy = cy - Math.cos(a) * rr;
+        B.vert(sx * z, -sy * z, z, 0, 0, 1, sa, th, rn, 0,
+          pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, vstr,
+          w.crest, obs, zone, rr * z);
+      }
+    }
+    var rows = rings.length;
+    B.gridNormals(base, rows, cols, {
+      wrap: true,
+      x: function (r) { return centres[r][0]; }, y: function (r) { return centres[r][1]; }, z: function (r) { return centres[r][2]; }
+    });
+    B.grid(base, rows, cols);
+
+    // Findings: raised ones as shapes, flat ones as wall decals.
+    for (var i = 0; i < st.findings.length; i++) {
+      var f = st.findings[i];
+      if (!shown(st, f, opts.force)) continue;
+      if (f.at < st.s + NEAR || f.at > s1) continue;
+      var th0 = clockRad(f.clock);
+      if (f.kind === "esoph") { esophDecals(st, f, dec); continue; }
+      var fr = wallFrame(st, f.at, th0, t, sway);
+      var lift = f.kind === "esoph" ? 1 : 0.96;
+      var pp = M.project(st, f.at, f.clock, lift);
+      if (!pp) continue;
+      var rw = M.findingRadius(st, f, pp) * fr.worldPerScreen;   // lesion radius in scene units
+      var dim = M.obscured(st, f.at);
+      if (f.kind === "polyp") {
+        if (FLAT[f.cls]) { dec.push({ s: f.at, th: th0, hl: rw * 1.05, hw: rw * 1.05, kind: 3, cls: FLAT[f.cls], seed: f.at, x: dim }); continue; }
+        // Polyp tissue: the colour of the mucosa around it, a little redder; a low skirt blends its base into the wall.
+        var mp = palAt(rt, f.at).base, seed = f.at * 7.3;
+        var pc = [mp[0] / 255 * 0.98, mp[1] / 255 * 0.78, mp[2] / 255 * 0.76], skin = [mp[0] / 255, mp[1] / 255 * 0.9, mp[2] / 255 * 0.88];
+        if (f.cls === "Is") {
+          ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 1.35, rw * 1.3, rw * 0.32, -rw * 0.12, 4, skin, seed + 1);
+          ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw, rw * 0.95, rw * 0.72, rw * 0.12, 4, pc, seed);
+        } else {
+          var stalk = f.cls === "Ip" ? rw * 1.4 : rw * 0.5, sr = f.cls === "Ip" ? rw * 0.34 : rw * 0.55;
+          ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, sr * 1.8, sr * 1.8, sr * 0.5, -sr * 0.22, 4, skin, seed + 5);
+          ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, sr, sr, stalk / 2, stalk / 2 - rw * 0.05, 4, skin, seed + 3, true);
+          ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 0.9, rw * 0.86, rw * 0.78, stalk + rw * 0.55, 4, pc, seed);
+        }
+        if (dim > 0.05) dec.push({ s: f.at, th: th0, hl: rw * 1.6, hw: rw * 1.6, kind: 6, cls: 0, seed: f.at, x: dim });
+      } else if (f.kind === "ulcer") {
+        var fc = FORREST[f.cls] != null ? FORREST[f.cls] : 5;
+        dec.push({ s: f.at, th: th0, hl: rw * 1.25, hw: rw * 1.25, kind: 2, cls: fc, seed: f.at, x: 0 });
+        if (f.cls === "IIb") ellipsoid(B, fr.o, fr.tS, fr.b, fr.n, rw * 0.55, rw * 0.48, rw * 0.32, rw * 0.05, 6, [0.32, 0.03, 0.04], f.at);
+      }
+    }
+    // Landmarks that stand off the wall.
+    if (rt.id === "ogd") {
+      if (70.6 > st.s + NEAR && 70.6 < s1) {
+        var pf = wallFrame(st, 70.6, clockRad(9), t, sway), pr = 0.35 * M.ringRadius(st, pf.p.z, 70.6) * pf.p.z / M.radiusAt(rt, 70.6) * 0.6;
+        ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 1.1, pr, pr * 0.7, 0, 7, [0.93, 0.68, 0.55], 3.3);
+        // The hooding fold above it and the longitudinal fold below it.
+        ellipsoid(B, pf.o, pf.tS, pf.b, pf.n, pr * 2.6, pr * 0.5, pr * 0.32, 0, 2, [0.88, 0.6, 0.42], 4.4);
+      }
+      var bloodA = 0.6 * (st.bloodLake || 0);
+      if (st.s < 58) dec.push({ s: 48, th: clockRad(6), hl: 5.2, hw: 1.6 / 12 * TAU, kind: 5, cls: 0, seed: 1, x: 0.5 });
+      if (bloodA > 0.02) dec.push({ s: 55, th: clockRad(6), hl: 9.5, hw: 1.3 / 12 * TAU, kind: 5, cls: 1, seed: 2, x: bloodA });
+    } else {
+      if (88.6 > st.s + NEAR && 88.6 < s1) {
+        var vf = wallFrame(st, 88.6, clockRad(9), t, sway), vr = 0.45 * M.ringRadius(st, vf.p.z, 88.6) * vf.p.z / M.radiusAt(rt, 88.6);
+        ellipsoid(B, vf.o, vf.tS, vf.b, vf.n, vr * 0.9, vr * 0.45, vr * 0.3, 0, 7, [0.94, 0.78, 0.56], 5.5);
+        ellipsoid(B, vf.o, vf.tS, vf.b, vf.n, vr * 0.95, vr * 0.18, vr * 0.12, vr * 0.12, 7, [0.6, 0.32, 0.22], 6.1);
+      }
+      // Appendiceal orifice: a crescent slit high on the pole.
+      dec.push({ s: 91.8, th: clockRad(3), hl: 0.32, hw: 0.42, kind: 4, cls: 0, seed: 9, x: 0 });
+    }
+    // Keep only what fits the shader.
+    if (dec.length > NDEC) dec.length = NDEC;
+  }
+
+  /* Los Angeles erosions as streaks running up from the Z-line, in the same places as the 2D drawing. */
+  function esophDecals(st, f, dec) {
+    var g = f.cls, streaks;
+    if (g === "A") streaks = [{ c: 0, w: 0.22, l: 0.45 }, { c: 4.5, w: 0.18, l: 0.35 }];
+    else if (g === "B") streaks = [{ c: 0, w: 0.3, l: 1.3 }, { c: 5, w: 0.22, l: 0.9 }];
+    else if (g === "C") streaks = [{ c: 0, w: 1.6, l: 1.6 }, { c: 4.5, w: 0.5, l: 1.2 }, { c: 8, w: 0.35, l: 0.8 }];
+    else streaks = [{ c: 0, w: 5, l: 2 }];
+    var top = 38.9;
+    for (var i = 0; i < streaks.length; i++) {
+      var sk = streaks[i];
+      dec.push({ s: top - sk.l / 2, th: clockRad(f.clock + sk.c), hl: sk.l / 2 + 0.12, hw: sk.w / 12 * TAU * 1.6, kind: 1, cls: 0, seed: i + f.clock, x: 0 });
+    }
+  }
+
+  /* Retroflexion: looking back up at the cardia from the gastric body, with the scope's own shaft running into it. */
+  function buildRetro(st, t, B) {
+    var near = clamp((st.s - 41) / 13, 0, 1), air = clamp(st.air, 0, 1);
+    var cr = 0.32 - near * 0.1, ca = st.torque;            // cardia size and twist
+    // Cardia centre on screen: (0, -0.25) turned by the twist.
+    var ccx = Math.sin(ca) * 0.25, ccy = -Math.cos(ca) * 0.25;
+    var RO = 26, CO = NSEG + 1, base = B.nv, pal = M.PAL.stomach;
+    var rug = 0.12 * clamp(1.35 - air, 0.25, 1);
+    for (var i = 0; i < RO; i++) {
+      var rho = 1.25 * i / (RO - 1);
+      for (var j = 0; j < CO; j++) {
+        var th = j / NSEG * TAU;
+        var sx = Math.sin(th) * rho, sy = -Math.cos(th) * rho;
+        var dx = sx - ccx, dy = sy - ccy, dc = Math.sqrt(dx * dx + dy * dy);
+        // A bowl: far in the middle, near at the edge; the cardia stands up as a rosette round the shaft.
+        var z = 2.0 + 1.4 * (1 - Math.min(1, rho * rho)) * (1.1 - 0.3 * near);
+        var ang = Math.atan2(dx, -dy) - ca;
+        var fold = Math.pow(0.5 + 0.5 * Math.cos(9 * ang + 2 * dc), 4) * smooth((dc - cr * 0.9) / 0.35) * (1 - smooth((dc - 0.9) / 0.4));
+        z -= rug * 3 * fold;
+        // The cardia: a ring of mucosa standing up round the shaft, gathered into small folds.
+        var ros = gauss(dc - cr * 0.95, cr * 0.4) * (0.75 + 0.25 * Math.cos(11 * ang));
+        z -= 0.45 * ros;
+        z *= 1 + 0.01 * breath(t);
+        B.vert(sx * z, -sy * z, z, 0, 0, 1, 41 + dc * 4, ang, 2.1, 0,
+          pal.base[0] / 255, pal.base[1] / 255, pal.base[2] / 255, 0.3, Math.max(fold, ros), 0, 1, z * 0.3);
+      }
+    }
+    B.gridNormals(base, RO, CO, { wrap: true, x: function () { return 0; }, y: function () { return 0; }, z: function () { return 0; } });
+    B.grid(base, RO, CO);
+    // The shaft: from the cardia towards the bottom edge, coming nearer.
+    var p0 = [ccx * 2.4, -ccy * 2.4, 2.4];
+    var bx = Math.sin(ca) * -1.25, by = -Math.cos(ca) * -1.25;   // screen point beyond the opposite edge
+    var p1 = [bx * 0.55, -by * 0.55, 0.55];
+    var ax = norm([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
+    var up = Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    var u = norm(cross(ax, up)), v = norm(cross(ax, u));
+    var L = Math.sqrt(Math.pow(p1[0] - p0[0], 2) + Math.pow(p1[1] - p0[1], 2) + Math.pow(p1[2] - p0[2], 2));
+    var NS = 14, NA = 20, sb = B.nv, rad0 = cr * 2.4 * 0.42, rad1 = rad0 * 0.62;
+    for (var a = 0; a <= NS; a++) {
+      var tt = a / NS, rr = lerp(rad0, rad1, tt);
+      for (var b = 0; b <= NA; b++) {
+        var an = b / NA * TAU, cs = Math.cos(an), sn = Math.sin(an);
+        var px = p0[0] + ax[0] * L * tt + (u[0] * cs + v[0] * sn) * rr;
+        var py = p0[1] + ax[1] * L * tt + (u[1] * cs + v[1] * sn) * rr;
+        var pz = p0[2] + ax[2] * L * tt + (u[2] * cs + v[2] * sn) * rr;
+        B.vert(px, py, pz, -(u[0] * cs + v[0] * sn), -(u[1] * cs + v[1] * sn), -(u[2] * cs + v[2] * sn),
+          tt * L * 3, an, 0, 1, 0.08, 0.09, 0.1, 0, 0, 0, 5, rr);
+      }
+    }
+    // Outward normals: the shaft is seen from outside.
+    for (var q = sb; q < B.nv; q++) { var o = q * FLOATS; B.v[o + 3] = -B.v[o + 3]; B.v[o + 4] = -B.v[o + 4]; B.v[o + 5] = -B.v[o + 5]; }
+    B.grid(sb, NS + 1, NA + 1);
+  }
+
+  /* Automatic exposure, as an endoscope processor does: a wide stomach seen from its middle is lit up more than a
+     narrow oesophagus with the wall close to the lens. */
+  function exposure(st) {
+    if (st.retro) return 1.25;
+    var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
+    var rw = M.ringRadius(st, z, s) * z;
+    return 1.15 * clamp(Math.pow(rw / 0.85, 1.4), 0.6, 3.2);
+  }
+
+  /* ---------- shaders ---------- */
+  var VS = [
+    "attribute vec3 aPos; attribute vec3 aNrm; attribute vec4 aWall; attribute vec4 aCol; attribute vec4 aMat;",
+    "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat;",
+    "void main(){",
+    "  vPos=aPos; vNrm=aNrm; vWall=aWall; vCol=aCol; vMat=aMat;",
+    "  float n=0.05, f=60.0;",
+    "  gl_Position=vec4(aPos.x*0.97, aPos.y*0.97, aPos.z*(f+n)/(f-n)-2.0*f*n/(f-n), aPos.z);",
+    "}"
+  ].join("\n");
+
+  var FS = [
+    "#extension GL_OES_standard_derivatives : enable",
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH",
+    "precision highp float;",
+    "#else",
+    "precision mediump float;",
+    "#endif",
+    "#define NDEC " + NDEC,
+    "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat;",
+    "uniform float uContact, uZline, uFar, uExp;",
+    "uniform vec3 uSq, uGa;",
+    "uniform vec3 uL0, uL1;",
+    "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
+    // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
+    "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb;",
+    "#define PI 3.14159265\n#define TAU 6.2831853\n",
+    "float h3(vec3 p){ p=fract(p*0.3183099+vec3(0.71,0.113,0.419)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
+    "float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);",
+    "  return mix(mix(mix(h3(i),h3(i+vec3(1.,0.,0.)),f.x),mix(h3(i+vec3(0.,1.,0.)),h3(i+vec3(1.,1.,0.)),f.x),f.y),",
+    "             mix(mix(h3(i+vec3(0.,0.,1.)),h3(i+vec3(1.,0.,1.)),f.x),mix(h3(i+vec3(0.,1.,1.)),h3(i+vec3(1.,1.,1.)),f.x),f.y),f.z); }",
+    "float fbm(vec3 p){ return 0.5*vn(p)+0.25*vn(p*2.03+3.1)+0.125*vn(p*4.01+7.7)+0.0625*vn(p*8.05+1.3); }",
+    // Thin dark lines where a warped noise crosses one half: a vessel network.
+    "float vessel(vec3 p, float w){ vec3 q=p+0.55*vec3(vn(p*0.7+5.2),vn(p*0.7+1.7),vn(p*0.7+9.4)); float v=vn(q); float m=smoothstep(0.42,0.62,vn(p*0.45+13.1)); return (1.0-smoothstep(0.0,w,abs(v-0.5)))*m; }",
+    // Fade a pattern of frequency f out where it would be smaller than a pixel (no shimmer at a distance).
+    "float fadeF(float lod, float f){ return 1.0-smoothstep(0.25,0.7,lod*f); }",
+    "void main(){",
+    "  float s=vWall.x, th=vWall.y, rn=vWall.z; bool obj=vWall.w>0.5;",
+    "  vec3 p= obj ? vWall.xyz : vec3(s*1.0, cos(th)*rn*1.3, sin(th)*rn*1.3);",
+    "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
+    "  float hs= obj ? vMat.w/3.0 : 1.0;",
+    "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
+    "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0));",
+    "  vec3 alb=vCol.rgb;",
+    "  float vstr=vCol.a;",
+    // Tiles repeat a whole number of times round the tube, so there is no seam where th wraps. Sampled outside any
+    // branch so the mip level stays right.
+    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*1.1, th*(7.0/TAU));",
+    "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
+    // Palisade capillaries run along the tube in the last few cm above the Z-line (the tile's vertical = along s).
+    "  vec3 tPal=texture2D(uPal,vec2(th*(8.0/TAU), s*0.7)).rgb; float wPal= uZline>0.0 ? (1.0-smoothstep(0.3,4.5,uZline-s))*step(s,uZline+0.3) : 0.0;",
+    "  tSq=mix(tSq,tPal,wPal*0.85);",
+    // Large-scale variation that never repeats: paler and pinker patches of real lining.
+    "  float mac=fbm(vec3(s*0.45,cos(th)*0.9,sin(th)*0.9)+3.7);",
+    "  tSq=mix(tSq*vec3(0.93,0.86,0.88),min(tSq*vec3(1.08,1.12,1.1),vec3(1.0)),smoothstep(0.25,0.75,mac));",
+    "  tGa=mix(tGa*vec3(0.9,0.86,0.86),min(tGa*vec3(1.08,1.1,1.08),vec3(1.0)),smoothstep(0.25,0.75,mac));",
+    // A real Z-line, unwrapped from a HyperKvasir frame: about 1 cm of squamous above it to 2 cm of cardia below.
+    "  float zbv=(s-(uZline-0.95))/3.0; float wZb= (uZline>0.0 && zbv>0.0 && zbv<1.0) ? smoothstep(0.0,0.12,zbv)*(1.0-smoothstep(0.85,1.0,zbv)) : 0.0;",
+    "  vec3 tZb=texture2D(uZb,vec2(th/TAU,clamp(zbv,0.0,1.0))).rgb;",
+    "  bool tex=uTex>0.5 && !obj;",
+    // This patient: some have paler, more lavender squamous lining; some a redder stomach.
+    "  tSq=mix(tSq,min(tSq*vec3(1.06,1.14,1.16),vec3(1.0)),uPat.x); tGa=mix(tGa,tGa*vec3(1.0,0.86,0.84),uPat.y);",
+    "  vec3 cSq= tex ? tSq : uSq, cGa= tex ? tGa : uGa;",
+    // Z-line: squamous above, salmon gastric below, along a jagged line with tongues.
+    "  if(uZline>0.0 && !obj && abs(s-uZline)<1.2){",
+    "    float jag=0.16*(vn(vec3(th*3.0,1.7,0.0))-0.5)+0.12*(vn(vec3(th*9.0,4.1,0.0))-0.5)+0.22*pow(max(0.0,cos(th*3.0+0.7)),6.0);",
+    "    float tz=smoothstep(-0.035,0.035,s-(uZline-jag));",
+    "    alb=mix(cSq,cGa,tz); wSq=1.0-tz; wGa=tz; vstr=mix(0.55,0.25,tz);",
+    "    if(tex && wZb>0.0){ float rz=(tZb.r-tZb.g)/(dot(tZb,vec3(0.333))+0.01); float tz2=smoothstep(0.3,0.5,rz); wSq=mix(wSq,1.0-tz2,wZb); wGa=1.0-wSq; }",
+    "  }",
+    "  float h=0.0, spec=1.0, shin=70.0;",
+    // Squamous: smooth, glossy, fine branching vessels; palisade vessels just above the Z-line.
+    "  if(wSq>0.0 && tex){",
+    "    alb=mix(alb,tSq*(0.85+0.3*vstr),wSq); h+=wSq*0.1*(hSq-0.5); spec=mix(spec,1.35,wSq); shin=mix(shin,95.0,wSq);",
+    "  } else if(wSq>0.0){",
+    "    float fine=vessel(p*3.0,0.03)*0.55*fadeF(lod,3.0)+vessel(p*7.0,0.05)*0.3*fadeF(lod,7.0);",
+    "    float pal=0.0; if(uZline>0.0){ float pz=(1.0-smoothstep(0.0,2.0,uZline-s))*step(s,uZline+0.05); float pl=vn(vec3(s*0.9,th*16.0,2.0)); pal=pz*(1.0-smoothstep(0.0,0.06,abs(pl-0.5)))*smoothstep(0.35,0.6,vn(vec3(s*2.0,th*5.0,8.0)))*fadeF(lod,4.0); }",
+    "    alb=mix(alb,vec3(0.66,0.30,0.36),wSq*vstr*clamp(fine+pal*0.9,0.0,1.0));",
+    "    h+=wSq*0.08*fbm(p*9.0)*fadeF(lod,9.0); spec=mix(spec,1.25,wSq); shin=mix(shin,90.0,wSq);",
+    "  }",
+    // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
+    "  if(wGa>0.0 && tex){",
+    "    alb=mix(alb,tGa,wGa); h+=wGa*0.18*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
+    "  } else if(wGa>0.0){",
+    "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
+    "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
+    "    alb*=1.0+wGa*0.08*(vn(p*1.3+4.0)-0.5);",
+    "    h-=wGa*0.025*groove; float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,0.9+0.9*mucus,wGa); shin=mix(shin,60.0+60.0*mucus,wGa);",
+    "  }",
+    // Duodenal: velvety villi, paler, little shine.
+    "  if(wDu>0.0){",
+    "    float fv=fadeF(lod,12.0); float vil=fbm(p*12.0);",
+    "    alb=mix(alb,vec3(0.90,0.67,0.57),wDu*0.55); alb*=1.0-wDu*0.12*vil*fv;",
+    "    h+=wDu*0.12*vil*fv; spec=mix(spec,0.45,wDu); shin=mix(shin,28.0,wDu);",
+    "  }",
+    // Colonic: a clear network of branching submucosal vessels, glossy.",
+    "  if(wCo>0.0){",
+    "    float big=vessel(p*1.4,0.018)*fadeF(lod,1.4), mid=vessel(p*3.2,0.03)*fadeF(lod,3.2), fine=vessel(p*7.0,0.05)*fadeF(lod,7.0);",
+    "    alb=mix(alb,vec3(0.60,0.20,0.27),wCo*vstr*clamp(big*0.75+mid*0.45+fine*0.25,0.0,1.0));",
+    "    h+=wCo*0.06*fbm(p*10.0)*fadeF(lod,10.0); spec=mix(spec,1.1,wCo); shin=mix(shin,80.0,wCo);",
+    "  }",
+    // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
+    "  if(wLe>0.0){",
+    "    float lob=fbm(p*1.6), pit=vn(p*14.0);",
+    "    alb=mix(alb,alb*vec3(1.05,0.82,0.8),wLe*(0.4*lob)); alb*=1.0-wLe*0.12*pit;",
+    "    h+=wLe*hs*(0.5*lob+0.06*pit); spec=mix(spec,1.0,wLe); shin=mix(shin,55.0,wLe);",
+    "  }",
+    "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.85),wSh*clamp(band,0.0,1.0)); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
+    "  if(wCl>0.0){ alb=mix(alb,vec3(0.25,0.02,0.03)*(0.8+0.4*fbm(p*3.0)),wCl); h+=wCl*hs*0.4*fbm(p*4.0); spec=mix(spec,1.6,wCl); shin=mix(shin,110.0,wCl); }",
+    "  if(wNo>0.0){ alb=mix(alb,alb*(0.92+0.16*vn(p*9.0)),wNo); h+=wNo*hs*0.2*vn(p*5.0); spec=mix(spec,0.6,wNo); shin=mix(shin,40.0,wNo); }",
+    "  if(tex && wZb>0.0){ alb=mix(alb,tZb*(0.92+0.16*hSq),wZb); }",
+    // Fold crests catch a little paler colour.
+    "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12:0.4));",
+    // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
+    "  if(!obj && vMat.y>0.02){",
+    "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
+    "    vec3 stool=mix(vec3(0.55,0.36,0.10),vec3(0.75,0.60,0.25),vn(p*6.0));",
+    "    alb=mix(alb,stool,pch*0.92); h+=pch*0.6*vn(p*5.0); spec=mix(spec,0.55,pch);",
+    "    alb=mix(alb,alb*vec3(0.95,0.9,0.6),vMat.y*0.35);",
+    "  }",
+    // Decals on the wall: erosions, ulcers, flat lesions, the appendiceal orifice, fluid pools.
+    "  if(!obj){",
+    "    float rw=max(vMat.w,0.001);",
+    "    for(int i=0;i<NDEC;i++){",
+    "      vec4 A=uDecA[i]; vec4 B=uDecB[i];",
+    "      if(B.x<0.5) continue;",
+    "      float dth=mod(th-A.y+PI,TAU)-PI;",
+    "      float u=(s-A.x)/A.z;",
+    "      bool ang=(B.x<1.5)||(B.x>4.5&&B.x<5.5);",
+    "      float v= ang ? dth/A.w : dth*rw/A.w;",
+    "      if(abs(u)>1.6||abs(v)>1.6) continue;",
+    "      float nz=vn(vec3(u*3.0+B.z,v*3.0,B.z*1.7));",
+    "      if(B.x<1.5){",   // erosion: fibrin centre, red margin, a little sunken, narrowing towards its upper end
+    "        float wid=mix(0.45,1.0,clamp((u+1.0)*0.5,0.0,1.0));",
+    "        float e=abs(v)/wid+0.18*(nz-0.5);",
+    "        float inside=(1.0-smoothstep(0.85,1.08,e))*(1.0-smoothstep(0.88,1.05,abs(u)+0.1*(nz-0.5)));",
+    "        float core=(1.0-smoothstep(0.35,0.62,e))*inside;",
+    "        float ery=(1.0-smoothstep(1.0,1.6,e))*(1.0-smoothstep(0.95,1.3,abs(u)));",
+    "        alb=mix(alb,alb*vec3(1.0,0.62,0.6),ery*0.6); alb=mix(alb,vec3(0.76,0.18,0.15),inside*0.85); alb=mix(alb,mix(vec3(0.90,0.86,0.70),vec3(0.82,0.74,0.55),nz),core*0.9);",
+    "        h-=0.35*inside; vstr*=1.0-inside;",
+    "      } else if(B.x<2.5){",   // ulcer: fibrin base, raised red rim, Forrest stigmata
+    "        float d=length(vec2(u,v))+0.12*(nz-0.5);",
+    "        float base=1.0-smoothstep(0.62,0.72,d), rim=(1.0-smoothstep(0.72,1.0,d))*smoothstep(0.55,0.72,d), halo=1.0-smoothstep(0.7,1.05,d);",
+    "        alb=mix(alb,alb*vec3(1.0,0.55,0.5),halo*0.7);",
+    "        vec3 fib=mix(vec3(0.88,0.85,0.72),vec3(0.74,0.66,0.46),vn(vec3(u*6.0,v*6.0,3.0))); fib*=0.85+0.15*vn(vec3(u*15.0,v*15.0,1.0)); fib=mix(fib,vec3(0.55,0.42,0.36),0.35*smoothstep(0.45,0.7,d));",
+    "        alb=mix(alb,fib,base); h+=0.35*rim-0.45*base; spec=mix(spec,0.7,base); spec=mix(spec,0.3,rim); shin=mix(shin,30.0,rim);",
+    "        float c=B.y; float dc=length(vec2(u,v-0.08));",
+    "        if(c<0.5){ float bl=1.0-smoothstep(0.3,0.42,dc+0.1*(nz-0.5)); alb=mix(alb,vec3(0.42,0.02,0.02),bl); spec=mix(spec,1.8,bl); shin=mix(shin,120.0,bl); }",
+    "        else if(c<1.5){ float bl=(1.0-smoothstep(0.35,0.5,dc+0.15*(nz-0.5)))+ (1.0-smoothstep(0.08,0.16,abs(v-0.1+0.05*sin(u*9.0))))*step(u,0.0)*step(-1.4,u); alb=mix(alb,vec3(0.5,0.03,0.03),clamp(bl,0.0,1.0)); spec=mix(spec,1.7,clamp(bl,0.0,1.0)); }",
+    "        else if(c<2.5){ float vv=1.0-smoothstep(0.12,0.2,dc); alb=mix(alb,vec3(0.55,0.08,0.16),vv); h+=1.1*vv; spec=mix(spec,1.8,vv); shin=mix(shin,120.0,vv); }",
+    "        else if(c<3.5){ float cl=1.0-smoothstep(0.45,0.6,dc); alb=mix(alb,vec3(0.3,0.03,0.04),cl); }",
+    "        else if(c<4.5){ float sp=smoothstep(0.72,0.8,vn(vec3(u*9.0,v*9.0,7.0)))*base; alb=mix(alb,vec3(0.2,0.1,0.09),sp*0.9); }",
+    "        vstr*=1.0-halo;",
+    "      } else if(B.x<3.5){",   // flat lesion: IIa raised plaque, IIb pale and flat, IIc red and sunken
+    "        float d=length(vec2(u,v))+0.15*(nz-0.5); float inside=1.0-smoothstep(0.85,1.0,d);",
+    "        float pit=vn(vec3(u*14.0,v*14.0,B.z));",
+    "        if(B.y<1.5){ alb=mix(alb,alb*vec3(1.02,0.86,0.82),inside); h+=inside*(0.45+0.15*pit); }",
+    "        else if(B.y<2.5){ alb=mix(alb,mix(alb,vec3(0.95,0.80,0.74),0.5),inside*0.8); h+=inside*0.06*pit; }",
+    "        else { float cen=1.0-smoothstep(0.42,0.58,d); alb=mix(alb,alb*vec3(1.0,0.88,0.84),inside); alb=mix(alb,vec3(0.66,0.16,0.16),cen*0.85); h+=inside*0.25-cen*0.55; }",
+    "        alb*=1.0-0.08*pit*inside; vstr*=1.0-inside;",
+    "      } else if(B.x<4.5){",   // appendiceal orifice: a curved slit with a pale lip
+    "        float d=length(vec2(u,v)); float a=atan(v,u);",
+    "        float arc=(1.0-smoothstep(0.08,0.16,abs(d-0.75)))*smoothstep(-1.8,-1.2,a)*(1.0-smoothstep(1.2,1.8,a));",
+    "        alb=mix(alb,vec3(0.22,0.06,0.06),arc); h-=0.9*arc;",
+    "        float lip=(1.0-smoothstep(0.1,0.2,abs(d-0.95)))*smoothstep(-1.6,-1.0,a)*(1.0-smoothstep(1.0,1.6,a)); h+=0.4*lip;",
+    "      } else if(B.x<5.5){",   // a pool of fluid on the dependent wall, flat and shiny
+    "        float e=max(abs(u),abs(v))+0.12*(nz-0.5); float inside=1.0-smoothstep(0.82,1.0,e);",
+    "        vec3 fl= B.y<0.5 ? vec3(0.78,0.74,0.42) : vec3(0.36,0.02,0.02);",
+    "        alb=mix(alb,fl,inside*B.w); h*=1.0-inside*B.w; spec=mix(spec,2.0,inside*B.w); shin=mix(shin,160.0,inside*B.w);",
+    "      } else {",   // residue over a polyp's base
+    "        float d=length(vec2(u,v)); float m2=(1.0-smoothstep(0.6,1.0,d))*B.w; alb=mix(alb,vec3(0.6,0.45,0.15),m2*0.6);",
+    "      }",
+    "    }",
+    "  }",
+    // Bump mapping from the height field (surface gradient method), on the geometric normal.
+    "  vec3 N=normalize(vNrm);",
+    "  vec3 dpdx=dFdx(vPos), dpdy=dFdy(vPos); float dhx=dFdx(h), dhy=dFdy(h);",
+    "  vec3 r1=cross(dpdy,N), r2=cross(N,dpdx); float det=dot(dpdx,r1);",
+    "  vec3 grad=sign(det)*(dhx*r1+dhy*r2);",
+    "  vec3 N0=N;",
+    "  N=normalize(abs(det)*N-grad*0.22*(1.0-uContact));",
+    // The wet film: a finer, stronger relief used only for the specular glints.
+    "  vec3 pw= uReal>0.5 ? vec3(p.x*4.0,p.y*16.0,p.z*16.0) : p*9.0;",
+    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3:1.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
+    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13:0.06))*(1.0-uContact));",
+    // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
+    // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
+    "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
+    "  spec*=aa; shin=mix(12.0,shin,aa);",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9; drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0); }",
+    "  vec3 V=normalize(-vPos);",
+    "  if(dot(N,V)<0.0 && !obj){ N=-N; Ns=-Ns; }",
+    "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
+    "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
+    "  vec3 col=vec3(0.0);",
+    "  for(int k=0;k<2;k++){",
+    "    vec3 Lv=(k==0?uL0:uL1)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2);",
+    "    float att= uReal>0.5 ? 1.25/(0.25+pow(d2,0.6)) : 1.7/(0.2+d2);",
+    "    float ndl=dot(N,L); float wrap=max((ndl+0.3)/1.3,0.0);",
+    "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
+    "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*step(0.0,ndl)*spec + drop*pow(max(dot(N,H),0.0),6.0)*2.2;",
+    "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact) + a*vec3(0.9,0.22,0.16)*att*sss;",
+    "  }",
+    "  col*=1.0+uContact*0.8;",
+    // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
+    "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tint=pow(vec3(clamp(lm*1.1,0.02,1.0)),vec3(0.0,0.4,0.45)); col*=mix(vec3(1.0),tint,0.45); }",
+    "  float fz=smoothstep(uFar-3.5,uFar,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.035,0.008,0.006),fz) : col*(1.0-fz);",
+    "  if(uReal>0.5){ col*=uWb; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); }",
+    "  else { col=vec3(1.0)-exp(-col*uExp); }",
+    "  col=pow(col,vec3(1.0/2.2));",
+    "  gl_FragColor=vec4(col,1.0);",
+    "}"
+  ].join("\n");
+
+  /* Camera pass: the scene frame, softened a little as a real video chip is, with bloom round the glare (wet
+     highlights clip to white and bleed) and a fine moving sensor grain. Pixels stay where they are. */
+  var PVS = "attribute vec2 aP; varying vec2 vUv; void main(){ vUv=aP*0.5+0.5; gl_Position=vec4(aP,0.0,1.0); }";
+  var PFS = [
+    "precision mediump float;",
+    "uniform sampler2D uS; uniform vec2 uPx; uniform float uT;",
+    "varying vec2 vUv;",
+    "float hh(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }",
+    "vec3 br(vec2 o){ vec3 c=texture2D(uS,vUv+o).rgb; return vec3(max(min(c.r,min(c.g,c.b))-0.8,0.0)); }",
+    "void main(){",
+    "  vec3 c=texture2D(uS,vUv).rgb;",
+    "  vec3 b=texture2D(uS,vUv+vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv-vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv+vec2(0.0,uPx.y)).rgb+texture2D(uS,vUv-vec2(0.0,uPx.y)).rgb;",
+    "  c=mix(c,b*0.25,0.4);",
+    // The wall right next to the lens is nearer than the focus, so the rim of the view is soft.
+    "  float rr=length(vUv-0.5)*2.0; float df=smoothstep(0.55,0.95,rr)*2.5;",
+    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.2).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.6)); }",
+    "  vec3 bl=vec3(0.0);",
+    // Eight taps on a ring, turned a little each ring, so the bloom is round with no cross.
+    "  for(int i=0;i<8;i++){ float a=float(i)*0.785398; bl+=br(uPx*vec2(cos(a),sin(a))*3.0)+0.7*br(uPx*vec2(cos(a+0.39),sin(a+0.39))*7.0)+0.4*br(uPx*vec2(cos(a+0.2),sin(a+0.2))*12.0); }",
+    "  c+=bl*0.16*vec3(1.0,0.93,0.9);",
+    // A video processor's look: shadows lifted a touch and tinted, highlights rolled towards a warm white.
+    "  float lu=(c.r+c.g+c.b)/3.0; c=max(mix(vec3(lu),c,mix(1.05,1.0,smoothstep(0.7,0.95,lu))),0.0);",
+    "  c=c+vec3(0.012,0.004,0.006)*(1.0-c);",
+    "  c=1.0-(1.0-c)*(1.0-c*0.08);",
+    "  c+=(hh(gl_FragCoord.xy*0.37+uT)-0.5)*0.035*(0.4+c);",
+    "  gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);",
+    "}"
+  ].join("\n");
+
+  function realOn() {
+    try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
+  }
+  var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3-and2";
+  var TEXF = ["sq_albedo.jpg", "sq_height.jpg", "ga_albedo.jpg", "ga_height.jpg", "sq_palisade.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
+
+  function compile(gl, type, src) {
+    var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { var log = gl.getShaderInfoLog(sh); gl.deleteShader(sh); throw new Error("shader: " + log); }
+    return sh;
+  }
+
+  function supported() {
+    try {
+      if (!enabled() || !G.document) return false;
+      var c = G.document.createElement("canvas");
+      var gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      var ok = !!(gl && gl.getExtension("OES_standard_derivatives"));
+      var lose = gl && gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* create(canvas): returns a view { draw(st, opts), drawDrill(q, opts), dispose() } or null when WebGL is missing. */
+  function create(canvas, glIn) {
+    var gl = glIn;
+    try {
+      if (!gl) {
+        var o = { antialias: true, alpha: false, depth: true, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "default" };
+        gl = canvas.getContext("webgl", o) || canvas.getContext("experimental-webgl", o);
+      }
+      if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
+      var prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    } catch (e) { return null; }
+    var loc = {}, names = ["aPos", "aNrm", "aWall", "aCol", "aMat"], sizes = [3, 3, 4, 4, 4], offs = [0, 3, 6, 10, 14];
+    names.forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
+    ["uContact", "uZline", "uFar", "uExp", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    // Arrays by their first element: some WebGL implementations only answer to the [0] form.
+    loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]");
+    var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
+    var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
+    var dead = false;
+    ["uTex", "uReal", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+
+    // Real look: four mucosa tiles on units 0 to 3 (a 1 pixel grey stand-in until each loads), and the camera pass.
+    var real = realOn(), texs = [], texReady = 0;
+    // Sharp tiles on a wall seen at a grazing angle smear into radial streaks without anisotropic filtering.
+    var aniso = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+    for (var ti = 0; ti < TEXF.length; ti++) {
+      var tx = gl.createTexture(); texs.push(tx);
+      gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+    }
+    function upload(i, img) {
+      if (dead) return;
+      gl.bindTexture(gl.TEXTURE_2D, texs[i]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.generateMipmap(gl.TEXTURE_2D);
+      texReady++;
+    }
+    if (real && G.Image) TEXF.forEach(function (f, i) {
+      var img = new G.Image();
+      img.onload = function () { upload(i, img); };
+      img.src = "/assets/endolab/" + f + "?v=" + TEXV;
+    });
+    var post = null, fbo = null, fTex = null, fDepth = null, fW = 0, fH = 0, quad = null;
+    if (real) {
+      try {
+        post = gl.createProgram();
+        gl.attachShader(post, compile(gl, gl.VERTEX_SHADER, PVS)); gl.attachShader(post, compile(gl, gl.FRAGMENT_SHADER, PFS));
+        gl.linkProgram(post);
+        if (!gl.getProgramParameter(post, gl.LINK_STATUS)) post = null;
+      } catch (e) { post = null; }
+      if (post) {
+        quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        loc.paP = gl.getAttribLocation(post, "aP"); loc.puS = gl.getUniformLocation(post, "uS");
+        loc.puPx = gl.getUniformLocation(post, "uPx"); loc.puT = gl.getUniformLocation(post, "uT");
+      }
+    }
+    // The frame target, made or resized to the canvas; false if this device cannot render to a texture.
+    function target(W, H) {
+      if (!post) return false;
+      if (fbo && fW === W && fH === H) return true;
+      if (!fbo) { fbo = gl.createFramebuffer(); fTex = gl.createTexture(); fDepth = gl.createRenderbuffer(); }
+      gl.bindTexture(gl.TEXTURE_2D, fTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, fDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fTex, 0);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, fDepth);
+      var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (!ok) { post = null; return false; }
+      fW = W; fH = H; return true;
+    }
+    // Exposure follows the view with a short lag, as a real processor's auto exposure does.
+    var expS = null, lastNow = null;
+
+    function draw(st, opts) {
+      if (dead) return;
+      opts = opts || {};
+      var t = (opts.now || 0) / 1000;
+      var W = canvas.width, H = canvas.height;
+      var pass = target(W, H);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, pass ? fbo : null);
+      gl.viewport(0, 0, W, H);
+      if (real) gl.clearColor(0.07, 0.015, 0.012, 1); else gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      var sc = buildScene(st, t, opts, B);
+      if (!B.ni) { if (pass) gl.bindFramebuffer(gl.FRAMEBUFFER, null); return; }
+      gl.useProgram(prog);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, B.v.subarray(0, B.nv * FLOATS), gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, B.i.subarray(0, B.ni), gl.DYNAMIC_DRAW);
+      for (var k = 0; k < names.length; k++) {
+        var l = loc[names[k]]; if (l < 0) continue;
+        gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sizes[k], gl.FLOAT, false, FLOATS * 4, offs[k] * 4);
+      }
+      var sq = M.PAL.oesophagus.base, ga = M.PAL.stomach.base;
+      gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1));
+      gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
+      gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
+      var ex = exposure(st), now = opts.now || 0;
+      if (expS == null || opts.force || lastNow == null || !real) expS = ex;
+      else expS += (ex - expS) * clamp((now - lastNow) / 1000 * 3.0, 0, 1);
+      lastNow = now;
+      // This patient and this processor (seeded, so a run looks the same throughout): exposure bias, white balance,
+      // lining colour. Real frames vary this much from one patient and one unit to the next.
+      var sd = st.seed || 1, hp = function (k) { var x = Math.sin(sd * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      gl.uniform1f(loc.uExp, expS * (real ? 0.74 + 0.34 * hp(1) : 1));
+      gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
+      gl.uniform3f(loc.uWb, 1, real ? 0.93 + 0.12 * hp(4) : 1, real ? 0.92 + 0.16 * hp(5) : 1);
+      var zb = TEXF.length - NZB + ((st.seed || 1) % NZB);
+      for (var tu = 0; tu < 6; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : zb]); }
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5);
+      gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
+      gl.uniform3f(loc.uSq, sq[0] / 255, sq[1] / 255, sq[2] / 255);
+      gl.uniform3f(loc.uGa, ga[0] / 255, ga[1] / 255, ga[2] / 255);
+      gl.uniform3f(loc.uL0, -0.16, -0.1, 0.0);
+      gl.uniform3f(loc.uL1, 0.16, -0.1, 0.0);
+      decA.fill(0); decB.fill(0);
+      for (var d = 0; d < sc.decals.length && d < NDEC; d++) {
+        var e = sc.decals[d];
+        decA[d * 4] = e.s; decA[d * 4 + 1] = e.th; decA[d * 4 + 2] = e.hl; decA[d * 4 + 3] = e.hw;
+        decB[d * 4] = e.kind; decB[d * 4 + 1] = e.cls; decB[d * 4 + 2] = e.seed % 97; decB[d * 4 + 3] = e.x;
+      }
+      gl.uniform4fv(loc.uDecA, decA); gl.uniform4fv(loc.uDecB, decB);
+      gl.drawElements(gl.TRIANGLES, B.ni, gl.UNSIGNED_SHORT, 0);
+      for (var k2 = 0; k2 < names.length; k2++) if (loc[names[k2]] >= 0) gl.disableVertexAttribArray(loc[names[k2]]);
+      if (pass) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(post);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fTex);
+        gl.uniform1i(loc.puS, 0); gl.uniform2f(loc.puPx, 1 / W, 1 / H); gl.uniform1f(loc.puT, (now / 1000) % 97);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(loc.paP);
+        gl.vertexAttribPointer(loc.paP, 2, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.disableVertexAttribArray(loc.paP);
+      }
+    }
+    function drawDrill(q, opts) {
+      var R = G.ENDOLAB_RENDER, st = R.drillState(q);
+      draw(st, { now: (opts && opts.now) || 0, force: true });
+      return st;
+    }
+    function dispose() {
+      if (dead) return; dead = true;
+      try { gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteProgram(prog); texs.forEach(function (x) { gl.deleteTexture(x); });
+        if (post) gl.deleteProgram(post); if (fbo) { gl.deleteFramebuffer(fbo); gl.deleteTexture(fTex); gl.deleteRenderbuffer(fDepth); } if (quad) gl.deleteBuffer(quad); var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); } catch (e) {}
+    }
+    return { draw: draw, drawDrill: drawDrill, dispose: dispose, gl: gl, real: real, texReady: function () { return texReady; } };
+  }
+
+  var API = { supported: supported, enabled: enabled, realOn: realOn, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
+  G.ENDOLAB_GL = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : this);

@@ -45,6 +45,8 @@
   /* ---------------------------------------------------------------- scope --- */
   function defaultScope() {
     try { var h = window.HOSPITAL && window.HOSPITAL.current && window.HOSPITAL.current(); if (h && h.abgScope) return h.abgScope; } catch (e) {}
+    // The region chosen in first-run setup (onboard-v2.js). ensureState() validates it, else India.
+    try { var d = localStorage.getItem("smd_abg_default_scope"); if (d && /^region:(north|south|east|west)$/.test(d)) return d; } catch (e) {}
     return "india";
   }
   var SPEC_ORDER = ["all", "nonurine", "blood", "urine", "respiratory", "pus", "deep", "sterile", "csf", "other", "stool"];
@@ -165,17 +167,10 @@
     var R0 = R(), lab = R0.orgShort(o.org) + (o.pheno ? " (" + o.pheno + ")" : "");
     return lab;
   }
-  function resistance(rerender) {
-    if (!S() || !R()) return '<div class="v2-empty">Antibiogram data is not available.</div>';
-    if (!S().loaded()) {
-      S().load().then(function () { rerender(); }, function () { rerender(); });
-      return '<div class="v2-empty" aria-busy="true"><div class="v2-spin"></div>Loading the antibiogram data...</div>';
-    }
-    ensureState();
-    var t = S().table(st.scope, st.spec, st.set), q = (st.q || "").toLowerCase().trim();
+  function filterResistance(t) {
+    var q = (st.q || "").toLowerCase().trim();
     var drugs = t.drugs.filter(function (d) { return t.orgs.some(function (o) { var c = o.cells[d]; return c && c.act !== "hide"; }); });
-    var orgs = t.orgs;
-    var qNote = "";
+    var orgs = t.orgs, qNote = "";
     if (q) {
       var dq = drugs.filter(function (d) { return R().drugLabel(d).toLowerCase().indexOf(q) >= 0 || d.indexOf(q) >= 0; });
       var oq = orgs.filter(function (o) { return (R().orgLabel(o.org) + " " + R().orgShort(o.org) + " " + (o.pheno || "")).toLowerCase().indexOf(q) >= 0; });
@@ -185,12 +180,10 @@
       qNote = !dq.length && !oq.length ? '<div class="v2-note" role="status">Nothing in this table matches "' + esc(st.q) + '", so everything is shown.' + clear + "</div>"
         : '<div class="v2-mut" role="status">Showing ' + [oq.length ? orgs.length + " of " + t.orgs.length + " organisms" : "", dq.length ? drugs.length + " antibiotic" + (drugs.length === 1 ? "" : "s") : ""].filter(Boolean).join(" and ") + ' matching "' + esc(st.q) + '".' + clear + "</div>";
     }
-    var h = '<div class="v2">';
-    h += '<div class="v2-bar"><label class="v2-lab" for="v2Scope">Source</label>' + scopeSelect() + "</div>";
-    h += chips();
-    h += '<div class="v2-tools"><input type="search" class="v2-q" id="v2Q" placeholder="Find an organism or antibiotic" value="' + esc(st.q) + '" autocomplete="off" aria-label="Find an organism or antibiotic">' +
-      '<div class="v2-seg" role="group" aria-label="Show"><button data-v2="mode" data-v="s" class="' + (st.mode === "s" ? "on" : "") + '" aria-pressed="' + (st.mode === "s") + '">% susceptible</button><button data-v2="mode" data-v="r" class="' + (st.mode === "r" ? "on" : "") + '" aria-pressed="' + (st.mode === "r") + '">% resistant</button></div></div>';
-    h += qNote;
+    return { drugs: drugs, orgs: orgs, qNote: qNote };
+  }
+  function resistanceBodyHtml(t) {
+    var f = filterResistance(t), drugs = f.drugs, orgs = f.orgs, h = f.qNote;
     h += metaLine(t);
     h += phenoStrip();
     if (!orgs.length) {
@@ -217,6 +210,22 @@
     h += '<div class="v2-foot"><div class="v2-acts"><button class="v2-btn" data-v2="csv">Export CSV</button><button class="v2-btn" data-v2="pdf">' + (nativePdf() ? "Save as PDF" : "Print or save as PDF") + "</button>" +
       (pro() ? '<button class="v2-btn" data-tab="sources">Sources</button>' : "") + "</div>" +
       '<p class="v2-mut">Cumulative antibiograms describe past isolates; they do not replace a culture for your patient. Intrinsic resistance per CLSI M100 Appendix B and EUCAST expected resistant phenotypes; AWaRe per WHO 2023. Decision support only.</p></div>';
+    return h;
+  }
+  function resistance(rerender) {
+    if (!S() || !R()) return '<div class="v2-empty">Antibiogram data is not available.</div>';
+    if (!S().loaded()) {
+      S().load().then(function () { rerender(); }, function () { rerender(); });
+      return '<div class="v2-empty" aria-busy="true"><div class="v2-spin"></div>Loading the antibiogram data...</div>';
+    }
+    ensureState();
+    var t = S().table(st.scope, st.spec, st.set);
+    var h = '<div class="v2">';
+    h += '<div class="v2-bar"><label class="v2-lab" for="v2Scope">Source</label>' + scopeSelect() + "</div>";
+    h += chips();
+    h += '<div class="v2-tools"><input type="search" class="v2-q" id="v2Q" placeholder="Find an organism or antibiotic" value="' + esc(st.q) + '" autocomplete="off" aria-label="Find an organism or antibiotic">' +
+      '<div class="v2-seg" role="group" aria-label="Show"><button data-v2="mode" data-v="s" class="' + (st.mode === "s" ? "on" : "") + '" aria-pressed="' + (st.mode === "s") + '">% susceptible</button><button data-v2="mode" data-v="r" class="' + (st.mode === "r" ? "on" : "") + '" aria-pressed="' + (st.mode === "r") + '">% resistant</button></div></div>';
+    h += '<div id="v2ResOut">' + resistanceBodyHtml(t) + "</div>";
     h += "</div>";
     return h;
   }
@@ -373,6 +382,27 @@
   }
 
   /* ------------------------------------------------------------------ sources --- */
+  function sourcesListHtml(integrated, notInt, q) {
+    var groups = [["national", "National networks"], ["north", "North India"], ["south", "South India"], ["east", "East and North-East India"], ["west", "West and Central India"]];
+    var h = "";
+    // One entry per institution or network (its latest edition); older editions are listed in its sheet.
+    groups.forEach(function (g) {
+      var list = integrated.filter(function (s) { return s.latest && s.region === g[0] && (!q || (s.name + " " + s.short + " " + (s.city || "") + " " + (s.state || "")).toLowerCase().indexOf(q) >= 0); })
+        .sort(function (a, b) { return a.short < b.short ? -1 : a.short > b.short ? 1 : 0; });
+      if (!list.length) return;
+      h += '<h3 class="v2-gh">' + g[1] + '</h3><ul class="v2-src">' + list.map(function (s) {
+        var fl = S().flagged(s.id).length, eds = S().editions(s.inst).length;
+        return '<li><button data-v2="src" data-id="' + esc(s.id) + '"><b>' + esc(s.short) + "</b> " + esc(s.edLabel || s.year) + ' <span class="v2-kind">' + esc(s.kind === "institution" ? "antibiogram" : s.kind === "network" ? "network" : "study") + "</span>" +
+          '<br><span class="v2-mut">' + esc(s.specs.map(function (x) { return R().SPECIMENS[x].label; }).join(", ")) + " · " + fmtN(s.isolates) + " isolates" + (eds > 1 ? " · " + eds + " editions" : "") + (fl ? " · " + fl + " checks" : "") + (s.verification.status === "transcribed" ? " · transcribed" : "") + "</span></button></li>";
+      }).join("") + "</ul>";
+    });
+    if (notInt.length) {
+      h += '<h3 class="v2-gh">Found but not integrated</h3><ul class="v2-src">' + notInt.filter(function (x) { return !q || ((x.institution || "") + " " + (x.city || "") + " " + (x.state || "")).toLowerCase().indexOf(q) >= 0; }).map(function (x) {
+        return '<li><div><b>' + esc(x.short || x.institution) + "</b> " + esc(x.year || "") + '<br><span class="v2-mut">' + esc(x.reason || x.status || "") + "</span>" + (x.url ? ' <button class="v2-link" data-v2="open-url" data-url="' + esc(x.url) + '">Open</button>' : "") + "</div></li>";
+      }).join("") + "</ul>";
+    }
+    return h;
+  }
   function sources() {
     if (!S().loaded()) return '<div class="v2-empty" aria-busy="true"><div class="v2-spin"></div>Loading...</div>';
     var D = S().data(), reg = D.register || [], q = (st.srcQ || "").toLowerCase();
@@ -404,23 +434,7 @@
       (Object.keys(reasons).length ? '<details class="v2-more"><summary>Why ' + notInt.length + " documents are not used</summary><ul class=\"v2-reasons\">" + Object.keys(reasons).sort(function (a, b) { return reasons[b] - reasons[a]; }).map(function (r) { return "<li><span>" + esc(r) + "</span><b>" + reasons[r] + "</b></li>"; }).join("") + "</ul></details>" : "") +
       '<p class="v2-mut">Most Indian hospitals do not publish their antibiogram online, and some websites refuse connections from outside India, so a hospital missing here may still have one. Your own laboratory\'s antibiogram can be added under My hospital.</p></section>';
     h += '<input type="search" class="v2-q" id="v2SrcQ" placeholder="Find an institution, city or state" value="' + esc(st.srcQ) + '" aria-label="Find a source">';
-    var groups = [["national", "National networks"], ["north", "North India"], ["south", "South India"], ["east", "East and North-East India"], ["west", "West and Central India"]];
-    // One entry per institution or network (its latest edition); older editions are listed in its sheet.
-    groups.forEach(function (g) {
-      var list = integrated.filter(function (s) { return s.latest && s.region === g[0] && (!q || (s.name + " " + s.short + " " + (s.city || "") + " " + (s.state || "")).toLowerCase().indexOf(q) >= 0); })
-        .sort(function (a, b) { return a.short < b.short ? -1 : a.short > b.short ? 1 : 0; });
-      if (!list.length) return;
-      h += '<h3 class="v2-gh">' + g[1] + '</h3><ul class="v2-src">' + list.map(function (s) {
-        var fl = S().flagged(s.id).length, eds = S().editions(s.inst).length;
-        return '<li><button data-v2="src" data-id="' + esc(s.id) + '"><b>' + esc(s.short) + "</b> " + esc(s.edLabel || s.year) + ' <span class="v2-kind">' + esc(s.kind === "institution" ? "antibiogram" : s.kind === "network" ? "network" : "study") + "</span>" +
-          '<br><span class="v2-mut">' + esc(s.specs.map(function (x) { return R().SPECIMENS[x].label; }).join(", ")) + " · " + fmtN(s.isolates) + " isolates" + (eds > 1 ? " · " + eds + " editions" : "") + (fl ? " · " + fl + " checks" : "") + (s.verification.status === "transcribed" ? " · transcribed" : "") + "</span></button></li>";
-      }).join("") + "</ul>";
-    });
-    if (notInt.length) {
-      h += '<h3 class="v2-gh">Found but not integrated</h3><ul class="v2-src">' + notInt.filter(function (x) { return !q || ((x.institution || "") + " " + (x.city || "") + " " + (x.state || "")).toLowerCase().indexOf(q) >= 0; }).map(function (x) {
-        return '<li><div><b>' + esc(x.short || x.institution) + "</b> " + esc(x.year || "") + '<br><span class="v2-mut">' + esc(x.reason || x.status || "") + "</span>" + (x.url ? ' <button class="v2-link" data-v2="open-url" data-url="' + esc(x.url) + '">Open</button>' : "") + "</div></li>";
-      }).join("") + "</ul>";
-    }
+    h += '<div id="v2SrcOut">' + sourcesListHtml(integrated, notInt, q) + "</div>";
     return h + "</div>";
   }
   var CHECKED = {
@@ -542,7 +556,7 @@
     if (window.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Filesystem.getUri && P.Share && P.Share.share) {
       return P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" })
         .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-        .then(function (r) { return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Save or share" }); });
+        .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Save or share" }); });
     }
     try {
       var b = new Blob([text], { type: mime || "text/csv" }), u = URL.createObjectURL(b), a = document.createElement("a");
@@ -615,7 +629,13 @@
     if (a === "spec") { st.spec = b.getAttribute("data-v"); var sets = setsFor(st.scope, st.spec); if (sets.indexOf(st.set) < 0) st.set = sets[0] || "all"; persist(); api.render(); return true; }
     if (a === "set") { st.set = b.getAttribute("data-v"); persist(); api.render(); return true; }
     if (a === "mode") { st.mode = b.getAttribute("data-v"); persist(); api.render(); return true; }
-    if (a === "q-clear") { st.q = ""; api.render(); var qi = api.root.querySelector("#v2Q"); if (qi) qi.focus(); return true; }
+    if (a === "q-clear") {
+      st.q = "";
+      var qi = api.root.querySelector("#v2Q");
+      var out0 = api.root.querySelector("#v2ResOut");
+      if (out0 && S() && R() && S().loaded()) { if (qi) { qi.value = ""; qi.focus(); } out0.innerHTML = resistanceBodyHtml(S().table(st.scope, st.spec, st.set)); return true; }
+      api.render(); var qi2 = api.root.querySelector("#v2Q"); if (qi2) qi2.focus(); return true;
+    }
     if (a === "cell") { sheet(api, cellSheet(st.scope, b.getAttribute("data-org"), b.getAttribute("data-pheno"), b.getAttribute("data-drug"))); return true; }
     if (a === "compare") { sheet(api, cellSheet("india", b.getAttribute("data-org"), b.getAttribute("data-pheno"), b.getAttribute("data-drug"))); return true; }
     if (a === "org") { sheet(api, orgSheet(b.getAttribute("data-org"), b.getAttribute("data-pheno"))); return true; }
@@ -627,7 +647,7 @@
     if (a === "pick-a") { st.drugA = b.getAttribute("data-drug"); api.render(); var w = api.root.querySelector(".v2-wis"); if (w && w.scrollIntoView) w.scrollIntoView({ block: "start" }); return true; }
     if (a === "csv") { var t = S().table(st.scope, st.spec, st.set); saveText(S().csv(t, { scope: S().scopeLabel(st.scope) }), "antibiogram-" + st.scope.replace(/[^a-z0-9]+/gi, "-") + "-" + st.spec + "-" + st.set + ".csv", "text/csv"); return true; }
     if (a === "pdf") {
-      if (nativePdf()) { window.SMD_NATIVE.sharePdfFromHtml(pdfHtml(), "antibiogram-" + st.spec, "Antibiogram").catch(function () {}); return true; }
+      if (nativePdf()) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} window.SMD_NATIVE.sharePdfFromHtml(pdfHtml(), "antibiogram-" + st.spec, "Antibiogram").catch(function () {}); return true; }
       // Web: open the printable page and the print dialog, where "Save as PDF" is offered.
       var pw = null; try { pw = window.open("", "_blank"); } catch (x) {}
       if (pw && pw.document) { pw.document.open(); pw.document.write(pdfHtml()); pw.document.close(); setTimeout(function () { try { pw.focus(); pw.print(); } catch (x) {} }, 300); }
@@ -663,18 +683,20 @@
   }
   function runImport(api) {
     var root = api.root, name = (root.querySelector("#v2Name") || {}).value || "", per = readPeriod(root), period = per.text;
-    if (per.err) { st.imp = { name: name, period: period, res: { rows: [], errors: [per.err], warnings: [] } }; api.render(); return; }
+    var hapErr = function () { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (e0) {} };
+    if (per.err) { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: [per.err], warnings: [] } }; api.render(); return; }
     var file = root.querySelector("#v2File"), paste = (root.querySelector("#v2Paste") || {}).value || "";
     var go = function (text) {
       var res = st.impMode === "summary" ? R().importSummaryCsv(text, { measure: st.impMeasure }) : R().importIsolateCsv(text);
+      if (res && res.errors && res.errors.length) hapErr();
       st.imp = { name: name.trim(), period: period.trim(), res: res, text: text }; api.render();
     };
     if (file && file.files && file.files[0]) {
       var f = file.files[0];
-      if (f.size > 20 * 1024 * 1024) { st.imp = { name: name, period: period, res: { rows: [], errors: ["The file is larger than 20 MB."], warnings: [] } }; api.render(); return; }
-      var fr = new FileReader(); fr.onload = function () { go(String(fr.result || "")); }; fr.onerror = function () { st.imp = { name: name, period: period, res: { rows: [], errors: ["The file could not be read."], warnings: [] } }; api.render(); }; fr.readAsText(f);
+      if (f.size > 20 * 1024 * 1024) { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["The file is larger than 20 MB."], warnings: [] } }; api.render(); return; }
+      var fr = new FileReader(); fr.onload = function () { go(String(fr.result || "")); }; fr.onerror = function () { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["The file could not be read."], warnings: [] } }; api.render(); }; fr.readAsText(f);
     } else if (paste.trim()) go(paste);
-    else { st.imp = { name: name, period: period, res: { rows: [], errors: ["Choose a CSV file or paste the table first."], warnings: [] } }; api.render(); }
+    else { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["Choose a CSV file or paste the table first."], warnings: [] } }; api.render(); }
   }
   // Re-read the text already checked, with the other measure (no need to choose the file again).
   function rerunImport(api) {
@@ -692,8 +714,22 @@
   }
   function input(e, api) {
     var id = e.target && e.target.id;
-    if (id === "v2Q") { st.q = e.target.value; var pos = e.target.selectionStart; api.render(); var el = api.root.querySelector("#v2Q"); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } return true; }
-    if (id === "v2SrcQ") { st.srcQ = e.target.value; var p2 = e.target.selectionStart; api.render(); var e2 = api.root.querySelector("#v2SrcQ"); if (e2) { e2.focus(); try { e2.setSelectionRange(p2, p2); } catch (x) {} } return true; }
+    if (id === "v2Q") {
+      st.q = e.target.value;
+      var out = api.root.querySelector("#v2ResOut");
+      if (out && S() && R() && S().loaded()) { out.innerHTML = resistanceBodyHtml(S().table(st.scope, st.spec, st.set)); return true; }
+      var pos = e.target.selectionStart; api.render(); var el = api.root.querySelector("#v2Q"); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } return true;
+    }
+    if (id === "v2SrcQ") {
+      st.srcQ = e.target.value;
+      var so = api.root.querySelector("#v2SrcOut");
+      if (so && S() && S().loaded()) {
+        var D = S().data(), reg = D.register || [], integ = D.sources.filter(function (s) { return !s.local; }), nInt = reg.filter(function (x) { return !x.integrated; });
+        so.innerHTML = sourcesListHtml(integ, nInt, (st.srcQ || "").toLowerCase());
+        return true;
+      }
+      var p2 = e.target.selectionStart; api.render(); var e2 = api.root.querySelector("#v2SrcQ"); if (e2) { e2.focus(); try { e2.setSelectionRange(p2, p2); } catch (x) {} } return true;
+    }
     return false;
   }
   // Keep the app-wide profile (reasoning, stewardship console) in step with the chosen source.
@@ -786,7 +822,7 @@
     ".abg-pro .v2{gap:14px}",
     ".abg-pro .v2-bar{gap:10px}.abg-pro .v2-lab{font:600 12px var(--f);text-transform:none;letter-spacing:0;color:var(--mut);margin-top:12px}.abg-pro .v2-bar .v2-lab{margin-top:0}",
     ".abg-pro .v2-sel,.abg-pro .v2-q,.abg-pro .v2-in{border-radius:8px;min-height:40px;padding:9px 11px;font:500 14px var(--f)}.abg-pro .v2-sel{font-weight:600}",
-    ".abg-pro .v2-sel:focus,.abg-pro .v2-q:focus,.abg-pro .v2-in:focus{outline:none;border-color:var(--tl);box-shadow:0 0 0 3px color-mix(in srgb,var(--tl) 16%,transparent)}",
+    ".abg-pro .v2-sel:focus,.abg-pro .v2-q:focus,.abg-pro .v2-in:focus{outline:none;border-color:color-mix(in srgb,var(--ink) 32%,var(--line));box-shadow:none}",
     ".abg-pro .v2-chips{gap:6px;scrollbar-width:none;padding-bottom:0}.abg-pro .v2-chips::-webkit-scrollbar{display:none}",
     ".abg-pro .v2-chip{border-radius:8px;min-height:32px;padding:5px 11px;font:600 12.5px var(--f);color:var(--ink2);background:var(--panel);border:1px solid var(--line)}",
     ".abg-pro .v2-chip.on,.abg-pro .v2-chip2.on{background:var(--tls);border-color:color-mix(in srgb,var(--tl) 42%,transparent);color:var(--tl)}",

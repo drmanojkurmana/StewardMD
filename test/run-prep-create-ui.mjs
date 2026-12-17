@@ -241,6 +241,12 @@ try {
   ok(await until(`var e=document.querySelector("#pcDecks .pn-empty"); return !!e && /No decks yet/.test(e.textContent);`, 10000), "Your decks: empty state");
   ok(/kept on this phone and in your account/.test(await screenText()), "the keep note says decks are kept on the phone and in the account");
   await shots("decks-empty");
+  const mk2 = JSON.parse(await ev(`var a=document.querySelector('#smdPrep .pc-mk2 [data-act="c-new"]'), b=document.querySelector('#smdPrep .pc-mk2 [data-act="g-imp"]'); if(!a||!b) return JSON.stringify({miss:!a+"/"+!b}); var ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(); return JSON.stringify({row: Math.abs(ra.top-rb.top) < 2, h: Math.round(rb.height), t: b.textContent.trim()});`));
+  ok(mk2.row && mk2.h >= 44 && /Import MCQs/.test(mk2.t), "Your decks: Make a deck and Import MCQs side by side " + JSON.stringify(mk2));
+  await click('#smdPrep .pc-mk2 [data-act="g-imp"]');
+  ok(await until(`return /Import MCQs/.test(document.querySelector("#smdPrep .pn-bar h1").textContent) && !!document.getElementById("imView");`, 8000), "Your decks: Import MCQs opens the import screen");
+  await click('#smdPrep [data-act="back"]');
+  await until(`return !!document.querySelector('#smdPrep .pc-mk2');`, 8000);
 
   // ---- Make a deck from pasted notes: Source, then Settings
   await click('#smdPrep [data-act="c-new"]');

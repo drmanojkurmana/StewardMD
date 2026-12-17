@@ -5,6 +5,33 @@ tags: [module, settings, ui]
 
 Settings has a scoped presentation refresh that preserves StewardMD’s existing theme, fonts, teal accent, saved preferences and clinical behavior. It does not introduce a new global design system.
 
+## Settings v2 (2026-12-16, owner review) - Apple-style drill-down
+
+Owner: "Fix settings page and sidebar. Keep apple design like structure for settings." Flag `smd_settings_v2`,
+**default ON**; set it to `0` to get the older one-scroll page back (everything below this section).
+
+- Built in `sidebar-redesign.js` (`openSettingsV2`, `V2PAGES`, `v2row`/`v2toggle`/`v2group`); styled by `settings-v2.css`
+  (loaded after `settings-ui.css`). Shell `#sbrSettings.sv2` with `data-settings-ui="v2"`, so the legacy enhancer's
+  frosted rules can't apply. All surfaces opaque (light #f2f2f7 / dark #000, cards #fff / #1c1c1e).
+- Root page: profile card (full name + email, wraps), grouped inset lists. Drill-down pages: Notifications, General,
+  Safety and clinical, MaiK answers, Image engine, Voice models, Subscription, Software update, About and legal, Admin tools.
+  Appearance, Apple Watch, Wear OS, AI usage, Invite still open their own screens (PUSH map).
+- Page stack: `v2push`/`v2pop`; the page underneath slides to -30% and is dimmed, never shown through. Edge swipe back
+  works through `pushedTop` (v2 branch).
+- Search is a sticky box at the top of the root page (`.sv2-search`), not a floating bar. It searches a static index, so it
+  finds settings on pages that are not built yet.
+- One row: icon tile, title, value or badge on the right, chevron or switch. Values: theme name, notifications (phone only,
+  from SMD_pushDiagnostics), watch status + last sync (SMD_APPLE_WATCH), version, safety "All on" / "N off".
+- Clinical safety group (`.sv2-risk`): safety, GHIS ward sync, My Clinic. Turning one OFF asks first (`v2confirm`,
+  Cancel focused). What each switch does is unchanged.
+- Admin: one "Admin tools" row in its own group, only when `isOwner()` (= `SMD_isOwner`, signed-in email on the owner
+  list, mirrored by `functions/_adminauth.js`). The server checks every admin call again.
+- Sidebar (same flag): one inset list (Specialty, Guidelines, Help, App tour, Settings). Account, help and legal rows
+  moved into Settings. The drawer is opaque (no glass). The account card has no Sign out button (Sign out is in Profile).
+- Browser check: `test/run-settings-v2-ui.mjs` (4 sizes x light/dark, opaque, no cut text, admin hidden, confirm).
+  The older UI scripts that open Settings (`run-settings-push-ui`, `run-settings-ota`, etc.) drive the legacy layout;
+  run them with `smd_settings_v2=0` or teach them the drill-down pages.
+
 ## Architecture and rollback
 
 - `sidebar-redesign.js` remains the Settings and Experimental page builder and action/toggle owner (`SMD_openSettings`, `SMD_openExperimental`, `SMD_SETTINGS_INDEX`).
@@ -56,6 +83,26 @@ The existing `test/run-graphite-dark-ui.mjs` harness has a syntax issue that pre
 category's groups on the right. Same `settings-ui.js` nodes and handlers; CSS only. Experimental keeps its centred column.
 Phones and Split View (507 px) are unchanged.
 
+## iPad: Settings v2 split view, floating sidebar, clean header icons (owner 2026-12-16)
+Owner sent an iPad screenshot of the home header reading "DarkNotifications mode": the "..." menu's text labels
+(`redesign-system.css`, `#homeV2#homeV2#homeV2.rnav .hrf-menu #v4ThemeBtn::before{content:"Dark mode"}`, 4 IDs)
+outranked the iPad inline strip (3 IDs) after the 2026-12-12 a11y change removed the old `content:none!important`.
+The strip now repeats the same IDs plus `.hrf-inline`, so iPad header icons carry only the empty 44 px hit area;
+the phone menu keeps its labels.
+
+Settings v2 on a tablet (`html.smd-tablet`) at 768 px and wider is the iPadOS split view (`sidebar-redesign.js`
+`v2applySplit`, `settings-v2.css` `.sv2-split`): the list is a 340 px column (375 px from 1000 px), the chosen page
+fills the right pane, General opens first, tapping a row swaps the pane (never stacks), the row is marked
+(`.sv2-sel`, `aria-current`), there is no back button and the edge swipe does not pop. Escape closes Settings.
+Resizing below 768 px (narrow Split View) goes back to the drill-down. Kill switch: `localStorage smd_settings_split = "0"`.
+The legacy split in `ipad-account.css` only applies to the old Settings.
+
+The sidebar drawer on a tablet (700 px and wider) is a floating rounded panel: 360 px, 10 px from the edges, 24 px
+corners, 52 px rows, sticky header. Phones keep the 286 px drawer. A pinned always-on sidebar was not done: it
+would reflow every screen under it.
+
+Checked by `test/run-ipad-shell-ui.mjs` (workflow `ipad-shell-ui.yml`, with before pictures of main).
+
 ## Home ignores Display size (owner 2026-11-11)
 Home (`#homeV2`, incl. the StewardMD Pro banner) always draws at the Auto fit size for the device, whatever font size,
 preset or density the user picks; every other screen still follows them. `home.js` `homeFitD()` (called from
@@ -75,3 +122,41 @@ Closing the sheet by any route (Back, edge drag, a Done or save inside) is caugh
 and un-pushes the sheet after the animation. Overlays that are not the sheet (Apple Watch, Mail, Clinic) are raised above
 Settings and Settings steps under them; a poll restores it when they close. Gotcha: rows inside the pushed sheet are forced to
 `opacity:1` because page-level fade-ins let Settings show through. Test: `test/run-settings-push-ui.mjs`.
+
+## Accessibility P1: 44px targets, switch names (2026-12-12, audit 08-platform); zoom stays locked
+
+**Zoom is LOCKED (owner rule 2026-12-13, PR "no-zoom").** The 2026-12-12 change that unlocked pinch zoom made iOS zoom the
+whole app when a search box was focused, and the zoom stayed after closing it (seen in Drugs). The owner ruled that the app must
+never zoom or scroll sideways anywhere. `index.html` keeps `maximum-scale=1.0, user-scalable=no` (stops double-tap and input-focus
+zoom) and the document-level `gesturestart/gesturechange/gestureend` preventDefault guard (iOS ignores user-scalable=no).
+`test/a11y-zoom.test.mjs` and `test/run-a11y-zoom-ui.mjs` now FAIL if either lock is removed. Never unlock zoom for an audit.
+Canvas surfaces with their own gestures (Study notebook, ECG/KardiQ, 3D atlas) keep local `touch-action` handling.
+
+Hit areas: shared sub-44px controls keep their visual size and gain an invisible `::before` hit area
+in `redesign-system.css` (the 2026-10-12 pattern): header icon buttons (`#themeToggle`,
+`.smd-search-btn`, `.sb-menu-btn`, `.my-cases-btn`, `.dx-launch`, `.session-signout`, Home
+`.hrf-head .rds-icon-btn` incl. the inline menu button whose `content:none!important` strip was
+removed, `.rnav-avatar`), sidebar controls (`.sb-x`, `.smd-sba-btn`, `.sb-foot a`), and pill
+switches (`.sbr-sw`, `.smd-nav-sw`, `.hv-tg`, `.bc-sw`, `.mc-switch`, `#cblRoot .cbl-switch`).
+`today-history.css` adds a 44px `::before` hit area to `.hrf-date[data-th]` and raises `.th-today`
+and `.th-src` to 44px. `settings-ui.css` aligns `.sbr-sw:before` to `inset: -11px -3px` (48x50),
+raises `.sbr-xa-btn` to 44px, and adds `min-width: 44px` to `.settings-done`. `sidebar-redesign.js`
+sets `min-height: 44px` on `.sbr-row` and `.sbr-xa-btn`. `maik-atmosphere.css` adds a 44px
+`::before` hit area on `.mk-atmo-pre-btn`, sizes `.mk-atmo-cpick` to 44x44 (`padding: 11px` keeps
+the 22px swatch), and raises `.mk-atmo-ctxt` to 44px tall / 16px font (grid `auto-fit` prevents
+clipping). `.app-footer-link` is 44px tall (index base rule + `abx-redesign.css`), 40px buttons in
+`redesign-system.css` (`.mlr-*`, `.mc-back`, `.mc-cat`, `.rc-x/.rc-clr`) are 44px, and shared
+kit controls in `specialty-kits.css` (`.kit-link`, `.kit-inp` at 16px, `.kit-check`, `.kit-add`,
+`.kit-clear`, `.kit-seg`) are 44px.
+
+Names and state: all three Display sheet switches (`#hvAuto`, `#hvHaptics`, `#hvSounds`) render
+with `role="switch"`, `aria-checked` and `aria-label`, and `refreshD()` in `home.js` syncs all
+three (the sounds switch was missing from the sync loop). All Settings and Experimental `.sbr-sw`
+switches carry `role="switch"`, `aria-checked` and `aria-label`. The shake-to-report switch in
+`bug-report.js` renders and updates `aria-checked`. `.session-signout` gained `aria-label`.
+Not changed: `homeFitD()` Home sizing stays as the owner set it on 2026-11-11 (see above).
+
+Test: `node --test --experimental-test-module-mocks --experimental-sqlite test/a11y-zoom.test.mjs`
+(8 pass). Rendered scan: `STRICT=1 node test/run-a11y-zoom-ui.mjs` (390px light + dark: Home,
+Sidebar, Settings, Display sheet incl. expanded Aurora controls, Experimental, and Documents
+module list + form; 0 sub-44px targets and 0 unlabelled controls).

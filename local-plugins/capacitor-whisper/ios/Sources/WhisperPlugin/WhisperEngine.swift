@@ -1,5 +1,6 @@
 import Foundation
 import AVFoundation
+import WhisperObjC
 import whisper   // whisper.cpp v1.9.1 prebuilt XCFramework (module `whisper`)
 
 /// On-device Whisper capture + inference.
@@ -18,10 +19,11 @@ final class WhisperEngine {
     // Event sinks (wired by the plugin to notifyListeners). Called on arbitrary queues.
     var onState: ((String) -> Void)?
     var onPartial: ((String) -> Void)?
-    var onFinal: ((String) -> Void)?
+    /// Second argument: speech timing for this text (empty unless the session asked for timing).
+    var onFinal: ((String, [String: Any]) -> Void)?
     /// A segment transcribed mid-recording by `flushAndTranscribe` (continuous capture). Distinct
     /// from `onFinal`: the mic is still open and more segments will follow.
-    var onFlush: ((String) -> Void)?
+    var onFlush: ((String, [String: Any]) -> Void)?
     var onError: ((WhisperErr, String) -> Void)?
     /// End-of-speech detected (opt-in, see `silenceEndpointMs`). The plugin turns this into the same
     /// stop-and-transcribe the JS "stop" would do. Fires at most once per recording.
@@ -65,13 +67,30 @@ final class WhisperEngine {
     // reload) frees the context while whisper_full is still running → use-after-free → crash to home.
     private let ctxLock = NSLock()
 
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()   // rebuilt per capture: a cached input format goes stale after the live engine runs
     private var converter: AVAudioConverter?
     private var recording = false
     private var cancelled = false
 
     private var samples: [Float] = []
     private let sampleLock = NSLock()
+
+    // MARK: - Speech timing (opt-in, Endoscopy Clinical Reporting)
+    //
+    // When a session starts with `timing: true`, every whisperFinal / whisperFlush carries WHEN the
+    // speech in that chunk happened, on the device's monotonic uptime clock (ms, the same clock as
+    // ProcessInfo.systemUptime and mach_absolute_time, so it does not jump when the wall clock is
+    // changed). JS maps it to its own clock with `clockNow`. OFF by default: Scribe and MaiK Ask
+    // decode exactly as before (no_timestamps stays true for them).
+    // `sampleOrigin` is the uptime (s) of sample index 0 of this recording; `consumedSamples` counts
+    // the samples already handed to earlier flushes, so chunk N's first sample is at
+    // sampleOrigin + consumedSamples / 16000. Both are guarded by sampleLock.
+    private var wantTiming = false
+    private var allowBluetooth = false
+    private var preferredInputUID: String?
+    private var sampleOrigin: Double = -1
+    private var consumedSamples = 0
+    private var captureSerial = 0              // changes per recording; JS treats a change as a new epoch
     private let work = DispatchQueue(label: "in.stewardmd.whisper.infer", qos: .userInitiated)
 
     // Saved AVAudioSession state (restored on stop).
@@ -107,9 +126,16 @@ final class WhisperEngine {
 
     /// Begin recording. `modelPath` must already be installed & verified.
     /// `silenceEndpointMs` > 0 enables end-of-speech auto-stop (see the VAD section above).
-    func start(modelPath: String, silenceEndpointMs: Int = 0) {
+    /// `allowBluetooth` (opt-in) lets a Bluetooth headset microphone (AirPods and other hands-free
+    /// headsets) be the input. Off by default because hands-free Bluetooth lowers playback quality
+    /// for the whole phone while it is active. `preferredInputUID` picks one of `audioInputs()`.
+    func start(modelPath: String, silenceEndpointMs: Int = 0, allowBluetooth: Bool = false,
+               preferredInputUID: String? = nil, timing: Bool = false) {
         guard !recording else { return }                       // duplicate-start guard
         cancelled = false
+        self.allowBluetooth = allowBluetooth
+        self.preferredInputUID = (preferredInputUID?.isEmpty ?? true) ? nil : preferredInputUID
+        self.wantTiming = timing
         self.silenceEndpointMs = max(0, silenceEndpointMs)
         vadSawSpeech = false; vadFired = false; vadNoiseFloor = 0
         vadCalibSamples = 0; vadCalibEnergy = 0; vadPeak = 0
@@ -146,13 +172,22 @@ final class WhisperEngine {
         savedMode = session.mode
         savedOptions = session.categoryOptions
         do {
-            // Built-in mic is sufficient for dictation; omit Bluetooth routing (the option was
-            // renamed across SDKs and isn't needed here).
-            try session.setCategory(.playAndRecord, mode: .measurement,
-                                    options: [.duckOthers, .defaultToSpeaker])
+            // Built-in mic by default. Bluetooth hands-free input only when the caller opts in: the
+            // option was renamed across SDKs (allowBluetooth -> allowBluetoothHFP), so it is set by
+            // its stable raw value 0x4, which both names share.
+            var opts: AVAudioSession.CategoryOptions = [.duckOthers, .defaultToSpeaker]
+            if allowBluetooth { opts.insert(AVAudioSession.CategoryOptions(rawValue: 0x4)) }
+            try session.setCategory(.playAndRecord, mode: .measurement, options: opts)
             try session.setActive(true, options: [])
         } catch { throw WhisperError(.recordingFailure, "session") }
+        // A chosen input that is no longer connected is not an error: the system route is used and
+        // `inputName` in the timing payload says which microphone actually recorded.
+        if let uid = preferredInputUID,
+           let port = session.availableInputs?.first(where: { $0.uid == uid }) {
+            try? session.setPreferredInput(port)
+        }
 
+        engine = AVAudioEngine()                                  // fresh: reads the current hardware format
         let input = engine.inputNode
         let inFormat = input.outputFormat(forBus: 0)             // must tap in the hardware format
         guard inFormat.sampleRate > 0, inFormat.channelCount > 0 else { throw WhisperError(.recordingFailure, "no input") }
@@ -160,9 +195,13 @@ final class WhisperEngine {
               let conv = AVAudioConverter(from: inFormat, to: target) else { throw WhisperError(.recordingFailure, "converter") }
         converter = conv
 
-        sampleLock.lock(); samples.removeAll(keepingCapacity: true); sampleLock.unlock()
+        sampleLock.lock()
+        samples.removeAll(keepingCapacity: true)
+        sampleOrigin = -1; consumedSamples = 0; captureSerial += 1
+        sampleLock.unlock()
 
-        input.installTap(onBus: 0, bufferSize: 4096, format: inFormat) { [weak self] buffer, _ in
+        var tapErr: NSError?
+        let tapped = SMDCatch({ input.installTap(onBus: 0, bufferSize: 4096, format: inFormat) { [weak self] buffer, when in
             guard let self = self, let conv = self.converter else { return }
             let ratio = target.sampleRate / inFormat.sampleRate
             let cap = AVAudioFrameCount((Double(buffer.frameLength) * ratio).rounded(.up)) + 1024
@@ -176,10 +215,20 @@ final class WhisperEngine {
             guard status != .error, let ch = out.floatChannelData, out.frameLength > 0 else { return }
             let n = Int(out.frameLength)
             self.sampleLock.lock()
+            if self.sampleOrigin < 0 {
+                // Uptime of THIS buffer's first sample: the buffer's host time when the system gives
+                // one (mach_absolute_time base, same as systemUptime), else "now minus its length".
+                if when.isHostTimeValid {
+                    self.sampleOrigin = AVAudioTime.seconds(forHostTime: when.hostTime)
+                } else {
+                    self.sampleOrigin = ProcessInfo.processInfo.systemUptime - Double(n) / 16000.0
+                }
+            }
             self.samples.append(contentsOf: UnsafeBufferPointer(start: ch[0], count: n))
             self.sampleLock.unlock()
             self.checkEndpoint(ch[0], n)
-        }
+        } }, &tapErr)
+        if !tapped { converter = nil; throw WhisperError(.recordingFailure, "tap: \(tapErr?.localizedDescription ?? "")") }
 
         engine.prepare()
         do { try engine.start() } catch { input.removeTap(onBus: 0); throw WhisperError(.recordingFailure, "engine") }
@@ -244,8 +293,12 @@ final class WhisperEngine {
 
         work.async { [weak self] in
             guard let self = self else { return }
-            self.sampleLock.lock(); let audio = self.samples; self.samples.removeAll(keepingCapacity: false); self.sampleLock.unlock()
-            self.transcribe(audio: audio, language: language, initialPrompt: initialPrompt)
+            self.sampleLock.lock()
+            let audio = self.samples; self.samples.removeAll(keepingCapacity: false)
+            let mark = ChunkMark(origin: self.sampleOrigin, first: self.consumedSamples, serial: self.captureSerial)
+            self.consumedSamples += audio.count
+            self.sampleLock.unlock()
+            self.transcribe(audio: audio, language: language, initialPrompt: initialPrompt, mark: mark)
         }
     }
 
@@ -260,8 +313,12 @@ final class WhisperEngine {
         guard recording, !cancelled else { return }
         work.async { [weak self] in
             guard let self = self else { return }
-            self.sampleLock.lock(); let audio = self.samples; self.samples.removeAll(keepingCapacity: true); self.sampleLock.unlock()
-            self.transcribe(audio: audio, language: language, initialPrompt: initialPrompt, flush: true)
+            self.sampleLock.lock()
+            let audio = self.samples; self.samples.removeAll(keepingCapacity: true)
+            let mark = ChunkMark(origin: self.sampleOrigin, first: self.consumedSamples, serial: self.captureSerial)
+            self.consumedSamples += audio.count
+            self.sampleLock.unlock()
+            self.transcribe(audio: audio, language: language, initialPrompt: initialPrompt, flush: true, mark: mark)
         }
     }
 
@@ -293,12 +350,83 @@ final class WhisperEngine {
 
     // MARK: - Inference
 
-    private func transcribe(audio: [Float], language: String, initialPrompt: String, flush: Bool = false) {
-        let emit: ((String) -> Void)? = flush ? onFlush : onFinal
+    /// Where a chunk sits in its recording (see the timing section).
+    struct ChunkMark { let origin: Double; let first: Int; let serial: Int }
+
+    /// The microphones the system offers now (built-in, wired headset, Bluetooth headset, USB).
+    /// Bluetooth headsets appear only while a session allows Bluetooth, so the list can grow once
+    /// recording starts with `allowBluetooth`. Names are device names, never anything about a patient.
+    static func audioInputs() -> [[String: Any]] {
+        let s = AVAudioSession.sharedInstance()
+        let current = s.currentRoute.inputs.first?.uid
+        return (s.availableInputs ?? []).map { p in
+            ["uid": p.uid, "name": p.portName, "type": p.portType.rawValue, "current": p.uid == current]
+        }
+    }
+
+    /// Energy-based speech span inside one chunk, in sample indexes. The floor is measured from the
+    /// chunk itself (its quietest tenth), so it follows the room. nil when nothing clears it.
+    private func speechSpan(_ audio: [Float]) -> (Int, Int)? {
+        let frame = 320                                    // 20 ms
+        let count = audio.count / frame
+        guard count > 2 else { return nil }
+        var rms = [Float](repeating: 0, count: count)
+        audio.withUnsafeBufferPointer { b in
+            for f in 0..<count {
+                var sum: Float = 0
+                let base = f * frame
+                for i in 0..<frame { let v = b[base + i]; sum += v * v }
+                rms[f] = (sum / Float(frame)).squareRoot()
+            }
+        }
+        let sorted = rms.sorted()
+        let floor = min(sorted[max(0, count / 10)], vadFloorCap)
+        let thresh = max(floor * vadSpeechFactor, vadAbsoluteFloor)
+        guard let a = rms.firstIndex(where: { $0 > thresh }),
+              let z = rms.lastIndex(where: { $0 > thresh }) else { return nil }
+        return (a * frame, (z + 1) * frame)
+    }
+
+    /// Timing payload for one chunk, or [:] when timing is off or the origin is unknown.
+    /// segs: whisper segment times in 10 ms units relative to the chunk start.
+    private func timingPayload(_ audio: [Float], _ mark: ChunkMark?, _ segs: [(Int64, Int64, String)]) -> [String: Any] {
+        guard wantTiming, let m = mark, m.origin >= 0 else { return [:] }
+        let chunkStartMs = (m.origin + Double(m.first) / 16000.0) * 1000.0
+        var out: [String: Any] = [
+            "clock": "uptime",
+            "epoch": "uptime-\(m.serial)",
+            "chunkStartMs": chunkStartMs,
+            "chunkEndMs": chunkStartMs + Double(audio.count) / 16.0,
+            "inputName": AVAudioSession.sharedInstance().currentRoute.inputs.first?.portName ?? ""
+        ]
+        if let span = speechSpan(audio) {
+            out["speechStartMs"] = chunkStartMs + Double(span.0) / 16.0
+            out["speechEndMs"] = chunkStartMs + Double(span.1) / 16.0
+        }
+        if !segs.isEmpty {
+            out["segments"] = segs.map { s in
+                ["t0Ms": chunkStartMs + Double(s.0) * 10.0, "t1Ms": chunkStartMs + Double(s.1) * 10.0, "text": s.2]
+            }
+        }
+        return out
+    }
+
+    /// Decode bytes[a..<z] after moving both ends off UTF-8 continuation bytes, so a character
+    /// split across two whisper segments lands whole in the later one instead of as U+FFFD.
+    private static func decodeAligned(_ bytes: [UInt8], _ a: Int, _ z: Int) -> String {
+        var s = a, e = z
+        while s < bytes.count && s < e && (bytes[s] & 0xC0) == 0x80 { s += 1 }
+        while e < bytes.count && (bytes[e] & 0xC0) == 0x80 { e += 1 }
+        guard s < e else { return "" }
+        return String(decoding: bytes[s..<e], as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func transcribe(audio: [Float], language: String, initialPrompt: String, flush: Bool = false, mark: ChunkMark? = nil) {
+        let emit: ((String, [String: Any]) -> Void)? = flush ? onFlush : onFinal
         guard let ctx = ctx else { onError?(.transcriptionFailure, "no ctx"); return }
         if cancelled { return }
         // Too short to be meaningful (< ~0.2 s at 16 kHz) → empty final, not an error.
-        if audio.count < 3200 { if !flush { onState?("done") }; emit?(""); return }
+        if audio.count < 3200 { if !flush { onState?("done") }; emit?("", [:]); return }
 
         // Beam-search decoding — noticeably more accurate than greedy for accented (Indian) English
         // and medical terms; a little slower, which is fine for short stop-to-transcribe clips.
@@ -308,7 +436,8 @@ final class WhisperEngine {
         params.print_realtime = false
         params.print_progress = false
         params.print_timestamps = false
-        params.no_timestamps = true
+        // Segment timestamps only when the caller asked for timing; everyone else decodes as before.
+        params.no_timestamps = !wantTiming
         params.translate = false
         params.no_context = true                 // one-shot dictation, don't carry prior context
         params.suppress_blank = true
@@ -339,13 +468,18 @@ final class WhisperEngine {
         // exactly where `e0 b0 b9` belonged. Android already does it this way (whisper_jni.cpp
         // accumulates into a std::string and calls NewStringUTF once); iOS now matches.
         var bytes: [UInt8] = []
+        var segRanges: [(Int64, Int64, Int, Int)] = []     // t0, t1 (10 ms), byte start, byte end
         if ret == 0 {
             let n = whisper_full_n_segments(liveCtx)
             if n > 0 {
                 for i in 0..<n {
+                    let start = bytes.count
                     if let c = whisper_full_get_segment_text(liveCtx, i) {
                         var p = c
                         while p.pointee != 0 { bytes.append(UInt8(bitPattern: p.pointee)); p += 1 }
+                    }
+                    if wantTiming {
+                        segRanges.append((whisper_full_get_segment_t0(liveCtx, i), whisper_full_get_segment_t1(liveCtx, i), start, bytes.count))
                     }
                 }
             }
@@ -354,8 +488,13 @@ final class WhisperEngine {
         ctxLock.unlock()
         if cancelled { return }
         if ret != 0 { onError?(.transcriptionFailure, "whisper_full \(ret)"); return }
+        let segs: [(Int64, Int64, String)] = segRanges.compactMap { r in
+            let t = WhisperEngine.decodeAligned(bytes, r.2, r.3)
+            return t.isEmpty ? nil : (r.0, r.1, t)
+        }
+        let timing = timingPayload(audio, mark, segs)
         if !flush { onState?("done") }
-        emit?(text.trimmingCharacters(in: .whitespacesAndNewlines))
+        emit?(text.trimmingCharacters(in: .whitespacesAndNewlines), timing)
     }
 
     deinit { stopCapture(); freeContext() }

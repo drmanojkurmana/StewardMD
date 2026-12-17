@@ -40,10 +40,13 @@ test("the index covers every molecule the app can open, and invents none", () =>
   const openable = new Set([...Object.keys(bundle.struct), ...Object.keys(supplement.struct), ...labelNames]);
   const listed = new Set(I.all().map((r) => r.n));
   const listedN = new Set([...listed].map(norm)), openableN = new Set([...openable].map(norm));
-  assert.equal(listedN.size, openableN.size, "index lists " + listedN.size + " of " + openableN.size);
+  // A label-only name that is a synonym of a full record (cyclosporine -> Ciclosporin) is reached
+  // through that record's alias, not a second thinner row.
+  const reachN = new Set(listedN);
+  for (const r of I.all()) for (const a of r.a || []) reachN.add(norm(a));
   const phantom = [...listed].filter((n) => !openableN.has(norm(n)));
   assert.deepEqual(phantom, [], "the index must never offer a molecule that cannot then be opened");
-  const unreachable = [...openable].filter((n) => !listedN.has(norm(n)));
+  const unreachable = [...openable].filter((n) => !reachN.has(norm(n)));
   assert.deepEqual(unreachable.slice(0, 5), [], unreachable.length + " molecules are shipped but unsearchable");
 });
 
@@ -296,5 +299,14 @@ test("every draft monograph is marked, referenced and free of em/en dashes", () 
     assert.ok(!/[–—]/.test(raw), f + " has no en/em dash");
     // a draft never shadows a regulatory label or bundled record of the same molecule
     assert.ok(!readdirSync(join(ROOT, "data", "fda-labels")).includes(f), f + " is not also a label file");
+  }
+});
+
+test("cyclosporine opens the full Ciclosporin monograph, and the new skin drugs are full records", () => {
+  assert.equal(I.get("cyclosporine").n, "Ciclosporin");
+  assert.equal(I.get("Cyclosporin").n, "Ciclosporin");
+  for (const n of ["Upadacitinib", "Dupilumab", "Spesolimab", "Certolizumab Pegol"]) {
+    assert.ok(I.get(n).c, n + " row carries its class, so it is no longer label-only");
+    assert.ok(supplement.struct[n], n + " ships in the supplement");
   }
 });

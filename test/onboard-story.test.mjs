@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import fs from "node:fs";
 const require = createRequire(import.meta.url);
 const S = require("../onboard-story.js");
 
@@ -62,4 +63,14 @@ test("no font shorthand ending in 'inherit' (invalid CSS, the whole declaration 
   const fs = await import("node:fs");
   const src = fs.readFileSync(new URL("../onboard-story.js", import.meta.url), "utf8");
   assert.deepEqual(src.match(/font:\s*\d{3}\s+[^;"]+?\s+inherit\b/g) || [], []);
+});
+
+test("the swarm: strong haptics that tighten as the dots converge, ending on a hard lock (owner 2026-12-05)", () => {
+  const S = require("../onboard-story.js").PATTERNS.swarm;
+  assert.ok(S.length >= 8, "a buzz, not a single tap");
+  assert.ok(S.every((x) => x[0] === "medium" || x[0] === "heavy"), "no light taps");
+  assert.equal(S[S.length - 1][0], "heavy");
+  for (let i = 1; i < S.length; i++) assert.ok(S[i][1] > S[i - 1][1]);
+  const SRC = fs.readFileSync(new URL("../onboard-story.js", import.meta.url), "utf8");
+  assert.match(SRC, /N: small \? 1800 : Math\.min\(G\.innerWidth, G\.innerHeight\) >= 700 \? 4800 : 3200/, "more dots: 1800 / 3200 / 4800 on iPad");
 });

@@ -10,6 +10,8 @@
  *                                                           older approval gave verified:true
  *   POST /api/verifications/approve  {uid, regNo, role?}   → approve BY ROLE (see doApprove)
  *   POST /api/verifications/reject   {uid, reason}         → mark rejected
+ *   GET  /api/verifications/action   (signed email link)   → confirm page only, changes nothing
+ *   POST /api/verifications/action   (signed email link)   → approve/reject from the confirm page
  *
  * Storage: reuses CASES_KV / GHIS_KV, keys "icu:doctor:<uid>" (written by verify-doctor).
  * Secret:  VERIFY_ADMIN_TOKEN
@@ -22,6 +24,7 @@ import { emailVerified, emailTraineeVerified, emailFailed } from "../../_email.j
 import { markVerified, sendProUpsellOnce, getLifecycle } from "../../_lifecycle.js";
 import { verifyFirebaseToken } from "../../_fbauth.js";
 import { normalizeVerifyRole, isTraineeVerifyRole, recordVerifiedRole } from "../../_entitlement.js";
+import { actionSigOK as verifyActionSig } from "../../_verify_action.js";
 
 // Owners who may manage verifications (by Google account email). Override via env.OWNER_EMAILS
 // (comma-separated). Kept in sync with the intent of the app's team allowlist.
@@ -75,16 +78,17 @@ async function authOK(request, env) {
   return { ok: false, who: "" };
 }
 
-// HMAC verify for one-click email action links (uid|action signed with VERIFY_ADMIN_TOKEN).
-async function actionSigOK(env, uid, action, sig) {
-  const want = env.VERIFY_ADMIN_TOKEN || "";
-  if (!want || !sig) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(want), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const raw = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(uid + "|" + action)));
-  const expect = Array.from(raw, (b) => b.toString(16).padStart(2, "0")).join("");
-  if (expect.length !== sig.length) return false;
-  let d = 0; for (let i = 0; i < expect.length; i++) d |= expect.charCodeAt(i) ^ sig.charCodeAt(i);
-  return d === 0;
+// Email action links: HMAC over uid|action|reg|exp with VERIFY_ADMIN_TOKEN, verified by
+// _verify_action.js (shared with the signer in verify-doctor.js so the two cannot drift).
+// The emailed GET only opens a confirm page; the approve/reject fires on that page's POST,
+// so inbox link scanners and prefetchers can never trigger an action.
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+const EXPIRED_PAGE = () => htmlPage("Link expired", "This link has expired. Nothing was changed. Open the admin console and act there instead.");
+async function actionSigOK(env, uid, action, reg, exp, sig) {
+  return verifyActionSig(env.VERIFY_ADMIN_TOKEN || "", uid, action, reg, exp, sig);
 }
 
 /* Approve BY ROLE (audit 2026-09-26, vault/Role-Tiers.md section 6, finding 3).
@@ -226,25 +230,53 @@ export async function onRequest(context) {
   try { await warmTrialMode(env); } catch (e) {}   // TRIAL_ONCE_ON is a live KV flag
   if (method === "OPTIONS") return new Response(null, { status: 204 });
 
-  // ── One-click email action links (GET, HMAC-signed — no admin token needed) ──
-  if (method === "GET" && seg === "action") {
+  // ── Email action links (HMAC-signed uid|action|reg|exp — no admin token needed) ──
+  // GET opens a confirm page and changes NOTHING (link scanners/prefetchers are harmless);
+  // the confirm page's POST is what approves or rejects. Old-format links (no exp) and
+  // expired/altered links are refused on both methods.
+  if ((method === "GET" || method === "POST") && seg === "action") {
     if (!store) return htmlPage("Unavailable", "Storage is not configured.");
     const url = new URL(request.url);
-    const uid = url.searchParams.get("uid") || "";
-    const doWhat = url.searchParams.get("do") || "";
-    const sig = url.searchParams.get("sig") || "";
-    const reg = url.searchParams.get("reg") || "";
-    if (!(await actionSigOK(env, uid, doWhat, sig))) return htmlPage("Invalid or expired link", "This action link could not be verified. Open the admin page instead.");
+    const p = url.searchParams;
+    let uid = p.get("uid") || "", doWhat = p.get("do") || "", sig = p.get("sig") || "", reg = p.get("reg") || "", exp = p.get("exp") || "";
+    if (method === "POST" && !sig) {   // the confirm form posts hidden fields, not a query string
+      try { const form = await request.formData(); uid = String(form.get("uid") || uid); doWhat = String(form.get("do") || doWhat); sig = String(form.get("sig") || ""); reg = String(form.get("reg") || reg); exp = String(form.get("exp") || exp); } catch (e) {}
+    }
+    if (!exp) return EXPIRED_PAGE();   // links sent before expiry was signed in
+    if (!(await actionSigOK(env, uid, doWhat, reg, exp, sig))) return htmlPage("Invalid or expired link", "This action link could not be verified. Nothing was changed. Open the admin console and act there instead.");
+    if (doWhat !== "approve" && doWhat !== "reject") return htmlPage("Unknown action", "Nothing to do.");
+
+    if (method === "GET") {
+      const rec = (await store.get(doctorKey(uid), "json")) || {};
+      const who = escHtml(rec.email || uid);
+      const regRaw = reg || rec.regNo || rec.extractedRegNo || "";
+      const roleShown = escHtml(rec.role || "doctor");
+      const until = escHtml(new Date(Number(exp)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }));
+      const verb = doWhat === "approve"
+        ? "Approve this account" + (regRaw ? " for registration " + regRaw : "")
+        : "Block this account until the doctor uploads a valid certificate again";
+      const hidden = [["uid", uid], ["do", doWhat], ["reg", reg], ["exp", exp], ["sig", sig]]
+        .map(([k, v]) => `<input type="hidden" name="${k}" value="${escHtml(v)}">`).join("");
+      const btnBg = doWhat === "approve" ? "#15803d" : "#dc2626";
+      const btnLabel = doWhat === "approve" ? "Yes, approve" : "Yes, block";
+      return htmlPage("Confirm verification action",
+        `<p><b>${who}</b> (${roleShown})</p><p>${escHtml(verb)}.</p>` +
+        `<p style="color:#9fb0bd">This link stops working after ${until}.</p>` +
+        `<form method="post" action="/api/verifications/action">${hidden}` +
+        `<button type="submit" style="background:${btnBg};color:#fff;border:0;padding:13px 26px;border-radius:10px;font:700 15px system-ui;cursor:pointer;min-height:44px">${btnLabel}</button></form>` +
+        `<p style="color:#9fb0bd">Opening this link changed nothing. Only the button above acts.</p>`);
+    }
+
     try {
       if (doWhat === "approve") {
         let d;
         try { d = await doApprove(store, env, uid, reg); }
         catch (e) { if (e instanceof RegClaimedError) return htmlPage("Registration already in use", "This registration number belongs to another account. Open the admin page to move it."); throw e; }
-        if (d.status === "trainee_verified") return htmlPage("✓ " + (d.role === "student" ? "Student" : "Intern") + " approved", `${d.email || uid} now has full access. The prescription pad stays locked for a ${d.role}. They'll see it on next sign-in.`);
-        return htmlPage("✓ Doctor verified", `${d.email || uid} now has full access${d.regNo ? " (" + d.regNo + ")" : ""}. They'll see it on next sign-in.`);
+        if (d.status === "trainee_verified") return htmlPage("✓ " + escHtml(d.role === "student" ? "Student" : "Intern") + " approved", `${escHtml(d.email || uid)} now has full access. The prescription pad stays locked for a ${escHtml(d.role)}. They'll see it on next sign-in.`);
+        return htmlPage("✓ Doctor verified", `${escHtml(d.email || uid)} now has full access${d.regNo ? " (" + escHtml(d.regNo) + ")" : ""}. They'll see it on next sign-in.`);
       }
-      if (doWhat === "reject")  { await doReject(store, env, uid); return htmlPage("Access blocked", "This account is blocked until the doctor uploads a valid certificate again."); }
-      return htmlPage("Unknown action", "Nothing to do.");
+      await doReject(store, env, uid);
+      return htmlPage("Access blocked", "This account is blocked until the doctor uploads a valid certificate again.");
     } catch (e) { return htmlPage("Something went wrong", "Please try again in a moment."); }
   }
 

@@ -24,6 +24,11 @@ a UI freshness threshold, not a clinical threshold. Phone log events do not upda
 timestamp. Timers/countdowns are never extrapolated from phone wall time. While stale,
 the logging dock explicitly states that event times use the last received watch clock.
 
+## Code sheet PDF (2026-12-06, FASTUP 3.4)
+`codeblue-sheet.js` `buildDoc(state)` is the sheet as a Rust PDF maker document; `pdfAction` makes it with
+`SMD_RUST_PDF_FROM_DOC` (native-bridge.js) first, so the whole timeline runs over pages with page numbers. jsPDF
+(`buildPdfBytes`, one page, "+ N further events") only when Rust cannot or `smd_rust_pdf_make = "0"`.
+
 ## Validation
 
 - `swift test --package-path Packages/StewardMDWatchCore`

@@ -116,7 +116,7 @@
   // Native fallback: share the case as plain text via the iOS share sheet.
   function nativeShareText(snap){
     if (window.SMD_NATIVE && window.SMD_NATIVE.share) {
-      window.SMD_NATIVE.share({ title: (snap && snap.title) || "StewardMD — Clinical decision", text: (snap && snap.text) || "", dialogTitle: "Share case" }).catch(function () { toast("Share unavailable"); });
+      window.SMD_NATIVE.share({ title: (snap && snap.title) || "StewardMD: Clinical decision", text: (snap && snap.text) || "", dialogTitle: "Share case" }).catch(function () { toast("Share unavailable"); });
     } else { toast("Share unavailable"); }
   }
   function shareCurrent(){
@@ -128,11 +128,11 @@
       snap.text = phiRedact(snap.text || "");
       snap.title = phiRedact(snap.title || "");
       if (snap.html) snap.html = phiRedact(snap.html);
-      toast("Removed patient identifiers (" + _phi + ") before sharing — links are PUBLIC.");
+      toast("Removed patient identifiers (" + _phi + ") before sharing: links are PUBLIC.");
     }
     toast("Preparing share…");
     ensureReady(function(db, user){
-      if (!db) { try { console.error("[CASESHARE] no DB. firebase=", !!window.firebase, "firebase.firestore=", !!(window.firebase && window.firebase.firestore), "SMD_DB=", !!window.SMD_DB); } catch (e) {} toast("Cloud unavailable — reload once & try again."); return; }
+      if (!db) { try { console.error("[CASESHARE] no DB. firebase=", !!window.firebase, "firebase.firestore=", !!(window.firebase && window.firebase.firestore), "SMD_DB=", !!window.SMD_DB); } catch (e) {} toast("Cloud unavailable: reload once & try again."); return; }
       if (!user) {
         // Native guest: try an anonymous Firebase identity so we can create a REAL cloud
         // share LINK (identical to signed-in sharing). If anonymous auth is not enabled
@@ -206,7 +206,7 @@
     code = normCode(code);
     if (!/^SMD-[A-Z0-9]{5,8}$/.test(code)) { toast("Enter a valid code like SMD-7K2Q9."); return; }
     ensureReady(function(db){
-      if (!db) { toast("Cloud unavailable — check your connection."); return; }
+      if (!db) { toast("Cloud unavailable: check your connection."); return; }
       db.collection(COLL).doc(code).get().then(function(d){
         if (!d || !d.exists) { toast("Case " + code + " not found."); return; }
         var rec = d.data();
@@ -217,7 +217,7 @@
         // expiry is now enforced server-side: an expired/missing share fails the read
         var m = (e && (e.code || e.message)) || "";
         if (/permission|insufficient|denied/i.test(m)) { toast("Case " + code + " not found or expired."); return; }
-        toast("Could not open — " + friendly(e));
+        toast("Could not open: " + friendly(e));
       });
     });
   }
@@ -259,13 +259,13 @@
        + '<div class="cs-body"><div class="cs-code">'+esc(code)+'</div>'
        + '<div class="cs-sub">Anyone with this code (or link) can open this case for 30 days. <b>Do not include patient identifiers (name, MRN, contact).</b></div>'
        + '<div class="cs-row"><button class="cs-btn" id="csCopyCode">Copy code</button><button class="cs-btn sec" id="csCopyLink">Copy link</button><button class="cs-btn sec" id="csShareLink">Share…</button></div>'
-       + '<div class="cs-note">Saved to your account. This link is <b>public to anyone with the code</b> and shares the clinical decision only — never include patient names, MRN/UHID, phone, email or ID numbers. Decision support only.</div></div>');
+       + '<div class="cs-note">Saved to your account. This link is <b>public to anyone with the code</b> and shares the clinical decision only: never include patient names, MRN/UHID, phone, email or ID numbers. Decision support only.</div></div>');
     var o=overlay();
     o.querySelector("#csCopyCode").addEventListener("click", function(){ copy(code, "Code copied"); });
     o.querySelector("#csCopyLink").addEventListener("click", function(){ copy(link, "Link copied"); });
-    o.querySelector("#csShareLink").addEventListener("click", function(){ if(window.SMD_IS_NATIVE && window.SMD_NATIVE){ window.SMD_NATIVE.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code+"\n"+link, url:link}).catch(function(){ copy(link,"Link copied"); }); return; } try { if(navigator.share){ navigator.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code, url:link}).catch(function(){}); } else copy(link,"Link copied"); } catch(e){ copy(link,"Link copied"); } });
+    o.querySelector("#csShareLink").addEventListener("click", function(){ if(window.SMD_IS_NATIVE && window.SMD_NATIVE){ window.SMD_NATIVE.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code+"\n"+link, url:link}).catch(function(){ copy(link,"Link copied"); }); return; } try { if(navigator.share){ try{ window.SMD_HAPTICS && SMD_HAPTICS.light(); }catch(e0){} navigator.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code, url:link}).catch(function(){}); } else copy(link,"Link copied"); } catch(e){ copy(link,"Link copied"); } });
   }
-  function copy(t,msg){ try { if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); toast(msg); return; } } catch(e){} toast(t); }
+  function copy(t,msg){ try { if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ try{ window.SMD_HAPTICS && SMD_HAPTICS.success(); }catch(e0){} }, function(){}); toast(msg); return; } } catch(e){} toast(t); }
 
   function openPrompt(){
     show('<div class="cs-head"><h3>Open shared case</h3><button class="cs-x" data-cs-x aria-label="Close">×</button></div>'
@@ -290,7 +290,7 @@
        + '<div class="cs-body"><div class="cs-sub">'+esc(code)+(when?" · shared "+esc(when):"")+'</div>'
        + (by?'<div class="cs-by" style="text-align:center;font:600 12.5px var(--f);color:var(--ink);margin:-8px 0 14px">'+by+'</div>':'')
        + '<div class="cs-viewer">'+((rec.html && sanitizeHTML(rec.html)) || ("<pre style=\"white-space:pre-wrap\">"+esc(rec.text||"")+"</pre>"))+'</div>'
-       + '<div class="cs-note">Read-only shared case. Decision support only — verify against clinical judgment &amp; local protocol.</div></div>');
+       + '<div class="cs-note">Read-only shared case. Decision support only: verify against clinical judgment &amp; local protocol.</div></div>');
   }
 
   // auto-open ?case=CODE links (after firebase has had a chance to load)

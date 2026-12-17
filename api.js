@@ -33,8 +33,8 @@
     // Brand-name search — returns individual brands whose name matches q (e.g.
     // "pantocid"). Degrades to empty if the API predates the endpoint (404 → null).
     searchBrands: function (q, limit) { return api("/brand-search?q=" + encodeURIComponent(q || "") + "&limit=" + (limit || 12)).then(function (d) { return d || { results: [], unavailable: true }; }); },
-    composition: function (name, sort, tier, limit, offset, q) {
-      return api("/composition?name=" + encodeURIComponent(name) + "&sort=" + (sort || "relevance") + "&tier=" + (tier || "all") + "&limit=" + (limit || PAGE) + "&offset=" + (offset || 0) + (q ? "&q=" + encodeURIComponent(q) : ""));
+    composition: function (name, sort, tier, limit, offset, q, form) {
+      return api("/composition?name=" + encodeURIComponent(name) + "&sort=" + (sort || "relevance") + "&tier=" + (tier || "all") + "&limit=" + (limit || PAGE) + "&offset=" + (offset || 0) + (q ? "&q=" + encodeURIComponent(q) : "") + (form ? "&form=" + encodeURIComponent(form) : ""));
     },
     // A-to-Z browse of molecule names (composition only — no brands). Null if the deployed API
     // predates the endpoint, so the caller can fall back to the on-device formulary.
@@ -121,9 +121,12 @@
    * Drugs Database — full-screen browser overlay (window.MEDDB)
    * ============================================================ */
   var root = null, q2 = "", t2 = null;
-  var st = { name: null, sort: "relevance", tier: "all", info: null, brands: [], total: 0, offset: 0, loading: false, bq: "" };
+  var st = { name: null, sort: "relevance", tier: "all", info: null, brands: [], total: 0, offset: 0, loading: false, loadingMore: false, bq: "", compSeq: 0, bqSeq: 0 };
   var TIER_LABEL = { all: "", branded: "top-branded", generic: "top-generic" };
+  var SORT_LABEL = { relevance: "Relevance", price_asc: "Price: Low to high", price_desc: "Price: High to low" };
+  var SORT_SHORT = { relevance: "Relevance", price_asc: "Low to high", price_desc: "High to low" };
   var monoCache = {};
+  var nppaBareCache = {};
 
   // Shared monochrome SVG icon accessor (window.ICONS catalog from home.js); guarded for
   // load order with an empty-string fallback. Keeps the Drugs Database (#dbOverlay) chrome
@@ -153,6 +156,16 @@
     document.body.appendChild(root);
     root.querySelector("#dbBrandBtn").addEventListener("click", openDrawer);
     root.querySelector("#dbDwx").addEventListener("click", closeDrawer);
+    root.addEventListener("click", function (e) {
+      var row = pickCb && e.target && e.target.closest ? e.target.closest(".db-pick[data-pick-id]") : null;
+      if (!row) return;
+      var id = row.getAttribute("data-pick-id"), hit = null;
+      for (var i = 0; i < st.brands.length; i++) if (String(st.brands[i].id) === id) { hit = st.brands[i]; break; }
+      if (!hit) return;
+      var cb = pickCb; pickCb = null;
+      close();
+      try { cb(hit); } catch (err) {}
+    });
     root.querySelector("#dbScrim").addEventListener("click", closeDrawer);
     root.querySelector("#dbBack").addEventListener("click", function () {
       closeDrawer(); if (st.name) { st.name = null; renderList(); } else close();
@@ -294,27 +307,36 @@
     } else if (cls.loading && !cls.list.length) {
       body = '<div class="db-empty">Loading classes…</div>';
     } else {
-      var q = cls.q.toLowerCase();
-      var shown = q ? cls.list.filter(function (c) { return c.name.toLowerCase().indexOf(q) >= 0; }) : cls.list;
+      function clsBodyHtml() {
+        var q = cls.q.toLowerCase();
+        var shown = q ? cls.list.filter(function (c) { return c.name.toLowerCase().indexOf(q) >= 0; }) : cls.list;
+        return '<div class="db-sec-l">' + dbIco("pills") + " Pharmacological classes" + (cls.offline ? ' <span class="db-azoff">offline list</span>' : "") +
+          (shown.length ? ' <span class="db-azoff">' + shown.length + "</span>" : "") + "</div>" +
+          (shown.length ? shown.map(clsRowHTML).join("") : '<div class="db-empty">No class matches “' + esc(cls.q) + '”.</div>');
+      }
       body = '<div class="db-searchbar db-clsfilter">' + dbIco("search", "db-search-ic") +
           '<input id="dbClsQ" class="db-search" type="text" placeholder="Filter classes (e.g. cephalosporin, blocker)…" autocomplete="off" value="' + esc(cls.q) + '"></div>' +
-        '<div class="db-sec-l">' + dbIco("pills") + " Pharmacological classes" + (cls.offline ? ' <span class="db-azoff">offline list</span>' : "") +
-          (shown.length ? ' <span class="db-azoff">' + shown.length + "</span>" : "") + "</div>" +
-        (shown.length ? shown.map(clsRowHTML).join("") : '<div class="db-empty">No class matches “' + esc(cls.q) + '”.</div>');
+        '<div id="dbClsOut">' + clsBodyHtml() + "</div>";
     }
     r.innerHTML = browseTabsHTML() + body;
     bindBrowseTabs(r);
+    function bindClsRows(scope) {
+      scope.querySelectorAll("[data-cls]").forEach(function (b) {
+        b.addEventListener("click", function () { clsOpen(b.getAttribute("data-cls")); });
+      });
+    }
     var ci = r.querySelector("#dbClsQ");
     if (ci) {
       ci.addEventListener("keydown", function (e) { e.stopPropagation(); });
       ci.addEventListener("input", function () {
-        cls.q = ci.value; var pos = ci.selectionStart; renderClasses();
+        cls.q = ci.value;
+        var out = r.querySelector("#dbClsOut");
+        if (out) { out.innerHTML = clsBodyHtml(); bindClsRows(out); return; }
+        var pos = ci.selectionStart; renderClasses();
         var n = root.querySelector("#dbClsQ"); if (n) { try { n.focus(); n.setSelectionRange(pos, pos); } catch (e) {} }
       });
     }
-    r.querySelectorAll("[data-cls]").forEach(function (b) {
-      b.addEventListener("click", function () { clsOpen(b.getAttribute("data-cls")); });
-    });
+    bindClsRows(r);
     r.querySelectorAll(".db-comp[data-comp]").forEach(function (b) {
       b.addEventListener("click", function () { openComposition(b.getAttribute("data-comp")); });
     });
@@ -400,7 +422,7 @@
   function detailHost() { if (isWide()) { ensureSplit(); return root.querySelector("#dbMain"); } clearSplit(); return root.querySelector("#dbBody"); }
   function renderMainPlaceholder() {
     var m = root.querySelector("#dbMain"); if (!m) return;
-    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list — details open here.</div></div></div>';
+    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list: details open here.</div></div></div>';
   }
   // Re-render the current view when crossing the breakpoint (rotation, fold, resize).
   function trackWide() {
@@ -424,6 +446,7 @@
       (isWide() ? '' : '<h1 class="db-bigt">Drugs</h1>') +
       '<div class="db-searchbar">' + dbIco("search", "db-search-ic") + '<input id="dbSearch" class="db-search" type="text" placeholder="Search a drug or brand (e.g. pantoprazole, augmentin, monocef)…" autocomplete="off" value="' + esc(q2) + '"></div>' +
       '<div class="db-note"><span id="dbCount">412,224</span> Indian brands · search a molecule or brand name, or browse the molecules A-Z below.</div>' +
+      ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? '<div id="dbShelf"' + (q2.length >= MINLEN ? ' hidden' : '') + '>' + SMD_MONO_PLUS.shelfHTML() + '</div>' : '') +
       '<div id="dbResults" class="db-results"></div>';
     updateCount();
     var si = b.querySelector("#dbSearch");
@@ -436,12 +459,14 @@
   function renderList() {
     st.name = null; setTitle("Drugs", false);
     var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; closeDrawer();
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} }
     renderSideList();
     if (isWide()) renderMainPlaceholder();
   }
   function onListInput(v) {
     q2 = (v || "").trim();
     if (t2) clearTimeout(t2);
+    var shelf = root.querySelector("#dbShelf"); if (shelf) shelf.hidden = q2.length >= MINLEN;   // smd_mono_plus Saved / Recent
     var r = root.querySelector("#dbResults");
     if (q2.length < MINLEN) { az.seq++; renderBrowse(true); return; }       // back to the browser as the query is cleared
     var q = q2;
@@ -598,28 +623,30 @@
   }
 
   // Resolve molecule detail when bare composition has no direct D1 row (e.g. "Tirzepatide")
-  function resolveMoleculeDetail(name) {
+  function resolveMoleculeDetail(name, seq) {
     var base = (typeof clinicalKey === "function") ? clinicalKey(name) : name;
     MEDAPI.searchCompositions(base, 8).then(function (res) {
+      if (seq && seq !== st.compSeq) return;
       var hits = (res && res.results) || [];
       var withBrands = hits.filter(function (h) { return (h.brands || 0) > 0; });
       if (withBrands.length) {
         var top = withBrands[0];
         st._variantComp = top.composition;
         MEDAPI.composition(top.composition, st.sort, st.tier, PAGE, 0, st.bq).then(function (vd) {
+          if (seq && seq !== st.compSeq) return;
           if (vd && vd.brands && vd.brands.length) {
-            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming };
+            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming, ceilingPrice: vd.ceilingPrice };
             st.total = vd.total || vd.brands.length;
-            st.brands = vd.brands;
+            st.brands = sortBrands(vd.brands, st.sort);
             renderDetail();
             return;
           }
           fallbackMoleculeDetail(name);
-        }).catch(function () { fallbackMoleculeDetail(name); });
+        }).catch(function () { if (!seq || seq === st.compSeq) fallbackMoleculeDetail(name); });
         return;
       }
       fallbackMoleculeDetail(name);
-    }).catch(function () { fallbackMoleculeDetail(name); });
+    }).catch(function () { if (!seq || seq === st.compSeq) fallbackMoleculeDetail(name); });
   }
 
   function fallbackMoleculeDetail(name) {
@@ -629,45 +656,92 @@
     renderDetail();
   }
 
+  /* ---- deterministic brand price sort ---- */
+  function sortBrands(brands, sort) {
+    var list = (brands || []).slice();
+    if (sort !== "price_asc" && sort !== "price_desc") return list;
+    var asc = sort === "price_asc";
+    list.sort(function (a, b) {
+      var av = (a && a.mrp != null && a.mrp !== "") ? Number(a.mrp) : NaN;
+      var bv = (b && b.mrp != null && b.mrp !== "") ? Number(b.mrp) : NaN;
+      var aOk = typeof av === "number" && isFinite(av);
+      var bOk = typeof bv === "number" && isFinite(bv);
+      if (aOk !== bOk) return aOk ? -1 : 1;
+      if (aOk && av !== bv) return asc ? (av - bv) : (bv - av);
+      return String((a && a.brand) || "").localeCompare(String((b && b.brand) || ""));
+    });
+    return list;
+  }
+
   /* ---- composition detail view ---- */
   function openComposition(name, sort, tier) {
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) SMD_LAZY_BOOT.load("drugs_ddi").catch(function () {}); } catch (e) {}
     ensureRoot();
     if (!root.classList.contains("on")) { root.classList.add("on"); document.body.classList.add("db-lock"); }
     if (st.name !== name) { st.bq = ""; st._variantComp = null; }
-    st.name = name; st.sort = sort || "relevance"; st.tier = tier || "all"; st.info = null; st.brands = []; st.total = 0; st.offset = 0;
+    st.name = name; st.sort = sort || "relevance"; st.tier = tier || "all"; st.info = null; st.brands = []; st.total = 0; st.offset = 0; st.loadingMore = false;
     setTitle(name, true);
     detailHost().innerHTML = '<div class="db-empty">Loading ' + esc(name) + '…</div>';
     if (isWide() && !root.querySelector("#dbSide #dbSearch")) renderSideList();
     loadComposition(true);
   }
   function loadComposition(first) {
-    if (st.loading) return; st.loading = true;
-    MEDAPI.composition(st.name, st.sort, st.tier, PAGE, st.offset, st.bq).then(function (d) {
-      st.loading = false;
-      if (!d || st.name !== d.composition) {
+    if (!first && st.loadingMore) return;
+    if (first) { st.loading = true; } else { st.loadingMore = true; }
+    var seq = first ? ++st.compSeq : st.compSeq;
+    var reqSort = st.sort, reqTier = st.tier, reqName = st.name, reqBq = st.bq;
+    var compName = (!first && st._variantComp) ? st._variantComp : reqName;
+    MEDAPI.composition(compName, reqSort, reqTier, PAGE, st.offset, reqBq).then(function (d) {
+      if (seq !== st.compSeq || reqName !== st.name) return;
+      st.loading = false; st.loadingMore = false;
+      if (!d || (compName !== d.composition && reqName !== d.composition)) {
         if (first) {
-          resolveMoleculeDetail(st.name);
+          resolveMoleculeDetail(reqName, seq);
           return;
         }
         return;
       }
-      if (first) { st.info = d; st.total = d.total || 0; st.brands = d.brands || []; renderDetail(); }
-      else { st.brands = st.brands.concat(d.brands || []); appendBrands(d.brands || []); }
-    }).catch(function () {
-      st.loading = false;
       if (first) {
-        resolveMoleculeDetail(st.name);
+        st.info = d;
+        st.total = d.total || 0;
+        st.brands = sortBrands(d.brands || [], st.sort);
+        renderDetail();
+      } else {
+        st.brands = sortBrands(st.brands.concat(d.brands || []), st.sort);
+        if (st.sort === "price_asc" || st.sort === "price_desc") {
+          var l = root.querySelector("#dbBrands");
+          if (l) l.innerHTML = st.brands.map(brandHTML).join("");
+          renderMore();
+        } else {
+          appendBrands(d.brands || []);
+        }
+      }
+    }).catch(function () {
+      if (seq !== st.compSeq || reqName !== st.name) return;
+      st.loading = false; st.loadingMore = false;
+      if (first) {
+        resolveMoleculeDetail(reqName, seq);
       }
     });
   }
   function sortBtn(key, label) {
-    return '<button class="db-sort' + (st.sort === key ? " on" : "") + '" data-sort="' + key + '">' + label + '</button>';
+    var on = st.sort === key;
+    return '<button type="button" class="db-sort' + (on ? " on" : "") + '" role="menuitemradio" aria-checked="' + (on ? "true" : "false") + '" data-sort="' + key + '">' +
+      '<span class="db-sort-lbl">' + esc(label) + '</span>' +
+      '<span class="db-sort-chk" aria-hidden="true">' + (on ? "&#10003;" : "") + '</span></button>';
   }
   function tierBtn(key, label) {
-    return '<button class="db-tier' + (st.tier === key ? " on" : "") + '" data-tier="' + key + '">' + label + '</button>';
+    var on = st.tier === key;
+    return '<button type="button" class="db-tier' + (on ? " on" : "") + '" aria-pressed="' + (on ? "true" : "false") + '" data-tier="' + key + '">' + esc(label) + '</button>';
   }
   function brandHTML(b) {
     var meta = [b.form, b.pack].filter(Boolean).join(" · ");
+    // Pick mode (opened from BugCompass Start war): each brand is a real button that hands the brand back.
+    if (pickCb) return '<button type="button" class="db-brand db-pick' + (b.discontinued ? " disc" : "") + '" data-pick-id="' + esc(String(b.id)) + '" aria-label="Use ' + esc(b.brand) + ' in the prescription">' +
+      '<span class="db-brand-main"><span class="db-brand-name">' + esc(b.brand) + '</span>' +
+      '<span class="db-brand-mfr">' + esc(b.manufacturer || "—") + '</span>' +
+      (meta ? '<span class="db-brand-meta">' + esc(meta) + '</span>' : '') + '</span>' +
+      '<span class="db-brand-price">' + (b.mrp != null ? esc(inr(b.mrp)) : '<span class="db-na">—</span>') + '</span></button>';
     return '<div class="db-brand' + (b.discontinued ? " disc" : "") + '">' +
       '<div class="db-brand-main"><div class="db-brand-name">' + esc(b.brand) + (b.discontinued ? ' <span class="db-disc">discontinued</span>' : '') + '</div>' +
       '<div class="db-brand-mfr">' + esc(b.manufacturer || "—") + '</div>' +
@@ -711,21 +785,220 @@
       wireFigButtons(host);
     });
   }
+  function nppaItemLabel(cp) {
+    if (!cp) return "";
+    var parts = [];
+    if (cp.strength) parts.push(String(cp.strength).trim());
+    if (cp.form) {
+      var f = String(cp.form).trim();
+      parts.push(f.charAt(0).toUpperCase() + f.slice(1));
+    }
+    return parts.join(" ");
+  }
+  function nppaCeilingInner(cp) {
+    if (!cp || cp.price == null || cp.price === "") return "";
+    var num = Number(cp.price);
+    if (!isFinite(num)) return "";
+    var meta = [];
+    if (cp.date) meta.push('<span class="db-nppa-nw">Notified ' + esc(cp.date) + '</span>');
+    if (cp.soNo) meta.push('<span class="db-nppa-nw">S.O. ' + esc(cp.soNo) + '</span>');
+    return '<b>' + esc(inr(cp.price)) + '</b>' +
+      (cp.unit ? ' <span class="db-nppa-u">(' + esc(cp.unit) + ')</span>' : '') +
+      (meta.length ? ' <span class="db-nppa-d">· ' + meta.join(' · ') + '</span>' : '');
+  }
+  function nppaCeilingLines(cp) {
+    var list = Array.isArray(cp) ? cp : [cp];
+    var lines = [];
+    for (var i = 0; i < list.length; i++) {
+      var inner = nppaCeilingInner(list[i]);
+      if (!inner) continue;
+      var lbl = (Array.isArray(cp) || (list[i] && list[i].strength)) ? nppaItemLabel(list[i]) : "";
+      lines.push((lbl ? '<span class="db-nppa-f">' + esc(lbl) + ':</span> ' : "") + inner);
+    }
+    return lines;
+  }
+  function nppaCeilingHTML(cp) {
+    var lines = nppaCeilingLines(cp);
+    if (!lines.length) return "";
+    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + lines.join("<br>") + '</div>';
+  }
+  function nppaDrawerHTML(cp) {
+    var list = Array.isArray(cp) ? cp : [cp];
+    var rows = [];
+    for (var i = 0; i < list.length; i++) {
+      var inner = nppaCeilingInner(list[i]);
+      if (!inner) continue;
+      var lbl = nppaItemLabel(list[i]);
+      rows.push('<div class="db-dw-nppa-row">' + (lbl ? '<span class="db-nppa-f">' + esc(lbl) + ':</span> ' : "") + inner + '</div>');
+    }
+    if (!rows.length) return "";
+    return '<div class="db-dw-nppa" id="dbDwNppa" role="region" aria-label="NPPA ceiling price"><div class="db-dw-nppa-h">NPPA ceiling price</div>' + rows.join("") + '</div>';
+  }
+  function hasInlineStrength(comp) {
+    return /\([^)]*\d/.test(String(comp || ""));
+  }
+  function fmtStrengthTag(s) {
+    return String(s || "").trim().replace(/(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g|ml|iu|%)\b/gi, function (_, n, u) {
+      return n + " " + u.toLowerCase();
+    });
+  }
+  function strengthNum(s) {
+    var m = String(s || "").match(/(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g)/i);
+    if (!m) return 999999;
+    var v = parseFloat(m[1]), u = m[2].toLowerCase();
+    if (u === "g" || u === "gm") v *= 1000;
+    else if (u === "mcg" || u === "ug") v *= 0.001;
+    return v;
+  }
+  function hasModifiedReleaseBrands(brands) {
+    for (var i = 0; i < (brands || []).length; i++) {
+      var b = brands[i];
+      if (/\b(sr|er|pr|xl|mr|cr|sustained|extended|modified)\b/i.test([b.brand, b.form, b.pack].join(" "))) return true;
+    }
+    return false;
+  }
+  function resolveBareCeilingPrice(d) {
+    if (!d || !d.composition || d.ceilingPrice) return;
+    var comp = String(d.composition).trim();
+    if (!comp || hasInlineStrength(comp) || /\s\+\s/.test(comp)) return;
+    if (Object.prototype.hasOwnProperty.call(nppaBareCache, comp)) {
+      if (nppaBareCache[comp]) applyResolvedCeiling(comp, nppaBareCache[comp]);
+      return;
+    }
+    var reBase = new RegExp("^" + comp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\(([^)]+)\\)$", "i");
+    MEDAPI.searchCompositions(comp, 25).then(function (res) {
+      var hits = ((res && res.results) || []).filter(function (h) {
+        var m = h && h.composition && String(h.composition).match(reBase);
+        return !!(m && /\d/.test(m[1]));
+      });
+      if (!hits.length) { nppaBareCache[comp] = null; return; }
+      hits.sort(function (a, b) { return (b.brands || 0) - (a.brands || 0); });
+      var top = hits.slice(0, 4);
+      var reqs = [];
+      var wantMR = hasModifiedReleaseBrands(st.brands);
+      top.forEach(function (h, idx) {
+        var sm = String(h.composition).match(reBase);
+        var stLabel = fmtStrengthTag(sm ? sm[1] : "");
+        var baseP = MEDAPI.composition(h.composition, "relevance", "all", 1, 0).then(function (vd) {
+          return { strength: stLabel, cp: vd && vd.ceilingPrice, defForm: "tablet" };
+        }).catch(function () { return null; });
+        reqs.push(baseP);
+        if (wantMR && idx < 2) {
+          reqs.push(Promise.all([
+            baseP,
+            MEDAPI.composition(h.composition, "relevance", "all", 1, 0, "", "Modified Release Tablet").catch(function () { return null; })
+          ]).then(function (pair) {
+            var baseRes = pair[0], vd = pair[1];
+            var cp = vd && vd.ceilingPrice;
+            if (!cp) return null;
+            var bc = baseRes && baseRes.cp;
+            if (!Array.isArray(cp) && !Array.isArray(bc) && bc && !cp.form && bc.price === cp.price && (bc.unit || "") === (cp.unit || "") && (bc.soNo || "") === (cp.soNo || "")) {
+              return null;
+            }
+            return { strength: stLabel, cp: cp, defForm: "modified release tablet" };
+          }));
+        }
+      });
+      Promise.all(reqs).then(function (results) {
+        var out = [], seen = {};
+        results.forEach(function (item) {
+          if (!item || !item.cp) return;
+          var arr = Array.isArray(item.cp) ? item.cp : [item.cp];
+          arr.forEach(function (c) {
+            if (!c || c.price == null || c.price === "" || !isFinite(Number(c.price))) return;
+            var frm = c.form || item.defForm || "";
+            var key = [item.strength, frm, c.price, c.unit || "", c.soNo || ""].join("|");
+            if (seen[key]) return;
+            seen[key] = 1;
+            out.push({ strength: item.strength, form: frm, price: c.price, unit: c.unit || "", soNo: c.soNo || "", date: c.date || "", source: c.source || "" });
+          });
+        });
+        out.sort(function (a, b) {
+          var ds = strengthNum(a.strength) - strengthNum(b.strength);
+          if (ds !== 0) return ds;
+          return String(a.form || "").localeCompare(String(b.form || ""));
+        });
+        nppaBareCache[comp] = out.length ? out : null;
+        if (out.length) applyResolvedCeiling(comp, out);
+      });
+    }).catch(function () {});
+  }
+  function applyResolvedCeiling(comp, cp) {
+    if (!st.info || st.name !== comp) return;
+    st.info.ceilingPrice = cp;
+    var host = detailHost();
+    if (host) {
+      var existing = host.querySelector("#dbNppaCeiling");
+      var html = nppaCeilingHTML(cp);
+      if (html) {
+        if (existing) existing.outerHTML = html;
+        else {
+          var head = host.querySelector(".db-head");
+          if (head) head.insertAdjacentHTML("afterend", html);
+        }
+      }
+    }
+    var dw = root && root.querySelector("#dbDwBody");
+    if (dw) {
+      var dwe = dw.querySelector("#dbDwNppa");
+      var dwh = nppaDrawerHTML(cp);
+      if (dwh) {
+        if (dwe) dwe.outerHTML = dwh;
+        else {
+          var bh = dw.querySelector(".db-brands-h");
+          if (bh) bh.insertAdjacentHTML("beforebegin", dwh);
+        }
+      }
+    }
+  }
+  function closeSortMenu() {
+    if (!root) return;
+    var m = root.querySelector("#dbSortMenu"), b = root.querySelector("#dbSortBtn");
+    if (m) m.hidden = true;
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+  function syncDrawerControls() {
+    var dw = root && root.querySelector("#dbDwBody");
+    if (!dw) return;
+    dw.querySelectorAll(".db-tier").forEach(function (x) {
+      var on = x.getAttribute("data-tier") === st.tier;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var sb = dw.querySelector("#dbSortBtn");
+    if (sb) {
+      var sl = sb.querySelector(".db-sort-btn-txt");
+      if (sl) sl.textContent = "Sort: " + (SORT_SHORT[st.sort] || "Relevance");
+      sb.setAttribute("aria-label", "Sort brands, currently " + (SORT_LABEL[st.sort] || "Relevance"));
+    }
+    dw.querySelectorAll(".db-sort").forEach(function (x) {
+      var on = x.getAttribute("data-sort") === st.sort;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-checked", on ? "true" : "false");
+      var chk = x.querySelector(".db-sort-chk");
+      if (chk) chk.innerHTML = on ? "&#10003;" : "";
+    });
+  }
   function renderDetail() {
     var d = st.info, b = detailHost();
+    if (!d.ceilingPrice && nppaBareCache[d.composition]) d.ceilingPrice = nppaBareCache[d.composition];
     var cls = compClass(d.composition, d["class"]);
     var chips = [cls, d.action_class].filter(Boolean).map(function (c) { return '<span class="db-chip">' + esc(c) + '</span>'; }).join("");
     var brandsBody = st.brands.length ? st.brands.map(brandHTML).join("")
       : '<div class="db-empty">No ' + (TIER_LABEL[st.tier] ? TIER_LABEL[st.tier] + " " : "") + 'brands listed for this generic.</div>';
     var cnt = st.total ? st.total.toLocaleString() : st.brands.length;
+    var cntLabel = cnt + (Number(st.total || st.brands.length) === 1 ? " brand" : " brands");
     // monograph + footer disclaimer in the main body (no top banner)
     b.innerHTML =
       '<div class="db-head"><div class="db-gen">' + esc(d.composition) + '</div><div class="db-chips">' + chips + '</div>' +
         ((window.SMD_RENAL_DOSE && SMD_RENAL_DOSE.buttonHTML) ? SMD_RENAL_DOSE.buttonHTML(d.composition) : '') +
-        ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') + '</div>' +
+        ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') +
+        ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS.headHTML(d.composition) : '') + '</div>' +
+      nppaCeilingHTML(d.ceilingPrice) +
       (d.habit_forming ? '<div class="db-hf">Habit forming: <b>' + esc(d.habit_forming) + '</b></div>' : '') +
       figCard(d) +
       '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>';
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) { try { SMD_MONO_PLUS.pushRecent(d.composition); } catch (e) {} }
     wireFigButtons(b);
     figCardLate(d);
     // Shared pictures and animations for this drug and its class, from the one Image Library bank (owner 2026-11-23).
@@ -739,9 +1012,22 @@
     var dw = root.querySelector("#dbDwBody");
     dw.innerHTML =
       '<div class="db-dwsearch">' + dbIco("search", "db-dwsearch-ic") + '<input id="dbBrandQ" class="db-dwsearch-i" type="text" placeholder="Search brands by name…" autocomplete="off" value="' + esc(st.bq) + '"></div>' +
-      '<div class="db-filters"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
-      '<div class="db-brands-h"><span>' + cnt + ' brands</span>' +
-        '<span class="db-sorts">' + sortBtn("relevance", "Relevance") + sortBtn("price_asc", "Price: Low→High") + sortBtn("price_desc", "Price: High→Low") + '</span></div>' +
+      '<div class="db-filters" role="group" aria-label="Filter brands by manufacturer tier"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
+      nppaDrawerHTML(d.ceilingPrice) +
+      '<div class="db-brands-h"><span class="db-brands-cnt" role="status" aria-atomic="true">' + cntLabel + '</span>' +
+        '<div class="db-sort-wrap" id="dbSortWrap">' +
+          '<button type="button" class="db-sort-btn" id="dbSortBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sort brands, currently ' + esc(SORT_LABEL[st.sort] || "Relevance") + '">' +
+            '<span class="db-sort-btn-txt">Sort: ' + esc(SORT_SHORT[st.sort] || "Relevance") + '</span>' +
+            dbIco("chev", "db-ico db-sort-chev") +
+          '</button>' +
+          '<div class="db-sort-menu" id="dbSortMenu" role="menu" aria-label="Sort brands" hidden>' +
+            sortBtn("relevance", "Relevance") +
+            sortBtn("price_asc", "Price: Low to high") +
+            sortBtn("price_desc", "Price: High to low") +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      (pickCb ? '<div class="db-pick-hint">Tap a brand to use it in your prescription</div>' : '') +
       '<div id="dbBrands" class="db-brand-list">' + brandsBody + '</div>' +
       '<div id="dbMore"></div>';
     var bqi = dw.querySelector("#dbBrandQ");
@@ -753,11 +1039,47 @@
         st._bqt = setTimeout(function () { if (v !== st.bq) { st.bq = v; reloadBrands(); } }, DEBOUNCE);
       });
     }
+    var sbtn = dw.querySelector("#dbSortBtn"), smenu = dw.querySelector("#dbSortMenu");
+    if (sbtn && smenu) {
+      sbtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = smenu.hidden;
+        smenu.hidden = !open;
+        sbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          var act = smenu.querySelector(".db-sort.on") || smenu.querySelector(".db-sort");
+          if (act) try { act.focus(); } catch (x) {}
+        }
+      });
+      smenu.addEventListener("keydown", function (e) {
+        var items = Array.prototype.slice.call(smenu.querySelectorAll(".db-sort"));
+        var idx = items.indexOf(document.activeElement);
+        if (e.key === "Escape") { e.stopPropagation(); closeSortMenu(); try { sbtn.focus(); } catch (x) {} }
+        else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+        else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      });
+    }
     dw.querySelectorAll(".db-sort").forEach(function (x) {
-      x.addEventListener("click", function () { var s = x.getAttribute("data-sort"); if (s !== st.sort) { dwOpen = true; openComposition(st.name, s, st.tier); } });
+      x.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var s = x.getAttribute("data-sort");
+        closeSortMenu();
+        if (s && s !== st.sort) {
+          st.sort = s;
+          syncDrawerControls();
+          reloadBrands();
+        }
+      });
     });
     dw.querySelectorAll(".db-tier").forEach(function (x) {
-      x.addEventListener("click", function () { var tt = x.getAttribute("data-tier"); if (tt !== st.tier) { dwOpen = true; openComposition(st.name, st.sort, tt); } });
+      x.addEventListener("click", function () {
+        var tt = x.getAttribute("data-tier");
+        if (tt && tt !== st.tier) {
+          st.tier = tt;
+          syncDrawerControls();
+          reloadBrands();
+        }
+      });
     });
     // glowing "Available brands (N)" button in the header
     var bb = root.querySelector("#dbBrandBtn");
@@ -769,8 +1091,11 @@
       if (!nBrands) { bb.style.display = "none"; }
       else { bb.style.display = ""; bb.setAttribute("aria-label", cnt + (nBrands === 1 ? " brand" : " brands") + " available"); bb.innerHTML = dbIco("pills") + '<span class="db-bb-lbl"><b>' + cnt + '</b>' + (nBrands === 1 ? " brand" : " brands") + '</span>'; }
     }
+    // Save sits beside Brands as a bookmark; Renal dose / Dose for a patient join the page's action row.
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, d.composition); } catch (e) {} }
     if (dwOpen) openDrawer();
     loadStructured(d.composition);
+    resolveBareCeilingPrice(d);
     renderMore();
   }
 
@@ -807,7 +1132,7 @@
   function renderMono(c, resp) {
     if (!resp || !resp.found) { c.innerHTML = '<div class="db-mono-none">No prescribing monograph for this molecule yet (India-only or not matched). Brand &amp; price data below.</div>'; return; }
     if (resp.combo) {
-      var html = '<div class="db-msrc">Combination product — prescribing details shown per component. Verify against local guidance.</div>';
+      var html = '<div class="db-msrc">Combination product: prescribing details shown per component. Verify against local guidance.</div>';
       (resp.components || []).forEach(function (comp) {
         html += '<div class="db-cmono"><div class="db-cmono-h">' + dbIco("pills") + ' ' + esc(comp.name) + '</div>' +
           (comp.monograph ? sectionsHTML(comp.monograph, { indication: 1 }) : '<div class="db-mono-none">No monograph available for this component yet.</div>') +
@@ -832,25 +1157,36 @@
     } else m.innerHTML = '<div class="db-allshown">All ' + st.brands.length.toLocaleString() + ' brands shown</div>';
   }
 
-  // Re-query only the brand list for the drawer's "search brands by name" box.
-  // Replaces the list in place (keeps the search input focused); race-safe via a
-  // query token so a slower earlier response can't clobber a newer search.
+  // Re-query only the brand list for the drawer's search, tier filter, and sort controls.
+  // Replaces the list in place (keeps the search input focused); race-safe via monotonic
+  // bqSeq so a slower earlier response can't clobber a newer sort, tier, or search.
   function reloadBrands() {
-    var myq = st.bq; st.offset = 0;
-    var list = root.querySelector("#dbBrands"); if (list) list.innerHTML = '<div class="db-empty">Searching…</div>';
-    var compName = st._variantComp || st.name;
-    MEDAPI.composition(compName, st.sort, st.tier, PAGE, 0, myq).then(function (d) {
-      if (myq !== st.bq || !d) return;
-      st.total = d.total || 0; st.brands = d.brands || [];
+    var seq = ++st.bqSeq;
+    var reqName = st.name, reqSort = st.sort, reqTier = st.tier, myq = st.bq;
+    st.offset = 0; st.loadingMore = false;
+    var list = root.querySelector("#dbBrands"); if (list) list.innerHTML = '<div class="db-empty">Updating…</div>';
+    var more = root.querySelector("#dbMore"); if (more) more.innerHTML = "";
+    var compName = st._variantComp || reqName;
+    MEDAPI.composition(compName, reqSort, reqTier, PAGE, 0, myq).then(function (d) {
+      if (seq !== st.bqSeq || reqName !== st.name || !d) return;
+      st.total = d.total || 0;
+      st.brands = sortBrands(d.brands || [], st.sort);
       var l = root.querySelector("#dbBrands");
       if (l) l.innerHTML = st.brands.length ? st.brands.map(brandHTML).join("")
-        : '<div class="db-empty">No brands' + (st.bq ? ' match “' + esc(st.bq) + '”' : ' listed') + '.</div>';
-      var h = root.querySelector(".db-brands-h span"); if (h) h.textContent = (st.total ? st.total.toLocaleString() : st.brands.length) + ' brands';
+        : '<div class="db-empty">No ' + (TIER_LABEL[st.tier] ? TIER_LABEL[st.tier] + " " : "") + 'brands' + (st.bq ? ' match “' + esc(st.bq) + '”' : ' listed') + '.</div>';
+      var h = root.querySelector(".db-brands-cnt");
+      var n = st.total || st.brands.length;
+      if (h) h.textContent = (st.total ? st.total.toLocaleString() : st.brands.length) + (n === 1 ? " brand" : " brands");
       renderMore();
+    }).catch(function () {
+      if (seq !== st.bqSeq || reqName !== st.name) return;
+      var l = root.querySelector("#dbBrands");
+      if (l) l.innerHTML = '<div class="db-empty">Couldn\'t load brands right now. Please try again.</div>';
     });
   }
 
   function openList(q) {
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) SMD_LAZY_BOOT.load("drugs_ddi").catch(function () {}); } catch (e) {}
     ensureRoot();
     if (st.name) st.name = null;
     if (typeof q === "string" && q.trim()) {
@@ -860,7 +1196,7 @@
     root.classList.add("on"); document.body.classList.add("db-lock");
     renderList();
   }
-  function close() { if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
+  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} } root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
   // Demo-A sheet gesture: 1:1 drag on the grab handle dismisses, with rubber-band resistance.
   function attachSheetGestures() {
     if (!root) return;
@@ -869,13 +1205,26 @@
     var y0 = 0, dy = 0, drag = false;
     grab.addEventListener("pointerdown", function (e) { drag = true; y0 = e.clientY; dy = 0; try { grab.setPointerCapture(e.pointerId); } catch (x) {} });
     grab.addEventListener("pointermove", function (e) { if (!drag) return; dy = Math.max(0, e.clientY - y0); root.style.transform = dy ? ("translateY(" + (dy * 0.7) + "px)") : ""; });
-    grab.addEventListener("pointerup", function () { drag = false; if (dy > 90) { close(); } else { root.style.transform = ""; } dy = 0; });
+    grab.addEventListener("pointerup", function () { drag = false; if (dy > 90) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {} close(); } else { root.style.transform = ""; } dy = 0; });
     grab.addEventListener("pointercancel", function () { drag = false; root.style.transform = ""; dy = 0; });
   }
   var dwOpen = false;
+  var pickCb = null;
   function openDrawer() { dwOpen = true; if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.add("on"); if (d) d.classList.add("on"); }
-  function closeDrawer() { dwOpen = false; if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.remove("on"); if (d) d.classList.remove("on"); }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && root.classList.contains("on")) close(); });
+  function closeDrawer() { dwOpen = false; closeSortMenu(); if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.remove("on"); if (d) d.classList.remove("on"); }
+  document.addEventListener("click", function (e) {
+    if (!root || !dwOpen) return;
+    var wrap = root.querySelector("#dbSortWrap");
+    if (wrap && !wrap.contains(e.target)) closeSortMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && root && root.classList.contains("on")) {
+      var m = root.querySelector("#dbSortMenu");
+      if (m && !m.hidden) { closeSortMenu(); var sb = root.querySelector("#dbSortBtn"); if (sb) try { sb.focus(); } catch (x) {} return; }
+      if (dwOpen) { closeDrawer(); return; }
+      close();
+    }
+  });
 
   /* ---- structured clinical cards (new default) ---- */
   var ST_SECS = [["Indications","summary"],["Dosage","adult_dose"],["Paediatric dose","ped_dose"],
@@ -937,7 +1286,7 @@
       '<div class="db-msec"><div class="db-msec-h open">Drug class</div><div class="db-msec-b">' +
       (chips || esc(info["class"] || info.action_class || "See brand pack insert")) +
       (info.habit_forming ? '<div style="margin-top:8px">Habit forming: <b>' + esc(info.habit_forming) + '</b></div>' : '') +
-      '<div style="margin-top:8px;color:var(--slate-soft,#888)">Dosing, contraindications and monitoring for ' + esc(name) + ' are not in the bundled reference yet — check the pack insert or a full drug reference before prescribing.</div>' +
+      '<div style="margin-top:8px;color:var(--slate-soft,#888)">Dosing, contraindications and monitoring for ' + esc(name) + ' are not in the bundled reference yet: check the pack insert or a full drug reference before prescribing.</div>' +
       '</div></div>';
   }
   function renderStructured(c, resp) {
@@ -952,18 +1301,23 @@
       if (!hasAny) {
         c.innerHTML = synthHTML(); return;
       }
-      var html = '<div class="db-msrc">Combination product — clinical details per component. Verify locally.</div>';
+      var html = '<div class="db-msrc">Combination product: clinical details per component. Verify locally.</div>';
       (resp.components || []).forEach(function (cp) {
         var body;
-        if (cp.data) body = (cp.data.gold && parseGold(cp.data.gold)) ? goldHTML(parseGold(cp.data.gold)) : (qfGrid(cp.data) + stSections(cp.data, { summary: 1 }));
+        if (cp.data) body = (cp.data.gold && parseGold(cp.data.gold)) ? goldHTML(parseGold(cp.data.gold), { brands: st.brands }) : (qfGrid(cp.data) + stSections(cp.data, { summary: 1 }));
         else body = '<div class="db-mono-none">No structured record for this component yet.</div>';
         html += '<div class="db-cmono"><div class="db-cmono-h">' + dbIco("pills") + ' ' + esc(cp.name) + '</div>' + body + '</div>';
       });
-      c.innerHTML = html; wireToggles(c); return;
+      c.innerHTML = html; wireToggles(c); monoPlusAfter(c, null); return;
     }
     var g = resp.data && resp.data.gold && parseGold(resp.data.gold);
-    if (g) { c.innerHTML = goldHTML(g); return; }
+    if (g) { c.innerHTML = goldHTML(g, { brands: st.brands }); monoPlusAfter(c, g); return; }
     c.innerHTML = qfGrid(resp.data) + stSections(resp.data, ST_OPEN); wireToggles(c);
+  }
+  // smd_mono_plus: header badges for this record, then the jump chips + folding on the monograph.
+  function monoPlusAfter(c, g) {
+    if (!(window.SMD_MONO_PLUS && SMD_MONO_PLUS.on())) return;
+    try { SMD_MONO_PLUS.fillBadges(root, g || null); SMD_MONO_PLUS.mount(c); } catch (e) {}
   }
   // Strip strength / concentration / form so a brand-list composition ("Ceftriaxone (1000mg)",
   // "Ceftriaxone 500 mg", "Vitamin D3 (60000IU)") resolves to its BASE molecule's gold record.
@@ -1080,18 +1434,24 @@
   }
 
   /* ---- GOLD-STANDARD template renderer (from curated gold JSON) ---- */
-  function goldHTML(g) {
+  function goldHTML(g, opts) {
+    // smd_mono_plus (drug-mono-plus.js, default ON): section keys for the jump chips, plus the boxed,
+    // strengths, screening, infusion, lab-calendar and unchecked cards. Flag off = the page as before.
+    var MP = (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS : null;
     function bl(a) { return '<ul class="gd-b">' + (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'; }
-    function S(ic, t, q, body, cls) { return '<div class="gd-sec' + (cls ? ' ' + cls : '') + '"><div class="gd-h">' + esc(t) + (q ? '<span class="gd-q">' + esc(q) + '</span>' : '') + '</div>' + body + '</div>'; }
+    function S(ic, t, q, body, cls) { return '<div class="gd-sec' + (cls ? ' ' + cls : '') + '"' + (MP ? ' data-sec="' + MP.secKey(t) + '"' : '') + '><div class="gd-h">' + esc(t) + (q ? '<span class="gd-q">' + esc(q) + '</span>' : '') + '</div>' + body + '</div>'; }
     var H = "";
     // StewardMD-authored draft (data/authored/, flag smd_drug_drafts): no regulatory label exists for
     // this molecule, so say so above everything else rather than let it read like a label monograph.
     if (g.status === "ai_drafted") H += '<div class="gd-draft"><b>Draft monograph.</b> No US, Canadian or EU drug label exists for this molecule. AI-drafted from published references and awaiting clinician review. Verify before prescribing.</div>';
+    if (MP) H += MP.boxedCardHTML(g);
     if (g.quick) H += S('⚡', 'Quick Facts', '10 seconds', '<div class="gd-qf">' + g.quick.map(function (p) { return '<div><div class="gd-qk">' + esc(p[0]) + '</div><div class="gd-qv">' + esc(p[1]) + '</div></div>'; }).join("") + '</div>');
+    if (MP) H += MP.formsHTML(g, opts && opts.brands);
     if (g.summary) H += S('📋', 'Summary', 'What is it?', '<div>' + esc(g.summary) + '</div>');
     if (g.indications) H += S('🎯', 'Indications', 'When?', bl(g.indications));
     if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td><b>' + esc(r.d) + '</b></td><td>' + esc(r.t) + '</td><td>' + esc(r.n) + '</td></tr>'; }).join("") + '</table></div>', 'gd-sec-dosage');
     if (g.admin) H += S('✓', 'Administration', 'How to give?', '<ul class="gd-chk">' + g.admin.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>');
+    if (MP) H += MP.screeningHTML(g) + MP.infusionHTML(g) + MP.labcalHTML(g);
     if (g.moa) H += S('🧭', 'Mechanism', 'How it works', '<div>' + esc(g.moa) + '</div>');
     if (g.contra) H += S('⛔', 'Contraindications & Cautions', 'Avoid when?', '<div class="gd-sev red"><h4>Absolute</h4>' + bl(g.contra.absolute) + '</div><div class="gd-sev amber"><h4>Relative / precautions</h4>' + bl(g.contra.relative) + '</div><div class="gd-sev blue"><h4>Monitor</h4>' + bl(g.contra.monitor) + '</div>');
     H += '<div class="gd-2">' + S('🤰', 'Pregnancy & Lactation', 'Can I use it?', '<div class="gd-kv"><b>Preg</b><span>' + esc(g.preg || '—') + '</span></div><div class="gd-kv"><b>Lact</b><span>' + esc(g.lact || '—') + '</span></div>') + S('🫘', 'Renal / Hepatic', 'Adjust?', '<div class="gd-kv"><b>Renal</b><span>' + esc(g.renal || '—') + '</span></div><div class="gd-kv"><b>Hepatic</b><span>' + esc(g.hepatic || '—') + '</span></div>') + '</div>';
@@ -1099,7 +1459,7 @@
     if (g.se) { var s = g.se; H += S('⚠️', 'Side Effects', 'What happens?', '<div class="gd-2"><div class="gd-sev green"><h4>Common</h4>' + bl(s.common) + '</div><div class="gd-sev red"><h4>Serious</h4>' + bl(s.serious) + '</div><div class="gd-sev amber"><h4>Rare (long-term)</h4>' + bl(s.rare) + '</div><div class="gd-sev red"><h4>Emergency</h4>' + bl(s.emergency) + '</div></div>'); }
     if (g.monitoring) H += S('📈', 'Monitoring', 'Follow what?', '<ul class="gd-mon">' + g.monitoring.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>');
     H += '<div class="gd-2">' + (g.counsel ? S('🗣', 'Counselling', 'Tell patient', bl(g.counsel)) : '') + S('⏱', 'Pharmacokinetics', 'Onset / duration', '<div class="gd-pk">' + (g.pk || []).map(function (p) { return '<div><div class="gd-qk">' + esc(p[0]) + '</div><div class="gd-qv">' + esc(p[1]) + '</div></div>'; }).join("") + '</div>' + (g.missed ? '<div class="gd-kv"><b>Missed</b><span>' + esc(g.missed) + '</span></div>' : '') + (g.overdose ? '<div class="gd-kv"><b>Overdose</b><span>' + esc(g.overdose) + '</span></div>' : '')) + '</div>';
-    if (g.pearls) H += '<div class="gd-sec gd-pearls"><div class="gd-h">Clinical Pearls <span class="gd-q">Expert tips</span></div>' + bl(g.pearls) + '</div>';
+    if (g.pearls) H += '<div class="gd-sec gd-pearls"' + (MP ? ' data-sec="pearls"' : '') + '><div class="gd-h">Clinical Pearls <span class="gd-q">Expert tips</span></div>' + bl(g.pearls) + '</div>';
     /* FDA-label records (scripts/build-fda-monographs.py): every label section, verbatim, one collapsible each.
      * Shown in the order the label gives them; nothing is rewritten. */
     if (g.label && typeof g.label === "object") {
@@ -1107,6 +1467,7 @@
         return '<details class="gd-lbl"><summary>' + esc(k) + '</summary><div class="gd-lbl-t">' + esc(g.label[k]).replace(/\n/g, '<br>') + '</div></details>';
       }).join(""));
     }
+    if (MP) H += MP.verifyHTML(g);
     H += S('📚', 'References', 'Source', '<div class="gd-src">' + (g.refs || []).map(function (r) { return '<a href="' + r[1] + '" target="_blank">' + esc(r[0]) + '</a>'; }).join(" · ") + '</div><div class="gd-foot">' + esc(g.footer || "Faithful summary - pending clinician sign-off; verify locally. Full official label preserved internally.") + '</div>');
     return H;
   }
@@ -1135,7 +1496,7 @@
       ".db-title{flex:1;text-align:center;font:800 16px var(--sans,system-ui);color:var(--ink,#1a1a1a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".db-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;max-width:860px;margin:0 auto;width:100%;box-sizing:border-box;padding-bottom:calc(40px + env(safe-area-inset-bottom))}",
       ".db-search{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#e5e5e0);border-radius:11px;padding:11px 14px;font:500 14px var(--sans,system-ui);background:var(--panel,#fff);color:var(--ink,#1a1a1a)}",
-      ".db-search:focus{outline:none;border-color:var(--teal,#0a9396)}",
+      ".db-search:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--ink,#1a1a1a) 32%,var(--line,#e5e5e0))}",
       // Shared monochrome SVG icons (BUG 6) — replace stray emoji / ASCII glyphs on #dbOverlay.
       ".db-ico{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
       ".db-brandbtn .db-ico,.db-close .db-ico,.db-dwx .db-ico{width:17px;height:17px;vertical-align:-3px}",
@@ -1177,7 +1538,7 @@
       ".db-brandhit.disc{opacity:.6}",
       ".db-dwsearch{margin:2px 2px 10px}",
       ".db-dwsearch-i{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#e5e5e0);border-radius:9px;padding:9px 11px;font:500 13px var(--sans,system-ui);background:var(--paper,#f7f7f5);color:var(--ink,#1a1a1a)}",
-      ".db-dwsearch-i:focus{outline:none;border-color:var(--teal,#0a9396)}",
+      ".db-dwsearch-i:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--ink,#1a1a1a) 32%,var(--line,#e5e5e0))}",
       ".db-head{margin-bottom:12px}.db-gen{font:800 20px var(--sans,system-ui);color:var(--ink,#1a1a1a);line-height:1.25}",
       ".db-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}",
       ".db-fig{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line,#d7dee3);border-radius:14px;background:var(--panel,#fff);color:var(--ink,#14202b);font:inherit;text-align:left;cursor:pointer}",
@@ -1239,6 +1600,9 @@
       ".gd-sev{color:#1f2d34}.gd-sev .gd-b li{color:#1f2d34}.gd-pearls,.gd-pearls .gd-b li{color:#173a36}",
       ".db-sev{color:#1f2d34}.db-sev .db-b li,.db-sev li{color:#1f2d34}",
       ".db-hf{font:600 12px var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
+      ".db-nppa{font:600 12px/1.45 var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
+      ".db-nppa b{color:var(--teal,#0a9396);font-weight:800}",
+      ".db-nppa-d{font-weight:500;color:var(--slate-soft,#888)}",
       ".db-brandbtn{display:inline-flex;align-items:center;gap:6px;background:var(--teal,#0a9396);color:#fff;border:none;border-radius:10px;height:34px;padding:0 13px;font:700 12.5px var(--sans,system-ui);cursor:pointer;animation:dbGlow 1.8s ease-in-out infinite;flex:0 1 auto;min-width:0;overflow:hidden}",
       ".db-bb-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       "@media(max-width:430px){.db-brandbtn{padding:0 10px}.db-bb-long{display:none}}",
@@ -1247,36 +1611,78 @@
       ".db-bb-ct{background:rgba(255,255,255,.24);border-radius:6px;padding:1px 7px;font-size:11.5px}",
       "@keyframes dbGlow{0%,100%{box-shadow:0 0 0 0 rgba(10,147,150,.55)}50%{box-shadow:0 0 0 7px rgba(10,147,150,0)}}",
       "@media(prefers-reduced-motion:reduce){.db-brandbtn{animation:none;box-shadow:0 0 0 3px rgba(10,147,150,.35)}}",
-      ".db-scrim{position:fixed;inset:0;background:rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:889}.db-scrim.on{opacity:1;pointer-events:auto}",
-      ".db-drawer{position:fixed;top:0;right:0;height:100%;width:390px;max-width:90vw;background:var(--panel,#fff);border-left:1px solid var(--line,#e5e5e0);box-shadow:-6px 0 24px rgba(0,0,0,.13);transform:translateX(100%);transition:transform .24s ease;z-index:890;display:flex;flex-direction:column}.db-drawer.on{transform:none}",
-      ".db-dwh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line,#e5e5e0)}.db-dwt{font:800 15px var(--sans,system-ui);color:var(--ink,#1a1a1a)}.db-dwx{margin-left:auto;background:transparent;border:1px solid var(--line,#e5e5e0);border-radius:8px;height:32px;width:32px;font-size:15px;cursor:pointer;color:var(--slate,#555)}",
-      ".db-dwbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(30px + env(safe-area-inset-bottom))}",
+      ".db-scrim{position:fixed;inset:0;background:rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1);z-index:889}.db-scrim.on{opacity:1;pointer-events:auto}",
+      ".db-drawer{position:fixed;top:0;right:0;height:100%;width:390px;max-width:92vw;background:var(--panel,#fff);border-left:1px solid var(--line,#d7dee3);box-shadow:-8px 0 28px rgba(15,23,42,.10);transform:translateX(100%);transition:transform .24s cubic-bezier(.32,.72,0,1);z-index:890;display:flex;flex-direction:column}.db-drawer.on{transform:none}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer{box-shadow:-8px 0 28px rgba(0,0,0,.35)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line,#d7dee3);background:var(--panel,#fff)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwt{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.2 var(--sans,system-ui);letter-spacing:-.015em;color:var(--ink,#14202b)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwt .db-ico{width:17px;height:17px;color:var(--teal,#0e6e63)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx{margin-left:auto;background:var(--paper,#f6f7f5);border:1px solid var(--line,#d7dee3);border-radius:10px;height:47px;width:47px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--slate,#2d4356);transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx:active{transform:scale(.96)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch{position:relative;margin:0 0 10px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--slate-soft,#5a7184);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i{width:100%;box-sizing:border-box;min-height:47px;border:1px solid var(--line,#d7dee3);border-radius:11px;padding:10px 12px 10px 38px;font:500 14px/1.3 var(--sans,system-ui);background:var(--paper,#f6f7f5);color:var(--ink,#14202b);transition:border-color 140ms ease,box-shadow 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i::placeholder{color:var(--slate-soft,#5a7184);opacity:1}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i:focus{outline:none;border-color:color-mix(in srgb,var(--ink,#14202b) 32%,var(--line,#d7dee3));box-shadow:none}",
       ".db-disc-foot{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#888);line-height:1.55;margin:14px 2px 4px;padding-top:11px;border-top:1px solid var(--line,#e5e5e0)}.db-disc-foot b{color:var(--slate,#555)}",
-      ".db-brands-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 2px 9px;font:800 13px var(--sans,system-ui);color:var(--ink,#1a1a1a)}",
-      ".db-sorts{display:flex;gap:6px}",
-      ".db-sort{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:8px;padding:5px 10px;font:600 11.5px var(--sans,system-ui);color:var(--slate,#555);cursor:pointer}",
-      ".db-sort.on{background:var(--teal,#0a9396);border-color:var(--teal,#0a9396);color:#fff}",
-      ".db-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 2px 0}",
-      ".db-filt-l{font:700 10.5px var(--sans,system-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--slate-soft,#888);margin-right:2px}",
-      ".db-tier{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:8px;padding:5px 11px;font:600 11.5px var(--sans,system-ui);color:var(--slate,#555);cursor:pointer}",
-      ".db-tier.on{background:var(--ink,#1a1a1a);border-color:var(--ink,#1a1a1a);color:#fff}",
-      ".db-brand-list{display:flex;flex-direction:column;gap:7px}",
-      ".db-brand{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line,#e5e5e0);border-radius:10px;background:var(--panel,#fff);padding:10px 13px}",
-      ".db-brand.disc{opacity:.6}",
-      ".db-brand-main{flex:1;min-width:0}",
-      ".db-brand-name{font:700 13.5px var(--sans,system-ui);color:var(--ink,#1a1a1a)}",
-      ".db-disc{font-size:9px;font-weight:800;background:var(--red-bg,#fdecea);color:var(--red,#c0392b);border-radius:4px;padding:1px 5px;vertical-align:middle;text-transform:uppercase}",
-      ".db-brand-mfr{font:500 12px var(--sans,system-ui);color:var(--slate,#555);margin-top:2px}",
-      ".db-brand-meta{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#888);margin-top:2px}",
-      ".db-brand-price{font:800 15px var(--sans,system-ui);color:var(--teal,#0a9396);white-space:nowrap;flex:0 0 auto}",
-      ".db-na{color:var(--slate-soft,#888);font-weight:600}",
-      ".db-more{width:100%;border:1px dashed var(--teal,#0a9396);background:var(--teal-soft,#e0f2f1);color:var(--teal,#0a9396);border-radius:10px;padding:11px;font:700 12.5px var(--sans,system-ui);cursor:pointer;margin-top:10px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-filters{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-filt-l{font:600 12px var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-right:2px;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier{min-height:47px;padding:0 11px;border-radius:999px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--slate,#2d4356);font:600 12.5px/1 var(--sans,system-ui);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 1 auto;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 140ms ease,border-color 140ms ease,color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier:active{transform:scale(.97)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier.on{background:var(--teal,#0e6e63);border-color:var(--teal,#0e6e63);color:#fff}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-tier.on{background:var(--teal,#2f9184);border-color:var(--teal,#2f9184);color:#071318}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);font:500 12px/1.45 var(--sans,system-ui);color:var(--slate,#2d4356)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-h{font:600 11.5px/1.3 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-bottom:3px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-row{font:500 12px/1.45 var(--sans,system-ui);color:var(--slate,#2d4356);font-variant-numeric:tabular-nums}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-row+.db-dw-nppa-row{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line,#d7dee3)}",
+      ".db-nppa-nw{white-space:nowrap}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa b{color:var(--teal,#0e6e63);font-weight:700}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-dw-nppa b{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brands-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:12px 0 8px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brands-cnt{font:600 13px/1.2 var(--sans,system-ui);color:var(--slate,#2d4356);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-wrap{position:relative;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn{min-height:47px;padding:0 12px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--ink,#14202b);font:600 12.5px/1 var(--sans,system-ui);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1),border-color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn:active{transform:scale(.97)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-chev{width:14px;height:14px;color:var(--slate-soft,#5a7184);transform:rotate(90deg);transition:transform 150ms cubic-bezier(.23,1,.32,1)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn[aria-expanded=\"true\"] .db-sort-chev{transform:rotate(-90deg)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:196px;z-index:20;background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:12px;padding:4px;box-shadow:0 6px 20px rgba(15,23,42,.12);transform-origin:top right;animation:dbSortPop 150ms cubic-bezier(.23,1,.32,1)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-menu[hidden]{display:none}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-sort-menu{box-shadow:0 8px 24px rgba(0,0,0,.45)}",
+      "@keyframes dbSortPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort{width:100%;min-height:47px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14202b);font:500 13px/1.2 var(--sans,system-ui);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort:hover,#dbOverlay#dbOverlay #dbDrawer .db-sort:focus-visible{background:var(--paper,#f6f7f5);outline:none}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort.on{color:var(--teal,#0e6e63);font-weight:700}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-sort.on{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-chk{font-size:13px;font-weight:700;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-list{display:flex;flex-direction:column;gap:8px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line,#d7dee3);border-radius:12px;background:var(--panel,#fff);padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.03)}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-brand{box-shadow:none}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand.disc{opacity:.62}",
+      "#dbOverlay#dbOverlay #dbDrawer button.db-pick{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-main,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-name,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-mfr,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-meta{display:block}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-main{flex:1;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick-hint{font-size:13px;color:var(--slate,#5b6b75);margin:0 2px 8px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-main{flex:1;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-name{font:600 14.5px/1.3 var(--sans,system-ui);color:var(--ink,#14202b);overflow-wrap:anywhere}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-disc{font-size:9.5px;font-weight:700;background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c);border-radius:4px;padding:1px 5px;vertical-align:middle;text-transform:uppercase;margin-left:4px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-mfr{font:500 12.5px/1.35 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-meta{font:400 11.5px/1.35 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-price{font:700 15px/1.3 var(--sans,system-ui);font-variant-numeric:tabular-nums;color:var(--teal,#0e6e63);background:transparent;border-radius:0;padding:0;white-space:nowrap;flex:0 0 auto}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-brand-price{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      ".db-na{color:var(--slate-soft,#5a7184);font-weight:600}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-more{width:100%;min-height:47px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--teal,#0e6e63);border-radius:10px;padding:10px 14px;font:600 13px var(--sans,system-ui);cursor:pointer;margin-top:10px}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-more{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "@media(prefers-reduced-motion:reduce){.db-scrim,.db-drawer,#dbOverlay#dbOverlay #dbDrawer .db-dwx,#dbOverlay#dbOverlay #dbDrawer .db-tier,#dbOverlay#dbOverlay #dbDrawer .db-sort-btn,#dbOverlay#dbOverlay #dbDrawer .db-sort-chev{transition:none}#dbOverlay#dbOverlay #dbDrawer .db-sort-menu{animation:none}}",
       // Visible Demo-A pass: segmented browse tabs, refined rows, tighter type.
       // Pure CSS, later rules win on equal specificity; no markup or logic touched.
       ".db-btabs{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:13px;padding:3px;gap:3px}",
       ".db-btab{border:none;background:transparent;border-radius:10px;margin:0}",
       ".db-search{border-radius:14px;padding:12px 14px}",
-      ".db-search:focus{box-shadow:0 0 0 3px rgba(10,147,150,.18)}",
+      ".db-search:focus{outline:none;box-shadow:none}",
       ".db-searchbar .db-search{padding-left:44px}",
       ".db-az{gap:6px}",
       ".db-azb{border-radius:10px;min-width:32px;height:32px}",
@@ -1338,7 +1744,6 @@
       "body.dark #dbOverlay#dbOverlay.db-float .db-back{color:#e8f3ef!important}body.dark #dbOverlay#dbOverlay.db-float .db-brandbtn{color:#8fe3c8!important}",
       "@media(prefers-reduced-transparency:reduce){html body #dbOverlay#dbOverlay.db-float .db-back,html body #dbOverlay#dbOverlay.db-float .db-brandbtn{background:var(--panel,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}",
       "@media(prefers-reduced-motion:reduce){.db-overlay.db-sheet{transition:none}}",
-      ".db-brand-price{background:var(--teal-soft,#e0f2f1);color:var(--teal,#0a9396);border-radius:999px;padding:4px 11px;font-size:13px}",
       ".db-bh-comp{font-weight:700}",
       // adaptive split view (option C): persistent browse sidebar + detail pane on wide screens
       ".db-body.db-widebody{max-width:1180px}",
@@ -1370,7 +1775,10 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   window.MEDAPI = MEDAPI;
-  var MEDDB = { openList: openList, openComposition: openComposition, close: close,
-    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass } };   // test seam (node --test)
+  // Opens a molecule with its "Available brands" drawer already open (BugCompass "See all brands").
+  // opts.onPick(brand): pick mode. Tapping a brand returns it and closes the Drugs screen (BugCompass Start war).
+  function openBrands(name, opts) { pickCb = (opts && typeof opts.onPick === "function") ? opts.onPick : null; dwOpen = true; openComposition(name); }
+  var MEDDB = { openList: openList, openComposition: openComposition, openBrands: openBrands, close: close,
+    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, sortBrands: sortBrands } };   // test seam (node --test)
   window.MEDDB = MEDDB;
 })();

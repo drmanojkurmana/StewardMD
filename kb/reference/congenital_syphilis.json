@@ -62,14 +62,15 @@
     "references": [
       "BASHH UK national guidelines on the management of syphilis",
       "CDC Sexually Transmitted Infections Treatment Guidelines",
-      "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases"
+      "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases",
+      "Workowski KA, et al. Sexually transmitted infections treatment guidelines, 2021 (congenital syphilis). MMWR Recomm Rep 2021;70(4):1-187"
     ],
     "crossLinks": [],
     "management": [
-      "Treat the infant with a penicillin regimen — parenteral benzylpenicillin — as definitive antimicrobial therapy, with the course guided by cerebrospinal fluid findings for neurosyphilis",
+      "Treat proven or highly probable congenital syphilis with IV aqueous crystalline penicillin G 50,000 units/kg per dose every 12 hours in the first 7 days of life and every 8 hours thereafter, for 10 days in total, restarting the whole course if a day or more is missed",
       "Prevent disease through antenatal syphilis screening and timely maternal treatment with benzathine penicillin",
       "Provide supportive care for the manifestations, including management of jaundice, anaemia and painful pseudoparalysis",
-      "Undertake serological follow-up with serial non-treponemal titres to confirm response and re-treat if titres fail to fall",
+      "Repeat non-treponemal titres every 2 to 3 months until non-reactive; if titres persist at 6 to 12 months, re-evaluate including CSF and consider a further 10-day penicillin course",
       "Arrange ophthalmological, audiological and dental surveillance for late stigmata such as interstitial keratitis and sensorineural deafness",
       "Notify public health, trace and treat maternal contacts, and screen for co-existing sexually transmitted infections"
     ]
@@ -104,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat the infant with a penicillin regimen - parenteral benzylpenicillin - as definitive antimicrobial therapy, with the course guided by cerebrospinal fluid findings for neurosyphilis"
+          "action": "Targeted management: Treat proven or highly probable congenital syphilis with IV aqueous crystalline penicillin G 50,000 units/kg per dose every 12 hours in the first 7 days of life and every 8 hours thereafter, for 10 days in total, restarting the whole course if a day or more is missed"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -146,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Treat the infant with a penicillin regimen - parenteral benzylpenicillin - as definitive antimicrobial therapy, with the course",
+          "Treat with IV aqueous penicillin G for 10 days in total",
           "Core treatment modality"
         ],
         [
@@ -301,7 +302,7 @@
           "parameter": "Serological follow-up",
           "cells": [
             {
-              "text": "Serial non-treponemal titres; re-treat if titres fail to fall"
+              "text": "Every 2 to 3 months until non-reactive; re-evaluate with CSF if still reactive at 6 to 12 months"
             }
           ],
           "cite": "c1"

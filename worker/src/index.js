@@ -27,15 +27,23 @@
  */
 
 import { requirePro } from "./auth.js";
+import {
+  normalizeDosageForm,
+  parseStewardComposition,
+  matchNppaCeilings,
+  matchCdscoApproval,
+  candidateFormsFromBrandRows,
+} from "./public-drug-match.js";
 
 const ALLOWED_ORIGINS = [
   "https://stewardmd.in", "https://www.stewardmd.in",
-  "capacitor://localhost", "ionic://localhost", "http://localhost",
+  // The native apps run at https://localhost (capacitor.config iosScheme/androidScheme "https").
+  "https://localhost", "capacitor://localhost", "ionic://localhost", "http://localhost",
 ];
 const DEV_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TTL = { search: 300, suggest: 600, comp: 600, drug: 86400, list: 86400 };
 // Bump to invalidate all edge/Worker-cached responses after a response-shape change.
-const CACHE_VERSION = "10";
+const CACHE_VERSION = "12";
 
 function corsHeaders(origin) {
   let allow = "https://stewardmd.in";
@@ -261,8 +269,8 @@ async function handleBrandSearch(url, env) {
 
 const SORTS = {
   relevance: "discontinued ASC, brand COLLATE NOCASE ASC",
-  price_asc: "(mrp IS NULL) ASC, mrp ASC, brand COLLATE NOCASE ASC",
-  price_desc: "(mrp IS NULL) ASC, mrp DESC, brand COLLATE NOCASE ASC",
+  price_asc: "(mrp IS NULL OR mrp = '') ASC, CAST(mrp AS REAL) ASC, brand COLLATE NOCASE ASC",
+  price_desc: "(mrp IS NULL OR mrp = '') ASC, CAST(mrp AS REAL) DESC, brand COLLATE NOCASE ASC",
 };
 
 // Company-tier filters — prefix-anchored manufacturer names (lowercased) so
@@ -274,10 +282,102 @@ const TIERS = {
     "eris", "glenmark", "blue cross", "franco", "wallace", "medley", "akumentis"],
 };
 
+async function lookupPublicDrugMeta(env, composition, explicitForm) {
+  // A composition request carries no form. Derive the form(s) the composition's
+  // own brands use (drugs.form, falling back to drugs.pack) and match per form,
+  // so multi-form compositions resolve instead of returning nothing. An explicit
+  // ?form= still wins and restricts the match to that single form.
+  let forms = [];
+  const explicitNorm = explicitForm ? normalizeDosageForm(explicitForm) : "";
+  if (explicitNorm) {
+    forms = [explicitNorm];
+  } else if (!explicitForm) {
+    const { results: formRows } = await env.DB.prepare(
+      `SELECT form, pack FROM drugs
+        WHERE composition = ?1
+          AND ((form IS NOT NULL AND trim(form) <> '') OR (pack IS NOT NULL AND trim(pack) <> ''))
+        LIMIT 500`
+    ).bind(composition).all();
+    forms = candidateFormsFromBrandRows(formRows || []).sort();
+  }
+  const base = parseStewardComposition(composition, "");
+  if (!base.normGeneric || !base.normStrength || !forms.length) {
+    return { ceilingPrice: null, cdsco: null };
+  }
+  const queries = forms.map((f) => parseStewardComposition(composition, f));
+
+  let ceilingPrice = null;
+  try {
+    const keys = queries.map((q) => q.normKey);
+    const ph = keys.map((_, i) => `?${i + 1}`).join(",");
+    const { results: nppaRows } = await env.DB.prepare(
+      `SELECT generic_name, strength, dosage_form, unit, ceiling_price,
+              notification_date, so_number, nlem_version,
+              norm_generic, norm_strength, norm_form, norm_key, source_url
+         FROM drug_nppa_ceiling
+        WHERE norm_key IN (${ph})
+        ORDER BY CASE WHEN nlem_version = 'special' THEN 1 ELSE 0 END ASC,
+                 notification_date DESC,
+                 nlem_version DESC,
+                 CASE WHEN unit LIKE '1 %' OR unit = 'Each Vial' THEN 0 ELSE 1 END ASC,
+                 id ASC
+        LIMIT 100`
+    ).bind(...keys).all();
+    const matchedList = matchNppaCeilings(queries, nppaRows);
+    const toCeiling = (m, withForm) => ({
+      ...(withForm ? { form: m.norm_form || "" } : {}),
+      price: m.ceiling_price,
+      unit: m.unit || "",
+      soNo: m.so_number || "",
+      date: m.notification_date || "",
+      source: m.source_url || "NPPA",
+    });
+    if (matchedList.length === 1) ceilingPrice = toCeiling(matchedList[0], false);
+    else if (matchedList.length > 1) ceilingPrice = matchedList.map((m) => toCeiling(m, true));
+  } catch (err) {
+    if (!tableMissing(err)) throw err;
+  }
+
+  // CDSCO keeps its single-form contract: only an explicit form or a composition
+  // whose brands use exactly one form can match.
+  let cdsco = null;
+  if (queries.length === 1) {
+    const q = queries[0];
+    try {
+      const { results: cdscoRows } = await env.DB.prepare(
+        `SELECT composition, generic_name, strength, dosage_form, approval_type,
+                approved, approval_date, approval_year,
+                norm_generic, norm_strength, norm_form, norm_key, source_url
+           FROM drug_cdsco_approval
+          WHERE norm_key = ?1
+          ORDER BY approved DESC,
+                   (approval_year IS NULL) ASC,
+                   approval_year DESC,
+                   approval_date DESC,
+                   id ASC
+          LIMIT 20`
+      ).bind(q.normKey).all();
+      const matched = matchCdscoApproval(q, cdscoRows);
+      if (matched) {
+        cdsco = {
+          approved: Boolean(matched.approved),
+          year: matched.approval_year != null ? matched.approval_year : null,
+          source: matched.source_url || "CDSCO",
+        };
+      }
+    } catch (err) {
+      if (!tableMissing(err)) throw err;
+    }
+  }
+
+  return { ceilingPrice, cdsco };
+}
+
 // /composition -> shared clinical info + sortable brand list
 async function handleComposition(url, env) {
   const name = (url.searchParams.get("name") || "").trim();
   if (!name) return json({ error: "missing name" }, { status: 400 });
+  const explicitForm = (url.searchParams.get("form") || "").trim();
   const sort = SORTS[url.searchParams.get("sort")] ? url.searchParams.get("sort") : "relevance";
   const tier = url.searchParams.get("tier");
   const pats = (tier && TIERS[tier]) ? TIERS[tier].map((p) => p + "%") : null;
@@ -309,7 +409,8 @@ async function handleComposition(url, env) {
          FROM drugs WHERE composition = ?1${mfr}${bqClause} ORDER BY ${SORTS[sort]} LIMIT ?${li} OFFSET ?${oi}`
     ).bind(...baseBinds, ...bqBind, limit, offset).all();
     if (!info && (!total || !total.n)) return json({ error: "not_found" }, { status: 404 });
-    return json({
+    const pub = await lookupPublicDrugMeta(env, name, explicitForm);
+    const body = {
       composition: name, sort, tier: (tier && TIERS[tier]) ? tier : "all",
       class: info ? info.class : "", chem_class: info ? info.chem_class : "",
       action_class: info ? info.action_class : "",
@@ -318,7 +419,10 @@ async function handleComposition(url, env) {
       // third-party Kaggle re-upload of 1mg content). Clinical monograph fields
       // come from the open `monographs` source instead (openFDA/DailyMed).
       total: total ? total.n : brands.length, brands,
-    }, { ttl: TTL.comp });
+    };
+    if (pub.ceilingPrice) body.ceilingPrice = pub.ceilingPrice;
+    if (pub.cdsco) body.cdsco = pub.cdsco;
+    return json(body, { ttl: TTL.comp });
   } catch (err) {
     if (tableMissing(err)) return emptyNote({ composition: name, brands: [] });
     return json({ error: "composition_failed" }, { status: 500 });
@@ -564,6 +668,7 @@ export default {
       // daily Medical Updates crawl, then send its queued push from a fresh invocation (_updates_pushq.js)
       ctx.waitUntil(post("/api/updates/sync").then(() => post("/api/updates/push-run")));
       ctx.waitUntil(post("/api/lifecycle/run"));           // daily: Pro-upsell email for day-3 non-converters
+      ctx.waitUntil(post("/api/onboarding/jobs-run"));     // daily: onboarding v2 state count (step 4) + 14-day A/B cohort
       return;
     }
     if (event.cron === "30 3 * * *") {                     // FollowCare: daily recovery dispatcher (09:00 IST)

@@ -65,7 +65,83 @@ export function mergeCounters(base, flat, prefix, groups) {
   return out;
 }
 export const AIU_GROUPS = { mod: "byModule", model: "byModel", doc: "docs" };
-export const MAIK_GROUPS = { type: "byType", status: "byStatus" };
+export const MAIK_GROUPS = { type: "byType", status: "byStatus", medium: "medium" };
+export const MEDIUM_SPEED_GROUPS = { model: "byModel", fallback: "byFallback", ttft: "ttft" };
+const MEDIUM_SPEED_TTL = 60 * 60 * 24 * 40;
+export function mediumSpeedKey(day) { return "maik:medium:" + day; }
+
+/* Per-answer MEDIUM first-token + total latency counters (metadata only, never PHI/prompts).
+ * Writes atomic D1 counters under maik.medium.* when UPDATES_DB is bound, else falls back to KV
+ * maik:medium:<day> so production speed and fallback counts are always readable. */
+export async function recordMediumSpeed(env, store, info, now) {
+  const o = info || {};
+  const day = istDay(now || Date.now());
+  const incs = { "maik.medium.req": 1 };
+  const hasFt = typeof o.firstTokMs === "number" && Number.isFinite(o.firstTokMs) && o.firstTokMs >= 0;
+  const ft = hasFt ? Math.round(o.firstTokMs) : null;
+  let bucket = null;
+  if (ft != null) {
+    incs["maik.medium.firstTokMs"] = ft;
+    incs["maik.medium.firstTokN"] = 1;
+    bucket = ft < 5000 ? "lt5s" : ft < 10000 ? "5_10s" : ft < 20000 ? "10_20s" : "ge20s";
+    incs["maik.medium.ttft." + bucket] = 1;
+  }
+  const hasTot = typeof o.totalMs === "number" && Number.isFinite(o.totalMs) && o.totalMs >= 0;
+  const tot = hasTot ? Math.round(o.totalMs) : null;
+  if (tot != null) incs["maik.medium.totalMs"] = tot;
+  const model = o.model ? String(o.model).slice(0, 80) : "";
+  if (model) incs["maik.medium.model." + model] = 1;
+  const fb = o.fallbackReason ? String(o.fallbackReason).replace(/[^a-z0-9_]/gi, "_").slice(0, 40) : "";
+  if (fb) {
+    incs["maik.medium.fallback"] = 1;
+    incs["maik.medium.fallback." + fb] = 1;
+  }
+  if (await bump(env, day, incs)) return true;
+  if (!store) return false;
+  try {
+    const k = mediumSpeedKey(day);
+    const cur = (await store.get(k, "json")) || { req: 0, firstTokMs: 0, firstTokN: 0, totalMs: 0, fallback: 0, byFallback: {}, byModel: {}, ttft: {} };
+    cur.req = (cur.req || 0) + 1;
+    if (ft != null) {
+      cur.firstTokMs = (cur.firstTokMs || 0) + ft;
+      cur.firstTokN = (cur.firstTokN || 0) + 1;
+      cur.ttft = cur.ttft || {};
+      cur.ttft[bucket] = (cur.ttft[bucket] || 0) + 1;
+    }
+    if (tot != null) cur.totalMs = (cur.totalMs || 0) + tot;
+    if (model) { cur.byModel = cur.byModel || {}; cur.byModel[model] = (cur.byModel[model] || 0) + 1; }
+    if (fb) {
+      cur.fallback = (cur.fallback || 0) + 1;
+      cur.byFallback = cur.byFallback || {};
+      cur.byFallback[fb] = (cur.byFallback[fb] || 0) + 1;
+    }
+    await store.put(k, JSON.stringify(cur), { expirationTtl: MEDIUM_SPEED_TTL });
+    return true;
+  } catch (e) { return false; }
+}
+
+export async function readMediumSpeed(env, store, day) {
+  const d = day || istDay(Date.now());
+  let base = null;
+  try { if (store) base = await store.get(mediumSpeedKey(d), "json"); } catch (e) { base = null; }
+  const d1 = await readDay(env, d, "maik.medium.");
+  const seed = base || { req: 0, firstTokMs: 0, firstTokN: 0, totalMs: 0, fallback: 0, byFallback: {}, byModel: {}, ttft: {} };
+  const m = (d1 && Object.keys(d1).length) ? mergeCounters(seed, d1, "maik.medium", MEDIUM_SPEED_GROUPS) : seed;
+  const req = m.req || 0, firstTokMs = m.firstTokMs || 0, firstTokN = m.firstTokN || 0, totalMs = m.totalMs || 0;
+  return {
+    day: d,
+    req,
+    firstTokMs,
+    firstTokN,
+    totalMs,
+    avgFirstTokMs: firstTokN ? Math.round(firstTokMs / firstTokN) : null,
+    avgTotalMs: req ? Math.round(totalMs / req) : null,
+    fallback: m.fallback || 0,
+    byFallback: m.byFallback || {},
+    byModel: m.byModel || {},
+    ttft: m.ttft || {},
+  };
+}
 
 /* ---- day keys: the doctor-facing "today" is the IST calendar day -----------------------------------
  * The AI Usage page says the allowance "resets at midnight", which for an Indian clinician is IST, not

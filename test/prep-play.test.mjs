@@ -343,3 +343,62 @@ test("feed rhythm: a pearl after every third question, only from questions alrea
   assert.deepEqual(Object.keys(seen).sort(), ["q1", "q7"]);
   assert.equal(P.feedCards(items.slice(0, 7), [], seen).filter((c) => c.kind !== "q").length, 0, "seen pearls and no images: questions only");
 });
+
+test("live voice: only the programmed words, near spellings included (owner 2026-12-07)", () => {
+  const pick = (t, n = 4) => P.livePick(t, n);
+  for (const [t, k] of [["Option B.", 1], ["option two", 1], ["Option C!", 2], ["auction D", 3], ["Opsion 1", 0], ["B.", 1], ["3", 2], ["Option for.", 3], ["option 4", 3]]) assert.deepEqual(pick(t), { k }, t);
+  for (const [t, cmd] of [["Next.", "next"], ["next question", "next"], ["Necks.", "next"], ["Skip.", "skip"], ["Repeat.", "repeat"], ["reapeat", "repeat"], ["Again.", "repeat"], ["Stop.", "stop"], ["stopp", "stop"], ["Slower.", "slower"], ["faster", "faster"]]) assert.deepEqual(pick(t), { cmd }, t);
+  for (const t of ["Thank you.", "you", "", "to", "for", "The next step in management is surgery", "I think we should stop the drug now", "Option E."]) assert.equal(pick(t), null, t);
+  assert.equal(pick("Option D.", 3), null, "no option D on a three-option question");
+});
+
+test("live voice: the reader's own words are echo, a different answer is not", () => {
+  assert.equal(P.echoOf("Option A. Metformin.", "Option A. Metformin."), true);
+  assert.equal(P.echoOf("option c", "Option A. Metformin."), false);
+  assert.equal(P.saidOption("Option B. Gliclazide.", 1), true);
+  assert.equal(P.saidOption("Option B. Gliclazide.", 2), false);
+});
+
+// One-time voice setup (owner 2026-12-08): practice words are matched, odd hearings are learned per user, silence-talk never.
+test("voice setup: matches, learns this user's way of saying a word, and uses it later", () => {
+  const [yes, optA, optC, next] = P.SETUP_PH;
+  assert.equal(P.setupMatch(yes, "Yeah, I can."), true);
+  assert.equal(P.setupMatch(optA, "Option A."), true);
+  assert.equal(P.setupMatch(optC, "Option A."), false);
+  assert.equal(P.setupMatch(next, "Next."), true);
+  const al = {};
+  assert.equal(P.setupLearn(al, optC, "Often sea."), true, "an odd hearing of option C is learned");
+  assert.equal(al["often sea"], "k2");
+  assert.deepEqual(P.aliasPick(al, "often sea", 4), { k: 2 });
+  assert.equal(P.aliasPick(al, "often sea", 2), null, "a learned letter past the options is no answer");
+  assert.equal(P.setupLearn(al, optA, "Thank you."), false, "Whisper's silence-talk is never learned");
+  assert.equal(P.setupLearn(al, optA, "Option B."), false, "a word that already means something else is never learned");
+  assert.equal(P.setupLearn(al, optA, "one two three four five"), false, "long sentences are not learned");
+  assert.equal(P.setupLearn(al, optA, "Often sea."), false, "heard the same for two words: not trusted");
+  assert.equal(al["often sea"], undefined);
+  assert.equal(P.setupLearn(al, next, "Nexed up."), true);
+  assert.deepEqual(P.aliasPick(al, "nexed up", 4), { cmd: "next" });
+});
+
+test("live conversation: natural phrases map to explain, back and reveal; filler is not talk", () => {
+  assert.equal(P.talkCmd("Why is that?"), "explain");
+  assert.equal(P.talkCmd("Okay, tell me more"), "explain");
+  assert.equal(P.talkCmd("Go back."), "back");
+  assert.equal(P.talkCmd("Um, I don't know."), "reveal");
+  assert.equal(P.talkCmd("What's the answer?"), "reveal");
+  assert.equal(P.talkCmd("why does the nerve do that"), null);   // a longer question is not the bare command
+  assert.equal(P.contentN("um okay"), 0);
+  assert.equal(P.contentN("hang on a second"), 4);
+});
+
+test("textPick: an option's own words beat its number (\"3%\" is Approximately 3%, not option 3)", () => {
+
+  const o = ["Approximately 8%", "Approximately 3%", "Approximately 15%", "Approximately 1%"];
+  assert.deepEqual(P.textPick("3%", o), { k: 1 });
+  assert.deepEqual(P.textPick("3 percent", o), { k: 1 });
+  assert.equal(P.textPick("3", o), null);            // a bare number stays option 3
+  assert.equal(P.textPick("option 3", o), null);
+  assert.equal(P.textPick("approximately", o), null); // fits all four
+  assert.deepEqual(P.textPick("it's hypertension", ["Asthma", "Hypertension", "Gout", "Anaemia"]), { k: 1 });
+  assert.equal(P.textPick("next", ["Next step is CT", "Wait", "Biopsy", "MRI"]), null);
+});

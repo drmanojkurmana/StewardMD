@@ -13,7 +13,10 @@ draft for the doctor. History aid only - never diagnoses, prescribes or advises.
 ## Key files
 - `maik-ask.js` - `_runInterview` loop, `_listenTurn`, `_buildTranscript`, UI + `start()`.
 - `maik-pathways.js` - pure `nextTarget()`; red flags (pri 1) before core (3) before associated (4).
-- `maik-reasoning.js` - validate/retry/fallback + question cache (120, FIFO).
+- `maik-reasoning.js` - validate/retry/fallback + question cache (120, FIFO). Extraction fires
+  exactly once per turn (2026-12-12): a valid empty `findings: []` is an answer, not a failure, so
+  `extractPatientAnswer` no longer retries on empty (audit 01-ai). Server-side, both Ask kinds draw
+  on the scribe daily counter (`SCRIBE_DAILY`), not `ocrDaily` - see [[MaiK Scribe]].
 - `opd-emr.js` - `maikAsk()` launcher (`:716` button), `maikApplyFindings()`, `maikConfirm()`.
 - Server kinds `maik-ask-next` / `maik-ask-extract` in `functions/api/ai/[[path]].js`.
 

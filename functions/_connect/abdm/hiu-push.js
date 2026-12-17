@@ -9,9 +9,9 @@
 //   - the body shape. // INFERRED from this repository's own HIP push (hip.js#pushPage) and the V0.5 transfer:
 //     { transactionId, pageNumber, pageCount, entries: [{ content, media, checksum, careContextReference }],
 //       keyMaterial: { cryptoAlg, curve, dhPublicKey: { expiry, parameters, keyValue }, nonce } }
-//   - whether the push carries any gateway credential. It is authenticated here by CORRELATION and crypto only:
-//     an unknown transactionId buffers nothing, and the ciphertext opens only under the ephemeral key we
-//     minted and sealed for that transaction. A forged push for a real transaction fails the Fidelius GCM tag.
+//   - whether the push carries any gateway credential. The route (/api/connect/abdm/hiu/data) verifies the
+//     ABDM gateway bearer JWT against the pinned JWKS via callbacks.js#verifyBearer, and here we also
+//     correlate the transactionId and verify Fidelius decryption/GCM tags before acking.
 //
 // deps = { db, r2, now, audit?, consumeAndLand? }. Returns { status, body }; never throws for a bad push.
 
@@ -47,15 +47,17 @@ export async function receiveDataPush(env, deps, body) {
 
   // The ending. Guarded and non-fatal, as on the V0.5 ingress: the entries are buffered durably, so a landing
   // failure leaves a recoverable strand for the reconcile pass instead of a 5xx the HIP would re-send.
+  let landResult = null;
   if (deps.consumeAndLand) {
     try {
-      await deps.consumeAndLand({
+      landResult = await deps.consumeAndLand({
         transactionId, hipKeyMaterial: b.keyMaterial, tenantId: txn.tenant_id, consentId: txn.consent_id,
-        onBehalfOf: null, sessionStatus: "TRANSFERRED",
+        onBehalfOf: null,
       });
     } catch (e) {
       if (deps.audit) { try { await deps.audit({ action: "abdm.land.failed", tenantId: txn.tenant_id, outcome: "error", scope: { reason: String((e && e.name) || "error") } }); } catch { /* never fails the push */ } }
     }
   }
-  return { status: 202, body: { ok: true } };
+  const outcome = landResult && landResult.outcome ? landResult.outcome : null;
+  return { status: 202, body: { ok: outcome !== "FAILED", ...(outcome ? { outcome } : {}) } };
 }

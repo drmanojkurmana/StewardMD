@@ -11,6 +11,9 @@
  *   POST /api/entitlements/admin/set-model      {uid|smdId|email|regNo, model, allowed}-> toggle premium model
  *   POST /api/entitlements/admin/set-flag       {uid|smdId|email|regNo, feature, enabled}-> write explicit feature flag
  *   POST /api/entitlements/admin/clear-flag     {uid|smdId|email|regNo, feature}       -> delete explicit feature flag
+ *   POST /api/entitlements/admin/prep-grant     {uid|smdId|email|regNo, days|forever, note} -> free PrepNucleus Pro (no payment)
+ *   POST /api/entitlements/admin/prep-revoke    {uid|smdId|email|regNo}                -> remove that free access (paid time kept)
+ *   POST /api/entitlements/admin/prep-status    {uid|smdId|email|regNo}                -> PrepNucleus Pro view
  * (dispatch is by the LAST path segment, so the `admin/` prefix the console uses is honored.)
  *
  * PrepNucleus Pro (signed-in user, Firebase ID token; NOT owner-gated; see functions/_prep_pro.js):
@@ -26,7 +29,7 @@
  */
 import { ownerOK, emailFromToken } from "../../_adminauth.js";
 import { identify } from "../../_fbauth.js";
-import { getPrepRecord, prepProView, quoteFor, getOffer, dismissOffer, recordReferral } from "../../_prep_pro.js";
+import { getPrepRecord, prepProView, quoteFor, getOffer, dismissOffer, recordReferral, adminPrep } from "../../_prep_pro.js";
 import { adminLookup, adminSetRole, adminSetTier, adminClearOverride, adminSetBudget, adminAddGrant, adminSetModel, adminSetFlag, adminClearFlag, adminSetPlan, adminUltimateMigration } from "../../_entitlements.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -93,5 +96,6 @@ async function adminPost(context) {
   if (seg === "set-model") return json(await adminSetModel(env, body));
   if (seg === "set-flag") return json(await adminSetFlag(env, body));
   if (seg === "clear-flag") return json(await adminClearFlag(env, body));
+  if (seg === "prep-grant" || seg === "prep-revoke" || seg === "prep-status") return json(await adminPrep(env, seg, body));
   return json({ ok: false, error: "not_found" }, 404);
 }

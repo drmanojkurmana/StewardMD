@@ -403,9 +403,11 @@
     try {
       var mc = window.MEDCALC; if (!mc || !mc._calcs) return out;
       var favs = calcFavIds(); if (!favs.length) return out;
-      var byId = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+      var byId = {}, seen = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
       favs.forEach(function (id) {
-        var c = byId[id]; if (!c || typeof c.compute !== "function") return;
+        var c = (mc.get ? mc.get(id) : null) || byId[id];
+        if (!c || typeof c.compute !== "function" || seen[c.id]) return;
+        seen[c.id] = 1;
         var inputs = (c.inputs || []).map(function (f) {
           var o = { id: String(f.id), label: String(f.label || f.id), type: String(f.type || "number") };
           if (f.unit != null) o.unit = String(f.unit);
@@ -640,7 +642,7 @@
                 if (t && String(t.id) === String(a.taskId)) text = t.text || "";
               });
             } catch (e) {}
-            try { api.addTimelineEvent(a.groupId, a.patientId, { type: "task", title: "Task completed — " + (text || "task") }); } catch (e) {}
+            try { api.addTimelineEvent(a.groupId, a.patientId, { type: "task", title: "Task completed: " + (text || "task") }); } catch (e) {}
           }
         } catch (e) {}
       });
@@ -657,7 +659,7 @@
           if ((!gid || !pid) && api.currentOpenPatient) { var o = api.currentOpenPatient(); if (o) { gid = o.gid; pid = o.pid; } }
           if (!gid || !pid) return;
           var label = [a.analyte, a.value].filter(Boolean).join(" ");
-          api.addTimelineEvent(gid, pid, { type: "note", title: "Acknowledged — " + (label || "critical value") });
+          api.addTimelineEvent(gid, pid, { type: "note", title: "Acknowledged: " + (label || "critical value") });
         } catch (e) {}
       });
     } catch (e) {}
@@ -693,7 +695,7 @@
         document.head.appendChild(css);
         var el = document.createElement("div");
         el.id = "cbAlert"; el.setAttribute("role", "alertdialog");
-        el.setAttribute("aria-label", "Code Blue active — tap to open the Command Center");
+        el.setAttribute("aria-label", "Code Blue active: tap to open the Command Center");
         el.innerHTML = '<div class="cbc"><div class="cbmark"></div><div class="cbl">Steward<span>MD</span></div>' +
           '<div class="cbf">CODE BLUE</div><div class="cbh">Tap to join the code</div></div>';
         el.addEventListener("click", function (e) {
@@ -733,7 +735,7 @@
               return;
             }
           }
-          console.log("[SMD-CodeBlue] export (no patient in context) — kept on device only");
+          console.log("[SMD-CodeBlue] export (no patient in context): kept on device only");
         } catch (e) {}
       });
     } catch (e) {}

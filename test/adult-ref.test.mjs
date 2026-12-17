@@ -110,7 +110,7 @@ test("MaiK Lite: 'normal adult potassium range?' is grounded on the adult table 
   assert.ok(!/DIALYSATE/.test(prompt.split("Using the reference material")[0].split("[2]")[0]), "the table leads");
   assert.equal(r.grounded, true);
   assert.ok(!/Not checked/.test(r.text), r.text);
-  assert.match(r.text, /Source: StewardMD adult reference ranges \(.*RCPA/);
+  assert.match(r.text, /Reference: StewardMD adult reference ranges \(.*RCPA/);
 });
 
 test("MaiK Lite: a newborn question never gets the adult table", async () => {

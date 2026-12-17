@@ -112,3 +112,19 @@ test("duplicate pages are fetched once, so the second slot goes to a different p
   assert.equal(fetched.filter((x) => /cdc\.gov\/dengue/.test(x)).length, 1, "the CDC page is fetched once");
   assert.ok(fetched.some((x) => /ncbi\.nlm\.nih\.gov/.test(x)), "the second slot goes to a different page");
 });
+
+// Case-style question (iPhone 2026-12-04): searched by its age/history words, a case report ranked first and the
+// answer said the sources "did not include the treatment details".
+test("a long case question is searched by its markers and its ask; case reports rank down", async () => {
+  const { caseQuestionFirst, rankTrustedResults } = await import(new URL("../functions/_search.js", import.meta.url));
+  const q = "66-year-old man has metastatic gastric adenocarcinoma of intestinal type. Immunohistochemistry shows strong, complete membranous HER2 staining in most tumor cells. Which targeted agent is standard to add to platinum and fluoropyrimidine chemotherapy for first-line treatment?";
+  const a = caseQuestionFirst(q);
+  assert.match(a, /^HER2 Which targeted agent/);
+  assert.doesNotMatch(a, /66-year-old|\bman\b/);
+  assert.equal(caseQuestionFirst("first line antibiotic for outpatient CAP in adults"), "first line antibiotic for outpatient CAP in adults", "short questions unchanged");
+  const r = rankTrustedResults([
+    { title: "A 66-Year-Old Man Presenting with Port-Site Metastatic Gastric Adenocarcinoma - PMC", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1/" },
+    { title: "New developments in the treatment of metastatic gastric cancer: focus on trastuzumab", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2/" }
+  ], a);
+  assert.match(r[0].title, /trastuzumab/);
+});

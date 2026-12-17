@@ -197,11 +197,11 @@ describe("PaperOrchestra UI integration", () => {
     globalThis.SMD_RESEARCH.screens.manuscript.render(c);
     await new Promise((r) => setTimeout(r, 20));
     const btn = c.querySelector('[data-rmd="full-draft-po"]');
-    assert.ok(btn, "Full draft (Ask MaiK Pro) button rendered when flag is '1'");
+    assert.ok(btn, "Full draft (MaiK ResearchOrchestra) button rendered when flag is '1'");
     assert.equal(btn.tagName, "BUTTON", "Rendered as a real <button>");
-    assert.equal(btn.textContent, "Full draft (Ask MaiK Pro)");
+    assert.equal(btn.textContent, "Full draft (MaiK ResearchOrchestra)");
     assert.match(c.innerHTML, /aria-live="polite"/, "Status row carries aria-live polite");
-    assert.match(c.innerHTML, /Ask MaiK vs Ask MaiK Pro/);
+    assert.match(c.innerHTML, /Ask MaiK vs MaiK ResearchOrchestra/);
     assert.match(c.innerHTML, /15 to 30 seconds/);
     assert.match(c.innerHTML, /1 to 4 minutes/);
     assert.match(c.innerHTML, /Example:/);
@@ -692,7 +692,7 @@ describe("PaperOrchestra UI integration", () => {
     const quoteCall = apiCalls.find((x) => x.method === "GET" && x.path.includes("/jobs/quote"));
     assert.ok(quoteCall, "Server quote requested while confirming");
     assert.match(c.innerHTML, /Server quote: 6,144 MaiK Tokens\*/, "Server quote shown in MaiK Tokens* in confirmation");
-    assert.match(c.innerHTML, /\*Conditions apply/, "Server quote includes *Conditions apply");
+    assert.ok(!/Conditions apply/i.test(c.innerHTML), "Inline quote omits Conditions apply (footer only)");
     assert.doesNotMatch(c.innerHTML, /\$0\.03/, "Confirmation omits USD currency");
 
     c.querySelector('[data-rmd="po-start"]').onclick();

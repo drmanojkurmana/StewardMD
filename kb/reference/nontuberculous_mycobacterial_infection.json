@@ -77,16 +77,17 @@
     ],
     "severityClassification": "American Thoracic Society criteria for pulmonary NTM diagnosis: growth of NTM from two of three sputum samples (regardless of smear), OR a positive bronchoalveolar lavage sample (regardless of smear), OR a lung parenchymal biopsy with granulomatous inflammation or mycobacteria on section plus NTM on culture, in an appropriate clinical and radiographic setting. Isolation of NTM from blood or organ biopsy in a compatible clinical setting is considered diagnostic. NTM are categorized as rapidly growing (<7 days) versus slowly growing (>=7 days) (p.1417).",
     "references": [
-      "Harrison 22e p.1414-1418"
+      "Harrison 22e p.1414-1418",
+      "Daley CL, et al. Treatment of nontuberculous mycobacterial pulmonary disease: an official ATS/ERS/ESCMID/IDSA clinical practice guideline. Clin Infect Dis 2020;71(4):e1-e36"
     ],
     "crossLinks": [
       "PULMONARY_TB",
       "BRONCHIECTASIS_EXACERBATION"
     ],
     "management": [
-      "Treat with prolonged multidrug antimycobacterial therapy chosen by species and susceptibility — for Mycobacterium avium complex a macrolide combined with rifampicin and ethambutol",
+      "Treat with prolonged multidrug antimycobacterial therapy chosen by species and susceptibility: for Mycobacterium avium complex lung disease, azithromycin (preferred macrolide) with rifampicin and ethambutol, three times weekly for non-cavitary nodular bronchiectatic disease and daily with added amikacin for cavitary or severe disease, continued for at least 12 months after culture conversion",
       "Never rely on single-drug therapy, since monotherapy reliably selects for resistance",
-      "Use amikacin- and macrolide-containing regimens for rapidly growing species such as M. abscessus, and rifampicin-based therapy for M. kansasii",
+      "For M. abscessus, use a multidrug regimen with at least three active drugs, including amikacin and an intravenous agent initially, guided by testing for inducible (erm(41)) and mutational macrolide resistance; for M. kansasii, use rifampicin and ethambutol with either isoniazid or a macrolide",
       "Address the underlying susceptibility — optimise antiretroviral therapy in advanced HIV and reconsider TNF-alpha inhibitors that impair granuloma formation",
       "Add surgical resection or debridement for localised disease and remove infected foreign material or prostheses",
       "Monitor for culture conversion and for drug toxicity such as aminoglycoside ototoxicity and ethambutol ocular effects",
@@ -116,7 +117,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat with prolonged multidrug antimycobacterial therapy chosen by species and susceptibility - for Mycobacterium avium complex a macrolide combined with rifampicin and ethambutol"
+          "action": "Targeted management: Treat with prolonged multidrug antimycobacterial therapy chosen by species and susceptibility: for Mycobacterium avium complex lung disease, azithromycin (preferred macrolide) with rifampicin and ethambutol, three times weekly for non-cavitary nodular bronchiectatic disease and daily with added amikacin for cavitary or severe disease, continued for at least 12 months after culture conversion"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -158,7 +159,7 @@
         ],
         [
           "Management Strategy",
-          "Treat with prolonged multidrug antimycobacterial therapy chosen by species and susceptibility - for Mycobacterium avium complex a",
+          "Species and susceptibility guided multidrug therapy; MAC lung disease: azithromycin, rifampicin, ethambutol for 12 months after culture conversion",
           "Core treatment modality"
         ],
         [

@@ -34,6 +34,7 @@ Owner: tools are overwhelming and hard to arrange. `tool-groups.js` (`window.SMD
   (the quick actions and chips above the grid). `homeToolPrefsForWrite()` saves the starter as explicit prefs on the
   first pin/hide, so the grid never jumps; after that it behaves exactly as before.
 - **Adding a tool:** add it to `HOME_TOOLS`, to one `GROUPS[].acts` and to `DESC` (the unit test fails otherwise).
+- **Add-my-hospital request route (2026-12-12, secvlink Finding 2):** the picker submit, the owner review list and approve/decline call `/api/hospital-add-requests` (`functions/api/hospital-add-requests/[[path]].js`). Bare `/api/hospital-request` belongs to the Ward Sync EMR-request email handler (`functions/api/hospital-request.js`, `ghis-ward.js`); the two used to share the bare path and the exact file shadowed this handler, so submits hit the email handler and the owner list got a 405. Test: `test/hospital-request-routes.test.mjs`.
 - Tests: `test/tool-groups.test.mjs`, `test/run-tool-groups-ui.mjs` (390 px, both themes, kill switch).
 
 ## Home tabs, discovery and problem search (2026-11-07)
@@ -58,3 +59,7 @@ list; `home.js` `homeToolsSectionMarkup` renders the tabs.
   at the row's end, and **All tools** is a text button beside the "Clinical tools" heading (on iPad directly above the
   selector). The Try card has no eyebrow label: its heading is the action ("Try Insulin", button "Open Insulin").
   The "New" tag is a small square-cornered label. At 390 px the five tabs fit; longer branch names scroll with a fade.
+
+
+## Pinned from onboarding (2026-12-04)
+`window.SMD_HOME_PIN(act)` in `home.js` makes a tool visible and moves it first in `smd_home_tools_order`, then re-renders `#rnavToolsGrid`. Refuses unknown, ineligible or role-locked tools. Onboarding v2 calls it once per account (`smd_ob2_pinned:<uid>`) with the tool for the chosen job (`onboard-v2.js PIN_FOR_JOB`). Test: `test/run-home-pin-ui.mjs`.

@@ -189,10 +189,11 @@
      "label": "Critical Care group",
      "feeder": "Critical Care Medicine (own paper)",
      "kind": "only",
-     "includes": "Critical Care and Pulmonology only",
+     "includes": "Critical Care, Pulmonology and Biostatistics",
      "subjects": [
       "ss-pulmonology",
-      "ss-critical-care"
+      "ss-critical-care",
+      "ss-biostatistics"
      ]
     },
     {
@@ -200,9 +201,10 @@
      "label": "Medical Oncology group",
      "feeder": "Medical Oncology (own paper)",
      "kind": "only",
-     "includes": "Medical Oncology only",
+     "includes": "Medical Oncology and Biostatistics",
      "subjects": [
-      "ss-medical-oncology"
+      "ss-medical-oncology",
+      "ss-biostatistics"
      ]
     }
    ]

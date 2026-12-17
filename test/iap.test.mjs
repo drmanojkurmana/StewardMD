@@ -2,7 +2,7 @@
  * Validates: encoding helpers, fail-closed guards, Google active/expired parsing, Apple active/expired. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyPurchase, iapConfigured, appleCfg, b64url, b64urlStr, b64urlDecodeToStr, pemToDer, daysFromExpiry } from "../functions/_iap.js";
+import { verifyPurchase, iapConfigured, appleCfg, b64url, b64urlStr, b64urlDecodeToStr, pemToDer, daysFromExpiry, isConsumableProductId } from "../functions/_iap.js";
 
 const subtle = globalThis.crypto.subtle;
 function pemFromDer(buf, label) {
@@ -84,4 +84,99 @@ test("Apple: expired status -> not valid", async () => {
 test("daysFromExpiry >= 1", () => {
   assert.equal(daysFromExpiry(Date.now() + 5 * 86400000), 5);
   assert.equal(daysFromExpiry(Date.now() - 1000), 1);
+});
+
+test("isConsumableProductId classifies consumables vs subscriptions", () => {
+  for (const id of [
+    "in.stewardmd.tokens.boost", "in.stewardmd.tokens.plus", "in.stewardmd.tokens.power",
+    "in.stewardmd.care.25", "in.stewardmd.care.100",
+    "in.stewardmd.scribe.50", "in.stewardmd.scribe.250",
+    "in.stewardmd.msg.100", "in.stewardmd.dict.300", "in.stewardmd.dict.1000",
+  ]) {
+    assert.equal(isConsumableProductId(id), true, id + " must be classified as consumable");
+  }
+  for (const id of [
+    "in.stewardmd.pro.monthly", "in.stewardmd.pro.annual",
+    "in.stewardmd.physicianpro.annual", "in.stewardmd.onco.monthly",
+    "in.stewardmd.msg.small.monthly", "in.stewardmd.msg.big.monthly",
+    "in.stewardmd.prep.annual", "", null,
+  ]) {
+    assert.equal(isConsumableProductId(id), false, String(id) + " must stay on subscription path");
+  }
+});
+
+test("Apple consumable: calls /inApps/v1/transactions/{id} (with sandbox fallback) and checks productId + bundleId", async () => {
+  const env = { APPLE_ASC_KEY: await ecPem(), APPLE_ASC_KEY_ID: "KID", APPLE_ASC_ISSUER: "ISS", APPLE_BUNDLE_ID: "in.stewardmd.app" };
+  const urls = [];
+  const fetchFn = async (url) => {
+    urls.push(url);
+    if (url.startsWith("https://api.storekit.itunes.apple.com/")) return { ok: false, status: 404, json: async () => ({}) };
+    return {
+      ok: true, status: 200,
+      json: async () => ({
+        signedTransactionInfo: jwsWith({
+          transactionId: "TX900",
+          bundleId: "in.stewardmd.app",
+          productId: "in.stewardmd.tokens.boost",
+          type: "Consumable",
+        }),
+      }),
+    };
+  };
+  const r = await verifyPurchase(env, { platform: "apple", productId: "in.stewardmd.tokens.boost", purchaseToken: "TX900" }, { fetch: fetchFn });
+  assert.equal(r.valid, true);
+  assert.equal(r.source, "app-store");
+  assert.equal(r.expiresAt, null);
+  assert.equal(r.productId, "in.stewardmd.tokens.boost");
+  assert.deepEqual(urls, [
+    "https://api.storekit.itunes.apple.com/inApps/v1/transactions/TX900",
+    "https://api.storekit-sandbox.itunes.apple.com/inApps/v1/transactions/TX900",
+  ]);
+});
+
+test("Apple consumable: rejects mismatched bundleId, mismatched productId, revoked, or malformed JWS", async () => {
+  const env = { APPLE_ASC_KEY: await ecPem(), APPLE_ASC_KEY_ID: "KID", APPLE_ASC_ISSUER: "ISS", APPLE_BUNDLE_ID: "in.stewardmd.app" };
+  const callWith = (jws) => verifyPurchase(
+    env,
+    { platform: "apple", productId: "in.stewardmd.care.25", purchaseToken: "TX1" },
+    { fetch: async () => ({ ok: true, status: 200, json: async () => ({ signedTransactionInfo: jws }) }) }
+  );
+
+  const badBundle = await callWith(jwsWith({ bundleId: "com.evil.app", productId: "in.stewardmd.care.25", transactionId: "TX1" }));
+  assert.equal(badBundle.valid, false);
+  assert.equal(badBundle.reason, "bundle-mismatch");
+
+  const noBundle = await callWith(jwsWith({ productId: "in.stewardmd.care.25", transactionId: "TX1" }));
+  assert.equal(noBundle.valid, false);
+  assert.equal(noBundle.reason, "bundle-mismatch");
+
+  const badProduct = await callWith(jwsWith({ bundleId: "in.stewardmd.app", productId: "in.stewardmd.tokens.boost", transactionId: "TX1" }));
+  assert.equal(badProduct.valid, false);
+  assert.equal(badProduct.reason, "product-mismatch");
+
+  const revoked = await callWith(jwsWith({ bundleId: "in.stewardmd.app", productId: "in.stewardmd.care.25", transactionId: "TX1", revocationDate: Date.now() }));
+  assert.equal(revoked.valid, false);
+  assert.equal(revoked.reason, "transaction-revoked");
+
+  const badTx = await callWith(jwsWith({ bundleId: "in.stewardmd.app", productId: "in.stewardmd.care.25", transactionId: "TX-OTHER" }));
+  assert.equal(badTx.valid, false);
+  assert.equal(badTx.reason, "transaction-mismatch");
+
+  const badJws = await callWith("not-a-jws");
+  assert.equal(badJws.valid, false);
+  assert.equal(badJws.reason, "bad-transaction-info");
+});
+
+test("Apple subscription keeps using /inApps/v1/subscriptions/{id}", async () => {
+  const env = { APPLE_ASC_KEY: await ecPem(), APPLE_ASC_KEY_ID: "KID", APPLE_ASC_ISSUER: "ISS", APPLE_BUNDLE_ID: "in.stewardmd.app" };
+  const urls = [];
+  const exp = Date.parse("2027-01-01T00:00:00Z");
+  const fetchFn = async (url) => {
+    urls.push(url);
+    return { ok: true, status: 200, json: async () => ({ data: [{ lastTransactions: [{ status: 1, signedTransactionInfo: jwsWith({ expiresDate: exp, bundleId: "in.stewardmd.app", productId: "in.stewardmd.pro.monthly" }) }] }] }) };
+  };
+  const r = await verifyPurchase(env, { platform: "apple", productId: "in.stewardmd.pro.monthly", purchaseToken: "SUB1" }, { fetch: fetchFn });
+  assert.equal(r.valid, true);
+  assert.equal(r.expiresAt, exp);
+  assert.deepEqual(urls, ["https://api.storekit.itunes.apple.com/inApps/v1/subscriptions/SUB1"]);
 });

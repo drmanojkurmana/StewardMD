@@ -23,6 +23,7 @@ import { resolveClinicalActor } from "../../_wardsynq/actor.js";
 import { orgForTenant } from "../../_wardsynq/org.js";
 import { abdmConfig } from "../../_connect/abdm/config.js";
 import { receiveDataPush } from "../../_connect/abdm/hiu-push.js";
+import { verifyBearer, CallbackError } from "../../_connect/abdm/callbacks.js";
 import { fhirFlagOn } from "../../_connect/smart/flags.js"; // Track A: smd_connect_fhir gate (default OFF)
 import { handleFeedIngest } from "../../_connect/ingest.js"; // Track B: HMAC-gated legacy-feed ingest
 import { hl7v2Connector } from "../../_connect/connectors/hl7v2/connector.js";
@@ -134,14 +135,20 @@ export async function onRequest(context) {
   if (/^\/ingress\//.test(path)) return jsonResponse({ error: "not_implemented", phase: 1 }, { status: 501 });
 
   /* ABDM V3 HIU data push: the HIP posts the encrypted records to the dataPushUrl our hiRequest named
-   * (CONNECT_ABDM_DATA_PUSH_URL). No StewardMD actor, like the ingress: correlation and Fidelius are the
-   * authority (hiu-push.js says what is UNCONFIRMED about it). It ends in the same consumeAndLand. */
+   * (CONNECT_ABDM_DATA_PUSH_URL). Gateway-authenticated via ABDM's pinned JWKS (same bearer verifier as
+   * /api/v3/* callbacks), then correlated and Fidelius-decrypted into consumeAndLand. */
   if (path === "/abdm/hiu/data" && request.method === "POST") {
     const deps = { db: env.CONNECT_DB, r2: env.CONNECT_R2, kv: env.MAIK_KV, secrets: makeSecrets(env),
       audit: makeAuditSink(env, env.CONNECT_DB), now: () => new Date().toISOString() };
     const gw = abdmGatewayFor(env, deps);
     if (!gw) return jsonResponse({ error: "not_found" }, { status: 404 });
     if (gw.held) return heldResponse(gw);
+    try {
+      await verifyBearer(env, { fetch, kv: deps.kv, now: deps.now }, request);
+    } catch (e) {
+      const status = e instanceof CallbackError ? e.status : 401;
+      return jsonResponse({ error: "rejected", reason: e && e.message }, { status });
+    }
     let body = {}; try { body = await request.json(); } catch {}
     try {
       const out = await receiveDataPush(env, { ...deps, consumeAndLand: consumeAndLandFor(env, deps, gw) }, body);

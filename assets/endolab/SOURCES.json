@@ -1,0 +1,47 @@
+{
+ "dataset": "HyperKvasir labelled images, class upper-gi-tract/anatomical-landmarks/z-line",
+ "link": "https://osf.io/mh9sj",
+ "licence": "CC BY 4.0",
+ "tiles": {
+  "sq_albedo.jpg, sq_height.jpg, sq_palisade.jpg, ga_albedo.jpg, ga_height.jpg": {
+   "method": "crops of the images below, de-lit, quilted seamless (made by the agy worker), then high-passed and recoloured",
+   "images": [
+    "155b1fef-e8fc-463b-8908-3de2997d094f.jpg",
+    "15c58d2f-ced4-46d4-99d6-d1312fe196bd.jpg",
+    "24428a33-7a92-4b7b-bf05-5e85a8d6baf3.jpg",
+    "3c149c6f-f042-4867-8b96-4710c3e2bc93.jpg",
+    "5cb9a7fd-0aca-4e4b-ad16-287735ea8164.jpg",
+    "62e2b356-ce05-4d35-8113-c1afb28f76a9.jpg",
+    "648d2501-e3a3-416f-a2f8-64da94fbaacd.jpg",
+    "693eb9d4-8ff6-4a50-9168-22df3a83dc5e.jpg",
+    "7f7f0983-0e65-43fb-98e2-21dcdee72723.jpg",
+    "846cc93c-2147-44d9-ac05-1828f27cd693.jpg",
+    "a0f2601a-8a62-416a-ab8e-9246e1a4e123.jpg",
+    "a5ffc33f-be13-4918-ab90-bc92d432d3a5.jpg",
+    "c59da4cf-0da5-44db-9be7-ab4c32843307.jpg",
+    "cd5e1702-4867-410b-8bcc-287e93a9cd4c.jpg",
+    "ee86480f-7046-4c90-9c90-9defc1ee5d44.jpg",
+    "f31d1e2c-cb2e-4b5f-9365-32729990f57a.jpg",
+    "fdf96b04-09fd-485c-8a96-bf8807ef75f0.jpg"
+   ]
+  },
+  "zline_band.jpg": {
+   "method": "unwrapped round the lumen centre (depth by the simulator projection law), de-lit, colour-matched at its edges",
+   "images": [
+    "7cc3ee96-b198-4553-ac3e-13b5846147df.jpg"
+   ]
+  },
+  "zline_band_2.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "506bde00-a1e4-4217-982a-59f41d20742f.jpg"
+   ]
+  },
+  "zline_band_3.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
+   ]
+  }
+ }
+}

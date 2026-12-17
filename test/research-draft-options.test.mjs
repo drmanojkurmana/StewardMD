@@ -338,6 +338,31 @@ describe("ResearchMD drafting options & real-paper calibration", () => {
     assert.equal(secRes.draft.sections[0].id, "discussion");
     assert.equal(secRes.draft.draftOption.sectionId, "discussion");
     assert.ok(llm.calls[0].opts.system.includes("PER-SECTION DRAFT MODE"));
+
+    // 5. Keywords-only single-section draft and structured-object abstract under journal mode
+    resetLlm(async () => JSON.stringify({
+      title: "Heart Failure Study",
+      keywords: ["Heart failure", "Serum sodium", "Mortality"],
+    }));
+    const kwRes = await call(env, "POST", "v1/projects/" + pid + "/ai-draft", "tok-alice", {
+      task: "manuscript_draft",
+      input: { lengthMode: "journal", journalId: "bmj_open", sectionId: "keywords" },
+    });
+    assert.equal(kwRes.http, 200, JSON.stringify(kwRes));
+    assert.ok(kwRes.draft.sections.some((s) => s.id === "keywords" && /Serum sodium/.test(s.text)));
+
+    resetLlm(async () => JSON.stringify({
+      title: "Heart Failure Study",
+      sections: [
+        { id: "abstract", text: { Objectives: "Assess predictors of mortality.", Results: "Lower sodium predicted risk." } },
+      ],
+    }));
+    const absObjRes = await call(env, "POST", "v1/projects/" + pid + "/ai-draft", "tok-alice", {
+      task: "manuscript_draft",
+      input: { lengthMode: "journal", journalId: "bmj_open", sectionId: "abstract" },
+    });
+    assert.equal(absObjRes.http, 200, JSON.stringify(absObjRes));
+    assert.match(absObjRes.draft.sections[0].text, /Objectives: Assess predictors/);
   });
 
   test("PO jobs quote & snapshot carry draftOption and pass targets to PO prompts", { skip: SKIP }, async () => {

@@ -153,7 +153,17 @@
   /* ── image pipeline ────────────────────────────────────────────────────────────────────────
    * Downscale + re-encode. The re-encode is what discards EXIF (including GPS); a canvas draw keeps
    * pixels and nothing else. Returns a data URL. */
+  // FASTUP 3.6: off the main thread (img-worker.js via SMD_IMG.fast, same steps: no white ground, JPEG QUALITY);
+  // this thread's code below runs when the worker path is off or fails.
   function normaliseImage(src) {
+    var IM = G.SMD_IMG;
+    if (IM && IM.fastOn && IM.fastOn()) {
+      return IM.fast(src, { maxEdge: MAX_EDGE, quality: QUALITY, white: false, smooth: "medium" })
+        .then(function (r) { return r.dataUrl; }, function () { return normaliseImageMain(src); });
+    }
+    return normaliseImageMain(src);
+  }
+  function normaliseImageMain(src) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () {

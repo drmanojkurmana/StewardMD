@@ -9,8 +9,7 @@
  * 3. Images: short-lived HMAC-signed URLs (5 min TTL) for <img> tags.
  * 4. Cache-Control: gated responses are strictly private, no-store (or private, max-age=300
  *    for images), never public or immutable.
- * 5. Rate limits: 120/min burst, 2,000/h, 10,000/day, with 24h account flagging on
- *    sequential enumeration / bulk download.
+ * 5. Rate limits per kind of file (questions, overlays, pictures), see _prep_bank_gate.js.
  * 6. Public paths: lessons and cards (v<n>/lessons/..., v<n>/cards/...), image-credits.json,
  *    and health probe stay public.
  * 7. Rollout safety: PREP_BANK_ENFORCE env var (default OFF = shadow logging; 1 = enforce).
@@ -53,8 +52,8 @@ export {
 // search-<8 hex>.json: a rebuilt subject search index under a new immutable name (the subject index.json names it).
 const PATH_RE = /^v\d{1,3}\/(?:manifest\.json|[a-z0-9-]{2,60}\/(?:index|search|search-[0-9a-f]{8})\.json|[a-z0-9-]{2,60}\/mcq\/[a-z0-9-]{2,80}\.json)$/;
 // PYQ (tools/prep-pyq.mjs): v<n>/pyq/index.json, items-<8 hex>.json and img/<name>.webp; NEET-SS papers
-// (tools/pyq-ss-build.mjs) use the same layout under v<n>/pyq-ss/
-const PYQ_RE = /^v\d{1,3}\/pyq(?:-ss)?\/(?:index\.json|items-[0-9a-f]{8}\.json|img\/[a-z0-9-]{2,80}\.webp)$/;
+// (tools/pyq-ss-build.mjs) and the oncology PYQ bank (tools/pyq-ss-pdf.mjs) use the same layout under v<n>/pyq-ss/ and v<n>/pyq-ssb/
+const PYQ_RE = /^v\d{1,3}\/pyq(?:-ssb?)?\/(?:index\.json|items-[0-9a-f]{8}\.json|img\/[a-z0-9-]{2,80}\.webp)$/;
 // Lessons and Flashcards (tools/prep-lessons.mjs, tools/prep-cards.mjs)
 const STUDY_RE = /^v\d{1,3}\/(?:(?:lessons|cards)\/(?:index|[a-z0-9-]{2,80})\.json|lessons\/media\/[a-z0-9-]{2,80}\.(?:svg|webp)|kb\/media\/[a-z0-9-]{2,80}\.webp)$/;
 // Radiology media (tools/prep-rad.mjs): img/<name>.webp and scroll stacks stack/<id>/<window>/<NNN>.webp
@@ -88,7 +87,7 @@ const TESTS_RE = /^v\d{1,3}\/tests\/(?:index\.json|[a-z0-9-]{2,60}\/[a-z0-9_-]{2
 const CREDITS_RE = /^image-credits\.json$/;
 /* Content that used to ship inside the app and now loads from R2 on first open (owner 2026-11-12), at the SAME path it
  * had in the bundle under app/: PrepNucleus lessons and diagrams, CliniX photos, teaching animations, and the SurgX,
- * Kardia, Tokos and Ophthalmos pictures and clips. JSON manifests stay in the app. Gated like the question bank
+ * Kardia, Tokos and Ophthalmos pictures and clips, and the CliniX Heart and Lung sounds clips. JSON manifests stay in the app. Gated like the question bank
  * (signed-in user; pictures and clips through short-lived signed URLs). tools/upload-app-media.mjs puts them there.
  * ProbeLab is not here: its iframe does not use this route. */
 const APP_RE = new RegExp("^app/(?:" + [
@@ -103,12 +102,19 @@ const APP_RE = new RegExp("^app/(?:" + [
   "tokos\\/learn\\/(?:[a-z0-9_-]{1,40}\\/){1,2}[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/media\\/[a-z0-9_-]{2,40}\\/[a-z0-9_-]{2,80}\\.(?:webp|svg|png|jpe?g)",
   "ophthalmos\\/learn\\/diagrams\\/[a-z0-9_-]{2,80}\\.svg",
+  "assets\\/kardiox-learn\\/[a-z0-9_-]{2,80}\\.(?:jpg|png)",
+  // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-ausc-pack.mjs), one folder per lesson.
+  "clinix\\/heart-sounds\\/audio\\/hs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
+  "clinix\\/lung-sounds\\/audio\\/rs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
 ].join("|") + ")$");
 // On-phone search vectors (kb/ai/embed-local.js): the EmbeddingGemma disease vectors,
 // v<n>/kb/kb-vectors-q5.json (the id list plus dims/scale) and v<n>/kb/kb-vectors-q5.i8
 // (the raw int8 rows). Immutable like every other versioned bank file: a rebuild goes to
 // a new version folder, never new bytes under the same name.
 const KB_RE = /^v\d{1,3}\/kb\/kb-vectors-q5\.(?:json|i8)$/;
+// Redrawn textbook figures (tools/upload-redraw-figures.mjs): figs-redraw/<book>/<stem>.webp,
+// served gated for signed-in users via short-lived signed URLs.
+const FIGS_REDRAW_RE = /^figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.webp$/;
 const PREFIX = "prep-bank/";
 
 function notFound() {
@@ -128,7 +134,7 @@ function notAllowed(status, code, message) {
 function rateLimited(rl) {
   return new Response(JSON.stringify({ error: "rate-limited", code: rl.code || "rate-limited", message: rl.message || "Rate limit exceeded" }), {
     status: 429,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": "60" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": String(rl.retryAfter || 60) },
   });
 }
 
@@ -151,6 +157,7 @@ export function bankPath(params) {
     QUALITY_RE.test(p) ||
     TESTS_RE.test(p) ||
     KB_RE.test(p) ||
+    FIGS_REDRAW_RE.test(p) ||
     APP_RE.test(p) ||
     CREDITS_RE.test(p)
     ? p
@@ -171,7 +178,17 @@ function contentTypeFor(p, obj) {
   return "application/json; charset=utf-8";
 }
 
+/* The ECG atlas is deployed with the site, not in R2, and the site refuses it to the public (functions/_middleware.js),
+ * so only KardiQx could show it, through /api/ecg-atlas. Here the same files pass this gate like every other picture. */
+async function getAtlasObject(env, p) {
+  if (!env || !env.ASSETS) return { error: notFound() };
+  const r = await env.ASSETS.fetch(new Request("https://stewardmd.in/" + p.slice(4))).catch(() => null);
+  if (!r || !r.ok || !/^image\//.test(r.headers.get("Content-Type") || "")) return { error: notFound() };
+  return { obj: { body: r.body, size: Number(r.headers.get("Content-Length")) || 0 } };
+}
+
 async function getBankObject(env, p) {
+  if (p.startsWith("app/assets/kardiox-learn/")) return getAtlasObject(env, p);
   const bucket = env && env.PREP_BANK_R2;
   if (!bucket || !bucket.get) {
     return {
@@ -219,6 +236,67 @@ async function serveR2Object(env, p, request, cacheControl) {
   return withCors(request, new Response(obj.body, { status: 200, headers: bankResponseHeaders(p, obj, cacheControl) }));
 }
 
+/* EDGE CACHE FOR GATED PICTURES AND CLIPS (owner 2026-12-16: "None of the image loads in 1s takes 10 seconds
+ * everywhere"). A gated picture used to be read from R2 on EVERY request: the signed URL is unique each time, the
+ * answer is private, and a Pages Function response is never cached unless the function puts it there itself (the
+ * same finding as the OTA files, functions/api/ota). From India each R2 read added a long first-byte wait, and the
+ * phone loads four pictures at a time, so a screen of pictures took seconds per wave.
+ * Now, AFTER the request has passed the gate (signature or app proof, rate limits), the bytes come from Cloudflare's
+ * edge cache in that data centre, keyed by the bank path without the signature. The cache is only ever read by this
+ * function after the gate, exactly like the OTA files, and the phone still gets the same private Cache-Control.
+ * The key carries a version (edge=img1) so entries can be dropped wholesale by bumping it. Entries live 7 days: an
+ * app/ picture re-uploaded under the same name shows its new bytes within a week (the phone keeps its own copy
+ * forever anyway, remote-media.js). Range requests skip the cache (Cache API does not store 206). */
+const EDGE_IMG_VER = "img1";
+const EDGE_IMG_TTL = 7 * 86400;
+function edgeCache() {
+  return typeof caches !== "undefined" && caches && caches.default ? caches.default : null;
+}
+export function edgeImageKeyUrl(requestUrl, p) {
+  let origin = "https://stewardmd.in";
+  try { origin = new URL(requestUrl).origin; } catch (e) {}
+  return origin + "/api/prep/bank/" + p + "?edge=" + EDGE_IMG_VER;
+}
+function privateCopy(headers, cacheControl, edgeState) {
+  const h = new Headers(headers);
+  h.set("Cache-Control", cacheControl);
+  if (cacheControl.includes("private")) h.set("Vary", "Authorization, Origin");
+  h.set("X-SMD-Edge", edgeState);
+  return h;
+}
+async function serveGatedMedia(env, p, request, cacheControl, waitUntil, cacheImpl) {
+  const edge = cacheImpl !== undefined ? cacheImpl : edgeCache();
+  const ranged = !!(request && request.headers && request.headers.get("Range"));
+  const keyReq = edge && !ranged ? new Request(edgeImageKeyUrl(request && request.url, p), { method: "GET" }) : null;
+  if (keyReq) {
+    const hit = await edge.match(keyReq).catch(() => null);
+    if (hit && hit.ok) {
+      return withCors(request, new Response(hit.body, { status: 200, headers: privateCopy(hit.headers, cacheControl, "hit") }));
+    }
+  }
+  const got = await getBankObject(env, p);
+  if (got.error) return got.error;
+  const { obj } = got;
+  const headers = bankResponseHeaders(p, obj, cacheControl);
+  const body = obj.body;
+  if (!keyReq || !body || typeof body.tee !== "function") {
+    return withCors(request, new Response(body, { status: 200, headers }));
+  }
+  // One copy of the stream goes to the phone, the other into the edge cache (never buffered whole here).
+  const [toPhone, toEdge] = body.tee();
+  const edgeHeaders = new Headers(headers);
+  edgeHeaders.set("Cache-Control", "public, max-age=" + EDGE_IMG_TTL);
+  edgeHeaders.delete("Vary");
+  if (obj.size) edgeHeaders.set("Content-Length", String(obj.size));
+  const put = Promise.resolve()
+    .then(() => edge.put(keyReq, new Response(toEdge, { status: 200, headers: edgeHeaders })))
+    .catch(() => {});
+  if (typeof waitUntil === "function") { try { waitUntil(put); } catch (e) {} }
+  headers.set("X-SMD-Edge", "miss");
+  return withCors(request, new Response(toPhone, { status: 200, headers }));
+}
+export { serveGatedMedia as _serveGatedMedia };
+
 /* Gated JSON for a signed-in user: buffer, embed per-user watermark in explanation fields, re-emit.
  * No extra KV/R2 reads. Missing secret -> unmarked body (logged once inside watermarkJsonText). */
 async function serveGatedJsonWatermarked(env, p, request, cacheControl, user) {
@@ -265,7 +343,14 @@ async function toolOK(env, request) {
   return diff === 0;
 }
 
+/* Refusals carry the CORS headers too. Without them the phone cannot read a 401 or 429: it looks like a dead network,
+ * so the app said "Connect to load this picture" instead of renewing the session or waiting. */
 export async function onRequestGet(ctx) {
+  const r = await handleGet(ctx);
+  return r.status >= 400 && ctx.request ? withCors(ctx.request, r) : r;
+}
+
+async function handleGet(ctx) {
   const { env, params, request, waitUntil } = ctx;
   const p = bankPath(params);
   if (!p) return notFound();
@@ -294,9 +379,9 @@ export async function onRequestGet(ctx) {
 
   // Public paths: lessons, cards, credits
   if (classification === "public") {
-    const isShortCache = /(?:manifest|(?:pyq|lessons|cards|ids|links|quality|maik|tests)\/index)\.json$/.test(p);
+    const isShortCache = /(?:manifest|(?:pyq(?:-ssb?)?|lessons|cards|ids|links|quality|maik|tests)\/index)\.json$/.test(p);
     const cc = isShortCache ? "public, max-age=300" : "public, max-age=31536000, immutable";
-    return serveR2Object(env, p, request, cc);
+    return isImagePath(p) ? serveGatedMedia(env, p, request, cc, waitUntil) : serveR2Object(env, p, request, cc);
   }
 
   // Tools credential: a repo tool or CI job holding the secret reads the bank without a user login (read-only GET).
@@ -349,7 +434,7 @@ export async function onRequestGet(ctx) {
         if (enforced) return rateLimited(rl);
         console.warn("[bank-gate-shadow] would-deny: rate limit", { path: p, user: imgAuth.uid });
       }
-      return serveR2Object(env, p, reqObj, "private, max-age=300");
+      return serveGatedMedia(env, p, reqObj, "private, max-age=300", waitUntil);
     }
   }
 
@@ -396,6 +481,7 @@ export async function onRequestGet(ctx) {
   if (!isImg && user && !user.guest && /\.json$/i.test(p)) {
     return serveGatedJsonWatermarked(env, p, reqObj, cc, user);
   }
+  if (isImg) return serveGatedMedia(env, p, reqObj, cc, waitUntil);
   return serveR2Object(env, p, reqObj, cc);
 }
 

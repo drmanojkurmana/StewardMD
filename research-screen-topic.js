@@ -318,7 +318,7 @@
   function queryEuropePmcDirect(queryStr) {
     if (typeof G.fetch !== "function") return Promise.resolve({ hitCount: 0, results: [] });
     var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" +
-      encodeURIComponent(queryStr) + "&format=json&resultType=core&pageSize=12&sort_date:y";
+      encodeURIComponent(queryStr) + "&format=json&resultType=core&pageSize=12&sort=" + encodeURIComponent("P_PDATE_D desc");
     var ctrl = typeof G.AbortController === "function" ? new G.AbortController() : null;
     var tId = ctrl && typeof G.setTimeout === "function" ? G.setTimeout(function () {
       try { ctrl.abort(); } catch (e) {}
@@ -469,7 +469,7 @@
         scores: scObj,
         evidence: {
           total: hitCount || papers.length,
-          last5: hitCount ? Math.min(hitCount, Math.max(papers.length, Math.round(hitCount * 0.45))) : papers.length,
+          last5: null,
           india: null,
           pmidCheck: "europepmc",
           papers: tpl.papers
@@ -477,7 +477,7 @@
         iecNeeds: "Standard Institutional Ethics Committee approval with written informed consent.",
         dataToCollect: ["Demographics", "Clinical severity score", "Procedure or management timing", "In-hospital complications and discharge status"],
         risks: ["Ensure uniform operational definition of outcomes before recruitment starts."],
-        journals: [spec + " National Journal", "Journal of Clinical and Diagnostic Research (JCDR)", "Cureus"]
+        journals: ["Journal of Clinical and Diagnostic Research (JCDR)", "Cureus"]
       });
     }
     return out;
@@ -954,7 +954,7 @@
     h.push('<div class="rmd-topic-actions">');
     h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="restart">Change my answers</button>');
     h.push('</div>');
-    h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens" + (st.lastCostMt === 0 ? " (cached or free)" : "* (*Conditions apply)")) : "") + '</p>');
+    h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens" + (st.lastCostMt === 0 ? " (cached or free)" : "*")) : "") + '</p>');
     h.push('</div>');
     if (st.compare.length === 1) {
       h.push('<div class="rmd-card"><p class="rmd-topic-small">One topic is ready to compare. Tap Compare on a second topic to see them side by side.</p></div>');

@@ -82,7 +82,7 @@
         n.onclick = function () { try { routeUrl(url); window.focus(); } catch (e) {} };
         return;
       }
-      if (window.SMD_toast) window.SMD_toast((title ? title + " — " : "") + (body || ""));
+      if (window.SMD_toast) window.SMD_toast((title ? title + "\n" : "") + (body || ""));
     } catch (e) { try { if (window.SMD_toast) window.SMD_toast(body || title || "New lab"); } catch (x) {} }
   };
 
@@ -289,7 +289,7 @@
         if (D && D.enabled() && document.visibilityState === "visible") {
           D({ title: title, message: body, symbol: "bell", haptic: true, duration: 5200, onPress: function () { routeTap(d); } });
         } else if (window.SMD_localNotify) window.SMD_localNotify(title, body, url);
-        else if (window.SMD_toast) window.SMD_toast(title + " — " + body);
+        else if (window.SMD_toast) window.SMD_toast(title + "\n" + body);
         if (window.SMD_refreshNotifBadge) window.SMD_refreshNotifBadge();
       } catch (x) {}
     });
@@ -406,8 +406,8 @@
         try {
           var ex = (a && a.notification && a.notification.extra) || {};
           // PrepNucleus daily reminder (prep-native.js): extra.route opens that screen through home.js's router.
-          // Nudges (prep-nudges.js) carry extra.prep, the PREP.open options for the exact screen.
-          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep); return; }
+          // Nudges (prep-nudges.js) carry extra.prep; digest reminders (digest.js) carry extra.slot.
+          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep || (ex.slot ? { slot: ex.slot } : undefined)); return; }
           routeUrl(ex.url);
         } catch (x) {}
       });

@@ -196,8 +196,56 @@
     });
   }
 
+  /* ---------------- FASTUP 3.6: the same work in a Worker (browser) ----------------
+   * fast(src, o) -> Promise<{ dataUrl, w, h, srcW, srcH, kb, quality }>; rejects when the worker path is off or
+   * fails, and the caller then runs its own canvas code (unchanged). o: { maxEdge, quality, type: "jpeg"|"png",
+   * white: fill white under a JPEG, smooth: "medium" to resample like an <img> drawn on the main thread (the
+   * callers whose own code draws an <img>), maxBytes + fit: "legacy" (icu/medlist byte loop) }. src: Blob/File or data URL
+   * (an <img> element cannot cross: the caller keeps its own path for those).
+   * Flag smd_fastup_imgworker (default ON; "0" off) or smd_fastup = "0". Needs Worker, OffscreenCanvas 2D,
+   * createImageBitmap (iOS 16.4+, Android WebView). */
+  var IMGW_V = "imgw1", _w = null, _wDead = false, _seq = 0, _wait = {};
+  function fastOn() {
+    try {
+      if (_wDead || typeof g.Worker === "undefined" || typeof g.OffscreenCanvas === "undefined" || typeof g.createImageBitmap === "undefined") return false;
+      return !!(g.SMD_FASTUP && g.SMD_FASTUP.on("imgworker"));
+    } catch (e) { return false; }
+  }
+  function worker() {
+    if (_w) return _w;
+    _w = new g.Worker("/img-worker.js?v=" + IMGW_V);
+    _w.onmessage = function (ev) {
+      var m = ev.data || {}, cb = _wait[m.id]; delete _wait[m.id];
+      if (cb) cb(m);
+    };
+    _w.onerror = function () {              // the worker itself failed (not one image): stop using it
+      _wDead = true; try { _w.terminate(); } catch (e) {} _w = null;
+      var w = _wait; _wait = {}; Object.keys(w).forEach(function (k) { w[k]({ ok: false, err: "worker" }); });
+    };
+    return _w;
+  }
+  function fast(src, o) {
+    o = o || {};
+    if (!fastOn()) return Promise.reject(new Error("off"));
+    var isBlob = typeof g.Blob !== "undefined" && src instanceof g.Blob;
+    if (!isBlob && !(typeof src === "string" && src.indexOf("data:image/") === 0)) return Promise.reject(new Error("src"));
+    return new Promise(function (resolve, reject) {
+      var id = ++_seq, timer = setTimeout(function () { if (_wait[id]) { delete _wait[id]; reject(new Error("timeout")); } }, 20000);
+      _wait[id] = function (m) {
+        clearTimeout(timer);
+        if (!m.ok) return reject(new Error(m.err || "failed"));
+        m.kb = Math.round(dataUrlBytes(m.dataUrl) / 1024);
+        resolve(m);
+      };
+      try {
+        worker().postMessage({ id: id, src: src, maxEdge: o.maxEdge || 900, quality: o.quality != null ? o.quality : 0.6,
+          type: o.type === "png" ? "png" : "jpeg", white: o.white !== false, smooth: o.smooth || "", maxBytes: o.maxBytes || DEFAULTS.maxBytes, fit: o.fit || "none" });
+      } catch (e) { clearTimeout(timer); delete _wait[id]; reject(e); }
+    });
+  }
+
   var API = {
-    compress: compress, pdfParts: pdfParts,
+    compress: compress, pdfParts: pdfParts, fast: fast, fastOn: fastOn,
     planScale: planScale, tokenEstimate: tokenEstimate, dataUrlBytes: dataUrlBytes,
     textLayerUsable: textLayerUsable, pickMode: pickMode,
     PRESETS: PRESETS, DEFAULTS: DEFAULTS

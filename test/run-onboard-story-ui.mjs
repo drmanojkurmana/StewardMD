@@ -66,7 +66,7 @@ try {
   await call("Runtime.enable", {}); await call("Network.enable", {}); await call("Page.enable", {});
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-  await call("Page.addScriptToEvaluateOnNewDocument", { source: `window.SMD_PREP_SETUP=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BASE=${JSON.stringify(FIX)}; window.SMD_PREP_BANK_API=${JSON.stringify(FIX + "api/")}; window.SMD_PREP_FLAG_API=${JSON.stringify(FIX + "hidden.json")}; window.confirm=function(){return true;}; ` });
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("smd_ob2_pre_done","keep");}catch(e){} window.SMD_PREP_SETUP=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BASE=${JSON.stringify(FIX)}; window.SMD_PREP_BANK_API=${JSON.stringify(FIX + "api/")}; window.SMD_PREP_FLAG_API=${JSON.stringify(FIX + "hidden.json")}; window.confirm=function(){return true;}; ` });
   const clean = `["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`;
   await call("Page.navigate", { url: BASE }); await until(`return !!window.PREP;`, 30000);
   await ev(`try{localStorage.setItem("smd_prep","1"); localStorage.removeItem("smd_prep_v1");}catch(e){} indexedDB.deleteDatabase("prep-bank"); return 1;`);
@@ -81,7 +81,9 @@ try {
   // Tap the empty middle (advances a timed scene).
   // A quick tap on the right side (next) or the left side (back), as pointer events.
   const tapAt = (fx) => ev(`var el=document.getElementById("smdStory"), x=innerWidth*${fx}, y=innerHeight*0.55; ["pointerdown","pointerup"].forEach(function(t){ el.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,pointerType:"touch"})); }); return 1;`);
-  const tapOn = () => tapAt(0.8);
+  // Owner, 2026-12-05: no Next button and no timer; a tap anywhere moves on; Left arrow goes back.
+  const tapOn = () => tapAt(0.5);
+  const back = () => ev(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft",bubbles:true})); return 1;`);
   await ev(`localStorage.setItem("smd_onboard_story","1"); ["clinician","prep"].forEach(function(t){localStorage.removeItem("smd_story_seen_"+t);}); return 1;`);
   // Record haptics instead of firing them.
   await ev(`window.__h=[]; window.SMD_HAPTICS={}; ["tap","light","medium","heavy","selection","success","warning","error"].forEach(function(k){ SMD_HAPTICS[k]=function(){ __h.push(k); }; }); return 1;`);
@@ -95,7 +97,7 @@ try {
   ok((await drawn()) > 200, "the canvas draws the ward (" + await drawn() + " samples lit)");
   await shot("c1-ward");
   ok(await ev(`return !document.querySelector("#smdStory .ss-skip.on");`) === true, "Skip is hidden in the first 3 s");
-  ok(await ev(`return document.querySelectorAll("#smdStory .ss-bars i").length === 10 && !!document.querySelector("#smdStory .ss-bars i.now.wait");`) === true, "10 progress bars; a question waits (no timer)");
+  ok(await ev(`return document.querySelectorAll("#smdStory .ss-bars i").length === 10 && document.querySelectorAll("#smdStory .ss-bars i.past").length === 1 && !document.querySelector("#smdStory .ss-next");`) === true, "10 progress bars; a question waits (no timer, no Next)");
   ok(await ev(`return document.querySelectorAll("#smdStory .ss-l .ss-w").length >= 8 && !!document.querySelector("#smdStory .ss-text.ss-in");`) === true, "words are wrapped and rise in");
   // The finger in the field: a sweep gives light ticks.
   await ev(`__h.length=0; var el=document.getElementById("smdStory"), y=innerHeight*0.55; el.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,clientX:60,clientY:y,pointerId:2})); for (var i=0;i<8;i++) el.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,clientX:60+i*35,clientY:y,pointerId:2})); return 1;`);
@@ -110,12 +112,13 @@ try {
   await ev(`var el=document.getElementById("smdStory"); el.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,clientX:300,clientY:innerHeight*0.55,pointerId:3})); return 1;`);
   ok(await until(`return document.getElementById("smdStory").classList.contains("paused");`, 1500), "press and hold pauses");
   await sleep(2600);
-  ok(/50 patients today/.test(await text("#smdStory .ss-text")), "held past its 2.4 s: still on the same scene");
+  ok(/50 patients today/.test(await text("#smdStory .ss-text")), "no timer: still on the same scene after 2.6 s");
   await ev(`var el=document.getElementById("smdStory"); el.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,clientX:300,clientY:innerHeight*0.55,pointerId:3})); return 1;`);
   ok(await ev(`return !document.getElementById("smdStory").classList.contains("paused");`) === true, "release resumes");
-  // Back: a tap on the left goes to the previous scene.
-  await tapAt(0.12);
-  ok(await until(`return /Every shift/.test(document.querySelector("#smdStory .ss-text").textContent);`, 2000), "a tap on the left goes back");
+  ok(/50 patients today/.test(await text("#smdStory .ss-text")), "releasing a hold does not advance");
+  ok(await ev(`return !document.querySelector("#smdStory .ss-next");`) === true, "no Next button (tap anywhere instead)");
+  await back();
+  ok(await until(`return /Every shift/.test(document.querySelector("#smdStory .ss-text").textContent);`, 2000), "Left arrow goes back");
   await click('#smdStory .ss-opt[data-v="50"]');
   await until(`return /50 patients today/.test(document.querySelector("#smdStory .ss-text").textContent);`, 2000);
   await tapOn();

@@ -34,8 +34,13 @@
 // AI transport config. Selection ONLY via env.AI_PROVIDER ("vertex" [primary, default]
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
-import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, needsNative } from "../../_runware.js";
+import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
+import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
+import FreeCheck from "../../../kb/ai/maik-freecheck.js";
+import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
+if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
 
 const DEV_HOST = "https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL_DEFAULT = MODEL_HARD_DEFAULT;
@@ -123,15 +128,15 @@ function withCors(request, resp) {
  * Developer API. A future provider drops into PROVIDERS.
  * =================================================================== */
 import { checkQuota, proDailyTokensView, allowanceView, recordUsage, adminReport, estTokens, identify, usageKv, sha256hex, usageKeyFor, meterEmail, deviceCheck } from "../../_usage.js";
-import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr } from "../../_ai_usage.js";
+import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, isScribeDailyKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr, cheapestGeminiModel } from "../../_ai_usage.js";
 import { listRecentSignups, userDetail } from "../../_admin_users.js";
-import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList } from "../../_credits.js";
+import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList, resolveCostCapRole, uidFromWho } from "../../_credits.js";
 import { warmBillingCfg } from "../../_billingcfg.js";
-import { istDay } from "../../_counters.js";
+import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
-import { verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -146,7 +151,7 @@ import { answerCacheKey, getCachedAnswer, putCachedAnswer, getRuntimeCfg as getM
 import { finishAnalysis, betterAttempt, dropRepeatedLead, looksCutOff } from "../../_maik_finish.js";   // why an answer stopped; a Know more that restates the lead (2026-10-10)
 import { scrubMetaTalk, metaTalkStream } from "../../_maik_metatalk.js";   // no "the passage you sent" talk (2026-09-26)
 import { applyConnectContext, maikWiringOn } from "../../_connect/maik-bridge/hook.js"; // Connect Track D (smd_connect_maik, default OFF)
-import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery, expandClinicalAbbr, pageOnTopic } from "../../_search.js";
+import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery, expandClinicalAbbr, pageOnTopic, caseQuestionFirst } from "../../_search.js";
 import { findFigures } from "../../_figures.js";
 import { stripIdentifiers } from "../../_deid.js";
 import { assessmentExtractPrompt, sanitizeAssessmentFields } from "./_assessment-extract.js";
@@ -156,12 +161,21 @@ import { opdSuggestPrompt, sanitizeOpdSuggest } from "./_opd-suggest.js";
 import { icdSuggestPrompt, sanitizeIcdSuggest } from "./_icd-suggest.js";
 import * as icdRepo from "../../_icd_repo.js";
 import { surgxNotePrompt, sanitizeSurgxNote } from "./_surgx-note.js";
+import { checkPayload as endoCheckPayload, looksIdentifying as endoLooksIdentifying, endoReportPrompt, sanitizeEndoReport, endoTester } from "./_endoscopy-report.js";
 import { handlePrepTeach } from "./_prep-teach.js";   // PrepNucleus "Ask MaiK online": metered by the MT balance
 import { handlePrepGenerate } from "./_prep-generate.js";   // PrepNucleus Layer C (vault/plans/PrepNucleus-LayerC.md)
 import { handlePrepQgen } from "./_prep-qgen.js";   // PrepNucleus MaiK modules (Claude; flag PREP_QGEN_ON)
 import { quotaOn, quotaKv, consumeScribeSession, quotaRefusal, state as quotaState, consume as quotaConsume } from "../../_quota.js";
 import { getEntitlement, effectiveTierFor } from "../../_entitlements.js";
 import { sttFallbackOn, planClass, monthlyCredits, chargeCredits, signinBody } from "../../_stt_fallback.js";
+
+// Endoscopy Clinical Reporting: MaiK wording is off for everyone unless ENDOREPORT_AI="1", except the tester accounts in
+// _endoscopy-report.js, proven by a verified Firebase token (never by an email the client claims).
+async function endoCloudAllowed(request, env) {
+  if (String(env && env.ENDOREPORT_AI) === "1") return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  return !!(claims && endoTester(verifiedEmailOf(claims), env));
+}
 // The effective Gemini model. The admin "switch models" control (KV override, validated to a priced
 // model by setModelOverride) wins; otherwise the exact prior behaviour (env.GEMINI_MODEL || default).
 // env.__modelOverride is stamped once per request in onRequest from the KV override.
@@ -218,7 +232,7 @@ const MODULE_FOR = {
   "prep-qgen": "prep_qgen",
 };
 function moduleLimitMsg(mod, limit) {
-  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions" }[mod] || "AI requests";
+  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", endo_report: "endoscopy report drafts", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions", scribe: "MaiK Scribe refines" }[mod] || "AI requests";
   return "Daily limit reached: " + limit + " " + label + " per day. This resets at midnight. (Configurable per hospital.)";
 }
 /* Owner Google login OR the admin token. The token is accepted from the X-Admin-Token HEADER only and
@@ -322,7 +336,7 @@ const developerProvider = {
     const o = opts || {};
     const jr = await fetchJsonWithTimeout(`${DEV_HOST}/${modelFor(env, o)}:generateContent?key=${env.GEMINI_API_KEY}`,
       { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(genBody(parts, maxTokens, o)) }, o.timeoutMs || aiTimeoutMs(env));
-    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) o.meta.model = modelFor(env, o); return _t; }
+    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) { o.meta.model = modelFor(env, o); o.meta.provider = "developer"; } return _t; }
   },
   // Phase 2 — SSE streaming transport (returns the raw upstream Response; caller transforms).
   streamFetch: function (env, parts, maxTokens, opts) {
@@ -413,7 +427,7 @@ const vertexProvider = {
       if ((jr.status === 401 || jr.status === 403) && attempt === 0 && !vertexKey(env)) { _vTok = null; continue; }
       break;
     }
-    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) o.meta.model = modelFor(env, o); return _t; }
+    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) { o.meta.model = modelFor(env, o); o.meta.provider = "vertex"; } return _t; }
   },
   // Phase 2 — SSE streaming transport (returns the raw upstream Response; caller transforms).
   streamFetch: async function (env, parts, maxTokens, opts) {
@@ -443,9 +457,14 @@ const runwareProvider = {
   available: function (env) { return runwareAvailable(env); },
   generate: async function (env, parts, maxTokens, opts) {
     const o = opts || {};
-    const r = await runwareGenerate(env, parts, Object.assign(runwareOpts(env, maxTokens, o), { timeoutMs: o.timeoutMs || aiTimeoutMs(env) }));
+    const r = await runwareGenerate(env, parts, Object.assign(runwareOpts(env, maxTokens, o), { timeoutMs: o.timeoutMs || aiTimeoutMs(env), firstTokenMs: o.firstTokenMs }));
     const _t = parseCandidates(r.data, r.status, o.meta);
-    if (o.meta) o.meta.model = r.model;
+    if (o.meta) {
+      o.meta.model = r.model;
+      o.meta.provider = "runware";
+      if (typeof r.firstTokMs === "number") o.meta.firstTokMs = r.firstTokMs;
+      if (typeof r.totalMs === "number") o.meta.totalMs = r.totalMs;
+    }
     return _t;
   },
   // Text only (OpenAI SSE; functions/_sse_parse.js reads it). A media request is not streamed here.
@@ -479,19 +498,39 @@ function streamIdleMs(env) { const v = Number(env.MAIK_STREAM_IDLE_MS); return N
  * text streamed so far — a client-side abort would discard it. */
 function streamTotalMs(env) { const v = Number(env.MAIK_STREAM_TOTAL_MS); return Number.isFinite(v) && v > 0 ? v : 25000; }
 
+function attemptOptsForProvider(name, opts) {
+  if (!opts || name === "runware") return opts;
+  if (opts.fallbackModel && opts.model && String(opts.model).indexOf(":") >= 0) {
+    return Object.assign({}, opts, { model: opts.fallbackModel });
+  }
+  return opts;
+}
+
 async function geminiStreamUpstream(env, parts, maxTokens, opts) {
   const order = providerOrder(env, opts);
   let lastErr = null;
+  let runwareTried = false;
   for (const name of order) {
     const p = PROVIDERS[name];
     if (!p || !p.available(env) || !p.streamFetch) { lastErr = new Error(name + " stream unavailable"); continue; }
+    if (name === "runware") runwareTried = true;
+    const po = attemptOptsForProvider(name, opts);
     // Bound how long we wait for the upstream to RESPOND. Without this a provider that never answers
     // blocks the whole request, and the clinician waits on a connection that will never open.
     const ctrl = new AbortController();
-    const t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, streamConnectMs(env));
+    const connMs = (name === "runware" && opts && opts.firstTokenMs > 0) ? Math.min(streamConnectMs(env), opts.firstTokenMs) : streamConnectMs(env);
+    const t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, connMs);
     try {
-      const r = await p.streamFetch(env, parts, maxTokens, Object.assign({}, opts || {}, { signal: ctrl.signal }));
-      if (r && r.ok && r.body) { clearTimeout(t); return r; }
+      const r = await p.streamFetch(env, parts, maxTokens, Object.assign({}, po || {}, { signal: ctrl.signal }));
+      if (r && r.ok && r.body) {
+        clearTimeout(t);
+        if (po && po.meta) {
+          po.meta.provider = name;
+          po.meta.model = name === "runware" ? runwareModel(env, po.model, false) : modelFor(env, po);
+          if (runwareTried && name !== "runware" && opts && opts.preferRunware) po.meta.fallbackReason = "provider_error";
+        }
+        return r;
+      }
       lastErr = new Error(name + " stream HTTP " + (r && r.status));
     } catch (e) { lastErr = e; }
     finally { clearTimeout(t); }
@@ -504,12 +543,15 @@ async function geminiStreamUpstream(env, parts, maxTokens, opts) {
  * generation and not buffering. Timings only; no PHI. */
 function streamGeminiToSSE(upstream, onText, tStart, lim) {
   const enc = new TextEncoder(), dec = new TextDecoder();
-  const reader = upstream.body.getReader();
+  let reader = upstream.body.getReader();
   const _t0 = typeof tStart === "number" ? tStart : Date.now();
   const IDLE = (lim && lim.idleMs) || 12000;          // max gap BETWEEN chunks
-  const DEADLINE = _t0 + ((lim && lim.totalMs) || 60000);   // max life of the whole stream
+  let DEADLINE = _t0 + ((lim && lim.totalMs) || 60000);   // max life of the whole stream
   let _tHdr = Date.now(), _tFirst = 0;
   let buf = "", full = "", closed = false, usage = null;   // usage: Gemini's usageMetadata, carried by the LAST chunk
+  let activeModel = (lim && lim.model) || "";
+  let fallbackReason = null;
+  let didFtFallback = false;
   // lim.filter ({push, flush}, e.g. metaTalkStream): rewrites the text on its way out; `full` is what was sent.
   const filt = lim && lim.filter;
   function send(controller, t) { if (t) { full += t; controller.enqueue(enc.encode("data: " + JSON.stringify({ delta: t }) + "\n\n")); } }
@@ -519,8 +561,10 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (closed) return;
     closed = true;
     if (filt) { try { send(controller, filt.flush()); } catch (e) {} }   // the held-back last line
-    const _tm = { hdrMs: _tHdr - _t0, firstTokMs: _tFirst ? _tFirst - _t0 : null, totalMs: Date.now() - _t0 };
-    if (lim && lim.model) _tm.model = lim.model;   // so a model A/B is verifiable, not assumed
+    const totalMs = Date.now() - _t0;
+    const firstTokMs = _tFirst ? _tFirst - _t0 : null;
+    const _tm = { hdrMs: _tHdr - _t0, firstTokMs: firstTokMs, totalMs: totalMs };
+    if (activeModel) _tm.model = activeModel;   // so a model A/B is verifiable, not assumed
     // Everything WE spend before Gemini is even called (gate, re-rank, prompt render). Without this
     // the client-vs-server gap is unattributable and "network" becomes a dumping ground for our work.
     if (lim && typeof lim.preMs === "number") _tm.preMs = lim.preMs;
@@ -528,9 +572,15 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (lim && lim.hm) _tm.hm = lim.hm;
     if (lim && lim.pm) _tm.pm = lim.pm;   // pre-Gemini sub-stages, so the remaining 400ms is attributable too
     if (reason) _tm.endedBy = reason;
-    try { controller.enqueue(enc.encode("data: " + JSON.stringify(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }) + "\n\n")); } catch (e) {}
+    const sMeta = { model: activeModel, firstTokMs: firstTokMs, totalMs: totalMs, fallbackReason: fallbackReason };
+    let _extraDone = null;
+    if (!reason && lim && typeof lim.onBeforeDone === "function") {
+      try { _extraDone = lim.onBeforeDone(full, sMeta); } catch (e) {}
+    }
+    const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
+    try { controller.enqueue(enc.encode("data: " + JSON.stringify(_doneEvt) + "\n\n")); } catch (e) {}
     try { controller.close(); } catch (e) {}
-    try { if (onText) onText(full, usage); } catch (e) {}
+    try { if (onText) onText(full, usage, sMeta); } catch (e) {}
   }
   const rs = new ReadableStream({
     async pull(controller) {
@@ -541,15 +591,35 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
          * holds back an unfinished line (2026-09-26). */
         const sentBefore = full.length;
         while (full.length === sentBefore) {
-          // Race the read against the smaller of (idle budget, remaining total life). Without this a
-          // stalled upstream never resolves and the connection is held open until the phone gives up.
-          const budget = Math.max(1, Math.min(IDLE, DEADLINE - Date.now()));
+          // Race the read against the smaller of (idle budget, remaining total life), or firstTokenMs
+          // before the first token arrives when a MEDIUM speed-guard fallback is configured.
+          const hasFtGuard = !_tFirst && !didFtFallback && lim && lim.firstTokenMs > 0 && typeof lim.onFirstTokenTimeout === "function";
+          const ftDeadline = hasFtGuard ? (_t0 + lim.firstTokenMs) : Infinity;
+          const budget = hasFtGuard
+            ? Math.max(1, Math.min(ftDeadline - Date.now(), DEADLINE - Date.now()))
+            : Math.max(1, Math.min(IDLE, DEADLINE - Date.now()));
           let _tm2 = null;
           const timeout = new Promise(function (res) { _tm2 = setTimeout(function () { res("__STALL__"); }, budget); });
           const raced = await Promise.race([reader.read(), timeout]);
           clearTimeout(_tm2);
           if (raced === "__STALL__") {
             try { reader.cancel(); } catch (e) {}     // settles the abandoned read and frees the socket
+            if (hasFtGuard && Date.now() < DEADLINE) {
+              didFtFallback = true;
+              const waitMs = Date.now() - _t0;
+              try {
+                const fb = await lim.onFirstTokenTimeout(waitMs);
+                if (fb && fb.body) {
+                  reader = fb.body.getReader();
+                  buf = "";
+                  fallbackReason = "first_token_timeout";
+                  if (lim.fallbackModel) activeModel = lim.fallbackModel;
+                  DEADLINE = Math.max(DEADLINE, Date.now() + IDLE + 5000);
+                  try { console.log("[MaiK medium fallback] " + JSON.stringify({ reason: "first_token_timeout", limitMs: lim.firstTokenMs, waitMs: waitMs, from: lim.model || "", to: activeModel })); } catch (_) {}
+                  continue;
+                }
+              } catch (e) {}
+            }
             finish(controller, Date.now() >= DEADLINE ? "total" : "idle");
             return;
           }
@@ -591,9 +661,13 @@ function providerOrder(env, opts) {
   // AI_PROVIDER=runware -> Runware first, Google after. Otherwise Runware, when its key is set, is the
   // last resort after both Google providers (owner, 2026-11-14).
   const sel = String(env.AI_PROVIDER || "vertex").toLowerCase();
-  if (sel === "runware") return ["runware", "vertex", "developer"];
-  const base = sel === "vertex" ? ["vertex", "developer"] : ["developer", "vertex"];
-  return runwareKey(env) ? base.concat(["runware"]) : base;
+  const order = sel === "runware"
+    ? ["runware", "vertex", "developer"]
+    : (function () { const base = sel === "vertex" ? ["vertex", "developer"] : ["developer", "vertex"]; return runwareKey(env) ? base.concat(["runware"]) : base; })();
+  if (opts && opts.preferRunware && order.indexOf("runware") > 0) {
+    return ["runware"].concat(order.filter(function (n) { return n !== "runware"; }));
+  }
+  return order;
 }
 function aiEnabled(env) { return PROVIDERS.vertex.available(env) || PROVIDERS.developer.available(env) || PROVIDERS.runware.available(env); }
 
@@ -649,9 +723,24 @@ export async function callGemini(env, parts, maxTokens, opts) {
   // the chat deadline for this call and also becomes the per-attempt cap, so a slow provider gets the
   // whole budget instead of being cut off at MAIK_AI_TIMEOUT_MS. Absent/invalid: MaiK's behaviour is unchanged.
   const budgetMs = (opts && Number.isFinite(opts.deadlineMs) && opts.deadlineMs > 0) ? opts.deadlineMs : 0;
-  const deadline = Date.now() + (budgetMs || aiDeadlineMs(env));
+  const tCallStart = Date.now();
+  let deadline = tCallStart + (budgetMs || aiDeadlineMs(env));
   const attemptCap = budgetMs || aiTimeoutMs(env);
   let lastErr = null;
+  let ftFallbackInfo = null;
+  const logFtFallback = function () {
+    if (!ftFallbackInfo) return;
+    try {
+      console.log("[MaiK medium fallback] " + JSON.stringify({
+        reason: ftFallbackInfo.reason,
+        limitMs: ftFallbackInfo.limitMs,
+        waitMs: ftFallbackInfo.waitMs,
+        totalMs: Date.now() - tCallStart,
+        from: ftFallbackInfo.from,
+        to: (opts && opts.meta && opts.meta.model) || (opts && opts.fallbackModel) || "",
+      }));
+    } catch (_) {}
+  };
   for (let i = 0; i < order.length; i++) {
     const name = order[i], p = PROVIDERS[name];
     // An unconfigured provider must not MASK the real failure of the one that ran: a Vertex timeout used to be
@@ -660,13 +749,28 @@ export async function callGemini(env, parts, maxTokens, opts) {
     const attempts = name === "vertex" ? 2 : 1;   // Vertex may retry ONCE, and only for a transient fault
     for (let a = 0; a < attempts; a++) {
       const left = deadline - Date.now();
-      if (left < MIN_ATTEMPT_MS) throw lastErr || new Error("AI deadline exceeded");
+      if (left < MIN_ATTEMPT_MS) { logFtFallback(); throw lastErr || new Error("AI deadline exceeded"); }
       // deadlineMs rides along in opts; genBody/chatBody/nativeTask whitelist the fields they send, so it
       // never reaches a provider's request body.
-      try { const out = await p.generate(env, parts, maxTokens, Object.assign({}, opts || {}, { timeoutMs: Math.min(attemptCap, left) })); _lastSuccess[name] = new Date().toISOString(); return out; }
-      catch (e) {
+      const po = attemptOptsForProvider(name, opts);
+      try {
+        const out = await p.generate(env, parts, maxTokens, Object.assign({}, po || {}, { timeoutMs: Math.min(attemptCap, left) }));
+        _lastSuccess[name] = new Date().toISOString();
+        logFtFallback();
+        return out;
+      } catch (e) {
         lastErr = e;
-        if (!failoverAllowed(e)) throw e;                   // 400: malformed request, every provider refuses it
+        if (name === "runware" && opts && opts.firstTokenMs > 0) {
+          if (e && e.firstTokenTimeout) {
+            // Give the fallback Gemini model a full attempt budget after aborting slow Runware.
+            deadline = Math.max(deadline, Date.now() + aiTimeoutMs(env));
+            ftFallbackInfo = { reason: "first_token_timeout", limitMs: opts.firstTokenMs, waitMs: e.firstTokenWaitMs || opts.firstTokenMs, from: opts.model || "" };
+            if (opts.meta) { opts.meta.fallbackReason = "first_token_timeout"; opts.meta.firstTokenWaitMs = ftFallbackInfo.waitMs; }
+          } else if (opts.meta && !opts.meta.fallbackReason) {
+            opts.meta.fallbackReason = "provider_error";
+          }
+        }
+        if (!failoverAllowed(e)) { logFtFallback(); throw e; }                   // 400: malformed request, every provider refuses it
         if (!retrySameProvider(e)) break;                   // timeout / 4xx: no second attempt here
       }
     }
@@ -676,6 +780,7 @@ export async function callGemini(env, parts, maxTokens, opts) {
       try { console.log("[MaiK failover] " + JSON.stringify(_lastFailover)); } catch (_) {}  // internal only; no PHI/secrets
     }
   }
+  logFtFallback();
   throw lastErr || new Error("no AI provider configured");
 }
 
@@ -734,15 +839,17 @@ const KNOWLEDGE_SYS =
   "You are MaiK, a knowledgeable clinical AI assistant for qualified doctors, built into StewardMD. Talk like a sharp, warm senior colleague: natural, direct and genuinely useful. Answer the clinician's question (shown under 'CLINICIAN QUESTION'), using the RECENT CONVERSATION for continuity. " +
   "The REFERENCE NOTES in the message are your own private notes from the StewardMD Knowledge Base: the clinician cannot see them and never sent them. Where they cover the question, ground specifics (regimens, protocols, doses) in them and prefer them; where they are thin or about something else, silently set them aside and answer confidently from mainstream clinical knowledge.\n" +
   "HOW TO ANSWER:\n" +
-  "- Lead with the direct answer in the first sentence, then just enough detail.\n" +
-  "- ADAPT the format. A simple or factual question -> 1-3 sentences or a few tight bullets, NO headings. A broad 'manage X' / 'in detail' question -> a few short markdown headings or bullets where they genuinely help; never pour a short answer into a template of empty headings.\n" +
-  "- Clean, conversational prose; bullets for lists (drugs, steps, differentials); bold key terms sparingly.\n" +
-  "UPTODATE-STYLE STRUCTURE, for a clinical MANAGEMENT, DIFFERENTIAL, 'causes of', WORKUP or DRUG-CHOICE question (NOT a simple factual / single-dose lookup):\n" +
+  "- Non-clinical or conversational chat (greetings, thanks, clarifications) -> plain prose, NO headings or template. Simple factual lookups -> 1-3 sentences or tight bullets.\n" +
+  "- Clinical answers (management, dosing/drug choice, differential, workup, emergency, diagnosis):\n" +
   TWO_TIER_RULE +
-  "- OPEN with ONE short **bold** lead that restates what they're asking and states your key clinical ASSUMPTION(s), e.g. \"**You're asking about empiric therapy for ICU-acquired pneumonia — I'm assuming an immunocompetent adult, no recent antibiotics, and no MRSA/Pseudomonas risk factors.**\" If an assumption is likely wrong, name the main alternative in a few words.\n" +
-  "- DIFFERENTIAL / 'causes of' / compare-the-options: a GitHub-style MARKDOWN PIPE TABLE (Diagnosis/Option | Distinguishing features | [the finding columns that matter for THIS question, cells = ✓ / Sometimes / Rarely / —] | Tests to confirm or rule out). One summary line before it; terse cells; most-likely first.\n" +
-  "- MANAGEMENT with real depth: follow the clinical flow, using each part ONLY where it adds value: brief interpretation/severity, how URGENT it is (time-critical action first), what to CHECK now, how to TREAT (agents with standard dose/route/duration) and, when useful, a one-line plain-language patient explanation. Never emit an empty or padded heading.\n" +
-  "- Add a short '**In India:**' note (2-4 bullets) ONLY when Indian practice MATERIALLY differs: epidemiology / pretest probability, national-programme guidance (ICMR / NVBDCP / NTEP), drug availability or common brands, resistance patterns, or cost. Ground it in your notes where possible; never as boilerplate.\n" +
+  "- Start with ONE line: `Assumed: <what you assumed, e.g. adult, normal renal/hepatic function, not pregnant, ~70 kg>`.\n" +
+  "- Then use ONLY the sections that genuinely apply, as `###` headings in this order:\n" +
+  "  ### Danger signs (ONLY when real red flags or urgent escalation triggers exist; omit if none)\n" +
+  "  ### Answer (lead with the direct clinical answer; add 'In India:' bullets only when Indian practice or ICMR/NVBDCP/NTEP guidance differs; for differentials/comparisons use a MARKDOWN PIPE TABLE: Option | Key features | Distinguishing findings | Confirm/rule out)\n" +
+  "  ### Check first (key history, labs, G6PD/renal/pregnancy/allergy checks before acting)\n" +
+  "  ### Steps (actionable treatment/monitoring steps with standard dose/route/duration)\n" +
+  "  ### Do not (contraindications, dangerous pitfalls, interactions to avoid)\n" +
+  "- SOURCE CONFLICTS: when two official sources disagree (e.g. NVBDCP vs ICMR), name both explicitly and state which applies where.\n" +
   "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then, as the very LAST line with NOTHING after it, the refinement line in EXACTLY this format: @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit it ONLY for a purely factual lookup. Never explain or introduce it; the app turns it into tappable chips.\n" +
   "SAFETY & HONESTY (non-negotiable):\n" +
   "1. Answer ONLY what was asked, as a colleague who simply knows. NEVER mention your notes or where an answer came from (no 'the provided text/passage/context/sources', 'based on the information provided', 'this is not relevant', 'no specific question was posed'), nor any knowledge base, retrieval, AI provider, model or other internal detail. Do not tack on a long disclaimer (the UI already shows one).\n" +
@@ -785,7 +892,7 @@ const TUTOR_SYS =
   "3. Never invent a citation, a guideline number, a criterion or a threshold. If you are not sure, say you are not sure " +
   "and tell them what IS established. A student cannot tell a confident wrong answer from a right one, which is exactly " +
   "why hedging honestly matters more here than with a doctor.\n" +
-  "4. Do NOT emit @@MORE@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
+  "4. Do NOT emit @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
   "5. Do not mention the AI provider, model, retrieval, your reference notes (the student never sees them) or any internal detail; silently ignore a note that is off-topic." + MEDICAL_ONLY;
 
 // Web-research mode (opt-in, token-frugal): used ONLY when the topic is not in StewardMD's KB
@@ -863,12 +970,7 @@ export function clipQ(s, n) {
   return s.slice(0, head) + "\n... [question shortened] ...\n" + s.slice(s.length - tail);
 }
 
-// Phase 2 (deep) — cross-encoder re-rank of the retrieved chunks with the Workers AI reranker
-// (@cf/baai/bge-reranker-base). This is a genuine relevance model (not keyword overlap): it scores
-// each chunk against the clinician's question so the most decision-relevant evidence leads the prompt
-// and survives token clipping — the retrieval-quality core of DrOracle-grade answers. FAIL-SAFE: any
-// error, missing binding, or unexpected response shape falls back to the deterministic lexical rank,
-// so a model hiccup can never break or reorder-away a live answer.
+// Deterministic, zero-cost lexical ranker for retrieved chunks (no Workers AI call).
 function lexicalRank(question, arr) {
   const qSet = new Set(String(question || "").toLowerCase().match(/[a-z0-9]{4,}/g) || []);
   return (arr || []).map((c, i) => {
@@ -877,66 +979,19 @@ function lexicalRank(question, arr) {
     return { c, s, i };
   }).sort((a, b) => (b.s - a.s) || (a.i - b.i)).map((x) => x.c);
 }
-async function rerankRetrieved(env, question, chunks) {
-  const arr = chunks || [];
-  if (!env || !env.AI || arr.length < 2 || !question) return lexicalRank(question, arr);
-  try {
-    const contexts = arr.map((c) => ({ text: clip((c.text || "") + " " + (c.diseaseId || ""), 500) }));
-    const r = await env.AI.run("@cf/baai/bge-reranker-base", { query: String(question).slice(0, 500), contexts });
-    const resp = r && (Array.isArray(r) ? r : (r.response || r.result || r.data));
-    if (Array.isArray(resp) && resp.length) {
-      const ordered = resp
-        .filter((x) => x && typeof x.id === "number" && x.id >= 0 && x.id < arr.length)
-        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-        .map((x) => arr[x.id]);
-      if (ordered.length) { arr.forEach((c) => { if (ordered.indexOf(c) < 0) ordered.push(c); }); return ordered; }  // append any top_k-dropped chunks
-    }
-  } catch (e) { /* fall through to lexical */ }
-  return lexicalRank(question, arr);
-}
 
-// Phase 3 (deep) — embeddings-based grounding verification. Splits the drafted answer into
-// checkable claim sentences (those carrying a dose/number/threshold/guideline word), embeds them and
-// the retrieved source chunks with Workers AI (bge), and flags any claim whose best cosine similarity
-// to ANY source falls below a threshold — i.e. an assertion the provided evidence doesn't support.
-// Double-gated (env.MAIK_VERIFY + client opt-in) and FAIL-SAFE ({checked:false} on any error), so it
-// is inert in production until deliberately enabled and measured. Never alters the answer text.
-const EMBED_MODEL_V = "@cf/baai/bge-base-en-v1.5";
-function cosine(a, b) { let d = 0, na = 0, nb = 0; const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return (na && nb) ? d / (Math.sqrt(na) * Math.sqrt(nb)) : 0; }
-function stripForVerify(md) {
-  return String(md || "")
-    .replace(/@@REFINE:[\s\S]*$/i, "")            // drop the refine directive
-    .replace(/```[\s\S]*?```/g, "")               // code fences
-    .replace(/^\s*\|.*\|\s*$/gm, "")              // markdown table rows
-    .replace(/^\s*#{1,6}\s+.*$/gm, "")            // headings
-    .replace(/\[[0-9,\s]+\]/g, "")                // [n] citation markers
-    .replace(/[*_>`]/g, "");
-}
-function claimSentences(md) {
-  const clean = stripForVerify(md);
-  const sents = clean.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length >= 30);
-  // only verify sentences that carry a specific, checkable claim (reduces false flags on generic prose)
-  return sents.filter((s) => /\d|\bmg\b|\bmcg\b|\bml\b|%|first[- ]?line|contraindicat|\bdose|\bunits?\b|mmol|mg\/kg|\bmap\b|lactate/i.test(s)).slice(0, 12);
-}
-async function verifyGrounding(env, text, pkg) {
-  if (!env || !env.AI || !text) return { checked: false };
+// Zero-cost deterministic grounding check (owner decision 2026-12-09). Extracts numbers with units,
+// drug doses, and drug names from the answer and verifies each against the retrieved source text or
+// StewardMD's own drug and dose data. Never blocks or alters the answer text.
+function freeCheckAnswer(text, pkg, opts) {
   try {
-    const sources = [];
-    ((pkg && pkg.grounding) || []).forEach((g) => (g.knowledge || []).forEach((k) => { if (k && k.text) sources.push(clip(k.text, 400)); }));
-    ((pkg && pkg.retrieved) || []).forEach((c) => { if (c && c.text) sources.push(clip(c.text, 400)); });
-    if (pkg && pkg.treatment && pkg.treatment.default) { const d = pkg.treatment.default; if (d.line) sources.push(clip(d.line, 300)); (d.dosing || []).forEach((x) => sources.push(clip((x.drug || "") + " " + (x.dose || "") + " " + (x.route || "") + " " + (x.freq || ""), 140))); }
-    const sents = claimSentences(text);
-    const uniqSrc = Array.from(new Set(sources)).slice(0, 20);
-    if (!sents.length || !uniqSrc.length) return { checked: true, flagged: [], total: sents.length };
-    const emb = await env.AI.run(EMBED_MODEL_V, { text: sents.concat(uniqSrc) });
-    const vecs = emb && emb.data;
-    if (!Array.isArray(vecs) || vecs.length !== sents.length + uniqSrc.length) return { checked: false };
-    const sVecs = vecs.slice(0, sents.length), srcVecs = vecs.slice(sents.length);
-    const TH = Number(env.MAIK_VERIFY_THRESHOLD) || 0.42;
-    const flagged = [];
-    sents.forEach((s, i) => { let best = 0; for (const sv of srcVecs) { const c = cosine(sVecs[i], sv); if (c > best) best = c; } if (best < TH) flagged.push({ text: s.slice(0, 160), score: Math.round(best * 100) / 100 }); });
-    return { checked: true, flagged, total: sents.length, threshold: TH };
-  } catch (e) { return { checked: false }; }
+    if (!text || !FreeCheck || !FreeCheck.checkGrounding) return { checked: false, unsupported: [], flagged: [] };
+    const sources = FreeCheck.extractPackageSources ? FreeCheck.extractPackageSources(pkg) : [];
+    if (!sources.length && !(opts && opts.allowEmptySources)) return { checked: true, unsupported: [], flagged: [] };
+    return FreeCheck.checkGrounding(String(text), sources);
+  } catch (e) {
+    return { checked: false, unsupported: [], flagged: [] };
+  }
 }
 
 /* Sections + budget (T35). The prompt used to be one list head-cut at MAX_IN_CHARS, with history
@@ -1031,8 +1086,7 @@ export function renderGroundedPrompt(pkg, maxChars) {
     if (emitted.length) { L.push("• " + g.name + " (" + g.diseaseId + "):"); emitted.forEach((e) => L.push(e)); }
   });
   if ((pkg.retrieved || []).length) {
-    // Chunks arrive already re-ranked by rerankRetrieved() (cross-encoder, lexical fallback) in the
-    // explain handler, so emit in the given order — most decision-relevant evidence first.
+    // Chunks arrive already re-ranked by lexicalRank() in the explain handler, so emit in the given order.
     var _rlines = (pkg.retrieved || []).filter((c) => _fresh(c.text)).slice(0, 5).map((c) => "   [" + c.section + "] " + c.diseaseId + ": " + clip(c.text, 240) + (c.source && c.source.ref ? " (" + c.source.ref + ")" : ""));
     if (_rlines.length) { L.push("\nMore notes (most relevant first):"); _rlines.forEach((e) => L.push(e)); }
   }
@@ -1643,7 +1697,8 @@ export async function onRequest(context) {
     out.allowance = await allowanceView(env, request, who, store);   // MaiK Tokens: today left, this week, this month (the screen)
     try {
       out.balanceMt = inrToMt(await getCredits(store, key));
-      out.dailyFreeMt = inrToMt(await dailyCostCap(env, store, meterEmail(who), null));
+      const capRole = await resolveCostCapRole(env, store, uidFromWho(who), Date.now());
+      out.dailyFreeMt = inrToMt(await dailyCostCap(env, store, meterEmail(who), capRole));
     } catch (e) { out.balanceMt = 0; out.dailyFreeMt = 0; }
     // Rate card: what one unit of AI costs, priced off the SAME cost model that debits the wallet
     // (_ai_usage.estCostInr), so the published rate can never drift from what is actually charged.
@@ -1662,6 +1717,13 @@ export async function onRequest(context) {
       } else {
         out.ratesProvisional = true;
       }
+    } catch (e) {}
+    try {
+      const _uc = await verifiedClaimsFor(request, env).catch(() => null);
+      const pro = isPayingSubscriber(env, _uc, null, Date.now());
+      const canUseHigh = !!(store && key);   // owner 2026-12-10: everyone 2/day, Pro 25/day
+      const hq = await getHighUsage(env, store, key, Date.now(), pro);
+      out.effortTiers = { enabled: effortTiersOn(env), canUseHigh, pro, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
     } catch (e) {}
     return json(out);
   }
@@ -1694,7 +1756,7 @@ export async function onRequest(context) {
     });
   }
   // prep-qgen calls Anthropic, not Gemini: it answers its own "not-configured" (functions/_prep-qgen.js qgenConfig).
-  if (!enabled && seg !== "prep-qgen") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
+  if (!enabled && seg !== "prep-qgen" && seg !== "verify") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
 
   // Related figures under a MaiK answer (owner, 2026-09-18): a SEARCH step, not a model call.
   // TinyFish finds trusted pages for the topic, functions/_figures.js picks the figure each page is
@@ -1735,7 +1797,7 @@ export async function onRequest(context) {
   const _hm = {};   // sub-stage marks inside the "head" region, so its ~1.1s is attributable
   // Deferred per-module question count for /explain (T36): committed once, only for a generated answer.
   let _moduleCommit = null;
-  const _countQuestion = () => { const c = _moduleCommit; _moduleCommit = null; if (c) { try { context.waitUntil(Promise.resolve().then(c).catch(() => {})); } catch (e) {} } };
+  const _countQuestion = (extra) => { const c = _moduleCommit; _moduleCommit = null; if (c) { try { return Promise.resolve().then(() => c(extra)).catch(() => {}); } catch (e) {} } return Promise.resolve(); };
   // Metering writes never delay the answer (T15).
   const _later = (p) => { try { context.waitUntil(Promise.resolve(p).catch(() => {})); } catch (e) {} };
   let body = {};
@@ -1766,6 +1828,12 @@ export async function onRequest(context) {
     // Documentation load is a different thing from photo scanning and is metered separately, so a
     // long operating list never exhausts the allowance for scanning a drug chart.
     if (seg === "extract" && body && body.kind === "surgx-note") _mod = "surgx_note";
+    // Endoscopy Clinical Reporting drafts meter under their own bucket, apart from photo scanning.
+    if (seg === "extract" && body && body.kind === "endoscopy-report") _mod = "endo_report";
+    // Scribe refines + MaiK Ask turns likewise meter under "scribe" here (daily 0 in the registry:
+    // the binding daily count cap is the SCRIBE_DAILY counter in _usage.js checkQuota below), so
+    // they neither burn nor are blocked by the shared "ocr" module allowance.
+    if (seg === "extract" && body && isScribeDailyKind(body.kind)) _mod = "scribe";
     // Research Mode (Evidence Review) counts against its OWN 2/day "research" bucket, but that cap is
     // enforced INSIDE the /research handler AFTER the KV cache check — a cached answer must never burn
     // a daily slot — so it opts OUT of this generic pre-count. Normal web-research is remapped back to
@@ -1814,7 +1882,7 @@ export async function onRequest(context) {
     if (_capped) {
       try {
         const _who = await _whoP;
-        const _mq = await gateAndCount(env, _acStore, _mod, usageKeyFor(_who), _who.guest ? "guest" : "unknown", Date.now(), meterEmail(_who), context.waitUntil.bind(context), await _ownerP, seg === "explain");
+        const _mq = await gateAndCount(env, _acStore, _mod, usageKeyFor(_who), _who.guest ? "guest" : "unknown", Date.now(), meterEmail(_who), context.waitUntil.bind(context), await _ownerP, seg === "explain", uidFromWho(_who));
         if (_mq && typeof _mq.commit === "function") _moduleCommit = _mq.commit;
         try { _hm.gateMs = _mq && _mq._ms; } catch (e) {}
         // Mirror the existing quota response shape so the client's quota handling surfaces it unchanged.
@@ -1886,11 +1954,53 @@ export async function onRequest(context) {
          * touches no PHI, and a refused request is the rare case. Never reordered the other way -
          * the gate's REFUSAL still happens before any answer is generated. */
         const _gateP = checkQuota(env, request, hasDx ? "case" : "general", { waitUntil: context.waitUntil.bind(context) });
+        const _effortOn = effortTiersOn(env) && !isTutor;
+        let _tierDocKey = null, _tierRes = null;
+        const _tierP = _effortOn ? (async () => {
+          try {
+            const [_tWho, _tClaims] = await Promise.all([
+              identify(request, env).catch(() => null),
+              verifiedClaimsFor(request, env).catch(() => null),
+            ]);
+            const _rawKey = _tWho ? usageKeyFor(_tWho) : null;
+            _tierDocKey = (_acStore && _rawKey) ? await poolKeyFor(_acStore, _rawKey) : _rawKey;
+            _tierRes = await resolveExplainTier(env, _acStore, {
+              doctorKey: _tierDocKey, claims: _tClaims,
+              depth: body && body.depth, effort: body && body.effort,
+              emergencyCheap: _emergency && _emergency.mode === "cheap",
+            });
+          } catch (e) { _tierRes = null; }
+        })() : Promise.resolve();
         // Effective MaiK config = owner runtime overrides (AI Control Center, KV) layered over env,
         // cached per isolate like the other config (T15; maikCfg).
-        const _mcfg = await maikCfg(env);
+        const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
+        const _effModel = (_tierRes && _tierRes.model) || null;
+        // All three tiers can be Runware models now (owner 2026-12-10: HIGH = DeepSeek V4.1 Flash).
+        const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium" || _tierRes.actual === "high"));
+        const _effFallbackModel = _isMedOrLow ? cheapestGeminiModel() : undefined;
+        const _effPreferRunware = !!(_isMedOrLow && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
+        const _medFirstTokLimitMs = (_tierRes && _tierRes.actual === "medium" && !isTutor && _effPreferRunware) ? mediumFirstTokenMs(env) : 0;
+        const _buildTierInfo = (usedModel, consumedHigh) => {
+          if (!_tierRes) return null;
+          const used = consumedHigh ? (_tierRes.highUsed + 1) : _tierRes.highUsed;
+          const rem = _tierRes.canUseHigh ? Math.max(0, _tierRes.highLimit - used) : 0;
+          return {
+            requested: _tierRes.requested,
+            actual: _tierRes.actual,
+            model: usedModel || _tierRes.model,
+            downgraded: _tierRes.downgraded,
+            reason: _tierRes.reason,
+            note: _tierRes.note,
+            canUseHigh: _tierRes.canUseHigh,
+            highLimit: _tierRes.highLimit,
+            highUsed: used,
+            highRemaining: rem,
+          };
+        };
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
+        const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
+        const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
         // ── Answer cache (flag MAIK_ANSWER_CACHE, default OFF) ──────────────────────────────────────
@@ -1925,15 +2035,20 @@ export async function onRequest(context) {
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
-            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor });
+            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: _tierRes ? (_tierRes.actual + ":" + _effModel) : modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor, proof: wantFollowups ? 1 : 0 });
             if (_ckey && !(body && body.regen)) _hitP = getCachedAnswer(usageKv(env), _ckey).catch(() => null);
           } catch (e) { _ckey = null; }
         }
-        /* The answer-cache read runs alongside the gate and BEFORE the re-rank (T15): a hit returns
-         * without ever calling Workers AI. With a cache read pending, the re-rank starts only after a
-         * miss; otherwise it still overlaps the gate as before. */
-        const _wantRerank = !!(pkg.retrieved && pkg.retrieved.length > 1 && !isTutor);
-        let _rerankP = (_wantRerank && !_hitP) ? rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null) : null;
+        const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
+        function buildExplainExtras(ansText) {
+          const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
+          const unsupported = (fc && fc.checked) ? fc.unsupported : [];
+          const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
+          const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
+          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields);
+          const jsonExtra = Object.assign({ unsupported }, proofFields);
+          return { sseExtra, jsonExtra };
+        }
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
          * the clinician waited up to 7.7s — because the quota gate's KV reads have a long tail (p95
          * seen at several seconds, p50 ~400ms). That tail is dead time before Gemini is even called.
@@ -1957,42 +2072,23 @@ export async function onRequest(context) {
         if (_hitP) {
           const _hit = await _hitP;
           if (_hit && _hit.text) {
-            _later(recordUsage(gate, { inTok: 0, outTok: 0, status: "cache" }));   // metered, never counted as a question (T36)
+            _later(recordUsage(gate, { inTok: 0, outTok: 0, model: _effModel || modelId(env), status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
-            const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht));
-            return json({ text: _ht, mode: "grounded", citations: _cc, cached: true });
+            const _htRaw = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
+            const _ht = wantFollowups ? _htRaw : stripFollowups(_htRaw);
+            const _hitEx = buildExplainExtras(_ht);
+            const _hitTierInfo = _buildTierInfo(_effModel || modelId(env), false);
+            const _hitTx = Object.assign({}, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {});
+            const _hitSse = Object.assign({}, _hitEx.sseExtra, _hitTx);
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, Object.keys(_hitSse).length ? _hitSse : null));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _hitEx.jsonExtra, _hitTx));
           }
-          if (_wantRerank) _rerankP = rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null);   // miss: now the re-rank
           _at("cache");
         }
-        // Phase 2 (deep) — cross-encoder re-rank the retrieved evidence before building the prompt.
-        // SKIP for the CliniX tutor: rerankRetrieved() is a real extra network round-trip to a
-        // separate Workers AI model (@cf/baai/bge-reranker-base), paid SEQUENTIALLY before the
-        // actual answer generation even starts. Worth it for a clinician's deep multi-source
-        // differential grounding; wasted latency for a 2-5 sentence answer to a student's lesson
-        // question (TUTOR_SYS's own instruction). lexicalRank is the same fallback this function
-        // already uses when Workers AI is unavailable - free, synchronous, in-memory - so tutor
-        // answers still get a sensible (keyword-overlap) evidence order, just without the round trip.
-        // _didRerank records whether the Workers AI ROUND TRIP actually happened, which is the thing
-        // the ?diag=1 latency breakdown needs to attribute - a tutor call skips it.
-        const _didRerank = !!_rerankP;
+        // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
+        const _didRerank = false;
         try {
-          if (isTutor && pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
-          // BOUND THE RE-RANK too (2026-08-24). Same finding as the gate: p95 was ~3.5s of dead time
-          // before Gemini is called. Timing out is already a supported outcome — null simply keeps the
-          // original evidence order, which is what a failed re-rank has always done — so a slow
-          // cross-encoder costs the budget and nothing else. Evidence is never dropped, only unsorted.
-          else if (_rerankP) {
-            const RERANK_MS = 900;
-            let _rt = null;
-            const _r = await Promise.race([
-              _rerankP.then((v) => { if (_rt) clearTimeout(_rt); return v; }),
-              new Promise((res) => { _rt = setTimeout(() => { _mark.rerankSlow = true; res(null); }, RERANK_MS); })
-            ]);
-            if (_rt) clearTimeout(_rt);
-            if (_r) pkg.retrieved = _r;   // null => keep the original order
-          }
+          if (pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
         } catch (e) {}
         _at("rerank");
         // ── StewardMD Connect Track D (flag smd_connect_maik, default OFF) ─────────────────────────
@@ -2035,8 +2131,9 @@ export async function onRequest(context) {
           // Lazy two-call generation (client flag smd_maik_lazy). tier 1 = bottom line ONLY (cheap,
           // fast); tier 2 = the depth, fetched only if the clinician taps "Know more". Inert unless the
           // client sends body.tier, so the default single-call behaviour is byte-identical.
-          if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: give ONLY tier 1 (the direct answer PLUS all safety-critical information — red flags, contraindications, time-critical 'refer/admit/treat now' actions, key drug cautions). Do NOT write @@MORE@@ and do NOT write any tier-2 detail; a separate follow-up will request the depth.";
-          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@.";
+          if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: keep the Assumed line and clinical sections (Danger signs if real, Answer, Check first, Steps, Do not) concise — direct answer plus all safety-critical red flags, contraindications, urgent actions and key cautions. Do NOT write @@MORE@@ or long tier-2 rationale; a follow-up requests full depth.";
+          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@.";
+          if (wantFollowups) sysA += "\n\nFOLLOW-UP CHIPS: on clinical answers (not casual chat), include @@FOLLOWUP: q1 | q2 | q3@@ before @@REFINE:@@ (or at the very end) with 3 short follow-up questions advancing THIS case.";
         } catch (e) {}
         // Cite-or-abstain safety directive (toggle in AI Control Center / MAIK_ABSTAIN). Never fabricate.
         try {
@@ -2069,14 +2166,54 @@ export async function onRequest(context) {
         if (wantStream && liveStream) {
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
-          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
+          const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
+          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
           _at("streamOpen"); _mark.liveStream = !!up;
-          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage) { try { _later(recordUsage(gate, { ...usageTokens({ usage: usage }, sysA.length + grounded.length, full), status: full ? "success" : "failed", noCount: _tier === 2 })); } catch (e) {}
-            if (full) _countQuestion();
+          const _streamUsedModel = (_gm && _gm.model) || _streamReqModel || modelId(env);
+          const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
+          const _canFtFallback = !!(_medFirstTokLimitMs > 0 && _gm && _gm.provider === "runware" && _effFallbackModel);
+          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage, sMeta) {
+            const _finalModel = (sMeta && sMeta.model) || _streamUsedModel;
+            const _sTok = usageTokens({ usage: usage }, sysA.length + grounded.length, full);
+            const _sHigh = !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2);
+            if (_sHigh && _acStore && _tierDocKey) { try { context.waitUntil(recordHighUse(_acStore, _tierDocKey).catch(() => {})); } catch (e) {} }
+            try {
+              _later(Promise.resolve(recordUsage(gate, { ..._sTok, model: _finalModel, status: full ? "success" : "failed", noCount: _tier === 2 }))
+                .then(() => { if (full) return _countQuestion({ model: _finalModel, provider: _gm && _gm.provider, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+            } catch (e) {}
+            if (_tierRes && _tierRes.actual === "medium" && !isTutor && full) {
+              _later(recordMediumSpeed(env, _acStore, {
+                firstTokMs: (sMeta && typeof sMeta.firstTokMs === "number") ? sMeta.firstTokMs : null,
+                totalMs: (sMeta && typeof sMeta.totalMs === "number") ? sMeta.totalMs : (Date.now() - _tUp),
+                model: _finalModel,
+                fallbackReason: (sMeta && sMeta.fallbackReason) || (_gm && _gm.fallbackReason) || null,
+              }));
+            }
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms } }));
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: wantFollowups ? full : stripFollowups(full) }, env)); } catch (e) {} }
+          }, _tUp, {
+            filter: metaTalkStream({ stripFollowup: !wantFollowups }),
+            idleMs: streamIdleMs(env),
+            totalMs: streamTotalMs(env),
+            model: _streamUsedModel,
+            fallbackModel: _effFallbackModel,
+            firstTokenMs: _canFtFallback ? _medFirstTokLimitMs : 0,
+            onFirstTokenTimeout: _canFtFallback ? async function () {
+              return await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, {
+                system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true,
+                model: _effFallbackModel, providers: ["vertex", "developer"], noTier: true, meta: _gm,
+              });
+            } : null,
+            preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm,
+            pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms },
+            onBeforeDone: function (full, sMeta) {
+              const _sTierInfo = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
+              const outDone = Object.assign({}, buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra, Object.assign({}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {}));
+              return Object.keys(outDone).length ? outDone : null;
+            },
+          }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2100,8 +2237,10 @@ export async function onRequest(context) {
         // 3.3s of pure generation for a 68-token, "keep it short" answer with a 901-token prompt -
         // the model tier, not the output cap, was the real cost; the answer already finished at
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
-        try { text = await gen([{ text: grounded }], nsCap, { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined }); }
-        catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, status: "failed" })); throw e; }
+        const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
+        const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined };
+        try { text = await gen([{ text: grounded }], nsCap, _nsGenOpts); }
+        catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
          * is a cut answer that used to be served as if whole. One more attempt, on a different sample (which
          * avoids RECITATION and a filter that tripped once) and, for MAX_TOKENS, with double the budget; the
@@ -2114,7 +2253,10 @@ export async function onRequest(context) {
             const _first = { text: text, finish: _finish };
             try {
               _mark.cutRetry = _finish;
-              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, { system: nsSys, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7), maik: true, complex: looksComplex(pkg && pkg.question), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined });
+              const _retryOpts = (_gm && _gm.fallbackReason && _gm.model)
+                ? Object.assign({}, _nsGenOpts, { model: _gm.model, preferRunware: false, firstTokenMs: undefined, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) })
+                : Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) });
+              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;
             } catch (e) { text = _first.text; _finish = _first.finish; }
@@ -2125,22 +2267,42 @@ export async function onRequest(context) {
         // Know more must not restate the bottom line the clinician has just read.
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
-        _later(recordUsage(gate, { ...tokens(nsSys.length + grounded.length, text), status: text ? "success" : "failed", noCount: _tier === 2 }));
-        if (text) _countQuestion();
+        if (!wantFollowups) text = stripFollowups(text);
+        const _usedModel = (_gm && _gm.model) || _nsReqModel || modelId(env);
+        const _totalMs = Date.now() - _t0;
+        const _firstTokMs = (_gm && typeof _gm.firstTokMs === "number") ? _gm.firstTokMs : null;
+        const _medFallback = (_tierRes && _tierRes.actual === "medium" && !isTutor && _gm && _gm.fallbackReason) ? _gm.fallbackReason : null;
+        const _tok = tokens(nsSys.length + grounded.length, text);
+        const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
+        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2);
+        if (_didConsumeHigh && _acStore && _tierDocKey) _later(recordHighUse(_acStore, _tierDocKey));
+        _later(Promise.resolve(recordUsage(gate, { ..._tok, model: _usedModel, status: text ? "success" : "failed", noCount: _tier === 2 }))
+          .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: _totalMs, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+        if (_tierRes && _tierRes.actual === "medium" && !isTutor && text) {
+          _later(recordMediumSpeed(env, _acStore, {
+            firstTokMs: _firstTokMs,
+            totalMs: _totalMs,
+            model: _usedModel,
+            fallbackReason: _medFallback,
+          }));
+        }
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
+        const _ex = buildExplainExtras(text);
+        const _tierOut = _buildTierInfo(_usedModel, _didConsumeHigh);
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _ex.sseExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
-            model: (_gm && _gm.model) || modelId(env),
+            model: _usedModel,
             finishReason: (_gm && _gm.finishReason) || "",
             promptTok: ((_gm && _gm.usage) || {}).promptTokenCount || 0,
             thoughtsTok: ((_gm && _gm.usage) || {}).thoughtsTokenCount || 0,
             candTok: ((_gm && _gm.usage) || {}).candidatesTokenCount || 0,
             chars: (text || "").length
-          } : null, _cutShort ? { cutShort: true } : null));
+          } : null, Object.keys(_sseExtra).length ? _sseExtra : null));
         }
         const cites = [];
         (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && cites.indexOf(p) < 0) cites.push(p); }));
@@ -2148,11 +2310,11 @@ export async function onRequest(context) {
           const u = (_gm && _gm.usage) || {};
           _at("gen");
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
-            cap: nsCap, chars: (text || "").length, model: (_gm && _gm.model) || modelId(env), finishReason: (_gm && _gm.finishReason) || "",
+            cap: nsCap, chars: (text || "").length, model: _usedModel, finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag });
+          return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag }, _ex.jsonExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {})));
         }
-        return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined });
+        return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined }, _ex.jsonExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {})));
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
@@ -2161,17 +2323,14 @@ export async function onRequest(context) {
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       const prompt = EXPLAIN_SYS + "\n\n--- ENGINE OUTPUT ---\n" + summary + (body.question ? "\n\nClinician question: " + String(body.question).slice(0, 500) : "");
       const text = await gen([{ text: prompt }], MAX_OUT, { maik: true, complex: looksComplex(pkg && pkg.question) });   // MaiK explain (legacy path)
-      await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
+      await recordUsage(gate, { ...tokens(prompt.length, text), model: (_gm && _gm.model) || modelId(env), status: "success" });
       return json({ text: text, mode: "summary" });
     }
     if (seg === "verify") {
-      // Phase 3 (deep) — embeddings grounding check. Double-gated: server env.MAIK_VERIFY must be on
-      // (client also opt-in). Inert + zero-cost when disabled. Never blocks or alters an answer; the
-      // client calls it after rendering and may surface a subtle advisory on flagged claims.
-      const on = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_VERIFY || "").toLowerCase()) >= 0;
-      if (!on) return json({ checked: false, disabled: true });
+      // Zero-cost pure-JS grounding check (ships ON by default; MAIK_VERIFY="0" or MAIK_FREECHECK="0" disables).
+      if (String(env.MAIK_VERIFY || "") === "0" || String(env.MAIK_FREECHECK || "") === "0") return json({ checked: false, disabled: true });
       const vpkg = body.package || body || {};
-      const v = await verifyGrounding(env, String(body.text || "").slice(0, 8000), vpkg);
+      const v = freeCheckAnswer(String(body.text || "").slice(0, 16000), vpkg, { allowEmptySources: true });
       return json(v);
     }
     if (seg === "refine" || seg === "route") {
@@ -2482,7 +2641,7 @@ export async function onRequest(context) {
         let usedNow = 0, capNow = 2;
         if (store) {
           const who = await identify(request, env);
-          const mq = await gateAndCount(env, store, "research", usageKeyFor(who), who.guest ? "guest" : "unknown", Date.now(), meterEmail(who));
+          const mq = await gateAndCount(env, store, "research", usageKeyFor(who), who.guest ? "guest" : "unknown", Date.now(), meterEmail(who), undefined, undefined, undefined, uidFromWho(who));
           if (!mq.ok) {
             // Over-cap denial must NOT burn a general MaiK slot (no AI work done, and recordUsage's
             // general counter would decrement the shared 60/day allowance). gateAndCount already
@@ -2530,14 +2689,16 @@ export async function onRequest(context) {
             a: stripIdentifiers((t && (t.a || t.answer)) || "")
           };
         });
+        // A long case question leads with its markers and its ask, not the age and history (see caseQuestionFirst).
+        const askQ = body.topic ? searchQ : caseQuestionFirst(searchQ);
         const snippetQ = expandClinicalAbbr(body.topic
           ? searchQ
-          : stripIdentifiers(researchTopic(searchQ, cleanHistory)));
+          : stripIdentifiers(researchTopic(askQ, cleanHistory)));
         const recencyMinutes = detectRecencyMinutes(qRaw);
         const shapedQ = snippetQ ? shapeWebSearchQuery(snippetQ, qRaw) : "";
         // What the fetched pages must be ABOUT: the question's condition words, abbreviations spelled out.
         const topicQ = expandClinicalAbbr(snippetQ + " " + qRaw);
-        const selectQ = shapedQ && shapedQ !== searchQ ? (searchQ + " " + shapedQ) : (shapedQ || snippetQ || searchQ);
+        const selectQ = shapedQ && shapedQ !== askQ ? (askQ + " " + shapedQ) : (shapedQ || snippetQ || askQ);
         let raw = [];
         try { raw = shapedQ ? await tinyfishSearch(env, shapedQ, { recencyMinutes }) : []; } catch (e) { raw = []; }
         const sources = raw.map(function (r) {
@@ -2669,7 +2830,20 @@ export async function onRequest(context) {
       const transcript = String(body.transcript || "").slice(0, MAX_IN_CHARS).trim();
       // maik-ask-next generates a question from ctx (no patient transcript yet); every other kind needs one.
       if (!transcript && body.kind !== "maik-ask-next") return json({ error: "no transcript" }, 400);
-      const gate = await checkQuota(env, request, "ocr");
+      // Endoscopy reports: refuse while switched off, or for a bad or identifying payload, before any quota is counted.
+      if (body.kind === "endoscopy-report") {
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        const pre = endoCheckPayload(body.payload);
+        if (!pre.ok) return json({ error: pre.error }, 400);
+        const why = endoLooksIdentifying(pre.payload);
+        if (why) return json({ error: "identifier", reason: why }, 422);
+      }
+      // Quota routing by kind (audit 01-ai P0): Scribe refines and MaiK Ask turns draw on their
+      // own daily counter (type "scribe", env SCRIBE_DAILY: 60 Pro/verified, 15 otherwise);
+      // image/report extraction stays on the 10/day "ocr" counter. One shared counter meant a
+      // single OPD clinic exhausted OCR for the whole day by the 11th refine.
+      const _isScribe = isScribeKind(body.kind);
+      const gate = await checkQuota(env, request, isScribeDailyKind(body.kind) ? "scribe" : "ocr");
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       // ---- MaiK Scribe policy: cheaper model (env.SCRIBE_MODEL) always; Pro-only + time caps when env.SCRIBE_CAPS="1".
       // How many dictation seconds ONE call charges now lives in _ai_usage.js scribeChargeSec:
@@ -2678,7 +2852,6 @@ export async function onRequest(context) {
       // flat 120s per call -- a constant calibrated to a refine cadence the client no longer uses,
       // which charged a 10-minute consult ~1680s of the 1800s daily budget and then stopped the
       // recording mid-consultation.
-      const _isScribe = isScribeKind(body.kind);
       const _scribeOpts = (_isScribe && scribeModel(env)) ? { model: scribeModel(env) } : undefined;
       let _scribeStore = null, _scribeUid = null;
       if (_isScribe && String(env && env.SCRIBE_CAPS) === "1") {
@@ -2815,6 +2988,23 @@ export async function onRequest(context) {
         await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
         const clean = sanitizeSurgxNote(parseJsonLoose(text), allowed);
         return json({ kind: "surgx-note", fields: clean.fields, dropped: clean.dropped, mode: "surgx-note" });
+      }
+      if (body.kind === "endoscopy-report") {
+        // Endoscopy Clinical Reporting: MaiK words a draft from minimised, ID-tagged findings. Off unless the
+        // server sets ENDOREPORT_AI="1" (a clinical feature that is not validated yet). The reply is checked here
+        // (_endoscopy-report.js) and again on the phone, and only ever shown as suggestions.
+        if (!(await endoCloudAllowed(request, env))) return json({ error: "disabled", message: "Cloud drafting for endoscopy reports is not switched on." }, 403);
+        const chk = endoCheckPayload(body.payload);
+        if (!chk.ok) return json({ error: chk.error }, 400);
+        const ident = endoLooksIdentifying(chk.payload);
+        if (ident) return json({ error: "identifier", reason: ident }, 422);
+        const prompt = endoReportPrompt(chk.payload);
+        let text;
+        try { text = await gen([{ text: prompt }], MAX_OUT); }
+        catch (e) { await recordUsage(gate, { inTok: estTokens(prompt.length), outTok: 0, status: "failed" }); throw e; }
+        await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
+        const clean = sanitizeEndoReport(parseJsonLoose(text), chk.payload);
+        return json({ kind: "endoscopy-report", ...clean, mode: "endoscopy-report" });
       }
       if (body.kind === "maik-ask-next") {
         // MaiK Ask: pathway-chosen target + patient language -> ONE natural history question. The client

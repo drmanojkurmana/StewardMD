@@ -109,16 +109,22 @@ mkdir -p "$WWW/assets" && cp assets/maik-logo-*.webp "$WWW/assets/" 2>/dev/null 
 # Home hero (reference look): stethoscope crop cropped from the owner reference, ships offline + OTA.
 [ -f assets/home-hero.webp ] && cp assets/home-hero.webp "$WWW/assets/"
 # "You are the boss" clips + stills (boss-cele.js): boss-male/female .mp4 and their start/end .webp, about 3 MB.
+# Code Blue example film (onboard-demos.js t_codeblue): the Apple Watch compression assist, about 1.5 MB.
+if [ -d assets/codeblue ]; then mkdir -p "$WWW/assets/codeblue"; cp assets/codeblue/* "$WWW/assets/codeblue/" 2>/dev/null || true; fi
 if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/celebrate/* "$WWW/assets/celebrate/" 2>/dev/null || true; fi
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
 if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp assets/kb-real-images/* "$WWW/assets/kb-real-images/" 2>/dev/null || true; fi
+# Endoscopy Lab real mucosa textures (tiles made from HyperKvasir photos, CC BY 4.0; credits in assets/endolab/CREDITS.md)
+if [ -d assets/endolab ]; then mkdir -p "$WWW/assets/endolab"; cp assets/endolab/* "$WWW/assets/endolab/" 2>/dev/null || true; fi
 # Learn-ECG atlas images (bundled ECGs for kardiox-content-pack.js lessons)
 # Learn-ECG atlas images (~182 MB, 1,007 lessons) are intentionally NOT bundled — that would
 # bloat the native download. They are served on-demand from Pages (stewardmd.in/assets/kardiox-learn);
 # kardiox-screens.js rewrites /assets/kardiox-learn/* to the live origin when running natively.
 # (To bundle them for full offline use instead, restore the cp here.)
 
+# Study Studio geometry engine (WebAssembly, loaded by study-core.js).
+[ -f assets/study-core.wasm ] && mkdir -p "$WWW/assets" && cp assets/study-core.wasm "$WWW/assets/"
 # ── 4a-bis. Vendored third-party assets (e.g. FundX AI's local MediaPipe wasm/model
 # under assets/vendor/mediapipe/). Copied recursively so a vendored copy actually ships
 # in the bundle + OTA; without this the "vendor locally" path silently 404s at runtime. ─
@@ -151,8 +157,13 @@ if [ -d data/authored ]; then mkdir -p "$WWW/data/authored"; cp data/authored/*.
 # India access on Clinical Bulletins cards (bulletins.js): NLEM 2022 (scripts/india/build_nlem.py) and, when the
 # owner has run scripts/india/fetch-janaushadhi.mjs, the Jan Aushadhi price list. Read offline from the bundle.
 if ls data/india/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/india"; cp data/india/*.json "$WWW/data/india/"; fi
-# ResearchMD consent templates (research-screen-start.js & research-screen-pubconsent.js).
+# ResearchMD consent templates, 58-university guidelines, 208-institution crosswalk & logos.
 [ -f data/research-consent-templates.json ] && mkdir -p "$WWW/data" && cp data/research-consent-templates.json "$WWW/data/"
+[ -f data/indian-medical-universities.json ] && mkdir -p "$WWW/data" && cp data/indian-medical-universities.json "$WWW/data/"
+[ -f data/institution-registry.json ] && mkdir -p "$WWW/data" && cp data/institution-registry.json "$WWW/data/"
+if [ -d assets/india_medical_institution_logos ]; then mkdir -p "$WWW/assets/india_medical_institution_logos"; cp -R assets/india_medical_institution_logos/. "$WWW/assets/india_medical_institution_logos/"; fi
+# CME/CPD state medical council requirements table (cme-store.js fetches /data/cme/councils.json).
+if ls data/cme/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/cme"; cp data/cme/*.json "$WWW/data/cme/"; fi
 
 # ── 4c. WardSynQ clinical surface ─────────────────────────────────────────────
 # The EMR surface and the modules it imports. Copied WHOLE rather than cherry-picked:
@@ -188,16 +199,33 @@ for f in kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.enrichment.js \
          kb/dist/kb.enrichment.2.js kb/dist/kb.expanded.js kb/dist/kb.rag.js; do
   [ -f "$f" ] && cp "$f" "$WWW/kb/dist/"
 done
+# FASTUP 1.1: the same enrichment as ~1 MB JSON chunks + manifest (kb-loader.js, flag smd_fastup_kb).
+# Derived from the two files above, so the data cannot drift. The scripts stay as the fallback.
+# Costs about 43 MB on disk / 9.6 MB compressed while both forms ship; once smd_fastup_kb is default ON,
+# drop the two scripts from www. SMD_FASTUP_KB_CHUNKS=0 skips the chunks (the flag then falls back).
+if [ "${SMD_FASTUP_KB_CHUNKS:-1}" = "1" ] && [ -f kb/dist/kb.enrichment.js ] && [ -f kb/dist/kb.enrichment.2.js ]; then
+  node tools/kb-enrich-chunks.mjs "$WWW/kb/dist/enrich" kb/dist
+fi
 [ -d kb/ai ] && cp -R kb/ai/. "$WWW/kb/ai/"
 # Interactive pathway pages the KB reader opens in a frame (algorithms[].page)
 [ -d kb/pathways ] && mkdir -p "$WWW/kb/pathways" && cp kb/pathways/*.html kb/pathways/pathway-theme.css kb/pathways/pathway-fit.js "$WWW/kb/pathways/"
+# Each page repeats the same ~145 KB runtime: move those blocks into kb/pathways/_shared/ (420 -> 87 MB, pages
+# unchanged; test/run-pathways-share-ui.mjs). SMD_PATHWAYS_SHARE=0 ships them inline as before.
+if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node tools/pathways-share.mjs "$WWW/kb/pathways"; fi
 # Schema v2 disease tables and flowcharts: 64 on-demand buckets (kb/tools/build-kb-v2.mjs), read by kb-v2-loader.js.
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.
 [ -d kb/dist/imglib ] && mkdir -p "$WWW/kb/dist/imglib" && cp kb/dist/imglib/*.json "$WWW/kb/dist/imglib/"
+# Redrawn textbook figure links for CliniX and PrepNucleus (tools/build-redraw-links.mjs); encrypted inside www/kb/.
+[ -f kb/imglib/redraw-figures-links.json ] && mkdir -p "$WWW/kb/imglib" && cp kb/imglib/redraw-figures-links.json "$WWW/kb/imglib/"
+# Which bank picture goes after which paragraph of each screen (tools/place-images.py; SMD_IMGLIB.inline reads it).
+[ -d kb/dist/imglib/place ] && mkdir -p "$WWW/kb/dist/imglib/place" && cp kb/dist/imglib/place/*.json "$WWW/kb/dist/imglib/place/"
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.
 # With SMD_REMOTE_MEDIA=1 they are left out below and load from R2 (app/media/anim/).
 [ -d media/anim ] && mkdir -p "$WWW/media/anim" && cp media/anim/*.webp media/anim/*.mp4 "$WWW/media/anim/"
+# BugCompass 3D characters (~1.2 MB WebP): always bundled, so the Antibiogram tab works offline and is not
+# subject to SMD_REMOTE_MEDIA (media/bugcompass is not a remote-media prefix).
+[ -d media/bugcompass ] && mkdir -p "$WWW/media/bugcompass/bugs" "$WWW/media/bugcompass/warriors" && cp media/bugcompass/*.webp "$WWW/media/bugcompass/" 2>/dev/null; [ -d media/bugcompass ] && cp media/bugcompass/bugs/*.webp "$WWW/media/bugcompass/bugs/" && cp media/bugcompass/warriors/*.webp "$WWW/media/bugcompass/warriors/"
 # Patient handouts: 64 on-demand buckets (kb/tools/build-handouts.mjs), plain JSON.
 [ -d kb/dist/handouts ] && mkdir -p "$WWW/kb/dist/handouts" && cp kb/dist/handouts/*.json "$WWW/kb/dist/handouts/"
 [ -d kb/treatments ] && cp -R kb/treatments/. "$WWW/kb/treatments/"
@@ -406,6 +434,8 @@ if [ "${SMD_REMOTE_MEDIA:-}" = "1" ]; then
   # Tokos explorer mechanism frames stay: they are not under tokos/media or tokos/learn.
   find "$WWW/surgx/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \) -delete 2>/dev/null || true
   find "$WWW/kardia/media/clips" -type f -name '*.mp4' -delete 2>/dev/null || true
+  # CliniX Heart and Lung sounds clips (AAC audio in .mp4, ~12 MB). The lesson JSON stays; clinix-sounds.js resolves each clip.
+  rm -rf "$WWW/clinix/heart-sounds/audio" "$WWW/clinix/lung-sounds/audio"
   find "$WWW/kardia/learn/diagrams" -type f -name '*.svg' -delete 2>/dev/null || true
   find "$WWW/tokos/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true
   find "$WWW/tokos/learn" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true

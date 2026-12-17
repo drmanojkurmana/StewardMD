@@ -105,20 +105,25 @@
     var chips = c.inputs.map(function (inp, i) { return '<span class="kcalc-var kcalc-v' + (i % 4) + '">' + esc(inp.l) + "</span>"; }).join(' <span aria-hidden="true">·</span> ');
     return '<p class="kcalc-formula"><span class="kcalc-var kcalc-vout">' + esc(c.out.l) + "</span> <span aria-hidden=\"true\">= f(</span>" + chips + '<span aria-hidden="true">)</span></p><p class="kcalc-how">' + esc(c.how) + "</p>";
   }
-  function listHtml() {
-    var d = data();
-    if (!d) return '<div class="kcalc-empty" role="alert"><h2>Calculators could not load</h2><p>Check the app files and try again. No connection is needed once loaded.</p><button type="button" class="sp-btn sec" data-act="kcalc-retry">Try again</button></div>';
+  function listResultsHtml(d) {
     var list = filtered();
     var favList = d.calcs.filter(function (c) { return S.favs[c.id]; });
     var recentList = S.recent.map(calcById).filter(Boolean).slice(0, 6);
-    var h = '<div class="kcalc-head"><h2>Calculators</h2><p class="kcalc-sub">Echo calculators with grading, worked examples and the view to measure in. Works offline.</p></div>';
-    h += '<label class="kcalc-searchlab" for="kcalc-search">Search calculators</label><input id="kcalc-search" class="kcalc-search" type="search" autocomplete="off" placeholder="Search stenosis, strain, pressure" value="' + esc(S.q) + '">';
-    h += '<div class="kcalc-chips" role="group" aria-label="Category">' + cats().map(function (cat) { return '<button type="button" class="kcalc-chip" data-act="kcalc-cat" data-v="' + esc(cat) + '" aria-pressed="' + (S.cat === cat) + '">' + esc(cat) + "</button>"; }).join("") + "</div>";
+    var h = "";
     if (!S.q && S.cat === "All" && favList.length) h += '<h3 class="kcalc-sec">Favourites</h3>' + favList.map(rowHtml).join("");
     if (!S.q && S.cat === "All" && recentList.length) h += '<h3 class="kcalc-sec">Recently used</h3>' + recentList.map(rowHtml).join("");
     h += '<h3 class="kcalc-sec">' + (S.q || S.cat !== "All" ? list.length + " found" : "All calculators") + "</h3>";
     if (!list.length) h += '<div class="kcalc-empty"><h2>No calculators found</h2><p>Try a shorter word, for example stenosis, strain or pressure. Long names wrap and are never cut off.</p><button type="button" class="sp-btn sec" data-act="kcalc-clear">Clear search</button></div>';
     else h += list.map(rowHtml).join("");
+    return h;
+  }
+  function listHtml() {
+    var d = data();
+    if (!d) return '<div class="kcalc-empty" role="alert"><h2>Calculators could not load</h2><p>Check the app files and try again. No connection is needed once loaded.</p><button type="button" class="sp-btn sec" data-act="kcalc-retry">Try again</button></div>';
+    var h = '<div class="kcalc-head"><h2>Calculators</h2><p class="kcalc-sub">Echo calculators with grading, worked examples and the view to measure in. Works offline.</p></div>';
+    h += '<label class="kcalc-searchlab" for="kcalc-search">Search calculators</label><input id="kcalc-search" class="kcalc-search" type="search" autocomplete="off" placeholder="Search stenosis, strain, pressure" value="' + esc(S.q) + '">';
+    h += '<div class="kcalc-chips" role="group" aria-label="Category">' + cats().map(function (cat) { return '<button type="button" class="kcalc-chip" data-act="kcalc-cat" data-v="' + esc(cat) + '" aria-pressed="' + (S.cat === cat) + '">' + esc(cat) + "</button>"; }).join("") + "</div>";
+    h += '<div id="kcalc-list">' + listResultsHtml(d) + "</div>";
     return h;
   }
   function rowHtml(c) {
@@ -163,7 +168,15 @@
       });
     })(inputs[i]);
     var search = d.getElementById("kcalc-search");
-    if (search && !search.getAttribute("data-kcalc-bound")) { search.setAttribute("data-kcalc-bound", "1"); search.addEventListener("input", function () { S.q = search.value; var pos = search.selectionStart; repaint("#kcalc-search"); var s2 = d.getElementById("kcalc-search"); if (s2) { s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) {} } }); }
+    if (search && !search.getAttribute("data-kcalc-bound")) {
+      search.setAttribute("data-kcalc-bound", "1");
+      search.addEventListener("input", function () {
+        S.q = search.value;
+        var slot = d.getElementById("kcalc-list"), d0 = data();
+        if (slot && d0) { slot.innerHTML = listResultsHtml(d0); return; }
+        var pos = search.selectionStart; repaint("#kcalc-search"); var s2 = d.getElementById("kcalc-search"); if (s2) { s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) {} }
+      });
+    }
   }
   function startFig() {
     var d = G.document; if (!d || !figLoaded() || !S.cur) return;

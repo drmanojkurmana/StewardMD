@@ -50,6 +50,8 @@
   function attributionLink(vis) {
     if (!vis || vis.kind !== "image") return "";
     var label = creditOf(vis);
+    // The app-wide line (smd-attrib.js, owner 2026-12-16); this module's own sheet stays as the fallback.
+    if (root.SMD_ATTRIB) return root.SMD_ATTRIB.link({ cr: label, li: vis.licence || vis.license || "", u: vis.sourceUrl || "" });
     return '<button type="button" class="pn-pearl-credit" data-pearl-credit="' + esc(label) + '" data-pearl-src="' + esc(vis.src || "") + '" aria-haspopup="dialog" aria-label="Image attribution and licence">Image Attribution and License (i)</button>';
   }
   function sheetHtml(credit, src) {
@@ -103,7 +105,7 @@
     doc.addEventListener("click", function (e) {
       var t = e.target;
       var c = t.closest && t.closest("[data-pearl-copy]");
-      if (c && !c.hasAttribute("data-copy-id")) { var txt = c.getAttribute("data-pearl-copy"); if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(txt); var old = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = old; }, 1200); return; }
+      if (c && !c.hasAttribute("data-copy-id")) { var txt = c.getAttribute("data-pearl-copy"); if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); var old = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = old; }, 1200); return; }
       if (c) return; /* data-copy-id chips are handled by prep-action-row (single Copied status) */
       var cl = t.closest && t.closest("[data-pearl-close]");
       if (cl) { closeSheet(doc); return; }

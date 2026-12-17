@@ -344,7 +344,7 @@ try {
   ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), "No horizontal overflow at 390px");
   const touchBad390 = await ev(`(()=>{
     const els = document.querySelectorAll('.rmd-strobe-screen button, .rmd-strobe-screen input, .rmd-strobe-screen select');
-    return Array.from(els).map(el => ({ tag: el.tagName, cls: el.className, r: el.getBoundingClientRect().height })).filter(x => x.r < 44);
+    return Array.from(els).map(el => ({ tag: el.tagName, cls: el.className, r: el.offsetHeight })).filter(x => x.r < 44); /* layout height: btn-motion.js scales a just-tapped button */
   })()`);
   if (touchBad390.length) console.log("  INFO touch targets <44px:", JSON.stringify(touchBad390));
   ok(touchBad390.length === 0, "All STROBE controls meet >= 44px touch target height at 390px");

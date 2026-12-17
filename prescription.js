@@ -13,7 +13,7 @@
  */
 (function () {
   "use strict";
-  if (window.SMD_RX) return;
+  if (window.SMD_RX && !window.SMD_RX.__lazyBoot) return;
   function rxIco(n){ return (window.ICONS && ICONS.get) ? ICONS.get(n, "rx-ico") : ""; }
 
   function uid() { try { return (window.SMD_ACCOUNT && SMD_ACCOUNT.uid && SMD_ACCOUNT.uid()) || "guest"; } catch (e) { return "guest"; } }
@@ -92,7 +92,7 @@
       ".rx-pt-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px;width:100%;box-sizing:border-box}.rx-pt-grid input{min-width:0;width:100%;box-sizing:border-box}" +
       ".rx-in{border:1px solid var(--hbd,#e2e8f0);border-radius:10px;padding:8.5px 11px;font:400 13px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);transition:border-color .15s,box-shadow .15s;box-sizing:border-box;width:100%}" +
       ".rx-in::placeholder{color:var(--hmut,#94a3b8)}" +
-      ".rx-in:focus{outline:none;border-color:var(--teal,#0e6e63);box-shadow:0 0 0 3px color-mix(in srgb, var(--teal,#0e6e63) 18%, transparent)}" +
+      ".rx-in:focus{outline:none;border-color:color-mix(in srgb, var(--hink,#0f172a) 32%, var(--hbd,#e2e8f0));box-shadow:none}" +
       ".rx-sec-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.rx-symbol{font:800 22px var(--hfont,system-ui);color:#0e6e63;line-height:1}.rx-sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b}" +
       ".rx-line{border:1px solid var(--hbd,#e2e8f0);border-radius:12px;padding:10px 11px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.03);transition:border-color .15s,box-shadow .15s;box-sizing:border-box;width:100%!important;overflow:hidden}" +
       ".rx-line:focus-within{border-color:#cbd5e1;box-shadow:0 3px 10px rgba(0,0,0,.05)}.rx-line.unv{border-color:#f59e0b;background:#fffdfa}.rx-line.adv{background:#f8fafc}" +
@@ -140,6 +140,7 @@
       ".rx-exp,.rx-sign-sheet{border-radius:20px 20px 0 0}.rx-bp-h{display:flex;align-items:center;justify-content:space-between;font:800 15px var(--hfont);color:var(--hink)}.rx-bp-x{border:0;background:#f1f5f9;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--hmut)}.rx-bp-sub{font:600 10.5px var(--hfont);color:var(--hmut);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 8px}" +
       ".rx-exp-primary-btn{width:100%;padding:13px 18px!important;font-size:14px!important;justify-content:center!important;gap:10px!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(14,110,99,.32)!important}" +
       ".rx-exp-sec-btn{width:100%;padding:11px 16px!important;font-size:13px!important;justify-content:center!important;gap:8px!important;border-radius:12px!important;background:#f8fafc!important;border:1px solid #cbd5e1!important;color:#334155!important}" +
+      "#rxWa,#rxExpWa{min-height:44px}" +
       ".rx-exp-sec-btn:hover{background:#f1f5f9!important;color:#0f172a!important}" +
       ".rx-mono-btn{background:#f0fdf4;border:1px solid #bbf7d0;color:#0e6e63;font:600 9.5px -apple-system,sans-serif;padding:2px 7px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .15s ease}" +
       ".rx-mono-btn:hover{background:#dcfce7;border-color:#86efac;color:#065f46}" +
@@ -897,11 +898,11 @@
     var P = rxPlugins();
     if (P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
       P.Filesystem.writeFile({ path: "stewardmd-prescription.html", data: html, directory: "CACHE", encoding: "utf8" })
-        .then(function (res) { return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
-        .catch(function () { try { if (P.Share && P.Share.share) P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } catch (e) {} });
+        .then(function (res) { rxHaptic("light"); return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
+        .catch(function () { try { if (P.Share && P.Share.share) { rxHaptic("light"); P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } } catch (e) {} });
       return true;
     }
-    try { if (navigator.share) { navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
+    try { if (navigator.share) { rxHaptic("light"); navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
     return false;
   }
   function doRxPrint(topic, regNo) {
@@ -1006,13 +1007,13 @@
     }).join("");
     return '<div class="' + cls + '" data-i="' + i + '">' +
       '<div class="r1"><input class="rx-in rx-drug" data-f="drug" value="' + esc(l.drug) + '" placeholder="Drug (generic)">' +
-      '<input class="rx-in rx-brand" data-f="brand" value="' + esc(l.brand || "") + '" placeholder="Brand — tap for brands + prices"><button class="rx-del" title="Remove">'+rxIco("close")+'</button></div>' +
+      '<input class="rx-in rx-brand" data-f="brand" value="' + esc(l.brand || "") + '" placeholder="Brand: tap for brands + prices"><button class="rx-del" title="Remove">'+rxIco("close")+'</button></div>' +
       '<div class="r2"><input class="rx-in rx-dose" data-f="dose" value="' + esc(l.dose || "") + '" placeholder="Dose">' +
       '<input class="rx-in rx-freq" data-f="freq" value="' + esc(l.freq || "") + '" placeholder="Freq">' +
       '<input class="rx-in rx-dur" data-f="duration" value="' + esc(l.duration || "") + '" placeholder="Duration"></div>' +
       '<div class="rx-freq-pills">' + pills + '</div>' +
       timingHtml +
-      (l.unverified ? '<div class="rx-flag">'+rxIco("warn")+' Not from the Drug Index — confirm this dose before signing</div>' : "") +
+      (l.unverified ? '<div class="rx-flag">'+rxIco("warn")+' Not from the Drug Index: confirm this dose before signing</div>' : "") +
       '</div>';
   }
 
@@ -1390,9 +1391,9 @@
       counseling: "Take 1 hour before or 2 hours after meals (or with light food if stomach upset occurs). Complete the full 3–5 day course.",
       timingBadge: "1h Before / 2h After Food",
       interactions: [
-        { withTags: ["qt_prolonging", "ondansetron", "ciprofloxacin", "amiodarone"], sev: "major", text: "Additive QT prolongation risk — monitor cardiac rhythm and electrolytes." },
-        { withTags: ["antacids"], sev: "moderate", text: "Aluminum/magnesium antacids reduce peak absorption — separate doses by 2 hours." },
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["qt_prolonging", "ondansetron", "ciprofloxacin", "amiodarone"], sev: "major", text: "Additive QT prolongation risk: monitor cardiac rhythm and electrolytes." },
+        { withTags: ["antacids"], sev: "moderate", text: "Aluminum/magnesium antacids reduce peak absorption: separate doses by 2 hours." },
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "amoxicillin + clavulanic acid": {
@@ -1405,7 +1406,7 @@
       timingBadge: "Start of Meals / With Food",
       interactions: [
         { withTags: ["allopurinol"], sev: "moderate", text: "Increased risk of drug-induced skin rash." },
-        { withTags: ["methotrexate"], sev: "major", text: "Reduces renal methotrexate clearance — risk of methotrexate toxicity." },
+        { withTags: ["methotrexate"], sev: "major", text: "Reduces renal methotrexate clearance: risk of methotrexate toxicity." },
         { withTags: ["warfarin"], sev: "moderate", text: "May prolong prothrombin time / INR." }
       ]
     },
@@ -1479,7 +1480,7 @@
       cls: "Fluoroquinolone Antibiotic",
       tags: ["fluoroquinolone", "antibiotic", "qt_prolonging"],
       sideEffects: ["Nausea, mild diarrhea, insomnia, lightheadedness"],
-      redFlags: ["Tendon pain, swelling or tenderness (especially Achilles tendon) — stop and rest immediately", "Palpitations / irregular heart rhythm", "Burning or tingling nerve pain"],
+      redFlags: ["Tendon pain, swelling or tenderness (especially Achilles tendon): stop and rest immediately", "Palpitations / irregular heart rhythm", "Burning or tingling nerve pain"],
       counseling: "Drink plenty of water. Do NOT take with milk, dairy, antacids, or iron within 2 hours. Protect skin from direct sunlight.",
       timingBadge: "With Water · Avoid Dairy",
       interactions: [
@@ -1524,7 +1525,7 @@
       timingBadge: "With Water · Stay Upright 30m",
       interactions: [
         { withTags: ["antacids", "iron", "calcium"], sev: "moderate", text: "Divalent cations chelate doxycycline and severely impair absorption." },
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "aspirin": {
@@ -1536,7 +1537,7 @@
       counseling: "Take with or immediately after meals. Avoid in children/teens with fever/flu due to Reye’s syndrome risk.",
       timingBadge: "With or After Food",
       interactions: [
-        { withTags: ["anticoagulant", "warfarin", "clopidogrel"], sev: "major", text: "Substantial bleeding risk — co-prescribe gastroprotection if indicated." },
+        { withTags: ["anticoagulant", "warfarin", "clopidogrel"], sev: "major", text: "Substantial bleeding risk: co-prescribe gastroprotection if indicated." },
         { withTags: ["nsaid", "ibuprofen"], sev: "major", text: "Ibuprofen interferes with irreversible aspirin antiplatelet effect." }
       ]
     },
@@ -1571,7 +1572,7 @@
       cls: "ACE Inhibitor",
       tags: ["acei", "antihypertensive"],
       sideEffects: ["Persistent dry cough, mild dizziness upon standing"],
-      redFlags: ["Facial, lip, or tongue swelling (angioedema) — seek emergency care", "Severe lightheadedness, decreased urination"],
+      redFlags: ["Facial, lip, or tongue swelling (angioedema): seek emergency care", "Severe lightheadedness, decreased urination"],
       counseling: "Take once daily at the same time every day. Avoid potassium supplements unless advised by physician.",
       timingBadge: "Morning · Same Time Daily",
       interactions: [
@@ -1624,7 +1625,7 @@
       counseling: "May be taken with or without food. Complete the full course as prescribed.",
       timingBadge: "With or Without Food",
       interactions: [
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "metronidazole": {
@@ -1637,7 +1638,7 @@
       timingBadge: "With Food · Avoid Alcohol",
       interactions: [
         { withTags: ["alcohol"], sev: "critical", text: "Disulfiram-like reaction with severe vomiting, tachycardia and flushing." },
-        { withTags: ["warfarin"], sev: "major", text: "Potentiates warfarin effect via CYP2C9 inhibition — monitor INR." }
+        { withTags: ["warfarin"], sev: "major", text: "Potentiates warfarin effect via CYP2C9 inhibition: monitor INR." }
       ]
     },
     "metformin": {
@@ -1662,7 +1663,7 @@
       counseling: "Take once daily at the same time each day. Elevate feet if mild ankle swelling occurs.",
       timingBadge: "Once Daily (Morning)",
       interactions: [
-        { withTags: ["simvastatin"], sev: "moderate", text: "Increases simvastatin levels — do not exceed simvastatin 20mg daily." }
+        { withTags: ["simvastatin"], sev: "moderate", text: "Increases simvastatin levels: do not exceed simvastatin 20mg daily." }
       ]
     },
     "telmisartan": {
@@ -1788,7 +1789,7 @@
             outFindings.push({
               sev: "critical",
               type: "allergy",
-              txt: "Documented Allergy — patient has reported reaction to “" + a + "”; " + (m.drug || m.brand) + " is prescribed"
+              txt: "Documented Allergy: patient has reported reaction to “" + a + "”; " + (m.drug || m.brand) + " is prescribed"
             });
           }
         });
@@ -1883,7 +1884,7 @@
       outFindings.push({
         sev: "critical",
         type: "high_risk",
-        txt: "CRITICAL: High-Risk 'Triple Whammy' — Concurrent NSAID (" + nsaidNames.join("/") + ") + Diuretic (" + diureticNames.join("/") + ") + ACEi/ARB (" + aceiArbNames.join("/") + ") severely impairs renal hemodynamics, precipitating Acute Kidney Injury (AKI)."
+        txt: "CRITICAL: High-Risk 'Triple Whammy'; Concurrent NSAID (" + nsaidNames.join("/") + ") + Diuretic (" + diureticNames.join("/") + ") + ACEi/ARB (" + aceiArbNames.join("/") + ") severely impairs renal hemodynamics, precipitating Acute Kidney Injury (AKI)."
       });
     }
 
@@ -1892,7 +1893,7 @@
       outFindings.push({
         sev: "major",
         type: "duplicate",
-        txt: "Duplicate NSAID therapy: " + nsaidNames.join(" + ") + " — concurrent NSAIDs increase gastrointestinal ulceration and hemorrhage risk without added analgesia."
+        txt: "Duplicate NSAID therapy: " + nsaidNames.join(" + ") + ": concurrent NSAIDs increase gastrointestinal ulceration and hemorrhage risk without added analgesia."
       });
     }
 
@@ -1901,7 +1902,7 @@
       outFindings.push({
         sev: "moderate",
         type: "duplicate",
-        txt: "Duplicate PPI therapy: " + ppiNames.join(" + ") + " — redundant acid suppression."
+        txt: "Duplicate PPI therapy: " + ppiNames.join(" + ") + ": redundant acid suppression."
       });
     }
 
@@ -1913,7 +1914,7 @@
             outFindings.push({
               sev: sev,
               type: "ddi",
-              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? " — " + f.action : "")
+              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? ": " + f.action : "")
             });
           });
         });
@@ -2201,7 +2202,7 @@
         var brands = ((c && c.brands) || []).filter(function (b) { return b.mrp != null && !b.discontinued; });
         if (!brands.length) { hint.textContent = ""; return; }
         var cheap = brands[0], costly = brands[brands.length - 1];
-        var txt = "₹ lowest brand: " + cheap.brand + " ₹" + cheap.mrp + (costly && costly.mrp > cheap.mrp ? " (vs ₹" + costly.mrp + " — same molecule)" : "") + " · tap the brand field to switch";
+        var txt = "₹ lowest brand: " + cheap.brand + " ₹" + cheap.mrp + (costly && costly.mrp > cheap.mrp ? " (vs ₹" + costly.mrp + ": same molecule)" : "") + " · tap the brand field to switch";
         hint.textContent = txt;
       });
     }).catch(function () { hint.textContent = ""; });
@@ -2332,7 +2333,9 @@
       var b = ensureBox();
       var lineObj = { drug: drug, brand: brand, dose: dose, freq: freq, duration: duration };
 
-      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) {
+      /* show(res) paints one resolution. onStrengthPick re-resolves at the strength the doctor
+       * tapped (the core never guesses an unstated strength) and paints that instead. */
+      function show(res) {
         if (!res) { if (b) b.innerHTML = ""; return; }
         var curDrug = String((drugIn && drugIn.value) || "").trim();
         var curBrand = String((brandIn && brandIn.value) || "").trim();
@@ -2352,7 +2355,7 @@
           var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
           sheet._rxChoice[lineKey] = opt;
 
-          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick);
+          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick, onStrengthPick);
 
           syncRxChoiceState();
           var lineIdx = 0;
@@ -2369,7 +2372,7 @@
           } catch (e) {}
         }
 
-        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick);
+        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick, onStrengthPick);
 
         if (!sheet._rxChoice) sheet._rxChoice = {};
         var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
@@ -2386,7 +2389,19 @@
         if (!sheet._rxChoice._allSelected[lineIdx]) {
           sheet._rxChoice._allSelected[lineIdx] = "prescribed";
         }
-      }).catch(function () {
+      }
+
+      function onStrengthPick(key) {
+        SMD_RXCHOICE_UI.resolveLine(lineObj, { strengthKey: key }).then(function (res2) {
+          if (!res2) { if (b) b.innerHTML = ""; return; }
+          var curDrug2 = String((drugIn && drugIn.value) || "").trim();
+          var curBrand2 = String((brandIn && brandIn.value) || "").trim();
+          if (curDrug2 !== drug || curBrand2 !== brand) return;
+          show(res2);
+        }).catch(function () { if (b) b.innerHTML = ""; });
+      }
+
+      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) { show(res); }).catch(function () {
         if (b) b.innerHTML = "";
       });
     }
@@ -2470,7 +2485,7 @@
         '</div>' +
       '</div>' +
       '<div class="rx-scroll-body" id="rxScrollBody">' +
-        '<div class="rx-disc">Draft prescription — verify every drug, dose, route and interaction against the patient and local protocol. The prescriber is responsible for what they sign.</div>' +
+        '<div class="rx-disc">Draft prescription: verify every drug, dose, route and interaction against the patient and local protocol. The prescriber is responsible for what they sign.</div>' +
         '<div class="rx-clinic-slot" id="rxClinicSlot">' + clinicSummaryHTML() + '</div>' +
         '<div class="rx-pt-card">' +
           '<div class="rx-pt-card-title">Patient &amp; Clinical Summary</div>' +
@@ -2511,6 +2526,7 @@
           '<button class="rx-btn rx-add" id="rxAdd">+ Drug</button>' +
           '<button class="rx-btn rx-mic" id="rxMic" title="Dictate a drug">' + rxIco("mic") + ' Dictate</button>' +
           (rxcOn() ? '<button class="rx-btn rx-rxc" id="rxcOpen" title="Same prescription, smarter price">RxChoice™</button>' : "") +
+          (waShareOn() ? '<button class="rx-btn rx-add" id="rxWa" title="Send on WhatsApp">' + rxIco("share") + ' WhatsApp</button>' : "") +
         '</div>' +
         '<button class="rx-btn rx-print rx-hero-export" id="rxExport" title="Save and export verified prescription">' + rxIco("print") + ' Save &amp; Export PDF</button>' +
       '</div>';
@@ -2536,6 +2552,13 @@
       refreshSafety();
     });
     sheet.querySelector("#rxExport").addEventListener("click", function () { try { signAndExport(topic, regNo); } catch (e) {} });
+    var _waBtn = sheet.querySelector("#rxWa");
+    if (_waBtn) _waBtn.addEventListener("click", function () {
+      var hasRxChoice = !!(sheet && sheet._rxChoice && sheet._rxChoice._allResults && sheet._rxChoice._allResults.length);
+      var existing = getSign();
+      if (existing) openRxWaConfirm(topic, regNo, existing, { includeRxChoice: hasRxChoice, includeSafety: true });
+      else openSignPad(function (sig) { openRxWaConfirm(topic, regNo, sig, { includeRxChoice: hasRxChoice, includeSafety: true }); });
+    });
     var _rxc = sheet.querySelector("#rxcOpen"); if (_rxc) _rxc.addEventListener("click", function () { try { openRxChoice(); } catch (e) {} });
     bindDel();
     // Drug autocomplete (generic + DB dose, local) AND the live brand picker (MEDAPI brands + prices).
@@ -2686,9 +2709,10 @@
 
   function open(ctx) {
     ensureEls();
+    if (sheet) sheet._waPhone = (ctx && (ctx.phone || ctx.patientPhone)) || "";
     try {
       if (typeof smdLazy === "function") {
-        smdLazy('/interaction-rules.js?v=ddisync20261002').then(function () {
+        smdLazy('/interaction-rules.js?v=ddisync20261002-dsh1').then(function () {
           try { refreshSafety(); } catch (e) {}
         });
       }
@@ -2759,11 +2783,11 @@
     ov.addEventListener("click", function(e){ if(e.target===ov) ov.remove(); });
     MEDAPI.composition(drug, "price", "all", 40, 0).then(function(d){
       var list=ov.querySelector(".rx-bp-list"), arr=(d&&d.brands)||[];
-      if(!arr.length){ list.innerHTML='<div class="rx-ac-empty">No brands found — try the exact molecule name.</div>'; return; }
+      if(!arr.length){ list.innerHTML='<div class="rx-ac-empty">No brands found: try the exact molecule name.</div>'; return; }
       list.innerHTML=arr.map(function(b,i){ var meta=[b.manufacturer,b.form].filter(Boolean).join(" · ");
         return '<button class="rx-bp-it" data-i="'+i+'"><span class="rx-bp-nm">'+esc(b.brand)+(b.discontinued?' <em>(discontinued)</em>':'')+'</span>'+(meta?'<span class="rx-bp-mf">'+esc(meta)+'</span>':'')+'<span class="rx-bp-pr">'+(b.mrp!=null?'₹'+b.mrp:'')+'</span></button>'; }).join("");
       Array.prototype.forEach.call(list.querySelectorAll(".rx-bp-it"), function(btn){ btn.addEventListener("click", function(){ var b=arr[+btn.getAttribute("data-i")]; if(brandIn) brandIn.value=b.brand; ov.remove(); }); });
-    }).catch(function(){ var l=ov.querySelector(".rx-bp-list"); if(l) l.innerHTML='<div class="rx-ac-empty">Couldn’t load brands — check connection.</div>'; });
+    }).catch(function(){ var l=ov.querySelector(".rx-bp-list"); if(l) l.innerHTML='<div class="rx-ac-empty">Couldn’t load brands: check connection.</div>'; });
   }
   // ---- Signature: draw or upload, optional save & reuse on this device ----
   function signKey(){ return "smd_rx_sign_" + uid(); }
@@ -2870,10 +2894,14 @@
         '</tr></table>' +
       '</div>' +
       '<div class="rxdoc-foot">' +
-        '<div class="rxdoc-brand">' +
-          '<svg class="rxdoc-smd-icon" viewBox="0 0 24 24"><path d="M4.5 3v5a4.5 4.5 0 0 0 9 0V3M9 12.5v5a3.5 3.5 0 0 0 7 0v-2M16 15.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>' +
-          '<span>Prescription&nbsp;generated&nbsp;using&nbsp;<b style="color:#0e6e63">StewardMD</b></span>' +
-        '</div>' +
+        ((opts && opts.includeFooter === false) ? '' : (
+          '<div class="rxdoc-brand">' +
+            '<svg class="rxdoc-smd-icon" viewBox="0 0 24 24"><path d="M4.5 3v5a4.5 4.5 0 0 0 9 0V3M9 12.5v5a3.5 3.5 0 0 0 7 0v-2M16 15.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>' +
+            (opts && opts.waShare
+              ? '<span>Sent&nbsp;via&nbsp;<b style="color:#0e6e63">StewardMD</b></span>'
+              : '<span>Prescription&nbsp;generated&nbsp;using&nbsp;<b style="color:#0e6e63">StewardMD</b></span>') +
+          '</div>'
+        )) +
         '<div class="rxdoc-resp">Digitally signed &amp; verified by the prescriber named above, who takes complete responsibility for this prescription. Verify every drug, dose, route and interaction against the patient and local protocol before dispensing.</div>' +
       '</div></div>';
     return node;
@@ -2889,6 +2917,7 @@
             return { uri: "" };
           })
           .then(function (res) {
+            rxHaptic("light");
             return P.Share.share({ title: "Prescription", url: (res && res.uri) || "", dialogTitle: "Save or share prescription" });
           })
           .catch(function () { rxToast("Export failed"); });
@@ -2927,11 +2956,11 @@
     var p = kind === "pdf"
       ? v1.then(function () { return (window.jspdf || window.jsPDF) ? Promise.resolve() : rxLazy('/vendor-jspdf.js?v=1'); })
       : v1;
-    p.then(function() {
+    return p.then(function() {
       // The engine must exist before anything else runs: without this the failure surfaced as an
       // unhandled TypeError deep in a nested promise and the doctor saw nothing happen.
       if (!window.html2canvas) throw new Error("html2canvas unavailable");
-      var d=collectRx()||{}, lines=d.lines;
+      var d=(opts && opts.rxData) || collectRx()||{}, lines=d.lines;
       // RETURNED, so a failure inside reaches the catch below instead of vanishing as an
       // unhandled rejection - which is how this stayed silent.
       return rxIssueVerification(lines, d.name).then(function(rxv){
@@ -2941,6 +2970,7 @@
     }).catch(function(e){
       rxToast("Could not build the " + (kind === "pdf" ? "PDF" : "image") + ". Try again, or use Print."); rxHaptic("error");
       try { console.error("[rx] export failed:", e); } catch (_) {}
+      throw e;
     });
   }
   /* html2canvas options for the export. Same picture as before (scale 2, white, CORS), two changes
@@ -2983,15 +3013,41 @@
   function rxHaptic(k){ try { if (window.SMD_HAPTICS && window.SMD_HAPTICS[k]) window.SMD_HAPTICS[k](); } catch (e) {} }
   function exportRxNow(kind, topic, regNo, signImg, rxv){
     var opts = arguments[5] || {};
+    function deliver(dataURL, filename) {
+      if (opts && typeof opts.onDataUrl === "function") return opts.onDataUrl(dataURL, filename);
+      rxSaveOrShare(dataURL, filename);
+      return Promise.resolve();
+    }
     // JPEG is a single image, so the block sits in the document. A PDF can run to several pages, so
     // it is left OUT of the document and stamped onto every page below.
     var node=rxDoc(topic, regNo, signImg, kind==="pdf" ? null : rxv, opts);
     node.style.cssText="position:fixed;left:-9999px;top:0;width:794px;background:#fff;z-index:-1"; document.body.appendChild(node);
+    // FASTUP 3.4: a PDF is made by the Rust PDF maker first (real text, a few hundred ms), with the
+    // verification block as a stamp at the foot of every page. When it cannot make this prescription,
+    // or is switched off (smd_rust_pdf_make = "0"), the picture-based path below makes it as before.
+    if (kind === "pdf" && window.SMD_RUST_PDF_FROM_NODE && window.SMD_PDF_B64) {
+      var stampNode = null;
+      if (rxv && rxv.code) {
+        stampNode = document.createElement("div");
+        stampNode.style.cssText = "position:fixed;left:-9999px;top:0;width:700px;background:#fff;z-index:-1";
+        stampNode.innerHTML = rxDocQrBlock(rxv, true);
+        document.body.appendChild(stampNode);
+      }
+      return window.SMD_RUST_PDF_FROM_NODE(node, stampNode, "Prescription").then(function (bytes) {
+        if (stampNode) { try { stampNode.remove(); } catch (e) {} }
+        if (!bytes) return viaCanvas();
+        node.remove();
+        rxHaptic("success");
+        return deliver("data:application/pdf;base64," + window.SMD_PDF_B64(bytes), "prescription.pdf");
+      });
+    }
+    return viaCanvas();
+    function viaCanvas() {
     // RETURNED so exportRx()'s catch sees a rasterise or PDF failure; unreturned, a failure here
     // was an unhandled rejection and the doctor saw nothing happen.
     return window.html2canvas(node, rxH2cOpts(node)).then(function(canvas){
       node.remove();
-      if(kind==="jpeg"){ rxSaveOrShare(canvas.toDataURL("image/jpeg",0.95), "prescription.jpg"); rxHaptic("success"); return; }
+      if(kind==="jpeg"){ rxHaptic("success"); return deliver(canvas.toDataURL("image/jpeg",0.95), "prescription.jpg"); }
       var JS=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF; if(!JS){ rxToast("PDF engine unavailable"); return; }
       return rxQrStamp(rxv).then(function(stamp){
         var pdf=new JS({ unit:"pt", format:"a4" }), pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
@@ -3011,10 +3067,66 @@
           if(y >= imgH-1) break;
           pdf.addPage();
         }
-        rxSaveOrShare(pdf.output("datauristring"), "prescription.pdf");
         rxHaptic("success");
+        return deliver(pdf.output("datauristring"), "prescription.pdf");
       });
-    }).catch(function(){ try{ node.remove(); }catch(e){} rxToast("Couldn’t render the prescription"); rxHaptic("error"); });
+    }).catch(function(err){ try{ node.remove(); }catch(e){} rxToast("Couldn’t render the prescription"); rxHaptic("error"); throw err; });
+    }
+  }
+  function exportRxLocal(kind, topic, regNo, signImg, opts){
+    var v1 = window.html2canvas ? Promise.resolve() : rxLazy('/vendor-html2canvas.js?v=1');
+    var p = kind === "pdf"
+      ? v1.then(function () { return (window.jspdf || window.jsPDF) ? Promise.resolve() : rxLazy('/vendor-jspdf.js?v=1'); })
+      : v1;
+    return p.then(function(){
+      if (!window.html2canvas) throw new Error("html2canvas unavailable");
+      return exportRxNow(kind, topic, regNo, signImg, null, opts);
+    });
+  }
+  function waShareOn(){
+    return !!(window.SMD_WA_SHARE && window.SMD_WA_SHARE.on && window.SMD_WA_SHARE.on());
+  }
+  function openRxWaConfirm(topic, regNo, signImg, expOpts){
+    if (!waShareOn()) return false;
+    var d = collectRx() || {}, c = getClinic() || {};
+    var previewLines = [];
+    if (d.name) previewLines.push("Patient: " + d.name + (d.age ? " (" + d.age + ")" : ""));
+    if (d.dx || topic) previewLines.push("Diagnosis: " + (d.dx || topic));
+    (d.lines || []).forEach(function (L, idx) {
+      if (L.advice) previewLines.push("Advice: " + L.text);
+      else previewLines.push((idx + 1) + ". " + [L.drug, L.brand ? "(" + L.brand + ")" : "", L.dose, L.freq, L.duration].filter(Boolean).join(" "));
+    });
+    return window.SMD_WA_SHARE.openConfirm({
+      docTitle: "Prescription",
+      doctorName: docName() || "",
+      clinicName: c.name || "",
+      patientName: d.name || "",
+      patientPhone: (sheet && sheet._waPhone) || "",
+      canPdf: true,
+      canImage: true,
+      docPreview: previewLines.join("\n"),
+      payload: d,
+      onSendFile: function (ctx) {
+        var sendData = d;
+        if (ctx && ctx.deidentified && window.SMD_WA_SHARE_CORE) {
+          sendData = window.SMD_WA_SHARE_CORE.deidentifyPayload(d, { patientName: d.name || "", redactFn: window.SMD_redactPHI });
+          sendData.name = "";
+        }
+        return exportRxLocal(ctx && ctx.format === "jpeg" ? "jpeg" : "pdf", topic, regNo, signImg, {
+          includeRxChoice: expOpts && expOpts.includeRxChoice,
+          includeSafety: expOpts ? expOpts.includeSafety !== false : true,
+          includeFooter: ctx ? ctx.includeFooter : true,
+          waShare: true,
+          rxData: sendData,
+          onDataUrl: function (dataURL, filename) {
+            return window.SMD_WA_SHARE.shareDataUrl(dataURL, filename, {
+              title: "Prescription",
+              text: (ctx && ctx.text) || ""
+            });
+          }
+        });
+      }
+    });
   }
   function signAndExport(topic, regNo){
     function chooser(sig){
@@ -3040,6 +3152,7 @@
           '<button class="rx-btn rx-add rx-exp-sec-btn" id="rxExpJpg">' +
             '<span>Save as JPEG image</span>' +
           '</button>' +
+          (waShareOn() ? '<button class="rx-btn rx-add rx-exp-sec-btn" id="rxExpWa">' + rxIco("share") + '<span>Send on WhatsApp</span></button>' : '') +
         '</div>' +
         '<div id="rxExpStatus" style="font-size:11.5px;color:#0e6e63;text-align:center;margin-top:10px;display:none;font-weight:600"></div>' +
       '</div>';
@@ -3052,7 +3165,7 @@
         rxToast("Generating prescription PDF…");
         setTimeout(function(){
           ov.remove();
-          exportRx("pdf", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
+          exportRx("pdf", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety }).catch(function(){});
         }, 150);
       });
       ov.querySelector("#rxExpJpg").addEventListener("click", function(){
@@ -3062,8 +3175,15 @@
         rxToast("Generating prescription JPEG…");
         setTimeout(function(){
           ov.remove();
-          exportRx("jpeg", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
+          exportRx("jpeg", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety }).catch(function(){});
         }, 150);
+      });
+      var _expWa = ov.querySelector("#rxExpWa");
+      if (_expWa) _expWa.addEventListener("click", function(){
+        var incChoice = ov.querySelector("#rxExpChoice") ? ov.querySelector("#rxExpChoice").checked : false;
+        var incSafety = ov.querySelector("#rxExpSafety") ? ov.querySelector("#rxExpSafety").checked : true;
+        ov.remove();
+        openRxWaConfirm(topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
       });
     }
     var existing=getSign(); if(existing) chooser(existing); else openSignPad(function(sig){ chooser(sig); });

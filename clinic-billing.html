@@ -39,7 +39,7 @@
   h2{ font:700 15px 'Inter Variable',Inter; margin:0 0 12px; display:flex; align-items:center; gap:8px; } h2 .ms{ color:var(--teal); font-size:20px; }
   label{ display:block; font:600 12px 'Inter Variable',Inter; color:var(--mut); margin:0 0 6px; }
   input{ width:100%; font:600 16px 'Inter Variable',Inter; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:13px 14px; }
-  input:focus{ outline:0; border-color:var(--teal); box-shadow:0 0 0 3px var(--teal-soft); }
+  input:focus{ outline:0; border-color:color-mix(in srgb,var(--ink) 32%,var(--line)); box-shadow:none; }
   .btn{ width:100%; margin-top:12px; background:var(--teal); color:#fff; border:none; border-radius:12px; padding:14px; font:700 15px 'Inter Variable',Inter; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s var(--ease); }
   .btn:active{ transform:scale(.98) } .btn:hover{ background:var(--teal-d) } .btn.ghost{ background:var(--btn); color:var(--ink); } .btn:disabled{ opacity:.6; }
   .pt{ display:flex; align-items:center; gap:12px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--line); }

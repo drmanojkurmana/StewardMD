@@ -1,0 +1,315 @@
+/* StewardMD Settings v2 and the sidebar drawer (owner 2026-12-16 review: "Fix settings page and sidebar.
+   Keep apple design like structure for settings").
+   Built by sidebar-redesign.js (openSettingsV2). One iOS-style grouped list with drill-down pages,
+   every surface OPAQUE: no blur, no see-through cards, no fade-in, so the home screen can never print
+   through Settings or the drawer. Off switch: localStorage smd_settings_v2 = "0" restores the old page.
+   The drawer rules at the end apply whatever the switch says (the see-through drawer was a P0 bug). */
+
+/* ---------- Tokens ---------- */
+html body #sbrSettings.sv2{
+  --v2-bg:#f2f2f7;--v2-card:#fff;--v2-ink:#000;--v2-sub:rgba(60,60,67,.6);--v2-sep:rgba(60,60,67,.29);
+  --v2-press:#e5e5ea;--v2-fill:rgba(118,118,128,.12);--v2-chev:rgba(60,60,67,.3);
+  --v2-acc:var(--sbr-acc,var(--teal,#0e6e63));--v2-risk:#c81e1e;--v2-risk-bg:#fdecec;
+  /* settings-ui.css styles the embedded engine/voice blocks from these; pinned opaque here. */
+  --st-bg:var(--v2-bg);--st-card:var(--v2-card);--st-ink:var(--v2-ink);--st-sep:var(--v2-sep);--st-sub:var(--v2-sub);
+  --st-press:var(--v2-press);--st-fill:var(--v2-card);--st-blur:none;--st-extra:none;--settings-primary:var(--v2-acc);
+}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2{
+  --v2-bg:#000;--v2-card:#1c1c1e;--v2-ink:#fff;--v2-sub:rgba(235,235,245,.6);--v2-sep:rgba(84,84,88,.65);
+  --v2-press:#2c2c2e;--v2-fill:rgba(118,118,128,.24);--v2-chev:rgba(235,235,245,.3);
+  --v2-acc:var(--sbr-acc-d,#2dd4bf);--v2-risk:#ff6b6b;--v2-risk-bg:#3a1616;
+}
+/* Frosted, liquid, tinted and blend app looks made Settings cards see-through. Not here. */
+html[data-appearance] body #sbrSettings.sv2[data-settings-ui]{--st-fill:var(--v2-card);--st-blur:none;--st-extra:none}
+
+/* ---------- Shell ---------- */
+html body #sbrSettings.sv2{
+  position:fixed;inset:0;z-index:100200;overflow:hidden;margin:0;padding:0;
+  background:var(--v2-bg)!important;color:var(--v2-ink);opacity:1!important;animation:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--sans,system-ui),sans-serif;
+  -webkit-font-smoothing:antialiased;transform:translateX(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);
+}
+html body #sbrSettings.sv2.sv2-in{transform:none}
+html body #sbrSettings.sv2.sv2-in.sbr-under{transform:translateX(-30%)}
+html body #sbrSettings.sv2,html body #sbrSettings.sv2 *{box-sizing:border-box}
+
+/* ---------- Pages (drill-down stack) ---------- */
+html body #sbrSettings.sv2 .sv2-page{
+  position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:var(--v2-bg);transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1);
+}
+html body #sbrSettings.sv2 .sv2-page:not(.sv2-root){box-shadow:-12px 0 40px -14px rgba(0,0,0,.4)}
+html body #sbrSettings.sv2 .sv2-page.sv2-enter{transform:translateX(100%)}
+html body #sbrSettings.sv2 .sv2-page.sv2-under{transform:translateX(-30%);pointer-events:none}
+html body #sbrSettings.sv2 .sv2-dim{position:absolute;inset:0;background:rgba(0,0,0,.14);opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.32,.72,0,1)}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2 .sv2-dim{background:rgba(0,0,0,.5)}
+html body #sbrSettings.sv2 .sv2-dim.on{opacity:1}
+
+/* ---------- Nav bar: round Back, centred title, sticky and opaque ---------- */
+html body #sbrSettings.sv2 .sv2-head{position:sticky;top:0;z-index:5;background:var(--v2-bg);padding-top:env(safe-area-inset-top,0px);transition:box-shadow .2s ease}
+html body #sbrSettings.sv2 .sv2-head.is-scrolled{box-shadow:0 .5px 0 var(--v2-sep)}
+html body #sbrSettings.sv2 .sv2-nav{position:relative;display:flex;align-items:center;justify-content:center;height:56px;padding:0 64px}
+html body #sbrSettings.sv2 .sv2-nav .sbr-round-back{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:6px;margin:0}
+html body #sbrSettings.sv2 .sv2-nav-t{margin:0;min-width:0;font-weight:600;font-size:17px;line-height:1.25;font-family:inherit;letter-spacing:-.01em;color:var(--v2-ink);text-align:center;overflow-wrap:anywhere}
+html body #sbrSettings.sv2 .sbr-round-back{background:var(--v2-fill);color:var(--v2-ink)}
+
+/* Search: sticky under the title, never floating over the rows. */
+html body #sbrSettings.sv2 .sv2-search{display:block;margin:0 auto;max-width:752px;padding:0 max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+html body #sbrSettings.sv2 .sv2-search input{
+  display:block;width:100%;height:40px;margin:0;padding:0 12px 0 38px;border:0;border-radius:12px;outline:none;
+  font-weight:400;font-size:17px;line-height:40px;font-family:inherit;color:var(--v2-ink);background-color:var(--v2-fill);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:11px center;background-size:18px;-webkit-appearance:none;appearance:none;
+}
+html body #sbrSettings.sv2 .sv2-search input::placeholder{color:var(--v2-sub)}
+/* Owner 2026-12-14: no focus ring on text fields; iOS search fields show none either */
+html body #sbrSettings.sv2 .sv2-search input:focus,html body #sbrSettings.sv2 .sv2-search input:focus-visible{outline:none;box-shadow:none}
+html body #sbrSettings.sv2 .sv2-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* ---------- Groups and cards ---------- */
+html body #sbrSettings.sv2 .sv2-body{max-width:752px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+html body #sbrSettings.sv2 .sv2-group{margin:0 0 28px}
+html body #sbrSettings.sv2 .sv2-gh{margin:0;padding:0 16px 7px;font-weight:400;font-size:13px;line-height:1.3;font-family:inherit;letter-spacing:0;text-transform:none;color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-card{position:relative;overflow:hidden;margin:0;border:0;border-radius:16px;background:var(--v2-card);box-shadow:none}
+html body #sbrSettings.sv2 .sv2-foot{margin:7px 16px 0;font-weight:400;font-size:13px;line-height:1.4;font-family:inherit;color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-card>*{position:relative}
+html body #sbrSettings.sv2 .sv2-card>*+*::before{content:"";position:absolute;z-index:1;top:0;left:16px;right:0;height:.5px;background:var(--v2-sep);pointer-events:none}
+html body #sbrSettings.sv2 .sv2-card>.sv2-row+.sv2-row::before{left:60px}
+html body #sbrSettings.sv2 .sv2-card>[hidden]+*::before,html body #sbrSettings.sv2 .sv2-card>[style*="display: none"]+*::before,html body #sbrSettings.sv2 .sv2-card>[style*="display:none"]+*::before{display:none}
+
+/* ---------- One row style: tile, title (+ one-line note), value, chevron or switch ---------- */
+html body #sbrSettings.sv2 .sv2-row{
+  display:flex;align-items:center;gap:14px;width:100%;min-height:52px;margin:0;padding:9px 16px;border:0;border-radius:0;
+  background:transparent;color:var(--v2-ink);text-align:left;font-weight:400;font-size:17px;line-height:1.25;font-family:inherit;box-shadow:none;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:none;
+}
+html body #sbrSettings.sv2 button.sv2-row:active{background:var(--v2-press)}
+html body #sbrSettings.sv2 button.sv2-row:focus-visible,html body #sbrSettings.sv2 .sv2-profile:focus-visible{outline:2px solid var(--v2-acc);outline-offset:-2px}
+html body #sbrSettings.sv2 .sv2-row.sv2-static,html body #sbrSettings.sv2 .sv2-tgrow{cursor:default}
+html body #sbrSettings.sv2 .sv2-tile{flex:0 0 30px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--tile,#8e8e93);color:#fff}
+html body #sbrSettings.sv2 .sv2-tile .sbr-ic{width:19px;height:19px;margin:0;color:#fff;stroke:#fff}
+html body #sbrSettings.sv2 .sv2-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+html body #sbrSettings.sv2 .sv2-title{font-size:17px;line-height:1.25;color:var(--v2-ink);overflow-wrap:anywhere}
+html body #sbrSettings.sv2 .sv2-sub{margin-top:2px;font-size:13px;line-height:1.35;color:var(--v2-sub);overflow-wrap:anywhere}
+html body #sbrSettings.sv2 .sv2-val{flex:0 1 auto;max-width:46%;font-size:17px;line-height:1.25;color:var(--v2-sub);text-align:right;overflow-wrap:anywhere}
+html body #sbrSettings.sv2 .sv2-val:empty{display:none}
+html body #sbrSettings.sv2 .sv2-val.warn{color:#c2410c}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2 .sv2-val.warn{color:#fb923c}
+html body #sbrSettings.sv2 .sv2-chev{flex:0 0 8px;display:flex;width:8px;height:14px;color:var(--v2-chev)}
+html body #sbrSettings.sv2 .sv2-chev svg{width:8px;height:14px}
+html body #sbrSettings.sv2 .sv2-badge{flex:0 0 auto;padding:4px 8px;border-radius:999px;font-weight:600;font-size:12px;line-height:1;font-family:inherit;background:var(--v2-fill);color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-badge.beta{background:#fef3c7;color:#92400e}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2 .sv2-badge.beta{background:rgba(245,158,11,.2);color:#fbbf24}
+
+/* Switches (iOS size, StewardMD accent). Shared by our rows and the embedded MaiK backup, digest and WhatsApp rows. */
+html body #sbrSettings.sv2 .sbr-sw{position:relative;flex:0 0 51px;width:51px;min-width:51px;height:31px;min-height:31px;margin:0;padding:0;border:0;border-radius:999px;background:rgba(120,120,128,.16);box-shadow:none;cursor:pointer;transition:background-color .2s ease}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2 .sbr-sw{background:rgba(120,120,128,.32)}
+html body #sbrSettings.sv2 .sbr-sw.on{background:var(--v2-acc)}
+html body #sbrSettings.sv2 .sbr-sw::before{content:"";position:absolute;inset:-7px -4px}
+html body #sbrSettings.sv2 .sbr-sw>span{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:left .2s ease}
+html body #sbrSettings.sv2 .sbr-sw.on>span{left:22px}
+html body #sbrSettings.sv2 .sbr-sw:disabled{opacity:.45;cursor:not-allowed}
+html body #sbrSettings.sv2 .sbr-sw:focus-visible{outline:2px solid var(--v2-acc);outline-offset:2px}
+
+/* Embedded toggles from other modules (MaiK backup, digest, WhatsApp) read as our rows. */
+html body #sbrSettings.sv2 .sv2-card .sbr-tg{display:flex;align-items:center;gap:14px;min-height:52px;margin:0;padding:9px 16px;border:0;border-radius:0;background:transparent!important;box-shadow:none}
+html body #sbrSettings.sv2 .sv2-card .sbr-tg-l{flex:1 1 auto;min-width:0}
+html body #sbrSettings.sv2 .sv2-card .sbr-tg-t{display:block;font-weight:400;font-size:17px;line-height:1.25;font-family:inherit;color:var(--v2-ink)}
+html body #sbrSettings.sv2 .sv2-card .sbr-tg-s{display:block;margin-top:2px;font-weight:400;font-size:13px;line-height:1.35;font-family:inherit;color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-card .dg-cfg{padding:4px 16px 14px}
+/* Engine, image and voice blocks keep settings-ui.css's flat iOS styling (.settings-detail), framed by our card. */
+html body #sbrSettings.sv2 .sv2-card>.settings-detail{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html body #sbrSettings.sv2 .sv2-card .smd-nav-row{background:transparent!important;box-shadow:none!important}
+html body #sbrSettings.sv2 .sv2-card :is(.sbr-card,.sbr-sub-card){margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+
+/* ---------- Profile card ---------- */
+html body #sbrSettings.sv2 .sv2-profile{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;margin:0;padding:12px 16px;border:0;background:transparent;color:var(--v2-ink);text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #sbrSettings.sv2 .sv2-profile:active{background:var(--v2-press)}
+html body #sbrSettings.sv2 .sv2-avatar{flex:0 0 56px;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;font-weight:600;font-size:22px;line-height:1;font-family:inherit;color:#fff;background:var(--v2-acc)}
+html body #sbrSettings.sv2 .sv2-pname{display:block;font-weight:600;font-size:20px;line-height:1.25;font-family:inherit;letter-spacing:-.01em;color:var(--v2-ink);overflow-wrap:anywhere}
+html body #sbrSettings.sv2 .sv2-pmail{display:block;margin-top:2px;font-weight:400;font-size:14px;line-height:1.35;font-family:inherit;color:var(--v2-sub);overflow-wrap:anywhere}
+
+/* ---------- Clinical safety: its own marked group ---------- */
+html body #sbrSettings.sv2 .sv2-risk .sv2-gh{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--v2-risk)}
+html body #sbrSettings.sv2 .sv2-risk .sv2-gh::before{content:"";flex:0 0 14px;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 5v7c0 5.2 3.8 9.7 9 10 5.2-.3 9-4.8 9-10V5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 5v7c0 5.2 3.8 9.7 9 10 5.2-.3 9-4.8 9-10V5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #sbrSettings.sv2 .sv2-risk .sv2-card{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--v2-risk) 45%,transparent)}
+html body #sbrSettings.sv2 .sv2-risk .sv2-row.is-off .sv2-sub{color:var(--v2-risk);font-weight:500}
+
+/* ---------- Search results ---------- */
+html body #sbrSettings.sv2[data-searching] .sv2-groups{display:none}
+html body #sbrSettings.sv2 .sv2-results[hidden]{display:none}
+html body #sbrSettings.sv2 .sv2-empty{margin:24px 16px;text-align:center;font-size:15px;color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-flash{animation:sv2flash 1.4s ease}
+@keyframes sv2flash{0%,40%{background:color-mix(in srgb,var(--v2-acc) 18%,transparent)}100%{background:transparent}}
+
+/* ---------- Confirm sheet (turning off a clinical safety switch) ---------- */
+html body #sbrSettings.sv2 .sv2-cf{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+html body #sbrSettings.sv2 .sv2-cf-scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+html body #sbrSettings.sv2 .sv2-cf-box,html body #sbrSettings.sv2 .sv2-cf-cancel{position:relative;width:100%;max-width:520px;margin:0 auto;border-radius:14px;background:var(--v2-card)}
+html body #sbrSettings.sv2 .sv2-cf-msg{padding:16px 18px 14px;text-align:center}
+html body #sbrSettings.sv2 .sv2-cf-msg h4{margin:0;font-weight:600;font-size:15px;line-height:1.3;font-family:inherit;color:var(--v2-ink)}
+html body #sbrSettings.sv2 .sv2-cf-msg p{margin:6px 0 0;font-weight:400;font-size:13px;line-height:1.4;font-family:inherit;color:var(--v2-sub)}
+html body #sbrSettings.sv2 .sv2-cf-off,html body #sbrSettings.sv2 .sv2-cf-cancel{display:block;width:100%;min-height:56px;margin:0;padding:0 16px;border:0;font-weight:400;font-size:20px;line-height:1;font-family:inherit;background:transparent;cursor:pointer}
+html body #sbrSettings.sv2 .sv2-cf-off{border-top:.5px solid var(--v2-sep);color:var(--v2-risk);border-radius:0 0 14px 14px}
+html body #sbrSettings.sv2 .sv2-cf-cancel{margin-top:8px;font-weight:600;color:var(--v2-acc);background:var(--v2-card)}
+html body #sbrSettings.sv2 .sv2-cf-off:active,html body #sbrSettings.sv2 .sv2-cf-cancel:active{background:var(--v2-press)}
+
+/* OTA progress card sits in its own block. */
+html body #sbrSettings.sv2 #otaProg:not([hidden]){margin:0 0 28px}
+
+@media (prefers-reduced-motion:reduce){
+  html body #sbrSettings.sv2,html body #sbrSettings.sv2 .sv2-page,html body #sbrSettings.sv2 .sv2-dim{transition:none!important}
+  html body #sbrSettings.sv2 .sv2-flash{animation:none}
+}
+
+/* ---------- iPad: the iPadOS Settings split view (sidebar-redesign.js v2applySplit adds .sv2-split) ----------
+   Owner 2026-12-16: "side bar & settings should be optimised for ipad". A tablet at 768 px and wider keeps the list in a
+   sidebar on the left and shows the chosen page on the right; a tap swaps the right pane, nothing slides or dims.
+   Phones and narrow Split View never get the class, so they keep the drill-down above. */
+html body #sbrSettings.sv2.sv2-split{--sv2-side:340px;--sv2-sel:var(--v2-acc)}
+@media (min-width:1000px){html body #sbrSettings.sv2.sv2-split{--sv2-side:375px}}
+/* dark: the bright dark-mode teal is too light under white text, so the selected row uses the deep teal */
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-split{--sv2-sel:#0e6e63}
+/* the narrow list: short values stay on one line ("All on"), the long profile name is a size smaller */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-val{white-space:nowrap;overflow-wrap:normal;max-width:none;flex:0 0 auto}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-pname{font-size:18px}
+html body #sbrSettings.sv2.sv2-split .sv2-page.sv2-root{right:auto;width:var(--sv2-side);transform:none;pointer-events:auto;box-shadow:none;border-right:.5px solid var(--v2-sep)}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root){left:var(--sv2-side);box-shadow:none;transition:none;transform:none}
+html body #sbrSettings.sv2.sv2-split .sv2-dim{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) [data-sv2-back]{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) .sv2-nav{padding:0 24px}
+/* The list fills its sidebar; the page on the right is a readable column. */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-search{max-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-body{max-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+html body #sbrSettings.sv2.sv2-split .sv2-page:not(.sv2-root) .sv2-body{max-width:720px;padding:16px max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 28px}
+/* The row whose page is open: filled with the accent, white text, as iPadOS marks the selected row. */
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel:active{background:var(--sv2-sel)}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel :is(.sv2-title,.sv2-val,.sv2-sub,.sv2-chev){color:#fff}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#fff;font-weight:600}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel::before,html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel+.sv2-row::before{display:none}
+html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+/* Trackpad or mouse: the pointer hover a native iPad list shows. Touch never matches, so no sticky tint. */
+@media (any-hover:hover) and (any-pointer:fine){
+  html body #sbrSettings.sv2 button.sv2-row:not(.sv2-sel):hover,html body #sbrSettings.sv2 .sv2-profile:hover{background:var(--v2-press)}
+}
+
+/* ================= Sidebar drawer: solid, never see-through =================
+   The drawer was frosted glass in every app look, so the home screen showed through it as mint
+   blotches. Solid colours now, beating appearance.css (#sbDrawer:not(#_)) and the older drawer rules. */
+html body{--sbr-solid:#edf3f1;--sbr-solid-card:#fff;--sbr-solid-ink:#14202b;--sbr-solid-sub:#5a7184;--sbr-solid-sep:rgba(20,32,43,.12);--sbr-solid-press:#e2ebe8}
+html body:is(.dark,.v3-dark){--sbr-solid:#0f172a;--sbr-solid-card:#1e293b;--sbr-solid-ink:#f8fafc;--sbr-solid-sub:#94a3b8;--sbr-solid-sep:rgba(148,163,184,.2);--sbr-solid-press:#273449}
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) body{--sbr-solid:color-mix(in srgb,var(--sbr-acc,#0e6e63) 7%,#f0f2f6);--sbr-solid-press:color-mix(in srgb,var(--sbr-acc,#0e6e63) 12%,#f0f2f6)}
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) body:is(.dark,.v3-dark){--sbr-solid:color-mix(in srgb,var(--sbr-acc,#0e6e63) 10%,#0f172a);--sbr-solid-press:color-mix(in srgb,var(--sbr-acc,#0e6e63) 16%,#1e293b)}
+html body #sbDrawer#sbDrawer:not(#_):not(#_){background:var(--sbr-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
+html body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{background:var(--sbr-solid)!important}
+html body #sbDrawer#sbDrawer:not(#_):not(#_) :is(#smdSbAccount,.smd-sba){background:var(--sbr-solid-card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+html body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu :is(.sbr-card,.sbr-list,.sbr-status,.sw-sbsw){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu[data-sbr]{background:transparent!important}
+
+/* Drawer menu: inset groups of rows, each with a coloured icon tile. */
+html body #sbMenu[data-sbr] .sbr-list{margin:4px 2px 14px;border-radius:16px;overflow:hidden;background:var(--sbr-solid-card)!important;border:0!important;box-shadow:none!important}
+html body #sbMenu[data-sbr] .sbr-list>.sbr-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:0;padding:9px 14px;border:0;border-radius:0;background:transparent;color:var(--sbr-solid-ink);font:500 16px/1.25 var(--sans,system-ui);text-align:left}
+html body #sbMenu[data-sbr] .sbr-list>.sbr-row:hover,html body #sbMenu[data-sbr] .sbr-list>.sbr-row:active{background:var(--sbr-solid-press)}
+html body #sbMenu[data-sbr] .sbr-list>.sbr-row+.sbr-row::before{content:"";position:absolute;top:0;left:56px;right:0;height:.5px;background:var(--sbr-solid-sep)}
+html body #sbMenu[data-sbr] .sbr-list .sbr-tile{flex:0 0 30px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--tile,#8e8e93)}
+html body #sbMenu[data-sbr] .sbr-list .sbr-tile .sbr-ic{width:18px;height:18px;color:#fff!important}
+html body #sbMenu[data-sbr] .sbr-list .sbr-lbl{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+html body #sbMenu[data-sbr] .sbr-list .sbr-val{flex:0 1 auto;max-width:48%;color:var(--sbr-solid-sub);font:400 14px/1.3 var(--sans,system-ui);text-align:right;overflow-wrap:anywhere}
+html body #sbMenu[data-sbr] .sbr-list .sbr-chev{flex:0 0 8px;width:8px;height:14px;font-size:0;color:var(--sbr-solid-sub)!important;opacity:.6}
+html body #sbMenu[data-sbr] .sbr-list .sbr-chev svg{display:block;width:8px;height:14px}
+html body #sbMenu[data-sbr] .sbr-status{background:var(--sbr-solid-card)!important;border:0!important}
+
+/* ---------- iPad: the drawer as an iPadOS sidebar (owner 2026-12-16: "side bar ... optimised for ipad") ----------
+   On a tablet the drawer is a 360 px rounded panel that floats 10 px in from the screen edges, below the status bar,
+   with rows at iPad list size (52 px, 17 px text) and a 44 px close button. Phones keep the edge-to-edge drawer. */
+@media (min-width:700px){
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_){
+    top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);
+    width:360px;max-width:calc(100vw - 20px);padding-top:0;padding-left:0;border:0;border-radius:24px;
+    box-shadow:0 24px 60px -12px rgba(0,0,0,.35),0 0 0 .5px var(--sbr-solid-sep);overscroll-behavior:contain;
+  }
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_):not(.open){transform:translateX(calc(-100% - 60px))}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{position:sticky;top:0;z-index:2;min-height:60px;padding:8px 10px 8px 18px;border-radius:24px 24px 0 0;border-bottom:0!important}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-x{min-width:44px;min-height:44px;font-size:26px}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu{padding-left:12px;padding-right:12px}
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row{min-height:52px;padding:10px 16px;font-size:17px}
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row+.sbr-row::before{left:58px}
+  html.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{padding-left:20px;padding-right:20px}
+  html.smd-tablet body .sb-backdrop.open{background:rgba(8,16,22,.32)}
+}
+@media (min-width:700px) and (any-hover:hover) and (any-pointer:fine){
+  html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row{cursor:pointer}
+}
+
+/* ================= Sidebar, classic (owner 2026-12-16, phone screenshot: "Make it look less vibe coded and more classic") =================
+   The v2 drawer was a stack of floating cards: a profile card, a one-row "Specialty" card, a card of rainbow icon tiles and a
+   "System online" pill, in a 286 px drawer. Labels broke mid-word ("Special / ty", "gmail.co / m") because every text box
+   allowed a break anywhere. Now it is one plain surface in the app's own type (Manrope, as on Home):
+   - a header with the "StewardMD" wordmark set as on Home (800, "MD" in the accent), the version under it, a 44 px close
+   - the account as a full-width row: name, email on one line, provider line, no card
+   - flat groups of rows split by hairlines, with one-colour line icons in the accent (no tiles, no chevrons)
+   - text never breaks inside a word: a row with a value keeps its label whole and cuts the value with "..."
+   - "System online" as a quiet line at the foot of the list
+   Phone drawer: 320 px, or the screen less 56 px on small phones (the common drawer width). The iPad keeps the 360 px
+   floating panel from PR 3106. Kill switch: localStorage smd_sidebar_classic = "0" (sidebar-redesign.js sets html.sbr-classic). */
+html.sbr-classic body{--sbc-acc:var(--sbr-acc,#0e6e63);--sbc-font:'Manrope','Atkinson Hyperlegible Next','Inter Variable','Noto Sans Telugu','Noto Sans Devanagari',system-ui,-apple-system,sans-serif}
+html.sbr-classic body:is(.dark,.v3-dark){--sbc-acc:var(--sbr-acc-d,#5eead4)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_){background:var(--sbr-solid-card)!important;color:var(--sbr-solid-ink);font-family:var(--sbc-font);border-right:0;display:flex;flex-direction:column}
+html.sbr-classic:not(.smd-tablet) body #sbDrawer#sbDrawer:not(#_):not(#_){width:min(320px,calc(100vw - 56px));max-width:none}
+
+/* Header: logo | wordmark over version | close */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;grid-template-areas:"logo brand close" "logo ver close";column-gap:12px;row-gap:1px;align-items:center;min-height:68px;padding:12px 8px 10px 20px;background:var(--sbr-solid-card)!important;border:0!important;box-shadow:none}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-logo{grid-area:logo;width:36px;height:36px;border-radius:9px;background:var(--sbr-solid-card);box-shadow:0 0 0 1px var(--sbr-solid-sep)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head b{grid-area:brand;align-self:end;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--sbc-font);font-size:18px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--sbr-solid-ink)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head b .accent{color:var(--sbc-acc)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .smd-probadge .ptxt{display:inline-block;margin-left:2px;padding:2px 6px;border-radius:6px;font:700 11px/1.2 var(--sbc-font);letter-spacing:.02em;vertical-align:2px;color:var(--sbc-acc)!important;background:color-mix(in srgb,var(--sbc-acc) 13%,transparent)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-ver{grid-area:ver;align-self:start;font:500 12.5px/1.25 var(--sbc-font);font-variant-numeric:tabular-nums;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-x{grid-area:close;justify-self:end;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:22px;font-size:26px;font-weight:300;line-height:1;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-x:active{background:var(--sbr-solid-press)}
+
+/* Account: one full-width row under the header, hairline below */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) :is(#smdSbAccount,.smd-sba){display:flex;align-items:center;gap:14px;margin:0!important;padding:10px 16px 16px 20px!important;border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--sbr-solid-sep)!important;box-shadow:none!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) #smdSbProfile{gap:14px!important;padding:6px 0!important;border-radius:10px!important;min-height:44px}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-pic{width:48px;height:48px;font-size:19px}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-name{font:700 16px/1.25 var(--sbc-font);color:var(--sbr-solid-ink)!important;overflow-wrap:break-word;word-break:normal}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) :is(.smd-sba-email,.smd-sba-prov,.smd-sba-hosp){white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;-webkit-line-clamp:unset}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-email{font:500 13.5px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-prov{margin:0;font:600 12.5px/1.3 var(--sbc-font)!important;color:var(--sbc-acc)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-hosp{display:block!important;font:600 12.5px/1.3 var(--sbc-font)!important;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-chev{width:16px;height:16px;color:var(--sbr-solid-sub);opacity:.55}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-btn{min-height:36px;padding:0 14px;border-radius:18px!important;font:700 13.5px/1 var(--sbc-font);background:var(--sbc-acc)!important;color:#fff!important;border:0!important}
+
+/* Menu: flat groups, hairline between groups, status line at the foot */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu[data-sbr]{display:flex;flex-direction:column;padding:0!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list{margin:0;padding:8px 0;border-radius:0;overflow:visible;background:transparent!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list+.sbr-list{border-top:1px solid var(--sbr-solid-sep)!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row{gap:16px;min-height:48px;padding:10px 16px 10px 20px;font:600 15.5px/1.3 var(--sbc-font);color:var(--sbr-solid-ink)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row+.sbr-row::before{display:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row:is(:hover,:active){background:var(--sbr-solid-press)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row:focus-visible{outline:2px solid var(--sbc-acc);outline-offset:-2px}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-tile{flex:0 0 24px;width:24px;height:24px;border-radius:0;background:none!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-tile .sbr-ic{width:22px;height:22px;color:var(--sbc-acc)!important}
+/* Labels break only between words; a row with a value keeps its label on one line and shortens the value. */
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-lbl{flex:1 1 auto;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-has-val .sbr-lbl{flex:0 0 auto;white-space:nowrap}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-val{flex:0 1 auto;min-width:0;max-width:none;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;text-align:right;font:500 14px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-chev{display:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-badge{flex:0 0 auto;margin-left:auto;padding:3px 8px;border-radius:10px;font:700 11.5px/1.2 var(--sbc-font);letter-spacing:0;text-transform:none;background:var(--sbc-acc);color:#fff}
+html.sbr-classic body:is(.dark,.v3-dark) #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-badge{color:#0f172a}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-status{display:flex;align-items:center;gap:8px;margin:auto 0 0;padding:16px 20px 12px;border:0!important;border-radius:0;background:transparent!important;font:500 12.5px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-status b{width:8px;height:8px;box-shadow:none;background:#12b886}
+
+/* Footer */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{flex:0 0 auto;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--sbr-solid-sep);font:400 12px/1.5 var(--sbc-font);color:var(--sbr-solid-sub)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot a{color:var(--sbc-acc)!important;font-weight:600;text-decoration:none}
+
+/* iPad: same look inside the 360 px floating panel, at iPad list size */
+@media (min-width:700px){
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{border-radius:24px 24px 0 0;padding-left:22px}
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) :is(#smdSbAccount,.smd-sba){padding-left:22px!important}
+  html.sbr-classic.smd-tablet body #sbDrawer #sbMenu[data-sbr] .sbr-list{padding:8px}
+  html.sbr-classic.smd-tablet body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row{min-height:52px;padding:12px 14px;border-radius:12px;font-size:17px}
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{padding-left:22px;padding-right:22px;border-radius:0 0 24px 24px}
+}

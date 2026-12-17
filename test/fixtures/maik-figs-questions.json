@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "description": "50 hand-written clinician questions across all 11+ specialties and 5 procedure animations (including natural paraphrases, symptom-led queries, and imgbank6 premium topics) to tune and evaluate MaiK figure HybridRAG (hit@2).",
+  "questions": [
+    {
+      "id": "q01",
+      "q": "how do you insert a central venous line over a guidewire",
+      "expected": ["rdf-icu-006-p24"],
+      "book": "critical-care"
+    },
+    {
+      "id": "q02",
+      "q": "adult cardiac arrest ACLS resuscitation algorithm",
+      "expected": ["rdf-icu-108-p379", "rdf-anae-1204-p3134"],
+      "book": "critical-care"
+    },
+    {
+      "id": "q03",
+      "q": "PDSA cycle model for quality improvement in healthcare",
+      "expected": ["rdf-anae-0022-p115"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q04",
+      "q": "anatomy of the thoracic paravertebral space for regional nerve block",
+      "expected": ["rdf-anae-0837-p1876"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q05",
+      "q": "landmarks of the cricothyroid membrane for emergency surgical airway",
+      "expected": ["rdf-anae-0701-p1513"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q06",
+      "q": "single twitch neuromuscular monitoring depolarizing versus non-depolarizing block",
+      "expected": ["rdf-anae-0662-p1460"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q07",
+      "q": "failed intubation and difficult airway in cesarean section obstetrics",
+      "expected": ["rdf-anae-0977-p2265"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q08",
+      "q": "difficult airway management algorithm in trauma patients",
+      "expected": ["rdf-anae-1004-p2397"],
+      "book": "anaesthesia"
+    },
+    {
+      "id": "q09",
+      "q": "oval trunk rash with herald patch and christmas tree distribution",
+      "expected": ["rdf-derm-0084-p64", "rdf-derm-0084-p64-v2"],
+      "book": "dermatology"
+    },
+    {
+      "id": "q10",
+      "q": "chronic hives refractory to high dose antihistamines omalizumab algorithm",
+      "expected": ["rdf-derm-0285-p198"],
+      "book": "dermatology"
+    },
+    {
+      "id": "q11",
+      "q": "false negative syphilis screening test due to prozone effect",
+      "expected": ["rdf-derm-0478-p328", "rdf-derm-0479-p329", "rdf-derm-0478-p328-v2", "rdf-derm-0479-p329-v2"],
+      "book": "dermatology"
+    },
+    {
+      "id": "q12",
+      "q": "timeline of HIV viral load CD4 count and seroconversion window period",
+      "expected": ["rdf-derm-0501-p349"],
+      "book": "dermatology"
+    },
+    {
+      "id": "q13",
+      "q": "cutaneous tuberculosis forms scrofuloderma and lupus vulgaris",
+      "expected": ["rdf-derm-0371-p271", "rdf-derm-0371-p271-v2"],
+      "book": "dermatology"
+    },
+    {
+      "id": "q14",
+      "q": "classification of congenital septate and bicornuate uterine anomalies",
+      "expected": ["rdf-gyn-012-p46"],
+      "book": "gynaecology"
+    },
+    {
+      "id": "q15",
+      "q": "LH surge FSH estrogen and progesterone across the menstrual cycle",
+      "expected": ["rdf-gyn-027-p88", "rdf-obs-0056-p214"],
+      "book": "gynaecology"
+    },
+    {
+      "id": "q16",
+      "q": "three levels of pelvic organ support endopelvic fascia",
+      "expected": ["rdf-gyn-077-p291"],
+      "book": "gynaecology"
+    },
+    {
+      "id": "q17",
+      "q": "stepwise treatment ladder for overactive bladder antimuscarinics mirabegron",
+      "expected": ["rdf-gyn-081-p307"],
+      "book": "gynaecology"
+    },
+    {
+      "id": "q18",
+      "q": "frank breech fetal presentation attitude in utero",
+      "expected": ["rdf-obs-0312-p1038", "rdf-obs-0312-p1038-v2"],
+      "book": "obstetrics"
+    },
+    {
+      "id": "q19",
+      "q": "fetal skull sutures fontanelles and biparietal diameter",
+      "expected": ["rdf-obs-0422-p1363", "rdf-obs-0422-p1363-v2"],
+      "book": "obstetrics"
+    },
+    {
+      "id": "q20",
+      "q": "spiral artery remodeling by extravillous trophoblast in pregnancy",
+      "expected": ["rdf-obs-0063-p233"],
+      "book": "obstetrics"
+    },
+    {
+      "id": "q21",
+      "q": "placenta umbilical cord and cervix anatomy in situ",
+      "expected": ["rdf-obs-0001-p1", "rdf-obs-0001-p1-v2"],
+      "book": "obstetrics"
+    },
+    {
+      "id": "q22",
+      "q": "surgical steps of trabeculectomy scleral flap for glaucoma",
+      "expected": ["rdf-eye-0283-p726", "rdf-eye-0283-p726-v2"],
+      "book": "ophthalmology"
+    },
+    {
+      "id": "q23",
+      "q": "vertical double vision diplopia chart in fourth cranial nerve palsy",
+      "expected": ["rdf-eye-0407-p1023", "rdf-eye-0407-p1023-v2"],
+      "book": "ophthalmology"
+    },
+    {
+      "id": "q24",
+      "q": "differential diagnosis of acute painful red eye with vision loss",
+      "expected": ["rdf-eye-0521-p1325", "rdf-eye-0521-p1325-v2"],
+      "book": "ophthalmology"
+    },
+    {
+      "id": "q25",
+      "q": "corneal ulcer perforation with iris prolapse and peaked pupil",
+      "expected": ["rdf-eye-0179-p459", "rdf-eye-0179-p459-v2"],
+      "book": "ophthalmology"
+    },
+    {
+      "id": "q26",
+      "q": "management of absent distal pulse and limb vascular injury after fracture",
+      "expected": ["rdf-ortho-047-p55"],
+      "book": "orthopaedics"
+    },
+    {
+      "id": "q27",
+      "q": "displacements in paediatric extension supracondylar humerus fracture",
+      "expected": ["rdf-ortho-093-p108", "rdf-ortho-095-p109"],
+      "book": "orthopaedics"
+    },
+    {
+      "id": "q28",
+      "q": "hemodynamically unstable pelvic ring disruption fracture management algorithm",
+      "expected": ["rdf-ortho-139-p137"],
+      "book": "orthopaedics"
+    },
+    {
+      "id": "q29",
+      "q": "fingertip terminal pulp space infection felon anatomy",
+      "expected": ["rdf-ortho-228-p216"],
+      "book": "orthopaedics"
+    },
+    {
+      "id": "q30",
+      "q": "anatomical sites of heel pain plantar fasciitis and retrocalcaneal bursitis",
+      "expected": ["rdf-ortho-336-p314"],
+      "book": "orthopaedics"
+    },
+    {
+      "id": "q31",
+      "q": "hemodynamics and right to left shunt in tetralogy of Fallot",
+      "expected": ["rdf-paed2-0408-p591"],
+      "book": "paediatrics-v2"
+    },
+    {
+      "id": "q32",
+      "q": "glomerular filtration barrier podocyte foot processes and basement membrane",
+      "expected": ["rdf-paed2-0697-p986", "rdf-paed2-0697-p986-v2"],
+      "book": "paediatrics-v2"
+    },
+    {
+      "id": "q33",
+      "q": "diagnostic workup algorithm for hypocalcemia with PTH",
+      "expected": ["rdf-paed2-0894-p1244"],
+      "book": "paediatrics-v2"
+    },
+    {
+      "id": "q34",
+      "q": "Mycoplasma pneumoniae induced rash and mucositis hemorrhagic crusting",
+      "expected": ["rdf-paed2-1330-p1891"],
+      "book": "paediatrics-v2"
+    },
+    {
+      "id": "q35",
+      "q": "acute coronary syndrome STEMI NSTEMI evaluation and management pathway",
+      "expected": ["rdf-ther-022-p162", "rdf-ther-021-p160"],
+      "book": "therapeutics"
+    },
+    {
+      "id": "q36",
+      "q": "diagnostic flowchart for narrow and wide complex tachyarrhythmias",
+      "expected": ["rdf-ther-034-p255"],
+      "book": "therapeutics"
+    },
+    {
+      "id": "q37",
+      "q": "early hemodynamic resuscitation protocol for septic shock fluids and vasopressors",
+      "expected": ["rdf-ther-043-p319"],
+      "book": "therapeutics"
+    },
+    {
+      "id": "q38",
+      "q": "emergency management algorithm for massive hemoptysis",
+      "expected": ["rdf-ther-053-p397"],
+      "book": "therapeutics"
+    },
+    {
+      "id": "q39",
+      "q": "malaria parasite Plasmodium life cycle mosquito and liver hypnozoites",
+      "expected": ["rdf-trop-050-p81"],
+      "book": "tropical-medicine"
+    },
+    {
+      "id": "q40",
+      "q": "pork tapeworm life cycle causing neurocysticercosis",
+      "expected": ["rdf-trop-104-p475"],
+      "book": "tropical-medicine"
+    },
+    {
+      "id": "q41",
+      "q": "how to do a cricothyroidotomy",
+      "expected": ["rdf-proc-scalpel_bougie_cricothyroidotomy_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q42",
+      "q": "passive leg raise test",
+      "expected": ["rdf-proc-passive_leg_raising_test_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q43",
+      "q": "how to insert an intraosseous needle in the proximal tibia",
+      "expected": ["rdf-proc-intraosseous_cannulation_proximal_tibia_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q44",
+      "q": "how to perform Seldinger technique for vascular cannulation",
+      "expected": ["rdf-proc-seldinger_cannulation_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q45",
+      "q": "how to measure cardiac output by thermodilution with pulmonary artery catheter",
+      "expected": ["rdf-proc-thermodilution_cardiac_output_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q46",
+      "q": "biplane Simpson method of discs for left ventricular ejection fraction",
+      "expected": ["rdf-cardiology-fig-0201"],
+      "book": "cardiology"
+    },
+    {
+      "id": "q47",
+      "q": "proton beam Bragg peak depth dose profile versus photon radiotherapy",
+      "expected": ["rdf-oncology-fig-0045"],
+      "book": "oncology"
+    },
+    {
+      "id": "q48",
+      "q": "Veress needle spring loaded blunt obturator mechanism during closed laparoscopic abdominal entry",
+      "expected": ["rdf-surgery-fig-0082"],
+      "book": "surgery"
+    },
+    {
+      "id": "q49",
+      "q": "physiologic and reversed paradoxical splitting of the second heart sound S2",
+      "expected": ["rdf-harrison-fig-0148"],
+      "book": "medicine"
+    },
+    {
+      "id": "q50",
+      "q": "mediastinal junction lines and stripes by axial level on chest radiograph",
+      "expected": ["rdf-radiology-fig-0040"],
+      "book": "radiology"
+    }
+  ],
+  "negatives": [
+    { "id": "n01", "q": "Wilson disease Kayser Fleischer ring copper chelation" },
+    { "id": "n02", "q": "Budd Chiari syndrome hepatic vein thrombosis ascites" },
+    { "id": "n03", "q": "what is the capital of France" },
+    { "id": "n04", "q": "Addison disease cosyntropin stimulation test cortisol" },
+    { "id": "n05", "q": "CURB 65 severity score for community acquired pneumonia" },
+    { "id": "n06", "q": "Alvarado score for acute appendicitis" },
+    { "id": "n07", "q": "how to bake sourdough bread at home" },
+    { "id": "n08", "q": "dose of amlodipine for essential hypertension" }
+  ]
+}

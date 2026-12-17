@@ -192,3 +192,55 @@ library" heading + the search field (original placeholder), the Try chips on ONE
 disease" with the count line, Your library (icon rows), and the whole disease list ("All diseases", refine, 40 at a
 time, Show more) right under it; Image Library and the branch tiles come after the list. `kbHeadApply` moves the nodes
 after each Discover render; search mode still hides everything but the results.
+
+## Pathway viewer on the iPad (2026-12-05)
+`kb/pathways/*.html` pages open full screen in `pathView` (`reasoning.js`). The viewer hands the page its screen size
+through `window.__pwLayout` (`kb/pathways/pathway-fit.js`). On a tablet (either way up) the page fits everything on one
+screen: `solve()` picks the arrangement (`html.pw-wide`, plus `pw-span` or `pw-stack` in portrait), sets the grid columns
+inline and a CSS `zoom` on the control deck's children and the summary card (and Compare's children), re-run on every
+change inside `.widget-container` (MutationObserver, one solve per frame). `data-pw-fit` on `<html>` = "text zoom, tree
+scale". Phones: one column, scrolled. `pw-zoom` = Zoom button. Off switch `smd_pathview_wide = "0"`.
+Gotchas: the app zooms the whole document 1.15x on an iPad, so frame CSS px are bigger on screen (the test multiplies it
+in). `.compare-table-wrap` is a scroll box, so in fit mode Compare's children are `flex:none` or the panel never reports
+overflow. Bump `pathway-fit.js?v=` / `pathway-theme.css?v=` in all 2,280 pages when either changes.
+Test: `node test/run-pathway-view-ui.mjs`.
+
+## Pathway pages: shared runtime in the app bundle (2026-12-06)
+Every `kb/pathways/*.html` repeats the same inline runtime (an 88 KB `<style id="lumi-runtime">`, a 40 KB
+`<script id="lumi-a11y-normalizer">` and five smaller blocks): 333 of 420 MB. `scripts/build-www.sh` runs
+`tools/pathways-share.mjs` on the www copy only: any `<style>`/`<script>` block of 1 KB+ that is byte-identical in 3+
+pages goes to `www/kb/pathways/_shared/<sha1-12>.css|js` (UTF-8 BOM) and the page gets a `<link>`/`<script src>` at the
+same spot. App bundle 420 -> 87 MB on the phone, 80 -> 23 MB compressed. Repo pages stay as authored; new imports are
+shared automatically; the hash in the name busts caches when the runtime changes. Off switch `SMD_PATHWAYS_SHARE=0`.
+Skipped: blocks inside `<!-- -->`, module/JSON scripts, anything with `src`.
+Test: `node test/run-pathways-share-ui.mjs` (60 pages, original vs shared: DOM after scripts, pixel screenshot,
+`__pwLayout`, page errors), plus `WWW=1 node test/run-pathway-view-ui.mjs` on the built bundle.
+
+## FASTUP 3.1 search worker (2026-12-07)
+Typed searches go to `kb-search-worker.js` (flag `smd_fastup_kbworker`, default ON): Library repaints on `smd-kb-results`, universal search awaits `SMD_KB.searchAsync`. The main thread holds only the lite index while searching. Details and numbers: `vault/plans/FASTUP.md` (3.1). Test: `test/run-fastup-kbworker-ui.mjs`.
+
+## Image Library entry steps aside while searching (2026-12-07)
+On a phone with the keyboard up (390x430) the Image Library button pushed the first Discover result below the fold.
+It now hides while a query is typed (`image-library.css`, `.kblib-searching`), like "Your library". Its base rule is
+`#sbrefBody .kblib-imglib{display:flex}` (an ID), so a hide rule must carry `#sbrefBody` too.
+Test harness note: `run-kb-live-search-ui.mjs` on Linux Chrome needs `--hide-scrollbars` (a classic 15 px scrollbar
+breaks the iPad centring check; phones and iPads use overlay scrollbars).
+
+## Disease page tidy: figure cards, picture row, chips, relevance (2026-12-16, branch claude/project-thread-9bfg6j)
+Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal not working."
+- **Interactive figures** (reasoning.js `kbFigRow`) are cards: play tile, left-aligned title (2 lines max), one line from the
+  registry blurb, chevron. Same `data-act="fig-open"` wiring. Styles at the end of knowledge-library.css.
+- **Figure relevance** (fig-viewer.js `forArticle`): a drug figure needs a named drug, or its class term said 3+ times.
+  "Corticosteroids" said twice in passing on the AITL page linked both steroid figures. `matchText` now returns `named`.
+- **Picture relevance** (image-library.js `related(phrases, max, strict)`, KB reader passes `strict: id`): when the page's
+  last word is a topic ending ("lymphoma", "pneumonia"), parent top-up keys must end in it, a one-word side topic
+  ("diffuse") is dropped, and a picture naming another kind of that head ("Hepatosplenic T-cell lymphoma" on AITL) is left
+  off (`foreignHead`, spelling- and accent-tolerant). Pictures of the page's own full-name topic, or filed under the page's
+  id (`ka`), always stay. Other modules' strips are unchanged. Checked over ~2,600 disease names: wrong-kind pictures drop,
+  pages left with no picture went 464 -> 468.
+- **Sideways scroll**: not reproduced (no device in the session). Likely cause: `.dx-mgmt-body` had `touch-action: pan-y`
+  (reasoning-workspace.css); an engine that intersects touch-action up the tree refuses a sideways pan on the picture row
+  inside it. The reader now sets `pan-x pan-y` on its scroller (overflow-x hidden + `overscroll-behavior-x: none`, so the
+  page itself still cannot move sideways), and `kbStripNav` adds prev/next arrow buttons beside the heading as a sure way
+  through the row. If a swipe still fails on a phone, check the live WebView's computed touch-action on `.igl-strip-row`.
+- **Section chips**: visible pill 34 px inside the 44 px tap area, 13.5 px text.

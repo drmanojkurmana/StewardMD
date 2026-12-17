@@ -118,7 +118,7 @@ try {
   await call("Runtime.enable", {});
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await call("Emulation.setTouchEmulationEnabled",{enabled:true});
-  await call("Page.navigate", { url: BASE + "index.html" });
+  await call("Page.navigate", { url: BASE + "index.html" + (process.env.SMD_QS ? "?" + process.env.SMD_QS : "") });
 
   // Wait for app load
   let ready = false;

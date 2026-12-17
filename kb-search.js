@@ -12,7 +12,7 @@
  *    vocabulary at edit distance 1 (5 to 7 chars) or 2 (8+ chars). Transposition counts as one edit.
  *  - Ranking: exact name 1000 > exact alias 900 > name prefix 800 (reference article 780; a diagnostic name ending
  *    with the phrase 790) > alias prefix 650 > name words
- *    (700 phrase, 600 all tokens) > alias words 520 > name-initialism 500 > typo 350 > partly body
+ *    (700 phrase, 600 all tokens) > alias words 520 > name-initialism 500 > typo (360 name, 340 alias) > partly body
  *    250 > body 100. Ties: core (non reference-only) entries first, then shorter name, then A-Z.
  *  - Built once (buildIndex), cached by the caller.
  */
@@ -202,10 +202,14 @@
   // H = KB_ENRICHMENT.byId. opts.branch = kbBranch function. Returns an array (sorted by name) with
   // helper maps hung on it. Safe to build once and keep.
   function buildIndex(H, opts) {
-    opts = opts || {};
-    var arr = [], vocab = {}, byLen = {}, byId = {}, id;
-    for (id in H) {
-      var d = H[id]; if (!d) continue;
+    var st = buildBegin(opts);
+    for (var id in H) buildEntry(st, H, id);
+    return buildEnd(st);
+  }
+  function buildBegin(opts) { return { opts: opts || {}, arr: [], vocab: {}, byLen: {}, byId: {} }; }
+  function buildEntry(st, H, id) {
+      var opts = st.opts, vocab = st.vocab, byLen = st.byLen;
+      var d = H[id]; if (!d) return;
       var name = d.name || id, nameN = norm(name), baseN = norm(stripParens(name));
       var idN = norm(id.replace(/_/g, " "));
       var aliasN = [], aliasSet = {}, aliasToks = [], nameToks = tokens(baseN.length ? baseN : nameN), k;
@@ -228,11 +232,28 @@
         cls: d.class === "infective" ? "inf" : "ni", ref: !!d.referenceOnly,
         nameN: nameN, baseN: baseN, nameToks: fullToks, nameBaseToks: nameToks, aliasN: aliasN, aliasSet: aliasSet,
         aliasToks: aliasToks, idToks: idToks, auto: auto, body: body, bn: false };
-      arr.push(e); byId[id] = e;
-    }
+      st.arr.push(e); st.byId[id] = e;
+  }
+  function buildEnd(st) {
+    var arr = st.arr;
     arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
-    arr.byId = byId; arr.vocab = vocab; arr.byLen = byLen; arr.fuzzyCache = {}; arr.warmAt = 0;
+    arr.byId = st.byId; arr.vocab = st.vocab; arr.byLen = st.byLen; arr.fuzzyCache = {}; arr.warmAt = 0;
     return arr;
+  }
+  /* FASTUP 3.1: the same index built in ~8 ms slices (setTimeout between slices), so it can be made while the app
+   * is idle instead of in one 0.4 s (phone: more) block on the first Library open or search. Same output as
+   * buildIndex() (test/kb-search-async.test.mjs). done(err, arr). H must not change while it runs. */
+  function buildIndexAsync(H, opts, done) {
+    var st = buildBegin(opts), ids = [], i = 0, id;
+    for (id in H) ids.push(id);
+    (function step() {
+      var t0 = nowMs();
+      try { while (i < ids.length) { buildEntry(st, H, ids[i++]); if (nowMs() - t0 >= 8) break; } }
+      catch (e) { done(e); return; }
+      if (i < ids.length) { setTimeout(step, 0); return; }
+      var out; try { out = buildEnd(st); } catch (e2) { done(e2); return; }
+      done(null, out);
+    })();
   }
   function nowMs() { try { return root.performance && root.performance.now ? root.performance.now() : Date.now(); } catch (e) { return Date.now(); } }
   // Normalise entry bodies for at most `ms` milliseconds. Returns true once every body is done.
@@ -317,7 +338,7 @@
       if (startsWith(e.nameN, v)) return e.ref ? 780 : 800;
       for (var a = 0; a < e.aliasN.length; a++) if (v.length >= 3 && startsWith(e.aliasN[a], v)) return 650;
     }
-    var allName = true, allNA = true, anyF = false, anyB = false, anyNA = false, t, i;
+    var allName = true, allNA = true, anyNF = false, anyAF = false, anyB = false, anyNA = false, t, i;
     for (i = 0; i < vt.length; i++) {
       t = vt[i];
       if (hasWord(e.nameToks, t) || hasWord(e.idToks, t)) { anyNA = true; continue; }
@@ -325,7 +346,10 @@
       if (hasWord(e.aliasToks, t)) { anyNA = true; continue; }
       allNA = false;
       var fz = fzs[i];
-      if (fz && (fuzzyWord(e.nameToks, fz) || fuzzyWord(e.aliasToks, fz))) { anyF = true; anyNA = true; continue; }
+      if (fz) {
+        if (fuzzyWord(e.nameToks, fz)) { anyNF = true; anyNA = true; continue; }
+        if (fuzzyWord(e.aliasToks, fz)) { anyAF = true; anyNA = true; continue; }
+      }
       if (inBody(e, t)) { anyB = true; continue; }
       return -1;   // gate: this token is nowhere in the entry
     }
@@ -335,7 +359,8 @@
     // means. Needed once the 2026-11-13 rebuild added ~600 reference articles with broad titles.
     if (allName) return e.nameN.indexOf(v) >= 0 ? (!e.ref && endsWith(e.baseN, v) ? 790 : 700) : 600;
     if (allNA) return 520;
-    if (anyF) return anyB ? 300 : 350;
+    if (anyNF && !anyAF) return anyB ? 310 : 360;
+    if (anyNF || anyAF) return anyB ? 290 : 340;
     return anyNA ? 250 : 100;
   }
 
@@ -447,7 +472,7 @@
     return picked;
   }
 
-  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, warm: warm, warmStep: warmStep, search: search, related: related,
+  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync, warm: warm, warmStep: warmStep, search: search, related: related, ddxGraph: ddxGraph,
     expansions: expansions, ABBR: ABBR, initialism: initialism };
   try { if (typeof module !== "undefined" && module.exports) module.exports = API; } catch (e) {}
   try { root.SMD_KBSEARCH = API; } catch (e2) {}

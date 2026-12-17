@@ -163,7 +163,7 @@ body.dark #smdWard { --bg: #0d1211; --on-surface: #e8edeb; --on-surface-variant:
 #smdWard .w-f span { font-size: 12px; color: var(--on-surface-variant); font-weight: 600; }
 #smdWard .w-f span i { font-style: normal; font-weight: 400; opacity: .8; }
 #smdWard .w-f input { border: 1px solid var(--outline-variant); border-radius: 12px; background: var(--sc-low); color: var(--on-surface); font: 400 15px var(--w-sans); padding: 11px 12px; min-height: 44px; }
-#smdWard .w-f input:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
+#smdWard .w-f input:focus, #smdWard .w-f input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--on-surface) 32%, var(--outline-variant)); }
 
 /* MAR */
 #smdWard .w-scan { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
@@ -370,7 +370,7 @@ body.dark #smdWard { --bg: #0d1211; --on-surface: #e8edeb; --on-surface-variant:
 #smdWard .w-note { display: flex; flex-direction: column; gap: 10px; }
 #smdWard .w-note textarea { border: 1px solid var(--outline-variant); border-radius: 12px; background: var(--sc-low);
   color: var(--on-surface); font: 400 15px var(--w-sans); padding: 10px 12px; resize: vertical; min-height: 76px; }
-#smdWard .w-note textarea:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
+#smdWard .w-note textarea:focus, #smdWard .w-note textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--on-surface) 32%, var(--outline-variant)); }
 #smdWard .w-note .w-f span i { color: var(--on-warn-container); font-style: normal; font-weight: 600; }
 
 /* Terminology results. Each one is a BUTTON somebody has to press: nothing is preselected, so the
@@ -646,7 +646,7 @@ body.dark #smdWard { --bg: #0d1211; --on-surface: #e8edeb; --on-surface-variant:
 
 
 /* P2.16 keyboard. A visible ring on whatever the keyboard reached; a mouse click shows none. */
-#smdWard :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+#smdWard :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]) { outline: 3px solid var(--primary); outline-offset: 2px; }
 #smdWard .w-top .w-title { flex: 1; text-align: center; }
 #smdWard .w-ic:focus-visible, #smdWard .w-x:focus-visible { background: var(--sc); }
 #smdWard .w-keys { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; width: min(380px, calc(100vw - 32px));

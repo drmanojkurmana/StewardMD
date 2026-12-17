@@ -174,8 +174,8 @@ gynaecological instruments in 6 groups from an owner-supplied practicals sheet (
 `tokos/media/instruments/in-01.webp` .. `in-29.webp`). Dual registration: "Instrument atlas" explorer (`host.registerExplorer`,
 group filter, search by name/aka, 1/2/3 column responsive cards, zoom stage, detail with image above and text below,
 Ask MaiK, prev/next) and "Instruments" spotter clinic (`host.registerClinic`, id `instruments`, FSRS-6, MBBS 4 options,
-Resident 6 options with 2-step use matching; same-group distractor preference, deterministic). All images are a temporary
-base with unconfirmed licence to be replaced prior to public release. Clinical text `ai_drafted` pending obstetrician review
+Resident 6 options with 2-step use matching; same-group distractor preference, deterministic). Images come from the owner's own
+department's practicals sheet; the owner holds the rights (confirmed 2026-12-13). Clinical text `ai_drafted` pending obstetrician review
 (`docs/tokos/instruments-review.md`).
 
 ## Gotchas

@@ -49,7 +49,7 @@
   var EDUCATION = [
     { ref: "diet_general",     title: "Healthy diet after discharge",        i18nKey: "fc.edu.diet_general",  category: "diet" },
     { ref: "exercise_general", title: "Exercise & activity guide",           i18nKey: "fc.edu.exercise",      category: "activity" },
-    { ref: "heart_failure",    title: "Heart failure — living well",         i18nKey: "fc.edu.hf",            category: "cardiology", pathways: ["heart_failure"] },
+    { ref: "heart_failure",    title: "Heart failure: living well",         i18nKey: "fc.edu.hf",            category: "cardiology", pathways: ["heart_failure"] },
     { ref: "copd_breathing",   title: "COPD breathing exercises",            i18nKey: "fc.edu.copd",          category: "respiratory", pathways: ["copd"] },
     { ref: "insulin",          title: "Using insulin safely",                i18nKey: "fc.edu.insulin",       category: "endocrine", pathways: ["diabetes"] },
     { ref: "stroke_rehab",     title: "Stroke recovery & rehabilitation",    i18nKey: "fc.edu.stroke",        category: "neurology", pathways: ["stroke"] },

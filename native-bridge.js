@@ -95,6 +95,7 @@
   // Dump every same-origin stylesheet rule so an exported page looks like the app.
   function collectCss() {
     var css = "";
+    try { if (window.SMD_FASTUP_CSS) SMD_FASTUP_CSS.restoreAll(); } catch (e) {}   // FASTUP 1.4: parked rules back first
     try {
       for (var i = 0; i < document.styleSheets.length; i++) {
         var s = document.styleSheets[i];
@@ -105,7 +106,7 @@
   }
   // Wrap an HTML fragment into a standalone, print/PDF-friendly light-theme document.
   function buildHtmlDoc(fragment, title) {
-    var t = String(title || "StewardMD — Clinical decision");
+    var t = String(title || "StewardMD: Clinical decision");
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + t.replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }) + '</title>' +
@@ -146,6 +147,52 @@
       });
     });
   }
+
+  // FASTUP 3.4: the Rust PDF maker first (smd-pdf-html.js lays the document out, smd-pdf.js writes the PDF).
+  // Resolves the PDF bytes, or null when it is off or cannot make this document (the caller then uses the phone's
+  // print engine, then html2canvas). Switch: localStorage smd_rust_pdf_make = "0".
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function rustReady() {
+    try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
+    if (typeof WebAssembly === "undefined") return null;
+    var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
+    return Promise.all([p1, p2]);
+  }
+  function rustPdfFromHtml(html, title) {
+    return rustPdf(function () { return window.SMD_PDF_HTML.toDoc(html, { title: title }); });
+  }
+  // a node laid out in the app (the prescription); stamp: a node drawn at the foot of every page
+  function rustPdfFromNode(node, stamp, title) {
+    return rustPdf(function () { return window.SMD_PDF_HTML.fromNode(node, { stamp: stamp, title: title }); });
+  }
+  function rustPdf(convert) {
+    var ready = rustReady();
+    if (!ready) return Promise.resolve(null);
+    return ready.then(convert).then(function (r) {
+      if (!r || !r.ok) { window.SMD_RUST_PDF_LAST = { ok: false, error: r && r.error }; return null; }
+      return window.SMD_PDFMAKE.make(r.doc).then(function (m) {
+        window.SMD_RUST_PDF_LAST = { ok: !!(m && m.ok), error: m && m.error };
+        return m && m.ok ? m.bytes : null;
+      });
+    }).then(null, function (e) { window.SMD_RUST_PDF_LAST = { ok: false, error: String(e && e.message || e) }; return null; });
+  }
+  function b64(bytes) {
+    var s = "", CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  window.SMD_RUST_PDF_FROM_HTML = rustPdfFromHtml;
+  window.SMD_RUST_PDF_FROM_NODE = rustPdfFromNode;
+  // a ready document for the maker (codeblue-sheet.js builds its own)
+  window.SMD_RUST_PDF_FROM_DOC = function (doc) { return rustPdf(function () { return { ok: true, doc: doc }; }); };
+  window.SMD_PDF_B64 = b64;
 
   function pdfFromHtmlJs(html, name, title) {
     return ensurePdfEngine().then(function (engines) {
@@ -254,6 +301,7 @@
         if (window.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
           var b64 = (uri.split(",")[1] || "");
           return P.Filesystem.writeFile({ path: name + ".pdf", data: b64, directory: "CACHE" }).then(function (res) {
+            try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
             return P.Share.share({ title: title || "StewardMD", url: res.uri, files: [res.uri], dialogTitle: "Save PDF / Print / Share" });
           });
         } else {
@@ -310,7 +358,7 @@
     // Route to the iOS share sheet (offers Save to Files / Print / Markup / Mail).
     share: function (opts) {
       var P = plugins();
-      if (P && P.Share && P.Share.share) { try { return P.Share.share(opts || {}); } catch (e) {} }
+      if (P && P.Share && P.Share.share) { try { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share(opts || {}); } catch (e) {} }
       return Promise.reject(new Error("share-unavailable"));
     },
     // There is NO print plugin on iOS — share the case as text so the share sheet
@@ -334,7 +382,7 @@
       var doc = buildHtmlDoc(frag, title);
       return P.Filesystem.writeFile({ path: name, data: doc, directory: "CACHE", encoding: "utf8" })
         .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-        .then(function (r) { return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
+        .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
     },
     // Render a FULL HTML document to a real PDF natively (VisionOcr.htmlToPdf → WKWebView →
     // UIPrintPageRenderer) and Share the .pdf. Rejects if the plugin/Share is missing so callers can
@@ -345,14 +393,29 @@
       var name = (filename || "StewardMD-report").replace(/[^\w.-]+/g, "-");
       // iOS: native VisionOcr -> WKWebView PDF. If the plugin is absent (Android) or fails, fall back to the
       // client-side jsPDF renderer so a real PDF is produced everywhere (was rejecting -> callers shared HTML).
-      if (V && V.htmlToPdf && P.Share && P.Share.share) {
+      function nativeOrJs() {
+        if (V && V.htmlToPdf && P.Share && P.Share.share) return viaNative();
+        return pdfFromHtmlJs(html, name, title);
+      }
+      if (P && P.Filesystem && P.Filesystem.writeFile && P.Filesystem.getUri && P.Share && P.Share.share) {
+        return rustPdfFromHtml(html, title).then(function (bytes) {
+          if (!bytes) return nativeOrJs();
+          var file = name.replace(/\.pdf$/i, "") + ".pdf";
+          return P.Filesystem.writeFile({ path: file, data: b64(bytes), directory: "CACHE" })
+            .then(function () { return P.Filesystem.getUri({ path: file, directory: "CACHE" }); })
+            .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
+              function () { return nativeOrJs(); });
+        });
+      }
+      return nativeOrJs();
+      function viaNative() {
         return V.htmlToPdf({ html: String(html == null ? "" : html), filename: name }).then(function (res) {
           var uri = res && (res.uri || res.path);
           if (!uri) throw new Error("no-pdf");
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({ title: title || "StewardMD report", files: [uri], dialogTitle: "Save PDF / Print / Share" });
         }).catch(function () { return pdfFromHtmlJs(html, name, title); });
       }
-      return pdfFromHtmlJs(html, name, title);
     },
     // OS accessibility text scale — iOS Dynamic Type / Android configuration.fontScale — as a multiplier
     // (1 = system default, ~1.35 at the largest standard size, up to ~3.1 at the Larger-Accessibility-Sizes
@@ -688,16 +751,17 @@
       self._removeWhisperSubs();
       var done = false;
       function fail(code) { if (done || !current()) return; done = true; self._removeWhisperSubs(); try { if (W.cancel) W.cancel(); } catch (e) {} if (opts.onError) opts.onError(code || "transcription-failure"); }
-      function finalText(txt) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : "")); }
+      // The whole event goes along as a second argument, so a build that reports speech times can pass them on.
+      function finalText(txt, d) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : ""), d || {}); }
 
       self._wSubs = [];
       function on(ev, fn) { try { self._wSubs.push(W.addListener(ev, function (d) { if (current()) fn(d || {}); })); } catch (e) {} }
       on("whisperState", function (d) { if (opts.onStateChange) opts.onStateChange(d.state); });
       on("whisperPartial", function (d) { if (opts.onPartial && d.text != null) opts.onPartial(String(d.text)); });
-      on("whisperFinal", function (d) { finalText(d.text); });
+      on("whisperFinal", function (d) { finalText(d.text, d); });
       // CONTINUOUS CAPTURE (opt-in): a segment transcribed mid-recording by flushWhisper(). The mic
       // is still open and more segments follow, so this must NOT set `done` the way finalText does.
-      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text)); });
+      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text), d); });
       on("whisperError", function (d) { fail(d.code || "transcription-failure"); });
       on("whisperDownloadProgress", function (d) { if (opts.onDownloadProgress) opts.onDownloadProgress(Number(d.progress) || 0); });
 
@@ -705,8 +769,14 @@
       function begin() {
         if (!current()) return;
         try { console.info("[SV-native] startTranscribe model=" + modelKey + " lang=" + lang); } catch (e) {}
-        W.startTranscribe({ model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
-            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 })
+        var sargs = { model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
+            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 };
+        // Opt-in extras (Endoscopy Clinical Reporting). Sent only when asked for, so every other
+        // caller's startTranscribe call is byte-for-byte what it was. Older binaries ignore them.
+        if (opts.timing) sargs.timing = true;
+        if (opts.allowBluetooth) sargs.allowBluetooth = true;
+        if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }
       // Ensure the model is installed (download only if missing), then start recording.
@@ -736,7 +806,11 @@
             if (!current()) return;
             if (fr && fr.installed) {
               try { console.info("[SV-native] " + modelKey + " missing -> using installed " + FB); } catch (e) {}
-              modelKey = FB; m = WHISPER_MODELS[FB]; begin();
+              modelKey = FB; m = WHISPER_MODELS[FB];
+              // The caller pinned a language only because of the model it asked for (the Telugu specialist
+              // under Auto): on the multilingual fallback, decode the language it really meant.
+              if (opts.fallbackLanguage) lang = opts.fallbackLanguage;
+              begin();
             } else { startDownload(); }
           }).catch(function () { startDownload(); });
           return;
@@ -755,6 +829,19 @@
     flushWhisper: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushTranscribe) W.flushTranscribe(); } catch (e) {} },
     // Does THIS build's native plugin support flush-without-stopping? False on every older binary,
     // which is why the continuous-capture path stays inert until the app is rebuilt.
+    // The uptime clock that timed whisperFinal / whisperFlush events use (ms). Rejects on binaries
+    // without clockNow, which is every build before the endoscopy reporting native change.
+    whisperClock: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.clockNow === "function")) return Promise.reject(new Error("clock-unavailable"));
+      return W.clockNow();
+    },
+    // Microphones the system offers now: [{ uid, name, type, current }]. [] where the build cannot list them.
+    whisperInputs: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.audioInputs === "function")) return Promise.resolve([]);
+      return W.audioInputs().then(function (r) { return (r && r.inputs) || []; }).catch(function () { return []; });
+    },
     whisperCanFlush: function () { var P = plugins(); var W = P && P.Whisper; return !!(W && typeof W.flushTranscribe === "function"); },
     // Abort with no transcription (release native resources).
     // Bumps the session token too: a session still checking/loading its model must not start the mic later.
@@ -904,6 +991,9 @@
   function hideNativeSplash() {
     if (_splashHidden) return;
     _splashHidden = true;
+    // index.html's boot script already handed over at first paint (splash shown, haptics queued, native splash
+    // hidden). Hide again as a no-op backstop, but do not restart the clock or the haptics.
+    if (window.__smdNativeHandoff) { try { var P0 = window.Capacitor && window.Capacitor.Plugins; if (P0 && P0.SplashScreen) P0.SplashScreen.hide(); } catch (e) { /* no-op */ } return; }
     // The animated web splash becomes visible NOW: its motion and three-second total start here.
     try { window.__smdSplashShownAt = Date.now(); } catch (e) { /* no-op */ }
     try { var S = document.getElementById("smdBootSplash"); if (S) S.classList.add("sbs-visible"); } catch (e) { /* no-op */ }
@@ -913,13 +1003,14 @@
     // path (sbs-fast: no logo motion). haptics.js loads deferred, so each beat looks it up when it fires.
     try {
       var SB = document.getElementById("smdBootSplash");
-      if (SB && !SB.classList.contains("sbs-fast")) [[0, "light"], [468, "light"], [936, "medium"], [1190, "heavy"], [1260, "heavy"], [1560, "success"]].forEach(function (b) {
+      if (SB && !SB.classList.contains("sbs-fast") && !SB.classList.contains("sbs-held")) [[0, "light"], [468, "light"], [936, "medium"], [1190, "heavy"], [1260, "heavy"], [1560, "success"]].forEach(function (b) {
         setTimeout(function () { try { var H = window.SMD_HAPTICS; if (H && H[b[1]] && !document.hidden) H[b[1]](); } catch (e) { /* no-op */ } }, b[0]);
       });
     } catch (e) { /* no-op */ }
     try {
       var P = window.Capacitor && window.Capacitor.Plugins;
       if (P && P.SplashScreen) P.SplashScreen.hide();
+      if (P && P.SmdDevice && P.SmdDevice.launchLogo) { var rl = P.SmdDevice.launchLogo({ up: false }); if (rl && rl.catch) rl.catch(function () {}); }
     } catch (e) { /* no-op */ }
   }
   // Hand off from the native splash as soon as #smdBootSplash has painted (double rAF from index.html)
@@ -1150,6 +1241,8 @@
       // scheme; kardia.js openDeep lands on that exact item). Additive: prep parsing above is untouched.
       var km = /^stewardmd:\/\/kardia\/([A-Za-z]+)\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
       if (km && !ropts) ropts = { deep: { kind: km[1].toLowerCase(), id: km[2] } };
+      var cm = /^stewardmd:\/\/calculators\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
+      if (cm && !ropts) ropts = { id: cm[1] };
       var tries = 0;
       (function go() {
         if (route === "codeblue") {

@@ -95,7 +95,7 @@ body.oh-lock { overflow: hidden; }
 .oh-hero-sub { margin: 6px 0 0; font: 400 14px/1.5 var(--rds-font, var(--sans)); color: var(--rds-muted, var(--slate, #5b7083)); max-width: 52ch; }
 
 .oh-search { width: 100%; box-sizing: border-box; border: 1.5px solid var(--rds-line, var(--line)); border-radius: 13px; padding: 14px 16px; font: 500 15px var(--rds-font, var(--sans)); background: var(--rds-surface, var(--panel, #fff)); color: var(--rds-ink, var(--ink)); margin-bottom: 16px; transition: border-color .18s, box-shadow .18s; }
-.oh-search:focus { outline: none; border-color: var(--teal, #0e6e63); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal, #0e6e63) 18%, transparent); }
+.oh-search:focus { outline: none; border-color: color-mix(in srgb, var(--rds-ink, var(--ink)) 32%, var(--rds-line, var(--line))); box-shadow: none; }
 
 /* Patient-context strip */
 .oh-ctx { border: 1px solid color-mix(in srgb, var(--teal, #0e6e63) 32%, transparent); background: var(--teal-soft, #e4f2ef); border-radius: 14px; padding: 13px 14px; margin-bottom: 16px; }
@@ -643,3 +643,10 @@ html .oh-overlay .oev-div { background: color-mix(in srgb, var(--sev-warning-bg)
 html .oh-overlay .oev-layer-core .oev-layer-h { color: var(--sev-done-fg); }
 html .oh-overlay .oev-layer-guide .oev-layer-h { color: var(--sev-info-fg); }
 html .oh-overlay .oev-layer-inst .oev-layer-h { color: var(--teal); }
+
+/* ONCQIS home: Close sits top-right beside Search (owner 2026-12-16, the same place as CliniX and MaiK).
+   Inside a list the same key reads Back and stays top-left (no .oh-top--end). */
+html .oh-overlay > .oh-top.oh-top--end { grid-template-columns: minmax(0, 1fr) 44px 44px; }
+html .oh-overlay > .oh-top.oh-top--end .oh-title { order: 1; }
+html .oh-overlay > .oh-top.oh-top--end .oh-hbtn { order: 2; }
+html .oh-overlay > .oh-top.oh-top--end .oh-back { order: 3; }

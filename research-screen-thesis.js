@@ -2972,9 +2972,9 @@
   function formatEstimateRange(est) {
     var minMt = Number(est && est.minMaikTokens);
     var maxMt = Number(est && est.maxMaikTokens);
-    if (!(minMt > 0) || !(maxMt > 0)) return "Estimated " + fmtInt((est && est.estimatedMaikTokens) || 0) + " MaiK Tokens* (*Conditions apply)";
-    if (minMt === maxMt) return fmtInt(minMt) + " MaiK Tokens* (*Conditions apply)";
-    return fmtInt(minMt) + " to " + fmtInt(maxMt) + " MaiK Tokens* (*Conditions apply)";
+    if (!(minMt > 0) || !(maxMt > 0)) return "Estimated " + fmtInt((est && est.estimatedMaikTokens) || 0) + " MaiK Tokens*";
+    if (minMt === maxMt) return fmtInt(minMt) + " MaiK Tokens*";
+    return fmtInt(minMt) + " to " + fmtInt(maxMt) + " MaiK Tokens*";
   }
 
   function safeHttpUrl(u) {
@@ -5078,7 +5078,7 @@
 
   function recalcAutoTotals(a) {
     var ta = TA();
-    var perInr = (ta && ta.MT_PER_INR) || 2000;
+    var perInr = (ta && ta.MT_PER_INR) || 6000;
     var calls = 0, inr = 0;
     for (var k in a.steps) {
       if (!Object.prototype.hasOwnProperty.call(a.steps, k)) continue;
@@ -5232,7 +5232,7 @@
       h.push('<div class="rmd-banner rmd-banner-warn" id="rmdAutoQuoteBanner" role="status">');
       h.push('The draft reached the quoted upper estimate (' + esc(fmtInt(qx.capMt || 0)) + ' MaiK Tokens*). ');
       h.push('Nothing more is charged until you choose. ');
-      h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" id="rmdAutoQuoteContinue">Continue up to ' + esc(fmtInt(qx.nextCapMt || 0)) + ' MaiK Tokens* (*Conditions apply)</button>');
+      h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" id="rmdAutoQuoteContinue">Continue up to ' + esc(fmtInt(qx.nextCapMt || 0)) + ' MaiK Tokens*</button>');
       h.push('</div>');
     }
 
@@ -5253,7 +5253,7 @@
     h.push('<div class="rmd-auto-bar-fill" style="width:' + pct + '%;"></div></div>');
     h.push('<div class="rmd-auto-cost" id="rmdAutoCostSummary">');
     h.push('<div><span class="rmd-auto-stat-k">Quoted estimate</span><span class="rmd-auto-stat-v">' + esc(formatEstimateRange(est)) + ' (' + (est.aiCalls || 0) + ' AI)</span></div>');
-    h.push('<div><span class="rmd-auto-stat-k">Charged so far (succeeded only)</span><span class="rmd-auto-stat-v">' + fmtInt(a.actualMaikTokens || 0) + ' MaiK Tokens* (' + (a.actualAiCalls || 0) + ' AI calls; *Conditions apply)</span></div>');
+    h.push('<div><span class="rmd-auto-stat-k">Charged so far (succeeded only)</span><span class="rmd-auto-stat-v">' + fmtInt(a.actualMaikTokens || 0) + ' MaiK Tokens* (' + (a.actualAiCalls || 0) + ' AI calls)</span></div>');
     h.push('<div><span class="rmd-auto-stat-k">Elapsed time</span><span class="rmd-auto-stat-v">' + (Math.round(secElapsed / 100) / 10) + 's</span></div>');
     h.push('</div>');
     if (isRunning) {
@@ -5457,7 +5457,7 @@
       var prevInr = Number((a.steps[stepId] && a.steps[stepId].costInr) || 0);
       var newCalls = prevCalls + Number(extraCalls || 0);
       var newInr = prevInr + Number(extraInr || 0);
-      var perInr = (ta && ta.MT_PER_INR) || 2000;
+      var perInr = (ta && ta.MT_PER_INR) || 6000;
       a.steps[stepId] = {
         status: "done",
         detail: detail || "Done",
@@ -5557,7 +5557,7 @@
             durationMs: Date.now() - t0,
             aiCalls: prevCallsS,
             costInr: Math.round(prevInrS * 10000) / 10000,
-            maikTokens: Math.round(prevInrS * ((ta && ta.MT_PER_INR) || 2000))
+            maikTokens: Math.round(prevInrS * ((ta && ta.MT_PER_INR) || 6000))
           };
           a.status = "stopped";
           saveAutoState(a);
@@ -5588,7 +5588,7 @@
             durationMs: Date.now() - t0,
             aiCalls: prevCallsP,
             costInr: Math.round(prevInrP * 10000) / 10000,
-            maikTokens: Math.round(prevInrP * ((ta && ta.MT_PER_INR) || 2000))
+            maikTokens: Math.round(prevInrP * ((ta && ta.MT_PER_INR) || 6000))
           };
           a.status = "error";
           a.lastError = "Some sections failed: " + res.draft._missingSections.join(", ") + ". Failed calls were not charged.";
@@ -5599,7 +5599,7 @@
         return finishStep(((ts.draft && ts.draft.words) || 0) + " words across " + ((ts.draft && ts.draft.aiDraftedIds && ts.draft.aiDraftedIds.length) || 0) + " sections", runCalls, runInr);
       }).catch(function (err) {
         if (err && err.quoteExceeded) {
-          var perInrQ = (ta && ta.MT_PER_INR) || 2000;
+          var perInrQ = (ta && ta.MT_PER_INR) || 6000;
           var capQ = Number(err.capInr) || capInr || 0;
           var nextQ = Math.max(capQ * 1.6, (Number(err.spentInr) || 0) + (Number(err.nextCallInr) || 0) * 6, capQ + 1);
           a.quoteCapInr = Math.round(nextQ * 10000) / 10000;

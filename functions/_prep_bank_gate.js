@@ -6,13 +6,12 @@
  *    device id, and app version, with timestamp replay window (60s) and KV nonce cache.
  * 3. Platform attestation hook for Apple App Attest & Play Integrity.
  * 4. Short-lived signed image URLs (HMAC, 5 min) for <img> tags.
- * 5. Multi-tier user rate limits (120/min burst, 2,000/h, 10,000/day) and 24h account
- *    flagging on sequential enumeration / bulk download.
+ * 5. User rate limits with separate counters for questions, overlay files and pictures; opening too many modules in
+ *    one minute is refused until that minute ends (no account lock).
  * 6. Rollout safety: PREP_BANK_ENFORCE env flag (default OFF = shadow logging; ON = gating).
  */
 
 import { identify, sha256hex, usageKv } from "./_usage.js";
-import { hitLimit } from "./_ratelimit.js";
 
 export const ALLOWED_ORIGINS = new Set([
   "https://stewardmd.in",
@@ -105,37 +104,44 @@ export async function verifyPlatformAttestation(attestation, user, env) {
 // In-memory session and nonce cache (for isolates, unit tests, or when KV is not bound)
 const _localSessions = new Map();
 const _localNonces = new Map();
-const _localFlags = new Map();
-/* One module open = its bank file plus one overlay file per overlay set (ss-endocrinology has 26), all fetched together.
- * Counting each file made two ordinary module opens trip the 30-files/min enumeration flag (24 h lockout) and the 120/min
- * burst limit (owner's phone, 2026-10-17: "questions need a connection" on every lesson quiz). The files of ONE module
- * (same subject + module id) count once per minute per user; enumeration across many modules is still caught. */
-const _unitSeen = new Map();   // "uid|sid/mid" -> { exp, paths:Set }
-const UNIT_TTL_MS = 60 * 1000, UNIT_MAX_FILES = 64, UNIT_MAP_MAX = 5000;
-export function moduleUnitOf(p) {
-  let m = /^v\d+\/([a-z0-9-]+)\/mcq\/([a-z0-9-]+)\.json$/.exec(p);
-  if (m) return m[1] + "/" + m[2];
-  m = /^overlay\/[a-z0-9-]+\/([a-z0-9-]+)\/([a-z0-9-]+)\.json$/.exec(p);
-  return m ? m[1] + "/" + m[2] : null;
-}
-// true when p is a further, different file of a module this user already opened in the last minute (it rides free)
-function unitFollower(uid, p, now) {
-  const unit = moduleUnitOf(p); if (!unit) return false;
-  const k = uid + "|" + unit, e = _unitSeen.get(k);
-  if (e && now < e.exp) {
-    if (e.paths.has(p) || e.paths.size >= UNIT_MAX_FILES) return false;   // the same file again, or too many files: counts
-    e.paths.add(p); return true;
-  }
-  if (_unitSeen.size >= UNIT_MAP_MAX) { for (const [kk, v] of _unitSeen) if (now >= v.exp) _unitSeen.delete(kk); if (_unitSeen.size >= UNIT_MAP_MAX) _unitSeen.clear(); }
-  _unitSeen.set(k, { exp: now + UNIT_TTL_MS, paths: new Set([p]) });
-  return false;                                                          // the first file of the unit counts
-}
-
 export function resetBankGateMemory() {
   _localSessions.clear();
   _localNonces.clear();
-  _localFlags.clear();
-  _unitSeen.clear();
+}
+
+/* SEALED SESSIONS (owner 2026-12-16, pictures missing half of the time). A session used to live in the memory of the
+ * server that made it plus KV, and KV can take up to a minute to show a new key to another data centre, so the first
+ * pictures after a new session could be refused. The session id now carries its own data, encrypted and authenticated
+ * (AES-GCM), and the signing key is derived from it, so every server accepts it at once without a KV read.
+ * Uses the existing WATERMARK_SECRET with its own labels; without that secret the KV session below is used. */
+const SEAL_PREFIX = "pt_";
+function b64u(bytes) {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function unb64u(str) {
+  return Uint8Array.from(atob(str.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+}
+async function sealKey(secret) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("smd-bank-session-seal:" + secret));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+const sealedSessionKey = (secret, sessionId) => hmacSha256Hex("smd-bank-session-key:" + secret, sessionId);
+async function sealSession(secret, data) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await sealKey(secret), new TextEncoder().encode(JSON.stringify(data))));
+  const all = new Uint8Array(12 + ct.length);
+  all.set(iv); all.set(ct, 12);
+  return SEAL_PREFIX + b64u(all);
+}
+async function openSession(secret, sessionId) {
+  try {
+    const all = unb64u(sessionId.slice(SEAL_PREFIX.length));
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, await sealKey(secret), all.slice(12));
+    const d = JSON.parse(new TextDecoder().decode(pt));
+    return d && d.uid && d.exp ? { ...d, key: await sealedSessionKey(secret, sessionId) } : null;
+  } catch (e) { return null; }
 }
 
 export async function mintBankSession(user, env, opts = {}) {
@@ -144,6 +150,13 @@ export async function mintBankSession(user, env, opts = {}) {
   const attestation = opts.attestation || null;
 
   await verifyPlatformAttestation(attestation, user, env);
+
+  const secret = env && env.WATERMARK_SECRET;
+  if (secret) {
+    const expiresAt = Math.floor(Date.now() / 1000) + 600;
+    const sessionId = await sealSession(secret, { uid: user.id, deviceId: String(deviceId).slice(0, 80), appVersion: String(appVersion).slice(0, 20), exp: expiresAt });
+    return { ok: true, sessionId, sessionKey: await sealedSessionKey(secret, sessionId), expiresAt };
+  }
 
   const sessionId = "ps_" + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Math.random().toString(36).slice(2) + Date.now().toString(36));
   const keyBytes = new Uint8Array(32);
@@ -179,6 +192,14 @@ export async function getBankSession(env, sessionId) {
 
   const hit = _localSessions.get(sessionId);
   if (hit && hit.exp > now) return hit;
+
+  if (sessionId.startsWith(SEAL_PREFIX)) {
+    const open = env && env.WATERMARK_SECRET ? await openSession(env.WATERMARK_SECRET, sessionId) : null;
+    if (!open || open.exp <= now) return null;
+    if (_localSessions.size > 5000) _localSessions.clear();
+    _localSessions.set(sessionId, open);
+    return open;
+  }
 
   const store = usageKv(env);
   if (store && store.get) {
@@ -280,71 +301,59 @@ export async function verifyBankProof(request, env, p, user, waitUntil) {
   return { ok: true, session };
 }
 
+/* All the KV reads a rate check needs go out together, not one after another (owner 2026-12-16, pictures taking about
+ * 10 s). Fail-open, like hitLimit in _ratelimit.js. */
+function rlSlotKey(bucket, hashedId, windowSec, now) {
+  const win = Math.max(60, windowSec | 0);
+  return { key: "rl:" + bucket + ":" + hashedId + ":" + Math.floor(now / 1000 / win), win };
+}
+function kvRead(store, key) {
+  if (!store || !store.get) return Promise.resolve(null);
+  try { return Promise.resolve(store.get(key)).catch(() => null); } catch (e) { return Promise.resolve(null); }
+}
+async function kvBump(store, slot, used, waitUntil, add) {
+  if (!store || !store.put) return;
+  const put = () => store.put(slot.key, String(used + (add || 1)), { expirationTtl: slot.win + 60 });
+  try {
+    if (typeof waitUntil === "function") { try { waitUntil(put().catch(() => {})); } catch (e) {} }
+    else await put();
+  } catch (e) {}
+}
+
+/* LIMITS (owner 2026-12-16: "i dont see images half of time"). One 120-a-minute counter used to cover pictures, question
+ * files and overlay files together, and more than 30 question files in a minute locked the account for 24 h, pictures
+ * included. Ordinary use reached both: one module is 1 file plus up to 26 overlay files, and one screen of the Image
+ * Library is dozens of pictures. Each kind now has its own counters, and going over one only refuses that kind until
+ * the window ends. Bulk copying is still held by the hour and day caps. Old 24 h locks (KV pbf:*) are no longer read. */
+const LIMITS = {
+  image: [["pih", 3600, 3000, "hour-limit"], ["pid", 86400, 10000, "daily-limit"]],
+  overlay: [["poh", 3600, 6000, "hour-limit"], ["pod", 86400, 20000, "daily-limit"]],
+  module: [["pbenum", 60, 60, "enumeration-detected"], ["pbh", 3600, 2000, "hour-limit"], ["pbd", 86400, 10000, "daily-limit"]],
+  other: [["pbm", 60, 120, "minute-limit"], ["pbh", 3600, 2000, "hour-limit"], ["pbd", 86400, 10000, "daily-limit"]],
+};
+/* KV writes are the costly part of a request (about ten times a read). Pictures and overlay files come in bursts and
+ * have large caps, so one request in SAMPLE, picked at random, counts for SAMPLE: the caps hold on average. */
+const SAMPLE = 20;
+export function bankFileKind(p) {
+  if (isImagePath(p)) return "image";
+  if (/^overlay\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(p)) return "overlay";
+  return /\/mcq\/[a-z0-9-]+\.json$/.test(p) ? "module" : "other";
+}
+
 export async function checkBankRateLimits(env, user, p, waitUntil, nowMs) {
   const store = usageKv(env);
+  if (!store) return { ok: true };
   const now = nowMs || Date.now();
   const hashedUid = await sha256hex(user.id);
-  const flagKey = "pbf:" + hashedUid;
-
-  // 1. Check if user is flagged for 24h
-  if (_localFlags.has(flagKey)) {
-    const fl = _localFlags.get(flagKey);
-    if (fl && now < fl.exp) {
-      console.warn("[bank-gate] flagged user rejected", { user: hashedUid });
-      return { ok: false, status: 429, code: "account-flagged", message: "Account flagged for bulk download. Try again in 24 hours." };
-    }
+  const kind = bankFileKind(p), rules = LIMITS[kind];
+  const add = kind === "image" || kind === "overlay" ? SAMPLE : 1;
+  const slots = rules.map((r) => rlSlotKey(r[0], hashedUid, r[1], now));
+  const used = (await Promise.all(slots.map((sl) => kvRead(store, sl.key)))).map((v) => Number(v) || 0);
+  for (let i = 0; i < rules.length; i++) {
+    if (used[i] < rules[i][2]) continue;
+    console.warn("[bank-gate] limit reached", { user: hashedUid, bucket: rules[i][0], used: used[i] });
+    return { ok: false, status: 429, code: rules[i][3], retryAfter: rules[i][1] > 60 ? 600 : 60, message: "Too many files opened at once. Please wait a little and try again." };
   }
-
-  if (store && store.get) {
-    try {
-      const flagged = await store.get(flagKey);
-      if (flagged) {
-        console.warn("[bank-gate] flagged user rejected from store", { user: hashedUid });
-        return { ok: false, status: 429, code: "account-flagged", message: "Account flagged for bulk download. Try again in 24 hours." };
-      }
-    } catch (e) {}
-  }
-
-  // The other files of a module already counted this minute (its overlay sets) are part of the same open.
-  if (unitFollower(user.id, p, now)) return { ok: true };
-
-  // 2. Burst limits: 120/min, 2,000/h, 10,000/day
-  const rMin = await hitLimit(store, "pbm", user.id, 120, 60, waitUntil, now);
-  if (!rMin.ok) {
-    console.warn("[bank-gate] per-minute limit exceeded", { user: hashedUid, used: rMin.used });
-    return { ok: false, status: 429, code: "minute-limit", message: "Rate limit exceeded (120 req/min). Please slow down." };
-  }
-
-  const rHr = await hitLimit(store, "pbh", user.id, 2000, 3600, waitUntil, now);
-  if (!rHr.ok) {
-    console.warn("[bank-gate] hourly limit exceeded", { user: hashedUid, used: rHr.used });
-    return { ok: false, status: 429, code: "hour-limit", message: "Hourly question fetch limit reached (2,000 req/h)." };
-  }
-
-  const rDay = await hitLimit(store, "pbd", user.id, 10000, 86400, waitUntil, now);
-  if (!rDay.ok) {
-    console.warn("[bank-gate] daily limit exceeded", { user: hashedUid, used: rDay.used });
-    return { ok: false, status: 429, code: "daily-limit", message: "Daily question fetch limit reached (10,000 req/day)." };
-  }
-
-  // 3. Sequential enumeration / bulk-download detection:
-  // Triggered when >30 module/overlay question files are requested within 60 seconds
-  const isModuleFile = /\/mcq\/[a-z0-9-]+\.json$/.test(p) || /^overlay\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(p);
-  if (isModuleFile) {
-    const rEnum = await hitLimit(store, "pbenum", user.id, 30, 60, waitUntil, now);
-    if (!rEnum.ok) {
-      console.warn("[bank-gate] enumeration detected, account flagged 24h", { user: hashedUid, path: p });
-      _localFlags.set(flagKey, { exp: now + 86400 * 1000 });
-      if (store && store.put) {
-        try {
-          const putFlag = () => store.put(flagKey, JSON.stringify({ ts: now, reason: "enumeration" }), { expirationTtl: 86400 });
-          if (typeof waitUntil === "function") { try { waitUntil(putFlag().catch(() => {})); } catch (e) {} }
-          else await putFlag();
-        } catch (e) {}
-      }
-      return { ok: false, status: 429, code: "enumeration-detected", message: "Bulk download or sequential enumeration detected. Account flagged for 24 hours." };
-    }
-  }
-
+  if (add === 1 || Math.random() * add < 1) await Promise.all(slots.map((sl, i) => kvBump(store, sl, used[i], waitUntil, add)));
   return { ok: true };
 }

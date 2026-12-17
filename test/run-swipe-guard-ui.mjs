@@ -21,7 +21,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const p = await ctx.newPage();
   await p.addInitScript(`window.Capacitor={isNativePlatform:function(){return true},getPlatform:function(){return "ios"},Plugins:{}}; window.SMD_PREP_SETUP=false; window.SMD_PREP_ONBOARD=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BANK_API="/test/fixtures/prep-lessons/api/"; window.SMD_PREP_FLAG_API="/test/fixtures/prep/hidden.json";`);
-  await p.goto(BASE + "?prep=1");
+  await p.goto(BASE + "?prep=1" + (process.env.SMD_QS ? "&" + process.env.SMD_QS : ""));
   await p.waitForFunction(() => !!(window.SMD_SWIPE_BACK && window.PREP && window.SB), null, { timeout: 60000 });
   await p.evaluate(() => { ["introPoster", "splash", "accountGate", "introOverlay", "smdBootSplash"].forEach((k) => { const e = document.getElementById(k); if (e) e.remove(); }); localStorage.setItem("smd_prep", "1"); localStorage.removeItem("smd_swipe_back"); });
   const cdp = await ctx.newCDPSession(p);

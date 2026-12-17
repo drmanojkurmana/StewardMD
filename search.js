@@ -77,8 +77,9 @@
   /* ---------- providers ---------- */
   // Static keyword aliases for tools; the tile title alone rarely matches what a doctor types.
   var TOOL_KW = {
-    retinalscan: "fundus retina eye fundx", kardiox: "ecg electrocardiogram kardiq heart",
-    kardia: "kardia echo echocardiography ecg electrocardiogram heart simulator",
+    retinalscan: "fundus retina eye fundx",
+    kardiox: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab",
+    kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
     clinix: "learning students clinical skills viva osce", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
@@ -148,13 +149,26 @@
     });
   }
   function kbProvider(q) {
+    // FASTUP 3.1: the KB search worker answers off the main thread (same hits); else the synchronous search
+    var mk = function (hits) {
+      return (hits || []).map(function (d) {
+        var al = d.aliasN || d.aliases || [];
+        return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: al.length ? al.join(" ") : "", open: function () { G.SMD_KB.open(d.id); } };
+      });
+    };
+    try { if (G.SMD_KB && G.SMD_KB.searchAsync) return G.SMD_KB.searchAsync(q, 40).then(mk, function () { return []; }); } catch (e0) {}
     return new Promise(function (res) {
       var hits = [];
       try { hits = (G.SMD_KB && G.SMD_KB.search) ? G.SMD_KB.search(q, 40) : []; } catch (e) { hits = []; }
-      res(hits.map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }));
+      res(mk(hits));
     });
   }
   function drugsProvider(q) {
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy && G.SMD_LAZY_BOOT.isLazy("drugs_ddi") && !G.SMD_LAZY_BOOT.loaded("drugs_ddi")) {
+        G.SMD_LAZY_BOOT.load("drugs_ddi").then(function () { if (isOpen) render(); }, function () {});
+      }
+    } catch (e) {}
     var local = [], B = (G.SMD_BRANDS && G.SMD_BRANDS.BRANDS) || {}, ql = q.toLowerCase(), k;
     for (k in B) if (k.indexOf(ql) === 0) B[k].forEach(function (gen) {          // brand typed: its generics show instantly
       local.push({ cat: "drugs", id: gen, title: gen, sub: "Brand: " + k, kw: k, open: (function (g) { return function () { G.MEDDB.openComposition(g); }; })(gen) });
@@ -211,9 +225,9 @@
   function providers() {
     return [
       { cat: "tools", items: toolsProvider }, { cat: "calcs", items: calcsProvider },
-      { cat: "drugs", query: drugsProvider }, { cat: "kb", query: kbProvider },
-      { cat: "proto", query: protoProvider }, { cat: "kits", query: kitsProvider },
-      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider },
+      { cat: "drugs", query: drugsProvider, preRanked: true }, { cat: "kb", query: kbProvider, preRanked: true },
+      { cat: "proto", query: protoProvider, preRanked: true }, { cat: "kits", query: kitsProvider },
+      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider, preRanked: true },
       { cat: "settings", items: settingsProvider }
     ];
   }
@@ -270,8 +284,19 @@
       '<div id="usBody" class="us-body" role="listbox" aria-label="Results"></div>';
     document.body.appendChild(backdrop); document.body.appendChild(root);
     input = root.querySelector("#usInput"); body = root.querySelector("#usBody"); chips = root.querySelector("#usChips"); clearBtn = root.querySelector("#usClear");
-    input.addEventListener("input", function () { setQuery(input.value); });
-    input.addEventListener("keydown", onKey);
+    /* FASTUP 2.6 (smd_fastup / smd_fastup_search): rendering the results costs 30-85 ms per keystroke at 4x CPU, so
+     * fast typing queued frames behind it. With the flag on the first key renders at once and a burst of keys renders
+     * once, 90 ms after the last; any other key (Enter, arrows) first renders what is typed. */
+    var fast = false; try { fast = !!(G.SMD_FASTUP && G.SMD_FASTUP.on("search")); } catch (e) {}
+    var typeT = 0, lastKeyAt = 0;
+    function flushType() { if (!typeT) return; clearTimeout(typeT); typeT = 0; setQuery(input.value); }
+    input.addEventListener("input", function () {
+      if (!fast) { setQuery(input.value); return; }
+      var now = Date.now(), burst = now - lastKeyAt < 250; lastKeyAt = now;
+      if (!burst && !typeT) { setQuery(input.value); return; }
+      clearTimeout(typeT); typeT = setTimeout(function () { typeT = 0; setQuery(input.value); }, 90);
+    });
+    input.addEventListener("keydown", function (e) { if (e.key && e.key.length > 1) flushType(); onKey(e); });
     // Hairline under the bar only once the results scroll under it (iOS bar behaviour).
     body.addEventListener("scroll", function () { var on = body.scrollTop > 2; if (root.classList.contains("us-scrolled") !== on) root.classList.toggle("us-scrolled", on); }, { passive: true });
     clearBtn.addEventListener("click", function () { setQuery(""); input.focus(); });
@@ -298,6 +323,13 @@
 
   /* ---------- querying ---------- */
   var asyncTimer = null;
+  // FASTUP 1.1b: the Knowledge Base text has arrived and its search index is rebuilt: run the open query again so
+  // diseases matched only in their text join the list (names, aliases and abbreviations were already shown).
+  try {
+    G.addEventListener("smd-kb-index", function () {
+      if (input && ST.q && document.body.classList.contains("us-open")) setQuery(ST.q);
+    });
+  } catch (e) {}
   function setQuery(q) {
     ST.q = q; ST.sel = -1; if (input && input.value !== q) input.value = q;
     clearBtn.hidden = !q;
@@ -311,7 +343,7 @@
           if (!p.query) return;
           p.query(q).then(function (items) {
             if (tok !== ST.token) return;                        // stale response; a newer query is live
-            ST.async[p.cat] = { pending: false, items: rank(q, items) };
+            ST.async[p.cat] = { pending: false, items: p.preRanked ? (items || []) : rank(q, items) };
             render();
           }).catch(function () {
             if (tok !== ST.token) return;
@@ -472,6 +504,15 @@
     }, 50);   // rAF stalls in background tabs; never leave the panel unstyled
     setQuery("");                                                 // fresh open always starts at zero state (recents + browse)
     if (input) input.focus();                                     // synchronous: same tap, keyboard rises on iOS
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi"].forEach(function (mod) {
+          if (G.SMD_LAZY_BOOT.isLazy(mod) && !G.SMD_LAZY_BOOT.loaded(mod)) {
+            G.SMD_LAZY_BOOT.load(mod).then(function () { if (isOpen) setQuery(ST.q); }, function () {});
+          }
+        });
+      }
+    } catch (e) {}
   }
   function close() {
     if (!root) return;

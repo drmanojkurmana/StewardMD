@@ -30,7 +30,7 @@
   try { if (localStorage.getItem("smd_page_motion") === "0") return; } catch (e) {}
   if (!Element.prototype.animate) return;
 
-  var SKIP_ID = /^(smdBootSplash|introPoster|splash|accountGate|introOverlay|disclaimerModal|phvRoot|maikSheet|maikScrim|smdPushPop|smdOtaBanner)$/;
+  var SKIP_ID = /^(smdBootSplash|introPoster|splash|accountGate|introOverlay|disclaimerModal|phvRoot|maikSheet|maikScrim|smdPushPop|smdOtaBanner|smdFlowStage|smdFlowVeil|ob2Root|smdStory|smdDemo|smdCase)$/;
   // dialog-motion.js's own selector: those elements are its job.
   var DIALOG = "#maikSheet,#maikScrim,.hv-sheet,.hv-scrim,[role=dialog],.modal,.overlay,.drawer,.sheet,.ntf-overlay,.smd-dialog";
   var IN = { duration: 300, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" };

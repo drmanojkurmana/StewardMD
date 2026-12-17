@@ -52,7 +52,7 @@
     ].join("\n");
   }
 
-  /* ---------------- custom prompt: PrepNucleus asks, ChatGPT or Gemini writes ---------------- */
+  /* ---------------- custom prompt: PrepNucleus asks, ChatGPT, Gemini or Claude writes ---------------- */
   var EXAMS = [["neet-pg", "NEET-PG"], ["ini-cet", "INI-CET"], ["fmge", "FMGE"], ["neet-ss", "NEET-SS"], ["ini-ss", "INI-SS"], ["usmle-step1", "USMLE Step 1"], ["usmle-step2-ck", "USMLE Step 2 CK"]];
   var DIFFS = [["mix", "Exam mix"], ["easy", "Easy"], ["moderate", "Moderate"], ["hard", "Hard"]];
   var COUNTS = [10, 20, 30, 40];
@@ -67,7 +67,7 @@
   };
   function examLabel(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i][0] === id) return EXAMS[i][1]; return "NEET-PG"; }
   function diffLine(id) { return id === "easy" ? "All easy (direct recall of a core fact)." : id === "moderate" ? "All moderate (one reasoning step)." : id === "hard" ? "All hard (two-step reasoning, close distractors)." : "Mix: about 30% easy, 50% moderate, 20% hard."; }
-  /* promptFor({ exam, subject, topic, n, diff }) -> the text a doctor pastes into ChatGPT or Gemini. */
+  /* promptFor({ exam, subject, topic, n, diff }) -> the text a doctor pastes into ChatGPT, Gemini or Claude. */
   function promptFor(o) {
     o = o || {};
     var exam = EXAMS.some(function (x) { return x[0] === o.exam; }) ? o.exam : "neet-pg", n = Math.max(1, Math.min(40, parseInt(o.n, 10) || 10));
@@ -183,7 +183,7 @@
     if (items.length > MAX_Q) { problems.push("Only the first " + MAX_Q + " questions are used."); items = items.slice(0, MAX_Q); }
     var notes = [];
     if (filler) notes.push(filler + " generic wrong-option line" + (filler === 1 ? " was" : "s were") + " ignored (they said nothing about the option).");
-    if (gapQ) notes.push(gapQ + " question" + (gapQ === 1 ? " has" : "s have") + " no reason for some wrong options. Use Copy the prompt so ChatGPT or Gemini writes one for every wrong option.");
+    if (gapQ) notes.push(gapQ + " question" + (gapQ === 1 ? " has" : "s have") + " no reason for some wrong options. Use Copy the prompt so ChatGPT, Gemini or Claude writes one for every wrong option.");
     return { title: clean(title, 120), items: items, problems: problems, notes: notes, noTopic: !!items.length && noNotes === items.length };
   }
 
@@ -316,13 +316,52 @@
     is = newState(mode === "owner" ? "owner" : "student", host);
     host.push(function () { render(host); });
   }
+  /* Copy inside the tap itself: execCommand on a hidden textarea is synchronous, so the iOS WebView still counts the tap
+     (navigator.clipboard.writeText alone was refused there, owner report 2026-12-07). Then the Clipboard API, then the
+     share sheet, so the prompt always leaves the app. */
+  function execCopy(text) {
+    var D = G.document, a = D.createElement("textarea"), was = D.activeElement, ok = false;
+    a.value = text; a.setAttribute("readonly", ""); a.setAttribute("aria-hidden", "true");
+    a.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";
+    D.body.appendChild(a);
+    try { a.focus({ preventScroll: true }); } catch (e) { a.focus(); }
+    a.select(); try { a.setSelectionRange(0, text.length); } catch (e) {}
+    try { ok = D.execCommand("copy"); } catch (e) { ok = false; }
+    D.body.removeChild(a);
+    try { if (was && was.focus && was !== D.body) was.focus({ preventScroll: true }); } catch (e) {}
+    return ok;
+  }
+  function capShare() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Share && C.Plugins.Share.share ? C.Plugins.Share : null; }
+  function canShare() { return !!(capShare() || (G.navigator && G.navigator.share)); }
+  // The native share sheet (Capacitor Share in the app), else navigator.share. False when neither exists.
+  function shareText(text, what) {
+    var P = capShare(), p = null;
+    try { p = P ? P.share({ text: text, dialogTitle: what }) : G.navigator.share ? G.navigator.share({ text: text }) : null; } catch (e) { p = null; }
+    if (p) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} }
+    if (p && p.then) p.then(null, function () {});
+    return !!p;
+  }
+  // @capacitor/clipboard (native, from the next store build): copy and paste with no WebView rules at all.
+  function capClip() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Clipboard && C.Plugins.Clipboard.write ? C.Plugins.Clipboard : null; }
   function copy(host, text, what) {
-    try { G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, function () { host.toast("Copy did not work. Select the text and copy it."); }); }
-    catch (e) { host.toast("Copy did not work. Select the text and copy it."); }
+    var okHap = function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} };
+    var N = capClip();
+    if (N) return N.write({ string: text }).then(function () { okHap(); host.toast(what + " copied."); }, function () { if (execCopy(text)) { okHap(); host.toast(what + " copied."); } else shareText(text, what); });
+    if (execCopy(text)) { okHap(); return host.toast(what + " copied."); }
+    function share() { if (!shareText(text, what)) host.toast("Copy is blocked on this phone. Use Open ChatGPT."); }
+    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { okHap(); host.toast(what + " copied."); }, share); } catch (e) {}
+    share();
   }
   function subjectNames(host) {
     try { return (host.subjectsOf(/^(neet|ini)-ss$/.test(is.gen.exam) ? "neet-ss" : /^usmle/.test(is.gen.exam) ? "usmle" : "neet-pg") || []).map(function (x) { var n = x && x.name; return String(n && typeof n === "object" ? (n.en || "") : n || x.id || ""); }).filter(Boolean).slice(0, 60); }
     catch (e) { return []; }
+  }
+  // What happens to a saved module beyond this phone (prep-decks.js backup, 500 imported questions a month in the account).
+  function syncLine() {
+    var u = null; try { u = G.SMD_AUTH && G.SMD_AUTH.currentUser; } catch (e) {}
+    if (!u) return "Kept on this phone for good. Sign in to have it on your other phones too.";
+    return "Kept on this phone for good, and synced to your account: your other phones get it from Your decks. The account holds " +
+      "up to 500 imported questions a month; a new import moves the oldest imported modules out of the account, never off a phone.";
   }
   function render(host) {
     var esc = host.esc, p = is.parsed, owner = is.mode === "owner", g = is.gen;
@@ -333,8 +372,8 @@
         (p.problems.length ? '<ul class="pn-mut pn-small">' + p.problems.slice(0, 8).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + (p.problems.length > 8 ? "<li>and " + (p.problems.length - 8) + " more</li>" : "") + "</ul>" : "") + "</section>";
     }
     var subs = subjectNames(host);
-    host.paint(host.bar("Import MCQs", owner ? "Owner: goes to Author review" : "Private module on this phone", "back") + '<div class="pn-body" id="imView">' +
-      '<p class="pn-mut">No MaiK Tokens. PrepNucleus writes the prompt, ChatGPT or Gemini writes the questions and explanations, and you bring the reply back here.</p>' +
+    host.paint(host.bar("Import MCQs", owner ? "Owner: goes to Author review" : "Private module, yours on every phone", "back") + '<div class="pn-body" id="imView">' +
+      '<p class="pn-mut">No MaiK Tokens. PrepNucleus writes the prompt, an AI chat (ChatGPT, Gemini or Claude) writes the questions and explanations, and you bring the reply back here.</p>' +
       '<h2 class="pn-sec">1. Make a prompt</h2>' +
       seg("Exam", "imEL", EXAMS.map(function (x) { return chip("g-imp-exam", x[0], x[1], g.exam === x[0]); }).join("")) +
       '<label class="pc-lbl" for="imSub">Subject</label><input id="imSub" name="subject" class="pc-in" maxlength="80" autocomplete="off" list="imSubList" placeholder="For example Medical Oncology" value="' + esc(g.subject) + '">' +
@@ -343,24 +382,26 @@
       seg("How many questions", "imNL", COUNTS.map(function (n) { return chip("g-imp-n", n, String(n), g.n === n); }).join("")) +
       seg("Difficulty", "imDL", DIFFS.map(function (d) { return chip("g-imp-diff", d[0], d[1], g.diff === d[0]); }).join("")) +
       '<button type="button" class="pn-btn pri" data-act="g-imp-copyg">Copy the prompt</button>' +
-      '<div class="pn-wrap"><button type="button" class="pn-btn" data-act="g-imp-chatgpt">Open ChatGPT</button><button type="button" class="pn-btn" data-act="g-imp-gemini">Open Gemini</button>' +
-      (G.navigator && G.navigator.share ? '<button type="button" class="pn-btn" data-act="g-imp-share">Share</button>' : "") + "</div>" +
-      '<p class="pn-mut pn-small">Paste the prompt into ChatGPT or Gemini and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
+      '<div class="pn-wrap"><button type="button" class="pn-btn" data-act="g-imp-chatgpt">Open ChatGPT</button><button type="button" class="pn-btn" data-act="g-imp-gemini">Open Gemini</button><button type="button" class="pn-btn" data-act="g-imp-claude">Open Claude</button>' +
+      (canShare() ? '<button type="button" class="pn-btn" data-act="g-imp-share">Share</button>' : "") + "</div>" +
+      '<p class="pn-mut pn-small">Paste the prompt into ChatGPT, Gemini or Claude and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
       '<h2 class="pn-sec">2. Bring the reply back</h2>' +
       '<label class="pc-lbl" for="imText">Paste the reply</label><textarea id="imText" name="json" class="pc-in pc-ta" rows="5" placeholder="{ &quot;format&quot;: &quot;' + FORMAT + '&quot; ... }">' + esc(is.text) + "</textarea>" +
-      '<button type="button" class="pn-btn" data-act="g-imp-read"' + (is.busy ? " disabled" : "") + ">Read the pasted reply</button>" +
-      '<button type="button" class="pc-drop" data-act="g-imp-pick"' + (is.busy ? " disabled" : "") + '><span class="pn-ic sm" style="--h:174" aria-hidden="true">' + host.ico("dl") + "</span><span><b>" + (is.src ? esc(is.src) : "Or choose a file") + "</b><small>The .json or .txt file ChatGPT or Gemini gave you, or a PDF in the INI-SS recall layout</small></span></button>" +
+      '<div class="pn-wrap"><button type="button" class="pn-btn pri" data-act="g-imp-paste"' + (is.busy ? " disabled" : "") + ">Paste the reply</button>" +
+      '<button type="button" class="pn-btn" data-act="g-imp-read"' + (is.busy ? " disabled" : "") + ">Read what is in the box</button></div>" +
+      '<button type="button" class="pc-drop" data-act="g-imp-pick"' + (is.busy ? " disabled" : "") + '><span class="pn-ic sm" style="--h:174" aria-hidden="true">' + host.ico("dl") + "</span><span><b>" + (is.src ? esc(is.src) : "Or choose a file") + "</b><small>The .json or .txt file ChatGPT, Gemini or Claude gave you, or a PDF in the INI-SS recall layout</small></span></button>" +
       '<input type="file" id="imFile" accept="application/pdf,.pdf,application/json,.json,.txt,text/plain" hidden aria-hidden="true" tabindex="-1">' +
-      '<p class="pn-mut pn-small">Already have the questions in a PDF? <button type="button" class="pn-link" data-act="g-imp-copyp">Copy the convert prompt</button> and give it to ChatGPT or Gemini with the PDF.</p>' +
+      '<p class="pn-mut pn-small">Already have the questions in a PDF? <button type="button" class="pn-link" data-act="g-imp-copyp">Copy the convert prompt</button> and give it to ChatGPT, Gemini or Claude with the PDF.</p>' +
       (is.busy ? '<section class="pn-panel pc-readp" role="status" aria-live="polite"><span class="pc-spin" aria-hidden="true"></span><p class="pn-load">' + esc(is.busy) + "</p></section>" : "") +
       (is.err ? '<p class="pn-err" role="alert" id="imErr" tabindex="-1">' + esc(is.err) + "</p>" : "") + sum +
       (p && p.items.length && !owner ? '<label class="pc-lbl" for="imTitle">Module name</label><input id="imTitle" name="title" class="pc-in" maxlength="120" autocomplete="off" value="' + esc(is.title || p.title) + '">' +
         '<button type="button" class="pn-btn pri" data-act="g-imp-make"' + (is.busy ? " disabled" : "") + ">Make the module (" + p.items.length + " questions)</button>" : "") +
       (p && p.items.length && owner ? '<button type="button" class="pn-btn pri" data-act="g-imp-add">Add ' + p.items.length + " to the Author review list</button>" : "") +
-      (is.done ? '<section class="pn-panel" role="status"><p><b>' + is.done.n + " questions saved.</b></p><button type=\"button\" class=\"pn-btn pri\" data-act=\"g-open\" data-d=\"" + esc(is.done.id) + '">Open the module</button></section>' : "") +
+      (is.done ? '<section class="pn-panel" role="status"><p><b>' + is.done.n + ' questions saved.</b></p><p class="pn-mut pn-small">' + esc(syncLine()) + '</p><button type="button" class="pn-btn pri" data-act="g-open" data-d="' + esc(is.done.id) + '">Open the module</button></section>' : "") +
       "</div>", is.err ? "#imErr" : null);
     var r = host.root(); if (!r) return;
     ON(r.querySelector("#imText"), "input", function () { is.text = r.querySelector("#imText").value; });
+    ON(r.querySelector("#imText"), "paste", function () { G.setTimeout(function () { var ta = r.querySelector("#imText"); if (ta && ta.value.trim()) takeReply(host, ta.value); }, 0); });
     ON(r.querySelector("#imTitle"), "input", function () { is.title = r.querySelector("#imTitle").value; });
     ON(r.querySelector("#imSub"), "input", function () { is.gen.subject = r.querySelector("#imSub").value; });
     ON(r.querySelector("#imTop"), "input", function () { is.gen.topic = r.querySelector("#imTop").value; });
@@ -424,7 +465,7 @@
       }
       function done() {
         if (!looksLikePdf(lines)) {
-          return fail(host, "This PDF is not laid out like the recall documents (MCQ 1:, Question Stem, Options, Correct Answer). Copy the prompt, give the PDF to ChatGPT or Gemini, and paste the JSON it returns.");
+          return fail(host, "This PDF is not laid out like the recall documents (MCQ 1:, Question Stem, Options, Correct Answer). Copy the prompt, give the PDF to ChatGPT, Gemini or Claude, and paste the JSON it returns.");
         }
         setParsed(host, parsePdfLines(lines, file.name.replace(/\.pdf$/i, "")), file.name);
       }
@@ -445,6 +486,12 @@
     D.putItems(items).then(function () { return D.putDeck(m); }).then(function () {
       D.changed(id); is.busy = ""; is.done = { id: id, n: items.length }; is.parsed = null; is.src = "";
       if (onTop(host)) host.rerender(); host.toast(items.length + " questions saved.");
+      // Say where it ended up once the backup has run (debounced in changed()).
+      if (D.where) G.setTimeout(function () {
+        var w = D.where(id);
+        if (w === "wait") host.toast("Saved on this phone. This month's 500 synced imported questions are used; it syncs next month.");
+        else if (w === "phone") host.toast("Saved on this phone only: over 500 questions is too big for the account.");
+      }, 6000);
     }, function () { fail(host, "The questions could not be saved on this phone."); });
   }
   function addOwner(host) {
@@ -464,9 +511,57 @@
     if (!clean(is.gen.topic) && !clean(is.gen.subject)) { host.toast("Type a subject or a topic first."); return null; }
     return promptFor(is.gen);
   }
+  /* Fix the answer key on your own copy (owner 2026-12-07): ChatGPT, Gemini and Claude get keys wrong. Shown under the
+     explanation of a question from your own deck (prep.js runner); the change is saved on this phone and syncs with
+     the deck backup. keyIt is the question on screen (set on every paint). */
+  var keyIt = null, keyOpen = "";
+  function fixHtml(it, L) {
+    if (!it || !it.deckId || !it.o) return "";
+    keyIt = it;
+    var was = it.a0 != null && it.a0 !== it.a ? '<p class="pn-mut pn-small">You changed the key from ' + L[it.a0] + " to " + L[it.a] + ". The explanation was written for " + L[it.a0] + ".</p>" : "";
+    if (keyOpen !== it.id) return was + '<button type="button" class="pn-link" data-act="g-imp-key">Answer key wrong? Fix it on your copy</button>';
+    return was + '<div class="pn-mtag" role="group" aria-label="Choose the right answer"><span class="pn-mut pn-small">The right answer is</span><div class="pn-wrap">' +
+      it.o.map(function (o, k) { return '<button type="button" class="pn-chip' + (k === it.a ? " on" : "") + '" aria-pressed="' + (k === it.a) + '" data-act="g-imp-keyset" data-v="' + k + '">' + L[k] + "</button>"; }).join("") + "</div></div>";
+  }
+  function setKey(host, k) {
+    var it = keyIt, D = DK(); keyOpen = "";
+    if (!it || !D || !(k >= 0 && k < it.o.length) || k === it.a) return host.rerender();
+    if (it.a0 == null) it.a0 = it.a;
+    it.a = k; host.rerender();
+    D.items(it.deckId).then(function (list) {
+      var rec = (list || []).filter(function (x) { return x.id === it.id; })[0];
+      if (!rec) throw new Error("gone");
+      if (rec.a0 == null) rec.a0 = rec.a;
+      rec.a = k;
+      return D.putItems([rec]).then(function () { return D.getDeck(it.deckId); }).then(function (m) { return m && D.putDeck(m); });
+    }).then(function () { D.changed(it.deckId); host.toast("Answer key changed to " + "ABCDEFGH".charAt(k) + "."); }, function () { host.toast("The change could not be saved on this phone."); });
+  }
+  /* Paste the reply in one tap (owner 2026-12-07): native clipboard, else the Clipboard API (iOS shows its Paste
+     bubble), else the box gets focus. Whatever arrives, by button or by a paste into the box, becomes the module at once. */
+  function takeReply(host, t) {
+    t = String(t || "");
+    if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT, Gemini or Claude first.");
+    var ta = host.root() && host.root().querySelector("#imText");
+    if (ta) ta.value = t;
+    is.text = t; readJson(host);
+    if (is.mode !== "owner" && is.parsed && is.parsed.items.length && !is.err) make(host);
+  }
+  function pasteReply(host) {
+    var N = capClip(), P = null;
+    try { P = N && N.read ? N.read().then(function (r) { return r && r.value; }) : G.navigator.clipboard && G.navigator.clipboard.readText ? G.navigator.clipboard.readText() : null; } catch (e) { P = null; }
+    function manual() {
+      var ta = host.root() && host.root().querySelector("#imText");
+      if (ta) ta.focus();
+      host.toast("Tap the box and choose Paste. The module is made as soon as the reply lands.");
+    }
+    if (!P) return manual();
+    P.then(function (t) { takeReply(host, t); }, manual);
+  }
   function act(a, el, host) {
     if (a === "g-imp") return open(host, "student");
     if (a === "g-imp-owner") return open(host, "owner");
+    if (a === "g-imp-key") { keyOpen = keyIt ? keyIt.id : ""; return host.rerender(); }
+    if (a === "g-imp-keyset") return setKey(host, +(el && el.getAttribute("data-v")));
     if (!is) return;
     var v = el && el.getAttribute("data-v");
     if (a === "g-imp-exam") { is.gen.exam = v; return host.rerender(); }
@@ -475,12 +570,14 @@
     if (a === "g-imp-copyg") { var t0 = readGen(host); return t0 && copy(host, t0, "Prompt"); }
     if (a === "g-imp-chatgpt") { var t1 = readGen(host); if (!t1) return; copy(host, t1, "Prompt"); return openOut(host, "https://chatgpt.com/?q=" + encodeURIComponent(t1)); }
     if (a === "g-imp-gemini") { var t2 = readGen(host); if (!t2) return; copy(host, t2, "Prompt"); return openOut(host, "https://gemini.google.com/app"); }
-    if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; try { return G.navigator.share({ text: t3 }); } catch (e) { return copy(host, t3, "Prompt"); } }
+    if (a === "g-imp-claude") { var t3 = readGen(host); if (!t3) return; copy(host, t3, "Prompt"); return openOut(host, "https://claude.ai/new"); }
+    if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; return shareText(t3, "Prompt") || copy(host, t3, "Prompt"); }
     if (a === "g-imp-copyp") return copy(host, prompt(), "Prompt");
     if (a === "g-imp-read") return readJson(host);
+    if (a === "g-imp-paste") return pasteReply(host);
     if (a === "g-imp-pick") { var f = host.root() && host.root().querySelector("#imFile"); if (f) { f.value = ""; f.click(); } return; }
     if (a === "g-imp-make") return make(host);
     if (a === "g-imp-add") return addOwner(host);
   }
-  G.PREP_IMPORT = { act: act, open: open, _pure: PURE, _state: function () { return is; } };
+  G.PREP_IMPORT = { act: act, open: open, fixHtml: fixHtml, _pure: PURE, _state: function () { return is; } };
 })(typeof window !== "undefined" ? window : this);

@@ -23,6 +23,24 @@ const CAT_TYPE = { approval: "drug_approval", drug: "drug_approval", safety: "sa
 const NOTIF_LABEL = { guideline: "New Guideline", drug_approval: "New Drug Approval", safety_alert: "Safety Alert", trial: "New Trial" };
 const RANK = { critical: 3, high: 2, normal: 1 };
 
+/* Weekly cap (owner 2026-12-04: "1 to 3 a week"). A phone gets at most UPDATES_PUSH_WEEKLY_CAP (default 3, clamped
+ * 1..3) specialty-update banners per IST week (Monday start); later jobs that week skip it. One KV doc per week
+ * (updates:pushcap:<week>, { <token key>: count }), read once and written once per drain, so the cap costs two KV
+ * operations, not one per device. Native only: the product is the iOS and Android app. */
+export function weeklyCap(env) { const n = parseInt(env && env.UPDATES_PUSH_WEEKLY_CAP, 10); return Number.isFinite(n) ? Math.max(1, Math.min(3, n)) : 3; }
+export function istWeek(ms) {
+  const d = new Date((ms || Date.now()) + 330 * 60000), day = (d.getUTCDay() + 6) % 7;   // 0 = Monday
+  const mon = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day));
+  return mon.toISOString().slice(0, 10);
+}
+export function capFilter(counts, cap) {
+  return function (t) {
+    const k = (t && (t.key || t.token)) || ""; if (!k) return false;
+    const n = counts[k] || 0; if (n >= cap) return false;
+    counts[k] = n + 1; return true;
+  };
+}
+
 export function pushLabel(item) { const t = (item && (item.type || CAT_TYPE[item.category])) || ""; return NOTIF_LABEL[t] || "Medical Update"; }
 
 // Title = "<label>: <title>"; body = first line of the summary. Tap target is an IN-APP deep link
@@ -75,16 +93,20 @@ export async function drain(env, deps) {
   const native = deps.native || ((m, o) => sendNativeToAll(env, m, o));
   const web = deps.web || ((o) => sendPushToAll(env, o));
   const log = deps.log || ((l) => repo.addCrawlLog(env, l));
-  const out = [];
+  const out = [], week = istWeek(deps.now), capKey = "updates:pushcap:" + week, cap = weeklyCap(env);
+  let counts = {};
+  try { counts = (await store.get(capKey, "json")) || {}; } catch (e) { counts = {}; }
+  const before = JSON.stringify(counts);
   for (const j of q) {
     const t0 = Date.now();
     let n = { sent: 0, total: 0 }, w = { sent: 0, total: 0 }, err = "";
-    try { if (deps.native || nativePushEnabled(env)) n = (await native(j.msg, { workspace: j.workspace })) || n; else err = "native-push-not-configured"; }
+    try { if (deps.native || nativePushEnabled(env)) n = (await native(j.msg, { workspace: j.workspace, filter: capFilter(counts, cap) })) || n; else err = "native-push-not-configured"; }
     catch (e) { err = "native: " + String((e && e.message) || e).slice(0, 120); }
     try { if (deps.web || pushEnabled(env)) w = (await web({ workspace: j.workspace })) || w; } catch (e) {}
     const detail = `ws=${j.workspace} native=${n.sent}/${n.total} web=${w.sent}/${w.total}` + (j.id ? ` id=${j.id}` : "") + (err ? ` ${err}` : "");
     try { await log({ source_id: "push", status: n.sent || w.sent ? "ok" : "error", detail, duration_ms: Date.now() - t0 }); } catch (e) {}
     out.push({ workspace: j.workspace, native: n, web: w, error: err || undefined });
   }
-  return { ok: true, jobs: q.length, results: out };
+  if (JSON.stringify(counts) !== before) { try { await store.put(capKey, JSON.stringify(counts), { expirationTtl: 60 * 60 * 24 * 9 }); } catch (e) {} }
+  return { ok: true, jobs: q.length, results: out, week, cap };
 }

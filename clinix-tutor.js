@@ -89,6 +89,7 @@
   // MaiK's chip/tier markers are for the doctor UI. CliniX has no chips for them. (icu.js:7267)
   function stripMarkers(text) {
     return String(text || "")
+      .replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "")
       .replace(/@@REFINE:[\s\S]*?@@/gi, "")
       .replace(/@@\s*MORE\s*@@/gi, "\n\n")
       .trim();

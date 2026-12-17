@@ -481,7 +481,7 @@
       "#researchMD .rmd-strobe-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
       "#researchMD .rmd-strobe-field label { font: 500 12.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-strobe-input { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-fill); font-variant-numeric: tabular-nums; }",
-      "#researchMD .rmd-strobe-input:focus-visible, #researchMD .rmd-strobe-export select:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-strobe-input:focus, #researchMD .rmd-strobe-input:focus-visible, #researchMD .rmd-strobe-export select:focus, #researchMD .rmd-strobe-export select:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-strobe-reasons { display: grid; gap: 8px; padding-top: 6px; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-strobe-reasons-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-strobe-reasons-head span { font: 500 12.5px/1.3 var(--rmd-f); color: var(--rmd-mut); }",

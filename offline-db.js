@@ -240,8 +240,8 @@
     generic: ["mankind", "aristo", "intas", "macleods", "micro labs", "emcure", "alembic", "usv", "eris", "glenmark", "blue cross", "franco", "wallace", "medley", "akumentis", "leford", "apex"]
   };
   function composition(name, sort, tier, limit, offset, bq) {
-    var order = sort === "price_asc" ? "(d.mrp IS NULL) ASC, d.mrp ASC, d.brand COLLATE NOCASE ASC"
-              : sort === "price_desc" ? "(d.mrp IS NULL) ASC, d.mrp DESC, d.brand COLLATE NOCASE ASC"
+    var order = sort === "price_asc" ? "(d.mrp IS NULL OR d.mrp = '') ASC, CAST(d.mrp AS REAL) ASC, d.brand COLLATE NOCASE ASC"
+              : sort === "price_desc" ? "(d.mrp IS NULL OR d.mrp = '') ASC, CAST(d.mrp AS REAL) DESC, d.brand COLLATE NOCASE ASC"
               : "d.discontinued ASC, d.brand COLLATE NOCASE ASC";   // relevance (default)
     var where = "d.composition = ?", vals = [name];
     var pats = (tier && TIERS[tier]) ? TIERS[tier] : null;
@@ -369,13 +369,13 @@
   }
   function renderUpgrade() {
     setBody('<div class="odb-card"><span class="odb-badge">PRO</span><div class="odb-t">Offline drug database</div>' +
-      '<div class="odb-p">Download all Indian brands to search instantly, even without internet — ideal for wards with poor signal. This is a StewardMD Pro feature.</div>' +
+      '<div class="odb-p">Download all Indian brands to search instantly, even without internet: ideal for wards with poor signal. This is a StewardMD Pro feature.</div>' +
       '<button class="odb-btn" id="odbUpgrade">Upgrade to Pro</button></div>');
     var b = _root.querySelector("#odbUpgrade"); if (b) b.addEventListener("click", function () { toast("Contact StewardMD to upgrade to Pro."); });
   }
   function renderMsg(t, p) { setBody('<div class="odb-card"><div class="odb-t">' + esc(t) + '</div><div class="odb-p">' + esc(p) + '</div><button class="odb-btn sec" id="odbRetry">Retry</button></div>'); var r = _root.querySelector("#odbRetry"); if (r) r.addEventListener("click", render); }
   function renderOfflineNow() {
-    var extra = _installed ? '<div class="odb-p">Your offline copy (' + fmtN(_rows) + ' drugs) is active — drug search works now.</div>' : '';
+    var extra = _installed ? '<div class="odb-p">Your offline copy (' + fmtN(_rows) + ' drugs) is active: drug search works now.</div>' : '';
     setBody('<div class="odb-card"><div class="odb-t">You\'re offline</div><div class="odb-p">Connect to the internet to download or update the offline database.</div>' + extra + '<button class="odb-btn sec" id="odbRetry">Retry</button></div>');
     var r = _root.querySelector("#odbRetry"); if (r) r.addEventListener("click", render);
   }
@@ -386,7 +386,7 @@
     if (_installed) {
       html += '<span class="odb-badge">INSTALLED</span><div class="odb-t">Offline database ready</div>' +
         '<div class="odb-p">' + fmtN(_rows) + ' drugs on this device' + (upToDate ? ' · up to date' : '') + '. Drug search works offline.</div>';
-      if (updateAvail) html += '<button class="odb-btn" id="odbGet">Update available — download ' + fmtMB(v.bytes_gzipped) + '</button>';
+      if (updateAvail) html += '<button class="odb-btn" id="odbGet">Update available: download ' + fmtMB(v.bytes_gzipped) + '</button>';
       html += '<button class="odb-btn danger" id="odbDel">Delete offline database</button>';
     } else {
       html += '<div class="odb-t">Enable offline database</div>' +
@@ -447,7 +447,7 @@
         return Promise.all([pset(PK.installed, "1"), pset(PK.version, v.version), pset(PK.rows, n), pset(PK.path, _dbPath || "")]);
       })
       .then(function () { _installed = true; _version = v.version; return countRows(); })
-      .then(function (n) { _rows = n; _busy = false; installRouting(); toast("Offline database ready — " + fmtN(n) + " drugs."); render(); })
+      .then(function (n) { _rows = n; _busy = false; installRouting(); toast("Offline database ready: " + fmtN(n) + " drugs."); render(); })
       .catch(function (e) {
         _busy = false;
         var raw = (e && e.message) || "";

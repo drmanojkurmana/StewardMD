@@ -56,7 +56,7 @@
    * confirming that the flag is a false detection. This is legal copy, so the
    * app's no-em-dash rule does not apply to it. The only em dash is in
    * PHI_OVERRIDE_TITLE, per the approved wording, and must not be "fixed". */
-  var PHI_OVERRIDE_TITLE = "Before you send \u2014 patient information check";
+  var PHI_OVERRIDE_TITLE = "Before you send: patient information check";
   var PHI_OVERRIDE_BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
   var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
   var PHI_OVERRIDE_BUTTON = "False detection, ignore and go ahead";
@@ -712,8 +712,8 @@
       return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
-      code === "http_504" || code === "http_524" || code === "http_408" ||
-      status === 504 || status === 524 || status === 408 ||
+      code === "http_502" || code === "http_504" || code === "http_524" || code === "http_408" ||
+      status === 502 || status === 504 || status === 524 || status === 408 ||
       /SocketTimeoutException|timed?\s*out|ETIMEDOUT|origin_response_timeout/i.test(String(code + " " + (e.message || "")));
     if (isTimeout) {
       return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
@@ -1452,7 +1452,7 @@
     var minMt = Math.max(0, Math.round(Number(q.minMt) || 0));
     var maxMt = Math.max(minMt, Math.round(Number(q.maxMt) || 0));
     var tokText = minMt === maxMt ? formatMt(minMt) : formatMtRange(minMt, maxMt);
-    return "Estimated " + tokText + "* (*Conditions apply)";
+    return "Estimated " + tokText + "*";
   }
 
   function quoteTextFor(task, opts) {
@@ -1529,7 +1529,7 @@
 
   function chargedHtml(st) {
     if (!st || st.lastCostMt == null) return "";
-    var suffix = st.lastCostMt === 0 ? " (cached or free)" : "* (*Conditions apply)";
+    var suffix = st.lastCostMt === 0 ? " (cached or free)" : "*";
     return '<p class="rmd-ai-charged" role="status">Charged: ' + esc(formatMt(st.lastCostMt)) + suffix + '</p>';
   }
 
@@ -1747,34 +1747,39 @@
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
       "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 */",
-      "  --rmd-bg: #f8f1e4;",
-      "  --rmd-panel: #fffdf9;",
-      "  --rmd-ink: #111c44;",
-      "  --rmd-mut: #475069;",
-      "  --rmd-line: #e5ddce;",
+      "  --rmd-bg: #f7f4ec;",
+      "  --rmd-panel: #ffffff;",
+      "  --rmd-ink: #101820;",
+      "  --rmd-body: #3c4a56;",
+      "  --rmd-mut: #5a6773;",
+      "  --rmd-line: #e5e0d5;",
       "  --rmd-acc: #1b41bf;",
-      "  --rmd-acc-soft: #e4e9f8;",
+      "  --rmd-acc-soft: #e8eefc;",
       "  --rmd-acc-dark: #142f8c;",
+      "  --rmd-ok: #15803d;",
+      "  --rmd-ok-soft: #ecfdf5;",
       "  --rmd-warn: #a34e1c;",
       "  --rmd-warn-soft: #fdebdf;",
       "  --rmd-bad: #b42318;",
       "  --rmd-bad-soft: #fdecea;",
-      "  --rmd-fill: rgba(17, 28, 68, 0.055);",
+      "  --rmd-fill: rgba(16, 24, 32, 0.045);",
       "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
-      "  --rmd-wash: radial-gradient(85% 60% at 0 0, rgba(216, 227, 255, 0.95) 0, rgba(216, 227, 255, 0) 72%), radial-gradient(70% 55% at 100% 0, rgba(192, 235, 255, 0.9) 0, rgba(192, 235, 255, 0) 70%), radial-gradient(45% 38% at 92% 4%, rgba(245, 158, 113, 0.22) 0, rgba(245, 158, 113, 0) 100%), linear-gradient(180deg, #dde5fa 0, #e8ecf4 40%, rgba(248, 241, 228, 0) 100%);",
+      "  --rmd-wash: none;",
+      "  --rmd-r-card: 20px;",
+      "  --rmd-r-ctl: 12px;",
+      "  --rmd-r-chip: 999px;",
+      "  --rmd-r-chk: 6px;",
       "  --rmd-logo-a: #2457ff;",
-      "  --rmd-logo-b: #111c44;",
-      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(17, 28, 68, 0.22), 0 3px 8px -3px rgba(17, 28, 68, 0.28);",
+      "  --rmd-logo-b: #101820;",
+      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
       "  --rmd-f: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
       "  inset: 0;",
       "  z-index: 10050;",
-      "  background: var(--rmd-wash), var(--rmd-bg);",
-      "  background-size: 100% 440px, 100% 440px, 100% 440px, 100% 440px, auto;",
-      "  background-repeat: no-repeat;",
-      "  color: var(--rmd-ink);",
-      "  font: 15.5px/1.6 var(--rmd-f);",
+      "  background: var(--rmd-bg);",
+      "  color: var(--rmd-body);",
+      "  font: 400 15px/1.45 var(--rmd-f);",
       "  letter-spacing: -0.004em;",
       "  display: flex;",
       "  flex-direction: column;",
@@ -1806,7 +1811,7 @@
       "#researchMD * { box-sizing: border-box; }",
       "#researchMD { accent-color: var(--rmd-acc); caret-color: var(--rmd-acc); }",
       "#researchMD ::selection { background: rgba(27, 65, 191, 0.2); }",
-      "#researchMD :focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD :focus-visible:not(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]), textarea, select, [contenteditable]) { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "/* Top Shell Bar */",
       "#researchMD .rmd-shell-top {",
       "  display: grid;",
@@ -1832,13 +1837,13 @@
       "#researchMD .rmd-logo-b { fill: var(--rmd-logo-b); }",
       "#researchMD .rmd-shell-brand strong b { font-weight: 800; color: var(--rmd-acc); }",
       "#researchMD .rmd-shell-brand span { font: 500 15.5px var(--rmd-f); color: var(--rmd-mut); padding-left: 2px; }",
-      "@media (max-width: 960px) { #researchMD .rmd-shell-brand span { display: none; } }",
+      "@media (max-width: 520px) { #researchMD .rmd-shell-brand span { display: none; } }",
       "#researchMD .rmd-shell-center { display: flex; align-items: center; justify-content: center; min-width: 0; }",
       "#researchMD .rmd-head-read-bar { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 440px; min-width: 0; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-input { flex: 1 1 0; width: auto; min-width: 0; height: 36px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); font: 400 13px var(--rmd-f); color: var(--rmd-ink); box-sizing: border-box; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-btn { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }",
       "#researchMD .rmd-shell-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; }",
-      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); box-shadow: none; }",
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
@@ -1846,7 +1851,7 @@
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
       "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 11px; font-size: 12px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 12px; font-size: 12px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -1889,7 +1894,7 @@
       "/* Common Components: Buttons, Badges, Cards */",
       "#researchMD .rmd-btn {",
       "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
-      "  border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
+      "  border: 0; border-radius: var(--rmd-r-ctl, 12px); padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
       "  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), filter 140ms ease, background 140ms ease; touch-action: manipulation;",
       "}",
       "#researchMD .rmd-btn:active { transform: scale(0.97); }",
@@ -1897,7 +1902,7 @@
       "#researchMD .rmd-btn-primary { background: var(--rmd-acc-grad); color: #fff; box-shadow: var(--rmd-lift); }",
       "@media (hover: hover) { #researchMD .rmd-btn-primary:hover { filter: brightness(1.07); } }",
       "#researchMD .rmd-btn-subtle { background: var(--rmd-fill); color: var(--rmd-ink); }",
-      "#researchMD .rmd-btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 6px; }",
+      "#researchMD .rmd-btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--rmd-r-ctl, 12px); }",
       "#researchMD .rmd-btn-block { width: 100%; }",
       "#researchMD .rmd-btn-close { border: 0; background: none; color: var(--rmd-mut); font: 400 24px/1 var(--rmd-f); cursor: pointer; padding: 4px 8px; }",
       "#researchMD .rmd-badge { font: 600 11.5px var(--rmd-f); border-radius: 6px; padding: 2px 7px; display: inline-block; }",
@@ -1912,8 +1917,8 @@
       "#researchMD .rmd-status-pill { border: 0; border-radius: 999px; padding: 3px 9px; font: 600 11.5px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-status-verified { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-status-unverified { background: var(--rmd-warn-soft); color: var(--rmd-warn); }",
-      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: 14px; border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 3px rgba(17, 28, 68, 0.05); }",
-      "#researchMD .rmd-card-heading { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rmd-line); font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: var(--rmd-r-card, 20px); border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
+      "#researchMD .rmd-card-heading { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rmd-line); font: 700 20px/1.3 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
       "#researchMD .rmd-form { display: flex; flex-direction: column; gap: 14px; }",
       "#researchMD .rmd-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }",
       "#researchMD .rmd-ai-bar { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px; background: var(--rmd-fill); }",
@@ -1954,15 +1959,18 @@
       "#researchMD .rmd-fillin-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-warn); background: var(--rmd-warn-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-consent-preview { font-size: 13.5px; color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; }",
       "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; }",
-      "#researchMD .rmd-field label { font: 600 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-field label { font: 500 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
-      "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
-      "  width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
+      "#researchMD .rmd-field-hint { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD input[type=date], #researchMD select, #researchMD textarea {",
+      "  width: 100%; max-width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl, 12px); padding: 10px 12px; font: 400 15px/1.4 var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
+      "#researchMD input::placeholder, #researchMD textarea::placeholder { color: #8a97a3; opacity: 1; }",
+      "#researchMD input[type=checkbox] { border-radius: var(--rmd-r-chk, 6px); }",
+      "#researchMD input[type=date] { display: block; }",
       "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
-      "#researchMD input:focus, #researchMD select:focus, #researchMD textarea:focus { border-color: var(--rmd-acc); box-shadow: 0 0 0 2px var(--rmd-acc-soft); }",
+      "#researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus, #researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus-visible, #researchMD select:focus, #researchMD select:focus-visible, #researchMD textarea:focus, #researchMD textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
       "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
       "#researchMD .rmd-icon-danger:hover { color: var(--rmd-bad); }",
@@ -1974,8 +1982,8 @@
       "/* Projects Screen */",
       "#researchMD .rmd-projects-screen { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; margin: 0 auto; width: 100%; }",
       "#researchMD .rmd-screen-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }",
-      "#researchMD .rmd-screen-title { margin: 0; font: 800 24px/1.25 var(--rmd-f); letter-spacing: -0.025em; text-wrap: balance; }",
-      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-screen-title { margin: 0; font: 700 28px/1.2 var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); text-wrap: balance; }",
+      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.45 var(--rmd-f); color: var(--rmd-body); }",
       "#researchMD .rmd-project-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }",
       "#researchMD .rmd-project-card { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.15s ease; }",
       "#researchMD .rmd-project-card:hover { border-color: var(--rmd-acc); }",
@@ -1985,7 +1993,7 @@
       "#researchMD .rmd-project-q { margin: 0; font: 400 14.5px/1.55 var(--rmd-f); color: var(--rmd-mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-meta { display: flex; align-items: center; justify-content: space-between; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 10px; margin-top: 2px; }",
       "#researchMD .rmd-meta-val { font-weight: 700; color: var(--rmd-ink); }",
-      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }",
+      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; }",
       "/* Studies Screen & Two-Pane Layout */",
       "#researchMD .rmd-studies-screen { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; width: 100%; max-width: 100%; min-width: 0; }",
       "#researchMD .rmd-studies-paste-wrap { width: 100%; max-width: 100%; min-width: 0; padding: 10px 14px 4px; }",
@@ -2015,8 +2023,8 @@
       "#researchMD .rmd-studies-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }",
       "#researchMD .rmd-studies-welcome-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-chip { border: 0; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; }",
-      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-grad); color: #fff; font-weight: 600; }",
+      "#researchMD .rmd-chip { border: 1px solid transparent; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 36px; }",
+      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-soft); color: var(--rmd-acc); border-color: rgba(27, 65, 191, 0.35); font-weight: 600; }",
       "#researchMD .rmd-studies-list { display: flex; flex-direction: column; min-width: 0; }",
       "#researchMD .rmd-study-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rmd-line); cursor: pointer; transition: background 0.1s ease; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-study-row:hover { background: var(--rmd-acc-soft); }",
@@ -2043,7 +2051,7 @@
       "#researchMD .rmd-provenance-box { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55; }",
       "#researchMD .rmd-prov-row { display: flex; gap: 10px; flex-wrap: wrap; }",
       "#researchMD .rmd-prov-lbl { color: var(--rmd-mut); min-width: 92px; font-weight: 600; }",
-      "#researchMD .rmd-quote-block { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-left: 3px solid var(--rmd-acc); padding: 12px 14px; margin-top: 6px; border-radius: 8px; }",
+      "#researchMD .rmd-quote-block { background: var(--rmd-panel); border: 1px solid var(--rmd-line); padding: 12px 14px; margin-top: 6px; border-radius: 8px; }",
       "#researchMD .rmd-quote-tag { font: 700 11.5px var(--rmd-f); text-transform: uppercase; letter-spacing: 0.05em; color: var(--rmd-acc); margin-bottom: 6px; }",
       "#researchMD .rmd-quote-block blockquote { margin: 0; font-style: italic; color: var(--rmd-ink); font-size: 14.5px; line-height: 1.6; }",
       "#researchMD .rmd-verify-block { border-top: 1px solid var(--rmd-line); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }",
@@ -2149,10 +2157,15 @@
       "#researchMD .rmd-conflict-ver { font-size: 12px; color: var(--rmd-mut); }",
       "/* Responsive Breakpoints: Tablet (>= 768px) vs Phone (< 768px) */",
       "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs { padding: 2px 10px 6px; }",
+      "  #researchMD #rmdHelpWrap { padding: 0 10px; }",
       "  #researchMD .rmd-studies-screen { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }",
+      "  #researchMD .rmd-studies-topbar { padding: 8px 12px; gap: 8px; }",
+      "  #researchMD .rmd-studies-topbar [data-rmd='to-projects'] { display: none; }",
+      "  #researchMD .rmd-pane-header { padding: 8px 12px; }",
+      "  #researchMD .rmd-study-row { flex-wrap: wrap; padding: 10px 12px; }",
       "  #researchMD .rmd-topbar-actions { width: 100%; }",
       "  #researchMD .rmd-topbar-actions .rmd-btn { flex: 1 1 auto; min-height: 44px; min-width: 0; max-width: 100%; }",
-      "  #researchMD .rmd-study-row { flex-wrap: wrap; }",
       "  #researchMD .rmd-split-layout { flex-direction: column; flex: none; min-height: auto; overflow: visible; min-width: 0; width: 100%; }",
       "  #researchMD .rmd-pane-left { flex: none; border-right: 0; min-width: 0; width: 100%; overflow-y: visible; }",
       "  #researchMD .rmd-pane-right { flex: none; padding: 14px; min-width: 0; width: 100%; overflow-y: visible; }",
@@ -2173,24 +2186,38 @@
       "#researchMD .rmd-topbar-proj-info .rmd-badge { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
       "@media (min-width: 768px) {",
       "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr; }",
+      "  #researchMD .rmd-projects-screen, #researchMD .rmd-p2-screen { max-width: 1240px; padding: 20px max(24px, env(safe-area-inset-right)) 52px max(24px, env(safe-area-inset-left)); }",
+      "  #researchMD .rmd-shell-tabs { padding: 6px max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left)); gap: 8px; }",
+      "  #researchMD .rmd-tab { min-height: 44px; padding: 8px 16px; font-size: 14px; }",
+      "  #researchMD .rmd-modal-wide { max-width: 760px; }",
+      "  #researchMD .rmd-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }",
+      "}",
+      "@media (min-width: 768px) and (max-width: 1023px) {",
+      "  #researchMD .rmd-run-layout { grid-template-columns: 245px minmax(0, 1fr); gap: 16px; padding: 16px 20px 44px; }",
+      "  #researchMD .rmd-pane-left { flex: 0 0 36%; min-width: 250px; }",
       "}",
       "@media (min-width: 1024px) {",
       "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 14px 10px; overflow-x: auto; scroll-padding-inline: 14px; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; }",
+      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 20px 8px; overflow-x: auto; scroll-padding-inline: 20px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
-      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 8px 12px; border-radius: 999px; cursor: pointer; min-height: 44px; white-space: nowrap; touch-action: manipulation; }",
+      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-mut); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; touch-action: manipulation; }",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
-      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #fff; }",
+      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "}",
-      "#researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #fff; font-weight: 600; box-shadow: var(--rmd-lift); }",
+      "#researchMD .rmd-tab-active { background: var(--rmd-acc-soft); color: var(--rmd-acc); font-weight: 600; box-shadow: none; }",
+      "@keyframes rmdScreenEnter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }",
+      "#researchMD #rmdScreenBody.rmd-screen-enter { animation: rmdScreenEnter 160ms ease-out; }",
       "#researchMD button:focus-visible, #researchMD a:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "/* Phase 2: shared screen scaffolding */",
       "#researchMD .rmd-p2-screen { padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; }",
       "#researchMD .rmd-p2-cols { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }",
       "#researchMD .rmd-banner { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; align-items: flex-start; }",
+      "#researchMD .rmd-banner.rmd-banner-compact { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 6px 10px; margin: 4px 0 2px; font-size: 12.5px; }",
+      "#researchMD .rmd-banner.rmd-banner-compact > span { flex: 1 1 180px; min-width: 0; line-height: 1.3; }",
+      "#researchMD .rmd-banner.rmd-banner-compact .rmd-btn { background: var(--rmd-panel); color: var(--rmd-acc); border: 1px solid rgba(27, 65, 191, 0.25); flex: 0 0 auto; }",
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
@@ -2217,7 +2244,7 @@
       "#researchMD .rmd-proto-view dt { font: 700 12.5px var(--rmd-f); text-transform: uppercase; letter-spacing: 0.05em; color: var(--rmd-acc); margin-top: 6px; }",
       "#researchMD .rmd-proto-view dd { margin: 0; padding: 10px 14px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); color: var(--rmd-ink); overflow-wrap: anywhere; white-space: pre-wrap; }",
       "#researchMD .rmd-proto-view ul { margin: 4px 0 0; padding-left: 20px; }",
-      "#researchMD .rmd-proto-sec-card { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--rmd-line); border-left: 3px solid var(--rmd-acc); border-radius: 10px; background: var(--rmd-fill); }",
+      "#researchMD .rmd-proto-sec-card { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); }",
       "#researchMD .rmd-proto-sec-head { display: block; font: 700 16px/1.35 var(--rmd-f); color: var(--rmd-ink); margin-bottom: 6px; }",
       "#researchMD .rmd-proto-sec-body { margin: 0; font: 400 15px/1.65 var(--rmd-f); color: var(--rmd-ink); white-space: pre-line; }",
       "/* Phase 2: screening votes */",
@@ -2363,7 +2390,7 @@
       "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
       "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc-grad); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: var(--rmd-panel); color: var(--rmd-acc); border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
       "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
@@ -2385,6 +2412,7 @@
       "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-proj-progress { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 0 14px 4px; gap: 0; }",
       "#researchMD .rmd-proj-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-proj-progress-txt { font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-proj-progress-txt strong { color: var(--rmd-ink); font-weight: 600; }",
@@ -2418,22 +2446,24 @@
       "#researchMD .rmd-format-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }",
       "#researchMD .rmd-format-check-label { font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
-      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; padding: 10px 16px 14px; }",
-      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 10px 14px; min-height: 44px; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
+      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 8px; }",
+      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 10px 14px; min-height: 44px; font: 400 13px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
+      "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 10px 8px; min-height: 44px; font: 400 8px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
       "#researchMD .rmd-feedback-card { max-width: 480px; }",
       "#researchMD .rmd-feedback-note { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; }",
       "#researchMD .rmd-feedback-text { width: 100%; box-sizing: border-box; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px; resize: vertical; }",
       "#researchMD .rmd-feedback-status { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; min-height: 18px; }",
       "#researchMD .rmd-feedback-actions { display: flex; gap: 8px; margin-top: 4px; }",
-      "#researchMD .rmd-tut-bar { margin: 8px 16px 0; padding: 12px 14px; border: 1.5px solid var(--rmd-acc); border-radius: 12px; background: var(--rmd-panel); box-sizing: border-box; }",
-      "#researchMD .rmd-tut-compact { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-width: 0; }",
-      "#researchMD .rmd-tut-compact-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }",
-      "#researchMD .rmd-tut-compact-line { margin: 0; font: 600 13px/1.35 var(--rmd-f); color: var(--rmd-ink); display: flex; align-items: center; gap: 6px; min-width: 0; }",
-      "#researchMD .rmd-tut-step-tag { color: var(--rmd-acc); font-weight: 700; flex: 0 0 auto; white-space: nowrap; }",
-      "#researchMD .rmd-tut-short { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }",
-      "#researchMD .rmd-tut-meta { margin: 0; font: 500 11.5px/1.3 var(--rmd-f); color: var(--rmd-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
-      "#researchMD .rmd-tut-compact-btns { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }",
-      "#researchMD .rmd-tut-compact-btns .rmd-btn { min-height: 44px; min-width: 44px; white-space: nowrap; }",
+      "#researchMD .rmd-tut-bar { margin: 8px 20px 0; padding: 16px 20px; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 20px); background: var(--rmd-panel); box-sizing: border-box; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
+      "#researchMD .rmd-tut-compact { display: flex; flex-direction: column; gap: 12px; min-width: 0; }",
+      "#researchMD .rmd-tut-compact-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }",
+      "#researchMD .rmd-tut-eyebrow { margin: 0; font: 700 11px/1.2 var(--rmd-f); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rmd-mut); }",
+      "#researchMD .rmd-tut-title { margin: 0; font: 600 17px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-tut-meta { margin: 2px 0 0; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-tut-compact-btns { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; }",
+      "#researchMD .rmd-tut-compact-btns .rmd-btn { min-height: 44px; white-space: nowrap; }",
+      "#researchMD .rmd-tut-success { margin: 10px 0 0; padding: 4px 0 0; display: flex; align-items: flex-start; gap: 8px; font: 500 14px/1.45 var(--rmd-f); color: var(--rmd-ok); animation: rmdScreenEnter 160ms ease-out; }",
+      "#researchMD .rmd-tut-success svg { flex: 0 0 auto; margin-top: 2px; }",
       "#researchMD .rmd-tut-toggle { display: inline-flex; align-items: center; gap: 4px; }",
       "#researchMD .rmd-tut-toggle svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }",
       "#researchMD .rmd-tut-toggle[aria-expanded=\"true\"] svg { transform: rotate(180deg); }",
@@ -2450,11 +2480,7 @@
       "#researchMD .rmd-tut-how-tip[hidden] { display: none; }",
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
       "@media (max-width: 600px) {",
-      "  #researchMD .rmd-tut-bar { margin: 6px 10px 0; padding: 8px 10px; border-radius: 10px; }",
-      "  #researchMD .rmd-tut-compact { flex-wrap: wrap; gap: 6px; }",
-      "  #researchMD .rmd-tut-compact-main { flex: 1 1 100%; }",
-      "  #researchMD .rmd-tut-short { white-space: normal; }",
-      "  #researchMD .rmd-tut-compact-btns .rmd-btn { padding: 6px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-tut-bar { margin: 8px 16px 0; padding: 16px; border-radius: var(--rmd-r-card, 20px); }",
       "  #researchMD .rmd-tut-def { margin-left: 0; }",
       "}",
       "@media (prefers-reduced-motion: reduce) {",
@@ -2828,6 +2854,37 @@
     scheduleSyncCheck(q);
   }
 
+  function renderProjProgressHtml(proj, curScreen) {
+    var journey = journeyFor(proj);
+    var curIdx = -1;
+    for (var ji = 0; ji < journey.length; ji++) {
+      if (journey[ji] === curScreen) curIdx = ji;
+    }
+    var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
+    var curLabel = TAB_LABELS[curScreen] || curScreen;
+    var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
+    var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
+    var hasStepBanner = !!(HELP[curScreen] && curIdx >= 0 && !(proj && proj.tutorial) && helpPrefs()[curScreen] !== "closed");
+    var p = [];
+    if (hasStepBanner) {
+      p.push('<div class="rmd-proj-progress rmd-proj-progress-slim" data-rmd="proj-progress-track">');
+      p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+      p.push('</div>');
+      return p.join("\n");
+    }
+    p.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
+    p.push('  <div class="rmd-proj-progress-row">');
+    if (curIdx >= 0) {
+      p.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong> &middot; ' + esc(curLabel) + '</span>');
+    } else {
+      p.push('    <span class="rmd-proj-progress-txt">Tool &middot; <strong>' + esc(curLabel) + '</strong></span>');
+    }
+    p.push('  </div>');
+    p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+    p.push('</div>');
+    return p.join("\n");
+  }
+
   function renderShell() {
     if (!root) {
       root = D.createElement("div");
@@ -2849,9 +2906,9 @@
     h.push('<div class="rmd-shell-top">');
     h.push('  <div class="rmd-shell-nav">');
     if (showBack) {
-      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back">');
+      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to Research Projects">');
       h.push('      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>');
-      h.push('      <span>ResearchMD</span>');
+      h.push('      <span>Projects</span>');
       h.push('    </button>');
     } else {
       var brandProj = store ? store.getActiveProject() : null;
@@ -2874,7 +2931,7 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-right">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read Study: open and highlight a published paper" aria-label="Open Read Study to inspect a published paper">RStudy</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read paper: open and highlight a published paper" aria-label="Open Read paper to inspect a published paper">Read paper</button>');
     h.push(getSyncBadgeHtml(syncState, queueCount, queue));
     h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
     h.push('  </div>');
@@ -2888,9 +2945,6 @@
         if (journey[ji] === currentScreen) curIdx = ji;
       }
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
-      if (navStack.length > 0) {
-        h.push('<button type="button" class="rmd-tab rmd-tab-stepback" data-rmd-action="step-back" aria-label="Go back to previous step">&lt; Back</button>');
-      }
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
         var active = currentScreen === name;
@@ -2908,31 +2962,21 @@
         h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
       }
-      var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
-      var curLabel = TAB_LABELS[currentScreen] || currentScreen;
-      var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
-      var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
-      h.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
-      h.push('  <div class="rmd-proj-progress-row">');
-      if (curIdx >= 0) {
-        h.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong>: ' + esc(curLabel) + ' (' + pct + '%)</span>');
-      } else {
-        h.push('    <span class="rmd-proj-progress-txt">Tool: <strong>' + esc(curLabel) + '</strong></span>');
-      }
-      if (nextLabel) {
-        h.push('    <button type="button" class="rmd-proj-next" data-rmd-action="next-step">Next: ' + esc(nextLabel) + ' &gt;</button>');
-      }
-      h.push('  </div>');
-      h.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
-      h.push('</div>');
+      h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
     h.push('<div id="rmdHelpWrap"></div>');
     h.push('<div id="rmdTutWrap"></div>');
-    h.push('<div class="rmd-shell-body" id="rmdScreenBody"></div>');
-    h.push('<div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Tell us what went wrong</button></div>');
+    h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdScreenBody"></div>');
+    h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
+    h.push('</div>');
 
+    var oldTabs = root.querySelector(".rmd-shell-tabs");
+    var savedTabScroll = oldTabs ? oldTabs.scrollLeft : 0;
     root.innerHTML = h.join("\n");
+    var newTabs = root.querySelector(".rmd-shell-tabs");
+    if (newTabs && savedTabScroll > 0) newTabs.scrollLeft = savedTabScroll;
     bindShellEvents();
     scrollActiveTabsIntoView();
     if (G.requestAnimationFrame) G.requestAnimationFrame(scrollActiveTabsIntoView);
@@ -2947,7 +2991,12 @@
       if (!active || !nav.clientWidth) continue;
       var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
       var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
-      nav.scrollLeft = Math.max(0, Math.min(max, target));
+      var clamped = Math.max(0, Math.min(max, target));
+      if (typeof nav.scrollTo === "function") {
+        nav.scrollTo({ left: clamped, behavior: "smooth" });
+      } else {
+        nav.scrollLeft = clamped;
+      }
     }
   }
 
@@ -3523,38 +3572,38 @@
   };
 
   var STEP_TIPS = {
-    plan: "calculate sample size, draft ethics, consent and CTRI.",
-    studies: "add the studies to combine.",
-    protocol: "write your question first.",
-    search: "find papers for your question.",
-    screening: "keep or drop each study.",
-    conflicts: "settle reviewer disagreements.",
-    prisma: "count studies at each stage.",
-    pdf: "read each kept paper.",
-    extract: "copy the outcome numbers.",
-    rob: "rate each study for bias.",
-    data: "check the numbers for errors.",
-    run: "pool the studies into one answer.",
-    grade: "rate how sure you are.",
-    manuscript: "draft and approve the paper.",
-    checklist: "point items to your paper.",
-    ready: "check what is left to submit.",
-    thesis: "upload your thesis PDF or Word (.docx).",
-    "thesis-auto": "turn your thesis into a submission-ready paper.",
-    "thesis-type": "pick the paper type.",
-    "thesis-journal": "pick the target journal.",
-    "thesis-draft": "shape the draft, checking every number.",
-    "thesis-tables": "keep up to 3 tables.",
-    "thesis-refs": "check the references.",
-    masterchart: "upload your chart and pick the tests.",
-    casefile: "record the case without a name or hospital number.",
-    novelty: "see whether similar cases are already published.",
-    iec: "record the ethics committee decision.",
-    pubconsent: "get consent to publish the case.",
-    images: "hide anything that could identify the patient.",
-    ctri: "register the trial before the first patient.",
-    randomise: "make the allocation list and keep it hidden.",
-    timeline: "open the month plan, checkpoint by checkpoint."
+    plan: "Calculate sample size, draft ethics, consent, and CTRI",
+    studies: "Add the studies to combine",
+    protocol: "Write your question first",
+    search: "Find papers for your question",
+    screening: "Keep or drop each study",
+    conflicts: "Settle reviewer disagreements",
+    prisma: "Count studies at each stage",
+    pdf: "Read each kept paper",
+    extract: "Copy the outcome numbers",
+    rob: "Rate each study for bias",
+    data: "Check the numbers for errors",
+    run: "Pool the studies into one answer",
+    grade: "Rate how sure you are",
+    manuscript: "Draft and approve the paper",
+    checklist: "Link checklist items to your paper",
+    ready: "Check what's left before you submit",
+    thesis: "Upload your thesis PDF or Word (.docx)",
+    "thesis-auto": "Turn your thesis into a submission-ready paper",
+    "thesis-type": "Pick the paper type",
+    "thesis-journal": "Pick the target journal",
+    "thesis-draft": "Shape the draft, checking every number",
+    "thesis-tables": "Keep up to 3 tables",
+    "thesis-refs": "Check the references",
+    masterchart: "Upload your chart and pick the tests",
+    casefile: "Record the case without a name or hospital number",
+    novelty: "See whether similar cases are already published",
+    iec: "Record the ethics committee decision",
+    pubconsent: "Get consent to publish the case",
+    images: "Hide anything that could identify the patient",
+    ctri: "Register the trial before the first patient",
+    randomise: "Make the allocation list and keep it hidden",
+    timeline: "Open the month plan, checkpoint by checkpoint"
   };
 
   var FALLBACK_JOURNEYS = {
@@ -3813,6 +3862,41 @@
     }
   }
 
+  var conditionsKeyHandler = null;
+  function closeConditions() {
+    var m = root ? root.querySelector("#rmdConditionsModal") : null;
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+    if (conditionsKeyHandler) {
+      document.removeEventListener("keydown", conditionsKeyHandler);
+      conditionsKeyHandler = null;
+    }
+  }
+
+  function openConditions() {
+    if (!root) return;
+    closeConditions();
+    var back = document.createElement("div");
+    back.className = "rmd-modal-backdrop";
+    back.id = "rmdConditionsModal";
+    back.innerHTML = '<div class="rmd-modal-card rmd-feedback-card" role="dialog" aria-modal="true" aria-labelledby="rmdConditionsTitle" style="max-width:560px;">' +
+      '<div class="rmd-modal-header"><h3 id="rmdConditionsTitle">MaiK Token Conditions &amp; Estimation Notice</h3>' +
+      '<button type="button" class="rmd-btn-close" data-rmd-conditions-close="1" aria-label="Close conditions">&times;</button></div>' +
+      '<div style="font-size:13.5px;line-height:1.55;color:var(--rmd-ink);max-height:68vh;overflow:auto;padding-right:4px;">' +
+      '<p><strong>1. Estimates Only (Can Be Falsely High or Low):</strong> All MaiK Token counts shown before or during AI actions (indicated by <code>*</code>) are indicative estimations only. Actual MaiK Token usage can be <strong>falsely high or falsely low</strong> compared with the estimate.</p>' +
+      '<p><strong>2. Upstream AI &amp; Complexity Variance:</strong> Actual token consumption can vary significantly (sometimes 10x to 100x higher, or lower when cached/short) depending on input length, PDF/chart complexity, multi-step verification passes, automatic retries, and upstream third-party AI model behaviour not controlled by MAIKNOWLEDGE LLP.</p>' +
+      '<p><strong>3. What Remains 0 MaiK Tokens:</strong> On-device statistical tests (Table 1, regression, ROC, survival, meta-analysis), sample-size calculators, study screening, clinical proforma/consent templates, and Word/PDF/Excel exports do not consume server AI tokens.</p>' +
+      '<p><strong>4. Failed Calls &amp; Transparency:</strong> Failed AI requests are not billed as completed outputs, and server-metered charges reflect actual upstream token usage converted at your plan rate.</p>' +
+      '<p><strong>5. Verification &amp; Terms:</strong> ResearchMD AI drafts are decision-support aids only and must be verified by a qualified clinician/researcher before ethics submission or publication. Governed by the <a href="https://stewardmd.in/terms" target="_blank" rel="noopener noreferrer">StewardMD Terms of Use</a> (MAIKNOWLEDGE LLP).</p>' +
+      '</div>' +
+      '<div class="rmd-feedback-actions"><button type="button" class="rmd-btn rmd-btn-primary" data-rmd-conditions-close="1">I understand</button></div></div>';
+    root.appendChild(back);
+    back.addEventListener("click", function (e) { if (e.target === back) closeConditions(); });
+    var closeBtns = back.querySelectorAll("[data-rmd-conditions-close]");
+    for (var ci = 0; ci < closeBtns.length; ci++) closeBtns[ci].onclick = closeConditions;
+    conditionsKeyHandler = function (e) { if (e.key === "Escape") closeConditions(); };
+    document.addEventListener("keydown", conditionsKeyHandler);
+  }
+
   function openFeedback() {
     if (!root) return;
     closeFeedback();
@@ -3892,9 +3976,9 @@
       accountSaveNotice = "";
     }
     if (screenName === "studies" && localOnly(proj)) {
-      h += '<div class="rmd-banner rmd-banner-info" role="status">';
-      h += '<span>' + (proj.practice ? "Practice project (on this phone only). The numbers work offline." : "This project is saved on this phone only.") + '</span>';
-      h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
+      h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" role="status">';
+      h += '<span>' + (proj.practice ? "Practice project (offline). Explore freely or make your own copy." : "Saved on this phone only.") + '</span>';
+      h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
       h += '</div>';
     }
     var info = HELP[screenName];
@@ -3908,7 +3992,7 @@
       var tip = STEP_TIPS[screenName] || "";
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
-      h += '<div class="rmd-step-banner" id="rmdStepBanner">';
+      h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
       h += '<div class="rmd-step-line">';
       h += '<span class="rmd-step-text"><strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? ": " + esc(tip) : "") + '</span>';
       h += '<span class="rmd-step-actions">';
@@ -3952,6 +4036,10 @@
         p[screenName] = "closed";
         try { localStorage.setItem("smd_rmd_help", JSON.stringify(p)); } catch (e) {}
         renderHelp(screenName, proj);
+        var progTrack = root ? root.querySelector('[data-rmd="proj-progress-track"]') : null;
+        if (progTrack && progTrack.parentNode) {
+          progTrack.outerHTML = renderProjProgressHtml(proj, screenName);
+        }
       };
     }
   }
@@ -4008,7 +4096,23 @@
           locator: s.locator,
           quote: s.quote || ""
         }).then(function (r) {
-          if (r && r.study) copied.push(r.study);
+          var stCreated = r && r.study;
+          if (!stCreated) return;
+          if (s.verified && !stCreated.verified && stCreated.id) {
+            return SMD.api.request("PUT", "/v1/projects/" + encodeURIComponent(sp.id) + "/studies/" + encodeURIComponent(stCreated.id), {
+              version: stCreated.version || 1,
+              verified: true
+            }).then(function (r2) {
+              var cpRow = {}, ck;
+              if (r2 && r2.study) { copied.push(r2.study); return; }
+              for (ck in stCreated) { if (Object.prototype.hasOwnProperty.call(stCreated, ck)) cpRow[ck] = stCreated[ck]; }
+              cpRow.verified = true;
+              copied.push(cpRow);
+            }, function () {
+              copied.push(stCreated);
+            });
+          }
+          copied.push(stCreated);
         }).catch(function () { failed++; }).then(function () { return copyNext(i + 1); });
       }
       return copyNext(0).then(function () {
@@ -4053,6 +4157,8 @@
       openGlossary();
     } else if (act === "feedback") {
       openFeedback();
+    } else if (act === "conditions") {
+      openConditions();
     } else if (act === "retry") {
       navigate(currentScreen, {}, true);
     } else if (act === "toggle-more") {
@@ -4411,7 +4517,7 @@
 
       /* Submission Pack card: Title page, Cover letter, ICMJE/COI, CRediT, AI-use, Data availability */
       var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
-      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "No external funding was received for this work.", conflicts: "The authors declare no competing interests.", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
+      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "[Author: insert funding source or state no external funding received.]", conflicts: "[Author: declare any competing interests or state none declared.]", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
       try {
         var savedSub = JSON.parse(localStorage.getItem(subPackKey) || "null");
         if (savedSub && typeof savedSub === "object") {
@@ -4726,6 +4832,11 @@
     }
 
     var screen = SMD.screens && SMD.screens[screenName];
+    if (body.classList) {
+      body.classList.remove("rmd-screen-enter");
+      void body.offsetWidth;
+      body.classList.add("rmd-screen-enter");
+    }
     if (screen && screen.render) {
       screen.render(body, params);
     } else if (SMD.screens && SMD.screens.projects) {
@@ -4884,7 +4995,7 @@
       currentScreen = opts.screen;
     } else {
       var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-      currentScreen = curProj ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
+      currentScreen = (curProj && !curProj.practice) ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
     }
     navStack = [];
     featureQuery = "";

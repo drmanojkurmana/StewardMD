@@ -5,6 +5,8 @@ body.dark #sbrefBody .kblib-imglib{background:#171b20;color:#eceff3}
 #sbrefBody .kblib-imglib small{font-size:13px;color:#5a6068}
 body.dark #sbrefBody .kblib-imglib small{color:#a7b0ba}
 #sbrefBody .kblib-imglib:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+/* while a search is typed it steps aside like "Your library", so results sit right under the box with the keyboard up */
+#sbrefBody .kblib-discover.kblib-searching .kblib-imglib{display:none}
 /* Image Library (SMD_IMGLIB). Follows body.dark like the rest of the app.
    Flat surfaces, no glows, no gradients. 44px targets, visible focus. */
 .igl-overlay{position:fixed;inset:0;z-index:1400;display:flex;flex-direction:column;background:#f7f7f5;color:#1c1e22;font-family:inherit}
@@ -39,7 +41,7 @@ body.dark .igl-intro{color:#c3cad2}
 body.dark .igl-sys{border-color:#2e343c;background:#171b20}
 .igl-sysimg{display:block;aspect-ratio:4/3;background:#e9e6e0;overflow:hidden}
 body.dark .igl-sysimg{background:#22282f}
-.igl-sysimg img{width:100%;height:100%;object-fit:cover;display:block}
+.igl-sysimg img{width:100%;height:100%;object-fit:cover;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .igl-sysname{font-size:15px;font-weight:700;padding:8px 10px 0}
 .igl-syscount{font-size:13px;color:#5a6068;padding:0 10px}
 body.dark .igl-syscount{color:#a7b0ba}
@@ -50,7 +52,7 @@ body.dark .igl-card{border-color:#2e343c;background:#171b20}
    the labels off the edges of the illustrations. */
 .igl-thumb{display:block;aspect-ratio:4/3;background:#fff;overflow:hidden;border-bottom:1px solid #ece8e1}
 body.dark .igl-thumb{background:#0b0e11;border-color:#2a2f36}
-.igl-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.igl-thumb img{width:100%;height:100%;object-fit:contain;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .igl-cardt{font-size:14px;font-weight:600;line-height:1.35;padding:8px 9px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .igl-cardf{font-size:12px;color:#5a6068;padding:2px 9px 0;margin-top:auto}
 body.dark .igl-cardf{color:#a7b0ba}
@@ -62,22 +64,26 @@ body.dark .igl-empty,body.dark .igl-loading{color:#c3cad2}
    so the full-screen image showed a grid of PrepNucleus marks across it and the caption panel (owner 2026-11-11). */
 .igl-viewer{position:absolute;inset:0;z-index:5;isolation:isolate;display:flex;flex-direction:column;background:#111;color:#f2f2f0}
 .igl-viewer[hidden]{display:none}
+.igl-vfig{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
 .igl-vbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
 .igl-vpos{flex:1;font-size:13px;color:#c9c9c4}
 .igl-vnav{min-height:44px;padding:8px 12px;border:1px solid #4a4a44;border-radius:10px;background:transparent;color:inherit;font-size:14px;cursor:pointer}
-.igl-vstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;background:#000}
-.igl-vimg{max-width:100%;max-height:100%;object-fit:contain;transition:transform 160ms ease-out}
-.igl-vmeta{padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#17171a;overflow-y:auto;max-height:42%}
+.igl-vstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;background:#000;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.igl-vimg{max-width:100%;max-height:100%;object-fit:contain;transition:transform 160ms ease-out;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.igl-vmeta{flex:0 0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#17171a;overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:42%;box-sizing:border-box}
+.igl-vstage{min-height:0}
 .igl-vmeta h2{font-size:17px;margin:0 0 6px;line-height:1.35}
 .igl-vcap{font-size:15px;line-height:1.55;margin:0 0 8px;color:#e8e8e3}
-.igl-vfrom,.igl-vcredit{font-size:13px;line-height:1.45;margin:0 0 6px;color:#b9b9b2}
+.igl-vfrom{font-size:13px;line-height:1.45;margin:0 0 6px;color:#b9b9b2}
+/* The credit itself is behind the small attribution line (smd-attrib.css); every line and button shows whole. */
+.igl-vcredit{margin:4px 0 0}
 .igl-vlink{min-height:48px;padding:10px 16px;margin-top:6px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
 .igl-vlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .igl-vlinks .igl-vlink{margin-top:0;display:inline-flex;align-items:center;gap:8px}
 .igl-vlink2{background:transparent;color:#5eead4;box-shadow:inset 0 0 0 1.5px rgba(94,234,212,.55)}
 .igl-pro{padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700;letter-spacing:.02em}
 button:active.igl-sys,button:active.igl-card{transform:scale(.98)}
-.igl-back:focus-visible,.igl-chip:focus-visible,.igl-sys:focus-visible,.igl-card:focus-visible,.igl-more:focus-visible,.igl-vnav:focus-visible,.igl-vclose:focus-visible,.igl-vlink:focus-visible,.igl-q:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+.igl-back:focus-visible,.igl-chip:focus-visible,.igl-sys:focus-visible,.igl-card:focus-visible,.igl-more:focus-visible,.igl-vnav:focus-visible,.igl-vclose:focus-visible,.igl-vlink:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
 @media (min-width:600px){.igl-sysgrid{grid-template-columns:repeat(3,1fr)}.igl-grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){.igl-sysgrid{grid-template-columns:repeat(4,1fr)}.igl-grid{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.igl-vimg{transition:none}button:active.igl-sys,button:active.igl-card{transform:none}}
@@ -89,7 +95,21 @@ button:active.igl-sys,button:active.igl-card{transform:scale(.98)}
 .igl-strip-row{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .igl-strip-it{position:relative;flex:0 0 156px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:0;border:1px solid #d9dcdf;border-radius:10px;background:#fff;color:inherit;text-align:left;font:inherit;cursor:pointer;overflow:hidden;min-height:44px}
 body.dark .igl-strip-it{background:#171b20;border-color:#2a2f36}
-.igl-strip-it img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0f1720}
+.igl-media-box{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:transparent}
+.igl-media-box.kb-fig-loading{background:rgba(120,130,140,.14)}
+body.dark .igl-media-box.kb-fig-loading{background:rgba(255,255,255,.08)}
+.igl-strip-it img{display:block;width:100%;height:100%;object-fit:cover;background:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.igl-strip-it img.kb-img-loading{opacity:0;visibility:hidden}
+.igl-strip-it img.kb-img-loaded{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.igl-strip-it img.kb-img-loaded{transition:none}}
 .igl-strip-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 8px 8px;font-size:12.5px;line-height:1.3}
 .igl-strip-play{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(0,0,0,.55);color:#fff}
 .igl-strip-it:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
+/* Bank pictures in the reading text (SMD_IMGLIB.inline, owner 2026-12-03): one picture reads as a figure with its caption. */
+.igl-inl{margin:10px 0 16px;padding:0}
+.igl-inl .igl-strip-it{flex-basis:190px}
+.igl-inl-one .igl-strip-it{flex:1 1 auto;max-width:480px}
+.igl-inl-one .igl-media-box.kb-fig-loading{aspect-ratio:var(--igl-ar,16/9);max-height:300px}
+.igl-inl-one .igl-media-box:not(.kb-fig-loading){aspect-ratio:auto}
+.igl-inl-one .igl-strip-it img{height:auto;aspect-ratio:auto;max-height:300px;object-fit:contain}
+.igl-inl-one .igl-strip-t{-webkit-line-clamp:3}

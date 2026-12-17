@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Subscribe · StewardMD Pro</title>
-<meta name="description" content="Subscribe to StewardMD Pro — clinical decision support for doctors.">
+<meta name="description" content="Subscribe to StewardMD Pro: clinical decision support for doctors.">
 <!-- Web checkout for StewardMD Pro, stewardmd.in/subscribe. The clinical app itself is native-only
      (see docs/native-only-lock.md); this standalone page is the only way to buy Pro from a browser.
      Google sign-in happens ON this page (no prior app session assumed) so the purchase can be tied to
@@ -62,7 +62,7 @@
   var TIER_BLURB = {
     student: "Full MaiK AI, voice dictation, learn atlases",
     coresident: "2 accounts, shared AI pool",
-    pro: "Imaging AI, Patient Summary, Lab Watch",
+    pro: "Patient Summary, Research, Lab Watch",
     physician: "Your clinic, FollowCare, Scribe",
     physicianpro: "Cloud clinic, OncoTree + ONCQIS included",
   };
@@ -107,7 +107,7 @@
       '<div class="who">' + (who && who.photoURL ? '<img src="' + esc(who.photoURL) + '">' : "") + 'Signed in as ' + esc((who && (who.displayName || who.email)) || "") + '</div>' +
       '<div class="seg"><button data-cycle="monthly" class="' + (_cycle === "monthly" ? "on" : "") + '">Monthly</button><button data-cycle="annual" class="' + (_cycle === "annual" ? "on" : "") + '">Annual · 2 months free</button></div>' +
       TIER_ORDER.map(tierRow).join("") +
-      '<button class="btn" id="buy" style="margin-top:8px">Subscribe — ' + esc(_plans.tiers[_tier].label) + '</button>' +
+      '<button class="btn" id="buy" style="margin-top:8px">Subscribe: ' + esc(_plans.tiers[_tier].label) + '</button>' +
       '<div class="err" id="err"></div></section>';
     app.innerHTML = html;
     Array.prototype.forEach.call(app.querySelectorAll("[data-cycle]"), function (b) { b.onclick = function () { _cycle = b.getAttribute("data-cycle"); paint(); }; });
@@ -131,7 +131,7 @@
       .then(function (x) {
         if (x.s !== 200 || !x.d || !x.d.orderId) {
           btn.disabled = false; btn.textContent = "Try again";
-          err.textContent = x.d && x.d.error === "razorpay-not-configured" ? "Payments aren’t switched on yet." : (x.d && x.d.error === "signin-required" ? "Sign in first." : "Couldn’t start checkout — try again.");
+          err.textContent = x.d && x.d.error === "razorpay-not-configured" ? "Payments aren’t switched on yet." : (x.d && x.d.error === "signin-required" ? "Sign in first." : "Couldn’t start checkout: try again.");
           return;
         }
         var o = x.d;
@@ -141,15 +141,15 @@
           theme: { color: "#0e6e63" },
           prefill: { email: (firebase.auth().currentUser && firebase.auth().currentUser.email) || "" },
           handler: function () {
-            app.innerHTML = '<section class="card"><div class="msg">Payment received — activating…</div></section>';
+            app.innerHTML = '<section class="card"><div class="msg">Payment received: activating…</div></section>';
             pollProUntilActive().then(function (st) { paint(); });
           },
-          modal: { ondismiss: function () { btn.disabled = false; btn.textContent = "Subscribe — " + _plans.tiers[_tier].label; } },
+          modal: { ondismiss: function () { btn.disabled = false; btn.textContent = "Subscribe: " + _plans.tiers[_tier].label; } },
         });
-        rzp.on("payment.failed", function () { btn.disabled = false; btn.textContent = "Try again"; err.textContent = "Payment failed — try again."; });
+        rzp.on("payment.failed", function () { btn.disabled = false; btn.textContent = "Try again"; err.textContent = "Payment failed: try again."; });
         rzp.open();
       })
-      .catch(function () { btn.disabled = false; btn.textContent = "Try again"; err.textContent = "Network error — try again."; });
+      .catch(function () { btn.disabled = false; btn.textContent = "Try again"; err.textContent = "Network error: try again."; });
   }
 
   function boot() {

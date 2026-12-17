@@ -56,7 +56,7 @@ try {
   await call("Runtime.enable", {});
   await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await call("Page.navigate", { url: BASE + "?kardiox=1&kardioxbackend=0&mlab=0&clinix=1" });
+  await call("Page.navigate", { url: BASE + "?kardiox=1&kardioxbackend=0&mlab=0&clinix=1" + (process.env.SMD_QS ? "&" + process.env.SMD_QS : "") });
   let ready = false;
   for (let i = 0; i < 75; i++) { await sleep(400); if (await ev(`return !!(window.SMD_SWIPE_BACK && window.SMD_showHome)`) === true) { ready = true; break; } }
   ok(ready, "app loads with the swipe controller and home available");

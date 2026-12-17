@@ -9,7 +9,7 @@
   border: 1px solid #333; background: #1c1e21; color: #f2f2f2; font-size: 15px;
   -webkit-appearance: none; appearance: none;
 }
-.a3d-search input:focus { outline: 2px solid #43d9c6; outline-offset: 1px; }
+.a3d-search input:focus { outline: none; box-shadow: none; border-color: #5a5f66; }
 .a3d-results {
   position: absolute; left: 12px; right: 12px; top: 46px; z-index: 8; max-height: 46vh; overflow-y: auto;
   background: #1c1e21; border: 1px solid #333; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5);
@@ -38,6 +38,17 @@
 .a3d-quiz:not([hidden]) ~ .a3d-progress { top: auto; bottom: 12px; }   /* never under the quiz banner */
 .a3d-pbar { display: block; width: 100%; min-width: 180px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
 .a3d-pbar b { display: block; height: 100%; background: #43d9c6; transition: width .2s ease; }
+/* While the anatomy streams in, a scan line passes down the stage behind the progress pill, and over the CT box until its
+   first slice arrives: a plain hairline, no glow (2026-12-16 classic premium). The module's own progress pill and its
+   percentage stay as they are, because they show the real download (smd-loader.js "scan"). */
+.a3d-stage.a3d-scanning::after, .a3d-ct-wait:not([hidden])::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, transparent calc(100% - 1.5px), rgba(67,217,198,.85) calc(100% - 1.5px));
+  animation: a3dScan 2.6s cubic-bezier(.45,0,.55,1) infinite;
+}
+.a3d-ct-wait { overflow: hidden; }
+@keyframes a3dScan { 0% { transform: translateY(-100%); opacity: 0; } 12%, 88% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .a3d-stage.a3d-scanning::after, .a3d-ct-wait:not([hidden])::before { display: none; } }
 .a3d-progress.warn { flex-direction: row; gap: 10px; padding: 4px 4px 4px 14px; background: rgba(60,44,12,.94); border: 1px solid #8a6a1f; color: #ffe2a8; }
 .a3d-retry {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
@@ -145,7 +156,7 @@
   flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
   border: 1px solid #333; background: #1c1e21; color: #f2f2f2; font-size: 16px;
 }
-.a3d-vsave input:focus { outline: 2px solid #43d9c6; outline-offset: 1px; }
+.a3d-vsave input:focus { outline: none; box-shadow: none; border-color: #5a5f66; }
 .a3d-vsave .a3d-btn svg { width: 16px; height: 16px; }
 .a3d-vlist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .a3d-vlist li { display: flex; gap: 6px; }

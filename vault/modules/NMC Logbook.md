@@ -393,6 +393,10 @@ record already pins exactly what would be signed, so nothing in this design has 
 PDF → share sheet), `SMD_PDF.fromHtml` (html2canvas + jsPDF) elsewhere, browser print as the last
 fallback. No new dependency.
 
+**Since 2026-12-06 (FASTUP 3.4)** `sharePdfFromHtml` tries the Rust PDF maker first (`smd-pdf-html.js` +
+`smd-pdf.js`), then the phone's print engine, then html2canvas. The Rust path paints a text-free cell table (this
+QR) as an image so the modules stay square; `test/run-rust-pdf-html-ui.mjs` scans it back from the PDF.
+
 **The print QR is a TABLE, not the SVG** (`SMD_PGLOG_QR.toTableHtml` + `tableCss`). html2canvas's
 inline-SVG support is unreliable and a QR that silently fails to render is worse than none, because
 the document still says it is verifiable. It needs an explicit `<colgroup>`: `table-layout: fixed`

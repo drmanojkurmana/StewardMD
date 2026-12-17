@@ -57,6 +57,59 @@ ships a text `label` alongside colour, which is the rule the ui-ux-pro-max set f
 generic dark-slate palette the tool proposed was NOT adopted; FollowCare keeps StewardMD's teal
 tokens, because consistency with the rest of the app outranks a standalone-pretty module.
 
+## Hospital membership (security fix 2026-12-12, ships ON, no flag)
+
+A signed-in uid could previously bind itself to ANY hospital id (`setDoctorHospital`) and then read/rewrite
+that hospital's voice + ambulance settings. Now a uid may bind only when it is (a) the hospital's
+owner/admin, (b) a member an owner/admin granted, or (c) creating a NEW hospital id (becomes owner).
+Settings reads need any membership; settings writes need owner/admin. Platform owners (adminAuth) bypass.
+
+- Records: `fc_hospitals/{id}` gains `ownerUid` + `claimedMs`; `fc_hospital_members/{id}__{uid}` holds
+  `{ role: owner|admin|member, grantedBy, createdMs, active }`. Claim writes are precondition-guarded.
+- Grant: `POST /api/followcare/hospital-members {hospitalId, memberUid, role}` — owner grants member/admin,
+  admin grants member only, member grants nobody; the owner can never be demoted via a grant.
+- **One-time backfill (legacy hospitals):** on first touch after deploy (bind, settings read/write, grant),
+  an unclaimed hospital is claimed from pre-existing records. Earliest activity per doctor =
+  min(`fc_doctors.updatedMs`, earliest `fc_episodes.createdMs`); that doctor becomes **owner**, every other
+  pre-existing binder/episode doctor becomes **member** (keeps enrolling + reading settings; owner can
+  promote). A uid with no pre-existing record gets 403 until granted. Caps: 500 bound doctors + 500
+  episodes scanned per claim; volumes beyond that need a platform-owner grant cleanup.
+- Enforcement seam: `functions/_followcare.js` (`hospitalRole`, `resolveHospitalRole`, `setDoctorHospital`,
+  `grantHospitalMembership`, `canReadHospital`, `canWriteHospitalSettings`) + routes in
+  `functions/api/followcare/[[path]].js` (POST /hospital 403, GET/POST /voice/settings role checks).
+  `setHospitalSettings` itself stays an internal write only the routes (and service-token test harness) call.
+- Tests: `test/followcare-hospital-membership.test.mjs` (service + route 403s, new hospital, invites,
+  backfill, owner protection).
+- Owner decisions still open: enroll still keys off the binding, so a removed member keeps enrolling
+  until their binding is cleared (follow-up if revocation needs to cut enrollment too).
+
+## Doctor management UI (secfc-ui, 2026-12-12, ships with the membership fix above)
+
+The app can now use the membership APIs, so a second doctor at an owned hospital is unblocked:
+
+- **Refused bind:** setting a hospital that already exists and does not list you shows "This hospital
+  is already set up in FollowCare. Ask its FollowCare owner to add you." (`hospitalSetErrorText` in
+  `followcare.js`; raw codes never shown).
+- **Add by email:** `POST /api/followcare/hospital-members {hospitalId, memberEmail, role}` resolves the
+  StewardMD sign-in email to a uid with `lookupUidByEmail` (`functions/_fbadmin.js`). The route
+  authorises the caller BEFORE the lookup, so a member/stranger gets 403 for known and unknown alike and
+  learns nothing about account existence; an authorised caller gets 404 "No StewardMD account with that
+  email." (message only, no other account field) for an unknown address. The resolved email/name are
+  stored on the member row (`memberEmail`/`memberName`). Owner may grant admin; admin grants members.
+- **List:** `GET /api/followcare/hospital-members?hospitalId=` (owner/admin or platform owner) returns
+  `{yourRole, members:[{uid,name,email,role,active}]}`; name/email are filled from the Firebase account
+  (`lookupUserByUid`) for uid-granted rows. Service: `listHospitalMembers`.
+- **Remove:** `POST /hospital-members {hospitalId, memberUid, remove:true}` sets `active:false`
+  (`revokeHospitalMembership`); the owner can never be removed (409), an admin removes plain members
+  only. Removed members keep their `fc_doctors` binding (see open decision above).
+- **UI:** the foot of the Voice & ambulance settings screen (`renderDoctorsSection` in `followcare.js`)
+  loads the list and renders the Doctors section only on a 200, so plain members see nothing new. Owner
+  sees a Doctor/Admin role select; remove is a two-tap button and never shows on the owner row.
+- Tests: extended `test/followcare-hospital-membership.test.mjs` (email grant, 403/404 lines, list
+  gating, remove) + `test/followcare-hospital-members-client.test.mjs` (plain messages, section gating).
+  The headless-Chrome harness (`test/run-followcare-quiet-ui.mjs`) could not run in the 2026-12-12
+  sandbox (Chrome aborts under it); rerun it on a normal machine before release.
+
 ## Gotchas
 - Fixed a live portal crash: Motion `spring()` in `pop()` escaped try/catch → "Connection problem" for unconfirmed non-English patients.
 Deps: [[Infra]] (R2, WhatsApp) · [[Decisions]] (retention).

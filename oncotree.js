@@ -1117,7 +1117,7 @@
         var opt = opts[0];
         optsHtml = '<div class="ot-flow-single-opt">' +
           '<button class="ot-flow-continue-btn" data-ot-act="answer" data-ot-node="' + esc(cur.id) + '" data-ot-opt="' + esc(opt.id) + '">' +
-            ms("task_alt") + '<span>' + esc(opt.label || "Workup Reviewed — Proceed to Next Step") + '</span>' +
+            ms("task_alt") + '<span>' + esc(opt.label || "Workup Reviewed: Proceed to Next Step") + '</span>' +
           '</button>' +
           '</div>';
       } else {
@@ -1220,7 +1220,7 @@
     var cur = currentQuestion(state);
     var curName = cur ? (cur.name || cur.title || "") : "Recommendations";
     var title = (st.graph && st.graph.title) || "Breast Cancer";
-    var version = "Version 6.2026 — July 29, 2026";
+    var version = "Version 6.2026: July 29, 2026";
     var mode = currentNavMode();
 
     return '<div class="ot-nav-toolbar">' +
@@ -2325,7 +2325,7 @@
     var txt = summaryText(state);
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-        G.navigator.clipboard.writeText(txt).then(function () { if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
+        G.navigator.clipboard.writeText(txt).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
       } else if (G.toast) { G.toast("Clipboard unavailable"); }
     } catch (e) { if (G.toast) G.toast("Copy failed"); }
   }

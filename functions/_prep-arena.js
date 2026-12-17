@@ -121,6 +121,14 @@ const _cache = new Map();
  * version, so they are cached per isolate (bounded). Missing or broken files read as null.
  * Reads v5 by default (v16 for ss-radiology) with fallback to v1 for test harnesses and backward compatibility. */
 export function bankFrom(r2, defaultVer = "v5") {
+  // One R2 object by its full key, parsed and cached for the isolate (versioned and overlay files never change in place).
+  const readKey = async (key) => {
+    if (_cache.has(key)) return _cache.get(key);
+    let v = null;
+    try { const o = r2 && (await r2.get(key)); v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null; } catch (e) { v = null; }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(key, v); }
+    return v;
+  };
   const read = async (subject, path) => {
     const prefVer = subject === "ss-radiology" ? "v16" : defaultVer;
     const cacheKey = `${prefVer}:${subject}/${path}`;
@@ -133,7 +141,7 @@ export function bankFrom(r2, defaultVer = "v5") {
       }
       v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null;
     } catch (e) { v = null; }
-    if (v) { if (_cache.size > 400) _cache.clear(); _cache.set(cacheKey, v); }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(cacheKey, v); }
     return v;
   };
   // The exam's prebuilt arena pool (tools/prep-arena-pool.mjs): questions from the overlays too, for subjects whose
@@ -144,11 +152,67 @@ export function bankFrom(r2, defaultVer = "v5") {
     if (_cache.has(ck)) return _cache.get(ck);
     let v = null;
     try { const o = r2 && (await r2.get(`prep-bank/arena/pool-${exam}.json`)); v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null; } catch (e) { v = null; }
-    if (v) { if (_cache.size > 400) _cache.clear(); _cache.set(ck, v); }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(ck, v); }
     return v;
   };
-  return { index: (s) => read(s, "index.json"), module: (s, file) => (/^mcq\/[a-z0-9-]{2,80}\.json$/.test(file) ? read(s, file) : Promise.resolve(null)), pool };
+  // A QBank overlay file, the extra questions a module shows in the app (prep.js loadOverlay): prep-bank/overlay/<set>/<subject>/<module>.json.
+  const overlay = (set, sid, mid) => (OV_SET_RE.test(String(set)) && OV_SID_RE.test(String(sid)) && OV_MID_RE.test(String(mid)) ? readKey(`prep-bank/overlay/${set}/${sid}/${mid}.json`) : Promise.resolve(null));
+  /* The MaiK overlay manifest's counts ({ set: { subject: { module: n } } }), the waves published after the app's
+   * overlay-counts.json was built (prep.js loadMaikManifest): pointer overlay/maik/index.json (re-read every 5 minutes,
+   * its cache time) -> manifest-<hash>.json (immutable). {} when there is none. */
+  const maikCounts = async () => {
+    if (_maik && Date.now() - _maik.at < 300e3) return _maik.counts;
+    let counts = {};
+    try {
+      const o = r2 && (await r2.get("prep-bank/overlay/maik/index.json"));
+      const ptr = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null;
+      if (ptr && /^manifest-[0-9a-f]{8,16}\.json$/.test(String(ptr.manifest || ""))) {
+        const m = await readKey("prep-bank/overlay/maik/" + ptr.manifest);
+        if (m && m.counts && typeof m.counts === "object") counts = m.counts;
+      } else if (ptr && ptr.counts && typeof ptr.counts === "object") counts = ptr.counts;
+    } catch (e) { counts = (_maik && _maik.counts) || {}; }
+    _maik = { at: Date.now(), counts };
+    return counts;
+  };
+  return { index: (s) => read(s, "index.json"), module: (s, file) => (/^mcq\/[a-z0-9-]{2,80}\.json$/.test(file) ? read(s, file) : Promise.resolve(null)), pool, overlay, maikCounts };
 }
+// Module files can be large (a few hundred KB with explanations); a Durable Object keeps this cache for hours, so it stays small.
+const CACHE_MAX = 240;
+let _maik = null;
+const OV_SET_RE = /^[a-z0-9]{2,24}$/, OV_SID_RE = /^[a-z0-9-]{2,60}$/, OV_MID_RE = /^[a-z0-9-]{2,80}$/;
+
+/* ---------- the QBank (owner 2026-12-16: "Use qbank questions in 1vs1 battle") ----------
+ * A QBank module in the app is its bank file plus the overlay files the subject lists (prep.js loadModuleSingle:
+ * mergeOverlay, first id wins), with the owner's corrections on top (/api/prep/fix). qbankCounts merges the app's
+ * overlay-counts.json "sets" with the MaiK manifest counts the same way the app does (a manifest set replaces the
+ * file's copy of that set), so the battle reads exactly the files the QBank reads. */
+export function qbankCounts(base, extra) {
+  const out = {};
+  for (const src of [base, extra]) if (src && typeof src === "object") for (const set of Object.keys(src)) if (src[set] && typeof src[set] === "object") out[set] = src[set];
+  return out;
+}
+// ovSetsFor(ovc, sid, mid) -> [[set, n]] of the overlay sets that add questions to this module, in a stable order.
+export function ovSetsFor(ovc, sid, mid) {
+  const out = [];
+  for (const set of Object.keys(ovc || {}).sort()) { const n = Number(ovc[set] && ovc[set][sid] && ovc[set][sid][mid]) || 0; if (n > 0) out.push([set, n]); }
+  return out;
+}
+/* A correction from the Review Desk, on a copy (cached files are shared). Same rules as applyQuestionFix in
+ * functions/_prepfix.js and applyFix in prep.js (kept in step by test/prep-arena-qbank.test.mjs). */
+export function withFix(it, fx) {
+  if (!it || !fx) return it;
+  const c = { ...it };
+  if (fx.q != null) c.q = fx.q;
+  if (fx.o) { c.o = fx.o.slice(); c.a = fx.a; c.r = null; c.x = null; }
+  else if (fx.a != null) { c.a = fx.a; c.r = null; c.x = null; }
+  if (fx.exp != null) { c.exp = fx.exp; c.r = null; c.x = null; }
+  if (fx.kp != null) c.kp = fx.kp;
+  if (fx.img) { c.img = fx.img.slice(); c.imgPlace = fx.imgPlace === "exp" ? "exp" : "stem"; }
+  c._fx = fx.ts || 1;
+  return c;
+}
+// A battle shows the stem and options only, so a question that carries a picture (stem or explanation) is left out.
+const textOnly = (it) => !ASSESS.hasImage(it) && !(it.x && it.x.img);
 // needsImage: a stem pointing at a picture the item does not carry can never be answered (owner 2026-11-19); the app
 // flags these img-missing on load, but bank and pool items reach the server unflagged.
 const usable = (it) => !!it && !(it.flags && it.flags.length) && Array.isArray(it.o) && it.o.length === 4 && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && typeof it.id === "string" && !ASSESS.needsImage(it);
@@ -234,14 +298,29 @@ export function expOf(it) {
  * Spread like MOCKS: every subject with questions gets one (subjects in seeded order, so a short draw does not always
  * favour the same subjects), the rest in proportion to question counts; inside a subject, up to half as many modules
  * as slots, items round-robin across them, each module pool concept-ordered and the final set interleaved so Arena
- * sets cover the topic map. Flagged (disputed key) items never appear. */
-export async function drawItems(bank, exam, n, seed) {
+ * sets cover the topic map. Flagged (disputed key) items never appear.
+ * opts { qbank: true, ovc, fixes }: draw from the QBank as the app shows it (Arena battles, owner 2026-12-16): modules
+ * count and read their overlay files too (ovc from qbankCounts), fixes(moduleId) -> { q: { itemId: fix } } applies the
+ * owner's corrections, and questions that carry a picture stay out. Without opts the draw is the bank files alone
+ * (daily sprints and grand tests, unchanged). */
+export async function drawItems(bank, exam, n, seed, opts) {
+  const qb = !!(opts && opts.qbank), ovc = (qb && opts.ovc) || {}, fixes = (qb && opts.fixes) || null;
   const rnd = mulberry32(seedFrom(String(seed)));
   const subs = [];
   for (const s of SUBJECTS[exam] || []) {
     const ix = await bank.index(s);
-    const mods = ((ix && ix.topics) || []).filter((t) => countFor(t, exam) > 0 && t.file);
-    const total = mods.reduce((a, t) => a + countFor(t, exam), 0);
+    let mods;
+    if (!qb) mods = ((ix && ix.topics) || []).filter((t) => countFor(t, exam) > 0 && t.file).map((t) => ({ id: t.id, file: t.file, ov: [], n: countFor(t, exam) }));
+    else {
+      // QBank: every module row the subject shows, counted as the app counts it (bank questions plus overlay questions).
+      mods = [];
+      for (const t of (ix && ix.topics) || []) {
+        if (!t || !OV_MID_RE.test(String(t.id || ""))) continue;
+        const bn = t.file ? countFor(t, exam) : 0, ov = ovSetsFor(ovc, s, t.id), on = ov.reduce((a, x) => a + x[1], 0);
+        if (bn + on > 0) mods.push({ id: t.id, file: bn > 0 ? t.file : null, ov: ov.map((x) => x[0]), n: bn + on });
+      }
+    }
+    const total = mods.reduce((a, t) => a + t.n, 0);
     if (total) subs.push({ s, mods, total });
   }
   shuffle(subs, rnd);
@@ -256,7 +335,7 @@ export async function drawItems(bank, exam, n, seed) {
     if (!x.k) continue;
     const mods = shuffle(x.mods.slice(), rnd).slice(0, Math.max(1, Math.ceil(x.k / 2)));
     const pools = [];
-    for (const t of mods) { const f = await bank.module(x.s, t.file); const p = diverseOrder(poolFor(f && f.items, exam), rnd); if (p.length) pools.push({ m: t.id, p }); }
+    for (const t of mods) { const p = diverseOrder(await moduleItems(bank, x.s, t, exam, qb, fixes), rnd); if (p.length) pools.push({ m: t.id, p }); }
     for (let got = 0, j = 0, dry = 0; got < x.k && pools.length && dry < pools.length; j = (j + 1) % pools.length) {
       const pl = pools[j], it = pl.p.shift();
       if (!it) { dry++; continue; }
@@ -267,6 +346,22 @@ export async function drawItems(bank, exam, n, seed) {
     }
   }
   return diverseOrder(out, rnd);
+}
+
+/* moduleItems -> the module's usable questions. Bank draw: its bank file. QBank draw: the bank file and its overlay files
+ * merged like the app (first id wins), the owner's corrections applied, text-only questions kept. */
+async function moduleItems(bank, sid, t, exam, qb, fixes) {
+  if (!qb) { const f = await bank.module(sid, t.file); return poolFor(f && f.items, exam); }
+  const lists = [];
+  if (t.file) { const f = await bank.module(sid, t.file); lists.push((f && f.items) || []); }
+  for (const set of t.ov) { const f = bank.overlay ? await bank.overlay(set, sid, t.id) : null; lists.push((f && f.items) || []); }
+  const seen = new Set();
+  let items = [];
+  for (const l of lists) for (const it of l) if (it && typeof it.id === "string" && !seen.has(it.id)) { seen.add(it.id); items.push(it); }
+  let fx = null;
+  if (fixes) { try { fx = await fixes(t.id); } catch (e) { fx = null; } }
+  if (fx && fx.q) items = items.map((it) => (fx.q[it.id] ? withFix(it, fx.q[it.id]) : it));
+  return poolFor(items, exam).filter(textOnly);
 }
 
 /* drawFromPool(bank, exam, n, seed) -> n questions from the exam's prebuilt pool, spread across its subjects, in a

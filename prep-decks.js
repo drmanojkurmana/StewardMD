@@ -134,7 +134,7 @@
   /* A payload back to records for IndexedDB, or null when it is not a deck. The source sentences are not part of it,
      so the manifest says so (noSrc): "10 more" uses the saved facts, then asks for the source. */
   function fromPayload(p) {
-    if (!p || p.v !== 1 || !p.m || typeof p.m.id !== "string" || !/^gen_[a-f0-9]{12}$/.test(p.m.id)) return null;
+    if (!p || p.v !== 1 || !p.m || typeof p.m.id !== "string" || !/^(gen|imp)_[a-f0-9]{12}$/.test(p.m.id)) return null;
     var id = p.m.id, m = p.m;
     m.restored = Date.now(); m.noSrc = true; m.run = null;
     var own = function (r) { return r && typeof r === "object" && r.deckId === id; };
@@ -293,7 +293,7 @@
     var F = fs();
     if (!F || !F.readdir) return Promise.resolve([]);
     return F.readdir({ path: DIR, directory: "DATA" }).then(function (r) {
-      return ((r && r.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; }).filter(function (n) { return /^gen_[a-f0-9]{12}\.json$/.test(n || ""); }).map(function (n) { return n.slice(0, -5); });
+      return ((r && r.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; }).filter(function (n) { return /^(gen|imp)_[a-f0-9]{12}\.json$/.test(n || ""); }).map(function (n) { return n.slice(0, -5); });
     }, function () { return []; });
   }
   function readFileDeck(id) {
@@ -309,9 +309,10 @@
   var INFO = "prepnucleus-decks-v1", keyP = null, keyUid = null;
   function user() { try { return (G.SMD_AUTH && G.SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
   function apiUrl(id) { return (G.SMD_API_BASE || "") + (G.SMD_PREP_DECKS_API || "/api/prep/decks") + (id ? "/" + id : ""); }
-  function req(u, method, id, body) {
+  function req(u, method, id, body, extra) {
     return u.getIdToken().then(function (tok) {
       var h = { Authorization: "Bearer " + tok };
+      for (var k in extra || {}) h[k] = extra[k];
       if (body != null) h["Content-Type"] = "text/plain";
       return G.fetch(apiUrl(id), { method: method, headers: h, body: body, cache: "no-store" });
     });
@@ -331,8 +332,23 @@
           return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: b64dec(j.salt), info: enc8(INFO) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
         });
       }
-      return keyP.then(function (key) { return { key: key, decks: j.decks || [] }; });
+      return keyP.then(function (key) { return dropDeleted(j.deleted).then(function () { return { key: key, decks: j.decks || [] }; }); });
     });
+  }
+  /* Delete is everywhere (owner 2026-12-07): a deck deleted on another phone (the list's deleted: [{ id, at }]) is
+     removed here too, unless this copy was made after that delete. Remembered in DEL_KEY with the delete's time. */
+  function dropDeleted(list) {
+    var del = readLS(DEL_KEY, {}), gone = 0;
+    return (list || []).reduce(function (p, d) {
+      if (!d || !d.id) return p;
+      return p.then(function () {
+        return get("prep-decks", d.id).then(function (m) {
+          if (!(del[d.id] >= d.at)) del[d.id] = d.at;
+          if (!m || (m.created || 0) > d.at) return;
+          return deleteLocal(d.id).then(function () { unmirror(d.id); gone++; });
+        });
+      }).then(null, function () {});
+    }, Promise.resolve()).then(function () { writeLS(DEL_KEY, del); if (gone) notify(); return gone; });
   }
   function seal(key, obj) {
     var raw = enc8(JSON.stringify(obj)), gz = typeof CompressionStream === "function", flag = gz ? 1 : 2;
@@ -358,19 +374,37 @@
     if (!u || !u.getIdToken) return Promise.resolve({ ok: false, err: "signed-out" });
     var bk = readLS(BK_KEY, {}), mine = bk.uid === u.uid ? bk : { uid: u.uid, at: {} };
     return listing(u).then(function (L) {
+      // Where each deck lives (Your decks badge): an imported deck another phone pushed out of the account is now phone-only.
+      var live = {}; L.decks.forEach(function (d) { live[d.id] = 1; });
+      mine.st = mine.st || {};
+      Object.keys(mine.st).forEach(function (id) { if (mine.st[id] === "acct" && /^imp_/.test(id) && !live[id]) mine.st[id] = "phone"; });
+      L.decks.forEach(function (d) { mine.st[d.id] = "acct"; });
+      // A delete made here while offline never reached the account: send it now (unless the deck changed there since).
+      var del = readLS(DEL_KEY, {});
+      L.decks.forEach(function (d) { if (del[d.id] >= d.at) removeRemote(d.id); });
       return (ids ? Promise.resolve(ids) : all("prep-decks").then(function (list) { return list.map(function (m) { return m.id; }); })).then(function (list) {
-        var sent = 0;
+        var sent = 0, full = false;
         return list.reduce(function (p, id) {
           return p.then(function () {
+            var imp = /^imp_/.test(id);
+            if (imp && full) return;
             return whole(id).then(function (b) {
               if (!b || (mine.at[id] && mine.at[id] >= (b.m.upd || b.m.created || 0))) return;
-              var stamp = b.m.upd || b.m.created || Date.now();
+              var stamp = b.m.upd || b.m.created || Date.now(), n = (b.items || []).length;
               return seal(L.key, backupPayload(b.m, b.items, b.cards, b.facts, b.src && b.src.sents, scrubFn(), b.src && b.src.ground)).then(function (text) {
-                return req(u, "PUT", id, text);
-              }).then(function (r) { if (r.ok) { mine.at[id] = stamp; sent++; } });
+                var hd = { "X-Prep-Created": String(b.m.created || stamp) };
+                if (imp) hd["X-Prep-Count"] = String(n);
+                return req(u, "PUT", id, text, hd);
+              }).then(function (r) {
+                if (r.ok) { mine.at[id] = stamp; mine.st[id] = "acct"; sent++; return; }
+                // An imported deck the account will not hold (pushed out, older than what it holds, too big) stays on
+                // this phone only: stamp it so it is not sent again. Over this month's budget: try again next time.
+                if (r.status === 410 || (imp && (r.status === 409 || r.status === 413))) { mine.at[id] = stamp; mine.st[id] = "phone"; }
+                if (imp && r.status === 429) { full = true; mine.st[id] = "wait"; }
+              });
             });
           });
-        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent }; });
+        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent, full: full, st: mine.st }; });
       });
     }).then(null, function (e) { return { ok: false, err: (e && e.message) || "error" }; });
   }
@@ -408,7 +442,7 @@
         return listing(u).then(function (L) {
           var bk = readLS(BK_KEY, {}), mine = bk.uid === u.uid ? bk : { uid: u.uid, at: {} };
           return L.decks.reduce(function (p, d) {
-            if (!d || have[d.id] || del[d.id]) return p;
+            if (!d || have[d.id] || del[d.id] >= d.at) return p;   // deleted, and not made again since
             return p.then(function () {
               return req(u, "GET", d.id).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t ? unseal(L.key, t) : null; }).then(function (pl) {
                 var r = fromPayload(pl);
@@ -429,6 +463,21 @@
     return deleteLocal(id).then(function (r) { unmirror(id); removeRemote(id); return r; });
   }
 
+  /* Where a deck lives for the signed-in user: "acct" (in the account), "phone" (this phone only), "wait" (over this
+     month's imported budget, tries again), or null (signed out, or not backed up yet). */
+  function where(id) { var u = user(), bk = readLS(BK_KEY, {}); return u && bk.uid === u.uid && bk.st ? bk.st[id] || null : null; }
+  /* Sync on app open, sign-in and coming back to the app (at most every 10 minutes): decks from the account come down,
+     decks made here go up. Owner 2026-12-07: a module imported on one phone shows on the others without a visit to
+     Your decks. Quiet: no toast, errors stay in the result. */
+  var autoAt = 0;
+  function autoSync(force) {
+    if (!user() || (!force && Date.now() - autoAt < 600000)) return Promise.resolve(null);
+    autoAt = Date.now();
+    return restore().then(function (r) { return push().then(function (p) { if (r.files + r.account) notify(); return { restored: r, pushed: p }; }); });
+  }
+  var subs = [];
+  function notify() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
+
   var API = {
     _pure: PURE, sha256: sha256, sha12: sha12, newManifest: newManifest, topicsFor: topicsFor, questionCount: questionCount, LABEL: LABEL,
     getDeck: function (id) { return get("prep-decks", id); },
@@ -445,7 +494,8 @@
     imgs: function (id) { return byDeck("prep-imgs", id); },
     putImgs: function (recs) { return putMany("prep-imgs", recs); },
     delImgs: function (ids) { return delMany("prep-imgs", ids); },
-    deleteDeck: deleteDeck, restore: restore, changed: changed, whole: whole, importDeck: importDeck,
+    deleteDeck: deleteDeck, restore: restore, changed: changed, whole: whole, importDeck: importDeck, where: where, autoSync: autoSync,
+    onRestore: function (fn) { subs.push(fn); },
     backup: { push: push, remove: removeRemote, mirror: mirror },
     // false only where IndexedDB does not exist at all (decks then last until the app closes).
     durable: function () { return !noIdb; },
@@ -453,4 +503,9 @@
     persistent: function () { return open().then(function (db) { return !!db; }, function () { return false; }); }
   };
   G.PREP_DECKS = API;
+  if (G.document && G.document.addEventListener && G.setTimeout) {
+    G.setTimeout(function () { autoSync(true); }, 4000);   // after the first paint, never in its way
+    G.document.addEventListener("visibilitychange", function () { if (G.document.visibilityState === "visible") autoSync(false); });
+    try { if (G.PREP_ACCT && G.PREP_ACCT.onChange) G.PREP_ACCT.onChange(function () { autoSync(true); }); } catch (e) {}
+  }
 })(typeof window !== "undefined" ? window : this);

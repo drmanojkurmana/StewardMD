@@ -146,7 +146,7 @@
     return {
       text: !supported ? "Not supported"
         : !paired ? "No watch paired"
-        : !installed ? "Paired — app not installed"
+        : !installed ? "Paired: app not installed"
         : reachable ? "Connected"
         : "Not connected",
       dot: reachable ? "smdaw-ok" : (installed ? "smdaw-warn" : "smdaw-off")
@@ -221,7 +221,7 @@
     notif.appendChild(swRow("Critical labs", "Double haptic · may bypass Silent per hospital policy", LS.nCritical, true));
     notif.appendChild(swRow("Warnings", "Abnormal labs, sepsis nudges, overdue tasks", LS.nWarning, true));
     notif.appendChild(swRow("Informational", "Assignments, guideline updates", LS.nInfo, false));
-    notif.innerHTML += '<div class="smdaw-note">Alerts mirror from your iPhone to the watch automatically. Critical Time-Sensitive delivery is governance-gated — confirm with your hospital.</div>';
+    notif.innerHTML += '<div class="smdaw-note">Alerts mirror from your iPhone to the watch automatically. Critical Time-Sensitive delivery is governance-gated: confirm with your hospital.</div>';
     bd.appendChild(notif);
 
     // ── Widgets, complications & Smart Stack ────────────────────
@@ -230,7 +230,7 @@
     wid.innerHTML =
       '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complications</div><div class="smdaw-s">Add StewardMD to your watch face: long-press the face ▸ Edit ▸ tap a complication ▸ StewardMD.</div></div></div>' +
       '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Smart Stack</div><div class="smdaw-s">Turn the Crown up from the face; StewardMD widgets rise by relevance (criticals, rounds, shift).</div></div></div>' +
-      '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complication enabled</div>' + (st.complicationEnabled ? '' : '<div class="smdaw-s">Add it on the watch (steps above) — this flips to Yes automatically. Apple doesn’t allow apps to add complications for you.</div>') + '</div></div>';
+      '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complication enabled</div>' + (st.complicationEnabled ? '' : '<div class="smdaw-s">Add it on the watch (steps above): this flips to Yes automatically. Apple doesn’t allow apps to add complications for you.</div>') + '</div></div>';
     wid.querySelector(".smdaw-row:last-child").appendChild(valueText(st.complicationEnabled ? "Yes" : "No", st.complicationEnabled ? "smdaw-ok" : "smdaw-off"));
     bd.appendChild(wid);
 
@@ -265,7 +265,7 @@
     resetBtn.addEventListener("click", async function () {
       try { var p = plugin(); if (p && p.clear) await p.clear(); } catch (e) {}
       try { localStorage.removeItem(LS.lastSync); } catch (e) {}
-      resetBtn.textContent = "Cleared — re-syncing…";
+      resetBtn.textContent = "Cleared: re-syncing…";
       try { if (window.SMD_APPLE_WATCH_SYNC) await window.SMD_APPLE_WATCH_SYNC(); } catch (e) {}
       setTimeout(function () { resetBtn.textContent = "Reset watch data"; render(bd, st); }, 1200);
     });
@@ -313,6 +313,8 @@
     status().then(function (st) { render(bd, st); });
   }
 
-  window.SMD_APPLE_WATCH = { open: open };
+  // status/connLabel/lastSync let Settings show "Connected" and the last sync on its row without opening this page.
+  function lastSync() { try { return parseInt(localStorage.getItem(LS.lastSync) || "0", 10) || 0; } catch (e) { return 0; } }
+  window.SMD_APPLE_WATCH = { open: open, status: status, connLabel: connLabel, lastSync: lastSync };
   if (typeof module !== "undefined" && module.exports) module.exports = { connLabel: connLabel };
 })();

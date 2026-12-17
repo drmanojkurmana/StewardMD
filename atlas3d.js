@@ -34,7 +34,7 @@
 
   var FLAG_KEY = "smd_atlas3d", QUERY = "atlas3d";
   var MANIFEST_URL = "/atlas/3d/manifest.json", INDEX_URL = "/atlas/3d/index.json";
-  var STATE_W = 64;                       // 64x64 state texture = 4096 part slots
+  var STATE_W = 128;                      // 128x128 state texture = 16384 part slots (5,321 with the atlas body)
   var R2_BASE = "https://models.stewardmd.in/atlas3d";
   // Atlas files (incl. atlas/3d) live on the public media bucket, synced by
   // tools/atlas-media-sync.mjs; atlas/ is excluded from the Pages deploy. One constant,
@@ -85,6 +85,13 @@
   var IMM_REGIONS = [["head", "Head", "brain"], ["neck", "Neck", "thyroid-gland"], ["chest", "Chest", "heart"],
     ["abdomen", "Abdomen", "kidney"], ["pelvis", "Pelvis", "urinary-bladder"]];
   function immEnabled() { return enabled() && flagOn(IMM_KEY, IMM_QUERY, IMM_DEFAULT_ON); }
+  // The whole-body living-CT 3D model (source "body", subject s1045): OFF by default since the
+  // owner's 2026-12-17 order to remove it ("Remove this ... model, see how it looks"). Its tab,
+  // chunks, meshes in search, Show in 3D on the whole-body slices and the whole-body Immersive
+  // all go with it; Immersive CT opens on the torso. The 2D whole-body CT modules stay.
+  // ?a3dbody=1 or localStorage smd_atlas3d_wholebody=1 brings it back on one device.
+  var BODY_KEY = "smd_atlas3d_wholebody", BODY_QUERY = "a3dbody", BODY_DEFAULT_ON = false;
+  function bodyEnabled() { return flagOn(BODY_KEY, BODY_QUERY, BODY_DEFAULT_ON); }
 
   /* ---------- pure helpers (exported for tests) ---------- */
 
@@ -140,6 +147,31 @@
 
   function canonicalOf(sid) { return String(sid == null ? "" : sid).replace(/-/g, "_").toUpperCase(); }
 
+  // Drops the whole-body source from a raw manifest (a new object; the input is not touched).
+  function withoutBody(m) {
+    var bodySrc = (m.sources || []).filter(function (x) { return x.id === "body"; })[0];
+    if (!bodySrc) return m;
+    var out = {}, k;
+    for (k in m) if (Object.prototype.hasOwnProperty.call(m, k)) out[k] = m[k];
+    var mods = {};
+    (bodySrc.modules || []).forEach(function (x) { mods[x] = 1; });
+    out.sources = m.sources.filter(function (x) { return x.id !== "body"; });
+    out.chunks = (m.chunks || []).filter(function (c) { return c.src !== 2; });
+    out.planes = {};
+    Object.keys(m.planes || {}).forEach(function (x) { if (!mods[x]) out.planes[x] = m.planes[x]; });
+    out.canon = {};
+    Object.keys(m.canon || {}).forEach(function (cid) {
+      var e = m.canon[cid];
+      if (!e || !e.body) { out.canon[cid] = e; return; }
+      var c = {};
+      for (k in e) if (Object.prototype.hasOwnProperty.call(e, k) && k !== "body") c[k] = e[k];
+      out.canon[cid] = c;
+    });
+    out.body = null;
+    out.noBody = true;
+    return out;
+  }
+
   function parseManifest(m) {
     var parts = (m.parts || []).map(function (a, i) {
       return { i: i, id: a[0], name: a[1], fma: a[2], sys: a[3], reg: a[4], chunk: a[5], iStart: a[6], iCount: a[7], b: a[8], canon: a[9] || null, src: a[10] || 0, side: a[11] || null };
@@ -163,7 +195,8 @@
       systems: m.systems || [], regions: m.regions || [], canon: canon, fmaToCanon: fmaToCanon,
       links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], byId: byId,
       source: m.source || {}, sources: m.sources || [{ id: "bp3d", name: "Reference body", short: "Reference" }],
-      planes: m.planes || {}, lod: m.lod || null, live: m.live || null, body: m.body || null
+      planes: m.planes || {}, lod: m.lod || null, live: m.live || null, body: m.body || null,
+      atlas: m.atlas || null, tints: m.tints || {}, noBody: !!m.noBody
     };
   }
 
@@ -177,15 +210,17 @@
     if (n.indexOf(q) >= 0) return 1;
     return 0;
   }
-  function search(query, d, limit) {
+  function search(query, d, limit, onlySrc) {
     var q = String(query || "").trim().toLowerCase();
     if (q.length < 2) return [];
     var out = [];
-    d.concepts.forEach(function (c) {
+    if (onlySrc == null) d.concepts.forEach(function (c) {
       var s = score(q, c.name);
       if (s) out.push({ type: "concept", id: c.id, name: c.name, n: c.parts.length, s: s + 0.5 });
     });
     d.parts.forEach(function (p) {
+      if (onlySrc != null ? p.src !== onlySrc : p.src === 3) return;   // atlas meshes are listed only on the atlas body
+      if (d.noBody && p.src === 2) return;                              // the whole-body model is switched off
       var s = score(q, p.name);
       if (s) out.push({ type: "part", i: p.i, name: p.name, sys: p.sys, src: p.src, s: s });
     });
@@ -265,7 +300,9 @@
   }
   // Saved views store part IDS, not indices, so a view survives a manifest that re-orders parts.
   function serializeView(s, d, name) {
-    function ids(set) { return Object.keys(set || {}).filter(function (k) { return set[k] && d.parts[+k]; }).map(function (k) { return d.parts[+k].id; }); }
+    // a view belongs to one body: hides and fades on the other bodies (the atlas membranes) are not part of it
+    var own = SRC_IX[s.src] || 0;
+    function ids(set) { return Object.keys(set || {}).filter(function (k) { return set[k] && d.parts[+k] && (d.parts[+k].src || 0) === own; }).map(function (k) { return d.parts[+k].id; }); }
     var sub = s.subject, subj = null;
     if (sub && sub.kind === "part" && d.parts[sub.i]) subj = { kind: "part", id: d.parts[sub.i].id };
     else if (sub && sub.kind === "canon") subj = { kind: "canon", cid: sub.cid };
@@ -287,7 +324,7 @@
     function fin(x, dflt) { x = +x; return isFinite(x) ? x : dflt; }
     function idx(list) { var o = []; (Array.isArray(list) ? list : []).forEach(function (id) { var i = d.byId[id]; if (i != null) o.push(i); }); return o; }
     function set(list) { var o = {}; idx(list).forEach(function (i) { o[i] = 1; }); return o; }
-    var src = d.sources.some(function (x) { return x.id === v.src; }) ? v.src : "bp3d";
+    var src = d.sources.some(function (x) { return x.id === v.src; }) ? v.src : defaultSrc(d);
     var sel = idx(v.sel), sj = v.subject, subject = null;
     if (sj && sj.kind === "part" && d.byId[sj.id] != null) subject = { kind: "part", i: d.byId[sj.id] };
     else if (sj && sj.kind === "canon" && d.canon[sj.cid]) subject = { kind: "canon", cid: sj.cid };
@@ -315,7 +352,7 @@
       return idxs.length > 0 && idxs.every(isVis);
     }).sort();
   }
-  function quizParts(e, want) { return want === 1 ? (e.live || []) : want === 2 ? (e.body || []) : (e.coverage === "full" ? (e.parts || []) : []); }
+  function quizParts(e, want) { return want === 1 ? (e.live || []) : want === 2 ? (e.body || []) : want === 3 ? (e.atlas || []) : (e.coverage === "full" ? (e.parts || []) : []); }
   function fileSlug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "view"; }
   // CC BY 4.0 credit burned into an exported image (a redistribution), per body. Reference: the
   // licence-mandated string, verbatim. Living CT: built from the source fields the pipeline wrote
@@ -326,6 +363,7 @@
       var s = (d && d[src] && d[src].source) || {};
       return [s.dataset, s.licence, s.doi ? "doi:" + s.doi : ""].filter(Boolean).join(", ");
     }
+    if (src === "atlas" && d && d.atlas && d.atlas.credit) return d.atlas.credit;
     return (d && d.source && d.source.attribution) || BP3D_ATTRIBUTION;
   }
   // Greedy word wrap with an injected width measure (canvas measureText in the app).
@@ -427,6 +465,11 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = "smdAtlas3d"; el.className = "atlas-overlay a3d-overlay";
+      // Every tap in the 3D layer changes the view in place (restore a saved view, pick a search
+      // hit, switch a layer); none is a screen change. view-transitions.js otherwise holds a
+      // full-width row's click and replays it a transition later, so "restore view" landed late
+      // and a second tap in that window acted on the old state.
+      el.setAttribute("data-no-vt", "");
       G.document.body.appendChild(el);
     }
     return el;
@@ -456,7 +499,7 @@
     if (_manifestP) return _manifestP;
     if (!G.fetch) return Promise.reject(new Error("no fetch"));
     _manifestP = fetchAtlasJson(MANIFEST_URL).then(function (m) {
-      st.data = parseManifest(m);
+      st.data = parseManifest(bodyEnabled() ? m : withoutBody(m));
       st.data.systems.forEach(function (s) { st.visible[s.id] = !DEFAULT_OFF[s.id]; });
       return st.data;
     }).catch(function (e) { _manifestP = null; throw e; });
@@ -475,13 +518,35 @@
       return out;
     });
   }
-  // The active chunk set: LOD chunks stand in for the reference body's full chunks on phones;
-  // living-CT chunks (src 1) have one level only. Chunks are keyed by id so sets can coexist.
+  // The Atlas body's phone LOD (pack3d.mjs atlas-lod, meshoptimizer): one LOD chunk per full chunk
+  // (`of`), same system and tint. Used only when it covers EVERY full atlas chunk, so a stale LOD
+  // never shows a body with pieces missing; otherwise the full chunks load.
+  function atlasLod(d) {
+    var lod = d.atlas && d.atlas.lod;
+    if (!lod || !lod.chunks || !lod.chunks.length) return null;
+    var full = d.chunks.filter(function (c) { return c.src === 3; }), of = {};
+    lod.chunks.forEach(function (c) { of[c.of] = true; });
+    if (lod.chunks.length !== full.length || !full.every(function (c) { return of[c.id]; })) return null;
+    return lod.chunks.map(function (c) { return Object.assign({}, c, { src: 3, lod: true }); });
+  }
+  // The active chunk set: LOD chunks stand in for the reference body's and the Atlas body's full
+  // chunks on phones; living-CT chunks (src 1, 2) have one level only. Chunks are keyed by id so
+  // sets can coexist.
   function chunkSet() {
     var d = st.data;
-    var full = d.chunks.filter(function (c) { return !c.src; }), living_ = d.chunks.filter(function (c) { return c.src >= 1; });
+    var full = d.chunks.filter(function (c) { return !c.src; }), living_ = d.chunks.filter(function (c) { return c.src === 1 || c.src === 2; });
+    var za = d.chunks.filter(function (c) { return c.src === 3; });
     var ref = (st.lod && d.lod && d.lod.chunks && d.lod.chunks.length) ? d.lod.chunks.map(function (c) { return Object.assign({}, c, { lod: true }); }) : full;
-    return ref.concat(living_);
+    var zaLod = st.lod ? atlasLod(d) : null;
+    return ref.concat(living_, zaLod || za);
+  }
+  // The Layers "Full detail" row: which body has a phone LOD, and how many triangles full detail is.
+  function lodText(want) {
+    var d = st.data;
+    if (st.lod) return "mobile LOD";
+    var n = want === 3 ? (d.atlas && d.atlas.lod && d.atlas.lod.stats && d.atlas.lod.stats.sourceTriangles)
+      : (d.lod && d.lod.stats && d.lod.stats.sourceTriangles);
+    return n ? (Math.round(n / 1e5) / 10) + "M triangles" : "full detail";
   }
   // Fetch through the shared on-device model cache when it is present (Cache API, else
   // IndexedDB): the second open of the 3D layer costs no network and works offline. Bytes are
@@ -554,9 +619,18 @@
   }
   // Three bodies share the ontology: the reference body (part flag 0), the living torso CT
   // (flag 1, canon[cid].live) and the living whole-body CT (flag 2, canon[cid].body).
-  var SRC_IX = { bp3d: 0, live: 1, body: 2 }, SRC_KEY = { 1: "live", 2: "body" };
+  var SRC_IX = { bp3d: 0, live: 1, body: 2, atlas: 3 }, SRC_KEY = { 1: "live", 2: "body", 3: "atlas" }, SRC_ID = ["bp3d", "live", "body", "atlas"];
+  // The atlas body (Z-Anatomy, tissue-coloured) is the default whenever the manifest carries it.
+  // The body the user last picked (atlas or reference) is remembered; the CT bodies are contextual, never remembered.
+  var SRC_PREF = "smd_atlas3d_body";
+  function defaultSrc(d) {
+    var has = function (id) { return !!(d && d.sources && d.sources.some(function (x) { return x.id === id; })); }, pref = null;
+    try { pref = G.localStorage && G.localStorage.getItem(SRC_PREF); } catch (e) {}
+    if ((pref === "atlas" || pref === "bp3d") && has(pref)) return pref;
+    return has("atlas") ? "atlas" : "bp3d";
+  }
   function srcIndex() { return SRC_IX[st.src] || 0; }
-  function living() { return srcIndex() > 0; }
+  function living() { var i = srcIndex(); return i === 1 || i === 2; }   // the CT bodies (the atlas body, 3, is a reference)
   function canonKey(src) { return SRC_KEY[typeof src === "number" ? src : SRC_IX[src]] || null; }
   // the source whose registered planes include CT module m (the whole-body modules belong to "body")
   function planeSrc(m) {
@@ -626,8 +700,13 @@
     " vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;",
     " vec3 L = normalize(vec3(-0.45, 0.8, 0.55)); vec3 V = normalize(uEye - vP);",
     " float diff = max(dot(n, L), 0.0); float hemi = 0.5 + 0.5 * n.y;",
-    " vec3 H = normalize(L + V); float spec = pow(max(dot(n, H), 0.0), 40.0) * 0.22;",
-    " vec3 c = uColor * (0.32 + 0.22 * hemi + 0.58 * diff) + spec;",
+    // wrapped key + cool fill from the opposite side + a faint rim: forms read as rounded instead of flat-lit
+    " float wrap = max((dot(n, L) + 0.35) / 1.35, 0.0); float fill = max(dot(n, normalize(vec3(0.6, 0.15, -0.45))), 0.0);",
+    " float rim = pow(1.0 - max(dot(n, V), 0.0), 3.0);",
+    " vec3 H = normalize(L + V); float spec = pow(max(dot(n, H), 0.0), 48.0) * 0.16;",
+    " vec3 amb = mix(vec3(0.20, 0.19, 0.18), vec3(0.30, 0.31, 0.33), hemi);",
+    " vec3 c = uColor * (amb + 0.62 * wrap + vec3(0.10, 0.12, 0.15) * fill) + spec + rim * 0.10;",
+    " c = c / (1.0 + 0.18 * c);",
     " c = mix(c, uSel * (0.55 + 0.6 * diff) + spec, vState.g * 0.72);",
     " float dim = shell > 0.5 ? 0.0 : vState.b;",                   // the membrane is never the dim-unselected grey
     " c = mix(c, uBg, dim * 0.35);",
@@ -743,7 +822,7 @@
     var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(raw, c.nrm, c.v * 3), gl.STATIC_DRAW);
     var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(raw, c.pid, c.v), gl.STATIC_DRAW);
     var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(raw, c.idx, c.i), gl.STATIC_DRAW);
-    st.chunks[c.id] = { vb: vb, nb: nb, pb: pb, ib: ib, n: c.i, system: c.system, src: c.src || 0, lod: !!c.lod };
+    st.chunks[c.id] = { vb: vb, nb: nb, pb: pb, ib: ib, n: c.i, system: c.system, src: c.src || 0, lod: !!c.lod, tint: c.tint || null };
   }
   function disposeGL() {
     var R = st.gl; if (!R) return;
@@ -775,7 +854,7 @@
     var ri = st.region ? d.regions.indexOf(st.region) : -1, want = srcIndex();
     for (var i = 0; i < d.parts.length; i++) {
       var p = d.parts[i], o = i * 4;
-      var sysId = d.systems[p.sys].id, shell = p.src >= 1 && sysId === "integumentary";
+      var sysId = d.systems[p.sys].id, shell = (p.src === 1 || p.src === 2) && sysId === "integumentary";
       var vis = st.visible[sysId] && !st.hidden[i] && p.src === want;
       if (ri >= 0 && p.reg !== ri) vis = false;
       if (selSet[i] && p.src === want) vis = true;
@@ -835,7 +914,7 @@
       if (c.src !== want) return;
       var off = sysOffset(si, st.explode);
       gl.uniform3f(prog.u.uOffset, off[0], off[1], off[2]);
-      if (!pick) gl.uniform3fv(prog.u.uColor, new Float32Array(hexRgb(d.systems[si].color)));
+      if (!pick) gl.uniform3fv(prog.u.uColor, new Float32Array(hexRgb((c.tint && d.tints[c.tint]) || d.systems[si].color)));
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.nb); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.SHORT, true, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_SHORT, false, 0, 0);
@@ -1055,6 +1134,7 @@
     if (!d.sources.some(function (s) { return s.id === id; })) return;
     if (st.src === id) return;
     st.src = id;
+    if (id === "atlas" || id === "bp3d") { try { G.localStorage.setItem(SRC_PREF, id); } catch (e) {} }
     if (!(opts && opts.keepSel)) { st.sel = []; st.subject = null; closeSheet(); }
     if (st.plane && planeSrc(st.plane.m) !== id) st.plane = null;
     st.region = "";
@@ -1067,9 +1147,12 @@
   // angle (they are real, and huge); hide them until asked, the way the reference body hides
   // muscles and skin. Selecting COLON or SMALL_BOWEL still shows them (selection wins).
   var LIVE_BOWEL = ["LIVE_small_bowel", "LIVE_colon", "LIVE_duodenum", "BODY_small_bowel", "BODY_colon", "BODY_duodenum"];
+  // The atlas body's wrapping membranes and fasciae (za_merge.py lists them)
+  // hide every organ the same way; they ride the same default-hidden switch.
+  function wrapIds() { var d = st.data; return LIVE_BOWEL.concat((d && d.atlas && d.atlas.hide) || []); }
   function liveDefaults() {
     var d = st.data; if (!d) return;
-    LIVE_BOWEL.forEach(function (id) {
+    wrapIds().forEach(function (id) {
       var i = d.byId[id]; if (i == null) return;
       if (st.bowel) delete st.hidden[i]; else st.hidden[i] = 1;
     });
@@ -1081,13 +1164,13 @@
     var v = VIEWS[st.view] || VIEWS[0];
     // The living torso is nearly square; on a tall phone canvas the width-fit leaves it small,
     // so it may fill the width (the bottom bar never covers the body's centre).
-    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitDistance(b, 34, aspect) * (want ? 0.86 : 1.02) };
+    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitDistance(b, 34, aspect) * (living() ? 0.86 : 1.02) };
     schedule();
   }
   function setLod(on) {
     if (!!on === st.lod) return;
     st.lod = !!on;
-    dropChunks(function (c) { return !c.src; });
+    dropChunks(function (c) { return !c.src || c.src === 3; });
     ensureChunks(); invalidate();
   }
   function cycleView() {
@@ -1240,6 +1323,10 @@
   function select(idxs, subject, opts) {
     st.sel = idxs.slice(); st.subject = subject || null;
     if (!st.sel.length) st.isolate = false;
+    // a part or concept that lives on another body (a reference-body concept picked while on the
+    // atlas body) switches the body, or the selection would be invisible
+    var s0 = st.sel.length && st.data ? st.data.parts[st.sel[0]].src : srcIndex();
+    if (!st.imm && s0 !== srcIndex() && st.sel.every(function (i) { return st.data.parts[i].src === s0; })) setSource(SRC_ID[s0], { keepSel: true, keepCam: true });
     applyState();
     var missing = neededChunks();
     if (missing.length) ensureChunks();
@@ -1255,8 +1342,10 @@
     // A living source wins when the caller (a living CT module) asked for it, or when the viewer
     // is already on that body; otherwise the reference meshes. Structures with no reference row
     // yet (kind "live": thyroid, carotids, humerus...) exist only on the living bodies.
-    var live = e.live || [], body = e.body || [], ref = e.parts || e.related || [];
-    function own(src) { return src === "live" ? live : src === "body" ? body : ref; }
+    var live = e.live || [], body = e.body || [], ref = e.parts || e.related || [], atl = e.atlas || [];
+    function own(src) { return src === "live" ? live : src === "body" ? body : src === "atlas" ? atl : ref; }
+    // the atlas body wins whenever it has the structure and the caller did not ask for a CT body
+    if (atl.length && prefer !== "live" && prefer !== "body" && prefer !== "bp3d" && (st.src === "atlas" || prefer === "atlas")) return { src: "atlas", idxs: atl };
     if ((prefer === "live" || prefer === "body") && own(prefer).length) return { src: prefer, idxs: own(prefer) };
     // A structure the reference body only has "related" pieces for (liver, lungs, lobes) IS
     // a real surface on the living bodies: that is the whole reason they exist.
@@ -1320,7 +1409,7 @@
   // sit in st.hidden too, and must not show up as "Show all 3".
   function userHiddenCount() {
     var d = st.data, n = 0, dflt = {}, want = srcIndex();
-    if (d && !st.bowel) LIVE_BOWEL.forEach(function (id) { if (d.byId[id] != null) dflt[d.byId[id]] = 1; });
+    if (d && !st.bowel) wrapIds().forEach(function (id) { if (d.byId[id] != null) dflt[d.byId[id]] = 1; });
     Object.keys(st.hidden).forEach(function (k) { if (st.hidden[k] && !dflt[k] && d && d.parts[+k] && d.parts[+k].src === want) n++; });
     return n;
   }
@@ -1360,11 +1449,11 @@
     var rs = [""].concat(st.data.regions.filter(function (r) { return r !== "BODY" && present[r]; }));
     el.innerHTML = rs.map(function (r) {
       // the living body is one patient's scan (lower chest to hips), never a whole body
-      return '<button class="atlas-chip' + (st.region === r ? " on" : "") + '" data-a3d-act="region" data-r="' + esc(r) + '">' + esc(r ? regionLabel(r) : (living() ? "Whole scan" : "Whole body")) + "</button>";
+      return '<button class="atlas-chip' + (st.region === r ? " on" : "") + '" data-a3d-act="region" data-r="' + esc(r) + '">' + esc(r ? regionLabel(r) : (living() ? "Whole scan" : (st.data.noBody ? "All" : "Whole body"))) + "</button>";
     }).join("");
     var sub = G.document.getElementById("a3dSub");
     var srcName = (st.data.sources.filter(function (s) { return s.id === st.src; })[0] || {}).name || "";
-    if (sub) sub.textContent = (st.region ? regionLabel(st.region) + " · " : "") + (st.src === "body" ? "Whole-body living CT" : st.src === "live" ? "Living-patient CT" : "BodyParts3D reference body");
+    if (sub) sub.textContent = (st.region ? regionLabel(st.region) + " · " : "") + (st.src === "body" ? "Whole-body living CT" : st.src === "live" ? "Living-patient CT" : st.src === "atlas" ? "Z-Anatomy atlas body" : "BodyParts3D reference body");
   }
   function paintBar() {
     var el = G.document.getElementById("a3dBar"); if (!el || !st.data) return;
@@ -1421,6 +1510,9 @@
   }
   function paintProgress() {
     var el = G.document.getElementById("a3dProgress"); if (!el) return;
+    var busy = !st.err && !st.lost && (!st.data || Object.keys(st.loading).length || neededChunks().length);
+    // A scan line passes over the body while its parts stream in (atlas3d.css .a3d-scanning), under the progress pill.
+    if (el.parentNode && el.parentNode.classList) el.parentNode.classList.toggle("a3d-scanning", !!busy);
     el.removeAttribute("role"); el.removeAttribute("aria-valuenow"); el.removeAttribute("aria-valuemin"); el.removeAttribute("aria-valuemax"); el.removeAttribute("aria-label");
     if (st.err) { el.hidden = false; el.className = "a3d-progress err"; el.setAttribute("role", "alert"); el.textContent = st.err; return; }
     if (st.lost) { el.hidden = false; el.className = "a3d-progress"; el.setAttribute("role", "status"); el.textContent = "Restoring the 3D view"; return; }
@@ -1452,12 +1544,15 @@
     var want = srcIndex();
     counts = {};
     d.parts.forEach(function (p) { if (p.src !== want) return; var id = d.systems[p.sys].id; counts[id] = (counts[id] || 0) + 1; });
+    var lodLi = '<li><label><input type="checkbox" data-a3d-act="lod" ' + (st.lod ? "" : "checked") + '><i style="background:#43d9c6"></i><span>Full detail</span><small>' + lodText(want) + "</small></label></li>";
     var lodRow = (d.lod && want === 0)
-      ? '<li><label><input type="checkbox" data-a3d-act="lod" ' + (st.lod ? "" : "checked") + '><i style="background:#43d9c6"></i><span>Full detail</span><small>' + (st.lod ? "mobile LOD" : "2.3M triangles") + "</small></label></li>"
+      ? lodLi
       : (want === 1
         ? '<li><label><input type="checkbox" data-a3d-act="shell" ' + (st.shell ? "checked" : "") + '><i style="background:#c9a58a"></i><span>Body outline</span><small>skin from the CT</small></label></li>' +
           '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d9a066"></i><span>Bowel</span><small>small bowel, colon, duodenum</small></label></li>'
-        : "");
+        : want === 3 && st.data.atlas && (st.data.atlas.hide || []).length
+          ? (atlasLod(d) ? lodLi : "") + '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d8cabd"></i><span>Membranes</span><small>fasciae, pleura, omenta, bursae</small></label></li>'
+          : "");
     if (want === 1) delete counts.integumentary;   // the skin is the outline row, not a layer
     return '<div class="a3d-panel" id="a3dSystems"><div class="atlas-top">' +
       '<button class="atlas-back" data-a3d-act="panelclose" aria-label="Close">‹</button>' +
@@ -1546,7 +1641,7 @@
       ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(name, pad * 2, f.h - pad * 1.5 - fs * 0.8);
     }
     var d = new Date(), stamp = d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2);
-    var fname = "radioanatome-3d-" + fileSlug(name || (st.src === "body" ? "whole-body-ct" : st.src === "live" ? "living-ct" : "reference-body")) + "-" + stamp + ".png";
+    var fname = "radioanatome-3d-" + fileSlug(name || (st.src === "body" ? "whole-body-ct" : st.src === "live" ? "living-ct" : st.src === "atlas" ? "atlas-body" : "reference-body")) + "-" + stamp + ".png";
     return new Promise(function (res, rej) {
       cv.toBlob(function (b) { if (b) res({ blob: b, name: fname, title: name || "3D Anatomy", credit: credit, lines: lines.length, bandH: bandH }); else rej(new Error("The image could not be encoded.")); }, "image/png");
     });
@@ -1559,7 +1654,7 @@
       if (G.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
         return blobB64(r.blob).then(function (b64) {
           return P.Filesystem.writeFile({ path: r.name, data: b64, directory: "CACHE" });
-        }).then(function (w) { return P.Share.share({ title: r.title, url: w.uri, dialogTitle: "Share image" }); });
+        }).then(function (w) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (x) {} return P.Share.share({ title: r.title, url: w.uri, dialogTitle: "Share image" }); });
       }
       var file = null; try { file = new G.File([r.blob], r.name, { type: "image/png" }); } catch (e) {}
       var nav = G.navigator;
@@ -1680,6 +1775,7 @@
         "Licence: " + esc(s.licenceUrl || "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html") + "<br>" +
         "Dataset: " + esc(s.dataset || "BodyParts3D 4.0") + " · " + esc(s.datasetUrl || "") + "<br>" +
         "Changes: geometry simplified and repacked for mobile; duplicate meshes removed; display-system labels corrected. Packaging derived from Human Atlas (" + esc((s.via && s.via.repo) || "github.com/ashemag/human-atlas") + ", MIT).</p>" +
+      (st.data && st.data.atlas ? '<p class="atlas-prose atlas-credit">Atlas body: Z-Anatomy (Lluis Vinent Juanico, Gauthier Kervyn), licensed under CC BY-SA 4.0, built on the BodyParts3D models credited above.<br>' + "Licence: https://creativecommons.org/licenses/by-sa/4.0/<br>Source: github.com/LluisV/Z-Anatomy<br>Changes: geometry simplified and repacked for mobile; label objects and muscle attachment patches omitted; coloured by tissue. These adapted models are shared under the same licence.</p>" : "") +
       (st.data && st.data.live ? '<p class="atlas-prose atlas-credit">Living CT: CT images and expert segmentations from the TotalSegmentator dataset (Wasserthal et al.), CC BY 4.0 - doi:10.5281/zenodo.10047292. Surfaces are meshed from the dataset\'s masks of one subject; one living patient, not a certified normal. The scan spans the lower chest to the upper thighs, so structures at its top and bottom edges (lungs, liver dome, femurs) are cut flat where the scan ends. The body outline is the patient\'s own skin, thresholded from the CT.</p>' : "") +
       "</div></div>";
   }
@@ -1733,7 +1829,7 @@
       if (ce && ((ce.live && ce.live.length) || (ce.body && ce.body.length)))
         srcNote = '<p class="atlas-prose a3d-srcnote">' + (living() && ce[canonKey(st.src)] && ce[canonKey(st.src)].length
           ? (st.src === "body" ? "Living-patient surface: meshed from the same CT the whole-body slices are cut from." : "Living-patient surface: meshed from the same CT the torso slices are cut from.")
-          : "Also available as a living-patient surface: switch to Living CT or Whole body, or tap Show in 3D on a living CT row.") + "</p>";
+          : (st.data.noBody ? "Also available as a living-patient surface: switch to Living CT, or tap Show in 3D on a living CT row." : "Also available as a living-patient surface: switch to Living CT or Whole body, or tap Show in 3D on a living CT row.")) + "</p>";
       var rel = "";
       if (ce && ce.related && ce.related.length && !(s.kind === "part") && !living())
         rel = '<button class="a3d-link" data-a3d-act="related" data-c="' + esc(cid) + '"><b>3D</b><span>Show related structures</span><small>' + ce.related.length + " meshes</small></button>";
@@ -1788,7 +1884,7 @@
 
   function paintResults(q) {
     var box = G.document.getElementById("a3dResults"); if (!box || !st.data) return;
-    var hits = search(q, st.data, 30);
+    var hits = search(q, st.data, 30, st.src === "atlas" ? 3 : null);
     if (!hits.length) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
     box.innerHTML = hits.map(function (h) {
@@ -1801,7 +1897,7 @@
 
   function onClick(e) {
     var grab = e.target && e.target.closest ? e.target.closest(".a3d-sheet .atlas-grab, .a3d-sheet .atlas-sheet-ttl") : null;
-    if (grab) { var sh = G.document.getElementById("a3dSheet"); if (sh) sh.classList.toggle("full"); return; }
+    if (grab) { var sh = G.document.getElementById("a3dSheet"); if (sh) { sh.classList.toggle("full"); try { G.SMD_HAPTICS && G.SMD_HAPTICS.selection(); } catch (x) {} } return; }
     var ctBox = st.imm && e.target && e.target.closest ? e.target.closest("#a3dCtBox") : null;
     if (ctBox) { immTapCt(e, ctBox); return; }
     var t = e.target && e.target.closest ? e.target.closest("[data-a3d-act]") : null;
@@ -1877,7 +1973,7 @@
     if (act === "bowel") { st.bowel = !!t.checked; liveDefaults(); applyState(); invalidate(); }
     if (act === "immall" && st.imm) { st.imm.all = !!t.checked; paintImm(); }
     if (act === "immslice" || act === "immabove") onInput(e);
-    if (act === "lod") { setLod(!t.checked); var sm = t.parentNode && t.parentNode.querySelector("small"); if (sm) sm.textContent = st.lod ? "mobile LOD" : "2.3M triangles"; }
+    if (act === "lod") { setLod(!t.checked); var sm = t.parentNode && t.parentNode.querySelector("small"); if (sm) sm.textContent = lodText(srcIndex()); }
     if (act === "explode") { st.explodeTarget = (+t.value || 0) / 100; schedule(); }
     if (act === "slice" && st.plane) { setPlane(st.plane.m, +t.value, { noFocus: true }); if (st.subject) openSheet(); }
     if (act === "xray" || act === "clippos") onInput(e);
@@ -2204,7 +2300,8 @@
       }
       // Opened from a living-torso slice: land on the living body with THAT slice as the cut.
       var fromLive = opts.from && d.planes[opts.from.m] && d.planes[opts.from.m][String(opts.from.i)];
-      if (opts.src === "live" || opts.src === "body" || fromLive) setSource(fromLive ? planeSrc(opts.from.m) : opts.src, { keepCam: true });
+      if (!opts.src && !fromLive) { st.src = defaultSrc(d); liveDefaults(); applyState(); paintChips(); paintBar(); }
+      if (opts.src === "live" || opts.src === "body" || opts.src === "atlas" || fromLive) setSource(fromLive ? planeSrc(opts.from.m) : opts.src, { keepCam: true });
       if (opts.canon && d.canon[opts.canon]) selectCanon(opts.canon, { noFocus: !!fromLive, prefer: fromLive ? planeSrc(opts.from.m) : opts.src });
       else if (opts.region) setRegion(opts.region);
       if (fromLive) setPlane(opts.from.m, opts.from.i);
@@ -2250,6 +2347,7 @@
   G.ATLAS3D = G.ATLAS3D || {};
   G.ATLAS3D.enabled = enabled;
   G.ATLAS3D.immEnabled = immEnabled;
+  G.ATLAS3D.bodyEnabled = bodyEnabled;
   G.ATLAS3D.openImmersive = function (mid) { if (isOpen()) close(); open({ immersive: true, module: mid }); };
   G.ATLAS3D.open = open;
   G.ATLAS3D.close = close;
@@ -2272,7 +2370,7 @@
   G.ATLAS3D._applyView = applyView;
   G.ATLAS3D._quizTap = quizTap;
   G.ATLAS3D._pure = {
-    canonicalOf: canonicalOf, parseManifest: parseManifest, search: search, unionBounds: unionBounds,
+    canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
     fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,

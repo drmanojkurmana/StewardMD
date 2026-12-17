@@ -86,16 +86,17 @@
     ],
     "severityClassification": "Staged clinical classification per Harrison: Stage 1 - early localized infection (erythema migrans at the bite site). Stage 2 - early disseminated infection (secondary annular skin lesions, neurologic involvement such as meningitis/cranial neuritis/radiculoneuritis/peripheral neuritis, carditis with atrioventricular nodal block, and migratory musculoskeletal pain). Stage 3 - late/persistent infection (intermittent or persistent arthritis, and rarely chronic encephalopathy, polyneuropathy, or acrodermatitis chronica atrophicans). For diagnostic/testing purposes, the American College of Physicians algorithm stratifies by pretest probability: high (EM - treat empirically without serology), intermediate (e.g., oligoarticular arthritis - test and treat if positive), and low (nonspecific symptoms - neither test nor treat).",
     "references": [
-      "Harrison 22e p.1448"
+      "Harrison 22e p.1448",
+      "Lantos PM et al: Clinical practice guidelines by the Infectious Diseases Society of America, American Academy of Neurology and American College of Rheumatology: 2020 guidelines for the prevention, diagnosis and treatment of Lyme disease. Clin Infect Dis 72:e1, 2021"
     ],
     "crossLinks": [],
     "management": [
-      "First-line oral doxycycline for erythema migrans and early disease, with amoxicillin or cefuroxime as alternatives in pregnancy or young children",
+      "First-line oral doxycycline for erythema migrans and early disease (10 days for adults, IDSA/AAN/ACR 2020), with amoxicillin or cefuroxime as alternatives in pregnancy or young children",
       "Intravenous ceftriaxone or penicillin for neuroborreliosis, high-grade atrioventricular block or other severe disseminated disease",
-      "Oral doxycycline for Lyme arthritis, reserving parenteral therapy or a repeat course for persistent synovitis",
+      "Oral doxycycline, amoxicillin or cefuroxime for 28 days for Lyme arthritis, reserving parenteral therapy or a repeat course for persistent synovitis",
       "Cardiac monitoring with temporary pacing support for symptomatic high-grade heart block",
       "Symptomatic measures such as non-steroidal anti-inflammatory drugs for arthralgia and eye protection for facial-nerve palsy",
-      "Tick-bite prevention, prompt tick removal and post-exposure doxycycline prophylaxis after high-risk bites",
+      "Tick-bite prevention, prompt tick removal and a single 200 mg dose of doxycycline within 72 hours of removing a high-risk tick (an Ixodes tick attached 36 hours or more in an endemic area)",
       "Reassure and monitor recovery, since most patients resolve fully and prolonged antibiotic courses are not indicated for lingering non-specific symptoms"
     ]
   },
@@ -122,7 +123,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line oral doxycycline for erythema migrans and early disease, with amoxicillin or cefuroxime as alternatives in pregnancy or young children"
+          "action": "Targeted management: First-line oral doxycycline for erythema migrans and early disease (10 days for adults, IDSA/AAN/ACR 2020), with amoxicillin or cefuroxime as alternatives in pregnancy or young children"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -164,7 +165,7 @@
         ],
         [
           "Management Strategy",
-          "First-line oral doxycycline for erythema migrans and early disease, with amoxicillin or cefuroxime as alternatives in pregnancy",
+          "First-line oral doxycycline for erythema migrans and early disease (10 days for adults, IDSA/AAN/ACR 2020), with amoxicillin or cefuroxime as alternatives in pregnancy",
           "Core treatment modality"
         ],
         [

@@ -421,6 +421,7 @@
         var textEl = container.querySelector("#rmd-blinding-text");
         if (textEl && G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
           G.navigator.clipboard.writeText(textEl.textContent).then(function () {
+            try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
             copyBlindingBtn.textContent = "Copied!";
             setTimeout(function () { copyBlindingBtn.textContent = "Copy"; }, 2000);
           });

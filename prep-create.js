@@ -678,7 +678,7 @@
      settings (exam, difficulty, name, the own-material check) and "Make 10 questions". cs holds them across screens. */
   var cs = { kind: "paste", text: "", title: "", own: false, pdf: null, sel: [], anchor: 0, rangeOn: false, pgMsg: "", spec: "", exam: null, diff: "mix",
     err: "", busy: "", pending: null, imgs: null, imgOn: {}, pendingImg: null };
-  var job = null, jobResult = null, profiles = {}, note = "", restoredOnce = false;   // note: what the reader could not read as text (readNote)
+  var job = null, jobResult = null, profiles = {}, note = "", restoredOnce = false, restoreHooked = false;   // note: what the reader could not read as text (readNote)
 
   function readCaps() { try { return JSON.parse(G.localStorage.getItem(CAPS_KEY) || "null"); } catch (e) { return null; } }
   function writeCaps(c) { try { G.localStorage.setItem(CAPS_KEY, JSON.stringify(c)); } catch (e) {} }
@@ -742,12 +742,15 @@
   function renderDecks(host) {
     var esc = host.esc, cl = capsNow();
     host.paint(host.bar("Your decks", "Questions and cards from your PDF or notes", "back") + '<div class="pn-body" id="pcDecksView"><div id="pcHb"></div>' +
-      '<button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      // Two ways in, side by side (owner 2026-12-07): make questions from your PDF or notes, or bring in MCQs you already have.
+      '<div class="pc-mk2"><button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      (G.PREP_IMPORT ? '<button type="button" class="pn-btn" data-act="g-imp">' + host.ico("dl") + " Import MCQs</button>" : "") + "</div>" +
       (cl ? '<p class="pn-mut pn-small pc-capl" id="pcCapLine">' + esc(cl) + "</p>" : "") +
       (job && !jobResult ? '<button type="button" class="pn-mod pc-live" data-act="c-prog"><span class="pc-pulse" aria-hidden="true"></span><span class="pn-mb"><b>Making questions for ' + esc(job.m.title) + "</b><small>" + job.round.accepted + " of " + job.round.target + " ready. Show progress</small></span>" + host.ico("chev") + "</button>" : "") +
       '<div id="pcDecks" class="pc-decks" aria-busy="true"><div class="pc-skel" aria-hidden="true"></div><div class="pc-skel" aria-hidden="true"></div><p class="pn-load" role="status">Loading your decks…</p></div>' +
       '<p class="pn-note" id="pcKeep">' + esc(keepNote()) + "</p></div>");
     fillDecks(host);
+    if (DK.onRestore && !restoreHooked) { restoreHooked = true; DK.onRestore(function () { if (onTop("#pcDecksView", host)) fillDecks(host); }); }
     // Decks missing on this phone come back from its files, then from the account (once a session, after sign-in).
     if (!restoredOnce) {
       restoredOnce = true;
@@ -782,6 +785,8 @@
     var bits = [host.fmt(st.n) + " of " + st.max + " questions"];
     if (st.acc != null) bits.push(st.acc + "% correct");
     if (st.due) bits.push(host.fmt(st.due) + " due");
+    var wh = DK.where ? DK.where(m.id) : null;   // signed in only: where this deck lives
+    if (wh) bits.push(wh === "acct" ? "In your account" : wh === "wait" ? "Syncs next month" : "On this phone only");
     var tag = busy ? "Making" : paused ? "Paused" : m.cost && m.cost.stopped && m.cost.stopped !== "deck-full" ? stopWord(m.cost.stopped) : "";
     var pl = !busy && partlyLine(m, st.n);   // a partly made deck or module says so, with how to finish it
     var frac = st.n ? Math.min(1, st.answered / st.n) : 0;

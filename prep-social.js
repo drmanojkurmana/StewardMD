@@ -371,8 +371,8 @@
   }
   function share(code) {
     var text = "Join my PrepNucleus study group in StewardMD. Group code: " + code;
-    var copied = function () { H.toast("Code copied."); };
-    try { if (G.navigator.share) return G.navigator.share({ text: text }).then(null, function () {}); } catch (e) {}
+    var copied = function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} H.toast("Code copied."); };
+    try { if (G.navigator.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return G.navigator.share({ text: text }).then(null, function () {}); } } catch (e) {}
     try { if (G.navigator.clipboard) return G.navigator.clipboard.writeText(text).then(copied, function () { H.toast("Group code: " + code); }); } catch (e) {}
     H.toast("Group code: " + code);
   }

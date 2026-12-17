@@ -7,8 +7,9 @@
    own flag smd_prep_arena (default ON, ?arena=0 off) decides whether the Compete section shows. prep-lessons.js (Lessons) has
    no flag of its own: a module shows its Lesson row only when prep/lessons/v1/index.json lists it. prep-plan.js
    (onboarding, readiness, today's plan) and prep-flash.js (module flashcards) have no flag of their own either.
-   prep-sync.js (opt-in encrypted sync), prep-nudges.js (smart study nudges, optional) and prep-native.js (reminder,
-   widget, Live Activity) load with them. prep-pro.js (free tier gates, pricing; flag smd_prep_pro_enforce, default OFF) and prep-social.js are optional: a
+   prep-acct.js scopes progress to the signed-in account (flag smd_prep_acct, default ON, "0" off); it loads first on the first open, before prep.js reads the store;
+   prep-sync.js (encrypted sync, on for a signed-in account unless switched off), prep-nudges.js (smart study nudges, optional) and prep-native.js (reminder,
+   widget, Live Activity) load with them. prep-pro.js (free tier gates, pricing; flag smd_prep_pro_enforce, default ON) and prep-social.js are optional: a
    404 skips them. prep-motion.js (springs, ring draw, haptics on answers and finishes; vendor/motion/motion.js fetched on
    first open) is optional too: without it every screen shows its final state through prep.css. prep-viewer.js is the one
    full-screen image viewer (pinch, pan, double tap, swipe down); optional so an older build falls back to the in-screen zoom.
@@ -20,7 +21,8 @@
    feature is on for this account). prep-profiles.js (the versioned exam profiles, generated from
    prep/assess/profiles) and prep-assess.js (the assessment engine) load before prep.js, which reads its mock patterns from
    them. prep-coach.js (IQoach capture and deterministic analysis) and prep-knowyouriq-data.js (its
-   compiled exam-importance weights) load with them, before prep.js.
+   compiled exam-importance weights) load with them, before prep.js. prep-shuffle.js (option shuffle per attempt, flag
+   smd_prep_shuffle default ON, optional) loads just before prep.js.
    prep-tests.js is the Tests tab's test types (flag smd_prep_tests2, default ON since 2026-10-11; optional). prep-nucleus360.js is
    Nucleus360, learn-a-topic-A-to-Z (flag smd_prep_nucleus360, default ON; optional: without it no Nucleus360 entry
    shows and every screen renders as before). prep-reason.js is
@@ -37,12 +39,12 @@
    OFF, optional). */
 (function (G) {
   "use strict";
-  var V = "prep231";
+  var V = "prep277";
   // Layer C (prep-source, prep-decks, prep-cards, prep-create) after prep.js; prep-create.js reads the two before it.
-  var CSS = ["prep.css", "prep-create.css", "prep-plan.css", "prep-flash.css", "prep-pro.css", "prep-social.css", "prep-setup.css", "prep-ask.css", "prep-lx.css", "prep-ids.css", "prep-qgen.css", "prep-tests.css", "prep-coach.css", "prep-nav.css", "prep-pearl.css", "prep-action-row.css", "prep-tools.css", "prep-timetable.css", "prep-play.css", "prep-focus.css"];
-  var JS = ["prep-bank-client.js", "specialty-core.js", "specialty-bank.js", "prep-profiles.js", "prep-assess.js", "prep-coach.js", "prep-insight.js", "prep-knowyouriq-data.js", "prep.js", "prep-listfmt.js", "prep-expfmt.js", "prep-reason.js", "prep-tests.js", "prep-nucleus360.js", "prep-viewer.js", "prep-motion.js", "prep-tide.js", "prep-nav.js", "prep-sync.js", "prep-arena.js", "prep-action-row.js", "prep-pearl.js", "prep-voice.js", "prep-lessons.js", "prep-imglearn.js", "prep-pyq.js", "prep-rad.js", "prep-pyqss.js", "prep-ids.js", "prep-setup.js", "prep-ss-groups.js", "prep-timetable.js", "prep-plan.js", "prep-welcome.js", "prep-nudges.js", "prep-native.js", "prep-flash.js", "prep-teacher.js", "prep-ask.js", "prep-pro.js", "prep-social.js", "prep-source.js", "prep-decks.js", "prep-cards.js", "prep-create.js", "prep-qgen.js", "prep-import.js", "prep-tools.js", "prep-play.js", "prep-focus.js", "prep-mascot.js", "prep-mascot-pack.js", "prep-buddy.js"];
+  var CSS = ["prep.css", "prep-create.css", "prep-plan.css", "prep-ob2.css", "prep-flash.css", "prep-pro.css", "prep-social.css", "prep-setup.css", "prep-ask.css", "prep-lx.css", "prep-ids.css", "prep-qgen.css", "prep-tests.css", "prep-coach.css", "prep-nav.css", "prep-pearl.css", "prep-action-row.css", "prep-tools.css", "prep-timetable.css", "prep-play.css", "prep-focus.css"];
+  var JS = ["prep-acct.js", "prep-bank-client.js", "specialty-core.js", "specialty-bank.js", "prep-profiles.js", "prep-assess.js", "prep-coach.js", "prep-insight.js", "prep-shuffle.js", "prep-knowyouriq-data.js", "prep.js", "prep-listfmt.js", "prep-expfmt.js", "prep-reason.js", "prep-tests.js", "prep-nucleus360.js", "prep-viewer.js", "prep-motion.js", "prep-tide.js", "prep-nav.js", "prep-sync.js", "prep-arena.js", "prep-action-row.js", "prep-pearl.js", "prep-voice.js", "prep-lessons.js", "prep-imglearn.js", "prep-pyq.js", "prep-rad.js", "prep-pyqss.js", "prep-ids.js", "prep-setup.js", "prep-ss-groups.js", "prep-timetable.js", "prep-ob2.js", "prep-plan.js", "prep-welcome.js", "prep-nudges.js", "prep-native.js", "prep-flash.js", "prep-teacher.js", "prep-ask.js", "prep-pro.js", "prep-social.js", "prep-source.js", "prep-decks.js", "prep-cards.js", "prep-create.js", "prep-qgen.js", "prep-import.js", "prep-tools.js", "prep-play.js", "prep-focus.js", "prep-mascot.js", "prep-mascot-pack.js", "prep-buddy.js"];
   // Optional files: a missing one (404, not yet shipped) is skipped instead of failing PrepNucleus.
-  var OPTIONAL = { "prep-voice.js": 1, "prep-bank-client.js": 1, "prep-reason.js": 1, "prep-tests.js": 1, "prep-nucleus360.js": 1, "prep-viewer.js": 1, "prep-ask.js": 1, "prep-setup.js": 1, "prep-rad.js": 1, "prep-motion.js": 1, "prep-tide.js": 1, "prep-nav.js": 1, "prep-ids.js": 1, "prep-sync.js": 1, "prep-pro.js": 1, "prep-social.js": 1, "prep-nudges.js": 1, "prep-qgen.js": 1, "prep-import.js": 1, "prep-tools.js": 1, "prep-timetable.js": 1, "prep-play.js": 1, "prep-focus.js": 1, "prep-welcome.js": 1, "prep-mascot.js": 1, "prep-mascot-pack.js": 1, "prep-buddy.js": 1, "prep-sound-spotify.js": 1, "prep-medigram-data.js": 1, "prep-medigram-media.js": 1, "prep-medigram-videos.js": 1, "prep-medigram.js": 1, "prep-sound-core.js": 1, "prep-sound-providers.js": 1, "prep-sound-player.js": 1, "prep-sound-native.js": 1, "prep-sound-system.js": 1, "prep-sound-web.js": 1, "prep-sound.js": 1, "prep-sound-player.css": 1, "study.js": 1, "study.css": 1, "study-ink.js": 1, "study-ink.css": 1, "study-select.js": 1, "study-select.css": 1, "study-pages.js": 1, "study-insert.js": 1, "study-library.js": 1, "study-media.js": 1 };
+  var OPTIONAL = { "prep-shuffle.js": 1, "prep-acct.js": 1, "prep-cohort.js": 1, "prep-cohort.css": 1, "prep-voice.js": 1, "prep-bank-client.js": 1, "prep-reason.js": 1, "prep-tests.js": 1, "prep-nucleus360.js": 1, "prep-viewer.js": 1, "prep-ask.js": 1, "prep-setup.js": 1, "prep-rad.js": 1, "prep-motion.js": 1, "prep-tide.js": 1, "prep-nav.js": 1, "prep-ids.js": 1, "prep-sync.js": 1, "prep-pro.js": 1, "prep-social.js": 1, "prep-nudges.js": 1, "prep-qgen.js": 1, "prep-import.js": 1, "prep-tools.js": 1, "prep-timetable.js": 1, "prep-play.js": 1, "prep-focus.js": 1, "prep-welcome.js": 1, "prep-ob2.js": 1, "prep-ob2.css": 1, "prep-mascot.js": 1, "prep-mascot-pack.js": 1, "prep-buddy.js": 1, "prep-sound-spotify.js": 1, "prep-medigram-data.js": 1, "prep-medigram-media.js": 1, "prep-medigram-videos.js": 1, "prep-medigram.js": 1, "prep-sound-core.js": 1, "prep-sound-providers.js": 1, "prep-sound-player.js": 1, "prep-sound-native.js": 1, "prep-sound-system.js": 1, "prep-sound-web.js": 1, "prep-sound.js": 1, "prep-sound-player.css": 1, "study.js": 1, "study.css": 1, "study-core.js": 1, "study-ink.js": 1, "study-native.js": 1, "study-ink.css": 1, "study-select.js": 1, "study-select.css": 1, "study-pages.js": 1, "study-insert.js": 1, "study-library.js": 1, "study-media.js": 1 };
   // PrepReels (MediGram, flag smd_prep_medigram, default ON since 2026-11-17, requires smd_prep; "0" turns it off): loaded lazily only when on.
   var MG_CSS = ["prep-medigram.css"], MG_JS = ["prep-medigram-data.js", "prep-medigram-media.js", "prep-medigram-videos.js", "prep-medigram.js"];
   function mgOn() { try { var q = (G.location.search.match(/[?&]medigram=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return enabled() && G.localStorage.getItem("smd_prep_medigram") !== "0"; } catch (e) { return false; } }
@@ -62,6 +64,17 @@
   }
   // Study Studio (flag smd_study, default ON since 2026-11-15 like smd_prep, requires smd_prep; "0" turns it off): lazy like Sound; no study file downloads while off.
   function studyOn() { try { var q = (G.location.search.match(/[?&]study=([^&]+)/) || [])[1]; if (q != null) return enabled() && (q === "1" || q === "on" || q === "true"); return enabled() && G.localStorage.getItem("smd_study") !== "0"; } catch (e) { return false; } }
+  // College cohort weekly leaderboards (flag smd_prep_cohort, default OFF, requires smd_prep): lazy-loaded only when on.
+  var COHORT_CSS = ["prep-cohort.css"], COHORT_JS = ["prep-cohort.js"];
+  function cohortOn() {
+    try {
+      if (!enabled()) return false;
+      if (G.SMD_PREP_COHORT_FLAGS && G.SMD_PREP_COHORT_FLAGS.isOn) return G.SMD_PREP_COHORT_FLAGS.isOn();
+      var q = (G.location.search.match(/[?&]cohort=([^&]+)/) || [])[1];
+      if (q != null) return q === "1" || q === "on" || q === "true";
+      return G.localStorage.getItem("smd_prep_cohort") === "1";
+    } catch (e) { return false; }
+  }
   var loading = null;
 
   function enabled() {
@@ -77,7 +90,7 @@
   // already be on the page (Tokós): each is skipped when its global exists.
   var done = {};
   function js(src) {
-    if (done[src] || (src === "specialty-core.js" && G.SPECIALTY_CORE) || (src === "specialty-bank.js" && G.SPECIALTY && G.SPECIALTY.BANK)) return Promise.resolve();
+    if (done[src] || (src === "specialty-core.js" && G.SPECIALTY_CORE) || (src === "specialty-bank.js" && G.SPECIALTY && G.SPECIALTY.BANK) || (src === "prep-shuffle.js" && G.PREP_SHUFFLE)) return Promise.resolve();
     return new Promise(function (res, rej) {
       var s = G.document.createElement("script");
       s.src = "/" + src + "?v=" + V; s.async = false;
@@ -90,8 +103,9 @@
     var cssList = CSS.slice(), jsList = JS.slice();
     if (mgOn()) { cssList = cssList.concat(MG_CSS); jsList = jsList.concat(MG_JS); }
     if (soundOn()) { cssList = cssList.concat(SOUND_CSS); jsList = jsList.concat(SOUND_JS); }
-    if (studyOn()) { cssList.push("study.css"); cssList.push("study-ink.css"); cssList.push("study-select.css"); jsList.push("study.js"); jsList.push("study-ink.js"); jsList.push("study-select.js"); jsList.push("study-pages.js"); jsList.push("study-insert.js"); jsList.push("study-library.js"); jsList.push("study-media.js"); }
+    if (studyOn()) { cssList.push("study.css"); cssList.push("study-ink.css"); cssList.push("study-select.css"); jsList.push("study.js"); jsList.push("study-core.js"); jsList.push("study-ink.js"); jsList.push("study-select.js"); jsList.push("study-pages.js"); jsList.push("study-insert.js"); jsList.push("study-library.js"); jsList.push("study-media.js"); jsList.push("study-native.js"); }
     if (spotifyOn()) { cssList = cssList.concat(SPOTIFY_CSS); jsList = jsList.concat(SPOTIFY_JS.filter(function (f) { return jsList.indexOf(f) < 0; })); }
+    if (cohortOn()) { cssList = cssList.concat(COHORT_CSS); jsList = jsList.concat(COHORT_JS); }
     cssList.forEach(css);
     loading = Promise.all(jsList.map(js)).then(function () { return G.PREP; }, function (e) { loading = null; throw e; });
     return loading;
@@ -106,7 +120,7 @@
       G.PREP_STARTUP.play({ opts: opts, pending: true, pendingPromise: p });
       return p.then(function (v) { G.PREP_STARTUP.ready(); return v; }, function (e) { G.PREP_STARTUP.abort(); throw e; });
     }
-    return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p;
+    return G.SMD_LOADER ? G.SMD_LOADER.during(p, "PREP") : p;
   }
   function real() { return G.PREP && G.PREP !== stub ? G.PREP : null; }
 

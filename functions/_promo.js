@@ -1,14 +1,14 @@
 /* StewardMD - the promotional email series.
  *
- * Seven editions, each selling TWO or THREE features like an advertisement: one big figure, one
+ * Six editions, each selling TWO or THREE features like an advertisement: one big figure, one
  * line, a tile per feature, one button. The price is always quoted per day and always derived from
  * the live plan amounts (functions/_pricing.js), never typed into the copy.
  *
  * Every edition is marketing, so emailPromo() attaches the unsubscribe link and headers, and the
  * nightly sweep (functions/_lifecycle.js promoSweep) skips anyone who unsubscribed or already pays.
  *
- * Copy rules: no em-dash (CLAUDE.md); imaging modules are decision support, never "a report"; nothing
- * here may state or imply a diagnosis. Keep every claim to what the app ships today.
+ * Copy rules: no em-dash (CLAUDE.md); nothing here may state or imply a diagnosis. Keep every
+ * claim to what the app ships today.
  */
 import { hero, tile, ctaRow, priceLine, note } from "./_email.js";
 import { sendBranded } from "./_email.js";
@@ -17,7 +17,7 @@ import { dayPrices, inr } from "./_pricing.js";
 const APP = "https://stewardmd.in";
 const PRO = APP + "/?pro=1";
 
-export const PROMO_EDITIONS = ["maik", "bedside", "imaging", "reason", "prescribe", "practice", "annual"];
+export const PROMO_EDITIONS = ["maik", "bedside", "reason", "prescribe", "practice", "annual"];
 
 function chai(p) { return "Pro from " + inr(p.pro.day) + " a day. A roadside chai costs about the same."; }
 
@@ -26,10 +26,10 @@ const EDITIONS = {
     subject: "Your AI resident. " + inr(p.pro.day) + " a day.",
     title: "Meet MaiK.",
     subtitle: "An AI resident who has read the whole knowledge base, never sleeps, and costs less than a chai.",
-    preheader: "Ask the case, read the image, write the note. MaiK, from " + inr(p.pro.day) + " a day.",
+    preheader: "Ask the case, write the note, check the evidence. MaiK, from " + inr(p.pro.day) + " a day.",
     bodyHtml:
       hero({ eyebrow: "MaiK AI", big: "Ask the case.", small: "Type it or dictate it. MaiK answers with citations, and when you name a score it opens the calculator instead of guessing." }) +
-      tile({ eyebrow: "Imaging", glyph: "&#128247;", title: "Reads the picture.", text: "Snap an ECG, a chest film, a fundus or a skin lesion. MaiK describes what it sees to support your read, never to replace it." }) +
+      tile({ eyebrow: "Patient Summary", glyph: "&#128203;", title: "Summarises the chart.", text: "Pulls active problems, labs and medicines into one structured handoff for your review." }) +
       tile({ eyebrow: "Scribe", glyph: "&#127908;", title: "Writes the note.", text: "Dictate at the bedside. A structured note appears, ready to review and sign." }) +
       tile({ eyebrow: "Evidence", glyph: "&#128218;", title: "Cites its sources.", text: "Every answer is grounded in the StewardMD Knowledge Base, with the reference beside the claim." }) +
       ctaRow("Try MaiK", PRO, "See every Pro feature", PRO) + priceLine(chai(p)),
@@ -46,20 +46,6 @@ const EDITIONS = {
       tile({ eyebrow: "ICU dashboard", glyph: "&#10084;&#65039;", title: "MAP, lactate, urine output, drips.", text: "Live targets, an event log, and a view your whole team shares." }) +
       tile({ eyebrow: "Infusions", glyph: "&#128137;", title: "Pump rate in one tap.", text: "24 drugs with weight-based dosing, a full monograph and a Nurse Mode you can print." }) +
       ctaRow("Open the ward tools", PRO, "Compare plans", PRO) + priceLine("Pro from " + inr(p.pro.day) + " a day. Less than a bottle of water at the canteen."),
-  }; },
-
-  imaging: function (p) { return {
-    subject: "Four image readers. One camera. " + inr(p.pro.day) + " a day.",
-    title: "Point the camera.",
-    subtitle: "ECG, chest X-ray, fundus and skin: an AI second look on every one, from the phone already in your hand.",
-    preheader: "KardiQ X, ThoreX, FundX and SknX. Decision support on a photo.",
-    bodyHtml:
-      hero({ eyebrow: "Imaging AI", big: "ECG. CXR.<br>Fundus. Skin.", size: 44, small: "Four specialist readers, on-device where possible, each one built to support your judgement, not replace it." }) +
-      tile({ eyebrow: "KardiQ X", glyph: "&#128147;", title: "The ECG, read from a photo.", text: "Rhythm, intervals, the STEMI question, with the confidence shown." }) +
-      tile({ eyebrow: "ThoreX", glyph: "&#129729;", title: "The chest film, in seconds.", text: "Consolidation, effusion, pneumothorax and cardiomegaly flagged for your review." }) +
-      tile({ eyebrow: "FundX and SknX", glyph: "&#128065;&#65039;", title: "The fundus and the lesion.", text: "Retinal red flags and dermatology support, with the differential you would expect from a colleague." }) +
-      ctaRow("Open the imaging suite", PRO, "How the readers work", PRO) + priceLine(chai(p)) +
-      note("Imaging AI is decision support. It never makes a diagnosis and every read is for a registered clinician to confirm."),
   }; },
 
   reason: function (p) { return {
@@ -104,7 +90,7 @@ const EDITIONS = {
     subtitle: "A whole year of StewardMD Pro for " + inr(p.annual.year) + ". A pastry costs more.",
     preheader: "Pro for a year at " + inr(p.annual.day) + " a day. Trainees from " + inr(p.trainee.day) + ".",
     bodyHtml:
-      hero({ eyebrow: "Pro, yearly", big: inr(p.annual.year) + "/year", size: 48, small: "That is " + inr(p.annual.day) + " a day for MaiK AI, Ward Sync, Lab Watch 24/7, the imaging suite and team collaboration." }) +
+      hero({ eyebrow: "Pro, yearly", big: inr(p.annual.year) + "/year", size: 48, small: "That is " + inr(p.annual.day) + " a day for MaiK AI, Ward Sync, Lab Watch 24/7 and team collaboration." }) +
       tile({ eyebrow: "Trainee", glyph: "&#127891;", title: inr(p.trainee.day) + " a day.", text: "Interns, residents and fellows with a verified registration pay " + inr(p.trainee.month) + " a month. Less than a cup of chai." }) +
       tile({ eyebrow: "Co-resident", glyph: "&#128101;", title: "Two seats. " + inr(p.coresident.perSeatDay) + " a day each.", text: "Share one plan with the colleague on the opposite shift, for " + inr(p.coresident.month) + " a month." }) +
       ctaRow("Choose a plan", PRO, "See everything Pro includes", PRO) + priceLine("Monthly " + inr(p.pro.month) + ". Yearly " + inr(p.annual.year) + ". Verified doctors try Pro free for 7 days."),
