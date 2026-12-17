@@ -7907,6 +7907,7 @@
         requireCorrespondingEmail: !isDemo,
         requireAffiliations: !isDemo,
         affiliations: mObj.affiliations || (acMeta && acMeta.institution) || "",
+        institution: (acMeta && acMeta.institution) || mObj.affiliations || "",
         email: mObj.correspondingEmail || (acMeta && acMeta.email) || ""
       },
       academicMeta: acMeta || {},

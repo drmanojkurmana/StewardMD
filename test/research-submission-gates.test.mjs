@@ -849,3 +849,63 @@ test("v19 gates + HARD RULE 2: unverified_prospero_id_in_manuscript, unverified_
   const prospIssue = guidedEval.red.find((i) => /prospero|prospective/i.test(i.code));
   assert.ok(prospIssue && prospIssue.guidance.iDontHaveOnePath && Array.isArray(prospIssue.guidance.iDontHaveOnePath.steps) && prospIssue.guidance.prefilledFields.studyTitle === "BCG Systematic Review");
 });
+
+test("v20 gates: bespoke_search_clause_detected, checkGuidanceQuality (generic_guidance_text & guidance_video_topic_mismatch), and registry-vs-database PRISMA split", () => {
+  const { computePrismaFromRecords } = require("../research-dataset-engine.js");
+  const bespokeExp = [{
+    database: "PubMed PICO General",
+    fileName: "pm-pico.csv",
+    isPicoGeneralStrategy: true,
+    query: "(\"BCG Vaccine\"[MeSH Terms]) AND \"Tuberculosis\"[MeSH Terms] AND (\"Conference Proceedings\"[Publication Type] OR \"statistically analyzed\"[ti])",
+    totalHits: 2,
+    records: [{ pmid: "326347", title: "MRC" }, { pmid: "7005086", title: "Madras" }]
+  }];
+  assert.ok(gates.checkSearchExportIntegrity(bespokeExp, null).some((e) => e.code === "bespoke_search_clause_detected"));
+
+  const cleanPicoExp = [{
+    database: "PubMed PICO General",
+    fileName: "pm-pico.csv",
+    isPicoGeneralStrategy: true,
+    query: "(\"BCG Vaccine\"[MeSH Terms] OR \"Mycobacterium bovis\"[MeSH Terms]) AND \"Tuberculosis\"[MeSH Terms] AND \"Randomized Controlled Trial\"[Publication Type]",
+    totalHits: 2,
+    records: [{ pmid: "326347", title: "MRC" }, { pmid: "7005086", title: "Madras" }]
+  }];
+  assert.equal(gates.checkSearchExportIntegrity(cleanPicoExp, null).length, 0);
+
+  const genericDup = [
+    { code: "code_a", plainEnglishWhat: "Same generic text repeated.", prefilledFields: { institution: "CMC Vellore" }, walkthroughVideo: null },
+    { code: "code_b", plainEnglishWhat: "Same generic text repeated.", prefilledFields: { institution: "CMC Vellore" }, walkthroughVideo: null },
+    { code: "code_c", plainEnglishWhat: "Same generic text repeated.", prefilledFields: { institution: "CMC Vellore" }, walkthroughVideo: null }
+  ];
+  assert.ok(gates.checkGuidanceQuality(genericDup).some((e) => e.code === "generic_guidance_text"));
+
+  const placeholderPrefill = [
+    { code: "missing_ethics_approval", plainEnglishWhat: "Unique message.", prefilledFields: { institution: "Your Medical Institution" }, walkthroughVideo: gates.VERIFIED_WALKTHROUGH_VIDEOS.iec }
+  ];
+  assert.ok(gates.checkGuidanceQuality(placeholderPrefill).some((e) => e.code === "generic_guidance_text"));
+
+  const wrongVid = [
+    { code: "truncated_search_export", plainEnglishWhat: "Search truncated.", prefilledFields: { institution: "CMC Vellore" }, walkthroughVideo: gates.VERIFIED_WALKTHROUGH_VIDEOS.dataset }
+  ];
+  assert.ok(gates.checkGuidanceQuality(wrongVid).some((e) => e.code === "guidance_video_topic_mismatch"));
+
+  const realCtx = { studyType: "Systematic Review", title: "BCG Review", authorsText: "Dr. Ananya Subramanian", institution: "CMC Vellore", pico: { population: "Unvaccinated humans", intervention: "Primary BCG", comparator: "Unvaccinated control", outcome: "Incident TB" } };
+  const sampleGuides = [
+    "unverified_prospero_id_in_manuscript", "missing_ethics_approval", "missing_patient_consent",
+    "missing_dataset_traceability", "truncated_search_export", "bespoke_search_clause_detected",
+    "sentinel_missed_by_general_search", "qa_language_in_manuscript", "checklist_page_mismatch", "missing_package_file"
+  ].map((c) => gates.buildGuidedRecovery({ code: c, message: "Flagged " + c }, realCtx));
+  assert.equal(gates.checkGuidanceQuality(sampleGuides).length, 0);
+
+  const prismaSplit = computePrismaFromRecords([
+    { database: "PubMed", sourceType: "database", records: [{ pmid: "1" }, { pmid: "2" }] },
+    { database: "ClinicalTrials.gov", sourceType: "register", records: [{ nct_id: "NCT1" }] }
+  ], [
+    { record_id: "r1", consensus_stage: "included" },
+    { record_id: "r2", consensus_stage: "excluded_title_abstract" }
+  ]);
+  assert.equal(prismaSplit.recordsFromDatabases, 2);
+  assert.equal(prismaSplit.recordsFromRegisters, 1);
+  assert.equal(prismaSplit.recordsIdentified, 3);
+  assert.equal(prismaSplit.duplicatesRemoved, 1);
+});

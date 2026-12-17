@@ -1192,17 +1192,30 @@
     var exps = Array.isArray(searchExports) ? searchExports : [];
     var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
     var recordsIdentified = 0;
+    var recordsFromDatabases = 0;
+    var recordsFromRegisters = 0;
     var byDatabase = [];
+    var byRegister = [];
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
       var recCount = Array.isArray(ex.records) ? ex.records.length : 0;
+      var dbLabel = String(ex.database || ex.name || ("Database " + (ei + 1)));
+      var isRegister = String(ex.sourceType || "").toLowerCase() === "register" || /clinicaltrials\.gov|ctri|isrctn|trials?\s*register/i.test(dbLabel);
       recordsIdentified += recCount;
-      byDatabase.push({
-        database: String(ex.database || ex.name || ("Database " + (ei + 1))),
+      var entryObj = {
+        database: dbLabel,
+        sourceType: isRegister ? "register" : "database",
         fileName: String(ex.fileName || ""),
         fileSha256: String(ex.fileSha256 || ""),
         records: recCount
-      });
+      };
+      if (isRegister) {
+        recordsFromRegisters += recCount;
+        byRegister.push(entryObj);
+      } else {
+        recordsFromDatabases += recCount;
+        byDatabase.push(entryObj);
+      }
     }
     var recordsScreened = scr.length;
     var duplicatesRemoved = Math.max(0, recordsIdentified - recordsScreened);
@@ -1229,8 +1242,9 @@
     }
     return {
       recordsIdentified: recordsIdentified,
-      recordsFromDatabases: recordsIdentified,
-      recordsFromOtherSources: 0,
+      recordsFromDatabases: recordsFromDatabases,
+      recordsFromRegisters: recordsFromRegisters,
+      recordsFromOtherSources: recordsFromRegisters,
       duplicatesRemoved: duplicatesRemoved,
       recordsDuplicatesRemoved: duplicatesRemoved,
       recordsScreened: recordsScreened,
@@ -1241,6 +1255,7 @@
       reportsExcluded: reportsExcluded,
       studiesIncluded: studiesIncluded,
       byDatabase: byDatabase,
+      byRegister: byRegister,
       exclusionBreakdown: exclusionBreakdown
     };
   }

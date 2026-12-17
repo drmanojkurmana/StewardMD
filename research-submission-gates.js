@@ -519,8 +519,8 @@
       authorsText: o.authorsText || man.authorsText || "",
       prosperoId: o.prosperoId || man.prosperoId || "",
       iecNumber: acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || "",
-      institution: acMeta.institution || (o.meta && o.meta.institution) || "",
-      pico: o.pico || proj.pico || null
+      institution: acMeta.institution || (o.meta && (o.meta.institution || o.meta.affiliations)) || man.affiliations || "",
+      pico: o.pico || man.pico || proj.pico || null
     });
 
     var red = issues.filter(function (x) { return x.severity === "P0"; });
@@ -1224,6 +1224,16 @@
       var recs = Array.isArray(ex.records) ? ex.records : [];
       var isCrossref = /crossref/i.test(dbName);
       var qStr = String(ex.query || "");
+      if (ex.isPicoGeneralStrategy === true) {
+        if (/"statistically analyzed"|"twenty-year"|"Protective"\[ti\]|"Conference Proceedings"\[Publication Type\]|\[\s*(?:au|author|fau)\s*\]|\b(?:Aronson|Ferguson|Rosenthal|Hart|Madras)\b/i.test(qStr)) {
+          issues.push({
+            severity: "P0",
+            code: "bespoke_search_clause_detected",
+            database: dbName,
+            message: "PICO-only general search strategy for " + dbName + " contains a bespoke title, publication-type, or author clause targeting known papers; restrict to pure PICO MeSH and tiab concepts and report sentinel sensitivity honestly."
+          });
+        }
+      }
       if (ex.isGeneralStrategy === true) {
         generalArmsFound++;
         if (/\[\s*(?:au|author|fau)\s*\]/i.test(qStr) || /\b(?:Aronson|Ferguson|Rosenthal|Hart|Madras)\b/i.test(qStr)) {
@@ -1709,152 +1719,534 @@
     var it = issue || {};
     var ctx = context || {};
     var code = String(it.code || "submission_blocked");
-    var titleTxt = String(ctx.title || "Your Research Study");
-    var authorsTxt = String(ctx.authorsText || "Principal Investigator");
-    var instTxt = String(ctx.institution || "Your Medical Institution");
-    var picoObj = ctx.pico && typeof ctx.pico === "object" ? ctx.pico : {
-      population: "Target clinical population defined in your study dataset",
-      intervention: "Primary exposure or intervention evaluated in this study",
-      comparator: "Standard care or unexposed comparator group",
-      outcome: "Primary clinical outcome from your dataset"
-    };
+    var titleTxt = String(ctx.title || "").trim();
+    var authorsTxt = String(ctx.authorsText || "").trim();
+    var instTxt = String(ctx.institution || ctx.affiliations || "").trim();
+    var picoObj = (ctx.pico && typeof ctx.pico === "object") ? ctx.pico : null;
     var prefillCommon = {
-      studyTitle: titleTxt,
-      authors: authorsTxt,
-      institution: instTxt,
-      studyType: String(ctx.studyType || "Clinical Research"),
-      pico: picoObj
+      studyType: String(ctx.studyType || "").trim()
     };
+    if (titleTxt) prefillCommon.studyTitle = titleTxt;
+    if (authorsTxt) prefillCommon.authors = authorsTxt;
+    if (instTxt) prefillCommon.institution = instTxt;
+    if (picoObj) prefillCommon.pico = picoObj;
     if (ctx.prosperoId) prefillCommon.prosperoId = String(ctx.prosperoId);
     if (ctx.iecNumber) prefillCommon.iecNumber = String(ctx.iecNumber);
 
+    var rawMsg = String(it.message || "Submission readiness check flagged item '" + code + "'.");
     var g = {
       code: code,
-      plainEnglishWhat: String(it.message || "This item needs your confirmation or upload before journal submission."),
-      plainEnglishWhy: "Journals desk-reject submissions or flag integrity concerns if required verification or formatting items are incomplete.",
-      exactNextStep: "Open the highlighted ResearchMD step, review or update the entry, and tap Re-check Readiness.",
-      inAppHelp: "ResearchMD pre-fills study title, authors, PICO summary, and standard compliance templates from your workspace so you never start from a blank screen.",
-      prefilledFields: prefillCommon
+      plainEnglishWhat: "Check '" + code + "' flagged: " + rawMsg,
+      plainEnglishWhy: "Editors and peer reviewers require every item in the readiness checklist to be verified and internally consistent before acceptance.",
+      exactNextStep: "Review the message for '" + code + "', update the matching ResearchMD field, and re-run Readiness.",
+      inAppHelp: "Open ResearchMD -> Readiness Drawer -> Tap 'Fix " + code + "' for step-by-step fields pre-filled from your project.",
+      prefilledFields: prefillCommon,
+      walkthroughVideo: null,
+      walkthroughVideoNote: "In-app step-by-step fix card used (no external video needed)."
     };
 
-    if (/demo_submission_blocked/i.test(code)) {
-      g.plainEnglishWhat = "You are currently exporting a Practice / Demo Project instead of your own original research manuscript.";
-      g.plainEnglishWhy = "Demo projects use practice numbers and unverified sample identities. Journals treat submitting demo/worked-example data as fabrication.";
-      g.exactNextStep = "Tap 'Make a copy for me' or start a new real project, replace author details with your own name/email/affiliation, attach your real IEC approval and patient consent PDF, and upload your CSV dataset.";
-      g.inAppHelp = "Open ResearchMD -> Projects -> New Real Project (or Copy Tutorial to My Project) -> Follow Steps 1 to 5.";
-      g.templateName = "Demo-to-Real Guided Conversion Checklist";
-      g.exampleText = "Replace [DEMO AUTHOR] with your real name + ORCID + institutional email, attach IEC letter PDF + Consent PDF, and upload your own CSV file.";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.declarations;
-    } else if (/prospero/i.test(code) || /prospective_claim/i.test(code)) {
-      g.plainEnglishWhat = "Your PROSPERO systematic review ID is missing, unverified on the live NIHR PROSPERO server, or still printed in the manuscript/checklist while unverified.";
-      g.plainEnglishWhy = "Medical journal editors check PROSPERO IDs against crd.york.ac.uk. Printing an unverified ID or claiming prospective registration without a confirmed public record risks immediate desk rejection.";
-      g.exactNextStep = "1) Double-check your CRD420... ID in your PROSPERO dashboard or confirmation email. 2) If registration is still pending/unverified, keep the ID only inside ResearchMD and export with 'protocol registration not independently verified'. 3) If you do not have a PROSPERO ID yet, click 'Register on PROSPERO Now' below using your pre-filled PICO protocol.";
-      g.inAppHelp = "Open ResearchMD -> Protocol & Registration -> Copy pre-filled 22-item PROSPERO answers into crd.york.ac.uk, or switch Registration Status to 'Not yet independently verified'.";
-      g.recheckPrompt = "Please verify your 14-character PROSPERO ID (format: CRD420YYYYNNNNNN) on crd.york.ac.uk/PROSPERO before including it in editor-facing files.";
-      g.whereToFindId = "Sign in to https://www.crd.york.ac.uk/PROSPERO -> 'My Records' -> Published/Submitted Record header (starts with 'CRD420...').";
+    var codeMap = {
+      demo_submission_blocked: {
+        what: "You are trying to export a Practice / Demo Project instead of your own original research manuscript.",
+        why: "Practice projects contain example data and unverified sample identities; submitting demo records to a journal risks immediate ethical rejection.",
+        next: "Tap 'Make a copy for me' or start a new Real Project, fill in your own authors/institution/email, upload real ethics and consent PDFs, and bind your CSV dataset.",
+        help: "Open ResearchMD -> Projects -> Start Real Project (or Copy Tutorial to My Project) -> Follow Steps 1 to 5.",
+        tpl: "Demo-to-Real Guided Conversion Checklist",
+        ex: "Replace [DEMO AUTHOR] with your real author block, upload signed IEC + Consent PDFs, and attach your own CSV dataset.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      unverified_prospero: {
+        what: "Your PROSPERO systematic review ID is missing or lacks a live registry verification log.",
+        why: "PRISMA 2020 and medical journals check whether systematic review protocols were registered and independently verifiable.",
+        next: "Enter your CRD420... ID and run Live PROSPERO Verification, or use 'I don't have one' below to register or mark protocol registration as not independently verified.",
+        help: "Open ResearchMD -> Protocol & Registration -> Enter CRD420... or select Unverified Protocol Status.",
+        recheck: "Confirm your 14-character PROSPERO ID (CRD420YYYYNNNNNN) in crd.york.ac.uk -> My Records.",
+        where: "https://www.crd.york.ac.uk/PROSPERO -> My Records -> Header ID starting with CRD420...",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      unverified_prospero_id_in_manuscript: {
+        what: "An unverified PROSPERO ID (" + String(it.prosperoId || "CRD...") + ") appears in your editor-facing manuscript, cover letter, or checklist while live verification returned unverified.",
+        why: "Printing an unverified CRD number in submission documents misleads editors if crd.york.ac.uk does not display a public record.",
+        next: "Keep the unverified ID in your internal ResearchMD log only, and export editor-facing files stating 'protocol registration not independently verified' until live verification succeeds.",
+        help: "Open ResearchMD -> Protocol & Registration -> Toggle 'Omit unverified ID from editor-facing files'.",
+        recheck: "Re-run live PROSPERO lookup or remove the unverified CRD ID from Abstract, Methods, Cover Letter, and Checklist.",
+        where: "https://www.crd.york.ac.uk/PROSPERO -> My Records -> Public status must read 'Registered / Published'.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      unverified_prospero_metadata_asserted: {
+        what: "Your PROSPERO verification file lists registeredTitle, registeredAuthors, or registeredDate while verified is false and no public record body was captured.",
+        why: "Asserting registry metadata that does not appear in a captured registry response fabricates provenance.",
+        next: "Set registeredTitle, registeredAuthors, and registeredDate to null with registeredMetadataSource='user-asserted' until the live API returns the published record.",
+        help: "Open ResearchMD -> Protocol & Registration -> Clear unconfirmed registry metadata fields.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      prospero_upload_only_unverified: {
+        what: "PROSPERO verification was marked verified=true solely from an uploaded file without checking the live crd.york.ac.uk record.",
+        why: "Self-uploaded PDFs alone can be outdated or draft printouts; independent lookup on NIHR PROSPERO is required before claiming verified status.",
+        next: "Run Live PROSPERO Lookup inside ResearchMD, or switch to honest unverified status and omit 'prospectively registered' claims.",
+        help: "Open ResearchMD -> Protocol & Registration -> Click 'Verify Live on crd.york.ac.uk'.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      prospective_claim_unverified: {
+        what: "Your manuscript claims the review was 'prospectively registered', but live PROSPERO verification is not confirmed.",
+        why: "Claiming prospective registration without an independently verifiable registry record is a common peer-review integrity flag.",
+        next: "Remove 'prospectively' from Abstract and Methods (or complete live NIHR PROSPERO verification first).",
+        help: "Open ResearchMD -> Abstract & Methods -> Apply honest wording 'protocol registration not independently verified'.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      prospero_mismatch: {
+        what: "The title or lead author recorded on PROSPERO differs from your submitted manuscript.",
+        why: "Title or guarantor discrepancies raise protocol-switching concerns during editorial screening.",
+        next: "Verify you entered the right CRD number for THIS review and align title/author details.",
+        help: "Open ResearchMD -> Protocol & Registration -> Compare registered vs manuscript title.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      fixture_prospero_source: {
+        what: "The PROSPERO log references a test/fixture source rather than the real NIHR crd.york.ac.uk registry.",
+        why: "Test-fixture registry stubs cannot be exported in a real journal submission package.",
+        next: "Run live crd.york.ac.uk API verification or upload your genuine NIHR PROSPERO confirmation.",
+        help: "Open ResearchMD -> Protocol & Registration -> Run Live Verification.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.prospero
+      },
+      missing_orcid: {
+        what: "Corresponding or co-author 16-digit ORCID iD is missing or invalid.",
+        why: "Indexed journals require a valid ORCID iD to authenticate author identity.",
+        next: "Enter your 16-digit ORCID (0000-000X-XXXX-XXXX) or create a free ORCID in 2 minutes.",
+        help: "Open ResearchMD -> Authors & Affiliations -> ORCID iD field.",
+        recheck: "Confirm your 16 digits with hyphens at https://orcid.org/my-orcid.",
+        where: "https://orcid.org/my-orcid -> Top-left panel below your name.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.orcid
+      },
+      missing_ctri: {
+        what: "Clinical Trials Registry - India (CTRI) registration number is missing or unverified.",
+        why: "NMC, DNB, and Indian medical journals require prospective CTRI registration prior to first enrolment.",
+        next: "Enter CTRI/YYYY/MM/NNNNNN or open the pre-filled CTRI Registration Wizard.",
+        help: "Open ResearchMD -> Trial Registration -> Enter CTRI ID or download pre-filled CTRI sheet.",
+        recheck: "Check ctri.nic.in -> Registered Trials for your allotted CTRI number.",
+        where: "https://ctri.nic.in -> Applicant Dashboard -> Registration No.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.ctri
+      },
+      missing_ethics_approval: {
+        what: "Institutional Ethics Committee (IEC/IRB) approval number or waiver is missing.",
+        why: "Human research cannot be published without verified IEC clearance or a signed exemption/waiver letter.",
+        next: "Enter your IEC approval reference + date and upload the signed multi-page IEC PDF (or formal waiver letter).",
+        help: "Open ResearchMD -> Ethics & Consent -> Enter IEC Ref No. & upload signed PDF.",
+        recheck: "Check the top-right header of your institutional ethics letter for the Ref No.",
+        where: "Subject/Header line of your signed IEC Clearance Certificate.",
+        tpl: "IEC Submission Cover Letter & Retrospective Waiver Request Template",
+        ex: "Approved by the Institutional Ethics Committee of " + (instTxt || "your institution") + " (Ref: IEC/INST/YEAR/NUM, dated DD/MM/YYYY).",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      iec_document_mismatch: {
+        what: "Your uploaded IEC approval PDF lists a different protocol number or institution than the one you entered.",
+        why: "Uploading an ethics letter from another project causes immediate ethics-desk rejection.",
+        next: "Upload the correct signed IEC PDF matching '" + String(it.expected || ctx.iecNumber || "your entered IEC Ref") + "'.",
+        help: "Open ResearchMD -> Ethics & Consent -> Replace IEC PDF with matching approval document.",
+        recheck: "Compare the Ref No. printed inside the PDF against the ResearchMD Ethics field.",
+        where: "First page of your signed IEC Approval Letter.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      waiver_study_mismatch: {
+        what: "Your uploaded IRB exemption/waiver letter describes a different disease or study scope.",
+        why: "An unrelated exemption letter fails editorial ethics verification.",
+        next: "Upload the IRB exemption notice written specifically for '" + (titleTxt || "this study") + "'.",
+        help: "Open ResearchMD -> Ethics & Consent -> Upload matching IRB Waiver PDF.",
+        tpl: "Secondary Analysis / Case Report IRB Exemption Notice Template",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      missing_patient_consent: {
+        what: "Written informed patient consent confirmation or signed Consent PDF is missing.",
+        why: "COPE and ICMJE guidelines require documented informed consent before publishing clinical data.",
+        next: "Check 'Written Consent Obtained' and upload the de-identified signed Consent PDF.",
+        help: "Open ResearchMD -> Ethics & Consent -> Generate De-identified Consent Form & Upload Signed Scan.",
+        recheck: "Ensure patient name, MRN, and Aadhaar/identifiers are redacted before uploading.",
+        where: "Departmental clinical consent folder or ResearchMD Consent Form generator.",
+        tpl: "De-Identified Patient Publication Consent Form (English + Local Language)",
+        ex: "Written informed consent for anonymized clinical publication was obtained on DD/MM/YYYY.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.consent
+      },
+      consent_study_mismatch: {
+        what: "The uploaded Consent PDF references a different condition, dates, or IEC number than this study.",
+        why: "Using a consent form from an unrelated clinical episode violates publication ethics.",
+        next: "Generate a fresh consent form pre-filled for '" + (titleTxt || "this study") + "', collect signature, and re-upload.",
+        help: "Open ResearchMD -> Ethics & Consent -> Replace Consent PDF with study-matched scan.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.consent
+      },
+      dummy_attachment_blocked: {
+        what: "A placeholder/stub filename was attached (" + String(it.message || "stub file") + ") instead of a real document.",
+        why: "Dummy or empty filenames in declarations expose unfinished test files to editors.",
+        next: "Remove the dummy file and upload a genuine multi-line signed PDF.",
+        help: "Open ResearchMD -> Ethics & Consent -> Replace stub file with scanned PDF.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      invalid_upload_document: {
+        what: "The uploaded PDF (" + String(it.fileName || "file") + ") is blank, corrupted, or unrelated (e.g. a non-study document).",
+        why: "Upload gates verify that every attached compliance PDF contains real readable pages relevant to ethics or consent.",
+        next: "Export a clean, text-readable or clearly scanned PDF of your genuine IEC or Consent document and upload it again.",
+        help: "Open ResearchMD -> Ethics & Consent -> Preview PDF pages after upload.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.iec
+      },
+      missing_dataset_traceability: {
+        what: "Your manuscript is missing a bound CSV dataset or SHA-256 dataset hash.",
+        why: "Real submissions must derive all reported numbers directly from an uploaded dataset rather than hand-typed figures.",
+        next: "Upload your de-identified CSV dataset in Step 4 so ResearchMD computes and locks all statistics automatically.",
+        help: "Open ResearchMD -> Data & Stats -> Upload CSV File -> Verify Green SHA-256 Lock.",
+        tpl: "Tidy Medical Research CSV Schema Template (snake_case headers, numeric-only value cells)",
+        ex: "id,arm,age,sex,event (Row 1 headers; no commas or unit text inside numeric columns).",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      separation_or_implausible_stat: {
+        what: "A regression model produced an extreme/separated estimate (" + String(it.field || "OR/AUROC") + "), indicating zero-cell separation or data leakage.",
+        why: "Sending OR > 50, scientific-notation CIs, or AUROC >= 0.995 causes immediate statistical peer-review rejection.",
+        next: "Check your CSV predictors for sparse zero-count cells or outcome leakage, remove/collapse collinear variables, or apply penalized regression.",
+        help: "Open ResearchMD -> Data & Stats -> Inspect Predictor Cross-Tabulation & Separation Alert.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      pdf_package_stat_mismatch: {
+        what: "A headline number in the PDF (" + String(it.field || "statistic") + ") disagrees with the dataset-recomputed value (" + String(it.expected || "") + ").",
+        why: "Even small discrepancies between manuscript text and statistical tables/supplements look like copy-paste errors or fabrication.",
+        next: "Replace manual digits with ResearchMD's live bound statistic tokens and regenerate the PDF.",
+        help: "Open ResearchMD -> Manuscript -> Click 'Sync Numbers from Bound Dataset'.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      cohort_balance_contradiction: {
+        what: "Manuscript text claims baseline covariates are balanced ('all SMD <= 0.10'), contradicting Table 1 (max SMD = " + String(it.maxBaselineSmd || "> 0.10") + ").",
+        why: "Statistical reviewers check Table 1 standardized mean differences directly against narrative claims.",
+        next: "Update the text to state the exact maximum baseline SMD accurately (e.g., naming imbalanced covariates and confirming multivariable adjustment).",
+        help: "Open ResearchMD -> Results -> Auto-insert computed Table 1 SMD summary.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      matched_requires_conditional: {
+        what: "Manuscript declares a 1:1 matched case-control design but omits conditional logistic regression or McNemar discordant-pair results.",
+        why: "Using unmatched tests on individually matched pairs biases odds ratios toward the null and violates STROBE.",
+        next: "Report both McNemar discordant-pair OR and multivariable conditional logistic regression adjusted OR from your matched dataset.",
+        help: "Open ResearchMD -> Data & Stats -> Select '1:1 Matched Conditional Model' & re-sync Results.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      unmatched_crude_or_under_matched_design: {
+        what: "Matched case-control text reports an unmatched crude OR without discordant-pair / McNemar derivation.",
+        why: "Reviewers reject matched studies that compute crude ORs ignoring pair matching.",
+        next: "Use ResearchMD's bound McNemar discordant-pair counts and conditional logistic aOR.",
+        help: "Open ResearchMD -> Results -> Replace crude OR sentence with McNemar discordant-pair output.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.dataset
+      },
+      bespoke_search_clause_detected: {
+        what: "The PICO-only general search query for " + String(it.database || "PubMed") + " includes a bespoke title, publication-type, or author clause tailored to known trials.",
+        why: "Hand-tuning a supposedly general strategy around known trials creates circular sensitivity and cannot generalize to a clinician's new topic.",
+        next: "Restrict the general PICO arm strictly to PICO MeSH + tiab synonyms, measure sensitivity honestly (e.g., 2/5), and place historical citation-chasing in a separate supplementary arm.",
+        help: "Open ResearchMD -> Search Strategy -> Separate 'PICO-Only General Arm' from 'Historical Supplementary Arm'."
+      },
+      sentinel_missed_by_general_search: {
+        what: "General search strategy missed sentinel trial '" + String(it.identifier || "included study") + "' or used hand-written author-name strings.",
+        why: "If your general search relies on author names or silently drops key known trials, sensitivity claims are unreliable.",
+        next: "Remove author [au] strings, check which PICO synonym/publication-type filter excluded old records, broaden the search terms, and document supplementary citation chasing transparently.",
+        help: "Open ResearchMD -> Search Sensitivity Diagnostics -> Inspect Missed Sentinels & Broaden Query."
+      },
+      truncated_search_export: {
+        what: "Search export for " + String(it.database || "database") + " captured only " + String(it.retrievedCount || "a subset") + " of " + String(it.totalHits || "total") + " hits (< 95%).",
+        why: "Top-N relevance-ranked downloads are non-reproducible and violate PRISMA 2020 complete-retrieval rules.",
+        next: "Download 100% of matching hits via API pagination (or refine your query filter transparently) so coverageRatio >= 0.95.",
+        help: "Open ResearchMD -> Search Execution -> Click 'Fetch All Pages (100% Retrieval)'."
+      },
+      search_date_mismatch: {
+        what: "Stated search cutoff date (" + String(it.searchThroughDate || "") + ") contradicts live search execution date (" + String(it.executedAt || "") + ").",
+        why: "PRISMA 2020 requires the exact date each database was searched to match the actual query execution log.",
+        next: "Synchronize manuscript Methods/Abstract search-through date with the live execution date in sr-search-log.json.",
+        help: "Open ResearchMD -> Search Log -> Click 'Sync Search Date to Manuscript'."
+      },
+      crossref_with_pmid: {
+        what: "A Crossref export row contains a PubMed PMID (" + String(it.pmid || "") + "), whereas Crossref only provides DOIs.",
+        why: "Mixed/invented identifiers across incompatible database schemas indicate fabricated search CSVs.",
+        next: "Re-export raw Crossref results natively with DOIs only, or remove mixed rows.",
+        help: "Open ResearchMD -> Search Import -> Re-import native Crossref export (DOI column)."
+      },
+      synthetic_identifier_detected: {
+        what: "Export " + String(it.database || "") + " contains consecutive sequential PMIDs (" + String(it.sample || "") + "), a strong sign of synthetic IDs.",
+        why: "Sequential PMIDs do not occur for topically related trials across real bibliographic exports.",
+        next: "Replace the CSV with a genuine live API or PubMed/OpenAlex/ClinicalTrials.gov export.",
+        help: "Open ResearchMD -> Search Import -> Fetch Live Verified Records."
+      },
+      unverified_export_record: {
+        what: "Exported record '" + String(it.identifier || "") + "' in " + String(it.database || "database") + " failed live identifier verification.",
+        why: "Every record cited in PRISMA counts must resolve cleanly to a real PMID, DOI, or NCT ID.",
+        next: "Run Live Identifier Verification so every exported record has a verified title/journal lookup.",
+        help: "Open ResearchMD -> Identifiers -> Click 'Verify All Exported Records Live'."
+      },
+      peer_review_artefact_in_export: {
+        what: "Search export for " + String(it.database || "") + " contains a news brief or peer-review recommendation artefact ('" + String(it.title || "") + "').",
+        why: "Filtering out news notices and peer-review decision letters before PRISMA screening keeps trial counts valid.",
+        next: "Apply document-type filter (Journal Article / Clinical Study) and re-export without news/peer-review artefacts.",
+        help: "Open ResearchMD -> Search Filter -> Exclude news/commentary/peer-review artefacts."
+      },
+      non_contiguous_export_ids: {
+        what: "Record IDs in " + String(it.database || "") + " skip sequence numbers (expected #" + String(it.expectedSeq || "") + ", found #" + String(it.actualSeq || "") + ").",
+        why: "Gaps in export numbering suggest manual row deletion after export rather than reproducible API capture.",
+        next: "Re-export contiguously from the live search endpoint and perform exclusions solely inside the screening log.",
+        help: "Open ResearchMD -> Search Export -> Re-capture Contiguous Export."
+      },
+      implausible_search_yield: {
+        what: "Search export for " + String(it.database || "") + " returned only " + String(it.recordCount || "") + " hits for an unrestricted MeSH query.",
+        why: "Unusually tiny yields on broad MeSH searches indicate broken syntax or cherry-picked records.",
+        next: "Test the query string live on PubMed and inspect total hit counts before saving the export.",
+        help: "Open ResearchMD -> Search Builder -> Test Query Live."
+      },
+      prisma_not_derived: {
+        what: "PRISMA flow counts do not match mathematical derivation from the raw search exports and screening decisions CSV.",
+        why: "Hand-edited PRISMA numbers that fail arithmetic checks trigger immediate methods critique.",
+        next: "Recompute PRISMA totals automatically from your attached raw exports and screening decisions CSV.",
+        help: "Open ResearchMD -> PRISMA Flow -> Click 'Derive Counts from Screening Log'."
+      },
+      identifier_mismatch: {
+        what: "Included study identifier '" + String(it.study || "") + "' (PMID " + String(it.pmid || "") + ") conflicts between dataset/Table 1 and References, or is uncited.",
+        why: "Wrong PMIDs or uncited included trials in a systematic review risk misconduct inquiries.",
+        next: "Cite every included study in text and synchronize exact PMIDs across dataset, Table 1, and References.",
+        help: "Open ResearchMD -> References -> Click 'Sync Table 1 & Reference PMIDs'."
+      },
+      unverified_identifier: {
+        what: "One or more included study PMIDs lack a matching dataset-hash-bound live lookup verification log.",
+        why: "Verifying every included study PMID against PubMed prevents AI-hallucinated citations.",
+        next: "Run Live PubMed Citation Check to generate a fresh sr-identifier-verification.json bound to your current dataset hash.",
+        help: "Open ResearchMD -> References -> Click 'Verify Included PMIDs via PubMed'."
+      },
+      manuscript_depth_insufficient: {
+        what: "Manuscript word count is below minimum publication depth for this study type.",
+        why: "Very thin skeletons are desk-rejected by editors for insufficient Methods and Discussion rigor.",
+        next: "Expand Methods, Results, and Discussion paragraphs using ResearchMD's structured section prompts without inventing uncollected variables.",
+        help: "Open ResearchMD -> Manuscript Sections -> Expand Flagged Thin Sections."
+      },
+      thesis_rol_depth_insufficient: {
+        what: "Thesis Review of Literature is below university depth requirements (flagged: " + rawMsg + ").",
+        why: "Postgraduate medical boards (RGUHS/NBE/WBUHS/MUHS) return dissertations whose Review of Literature is a brief stub.",
+        next: "Use ResearchMD's themed Review of Literature scaffold to expand across >= 1,500 words and cite >= 30 verified PMIDs.",
+        help: "Open ResearchMD -> Thesis RoL Scaffold -> Add Landmark Trials & Indian Studies."
+      },
+      thesis_total_depth_insufficient: {
+        what: "Overall dissertation word count is below university submission standards.",
+        why: "Postgraduate thesis examiners expect complete chapters across Introduction, RoL, Methods, Results, Discussion, and Conclusion.",
+        next: "Flesh out each dissertation chapter using your bound Master Chart and clinical proforma.",
+        help: "Open ResearchMD -> Thesis Chapters -> Review Word-Count Targets."
+      },
+      thesis_ref_count_insufficient: {
+        what: "Thesis reference count is below minimum institutional expectation.",
+        why: "Postgraduate dissertations generally require >= 30 verified Vancouver citations across classical and recent literature.",
+        next: "Search PubMed inside ResearchMD and insert verified citations into Review of Literature and Discussion.",
+        help: "Open ResearchMD -> References -> Add Verified PubMed Citations."
+      },
+      qa_language_in_manuscript: {
+        what: "Editor-facing " + String(it.docType || "document") + " contains internal QA or technical text ('" + String(it.sample || "") + "').",
+        why: "Phrases like '.csv', 'bound dataset', 'glm(...)', or SHA-256 hashes inside a journal cover letter or manuscript look embarrassing and machine-generated.",
+        next: "Move technical hashes and scripts to the Reproducibility Supplement and keep clean prose in editor-facing files.",
+        help: "Open ResearchMD -> Readiness -> Click 'Clean Internal QA Terms'."
+      },
+      branding_leak_detected: {
+        what: "Clean Submission PDF still contains app branding/watermark text ('ResearchMD' / 'StewardMD' / 'DEMO').",
+        why: "Journal manuscripts must be completely unbranded to avoid instant automated desk rejection.",
+        next: "Export from Clean Submission Package mode (never Demo Draft mode) and verify brandingScanPass is true.",
+        help: "Open ResearchMD -> Export -> Select 'Clean Unbranded Submission Package'."
+      },
+      checklist_page_mismatch: {
+        what: "Reporting checklist item '" + String(it.item || "") + "' cites PDF page " + String(it.citedPage || "") + ", which does not match where '" + String(it.expectedAnchor || it.section || "content") + "' appears.",
+        why: "Wrong page numbers on PRISMA/STROBE/CARE checklists frustrate journal editorial staff.",
+        next: "Click 'Auto-Derive Checklist Page Numbers' from your final rendered PDF before downloading the checklist.",
+        help: "Open ResearchMD -> Checklist -> Click 'Re-index Page Numbers from Final PDF'."
+      },
+      missing_package_file: {
+        what: "Submission bundle is missing declared file '" + String(it.fileName || "package file") + "'.",
+        why: "Declarations claim that the manuscript, cover letter, checklist, dataset CSV, and analysis script are packaged together.",
+        next: "Re-run Package Export so all declared artefacts are written cleanly to your submission folder.",
+        help: "Open ResearchMD -> Package Export -> Generate Complete Zip Bundle."
+      },
+      placeholder_author: {
+        what: "Author field still contains a placeholder name such as 'Student Researcher' or 'Demo Author'.",
+        why: "Submitting with default placeholder authorship causes immediate administrative rejection.",
+        next: "Enter all real author full names, credentials, and affiliations in Step 1.",
+        help: "Open ResearchMD -> Authors -> Replace Placeholder Names.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      missing_real_authors: {
+        what: "Lead/co-author names are empty.",
+        why: "Every manuscript and cover letter requires at least one named responsible author.",
+        next: "Type author full names (e.g. 'Dr. First Last, MD') in Step 1.",
+        help: "Open ResearchMD -> Authors -> Enter Author Names.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      missing_corresponding_email: {
+        what: "Corresponding author institutional email address is missing or invalid.",
+        why: "Journals communicate editorial decisions exclusively via the corresponding author's verified email.",
+        next: "Enter a valid institutional email address (name@institution.edu / .ac.in) in Step 1.",
+        help: "Open ResearchMD -> Authors -> Corresponding Email.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      case_onset_day_contradiction: {
+        what: "Case timeline states contradictory symptom-onset days between presentation history and therapy start day.",
+        why: "Case-report reviewers audit Day 0 -> onset -> peak -> recovery arithmetic tightly (CARE criteria).",
+        next: "Align presentation Day, symptom duration, and onset Day so presentation - duration equals onset Day.",
+        help: "Open ResearchMD -> Case Timeline -> Verify Day Arithmetic."
+      },
+      impossible_followup_timeline: {
+        what: "Stated enrolment dates cannot accommodate the claimed follow-up duration without an extended follow-up end date.",
+        why: "STROBE reviewers immediately catch follow-up windows that exceed enrolment close minus start.",
+        next: "Specify the extended end-of-follow-up date (e.g., 'followed through Month YYYY') clearly in Methods.",
+        help: "Open ResearchMD -> Methods Timeline -> Add Extended Follow-Up Close Date."
+      },
+      definition_conflict_stdr: {
+        what: "Manuscript cites conflicting percentages for sight-threatening diabetic retinopathy.",
+        why: "Inconsistent prevalence numbers across Abstract, Results, and Discussion undermine data credibility.",
+        next: "Use the single prevalence computed directly from your ETDRS grading column across all sections.",
+        help: "Open ResearchMD -> Definitions & Stats -> Lock STDR Prevalence Token."
+      },
+      missing_plagiarism_report: {
+        what: "Similarity tool name (e.g., DrillBit or Turnitin) or verified similarity percentage is missing.",
+        why: "Indian medical universities require an attested plagiarism check report certificate with exact percentage.",
+        next: "Select the exact tool used by your library (DrillBit or Turnitin) and enter your certificate percentage.",
+        help: "Open ResearchMD -> Plagiarism Certificate -> Select Tool & Enter %.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      },
+      invented_demo_identity: {
+        what: "Thesis frontmatter still contains a sample candidate/registration ID without demo labelling or real user entry.",
+        why: "Submitting another candidate's or sample registration ID violates university examination rules.",
+        next: "Enter your own candidate name, university registration number, guide, co-guide, HOD, and Dean.",
+        help: "Open ResearchMD -> Thesis Cover Setup -> Replace Sample Candidate Fields.",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
+      }
+    };
+
+    var spec = codeMap[code] || null;
+    if (spec) {
+      if (spec.what) g.plainEnglishWhat = spec.what;
+      if (spec.why) g.plainEnglishWhy = spec.why;
+      if (spec.next) g.exactNextStep = spec.next;
+      if (spec.help) g.inAppHelp = spec.help;
+      if (spec.recheck) g.recheckPrompt = spec.recheck;
+      if (spec.where) g.whereToFindId = spec.where;
+      if (spec.tpl) g.templateName = spec.tpl;
+      if (spec.ex) g.exampleText = spec.ex;
+      if (spec.video) {
+        g.walkthroughVideo = spec.video;
+        delete g.walkthroughVideoNote;
+      }
+    }
+
+    if (/prospero/i.test(code) || /prospective_claim/i.test(code)) {
       g.iDontHaveOnePath = {
         label: "I don't have a PROSPERO ID yet - guide me step by step",
         registrationUrl: "https://www.crd.york.ac.uk/PROSPERO/",
         steps: [
           "1. Create a free account on https://www.crd.york.ac.uk/PROSPERO/ and search existing records to confirm no duplicate review exists.",
-          "2. Click 'Register a Review' and choose 'Intervention/Systematic Review (Humans)'.",
+          "2. Click 'Register a Review' and select Intervention/Diagnostic Systematic Review.",
           "3. Paste the pre-filled Title, PICO, Search Strategy, and Review Team details generated by ResearchMD.",
-          "4. Save & submit before formal data extraction; once NIHR assigns CRD420..., enter it in ResearchMD for live registry verification."
+          "4. Save and submit before formal extraction; enter CRD420... in ResearchMD once live."
         ]
       };
-      g.templateName = "PROSPERO Pre-Filled Protocol Submission Sheet";
-      g.exampleText = "Protocol status: Submitted/not independently verified (or PROSPERO registration number CRD420... once verified on crd.york.ac.uk).";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.prospero;
     } else if (/orcid/i.test(code)) {
-      g.plainEnglishWhat = "Corresponding or co-author ORCID iD is missing or not formatted as a valid 16-digit identifier.";
-      g.plainEnglishWhy = "Most indexed medical journals require a valid ORCID iD for at least the corresponding author to authenticate authorship.";
-      g.exactNextStep = "Enter your 16-digit ORCID (e.g., 0000-0002-1825-0097) in Step 1 (Authors), or create a free ORCID in 2 minutes using the guided link.";
-      g.inAppHelp = "Open ResearchMD -> Authors & Affiliations -> ORCID iD field.";
-      g.recheckPrompt = "Re-check your 16-digit ORCID number (four groups of 4 digits separated by hyphens: 0000-000X-XXXX-XXXX).";
-      g.whereToFindId = "Sign in at https://orcid.org/my-orcid - your 16-digit ORCID iD is displayed at the top-left beneath your name.";
       g.iDontHaveOnePath = {
         label: "I don't have an ORCID iD - create one in 2 minutes",
         registrationUrl: "https://orcid.org/register",
         steps: [
           "1. Open https://orcid.org/register and enter your name and institutional + personal backup email.",
-          "2. Set a password and choose 'Public' visibility so journal submission systems can read your profile.",
-          "3. Verify your email address and copy your 16-digit ORCID back into ResearchMD."
+          "2. Set visibility to 'Public' and verify your email.",
+          "3. Copy your 16-digit ORCID back into ResearchMD."
         ]
       };
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.orcid;
     } else if (/ctri/i.test(code)) {
-      g.plainEnglishWhat = "Clinical Trials Registry - India (CTRI) registration number is missing or unverified for an interventional/thesis study.";
-      g.plainEnglishWhy = "NMC, DNB, and Indian medical journals require prospective CTRI registration prior to enrolling the first participant.";
-      g.exactNextStep = "Enter your CTRI number (e.g., CTRI/2026/01/XXXXXX) or follow the step-by-step CTRI wizard pre-filled with your IEC and PICO details.";
-      g.inAppHelp = "Open ResearchMD -> Trial Registration -> Paste CTRI/YYYY/MM/NNNNNN or download your pre-filled CTRI worksheet.";
-      g.recheckPrompt = "Re-check your CTRI Reference Number (REF/...) or allotted CTRI Number (CTRI/YYYY/MM/XXXXXX) in your ctri.nic.in dashboard.";
-      g.whereToFindId = "Log in at https://ctri.nic.in -> Registered Trials / Submitted Applications -> Registration No. column.";
       g.iDontHaveOnePath = {
         label: "I don't have a CTRI number yet - guide me step by step",
         registrationUrl: "https://ctri.nic.in",
         steps: [
-          "1. Register a free applicant account at https://ctri.nic.in (or ask your institution's nodal officer).",
-          "2. Attach your signed Institutional Ethics Committee (IEC) approval letter (required before CTRI submission).",
-          "3. Copy ResearchMD's pre-filled Title, PI Contact, Inclusion/Exclusion Criteria, and Outcomes into Parts 1-4.",
-          "4. Submit to receive your REF number immediately and your final CTRI/ number after ICMR review."
+          "1. Register a free applicant account at https://ctri.nic.in.",
+          "2. Attach your signed Institutional Ethics Committee (IEC) approval PDF.",
+          "3. Copy ResearchMD's pre-filled Title, PI Contact, Inclusion/Exclusion Criteria, and Outcomes.",
+          "4. Submit to obtain REF/... and final CTRI/ number."
         ]
       };
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.ctri;
-    } else if (/ethics|iec/i.test(code) || /dummy_attachment|invalid_upload/i.test(code)) {
-      g.plainEnglishWhat = "Institutional Ethics Committee (IEC/IRB) approval number or signed approval letter PDF is missing, unreadable, or mismatched.";
-      g.plainEnglishWhy = "Publishing human research without verified IEC/IRB clearance or an exemption/waiver letter violates the Declaration of Helsinki and causes automatic rejection.";
-      g.exactNextStep = "Upload the real multi-page signed IEC approval PDF (or formal IEC waiver letter) and ensure the approval number matches what you typed in ResearchMD.";
-      g.inAppHelp = "Open ResearchMD -> Ethics & Consent -> Upload PDF -> Verify preview shows real stamped/signed text.";
-      g.recheckPrompt = "Verify the exact reference code on your signed IEC certificate (e.g., IEC/INST/YEAR/NUM) and re-upload the full scanned PDF (not an empty stub).";
-      g.whereToFindId = "Top right or subject line of your signed Institutional Ethics Committee Approval Letter / Protocol Clearance Certificate.";
+    } else if (/ethics|iec|waiver/i.test(code)) {
       g.iDontHaveOnePath = {
         label: "I need to obtain IEC approval or a formal waiver - guide me",
         registrationUrl: "https://ethics.ncdirindia.org/",
         steps: [
-          "1. Download ResearchMD's pre-filled IEC Protocol Summary & Exemption/Waiver Request Template.",
-          "2. For case reports/secondary data, ask your Member Secretary for a formal 'IEC Waiver / No-Objection Letter' on institutional letterhead.",
-          "3. Submit to your Institutional Ethics Committee portal, receive the signed PDF with Reference No. + Date, and upload it in ResearchMD."
+          "1. Download ResearchMD's pre-filled IEC Protocol Summary & Waiver Request Template.",
+          "2. For case reports/secondary data, request a signed Exemption/No-Objection Letter on institutional letterhead.",
+          "3. Upload the signed PDF with Ref No. and date in ResearchMD."
         ]
       };
-      g.templateName = "IEC Submission Cover Letter & Retrospective Waiver Request Template";
-      g.exampleText = "Approved by the Institutional Ethics Committee of " + instTxt + " (Ref: IEC/INST/2026/001, dated DD/MM/YYYY).";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.iec;
     } else if (/consent/i.test(code)) {
-      g.plainEnglishWhat = "Signed written informed patient consent documentation is missing, matches the wrong study/patient dates, or was not uploaded.";
-      g.plainEnglishWhy = "COPE and ICMJE guidelines strictly forbid publishing identifiable clinical details or patient-level data without documented consent (or explicit public-data N/A for secondary systematic reviews).";
-      g.exactNextStep = "Download the pre-filled Patient Information & Consent Form (English + regional script if applicable), obtain participant/next-of-kin signature, redact personal names/hospital MRNs from the scan, and upload the PDF.";
-      g.inAppHelp = "Open ResearchMD -> Ethics & Consent -> Generate De-identified Consent Form.";
-      g.recheckPrompt = "Confirm your uploaded Consent PDF names THIS exact study, matching intervention dates, and is signed.";
-      g.whereToFindId = "Stored in your departmental research binder or scanned clinical consent folder (dated prior to enrolment/discharge).";
       g.iDontHaveOnePath = {
         label: "Generate my pre-filled Patient Consent Form right now",
         steps: [
           "1. Tap 'Download Pre-Filled Consent Form (English + Local Language)' in ResearchMD.",
-          "2. Review the pre-filled study title, procedure, confidentiality assurance, and withdrawal rights with the patient/LAR.",
-          "3. Collect signature + date, redact name/Aadhaar/MRN header before scanning, and upload the signed PDF."
+          "2. Review the pre-filled study title, procedure, and confidentiality terms with the participant/LAR.",
+          "3. Collect signature + date, redact name/MRN before scanning, and upload the PDF."
         ]
       };
-      g.templateName = "ICMJE / CARE Compliant De-Identified Patient Publication Consent Form";
-      g.exampleText = "Written informed consent for anonymized clinical data and publication was obtained from the patient on DD/MM/YYYY.";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.consent;
-    } else if (/dataset|separation|stat|balance|search|sentinel|truncated|export|crossref|synthetic|prisma|identifier/i.test(code)) {
-      g.plainEnglishWhat = "ResearchMD detected a mismatch or quality issue in your dataset, statistical model, or systematic literature search exports.";
-      g.plainEnglishWhy = "Submitting inconsistent numbers, separated logistic models (OR > 50 or AUROC = 1.0), truncated search results, or unverified PMIDs causes peer-review failure or retraction.";
-      g.exactNextStep = "Inspect the exact flagged metric or CSV export in ResearchMD, fix the outlier/typo or re-run the exhaustive search export, and have ResearchMD recompute all numbers automatically.";
-      g.inAppHelp = "Open ResearchMD -> Data & Stats -> Check flagged rows, run automated sensitivity/search check, and verify green hash lock.";
-      g.templateName = "Tidy Medical Research CSV Schema & Variable Dictionary Template";
-      g.exampleText = "Row 1 = clean snake_case headers (id, arm, age, sex, event); numeric columns contain numbers only; missing cells left blank (never 'NA'/'-' mixed into numeric fields).";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.dataset;
-    } else {
-      g.plainEnglishWhat = String(it.message || "One or more submission readiness checks failed.");
-      g.plainEnglishWhy = "Editors and thesis examiners reject manuscripts containing draft placeholders, branding watermarks, wrong page references, or missing declarations.";
-      g.exactNextStep = "Review the message details, update the corresponding step in ResearchMD (Authors, Declarations, Checklist, or Package Export), and re-run Export Readiness.";
-      g.inAppHelp = "Open ResearchMD -> Submission Readiness -> Follow highlighted quick-fix button next to each red item.";
-      g.templateName = "ICMJE Author, Funding, Competing Interests & Cover Letter Declaration Template";
-      g.exampleText = "Funding: None. Competing interests: The authors declare no competing interests. Ethics & Consent: Approved (Ref No., Date) with written informed consent obtained.";
-      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.declarations;
     }
     return g;
+  }
+
+  function checkGuidanceQuality(guidanceList) {
+    var issues = [];
+    var items = Array.isArray(guidanceList) ? guidanceList : [];
+    var byWhat = {};
+    var i;
+    for (i = 0; i < items.length; i++) {
+      var g = items[i];
+      if (!g || typeof g !== "object") continue;
+      var code = String(g.code || "unknown");
+      var what = String(g.plainEnglishWhat || "").trim();
+      if (!what) continue;
+      if (!byWhat[what]) byWhat[what] = {};
+      byWhat[what][code] = true;
+      var preJson = JSON.stringify(g.prefilledFields || {});
+      if (/Your Medical Institution|Target clinical population defined in your study dataset|Primary exposure or intervention evaluated in this study|Standard care or unexposed comparator group/i.test(preJson)) {
+        issues.push({
+          severity: "P0",
+          code: "generic_guidance_text",
+          targetCode: code,
+          message: "Guided recovery entry for '" + code + "' contains placeholder prefilled text instead of real workspace values."
+        });
+      }
+      var vidUrl = g.walkthroughVideo && g.walkthroughVideo.url ? String(g.walkthroughVideo.url) : "";
+      if (vidUrl) {
+        var isCsvVid = vidUrl.indexOf("2KatvaeCCOA") >= 0;
+        var isDeclVid = vidUrl.indexOf("r_KltaMwFHk") >= 0;
+        var isProspVid = vidUrl.indexOf("DDKRoxA5dJ8") >= 0;
+        var isIecVid = vidUrl.indexOf("gLMsDWzJYR0") >= 0;
+        var isConVid = vidUrl.indexOf("A1aDecT7ONE") >= 0;
+        var isOrcidVid = vidUrl.indexOf("77cJic21JSU") >= 0;
+        var isCtriVid = vidUrl.indexOf("5bBJJEakklU") >= 0;
+        var mismatch = false;
+        if (isCsvVid && !/dataset|separation|stat|balance|matched/i.test(code)) mismatch = true;
+        if (isDeclVid && !/demo_submission_blocked|author|email|plagiarism|declaration|identity/i.test(code)) mismatch = true;
+        if (isProspVid && !/prospero|prospective/i.test(code)) mismatch = true;
+        if (isIecVid && !/ethics|iec|waiver|dummy_attachment|invalid_upload/i.test(code)) mismatch = true;
+        if (isConVid && !/consent/i.test(code)) mismatch = true;
+        if (isOrcidVid && !/orcid/i.test(code)) mismatch = true;
+        if (isCtriVid && !/ctri/i.test(code)) mismatch = true;
+        if (mismatch) {
+          issues.push({
+            severity: "P0",
+            code: "guidance_video_topic_mismatch",
+            targetCode: code,
+            videoUrl: vidUrl,
+            message: "Guided recovery for '" + code + "' attaches topic-mismatched video (" + vidUrl + "); match topic or omit external video."
+          });
+        }
+      }
+    }
+    for (var wk in byWhat) {
+      if (Object.prototype.hasOwnProperty.call(byWhat, wk)) {
+        var distinctCodes = Object.keys(byWhat[wk]);
+        if (distinctCodes.length > 2) {
+          issues.push({
+            severity: "P0",
+            code: "generic_guidance_text",
+            distinctCodes: distinctCodes,
+            sample: wk,
+            message: "Guidance text ('" + wk.slice(0, 70) + "...') is reused generically across " + distinctCodes.length + " distinct gate codes (" + distinctCodes.join(", ") + "); provide code-specific guidance."
+          });
+        }
+      }
+    }
+    return issues;
   }
 
   function attachGuidedRecovery(issues, context) {
@@ -1898,6 +2290,7 @@
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     buildGuidedRecovery: buildGuidedRecovery,
     attachGuidedRecovery: attachGuidedRecovery,
+    checkGuidanceQuality: checkGuidanceQuality,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
