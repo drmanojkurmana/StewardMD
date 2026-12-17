@@ -3130,6 +3130,14 @@
         next: "Recompute checklistSummary cleanly from guidelineUploadMeta so only the single current Journal Limits Check status line is emitted.",
         help: "Open ResearchMD -> Journal Limits -> Rebuild Single-Source Checklist Summary."
       },
+      automation_only_ta_exclusion_blocks_green: {
+        what: "Systematic review screening contains " + (it.automationOnlyTaCount || "automated-only") + " title/abstract exclusions decided without independent dual human reviewer timestamps (dual-human covered " + (it.dualHumanCount != null ? it.dualHumanCount : 0) + " / " + (it.totalScreened != null ? it.totalScreened : 370) + " records).",
+        why: "PRISMA 2020 Item 8 disclosure does not make automated-only exclusion equivalent to independent dual human screening; claiming genuine GREEN without full human screening risks desk rejection.",
+        next: "Either complete independent dual human screening across all records in Step 3 Screening Wizard (with a distinct third adjudicator for disagreements) in an authenticated session, or keep SR export capped RED with this explicit product-limit disclosure.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Full Dual-Human Screening Mode (All Screened Records).",
+        tpl: "SR Screening Product-Limit Disclosure (PRISMA 2020 Item 8 Automation Cap)",
+        ex: "Automated pre-filtering excluded straightforward records with PRISMA Item 8 disclosure; because those records did not undergo dual independent human review in an authenticated session, SR export stays capped at RED."
+      },
       exported_folder_incomplete: {
         what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
         why: "A cover letter or intake provenance claiming an uploaded IRB waiver, IEC certificate, or consent PDF without including that hash-verified file in the submission folder leaves the journal with unsubstantiated claims.",
@@ -4193,6 +4201,61 @@
     return issues;
   }
 
+  function checkFullDualHumanScreeningCompleteness(screeningRecords, screeningProvenance, context) {
+    var issues = [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : {};
+    var totalScreened = scr.length;
+    var automationOnlyTaCount = 0;
+    var dualHumanCount = 0;
+    for (var i = 0; i < scr.length; i++) {
+      var r = scr[i] || {};
+      var sMode = String(r.screening_mode || "").toLowerCase();
+      var r1Id = String(r.reviewer1_id || "");
+      var r2Id = String(r.reviewer2_id || "");
+      var ts1 = r.reviewer1_timestamp ? Date.parse(String(r.reviewer1_timestamp)) : NaN;
+      var ts2 = r.reviewer2_timestamp ? Date.parse(String(r.reviewer2_timestamp)) : NaN;
+      var isAutoRow = sMode === "automated_ta_prefilter_only_by_design" ||
+        /automated|prefilter|rule/i.test(r1Id) ||
+        /automated|prefilter|rule/i.test(r2Id) ||
+        !isFinite(ts1) || !isFinite(ts2);
+      if (isAutoRow) {
+        automationOnlyTaCount++;
+      } else if (r1Id && r2Id && isFinite(ts1) && isFinite(ts2)) {
+        dualHumanCount++;
+      }
+    }
+    var provMode = String(prov.provenanceMode || "");
+    var isQaOrUnauth = Boolean(prov.isFixtureScreening === true || prov.isScriptedQaRun === true || /QA_SIMULATED/i.test(provMode) || !String(prov.authenticatedSessionId || "").trim());
+    if (automationOnlyTaCount > 0) {
+      issues.push({
+        severity: "P0",
+        code: "automation_only_ta_exclusion_blocks_green",
+        automationOnlyTaCount: automationOnlyTaCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: isQaOrUnauth,
+        productLimitCappedRed: true,
+        message: "Systematic review screening contains " + automationOnlyTaCount + "/" + totalScreened + " automated-only TA exclusion rows (dual-human completed=" + dualHumanCount + "/" + totalScreened + "); PRISMA Item 8 disclosure does not unlock GREEN - SR export stays capped RED until all screened records undergo independent dual human screening in an authenticated session."
+      });
+    } else if (totalScreened > 0 && dualHumanCount < totalScreened) {
+      issues.push({
+        severity: "P0",
+        code: "automation_only_ta_exclusion_blocks_green",
+        automationOnlyTaCount: totalScreened - dualHumanCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: isQaOrUnauth,
+        productLimitCappedRed: true,
+        message: "Systematic review dual human screening is incomplete (" + dualHumanCount + "/" + totalScreened + " covered); SR export stays capped RED until every screened record carries independent dual human reviewer timestamps."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "sr", title: "Systematic Review Screening Completeness" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -4245,6 +4308,7 @@
     checkSmokeTestLabelIntegrity: checkSmokeTestLabelIntegrity,
     checkGenuinePathEvidence: checkGenuinePathEvidence,
     scanOpenAlexClientKeyLeak: scanOpenAlexClientKeyLeak,
+    checkFullDualHumanScreeningCompleteness: checkFullDualHumanScreeningCompleteness,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };

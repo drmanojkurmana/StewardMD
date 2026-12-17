@@ -620,6 +620,7 @@
       st.localAdjudicatorEmail = String(o.adjudicatorEmail || "").trim();
       st.localScreeningMode = String(o.screeningMode || (st.localReviewer2Name ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter")).trim();
       st.localIsScriptedQa = Boolean(o.isScriptedQaRun || G.__RMD_QA_E2E_MODE);
+      st.localIncludeAllDual = Boolean(o.includeAllRecordsForDualScreening);
       st.localProvenanceMode = String(o.provenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"));
       st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
       st.localExecutedAt = String(o.executedAt || "").trim();
@@ -631,7 +632,7 @@
         var row = st.localRecords[i] || {};
         var cs = String(row.consensus_stage || "").toLowerCase();
         var dis = String(row.disagreement || "").toLowerCase() === "yes";
-        if (cs === "fulltext_excluded" || cs === "excluded_fulltext" || cs === "included" || dis) {
+        if (st.localIncludeAllDual || cs === "fulltext_excluded" || cs === "excluded_fulltext" || cs === "included" || dis) {
           st.localFlaggedIds.push(String(row.record_id || row.id || ("REC_" + i)));
         }
       }
@@ -765,6 +766,7 @@
     var clinTaCount = 0;
     var ftCount = 0;
     var disCount = 0;
+    var dualHumanCompletedCount = 0;
     var evById = {};
     var ei;
     for (ei = 0; ei < st.localEvents.length; ei++) evById[st.localEvents[ei].record_id] = true;
@@ -772,6 +774,9 @@
       var r = st.localRecords[i] || {};
       var stg = String(r.consensus_stage || "").toLowerCase();
       var isClin = !!evById[String(r.record_id || r.id)];
+      var r1Human = Boolean(r.reviewer1_id && !/automated|prefilter|rule/i.test(String(r.reviewer1_id)) && r.reviewer1_timestamp);
+      var r2Human = Boolean(r.reviewer2_id && !/automated|prefilter|rule/i.test(String(r.reviewer2_id)) && r.reviewer2_timestamp);
+      if (r1Human && r2Human) dualHumanCompletedCount++;
       if (stg === "title_abstract_excluded" || stg === "excluded_title_abstract") {
         if (isClin) clinTaCount++;
         else taCount++;
@@ -806,6 +811,15 @@
           { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
           { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
         ];
+    var srProductLimitObj = {
+      cappedRed: Boolean(taCount > 0 || isQaRun),
+      automationOnlyGreenClaimAllowed: false,
+      totalScreened: st.localRecords.length,
+      automationOnlyTaCount: taCount,
+      dualHumanCompletedCount: dualHumanCompletedCount,
+      isQaSimulated: isQaRun,
+      disclosure: "PRISMA 2020 Item 8 disclosure does not make automated-only title/abstract exclusion equivalent to independent dual human screening; SR export stays capped at RED unless all screened records complete independent dual human screening in an authenticated session with a distinct third adjudicator for disagreements."
+    };
     var prov = {
       isFixtureScreening: isQaRun ? true : false,
       isScriptedQaRun: isQaRun,
@@ -816,6 +830,11 @@
       adjudicatorIdentity: adjLabelSnap,
       adjudicatorEmail: distinctAdj ? (st.localAdjudicatorEmail || "") : "",
       distinctAdjudicatorUsed: distinctAdj,
+      automationOnlyTaCount: taCount,
+      dualHumanCompletedCount: dualHumanCompletedCount,
+      totalScreenedCount: st.localRecords.length,
+      srProductLimitCappedRed: srProductLimitObj.cappedRed,
+      srScreeningProductLimit: srProductLimitObj,
       authenticatedSessionId: isQaRun ? "" : st.localSessionId,
       qaSimulatedSessionId: isQaRun ? st.localSessionId : "",
       authenticatedUser: isQaRun ? "" : st.localReviewerName,

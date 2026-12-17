@@ -1632,3 +1632,68 @@ test("v48 gates: self_adjudication_detected, blocked_declarations_all_verified_c
     assert.ok(g && g.plainEnglishWhat && g.exactNextStep && !/see above/i.test(g.plainEnglishWhat), "Missing guided recovery for " + code);
   }
 });
+
+test("v49 gates: checkFullDualHumanScreeningCompleteness blocks partial/automated TA from GREEN and ScreeningWizard supports includeAllRecordsForDualScreening", () => {
+  const partialScr = [
+    {
+      record_id: "PM-AUTO-1",
+      consensus_stage: "excluded_title_abstract",
+      disagreement: "no",
+      reviewer1_id: "RuleEngine_Automated_TA_Prefilter",
+      reviewer2_id: "Automated_TA_Prefilter_RuleEngine",
+      reviewer1_timestamp: "",
+      reviewer2_timestamp: "",
+      adjudicator_id: "",
+      screening_mode: "automated_ta_prefilter_only_by_design"
+    },
+    {
+      record_id: "PM-HUMAN-2",
+      consensus_stage: "included",
+      disagreement: "yes",
+      reviewer1_id: "R1:Ananya_Subramanian",
+      reviewer2_id: "R2:Rohan_Verma",
+      reviewer1_timestamp: "2026-12-18T00:05:10Z",
+      reviewer2_timestamp: "2026-12-18T00:06:14Z",
+      adjudicator_id: "Adj:Prof_Karthik_Narayanan",
+      screening_mode: "dual_human_reviewer_with_third_adjudicator"
+    }
+  ];
+  const authProv = {
+    isFixtureScreening: false,
+    isScriptedQaRun: false,
+    provenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+    authenticatedSessionId: "sess_real_dual_v49",
+    authenticatedUser: "Dr. Ananya Subramanian"
+  };
+  const partialIssues = gates.checkFullDualHumanScreeningCompleteness(partialScr, authProv, { studyType: "sr", title: "BCG SR" });
+  assert.ok(partialIssues.some((i) => i.code === "automation_only_ta_exclusion_blocks_green" && i.productLimitCappedRed === true && i.automationOnlyTaCount === 1 && i.guidance && !/see above/i.test(i.guidance.plainEnglishWhat)));
+
+  const fullDualScr = [
+    {
+      record_id: "PM-AUTO-1",
+      consensus_stage: "excluded_title_abstract",
+      disagreement: "no",
+      reviewer1_id: "R1:Ananya_Subramanian",
+      reviewer2_id: "R2:Rohan_Verma",
+      reviewer1_timestamp: "2026-12-18T00:04:01Z",
+      reviewer2_timestamp: "2026-12-18T00:04:49Z",
+      adjudicator_id: "",
+      screening_mode: "dual_human_reviewer_with_third_adjudicator"
+    },
+    partialScr[1]
+  ];
+  assert.equal(gates.checkFullDualHumanScreeningCompleteness(fullDualScr, authProv, { studyType: "sr", title: "BCG SR" }).length, 0);
+
+  require("../research-screen-screening.js");
+  const scrWiz = globalThis.SMD_RESEARCH.screens.screening;
+  const snap = scrWiz.initLocalWizard(partialScr, {
+    includeAllRecordsForDualScreening: true,
+    reviewerName: "Dr. Ananya Subramanian",
+    reviewer2Name: "Dr. Rohan Verma",
+    adjudicatorName: "Prof. Karthik Narayanan",
+    isScriptedQaRun: true
+  });
+  assert.equal(snap.flaggedIds.length, 2, "includeAllRecordsForDualScreening must queue every record");
+  assert.equal(snap.screeningProvenance.srProductLimitCappedRed, true);
+  assert.equal(snap.screeningProvenance.srScreeningProductLimit.automationOnlyGreenClaimAllowed, false);
+});
