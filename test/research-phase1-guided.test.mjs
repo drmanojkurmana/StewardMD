@@ -926,3 +926,24 @@ test("v50 phase1: pilot invite onboarding, rescue recorder, and real-session pas
   assert.equal(genuineCount.genuinePasses, 0, "Any mixture of QA/unit/empty-hash/synthetic bundles must count 0 genuine passes");
   assert.equal(genuineCount.rejectedCount, 5);
 });
+
+test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consistent IEC waiver/example ref, strict ES5", () => {
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  const iecSrc = fs.readFileSync(path.join(ROOT, "research-screen-iec.js"), "utf8");
+  const chkSrc = fs.readFileSync(path.join(ROOT, "research-screen-checklist.js"), "utf8");
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+
+  assert.equal(/IEC\/RMD\/2026\/041/.test(tutSrc), false, "Tutorial must not use realistic fake IEC/RMD/2026/041 ref");
+  assert.match(tutSrc, /EXAMPLE-IEC\/PRACTICE\/001/);
+  assert.match(tutSrc, /key === "case" \? "waiver" : "approved"/);
+  assert.match(tutSrc, /data-rmd-tut-watermark="1"/);
+  assert.match(iecSrc, /data-rmd-iec-mismatch="1"/);
+  assert.match(iecSrc, /box-sizing:\s*border-box/);
+  assert.match(rmdSrc, /input\[type=date\].*min-width:\s*0/);
+  assert.match(chkSrc, /var remReq = remainingRequiredCount\(\)/);
+
+  for (const [name, src] of [["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
+  }
+});
