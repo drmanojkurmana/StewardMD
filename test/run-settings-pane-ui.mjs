@@ -22,6 +22,7 @@
  *   SMALL_SHOTS=1 SHOT_DIR=/path/to/out node test/run-settings-pane-ui.mjs
  *   BEFORE_ROOT=/path/to/main SHOT_DIR=/path/to/out node test/run-settings-pane-ui.mjs   (pictures of main, no checks)
  */
+import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { existsSync, readFile, rmSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
