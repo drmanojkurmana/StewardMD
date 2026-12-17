@@ -1341,3 +1341,60 @@ test("v28 gates: editor package purity & all 7 new Phase 1 guidedRecovery cards 
     assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
   }
 });
+
+test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9 v29 guidedRecovery cards pass quality check", () => {
+  const orphanErrs = gates.checkExportedFolderCompleteness({
+    studyType: "case",
+    studyPrefix: "case",
+    enforceNoOrphans: true,
+    presentFileHashes: {
+      "case.pdf": "h1",
+      "case-cover-letter.pdf": "h2",
+      "case-unexpected-orphan.json": "h3"
+    },
+    editorSubmissionFiles: ["case.pdf", "case-cover-letter.pdf"],
+    internalQaAndProvenanceFiles: []
+  });
+  assert.ok(orphanErrs.some((e) => e.code === "orphan_file_in_package_folder" && e.orphanFiles.includes("case-unexpected-orphan.json")));
+
+  const ambCard1 = gates.buildGuidedRecovery({
+    code: "ambiguous_study_route",
+    ambiguityType: "thesis_vs_single_case",
+    candidateRoutes: [{ routeKey: "case", oneTapPickLabel: "Pick Case Report" }],
+    message: "Single patient vs PG thesis"
+  }, { title: "Clinical Case", institution: "KMC Manipal" });
+  const ambCard2 = gates.buildGuidedRecovery({
+    code: "ambiguous_study_route",
+    ambiguityType: "sr_without_pico",
+    candidateRoutes: [{ routeKey: "sr", oneTapPickLabel: "Define PICO" }],
+    message: "Systematic review missing PICO"
+  }, { title: "BCG Meta-analysis", institution: "St Johns" });
+  assert.notEqual(ambCard1.exampleText, ambCard2.exampleText);
+  assert.ok(Array.isArray(ambCard1.candidateRoutes) && ambCard1.candidateRoutes.length === 1);
+
+  const v29Codes = [
+    "abstract_extraction_suspect",
+    "multiple_signers_in_single_declaration",
+    "orphan_file_in_package_folder",
+    "messy_excel_detected",
+    "ambiguous_date_format",
+    "duplicate_patient_different_id",
+    "typo_email_or_orcid",
+    "photo_upload_instead_of_pdf",
+    "skipped_required_step"
+  ];
+  const cards = v29Codes.map((c) => gates.buildGuidedRecovery({ code: c, message: "v29 gate " + c }, { title: "Real Clinical Study Title", institution: "CMC Vellore" }));
+  assert.equal(gates.checkGuidanceQuality(cards).length, 0, "All v29 guidedRecovery cards must pass checkGuidanceQuality");
+  for (const card of cards) {
+    assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
+  }
+
+  // v30: tablesAndFigures limit card & skipped_required_step step-name consistency
+  const tblCard = gates.buildGuidedRecovery({ code: "journal_limit_exceeded", limitField: "tablesAndFigures", actual: 7, limit: 5, journalName: "JAMA Network Open" }, { title: "Cohort Study" });
+  assert.match(tblCard.exactNextStep, /Supplementary/i);
+  const skipCard = gates.buildGuidedRecovery({ code: "skipped_required_step", message: "step3" }, { title: "Cohort Study" });
+  assert.doesNotMatch(skipCard.exampleText, /Step 3 \(Ethics\)/i);
+  const exOrcidCard = gates.buildGuidedRecovery({ code: "example_or_shared_orcid", value: "0000-0002-1825-0097" }, { title: "Cohort Study" });
+  const qaBlockCard = gates.buildGuidedRecovery({ code: "qa_simulated_signing_export_blocked", message: "QA_SIMULATED" }, { title: "Cohort Study" });
+  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard]).length, 0);
+});

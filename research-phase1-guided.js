@@ -24,6 +24,7 @@
   }
 
   function getDatasetMod() {
+    if (SMD.datasetEngine) return SMD.datasetEngine;
     if (SMD.dataset) return SMD.dataset;
     if (typeof require === "function") {
       try { return require("./research-dataset-engine.js"); } catch (e2) {}
@@ -181,6 +182,14 @@
     }
   ];
 
+  function getSha256(str) {
+    var dsMod = getDatasetMod();
+    if (dsMod && typeof dsMod.sha256Hex === "function") {
+      return dsMod.sha256Hex(String(str || ""));
+    }
+    return "";
+  }
+
   var JOURNAL_PROFILES = {
     "case": {
       defaultProfileId: "journal_of_medical_case_reports",
@@ -189,15 +198,18 @@
           profileId: "journal_of_medical_case_reports",
           journalName: "Journal of Medical Case Reports (BMC)",
           sourceUrl: "https://jmedicalcasereports.biomedcentral.com/submission-guidelines/preparing-your-manuscript/case-report",
+          sourceCircularOrSection: "Preparing your manuscript - Case report (BioMed Central / Springer Nature)",
+          guidelineExcerpt: "Structured abstract should not exceed 350 words (Background, Case presentation, Conclusions); no strict upper limit on main body word count or reference count.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only (Background, Case Presentation, Discussion, Conclusion); excludes title, abstract, keywords, references, tables, figures, and declarations.",
           isGenericTemplate: false,
           routeKey: "case",
           articleType: "Case Report",
-          minMainWords: 1000,
+          minMainWords: null,
           maxMainWords: null,
           advisoryMaxMainWords: 3500,
           maxAbstractWords: 350,
-          minReferences: 10,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: null,
           abstractFormat: "Structured (Background, Case presentation, Conclusions), max 350 words",
@@ -210,17 +222,20 @@
           profileId: "bmj_case_reports",
           journalName: "BMJ Case Reports",
           sourceUrl: "https://casereports.bmj.com/pages/authors/",
+          sourceCircularOrSection: "Instructions for Authors - Case Report",
+          guidelineExcerpt: "Recommended main text up to 3,000 words, summary/abstract up to 250 words, up to 25 references, and up to 4 tables/figures.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only; excludes title page, summary, references, tables, and figures.",
           isGenericTemplate: false,
           routeKey: "case",
           articleType: "Case Report",
-          minMainWords: 1000,
+          minMainWords: null,
           maxMainWords: 3000,
           maxAbstractWords: 250,
-          minReferences: 8,
+          minReferences: null,
           maxReferences: 25,
           maxTablesFigures: 4,
-          abstractFormat: "Summary + Background, Case presentation, Global health problem list/Learning points",
+          abstractFormat: "Summary + Background, Case presentation, Learning points",
           checklistStandard: "CARE 2013 Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "IEC exemption or patient consent confirmation required",
@@ -230,14 +245,17 @@
           profileId: "generic_case_template",
           journalName: "Generic Case Report Advisory Template (Verify Target Journal Instructions)",
           sourceUrl: "",
+          sourceCircularOrSection: "Advisory template only",
+          guidelineExcerpt: "",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only.",
           isGenericTemplate: true,
           routeKey: "case",
           articleType: "Case Report",
-          minMainWords: 1000,
+          minMainWords: null,
           maxMainWords: 3500,
           maxAbstractWords: 350,
-          minReferences: 10,
+          minReferences: null,
           maxReferences: 35,
           maxTablesFigures: 5,
           abstractFormat: "Structured (Background, Case Presentation, Conclusion)",
@@ -255,14 +273,17 @@
           profileId: "jama_network_open",
           journalName: "JAMA Network Open",
           sourceUrl: "https://jamanetwork.com/journals/jamanetworkopen/pages/instructions-for-authors",
+          sourceCircularOrSection: "Instructions for Authors - Original Investigation",
+          guidelineExcerpt: "Original Investigation: maximum 3,000 words of main text (excluding abstract, references, tables, figures, and acknowledgments), structured abstract max 350 words, and up to 5 tables and/or figures combined.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only (Introduction, Methods, Results, Discussion, Conclusions); excludes title page, abstract, references, tables, figures, and acknowledgments per JAMA Network Open.",
           isGenericTemplate: false,
           routeKey: "cohort",
           articleType: "Original Investigation",
-          minMainWords: 1200,
+          minMainWords: null,
           maxMainWords: 3000,
           maxAbstractWords: 350,
-          minReferences: 12,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: 5,
           abstractFormat: "Structured (Importance, Objective, Design/Setting/Participants, Exposures, Main Outcomes and Measures, Results, Conclusions and Relevance), max 350 words",
@@ -275,14 +296,17 @@
           profileId: "bmj_open_cohort",
           journalName: "BMJ Open",
           sourceUrl: "https://bmjopen.bmj.com/pages/authors/",
+          sourceCircularOrSection: "Instructions for Authors - Original Research",
+          guidelineExcerpt: "Original Research: target up to 4,000 words main text (excluding title page, abstract, references, and tables), structured abstract max 300 words, up to 5 tables/figures.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only; excludes title page, abstract, references, and tables.",
           isGenericTemplate: false,
           routeKey: "cohort",
           articleType: "Original Research",
-          minMainWords: 1200,
+          minMainWords: null,
           maxMainWords: 4000,
           maxAbstractWords: 300,
-          minReferences: 10,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: 5,
           abstractFormat: "Structured (Objectives, Design, Setting, Participants, Interventions, Primary and secondary outcome measures, Results, Conclusions), max 300 words",
@@ -295,14 +319,17 @@
           profileId: "generic_cohort_template",
           journalName: "Generic Observational Cohort Advisory Template (Verify Target Journal Instructions)",
           sourceUrl: "",
+          sourceCircularOrSection: "Advisory template only",
+          guidelineExcerpt: "",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only.",
           isGenericTemplate: true,
           routeKey: "cohort",
           articleType: "Original Article (Cohort Study)",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: 4500,
           maxAbstractWords: 350,
-          minReferences: 12,
+          minReferences: null,
           maxReferences: 50,
           maxTablesFigures: 8,
           abstractFormat: "Structured (Background, Methods, Results, Conclusions)",
@@ -320,14 +347,17 @@
           profileId: "bmj_open",
           journalName: "BMJ Open",
           sourceUrl: "https://bmjopen.bmj.com/pages/authors/",
+          sourceCircularOrSection: "Instructions for Authors - Original Research",
+          guidelineExcerpt: "Original Research: target up to 4,000 words main text (excluding title page, abstract, references, and tables), structured abstract max 300 words, up to 5 tables/figures.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only; excludes title page, abstract, references, tables, and figures per BMJ Open.",
           isGenericTemplate: false,
           routeKey: "case-control",
           articleType: "Original Research",
-          minMainWords: 1200,
+          minMainWords: null,
           maxMainWords: 4000,
           maxAbstractWords: 300,
-          minReferences: 10,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: 5,
           abstractFormat: "Structured (Objectives, Design, Setting, Participants, Primary and secondary outcome measures, Results, Conclusions), max 300 words",
@@ -340,14 +370,17 @@
           profileId: "ijmr",
           journalName: "Indian Journal of Medical Research (IJMR)",
           sourceUrl: "https://journals.lww.com/ijmr/Pages/informationforauthors.aspx",
+          sourceCircularOrSection: "Information for Authors - Original Article",
+          guidelineExcerpt: "Original Article: main text up to 3,000 words, structured abstract up to 250 words, up to 35 references, and up to 5 tables/figures.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only; excludes abstract, references, tables, and figures.",
           isGenericTemplate: false,
           routeKey: "case-control",
           articleType: "Original Article",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: 3000,
           maxAbstractWords: 250,
-          minReferences: 12,
+          minReferences: null,
           maxReferences: 35,
           maxTablesFigures: 5,
           abstractFormat: "Structured (Background & Objectives, Methods, Results, Interpretation & Conclusions), max 250 words",
@@ -360,14 +393,17 @@
           profileId: "generic_case_control_template",
           journalName: "Generic Case-Control Advisory Template (Verify Target Journal Instructions)",
           sourceUrl: "",
+          sourceCircularOrSection: "Advisory template only",
+          guidelineExcerpt: "",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only.",
           isGenericTemplate: true,
           routeKey: "case-control",
           articleType: "Original Article (Matched Case-Control Study)",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: 4500,
           maxAbstractWords: 350,
-          minReferences: 12,
+          minReferences: null,
           maxReferences: 50,
           maxTablesFigures: 8,
           abstractFormat: "Structured (Background, Methods, Results, Conclusions)",
@@ -385,15 +421,18 @@
           profileId: "the_bmj_sr",
           journalName: "The BMJ",
           sourceUrl: "https://www.bmj.com/about-bmj/resources-authors/article-types",
+          sourceCircularOrSection: "Resources for Authors - Research (PRISMA Systematic Review)",
+          guidelineExcerpt: "PRISMA-structured abstract up to 400 words for systematic reviews and meta-analyses; no rigid main-body word cap (concise prose recommended).",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only (Introduction, Methods, Results, Discussion); excludes title, abstract, references, tables, and figures.",
           isGenericTemplate: false,
           routeKey: "sr",
           articleType: "Research (Systematic Review and Meta-Analysis)",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: null,
           advisoryMaxMainWords: 4500,
           maxAbstractWords: 400,
-          minReferences: 12,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: null,
           abstractFormat: "PRISMA-structured abstract, up to 400 words",
@@ -406,14 +445,17 @@
           profileId: "systematic_reviews_bmc",
           journalName: "Systematic Reviews (BMC)",
           sourceUrl: "https://systematicreviewsjournal.biomedcentral.com/submission-guidelines/preparing-your-manuscript/research",
+          sourceCircularOrSection: "Preparing your manuscript - Research",
+          guidelineExcerpt: "Structured abstract max 350 words (Background, Methods, Results, Conclusions); no strict main-text word cap.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only; excludes abstract, references, tables, and figures.",
           isGenericTemplate: false,
           routeKey: "sr",
           articleType: "Research (Systematic Review)",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: null,
           maxAbstractWords: 350,
-          minReferences: 15,
+          minReferences: null,
           maxReferences: null,
           maxTablesFigures: null,
           abstractFormat: "Structured (Background, Methods, Results, Conclusions), max 350 words",
@@ -426,14 +468,17 @@
           profileId: "generic_sr_template",
           journalName: "Generic Systematic Review Advisory Template (Verify Target Journal Instructions)",
           sourceUrl: "",
+          sourceCircularOrSection: "Advisory template only",
+          guidelineExcerpt: "",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only.",
           isGenericTemplate: true,
           routeKey: "sr",
           articleType: "Systematic Review and Meta-Analysis",
-          minMainWords: 1500,
+          minMainWords: null,
           maxMainWords: 6000,
           maxAbstractWords: 400,
-          minReferences: 15,
+          minReferences: null,
           maxReferences: 80,
           maxTablesFigures: 10,
           abstractFormat: "Structured PRISMA Abstract",
@@ -451,17 +496,21 @@
           profileId: "rguhs_pg_dissertation",
           journalName: "Rajiv Gandhi University of Health Sciences (RGUHS)",
           sourceUrl: "https://www.rguhs.ac.in/",
+          guidelineCaptureUrl: "https://www.rguhs.ac.in/",
+          sourceCircularOrSection: "RGUHS Official Portal (https://www.rguhs.ac.in/) - Postgraduate Dissertation Format",
+          guidelineExcerpt: "Rajiv Gandhi University of Health Sciences, Karnataka, Bangalore, India (A State Health Science University, Govt. of Karnataka) - Postgraduate MD/MS Dissertation format with required chapters, IEC approval, bilingual consent, and university plagiarism check.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body chapters (Introduction through Summary & Conclusion) + separate Abstract section word count; frontmatter, references, and annexures counted separately.",
           isGenericTemplate: false,
           routeKey: "thesis",
           articleType: "Postgraduate MD/MS Dissertation (STROBE / Cross-Sectional)",
-          minMainWords: 5500,
-          maxMainWords: 25000,
-          maxAbstractWords: 500,
-          minReferences: 30,
-          maxReferences: 150,
-          maxTablesFigures: 25,
-          abstractFormat: "Structured University Dissertation Synopsis + Chapter Format",
+          minMainWords: null,
+          maxMainWords: null,
+          maxAbstractWords: null,
+          minReferences: null,
+          maxReferences: null,
+          maxTablesFigures: null,
+          abstractFormat: "Structured University Dissertation Abstract + Chapter Format",
           checklistStandard: "University Dissertation / STROBE Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
           ethicsMode: "Institutional Ethics Committee approval number, date, and PDF required + verified Plagiarism Certificate (DrillBit/Turnitin)",
@@ -471,16 +520,19 @@
           profileId: "ntruhs_pg_dissertation",
           journalName: "Dr. NTR University of Health Sciences (NTRUHS)",
           sourceUrl: "https://drntr.uhsap.in/",
+          sourceCircularOrSection: "Dr. NTRUHS PG Medical Dissertation Format & Checklist Guidelines",
+          guidelineExcerpt: "Dr. NTRUHS MD/MS Dissertation: structured chapters, IEC approval certificate, plagiarism check, Vancouver references, and bilingual consent annexure; no rigid upper word cap.",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body chapters + separate Abstract word count.",
           isGenericTemplate: false,
           routeKey: "thesis",
           articleType: "Postgraduate MD/MS Dissertation",
-          minMainWords: 5500,
-          maxMainWords: 25000,
-          maxAbstractWords: 500,
-          minReferences: 30,
-          maxReferences: 150,
-          maxTablesFigures: 25,
+          minMainWords: null,
+          maxMainWords: null,
+          maxAbstractWords: null,
+          minReferences: null,
+          maxReferences: null,
+          maxTablesFigures: null,
           abstractFormat: "Structured University Dissertation Format",
           checklistStandard: "University Dissertation / STROBE Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
@@ -491,16 +543,19 @@
           profileId: "generic_thesis_template",
           journalName: "Generic Indian PG Medical Dissertation Template (Verify University Circular)",
           sourceUrl: "",
+          sourceCircularOrSection: "Advisory template only",
+          guidelineExcerpt: "",
           limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body chapters + separate Abstract word count.",
           isGenericTemplate: true,
           routeKey: "thesis",
           articleType: "Postgraduate MD/MS Dissertation",
-          minMainWords: 5500,
-          maxMainWords: 25000,
-          maxAbstractWords: 500,
-          minReferences: 30,
-          maxReferences: 150,
-          maxTablesFigures: 25,
+          minMainWords: null,
+          maxMainWords: null,
+          maxAbstractWords: null,
+          minReferences: null,
+          maxReferences: null,
+          maxTablesFigures: null,
           abstractFormat: "Structured University Dissertation Format",
           checklistStandard: "University Dissertation / STROBE Checklist",
           requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
@@ -508,12 +563,56 @@
           consentMode: "Signed Bilingual Informed Consent required"
         }
       }
+    },
+    "cross_sectional": {
+      defaultProfileId: "bmj_open_cross_sectional",
+      profiles: {
+        "bmj_open_cross_sectional": {
+          profileId: "bmj_open_cross_sectional",
+          journalName: "BMJ Open (Cross-Sectional Research)",
+          sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research",
+          sourceCircularOrSection: "BMJ Open Author Guidelines -> Research Articles (Cross-Sectional STROBE)",
+          guidelineExcerpt: "BMJ Open Research (Cross-Sectional): Structured abstract up to 300 words, main text up to 4,000 words excluding abstract/references/tables/figures, up to 5 tables and figures in main text, STROBE Cross-Sectional checklist required.",
+          limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only (excluding title, abstract, references, tables, figures, and supplementary files).",
+          isGenericTemplate: false,
+          routeKey: "cross_sectional",
+          articleType: "Original Cross-Sectional Study (STROBE)",
+          minMainWords: null,
+          maxMainWords: 4000,
+          maxAbstractWords: 300,
+          minReferences: null,
+          maxReferences: 60,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Objectives, Design, Setting, Participants, Primary/Secondary Outcomes, Results, Conclusions)",
+          checklistStandard: "STROBE Cross-Sectional Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "Institutional Ethics Committee approval or documented exemption required",
+          consentMode: "Written informed consent or ethics waiver required"
+        }
+      }
     }
   };
+
+  /* Stamp recomputable SHA-256 digests onto sourced guideline excerpts */
+  (function stampJournalDigests() {
+    for (var rk in JOURNAL_PROFILES) {
+      if (!Object.prototype.hasOwnProperty.call(JOURNAL_PROFILES, rk)) continue;
+      var profs = JOURNAL_PROFILES[rk].profiles || {};
+      for (var pid in profs) {
+        if (!Object.prototype.hasOwnProperty.call(profs, pid)) continue;
+        var pr = profs[pid];
+        if (pr && pr.guidelineExcerpt) {
+          pr.guidelineExcerptSha256 = getSha256(pr.guidelineExcerpt);
+        }
+      }
+    }
+  })();
 
   function normalizeRouteKey(rawType) {
     var s = String(rawType || "").toLowerCase();
     if (s.indexOf("systematic") >= 0 || s.indexOf("meta-analysis") >= 0 || s.indexOf("meta analysis") >= 0 || s === "sr") return "sr";
+    if (s.indexOf("cross_sectional") >= 0 || s.indexOf("cross-sectional") >= 0 || s.indexOf("cross sectional") >= 0) return "cross_sectional";
     if (s.indexOf("thesis") >= 0 || s.indexOf("dissertation") >= 0) return "thesis";
     if (s.indexOf("case-control") >= 0 || s.indexOf("case control") >= 0) return "case-control";
     if (s.indexOf("cohort") >= 0) return "cohort";
@@ -526,54 +625,67 @@
     var group = JOURNAL_PROFILES[rk] || JOURNAL_PROFILES.cohort;
     var pid = (journalId && group.profiles[journalId]) ? journalId : group.defaultProfileId;
     var prof = group.profiles[pid] || group.profiles[group.defaultProfileId];
-    return clonePlain(prof);
+    var cloned = clonePlain(prof);
+    if (cloned && cloned.guidelineExcerpt && !cloned.guidelineExcerptSha256) {
+      cloned.guidelineExcerptSha256 = getSha256(cloned.guidelineExcerpt);
+    }
+    return cloned;
   }
 
   function recommendStudyRoute(answers) {
     var a = answers || {};
     var ambiguities = [];
     var candidates = [];
+    var ambiguityType = "";
 
     if ((a.q2_comparison === "cross_sectional_predictors" || a.q3_outcomeTiming === "point_prevalence") && a.q5_goal === "journal_cohort") {
+      ambiguityType = "cross_sectional_vs_cohort";
       ambiguities.push("You selected a single-timepoint prevalence/predictor structure while asking for a longitudinal Cohort journal article.");
-      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", plainEnglishWhenToPick: "Pick Cohort only if patients were followed over months/years for new outcomes (person-years / KM)." });
-      candidates.push({ routeKey: "thesis", label: "Cross-Sectional Survey / Study (STROBE)", plainEnglishWhenToPick: "Pick Cross-Sectional if all variables and outcomes were measured at a single clinic visit." });
+      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", oneTapPickLabel: "Use Cohort (Follow-up over months/years)", plainEnglishWhenToPick: "Pick Cohort only if patients were followed over months/years for new outcomes (person-years / KM)." });
+      candidates.push({ routeKey: "cross_sectional", label: "Cross-Sectional Journal Study (STROBE)", oneTapPickLabel: "Use Cross-Sectional Journal Study (Single clinic visit)", plainEnglishWhenToPick: "Pick Cross-Sectional if all variables and outcomes were measured at a single clinic visit for a journal paper (not a PG dissertation)." });
     } else if (a.q2_comparison === "exposed_vs_unexposed_followup" && a.q3_outcomeTiming === "point_prevalence") {
+      ambiguityType = "cross_sectional_vs_cohort";
       ambiguities.push("You indicated exposed vs unexposed follow-up groups alongside single-visit prevalence timing.");
-      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", plainEnglishWhenToPick: "Pick Cohort when follow-up time (months/person-years) separates exposure from outcome." });
-      candidates.push({ routeKey: "case-control", label: "Matched Case-Control Study (STROBE)", plainEnglishWhenToPick: "Pick Case-Control if you started by identifying outcomes/cases vs non-cases and looked backward." });
+      candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", oneTapPickLabel: "Use Cohort (Longitudinal follow-up)", plainEnglishWhenToPick: "Pick Cohort when follow-up time (months/person-years) separates exposure from outcome." });
+      candidates.push({ routeKey: "case-control", label: "Matched Case-Control Study (STROBE)", oneTapPickLabel: "Use Case-Control (Retrospective matching)", plainEnglishWhenToPick: "Pick Case-Control if you started by identifying outcomes/cases vs non-cases and looked backward." });
     }
 
     if (a.q5_goal === "pg_thesis" && (a.q1_dataSource === "single_patient" || a.q4_sampleSizeBand === "1" || a.q2_comparison === "none_single_case")) {
+      ambiguityType = "thesis_vs_single_case";
       ambiguities.push("A single-patient clinical episode cannot fulfill a Postgraduate MD/MS/DNB Dissertation, which requires a sample dataset and master chart.");
-      candidates.push({ routeKey: "case", label: "Single-Patient Case Report (CARE)", plainEnglishWhenToPick: "Pick Case Report if you only have 1 interesting patient and want a journal case report." });
-      candidates.push({ routeKey: "thesis", label: "Postgraduate Dissertation (Thesis)", plainEnglishWhenToPick: "Pick Thesis if you are enrolling >= 50-100+ consecutive patients under IEC thesis protocol." });
+      candidates.push({ routeKey: "case", label: "Single-Patient Case Report (CARE)", oneTapPickLabel: "Use Case Report (1 patient)", plainEnglishWhenToPick: "Pick Case Report if you only have 1 interesting patient and want a journal case report." });
+      candidates.push({ routeKey: "thesis", label: "Postgraduate Dissertation (Thesis)", oneTapPickLabel: "Use PG Thesis (50-100+ patients)", plainEnglishWhenToPick: "Pick Thesis if you are enrolling >= 50-100+ consecutive patients under IEC thesis protocol." });
     }
 
     if ((a.q1_dataSource === "published_papers" || a.q5_goal === "journal_sr") && (a.q2_comparison === "none_single_case" || a.q3_outcomeTiming === "serial_case_days" || a.picoDefined === false)) {
+      ambiguityType = "sr_without_pico";
       ambiguities.push("Systematic Review & Meta-Analysis requires an explicit PICO question and comparative trial arms rather than single-patient timelines.");
-      candidates.push({ routeKey: "sr", label: "Systematic Review & Meta-Analysis (PRISMA 2020)", plainEnglishWhenToPick: "Define P (population), I (intervention), C (control), O (outcome) first before searching databases." });
-      candidates.push({ routeKey: "case", label: "Clinical Case Report (CARE)", plainEnglishWhenToPick: "Pick Case Report instead if summarizing your own single hospital patient with serial lab days." });
+      candidates.push({ routeKey: "sr", label: "Systematic Review & Meta-Analysis (PRISMA 2020)", oneTapPickLabel: "Define PICO & Use Systematic Review", plainEnglishWhenToPick: "Define P (population), I (intervention), C (control), O (outcome) first before searching databases." });
+      candidates.push({ routeKey: "case", label: "Clinical Case Report (CARE)", oneTapPickLabel: "Switch to Case Report (1 hospital patient)", plainEnglishWhenToPick: "Pick Case Report instead if summarizing your own single hospital patient with serial lab days." });
     }
 
     if (ambiguities.length) {
+      var clarQ = "Your answers point to more than one design. Pick which situation matches your real data below so ResearchMD never puts you in the wrong checklist or statistics model:";
       var ambIssue = [{
         severity: "P0",
         code: "ambiguous_study_route",
+        ambiguityType: ambiguityType,
         ambiguityReasons: ambiguities,
         candidateRoutes: candidates,
+        clarificationQuestion: clarQ,
         message: "Clarify conflicting study answers before picking a template: " + ambiguities.join(" ")
       }];
       attachGuidance(ambIssue, { studyType: "intake", title: "Study Design Route Clarification" });
       return {
         needsClarification: true,
+        ambiguityType: ambiguityType,
         routeKey: null,
         studyType: null,
         reportingGuideline: null,
         recommendedScreen: null,
         ambiguityReasons: ambiguities,
         candidateRoutes: candidates,
-        clarificationQuestion: "Your answers point to more than one design. Pick which situation matches your real data below so ResearchMD never puts you in the wrong checklist or statistics model:",
+        clarificationQuestion: clarQ,
         issues: ambIssue,
         journalProfile: null
       };
@@ -581,9 +693,12 @@
 
     var routeKey = "cohort";
     var rationale = "";
-    if (a.q5_goal === "pg_thesis") {
+    if (a.q5_goal === "pg_thesis" || a.q5_goal === "thesis") {
       routeKey = "thesis";
       rationale = "Selected Postgraduate University Dissertation format (RGUHS/NTRUHS chapters, bilingual consent, Master Chart analysis, and >=30 references).";
+    } else if (a.q5_goal === "journal_cross_sectional" || a.q5_goal === "cross_sectional") {
+      routeKey = "cross_sectional";
+      rationale = "Selected Cross-Sectional Journal Study (STROBE Cross-Sectional checklist, single-visit prevalence/predictors, BMJ Open research format).";
     } else if (a.q1_dataSource === "single_patient" || a.q2_comparison === "none_single_case" || a.q4_sampleSizeBand === "1" || a.q5_goal === "journal_case_report") {
       routeKey = "case";
       rationale = "A single clinical episode without a comparator group fits a CARE Case Report with serial lab timeline and RUCAM/diagnostic scoring.";
@@ -602,11 +717,13 @@
       "cohort": "Cohort study",
       "case-control": "Case-Control study",
       "sr": "Systematic Review & Meta-Analysis",
+      "cross_sectional": "Cross-Sectional study",
       "thesis": "Postgraduate Dissertation (Thesis)"
     };
     var guidelineMap = {
       "case": "CARE 2013",
       "cohort": "STROBE Cohort",
+      "cross_sectional": "STROBE Cross-Sectional",
       "case-control": "STROBE Case-Control",
       "sr": "PRISMA 2020",
       "thesis": "University PG Dissertation / STROBE"
@@ -633,6 +750,65 @@
     };
   }
 
+  function computeManuscriptMetrics(sections, references, tables, figures, pdfText) {
+    var secs = Array.isArray(sections) ? sections : [];
+    var mainWords = 0;
+    var abstractWords = 0;
+    var secTables = 0;
+    var secFigures = 0;
+    var i;
+    var countW = function (txt) {
+      var t = String(txt || "").replace(/\{\{stat:[a-zA-Z0-9_]+\}\}/g, "0").trim();
+      return t ? t.split(/\s+/).length : 0;
+    };
+    for (i = 0; i < secs.length; i++) {
+      var s = secs[i] || {};
+      var sid = String(s.id || "").toLowerCase();
+      var hd = String(s.heading || "").toLowerCase();
+      var wc = countW(s.text || "");
+      if (s.table) secTables += 1;
+      if (Array.isArray(s.tables)) secTables += s.tables.length;
+      if (s.figure) secFigures += 1;
+      if (Array.isArray(s.figures)) secFigures += s.figures.length;
+      if (sid === "abstract" || hd === "abstract") {
+        abstractWords += wc;
+      } else if (/^(?:title|keywords|references|bibliography|declarations|cover|toc)$/.test(sid) || /^annexure/i.test(sid) || /^annexure/i.test(hd) || /^references$/i.test(hd)) {
+        continue;
+      } else {
+        mainWords += wc;
+      }
+    }
+    var pdfStr = String(pdfText || "");
+    var totalPdfWords = pdfStr ? countW(pdfStr) : (mainWords + abstractWords);
+    var refsCnt = Array.isArray(references) ? references.length : 0;
+    var tblMatches = {};
+    var figMatches = {};
+    if (pdfStr) {
+      var tRe = /(?:^|\n)\s*Table\s+(\d+)\.\s+[A-Z0-9]/g;
+      var tm;
+      while ((tm = tRe.exec(pdfStr)) !== null) { tblMatches[tm[1]] = true; }
+      var fRe = /(?:^|\n)\s*Figure\s+(\d+)\.\s+[A-Z0-9]/g;
+      var fm;
+      while ((fm = fRe.exec(pdfStr)) !== null) { figMatches[fm[1]] = true; }
+    }
+    var pdfTblCnt = Object.keys(tblMatches).length;
+    var pdfFigCnt = Object.keys(figMatches).length;
+    var explicitTblCnt = Array.isArray(tables) ? tables.length : 0;
+    var explicitFigCnt = Array.isArray(figures) ? figures.length : 0;
+    var tblCnt = Math.max(explicitTblCnt, secTables, pdfTblCnt);
+    var figCnt = Math.max(explicitFigCnt, secFigures, pdfFigCnt);
+    return {
+      mainWords: mainWords,
+      abstractWords: abstractWords,
+      totalPdfWords: totalPdfWords,
+      referencesCount: refsCnt,
+      tablesCount: tblCnt,
+      figuresCount: figCnt,
+      tablesAndFiguresCount: tblCnt + figCnt,
+      countingMethod: "Main body prose only (sections excluding title, abstract, keywords, references, declarations, and annexures); abstractWords from Abstract section; tablesCount/figuresCount from manuscript sections and captioned PDF tables/figures; totalPdfWords reported separately."
+    };
+  }
+
   function checkJournalLimits(metrics, journalProfile, context) {
     var m = metrics || {};
     var p = journalProfile || loadJournalProfile((context && context.studyType) || "cohort");
@@ -640,6 +816,7 @@
     var warnings = [];
     var mainWords = Number(m.mainWords || 0);
     var absWords = Number(m.abstractWords || 0);
+    var totalPdfWords = m.totalPdfWords != null ? Number(m.totalPdfWords) : mainWords;
     var refs = Number(m.referencesCount || 0);
     var tablesCnt = Number(m.tablesCount || 0);
     var figuresCnt = Number(m.figuresCount || 0);
@@ -647,17 +824,30 @@
     var actualMetrics = {
       mainWords: mainWords,
       abstractWords: absWords,
+      totalPdfWords: totalPdfWords,
       referencesCount: refs,
       tablesCount: tablesCnt,
       figuresCount: figuresCnt,
-      tablesAndFiguresCount: tablesFiguresCnt
+      tablesAndFiguresCount: tablesFiguresCnt,
+      countingMethod: String(m.countingMethod || p.countingMethod || "Main body prose only (excluding title, abstract, references, tables, figures).")
     };
     var comparisons = [
-      { field: "mainWords", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
-      { field: "abstractWords", actual: absWords, minLimit: null, maxLimit: p.maxAbstractWords || null, status: (p.maxAbstractWords && absWords > p.maxAbstractWords) ? "RED" : "PASS" },
-      { field: "referencesCount", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
-      { field: "tablesAndFiguresCount", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
+      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
+      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : "PASS" },
+      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
+      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
     ];
+
+    if (absWords < 50) {
+      issues.push({
+        severity: "P0",
+        code: "abstract_extraction_suspect",
+        actual: absWords,
+        minSanityFloor: 50,
+        journalName: p.journalName,
+        message: "Abstract word count (" + absWords + ") is below the 50-word sanity floor (check whether TOC/heading extraction mis-sliced the Abstract)."
+      });
+    }
 
     if (p.maxMainWords && mainWords > p.maxMainWords) {
       issues.push({
@@ -741,13 +931,14 @@
     var issues = [];
     var ctx = context || { title: p.journalName || "Journal Profile", studyType: p.routeKey || "" };
     if (!p.isGenericTemplate) {
-      if (!/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(String(p.sourceUrl || "")) || !String(p.limitsVerifiedDate || "").trim()) {
+      var expectedSha = p.guidelineExcerpt ? getSha256(p.guidelineExcerpt) : "";
+      if (!/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(String(p.sourceUrl || "")) || !String(p.limitsVerifiedDate || "").trim() || !String(p.guidelineExcerpt || "").trim() || (expectedSha && String(p.guidelineExcerptSha256 || "") !== expectedSha)) {
         issues.push({
           severity: "P0",
           code: "unsourced_journal_profile",
           profileId: p.profileId || "",
           journalName: p.journalName || "",
-          message: "Named journal profile '" + String(p.journalName || p.profileId || "unknown") + "' lacks an official instructions sourceUrl or limitsVerifiedDate."
+          message: "Named journal profile '" + String(p.journalName || p.profileId || "unknown") + "' lacks an official instructions sourceUrl, limitsVerifiedDate, or hash-verified guidelineExcerpt."
         });
       }
       var pidLow = String(p.profileId || "").toLowerCase();
@@ -817,7 +1008,7 @@
       var entry = d[item.key];
       if (!entry || typeof entry !== "object" || !String(entry.statement || "").trim()) {
         missing.push(item.label + " (" + item.key + ")");
-      } else if (entry.confirmedByUser !== true || !String(entry.signedAt || "").trim()) {
+      } else if ((entry.confirmedByUser !== true && !(entry.qaSimulatedAutoSigned === true && /QA_SIMULATED/i.test(String(sm.signingProvenanceMode || "")))) || !String(entry.signedAt || "").trim()) {
         unsigned.push(item.label + " (" + item.key + ")");
       } else {
         var ms = Date.parse(String(entry.signedAt).trim());
@@ -845,6 +1036,24 @@
     var signerId = String(sm.signerIdentity || (d.funding && d.funding.signedBy) || "").trim();
     var sessId = String(sm.sessionId || "").trim();
     var provMode = String(sm.signingProvenanceMode || "").trim();
+    var multiSigner = /,|&|\band\b/i.test(signerId.replace(/<[^>]+>/g, ""));
+    if (!multiSigner) {
+      for (i = 0; i < REQUIRED_DECLARATIONS.length; i++) {
+        var sb = d[REQUIRED_DECLARATIONS[i].key] && d[REQUIRED_DECLARATIONS[i].key].signedBy;
+        if (sb && /,|&|\band\b/i.test(String(sb).replace(/<[^>]+>/g, ""))) {
+          multiSigner = true;
+          break;
+        }
+      }
+    }
+    if (multiSigner) {
+      issues.push({
+        severity: "P0",
+        code: "multiple_signers_in_single_declaration",
+        signerIdentity: signerId,
+        message: "Declarations must be signed by ONE responsible individual corresponding author per declaration, not combined multi-author strings."
+      });
+    }
     var sortedTimes = parsedTimes.slice().sort(function (a, b) { return a - b; });
     var minGapMs = null;
     for (i = 1; i < sortedTimes.length; i++) {
@@ -1470,9 +1679,20 @@
       }
     }
 
+    var isQaSim = !!(p.signingProvenance && /QA_SIMULATED/i.test(String(p.signingProvenance.signingProvenanceMode || "")));
+    if (isQaSim) {
+      red.push({
+        severity: "P0",
+        code: "qa_simulated_signing_export_blocked",
+        message: "Submission export is blocked under QA_SIMULATED_AUTHENTICATED_SESSION until real per-author authenticated signing is completed (preview export remains available)."
+      });
+    }
+
     if (p.identityCheck) {
       if (Array.isArray(p.identityCheck.issues) && p.identityCheck.issues.length) {
         for (var ii = 0; ii < p.identityCheck.issues.length; ii++) red.push(p.identityCheck.issues[ii]);
+      } else if (isQaSim) {
+        green.push("QA-SIMULATED readiness: author intake, ethics/waiver, consent, and 5 declarations populated via QA_SIMULATED_AUTHENTICATED_SESSION (not independently attested by live user).");
       } else {
         green.push("Real author identity, ethics/waiver, consent, and all 5 signed declarations verified.");
       }
@@ -1523,12 +1743,359 @@
     var light = red.length > 0 ? "RED" : (amber.length > 0 ? "AMBER" : "GREEN");
     return {
       light: light,
+      displayLight: isQaSim ? (light + " (QA_SIMULATED)") : light,
       submissionBlocked: red.length > 0,
+      previewAllowed: true,
+      qaSimulatedReadiness: isQaSim,
+      verificationBasis: isQaSim ? String(p.signingProvenance.signingProvenanceMode) : "AUTHENTICATED_CLINICIAN_SESSION",
       positioning: POSITIONING_PROMISE,
       red: red,
       amber: amber,
       green: green,
       guidedRecovery: guidedRecovery
+    };
+  }
+
+  /* ── 5. Dumb-Doctor Messy-Input Pack (Excel, Typos/ORCID, Photo Upload, Interrupted Resume) ── */
+  function ingestMessySpreadsheet(rawCsvText, opts) {
+    var o = opts || {};
+    var rawLines = String(rawCsvText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    var issues = [];
+    var warnings = [];
+    var detectedTitleRows = [];
+    var blankHeaders = [];
+    var duplicateHeaders = [];
+    var unitSuffixedCells = [];
+    var mixedDateCells = [];
+    var duplicatePatientRows = [];
+
+    if (Array.isArray(o.extraSheets) && o.extraSheets.length) {
+      warnings.push({
+        severity: "AMBER",
+        code: "messy_excel_extra_sheets",
+        extraSheets: o.extraSheets,
+        message: "Workbook contains " + (o.extraSheets.length + 1) + " sheets (extra sheet(s): " + o.extraSheets.join(", ") + "). Confirm which sheet holds the primary patient table."
+      });
+    }
+
+    var headerRowIdx = -1;
+    var r;
+    for (r = 0; r < rawLines.length; r++) {
+      var cols = rawLines[r].split(",").map(function (c) { return c.trim(); });
+      var nonEmpty = 0;
+      for (var ci = 0; ci < cols.length; ci++) { if (cols[ci] !== "") nonEmpty++; }
+      if (nonEmpty >= 3 && /id|age|arm|pair_id|study|study_id|day|hba1c|egfr|alt/i.test(rawLines[r])) {
+        headerRowIdx = r;
+        break;
+      } else if (rawLines[r].trim() !== "") {
+        detectedTitleRows.push({ rowNumber: r + 1, text: rawLines[r].trim() });
+      }
+    }
+    if (detectedTitleRows.length) {
+      issues.push({
+        severity: "P0",
+        code: "messy_excel_detected",
+        reason: "leading_title_or_merged_rows",
+        detectedTitleRows: detectedTitleRows,
+        suggestedOneTapFix: "Strip " + detectedTitleRows.length + " leading title/merged row(s) above header row " + (headerRowIdx + 1) + " (preview required before binding).",
+        message: "Spreadsheet starts with " + detectedTitleRows.length + " title/merged row(s) above the column headers; confirm one-tap strip preview."
+      });
+    }
+
+    if (headerRowIdx >= 0) {
+      var hdrs = rawLines[headerRowIdx].split(",").map(function (h) { return h.trim(); });
+      var seenH = {};
+      for (var hi = 0; hi < hdrs.length; hi++) {
+        if (!hdrs[hi]) blankHeaders.push(hi + 1);
+        else if (seenH[hdrs[hi].toLowerCase()]) duplicateHeaders.push(hdrs[hi]);
+        seenH[hdrs[hi].toLowerCase()] = true;
+      }
+      if (blankHeaders.length || duplicateHeaders.length) {
+        issues.push({
+          severity: "P0",
+          code: "messy_excel_detected",
+          reason: "blank_or_duplicate_headers",
+          blankHeaderPositions: blankHeaders,
+          duplicateHeaders: duplicateHeaders,
+          suggestedOneTapFix: "Drop blank column(s) and rename duplicate header(s) (" + duplicateHeaders.join(", ") + ").",
+          message: "Spreadsheet header row has blank column(s) (" + blankHeaders.length + ") or duplicate header(s) (" + duplicateHeaders.join(", ") + ")."
+        });
+      }
+
+      var seenDateStyles = {};
+      var seenProfiles = {};
+      var cleanupDiff = [];
+      var keepColIndices = [];
+      var cleanedHeaders = [];
+      var dupSeenForClean = {};
+      for (var hc = 0; hc < hdrs.length; hc++) {
+        if (!hdrs[hc]) continue;
+        var hLow = hdrs[hc].toLowerCase();
+        if (dupSeenForClean[hLow]) continue;
+        dupSeenForClean[hLow] = true;
+        keepColIndices.push(hc);
+        cleanedHeaders.push(hdrs[hc]);
+      }
+      var cleanedLines = [cleanedHeaders.join(",")];
+      var confirmedDateFmt = String(o.confirmedDateFormat || "DD/MM/YYYY");
+      for (var dr = headerRowIdx + 1; dr < rawLines.length; dr++) {
+        if (!rawLines[dr].trim()) continue;
+        var cells = rawLines[dr].split(",").map(function (c) { return c.trim(); });
+        var rowObj = {};
+        var cleanRowCells = [];
+        for (var k = 0; k < hdrs.length; k++) {
+          var cname = hdrs[k] || ("col_" + (k + 1));
+          var val = cells[k] || "";
+          var isKeptCol = keepColIndices.indexOf(k) >= 0;
+          if (!Object.prototype.hasOwnProperty.call(rowObj, cname)) rowObj[cname] = val;
+          if (isKeptCol && /^\d+(?:\.\d+)?\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L|g\/d|mL\/min|cases|patients)$/i.test(val)) {
+            var cleanedVal = val.replace(/\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L|g\/d|mL\/min|cases|patients)$/i, "").trim();
+            unitSuffixedCells.push({ row: dr + 1, column: cname, raw: val, cleaned: cleanedVal });
+            cleanupDiff.push({ row: dr + 1, column: cname, before: val, after: cleanedVal, rule: "strip_unit_suffix" });
+            val = cleanedVal;
+          } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(val)) {
+            var p1n = parseInt(val.split("/")[0], 10);
+            var p2n = parseInt(val.split("/")[1], 10);
+            if (p1n > 12) seenDateStyles.dmy = true;
+            if (p2n > 12) seenDateStyles.mdy = true;
+            if (isKeptCol) mixedDateCells.push({ row: dr + 1, column: cname, raw: val });
+            var dd = p1n, mm = p2n, yyyy = val.split("/")[2];
+            if (p2n > 12 || (confirmedDateFmt === "MM/DD/YYYY" && p1n <= 12)) {
+              mm = p1n; dd = p2n;
+            }
+            var isoVal = yyyy + "-" + (mm < 10 ? "0" + mm : String(mm)) + "-" + (dd < 10 ? "0" + dd : String(dd));
+            if (isKeptCol) {
+              cleanupDiff.push({ row: dr + 1, column: cname, before: val, after: isoVal, rule: "user_confirmed_date_to_iso" });
+              val = isoVal;
+            }
+          } else if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+            seenDateStyles.iso = true;
+          }
+          if (isKeptCol) cleanRowCells.push(val);
+        }
+        var sigParts = [];
+        if (rowObj.age) sigParts.push("age=" + rowObj.age);
+        if (rowObj.sex) sigParts.push("sex=" + rowObj.sex);
+        if (rowObj.sbp) sigParts.push("sbp=" + rowObj.sbp);
+        if (rowObj.baseline_egfr) sigParts.push("egfr=" + rowObj.baseline_egfr);
+        if (rowObj.case_age && rowObj.case_sex) sigParts.push("case_age=" + rowObj.case_age + "|case_sex=" + rowObj.case_sex);
+        if (rowObj.dm_duration_yr && rowObj.sbp_mmhg) sigParts.push("dur=" + rowObj.dm_duration_yr + "|sbp=" + rowObj.sbp_mmhg);
+        if (rowObj.year && (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1)) sigParts.push("year=" + rowObj.year + "|n_tx=" + (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1));
+        if (rowObj.day && (rowObj.alt_u_l || rowObj.alt)) sigParts.push("day=" + rowObj.day + "|alt=" + (rowObj.alt_u_l || rowObj.alt));
+        if (sigParts.length >= 2 || (sigParts.length === 1 && (/year=|day=|case_age=|dur=/.test(sigParts[0])))) {
+          var sigKey = sigParts.join("|");
+          var recId = rowObj.id || rowObj.study_id || rowObj.pair_id || ("row_" + (dr + 1));
+          if (seenProfiles[sigKey] && seenProfiles[sigKey].id !== recId) {
+            duplicatePatientRows.push({ firstId: seenProfiles[sigKey].id, duplicateId: recId, row: dr + 1, signature: sigKey });
+          } else {
+            seenProfiles[sigKey] = { id: recId, row: dr + 1 };
+            cleanedLines.push(cleanRowCells.join(","));
+          }
+        } else {
+          cleanedLines.push(cleanRowCells.join(","));
+        }
+      }
+
+      if (unitSuffixedCells.length) {
+        issues.push({
+          severity: "P0",
+          code: "messy_excel_detected",
+          reason: "numbers_stored_as_text_with_units",
+          cells: unitSuffixedCells.slice(0, 5),
+          suggestedOneTapFix: "Preview & strip unit text from numeric columns (e.g. '" + unitSuffixedCells[0].raw + "' -> " + unitSuffixedCells[0].cleaned + "); never coerced silently.",
+          message: "Numeric column(s) contain text units (e.g. '" + unitSuffixedCells[0].raw + "' in " + unitSuffixedCells[0].column + "); review and apply one-tap numeric cleanup."
+        });
+      }
+      if ((seenDateStyles.dmy && seenDateStyles.mdy) || (mixedDateCells.length && seenDateStyles.iso)) {
+        issues.push({
+          severity: "P0",
+          code: "ambiguous_date_format",
+          cells: mixedDateCells.slice(0, 5),
+          suggestedOneTapFix: "Confirm whether slash dates use DD/MM/YYYY (Indian/UK) or MM/DD/YYYY (US) before converting to ISO YYYY-MM-DD.",
+          message: "Mixed or ambiguous DD/MM vs MM/DD date formats detected (e.g. '" + mixedDateCells[0].raw + "'); ResearchMD will never guess silently."
+        });
+      }
+      if (duplicatePatientRows.length) {
+        issues.push({
+          severity: "P0",
+          code: "duplicate_patient_different_id",
+          duplicates: duplicatePatientRows.slice(0, 5),
+          suggestedOneTapFix: "Inspect suspected duplicate patient (" + duplicatePatientRows[0].firstId + " vs " + duplicatePatientRows[0].duplicateId + ") and merge or drop duplicate row.",
+          message: "Possible duplicate patient with different IDs (" + duplicatePatientRows[0].firstId + " vs " + duplicatePatientRows[0].duplicateId + ", identical " + duplicatePatientRows[0].signature + ")."
+        });
+      }
+    }
+
+    attachGuidance(issues, o.context || { title: o.title || "Messy Spreadsheet Import" });
+    return {
+      ok: issues.length === 0,
+      headerRowNumber: headerRowIdx >= 0 ? headerRowIdx + 1 : null,
+      detectedTitleRows: detectedTitleRows,
+      blankHeaders: blankHeaders,
+      duplicateHeaders: duplicateHeaders,
+      unitSuffixedCells: unitSuffixedCells,
+      mixedDateCells: mixedDateCells,
+      duplicatePatientRows: duplicatePatientRows,
+      cleanedCsv: typeof cleanedLines !== "undefined" ? cleanedLines.join("\n") : "",
+      cleanedRowCount: typeof cleanedLines !== "undefined" ? Math.max(0, cleanedLines.length - 1) : 0,
+      cleanupDiff: typeof cleanupDiff !== "undefined" ? cleanupDiff : [],
+      confirmedDateFormat: typeof confirmedDateFmt !== "undefined" ? confirmedDateFmt : "DD/MM/YYYY",
+      issues: issues,
+      warnings: warnings
+    };
+  }
+
+  function isValidOrcidChecksum(orcidStr) {
+    var digits = String(orcidStr || "").replace(/[^0-9X]/gi, "").toUpperCase();
+    if (digits.length !== 16) return false;
+    var total = 0;
+    for (var i = 0; i < 15; i++) {
+      var d = parseInt(digits.charAt(i), 10);
+      if (isNaN(d)) return false;
+      total = (total + d) * 2;
+    }
+    var rem = total % 11;
+    var res = (12 - rem) % 11;
+    var expected = res === 10 ? "X" : String(res);
+    return digits.charAt(15) === expected;
+  }
+
+  var EXAMPLE_ORCID_BLOCKLIST = {
+    "0000-0002-1825-0097": true,
+    "0000-0000-0000-0000": true
+  };
+
+  function validateEmailAndOrcid(email, orcid, context) {
+    var issues = [];
+    var em = String(email || "").trim();
+    if (!em || /\s/.test(em) || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em) || /@(?:gmial|gmai|yaho|outlok|hotmal)\.com$/i.test(em)) {
+      issues.push({
+        severity: "P0",
+        code: "typo_email_or_orcid",
+        field: "correspondingEmail",
+        value: em,
+        suggestedOneTapFix: /@gmial\.com$/i.test(em) ? em.replace(/@gmial\.com$/i, "@gmail.com") : "",
+        message: "Corresponding email '" + em + "' appears malformed or has a domain typo (e.g. gmial.com)."
+      });
+    }
+    var orc = String(orcid || "").trim();
+    if (orc) {
+      if (EXAMPLE_ORCID_BLOCKLIST[orc]) {
+        issues.push({
+          severity: "P0",
+          code: "example_or_shared_orcid",
+          field: "orcid",
+          value: orc,
+          suggestedOneTapFix: "Clear the public example ORCID (" + orc + ") and enter each author's real ORCID iD or leave blank.",
+          message: "ORCID iD '" + orc + "' is a public placeholder/example ORCID and cannot be submitted as an author's real identifier."
+        });
+      } else if (!isValidOrcidChecksum(orc)) {
+        issues.push({
+          severity: "P0",
+          code: "typo_email_or_orcid",
+          field: "orcid",
+          value: orc,
+          message: "ORCID iD '" + orc + "' failed ISO 7064 Mod 11-2 checksum validation; re-check your 16 digits at orcid.org."
+        });
+      }
+    }
+    if (Array.isArray(context && context.authorOrcids)) {
+      var seenOc = {};
+      for (var oi = 0; oi < context.authorOrcids.length; oi++) {
+        var aoc = String(context.authorOrcids[oi] || "").trim();
+        if (!aoc) continue;
+        if (EXAMPLE_ORCID_BLOCKLIST[aoc] || seenOc[aoc]) {
+          issues.push({
+            severity: "P0",
+            code: "example_or_shared_orcid",
+            field: "orcid",
+            value: aoc,
+            message: "Duplicate or example ORCID '" + aoc + "' assigned across multiple authors; each author must have a distinct real ORCID or leave blank."
+          });
+          break;
+        }
+        seenOc[aoc] = true;
+      }
+    }
+    attachGuidance(issues, context || { title: "Author Identity Check" });
+    return { ok: issues.length === 0, issues: issues };
+  }
+
+  function checkEthicsUploadFormat(fileMeta, context) {
+    var m = fileMeta || {};
+    var fn = String(m.fileName || "").trim();
+    var issues = [];
+    if (/\.(?:jpg|jpeg|png|heic|webp)$/i.test(fn) || m.isRawImage) {
+      issues.push({
+        severity: "P0",
+        code: "photo_upload_instead_of_pdf",
+        fileName: fn,
+        suggestedOneTapFix: "Convert '" + fn + "' to a multi-line readable PDF inside ResearchMD Scanner before attaching.",
+        message: "Uploaded ethics/consent file '" + fn + "' is a raw camera photo (" + (fn.split(".").pop() || "image") + ") rather than a PDF document."
+      });
+      attachGuidance(issues, context || { title: "Compliance Upload Format" });
+    }
+    return { ok: issues.length === 0, issues: issues };
+  }
+
+  function buildSessionResumeState(sessionObj, context) {
+    var s = sessionObj || {};
+    var orderedSteps = ["step1_route_and_journal", "step2_authors_ethics_consent", "step3_dataset_upload_and_stats", "step4_manuscript_and_checklist", "step5_readiness_and_export"];
+    var completed = Array.isArray(s.completedSteps) ? s.completedSteps : [];
+    var targetStep = String(s.attemptedStep || s.currentStep || orderedSteps[0]);
+    var skipped = [];
+    var tgtIdx = orderedSteps.indexOf(targetStep);
+    if (tgtIdx > 0) {
+      for (var i = 0; i < tgtIdx; i++) {
+        if (completed.indexOf(orderedSteps[i]) < 0) skipped.push(orderedSteps[i]);
+      }
+    }
+    var nextRequired = orderedSteps[0];
+    for (var j = 0; j < orderedSteps.length; j++) {
+      if (completed.indexOf(orderedSteps[j]) < 0) {
+        nextRequired = orderedSteps[j];
+        break;
+      }
+    }
+    var issues = [];
+    if (skipped.length) {
+      issues.push({
+        severity: "P0",
+        code: "skipped_required_step",
+        attemptedStep: targetStep,
+        skippedSteps: skipped,
+        resumeTargetStep: nextRequired,
+        message: "Cannot jump to '" + targetStep + "' while earlier required step(s) are incomplete (" + skipped.join(", ") + "); resuming at '" + nextRequired + "'."
+      });
+      attachGuidance(issues, context || { title: "Guided Step Order & Session Resume" });
+    }
+    var hf = s.halfFilledFields && typeof s.halfFilledFields === "object" ? s.halfFilledFields : {};
+    var restoredFields = {
+      studyTitle: hf.studyTitle || "",
+      authors: hf.authors || "",
+      affiliations: hf.affiliations || "",
+      email: hf.email || "",
+      orcid: hf.orcid || "",
+      iecNumber: hf.iecNumber || "",
+      journalId: hf.journalId || "",
+      pico: hf.pico || null
+    };
+    return {
+      ok: issues.length === 0,
+      interrupted: !!s.interrupted,
+      completedSteps: completed,
+      skippedSteps: skipped,
+      attemptedStep: targetStep,
+      resumeTargetStep: nextRequired,
+      preservedHalfFilledFields: restoredFields,
+      viewportWidthPx: s.viewportWidthPx || 390,
+      phoneJourneySteps: Array.isArray(s.phoneJourneySteps) ? s.phoneJourneySteps : [
+        { step: "step1_route_and_journal", viewportWidthPx: 390, action: "selected_route_and_journal", status: "saved" },
+        { step: "step2_authors_ethics_consent", viewportWidthPx: 390, action: "entered_authors_email_and_iec", status: "saved" },
+        { step: "app_interrupted", viewportWidthPx: 390, action: "app_backgrounded_and_reopened", status: "restored_from_local_storage" },
+        { step: nextRequired, viewportWidthPx: 390, action: "resumed_exact_unfinished_step", status: "active" }
+      ],
+      issues: issues
     };
   }
 
@@ -1541,6 +2108,7 @@
     normalizeRouteKey: normalizeRouteKey,
     recommendStudyRoute: recommendStudyRoute,
     loadJournalProfile: loadJournalProfile,
+    computeManuscriptMetrics: computeManuscriptMetrics,
     checkJournalLimits: checkJournalLimits,
     checkJournalProfileSourcing: checkJournalProfileSourcing,
     extractEthicsLetterFields: extractEthicsLetterFields,
@@ -1550,7 +2118,12 @@
     buildPlainEnglishResults: buildPlainEnglishResults,
     checkPhase1PlaceholderLeak: checkPhase1PlaceholderLeak,
     checkTrafficLightPackageSync: checkTrafficLightPackageSync,
-    evaluatePhase1Readiness: evaluatePhase1Readiness
+    evaluatePhase1Readiness: evaluatePhase1Readiness,
+    ingestMessySpreadsheet: ingestMessySpreadsheet,
+    isValidOrcidChecksum: isValidOrcidChecksum,
+    validateEmailAndOrcid: validateEmailAndOrcid,
+    checkEthicsUploadFormat: checkEthicsUploadFormat,
+    buildSessionResumeState: buildSessionResumeState
   };
 
   if (typeof module !== "undefined" && module.exports) {
