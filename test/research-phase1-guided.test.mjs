@@ -941,6 +941,10 @@ test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consisten
   assert.match(iecSrc, /box-sizing:\s*border-box/);
   assert.match(rmdSrc, /input\[type=date\].*min-width:\s*0/);
   assert.match(chkSrc, /var remReq = remainingRequiredCount\(\)/);
+  assert.match(chkSrc, /item needs you\./);
+  assert.match(chkSrc, /items need you\./);
+  assert.match(rmdSrc, /rmd-shell-tabs-wrap/);
+  assert.match(rmdSrc, /updateTabScrollCues/);
 
   for (const [name, src] of [["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
     assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);

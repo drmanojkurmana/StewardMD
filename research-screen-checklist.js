@@ -1106,7 +1106,7 @@
       var needCnt = remReq >= 0 ? remReq : ((counts.partial || 0) + (counts.missing || 0));
       var filledCnt = Math.max(0, totCnt - needCnt);
       var cntSummary = needCnt > 0
-        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
+        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + (needCnt === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt + " items filled.");
       h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">' + esc(cntSummary) + '</p>');
       h.push('<div class="rmd-checklist-layout">');
@@ -1249,7 +1249,7 @@
       var needCnt2 = remReq2 >= 0 ? remReq2 : ((counts.partial || 0) + (counts.missing || 0));
       var filledCnt2 = Math.max(0, totCnt2 - needCnt2);
       el.textContent = needCnt2 > 0
-        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
+        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + (needCnt2 === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt2 + " items filled.");
     }
   }

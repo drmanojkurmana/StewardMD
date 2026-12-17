@@ -2200,8 +2200,14 @@
       "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 20px 8px; overflow-x: auto; scroll-padding-inline: 20px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; }",
+      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 26px 8px; overflow-x: auto; scroll-padding-inline: 26px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
+      "#researchMD .rmd-tabs-cue { position: absolute; top: 50%; transform: translateY(-54%); z-index: 3; width: 26px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: rgba(255, 253, 249, 0.94); color: var(--rmd-ink); font: 700 17px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(17, 28, 68, 0.12); touch-action: manipulation; }",
+      "#researchMD .rmd-tabs-cue-l { left: 4px; }",
+      "#researchMD .rmd-tabs-cue-r { right: 4px; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-tabs-cue-l { display: inline-flex; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-tabs-cue-r { display: inline-flex; }",
       "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-mut); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; touch-action: manipulation; }",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2299,7 +2305,8 @@
       "  #researchMD .rmd-pane-right { padding: 18px 16px 40px; }",
       "  #researchMD .rmd-modal-card { max-width: 880px; }",
       "  #researchMD .rmd-modal-wide { max-width: 880px; }",
-      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; }",
+      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-tabs-cue { display: none !important; }",
       "  #researchMD #rmdHelpWrap { padding: 0 24px; }",
       "  #researchMD .rmd-btn { min-height: 44px; }",
       "  #researchMD .rmd-tab { min-height: 44px; }",
@@ -2944,6 +2951,8 @@
       for (var ji = 0; ji < journey.length; ji++) {
         if (journey[ji] === currentScreen) curIdx = ji;
       }
+      h.push('<div class="rmd-shell-tabs-wrap" data-rmd-tabs-wrap="1">');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll research steps left">&#8249;</button>');
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
@@ -2956,6 +2965,8 @@
       }
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
       h.push('</nav>');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll research steps right">&#8250;</button>');
+      h.push('</div>');
       if (moreOpen) {
         h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
@@ -2982,6 +2993,19 @@
     if (G.requestAnimationFrame) G.requestAnimationFrame(scrollActiveTabsIntoView);
   }
 
+  function updateTabScrollCues() {
+    if (!root) return;
+    var wrap = root.querySelector("[data-rmd-tabs-wrap]");
+    if (!wrap) return;
+    var nav = wrap.querySelector(".rmd-shell-tabs");
+    if (!nav || !nav.clientWidth) return;
+    var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+    var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
+    var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
+    wrap.classList.toggle("has-left", hasLeft);
+    wrap.classList.toggle("has-right", hasRight);
+  }
+
   function scrollActiveTabsIntoView() {
     if (!root) return;
     var navs = root.querySelectorAll(".rmd-shell-tabs");
@@ -2998,11 +3022,35 @@
         nav.scrollLeft = clamped;
       }
     }
+    updateTabScrollCues();
+    if (G.setTimeout) G.setTimeout(updateTabScrollCues, 240);
   }
 
   function bindShellEvents() {
     if (!root) return;
     bindSyncBadgeEvent();
+    var tabWrap = root.querySelector("[data-rmd-tabs-wrap]");
+    if (tabWrap) {
+      var primaryNav = tabWrap.querySelector(".rmd-shell-tabs");
+      if (primaryNav) {
+        primaryNav.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      }
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!primaryNav) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((primaryNav.clientWidth || 240) * 0.65));
+          if (typeof primaryNav.scrollBy === "function") {
+            primaryNav.scrollBy({ left: dir * step, behavior: "smooth" });
+          } else {
+            primaryNav.scrollLeft += dir * step;
+          }
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+      updateTabScrollCues();
+    }
 
     var closeBtn = root.querySelector('[data-rmd="close"]');
     if (closeBtn) {
