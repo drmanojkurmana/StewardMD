@@ -80,7 +80,7 @@
   }
 
   function caption(d) {
-    return "Committed to continuous evidence-based learning — a " + d.streakDays + "-day StewardMD learning streak and " + d.knowledgeUnits +
+    return "Committed to continuous evidence-based learning: a " + d.streakDays + "-day StewardMD learning streak and " + d.knowledgeUnits +
       " Knowledge Units so far. Level " + d.level + " · " + d.levelName + ".\n\n#StewardMD #MedicalEducation #EvidenceBasedMedicine #DoctorLife";
   }
 
@@ -363,7 +363,7 @@
     ov.querySelector("[data-dl]").addEventListener("click", function () { render(format).then(canvasToBlob).then(function (b) { if (b) downloadBlob(b, "stewardmd-streak.png"); }); });
     ov.querySelector("[data-share]").addEventListener("click", function () {
       var btn = ov.querySelector("[data-share]"); btn.textContent = "Preparing…"; btn.disabled = true;
-      share(format, capEl.value).then(function () { close(); }).catch(function () { btn.textContent = "Share"; btn.disabled = false; if (window.SMD_toast) window.SMD_toast("Couldn't share — try Download"); });
+      share(format, capEl.value).then(function () { close(); }).catch(function () { btn.textContent = "Share"; btn.disabled = false; if (window.SMD_toast) window.SMD_toast("Couldn't share: try Download"); });
     });
     refresh();
   }

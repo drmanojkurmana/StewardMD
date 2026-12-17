@@ -100,7 +100,7 @@
           if (x.s === 200 && d.ok) { store(feature, d.token, { active: true, deviceModel: d.deviceModel || dev[1], activatedAt: d.activatedAt || Date.now(), tier: (d && d.tier) || "v1" }); return { ok: true, deviceModel: d.deviceModel || dev[1] }; }
           return { ok: false, error: d.error || "invalid", message: d.message || "Invalid or expired code." };
         });
-    }).catch(function () { return { ok: false, error: "network", message: "Network error — please try again." }; });
+    }).catch(function () { return { ok: false, error: "network", message: "Network error: please try again." }; });
   }
 
   // Verify the stored token against the live record. 200+active → keep; 200+inactive → CLEAR

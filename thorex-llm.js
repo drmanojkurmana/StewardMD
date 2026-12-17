@@ -108,7 +108,7 @@
   var BAND_TEXT = {
     High: "the AI flagged this with high confidence",
     Medium: "the AI flagged this with moderate confidence",
-    Low: "the AI flagged this with low confidence — treat as a weak signal"
+    Low: "the AI flagged this with low confidence: treat as a weak signal"
   };
   function offlineLearnMoreText(finding) {
     finding = finding || {};
@@ -116,7 +116,7 @@
     var bandText = finding.band && BAND_TEXT[finding.band] ? BAND_TEXT[finding.band] : "the AI's confidence band was not reported";
     var relevance = finding.relevance ? (" It was flagged as " + finding.relevance + ".") : "";
     return label + ": " + bandText + "." + relevance +
-      " As with any AI-derived chest X-ray finding, this must be correlated with the patient's history, examination, and other investigations before acting on it — it is educational decision support, not a diagnosis.";
+      " As with any AI-derived chest X-ray finding, this must be correlated with the patient's history, examination, and other investigations before acting on it: it is educational decision support, not a diagnosis.";
   }
   function reportModule() {
     try { return (typeof window !== "undefined" && window.SMD_THOREX_REPORT) || (typeof require === "function" ? require("./thorex-report.js") : null); } catch (e) { return null; }
@@ -132,7 +132,7 @@
     var impression = offlineImpressionText(analysis);
     var ctx = safeClinicalData(clinicalData);
     var ctxLine = (ctx && Object.keys(ctx).length) ? (" Provided clinical context: " + Object.keys(ctx).map(function (k) { return k + "=" + ctx[k]; }).join(", ") + ".") : "";
-    return impression + ctxLine + " Correlate the imaging findings with the clinical picture before acting — this is decision support only.";
+    return impression + ctxLine + " Correlate the imaging findings with the clinical picture before acting: this is decision support only.";
   }
 
   /* ══════════════════════════════════════ Public API ═══════════════════════════════════════════ */

@@ -348,7 +348,7 @@
         if (!(window.ICU && ICU.addWardPatientToRoster)) { tt("Open the ICU dashboard and pick a unit first."); return false; }
         return Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: p.patientId, source: "Connect EMR", labs: labRows(b) })).then(function () {
           tt("Added " + (dem.name ? pv("name", dem.name) : "patient") + " to " + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : "the dashboard")); return true;
-        }, function () { tt("Couldn’t add — open the dashboard and choose a unit first."); return false; });
+        }, function () { tt("Couldn’t add: open the dashboard and choose a unit first."); return false; });
       });
     }
     function loadRoster(id) {

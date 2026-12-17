@@ -154,9 +154,9 @@
     wrap.innerHTML =
       '<div role="dialog" aria-label="Auto-fetch reports" style="background:var(--panel,#fff);color:var(--ink,#0f172a);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));font-family:var(--sans,system-ui);box-shadow:0 -10px 40px rgba(0,0,0,.25)">'
       + '<div style="font:800 17px/1.2 var(--serif,Georgia,serif);margin-bottom:6px">Auto-fetch reports</div>'
-      + '<div style="font:500 12.5px/1.55 var(--sans,system-ui);color:var(--slate,#5a7184)">Keep <b>' + esc(name || "this patient") + '</b>’s labs &amp; imaging up to date automatically — fetched from Ward Sync each time you open the app, with trends refreshed. No need to re-import manually.</div>'
+      + '<div style="font:500 12.5px/1.55 var(--sans,system-ui);color:var(--slate,#5a7184)">Keep <b>' + esc(name || "this patient") + '</b>’s labs &amp; imaging up to date automatically: fetched from Ward Sync each time you open the app, with trends refreshed. No need to re-import manually.</div>'
       + '<div style="margin:12px 0;padding:11px 12px;border:1px solid var(--line,#e4eae8);border-radius:10px;background:var(--paper,#f6f8f6);font:500 11.5px/1.5 var(--sans,system-ui);color:var(--slate,#5a7184)">'
-      + '🔒 To fetch in the background, your <b>GHIS login is stored on <u>this device only</u></b>, in the secure Keychain/Keystore — <b>never on our servers</b>, never in plain text. Used only to fetch this patient’s reports. Remove it anytime below.</div>'
+      + '🔒 To fetch in the background, your <b>GHIS login is stored on <u>this device only</u></b>, in the secure Keychain/Keystore: <b>never on our servers</b>, never in plain text. Used only to fetch this patient’s reports. Remove it anytime below.</div>'
       + (enabled ? ''
         : '<input id="smdAfUser" autocomplete="username" placeholder="GHIS User ID" value="' + esc(prefill) + '" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:11px;border:1px solid var(--line,#e4eae8);border-radius:9px;font:600 14px var(--sans,system-ui);background:var(--paper,#f6f8f6);color:var(--ink,#0f172a)">'
         + '<input id="smdAfPass" type="password" autocomplete="current-password" placeholder="GHIS Password" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:11px;border:1px solid var(--line,#e4eae8);border-radius:9px;font:600 14px var(--sans,system-ui);background:var(--paper,#f6f8f6);color:var(--ink,#0f172a)">'
@@ -185,7 +185,7 @@
       if (!u || !p) { toast("Enter your GHIS User ID and password."); return; }
       onBtn.disabled = true; onBtn.textContent = "Saving…";
       storeCred(u, p).then(function () {
-        setEnabled(pid, true); close(); toast("Auto-fetch on ✅ — fetching now…");
+        setEnabled(pid, true); close(); toast("Auto-fetch on ✅: fetching now…");
         refreshNow(pid, { force: true, manual: true });
       }).catch(function () { onBtn.disabled = false; onBtn.textContent = "Turn on"; toast("Couldn’t save securely on this device."); });
     });
