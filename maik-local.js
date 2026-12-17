@@ -1585,9 +1585,10 @@
      * the router named no disease: measured, it lifts router-miss key points 49.0% -> 54.5% and
      * does nothing useful when the router matched. Any missing piece yields null = keyword only. */
     var BV = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_VEC;
-    // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and more, shorter
-    // passages fill the evidence (5 x <=600 chars, each trimmed to its most relevant sentences: ~800 tokens).
-    var GUIDE = !!KB.GUIDE, TK = GUIDE ? 5 : RAG.TOPK;   // owner 'make them faster': 5 x 600 chars (~800 tokens)
+    // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and the
+    // evidence is 3 pages, each cut to the sentences that answer the question (TRIM_CHARS).
+    var GUIDE = !!KB.GUIDE, TK = GUIDE ? 3 : RAG.TOPK;   // 539-question exam, 2026-12-18: 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4%
+    var PICK = GUIDE ? 20 : TK * 4;   // candidates the rerank chooses from
     var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
@@ -1628,13 +1629,13 @@
       var isValue = VALUE_Q.test(question);
       var both = {};   // rows found by the keyword search AND the meaning search
       function searchP(qq, k) { return bk.searchP ? bk.searchP(qq, k) : Promise.resolve(bk.search(qq, k)); }
-      return searchP(q, dense ? BV.POOL : TK * 4).then(function (h0) {
-        var hits = dense ? BV.fuse(h0, dense, TK * 4, RAG.MIN_SCORE) : h0;
+      return searchP(q, dense ? BV.POOL : PICK).then(function (h0) {
+        var hits = dense ? BV.fuse(h0, dense, PICK, RAG.MIN_SCORE) : h0;
         if (GUIDE && dense) { var kw = {}; h0.forEach(function (h) { kw[h[1]] = 1; }); dense.forEach(function (d) { if (kw[d[1]]) both[d[1]] = 1; }); }
         if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
         // A value question also searches its own words: the expansion ("valve") pushed the passage with
         // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
-        var more = (isValue && q !== question) ? searchP(question, TK * 4) : Promise.resolve(null);
+        var more = (isValue && q !== question) ? searchP(question, PICK) : Promise.resolve(null);
         return more.then(function (extra) {
           if (extra) {
             var have = {};
