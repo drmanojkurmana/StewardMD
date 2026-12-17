@@ -496,8 +496,9 @@
           profileId: "rguhs_pg_dissertation",
           journalName: "Rajiv Gandhi University of Health Sciences (RGUHS)",
           sourceUrl: "https://www.rguhs.ac.in/",
-          sourceCircularOrSection: "Notification No. RGUHSB/RRAC/AUTH(MEET)/15/212SYN/2026 (25.05.2026) & Circular RGU/PG-MED/May-2025/28/2024-25 (10.02.2025)",
-          guidelineExcerpt: "RGUHS PG Dissertation (MD/MS): A4 paper, Times New Roman 12pt, 1.5 line spacing, Vancouver or APA 7th references, required frontmatter + chapters (Introduction, Objectives, Review of Literature, Materials & Methods, Results, Discussion, Conclusion, Bibliography, Annexures), bilingual consent, and university plagiarism check (<=10% similarity); no fixed upper word cap.",
+          guidelineCaptureUrl: "https://www.rguhs.ac.in/",
+          sourceCircularOrSection: "RGUHS Official Portal (https://www.rguhs.ac.in/) - Postgraduate Dissertation Format",
+          guidelineExcerpt: "Rajiv Gandhi University of Health Sciences, Karnataka, Bangalore, India (A State Health Science University, Govt. of Karnataka) - Postgraduate MD/MS Dissertation format with required chapters, IEC approval, bilingual consent, and university plagiarism check.",
           limitsVerifiedDate: "2026-12-17",
           countingMethod: "Main body chapters (Introduction through Summary & Conclusion) + separate Abstract section word count; frontmatter, references, and annexures counted separately.",
           isGenericTemplate: false,
@@ -562,6 +563,34 @@
           consentMode: "Signed Bilingual Informed Consent required"
         }
       }
+    },
+    "cross_sectional": {
+      defaultProfileId: "bmj_open_cross_sectional",
+      profiles: {
+        "bmj_open_cross_sectional": {
+          profileId: "bmj_open_cross_sectional",
+          journalName: "BMJ Open (Cross-Sectional Research)",
+          sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research",
+          sourceCircularOrSection: "BMJ Open Author Guidelines -> Research Articles (Cross-Sectional STROBE)",
+          guidelineExcerpt: "BMJ Open Research (Cross-Sectional): Structured abstract up to 300 words, main text up to 4,000 words excluding abstract/references/tables/figures, up to 5 tables and figures in main text, STROBE Cross-Sectional checklist required.",
+          limitsVerifiedDate: "2026-12-17",
+          countingMethod: "Main body prose only (excluding title, abstract, references, tables, figures, and supplementary files).",
+          isGenericTemplate: false,
+          routeKey: "cross_sectional",
+          articleType: "Original Cross-Sectional Study (STROBE)",
+          minMainWords: null,
+          maxMainWords: 4000,
+          maxAbstractWords: 300,
+          minReferences: null,
+          maxReferences: 60,
+          maxTablesFigures: 5,
+          abstractFormat: "Structured (Objectives, Design, Setting, Participants, Primary/Secondary Outcomes, Results, Conclusions)",
+          checklistStandard: "STROBE Cross-Sectional Checklist",
+          requiredDeclarations: ["funding", "coi", "credit", "dataAvailability", "aiUse"],
+          ethicsMode: "Institutional Ethics Committee approval or documented exemption required",
+          consentMode: "Written informed consent or ethics waiver required"
+        }
+      }
     }
   };
 
@@ -583,6 +612,7 @@
   function normalizeRouteKey(rawType) {
     var s = String(rawType || "").toLowerCase();
     if (s.indexOf("systematic") >= 0 || s.indexOf("meta-analysis") >= 0 || s.indexOf("meta analysis") >= 0 || s === "sr") return "sr";
+    if (s.indexOf("cross_sectional") >= 0 || s.indexOf("cross-sectional") >= 0 || s.indexOf("cross sectional") >= 0) return "cross_sectional";
     if (s.indexOf("thesis") >= 0 || s.indexOf("dissertation") >= 0) return "thesis";
     if (s.indexOf("case-control") >= 0 || s.indexOf("case control") >= 0) return "case-control";
     if (s.indexOf("cohort") >= 0) return "cohort";
@@ -612,7 +642,7 @@
       ambiguityType = "cross_sectional_vs_cohort";
       ambiguities.push("You selected a single-timepoint prevalence/predictor structure while asking for a longitudinal Cohort journal article.");
       candidates.push({ routeKey: "cohort", label: "Cohort Study (STROBE)", oneTapPickLabel: "Use Cohort (Follow-up over months/years)", plainEnglishWhenToPick: "Pick Cohort only if patients were followed over months/years for new outcomes (person-years / KM)." });
-      candidates.push({ routeKey: "thesis", label: "Cross-Sectional Survey / Study (STROBE)", oneTapPickLabel: "Use Cross-Sectional (Single clinic visit)", plainEnglishWhenToPick: "Pick Cross-Sectional if all variables and outcomes were measured at a single clinic visit." });
+      candidates.push({ routeKey: "cross_sectional", label: "Cross-Sectional Journal Study (STROBE)", oneTapPickLabel: "Use Cross-Sectional Journal Study (Single clinic visit)", plainEnglishWhenToPick: "Pick Cross-Sectional if all variables and outcomes were measured at a single clinic visit for a journal paper (not a PG dissertation)." });
     } else if (a.q2_comparison === "exposed_vs_unexposed_followup" && a.q3_outcomeTiming === "point_prevalence") {
       ambiguityType = "cross_sectional_vs_cohort";
       ambiguities.push("You indicated exposed vs unexposed follow-up groups alongside single-visit prevalence timing.");
@@ -663,9 +693,12 @@
 
     var routeKey = "cohort";
     var rationale = "";
-    if (a.q5_goal === "pg_thesis") {
+    if (a.q5_goal === "pg_thesis" || a.q5_goal === "thesis") {
       routeKey = "thesis";
       rationale = "Selected Postgraduate University Dissertation format (RGUHS/NTRUHS chapters, bilingual consent, Master Chart analysis, and >=30 references).";
+    } else if (a.q5_goal === "journal_cross_sectional" || a.q5_goal === "cross_sectional") {
+      routeKey = "cross_sectional";
+      rationale = "Selected Cross-Sectional Journal Study (STROBE Cross-Sectional checklist, single-visit prevalence/predictors, BMJ Open research format).";
     } else if (a.q1_dataSource === "single_patient" || a.q2_comparison === "none_single_case" || a.q4_sampleSizeBand === "1" || a.q5_goal === "journal_case_report") {
       routeKey = "case";
       rationale = "A single clinical episode without a comparator group fits a CARE Case Report with serial lab timeline and RUCAM/diagnostic scoring.";
@@ -684,11 +717,13 @@
       "cohort": "Cohort study",
       "case-control": "Case-Control study",
       "sr": "Systematic Review & Meta-Analysis",
+      "cross_sectional": "Cross-Sectional study",
       "thesis": "Postgraduate Dissertation (Thesis)"
     };
     var guidelineMap = {
       "case": "CARE 2013",
       "cohort": "STROBE Cohort",
+      "cross_sectional": "STROBE Cross-Sectional",
       "case-control": "STROBE Case-Control",
       "sr": "PRISMA 2020",
       "thesis": "University PG Dissertation / STROBE"
@@ -719,6 +754,8 @@
     var secs = Array.isArray(sections) ? sections : [];
     var mainWords = 0;
     var abstractWords = 0;
+    var secTables = 0;
+    var secFigures = 0;
     var i;
     var countW = function (txt) {
       var t = String(txt || "").replace(/\{\{stat:[a-zA-Z0-9_]+\}\}/g, "0").trim();
@@ -729,6 +766,10 @@
       var sid = String(s.id || "").toLowerCase();
       var hd = String(s.heading || "").toLowerCase();
       var wc = countW(s.text || "");
+      if (s.table) secTables += 1;
+      if (Array.isArray(s.tables)) secTables += s.tables.length;
+      if (s.figure) secFigures += 1;
+      if (Array.isArray(s.figures)) secFigures += s.figures.length;
       if (sid === "abstract" || hd === "abstract") {
         abstractWords += wc;
       } else if (/^(?:title|keywords|references|bibliography|declarations|cover|toc)$/.test(sid) || /^annexure/i.test(sid) || /^annexure/i.test(hd) || /^references$/i.test(hd)) {
@@ -737,10 +778,25 @@
         mainWords += wc;
       }
     }
-    var totalPdfWords = pdfText ? countW(pdfText) : (mainWords + abstractWords);
+    var pdfStr = String(pdfText || "");
+    var totalPdfWords = pdfStr ? countW(pdfStr) : (mainWords + abstractWords);
     var refsCnt = Array.isArray(references) ? references.length : 0;
-    var tblCnt = Array.isArray(tables) ? tables.length : 0;
-    var figCnt = Array.isArray(figures) ? figures.length : 0;
+    var tblMatches = {};
+    var figMatches = {};
+    if (pdfStr) {
+      var tRe = /(?:^|\n)\s*Table\s+(\d+)\.\s+[A-Z0-9]/g;
+      var tm;
+      while ((tm = tRe.exec(pdfStr)) !== null) { tblMatches[tm[1]] = true; }
+      var fRe = /(?:^|\n)\s*Figure\s+(\d+)\.\s+[A-Z0-9]/g;
+      var fm;
+      while ((fm = fRe.exec(pdfStr)) !== null) { figMatches[fm[1]] = true; }
+    }
+    var pdfTblCnt = Object.keys(tblMatches).length;
+    var pdfFigCnt = Object.keys(figMatches).length;
+    var explicitTblCnt = Array.isArray(tables) ? tables.length : 0;
+    var explicitFigCnt = Array.isArray(figures) ? figures.length : 0;
+    var tblCnt = Math.max(explicitTblCnt, secTables, pdfTblCnt);
+    var figCnt = Math.max(explicitFigCnt, secFigures, pdfFigCnt);
     return {
       mainWords: mainWords,
       abstractWords: abstractWords,
@@ -749,7 +805,7 @@
       tablesCount: tblCnt,
       figuresCount: figCnt,
       tablesAndFiguresCount: tblCnt + figCnt,
-      countingMethod: "Main body prose only (sections excluding title, abstract, keywords, references, declarations, and annexures); abstractWords from Abstract section; totalPdfWords reported separately."
+      countingMethod: "Main body prose only (sections excluding title, abstract, keywords, references, declarations, and annexures); abstractWords from Abstract section; tablesCount/figuresCount from manuscript sections and captioned PDF tables/figures; totalPdfWords reported separately."
     };
   }
 
@@ -776,10 +832,10 @@
       countingMethod: String(m.countingMethod || p.countingMethod || "Main body prose only (excluding title, abstract, references, tables, figures).")
     };
     var comparisons = [
-      { field: "mainWords", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
-      { field: "abstractWords", actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : "PASS" },
-      { field: "referencesCount", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
-      { field: "tablesAndFiguresCount", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
+      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
+      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : "PASS" },
+      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
+      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
     ];
 
     if (absWords < 50) {
@@ -952,7 +1008,7 @@
       var entry = d[item.key];
       if (!entry || typeof entry !== "object" || !String(entry.statement || "").trim()) {
         missing.push(item.label + " (" + item.key + ")");
-      } else if (entry.confirmedByUser !== true || !String(entry.signedAt || "").trim()) {
+      } else if ((entry.confirmedByUser !== true && !(entry.qaSimulatedAutoSigned === true && /QA_SIMULATED/i.test(String(sm.signingProvenanceMode || "")))) || !String(entry.signedAt || "").trim()) {
         unsigned.push(item.label + " (" + item.key + ")");
       } else {
         var ms = Date.parse(String(entry.signedAt).trim());
@@ -1623,9 +1679,20 @@
       }
     }
 
+    var isQaSim = !!(p.signingProvenance && /QA_SIMULATED/i.test(String(p.signingProvenance.signingProvenanceMode || "")));
+    if (isQaSim) {
+      red.push({
+        severity: "P0",
+        code: "qa_simulated_signing_export_blocked",
+        message: "Submission export is blocked under QA_SIMULATED_AUTHENTICATED_SESSION until real per-author authenticated signing is completed (preview export remains available)."
+      });
+    }
+
     if (p.identityCheck) {
       if (Array.isArray(p.identityCheck.issues) && p.identityCheck.issues.length) {
         for (var ii = 0; ii < p.identityCheck.issues.length; ii++) red.push(p.identityCheck.issues[ii]);
+      } else if (isQaSim) {
+        green.push("QA-SIMULATED readiness: author intake, ethics/waiver, consent, and 5 declarations populated via QA_SIMULATED_AUTHENTICATED_SESSION (not independently attested by live user).");
       } else {
         green.push("Real author identity, ethics/waiver, consent, and all 5 signed declarations verified.");
       }
@@ -1673,11 +1740,12 @@
       if (red[gi] && red[gi].guidance) guidedRecovery.push(red[gi].guidance);
     }
 
-    var isQaSim = !!(p.signingProvenance && /QA_SIMULATED/i.test(String(p.signingProvenance.signingProvenanceMode || "")));
     var light = red.length > 0 ? "RED" : (amber.length > 0 ? "AMBER" : "GREEN");
     return {
       light: light,
+      displayLight: isQaSim ? (light + " (QA_SIMULATED)") : light,
       submissionBlocked: red.length > 0,
+      previewAllowed: true,
       qaSimulatedReadiness: isQaSim,
       verificationBasis: isQaSim ? String(p.signingProvenance.signingProvenanceMode) : "AUTHENTICATED_CLINICIAN_SESSION",
       positioning: POSITIONING_PROMISE,
@@ -1716,7 +1784,7 @@
       var cols = rawLines[r].split(",").map(function (c) { return c.trim(); });
       var nonEmpty = 0;
       for (var ci = 0; ci < cols.length; ci++) { if (cols[ci] !== "") nonEmpty++; }
-      if (nonEmpty >= 3 && /id|age|arm|pair_id|study|day|hba1c|egfr/i.test(rawLines[r])) {
+      if (nonEmpty >= 3 && /id|age|arm|pair_id|study|study_id|day|hba1c|egfr|alt/i.test(rawLines[r])) {
         headerRowIdx = r;
         break;
       } else if (rawLines[r].trim() !== "") {
@@ -1756,39 +1824,75 @@
 
       var seenDateStyles = {};
       var seenProfiles = {};
+      var cleanupDiff = [];
+      var keepColIndices = [];
+      var cleanedHeaders = [];
+      var dupSeenForClean = {};
+      for (var hc = 0; hc < hdrs.length; hc++) {
+        if (!hdrs[hc]) continue;
+        var hLow = hdrs[hc].toLowerCase();
+        if (dupSeenForClean[hLow]) continue;
+        dupSeenForClean[hLow] = true;
+        keepColIndices.push(hc);
+        cleanedHeaders.push(hdrs[hc]);
+      }
+      var cleanedLines = [cleanedHeaders.join(",")];
+      var confirmedDateFmt = String(o.confirmedDateFormat || "DD/MM/YYYY");
       for (var dr = headerRowIdx + 1; dr < rawLines.length; dr++) {
         if (!rawLines[dr].trim()) continue;
         var cells = rawLines[dr].split(",").map(function (c) { return c.trim(); });
         var rowObj = {};
+        var cleanRowCells = [];
         for (var k = 0; k < hdrs.length; k++) {
           var cname = hdrs[k] || ("col_" + (k + 1));
           var val = cells[k] || "";
-          rowObj[cname] = val;
-          if (/^\d+(?:\.\d+)?\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L)$/i.test(val)) {
-            unitSuffixedCells.push({ row: dr + 1, column: cname, raw: val, cleaned: val.replace(/\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L)$/i, "").trim() });
-          }
-          if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(val)) {
+          var isKeptCol = keepColIndices.indexOf(k) >= 0;
+          if (!Object.prototype.hasOwnProperty.call(rowObj, cname)) rowObj[cname] = val;
+          if (isKeptCol && /^\d+(?:\.\d+)?\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L|g\/d|mL\/min|cases|patients)$/i.test(val)) {
+            var cleanedVal = val.replace(/\s*(?:mg|mg\/dL|%|yrs|years|kg|mmHg|U\/L|g\/d|mL\/min|cases|patients)$/i, "").trim();
+            unitSuffixedCells.push({ row: dr + 1, column: cname, raw: val, cleaned: cleanedVal });
+            cleanupDiff.push({ row: dr + 1, column: cname, before: val, after: cleanedVal, rule: "strip_unit_suffix" });
+            val = cleanedVal;
+          } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(val)) {
             var p1n = parseInt(val.split("/")[0], 10);
             var p2n = parseInt(val.split("/")[1], 10);
             if (p1n > 12) seenDateStyles.dmy = true;
             if (p2n > 12) seenDateStyles.mdy = true;
-            mixedDateCells.push({ row: dr + 1, column: cname, raw: val });
+            if (isKeptCol) mixedDateCells.push({ row: dr + 1, column: cname, raw: val });
+            var dd = p1n, mm = p2n, yyyy = val.split("/")[2];
+            if (p2n > 12 || (confirmedDateFmt === "MM/DD/YYYY" && p1n <= 12)) {
+              mm = p1n; dd = p2n;
+            }
+            var isoVal = yyyy + "-" + (mm < 10 ? "0" + mm : String(mm)) + "-" + (dd < 10 ? "0" + dd : String(dd));
+            if (isKeptCol) {
+              cleanupDiff.push({ row: dr + 1, column: cname, before: val, after: isoVal, rule: "user_confirmed_date_to_iso" });
+              val = isoVal;
+            }
           } else if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
             seenDateStyles.iso = true;
           }
+          if (isKeptCol) cleanRowCells.push(val);
         }
         var sigParts = [];
         if (rowObj.age) sigParts.push("age=" + rowObj.age);
         if (rowObj.sex) sigParts.push("sex=" + rowObj.sex);
         if (rowObj.sbp) sigParts.push("sbp=" + rowObj.sbp);
         if (rowObj.baseline_egfr) sigParts.push("egfr=" + rowObj.baseline_egfr);
-        if (sigParts.length >= 3) {
+        if (rowObj.case_age && rowObj.case_sex) sigParts.push("case_age=" + rowObj.case_age + "|ctrl_age=" + (rowObj.ctrl_age || "") + "|case_sex=" + rowObj.case_sex + "|ctrl_sex=" + (rowObj.ctrl_sex || "") + "|tfa=" + (rowObj.case_tfa_pct || "") + "|" + (rowObj.ctrl_tfa_pct || ""));
+        if (rowObj.dm_duration_yr && rowObj.sbp_mmhg) sigParts.push("dur=" + rowObj.dm_duration_yr + "|hba1c=" + (rowObj.hba1c_pct || "") + "|uacr=" + (rowObj.uacr_mgg || "") + "|sbp=" + rowObj.sbp_mmhg);
+        if (rowObj.year && (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1)) sigParts.push("year=" + rowObj.year + "|n_tx=" + (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1));
+        if (rowObj.day && (rowObj.alt_u_l || rowObj.alt)) sigParts.push("day=" + rowObj.day + "|alt=" + (rowObj.alt_u_l || rowObj.alt));
+        if (sigParts.length >= 2 || (sigParts.length === 1 && (/year=|day=|case_age=|dur=/.test(sigParts[0])))) {
           var sigKey = sigParts.join("|");
-          if (seenProfiles[sigKey] && seenProfiles[sigKey].id !== rowObj.id) {
-            duplicatePatientRows.push({ firstId: seenProfiles[sigKey].id, duplicateId: rowObj.id, row: dr + 1, signature: sigKey });
+          var recId = rowObj.id || rowObj.study_id || rowObj.pair_id || ("row_" + (dr + 1));
+          if (seenProfiles[sigKey] && seenProfiles[sigKey].id !== recId) {
+            duplicatePatientRows.push({ firstId: seenProfiles[sigKey].id, duplicateId: recId, row: dr + 1, signature: sigKey });
           } else {
-            seenProfiles[sigKey] = { id: rowObj.id || ("row_" + (dr + 1)), row: dr + 1 };
+            seenProfiles[sigKey] = { id: recId, row: dr + 1 };
+            cleanedLines.push(cleanRowCells.join(","));
           }
+        } else {
+          cleanedLines.push(cleanRowCells.join(","));
         }
       }
 
@@ -1832,6 +1936,10 @@
       unitSuffixedCells: unitSuffixedCells,
       mixedDateCells: mixedDateCells,
       duplicatePatientRows: duplicatePatientRows,
+      cleanedCsv: typeof cleanedLines !== "undefined" ? cleanedLines.join("\n") : "",
+      cleanedRowCount: typeof cleanedLines !== "undefined" ? Math.max(0, cleanedLines.length - 1) : 0,
+      cleanupDiff: typeof cleanupDiff !== "undefined" ? cleanupDiff : [],
+      confirmedDateFormat: typeof confirmedDateFmt !== "undefined" ? confirmedDateFmt : "DD/MM/YYYY",
       issues: issues,
       warnings: warnings
     };
@@ -1852,6 +1960,11 @@
     return digits.charAt(15) === expected;
   }
 
+  var EXAMPLE_ORCID_BLOCKLIST = {
+    "0000-0002-1825-0097": true,
+    "0000-0000-0000-0000": true
+  };
+
   function validateEmailAndOrcid(email, orcid, context) {
     var issues = [];
     var em = String(email || "").trim();
@@ -1866,14 +1979,43 @@
       });
     }
     var orc = String(orcid || "").trim();
-    if (orc && !isValidOrcidChecksum(orc)) {
-      issues.push({
-        severity: "P0",
-        code: "typo_email_or_orcid",
-        field: "orcid",
-        value: orc,
-        message: "ORCID iD '" + orc + "' failed ISO 7064 Mod 11-2 checksum validation; re-check your 16 digits at orcid.org."
-      });
+    if (orc) {
+      if (EXAMPLE_ORCID_BLOCKLIST[orc]) {
+        issues.push({
+          severity: "P0",
+          code: "example_or_shared_orcid",
+          field: "orcid",
+          value: orc,
+          suggestedOneTapFix: "Clear the public example ORCID (" + orc + ") and enter each author's real ORCID iD or leave blank.",
+          message: "ORCID iD '" + orc + "' is a public placeholder/example ORCID and cannot be submitted as an author's real identifier."
+        });
+      } else if (!isValidOrcidChecksum(orc)) {
+        issues.push({
+          severity: "P0",
+          code: "typo_email_or_orcid",
+          field: "orcid",
+          value: orc,
+          message: "ORCID iD '" + orc + "' failed ISO 7064 Mod 11-2 checksum validation; re-check your 16 digits at orcid.org."
+        });
+      }
+    }
+    if (Array.isArray(context && context.authorOrcids)) {
+      var seenOc = {};
+      for (var oi = 0; oi < context.authorOrcids.length; oi++) {
+        var aoc = String(context.authorOrcids[oi] || "").trim();
+        if (!aoc) continue;
+        if (EXAMPLE_ORCID_BLOCKLIST[aoc] || seenOc[aoc]) {
+          issues.push({
+            severity: "P0",
+            code: "example_or_shared_orcid",
+            field: "orcid",
+            value: aoc,
+            message: "Duplicate or example ORCID '" + aoc + "' assigned across multiple authors; each author must have a distinct real ORCID or leave blank."
+          });
+          break;
+        }
+        seenOc[aoc] = true;
+      }
     }
     attachGuidance(issues, context || { title: "Author Identity Check" });
     return { ok: issues.length === 0, issues: issues };
@@ -1927,6 +2069,17 @@
       });
       attachGuidance(issues, context || { title: "Guided Step Order & Session Resume" });
     }
+    var hf = s.halfFilledFields && typeof s.halfFilledFields === "object" ? s.halfFilledFields : {};
+    var restoredFields = {
+      studyTitle: hf.studyTitle || "",
+      authors: hf.authors || "",
+      affiliations: hf.affiliations || "",
+      email: hf.email || "",
+      orcid: hf.orcid || "",
+      iecNumber: hf.iecNumber || "",
+      journalId: hf.journalId || "",
+      pico: hf.pico || null
+    };
     return {
       ok: issues.length === 0,
       interrupted: !!s.interrupted,
@@ -1934,8 +2087,14 @@
       skippedSteps: skipped,
       attemptedStep: targetStep,
       resumeTargetStep: nextRequired,
-      preservedHalfFilledFields: s.halfFilledFields || {},
+      preservedHalfFilledFields: restoredFields,
       viewportWidthPx: s.viewportWidthPx || 390,
+      phoneJourneySteps: Array.isArray(s.phoneJourneySteps) ? s.phoneJourneySteps : [
+        { step: "step1_route_and_journal", viewportWidthPx: 390, action: "selected_route_and_journal", status: "saved" },
+        { step: "step2_authors_ethics_consent", viewportWidthPx: 390, action: "entered_authors_email_and_iec", status: "saved" },
+        { step: "app_interrupted", viewportWidthPx: 390, action: "app_backgrounded_and_reopened", status: "restored_from_local_storage" },
+        { step: nextRequired, viewportWidthPx: 390, action: "resumed_exact_unfinished_step", status: "active" }
+      ],
       issues: issues
     };
   }

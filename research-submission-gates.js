@@ -3066,14 +3066,26 @@
         ex: "All 5 declarations (funding, coi, credit, dataAvailability, aiUse) carry non-empty wording, confirmedByUser=true, and an ISO timestamp.",
         video: VERIFIED_WALKTHROUGH_VIDEOS.declarations
       },
-      journal_limit_exceeded: {
-        what: "Manuscript length or reference count exceeds the loaded target journal limits (" + String(it.journalName || "target journal") + ": " + String(it.actual || "") + " vs max " + String(it.limit || "") + ").",
-        why: "Journals automatically screen word-count, abstract-length, and reference caps at submission intake.",
-        next: "Trim tight repetition in Introduction/Discussion or switch to an Article Type/Journal profile with matching limits.",
-        help: "Open ResearchMD -> Target Journal Profile -> Check Word & Reference Caps.",
-        tpl: "Journal Article-Type Limit Compliance Checklist",
-        ex: "Target max main words, abstract limit, and reference cap loaded at Step 1 remain GREEN prior to export."
-      },
+      journal_limit_exceeded: (function () {
+        if (String(it.limitField || "") === "tablesAndFiguresCount" || String(it.limitField || "") === "tablesAndFigures") {
+          return {
+            what: "Main manuscript tables and figures count (" + String(it.actual || "") + ") exceeds the " + String(it.journalName || "target journal") + " limit (" + String(it.limit || "") + ").",
+            why: "Journals automatically desk-reject or return manuscripts whose main-text tables + figures exceed their display-item cap.",
+            next: "Merge secondary tables (for example subgroup or sensitivity tables) or move extra tables/figures into an Online Supplementary Appendix until main-text display items <= " + String(it.limit || "") + ".",
+            help: "Open ResearchMD -> Manuscript -> Display Items -> Move Extra Table/Figure to Supplement.",
+            tpl: "Display-Item Budget Plan (Main Text <= Cap, Extras -> Supplement)",
+            ex: "Keep Table 1 (Baseline), Table 2 (Primary Model), and Figure 1 (Main Plot) in main text; move Sensitivity Table 3 and Figure 2 to Supplementary Material."
+          };
+        }
+        return {
+          what: "Manuscript length or reference count exceeds the loaded target journal limits (" + String(it.journalName || "target journal") + ": " + String(it.actual || "") + " vs max " + String(it.limit || "") + ").",
+          why: "Journals automatically screen word-count, abstract-length, and reference caps at submission intake.",
+          next: "Trim tight repetition in Introduction/Discussion or switch to an Article Type/Journal profile with matching limits.",
+          help: "Open ResearchMD -> Target Journal Profile -> Check Word & Reference Caps.",
+          tpl: "Journal Article-Type Limit Compliance Checklist",
+          ex: "Target max main words, abstract limit, and reference cap loaded at Step 1 remain GREEN prior to export."
+        };
+      })(),
       dataset_validation_failed: {
         what: "Dataset validation caught structural or biological errors (" + String(it.message || "duplicate IDs, impossible values, date inversions, or missing required columns") + ").",
         why: "Running statistics on duplicate rows, inverted dates, events > N, or impossible lab values produces invalid results and desk-rejection.",
@@ -3242,7 +3254,24 @@
         next: "Tap 'Jump to Next Unfinished Step' to resume exactly where you left off with all your saved answers intact.",
         help: "Open ResearchMD -> Session Resume Banner -> Continue Next Unfinished Step.",
         tpl: "Guided Step Order: 1 Route -> 2 Intake -> 3 Ethics -> 4 Dataset -> 5 Results -> 6 Manuscript -> 7 Export",
-        ex: "All completed fields are saved on device; tap Step 3 (Ethics) to finish in under 2 minutes."
+        ex: "All completed fields are saved on device; tap Step 3 (step3_dataset_upload_and_stats) to resume in under 2 minutes."
+      },
+      example_or_shared_orcid: {
+        what: "A public example ORCID (0000-0002-1825-0097) or identical shared ORCID was entered across authors (" + String(it.value || "") + ").",
+        why: "Submitting a public sample ORCID or another co-author's ORCID misattributes authorship in journal portals and Crossref metadata.",
+        next: "Clear the example ORCID and enter each author's own 16-digit ORCID from orcid.org/my-orcid, or leave ORCID blank and tap 'Create ORCID in 2 minutes'.",
+        help: "Open ResearchMD -> Author Intake -> Per-Author ORCID Field.",
+        tpl: "Distinct Per-Author ORCID (or Blank Optional)",
+        ex: "Author 1: own ORCID from orcid.org/my-orcid; Author 2: own ORCID or blank (never 0000-0002-1825-0097).",
+        video: VERIFIED_WALKTHROUGH_VIDEOS.orcid
+      },
+      qa_simulated_signing_export_blocked: {
+        what: "Submission export is blocked because declarations were signed in QA_SIMULATED_AUTHENTICATED_SESSION rather than by real per-author authentication.",
+        why: "A doctor must not download a QA-simulated package as submission-ready without each co-author attesting individually.",
+        next: "Tap 'Sign for Real (1 tap per author)' in Declarations so each co-author signs individually, or download the Preview PDF only.",
+        help: "Open ResearchMD -> Declarations -> Sign for Real (1 Tap Per Author).",
+        tpl: "Per-Author Authenticated Declaration Sign-off",
+        ex: "Each listed co-author signs their own declaration row (Preview PDF remains available while blocked)."
       }
     };
 
