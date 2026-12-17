@@ -171,10 +171,10 @@
         var cands = assetBases(), lastErr = null;
         for (var i = 0; i < cands.length; i++) {
           try { await loadFrom(cands[i]); ready = true; return true; }
-          catch (e) { lastErr = e; landmarker = null; try { console.warn("[FundX] MediaPipe load failed from " + cands[i] + " — " + (e && e.message)); } catch (_) {} }
+          catch (e) { lastErr = e; landmarker = null; try { console.warn("[FundX] MediaPipe load failed from " + cands[i] + ": " + (e && e.message)); } catch (_) {} }
         }
         failed = true; ready = false;
-        try { console.warn("[FundX] MediaPipe unavailable — heuristic-only guidance.", lastErr && lastErr.message); } catch (_) {}
+        try { console.warn("[FundX] MediaPipe unavailable: heuristic-only guidance.", lastErr && lastErr.message); } catch (_) {}
         return false;
       })();
       return loading;

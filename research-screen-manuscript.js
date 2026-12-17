@@ -7400,7 +7400,9 @@
         var mappedGradeRows = [];
         if (oldGradeRows.length) {
           var g0 = oldGradeRows[0] || {};
-          var gInp = Object.assign ? Object.assign({}, g0.input || {}) : (g0.input || {});
+          var gSrc = g0.input || {};
+          var gInp = {};
+          for (var gKey in gSrc) { if (Object.prototype.hasOwnProperty.call(gSrc, gKey)) gInp[gKey] = gSrc[gKey]; }
           if (gInp.inconsistency && Number(parseFloat(ds.i2)) > 75) {
             gInp.inconsistency = { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" };
           }
@@ -7984,6 +7986,18 @@
         pageBreakBefore: !!sItem.pageBreakBefore
       });
     }
+    var coverPageForPdf = extras.coverPage || (man && man.coverPage) || null;
+    if (extras && extras.previewBannerText) {
+      if (coverPageForPdf && typeof coverPageForPdf === "object") {
+        coverPageForPdf = extendPlain(coverPageForPdf, { previewBannerText: String(extras.previewBannerText) });
+      } else {
+        secList.unshift({
+          heading: "PREVIEW - SUBMISSION BLOCKED",
+          text: String(extras.previewBannerText),
+          level: 2
+        });
+      }
+    }
     if (hasRefsArr) {
       for (var ri = 0; ri < man.references.length; ri++) {
         var rLine = formatReferenceLine(man.references[ri]);
@@ -8101,7 +8115,7 @@
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
-      coverPage: extras.coverPage || (man && man.coverPage) || null,
+      coverPage: coverPageForPdf,
       academicStyle: extras.academicStyle || (man && man.academicStyle) || null,
       keyPoints: extras.coverPage ? null : resolvedKeyPoints,
       tables: filteredExtrasTables,
@@ -8364,9 +8378,24 @@
     var plagLine = isDemoPkg
       ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
       : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
+    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
+    var isGateRed = !isDemoPkg && gateSnapshot && gateSnapshot.ok === false;
+    var firstRedItem = (gateSnapshot && gateSnapshot.red && gateSnapshot.red[0]) ? gateSnapshot.red[0] : null;
+    var firstRedMsg = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
+      ? firstRedItem.guidance.plainEnglishWhat
+      : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting.");
+    var firstGuidedStep = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.exactNextStep)
+      ? firstRedItem.guidance.exactNextStep
+      : (isDemoPkg ? "Replace demo persona, attach real IEC/consent, and upload your dataset in Guided Intake." : "Open Readiness Gates and complete remaining required wizard steps.");
+    var isRedExport = !!(isDemoPkg || isGateRed);
+    var previewBannerLine = isRedExport
+      ? ("PREVIEW - SUBMISSION BLOCKED: " + (isDemoPkg ? "WORKED DEMONSTRATION ONLY (missing real authors, IEC/consent, and bound dataset)" : firstRedMsg) + " - Complete: " + firstGuidedStep)
+      : "";
     var gateStatusLine = isDemoPkg
       ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
-      : "GREEN - All guided intake, ethics, consent, and dataset gates verified.";
+      : (isGateRed
+        ? ("SUBMISSION BLOCKED (RED READINESS): " + firstRedMsg)
+        : "GREEN - All guided intake, ethics, consent, and dataset gates verified.");
 
     var coverEthicsTxt = isDemoPkg
       ? ((isCasePkg || isSrPkg) ? "Exempt / Not required for secondary evidence (Author confirmation REQUIRED AND NOT YET ATTACHED)" : "REQUIRED AND NOT YET ATTACHED")
@@ -8375,9 +8404,17 @@
       ? (isSrPkg ? "Not applicable (secondary synthesis)" : "REQUIRED AND NOT YET ATTACHED")
       : (isSrPkg ? "Not applicable (secondary synthesis)" : "Written informed consent confirmed and archived on file.");
 
-    var coverLetter = [
+    var coverLetterParts = [];
+    if (previewBannerLine) {
+      coverLetterParts.push(previewBannerLine, "");
+    }
+    coverLetterParts.push(
       "Date: " + new Date().toISOString().slice(0, 10),
-      (isDemoPkg ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)" : "Status: Ready for Journal Submission"),
+      (isDemoPkg
+        ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("Status: SUBMISSION BLOCKED (RED READINESS - PREVIEW DRAFT ONLY): " + firstRedMsg)
+          : "Status: Ready for Journal Submission")),
       "To: The Editor-in-Chief",
       "Subject: Manuscript Submission - " + titleStr,
       "",
@@ -8392,13 +8429,16 @@
       "",
       isDemoPkg
         ? "NOTE: This demonstration package cannot be submitted as generated; real author identity, institutional ethics clearance, and consent documentation are REQUIRED AND NOT YET ATTACHED."
-        : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
+        : (isGateRed
+          ? ("NOTE: Submission export is currently BLOCKED (RED readiness). Complete remaining wizard steps before sending to a journal: " + firstRedMsg)
+          : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal."),
       "",
       "Sincerely,",
       authorsStr + " (" + emailStr + ")"
-    ].join("\n");
+    );
+    var coverLetter = coverLetterParts.join("\n");
 
-    var declarations = [
+    var declarations = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "DISCLOSURE & DECLARATIONS",
       "Submission Status: " + gateStatusLine,
       "Title: " + titleStr,
@@ -8411,16 +8451,20 @@
       "Consent Documentation: " + consentTxt,
       plagLine,
       "Dataset Traceability (SHA-256): " + (dsHash || "REQUIRED AND NOT YET ATTACHED")
-    ].join("\n");
+    ]).join("\n");
 
-    var checklistSummary = [
+    var checklistSummary = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
-      "Readiness Gate: " + (isDemoPkg ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)" : "GREEN (Ready)"),
+      "Readiness Gate: " + (isDemoPkg
+        ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("RED (BLOCKED - " + (gateSnapshot.red || []).map(function (r) { return r.code; }).join(", ") + ")")
+          : "GREEN (Ready)")),
       "Title & Abstract: Complete",
       "Authors & Affiliations: " + authorsStr,
       "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
       "Submission Mode Branding Check: " + (isDemoPkg ? "Demo Watermark Active (Not for Submission)" : "0 product footers, 0 internal word-count lines, 0 placeholder authors")
-    ].join("\n");
+    ]).join("\n");
 
     var reproducibilitySupplement = [
       "REPRODUCIBILITY SUPPLEMENT",
@@ -8435,7 +8479,7 @@
       String((man && man.datasetAnalysisCode) || "# No R script recorded")
     ].join("\n");
 
-    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg }));
+    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg, previewBannerText: previewBannerLine }));
     var submissionPdfBytes = buildPdfBytesFromManuscript(man, extras);
     var brandingScanPass = false;
     var brandingLeaks = [];
@@ -8454,7 +8498,6 @@
       /^Submission Mode Branding Check:[^\n]*/m,
       scanReportLine
     );
-    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
     var guidedRecoveryList = [];
     if (gateSnapshot && Array.isArray(gateSnapshot.red)) {
       for (var gri = 0; gri < gateSnapshot.red.length; gri++) {
@@ -8470,6 +8513,7 @@
       demoMode: isDemoPkg,
       brandingScanPass: brandingScanPass,
       brandingLeaks: brandingLeaks,
+      previewBannerText: previewBannerLine,
       guidedRecovery: guidedRecoveryList,
       submissionPdfBytes: submissionPdfBytes,
       coverLetter: coverLetter,

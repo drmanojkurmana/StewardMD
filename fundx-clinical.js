@@ -53,17 +53,17 @@
       considerations.push({ key: "npdr_mild", label: "Mild non-proliferative diabetic retinopathy features", likelihood: "possible", severity: "mild", evidence: ["microaneurysms present"] });
       raise("mild", "routine"); evidence.push("microaneurysms=" + ma);
     }
-    if (diabetic && !considerations.length) considerations.push({ key: "dm_screen", label: "Diabetic — no retinopathy features detected this scan", likelihood: "possible", severity: "none", evidence: ["diabetic history"] });
+    if (diabetic && !considerations.length) considerations.push({ key: "dm_screen", label: "Diabetic: no retinopathy features detected this scan", likelihood: "possible", severity: "none", evidence: ["diabetic history"] });
 
     // Diabetic macular oedema.
     if (mac.edema) { considerations.push({ key: "dme", label: "Possible macular oedema", likelihood: "possible", severity: "moderate", evidence: ["macula oedema flag"] }); raise("moderate", "urgent"); refer("Retina specialist", "urgent", "Possible macular oedema (sight-threatening)"); if (investigations.indexOf("OCT") < 0) investigations.push("OCT"); }
 
     // Glaucoma suspicion from cup-disc ratio.
-    if (cdr != null && cdr >= 0.7) { considerations.push({ key: "glaucoma_high", label: "Enlarged cup–disc ratio — glaucoma suspect", likelihood: "likely", severity: "moderate", evidence: ["cup_disc_ratio=" + cdr] }); raise("moderate", "soon"); refer("Ophthalmology", "soon", "Glaucoma suspect (CDR " + cdr + ")"); investigations.push("Intraocular pressure", "Visual field testing"); evidence.push("cup_disc_ratio=" + cdr); }
-    else if (cdr != null && cdr >= 0.6) { considerations.push({ key: "glaucoma_borderline", label: "Borderline cup–disc ratio", likelihood: "possible", severity: "mild", evidence: ["cup_disc_ratio=" + cdr] }); raise("mild", "routine"); refer("Ophthalmology", "routine", "Borderline CDR — baseline glaucoma assessment"); }
+    if (cdr != null && cdr >= 0.7) { considerations.push({ key: "glaucoma_high", label: "Enlarged cup–disc ratio: glaucoma suspect", likelihood: "likely", severity: "moderate", evidence: ["cup_disc_ratio=" + cdr] }); raise("moderate", "soon"); refer("Ophthalmology", "soon", "Glaucoma suspect (CDR " + cdr + ")"); investigations.push("Intraocular pressure", "Visual field testing"); evidence.push("cup_disc_ratio=" + cdr); }
+    else if (cdr != null && cdr >= 0.6) { considerations.push({ key: "glaucoma_borderline", label: "Borderline cup–disc ratio", likelihood: "possible", severity: "mild", evidence: ["cup_disc_ratio=" + cdr] }); raise("mild", "routine"); refer("Ophthalmology", "routine", "Borderline CDR: baseline glaucoma assessment"); }
 
     // Disc oedema — potential emergency (raised ICP / papilloedema).
-    if (od.edema) { considerations.push({ key: "disc_edema", label: "Optic disc swelling — evaluate for raised intracranial pressure / papilloedema", likelihood: "possible", severity: "severe", evidence: ["optic disc oedema flag"] }); raise("severe", "emergency"); refer("Emergency / Neurology + Ophthalmology", "emergency", "Disc swelling — exclude raised ICP"); investigations.push("Blood pressure", "Neuroimaging (CT/MRI brain)"); safetyFlags.push("possible_emergency_evaluate_urgently"); }
+    if (od.edema) { considerations.push({ key: "disc_edema", label: "Optic disc swelling: evaluate for raised intracranial pressure / papilloedema", likelihood: "possible", severity: "severe", evidence: ["optic disc oedema flag"] }); raise("severe", "emergency"); refer("Emergency / Neurology + Ophthalmology", "emergency", "Disc swelling: exclude raised ICP"); investigations.push("Blood pressure", "Neuroimaging (CT/MRI brain)"); safetyFlags.push("possible_emergency_evaluate_urgently"); }
 
     // Hypertensive retinopathy context.
     if (hypertensive && (hem >= 1 || cws >= 1)) { considerations.push({ key: "htn_retinopathy", label: "Hypertensive retinopathy features", likelihood: "possible", severity: "mild", evidence: ["haemorrhages/cotton-wool spots + hypertension"] }); raise("mild", "soon"); if (investigations.indexOf("Blood pressure") < 0) investigations.push("Blood pressure"); }

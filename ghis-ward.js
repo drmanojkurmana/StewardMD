@@ -59,7 +59,7 @@
               '<div id="ghisConnectHosp"></div>' +
               '<div class="ghis-setup-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate,#64748b);margin:14px 0 4px">Demo Sandbox</div>' +
               '<button class="ghis-connect-btn" style="background:var(--paper,#f6f8f6);color:var(--ink,#0f172a);border:1px solid var(--line,#e4eae8)" onclick="ghisSelectHospital(\'stewardmd\')">' + wIco("hospital") + ' StewardMD Hospital</button>' +
-              '<div class="ghis-setup-sub" style="margin:6px 0 4px">25 demo patients, 5 wards, no login needed — for live demos</div>' +
+              '<div class="ghis-setup-sub" style="margin:6px 0 4px">25 demo patients, 5 wards, no login needed: for live demos</div>' +
               '<div class="ghis-setup-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal,#0e6e63);margin:16px 0 4px">Connect New Hospital</div>' +
               '<button class="ghis-connect-btn" style="background:transparent;color:var(--teal,#0e6e63);border:1.5px solid var(--teal,#0e6e63)" onclick="if(window.SMD_openAgentConnect)window.SMD_openAgentConnect();else showGhisScreen(\'addhospital\')">' + wIco("plus") + ' Add your hospital</button>' +
             '</div>' +
@@ -326,7 +326,7 @@
       // no network call — 25 fictional patients across 5 branches, real-shaped labs.
       window.ghisLoadDemoHospital = function () {
         if (window.SMD_TEST_HOSPITAL && window.GHIS && window.GHIS.loadDemoHospital) GHIS.loadDemoHospital(window.SMD_TEST_HOSPITAL);
-        else alert('Demo dataset not loaded yet — try again in a moment.');
+        else alert('Demo dataset not loaded yet: try again in a moment.');
       };
       // Hospital picker actions (multi-hospital: the choice is recorded in the canonical
       // registry so per-doctor stores stay isolated per hospital via SMD_HOSPITALS.getStoreId).
@@ -814,7 +814,7 @@
         if (st) { st.style.color = ''; st.textContent = 'Sending…'; }
         fetch('/api/hospital-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { return r.ok ? r.json() : r.json().then(function (j) { throw new Error(j.error || 'failed'); }); })
-          .then(function () { if (st) { st.style.color = 'var(--teal,#0e6e63)'; st.innerHTML = wIco("check") + ' Sent — we’ll be in touch. Thank you!'; } })
+          .then(function () { if (st) { st.style.color = 'var(--teal,#0e6e63)'; st.innerHTML = wIco("check") + ' Sent: we’ll be in touch. Thank you!'; } })
           .catch(function () {
             // Fallback: open the mail composer with the request pre-filled.
             var body = 'Hospital: ' + payload.hospital + '\nEMR/HIS: ' + payload.emr + '\nName: ' + payload.name + '\nEmail: ' + payload.email + '\nNotes: ' + payload.msg;
@@ -1069,7 +1069,7 @@
       }
     
       function renderLabDetail(d) {
-        if (d.error === 'session_expired') return '<div class="ghis-lab-empty">Session expired — reconnect in the Ward panel.</div>';
+        if (d.error === 'session_expired') return '<div class="ghis-lab-empty">Session expired: reconnect in the Ward panel.</div>';
         var tests = d.tests || [];
         if (tests.length === 0) return '<div class="ghis-lab-detail-empty">No values recorded for this order.</div>';
         /* WHEN WAS THIS DRAWN. Both adapters already answer with the sample's own timestamps
@@ -1395,7 +1395,7 @@
             // still opens the workspace + toasts. Either way the reactive ICU state repaints if it's open.
             if (!opts.silent) { try { if (pnl) pnl.classList.remove('open'); } catch (e) {} ICU.open('overview'); }
             try { if (typeof after === 'function') after(); } catch (e) {}
-            try { if (!opts.silent && window.toast) { var np = (res && (res.points != null ? res.points : res.mappedLabs)) || 0, nr = (res && res.reports) || 0; toast('ICU synced — ' + np + ' value' + (np === 1 ? '' : 's') + (nr > 1 ? ' across ' + nr + ' reports' : '') + ' from Ward Sync' + (res && res.conflicts ? ' · ' + res.conflicts + ' to review' : '')); } } catch (e) {}
+            try { if (!opts.silent && window.toast) { var np = (res && (res.points != null ? res.points : res.mappedLabs)) || 0, nr = (res && res.reports) || 0; toast('ICU synced: ' + np + ' value' + (np === 1 ? '' : 's') + (nr > 1 ? ' across ' + nr + ' reports' : '') + ' from Ward Sync' + (res && res.conflicts ? ' · ' + res.conflicts + ' to review' : '')); } } catch (e) {}
             // Radiology (TEXT only) streams in ASYNCHRONOUSLY when the feature is on. The ICU state
             // subscription repaints the Imaging tab when records arrive; a slow/failed/hung fetch
             // can never stall the dashboard (which already opened above).
@@ -1426,7 +1426,7 @@
               if (!quiet) { try { if (window.toast) toast('Added ' + (dem.name ? pv('name', dem.name) : 'patient') + ' to ' + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : 'dashboard')); } catch (e) {} }
             }, function (err) {
               delete _addedPids[patientId];
-              if (!quiet) { try { if (window.toast) toast('Couldn’t add — open the dashboard and choose a unit first.'); } catch (e) {} if (typeof ghisApplyFilters === 'function') ghisApplyFilters(); }
+              if (!quiet) { try { if (window.toast) toast('Couldn’t add: open the dashboard and choose a unit first.'); } catch (e) {} if (typeof ghisApplyFilters === 'function') ghisApplyFilters(); }
               throw err || new Error('add_failed');
             });
           });
@@ -1654,10 +1654,10 @@
                 .then(function(d) {
                   (d && d.tests || []).forEach(function(t) {
                     labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, critical: t.critical });
-                    if (t.antibiogram && String(t.antibiogram).trim()) culture.push({ name: (o.serviceName || 'Culture') + ' — ' + (t.test || ''), detail: String(t.antibiogram) });
+                    if (t.antibiogram && String(t.antibiogram).trim()) culture.push({ name: (o.serviceName || 'Culture') + ': ' + (t.test || ''), detail: String(t.antibiogram) });
                     // ENH-01: capture a blood-culture organism/result even without an antibiogram block,
                     // so it auto-populates the workup from Ward Sync instead of manual entry.
-                    else if (/blood\s*culture|bactec|blood\s*c\/s/i.test((o.serviceName || '') + ' ' + (t.test || '')) && t.result && String(t.result).trim()) culture.push({ name: (o.serviceName || 'Blood culture') + (t.test ? ' — ' + t.test : ''), detail: String(t.result), bloodCulture: true });
+                    else if (/blood\s*culture|bactec|blood\s*c\/s/i.test((o.serviceName || '') + ' ' + (t.test || '')) && t.result && String(t.result).trim()) culture.push({ name: (o.serviceName || 'Blood culture') + (t.test ? ': ' + t.test : ''), detail: String(t.result), bloodCulture: true });
                   });
                   if (/culture|sensitivit/i.test(o.serviceName || '') && (!d || !(d.tests || []).length)) culture.push({ name: o.serviceName, detail: '(open in Ward Sync for full report)' });
                 }).catch(function(){});
@@ -1719,7 +1719,7 @@
           authFetch('/lab?patientId=' + encodeURIComponent(patientId))
             .then(function(j) {
               if (j && j.error === 'session_expired') {
-                body.innerHTML = '<div class="ghis-lab-empty">Your session expired — sign in again in the Ward panel.</div>';
+                body.innerHTML = '<div class="ghis-lab-empty">Your session expired: sign in again in the Ward panel.</div>';
                 return;
               }
               var nr = notReadHtml(j);
@@ -1759,7 +1759,7 @@
               body.innerHTML = html;
             })
             .catch(function(e) {
-              body.innerHTML = '<div class="ghis-lab-empty">Couldn’t load labs right now — please try again.</div>';
+              body.innerHTML = '<div class="ghis-lab-empty">Couldn’t load labs right now: please try again.</div>';
             });
         },
         loadRadiology: function(patientId) {
@@ -1819,7 +1819,7 @@
           det.innerHTML = '<div class="ghis-loading" style="padding:8px 0">Loading report…</div>';
           authFetch('/radiology-report?resultid=' + encodeURIComponent(resultid) + '&type=' + encodeURIComponent(type))
             .then(function(d) {
-              if (d && d.error === 'session_expired') { det.innerHTML = '<div class="ghis-lab-detail-empty">Session expired — reconnect.</div>'; return; }
+              if (d && d.error === 'session_expired') { det.innerHTML = '<div class="ghis-lab-detail-empty">Session expired: reconnect.</div>'; return; }
               det.innerHTML = GHIS.renderRadReport(d);
               det.setAttribute('data-loaded', '1');
             })

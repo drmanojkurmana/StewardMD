@@ -632,6 +632,10 @@
         var fI = fontId(false, true, true);
         var fR = fontId(false, false, true);
         var cy = 748;
+        if (cp.previewBannerText) {
+          cy = drawCenteredLines(String(cp.previewBannerText), cy, 8.5, fB, covW, 11.5, 0.72, 0.11, 0.11, true);
+          cy -= 6;
+        }
         var quotedTitle = "\"" + String(cp.title || titleText).replace(/^"+|"+$/g, "").toUpperCase() + "\"";
         cy = drawCenteredLines(quotedTitle, cy, 13.5, fB, covW, 18.5, 0.05, 0.05, 0.05, true);
         cy -= 8;
@@ -721,6 +725,14 @@
         drawRect(0, 826, pageW, 16, "0.118 0.251 0.686", null);
         drawRect(0, 822, pageW, 4, "0.016 0.357 0.263", null);
         y = 776;
+        if (cp.previewBannerText) {
+          var banLines = wrapLines(String(cp.previewBannerText), contentW, 9, true);
+          for (var bli = 0; bli < banLines.length; bli++) {
+            drawText(marginL, y, banLines[bli], fontId(true, false), 9, 0.72, 0.11, 0.11);
+            y -= 13;
+          }
+          y -= 6;
+        }
         if (cp.category) {
           drawText(marginL, y, String(cp.category).toUpperCase(), fontId(true, false), 9.5, 0.118, 0.251, 0.686);
           y -= 20;

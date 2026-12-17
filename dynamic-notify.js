@@ -42,7 +42,7 @@
     return Math.min(6500, Math.max(2600, n * 55));
   }
 
-  // "Title — body" (native-push.js fallback shape), "Title\nbody", or one line (title only).
+  // "Title\nbody" (native-push.js fallback shape), older "Title — body", or one line (title only).
   function splitText(text) {
     var s = String(text == null ? "" : text).trim();
     var nl = s.indexOf("\n");

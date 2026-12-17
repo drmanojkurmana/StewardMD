@@ -17,7 +17,7 @@
     { cat:"Gastrointestinal", generic:"Omeprazole", cls:"Proton pump inhibitor (PPI)", brands:["omez","omecip","omeprazole","ppi"], dose:"20–40 mg PO once daily before food.", notes:"" },
     { cat:"Gastrointestinal", generic:"Esomeprazole", cls:"Proton pump inhibitor (PPI)", brands:["nexium","esoz","esomep","ppi"], dose:"40 mg PO/IV once daily.", notes:"" },
     { cat:"Gastrointestinal", generic:"Rabeprazole", cls:"Proton pump inhibitor (PPI)", brands:["rabium","razo","rabeprazole","ppi"], dose:"20 mg PO once daily.", notes:"" },
-    { cat:"Gastrointestinal", generic:"Famotidine", cls:"H2-receptor antagonist", brands:["famocid","famtac","h2 blocker","h2"], dose:"20–40 mg PO/IV twice daily.", notes:"Preferred H2 blocker (ranitidine withdrawn — NDMA)." },
+    { cat:"Gastrointestinal", generic:"Famotidine", cls:"H2-receptor antagonist", brands:["famocid","famtac","h2 blocker","h2"], dose:"20–40 mg PO/IV twice daily.", notes:"Preferred H2 blocker (ranitidine withdrawn: NDMA)." },
     { cat:"Gastrointestinal", generic:"Ondansetron", cls:"Antiemetic (5-HT3 antagonist)", brands:["emeset","ondem","vomikind","zofran","antiemetic"], dose:"4–8 mg IV/PO every 8 h.", notes:"Caution: QT prolongation." },
     { cat:"Gastrointestinal", generic:"Metoclopramide", cls:"Prokinetic / antiemetic", brands:["perinorm","reglan","maxeron","antiemetic"], dose:"10 mg IV/PO three times daily.", notes:"Extrapyramidal effects; avoid in young/obstruction." },
     { cat:"Gastrointestinal", generic:"Domperidone", cls:"Prokinetic / antiemetic", brands:["domstal","vomistop","antiemetic"], dose:"10 mg PO three times daily before meals.", notes:"QT caution." },
@@ -99,7 +99,7 @@
     { cat:"Other", generic:"Chlorpheniramine", cls:"Antihistamine (sedating)", brands:["cpm","piriton"], dose:"4 mg PO every 6 h.", notes:"" },
 
     /* ---- Electrolytes / emergency ---- */
-    { cat:"Electrolytes", generic:"Calcium gluconate", cls:"Electrolyte", brands:["calcium gluconate"], dose:"10 mL of 10% IV slow — hyperkalaemia (cardioprotection), hypocalcaemia.", notes:"Cardiac monitoring." },
+    { cat:"Electrolytes", generic:"Calcium gluconate", cls:"Electrolyte", brands:["calcium gluconate"], dose:"10 mL of 10% IV slow: hyperkalaemia (cardioprotection), hypocalcaemia.", notes:"Cardiac monitoring." },
     { cat:"Electrolytes", generic:"Magnesium sulfate", cls:"Electrolyte", brands:["magsulf","mgso4"], dose:"1–2 g IV (arrhythmia). Eclampsia: 4 g load then 1 g/h.", notes:"Monitor reflexes/RR." },
     { cat:"Electrolytes", generic:"Potassium chloride", cls:"Electrolyte", brands:["kcl","potklor"], dose:"20–40 mmol IV in fluids. Peripheral max 10 mmol/h.", notes:"Never IV push. Central line for high rates." },
     { cat:"Electrolytes", generic:"Sodium bicarbonate", cls:"Alkalinising agent", brands:["nahco3","sodabicarb"], dose:"50–100 mEq IV for severe metabolic acidosis / hyperkalaemia.", notes:"" },
@@ -263,7 +263,7 @@
         '<div class="ddi-head-sub">Medication safety check</div></div>'+
         '<div class="ddi-patient" id="ddiPatientPill">No patient selected</div>'+
       '</header>'+
-      '<div class="ddi-advisory">Clinical decision support — verify important decisions with local protocol.</div>'+
+      '<div class="ddi-advisory">Clinical decision support: verify important decisions with local protocol.</div>'+
       '<div class="ddi-body" id="miBody"></div>';
     document.body.appendChild(interactionsRoot);
     interactionsRoot.querySelector("#miClose").addEventListener("click", closeInteractions);

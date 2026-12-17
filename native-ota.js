@@ -641,11 +641,11 @@
             btn.textContent = "Update now"; btn.disabled = false;
             _bannerEl.classList.remove("busy"); _bannerEl.querySelector("b").textContent = "Update ready"; lat.textContent = "Later"; host.__pct(null);
             var code = res && res.error;
-            toast(code === "network" ? "Download failed — check connection and try again" :
+            toast(code === "network" ? "Download failed: check connection and try again" :
               code === "storage" ? "Not enough space to download the update" :
-              code === "checksum" ? "Update didn't verify — try again later" :
+              code === "checksum" ? "Update didn't verify: try again later" :
               code === "missing" ? "That update is no longer available" :
-              "Couldn't apply the update — try again later");
+              "Couldn't apply the update: try again later");
           }
         });
       });

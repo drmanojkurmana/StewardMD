@@ -31,7 +31,7 @@
   }
   if (!fundxOn()) {
     if (typeof window !== "undefined" && !window.FUNDX) {
-      window.FUNDX = { open: function () { try { if (window.toast) toast("FundX AI is off — enable it in Settings."); } catch (e) {} }, close: function () {}, isOpen: function () { return false; }, enabled: function () { return false; } };
+      window.FUNDX = { open: function () { try { if (window.toast) toast("FundX AI is off: enable it in Settings."); } catch (e) {} }, close: function () {}, isOpen: function () { return false; }, enabled: function () { return false; } };
     }
     return;
   }
@@ -124,7 +124,7 @@
     function badge(cls, txt) { return '<span class="fundx-badge b-' + cls + '">' + esc(txt) + '</span>'; }
     var sevCls = SEVCLS[rep.severity] || "info";
     var urgCls = { routine: "stable", soon: "warning", urgent: "urgent", emergency: "critical" }[rep.urgency] || "info";
-    var urgent = rep.urgentFindings.length ? '<div class="fundx-verdict bad">' + ric("emergency") + '<span>Urgent — ' + esc(rep.urgentFindings.map(function (s) { return s.replace(/_/g, " "); }).join(", ")) + '</span></div>' : '';
+    var urgent = rep.urgentFindings.length ? '<div class="fundx-verdict bad">' + ric("emergency") + '<span>Urgent: ' + esc(rep.urgentFindings.map(function (s) { return s.replace(/_/g, " "); }).join(", ")) + '</span></div>' : '';
     var diff = rep.differential.length
       ? '<div class="fundx-diff-list">' + rep.differential.slice(0, 4).map(function (d) {
           return '<div class="fundx-diff"><div class="fundx-diff-h"><b>' + d.rank + '. ' + esc(d.label) + '</b><span class="fundx-badge b-' + (SEVCLS[d.severity] || "info") + '">' + esc(d.severity) + ' · ' + esc(d.likelihood) + '</span></div>' + (d.reasoning ? '<span class="fundx-diff-r">' + esc(d.reasoning) + '</span>' : '') + '</div>';
@@ -254,9 +254,9 @@
       '</header>' +
       '<main class="fundx-scroll">' +
         '<div id="fundxDrop" class="fundx-drop" data-fx="pickimg" role="button" tabindex="0" aria-label="Add retinal image">' + ric("add_photo_alternate") +
-          '<b>Add retinal image</b><span>Tap to choose from Camera roll / Files — or drag &amp; drop</span></div>' +
+          '<b>Add retinal image</b><span>Tap to choose from Camera roll / Files, or drag &amp; drop</span></div>' +
         '<input id="fundxFileInput" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">' +
-        '<p class="fundx-note">Hospital fundus camera, smartphone adapter, referral, research or teaching image. Each is quality-checked, enhanced (non-destructively), and analyzed through the same pipeline as a live scan — then flows into the same report and history.</p>' +
+        '<p class="fundx-note">Hospital fundus camera, smartphone adapter, referral, research or teaching image. Each is quality-checked, enhanced (non-destructively), and analyzed through the same pipeline as a live scan: then flows into the same report and history.</p>' +
         '<div class="rds-section-header"><span class="rds-section-title">Recent</span></div>' +
         '<div id="fundxRecent" class="fundx-recent"><div class="fundx-empty">' + ric("hourglass_empty") + '<span>Loading…</span></div></div>' +
         '<p class="fundx-disc">' + disclaimerText() + '</p>' +
@@ -337,7 +337,7 @@
       try { if (!gated && clinicalOn() && window.SMD_FUNDX_CLINICAL) { var rep = window.SMD_FUNDX_CLINICAL.buildReport({ vision: r.findings, quality: r.quality, patientContext: patientCtx() }); prim = rep.differential.length ? rep.differential[0].label : "No significant features"; } } catch (e) {}
       return '<button class="fundx-scan" data-fx="openbatch" data-i="' + i + '">' +
         (r.images.thumbnail ? '<img src="' + esc(r.images.thumbnail) + '" alt="">' : '<span class="fundx-scan-ph">' + ric("visibility") + '</span>') +
-        '<div class="fundx-scan-m"><b>Image ' + (i + 1) + ' · ' + esc(qw.label) + '</b><span>' + esc(gated ? "Point at the eye — not a retinal image" : (prim || "Tap to review")) + '</span></div>' +
+        '<div class="fundx-scan-m"><b>Image ' + (i + 1) + ' · ' + esc(qw.label) + '</b><span>' + esc(gated ? "Point at the eye, not a retinal image" : (prim || "Tap to review")) + '</span></div>' +
         '<span class="fundx-q">' + (gated ? '—' : Math.round(r.quality.overall)) + '</span></button>';
     }).join("");
     var acceptable = batchResults.filter(function (r) { return r.quality && r.quality.retinalGate !== false; }).length;
@@ -381,7 +381,7 @@
         '</header>' +
         '<div id="fundxCorridor" class="fundx-corridor-host" aria-hidden="true"></div>' +
         '<div class="fundx-cam-bottom rds-safe-bottom">' +
-          '<div id="fundxCoach" class="fundx-coach" role="status" aria-live="polite">Scripted demo — no camera, no capture</div>' +
+          '<div id="fundxCoach" class="fundx-coach" role="status" aria-live="polite">Scripted demo: no camera, no capture</div>' +
           '<button class="fundx-btn ghost" data-fx="closepreview">' + ric("check") + 'Done</button>' +
         '</div>' +
       '</div>';
@@ -435,7 +435,7 @@
           '<div class="fundx-actions"><button class="fundx-btn ghost" data-fx="cloudno">Keep on-device</button><button class="fundx-btn" data-fx="cloudyes">Use AI analysis</button></div></div>' : '') +
         '<button class="fundx-cta" data-fx="startcam">' + ric("photo_camera") +
           '<div class="fundx-cta-tx"><b>Start guided capture</b><span>' + esc(eye === "right" ? "Right (OD)" : "Left (OS)") + ' · camera opens</span></div>' + ric("chevron_right") + '</button>' +
-        '<p class="fundx-disc">The camera captures automatically when alignment and quality are good — there is no shutter button. ' + disclaimerText() + '</p>' +
+        '<p class="fundx-disc">The camera captures automatically when alignment and quality are good: there is no shutter button. ' + disclaimerText() + '</p>' +
       '</main>';
   }
 
@@ -490,7 +490,7 @@
         '<div class="fundx-head-sp"></div>' +
       '</header>' +
       '<main class="fundx-scroll">' +
-        '<p class="fundx-primer-note">Practice acquisition skills on a real (or model) eye. No image is saved and no diagnosis is made — just guided coaching until you nail each skill.</p>' +
+        '<p class="fundx-primer-note">Practice acquisition skills on a real (or model) eye. No image is saved and no diagnosis is made: just guided coaching until you nail each skill.</p>' +
         '<div class="fundx-lvls">' + rows + '</div>' +
         '<div class="rds-section-header"><span class="rds-section-title">Your acquisition stats</span></div>' +
         '<div class="fundx-stats">' +
@@ -803,8 +803,8 @@
       '<main class="fundx-scroll">' +
         '<div class="rds-section-header"><span class="rds-section-title">AI provider (retinal inference)</span></div>' +
         '<div class="fundx-set-list">' + providers.map(provRow).join("") + '</div>' +
-        '<p class="fundx-note">Only providers with configured endpoints/models are selectable. Others connect through the AI Router once credentials are supplied — no app change needed.</p>' +
-        '<button class="fundx-set-row' + (cloudEnabled() ? ' on' : '') + '" data-fx="setcloud"><span class="fundx-set-rl"><b>Cloud AI analysis</b><span>' + (_backend && _backend.vision ? 'Backend available — send scans to StewardMD AI. Off = on-device only.' : 'Backend not reachable — analysis stays on-device.') + '</span></span>' + ric(cloudEnabled() ? "toggle_on" : "toggle_off") + '</button>' +
+        '<p class="fundx-note">Only providers with configured endpoints/models are selectable. Others connect through the AI Router once credentials are supplied: no app change needed.</p>' +
+        '<button class="fundx-set-row' + (cloudEnabled() ? ' on' : '') + '" data-fx="setcloud"><span class="fundx-set-rl"><b>Cloud AI analysis</b><span>' + (_backend && _backend.vision ? 'Backend available: send scans to StewardMD AI. Off = on-device only.' : 'Backend not reachable: analysis stays on-device.') + '</span></span>' + ric(cloudEnabled() ? "toggle_on" : "toggle_off") + '</button>' +
         '<div class="rds-section-header"><span class="rds-section-title">Auto-capture sensitivity</span></div>' +
         '<div class="fundx-chips2">' + sensChip("low", "Easier") + sensChip("med", "Balanced") + sensChip("high", "Strict") + '</div>' +
         '<button class="fundx-set-row' + (lensConfirmOn() ? ' on' : '') + '" data-fx="setlensconfirm"><span class="fundx-set-rl"><b>Manual lens-confirm fallback</b><span>If auto-guidance stalls, offer a “Confirm lens is positioned” tap. Off by default; capture still needs a clear retinal image.</span></span>' + ric(lensConfirmOn() ? "toggle_on" : "toggle_off") + '</button>' +
@@ -816,10 +816,10 @@
         '<button class="fundx-set-row' + (flashOn() ? ' on' : '') + '" data-fx="setflash"><span class="fundx-set-rl"><b>Auto-flash during capture</b><span>Turns on the rear-camera light to illuminate the fundus while capturing. On by default (Android; iOS WebView has no torch control). Turn off if the reflection is too strong.</span></span>' + ric(flashOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<button class="fundx-set-row' + (autoCaptureOn() ? ' on' : '') + '" data-fx="setflag" data-k="smd_fundx_autocapture" data-def="1"><span class="fundx-set-rl"><b>Auto-capture</b><span>Capture automatically when a diagnostic-quality retinal image is held steady. Off = capture only with the manual button (manual shutter).</span></span>' + ric(autoCaptureOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<button class="fundx-set-row' + (arGuidanceOn() ? ' on' : '') + '" data-fx="setflag" data-k="smd_fundx_ar_guidance" data-def="1"><span class="fundx-set-rl"><b>AR guidance overlays</b><span>Arrows, alignment ring and gate chips over the camera. Off = a minimal camera + text coaching only.</span></span>' + ric(arGuidanceOn() ? "toggle_on" : "toggle_off") + '</button>' +
-        '<button class="fundx-set-row' + (spatialArOn() ? ' on' : '') + '" data-fx="setflag" data-k="smd_fundx_spatial_ar" data-def="0"><span class="fundx-set-rl"><b>3D AR corridor (beta)</b><span>True world-anchored ARKit guide (iOS + LiDAR). Off = the 2D overlay / flat ring. Experimental — under on-device tuning.</span></span>' + ric(spatialArOn() ? "toggle_on" : "toggle_off") + '</button>' +
+        '<button class="fundx-set-row' + (spatialArOn() ? ' on' : '') + '" data-fx="setflag" data-k="smd_fundx_spatial_ar" data-def="0"><span class="fundx-set-rl"><b>3D AR corridor (beta)</b><span>True world-anchored ARKit guide (iOS + LiDAR). Off = the 2D overlay / flat ring. Experimental: under on-device tuning.</span></span>' + ric(spatialArOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<button class="fundx-set-row' + (sensorsOn() ? ' on' : '') + '" data-fx="setsensors"><span class="fundx-set-rl"><b>Motion sensor fusion</b><span>Fuses the phone motion sensors (accelerometer + gyroscope) with the camera to steady capture and improve timing. Falls back automatically when unavailable. Off by default.</span></span>' + ric(sensorsOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<div class="rds-section-header"><span class="rds-section-title">Diagnostics</span></div>' +
-        '<button class="fundx-set-row' + (telOn() ? ' on' : '') + '" data-fx="settel"><span class="fundx-set-rl"><b>Acquisition telemetry (anonymous)</b><span>Local, no PHI — guidance steps, quality progression, capture time + outcome. For validation. Off by default.</span></span>' + ric(telOn() ? "toggle_on" : "toggle_off") + '</button>' +
+        '<button class="fundx-set-row' + (telOn() ? ' on' : '') + '" data-fx="settel"><span class="fundx-set-rl"><b>Acquisition telemetry (anonymous)</b><span>Local, no PHI: guidance steps, quality progression, capture time + outcome. For validation. Off by default.</span></span>' + ric(telOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<button class="fundx-set-row' + (devOn() ? ' on' : '') + '" data-fx="setdev"><span class="fundx-set-rl"><b>Developer mode</b><span>Live metric overlay on the camera + frame-by-frame CSV export (focus/glare/motion/distance/roll/reflex/vessel/fundus/diagnostic/decision). Field-testing only.</span></span>' + ric(devOn() ? "toggle_on" : "toggle_off") + '</button>' +
         '<div class="rds-section-header"><span class="rds-section-title">Guidance mode</span></div>' +
         '<div class="fundx-chips2">' + modeChip("beginner", "Beginner") + modeChip("standard", "Standard") + modeChip("expert", "Expert") + '</div>' +
@@ -887,7 +887,7 @@
         '<div class="rds-section-header"><span class="rds-section-title">Hybrid depth fusion</span></div>' +
         row("smd_fundx_depth", "Enable depth fusion", "Master switch for native ARKit/ARCore depth. Off = MediaPipe + CV only.", false) +
         row("smd_fundx_gpu_preview", "GPU camera preview", "Full-res hardware camera behind the UI (needs depth fusion on). Off = the CPU preview.", false) +
-        row("smd_fundx_corridor", "Optical Corridor HUD", "Spatial-AR acquisition overlay — rings receding to the optical axis, red-reflex bloom, hold ring (replaces the flat ring). Presentation only; never gates capture.", false) +
+        row("smd_fundx_corridor", "Optical Corridor HUD", "Spatial-AR acquisition overlay: rings receding to the optical axis, red-reflex bloom, hold ring (replaces the flat ring). Presentation only; never gates capture.", false) +
         '<button class="fundx-set-row" data-fx="corridorpreview"><span class="fundx-set-rl"><b>Preview the Optical Corridor</b><span>Play a scripted demo of the full corridor (no lens or camera needed) to evaluate the interaction design.</span></span>' + ric("play_circle") + '</button>' +
         '<div class="rds-section-header"><span class="rds-section-title">iOS · ARKit / LiDAR</span></div>' +
         row("smd_fundx_dev_arkit", "ARKit", "World tracking + camera pose.", true) +
@@ -901,8 +901,8 @@
         '<div class="rds-section-header"><span class="rds-section-title">Runtime capabilities</span></div>' +
         '<div class="fundx-devstat" id="fundxDevCaps"><div class="fundx-devlive">Detecting hardware…</div></div>' +
         '<div class="rds-section-header"><span class="rds-section-title">Live acquisition</span></div>' +
-        '<div class="fundx-devstat" id="fundxDevLive"><div class="fundx-devlive">No capture yet — start a Retinal Scan to populate.</div></div>' +
-        '<p class="fundx-disc">Testing/debugging only. Changes take effect on the next capture. Depth is device-gated and never required — the app always falls back to the monocular MediaPipe + CV engine.</p>' +
+        '<div class="fundx-devstat" id="fundxDevLive"><div class="fundx-devlive">No capture yet: start a Retinal Scan to populate.</div></div>' +
+        '<p class="fundx-disc">Testing/debugging only. Changes take effect on the next capture. Depth is device-gated and never required: the app always falls back to the monocular MediaPipe + CV engine.</p>' +
       '</main>';
   }
   // Populate the Developer Settings live panels: async runtime capabilities from the native
@@ -1006,7 +1006,7 @@
     map[V0.SEARCHING_EYE] = "Finding the eye"; map[V0.CENTERING_PUPIL] = "Centering the pupil";
     map[V0.WORKING_DISTANCE] = "Setting distance"; map[V0.RED_REFLEX] = "Finding red reflex";
     map[V0.LOCATING_FUNDUS] = "Bringing up the retinal view"; map[V0.OPTIMIZING] = "Improving image";
-    map[V0.ASSESSING_QUALITY] = "Checking image quality"; map[V0.READY] = "Hold — capturing";
+    map[V0.ASSESSING_QUALITY] = "Checking image quality"; map[V0.READY] = "Hold: capturing";
     map[V0.CAPTURING] = "Capturing"; return map[s] || s;
   }
   function tel(fn) { try { var T = window.SMD_FUNDX_TELEMETRY; if (T && T[fn]) T[fn].apply(T, Array.prototype.slice.call(arguments, 1)); } catch (e) {} }
@@ -1312,7 +1312,7 @@
   function runProcessing(burst) {
     screen = "processing"; render();
     result = FUNDX._buildResult(burst, ctx, session.eye, session);
-    if (!result) { tel("capture", { success: false, durationMs: nowMs() - session.startTs, bursts: session.burstCount }); toast("No usable frames — try again."); screen = "camera"; return startCamera(); }
+    if (!result) { tel("capture", { success: false, durationMs: nowMs() - session.startTs, bursts: session.burstCount }); toast("No usable frames: try again."); screen = "camera"; return startCamera(); }
     result.source = "live";
     finishProcessing(burst);
   }
@@ -1440,7 +1440,7 @@
     var q = record.quality || {};
     var qw = (Ve && Ve.qualityWord) ? Ve.qualityWord(q) : { label: "" };
     var p = record.patientContext || {}, L = [];
-    L.push("FUNDX AI — RETINAL ASSESSMENT (advisory, not a diagnosis)", "");
+    L.push("FUNDX AI: RETINAL ASSESSMENT (advisory, not a diagnosis)", "");
     if (p.name || p.ref) L.push("Patient: " + [p.name, p.ref].filter(Boolean).join(" · "));
     if (p.meta) L.push("Context: " + p.meta);
     if (record.eye) L.push("Eye: " + String(record.eye).toUpperCase());
@@ -1448,24 +1448,24 @@
     L.push("Source: " + (record.source === "upload" ? "Uploaded image" : "Live capture"));
     L.push("Image quality: " + qw.label + (q.overall != null ? " (" + Math.round(q.overall) + "/100)" : ""), "");
     if (rep) {
-      if (rep.urgentFindings && rep.urgentFindings.length) L.push("URGENT — " + rep.urgentFindings.map(function (s) { return s.replace(/_/g, " "); }).join(", "), "");
+      if (rep.urgentFindings && rep.urgentFindings.length) L.push("URGENT: " + rep.urgentFindings.map(function (s) { return s.replace(/_/g, " "); }).join(", "), "");
       L.push("Severity: " + rep.severity + "    Urgency: " + rep.urgency + (rep.confidence != null ? "    Confidence: " + rep.confidence : ""), "");
       L.push("DIFFERENTIAL (advisory):");
-      if (rep.differential.length) rep.differential.forEach(function (d) { L.push("  " + d.rank + ". " + d.label + " — " + d.severity + " / " + d.likelihood + (d.reasoning ? "  [" + d.reasoning + "]" : "")); });
+      if (rep.differential.length) rep.differential.forEach(function (d) { L.push("  " + d.rank + ". " + d.label + ": " + d.severity + " / " + d.likelihood + (d.reasoning ? "  [" + d.reasoning + "]" : "")); });
       else L.push("  No significant retinal features detected this scan.");
       L.push("");
       var rc = rep.recommendations || {};
-      if (rc.referral) L.push("Referral: " + rc.referral.to + " · " + rc.referral.priority + (rc.referral.reason ? " — " + rc.referral.reason : ""));
+      if (rc.referral) L.push("Referral: " + rc.referral.to + " · " + rc.referral.priority + (rc.referral.reason ? ": " + rc.referral.reason : ""));
       if (rc.followUp) L.push("Follow-up: " + rc.followUp.interval);
       if (rc.investigations && rc.investigations.length) L.push("Suggested: " + rc.investigations.join(", "));
       if (rep.safetyFlags && rep.safetyFlags.length) L.push("Flags: " + rep.safetyFlags.map(function (s) { return s.replace(/_/g, " "); }).join(", "));
       var rv = record.clinicianReview;
-      if (rv && rv.status && rv.status !== "pending") L.push("", "Clinician review: " + rv.status + (rv.note ? " — " + rv.note : "") + (rv.editedConclusion ? "  · edited: " + rv.editedConclusion : ""));
+      if (rv && rv.status && rv.status !== "pending") L.push("", "Clinician review: " + rv.status + (rv.note ? ": " + rv.note : "") + (rv.editedConclusion ? "  · edited: " + rv.editedConclusion : ""));
       L.push("", rep.disclaimer);
     } else {
       L.push("(Enable the clinical assessment in Settings for the advisory differential + recommendations.)");
     }
-    L.push("", "— FundX AI · StewardMD. Advisory clinical decision support; a qualified clinician makes the final decision.");
+    L.push("", "FundX AI · StewardMD. Advisory clinical decision support; a qualified clinician makes the final decision.");
     return L.join("\n");
   }
   // Share the report via the native share sheet (Capacitor Share), the Web Share API, or clipboard.
@@ -1599,7 +1599,7 @@
         if (fbn) { fbn.classList.toggle("on", tNext); fbn.innerHTML = ric(tNext ? "flash_on" : "flash_off"); }
         return;
       }
-      case "confirmlens": if (sm && sm.confirmLensPositioned) sm.confirmLensPositioned(); haptic("selection"); { var fbb = document.getElementById("fundxFallback"); if (fbb) fbb.style.display = "none"; } toast("Proceeding — capture still needs a clear retinal image."); return;
+      case "confirmlens": if (sm && sm.confirmLensPositioned) sm.confirmLensPositioned(); haptic("selection"); { var fbb = document.getElementById("fundxFallback"); if (fbb) fbb.style.display = "none"; } toast("Proceeding: capture still needs a clear retinal image."); return;
       case "setlensconfirm": { try { localStorage.setItem("smd_fundx_lens_confirm", lensConfirmOn() ? "0" : "1"); } catch (e) {} applySettings(); haptic("selection"); return render(); }
       case "settel": { try { localStorage.setItem("smd_fundx_telemetry", telOn() ? "0" : "1"); } catch (e) {} haptic("selection"); return render(); }
       case "setdev": { try { localStorage.setItem("smd_fundx_dev", devOn() ? "0" : "1"); } catch (e) {} haptic("selection"); return render(); }

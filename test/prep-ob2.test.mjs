@@ -104,8 +104,10 @@ test("needs: first open only", () => {
 });
 
 test("copy: the prototype's lines, no em-dash in app text", () => {
-  for (const s of ["Your seat,<br><em>in 10 min a day.</em>", "First: who are you?", "Most popular", "18% already done", "Dr Ananya K., MD", "Day 1 streak started",
+  for (const s of ["Your seat,<br><em>in 10 min a day.</em>", "First: who are you?", "Most popular", "18% already done", "StewardMD AI", "Day 1 streak started",
     "Start Day 1: I'm in", "Restart: try another stream", "Skip", "Not another<br><em>MCQ bank.</em>", "See my plan", "What trips you up", "Lock my ", "Try my first question", "See my Day 1", "NEET PG · NEET SS · USMLE · PLAB · MRCP"]) assert.ok(SRC.includes(s), s);
+  // owner 2026-12-17: no made-up review: the first page has no named reviewer, stars or reviewer avatars
+  assert.ok(!/Ananya|★|class="avatars"/.test(SRC), "no fake review");
   const code = SRC.split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
   assert.ok(!/—/.test(code), "no em-dash");
 });

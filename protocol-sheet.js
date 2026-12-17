@@ -513,7 +513,7 @@
       drug: "Vinca Alkaloids (Vincristine / Vinblastine)",
       title: "FATAL IF INTRATHECAL & Severe Paralytic Ileus / Neuropathy",
       symptoms: "FATAL ascending myeloencephalopathy if administered intrathecally. Severe constipation, paralytic ileus, sensorimotor neuropathy.",
-      management: "CRITICAL SAFETY: NEVER administer intrathecally — dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
+      management: "CRITICAL SAFETY: NEVER administer intrathecally; dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
     },
     {
       id: "methotrexate-rescue",

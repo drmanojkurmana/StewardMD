@@ -30,7 +30,7 @@
     // Protect a high-confidence specialist consensus — never even consult (so it can't be second-guessed).
     // BUT poor quality defeats the protection: a consensus on a bad tracing is itself suspect.
     if (agreeStrong && conf >= HIGH_CONSENSUS && !disagree && quality >= 0.7) {
-      return { consult: false, reasons: ["high-confidence specialist consensus (>=2 models, conf " + conf.toFixed(2) + ") — Vertex not consulted"], protectedConsensus: true };
+      return { consult: false, reasons: ["high-confidence specialist consensus (>=2 models, conf " + conf.toFixed(2) + "): Vertex not consulted"], protectedConsensus: true };
     }
 
     var reasons = [];
@@ -39,7 +39,7 @@
     if (quality < POOR_QUALITY) reasons.push("poor ECG quality (leadQuality " + Number(quality).toFixed(2) + ")");
     // out-of-class: no specialist finding on a non-clean / suspected-abnormal ECG (a clean normal ECG is
     // NOT sent — that is a confident-normal, not an unknown pattern).
-    if (!hasFinding && (quality < 0.7 || ctx.suspectAbnormal)) reasons.push("no specialist finding on a non-clean/suspicious ECG — possible pattern outside supported classes");
+    if (!hasFinding && (quality < 0.7 || ctx.suspectAbnormal)) reasons.push("no specialist finding on a non-clean/suspicious ECG: possible pattern outside supported classes");
 
     return { consult: reasons.length > 0, reasons: reasons, protectedConsensus: false };
   }
