@@ -21,10 +21,12 @@
 <script src="/smd-loader.js"></script>
 <script src="/skeletons.js"></script>
 <script>
-  /* The root each kind lives under in the app (smd-loader.js ROOT_KIND). smdWard is not listed, so it gets the spinner. */
+  /* The root each kind lives under in the app (smd-loader.js ROOT_KIND). smdWard is not listed, so it gets the "everything else" set. */
   var ROOTS = { heart: "kardioxRoot", breath: "thorexRoot", capno: "smdNarke", ctg: "smdTokos", scan: "smdAtlas", image: "sknxRoot",
-    eye: "smdOphthalmos", scope: "edlSheet", think: "researchMD", study: "smdPrep", pulse: "smdWard" };
+    eye: "smdOphthalmos", scope: "edlSheet", think: "researchMD", study: "smdPrep", clinix: "clinixRoot", surgery: "surgxRoot", pulse: "smdWard" };
   window.HARNESS = {
+    /* Show one look everywhere (null: each place takes its next look, as in the app). */
+    force: function (look) { SMD_LOADER.force(look); },
     theme: function (dark) { document.body.classList.toggle("dark", !!dark); },
     /* The cover's own Back button resets smd-loader.js (one cover at a time), then everything is removed. */
     clear: function () {
