@@ -712,3 +712,10 @@ laryngectomy for nasopharyngeal carcinoma.
 - Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
 - `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+
+## Smaller guideline library (2026-12-18)
+- New installs download 344 MB instead of 573 MB: `maik-kb-guide1-s.mbx` (150 MB) and `maik-kb-guide1-s.vec-q8.i8` (256 numbers per row, 31 MB). Book text and dictionary are unchanged.
+- Built from the published files: `scripts/slim-maik-book-index.py maik-kb-guide1.mbx maik-kb-guide1-s.mbx 3` drops word pairs found on fewer than 3 pages (single words untouched); vectors are the first 256 numbers, back to unit length, int8, scale 245.62649536132812.
+- Measured with the real Rust search: right page among the 3 given 63.0% (full 63.8%); 539-question exam 78.8% (full 79.0%); search 85 ms against 247 ms on the Mac. Not measured on a phone.
+- A phone whose full index is installed keeps it (`hasFullIndex`), so there is no second download. Same binary format, so no new app build is needed.
+- The two `-s` files must be on models.stewardmd.in BEFORE this code reaches phones.

@@ -61,8 +61,8 @@
   // kb/ai/maik-book-vec.js when the app starts, so a change applies on the next app start.
   var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
   var KEY_BOOK_VEC = "smd_maik_book_vec";    // "1" = meaning search when the router names no disease
-  // 481 = the 155 MB book + its 326 MB native search index (iPhone, rust/maik-book). The store reports the exact total.
-  var GUIDE_BOOK_MB = 573, GUIDE_VEC_MB = 92;   // 573 on iPhone: book + native index + dictionary + vectors
+  // The store reports the exact total.
+  var GUIDE_BOOK_MB = 344, GUIDE_VEC_MB = 92;   // 344 on iPhone (573 with the older full index): book + native index + dictionary + vectors
   function guideMB() { var K = window.SMD_MAIK_KB_STORE; return (K && K.GUIDE && K.TOTAL_BYTES) ? Math.round(K.TOTAL_BYTES / 1e6) : GUIDE_BOOK_MB; }
   var KEY_KB_GUIDE = "smd_maik_kb_guide1";    // guideline + textbook book: "1" on, "0" off, absent = on while MAiK Clinical is active
 
