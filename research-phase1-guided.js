@@ -2327,6 +2327,33 @@
     };
   }
 
+  function verifyManualGuidelinePaste(profile, pasteMeta, context) {
+    var p = profile || {};
+    var u = pasteMeta || {};
+    var rawTxt = String(u.pastedText || u.extractedText || "").trim();
+    var sha = String(u.fileSha256 || "").trim() || getSha256(rawTxt);
+    var signer = String(u.confirmedBy || u.uploadedBy || "").trim();
+    var sessId = String(u.sessionId || "").trim();
+    var nowAt = String(u.confirmedAt || new Date().toISOString());
+    return verifyUserUploadedGuidelineCapture(p, {
+      fileName: String(u.fileName || ((p.routeKey || "journal") + "-manual-paste.txt")),
+      fileSha256: sha,
+      extractedText: rawTxt,
+      isQaGeneratedStub: !!u.isQaGeneratedStub,
+      realUserUpload: !u.isQaGeneratedStub && rawTxt.length >= 40,
+      sourceType: u.sourceType || "USER_MANUAL_PASTE",
+      provenance: {
+        uploadedBy: signer,
+        sessionId: sessId || "rmd_manual_paste_sess",
+        uploadedAt: nowAt,
+        source: "manual_paste"
+      },
+      confirmedByUser: !!signer && rawTxt.length >= 40,
+      confirmedBy: signer,
+      confirmedAt: nowAt
+    }, context);
+  }
+
   function derivePilotPersonaOutcome(transcript, evalResult, opts) {
     var steps = Array.isArray(transcript) ? transcript : [];
     var ev = evalResult || {};
@@ -2419,6 +2446,8 @@
     checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture,
     checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
     verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
+    verifyManualGuidelinePaste: verifyManualGuidelinePaste,
+    getSha256: getSha256,
     derivePilotPersonaOutcome: derivePilotPersonaOutcome
   };
 

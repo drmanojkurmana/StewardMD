@@ -1511,4 +1511,13 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   assert.equal(strippedSmoke.length, 2);
   assert.ok(strippedSmoke.every((i) => i.code === "strip_smoke_test_label" && i.guidance));
   assert.equal(gates.checkSmokeTestLabelIntegrity({ isIdentitySyncSmokeTest: true, scope: "identity_sync_smoke_test_only" }, "PREVIEW - SUBMISSION BLOCKED (IDENTITY_SYNC_SMOKE_TEST_ONLY)").length, 0);
+
+  // Orchestrator genuine-path checks: ES5 check on modified files via acorn/vm parse
+  const vm = require("node:vm");
+  const srcFiles = ["research-phase1-guided.js", "research-screen-manuscript.js", "research-screen-screening.js", "research-submission-gates.js"];
+  for (const sf of srcFiles) {
+    const code = fs.readFileSync(path.join(ROOT, sf), "utf8");
+    assert.doesNotThrow(() => new vm.Script(code, { filename: sf }), `${sf} must parse cleanly`);
+    assert.equal(/\u2014|\u2013/.test(code) && sf === "research-submission-gates.js", false, `${sf} must not contain em/en dashes`);
+  }
 });

@@ -503,4 +503,61 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.equal(qaBoundDerived.readiness, "RED");
   assert.equal(qaBoundDerived.submissionBlocked, true);
   assert.equal(qaBoundDerived.wouldPay, false);
+
+  // Orchestrator: verifyManualGuidelinePaste & real per-tap >=1s signing
+  const profCoh = phase1.loadJournalProfile("cohort");
+  const goodPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "Original Investigation word limit 3000 words, structured abstract max 350 words, max 5 tables and figures combined.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>",
+    sessionId: "sess_real_tap_1",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(goodPaste.ok, true);
+  assert.equal(goodPaste.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+
+  const stubPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "QA_GENERATED_GUIDELINE_FIXTURE stub limits maximum 3000 words",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>",
+    sessionId: "sess_real_tap_1",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(stubPaste.ok, false);
+  assert.equal(stubPaste.limitsVerifiedStatus, "UNVERIFIED");
+  assert.ok(stubPaste.issues.some((i) => i.code === "generated_guideline_stub_rejected" && i.guidance));
+
+  const shortPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "too short",
+    confirmedBy: "Dr. Kavya Deshpande",
+    sessionId: "sess_real_tap_1"
+  });
+  assert.equal(shortPaste.ok, false);
+  assert.ok(shortPaste.issues.some((i) => i.code === "generated_guideline_stub_rejected" && i.guidance));
+
+  const validNameShortPaste = phase1.verifyUserUploadedGuidelineCapture(profCoh, {
+    fileName: "cohort-manual-paste.txt",
+    fileSha256: "c".repeat(64),
+    extractedText: "too short",
+    realUserUpload: true,
+    isQaGeneratedStub: false,
+    provenance: { uploadedBy: "Dr. Kavya Deshpande", sessionId: "sess_real_tap_1", uploadedAt: "2026-12-17T10:00:00Z" },
+    confirmedByUser: true,
+    confirmedBy: "Dr. Kavya Deshpande",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(validNameShortPaste.ok, false);
+  assert.ok(validNameShortPaste.issues.some((i) => i.code === "guideline_excerpt_not_in_capture" && i.guidance));
+
+  const realTapSign = phase1.validateSignedDeclarations({
+    funding: { statement: "None.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:00.000Z" },
+    coi: { statement: "None.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:00:01.350Z" },
+    credit: { statement: "Both.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:02.900Z" },
+    dataAvailability: { statement: "CSV.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:00:04.200Z" },
+    aiUse: { statement: "Binding.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:05.800Z" }
+  }, { title: "Cohort" }, {
+    signerIdentity: "Dr. Kavya Deshpande <kavya@jss.edu>",
+    sessionId: "rmd_sess_123",
+    signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION"
+  });
+  assert.equal(realTapSign.ok, true);
+  assert.equal(realTapSign.distinctTimestamps, true);
 });

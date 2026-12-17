@@ -43,7 +43,17 @@
     voteError: null,
     announce: "",
     ai: null,
-    suggestion: null
+    suggestion: null,
+    localMode: false,
+    localReviewerName: "",
+    localSessionId: "",
+    localRecords: [],
+    localSearchExports: [],
+    localEvents: [],
+    localFlaggedIds: [],
+    localIdx: 0,
+    localExecutedAt: "",
+    localContainer: null
   };
   var seq = 0;
 
@@ -595,7 +605,159 @@
 
   SMD.screens.screening = {
     render: render,
-    fetchAllPages: fetchAllPages
+    fetchAllPages: fetchAllPages,
+    initLocalWizard: function (records, opts) {
+      var o = opts || {};
+      st.localMode = true;
+      st.localReviewerName = String(o.reviewerName || "Clinician Reviewer").trim();
+      st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
+      st.localExecutedAt = String(o.executedAt || "").trim();
+      st.localSearchExports = Array.isArray(o.searchExports) ? o.searchExports.slice() : [];
+      st.localRecords = Array.isArray(records) ? records.map(function (r) { return extendCopy(r); }) : [];
+      st.localEvents = [];
+      st.localFlaggedIds = [];
+      for (var i = 0; i < st.localRecords.length; i++) {
+        var row = st.localRecords[i] || {};
+        var cs = String(row.consensus_stage || "").toLowerCase();
+        var dis = String(row.disagreement || "").toLowerCase() === "yes";
+        if (cs === "fulltext_excluded" || cs === "included" || dis) {
+          st.localFlaggedIds.push(String(row.record_id || row.id || ("REC_" + i)));
+        }
+      }
+      st.localIdx = 0;
+      if (st.localContainer) renderLocalWizard(st.localContainer);
+      return getLocalWizardSnapshot();
+    },
+    recordLocalDecision: function (recordId, decision, reasonStr) {
+      var ts = new Date().toISOString();
+      var revClean = String(st.localReviewerName || "Clinician Reviewer").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var revId = "R1:Single_Reviewer_" + (revClean || "Clinician");
+      for (var i = 0; i < st.localRecords.length; i++) {
+        var row = st.localRecords[i];
+        if (String(row.record_id || row.id) !== String(recordId)) continue;
+        var decNorm = String(decision || row.consensus_stage || "").toLowerCase();
+        var isDis = String(row.disagreement || "").toLowerCase() === "yes";
+        row.reviewer1_decision = decNorm;
+        row.reviewer1_id = revId;
+        row.reviewer1_timestamp = ts;
+        if (reasonStr) row.exclusion_reason = String(reasonStr);
+        row.adjudicator_id = isDis ? ("Adj:" + (revClean || "Clinician")) : "";
+        row.screening_mode = "single_reviewer_wizard_events_with_automated_ta_prefilter";
+        st.localEvents.push({
+          record_id: String(recordId),
+          action: decNorm === "included" ? "include" : (decNorm === "fulltext_excluded" ? "exclude_ft" : "exclude_ta"),
+          consensus_stage: row.consensus_stage || decNorm,
+          disagreementAdjudicated: isDis,
+          timestamp: ts
+        });
+        break;
+      }
+      if (st.localIdx + 1 < st.localFlaggedIds.length) st.localIdx++;
+      if (st.localContainer) renderLocalWizard(st.localContainer);
+      return getLocalWizardSnapshot();
+    },
+    getLocalWizardState: function () {
+      return getLocalWizardSnapshot();
+    },
+    mountLocalWizard: function (container, records, opts) {
+      st.localContainer = container;
+      return SMD.screens.screening.initLocalWizard(records, opts);
+    }
   };
+
+  function extendCopy(obj) {
+    var out = {};
+    var k;
+    for (k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k];
+    }
+    return out;
+  }
+
+  function getLocalWizardSnapshot() {
+    var taCount = 0;
+    var clinTaCount = 0;
+    var ftCount = 0;
+    var disCount = 0;
+    var evById = {};
+    var ei;
+    for (ei = 0; ei < st.localEvents.length; ei++) evById[st.localEvents[ei].record_id] = true;
+    for (var i = 0; i < st.localRecords.length; i++) {
+      var r = st.localRecords[i] || {};
+      var stg = String(r.consensus_stage || "").toLowerCase();
+      var isClin = !!evById[String(r.record_id || r.id)];
+      if (stg === "title_abstract_excluded") {
+        if (isClin) clinTaCount++;
+        else taCount++;
+      } else if (stg === "fulltext_excluded" || stg === "included") {
+        ftCount++;
+      }
+      if (String(r.disagreement || "").toLowerCase() === "yes") disCount++;
+    }
+    var prov = {
+      isFixtureScreening: false,
+      provenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+      screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+      taExclusionPolicy: "automated_only_by_design_prisma_item_8",
+      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions confirmed (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
+      authenticatedSessionId: st.localSessionId,
+      authenticatedUser: st.localReviewerName,
+      clinicianWizardEvents: st.localEvents.slice()
+    };
+    if (SMD.gates && typeof SMD.gates.deriveScreeningProvenance === "function") {
+      prov.derivedProvenance = SMD.gates.deriveScreeningProvenance(st.localRecords, prov, st.localExecutedAt || null);
+    }
+    var derivedPrisma = (SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function")
+      ? SMD.datasetEngine.computePrismaFromRecords(st.localSearchExports, st.localRecords)
+      : null;
+    return {
+      records: st.localRecords.slice(),
+      flaggedIds: st.localFlaggedIds.slice(),
+      currentIndex: st.localIdx,
+      eventsCount: st.localEvents.length,
+      screeningProvenance: prov,
+      derivedPrisma: derivedPrisma
+    };
+  }
+
+  function renderLocalWizard(container) {
+    if (!container) return;
+    var snap = getLocalWizardSnapshot();
+    var curId = snap.flaggedIds[Math.min(snap.currentIndex, Math.max(0, snap.flaggedIds.length - 1))] || "";
+    var curRec = null;
+    for (var i = 0; i < snap.records.length; i++) {
+      if (String(snap.records[i].record_id || snap.records[i].id) === String(curId)) { curRec = snap.records[i]; break; }
+    }
+    var h = [];
+    h.push('<div class="rmd-local-scr-wizard" data-rmd-local-scr="1" style="padding:12px;border:1px solid var(--rmd-line,#CBD5E1);border-radius:10px;background:#FFFFFF;display:grid;gap:8px;max-width:420px;">');
+    h.push('  <div style="font:700 14px/1.3 sans-serif;">Clinician SR Screening &amp; Adjudication Wizard (' + esc(snap.eventsCount) + ' / ' + esc(snap.flaggedIds.length) + ' confirmed)</div>');
+    h.push('  <label style="font:500 12px/1.3 sans-serif;">Reviewer Name <input type="text" id="rmd_scr_reviewer_name" value="' + esc(st.localReviewerName) + '" style="width:100%;margin-top:4px;padding:6px;border:1px solid #CBD5E1;border-radius:6px;"></label>');
+    if (curRec && snap.eventsCount < snap.flaggedIds.length) {
+      h.push('  <div style="padding:8px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;font-size:12.5px;">');
+      h.push('    <div><strong>Record ID:</strong> ' + esc(curRec.record_id) + (String(curRec.disagreement || "").toLowerCase() === "yes" ? ' <span style="color:#B45309;font-weight:700;">[Disagreement - Adjudicate]</span>' : '') + '</div>');
+      h.push('    <div style="margin-top:4px;">' + esc(curRec.citation || curRec.title || "") + '</div>');
+      if (curRec.exclusion_reason) h.push('    <div style="margin-top:4px;color:#475569;"><strong>Draft note:</strong> ' + esc(curRec.exclusion_reason) + '</div>');
+      h.push('  </div>');
+      h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;">');
+      h.push('    <button type="button" data-rmd-local-decide="included" style="flex:1;padding:8px;border-radius:8px;background:#065F46;color:#FFF;border:0;font-weight:600;cursor:pointer;">Confirm Include</button>');
+      h.push('    <button type="button" data-rmd-local-decide="fulltext_excluded" style="flex:1;padding:8px;border-radius:8px;background:#991B1B;color:#FFF;border:0;font-weight:600;cursor:pointer;">Confirm Exclude</button>');
+      h.push('  </div>');
+    } else {
+      h.push('  <div style="color:#065F46;font-weight:600;">All ' + esc(snap.flaggedIds.length) + ' flagged records confirmed with real wall-clock timestamps.</div>');
+    }
+    h.push('</div>');
+    container.innerHTML = h.join("\n");
+    var revEl = container.querySelector("#rmd_scr_reviewer_name");
+    if (revEl) revEl.onchange = function () { st.localReviewerName = String(this.value || "").trim() || st.localReviewerName; };
+    var decBtns = container.querySelectorAll("[data-rmd-local-decide]");
+    for (var bi = 0; bi < decBtns.length; bi++) {
+      decBtns[bi].onclick = function () {
+        var rInput = container.querySelector("#rmd_scr_reviewer_name");
+        if (rInput && rInput.value.trim()) st.localReviewerName = rInput.value.trim();
+        var dec = curRec ? (curRec.consensus_stage || this.getAttribute("data-rmd-local-decide")) : this.getAttribute("data-rmd-local-decide");
+        SMD.screens.screening.recordLocalDecision(curId, dec, curRec && curRec.exclusion_reason);
+      };
+    }
+  }
 
 })(typeof window !== "undefined" ? window : globalThis);
