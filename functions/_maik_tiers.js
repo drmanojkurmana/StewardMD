@@ -12,11 +12,13 @@
  *     - MEDIUM (was deepseek:v4.1@flash-1017) non-thinking mode, with a 20 s first-token
  *                speed guard (env MAIK_MEDIUM_FIRST_TOKEN_MS, default 20000) that aborts and
  *                falls back to gemini-3.1-flash-lite charged at Flash-Lite's rate.
+ *   - 2026-12-18 (owner): HIGH moves from deepseek:v4.1@flash-1017 to deepseek:v4.1@flash-1214
+ *     (same price). ResearchMD uses the same model (functions/api/research/_credits.js).
  */
 import { entitlementState, isOwnerClaims, verifyRequired } from "./_entitlement.js";
 import { effectiveTierFor } from "./_entitlements.js";
 import { cheapestGeminiModel, envModel } from "./_ai_usage.js";
-import { RUNWARE_DEFAULT_MODEL } from "./_runware.js";
+import { RUNWARE_DEFAULT_MODEL, RUNWARE_DEEPSEEK_MODEL } from "./_runware.js";
 import { istDay } from "./_counters.js";
 
 export const EFFORT_TIERS = ["low", "medium", "high"];
@@ -26,7 +28,7 @@ export const HIGH_DAILY_LIMIT_PRO_DEFAULT = 25;
 export const MEDIUM_FIRST_TOKEN_MS_DEFAULT = 20000;
 // Owner 2026-12-10 after the 30-question model test: all three tiers on Runware, all grounded in our KB (RAG).
 export const RUNWARE_MEDIUM_MODEL = "deepseek:v4@flash";          // DeepSeek V4 Flash 0731, $0.076 / $0.153 per 1M
-export const RUNWARE_HIGH_MODEL = "deepseek:v4.1@flash-1017";     // DeepSeek V4.1 Flash 1017, $0.15 / $0.60 per 1M
+export const RUNWARE_HIGH_MODEL = RUNWARE_DEEPSEEK_MODEL;         // DeepSeek V4.1 Flash 1214, $0.15 / $0.60 per 1M
 
 // Single tier-to-model map: change any tier's default model in one line here.
 // Each value is a model id string or a `(now) => modelId` resolver.

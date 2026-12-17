@@ -24,6 +24,9 @@ export function runwareAvailable(env) { return !!runwareKey(env); }
 
 export const RUNWARE_DEFAULT_MODEL = "openai:gpt@6-luna";
 export const RUNWARE_DEFAULT_NATIVE_MODEL = "google:gemini@3.1-flash-lite";
+// Owner 2026-12-18: DeepSeek V4.1 Flash 1214 ($0.15 in / $0.60 out per 1M, runware.ai/models/deepseek-v4-1-flash-1214)
+// answers MaiK HIGH and every ResearchMD AI call.
+export const RUNWARE_DEEPSEEK_MODEL = "deepseek:v4.1@flash-1214";
 function isAir(m) { return m.indexOf(":") > 0 && m.indexOf("@") > 0; }
 /* Text/image calls: RUNWARE_MODEL, else the caller's AIR id, else GPT-6 Luna. Audio/PDF calls (native):
  * RUNWARE_NATIVE_MODEL, else Gemini 3.1 Flash Lite. A Google model name (gemini-2.5-flash) is ignored. */

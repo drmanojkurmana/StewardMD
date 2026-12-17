@@ -13249,3 +13249,18 @@ a body-level full-screen layer smaller than the glass, in one shared file instea
   animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
   is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
 Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-18 - DeepSeek V4.1 Flash 1214 for MaiK High and all of ResearchMD
+Owner: MaiK High moves from `deepseek:v4.1@flash-1017` to `deepseek:v4.1@flash-1214` (same price on Runware, $0.15 in / $0.60 out per 1M).
+Medium stays `deepseek:v4@flash`, Low stays Luna. ResearchMD used Gemini names that Runware ignored, so Luna answered it;
+now every ResearchMD tier asks for flash-1214 first (`researchTierModel` in functions/api/research/_credits.js, also used for quotes),
+with the old Gemini tier model as the fallback. `RESEARCH_T1/T2/T3_MODEL` still pins a Gemini model. One id: `RUNWARE_DEEPSEEK_MODEL` in functions/_runware.js.
+
+## 2026-12-18 - Images in Ask MaiK (MaiK Cloud)
+The composer's camera button now works for MaiK Cloud too: up to 3 photos or PDF first pages per question, shrunk to about 1600 px JPEG
+on the phone, sent once with the question and then cleared. An image question always answers at High on flash-1214 and does not spend a
+daily High answer. Images have their own daily counter per plan (functions/_maik_images.js, KV `aiu:img:<doctor>:<IST day>`):
+Free 5, Trainee 5, Co-Resident 8, Pro 10, Physician 15, Physician Pro 20, Ultimate 30 (`MAIK_IMAGE_LIMIT_<PLAN>` overrides).
+Sign-in required; owner not limited; image answers are never cached. Cost is metered at real token usage (about Rs 0.24 for 5 report
+photos), not the flat Rs 0.35 per image. One-time notice before the first upload asks the doctor to crop out names, faces and IDs.
+On-device image reading is unchanged.
