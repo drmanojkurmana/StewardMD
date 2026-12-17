@@ -7400,7 +7400,9 @@
         var mappedGradeRows = [];
         if (oldGradeRows.length) {
           var g0 = oldGradeRows[0] || {};
-          var gInp = Object.assign ? Object.assign({}, g0.input || {}) : (g0.input || {});
+          var gSrc = g0.input || {};
+          var gInp = {};
+          for (var gKey in gSrc) { if (Object.prototype.hasOwnProperty.call(gSrc, gKey)) gInp[gKey] = gSrc[gKey]; }
           if (gInp.inconsistency && Number(parseFloat(ds.i2)) > 75) {
             gInp.inconsistency = { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" };
           }

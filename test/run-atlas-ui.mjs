@@ -107,7 +107,9 @@ const pinDrift0 = () => ev(`
   return {max:max, n:n, dots:dots.length, worst:w};`);
 
 try {
-  let ver, t = 0; while (t++ < 60) { try { ver = await (await fetch(`http://localhost:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }
+  // A cold CI runner can take well over 12 s to start Chrome (seen 2026-12-17 on main), so wait up to 30 s.
+  let ver, t = 0; while (t++ < 150) { try { ver = await (await fetch(`http://localhost:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }
+  if (!ver) throw new Error("Chrome did not open its debug port within 30 s");
   ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
 
