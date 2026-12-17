@@ -1172,9 +1172,20 @@
       if (ev && ev.record_id) evById[String(ev.record_id)] = ev;
     }
 
+    var revs = Array.isArray(prov.reviewers) ? prov.reviewers : [];
+    var hasSecondHuman = false;
+    for (var rvi = 0; rvi < revs.length; rvi++) {
+      var rvId = String((revs[rvi] && revs[rvi].id) || "");
+      if (rvId && !/^R1:/i.test(rvId) && !/automated|prefilter|rule/i.test(rvId)) {
+        hasSecondHuman = true;
+      }
+    }
+
     var missingEventRows = [];
     var stalePendingIds = [];
     var badAutoRows = [];
+    var unscopedAdjudicatorIds = [];
+    var badConsensusNotes = [];
     for (var si = 0; si < scr.length; si++) {
       var r = scr[si] || {};
       var rid = String(r.record_id || "");
@@ -1185,30 +1196,44 @@
       var r1Ts = String(r.reviewer1_timestamp || "").trim();
       var r2Ts = String(r.reviewer2_timestamp || "").trim();
       var adjId = String(r.adjudicator_id || "").trim();
+      var resNote = String(r.resolution_note || "");
+
+      if (!hasSecondHuman && /\b(?:unanimous|consensus|senior\s+adjudicator)\b/i.test(resNote)) {
+        badConsensusNotes.push(rid || ("row_" + si));
+      }
 
       if (isEventRow) {
         var matchedEv = evById[rid];
-        if (!matchedEv || !r1Ts || (matchedEv.timestamp && r1Ts !== String(matchedEv.timestamp).trim()) || !adjId || /Pending/i.test(r1Id) || /Pending/i.test(adjId)) {
+        if (!matchedEv || !r1Ts || (matchedEv.timestamp && r1Ts !== String(matchedEv.timestamp).trim()) || /Pending/i.test(r1Id)) {
           missingEventRows.push(rid || ("row_" + si));
+        }
+        if (isDisagree && (!adjId || /Pending/i.test(adjId))) {
+          missingEventRows.push(rid || ("row_" + si));
+        }
+        if (!isDisagree && adjId) {
+          unscopedAdjudicatorIds.push(rid || ("row_" + si));
         }
         if (/Pending/i.test(r1Id) || /Pending/i.test(adjId)) {
           stalePendingIds.push(rid || ("row_" + si));
         }
       } else {
+        if (adjId) unscopedAdjudicatorIds.push(rid || ("row_" + si));
         if (r1Ts || r2Ts || adjId || /Pending/i.test(r1Id) || !/automated|prefilter|rule/i.test(r1Id)) {
           badAutoRows.push(rid || ("row_" + si));
         }
       }
     }
 
-    if (missingEventRows.length || stalePendingIds.length || badAutoRows.length) {
+    if (missingEventRows.length || stalePendingIds.length || badAutoRows.length || unscopedAdjudicatorIds.length || badConsensusNotes.length) {
       issues.push({
         severity: "P0",
         code: "screening_csv_event_binding_mismatch",
         missingEventRows: missingEventRows.slice(0, 10),
         stalePendingIds: stalePendingIds.slice(0, 10),
         badAutoRows: badAutoRows.slice(0, 10),
-        message: "Screening CSV log does not match GREEN provenance events (unbound/mismatched event rows=" + missingEventRows.length + ", stale 'Pending' IDs=" + stalePendingIds.length + ", mislabelled automated TA rows=" + badAutoRows.length + "); re-export the screening log from Step 3."
+        unscopedAdjudicatorIds: unscopedAdjudicatorIds.slice(0, 10),
+        badConsensusNotes: badConsensusNotes.slice(0, 10),
+        message: "Screening CSV log does not match GREEN provenance events (unbound event rows=" + missingEventRows.length + ", stale 'Pending' IDs=" + stalePendingIds.length + ", unscoped adjudicator_id on non-disagreement rows=" + unscopedAdjudicatorIds.length + ", consensus/unanimous wording in single-reviewer mode=" + badConsensusNotes.length + ", mislabelled automated rows=" + badAutoRows.length + "); re-export screening log from Step 3."
       });
     }
     return issues;
@@ -1219,8 +1244,10 @@
     var o = opts && typeof opts === "object" ? opts : {};
     if (!o.isGreen) return issues;
     var txt = String(o.manuscriptText || "");
+    var chkTxt = String(o.checklistText || "");
     var sProv = (o.screeningProvenance && typeof o.screeningProvenance === "object") ? o.screeningProvenance : null;
     var iProv = (o.intakeProvenance && typeof o.intakeProvenance === "object") ? o.intakeProvenance : null;
+    var scr = Array.isArray(o.screeningRecords) ? o.screeningRecords : [];
     var problems = [];
 
     if (txt) {
@@ -1242,6 +1269,55 @@
       if (/submission\s+remains\s+RED|stays\s+RED|until\s+an\s+authenticated\s+clinician\s+confirms/i.test(omitReason)) {
         problems.push("screening provenance bulkRecordTimestampsOmittedReason retains RED/pending copy");
       }
+      if (scr.length) {
+        var evList = Array.isArray(sProv.clinicianWizardEvents) ? sProv.clinicianWizardEvents : [];
+        var evLookup = {};
+        for (var eki = 0; eki < evList.length; eki++) {
+          if (evList[eki] && evList[eki].record_id) evLookup[String(evList[eki].record_id)] = true;
+        }
+        var totalTaExcl = 0;
+        var clinTaExcl = 0;
+        for (var sci = 0; sci < scr.length; sci++) {
+          var row = scr[sci] || {};
+          if (String(row.consensus_stage || "").toLowerCase() === "excluded_title_abstract") {
+            totalTaExcl++;
+            if (evLookup[String(row.record_id || "")] || String(row.disagreement || "").toLowerCase() === "yes") {
+              clinTaExcl++;
+            }
+          }
+        }
+        var autoTaOnly = totalTaExcl - clinTaExcl;
+        if (totalTaExcl > 0 && clinTaExcl > 0 && autoTaOnly !== totalTaExcl) {
+          var staleTotalRx = new RegExp(
+            "\\b" + totalTaExcl + "\\s+(?:straightforward\\s+)?(?:title\\/abstract|TA)\\s+exclusions\\s+(?:are|were)\\s+(?:filtered\\s+)?automat" +
+            "|assigned\\s+" + totalTaExcl + "\\s+(?:straightforward\\s+)?exclusions\\s+automatically" +
+            "|\\b" + totalTaExcl + "\\s+(?:TA|title\\/abstract)\\s+exclusions\\s+automated[- ]only" +
+            "|\\(" + totalTaExcl + "\\s+exclusions(?:\\s+automated[- ]only)?\\s+by\\s+design\\)" +
+            "|\\(" + totalTaExcl + "\\s+exclusions\\)\\s+was\\s+automated[- ]only",
+            "i"
+          );
+          var attrTargets = [
+            { label: "manuscript", val: txt },
+            { label: "checklist", val: chkTxt },
+            { label: "disclosureTemplate", val: String(sProv.singleReviewerDisclosureTemplate || "") },
+            { label: "bulkRecordTimestampsOmittedReason", val: omitReason },
+            { label: "reviewersRole", val: revs.map(function (rx) { return String((rx && rx.role) || ""); }).join(" | ") }
+          ];
+          for (var ati = 0; ati < attrTargets.length; ati++) {
+            var tgt = attrTargets[ati];
+            if (!tgt.val) continue;
+            if (staleTotalRx.test(tgt.val)) {
+              problems.push(tgt.label + " attributes all " + totalTaExcl + " TA exclusions as automated-only instead of " + autoTaOnly + " automated-only + " + clinTaExcl + " clinician-resolved");
+            }
+          }
+          if (txt && !new RegExp("\\b" + autoTaOnly + "\\b").test(txt)) {
+            problems.push("manuscript omits exact recomputed automated-only TA count (" + autoTaOnly + ")");
+          }
+          if (chkTxt && !new RegExp("\\b" + autoTaOnly + "\\b").test(chkTxt)) {
+            problems.push("checklist omits exact recomputed automated-only TA count (" + autoTaOnly + ")");
+          }
+        }
+      }
     }
     if (iProv && iProv.checklistVerification && Array.isArray(iProv.checklistVerification.items) && Array.isArray(o.pdfPages) && o.pdfPages.length) {
       var pgErrs = checkChecklistPageRefs(iProv.checklistVerification.items, o.pdfPages);
@@ -1255,6 +1331,71 @@
         code: "green_cross_artefact_mismatch",
         problems: problems,
         message: "GREEN cross-artefact mismatch: " + problems.join("; ") + "."
+      });
+    }
+    return issues;
+  }
+
+  function checkExportedFolderCompleteness(opts) {
+    var issues = [];
+    var o = opts && typeof opts === "object" ? opts : {};
+    var presentMap = (o.presentFileHashes && typeof o.presentFileHashes === "object") ? o.presentFileHashes : {};
+    var subFiles = Array.isArray(o.submissionFiles) ? o.submissionFiles : [];
+    var subSet = {};
+    var missingOrBad = [];
+    for (var si = 0; si < subFiles.length; si++) {
+      var sf = String(subFiles[si] || "");
+      if (!sf) continue;
+      subSet[sf] = true;
+      if (!presentMap[sf]) {
+        missingOrBad.push(sf + " (listed in submissionFiles but missing in folder)");
+      }
+    }
+    var fields = Array.isArray(o.intakeFields) ? o.intakeFields : [];
+    for (var fi = 0; fi < fields.length; fi++) {
+      var f = fields[fi];
+      if (!f || !f.fileName) continue;
+      var fn = String(f.fileName);
+      if (!presentMap[fn]) {
+        missingOrBad.push(fn + " (claimed in intake provenance field '" + String(f.field || "") + "' but absent in folder)");
+      } else if (f.fileSha256 && String(presentMap[fn]) !== String(f.fileSha256)) {
+        missingOrBad.push(fn + " (SHA-256 mismatch vs intake provenance)");
+      }
+      if (subFiles.length && !subSet[fn]) {
+        missingOrBad.push(fn + " (present in intake provenance but omitted from submissionFiles)");
+      }
+    }
+    var claimTxt = String(o.coverLetterText || "") + "\n" + String(o.manuscriptText || "");
+    if (/ethics\s+(?:approval|exemption|waiver)\s+(?:confirmed|approved)|approved\s+under\s+IEC/i.test(claimTxt)) {
+      var hasEthicsFile = false;
+      for (var pKey in presentMap) {
+        if (Object.prototype.hasOwnProperty.call(presentMap, pKey) && /(?:iec|ethics|waiver)[^/]*\.pdf$/i.test(pKey) && (!subFiles.length || subSet[pKey])) {
+          hasEthicsFile = true;
+          break;
+        }
+      }
+      if (!hasEthicsFile) {
+        missingOrBad.push("ethics/IEC waiver PDF (confirmed in cover letter/manuscript but missing from exported folder or submissionFiles)");
+      }
+    }
+    if (/written\s+informed\s+consent\s+confirmed/i.test(claimTxt) && !/consent\s*:\s*not\s+applicable/i.test(claimTxt)) {
+      var hasConsentFile = false;
+      for (var cKey in presentMap) {
+        if (Object.prototype.hasOwnProperty.call(presentMap, cKey) && /consent[^/]*\.pdf$/i.test(cKey) && (!subFiles.length || subSet[cKey])) {
+          hasConsentFile = true;
+          break;
+        }
+      }
+      if (!hasConsentFile) {
+        missingOrBad.push("written consent PDF (confirmed in cover letter but missing from exported folder or submissionFiles)");
+      }
+    }
+    if (missingOrBad.length) {
+      issues.push({
+        severity: "P0",
+        code: "exported_folder_incomplete",
+        missingOrMismatched: missingOrBad,
+        message: "Exported submission folder is incomplete or inconsistent with intake/cover claims: " + missingOrBad.join("; ") + "."
       });
     }
     return issues;
@@ -2748,26 +2889,26 @@
       fixture_screening_in_green: {
         what: "Automated/fixture screening triage cannot be exported as a GREEN journal submission.",
         why: "Presenting pre-filtered fixture triage decisions as completed clinician work risks accidental publication misconduct.",
-        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged full-text and borderline-discrepancy records with live session progress (359 straightforward title/abstract exclusions are automated-only by design under PRISMA 2020 Item 8), then copy the PRISMA 2020 Item 8 disclosure.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (TA exclusions automated-only by design).",
+        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) with live progress; 357 straightforward TA exclusions remain automated-only by design (359 total TA exclusions), with adjudicator attribution scoped strictly to the 5 disagreement rows.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (357 automated-only + 2 clinician-resolved = 359 TA exclusions).",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Title/abstract filtering assigned 359 exclusions automatically by design under PRISMA 2020 Item 8; all 21 flagged full-text candidates and borderline discrepancies were confirmed or overridden individually via single-reviewer wizard evaluation."
+        ex: "Automated pre-filtering assigned 357 TA exclusions by design under PRISMA 2020 Item 8; the clinician resolved 2 borderline TA exclusions and evaluated all 19 full-text candidates (21 total clinician decisions; 5 disagreements adjudicated)."
       },
       batch_timestamp_events: {
         what: "Screening wizard events share identical or sub-second batch timestamps rather than plausible human review times.",
         why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening of the 21 flagged decisions.",
-        next: "Review and adjudicate the 21 flagged full-text candidates and discrepancies one by one inside the Step 3 Screening Wizard (359 TA exclusions remain automated-only by design under PRISMA 2020 Item 8).",
+        next: "Review and adjudicate the 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) one by one inside the Step 3 Screening Wizard (357 TA exclusions remain automated-only by design; adjudicator_id applies strictly to the 5 disagreements).",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume 21-Record Individual Confirmation Queue.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Under automated-only TA design (PRISMA 2020 Item 8), each of the 21 flagged full-text and borderline discrepancy decisions was individually confirmed or overridden in the interactive screening queue."
+        ex: "While 357 TA exclusions were automated-only by design, each of the 21 flagged decisions received an individual session timestamp with adjudicator attribution scoped to the 5 disagreements."
       },
       relabel_fixture_as_real: {
         what: "Screening provenance claims real clinician screening without verifiable authenticated human wizard events.",
         why: "Relabelling automated or same-run fixture decisions as verified human screening creates fabricated audit trails.",
-        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged full-text and borderline-discrepancy decisions (TA exclusions remain automated-only by design under PRISMA 2020 Item 8), or keep the package in RED preview mode.",
+        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged decisions (19 full-text + 2 TA discrepancies; 357 TA exclusions remain automated-only by design), or keep the package in RED preview mode.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated 21-Record Screening Session.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "While 359 title/abstract exclusions were automated-only by design under PRISMA 2020 Item 8, all 21 flagged full-text and borderline-discrepancy decisions were confirmed during an authenticated single-reviewer session."
+        ex: "Automated pre-filtering completed 357 TA exclusions by design while 21 clinician decisions (19 full-text + 2 TA; 5 disagreements adjudicated) carry verified session timestamps."
       },
       missing_red_preview_banner: {
         what: "A RED / submission-blocked preview file (" + String(it.docType || "manuscript") + ") is missing its visible first-page 'PREVIEW - SUBMISSION BLOCKED' warning banner.",
@@ -2784,24 +2925,32 @@
       screening_scope_mismatch: {
         what: "Manuscript text, provenance policy (taExclusionPolicy), and guided recovery disagree on whether title/abstract exclusions are automated-only by design or pending human confirmation.",
         why: "Contradicting screening scope between methods/abstract and wizard guidance confuses authors and desk-rejects PRISMA 2020 Item 8 reporting.",
-        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that the 359 TA exclusions are automated-only by design under PRISMA 2020 Item 8 while the 21 flagged full-text/borderline decisions require individual clinician confirmation.",
+        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that 357 TA exclusions are automated-only by design + 2 clinician-resolved TA exclusions (359 total TA) alongside 19 full-text decisions (21 clinician decisions total).",
         help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
-        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter + 21-Record Clinician Queue Disclosure",
-        ex: "Title/abstract filtering (359 exclusions) was automated-only by design under PRISMA 2020 Item 8; individual clinician confirmation covered all 21 flagged full-text and borderline-discrepancy records."
+        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter (357 Auto + 2 Clinician = 359 TA) Disclosure",
+        ex: "Automated pre-filtering completed 357 TA exclusions by design; 2 borderline TA exclusions and 19 full-text candidates were confirmed individually by the clinician (359 TA total)."
       },
       screening_csv_event_binding_mismatch: {
-        what: "Exported screening decisions CSV rows do not bind the authenticated clinician wizard event timestamps, reviewer ID, or scoped adjudicator IDs.",
-        why: "Submitting a screening supplement with blank timestamps on confirmed rows, 'Pending' reviewer IDs, or adjudicator tags on automated TA rows contradicts the manuscript.",
-        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed full-text/conflict rows carry exact event timestamps and authenticated reviewer/adjudicator IDs while the 359 automated TA rows list the automated pre-filter with blank human timestamps.",
+        what: "Exported screening decisions CSV rows do not bind authenticated clinician wizard event timestamps, reviewer ID, scoped adjudicator IDs (5 disagreement rows only), or single-reviewer wording.",
+        why: "Stamping adjudicator_id on non-disagreement rows, using 'Unanimous'/'Consensus' wording without a second human co-screener, or leaving event timestamps blank contradicts the manuscript.",
+        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed rows bind individual event timestamps, adjudicator_id appears only on the 5 disagreement rows, resolution notes reflect single-reviewer confirmation (not Consensus/Unanimous), and 357 automated TA rows carry automated pre-filter attribution with blank human timestamps.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Re-export Event-Bound Screening CSV Log.",
         tpl: "PRISMA 2020 Event-Bound Screening Decision Log Template",
-        ex: "All 21 full-text and borderline discrepancy rows record individual clinician ISO-8601 timestamps and adjudicator ID; the 359 automated TA rows retain blank human timestamps and pre-filter attribution."
+        ex: "21 clinician rows bind individual timestamps (adjudicator_id on the 5 disagreement rows only); 357 automated TA rows carry blank human timestamps and empty adjudicator_id."
       },
       green_cross_artefact_mismatch: {
-        what: "A GREEN submission package retains stale fixture/RED/Pending phrasing or outdated page numbers across manuscript, provenance, or checklist verification (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
-        why: "Cross-artefact contradictions between the rendered PDF, provenance metadata, and checklist page anchors trigger editorial rejection.",
-        next: "Re-render the GREEN submission package from post-screening state so manuscript text, provenance reviewers/descriptions, and checklist page anchors all derive cleanly from the final rendered PDF.",
-        help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Page Anchors."
+        what: "A GREEN submission package retains stale fixture/RED/Pending copy, misstates the 357/2/359 TA attribution counts, or carries outdated checklist page numbers (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
+        why: "Cross-artefact contradictions between the rendered PDF, provenance attribution counts, and checklist page anchors cause editorial rejection.",
+        next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact 357 automated-only + 2 clinician TA counts and actual rendered PDF page numbers.",
+        help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Counts."
+      },
+      exported_folder_incomplete: {
+        what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
+        why: "A cover letter or intake provenance claiming an uploaded IRB waiver, IEC certificate, or consent PDF without including that hash-verified file in the submission folder leaves the journal with unsubstantiated claims.",
+        next: "Attach your institutional IRB waiver / IEC approval PDF now, or click 'Create Guided IRB Exemption / Waiver Letter' using ResearchMD's pre-filled template, then re-export so it is packaged and listed in submissionFiles with matching SHA-256.",
+        help: "Open ResearchMD -> Ethics & Package -> Attach or Guided-Create Waiver/IEC PDF.",
+        tpl: "Pre-Filled Institutional Ethics / IRB Exemption Request & Waiver Attestation",
+        ex: "Secondary synthesis of aggregate published trial summary data for '" + String(titleTxt || "Systematic Review") + "' qualifies for IRB exemption / waiver; attach signed institutional waiver PDF before final upload."
       }
     };
 
@@ -2993,6 +3142,7 @@
     checkScreeningScopeConsistency: checkScreeningScopeConsistency,
     checkScreeningCsvEventBinding: checkScreeningCsvEventBinding,
     checkGreenCrossArtefactConsistency: checkGreenCrossArtefactConsistency,
+    checkExportedFolderCompleteness: checkExportedFolderCompleteness,
     checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,

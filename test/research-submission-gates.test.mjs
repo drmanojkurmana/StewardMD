@@ -1179,12 +1179,12 @@ test("v25 gates: checkScreeningCsvEventBinding, checkGreenCrossArtefactConsisten
     ]
   };
   const csvBound = [
-    { record_id: "R1", consensus_stage: "included", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t1, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
-    { record_id: "R2", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t2, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
-    { record_id: "R3", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t3, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
-    { record_id: "R4", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t4, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
-    { record_id: "R5", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t5, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
-    { record_id: "R6", consensus_stage: "excluded_title_abstract", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
+    { record_id: "R1", consensus_stage: "included", disagreement: "yes", resolution_note: "Single-reviewer clinician confirmation overriding pre-filter", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t1, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R2", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t2, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t3, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R4", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t4, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R5", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t5, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R6", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
   ];
   assert.equal(gates.checkScreeningCsvEventBinding(csvBound, provGood, execAt).length, 0);
 
@@ -1217,4 +1217,78 @@ test("v25 gates: checkScreeningCsvEventBinding, checkGreenCrossArtefactConsisten
     assert.equal(g.walkthroughVideo, null);
     assert.ok(g.plainEnglishWhat && g.exactNextStep);
   }
+});
+
+test("v26 gates: 357/2/359 TA attribution recomputation, adjudicator scoping, consensus ban & exported_folder_incomplete", () => {
+  const execAt = "2026-12-17T06:57:00Z";
+  const baseTime = Date.parse("2026-12-17T07:05:00Z");
+  const gapsSec = [0, 21, 49, 73, 108, 134, 169];
+  const recs = [
+    { record_id: "FT1", consensus_stage: "included", disagreement: "no", resolution_note: "Single-reviewer clinician confirmation", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[0] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "FT2", consensus_stage: "fulltext_excluded", disagreement: "yes", resolution_note: "Single-reviewer adjudication overriding automated pre-filter", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[1] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "TA1", consensus_stage: "excluded_title_abstract", disagreement: "yes", resolution_note: "Single-reviewer confirmation at abstract triage", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[2] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "TA2", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "TA3", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
+  ];
+  const prov = {
+    isFixtureScreening: false,
+    authenticatedSessionId: "qa_sim_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    reviewers: [
+      { id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", role: "Authenticated Single Clinician Reviewer" },
+      { id: "R2:Automated_TA_Prefilter_RuleEngine", role: "Automated Pre-Filter (2 TA exclusions automated-only by design)" }
+    ],
+    bulkRecordTimestampsOmittedReason: "The 2 automated-only TA exclusions keep blank timestamps; 1 clinician TA + 2 FT events are bound.",
+    singleReviewerDisclosureTemplate: "Automated-only TA filter handled 2 exclusions; clinician resolved 1 TA + 2 FT.",
+    clinicianWizardEvents: recs.slice(0, 3).map((r) => ({ record_id: r.record_id, timestamp: r.reviewer1_timestamp }))
+  };
+  assert.equal(gates.checkScreeningCsvEventBinding(recs, prov, execAt).length, 0);
+
+  // Adjudicator stamped on non-disagreement row -> RED
+  const badAdjRecs = recs.map((r, i) => i === 0 ? Object.assign({}, r, { adjudicator_id: "Adj:Dr_Ananya_Subramanian" }) : r);
+  assert.ok(gates.checkScreeningCsvEventBinding(badAdjRecs, prov, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  // Consensus/Unanimous wording in single-reviewer mode -> RED
+  const badWordRecs = recs.map((r, i) => i === 0 ? Object.assign({}, r, { resolution_note: "Unanimous consensus full-text inclusion" }) : r);
+  assert.ok(gates.checkScreeningCsvEventBinding(badWordRecs, prov, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  // Attribution mismatch: total TA=3, clinician TA=1, automated-only=2, but manuscript claims 3 TA exclusions automated-only -> RED
+  assert.ok(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "3 title/abstract exclusions were filtered automatically by design (3 total).",
+    checklistText: "automated-only TA filter (3 exclusions by design)",
+    screeningRecords: recs,
+    screeningProvenance: prov,
+    isGreen: true
+  }).some((e) => e.code === "green_cross_artefact_mismatch"));
+
+  // Reconciled 2 auto + 1 clinician = 3 total -> GREEN
+  assert.equal(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "2 title/abstract exclusions were automated-only by design and 1 was resolved by the clinician (3 total TA exclusions).",
+    checklistText: "2 automated-only TA exclusions + 1 clinician TA resolution (3 TA total)",
+    screeningRecords: recs,
+    screeningProvenance: prov,
+    isGreen: true
+  }).length, 0);
+
+  // Package completeness: missing sr-iec-waiver-letter.pdf -> RED; present + hashed + listed -> GREEN
+  assert.ok(gates.checkExportedFolderCompleteness({
+    presentFileHashes: { "sr.pdf": "h1", "sr-cover-letter.pdf": "h2" },
+    submissionFiles: ["sr.pdf", "sr-cover-letter.pdf"],
+    intakeFields: [{ field: "iecApprovalDocument", fileName: "sr-iec-waiver-letter.pdf", fileSha256: "h_waiver" }],
+    coverLetterText: "Ethics Approval: Institutional Ethics Exemption / Waiver Confirmed",
+    manuscriptText: "IRB exemption confirmed."
+  }).some((e) => e.code === "exported_folder_incomplete"));
+
+  assert.equal(gates.checkExportedFolderCompleteness({
+    presentFileHashes: { "sr.pdf": "h1", "sr-cover-letter.pdf": "h2", "sr-iec-waiver-letter.pdf": "h_waiver" },
+    submissionFiles: ["sr.pdf", "sr-cover-letter.pdf", "sr-iec-waiver-letter.pdf"],
+    intakeFields: [{ field: "iecApprovalDocument", fileName: "sr-iec-waiver-letter.pdf", fileSha256: "h_waiver" }],
+    coverLetterText: "Ethics Approval: Institutional Ethics Exemption / Waiver Confirmed",
+    manuscriptText: "IRB exemption confirmed."
+  }).length, 0);
+
+  const wfGuide = gates.buildGuidedRecovery({ code: "exported_folder_incomplete", message: "missing waiver", missingOrMismatched: ["sr-iec-waiver-letter.pdf"] }, { studyType: "sr", title: "BCG Systematic Review" });
+  assert.equal(wfGuide.walkthroughVideo, null);
+  assert.ok(wfGuide.templateName && wfGuide.exampleText && wfGuide.exactNextStep);
 });
