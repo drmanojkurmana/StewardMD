@@ -115,7 +115,7 @@
       try { location.href = "mailto:hello@maiknowledge.com?subject=StewardMD%20feedback"; } catch (e) {}
     },
     ack: function () { if (window.openAbout) openAbout(); else if (window.SB && SB.modal) SB.modal("aboutModal"); else if (window.openAck) openAck(); else toast("Acknowledgements loading…"); },
-    offlinedb: function () { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) SMD_OFFLINEDB.open(); else toast("Offline drug database — available in the app"); },
+    offlinedb: function () { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) SMD_OFFLINEDB.open(); else toast("Offline drug database: available in the app"); },
     experimental: function () { closeSB(); setTimeout(openExperimentalPage, 60); },
     notifications: function () {
       var b = document.getElementById("v3BellBtn"); if (b) return b.click();

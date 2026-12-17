@@ -187,7 +187,7 @@
 
   function linkGoogle() {
     var a = auth(); var u = a && a.currentUser;
-    if (!u || !u.linkWithPopup) { err("Sign-in is still loading — try again in a moment."); return; }
+    if (!u || !u.linkWithPopup) { err("Sign-in is still loading: try again in a moment."); return; }
     err(""); busy(true);
     var provider = new window.firebase.auth.GoogleAuthProvider();
     u.linkWithPopup(provider).then(function (result) {

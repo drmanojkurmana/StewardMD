@@ -171,12 +171,12 @@
     var pill = isAi ? '<span class="ie-pill pro">Pro</span>' : '<span class="ie-pill free">Free</span>';
     var recPill = rec ? '<span class="ie-pill rec">Recommended</span>' : "";
     var desc = isAi
-      ? "Secure cloud AI — the most accurate reading of any clinical image (labs, ABG, medication lists, monitor & ventilator screens). The image is sent for processing."
+      ? "Secure cloud AI: the most accurate reading of any clinical image (labs, ABG, medication lists, monitor & ventilator screens). The image is sent for processing."
       : isLocal
       ? "Your offline alternative to AI Vision. The downloaded model reads the image on this phone. Nothing is sent anywhere and no AI tokens are used. It understands what it is looking at rather than only extracting text, but it is a small model, slower than the cloud, and can be wrong, so check it against the original."
       : isHybrid
-      ? "Reads the image privately on this device, then double-checks any uncertain value against " + (aiAvailable() && online() && getConsent() ? "AI Vision" : "the on-device model") + " — a value only fills in when both agree. The safest option, and free when the on-device model does the checking."
-      : "Runs privately on this device (Apple Vision / ML Kit) — the image never leaves it, but it can be less accurate, especially for screens, handwriting or complex layouts.";
+      ? "Reads the image privately on this device, then double-checks any uncertain value against " + (aiAvailable() && online() && getConsent() ? "AI Vision" : "the on-device model") + ": a value only fills in when both agree. The safest option, and free when the on-device model does the checking."
+      : "Runs privately on this device (Apple Vision / ML Kit): the image never leaves it, but it can be less accurate, especially for screens, handwriting or complex layouts.";
     return '<button type="button" class="ie-lrow' + (selected ? " sel" : "") + '" data-engine="' + engine + '" role="radio" aria-checked="' + selected + '">' +
       '<span class="ie-lmain"><span class="ie-lt">' + esc(title) + " " + pill + recPill + "</span>" +
       '<span class="ie-ls">' + esc(desc) + '</span></span><span class="ie-check" aria-hidden="true">✓</span></button>';
@@ -193,7 +193,7 @@
       function body() {
         var rec = recommendFor(kind);
         var helper = (rec === "device" && hybridReady())
-          ? "Hybrid is recommended: this device reads the image, then double-checks any uncertain value before filling it in — a value only fills when both readers agree. The safest choice, and free when the on-device model does the checking."
+          ? "Hybrid is recommended: this device reads the image, then double-checks any uncertain value before filling it in; a value only fills when both readers agree. The safest choice, and free when the on-device model does the checking."
           : rec === "ai"
           ? "AI Vision is recommended for the most accurate reading. Your image is sent securely for processing; on-device OCR stays private but can be less accurate."
           : rec === "local"
@@ -648,7 +648,7 @@
     var o = overlay(
       '<div class="ie-h">Privacy &amp; processing</div>' +
       '<div class="ie-sub"><b>Private Device OCR</b> reads the image entirely on your device (Apple Vision / ML Kit). The image and its text never leave the device.<br><br>' +
-      '<b>AI Vision</b> sends the original clinical image to StewardMD’s secure AI processing service so it can interpret screen layouts. The image may contain patient information — only use it where your institution’s privacy policy permits.</div>' +
+      '<b>AI Vision</b> sends the original clinical image to StewardMD’s secure AI processing service so it can interpret screen layouts. The image may contain patient information: only use it where your institution’s privacy policy permits.</div>' +
       '<div class="ie-sub">AI Vision consent: <b>' + (consented ? "granted" : "not granted") + "</b>.</div>" +
       '<div class="ie-row" style="flex-direction:column">' +
       (consented ? '<button class="ie-btn sec" id="ieRevoke">Revoke AI Vision consent</button>' : "") +
