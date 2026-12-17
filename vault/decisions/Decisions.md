@@ -13210,3 +13210,19 @@ only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choic
 work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
 SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
 Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.
+
+## 2026-12-17 - Every screen locked to fit the glass (screen-fit.js)
+Owner (RadioAnatome, CT brain, "only sometimes"): after full screen the app came back with white bands top and bottom,
+"like when we minimise and maximise window", and "make sure the app always locked in fit to screen" for every module.
+Not reproduced here (no device, no headless browser in the cloud session), so the fix covers every mechanism that leaves
+a body-level full-screen layer smaller than the glass, in one shared file instead of per module:
+- In the app (Capacitor native), Element.requestFullscreen only reports success and fires fullscreenchange. Android's
+  BridgeWebChromeClient cancels the custom view at once and iOS shows its own banner; both leave the page mis-sized
+  (the same reason kardia-unbrand.js and surgx-screens.js already emulate it). Video players keep their own button.
+- html and body get overscroll-behavior: none (no rubber band or stretch of the whole page; inner scrollers unchanged).
+- After resize, rotation, full screen change, return from background, page show, and on a tap (at most every 1.5 s):
+  a fixed inset:0 body child that is smaller than the glass (measured against a hidden fixed probe, so the app zoom
+  cannot fake a gap) gets leftover inline transform / scale / translate / clip-path and finished fill-forwards
+  animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
+  is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
+Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
