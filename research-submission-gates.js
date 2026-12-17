@@ -3138,6 +3138,14 @@
         tpl: "SR Screening Product-Limit Disclosure (PRISMA 2020 Item 8 Automation Cap)",
         ex: "Automated pre-filtering excluded straightforward records with PRISMA Item 8 disclosure; because those records did not undergo dual independent human review in an authenticated session, SR export stays capped at RED."
       },
+      automated_load_test_cannot_lift_sr_red_cap: {
+        what: "An automated UI load test or QA-simulated screening run exercised dual-human buttons without real authenticated clinician reviewers.",
+        why: "Load tests prove mobile 390px performance and state persistence, not real dual human review; using simulated counts to lift the SR RED cap would ship unreviewed exclusions.",
+        next: "Keep SR export capped RED (liftsSrRedCap=false) on automated load tests and record independent dual human screening only inside authenticated real clinician sessions.",
+        help: "Open ResearchMD -> Pilot Session Onboarding -> Sign in as two authenticated reviewers + third adjudicator.",
+        tpl: "Automated UX Load Test Cap Notice",
+        ex: "Simulated 370/370 UX load test verified; genuine dual human count remains 0 and SR export stays RED."
+      },
       exported_folder_incomplete: {
         what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
         why: "A cover letter or intake provenance claiming an uploaded IRB waiver, IEC certificate, or consent PDF without including that hash-verified file in the submission folder leaves the journal with unsubstantiated claims.",
@@ -4226,7 +4234,28 @@
       }
     }
     var provMode = String(prov.provenanceMode || "");
-    var isQaOrUnauth = Boolean(prov.isFixtureScreening === true || prov.isScriptedQaRun === true || /QA_SIMULATED/i.test(provMode) || !String(prov.authenticatedSessionId || "").trim());
+    var isQaOrLoadOrUnauth = Boolean(
+      prov.isAutomatedLoadTestProof === true ||
+      prov.isFixtureScreening === true ||
+      prov.isScriptedQaRun === true ||
+      /QA_SIMULATED/i.test(provMode) ||
+      !String(prov.authenticatedSessionId || "").trim()
+    );
+    if (isQaOrLoadOrUnauth) {
+      issues.push({
+        severity: "P0",
+        code: "automated_load_test_cannot_lift_sr_red_cap",
+        automationOnlyTaCount: automationOnlyTaCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: true,
+        isAutomatedLoadTestProof: Boolean(prov.isAutomatedLoadTestProof),
+        productLimitCappedRed: true,
+        liftsSrRedCap: false,
+        message: "Screening provenance is an automated load test, QA-simulated run, or unauthenticated session; SR export stays capped RED (liftsSrRedCap=false)."
+      });
+    }
+    var isQaOrUnauth = isQaOrLoadOrUnauth;
     if (automationOnlyTaCount > 0) {
       issues.push({
         severity: "P0",

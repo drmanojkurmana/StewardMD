@@ -619,7 +619,8 @@
       st.localAdjudicatorName = String(o.adjudicatorName || "").trim();
       st.localAdjudicatorEmail = String(o.adjudicatorEmail || "").trim();
       st.localScreeningMode = String(o.screeningMode || (st.localReviewer2Name ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter")).trim();
-      st.localIsScriptedQa = Boolean(o.isScriptedQaRun || G.__RMD_QA_E2E_MODE);
+      st.localIsAutomatedLoadTest = Boolean(o.isAutomatedLoadTestProof);
+      st.localIsScriptedQa = Boolean(o.isScriptedQaRun || st.localIsAutomatedLoadTest || G.__RMD_QA_E2E_MODE);
       st.localIncludeAllDual = Boolean(o.includeAllRecordsForDualScreening);
       st.localProvenanceMode = String(o.provenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"));
       st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
@@ -888,33 +889,46 @@
           { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
           { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
         ];
+    var isAutoLoadTest = !!st.localIsAutomatedLoadTest;
+    var isQaOrLoadTest = Boolean(isQaRun || isAutoLoadTest);
     var srProductLimitObj = {
-      cappedRed: Boolean(taCount > 0 || isQaRun),
+      cappedRed: Boolean(taCount > 0 || isQaOrLoadTest),
+      liftsSrRedCap: Boolean(!isQaOrLoadTest && taCount === 0 && st.localRecords.length > 0 && dualHumanCompletedCount === st.localRecords.length),
       automationOnlyGreenClaimAllowed: false,
       totalScreened: st.localRecords.length,
-      automationOnlyTaCount: taCount,
-      dualHumanCompletedCount: dualHumanCompletedCount,
+      automationOnlyTaCount: isQaOrLoadTest ? st.localRecords.length : taCount,
+      dualHumanCompletedCount: isQaOrLoadTest ? 0 : dualHumanCompletedCount,
+      genuineDualHumanCompletedCount: isQaOrLoadTest ? 0 : dualHumanCompletedCount,
+      simulatedDualHumanCompletedCount: isQaOrLoadTest ? dualHumanCompletedCount : 0,
+      simulatedAutomationOnlyTaCount: isQaOrLoadTest ? taCount : 0,
       isQaSimulated: isQaRun,
-      disclosure: "PRISMA 2020 Item 8 disclosure does not make automated-only title/abstract exclusion equivalent to independent dual human screening; SR export stays capped at RED unless all screened records complete independent dual human screening in an authenticated session with a distinct third adjudicator for disagreements."
+      isAutomatedLoadTestProof: isAutoLoadTest,
+      capReason: isAutoLoadTest ? "automated_load_test_cannot_lift_sr_red_cap" : (isQaRun ? "qa_simulated_cannot_lift_sr_red_cap" : (taCount > 0 ? "automation_only_ta_exclusion_blocks_green" : "")),
+      disclosure: "PRISMA 2020 Item 8 disclosure does not make automated-only title/abstract exclusion or automated UI load testing equivalent to independent dual human screening; SR export stays capped at RED unless all screened records complete independent dual human screening in an authenticated session with a distinct third adjudicator for disagreements."
     };
     var prov = {
-      isFixtureScreening: isQaRun ? true : false,
+      isFixtureScreening: isQaOrLoadTest ? true : false,
       isScriptedQaRun: isQaRun,
-      provenanceMode: st.localProvenanceMode || (isQaRun ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
+      isAutomatedLoadTestProof: isAutoLoadTest,
+      provenanceMode: st.localProvenanceMode || (isQaOrLoadTest ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
       screeningModeUsed: hasDualHuman ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter",
       taExclusionPolicy: "automated_only_by_design_prisma_item_8",
-      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaRun ? "exercised in QA" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
+      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaOrLoadTest ? "exercised in QA/load test" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
       adjudicatorIdentity: adjLabelSnap,
       adjudicatorEmail: distinctAdj ? (st.localAdjudicatorEmail || "") : "",
       distinctAdjudicatorUsed: distinctAdj,
-      automationOnlyTaCount: taCount,
-      dualHumanCompletedCount: dualHumanCompletedCount,
+      automationOnlyTaCount: srProductLimitObj.automationOnlyTaCount,
+      dualHumanCompletedCount: srProductLimitObj.dualHumanCompletedCount,
+      genuineDualHumanCompletedCount: srProductLimitObj.genuineDualHumanCompletedCount,
+      simulatedDualHumanCompletedCount: srProductLimitObj.simulatedDualHumanCompletedCount,
+      simulatedAutomationOnlyTaCount: srProductLimitObj.simulatedAutomationOnlyTaCount,
+      liftsSrRedCap: srProductLimitObj.liftsSrRedCap,
       totalScreenedCount: st.localRecords.length,
       srProductLimitCappedRed: srProductLimitObj.cappedRed,
       srScreeningProductLimit: srProductLimitObj,
-      authenticatedSessionId: isQaRun ? "" : st.localSessionId,
-      qaSimulatedSessionId: isQaRun ? st.localSessionId : "",
-      authenticatedUser: isQaRun ? "" : st.localReviewerName,
+      authenticatedSessionId: isQaOrLoadTest ? "" : st.localSessionId,
+      qaSimulatedSessionId: isQaOrLoadTest ? st.localSessionId : "",
+      authenticatedUser: isQaOrLoadTest ? "" : st.localReviewerName,
       reviewers: reviewersArr,
       clinicianWizardEvents: st.localEvents.slice()
     };

@@ -2594,13 +2594,26 @@
     };
   }
 
+  function isSyntheticPilotIdentity(user, email, sessId) {
+    var u = String(user || "").trim();
+    var em = String(email || "").trim();
+    var s = String(sessId || "").trim();
+    if (/qa_sim|fixture|demo|contract[_-]?test/i.test(s)) return true;
+    if (/qa_sim|fixture|demo|contract\s*test/i.test(u)) return true;
+    if (/@example\.(edu|com|org)$/i.test(em)) return true;
+    return false;
+  }
+
   function startRealPilotSession(opts) {
     var o = opts || {};
     var authSess = String(o.authenticatedSessionId || "").trim();
     var authUser = String(o.authenticatedUser || "").trim();
     var authEmail = String(o.authenticatedEmail || "").trim();
-    var isQa = Boolean(o.isScriptedQaRun || /qa_sim|fixture|demo/i.test(authSess) || /qa_sim|fixture|demo/i.test(authUser));
-    var isFixture = !(authSess.length > 0 && authUser.length > 0 && !isQa);
+    var provModeIn = String(o.provenanceMode || "").trim();
+    var isUnitProof = Boolean(o.isUnitProof || o.isAutomatedHarnessProof);
+    var isSynthetic = isSyntheticPilotIdentity(authUser, authEmail, authSess);
+    var isQa = Boolean(o.isScriptedQaRun || isUnitProof || isSynthetic || /QA_SIMULATED/i.test(provModeIn));
+    var isFixture = Boolean(isQa || !(authSess.length > 0 && authUser.length > 0));
     var startedAt = String(o.startedAt || new Date().toISOString());
     var sessId = String(o.sessionId || ("rmd_pilot_" + getSha256([authSess || "anon", startedAt, String(o.routeKey || "")].join("|")).slice(0, 12)));
     return {
@@ -2613,6 +2626,9 @@
       authenticatedUser: isFixture ? "" : authUser,
       authenticatedEmail: authEmail,
       isFixture: isFixture,
+      isUnitProof: isUnitProof,
+      isSyntheticIdentity: isSynthetic,
+      provenanceMode: isFixture ? "QA_SIMULATED" : "AUTHENTICATED_CLINICIAN_SESSION",
       viewportWidthPx: Number(o.viewportWidthPx) || 390,
       startedAt: startedAt,
       steps: [],
@@ -2686,38 +2702,75 @@
     var sess = (session && typeof session === "object") ? session : {};
     var o = opts || {};
     var pkg = (boundPackage && typeof boundPackage === "object") ? boundPackage : null;
-    var derived = derivePilotPersonaOutcome(sess.steps || [], evalResult, Object.assign({}, o, { boundPackage: pkg }));
+    var resolvedPkgHash = String(
+      o.finalPackageSha256 ||
+      (pkg && (pkg.finalPackageSha256 || pkg.bundleSha256 || pkg.packageSha256)) ||
+      ""
+    ).trim();
+    var derived = derivePilotPersonaOutcome(sess.steps || [], evalResult, Object.assign({}, o, { boundPackage: pkg, finalPackageSha256: resolvedPkgHash }));
     var explicitRescuesCount = Array.isArray(sess.rescues) ? sess.rescues.length : 0;
     var totalRescues = Math.max(explicitRescuesCount, derived.rescuesRequired || 0);
-    var effectiveWouldPay = totalRescues > 0 ? false : derived.wouldPay;
-    var hasRealAuth = Boolean(!sess.isFixture && String(sess.authenticatedSessionId || "").trim() && String(sess.authenticatedUser || "").trim());
+    var hasValidPkgHash = /^[0-9a-f]{64}$/i.test(resolvedPkgHash);
+    var authSess = String(sess.authenticatedSessionId || "").trim();
+    var authUser = String(sess.authenticatedUser || "").trim();
+    var authEmail = String(sess.authenticatedEmail || "").trim();
+    var provMode = String(sess.provenanceMode || (sess.isFixture || sess.isUnitProof ? "QA_SIMULATED" : (authSess && authUser ? "AUTHENTICATED_CLINICIAN_SESSION" : "UNVERIFIED")));
+    var isSynthetic = Boolean(sess.isSyntheticIdentity || isSyntheticPilotIdentity(authUser, authEmail, authSess));
+    var isUnitOrFixture = Boolean(sess.isFixture || sess.isUnitProof || sess.isAutomatedHarnessProof || /QA_SIMULATED/i.test(provMode) || isSynthetic);
+
+    var rejectionReasons = [];
+    if (sess.isFixture === true) rejectionReasons.push("fixture_session_rejected");
+    if (sess.isUnitProof === true || sess.isAutomatedHarnessProof === true) rejectionReasons.push("unit_or_harness_proof_rejected");
+    if (/QA_SIMULATED/i.test(provMode)) rejectionReasons.push("qa_simulated_provenance_rejected");
+    if (isSynthetic) rejectionReasons.push("synthetic_or_test_identity_rejected");
+    if (!authSess || !authUser) rejectionReasons.push("missing_authenticated_clinician_session");
+    if (!hasValidPkgHash) rejectionReasons.push("missing_or_invalid_final_package_sha256");
+    if (totalRescues > 0) rejectionReasons.push("rescues_required_nonzero");
+    if (derived.readiness !== "GREEN" || derived.submissionBlocked !== false) rejectionReasons.push("derived_package_not_green");
+
+    var effectiveIsFixture = Boolean(sess.isFixture || isUnitOrFixture);
     var isGenuineUnaidedPass = Boolean(
-      hasRealAuth &&
+      rejectionReasons.length === 0 &&
+      !effectiveIsFixture &&
+      hasValidPkgHash &&
+      authSess &&
+      authUser &&
       totalRescues === 0 &&
       derived.readiness === "GREEN" &&
       derived.submissionBlocked === false &&
-      effectiveWouldPay === true
+      derived.wouldPay === true
     );
+    var forcedBlocked = Boolean(derived.submissionBlocked || !hasValidPkgHash || isUnitOrFixture || !isGenuineUnaidedPass && rejectionReasons.length > 0 && (isUnitOrFixture || !hasValidPkgHash));
+    var effectiveWouldPay = (totalRescues > 0 || forcedBlocked) ? false : derived.wouldPay;
     var finalOutcome = Object.assign({}, derived, {
       rescuesRequired: totalRescues,
       explicitRescuesCount: explicitRescuesCount,
+      finalPackageSha256: hasValidPkgHash ? resolvedPkgHash : "",
+      qaSimulatedPackageBlocked: Boolean(derived.qaSimulatedPackageBlocked || isUnitOrFixture),
+      readiness: forcedBlocked ? "RED" : derived.readiness,
+      submissionBlocked: forcedBlocked ? true : derived.submissionBlocked,
+      redCount: forcedBlocked ? Math.max(1, Number(derived.redCount) || 0) : derived.redCount,
       wouldPay: effectiveWouldPay
     });
     var canonicalBody = {
-      schemaVersion: "v50-real-pilot-bundle",
+      schemaVersion: "v51-real-pilot-bundle",
       sessionId: String(sess.sessionId || ""),
       inviteId: String(sess.inviteId || ""),
       personaRole: String(sess.personaRole || ""),
       routeKey: String(sess.routeKey || ""),
-      authenticatedSessionId: String(sess.authenticatedSessionId || ""),
-      authenticatedUser: String(sess.authenticatedUser || ""),
-      authenticatedEmail: String(sess.authenticatedEmail || ""),
-      isFixture: Boolean(sess.isFixture),
+      authenticatedSessionId: effectiveIsFixture ? "" : authSess,
+      authenticatedUser: effectiveIsFixture ? "" : authUser,
+      authenticatedEmail: authEmail,
+      isFixture: effectiveIsFixture,
+      isUnitProof: Boolean(sess.isUnitProof),
+      provenanceMode: isUnitOrFixture ? "QA_SIMULATED" : provMode,
+      finalPackageSha256: hasValidPkgHash ? resolvedPkgHash : "",
       stepsCount: Array.isArray(sess.steps) ? sess.steps.length : 0,
       rescues: Array.isArray(sess.rescues) ? sess.rescues.slice() : [],
       totalRescues: totalRescues,
       wouldPayRecord: sess.wouldPayRecord || null,
       derivedOutcome: finalOutcome,
+      rejectionReasons: rejectionReasons,
       isGenuineUnaidedPass: isGenuineUnaidedPass
     };
     var canonicalBundlePayload = JSON.stringify(canonicalBody);
@@ -2725,6 +2778,39 @@
       canonicalBundlePayload: canonicalBundlePayload,
       bundleSha256: getSha256(canonicalBundlePayload)
     });
+  }
+
+  function countGenuinePilotPasses(bundles) {
+    var list = Array.isArray(bundles) ? bundles : [];
+    var genuine = [];
+    var rejections = [];
+    for (var i = 0; i < list.length; i++) {
+      var b = (list[i] && typeof list[i] === "object") ? list[i] : {};
+      var reasons = [];
+      var out = (b.derivedOutcome && typeof b.derivedOutcome === "object") ? b.derivedOutcome : {};
+      var pkgHash = String(b.finalPackageSha256 || out.finalPackageSha256 || "").trim();
+      if (b.isFixture !== false) reasons.push("isFixture_not_false");
+      if (b.isUnitProof === true || b.isAutomatedHarnessProof === true) reasons.push("unit_proof_rejected");
+      if (/QA_SIMULATED/i.test(String(b.provenanceMode || ""))) reasons.push("qa_simulated_provenance");
+      if (isSyntheticPilotIdentity(b.authenticatedUser, b.authenticatedEmail, b.authenticatedSessionId)) reasons.push("synthetic_identity");
+      if (!String(b.authenticatedSessionId || "").trim() || !String(b.authenticatedUser || "").trim()) reasons.push("missing_authenticated_clinician");
+      if (!/^[0-9a-f]{64}$/i.test(pkgHash)) reasons.push("missing_or_invalid_final_package_sha256");
+      if ((Number(b.totalRescues) || 0) > 0 || (Number(out.rescuesRequired) || 0) > 0) reasons.push("rescues_nonzero");
+      if (String(out.readiness || "").toUpperCase() !== "GREEN" || out.submissionBlocked !== false) reasons.push("outcome_not_green_unblocked");
+      if (out.wouldPay !== true) reasons.push("would_pay_not_true");
+      if (b.isGenuineUnaidedPass !== true) reasons.push("bundle_flag_not_genuine");
+      if (reasons.length === 0) {
+        genuine.push(String(b.sessionId || ("bundle_" + i)));
+      } else {
+        rejections.push({ sessionId: String(b.sessionId || ("bundle_" + i)), reasons: reasons });
+      }
+    }
+    return {
+      genuinePasses: genuine.length,
+      rejectedCount: rejections.length,
+      verifiedSessionIds: genuine,
+      rejections: rejections
+    };
   }
 
   SMD.phase1 = {
@@ -2765,7 +2851,8 @@
     recordPilotStep: recordPilotStep,
     recordPilotRescue: recordPilotRescue,
     recordPilotWouldPay: recordPilotWouldPay,
-    finalizePilotSessionBundle: finalizePilotSessionBundle
+    finalizePilotSessionBundle: finalizePilotSessionBundle,
+    countGenuinePilotPasses: countGenuinePilotPasses
   };
 
   if (typeof module !== "undefined" && module.exports) {
