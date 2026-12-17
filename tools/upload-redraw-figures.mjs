@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Upload phone-sized redrawn textbook figures (WebP) to R2 (bucket stewardmd-offline,
+/* Upload phone-sized redrawn textbook figures (WebP or JPG) to R2 (bucket stewardmd-offline,
  * key prefix prep-bank/figs-redraw/), where functions/api/prep/bank/[[path]].js serves
- * them at /api/prep/bank/figs-redraw/<book>/<stem>.webp for signed-in users.
+ * them at /api/prep/bank/figs-redraw/<book>/<stem>.(webp|jpg) for signed-in users.
  *
  *   node tools/upload-redraw-figures.mjs                     # dry run: counts + sizes
  *   node tools/upload-redraw-figures.mjs --yes [--jobs 6]    # upload with wrangler
@@ -21,7 +21,7 @@ export const PREFIX = "prep-bank/figs-redraw/";
 export const DEFAULT_DIR = path.join(os.homedir(), "prep-data", "imgbank", "web");
 
 const BOOK_RE = /^[a-z0-9-]{2,40}$/;
-const FILE_RE = /^[a-z0-9_-]{2,80}\.webp$/;
+const FILE_RE = /^[a-z0-9_-]{2,80}\.(?:webp|jpg)$/;
 
 export function listFiles(dir = DEFAULT_DIR) {
   if (!fs.existsSync(dir)) throw new Error(`WebP directory not found: ${dir}`);
@@ -32,7 +32,7 @@ export function listFiles(dir = DEFAULT_DIR) {
     const book = bookEnt.name;
     const bookDir = path.join(dir, book);
     for (const fileEnt of fs.readdirSync(bookDir, { withFileTypes: true })) {
-      if (!fileEnt.isFile() || !/\.webp$/i.test(fileEnt.name)) continue;
+      if (!fileEnt.isFile() || !/\.(?:webp|jpg)$/i.test(fileEnt.name)) continue;
       const rel = `${book}/${fileEnt.name}`;
       if (!BOOK_RE.test(book) || !FILE_RE.test(fileEnt.name)) {
         bad.push(rel);
@@ -62,7 +62,7 @@ export function putArgs(f) {
     "--file",
     f.src,
     "--content-type",
-    "image/webp",
+    /\.jpg$/.test(f.key) ? "image/jpeg" : "image/webp",
     "--cache-control",
     "private, max-age=31536000",
     "--remote",

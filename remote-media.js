@@ -16,6 +16,11 @@
  *   - Code that draws its own picture (canvas Image, or a fetch of SVG text) calls SMD_REMOTE_MEDIA.resolve(path).
  *     That returns a blob URL when this loader is on, or the same path when it is off.
  * Kill switch: localStorage smd_remote_media = "0" leaves every picture and clip alone (they must then be in the app).
+ * Redrawn book figures have two files (owner 2026-12-17: not 1% of quality lost, and never slow): the exact copy
+ * figs-redraw/<book>-x/<name>.webp|jpg, about 1 MB, and a small first look figs-redraw/<book>/<name>.webp, about 80 KB.
+ * Screens only know the exact address. load() answers with the small file, and an <img> that shows it large is moved to
+ * the exact file as soon as that has arrived; a thumbnail stays small. Zoom screens that copy the address of a picture
+ * already on the page are covered by the same rule (claim sees every src change).
  * Clips use the same near-screen watch as pictures. preload stays none until then, so the WebView does not fetch them
  * up front. This loader does not set loading or fetchpriority; each screen keeps the size it already gave the clip.
  */
@@ -93,6 +98,12 @@
     if (!rel || !MEDIA_EXT.test(rel)) return null;
     for (var i = 0; i < BUNDLE_PREFIXES.length; i++) if (rel.indexOf(BUNDLE_PREFIXES[i]) === 0) return "app/" + rel;
     return null;
+  }
+
+  /* The small first look of an exact redrawn figure, or null. Pure: tested under node. */
+  function smallPath(p) {
+    var m = /^(figs-redraw\/[a-z0-9-]+)-x\/([a-z0-9_-]+)\.(?:webp|jpg)$/.exec(String(p || ""));
+    return m ? m[1] + "/" + m[2] + ".webp" : null;
   }
 
   function mediaKind(el) {
@@ -212,7 +223,7 @@
 
   if (!D || !D.documentElement) {
     if (typeof module !== "undefined" && module.exports) {
-      module.exports = { key: key, prefixes: BUNDLE_PREFIXES, resolve: resolve, applySwap: applySwap, mediaKind: mediaKind, mediaPath: mediaPath, isGatedPath: gatedTest };
+      module.exports = { key: key, prefixes: BUNDLE_PREFIXES, resolve: resolve, applySwap: applySwap, mediaKind: mediaKind, mediaPath: mediaPath, smallPath: smallPath, isGatedPath: gatedTest };
     }
     return;
   }
@@ -236,8 +247,12 @@
 
   /* ---------- cache + fetch, one request per file at a time ---------- */
   var urls = {}, inflight = {}, queue = [], running = 0;
+  var EXACT_CACHE = "smd-media-x1", EXACT_KEEP = 150;   // exact copies kept on the phone: about 150 MB, oldest leave first
+  var EXACT_PARALLEL = 3, exactRunning = 0;
+  var smallOf = {};   // blob URL of a small first look -> the exact path it stands for
   var cacheP = null;
-  function cacheOpen() {
+  function cacheOpen(p) {
+    if (smallPath(p)) return G.caches && G.caches.open ? G.caches.open(EXACT_CACHE) : Promise.reject(new Error("no-cache"));
     if (cacheP) return cacheP;
     if (!(G.caches && G.caches.open)) return Promise.reject(new Error("no-cache"));
     cacheP = G.caches.open(CACHE);
@@ -245,7 +260,7 @@
     return cacheP;
   }
   function fromCache(p) {
-    return cacheOpen().then(function (c) { return c.match(KEY_BASE + p); }).then(function (r) { return r ? r.blob() : null; }, function () { return null; });
+    return cacheOpen(p).then(function (c) { return c.match(KEY_BASE + p); }).then(function (r) { return r ? r.blob() : null; }, function () { return null; });
   }
   function toUrl(p, blob) {
     var b = blob.type ? blob : new G.Blob([blob], { type: typeOf(p) });
@@ -259,12 +274,20 @@
     var r = el.getBoundingClientRect();
     return r.bottom > 0 && r.top < (G.innerHeight || 0) && (r.width > 0 || r.height > 0);
   }
+  // Exact copies wait until no first look is left to fetch, and never take every line.
   function pump() {
     while (running < MAX_PARALLEL && queue.length) {
-      var at = 0;
-      for (var i = 0; i < queue.length; i++) if (onScreen(queue[i].p)) { at = i; break; }
+      var at = -1, best = 0;
+      for (var i = 0; i < queue.length && best < 4; i++) {
+        if (queue[i].exact && exactRunning >= EXACT_PARALLEL) continue;
+        var score = (queue[i].exact ? 1 : 3) + (onScreen(queue[i].p) ? 1 : 0);
+        if (score > best) { best = score; at = i; }
+      }
+      if (at < 0) return;
+      var job = queue.splice(at, 1)[0];
       running++;
-      queue.splice(at, 1)[0].run();
+      if (job.exact) exactRunning++;
+      job.run();
     }
   }
   function timedFetch(url, ms) {
@@ -288,7 +311,7 @@
   }
   /* One file, up to TRIES times: a refused session is renewed once, a host that fails hands over to the other one. */
   function attempt(p, n) {
-    var ms = /\.mp4$/i.test(p) ? CLIP_TIMEOUT_MS : TIMEOUT_MS;
+    var ms = /\.mp4$/i.test(p) || smallPath(p) ? CLIP_TIMEOUT_MS : TIMEOUT_MS;
     return client().then(function (C) {
       if (!C) throw { why: "offline" };
       var host = C.mediaHosts()[0], url = apiBase() + "/api/prep/bank/" + p;
@@ -306,14 +329,19 @@
   }
   function fetchOne(p) {
     return new Promise(function (resolveOne, reject) {
-      queue.push({ p: p, run: function () {
+      var exact = !!smallPath(p);
+      function done() { running--; if (exact) exactRunning--; pump(); }
+      queue.push({ p: p, exact: exact, run: function () {
         attempt(p, 0).then(function (b) {
           if (!b || !b.size) throw { why: "gone" };
           var typed = b.type && /^(?:image|video)\//.test(b.type) ? b : new G.Blob([b], { type: typeOf(p) });
-          cacheOpen().then(function (c) { return c.put(KEY_BASE + p, new G.Response(typed, { headers: { "Content-Type": typed.type } })); }).catch(function () {});
+          cacheOpen(p).then(function (c) {
+            return c.put(KEY_BASE + p, new G.Response(typed, { headers: { "Content-Type": typed.type } })).then(function () { return exact ? c.keys() : []; })
+              .then(function (ks) { for (var i = 0; i < ks.length - EXACT_KEEP; i++) c["delete"](ks[i]); });
+          }).catch(function () {});
           return typed;
         }).then(resolveOne, function (e) { reject(e && e.why ? e : { why: "offline" }); })
-          .then(function () { running--; pump(); }, function () { running--; pump(); });
+          .then(done, done);
       } });
       pump();
     });
@@ -330,8 +358,34 @@
     }).then(function () { warming = null; }, function () { warming = null; });
   }
 
-  /* load(p) -> Promise<objectURL>; rejects with { why: "signin" | "offline" | "busy" | "gone" }. */
+  /* load(p) -> Promise<objectURL>; rejects with { why: "signin" | "offline" | "busy" | "gone" }.
+   * For an exact redrawn figure not on the phone yet this is its small first look; sharpen() brings the exact one. */
   function load(p) {
+    var s = smallPath(p);
+    if (!s || urls[p]) return loadFile(p);
+    return fromCache(p).then(function (b) {
+      if (b) return urls[p] || toUrl(p, b);
+      return loadFile(s).then(function (u) { smallOf[u] = p; return u; }, function (e) {
+        if (e && e.why === "gone") return loadFile(p);
+        throw e;
+      });
+    });
+  }
+  function sharpen(el, p) {
+    function stale() { return !el.isConnected || smallOf[el.getAttribute("src")] !== p; }
+    setTimeout(function () {   // after layout, so a thumbnail is known as one
+      if (stale()) return;
+      var w = el.clientWidth * (G.devicePixelRatio || 1);
+      if (w && w <= 700) return;   // the 1600 px first look already has more than twice the pixels this spot can show
+      els[p] = el;
+      loadFile(p).then(function (u) {
+        var im = new G.Image(), put = function () { if (!stale()) el.setAttribute("src", u); };
+        im.src = u;
+        if (im.decode) im.decode().then(put, put); else put();   // decoded first: no blank flash
+      }, function () {});   // the first look stays; the next time the picture is shown it is asked for again
+    }, 300);
+  }
+  function loadFile(p) {
     if (urls[p]) return Promise.resolve(urls[p]);
     if (inflight[p]) return inflight[p];
     var pr = fromCache(p).then(function (b) { return b || fetchOne(p); }).then(function (b) { delete inflight[p]; return toUrl(p, b); },
@@ -382,6 +436,8 @@
     var kind = mediaKind(el);
     if (!kind) return;
     var src = mediaPath(el);
+    var now = kind === "img" ? smallOf[el.getAttribute("src")] : null;
+    if (now) { el.setAttribute("data-smd-rm", now); el.setAttribute("data-smd-rm-state", "ok"); sharpen(el, now); return; }
     var p = key(src, { remoteBundle: remoteBundle(), isGated: gatedTest });
     if (!p) return;
     if (el.getAttribute("data-smd-rm") === p) return;

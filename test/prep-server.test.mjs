@@ -204,6 +204,9 @@ test("bank: redrawn textbook figures (figs-redraw/<book>/<stem>.webp, private ca
   assert.equal(r.status, 200);
   assert.equal(r.headers.get("Content-Type"), "image/webp");
   assert.match(r.headers.get("Cache-Control"), /private/);
+  const jpg = await get("figs-redraw/surgery-x/surgery-fig-0001-g.jpg", { PREP_BANK_R2: r2({ "prep-bank/figs-redraw/surgery-x/surgery-fig-0001-g.jpg": "JFIF" }) });
+  assert.equal(jpg.status, 200);
+  assert.equal(jpg.headers.get("Content-Type"), "image/jpeg");
   let asked = 0;
   const spy = { PREP_BANK_R2: { get: async () => { asked++; return { body: "x" }; } } };
   for (const p of ["figs-redraw/anaesthesia/anae-0022-p115.png", "figs-redraw/Anaesthesia/anae.webp", "figs-redraw/anaesthesia/a/b.webp", "figs-redraw/../v1/manifest.json", "figs-redraw/a.webp"]) {

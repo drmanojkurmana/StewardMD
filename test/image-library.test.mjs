@@ -402,12 +402,14 @@ import { listFiles as listRedrawFiles, putArgs as redrawPutArgs, BUCKET as REDRA
 
 test("builder: redrawn figures join the bank cleanly with no internal provenance leaked", () => {
   const src = JSON.parse(fs.readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8"));
-  assert.equal(src.items.length, 5382);
-  let procCount = 0;
+  assert.equal(src.items.length, 6617);
+  let procCount = 0, exact = 0;
   for (const m of src.items) {
     assert.match(m.id, /^rdf-[a-z0-9_-]+$/);
-    assert.match(m.src, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
-    assert.ok(m.w > 0 && m.h > 0 && Math.max(m.w, m.h) <= 1600, m.id);
+    assert.match(m.src, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.(?:webp|jpg)$/);
+    assert.ok(m.w > 0 && m.h > 0, m.id);
+    // Exact copies (owner 2026-12-17) live in <book>-x; only those may be wider than a phone-sized 1600 px copy or a JPG.
+    if (/-x\//.test(m.src)) exact++; else assert.ok(Math.max(m.w, m.h) <= 1600 && /\.webp$/.test(m.src), m.id);
     assert.equal(m.origin, "StewardMD original");
     if (m.kind === "procedure") {
       procCount++;
@@ -421,16 +423,17 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
     }
   }
   assert.equal(procCount, 5);
+  assert.equal(exact, 6608);   // all but 5 animations and 4 drawings whose full-size source was not found
   const d = data();
   const rf = Object.values(d.bySystem).flat().filter((e) => e.f === "Redrawn figures");
-  assert.equal(rf.length, 5382);
+  assert.equal(rf.length, 6617);
   const photos = rf.filter((e) => e.k === "Clinical photo");
-  assert.equal(photos.length, 750);
+  assert.equal(photos.length, 1939);
   const procs = rf.filter((e) => e.k === "Procedure");
   assert.equal(procs.length, 5);
   assert.equal(PURE.filterItems(rf, { kind: "Procedure" }).length, 5);
   for (const e of rf) {
-    assert.match(e.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
+    assert.match(e.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.(?:webp|jpg)$/);
     assert.equal(e.o, "stewardmd");
     assert.equal(e.cr, "StewardMD original");
     assert.equal(e.li, "StewardMD original");
@@ -443,7 +446,7 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imglib-rf-"));
   const sizes = writeIndex(dir, d);
   const ix = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
-  assert.equal(ix.baseTotal + 5382, ix.total);
+  assert.equal(ix.baseTotal + 6617, ix.total);
   for (const s of ix.systems) {
     assert.equal((s.baseCount || 0) + (s.redrawCount || 0), s.count);
     const baseItems = JSON.parse(fs.readFileSync(path.join(dir, s.slug + ".json"), "utf8")).items;
@@ -490,6 +493,9 @@ test("upload-redraw-figures: lists webp files under prep-bank/figs-redraw/ and r
   assert.equal(files[0].key, REDRAW_PREFIX + "anaesthesia/anae-0022-p115.webp");
   assert.deepEqual(redrawPutArgs(files[0]).slice(0, 4), ["wrangler", "r2", "object", "put"]);
   assert.equal(redrawPutArgs(files[0])[4], `${REDRAW_BUCKET}/${REDRAW_PREFIX}anaesthesia/anae-0022-p115.webp`);
+  fs.writeFileSync(path.join(tmp, "anaesthesia", "anae-1.jpg"), "JFIF");
+  const jpg = listRedrawFiles(tmp).find((f) => /\.jpg$/.test(f.key));
+  assert.ok(redrawPutArgs(jpg).includes("image/jpeg"));
   fs.writeFileSync(path.join(tmp, "anaesthesia", "BAD.webp"), "RIFF");
   assert.throws(() => listRedrawFiles(tmp), /refuse/);
 });
