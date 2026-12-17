@@ -1448,9 +1448,23 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
     gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" }),
     gates.buildGuidedRecovery({ code: "pilot_package_mismatch", detail: "AMBER != RED" }, { title: "Thesis Study" }),
     gates.buildGuidedRecovery({ code: "pilot_identity_mismatch", detail: "Dr. Sneha != Dr. Siddharth" }, { title: "Thesis Study" }),
-    gates.buildGuidedRecovery({ code: "cover_status_mismatch_when_blocked", detail: "Ready for Journal Submission" }, { title: "Thesis Study" })
+    gates.buildGuidedRecovery({ code: "cover_status_mismatch_when_blocked", detail: "Ready for Journal Submission" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "unverified_genuine_claim", detail: "empty finalPackageSha256" }, { title: "Thesis Study" })
   ];
   assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
+
+  // v40: checkGenuinePathEvidence blocks GREEN claims without bound package hash + signing events + verified guideline
+  const fakeGreen = gates.checkGenuinePathEvidence({
+    guidelineStatus: "UNVERIFIED",
+    reusedQaStubInStep1: true,
+    derivedOutcome: { readiness: "GREEN", submissionBlocked: false, finalPackageSha256: "" }
+  }, null);
+  assert.ok(fakeGreen.length >= 3);
+  assert.ok(fakeGreen.every((i) => i.code === "unverified_genuine_claim" && i.guidance));
+  assert.equal(gates.checkGenuinePathEvidence({
+    guidelineStatus: "UNVERIFIED",
+    derivedOutcome: { readiness: "RED", submissionBlocked: true, finalPackageSha256: "" }
+  }, null).length, 0);
 
   // v38: checkPilotPackageConsistency catches persona vs bound package readiness/signing contradictions
   const badPilotPkg = gates.checkPilotPackageConsistency(

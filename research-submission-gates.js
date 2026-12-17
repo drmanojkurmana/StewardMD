@@ -3360,6 +3360,14 @@
         help: "Open ResearchMD -> Export Package -> Refresh Cover Letter & Banner Status.",
         tpl: "Cover Status Binding: submissionBlocked ? 'PREVIEW - SUBMISSION BLOCKED' : 'Ready for Submission'",
         ex: "When submissionBlocked is true, cover letter prints 'Status: PREVIEW - SUBMISSION BLOCKED' on page 1."
+      },
+      unverified_genuine_claim: {
+        what: "A genuine GREEN submission claim was made (" + String(it.detail || it.message || "missing bound package hash, signing events, or verified guideline") + ") without full cryptographic and session evidence.",
+        why: "Marking a pilot attempt GREEN without a bound banner-free package hash, distinct per-author authenticated signing events, and verified guideline limits creates a fake-GREEN.",
+        next: "Either complete real per-author authenticated signing + official guideline upload to produce a bound GREEN package with SHA-256, or keep the attempt honestly RED (QA_SIMULATED) with preview only.",
+        help: "Open ResearchMD -> Submission Readiness -> Complete Per-Author Signing & Guideline Upload.",
+        tpl: "Genuine GREEN Requirements: [boundPackageSha256 (64 hex)] + [perAuthorSigningEvents] + [verified guideline]",
+        ex: "Until a real user-uploaded guideline and distinct per-author signing events bind to a non-blocked package.json, readiness stays RED."
       }
     };
 
@@ -3831,6 +3839,64 @@
     return issues;
   }
 
+  function checkGenuinePathEvidence(genuineAttempt, boundPackage, context) {
+    var g = genuineAttempt || {};
+    var out = g.derivedOutcome || g;
+    var pkg = boundPackage || null;
+    var issues = [];
+    var claimsGreen = String(out.readiness || "").toUpperCase() === "GREEN" && out.submissionBlocked === false;
+    if (claimsGreen) {
+      var pkgSha = String(out.finalPackageSha256 || g.finalPackageSha256 || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(pkgSha) || !pkg || pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED" || pkg.qaSimulatedReadiness) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "claims GREEN without a valid unblocked bound package SHA-256",
+          message: "Genuine GREEN claim lacks a valid 64-hex bound package SHA-256 or points to a blocked/QA-simulated package."
+        });
+      }
+      var signEvents = Array.isArray(g.perAuthorSigningEvents) ? g.perAuthorSigningEvents : [];
+      var validSigners = {};
+      var validEventCnt = 0;
+      for (var i = 0; i < signEvents.length; i++) {
+        var se = signEvents[i] || {};
+        if (se.signer && se.signedAt && se.sessionId && !/qa_sim/i.test(String(se.sessionId))) {
+          validSigners[String(se.signer)] = true;
+          validEventCnt++;
+        }
+      }
+      if (validEventCnt === 0 || Object.keys(validSigners).length === 0) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "missing perAuthorSigningEvents with real non-QA sessionId and timestamps",
+          message: "Genuine GREEN claim lacks per-author authenticated signing events with real session IDs and timestamps."
+        });
+      }
+      var gStatus = String(g.guidelineStatus || "").toUpperCase();
+      if (gStatus !== "VERIFIED" && gStatus !== "VERIFIED_BY_USER_UPLOAD") {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "guidelineStatus '" + gStatus + "' is not verified",
+          message: "Genuine GREEN claim requires verified journal/university guideline limits (got '" + (gStatus || "UNVERIFIED") + "')."
+        });
+      }
+      if (g.reusedQaStubInStep1) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "reused QA stub guideline capture in step 1",
+          message: "Genuine GREEN claim cannot reuse a QA-generated stub guideline capture from step 1."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Genuine Path Evidence Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3879,6 +3945,7 @@
     checkPilotPackageConsistency: checkPilotPackageConsistency,
     checkPilotIdentityBinding: checkPilotIdentityBinding,
     checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
+    checkGenuinePathEvidence: checkGenuinePathEvidence,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
