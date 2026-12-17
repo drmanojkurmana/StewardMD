@@ -64,3 +64,9 @@ reviewed change sets it after validation.
 - **Not in this build (draft PR):** the native capture plugin (`local-plugins/capacitor-endo-capture`), Whisper speech
   timing, AirPods and headset routing, external microphone choice, local-network permission text. All need the owner's
   Mac to compile and a phone to test.
+
+## Capture screen (2026-12-18, PR #3129)
+- Phone camera: the monitor is found by itself (`findScreen` in `endoreport-sync.js`, driven by `detectTick` in `endoreport.js`): three matching sightings lock it, then it keeps tracking every 1.5 s. Only the screen area is kept in the 30 s buffer. "Adjust screen" sets corners by hand, "Use the whole picture" stops the search, "Find the screen again" restarts it.
+- `findScreen` floods the room in from the frame edge and keeps what it cannot reach (black panel plus picture). The old version took the bright picture's diagonal extremes, a square INSIDE the round endoscope image, which cut its edges off. Dark room fallback: a box around the whole picture, never inside it.
+- On-camera: REC badge, one instruction line (where to point, hold still, recording the monitor screen only, or the one picture problem after 1.5 s), outline with the room dimmed, big round shutter.
+- Dictation: Whisper writes the report (more accurate on medical words, takes the endoscopy vocabulary prompt). Apple live recognition only when a build has no Whisper.

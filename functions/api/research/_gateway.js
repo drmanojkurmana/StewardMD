@@ -30,6 +30,7 @@ import * as pubmed from "./_connectors/pubmed.js";
 import * as europepmc from "./_connectors/europepmc.js";
 import * as crossref from "./_connectors/crossref.js";
 import * as clinicaltrials from "./_connectors/clinicaltrials.js";
+import * as openalex from "./_connectors/openalex.js";
 import { ConnectorError } from "./_connectors/_http.js";
 import { efetchAbstracts } from "./_connectors/pubmed_efetch.js";
 
@@ -47,8 +48,10 @@ export function trialsEnabled(env) {
 }
 
 export function searchDatabases(env) {
-  if (!trialsEnabled(env)) return Object.assign({}, SEARCH_DATABASES);
-  return Object.assign({}, SEARCH_DATABASES, { clinicaltrials });
+  const out = Object.assign({}, SEARCH_DATABASES);
+  if (trialsEnabled(env)) out.clinicaltrials = clinicaltrials;
+  if (env && String(env.OPENALEX_API_KEY || "").trim()) out.openalex = openalex;
+  return out;
 }
 
 /* System framing prepended to EVERY gateway call (prompt-injection defense,
@@ -311,6 +314,12 @@ function enrich(rec, raw, source, abstracts) {
     const ct = raw && raw["container-title"];
     journal = Array.isArray(ct) ? String(ct[0] || "") : String(ct || "");
     venue = journal;
+  } else if (source === "openalex") {
+    const extra = rec && rec.extra ? rec.extra : {};
+    abstract = String(extra.abstract || "");
+    publicationDate = String((raw && raw.publication_date) || "");
+    journal = String(extra.journal || "");
+    venue = journal;
   }
   return Object.assign({}, rec, { abstract, publicationDate, venue, journal, extra: raw });
 }
@@ -360,6 +369,7 @@ export async function literatureSearchRoute(ctx) {
   const config = {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
     apiKey: pubmed.resolveNcbiApiKey(env),
+    openAlexApiKey: String((env && env.OPENALEX_API_KEY) || "").trim(),
     deadline: Date.now() + 600000,
   };
   const records = [];
@@ -388,12 +398,18 @@ export async function literatureSearchRoute(ctx) {
       }
       continue;
     }
+    const dbConfig = name === "openalex"
+      ? Object.assign({}, config, { apiKey: config.openAlexApiKey })
+      : config;
     let raws = [], ids = [];
     try {
-      const result = await connector.search(body.query, {}, dateTo, config);
+      const result = await connector.search(body.query, {}, dateTo, dbConfig);
       ids = result.ids.slice(0, limit);
-      raws = await connector.fetchRecords(ids, config);
+      raws = await connector.fetchRecords(ids, dbConfig);
     } catch (e) {
+      if (name === "openalex" && e && (e.quotaExhausted || e.dailyQuotaExhausted || e.code === "search_rate_limited" || e.code === "unavailable")) {
+        continue;
+      }
       return err(502, "search_failed", "Literature search failed; retry the query.", requestId);
     }
     let abstracts = null;

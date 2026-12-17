@@ -5,7 +5,7 @@
    and the Endoscopy Lab hub shows no entry. */
 (function (G) {
   "use strict";
-  var V = "erp4";
+  var V = "erp5";
   var CSS = ["endoreport.css"];
   var JS = ["endoreport-model.js", "endoreport-sync.js", "endoreport-store.js", "endoreport-capture.js", "endoreport-voice.js", "endoreport-pdf.js", "endoreport.js"];
   var loading = null, done = {};

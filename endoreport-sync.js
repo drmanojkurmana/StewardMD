@@ -337,14 +337,70 @@
   // Find the bright screen area in a camera frame. Returns { quad, area, confidence } or null. The clinician confirms
   // the corners once per room; this only proposes them.
   function findScreen(img) {
-    var th = otsu(img);
+    var w = img.w, h = img.h, th = otsu(img);
     var reg = largestRegion(img, th);
-    if (!reg.count || reg.count < img.w * img.h * 0.04) return null;
-    var q = quadFromMask(reg.mask, img.w, img.h);
-    if (!q) return null;
-    var area = quadArea(q);
-    var fill = reg.count / Math.max(1, area);
-    return { quad: q, area: area, threshold: th, confidence: round(clamp01((fill - 0.6) / 0.35) * clamp01(area / (img.w * img.h * 0.15)), 3) };
+    // A lit region touching the frame edges is the room, not a screen.
+    var regOk = reg.count >= w * h * 0.04 && edgeCount(reg.mask, w, h) <= (w + h) * 0.25;
+    if (regOk) {
+      var q = quadFromMask(reg.mask, w, h), area = q ? quadArea(q) : 0, fill = reg.count / Math.max(1, area);
+      // A lit region that fills its own corners is the whole screen (a bright picture edge to edge).
+      if (q && fill >= 0.85 && fill <= 1.08) return { quad: q, area: area, threshold: th, kind: "lit", confidence: round(clamp01((fill - 0.6) / 0.35) * clamp01(area / (w * h * 0.15)), 3) };
+    }
+    // Otherwise the picture (round or octagonal) sits on a black screen. Its diagonal extremes would be a square INSIDE
+    // the picture and cut it, so find the black panel instead: the part of the frame the room cannot reach.
+    var panel = darkPanel(img);
+    if (panel) return panel;
+    if (!regOk) return null;
+    // Room too dark to see the panel edge: a box that holds the whole picture with a margin, never one inside it.
+    var b = reg.bbox, mx = b.w * 0.06, my = b.h * 0.06;
+    var x0 = Math.max(0, b.x - mx), y0 = Math.max(0, b.y - my), x1 = Math.min(w - 1, b.x + b.w - 1 + mx), y1 = Math.min(h - 1, b.y + b.h - 1 + my);
+    var bq = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+    return { quad: bq, area: quadArea(bq), threshold: th, kind: "picture-box", confidence: 0.55 };
+  }
+  function edgeCount(mask, w, h) {
+    var e = 0, x, y;
+    for (x = 0; x < w; x++) { if (mask[x]) e++; if (mask[(h - 1) * w + x]) e++; }
+    for (y = 0; y < h; y++) { if (mask[y * w]) e++; if (mask[y * w + w - 1]) e++; }
+    return e;
+  }
+  // The room is everything joined to the frame edge that is clearly brighter than a black screen. The largest part it
+  // cannot reach is the screen (black panel plus the picture on it, however bright or dark the picture is). Null when
+  // the room is too dark to tell apart, the shape is not a screen, or nothing is shown on it.
+  function darkPanel(img) {
+    var w = img.w, h = img.h, d = img.data, n = w * h, ring = [], x, y, i, bw = Math.max(1, Math.round(Math.min(w, h) * 0.04));
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (x < bw || y < bw || x >= w - bw || y >= h - bw) ring.push(d[y * w + x]);
+    ring.sort(function (a, b) { return a - b; });
+    var room = ring[ring.length >> 1]; if (room < 25) return null;
+    var t2 = room * 0.6, R = new Uint8Array(n), st = [];
+    function seed(j) { if (!R[j] && d[j] > t2) { R[j] = 1; st.push(j); } }
+    for (x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+    for (y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+    while (st.length) {
+      var p = st.pop(); x = p % w; y = (p - x) / w;
+      if (x > 0) seed(p - 1); if (x < w - 1) seed(p + 1); if (y > 0) seed(p - w); if (y < h - 1) seed(p + w);
+    }
+    // largest part the room did not reach
+    var lab = new Int32Array(n), cur = 0, best = 0, bestN = 0;
+    for (i = 0; i < n; i++) {
+      if (R[i] || lab[i]) continue;
+      cur++; var cnt = 0; st.push(i); lab[i] = cur;
+      while (st.length) {
+        var q0 = st.pop(); cnt++; x = q0 % w; y = (q0 - x) / w;
+        var nb = [x > 0 ? q0 - 1 : -1, x < w - 1 ? q0 + 1 : -1, y > 0 ? q0 - w : -1, y < h - 1 ? q0 + w : -1];
+        for (var k = 0; k < 4; k++) { var j = nb[k]; if (j >= 0 && !R[j] && !lab[j]) { lab[j] = cur; st.push(j); } }
+      }
+      if (cnt > bestN) { bestN = cnt; best = cur; }
+    }
+    if (!best || bestN < n * 0.06) return null;
+    var m = new Uint8Array(n), lit = 0;
+    for (i = 0; i < n; i++) if (lab[i] === best) { m[i] = 1; if (d[i] > t2) lit++; }
+    if (edgeCount(m, w, h) > (w + h) * 0.1 || lit < bestN * 0.05) return null;
+    var q = quadFromMask(m, w, h); if (!q) return null;
+    var span = 0;   // rows counted edge to edge, so dim parts of the picture are not holes
+    for (y = 0; y < h; y++) { var a = -1, b = -1; for (x = 0; x < w; x++) if (m[y * w + x]) { if (a < 0) a = x; b = x; } if (a >= 0) span += b - a + 1; }
+    var area = quadArea(q), fill = span / Math.max(1, area);
+    if (fill < 0.85 || fill > 1.1) return null;
+    return { quad: q, area: area, threshold: t2, kind: "panel", confidence: round(clamp01((fill - 0.6) / 0.35) * clamp01(area / (w * h * 0.15)), 3) };
   }
   // Endoscope images sit inside a dark mask on the monitor. Find the lit field in an already-flattened image.
   function findField(img) {

@@ -48,14 +48,19 @@ export function backoffDelay(attempt, random = Math.random, retryAfterMs = 0) {
   return Math.min(60000, Math.max(jittered, retryAfterMs));
 }
 
-function retryAfterMsOf(headers) {
+export function rawRetryAfterSecOf(headers) {
   const v = headers && typeof headers.get === "function" ? headers.get("retry-after") : null;
   if (!v) return 0;
   const secs = Number(v);
-  if (Number.isFinite(secs) && secs >= 0) return Math.min(60000, secs * 1000);
+  if (Number.isFinite(secs) && secs >= 0) return secs;
   const when = Date.parse(v);
-  if (Number.isFinite(when)) return Math.max(0, Math.min(60000, when - Date.now()));
+  if (Number.isFinite(when)) return Math.max(0, Math.ceil((when - Date.now()) / 1000));
   return 0;
+}
+
+function retryAfterMsOf(headers) {
+  const secs = rawRetryAfterSecOf(headers);
+  return secs > 0 ? Math.min(60000, secs * 1000) : 0;
 }
 
 /* One HTTP request with the contract retry policy. Returns the ok Response;
@@ -68,6 +73,7 @@ export async function fetchWithRetry(url, options = {}) {
     fetchImpl = (...a) => globalThis.fetch(...a),
     sleep = defaultSleep, random = Math.random, now = Date.now,
     bucket = null, deadline = Infinity, timeoutMs = 30000, maxRetries = 5, signal = null,
+    failFastOnDailyQuota = false,
   } = options;
   let lastDelay = 0;
   for (let attempt = 0; ; attempt++) {
@@ -101,6 +107,18 @@ export async function fetchWithRetry(url, options = {}) {
     clearTimeout(timer);
     if (signal) signal.removeEventListener("abort", onAbort);
     if (res.status === 429 || res.status >= 500) {
+      if (res.status === 429 && failFastOnDailyQuota) {
+        const rawSec = rawRetryAfterSecOf(res.headers);
+        if (rawSec > 120 || attempt >= maxRetries) {
+          const err = new ConnectorError(
+            "search_rate_limited",
+            "Database daily budget reached; retry after UTC midnight",
+            rawSec > 0 ? rawSec * 1000 : lastDelay
+          );
+          err.dailyQuotaExhausted = true;
+          throw err;
+        }
+      }
       if (attempt >= maxRetries) {
         const code = res.status === 429 ? "search_rate_limited" : "search_failed";
         throw new ConnectorError(code,

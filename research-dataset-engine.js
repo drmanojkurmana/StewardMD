@@ -1202,6 +1202,10 @@
     return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  function normPrismaDoi(d) {
+    return String(d || "").trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "");
+  }
+
   function computePrismaFromRecords(searchExports, screeningRecords) {
     var exps = Array.isArray(searchExports) ? searchExports : [];
     var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
@@ -1212,6 +1216,7 @@
     var byRegister = [];
     var canonBuckets = {};
     var canonOrder = [];
+    var hasCrossSourceIdentifiers = false;
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
       var recs = Array.isArray(ex.records) ? ex.records : [];
@@ -1246,7 +1251,8 @@
           seenPmid: {},
           seenDoi: {},
           seenNct: {},
-          seenTitle: {}
+          seenTitle: {},
+          uniqueRows: []
         };
         canonOrder.push(cKey);
       }
@@ -1256,9 +1262,11 @@
       for (var ri = 0; ri < recs.length; ri++) {
         var r = recs[ri] || {};
         var rp = r.pmid != null ? String(r.pmid).trim() : "";
-        var rd = r.doi != null ? String(r.doi).trim().toLowerCase() : "";
+        var rawDoiStr = r.doi != null ? String(r.doi).trim() : "";
+        var rd = normPrismaDoi(rawDoiStr);
         var rnct = (r.nct_id != null ? String(r.nct_id) : (r.nctId != null ? String(r.nctId) : "")).trim().toUpperCase();
         var rt = normPrismaTitle(r.title);
+        if (rp || rd || rnct || rt) hasCrossSourceIdentifiers = true;
         if ((rp && bkt.seenPmid[rp]) || (rd && bkt.seenDoi[rd]) || (rnct && bkt.seenNct[rnct])) {
           continue;
         }
@@ -1276,6 +1284,18 @@
         if (rnct) bkt.seenNct[rnct] = true;
         if (rt && !bkt.seenTitle[rt]) bkt.seenTitle[rt] = { pmid: rp, doi: rd, nct_id: rnct };
         bkt.uniqueRecords++;
+        bkt.uniqueRows.push({
+          record_id: String(r.record_id || ""),
+          source: entryObj.canonicalDatabase,
+          sourceType: entryObj.sourceType,
+          fileName: entryObj.fileName || dbLabel,
+          pmid: rp,
+          doi: rd,
+          rawDoi: rawDoiStr,
+          nct_id: rnct,
+          title: String(r.title || ""),
+          normTitle: rt
+        });
       }
     }
     var byCanonicalDatabase = [];
@@ -1301,12 +1321,85 @@
         byCanonicalDatabase.push(outCanon);
       }
     }
+    var globalSeenPmid = {};
+    var globalSeenDoi = {};
+    var globalSeenNct = {};
+    var globalSeenTitle = {};
+    var crossSourceDuplicatePairs = [];
+    var crossSourceOverlapBreakdown = {};
+    var databaseToRegisterOverlapCount = 0;
+    for (var gci = 0; gci < canonOrder.length; gci++) {
+      var gcb = canonBuckets[canonOrder[gci]];
+      var gRows = gcb.uniqueRows || [];
+      for (var gri = 0; gri < gRows.length; gri++) {
+        var gr = gRows[gri];
+        var matchedPrior = null;
+        var matchType = "";
+        var matchKey = "";
+        var sameCaseDoi = null;
+        if (gr.pmid && globalSeenPmid[gr.pmid]) {
+          matchedPrior = globalSeenPmid[gr.pmid];
+          matchType = "exact_pmid_match";
+          matchKey = gr.pmid;
+        } else if (gr.doi && globalSeenDoi[gr.doi]) {
+          matchedPrior = globalSeenDoi[gr.doi];
+          matchType = "exact_doi_case_insensitive";
+          matchKey = gr.doi;
+          sameCaseDoi = Boolean(gr.rawDoi && matchedPrior.rawDoi && gr.rawDoi === matchedPrior.rawDoi);
+        } else if (gr.nct_id && globalSeenNct[gr.nct_id]) {
+          matchedPrior = globalSeenNct[gr.nct_id];
+          matchType = "exact_nct_match";
+          matchKey = gr.nct_id;
+        } else if (gr.normTitle && globalSeenTitle[gr.normTitle]) {
+          var gp = globalSeenTitle[gr.normTitle];
+          var gCp = Boolean(gr.pmid && gp.pmid && gr.pmid !== gp.pmid);
+          var gCd = Boolean(gr.doi && gp.doi && gr.doi !== gp.doi);
+          var gCn = Boolean(gr.nct_id && gp.nct_id && gr.nct_id !== gp.nct_id);
+          if (!gCp && !gCd && !gCn) {
+            matchedPrior = gp;
+            matchType = "normalized_title_match_no_id_conflict";
+            matchKey = gr.normTitle;
+          }
+        }
+        if (matchedPrior) {
+          crossSourceDuplicatePairs.push({
+            stage: "cross_source_dedup",
+            droppedRecordId: gr.record_id,
+            droppedSource: gr.source,
+            droppedFile: gr.fileName,
+            droppedPmid: gr.pmid,
+            droppedDoi: gr.rawDoi || gr.doi,
+            droppedNct: gr.nct_id,
+            matchedExistingRecordId: matchedPrior.record_id,
+            matchedSource: matchedPrior.source,
+            matchedFile: matchedPrior.fileName,
+            matchedPmid: matchedPrior.pmid,
+            matchedDoi: matchedPrior.rawDoi || matchedPrior.doi,
+            matchedNct: matchedPrior.nct_id,
+            normalizedMatchKey: matchKey,
+            matchKeyType: matchType,
+            sameCaseDoi: sameCaseDoi
+          });
+          if (gr.sourceType !== matchedPrior.sourceType) databaseToRegisterOverlapCount++;
+          var bkKey = gr.source + "_vs_" + matchedPrior.source + "__" + matchType;
+          crossSourceOverlapBreakdown[bkKey] = (crossSourceOverlapBreakdown[bkKey] || 0) + 1;
+          continue;
+        }
+        if (gr.pmid && !globalSeenPmid[gr.pmid]) globalSeenPmid[gr.pmid] = gr;
+        if (gr.doi && !globalSeenDoi[gr.doi]) globalSeenDoi[gr.doi] = gr;
+        if (gr.nct_id && !globalSeenNct[gr.nct_id]) globalSeenNct[gr.nct_id] = gr;
+        if (gr.normTitle && !globalSeenTitle[gr.normTitle]) globalSeenTitle[gr.normTitle] = gr;
+      }
+    }
     var recordsFromDatabases = databaseUnionRecords;
     var recordsFromRegisters = registerUnionRecords;
     var recordsIdentified = recordsFromDatabases + recordsFromRegisters;
     var withinDatabaseOverlapRemoved = Math.max(0, (rawDatabaseArmSum - recordsFromDatabases) + (rawRegisterArmSum - recordsFromRegisters));
     var recordsScreened = scr.length;
     var duplicatesRemoved = Math.max(0, recordsIdentified - recordsScreened);
+    var derivedCrossSourceDuplicatesCount = crossSourceDuplicatePairs.length;
+    var derivedUniqueUnionCount = Math.max(0, recordsIdentified - derivedCrossSourceDuplicatesCount);
+    var dedupPairEvidenced = hasCrossSourceIdentifiers ? (derivedCrossSourceDuplicatesCount === duplicatesRemoved) : true;
     var recordsExcluded = 0;
     var reportsAssessed = 0;
     var reportsExcluded = 0;
@@ -1340,6 +1433,13 @@
       withinDatabaseOverlapDisclosed: true,
       duplicatesRemoved: duplicatesRemoved,
       recordsDuplicatesRemoved: duplicatesRemoved,
+      derivedCrossSourceDuplicatesCount: derivedCrossSourceDuplicatesCount,
+      derivedUniqueUnionCount: derivedUniqueUnionCount,
+      databaseToRegisterOverlapCount: databaseToRegisterOverlapCount,
+      crossSourceOverlapBreakdown: crossSourceOverlapBreakdown,
+      crossSourceDuplicatePairs: crossSourceDuplicatePairs,
+      hasCrossSourceIdentifiers: hasCrossSourceIdentifiers,
+      dedupPairEvidenced: dedupPairEvidenced,
       recordsScreened: recordsScreened,
       recordsExcluded: recordsExcluded,
       reportsSought: reportsAssessed,

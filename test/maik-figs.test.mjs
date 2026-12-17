@@ -141,10 +141,10 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches t
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
   const vecBin = readFileSync(new URL("../kb/ai/maik-figs-vec.i8", import.meta.url));
-  assert.equal(data.items.length, 6615);
-  assert.equal(vecMeta.rows, 6615);
-  assert.equal(vecMeta.ids.length, 6615);
-  assert.equal(vecBin.byteLength, 6615 * 768);
+  assert.equal(data.items.length, 6976);
+  assert.equal(vecMeta.rows, 6976);
+  assert.equal(vecMeta.ids.length, 6976);
+  assert.equal(vecBin.byteLength, 6976 * 768);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");

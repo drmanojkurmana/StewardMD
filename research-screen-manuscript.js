@@ -7946,6 +7946,48 @@
       resultsObj: resultsObj
     });
     res.isDemo = isDemo;
+    if (!isDemo && SMD.phase1 && typeof SMD.phase1.evaluatePhase1Readiness === "function" &&
+        typeof SMD.phase1.validateSignedDeclarations === "function" &&
+        mObj.signedDeclarations && typeof mObj.signedDeclarations === "object") {
+      var declRes = SMD.phase1.validateSignedDeclarations(mObj.signedDeclarations, {
+        title: mObj.title || "",
+        authorsText: authTxt,
+        studyType: stRaw
+      }, mObj.signingProvenance || {});
+      var declRed = Array.isArray(declRes.issues) ? declRes.issues : [];
+      var spMode = (mObj.signingProvenance && mObj.signingProvenance.signingProvenanceMode) || "";
+      if (/QA_SIMULATED/i.test(String(spMode))) {
+        declRed.push({
+          severity: "P0",
+          code: "qa_simulated_signing_export_blocked",
+          message: "Submission export is blocked under QA_SIMULATED_AUTHENTICATED_SESSION until real per-author authenticated signing is completed."
+        });
+      }
+      if (declRed.length && SMD.gates && typeof SMD.gates.attachGuidedRecovery === "function") {
+        SMD.gates.attachGuidedRecovery(declRed, { title: mObj.title || "", authorsText: authTxt, studyType: stRaw });
+      }
+      if (declRed.length) {
+        res.red = (res.red || []).concat(declRed);
+        res.issues = (res.issues || []).concat(declRed);
+        res.ok = false;
+        res.light = "RED";
+      }
+    }
+    if (!isDemo && mObj.guidelineUploadMeta && mObj.guidelineUploadMeta.issues && mObj.guidelineUploadMeta.issues.length) {
+      res.red = (res.red || []).concat(mObj.guidelineUploadMeta.issues);
+      res.issues = (res.issues || []).concat(mObj.guidelineUploadMeta.issues);
+      res.ok = false;
+      res.light = "RED";
+    }
+    if (!isDemo && mObj.guidelineUploadMeta && mObj.guidelineUploadMeta.limitsVerifiedStatus !== "VERIFIED_BY_USER_UPLOAD") {
+      res.amber = res.amber || [];
+      res.amber.push({
+        severity: "P1",
+        code: "guideline_limits_unverified_check_live",
+        message: "Target journal word/table limits are UNVERIFIED (live capture blocked or homepage-only). Paste official guidelines in Readiness to verify."
+      });
+      if (res.light === "GREEN") res.light = "AMBER";
+    }
     return res;
   }
 
@@ -8379,11 +8421,15 @@
       ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
       : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
     var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
-    var isGateRed = !isDemoPkg && gateSnapshot && gateSnapshot.ok === false;
+    var spModePkg = (man && man.signingProvenance && man.signingProvenance.signingProvenanceMode) ? String(man.signingProvenance.signingProvenanceMode) : "";
+    var isQaSimPkg = !!(man && man.signingProvenance && (/QA_SIMULATED/i.test(spModePkg) || man.signingProvenance.isScriptedQaRun === true));
+    var isGateRed = !isDemoPkg && ((gateSnapshot && gateSnapshot.ok === false) || isQaSimPkg);
     var firstRedItem = (gateSnapshot && gateSnapshot.red && gateSnapshot.red[0]) ? gateSnapshot.red[0] : null;
-    var firstRedMsg = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
-      ? firstRedItem.guidance.plainEnglishWhat
-      : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting.");
+    var firstRedMsg = isQaSimPkg && (!firstRedItem || !firstRedItem.guidance)
+      ? "QA-simulated signing session is preview-only; complete explicit clinician declaration sign-offs before journal submission."
+      : ((firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
+        ? firstRedItem.guidance.plainEnglishWhat
+        : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting."));
     var firstGuidedStep = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.exactNextStep)
       ? firstRedItem.guidance.exactNextStep
       : (isDemoPkg ? "Replace demo persona, attach real IEC/consent, and upload your dataset in Guided Intake." : "Open Readiness Gates and complete remaining required wizard steps.");
@@ -8394,8 +8440,10 @@
     var gateStatusLine = isDemoPkg
       ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
       : (isGateRed
-        ? ("SUBMISSION BLOCKED (RED READINESS): " + firstRedMsg)
-        : "GREEN - All guided intake, ethics, consent, and dataset gates verified.");
+        ? ("RED (PREVIEW - SUBMISSION BLOCKED): " + firstRedMsg)
+        : ((gateSnapshot && Array.isArray(gateSnapshot.amber) && gateSnapshot.amber.length > 0)
+          ? "AMBER - Guided intake, ethics, consent, signing, and dataset verified (review P1 warnings)."
+          : "GREEN - All guided intake, ethics, consent, signing, guidelines, and dataset gates verified."));
 
     var coverEthicsTxt = isDemoPkg
       ? ((isCasePkg || isSrPkg) ? "Exempt / Not required for secondary evidence (Author confirmation REQUIRED AND NOT YET ATTACHED)" : "REQUIRED AND NOT YET ATTACHED")
@@ -8453,6 +8501,10 @@
       "Dataset Traceability (SHA-256): " + (dsHash || "REQUIRED AND NOT YET ATTACHED")
     ]).join("\n");
 
+    var gMetaPkg = (man && man.guidelineUploadMeta && typeof man.guidelineUploadMeta === "object") ? man.guidelineUploadMeta : null;
+    var gLimLine = (gMetaPkg && gMetaPkg.limitsVerifiedStatus === "VERIFIED_BY_USER_UPLOAD")
+      ? ("Journal Limits Check: VERIFIED_BY_USER_UPLOAD (SHA-256: " + String(gMetaPkg.fileSha256 || "").slice(0, 12) + "...; Status: " + String((gMetaPkg.boundLimitsCheck && gMetaPkg.boundLimitsCheck.withinLimitsStatus) || "PASS") + (gMetaPkg.sourceUrl ? ("; Source: " + gMetaPkg.sourceUrl) : "") + ")")
+      : "Journal Limits Check: UNVERIFIED (check official URL or paste limits paragraph in Readiness)";
     var checklistSummary = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
       "Readiness Gate: " + (isDemoPkg
@@ -8460,6 +8512,7 @@
         : (isGateRed
           ? ("RED (BLOCKED - " + (gateSnapshot.red || []).map(function (r) { return r.code; }).join(", ") + ")")
           : "GREEN (Ready)")),
+      gLimLine,
       "Title & Abstract: Complete",
       "Authors & Affiliations: " + authorsStr,
       "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
@@ -8770,7 +8823,9 @@
       var needConsent = hasRedCode(["missing_patient_consent"]);
       var needPlag = hasRedCode(["missing_plagiarism_report", "unguided_plagiarism_tool"]);
       var needDataset = hasRedCode(["missing_dataset_traceability"]);
-      if (needAuthors || needEthics || needConsent || needPlag || needDataset || !(man && man.datasetHash)) {
+      var needSigning = hasRedCode(["unsigned_declarations", "batch_signed_declarations", "multiple_signers_in_single_declaration", "qa_simulated_signing_export_blocked"]);
+      var needMessy = !!(st.pendingMessyReport && st.pendingMessyCsv);
+      if (needAuthors || needEthics || needConsent || needPlag || needDataset || needSigning || needMessy || !(man && man.datasetHash)) {
         var acQfMod = acadMod();
         var qfPid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
         var qfAc = (acQfMod && typeof acQfMod.readMeta === "function") ? acQfMod.readMeta(qfPid) : {};
@@ -8781,12 +8836,20 @@
         var curEmail = String((man && man.correspondingEmail) || (qfAc && qfAc.email) || "");
         var curPlagTool = String((qfAc && qfAc.plagiarismTool) || "DrillBit");
         if (/DrillBit\s*\/\s*Turnitin/i.test(curPlagTool)) curPlagTool = "DrillBit";
+        var curCoEmailMap = (man && man.coAuthorEmails && typeof man.coAuthorEmails === "object") ? man.coAuthorEmails : {};
+        var curAuthArrTmp = curAuthClean ? curAuthClean.split(",").map(function (a) { return a.trim(); }).filter(Boolean) : [];
+        var curCoEmailArr = [];
+        for (var cei = 1; cei < curAuthArrTmp.length; cei++) {
+          if (curCoEmailMap[curAuthArrTmp[cei]]) curCoEmailArr.push(curCoEmailMap[curAuthArrTmp[cei]]);
+        }
+        var curCoEmailsStr = curCoEmailArr.join(", ");
         h.push('  <div class="rmd-quickfix-box" data-rmd-quickfix="1" style="margin-top:8px;padding:12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-panel);display:grid;gap:8px;">');
         h.push('    <div style="font:700 13.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">Guided Completion &amp; Dataset Traceability Intake</div>');
         h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Author Full Name(s)<input type="text" id="rmd_qf_authors" class="rmd-input" value="' + esc(curAuthClean) + '" placeholder="e.g. Dr. Meera Nair, Dr. Arun Rao" style="width:100%;margin-top:4px;"></label>');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Institution / Affiliation<input type="text" id="rmd_qf_affil" class="rmd-input" value="' + esc(curAffilClean) + '" placeholder="e.g. Department of Medicine, AIIMS" style="width:100%;margin-top:4px;"></label>');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Corresponding Email<input type="email" id="rmd_qf_email" class="rmd-input" value="' + esc(curEmail) + '" placeholder="doctor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
+        h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Co-Author Emails (comma-separated)<input type="text" id="rmd_qf_coauthor_emails" class="rmd-input" value="' + esc(curCoEmailsStr) + '" placeholder="e.g. coauthor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
         h.push('    </div>');
         h.push('    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">');
         h.push('      <label style="flex:1 1 220px;font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">IEC / IRB Approval No. &amp; Date<input type="text" id="rmd_qf_iec" class="rmd-input" value="' + esc((qfAc && qfAc.approvalNo) || "") + '" placeholder="e.g. IEC/GMCH/2025/114 dated 14/05/2025" style="width:100%;margin-top:4px;"></label>');
@@ -8805,14 +8868,56 @@
         if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
           var p1Decls = SMD.phase1.REQUIRED_DECLARATIONS;
           var savedDecls = (man && man.signedDeclarations && typeof man.signedDeclarations === "object") ? man.signedDeclarations : {};
-          h.push('    <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);display:grid;gap:4px;">');
-          h.push('      <div style="font:600 12px/1.3 var(--rmd-f);color:var(--rmd-ink);">Signed Submission Declarations (ICMJE 5-Part Sign-Off)</div>');
-          h.push('      <div style="display:flex;flex-wrap:wrap;gap:10px;">');
+          var rawAuthTokens = curAuthClean ? curAuthClean.split(",").map(function (a) { return a.trim(); }).filter(Boolean) : [];
+          if (!rawAuthTokens.length && curEmail) rawAuthTokens = [curEmail];
+          if (!rawAuthTokens.length) rawAuthTokens = ["Corresponding Author"];
+          h.push('    <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);display:grid;gap:6px;">');
+          h.push('      <div style="font:600 12px/1.3 var(--rmd-f);color:var(--rmd-ink);">Signed Submission Declarations (Per-Author Individual Tap Sign-Off)</div>');
+          h.push('      <div style="display:grid;gap:6px;">');
           for (var pdi = 0; pdi < p1Decls.length; pdi++) {
             var pdItem = p1Decls[pdi];
-            var isChk = !!(savedDecls[pdItem.key] && savedDecls[pdItem.key].confirmedByUser);
-            h.push('        <label style="display:flex;align-items:center;gap:5px;font:500 11.5px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_decl_' + esc(pdItem.key) + '"' + (isChk ? ' checked' : '') + '> ' + esc(pdItem.label) + '</label>');
+            var pdEntry = savedDecls[pdItem.key] || {};
+            var isChk = !!pdEntry.confirmedByUser;
+            var curSigner = pdEntry.signedBy || (rawAuthTokens[0] + (curEmail ? (" <" + curEmail + ">") : ""));
+            var tsHint = pdEntry.signedAt ? (' <span style="color:#065F46;font-size:10.5px;">Signed ' + esc(String(pdEntry.signedAt).slice(11, 19)) + '</span>') : '';
+            h.push('        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed rgba(0,0,0,0.06);">');
+            h.push('          <label style="flex:1 1 170px;display:flex;align-items:center;gap:5px;font:500 11.5px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_decl_' + esc(pdItem.key) + '"' + (isChk ? ' checked' : '') + '> ' + esc(pdItem.label) + tsHint + '</label>');
+            h.push('          <select id="rmd_qf_decl_signer_' + esc(pdItem.key) + '" class="rmd-input" aria-label="Signer for ' + esc(pdItem.label) + '" style="flex:0 1 210px;font-size:11px;padding:3px 6px;">');
+            for (var sai = 0; sai < rawAuthTokens.length; sai++) {
+              var sBoundEmail = curCoEmailMap[rawAuthTokens[sai]] || (sai === 0 ? curEmail : "");
+              var sOptVal = rawAuthTokens[sai] + (sBoundEmail ? (" <" + sBoundEmail + ">") : "");
+              var isSel = curSigner && curSigner.indexOf(rawAuthTokens[sai]) === 0;
+              h.push('            <option value="' + esc(sOptVal) + '"' + (isSel ? ' selected' : '') + '>' + esc(sOptVal) + '</option>');
+            }
+            h.push('          </select>');
+            h.push('        </div>');
           }
+          h.push('      </div>');
+          h.push('    </div>');
+        }
+        var gUpMeta = (man && man.guidelineUploadMeta) || null;
+        var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
+        var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
+          ? SMD.phase1.loadJournalProfile(proj && (proj.studyType || proj.study_type))
+          : null;
+        h.push('    <details data-rmd="guideline-verify-details" style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);font-size:12px;">');
+        h.push('      <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Target Journal Guidelines Verification (' + esc(gSt) + ')</summary>');
+        h.push('      <div style="margin-top:6px;display:grid;gap:6px;">');
+        if (curGProf && curGProf.sourceUrl) {
+          h.push('        <div>Official guidelines URL: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
+        }
+        h.push('        <div style="color:var(--rmd-mut);">If automated fetch hits a publisher 403/JS wall, open the link above, copy the word/table limits paragraph, and paste it below (>= 40 chars).</div>');
+        h.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official journal word count, abstract limit, and table/figure limit rules here...">' + esc((gUpMeta && gUpMeta.pastedText) || "") + '</textarea>');
+        h.push('        <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="readiness-verify-guideline-paste">Verify Pasted Guidelines</button>' + (gUpMeta && gUpMeta.fileSha256 ? ('<span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>') : '') + '</div>');
+        h.push('      </div>');
+        h.push('    </details>');
+        if (st.pendingMessyReport && st.pendingMessyCsv) {
+          var pmr = st.pendingMessyReport;
+          h.push('    <div class="rmd-messy-mapping-card" data-rmd-messy-card="1" style="padding:10px;border:1px solid #D97706;border-radius:8px;background:rgba(254,243,199,0.55);display:grid;gap:6px;">');
+          h.push('      <div style="font:700 12.5px/1.3 var(--rmd-f);color:#92400E;">Messy Spreadsheet Mapping Card (' + esc((pmr.cleanupDiff && pmr.cleanupDiff.length) || 0) + ' fixes, ' + esc((pmr.duplicatePatientRows && pmr.duplicatePatientRows.length) || 0) + ' duplicate IDs)</div>');
+          h.push('      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">');
+          h.push('        <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-ink);">Date Format <select id="rmd_qf_date_fmt" class="rmd-input" style="margin-left:4px;"><option value="DD/MM/YYYY"' + (st.confirmedDateFormat !== "MM/DD/YYYY" ? ' selected' : '') + '>DD/MM/YYYY (India/UK)</option><option value="MM/DD/YYYY"' + (st.confirmedDateFormat === "MM/DD/YYYY" ? ' selected' : '') + '>MM/DD/YYYY (US)</option></select></label>');
+          h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="confirm-messy-mapping">Confirm Cleanup &amp; Bind Dataset</button>');
           h.push('      </div>');
           h.push('    </div>');
         }
@@ -10482,6 +10587,7 @@
       var authEl = container.querySelector("#rmd_qf_authors");
       var affEl = container.querySelector("#rmd_qf_affil");
       var emailEl = container.querySelector("#rmd_qf_email");
+      var coEmailEl = container.querySelector("#rmd_qf_coauthor_emails");
       var iecEl = container.querySelector("#rmd_qf_iec");
       var waiverEl = container.querySelector("#rmd_qf_waiver");
       var consentEl = container.querySelector("#rmd_qf_consent");
@@ -10492,23 +10598,60 @@
       }
       if (affEl && affEl.value.trim()) manObj.affiliations = affEl.value.trim();
       if (emailEl && emailEl.value.trim()) manObj.correspondingEmail = emailEl.value.trim();
+      manObj.coAuthorEmails = (manObj.coAuthorEmails && typeof manObj.coAuthorEmails === "object") ? manObj.coAuthorEmails : {};
+      if (manObj.authors && manObj.authors[0] && manObj.correspondingEmail) {
+        manObj.coAuthorEmails[manObj.authors[0]] = manObj.correspondingEmail;
+      }
+      if (coEmailEl && coEmailEl.value.trim() && Array.isArray(manObj.authors)) {
+        var coTokens = coEmailEl.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        var startIdx = (coTokens.length === manObj.authors.length) ? 0 : 1;
+        for (var ci = 0; ci < coTokens.length; ci++) {
+          var aIdx = startIdx + ci;
+          if (manObj.authors[aIdx] && coTokens[ci]) {
+            manObj.coAuthorEmails[manObj.authors[aIdx]] = coTokens[ci];
+          }
+        }
+      }
       if (waiverEl) manObj.iecWaiver = !!waiverEl.checked;
       if (consentEl) manObj.consentObtained = !!consentEl.checked;
       if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
         manObj.signedDeclarations = manObj.signedDeclarations && typeof manObj.signedDeclarations === "object" ? manObj.signedDeclarations : {};
-        var nowIso = new Date().toISOString();
+        var authFirst = (Array.isArray(manObj.authors) && manObj.authors[0]) ? manObj.authors[0] : "Corresponding Author";
+        var corrSigner = authFirst + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : "");
+        if (!manObj.signingProvenance || typeof manObj.signingProvenance !== "object") {
+          st.authSessionId = st.authSessionId || ("rmd_sess_" + Date.now());
+          var spModeSync = G.__RMD_QA_E2E_MODE ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION";
+          manObj.signingProvenance = {
+            signerIdentity: corrSigner,
+            sessionId: st.authSessionId,
+            signingProvenanceMode: spModeSync,
+            isScriptedQaRun: !!G.__RMD_QA_E2E_MODE,
+            events: []
+          };
+        } else {
+          manObj.signingProvenance.signerIdentity = corrSigner;
+          if (G.__RMD_QA_E2E_MODE) {
+            manObj.signingProvenance.signingProvenanceMode = "QA_SIMULATED_AUTHENTICATED_SESSION";
+            manObj.signingProvenance.isScriptedQaRun = true;
+          }
+        }
         for (var dsi = 0; dsi < SMD.phase1.REQUIRED_DECLARATIONS.length; dsi++) {
           var dk = SMD.phase1.REQUIRED_DECLARATIONS[dsi].key;
           var dcEl = container.querySelector("#rmd_qf_decl_" + dk);
+          var dsSignerEl = container.querySelector("#rmd_qf_decl_signer_" + dk);
+          var chosenSigner = (dsSignerEl && dsSignerEl.value) ? dsSignerEl.value : ((manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].signedBy) || corrSigner);
           if (dcEl) {
-            var prevSt = (manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].statement) || (SMD.phase1.REQUIRED_DECLARATIONS[dsi].label + " confirmed by corresponding author.");
+            var prevEntry = manObj.signedDeclarations[dk] || {};
+            var prevSt = prevEntry.statement || (SMD.phase1.REQUIRED_DECLARATIONS[dsi].label + " confirmed by corresponding author.");
             manObj.signedDeclarations[dk] = {
               statement: prevSt,
               confirmedByUser: !!dcEl.checked,
-              signedAt: dcEl.checked ? ((manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].signedAt) || nowIso) : ""
+              signedBy: chosenSigner,
+              signedAt: dcEl.checked ? (prevEntry.signedAt || new Date().toISOString()) : ""
             };
           }
         }
+        updateSigningAuthorStats(manObj);
       }
       var acSaveMod = acadMod();
       var qPid = (curProj && (curProj.id || curProj.serverId)) || st.projectId || "";
@@ -10528,6 +10671,97 @@
       return manObj;
     }
 
+    function applyRealTapDeclaration(dk, checked) {
+      var manObj = syncQuickFixInputsToMan();
+      if (!SMD.phase1 || !Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) return;
+      var tapIso = new Date().toISOString();
+      var itemSpec = null;
+      for (var sdi = 0; sdi < SMD.phase1.REQUIRED_DECLARATIONS.length; sdi++) {
+        if (SMD.phase1.REQUIRED_DECLARATIONS[sdi].key === dk) { itemSpec = SMD.phase1.REQUIRED_DECLARATIONS[sdi]; break; }
+      }
+      var dsSignerEl = container.querySelector("#rmd_qf_decl_signer_" + dk);
+      var authFirst = (Array.isArray(manObj.authors) && manObj.authors[0]) ? manObj.authors[0] : "Corresponding Author";
+      var corrSigner = (dsSignerEl && dsSignerEl.value) ? dsSignerEl.value : (authFirst + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : ""));
+      manObj.signedDeclarations = manObj.signedDeclarations || {};
+      manObj.signedDeclarations[dk] = {
+        statement: (manObj.signedDeclarations[dk] && manObj.signedDeclarations[dk].statement) || ((itemSpec ? itemSpec.label : dk) + " confirmed by " + corrSigner + "."),
+        confirmedByUser: !!checked,
+        signedBy: corrSigner,
+        signedAt: checked ? tapIso : ""
+      };
+      var spModeTap = G.__RMD_QA_E2E_MODE ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION";
+      st.authSessionId = st.authSessionId || ("rmd_sess_" + Date.now());
+      manObj.signingProvenance = manObj.signingProvenance || {
+        signerIdentity: corrSigner,
+        sessionId: st.authSessionId,
+        signingProvenanceMode: spModeTap,
+        isScriptedQaRun: !!G.__RMD_QA_E2E_MODE,
+        events: []
+      };
+      manObj.signingProvenance.signingProvenanceMode = spModeTap;
+      manObj.signingProvenance.isScriptedQaRun = !!G.__RMD_QA_E2E_MODE;
+      manObj.signingProvenance.events = Array.isArray(manObj.signingProvenance.events) ? manObj.signingProvenance.events : [];
+      manObj.signingProvenance.events.push({ key: dk, signedBy: corrSigner, signedAt: tapIso, action: checked ? "signed" : "unsigned" });
+      updateSigningAuthorStats(manObj);
+      recordIntakeProvenance(manObj, "declaration_" + dk, checked ? ("Signed by " + corrSigner) : "Unsigned", "user-tapped", { timestamp: tapIso });
+      saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+    }
+
+    function updateSigningAuthorStats(manObj) {
+      if (!manObj || !manObj.signingProvenance || !manObj.signedDeclarations) return;
+      var seen = {};
+      var uniq = [];
+      var decls = manObj.signedDeclarations;
+      var k;
+      for (k in decls) {
+        if (!Object.prototype.hasOwnProperty.call(decls, k)) continue;
+        var ent = decls[k];
+        if (!ent || !ent.confirmedByUser || !ent.signedBy) continue;
+        var sbClean = String(ent.signedBy).replace(/<[^>]+>/g, "").trim();
+        if (sbClean && !seen[sbClean.toLowerCase()]) {
+          seen[sbClean.toLowerCase()] = true;
+          uniq.push(String(ent.signedBy));
+        }
+      }
+      var listed = Array.isArray(manObj.authors) ? manObj.authors.map(function (a) { return String(a || "").trim(); }).filter(Boolean) : [];
+      var allSigned = listed.length > 0;
+      for (var li = 0; li < listed.length; li++) {
+        if (!seen[listed[li].toLowerCase()]) { allSigned = false; break; }
+      }
+      manObj.signingProvenance.distinctSigners = uniq;
+      manObj.signingProvenance.distinctSignerCount = uniq.length;
+      manObj.signingProvenance.listedAuthorsCount = listed.length;
+      manObj.signingProvenance.allListedAuthorsSigned = allSigned;
+      if (SMD.phase1 && typeof SMD.phase1.buildSigningAttestationReceipt === "function") {
+        var rcp = SMD.phase1.buildSigningAttestationReceipt(decls, manObj.signingProvenance, {
+          authorsText: listed.join(", "),
+          correspondingEmail: manObj.correspondingEmail || "",
+          coAuthorEmails: manObj.coAuthorEmails || {},
+          datasetHash: manObj.datasetHash || "",
+          title: manObj.title || ""
+        });
+        manObj.signingProvenance.attestationReceipt = rcp;
+        manObj.signingProvenance.signerIdentities = rcp.signerIdentities;
+        manObj.signingProvenance.allSignersHaveBoundEmail = rcp.allSignersHaveBoundEmail;
+        manObj.signingProvenance.unboundSigners = rcp.unboundSigners;
+        manObj.signingProvenance.receiptSha256 = rcp.receiptSha256;
+      }
+    }
+
+    if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
+      for (var dci = 0; dci < SMD.phase1.REQUIRED_DECLARATIONS.length; dci++) {
+        (function (dkKey) {
+          var chkEl = container.querySelector("#rmd_qf_decl_" + dkKey);
+          if (chkEl) {
+            chkEl.onchange = function () {
+              applyRealTapDeclaration(dkKey, !!this.checked);
+              render(container);
+            };
+          }
+        })(SMD.phase1.REQUIRED_DECLARATIONS[dci].key);
+      }
+    }
+
     var dsFileEl = container.querySelector("#rmd_qf_dataset_file");
     if (dsFileEl) {
       dsFileEl.onchange = function () {
@@ -10539,7 +10773,29 @@
           try {
             var curProj2 = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
             var tgtMan = st.manuscript || defaultManuscript(st.projectId);
-            bindDatasetCsv(String(reader.result || ""), curProj2 && (curProj2.studyType || curProj2.study_type), tgtMan);
+            var stype2 = (curProj2 && (curProj2.studyType || curProj2.study_type)) || "cohort";
+            var rawCsvStr = String(reader.result || "");
+            tgtMan.datasetName = f.name || tgtMan.datasetName;
+            if (SMD.phase1 && typeof SMD.phase1.ingestMessySpreadsheet === "function") {
+              tgtMan.rawDatasetSha256 = SMD.phase1.getSha256 ? SMD.phase1.getSha256(rawCsvStr) : "";
+              var messyRes = SMD.phase1.ingestMessySpreadsheet(rawCsvStr, { studyType: stype2, confirmedDateFormat: st.confirmedDateFormat || "" });
+              tgtMan.messyCleanupReport = messyRes;
+              if (!st.confirmedDateFormat && ((messyRes.ambiguousDates && messyRes.ambiguousDates.length) || (messyRes.cleanupDiff && messyRes.cleanupDiff.length) || (messyRes.duplicatePatientRows && messyRes.duplicatePatientRows.length))) {
+                st.pendingMessyCsv = rawCsvStr;
+                st.pendingMessyReport = messyRes;
+                st.exportNotice = "Messy spreadsheet detected (" + ((messyRes.cleanupDiff && messyRes.cleanupDiff.length) || 0) + " fixes). Confirm date format & cleanup mapping below.";
+                st.exportNoticeKind = "warn";
+                saveLocalManuscript(activeProjectId() || st.projectId, tgtMan);
+                render(container);
+                return;
+              }
+              bindDatasetCsv(messyRes.cleanedCsv || rawCsvStr, stype2, tgtMan);
+              tgtMan.cleanedDatasetSha256 = tgtMan.datasetHash;
+            } else {
+              bindDatasetCsv(rawCsvStr, stype2, tgtMan);
+            }
+            st.pendingMessyCsv = null;
+            st.pendingMessyReport = null;
             st.exportNotice = "Dataset bound & statistics recomputed (SHA-256: " + String((st.manuscript && st.manuscript.datasetHash) || "").slice(0, 12) + "...).";
             st.exportNoticeKind = "info";
           } catch (eDs) {
@@ -10549,6 +10805,78 @@
           render(container);
         };
         reader.readAsText(f);
+      };
+    }
+
+    var btnConfirmMessy = container.querySelector('[data-rmd="confirm-messy-mapping"]');
+    if (btnConfirmMessy) {
+      btnConfirmMessy.onclick = function () {
+        var fmtEl = container.querySelector("#rmd_qf_date_fmt");
+        var chosenFmt = (fmtEl && fmtEl.value) ? fmtEl.value : "DD/MM/YYYY";
+        st.confirmedDateFormat = chosenFmt;
+        if (st.pendingMessyCsv && SMD.phase1 && typeof SMD.phase1.ingestMessySpreadsheet === "function") {
+          var curProjM = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
+          var tgtManM = syncQuickFixInputsToMan();
+          var stypeM = (curProjM && (curProjM.studyType || curProjM.study_type)) || "cohort";
+          var cleanedRes = SMD.phase1.ingestMessySpreadsheet(st.pendingMessyCsv, { studyType: stypeM, confirmedDateFormat: chosenFmt });
+          tgtManM.messyCleanupReport = cleanedRes;
+          bindDatasetCsv(cleanedRes.cleanedCsv || st.pendingMessyCsv, stypeM, tgtManM);
+          tgtManM.cleanedDatasetSha256 = tgtManM.datasetHash;
+          recordIntakeProvenance(tgtManM, "messyDatasetCleanup", "Confirmed " + chosenFmt + " (" + ((cleanedRes.duplicatePatientRows && cleanedRes.duplicatePatientRows.length) || 0) + " duplicate IDs dropped)", "user-confirmed", { fileSha256: tgtManM.cleanedDatasetSha256 });
+          st.pendingMessyCsv = null;
+          st.pendingMessyReport = null;
+          st.exportNotice = "Cleaned dataset bound (" + chosenFmt + ", SHA-256: " + String(tgtManM.datasetHash || "").slice(0, 12) + "...).";
+          st.exportNoticeKind = "info";
+        }
+        render(container);
+      };
+    }
+
+    var btnVerifyPaste = container.querySelector('[data-rmd="readiness-verify-guideline-paste"]');
+    if (btnVerifyPaste) {
+      btnVerifyPaste.onclick = function () {
+        var manObj = syncQuickFixInputsToMan();
+        var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
+        var pasteTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var curProjG = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
+        var stypeG = (curProjG && (curProjG.studyType || curProjG.study_type)) || "cohort";
+        if (SMD.phase1 && typeof SMD.phase1.verifyManualGuidelinePaste === "function") {
+          var profG = SMD.phase1.loadJournalProfile(stypeG);
+          var signerG = (Array.isArray(manObj.authors) && manObj.authors[0] ? manObj.authors[0] : "Corresponding Author") + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : "");
+          var gRes = SMD.phase1.verifyManualGuidelinePaste(profG, {
+            pastedText: pasteTxt,
+            confirmedBy: signerG,
+            sessionId: st.authSessionId || ("rmd_sess_" + Date.now()),
+            confirmedAt: new Date().toISOString()
+          }, { title: manObj.title || "", studyType: stypeG });
+          var prevMeta = (manObj.guidelineUploadMeta && typeof manObj.guidelineUploadMeta === "object") ? manObj.guidelineUploadMeta : {};
+          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
+          var limCheck = null;
+          if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
+            var pMetrics = (manObj.verifiedManuscriptMetrics && typeof manObj.verifiedManuscriptMetrics === "object")
+              ? manObj.verifiedManuscriptMetrics
+              : SMD.phase1.computeManuscriptMetrics(manObj.sections || [], manObj.references || [], [], [], "");
+            limCheck = SMD.phase1.checkJournalLimits(pMetrics, gRes.profile, { studyType: stypeG });
+          }
+          manObj.guidelineUploadMeta = {
+            pastedText: pasteTxt,
+            fileSha256: gRes.userUploadedGuidelineSha256 || "",
+            limitsVerifiedStatus: gRes.limitsVerifiedStatus || "UNVERIFIED",
+            limitsVerifiedDate: gRes.limitsVerifiedDate || null,
+            liveAutoFetchStatus: preservedLiveStatus,
+            guidelineVerificationPath: gRes.ok ? "GUIDED_MANUAL_ENTRY_COMPLETED" : "UNVERIFIED_LIVE_BLOCKED",
+            sourceUrl: (gRes.profile && gRes.profile.sourceUrl) || "",
+            boundLimitsCheck: limCheck,
+            issues: gRes.issues || [],
+            uploadProvenance: gRes.uploadProvenance || null
+          };
+          saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+          st.exportNotice = gRes.ok
+            ? "Official journal guideline excerpt verified from your manual paste."
+            : (gRes.issues && gRes.issues[0] ? gRes.issues[0].message : "Paste at least 40 characters of non-stub official guidelines.");
+          st.exportNoticeKind = gRes.ok ? "info" : "warn";
+          render(container);
+        }
       };
     }
     var iecFileEl = container.querySelector("#rmd_qf_iec_file");
@@ -11326,6 +11654,7 @@
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,
     _saveLocalManuscript: saveLocalManuscript,
+    _reRender: function () { if (lastContainer) render(lastContainer); },
     showDraftPreviewModal: showDraftPreviewModal
   };
 

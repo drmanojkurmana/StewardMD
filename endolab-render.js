@@ -699,10 +699,13 @@
     ctx.save();
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
-    if (st.retro) drawRetro(ctx, st, cx, cy, R);
-    else {
+    var real = false;
+    if (st.retro) {
+      real = !!(opts.base && opts.base(ctx, cx, cy, R));   // a real retroflexed photo, when the video layer has one
+      if (!real) drawRetro(ctx, st, cx, cy, R);
+    } else {
       // opts.base paints a real video frame in place of the drawn tunnel (the frame has its own foam and residue).
-      var real = !!(opts.base && opts.base(ctx, cx, cy, R));
+      real = !!(opts.base && opts.base(ctx, cx, cy, R));
       if (!real) {
         drawTunnel(ctx, st, cx, cy, R, now);
         drawLandmarks(ctx, st, cx, cy, R, now);

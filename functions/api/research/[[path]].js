@@ -26,6 +26,7 @@ import * as pubmedConnector from "./_connectors/pubmed.js";
 import * as europepmcConnector from "./_connectors/europepmc.js";
 import * as crossrefConnector from "./_connectors/crossref.js";
 import * as s2Connector from "./_connectors/semanticscholar.js";
+import * as openalexConnector from "./_connectors/openalex.js";
 import { parseImport, matchesExistingRecord } from "./_connectors/import.js";
 import { dedupRecords, normaliseDoi } from "./_dedup.js";
 /* Phase 3 server side (docs/research/contracts/phase-3): jobs v2 + PDFs
@@ -727,6 +728,7 @@ async function submitMetaAnalysis(db, queue, uid, projectId, body, requestId) {
 const SEARCH_DATABASES = {
   pubmed: pubmedConnector, europe_pmc: europepmcConnector,
   crossref: crossrefConnector, semantic_scholar: s2Connector,
+  openalex: openalexConnector,
 };
 const VOTE_ROLES = ["owner", "editor", "analyst", "reviewer"];
 const RESOLVER_ROLES = ["owner", "editor"];
@@ -1565,7 +1567,18 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   if (gate.status) return gateErr(gate, "Searches need an owner, editor or analyst role", requestId);
   const database = body.database;
   if (!SEARCH_DATABASES[database])
-    return err(400, "invalid_search", "database must be pubmed, europe_pmc, crossref or semantic_scholar", requestId);
+    return err(400, "invalid_search", "database must be pubmed, europe_pmc, crossref, openalex or semantic_scholar", requestId);
+  if (database === "openalex" && !String(env.OPENALEX_API_KEY || "").trim()) {
+    const g = openalexConnector.buildQuotaGuidance();
+    return json({
+      available: false,
+      deferred: true,
+      database: "openalex",
+      retryAfterUtc: g.retryAfterUtc,
+      guidedRecovery: g,
+      notice: g.userGuidance,
+    }, 200, { "x-request-id": requestId });
+  }
   const query = typeof body.query === "string" ? body.query : "";
   if (!query.trim() || query.length > 4000)
     return err(400, "invalid_search", "query must be 1-4000 characters", requestId);
@@ -1586,17 +1599,31 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   const budgetMs = isEpmc ? 60000 : 80000;
   const config = {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
-    apiKey: pubmedConnector.resolveNcbiApiKey(env),
+    apiKey: database === "openalex" ? String(env.OPENALEX_API_KEY || "").trim() : pubmedConnector.resolveNcbiApiKey(env),
     plusToken: env.RESEARCH_CROSSREF_TOKEN,
     deadline: Date.now() + budgetMs,
     timeoutMs: 30000,
     maxRetries: isEpmc ? 1 : 5,
     partialOnBudget: isEpmc,
   };
+  const isOpenAlexQuotaErr = (e) => database === "openalex" && e && (e.quotaExhausted || e.dailyQuotaExhausted || e.code === "search_rate_limited" || e.code === "unavailable");
   let result;
   try {
     result = await connector.search(query, filters, dateTo, config);
-  } catch (e) { return searchFailure(env, db, uid, projectId, spec, e, requestId); }
+  } catch (e) {
+    if (isOpenAlexQuotaErr(e)) {
+      const g = e.quotaGuidance || openalexConnector.buildQuotaGuidance();
+      return json({
+        available: false,
+        deferred: true,
+        database: "openalex",
+        retryAfterUtc: g.retryAfterUtc,
+        guidedRecovery: g,
+        notice: g.userGuidance,
+      }, 200, { "x-request-id": requestId });
+    }
+    return searchFailure(env, db, uid, projectId, spec, e, requestId);
+  }
   let raws = [];
   let partial = !!result.partial;
   try {
@@ -1609,6 +1636,17 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
     }
     if (isEpmc && raws.length < result.ids.length) partial = true;
   } catch (e) {
+    if (isOpenAlexQuotaErr(e)) {
+      const g = e.quotaGuidance || openalexConnector.buildQuotaGuidance();
+      return json({
+        available: false,
+        deferred: true,
+        database: "openalex",
+        retryAfterUtc: g.retryAfterUtc,
+        guidedRecovery: g,
+        notice: g.userGuidance,
+      }, 200, { "x-request-id": requestId });
+    }
     if (isEpmc && Array.isArray(result.liteRecords) && result.liteRecords.length) {
       raws = result.liteRecords;
       partial = true;

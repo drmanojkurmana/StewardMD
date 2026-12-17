@@ -1102,8 +1102,9 @@
     if (st.filled) {
       counts = st.filled.counts || {};
       var totCnt = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt = (counts.partial || 0) + (counts.missing || 0);
+      var remReq = remainingRequiredCount();
+      var needCnt = remReq >= 0 ? remReq : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt = Math.max(0, totCnt - needCnt);
       var cntSummary = needCnt > 0
         ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
         : ("All " + totCnt + " items filled.");
@@ -1244,8 +1245,9 @@
     el = root.querySelector("[data-rmd-counts]");
     if (el) {
       var totCnt2 = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt2 = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt2 = (counts.partial || 0) + (counts.missing || 0);
+      var remReq2 = remainingRequiredCount();
+      var needCnt2 = remReq2 >= 0 ? remReq2 : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt2 = Math.max(0, totCnt2 - needCnt2);
       el.textContent = needCnt2 > 0
         ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
         : ("All " + totCnt2 + " items filled.");

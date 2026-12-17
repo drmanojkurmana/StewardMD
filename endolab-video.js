@@ -30,9 +30,9 @@
     knots.sort(function (p, q) { return p[0] - q[0]; });
     return knots;
   }
-  // The depth range the frames cover: outside it (OGD pharynx, antrum, duodenum) the drawn view is used.
-  // Covered = inside a model segment that has frames (OGD: oesophagus to the gastric body, then D2; the antrum, pylorus and
-  // bulb between them have no real footage and stay drawn). With no segment data, the whole span.
+  // The depth range the frames cover: outside it the drawn view is used.
+  // Covered = inside a model segment that has frames (OGD: every segment from the pharynx to D2). With no segment data,
+  // the whole span.
   function covers(d, segs, s, rev, alias) {
     var any = false; alias = alias || {};
     for (var i = 0; i < segs.length; i++) {
@@ -247,13 +247,36 @@
 
   function active(st) {
     var c = CFG[st.routeId], d = D[st.routeId];
-    if (!on() || !c || st.retro) return false;
+    if (!on() || !c) return false;
+    if (st.retro) return !!retroRange(st);
     if (st.routeId === "ogd" && st.findings && st.findings.length) {
       if (lesionFor(st)) return true;
       if (!allClipped(st)) return false;   // no real clip for this lesion: keep the drawn view
     }
     if (!d) return false;
     return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
+  }
+
+  // Retroflexion frames (one real retroflexed photo of the cardia, far to near), or null when none are loaded.
+  function retroRange(st) {
+    var d = D[st.routeId], r = st.routeId === "ogd" && d && d.segments ? d.segments.retro : null;
+    return r && r.length === 2 && r[1] > r[0] ? r : null;
+  }
+  // In retroflexion pulling back (lower s) brings the cardia closer: the run goes far to near from 60 cm to 42 cm,
+  // turned with the twist.
+  function drawRetroReal(ctx, st, cx, cy, R) {
+    var r = retroRange(st); if (!r) return false;
+    pick(st.routeId);
+    var t = Math.max(0, Math.min(1, (st.s - 42) / 18)), u = r[0] + (r[1] - r[0]) * (1 - t);
+    var i = Math.floor(u), j = Math.min(i + 1, r[1]), f = u - i;
+    keep(i);
+    var a = img(i), b = j > i ? img(j) : null;
+    if (!a && !b) return false;
+    var tq = M.twist(st), S = R * 2.2;
+    ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    if (a) drawFrame(ctx, a, null, cx, cy, tq, S, cx, cy, R);
+    if (b && f > 0) { ctx.globalAlpha = a ? f : 1; drawFrame(ctx, b, null, cx, cy, tq, S, cx, cy, R); ctx.globalAlpha = 1; }
+    return true;
   }
 
   // One frame: its lumen centre (fx, fy of the image) goes to screen point (px, py), turned by tq, size S.
@@ -313,6 +336,7 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
+      if (st.retro) return drawRetroReal(ctx, st, cx, cy, R);
       var lf = lesionFor(st);
       if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
       if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
