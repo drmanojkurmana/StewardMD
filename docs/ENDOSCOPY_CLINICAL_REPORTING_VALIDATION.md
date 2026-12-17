@@ -14,6 +14,8 @@ unless it says so. Nothing in this document is a performance or compatibility cl
 | Frame clock, 30-second ring, photo choice, image checks, screen finding, perspective, averaging, scene hash | `test/endoreport-sync.test.mjs` (node, synthetic images) | 10 of 10 pass |
 | MaiK route: off by default, refuses bad or identifying payloads before quota, drops invented numbers, unrecorded findings, flipped negation, figure mentions, sign-off claims | `test/endoreport-server.test.mjs` (node; the model is a stub, so this tests StewardMD's checks, not MaiK's wording) | 5 of 5 pass |
 | Wiring: flags off, nothing loads at boot, hub card hidden, no em-dash, no console logging | `test/endoreport-wiring.test.mjs` | 8 of 8 pass |
+| Speech timing contract (native branch): options reach startTranscribe only when chosen, uptime to frame clock mapping, first sentence per piece timed, speech before a stream restart untimed, older builds untimed | `test/endoreport-voice.test.mjs` (node; the Whisper component is a stand-in, so this tests the JavaScript side only) | 10 of 10 pass |
+| Capture-device contract (native branch): choice shown only with the component, frames labelled digital, buffer fills, lost feed reported, leaving stops the device | `test/run-endoreport-ui.mjs` section 11 (the component is a harness stand-in that sends the same events) | all checks pass |
 | Whole flow in the real app in headless Chrome, with a synthetic tower on a canvas as the camera and replayed timed speech | `test/run-endoreport-ui.mjs` (CI job `endoreport-ui`) | all checks pass |
 
 The replay harness is synthetic. It does not exercise a phone camera filming a real monitor, real flicker, a

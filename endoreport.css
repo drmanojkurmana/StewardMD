@@ -91,6 +91,7 @@ body.erp-lock { overflow: hidden; }
 .erp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px auto; max-width: 680px; }
 .erp-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--er-s1); border: 1px solid var(--er-line); color: var(--er-mut); }
 .erp-chip .erp-ic { font-size: 16px; }
+button.erp-chip { font: inherit; font-size: 13px; cursor: pointer; }
 .erp-chip.erp-ok { color: var(--er-ok); }
 .erp-chip.erp-bad { color: var(--er-bad); }
 .erp-chip.erp-warn { color: var(--er-warn); }

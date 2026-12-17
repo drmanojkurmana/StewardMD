@@ -1173,7 +1173,7 @@
       var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
       if (!t || !homeToolEligible(t)) return;
       modHold("ENDOLAB");
-      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("Endoscopy Lab loading…");
+      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("EndoVision loading…");
     },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): same quiet no-op when its flag is off.
     // opts: PREP.open options from a nudge tap (plan, due reviews, a subject, friends); an open PrepNucleus reopens there.
@@ -2326,7 +2326,7 @@
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
     // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
     // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
-    { act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab", sub: "Steer a scope, grade lesions",
+    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
       eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.

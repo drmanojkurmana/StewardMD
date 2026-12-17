@@ -1,5 +1,8 @@
 # Endoscopy Clinical Reporting
 
+**Shown in the app as EndoScribe, inside the EndoVision hub (owner, 2026-12-17).** Files and flags keep the
+`endoreport` names.
+
 Real OGD and colonoscopy reports from the procedure room: photographs taken from the endoscopy tower's monitor (or a
 network video source), dictation into structured findings, review, an A4 PDF, and signing. Separate from
 [[Endoscopy Lab]], the simulator, which is unchanged. Plan: `docs/ENDOSCOPY_CLINICAL_REPORTING_PLAN.md`. What still has to be
@@ -31,9 +34,15 @@ reviewed change sets it after validation.
     the view), photo choice around speech onset, image checks (blank, frozen, blocked, blur, glare, exposure, flicker
     bands), screen finding, homography and warp, temporal averaging, shutter advice for 50/60 Hz.
   - `endoreport-capture.js`: the pipeline. Sources: phone camera (getUserMedia), WebRTC (WHEP) on the local network,
-    a video element. RTSP and capture cards are refused with a plain message: they need the native component.
+    a video element, and (native branch) an external capture device through `local-plugins/capacitor-endo-capture`
+    (`Capacitor.Plugins.EndoCapture`, JPEG frames drawn into a canvas that stands in for a video element; offered only
+    when the component is present). RTSP is refused with a plain message in every build.
   - `endoreport-voice.js`: Whisper through `SMD_NATIVE` (continuous flush, else a stop/start loop), typed input. Timing is
-    "none" unless the native side sends `speechStartMs` and an epoch the frame clock knows.
+    "none" unless the native side sends speech times. The native branch adds `timing: true` to startTranscribe: the
+    Whisper plugin then reports `clock: "uptime"`, `speechStartMs`, `speechEndMs` and per-segment `t0Ms`/`t1Ms`; the
+    module maps uptime to the frame clock through `clockNow` (best of 4 readings, round trip at most 40 ms). Only the
+    first sentence of a timed piece is timed. `allowBluetooth` and `inputUID` are opt-in startTranscribe options;
+    every other Whisper caller sends exactly what it sent before (tested in `test/endoreport-voice.test.mjs`).
   - `endoreport-store.js`: IndexedDB `smd_endoreport`, AES-GCM per case, case keys wrapped by a master key in the
     Keychain or Keystore (`SMD_SECURE`) or a non-extractable browser key. Blobs are bound to their case. Drafts purge
     after 14 days. Audit log without patient details.
