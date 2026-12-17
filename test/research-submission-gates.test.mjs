@@ -588,3 +588,51 @@ test("v14 gates: scanManuscriptQaLanguage docType benchmark leaks, checkChecklis
   const badLogErr = gates.checkIdentifierVerificationLog(trials, { datasetSha256: "wrong", records: [] }, "abc123");
   assert.ok(badLogErr.some((x) => x.code === "unverified_identifier"));
 });
+
+test("v15 gates: computePrismaFromRecords, checkPrismaRecordDerivation, checkProsperoVerificationLog, checkCohortBalanceConsistency, and verified-identifier QA scan", () => {
+  const { computePrismaFromRecords } = require("../research-dataset-engine.js");
+  const exportsArr = [
+    { database: "PubMed", fileName: "sr-export-pubmed.csv", fileSha256: "h1", records: [{ record_id: "pm1" }, { record_id: "pm2" }, { record_id: "pm3" }] },
+    { database: "Europe PMC", fileName: "sr-export-epmc.csv", fileSha256: "h2", records: [{ record_id: "ep1" }, { record_id: "ep2" }] }
+  ];
+  const scr = [
+    { record_id: "sr1", consensus_stage: "excluded_title_abstract" },
+    { record_id: "sr2", consensus_stage: "fulltext_excluded", exclusion_reason: "Non-controlled design" },
+    { record_id: "sr3", consensus_stage: "included" },
+    { record_id: "sr4", consensus_stage: "included" }
+  ];
+  const derived = computePrismaFromRecords(exportsArr, scr);
+  assert.equal(derived.recordsIdentified, 5);
+  assert.equal(derived.duplicatesRemoved, 1);
+  assert.equal(derived.recordsScreened, 4);
+  assert.equal(derived.recordsExcluded, 1);
+  assert.equal(derived.reportsAssessed, 3);
+  assert.equal(derived.reportsExcluded, 1);
+  assert.equal(derived.studiesIncluded, 2);
+
+  assert.equal(gates.checkPrismaRecordDerivation(derived, exportsArr, scr).length, 0);
+  const mutatedErr = gates.checkPrismaRecordDerivation(Object.assign({}, derived, { recordsIdentified: 1264 }), exportsArr, scr);
+  assert.ok(mutatedErr.some((e) => e.code === "prisma_not_derived"));
+  const summaryOnlyErr = gates.checkPrismaRecordDerivation(derived, [], []);
+  assert.ok(summaryOnlyErr.some((e) => e.code === "prisma_not_derived"));
+
+  const goodProsp = {
+    prosperoId: "CRD42025614892",
+    verified: true,
+    registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
+    registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
+    registeredDate: "2025-10-14",
+    source: "PROSPERO Registry Lookup",
+    verifiedAt: "2026-12-17T00:00:00Z"
+  };
+  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", goodProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis").length, 0);
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", null, "BCG").some((e) => e.code === "unverified_prospero"));
+
+  const smdLeak = gates.checkCohortBalanceConsistency("Baseline covariates were closely balanced (all SMD <= 0.10).", { maxBaselineSmd: "0.15" });
+  assert.equal(smdLeak.length, 1);
+  assert.equal(smdLeak[0].code, "cohort_balance_contradiction");
+  assert.equal(gates.checkCohortBalanceConsistency("Age differed slightly (SMD 0.15).", { maxBaselineSmd: "0.15" }).length, 0);
+
+  const qaIdLeak = gates.scanManuscriptQaLanguage("Strengths include verified PubMed trial identifiers across all studies.", "manuscript");
+  assert.ok(qaIdLeak.some((e) => e.code === "qa_language_in_manuscript"));
+});

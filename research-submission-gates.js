@@ -462,6 +462,15 @@
         if (o.datasetStats && Array.isArray(o.datasetStats.trials) && o.datasetStats.trials.length && (o.requireIdentifierVerification || o.identifierVerificationLog !== undefined)) {
           issues = issues.concat(checkIdentifierVerificationLog(o.datasetStats.trials, o.identifierVerificationLog, o.datasetHash || man.datasetHash || ""));
         }
+        if (o.requireProsperoVerification || o.prosperoId || o.prosperoVerificationLog !== undefined) {
+          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title));
+        }
+        if (o.requirePrismaRecordDerivation || o.prismaCounts !== undefined || o.searchExports !== undefined || o.screeningRecords !== undefined) {
+          issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
+        }
+        if (o.datasetStats || man.datasetStats) {
+          issues = issues.concat(checkCohortBalanceConsistency(fullText, o.datasetStats || man.datasetStats));
+        }
         if (Array.isArray(o.checklistItems) && Array.isArray(o.pdfPages)) {
           issues = issues.concat(checkChecklistPageRefs(o.checklistItems, o.pdfPages));
         }
@@ -768,7 +777,8 @@
       { rx: /\bfocused\s+(?:benchmark|confirmatory)\b/i, label: "benchmark/demo search phrasing" },
       { rx: /\bclassical\s+controlled[- ]trial\s+corpus\b/i, label: "benchmark corpus phrasing" },
       { rx: /\bteaching[- ]cohort\b/i, label: "teaching/demo phrasing" },
-      { rx: /\bbenchmark\s+search\s+yield\b/i, label: "benchmark search yield phrasing" }
+      { rx: /\bbenchmark\s+search\s+yield\b/i, label: "benchmark search yield phrasing" },
+      { rx: /\bverified\s+(?:PubMed|trial)\s+(?:trial\s+)?identifiers?\b/i, label: "internal QA identifier verification phrasing" }
     ];
     for (var ri = 0; ri < rules.length; ri++) {
       var m = scanText.match(rules[ri].rx);
@@ -896,6 +906,197 @@
           study: lbl,
           pmid: tPmid,
           message: "Included trial '" + lbl + "' (PMID " + tPmid + ") has no verified source lookup record in the identifier verification log."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkPrismaRecordDerivation(prismaCounts, searchExports, screeningRecords) {
+    var issues = [];
+    if (!prismaCounts || typeof prismaCounts !== "object") {
+      issues.push({
+        severity: "P0",
+        code: "prisma_not_derived",
+        message: "PRISMA flow counts are missing and cannot be verified against search exports or screening records."
+      });
+      return issues;
+    }
+    var exps = Array.isArray(searchExports) ? searchExports : [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    if (!exps.length || !scr.length) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_not_derived",
+        message: "PRISMA flow counts are not backed by record-level search exports and deduplicated screening decisions; attach database exports and screening records or switch to Demo mode."
+      });
+      return issues;
+    }
+    var recIdentified = 0;
+    for (var ei = 0; ei < exps.length; ei++) {
+      var ex = exps[ei] || {};
+      if (!ex.fileName || !ex.fileSha256 || !Array.isArray(ex.records) || !ex.records.length) {
+        issues.push({
+          severity: "P0",
+          code: "prisma_not_derived",
+          database: String(ex.database || ("Export " + (ei + 1))),
+          message: "Database search export for " + String(ex.database || ("Export " + (ei + 1))) + " lacks record rows or file SHA-256 hash."
+        });
+      } else {
+        recIdentified += ex.records.length;
+      }
+    }
+    var recScreened = scr.length;
+    var dupRemoved = recIdentified - recScreened;
+    if (dupRemoved < 0) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_not_derived",
+        message: "Deduplicated screening record count (" + recScreened + ") exceeds total exported database records (" + recIdentified + ")."
+      });
+    }
+    var recExcludedTa = 0;
+    var repAssessed = 0;
+    var repExcluded = 0;
+    var studIncluded = 0;
+    for (var si = 0; si < scr.length; si++) {
+      var row = scr[si] || {};
+      if (!row.record_id && !row.citation && !row.pmid) {
+        issues.push({
+          severity: "P0",
+          code: "prisma_not_derived",
+          message: "Screening decision row " + (si + 1) + " is missing record_id/citation/pmid identifier."
+        });
+        break;
+      }
+      var stg = String(row.consensus_stage || "").toLowerCase().trim();
+      var ftd = String(row.fulltext_decision || "").toLowerCase().trim();
+      if (stg === "excluded_title_abstract" || stg === "title_abstract_excluded") {
+        recExcludedTa++;
+      } else if (stg === "fulltext_excluded" || stg === "excluded_fulltext" || ftd === "exclude" || ftd === "excluded") {
+        repAssessed++;
+        repExcluded++;
+        if (!String(row.exclusion_reason || "").trim()) {
+          issues.push({
+            severity: "P0",
+            code: "prisma_not_derived",
+            recordId: String(row.record_id || (si + 1)),
+            message: "Full-text excluded record '" + String(row.record_id || (si + 1)) + "' is missing an explicit exclusion reason."
+          });
+        }
+      } else if (stg === "included" || ftd === "include" || ftd === "included") {
+        repAssessed++;
+        studIncluded++;
+      } else {
+        issues.push({
+          severity: "P0",
+          code: "prisma_not_derived",
+          recordId: String(row.record_id || (si + 1)),
+          message: "Screening record '" + String(row.record_id || (si + 1)) + "' has unrecognized consensus_stage '" + stg + "'."
+        });
+      }
+    }
+    var expectedPairs = [
+      ["recordsIdentified", recIdentified],
+      ["duplicatesRemoved", dupRemoved],
+      ["recordsScreened", recScreened],
+      ["recordsExcluded", recExcludedTa],
+      ["reportsAssessed", repAssessed],
+      ["reportsExcluded", repExcluded],
+      ["studiesIncluded", studIncluded]
+    ];
+    for (var pi = 0; pi < expectedPairs.length; pi++) {
+      var fld = expectedPairs[pi][0];
+      var expVal = expectedPairs[pi][1];
+      var actVal = Number(prismaCounts[fld] != null ? prismaCounts[fld] : (fld === "duplicatesRemoved" && prismaCounts.recordsDuplicatesRemoved != null ? prismaCounts.recordsDuplicatesRemoved : NaN));
+      if (!isFinite(actVal) || actVal !== expVal) {
+        issues.push({
+          severity: "P0",
+          code: "prisma_not_derived",
+          field: fld,
+          expected: expVal,
+          actual: actVal,
+          message: "PRISMA count '" + fld + "' (" + String(actVal) + ") does not match record-derived count (" + String(expVal) + ") from attached search exports and screening decisions."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle) {
+    var issues = [];
+    var idTrim = String(prosperoId || "").trim();
+    if (!idTrim) {
+      issues.push({
+        severity: "P0",
+        code: "unverified_prospero",
+        message: "PROSPERO registration ID is required for non-demo systematic review submission."
+      });
+      return issues;
+    }
+    if (!prosperoLog || typeof prosperoLog !== "object") {
+      issues.push({
+        severity: "P0",
+        code: "unverified_prospero",
+        prosperoId: idTrim,
+        message: "PROSPERO verification log (sr-prospero-verification.json) is missing for " + idTrim + "."
+      });
+      return issues;
+    }
+    if (String(prosperoLog.prosperoId || "").trim() !== idTrim || prosperoLog.verified !== true) {
+      issues.push({
+        severity: "P0",
+        code: "unverified_prospero",
+        prosperoId: idTrim,
+        message: "PROSPERO verification log does not confirm verified registration for " + idTrim + "."
+      });
+    }
+    if (!String(prosperoLog.registryUrl || "").trim() || !String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim() || !String(prosperoLog.source || "").trim() || !String(prosperoLog.verifiedAt || "").trim()) {
+      issues.push({
+        severity: "P0",
+        code: "unverified_prospero",
+        prosperoId: idTrim,
+        message: "PROSPERO verification record for " + idTrim + " lacks required registry URL, title, registration date, source, or verification timestamp."
+      });
+    }
+    if (expectedTitle && prosperoLog.registeredTitle) {
+      var expLow = String(expectedTitle).toLowerCase();
+      var regLow = String(prosperoLog.registeredTitle).toLowerCase();
+      if (expLow.indexOf("tuberculosis") >= 0 && regLow.indexOf("tuberculosis") < 0 && regLow.indexOf("bcg") < 0) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_prospero",
+          prosperoId: idTrim,
+          message: "PROSPERO registered title does not match this systematic review topic."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkCohortBalanceConsistency(renderedText, statsObj) {
+    var issues = [];
+    var txt = String(renderedText || "");
+    if (!txt || !statsObj || typeof statsObj !== "object") return issues;
+    var maxSmd = Number(statsObj.maxBaselineSmd);
+    if (!isFinite(maxSmd)) {
+      var smdKeys = ["ageSmd", "maleSmd", "egfrSmd", "sbpSmd", "dmSmd"];
+      maxSmd = 0;
+      for (var i = 0; i < smdKeys.length; i++) {
+        var v = Number(statsObj[smdKeys[i]]);
+        if (isFinite(v) && v > maxSmd) maxSmd = v;
+      }
+    }
+    if (maxSmd > 0.10) {
+      var claimRx = /\ball\s+(?:baseline\s+)?SMD\s*(?:<=|\u2264)\s*0\.10\b|\bverified\s+by\s+SMD\s*(?:<=|\u2264)\s*0\.10\b|\bbalanced\s*\(\s*all\s+SMD\s*(?:<=|\u2264)\s*0\.10\s*\)/i;
+      var m = txt.match(claimRx);
+      if (m && m[0]) {
+        issues.push({
+          severity: "P0",
+          code: "cohort_balance_contradiction",
+          maxBaselineSmd: maxSmd.toFixed(2),
+          sample: m[0],
+          message: "Manuscript claims '" + m[0] + "', contradicting dataset Table 1 maximum baseline SMD = " + maxSmd.toFixed(2) + " (> 0.10)."
         });
       }
     }
@@ -1099,6 +1300,9 @@
     validateUploadedDocument: validateUploadedDocument,
     scanManuscriptQaLanguage: scanManuscriptQaLanguage,
     checkChecklistPageRefs: checkChecklistPageRefs,
+    checkPrismaRecordDerivation: checkPrismaRecordDerivation,
+    checkProsperoVerificationLog: checkProsperoVerificationLog,
+    checkCohortBalanceConsistency: checkCohortBalanceConsistency,
     checkIdentifierConsistency: checkIdentifierConsistency,
     checkIdentifierVerificationLog: checkIdentifierVerificationLog,
     checkPackageCompleteness: checkPackageCompleteness,

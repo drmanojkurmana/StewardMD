@@ -602,6 +602,35 @@
     var pwDmP = pw.n ? (pw.dm / pw.n) : 0, usDmP = us.n ? (us.dm / us.n) : 0;
     var pwMaleP = pw.n ? (pw.male / pw.n) : 0, usMaleP = us.n ? (us.male / us.n) : 0;
     var nTot = pw.n + us.n;
+    var ageSmdNum = stdDiffCont(pwAgeMs.mean, pwAgeMs.sd, usAgeMs.mean, usAgeMs.sd);
+    var maleSmdNum = stdDiffProp(pwMaleP, usMaleP);
+    var egfrSmdNum = stdDiffCont(pwEgfrMs.mean, pwEgfrMs.sd, usEgfrMs.mean, usEgfrMs.sd);
+    var sbpSmdNum = stdDiffCont(pwSbpMs.mean, pwSbpMs.sd, usSbpMs.mean, usSbpMs.sd);
+    var dmSmdNum = stdDiffProp(pwDmP, usDmP);
+    var smdPairs = [
+      { label: "age", val: Number(ageSmdNum.toFixed(2)) },
+      { label: "male sex", val: Number(maleSmdNum.toFixed(2)) },
+      { label: "baseline eGFR", val: Number(egfrSmdNum.toFixed(2)) },
+      { label: "systolic BP", val: Number(sbpSmdNum.toFixed(2)) },
+      { label: "diabetes mellitus", val: Number(dmSmdNum.toFixed(2)) }
+    ];
+    var maxBaselineSmdNum = 0;
+    var balancedList = [];
+    var imbalancedList = [];
+    for (var smi = 0; smi < smdPairs.length; smi++) {
+      var smv = smdPairs[smi].val;
+      if (smv > maxBaselineSmdNum) maxBaselineSmdNum = smv;
+      if (smv > 0.10) imbalancedList.push(smdPairs[smi].label + " (SMD " + smv.toFixed(2) + ")");
+      else balancedList.push(smdPairs[smi].label);
+    }
+    var balanceSummaryText;
+    if (imbalancedList.length === 0) {
+      balanceSummaryText = "Baseline demographic and prognostic covariates were closely balanced across arms (all SMD <= 0.10)";
+    } else if (balancedList.length > 0) {
+      balanceSummaryText = "Baseline covariates were well balanced (SMD <= 0.10) for " + balancedList.join(", ") + ", whereas a modest imbalance persisted in " + imbalancedList.join(", ") + " (maximum SMD " + maxBaselineSmdNum.toFixed(2) + ")";
+    } else {
+      balanceSummaryText = "Baseline covariate imbalance exceeded 0.10 across measured variables (" + imbalancedList.join(", ") + "; maximum SMD " + maxBaselineSmdNum.toFixed(2) + ")";
+    }
 
     return {
       datasetHash: hash,
@@ -673,6 +702,10 @@
         dmUsualCount: us.dm,
         dmUsualPct: (usDmP * 100).toFixed(1) + "%",
         dmSmd: stdDiffProp(pwDmP, usDmP).toFixed(2),
+        maxBaselineSmd: maxBaselineSmdNum.toFixed(2),
+        imbalancedBaselineVars: imbalancedList,
+        balanceSummaryText: balanceSummaryText,
+        censoredTotal: deaths + ltfu,
         estimand: "Adjusted Odds Ratio (multivariable logistic regression)",
         adjOr: hrSt.or,
         adjCiLo: hrSt.lo,
@@ -1141,6 +1174,63 @@
     };
   }
 
+  function computePrismaFromRecords(searchExports, screeningRecords) {
+    var exps = Array.isArray(searchExports) ? searchExports : [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var recordsIdentified = 0;
+    var byDatabase = [];
+    for (var ei = 0; ei < exps.length; ei++) {
+      var ex = exps[ei] || {};
+      var recCount = Array.isArray(ex.records) ? ex.records.length : 0;
+      recordsIdentified += recCount;
+      byDatabase.push({
+        database: String(ex.database || ex.name || ("Database " + (ei + 1))),
+        fileName: String(ex.fileName || ""),
+        fileSha256: String(ex.fileSha256 || ""),
+        records: recCount
+      });
+    }
+    var recordsScreened = scr.length;
+    var duplicatesRemoved = Math.max(0, recordsIdentified - recordsScreened);
+    var recordsExcluded = 0;
+    var reportsAssessed = 0;
+    var reportsExcluded = 0;
+    var studiesIncluded = 0;
+    var exclusionBreakdown = {};
+    for (var si = 0; si < scr.length; si++) {
+      var row = scr[si] || {};
+      var stage = String(row.consensus_stage || "").toLowerCase().trim();
+      var ftDec = String(row.fulltext_decision || "").toLowerCase().trim();
+      if (stage === "excluded_title_abstract" || stage === "title_abstract_excluded") {
+        recordsExcluded++;
+      } else if (stage === "fulltext_excluded" || stage === "excluded_fulltext" || ftDec === "exclude" || ftDec === "excluded") {
+        reportsAssessed++;
+        reportsExcluded++;
+        var rsn = String(row.exclusion_reason || "Unspecified reason").trim() || "Unspecified reason";
+        exclusionBreakdown[rsn] = (exclusionBreakdown[rsn] || 0) + 1;
+      } else if (stage === "included" || ftDec === "include" || ftDec === "included") {
+        reportsAssessed++;
+        studiesIncluded++;
+      }
+    }
+    return {
+      recordsIdentified: recordsIdentified,
+      recordsFromDatabases: recordsIdentified,
+      recordsFromOtherSources: 0,
+      duplicatesRemoved: duplicatesRemoved,
+      recordsDuplicatesRemoved: duplicatesRemoved,
+      recordsScreened: recordsScreened,
+      recordsExcluded: recordsExcluded,
+      reportsSought: reportsAssessed,
+      reportsNotRetrieved: 0,
+      reportsAssessed: reportsAssessed,
+      reportsExcluded: reportsExcluded,
+      studiesIncluded: studiesIncluded,
+      byDatabase: byDatabase,
+      exclusionBreakdown: exclusionBreakdown
+    };
+  }
+
   function computeFromDataset(studyType, csvText) {
     var raw = String(csvText || "").trim();
     var parsed = parseCsv(raw);
@@ -1170,6 +1260,7 @@
     sha256Hex: sha256Hex,
     parseCsv: parseCsv,
     computeFromDataset: computeFromDataset,
+    computePrismaFromRecords: computePrismaFromRecords,
     bindStatTokens: bindStatTokens
   };
 

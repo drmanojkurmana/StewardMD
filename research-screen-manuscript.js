@@ -7463,7 +7463,9 @@
           }
           specOpts.robAssessments = alignedRob;
         }
-        if (man && man.prismaCounts && typeof man.prismaCounts === "object") {
+        if (man && Array.isArray(man.searchExports) && Array.isArray(man.screeningRecords) && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") {
+          specOpts.prisma = extendPlain(specOpts.prisma || {}, SMD.datasetEngine.computePrismaFromRecords(man.searchExports, man.screeningRecords));
+        } else if (man && man.prismaCounts && typeof man.prismaCounts === "object") {
           specOpts.prisma = extendPlain(specOpts.prisma || {}, man.prismaCounts);
         } else if (specOpts.prisma) {
           var isDemoPr = typeof isDemoProject === "function" && isDemoProject(proj);
@@ -7480,16 +7482,16 @@
             reportsExcluded: Math.max(0, 11 - dsStudies.length),
             studiesIncluded: dsStudies.length
           } : {
-            recordsIdentified: 1264,
-            recordsFromDatabases: 1264,
+            recordsIdentified: 48,
+            recordsFromDatabases: 48,
             recordsFromOtherSources: 0,
-            recordsDuplicatesRemoved: 318,
-            recordsScreened: 946,
-            recordsExcluded: 918,
-            reportsSought: 28,
+            recordsDuplicatesRemoved: 10,
+            recordsScreened: 38,
+            recordsExcluded: 26,
+            reportsSought: 12,
             reportsNotRetrieved: 0,
-            reportsAssessed: 28,
-            reportsExcluded: Math.max(0, 28 - dsStudies.length),
+            reportsAssessed: 12,
+            reportsExcluded: Math.max(0, 12 - dsStudies.length),
             studiesIncluded: dsStudies.length
           };
         }
@@ -7916,6 +7918,13 @@
       datasetStats: mObj.datasetStats || null,
       identifierVerificationLog: mObj.identifierVerificationLog,
       requireIdentifierVerification: !isDemo && isSr,
+      prosperoId: mObj.prosperoId || "",
+      prosperoVerificationLog: mObj.prosperoVerificationLog,
+      requireProsperoVerification: !isDemo && isSr,
+      prismaCounts: mObj.prismaCounts || ((mObj.searchExports && mObj.screeningRecords && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") ? SMD.datasetEngine.computePrismaFromRecords(mObj.searchExports, mObj.screeningRecords) : undefined),
+      searchExports: mObj.searchExports,
+      screeningRecords: mObj.screeningRecords,
+      requirePrismaRecordDerivation: !isDemo && isSr,
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj
