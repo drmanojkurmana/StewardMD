@@ -146,3 +146,5 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   look is the same name as `.webp` under `figs-redraw/<book>/`, so upload BOTH when adding a figure
   (`tools/upload-redraw-figures.mjs --dir`). `libraryOnly: true` keeps a figure out of lessons, modules and Ask MaiK.
   Add new figures at the END of `redraw-figures.json`: `place/` shards point at library items by position.
+  Gemini logo: normally 96 px from the right and bottom edge, but one photo (paediatrics-v2 fig 0210) had it bigger and
+  higher; check the corner after removal, a miss leaves a dark star beside the logo.
