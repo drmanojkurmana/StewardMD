@@ -198,7 +198,9 @@ try {
   const head = await pinXY("#a3dImmRegions [data-r=head]");
   await tap(head.x, head.y);
   ok(await until(`var s=ATLAS3D._state; return s.plane.i===9 && /ct-live-body-axial\\/009\\.webp$/.test(document.getElementById('a3dCtImg').getAttribute('src')) && document.querySelector('#a3dImmRegions .atlas-chip.on').textContent==='Head';`, 8000), "Head jumps to slice 9 (brain) and lights the chip");
-  ok(await settled(60000) && await ev(`var s=ATLAS3D._state; return Math.abs(s.cam.target[1] - s.data.planes['ct-live-body-axial']['9'].pos) < 1e-3;`) === true, "the camera framed the head level");
+  // The glide to the head can start a moment after the chip lights (once the slice is ready), so a
+  // settled check taken in between passed before the camera moved. Wait for it to arrive and stop.
+  ok(await until(`var s=ATLAS3D._state; return !s.camTo && Object.keys(s.loading).length===0 && (!s.plane || s.plane.ready===true) && Math.abs(s.cam.target[1] - s.data.planes['ct-live-body-axial']['9'].pos) < 1e-3;`, 60000) === true, "the camera framed the head level");
   ok(await ev(`return ATLAS3D._state.imm.atlas.slices[8].pins.some(function(p){return p.s==='brain';});`) === true, "slice 9 pins the brain");
   await shot("imm-05-head");
   const whole = await pinXY("#a3dImmRegions [data-r='']");
