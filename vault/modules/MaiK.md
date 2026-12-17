@@ -701,3 +701,5 @@ laryngectomy for nasopharyngeal carcinoma.
 - **Model test on the Mac:** `~/medgemma-train/chat/bench.mjs` runs 100 synthetic chats through `maik-cards.js` + `maik-local.js` with the real model on port 8090.
 
 **How-to-explain follow-ups (2026-12-17).** "Not very naive in medical terms" or "I mean the same topic" carries no new subject: `maikResolveFollowup` asks the held topic again in that style, `maikCanonTopic` drops a trailing "explain simply" from the topic, the server history header tells the model never to define the message's own words, and offline uses `SMD_MAIK_CARDS.how()`.
+
+**Pages cut mid-dose and runaway lists (2026-12-17).** Encyclopedia treatment rows reached the on-phone model as raw `{"line","what","source"}` text sliced at 700 characters: 40% of treatment pages ended mid-treatment and the model invented the rest (atropine "2 mg, then 4 mg ..." into billions). `cleanPassage` now writes rows as plain text, `promptText`/`cutAt` drop source names and end at a finished statement, and `isLooping`/`cutRunaway` stop and remove a runaway line.
