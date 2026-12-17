@@ -1291,7 +1291,7 @@
   function _chooseType() {
     return _wrap('<p class="q-gate-sub">Where are you working now?</p>' +
       '<button class="q-gate-btn" data-q-act="typehosp">' + ms("local_hospital") + " Hospital</button>" +
-      '<button class="q-gate-btn" data-q-act="typeclinic" style="margin-top:10px;background:#0b5c56">' + ms("home_health") + " Personal clinic</button>" +
+      '<button class="q-gate-btn" data-q-act="typeclinic" style="margin-top:10px;background:#0b5c56;color:#fff">' + ms("home_health") + " Personal clinic</button>" +
       '<div class="q-gate-or"><span>or</span></div>' +
       '<button class="q-gate-demo" data-q-act="rolestaff">' + ms("badge") + " I'm front-desk staff</button>" +
       '<button class="q-gate-close" data-q-act="close">Close</button>');
