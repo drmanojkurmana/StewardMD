@@ -302,6 +302,30 @@ try {
     await ev(`(localStorage.removeItem('smd_display_v1'), 1)`);
   }
 
+  /* ---------- Trial colours (owner 2026-12-17: "Remove teal use better color") ---------- */
+  if (!BEFORE) {
+    const size = TABLETS[0];
+    for (const tint of ['graphite', 'blue', 'navy']) {
+      await ev(`(localStorage.setItem('smd_settings_tint', '${tint}'), 1)`);
+      await boot(size);
+      for (const dark of [false, true]) {
+        const tag = `${size.name}-${dark ? 'dark' : 'light'}-tint-${tint}`;
+        await setTheme(dark);
+        ok(await openSettings(), `${tag}: Settings opens`);
+        const ic = await ev(`getComputedStyle(document.querySelector('#sbrSettings .sv2-root .sv2-tile .sbr-ic')).color`);
+        ok(!/rgb\((15, 118, 110|14, 110, 99|45, 212, 191|47, 145, 132)\)/.test(ic), `${tag}: icons are not teal (${ic})`);
+        for (const id of ['appearance', 'profile']) {
+          await click(`#sbrSettings .sv2-root [data-sbr-act="${id}"]`); await sleep(1900);
+          const s = await ev(STATE);
+          if (s.hosted.length) ok(inPane(s), `${tag}: ${id} still opens beside the list`);
+          await shot(`${tag}-${id}`);
+        }
+        await closeSettings();
+      }
+    }
+    await ev(`(localStorage.removeItem('smd_settings_tint'), document.documentElement.removeAttribute('data-sv2-tint'), 1)`);
+  }
+
   /* ---------- Phone: unchanged slide-in pages ---------- */
   for (const size of PHONES) {
     await boot(size);

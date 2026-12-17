@@ -1988,6 +1988,8 @@
     var ov = document.createElement("div"); ov.id = "sbrSettings"; ov.className = "sbr-set-ov sv2";
     // Owner 2026-12-17: "classic premium and non vibe coded". Calm type, one-colour line icons, hairlines (settings-v2.css).
     try { if (localStorage.getItem("smd_settings_classic") !== "0") ov.classList.add("sv2-classic"); } catch (e) { ov.classList.add("sv2-classic"); }
+    // Owner 2026-12-17: "Remove teal use better color". Trial colours for Settings: smd_settings_tint = graphite | blue | navy.
+    try { var tn = localStorage.getItem("smd_settings_tint") || ""; if (/^(graphite|blue|navy)$/.test(tn)) document.documentElement.setAttribute("data-sv2-tint", tn); else document.documentElement.removeAttribute("data-sv2-tint"); } catch (e) {}
     ov.setAttribute("data-settings-ui", "v2"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Settings");
     var root = document.createElement("div"); root.className = "sv2-page sv2-root"; root.setAttribute("data-sv2-page", "root");
     root.innerHTML = v2nav("Settings", true) + '<div class="sv2-body"><div class="sv2-results" hidden aria-live="polite"></div><div class="sv2-groups">' + v2rootHTML() + "</div></div>";

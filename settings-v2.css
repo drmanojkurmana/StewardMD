@@ -253,6 +253,16 @@ html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2
 html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#fb923c}
 html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-shadow:none}
 html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel::before,html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel+.sv2-row::before{display:block}
+/* Owner 2026-12-17: "Remove teal use better color teal looks so vibe coded feel". Calm trial colours for Settings and the
+   pages it opens (html[data-sv2-tint], set from localStorage smd_settings_tint): graphite like Apple's own, iOS blue, deep navy. */
+html[data-sv2-tint="graphite"]{--sv2-t:#48484a;--sv2-t-soft:#e9e9eb}
+html[data-sv2-tint="graphite"] body:is(.dark,.v3-dark){--sv2-t:#8e8e93;--sv2-t-soft:#2c2c2e}
+html[data-sv2-tint="blue"]{--sv2-t:#007aff;--sv2-t-soft:#e5f0ff}
+html[data-sv2-tint="blue"] body:is(.dark,.v3-dark){--sv2-t:#0a84ff;--sv2-t-soft:#0b2540}
+html[data-sv2-tint="navy"]{--sv2-t:#1f3b63;--sv2-t-soft:#e7edf6}
+html[data-sv2-tint="navy"] body:is(.dark,.v3-dark){--sv2-t:#5a86c5;--sv2-t-soft:#14243a}
+html[data-sv2-tint] body #sbrSettings.sv2.sv2-classic{--v2-acc:var(--sv2-t);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft)}
+html[data-sv2-tint] body :is(.sv2-inpane,#hvSheet.sbr-pushed){--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft);--rds-primary:var(--sv2-t);--rds-primary-soft:var(--sv2-t-soft);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t)}
 
 /* ================= Sidebar drawer: solid, never see-through =================
    The drawer was frosted glass in every app look, so the home screen showed through it as mint
