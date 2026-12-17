@@ -613,7 +613,12 @@
       var o = opts || {};
       st.localMode = true;
       st.localReviewerName = String(o.reviewerName || "Clinician Reviewer").trim();
+      st.localReviewer1Email = String(o.reviewer1Email || o.reviewerEmail || "").trim();
+      st.localReviewer2Name = String(o.reviewer2Name || "").trim();
+      st.localReviewer2Email = String(o.reviewer2Email || "").trim();
       st.localAdjudicatorName = String(o.adjudicatorName || "").trim();
+      st.localAdjudicatorEmail = String(o.adjudicatorEmail || "").trim();
+      st.localScreeningMode = String(o.screeningMode || (st.localReviewer2Name ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter")).trim();
       st.localIsScriptedQa = Boolean(o.isScriptedQaRun || G.__RMD_QA_E2E_MODE);
       st.localProvenanceMode = String(o.provenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"));
       st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
@@ -626,11 +631,81 @@
         var row = st.localRecords[i] || {};
         var cs = String(row.consensus_stage || "").toLowerCase();
         var dis = String(row.disagreement || "").toLowerCase() === "yes";
-        if (cs === "fulltext_excluded" || cs === "included" || dis) {
+        if (cs === "fulltext_excluded" || cs === "excluded_fulltext" || cs === "included" || dis) {
           st.localFlaggedIds.push(String(row.record_id || row.id || ("REC_" + i)));
         }
       }
       st.localIdx = 0;
+      if (st.localContainer) renderLocalWizard(st.localContainer);
+      return getLocalWizardSnapshot();
+    },
+    recordDualHumanScreeningDecision: function (recordId, reviewer1Decision, reviewer2Decision, opts) {
+      var o = opts || {};
+      var nowIso = new Date().toISOString();
+      var ts1 = String(o.reviewer1Timestamp || nowIso).trim();
+      var ts2 = String(o.reviewer2Timestamp || nowIso).trim();
+      var tsAdj = String(o.adjudicatorTimestamp || o.eventTimestamp || ts2 || ts1).trim();
+      var evTs = String(o.eventTimestamp || ts1).trim();
+      var r1Name = String(o.reviewer1Name || st.localReviewerName || "Clinician Reviewer 1").trim();
+      var r2Name = String(o.reviewer2Name || st.localReviewer2Name || "Clinician Reviewer 2").trim();
+      var adjName = String(o.adjudicatorName || st.localAdjudicatorName || "").trim();
+      var r1Clean = r1Name.replace(/^Dr\.?\s+/i, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var r2Clean = r2Name.replace(/^Dr\.?\s+/i, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var adjClean = adjName.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var r1Id = String(o.reviewer1Id || ("R1:" + (r1Clean || "Clinician1")));
+      var r2Id = String(o.reviewer2Id || ("R2:" + (r2Clean || "Clinician2")));
+      var adjId = adjName ? String(o.adjudicatorId || ("Adj:" + adjClean)) : "";
+      var normR1 = r1Name.toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+      var normR2 = r2Name.toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+      var normAdj = adjName.toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+      var distinctAdj = Boolean(adjId && normAdj && normAdj !== normR1 && normAdj !== normR2);
+      st.localReviewer2Name = r2Name;
+      if (o.reviewer2Email) st.localReviewer2Email = String(o.reviewer2Email).trim();
+      if (adjName) st.localAdjudicatorName = adjName;
+      if (o.adjudicatorEmail) st.localAdjudicatorEmail = String(o.adjudicatorEmail).trim();
+      st.localScreeningMode = "dual_human_reviewer_with_third_adjudicator";
+      for (var i = 0; i < st.localRecords.length; i++) {
+        var row = st.localRecords[i];
+        if (String(row.record_id || row.id) !== String(recordId)) continue;
+        var d1 = String(reviewer1Decision || row.consensus_stage || "").toLowerCase();
+        var d2 = String(reviewer2Decision || row.consensus_stage || "").toLowerCase();
+        var isDis = Boolean(String(row.disagreement || "").toLowerCase() === "yes" || (d1 && d2 && d1 !== d2));
+        row.disagreement = isDis ? "yes" : "no";
+        row.reviewer1_decision = d1;
+        row.reviewer2_decision = d2;
+        row.reviewer1_id = r1Id;
+        row.reviewer2_id = r2Id;
+        row.reviewer1_timestamp = ts1;
+        row.reviewer2_timestamp = ts2;
+        if (o.reason) row.exclusion_reason = String(o.reason);
+        row.adjudicator_id = isDis ? adjId : "";
+        row.adjudicator_timestamp = (isDis && distinctAdj) ? tsAdj : "";
+        if (o.resolutionNote) {
+          row.resolution_note = String(o.resolutionNote);
+        } else if (isDis && distinctAdj) {
+          row.resolution_note = adjName + " (third adjudicator) resolved R1 vs R2 disagreement -> " + String(row.consensus_stage || d1);
+        } else if (!isDis) {
+          row.resolution_note = "Dual human agreement (" + r1Id + " & " + r2Id + ") -> " + String(row.consensus_stage || d1);
+        }
+        row.screening_mode = "dual_human_reviewer_with_third_adjudicator";
+        st.localEvents.push({
+          record_id: String(recordId),
+          action: (row.consensus_stage || d1) === "included" ? "include" : ((row.consensus_stage || d1) === "fulltext_excluded" || (row.consensus_stage || d1) === "excluded_fulltext" ? "exclude_ft" : "exclude_ta"),
+          consensus_stage: row.consensus_stage || d1,
+          reviewer1_id: r1Id,
+          reviewer1_decision: d1,
+          reviewer1_timestamp: ts1,
+          reviewer2_id: r2Id,
+          reviewer2_decision: d2,
+          reviewer2_timestamp: ts2,
+          disagreementAdjudicated: isDis,
+          adjudicator_id: isDis ? adjId : "",
+          adjudicator_timestamp: (isDis && distinctAdj) ? tsAdj : "",
+          timestamp: evTs
+        });
+        break;
+      }
+      if (st.localIdx + 1 < st.localFlaggedIds.length) st.localIdx++;
       if (st.localContainer) renderLocalWizard(st.localContainer);
       return getLocalWizardSnapshot();
     },
@@ -705,30 +780,46 @@
       }
       if (String(r.disagreement || "").toLowerCase() === "yes") disCount++;
     }
-    var revCleanSnap = String(st.localReviewerName || "Clinician Reviewer").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    var revCleanSnap = String(st.localReviewerName || "Clinician Reviewer").trim().replace(/^Dr\.?\s+/i, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    var rev2CleanSnap = String(st.localReviewer2Name || "").trim().replace(/^Dr\.?\s+/i, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     var adjCleanSnap = String(st.localAdjudicatorName || "").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-    var distinctAdj = Boolean(adjCleanSnap && adjCleanSnap !== revCleanSnap);
+    var normR1Snap = String(st.localReviewerName || "").toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+    var normR2Snap = String(st.localReviewer2Name || "").toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+    var normAdjSnap = String(st.localAdjudicatorName || "").toLowerCase().replace(/\b(dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+    var hasDualHuman = Boolean(st.localScreeningMode === "dual_human_reviewer_with_third_adjudicator" && rev2CleanSnap && normR2Snap !== normR1Snap);
+    var distinctAdj = Boolean(adjCleanSnap && normAdjSnap && normAdjSnap !== normR1Snap && (!hasDualHuman || normAdjSnap !== normR2Snap));
     var adjLabelSnap = distinctAdj ? ("Adj:" + adjCleanSnap) : "";
     var isQaRun = !!st.localIsScriptedQa;
-    var revRole = isQaRun
-      ? ("QA-Simulated Single Reviewer (" + st.localEvents.length + " Decisions Exercised: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)")
-      : ("Authenticated Single Clinician Reviewer (" + st.localEvents.length + " Decisions Confirmed: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)");
+    var revRole = hasDualHuman
+      ? ((isQaRun ? "QA-Simulated Independent Reviewer 1" : "Authenticated Independent Reviewer 1") + " (" + st.localEvents.length + " Flagged Decisions: " + ftCount + " Full-Text + " + clinTaCount + " TA)")
+      : (isQaRun
+        ? ("QA-Simulated Single Reviewer (" + st.localEvents.length + " Decisions Exercised: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)")
+        : ("Authenticated Single Clinician Reviewer (" + st.localEvents.length + " Decisions Confirmed: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)"));
+    var reviewersArr = hasDualHuman
+      ? [
+          { id: "R1:" + (revCleanSnap || "Clinician1"), name: st.localReviewerName, email: st.localReviewer1Email || "", role: revRole },
+          { id: "R2:" + rev2CleanSnap, name: st.localReviewer2Name, email: st.localReviewer2Email || "", role: (isQaRun ? "QA-Simulated Independent Reviewer 2" : "Authenticated Independent Reviewer 2") + " (" + st.localEvents.length + " Flagged Decisions: " + ftCount + " Full-Text + " + clinTaCount + " TA)" },
+          { id: adjLabelSnap || ("Adj:" + adjCleanSnap), name: st.localAdjudicatorName, email: st.localAdjudicatorEmail || "", role: "Distinct Third Adjudicator (" + disCount + " Disagreements Only)" },
+          { id: "RuleEngine_Automated_TA_Prefilter", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Straightforward Automated-Only TA Exclusions by Design)" }
+        ]
+      : [
+          { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
+          { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
+        ];
     var prov = {
       isFixtureScreening: isQaRun ? true : false,
       isScriptedQaRun: isQaRun,
       provenanceMode: st.localProvenanceMode || (isQaRun ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
-      screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+      screeningModeUsed: hasDualHuman ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter",
       taExclusionPolicy: "automated_only_by_design_prisma_item_8",
       requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaRun ? "exercised in QA" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
       adjudicatorIdentity: adjLabelSnap,
+      adjudicatorEmail: distinctAdj ? (st.localAdjudicatorEmail || "") : "",
       distinctAdjudicatorUsed: distinctAdj,
       authenticatedSessionId: isQaRun ? "" : st.localSessionId,
       qaSimulatedSessionId: isQaRun ? st.localSessionId : "",
       authenticatedUser: isQaRun ? "" : st.localReviewerName,
-      reviewers: [
-        { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
-        { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
-      ],
+      reviewers: reviewersArr,
       clinicianWizardEvents: st.localEvents.slice()
     };
     if (SMD.gates && typeof SMD.gates.deriveScreeningProvenance === "function") {

@@ -738,3 +738,39 @@ test("v47 phase1: buildSigningAttestationReceipt, coauthor_attestation_incomplet
   assert.equal(genuineGreen.light, "GREEN");
   assert.equal(genuineGreen.submissionBlocked, false);
 });
+
+test("v48 phase1: recomputable attestationReceipt canonical payload + unbound_signer_identity enforcement", () => {
+  const unboundDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:04.500Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:14.200Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:19.000Z" }
+  };
+  const failRes = phase1.validateSignedDeclarations(
+    unboundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(failRes.ok, false);
+  assert.ok(failRes.issues.some((i) => i.code === "unbound_signer_identity" && i.unboundSigners.includes("Prof. Rajeshwari Gowda")));
+
+  const boundDecls = Object.assign({}, unboundDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:14.200Z" }
+  });
+  const okRes = phase1.validateSignedDeclarations(
+    boundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.attestationReceipt.allSignersHaveBoundEmail, true);
+  assert.equal(okRes.attestationReceipt.unboundSigners.length, 0);
+  assert.equal(phase1.getSha256(okRes.attestationReceipt.canonicalReceiptPayload), okRes.attestationReceipt.receiptSha256);
+  for (const k of Object.keys(okRes.attestationReceipt.perDeclarationReceipts)) {
+    const p = okRes.attestationReceipt.perDeclarationReceipts[k];
+    assert.ok(p.signerEmail && p.canonicalInput);
+    assert.equal(phase1.getSha256(p.canonicalInput), p.attestationSha256);
+  }
+});

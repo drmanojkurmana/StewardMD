@@ -1007,13 +1007,29 @@
     { key: "aiUse", label: "AI Assistance Disclosure Statement" }
   ];
 
+  function extractEmailAddress(str) {
+    var m = String(str || "").match(/<\s*([^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)\s*>/);
+    if (m) return m[1].trim().toLowerCase();
+    var m2 = String(str || "").match(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/);
+    return m2 ? m2[1].trim().toLowerCase() : "";
+  }
+
   function buildSigningAttestationReceipt(declObj, signingMeta, bindMeta) {
     var d = (declObj && typeof declObj === "object") ? declObj : {};
     var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
     var bm = (bindMeta && typeof bindMeta === "object") ? bindMeta : {};
     var authorsRaw = Array.isArray(bm.authorsText) ? bm.authorsText.join(", ") : String(bm.authorsText || sm.authorsText || "");
     var listedAuthors = authorsRaw ? authorsRaw.split(",").map(function (a) { return String(a || "").trim(); }).filter(Boolean) : [];
+    var emailMapRaw = (bm.coAuthorEmails && typeof bm.coAuthorEmails === "object") ? bm.coAuthorEmails : ((sm.coAuthorEmails && typeof sm.coAuthorEmails === "object") ? sm.coAuthorEmails : {});
+    var emailLookup = {};
+    var ek;
+    for (ek in emailMapRaw) {
+      if (Object.prototype.hasOwnProperty.call(emailMapRaw, ek) && emailMapRaw[ek]) {
+        emailLookup[String(ek || "").replace(/<[^>]+>/g, "").trim().toLowerCase()] = String(emailMapRaw[ek]).trim().toLowerCase();
+      }
+    }
     var seenNames = {};
+    var signerMap = {};
     var distinctSigners = [];
     var perDeclarationReceipts = {};
     var datasetHash = String(bm.datasetHash || sm.datasetHash || "");
@@ -1025,19 +1041,38 @@
       var sb = String(entry.signedBy || "").trim();
       var sat = String(entry.signedAt || "").trim();
       var stmt = String(entry.statement || "").trim();
+      var sbClean = sb.replace(/<[^>]+>/g, "").trim();
+      var sEmail = extractEmailAddress(sb) || String(entry.signerEmail || "").trim().toLowerCase() || (sbClean ? (emailLookup[sbClean.toLowerCase()] || "") : "");
+      if (!sEmail && sbClean && listedAuthors.length && sbClean.toLowerCase() === listedAuthors[0].replace(/<[^>]+>/g, "").trim().toLowerCase()) {
+        sEmail = String(bm.correspondingEmail || sm.correspondingEmail || "").trim().toLowerCase();
+      }
+      var sbCanonical = (sbClean && sEmail && sb.indexOf("<") < 0) ? (sbClean + " <" + sEmail + ">") : sb;
       var signedOk = Boolean(entry.confirmedByUser === true || (entry.qaSimulatedAutoSigned === true && /QA_SIMULATED/i.test(String(sm.signingProvenanceMode || ""))));
-      if (signedOk && sb) {
-        var sbClean = sb.replace(/<[^>]+>/g, "").trim();
+      if (signedOk && sbCanonical) {
         if (sbClean && !seenNames[sbClean.toLowerCase()]) {
           seenNames[sbClean.toLowerCase()] = true;
-          distinctSigners.push(sb);
+          distinctSigners.push(sbCanonical);
+        }
+        if (sbClean) {
+          var sk = sbClean.toLowerCase();
+          if (!signerMap[sk]) {
+            signerMap[sk] = { name: sbClean, email: sEmail, hasBoundEmail: Boolean(sEmail), declarationsSigned: [] };
+          } else if (!signerMap[sk].email && sEmail) {
+            signerMap[sk].email = sEmail;
+            signerMap[sk].hasBoundEmail = true;
+          }
+          signerMap[sk].declarationsSigned.push(item.key);
         }
       }
+      var canonicalInput = [item.key, sbCanonical, sat, stmt, datasetHash, titleStr].join("|");
       perDeclarationReceipts[item.key] = {
-        signed: Boolean(signedOk && sb && sat),
-        signedBy: sb,
+        signed: Boolean(signedOk && sbCanonical && sat),
+        signedBy: sbCanonical,
+        signerName: sbClean,
+        signerEmail: sEmail,
         signedAt: sat,
-        attestationSha256: getSha256([item.key, sb, sat, stmt, datasetHash, titleStr].join("|"))
+        canonicalInput: canonicalInput,
+        attestationSha256: getSha256(canonicalInput)
       };
     }
     var missingCoAuthors = [];
@@ -1047,9 +1082,20 @@
         missingCoAuthors.push(authName);
       }
     }
+    var signerIdentities = [];
+    var unboundSigners = [];
+    var smk;
+    for (smk in signerMap) {
+      if (Object.prototype.hasOwnProperty.call(signerMap, smk)) {
+        signerIdentities.push(signerMap[smk]);
+        if (!signerMap[smk].email) unboundSigners.push(signerMap[smk].name);
+      }
+    }
+    var allSignersHaveBoundEmail = signerIdentities.length > 0 && unboundSigners.length === 0;
     var allListedAuthorsSigned = listedAuthors.length > 0 && missingCoAuthors.length === 0 && distinctSigners.length > 0;
+    var canonicalReceiptPayload = JSON.stringify(perDeclarationReceipts);
     return {
-      schemaVersion: "v47-signing-attestation-receipt",
+      schemaVersion: "v48-signing-attestation-receipt",
       signingProvenanceMode: String(sm.signingProvenanceMode || "UNSPECIFIED"),
       sessionId: String(sm.sessionId || ""),
       datasetHash: datasetHash,
@@ -1057,10 +1103,14 @@
       listedAuthorsCount: listedAuthors.length,
       distinctSigners: distinctSigners,
       distinctSignerCount: distinctSigners.length,
+      signerIdentities: signerIdentities,
+      unboundSigners: unboundSigners,
+      allSignersHaveBoundEmail: allSignersHaveBoundEmail,
       missingCoAuthors: missingCoAuthors,
       allListedAuthorsSigned: allListedAuthorsSigned,
       perDeclarationReceipts: perDeclarationReceipts,
-      receiptSha256: getSha256(JSON.stringify(perDeclarationReceipts))
+      canonicalReceiptPayload: canonicalReceiptPayload,
+      receiptSha256: getSha256(canonicalReceiptPayload)
     };
   }
 
@@ -1145,6 +1195,8 @@
     }
     var receipt = buildSigningAttestationReceipt(d, sm, {
       authorsText: (context && context.authorsText) || sm.authorsText || "",
+      correspondingEmail: (context && context.correspondingEmail) || sm.correspondingEmail || "",
+      coAuthorEmails: (context && context.coAuthorEmails) || sm.coAuthorEmails || {},
       datasetHash: sm.datasetHash || (context && context.datasetHash) || "",
       title: (context && context.title) || sm.title || ""
     });
@@ -1156,6 +1208,14 @@
         listedAuthorsCount: receipt.listedAuthorsCount,
         distinctSignerCount: receipt.distinctSignerCount,
         message: "Multi-author per-author signing incomplete: " + receipt.missingCoAuthors.join(", ") + " must individually attest declarations before export."
+      });
+    }
+    if (sm.requireBoundSignerIdentities === true && receipt.unboundSigners && receipt.unboundSigners.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "unbound_signer_identity",
+        unboundSigners: receipt.unboundSigners.slice(),
+        message: "Per-author signing requires a bound email/account identity for every signer (" + receipt.unboundSigners.join(", ") + " missing institutional email)."
       });
     }
     attachGuidance(issues, context);
@@ -1175,6 +1235,8 @@
         distinctSignerCount: receipt.distinctSignerCount,
         listedAuthorsCount: receipt.listedAuthorsCount,
         allListedAuthorsSigned: receipt.allListedAuthorsSigned,
+        allSignersHaveBoundEmail: receipt.allSignersHaveBoundEmail,
+        unboundSigners: receipt.unboundSigners,
         receiptSha256: receipt.receiptSha256
       },
       attestationReceipt: receipt,

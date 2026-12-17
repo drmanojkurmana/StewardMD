@@ -1091,7 +1091,7 @@
     var txt = String(manuscriptText || "");
     if (derived.derivedMode !== "verified_human_wizard_events" && txt) {
       var claimsHumanScreen = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted|adjudicated\s+during\s+the\s+live\s+wizard\s+session|lead\s+clinician\s+verified\s+2x2|clinician\s+extracted\s+2x2/i.test(txt);
-      var admitsFixturePending = /pending\s+(?:real|live)\s+clinician\s+(?:screening|confirmation)|automated\s+triage\s+fixture|fixture\s+triage|qa[- ]simulated\s+single[- ]reviewer/i.test(txt);
+      var admitsFixturePending = /pending\s+(?:real|live)\s+clinician\s+(?:screening|confirmation)|automated\s+triage\s+fixture|fixture\s+triage|qa[- ]simulated\s+(?:single|dual)[- ]reviewer/i.test(txt);
       if (claimsHumanScreen || !admitsFixturePending) {
         issues.push({
           severity: "P0",
@@ -1188,6 +1188,14 @@
     }
 
     var revs = Array.isArray(prov.reviewers) ? prov.reviewers : [];
+    var normalizePersonToken = function (val) {
+      return String(val || "")
+        .replace(/^(?:R1|R2|Adj)\s*:\s*/i, "")
+        .replace(/\b(?:Single_Reviewer|Clinician|Dr|Prof|Mr|Ms)\.?\s*/gi, "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toLowerCase();
+    };
     var hasSecondHuman = false;
     for (var rvi = 0; rvi < revs.length; rvi++) {
       var rvId = String((revs[rvi] && revs[rvi].id) || "");
@@ -1201,6 +1209,7 @@
     var badAutoRows = [];
     var unscopedAdjudicatorIds = [];
     var badConsensusNotes = [];
+    var selfAdjudicatedIds = [];
     for (var si = 0; si < scr.length; si++) {
       var r = scr[si] || {};
       var rid = String(r.record_id || "");
@@ -1208,6 +1217,7 @@
       var isDisagree = String(r.disagreement || "").toLowerCase() === "yes";
       var isEventRow = stg === "included" || stg === "fulltext_excluded" || stg === "excluded_fulltext" || isDisagree;
       var r1Id = String(r.reviewer1_id || "");
+      var r2Id = String(r.reviewer2_id || "");
       var r1Ts = String(r.reviewer1_timestamp || "").trim();
       var r2Ts = String(r.reviewer2_timestamp || "").trim();
       var adjId = String(r.adjudicator_id || "").trim();
@@ -1221,6 +1231,19 @@
         var matchedEv = evById[rid];
         if (!matchedEv || !r1Ts || (matchedEv.timestamp && r1Ts !== String(matchedEv.timestamp).trim()) || /Pending/i.test(r1Id)) {
           missingEventRows.push(rid || ("row_" + si));
+        }
+        if (hasSecondHuman) {
+          if (!r2Id || /automated|prefilter|rule/i.test(r2Id) || !r2Ts || (matchedEv && matchedEv.reviewer2_timestamp && r2Ts !== String(matchedEv.reviewer2_timestamp).trim())) {
+            missingEventRows.push(rid || ("row_" + si));
+          }
+          if (isDisagree && adjId) {
+            var normAdj = normalizePersonToken(adjId);
+            var normR1 = normalizePersonToken(r1Id);
+            var normR2 = normalizePersonToken(r2Id);
+            if ((normAdj && normR1 && normAdj === normR1) || (normAdj && normR2 && normAdj === normR2) || /single[- ]reviewer\s+clinician\s+adjudication/i.test(resNote)) {
+              selfAdjudicatedIds.push(rid || ("row_" + si));
+            }
+          }
         }
         if (isDisagree && (!adjId || /Pending/i.test(adjId))) {
           missingEventRows.push(rid || ("row_" + si));
@@ -1237,6 +1260,15 @@
           badAutoRows.push(rid || ("row_" + si));
         }
       }
+    }
+
+    if (selfAdjudicatedIds.length) {
+      issues.push({
+        severity: "P0",
+        code: "self_adjudication_detected",
+        selfAdjudicatedIds: selfAdjudicatedIds.slice(0, 10),
+        message: "Disagreement row(s) (" + selfAdjudicatedIds.join(", ") + ") use self-adjudication where adjudicator matches Reviewer 1 or Reviewer 2 instead of a distinct third adjudicator."
+      });
     }
 
     if (missingEventRows.length || stalePendingIds.length || badAutoRows.length || unscopedAdjudicatorIds.length || badConsensusNotes.length) {
@@ -3070,6 +3102,34 @@
         next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact automated-only + clinician TA counts and actual rendered PDF page numbers.",
         help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Counts."
       },
+      self_adjudication_detected: {
+        what: "One or more disagreement rows (" + (Array.isArray(it.selfAdjudicatedIds) && it.selfAdjudicatedIds.length ? it.selfAdjudicatedIds.join(", ") : "see screening CSV") + ") were adjudicated by Reviewer 1 or Reviewer 2 instead of a distinct third adjudicator.",
+        why: "In dual independent screening, letting either primary screener resolve their own disagreement violates PRISMA 2020 independent adjudication standards.",
+        next: "Assign a distinct third clinician adjudicator (different name and email from Reviewer 1 and Reviewer 2) to adjudicate the disagreement rows in Step 3 Screening Wizard.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Assign Distinct Third Adjudicator for Disagreements.",
+        tpl: "Independent Dual Screening + Third-Party Adjudication Log",
+        ex: "Assign Prof. Karthik Narayanan (distinct third adjudicator) on the 5 disagreement rows while keeping Reviewer 1 and Reviewer 2 independent."
+      },
+      unbound_signer_identity: {
+        what: "One or more co-author declaration signatures (" + (Array.isArray(it.unboundSigners) && it.unboundSigners.length ? it.unboundSigners.join(", ") : "listed co-author") + ") lack a bound institutional email/account identity.",
+        why: "Anonymous co-author name strings without a verified email identity cannot establish who individually signed each journal declaration.",
+        next: "Enter each co-author's institutional email in Guided Intake or alongside the signer selector and re-sign that declaration individually.",
+        help: "Open ResearchMD -> Declarations -> Bind Institutional Email for Every Signing Co-Author.",
+        tpl: "Bound Co-Author Signer Format: Full Name <email@institution.edu>",
+        ex: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>"
+      },
+      blocked_declarations_all_verified_contradiction: {
+        what: "The blocked package declarations text still says 'All guided intake, ethics, consent, signing, guidelines, and dataset gates verified' while Readiness is RED / submission-blocked.",
+        why: "Telling a clinician or editor inside declarations that every gate is verified while submission is actually blocked creates contradictory readiness claims.",
+        next: "Derive declarations.Submission Status strictly from the live gate evaluation so blocked exports name the exact remaining blocker instead of claiming all gates are verified.",
+        help: "Open ResearchMD -> Package Export -> Sync Declarations Status with Readiness Light."
+      },
+      duplicate_checklist_limits_contradiction: {
+        what: "The checklistSummary contains conflicting 'Journal Limits Check: UNVERIFIED' and 'Journal Limits Check: VERIFIED_BY_USER_UPLOAD' lines in the same document.",
+        why: "Keeping a stale UNVERIFIED limits line alongside a verified manual/uploaded guideline line confuses authors and editorial checks.",
+        next: "Recompute checklistSummary cleanly from guidelineUploadMeta so only the single current Journal Limits Check status line is emitted.",
+        help: "Open ResearchMD -> Journal Limits -> Rebuild Single-Source Checklist Summary."
+      },
       exported_folder_incomplete: {
         what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
         why: "A cover letter or intake provenance claiming an uploaded IRB waiver, IEC certificate, or consent PDF without including that hash-verified file in the submission folder leaves the journal with unsubstantiated claims.",
@@ -3987,6 +4047,22 @@
           code: "cover_status_mismatch_when_blocked",
           detail: f.name + " claims Ready/GREEN status on a blocked package",
           message: "Blocked package field '" + f.name + "' falsely claims Ready/GREEN status while submissionBlocked is true."
+        });
+      }
+      if (f.name === "declarations" && /All\s+guided\s+intake,\s*ethics,\s*consent,\s*signing,\s*guidelines,\s*and\s*dataset\s+gates\s+verified/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "blocked_declarations_all_verified_contradiction",
+          detail: "declarations claims all gates verified on a blocked package",
+          message: "Blocked package 'declarations' falsely claims all gates are verified while submissionBlocked is true."
+        });
+      }
+      if (f.name === "checklistSummary" && /Journal\s+Limits\s+Check:\s*UNVERIFIED/i.test(f.text) && /Journal\s+Limits\s+Check:\s*VERIFIED_BY_USER_UPLOAD/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "duplicate_checklist_limits_contradiction",
+          detail: "checklistSummary has conflicting UNVERIFIED and VERIFIED_BY_USER_UPLOAD limits lines",
+          message: "Package 'checklistSummary' contains contradictory UNVERIFIED and VERIFIED_BY_USER_UPLOAD Journal Limits Check lines."
         });
       }
       if ((f.name === "coverLetter" || f.name === "manuscriptPdf" || f.name === "coverPdf" || f.name === "checklistPdf") &&

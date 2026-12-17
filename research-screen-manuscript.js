@@ -8421,11 +8421,15 @@
       ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
       : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
     var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
-    var isGateRed = !isDemoPkg && gateSnapshot && gateSnapshot.ok === false;
+    var spModePkg = (man && man.signingProvenance && man.signingProvenance.signingProvenanceMode) ? String(man.signingProvenance.signingProvenanceMode) : "";
+    var isQaSimPkg = !!(man && man.signingProvenance && (/QA_SIMULATED/i.test(spModePkg) || man.signingProvenance.isScriptedQaRun === true));
+    var isGateRed = !isDemoPkg && ((gateSnapshot && gateSnapshot.ok === false) || isQaSimPkg);
     var firstRedItem = (gateSnapshot && gateSnapshot.red && gateSnapshot.red[0]) ? gateSnapshot.red[0] : null;
-    var firstRedMsg = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
-      ? firstRedItem.guidance.plainEnglishWhat
-      : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting.");
+    var firstRedMsg = isQaSimPkg && (!firstRedItem || !firstRedItem.guidance)
+      ? "QA-simulated signing session is preview-only; complete explicit clinician declaration sign-offs before journal submission."
+      : ((firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
+        ? firstRedItem.guidance.plainEnglishWhat
+        : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting."));
     var firstGuidedStep = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.exactNextStep)
       ? firstRedItem.guidance.exactNextStep
       : (isDemoPkg ? "Replace demo persona, attach real IEC/consent, and upload your dataset in Guided Intake." : "Open Readiness Gates and complete remaining required wizard steps.");
@@ -8436,7 +8440,7 @@
     var gateStatusLine = isDemoPkg
       ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
       : (isGateRed
-        ? ("SUBMISSION BLOCKED (RED READINESS): " + firstRedMsg)
+        ? ("RED (PREVIEW - SUBMISSION BLOCKED): " + firstRedMsg)
         : ((gateSnapshot && Array.isArray(gateSnapshot.amber) && gateSnapshot.amber.length > 0)
           ? "AMBER - Guided intake, ethics, consent, signing, and dataset verified (review P1 warnings)."
           : "GREEN - All guided intake, ethics, consent, signing, guidelines, and dataset gates verified."));
@@ -8832,12 +8836,20 @@
         var curEmail = String((man && man.correspondingEmail) || (qfAc && qfAc.email) || "");
         var curPlagTool = String((qfAc && qfAc.plagiarismTool) || "DrillBit");
         if (/DrillBit\s*\/\s*Turnitin/i.test(curPlagTool)) curPlagTool = "DrillBit";
+        var curCoEmailMap = (man && man.coAuthorEmails && typeof man.coAuthorEmails === "object") ? man.coAuthorEmails : {};
+        var curAuthArrTmp = curAuthClean ? curAuthClean.split(",").map(function (a) { return a.trim(); }).filter(Boolean) : [];
+        var curCoEmailArr = [];
+        for (var cei = 1; cei < curAuthArrTmp.length; cei++) {
+          if (curCoEmailMap[curAuthArrTmp[cei]]) curCoEmailArr.push(curCoEmailMap[curAuthArrTmp[cei]]);
+        }
+        var curCoEmailsStr = curCoEmailArr.join(", ");
         h.push('  <div class="rmd-quickfix-box" data-rmd-quickfix="1" style="margin-top:8px;padding:12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-panel);display:grid;gap:8px;">');
         h.push('    <div style="font:700 13.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">Guided Completion &amp; Dataset Traceability Intake</div>');
         h.push('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Author Full Name(s)<input type="text" id="rmd_qf_authors" class="rmd-input" value="' + esc(curAuthClean) + '" placeholder="e.g. Dr. Meera Nair, Dr. Arun Rao" style="width:100%;margin-top:4px;"></label>');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Institution / Affiliation<input type="text" id="rmd_qf_affil" class="rmd-input" value="' + esc(curAffilClean) + '" placeholder="e.g. Department of Medicine, AIIMS" style="width:100%;margin-top:4px;"></label>');
         h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Corresponding Email<input type="email" id="rmd_qf_email" class="rmd-input" value="' + esc(curEmail) + '" placeholder="doctor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
+        h.push('      <label style="font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">Co-Author Emails (comma-separated)<input type="text" id="rmd_qf_coauthor_emails" class="rmd-input" value="' + esc(curCoEmailsStr) + '" placeholder="e.g. coauthor@hospital.edu" style="width:100%;margin-top:4px;"></label>');
         h.push('    </div>');
         h.push('    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">');
         h.push('      <label style="flex:1 1 220px;font:500 12px/1.3 var(--rmd-f);color:var(--rmd-mut);">IEC / IRB Approval No. &amp; Date<input type="text" id="rmd_qf_iec" class="rmd-input" value="' + esc((qfAc && qfAc.approvalNo) || "") + '" placeholder="e.g. IEC/GMCH/2025/114 dated 14/05/2025" style="width:100%;margin-top:4px;"></label>');
@@ -8872,9 +8884,10 @@
             h.push('          <label style="flex:1 1 170px;display:flex;align-items:center;gap:5px;font:500 11.5px/1.3 var(--rmd-f);color:var(--rmd-ink);cursor:pointer;"><input type="checkbox" id="rmd_qf_decl_' + esc(pdItem.key) + '"' + (isChk ? ' checked' : '') + '> ' + esc(pdItem.label) + tsHint + '</label>');
             h.push('          <select id="rmd_qf_decl_signer_' + esc(pdItem.key) + '" class="rmd-input" aria-label="Signer for ' + esc(pdItem.label) + '" style="flex:0 1 210px;font-size:11px;padding:3px 6px;">');
             for (var sai = 0; sai < rawAuthTokens.length; sai++) {
-              var sOptVal = rawAuthTokens[sai] + (sai === 0 && curEmail ? (" <" + curEmail + ">") : "");
+              var sBoundEmail = curCoEmailMap[rawAuthTokens[sai]] || (sai === 0 ? curEmail : "");
+              var sOptVal = rawAuthTokens[sai] + (sBoundEmail ? (" <" + sBoundEmail + ">") : "");
               var isSel = curSigner && curSigner.indexOf(rawAuthTokens[sai]) === 0;
-              h.push('            <option value="' + esc(sOptVal) + '"' + (isSel ? ' selected' : '') + '>' + esc(rawAuthTokens[sai]) + '</option>');
+              h.push('            <option value="' + esc(sOptVal) + '"' + (isSel ? ' selected' : '') + '>' + esc(sOptVal) + '</option>');
             }
             h.push('          </select>');
             h.push('        </div>');
@@ -10574,6 +10587,7 @@
       var authEl = container.querySelector("#rmd_qf_authors");
       var affEl = container.querySelector("#rmd_qf_affil");
       var emailEl = container.querySelector("#rmd_qf_email");
+      var coEmailEl = container.querySelector("#rmd_qf_coauthor_emails");
       var iecEl = container.querySelector("#rmd_qf_iec");
       var waiverEl = container.querySelector("#rmd_qf_waiver");
       var consentEl = container.querySelector("#rmd_qf_consent");
@@ -10584,6 +10598,20 @@
       }
       if (affEl && affEl.value.trim()) manObj.affiliations = affEl.value.trim();
       if (emailEl && emailEl.value.trim()) manObj.correspondingEmail = emailEl.value.trim();
+      manObj.coAuthorEmails = (manObj.coAuthorEmails && typeof manObj.coAuthorEmails === "object") ? manObj.coAuthorEmails : {};
+      if (manObj.authors && manObj.authors[0] && manObj.correspondingEmail) {
+        manObj.coAuthorEmails[manObj.authors[0]] = manObj.correspondingEmail;
+      }
+      if (coEmailEl && coEmailEl.value.trim() && Array.isArray(manObj.authors)) {
+        var coTokens = coEmailEl.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        var startIdx = (coTokens.length === manObj.authors.length) ? 0 : 1;
+        for (var ci = 0; ci < coTokens.length; ci++) {
+          var aIdx = startIdx + ci;
+          if (manObj.authors[aIdx] && coTokens[ci]) {
+            manObj.coAuthorEmails[manObj.authors[aIdx]] = coTokens[ci];
+          }
+        }
+      }
       if (waiverEl) manObj.iecWaiver = !!waiverEl.checked;
       if (consentEl) manObj.consentObtained = !!consentEl.checked;
       if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
@@ -10707,10 +10735,15 @@
       if (SMD.phase1 && typeof SMD.phase1.buildSigningAttestationReceipt === "function") {
         var rcp = SMD.phase1.buildSigningAttestationReceipt(decls, manObj.signingProvenance, {
           authorsText: listed.join(", "),
+          correspondingEmail: manObj.correspondingEmail || "",
+          coAuthorEmails: manObj.coAuthorEmails || {},
           datasetHash: manObj.datasetHash || "",
           title: manObj.title || ""
         });
         manObj.signingProvenance.attestationReceipt = rcp;
+        manObj.signingProvenance.signerIdentities = rcp.signerIdentities;
+        manObj.signingProvenance.allSignersHaveBoundEmail = rcp.allSignersHaveBoundEmail;
+        manObj.signingProvenance.unboundSigners = rcp.unboundSigners;
         manObj.signingProvenance.receiptSha256 = rcp.receiptSha256;
       }
     }
