@@ -705,18 +705,21 @@
       }).then(function (res) {
         if (res && res.ok) { if (pu) pu.done(); if (statusEl) statusEl.textContent = "Update ready, reopening…"; }
         else {
-          if (pu) pu.fail();
-          installBtn.disabled = false; installBtn.style.display = ""; if (checkBtn) checkBtn.style.display = ""; if (statusEl) statusEl.hidden = false;
           // Phrase it from the failure CODE, same vocabulary as the update banner. The raw code was
           // reaching the screen verbatim ("Install failed — download-failed"), which tells a doctor
           // nothing about what to do next.
           var code = res && res.error;
-          if (statusEl) statusEl.textContent =
-            code === "network" ? "Download failed. Check your connection and try again." :
-            code === "storage" ? "Not enough space to download the update" :
-            code === "checksum" ? "Update didn't verify. Try again later." :
-            code === "missing" ? "That update is no longer available" :
-            "Couldn't apply the update. Try again later.";
+          var msg =
+            code === "network" ? "The connection was too slow or dropped. Check your connection and try again." :
+            code === "storage" ? "Not enough space on this phone for the update. Free some space and try again." :
+            code === "checksum" ? "The update didn't verify. Try again." :
+            code === "missing" ? "That update is no longer available. Check for updates again." :
+            "Couldn't apply the update. Try again.";
+          installBtn.disabled = false; if (statusEl) statusEl.textContent = msg;
+          // The card itself becomes the error, with its own Try again (owner's iPhone, 2026-12-17: a download that
+          // never finished looked like a frozen "about 3 s left"). Without the card, fall back to the buttons.
+          if (pu) pu.fail(msg, code === "missing" ? null : function () { installBtn.click(); });
+          if (!pu || code === "missing") { if (pu) pu.fail(); installBtn.style.display = code === "missing" ? "none" : ""; if (checkBtn) checkBtn.style.display = ""; if (statusEl) statusEl.hidden = false; }
         }
       });
     });

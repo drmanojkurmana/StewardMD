@@ -8479,7 +8479,8 @@
       String((man && man.datasetAnalysisCode) || "# No R script recorded")
     ].join("\n");
 
-    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg, previewBannerText: previewBannerLine }));
+    var effectiveBannerLine = (extrasRaw && extrasRaw.previewBannerText) ? String(extrasRaw.previewBannerText) : previewBannerLine;
+    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg, previewBannerText: effectiveBannerLine }));
     var submissionPdfBytes = buildPdfBytesFromManuscript(man, extras);
     var brandingScanPass = false;
     var brandingLeaks = [];

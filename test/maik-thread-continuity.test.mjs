@@ -234,3 +234,20 @@ test("the detail branch of the resolver defers to the same novelty test", () => 
   assert.ok(i > 0);
   assert.match(HOME.slice(i, i + 1600), /if \(maikNovelTokens\(q\)\.length\) return null;/);
 });
+
+test("how to explain is not a new subject: the alcohol withdrawal chat (owner 2026-12-17)", () => {
+  thread("Alcohol withdrawal", "Alcohol withdrawal explain simply", "Alcohol withdrawal happens when someone who has been drinking heavily suddenly stops. Benzodiazepines, thiamine.");
+  for (const q of ["Not very naive in medical terms", "I mean explain in medicsl terms the same topic", "simpler please", "explain in hindi", "rephrase it in technical language"])
+    assert.deepEqual(mk.novel(q), [], q);
+  for (const q of ["explain delirium in simple terms", "medical management of fibroids", "what is sle in medical terms"]) assert.ok(mk.novel(q).length > 0, q);
+  const resolve = new Function("maikNovelTokens", `var _maikTopic = { topic: "Alcohol withdrawal", ts: Date.now() };\n${norm}\n${deslangVar}\n${deslangFn}\n${generic}\n${filler}\n${grab(/var MAIK_DETAIL_ASK = [^\n]*;/, "MAIK_DETAIL_ASK")}\n${grab(/function maikResolveFollowup\(q\)\s*\{[\s\S]*?\n {4}\}/, "maikResolveFollowup")}\nreturn maikResolveFollowup;`)(mk.novel);
+  for (const q of ["Not very naive in medical terms", "I mean explain in medicsl terms the same topic"]) {
+    const r = resolve(q); assert.match(r.question, /^Explain Alcohol withdrawal again/); assert.equal(r.topic, "Alcohol withdrawal"); assert.equal(r.retrieval, "Alcohol withdrawal");
+  }
+  assert.doesNotMatch(String((resolve("treatment in terms of dose") || {}).question), /^Explain/);
+  const canon = new Function("_maikTopic", "SMD_MAIK_CARDS", `${grab(/function maikCanonTopic\(q\)\s*\{[\s\S]*?\n {4}\}/, "maikCanonTopic")}\nreturn maikCanonTopic;`)(null, { disease: () => "" });
+  assert.equal(canon("Alcohol withdrawal explain simply"), "Alcohol withdrawal");
+  assert.equal(canon("Explain asthma in simple terms"), "asthma");
+  assert.equal(canon("herpes simplex"), "herpes simplex");
+  assert.match(SERVER, /only says HOW to explain/);
+});

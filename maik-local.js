@@ -575,7 +575,7 @@
       parts.push("memory " + (ma / 1e9).toFixed(1) + " GB free after");
     }
     if (typeof d.bookMs === "number" && isFinite(d.bookMs) && d.bookMs >= 0) {
-      parts.push("book " + (d.bookMs / 1000).toFixed(1) + " s");
+      parts.push("knowledge base " + (d.bookMs / 1000).toFixed(1) + " s");
     }
     // What the native engine itself measured (iPhone 2026-12-02: JS showed 22 s to the first word and
     // ~3 tok/s on BOTH engines; these say whether that is prompt size, engine speed or heat).
@@ -687,7 +687,7 @@
    * losing continuity yields a generic answer, while bleeding topics yields a confidently wrong one.
    */
   var FILLER = /^(what|whats|what's|how|why|and|but|so|about|of|for|the|a|an|in|on|to|is|are|it|its|it's|this|that|them|those|these|same|any|other|more|also|then|ok|okay|please|tell|me|us|give|show)$/;
-  var ASPECT = /^(dose|doses|dosage|dosing|side|effect|effects|adverse|reaction|reactions|contraindication|contraindications|interaction|interactions|mechanism|action|moa|duration|monitoring|monitor|complication|complications|prognosis|alternative|alternatives|children|child|paediatric|pediatric|kids|pregnancy|pregnant|lactation|breastfeeding|renal|hepatic|liver|kidney|elderly|adult|adults|neonate|neonates|safety|cost|route|frequency|dilution|infusion|oral|iv|im|maximum|max|minimum|min|onset|half|life|failure|impairment|insufficiency|disease|drug|drugs|medication|medications|medicine|medicines|antibiotic|antibiotics|therapy|treatment|management|investigation|investigations|workup|test|tests|cause|causes|symptom|symptoms|sign|signs|diagnosis|differential|prevention|prophylaxis|definition|criteria|staging|grading)$/;   // bare nouns a doctor asks alone ("Drugs?", "Causes?") - owner transcript 2026-09-21
+  var ASPECT = /^(dose|doses|dosage|dosing|side|effect|effects|adverse|reaction|reactions|contraindication|contraindications|interaction|interactions|mechanism|action|moa|duration|monitoring|monitor|complication|complications|prognosis|alternative|alternatives|children|child|paediatric|pediatric|kids|pregnancy|pregnant|lactation|breastfeeding|renal|hepatic|liver|kidney|elderly|adult|adults|neonate|neonates|safety|cost|route|frequency|dilution|infusion|oral|iv|im|maximum|max|minimum|min|onset|half|life|failure|impairment|insufficiency|disease|drug|drugs|medication|medications|medicine|medicines|antibiotic|antibiotics|therapy|treatment|management|investigation|investigations|workup|test|tests|cause|causes|symptom|symptoms|sign|signs|diagnosis|differential|prevention|prophylaxis|definition|criteria|staging|grading|patho(?:gen|phys)[a-z]*|pathology|a?etio?lo?gy|epidemiology|presentation)$/;   // bare nouns a doctor asks alone ("Drugs?", "Causes?") - owner transcript 2026-09-21
 
   /** An aspect-only question: every token is filler or an aspect word, so it has no subject of its
    *  own and is only answerable against the previous turn. "Side effects?" yes; "Polycystic Kidney
@@ -712,7 +712,7 @@
    * (the topic-bleed bug that made history opt-in stays fixed); "Side effects of linagliptin" after a
    * linagliptin answer, "tell me the exact definition", and a correction that names a different drug
    * ("wrong, it's nitrofurantoin") all carry the previous turns. */
-  var REFER = /^(it|its|it's|that|this|those|these|them|they|same|above|earlier|previous|previously|said|told|mentioned|answer|wrong|incorrect|correct|right|actually|instead|rather|no|not|isnt|isn't|wasnt|wasn't|exact|exactly|definition|define|defined|explain|elaborate|detail|details|detailed|meaning|mean|means|clarify|example|examples|summary|summarise|summarize|brief|briefly|again|repeat|simpler|simple|short|shorter|longer|list|name|names|criteria|classification|classify|types|type|stages|stage|staging|grading|grade|causes|cause|etiology|aetiology|workup|investigations|investigation|tests|test|diagnosis|diagnose|differential|management|treatment|treat|therapy|regimen|drugs|drug|medication|medications|medicine|medicines|first|second|line|options|option|next|step|steps|approach|guideline|guidelines|evidence|source|sources|reference|patient|patients|should|would|could|can|be|do|does|did|was|were|yes|which|one|ones|each|every|all|only|just|now|still|too|much|many|long|when|where|who|whom|whose|mandatory|indicated|indication|indications|recommended|required|needed|necessary|eligible|candidates|candidate|contraindicated)$/;
+  var REFER = /^(it|its|it's|that|this|those|these|them|they|same|above|earlier|previous|previously|said|told|mentioned|answer|wrong|incorrect|correct|right|actually|instead|rather|no|not|isnt|isn't|wasnt|wasn't|exact|exactly|definition|define|defined|explain|elaborate|detail|details|detailed|meaning|mean|means|clarify|example|examples|summary|summarise|summarize|brief|briefly|again|repeat|simpler|simple|short|shorter|longer|list|name|names|criteria|classification|classify|types|type|stages|stage|staging|grading|grade|causes|cause|etiology|aetiology|workup|investigations|investigation|tests|test|diagnosis|diagnose|differential|management|treatment|treat|therapy|regimen|drugs|drug|medication|medications|medicine|medicines|first|second|line|options|option|next|step|steps|approach|guideline|guidelines|evidence|source|sources|reference|patient|patients|should|would|could|can|be|do|does|did|was|were|yes|which|one|ones|each|every|all|only|just|now|still|too|much|many|long|when|where|who|whom|whose|mandatory|indicated|indication|indications|recommended|required|needed|necessary|eligible|candidates|candidate|contraindicated|choice|improve|improves|improving|improved|respond|responds|responding|response|fail|fails|failed|failing|refractory|worse|worsens|worsening|deteriorates|deteriorating|persists|persistent|start|starting|started|begin|stop|stopping|stopped|add|adding|hold|switch|switching|change|escalate|taper|continue|allergic|allergy|intolerant|prepare|preparing|preparation|giving|better|target|targets|goal|goals|after|before|during|without|available|unavailable|work|works|working)$/;   // how the patient is doing, what to do with the drug: "if not improving" after asthma was answered about amoxicillin (iPhone 2026-12-16)
   var CORRECTION = /\b(?:wrong|incorrect|not right|actually|instead|should be|isn'?t it|you said|i think it'?s|drug of choice|first[- ]line is)\b|^\s*no\b/i;
   function subjectTokens(q) {
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z0-9'\s-]/g, " ").split(/\s+/).filter(Boolean), out = [];
@@ -732,16 +732,43 @@
     return out;
   }
   /** Does `q` continue the conversation in `hist`? See the note above. */
+  // "indetail", "detials": typed on the phone after nasopharyngeal carcinoma, counted as a new subject, so the history was dropped and
+  // the model invented a painkiller (2026-12-16). Same rule as maikDeslang() in home.js.
+  function unglue(q) {
+    return String(q == null ? "" : q).replace(/\b(in|more|about|explain)(details?|depth|brief)\b/gi, "$1 $2").replace(/\b(?:detials?|deatils?|detalis?|detaile|detal)\b/gi, "detail");
+  }
+  // "about it", "treat them": the object is in the previous turn, whatever else is misspelt around it.
+  var POINTS_AT = /\b(?:about|explain|treat|manage|diagnose|prevent|describe|elaborate)\s+(?:it|them)\b/i;
   function continues(q, hist) {
+    q = unglue(q);
     hist = histTurns(hist);
     if (!hist.length) return false;
+    if (POINTS_AT.test(q)) return true;
     if (isFollowUp(q)) return true;
     var subj = subjectTokens(q);
     if (!subj.length) return true;
     if (CORRECTION.test(String(q || ""))) return true;
     var prev = hist.slice(-HISTORY_TURNS * 2).map(function (h) { return String(h.text || h.content || ""); }).join(" ").toLowerCase();
-    for (var i = 0; i < subj.length; i++) if (prev.indexOf(subj[i].slice(0, Math.min(subj[i].length, 6))) === -1) return false;
+    for (var i = 0; i < subj.length; i++) if (prev.indexOf(subj[i].slice(0, Math.min(subj[i].length, 6))) === -1) return shortAndNoDisease(q);
     return true;
+  }
+  /* "dose of magnesium?", "how much antivenom", "why calcium", "discharge criteria" (owner 2026-12-17: "its forgetting"): the new word is not in
+   * the short history, yet the question names no disease of its own, so it is about the one being discussed. A long question is a new case, and
+   * "Side effects of linagliptin" names its subject: a drug asked about as a drug stays a fresh question. Only wording that leans on something
+   * said before counts: a bare unknown name ("kyasanur forest disease") must never be answered about the older disease. */
+  var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route|which (?:single |one |best |first )?(?:test|investigation|drug|antibiotic|scan|imaging)|what (?:if|next)|next step|mistakes?|refer(?:ral)?|improving|respond(?:ing|s)?|worsen(?:s|ing)?|monitor|symptoms|(?:the|this|that) (?:patient|test|drug|rash|fever|pain)|he|she|they)\b/i;
+  function shortAndNoDisease(q) {
+    var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
+    if (!K || !K.disease || K.disease(q) !== "") return false;
+    if (K.how && K.how(q)) return true;
+    return LEANS.test(q) && String(q).trim().split(/\s+/).length <= 8 && !/\b(?:side|adverse) effects?\b|\binteractions?\b|\bmechanism\b|\bmoa\b/i.test(q);
+  }
+  /** The disease under discussion when the question itself does not name it: kept through any number of follow-ups (the prompt holds only the last
+   *  two turns, the book search only the last question). "" otherwise. */
+  function heldTopic(pkg) {
+    var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS, q = pkg && pkg.question || "", h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; });
+    if (!K || !K.topic || !h.length || !continues(q, h) || K.disease(q)) return "";
+    return K.topic(h, continues);
   }
   /* What a follow-up refers to is the previous answer's opening line and its bullets (the drug list),
    * not its footer. Keep those, drop citations, the source line and the verify line, then cap. */
@@ -782,6 +809,7 @@
      * the 4K budget of HISTORY_TURNS until measured (the 8K window itself stays). */
     if (continues(question, hist)) {
       L.push("Recent conversation:");
+      var held = heldTopic(pkg); if (held) L.push("Topic under discussion: " + held);
       // An aspect-only follow-up ("Drugs?", "side effects?") is about the answer just given. Showing
       // the exchange before it too made "Drugs?" after a CFS answer come back about carvedilol from the
       // varices turn (owner transcript, 2026-09-21). Corrections and named subjects keep both turns.
@@ -817,6 +845,27 @@
      */
     if (packId && noThinkPack(packId)) L.push("/no_think");
     return { history: H.length ? H.join("\n") + "\n" : "", question: L.join("\n") };
+  }
+  /* SECTIONS (owner 2026-12-16: "why doesn't it answer like ChatGPT"). Clinical Kompact V1 ignores layout rules in its system prompt (its last
+   * training rounds were multiple choice) but follows named headings placed right after the question: the same asthma question went from one
+   * 35-word block to four headings. ONLY with book passages: asked to write long from memory it invented "insulin 10 U/kg" and "10 L saline"
+   * for hyperkalaemia, and without passages there is no claim check to catch that. */
+  function outlineFor(q, packId, opts) {
+    q = String(q || "");
+    var pk = (models() && models().PACKS[packId]) || {};
+    if (!pk.outline || (opts && (opts.systemOverride || opts.mode || opts.depth === "brief")) || VALUE_Q.test(q)) return "";
+    if (/\b(?:dos(?:e|es|age|ing)|how much|duration|how long|when to|what if|if not|which|contraindicat\w*|drug of choice|allerg\w*|side effects?)\b/i.test(q) && !/\bcovering:/.test(q)) return "\n\nAnswer exactly that, in 2 to 5 short bullet points.";
+    // The question decides the shape: "why does it happen" was given Diagnosis, Treatment and Follow-up headings, and the model padded them (2026-12-17).
+    var FIT = " Start each with its key term in **bold**. Add nothing that was not asked.";
+    if (/\bcovering:/.test(q)) { /* a composed question names its own parts */ }
+    else if (/\bwhy\b|\bpatho(?:gen|phys)\w*|\bmechanism\b/i.test(q)) return "\n\nAnswer exactly that: the cause first, then what follows from it, in 3 to 5 short bullet points." + FIT;
+    else if (/\b(?:mimics?|differentials?|tell \S.* from|distinguish|differentiate)\b/i.test(q)) return "\n\nAnswer as a Markdown table: one row per condition, with the feature that separates it.";
+    else if (/\b(?:monitor\w*|mistakes?|pitfalls?|avoid|refer|referral|red flags?|shorter|in short|briefly|tell the patient|negative|also has|is also)\b/i.test(q)) return "\n\nAnswer exactly that, in 3 to 6 short bullet points, the most important first." + FIT;
+    else if (/\b(?:work (?:this|it|him|her|them)? ?up|workup|investigat\w*|diagnos\w*)\b/i.test(q) && !/\b(?:treat|manag)/i.test(q)) return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 4 short bullet points under each: First tests, Confirming the diagnosis, Red flags." + FIT + " Leave out a heading the reference material says nothing about.";
+    if (heatLevel() >= 1) return "\n\nAnswer in 4 to 6 short bullet points, the most important first.";   // a warm phone writes about 2 words a second
+    if (/\b(?:difference|compare|versus|vs)\b/i.test(q)) return "\n\nAnswer as a Markdown table with one row per feature.";
+    var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
+    return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Start every bullet with its key term in **bold**. Give a dose only if the reference material states it. Leave out a heading the reference material says nothing about.";
   }
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
@@ -1051,7 +1100,7 @@
   // claims are left out unless the owner turns this on, and then they appear under their own heading,
   // never mixed into the Knowledge-Base-backed text.
   function generalKnowledgeAllowed() { try { return localStorage.getItem("smd_maik_general_knowledge") === "1"; } catch (e) { return false; } }
-  var GENERAL_HEAD = "From MaiK's own knowledge (not in your offline book):";
+  var GENERAL_HEAD = "From MaiK's own knowledge (not in the StewardMD Knowledge Base):";
   var ABOUT_MATERIAL = /\b(reference material|provided (text|material|passages?|excerpts?|context)|the (evidence|passages?|excerpts?|context|retrieved \w+))\b/i;
   /** An answer the book does not cover, as the model wrote it, minus any line the book contradicts. */
   function ownAnswer(text, g) {
@@ -1068,7 +1117,7 @@
    * "rasburicase 10-20 mg IV every 12 hours" under the own-knowledge heading; usual dose ~0.2 mg/kg daily).
    * Marked, not removed: showing MaiK's own knowledge under its heading is an owner decision. `dropped`
    * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
-  var DOSE_UNCHECKED = " (dose not checked against your book)";
+  var DOSE_UNCHECKED = " (dose not checked against the Knowledge Base)";
   var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
   function stripDoseLines(s) {
     var dropped = false;
@@ -1084,6 +1133,21 @@
     }).filter(function (ln) { return ln !== null; }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
     return { text: out, dropped: dropped };
   }
+  // "Per standard international guidelines, ..." names no guideline: it is a habit from training (a fifth of its rows opened that way), not a
+  // source. Cut on screen and in the answer (owner 2026-12-16: "why this as per international guidelines text always").
+  function dropOpener(s) {
+    return String(s || "").replace(/(^|\n|[.!?]\s+)(\s*(?:[-*•]\s+)?)(?:as\s+)?per\s+(?:the\s+)?(?:current\s+|standard\s+|international\s+|established\s+|clinical\s+){1,3}guidelines?,\s*([a-z]?)/gi, function (m, a, b, c) { return a + b + c.toUpperCase(); });
+  }
+  /* LINE BREAKS (owner 2026-12-16: "like a single paragraph"). The multiple-choice training rounds taught the 4B to write one block and it
+   * ignores the layout rules in its prompt. An answer that came back as one block of four or more sentences is set as a lead sentence plus
+   * bullets. Words, figures and citations are untouched; an answer that already has line breaks is left alone. */
+  function breakUp(s) {
+    s = String(s || "");
+    if (/\n/.test(s.trim())) return s;
+    var parts = s.trim().replace(/((?:[a-z]{3}|\d|[%)\]*]|\b(?:mg|ml|kg|g|iv|im|IV|IM))[.!?](?:\s*\[\d+(?:,\s*\d+)*\])*)\s+(?=[A-Z])/g, "$1\n").split("\n");
+    if (parts.length < 4) return s;
+    return parts[0] + "\n\n" + parts.slice(1).map(function (x) { return "- " + x; }).join("\n");
+  }
   function dropAttribution(s) {
     return String(s || "").replace(/(^|\n)(\s*(?:[-*•]\s+)?)Per [^,\n]{3,90},\s*([a-z]?)/g, function (m, a, b, c) {
       return a + b + (c ? c.toUpperCase() : "");
@@ -1092,7 +1156,10 @@
   // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
-  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in your offline book, so it is not shown. Check the Knowledge Base page before treating.";
+  var DOSE_FIG = /\d\s*(?:\*\*)?\s*(?:mg|mcg|µg|g|ml|iu|units?|mmol|meq|u)\b/i;
+  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the Knowledge Base. Confirm every dose before treating.";
+  var DOSE_BOOK_OFF = "Doses here were not checked: the offline Knowledge Base is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose before treating.";
+  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in the Knowledge Base, so it is not shown. Check the dose before treating.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
   var REGEN_NUDGE = "\nState only the drugs, doses and figures that appear in the reference material above. Where it does not cover part of the question, say that detail varies and to verify it locally; never mention the material.";
@@ -1106,6 +1173,7 @@
     if (!continues(q, hist)) return q;
     var prevQ = "";
     for (var i = hist.length - 1; i >= 0; i--) if (hist[i].role !== "assistant") { prevQ = String(hist[i].text || hist[i].content || ""); break; }
+    var held = heldTopic(pkg); if (held && (" " + prevQ.toLowerCase() + " ").indexOf(" " + held + " ") < 0) prevQ = held + " " + prevQ;
     return prevQ ? (clip(prevQ, 160) + " " + q) : q;
   }
   /** Resolves {evidenceText, passages, RAG} from the on-device book index, or null if ungrounded
@@ -1122,6 +1190,8 @@
    * same speed: this is a filter after search, and it SHRINKS the prompt (700-char passages, a weak
    * third passage dropped), which is where on-device latency actually goes. */
   var GENERIC_Q = /^(management|treatment|treat|therapy|regimen|regimens|dose|dosing|dosage|doses|route|duration|first|line|drug|drugs|agent|agents|class|choice|adult|patient|patients|clinical|medical|topic|topics|learn|learning|teach|today|question|questions|answer|complete|detailed|provide|considerations|principles|verify|locally|empiric|severity|host|adjustment|culture|directed|escalation|steps|monitoring|ongoing|next|approach|options|guideline|guidelines|what|when|which|how|should|give|use|used|with|without|versus|compare|comparison|prefer|each|non|woman|women|man|men|male|female|young|old|older|year|years|uncomplicated|complicated|simple|case|cases|standard|usual|typical|common|adults|hour|hours|minutes|days|weeks|months|outpatient|inpatient|newly|diagnosed|start|starting|isolated|normal|positive|known|flare|safe|causes|interpret|worry|parents|tell|bring|down|decide|slow|progression|step|now|pt|what)$/;
+  // How a question is put, never what it is about: "what mistakes should I avoid" after osteoporosis was searched on "mistakes" (2026-12-17).
+  var FRAME_Q = /^(?:mistakes?|avoid|mimics?|close|revising|revise|rounds|explain|tell|like|single|useful|useless|negative|positive|tests?|refer|referral|improving|improve|hours|ward|work|why|happen|happens|does|symptoms?|simple|shorter|table|word|words|say|know|worry|worried|else|also|stage)$/;
   var MODIFIER_Q = /^(pregnancy|pregnant|lactation|lactating|breastfeeding|renal|hepatic|liver|kidney|paediatric|pediatric|child|children|neonate|neonatal|elderly|geriatric|dialysis|ckd|impairment|failure|obese|obesity)$/;
   var INTRO_HEAD = /definition|glossary|introduction|epidemiolog|etiolog|pathogenesis|classification|history|overview/i;
   // "how to slow progression of CKD" and "Rx?" are treatment questions too (bench 2026-10-02).
@@ -1190,7 +1260,7 @@
       seen[w] = 1;
       // "non-pregnant" is not a request for pregnancy material.
       if (MODIFIER_Q.test(w)) { if (before !== "non" && before !== "not") mods.push(w.slice(0, 5)); return; }
-      if (GENERIC_Q.test(w)) return;
+      if (GENERIC_Q.test(w) || FRAME_Q.test(w)) return;
       var idf = bk.idfOf ? bk.idfOf(w) : 1;
       if (idf === undefined) return;   // unknown to the book: cannot anchor on it
       if (drugSet && drugSet.has(w)) drugs.push(w); else topic.push([idf, w]);
@@ -1913,11 +1983,29 @@
     return 0;
   }
   var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
+  var STOPPED_HOT = /\s*_?Stopped early: the phone is too hot[\s\S]*$/i;
+  // Stopped mid-line: the half line goes ("- Imaging", "- Give insulin 0."), and a heading left with nothing under it.
+  function dropHalfLine(s) {
+    var ln = String(s || "").replace(/\s+$/, "").split("\n");
+    if (ln.length > 1 && !/[a-z)\]%][.!?]\**$/i.test(ln[ln.length - 1])) ln.pop();
+    while (ln.length > 1 && (!ln[ln.length - 1].trim() || /^\s*(?:#{1,4}\s.*|\*\*[^*]+\*\*:?)\s*$/.test(ln[ln.length - 1]))) ln.pop();
+    return ln.join("\n");
+  }
+  var HOT_NOTE = "This answer stopped early because the phone is too hot. Let it cool, then ask for the rest.";
   function answer(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
-    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     var packId = (opts && opts.pack) || currentPack();
+    // CARD ANSWERS (maik-cards.js): a plain disease question is laid out from its checked card, no model run, so it also works on a hot phone.
+    var CARDS = (typeof window !== "undefined") && window.SMD_MAIK_CARDS;
+    if (CARDS && !(opts && (opts._noCard || opts.mode || opts.systemOverride || (opts.images && opts.images.length))) && ragEligible(packId)) {
+      return CARDS.answer(pkg && (pkg.asked || pkg.question), pkg && pkg.history, continues).then(function (c) {
+        if (!c) { var o = {}, k; for (k in (opts || {})) o[k] = opts[k]; o._noCard = true; return answer(pkg, o, onDelta); }
+        if (onDelta) try { onDelta(c.text); } catch (e) {}
+        return { text: c.text, checked: true, card: c.id, refs: c.refs, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null, model: (models() && models().PACKS[packId] && models().PACKS[packId].label) || packId };
+      });
+    }
+    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
     if (images.length && !visionReady(packId)) {
@@ -1993,8 +2081,11 @@
         // tokens on every turn of a thread, so the engine can keep its KV and prefill only the rest.
         var parts = buildPromptParts(pkg, packId) || { history: "", question: prompt };
         prompt = parts.history + "Reference material from the StewardMD Knowledge Base:\n" + grounding.evidenceText +
-          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question;
+          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question
+          + outlineFor(pkg && pkg.question, packId, opts);
       }
+      // Nothing found in the book: points, but short. Asked to write long from memory this model invents treatment.
+      else if (!images.length && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
       // Regenerate-on-evidence (claim-level grounding found nothing it could support the first time).
@@ -2034,6 +2125,7 @@
       // Settled lines lose any talk about the reference material; the line still being written waits.
       var _mtSrc = null, _mtOut = "";
       function liveScrub(s) {
+        s = breakUp(dropOpener(s));
         var cut = s.lastIndexOf("\n");
         if (cut < 0) return s;
         var done = s.slice(0, cut);
@@ -2187,6 +2279,9 @@
         var text = stripReasoning((r && r.text) || acc || "");
         // nPredict ran out mid-word ("Intralesional vinblas" with the verify line glued on, owner
         // transcript 2026-09-20). Finish at the last complete sentence and flag it in the result.
+        // The engine's "Stopped early: too hot" note is not medicine: it sat inside the claim check, hid the half-written last line from
+        // finishCut and came out under "own knowledge" (iPhone 2026-12-16). Take it off here, put it back last.
+        var hotStop = STOPPED_HOT.test(text); if (hotStop) { text = dropHalfLine(text.replace(STOPPED_HOT, "")); if (!text.trim()) return { error: TOO_HOT }; }   // nothing written: say why, no second try on a hot phone
         var cut = finishCut(text); text = cut.text;
         // A leaked fine-tuning template is not an answer. MAiK Cortex (MedMO-4B) answered "Hi" with
         // "##Instruction: If you are a doctor... Question: ... ##Options:" (owner transcript,
@@ -2227,7 +2322,7 @@
             _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
           return { error: EMPTY_ANSWER };
         }
-        text = clean;
+        text = breakUp(dropOpener(clean));
         // RAG safety net: every number/drug the answer states must be backed by the retrieved
         // book text or the question itself. A doctor-supplied figure ("glucose 32 mg/dL") is not
         // a hallucination; anything else the model adds without support is exactly the failure
@@ -2314,11 +2409,20 @@
         // A regenerate that ended up with no passages is never presented as checked (T57). With the
         // evidence carried through opts._grounding this cannot happen today; it stays as the net.
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
+        // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
+        // asthma (the usual dose is 2 g), and no warning (2026-12-16).
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
+          if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
+            var _free = stripDoseLines(text);
+            text = (_free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" : "") + DOSE_LEFT_OUT;
+          } else text += "\n\n" + (ragLinkedPref() ? DOSE_NO_BOOK : DOSE_BOOK_OFF);
+        }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
         // value the book never states): the model answered from its own knowledge, so say so.
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(text);
+        if (hotStop) text += "\n\n" + HOT_NOTE;
         var out = {
           text: text,
           checked: !!groundingOut,   // the claim check ran on this text
@@ -4187,7 +4291,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

@@ -69,7 +69,7 @@ test("one answer (owner 2026-11-30): an answer the book does not support is NOT 
   const r = await e.L.answer(Q, { pack: "maik-lite" }, () => {});
   assert.equal(e.calls.generate.length, 1, "never a second answer");
   assert.equal(e.calls.search, 1);
-  assert.match(r.text, /^From MaiK's own knowledge \(not in your offline book\):/);
+  assert.match(r.text, /^From MaiK's own knowledge \(not in the StewardMD Knowledge Base\):/);
   assert.match(r.text.replace(/\*\*/g, ""), /Warfarin is the drug of choice/);
 });
 

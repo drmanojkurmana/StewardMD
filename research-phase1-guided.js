@@ -629,6 +629,10 @@
     if (cloned && cloned.guidelineExcerpt && !cloned.guidelineExcerptSha256) {
       cloned.guidelineExcerptSha256 = getSha256(cloned.guidelineExcerpt);
     }
+    if (cloned && cloned.guidelineExcerptSha256) {
+      cloned.excerptTextSha256Only = cloned.guidelineExcerptSha256;
+      cloned.excerptHashNote = "Hash of profile excerpt text only (NOT live capture evidence; see capturedSourceSha256 in guideline-source.txt).";
+    }
     return cloned;
   }
 
@@ -831,11 +835,13 @@
       tablesAndFiguresCount: tablesFiguresCnt,
       countingMethod: String(m.countingMethod || p.countingMethod || "Main body prose only (excluding title, abstract, references, tables, figures).")
     };
+    var isUnverified = String(p.limitsVerifiedStatus || "").toUpperCase() === "UNVERIFIED";
+    var passLabel = isUnverified ? "PASS_UNVERIFIED" : "PASS";
     var comparisons = [
-      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : "PASS" },
-      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : "PASS" },
-      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : "PASS" },
-      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : "PASS" }
+      { field: "mainWords", limitType: "journal_limit", actual: mainWords, minLimit: p.minMainWords || null, maxLimit: p.maxMainWords || null, status: (p.maxMainWords && mainWords > p.maxMainWords) ? "RED" : passLabel },
+      { field: "abstractWords", limitType: "internal_sanity_floor_plus_journal_max", sanityFloor: 50, actual: absWords, minLimit: 50, maxLimit: p.maxAbstractWords || null, status: ((absWords > 0 && absWords < 50) || (p.maxAbstractWords && absWords > p.maxAbstractWords)) ? "RED" : passLabel },
+      { field: "referencesCount", limitType: "journal_limit", actual: refs, minLimit: p.minReferences || null, maxLimit: p.maxReferences || null, status: (p.maxReferences && refs > p.maxReferences) ? "RED" : passLabel },
+      { field: "tablesAndFiguresCount", limitType: "journal_limit", actual: tablesFiguresCnt, minLimit: null, maxLimit: p.maxTablesFigures || null, status: (p.maxTablesFigures && tablesFiguresCnt > p.maxTablesFigures) ? "RED" : passLabel }
     ];
 
     if (absWords < 50) {
@@ -918,6 +924,10 @@
     attachGuidance(issues, clonePlain(context || { title: p.journalName, studyType: p.routeKey }));
     return {
       withinLimits: issues.length === 0,
+      withinLimitsStatus: issues.length === 0 ? passLabel : "FAIL",
+      withinLimitsVerified: !isUnverified,
+      limitsVerifiedStatus: isUnverified ? "UNVERIFIED" : (p.limitsVerifiedStatus || "VERIFIED"),
+      withinLimitsQualifier: isUnverified ? "Counts fit cached limits, but target journal/university limits are UNVERIFIED against the live source page. Check the official URL before submitting." : null,
       actualMetrics: actualMetrics,
       comparisons: comparisons,
       journalProfile: p,
@@ -932,7 +942,8 @@
     var ctx = context || { title: p.journalName || "Journal Profile", studyType: p.routeKey || "" };
     if (!p.isGenericTemplate) {
       var expectedSha = p.guidelineExcerpt ? getSha256(p.guidelineExcerpt) : "";
-      if (!/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(String(p.sourceUrl || "")) || !String(p.limitsVerifiedDate || "").trim() || !String(p.guidelineExcerpt || "").trim() || (expectedSha && String(p.guidelineExcerptSha256 || "") !== expectedSha)) {
+      var isHonestUnverified = String(p.limitsVerifiedStatus || "").toUpperCase() === "UNVERIFIED";
+      if (!/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(String(p.sourceUrl || "")) || (!isHonestUnverified && !String(p.limitsVerifiedDate || "").trim()) || !String(p.guidelineExcerpt || "").trim() || (expectedSha && String(p.guidelineExcerptSha256 || "") !== expectedSha)) {
         issues.push({
           severity: "P0",
           code: "unsourced_journal_profile",
@@ -1679,6 +1690,15 @@
       }
     }
 
+    if (p.guidelineCaptureCheck) {
+      if (Array.isArray(p.guidelineCaptureCheck.issues)) {
+        for (var gci = 0; gci < p.guidelineCaptureCheck.issues.length; gci++) red.push(p.guidelineCaptureCheck.issues[gci]);
+      }
+      if (Array.isArray(p.guidelineCaptureCheck.warnings)) {
+        for (var gcw = 0; gcw < p.guidelineCaptureCheck.warnings.length; gcw++) amber.push(p.guidelineCaptureCheck.warnings[gcw]);
+      }
+    }
+
     var isQaSim = !!(p.signingProvenance && /QA_SIMULATED/i.test(String(p.signingProvenance.signingProvenanceMode || "")));
     if (isQaSim) {
       red.push({
@@ -2099,6 +2119,277 @@
     };
   }
 
+  function extractHost(u) {
+    var m = String(u || "").trim().match(/^https?:\/\/([^/:?#]+)/i);
+    return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+  }
+
+  function checkGuidelineCaptureDomain(profile, captureMeta, context) {
+    var p = profile || {};
+    var c = captureMeta || {};
+    var pHost = extractHost(p.sourceUrl || "");
+    var cHost = extractHost(c.capturedUrl || c.url || "");
+    var issues = [];
+    var same = false;
+    if (pHost && cHost) {
+      if (pHost === cHost || pHost.indexOf(cHost) >= 0 || cHost.indexOf(pHost) >= 0) same = true;
+      if (pHost === "jmedicalcasereports.biomedcentral.com" && cHost === "link.springer.com") same = true;
+    }
+    if (!pHost || !cHost || !same) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_capture_domain_mismatch",
+        expectedDomain: pHost,
+        capturedDomain: cHost,
+        message: "Captured guideline domain '" + (cHost || "none") + "' does not match target journal domain '" + (pHost || "none") + "'; never silently substitute another journal's rules."
+      });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Domain Check", studyType: p.routeKey || "" });
+    }
+    return { ok: issues.length === 0, expectedDomain: pHost, capturedDomain: cHost, issues: issues };
+  }
+
+  function normalizeForExcerptMatch(str) {
+    return String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function checkGuidelineExcerptInCapture(profile, captureMeta, context) {
+    var p = profile || {};
+    var m = captureMeta || {};
+    var issues = [];
+    var warnings = [];
+    var captureStatus = String(m.captureStatus || "").trim();
+    var capturedPlainText = normalizeForExcerptMatch(m.capturedPlainText || "");
+    var excerpt = normalizeForExcerptMatch(p.guidelineExcerpt || "");
+    var isLive200 = captureStatus === "CAPTURED_LIVE_200";
+    var hasExcerpt = Boolean(excerpt && capturedPlainText && capturedPlainText.indexOf(excerpt) !== -1);
+    var missingLimits = [];
+    if (p.maxAbstractWords != null && Number(p.maxAbstractWords) > 0) {
+      var absStr = String(Number(p.maxAbstractWords));
+      if (!capturedPlainText || capturedPlainText.indexOf(absStr) === -1) missingLimits.push("maxAbstractWords=" + absStr);
+    }
+    if (p.maxMainWords != null && Number(p.maxMainWords) > 0) {
+      var mainStr = String(Number(p.maxMainWords));
+      if (!capturedPlainText || capturedPlainText.indexOf(mainStr) === -1) missingLimits.push("maxMainWords=" + mainStr);
+    }
+    var excerptVerified = Boolean(isLive200 && hasExcerpt && missingLimits.length === 0);
+    var assertedVerified = String(p.limitsVerifiedStatus || "").toUpperCase() === "VERIFIED";
+
+    if (!excerptVerified) {
+      warnings.push({
+        severity: "P1",
+        code: "guideline_limits_unverified_check_live",
+        message: "Target journal/university limits could not be confirmed from the live capture (" + (captureStatus || "NO_CAPTURE") + "). Verify limits directly on " + String(p.sourceUrl || "the official guidelines page") + " before submitting.",
+        limitsVerifiedStatus: "UNVERIFIED",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: captureStatus || "NO_CAPTURE"
+      });
+      if (m.strictRequireVerified || assertedVerified) {
+        issues.push({
+          severity: "P0",
+          code: "guideline_excerpt_not_in_capture",
+          message: "Journal/university limits are marked VERIFIED or strict verification is enabled, but the captured page (" + (captureStatus || "NO_CAPTURE") + ") does not contain the quoted guideline excerpt" + (missingLimits.length ? " or stated limits (" + missingLimits.join(", ") + ")" : "") + ".",
+          sourceUrl: String(p.sourceUrl || ""),
+          captureStatus: captureStatus || "NO_CAPTURE"
+        });
+      }
+      attachGuidance(warnings, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+    }
+
+    return {
+      ok: issues.length === 0,
+      excerptVerified: excerptVerified,
+      limitsVerifiedStatus: excerptVerified ? "VERIFIED" : "UNVERIFIED",
+      limitsVerifiedDate: excerptVerified ? (p.limitsVerifiedDate || null) : null,
+      missingLimits: missingLimits,
+      issues: issues,
+      warnings: warnings
+    };
+  }
+
+  function checkGuidelineExcerptHashConsistency(journalProfile, sourceMeta, context) {
+    var p = journalProfile || {};
+    var s = sourceMeta || {};
+    var issues = [];
+    var profExcerpt = String(p.guidelineExcerpt || "").trim();
+    var profSha = String(p.guidelineExcerptSha256 || (profExcerpt ? getSha256(profExcerpt) : "")).trim();
+    var srcJournalExcerpt = String(s.journalExcerptText || "").trim();
+    var srcJournalSha = String(s.journalExcerptSha256 || "").trim();
+    var srcReportingExcerpt = String(s.reportingExcerptText || "").trim();
+    var srcReportingSha = String(s.reportingExcerptSha256 || "").trim();
+
+    if (!profExcerpt || !srcJournalExcerpt || normalizeForExcerptMatch(profExcerpt) !== normalizeForExcerptMatch(srcJournalExcerpt) || profSha !== srcJournalSha) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcJournalSha,
+        message: "Journal profile excerpt or SHA-256 (" + (profSha ? profSha.slice(0, 8) : "missing") + ") does not match guideline-source.txt (" + (srcJournalSha ? srcJournalSha.slice(0, 8) : "missing") + ")."
+      });
+    }
+    if (srcReportingExcerpt && srcReportingSha && normalizeForExcerptMatch(srcReportingExcerpt) === normalizeForExcerptMatch(srcJournalExcerpt) && srcReportingExcerpt.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcReportingSha,
+        message: "Reporting guideline (EQUATOR) excerpt must be stored separately from target journal/university limits excerpt."
+      });
+    }
+    if (issues.length) {
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Excerpt Consistency", studyType: p.routeKey || "" });
+    }
+    return { ok: issues.length === 0, journalExcerptSha256: profSha, reportingExcerptSha256: srcReportingSha, issues: issues };
+  }
+
+  function verifyUserUploadedGuidelineCapture(profile, uploadMeta, context) {
+    var p = clonePlain(profile || {});
+    var u = uploadMeta || {};
+    var issues = [];
+    var warnings = [];
+    var fName = String(u.fileName || "").trim();
+    var fSha = String(u.fileSha256 || "").trim();
+    var fTextRaw = String(u.extractedText || "");
+    var fText = normalizeForExcerptMatch(fTextRaw);
+    var prov = (u.provenance && typeof u.provenance === "object") ? u.provenance : {};
+    var isStub = Boolean(
+      u.isQaGeneratedStub ||
+      u.realUserUpload === false ||
+      /qa[\s_-]*(?:generated|stub|fixture)/i.test(fTextRaw + " " + String(u.sourceType || "") + " " + String(prov.uploadedBy || ""))
+    );
+    var hasProv = Boolean(prov.uploadedBy && prov.sessionId && prov.uploadedAt);
+    var confirmed = Boolean(u.confirmedByUser && u.confirmedBy && u.confirmedAt);
+
+    if (isStub || u.realUserUpload !== true || !hasProv) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
+      warnings.push({
+        severity: "P1",
+        code: "guideline_limits_unverified_check_live",
+        message: "Guideline capture is a QA-generated stub or lacks live user upload provenance. Limits stay UNVERIFIED; upload the real PDF/screenshot from " + String(p.sourceUrl || "the official guidelines page") + ".",
+        limitsVerifiedStatus: "UNVERIFIED",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: isStub ? "QA_GENERATED_GUIDELINE_FIXTURE" : "UNVERIFIED_UPLOAD"
+      });
+      if (isStub || u.assertVerified) {
+        issues.push({
+          severity: "P0",
+          code: "generated_guideline_stub_rejected",
+          sourceUrl: String(p.sourceUrl || ""),
+          fileName: fName,
+          message: "An engine-generated stub or QA fixture guideline PDF (" + (fName || "stub") + ") cannot verify journal/university limits. Upload the real official PDF or screenshot in ResearchMD."
+        });
+      }
+      attachGuidance(warnings, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      return {
+        ok: false,
+        excerptVerified: false,
+        limitsVerifiedStatus: "UNVERIFIED",
+        limitsVerifiedDate: null,
+        isQaGeneratedStub: isStub,
+        profile: p,
+        issues: issues,
+        warnings: warnings
+      };
+    }
+
+    if (!fName || !/^[0-9a-f]{64}$/i.test(fSha) || fText.length < 40 || !confirmed) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_not_in_capture",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: "USER_UPLOAD_INCOMPLETE",
+        message: "User-uploaded journal/university guideline capture requires a readable PDF/screenshot with SHA-256, extracted text (>= 40 chars), and user confirmation."
+      });
+      attachGuidance(issues, context || { title: p.journalName || "User Guideline Upload", studyType: p.routeKey || "" });
+      return { ok: false, excerptVerified: false, limitsVerifiedStatus: "UNVERIFIED", limitsVerifiedDate: null, profile: p, issues: issues, warnings: warnings };
+    }
+    p.limitsVerifiedStatus = "VERIFIED_BY_USER_UPLOAD";
+    p.limitsVerifiedDate = String(u.confirmedAt).slice(0, 10);
+    p.userUploadedGuidelineFile = fName;
+    p.userUploadedGuidelineSha256 = fSha;
+    p.userConfirmedBy = String(u.confirmedBy);
+    p.uploadProvenance = clonePlain(prov);
+    return {
+      ok: true,
+      excerptVerified: true,
+      limitsVerifiedStatus: "VERIFIED_BY_USER_UPLOAD",
+      limitsVerifiedDate: p.limitsVerifiedDate,
+      userUploadedGuidelineFile: fName,
+      userUploadedGuidelineSha256: fSha,
+      uploadProvenance: clonePlain(prov),
+      profile: p,
+      issues: [],
+      warnings: []
+    };
+  }
+
+  function derivePilotPersonaOutcome(transcript, evalResult, opts) {
+    var steps = Array.isArray(transcript) ? transcript : [];
+    var ev = evalResult || {};
+    var o = opts || {};
+    var rescuesRequired = 0;
+    var completedCount = 0;
+    var errorsGuidedCount = 0;
+    var interruptedAndResumed = false;
+    var phoneViewportsOnly = steps.length > 0;
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i] || {};
+      if (s.viewportWidthPx && Number(s.viewportWidthPx) > 480) phoneViewportsOnly = false;
+      if (s.interruptedAndResumed) interruptedAndResumed = true;
+      if (s.errorTriggered) {
+        if (s.guidanceUsed) errorsGuidedCount++;
+        else rescuesRequired++;
+      }
+      if (s.completedAction) completedCount++;
+      else rescuesRequired++;
+    }
+    var hasPayStep = false;
+    var explicitWouldPayAnswer = null;
+    for (var j = 0; j < steps.length; j++) {
+      var stp = steps[j] || {};
+      if (stp.stepId === "would_pay_prompt" || stp.explicitWouldPayStep) {
+        hasPayStep = true;
+        if (stp.wouldPayAnswer === true || stp.wouldPayAnswer === false) {
+          explicitWouldPayAnswer = stp.wouldPayAnswer;
+        }
+      }
+    }
+    var pkg = (o.boundPackage && typeof o.boundPackage === "object") ? o.boundPackage : null;
+    var pkgQaSim = Boolean(pkg && (pkg.qaSimulatedReadiness || /QA_SIMULATED/i.test(String(pkg.signingVerificationBasis || ""))));
+    var pkgBlocked = Boolean(pkg && (pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED"));
+    var allStepsCompleted = steps.length >= 5 && completedCount === steps.length;
+    var fixtureScreeningBlocked = Boolean(o.isFixtureScreening || String(o.screeningDerivedMode || "") === "fixture_or_unverified_screening");
+    var derivedSubmissionBlocked = Boolean(ev.submissionBlocked || pkgBlocked || pkgQaSim || fixtureScreeningBlocked || !allStepsCompleted);
+    var derivedReadiness = derivedSubmissionBlocked ? "RED" : String((pkg && pkg.readiness) || ev.light || "GREEN");
+    var wouldPay = !hasPayStep ? null : (derivedSubmissionBlocked ? false : Boolean(explicitWouldPayAnswer === true && rescuesRequired === 0 && allStepsCompleted));
+    var redCountVal = Array.isArray(ev.red) ? ev.red.length : 0;
+    if (derivedSubmissionBlocked && redCountVal === 0) redCountVal = 1;
+    return {
+      derivedFromTranscript: true,
+      derivedFromBoundPackage: Boolean(pkg),
+      totalSteps: steps.length,
+      completedSteps: completedCount,
+      allStepsCompleted: allStepsCompleted,
+      errorsGuidedCount: errorsGuidedCount,
+      interruptedAndResumed: interruptedAndResumed,
+      phoneViewportsOnly: phoneViewportsOnly,
+      rescuesRequired: rescuesRequired,
+      fixtureScreeningBlocked: fixtureScreeningBlocked,
+      qaSimulatedPackageBlocked: pkgQaSim,
+      readiness: derivedReadiness,
+      submissionBlocked: derivedSubmissionBlocked,
+      redCount: redCountVal,
+      amberCount: Array.isArray(ev.amber) ? ev.amber.length : 0,
+      hasExplicitWouldPayStep: hasPayStep,
+      wouldPay: wouldPay,
+      finalPackageSha256: String(o.finalPackageSha256 || "")
+    };
+  }
+
   SMD.phase1 = {
     POSITIONING_PROMISE: POSITIONING_PROMISE,
     BANNED_MARKETING_CLAIMS: BANNED_MARKETING_CLAIMS,
@@ -2123,7 +2414,12 @@
     isValidOrcidChecksum: isValidOrcidChecksum,
     validateEmailAndOrcid: validateEmailAndOrcid,
     checkEthicsUploadFormat: checkEthicsUploadFormat,
-    buildSessionResumeState: buildSessionResumeState
+    buildSessionResumeState: buildSessionResumeState,
+    checkGuidelineCaptureDomain: checkGuidelineCaptureDomain,
+    checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture,
+    checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
+    verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
+    derivePilotPersonaOutcome: derivePilotPersonaOutcome
   };
 
   if (typeof module !== "undefined" && module.exports) {

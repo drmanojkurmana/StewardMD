@@ -197,7 +197,7 @@ test("flag on: MLX run collects engine, book, load, prefill, first word, tok/s, 
   assert.equal(d.memAfter, 4.3e9);
 
   const line = L.formatDiag(d);
-  assert.match(line, /^Engine mlx \| maik-clinical-compact \| load 1\.2 s \| prefill 1\.9 s \| first word 3\.1 s \| 11\.4 tok\/s \| 58 tokens \| memory 5\.1 to 4\.3 GB free \| book 0\.4 s$/);
+  assert.match(line, /^Engine mlx \| maik-clinical-compact \| load 1\.2 s \| prefill 1\.9 s \| first word 3\.1 s \| 11\.4 tok\/s \| 58 tokens \| memory 5\.1 to 4\.3 GB free \| knowledge base 0\.4 s$/);
   assert.ok(!/NaN|undefined|null/.test(line), line);
 
   // Turning flag off hides lastDiag()

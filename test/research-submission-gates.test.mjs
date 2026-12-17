@@ -1396,5 +1396,119 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   assert.doesNotMatch(skipCard.exampleText, /Step 3 \(Ethics\)/i);
   const exOrcidCard = gates.buildGuidedRecovery({ code: "example_or_shared_orcid", value: "0000-0002-1825-0097" }, { title: "Cohort Study" });
   const qaBlockCard = gates.buildGuidedRecovery({ code: "qa_simulated_signing_export_blocked", message: "QA_SIMULATED" }, { title: "Cohort Study" });
-  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard]).length, 0);
+  const domCard = gates.buildGuidedRecovery({ code: "guideline_capture_domain_mismatch", expectedDomain: "bmjopen.bmj.com", capturedDomain: "journals.plos.org" }, { title: "Cohort Study" });
+  const v34Cards = [
+    gates.buildGuidedRecovery({ code: "guideline_excerpt_not_in_capture", sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research", captureStatus: "BLOCKED_BY_HTTP_403" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "guideline_limits_unverified_check_live", sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research", captureStatus: "BLOCKED_BY_HTTP_403" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "model_narrative_contradiction", detail: "microalbuminuria called non-significant despite aOR 12.42, p<0.001" }, { title: "Cross-Sectional DR Study" })
+  ];
+  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard, domCard, ...v34Cards]).length, 0);
+
+  // v34: checkCrossSectionalModelNarrativeConsistency detects model vs narrative contradictions
+  const badNarrative = "Conclusions: Duration and HbA1c were significant. Keywords: DR. Discussion: Microalbuminuria did not reach statistical significance in this cohort. Hypertension showed a positive point estimate.";
+  const narrIssues = gates.checkCrossSectionalModelNarrativeConsistency(badNarrative, {
+    microalbAdjOr: 12.42,
+    microalbP: 0.0001,
+    sbpAdjOr: 0.81,
+    sbpP: 0.695
+  });
+  assert.ok(narrIssues.length >= 2);
+  assert.ok(narrIssues.every((i) => i.code === "model_narrative_contradiction" && i.guidance));
+
+  const goodNarrative = "Conclusions: Longer diabetes duration, higher HbA1c, and microalbuminuria were independently associated with diabetic retinopathy. Keywords: DR. Discussion: Microalbuminuria was strongly and significantly associated with DR (aOR 12.42, p < 0.001), whereas hypertension showed an inverse non-significant estimate (aOR 0.81, p = 0.695).";
+  const okNarr = gates.checkCrossSectionalModelNarrativeConsistency(goodNarrative, {
+    microalbAdjOr: 12.42,
+    microalbP: 0.0001,
+    sbpAdjOr: 0.81,
+    sbpP: 0.695
+  });
+  assert.equal(okNarr.length, 0);
+
+  // v35: checkEtdrsMappingConsistency catches overlapping ETDRS ranges & NPDR/STDR count mismatch
+  const badEtdrs = "Methods: graded per ETDRS criteria (grade 0 = no DR; grades 1-3 = NPDR; grades 3-4 or CSMO = STDR). Results: NPDR (n = 31), STDR (n = 14).";
+  const etdrsIssues = gates.checkEtdrsMappingConsistency(badEtdrs, { npdrCount: 31, stdrCount: 14 });
+  assert.ok(etdrsIssues.length >= 1);
+  assert.ok(etdrsIssues.every((i) => i.code === "etdrs_mapping_contradiction" && i.guidance));
+  assert.equal(gates.checkGuidanceQuality(etdrsIssues.map((i) => i.guidance)).length, 0);
+  const okEtdrs = "Methods: ETDRS grade 0 = no DR; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable STDR. Results: NPDR (n = 31), STDR (n = 14).";
+  assert.equal(gates.checkEtdrsMappingConsistency(okEtdrs, { npdrCount: 31, stdrCount: 14 }).length, 0);
+
+  // v36: checkFlowCountBinding & guidedRecovery for unbound_flow_counts and guideline_excerpt_hash_mismatch
+  const flowTxt = "Participants & Flow: 154 consecutive adults with type 2 diabetes were screened for eligibility; 14 were excluded before enrolment, leaving N = 140.";
+  assert.ok(gates.checkFlowCountBinding(flowTxt, null, 140).some((i) => i.code === "unbound_flow_counts"));
+  assert.equal(gates.checkFlowCountBinding(flowTxt, {
+    screenedCount: 154,
+    excludedCount: 14,
+    analysedCount: 140,
+    exclusionReasons: [{ reason: "media", count: 6 }, { reason: "laser", count: 5 }, { reason: "declined", count: 3 }]
+  }, 140).length, 0);
+  const v36Cards = [
+    gates.buildGuidedRecovery({ code: "unbound_flow_counts", detail: "154 screened without intake" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "pilot_package_mismatch", detail: "AMBER != RED" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "pilot_identity_mismatch", detail: "Dr. Sneha != Dr. Siddharth" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "cover_status_mismatch_when_blocked", detail: "Ready for Journal Submission" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "unverified_genuine_claim", detail: "empty finalPackageSha256" }, { title: "Thesis Study" })
+  ];
+  assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
+
+  // v40: checkGenuinePathEvidence blocks GREEN claims without bound package hash + signing events + verified guideline
+  const fakeGreen = gates.checkGenuinePathEvidence({
+    guidelineStatus: "UNVERIFIED",
+    reusedQaStubInStep1: true,
+    derivedOutcome: { readiness: "GREEN", submissionBlocked: false, finalPackageSha256: "" }
+  }, null);
+  assert.ok(fakeGreen.length >= 3);
+  assert.ok(fakeGreen.every((i) => i.code === "unverified_genuine_claim" && i.guidance));
+  assert.equal(gates.checkGenuinePathEvidence({
+    guidelineStatus: "UNVERIFIED",
+    derivedOutcome: { readiness: "RED", submissionBlocked: true, finalPackageSha256: "" }
+  }, null).length, 0);
+
+  // v38: checkPilotPackageConsistency catches persona vs bound package readiness/signing contradictions
+  const badPilotPkg = gates.checkPilotPackageConsistency(
+    { routeKey: "cohort", derivedOutcome: { readiness: "AMBER", submissionBlocked: false }, perAuthorPhoneSigning: { mode: "AUTHENTICATED_CLINICIAN_SESSION" } },
+    { readiness: "RED", submissionBlocked: true, signingVerificationBasis: "QA_SIMULATED_AUTHENTICATED_SESSION" }
+  );
+  assert.equal(badPilotPkg.length, 3);
+  assert.ok(badPilotPkg.every((i) => i.code === "pilot_package_mismatch" && i.guidance));
+
+  // v39: checkPilotIdentityBinding & checkCoverStatusWhenBlocked
+  const badIdent = gates.checkPilotIdentityBinding(
+    { routeKey: "thesis", transcript: [{ enteredValues: { authors: "Dr. Sneha Kulkarni", iecNumber: "IEC/BMCRI/2026/118" } }] },
+    { fields: [{ field: "authors", value: "DR. SIDDHARTH HEGDE" }, { field: "iecNumber", value: "IEC/BMCRI/2023/112" }] },
+    "Title Page\nDR. SIDDHARTH HEGDE\nIEC/BMCRI/2023/112"
+  );
+  assert.equal(badIdent.length, 3);
+  assert.ok(badIdent.every((i) => i.code === "pilot_identity_mismatch" && i.guidance));
+  const badCover = gates.checkCoverStatusWhenBlocked("Dear Editor\nStatus: Ready for Journal Submission", true);
+  assert.equal(badCover.length, 2);
+  assert.ok(badCover.every((i) => i.code === "cover_status_mismatch_when_blocked" && i.guidance));
+  assert.equal(gates.checkCoverStatusWhenBlocked("PREVIEW - SUBMISSION BLOCKED\nStatus: PREVIEW - SUBMISSION BLOCKED", true).length, 0);
+
+  // v41: checkBlockedEditorStatusFields scans declarations, checklistSummary, coverLetter, and editor PDFs
+  const badStatusFields = gates.checkBlockedEditorStatusFields({
+    coverLetter: "PREVIEW - SUBMISSION BLOCKED\nStatus: Ready for Journal Submission",
+    declarations: "Submission Status: GREEN",
+    checklistSummary: "Readiness Gate: GREEN (Ready)",
+    manuscriptPdf: "Title without banner"
+  }, true);
+  assert.ok(badStatusFields.length >= 4);
+  assert.ok(badStatusFields.some((i) => i.code === "cover_status_mismatch_when_blocked" && i.guidance));
+  assert.ok(badStatusFields.some((i) => i.code === "red_manuscript_without_banner" && i.guidance));
+  assert.equal(gates.checkBlockedEditorStatusFields({
+    coverLetter: "PREVIEW - SUBMISSION BLOCKED\nStatus: PREVIEW - SUBMISSION BLOCKED (QA_SIMULATED)",
+    declarations: "Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)",
+    checklistSummary: "Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)",
+    manuscriptPdf: "PREVIEW - SUBMISSION BLOCKED\nManuscript body",
+    coverPdf: "PREVIEW - SUBMISSION BLOCKED\nCover",
+    checklistPdf: "PREVIEW - SUBMISSION BLOCKED\nChecklist"
+  }, true).length, 0);
+
+  // v42: checkSmokeTestLabelIntegrity catches stripped IDENTITY_SYNC_SMOKE_TEST_ONLY label
+  const strippedSmoke = gates.checkSmokeTestLabelIntegrity({ isIdentitySyncSmokeTest: false, scope: "full" }, "Cohort manuscript without smoke label");
+  assert.equal(strippedSmoke.length, 2);
+  assert.ok(strippedSmoke.every((i) => i.code === "strip_smoke_test_label" && i.guidance));
+  assert.equal(gates.checkSmokeTestLabelIntegrity({ isIdentitySyncSmokeTest: true, scope: "identity_sync_smoke_test_only" }, "PREVIEW - SUBMISSION BLOCKED (IDENTITY_SYNC_SMOKE_TEST_ONLY)").length, 0);
 });

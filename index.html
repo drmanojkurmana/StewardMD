@@ -284,7 +284,7 @@ body.smd-ddi-open #infFab,
 body.smd-ddi-open .ghis-ward-fab,
 body.smd-ddi-open #smdBackToTop{display:none!important}
 </style>
-<link rel="stylesheet" href="/maik-polish.css?v=mkcomposer1-chip1-side1-side2-audA-audB-fr1-mkclose1-tblscroll1-glass1-convo1002-ipad1-ipad3-mkroll1-mkgroup1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-freecheck1-aitiers1"><link rel="stylesheet" href="/maik-proof.css?v=mkproof4">
+<link rel="stylesheet" href="/maik-polish.css?v=mkcomposer1-chip1-side1-side2-audA-audB-fr1-mkclose1-tblscroll1-glass1-convo1002-ipad1-ipad3-mkroll1-mkgroup1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-freecheck1-aitiers1-nofold1"><link rel="stylesheet" href="/maik-proof.css?v=mkproof4">
 <link rel="stylesheet" href="/prescription-mobile.css?v=rxfull1-fr1-ipad1">
 <style>/* Boot splash first paint. Its full styles sit after the markup in <body>, and a device recording
    (2026-10-03) caught ~300ms of the unstyled splash (giant black mark on light) before they parsed. Until
@@ -2396,7 +2396,7 @@ window.openExternal = function (u) {
      update" row in Settings (home.js) + a proactive banner. Inert (no-op) until the owner adds
      @capgo/capacitor-updater via `npm install && npx cap sync` and rebuilds natively — see
      vault/modules/OTA Updates.md. Must load AFTER native-bridge.js (needs window.SMD_IS_NATIVE). -->
-<script src="/native-ota.js?v=ota9-delta2-calm-otaui1-otazip1-sbtheme1-auto1-dsh1" defer></script>
+<script src="/native-ota.js?v=ota9-delta2-calm-otaui1-otazip1-sbtheme1-auto1-dsh1-one1" defer></script>
 <!-- Email sign-up/sign-in + Resend OTP verification + doctor profile (hospital/state/city).
      Additive over Firebase Auth; smd-geo.js is the India states/cities + curated hospital list. -->
 <script src="/smd-geo.js?v=gold472" defer></script>
@@ -2420,7 +2420,7 @@ window.openExternal = function (u) {
 <script src="/emoji-icons.js?v=ne10-quoteref1-noloc1" defer></script>
 <!-- Dose router: a "dose of X" question is answered from the drug database (MEDAPI), never by a
      model. Loads before maik-engine.js, which short-circuits to it; falls open to the normal answer. -->
-<script defer src="/kb/ai/drug-dose.js?v=dose2-audA-phfix1"></script>
+<script defer src="/kb/ai/drug-dose.js?v=dose2-audA-phfix1-ckphone1"></script>
 <!-- ONE image/PDF compressor for every vision path (Scan-Meds, ICU snapshot, ABG, SknX, PDF reports).
      Vision tokens scale with pixel DIMENSIONS, not file bytes, so the long-edge cap is the token lever and
      JPEG quality is only a bytes lever. pdfParts() reads a PDF's text layer instead of OCR-ing a rasterised
@@ -2442,7 +2442,7 @@ window.openExternal = function (u) {
 <script src="/clinical-nlp.js?v=gold363-nlpv2a-kbv2a-nlp2r-allon-r79" defer></script>
 <script src="/id-token.js?v=idtok2-quota1" defer></script>
 <script>window.SMD_REMOTE_MEDIA_ON=0;/* build-www SMD_REMOTE_MEDIA=1 flips this to 1 once lesson files, lesson diagrams and CliniX photos are on R2 and left out of the app */</script>
-<script src="/remote-media.js?v=rm5-img3-hs1" defer></script>
+<script src="/remote-media.js?v=rm6-img3-hs1" defer></script>
 <link rel="stylesheet" href="/reasoning-workspace.css?v=kbbrand2-fr1-dxask2-simple1-taste1-priorsw-r20-hdr1-dxclear1-hyb1">
 <link rel="stylesheet" href="/knowledge-library.css?v=klall6-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1-rdf9">
 <link rel="stylesheet" href="/kb-head.css?v=kbh2">
@@ -2531,10 +2531,10 @@ window.openExternal = function (u) {
 "/research-grade.js?v=rmd3",
 "/research-screen-grade.js?v=rmd5-lf1-scij1-scii1-scim5-scim10-scis13-hap1",
 "/research-pdf-doc.js?v=rmd-acpt5-gold1-mobux1-acad1-gates1-v4guide1-v5deep1-v8honest1-v16id1",
-"/research-submission-gates.js?v=gates1-prodhard1-v5deep1-v6accept1-v7ssot1-v8honest1-v11bind1-v12pub1-v31id1",
+"/research-submission-gates.js?v=gates1-prodhard1-v5deep1-v6accept1-v7ssot1-v8honest1-v11bind1-v12pub1-v40id1",
 "/research-dataset-engine.js?v=v6accept1-v7ssot1-v8honest1-v9green1-v11bind1-v12pub1-v16id1-v23id1",
-"/research-phase1-guided.js?v=p1v31id1",
-"/research-screen-manuscript.js?v=ra6-po1-sf1-on1-lf1-f10-rod3-rod4-fx1-sb1-scia1-scid1-scie1-scif1-scig1-scih1-scij1-scii1-scil1-scim1-scim2-scim3-scim5-scim6-scim7-scim8-scim9-scim11-scim12-scim13-scim14-scim15-scim17-scim18-scim19-scim20-scim21-scim22-scirfig5-scim23-scim24-scirfig7-scim31-sciq2-sciq3-sciq4-scir2-1-scis2-scis3g-scis4-scis5-scis6-scis8-scis9-scis11-scis12-scis13-acpt5-gold1-ux200-mobux8-acad5-cond1-uiaudit1-pubfix1-gates1-ipadopt1-prodhard1-v4guide1-v5deep1-v6accept1-v7ssot1-v8honest1-v9green1-v10prov1-v11bind1-v12pub1-v17id1-v31id1",
+"/research-phase1-guided.js?v=p1v40id1",
+"/research-screen-manuscript.js?v=ra6-po1-sf1-on1-lf1-f10-rod3-rod4-fx1-sb1-scia1-scid1-scie1-scif1-scig1-scih1-scij1-scii1-scil1-scim1-scim2-scim3-scim5-scim6-scim7-scim8-scim9-scim11-scim12-scim13-scim14-scim15-scim17-scim18-scim19-scim20-scim21-scim22-scirfig5-scim23-scim24-scirfig7-scim31-sciq2-sciq3-sciq4-scir2-1-scis2-scis3g-scis4-scis5-scis6-scis8-scis9-scis11-scis12-scis13-acpt5-gold1-ux200-mobux8-acad5-cond1-uiaudit1-pubfix1-gates1-ipadopt1-prodhard1-v4guide1-v5deep1-v6accept1-v7ssot1-v8honest1-v9green1-v10prov1-v11bind1-v12pub1-v17id1-v33id1",
 "/research-checklist.js?v=rmd4-ck1-scim2-scim3-scim5-scim10-scim17-scim18-scim19-scim22-scim24-scim25-scim29-scis3-scis4-scis9-scis10-scis12-scis13",
 "/research-doc-editor.js?v=rmddoc1-sf1-ck1-scif1-scij1-scim1-scim18-scim19-scim20-sciq2-mobux2",
 "/research-submission.js?v=rmd3",
@@ -2599,17 +2599,17 @@ window.openExternal = function (u) {
 <!-- MaiK Answer Engine chooser (MaiK Edge · Cloud · On-device). DECORATES window.SMD_AI, so it must
      load after reasoning.js; the Settings row is rendered by home.js. Default pref is "cloud", so
      an untouched install is byte-for-byte the current behaviour. -->
-<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1-kompact1" defer></script>
+<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1-kompact1-kbword1" defer></script>
 <!-- On-device MaiK: model pack download/cache (SMD_MAIK_MODELS) + llama.cpp inference
      (SMD_MAIK_LOCAL). Native-only in effect; both are inert on the web PWA because the
      capacitor-llama plugin is absent, which is what keeps the picker's third option hidden there. -->
-<script src="/maik-models.js?v=hardlocal3-ground1-bonsai2-gate1-grades1-perf1-nocortex1-audOff-cortex9b1-sha1-mlx3-ntb1-eng1-b2gone1-noedgemodel1-clinicalmlx1-compactmlx1-mlxslow1-kvab1-kvq8-mc2-kompact1" defer></script>
+<script src="/maik-models.js?v=hardlocal3-ground1-bonsai2-gate1-grades1-perf1-nocortex1-audOff-cortex9b1-sha1-mlx3-ntb1-eng1-b2gone1-noedgemodel1-clinicalmlx1-compactmlx1-mlxslow1-kvab1-kvq8-mc2-kompact1-ckphone1" defer></script>
 <!-- MaiK Lite on-device RAG (window.SMD_MAIK_RAG / SMD_MAIK_KB_STORE): BM25 over the book chunks +
      evidence gate, ported from the server pipeline, so MaiK Lite's answers are checked against the
      actual book text instead of trusting its own recollection. Loaded before maik-local.js, which
      reads these globals lazily (only when a maik-lite question is actually asked). -->
 <script src="/kb/ai/maik-lite-rag.js?v=rag1-audOff-convo1002-native1-rdf1" defer></script>
-<script src="/kb/ai/maik-figs.js?v=mkfigs2-rdfon1-rdf7-rdf9" defer></script>
+<script src="/kb/ai/maik-figs.js?v=mkfigs2-rdfon1-rdf7-rdf9-about1" defer></script>
 <!-- Claim-level grounding verifier (2026-09-18): checks each statement of an on-device answer against the
      retrieved passages on facts (doses, drugs, figures), not wording. Loaded before maik-local.js. -->
 <script src="/kb/ai/maik-grounding.js?v=ground1-nerdrugs1-codedb1-audOff-combo2-phfix1" defer></script>
@@ -2622,7 +2622,8 @@ window.openExternal = function (u) {
 <script src="/kb/ai/maik-book-vec.js?v=bookvec1-bookdl1-native1-one1" defer></script>
 <!-- MaiK AI mark: the icon on every "Ask MaiK" entry (one SVG in assets/maik-ai-mark.svg). Before home.js. -->
 <script src="/maik-ai-mark.js?v=mkai7" defer></script>
-<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2" defer></script>
+<script src="/maik-cards.js?v=card3-adds1-how1"></script>
+<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2-cards-how1" defer></script>
 <!-- On-phone semantic search (window.SMD_EMBED_LOCAL): EmbeddingGemma disease vectors through
      the prep-bank API plus IndexedDB cache, read lazily by steward-ai.browser.js (only when the
      smd_local_embed flag is on and the search pack is on disk). Defining the global is harmless
@@ -2642,14 +2643,14 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Electrolyte correction */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("electrolytes",["/electrolytes.js?v=bug808-nodupe-focus1-fr1-worksheet1-carepath1-nodraft1-ipad2-dsh1"]);</script>
 <script src="/caseshare.js?v=gold363-hap1-dsh1" defer></script>
 <script src="/abdm.js?v=abdm1" defer></script>
-<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=5-gradientorb-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-companion.js?v=2b-quiz1-hap1" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1" defer></script><script src="/maik-proof.js?v=mkproof4" defer></script><script src="/home.js?v=alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1"><script src="/today-history.js?v=th22" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
+<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=5-gradientorb-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-companion.js?v=2b-quiz1-hap1" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1" defer></script><script src="/maik-proof.js?v=mkproof4-sheets1" defer></script><script src="/home.js?v=alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1-m1-how1" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1"><script src="/today-history.js?v=th22" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
 <!-- Lean sidebar redesign (Tools / Reference & Help / Settings / Advanced / Experimental). Additive; wraps
      SB.open and rebuilds #sbMenu, superseding home.js's legacy reorganizer (which stands down
      via window.SMD_SBR). Must load AFTER home.js. -->
 <link rel="stylesheet" href="/settings-ui.css?v=settings1005-ipad2-ipad3-ios9-inner1-ai1-noedgemodel1-a11y1">
 <link rel="stylesheet" href="/settings-v2.css?v=sv2a-ipad2-sbc1-tint3">
 <script defer src="/settings-ui.js?v=settings1005-ios3-admin1-ref1-upisub1"></script>
-<script defer src="/sidebar-redesign.js?v=surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1-upisub1-refrow1-a11y1-lb2-sv2a-ipad1-sbc1-dsh1-tint2"></script>
+<script defer src="/sidebar-redesign.js?v=surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1-upisub1-refrow1-a11y1-lb2-sv2a-ipad1-sbc1-dsh1-otaerr1-tint2"></script>
 <!-- Settings ▸ Apple Watch page (SMD_APPLE_WATCH). Additive; the sidebar's Apple Watch row
      opens it. Auto-detects pairing via the WatchBridge plugin; degrades to an info card on web.
      Must load after sidebar-redesign.js so the row's action resolves. -->
@@ -2696,7 +2697,7 @@ window.openExternal = function (u) {
 <script src="/pull-refresh.js?v=pm3-own1" defer></script>
 <script src="/home-pull.js?v=hvp5-seam1" defer></script>
 <script src="/picker-haptics.js?v=pm1-hap1" defer></script>
-<script src="/smd-loader.js?v=ld8-classic1-erp1" defer></script>
+<script src="/smd-loader.js?v=ld9-specialty1" defer></script>
 <script src="/skeletons.js?v=pm3-ld3-field1-kinds2" defer></script>
 <script src="/live-activities.js?v=pm1" defer></script>
 <!-- Premium motion layer, round 2 (same rules: generic, additive, one kill switch each):

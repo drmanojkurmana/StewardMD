@@ -36,7 +36,7 @@ const BOOT = `
   var pendingResolve = null;
   var FAKE_UPDATER = {
     notifyAppReady: function () { return Promise.resolve({}); },
-    download: function (opts) { window.__calls.push(["download", opts]); return new Promise(function (res) { pendingResolve = res; window.__finishDownload = function () { res({ id: "bundle-9" }); }; }); },
+    download: function (opts) { window.__calls.push(["download", opts]); return new Promise(function (res, rej) { pendingResolve = res; window.__finishDownload = function () { res({ id: "bundle-9" }); }; window.__failDownload = function () { rej(new Error("Timed out downloading bundle")); }; }); },
     set: function (opts) { window.__calls.push(["set", opts]); return Promise.resolve(); },
     next: function (opts) { window.__calls.push(["next", opts]); return Promise.resolve({}); },
     reset: function () { return Promise.resolve(); },
@@ -123,6 +123,39 @@ try {
   await sleep(3500);
   ok(await ev(`return window.__probes;`) === before, "the silent auto-update path sends no probe requests");
   await ev(`window.__finishDownload && window.__finishDownload(); return 1;`);
+  await sleep(300);
+
+  /* ---- owner's iPhone, 2026-12-17: "97%, about 3 s left" for 30+ minutes on a 294.6 MB update ----
+   * The probe is fast, the real download says nothing (iOS zip): once the estimate reaches its ceiling the card must say
+   * "Still downloading" with the time so far, never a countdown or a near-full percent. */
+  await ev(`window.__probeDelay = 5; window.__calls = []; var d = document.getElementById("otpHost"); window.__pu = SMD_OTA.progressUI(d);
+    window.__inst = SMD_OTA.install({ version: 101, zipUrl: "https://stewardmd.in/api/ota/file/cap", zipHash: "cap", zipSize: 20 * 1048576 }, function (p, l, info) { window.__last = info; window.__pu.update(p, l, info); });
+    return 1;`);
+  await sleep(7000);
+  const cap = await J(`var q=function(s){var e=document.querySelector("#otpHost "+s);return e?e.textContent:""}; return JSON.stringify({ ph: q(".otp-ph"), pc: q(".otp-pc"), sp: q(".otp-sp"), mb: q(".otp-mb"), ind: document.querySelector("#otpHost .otp-bar").classList.contains("ind"), capped: window.__last && window.__last.capped });`);
+  ok(cap.capped === true && cap.ph === "Still downloading", "once the estimate runs out the card says Still downloading: " + cap.ph);
+  ok(cap.pc === "" && !/left/.test(cap.sp), "no near-full percent and no countdown: '" + cap.pc + "' / " + cap.sp);
+  ok(/so far/.test(cap.sp) && /20\.0 MB/.test(cap.mb) && cap.ind, "it shows the time so far, the size and a moving bar: " + cap.mb + " / " + cap.sp);
+  if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 70, clip: { x: 0, y: 0, width: 390, height: 300, scale: 1 } }); (await import("node:fs")).writeFileSync(shot + "/otp-still-downloading.jpg", Buffer.from(r.result.data, "base64")); }
+
+  // ---- a second request for the same version joins the running download ----
+  await ev(`window.__join = SMD_OTA.install({ version: 101, zipUrl: "https://stewardmd.in/api/ota/file/cap", zipHash: "cap", zipSize: 20 * 1048576 }, null, false); return 1;`);
+  await sleep(300);
+  ok(await ev(`return window.__calls.filter(function (c) { return c[0] === "download"; }).length;`) === 1, "Automatic updates and a tap on the same version share ONE download");
+
+  // ---- the updater times out twice: a plain error with Try again, never a frozen card ----
+  await ev(`window.__failDownload(); return 1;`);
+  await sleep(1500);
+  ok(await ev(`return window.__calls.filter(function (c) { return c[0] === "download"; }).length;`) === 2, "one automatic second try after the first times out");
+  ok(/again|second try/.test(await ev(`return document.querySelector("#otpHost").textContent;`)), "the card names the second try");
+  await ev(`window.__failDownload(); return 1;`);
+  const res = await J(`return window.__inst.then(function (r) { window.__pu.fail("The connection was too slow or dropped. Check your connection and try again.", function () { window.__retried = 1; }); return JSON.stringify(r); });`);
+  ok(res && res.ok === false && res.error === "network", "after the second time-out install() reports a network failure: " + JSON.stringify(res));
+  const er = await J(`var h=document.getElementById("otpHost"); var b=h.querySelector(".otp-retry"); return JSON.stringify({ t: h.textContent, btn: !!b, alert: !!h.querySelector('[role="alert"]') });`);
+  ok(er.btn && er.alert && /didn.t finish/.test(er.t), "the card turns into an error with a Try again button: " + er.t);
+  if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 70, clip: { x: 0, y: 0, width: 390, height: 300, scale: 1 } }); (await import("node:fs")).writeFileSync(shot + "/otp-error.jpg", Buffer.from(r.result.data, "base64")); }
+  await ev(`document.querySelector("#otpHost .otp-retry").click(); return 1;`);
+  ok(await ev(`return window.__retried === 1;`) === true, "Try again runs the retry");
 } catch (e) { console.log("❌ harness: " + (e && e.stack || e)); fails++; }
 finally { try { chrome.kill(); } catch {} try { serveProc && serveProc.kill(); } catch {} }
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");

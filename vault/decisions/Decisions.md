@@ -5,6 +5,21 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-17 · Redrawn pictures: exact copies, small first look, 1,235 new photos
+- **Decision.** Every redrawn picture has two files on R2: the exact copy `figs-redraw/<book>-x/<name>.webp|jpg` (drawings
+  as lossless WebP, photos as their own JPG data; only the 48 px maker's logo corner is changed) and the old 1600 px
+  quality 80 copy `figs-redraw/<book>/<name>.webp` as a small first look. Screens know only the exact address;
+  `remote-media.js` shows the small file at once, then swaps in the exact one where the picture is wider than 700 device
+  pixels. Thumbnails stay small. The phone keeps the last 150 exact copies (`smd-media-x1`), small ones as before.
+- **Why.** Owner: text flowcharts looked blurred; "dont sacrifice quality even 1 %". Exact files are about 1 MB against
+  80 KB, and slow pictures were his complaint the day before, so quality alone would have undone #3096.
+- **New pictures.** 1,235 (1,189 figures not in the app before, 46 with the drawing as v1 and the photo as v2). Two are
+  `libraryOnly` (Image Library, never lessons or answers): `oncology-fig-0003` (a doctor's portrait) and
+  `tropical-medicine-fig-0146-v2` (adult with a red cheek; the book figure is a child with a parotid abscess).
+- **Trade-off.** About 6.8 GB on R2 (about $0.10 a month) and a second request for each picture shown large.
+  5 animations and 4 anaesthesia drawings (full-size source not found) keep their old copy.
+- **Status.** PR open, not merged, not phone-tested.
+
 ## 2026-12-16 · MaiK Scribe: the device picks the voice model and fetches it by itself
 - **Decision.** The Scribe sheet has no engine, tier or remove-model buttons. `voiceTier()` is automatic
   (`smd_voice_tier_mode` unset/"auto"): iOS with 7 GB or more RAM gets the best model, everything else the standard
