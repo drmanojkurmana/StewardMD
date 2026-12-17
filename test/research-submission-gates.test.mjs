@@ -1505,4 +1505,10 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
     coverPdf: "PREVIEW - SUBMISSION BLOCKED\nCover",
     checklistPdf: "PREVIEW - SUBMISSION BLOCKED\nChecklist"
   }, true).length, 0);
+
+  // v42: checkSmokeTestLabelIntegrity catches stripped IDENTITY_SYNC_SMOKE_TEST_ONLY label
+  const strippedSmoke = gates.checkSmokeTestLabelIntegrity({ isIdentitySyncSmokeTest: false, scope: "full" }, "Cohort manuscript without smoke label");
+  assert.equal(strippedSmoke.length, 2);
+  assert.ok(strippedSmoke.every((i) => i.code === "strip_smoke_test_label" && i.guidance));
+  assert.equal(gates.checkSmokeTestLabelIntegrity({ isIdentitySyncSmokeTest: true, scope: "identity_sync_smoke_test_only" }, "PREVIEW - SUBMISSION BLOCKED (IDENTITY_SYNC_SMOKE_TEST_ONLY)").length, 0);
 });

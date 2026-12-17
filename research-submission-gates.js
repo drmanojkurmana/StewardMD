@@ -3354,12 +3354,36 @@
         ex: "Entered 'DR. SIDDHARTH HEGDE' and 'IEC/BMCRI/2023/112' must appear identically in intake-provenance.json and thesis.pdf."
       },
       cover_status_mismatch_when_blocked: {
-        what: "A blocked package cover letter still says 'Ready for Journal Submission' instead of 'PREVIEW - SUBMISSION BLOCKED'.",
-        why: "Sending a blocked draft with a cover letter claiming it is ready for submission misleads both the doctor and journal editors.",
-        next: "Derive the cover letter Status line and page-1 banner directly from readiness.submissionBlocked so blocked exports always display PREVIEW - SUBMISSION BLOCKED.",
-        help: "Open ResearchMD -> Export Package -> Refresh Cover Letter & Banner Status.",
-        tpl: "Cover Status Binding: submissionBlocked ? 'PREVIEW - SUBMISSION BLOCKED' : 'Ready for Submission'",
-        ex: "When submissionBlocked is true, cover letter prints 'Status: PREVIEW - SUBMISSION BLOCKED' on page 1."
+        what: "A blocked package still claims Ready/GREEN status in its cover letter, declarations, or checklist summary instead of 'PREVIEW - SUBMISSION BLOCKED'.",
+        why: "Sending a blocked draft with a cover letter, declarations, or checklist claiming Ready/GREEN status misleads both the doctor and journal editors.",
+        next: "Derive coverLetter, declarations, checklistSummary, and page-1 banners directly from readiness.submissionBlocked so blocked exports always display PREVIEW - SUBMISSION BLOCKED / RED.",
+        help: "Open ResearchMD -> Export Package -> Refresh Cover Letter, Declarations, Checklist & Banner Status.",
+        tpl: "Editor Status Binding: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN (Ready)'",
+        ex: "When submissionBlocked is true, coverLetter, declarations, and checklistSummary print 'PREVIEW - SUBMISSION BLOCKED' / 'RED'."
+      },
+      blocked_declarations_claim_green: {
+        what: "A blocked package's declarations field still says 'Submission Status: GREEN' while submissionBlocked is true.",
+        why: "Declarations asserting GREEN submission status on an unverified or blocked draft contradict the readiness gate.",
+        next: "Derive declarations.Submission Status from submissionBlocked so blocked exports print 'Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)'.",
+        help: "Open ResearchMD -> Declarations -> Sync Status with Submission Readiness.",
+        tpl: "Declarations Status: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN'",
+        ex: "Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)"
+      },
+      blocked_checklist_claim_green: {
+        what: "A blocked package's checklistSummary still says 'Readiness Gate: GREEN (Ready)' while submissionBlocked is true.",
+        why: "A checklist summary claiming GREEN (Ready) on a blocked package misleads the user into submitting an incomplete manuscript.",
+        next: "Derive checklistSummary.Readiness Gate from submissionBlocked so blocked exports print 'Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)'.",
+        help: "Open ResearchMD -> Checklist -> Sync Readiness Gate Banner.",
+        tpl: "Checklist Gate: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN (Ready)'",
+        ex: "Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)"
+      },
+      strip_smoke_test_label: {
+        what: "An identity-sync smoke test package is missing its explicit 'IDENTITY_SYNC_SMOKE_TEST_ONLY' label.",
+        why: "Presenting a 1-page identity-sync smoke test without its smoke-test label makes it look like a full pilot submission package.",
+        next: "Keep isIdentitySyncSmokeTest: true, scope: 'identity_sync_smoke_test_only', and the 'IDENTITY_SYNC_SMOKE_TEST_ONLY' notice in the PDFs and package JSON.",
+        help: "Open ResearchMD -> Pilot QA -> Restore IDENTITY_SYNC_SMOKE_TEST_ONLY Label.",
+        tpl: "Smoke Test Label: isIdentitySyncSmokeTest=true + 'IDENTITY_SYNC_SMOKE_TEST_ONLY'",
+        ex: "IDENTITY_SYNC_SMOKE_TEST_ONLY: Minimal 1-page smoke test proving novel clinician identity propagates end-to-end."
       },
       unverified_genuine_claim: {
         what: "A genuine GREEN submission claim was made (" + String(it.detail || it.message || "missing bound package hash, signing events, or verified guideline") + ") without full cryptographic and session evidence.",
@@ -3880,6 +3904,32 @@
     return issues;
   }
 
+  function checkSmokeTestLabelIntegrity(smokePkg, smokePdfText, context) {
+    var issues = [];
+    var pkg = smokePkg || {};
+    var txt = String(smokePdfText || "");
+    if (!pkg.isIdentitySyncSmokeTest || String(pkg.scope || "") !== "identity_sync_smoke_test_only") {
+      issues.push({
+        severity: "P0",
+        code: "strip_smoke_test_label",
+        detail: "smoke package missing isIdentitySyncSmokeTest=true or scope=identity_sync_smoke_test_only",
+        message: "Identity-sync smoke test package is missing isIdentitySyncSmokeTest or scope metadata."
+      });
+    }
+    if (!/IDENTITY_SYNC_SMOKE_TEST_ONLY/i.test(txt)) {
+      issues.push({
+        severity: "P0",
+        code: "strip_smoke_test_label",
+        detail: "smoke PDF missing IDENTITY_SYNC_SMOKE_TEST_ONLY label",
+        message: "Identity-sync smoke test PDF is missing the explicit 'IDENTITY_SYNC_SMOKE_TEST_ONLY' label."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Identity-Sync Smoke Test Label Check" });
+    }
+    return issues;
+  }
+
   function checkGenuinePathEvidence(genuineAttempt, boundPackage, context) {
     var g = genuineAttempt || {};
     var out = g.derivedOutcome || g;
@@ -3987,6 +4037,7 @@
     checkPilotIdentityBinding: checkPilotIdentityBinding,
     checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
     checkBlockedEditorStatusFields: checkBlockedEditorStatusFields,
+    checkSmokeTestLabelIntegrity: checkSmokeTestLabelIntegrity,
     checkGenuinePathEvidence: checkGenuinePathEvidence,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
