@@ -996,14 +996,21 @@
     var meanEvGapMs = evTimes.length >= 2 ? (spanMs / (evTimes.length - 1)) : 0;
     var sameRunAsSearch = Boolean(isFinite(execMs) && evTimes.length >= 5 && (evTimes[evTimes.length - 1] - execMs) < 60000 && meanEvGapMs < 5000);
 
+    var isQaSimulated = Boolean(
+      prov.isScriptedQaRun === true ||
+      /qa_sim/i.test(String(prov.provenanceMode || "")) ||
+      /qa_sim/i.test(String(prov.authenticatedSessionId || "")) ||
+      /qa_sim/i.test(String(prov.qaSimulatedSessionId || ""))
+    );
     var minReqEvents = requiredClinicianCount > 0 ? requiredClinicianCount : (scr.length > 0 ? 1 : 0);
     var missingClinicianEvents = evTimes.length < minReqEvents || namedHumanBlankRows > 0;
-    var hasAuthSession = Boolean(prov.authenticatedSessionId && prov.authenticatedUser);
+    var hasAuthSession = Boolean(!isQaSimulated && prov.authenticatedSessionId && prov.authenticatedUser);
     var isBackfilled = prov.timestampsBackfilled === true;
-
-    var verifiedHuman = !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && hasAuthSession && evTimes.length > 0;
+    var hasQaEvents = Boolean(isQaSimulated && !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && evTimes.length > 0);
+    var verifiedHuman = Boolean(!isQaSimulated && prov.isFixtureScreening !== true && !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && hasAuthSession && evTimes.length > 0);
     return {
-      derivedMode: verifiedHuman ? "verified_human_wizard_events" : "fixture_or_unverified_screening",
+      derivedMode: verifiedHuman ? "verified_human_wizard_events" : (hasQaEvents ? "qa_simulated_wizard_events" : "fixture_or_unverified_screening"),
+      isQaSimulated: isQaSimulated,
       batchTimestampsDetected: batchTimestampsDetected,
       sameRunAsSearch: sameRunAsSearch,
       missingClinicianEvents: missingClinicianEvents,
@@ -1084,7 +1091,7 @@
     var txt = String(manuscriptText || "");
     if (derived.derivedMode !== "verified_human_wizard_events" && txt) {
       var claimsHumanScreen = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted|adjudicated\s+during\s+the\s+live\s+wizard\s+session|lead\s+clinician\s+verified\s+2x2|clinician\s+extracted\s+2x2/i.test(txt);
-      var admitsFixturePending = /pending\s+real\s+clinician\s+screening|automated\s+triage\s+fixture|fixture\s+triage/i.test(txt);
+      var admitsFixturePending = /pending\s+(?:real|live)\s+clinician\s+(?:screening|confirmation)|automated\s+triage\s+fixture|fixture\s+triage|qa[- ]simulated\s+single[- ]reviewer/i.test(txt);
       if (claimsHumanScreen || !admitsFixturePending) {
         issues.push({
           severity: "P0",
@@ -1171,7 +1178,7 @@
     var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
     if (!prov || !scr.length) return issues;
     var derived = deriveScreeningProvenance(scr, prov, executedAt);
-    if (derived.derivedMode !== "verified_human_wizard_events") return issues;
+    if (derived.derivedMode !== "verified_human_wizard_events" && derived.derivedMode !== "qa_simulated_wizard_events") return issues;
 
     var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
     var evById = {};

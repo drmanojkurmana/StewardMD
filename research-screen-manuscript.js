@@ -8887,7 +8887,7 @@
         var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
           ? SMD.phase1.loadJournalProfile(proj && (proj.studyType || proj.study_type))
           : null;
-        h.push('    <details style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);font-size:12px;">');
+        h.push('    <details data-rmd="guideline-verify-details" style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);font-size:12px;">');
         h.push('      <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Target Journal Guidelines Verification (' + esc(gSt) + ')</summary>');
         h.push('      <div style="margin-top:6px;display:grid;gap:6px;">');
         if (curGProf && curGProf.sourceUrl) {
@@ -10623,6 +10623,7 @@
             };
           }
         }
+        updateSigningAuthorStats(manObj);
       }
       var acSaveMod = acadMod();
       var qPid = (curProj && (curProj.id || curProj.serverId)) || st.projectId || "";
@@ -10673,8 +10674,36 @@
       manObj.signingProvenance.isScriptedQaRun = !!G.__RMD_QA_E2E_MODE;
       manObj.signingProvenance.events = Array.isArray(manObj.signingProvenance.events) ? manObj.signingProvenance.events : [];
       manObj.signingProvenance.events.push({ key: dk, signedBy: corrSigner, signedAt: tapIso, action: checked ? "signed" : "unsigned" });
+      updateSigningAuthorStats(manObj);
       recordIntakeProvenance(manObj, "declaration_" + dk, checked ? ("Signed by " + corrSigner) : "Unsigned", "user-tapped", { timestamp: tapIso });
       saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+    }
+
+    function updateSigningAuthorStats(manObj) {
+      if (!manObj || !manObj.signingProvenance || !manObj.signedDeclarations) return;
+      var seen = {};
+      var uniq = [];
+      var decls = manObj.signedDeclarations;
+      var k;
+      for (k in decls) {
+        if (!Object.prototype.hasOwnProperty.call(decls, k)) continue;
+        var ent = decls[k];
+        if (!ent || !ent.confirmedByUser || !ent.signedBy) continue;
+        var sbClean = String(ent.signedBy).replace(/<[^>]+>/g, "").trim();
+        if (sbClean && !seen[sbClean.toLowerCase()]) {
+          seen[sbClean.toLowerCase()] = true;
+          uniq.push(String(ent.signedBy));
+        }
+      }
+      var listed = Array.isArray(manObj.authors) ? manObj.authors.map(function (a) { return String(a || "").trim(); }).filter(Boolean) : [];
+      var allSigned = listed.length > 0;
+      for (var li = 0; li < listed.length; li++) {
+        if (!seen[listed[li].toLowerCase()]) { allSigned = false; break; }
+      }
+      manObj.signingProvenance.distinctSigners = uniq;
+      manObj.signingProvenance.distinctSignerCount = uniq.length;
+      manObj.signingProvenance.listedAuthorsCount = listed.length;
+      manObj.signingProvenance.allListedAuthorsSigned = allSigned;
     }
 
     if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {
@@ -10778,9 +10807,13 @@
             sessionId: st.authSessionId || ("rmd_sess_" + Date.now()),
             confirmedAt: new Date().toISOString()
           }, { title: manObj.title || "", studyType: stypeG });
+          var prevMeta = (manObj.guidelineUploadMeta && typeof manObj.guidelineUploadMeta === "object") ? manObj.guidelineUploadMeta : {};
+          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
           var limCheck = null;
           if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
-            var pMetrics = SMD.phase1.computeManuscriptMetrics(manObj.sections || [], manObj.references || [], [], [], "");
+            var pMetrics = (manObj.verifiedManuscriptMetrics && typeof manObj.verifiedManuscriptMetrics === "object")
+              ? manObj.verifiedManuscriptMetrics
+              : SMD.phase1.computeManuscriptMetrics(manObj.sections || [], manObj.references || [], [], [], "");
             limCheck = SMD.phase1.checkJournalLimits(pMetrics, gRes.profile, { studyType: stypeG });
           }
           manObj.guidelineUploadMeta = {
@@ -10788,6 +10821,8 @@
             fileSha256: gRes.userUploadedGuidelineSha256 || "",
             limitsVerifiedStatus: gRes.limitsVerifiedStatus || "UNVERIFIED",
             limitsVerifiedDate: gRes.limitsVerifiedDate || null,
+            liveAutoFetchStatus: preservedLiveStatus,
+            guidelineVerificationPath: gRes.ok ? "GUIDED_MANUAL_ENTRY_COMPLETED" : "UNVERIFIED_LIVE_BLOCKED",
             sourceUrl: (gRes.profile && gRes.profile.sourceUrl) || "",
             boundLimitsCheck: limCheck,
             issues: gRes.issues || [],

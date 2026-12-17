@@ -709,17 +709,26 @@
     var adjCleanSnap = String(st.localAdjudicatorName || "").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     var distinctAdj = Boolean(adjCleanSnap && adjCleanSnap !== revCleanSnap);
     var adjLabelSnap = distinctAdj ? ("Adj:" + adjCleanSnap) : "";
+    var isQaRun = !!st.localIsScriptedQa;
+    var revRole = isQaRun
+      ? ("QA-Simulated Single Reviewer (" + st.localEvents.length + " Decisions Exercised: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)")
+      : ("Authenticated Single Clinician Reviewer (" + st.localEvents.length + " Decisions Confirmed: " + ftCount + " Full-Text + " + clinTaCount + " TA; " + disCount + " Disagreements Adjudicated)");
     var prov = {
-      isFixtureScreening: Boolean(st.localIsScriptedQa && st.localEvents.length === 0),
-      isScriptedQaRun: st.localIsScriptedQa,
-      provenanceMode: st.localProvenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
+      isFixtureScreening: isQaRun ? true : false,
+      isScriptedQaRun: isQaRun,
+      provenanceMode: st.localProvenanceMode || (isQaRun ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
       screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
       taExclusionPolicy: "automated_only_by_design_prisma_item_8",
-      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions confirmed (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
+      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaRun ? "exercised in QA" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
       adjudicatorIdentity: adjLabelSnap,
       distinctAdjudicatorUsed: distinctAdj,
-      authenticatedSessionId: st.localSessionId,
-      authenticatedUser: st.localReviewerName,
+      authenticatedSessionId: isQaRun ? "" : st.localSessionId,
+      qaSimulatedSessionId: isQaRun ? st.localSessionId : "",
+      authenticatedUser: isQaRun ? "" : st.localReviewerName,
+      reviewers: [
+        { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
+        { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
+      ],
       clinicianWizardEvents: st.localEvents.slice()
     };
     if (SMD.gates && typeof SMD.gates.deriveScreeningProvenance === "function") {
@@ -728,6 +737,24 @@
     var derivedPrisma = (SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function")
       ? SMD.datasetEngine.computePrismaFromRecords(st.localSearchExports, st.localRecords)
       : null;
+    if (derivedPrisma) {
+      derivedPrisma.crossSourceDuplicatesRemoved = derivedPrisma.duplicatesRemoved;
+      derivedPrisma.recordsExcludedTitleAbstract = derivedPrisma.recordsExcluded;
+      derivedPrisma.automatedOnlyTaExcluded = taCount;
+      derivedPrisma.clinicianTaExcluded = clinTaCount;
+      derivedPrisma.equations = {
+        identifiedCheck: derivedPrisma.recordsFromDatabases + " (databases) + " + derivedPrisma.recordsFromRegisters + " (registers) = " + derivedPrisma.recordsIdentified,
+        dedupCheck: derivedPrisma.recordsIdentified + " (identified) - " + derivedPrisma.duplicatesRemoved + " (cross-source duplicates removed) = " + derivedPrisma.recordsScreened + " (screened)",
+        taScreenCheck: derivedPrisma.recordsScreened + " (screened) - " + derivedPrisma.recordsExcluded + " (TA excluded) = " + derivedPrisma.reportsAssessed + " (full-text assessed)",
+        fullTextCheck: derivedPrisma.reportsAssessed + " (full-text assessed) - " + derivedPrisma.reportsExcluded + " (full-text excluded) = " + derivedPrisma.studiesIncluded + " (studies included)"
+      };
+      derivedPrisma.arithmeticClosed = Boolean(
+        (derivedPrisma.recordsFromDatabases + derivedPrisma.recordsFromRegisters === derivedPrisma.recordsIdentified) &&
+        (derivedPrisma.recordsIdentified - derivedPrisma.duplicatesRemoved === derivedPrisma.recordsScreened) &&
+        (derivedPrisma.recordsScreened - derivedPrisma.recordsExcluded === derivedPrisma.reportsAssessed) &&
+        (derivedPrisma.reportsAssessed - derivedPrisma.reportsExcluded === derivedPrisma.studiesIncluded)
+      );
+    }
     return {
       records: st.localRecords.slice(),
       flaggedIds: st.localFlaggedIds.slice(),
