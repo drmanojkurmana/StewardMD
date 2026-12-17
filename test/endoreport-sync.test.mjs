@@ -112,6 +112,38 @@ test('the screen is found in a synthetic photo of a monitor', () => {
   r.quad.forEach((p, i) => assert.ok(Math.hypot(p.x - quad[i].x, p.y - quad[i].y) < 8, 'corner ' + i + ' off: ' + JSON.stringify(p)));
 });
 
+// A real endoscopy monitor: a round picture on a black screen, in a lit room. The corners must be the screen's, not a
+// square inside the round picture (which cut the picture's edges off).
+function monitorPhoto(room) {
+  const w = 240, h = 160, d = new Uint8ClampedArray(w * h).fill(room);
+  const quad = [{ x: 40, y: 22 }, { x: 196, y: 30 }, { x: 190, y: 136 }, { x: 46, y: 128 }];
+  const inside = (x, y) => { let s = 0; for (let i = 0; i < 4; i++) { const a = quad[i], b = quad[(i + 1) % 4]; s += ((b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x)) > 0 ? 1 : -1; } return Math.abs(s) === 4; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!inside(x, y)) continue;
+    const r = Math.hypot(x - 118, y - 80);
+    d[y * w + x] = r < 40 ? (r < 10 ? 20 : 170 - r) : 2;   // round picture with a dark lumen, black panel around it
+  }
+  return { img: { w, h, data: d }, quad, circle: { x: 118, y: 80, r: 40 } };
+}
+const holdsCircle = (q, c) => { for (let a = 0; a < 360; a += 10) { const x = c.x + c.r * Math.cos(a * Math.PI / 180), y = c.y + c.r * Math.sin(a * Math.PI / 180); let s = 0; for (let i = 0; i < 4; i++) { const p = q[i], n = q[(i + 1) % 4]; s += ((n.x - p.x) * (y - p.y) - (n.y - p.y) * (x - p.x)) >= 0 ? 1 : -1; } if (Math.abs(s) !== 4) return false; } return true; };
+
+test('a round endoscope picture on a black screen: the screen corners are found, the picture is never cut', () => {
+  const { img, quad, circle } = monitorPhoto(70);
+  const r = Y.findScreen(img);
+  assert.ok(r && r.confidence >= 0.5, JSON.stringify(r));
+  assert.equal(r.kind, 'panel');
+  r.quad.forEach((p, i) => assert.ok(Math.hypot(p.x - quad[i].x, p.y - quad[i].y) < 6, 'corner ' + i + ' off: ' + JSON.stringify(p)));
+  assert.ok(holdsCircle(r.quad, circle), 'the whole round picture is inside');
+});
+
+test('in a dark room the kept area still holds the whole picture', () => {
+  const { img, circle } = monitorPhoto(6);
+  const r = Y.findScreen(img);
+  assert.ok(r && r.confidence >= 0.5);
+  assert.equal(r.kind, 'picture-box');
+  assert.ok(holdsCircle(r.quad, circle), 'the whole round picture is inside');
+});
+
 test('temporal averaging reduces flicker noise and refuses frames that moved', () => {
   const base = view(2).data, n = base.length;
   const noisy = [0, 1, 2].map((k) => { const a = new Uint8ClampedArray(n); for (let i = 0; i < n; i++) a[i] = Math.max(0, Math.min(255, base[i] + ((i * 7 + k * 13) % 21) - 10)); return a; });

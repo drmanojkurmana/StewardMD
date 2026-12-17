@@ -289,6 +289,35 @@ try {
   ok(await waitFor(`window.__wh.runs===3`), "Try again starts dictation again");
   await ev(`ENDOREPORT.close(); delete window.Capacitor.Plugins.Whisper; window.SMD_NATIVE = window.__natSaved; return ENDOREPORT_STORE.wipe().then(function(){return 1;});`);
 
+  /* ---- 9c. phone camera: the monitor is found by itself, only the screen is kept, instructions are on the picture ---- */
+  await ev(TOWER);
+  await ev(`ENDOREPORT.close(); ENDOREPORT.open(); return 1;`);
+  await waitFor(`document.querySelector('[data-act="new"][data-id="ogd"]')`);
+  await click('[data-act="new"][data-id="ogd"]');
+  await waitFor(`document.getElementById("erpNewForm")`);
+  await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Epsilon"; f.mrn.value="TEST-0005"; f.id2.value="IP-TEST-5"; f.querySelector('button[type=submit]').click(); return 1;`);
+  ok(await waitFor(`ENDOREPORT._state().pipe && ENDOREPORT._state().pipe.status.state==="live"`), "the camera starts with no screen corners saved");
+  ok(await ev(`return !ENDOREPORT._state().pipe.quad && /Point the camera at the endoscopy monitor|Monitor found/.test(document.getElementById("erpGuide").textContent);`) === true, "before the monitor is found, the picture says where to point the phone");
+  ok(await waitFor(`ENDOREPORT._state().pipe.quad`, 12000), "the monitor screen is found by itself");
+  const tq = await ev(`var p=ENDOREPORT._state().pipe, t=window.__tower.quad, q=p.quad, v=p.video; return JSON.stringify(q.map(function(pt,i){ return Math.max(Math.abs(pt.x-t[i].x)/v.videoWidth, Math.abs(pt.y-t[i].y)/v.videoHeight); }));`);
+  console.log("   corner error (fraction of frame):", tq);
+  ok(JSON.parse(tq).every((e) => e < 0.05), "the found corners sit on the real monitor corners");
+  ok(await waitFor(`/Recording the monitor screen only|Hold the phone still|Glare|Blurred|Too dark|Flicker/.test(document.getElementById("erpGuide").textContent)`), "the picture says what is being recorded, or the one thing to fix");
+  ok(await ev(`return !document.getElementById("erpVfRec").hidden && !!document.querySelector("#erpQuad .erp-qdim") && !!document.querySelector("#erpQuad .erp-qpoly:not(.erp-qcand)");`) === true, "REC shows, the monitor is outlined and the rest of the room is dimmed");
+  ok(await waitFor(`(function(){ var it=ENDOREPORT._state().pipe.ring.items.slice(-1)[0], v=ENDOREPORT._state().pipe.video; return it && it.crop.bb.w < v.videoWidth * 0.95 && it.crop.bb.h < v.videoHeight * 0.95; })()`, 5000), "kept frames are cut to the screen, not the whole camera picture");
+  ok(await ev(`var s=document.getElementById("erpStage"), v=ENDOREPORT._state().pipe.video, r=s.getBoundingClientRect(); return Math.abs(r.width/r.height - v.videoWidth/v.videoHeight) < 0.03;`) === true, "the picture keeps the camera's shape (not stretched)");
+  ok(await ev(`var b=document.querySelector('.erp-shutter').getBoundingClientRect(); return b.width >= 64 && b.height >= 64 && b.bottom <= window.innerHeight;`) === true, "the capture button is large and on screen without scrolling");
+  { await ev(`["splash","smdBootSplash"].forEach(function(id){ var sp=document.getElementById(id); if (sp) sp.style.display="none"; }); var ov=document.querySelector(".erp-overlay"); if (ov) ov.style.zIndex="2147483647"; return 1;`); await sleep(400); const s = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync((process.env.CLAUDE_JOB_DIR || "/tmp") + "/endoscribe-camera.png", Buffer.from((s.result || s).data, "base64")); }
+  await click('[data-act="calibrate"]'); await waitFor(`document.querySelector('[data-act="clearcorners"]')`);
+  await click('[data-act="clearcorners"]'); await sleep(400);
+  ok(await ev(`return !ENDOREPORT._state().pipe.quad && /whole picture/.test(document.getElementById("erpGuide").textContent);`) === true, "Use the whole picture says so on the picture and stops the search");
+  await sleep(1200);
+  ok(await ev(`return !ENDOREPORT._state().pipe.quad;`) === true, "the search stays off after choosing the whole picture");
+  await click('[data-act="calibrate"]'); await waitFor(`document.querySelector('[data-act="redetect"]')`);
+  await click('[data-act="redetect"]');
+  ok(await waitFor(`ENDOREPORT._state().pipe.quad`, 12000), "Find the screen again finds the monitor again");
+  await ev(`ENDOREPORT.close(); window.__tower.stop && window.__tower.stop(); return ENDOREPORT_STORE.wipe().then(function(){return 1;});`);
+
   /* ---- 10. the simulator still works with the flag on ---- */
   await ev(`window.ENDOLAB.open(); return 1;`);
   ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "the Endoscopy Lab simulator still opens with its own cases");
