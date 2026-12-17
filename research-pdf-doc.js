@@ -1212,6 +1212,9 @@
     }
 
     if (Array.isArray(extras.references) && extras.references.length) {
+      if (acStyle.sectionPageBreak && curOps.length && y < topY - 4) {
+        newPage({ isCover: false, isFrontMatter: false });
+      }
       addHeading("References");
       secPageTrack.push({ heading: "References", isFrontMatter: false, pageIndex: pages.length });
       var refIndent = 24;
@@ -1412,9 +1415,8 @@
         var fmNumSyms = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
         for (var pti = 0; pti < secPageTrack.length; pti++) {
           var pt = secPageTrack[pti];
-          if (!pt || !pt.heading || pt.heading === "Table of Contents") continue;
-          var absPg = pt.pageIndex + 1;
-          var lblPg = pageLabels[pt.pageIndex] || String(absPg);
+          if (!pt || !pt.heading) continue;
+          var lblPg = pageLabels[pt.pageIndex] || String(pt.pageIndex + 1);
           var snoCell = "";
           if (pt.isFrontMatter) {
             snoCell = fmNumSyms[fmRomanIdx] || String(fmRomanIdx + 1);
@@ -1425,7 +1427,7 @@
           }
           var titleClean = String(pt.heading).replace(/\|/g, "/").trim();
           if (titleClean.length > 68) titleClean = titleClean.slice(0, 65) + "...";
-          dynTocRows.push("| " + snoCell + " | " + titleClean + " | " + lblPg + " (p. " + absPg + ") |");
+          dynTocRows.push("| " + snoCell + " | " + titleClean + " | " + lblPg + " |");
         }
         var nextSecs = secs.slice();
         nextSecs[tocIdx] = {

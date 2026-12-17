@@ -7921,6 +7921,8 @@
       prosperoId: mObj.prosperoId || "",
       prosperoVerificationLog: mObj.prosperoVerificationLog,
       requireProsperoVerification: !isDemo && isSr,
+      expectedAuthors: authTxt,
+      requireSearchExportIntegrity: !isDemo && isSr,
       prismaCounts: mObj.prismaCounts || ((mObj.searchExports && mObj.screeningRecords && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") ? SMD.datasetEngine.computePrismaFromRecords(mObj.searchExports, mObj.screeningRecords) : undefined),
       searchExports: mObj.searchExports,
       screeningRecords: mObj.screeningRecords,

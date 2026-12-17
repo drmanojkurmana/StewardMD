@@ -463,7 +463,10 @@
           issues = issues.concat(checkIdentifierVerificationLog(o.datasetStats.trials, o.identifierVerificationLog, o.datasetHash || man.datasetHash || ""));
         }
         if (o.requireProsperoVerification || o.prosperoId || o.prosperoVerificationLog !== undefined) {
-          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title));
+          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText));
+        }
+        if (o.requireSearchExportIntegrity || (Array.isArray(o.searchExports) && o.searchExports.length)) {
+          issues = issues.concat(checkSearchExportIntegrity(o.searchExports, o.identifierVerificationLog));
         }
         if (o.requirePrismaRecordDerivation || o.prismaCounts !== undefined || o.searchExports !== undefined || o.screeningRecords !== undefined) {
           issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
@@ -1023,7 +1026,7 @@
     return issues;
   }
 
-  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle) {
+  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle, expectedAuthors) {
     var issues = [];
     var idTrim = String(prosperoId || "").trim();
     if (!idTrim) {
@@ -1051,24 +1054,138 @@
         message: "PROSPERO verification log does not confirm verified registration for " + idTrim + "."
       });
     }
-    if (!String(prosperoLog.registryUrl || "").trim() || !String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim() || !String(prosperoLog.source || "").trim() || !String(prosperoLog.verifiedAt || "").trim()) {
+    if (!String(prosperoLog.registryUrl || "").trim() || !String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim() || !String(prosperoLog.source || "").trim() || !String(prosperoLog.fetchedAt || prosperoLog.verifiedAt || "").trim() || String(prosperoLog.responseSha256 || "").trim().length < 16) {
       issues.push({
         severity: "P0",
         code: "unverified_prospero",
         prosperoId: idTrim,
-        message: "PROSPERO verification record for " + idTrim + " lacks required registry URL, title, registration date, source, or verification timestamp."
+        message: "PROSPERO verification record for " + idTrim + " lacks fetched registry URL, response SHA-256 hash, title, registration date, or timestamp."
       });
     }
     if (expectedTitle && prosperoLog.registeredTitle) {
-      var expLow = String(expectedTitle).toLowerCase();
+      var expTokens = String(expectedTitle).toLowerCase().split(/[^a-z0-9]+/);
       var regLow = String(prosperoLog.registeredTitle).toLowerCase();
-      if (expLow.indexOf("tuberculosis") >= 0 && regLow.indexOf("tuberculosis") < 0 && regLow.indexOf("bcg") < 0) {
+      var stopToks = { review: 1, systematic: 1, analysis: 1, study: 1, controlled: 1, trials: 1, against: 1, across: 1 };
+      var overlap = 0, tested = 0;
+      for (var ti = 0; ti < expTokens.length; ti++) {
+        var tw = expTokens[ti];
+        if (tw && tw.length >= 4 && !stopToks[tw]) {
+          tested++;
+          if (regLow.indexOf(tw) >= 0) overlap++;
+        }
+      }
+      if (tested >= 2 && overlap < 2) {
         issues.push({
           severity: "P0",
-          code: "unverified_prospero",
+          code: "prospero_mismatch",
           prosperoId: idTrim,
-          message: "PROSPERO registered title does not match this systematic review topic."
+          message: "PROSPERO registered title ('" + prosperoLog.registeredTitle + "') does not match this systematic review manuscript title."
         });
+      }
+    }
+    if (expectedAuthors && prosperoLog.registeredAuthors) {
+      var firstAuth = String(expectedAuthors).split(",")[0].replace(/\b(?:Dr|Prof)\.?\s*/gi, "").trim();
+      var authParts = firstAuth.split(/\s+/);
+      var surname = authParts[authParts.length - 1] ? authParts[authParts.length - 1].toLowerCase() : "";
+      if (surname && surname.length >= 3 && String(prosperoLog.registeredAuthors).toLowerCase().indexOf(surname) < 0) {
+        issues.push({
+          severity: "P0",
+          code: "prospero_mismatch",
+          prosperoId: idTrim,
+          message: "PROSPERO registered authors ('" + prosperoLog.registeredAuthors + "') do not match manuscript lead author ('" + firstAuth + "')."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkSearchExportIntegrity(searchExports, identifierLog) {
+    var issues = [];
+    var exps = Array.isArray(searchExports) ? searchExports : [];
+    if (!exps.length) return issues;
+    var byPmid = {};
+    var byDoi = {};
+    var hasLog = !!(identifierLog && typeof identifierLog === "object" && (Array.isArray(identifierLog.records) || typeof identifierLog.records === "object"));
+    if (hasLog) {
+      var recList = Array.isArray(identifierLog.records) ? identifierLog.records : [];
+      for (var li = 0; li < recList.length; li++) {
+        var lr = recList[li];
+        if (!lr) continue;
+        if (lr.pmid) byPmid[String(lr.pmid).trim()] = lr;
+        if (lr.doi) byDoi[String(lr.doi).trim().toLowerCase()] = lr;
+      }
+      if (!Array.isArray(identifierLog.records) && identifierLog.records) {
+        for (var pk in identifierLog.records) {
+          if (Object.prototype.hasOwnProperty.call(identifierLog.records, pk)) {
+            byPmid[String(pk).trim()] = identifierLog.records[pk];
+          }
+        }
+      }
+    }
+    for (var ei = 0; ei < exps.length; ei++) {
+      var ex = exps[ei] || {};
+      var dbName = String(ex.database || ex.fileName || ("Export " + (ei + 1)));
+      var recs = Array.isArray(ex.records) ? ex.records : [];
+      var isCrossref = /crossref/i.test(dbName);
+      var qStr = String(ex.query || "");
+      var isBroadMesh = /\[MeSH\]/i.test(qStr) && !/\[Title\]/i.test(qStr);
+      if ((isBroadMesh && recs.length < 30) || (ex.expectedMinYield && recs.length < Number(ex.expectedMinYield))) {
+        issues.push({
+          severity: "P0",
+          code: "implausible_search_yield",
+          database: dbName,
+          recordCount: recs.length,
+          message: "Search export for " + dbName + " yielded only " + recs.length + " records for an unrestricted MeSH query, which is implausibly low."
+        });
+      }
+      var numPmids = [];
+      var reportedCrossref = false;
+      var reportedUnverified = false;
+      for (var ri = 0; ri < recs.length; ri++) {
+        var row = recs[ri] || {};
+        var rp = row.pmid != null ? String(row.pmid).trim() : "";
+        var rd = row.doi != null ? String(row.doi).trim().toLowerCase() : "";
+        if (isCrossref && rp && !reportedCrossref) {
+          reportedCrossref = true;
+          issues.push({
+            severity: "P0",
+            code: "crossref_with_pmid",
+            database: dbName,
+            pmid: rp,
+            message: "Crossref export (" + dbName + ") contains a PMID ('" + rp + "'); Crossref supplies DOIs, not PubMed PMIDs."
+          });
+        }
+        if (rp && /^\d+$/.test(rp)) {
+          numPmids.push(Number(rp));
+        }
+        if (hasLog && !reportedUnverified) {
+          var vRec = (rp && byPmid[rp]) || (rd && byDoi[rd]) || null;
+          if (!vRec || vRec.verified !== true) {
+            reportedUnverified = true;
+            issues.push({
+              severity: "P0",
+              code: "unverified_export_record",
+              database: dbName,
+              identifier: rp || rd || String(row.record_id || (ri + 1)),
+              message: "Exported record '" + String(row.title || rp || rd || row.record_id) + "' in " + dbName + " is missing live identifier verification."
+            });
+          }
+        }
+      }
+      if (numPmids.length >= 3) {
+        numPmids.sort(function (a, b) { return a - b; });
+        for (var pi = 0; pi <= numPmids.length - 3; pi++) {
+          if (numPmids[pi + 1] === numPmids[pi] + 1 && numPmids[pi + 2] === numPmids[pi + 1] + 1) {
+            issues.push({
+              severity: "P0",
+              code: "synthetic_identifier_detected",
+              database: dbName,
+              sample: String(numPmids[pi]) + "," + String(numPmids[pi + 1]) + "," + String(numPmids[pi + 2]),
+              message: "Export " + dbName + " contains consecutive sequential integer PMIDs (" + numPmids[pi] + "-" + numPmids[pi + 2] + "), indicating synthetic fabrication."
+            });
+            break;
+          }
+        }
       }
     }
     return issues;
@@ -1302,6 +1419,7 @@
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,
     checkProsperoVerificationLog: checkProsperoVerificationLog,
+    checkSearchExportIntegrity: checkSearchExportIntegrity,
     checkCohortBalanceConsistency: checkCohortBalanceConsistency,
     checkIdentifierConsistency: checkIdentifierConsistency,
     checkIdentifierVerificationLog: checkIdentifierVerificationLog,

@@ -540,7 +540,7 @@
     var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, male: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [], ages: [] };
     var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, male: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [], ages: [] };
     var deaths = 0, ltfu = 0;
-    var X = [], y = [], yEgfr = [], kmItems = [], allAges = [];
+    var X = [], y = [], yEgfr = [], XSens = [], ySens = [], kmItems = [], allAges = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var isPw = /^path/i.test(String(r.arm || "")) || Number(r.pathway || 0) === 1;
@@ -574,21 +574,28 @@
       if (dth) deaths++;
       if (lt) ltfu++;
       kmItems.push({ t: py, ev: ev, arm: isPw ? 1 : 0 });
-      X.push([
+      var rowCov = [
         1,
         isPw ? 1 : 0,
         (Number(r.baseline_egfr || 36) - 36) / 10,
         (Number(r.sbp || 138) - 138) / 15,
         dm
-      ]);
+      ];
+      X.push(rowCov);
       y.push(ev);
       yEgfr.push(eg);
+      if (!dth && !lt) {
+        XSens.push(rowCov);
+        ySens.push(ev);
+      }
     }
     var fit = fitLogisticIrls(X, y, null, true);
+    var fitSens = XSens.length >= 20 ? fitLogisticIrls(XSens, ySens, null, true) : null;
     var fitEg = fitLogisticIrls(X, yEgfr, null, true);
     var bArm = fit ? fit.beta[1] : Math.log((Math.max(pw.ev, 0.5) / Math.max(pw.py, 1)) / (Math.max(us.ev, 0.5) / Math.max(us.py, 1)));
     var seArm = fit ? fit.se[1] : Math.sqrt(1 / Math.max(pw.ev, 0.5) + 1 / Math.max(us.ev, 0.5));
     var hrSt = orStatsFromBeta(bArm, seArm);
+    var sensSt = fitSens ? orStatsFromBeta(fitSens.beta[1], fitSens.se[1]) : hrSt;
     var egSt = fitEg ? orStatsFromBeta(fitEg.beta[1], fitEg.se[1]) : hrSt;
     var rrtPwSafe = Math.max(pw.rrt, 0.5), rrtUsSafe = Math.max(us.rrt, 0.5);
     var rrtLog = Math.log((rrtPwSafe / Math.max(pw.py, 1)) / (rrtUsSafe / Math.max(us.py, 1)));
@@ -711,6 +718,11 @@
         adjCiLo: hrSt.lo,
         adjCiHi: hrSt.hi,
         adjP: hrSt.p,
+        sensNTotal: XSens.length,
+        sensAdjOr: sensSt.or,
+        sensAdjCiLo: sensSt.lo,
+        sensAdjCiHi: sensSt.hi,
+        sensAdjP: sensSt.p,
         hr: hrSt.or,
         hrCiLo: hrSt.lo,
         hrCiHi: hrSt.hi,
@@ -730,7 +742,9 @@
         "survdiff(Surv(followup_years, event) ~ arm, data = df)",
         "fit <- glm(event ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = df, family = binomial())",
         "exp(cbind(Adj_OR = coef(fit), confint.default(fit)))",
-        "stopifnot(abs(round(exp(coef(fit)[2]), 2) - " + hrSt.or + ") < 0.05)",
+        "fit_sens <- glm(event ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = subset(df, death_censored == 0 & ltfu == 0), family = binomial())",
+        "exp(cbind(Sens_Adj_OR = coef(fit_sens), confint.default(fit_sens)))",
+        "stopifnot(abs(round(exp(coef(fit)[2]), 2) - " + hrSt.or + ") < 0.05, abs(round(exp(coef(fit_sens)[2]), 2) - " + sensSt.or + ") < 0.05)",
         "sessionInfo()"
       ].join("\n")
     };

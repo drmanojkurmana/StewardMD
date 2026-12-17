@@ -621,11 +621,13 @@ test("v15 gates: computePrismaFromRecords, checkPrismaRecordDerivation, checkPro
     verified: true,
     registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
     registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
+    registeredAuthors: "Dr. Ananya Subramanian, Dr. Rohan Verma",
     registeredDate: "2025-10-14",
-    source: "PROSPERO Registry Lookup",
-    verifiedAt: "2026-12-17T00:00:00Z"
+    source: "NIHR PROSPERO Registry",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "a1b2c3d4e5f67890a1b2c3d4e5f67890"
   };
-  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", goodProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis").length, 0);
+  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", goodProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian").length, 0);
   assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", null, "BCG").some((e) => e.code === "unverified_prospero"));
 
   const smdLeak = gates.checkCohortBalanceConsistency("Baseline covariates were closely balanced (all SMD <= 0.10).", { maxBaselineSmd: "0.15" });
@@ -635,4 +637,40 @@ test("v15 gates: computePrismaFromRecords, checkPrismaRecordDerivation, checkPro
 
   const qaIdLeak = gates.scanManuscriptQaLanguage("Strengths include verified PubMed trial identifiers across all studies.", "manuscript");
   assert.ok(qaIdLeak.some((e) => e.code === "qa_language_in_manuscript"));
+});
+
+test("v16 gates: checkSearchExportIntegrity (Crossref PMID, sequential PMID, unverified export record, yield sanity), PROSPERO mismatch, cohort sensitivity", () => {
+  const { computeFromDataset } = require("../research-dataset-engine.js");
+  const badCrossref = [{ database: "Crossref", fileName: "cr.csv", fileSha256: "x", records: [{ doi: "10.1000/a", pmid: "123456" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(badCrossref, null).some((e) => e.code === "crossref_with_pmid"));
+
+  const seqPmids = [{ database: "PubMed", fileName: "seq.csv", fileSha256: "y", query: "\"BCG\"[Title]", records: [{ pmid: "9901821" }, { pmid: "9901822" }, { pmid: "9901823" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(seqPmids, null).some((e) => e.code === "synthetic_identifier_detected"));
+
+  const broadLow = [{ database: "PubMed", fileName: "pm.csv", fileSha256: "z", query: "(\"BCG Vaccine\"[MeSH]) AND (\"Tuberculosis\"[MeSH])", records: [{ pmid: "18891458" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(broadLow, null).some((e) => e.code === "implausible_search_yield"));
+
+  const unvExp = [{ database: "PubMed", fileName: "pm.csv", fileSha256: "z", query: "\"BCG\"[Title] AND \"tuberculosis\"[Title]", records: [{ pmid: "18891458", title: "Aronson" }, { pmid: "99999998", title: "Missing" }] }];
+  const idLog = { records: [{ pmid: "18891458", verified: true }] };
+  assert.ok(gates.checkSearchExportIntegrity(unvExp, idLog).some((e) => e.code === "unverified_export_record"));
+
+  const cleanExp = [{ database: "PubMed", fileName: "pm.csv", fileSha256: "z", query: "\"BCG\"[Title]", records: [{ pmid: "18891458", title: "Aronson" }] }];
+  assert.equal(gates.checkSearchExportIntegrity(cleanExp, idLog).length, 0);
+
+  const wrongProsp = {
+    prosperoId: "CRD42025614892", verified: true, registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
+    registeredTitle: "Statins in acute coronary syndrome", registeredAuthors: "Dr. Someone Else",
+    registeredDate: "2025-10-14", source: "PROSPERO", fetchedAt: "2026-12-17T00:00:00Z", responseSha256: "abcdef0123456789abcdef"
+  };
+  const misIssues = gates.checkProsperoVerificationLog("CRD42025614892", wrongProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian");
+  assert.equal(misIssues.filter((x) => x.code === "prospero_mismatch").length, 2);
+
+  const cohCsv = [
+    "id,arm,age,sex,followup_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    ...Array.from({ length: 12 }, (_, i) => `${i + 1},pathway,55,1,${i === 11 ? "0.7" : "1.0"},${i < 2 ? 1 : 0},${i < 2 ? 1 : 0},0,${i === 11 ? 1 : 0},0,1,-1.5,40,130,0`),
+    ...Array.from({ length: 12 }, (_, i) => `${i + 13},usual,56,1,${i === 11 ? "0.7" : "1.0"},${i < 5 ? 1 : 0},${i < 5 ? 1 : 0},0,0,${i === 11 ? 1 : 0},0,-3.5,38,136,1`)
+  ].join("\n");
+  const cohRes = computeFromDataset("cohort", cohCsv);
+  assert.equal(cohRes.stats.sensNTotal, 22);
+  assert.ok(Number(cohRes.stats.sensAdjOr) > 0);
 });
