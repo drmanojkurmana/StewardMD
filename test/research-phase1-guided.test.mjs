@@ -400,4 +400,23 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(badDom.issues.some((i) => i.code === "guideline_capture_domain_mismatch"));
   const okDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://bmjopen.bmj.com/pages/authors/#research" });
   assert.equal(okDom.ok, true);
+
+  // v34: checkGuidelineExcerptInCapture must mark 403/homepage UNVERIFIED (AMBER) and RED when strict/asserted verified
+  const blocked403 = phase1.checkGuidelineExcerptInCapture(bmjProf, {
+    captureStatus: "BLOCKED_BY_HTTP_403",
+    capturedPlainText: "403 Forbidden Cloudflare bot check"
+  });
+  assert.equal(blocked403.excerptVerified, false);
+  assert.equal(blocked403.limitsVerifiedStatus, "UNVERIFIED");
+  assert.equal(blocked403.limitsVerifiedDate, null);
+  assert.equal(blocked403.ok, true);
+  assert.ok(blocked403.warnings.some((w) => w.code === "guideline_limits_unverified_check_live"));
+
+  const strict403 = phase1.checkGuidelineExcerptInCapture(bmjProf, {
+    captureStatus: "BLOCKED_BY_HTTP_403",
+    capturedPlainText: "403 Forbidden",
+    strictRequireVerified: true
+  });
+  assert.equal(strict403.ok, false);
+  assert.ok(strict403.issues.some((i) => i.code === "guideline_excerpt_not_in_capture"));
 });

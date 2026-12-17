@@ -1397,5 +1397,30 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   const exOrcidCard = gates.buildGuidedRecovery({ code: "example_or_shared_orcid", value: "0000-0002-1825-0097" }, { title: "Cohort Study" });
   const qaBlockCard = gates.buildGuidedRecovery({ code: "qa_simulated_signing_export_blocked", message: "QA_SIMULATED" }, { title: "Cohort Study" });
   const domCard = gates.buildGuidedRecovery({ code: "guideline_capture_domain_mismatch", expectedDomain: "bmjopen.bmj.com", capturedDomain: "journals.plos.org" }, { title: "Cohort Study" });
-  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard, domCard]).length, 0);
+  const v34Cards = [
+    gates.buildGuidedRecovery({ code: "guideline_excerpt_not_in_capture", sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research", captureStatus: "BLOCKED_BY_HTTP_403" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "guideline_limits_unverified_check_live", sourceUrl: "https://bmjopen.bmj.com/pages/authors/#research", captureStatus: "BLOCKED_BY_HTTP_403" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "model_narrative_contradiction", detail: "microalbuminuria called non-significant despite aOR 12.42, p<0.001" }, { title: "Cross-Sectional DR Study" })
+  ];
+  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard, exOrcidCard, qaBlockCard, domCard, ...v34Cards]).length, 0);
+
+  // v34: checkCrossSectionalModelNarrativeConsistency detects model vs narrative contradictions
+  const badNarrative = "Conclusions: Duration and HbA1c were significant. Keywords: DR. Discussion: Microalbuminuria did not reach statistical significance in this cohort. Hypertension showed a positive point estimate.";
+  const narrIssues = gates.checkCrossSectionalModelNarrativeConsistency(badNarrative, {
+    microalbAdjOr: 12.42,
+    microalbP: 0.0001,
+    sbpAdjOr: 0.81,
+    sbpP: 0.695
+  });
+  assert.ok(narrIssues.length >= 2);
+  assert.ok(narrIssues.every((i) => i.code === "model_narrative_contradiction" && i.guidance));
+
+  const goodNarrative = "Conclusions: Longer diabetes duration, higher HbA1c, and microalbuminuria were independently associated with diabetic retinopathy. Keywords: DR. Discussion: Microalbuminuria was strongly and significantly associated with DR (aOR 12.42, p < 0.001), whereas hypertension showed an inverse non-significant estimate (aOR 0.81, p = 0.695).";
+  const okNarr = gates.checkCrossSectionalModelNarrativeConsistency(goodNarrative, {
+    microalbAdjOr: 12.42,
+    microalbP: 0.0001,
+    sbpAdjOr: 0.81,
+    sbpP: 0.695
+  });
+  assert.equal(okNarr.length, 0);
 });

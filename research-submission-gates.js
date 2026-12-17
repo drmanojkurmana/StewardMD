@@ -3280,6 +3280,30 @@
         help: "Open ResearchMD -> Target Journal Profile -> Verify Live Journal Domain.",
         tpl: "Same-Domain Journal Guideline Verification",
         ex: "BMJ Open must capture from bmjopen.bmj.com (or report HTTP 403 honestly), never from journals.plos.org."
+      },
+      guideline_excerpt_not_in_capture: {
+        what: "Your target journal/university profile is marked VERIFIED, but the captured guideline file does not contain the quoted excerpt or stated word limits.",
+        why: "Claiming limits are verified from an HTTP 403 page, JS challenge, or university homepage misleads authors into trusting unverified caps.",
+        next: "Mark limitsVerifiedStatus as UNVERIFIED until you open the official guidelines page (" + String(it.sourceUrl || "journal instructions") + ") in your browser or upload a screenshot/PDF of the instructions.",
+        help: "Open ResearchMD -> Target Journal Profile -> Check Live Guidelines or Upload Screenshot.",
+        tpl: "Verified Journal Limits Status: UNVERIFIED (check live page before submitting)",
+        ex: "Open " + String(it.sourceUrl || "the official guidelines URL") + " in your browser, confirm the word/table caps, or upload the instruction PDF."
+      },
+      guideline_limits_unverified_check_live: {
+        what: "Automated verification of your target journal/university limits was blocked or incomplete (" + String(it.captureStatus || "UNVERIFIED") + ").",
+        why: "Many publishers block automated fetches (HTTP 403 or JS challenge), so ResearchMD cannot guarantee the cached word and table limits are current.",
+        next: "Open " + String(it.sourceUrl || "the target journal guidelines page") + " directly in your browser and confirm the abstract, main-text, and table limits before submitting.",
+        help: "Open ResearchMD -> Target Journal Profile -> Open Live Guidelines URL.",
+        tpl: "Manual Guideline Check Checklist: Abstract words | Main words | References | Tables",
+        ex: "Tap the journal guidelines link, verify current word/table caps, and proceed when confirmed."
+      },
+      model_narrative_contradiction: {
+        what: "Your manuscript Abstract Conclusion or Discussion contradicts the fitted multivariable model (" + String(it.detail || it.message || "direction or significance mismatch") + ").",
+        why: "Calling a statistically significant predictor non-significant (or calling an OR < 1.00 a positive association) causes immediate peer-reviewer rejection.",
+        next: "Tap 'Sync Narrative to Model Results' so Abstract Conclusion and Discussion state each predictor's exact direction (OR > 1 vs < 1) and significance (p < 0.05 vs >= 0.05).",
+        help: "Open ResearchMD -> Results & Discussion -> Sync Narrative to Fitted Model.",
+        tpl: "Model-Bound Sentence: [Predictor] showed aOR [value] (95% CI [low]-[high], p [sig/ns]).",
+        ex: "Microalbuminuria was strongly and significantly associated with DR (aOR 12.42, p < 0.001), whereas hypertension (aOR 0.81, p = 0.695) was inverse and non-significant."
       }
     };
 
@@ -3451,6 +3475,52 @@
     return issues;
   }
 
+  function checkCrossSectionalModelNarrativeConsistency(manuscriptText, stats, context) {
+    var txt = String(manuscriptText || "");
+    var st = stats || {};
+    var issues = [];
+    var maOr = Number(st.microalbAdjOr);
+    var maP = Number(st.microalbP);
+    var sbpOr = Number(st.sbpAdjOr);
+    var sbpP = Number(st.sbpP);
+
+    if (isFinite(maOr) && isFinite(maP) && maP < 0.05 && maOr > 1) {
+      if (/microalbuminuria[^.]{0,120}(?:not\s+statistically\s+significant|non-?significant|did\s+not\s+reach\s+statistical\s+significance|not\s+independently\s+associated)/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "microalbuminuria has aOR " + maOr.toFixed(2) + " (p=" + (maP < 0.001 ? "<0.001" : maP.toFixed(3)) + ") but text calls it non-significant",
+          message: "Model narrative contradiction: microalbuminuria is statistically significant (aOR " + maOr.toFixed(2) + ", p=" + (maP < 0.001 ? "<0.001" : maP.toFixed(3)) + ") but the manuscript text describes it as non-significant."
+        });
+      }
+      var absMatch = txt.match(/Conclusions?:([\s\S]{0,600})(?:Keywords:|1\.\s+Introduction|Introduction)/i);
+      if (absMatch && !/microalbuminuria|uacr/i.test(absMatch[1])) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "Abstract Conclusion omits microalbuminuria despite aOR " + maOr.toFixed(2) + " (p<0.001)",
+          message: "Model narrative contradiction: Abstract Conclusion omits microalbuminuria even though it is a statistically significant predictor (aOR " + maOr.toFixed(2) + ") in the fitted multivariable model."
+        });
+      }
+    }
+
+    if (isFinite(sbpOr) && sbpOr < 1) {
+      if (/(?:hypertension|systolic\s+blood\s+pressure|sbp)[^.]{0,120}(?:positive\s+point\s+estimate|positive\s+association|increased\s+odds)/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "hypertension/SBP has inverse aOR " + sbpOr.toFixed(2) + " (<1.00) but text claims positive point estimate or increased odds",
+          message: "Model narrative contradiction: hypertension/SBP has an inverse adjusted OR (" + sbpOr.toFixed(2) + " < 1.00" + (isFinite(sbpP) ? ", p=" + sbpP.toFixed(3) : "") + ") but the manuscript text claims a positive point estimate or increased odds."
+        });
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "Cross-Sectional Model Narrative Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3493,6 +3563,7 @@
     buildGuidedRecovery: buildGuidedRecovery,
     attachGuidedRecovery: attachGuidedRecovery,
     checkGuidanceQuality: checkGuidanceQuality,
+    checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
