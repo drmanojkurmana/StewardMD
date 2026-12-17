@@ -738,17 +738,19 @@ test("v18 gates: prospero_upload_only_unverified, prospective_claim_unverified, 
     prosperoId: "CRD42025614892",
     verified: false,
     verificationStatus: "not independently verified",
-    registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
-    registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
-    registeredAuthors: "Dr. Ananya Subramanian",
-    registeredDate: "2025-10-14",
-    source: "NIHR PROSPERO Live HTTP Lookup (crd.york.ac.uk)",
-    capturedResponseFile: "sr-prospero-live-check.html",
+    registryUrl: "https://www.crd.york.ac.uk/PROSPERO/view/CRD42025614892",
+    registeredTitle: null,
+    registeredAuthors: null,
+    registeredDate: null,
+    registeredMetadataSource: "user-asserted",
+    source: "NIHR PROSPERO Live API Lookup (crd.york.ac.uk)",
+    capturedResponseFile: "sr-prospero-live-check.json",
     fetchedAt: "2026-12-17T00:00:00Z",
     responseSha256: "abcdef0123456789abcdef01"
   };
   assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Prospectively registered on PROSPERO CRD42025614892.").some((e) => e.code === "prospective_claim_unverified"));
-  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Registered protocol identifier submitted by authors (CRD42025614892); independent automated registry verification unavailable.").length, 0);
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Registered protocol identifier submitted by authors (CRD42025614892); independent automated registry verification unavailable.").some((e) => e.code === "unverified_prospero_id_in_manuscript"));
+  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Protocol registration not independently verified.").length, 0);
 
   const sampledTruncExp = [{
     database: "Crossref",
@@ -759,4 +761,91 @@ test("v18 gates: prospero_upload_only_unverified, prospective_claim_unverified, 
     records: Array.from({ length: 25 }, (_, i) => ({ record_id: `CR-${i + 1}`, doi: `10.1000/r${i + 1}`, title: `BCG study ${i + 1}` }))
   }];
   assert.ok(gates.checkSearchExportIntegrity(sampledTruncExp, null).some((e) => e.code === "truncated_search_export"));
+});
+
+test("v19 gates + HARD RULE 2: unverified_prospero_id_in_manuscript, unverified_prospero_metadata_asserted, sentinel_missed_by_general_search, and buildGuidedRecovery", () => {
+  const unvWithMeta = {
+    prosperoId: "CRD42025614892",
+    verified: false,
+    verificationStatus: "not independently verified",
+    registryUrl: "https://www.crd.york.ac.uk/PROSPERO/view/CRD42025614892",
+    registeredTitle: "Invented Title Not In SPA HTML",
+    registeredAuthors: "Dr. Ananya Subramanian",
+    registeredDate: "2025-10-14",
+    source: "NIHR PROSPERO Live API Lookup",
+    capturedResponseFile: "sr-prospero-live-check.json",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "abcdef0123456789abcdef01"
+  };
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", unvWithMeta, "BCG Review", "Dr. Ananya Subramanian", "Protocol registration not independently verified.").some((e) => e.code === "unverified_prospero_metadata_asserted"));
+
+  const unvClean = {
+    prosperoId: "CRD42025614892",
+    verified: false,
+    verificationStatus: "not independently verified",
+    registryUrl: "https://www.crd.york.ac.uk/PROSPERO/view/CRD42025614892",
+    registeredTitle: null,
+    registeredAuthors: null,
+    registeredDate: null,
+    registeredMetadataSource: "user-asserted",
+    source: "NIHR PROSPERO Live API Lookup",
+    capturedResponseFile: "sr-prospero-live-check.json",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "abcdef0123456789abcdef01"
+  };
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", unvClean, "BCG Review", "Dr. Ananya Subramanian", "Protocol registration not independently verified.", "Cover letter cites CRD42025614892.").some((e) => e.code === "unverified_prospero_id_in_manuscript"));
+  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", unvClean, "BCG Review", "Dr. Ananya Subramanian", "Protocol registration not independently verified.", "Cover letter states protocol registration not independently verified.").length, 0);
+
+  const sentinelIds = ["18891458", "18102809", "14494079", "326347", "7005086"];
+  const missedSentinelExp = [{
+    database: "PubMed MeSH General",
+    fileName: "mesh.csv",
+    isGeneralStrategy: true,
+    query: "(\"BCG Vaccine\"[MeSH Terms]) AND \"Tuberculosis\"[MeSH Terms]",
+    totalHits: 2,
+    records: [{ pmid: "18891458", title: "Protective vaccination" }, { pmid: "326347", title: "MRC" }]
+  }];
+  assert.ok(gates.checkSearchExportIntegrity(missedSentinelExp, null, { sentinelIdentifiers: sentinelIds }).some((e) => e.code === "sentinel_missed_by_general_search"));
+
+  const handAuthorExp = [{
+    database: "PubMed MeSH General",
+    fileName: "mesh.csv",
+    isGeneralStrategy: true,
+    query: "(\"BCG Vaccine\"[MeSH Terms]) OR Aronson[au]",
+    totalHits: 5,
+    records: sentinelIds.map((p) => ({ pmid: p, title: "Trial " + p }))
+  }];
+  assert.ok(gates.checkSearchExportIntegrity(handAuthorExp, null, { sentinelIdentifiers: sentinelIds }).some((e) => e.code === "sentinel_missed_by_general_search"));
+
+  const cleanSentinelExp = [{
+    database: "PubMed MeSH General",
+    fileName: "mesh.csv",
+    isGeneralStrategy: true,
+    query: "(\"BCG Vaccine\"[MeSH Terms] OR \"Mycobacterium bovis\"[MeSH Terms]) AND \"Tuberculosis\"[MeSH Terms]",
+    totalHits: 5,
+    records: sentinelIds.map((p) => ({ pmid: p, title: "Trial " + p }))
+  }];
+  assert.equal(gates.checkSearchExportIntegrity(cleanSentinelExp, null, { sentinelIdentifiers: sentinelIds }).length, 0);
+
+  const guidedEval = gates.evaluateManuscript({
+    submissionMode: true,
+    requireEthicsCheck: true,
+    requireConsentCheck: true,
+    requireProsperoVerification: true,
+    prosperoId: "CRD42025614892",
+    prosperoVerificationLog: unvClean,
+    project: { studyType: "Systematic Review and Meta-Analysis", title: "BCG Systematic Review" },
+    manuscript: {
+      title: "BCG Systematic Review",
+      sections: [{ heading: "Methods", text: "Prospectively registered on PROSPERO CRD42025614892." }]
+    }
+  });
+  assert.equal(guidedEval.light, "RED");
+  assert.ok(guidedEval.red.length >= 1);
+  for (const issue of guidedEval.red) {
+    assert.ok(issue.guidance && issue.guidance.plainEnglishWhat && issue.guidance.plainEnglishWhy && issue.guidance.exactNextStep && issue.guidance.inAppHelp);
+    assert.ok(issue.guidance.walkthroughVideo && issue.guidance.walkthroughVideo.oembedVerified === true && issue.guidance.walkthroughVideo.url.startsWith("https://www.youtube.com/watch?v="));
+  }
+  const prospIssue = guidedEval.red.find((i) => /prospero|prospective/i.test(i.code));
+  assert.ok(prospIssue && prospIssue.guidance.iDontHaveOnePath && Array.isArray(prospIssue.guidance.iDontHaveOnePath.steps) && prospIssue.guidance.prefilledFields.studyTitle === "BCG Systematic Review");
 });

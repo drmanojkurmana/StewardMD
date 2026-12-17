@@ -463,12 +463,14 @@
           issues = issues.concat(checkIdentifierVerificationLog(o.datasetStats.trials, o.identifierVerificationLog, o.datasetHash || man.datasetHash || ""));
         }
         if (o.requireProsperoVerification || o.prosperoId || o.prosperoVerificationLog !== undefined) {
-          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText, fullText));
+          var editorDocsConcat = [fullText, o.coverLetterText || "", o.checklistText || ""].filter(Boolean).join("\n\n");
+          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText, fullText, editorDocsConcat));
         }
         if (o.requireSearchExportIntegrity || (Array.isArray(o.searchExports) && o.searchExports.length)) {
           issues = issues.concat(checkSearchExportIntegrity(o.searchExports, o.identifierVerificationLog, {
             searchThroughDate: o.searchThroughDate || man.searchThroughDate || "",
-            executedAt: o.executedAt || man.executedAt || ""
+            executedAt: o.executedAt || man.executedAt || "",
+            sentinelIdentifiers: o.sentinelIdentifiers || (o.srSearchLog && o.srSearchLog.sentinelIdentifiers) || null
           }));
         }
         if (o.requireDocumentDepth || o.enforceDepthGate) {
@@ -510,6 +512,16 @@
         if (!evp.ok) issues.push({ severity: evp.severity || "P0", code: evp.code, message: evp.message });
       }
     }
+
+    attachGuidedRecovery(issues, {
+      studyType: stRaw,
+      title: man.title || proj.title || "",
+      authorsText: o.authorsText || man.authorsText || "",
+      prosperoId: o.prosperoId || man.prosperoId || "",
+      iecNumber: acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || "",
+      institution: acMeta.institution || (o.meta && o.meta.institution) || "",
+      pico: o.pico || proj.pico || null
+    });
 
     var red = issues.filter(function (x) { return x.severity === "P0"; });
     var amber = issues.filter(function (x) { return x.severity === "P1"; });
@@ -1032,7 +1044,7 @@
     return issues;
   }
 
-  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle, expectedAuthors, manuscriptFullText) {
+  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle, expectedAuthors, manuscriptFullText, editorDocsText) {
     var issues = [];
     var idTrim = String(prosperoId || "").trim();
     if (!idTrim) {
@@ -1071,12 +1083,33 @@
         message: "PROSPERO verification log does not confirm verified registration for " + idTrim + "."
       });
     }
-    if (prosperoLog.verified !== true && manuscriptFullText && /\bprospectively\b|\bprospective\s+(?:PROSPERO\s+)?regist/i.test(String(manuscriptFullText))) {
+    var combinedEditorText = [manuscriptFullText || "", editorDocsText || ""].filter(Boolean).join("\n");
+    if (prosperoLog.verified !== true && combinedEditorText) {
+      var idLow = idTrim.toLowerCase();
+      var edLow = combinedEditorText.toLowerCase();
+      if ((idLow && edLow.indexOf(idLow) >= 0) || /\bCRD\d{8,13}\b/i.test(combinedEditorText)) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_prospero_id_in_manuscript",
+          prosperoId: idTrim,
+          message: "Unverified PROSPERO ID (" + idTrim + ") must not appear in editor-facing manuscript, cover letter, or checklist while verified=false; omit the ID and state 'protocol registration not independently verified' until live registry verification succeeds."
+        });
+      }
+      if (/\bprospectively\b|\bprospective\s+(?:PROSPERO\s+)?regist/i.test(combinedEditorText)) {
+        issues.push({
+          severity: "P0",
+          code: "prospective_claim_unverified",
+          prosperoId: idTrim,
+          message: "Manuscript claims prospective PROSPERO registration while " + idTrim + " is not independently verified by the live NIHR PROSPERO registry; remove 'prospectively' or supply a verified registry record."
+        });
+      }
+    }
+    if (prosperoLog.verified !== true && (prosperoLog.registeredTitle != null && String(prosperoLog.registeredTitle).trim() !== "" || prosperoLog.registeredAuthors != null && String(prosperoLog.registeredAuthors).trim() !== "" || prosperoLog.registeredDate != null && String(prosperoLog.registeredDate).trim() !== "")) {
       issues.push({
         severity: "P0",
-        code: "prospective_claim_unverified",
+        code: "unverified_prospero_metadata_asserted",
         prosperoId: idTrim,
-        message: "Manuscript claims prospective PROSPERO registration while " + idTrim + " is not independently verified by the live NIHR PROSPERO registry; remove 'prospectively' or supply a verified registry record."
+        message: "registeredTitle, registeredAuthors, and registeredDate must be null (with registeredMetadataSource='user-asserted') when PROSPERO live verification is not independently confirmed."
       });
     }
     if (/fixture|test|demo|mock|stub|synthetic/i.test(srcStr)) {
@@ -1096,12 +1129,13 @@
         message: "PROSPERO verification record for " + idTrim + " must reference a captured registry document file (capturedResponseFile) in the submission package so responseSha256 is independently verifiable."
       });
     }
-    if (!String(prosperoLog.registryUrl || "").trim() || !String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim() || !String(prosperoLog.source || "").trim() || !String(prosperoLog.fetchedAt || prosperoLog.verifiedAt || "").trim() || String(prosperoLog.responseSha256 || "").trim().length < 16) {
+    var missingRegFields = prosperoLog.verified === true && (!String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim());
+    if (!String(prosperoLog.registryUrl || "").trim() || missingRegFields || !String(prosperoLog.source || "").trim() || !String(prosperoLog.fetchedAt || prosperoLog.verifiedAt || "").trim() || String(prosperoLog.responseSha256 || "").trim().length < 16) {
       issues.push({
         severity: "P0",
         code: "unverified_prospero",
         prosperoId: idTrim,
-        message: "PROSPERO verification record for " + idTrim + " lacks fetched registry URL, response SHA-256 hash, title, registration date, or timestamp."
+        message: "PROSPERO verification record for " + idTrim + " lacks fetched registry URL, response SHA-256 hash, timestamp, or (when verified) title/date."
       });
     }
     if (expectedTitle && prosperoLog.registeredTitle) {
@@ -1161,6 +1195,7 @@
     }
     var byPmid = {};
     var byDoi = {};
+    var byNct = {};
     var hasLog = !!(identifierLog && typeof identifierLog === "object" && (Array.isArray(identifierLog.records) || typeof identifierLog.records === "object"));
     if (hasLog) {
       var recList = Array.isArray(identifierLog.records) ? identifierLog.records : [];
@@ -1169,6 +1204,8 @@
         if (!lr) continue;
         if (lr.pmid) byPmid[String(lr.pmid).trim()] = lr;
         if (lr.doi) byDoi[String(lr.doi).trim().toLowerCase()] = lr;
+        if (lr.nct_id) byNct[String(lr.nct_id).trim().toUpperCase()] = lr;
+        if (lr.nctId) byNct[String(lr.nctId).trim().toUpperCase()] = lr;
       }
       if (!Array.isArray(identifierLog.records) && identifierLog.records) {
         for (var pk in identifierLog.records) {
@@ -1178,12 +1215,31 @@
         }
       }
     }
-    for (var ei = 0; ei < exps.length; ei++) {
+      var generalByPmid = {};
+      var generalByDoi = {};
+      var generalArmsFound = 0;
+      for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
       var dbName = String(ex.database || ex.fileName || ("Export " + (ei + 1)));
       var recs = Array.isArray(ex.records) ? ex.records : [];
       var isCrossref = /crossref/i.test(dbName);
       var qStr = String(ex.query || "");
+      if (ex.isGeneralStrategy === true) {
+        generalArmsFound++;
+        if (/\[\s*(?:au|author|fau)\s*\]/i.test(qStr) || /\b(?:Aronson|Ferguson|Rosenthal|Hart|Madras)\b/i.test(qStr)) {
+          issues.push({
+            severity: "P0",
+            code: "sentinel_missed_by_general_search",
+            database: dbName,
+            message: "General search strategy for " + dbName + " contains hand-written author-name strings; sentinel trials must be retrieved by a general MeSH/abstract strategy."
+          });
+        }
+        for (var gi = 0; gi < recs.length; gi++) {
+          var gr = recs[gi] || {};
+          if (gr.pmid != null && String(gr.pmid).trim()) generalByPmid[String(gr.pmid).trim()] = true;
+          if (gr.doi != null && String(gr.doi).trim()) generalByDoi[String(gr.doi).trim().toLowerCase()] = true;
+        }
+      }
       var isBroadMesh = /\[MeSH\]/i.test(qStr) && !/\[Title\]/i.test(qStr);
       if ((isBroadMesh && recs.length < 30) || (ex.expectedMinYield && recs.length < Number(ex.expectedMinYield))) {
         issues.push({
@@ -1228,6 +1284,7 @@
         var row = recs[ri] || {};
         var rp = row.pmid != null ? String(row.pmid).trim() : "";
         var rd = row.doi != null ? String(row.doi).trim().toLowerCase() : "";
+        var rnct = (row.nct_id != null ? String(row.nct_id) : (row.nctId != null ? String(row.nctId) : "")).trim().toUpperCase();
         var ridMatch = String(row.record_id || "").match(/^[A-Z]+-(\d+)$/);
         if (ridMatch) {
           seqNums.push(Number(ridMatch[1]));
@@ -1256,15 +1313,15 @@
           numPmids.push(Number(rp));
         }
         if (hasLog && !reportedUnverified) {
-          var vRec = (rp && byPmid[rp]) || (rd && byDoi[rd]) || null;
+          var vRec = (rp && byPmid[rp]) || (rd && byDoi[rd]) || (rnct && byNct[rnct]) || null;
           if (!vRec || vRec.verified !== true) {
             reportedUnverified = true;
             issues.push({
               severity: "P0",
               code: "unverified_export_record",
               database: dbName,
-              identifier: rp || rd || String(row.record_id || (ri + 1)),
-              message: "Exported record '" + String(row.title || rp || rd || row.record_id) + "' in " + dbName + " is missing live identifier verification."
+              identifier: rp || rd || rnct || String(row.record_id || (ri + 1)),
+              message: "Exported record '" + String(row.title || rp || rd || rnct || row.record_id) + "' in " + dbName + " is missing live identifier verification."
             });
           }
         }
@@ -1297,6 +1354,28 @@
               message: "Export " + dbName + " has non-contiguous record_id sequence (expected #" + (si + 1) + ", found #" + seqNums[si] + "), indicating post-hoc curation."
             });
             break;
+          }
+        }
+      }
+    }
+    if (Array.isArray(o.sentinelIdentifiers) && o.sentinelIdentifiers.length) {
+      if (generalArmsFound === 0) {
+        issues.push({
+          severity: "P0",
+          code: "sentinel_missed_by_general_search",
+          message: "No general MeSH/abstract or trials-register search strategy export was provided for sentinel sensitivity verification."
+        });
+      } else {
+        for (var sIdx = 0; sIdx < o.sentinelIdentifiers.length; sIdx++) {
+          var sid = String(o.sentinelIdentifiers[sIdx] || "").trim();
+          var sidLow = sid.toLowerCase();
+          if (sid && !generalByPmid[sid] && !generalByDoi[sidLow]) {
+            issues.push({
+              severity: "P0",
+              code: "sentinel_missed_by_general_search",
+              identifier: sid,
+              message: "Sentinel trial " + sid + " was not retrieved by the general MeSH/abstract or trials-register search strategy."
+            });
           }
         }
       }
@@ -1581,6 +1660,213 @@
     return issues;
   }
 
+  var VERIFIED_WALKTHROUGH_VIDEOS = {
+    prospero: {
+      url: "https://www.youtube.com/watch?v=DDKRoxA5dJ8",
+      title: "Steps to register a protocol for systematic review at PROSPERO (Dr Deep Dutta Endocrinologist)",
+      channel: "Deep Dutta",
+      oembedVerified: true
+    },
+    orcid: {
+      url: "https://www.youtube.com/watch?v=77cJic21JSU",
+      title: "ORCID iD Explained! How to Register, Create & Manage Your ORCID Profile | Research Methodology",
+      channel: "SPM & Research with Dr Rock Britto",
+      oembedVerified: true
+    },
+    ctri: {
+      url: "https://www.youtube.com/watch?v=5bBJJEakklU",
+      title: "Learn How to Fill CTRI Form Step by Step | Complete Online Guide | Clinical Trial Registry India",
+      channel: "Physiovigyan",
+      oembedVerified: true
+    },
+    iec: {
+      url: "https://www.youtube.com/watch?v=gLMsDWzJYR0",
+      title: "Institutional Review Board (IRB) Institutional Ethics Committee (IEC) - as per ICH",
+      channel: "MSM VGL",
+      oembedVerified: true
+    },
+    consent: {
+      url: "https://www.youtube.com/watch?v=A1aDecT7ONE",
+      title: "Informed Consent in Clinical Practice | Ethics, Communication & Patient Autonomy",
+      channel: "Edusurg Clinics",
+      oembedVerified: true
+    },
+    dataset: {
+      url: "https://www.youtube.com/watch?v=2KatvaeCCOA",
+      title: "How to Import CSV Files into SPSS for Statistical Analysis",
+      channel: "Learning A-Z",
+      oembedVerified: true
+    },
+    declarations: {
+      url: "https://www.youtube.com/watch?v=r_KltaMwFHk",
+      title: "How to Write a Conflicts of Interest Statement for a Manuscript",
+      channel: "Crystal Herron",
+      oembedVerified: true
+    }
+  };
+
+  function buildGuidedRecovery(issue, context) {
+    var it = issue || {};
+    var ctx = context || {};
+    var code = String(it.code || "submission_blocked");
+    var titleTxt = String(ctx.title || "Your Research Study");
+    var authorsTxt = String(ctx.authorsText || "Principal Investigator");
+    var instTxt = String(ctx.institution || "Your Medical Institution");
+    var picoObj = ctx.pico && typeof ctx.pico === "object" ? ctx.pico : {
+      population: "Target clinical population defined in your study dataset",
+      intervention: "Primary exposure or intervention evaluated in this study",
+      comparator: "Standard care or unexposed comparator group",
+      outcome: "Primary clinical outcome from your dataset"
+    };
+    var prefillCommon = {
+      studyTitle: titleTxt,
+      authors: authorsTxt,
+      institution: instTxt,
+      studyType: String(ctx.studyType || "Clinical Research"),
+      pico: picoObj
+    };
+    if (ctx.prosperoId) prefillCommon.prosperoId = String(ctx.prosperoId);
+    if (ctx.iecNumber) prefillCommon.iecNumber = String(ctx.iecNumber);
+
+    var g = {
+      code: code,
+      plainEnglishWhat: String(it.message || "This item needs your confirmation or upload before journal submission."),
+      plainEnglishWhy: "Journals desk-reject submissions or flag integrity concerns if required verification or formatting items are incomplete.",
+      exactNextStep: "Open the highlighted ResearchMD step, review or update the entry, and tap Re-check Readiness.",
+      inAppHelp: "ResearchMD pre-fills study title, authors, PICO summary, and standard compliance templates from your workspace so you never start from a blank screen.",
+      prefilledFields: prefillCommon
+    };
+
+    if (/demo_submission_blocked/i.test(code)) {
+      g.plainEnglishWhat = "You are currently exporting a Practice / Demo Project instead of your own original research manuscript.";
+      g.plainEnglishWhy = "Demo projects use practice numbers and unverified sample identities. Journals treat submitting demo/worked-example data as fabrication.";
+      g.exactNextStep = "Tap 'Make a copy for me' or start a new real project, replace author details with your own name/email/affiliation, attach your real IEC approval and patient consent PDF, and upload your CSV dataset.";
+      g.inAppHelp = "Open ResearchMD -> Projects -> New Real Project (or Copy Tutorial to My Project) -> Follow Steps 1 to 5.";
+      g.templateName = "Demo-to-Real Guided Conversion Checklist";
+      g.exampleText = "Replace [DEMO AUTHOR] with your real name + ORCID + institutional email, attach IEC letter PDF + Consent PDF, and upload your own CSV file.";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.declarations;
+    } else if (/prospero/i.test(code) || /prospective_claim/i.test(code)) {
+      g.plainEnglishWhat = "Your PROSPERO systematic review ID is missing, unverified on the live NIHR PROSPERO server, or still printed in the manuscript/checklist while unverified.";
+      g.plainEnglishWhy = "Medical journal editors check PROSPERO IDs against crd.york.ac.uk. Printing an unverified ID or claiming prospective registration without a confirmed public record risks immediate desk rejection.";
+      g.exactNextStep = "1) Double-check your CRD420... ID in your PROSPERO dashboard or confirmation email. 2) If registration is still pending/unverified, keep the ID only inside ResearchMD and export with 'protocol registration not independently verified'. 3) If you do not have a PROSPERO ID yet, click 'Register on PROSPERO Now' below using your pre-filled PICO protocol.";
+      g.inAppHelp = "Open ResearchMD -> Protocol & Registration -> Copy pre-filled 22-item PROSPERO answers into crd.york.ac.uk, or switch Registration Status to 'Not yet independently verified'.";
+      g.recheckPrompt = "Please verify your 14-character PROSPERO ID (format: CRD420YYYYNNNNNN) on crd.york.ac.uk/PROSPERO before including it in editor-facing files.";
+      g.whereToFindId = "Sign in to https://www.crd.york.ac.uk/PROSPERO -> 'My Records' -> Published/Submitted Record header (starts with 'CRD420...').";
+      g.iDontHaveOnePath = {
+        label: "I don't have a PROSPERO ID yet - guide me step by step",
+        registrationUrl: "https://www.crd.york.ac.uk/PROSPERO/",
+        steps: [
+          "1. Create a free account on https://www.crd.york.ac.uk/PROSPERO/ and search existing records to confirm no duplicate review exists.",
+          "2. Click 'Register a Review' and choose 'Intervention/Systematic Review (Humans)'.",
+          "3. Paste the pre-filled Title, PICO, Search Strategy, and Review Team details generated by ResearchMD.",
+          "4. Save & submit before formal data extraction; once NIHR assigns CRD420..., enter it in ResearchMD for live registry verification."
+        ]
+      };
+      g.templateName = "PROSPERO Pre-Filled Protocol Submission Sheet";
+      g.exampleText = "Protocol status: Submitted/not independently verified (or PROSPERO registration number CRD420... once verified on crd.york.ac.uk).";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.prospero;
+    } else if (/orcid/i.test(code)) {
+      g.plainEnglishWhat = "Corresponding or co-author ORCID iD is missing or not formatted as a valid 16-digit identifier.";
+      g.plainEnglishWhy = "Most indexed medical journals require a valid ORCID iD for at least the corresponding author to authenticate authorship.";
+      g.exactNextStep = "Enter your 16-digit ORCID (e.g., 0000-0002-1825-0097) in Step 1 (Authors), or create a free ORCID in 2 minutes using the guided link.";
+      g.inAppHelp = "Open ResearchMD -> Authors & Affiliations -> ORCID iD field.";
+      g.recheckPrompt = "Re-check your 16-digit ORCID number (four groups of 4 digits separated by hyphens: 0000-000X-XXXX-XXXX).";
+      g.whereToFindId = "Sign in at https://orcid.org/my-orcid - your 16-digit ORCID iD is displayed at the top-left beneath your name.";
+      g.iDontHaveOnePath = {
+        label: "I don't have an ORCID iD - create one in 2 minutes",
+        registrationUrl: "https://orcid.org/register",
+        steps: [
+          "1. Open https://orcid.org/register and enter your name and institutional + personal backup email.",
+          "2. Set a password and choose 'Public' visibility so journal submission systems can read your profile.",
+          "3. Verify your email address and copy your 16-digit ORCID back into ResearchMD."
+        ]
+      };
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.orcid;
+    } else if (/ctri/i.test(code)) {
+      g.plainEnglishWhat = "Clinical Trials Registry - India (CTRI) registration number is missing or unverified for an interventional/thesis study.";
+      g.plainEnglishWhy = "NMC, DNB, and Indian medical journals require prospective CTRI registration prior to enrolling the first participant.";
+      g.exactNextStep = "Enter your CTRI number (e.g., CTRI/2026/01/XXXXXX) or follow the step-by-step CTRI wizard pre-filled with your IEC and PICO details.";
+      g.inAppHelp = "Open ResearchMD -> Trial Registration -> Paste CTRI/YYYY/MM/NNNNNN or download your pre-filled CTRI worksheet.";
+      g.recheckPrompt = "Re-check your CTRI Reference Number (REF/...) or allotted CTRI Number (CTRI/YYYY/MM/XXXXXX) in your ctri.nic.in dashboard.";
+      g.whereToFindId = "Log in at https://ctri.nic.in -> Registered Trials / Submitted Applications -> Registration No. column.";
+      g.iDontHaveOnePath = {
+        label: "I don't have a CTRI number yet - guide me step by step",
+        registrationUrl: "https://ctri.nic.in",
+        steps: [
+          "1. Register a free applicant account at https://ctri.nic.in (or ask your institution's nodal officer).",
+          "2. Attach your signed Institutional Ethics Committee (IEC) approval letter (required before CTRI submission).",
+          "3. Copy ResearchMD's pre-filled Title, PI Contact, Inclusion/Exclusion Criteria, and Outcomes into Parts 1-4.",
+          "4. Submit to receive your REF number immediately and your final CTRI/ number after ICMR review."
+        ]
+      };
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.ctri;
+    } else if (/ethics|iec/i.test(code) || /dummy_attachment|invalid_upload/i.test(code)) {
+      g.plainEnglishWhat = "Institutional Ethics Committee (IEC/IRB) approval number or signed approval letter PDF is missing, unreadable, or mismatched.";
+      g.plainEnglishWhy = "Publishing human research without verified IEC/IRB clearance or an exemption/waiver letter violates the Declaration of Helsinki and causes automatic rejection.";
+      g.exactNextStep = "Upload the real multi-page signed IEC approval PDF (or formal IEC waiver letter) and ensure the approval number matches what you typed in ResearchMD.";
+      g.inAppHelp = "Open ResearchMD -> Ethics & Consent -> Upload PDF -> Verify preview shows real stamped/signed text.";
+      g.recheckPrompt = "Verify the exact reference code on your signed IEC certificate (e.g., IEC/INST/YEAR/NUM) and re-upload the full scanned PDF (not an empty stub).";
+      g.whereToFindId = "Top right or subject line of your signed Institutional Ethics Committee Approval Letter / Protocol Clearance Certificate.";
+      g.iDontHaveOnePath = {
+        label: "I need to obtain IEC approval or a formal waiver - guide me",
+        registrationUrl: "https://ethics.ncdirindia.org/",
+        steps: [
+          "1. Download ResearchMD's pre-filled IEC Protocol Summary & Exemption/Waiver Request Template.",
+          "2. For case reports/secondary data, ask your Member Secretary for a formal 'IEC Waiver / No-Objection Letter' on institutional letterhead.",
+          "3. Submit to your Institutional Ethics Committee portal, receive the signed PDF with Reference No. + Date, and upload it in ResearchMD."
+        ]
+      };
+      g.templateName = "IEC Submission Cover Letter & Retrospective Waiver Request Template";
+      g.exampleText = "Approved by the Institutional Ethics Committee of " + instTxt + " (Ref: IEC/INST/2026/001, dated DD/MM/YYYY).";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.iec;
+    } else if (/consent/i.test(code)) {
+      g.plainEnglishWhat = "Signed written informed patient consent documentation is missing, matches the wrong study/patient dates, or was not uploaded.";
+      g.plainEnglishWhy = "COPE and ICMJE guidelines strictly forbid publishing identifiable clinical details or patient-level data without documented consent (or explicit public-data N/A for secondary systematic reviews).";
+      g.exactNextStep = "Download the pre-filled Patient Information & Consent Form (English + regional script if applicable), obtain participant/next-of-kin signature, redact personal names/hospital MRNs from the scan, and upload the PDF.";
+      g.inAppHelp = "Open ResearchMD -> Ethics & Consent -> Generate De-identified Consent Form.";
+      g.recheckPrompt = "Confirm your uploaded Consent PDF names THIS exact study, matching intervention dates, and is signed.";
+      g.whereToFindId = "Stored in your departmental research binder or scanned clinical consent folder (dated prior to enrolment/discharge).";
+      g.iDontHaveOnePath = {
+        label: "Generate my pre-filled Patient Consent Form right now",
+        steps: [
+          "1. Tap 'Download Pre-Filled Consent Form (English + Local Language)' in ResearchMD.",
+          "2. Review the pre-filled study title, procedure, confidentiality assurance, and withdrawal rights with the patient/LAR.",
+          "3. Collect signature + date, redact name/Aadhaar/MRN header before scanning, and upload the signed PDF."
+        ]
+      };
+      g.templateName = "ICMJE / CARE Compliant De-Identified Patient Publication Consent Form";
+      g.exampleText = "Written informed consent for anonymized clinical data and publication was obtained from the patient on DD/MM/YYYY.";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.consent;
+    } else if (/dataset|separation|stat|balance|search|sentinel|truncated|export|crossref|synthetic|prisma|identifier/i.test(code)) {
+      g.plainEnglishWhat = "ResearchMD detected a mismatch or quality issue in your dataset, statistical model, or systematic literature search exports.";
+      g.plainEnglishWhy = "Submitting inconsistent numbers, separated logistic models (OR > 50 or AUROC = 1.0), truncated search results, or unverified PMIDs causes peer-review failure or retraction.";
+      g.exactNextStep = "Inspect the exact flagged metric or CSV export in ResearchMD, fix the outlier/typo or re-run the exhaustive search export, and have ResearchMD recompute all numbers automatically.";
+      g.inAppHelp = "Open ResearchMD -> Data & Stats -> Check flagged rows, run automated sensitivity/search check, and verify green hash lock.";
+      g.templateName = "Tidy Medical Research CSV Schema & Variable Dictionary Template";
+      g.exampleText = "Row 1 = clean snake_case headers (id, arm, age, sex, event); numeric columns contain numbers only; missing cells left blank (never 'NA'/'-' mixed into numeric fields).";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.dataset;
+    } else {
+      g.plainEnglishWhat = String(it.message || "One or more submission readiness checks failed.");
+      g.plainEnglishWhy = "Editors and thesis examiners reject manuscripts containing draft placeholders, branding watermarks, wrong page references, or missing declarations.";
+      g.exactNextStep = "Review the message details, update the corresponding step in ResearchMD (Authors, Declarations, Checklist, or Package Export), and re-run Export Readiness.";
+      g.inAppHelp = "Open ResearchMD -> Submission Readiness -> Follow highlighted quick-fix button next to each red item.";
+      g.templateName = "ICMJE Author, Funding, Competing Interests & Cover Letter Declaration Template";
+      g.exampleText = "Funding: None. Competing interests: The authors declare no competing interests. Ethics & Consent: Approved (Ref No., Date) with written informed consent obtained.";
+      g.walkthroughVideo = VERIFIED_WALKTHROUGH_VIDEOS.declarations;
+    }
+    return g;
+  }
+
+  function attachGuidedRecovery(issues, context) {
+    if (!Array.isArray(issues)) return issues;
+    for (var i = 0; i < issues.length; i++) {
+      if (issues[i] && !issues[i].guidance) {
+        issues[i].guidance = buildGuidedRecovery(issues[i], context);
+      }
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -1610,6 +1896,9 @@
     checkIdentifierVerificationLog: checkIdentifierVerificationLog,
     checkPackageCompleteness: checkPackageCompleteness,
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
+    buildGuidedRecovery: buildGuidedRecovery,
+    attachGuidedRecovery: attachGuidedRecovery,
+    VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
 

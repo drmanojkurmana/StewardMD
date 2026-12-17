@@ -7923,6 +7923,10 @@
       requireProsperoVerification: !isDemo && isSr,
       expectedAuthors: authTxt,
       requireSearchExportIntegrity: !isDemo && isSr,
+      sentinelIdentifiers: mObj.sentinelIdentifiers || (mObj.srSearchLog && mObj.srSearchLog.sentinelIdentifiers) || null,
+      coverLetterText: mObj.coverLetterText || "",
+      checklistText: mObj.checklistText || "",
+      pico: mObj.pico || (pObj && pObj.pico) || null,
       searchThroughDate: mObj.searchThroughDate || "",
       executedAt: mObj.executedAt || "",
       requireDocumentDepth: !isDemo && Array.isArray(renderedSecs) && renderedSecs.length > 0,
@@ -8447,13 +8451,23 @@
       /^Submission Mode Branding Check:[^\n]*/m,
       scanReportLine
     );
+    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
+    var guidedRecoveryList = [];
+    if (gateSnapshot && Array.isArray(gateSnapshot.red)) {
+      for (var gri = 0; gri < gateSnapshot.red.length; gri++) {
+        var grItem = gateSnapshot.red[gri];
+        if (grItem && grItem.guidance) guidedRecoveryList.push(grItem.guidance);
+      }
+    }
+    var effectiveBlocked = isDemoPkg || (!isDemoPkg && !brandingScanPass) || (gateSnapshot && gateSnapshot.ok === false);
     return {
       filenamePrefix: SMD.p2.fileSlug(titleStr, "manuscript"),
-      submissionBlocked: isDemoPkg || (!isDemoPkg && !brandingScanPass),
-      readiness: isDemoPkg ? "RED" : (brandingScanPass ? "GREEN" : "RED"),
+      submissionBlocked: !!effectiveBlocked,
+      readiness: effectiveBlocked ? "RED" : "GREEN",
       demoMode: isDemoPkg,
       brandingScanPass: brandingScanPass,
       brandingLeaks: brandingLeaks,
+      guidedRecovery: guidedRecoveryList,
       submissionPdfBytes: submissionPdfBytes,
       coverLetter: coverLetter,
       declarations: declarations,
