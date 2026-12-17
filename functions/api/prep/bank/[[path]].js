@@ -112,9 +112,10 @@ const APP_RE = new RegExp("^app/(?:" + [
 // (the raw int8 rows). Immutable like every other versioned bank file: a rebuild goes to
 // a new version folder, never new bytes under the same name.
 const KB_RE = /^v\d{1,3}\/kb\/kb-vectors-q5\.(?:json|i8)$/;
-// Redrawn textbook figures (tools/upload-redraw-figures.mjs): figs-redraw/<book>/<stem>.webp,
+// Redrawn textbook figures (tools/upload-redraw-figures.mjs): figs-redraw/<book>/<stem>.webp or .jpg (exact copies,
+// owner 2026-12-17: photos keep the owner JPG bit for bit, drawings are lossless WebP),
 // served gated for signed-in users via short-lived signed URLs.
-const FIGS_REDRAW_RE = /^figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.webp$/;
+const FIGS_REDRAW_RE = /^figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.(?:webp|jpg)$/;
 const PREFIX = "prep-bank/";
 
 function notFound() {

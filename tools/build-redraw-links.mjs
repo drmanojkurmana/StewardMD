@@ -356,8 +356,7 @@ export function figureVersion(f) {
 }
 
 export function figureBaseId(f) {
-  if (f && f.v1) return String(f.v1);
-  return String((f && f.id) || "").replace(/-(?:v2|g)$/, "");
+  return String((f && (f.v1 || f.id)) || "").replace(/-(?:v2|g)$/, "");
 }
 
 /* Link-placement preference: paired/standalone v2 drawings (3) > paired v1 / premium photos (2) > Gemini -g alternates (1). */
@@ -1283,7 +1282,7 @@ export async function embedTextsCached(texts, opts = {}) {
 }
 
 export function buildRedrawLinks(root = ROOT, opts = {}) {
-  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || [];
+  const rf = (readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || []).filter((f) => !f.libraryOnly);
   const byId = new Map(rf.map((f) => [f.id, f]));
   const places = opts.places || extractPlaces(root);
   const placeVecs = opts.placeVecs || null;
@@ -1502,7 +1501,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
 }
 
 export async function buildRedrawLinksWithEmbeddings(root = ROOT, opts = {}) {
-  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || [];
+  const rf = (readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || []).filter((f) => !f.libraryOnly);
   const places = extractPlaces(root);
   const texts = [
     ...rf.map((f) => DOC_PREFIX + figureDocText(f)),
