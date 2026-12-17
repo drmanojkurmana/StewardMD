@@ -201,3 +201,34 @@ test("v8 deep binding: computeCase separates Day 42 from Day 96 and Cohort/CaseC
   assert.equal(rTh.stats.htnNoDrPct, "50.0%");
   assert.ok(Number(rTh.stats.uacrDrMean) > Number(rTh.stats.uacrNoDrMean));
 });
+
+test("v9 demographics, column tracking, log-rank p-value & estimands recompute from Cohort & Case-Control CSVs", () => {
+  const cohDem = [
+    "id,arm,age,sex,followup_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    "1,pathway,60,1,1.0,0,0,0,0,0,1,-1.5,38,136,1",
+    "2,pathway,56,0,0.6,1,1,0,0,0,1,-4.8,32,144,1",
+    "3,pathway,58,1,1.0,0,0,0,0,0,1,-1.2,41,130,0",
+    "4,usual,62,1,0.4,1,1,0,0,0,0,-5.5,30,148,1",
+    "5,usual,54,0,0.5,1,0,1,0,0,0,-6.0,28,150,1",
+    "6,usual,60,1,1.0,0,0,0,0,0,1,-2.0,42,134,0"
+  ].join("\n");
+  const rCoh = ds.computeFromDataset("cohort", cohDem);
+  assert.ok(Array.isArray(rCoh.columns) && rCoh.columns.includes("age") && rCoh.columns.includes("sex"));
+  assert.equal(rCoh.stats.agePathwayMean, "58.0");
+  assert.equal(rCoh.stats.malePathwayPct, "66.7%");
+  assert.ok(rCoh.stats.logRankP);
+  assert.ok(rCoh.stats.adjOr);
+  assert.match(rCoh.stats.estimand, /Logistic|Adjusted Odds Ratio/i);
+  assert.match(rCoh.analysisCode, /survdiff\(/);
+
+  const ccDem = [
+    "pair_id,case_age,ctrl_age,case_sex,ctrl_sex,case_exposed,ctrl_exposed,case_smoke,ctrl_smoke,case_dm,ctrl_dm,case_htn,ctrl_htn,case_tfa_pct,ctrl_tfa_pct",
+    "1,55,54,1,1,1,0,1,0,0,0,1,0,3.0,1.2",
+    "2,61,60,0,0,1,0,0,0,1,0,0,0,2.8,1.3",
+    "3,49,50,1,1,0,1,0,1,0,0,0,1,1.4,2.6",
+    "4,52,53,1,1,0,0,0,0,0,0,0,0,1.1,1.0"
+  ].join("\n");
+  const rCc = ds.computeFromDataset("case-control", ccDem);
+  assert.equal(rCc.stats.caseAgeMean, "54.3");
+  assert.equal(rCc.stats.caseMalePct, "75.0%");
+});

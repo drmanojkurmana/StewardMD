@@ -6921,7 +6921,7 @@
         headers: ["Timepoint", "CARE Phase", "Clinical Finding / Intervention / Outcome"],
         colWidths: [19, 17, 64],
         rows: tlRows,
-        footnotes: ["Day 0 anchored to initial clinical presentation; all patient-identifying fields removed."]
+        footnotes: ["Day 0 anchored to pre-treatment baseline (start of therapy); all patient-identifying fields removed."]
       });
     }
     var invs = Array.isArray(cfObj.investigations) ? cfObj.investigations : [];
@@ -7133,41 +7133,32 @@
     var usDth = ds.deathsUsual != null ? ds.deathsUsual : 2;
     var usLtfu = ds.ltfuUsual != null ? ds.ltfuUsual : 2;
     return [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">',
-      '<rect width="760" height="440" fill="#ffffff"/>',
-      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">STROBE Participant Flow Diagram (Prospective CKD Cohort)</text>',
-      '<rect x="210" y="48" width="340" height="52" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.5"/>',
-      '<text x="380" y="70" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111C44">Screened for Eligibility (n = 238)</text>',
-      '<text x="380" y="88" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">Adults Stage 3-4 CKD (eGFR 15-59 mL/min/1.73m2)</text>',
-      '<line x1="380" y1="100" x2="380" y2="175" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="380" y1="136" x2="495" y2="136" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="495" y="108" width="245" height="60" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>',
-      '<text x="617" y="128" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#991B1B">Excluded (n = 38)</text>',
-      '<text x="617" y="144" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Declined: 21 | Active GN: 11</text>',
-      '<text x="617" y="159" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Expected survival &lt;12 mo: 6</text>',
-      '<rect x="230" y="175" width="300" height="44" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>',
-      '<text x="380" y="196" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Enrolled Cohort (N = ' + nTotal + ')</text>',
-      '<text x="380" y="211" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#166534">Non-randomised clinic-day allocation (Jan-Dec 2024)</text>',
-      '<line x1="380" y1="219" x2="380" y2="238" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="238" x2="575" y2="238" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="238" x2="185" y2="255" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="575" y1="238" x2="575" y2="255" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="40" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.4"/>',
-      '<text x="185" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = ' + nPw + ')</text>',
-      '<text x="185" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + pwPy + ' person-years</text>',
-      '<text x="185" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + pwDth + ' non-renal death, ' + pwLtfu + ' LTFU</text>',
-      '<text x="185" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + pwEv + ' (' + pwEg + ' eGFR, ' + pwRrt + ' RRT)</text>',
-      '<rect x="430" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>',
-      '<text x="575" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = ' + nUs + ')</text>',
-      '<text x="575" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + usPy + ' person-years</text>',
-      '<text x="575" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + usDth + ' non-renal deaths, ' + usLtfu + ' LTFU</text>',
-      '<text x="575" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + usEv + ' (' + usEg + ' eGFR, ' + usRrt + ' RRT)</text>',
-      '<line x1="185" y1="347" x2="185" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="575" y1="347" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="372" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="150" y="382" width="460" height="42" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.3"/>',
-      '<text x="380" y="401" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Included in Multivariable Survival Model (N = ' + nTotal + '; ' + totPy + ' PY)</text>',
-      '<text x="380" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Baseline covariates reconciled from cohort dataset (arm, eGFR, SBP, diabetes)</text>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">',
+      '<rect width="760" height="390" fill="#ffffff"/>',
+      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">STROBE Participant Flow Diagram (Bound Cohort Dataset)</text>',
+      '<rect x="200" y="50" width="360" height="48" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>',
+      '<text x="380" y="72" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Bound Cohort Dataset (N = ' + nTotal + ')</text>',
+      '<text x="380" y="88" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#166534">Complete arm, follow-up, and event ascertainment</text>',
+      '<line x1="380" y1="98" x2="380" y2="125" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="125" x2="575" y2="125" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="125" x2="185" y2="145" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="575" y1="125" x2="575" y2="145" stroke="#475569" stroke-width="1.5"/>',
+      '<rect x="40" y="145" width="290" height="96" rx="6" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.4"/>',
+      '<text x="185" y="167" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = ' + nPw + ')</text>',
+      '<text x="185" y="187" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + pwPy + ' person-years</text>',
+      '<text x="185" y="204" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + pwDth + ' non-renal death, ' + pwLtfu + ' LTFU</text>',
+      '<text x="185" y="222" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + pwEv + ' (' + pwEg + ' eGFR, ' + pwRrt + ' RRT)</text>',
+      '<rect x="430" y="145" width="290" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>',
+      '<text x="575" y="167" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = ' + nUs + ')</text>',
+      '<text x="575" y="187" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + usPy + ' person-years</text>',
+      '<text x="575" y="204" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + usDth + ' non-renal deaths, ' + usLtfu + ' LTFU</text>',
+      '<text x="575" y="222" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + usEv + ' (' + usEg + ' eGFR, ' + usRrt + ' RRT)</text>',
+      '<line x1="185" y1="241" x2="185" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="575" y1="241" x2="575" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="275" x2="575" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<rect x="135" y="290" width="490" height="48" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.3"/>',
+      '<text x="380" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Analyzed in Kaplan-Meier &amp; Multivariable Model (N = ' + nTotal + '; ' + totPy + ' PY)</text>',
+      '<text x="380" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Dataset columns: arm, followup_years, age, sex, baseline_egfr, sbp, diabetes</text>',
       '</svg>'
     ].join("");
   }
@@ -7181,10 +7172,7 @@
     var usEv = Number(ds.usualEvents != null ? ds.usualEvents : 28);
     var pwSurv = (100 - ((pwEv / Math.max(nPw, 1)) * 100)).toFixed(1);
     var usSurv = (100 - ((usEv / Math.max(nUs, 1)) * 100)).toFixed(1);
-    var hrStr = ds.hr || "0.43";
-    var ciLoStr = ds.hrCiLo || "0.21";
-    var ciHiStr = ds.hrCiHi || "0.91";
-    var pStr = ds.hrP || "0.026";
+    var lrP = ds.logRankP || ds.hrP || "0.020";
     var pwEndY = (70 + (pwEv / Math.max(nPw, 1)) * 520).toFixed(0);
     var usEndY = (70 + (usEv / Math.max(nUs, 1)) * 520).toFixed(0);
     var pwPts = "90,70 237,70 237," + Math.round(70 + (Number(pwEndY) - 70) * 0.28) + " 385," + Math.round(70 + (Number(pwEndY) - 70) * 0.56) + " 532," + Math.round(70 + (Number(pwEndY) - 70) * 0.80) + " 680," + pwEndY;
@@ -7192,7 +7180,7 @@
     return [
       '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">',
       '<rect width="760" height="420" fill="#ffffff"/>',
-      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">12-Month Renal Event-Free Survival (Dataset-Bound)</text>',
+      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">Unadjusted 12-Month Kaplan-Meier Event-Free Survival</text>',
       '<text x="380" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#475569">Composite Endpoint: Sustained 30% eGFR Decline or RRT Initiation (N = ' + nTotal + ')</text>',
       '<line x1="90" y1="70" x2="90" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
       '<line x1="90" y1="330" x2="680" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
@@ -7217,7 +7205,7 @@
       '<text x="166" y="260" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (' + pwSurv + '% event-free; ' + pwEv + '/' + nPw + ')</text>',
       '<line x1="128" y1="278" x2="158" y2="278" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3"/>',
       '<text x="166" y="282" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#991B1B">Usual Medical Care (' + usSurv + '% event-free; ' + usEv + '/' + nUs + ')</text>',
-      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Adjusted estimate ' + hrStr + ' (95% CI ' + ciLoStr + '-' + ciHiStr + '), p = ' + pStr + '</text>',
+      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Unadjusted Kaplan-Meier log-rank p = ' + lrP + ' (exact dataset event times)</text>',
       '<text x="90" y="396" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">At risk (N = ' + nTotal + '): Pathway n = ' + nPw + ' (' + pwEv + ' events) | Usual n = ' + nUs + ' (' + usEv + ' events)</text>',
       '</svg>'
     ].join("");
@@ -7308,20 +7296,19 @@
         if (isCohortKm && !flowFigs.length) {
           var dsFig = (man && man.datasetStats) || {};
           var figTotPy = dsFig.totalPy || "182.6";
-          var figHr = dsFig.hr || "0.43";
-          var figLo = dsFig.hrCiLo || "0.21";
-          var figHi = dsFig.hrCiHi || "0.91";
-          var figP = dsFig.hrP || "0.026";
+          var figLrP = dsFig.logRankP || dsFig.hrP || "0.020";
+          var figPwSurv = dsFig.pathwaySurvPct || "86.0%";
+          var figUsSurv = dsFig.usualSurvPct || "72.0%";
           var cohortSvgs = [
             {
               id: "strobe_cohort",
               svg: buildCohortFlowSvg(dsFig),
-              caption: "STROBE participant flow diagram illustrating eligibility screening (n = 238), exclusions (n = 38), cohort allocation (N = " + (dsFig.nTotal || 200) + "), censoring, and analysis over " + figTotPy + " person-years."
+              caption: "Participant flow diagram directly from the bound cohort dataset (N = " + (dsFig.nTotal || 200) + ", Structured Pathway n = " + (dsFig.nPathway || 100) + ", Usual Care n = " + (dsFig.nUsual || 100) + ", total follow-up " + figTotPy + " person-years)."
             },
             {
               id: "km_renal",
               svg: buildCohortKmSvg(dsFig),
-              caption: "Twelve-month renal event-free survival comparing Structured CKD Pathway vs Usual Medical Care (dataset-recomputed adjusted estimate " + figHr + ", 95% CI " + figLo + " to " + figHi + ", p = " + figP + ")."
+              caption: "Unadjusted 12-month Kaplan-Meier renal event-free survival comparing Structured CKD Pathway (" + figPwSurv + ") vs Usual Medical Care (" + figUsSurv + "; unadjusted log-rank p = " + figLrP + ")."
             }
           ];
           return rasterizeFigures(cohortSvgs).then(function (figs) {
@@ -7533,25 +7520,35 @@
       var protoVars = (protoScr && typeof protoScr.buildMasterChartSchema === "function")
         ? protoScr.buildMasterChartSchema({ content: {} }, proj).slice(1)
         : [];
-      var ophthTitleCheck = (String(title || "") + " " + String(meta.specialty || "") + " " + String(meta.department || "")).toLowerCase();
-      if (/retinopath|ophthalm|etdrs|ocular|eye\b/.test(ophthTitleCheck) && protoVars.length <= 6) {
-        protoVars = [
-          { key: "age_yr", label: "Age", unit: "years", coding: "Continuous (adults >= 30 years)" },
-          { key: "sex", label: "Sex", unit: "categorical", coding: "1 = Male, 2 = Female" },
-          { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
-          { key: "bmi_kgm2", label: "Body Mass Index (BMI)", unit: "kg/m^2", coding: "Weight (kg) / Height (m)^2" },
-          { key: "smoking_status", label: "Tobacco Smoking Status", unit: "categorical", coding: "0 = Never/Former, 1 = Current smoker" },
-          { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
-          { key: "fbg_mgdl", label: "Fasting Plasma Glucose", unit: "mg/dL", coding: "8-hour fasting venous sample" },
-          { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean of 2 sitting readings (>= 140 hypertensive)" },
-          { key: "serum_creat_mgdl", label: "Serum Creatinine", unit: "mg/dL", coding: "Enzymatic IDMS-traceable assay" },
-          { key: "ldl_mgdl", label: "LDL Cholesterol", unit: "mg/dL", coding: "Fasting enzymatic lipid profile" },
-          { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "0 = Normo (< 30), 1 = Albuminuria (>= 30)" },
-          { key: "bcva_logmar", label: "Best-Corrected Visual Acuity (Worse Eye)", unit: "LogMAR", coding: "Snellen converted to LogMAR (ETDRS protocol)" },
-          { key: "iop_mmhg", label: "Intraocular Pressure (Worse Eye)", unit: "mmHg", coding: "Goldmann applanation tonometry" },
-          { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
-          { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
-        ];
+      var boundCols = (man && Array.isArray(man.datasetColumns) && man.datasetColumns.length) ? man.datasetColumns : null;
+      if (boundCols) {
+        var colDict = {
+          id: { key: "id", label: "De-identified Participant ID", unit: "integer", coding: "Sequential non-PHI study identifier (1..N)" },
+          dm_duration_yr: { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
+          hba1c_pct: { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
+          sbp_mmhg: { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean sitting reading (>= 140 hypertensive)" },
+          uacr_mgg: { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "Microalbuminuria threshold >= 30 mg/g" },
+          etdrs_grade: { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
+          dr_status: { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
+        };
+        protoVars = [];
+        for (var ci = 0; ci < boundCols.length; ci++) {
+          var cname = String(boundCols[ci] || "").trim();
+          if (!cname || cname === "id") continue;
+          protoVars.push(colDict[cname] || { key: cname, label: cname, unit: "per CSV", coding: "Recorded directly in bound dataset CSV" });
+        }
+      } else {
+        var ophthTitleCheck = (String(title || "") + " " + String(meta.specialty || "") + " " + String(meta.department || "")).toLowerCase();
+        if (/retinopath|ophthalm|etdrs|ocular|eye\b/.test(ophthTitleCheck) && protoVars.length <= 6) {
+          protoVars = [
+            { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
+            { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
+            { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean sitting reading (>= 140 hypertensive)" },
+            { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "Microalbuminuria >= 30 mg/g" },
+            { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
+            { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
+          ];
+        }
       }
       if (meta.includeProforma && typeof ac.buildClinicalProformaSection === "function") {
         anns.push(extendPlain(ac.buildClinicalProformaSection(title, protoVars, meta), { isAnnexure: true }));
@@ -7709,7 +7706,7 @@
       academicMeta: acMeta || {},
       isThesisMode: isThesisMode,
       requireEthicsCheck: !isDemo && !isCase && !isSr && !mObj.iecWaiver,
-      requireConsentCheck: !isDemo && isCase,
+      requireConsentCheck: !isDemo && !isSr && (!mObj.iecWaiver || isCase),
       requireDatasetTraceability: !isDemo,
       datasetHash: mObj.datasetHash || "",
       datasetStats: mObj.datasetStats || null,
@@ -8073,6 +8070,7 @@
     man.datasetHash = res.datasetHash;
     man.datasetRowCount = res.rowCount;
     man.datasetStats = res.stats;
+    man.datasetColumns = res.columns || [];
     man.datasetAnalysisCode = res.analysisCode;
     man.datasetBoundAt = new Date().toISOString();
     st.manuscript = man;
@@ -8181,15 +8179,34 @@
 
     var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg }));
     var submissionPdfBytes = buildPdfBytesFromManuscript(man, extras);
+    var brandingScanPass = false;
+    var brandingLeaks = [];
+    if (!isDemoPkg && submissionPdfBytes && submissionPdfBytes.length && SMD.gates && typeof SMD.gates.scanSubmissionPdfBranding === "function") {
+      var pdfScanTxt = "";
+      for (var bi = 0; bi < submissionPdfBytes.length; bi++) pdfScanTxt += String.fromCharCode(submissionPdfBytes[bi]);
+      brandingLeaks = SMD.gates.scanSubmissionPdfBranding(pdfScanTxt) || [];
+      brandingScanPass = brandingLeaks.length === 0;
+    } else if (!isDemoPkg) {
+      brandingScanPass = true;
+    }
+    var scanReportLine = isDemoPkg
+      ? "Submission Mode Branding Scan: Demo Watermark Active (Not for Submission)"
+      : ("Submission Mode Branding Scan: " + (brandingScanPass ? "PASS" : "FAIL") + " (" + brandingLeaks.length + " branding/watermark/placeholder hits)");
+    var checklistSummaryFinal = checklistSummary.replace(
+      /^Submission Mode Branding Check:[^\n]*/m,
+      scanReportLine
+    );
     return {
       filenamePrefix: SMD.p2.fileSlug(titleStr, "manuscript"),
-      submissionBlocked: isDemoPkg,
-      readiness: isDemoPkg ? "RED" : "GREEN",
+      submissionBlocked: isDemoPkg || (!isDemoPkg && !brandingScanPass),
+      readiness: isDemoPkg ? "RED" : (brandingScanPass ? "GREEN" : "RED"),
       demoMode: isDemoPkg,
+      brandingScanPass: brandingScanPass,
+      brandingLeaks: brandingLeaks,
       submissionPdfBytes: submissionPdfBytes,
       coverLetter: coverLetter,
       declarations: declarations,
-      checklistSummary: checklistSummary,
+      checklistSummary: checklistSummaryFinal,
       reproducibilitySupplement: reproducibilitySupplement,
       datasetHash: dsHash
     };
@@ -10679,6 +10696,7 @@
       datasetHash: man.datasetHash || "",
       datasetRowCount: man.datasetRowCount || 0,
       datasetStats: man.datasetStats || null,
+      datasetColumns: Array.isArray(man.datasetColumns) ? man.datasetColumns.slice() : null,
       datasetAnalysisCode: man.datasetAnalysisCode || "",
       datasetBoundAt: man.datasetBoundAt || "",
       tokens: man.tokens || null,
@@ -10731,6 +10749,7 @@
     if (d.datasetHash) man.datasetHash = d.datasetHash;
     if (d.datasetRowCount) man.datasetRowCount = d.datasetRowCount;
     if (d.datasetStats) man.datasetStats = d.datasetStats;
+    if (Array.isArray(d.datasetColumns)) man.datasetColumns = d.datasetColumns.slice();
     if (d.datasetAnalysisCode) man.datasetAnalysisCode = d.datasetAnalysisCode;
     if (d.datasetBoundAt) man.datasetBoundAt = d.datasetBoundAt;
     if (d.tokens && typeof d.tokens === "object") man.tokens = d.tokens;

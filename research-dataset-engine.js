@@ -367,6 +367,8 @@
     var caseSmk = 0, ctrlSmk = 0, smkB = 0, smkC = 0;
     var caseDm = 0, ctrlDm = 0, dmB = 0, dmC = 0;
     var caseHtn = 0, ctrlHtn = 0, htnB = 0, htnC = 0;
+    var caseMale = 0, ctrlMale = 0, maleB = 0, maleC = 0;
+    var caseAges = [], ctrlAges = [], ageDiffs = [];
     var caseTfa = [], ctrlTfa = [], tfaDiffs = [];
     var X = [], y = [];
     for (var i = 0; i < rows.length; i++) {
@@ -379,6 +381,8 @@
       var kd = Number(r.ctrl_dm || 0) ? 1 : 0;
       var ch = Number(r.case_htn || 0) ? 1 : 0;
       var kh = Number(r.ctrl_htn || 0) ? 1 : 0;
+      var cm = /^(?:1|m|male)$/i.test(String(r.case_sex != null ? r.case_sex : "")) ? 1 : 0;
+      var km = /^(?:1|m|male)$/i.test(String(r.ctrl_sex != null ? r.ctrl_sex : "")) ? 1 : 0;
       if (ce && ke) a++;
       else if (ce && !ke) b++;
       else if (!ce && ke) c++;
@@ -390,6 +394,13 @@
       if (cd && !kd) dmB++; else if (!cd && kd) dmC++;
       caseHtn += ch; ctrlHtn += kh;
       if (ch && !kh) htnB++; else if (!ch && kh) htnC++;
+      caseMale += cm; ctrlMale += km;
+      if (cm && !km) maleB++; else if (!cm && km) maleC++;
+      if (r.case_age !== "" && r.case_age != null) caseAges.push(Number(r.case_age));
+      if (r.ctrl_age !== "" && r.ctrl_age != null) ctrlAges.push(Number(r.ctrl_age));
+      if (r.case_age !== "" && r.case_age != null && r.ctrl_age !== "" && r.ctrl_age != null) {
+        ageDiffs.push(Number(r.case_age) - Number(r.ctrl_age));
+      }
       if (r.case_tfa_pct !== "" && r.case_tfa_pct != null) caseTfa.push(Number(r.case_tfa_pct));
       if (r.ctrl_tfa_pct !== "" && r.ctrl_tfa_pct != null) ctrlTfa.push(Number(r.ctrl_tfa_pct));
       if (r.case_tfa_pct !== "" && r.case_tfa_pct != null && r.ctrl_tfa_pct !== "" && r.ctrl_tfa_pct != null) {
@@ -421,6 +432,10 @@
     var kTfaMs = meanSd(ctrlTfa);
     var dTfaMs = meanSd(tfaDiffs);
     var tfaPairedP = dTfaMs.n > 1 && dTfaMs.sd > 0 ? normPFromZ(dTfaMs.mean / (dTfaMs.sd / Math.sqrt(dTfaMs.n))) : welchP(caseTfa, ctrlTfa);
+    var cAgeMs = meanSd(caseAges);
+    var kAgeMs = meanSd(ctrlAges);
+    var dAgeMs = meanSd(ageDiffs);
+    var agePairedP = dAgeMs.n > 1 && dAgeMs.sd > 0 ? normPFromZ(dAgeMs.mean / (dAgeMs.sd / Math.sqrt(dAgeMs.n))) : (cAgeMs.n > 1 && kAgeMs.n > 1 ? welchP(caseAges, ctrlAges) : 1.0);
 
     return {
       datasetHash: hash,
@@ -430,6 +445,16 @@
         nPairs: nPairs,
         nTotalParticipants: nPairs * 2,
         a: a, b: b, c: c, d: d,
+        caseAgeMean: cAgeMs.mean.toFixed(1),
+        caseAgeSd: cAgeMs.sd.toFixed(1),
+        ctrlAgeMean: kAgeMs.mean.toFixed(1),
+        ctrlAgeSd: kAgeMs.sd.toFixed(1),
+        agePairedP: normPVal(agePairedP),
+        caseMaleCount: caseMale,
+        ctrlMaleCount: ctrlMale,
+        caseMalePct: ((caseMale / nPairs) * 100).toFixed(1) + "%",
+        ctrlMalePct: ((ctrlMale / nPairs) * 100).toFixed(1) + "%",
+        maleMcP: normPVal(mcnemarBinaryP(maleB, maleC)),
         caseExposed: caseExp,
         ctrlExposed: ctrlExp,
         caseExposedPct: ((caseExp / nPairs) * 100).toFixed(1) + "%",
@@ -438,6 +463,7 @@
         mcnemarCiLo: mcLo.toFixed(2),
         mcnemarCiHi: mcHi.toFixed(2),
         mcnemarP: normPVal(mcP),
+        estimand: "Conditional Adjusted Odds Ratio (clogit)",
         adjOr: adj.or,
         adjCiLo: adj.lo,
         adjCiHi: adj.hi,
@@ -479,11 +505,40 @@
     };
   }
 
+  function computeLogRankP(items) {
+    var evTimesMap = {};
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].ev) evTimesMap[String(items[i].t)] = items[i].t;
+    }
+    var times = Object.keys(evTimesMap).map(function (k) { return evTimesMap[k]; }).sort(function (a, b) { return a - b; });
+    var oMinusE = 0, vSum = 0;
+    for (var ti = 0; ti < times.length; ti++) {
+      var tj = times[ti];
+      var y1 = 0, y0 = 0, d1 = 0, d0 = 0;
+      for (i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.t >= tj - 1e-9) {
+          if (it.arm === 1) y1++; else y0++;
+          if (it.ev && Math.abs(it.t - tj) < 1e-9) {
+            if (it.arm === 1) d1++; else d0++;
+          }
+        }
+      }
+      var y = y1 + y0, d = d1 + d0;
+      if (y > 1 && d > 0) {
+        oMinusE += (d1 - y1 * (d / y));
+        vSum += (d * (y - d) * y1 * y0) / (y * y * (y - 1));
+      }
+    }
+    if (vSum <= 1e-12) return 1.0;
+    return normPFromZ(oMinusE / Math.sqrt(vSum));
+  }
+
   function computeCohort(rows, hash) {
-    var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [] };
-    var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [] };
+    var pw = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, male: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [], ages: [] };
+    var us = { n: 0, py: 0, ev: 0, egfr: 0, rrt: 0, dual: 0, dm: 0, male: 0, deaths: 0, ltfu: 0, slopes: [], baseEgfrs: [], sbps: [], ages: [] };
     var deaths = 0, ltfu = 0;
-    var X = [], y = [], yEgfr = [];
+    var X = [], y = [], yEgfr = [], kmItems = [], allAges = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var isPw = /^path/i.test(String(r.arm || "")) || Number(r.pathway || 0) === 1;
@@ -493,6 +548,7 @@
       var eg = Number(r.egfr_decline || 0) ? 1 : 0;
       var rr = Number(r.rrt || 0) ? 1 : 0;
       var dm = Number(r.diabetes || 0) ? 1 : 0;
+      var ml = /^(?:1|m|male)$/i.test(String(r.sex != null ? r.sex : (r.male != null ? r.male : ""))) ? 1 : 0;
       var dth = Number(r.death_censored || 0) ? 1 : 0;
       var lt = Number(r.ltfu || 0) ? 1 : 0;
       grp.n++;
@@ -501,14 +557,21 @@
       grp.egfr += eg;
       grp.rrt += rr;
       grp.dm += dm;
+      grp.male += ml;
       grp.deaths += dth;
       grp.ltfu += lt;
       if (Number(r.dual_therapy_6m || 0)) grp.dual++;
       if (r.egfr_slope !== "" && r.egfr_slope != null) grp.slopes.push(Number(r.egfr_slope));
       if (r.baseline_egfr !== "" && r.baseline_egfr != null) grp.baseEgfrs.push(Number(r.baseline_egfr));
       if (r.sbp !== "" && r.sbp != null) grp.sbps.push(Number(r.sbp));
+      if (r.age !== "" && r.age != null) {
+        var ageVal = Number(r.age);
+        grp.ages.push(ageVal);
+        allAges.push(ageVal);
+      }
       if (dth) deaths++;
       if (lt) ltfu++;
+      kmItems.push({ t: py, ev: ev, arm: isPw ? 1 : 0 });
       X.push([
         1,
         isPw ? 1 : 0,
@@ -529,19 +592,36 @@
     var rrtLog = Math.log((rrtPwSafe / Math.max(pw.py, 1)) / (rrtUsSafe / Math.max(us.py, 1)));
     var rrtSe = Math.sqrt(1 / rrtPwSafe + 1 / rrtUsSafe);
     var rrtSt = orStatsFromBeta(rrtLog, rrtSe);
+    var logRankPVal = computeLogRankP(kmItems);
     var pwSlope = meanSd(pw.slopes), usSlope = meanSd(us.slopes);
     var pwEgfrMs = meanSd(pw.baseEgfrs), usEgfrMs = meanSd(us.baseEgfrs);
     var pwSbpMs = meanSd(pw.sbps), usSbpMs = meanSd(us.sbps);
+    var pwAgeMs = meanSd(pw.ages), usAgeMs = meanSd(us.ages), allAgeMs = meanSd(allAges);
     var pwDmP = pw.n ? (pw.dm / pw.n) : 0, usDmP = us.n ? (us.dm / us.n) : 0;
+    var pwMaleP = pw.n ? (pw.male / pw.n) : 0, usMaleP = us.n ? (us.male / us.n) : 0;
+    var nTot = pw.n + us.n;
 
     return {
       datasetHash: hash,
       rowCount: rows.length,
       studyType: "cohort",
       stats: {
-        nTotal: pw.n + us.n,
+        nTotal: nTot,
         nPathway: pw.n,
         nUsual: us.n,
+        ageAllMean: allAgeMs.mean.toFixed(1),
+        ageAllSd: allAgeMs.sd.toFixed(1),
+        agePathwayMean: pwAgeMs.mean.toFixed(1),
+        agePathwaySd: pwAgeMs.sd.toFixed(1),
+        ageUsualMean: usAgeMs.mean.toFixed(1),
+        ageUsualSd: usAgeMs.sd.toFixed(1),
+        ageSmd: stdDiffCont(pwAgeMs.mean, pwAgeMs.sd, usAgeMs.mean, usAgeMs.sd).toFixed(2),
+        maleAllPct: nTot ? (((pw.male + us.male) / nTot) * 100).toFixed(1) + "%" : "0.0%",
+        malePathwayCount: pw.male,
+        malePathwayPct: (pwMaleP * 100).toFixed(1) + "%",
+        maleUsualCount: us.male,
+        maleUsualPct: (usMaleP * 100).toFixed(1) + "%",
+        maleSmd: stdDiffProp(pwMaleP, usMaleP).toFixed(2),
         totalPy: (pw.py + us.py).toFixed(1),
         pathwayPy: pw.py.toFixed(1),
         usualPy: us.py.toFixed(1),
@@ -549,8 +629,11 @@
         usualEvents: us.ev,
         pathwayEventsPct: pw.n ? ((pw.ev / pw.n) * 100).toFixed(1) + "%" : "0.0%",
         usualEventsPct: us.n ? ((us.ev / us.n) * 100).toFixed(1) + "%" : "0.0%",
+        pathwaySurvPct: pw.n ? ((1 - pw.ev / pw.n) * 100).toFixed(1) + "%" : "100.0%",
+        usualSurvPct: us.n ? ((1 - us.ev / us.n) * 100).toFixed(1) + "%" : "100.0%",
         pathwayRate100: ((pw.ev / Math.max(pw.py, 0.1)) * 100).toFixed(1),
         usualRate100: ((us.ev / Math.max(us.py, 0.1)) * 100).toFixed(1),
+        logRankP: normPVal(logRankPVal),
         egfrPathway: pw.egfr,
         egfrUsual: us.egfr,
         egfrPathwayPct: pw.n ? ((pw.egfr / pw.n) * 100).toFixed(1) + "%" : "0.0%",
@@ -588,6 +671,11 @@
         dmUsualCount: us.dm,
         dmUsualPct: (usDmP * 100).toFixed(1) + "%",
         dmSmd: stdDiffProp(pwDmP, usDmP).toFixed(2),
+        estimand: "Adjusted Odds Ratio (multivariable logistic regression)",
+        adjOr: hrSt.or,
+        adjCiLo: hrSt.lo,
+        adjCiHi: hrSt.hi,
+        adjP: hrSt.p,
         hr: hrSt.or,
         hrCiLo: hrSt.lo,
         hrCiHi: hrSt.hi,
@@ -601,12 +689,12 @@
         separationDetected: !!(fit && fit.separationDetected)
       },
       analysisCode: [
-        "# Reproducible R survival analysis (Dataset SHA-256: " + hash + ")",
+        "# Reproducible R Kaplan-Meier log-rank & multivariable logistic analysis (Dataset SHA-256: " + hash + ")",
         "library(survival)",
         "df <- read.csv('cohort_dataset.csv')",
-        "cox_fit <- coxph(Surv(followup_years, event) ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = df)",
-        "cox.zph(cox_fit)",
-        "summary(cox_fit)"
+        "survdiff(Surv(followup_years, event) ~ arm, data = df)",
+        "fit <- glm(event ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = df, family = binomial())",
+        "exp(cbind(Adj_OR = coef(fit), confint.default(fit)))"
       ].join("\n")
     };
   }
@@ -898,11 +986,14 @@
     }
     var hash = sha256Hex(raw);
     var t = String(studyType || "").toLowerCase();
-    if (/case[\s_-]?control/.test(t)) return computeCaseControl(parsed.rows, hash);
-    if (/cohort/.test(t)) return computeCohort(parsed.rows, hash);
-    if (/thesis|dissertation|cross/.test(t)) return computeThesis(parsed.rows, hash);
-    if (/case/.test(t)) return computeCase(parsed.rows, hash);
-    return computeSr(parsed.rows, hash);
+    var out;
+    if (/case[\s_-]?control/.test(t)) out = computeCaseControl(parsed.rows, hash);
+    else if (/cohort/.test(t)) out = computeCohort(parsed.rows, hash);
+    else if (/thesis|dissertation|cross/.test(t)) out = computeThesis(parsed.rows, hash);
+    else if (/case/.test(t)) out = computeCase(parsed.rows, hash);
+    else out = computeSr(parsed.rows, hash);
+    if (out) out.columns = parsed.headers || [];
+    return out;
   }
 
   function bindStatTokens(text, stats) {
