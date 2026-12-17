@@ -1152,3 +1152,192 @@ test("v24 gates: checkRedPreviewBanner, checkScreeningScopeConsistency, and guid
     assert.ok(g.plainEnglishWhat && g.exactNextStep);
   }
 });
+
+test("v25 gates: checkScreeningCsvEventBinding, checkGreenCrossArtefactConsistency, and guided recovery entries", () => {
+  const execAt = "2026-12-17T06:57:00Z";
+  const t1 = "2026-12-17T07:05:11Z";
+  const t2 = "2026-12-17T07:05:38Z";
+  const t3 = "2026-12-17T07:06:01Z";
+  const t4 = "2026-12-17T07:06:34Z";
+  const t5 = "2026-12-17T07:07:12Z";
+  const provGood = {
+    isFixtureScreening: false,
+    authenticatedSessionId: "qa_sim_sess_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    reviewers: [
+      { id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", name: "Dr. Ananya Subramanian", role: "Authenticated Single Clinician Reviewer" },
+      { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated TA Pre-Filter", role: "Automated Pre-Filter" }
+    ],
+    bulkRecordTimestampsOmittedReason: "Automated TA exclusions carry blank human timestamps by design under PRISMA 2020 Item 8.",
+    clinicianWizardEvents: [
+      { record_id: "R1", action: "clinician_wizard_included", timestamp: t1 },
+      { record_id: "R2", action: "clinician_wizard_fulltext_excluded", timestamp: t2 },
+      { record_id: "R3", action: "clinician_wizard_fulltext_excluded", timestamp: t3 },
+      { record_id: "R4", action: "clinician_wizard_fulltext_excluded", timestamp: t4 },
+      { record_id: "R5", action: "clinician_wizard_fulltext_excluded", timestamp: t5 }
+    ]
+  };
+  const csvBound = [
+    { record_id: "R1", consensus_stage: "included", disagreement: "yes", resolution_note: "Single-reviewer clinician confirmation overriding pre-filter", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t1, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R2", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t2, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t3, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R4", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t4, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R5", consensus_stage: "fulltext_excluded", disagreement: "no", resolution_note: "Single-reviewer full-text exclusion", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t5, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "R6", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
+  ];
+  assert.equal(gates.checkScreeningCsvEventBinding(csvBound, provGood, execAt).length, 0);
+
+  const csvUnbound = csvBound.map((r) => Object.assign({}, r, { reviewer1_id: "R1:Single_Reviewer_Pending_Dr_Ananya", reviewer1_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" }));
+  assert.ok(gates.checkScreeningCsvEventBinding(csvUnbound, provGood, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  const goodPages = ["Page 1 Abstract", "Page 2 Methods section"];
+  const goodIntake = { checklistVerification: { items: [{ item: "Item 5", page: 2, status: "Present", anchor: "Methods" }] } };
+  assert.equal(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Title/abstract filtering was automated-only by design under PRISMA 2020 Item 8.",
+    screeningProvenance: provGood,
+    intakeProvenance: goodIntake,
+    pdfPages: goodPages,
+    isGreen: true
+  }).length, 0);
+
+  assert.ok(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Automated-only by design with blank reviewer timestamps.",
+    screeningProvenance: Object.assign({}, provGood, {
+      reviewers: [{ id: "R1:Pending", role: "Record-by-Record Confirmation Pending" }],
+      bulkRecordTimestampsOmittedReason: "submission remains RED until confirmed"
+    }),
+    intakeProvenance: { checklistVerification: { items: [{ item: "Item 5", page: 3, status: "Present", anchor: "Methods" }] } },
+    pdfPages: goodPages,
+    isGreen: true
+  }).some((e) => e.code === "green_cross_artefact_mismatch"));
+
+  for (const codeName of ["screening_csv_event_binding_mismatch", "green_cross_artefact_mismatch"]) {
+    const g = gates.buildGuidedRecovery({ code: codeName, message: codeName }, { studyType: "sr", title: "BCG SR" });
+    assert.equal(g.walkthroughVideo, null);
+    assert.ok(g.plainEnglishWhat && g.exactNextStep);
+  }
+});
+
+test("v26 gates: 357/2/359 TA attribution recomputation, adjudicator scoping, consensus ban & exported_folder_incomplete", () => {
+  const execAt = "2026-12-17T06:57:00Z";
+  const baseTime = Date.parse("2026-12-17T07:05:00Z");
+  const gapsSec = [0, 21, 49, 73, 108, 134, 169];
+  const recs = [
+    { record_id: "FT1", consensus_stage: "included", disagreement: "no", resolution_note: "Single-reviewer clinician confirmation", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[0] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "FT2", consensus_stage: "fulltext_excluded", disagreement: "yes", resolution_note: "Single-reviewer adjudication overriding automated pre-filter", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[1] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "TA1", consensus_stage: "excluded_title_abstract", disagreement: "yes", resolution_note: "Single-reviewer confirmation at abstract triage", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: new Date(baseTime + gapsSec[2] * 1000).toISOString(), reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "TA2", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" },
+    { record_id: "TA3", consensus_stage: "excluded_title_abstract", disagreement: "no", resolution_note: "", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
+  ];
+  const prov = {
+    isFixtureScreening: false,
+    authenticatedSessionId: "qa_sim_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    reviewers: [
+      { id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", role: "Authenticated Single Clinician Reviewer" },
+      { id: "R2:Automated_TA_Prefilter_RuleEngine", role: "Automated Pre-Filter (2 TA exclusions automated-only by design)" }
+    ],
+    bulkRecordTimestampsOmittedReason: "The 2 automated-only TA exclusions keep blank timestamps; 1 clinician TA + 2 FT events are bound.",
+    singleReviewerDisclosureTemplate: "Automated-only TA filter handled 2 exclusions; clinician resolved 1 TA + 2 FT.",
+    clinicianWizardEvents: recs.slice(0, 3).map((r) => ({ record_id: r.record_id, timestamp: r.reviewer1_timestamp }))
+  };
+  assert.equal(gates.checkScreeningCsvEventBinding(recs, prov, execAt).length, 0);
+
+  // Adjudicator stamped on non-disagreement row -> RED
+  const badAdjRecs = recs.map((r, i) => i === 0 ? Object.assign({}, r, { adjudicator_id: "Adj:Dr_Ananya_Subramanian" }) : r);
+  assert.ok(gates.checkScreeningCsvEventBinding(badAdjRecs, prov, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  // Consensus/Unanimous wording in single-reviewer mode -> RED
+  const badWordRecs = recs.map((r, i) => i === 0 ? Object.assign({}, r, { resolution_note: "Unanimous consensus full-text inclusion" }) : r);
+  assert.ok(gates.checkScreeningCsvEventBinding(badWordRecs, prov, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  // Attribution mismatch: total TA=3, clinician TA=1, automated-only=2, but manuscript claims 3 TA exclusions automated-only -> RED
+  assert.ok(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "3 title/abstract exclusions were filtered automatically by design (3 total).",
+    checklistText: "automated-only TA filter (3 exclusions by design)",
+    screeningRecords: recs,
+    screeningProvenance: prov,
+    isGreen: true
+  }).some((e) => e.code === "green_cross_artefact_mismatch"));
+
+  // Reconciled 2 auto + 1 clinician = 3 total -> GREEN
+  assert.equal(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "2 title/abstract exclusions were automated-only by design and 1 was resolved by the clinician (3 total TA exclusions).",
+    checklistText: "2 automated-only TA exclusions + 1 clinician TA resolution (3 TA total)",
+    screeningRecords: recs,
+    screeningProvenance: prov,
+    isGreen: true
+  }).length, 0);
+
+  // Package completeness: missing sr-iec-waiver-letter.pdf -> RED; present + hashed + listed -> GREEN
+  assert.ok(gates.checkExportedFolderCompleteness({
+    presentFileHashes: { "sr.pdf": "h1", "sr-cover-letter.pdf": "h2" },
+    submissionFiles: ["sr.pdf", "sr-cover-letter.pdf"],
+    intakeFields: [{ field: "iecApprovalDocument", fileName: "sr-iec-waiver-letter.pdf", fileSha256: "h_waiver" }],
+    coverLetterText: "Ethics Approval: Institutional Ethics Exemption / Waiver Confirmed",
+    manuscriptText: "IRB exemption confirmed."
+  }).some((e) => e.code === "exported_folder_incomplete"));
+
+  assert.equal(gates.checkExportedFolderCompleteness({
+    presentFileHashes: { "sr.pdf": "h1", "sr-cover-letter.pdf": "h2", "sr-iec-waiver-letter.pdf": "h_waiver" },
+    submissionFiles: ["sr.pdf", "sr-cover-letter.pdf", "sr-iec-waiver-letter.pdf"],
+    intakeFields: [{ field: "iecApprovalDocument", fileName: "sr-iec-waiver-letter.pdf", fileSha256: "h_waiver" }],
+    coverLetterText: "Ethics Approval: Institutional Ethics Exemption / Waiver Confirmed",
+    manuscriptText: "IRB exemption confirmed."
+  }).length, 0);
+
+  const wfGuide = gates.buildGuidedRecovery({ code: "exported_folder_incomplete", message: "missing waiver", missingOrMismatched: ["sr-iec-waiver-letter.pdf"] }, { studyType: "sr", title: "BCG Systematic Review" });
+  assert.equal(wfGuide.walkthroughVideo, null);
+  assert.ok(wfGuide.templateName && wfGuide.exampleText && wfGuide.exactNextStep);
+});
+
+test("v27 gates: full-text exclusion misattribution blocked & all 8 previously empty + Phase 1 codes have rich guidedRecovery", () => {
+  const misattrErrs = gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Automated pre-filtering completed 357 TA exclusions and automated TA pre-filtering staging 14 full-text exclusions.",
+    checklistText: "357 automated-only + 2 clinician TA = 359 total",
+    isGreen: true
+  });
+  assert.ok(misattrErrs.some((e) => e.code === "green_cross_artefact_mismatch" && /full-text exclusions/i.test(e.message)));
+
+  const requiredCodes = [
+    "generic_guidance_text",
+    "guidance_video_topic_mismatch",
+    "checklist_page_mismatch",
+    "branding_in_submission_pdf",
+    "wordcount_header_in_submission_pdf",
+    "placeholder_author_in_submission_pdf",
+    "missing_package_file",
+    "unsigned_declarations",
+    "journal_limit_exceeded",
+    "dataset_validation_failed",
+    "ethics_extraction_mismatch"
+  ];
+  const recoveredCards = requiredCodes.map((c) => gates.buildGuidedRecovery({ code: c, message: "Gate check " + c }, { title: "Real Clinical Study Title", institution: "CMC Vellore" }));
+  assert.equal(gates.checkGuidanceQuality(recoveredCards).length, 0, "All v27 guidedRecovery cards must pass checkGuidanceQuality");
+  for (const card of recoveredCards) {
+    assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
+  }
+});
+
+test("v28 gates: editor package purity & all 7 new Phase 1 guidedRecovery cards pass quality check", () => {
+  const dirtyEditorErrs = gates.checkEditorPackagePurity(["case.pdf", "case-cover-letter.pdf", "case-phase1-guided-completion.json", "case-intake-provenance.json"]);
+  assert.ok(dirtyEditorErrs.some((e) => e.code === "internal_artefact_in_editor_files" && e.leakedFiles.length === 2));
+  assert.equal(gates.checkEditorPackagePurity(["case.pdf", "case-cover-letter.pdf", "case-checklist.pdf", "case-analysis.R", "case_dataset.csv"]).length, 0);
+
+  const v28Codes = [
+    "phase1_plain_english_placeholder_leak",
+    "unsourced_journal_profile",
+    "readiness_traffic_light_mismatch",
+    "batch_signed_declarations",
+    "unconfirmed_ethics_extraction",
+    "internal_artefact_in_editor_files",
+    "ambiguous_study_route"
+  ];
+  const cards = v28Codes.map((c) => gates.buildGuidedRecovery({ code: c, message: "v28 gate " + c }, { title: "Real Clinical Study Title", institution: "CMC Vellore" }));
+  assert.equal(gates.checkGuidanceQuality(cards).length, 0, "All v28 guidedRecovery cards must pass checkGuidanceQuality");
+  for (const card of cards) {
+    assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
+  }
+});

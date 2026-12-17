@@ -14,7 +14,7 @@
  */
 (function () {
   "use strict";
-  var KB = ["/kb/dist/kb.core.js?v=gold364", "/kb/dist/kb.clinical.js?v=gold364", "/kb/dist/kb.enrichment.js?v=gold411", "/kb/dist/kb.enrichment.2.js?v=gold411", "/kb/dist/kb.expanded.js?v=gold364"];
+  var KB = ["/kb/dist/kb.core.js?v=gold364-dsh1", "/kb/dist/kb.clinical.js?v=gold364-dsh1", "/kb/dist/kb.enrichment.js?v=gold411-dsh1", "/kb/dist/kb.enrichment.2.js?v=gold411-dsh1", "/kb/dist/kb.expanded.js?v=gold364-dsh1"];
   var ENC = (typeof window !== "undefined" && window.SMD_KB_ENC === 1);
   var CACHE = "smd_kb_lic";
 
@@ -67,7 +67,7 @@
   // order the two scripts set it. Same object, same key order at the end; the main thread is never blocked
   // for seconds. Nothing is published until every chunk is parsed, so a missing or bad file falls back to the
   // two scripts with nothing half-applied. Bump ENRICH_V with the gold token of the two scripts.
-  var ENRICH_V = "gold411-s1", ENRICH_DIR = "/kb/dist/enrich/";
+  var ENRICH_V = "gold411-dsh1-s1", ENRICH_DIR = "/kb/dist/enrich/";
   function fastOn() {
     try { var q = (location.search.match(/[?&]fastupkb=([^&]+)/) || [])[1]; if (q === "1" || q === "0") return q === "1"; } catch (e) {}
     try { var v = localStorage.getItem("smd_fastup_kb"); if (v === "1" || v === "0") return v === "1"; } catch (e2) {}

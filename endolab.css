@@ -67,6 +67,13 @@ body.edl-lock { overflow: hidden; }
 .edl-meter span { display: block; height: 100%; background: var(--el-ok); transition: width .2s; }
 .edl-meter span.warn { background: var(--el-warn); } .edl-meter span.bad { background: var(--el-bad); }
 .edl-flash { position: absolute; inset: 0; border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; transition: opacity .16s; }
+.edl-oct .edl-canvas { border-radius: 0; }
+.edl-ph { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 1; margin: 8px auto 0; border-radius: 12px; background: #000; object-fit: cover; }
+.edl-ph-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 8px 0 2px; font-size: 14px; color: var(--el-mut); font-variant-numeric: tabular-nums; }
+.edl-ph-nav .edl-sec { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; }
+.edl-ph-note { font-size: 13px; color: var(--el-mut); margin: 6px 0; }
+.edl-ph-ref { font-size: 11px; color: var(--el-mut); margin: 10px 0 0; line-height: 1.4; }
+.edl-oct .edl-flash { border-radius: 0; clip-path: polygon(98.5% 20.9%, 98.5% 79.1%, 79.1% 98.5%, 20.9% 98.5%, 1.5% 79.1%, 1.5% 20.9%, 20.9% 1.5%, 79.1% 1.5%); }
 .edl-flash.on { opacity: .55; transition: none; }
 .edl-toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); max-width: 84%; background: rgba(10,12,14,.82); color: #fff; font-size: 13px; padding: 6px 12px; border-radius: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; text-align: center; }
 .edl-toast.on { opacity: 1; }

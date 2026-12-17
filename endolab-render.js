@@ -1,4 +1,4 @@
-/* endolab-render.js - Endoscopy Lab: draws the endoscopic view on a 2D canvas. ES5, no images, no libraries.
+/* endolab-render.js - Endoscopy Lab: draws the endoscopic view on a 2D canvas. ES5, no libraries.
    window.ENDOLAB_RENDER = { draw(ctx, st, opts), drawOverlay(ctx, st, opts), drawDrill(ctx, q, size, opts), drillState(q) }.
    draw is the full 2D view (used when WebGL is not available or the 3D view is off); drawOverlay is the layer over
    the 3D view from endolab-gl.js.
@@ -176,7 +176,7 @@
     // Triradiate fold: a Y of three ridges meeting near the middle.
     ctx.save(); ctx.lineCap = "round";
     for (var k = 0; k < 3; k++) {
-      var a = st.torque + k * 2.094 + 0.3;
+      var a = M.twist(st) + k * 2.094 + 0.3;
       ctx.beginPath(); ctx.moveTo(px + Math.sin(a) * rr * 0.12, py - Math.cos(a) * rr * 0.12); ctx.lineTo(px + Math.sin(a) * rr * 0.95, py - Math.cos(a) * rr * 0.95);
       ctx.strokeStyle = rgb(pal.fold, 0.75); ctx.lineWidth = Math.max(1.5, rr * 0.07); ctx.stroke();
       ctx.strokeStyle = rgb(pal.deep, 0.35); ctx.lineWidth = Math.max(0.8, rr * 0.02); ctx.stroke();
@@ -194,7 +194,7 @@
       if (zP > 0.4 && zP < 9) {
         var c = M.ringCentre(st, zP), r = M.ringRadius(st, zP, 61.6), x = cx + c.x * R, y = cy + c.y * R;
         ctx.save(); ctx.strokeStyle = rgb(M.PAL.stomach.fold, 0.7); ctx.lineWidth = Math.max(1, r * R * 0.12);
-        for (var k = 0; k < 8; k++) { var a = k * 0.785 + st.torque; ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * R * 0.9, y - Math.cos(a) * r * R * 0.9); ctx.lineTo(x + Math.sin(a) * r * R * 1.9, y - Math.cos(a) * r * R * 1.9); ctx.stroke(); }
+        for (var k = 0; k < 8; k++) { var a = k * 0.785 + M.twist(st); ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * R * 0.9, y - Math.cos(a) * r * R * 0.9); ctx.lineTo(x + Math.sin(a) * r * R * 1.9, y - Math.cos(a) * r * R * 1.9); ctx.stroke(); }
         ctx.restore();
       }
       // Major papilla on the medial wall of D2.
@@ -222,7 +222,7 @@
       var ao = M.project(st, 91.2, 3, 0.35);
       if (ao && ao.onScreen && ao.z < 8) {
         var ap = toPx(ao, cx, cy, R), aw = Math.max(2, M.ringRadius(st, ao.z, 91.2) * R * 0.12);
-        ctx.save(); ctx.translate(ap.x, ap.y); ctx.rotate(0.6 + st.torque);
+        ctx.save(); ctx.translate(ap.x, ap.y); ctx.rotate(0.6 + M.twist(st));
         ctx.strokeStyle = "rgba(70,20,20,0.85)"; ctx.lineWidth = Math.max(1, aw * 0.35); ctx.beginPath(); ctx.arc(0, 0, aw, 0.4, 2.7); ctx.stroke();
         ctx.strokeStyle = "rgba(255,220,210,0.5)"; ctx.lineWidth = Math.max(0.8, aw * 0.18); ctx.beginPath(); ctx.arc(0, -aw * 0.15, aw * 1.2, 0.5, 2.6); ctx.stroke();
         ctx.restore();
@@ -263,14 +263,163 @@
     }
   }
 
+  /* ---------- lesion decals (lazy PNG patches over real video frames) ---------- */
+  var decals = null, decalsLoading = false, decalCache = {};
+  function assetVer() { return (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || ""; }
+  function loadDecals() {
+    if (decals || decalsLoading || typeof G.fetch !== "function") return;
+    decalsLoading = true;
+    var v = assetVer();
+    G.fetch("/assets/endolab/decals.json" + (v ? "?v=" + v : ""))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && typeof d === "object") decals = d; }, function () {})
+      .then(function () { decalsLoading = false; });
+  }
+  function decalEntry(file) {
+    if (!file) return null;
+    var e = decalCache[file];
+    if (!e) {
+      if (typeof G.Image !== "function") return null;
+      var im = new G.Image(), v = assetVer();
+      im.decoding = "async";
+      im.src = "/assets/endolab/" + file + (v ? "?v=" + v : "");
+      e = decalCache[file] = { im: im, mean: null, srcData: null, tintCv: null, tintCtx: null, tintData: null, lastKey: "", prepFailed: false };
+    }
+    return e.im && e.im.complete && e.im.naturalWidth ? e : null;
+  }
+  function selectDecal(st, f) {
+    if (!decals) { loadDecals(); return null; }
+    var list, i, pool, pick;
+    if (f.kind === "polyp") {
+      list = decals.polyp;
+      if (!list || !list.length) return null;
+      pool = [];
+      for (i = 0; i < list.length; i++) if (list[i].paris === f.cls) pool.push(list[i]);
+      if (!pool.length) return null;
+      pick = pool[0];
+      if (pool.length > 1) {
+        var bestD = 1e9, sz = f.sizeMm || 8;
+        for (i = 0; i < pool.length; i++) {
+          var d = Math.abs((pool[i].sizeMm || 8) - sz);
+          if (d < bestD) { bestD = d; pick = pool[i]; }
+        }
+      }
+      return pick;
+    }
+    if (f.kind === "esoph") {
+      list = decals[(f.cls === "C" || f.cls === "D") ? "la-cd" : "la-ab"];
+      if (!list || !list.length) return null;
+      pool = [];
+      for (i = 0; i < list.length; i++) if (list[i].grade === f.cls) pool.push(list[i]);
+      if (!pool.length) pool = list;
+      return pool[Math.floor(hash((st.seed || 1) * 7 + (f.clock || 0) * 3 + (f.at || 0)) * pool.length) % pool.length];
+    }
+    if (f.kind === "ulcer") {
+      list = decals.ulcer;
+      if (!list || !list.length) return null;
+      return list[Math.floor(hash((st.seed || 1) * 11 + (f.at || 0)) * list.length) % list.length];
+    }
+    return null;
+  }
+  function pickDecal(st, f) {
+    var meta = selectDecal(st, f);
+    return meta ? decalEntry(meta.file) : null;
+  }
+  function prepDecal(e) {
+    if (e.srcData) return true;
+    if (e.prepFailed || !G.document || !G.document.createElement) return false;
+    var im = e.im, pw = im.naturalWidth || im.width, ph = im.naturalHeight || im.height;
+    if (!pw || !ph) return false;
+    try {
+      var sc = G.document.createElement("canvas"); sc.width = pw; sc.height = ph;
+      var sctx = sc.getContext && sc.getContext("2d");
+      if (!sctx) { e.prepFailed = true; return false; }
+      sctx.drawImage(im, 0, 0, pw, ph);
+      var sd = sctx.getImageData(0, 0, pw, ph);
+      var d = sd.data, sr = 0, sg = 0, sb = 0, cnt = 0;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] >= 64) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++; }
+      e.srcData = sd;
+      e.mean = cnt ? [sr / cnt, sg / cnt, sb / cnt] : [190, 120, 110];
+      e.tintCv = G.document.createElement("canvas"); e.tintCv.width = pw; e.tintCv.height = ph;
+      e.tintCtx = e.tintCv.getContext("2d");
+      e.tintData = e.tintCtx ? e.tintCtx.createImageData(pw, ph) : null;
+      return !!e.tintData;
+    } catch (err) { e.prepFailed = true; return false; }
+  }
+  function sampleSpot(ctx, qx, qy, size, cx, cy, R) {
+    if (typeof ctx.getImageData !== "function" || !ctx.canvas) return null;
+    var W = ctx.canvas.width, H = ctx.canvas.height;
+    if (!W || !H) return null;
+    var sr = Math.max(10, Math.min(40, Math.round(size * 1.15)));
+    var x0 = Math.max(0, Math.floor(qx - sr)), y0 = Math.max(0, Math.floor(qy - sr));
+    var x1 = Math.min(W, Math.ceil(qx + sr)), y1 = Math.min(H, Math.ceil(qy + sr));
+    var sw = x1 - x0, sh = y1 - y0;
+    if (sw < 2 || sh < 2) return null;
+    var imgd = null;
+    try { imgd = ctx.getImageData(x0, y0, sw, sh); } catch (err) { return null; }
+    if (!imgd || !imgd.data || !imgd.data.length) return null;
+    var data = imgd.data, r2 = (R * 0.92) * (R * 0.92), tr = 0, tg = 0, tb = 0, n = 0;
+    for (var py = 0; py < sh; py += 2) {
+      var wy = y0 + py - cy;
+      for (var px = 0; px < sw; px += 2) {
+        var wx = x0 + px - cx;
+        if (wx * wx + wy * wy > r2) continue;
+        var o = (py * sw + px) * 4, r = data[o], g = data[o + 1], b = data[o + 2];
+        if (data[o + 3] < 128 || r + g + b < 36) continue;
+        tr += r; tg += g; tb += b; n++;
+      }
+    }
+    return n >= 8 ? [tr / n, tg / n, tb / n] : null;
+  }
+  function clampGain(v) { return v < 0.75 ? 0.75 : (v > 1.25 ? 1.25 : v); }
+  function tintPatch(e, fm) {
+    if (!prepDecal(e)) return e.im;
+    var gr = Math.round(clampGain(fm[0] / Math.max(16, e.mean[0])) * 40) / 40;
+    var gg = Math.round(clampGain(fm[1] / Math.max(16, e.mean[1])) * 40) / 40;
+    var gb = Math.round(clampGain(fm[2] / Math.max(16, e.mean[2])) * 40) / 40;
+    var key = gr + "," + gg + "," + gb;
+    if (e.lastKey !== key) {
+      e.lastKey = key;
+      var src = e.srcData.data, dst = e.tintData.data;
+      for (var i = 0; i < src.length; i += 4) {
+        var a = src[i + 3];
+        if (!a) { dst[i] = dst[i + 1] = dst[i + 2] = dst[i + 3] = 0; continue; }
+        var r = src[i] * gr, g = src[i + 1] * gg, b = src[i + 2] * gb;
+        dst[i] = r > 255 ? 255 : r | 0; dst[i + 1] = g > 255 ? 255 : g | 0; dst[i + 2] = b > 255 ? 255 : b | 0; dst[i + 3] = a;
+      }
+      e.tintCtx.putImageData(e.tintData, 0, 0);
+    }
+    return e.tintCv;
+  }
+  function drawDecal(ctx, e, f, q, size, ang, cx, cy, R) {
+    var im = e.im, pw = im.naturalWidth || im.width || 256, ph = im.naturalHeight || im.height || 256;
+    var fm = sampleSpot(ctx, q.x, q.y, size, cx, cy, R);
+    var src = fm ? tintPatch(e, fm) : im;
+    var sc = (size * 2.5) / Math.min(pw, ph), dw = pw * sc, dh = ph * sc;
+    var oy = (f.cls === "Ip" || f.cls === "Isp") ? size * 0.15 : 0;
+    ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
+    ctx.drawImage(src, -dw / 2, -dh / 2 + oy, dw, dh);
+  }
+
   /* ---------- findings ---------- */
-  function drawFindings(ctx, st, cx, cy, R, now, force) {
+  function drawFindings(ctx, st, cx, cy, R, now, force, real) {
+    if (real && st.routeId === "ogd") return;   // a real OGD view carries its own lesion clip; drawn ones looked pasted
     for (var i = st.findings.length - 1; i >= 0; i--) {
       var f = st.findings[i];
       if (!force && !M.findingVisible(st, f)) {
         // A lesion not "in view" for marking is still drawn faintly at a distance so the eye can catch it, unless hidden.
         if (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9 || st.retro) continue;
         if (f.kind === "esoph" && (38.9 - st.s > 7 || 38.9 - st.s < 0.4)) continue;
+      }
+      var decal = real ? pickDecal(st, f) : null;
+      if (decal) {
+        var pe = M.project(st, f.at, f.clock, f.kind === "esoph" ? 1 : 0.96); if (!pe || !pe.onScreen) continue;
+        var se = M.findingRadius(st, f, pe) * R, qe = toPx(pe, cx, cy, R);
+        var ce = M.ringCentre(st, pe.z), ae = Math.atan2(pe.y - ce.y, pe.x - ce.x);
+        var dimE = f.kind === "esoph" ? 0 : M.obscured(st, f.at);
+        var al = f.kind === "esoph" ? Math.max(0.3, light(pe.z) * 1.2) : Math.max(0.15, light(pe.z) * 1.15 * (1 - dimE * 0.7));
+        ctx.save(); ctx.globalAlpha = al; drawDecal(ctx, decal, f, qe, se, ae, cx, cy, R); ctx.restore();
+        continue;
       }
       if (f.kind === "esoph") { ctx.save(); ctx.globalAlpha = Math.max(0.3, light(38.9 - st.s) * 1.2); drawEsoph(ctx, st, f, cx, cy, R); ctx.restore(); continue; }
       var p = M.project(st, f.at, f.clock, 0.96); if (!p || !p.onScreen) continue;
@@ -416,7 +565,7 @@
     var g = ctx.createRadialGradient(cx, cy + R * 0.2, R * 0.05, cx, cy, R * 1.1);
     g.addColorStop(0, rgb(mix(pal.base, [255, 220, 200], 0.15))); g.addColorStop(0.7, rgb(pal.base)); g.addColorStop(1, rgb(pal.deep));
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(st.torque);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(M.twist(st));
     ctx.lineCap = "round";
     for (var k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(-R * 0.9 + k * R * 0.28, R * 0.95); ctx.quadraticCurveTo(-R * 0.6 + k * R * 0.2, R * 0.3, -R * 0.2 + k * R * 0.07, -R * 0.05); ctx.strokeStyle = rgb(pal.fold, 0.6); ctx.lineWidth = R * 0.05; ctx.stroke(); }
     // Cardia hugging the shaft.
@@ -435,17 +584,31 @@
   /* Saliva on the oesophageal wall: frothy clusters of small bubbles fixed to the wall (so they come towards you as
      you advance), mostly on the dependent side. Each bubble is clear with a thin bright rim, a sharp glint towards the
      light and a faint shadow on the far side. */
-  var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
+  /* Bubbles drift slowly on the wet wall and pop: each lasts a while of its own, and suction near the tip pops the
+     cluster's bubbles one by one (the model's st.bubbles amount); a popping bubble flashes as a widening ring. */
   function drawSaliva(ctx, st, cx, cy, R) {
-    for (var c = 0; c < SALIVA.length; c++) {
-      var cl = SALIVA[c], z = cl.at - st.s; if (z < 0.4 || z > 9) continue;
+    // Seen through a fogged or smeared lens the bubbles blur away with the wall behind them.
+    var fogged = st.lens ? Math.min(1, Math.max(st.lens.fog * 1.5, st.lens.smear * 0.6, st.lens.wet * 0.7)) : 0; if (fogged > 0.98) return;
+    var SAL = M.SALIVA, t = st.t || 0;
+    for (var c = 0; c < SAL.length; c++) {
+      var cl = SAL[c], z = cl.at - st.s, amt = st.bubbles ? st.bubbles[c] : 0; if (z < 0.4 || z > 9 || amt <= 0) continue;
       var p = M.project(st, cl.at, cl.clock, 0.97); if (!p || !p.onScreen) continue;
-      var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4));
+      var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4)) * (1 - fogged);
       var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
       ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2); ctx.globalAlpha = fade;
+      var keep = cl.n * amt;
       for (var i = 0; i < cl.n; i++) {
         var hx = (hash(c * 31 + i * 7.3) - 0.5) * unit * 7, hy = (hash(c * 17 + i * 3.9) - 0.5) * unit * 2.6;
+        hx += unit * 0.8 * Math.sin(t * 0.021 + i * 1.7); hy += unit * 0.5 * Math.sin(t * 0.03 + i) + unit * Math.min(1.2, t * 0.0015);
         var br = unit * (0.35 + Math.pow(hash(c * 5 + i * 11.1), 2) * 1.1);
+        var tp = 60 + hash(c * 13 + i * 5.1) * 700, pop = (t - tp) / 1.2;   // its own pop time, in sim seconds
+        if (i >= keep) pop = Math.max(pop, 1 - (i - keep));                    // suction takes the last ones first
+        if (pop >= 1) continue;
+        if (pop > 0) {
+          ctx.strokeStyle = "rgba(255,250,250," + (0.6 * (1 - pop)) + ")"; ctx.lineWidth = Math.max(0.5, br * 0.1);
+          ctx.beginPath(); ctx.arc(hx, hy, br * (1 + pop * 0.9), 0, Math.PI * 2); ctx.stroke();
+          continue;
+        }
         ctx.fillStyle = "rgba(255,240,240,0.10)"; ctx.beginPath(); ctx.arc(hx, hy, br, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "rgba(255,250,250,0.55)"; ctx.lineWidth = Math.max(0.6, br * 0.14); ctx.stroke();
         ctx.strokeStyle = "rgba(90,20,25,0.25)"; ctx.lineWidth = Math.max(0.5, br * 0.12);
@@ -455,7 +618,50 @@
       ctx.restore();
     }
   }
-  function drawOverlays(ctx, st, cx, cy, R, now, soft) {
+  /* Foam in the full 2D view (the 3D view draws it as part of the wall): white froth speckled over each patch. */
+  function drawFoam(ctx, st, cx, cy, R) {
+    if (!st.froth) return;
+    ctx.save();
+    for (var k = 0; k < M.FOAM.length; k++) {
+      var fp = M.FOAM[k], a = st.froth[k]; if (a < 0.02 || fp.at - st.s < 0.5 || fp.at - st.s > 8) continue;
+      for (var i = 0; i < 60 * a; i++) {
+        var ps = M.project(st, fp.at + (hash(k * 7 + i * 1.3) - 0.5) * 2 * fp.hl, fp.clock + (hash(k * 3 + i * 2.7) - 0.5) * 2 * fp.hw, 0.99);
+        if (!ps || !ps.onScreen) continue;
+        var q = toPx(ps, cx, cy, R), br = Math.max(0.8, ps.r * R * 0.025 * (0.5 + hash(i + k)));
+        ctx.fillStyle = "rgba(245,238,236," + (0.55 * light(ps.z) + 0.2) + ")"; ctx.beginPath(); ctx.arc(q.x, q.y, br, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  /* The lens without the 3D camera pass (which does it properly): fog and smear as milky veils, the wet film, and the
+     drop's rim. In the full 2D view (refract true) the drop also shows a magnified piece of the picture behind it. */
+  function drawLens(ctx, st, cx, cy, R, refract) {
+    var L = st.lens; if (!L) return;
+    ctx.save();
+    if (L.fog > 0.01) { ctx.fillStyle = "rgba(236,214,206," + (0.55 * Math.min(1, L.fog * 1.3)) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    if (L.wet > 0.01) { ctx.fillStyle = "rgba(255,240,236," + (0.1 * L.wet) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    if (L.smear > 0.02) for (var k = 0; k < 3; k++) {
+      var sx = cx + (hash(L.smearSeed * 3 + k) - 0.5) * R * 1.2, sy = cy + (hash(L.smearSeed * 5 + k) - 0.5) * R * 1.2, sr = R * (0.3 + 0.25 * hash(L.smearSeed + k * 7));
+      var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, "rgba(240,226,220," + (0.4 * L.smear) + ")"); g.addColorStop(1, "rgba(240,226,220,0)");
+      ctx.fillStyle = g; ctx.fillRect(sx - sr, sy - sr, 2 * sr, 2 * sr);
+    }
+    var d = L.drop;
+    if (d && d.a > 0.02) {
+      var dx = cx + d.x * R, dy = cy + d.y * R, dr = d.r * R;
+      ctx.globalAlpha = d.a;
+      if (refract && ctx.drawImage) {
+        ctx.save(); ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.clip();
+        try { ctx.drawImage(ctx.canvas, dx - dr * 0.55, dy - dr * 0.55, dr * 1.1, dr * 1.1, dx - dr, dy - dr, dr * 2, dr * 2); } catch (e) {}
+        ctx.restore();
+      }
+      ctx.lineWidth = Math.max(1, dr * 0.12);
+      ctx.strokeStyle = "rgba(60,10,10,0.35)"; ctx.beginPath(); ctx.arc(dx, dy, dr * 0.95, 0.3, 2.8); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,250,245,0.6)"; ctx.beginPath(); ctx.arc(dx, dy, dr * 0.85, 3.6, 4.9); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens, real) {
     if (st.washing > 0) {
       var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
       ctx.save(); ctx.strokeStyle = "rgba(235,245,255," + (0.45 * a) + ")"; ctx.lineCap = "round";
@@ -468,8 +674,10 @@
       g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
-    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18) drawSaliva(ctx, st, cx, cy, R);
+    if (st.routeId === "ogd" && st.s < 41 && st.s > 18 && !(st.contact > 0.5) && !real) drawSaliva(ctx, st, cx, cy, R);   // a real frame has its own saliva
+    if (lens) drawLens(ctx, st, cx, cy, R, lens === "full");
     // Vignette and the round endoscope frame.
+    if (real) return;   // a real video frame carries its own vignette
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
     var vig = G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() && soft ? 0.18 : 0.55;   // a real scope's frame is barely vignetted
     v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0," + vig + ")");
@@ -477,50 +685,49 @@
   }
 
   /* ---------- public ---------- */
+  // The view's outline: a real video processor shows an octagon (a square with cut corners), the plain look a circle.
+  function viewPath(ctx, cx, cy, R) {
+    if (!(G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn())) { ctx.arc(cx, cy, R, 0, Math.PI * 2); return; }
+    var a = R, b = R * 0.6, P = [[a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a], [a, -b]];
+    ctx.moveTo(cx + P[0][0], cy + P[0][1]);
+    for (var i = 1; i < 8; i++) ctx.lineTo(cx + P[i][0], cy + P[i][1]);
+    ctx.closePath();
+  }
   function draw(ctx, st, opts) {
     opts = opts || {};
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.save();
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
     if (st.retro) drawRetro(ctx, st, cx, cy, R);
     else {
-      drawTunnel(ctx, st, cx, cy, R, now);
-      drawLandmarks(ctx, st, cx, cy, R, now);
-      drawResidue(ctx, st, cx, cy, R);
-      drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
+      // opts.base paints a real video frame in place of the drawn tunnel (the frame has its own foam and residue).
+      var real = !!(opts.base && opts.base(ctx, cx, cy, R));
+      if (!real) {
+        drawTunnel(ctx, st, cx, cy, R, now);
+        drawLandmarks(ctx, st, cx, cy, R, now);
+        drawFoam(ctx, st, cx, cy, R);
+        drawResidue(ctx, st, cx, cy, R);
+      }
+      drawFindings(ctx, st, cx, cy, R, now, !!opts.force, real);
     }
-    drawOverlays(ctx, st, cx, cy, R, now);
+    drawOverlays(ctx, st, cx, cy, R, now, false, "full", real);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }
-  /* The layer drawn over the 3D view on a transparent canvas: active bleeding, the wash jet, bubbles, a light red-out
-     wash, the vignette and the marks. The wall itself, lesions included, comes from ENDOLAB_GL. */
+  /* The layer drawn over the 3D view on a transparent canvas: the wash jet, bubbles, a light red-out wash, the
+     vignette and the marks. The wall itself, lesions and active bleeding included, comes from ENDOLAB_GL. */
   function drawOverlay(ctx, st, opts) {
     opts = opts || {};
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.clearRect(0, 0, W, H);
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-    if (!st.retro) {
-      for (var i = 0; i < st.findings.length; i++) {
-        var f = st.findings[i];
-        if (f.kind !== "ulcer" || (f.cls !== "Ia" && f.cls !== "Ib")) continue;
-        if (!opts.force && !M.findingVisible(st, f) && (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9)) continue;
-        var p = M.project(st, f.at, f.clock, 0.96); if (!p || !p.onScreen) continue;
-        var size = M.findingRadius(st, f, p) * R, q = toPx(p, cx, cy, R);
-        var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
-        ctx.save(); ctx.globalAlpha = Math.max(0.3, Math.min(1, light(p.z) * 1.3));
-        ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
-        drawBleed(ctx, f, size, now);
-        ctx.restore();
-      }
-    }
-    drawOverlays(ctx, st, cx, cy, R, now, true);
+    ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
+    drawOverlays(ctx, st, cx, cy, R, now, true, opts.lens ? "veil" : null);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
-    // Black outside the round view, as on the endoscopy screen.
-    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, R, 0, Math.PI * 2, true); ctx.fill();
+    // Black outside the view, as on the endoscopy screen.
+    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.rect(0, 0, W, H); viewPath(ctx, cx, cy, R); ctx.fill("evenodd");
   }
   function drawMarks(ctx, st, ids, cx, cy, R) {
     for (var i = 0; i < st.findings.length; i++) {
@@ -536,17 +743,17 @@
     var st = M.newState(caseId, q.seed || 1);
     var at = q.kind === "polyp" ? 44 : (q.kind === "esoph" ? M.esophAt(q.cls) : 58.5);
     st.findings = [{ id: "q", kind: q.kind, scheme: q.scheme, cls: q.cls, at: at, clock: q.kind === "esoph" ? q.clock : 6, sizeMm: q.kind === "polyp" ? Math.max(9, q.sizeMm) : q.sizeMm, hidden: false }];
-    st.s = q.kind === "esoph" ? at - 2.1 : at - (q.kind === "polyp" ? 1.25 : 1.5);
+    st.s = q.kind === "esoph" ? at - 1.5 : at - (q.kind === "polyp" ? 1.25 : 1.5);
     st.reached = false; st.bloodLake = q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib") ? 0.5 : 0;
     if (st.bbps) { st.bbps = { right: 3, transverse: 3, left: 3 }; st.residue = { right: 0, transverse: 0, left: 0 }; }
-    st.clean.oesophagus = 1;
+    st.clean.oesophagus = 1; st.lens = null; st.froth = null; st.bubbles = null;   // a still is a clean photo
     var b = M.bendAt(M.ROUTES[st.routeId], st.s + 3);
     st.tipX = b.x; st.tipY = b.y + (q.kind === "esoph" ? 0 : 0.3);   // lumen centred, tip angled a little down at the lesion
     return st;
   }
   function drawDrill(ctx, q, opts) { var st = drillState(q); draw(ctx, st, { now: (opts && opts.now) || 0, force: true }); return st; }
 
-  var API = { draw: draw, drawOverlay: drawOverlay, drawDrill: drawDrill, drillState: drillState, _light: light };
+  var API = { draw: draw, drawOverlay: drawOverlay, drawDrill: drawDrill, drillState: drillState, useDecals: function (d) { decals = d; decalCache = {}; }, _light: light };
   G.ENDOLAB_RENDER = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
