@@ -717,3 +717,46 @@ test("v17 gates: fixture_prospero_source, search export raw integrity (truncated
   ], 32);
   assert.equal(deepThesis.length, 0);
 });
+
+test("v18 gates: prospero_upload_only_unverified, prospective_claim_unverified, honest unverified fallback, and strict truncated ratio regardless of samplingRule", () => {
+  const uploadOnlyProsp = {
+    prosperoId: "CRD42025614892",
+    verified: true,
+    verificationMethod: "upload_only",
+    registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
+    registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
+    registeredAuthors: "Dr. Ananya Subramanian",
+    registeredDate: "2025-10-14",
+    source: "User-Uploaded NIHR PROSPERO Registration Record PDF",
+    capturedResponseFile: "sr-prospero-registration-record.pdf",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "abcdef0123456789abcdef01"
+  };
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", uploadOnlyProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian").some((e) => e.code === "prospero_upload_only_unverified"));
+
+  const honestUnvProsp = {
+    prosperoId: "CRD42025614892",
+    verified: false,
+    verificationStatus: "not independently verified",
+    registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
+    registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
+    registeredAuthors: "Dr. Ananya Subramanian",
+    registeredDate: "2025-10-14",
+    source: "NIHR PROSPERO Live HTTP Lookup (crd.york.ac.uk)",
+    capturedResponseFile: "sr-prospero-live-check.html",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "abcdef0123456789abcdef01"
+  };
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Prospectively registered on PROSPERO CRD42025614892.").some((e) => e.code === "prospective_claim_unverified"));
+  assert.equal(gates.checkProsperoVerificationLog("CRD42025614892", honestUnvProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian", "Registered protocol identifier submitted by authors (CRD42025614892); independent automated registry verification unavailable.").length, 0);
+
+  const sampledTruncExp = [{
+    database: "Crossref",
+    fileName: "cr.csv",
+    fileSha256: "a",
+    totalHits: 846408,
+    samplingRule: "Top 25 relevance-ranked journal articles",
+    records: Array.from({ length: 25 }, (_, i) => ({ record_id: `CR-${i + 1}`, doi: `10.1000/r${i + 1}`, title: `BCG study ${i + 1}` }))
+  }];
+  assert.ok(gates.checkSearchExportIntegrity(sampledTruncExp, null).some((e) => e.code === "truncated_search_export"));
+});

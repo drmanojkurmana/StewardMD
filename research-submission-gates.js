@@ -463,7 +463,7 @@
           issues = issues.concat(checkIdentifierVerificationLog(o.datasetStats.trials, o.identifierVerificationLog, o.datasetHash || man.datasetHash || ""));
         }
         if (o.requireProsperoVerification || o.prosperoId || o.prosperoVerificationLog !== undefined) {
-          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText));
+          issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText, fullText));
         }
         if (o.requireSearchExportIntegrity || (Array.isArray(o.searchExports) && o.searchExports.length)) {
           issues = issues.concat(checkSearchExportIntegrity(o.searchExports, o.identifierVerificationLog, {
@@ -1032,7 +1032,7 @@
     return issues;
   }
 
-  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle, expectedAuthors) {
+  function checkProsperoVerificationLog(prosperoId, prosperoLog, expectedTitle, expectedAuthors, manuscriptFullText) {
     var issues = [];
     var idTrim = String(prosperoId || "").trim();
     if (!idTrim) {
@@ -1052,7 +1052,18 @@
       });
       return issues;
     }
-    if (String(prosperoLog.prosperoId || "").trim() !== idTrim || prosperoLog.verified !== true) {
+    var srcStr = String(prosperoLog.source || "");
+    var isUploadOnly = String(prosperoLog.verificationMethod || "").toLowerCase() === "upload_only" || /user[- ]uploaded|uploaded\b/i.test(srcStr);
+    var isHonestUnverified = prosperoLog.verified === false && /not independently verified/i.test(String(prosperoLog.verificationStatus || ""));
+    if (prosperoLog.verified === true && isUploadOnly) {
+      issues.push({
+        severity: "P0",
+        code: "prospero_upload_only_unverified",
+        prosperoId: idTrim,
+        source: srcStr,
+        message: "Uploaded PROSPERO PDF alone cannot set verified=true for " + idTrim + "; cross-check live crd.york.ac.uk or mark verificationStatus='not independently verified' without claiming prospective registration."
+      });
+    } else if (String(prosperoLog.prosperoId || "").trim() !== idTrim || (prosperoLog.verified !== true && !isHonestUnverified)) {
       issues.push({
         severity: "P0",
         code: "unverified_prospero",
@@ -1060,7 +1071,15 @@
         message: "PROSPERO verification log does not confirm verified registration for " + idTrim + "."
       });
     }
-    if (/fixture|test|demo|mock|stub|synthetic/i.test(String(prosperoLog.source || ""))) {
+    if (prosperoLog.verified !== true && manuscriptFullText && /\bprospectively\b|\bprospective\s+(?:PROSPERO\s+)?regist/i.test(String(manuscriptFullText))) {
+      issues.push({
+        severity: "P0",
+        code: "prospective_claim_unverified",
+        prosperoId: idTrim,
+        message: "Manuscript claims prospective PROSPERO registration while " + idTrim + " is not independently verified by the live NIHR PROSPERO registry; remove 'prospectively' or supply a verified registry record."
+      });
+    }
+    if (/fixture|test|demo|mock|stub|synthetic/i.test(srcStr)) {
       issues.push({
         severity: "P0",
         code: "fixture_prospero_source",
@@ -1180,14 +1199,15 @@
       var reportedCrossref = false;
       var reportedUnverified = false;
       var reportedPeerReview = false;
-      if (ex.totalHits != null && isFinite(Number(ex.totalHits)) && Number(ex.totalHits) > recs.length && !String(ex.samplingRule || "").trim()) {
+      if (ex.totalHits != null && isFinite(Number(ex.totalHits)) && Number(ex.totalHits) > 0 && (recs.length / Number(ex.totalHits)) < 0.95) {
         issues.push({
           severity: "P0",
           code: "truncated_search_export",
           database: dbName,
           totalHits: Number(ex.totalHits),
           retrievedCount: recs.length,
-          message: "Database " + dbName + " reported " + Number(ex.totalHits) + " total hits, but only " + recs.length + " records were retrieved without a documented filter or deterministic samplingRule."
+          coverageRatio: Number((recs.length / Number(ex.totalHits)).toFixed(4)),
+          message: "Database " + dbName + " retrieved only " + recs.length + " of " + Number(ex.totalHits) + " total hits (" + (100 * recs.length / Number(ex.totalHits)).toFixed(2) + "%); exhaustive retrieval (>= 95% of matching hits) is required regardless of sampling rules."
         });
       }
       if (ex.searchThroughDate && ex.executedAt) {
@@ -1212,7 +1232,7 @@
         if (ridMatch) {
           seqNums.push(Number(ridMatch[1]));
         }
-        if (!reportedPeerReview && /\bfaculty opinions\b|\bpeer review\b|\bdecision letter\b|\bauthor response\b|\breferee report\b/i.test(String(row.title || ""))) {
+        if (!reportedPeerReview && /\bnews in brief\b|\bmedical news\b|\bnews:\b|\bfaculty opinions\b|\bpeer review\b|\bdecision letter\b|\bauthor response\b|\breferee report\b/i.test(String(row.title || ""))) {
           reportedPeerReview = true;
           issues.push({
             severity: "P0",
