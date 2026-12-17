@@ -498,6 +498,11 @@
           if (aVal && !assumed) assumed = aVal;
           continue;
         }
+        if (/^\**From MaiK's own knowledge\b.*:\**$/.test(tr)) {   // offline part the Knowledge Base does not cover: its own sheet, label kept
+          if (cur) sections.push(cur);
+          cur = { kind: "other", title: "From MaiK's own knowledge", lines: ["Not in the StewardMD Knowledge Base.", ""] };
+          continue;
+        }
         var hm = ln.match(/^\s*#{1,6}\s+(.+?)\s*$/);
         if (hm) {
           if (cur) sections.push(cur);
@@ -517,13 +522,18 @@
       var bodyMd = sec.lines.join("\n").trim();
       if (!bodyMd) continue;
       if (sec.kind === "danger" && isBlankOrNoneDanger(bodyMd)) continue;
-      if (sec.kind === "danger" || sec.kind === "answer" || sec.kind === "check" || sec.kind === "steps" || sec.kind === "donot") {
-        hasClinical = true;
-      }
+      hasClinical = true;   // every heading is a sheet (owner 2026-12-17: "any answer should be like this")
       cleanSections.push({ kind: sec.kind, title: sec.title, md: bodyMd });
     }
 
     var introMd = introLines.join("\n").trim();
+    // Points before the first heading get a sheet too; the opening paragraph stays above it. Small talk and short answers stay plain.
+    var open = /^([^\n]+)\n+([\s\S]+)$/.exec(introMd), listFirst = /^\s*(?:[-*\u2022]|\d+[.)])\s/.test(introMd), rest = listFirst ? introMd : open ? open[2] : "";
+    if ((rest.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+\S/gm) || []).length >= 2) {
+      cleanSections.unshift({ kind: "other", title: "Key points", md: rest.trim() });
+      introMd = listFirst ? "" : open[1];
+      hasClinical = true;
+    }
     return {
       hasStructure: hasClinical || !!assumed,
       hasClinicalSections: hasClinical,

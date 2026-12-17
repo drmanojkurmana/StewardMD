@@ -102,7 +102,7 @@ try {
   ok(await ev(`return window.ENDOREPORT.open();`) === false, "opening the clinical module does nothing while the flag is off");
   ok(await ev(`return [...document.scripts].some(function(s){return /endoreport-model\\.js/.test(s.src);});`) === false, "no module code is loaded while the flag is off");
   await ev(`window.ENDOLAB.open(); return 1;`);
-  ok(await waitFor(`document.querySelector('.edl-card')`, 20000), "Endoscopy Lab simulator hub opens");
+  ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "Endoscopy Lab simulator hub opens");
   ok(await ev(`return !document.querySelector('[data-act="clinical"]');`) === true, "the simulator hub shows no clinical entry while the flag is off");
   await ev(`window.ENDOLAB.close && window.ENDOLAB.close(); return 1;`);
 
@@ -250,7 +250,7 @@ try {
 
   /* ---- 10. the simulator still works with the flag on ---- */
   await ev(`window.ENDOLAB.open(); return 1;`);
-  ok(await waitFor(`document.querySelector('.edl-card:not([data-act="clinical"])')`, 20000), "the Endoscopy Lab simulator still opens with its own cases");
+  ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "the Endoscopy Lab simulator still opens with its own cases");
 
   /* ---- 11. capture device through the native component's JavaScript contract ----
      Harness only: a stand-in for Capacitor.Plugins.EndoCapture that sends JPEG frames of the synthetic tower, the

@@ -343,7 +343,11 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
     signingProvenance: { signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION", signerIdentity: "Dr. A <a@b.org>", sessionId: "s1" }
   });
   assert.equal(qaReady.qaSimulatedReadiness, true);
-  assert.equal(qaReady.displayLight, "GREEN (QA_SIMULATED)");
+  assert.equal(qaReady.submissionBlocked, true);
+  assert.equal(qaReady.previewAllowed, true);
+  assert.equal(qaReady.light, "RED");
+  assert.equal(qaReady.displayLight, "RED (QA_SIMULATED)");
+  assert.ok(qaReady.red.some((i) => i.code === "qa_simulated_signing_export_blocked"));
   assert.equal(qaReady.green.some((g) => /Real author identity/i.test(g)), false);
   assert.ok(qaReady.green.some((g) => /QA-SIMULATED/i.test(g)));
 
@@ -351,8 +355,21 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(ambCross.candidateRoutes.some((r) => r.routeKey === "cross_sectional"));
   assert.equal(ambCross.candidateRoutes.some((r) => r.routeKey === "thesis"), false);
 
+  const directCross = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cross_sectional" });
+  assert.equal(directCross.routeKey, "cross_sectional");
+  assert.equal(directCross.journalProfile.profileId, "bmj_open_cross_sectional");
+
   const thesisProf = phase1.loadJournalProfile("thesis");
-  assert.match(thesisProf.sourceUrl, /diss_guidelines/i);
+  assert.equal(thesisProf.sourceUrl, "https://www.rguhs.ac.in/");
+  assert.doesNotMatch(thesisProf.sourceCircularOrSection, /RGUHSB\/RRAC/);
+
+  const exOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "0000-0002-1825-0097");
+  assert.equal(exOrcid.ok, false);
+  assert.ok(exOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
+
+  const dupOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "", { authorOrcids: ["0000-0001-5109-3700", "0000-0001-5109-3700"] });
+  assert.equal(dupOrcid.ok, false);
+  assert.ok(dupOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
 
   const messySr = phase1.ingestMessySpreadsheet([
     ["Systematic Review Extraction Sheet"],
@@ -364,4 +381,126 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(messySr.cleanedCsv.includes("study_id,year,arm_event_tx,arm_n_tx,arm_event_ctrl,arm_n_ctrl,rob2_overall,extracted_date"));
   assert.ok(messySr.cleanedCsv.includes("S01,2020,14,100,28,100,Low,2026-05-04"));
   assert.ok(messySr.cleanupDiff.length >= 6);
+
+  // v32: case-control duplicate check must not false-collide distinct pairs sharing only case_age + case_sex
+  const ccMessy = phase1.ingestMessySpreadsheet([
+    ["Cardiology Matched Pairs"],
+    ["pair_id", "case_age", "ctrl_age", "case_sex", "ctrl_sex", "case_tfa_pct", "ctrl_tfa_pct"],
+    ["P1", "55", "54", "1", "1", "4.2", "2.1"],
+    ["P2", "55", "55", "1", "1", "3.8", "1.9"],
+    ["P1_DUP", "55", "54", "1", "1", "4.2", "2.1"]
+  ].map((r) => r.join(",")).join("\n"));
+  assert.equal(ccMessy.duplicatePatientRows.length, 1);
+  assert.equal(ccMessy.cleanedRowCount, 2);
+
+  // v33: guideline capture domain must match target journal profile domain
+  const bmjProf = phase1.loadJournalProfile("cross_sectional");
+  const badDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://journals.plos.org/plosone/s/submission-guidelines" });
+  assert.equal(badDom.ok, false);
+  assert.ok(badDom.issues.some((i) => i.code === "guideline_capture_domain_mismatch"));
+  const okDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://bmjopen.bmj.com/pages/authors/#research" });
+  assert.equal(okDom.ok, true);
+
+  // v34: checkGuidelineExcerptInCapture must mark 403/homepage UNVERIFIED (AMBER) and RED when strict/asserted verified
+  const blocked403 = phase1.checkGuidelineExcerptInCapture(bmjProf, {
+    captureStatus: "BLOCKED_BY_HTTP_403",
+    capturedPlainText: "403 Forbidden Cloudflare bot check"
+  });
+  assert.equal(blocked403.excerptVerified, false);
+  assert.equal(blocked403.limitsVerifiedStatus, "UNVERIFIED");
+  assert.equal(blocked403.limitsVerifiedDate, null);
+  assert.equal(blocked403.ok, true);
+  assert.ok(blocked403.warnings.some((w) => w.code === "guideline_limits_unverified_check_live"));
+
+  const strict403 = phase1.checkGuidelineExcerptInCapture(bmjProf, {
+    captureStatus: "BLOCKED_BY_HTTP_403",
+    capturedPlainText: "403 Forbidden",
+    strictRequireVerified: true
+  });
+  assert.equal(strict403.ok, false);
+  assert.ok(strict403.issues.some((i) => i.code === "guideline_excerpt_not_in_capture"));
+
+  // v35: checkJournalLimits with UNVERIFIED profile must return PASS_UNVERIFIED, never plain PASS
+  const unvProf = phase1.loadJournalProfile("cross_sectional");
+  unvProf.limitsVerifiedStatus = "UNVERIFIED";
+  unvProf.limitsVerifiedDate = null;
+  const unvLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, unvProf);
+  assert.equal(unvLim.withinLimitsStatus, "PASS_UNVERIFIED");
+  assert.equal(unvLim.withinLimitsVerified, false);
+  assert.ok(unvLim.withinLimitsQualifier && /UNVERIFIED/i.test(unvLim.withinLimitsQualifier));
+  assert.ok(unvLim.comparisons.every((c) => c.status === "PASS_UNVERIFIED"));
+  assert.ok(unvProf.excerptHashNote && /NOT live capture/i.test(unvProf.excerptHashNote));
+
+  // v36: checkGuidelineExcerptHashConsistency & verifyUserUploadedGuidelineCapture
+  const badHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: "Different text",
+    journalExcerptSha256: "deadbeef",
+    reportingExcerptText: "STROBE text",
+    reportingExcerptSha256: "abcd"
+  });
+  assert.equal(badHash.ok, false);
+  assert.ok(badHash.issues.some((i) => i.code === "guideline_excerpt_hash_mismatch"));
+
+  const okHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: unvProf.guidelineExcerpt,
+    journalExcerptSha256: unvProf.guidelineExcerptSha256,
+    reportingExcerptText: "STROBE Statement checklist items",
+    reportingExcerptSha256: "1234"
+  });
+  assert.equal(okHash.ok, true);
+
+  const userUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "rguhs-circular-2025.pdf",
+    fileSha256: "a".repeat(64),
+    extractedText: "Rajiv Gandhi University of Health Sciences dissertation guidelines: maximum 25000 words, abstract 500 words.",
+    realUserUpload: true,
+    provenance: { uploadedBy: "Dr. Meera Nair", sessionId: "sess_real_01", uploadedAt: "2026-12-17T09:59:00Z" },
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(userUp.ok, true);
+  assert.equal(userUp.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+  const verLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, userUp.profile);
+  assert.equal(verLim.withinLimitsStatus, "PASS");
+  assert.equal(verLim.withinLimitsVerified, true);
+
+  // v37: generated stub guideline upload must be rejected (UNVERIFIED + generated_guideline_stub_rejected)
+  const stubUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "pilot_1_rguhs_circular.pdf",
+    fileSha256: "b".repeat(64),
+    extractedText: "QA_GENERATED_GUIDELINE_FIXTURE RGUHS circular stub",
+    isQaGeneratedStub: true,
+    realUserUpload: false,
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(stubUp.ok, false);
+  assert.equal(stubUp.limitsVerifiedStatus, "UNVERIFIED");
+  assert.ok(stubUp.issues.some((i) => i.code === "generated_guideline_stub_rejected"));
+
+  // v37: derivePilotPersonaOutcome derives RED/wouldPay=false when fixture screening is active
+  const fixDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "sr", errorTriggered: false, guidanceUsed: null, completedAction: "selected_sr", timestamp: "2026-12-17T10:00:00Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "PROSPERO", messyInput: "none", errorTriggered: true, guidanceUsed: "unverified_prospero_id_in_manuscript", completedAction: "omitted_id", timestamp: "2026-12-17T10:01:00Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Screen", messyInput: "fixture", errorTriggered: false, guidanceUsed: null, completedAction: "reviewed_fixture", timestamp: "2026-12-17T10:02:00Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Ethics", messyInput: "waiver", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T10:03:00Z", viewportWidthPx: 390 },
+    { stepId: 5, promptShown: "Sign", messyInput: "sign", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T10:04:00Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { screeningDerivedMode: "fixture_or_unverified_screening" });
+  assert.equal(fixDerived.readiness, "RED");
+  assert.equal(fixDerived.submissionBlocked, true);
+  assert.equal(fixDerived.wouldPay, null);
+
+  // v38: boundPackage QA_SIMULATED forces RED + wouldPay=false even with explicit would_pay_prompt step
+  const qaBoundDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "thesis", errorTriggered: false, guidanceUsed: null, completedAction: "selected", timestamp: "2026-12-17T09:04:17Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "Ethics", messyInput: "iec", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T09:10:42Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Data", messyInput: "csv", errorTriggered: false, guidanceUsed: null, completedAction: "cleaned", timestamp: "2026-12-17T09:16:11Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Sign", messyInput: "qa_sim", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T09:22:38Z", viewportWidthPx: 390 },
+    { stepId: "would_pay_prompt", explicitWouldPayStep: true, wouldPayAnswer: true, promptShown: "Would you pay for this export?", messyInput: "yes_if_unlocked", errorTriggered: false, guidanceUsed: null, completedAction: "answered_would_pay", timestamp: "2026-12-17T09:26:14Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { boundPackage: { readiness: "RED", submissionBlocked: true, qaSimulatedReadiness: true, signingVerificationBasis: "QA_SIMULATED_AUTHENTICATED_SESSION" } });
+  assert.equal(qaBoundDerived.readiness, "RED");
+  assert.equal(qaBoundDerived.submissionBlocked, true);
+  assert.equal(qaBoundDerived.wouldPay, false);
 });

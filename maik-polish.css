@@ -19,6 +19,8 @@ html body #maikSheet.maik-polished .maik-disc{padding:9px 20px;background:var(--
 html body #maikSheet.maik-polished .maik-disc span{font-size:11px;line-height:1.45;font-weight:400;color:var(--mk-mut)}
 html body #maikSheet.maik-polished .maik-body{padding:22px 20px 64px;gap:18px;overscroll-behavior:contain}
 html body #maikSheet.maik-polished .maik-empty{padding:12px 0;justify-content:center}
+/* The welcome panel leaves with the first question; it used to stay as a blank screen above the chat (owner 2026-12-17). */
+html body #maikSheet .maik-empty:not(#_):has(~ .maik-b){display:none!important}
 html body #maikSheet.maik-polished .maik-hero{align-items:flex-start;margin-bottom:24px}
 html body #maikSheet.maik-polished .maik-hero-logo{padding:0}
 html body #maikSheet.maik-polished .maik-hero-logo img{width:142px;height:auto;max-width:100%}
@@ -211,12 +213,26 @@ html body #maikSheet.maik-polished :is(.maik-refine,.maik-b) > .maik-followups >
 html body #maikSheet.maik-polished .maik-refine:has([data-maik-inline]) > .maik-followups{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
 html body #maikSheet.maik-polished .maik-refine [data-maik-inline]{flex:1 1 100%}
 html body #maikSheet.maik-polished .maik-b > .maik-followups{margin-top:10px}
-/* 2. Prescription and Research: one row of two quiet outline pills. Send stays the only filled control. */
-html body #maikSheet.maik-polished .maik-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-html body #maikSheet.maik-polished .maik-next > .maik-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0;padding:7px 14px;border-radius:18px;font-size:14px;font-weight:600;line-height:20px;box-shadow:none}
-html body #maikSheet.maik-polished .maik-next > .maik-chip{background:transparent!important;border:1px solid var(--mk-ctl-bd)!important;color:var(--mk-ink)!important;font-weight:500!important}
-html body #maikSheet.maik-polished .maik-next > .maik-webchip svg{width:16px;height:16px}
-html body #maikSheet.maik-polished .maik-next > .maik-chip:active{transform:scale(.97)}
+/* 2. Reference, KB page, prescription, web research: one list, one icon column, hairlines between rows (owner 2026-12-17: "no alignment"). */
+html body #maikSheet.maik-polished .maik-next{display:flex;flex-direction:column;margin-top:16px;border-top:1px solid color-mix(in srgb,var(--mk-ink) 12%,transparent)}
+html body #maikSheet.maik-polished .maik-next > *{width:100%;max-width:none;margin:0!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--mk-ink) 12%,transparent)!important;border-radius:0!important;background:none!important;box-shadow:none!important;animation:none!important}
+html body #maikSheet.maik-polished .maik-next > button,html body #maikSheet.maik-polished .maik-next .maik-src > summary,html body #maikSheet.maik-polished .maik-next .maik-src-trigger{display:flex!important;align-items:center;gap:12px;width:100%;min-height:48px;margin:0;padding:8px 2px!important;border:0;background:none;box-sizing:border-box;list-style:none;text-align:left;font:500 15px/20px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0;color:var(--mk-ink)!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-next .maik-src > summary::-webkit-details-marker{display:none}
+html body #maikSheet.maik-polished .maik-next :is(button,summary) > :is(svg,.maik-rowic){flex:0 0 20px;width:20px;height:20px;margin:0;color:var(--mk-mut);font-size:17px;text-align:center}
+html body #maikSheet.maik-polished .maik-next .maik-kbmore-sub{display:block;margin:0;font:400 13px/18px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-next .maik-src-n{margin-left:auto;font-size:13px;font-weight:400;color:var(--mk-mut);font-variant-numeric:tabular-nums}
+html body #maikSheet.maik-polished .maik-next :is(.maik-src-chev,.maik-kbmore-go){display:none}
+html body #maikSheet.maik-polished .maik-next > button::after,html body #maikSheet.maik-polished .maik-next .maik-src > summary::after,html body #maikSheet.maik-polished .maik-next .maik-src-trigger::after{content:"";flex:0 0 7px;width:7px;height:7px;margin:0 4px 0 auto;border:solid var(--mk-mut);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .18s ease-out}
+html body #maikSheet.maik-polished .maik-next .maik-src > summary::before{content:none}
+html body #maikSheet.maik-polished .maik-next .maik-src > summary::after{margin-left:0}
+html body #maikSheet.maik-polished .maik-next .maik-src[open] > summary::after{transform:rotate(135deg)}
+html body #maikSheet.maik-polished .maik-next .maik-src > ol{margin:0!important;padding:0 2px 12px 50px!important;font-size:12.5px;line-height:1.45;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-next .maik-src > ol > li{margin:0 0 4px!important;padding:0!important;font-size:12.5px!important;line-height:1.45!important;color:var(--mk-mut)!important}
+html body #maikSheet.maik-polished .maik-next:not(#_) > button{color:var(--mk-ink)!important;opacity:1}
+html body #maikSheet.maik-polished .maik-next :is(button,summary):active{background:color-mix(in srgb,var(--mk-ink) 6%,transparent)!important}
+html body #maikSheet.maik-polished .maik-next :is(button,summary):focus-visible{outline:2px solid var(--mk-teal)!important;outline-offset:-2px}
+html body #maikSheet.maik-polished .maik-next:not(#_) > button:disabled{opacity:.5}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-next :is(button,summary)::after{transition:none}}
 /* 3. Actions: icons only, one row, no rule above. Copy, regenerate, edit, save on the left; helpful /
    not helpful on the right. 44px targets, 20px glyphs, the answer's muted ink; the first icon's
    glyph sits on the text's left edge. A confirmed action turns teal for a moment. */
@@ -282,3 +298,6 @@ html body #maikSheet.maik-polished .maik-tiernote{margin:0 0 8px;font:500 12px/1
 html body.dark #maikSheet.maik-polished .maik-tiernote,html body.v3-dark #maikSheet.maik-polished .maik-tiernote{color:#94a3b8}
 @media (max-width:350px){html body #maikSheet.maik-polished .maik-effort-opt{padding:0 9px;font-size:12px}html body #maikSheet.maik-polished .maik-effort-meta{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-effort-opt{transition:none}html body #maikSheet.maik-polished .maik-effort-opt:active:not(:disabled){transform:none}}
+/* Answers open in full (owner 2026-12-16): conversations saved before that still carry the old fold and its "Show more" button. */
+html body #maikSheet .maik-collapsed{max-height:none!important;overflow:visible!important}
+html body #maikSheet .maik-more{display:none}

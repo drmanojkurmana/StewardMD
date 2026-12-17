@@ -293,6 +293,42 @@
     return kept;
   }
 
+  /* A figure must be ABOUT the disease asked (owner 2026-12-17: "shown unrelated or not useful"). The word score alone let "treatment" and
+   * "clinical features" carry a vaping-injury chart under pneumonia and a diarrhoea table under leptospirosis. So the figure's own title names
+   * the disease (any of its names), a children's figure needs a child in the question, and a question with no known disease needs one of its
+   * own specific words in the title. Nothing fits = no strip. */
+  var COMMON = /^(?:what|when|which|does|with|from|that|this|have|about|explain|detail|details|show|give|should|acute|chronic|severe|mild|moderate|adult|adults|child|children|childhood|paediatric|pediatric|patient|patients|disease|diseases|disorder|disorders|syndrome|infection|infections|treat|treatment|management|manage|diagnosis|diagnostic|clinical|features|feature|signs|symptoms|causes|etiology|aetiology|criteria|approach|algorithm|classification|initial|first|line|drug|drugs|dose|doses|therapy|risk|factors|changes|levels|level|findings|pathway|pathways|types|type|stages|staging|grading|complications|monitoring|evaluation|assessment|steps|between|difference|normal|used|using|unspecified)$/;
+  var CHILD = /\b(?:child(?:ren|hood)?|p(?:a)?ediatric|infants?|neonat\w*|newborns?|toddlers?|adolescents?)\b/i;
+  function plain(s) { return String(s || "").toLowerCase().replace(/['\u2019]s?\b/g, "").replace(/aem/g, "em").replace(/oed/g, "ed").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function words(s) { return plain(s).split(" ").filter(function (w) { return w.length > 1 && !/^(?:of|in|the|and|or|to|for|with|by|an|is|as|on|at)$/.test(w); }); }
+  /** A test (item, bm, sim) -> is this figure about what was asked? .disease = the question, or the chat's topic, names a known disease. */
+  function aboutTest(query, topic, bmMin) {
+    var C = g().SMD_MAIK_CARDS, d = "", all = [];
+    try { d = (C && C.disease && (C.disease(query) || C.disease(topic))) || ""; if (d) all = C.aliases(d); } catch (e) { d = ""; }
+    function key(n) { var w = words(n), s = w.filter(function (x) { return !COMMON.test(x); }); return s.length ? s : w; }
+    function shares(a, b) { return a.some(function (x) { return x.length > 3 && b.indexOf(x) !== -1; }); }
+    // The disease itself, its full name when typed as letters ("dka"), and other names sharing a word with those; never a group name ("tropical medicine").
+    var base = d ? [d].concat(all.filter(function (n) { return n.split(" ").length > 1 && plain(n).split(" ").map(function (w) { return w.charAt(0); }).join("") === d; })) : [];
+    var core = []; base.forEach(function (n) { core = core.concat(key(n)); });
+    var names = base.concat(all.filter(function (n) { return shares(key(n), core); })).map(key);
+    var child = CHILD.test(query + " " + (topic || "") + " " + d);
+    var specific = words(query).filter(function (w) { return w.length > 3 && !COMMON.test(w); });
+    function test(it, bm, sim) {
+      var title = String(it.t || it.title || ""), t = " " + plain(title) + " ";
+      if (!child && CHILD.test(title)) return false;
+      if (/pregnan|obstetric|maternal/i.test(title) && !/pregnan|obstetric|maternal|eclampsia|partum|gestation/i.test(query + " " + (topic || "") + " " + d)) return false;
+      var site = /\bof the (\w+)/i.exec(title);   // "Tuberculosis of the Hip" is not an answer about tuberculosis
+      if (site && plain(query + " " + (topic || "") + " " + d).indexOf(site[1].toLowerCase()) === -1) return false;
+      function has(w) { return t.indexOf(" " + (w.length > 6 ? w.slice(0, -2) : w + (w.length < 5 ? " " : ""))) !== -1; }
+      if (names.length) return names.some(function (n) { return n.every(has); });
+      if (specific.length && specific.every(has)) return true;
+      t += plain((it.tg || it.tags || []).join(" ")) + " ";
+      return (bm >= bmMin && specific.some(has)) || sim >= 0.85;
+    }
+    test.disease = !!names.length;
+    return test;
+  }
+
   function search(query, opt) {
     opt = opt || {};
     if (!flagOn() && !opt.force) return Promise.resolve(null);
@@ -300,18 +336,19 @@
     if (q.length < 2) return Promise.resolve([]);
 
     return loadData(opt).then(function (ctx) {
-      var bmHits = ctx.book.search(q, opt.pool || POOL);
+      var about = aboutTest(q, opt.topic, typeof opt.bmMin === "number" ? opt.bmMin : BM_MIN), pool = opt.pool || 400;
+      var bmHits = ctx.book.search(q + (about.disease && opt.topic ? " " + opt.topic : ""), pool);
       var E = embedder(opt);
       var denseP;
       if (opt.queryVec) {
         denseP = loadVec(opt).then(function (v) {
-          return topDenseFor(opt.queryVec, v.vec, v.meta, opt.pool || POOL, ctx.idToIdx);
+          return topDenseFor(opt.queryVec, v.vec, v.meta, pool, ctx.idToIdx);
         }, function () { return null; });
       } else if (E) {
         denseP = loadVec(opt).then(function (v) {
           return E.embedText(q).then(function (qv) {
             if (!qv || qv.length !== DIMS) return null;
-            return topDenseFor(qv, v.vec, v.meta, opt.pool || POOL, ctx.idToIdx);
+            return topDenseFor(qv, v.vec, v.meta, pool, ctx.idToIdx);
           }, function () { return null; });
         }, function () { return null; });
       } else {
@@ -322,12 +359,24 @@
         var lim = (typeof opt.max === "number" && opt.max >= 0) ? opt.max : MAX_RESULTS;
         var fuseOpt = {}, fk;
         for (fk in opt) if (Object.prototype.hasOwnProperty.call(opt, fk)) fuseOpt[fk] = opt[fk];
-        fuseOpt.max = lim > 0 ? Math.max(lim * 3, 8) : 0;
-        var hits = fuse(bmHits, denseHits, fuseOpt);
+        fuseOpt.max = lim > 0 ? pool : 0;
         var out = [], seen = {}, i;
+        // The title check carries the relevance; the word score only ranks (the asthma emergency algorithm scored 7, a lab curve 15).
+        if (fuseOpt.bmMin == null) fuseOpt.bmMin = 1;
+        if (fuseOpt.denseMin == null && about.disease) fuseOpt.denseMin = 0;
+        var hits = fuse(bmHits, denseHits, fuseOpt);
+        // Useful = answers what was asked: a treatment question gets a treatment figure, a plain question either kind, never a life cycle or a lab curve.
+        var tq = /\b(?:treat|manag|therap|drug|dose|rx\b)/i.test(q), dq = /\b(?:diagnos|investigat|workup|criteria|ecg)/i.test(q), any = !tq && !dq;
+        function useful(r) {
+          var t = String(r.t || r.title || "");
+          if (/\bwithout\b/i.test(t)) return false;   // "... Without Atrial Fibrillation"
+          if (/outcomes?\b|distribution|prevalence|incidence|survival|determinants|differential/i.test(t) && !/outcome|prognos|differential|epidemiol/i.test(q)) return false;
+          if (!about.disease) return true;
+          return ((tq || any) && /treat|manag|therap|algorithm|drug/i.test(t)) || ((dq || any) && /diagnos|approach|criteria|classif|severity|algorithm|ecg|electrocard|findings|manifest/i.test(t));
+        }
         for (i = 0; i < hits.length && out.length < lim; i++) {
           var raw = ctx.items[hits[i].idx];
-          if (!raw) continue;
+          if (!raw || !about(raw, hits[i].bm, hits[i].sim)) continue;
           var rawId = String(raw.id || "");
           var baseId = rawId.replace(/-(?:v2|g)$/, "");
           if (seen[baseId]) continue;
@@ -337,6 +386,7 @@
           } else if (/-g$/.test(rawId) && (baseId in ctx.idToIdx)) {
             raw = ctx.items[ctx.idToIdx[baseId]] || raw;
           }
+          if (!useful(raw)) continue;
           var item = viewerItem(raw);
           if (item) {
             item._score = hits[i].rrf;
