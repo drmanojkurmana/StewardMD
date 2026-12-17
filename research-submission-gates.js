@@ -3336,6 +3336,14 @@
         help: "Open ResearchMD -> Target Journal Profile -> Upload Real Official Guideline PDF/Screenshot.",
         tpl: "Real User Upload Provenance: fileSha256 + uploadedBy + sessionId + uploadedAt",
         ex: "Download official RGUHS dissertation circular PDF from rguhs.ac.in and upload it; never use a generated stub."
+      },
+      pilot_package_mismatch: {
+        what: "The pilot persona outcome (" + String(it.detail || it.message || "readiness mismatch") + ") contradicts the bound package readiness or signing provenance.",
+        why: "Claiming AMBER/GREEN or authenticated signing on a RED QA-simulated package misleads reviewers and hides blocked submission gates.",
+        next: "Derive the pilot persona readiness, submissionBlocked, and signing mode directly from the bound package JSON using derivePilotPersonaOutcome.",
+        help: "Open ResearchMD -> Pilot Persona Runner -> Re-derive Outcome from Bound Package.",
+        tpl: "Single Source of Truth: persona.derivedOutcome === boundPackage.readiness / submissionBlocked",
+        ex: "When boundPackage.readiness === 'RED' (QA_SIMULATED), persona derivedOutcome must also be RED / submissionBlocked=true."
       }
     };
 
@@ -3687,6 +3695,42 @@
     return issues;
   }
 
+  function checkPilotPackageConsistency(personaObj, boundPackage, context) {
+    var p = personaObj || {};
+    var pkg = boundPackage || {};
+    var out = p.derivedOutcome || p.finalReadiness || {};
+    var issues = [];
+    if (String(out.readiness || "") !== String(pkg.readiness || "")) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona readiness '" + String(out.readiness || "") + "' != bound package '" + String(pkg.readiness || "") + "'",
+        message: "Pilot persona readiness (" + String(out.readiness || "") + ") contradicts bound package readiness (" + String(pkg.readiness || "") + ")."
+      });
+    }
+    if (Boolean(out.submissionBlocked) !== Boolean(pkg.submissionBlocked)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona submissionBlocked=" + String(Boolean(out.submissionBlocked)) + " != bound package " + String(Boolean(pkg.submissionBlocked)),
+        message: "Pilot persona submissionBlocked (" + String(Boolean(out.submissionBlocked)) + ") contradicts bound package (" + String(Boolean(pkg.submissionBlocked)) + ")."
+      });
+    }
+    var signObj = p.perAuthorPhoneSigning || {};
+    if (signObj.mode && pkg.signingVerificationBasis && String(signObj.mode) !== String(pkg.signingVerificationBasis)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona signing mode '" + String(signObj.mode) + "' != bound package '" + String(pkg.signingVerificationBasis) + "'",
+        message: "Pilot persona signing mode (" + String(signObj.mode) + ") contradicts bound package signingVerificationBasis (" + String(pkg.signingVerificationBasis) + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: "Pilot Package Consistency Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3732,6 +3776,7 @@
     checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
     checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
     checkFlowCountBinding: checkFlowCountBinding,
+    checkPilotPackageConsistency: checkPilotPackageConsistency,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };

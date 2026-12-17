@@ -490,5 +490,17 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { screeningDerivedMode: "fixture_or_unverified_screening" });
   assert.equal(fixDerived.readiness, "RED");
   assert.equal(fixDerived.submissionBlocked, true);
-  assert.equal(fixDerived.wouldPay, false);
+  assert.equal(fixDerived.wouldPay, null);
+
+  // v38: boundPackage QA_SIMULATED forces RED + wouldPay=false even with explicit would_pay_prompt step
+  const qaBoundDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "thesis", errorTriggered: false, guidanceUsed: null, completedAction: "selected", timestamp: "2026-12-17T09:04:17Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "Ethics", messyInput: "iec", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T09:10:42Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Data", messyInput: "csv", errorTriggered: false, guidanceUsed: null, completedAction: "cleaned", timestamp: "2026-12-17T09:16:11Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Sign", messyInput: "qa_sim", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T09:22:38Z", viewportWidthPx: 390 },
+    { stepId: "would_pay_prompt", explicitWouldPayStep: true, wouldPayAnswer: true, promptShown: "Would you pay for this export?", messyInput: "yes_if_unlocked", errorTriggered: false, guidanceUsed: null, completedAction: "answered_would_pay", timestamp: "2026-12-17T09:26:14Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { boundPackage: { readiness: "RED", submissionBlocked: true, qaSimulatedReadiness: true, signingVerificationBasis: "QA_SIMULATED_AUTHENTICATED_SESSION" } });
+  assert.equal(qaBoundDerived.readiness, "RED");
+  assert.equal(qaBoundDerived.submissionBlocked, true);
+  assert.equal(qaBoundDerived.wouldPay, false);
 });

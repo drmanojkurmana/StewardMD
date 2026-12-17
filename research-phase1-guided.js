@@ -2347,13 +2347,30 @@
       if (s.completedAction) completedCount++;
       else rescuesRequired++;
     }
+    var hasPayStep = false;
+    var explicitWouldPayAnswer = null;
+    for (var j = 0; j < steps.length; j++) {
+      var stp = steps[j] || {};
+      if (stp.stepId === "would_pay_prompt" || stp.explicitWouldPayStep) {
+        hasPayStep = true;
+        if (stp.wouldPayAnswer === true || stp.wouldPayAnswer === false) {
+          explicitWouldPayAnswer = stp.wouldPayAnswer;
+        }
+      }
+    }
+    var pkg = (o.boundPackage && typeof o.boundPackage === "object") ? o.boundPackage : null;
+    var pkgQaSim = Boolean(pkg && (pkg.qaSimulatedReadiness || /QA_SIMULATED/i.test(String(pkg.signingVerificationBasis || ""))));
+    var pkgBlocked = Boolean(pkg && (pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED"));
     var allStepsCompleted = steps.length >= 5 && completedCount === steps.length;
     var fixtureScreeningBlocked = Boolean(o.isFixtureScreening || String(o.screeningDerivedMode || "") === "fixture_or_unverified_screening");
-    var derivedSubmissionBlocked = Boolean(ev.submissionBlocked || fixtureScreeningBlocked || !allStepsCompleted);
-    var derivedReadiness = derivedSubmissionBlocked ? "RED" : String(ev.light || "GREEN");
-    var wouldPay = Boolean(rescuesRequired === 0 && !derivedSubmissionBlocked && allStepsCompleted);
+    var derivedSubmissionBlocked = Boolean(ev.submissionBlocked || pkgBlocked || pkgQaSim || fixtureScreeningBlocked || !allStepsCompleted);
+    var derivedReadiness = derivedSubmissionBlocked ? "RED" : String((pkg && pkg.readiness) || ev.light || "GREEN");
+    var wouldPay = !hasPayStep ? null : (derivedSubmissionBlocked ? false : Boolean(explicitWouldPayAnswer === true && rescuesRequired === 0 && allStepsCompleted));
+    var redCountVal = Array.isArray(ev.red) ? ev.red.length : 0;
+    if (derivedSubmissionBlocked && redCountVal === 0) redCountVal = 1;
     return {
       derivedFromTranscript: true,
+      derivedFromBoundPackage: Boolean(pkg),
       totalSteps: steps.length,
       completedSteps: completedCount,
       allStepsCompleted: allStepsCompleted,
@@ -2362,10 +2379,12 @@
       phoneViewportsOnly: phoneViewportsOnly,
       rescuesRequired: rescuesRequired,
       fixtureScreeningBlocked: fixtureScreeningBlocked,
+      qaSimulatedPackageBlocked: pkgQaSim,
       readiness: derivedReadiness,
       submissionBlocked: derivedSubmissionBlocked,
-      redCount: Array.isArray(ev.red) ? ev.red.length : (derivedSubmissionBlocked ? 1 : 0),
+      redCount: redCountVal,
       amberCount: Array.isArray(ev.amber) ? ev.amber.length : 0,
+      hasExplicitWouldPayStep: hasPayStep,
       wouldPay: wouldPay,
       finalPackageSha256: String(o.finalPackageSha256 || "")
     };

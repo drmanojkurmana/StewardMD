@@ -1445,7 +1445,16 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   const v36Cards = [
     gates.buildGuidedRecovery({ code: "unbound_flow_counts", detail: "154 screened without intake" }, { title: "Cross-Sectional DR Study" }),
     gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" }),
-    gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" })
+    gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "pilot_package_mismatch", detail: "AMBER != RED" }, { title: "Thesis Study" })
   ];
   assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
+
+  // v38: checkPilotPackageConsistency catches persona vs bound package readiness/signing contradictions
+  const badPilotPkg = gates.checkPilotPackageConsistency(
+    { routeKey: "cohort", derivedOutcome: { readiness: "AMBER", submissionBlocked: false }, perAuthorPhoneSigning: { mode: "AUTHENTICATED_CLINICIAN_SESSION" } },
+    { readiness: "RED", submissionBlocked: true, signingVerificationBasis: "QA_SIMULATED_AUTHENTICATED_SESSION" }
+  );
+  assert.equal(badPilotPkg.length, 3);
+  assert.ok(badPilotPkg.every((i) => i.code === "pilot_package_mismatch" && i.guidance));
 });
