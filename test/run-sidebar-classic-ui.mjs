@@ -9,7 +9,7 @@
  *   - the email and the provider line are one line each; a row with a value keeps its label on one line
  *   - a long specialty is shortened with "..." on its row instead of wrapping
  *   - every entry is still there: profile, Specialty, Guidelines and protocols, Help and support, App tour,
- *     Settings, System online, the disclaimer with the support address and the version
+ *     Settings, MaiK AI Online, the disclaimer with the support address and the version
  *   - rows are at least 48 px (52 px on iPad), the close button is 44 px, nothing is wider than the drawer
  *     (sizes in CSS px: Auto fit zooms the whole app to 0.95 under 400 px and 0.9 under 340 px, as on the phone)
  *   - the help badge sits on its row's single line
@@ -207,8 +207,8 @@ try {
         ok(acts === 'workspace,guidelines,help,tour,settings', `${tag}: every entry is there (${acts})`);
         ok(/Specialty/.test(s.rows[0]?.txt) && /Internal Medicine/.test(s.rows[0]?.txt), `${tag}: Specialty row shows the specialty (${s.rows[0]?.txt})`);
         ok(/Guidelines and protocols/.test(s.rows[1]?.txt) && /Help and support/.test(s.rows[2]?.txt) && /App tour/.test(s.rows[3]?.txt) && /Settings/.test(s.rows[4]?.txt), `${tag}: row labels unchanged`);
-        ok(s.status === 'System online', `${tag}: status line is there (${s.status})`);
-        ok(/Verify against local protocol/.test(s.foot) && /Support@StewardMD\.in/.test(s.foot), `${tag}: disclaimer and support address are there`);
+        ok(s.status === 'MaiK AI Online', `${tag}: status line reads MaiK AI Online (${s.status})`);
+        ok(/Verify against local protocol/.test(s.foot) && /Hello@MaiKnowledge\.com/.test(s.foot) && !/StewardMD\.in/.test(s.foot), `${tag}: disclaimer and Hello@MaiKnowledge.com are there`);
         ok(/^v/.test(s.ver), `${tag}: version is shown (${s.ver})`);
         ok(s.name === ACCOUNT.name && s.email === ACCOUNT.email, `${tag}: name and email are shown in full text (${s.name} / ${s.email})`);
         const min = size.tablet ? 52 : 48;
