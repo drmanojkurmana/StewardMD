@@ -1,30 +1,34 @@
 /* StewardMD loaders (smd-loader.js). ES5.
- * One loader per kind of wait, so each module shows something that fits it (owner 2026-12-16: "Using same loading
- * animation everywhere is not fine"):
- *   heart   KardiQ X: a beating heart with a small heart circling it, over a scrolling ECG (the original loader)
- *   breath  ThoreX: lungs that breathe in and out
- *   capno   Anaesthetica (Narke): a scrolling capnography trace
- *   ctg     Tokos: a scrolling CTG, fetal heart rate over contractions
- *   scan    RadioAnatome and 3D Anatomy: a scan line passes over a body outline that fills in behind it
- *   image   SknX, figures and the image library: a scan line over a picture frame
- *   eye     Ophthalmos and FundX: an eye whose pupil widens and narrows
- *   scope   Endoscopy Lab: rings moving out of a lumen, as if the scope moves forward
- *   think   MaiK and ResearchMD: a turning sparkle over three typing dots
- *   study   PrepNucleus and CliniX: a deck of cards, the top card dealt away
- *   pulse   everything else, bedside tools included: a small spinner and nothing to read
- * Look (owner 2026-12-16, "classic premium"): each instrument sits on a faintly tinted dial with a hairline ring and a
- * slowly turning tick ring, in one muted accent per module; serif type for the line under it; the cover is warm
- * off-white (or the app's dark) with a back arrow in a hairline circle. No glow, no glass, no progress bars.
- * Touch (a delight layer only, loading never waits for it): the heart races and throws small hearts, the lungs breathe
- * in while held, the traces speed up, the scan line follows a finger, the eye looks at it, the scope travels in, the
- * sparkle twirls, the deck deals a card, the spinner turns into a check. Reduced motion: all still, no touch effects.
- * A rotating line goes under the full-screen cover for the learning and imaging modules, where the first open is a long
- * download worth reading through, and under the study loader: a lesser-known medical fact, or now and then (about one
- * in four) a funny one. The spinner never gets a line or a hint: a bedside tool should open straight to work.
+ * One set of loaders per place in the app, so each module shows something that fits it (owner 2026-12-16: "Using same
+ * loading animation everywhere is not fine"; 2026-12-17: "use every loader i gave to you appropriately at fitting
+ * locations"). Every loader the owner gave is used: the 10 classic looks (Dec 16 zip) and the 48 drawings of
+ * StewardMD-Specialty-Loaders.html (A Auscultation, B Aperture, C Signature, and the five styles Pen stroke, Focus,
+ * Pointillism, Layers and In motion, each drawn for 9 specialties) = 58 looks. Each place shows its looks in turn:
+ *   heart    KardiQ X: classic beating heart over an ECG + the 5 cardiology drawings
+ *   breath   ThoreX: classic lungs + the 5 pulmonology drawings
+ *   capno    Anaesthetica (Narke): classic capnography trace
+ *   ctg      Tokos: classic CTG + the 5 obstetrics and 5 gynaecology drawings
+ *   scan     RadioAnatome and 3D Anatomy: classic scan line over a body
+ *   image    SknX, figures and the image library: classic scan line over a frame
+ *   eye      Ophthalmos and FundX: classic eye
+ *   scope    Endoscopy Lab and its reports: classic scope, B Aperture, the 5 endoscopy and 5 gastroenterology drawings
+ *   think    MaiK and ResearchMD: classic sparkle over typing dots
+ *   study    PrepNucleus and learning screens: classic deck of cards, C Signature
+ *   clinix   CliniX: classic deck + the 5 neurology drawings
+ *   surgery  SURGx: the 5 surgery drawings
+ *   pulse    everything else, OPD, ward and bedside tools: A Auscultation + the 5 medicine drawings
+ * Nothing turns in a circle (owner 2026-12-17: "No rotation sun like circle its ugly"): the turning tick ring, the
+ * spinner, the sparkle's spin and the small heart that circled the big one are gone. Classic look: hairline drawings in one muted accent per module, serif type
+ * for the line, a warm off-white (or the app's dark) cover with a back arrow in a hairline circle.
+ * Every loader carries a line (owner 2026-12-17: "should have the quote or whatever fact with it"): a lesser-known
+ * medical fact, or now and then (about one in four) a funny one.
+ * Touch (a delight layer only, loading never waits for it): the heart races, the lungs breathe in while held, the traces
+ * speed up, the scan line follows a finger, the eye looks at it, the scope travels in, the deck deals a card, and the
+ * specialty drawings quicken. Reduced motion: all still, no touch effects.
  * skeletons.js uses html(kind) for "Loading..." placeholders alone on a screen, choosing the kind from the module the
  * placeholder sits in (contextKind); the module loaders (kardia, prep, narke, tokos, endolab, lazy boot) use
  * during(p, module) while their scripts download, and home.js uses hold(ms, onBack, isOpen, module).
- * The motion is CSS transform and opacity, so it keeps turning while the main thread is parsing scripts.
+ * The motion is CSS transform, opacity and stroke, so it keeps moving while the main thread is parsing scripts.
  * Kill switch: localStorage smd_loader=0 (every caller then falls back to what it did before). */
 (function () {
   "use strict";
@@ -146,9 +150,34 @@
     return st[k].pop();
   }
 
-  var KINDS = ["heart", "breath", "capno", "ctg", "scan", "image", "eye", "scope", "think", "study", "pulse"];
-  /* The full-screen cover shows a fact for every kind but these: a bedside tool should open straight to work. */
-  var NO_COVER_FACT = { pulse: 1 };
+  /* A kind is a place in the app (a module, or "pulse" for everything else). Each place has its own set of looks, and
+     shows the next one each time it loads, so every look the owner gave is used where it fits (owner 2026-12-17:
+     "Use every loader i gave to you appropriately at fitting locations ... use all of this and previous loaders"). */
+  var KINDS = ["heart", "breath", "capno", "ctg", "scan", "image", "eye", "scope", "think", "study", "clinix", "surgery", "pulse"];
+  /* The 10 classic premium looks (2026-12-16; its rotating spinner was dropped 2026-12-17, "No rotation sun like circle"),
+     and the 48 of StewardMD-Specialty-Loaders.html: A Auscultation, B Aperture, C Signature, then five styles
+     (D pen, E focus, F dots, G layers, H motion), each drawn for nine specialties. */
+  var CLASSIC = ["heart", "breath", "capno", "ctg", "scan", "image", "eye", "scope", "think", "study"];
+  var STYLES = ["pen", "focus", "dots", "layers", "motion"];
+  var SPECS = ["surgery", "medicine", "gyn", "obs", "endo", "gastro", "neuro", "cardio", "pulmo"];
+  function styled(spec) { return STYLES.map(function (st) { return st + "-" + spec; }); }
+  var LOOKS = CLASSIC.concat(["ausc", "aperture", "signature"]);
+  SPECS.forEach(function (sp) { LOOKS = LOOKS.concat(styled(sp)); });
+  var SLOT_LOOKS = {
+    heart: ["heart"].concat(styled("cardio")),                                   // KardiQ X, Kardia
+    breath: ["breath"].concat(styled("pulmo")),                                  // ThoreX
+    capno: ["capno"],                                                            // Anaesthetica
+    ctg: ["ctg"].concat(styled("obs"), styled("gyn")),                           // Tokos (obstetrics and gynaecology)
+    scan: ["scan"],                                                              // RadioAnatome, 3D Anatomy
+    image: ["image"],                                                            // SknX, figures, image library
+    eye: ["eye"],                                                                // Ophthalmos, FundX
+    scope: ["scope", "aperture"].concat(styled("endo"), styled("gastro")),       // Endoscopy Lab, endoscopy reports
+    think: ["think"],                                                            // MaiK, ResearchMD
+    study: ["study", "signature"],                                               // PrepNucleus
+    clinix: ["study"].concat(styled("neuro")),                                   // CliniX (bedside examination teaching)
+    surgery: styled("surgery"),                                                  // SURGx
+    pulse: ["ausc"].concat(styled("medicine"))                                   // everything else: OPD, ward, bedside tools
+  };
   /* Module names as callers pass them: the window global (home.js modHold, the module loaders) or the lazy-boot block. */
   var MODULE_KIND = {
     KARDIA: "heart", KARDIOX: "heart", kardia: "heart", kardiox: "heart",
@@ -160,7 +189,8 @@
     OPHTHALMOS: "eye", ophthalmos: "eye", FUNDX: "eye", fundx: "eye",
     ENDOLAB: "scope", endolab: "scope", ENDOREPORT: "scope", endoreport: "scope",
     research: "think", RESEARCH: "think",
-    PREP: "study", prep: "study", CLINIX: "study", clinix: "study"
+    PREP: "study", prep: "study", CLINIX: "clinix",
+    SURGX: "surgery", surgx: "surgery"
   };
   /* A placeholder inside one of these module roots takes that module's loader. Exact ids and root classes only, so a
      class that merely shares a prefix in another module (ward.js has tx- classes) never moves a loader. */
@@ -174,7 +204,8 @@
     smdOphthalmos: "eye", "oph-overlay": "eye", fundxRoot: "eye",
     edlSheet: "scope", "edl-overlay": "scope",
     researchMD: "think", smdMaikAsk: "think",
-    smdPrep: "study", "pn-root": "study", clinixRoot: "study"
+    smdPrep: "study", "pn-root": "study", clinixRoot: "clinix",
+    surgxRoot: "surgery"
   };
   function isKind(k) { return KINDS.indexOf(k) >= 0; }
   function kindFor(name) { return isKind(name) ? name : (name && MODULE_KIND[name]) || "pulse"; }
@@ -183,7 +214,7 @@
     for (var i = 0; i < tokens.length; i++) if (tokens[i] && Object.prototype.hasOwnProperty.call(ROOT_KIND, tokens[i])) return ROOT_KIND[tokens[i]];
     return "";
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = { FACTS: FACTS, JOKES: JOKES, nextLine: nextLine, KINDS: KINDS, MODULE_KIND: MODULE_KIND, ROOT_KIND: ROOT_KIND, kindFor: kindFor, kindOfTokens: kindOfTokens };
+  if (typeof module !== "undefined" && module.exports) module.exports = { FACTS: FACTS, JOKES: JOKES, nextLine: nextLine, KINDS: KINDS, LOOKS: LOOKS, SLOT_LOOKS: SLOT_LOOKS, MODULE_KIND: MODULE_KIND, ROOT_KIND: ROOT_KIND, kindFor: kindFor, kindOfTokens: kindOfTokens };
   if (typeof window === "undefined") return;
   try { if (localStorage.getItem("smd_loader") === "0") return; } catch (e) {}
 
@@ -198,30 +229,26 @@
   var SHARP = mask("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='" + HEART + "'/></svg>");
   /* One muted jewel accent per kind. Mid lightness, so each reads on the light and the dark themes. */
   var ACCENT = { heart: "#cf3f57", breath: "#3f7fa8", capno: "#b57d14", ctg: "#bc4f76", scan: "#4c6f9e", image: "#b45f42",
-    eye: "#178275", scope: "#bd5c4b", think: "#6e5ca6", study: "#2c7463", pulse: "#178275" };
+    eye: "#178275", scope: "#bd5c4b", think: "#6e5ca6", study: "#2c7463", clinix: "#ab3824", surgery: "#2e7a5c", pulse: "#ab3824" };
   var VIOLET = "#6e5ca6";
   /* What a touch does, said in one quiet line. The spinner has none: a bedside tool opens straight to work. */
   var HINT = { heart: "Tap the heart, and it races.", breath: "Press and hold to breathe in.", capno: "Tap the trace to change its pace.",
     ctg: "Tap the traces to change their pace.", scan: "Drag the line down the body.", image: "Drag the line through the picture.",
-    eye: "Move your finger, and it follows.", scope: "Tap to travel further in.", think: "Tap the sparkle.", study: "Tap to deal the next card." };
+    eye: "Move your finger, and it follows.", scope: "Tap to travel further in.", think: "Tap the sparkle.", study: "Tap to deal the next card.",
+    x: "Tap it, and it quickens." };
   var FADE = "-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)";
   var LIGHT_SEL = ".smd-ld-cover";
   var COVER_DARK = "background:#0f1418;color:#e8edf0;--ld-card:#1b2329;--ld-edge:rgba(255,255,255,.09);--ld-line:rgba(255,255,255,.16)";
   var css =
     ".smd-ld{--ld-card:#fff;--ld-edge:rgba(58,48,36,.13);--ld-line:rgba(39,49,60,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-sizing:border-box;width:100%;min-height:min(62vh,480px);padding:24px 20px;text-align:center}" +
     ".smd-ld.dk{--ld-card:#1b2329;--ld-edge:rgba(255,255,255,.09);--ld-line:rgba(255,255,255,.16)}" +
-    ".smd-ld.nofact{min-height:min(48vh,360px)}" +
     /* the stage: the instrument on its dial. Staggered entrance: the instrument, then the line, then the hint. */
-    ".smd-ld-st{position:relative;flex:none;width:220px;height:220px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;animation:smdLdUp .7s " + EASE + " both}" +
+    ".smd-ld-st{position:relative;flex:none;width:210px;height:200px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;animation:smdLdUp .7s " + EASE + " both}" +
     ".smd-ld-st.drag{touch-action:none}" +
-    ".smd-ld-dial{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;color:var(--ld-acc);pointer-events:none}" +
-    ".smd-ld-dial svg{display:block;width:100%;height:100%;overflow:visible}" +
-    ".smd-ld-dial .tk{transform-box:fill-box;transform-origin:center;animation:smdLdSpin 60s linear infinite}" +
     ".smd-ld-vis{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}" +
     ".smd-ld-fact{margin:0;max-width:20.5em;min-height:4.35em;font-family:" + SERIF + ";font-size:17.5px;line-height:1.45;font-weight:400;letter-spacing:-.002em;opacity:.88;text-wrap:balance;transition:opacity .3s ease;animation:smdLdUp .7s " + EASE + " .09s both}" +
     ".smd-ld-fact.out{opacity:0}" +
     ".smd-ld-hint{margin:-8px 0 0;font-family:" + SERIF + ";font-style:italic;font-size:14px;line-height:1.4;opacity:.58;min-height:1.4em;animation:smdLdUp .7s " + EASE + " .18s both}" +
-    ".smd-ld.nofact .smd-ld-hint{margin-top:-4px}" +
     /* heart: the moon orbits once in two beats; the ECG moves one complex per beat */
     ".smd-ld-hs{position:relative;width:190px;height:112px;display:flex;align-items:center;justify-content:center}" +
     ".smd-ld-sys{position:relative;width:0;height:0;transform:rotate(-10deg)}" +
@@ -232,6 +259,8 @@
     ".smd-ld-x{animation:smdLdX " + (ORBIT / 2) + "s " + SINE + " var(--x) infinite alternate}" +
     ".smd-ld-z{animation:smdLdZ " + (ORBIT / 2) + "s " + SINE + " var(--z) infinite alternate}" +
     ".smd-ld-m i{position:absolute;transform:rotate(10deg)}" +
+    /* owner 2026-12-17, "No rotation sun like circle": the small heart no longer circles the big one */
+    ".smd-ld-hs .smd-ld-m{display:none}" +
     ".smd-ld-f{animation:smdLdF " + ORBIT + "s linear var(--z) infinite}" +
     ".smd-ld-b{animation:smdLdB " + ORBIT + "s linear var(--z) infinite}" +
     ".smd-ld-beat{width:100%;height:100%;animation:smdLdBeat " + BEAT + "s linear infinite}" +
@@ -290,17 +319,17 @@
     ".smd-ld-deck .c1.go{animation:smdLdDealNow .9s cubic-bezier(.45,0,.55,1)}" +
     ".smd-ld-deck b{display:block;height:7px;border-radius:4px;background:var(--ld-line)}" +
     ".smd-ld-deck b:first-child{width:46%;background:var(--ld-acc);opacity:.8}.smd-ld-deck b:nth-child(2){width:88%}.smd-ld-deck b:nth-child(3){width:64%}" +
-    /* pulse: a small spinner, nothing to read; a tap turns it into a check for a moment */
-    ".smd-ld-pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:120px;height:108px}" +
-    ".smd-ld-sw{position:relative;width:46px;height:46px;transition:transform .6s " + SPRING + "}" +
-    ".smd-ld-sp{position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:3px solid rgba(128,128,128,.22);border-top-color:var(--ld-acc);animation:smdLdSpin .85s linear infinite;transition:border-color .35s ease}" +
-    ".smd-ld-ck{position:absolute;inset:0;width:46px;height:46px}" +
-    ".smd-ld-ck path{stroke:var(--ld-acc);stroke-dasharray:34;stroke-dashoffset:34;transition:stroke-dashoffset .5s " + EASE + " .12s}" +
-    ".smd-ld-ok{font-family:" + SERIF + ";font-style:italic;font-size:18px;line-height:1.2;opacity:0;transform:translateY(5px);transition:opacity .4s ease .1s,transform .5s " + SPRING + " .1s}" +
-    ".smd-ld-pl.done .smd-ld-sw{transform:scale(1.12)}" +
-    ".smd-ld-pl.done .smd-ld-sp{animation:none;border-color:var(--ld-acc)}" +
-    ".smd-ld-pl.done .smd-ld-ck path{stroke-dashoffset:0}" +
-    ".smd-ld-pl.done .smd-ld-ok{opacity:.85;transform:none}" +
+    /* The specialty looks (StewardMD-Specialty-Loaders.html): line drawings in ink with the module's accent. Plain
+       transforms on SVG parts, so transform origins are in the drawing's own units. */
+    ".smd-ld-nw{display:block;width:132px;height:132px;overflow:visible}" +
+    ".smd-ld-trace{stroke-dasharray:27 73;animation:smdLdDraw 2.3s linear infinite}" +
+    ".smd-ld-blade{transform-origin:0 0;animation:smdLdBlade 2.4s cubic-bezier(.65,0,.35,1) infinite}" +
+    ".smd-ld-silk{animation:smdLdWave 2.2s ease-in-out infinite;animation-delay:calc(var(--i) * 85ms - 1.6s)}" +
+    ".smd-ld-pen{stroke-dasharray:100;animation:smdLdInk 3.1s ease-in-out -1.6s infinite}" +
+    ".smd-ld-lens{animation:smdLdLook 2.7s ease-in-out -1.35s infinite}" +
+    ".smd-ld-pd{stroke-dasharray:.1 6.15;animation:smdLdRoll 1.6s linear infinite}" +
+    ".smd-ld-layer{animation:smdLdLift 2.6s cubic-bezier(.65,0,.35,1) -1.3s infinite}" +
+    ".smd-ld-act{transform-origin:var(--o);animation:smdLdOp 2.1s ease-in-out -1s infinite}" +
     /* the full-screen cover: warm off-white, or the app's dark, with a back arrow in a hairline circle */
     ".smd-ld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}" +
     LIGHT_SEL + "{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(env(safe-area-inset-top,0px),60px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;overflow:auto;background:#faf9f6;color:#27313c;--ld-card:#fff;--ld-edge:rgba(58,48,36,.13);--ld-line:rgba(39,49,60,.14);transition:opacity .2s ease}" +
@@ -310,7 +339,15 @@
     ".smd-ld-cover .smd-ld-fact{font-size:19.5px;max-width:19.5em}" +
     ".smd-ld-back{position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 10px);width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ld-edge);border-radius:50%;background:var(--ld-card);color:inherit;font:inherit;padding:0;box-shadow:0 4px 14px rgba(16,24,32,.06);display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .4s " + SPRING + "}" +
     ".smd-ld-back:active{transform:scale(.92)}" +
-    "@media (min-height:700px) and (min-width:380px){.smd-ld-cover .smd-ld-st{margin:12px 0}.smd-ld-cover .smd-ld-dial,.smd-ld-cover .smd-ld-vis{transform:scale(1.1)}}" +
+    "@media (min-height:700px) and (min-width:380px){.smd-ld-cover .smd-ld-st{margin:12px 0}.smd-ld-cover .smd-ld-vis{transform:scale(1.1)}}" +
+    "@keyframes smdLdDraw{to{stroke-dashoffset:-100}}" +
+    "@keyframes smdLdBlade{0%,100%{transform:rotate(-8deg) scale(.84)}50%{transform:rotate(13deg) scale(1.85)}}" +
+    "@keyframes smdLdWave{0%,70%,100%{transform:translateY(0)}35%{transform:translateY(-9px);stroke:var(--ld-acc)}}" +
+    "@keyframes smdLdInk{0%{stroke-dashoffset:98}46%,62%{stroke-dashoffset:0}100%{stroke-dashoffset:-98}}" +
+    "@keyframes smdLdLook{0%,100%{transform:translate(-32px,10px)}50%{transform:translate(32px,-10px)}}" +
+    "@keyframes smdLdRoll{to{stroke-dashoffset:-25}}" +
+    "@keyframes smdLdLift{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x),var(--y))}}" +
+    "@keyframes smdLdOp{0%,100%{transform:none}48%{transform:var(--m)}}" +
     "@keyframes smdLdUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}" +
     "@keyframes smdLdX{from{transform:translateX(-" + RADIUS + "px)}to{transform:translateX(" + RADIUS + "px)}}" +
     "@keyframes smdLdZ{from{transform:translateY(" + DEPTH + "px) scale(1.2)}to{transform:translateY(-" + DEPTH + "px) scale(.72)}}" +
@@ -324,10 +361,9 @@
     "@keyframes smdLdLine{from{transform:translateY(0)}to{transform:translateY(120px)}}" +
     "@keyframes smdLdLine2{from{transform:translateY(0)}to{transform:translateY(80px)}}" +
     "@keyframes smdLdPu{from{transform:scale(.62)}to{transform:scale(1.3)}}" +
-    "@keyframes smdLdSpin{to{transform:rotate(360deg)}}" +
     "@keyframes smdLdRing{0%{transform:scale(.14);opacity:0}30%{opacity:.85}100%{transform:scale(1);opacity:0}}" +
-    "@keyframes smdLdSpk{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(45deg) scale(1.06)}100%{transform:rotate(90deg) scale(.9)}}" +
-    "@keyframes smdLdTwirl{0%{transform:rotate(0) scale(1)}55%{transform:rotate(205deg) scale(1.34)}100%{transform:rotate(360deg) scale(1)}}" +
+    "@keyframes smdLdSpk{0%,100%{transform:scale(.86);opacity:.7}50%{transform:scale(1.08);opacity:1}}" +
+    "@keyframes smdLdTwirl{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}" +
     "@keyframes smdLdDot{0%,60%,100%{transform:none;opacity:.32}30%{transform:translateY(-6px);opacity:.85}}" +
     "@keyframes smdLdDeal{0%,52%{transform:none;opacity:1}74%{transform:translate(64px,-6px) rotate(14deg);opacity:0}75%{transform:translate(5px,4px) rotate(3.5deg) scale(.96);opacity:0}100%{transform:none;opacity:1}}" +
     "@keyframes smdLdDealNow{0%{transform:none;opacity:1}38%{transform:translate(74px,-8px) rotate(15deg);opacity:0}39%{transform:translate(5px,4px) rotate(3.5deg) scale(.96);opacity:0}100%{transform:none;opacity:1}}" +
@@ -350,11 +386,6 @@
   function repeat(s, n) { var o = ""; for (var i = 0; i < n; i++) o += s; return o; }
   var ECG = "M0 24" + repeat("h18q6-6 12 0h10l3 3 4-22 4 26 3-7h10q10-10 20 0h26", 4);
   function svg(w, h, body, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : "") + ' width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" fill="none" stroke-linejoin="round" stroke-linecap="round">' + body + "</svg>"; }
-  /* The dial behind every instrument: a faint tinted disc, a hairline ring, an inner ring and a slowly turning tick ring. */
-  var DIAL = '<i class="smd-ld-dial" aria-hidden="true"><svg viewBox="0 0 220 220" fill="none">' +
-    '<circle cx="110" cy="110" r="98" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-opacity=".18"/>' +
-    '<circle cx="110" cy="110" r="87" stroke="currentColor" stroke-opacity=".1"/>' +
-    '<circle class="tk" cx="110" cy="110" r="106" stroke="currentColor" stroke-opacity=".32" stroke-width="6" stroke-dasharray="1.2 17.3"/></svg></i>';
   /* capno: flat inspiration, sharp upstroke, a slowly rising plateau, then a sharp fall. 110 px a breath. */
   var CAPNO = "M0 58" + repeat("h22l5-26l40-5l5 31h38", 4);
   /* ctg: fetal heart rate with its beat-to-beat variability, and a contraction once a period on the toco line. */
@@ -398,16 +429,68 @@
       return '<div class="smd-ld-thk"><span class="smd-ld-tw"><svg class="smd-ld-spk" viewBox="0 0 24 24"><path fill="currentColor" d="' + STAR + '"/></svg></span>' +
         '<div class="smd-ld-dots"><i></i><i></i><i></i></div></div>';
     },
-    study: function () { var c = "<b></b><b></b><b></b>"; return '<div class="smd-ld-deck"><i class="c3">' + c + '</i><i class="c2">' + c + '</i><i class="c1">' + c + "</i></div>"; },
-    pulse: function () {
-      return '<div class="smd-ld-pl"><div class="smd-ld-sw"><div class="smd-ld-sp"></div><svg class="smd-ld-ck" viewBox="0 0 46 46" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24l6.5 6.5L33 17"/></svg></div>' +
-        '<span class="smd-ld-ok">Ready</span></div>';
-    }
+    study: function () { var c = "<b></b><b></b><b></b>"; return '<div class="smd-ld-deck"><i class="c3">' + c + '</i><i class="c2">' + c + '</i><i class="c1">' + c + "</i></div>"; }
   };
   function scanBox(cls, w, h, glyph, top, box) {
     var g = svg(w, h, glyph).replace('fill="none"', 'fill="currentColor"');
     return '<div class="smd-ld-sc' + cls + '" data-top="' + top + '" data-h="' + h + '" data-box="' + box + '">' + g.replace("<svg", '<svg class="s0"') + g.replace("<svg", '<svg class="s1"') +
       '<u></u><b class="tl"></b><b class="tr"></b><b class="bl"></b><b class="br"></b></div>';
+  }
+
+  /* The specialty drawings, as the owner drew them: [base, detail, motion origin, motion]. */
+  var SPEC = {
+    surgery: ["M18 82L34 56 61 29 71 39 44 66Z M34 56L44 66 M42 49L51 58 M47 44L56 53", "M61 29L76 14 88 12Q87 26 71 39Z", "61px 29px", "rotate(-15deg)"],
+    medicine: ["M21 15Q10 12 13 32T32 53Q51 52 53 31T43 15 M32 53V66C32 92 78 92 78 66V51 M65 38a13 13 0 1 0 26 0a13 13 0 1 0 -26 0", "M73 38a5 5 0 1 0 10 0a5 5 0 1 0 -10 0", "78px 38px", "scale(1.65)"],
+    gyn: ["M45 84V71C45 58 29 54 31 33Q50 21 69 33C71 54 55 58 55 71V84 M31 33C9 12 4 43 13 44 M69 33C91 12 96 43 87 44 M12 49a7 5 -32 1 0 12 -7a7 5 -32 1 0 -12 7 M88 49a7 5 32 1 1 -12 -7a7 5 32 1 1 12 7", "M41 39Q50 35 59 39L50 56Z", "50px 42px", "scale(.72)"],
+    obs: ["M47 10C10 10 5 73 39 85C73 97 95 58 78 29Q68 10 47 10Z", "M41 34a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M42 42C17 59 43 86 63 63Q69 55 61 54L50 58 45 54 M44 46L54 50 64 44", "48px 49px", "rotate(12deg)"],
+    endo: ["M27 15L45 22 34 51 16 44Z M24 49L20 60C9 91 80 99 80 62V50 M23 29L39 35 M31 22L35 24 M29 39L31 40", "M74 50V34H86V50Z M75 24L71 17 M81 23V13 M87 24L92 18", "80px 50px", "rotate(-25deg)"],
+    gastro: ["M39 11V25C39 40 23 39 24 55C25 65 15 59 12 75L23 80Q27 69 36 74C72 94 97 44 78 26C64 14 53 36 50 23V11", "M37 53Q46 65 59 55T70 38", "54px 49px", "translate(-5px,7px) scale(.83)"],
+    neuro: ["M47 77Q31 91 24 74Q9 69 16 53Q5 39 22 30Q23 14 38 16Q49 8 50 24V73Q49 76 47 77Z M53 77Q69 91 76 74Q91 69 84 53Q95 39 78 30Q77 14 62 16Q51 8 50 24 M22 30Q33 30 32 40 M78 30Q67 30 68 40 M24 74Q22 60 34 62 M76 74Q78 60 66 62", "M20 51H34L41 42 48 61 56 36 63 51H80", "50px 51px", "scale(1.12,.5)"],
+    cardio: ["M50 83C38 74 7 50 13 30Q23 5 50 27Q77 5 87 30C93 50 62 74 50 83Z", "M18 49H36L42 41 49 64 56 32 62 49H82", "50px 49px", "scale(1,.48)"],
+    pulmo: ["M45 13V36L32 48 M55 13V36L68 48 M32 48L24 49 M68 48L76 49", "M39 29C29 14 7 60 14 77Q19 86 39 73Q47 69 39 29Z M61 29C71 14 93 60 86 77Q81 86 61 73Q53 69 61 29Z", "50px 49px", "scale(1.12,1.09)"]
+  };
+  function nsvg(body, vb, extra) { return '<svg class="smd-ld-nw" viewBox="' + (vb || "0 0 100 100") + '" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" ' + (extra || 'stroke-width="3"') + ">" + body + "</svg>"; }
+  var STETH = "M24 14 C7 8 12 51 33 51 S59 8 42 14 M33 51 V67 C33 94 79 94 79 67 V51";
+  var SPECIAL = {
+    ausc: function () {
+      return nsvg('<path pathLength="100" d="' + STETH + '"/><path class="smd-ld-trace" pathLength="100" d="' + STETH + '" stroke="var(--ld-acc)" stroke-width="4.2"/>' +
+        '<path d="M23 14l3 1m17-1-3 1" stroke-width="6"/><circle cx="79" cy="40" r="11"/><circle cx="79" cy="40" r="4" fill="var(--ld-acc)" stroke="none"/>', null, 'stroke-width="3.3"');
+    },
+    aperture: function () {
+      var id = "smdLdA" + (++uid), b = "";
+      for (var i = 0; i < 8; i++) b += '<g transform="rotate(' + i * 45 + ')"><path class="smd-ld-blade" fill="' + (i === 1 ? "var(--ld-acc)" : "currentColor") + '" stroke="none" d="M-5.7 -11 L3.4 -11 L65 -72.6 H-5.7 Z"/></g>';
+      return nsvg('<defs><clipPath id="' + id + '"><circle r="40"/></clipPath></defs><g clip-path="url(#' + id + ')">' + b + "</g>", "-50 -50 100 100", 'stroke-width="0"');
+    },
+    signature: function () {
+      var b = "";
+      for (var i = 0; i < 8; i++) b += '<path class="smd-ld-silk" style="--i:' + i + '" d="M' + (71 + i * 0.6).toFixed(1) + " " + (17 + i * 3.6).toFixed(1) + " C 37 " + (1 + i * 4) + " 5 " + (34 + i * 3.5).toFixed(1) + " 49 " + (40 + i * 3.5).toFixed(1) + " S 64 " + (87 + i * 3.6).toFixed(1) + " " + (23 + i * 0.6).toFixed(1) + " " + (64 + i * 3.6).toFixed(1) + '"/>';
+      return nsvg(b, null, 'stroke-width="2.45"');
+    }
+  };
+  /* look: "pen-cardio" and the like (STYLES x SPECS). */
+  function styledLook(look) {
+    var k = look.split("-"), st = k[0], d = SPEC[k[1]];
+    function mark(attrs) { return '<path pathLength="100" d="' + d[0] + '" ' + (attrs || "") + '/><path pathLength="100" d="' + d[1] + '" ' + (attrs || "") + "/>"; }
+    if (st === "pen") return nsvg(mark('opacity=".14"') + mark('class="smd-ld-pen"'));
+    if (st === "focus") {
+      var id = "smdLdF" + (++uid);
+      return nsvg('<defs><clipPath id="' + id + '"><circle class="smd-ld-lens" cx="50" cy="50" r="24"/></clipPath></defs>' + mark('opacity=".38"') +
+        '<g clip-path="url(#' + id + ')" stroke="var(--ld-acc)" stroke-width="4.6">' + mark() + "</g>");
+    }
+    if (st === "dots") return nsvg(mark('class="smd-ld-pd" stroke-width="3.6"'));
+    if (st === "layers") return nsvg('<g stroke-width="1.6"><g class="smd-ld-layer" style="--x:-6px;--y:6px" opacity=".36">' + mark() + '</g><g class="smd-ld-layer" style="--x:6px;--y:-6px" stroke="var(--ld-acc)">' + mark() + "</g>" + mark() + "</g>");
+    return nsvg('<path d="' + d[0] + '"/><path class="smd-ld-act" style="--o:' + d[2] + ";--m:" + d[3] + '" d="' + d[1] + '" stroke="var(--ld-acc)"/>');
+  }
+  function lookVis(look) { return VIS[look] ? VIS[look]() : SPECIAL[look] ? SPECIAL[look]() : styledLook(look); }
+  /* Each place shows its looks in turn, one more each time it loads, remembered across opens. */
+  var forced = null;
+  function pickLook(kind) {
+    if (forced) return forced;
+    var set = SLOT_LOOKS[kind], i = 0;
+    try { i = (parseInt(localStorage.getItem("smd_ld_turn_" + kind), 10) + 1) || 0; } catch (e) {}
+    i = i % set.length;
+    try { localStorage.setItem("smd_ld_turn_" + kind, String(i)); } catch (e) {}
+    return set[i];
   }
 
   /* The line under the loader: a fact, or now and then a funny line (nextLine, above). */
@@ -432,19 +515,19 @@
       return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) < 110;
     } catch (e) { return false; }
   }
-  /* kind: a loader kind or a module name. withFact: show the rotating line under it (default: only for study). The
-     spinner never shows one, whatever the caller asks. */
-  function html(kind, withFact) {
+  /* kind: a loader kind or a module name. Every loader carries a line, a fact or now and then a funny one (owner
+     2026-12-17: "should have the quote or whatever fact with it"); withFact is kept for old callers and ignored.
+     look: one of LOOKS, to show that one (the preview and the tests); otherwise the place shows its next look. */
+  function html(kind, withFact, look) {
     kind = kindFor(kind);
-    if (withFact === undefined) withFact = kind === "study";
-    if (kind === "pulse") withFact = false;
-    var f = "", hint = HINT[kind];
-    if (withFact) { if (!timer) next(); arm(); f = '<p class="smd-ld-fact">' + fact + "</p>"; }
+    if (LOOKS.indexOf(look) < 0) look = pickLook(kind);
+    var hk = CLASSIC.indexOf(look) >= 0 ? look : "x";
+    if (!timer) next(); arm();
     /* The root carries smd-ld-<kind>, so no inner part may use a class of that form (scan, eye, scope, think, pulse). */
-    return '<div class="smd-ld smd-ld-' + kind + (withFact ? "" : " nofact") + (pageDark() ? " dk" : "") + '" data-no-skel data-kind="' + kind + '" style="--ld-acc:' + ACCENT[kind] + '">' +
-      '<div class="smd-ld-st' + (kind === "scan" || kind === "image" || kind === "eye" ? " drag" : "") + '" data-ld="' + kind + '">' + DIAL +
-      '<div class="smd-ld-vis" aria-hidden="true">' + VIS[kind]() + "</div></div>" + f +
-      (hint ? '<p class="smd-ld-hint" aria-hidden="true">' + hint + "</p>" : "") + "</div>";
+    return '<div class="smd-ld smd-ld-' + kind + (pageDark() ? " dk" : "") + '" data-no-skel data-kind="' + kind + '" data-look="' + look + '" style="--ld-acc:' + ACCENT[kind] + '">' +
+      '<div class="smd-ld-st' + (hk === "scan" || hk === "image" || hk === "eye" ? " drag" : "") + '" data-ld="' + hk + '">' +
+      '<div class="smd-ld-vis" aria-hidden="true">' + lookVis(look) + '</div></div><p class="smd-ld-fact">' + fact + "</p>" +
+      '<p class="smd-ld-hint" aria-hidden="true">' + HINT[hk] + "</p></div>";
   }
 
   /* ---------------- touch: one set of listeners on the document serves every loader, inline or full screen ---------------- */
@@ -490,9 +573,10 @@
       setTimeout(function () { c.classList.remove("go"); }, 950);
       say(s, "Card " + s.n + ". Tap to deal again.");
     },
-    pulse: function (stage, s) {
-      var p = stage.querySelector(".smd-ld-pl"); p.classList.add("done");
-      clearTimeout(s.doneT); s.doneT = setTimeout(function () { p.classList.remove("done"); }, 1700);
+    x: function (stage, s) {
+      var vis = stage.querySelector(".smd-ld-vis");
+      setRate(vis, 2.3); say(s, "Quicker, for a moment.", 2600);
+      clearTimeout(s.raceT); s.raceT = setTimeout(function () { setRate(vis, 1); }, 2500);
     }
   };
   TAP.ctg = TAP.capno;
@@ -584,7 +668,7 @@
     kind = kindFor(kind);
     var el = document.createElement("div"), c = { el: el, until: 0, pending: 0, cancelled: false, onBack: null, t: 0 };
     el.className = "smd-ld-cover" + (pageDark() ? " dk" : "");
-    el.innerHTML = '<button type="button" class="smd-ld-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="smd-ld-sr" role="status">Loading</span>' + html(kind, !NO_COVER_FACT[kind]);
+    el.innerHTML = '<button type="button" class="smd-ld-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="smd-ld-sr" role="status">Loading</span>' + html(kind);
     document.body.appendChild(el);
     el.firstChild.addEventListener("click", function () {
       c.cancelled = true; hide(c);
@@ -631,5 +715,8 @@
       return v;
     }, function (e) { c.pending--; hide(c); throw e; });
   }
-  window.SMD_LOADER = { html: html, during: during, hold: hold, kindFor: kindFor, contextKind: contextKind, kinds: KINDS.slice() };
+  window.SMD_LOADER = { html: html, during: during, hold: hold, kindFor: kindFor, contextKind: contextKind, kinds: KINDS.slice(),
+    looks: LOOKS.slice(), slotLooks: SLOT_LOOKS,
+    /* force(look): every loader shows that look until force(null). For the preview page and the UI tests only. */
+    force: function (look) { forced = LOOKS.indexOf(look) >= 0 ? look : null; } };
 })();

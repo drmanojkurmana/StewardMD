@@ -430,4 +430,421 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(unvLim.withinLimitsQualifier && /UNVERIFIED/i.test(unvLim.withinLimitsQualifier));
   assert.ok(unvLim.comparisons.every((c) => c.status === "PASS_UNVERIFIED"));
   assert.ok(unvProf.excerptHashNote && /NOT live capture/i.test(unvProf.excerptHashNote));
+
+  // v36: checkGuidelineExcerptHashConsistency & verifyUserUploadedGuidelineCapture
+  const badHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: "Different text",
+    journalExcerptSha256: "deadbeef",
+    reportingExcerptText: "STROBE text",
+    reportingExcerptSha256: "abcd"
+  });
+  assert.equal(badHash.ok, false);
+  assert.ok(badHash.issues.some((i) => i.code === "guideline_excerpt_hash_mismatch"));
+
+  const okHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: unvProf.guidelineExcerpt,
+    journalExcerptSha256: unvProf.guidelineExcerptSha256,
+    reportingExcerptText: "STROBE Statement checklist items",
+    reportingExcerptSha256: "1234"
+  });
+  assert.equal(okHash.ok, true);
+
+  const userUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "rguhs-circular-2025.pdf",
+    fileSha256: "a".repeat(64),
+    extractedText: "Rajiv Gandhi University of Health Sciences dissertation guidelines: maximum 25000 words, abstract 500 words.",
+    realUserUpload: true,
+    provenance: { uploadedBy: "Dr. Meera Nair", sessionId: "sess_real_01", uploadedAt: "2026-12-17T09:59:00Z" },
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(userUp.ok, true);
+  assert.equal(userUp.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+  const verLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, userUp.profile);
+  assert.equal(verLim.withinLimitsStatus, "PASS");
+  assert.equal(verLim.withinLimitsVerified, true);
+
+  // v37: generated stub guideline upload must be rejected (UNVERIFIED + generated_guideline_stub_rejected)
+  const stubUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "pilot_1_rguhs_circular.pdf",
+    fileSha256: "b".repeat(64),
+    extractedText: "QA_GENERATED_GUIDELINE_FIXTURE RGUHS circular stub",
+    isQaGeneratedStub: true,
+    realUserUpload: false,
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(stubUp.ok, false);
+  assert.equal(stubUp.limitsVerifiedStatus, "UNVERIFIED");
+  assert.ok(stubUp.issues.some((i) => i.code === "generated_guideline_stub_rejected"));
+
+  // v37: derivePilotPersonaOutcome derives RED/wouldPay=false when fixture screening is active
+  const fixDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "sr", errorTriggered: false, guidanceUsed: null, completedAction: "selected_sr", timestamp: "2026-12-17T10:00:00Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "PROSPERO", messyInput: "none", errorTriggered: true, guidanceUsed: "unverified_prospero_id_in_manuscript", completedAction: "omitted_id", timestamp: "2026-12-17T10:01:00Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Screen", messyInput: "fixture", errorTriggered: false, guidanceUsed: null, completedAction: "reviewed_fixture", timestamp: "2026-12-17T10:02:00Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Ethics", messyInput: "waiver", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T10:03:00Z", viewportWidthPx: 390 },
+    { stepId: 5, promptShown: "Sign", messyInput: "sign", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T10:04:00Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { screeningDerivedMode: "fixture_or_unverified_screening" });
+  assert.equal(fixDerived.readiness, "RED");
+  assert.equal(fixDerived.submissionBlocked, true);
+  assert.equal(fixDerived.wouldPay, null);
+
+  // v38: boundPackage QA_SIMULATED forces RED + wouldPay=false even with explicit would_pay_prompt step
+  const qaBoundDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "thesis", errorTriggered: false, guidanceUsed: null, completedAction: "selected", timestamp: "2026-12-17T09:04:17Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "Ethics", messyInput: "iec", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T09:10:42Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Data", messyInput: "csv", errorTriggered: false, guidanceUsed: null, completedAction: "cleaned", timestamp: "2026-12-17T09:16:11Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Sign", messyInput: "qa_sim", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T09:22:38Z", viewportWidthPx: 390 },
+    { stepId: "would_pay_prompt", explicitWouldPayStep: true, wouldPayAnswer: true, promptShown: "Would you pay for this export?", messyInput: "yes_if_unlocked", errorTriggered: false, guidanceUsed: null, completedAction: "answered_would_pay", timestamp: "2026-12-17T09:26:14Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { boundPackage: { readiness: "RED", submissionBlocked: true, qaSimulatedReadiness: true, signingVerificationBasis: "QA_SIMULATED_AUTHENTICATED_SESSION" } });
+  assert.equal(qaBoundDerived.readiness, "RED");
+  assert.equal(qaBoundDerived.submissionBlocked, true);
+  assert.equal(qaBoundDerived.wouldPay, false);
+
+  // Orchestrator: verifyManualGuidelinePaste & real per-tap >=1s signing
+  const profCoh = phase1.loadJournalProfile("cohort");
+  const goodPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "Original Investigation word limit 3000 words, structured abstract max 350 words, max 5 tables and figures combined.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>",
+    sessionId: "sess_real_tap_1",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(goodPaste.ok, true);
+  assert.equal(goodPaste.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+
+  const stubPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "QA_GENERATED_GUIDELINE_FIXTURE stub limits maximum 3000 words",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>",
+    sessionId: "sess_real_tap_1",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(stubPaste.ok, false);
+  assert.equal(stubPaste.limitsVerifiedStatus, "UNVERIFIED");
+  assert.ok(stubPaste.issues.some((i) => i.code === "generated_guideline_stub_rejected" && i.guidance));
+
+  const shortPaste = phase1.verifyManualGuidelinePaste(profCoh, {
+    pastedText: "too short",
+    confirmedBy: "Dr. Kavya Deshpande",
+    sessionId: "sess_real_tap_1"
+  });
+  assert.equal(shortPaste.ok, false);
+  assert.ok(shortPaste.issues.some((i) => i.code === "generated_guideline_stub_rejected" && i.guidance));
+
+  const validNameShortPaste = phase1.verifyUserUploadedGuidelineCapture(profCoh, {
+    fileName: "cohort-manual-paste.txt",
+    fileSha256: "c".repeat(64),
+    extractedText: "too short",
+    realUserUpload: true,
+    isQaGeneratedStub: false,
+    provenance: { uploadedBy: "Dr. Kavya Deshpande", sessionId: "sess_real_tap_1", uploadedAt: "2026-12-17T10:00:00Z" },
+    confirmedByUser: true,
+    confirmedBy: "Dr. Kavya Deshpande",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(validNameShortPaste.ok, false);
+  assert.ok(validNameShortPaste.issues.some((i) => i.code === "guideline_excerpt_not_in_capture" && i.guidance));
+
+  const realTapSign = phase1.validateSignedDeclarations({
+    funding: { statement: "None.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:00.000Z" },
+    coi: { statement: "None.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:00:01.350Z" },
+    credit: { statement: "Both.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:02.900Z" },
+    dataAvailability: { statement: "CSV.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:00:04.200Z" },
+    aiUse: { statement: "Binding.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:00:05.800Z" }
+  }, { title: "Cohort" }, {
+    signerIdentity: "Dr. Kavya Deshpande <kavya@jss.edu>",
+    sessionId: "rmd_sess_123",
+    signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION"
+  });
+  assert.equal(realTapSign.ok, true);
+  assert.equal(realTapSign.distinctTimestamps, true);
+
+  // v45: Local SR screening wizard TA count, self-adjudication guard, and QA provenance honesty
+  globalThis.SMD_RESEARCH = globalThis.SMD_RESEARCH || {};
+  globalThis.SMD_RESEARCH.gates = require(path.join(ROOT, "research-submission-gates.js"));
+  globalThis.SMD_RESEARCH.datasetEngine = require(path.join(ROOT, "research-dataset-engine.js"));
+  require(path.join(ROOT, "research-screen-screening.js"));
+  const scrMod = globalThis.SMD_RESEARCH.screens.screening;
+  scrMod.initLocalWizard([
+    { record_id: "R1", consensus_stage: "excluded_title_abstract", disagreement: "no" },
+    { record_id: "R2", consensus_stage: "excluded_title_abstract", disagreement: "yes" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", disagreement: "no" },
+    { record_id: "R4", consensus_stage: "included", disagreement: "yes" }
+  ], {
+    reviewerName: "Dr. Ananya Subramanian",
+    adjudicatorName: "Dr. Ananya Subramanian",
+    searchExports: [{ database: "PubMed", sourceType: "database", records: [{ pmid: "1001" }, { pmid: "1002" }, { pmid: "1003" }, { pmid: "1004" }] }],
+    isScriptedQaRun: true
+  });
+  scrMod.recordLocalDecision("R2", "excluded_title_abstract", "Off-topic");
+  scrMod.recordLocalDecision("R4", "included", "");
+  const selfSnap = scrMod.getLocalWizardState();
+  assert.equal(selfSnap.records.find((r) => r.record_id === "R4").adjudicator_id, "");
+  assert.equal(selfSnap.records.find((r) => r.record_id === "R4").single_reviewer_resolution, true);
+  assert.equal(selfSnap.screeningProvenance.distinctAdjudicatorUsed, false);
+  assert.equal(selfSnap.screeningProvenance.provenanceMode, "QA_SIMULATED_AUTHENTICATED_SESSION");
+  assert.equal(selfSnap.screeningProvenance.isFixtureScreening, true);
+  assert.equal(selfSnap.screeningProvenance.authenticatedSessionId, "");
+  assert.equal(selfSnap.screeningProvenance.reviewers.some((r) => /Authenticated/i.test(r.role)), false);
+  assert.match(selfSnap.screeningProvenance.requiredClinicianScope, /1 automated-only TA exclusions out of 2 total TA/);
+  assert.ok((selfSnap.derivedPrisma?.recordsIdentified || 0) > 0);
+  assert.equal(selfSnap.derivedPrisma?.arithmeticClosed, true);
+  assert.equal(typeof selfSnap.derivedPrisma?.crossSourceDuplicatesRemoved, "number");
+  assert.ok(selfSnap.derivedPrisma?.equations?.dedupCheck);
+
+  const spacedQaDeriv = gates.deriveScreeningProvenance([
+    { record_id: "R1", consensus_stage: "excluded_title_abstract", disagreement: "no" },
+    { record_id: "R2", consensus_stage: "excluded_title_abstract", disagreement: "yes" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", disagreement: "no" },
+    { record_id: "R4", consensus_stage: "included", disagreement: "yes" }
+  ], {
+    isScriptedQaRun: true,
+    provenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION",
+    clinicianWizardEvents: [
+      { record_id: "R2", timestamp: "2026-12-17T10:00:00Z" },
+      { record_id: "R3", timestamp: "2026-12-17T10:00:23Z" },
+      { record_id: "R4", timestamp: "2026-12-17T10:00:54Z" }
+    ]
+  }, "2026-12-17T09:00:00Z");
+  assert.equal(spacedQaDeriv.isQaSimulated, true);
+  assert.equal(spacedQaDeriv.hasAuthSession, false);
+  assert.equal(spacedQaDeriv.derivedMode, "qa_simulated_wizard_events");
+
+  // v46: Real per-author non-QA signing + completed manual guideline paste -> GREEN, while QA-simulated flips RED
+  const realProf = phase1.loadJournalProfile("cohort");
+  const manualPasteOk = phase1.verifyManualGuidelinePaste(realProf, {
+    pastedText: "JAMA Network Open Original Investigation limits: main text maximum 3000 words, structured abstract max 350 words, up to 5 tables and figures combined.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya@jss.edu>",
+    sessionId: "rmd_sess_real_doctor_1",
+    confirmedAt: "2026-12-17T10:05:00.000Z"
+  }, { title: "CKD Pathway Cohort Study" });
+  assert.equal(manualPasteOk.ok, true);
+  assert.equal(manualPasteOk.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+  const realLimCheck = phase1.checkJournalLimits({ mainWords: 2050, abstractWords: 280, referencesCount: 18, tablesCount: 2, figuresCount: 2, tablesAndFiguresCount: 4 }, manualPasteOk.profile, { studyType: "cohort" });
+  assert.equal(realLimCheck.withinLimits, true);
+
+  const realDecls = {
+    funding: { statement: "Institutional seed grant.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:06:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:06:01.350Z" },
+    credit: { statement: "All authors contributed.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:06:02.900Z" },
+    dataAvailability: { statement: "De-identified CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-17T10:06:04.200Z" },
+    aiUse: { statement: "Statistical binding only.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya@jss.edu>", signedAt: "2026-12-17T10:06:05.800Z" }
+  };
+  const realIdOk = phase1.validateIdentityEthicsConsent({
+    title: "CKD Pathway Cohort Study",
+    studyType: "cohort",
+    authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda",
+    affiliations: "Department of Nephrology, JSS Medical College, Mysuru",
+    correspondingEmail: "kavya.deshpande@jss.edu",
+    hasEthicsOrWaiver: true,
+    expectedIecNumber: "IEC/JSS/2023/209",
+    ethicsText: "IEC/JSS/2023/209 approved 14/12/2023.",
+    ethicsExtractionConfirmation: { confirmedByUser: true, confirmedBy: "Dr. Kavya Deshpande", confirmedAt: "2026-12-17T10:04:00Z" },
+    hasConsent: true,
+    declarations: realDecls,
+    signingMeta: { signerIdentity: "Dr. Kavya Deshpande <kavya@jss.edu>", sessionId: "rmd_sess_real_doctor_1", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION" }
+  }, { title: "CKD Pathway Cohort Study" });
+  const genuineGreen = phase1.evaluatePhase1Readiness({
+    intake: { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", institution: "JSS Mysuru" },
+    journalCheck: realLimCheck,
+    guidelineCaptureCheck: manualPasteOk,
+    identityCheck: realIdOk,
+    signingProvenance: { signerIdentity: "Dr. Kavya Deshpande <kavya@jss.edu>", sessionId: "rmd_sess_real_doctor_1", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION" }
+  });
+  assert.equal(genuineGreen.light, "GREEN");
+  assert.equal(genuineGreen.submissionBlocked, false);
+
+  const qaBlocked = phase1.evaluatePhase1Readiness({
+    intake: { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", institution: "JSS Mysuru" },
+    journalCheck: realLimCheck,
+    guidelineCaptureCheck: manualPasteOk,
+    identityCheck: realIdOk,
+    signingProvenance: { signerIdentity: "Dr. Kavya Deshpande <kavya@jss.edu>", sessionId: "qa_sim_sess_1", signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION" }
+  });
+  assert.equal(qaBlocked.light, "RED");
+  assert.equal(qaBlocked.submissionBlocked, true);
+});
+
+test("v47 phase1: buildSigningAttestationReceipt, coauthor_attestation_incomplete, and real per-author signing + manual 403 guideline completion -> GREEN", () => {
+  const realProf = phase1.loadJournalProfile("cohort");
+  const manualPasteOk = phase1.verifyManualGuidelinePaste(realProf, {
+    fileName: "cohort-manual-guideline-limits.txt",
+    pastedText: "JAMA Network Open Original Investigation: Abstract <= 350 words (structured), Main Body <= 3,000 words, up to 5 tables/figures combined, STROBE checklist required.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>",
+    confirmedAt: "2026-12-18T00:10:00Z",
+    sessionId: "rmd_sess_real_doctor_v47"
+  }, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(manualPasteOk.ok, true);
+  assert.equal(manualPasteOk.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+
+  const realLimCheck = phase1.checkJournalLimits({
+    mainWords: 2073,
+    abstractWords: 280,
+    totalPdfWords: 2570,
+    referencesCount: 18,
+    tablesAndFiguresCount: 4
+  }, manualPasteOk.profile, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(realLimCheck.withinLimitsStatus, "PASS");
+
+  // Single signer on 2-author manuscript when requireAllAuthorsSigned=true must fail with coauthor_attestation_incomplete
+  const singleSignerDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:01.300Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:02.600Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:03.900Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:05.200Z" }
+  };
+  const missingCoRes = phase1.validateSignedDeclarations(
+    singleSignerDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  );
+  assert.equal(missingCoRes.ok, false);
+  assert.ok(missingCoRes.issues.some((i) => i.code === "coauthor_attestation_incomplete" && Array.isArray(i.missingCoAuthors) && i.missingCoAuthors.includes("Dr. Arjun Menon") && i.guidance));
+
+  // Two distinct co-author signers with >=1s timestamps -> receiptSha256 + GREEN readiness
+  const multiSignerDecls = Object.assign({}, singleSignerDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:02.600Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:05.200Z" }
+  });
+  const realIdOk = phase1.validateIdentityEthicsConsent({
+    title: "CKD Pathway Cohort Study",
+    studyType: "cohort",
+    authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon",
+    affiliations: "Department of Nephrology, JSS Medical College, Mysuru",
+    correspondingEmail: "kavya.deshpande@jss.edu",
+    hasEthicsOrWaiver: true,
+    expectedIecNumber: "IEC/JSS/2023/209",
+    ethicsText: "IEC/JSS/2023/209 approved 14/12/2023.",
+    ethicsExtractionConfirmation: { confirmedByUser: true, confirmedBy: "Dr. Kavya Deshpande", confirmedAt: "2026-12-18T00:10:30Z" },
+    hasConsent: true,
+    declarations: multiSignerDecls,
+    signingMeta: { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  }, { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" });
+  assert.equal(realIdOk.ok, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.allListedAuthorsSigned, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.distinctSignerCount, 2);
+  assert.match(realIdOk.declarationsSummary.attestationReceipt.receiptSha256, /^[0-9a-f]{64}$/);
+
+  const genuineGreen = phase1.evaluatePhase1Readiness({
+    intake: { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon", institution: "JSS Mysuru" },
+    journalCheck: realLimCheck,
+    guidelineCaptureCheck: manualPasteOk,
+    identityCheck: realIdOk,
+    signingProvenance: realIdOk.declarationsSummary.signingProvenance
+  });
+  assert.equal(genuineGreen.light, "GREEN");
+  assert.equal(genuineGreen.submissionBlocked, false);
+});
+
+test("v48 phase1: recomputable attestationReceipt canonical payload + unbound_signer_identity enforcement", () => {
+  const unboundDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:04.500Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:14.200Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:19.000Z" }
+  };
+  const failRes = phase1.validateSignedDeclarations(
+    unboundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(failRes.ok, false);
+  assert.ok(failRes.issues.some((i) => i.code === "unbound_signer_identity" && i.unboundSigners.includes("Prof. Rajeshwari Gowda")));
+
+  const boundDecls = Object.assign({}, unboundDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:14.200Z" }
+  });
+  const okRes = phase1.validateSignedDeclarations(
+    boundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.attestationReceipt.allSignersHaveBoundEmail, true);
+  assert.equal(okRes.attestationReceipt.unboundSigners.length, 0);
+  assert.equal(phase1.getSha256(okRes.attestationReceipt.canonicalReceiptPayload), okRes.attestationReceipt.receiptSha256);
+  for (const k of Object.keys(okRes.attestationReceipt.perDeclarationReceipts)) {
+    const p = okRes.attestationReceipt.perDeclarationReceipts[k];
+    assert.ok(p.signerEmail && p.canonicalInput);
+    assert.equal(phase1.getSha256(p.canonicalInput), p.attestationSha256);
+  }
+});
+
+test("v50 phase1: pilot invite onboarding, rescue recorder, and real-session pass vs QA/rescue blocks", () => {
+  const invite = phase1.createPilotInviteLink({
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    baseUrl: "https://stewardmd.in/index.html",
+    invitedBy: "ResearchMD Lead"
+  });
+  assert.match(invite.inviteId, /^rmd_inv_[0-9a-f]{12}$/);
+  assert.ok(invite.inviteUrl.includes("rmd_pilot_invite=" + invite.inviteId));
+  assert.ok(Array.isArray(invite.onboardingChecklist) && invite.onboardingChecklist.length >= 3);
+
+  const qaSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "",
+    authenticatedUser: "",
+    isScriptedQaRun: true
+  });
+  assert.equal(qaSess.isFixture, true, "Empty or QA session must keep isFixture=true");
+  const qaFinal = phase1.finalizePilotSessionBundle(
+    qaSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(qaFinal.isGenuineUnaidedPass, false);
+
+  const rescuedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  assert.equal(rescuedSess.isFixture, false);
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(rescuedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotRescue(rescuedSess, { stepId: "step_3", reason: "Clarified CSV header", assistedBy: "Support", minutesLost: 4 });
+  phase1.recordPilotWouldPay(rescuedSess, true, "Very useful once explained", "INR 999");
+  const rescuedFinal = phase1.finalizePilotSessionBundle(
+    rescuedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(rescuedFinal.totalRescues, 1);
+  assert.equal(rescuedFinal.derivedOutcome.wouldPay, false, "Rescue must force wouldPay=false");
+  assert.equal(rescuedFinal.isGenuineUnaidedPass, false, "Any recorded rescue must block genuine unaided pass");
+
+  const unaidedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(unaidedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(unaidedSess, true, "Completed from messy Excel to PDF unaided", "INR 999");
+  const unaidedFinal = phase1.finalizePilotSessionBundle(
+    unaidedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(unaidedFinal.isFixture, false);
+  assert.equal(unaidedFinal.totalRescues, 0);
+  assert.equal(unaidedFinal.derivedOutcome.wouldPay, true);
+  assert.equal(unaidedFinal.isGenuineUnaidedPass, true);
+  assert.equal(phase1.getSha256(unaidedFinal.canonicalBundlePayload), unaidedFinal.bundleSha256);
 });

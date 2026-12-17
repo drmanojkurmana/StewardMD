@@ -127,8 +127,12 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
   (og-273..296, segments `pharynx` 0-16 cm and `uos` 16-19 cm) are zoom crops of ONE AI Gemini hypopharynx image
   (`scripts/endolab-pharynx-frames.py`, CC BY-SA 3.0 via its Wikimedia reference; no free real pharynx footage
-  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Only the antrum, pylorus and bulb stay
-  drawn (`covers()` follows the segments that have frames). Lesion cases (oesophagitis, ulcer) stay drawn:
+  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Antrum, pylorus and bulb (og-297..318)
+  and retroflexion (og-319..330, segment `retro`, near as the scope pulls back) are zoom crops of two real HyperKvasir
+  stills (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl53); the bulb is the run into the pyloric opening
+  (the D2 frames have circular folds, wrong for a bulb). Every OGD segment now has real frames.
+  A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
+  with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
   HyperKvasir patches (`decal-polyp-N.png`, `decals.json`, colour-matched within 25 %); IIb has no patch and stays
   drawn. Real caecal landmarks: `ao`/`icv` points on rc.json frames; a photo counts when the real one is central.

@@ -287,6 +287,7 @@
           '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
+      (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="true">' + icon("videocam") + "<span>Real view</span></button>" : "") +
       (photosOn() ? '<button class="edl-btn" data-act="realpic">' + icon("image") + "<span>Real photo</span></button>" : "") +
       "</div></div>" +
       '<div class="edl-caps" id="edlCaps"></div>' +
@@ -332,6 +333,7 @@
       var cf = $("edlComfort"); if (cf) { cf.style.width = Math.round(s.comfort) + "%"; cf.className = s.comfort < 30 ? "bad" : (s.comfort < 60 ? "warn" : ""); }
       if (r.coached) set("edlCoach", M.coach(s));
       var rb = $("edlRetro"); if (rb) { rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
+      var rv = $("edlReal"); if (rv) { var rvOn = G.ENDOLAB_VIDEO.on(); rv.classList.toggle("on", rvOn); rv.setAttribute("aria-pressed", rvOn ? "true" : "false"); }
       var nb = $("edlNbi"); if (nb) { var nbOn = s.light === "nbi"; nb.classList.toggle("on", nbOn); nb.setAttribute("aria-pressed", nbOn ? "true" : "false"); }
       if (s.msgs.length !== r.msgN) { r.msgN = s.msgs.length; if (s.msgs.length) toastRun(s.msgs[s.msgs.length - 1].text); }
     }
@@ -613,6 +615,8 @@
     if (act === "finish") return finish();
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
+    // Real view on: real endoscopy frames where the lab has them; off: the 3D view everywhere (kept across sessions).
+    if (act === "realview") { try { G.localStorage.setItem("smd_endolab_video", G.ENDOLAB_VIDEO.on() ? "0" : "1"); } catch (e) {} return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
     if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
     if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }

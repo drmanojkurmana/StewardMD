@@ -190,3 +190,9 @@ test("upload-app-media --only keeps just the named folders (the manual App media
   assert.deepEqual(onlyIn(files, ["clinix/heart-sounds/audio", "clinix/lung-sounds/audio"]).map((f) => f.rel),
     ["clinix/heart-sounds/audio/hs02/a.mp4", "clinix/lung-sounds/audio/rs01/b.mp4"]);
 });
+
+test("an exact redrawn figure has a small first look; nothing else does", () => {
+  assert.equal(RM.smallPath("figs-redraw/surgery-x/surgery-fig-0001-g.jpg"), "figs-redraw/surgery/surgery-fig-0001-g.webp");
+  assert.equal(RM.smallPath("figs-redraw/paediatrics-v2-x/a-1.webp"), "figs-redraw/paediatrics-v2/a-1.webp");
+  for (const p of ["figs-redraw/surgery/a.webp", "figs-redraw/procedures/a.webp", "v1/lessons/media/x.webp", "", null]) assert.equal(RM.smallPath(p), null);
+});

@@ -1007,6 +1007,113 @@
     { key: "aiUse", label: "AI Assistance Disclosure Statement" }
   ];
 
+  function extractEmailAddress(str) {
+    var m = String(str || "").match(/<\s*([^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)\s*>/);
+    if (m) return m[1].trim().toLowerCase();
+    var m2 = String(str || "").match(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/);
+    return m2 ? m2[1].trim().toLowerCase() : "";
+  }
+
+  function buildSigningAttestationReceipt(declObj, signingMeta, bindMeta) {
+    var d = (declObj && typeof declObj === "object") ? declObj : {};
+    var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
+    var bm = (bindMeta && typeof bindMeta === "object") ? bindMeta : {};
+    var authorsRaw = Array.isArray(bm.authorsText) ? bm.authorsText.join(", ") : String(bm.authorsText || sm.authorsText || "");
+    var listedAuthors = authorsRaw ? authorsRaw.split(",").map(function (a) { return String(a || "").trim(); }).filter(Boolean) : [];
+    var emailMapRaw = (bm.coAuthorEmails && typeof bm.coAuthorEmails === "object") ? bm.coAuthorEmails : ((sm.coAuthorEmails && typeof sm.coAuthorEmails === "object") ? sm.coAuthorEmails : {});
+    var emailLookup = {};
+    var ek;
+    for (ek in emailMapRaw) {
+      if (Object.prototype.hasOwnProperty.call(emailMapRaw, ek) && emailMapRaw[ek]) {
+        emailLookup[String(ek || "").replace(/<[^>]+>/g, "").trim().toLowerCase()] = String(emailMapRaw[ek]).trim().toLowerCase();
+      }
+    }
+    var seenNames = {};
+    var signerMap = {};
+    var distinctSigners = [];
+    var perDeclarationReceipts = {};
+    var datasetHash = String(bm.datasetHash || sm.datasetHash || "");
+    var titleStr = String(bm.title || sm.title || "");
+    var i;
+    for (i = 0; i < REQUIRED_DECLARATIONS.length; i++) {
+      var item = REQUIRED_DECLARATIONS[i];
+      var entry = d[item.key] || {};
+      var sb = String(entry.signedBy || "").trim();
+      var sat = String(entry.signedAt || "").trim();
+      var stmt = String(entry.statement || "").trim();
+      var sbClean = sb.replace(/<[^>]+>/g, "").trim();
+      var sEmail = extractEmailAddress(sb) || String(entry.signerEmail || "").trim().toLowerCase() || (sbClean ? (emailLookup[sbClean.toLowerCase()] || "") : "");
+      if (!sEmail && sbClean && listedAuthors.length && sbClean.toLowerCase() === listedAuthors[0].replace(/<[^>]+>/g, "").trim().toLowerCase()) {
+        sEmail = String(bm.correspondingEmail || sm.correspondingEmail || "").trim().toLowerCase();
+      }
+      var sbCanonical = (sbClean && sEmail && sb.indexOf("<") < 0) ? (sbClean + " <" + sEmail + ">") : sb;
+      var signedOk = Boolean(entry.confirmedByUser === true || (entry.qaSimulatedAutoSigned === true && /QA_SIMULATED/i.test(String(sm.signingProvenanceMode || ""))));
+      if (signedOk && sbCanonical) {
+        if (sbClean && !seenNames[sbClean.toLowerCase()]) {
+          seenNames[sbClean.toLowerCase()] = true;
+          distinctSigners.push(sbCanonical);
+        }
+        if (sbClean) {
+          var sk = sbClean.toLowerCase();
+          if (!signerMap[sk]) {
+            signerMap[sk] = { name: sbClean, email: sEmail, hasBoundEmail: Boolean(sEmail), declarationsSigned: [] };
+          } else if (!signerMap[sk].email && sEmail) {
+            signerMap[sk].email = sEmail;
+            signerMap[sk].hasBoundEmail = true;
+          }
+          signerMap[sk].declarationsSigned.push(item.key);
+        }
+      }
+      var canonicalInput = [item.key, sbCanonical, sat, stmt, datasetHash, titleStr].join("|");
+      perDeclarationReceipts[item.key] = {
+        signed: Boolean(signedOk && sbCanonical && sat),
+        signedBy: sbCanonical,
+        signerName: sbClean,
+        signerEmail: sEmail,
+        signedAt: sat,
+        canonicalInput: canonicalInput,
+        attestationSha256: getSha256(canonicalInput)
+      };
+    }
+    var missingCoAuthors = [];
+    for (var li = 0; li < listedAuthors.length; li++) {
+      var authName = listedAuthors[li].replace(/<[^>]+>/g, "").trim();
+      if (authName && !seenNames[authName.toLowerCase()]) {
+        missingCoAuthors.push(authName);
+      }
+    }
+    var signerIdentities = [];
+    var unboundSigners = [];
+    var smk;
+    for (smk in signerMap) {
+      if (Object.prototype.hasOwnProperty.call(signerMap, smk)) {
+        signerIdentities.push(signerMap[smk]);
+        if (!signerMap[smk].email) unboundSigners.push(signerMap[smk].name);
+      }
+    }
+    var allSignersHaveBoundEmail = signerIdentities.length > 0 && unboundSigners.length === 0;
+    var allListedAuthorsSigned = listedAuthors.length > 0 && missingCoAuthors.length === 0 && distinctSigners.length > 0;
+    var canonicalReceiptPayload = JSON.stringify(perDeclarationReceipts);
+    return {
+      schemaVersion: "v48-signing-attestation-receipt",
+      signingProvenanceMode: String(sm.signingProvenanceMode || "UNSPECIFIED"),
+      sessionId: String(sm.sessionId || ""),
+      datasetHash: datasetHash,
+      listedAuthors: listedAuthors,
+      listedAuthorsCount: listedAuthors.length,
+      distinctSigners: distinctSigners,
+      distinctSignerCount: distinctSigners.length,
+      signerIdentities: signerIdentities,
+      unboundSigners: unboundSigners,
+      allSignersHaveBoundEmail: allSignersHaveBoundEmail,
+      missingCoAuthors: missingCoAuthors,
+      allListedAuthorsSigned: allListedAuthorsSigned,
+      perDeclarationReceipts: perDeclarationReceipts,
+      canonicalReceiptPayload: canonicalReceiptPayload,
+      receiptSha256: getSha256(canonicalReceiptPayload)
+    };
+  }
+
   function validateSignedDeclarations(declObj, context, signingMeta) {
     var d = (declObj && typeof declObj === "object") ? declObj : {};
     var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
@@ -1086,6 +1193,31 @@
         });
       }
     }
+    var receipt = buildSigningAttestationReceipt(d, sm, {
+      authorsText: (context && context.authorsText) || sm.authorsText || "",
+      correspondingEmail: (context && context.correspondingEmail) || sm.correspondingEmail || "",
+      coAuthorEmails: (context && context.coAuthorEmails) || sm.coAuthorEmails || {},
+      datasetHash: sm.datasetHash || (context && context.datasetHash) || "",
+      title: (context && context.title) || sm.title || ""
+    });
+    if (sm.requireAllAuthorsSigned === true && receipt.listedAuthorsCount >= 2 && !receipt.allListedAuthorsSigned) {
+      issues.push({
+        severity: "P0",
+        code: "coauthor_attestation_incomplete",
+        missingCoAuthors: receipt.missingCoAuthors.slice(),
+        listedAuthorsCount: receipt.listedAuthorsCount,
+        distinctSignerCount: receipt.distinctSignerCount,
+        message: "Multi-author per-author signing incomplete: " + receipt.missingCoAuthors.join(", ") + " must individually attest declarations before export."
+      });
+    }
+    if (sm.requireBoundSignerIdentities === true && receipt.unboundSigners && receipt.unboundSigners.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "unbound_signer_identity",
+        unboundSigners: receipt.unboundSigners.slice(),
+        message: "Per-author signing requires a bound email/account identity for every signer (" + receipt.unboundSigners.join(", ") + " missing institutional email)."
+      });
+    }
     attachGuidance(issues, context);
     return {
       ok: issues.length === 0,
@@ -1098,8 +1230,16 @@
       signingProvenance: {
         signerIdentity: signerId,
         sessionId: sessId,
-        signingProvenanceMode: provMode || "UNSPECIFIED"
+        signingProvenanceMode: provMode || "UNSPECIFIED",
+        distinctSigners: receipt.distinctSigners,
+        distinctSignerCount: receipt.distinctSignerCount,
+        listedAuthorsCount: receipt.listedAuthorsCount,
+        allListedAuthorsSigned: receipt.allListedAuthorsSigned,
+        allSignersHaveBoundEmail: receipt.allSignersHaveBoundEmail,
+        unboundSigners: receipt.unboundSigners,
+        receiptSha256: receipt.receiptSha256
       },
+      attestationReceipt: receipt,
       issues: issues
     };
   }
@@ -1184,6 +1324,7 @@
         distinctTimestamps: declCheck.distinctTimestamps,
         minGapSec: declCheck.minGapSec,
         signingProvenance: declCheck.signingProvenance,
+        attestationReceipt: declCheck.attestationReceipt,
         ok: declCheck.ok
       },
       issues: issues
@@ -2207,6 +2348,385 @@
     };
   }
 
+  function checkGuidelineExcerptHashConsistency(journalProfile, sourceMeta, context) {
+    var p = journalProfile || {};
+    var s = sourceMeta || {};
+    var issues = [];
+    var profExcerpt = String(p.guidelineExcerpt || "").trim();
+    var profSha = String(p.guidelineExcerptSha256 || (profExcerpt ? getSha256(profExcerpt) : "")).trim();
+    var srcJournalExcerpt = String(s.journalExcerptText || "").trim();
+    var srcJournalSha = String(s.journalExcerptSha256 || "").trim();
+    var srcReportingExcerpt = String(s.reportingExcerptText || "").trim();
+    var srcReportingSha = String(s.reportingExcerptSha256 || "").trim();
+
+    if (!profExcerpt || !srcJournalExcerpt || normalizeForExcerptMatch(profExcerpt) !== normalizeForExcerptMatch(srcJournalExcerpt) || profSha !== srcJournalSha) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcJournalSha,
+        message: "Journal profile excerpt or SHA-256 (" + (profSha ? profSha.slice(0, 8) : "missing") + ") does not match guideline-source.txt (" + (srcJournalSha ? srcJournalSha.slice(0, 8) : "missing") + ")."
+      });
+    }
+    if (srcReportingExcerpt && srcReportingSha && normalizeForExcerptMatch(srcReportingExcerpt) === normalizeForExcerptMatch(srcJournalExcerpt) && srcReportingExcerpt.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcReportingSha,
+        message: "Reporting guideline (EQUATOR) excerpt must be stored separately from target journal/university limits excerpt."
+      });
+    }
+    if (issues.length) {
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Excerpt Consistency", studyType: p.routeKey || "" });
+    }
+    return { ok: issues.length === 0, journalExcerptSha256: profSha, reportingExcerptSha256: srcReportingSha, issues: issues };
+  }
+
+  function verifyUserUploadedGuidelineCapture(profile, uploadMeta, context) {
+    var p = clonePlain(profile || {});
+    var u = uploadMeta || {};
+    var issues = [];
+    var warnings = [];
+    var fName = String(u.fileName || "").trim();
+    var fSha = String(u.fileSha256 || "").trim();
+    var fTextRaw = String(u.extractedText || "");
+    var fText = normalizeForExcerptMatch(fTextRaw);
+    var prov = (u.provenance && typeof u.provenance === "object") ? u.provenance : {};
+    var isStub = Boolean(
+      u.isQaGeneratedStub ||
+      u.realUserUpload === false ||
+      /qa[\s_-]*(?:generated|stub|fixture)/i.test(fTextRaw + " " + String(u.sourceType || "") + " " + String(prov.uploadedBy || ""))
+    );
+    var hasProv = Boolean(prov.uploadedBy && prov.sessionId && prov.uploadedAt);
+    var confirmed = Boolean(u.confirmedByUser && u.confirmedBy && u.confirmedAt);
+
+    if (isStub || u.realUserUpload !== true || !hasProv) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
+      warnings.push({
+        severity: "P1",
+        code: "guideline_limits_unverified_check_live",
+        message: "Guideline capture is a QA-generated stub or lacks live user upload provenance. Limits stay UNVERIFIED; upload the real PDF/screenshot from " + String(p.sourceUrl || "the official guidelines page") + ".",
+        limitsVerifiedStatus: "UNVERIFIED",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: isStub ? "QA_GENERATED_GUIDELINE_FIXTURE" : "UNVERIFIED_UPLOAD"
+      });
+      if (isStub || u.assertVerified) {
+        issues.push({
+          severity: "P0",
+          code: "generated_guideline_stub_rejected",
+          sourceUrl: String(p.sourceUrl || ""),
+          fileName: fName,
+          message: "An engine-generated stub or QA fixture guideline PDF (" + (fName || "stub") + ") cannot verify journal/university limits. Upload the real official PDF or screenshot in ResearchMD."
+        });
+      }
+      attachGuidance(warnings, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      return {
+        ok: false,
+        excerptVerified: false,
+        limitsVerifiedStatus: "UNVERIFIED",
+        limitsVerifiedDate: null,
+        isQaGeneratedStub: isStub,
+        profile: p,
+        issues: issues,
+        warnings: warnings
+      };
+    }
+
+    if (!fName || !/^[0-9a-f]{64}$/i.test(fSha) || fText.length < 40 || !confirmed) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_not_in_capture",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: "USER_UPLOAD_INCOMPLETE",
+        message: "User-uploaded journal/university guideline capture requires a readable PDF/screenshot with SHA-256, extracted text (>= 40 chars), and user confirmation."
+      });
+      attachGuidance(issues, context || { title: p.journalName || "User Guideline Upload", studyType: p.routeKey || "" });
+      return { ok: false, excerptVerified: false, limitsVerifiedStatus: "UNVERIFIED", limitsVerifiedDate: null, profile: p, issues: issues, warnings: warnings };
+    }
+    p.limitsVerifiedStatus = "VERIFIED_BY_USER_UPLOAD";
+    p.limitsVerifiedDate = String(u.confirmedAt).slice(0, 10);
+    p.userUploadedGuidelineFile = fName;
+    p.userUploadedGuidelineSha256 = fSha;
+    p.userConfirmedBy = String(u.confirmedBy);
+    p.uploadProvenance = clonePlain(prov);
+    return {
+      ok: true,
+      excerptVerified: true,
+      limitsVerifiedStatus: "VERIFIED_BY_USER_UPLOAD",
+      limitsVerifiedDate: p.limitsVerifiedDate,
+      userUploadedGuidelineFile: fName,
+      userUploadedGuidelineSha256: fSha,
+      uploadProvenance: clonePlain(prov),
+      profile: p,
+      issues: [],
+      warnings: []
+    };
+  }
+
+  function verifyManualGuidelinePaste(profile, pasteMeta, context) {
+    var p = profile || {};
+    var u = pasteMeta || {};
+    var rawTxt = String(u.pastedText || u.extractedText || "").trim();
+    var sha = String(u.fileSha256 || "").trim() || getSha256(rawTxt);
+    var signer = String(u.confirmedBy || u.uploadedBy || "").trim();
+    var sessId = String(u.sessionId || "").trim();
+    var nowAt = String(u.confirmedAt || new Date().toISOString());
+    return verifyUserUploadedGuidelineCapture(p, {
+      fileName: String(u.fileName || ((p.routeKey || "journal") + "-manual-paste.txt")),
+      fileSha256: sha,
+      extractedText: rawTxt,
+      isQaGeneratedStub: !!u.isQaGeneratedStub,
+      realUserUpload: !u.isQaGeneratedStub && rawTxt.length >= 40,
+      sourceType: u.sourceType || "USER_MANUAL_PASTE",
+      provenance: {
+        uploadedBy: signer,
+        sessionId: sessId || "rmd_manual_paste_sess",
+        uploadedAt: nowAt,
+        source: "manual_paste"
+      },
+      confirmedByUser: !!signer && rawTxt.length >= 40,
+      confirmedBy: signer,
+      confirmedAt: nowAt
+    }, context);
+  }
+
+  function derivePilotPersonaOutcome(transcript, evalResult, opts) {
+    var steps = Array.isArray(transcript) ? transcript : [];
+    var ev = evalResult || {};
+    var o = opts || {};
+    var rescuesRequired = 0;
+    var completedCount = 0;
+    var errorsGuidedCount = 0;
+    var interruptedAndResumed = false;
+    var phoneViewportsOnly = steps.length > 0;
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i] || {};
+      if (s.viewportWidthPx && Number(s.viewportWidthPx) > 480) phoneViewportsOnly = false;
+      if (s.interruptedAndResumed) interruptedAndResumed = true;
+      if (s.errorTriggered) {
+        if (s.guidanceUsed) errorsGuidedCount++;
+        else rescuesRequired++;
+      }
+      if (s.completedAction) completedCount++;
+      else rescuesRequired++;
+    }
+    var hasPayStep = false;
+    var explicitWouldPayAnswer = null;
+    for (var j = 0; j < steps.length; j++) {
+      var stp = steps[j] || {};
+      if (stp.stepId === "would_pay_prompt" || stp.explicitWouldPayStep) {
+        hasPayStep = true;
+        if (stp.wouldPayAnswer === true || stp.wouldPayAnswer === false) {
+          explicitWouldPayAnswer = stp.wouldPayAnswer;
+        }
+      }
+    }
+    var pkg = (o.boundPackage && typeof o.boundPackage === "object") ? o.boundPackage : null;
+    var pkgQaSim = Boolean(pkg && (pkg.qaSimulatedReadiness || /QA_SIMULATED/i.test(String(pkg.signingVerificationBasis || ""))));
+    var pkgBlocked = Boolean(pkg && (pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED"));
+    var allStepsCompleted = steps.length >= 5 && completedCount === steps.length;
+    var fixtureScreeningBlocked = Boolean(o.isFixtureScreening || String(o.screeningDerivedMode || "") === "fixture_or_unverified_screening");
+    var derivedSubmissionBlocked = Boolean(ev.submissionBlocked || pkgBlocked || pkgQaSim || fixtureScreeningBlocked || !allStepsCompleted);
+    var derivedReadiness = derivedSubmissionBlocked ? "RED" : String((pkg && pkg.readiness) || ev.light || "GREEN");
+    var wouldPay = !hasPayStep ? null : (derivedSubmissionBlocked ? false : Boolean(explicitWouldPayAnswer === true && rescuesRequired === 0 && allStepsCompleted));
+    var redCountVal = Array.isArray(ev.red) ? ev.red.length : 0;
+    if (derivedSubmissionBlocked && redCountVal === 0) redCountVal = 1;
+    return {
+      derivedFromTranscript: true,
+      derivedFromBoundPackage: Boolean(pkg),
+      totalSteps: steps.length,
+      completedSteps: completedCount,
+      allStepsCompleted: allStepsCompleted,
+      errorsGuidedCount: errorsGuidedCount,
+      interruptedAndResumed: interruptedAndResumed,
+      phoneViewportsOnly: phoneViewportsOnly,
+      rescuesRequired: rescuesRequired,
+      fixtureScreeningBlocked: fixtureScreeningBlocked,
+      qaSimulatedPackageBlocked: pkgQaSim,
+      readiness: derivedReadiness,
+      submissionBlocked: derivedSubmissionBlocked,
+      redCount: redCountVal,
+      amberCount: Array.isArray(ev.amber) ? ev.amber.length : 0,
+      hasExplicitWouldPayStep: hasPayStep,
+      wouldPay: wouldPay,
+      finalPackageSha256: String(o.finalPackageSha256 || "")
+    };
+  }
+
+  /* ── 7. Real Clinician Pilot Invite, Onboarding & Rescue Recorder (v50) ── */
+  function createPilotInviteLink(opts) {
+    var o = opts || {};
+    var role = String(o.personaRole || "pg_thesis_resident").trim();
+    var routeKey = normalizeRouteKey(o.routeKey || "thesis");
+    var baseUrl = String(o.baseUrl || "https://stewardmd.in/index.html").replace(/\/+$/, "");
+    var expDays = Math.max(1, Math.min(90, parseInt(o.expiresInDays, 10) || 14));
+    var invitedBy = String(o.invitedBy || "StewardMD Pilot Coordinator").trim();
+    var createdAt = String(o.createdAt || new Date().toISOString());
+    var createdMs = Date.parse(createdAt);
+    var expiresAt = new Date((isFinite(createdMs) ? createdMs : Date.now()) + expDays * 86400000).toISOString();
+    var seed = [role, routeKey, invitedBy, createdAt, String(o.nonce || Math.random())].join("|");
+    var fullSha = getSha256(seed);
+    var inviteId = "rmd_inv_" + fullSha.slice(0, 12);
+    var inviteToken = fullSha.slice(0, 32);
+    var sep = baseUrl.indexOf("?") >= 0 ? "&" : "?";
+    var inviteUrl = baseUrl + sep + "rmd_pilot_invite=" + encodeURIComponent(inviteId) + "&route=" + encodeURIComponent(routeKey) + "&role=" + encodeURIComponent(role);
+    return {
+      schemaVersion: "v50-pilot-invite",
+      inviteId: inviteId,
+      inviteToken: inviteToken,
+      personaRole: role,
+      routeKey: routeKey,
+      invitedBy: invitedBy,
+      createdAt: createdAt,
+      expiresAt: expiresAt,
+      inviteUrl: inviteUrl,
+      onboardingChecklist: [
+        "1. Sign in with your real institutional email so the session carries an authenticated clinician ID.",
+        "2. Answer the 5 plain-English study questions and upload your own spreadsheet / ethics PDF / consent PDF.",
+        "3. Tap each individual declaration as your own co-authors and confirm any cleanup or guideline paste prompts without external help.",
+        "4. Answer the final honest readiness and would-you-pay prompt."
+      ]
+    };
+  }
+
+  function startRealPilotSession(opts) {
+    var o = opts || {};
+    var authSess = String(o.authenticatedSessionId || "").trim();
+    var authUser = String(o.authenticatedUser || "").trim();
+    var authEmail = String(o.authenticatedEmail || "").trim();
+    var isQa = Boolean(o.isScriptedQaRun || /qa_sim|fixture|demo/i.test(authSess) || /qa_sim|fixture|demo/i.test(authUser));
+    var isFixture = !(authSess.length > 0 && authUser.length > 0 && !isQa);
+    var startedAt = String(o.startedAt || new Date().toISOString());
+    var sessId = String(o.sessionId || ("rmd_pilot_" + getSha256([authSess || "anon", startedAt, String(o.routeKey || "")].join("|")).slice(0, 12)));
+    return {
+      schemaVersion: "v50-real-pilot-session",
+      sessionId: sessId,
+      inviteId: String(o.inviteId || "").trim(),
+      personaRole: String(o.personaRole || "pg_thesis_resident").trim(),
+      routeKey: normalizeRouteKey(o.routeKey || "thesis"),
+      authenticatedSessionId: isFixture ? "" : authSess,
+      authenticatedUser: isFixture ? "" : authUser,
+      authenticatedEmail: authEmail,
+      isFixture: isFixture,
+      viewportWidthPx: Number(o.viewportWidthPx) || 390,
+      startedAt: startedAt,
+      steps: [],
+      rescues: [],
+      wouldPayRecord: null
+    };
+  }
+
+  function recordPilotStep(session, stepObj) {
+    if (!session || typeof session !== "object") return null;
+    if (!Array.isArray(session.steps)) session.steps = [];
+    var s = stepObj || {};
+    var entry = {
+      stepId: String(s.stepId || ("step_" + (session.steps.length + 1))),
+      promptShown: String(s.promptShown || ""),
+      enteredValues: (s.enteredValues && typeof s.enteredValues === "object") ? s.enteredValues : {},
+      errorTriggered: Boolean(s.errorTriggered),
+      actualErrorText: s.actualErrorText != null ? String(s.actualErrorText) : null,
+      guidanceUsed: s.guidanceUsed != null ? String(s.guidanceUsed) : null,
+      completedAction: String(s.completedAction || ""),
+      viewportWidthPx: Number(s.viewportWidthPx || session.viewportWidthPx || 390),
+      interruptedAndResumed: Boolean(s.interruptedAndResumed),
+      timestamp: String(s.timestamp || new Date().toISOString())
+    };
+    session.steps.push(entry);
+    return entry;
+  }
+
+  function recordPilotRescue(session, rescueObj) {
+    if (!session || typeof session !== "object") return null;
+    if (!Array.isArray(session.rescues)) session.rescues = [];
+    var r = rescueObj || {};
+    var entry = {
+      rescueId: String(r.rescueId || ("rescue_" + (session.rescues.length + 1))),
+      stepId: String(r.stepId || "unknown_step"),
+      reason: String(r.reason || "Human facilitator intervention required"),
+      assistedBy: String(r.assistedBy || "Facilitator"),
+      minutesLost: Number(r.minutesLost) || 0,
+      timestamp: String(r.timestamp || new Date().toISOString())
+    };
+    session.rescues.push(entry);
+    return entry;
+  }
+
+  function recordPilotWouldPay(session, answerBool, rationale, priceBand) {
+    if (!session || typeof session !== "object") return null;
+    var ts = new Date().toISOString();
+    var rec = {
+      explicitWouldPayStep: true,
+      wouldPayAnswer: Boolean(answerBool),
+      rationale: String(rationale || ""),
+      priceBand: String(priceBand || ""),
+      timestamp: ts
+    };
+    session.wouldPayRecord = rec;
+    recordPilotStep(session, {
+      stepId: "would_pay_prompt",
+      promptShown: "Would you pay for ResearchMD to prepare a submission like this on your own?",
+      enteredValues: { answer: rec.wouldPayAnswer, rationale: rec.rationale, priceBand: rec.priceBand },
+      errorTriggered: false,
+      completedAction: "recorded_explicit_would_pay",
+      viewportWidthPx: session.viewportWidthPx || 390,
+      timestamp: ts
+    });
+    session.steps[session.steps.length - 1].explicitWouldPayStep = true;
+    session.steps[session.steps.length - 1].wouldPayAnswer = rec.wouldPayAnswer;
+    return rec;
+  }
+
+  function finalizePilotSessionBundle(session, evalResult, boundPackage, opts) {
+    var sess = (session && typeof session === "object") ? session : {};
+    var o = opts || {};
+    var pkg = (boundPackage && typeof boundPackage === "object") ? boundPackage : null;
+    var derived = derivePilotPersonaOutcome(sess.steps || [], evalResult, Object.assign({}, o, { boundPackage: pkg }));
+    var explicitRescuesCount = Array.isArray(sess.rescues) ? sess.rescues.length : 0;
+    var totalRescues = Math.max(explicitRescuesCount, derived.rescuesRequired || 0);
+    var effectiveWouldPay = totalRescues > 0 ? false : derived.wouldPay;
+    var hasRealAuth = Boolean(!sess.isFixture && String(sess.authenticatedSessionId || "").trim() && String(sess.authenticatedUser || "").trim());
+    var isGenuineUnaidedPass = Boolean(
+      hasRealAuth &&
+      totalRescues === 0 &&
+      derived.readiness === "GREEN" &&
+      derived.submissionBlocked === false &&
+      effectiveWouldPay === true
+    );
+    var finalOutcome = Object.assign({}, derived, {
+      rescuesRequired: totalRescues,
+      explicitRescuesCount: explicitRescuesCount,
+      wouldPay: effectiveWouldPay
+    });
+    var canonicalBody = {
+      schemaVersion: "v50-real-pilot-bundle",
+      sessionId: String(sess.sessionId || ""),
+      inviteId: String(sess.inviteId || ""),
+      personaRole: String(sess.personaRole || ""),
+      routeKey: String(sess.routeKey || ""),
+      authenticatedSessionId: String(sess.authenticatedSessionId || ""),
+      authenticatedUser: String(sess.authenticatedUser || ""),
+      authenticatedEmail: String(sess.authenticatedEmail || ""),
+      isFixture: Boolean(sess.isFixture),
+      stepsCount: Array.isArray(sess.steps) ? sess.steps.length : 0,
+      rescues: Array.isArray(sess.rescues) ? sess.rescues.slice() : [],
+      totalRescues: totalRescues,
+      wouldPayRecord: sess.wouldPayRecord || null,
+      derivedOutcome: finalOutcome,
+      isGenuineUnaidedPass: isGenuineUnaidedPass
+    };
+    var canonicalBundlePayload = JSON.stringify(canonicalBody);
+    return Object.assign({}, canonicalBody, {
+      canonicalBundlePayload: canonicalBundlePayload,
+      bundleSha256: getSha256(canonicalBundlePayload)
+    });
+  }
+
   SMD.phase1 = {
     POSITIONING_PROMISE: POSITIONING_PROMISE,
     BANNED_MARKETING_CLAIMS: BANNED_MARKETING_CLAIMS,
@@ -2220,6 +2740,7 @@
     checkJournalLimits: checkJournalLimits,
     checkJournalProfileSourcing: checkJournalProfileSourcing,
     extractEthicsLetterFields: extractEthicsLetterFields,
+    buildSigningAttestationReceipt: buildSigningAttestationReceipt,
     validateSignedDeclarations: validateSignedDeclarations,
     validateIdentityEthicsConsent: validateIdentityEthicsConsent,
     validateDatasetPipeline: validateDatasetPipeline,
@@ -2233,7 +2754,18 @@
     checkEthicsUploadFormat: checkEthicsUploadFormat,
     buildSessionResumeState: buildSessionResumeState,
     checkGuidelineCaptureDomain: checkGuidelineCaptureDomain,
-    checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture
+    checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture,
+    checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
+    verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
+    verifyManualGuidelinePaste: verifyManualGuidelinePaste,
+    getSha256: getSha256,
+    derivePilotPersonaOutcome: derivePilotPersonaOutcome,
+    createPilotInviteLink: createPilotInviteLink,
+    startRealPilotSession: startRealPilotSession,
+    recordPilotStep: recordPilotStep,
+    recordPilotRescue: recordPilotRescue,
+    recordPilotWouldPay: recordPilotWouldPay,
+    finalizePilotSessionBundle: finalizePilotSessionBundle
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -169,7 +169,7 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
     assert.equal(fig.id, id);
     assert.equal(fig.o, "StewardMD original");
     assert.equal(/gemini/i.test(JSON.stringify(fig)), false, `${id} must not mention gemini`);
-    assert.match(fig.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
+    assert.match(fig.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.(?:webp|jpg)$/);
     assert.ok(fig.t && fig.c && Array.isArray(fig.tg) && fig.tg.length >= 6);
     assert.equal("provenance" in fig, false, `${id} must not expose provenance`);
     assert.equal("book" in fig, false, `${id} must not expose book`);
@@ -564,10 +564,11 @@ test("buildMatcher never places two versions of the same figure and prefers v2 o
 test("redraw-figures-links.json never links a -g alternate when a premium sibling exists", () => {
   // imgbank8: the no-orphans rule is gone. A figure with no acceptable place stays out of the pages
   // (still in the Image Library and Ask MaiK), so "every figure is placed" is deliberately NOT asserted any more.
-  const bank = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8")).items;
+  const bank = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8")).items.filter((f) => !f.libraryOnly);
   const links = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures-links.json", import.meta.url), "utf8"));
+  const pairDrawing = new Set(bank.filter((f) => f.version === 1 && f.kind === "diagram").map((f) => f.id));   // v1 drawing kept beside its v2 photo
   for (const id of Object.keys(links.figures)) {
-    if (id.endsWith("-g")) {
+    if (id.endsWith("-g") && !pairDrawing.has(id)) {
       const base = id.slice(0, -2);
       assert.equal(bank.some((f) => f.id === base || f.id === base + "-v2"), false, `${id} must not be linked when a premium sibling exists`);
     }

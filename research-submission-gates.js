@@ -521,6 +521,14 @@
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
         }
+        issues = issues.concat(scanOpenAlexClientKeyLeak({
+          manuscriptText: fullText,
+          coverLetterText: o.coverLetterText || "",
+          checklistText: o.checklistText || "",
+          searchExports: o.searchExports || null,
+          srSearchLog: o.srSearchLog || null,
+          clientFilesText: o.clientFilesText || ""
+        }));
       }
     }
     issues = issues.concat(checkArticleType(stRaw, o.articleType || man.articleType));
@@ -988,14 +996,21 @@
     var meanEvGapMs = evTimes.length >= 2 ? (spanMs / (evTimes.length - 1)) : 0;
     var sameRunAsSearch = Boolean(isFinite(execMs) && evTimes.length >= 5 && (evTimes[evTimes.length - 1] - execMs) < 60000 && meanEvGapMs < 5000);
 
+    var isQaSimulated = Boolean(
+      prov.isScriptedQaRun === true ||
+      /qa_sim/i.test(String(prov.provenanceMode || "")) ||
+      /qa_sim/i.test(String(prov.authenticatedSessionId || "")) ||
+      /qa_sim/i.test(String(prov.qaSimulatedSessionId || ""))
+    );
     var minReqEvents = requiredClinicianCount > 0 ? requiredClinicianCount : (scr.length > 0 ? 1 : 0);
     var missingClinicianEvents = evTimes.length < minReqEvents || namedHumanBlankRows > 0;
-    var hasAuthSession = Boolean(prov.authenticatedSessionId && prov.authenticatedUser);
+    var hasAuthSession = Boolean(!isQaSimulated && prov.authenticatedSessionId && prov.authenticatedUser);
     var isBackfilled = prov.timestampsBackfilled === true;
-
-    var verifiedHuman = !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && hasAuthSession && evTimes.length > 0;
+    var hasQaEvents = Boolean(isQaSimulated && !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && evTimes.length > 0);
+    var verifiedHuman = Boolean(!isQaSimulated && prov.isFixtureScreening !== true && !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && hasAuthSession && evTimes.length > 0);
     return {
-      derivedMode: verifiedHuman ? "verified_human_wizard_events" : "fixture_or_unverified_screening",
+      derivedMode: verifiedHuman ? "verified_human_wizard_events" : (hasQaEvents ? "qa_simulated_wizard_events" : "fixture_or_unverified_screening"),
+      isQaSimulated: isQaSimulated,
       batchTimestampsDetected: batchTimestampsDetected,
       sameRunAsSearch: sameRunAsSearch,
       missingClinicianEvents: missingClinicianEvents,
@@ -1076,7 +1091,7 @@
     var txt = String(manuscriptText || "");
     if (derived.derivedMode !== "verified_human_wizard_events" && txt) {
       var claimsHumanScreen = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted|adjudicated\s+during\s+the\s+live\s+wizard\s+session|lead\s+clinician\s+verified\s+2x2|clinician\s+extracted\s+2x2/i.test(txt);
-      var admitsFixturePending = /pending\s+real\s+clinician\s+screening|automated\s+triage\s+fixture|fixture\s+triage/i.test(txt);
+      var admitsFixturePending = /pending\s+(?:real|live)\s+clinician\s+(?:screening|confirmation)|automated\s+triage\s+fixture|fixture\s+triage|qa[- ]simulated\s+(?:single|dual)[- ]reviewer/i.test(txt);
       if (claimsHumanScreen || !admitsFixturePending) {
         issues.push({
           severity: "P0",
@@ -1163,7 +1178,7 @@
     var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
     if (!prov || !scr.length) return issues;
     var derived = deriveScreeningProvenance(scr, prov, executedAt);
-    if (derived.derivedMode !== "verified_human_wizard_events") return issues;
+    if (derived.derivedMode !== "verified_human_wizard_events" && derived.derivedMode !== "qa_simulated_wizard_events") return issues;
 
     var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
     var evById = {};
@@ -1173,6 +1188,14 @@
     }
 
     var revs = Array.isArray(prov.reviewers) ? prov.reviewers : [];
+    var normalizePersonToken = function (val) {
+      return String(val || "")
+        .replace(/^(?:R1|R2|Adj)\s*:\s*/i, "")
+        .replace(/\b(?:Single_Reviewer|Clinician|Dr|Prof|Mr|Ms)\.?\s*/gi, "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toLowerCase();
+    };
     var hasSecondHuman = false;
     for (var rvi = 0; rvi < revs.length; rvi++) {
       var rvId = String((revs[rvi] && revs[rvi].id) || "");
@@ -1186,6 +1209,7 @@
     var badAutoRows = [];
     var unscopedAdjudicatorIds = [];
     var badConsensusNotes = [];
+    var selfAdjudicatedIds = [];
     for (var si = 0; si < scr.length; si++) {
       var r = scr[si] || {};
       var rid = String(r.record_id || "");
@@ -1193,6 +1217,7 @@
       var isDisagree = String(r.disagreement || "").toLowerCase() === "yes";
       var isEventRow = stg === "included" || stg === "fulltext_excluded" || stg === "excluded_fulltext" || isDisagree;
       var r1Id = String(r.reviewer1_id || "");
+      var r2Id = String(r.reviewer2_id || "");
       var r1Ts = String(r.reviewer1_timestamp || "").trim();
       var r2Ts = String(r.reviewer2_timestamp || "").trim();
       var adjId = String(r.adjudicator_id || "").trim();
@@ -1206,6 +1231,19 @@
         var matchedEv = evById[rid];
         if (!matchedEv || !r1Ts || (matchedEv.timestamp && r1Ts !== String(matchedEv.timestamp).trim()) || /Pending/i.test(r1Id)) {
           missingEventRows.push(rid || ("row_" + si));
+        }
+        if (hasSecondHuman) {
+          if (!r2Id || /automated|prefilter|rule/i.test(r2Id) || !r2Ts || (matchedEv && matchedEv.reviewer2_timestamp && r2Ts !== String(matchedEv.reviewer2_timestamp).trim())) {
+            missingEventRows.push(rid || ("row_" + si));
+          }
+          if (isDisagree && adjId) {
+            var normAdj = normalizePersonToken(adjId);
+            var normR1 = normalizePersonToken(r1Id);
+            var normR2 = normalizePersonToken(r2Id);
+            if ((normAdj && normR1 && normAdj === normR1) || (normAdj && normR2 && normAdj === normR2) || /single[- ]reviewer\s+clinician\s+adjudication/i.test(resNote)) {
+              selfAdjudicatedIds.push(rid || ("row_" + si));
+            }
+          }
         }
         if (isDisagree && (!adjId || /Pending/i.test(adjId))) {
           missingEventRows.push(rid || ("row_" + si));
@@ -1222,6 +1260,15 @@
           badAutoRows.push(rid || ("row_" + si));
         }
       }
+    }
+
+    if (selfAdjudicatedIds.length) {
+      issues.push({
+        severity: "P0",
+        code: "self_adjudication_detected",
+        selfAdjudicatedIds: selfAdjudicatedIds.slice(0, 10),
+        message: "Disagreement row(s) (" + selfAdjudicatedIds.join(", ") + ") use self-adjudication where adjudicator matches Reviewer 1 or Reviewer 2 instead of a distinct third adjudicator."
+      });
     }
 
     if (missingEventRows.length || stalePendingIds.length || badAutoRows.length || unscopedAdjudicatorIds.length || badConsensusNotes.length) {
@@ -1644,6 +1691,10 @@
     return issues;
   }
 
+  function normPrismaDoiGate(d) {
+    return String(d || "").trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "");
+  }
+
   function checkPrismaRecordDerivation(prismaCounts, searchExports, screeningRecords) {
     var issues = [];
     if (!prismaCounts || typeof prismaCounts !== "object") {
@@ -1669,6 +1720,7 @@
     var rawRegArmSum = 0;
     var canonMap = {};
     var canonList = [];
+    var hasRecordMetadata = false;
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
       var recs = Array.isArray(ex.records) ? ex.records : [];
@@ -1694,6 +1746,7 @@
             seenDoi: {},
             seenNct: {},
             seenTitle: {},
+            uniqueRows: [],
             uniqueCount: 0
           };
           canonList.push(cKey);
@@ -1702,9 +1755,10 @@
         for (var rIdx = 0; rIdx < recs.length; rIdx++) {
           var rec = recs[rIdx] || {};
           var rp = rec.pmid != null ? String(rec.pmid).trim() : "";
-          var rd = rec.doi != null ? String(rec.doi).trim().toLowerCase() : "";
+          var rd = normPrismaDoiGate(rec.doi);
           var rn = (rec.nct_id != null ? String(rec.nct_id) : (rec.nctId != null ? String(rec.nctId) : "")).trim().toUpperCase();
           var rt = normPrismaTitleGate(rec.title);
+          if (rp || rd || rn || rt) hasRecordMetadata = true;
           if ((rp && cb.seenPmid[rp]) || (rd && cb.seenDoi[rd]) || (rn && cb.seenNct[rn])) {
             continue;
           }
@@ -1722,7 +1776,43 @@
           if (rn) cb.seenNct[rn] = true;
           if (rt && !cb.seenTitle[rt]) cb.seenTitle[rt] = { pmid: rp, doi: rd, nct_id: rn };
           cb.uniqueCount++;
+          cb.uniqueRows.push({
+            record_id: String(rec.record_id || ""),
+            pmid: rp,
+            doi: rd,
+            nct_id: rn,
+            normTitle: rt
+          });
         }
+      }
+    }
+    var gSeenPmid = {};
+    var gSeenDoi = {};
+    var gSeenNct = {};
+    var gSeenTitle = {};
+    var derivedCrossSourceDupCount = 0;
+    for (var gci = 0; gci < canonList.length; gci++) {
+      var gRows = canonMap[canonList[gci]].uniqueRows || [];
+      for (var gri = 0; gri < gRows.length; gri++) {
+        var gr = gRows[gri];
+        if ((gr.pmid && gSeenPmid[gr.pmid]) || (gr.doi && gSeenDoi[gr.doi]) || (gr.nct_id && gSeenNct[gr.nct_id])) {
+          derivedCrossSourceDupCount++;
+          continue;
+        }
+        if (gr.normTitle && gSeenTitle[gr.normTitle]) {
+          var gpt = gSeenTitle[gr.normTitle];
+          var gCp = Boolean(gr.pmid && gpt.pmid && gr.pmid !== gpt.pmid);
+          var gCd = Boolean(gr.doi && gpt.doi && gr.doi !== gpt.doi);
+          var gCn = Boolean(gr.nct_id && gpt.nct_id && gr.nct_id !== gpt.nct_id);
+          if (!gCp && !gCd && !gCn) {
+            derivedCrossSourceDupCount++;
+            continue;
+          }
+        }
+        if (gr.pmid && !gSeenPmid[gr.pmid]) gSeenPmid[gr.pmid] = true;
+        if (gr.doi && !gSeenDoi[gr.doi]) gSeenDoi[gr.doi] = true;
+        if (gr.nct_id && !gSeenNct[gr.nct_id]) gSeenNct[gr.nct_id] = true;
+        if (gr.normTitle && !gSeenTitle[gr.normTitle]) gSeenTitle[gr.normTitle] = { pmid: gr.pmid, doi: gr.doi, nct_id: gr.nct_id };
       }
     }
     var exportedPmidsMap = {};
@@ -1781,6 +1871,17 @@
         severity: "P0",
         code: "prisma_not_derived",
         message: "Deduplicated screening record count (" + recScreened + ") exceeds total exported database records (" + recIdentified + ")."
+      });
+    }
+    if (hasRecordMetadata && dupRemoved !== derivedCrossSourceDupCount) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_unverified_duplicate_count",
+        claimedDuplicates: dupRemoved,
+        derivedCrossSourceDuplicates: derivedCrossSourceDupCount,
+        expectedScreened: recIdentified - derivedCrossSourceDupCount,
+        actualScreened: recScreened,
+        message: "Cross-source duplicates claimed (" + dupRemoved + ") do not match the " + derivedCrossSourceDupCount + " exact identifier/title duplicate pairs derived from the exported CSVs (canonical identified=" + recIdentified + ", true deduplicated union=" + (recIdentified - derivedCrossSourceDupCount) + ", screened=" + recScreened + "). Screen the true deduplicated union or evidence every duplicate pair with matching keys."
       });
     }
     var recExcludedTa = 0;
@@ -2946,26 +3047,26 @@
       fixture_screening_in_green: {
         what: "Automated/fixture screening triage cannot be exported as a GREEN journal submission.",
         why: "Presenting pre-filtered fixture triage decisions as completed clinician work risks accidental publication misconduct.",
-        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) with live progress; 357 straightforward TA exclusions remain automated-only by design (359 total TA exclusions), with adjudicator attribution scoped strictly to the 5 disagreement rows.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (357 automated-only + 2 clinician-resolved = 359 TA exclusions).",
+        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) with live progress; straightforward automated TA exclusions remain automated-only by design under PRISMA 2020 Item 8, with adjudicator attribution scoped strictly to the 5 disagreement rows.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (automated-only + 2 clinician-resolved TA exclusions).",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Automated pre-filtering assigned 357 TA exclusions by design under PRISMA 2020 Item 8; the clinician resolved 2 borderline TA exclusions and evaluated all 19 full-text candidates (21 total clinician decisions; 5 disagreements adjudicated)."
+        ex: "Automated pre-filtering assigned straightforward TA exclusions by design under PRISMA 2020 Item 8; the clinician resolved 2 borderline TA exclusions and evaluated all 19 full-text candidates (21 total clinician decisions; 5 disagreements adjudicated)."
       },
       batch_timestamp_events: {
         what: "Screening wizard events share identical or sub-second batch timestamps rather than plausible human review times.",
         why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening of the 21 flagged decisions.",
-        next: "Review and adjudicate the 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) one by one inside the Step 3 Screening Wizard (357 TA exclusions remain automated-only by design; adjudicator_id applies strictly to the 5 disagreements).",
+        next: "Review and adjudicate the 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) one by one inside the Step 3 Screening Wizard (straightforward TA exclusions remain automated-only by design; adjudicator_id applies strictly to the 5 disagreements).",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume 21-Record Individual Confirmation Queue.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "While 357 TA exclusions were automated-only by design, each of the 21 flagged decisions received an individual session timestamp with adjudicator attribution scoped to the 5 disagreements."
+        ex: "While straightforward TA exclusions were automated-only by design, each of the 21 flagged decisions received an individual session timestamp with adjudicator attribution scoped to the 5 disagreements."
       },
       relabel_fixture_as_real: {
         what: "Screening provenance claims real clinician screening without verifiable authenticated human wizard events.",
         why: "Relabelling automated or same-run fixture decisions as verified human screening creates fabricated audit trails.",
-        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged decisions (19 full-text + 2 TA discrepancies; 357 TA exclusions remain automated-only by design), or keep the package in RED preview mode.",
+        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged decisions (19 full-text + 2 TA discrepancies; straightforward TA exclusions remain automated-only by design), or keep the package in RED preview mode.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated 21-Record Screening Session.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Automated pre-filtering completed 357 TA exclusions by design while 21 clinician decisions (19 full-text + 2 TA; 5 disagreements adjudicated) carry verified session timestamps."
+        ex: "Automated pre-filtering completed straightforward TA exclusions by design while 21 clinician decisions (19 full-text + 2 TA; 5 disagreements adjudicated) carry verified session timestamps."
       },
       missing_red_preview_banner: {
         what: "A RED / submission-blocked preview file (" + String(it.docType || "manuscript") + ") is missing its visible first-page 'PREVIEW - SUBMISSION BLOCKED' warning banner.",
@@ -2982,24 +3083,60 @@
       screening_scope_mismatch: {
         what: "Manuscript text, provenance policy (taExclusionPolicy), and guided recovery disagree on whether title/abstract exclusions are automated-only by design or pending human confirmation.",
         why: "Contradicting screening scope between methods/abstract and wizard guidance confuses authors and desk-rejects PRISMA 2020 Item 8 reporting.",
-        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that 357 TA exclusions are automated-only by design + 2 clinician-resolved TA exclusions (359 total TA) alongside 19 full-text decisions (21 clinician decisions total).",
+        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly the derived count of automated-only TA exclusions + 2 clinician-resolved TA exclusions alongside 19 full-text decisions (21 clinician decisions total).",
         help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
-        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter (357 Auto + 2 Clinician = 359 TA) Disclosure",
-        ex: "Automated pre-filtering completed 357 TA exclusions by design; 2 borderline TA exclusions and 19 full-text candidates were confirmed individually by the clinician (359 TA total)."
+        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter (Auto + 2 Clinician TA) Disclosure",
+        ex: "Automated pre-filtering completed straightforward TA exclusions by design; 2 borderline TA exclusions and 19 full-text candidates were confirmed individually by the clinician."
       },
       screening_csv_event_binding_mismatch: {
         what: "Exported screening decisions CSV rows do not bind authenticated clinician wizard event timestamps, reviewer ID, scoped adjudicator IDs (5 disagreement rows only), or single-reviewer wording.",
         why: "Stamping adjudicator_id on non-disagreement rows, using 'Unanimous'/'Consensus' wording without a second human co-screener, or leaving event timestamps blank contradicts the manuscript.",
-        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed rows bind individual event timestamps, adjudicator_id appears only on the 5 disagreement rows, resolution notes reflect single-reviewer confirmation (not Consensus/Unanimous), and 357 automated TA rows carry automated pre-filter attribution with blank human timestamps.",
+        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed rows bind individual event timestamps, adjudicator_id appears only on the 5 disagreement rows, resolution notes reflect single-reviewer confirmation (not Consensus/Unanimous), and automated-only TA rows carry automated pre-filter attribution with blank human timestamps.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Re-export Event-Bound Screening CSV Log.",
         tpl: "PRISMA 2020 Event-Bound Screening Decision Log Template",
-        ex: "21 clinician rows bind individual timestamps (adjudicator_id on the 5 disagreement rows only); 357 automated TA rows carry blank human timestamps and empty adjudicator_id."
+        ex: "21 clinician rows bind individual timestamps (adjudicator_id on the 5 disagreement rows only); automated-only TA rows carry blank human timestamps and empty adjudicator_id."
       },
       green_cross_artefact_mismatch: {
-        what: "A GREEN submission package retains stale fixture/RED/Pending copy, misstates the 357/2/359 TA attribution counts, or carries outdated checklist page numbers (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
+        what: "A GREEN submission package retains stale fixture/RED/Pending copy, misstates derived automated vs clinician TA attribution counts, or carries outdated checklist page numbers (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
         why: "Cross-artefact contradictions between the rendered PDF, provenance attribution counts, and checklist page anchors cause editorial rejection.",
-        next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact 357 automated-only + 2 clinician TA counts and actual rendered PDF page numbers.",
+        next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact automated-only + clinician TA counts and actual rendered PDF page numbers.",
         help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Counts."
+      },
+      self_adjudication_detected: {
+        what: "One or more disagreement rows (" + (Array.isArray(it.selfAdjudicatedIds) && it.selfAdjudicatedIds.length ? it.selfAdjudicatedIds.join(", ") : "see screening CSV") + ") were adjudicated by Reviewer 1 or Reviewer 2 instead of a distinct third adjudicator.",
+        why: "In dual independent screening, letting either primary screener resolve their own disagreement violates PRISMA 2020 independent adjudication standards.",
+        next: "Assign a distinct third clinician adjudicator (different name and email from Reviewer 1 and Reviewer 2) to adjudicate the disagreement rows in Step 3 Screening Wizard.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Assign Distinct Third Adjudicator for Disagreements.",
+        tpl: "Independent Dual Screening + Third-Party Adjudication Log",
+        ex: "Assign Prof. Karthik Narayanan (distinct third adjudicator) on the 5 disagreement rows while keeping Reviewer 1 and Reviewer 2 independent."
+      },
+      unbound_signer_identity: {
+        what: "One or more co-author declaration signatures (" + (Array.isArray(it.unboundSigners) && it.unboundSigners.length ? it.unboundSigners.join(", ") : "listed co-author") + ") lack a bound institutional email/account identity.",
+        why: "Anonymous co-author name strings without a verified email identity cannot establish who individually signed each journal declaration.",
+        next: "Enter each co-author's institutional email in Guided Intake or alongside the signer selector and re-sign that declaration individually.",
+        help: "Open ResearchMD -> Declarations -> Bind Institutional Email for Every Signing Co-Author.",
+        tpl: "Bound Co-Author Signer Format: Full Name <email@institution.edu>",
+        ex: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>"
+      },
+      blocked_declarations_all_verified_contradiction: {
+        what: "The blocked package declarations text still says 'All guided intake, ethics, consent, signing, guidelines, and dataset gates verified' while Readiness is RED / submission-blocked.",
+        why: "Telling a clinician or editor inside declarations that every gate is verified while submission is actually blocked creates contradictory readiness claims.",
+        next: "Derive declarations.Submission Status strictly from the live gate evaluation so blocked exports name the exact remaining blocker instead of claiming all gates are verified.",
+        help: "Open ResearchMD -> Package Export -> Sync Declarations Status with Readiness Light."
+      },
+      duplicate_checklist_limits_contradiction: {
+        what: "The checklistSummary contains conflicting 'Journal Limits Check: UNVERIFIED' and 'Journal Limits Check: VERIFIED_BY_USER_UPLOAD' lines in the same document.",
+        why: "Keeping a stale UNVERIFIED limits line alongside a verified manual/uploaded guideline line confuses authors and editorial checks.",
+        next: "Recompute checklistSummary cleanly from guidelineUploadMeta so only the single current Journal Limits Check status line is emitted.",
+        help: "Open ResearchMD -> Journal Limits -> Rebuild Single-Source Checklist Summary."
+      },
+      automation_only_ta_exclusion_blocks_green: {
+        what: "Systematic review screening contains " + (it.automationOnlyTaCount || "automated-only") + " title/abstract exclusions decided without independent dual human reviewer timestamps (dual-human covered " + (it.dualHumanCount != null ? it.dualHumanCount : 0) + " / " + (it.totalScreened != null ? it.totalScreened : 370) + " records).",
+        why: "PRISMA 2020 Item 8 disclosure does not make automated-only exclusion equivalent to independent dual human screening; claiming genuine GREEN without full human screening risks desk rejection.",
+        next: "Either complete independent dual human screening across all records in Step 3 Screening Wizard (with a distinct third adjudicator for disagreements) in an authenticated session, or keep SR export capped RED with this explicit product-limit disclosure.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Full Dual-Human Screening Mode (All Screened Records).",
+        tpl: "SR Screening Product-Limit Disclosure (PRISMA 2020 Item 8 Automation Cap)",
+        ex: "Automated pre-filtering excluded straightforward records with PRISMA Item 8 disclosure; because those records did not undergo dual independent human review in an authenticated session, SR export stays capped at RED."
       },
       exported_folder_incomplete: {
         what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
@@ -3273,6 +3410,22 @@
         tpl: "Per-Author Authenticated Declaration Sign-off",
         ex: "Each listed co-author signs their own declaration row (Preview PDF remains available while blocked)."
       },
+      prisma_unverified_duplicate_count: {
+        what: "Your PRISMA duplicate removal count (" + String(it.claimedDuplicates != null ? it.claimedDuplicates : "asserted") + ") does not match the exact " + String(it.derivedCrossSourceDuplicates != null ? it.derivedCrossSourceDuplicates : "derived") + " duplicate pairs recomputed from your exported database CSVs.",
+        why: "Reporting a balancing duplicate count instead of the true deduplicated screening set (or leaving duplicate pairs un-evidenced) fails peer review and automated PRISMA verification.",
+        next: "Re-run ID-aware case-insensitive deduplication across your database and register CSVs in Step 3 Screening, export sr-duplicate-pairs.csv with exact matched keys, and screen all " + String(it.expectedScreened != null ? it.expectedScreened : "unique") + " deduplicated records.",
+        help: "Open ResearchMD -> Step 3 Screening -> Recompute Case-Insensitive Deduplication & Export Pair Log.",
+        tpl: "Closed PRISMA Equation: Canonical Identified - Derived Cross-Source Pairs = Screened",
+        ex: "Example: 390 canonical identified - 20 exact case-insensitive OpenAlex/PubMed DOI pairs (evidenced in sr-duplicate-pairs.csv) = 370 unique records screened."
+      },
+      coauthor_attestation_incomplete: {
+        what: "Not all listed co-authors have individually signed the submission declarations (" + (Array.isArray(it.missingCoAuthors) && it.missingCoAuthors.length ? ("missing: " + it.missingCoAuthors.join(", ")) : "co-author tap attestation missing") + ").",
+        why: "ICMJE and journal portals require every listed co-author's own attested sign-off rather than one person signing alone for everyone.",
+        next: "Open Declarations, select each co-author (" + (Array.isArray(it.missingCoAuthors) && it.missingCoAuthors.length ? it.missingCoAuthors.join(", ") : "each listed author") + ") in the signer dropdown on their assigned declaration rows, and tap each checkbox (>= 1s apart).",
+        help: "Open ResearchMD -> Declarations -> Select Co-Author Signer & Tap to Attest.",
+        tpl: "All Listed Authors Signed: Author 1 (Funding/COI/Data) + Co-Author (CRediT/AI)",
+        ex: "Author 1 signs Funding, COI, and Data Availability; Co-Author 2 selects their name in the dropdown and signs CRediT and AI Use."
+      },
       guideline_capture_domain_mismatch: {
         what: "The captured guideline file came from '" + String(it.capturedDomain || "another site") + "' instead of your target journal's own domain ('" + String(it.expectedDomain || "target journal") + "').",
         why: "Substituting another journal's limits (such as PLOS ONE rules for BMJ Open or JAMA Network Open) causes wrong word/table caps and desk rejection.",
@@ -3312,6 +3465,102 @@
         help: "Open ResearchMD -> Methods -> ETDRS Grading Definition Sync.",
         tpl: "Non-Overlapping ETDRS Mapping: grade 0 = no DR | grade 1 = NPDR | grades 2-3 = STDR",
         ex: "ETDRS grade 0 = no diabetic retinopathy; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable/sight-threatening DR (STDR)."
+      },
+      unbound_flow_counts: {
+        what: "Participant screening/exclusion flow numbers in the manuscript (" + String(it.detail || it.message || "unprovenanced flow count") + ") were not entered in Intake or do not add up to the dataset N.",
+        why: "Writing '154 screened, 14 excluded' without recording those counts in your intake form risks inventing participant flow numbers.",
+        next: "Open Study Intake -> Participant Flow, enter your true screened count and exclusion reasons (or mark 'Screening log not recorded' so the manuscript states that honestly).",
+        help: "Open ResearchMD -> Study Intake -> Participant Screening & Exclusion Flow.",
+        tpl: "Flow Arithmetic: Screened - Excluded (with reason counts) = Analysed Dataset N",
+        ex: "Screened: 154 | Excluded: 14 (6 media opacity, 5 prior vitrectomy, 3 declined) | Analysed: 140."
+      },
+      guideline_excerpt_hash_mismatch: {
+        what: "The journal guideline excerpt or SHA-256 hash in your profile does not match guideline-source.txt (or conflates reporting guidelines with journal limits).",
+        why: "Two conflicting excerpt hashes in the same package look like tampered or mismatched verification records.",
+        next: "Tap 'Re-sync Guideline Source Log' so Journal Profile Excerpt and Reporting Guideline (EQUATOR) Excerpt are stored with one consistent SHA-256 each.",
+        help: "Open ResearchMD -> Target Journal Profile -> Re-sync Guideline Source Log.",
+        tpl: "Separate Excerpts: [Journal Limits Excerpt + SHA] | [EQUATOR Reporting Excerpt + SHA]",
+        ex: "Journal Excerpt SHA matches profile guidelineExcerptSha256; EQUATOR STROBE/CARE/PRISMA excerpt logged separately."
+      },
+      generated_guideline_stub_rejected: {
+        what: "A QA-generated or engine-created stub PDF (" + String(it.fileName || "guideline stub") + ") was supplied as journal/university guideline evidence.",
+        why: "Only a real user-uploaded official PDF/screenshot (with session provenance) or a live capture containing the limit text can mark limits as VERIFIED.",
+        next: "Open " + String(it.sourceUrl || "the official journal/university guidelines page") + " in your browser, save/screenshot the real instructions page, and upload it in Target Journal Profile (or proceed with limits marked UNVERIFIED).",
+        help: "Open ResearchMD -> Target Journal Profile -> Upload Real Official Guideline PDF/Screenshot.",
+        tpl: "Real User Upload Provenance: fileSha256 + uploadedBy + sessionId + uploadedAt",
+        ex: "Download official RGUHS dissertation circular PDF from rguhs.ac.in and upload it; never use a generated stub."
+      },
+      pilot_package_mismatch: {
+        what: "The pilot persona outcome (" + String(it.detail || it.message || "readiness mismatch") + ") contradicts the bound package readiness or signing provenance.",
+        why: "Claiming AMBER/GREEN or authenticated signing on a RED QA-simulated package misleads reviewers and hides blocked submission gates.",
+        next: "Derive the pilot persona readiness, submissionBlocked, and signing mode directly from the bound package JSON using derivePilotPersonaOutcome.",
+        help: "Open ResearchMD -> Pilot Persona Runner -> Re-derive Outcome from Bound Package.",
+        tpl: "Single Source of Truth: persona.derivedOutcome === boundPackage.readiness / submissionBlocked",
+        ex: "When boundPackage.readiness === 'RED' (QA_SIMULATED), persona derivedOutcome must also be RED / submissionBlocked=true."
+      },
+      pilot_identity_mismatch: {
+        what: "The doctor's entered identity/IEC (" + String(it.detail || it.message || "author or IEC mismatch") + ") does not match the bound package manuscript or intake provenance.",
+        why: "Exporting a manuscript bearing another person's name or IEC number instead of what the doctor typed is an authorship integrity failure.",
+        next: "Tap 'Sync Package to Entered Identity' so the manuscript title page, declarations, cover letter, and intake provenance use the exact authors and IEC entered by the doctor.",
+        help: "Open ResearchMD -> Author & Ethics Intake -> Re-bind Manuscript & Cover Letter.",
+        tpl: "Identity Single Source: enteredAuthors === intakeProvenance.authors === manuscript.authors",
+        ex: "Entered 'DR. SIDDHARTH HEGDE' and 'IEC/BMCRI/2023/112' must appear identically in intake-provenance.json and thesis.pdf."
+      },
+      cover_status_mismatch_when_blocked: {
+        what: "A blocked package still claims Ready/GREEN status in its cover letter, declarations, or checklist summary instead of 'PREVIEW - SUBMISSION BLOCKED'.",
+        why: "Sending a blocked draft with a cover letter, declarations, or checklist claiming Ready/GREEN status misleads both the doctor and journal editors.",
+        next: "Derive coverLetter, declarations, checklistSummary, and page-1 banners directly from readiness.submissionBlocked so blocked exports always display PREVIEW - SUBMISSION BLOCKED / RED.",
+        help: "Open ResearchMD -> Export Package -> Refresh Cover Letter, Declarations, Checklist & Banner Status.",
+        tpl: "Editor Status Binding: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN (Ready)'",
+        ex: "When submissionBlocked is true, coverLetter, declarations, and checklistSummary print 'PREVIEW - SUBMISSION BLOCKED' / 'RED'."
+      },
+      blocked_declarations_claim_green: {
+        what: "A blocked package's declarations field still says 'Submission Status: GREEN' while submissionBlocked is true.",
+        why: "Declarations asserting GREEN submission status on an unverified or blocked draft contradict the readiness gate.",
+        next: "Derive declarations.Submission Status from submissionBlocked so blocked exports print 'Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)'.",
+        help: "Open ResearchMD -> Declarations -> Sync Status with Submission Readiness.",
+        tpl: "Declarations Status: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN'",
+        ex: "Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)"
+      },
+      blocked_checklist_claim_green: {
+        what: "A blocked package's checklistSummary still says 'Readiness Gate: GREEN (Ready)' while submissionBlocked is true.",
+        why: "A checklist summary claiming GREEN (Ready) on a blocked package misleads the user into submitting an incomplete manuscript.",
+        next: "Derive checklistSummary.Readiness Gate from submissionBlocked so blocked exports print 'Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)'.",
+        help: "Open ResearchMD -> Checklist -> Sync Readiness Gate Banner.",
+        tpl: "Checklist Gate: submissionBlocked ? 'RED (PREVIEW - SUBMISSION BLOCKED)' : 'GREEN (Ready)'",
+        ex: "Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)"
+      },
+      strip_smoke_test_label: {
+        what: "An identity-sync smoke test package is missing its explicit 'IDENTITY_SYNC_SMOKE_TEST_ONLY' label.",
+        why: "Presenting a 1-page identity-sync smoke test without its smoke-test label makes it look like a full pilot submission package.",
+        next: "Keep isIdentitySyncSmokeTest: true, scope: 'identity_sync_smoke_test_only', and the 'IDENTITY_SYNC_SMOKE_TEST_ONLY' notice in the PDFs and package JSON.",
+        help: "Open ResearchMD -> Pilot QA -> Restore IDENTITY_SYNC_SMOKE_TEST_ONLY Label.",
+        tpl: "Smoke Test Label: isIdentitySyncSmokeTest=true + 'IDENTITY_SYNC_SMOKE_TEST_ONLY'",
+        ex: "IDENTITY_SYNC_SMOKE_TEST_ONLY: Minimal 1-page smoke test proving novel clinician identity propagates end-to-end."
+      },
+      unverified_genuine_claim: {
+        what: "A genuine GREEN submission claim was made (" + String(it.detail || it.message || "missing bound package hash, signing events, or verified guideline") + ") without full cryptographic and session evidence.",
+        why: "Marking a pilot attempt GREEN without a bound banner-free package hash, distinct per-author authenticated signing events, and verified guideline limits creates a fake-GREEN.",
+        next: "Either complete real per-author authenticated signing + official guideline upload to produce a bound GREEN package with SHA-256, or keep the attempt honestly RED (QA_SIMULATED) with preview only.",
+        help: "Open ResearchMD -> Submission Readiness -> Complete Per-Author Signing & Guideline Upload.",
+        tpl: "Genuine GREEN Requirements: [boundPackageSha256 (64 hex)] + [perAuthorSigningEvents] + [verified guideline]",
+        ex: "Until a real user-uploaded guideline and distinct per-author signing events bind to a non-blocked package.json, readiness stays RED."
+      },
+      OPENALEX_CLIENT_KEY_LEAK: {
+        what: "An OpenAlex API key or parameterized api.openalex.org URL containing api_key= appeared in client-side code, logs, or exported submission artifacts.",
+        why: "OpenAlex API keys must stay strictly server-side in encrypted environment secrets and must never be shipped inside the mobile app, web bundle, or submission files.",
+        next: "Remove api_key= from any logged OpenAlex URLs or client assets and route OpenAlex requests only through the Cloudflare server-side env.OPENALEX_API_KEY connector.",
+        help: "Open ResearchMD -> Server Search Connector -> Strip Client OpenAlex Keys.",
+        tpl: "Server-Side Secret Only: env.OPENALEX_API_KEY appended only inside server fetch",
+        ex: "Logged lookupUrl uses https://doi.org/... or https://api.openalex.org/works without api_key=."
+      },
+      OPENALEX_QUOTA_DEFERRED: {
+        what: "OpenAlex refreshes daily at 00:00 UTC and is temporarily deferred for today's budget.",
+        why: "Rather than blocking your workflow with a technical quota message, ResearchMD guides you to active databases right now.",
+        next: "Keep working with PubMed, Europe PMC, or Crossref (or import a RIS/CSV file), and retry OpenAlex after 00:00 UTC.",
+        help: "Open ResearchMD -> Literature Search -> Tap 'Search PubMed instead' or 'Search Europe PMC instead'.",
+        tpl: "Guide-Don't-Block Literature Fallback: PubMed / Europe PMC / Crossref",
+        ex: "Tap 'Search PubMed instead' to continue searching immediately, then retry OpenAlex after 00:00 UTC."
       }
     };
 
@@ -3595,6 +3844,418 @@
     return issues;
   }
 
+  function checkFlowCountBinding(manuscriptText, flowIntake, datasetN, context) {
+    var txt = String(manuscriptText || "");
+    var f = flowIntake || null;
+    var n = Number(datasetN);
+    var issues = [];
+    var mScr = txt.match(/(\d+)\s+(?:consecutive\s+)?(?:adults|patients|participants|records)[^.\n]{0,40}screened\s+for\s+eligibility/i);
+    var mExc = txt.match(/(\d+)\s+were\s+excluded\s+before\s+enrolment/i);
+    var hasFlowClaims = Boolean(mScr || mExc);
+
+    if (hasFlowClaims) {
+      if (!f || f.notRecorded) {
+        issues.push({
+          severity: "P0",
+          code: "unbound_flow_counts",
+          detail: "manuscript states screening/exclusion counts without recorded participantFlow intake",
+          message: "Participant flow counts appear in manuscript text, but no participantFlow counts were recorded in intake provenance."
+        });
+      } else {
+        var scr = Number(f.screenedCount);
+        var exc = Number(f.excludedCount);
+        var ana = Number(f.analysedCount);
+        if (mScr && Number(mScr[1]) !== scr) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript screened count " + mScr[1] + " != intake screenedCount " + scr,
+            message: "Manuscript screened count (" + mScr[1] + ") does not match intake participantFlow.screenedCount (" + scr + ")."
+          });
+        }
+        if (mExc && Number(mExc[1]) !== exc) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript excluded count " + mExc[1] + " != intake excludedCount " + exc,
+            message: "Manuscript excluded count (" + mExc[1] + ") does not match intake participantFlow.excludedCount (" + exc + ")."
+          });
+        }
+        if (isFinite(scr) && isFinite(exc) && isFinite(n) && (scr - exc !== n || (isFinite(ana) && ana !== n))) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "flow arithmetic " + scr + " - " + exc + " != dataset N " + n,
+            message: "Participant flow arithmetic failed: screened (" + scr + ") minus excluded (" + exc + ") must equal analysed dataset N (" + n + ")."
+          });
+        }
+        if (Array.isArray(f.exclusionReasons)) {
+          var reasonSum = 0;
+          for (var i = 0; i < f.exclusionReasons.length; i++) {
+            reasonSum += Number((f.exclusionReasons[i] && f.exclusionReasons[i].count) || 0);
+          }
+          if (isFinite(exc) && reasonSum !== exc) {
+            issues.push({
+              severity: "P0",
+              code: "unbound_flow_counts",
+              detail: "exclusionReasons sum " + reasonSum + " != excludedCount " + exc,
+              message: "Sum of exclusion reason counts (" + reasonSum + ") does not equal excludedCount (" + exc + ")."
+            });
+          }
+        }
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "Participant Flow Binding Check" });
+    }
+    return issues;
+  }
+
+  function checkPilotPackageConsistency(personaObj, boundPackage, context) {
+    var p = personaObj || {};
+    var pkg = boundPackage || {};
+    var out = p.derivedOutcome || p.finalReadiness || {};
+    var issues = [];
+    if (String(out.readiness || "") !== String(pkg.readiness || "")) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona readiness '" + String(out.readiness || "") + "' != bound package '" + String(pkg.readiness || "") + "'",
+        message: "Pilot persona readiness (" + String(out.readiness || "") + ") contradicts bound package readiness (" + String(pkg.readiness || "") + ")."
+      });
+    }
+    if (Boolean(out.submissionBlocked) !== Boolean(pkg.submissionBlocked)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona submissionBlocked=" + String(Boolean(out.submissionBlocked)) + " != bound package " + String(Boolean(pkg.submissionBlocked)),
+        message: "Pilot persona submissionBlocked (" + String(Boolean(out.submissionBlocked)) + ") contradicts bound package (" + String(Boolean(pkg.submissionBlocked)) + ")."
+      });
+    }
+    var signObj = p.perAuthorPhoneSigning || {};
+    if (signObj.mode && pkg.signingVerificationBasis && String(signObj.mode) !== String(pkg.signingVerificationBasis)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona signing mode '" + String(signObj.mode) + "' != bound package '" + String(pkg.signingVerificationBasis) + "'",
+        message: "Pilot persona signing mode (" + String(signObj.mode) + ") contradicts bound package signingVerificationBasis (" + String(pkg.signingVerificationBasis) + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: "Pilot Package Consistency Check" });
+    }
+    return issues;
+  }
+
+  function checkPilotIdentityBinding(personaObj, boundIntakeProv, boundManuscriptTxt, context) {
+    var p = personaObj || {};
+    var prov = boundIntakeProv || {};
+    var msTxt = String(boundManuscriptTxt || "");
+    var issues = [];
+    var fields = Array.isArray(prov.fields) ? prov.fields : [];
+    var provAuthors = "";
+    var provIec = "";
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i] || {};
+      if (f.field === "authors" && f.value) provAuthors = String(f.value);
+      if ((f.field === "iecNumber" || f.field === "iecApprovalNumber" || f.field === "iec") && f.value) provIec = String(f.value);
+    }
+    var transcript = Array.isArray(p.transcript) ? p.transcript : [];
+    var enteredAuthors = "";
+    var enteredIec = "";
+    for (var j = 0; j < transcript.length; j++) {
+      var ev = (transcript[j] && transcript[j].enteredValues) || {};
+      if (ev.authors) enteredAuthors = String(ev.authors);
+      if (ev.iecNumber) enteredIec = String(ev.iecNumber);
+    }
+    function normId(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+    if (enteredAuthors) {
+      var leadAuth = enteredAuthors.split(",")[0].trim();
+      if (provAuthors && normId(provAuthors).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in intake provenance '" + provAuthors + "'",
+          message: "Pilot entered author (" + leadAuth + ") does not match bound intake provenance (" + provAuthors + ")."
+        });
+      }
+      if (msTxt && normId(msTxt).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in bound manuscript PDF",
+          message: "Pilot entered author (" + leadAuth + ") does not appear in the bound manuscript PDF."
+        });
+      }
+    }
+    if (enteredIec && provIec && normId(provIec).indexOf(normId(enteredIec)) === -1) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_identity_mismatch",
+        detail: "entered IEC '" + enteredIec + "' != provenance '" + provIec + "'",
+        message: "Pilot entered IEC (" + enteredIec + ") does not match bound intake provenance (" + provIec + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: p.studyTitle || "Pilot Identity Binding Check" });
+    }
+    return issues;
+  }
+
+  function checkCoverStatusWhenBlocked(coverText, isBlocked, context) {
+    var txt = String(coverText || "");
+    var issues = [];
+    if (isBlocked) {
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "cover letter states 'Status: Ready for Submission' on a blocked package",
+          message: "Blocked package cover letter falsely claims 'Status: Ready for Journal Submission'."
+        });
+      }
+      if (!/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "blocked cover letter is missing PREVIEW - SUBMISSION BLOCKED banner",
+          message: "Blocked package cover letter is missing the page-1 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Cover Letter Status Check" });
+    }
+    return issues;
+  }
+
+  function checkBlockedEditorStatusFields(pkgOrText, isBlocked, context) {
+    var issues = [];
+    if (!isBlocked) return issues;
+    var obj = (pkgOrText && typeof pkgOrText === "object") ? pkgOrText : { coverLetter: String(pkgOrText || "") };
+    var fields = [
+      { name: "coverLetter", text: String(obj.coverLetter || "") },
+      { name: "declarations", text: String(obj.declarations || "") },
+      { name: "checklistSummary", text: String(obj.checklistSummary || "") },
+      { name: "manuscriptPdf", text: String(obj.manuscriptPdf || "") },
+      { name: "coverPdf", text: String(obj.coverPdf || "") },
+      { name: "checklistPdf", text: String(obj.checklistPdf || "") }
+    ];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!f.text) continue;
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(f.text) ||
+          /Submission\s+Status:\s*GREEN\b/i.test(f.text) ||
+          /Readiness\s+Gate:\s*GREEN\b/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: f.name + " claims Ready/GREEN status on a blocked package",
+          message: "Blocked package field '" + f.name + "' falsely claims Ready/GREEN status while submissionBlocked is true."
+        });
+      }
+      if (f.name === "declarations" && /All\s+guided\s+intake,\s*ethics,\s*consent,\s*signing,\s*guidelines,\s*and\s*dataset\s+gates\s+verified/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "blocked_declarations_all_verified_contradiction",
+          detail: "declarations claims all gates verified on a blocked package",
+          message: "Blocked package 'declarations' falsely claims all gates are verified while submissionBlocked is true."
+        });
+      }
+      if (f.name === "checklistSummary" && /Journal\s+Limits\s+Check:\s*UNVERIFIED/i.test(f.text) && /Journal\s+Limits\s+Check:\s*VERIFIED_BY_USER_UPLOAD/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "duplicate_checklist_limits_contradiction",
+          detail: "checklistSummary has conflicting UNVERIFIED and VERIFIED_BY_USER_UPLOAD limits lines",
+          message: "Package 'checklistSummary' contains contradictory UNVERIFIED and VERIFIED_BY_USER_UPLOAD Journal Limits Check lines."
+        });
+      }
+      if ((f.name === "coverLetter" || f.name === "manuscriptPdf" || f.name === "coverPdf" || f.name === "checklistPdf") &&
+          !/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "red_manuscript_without_banner",
+          detail: f.name + " is missing PREVIEW - SUBMISSION BLOCKED banner on a blocked package",
+          message: "Blocked package '" + f.name + "' is missing the 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Blocked Package Status Consistency Check" });
+    }
+    return issues;
+  }
+
+  function checkSmokeTestLabelIntegrity(smokePkg, smokePdfText, context) {
+    var issues = [];
+    var pkg = smokePkg || {};
+    var txt = String(smokePdfText || "");
+    if (!pkg.isIdentitySyncSmokeTest || String(pkg.scope || "") !== "identity_sync_smoke_test_only") {
+      issues.push({
+        severity: "P0",
+        code: "strip_smoke_test_label",
+        detail: "smoke package missing isIdentitySyncSmokeTest=true or scope=identity_sync_smoke_test_only",
+        message: "Identity-sync smoke test package is missing isIdentitySyncSmokeTest or scope metadata."
+      });
+    }
+    if (!/IDENTITY_SYNC_SMOKE_TEST_ONLY/i.test(txt)) {
+      issues.push({
+        severity: "P0",
+        code: "strip_smoke_test_label",
+        detail: "smoke PDF missing IDENTITY_SYNC_SMOKE_TEST_ONLY label",
+        message: "Identity-sync smoke test PDF is missing the explicit 'IDENTITY_SYNC_SMOKE_TEST_ONLY' label."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Identity-Sync Smoke Test Label Check" });
+    }
+    return issues;
+  }
+
+  function checkGenuinePathEvidence(genuineAttempt, boundPackage, context) {
+    var g = genuineAttempt || {};
+    var out = g.derivedOutcome || g;
+    var pkg = boundPackage || null;
+    var issues = [];
+    var claimsGreen = String(out.readiness || "").toUpperCase() === "GREEN" && out.submissionBlocked === false;
+    if (claimsGreen) {
+      var pkgSha = String(out.finalPackageSha256 || g.finalPackageSha256 || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(pkgSha) || !pkg || pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED" || pkg.qaSimulatedReadiness) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "claims GREEN without a valid unblocked bound package SHA-256",
+          message: "Genuine GREEN claim lacks a valid 64-hex bound package SHA-256 or points to a blocked/QA-simulated package."
+        });
+      }
+      var signEvents = Array.isArray(g.perAuthorSigningEvents) ? g.perAuthorSigningEvents : [];
+      var validSigners = {};
+      var validEventCnt = 0;
+      for (var i = 0; i < signEvents.length; i++) {
+        var se = signEvents[i] || {};
+        if (se.signer && se.signedAt && se.sessionId && !/qa_sim/i.test(String(se.sessionId))) {
+          validSigners[String(se.signer)] = true;
+          validEventCnt++;
+        }
+      }
+      if (validEventCnt === 0 || Object.keys(validSigners).length === 0) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "missing perAuthorSigningEvents with real non-QA sessionId and timestamps",
+          message: "Genuine GREEN claim lacks per-author authenticated signing events with real session IDs and timestamps."
+        });
+      }
+      var gStatus = String(g.guidelineStatus || "").toUpperCase();
+      if (gStatus !== "VERIFIED" && gStatus !== "VERIFIED_BY_USER_UPLOAD") {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "guidelineStatus '" + gStatus + "' is not verified",
+          message: "Genuine GREEN claim requires verified journal/university guideline limits (got '" + (gStatus || "UNVERIFIED") + "')."
+        });
+      }
+      if (g.reusedQaStubInStep1) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "reused QA stub guideline capture in step 1",
+          message: "Genuine GREEN claim cannot reuse a QA-generated stub guideline capture from step 1."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Genuine Path Evidence Check" });
+    }
+    return issues;
+  }
+
+  function scanOpenAlexClientKeyLeak(opts, context) {
+    var o = opts || {};
+    var issues = [];
+    var parts = [
+      String(o.manuscriptText || ""),
+      String(o.coverLetterText || ""),
+      String(o.checklistText || ""),
+      String(o.clientFilesText || ""),
+      o.searchExports ? JSON.stringify(o.searchExports) : "",
+      o.srSearchLog ? JSON.stringify(o.srSearchLog) : ""
+    ].join("\n");
+    var hasLeak = /https?:\/\/api\.openalex\.org[^\s"'\x60]*[?&]api_key=[^\s"'\x60&]+/i.test(parts) ||
+      /\bOPENALEX_API_KEY\s*[:=]\s*["']?[A-Za-z0-9_-]{6,}/i.test(parts) ||
+      /\bOPENALEX_API_KEY\b/.test(String(o.clientFilesText || ""));
+    if (hasLeak) {
+      issues.push({
+        severity: "P0",
+        code: "OPENALEX_CLIENT_KEY_LEAK",
+        detail: "client-side or exported artifact contains api_key= on api.openalex.org or OPENALEX_API_KEY",
+        message: "OpenAlex API key or parameterized api_key= URL leaked into client or exported submission artifacts; keep OPENALEX_API_KEY strictly server-side."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "OpenAlex Server-Side Key Hygiene Check" });
+    }
+    return issues;
+  }
+
+  function checkFullDualHumanScreeningCompleteness(screeningRecords, screeningProvenance, context) {
+    var issues = [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : {};
+    var totalScreened = scr.length;
+    var automationOnlyTaCount = 0;
+    var dualHumanCount = 0;
+    for (var i = 0; i < scr.length; i++) {
+      var r = scr[i] || {};
+      var sMode = String(r.screening_mode || "").toLowerCase();
+      var r1Id = String(r.reviewer1_id || "");
+      var r2Id = String(r.reviewer2_id || "");
+      var ts1 = r.reviewer1_timestamp ? Date.parse(String(r.reviewer1_timestamp)) : NaN;
+      var ts2 = r.reviewer2_timestamp ? Date.parse(String(r.reviewer2_timestamp)) : NaN;
+      var isAutoRow = sMode === "automated_ta_prefilter_only_by_design" ||
+        /automated|prefilter|rule/i.test(r1Id) ||
+        /automated|prefilter|rule/i.test(r2Id) ||
+        !isFinite(ts1) || !isFinite(ts2);
+      if (isAutoRow) {
+        automationOnlyTaCount++;
+      } else if (r1Id && r2Id && isFinite(ts1) && isFinite(ts2)) {
+        dualHumanCount++;
+      }
+    }
+    var provMode = String(prov.provenanceMode || "");
+    var isQaOrUnauth = Boolean(prov.isFixtureScreening === true || prov.isScriptedQaRun === true || /QA_SIMULATED/i.test(provMode) || !String(prov.authenticatedSessionId || "").trim());
+    if (automationOnlyTaCount > 0) {
+      issues.push({
+        severity: "P0",
+        code: "automation_only_ta_exclusion_blocks_green",
+        automationOnlyTaCount: automationOnlyTaCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: isQaOrUnauth,
+        productLimitCappedRed: true,
+        message: "Systematic review screening contains " + automationOnlyTaCount + "/" + totalScreened + " automated-only TA exclusion rows (dual-human completed=" + dualHumanCount + "/" + totalScreened + "); PRISMA Item 8 disclosure does not unlock GREEN - SR export stays capped RED until all screened records undergo independent dual human screening in an authenticated session."
+      });
+    } else if (totalScreened > 0 && dualHumanCount < totalScreened) {
+      issues.push({
+        severity: "P0",
+        code: "automation_only_ta_exclusion_blocks_green",
+        automationOnlyTaCount: totalScreened - dualHumanCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: isQaOrUnauth,
+        productLimitCappedRed: true,
+        message: "Systematic review dual human screening is incomplete (" + dualHumanCount + "/" + totalScreened + " covered); SR export stays capped RED until every screened record carries independent dual human reviewer timestamps."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "sr", title: "Systematic Review Screening Completeness" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3639,6 +4300,15 @@
     checkGuidanceQuality: checkGuidanceQuality,
     checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
     checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
+    checkFlowCountBinding: checkFlowCountBinding,
+    checkPilotPackageConsistency: checkPilotPackageConsistency,
+    checkPilotIdentityBinding: checkPilotIdentityBinding,
+    checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
+    checkBlockedEditorStatusFields: checkBlockedEditorStatusFields,
+    checkSmokeTestLabelIntegrity: checkSmokeTestLabelIntegrity,
+    checkGenuinePathEvidence: checkGenuinePathEvidence,
+    scanOpenAlexClientKeyLeak: scanOpenAlexClientKeyLeak,
+    checkFullDualHumanScreeningCompleteness: checkFullDualHumanScreeningCompleteness,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };

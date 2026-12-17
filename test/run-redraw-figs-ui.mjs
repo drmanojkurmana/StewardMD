@@ -3,7 +3,7 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,330) when off vs 20,712 when on
+ *   - Image Library shows base count (15,330) when off vs 21,947 when on
  *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
@@ -200,10 +200,10 @@ async function dismissGates(page) {
   });
 }
 
-async function setupContext(browser) {
+async function setupContext(browser, dsf = 1) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: dsf,
     isMobile: true,
     hasTouch: true,
   });
@@ -219,14 +219,15 @@ async function setupContext(browser) {
     const url = new URL(route.request().url());
     const rel = url.pathname.replace(/^.*\/api\/prep\/bank\/figs-redraw\//, "");
     const safeRel = normalize(rel).replace(/^(\.\.[/\\])+/, "");
-    const fp = join(WEB_DIR, safeRel);
-    if (!existsSync(fp)) {
+    // Exact copies (<book>-x/) and the small copies of the 2026-12-17 photos sit beside the older small ones.
+    const fp = [join(WEB_DIR, safeRel), join(WEB_DIR, "..", "exact", "web", safeRel), join(WEB_DIR, "..", "exact", "small", safeRel)].find(existsSync) || "";
+    if (!fp) {
       route.fulfill({ status: 404, body: "Not found: " + safeRel });
       return;
     }
     route.fulfill({
       status: 200,
-      contentType: "image/webp",
+      contentType: /\.jpg$/.test(fp) ? "image/jpeg" : "image/webp",
       headers: { "access-control-allow-origin": "*", "cache-control": "no-store" },
       body: readFileSync(fp),
     });
@@ -377,6 +378,43 @@ try {
     await ctx.close();
   }
 
+  /* ── 1b. Exact redrawn figures: small first look, then the exact file where the picture is shown large ── */
+  {
+    console.log("\n--- 1b. Small first look, then the exact picture (390x844 @3x) ---");
+    const ctx = await setupContext(browser, 3);
+    const page = await ctx.newPage();
+    const bank = JSON.parse(readFileSync(join(ROOT, "kb/imglib/redraw-figures.json"), "utf8")).items.filter((f) => /-x\//.test(f.src) && f.w > 1600);
+    const big = bank.find((f) => /\.webp$/.test(f.src)), lost = bank.find((f) => /\.jpg$/.test(f.src)), thumb = bank.filter((f) => f !== big && f !== lost)[5];
+    const asked = [];
+    await ctx.route("**" + lost.src + "*", (r) => r.fulfill({ status: 404, body: "" }));
+    page.on("request", (r) => { const m = /figs-redraw\/[^?]+/.exec(r.url()); if (m) asked.push(m[0]); });
+    await page.goto(BASE, { waitUntil: "load" });
+    await page.waitForFunction(() => !!window.SMD_REMOTE_MEDIA, null, { timeout: 40000 });
+    await dismissGates(page);
+    await page.evaluate(([a, b, c]) => {
+      const box = document.createElement("div"); box.id = "xq"; box.style.cssText = "position:fixed;inset:0;z-index:999999;background:#fff";
+      window.__seen = [];
+      for (const [id, w, src] of [["xqA", 360, a], ["xqB", 360, b], ["xqC", 120, c]]) {
+        const i = document.createElement("img"); i.id = id; i.style.cssText = `width:${w}px;height:${w / 2}px`;
+        i.addEventListener("load", () => { if (i.naturalWidth > 1) window.__seen.push(id + ":" + Math.max(i.naturalWidth, i.naturalHeight)); });
+        i.setAttribute("data-kb-src", src); i.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";   // how every screen writes it
+        box.appendChild(i);
+      }
+      document.body.appendChild(box);
+    }, [big.src, lost.src, thumb.src]);
+    const max = Math.max(big.w, big.h);
+    await page.waitForFunction((m) => { const i = document.getElementById("xqA"); return Math.max(i.naturalWidth, i.naturalHeight) === m; }, max, { timeout: 15000 }).catch(() => {});
+    await sleep(1200);
+    const seen = await page.evaluate(() => window.__seen), of = (id) => seen.filter((s) => s.startsWith(id)).join();
+    ok(of("xqA") === `xqA:1600,xqA:${max}`, `a large picture shows its small copy first, then the exact ${big.w}x${big.h} file (${seen})`);
+    ok(of("xqB") === "xqB:1600", "when the exact file does not arrive the first look stays");
+    ok(of("xqC") === "xqC:1600" && !asked.some((u) => thumb.src.endsWith(u)), "a thumbnail never downloads the exact file");
+    await page.evaluate(() => { const z = document.createElement("img"); z.id = "xqZ"; z.style.cssText = "width:380px;height:300px"; z.src = document.getElementById("xqC").src; document.getElementById("xq").prepend(z); });
+    const zm = Math.max(thumb.w, thumb.h);
+    ok(await page.waitForFunction((m) => { const i = document.getElementById("xqZ"); return Math.max(i.naturalWidth, i.naturalHeight) === m; }, zm, { timeout: 15000 }).then(() => true, () => false), "a zoom screen that copies a thumbnail's address gets the exact file");
+    await ctx.close();
+  }
+
   /* ── 2. FLAG ON — Light & Dark modes (390x844) ────────────────────────── */
   for (const theme of ["light", "dark"]) {
     console.log(`\n--- 2. Flag ON (?redrawfigs=1, 390x844, ${theme}) ---`);
@@ -511,9 +549,9 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /20,712/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /20,712/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 20,712 total with flag ON`);
+      await page.waitForFunction(() => /21,947/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /21,947/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 21,947 total with flag ON`);
 
       // Image Library Procedure filter renders animated procedure figure
       await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');

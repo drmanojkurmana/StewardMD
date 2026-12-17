@@ -445,7 +445,7 @@ export function buildAll(root = ROOT) {
   for (const m of (rf && rf.items) || []) {
     const src = clean(m && m.src);
     const cap = clean(m && m.caption);
-    if (!/^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.webp$/.test(src) || !cap) continue;
+    if (!/^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.(?:webp|jpg)$/.test(src) || !cap) continue;
     const system = canonicalSystem(m.system);
     const slug = slugify(system);
     const k = REDRAW_KINDS[String(m.kind || "").toLowerCase()] || "Illustration";

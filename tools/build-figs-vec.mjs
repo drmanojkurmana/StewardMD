@@ -176,7 +176,7 @@ async function main() {
   const dataOnly = has("--data-only");
 
   const src = JSON.parse(readFileSync(srcPath, "utf8"));
-  const rawItems = Array.isArray(src.items) ? src.items : [];
+  const rawItems = (Array.isArray(src.items) ? src.items : []).filter((it) => !it.libraryOnly);
   if (!rawItems.length) throw new Error(`no items in ${srcPath}`);
 
   const items = rawItems.map(compactFigure);
