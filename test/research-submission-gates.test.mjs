@@ -1514,10 +1514,56 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
 
   // Orchestrator genuine-path checks: ES5 check on modified files via acorn/vm parse
   const vm = require("node:vm");
-  const srcFiles = ["research-phase1-guided.js", "research-screen-manuscript.js", "research-screen-screening.js", "research-submission-gates.js"];
+  const srcFiles = ["research-dataset-engine.js", "research-phase1-guided.js", "research-screen-manuscript.js", "research-screen-screening.js", "research-submission-gates.js"];
   for (const sf of srcFiles) {
     const code = fs.readFileSync(path.join(ROOT, sf), "utf8");
     assert.doesNotThrow(() => new vm.Script(code, { filename: sf }), `${sf} must parse cleanly`);
     assert.equal(/\u2014|\u2013/.test(code) && sf === "research-submission-gates.js", false, `${sf} must not contain em/en dashes`);
   }
+});
+
+test("v47 gates: case-insensitive DOI cross-source dedup derivation & prisma_unverified_duplicate_count", () => {
+  const { computePrismaFromRecords } = require("../research-dataset-engine.js");
+  const exportsArr = [
+    {
+      database: "PubMed (MEDLINE)",
+      fileName: "sr-export-pubmed.csv",
+      fileSha256: "h_pm",
+      records: [
+        { record_id: "PM-1", pmid: "16214599", doi: "10.1016/S0140-6736(05)67145-0", title: "BCG revaccination Brazil" },
+        { record_id: "PM-2", pmid: "18891458", doi: "10.1001/archinternmed.2008.1", title: "Aronson trial" }
+      ]
+    },
+    {
+      database: "OpenAlex",
+      fileName: "sr-export-openalex.csv",
+      fileSha256: "h_oa",
+      records: [
+        { record_id: "OA-2", pmid: "", doi: "10.1016/s0140-6736(05)67145-0", title: "BCG revaccination Brazil" },
+        { record_id: "OA-3", pmid: "", doi: "10.1016/j.unique.2025.01", title: "Unique OpenAlex Trial" }
+      ]
+    }
+  ];
+  const scrClean = [
+    { record_id: "PM-1", pmid: "16214599", consensus_stage: "excluded_title_abstract" },
+    { record_id: "PM-2", pmid: "18891458", consensus_stage: "included" },
+    { record_id: "OA-3", pmid: "", doi: "10.1016/j.unique.2025.01", consensus_stage: "excluded_title_abstract" }
+  ];
+  const derived = computePrismaFromRecords(exportsArr, scrClean);
+  assert.equal(derived.recordsIdentified, 4);
+  assert.equal(derived.derivedCrossSourceDuplicatesCount, 1);
+  assert.equal(derived.crossSourceDuplicatePairs.length, 1);
+  assert.equal(derived.crossSourceDuplicatePairs[0].matchKeyType, "exact_doi_case_insensitive");
+  assert.equal(derived.crossSourceDuplicatePairs[0].sameCaseDoi, false);
+  assert.equal(derived.derivedUniqueUnionCount, 3);
+  assert.equal(derived.dedupPairEvidenced, true);
+  assert.equal(gates.checkPrismaRecordDerivation(derived, exportsArr, scrClean).length, 0);
+
+  // Invented balancing duplicate count (2 claimed when only 1 exact duplicate pair exists) must trigger RED + guidance
+  const scrInvented = scrClean.slice(0, 2);
+  const badPrisma = computePrismaFromRecords(exportsArr, scrInvented);
+  const dupErrs = gates.checkPrismaRecordDerivation(badPrisma, exportsArr, scrInvented);
+  assert.ok(dupErrs.some((e) => e.code === "prisma_unverified_duplicate_count"));
+  const guided = gates.buildGuidedRecovery({ code: "prisma_unverified_duplicate_count", claimedDuplicates: 2, derivedCrossSourceDuplicates: 1, expectedScreened: 3 }, { title: "BCG SR", studyType: "sr" });
+  assert.ok(guided && guided.plainEnglishWhat && guided.exactNextStep && /sr-duplicate-pairs\.csv/i.test(guided.exactNextStep));
 });

@@ -1007,6 +1007,63 @@
     { key: "aiUse", label: "AI Assistance Disclosure Statement" }
   ];
 
+  function buildSigningAttestationReceipt(declObj, signingMeta, bindMeta) {
+    var d = (declObj && typeof declObj === "object") ? declObj : {};
+    var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
+    var bm = (bindMeta && typeof bindMeta === "object") ? bindMeta : {};
+    var authorsRaw = Array.isArray(bm.authorsText) ? bm.authorsText.join(", ") : String(bm.authorsText || sm.authorsText || "");
+    var listedAuthors = authorsRaw ? authorsRaw.split(",").map(function (a) { return String(a || "").trim(); }).filter(Boolean) : [];
+    var seenNames = {};
+    var distinctSigners = [];
+    var perDeclarationReceipts = {};
+    var datasetHash = String(bm.datasetHash || sm.datasetHash || "");
+    var titleStr = String(bm.title || sm.title || "");
+    var i;
+    for (i = 0; i < REQUIRED_DECLARATIONS.length; i++) {
+      var item = REQUIRED_DECLARATIONS[i];
+      var entry = d[item.key] || {};
+      var sb = String(entry.signedBy || "").trim();
+      var sat = String(entry.signedAt || "").trim();
+      var stmt = String(entry.statement || "").trim();
+      var signedOk = Boolean(entry.confirmedByUser === true || (entry.qaSimulatedAutoSigned === true && /QA_SIMULATED/i.test(String(sm.signingProvenanceMode || ""))));
+      if (signedOk && sb) {
+        var sbClean = sb.replace(/<[^>]+>/g, "").trim();
+        if (sbClean && !seenNames[sbClean.toLowerCase()]) {
+          seenNames[sbClean.toLowerCase()] = true;
+          distinctSigners.push(sb);
+        }
+      }
+      perDeclarationReceipts[item.key] = {
+        signed: Boolean(signedOk && sb && sat),
+        signedBy: sb,
+        signedAt: sat,
+        attestationSha256: getSha256([item.key, sb, sat, stmt, datasetHash, titleStr].join("|"))
+      };
+    }
+    var missingCoAuthors = [];
+    for (var li = 0; li < listedAuthors.length; li++) {
+      var authName = listedAuthors[li].replace(/<[^>]+>/g, "").trim();
+      if (authName && !seenNames[authName.toLowerCase()]) {
+        missingCoAuthors.push(authName);
+      }
+    }
+    var allListedAuthorsSigned = listedAuthors.length > 0 && missingCoAuthors.length === 0 && distinctSigners.length > 0;
+    return {
+      schemaVersion: "v47-signing-attestation-receipt",
+      signingProvenanceMode: String(sm.signingProvenanceMode || "UNSPECIFIED"),
+      sessionId: String(sm.sessionId || ""),
+      datasetHash: datasetHash,
+      listedAuthors: listedAuthors,
+      listedAuthorsCount: listedAuthors.length,
+      distinctSigners: distinctSigners,
+      distinctSignerCount: distinctSigners.length,
+      missingCoAuthors: missingCoAuthors,
+      allListedAuthorsSigned: allListedAuthorsSigned,
+      perDeclarationReceipts: perDeclarationReceipts,
+      receiptSha256: getSha256(JSON.stringify(perDeclarationReceipts))
+    };
+  }
+
   function validateSignedDeclarations(declObj, context, signingMeta) {
     var d = (declObj && typeof declObj === "object") ? declObj : {};
     var sm = (signingMeta && typeof signingMeta === "object") ? signingMeta : {};
@@ -1086,6 +1143,21 @@
         });
       }
     }
+    var receipt = buildSigningAttestationReceipt(d, sm, {
+      authorsText: (context && context.authorsText) || sm.authorsText || "",
+      datasetHash: sm.datasetHash || (context && context.datasetHash) || "",
+      title: (context && context.title) || sm.title || ""
+    });
+    if (sm.requireAllAuthorsSigned === true && receipt.listedAuthorsCount >= 2 && !receipt.allListedAuthorsSigned) {
+      issues.push({
+        severity: "P0",
+        code: "coauthor_attestation_incomplete",
+        missingCoAuthors: receipt.missingCoAuthors.slice(),
+        listedAuthorsCount: receipt.listedAuthorsCount,
+        distinctSignerCount: receipt.distinctSignerCount,
+        message: "Multi-author per-author signing incomplete: " + receipt.missingCoAuthors.join(", ") + " must individually attest declarations before export."
+      });
+    }
     attachGuidance(issues, context);
     return {
       ok: issues.length === 0,
@@ -1098,8 +1170,14 @@
       signingProvenance: {
         signerIdentity: signerId,
         sessionId: sessId,
-        signingProvenanceMode: provMode || "UNSPECIFIED"
+        signingProvenanceMode: provMode || "UNSPECIFIED",
+        distinctSigners: receipt.distinctSigners,
+        distinctSignerCount: receipt.distinctSignerCount,
+        listedAuthorsCount: receipt.listedAuthorsCount,
+        allListedAuthorsSigned: receipt.allListedAuthorsSigned,
+        receiptSha256: receipt.receiptSha256
       },
+      attestationReceipt: receipt,
       issues: issues
     };
   }
@@ -1184,6 +1262,7 @@
         distinctTimestamps: declCheck.distinctTimestamps,
         minGapSec: declCheck.minGapSec,
         signingProvenance: declCheck.signingProvenance,
+        attestationReceipt: declCheck.attestationReceipt,
         ok: declCheck.ok
       },
       issues: issues
@@ -2430,6 +2509,7 @@
     checkJournalLimits: checkJournalLimits,
     checkJournalProfileSourcing: checkJournalProfileSourcing,
     extractEthicsLetterFields: extractEthicsLetterFields,
+    buildSigningAttestationReceipt: buildSigningAttestationReceipt,
     validateSignedDeclarations: validateSignedDeclarations,
     validateIdentityEthicsConsent: validateIdentityEthicsConsent,
     validateDatasetPipeline: validateDatasetPipeline,

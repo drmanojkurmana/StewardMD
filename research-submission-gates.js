@@ -1659,6 +1659,10 @@
     return issues;
   }
 
+  function normPrismaDoiGate(d) {
+    return String(d || "").trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "");
+  }
+
   function checkPrismaRecordDerivation(prismaCounts, searchExports, screeningRecords) {
     var issues = [];
     if (!prismaCounts || typeof prismaCounts !== "object") {
@@ -1684,6 +1688,7 @@
     var rawRegArmSum = 0;
     var canonMap = {};
     var canonList = [];
+    var hasRecordMetadata = false;
     for (var ei = 0; ei < exps.length; ei++) {
       var ex = exps[ei] || {};
       var recs = Array.isArray(ex.records) ? ex.records : [];
@@ -1709,6 +1714,7 @@
             seenDoi: {},
             seenNct: {},
             seenTitle: {},
+            uniqueRows: [],
             uniqueCount: 0
           };
           canonList.push(cKey);
@@ -1717,9 +1723,10 @@
         for (var rIdx = 0; rIdx < recs.length; rIdx++) {
           var rec = recs[rIdx] || {};
           var rp = rec.pmid != null ? String(rec.pmid).trim() : "";
-          var rd = rec.doi != null ? String(rec.doi).trim().toLowerCase() : "";
+          var rd = normPrismaDoiGate(rec.doi);
           var rn = (rec.nct_id != null ? String(rec.nct_id) : (rec.nctId != null ? String(rec.nctId) : "")).trim().toUpperCase();
           var rt = normPrismaTitleGate(rec.title);
+          if (rp || rd || rn || rt) hasRecordMetadata = true;
           if ((rp && cb.seenPmid[rp]) || (rd && cb.seenDoi[rd]) || (rn && cb.seenNct[rn])) {
             continue;
           }
@@ -1737,7 +1744,43 @@
           if (rn) cb.seenNct[rn] = true;
           if (rt && !cb.seenTitle[rt]) cb.seenTitle[rt] = { pmid: rp, doi: rd, nct_id: rn };
           cb.uniqueCount++;
+          cb.uniqueRows.push({
+            record_id: String(rec.record_id || ""),
+            pmid: rp,
+            doi: rd,
+            nct_id: rn,
+            normTitle: rt
+          });
         }
+      }
+    }
+    var gSeenPmid = {};
+    var gSeenDoi = {};
+    var gSeenNct = {};
+    var gSeenTitle = {};
+    var derivedCrossSourceDupCount = 0;
+    for (var gci = 0; gci < canonList.length; gci++) {
+      var gRows = canonMap[canonList[gci]].uniqueRows || [];
+      for (var gri = 0; gri < gRows.length; gri++) {
+        var gr = gRows[gri];
+        if ((gr.pmid && gSeenPmid[gr.pmid]) || (gr.doi && gSeenDoi[gr.doi]) || (gr.nct_id && gSeenNct[gr.nct_id])) {
+          derivedCrossSourceDupCount++;
+          continue;
+        }
+        if (gr.normTitle && gSeenTitle[gr.normTitle]) {
+          var gpt = gSeenTitle[gr.normTitle];
+          var gCp = Boolean(gr.pmid && gpt.pmid && gr.pmid !== gpt.pmid);
+          var gCd = Boolean(gr.doi && gpt.doi && gr.doi !== gpt.doi);
+          var gCn = Boolean(gr.nct_id && gpt.nct_id && gr.nct_id !== gpt.nct_id);
+          if (!gCp && !gCd && !gCn) {
+            derivedCrossSourceDupCount++;
+            continue;
+          }
+        }
+        if (gr.pmid && !gSeenPmid[gr.pmid]) gSeenPmid[gr.pmid] = true;
+        if (gr.doi && !gSeenDoi[gr.doi]) gSeenDoi[gr.doi] = true;
+        if (gr.nct_id && !gSeenNct[gr.nct_id]) gSeenNct[gr.nct_id] = true;
+        if (gr.normTitle && !gSeenTitle[gr.normTitle]) gSeenTitle[gr.normTitle] = { pmid: gr.pmid, doi: gr.doi, nct_id: gr.nct_id };
       }
     }
     var exportedPmidsMap = {};
@@ -1796,6 +1839,17 @@
         severity: "P0",
         code: "prisma_not_derived",
         message: "Deduplicated screening record count (" + recScreened + ") exceeds total exported database records (" + recIdentified + ")."
+      });
+    }
+    if (hasRecordMetadata && dupRemoved !== derivedCrossSourceDupCount) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_unverified_duplicate_count",
+        claimedDuplicates: dupRemoved,
+        derivedCrossSourceDuplicates: derivedCrossSourceDupCount,
+        expectedScreened: recIdentified - derivedCrossSourceDupCount,
+        actualScreened: recScreened,
+        message: "Cross-source duplicates claimed (" + dupRemoved + ") do not match the " + derivedCrossSourceDupCount + " exact identifier/title duplicate pairs derived from the exported CSVs (canonical identified=" + recIdentified + ", true deduplicated union=" + (recIdentified - derivedCrossSourceDupCount) + ", screened=" + recScreened + "). Screen the true deduplicated union or evidence every duplicate pair with matching keys."
       });
     }
     var recExcludedTa = 0;
@@ -2961,26 +3015,26 @@
       fixture_screening_in_green: {
         what: "Automated/fixture screening triage cannot be exported as a GREEN journal submission.",
         why: "Presenting pre-filtered fixture triage decisions as completed clinician work risks accidental publication misconduct.",
-        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) with live progress; 357 straightforward TA exclusions remain automated-only by design (359 total TA exclusions), with adjudicator attribution scoped strictly to the 5 disagreement rows.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (357 automated-only + 2 clinician-resolved = 359 TA exclusions).",
+        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) with live progress; straightforward automated TA exclusions remain automated-only by design under PRISMA 2020 Item 8, with adjudicator attribution scoped strictly to the 5 disagreement rows.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (automated-only + 2 clinician-resolved TA exclusions).",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Automated pre-filtering assigned 357 TA exclusions by design under PRISMA 2020 Item 8; the clinician resolved 2 borderline TA exclusions and evaluated all 19 full-text candidates (21 total clinician decisions; 5 disagreements adjudicated)."
+        ex: "Automated pre-filtering assigned straightforward TA exclusions by design under PRISMA 2020 Item 8; the clinician resolved 2 borderline TA exclusions and evaluated all 19 full-text candidates (21 total clinician decisions; 5 disagreements adjudicated)."
       },
       batch_timestamp_events: {
         what: "Screening wizard events share identical or sub-second batch timestamps rather than plausible human review times.",
         why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening of the 21 flagged decisions.",
-        next: "Review and adjudicate the 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) one by one inside the Step 3 Screening Wizard (357 TA exclusions remain automated-only by design; adjudicator_id applies strictly to the 5 disagreements).",
+        next: "Review and adjudicate the 21 flagged decisions (19 full-text candidates and 2 borderline TA discrepancies) one by one inside the Step 3 Screening Wizard (straightforward TA exclusions remain automated-only by design; adjudicator_id applies strictly to the 5 disagreements).",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume 21-Record Individual Confirmation Queue.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "While 357 TA exclusions were automated-only by design, each of the 21 flagged decisions received an individual session timestamp with adjudicator attribution scoped to the 5 disagreements."
+        ex: "While straightforward TA exclusions were automated-only by design, each of the 21 flagged decisions received an individual session timestamp with adjudicator attribution scoped to the 5 disagreements."
       },
       relabel_fixture_as_real: {
         what: "Screening provenance claims real clinician screening without verifiable authenticated human wizard events.",
         why: "Relabelling automated or same-run fixture decisions as verified human screening creates fabricated audit trails.",
-        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged decisions (19 full-text + 2 TA discrepancies; 357 TA exclusions remain automated-only by design), or keep the package in RED preview mode.",
+        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged decisions (19 full-text + 2 TA discrepancies; straightforward TA exclusions remain automated-only by design), or keep the package in RED preview mode.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated 21-Record Screening Session.",
         tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
-        ex: "Automated pre-filtering completed 357 TA exclusions by design while 21 clinician decisions (19 full-text + 2 TA; 5 disagreements adjudicated) carry verified session timestamps."
+        ex: "Automated pre-filtering completed straightforward TA exclusions by design while 21 clinician decisions (19 full-text + 2 TA; 5 disagreements adjudicated) carry verified session timestamps."
       },
       missing_red_preview_banner: {
         what: "A RED / submission-blocked preview file (" + String(it.docType || "manuscript") + ") is missing its visible first-page 'PREVIEW - SUBMISSION BLOCKED' warning banner.",
@@ -2997,23 +3051,23 @@
       screening_scope_mismatch: {
         what: "Manuscript text, provenance policy (taExclusionPolicy), and guided recovery disagree on whether title/abstract exclusions are automated-only by design or pending human confirmation.",
         why: "Contradicting screening scope between methods/abstract and wizard guidance confuses authors and desk-rejects PRISMA 2020 Item 8 reporting.",
-        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that 357 TA exclusions are automated-only by design + 2 clinician-resolved TA exclusions (359 total TA) alongside 19 full-text decisions (21 clinician decisions total).",
+        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly the derived count of automated-only TA exclusions + 2 clinician-resolved TA exclusions alongside 19 full-text decisions (21 clinician decisions total).",
         help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
-        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter (357 Auto + 2 Clinician = 359 TA) Disclosure",
-        ex: "Automated pre-filtering completed 357 TA exclusions by design; 2 borderline TA exclusions and 19 full-text candidates were confirmed individually by the clinician (359 TA total)."
+        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter (Auto + 2 Clinician TA) Disclosure",
+        ex: "Automated pre-filtering completed straightforward TA exclusions by design; 2 borderline TA exclusions and 19 full-text candidates were confirmed individually by the clinician."
       },
       screening_csv_event_binding_mismatch: {
         what: "Exported screening decisions CSV rows do not bind authenticated clinician wizard event timestamps, reviewer ID, scoped adjudicator IDs (5 disagreement rows only), or single-reviewer wording.",
         why: "Stamping adjudicator_id on non-disagreement rows, using 'Unanimous'/'Consensus' wording without a second human co-screener, or leaving event timestamps blank contradicts the manuscript.",
-        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed rows bind individual event timestamps, adjudicator_id appears only on the 5 disagreement rows, resolution notes reflect single-reviewer confirmation (not Consensus/Unanimous), and 357 automated TA rows carry automated pre-filter attribution with blank human timestamps.",
+        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed rows bind individual event timestamps, adjudicator_id appears only on the 5 disagreement rows, resolution notes reflect single-reviewer confirmation (not Consensus/Unanimous), and automated-only TA rows carry automated pre-filter attribution with blank human timestamps.",
         help: "Open ResearchMD -> Step 3 Screening Wizard -> Re-export Event-Bound Screening CSV Log.",
         tpl: "PRISMA 2020 Event-Bound Screening Decision Log Template",
-        ex: "21 clinician rows bind individual timestamps (adjudicator_id on the 5 disagreement rows only); 357 automated TA rows carry blank human timestamps and empty adjudicator_id."
+        ex: "21 clinician rows bind individual timestamps (adjudicator_id on the 5 disagreement rows only); automated-only TA rows carry blank human timestamps and empty adjudicator_id."
       },
       green_cross_artefact_mismatch: {
-        what: "A GREEN submission package retains stale fixture/RED/Pending copy, misstates the 357/2/359 TA attribution counts, or carries outdated checklist page numbers (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
+        what: "A GREEN submission package retains stale fixture/RED/Pending copy, misstates derived automated vs clinician TA attribution counts, or carries outdated checklist page numbers (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
         why: "Cross-artefact contradictions between the rendered PDF, provenance attribution counts, and checklist page anchors cause editorial rejection.",
-        next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact 357 automated-only + 2 clinician TA counts and actual rendered PDF page numbers.",
+        next: "Re-render the GREEN submission package from post-screening state so every manuscript, checklist, and provenance string derives exact automated-only + clinician TA counts and actual rendered PDF page numbers.",
         help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Counts."
       },
       exported_folder_incomplete: {
@@ -3287,6 +3341,22 @@
         help: "Open ResearchMD -> Declarations -> Sign for Real (1 Tap Per Author).",
         tpl: "Per-Author Authenticated Declaration Sign-off",
         ex: "Each listed co-author signs their own declaration row (Preview PDF remains available while blocked)."
+      },
+      prisma_unverified_duplicate_count: {
+        what: "Your PRISMA duplicate removal count (" + String(it.claimedDuplicates != null ? it.claimedDuplicates : "asserted") + ") does not match the exact " + String(it.derivedCrossSourceDuplicates != null ? it.derivedCrossSourceDuplicates : "derived") + " duplicate pairs recomputed from your exported database CSVs.",
+        why: "Reporting a balancing duplicate count instead of the true deduplicated screening set (or leaving duplicate pairs un-evidenced) fails peer review and automated PRISMA verification.",
+        next: "Re-run ID-aware case-insensitive deduplication across your database and register CSVs in Step 3 Screening, export sr-duplicate-pairs.csv with exact matched keys, and screen all " + String(it.expectedScreened != null ? it.expectedScreened : "unique") + " deduplicated records.",
+        help: "Open ResearchMD -> Step 3 Screening -> Recompute Case-Insensitive Deduplication & Export Pair Log.",
+        tpl: "Closed PRISMA Equation: Canonical Identified - Derived Cross-Source Pairs = Screened",
+        ex: "Example: 390 canonical identified - 20 exact case-insensitive OpenAlex/PubMed DOI pairs (evidenced in sr-duplicate-pairs.csv) = 370 unique records screened."
+      },
+      coauthor_attestation_incomplete: {
+        what: "Not all listed co-authors have individually signed the submission declarations (" + (Array.isArray(it.missingCoAuthors) && it.missingCoAuthors.length ? ("missing: " + it.missingCoAuthors.join(", ")) : "co-author tap attestation missing") + ").",
+        why: "ICMJE and journal portals require every listed co-author's own attested sign-off rather than one person signing alone for everyone.",
+        next: "Open Declarations, select each co-author (" + (Array.isArray(it.missingCoAuthors) && it.missingCoAuthors.length ? it.missingCoAuthors.join(", ") : "each listed author") + ") in the signer dropdown on their assigned declaration rows, and tap each checkbox (>= 1s apart).",
+        help: "Open ResearchMD -> Declarations -> Select Co-Author Signer & Tap to Attest.",
+        tpl: "All Listed Authors Signed: Author 1 (Funding/COI/Data) + Co-Author (CRediT/AI)",
+        ex: "Author 1 signs Funding, COI, and Data Availability; Co-Author 2 selects their name in the dropdown and signs CRediT and AI Use."
       },
       guideline_capture_domain_mismatch: {
         what: "The captured guideline file came from '" + String(it.capturedDomain || "another site") + "' instead of your target journal's own domain ('" + String(it.expectedDomain || "target journal") + "').",

@@ -10704,6 +10704,15 @@
       manObj.signingProvenance.distinctSignerCount = uniq.length;
       manObj.signingProvenance.listedAuthorsCount = listed.length;
       manObj.signingProvenance.allListedAuthorsSigned = allSigned;
+      if (SMD.phase1 && typeof SMD.phase1.buildSigningAttestationReceipt === "function") {
+        var rcp = SMD.phase1.buildSigningAttestationReceipt(decls, manObj.signingProvenance, {
+          authorsText: listed.join(", "),
+          datasetHash: manObj.datasetHash || "",
+          title: manObj.title || ""
+        });
+        manObj.signingProvenance.attestationReceipt = rcp;
+        manObj.signingProvenance.receiptSha256 = rcp.receiptSha256;
+      }
     }
 
     if (SMD.phase1 && Array.isArray(SMD.phase1.REQUIRED_DECLARATIONS)) {

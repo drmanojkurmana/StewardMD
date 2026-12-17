@@ -738,7 +738,9 @@
       ? SMD.datasetEngine.computePrismaFromRecords(st.localSearchExports, st.localRecords)
       : null;
     if (derivedPrisma) {
-      derivedPrisma.crossSourceDuplicatesRemoved = derivedPrisma.duplicatesRemoved;
+      derivedPrisma.crossSourceDuplicatesRemoved = derivedPrisma.derivedCrossSourceDuplicatesCount != null ? derivedPrisma.derivedCrossSourceDuplicatesCount : derivedPrisma.duplicatesRemoved;
+      derivedPrisma.crossSourceDuplicatePairs = Array.isArray(derivedPrisma.crossSourceDuplicatePairs) ? derivedPrisma.crossSourceDuplicatePairs : [];
+      derivedPrisma.databaseToRegisterOverlapCount = derivedPrisma.databaseToRegisterOverlapCount || 0;
       derivedPrisma.recordsExcludedTitleAbstract = derivedPrisma.recordsExcluded;
       derivedPrisma.automatedOnlyTaExcluded = taCount;
       derivedPrisma.clinicianTaExcluded = clinTaCount;

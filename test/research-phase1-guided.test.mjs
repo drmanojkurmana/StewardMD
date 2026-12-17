@@ -666,3 +666,75 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.equal(qaBlocked.light, "RED");
   assert.equal(qaBlocked.submissionBlocked, true);
 });
+
+test("v47 phase1: buildSigningAttestationReceipt, coauthor_attestation_incomplete, and real per-author signing + manual 403 guideline completion -> GREEN", () => {
+  const realProf = phase1.loadJournalProfile("cohort");
+  const manualPasteOk = phase1.verifyManualGuidelinePaste(realProf, {
+    fileName: "cohort-manual-guideline-limits.txt",
+    pastedText: "JAMA Network Open Original Investigation: Abstract <= 350 words (structured), Main Body <= 3,000 words, up to 5 tables/figures combined, STROBE checklist required.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>",
+    confirmedAt: "2026-12-18T00:10:00Z",
+    sessionId: "rmd_sess_real_doctor_v47"
+  }, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(manualPasteOk.ok, true);
+  assert.equal(manualPasteOk.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+
+  const realLimCheck = phase1.checkJournalLimits({
+    mainWords: 2073,
+    abstractWords: 280,
+    totalPdfWords: 2570,
+    referencesCount: 18,
+    tablesAndFiguresCount: 4
+  }, manualPasteOk.profile, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(realLimCheck.withinLimitsStatus, "PASS");
+
+  // Single signer on 2-author manuscript when requireAllAuthorsSigned=true must fail with coauthor_attestation_incomplete
+  const singleSignerDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:01.300Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:02.600Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:03.900Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:05.200Z" }
+  };
+  const missingCoRes = phase1.validateSignedDeclarations(
+    singleSignerDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  );
+  assert.equal(missingCoRes.ok, false);
+  assert.ok(missingCoRes.issues.some((i) => i.code === "coauthor_attestation_incomplete" && Array.isArray(i.missingCoAuthors) && i.missingCoAuthors.includes("Dr. Arjun Menon") && i.guidance));
+
+  // Two distinct co-author signers with >=1s timestamps -> receiptSha256 + GREEN readiness
+  const multiSignerDecls = Object.assign({}, singleSignerDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:02.600Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:05.200Z" }
+  });
+  const realIdOk = phase1.validateIdentityEthicsConsent({
+    title: "CKD Pathway Cohort Study",
+    studyType: "cohort",
+    authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon",
+    affiliations: "Department of Nephrology, JSS Medical College, Mysuru",
+    correspondingEmail: "kavya.deshpande@jss.edu",
+    hasEthicsOrWaiver: true,
+    expectedIecNumber: "IEC/JSS/2023/209",
+    ethicsText: "IEC/JSS/2023/209 approved 14/12/2023.",
+    ethicsExtractionConfirmation: { confirmedByUser: true, confirmedBy: "Dr. Kavya Deshpande", confirmedAt: "2026-12-18T00:10:30Z" },
+    hasConsent: true,
+    declarations: multiSignerDecls,
+    signingMeta: { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  }, { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" });
+  assert.equal(realIdOk.ok, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.allListedAuthorsSigned, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.distinctSignerCount, 2);
+  assert.match(realIdOk.declarationsSummary.attestationReceipt.receiptSha256, /^[0-9a-f]{64}$/);
+
+  const genuineGreen = phase1.evaluatePhase1Readiness({
+    intake: { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon", institution: "JSS Mysuru" },
+    journalCheck: realLimCheck,
+    guidelineCaptureCheck: manualPasteOk,
+    identityCheck: realIdOk,
+    signingProvenance: realIdOk.declarationsSummary.signingProvenance
+  });
+  assert.equal(genuineGreen.light, "GREEN");
+  assert.equal(genuineGreen.submissionBlocked, false);
+});
