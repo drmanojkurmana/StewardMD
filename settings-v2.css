@@ -241,3 +241,75 @@ html body #sbMenu[data-sbr] .sbr-status{background:var(--sbr-solid-card)!importa
 @media (min-width:700px) and (any-hover:hover) and (any-pointer:fine){
   html.smd-tablet body #sbMenu[data-sbr] .sbr-list>.sbr-row{cursor:pointer}
 }
+
+/* ================= Sidebar, classic (owner 2026-12-16, phone screenshot: "Make it look less vibe coded and more classic") =================
+   The v2 drawer was a stack of floating cards: a profile card, a one-row "Specialty" card, a card of rainbow icon tiles and a
+   "System online" pill, in a 286 px drawer. Labels broke mid-word ("Special / ty", "gmail.co / m") because every text box
+   allowed a break anywhere. Now it is one plain surface in the app's own type (Manrope, as on Home):
+   - a header with the "StewardMD" wordmark set as on Home (800, "MD" in the accent), the version under it, a 44 px close
+   - the account as a full-width row: name, email on one line, provider line, no card
+   - flat groups of rows split by hairlines, with one-colour line icons in the accent (no tiles, no chevrons)
+   - text never breaks inside a word: a row with a value keeps its label whole and cuts the value with "..."
+   - "System online" as a quiet line at the foot of the list
+   Phone drawer: 320 px, or the screen less 56 px on small phones (the common drawer width). The iPad keeps the 360 px
+   floating panel from PR 3106. Kill switch: localStorage smd_sidebar_classic = "0" (sidebar-redesign.js sets html.sbr-classic). */
+html.sbr-classic body{--sbc-acc:var(--sbr-acc,#0e6e63);--sbc-font:'Manrope','Atkinson Hyperlegible Next','Inter Variable','Noto Sans Telugu','Noto Sans Devanagari',system-ui,-apple-system,sans-serif}
+html.sbr-classic body:is(.dark,.v3-dark){--sbc-acc:var(--sbr-acc-d,#5eead4)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_){background:var(--sbr-solid-card)!important;color:var(--sbr-solid-ink);font-family:var(--sbc-font);border-right:0;display:flex;flex-direction:column}
+html.sbr-classic:not(.smd-tablet) body #sbDrawer#sbDrawer:not(#_):not(#_){width:min(320px,calc(100vw - 56px));max-width:none}
+
+/* Header: logo | wordmark over version | close */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;grid-template-areas:"logo brand close" "logo ver close";column-gap:12px;row-gap:1px;align-items:center;min-height:68px;padding:12px 8px 10px 20px;background:var(--sbr-solid-card)!important;border:0!important;box-shadow:none}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-logo{grid-area:logo;width:36px;height:36px;border-radius:9px;background:var(--sbr-solid-card);box-shadow:0 0 0 1px var(--sbr-solid-sep)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head b{grid-area:brand;align-self:end;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--sbc-font);font-size:18px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--sbr-solid-ink)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head b .accent{color:var(--sbc-acc)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .smd-probadge .ptxt{display:inline-block;margin-left:2px;padding:2px 6px;border-radius:6px;font:700 11px/1.2 var(--sbc-font);letter-spacing:.02em;vertical-align:2px;color:var(--sbc-acc)!important;background:color-mix(in srgb,var(--sbc-acc) 13%,transparent)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-ver{grid-area:ver;align-self:start;font:500 12.5px/1.25 var(--sbc-font);font-variant-numeric:tabular-nums;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-x{grid-area:close;justify-self:end;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:22px;font-size:26px;font-weight:300;line-height:1;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head .sb-x:active{background:var(--sbr-solid-press)}
+
+/* Account: one full-width row under the header, hairline below */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) :is(#smdSbAccount,.smd-sba){display:flex;align-items:center;gap:14px;margin:0!important;padding:10px 16px 16px 20px!important;border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--sbr-solid-sep)!important;box-shadow:none!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) #smdSbProfile{gap:14px!important;padding:6px 0!important;border-radius:10px!important;min-height:44px}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-pic{width:48px;height:48px;font-size:19px}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-name{font:700 16px/1.25 var(--sbc-font);color:var(--sbr-solid-ink)!important;overflow-wrap:break-word;word-break:normal}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) :is(.smd-sba-email,.smd-sba-prov,.smd-sba-hosp){white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;-webkit-line-clamp:unset}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-email{font:500 13.5px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-prov{margin:0;font:600 12.5px/1.3 var(--sbc-font)!important;color:var(--sbc-acc)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-hosp{display:block!important;font:600 12.5px/1.3 var(--sbc-font)!important;color:var(--sbr-solid-sub)!important}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-chev{width:16px;height:16px;color:var(--sbr-solid-sub);opacity:.55}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .smd-sba-btn{min-height:36px;padding:0 14px;border-radius:18px!important;font:700 13.5px/1 var(--sbc-font);background:var(--sbc-acc)!important;color:#fff!important;border:0!important}
+
+/* Menu: flat groups, hairline between groups, status line at the foot */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) #sbMenu[data-sbr]{display:flex;flex-direction:column;padding:0!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list{margin:0;padding:8px 0;border-radius:0;overflow:visible;background:transparent!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list+.sbr-list{border-top:1px solid var(--sbr-solid-sep)!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row{gap:16px;min-height:48px;padding:10px 16px 10px 20px;font:600 15.5px/1.3 var(--sbc-font);color:var(--sbr-solid-ink)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row+.sbr-row::before{display:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row:is(:hover,:active){background:var(--sbr-solid-press)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row:focus-visible{outline:2px solid var(--sbc-acc);outline-offset:-2px}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-tile{flex:0 0 24px;width:24px;height:24px;border-radius:0;background:none!important}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-tile .sbr-ic{width:22px;height:22px;color:var(--sbc-acc)!important}
+/* Labels break only between words; a row with a value keeps its label on one line and shortens the value. */
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-lbl{flex:1 1 auto;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-has-val .sbr-lbl{flex:0 0 auto;white-space:nowrap}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-val{flex:0 1 auto;min-width:0;max-width:none;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;text-align:right;font:500 14px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-chev{display:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-badge{flex:0 0 auto;margin-left:auto;padding:3px 8px;border-radius:10px;font:700 11.5px/1.2 var(--sbc-font);letter-spacing:0;text-transform:none;background:var(--sbc-acc);color:#fff}
+html.sbr-classic body:is(.dark,.v3-dark) #sbDrawer #sbMenu[data-sbr] .sbr-list .sbr-badge{color:#0f172a}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-status{display:flex;align-items:center;gap:8px;margin:auto 0 0;padding:16px 20px 12px;border:0!important;border-radius:0;background:transparent!important;font:500 12.5px/1.3 var(--sbc-font);color:var(--sbr-solid-sub)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.sbr-classic body #sbDrawer #sbMenu[data-sbr] .sbr-status b{width:8px;height:8px;box-shadow:none;background:#12b886}
+
+/* Footer */
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{flex:0 0 auto;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--sbr-solid-sep);font:400 12px/1.5 var(--sbc-font);color:var(--sbr-solid-sub)}
+html.sbr-classic body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot a{color:var(--sbc-acc)!important;font-weight:600;text-decoration:none}
+
+/* iPad: same look inside the 360 px floating panel, at iPad list size */
+@media (min-width:700px){
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-head{border-radius:24px 24px 0 0;padding-left:22px}
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) :is(#smdSbAccount,.smd-sba){padding-left:22px!important}
+  html.sbr-classic.smd-tablet body #sbDrawer #sbMenu[data-sbr] .sbr-list{padding:8px}
+  html.sbr-classic.smd-tablet body #sbDrawer #sbMenu[data-sbr] .sbr-list>.sbr-row{min-height:52px;padding:12px 14px;border-radius:12px;font-size:17px}
+  html.sbr-classic.smd-tablet body #sbDrawer#sbDrawer:not(#_):not(#_) .sb-foot{padding-left:22px;padding-right:22px;border-radius:0 0 24px 24px}
+}
