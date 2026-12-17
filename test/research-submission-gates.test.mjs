@@ -937,14 +937,16 @@ test("v21 gates: unresolved_template_variable, synthetic_screening_provenance, p
     { record_id: "R1", reviewer1_timestamp: "", reviewer2_timestamp: "" }
   ], { isFixtureScreening: true, provenanceMode: "QA_TEST_FIXTURE_SCREENING", timestampsBackfilled: false, screeningModeUsed: "single_reviewer_ai_assisted_triage_fixture" }, "Screened under disclosed single-reviewer automated triage fixture under PRISMA 2020 Item 8.").some((e) => e.code === "fixture_screening_in_green"));
   assert.equal(gates.checkScreeningProvenanceIntegrity([
-    { record_id: "R1", reviewer1_timestamp: "", reviewer2_timestamp: "" }
+    { record_id: "R1", consensus_stage: "included", reviewer1_timestamp: "", reviewer2_timestamp: "" }
   ], {
     isFixtureScreening: false,
+    authenticatedSessionId: "sess_auth_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
     provenanceMode: "REAL_WIZARD_SINGLE_REVIEWER_WITH_AUTOMATED_PREFILTER",
     timestampsBackfilled: false,
     screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
     clinicianWizardEvents: [{ record_id: "R1", action: "adjudicated_include", timestamp: "2026-12-17T06:50:00Z" }]
-  }, "Screened via disclosed single-reviewer wizard evaluation with automated TA pre-filter under PRISMA 2020 Item 8.").length, 0);
+  }, "Screened via disclosed single-reviewer wizard evaluation with automated title/abstract pre-filter under PRISMA 2020 Item 8.", "2026-12-17T06:40:00Z").length, 0);
 
   const pubmedOverlapExports = [
     { database: "PubMed (MEDLINE)", sourceType: "database", fileName: "pm1.csv", fileSha256: "h1", records: [{ pmid: "1", title: "T1" }, { pmid: "2", title: "T2" }] },
@@ -1042,10 +1044,111 @@ test("v22 gates: non-conflicting title-collision dedup & prisma_title_collision_
     sentinelList: ["18891458", "326347"]
   }, "2026-12-17T12:00:00.000Z").some((e) => e.code === "unverified_sentinel_lock"));
   assert.equal(gates.checkSentinelLockEvidence("Evaluated against sentinels from prior systematic reviews (Colditz 1994 and Mangtani 2014).", {
-    lockedAt: "2026-12-17T11:59:59.983Z",
+    lockedAt: "2026-12-17T11:55:00Z",
     canonicalSerializationFormat: "newline_sorted_unique_ids_utf8",
     canonicalPayload: lockPayload,
     sentinelListSha256: goodSha,
     sentinelList: ["18891458", "326347"]
   }, "2026-12-17T12:00:00.000Z").length, 0);
+});
+
+test("v23 gates: event-derived screening provenance (relabel_fixture_as_real, batch_timestamp_events, genuine distinct-event session GREEN)", () => {
+  const ftScr = [
+    { record_id: "FT1", consensus_stage: "included", reviewer1_timestamp: "", reviewer2_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter" },
+    { record_id: "FT2", consensus_stage: "fulltext_excluded", reviewer1_timestamp: "", reviewer2_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter" },
+    { record_id: "FT3", consensus_stage: "fulltext_excluded", reviewer1_timestamp: "", reviewer2_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter" },
+    { record_id: "FT4", consensus_stage: "fulltext_excluded", reviewer1_timestamp: "", reviewer2_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter" },
+    { record_id: "FT5", consensus_stage: "fulltext_excluded", reviewer1_timestamp: "", reviewer2_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter" }
+  ];
+  const relabeledIssues = gates.checkScreeningProvenanceIntegrity(ftScr, {
+    isFixtureScreening: false,
+    provenanceMode: "REAL_WIZARD_SINGLE_REVIEWER_WITH_AUTOMATED_PREFILTER",
+    timestampsBackfilled: false,
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    clinicianWizardEvents: []
+  }, "Screened via disclosed single-reviewer wizard evaluation with automated title/abstract pre-filter under PRISMA 2020 Item 8.", "2026-12-17T06:57:00Z");
+  assert.ok(relabeledIssues.some((e) => e.code === "relabel_fixture_as_real"));
+
+  const batchEvents = ftScr.map((r) => ({ record_id: r.record_id, action: "adjudicated", timestamp: "2026-12-17T06:58:00.717Z" }));
+  const batchIssues = gates.checkScreeningProvenanceIntegrity(ftScr, {
+    isFixtureScreening: false,
+    authenticatedSessionId: "sess_batch_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    provenanceMode: "REAL_WIZARD_SINGLE_REVIEWER_WITH_AUTOMATED_PREFILTER",
+    timestampsBackfilled: false,
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    clinicianWizardEvents: batchEvents
+  }, "Screened via disclosed single-reviewer wizard evaluation with automated title/abstract pre-filter under PRISMA 2020 Item 8.", "2026-12-17T06:57:00Z");
+  assert.ok(batchIssues.some((e) => e.code === "batch_timestamp_events"));
+
+  const irregularOffsetsSec = [0, 23, 64, 91, 148];
+  const baseMs = Date.parse("2026-12-17T07:10:00Z");
+  const realEvents = ftScr.map((r, i) => ({
+    record_id: r.record_id,
+    action: "adjudicated",
+    timestamp: new Date(baseMs + irregularOffsetsSec[i] * 1000).toISOString()
+  }));
+  const genuineIssues = gates.checkScreeningProvenanceIntegrity(ftScr, {
+    isFixtureScreening: false,
+    authenticatedSessionId: "sess_dr_ananya_20261217",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    provenanceMode: "REAL_WIZARD_SINGLE_REVIEWER_WITH_AUTOMATED_PREFILTER",
+    timestampsBackfilled: false,
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    clinicianWizardEvents: realEvents
+  }, "Screened via disclosed single-reviewer wizard evaluation with automated title/abstract pre-filter under PRISMA 2020 Item 8.", "2026-12-17T06:57:00Z");
+  assert.equal(genuineIssues.length, 0);
+
+  for (const codeName of ["relabel_fixture_as_real", "batch_timestamp_events"]) {
+    const g = gates.buildGuidedRecovery({ code: codeName, message: codeName }, { studyType: "sr", title: "BCG SR" });
+    assert.equal(g.walkthroughVideo, null);
+    assert.ok(g.plainEnglishWhat && g.exactNextStep && g.templateName);
+  }
+
+  const nonSrEval = gates.evaluateManuscript({
+    manuscript: {
+      title: "Severe Isoniazid Hepatotoxicity Case Report",
+      authors: ["Dr. Priya Nair"],
+      articleType: "Case Report",
+      sections: [{ id: "abstract", heading: "Abstract", text: "Clinical presentation and serial ALT values." }]
+    },
+    project: { studyType: "case-report" },
+    studyType: "case-report",
+    screeningProvenance: null,
+    requirePrismaRecordDerivation: false
+  });
+  assert.equal((nonSrEval.red || []).some((r) => r.code === "synthetic_screening_provenance" || r.code === "fixture_screening_in_green"), false);
+});
+
+test("v24 gates: checkRedPreviewBanner, checkScreeningScopeConsistency, and guided recovery entries", () => {
+  assert.ok(gates.checkRedPreviewBanner("Title\nAbstract\nBody without warning", true, "manuscript").some((e) => e.code === "missing_red_preview_banner"));
+  assert.equal(gates.checkRedPreviewBanner("PREVIEW - SUBMISSION BLOCKED: Automated triage fixture - Complete: Open Wizard\fPage 2", true, "manuscript").length, 0);
+  assert.ok(gates.checkRedPreviewBanner("PREVIEW - SUBMISSION BLOCKED: Leftover warning\fPage 2", false, "checklist").some((e) => e.code === "red_banner_in_green_export"));
+  assert.equal(gates.checkRedPreviewBanner("PRISMA 2020 Checklist\nClean submission checklist", false, "checklist").length, 0);
+
+  const provObj = {
+    taExclusionPolicy: "automated_only_by_design_prisma_item_8",
+    derivedProvenance: { requiredClinicianCount: 21 }
+  };
+  assert.ok(gates.checkScreeningScopeConsistency(
+    "Methods: pending real clinician screening confirmation across 359 title/abstract exclusions.",
+    provObj,
+    null
+  ).some((e) => e.code === "screening_scope_mismatch"));
+  assert.ok(gates.checkScreeningScopeConsistency(
+    "Methods: records screened with PRISMA 2020 Item 8.",
+    provObj,
+    [{ plainEnglishWhat: "Review all 359 title/abstract exclusions.", exactNextStep: "Confirm all 359 title/abstract decisions." }]
+  ).some((e) => e.code === "screening_scope_mismatch"));
+  assert.equal(gates.checkScreeningScopeConsistency(
+    "Methods: Title/abstract filtering assigned 359 exclusions automatically by design under PRISMA 2020 Item 8, scoping clinician verification to 21 flagged full-text and borderline-discrepancy records.",
+    provObj,
+    [{ plainEnglishWhat: "Automated triage fixture.", exactNextStep: "Confirm 21 flagged decisions (359 TA exclusions automated-only by design)." }]
+  ).length, 0);
+
+  for (const codeName of ["missing_red_preview_banner", "red_banner_in_green_export", "screening_scope_mismatch"]) {
+    const g = gates.buildGuidedRecovery({ code: codeName, message: codeName, docType: "checklist" }, { studyType: "sr", title: "BCG SR" });
+    assert.equal(g.walkthroughVideo, null);
+    assert.ok(g.plainEnglishWhat && g.exactNextStep);
+  }
 });

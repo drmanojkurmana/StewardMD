@@ -489,8 +489,12 @@
         if (o.requirePrismaRecordDerivation || o.prismaCounts !== undefined || o.searchExports !== undefined || o.screeningRecords !== undefined) {
           issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
         }
-        if (o.requirePrismaRecordDerivation || o.screeningProvenance !== undefined) {
-          issues = issues.concat(checkScreeningProvenanceIntegrity(o.screeningRecords || man.screeningRecords, o.screeningProvenance || man.screeningProvenance || null, fullText));
+        if (o.requirePrismaRecordDerivation || !!(o.screeningProvenance || man.screeningProvenance || (Array.isArray(o.screeningRecords || man.screeningRecords) && (o.screeningRecords || man.screeningRecords).length > 0))) {
+          issues = issues.concat(checkScreeningProvenanceIntegrity(o.screeningRecords || man.screeningRecords, o.screeningProvenance || man.screeningProvenance || null, fullText, o.executedAt || man.executedAt || ""));
+          issues = issues.concat(checkScreeningScopeConsistency(fullText, o.screeningProvenance || man.screeningProvenance || null, null));
+        }
+        if (o.redBannerCheckPdfText !== undefined) {
+          issues = issues.concat(checkRedPreviewBanner(o.redBannerCheckPdfText, o.redBannerExpectBlocked !== false, o.redBannerDocType || "manuscript"));
         }
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkCohortBalanceConsistency(fullText, o.datasetStats || man.datasetStats));
@@ -893,10 +897,110 @@
     return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
-  function checkScreeningProvenanceIntegrity(screeningRecords, screeningProvenance, manuscriptText) {
-    var issues = [];
+  function analyzeIntervalRegularity(vals) {
+    if (!vals || vals.length < 4) return null;
+    var sum = 0;
+    var freq = {};
+    var maxFreq = 0;
+    var modeKey = "";
+    for (var k = 0; k < vals.length; k++) {
+      sum += vals[k];
+      var rk = String(Math.round(vals[k]));
+      freq[rk] = (freq[rk] || 0) + 1;
+      if (freq[rk] > maxFreq) { maxFreq = freq[rk]; modeKey = rk; }
+    }
+    var mu = sum / vals.length;
+    var vSum = 0;
+    for (var m = 0; m < vals.length; m++) {
+      var d = vals[m] - mu;
+      vSum += d * d;
+    }
+    var sd = Math.sqrt(vSum / vals.length);
+    var ratio = maxFreq / vals.length;
+    var cov = Math.abs(mu) > 0 ? (sd / Math.abs(mu)) : 0;
+    if (sd < 0.5 || cov < 0.05 || ratio >= 0.80) {
+      return { mu: Number(mu.toFixed(2)), sd: Number(sd.toFixed(3)), modeSec: modeKey, modeRatio: Number(ratio.toFixed(2)) };
+    }
+    return null;
+  }
+
+  function deriveScreeningProvenance(screeningRecords, screeningProvenance, executedAt) {
     var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : {};
+    var requiredClinicianCount = 0;
+    var namedHumanBlankRows = 0;
+    var rowT1 = [];
+    var rowPairDiffs = [];
+    for (var i = 0; i < scr.length; i++) {
+      var r = scr[i] || {};
+      var stg = String(r.consensus_stage || "").toLowerCase();
+      var needsHuman = stg === "included" || stg === "fulltext_excluded" || stg === "excluded_fulltext" || String(r.disagreement || "").toLowerCase() === "yes";
+      if (needsHuman) requiredClinicianCount++;
+      var ts1 = r.reviewer1_timestamp ? Date.parse(String(r.reviewer1_timestamp)) : NaN;
+      var ts2 = r.reviewer2_timestamp ? Date.parse(String(r.reviewer2_timestamp)) : NaN;
+      if (isFinite(ts1)) rowT1.push(ts1);
+      if (isFinite(ts1) && isFinite(ts2)) rowPairDiffs.push((ts2 - ts1) / 1000);
+      var r2Str = String(r.reviewer2_id || "");
+      if (r2Str && !/automated|prefilter|triage|rule/i.test(r2Str) && (!isFinite(ts1) || !isFinite(ts2))) {
+        namedHumanBlankRows++;
+      }
+    }
+    var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
+    var evTimes = [];
+    var evDiffs = [];
+    for (var wi = 0; wi < wizEvents.length; wi++) {
+      var ev = wizEvents[wi];
+      if (!ev || !ev.timestamp) continue;
+      var parsedEv = Date.parse(String(ev.timestamp));
+      if (isFinite(parsedEv)) evTimes.push(parsedEv);
+    }
+    evTimes.sort(function (a, b) { return a - b; });
+    var subSecPairs = 0;
+    for (var ei = 1; ei < evTimes.length; ei++) {
+      var gapMs = evTimes[ei] - evTimes[ei - 1];
+      evDiffs.push(gapMs / 1000);
+      if (gapMs < 500) subSecPairs++;
+    }
+    var spanMs = evTimes.length >= 2 ? (evTimes[evTimes.length - 1] - evTimes[0]) : 0;
+    var batchTimestampsDetected = (subSecPairs >= 2) || (evTimes.length >= 2 && spanMs < 500) || (evTimes.length >= 5 && spanMs < 10000);
+
+    var rowDts = [];
+    for (var j = 1; j < rowT1.length; j++) rowDts.push((rowT1[j] - rowT1[j - 1]) / 1000);
+    var regularRow1 = rowDts.length >= 4 ? analyzeIntervalRegularity(rowDts) : null;
+    var regularPair = rowPairDiffs.length >= 4 ? analyzeIntervalRegularity(rowPairDiffs) : null;
+    var regularEv = evDiffs.length >= 4 ? analyzeIntervalRegularity(evDiffs) : null;
+    var regularIntervalsDetected = Boolean(regularRow1 || regularPair || regularEv);
+
+    var execMs = executedAt ? Date.parse(String(executedAt)) : NaN;
+    var meanEvGapMs = evTimes.length >= 2 ? (spanMs / (evTimes.length - 1)) : 0;
+    var sameRunAsSearch = Boolean(isFinite(execMs) && evTimes.length >= 5 && (evTimes[evTimes.length - 1] - execMs) < 60000 && meanEvGapMs < 5000);
+
+    var minReqEvents = requiredClinicianCount > 0 ? requiredClinicianCount : (scr.length > 0 ? 1 : 0);
+    var missingClinicianEvents = evTimes.length < minReqEvents || namedHumanBlankRows > 0;
+    var hasAuthSession = Boolean(prov.authenticatedSessionId && prov.authenticatedUser);
+    var isBackfilled = prov.timestampsBackfilled === true;
+
+    var verifiedHuman = !isBackfilled && !batchTimestampsDetected && !regularIntervalsDetected && !sameRunAsSearch && !missingClinicianEvents && hasAuthSession && evTimes.length > 0;
+    return {
+      derivedMode: verifiedHuman ? "verified_human_wizard_events" : "fixture_or_unverified_screening",
+      batchTimestampsDetected: batchTimestampsDetected,
+      sameRunAsSearch: sameRunAsSearch,
+      missingClinicianEvents: missingClinicianEvents,
+      regularIntervalsDetected: regularIntervalsDetected,
+      regularRow1: regularRow1,
+      regularPair: regularPair,
+      regularEv: regularEv,
+      hasAuthSession: hasAuthSession,
+      namedHumanBlankRows: namedHumanBlankRows,
+      validEventCount: evTimes.length,
+      requiredClinicianCount: requiredClinicianCount
+    };
+  }
+
+  function checkScreeningProvenanceIntegrity(screeningRecords, screeningProvenance, manuscriptText, executedAt) {
+    var issues = [];
     var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
+    var derived = deriveScreeningProvenance(screeningRecords, prov, executedAt);
     if (prov && prov.timestampsBackfilled === true) {
       issues.push({
         severity: "P0",
@@ -904,61 +1008,36 @@
         message: "Screening provenance marks timestampsBackfilled=true; backfilled human screening timestamps are prohibited."
       });
     }
-    var t1 = [];
-    var pairDiffs = [];
-    for (var i = 0; i < scr.length; i++) {
-      var r = scr[i] || {};
-      var ts1 = r.reviewer1_timestamp ? Date.parse(String(r.reviewer1_timestamp)) : NaN;
-      var ts2 = r.reviewer2_timestamp ? Date.parse(String(r.reviewer2_timestamp)) : NaN;
-      if (isFinite(ts1)) t1.push(ts1);
-      if (isFinite(ts1) && isFinite(ts2)) pairDiffs.push((ts2 - ts1) / 1000);
-    }
-    function analyzeRegularity(vals) {
-      if (vals.length < 4) return null;
-      var sum = 0;
-      var freq = {};
-      var maxFreq = 0;
-      var modeKey = "";
-      for (var k = 0; k < vals.length; k++) {
-        sum += vals[k];
-        var rk = String(Math.round(vals[k]));
-        freq[rk] = (freq[rk] || 0) + 1;
-        if (freq[rk] > maxFreq) { maxFreq = freq[rk]; modeKey = rk; }
-      }
-      var mu = sum / vals.length;
-      var vSum = 0;
-      for (var m = 0; m < vals.length; m++) {
-        var d = vals[m] - mu;
-        vSum += d * d;
-      }
-      var sd = Math.sqrt(vSum / vals.length);
-      var ratio = maxFreq / vals.length;
-      var cov = Math.abs(mu) > 0 ? (sd / Math.abs(mu)) : 0;
-      if (sd < 0.5 || cov < 0.05 || ratio >= 0.80) {
-        return { mu: Number(mu.toFixed(2)), sd: Number(sd.toFixed(3)), modeSec: modeKey, modeRatio: Number(ratio.toFixed(2)) };
-      }
-      return null;
-    }
-    if (t1.length >= 5) {
-      var dts = [];
-      for (var j = 1; j < t1.length; j++) dts.push((t1[j] - t1[j - 1]) / 1000);
-      var reg1 = analyzeRegularity(dts);
-      if (reg1) {
-        issues.push({
-          severity: "P0",
-          code: "synthetic_screening_provenance",
-          sample: reg1,
-          message: "Reviewer-1 timestamps show constant machine-generated spacing (mean " + reg1.mu + "s, SD " + reg1.sd + "s, mode " + reg1.modeSec + "s across " + Math.round(reg1.modeRatio * 100) + "% of decisions); remove synthetic timestamps or use real timestamped screening events / disclosed single-reviewer triage."
-        });
-      }
-    }
-    var regPair = analyzeRegularity(pairDiffs);
-    if (regPair) {
+    if (derived.regularRow1) {
       issues.push({
         severity: "P0",
         code: "synthetic_screening_provenance",
-        sample: regPair,
-        message: "Reviewer-1 vs Reviewer-2 timestamp offsets are mechanically constant (mean +" + regPair.mu + "s, SD " + regPair.sd + "s); remove synthetic dual-reviewer timestamps or disclose single-reviewer triage."
+        sample: derived.regularRow1,
+        message: "Reviewer-1 timestamps show unvarying machine-generated spacing (mean " + derived.regularRow1.mu + "s, SD " + derived.regularRow1.sd + "s, mode " + derived.regularRow1.modeSec + "s across " + Math.round(derived.regularRow1.modeRatio * 100) + "% of decisions); remove synthetic timestamps."
+      });
+    }
+    if (derived.regularPair) {
+      issues.push({
+        severity: "P0",
+        code: "synthetic_screening_provenance",
+        sample: derived.regularPair,
+        message: "Reviewer-1 vs Reviewer-2 timestamp offsets are mechanically uniform (mean +" + derived.regularPair.mu + "s, SD " + derived.regularPair.sd + "s); remove synthetic dual-reviewer timestamps."
+      });
+    }
+    if (derived.regularEv) {
+      issues.push({
+        severity: "P0",
+        code: "synthetic_screening_provenance",
+        sample: derived.regularEv,
+        message: "Clinician wizard event timestamps show mechanically uniform intervals (SD " + derived.regularEv.sd + "s); screening provenance cannot rely on machine-spaced timestamps."
+      });
+    }
+    if (derived.batchTimestampsDetected) {
+      issues.push({
+        severity: "P0",
+        code: "batch_timestamp_events",
+        validEventCount: derived.validEventCount,
+        message: "Clinician wizard events share identical or sub-second batch timestamps (" + derived.validEventCount + " events generated in a single batch); automated/batch events are derived as fixture provenance and cannot ship GREEN."
       });
     }
     var isFixtureFlag = !!(prov && (prov.isFixtureScreening === true || /fixture|demo/i.test(String(prov.provenanceMode || "")) || /fixture|demo/i.test(String(prov.screeningModeUsed || ""))));
@@ -968,37 +1047,98 @@
         code: "fixture_screening_in_green",
         provenanceMode: String((prov && prov.provenanceMode) || ""),
         screeningModeUsed: String((prov && prov.screeningModeUsed) || ""),
-        message: "Fixture/demo screening provenance (" + String((prov && (prov.provenanceMode || prov.screeningModeUsed)) || "fixture") + ") cannot be exported as a GREEN journal submission. Complete real clinician screening in the Step 3 Screening Wizard or downgrade to RED Demo Preview."
+        message: "Automated/fixture triage provenance (" + String((prov && (prov.provenanceMode || prov.screeningModeUsed)) || "fixture") + ") stays RED for journal submission. Complete record-by-record verification in the Screening Wizard with your own authenticated session before exporting GREEN."
+      });
+    } else if (prov && derived.derivedMode !== "verified_human_wizard_events") {
+      issues.push({
+        severity: "P0",
+        code: "relabel_fixture_as_real",
+        validEventCount: derived.validEventCount,
+        requiredClinicianCount: derived.requiredClinicianCount,
+        hasAuthSession: derived.hasAuthSession,
+        sameRunAsSearch: derived.sameRunAsSearch,
+        message: "Screening provenance claims real screening without verifiable distinct clinician wizard events (events=" + derived.validEventCount + "/" + Math.max(1, derived.requiredClinicianCount) + ", authSession=" + derived.hasAuthSession + ", sameRun=" + derived.sameRunAsSearch + "); relabelling automated/fixture triage as real human adjudication is blocked."
       });
     }
-    var isSingleReviewerMode = !!(prov && /single_reviewer|automated_ta_prefilter/i.test(String(prov.screeningModeUsed || "")));
-    if (isSingleReviewerMode && !isFixtureFlag) {
-      var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
-      var hasRealWizardTs = false;
-      for (var wi = 0; wi < wizEvents.length; wi++) {
-        if (wizEvents[wi] && wizEvents[wi].timestamp && isFinite(Date.parse(String(wizEvents[wi].timestamp)))) {
-          hasRealWizardTs = true;
-          break;
-        }
-      }
-      if (!hasRealWizardTs) {
+    var txt = String(manuscriptText || "");
+    if (derived.derivedMode !== "verified_human_wizard_events" && txt) {
+      var claimsHumanScreen = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted|adjudicated\s+during\s+the\s+live\s+wizard\s+session|lead\s+clinician\s+verified\s+2x2|clinician\s+extracted\s+2x2/i.test(txt);
+      var admitsFixturePending = /pending\s+real\s+clinician\s+screening|automated\s+triage\s+fixture|fixture\s+triage/i.test(txt);
+      if (claimsHumanScreen || !admitsFixturePending) {
         issues.push({
           severity: "P0",
           code: "synthetic_screening_provenance",
-          message: "Real single-reviewer screening mode requires genuine clinicianWizardEvents timestamps for adjudicated full-text and discrepancy decisions."
+          message: "Event evidence indicates automated/fixture screening, so manuscript wording must not assert completed human adjudication and must be downgraded as pending real clinician verification."
+        });
+      }
+    } else if (prov && /single_reviewer|automated_ta_prefilter/i.test(String(prov.screeningModeUsed || "")) && txt) {
+      var claimsDual = /screened\s+independently\s+in\s+duplicate|two\s+reviewers\s+independently\s+extracted/i.test(txt);
+      var disclosesSingle = /single[- ]reviewer|automated\s+title\/abstract\s+pre[- ]?filter/i.test(txt);
+      if (claimsDual || !disclosesSingle) {
+        issues.push({
+          severity: "P0",
+          code: "synthetic_screening_provenance",
+          message: "Single-reviewer wizard workflow must not claim duplicate independent human screening and must disclose automated TA pre-filtering under PRISMA 2020 Item 8."
         });
       }
     }
+    return issues;
+  }
+
+  function checkRedPreviewBanner(pdfText, isBlocked, docType) {
+    var issues = [];
+    var firstPage = String(pdfText || "").split("\f")[0] || "";
+    var docLabel = String(docType || "manuscript");
+    var hasBanner = /PREVIEW\s*[-\u2013\u2014]\s*SUBMISSION\s+BLOCKED\s*:/i.test(firstPage);
+    if (isBlocked && !hasBanner) {
+      issues.push({
+        severity: "P0",
+        code: "missing_red_preview_banner",
+        docType: docLabel,
+        message: "RED preview " + docLabel + " is missing the mandatory first-page 'PREVIEW - SUBMISSION BLOCKED: <reason> - Complete: <guided step>' warning banner."
+      });
+    } else if (isBlocked === false && hasBanner) {
+      issues.push({
+        severity: "P0",
+        code: "red_banner_in_green_export",
+        docType: docLabel,
+        message: "GREEN submission " + docLabel + " still retains a 'PREVIEW - SUBMISSION BLOCKED' warning banner."
+      });
+    }
+    return issues;
+  }
+
+  function checkScreeningScopeConsistency(manuscriptText, screeningProvenance, guidedRecoveryList) {
+    var issues = [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
+    if (!prov || !prov.taExclusionPolicy) return issues;
+    var policy = String(prov.taExclusionPolicy || "");
     var txt = String(manuscriptText || "");
-    if ((isFixtureFlag || isSingleReviewerMode) && txt) {
-      var claimsDualHuman = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted/i.test(txt);
-      var disclosesSingle = /single[- ]reviewer|automated\s+triage|automated\s+pre[- ]?filter|deterministic\s+triage|fixture\s+screening/i.test(txt);
-      if (claimsDualHuman || !disclosesSingle) {
+    if (policy === "automated_only_by_design_prisma_item_8" && txt) {
+      var claimsTaPendingOrHuman = /pending\s+real\s+clinician\s+screening\s+confirmation\s+across\s+\d+\s+title\/abstract|all\s+\d+\s+title\/abstract\s+exclusions\s+were\s+human[- ]confirmed|every\s+title\/abstract\s+exclusion\s+confirmed\s+by\s+(?:the\s+)?clinician/i.test(txt);
+      var disclosesAutoTaByDesign = /automated[- ]only\s+by\s+design|automatically\s+by\s+design|title\/abstract\s+exclusions\s+(?:are|were)\s+automated[- ]only/i.test(txt);
+      if (claimsTaPendingOrHuman || !disclosesAutoTaByDesign) {
         issues.push({
           severity: "P0",
-          code: "synthetic_screening_provenance",
-          message: "Screening provenance reflects single-reviewer/fixture workflow, but manuscript text claims independent duplicate human screening or omits single-reviewer disclosure under PRISMA 2020 Item 8."
+          code: "screening_scope_mismatch",
+          message: "Screening scope mismatch: provenance sets taExclusionPolicy='automated_only_by_design_prisma_item_8' (clinician scope limited to flagged full-text/borderline decisions), so manuscript text must state TA exclusion is automated-only by design and must not claim TA exclusions are pending or completed human confirmation."
         });
+      }
+    }
+    if (Array.isArray(guidedRecoveryList)) {
+      var reqCount = prov.derivedProvenance && typeof prov.derivedProvenance.requiredClinicianCount === "number" ? prov.derivedProvenance.requiredClinicianCount : 21;
+      for (var gi = 0; gi < guidedRecoveryList.length; gi++) {
+        var gr = guidedRecoveryList[gi];
+        if (!gr) continue;
+        var combined = String(gr.plainEnglishWhat || "") + " " + String(gr.exactNextStep || "");
+        if (/all\s+(?:3[0-9]{2}|[4-9][0-9]{2})\s+title\/abstract/i.test(combined) && reqCount < 100) {
+          issues.push({
+            severity: "P0",
+            code: "screening_scope_mismatch",
+            message: "Guided recovery text demands clinician review of all TA exclusions while requiredClinicianCount is " + reqCount + " under automated-only TA policy."
+          });
+          break;
+        }
       }
     }
     return issues;
@@ -2490,12 +2630,48 @@
         help: "Open ResearchMD -> PRISMA Deduplication -> Recompute Non-Conflicting Database Union."
       },
       fixture_screening_in_green: {
-        what: "Current screening provenance is a QA fixture or demo triage file rather than real clinician screening decisions.",
-        why: "Shipping pre-generated fixture screening decisions in a GREEN submission presents fixture triage as your own clinical work, risking accidental misconduct.",
-        next: "Complete real record screening in the Screening Wizard (confirming or overriding pre-filtered TA tags and adjudicating full-text articles with live session timestamps), then copy the PRISMA 2020 Item 8 single-reviewer disclosure template.",
-        help: "Open ResearchMD -> Step 3 Screening Wizard -> Confirm/Override Record-by-Record with Live Progress.",
-        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated Pre-Filter Disclosure Template",
-        ex: "Records were pre-filtered using deterministic keyword rules and verified via single-reviewer wizard evaluation under PRISMA 2020 Item 8."
+        what: "Automated/fixture screening triage cannot be exported as a GREEN journal submission.",
+        why: "Presenting pre-filtered fixture triage decisions as completed clinician work risks accidental publication misconduct.",
+        next: "Open the Step 3 Screening Wizard and individually confirm or override all 21 flagged full-text and borderline-discrepancy records with live session progress (359 straightforward title/abstract exclusions are automated-only by design under PRISMA 2020 Item 8), then copy the PRISMA 2020 Item 8 disclosure.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> 21-Record Confirm/Override Queue (TA exclusions automated-only by design).",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "Title/abstract filtering assigned 359 exclusions automatically by design under PRISMA 2020 Item 8; all 21 flagged full-text candidates and borderline discrepancies were confirmed or overridden individually via single-reviewer wizard evaluation."
+      },
+      batch_timestamp_events: {
+        what: "Screening wizard events share identical or sub-second batch timestamps rather than plausible human review times.",
+        why: "Batch-generated events stamped at the same millisecond do not represent real record-by-record human screening of the 21 flagged decisions.",
+        next: "Review and adjudicate the 21 flagged full-text candidates and discrepancies one by one inside the Step 3 Screening Wizard (359 TA exclusions remain automated-only by design under PRISMA 2020 Item 8).",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Resume 21-Record Individual Confirmation Queue.",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "Under automated-only TA design (PRISMA 2020 Item 8), each of the 21 flagged full-text and borderline discrepancy decisions was individually confirmed or overridden in the interactive screening queue."
+      },
+      relabel_fixture_as_real: {
+        what: "Screening provenance claims real clinician screening without verifiable authenticated human wizard events.",
+        why: "Relabelling automated or same-run fixture decisions as verified human screening creates fabricated audit trails.",
+        next: "Run an authenticated Step 3 Screening Wizard session to record individual human timestamps for all 21 flagged full-text and borderline-discrepancy decisions (TA exclusions remain automated-only by design under PRISMA 2020 Item 8), or keep the package in RED preview mode.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Start Authenticated 21-Record Screening Session.",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated-Only TA Filter Disclosure Template",
+        ex: "While 359 title/abstract exclusions were automated-only by design under PRISMA 2020 Item 8, all 21 flagged full-text and borderline-discrepancy decisions were confirmed during an authenticated single-reviewer session."
+      },
+      missing_red_preview_banner: {
+        what: "A RED / submission-blocked preview file (" + String(it.docType || "manuscript") + ") is missing its visible first-page 'PREVIEW - SUBMISSION BLOCKED' warning banner.",
+        why: "Without an unmistakable page-1 warning banner on the PDF and checklist themselves, an unsuspecting clinician could upload a blocked preview directly to a journal portal.",
+        next: "Re-export the RED preview via ResearchMD Package Export so the page-1 'PREVIEW - SUBMISSION BLOCKED' banner is stamped automatically onto the manuscript, cover letter, declarations, and checklist until all RED blockers clear.",
+        help: "Open ResearchMD -> Readiness Gates -> Preview Banner Enforcer."
+      },
+      red_banner_in_green_export: {
+        what: "A GREEN submission-ready file (" + String(it.docType || "manuscript") + ") still contains a 'PREVIEW - SUBMISSION BLOCKED' banner.",
+        why: "Journal submissions that passed every readiness gate must never carry leftover preview/blocked warning banners.",
+        next: "Re-run Clean Submission Package Export after resolving all RED gates so the preview banner is removed automatically.",
+        help: "Open ResearchMD -> Export -> Export Clean Unbranded Submission Package."
+      },
+      screening_scope_mismatch: {
+        what: "Manuscript text, provenance policy (taExclusionPolicy), and guided recovery disagree on whether title/abstract exclusions are automated-only by design or pending human confirmation.",
+        why: "Contradicting screening scope between methods/abstract and wizard guidance confuses authors and desk-rejects PRISMA 2020 Item 8 reporting.",
+        next: "Synchronize manuscript text, sr-screening-provenance.json, and wizard guidance to state explicitly that the 359 TA exclusions are automated-only by design under PRISMA 2020 Item 8 while the 21 flagged full-text/borderline decisions require individual clinician confirmation.",
+        help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
+        tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter + 21-Record Clinician Queue Disclosure",
+        ex: "Title/abstract filtering (359 exclusions) was automated-only by design under PRISMA 2020 Item 8; individual clinician confirmation covered all 21 flagged full-text and borderline-discrepancy records."
       }
     };
 
@@ -2681,7 +2857,10 @@
     validateUploadedDocument: validateUploadedDocument,
     scanManuscriptQaLanguage: scanManuscriptQaLanguage,
     scanUnresolvedTemplateVariables: scanUnresolvedTemplateVariables,
+    deriveScreeningProvenance: deriveScreeningProvenance,
     checkScreeningProvenanceIntegrity: checkScreeningProvenanceIntegrity,
+    checkRedPreviewBanner: checkRedPreviewBanner,
+    checkScreeningScopeConsistency: checkScreeningScopeConsistency,
     checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,
