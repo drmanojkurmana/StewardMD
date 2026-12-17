@@ -549,3 +549,42 @@ test("v13 gates: checkIdentifierConsistency catches PMID mismatch & uncited tria
   const waiverIssues = gates.validateUploadedDocument(waiverMeta, "iec", { iecWaiver: true, studyKeywords: ["isoniazid", "hepatotoxicity"] });
   assert.ok(waiverIssues.some((x) => x.code === "waiver_study_mismatch" && x.severity === "P0"));
 });
+
+test("v14 gates: scanManuscriptQaLanguage docType benchmark leaks, checkChecklistPageRefs wrong-page gate, checkIdentifierVerificationLog", () => {
+  const clLeak = gates.scanManuscriptQaLanguage("We present a focused benchmark search yield from the classical controlled-trial corpus.", "cover_letter");
+  assert.ok(clLeak.length >= 2);
+  assert.ok(clLeak.every((x) => x.code === "qa_language_in_manuscript" && x.docType === "cover_letter" && /cover letter/i.test(x.message)));
+
+  const chkLeak = gates.scanManuscriptQaLanguage("Arithmetically verified flow with single-source verified trial PMIDs.", "checklist");
+  assert.ok(chkLeak.length >= 2);
+  assert.ok(chkLeak.every((x) => x.docType === "checklist" && /checklist/i.test(x.message)));
+
+  const pages = [
+    "Title Page Sample Case Report",
+    "Abstract Background Methods",
+    "Timeline and Follow-up Day 90 resolution",
+    "Discussion References"
+  ];
+  const goodItems = [
+    { item: "Item 1", section: "Title", page: 1, status: "Verified", anchor: "Title Page" },
+    { item: "Item 10", section: "Follow-up", page: 3, status: "Verified", anchor: "Day 90" },
+    { item: "Item 12", section: "Trial registry", page: null, status: "N/A" }
+  ];
+  assert.equal(gates.checkChecklistPageRefs(goodItems, pages).length, 0);
+
+  const badItems = [
+    { item: "Item 10", section: "Follow-up", page: 1, status: "Verified", anchor: "Day 90" }
+  ];
+  const pgErr = gates.checkChecklistPageRefs(badItems, pages);
+  assert.equal(pgErr.length, 1);
+  assert.equal(pgErr[0].code, "checklist_page_mismatch");
+
+  const trials = [{ label: "Aronson 1948", pmid: "18891458" }];
+  const goodLog = {
+    datasetSha256: "abc123",
+    records: [{ pmid: "18891458", source: "NCBI PubMed E-utilities esummary", verifiedAt: "2026-12-17T00:00:00Z", verified: true }]
+  };
+  assert.equal(gates.checkIdentifierVerificationLog(trials, goodLog, "abc123").length, 0);
+  const badLogErr = gates.checkIdentifierVerificationLog(trials, { datasetSha256: "wrong", records: [] }, "abc123");
+  assert.ok(badLogErr.some((x) => x.code === "unverified_identifier"));
+});

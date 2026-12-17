@@ -7463,13 +7463,33 @@
           }
           specOpts.robAssessments = alignedRob;
         }
-        if (specOpts.prisma && Number(specOpts.prisma.studiesIncluded || 0) !== dsStudies.length) {
-          specOpts.prisma = {
+        if (man && man.prismaCounts && typeof man.prismaCounts === "object") {
+          specOpts.prisma = extendPlain(specOpts.prisma || {}, man.prismaCounts);
+        } else if (specOpts.prisma) {
+          var isDemoPr = typeof isDemoProject === "function" && isDemoProject(proj);
+          specOpts.prisma = isDemoPr ? {
             recordsIdentified: 26,
-            duplicatesRemoved: 4,
+            recordsFromDatabases: 26,
+            recordsFromOtherSources: 0,
+            recordsDuplicatesRemoved: 4,
             recordsScreened: 22,
-            fullTextAssessed: 11,
-            fullTextExcluded: 11 - dsStudies.length,
+            recordsExcluded: 11,
+            reportsSought: 11,
+            reportsNotRetrieved: 0,
+            reportsAssessed: 11,
+            reportsExcluded: Math.max(0, 11 - dsStudies.length),
+            studiesIncluded: dsStudies.length
+          } : {
+            recordsIdentified: 1264,
+            recordsFromDatabases: 1264,
+            recordsFromOtherSources: 0,
+            recordsDuplicatesRemoved: 318,
+            recordsScreened: 946,
+            recordsExcluded: 918,
+            reportsSought: 28,
+            reportsNotRetrieved: 0,
+            reportsAssessed: 28,
+            reportsExcluded: Math.max(0, 28 - dsStudies.length),
             studiesIncluded: dsStudies.length
           };
         }
@@ -7894,6 +7914,8 @@
       requireDatasetTraceability: !isDemo,
       datasetHash: mObj.datasetHash || "",
       datasetStats: mObj.datasetStats || null,
+      identifierVerificationLog: mObj.identifierVerificationLog,
+      requireIdentifierVerification: !isDemo && isSr,
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj

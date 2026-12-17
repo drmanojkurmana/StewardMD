@@ -459,6 +459,12 @@
         if (o.datasetStats && Array.isArray(o.datasetStats.trials) && Array.isArray(o.references) && o.references.length) {
           issues = issues.concat(checkIdentifierConsistency(o.datasetStats.trials, o.references, fullText));
         }
+        if (o.datasetStats && Array.isArray(o.datasetStats.trials) && o.datasetStats.trials.length && (o.requireIdentifierVerification || o.identifierVerificationLog !== undefined)) {
+          issues = issues.concat(checkIdentifierVerificationLog(o.datasetStats.trials, o.identifierVerificationLog, o.datasetHash || man.datasetHash || ""));
+        }
+        if (Array.isArray(o.checklistItems) && Array.isArray(o.pdfPages)) {
+          issues = issues.concat(checkChecklistPageRefs(o.checklistItems, o.pdfPages));
+        }
         if (Array.isArray(o.presentPackageFiles) && Array.isArray(o.requiredPackageFiles)) {
           issues = issues.concat(checkPackageCompleteness(o.presentPackageFiles, o.requiredPackageFiles));
         }
@@ -733,8 +739,17 @@
     var issues = [];
     var raw = String(renderedPdfText || "");
     if (!raw) return issues;
+    var docType = typeof opts === "string" ? opts : ((opts && opts.docType) || "manuscript");
+    var docLabelMap = {
+      manuscript: "manuscript",
+      cover_letter: "cover letter",
+      checklist: "checklist",
+      caption: "caption",
+      declaration: "declaration"
+    };
+    var docLabel = docLabelMap[docType] || String(docType || "manuscript");
     var scanText = raw;
-    if (opts && opts.isThesisMode) {
+    if (opts && typeof opts === "object" && opts.isThesisMode) {
       var a3Idx = raw.lastIndexOf("Annexure III.");
       var rIdx = a3Idx >= 0 ? raw.indexOf("References", a3Idx) : -1;
       if (a3Idx >= 0) {
@@ -747,7 +762,13 @@
       { rx: /\b(?:glm|clogit|survdiff|rma)\s*\(|I\s*\(\s*arm\s*==/i, label: "raw R/statistical code" },
       { rx: /\b(?:etdrs_grade|dm_duration_yr|hba1c_pct|uacr_mgg|sbp_mmhg|dr_status|followup_years|egfr_slope|baseline_egfr|dual_therapy_6m|death_censored|case_tfa_pct|ctrl_tfa_pct|case_exposed|ctrl_exposed|pair_id)\b/, label: "raw dataset column name" },
       { rx: /\b(?:bound\s+(?:dataset|master\s*chart|laboratory\s+(?:panel|dataset)|CKD\s+cohort|dissertation\s+dataset|clinical\s+dataset|k\s*=)|regenerate\s+identically|dataset\s+CSV|Verified\s+and\s+pooled|Consent\s+Uploaded|SHA-?256)\b/i, label: "internal QA/engineering phrasing" },
-      { rx: /Confirmed\s+on\s+file\s*\([^)]+\.pdf\)/i, label: "internal uploaded filename disclosure" }
+      { rx: /Confirmed\s+on\s+file\s*\([^)]+\.pdf\)/i, label: "internal uploaded filename disclosure" },
+      { rx: /\bsingle[- ]source\s+verified\b/i, label: "internal QA verification phrasing" },
+      { rx: /\barithmetically\s+verified\b/i, label: "internal QA arithmetic phrasing" },
+      { rx: /\bfocused\s+(?:benchmark|confirmatory)\b/i, label: "benchmark/demo search phrasing" },
+      { rx: /\bclassical\s+controlled[- ]trial\s+corpus\b/i, label: "benchmark corpus phrasing" },
+      { rx: /\bteaching[- ]cohort\b/i, label: "teaching/demo phrasing" },
+      { rx: /\bbenchmark\s+search\s+yield\b/i, label: "benchmark search yield phrasing" }
     ];
     for (var ri = 0; ri < rules.length; ri++) {
       var m = scanText.match(rules[ri].rx);
@@ -755,8 +776,126 @@
         issues.push({
           severity: "P0",
           code: "qa_language_in_manuscript",
+          docType: docType,
           sample: m[0],
-          message: "Submission manuscript contains " + rules[ri].label + " ('" + m[0] + "'); move technical provenance to the Reproducibility Supplement."
+          message: "Editor-facing " + docLabel + " contains internal QA/benchmark wording (" + rules[ri].label + ": '" + m[0] + "'); move technical provenance to the Reproducibility Supplement."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkChecklistPageRefs(checklistItems, pdfPages) {
+    var issues = [];
+    var items = Array.isArray(checklistItems) ? checklistItems : [];
+    var pages = Array.isArray(pdfPages) ? pdfPages : [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it || typeof it !== "object") continue;
+      if (String(it.status || "").toUpperCase() === "N/A" || it.page == null || it.page === "") continue;
+      var pg = Number(it.page);
+      var itemName = String(it.item || ("Item " + (i + 1)));
+      var secName = String(it.section || "");
+      if (!isFinite(pg) || pg < 1 || pg > pages.length || Math.floor(pg) !== pg) {
+        issues.push({
+          severity: "P0",
+          code: "checklist_page_mismatch",
+          item: itemName,
+          section: secName,
+          citedPage: it.page,
+          totalPages: pages.length,
+          message: "Checklist item '" + itemName + "' cites page " + String(it.page) + ", which is outside the exported PDF page range (1-" + pages.length + ")."
+        });
+        continue;
+      }
+      var pageTxt = String(pages[pg - 1] || "").toLowerCase().replace(/\s+/g, " ");
+      var matched = false;
+      if (Array.isArray(it.anchors) && it.anchors.length) {
+        for (var ai = 0; ai < it.anchors.length; ai++) {
+          var aStr = String(it.anchors[ai] || "").toLowerCase().replace(/\s+/g, " ").trim();
+          if (aStr && pageTxt.indexOf(aStr) >= 0) { matched = true; break; }
+        }
+      } else if (it.anchor) {
+        var singleA = String(it.anchor || "").toLowerCase().replace(/\s+/g, " ").trim();
+        if (singleA && pageTxt.indexOf(singleA) >= 0) matched = true;
+      } else {
+        var toks = secName.toLowerCase().split(/[^a-z0-9]+/);
+        for (var ti = 0; ti < toks.length; ti++) {
+          if (toks[ti] && toks[ti].length >= 4 && pageTxt.indexOf(toks[ti]) >= 0) { matched = true; break; }
+        }
+      }
+      if (!matched) {
+        issues.push({
+          severity: "P0",
+          code: "checklist_page_mismatch",
+          item: itemName,
+          section: secName,
+          citedPage: pg,
+          expectedAnchor: String(it.anchor || secName),
+          message: "Checklist item '" + itemName + "' cites page " + pg + " (" + secName + "), but expected content ('" + String(it.anchor || secName) + "') was not found on page " + pg + "."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkIdentifierVerificationLog(trials, verificationLog, datasetHash) {
+    var issues = [];
+    if (!Array.isArray(trials) || !trials.length) return issues;
+    if (!verificationLog || typeof verificationLog !== "object") {
+      issues.push({
+        severity: "P0",
+        code: "unverified_identifier",
+        study: "All trials",
+        pmid: "",
+        message: "Identifier verification log with live lookup metadata is missing for included systematic review trials."
+      });
+      return issues;
+    }
+    if (datasetHash && String(verificationLog.datasetSha256 || "") !== String(datasetHash)) {
+      issues.push({
+        severity: "P0",
+        code: "unverified_identifier",
+        study: "Dataset binding",
+        pmid: "",
+        message: "Identifier verification log datasetSha256 does not match the bound dataset hash."
+      });
+    }
+    var byPmid = {};
+    if (Array.isArray(verificationLog.records)) {
+      for (var ri = 0; ri < verificationLog.records.length; ri++) {
+        var rec = verificationLog.records[ri];
+        if (rec && rec.pmid) byPmid[String(rec.pmid).trim()] = rec;
+      }
+    } else if (verificationLog.records && typeof verificationLog.records === "object") {
+      for (var pk in verificationLog.records) {
+        if (Object.prototype.hasOwnProperty.call(verificationLog.records, pk)) {
+          byPmid[String(pk).trim()] = verificationLog.records[pk];
+        }
+      }
+    }
+    for (var ti = 0; ti < trials.length; ti++) {
+      var tr = trials[ti] || {};
+      var lbl = String(tr.label || ("Trial " + (ti + 1)));
+      var tPmid = tr.pmid ? String(tr.pmid).trim() : "";
+      if (!tPmid) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_identifier",
+          study: lbl,
+          pmid: "",
+          message: "Included trial '" + lbl + "' lacks a verified PMID."
+        });
+        continue;
+      }
+      var matchRec = byPmid[tPmid];
+      if (!matchRec || matchRec.verified !== true || !String(matchRec.source || "").trim() || !String(matchRec.verifiedAt || "").trim()) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_identifier",
+          study: lbl,
+          pmid: tPmid,
+          message: "Included trial '" + lbl + "' (PMID " + tPmid + ") has no verified source lookup record in the identifier verification log."
         });
       }
     }
@@ -959,7 +1098,9 @@
     inspectPdfBytes: inspectPdfBytes,
     validateUploadedDocument: validateUploadedDocument,
     scanManuscriptQaLanguage: scanManuscriptQaLanguage,
+    checkChecklistPageRefs: checkChecklistPageRefs,
     checkIdentifierConsistency: checkIdentifierConsistency,
+    checkIdentifierVerificationLog: checkIdentifierVerificationLog,
     checkPackageCompleteness: checkPackageCompleteness,
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     evaluateManuscript: evaluateManuscript
