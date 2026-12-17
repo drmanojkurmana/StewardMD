@@ -1878,8 +1878,8 @@
         if (rowObj.sex) sigParts.push("sex=" + rowObj.sex);
         if (rowObj.sbp) sigParts.push("sbp=" + rowObj.sbp);
         if (rowObj.baseline_egfr) sigParts.push("egfr=" + rowObj.baseline_egfr);
-        if (rowObj.case_age && rowObj.case_sex) sigParts.push("case_age=" + rowObj.case_age + "|case_sex=" + rowObj.case_sex);
-        if (rowObj.dm_duration_yr && rowObj.sbp_mmhg) sigParts.push("dur=" + rowObj.dm_duration_yr + "|sbp=" + rowObj.sbp_mmhg);
+        if (rowObj.case_age && rowObj.case_sex) sigParts.push("case_age=" + rowObj.case_age + "|ctrl_age=" + (rowObj.ctrl_age || "") + "|case_sex=" + rowObj.case_sex + "|ctrl_sex=" + (rowObj.ctrl_sex || "") + "|tfa=" + (rowObj.case_tfa_pct || "") + "|" + (rowObj.ctrl_tfa_pct || ""));
+        if (rowObj.dm_duration_yr && rowObj.sbp_mmhg) sigParts.push("dur=" + rowObj.dm_duration_yr + "|hba1c=" + (rowObj.hba1c_pct || "") + "|uacr=" + (rowObj.uacr_mgg || "") + "|sbp=" + rowObj.sbp_mmhg);
         if (rowObj.year && (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1)) sigParts.push("year=" + rowObj.year + "|n_tx=" + (rowObj.arm_n_tx || rowObj.vac_n || rowObj.n1));
         if (rowObj.day && (rowObj.alt_u_l || rowObj.alt)) sigParts.push("day=" + rowObj.day + "|alt=" + (rowObj.alt_u_l || rowObj.alt));
         if (sigParts.length >= 2 || (sigParts.length === 1 && (/year=|day=|case_age=|dur=/.test(sigParts[0])))) {
