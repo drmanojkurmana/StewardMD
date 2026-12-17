@@ -3,7 +3,39 @@
  "link": "https://osf.io/mh9sj",
  "licence": "CC BY 4.0",
  "tiles": {
-  "sq_albedo.jpg, sq_height.jpg, sq_palisade.jpg, ga_albedo.jpg, ga_height.jpg": {
+  "zline_band.jpg": {
+   "method": "unwrapped round the lumen centre (depth by the simulator projection law), de-lit, colour-matched at its edges",
+   "images": [
+    "7cc3ee96-b198-4553-ac3e-13b5846147df.jpg"
+   ]
+  },
+  "zline_band_2.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "506bde00-a1e4-4217-982a-59f41d20742f.jpg"
+   ]
+  },
+  "zline_band_3.jpg": {
+   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
+   "images": [
+    "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
+   ]
+  },
+  "tex-sq-albedo.jpg, tex-sq-height.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt with HyperKvasir frames as style reference; not a real patient",
+   "method": "corner mark patched, wrap seams feathered, rotated so folds run along the tube, colour matched to the earlier HyperKvasir tile, high-passed height"
+  },
+  "tex-ga-albedo.jpg, tex-ga-height.jpg": {
+   "dataset": "GastroHUN, Labeled Images (patient 102)",
+   "link": "https://doi.org/10.6084/m9.figshare.27308133",
+   "licence": "CC BY 4.0",
+   "method": "clean areae gastricae crops, de-lit, toroidally quilted with minimum-error seam cuts, and band-passed height",
+   "images": [
+    "102/1f744659-ffc0-4089-abeb-bdaa756c8293.jpg",
+    "102/b0d1a2c4-a833-46b9-88ab-bebd78787092.jpg"
+   ]
+  },
+  "sq_albedo.jpg, sq_height.jpg, ga_albedo.jpg, ga_height.jpg": {
    "method": "crops of the images below, de-lit, quilted seamless (made by the agy worker), then high-passed and recoloured",
    "images": [
     "155b1fef-e8fc-463b-8908-3de2997d094f.jpg",
@@ -25,22 +57,187 @@
     "fdf96b04-09fd-485c-8a96-bf8807ef75f0.jpg"
    ]
   },
-  "zline_band.jpg": {
-   "method": "unwrapped round the lumen centre (depth by the simulator projection law), de-lit, colour-matched at its edges",
-   "images": [
-    "7cc3ee96-b198-4553-ac3e-13b5846147df.jpg"
-   ]
+  "sq_palisade.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt; not a real patient",
+   "method": "corner mark patched, wrap seams feathered, colour matched to the earlier HyperKvasir tile"
   },
-  "zline_band_2.jpg": {
-   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
-   "images": [
-    "506bde00-a1e4-4217-982a-59f41d20742f.jpg"
-   ]
+  "tex-rugae.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt with real endoscopy frames as style reference; not a real patient",
+   "method": "corner mark patched, wrap seams feathered, moved to the mean colour of tex-ga-albedo; used only as fold shading on the gastric body"
   },
-  "zline_band_3.jpg": {
-   "method": "unwrapped and colour-matched as zline_band.jpg (agy worker), median-filtered",
-   "images": [
-    "3d7cc851-720a-4af3-91a2-fff859e85dc3.jpg"
+  "tex-duo.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt with real endoscopy frames as style reference; not a real patient",
+   "method": "corner mark patched, wrap seams feathered; villous colour on the whole duodenum, circular-fold relief from 66 cm (second part) only"
+  },
+  "tex-colon.jpg": {
+   "source": "AI-generated teaching texture (Google Gemini), from a text prompt describing white-light colonic mucosa; not a real patient",
+   "method": "corner mark patched, wrap seams feathered; only its vessel detail is used, as a ratio to its own blurred colour, on the colon route in the latest look"
+  }
+ },
+ "photos": {
+  "ph-la-a-1.jpg": "1e3e5fe9-0acf-466b-8d88-36345f4a7976.jpg",
+  "ph-la-a-2.jpg": "0f202f5b-a642-402b-9741-a391b69eb7f3.jpg",
+  "ph-la-a-3.jpg": "0b12df51-1450-4882-8844-4756e5914571.jpg",
+  "ph-la-a-4.jpg": "5bd1b587-775c-4443-8299-b0fe48ee75a0.jpg",
+  "ph-la-a-5.jpg": "14bc0fa7-960c-451f-bf38-3bb33bc4954e.jpg",
+  "ph-la-a-6.jpg": "a74aee96-b203-49ea-bad9-8677e86e8e63.jpg",
+  "ph-la-bd-1.jpg": "0958f0bb-b36e-4845-bc89-5b6c85375239.jpg",
+  "ph-la-bd-2.jpg": "1b0e781f-e2a4-440d-804c-fe8dd3a3f541.jpg",
+  "ph-la-bd-3.jpg": "bebff700-3b3d-4910-8973-5f7d3c335bf9.jpg",
+  "ph-la-bd-4.jpg": "f9a06ca3-3500-4e5e-ac46-110b52963a99.jpg",
+  "ph-la-bd-5.jpg": "b65c5111-16f6-46d3-bf29-8e8626cabe93.jpg",
+  "ph-la-bd-6.jpg": "0c61e231-f0ee-4088-9681-ee7e93c829e9.jpg",
+  "ph-zline-1.jpg": "e54e5158-f5f2-4ff4-893b-35a655f9685a.jpg",
+  "ph-zline-2.jpg": "23f443b4-2ba0-4a98-8515-b69bcc521e69.jpg",
+  "ph-zline-3.jpg": "c59da4cf-0da5-44db-9be7-ab4c32843307.jpg",
+  "ph-zline-4.jpg": "2e130892-f5ca-41a3-99b1-4bfd2b7f07fd.jpg",
+  "ph-zline-5.jpg": "3687edb9-dfeb-47bf-a0ee-8c731f1d2059.jpg",
+  "ph-zline-6.jpg": "e5eaf7e6-56ba-4d48-8a8f-5a16fdb7eb28.jpg",
+  "ph-pylorus-1.jpg": "301c7490-d600-463e-a947-ddcd3588689b.jpg",
+  "ph-pylorus-2.jpg": "84f7bbd3-17d6-4ff0-8ebc-b24bd4382ee2.jpg",
+  "ph-pylorus-3.jpg": "ebd016d8-7dac-4bf2-844c-d31ca1a9ddbd.jpg",
+  "ph-pylorus-4.jpg": "c58f35f3-e653-45cd-9156-1d34187f1888.jpg",
+  "ph-pylorus-5.jpg": "6a339aa7-e515-447a-b8bc-c0d8097b3e98.jpg",
+  "ph-pylorus-6.jpg": "aa4b8dd7-6a22-432e-b6f7-baaa029f28a8.jpg",
+  "ph-cardia-1.jpg": "fdc39910-17e3-4fdb-abce-e420ec632cd9.jpg",
+  "ph-cardia-2.jpg": "a5e89cfe-5e79-4fa6-b903-58c679c903c3.jpg",
+  "ph-cardia-3.jpg": "34c6785c-8b6a-4131-8852-6217fa4c95a7.jpg",
+  "ph-cardia-4.jpg": "5415f2ca-c086-443c-b5a6-d300cbdc83c5.jpg",
+  "ph-cardia-5.jpg": "a7268333-4121-47ad-b764-dc3c5c637a86.jpg",
+  "ph-cardia-6.jpg": "9781824b-3994-4193-b60f-ffa2704e2435.jpg",
+  "ph-polyp-1.jpg": "da887b5a-d9cc-48f7-819d-6674a308f48a.jpg",
+  "ph-polyp-2.jpg": "40cfaf46-b312-4be2-a02c-563307adb48a.jpg",
+  "ph-polyp-3.jpg": "2dadc75e-8fca-4411-88a0-65a3f1cc92be.jpg",
+  "ph-polyp-4.jpg": "284c629b-32a5-4aa0-a4a0-09b7d63a420a.jpg",
+  "ph-polyp-5.jpg": "c0941c98-2dc9-434d-bb30-c42cacc00f8c.jpg",
+  "ph-polyp-6.jpg": "9035c364-38ac-4298-a8c3-54b393e7d4c0.jpg",
+  "ph-caecum-1.jpg": "eedc7544-1210-4980-8ad0-43a6859aaec3.jpg",
+  "ph-caecum-2.jpg": "76b88766-fd74-4f0a-9ab1-c3e86ce48562.jpg",
+  "ph-caecum-3.jpg": "48fc9085-4329-4576-9c85-4099d4b42e5d.jpg",
+  "ph-caecum-4.jpg": "1b1d312e-8e5f-4260-8852-0a20307d865f.jpg",
+  "ph-caecum-5.jpg": "93209e34-3699-4c9b-8b97-06cef742cc94.jpg",
+  "ph-caecum-6.jpg": "c19d1916-0a07-435a-982f-141898d8f60d.jpg",
+  "ph-ileum-1.jpg": "84663f69-6e55-4da4-846e-fb71c8428472.jpg",
+  "ph-ileum-2.jpg": "c43d6d92-0b9a-4ea2-8241-a93213cec4a1.jpg",
+  "ph-ileum-3.jpg": "b60cdd06-886b-4d83-a447-172b4253aab0.jpg",
+  "ph-ileum-4.jpg": "ceba98e8-12dc-447e-a6c0-2bdcaeecdf8c.jpg",
+  "ph-retro-rectum-1.jpg": "35b4a55e-3b35-476f-93d7-82b4ff7f63f4.jpg",
+  "ph-retro-rectum-2.jpg": "3f8d19b6-1c6d-4f6d-9ff8-21b0eabc22e6.jpg",
+  "ph-retro-rectum-3.jpg": "b17e64a8-eccb-40ab-8d90-27d4c6c3e6e2.jpg",
+  "ph-retro-rectum-4.jpg": "a7133eb6-b6f7-49f6-9c23-05bd6fa6e0e7.jpg",
+  "ph-retro-rectum-5.jpg": "9deebb10-39c2-49c6-988a-06520f01d664.jpg",
+  "ph-retro-rectum-6.jpg": "d7abd156-260b-4f20-b047-a7162a8937bb.jpg"
+ },
+ "realcolon": {
+  "source": "REAL-Colon dataset, video 001-011",
+  "licence": "CC BY 4.0",
+  "citation": "Biffi et al. 2024, Figshare, doi:10.25452/figshare.plus.22202866",
+  "link": "https://doi.org/10.25452/figshare.plus.22202866",
+  "list": "rc.json"
+ },
+ "realogd": {
+  "source": "HyperKvasir labelled videos (upper GI)",
+  "licence": "CC BY 4.0",
+  "citation": "Borgli et al. 2020, Sci Data 7:283, doi:10.1038/s41597-020-00622-y",
+  "link": "https://osf.io/mh9sj",
+  "list": "og.json",
+  "videos": [
+   "67e7ae14-0595-466e-aa7b-9d8a06c59e12",
+   "3e3a7ac0-4244-46cc-89a1-44ce84dd1ccf",
+   "7940116d-cb1c-4f77-8ebc-248f5995d236",
+   "e3f6787b-ab57-4d07-8492-b4a7e51f71b2",
+   "e8e36826-f370-4f4a-ae81-caba8fb3c604"
+  ]
+ },
+ "decals": {
+  "source": "HyperKvasir labelled images (lower-gi-tract/pathological-findings/polyps, upper-gi-tract/pathological-findings/esophagitis-a, esophagitis-b-d)",
+  "licence": "CC BY 4.0",
+  "citation": "Borgli et al. 2020, Sci Data 7:283, doi:10.1038/s41597-020-00622-y",
+  "link": "https://osf.io/mh9sj",
+  "list": "decals.json",
+  "images": {
+   "decal-polyp-1.png": "fb965782-4187-4145-b117-d5aec3a2d63d.jpg",
+   "decal-polyp-2.png": "db6cd8c3-9675-4360-ba2c-407dd8c6690f.jpg",
+   "decal-polyp-3.png": "ff750221-36bc-44b6-9b73-2657debf4baa.jpg",
+   "decal-polyp-4.png": "faae97c9-c8ad-471a-8dea-4e417ef1c0c4.jpg",
+   "decal-polyp-5.png": "6f515ff3-4d02-4b52-879f-fc75399c21de.jpg",
+   "decal-polyp-6.png": "cb5d75c8-a6c5-430c-95be-1c6934654263.jpg",
+   "decal-polyp-7.png": "ce9d3b20-3ff2-401e-aa95-ef37682db90d.jpg",
+   "decal-polyp-8.png": "0b2079eb-a468-4c8c-85ce-dc190e8fc703.jpg",
+   "decal-la-ab-1.png": "a4806a8a-8eac-4c00-94ad-dfa446956eb2.jpg",
+   "decal-la-ab-2.png": "5bd1b587-775c-4443-8299-b0fe48ee75a0.jpg",
+   "decal-la-ab-3.png": "5cfe16fa-bb5e-4b86-83cd-aaeec23c104b.jpg",
+   "decal-la-ab-4.png": "7bfde6d8-240d-451e-afb4-5cde447146fd.jpg",
+   "decal-la-ab-5.png": "26afca67-62c5-4a49-be42-178d7c5b8386.jpg",
+   "decal-la-ab-6.png": "8cc7cc9c-fe58-420e-985e-046193afbc55.jpg",
+   "decal-la-cd-1.png": "dfe47cf3-c378-4964-9b3f-e938dfd75175.jpg",
+   "decal-la-cd-2.png": "cafd1379-9fd9-491e-8262-774b794e4bb3.jpg",
+   "decal-la-cd-3.png": "459eb2f9-41f2-4449-b963-3d3f1e706f09.jpg",
+   "decal-la-cd-4.png": "c7b06f41-c81a-4a7e-92f7-d2a76e4e6a72.jpg",
+   "decal-la-cd-5.png": "23b0e0b5-f02b-49f2-8c90-a8fecde0c64f.jpg",
+   "decal-la-cd-6.png": "3b94383e-35ca-42d6-8db9-b79bbd833637.jpg"
+  }
+ },
+ "lesions": {
+  "list": "lx.json",
+  "licence": "CC BY 4.0",
+  "sources": {
+   "HyperKvasir": {
+    "source": "HyperKvasir labelled videos (upper-gi-tract)",
+    "licence": "CC BY 4.0",
+    "citation": "Borgli et al. 2020, Sci Data 7:283, doi:10.1038/s41597-020-00622-y",
+    "link": "https://osf.io/mh9sj",
+    "clips": [
+     "la-D",
+     "f-Ib",
+     "f-IIa"
+    ],
+    "items": {
+     "la-D": "cedf4c7b-4f47-4ac8-a576-e7faa968b1b0.avi",
+     "f-Ib": "15c365ca-a3c1-465b-949a-d2262a086f81.avi",
+     "f-IIa": "53eb5f01-b575-4aba-95f2-14161cb69146.avi"
+    }
+   },
+   "PMC11147669": {
+    "source": "Yang Y, Zhang X, Wu K, Zhou C, Huang X. A novel endoscopic approach for the treatment of hiatal hernia combined with refractory gastroesophageal reflux disease. Endoscopy 2024",
+    "licence": "CC BY 4.0",
+    "citation": "PMC11147669, doi:10.1055/a-2318-3222",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11147669/",
+    "clips": [
+     "la-B"
+    ],
+    "items": {
+     "la-B": "23227872-845167a1-pmcvs_normal.mp4"
+    }
+   },
+   "PMC12263303": {
+    "source": "Saegusa M, Fukuchi T, Kondo S, Iwase S, Maeda S. Successful hemostasis of spurting gastric ulcer bleeding using self-assembling peptide gel. Endoscopy 2025;57(S 01):E768-E769",
+    "licence": "CC BY 4.0",
+    "citation": "PMC12263303, doi:10.1055/a-2627-3791",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12263303/",
+    "clips": [
+     "f-Ia"
+    ],
+    "items": {
+     "f-Ia": "26273843-8fa7715c-pmcvs_normal.mp4"
+    }
+   }
+  },
+  "gemini-ai": {
+   "source": "AI-generated teaching images (Google Gemini)",
+   "licence": "Generated for StewardMD; not real patients",
+   "clips": [
+    "la-A",
+    "la-C",
+    "f-IIb",
+    "f-IIc",
+    "f-III",
+    "f-IIb-bulb",
+    "f-IIc-bulb",
+    "f-III-bulb",
+    "f-Ib-bulb",
+    "f-IIa-bulb",
+    "f-Ia-bulb"
    ]
   }
  }
