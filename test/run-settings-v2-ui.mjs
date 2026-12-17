@@ -242,8 +242,14 @@ try {
       ok(q && q.top < 160 && q.h >= 36, `${tag}: search box is at the top (${JSON.stringify(q)})`);
       await ev(`(document.querySelector('#sbrSettings .sv2-page').scrollTop = 99999, 1)`);
       await sleep(120);
-      const q2 = await ev(`document.querySelector('#sbrSettings [data-sv2-q]').getBoundingClientRect().top`);
-      ok(q2 < 160, `${tag}: search box stays at the top when the list is scrolled (${q2})`);
+      // Owner 2026-12-17 ("A and when scrolled bring it down"): once the list scrolls, the search floats at the
+      // bottom of the screen like the iPhone's, and goes back under the title when the list is at the top.
+      const q2 = await ev(`(() => { const r = document.querySelector('#sbrSettings [data-sv2-q]').getBoundingClientRect(); return { top: Math.round(r.top), gap: Math.round(innerHeight - r.bottom) }; })()`);
+      ok(q2.gap >= 0 && q2.gap <= 60, `${tag}: search box floats at the bottom when the list is scrolled (${JSON.stringify(q2)})`);
+      await ev(`(document.querySelector('#sbrSettings .sv2-page').scrollTop = 0, 1)`);
+      await sleep(200);
+      const q3 = await ev(`document.querySelector('#sbrSettings [data-sv2-q]').getBoundingClientRect().top`);
+      ok(q3 < 160, `${tag}: search box is back at the top when the list is at the top (${q3})`);
       await ev(`(document.querySelector('#sbrSettings .sv2-page').scrollTop = 0, 1)`);
       const cut = await ev(CUT);
       ok(cut.length === 0, `${tag}: no cut text on the root page ${cut.length ? JSON.stringify(cut) : ''}`);
