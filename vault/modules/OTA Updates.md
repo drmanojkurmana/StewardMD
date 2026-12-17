@@ -240,3 +240,18 @@ fetching each missing file as its own request (8-16 at a time). `install()` now 
 one request from the edge-cached R2 object, then one unzip. Delta is opt-in (`localStorage smd_ota_delta =
 "1"`) and `run-ota-delta-ui.mjs` opts in, plus a check that the default asks for no scan and no file list.
 Trade-off: iOS reports no bytes during a zip download, so the card's MB figure is the speed-probe estimate.
+
+## Gotcha: "97%, about 3 s left" for 30+ minutes (2026-12-17)
+Owner's iPhone, 294.6 MB zip (bundle 999 to 1008). The card's MB and ETA come from the speed probe (`/api/ota/probe`
+on the API host), not from the download (iOS zip sends nothing until 70%), and the estimate stops at 97%. So once
+it reached 97% it showed "about 3 s left" for as long as the real file took. Two more things made the real file slow:
+- **Two downloads at once.** Automatic updates start a silent download on every open; a tap on "Download and install"
+  started a second full download of the same bundle beside it. `install()` now keeps one job per version
+  (`_job`); a second caller joins it (own card and meter), the silent caller still `next()`s, the tap `set()`s.
+- **A retry starts from zero.** `CapgoUpdater.download()` gives each try a new random bundle id, and the partial file
+  is keyed by that id, so the JS retry after the 905 s per-try cap (`responseTimeout` 900 + 5) re-downloads the whole
+  zip. At 295 MB a try needs about 330 KB/s or better to finish inside the cap.
+Card now: once the estimate hits its ceiling it says "Still downloading" with the time so far and a moving bar (no
+percent, no countdown); the retry is named ("second try", "Downloading again"); a failure in Settings turns the card
+into "Download didn't finish" with Try again (`progressUI().fail(msg, retry)`). CI: `.github/workflows/ota-progress-ui.yml`.
+Root size problem untouched: every OTA is the whole app as one zip; delta is still opt-in.

@@ -134,7 +134,7 @@
    * 1 to 69 band, 70 = file landed on iOS) the meter switches to those and drops the "about". No traffic is spent when
    * nobody is watching (the silent auto-update path passes no onProgress). */
   function makeMeter(total, delta) {
-    var last = Date.now(), lastPush = 0, speed = 0, est = 0, exact = null, lastOk = Date.now(), hist = [], t0 = Date.now(), samples = 0, err = "", xb = 0, xt = Date.now(), fileFrac = null;
+    var last = Date.now(), lastPush = 0, speed = 0, est = 0, cappedAt = 0, exact = null, lastOk = Date.now(), hist = [], t0 = Date.now(), samples = 0, err = "", xb = 0, xt = Date.now(), fileFrac = null;
     var m = {
       // Delta mode: the fraction of ALL manifest files the plugin has finished (copied from the device or
       // downloaded). It is the one figure the plugin reports exactly, so the bar follows it.
@@ -160,11 +160,17 @@
         // events arrive per finished FILE, so one big file is a long, legitimate silence: never call that a stall.
         var stalled = !delta && phase === "download" && samples > 0 && now - lastOk > 20000;
         if (phase === "download" && !stalled && exact == null && total) est = Math.min(total * 0.97, est + speed * dt / 1000);
+        /* THE ESTIMATE HAS RUN OUT (owner's iPhone, 2026-12-17: "97%, about 3 s left" for 30+ minutes). The speed comes
+         * from the probe, not from the download itself, so once the estimate reaches its 97% ceiling it knows nothing
+         * more: the real file can still be far from done. From then on the card must not show a countdown or a near-full
+         * percent; it says it is still downloading and for how long. */
+        var capped = phase === "download" && exact == null && total > 0 && est >= total * 0.97 - 1;
+        if (capped && !cappedAt) cappedAt = now; else if (!capped) cappedAt = 0;
         var bytes = phase !== "download" ? total : (exact != null ? exact * total : est);
         if (now - lastPush >= 1000) { lastPush = now; hist.push(stalled ? 0 : speed); if (hist.length > 90) hist.shift(); }
         var sp = stalled ? 0 : speed;
         return { bytes: bytes, total: total, pct: total ? Math.min(100, Math.round(bytes * 100 / total)) : 0, speed: sp,
-          eta: sp > 0 && total ? Math.max(0, (total - bytes) / sp) : null, est: exact == null,
+          eta: sp > 0 && total && !capped ? Math.max(0, (total - bytes) / sp) : null, est: exact == null, capped: capped, cappedFor: capped ? Math.max(0, now - cappedAt) : 0,
           phase: stalled ? "waiting" : phase, history: hist.slice(), samples: samples, err: err, elapsed: Math.max(0, now - t0), delta: !!delta, fileFrac: fileFrac };
       }
     };
@@ -218,6 +224,7 @@
   function fmtMB(b) { return (Math.round(b / 104857.6) / 10).toFixed(1); }
   function fmtSpeed(b) { return b >= 1048576 ? (Math.round(b / 104857.6) / 10).toFixed(1) + " MB/s" : Math.round(b / 1024) + " KB/s"; }
   function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmtDur(ms) { var s = Math.max(0, Math.round(ms / 1000)); return s < 60 ? s + " s" : Math.floor(s / 60) + " min" + (s % 60 >= 30 && s < 600 ? " " + (s % 60) + " s" : ""); }
   function fmtEta(s) { if (s == null) return "downloading"; if (s < 90) return "about " + Math.max(1, Math.round(s)) + " s left"; return "about " + Math.round(s / 60) + " min left"; }
 
   // install(pending, onProgress): downloads + applies. `immediate` (default true) reloads right
@@ -259,85 +266,37 @@
     }).then(null, function (e) { try { console.warn("[ota] delta plan failed:", e && e.message); } catch (x) {} return null; });
   }
 
-  // install(pending, onProgress): downloads + applies. `immediate` (default true) reloads right
-  // away via set() — the right choice for an explicit tap ("Update now" / "Download & install").
-  // The silent auto-update path (see maybeAutoApply below) passes immediate:false (next()), so an
-  // update queued in the background never yanks the screen out from under an open session.
-  function install(pending, onProgress, immediate) {
-    var p = plugin();
-    if (!p || !p.download || !pending || !pending.zipUrl) return Promise.resolve({ ok: false, error: "unavailable" });
-    var offDl = null, tick = null;
-    /* WHAT THE BAR CAN KNOW (owner, 2026-09-27: "progress didn't show 0 to 100 but restarted and
-     * updated"). Read from @capgo/capacitor-updater 8.5x: for a single-zip bundle iOS emits 0% when the
-     * request opens, then NOTHING while the bytes transfer, then 70% once the whole file has landed.
-     * (Android does report real zip percentages.) The delta path (planDelta) emits one event per finished
-     * file, mapped to 10..70 on iOS, so it gets a real bar. The zip path keeps the speed-probe estimate. */
-    var phase = "download", t0 = Date.now(), meter = null, stopProbe = null, plan = null, mode = "zip";
-    var ios = isIOS();
-    function mbOf(n) { return n ? (Math.round(n / 104857.6) / 10) + " MB" : ""; }
-    function say(pct) {
-      if (!onProgress) return;
-      var secs = Math.round((Date.now() - t0) / 1000), mb = mbOf(mode === "delta" ? plan.bytes : pending.zipSize);
-      var label = phase === "download" ? "Downloading update" + (mb ? " (" + mb + ")" : "") + "\u2026 " + secs + "s"
-        : phase === "install" ? "Installing\u2026"
-        : "Restarting to finish\u2026";
-      var info = null;
-      if (meter) { info = meter.read(Date.now(), phase); if (mode === "delta") { info.full = pending.zipSize || 0; info.files = plan.missingN; info.reused = plan.reused; info.allFiles = plan.files; } }
-      try { onProgress(pct, label, info); } catch (e) {}
-    }
-    function useZip() {
-      mode = "zip"; plan = null;
-      meter = onProgress ? makeMeter(pending.zipSize || 0, false) : null;
-      if (onProgress && meter && pending.zipSize) stopProbe = startProbe(pending.zipUrl, pending.zipSize, meter);
-    }
-    function cleanup() { try { if (stopProbe) stopProbe(); } catch (e) {} stopProbe = null; try { if (tick) clearInterval(tick); } catch (e) {} try { if (offDl && offDl.remove) offDl.remove(); } catch (e) {} }
-    function onEvent(ev) {
-      var pct = Math.round((ev && ev.percent) || 0);
-      if (mode === "delta") {
-        // iOS: 10..70 over ALL manifest files (reused ones count). Android: percent of files, 10..70 clamp, so 70 can
-        // arrive early and means nothing; there only the download() promise ends the phase.
-        var done = ios ? (pct - 10) / 60 : pct / 100;
-        if (meter && pct > 0) meter.files(Math.max(0, Math.min(1, done)));
-        if (meter && plan && pct > 0 && pct < 70 && plan.missingN > 0) meter.real(Math.max(0, done * plan.files - plan.reused) / plan.missingN);
-        if (ios && pct >= 70 && phase === "download") phase = "install";
-      } else {
-        if (meter && pct > 0 && pct < 70) meter.real(pct / 70);   // Android zip: real percentages; iOS zip: none until 70
-        if (pct >= 70 && phase === "download") { phase = "install"; try { if (stopProbe) { stopProbe(); stopProbe = null; } } catch (e) {} }   // the file is down; unzip + verify
-      }
-      say(pct);
-    }
+  /* ONE DOWNLOAD AT A TIME (owner's iPhone, 2026-12-17: the card sat at "97%, about 3 s left" for 30+ minutes on a
+   * 294.6 MB update). Automatic updates start a silent download on every open; a tap on "Download and install" (or on
+   * the banner) used to start a SECOND full download of the same bundle beside it, so two copies shared one connection
+   * and each could run into the updater's own per-try time limit (responseTimeout 900 s in capacitor.config.json) and
+   * start again from zero. Now a second request for the version already downloading joins the running download: it
+   * gets its own card and meter, and applies the bundle when that one download lands. */
+  var _job = null;
+  function startJob(p, pending) {
+    var job = { version: String(pending.version), pending: pending, mode: "zip", plan: null, attempt: 1, watchers: [] };
+    function tell() { job.watchers.slice().forEach(function (w) { try { w(); } catch (e) {} }); }
     // One automatic retry on a transport-class download failure. The plugin verifies the
     // sha256 NATIVELY after fetching, so a connection that drops mid-file surfaces as
     // "Checksum failed", not as a network error — retrying network-only would miss the most
     // common ward-connection failure. The GET is idempotent with the checksum verified on
     // every attempt, so one retry is safe; storage and auth failures still fail fast.
+    // The retry starts from zero (the updater keys its partial file by a new random bundle id each try), so the card
+    // says it is a second try rather than letting the estimate sit near 100%.
     function tryDownload(retriesLeft) {
       var args = { url: pending.zipUrl, version: String(pending.version) };
-      if (mode === "delta") args.manifest = plan.manifest; else args.checksum = pending.zipHash || undefined;
+      if (job.mode === "delta") args.manifest = job.plan.manifest; else args.checksum = pending.zipHash || undefined;
       return p.download(args).then(null, function (e) {
         var code = otaCode(e, "download-failed");
         if (retriesLeft > 0 && (code === "network" || code === "checksum")) {
           // The fast host (stewardmd.pages.dev) may be blocked on some hospital networks: retry on the app's own API host.
           if (API_BASE) pending.zipUrl = String(pending.zipUrl).replace(/^https:\/\/[^/]+\.pages\.dev(?=\/api\/ota\/)/, API_BASE);
+          job.attempt++; tell();
           return tryDownload(retriesLeft - 1);
         }
         throw e;
       });
     }
-    function download() {
-      // The plugin already retries each file inside a delta download, so a delta failure goes straight to the zip fallback
-      // (a second delta attempt here doubled the wait before the fallback even started).
-      return tryDownload(mode === "delta" ? 0 : 1).then(null, function (e) {
-        if (mode !== "delta") throw e;
-        // The delta path failed (a file 404, a hash mismatch, a dropped link). The zip is the proven path: use it.
-        try { console.warn("[ota] delta download failed, falling back to the zip:", e && e.message); } catch (x) {}
-        phase = "download"; t0 = Date.now(); useZip(); say(0);
-        return tryDownload(1);
-      });
-    }
-    try {
-      if (onProgress && p.addListener) p.addListener("download", onEvent).then(function (h) { offDl = h; });
-    } catch (e) {}
     /* SINGLE DOWNLOAD BY DEFAULT (owner, 2026-11-14: "update download takes hours to start ... 235 MB from R2
      * takes 5 s on my network, here 10 min"). The delta path is slow on THIS app before a byte moves:
      * getMissingBundleFiles sha256-hashes every installed file (about 11,900 files, 574 MB) serially at utility
@@ -346,14 +305,98 @@
      * full link speed from the edge-cached R2 object, then one unzip. Delta stays available for testing with
      * localStorage smd_ota_delta = "1". */
     var wantDelta = false; try { wantDelta = localStorage.getItem("smd_ota_delta") === "1"; } catch (e) {}
-    return (wantDelta ? planDelta(p, pending) : Promise.resolve(null)).then(function (pl) {
-      if (pl && pl.missingN < pl.files) {   // some files reusable: the delta path is a real saving
-        plan = pl; mode = "delta";
-        meter = onProgress ? makeMeter(plan.bytes, true) : null;
-        if (meter) meter.real(0.0001);   // exact mode from the first frame: a real 0%, not the estimate's "measuring"
-      } else useZip();
+    job.ready = (wantDelta ? planDelta(p, pending) : Promise.resolve(null)).then(function (pl) {
+      if (pl && pl.missingN < pl.files) { job.plan = pl; job.mode = "delta"; }   // some files reusable: the delta path is a real saving
+    });
+    job.promise = job.ready.then(function () {
+      // The plugin already retries each file inside a delta download, so a delta failure goes straight to the zip fallback
+      // (a second delta attempt here doubled the wait before the fallback even started).
+      return tryDownload(job.mode === "delta" ? 0 : 1).then(null, function (e) {
+        if (job.mode !== "delta") throw e;
+        // The delta path failed (a file 404, a hash mismatch, a dropped link). The zip is the proven path: use it.
+        try { console.warn("[ota] delta download failed, falling back to the zip:", e && e.message); } catch (x) {}
+        job.mode = "zip"; job.plan = null; job.attempt = 1; tell();
+        return tryDownload(1);
+      });
+    });
+    var clear = function () { if (_job === job) _job = null; };
+    job.promise.then(clear, clear);
+    return job;
+  }
+
+  // install(pending, onProgress): downloads + applies. `immediate` (default true) reloads right
+  // away via set() — the right choice for an explicit tap ("Update now" / "Download & install").
+  // The silent auto-update path (see maybeAutoApply below) passes immediate:false (next()), so an
+  // update queued in the background never yanks the screen out from under an open session.
+  function install(pending, onProgress, immediate) {
+    var p = plugin();
+    if (!p || !p.download || !pending || !pending.zipUrl) return Promise.resolve({ ok: false, error: "unavailable" });
+    var job = _job && _job.version === String(pending.version) ? _job : (_job = startJob(p, pending));
+    var offDl = null, tick = null;
+    /* WHAT THE BAR CAN KNOW (owner, 2026-09-27: "progress didn't show 0 to 100 but restarted and
+     * updated"). Read from @capgo/capacitor-updater 8.5x: for a single-zip bundle iOS emits 0% when the
+     * request opens, then NOTHING while the bytes transfer, then 70% once the whole file has landed.
+     * (Android does report real zip percentages.) The delta path (planDelta) emits one event per finished
+     * file, mapped to 10..70 on iOS, so it gets a real bar. The zip path keeps the speed-probe estimate. */
+    var phase = "download", t0 = Date.now(), meter = null, stopProbe = null, mode = null, attempt = job.attempt;
+    var ios = isIOS();
+    function mbOf(n) { return n ? (Math.round(n / 104857.6) / 10) + " MB" : ""; }
+    function say(pct) {
+      if (!onProgress) return;
+      var secs = Math.round((Date.now() - t0) / 1000), mb = mbOf(mode === "delta" ? job.plan.bytes : job.pending.zipSize);
+      var label = phase === "download" ? "Downloading update" + (mb ? " (" + mb + ")" : "") + "\u2026 " + secs + "s"
+        : phase === "install" ? "Installing\u2026"
+        : "Restarting to finish\u2026";
+      var info = null;
+      if (meter) {
+        info = meter.read(Date.now(), phase); info.attempt = job.attempt;
+        if (mode === "delta") { info.full = job.pending.zipSize || 0; info.files = job.plan.missingN; info.reused = job.plan.reused; info.allFiles = job.plan.files; }
+      }
+      try { onProgress(pct, label, info); } catch (e) {}
+    }
+    // (Re)build this caller's meter for the job's current mode: at the start, after the delta-to-zip fallback, and when
+    // a second try starts over from zero.
+    function setMeter() {
+      try { if (stopProbe) stopProbe(); } catch (e) {} stopProbe = null;
+      mode = job.mode; attempt = job.attempt; phase = "download"; t0 = Date.now();
+      if (!onProgress) { meter = null; return; }
+      if (mode === "delta") {
+        meter = makeMeter(job.plan.bytes, true);
+        meter.real(0.0001);   // exact mode from the first frame: a real 0%, not the estimate's "measuring"
+      } else {
+        meter = makeMeter(job.pending.zipSize || 0, false);
+        if (job.pending.zipSize) stopProbe = startProbe(job.pending.zipUrl, job.pending.zipSize, meter);
+      }
+    }
+    function watch() { if (job.mode !== mode || job.attempt !== attempt) { setMeter(); say(0); } }
+    function cleanup() {
+      try { if (stopProbe) stopProbe(); } catch (e) {} stopProbe = null; try { if (tick) clearInterval(tick); } catch (e) {} try { if (offDl && offDl.remove) offDl.remove(); } catch (e) {}
+      var i = job.watchers.indexOf(watch); if (i >= 0) job.watchers.splice(i, 1);
+    }
+    function onEvent(ev) {
+      if (!mode) return;
+      var pct = Math.round((ev && ev.percent) || 0);
+      if (mode === "delta") {
+        // iOS: 10..70 over ALL manifest files (reused ones count). Android: percent of files, 10..70 clamp, so 70 can
+        // arrive early and means nothing; there only the download() promise ends the phase.
+        var done = ios ? (pct - 10) / 60 : pct / 100;
+        if (meter && pct > 0) meter.files(Math.max(0, Math.min(1, done)));
+        if (meter && job.plan && pct > 0 && pct < 70 && job.plan.missingN > 0) meter.real(Math.max(0, done * job.plan.files - job.plan.reused) / job.plan.missingN);
+        if (ios && pct >= 70 && phase === "download") phase = "install";
+      } else {
+        if (meter && pct > 0 && pct < 70) meter.real(pct / 70);   // Android zip: real percentages; iOS zip: none until 70
+        if (pct >= 70 && phase === "download") { phase = "install"; try { if (stopProbe) { stopProbe(); stopProbe = null; } } catch (e) {} }   // the file is down; unzip + verify
+      }
+      say(pct);
+    }
+    try {
+      if (onProgress && p.addListener) p.addListener("download", onEvent).then(function (h) { offDl = h; });
+    } catch (e) {}
+    if (onProgress) { job.watchers.push(watch); say(0); }   // a card straight away; it stays "measuring" until the plan is known
+    return job.ready.then(function () {
+      setMeter();
       if (onProgress) { say(0); tick = setInterval(function () { if (phase === "download") say(0); }, 1000); }
-      return download();
+      return job.promise;
     }).then(function (bundle) {
         phase = "restart"; say(100);
         cleanup();
@@ -369,7 +412,7 @@
           var applied = (immediate === false) ? p.next({ id: bundle.id }) : p.set({ id: bundle.id });
           return applied.then(function () {
             setMyVersion(pending.version);
-            return { ok: true, immediate: immediate !== false, delta: mode === "delta" };
+            return { ok: true, immediate: immediate !== false, delta: job.mode === "delta" };
           }, function (e) { return { ok: false, error: otaCode(e, "apply-failed") }; });
         });
       }, function (e) {
@@ -398,6 +441,9 @@
       ".otp-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font:600 12.5px/1.3 inherit;font-variant-numeric:tabular-nums}.otp-mb{white-space:nowrap}.otp-row span:last-child{color:var(--otp-mut);text-align:right}" +
       ".otp-spark{display:block;width:100%;height:46px;margin-top:10px}.otp-spark polyline{fill:none;stroke:var(--otp-acc);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}" +
       ".otp-spark path{fill:var(--otp-bg);stroke:none}.otp-spark text{font:600 9px inherit;fill:var(--otp-mut)}" +
+      ".otp-msg{margin:8px 0 0;font:500 13px/1.4 inherit}" +
+      ".otp-retry{margin-top:12px;min-height:40px;padding:0 18px;border:0;border-radius:10px;background:var(--otp-acc);color:#fff;font:650 14px inherit;cursor:pointer}" +
+      "body.dark .otp-retry,body.v3-dark .otp-retry{color:#06201c}.otp-retry:disabled{opacity:.6}" +
       ".otp-note{margin:8px 0 0;font:500 11.5px/1.4 inherit;color:var(--otp-mut)}" +
       ".otp.compact{margin:6px 0 0;padding:0;background:none;border:0}.otp.compact .otp-bar{height:6px;margin:6px 0 4px;background:rgba(255,255,255,.25)}.otp.compact .otp-bar i{background:#fff}" +
       ".otp.compact .otp-row{font-size:11.5px}.otp.compact .otp-row span:last-child{color:rgba(255,255,255,.85)}" +
@@ -438,6 +484,12 @@
         if (info.phase === "install") { ph.textContent = "Installing"; q(".otp-mb").textContent = fmtMB(info.total) + " MB downloaded"; q(".otp-sp").textContent = "verifying and unpacking"; }
         else if (info.phase === "restart") { ph.textContent = "Restarting"; q(".otp-mb").textContent = "Update ready"; q(".otp-sp").textContent = "reopening the app"; }
         else if (info.phase === "waiting") { ph.textContent = "Waiting for the network"; q(".otp-mb").textContent = (info.est ? "about " : "") + fmtMB(info.bytes) + " of " + fmtMB(info.total) + " MB"; q(".otp-sp").textContent = "no data coming through"; }
+        else if (info.capped && info.phase === "download") {
+          // The estimate has reached its ceiling: no countdown, no near-full percent. Say what is known: the size, that
+          // it is still coming, which try this is, and how long it has run.
+          ph.textContent = "Still downloading"; q(".otp-mb").textContent = fmtMB(info.total) + " MB update";
+          q(".otp-sp").textContent = (info.attempt > 1 ? "second try · " : "") + fmtDur(info.elapsed) + " so far";
+        }
         else if (noSample) {
           // No speed measurement has come back yet. Never a bare 0% with "measuring": the update IS downloading
           // (natively); we just cannot see how far. The bar moves on its own, and after 4 s the card shows how
@@ -446,7 +498,7 @@
           q(".otp-sp").textContent = info.elapsed > 4000 ? "speed not available · " + Math.round(info.elapsed / 1000) + " s elapsed" + (info.err ? " (" + info.err + ")" : "") : "measuring your connection…";
         }
         else {
-          ph.textContent = info.delta ? "Downloading changes" : "Downloading update"; q(".otp-mb").textContent = (info.est ? "about " : "") + fmtMB(info.bytes) + " of " + fmtMB(info.total) + " MB"; q(".otp-sp").textContent = (info.speed ? fmtSpeed(info.speed) + " · " : "") + fmtEta(info.eta);
+          ph.textContent = info.delta ? "Downloading changes" : info.attempt > 1 ? "Downloading again" : "Downloading update"; q(".otp-mb").textContent = (info.est ? "about " : "") + fmtMB(info.bytes) + " of " + fmtMB(info.total) + " MB"; q(".otp-sp").textContent = (info.speed ? fmtSpeed(info.speed) + " · " : "") + fmtEta(info.eta);
           if (preDelta) {
             var all = info.allFiles || 0, doneN = ff != null ? Math.min(all, Math.round(ff * all)) : 0;
             q(".otp-sp").textContent = doneN > 0 ? "reusing " + fmtInt(doneN) + " of " + fmtInt(all) + " files on this device" : "starting · " + Math.round(info.elapsed / 1000) + " s";
@@ -457,19 +509,29 @@
           // Fell back to the whole zip: the "only what changed" note is no longer true, so put the original note back.
           else if (nt && !info.delta && nt.getAttribute("data-d")) { nt.textContent = nt.getAttribute("data-o") || ""; nt.removeAttribute("data-d"); nt.removeAttribute("data-o"); }
         }
-        q(".otp-pc").textContent = noSample ? "" : shown + "%";
-        if (el.__pct) el.__pct(noSample ? null : shown);
+        var unknown = noSample || !!(info.capped && info.phase === "download");
+        q(".otp-pc").textContent = unknown ? "" : shown + "%";
+        if (el.__pct) el.__pct(unknown ? null : shown);
         bar.classList.toggle("wait", info.phase === "waiting");
-        bar.classList.toggle("ind", !!(noSample || preDelta));
-        bar.classList.toggle("live", info.phase === "download" && !noSample && !preDelta);
-        bar.firstChild.style.width = noSample || preDelta ? "40%" : shown + "%";
+        bar.classList.toggle("ind", !!(unknown || preDelta));
+        bar.classList.toggle("live", info.phase === "download" && !unknown && !preDelta);
+        bar.firstChild.style.width = unknown || preDelta ? "40%" : shown + "%";
         if (preDelta) bar.setAttribute("aria-valuetext", "Preparing the update");
-        if (noSample) { try { bar.removeAttribute("aria-valuenow"); } catch (e) {} bar.setAttribute("aria-valuetext", "Downloading update, speed not available"); } else { bar.setAttribute("aria-valuenow", String(shown)); bar.setAttribute("aria-valuetext", info.phase === "download" && info.est ? "about " + shown + " percent, estimated" : shown + " percent"); }
+        if (unknown) { try { bar.removeAttribute("aria-valuenow"); } catch (e) {} bar.setAttribute("aria-valuetext", noSample ? "Downloading update, speed not available" : "Still downloading, " + fmtDur(info.elapsed) + " so far"); } else { bar.setAttribute("aria-valuenow", String(shown)); bar.setAttribute("aria-valuetext", info.phase === "download" && info.est ? "about " + shown + " percent, estimated" : shown + " percent"); }
         if (!compact) { var g = q(".otp-gr"); if (g) g.innerHTML = sparkSvg(info.history || []); }
         var now = Date.now(); if (now - lastAnn > 15000) { lastAnn = now; try { el.firstChild.setAttribute("aria-live", "polite"); setTimeout(function () { try { el.firstChild.setAttribute("aria-live", "off"); } catch (e) {} }, 1200); } catch (e) {} }
       },
       done: function () { var b = q(".otp-bar"); if (b) { try { b.classList.toggle("ind", false); } catch (e) {} b.firstChild.style.width = "100%"; b.setAttribute("aria-valuenow", "100"); b.setAttribute("aria-valuetext", "100 percent"); } var p = q(".otp-pc"); if (p) p.textContent = "100%"; },
-      fail: function () { el.hidden = true; el.innerHTML = ""; }
+      /* fail() hides the card (the banner's compact meter). fail(message, retry) keeps it and turns it into a plain error
+       * with a Try again button, so a failed download never looks like a frozen one. */
+      fail: function (msg, retry) {
+        if (!msg || compact) { el.hidden = true; el.innerHTML = ""; return; }
+        el.hidden = false;
+        el.innerHTML = '<div class="otp otp-err" role="alert"><div class="otp-top"><b class="otp-ph">Download didn\u2019t finish</b></div>' +
+          '<p class="otp-msg"></p>' + (retry ? '<button type="button" class="otp-retry">Try again</button>' : "") + "</div>";
+        q(".otp-msg").textContent = msg;
+        var b = q(".otp-retry"); if (b) b.addEventListener("click", function () { b.disabled = true; try { retry(); } catch (e) {} });
+      }
     };
   }
 
