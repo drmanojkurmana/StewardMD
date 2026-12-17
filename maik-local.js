@@ -237,9 +237,28 @@
     var w = line.replace(LIST_LINE, "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
     return w.length >= 5 ? w.slice(0, 5).join(" ") : "";
   }
+  /* RUNAWAY INSIDE ONE LINE (2026-12-17: atropine "2 mg, then 4 mg, then 6 mg ..." up to billions). Returns where it starts, or -1.
+   * Twelve doses in a row: the longest real list, warfarin tablet strengths, has nine. */
+  var LADDER = /(?:\d[\d,.]*\s*(?:mg|mcg|\u00b5g|g|ml|units?|iu|mmol|meq)\b[^\d\n]{0,14}){12}/i;
+  function runawayAt(line) {
+    var m = LADDER.exec(line);
+    if (m) return m.index;
+    m = /([^\n|]{6,60}?)\1{4}/.exec(line);
+    return m && /[a-z]{3}/i.test(m[1]) ? m.index : -1;
+  }
+  function cutRunaway(line) {
+    var at = runawayAt(line);
+    if (at < 0) return line;
+    var keep = line.slice(0, at), open = keep.lastIndexOf("(");
+    if (open > keep.lastIndexOf(")")) keep = keep.slice(0, open);
+    keep = keep.replace(/[\s,;:(\u2013\u2014-]+$/, "");
+    return keep.replace(/[^a-z]+/gi, " ").trim().split(" ").length >= 5 ? keep + "." : "";
+  }
   function collapseRepeats(text, max) {
     var lines = String(text).split("\n"), seen = {}, out = [], dropped = false;
     for (var i = 0; i < lines.length; i++) {
+      var safe = cutRunaway(lines[i]);
+      if (safe !== lines[i]) { dropped = true; if (!safe) continue; lines[i] = safe; }
       var k = repeatKey(lines[i]);
       if (k) { seen[k] = (seen[k] || 0) + 1; if (seen[k] > max) { dropped = true; continue; } }
       out.push(lines[i]);
@@ -251,6 +270,7 @@
    *  similar bullet is only dropped by collapseRepeats, never cut off here. */
   function isLooping(streamed) {
     var s = String(streamed), cut = s.lastIndexOf("\n");
+    if (runawayAt(s.slice(cut + 1).slice(-700)) >= 0) return true;
     if (cut < 0) return false;
     var lines = s.slice(0, cut).split("\n"), seen = {};
     for (var i = 0; i < lines.length; i++) {
@@ -1237,7 +1257,23 @@
     if (idx > t.length * 0.6) return { text: t.slice(0, idx + 1), truncated: true };
     return { text: t + "\u2026", truncated: true };
   }
-  function cleanPassage(s) { return String(s || "").replace(/[■□▪▫●○◆◇◼◻•·]+/g, " ").replace(/\s+/g, " ").trim(); }
+  /* Encyclopedia treatment rows are stored as {"line":"first-line","what":"...","source":"..."}. The labels used up the 700 characters and the cut
+   * landed mid-dose ("escalating doses ("), which the model then finished from imagination (2026-12-17). */
+  function plainRows(s) {
+    if (s.indexOf('"what"') < 0) return s;
+    return s.replace(/\{?\s*"line"\s*:\s*"([^"]*)"\s*,\s*"what"\s*:\s*"/g, "$1: ")
+      .replace(/"\s*,\s*"source"\s*:\s*"((?:[^"\\]|\\.)*)"[^{}]*\}?/g, " [$1]. ").replace(/"\s*,\s*"source"[^{}]*$/, ".").replace(/\\"/g, '"').replace(/\.\s*\[/g, " [");
+  }
+  /** At most n characters, ending at a finished statement: never inside a dose or an open bracket. */
+  function cutAt(s, n) {
+    if (s.length <= n) return s;
+    var t = s.slice(0, n), re = /[.;](?=\s+\S)/g, m, end = 0;
+    while ((m = re.exec(t))) { var h = t.slice(0, m.index); if (h.split(/[([]/).length <= h.split(/[)\]]/).length && !/\b(?:e\.g|i\.e|vs|approx|no|st|dr)$/i.test(h)) end = m.index + 1; }
+    return end > n * 0.4 ? t.slice(0, end) : t.replace(/\s+\S*$/, "").replace(/\s*[([][^()[\]]*(?:[([][^()[\]]*)?$/, "");
+  }
+  /* What the model reads: source names such as "[CMDT 2025 (64th ed.)]" stay on the passage for the Reference row, they only use up room here. */
+  function promptText(s, n) { return cutAt(String(s).replace(/(?:\s*\[[^[\]]*[A-Za-z][^[\]]*\b(?:19|20)\d\d\b[^[\]]*\])+/g, ""), n); }
+  function cleanPassage(s) { return plainRows(String(s || "")).replace(/[■□▪▫●○◆◇◼◻•·]+/g, " ").replace(/\s+/g, " ").trim(); }
   function anchorsFor(bk, RAG, question) {
     // No tokenizer available (an older RAG build or a test stub) means no anchoring, never a
     // thrown error that would silently turn every answer ungrounded.
@@ -1625,7 +1661,7 @@
       var evidenceText = passages.map(function (p, n) {
         var head = String(p.heading || "").trim(), headPart = head ? " (" + head.slice(0, 90) + ")" : "";
         // 700 chars INCLUDING the heading: the cap is a prefill budget, not a text length.
-        return "[" + (n + 1) + "]" + headPart + " " + p.text.slice(0, Math.max(400, 700 - headPart.length - 1));
+        return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, Math.max(400, 700 - headPart.length - 1));
       }).join("\n\n");
       return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion, topk: TK };
       });
@@ -1948,7 +1984,7 @@
   function evidenceOf(passages) {
     return passages.map(function (p, n) {
       var head = String(p.heading || "").trim(), headPart = head ? " (" + head.slice(0, 90) + ")" : "";
-      return "[" + (n + 1) + "]" + headPart + " " + p.text.slice(0, Math.max(400, PASSAGE_CHARS - headPart.length - 1));
+      return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, Math.max(400, PASSAGE_CHARS - headPart.length - 1));
     }).join("\n\n");
   }
   function withCurated(g, pkg, packId, protos, drugPs, refPs) {
@@ -4288,7 +4324,7 @@
   }
 
   var API = {
-    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
+    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
     estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,

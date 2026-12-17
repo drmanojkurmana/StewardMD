@@ -59,3 +59,23 @@ test("only Clinical Kompact gets the layout request, a single-fact question stay
   M.noteHeat({ thermalEnd: "serious" });
   assert.match(M.outlineFor("Scrub typhus", "k", {}), /4 to 6 short/);
 });
+
+test("a runaway dose list is stopped and never shown (atropine, 2026-12-17)", () => {
+  let l = "- **Atropine** \u2014 if no response after 5 minutes, repeat with rapidly escalating doses (e.g. 2 mg IV"; for (let i = 2; i < 40; i++) l += ", then " + i * 2 + " mg";
+  assert.equal(M.isLooping("## Immediate steps\n" + l), true);
+  const out = M.stripReasoning("## Immediate steps\n- **Airway** \u2014 secure it early.\n" + l);
+  assert.match(out, /escalating doses\.$/); assert.doesNotMatch(out, /then|mg/);
+  assert.equal(M.isLooping("- give it slowly over " + "ten minutes and then ".repeat(8)), true);
+  for (const ok of ["- Warfarin tablets: 1 mg, 2 mg, 2.5 mg, 3 mg, 4 mg, 5 mg, 6 mg, 7.5 mg, 10 mg.", "|" + "---|".repeat(12), "| Drug | 5 mg | 10 mg |", "- 1 g IV, then 500 mg at 12, 24 and 48 hours."]) {
+    assert.equal(M.isLooping(ok), false, ok); assert.equal(M.cutRunaway(ok), ok);
+  }
+});
+
+test("treatment pages reach the model as plain text and never end inside a dose", () => {
+  const row = (l, w) => `{"line":"${l}","what":"${w}","source":"CMDT 2025 (64th ed.)","gold":true}`;
+  const t = M.cleanPassage([row("supportive", "Wash the skin (e.g., soap and water)."), row("first-line", "Atropine 2 mg IV; if no response, repeat with escalating doses (e.g., doubling the dose each time)."), row("second-line", "Pralidoxime 1\u20132 g IV over 30 min")].join(" "));
+  assert.doesNotMatch(t, /"|\{|gold/); assert.match(t, /first-line: Atropine 2 mg IV; if no response/); assert.match(t, /CMDT 2025/); assert.match(t, /second-line: Pralidoxime 1\u20132 g IV/);
+  for (let n = 60; n < t.length; n++) { const c = M.cutAt(t, n); assert.ok(c.length <= n); assert.equal(c.split("(").length, c.split(")").length, c); assert.doesNotMatch(c, /e\.g\.?$/, c); assert.equal(c.split("[").length, c.split("]").length, c); }
+  assert.doesNotMatch(M.promptText(t, 900), /CMDT/); assert.match(M.promptText("Give 2 mg [1]. Range [10-20 in 2024 units]", 99), /Give 2 mg \[1\]/);
+  assert.equal(M.cleanPassage("Give 1 g of drug."), "Give 1 g of drug.");
+});
