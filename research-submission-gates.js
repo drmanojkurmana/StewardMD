@@ -439,6 +439,17 @@
           iecLetterName: o.iecLetterName || man.iecLetterName,
           consentFileName: o.consentFileName || man.consentFileName
         }));
+        var iecMetaObj = o.iecLetterMeta || man.iecLetterMeta;
+        if (iecMetaObj) {
+          issues = issues.concat(validateUploadedDocument(iecMetaObj, "iec", {
+            iecNumber: acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || "",
+            iecWaiver: !!o.iecWaiver
+          }));
+        }
+        var conMetaObj = o.consentFileMeta || man.consentFileMeta;
+        if (conMetaObj) {
+          issues = issues.concat(validateUploadedDocument(conMetaObj, "consent", {}));
+        }
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
         }
@@ -540,6 +551,118 @@
           field: ak,
           message: "AUROC (" + ak + " = " + statsObj[ak] + ") indicates perfect separation or data leakage and is blocked for submission."
         });
+      }
+    }
+    return issues;
+  }
+
+  function inspectPdfBytes(bytesOrStr, fileName) {
+    var raw = "";
+    var len = 0;
+    if (typeof bytesOrStr === "string") {
+      raw = bytesOrStr;
+      len = raw.length;
+    } else if (bytesOrStr && typeof bytesOrStr.byteLength === "number") {
+      var u8 = bytesOrStr instanceof Uint8Array ? bytesOrStr : new Uint8Array(bytesOrStr);
+      len = u8.length;
+      var parts = [];
+      for (var bi = 0; bi < u8.length; bi++) {
+        parts.push(String.fromCharCode(u8[bi]));
+      }
+      raw = parts.join("");
+    } else if (Array.isArray(bytesOrStr)) {
+      len = bytesOrStr.length;
+      var arrParts = [];
+      for (var ai = 0; ai < bytesOrStr.length; ai++) arrParts.push(String.fromCharCode(bytesOrStr[ai] & 0xFF));
+      raw = arrParts.join("");
+    }
+    var hasHeader = raw.indexOf("%PDF-") === 0 || /%PDF-1\.\d/.test(raw.slice(0, 32));
+    var hasPageObj = /\/Type\s*\/Page\b/.test(raw);
+    var textChunks = [];
+    var litRx = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")/g;
+    var lm;
+    while ((lm = litRx.exec(raw)) !== null) {
+      var clean = lm[1].replace(/\\([()\\])/g, "$1").replace(/\\[0-7]{3}/g, " ").replace(/[^\x20-\x7E]/g, " ").replace(/\s+/g, " ").trim();
+      if (clean) textChunks.push(clean);
+    }
+    if (!textChunks.length) {
+      var fallbackRx = /\/F\d+[^]*?\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+      while ((lm = fallbackRx.exec(raw)) !== null) {
+        var c2 = lm[1].replace(/\\([()\\])/g, "$1").replace(/[^\x20-\x7E]/g, " ").replace(/\s+/g, " ").trim();
+        if (c2) textChunks.push(c2);
+      }
+    }
+    return {
+      fileName: String(fileName || ""),
+      bytesLen: len,
+      hasPdfHeader: hasHeader,
+      hasPageObj: hasPageObj,
+      extractedText: textChunks.join(" ").trim()
+    };
+  }
+
+  function validateUploadedDocument(docMeta, expectedKind, intakeContext) {
+    var issues = [];
+    if (!docMeta || typeof docMeta !== "object") return issues;
+    var fname = String(docMeta.fileName || "uploaded-file.pdf");
+    var isPdf = /\.pdf$/i.test(fname) || !!docMeta.hasPdfHeader;
+    var bytesLen = Number(docMeta.bytesLen || 0);
+    var txt = String(docMeta.extractedText || "").trim();
+    var ctx = intakeContext || {};
+
+    if (isPdf) {
+      if (bytesLen < 400 || !docMeta.hasPdfHeader || !docMeta.hasPageObj || txt.length < 40) {
+        issues.push({
+          severity: "P0",
+          code: "blank_uploaded_pdf",
+          fileName: fname,
+          message: "Uploaded " + (expectedKind || "supporting") + " PDF ('" + fname + "') appears blank, corrupted, or lacks extractable page text."
+        });
+        return issues;
+      }
+    } else if (bytesLen < 400) {
+      issues.push({
+        severity: "P0",
+        code: "blank_uploaded_pdf",
+        fileName: fname,
+        message: "Uploaded " + (expectedKind || "supporting") + " file ('" + fname + "') is too small to be a valid document."
+      });
+      return issues;
+    }
+
+    if (txt.length >= 40) {
+      if (expectedKind === "iec") {
+        if (!/(?:ethics|iec|irb|institutional|approval|clearance|committee|waiver|exempt)/i.test(txt)) {
+          issues.push({
+            severity: "P0",
+            code: "wrong_type_uploaded_pdf",
+            fileName: fname,
+            message: "Uploaded IEC file ('" + fname + "') does not contain Ethics Committee / IRB approval terminology."
+          });
+          return issues;
+        }
+        var iecRefRaw = String(ctx.iecNumber || "").trim();
+        var firstTok = iecRefRaw ? iecRefRaw.split(/\s+/)[0] : "";
+        if (!ctx.iecWaiver && firstTok && /[\/\-]/.test(firstTok) && firstTok.length >= 5) {
+          if (txt.toLowerCase().indexOf(firstTok.toLowerCase()) < 0) {
+            issues.push({
+              severity: "P0",
+              code: "iec_document_mismatch",
+              fileName: fname,
+              expected: firstTok,
+              message: "Uploaded IEC PDF ('" + fname + "') does not contain entered IEC reference '" + firstTok + "'."
+            });
+          }
+        }
+      } else if (expectedKind === "consent") {
+        if (!/(?:consent|participant|patient|voluntary|signed|confidential)/i.test(txt)) {
+          issues.push({
+            severity: "P0",
+            code: "wrong_type_uploaded_pdf",
+            fileName: fname,
+            message: "Uploaded Consent file ('" + fname + "') does not contain signed patient/participant consent terminology."
+          });
+        }
       }
     }
     return issues;
@@ -671,6 +794,8 @@
     checkTypographyLint: checkTypographyLint,
     checkStatisticalSanity: checkStatisticalSanity,
     checkDummyAttachments: checkDummyAttachments,
+    inspectPdfBytes: inspectPdfBytes,
+    validateUploadedDocument: validateUploadedDocument,
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     evaluateManuscript: evaluateManuscript
   };

@@ -232,3 +232,50 @@ test("v9 demographics, column tracking, log-rank p-value & estimands recompute f
   assert.equal(rCc.stats.caseAgeMean, "54.3");
   assert.equal(rCc.stats.caseMalePct, "75.0%");
 });
+
+test("v11 deep binding: computeCase binds all 8 serial rows & computeSr exposes HKSJ, 95% PI, and trials", () => {
+  const gCaseCsv = [
+    "day,date,alt,ast,alp,tbili,inr,uln_alt,uln_alp",
+    "0,2026-06-02,26,22,82,0.8,1.0,40,120",
+    "19,2026-06-21,920,740,152,6.8,1.4,40,120",
+    "23,2026-06-25,650,510,140,5.0,1.2,40,120",
+    "27,2026-06-29,430,305,126,3.2,1.1,40,120",
+    "31,2026-07-03,240,165,112,2.1,1.0,40,120",
+    "36,2026-07-08,108,78,96,1.4,1.0,40,120",
+    "42,2026-07-14,36,32,84,0.9,1.0,40,120",
+    "90,2026-08-31,25,21,78,0.7,1.0,40,120"
+  ].join("\n");
+  const rCase = ds.computeFromDataset("case report", gCaseCsv);
+  assert.equal(rCase.stats.baseDay, "0");
+  assert.equal(rCase.stats.baseDate, "2026-06-02");
+  assert.equal(rCase.stats.peakDay, "19");
+  assert.equal(rCase.stats.peakAlt, "920");
+  assert.equal(rCase.stats.check1Day, "23");
+  assert.equal(rCase.stats.check2Day, "27");
+  assert.equal(rCase.stats.check2Alt, "430");
+  assert.equal(rCase.stats.check3Day, "31");
+  assert.equal(rCase.stats.check4Day, "36");
+  assert.equal(rCase.stats.day42Day, "42");
+  assert.equal(rCase.stats.day42Alt, "36");
+  assert.equal(rCase.stats.recDay, "90");
+  assert.equal(rCase.stats.recAlt, "25");
+  assert.equal(rCase.stats.rucamDom2, "+2");
+  assert.match(rCase.stats.serialDatesList, /2026-06-25.*2026-07-14/);
+
+  const gSrCsv = [
+    "study,events1,n1,events2,n2",
+    "Aronson 1948,4,123,11,139",
+    "Ferguson & Simes 1949,6,306,29,303",
+    "Rosenthal Chicago 1961,17,1716,65,1665",
+    "Hart & Sutherland 1977,62,13598,248,12867",
+    "Madras 1980,505,88391,499,88391"
+  ].join("\n");
+  const rSr = ds.computeFromDataset("systematic review", gSrCsv);
+  assert.equal(rSr.stats.kTrials, 5);
+  assert.equal(rSr.stats.totalParticipants, 207499);
+  assert.equal(rSr.stats.pooledRr, "0.35");
+  assert.ok(Number(rSr.stats.hksjCiHi) > Number(rSr.stats.ciHi));
+  assert.ok(Number(rSr.stats.piHi) > Number(rSr.stats.hksjCiHi));
+  assert.equal(rSr.stats.trials.length, 5);
+  assert.ok(rSr.stats.ctrlRiskPer1000 > 0);
+});

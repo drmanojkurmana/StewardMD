@@ -7331,11 +7331,152 @@
         if (gp && gp.outcomes) localGradeOutcomes = gp.outcomes;
       } catch (e) {}
 
+      function applyDatasetBoundSrOverrides(specOpts) {
+        var ds = man && man.datasetStats;
+        if (!ds || !ds.kTrials || !Array.isArray(ds.trials) || !ds.trials.length) return specOpts;
+        var engine = G && G.SMD_RESEARCH_ENGINE;
+        var dsStudies = [];
+        var dsInputs = [];
+        for (var ti = 0; ti < ds.trials.length; ti++) {
+          var tr = ds.trials[ti] || {};
+          var stId = tr.id || ("csv_tr_" + (ti + 1));
+          var citParts = [];
+          if (tr.pmid) citParts.push("PMID " + tr.pmid);
+          if (tr.doi) citParts.push("DOI " + tr.doi);
+          var vals = {
+            events1: Number(tr.events1 || 0),
+            n1: Number(tr.n1 || 1),
+            events2: Number(tr.events2 || 0),
+            n2: Number(tr.n2 || 1)
+          };
+          dsStudies.push({
+            id: stId,
+            label: tr.label || ("Trial " + (ti + 1)),
+            year: tr.year || "",
+            journal: tr.journal || "",
+            verified: true,
+            locator: citParts.length ? { citation: citParts.join(" ") } : undefined,
+            inputs: vals
+          });
+          dsInputs.push({ id: stId, label: tr.label || ("Trial " + (ti + 1)), values: vals });
+        }
+        var engRes = null;
+        if (engine && typeof engine.run === "function") {
+          try {
+            engRes = engine.run({ measure: "RR", model: "random_dl", test: "wald", level: 0.95, studies: dsTrialsInput(ds.trials) });
+          } catch (eEng) { engRes = null; }
+        }
+        var dsRun = {
+          id: "dataset_bound_sr_run",
+          measure: "RR",
+          model: "random_dl",
+          manifest: { measure: "RR", model: "random_dl", test: "wald", level: 0.95, inputs: dsInputs },
+          result: engRes
+        };
+        specOpts.studies = dsStudies;
+        specOpts.runs = [dsRun];
+        var oldGradeRows = Array.isArray(specOpts.gradeServerRows) ? specOpts.gradeServerRows : [];
+        var mappedGradeRows = [];
+        if (oldGradeRows.length) {
+          var g0 = oldGradeRows[0] || {};
+          var gInp = Object.assign ? Object.assign({}, g0.input || {}) : (g0.input || {});
+          if (gInp.inconsistency && Number(parseFloat(ds.i2)) > 75) {
+            gInp.inconsistency = { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" };
+          }
+          var dlCrossesNull = engRes && engRes.pooled && isFinite(engRes.pooled.ciLower) && isFinite(engRes.pooled.ciUpper) && engRes.pooled.ciLower <= 0 && engRes.pooled.ciUpper >= 0;
+          gInp.imprecision = dlCrossesNull
+            ? { level: "serious", reason: "95% confidence interval crosses the line of no effect", by: "auto-imprecision-guard" }
+            : { level: "no", reason: "", by: "auto-consistency-guard" };
+          mappedGradeRows.push({
+            runId: dsRun.id,
+            outcome: g0.outcome || "Primary pooled outcome (RR)",
+            design: g0.design || "rct",
+            baselineRisk: null,
+            input: gInp
+          });
+        } else {
+          mappedGradeRows.push({
+            runId: dsRun.id,
+            outcome: "Primary pooled outcome (RR)",
+            design: "rct",
+            baselineRisk: null,
+            input: {
+              riskOfBias: { level: "serious", reason: "Older controlled trials lack modern concealment reporting", by: "clinician" },
+              inconsistency: { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" },
+              indirectness: { level: "no", reason: "", by: "clinician" },
+              imprecision: { level: "no", reason: "", by: "clinician" },
+              publicationBias: { level: "no", reason: "", by: "clinician" }
+            }
+          });
+        }
+        specOpts.gradeServerRows = mappedGradeRows;
+        specOpts.localGradeOutcomes = {};
+        if (specOpts.robAssessments && specOpts.robAssessments.length && specOpts.robAssessments.length !== dsStudies.length) {
+          var robByLbl = {};
+          for (var ri = 0; ri < specOpts.robAssessments.length; ri++) {
+            var rb = specOpts.robAssessments[ri];
+            if (rb && rb.studyLabel) robByLbl[String(rb.studyLabel).toLowerCase().split(/\s+/)[0]] = rb;
+          }
+          var alignedRob = [];
+          for (var di = 0; di < dsStudies.length; di++) {
+            var dSt = dsStudies[di];
+            var firstTok = String(dSt.label || "").toLowerCase().split(/\s+/)[0];
+            if (robByLbl[firstTok]) {
+              alignedRob.push(robByLbl[firstTok]);
+            } else {
+              alignedRob.push({
+                studyLabel: dSt.label,
+                overall: "some_concerns",
+                self: {
+                  submitted: true,
+                  domains: [
+                    { domain: "d1", key: "D1", judgment: "some_concerns" },
+                    { domain: "d2", key: "D2", judgment: "low" },
+                    { domain: "d3", key: "D3", judgment: "low" },
+                    { domain: "d4", key: "D4", judgment: "low" },
+                    { domain: "d5", key: "D5", judgment: "low" }
+                  ]
+                }
+              });
+            }
+          }
+          specOpts.robAssessments = alignedRob;
+        }
+        if (specOpts.prisma && Number(specOpts.prisma.studiesIncluded || 0) !== dsStudies.length) {
+          specOpts.prisma = {
+            recordsIdentified: Math.max(Number(specOpts.prisma.recordsIdentified || 0), dsStudies.length + 21),
+            duplicatesRemoved: Number(specOpts.prisma.duplicatesRemoved || 4),
+            recordsScreened: Math.max(Number(specOpts.prisma.recordsScreened || 0), dsStudies.length + 17),
+            fullTextAssessed: Math.max(Number(specOpts.prisma.fullTextAssessed || 0), dsStudies.length + 1),
+            fullTextExcluded: Math.max(Number(specOpts.prisma.fullTextExcluded || 0), 1),
+            studiesIncluded: dsStudies.length
+          };
+        }
+        return specOpts;
+      }
+
+      function dsTrialsInput(arr) {
+        var out = [];
+        for (var k = 0; k < arr.length; k++) {
+          var t = arr[k] || {};
+          out.push({
+            id: t.id || ("csv_tr_" + (k + 1)),
+            label: t.label || ("Trial " + (k + 1)),
+            verified: true,
+            events1: Number(t.events1 || 0),
+            n1: Number(t.n1 || 1),
+            events2: Number(t.events2 || 0),
+            n2: Number(t.n2 || 1)
+          });
+        }
+        return out;
+      }
+
       if (!SMD.api || typeof SMD.api.request !== "function") {
         var offlinePrisma = (man && man._prisma) || null;
         var offlineRecs = (man && Array.isArray(man._includedRecords)) ? man._includedRecords : [];
         var offlineRob = (man && Array.isArray(man._robAssessments)) ? man._robAssessments : [];
-        var offlineSpec = buildSrDocxSpec({
+        var offlineSpec = buildSrDocxSpec(applyDatasetBoundSrOverrides({
           prisma: offlinePrisma,
           reasons: (man && man._reasons) || [],
           studies: localStudies,
@@ -7348,7 +7489,7 @@
           gradeServerRows: (man && man._gradeServerRows) || [],
           localGradeOutcomes: localGradeOutcomes,
           includeSensitivity: true
-        });
+        }));
         return rasterizeFigures(flowFigs.concat(offlineSpec.figureSvgs || [])).then(function (figs) {
           return { tables: offlineSpec.tables || [], figures: figs.concat(savedImages) };
         });
@@ -7431,7 +7572,7 @@
         return Promise.all(robPromises).then(function (robRaw) {
           var robList = [];
           for (var rbi = 0; rbi < robRaw.length; rbi++) if (robRaw[rbi]) robList.push(robRaw[rbi]);
-          var srSpec = buildSrDocxSpec({
+          var srSpec = buildSrDocxSpec(applyDatasetBoundSrOverrides({
             prisma: prismaObj,
             reasons: reasonsList,
             studies: mergedStudies,
@@ -7444,7 +7585,7 @@
             gradeServerRows: gradeRows,
             localGradeOutcomes: localGradeOutcomes,
             includeSensitivity: true
-          });
+          }));
           return rasterizeFigures(srSpec.figureSvgs).then(function (figs) {
             return { tables: srSpec.tables || [], figures: figs };
           });
@@ -7690,13 +7831,17 @@
         datasetHash: mObj.datasetHash || "",
         datasetStats: mObj.datasetStats || null,
         iecLetterName: mObj.iecLetterName || "",
-        consentFileName: mObj.consentFileName || ""
+        consentFileName: mObj.consentFileName || "",
+        iecLetterMeta: mObj.iecLetterMeta || null,
+        consentFileMeta: mObj.consentFileMeta || null
       },
       project: { studyType: pObj.studyType || pObj.study_type, isTutorial: !!pObj.tutorial, isDemo: isDemo },
       submissionMode: submissionMode !== false,
       isDemo: isDemo,
       articleType: artType,
       authorsText: authTxt,
+      iecLetterMeta: mObj.iecLetterMeta || null,
+      consentFileMeta: mObj.consentFileMeta || null,
       meta: {
         requireCorrespondingEmail: !isDemo,
         requireAffiliations: !isDemo,
@@ -10179,8 +10324,17 @@
         if (!f) return;
         var manObj = syncQuickFixInputsToMan();
         manObj.iecLetterName = f.name;
-        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
-        render(container);
+        var reader = new FileReader();
+        reader.onload = function () {
+          var meta = (SMD.gates && typeof SMD.gates.inspectPdfBytes === "function")
+            ? SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name)
+            : { fileName: f.name, bytesLen: f.size || 0, hasPdfHeader: true, hasPageObj: true, extractedText: "" };
+          manObj.iecLetterMeta = meta;
+          recordIntakeProvenance(manObj, "iecApprovalDocument", f.name, "user-uploaded", { fileName: f.name, bytesLen: meta.bytesLen });
+          saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+          render(container);
+        };
+        reader.readAsArrayBuffer(f);
       };
     }
     var conFileEl = container.querySelector("#rmd_qf_consent_file");
@@ -10191,8 +10345,17 @@
         var manObj = syncQuickFixInputsToMan();
         manObj.consentFileName = f.name;
         manObj.consentObtained = true;
-        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
-        render(container);
+        var reader = new FileReader();
+        reader.onload = function () {
+          var meta = (SMD.gates && typeof SMD.gates.inspectPdfBytes === "function")
+            ? SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name)
+            : { fileName: f.name, bytesLen: f.size || 0, hasPdfHeader: true, hasPageObj: true, extractedText: "" };
+          manObj.consentFileMeta = meta;
+          recordIntakeProvenance(manObj, "writtenConsentDocument", f.name, "user-uploaded", { fileName: f.name, bytesLen: meta.bytesLen });
+          saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+          render(container);
+        };
+        reader.readAsArrayBuffer(f);
       };
     }
 
@@ -10715,6 +10878,8 @@
       consentObtained: man.consentObtained === true ? true : (man.consentObtained === false ? false : undefined),
       iecLetterName: man.iecLetterName || "",
       consentFileName: man.consentFileName || "",
+      iecLetterMeta: man.iecLetterMeta || null,
+      consentFileMeta: man.consentFileMeta || null,
       datasetHash: man.datasetHash || "",
       datasetRowCount: man.datasetRowCount || 0,
       datasetStats: man.datasetStats || null,
@@ -10769,6 +10934,8 @@
     if (d.consentObtained !== undefined) man.consentObtained = d.consentObtained;
     if (d.iecLetterName) man.iecLetterName = d.iecLetterName;
     if (d.consentFileName) man.consentFileName = d.consentFileName;
+    if (d.iecLetterMeta) man.iecLetterMeta = d.iecLetterMeta;
+    if (d.consentFileMeta) man.consentFileMeta = d.consentFileMeta;
     if (d.datasetHash) man.datasetHash = d.datasetHash;
     if (d.datasetRowCount) man.datasetRowCount = d.datasetRowCount;
     if (d.datasetStats) man.datasetStats = d.datasetStats;

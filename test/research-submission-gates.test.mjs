@@ -455,3 +455,40 @@ test("v7 gates: checkStatisticalSanity, checkDummyAttachments, and checkPdfVsPac
   assert.equal(mdLeak.length, 1);
   assert.equal(mdLeak[0].code, "raw_ascii_typography_leak");
 });
+
+test("v11 upload gate: rejects blank stub PDFs & wrong-type PDFs, accepts multi-line matching IEC/consent PDFs", () => {
+  const blankStub = "%PDF-1.4\n% Stub IEC PDF without page or text\n";
+  const blankMeta = gates.inspectPdfBytes(blankStub, "stub-iec.pdf");
+  const blankIssues = gates.validateUploadedDocument(blankMeta, "iec", { iecNumber: "IEC/KMC/2024/418" });
+  assert.equal(blankIssues.length, 1);
+  assert.equal(blankIssues[0].code, "blank_uploaded_pdf");
+  assert.equal(blankIssues[0].severity, "P0");
+
+  const emptyPdf = pdfFromSections("Blank", [{ heading: "Note", text: "N/A" }], { submissionMode: true });
+  const emptyMeta = gates.inspectPdfBytes(emptyPdf, "empty.pdf");
+  const emptyIssues = gates.validateUploadedDocument(emptyMeta, "consent", {});
+  assert.equal(emptyIssues.length, 1);
+  assert.equal(emptyIssues[0].code, "blank_uploaded_pdf");
+
+  const wrongTypePdf = pdfFromSections("Restaurant Menu", [
+    { heading: "Daily Specials", text: "Tomato soup, grilled sandwich, seasonal fruit bowl, and herbal tea served daily in the cafeteria." }
+  ], { submissionMode: true });
+  const wrongMeta = gates.inspectPdfBytes(wrongTypePdf, "wrong.pdf");
+  const wrongIecIssues = gates.validateUploadedDocument(wrongMeta, "iec", { iecNumber: "IEC/KMC/2024/418" });
+  assert.equal(wrongIecIssues[0].code, "wrong_type_uploaded_pdf");
+  const wrongConIssues = gates.validateUploadedDocument(wrongMeta, "consent", {});
+  assert.equal(wrongConIssues[0].code, "wrong_type_uploaded_pdf");
+
+  const realIecPdf = pdfFromSections("Institutional Ethics Committee Approval Certificate", [
+    { heading: "Ethics Approval", text: "Protocol IEC/KMC/2024/418 approved on 12/03/2024 by Kasturba Medical College Institutional Ethics Committee for 130 matched pairs." }
+  ], { submissionMode: true });
+  const realIecMeta = gates.inspectPdfBytes(realIecPdf, "iec-approval.pdf");
+  assert.equal(gates.validateUploadedDocument(realIecMeta, "iec", { iecNumber: "IEC/KMC/2024/418 dated 12/03/2024" }).length, 0);
+  assert.equal(gates.validateUploadedDocument(realIecMeta, "iec", { iecNumber: "IEC/OTHER/2025/999" })[0].code, "iec_document_mismatch");
+
+  const realConPdf = pdfFromSections("Signed Written Informed Patient Consent Record", [
+    { heading: "Consent Attestation", text: "Signed written informed consent was voluntarily obtained from the patient with confidentiality assurance for de-identified publication." }
+  ], { submissionMode: true });
+  const realConMeta = gates.inspectPdfBytes(realConPdf, "consent.pdf");
+  assert.equal(gates.validateUploadedDocument(realConMeta, "consent", {}).length, 0);
+});

@@ -833,16 +833,61 @@
     };
   }
 
-  function computeCase(rows, hash) {
-    var base = rows[0] || {};
-    var peak = base;
-    for (var i = 0; i < rows.length; i++) {
-      if (Number(rows[i].alt || 0) >= Number(peak.alt || 0)) peak = rows[i];
+  var T975_TABLE = {
+    1: 12.706205, 2: 4.302653, 3: 3.182446, 4: 2.776445, 5: 2.570582,
+    6: 2.446912, 7: 2.364624, 8: 2.306004, 9: 2.262157, 10: 2.228139,
+    11: 2.200985, 12: 2.178813, 13: 2.160369, 14: 2.144787, 15: 2.131450,
+    16: 2.119905, 17: 2.109816, 18: 2.100922, 19: 2.093024, 20: 2.085963
+  };
+
+  function tCrit95(df) {
+    var d = Math.max(1, Math.round(df));
+    if (T975_TABLE[d]) return T975_TABLE[d];
+    var z = 1.959964;
+    return z + (Math.pow(z, 3) + z) / (4 * d) + (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / (96 * d * d);
+  }
+
+  function tTwoSidedP(tAbs, df) {
+    var d = Math.max(1, Math.round(df));
+    if (!isFinite(tAbs) || tAbs < 0) return 1.0;
+    if (tAbs === 0) return 1.0;
+    if (d > 200) return normPFromZ(tAbs);
+    var x = tAbs / Math.sqrt(d);
+    var th = Math.atan(x);
+    if (d === 1) return Math.max(0, Math.min(1, 1 - (2 * th) / Math.PI));
+    var c = Math.cos(th), s = Math.sin(th), c2 = c * c;
+    var a, b, j;
+    if (d % 2 === 1) {
+      a = c; b = a;
+      for (j = 3; j <= d - 2; j += 2) {
+        a *= (c2 * (j - 1)) / j;
+        b += a;
+      }
+      return Math.max(0, Math.min(1, 1 - (2 / Math.PI) * (th + s * b)));
     }
-    var last = rows[rows.length - 1] || peak;
+    a = 1; b = 1;
+    for (j = 2; j <= d - 2; j += 2) {
+      a *= (c2 * (j - 1)) / j;
+      b += a;
+    }
+    return Math.max(0, Math.min(1, 1 - s * b));
+  }
+
+  function computeCase(rows, hash) {
+    var ordered = rows.slice().sort(function (a, b) {
+      return Number(a.day || 0) - Number(b.day || 0);
+    });
+    var base = ordered[0] || {};
+    var peakIdx = 0;
+    for (var i = 0; i < ordered.length; i++) {
+      if (Number(ordered[i].alt || 0) >= Number((ordered[peakIdx] && ordered[peakIdx].alt) || 0)) peakIdx = i;
+    }
+    var peak = ordered[peakIdx] || base;
+    var last = ordered[ordered.length - 1] || peak;
     var ulnAlt = Number(peak.uln_alt || 40);
     var ulnAlp = Number(peak.uln_alp || 120);
     var peakAlt = Number(peak.alt || 0);
+    var peakAst = Number(peak.ast || 0);
     var peakAlp = Number(peak.alp || 0);
     var rRatio = (ulnAlt > 0 && peakAlp > 0 && ulnAlp > 0)
       ? ((peakAlt / ulnAlt) / (peakAlp / ulnAlp))
@@ -850,46 +895,96 @@
     var stopDay = Number(peak.day || 21);
     var day28 = null;
     var normRow = null;
-    for (i = 0; i < rows.length; i++) {
-      var d = Number(rows[i].day || 0);
-      if (d > stopDay && d <= stopDay + 8) day28 = rows[i];
-      if (d > stopDay && !normRow && Number(rows[i].alt || 9999) <= ulnAlt) normRow = rows[i];
+    for (i = 0; i < ordered.length; i++) {
+      var d = Number(ordered[i].day || 0);
+      if (d > stopDay && d <= stopDay + 8) day28 = ordered[i];
+      if (d > stopDay && !normRow && Number(ordered[i].alt || 9999) <= ulnAlt) normRow = ordered[i];
     }
-    var normTarget = normRow || last;
-    var day28Alt = day28 ? Number(day28.alt || peakAlt) : peakAlt;
+    var c1 = ordered[peakIdx + 1] || peak;
+    var c2 = day28 || ordered[peakIdx + 2] || c1;
+    var c3 = ordered[peakIdx + 3] || c2;
+    var c4 = ordered[peakIdx + 4] || c3;
+    var normTarget = normRow || ordered[ordered.length - 2] || last;
+    var day28Alt = Number(c2.alt != null && c2.alt !== "" ? c2.alt : peakAlt);
     var dropPct = peakAlt > 0 ? (((peakAlt - day28Alt) / peakAlt) * 100) : 0;
     var dom2 = dropPct >= 50 ? 2 : 1;
     var rucamTotal = 2 + dom2 + 0 + 0 + 1 + 2 + 0;
+    var serialDateArr = [];
+    for (i = peakIdx + 1; i < ordered.length - 1; i++) {
+      if (ordered[i] && ordered[i].date) serialDateArr.push(String(ordered[i].date));
+    }
+    var serialDatesList = serialDateArr.length > 1
+      ? serialDateArr.slice(0, -1).join(", ") + ", and " + serialDateArr[serialDateArr.length - 1]
+      : serialDateArr.join(", ");
 
     return {
       datasetHash: hash,
-      rowCount: rows.length,
+      rowCount: ordered.length,
       studyType: "case",
       stats: {
-        baseAlt: String(base.alt || "-"),
+        baseDay: String(base.day != null && base.day !== "" ? base.day : "0"),
         baseDate: String(base.date || ""),
+        baseAlt: String(base.alt || "-"),
+        baseAst: String(base.ast || "-"),
+        baseAlp: String(base.alp || "-"),
+        baseBili: String(base.tbili || "-"),
+        baseInr: String(base.inr || "-"),
         peakDay: String(peak.day || 21),
         peakDate: String(peak.date || ""),
         peakAlt: String(peakAlt),
         peakAltUln: ulnAlt > 0 ? (peakAlt / ulnAlt).toFixed(1) : "-",
-        peakAst: String(peak.ast || "-"),
+        peakAst: String(peakAst),
+        peakAstUln: (peakAst / 35).toFixed(1),
         peakAlp: String(peakAlp),
         peakAlpUln: ulnAlp > 0 ? (peakAlp / ulnAlp).toFixed(2) : "-",
         peakBili: String(peak.tbili || "-"),
         peakInr: String(peak.inr || "-"),
         rRatio: rRatio.toFixed(1),
-        check2Day: String(day28 ? day28.day : (stopDay + 7)),
-        check2Date: String(day28 ? day28.date : ""),
+        check1Day: String(c1.day || ""),
+        check1Date: String(c1.date || ""),
+        check1Alt: String(c1.alt || "-"),
+        check1Ast: String(c1.ast || "-"),
+        check1Alp: String(c1.alp || "-"),
+        check1Bili: String(c1.tbili || "-"),
+        check1Inr: String(c1.inr || "-"),
+        check2Day: String(c2.day != null ? c2.day : (stopDay + 7)),
+        check2Date: String(c2.date || ""),
         check2Alt: String(day28Alt),
+        check2Ast: String(c2.ast || "-"),
+        check2Alp: String(c2.alp || "-"),
+        check2Bili: String(c2.tbili || "-"),
+        check2Inr: String(c2.inr || "-"),
         dropPct: dropPct.toFixed(1) + "%",
+        check3Day: String(c3.day || ""),
+        check3Date: String(c3.date || ""),
+        check3Alt: String(c3.alt || "-"),
+        check3Ast: String(c3.ast || "-"),
+        check3Alp: String(c3.alp || "-"),
+        check3Bili: String(c3.tbili || "-"),
+        check3Inr: String(c3.inr || "-"),
+        check4Day: String(c4.day || ""),
+        check4Date: String(c4.date || ""),
+        check4Alt: String(c4.alt || "-"),
+        check4Ast: String(c4.ast || "-"),
+        check4Alp: String(c4.alp || "-"),
+        check4Bili: String(c4.tbili || "-"),
+        check4Inr: String(c4.inr || "-"),
         day42Day: String(normTarget.day || 42),
         day42Date: String(normTarget.date || ""),
         day42Alt: String(normTarget.alt || "-"),
+        day42Ast: String(normTarget.ast || "-"),
+        day42Alp: String(normTarget.alp || "-"),
         day42Bili: String(normTarget.tbili || "-"),
+        day42Inr: String(normTarget.inr || "-"),
         recDay: String(last.day || 96),
         recDate: String(last.date || ""),
         recAlt: String(last.alt || "-"),
+        recAst: String(last.ast || "-"),
+        recAlp: String(last.alp || "-"),
         recBili: String(last.tbili || "-"),
+        recInr: String(last.inr || "-"),
+        serialDatesList: serialDatesList,
+        rucamDom2: "+" + dom2,
         rucamTotal: String(rucamTotal),
         rucamCategory: rucamTotal >= 9 ? "Highly Probable" : (rucamTotal >= 6 ? "Probable" : "Possible")
       },
@@ -898,7 +993,8 @@
         "df <- read.csv('case_dataset.csv')",
         "peak <- df[which.max(df$alt), ]",
         "r_ratio <- (peak$alt / peak$uln_alt) / (peak$alp / peak$uln_alp)",
-        "pct_drop <- (peak$alt - df$alt[df$day == 28]) / peak$alt * 100",
+        "chk2 <- df[df$day > peak$day & df$day <= peak$day + 8, ]",
+        "pct_drop <- (peak$alt - tail(chk2$alt, 1)) / peak$alt * 100",
         "c(r_ratio = r_ratio, pct_drop = pct_drop)"
       ].join("\n")
     };
@@ -906,7 +1002,7 @@
 
   function computeSr(rows, hash) {
     var k = rows.length;
-    var logs = [], vars = [];
+    var logs = [], vars = [], trials = [];
     var totVac = 0, totCtrl = 0, totEv1 = 0, totEv2 = 0;
     for (var i = 0; i < k; i++) {
       var r = rows[i];
@@ -915,6 +1011,18 @@
       var e2 = Number(r.events2 || 0);
       var n2 = Number(r.n2 || 1);
       totVac += n1; totCtrl += n2; totEv1 += e1; totEv2 += e2;
+      trials.push({
+        id: "csv_tr_" + (i + 1),
+        label: String(r.study || r.label || ("Trial " + (i + 1))),
+        year: r.year != null ? String(r.year) : "",
+        pmid: r.pmid != null ? String(r.pmid) : "",
+        doi: r.doi != null ? String(r.doi) : "",
+        journal: r.journal != null ? String(r.journal) : "",
+        events1: e1,
+        n1: n1,
+        events2: e2,
+        n2: n2
+      });
       var cc = (e1 === 0 || e2 === 0) ? 0.5 : 0;
       var e1c = e1 + cc, n1c = n1 + 2 * cc, e2c = e2 + cc, n2c = n2 + 2 * cc;
       var lr = Math.log((e1c / n1c) / (e2c / n2c));
@@ -938,9 +1046,10 @@
     var C = sumW - (sumW > 0 ? (sumW2 / sumW) : 0);
     var tau2 = (k > 1 && C > 0) ? Math.max(0, (Q - (k - 1)) / C) : 0;
     var i2 = (k > 1 && Q > 0) ? Math.max(0, ((Q - (k - 1)) / Q) * 100) : 0;
-    var sumWr = 0, sumWrL = 0;
+    var sumWr = 0, sumWrL = 0, wrs = [];
     for (i = 0; i < k; i++) {
       var wr = 1 / Math.max(vars[i] + tau2, 1e-8);
+      wrs.push(wr);
       sumWr += wr;
       sumWrL += wr * logs[i];
     }
@@ -951,6 +1060,29 @@
     var ciHi = Math.exp(reMean + 1.96 * reSe);
     var pVal = normPFromZ(reMean / Math.max(reSe, 1e-8));
 
+    /* Truncated Hartung-Knapp-Sidik-Jonkman (Rover-Knapp-Hartung) CI & 95% Prediction Interval */
+    var qh = 0;
+    for (i = 0; i < k; i++) {
+      qh += wrs[i] * Math.pow(logs[i] - reMean, 2);
+    }
+    var dfH = Math.max(1, k - 1);
+    var seH = (k > 1 && sumWr > 0) ? Math.max(reSe, Math.sqrt(qh / (dfH * sumWr))) : reSe;
+    var tHksj = tCrit95(dfH);
+    var hksjLo = Math.exp(reMean - tHksj * seH);
+    var hksjHi = Math.exp(reMean + tHksj * seH);
+    var hksjPVal = tTwoSidedP(Math.abs(reMean) / Math.max(seH, 1e-8), dfH);
+
+    var piLo = ciLo, piHi = ciHi;
+    if (k >= 3) {
+      var sdPi = Math.sqrt(tau2 + seH * seH);
+      var tPi = tCrit95(k - 2);
+      piLo = Math.exp(reMean - tPi * sdPi);
+      piHi = Math.exp(reMean + tPi * sdPi);
+    }
+    var ctrlPer1k = totCtrl > 0 ? (totEv2 / totCtrl) * 1000 : 0;
+    var vacExpPer1k = ctrlPer1k * rr;
+    var ardPer1k = vacExpPer1k - ctrlPer1k;
+
     return {
       datasetHash: hash,
       rowCount: k,
@@ -958,22 +1090,34 @@
       stats: {
         kTrials: k,
         totalParticipants: totVac + totCtrl,
+        totalVacN: totVac,
+        totalCtrlN: totCtrl,
         totalVacEvents: totEv1,
         totalCtrlEvents: totEv2,
         pooledRr: rr.toFixed(2),
+        pooledRr3: rr.toFixed(3),
         ciLo: ciLo.toFixed(2),
         ciHi: ciHi.toFixed(2),
         p: normPVal(pVal),
+        hksjCiLo: hksjLo.toFixed(2),
+        hksjCiHi: hksjHi.toFixed(2),
+        hksjP: normPVal(hksjPVal),
+        piLo: piLo.toFixed(2),
+        piHi: piHi.toFixed(2),
         i2: i2.toFixed(1) + "%",
         tau2: tau2.toFixed(3),
-        q: Q.toFixed(2)
+        q: Q.toFixed(2),
+        ctrlRiskPer1000: Math.round(ctrlPer1k),
+        absDiffPer1000: Math.abs(Math.round(ardPer1k)),
+        trials: trials
       },
       analysisCode: [
-        "# Reproducible R metafor DerSimonian-Laird synthesis (Dataset SHA-256: " + hash + ")",
+        "# Reproducible R metafor DerSimonian-Laird & HKSJ synthesis (Dataset SHA-256: " + hash + ")",
         "library(metafor)",
         "df <- read.csv('sr_dataset.csv')",
-        "res <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', data = df)",
-        "summary(res)"
+        "res_dl <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', data = df)",
+        "res_hk <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', test = 'knha', data = df)",
+        "predict(res_hk); summary(res_dl); summary(res_hk)"
       ].join("\n")
     };
   }
