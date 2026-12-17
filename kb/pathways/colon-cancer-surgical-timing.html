@@ -2114,7 +2114,7 @@ function getPathway(group, stageId, bio) {
       sequence: 'Neoadjuvant FOLFOX or CAPOX for 6 weeks followed by multivisceral en bloc colectomy and completion of adjuvant chemotherapy (FOxTROT) to improve R0 resection rates and downstaging. Upfront en bloc surgery remains standard if obstructing or perforated.',
       timing: 'Resection after 6 weeks (3 cycles FOLFOX / 2 cycles CAPOX) neoadjuvant chemo',
       trials: 'FOxTROT, NCCN Colon v3.2026',
-      warning: 'Always confirm pMMR/MSS status before giving neoadjuvant chemotherapy—dMMR tumors respond poorly to cytotoxic neoadjuvant chemo and should receive IO instead.'
+      warning: 'Always confirm pMMR/MSS status before giving neoadjuvant chemotherapy: dMMR tumors respond poorly to cytotoxic neoadjuvant chemo and should receive IO instead.'
     };
   }
 
@@ -2964,7 +2964,7 @@ function activateChartStep(chart,stepEls,stepIdx,totalSteps){
       var raw=ds.data&&ds.data[item.index];
       return [dsLbl,formatChartVal(raw)].join(': ');
     });
-    msg=lbl+' — '+parts.join(', ');
+    msg=lbl+': '+parts.join(', ');
   }
   var fullMsg=msg+' ('+(stepIdx+1)+' of '+totalSteps+')';
   announceChartMsg(fullMsg);
@@ -3001,7 +3001,7 @@ function summarizeChart(chart){
         pairs.push(lbl+': '+valStr);
       }
       if(vals.length>8)pairs.push('and '+(vals.length-8)+' more');
-      if(pairs.length)parts.push(dsName+' — '+pairs.join(', ')+'.');
+      if(pairs.length)parts.push(dsName+': '+pairs.join(', ')+'.');
     });
     var summary=parts.join(' ').split(/\s+/).slice(0,130).join(' ')+kChartKbdHint;
     if(!cv.hasAttribute('aria-label')||cv.dataset.lumiAutoLabel==='1'){
