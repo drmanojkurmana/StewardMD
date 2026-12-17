@@ -1486,4 +1486,23 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   assert.equal(badCover.length, 2);
   assert.ok(badCover.every((i) => i.code === "cover_status_mismatch_when_blocked" && i.guidance));
   assert.equal(gates.checkCoverStatusWhenBlocked("PREVIEW - SUBMISSION BLOCKED\nStatus: PREVIEW - SUBMISSION BLOCKED", true).length, 0);
+
+  // v41: checkBlockedEditorStatusFields scans declarations, checklistSummary, coverLetter, and editor PDFs
+  const badStatusFields = gates.checkBlockedEditorStatusFields({
+    coverLetter: "PREVIEW - SUBMISSION BLOCKED\nStatus: Ready for Journal Submission",
+    declarations: "Submission Status: GREEN",
+    checklistSummary: "Readiness Gate: GREEN (Ready)",
+    manuscriptPdf: "Title without banner"
+  }, true);
+  assert.ok(badStatusFields.length >= 4);
+  assert.ok(badStatusFields.some((i) => i.code === "cover_status_mismatch_when_blocked" && i.guidance));
+  assert.ok(badStatusFields.some((i) => i.code === "red_manuscript_without_banner" && i.guidance));
+  assert.equal(gates.checkBlockedEditorStatusFields({
+    coverLetter: "PREVIEW - SUBMISSION BLOCKED\nStatus: PREVIEW - SUBMISSION BLOCKED (QA_SIMULATED)",
+    declarations: "Submission Status: RED (PREVIEW - SUBMISSION BLOCKED)",
+    checklistSummary: "Readiness Gate: RED (PREVIEW - SUBMISSION BLOCKED)",
+    manuscriptPdf: "PREVIEW - SUBMISSION BLOCKED\nManuscript body",
+    coverPdf: "PREVIEW - SUBMISSION BLOCKED\nCover",
+    checklistPdf: "PREVIEW - SUBMISSION BLOCKED\nChecklist"
+  }, true).length, 0);
 });

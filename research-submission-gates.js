@@ -3839,6 +3839,47 @@
     return issues;
   }
 
+  function checkBlockedEditorStatusFields(pkgOrText, isBlocked, context) {
+    var issues = [];
+    if (!isBlocked) return issues;
+    var obj = (pkgOrText && typeof pkgOrText === "object") ? pkgOrText : { coverLetter: String(pkgOrText || "") };
+    var fields = [
+      { name: "coverLetter", text: String(obj.coverLetter || "") },
+      { name: "declarations", text: String(obj.declarations || "") },
+      { name: "checklistSummary", text: String(obj.checklistSummary || "") },
+      { name: "manuscriptPdf", text: String(obj.manuscriptPdf || "") },
+      { name: "coverPdf", text: String(obj.coverPdf || "") },
+      { name: "checklistPdf", text: String(obj.checklistPdf || "") }
+    ];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!f.text) continue;
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(f.text) ||
+          /Submission\s+Status:\s*GREEN\b/i.test(f.text) ||
+          /Readiness\s+Gate:\s*GREEN\b/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: f.name + " claims Ready/GREEN status on a blocked package",
+          message: "Blocked package field '" + f.name + "' falsely claims Ready/GREEN status while submissionBlocked is true."
+        });
+      }
+      if ((f.name === "coverLetter" || f.name === "manuscriptPdf" || f.name === "coverPdf" || f.name === "checklistPdf") &&
+          !/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "red_manuscript_without_banner",
+          detail: f.name + " is missing PREVIEW - SUBMISSION BLOCKED banner on a blocked package",
+          message: "Blocked package '" + f.name + "' is missing the 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Blocked Package Status Consistency Check" });
+    }
+    return issues;
+  }
+
   function checkGenuinePathEvidence(genuineAttempt, boundPackage, context) {
     var g = genuineAttempt || {};
     var out = g.derivedOutcome || g;
@@ -3945,6 +3986,7 @@
     checkPilotPackageConsistency: checkPilotPackageConsistency,
     checkPilotIdentityBinding: checkPilotIdentityBinding,
     checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
+    checkBlockedEditorStatusFields: checkBlockedEditorStatusFields,
     checkGenuinePathEvidence: checkGenuinePathEvidence,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
