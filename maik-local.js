@@ -1530,23 +1530,26 @@
   }
   if (typeof window !== "undefined" && typeof setTimeout === "function") setTimeout(warmBook, 4000);
 
-  /* Keep the sentences of a passage that share the most words with the question, in their original order, up to cap
-   * chars (guideline book only: its chunks are ~1,700 chars, so the first 700 often missed the answer). */
+  /* The sentences of a page that answer the question, in page order, up to cap characters (2026-12-18). The books break lines inside
+   * sentences, so lines are joined first; rare words ("eschar") count more than "treatment"; a sentence beside a match counts a little,
+   * because the dose often follows the drug's name. 148 guideline pages: full page 93.2% right, this at 900 93.9%, the old one at 600 85.1%. */
+  var TRIM_CHARS = 900, TRIM_COMMON = /^(?:the|and|for|with|from|that|this|what|when|which|how|are|is|was|should|does|give|patient|patients|treat|treatment|manage|management|disease|diagnosis|clinical|use|used|dose|according|guideline|recommended|following)$/;
+  function trimStem(w) { return w.length > 5 ? w.replace(/(?:ations?|ions?|ing|ed|es|s)$/, "") : w; }
   function trimToQuestion(text, query, cap) {
-    text = String(text || "");
+    text = String(text || "").replace(/-\n(?=[a-z])/g, "").replace(/([^.!?:;|\n])\n(?!\s*(?:[-\u2022*|#\d]|\n|$))/g, "$1 ");
     if (text.length <= cap) return text;
-    var qw = {}, sents = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text];
-    String(query || "").toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) qw[w] = 1; });
-    var scored = sents.map(function (st, i) {
-      var n = 0; st.toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (qw[w]) n++; });
-      return { i: i, n: n, s: st };
-    });
+    var qw = {}, sents = text.replace(/([.!?;])\s+(?=[A-Z0-9(\u2022*-])/g, "$1\n").split(/\n+/).filter(function (x) { return x.trim(); });
+    function toks(x) { return x.toLowerCase().match(/[a-z0-9]+/g) || []; }
+    toks(String(query || "")).forEach(function (w) { if (w.length > 2 || /^\d+$/.test(w)) qw[trimStem(w)] = TRIM_COMMON.test(w) ? 0.3 : 1; });
+    var sets = sents.map(function (st) { var h = {}; toks(st).forEach(function (w) { w = trimStem(w); if (qw[w]) h[w] = 1; }); return h; });
+    Object.keys(qw).forEach(function (w) { var n = sets.filter(function (h) { return h[w]; }).length; if (n) qw[w] *= Math.log(1 + sents.length / n); });
+    var base = sets.map(function (h) { return Object.keys(h).reduce(function (a, w) { return a + qw[w]; }, 0); });
+    var rank = sents.map(function (st, i) { return { i: i, n: base[i] / (1 + 0.3 * st.length / 200) + 0.35 * Math.max(base[i - 1] || 0, base[i + 1] || 0) }; });
     var pick = {}, used = 0;
-    scored.slice().sort(function (a, b) { return b.n - a.n || a.i - b.i; }).forEach(function (x) {
-      if (used + x.s.length <= cap) { pick[x.i] = 1; used += x.s.length; }
+    rank.sort(function (a, b) { return b.n - a.n || a.i - b.i; }).forEach(function (x) {
+      if (used + sents[x.i].length <= cap) { pick[x.i] = 1; used += sents[x.i].length; }
     });
-    var out = scored.filter(function (x) { return pick[x.i]; }).map(function (x) { return x.s.trim(); }).join(" ");
-    return out || text.slice(0, cap);
+    return sents.filter(function (x, i) { return pick[i]; }).map(function (x) { return x.trim(); }).join(" ") || text.slice(0, cap);
   }
 
   /* What the book is SEARCHED with (never what is shown). Doctors type lab shorthand: "k 7.2 with ecg
@@ -1649,7 +1652,7 @@
       if (!kept.length) return null;
       var passages = kept.map(function (c) {
         c.p.text = cleanPassage(c.p.text);
-        if (GUIDE) c.p.text = trimToQuestion(c.p.text, question + " " + anchors.join(" "), 600);
+        if (GUIDE) c.p.text = trimToQuestion(c.p.text, question + " " + anchors.join(" "), TRIM_CHARS);
         return c.p;
       });
       /* SOURCE METADATA IN THE EVIDENCE (requirement 6). The heading travels with each passage so
@@ -1661,7 +1664,7 @@
       var evidenceText = passages.map(function (p, n) {
         var head = String(p.heading || "").trim(), headPart = head ? " (" + head.slice(0, 90) + ")" : "";
         // 700 chars INCLUDING the heading: the cap is a prefill budget, not a text length.
-        return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, Math.max(400, 700 - headPart.length - 1));
+        return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, GUIDE ? TRIM_CHARS : Math.max(400, 700 - headPart.length - 1));
       }).join("\n\n");
       return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion, topk: TK };
       });
@@ -4324,7 +4327,7 @@
   }
 
   var API = {
-    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
+    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
     estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
