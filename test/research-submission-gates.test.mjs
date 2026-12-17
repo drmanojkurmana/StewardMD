@@ -1432,4 +1432,19 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   assert.equal(gates.checkGuidanceQuality(etdrsIssues.map((i) => i.guidance)).length, 0);
   const okEtdrs = "Methods: ETDRS grade 0 = no DR; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable STDR. Results: NPDR (n = 31), STDR (n = 14).";
   assert.equal(gates.checkEtdrsMappingConsistency(okEtdrs, { npdrCount: 31, stdrCount: 14 }).length, 0);
+
+  // v36: checkFlowCountBinding & guidedRecovery for unbound_flow_counts and guideline_excerpt_hash_mismatch
+  const flowTxt = "Participants & Flow: 154 consecutive adults with type 2 diabetes were screened for eligibility; 14 were excluded before enrolment, leaving N = 140.";
+  assert.ok(gates.checkFlowCountBinding(flowTxt, null, 140).some((i) => i.code === "unbound_flow_counts"));
+  assert.equal(gates.checkFlowCountBinding(flowTxt, {
+    screenedCount: 154,
+    excludedCount: 14,
+    analysedCount: 140,
+    exclusionReasons: [{ reason: "media", count: 6 }, { reason: "laser", count: 5 }, { reason: "declined", count: 3 }]
+  }, 140).length, 0);
+  const v36Cards = [
+    gates.buildGuidedRecovery({ code: "unbound_flow_counts", detail: "154 screened without intake" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" })
+  ];
+  assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
 });

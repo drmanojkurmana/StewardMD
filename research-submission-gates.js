@@ -3312,6 +3312,22 @@
         help: "Open ResearchMD -> Methods -> ETDRS Grading Definition Sync.",
         tpl: "Non-Overlapping ETDRS Mapping: grade 0 = no DR | grade 1 = NPDR | grades 2-3 = STDR",
         ex: "ETDRS grade 0 = no diabetic retinopathy; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable/sight-threatening DR (STDR)."
+      },
+      unbound_flow_counts: {
+        what: "Participant screening/exclusion flow numbers in the manuscript (" + String(it.detail || it.message || "unprovenanced flow count") + ") were not entered in Intake or do not add up to the dataset N.",
+        why: "Writing '154 screened, 14 excluded' without recording those counts in your intake form risks inventing participant flow numbers.",
+        next: "Open Study Intake -> Participant Flow, enter your true screened count and exclusion reasons (or mark 'Screening log not recorded' so the manuscript states that honestly).",
+        help: "Open ResearchMD -> Study Intake -> Participant Screening & Exclusion Flow.",
+        tpl: "Flow Arithmetic: Screened - Excluded (with reason counts) = Analysed Dataset N",
+        ex: "Screened: 154 | Excluded: 14 (6 media opacity, 5 prior vitrectomy, 3 declined) | Analysed: 140."
+      },
+      guideline_excerpt_hash_mismatch: {
+        what: "The journal guideline excerpt or SHA-256 hash in your profile does not match guideline-source.txt (or conflates reporting guidelines with journal limits).",
+        why: "Two conflicting excerpt hashes in the same package look like tampered or mismatched verification records.",
+        next: "Tap 'Re-sync Guideline Source Log' so Journal Profile Excerpt and Reporting Guideline (EQUATOR) Excerpt are stored with one consistent SHA-256 each.",
+        help: "Open ResearchMD -> Target Journal Profile -> Re-sync Guideline Source Log.",
+        tpl: "Separate Excerpts: [Journal Limits Excerpt + SHA] | [EQUATOR Reporting Excerpt + SHA]",
+        ex: "Journal Excerpt SHA matches profile guidelineExcerptSha256; EQUATOR STROBE/CARE/PRISMA excerpt logged separately."
       }
     };
 
@@ -3595,6 +3611,74 @@
     return issues;
   }
 
+  function checkFlowCountBinding(manuscriptText, flowIntake, datasetN, context) {
+    var txt = String(manuscriptText || "");
+    var f = flowIntake || null;
+    var n = Number(datasetN);
+    var issues = [];
+    var mScr = txt.match(/(\d+)\s+(?:consecutive\s+)?(?:adults|patients|participants|records)[^.\n]{0,40}screened\s+for\s+eligibility/i);
+    var mExc = txt.match(/(\d+)\s+were\s+excluded\s+before\s+enrolment/i);
+    var hasFlowClaims = Boolean(mScr || mExc);
+
+    if (hasFlowClaims) {
+      if (!f || f.notRecorded) {
+        issues.push({
+          severity: "P0",
+          code: "unbound_flow_counts",
+          detail: "manuscript states screening/exclusion counts without recorded participantFlow intake",
+          message: "Participant flow counts appear in manuscript text, but no participantFlow counts were recorded in intake provenance."
+        });
+      } else {
+        var scr = Number(f.screenedCount);
+        var exc = Number(f.excludedCount);
+        var ana = Number(f.analysedCount);
+        if (mScr && Number(mScr[1]) !== scr) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript screened count " + mScr[1] + " != intake screenedCount " + scr,
+            message: "Manuscript screened count (" + mScr[1] + ") does not match intake participantFlow.screenedCount (" + scr + ")."
+          });
+        }
+        if (mExc && Number(mExc[1]) !== exc) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript excluded count " + mExc[1] + " != intake excludedCount " + exc,
+            message: "Manuscript excluded count (" + mExc[1] + ") does not match intake participantFlow.excludedCount (" + exc + ")."
+          });
+        }
+        if (isFinite(scr) && isFinite(exc) && isFinite(n) && (scr - exc !== n || (isFinite(ana) && ana !== n))) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "flow arithmetic " + scr + " - " + exc + " != dataset N " + n,
+            message: "Participant flow arithmetic failed: screened (" + scr + ") minus excluded (" + exc + ") must equal analysed dataset N (" + n + ")."
+          });
+        }
+        if (Array.isArray(f.exclusionReasons)) {
+          var reasonSum = 0;
+          for (var i = 0; i < f.exclusionReasons.length; i++) {
+            reasonSum += Number((f.exclusionReasons[i] && f.exclusionReasons[i].count) || 0);
+          }
+          if (isFinite(exc) && reasonSum !== exc) {
+            issues.push({
+              severity: "P0",
+              code: "unbound_flow_counts",
+              detail: "exclusionReasons sum " + reasonSum + " != excludedCount " + exc,
+              message: "Sum of exclusion reason counts (" + reasonSum + ") does not equal excludedCount (" + exc + ")."
+            });
+          }
+        }
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "Participant Flow Binding Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3639,6 +3723,7 @@
     checkGuidanceQuality: checkGuidanceQuality,
     checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
     checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
+    checkFlowCountBinding: checkFlowCountBinding,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };

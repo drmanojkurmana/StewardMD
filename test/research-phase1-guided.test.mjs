@@ -430,4 +430,36 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(unvLim.withinLimitsQualifier && /UNVERIFIED/i.test(unvLim.withinLimitsQualifier));
   assert.ok(unvLim.comparisons.every((c) => c.status === "PASS_UNVERIFIED"));
   assert.ok(unvProf.excerptHashNote && /NOT live capture/i.test(unvProf.excerptHashNote));
+
+  // v36: checkGuidelineExcerptHashConsistency & verifyUserUploadedGuidelineCapture
+  const badHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: "Different text",
+    journalExcerptSha256: "deadbeef",
+    reportingExcerptText: "STROBE text",
+    reportingExcerptSha256: "abcd"
+  });
+  assert.equal(badHash.ok, false);
+  assert.ok(badHash.issues.some((i) => i.code === "guideline_excerpt_hash_mismatch"));
+
+  const okHash = phase1.checkGuidelineExcerptHashConsistency(unvProf, {
+    journalExcerptText: unvProf.guidelineExcerpt,
+    journalExcerptSha256: unvProf.guidelineExcerptSha256,
+    reportingExcerptText: "STROBE Statement checklist items",
+    reportingExcerptSha256: "1234"
+  });
+  assert.equal(okHash.ok, true);
+
+  const userUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "rguhs-circular-2025.pdf",
+    fileSha256: "a".repeat(64),
+    extractedText: "Rajiv Gandhi University of Health Sciences dissertation guidelines: maximum 25000 words, abstract 500 words.",
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(userUp.ok, true);
+  assert.equal(userUp.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+  const verLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, userUp.profile);
+  assert.equal(verLim.withinLimitsStatus, "PASS");
+  assert.equal(verLim.withinLimitsVerified, true);
 });

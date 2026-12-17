@@ -2207,6 +2207,78 @@
     };
   }
 
+  function checkGuidelineExcerptHashConsistency(journalProfile, sourceMeta, context) {
+    var p = journalProfile || {};
+    var s = sourceMeta || {};
+    var issues = [];
+    var profExcerpt = String(p.guidelineExcerpt || "").trim();
+    var profSha = String(p.guidelineExcerptSha256 || (profExcerpt ? getSha256(profExcerpt) : "")).trim();
+    var srcJournalExcerpt = String(s.journalExcerptText || "").trim();
+    var srcJournalSha = String(s.journalExcerptSha256 || "").trim();
+    var srcReportingExcerpt = String(s.reportingExcerptText || "").trim();
+    var srcReportingSha = String(s.reportingExcerptSha256 || "").trim();
+
+    if (!profExcerpt || !srcJournalExcerpt || normalizeForExcerptMatch(profExcerpt) !== normalizeForExcerptMatch(srcJournalExcerpt) || profSha !== srcJournalSha) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcJournalSha,
+        message: "Journal profile excerpt or SHA-256 (" + (profSha ? profSha.slice(0, 8) : "missing") + ") does not match guideline-source.txt (" + (srcJournalSha ? srcJournalSha.slice(0, 8) : "missing") + ")."
+      });
+    }
+    if (srcReportingExcerpt && srcReportingSha && normalizeForExcerptMatch(srcReportingExcerpt) === normalizeForExcerptMatch(srcJournalExcerpt) && srcReportingExcerpt.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_hash_mismatch",
+        expectedSha: profSha,
+        actualSha: srcReportingSha,
+        message: "Reporting guideline (EQUATOR) excerpt must be stored separately from target journal/university limits excerpt."
+      });
+    }
+    if (issues.length) {
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Excerpt Consistency", studyType: p.routeKey || "" });
+    }
+    return { ok: issues.length === 0, journalExcerptSha256: profSha, reportingExcerptSha256: srcReportingSha, issues: issues };
+  }
+
+  function verifyUserUploadedGuidelineCapture(profile, uploadMeta, context) {
+    var p = clonePlain(profile || {});
+    var u = uploadMeta || {};
+    var issues = [];
+    var fName = String(u.fileName || "").trim();
+    var fSha = String(u.fileSha256 || "").trim();
+    var fText = normalizeForExcerptMatch(u.extractedText || "");
+    var confirmed = Boolean(u.confirmedByUser && u.confirmedBy && u.confirmedAt);
+    if (!fName || !/^[0-9a-f]{64}$/i.test(fSha) || fText.length < 40 || !confirmed) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_excerpt_not_in_capture",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: "USER_UPLOAD_INCOMPLETE",
+        message: "User-uploaded journal/university guideline capture requires a readable PDF/screenshot with SHA-256, extracted text (>= 40 chars), and user confirmation."
+      });
+      attachGuidance(issues, context || { title: p.journalName || "User Guideline Upload", studyType: p.routeKey || "" });
+      return { ok: false, limitsVerifiedStatus: "UNVERIFIED", limitsVerifiedDate: null, profile: p, issues: issues };
+    }
+    p.limitsVerifiedStatus = "VERIFIED_BY_USER_UPLOAD";
+    p.limitsVerifiedDate = String(u.confirmedAt).slice(0, 10);
+    p.userUploadedGuidelineFile = fName;
+    p.userUploadedGuidelineSha256 = fSha;
+    p.userConfirmedBy = String(u.confirmedBy);
+    return {
+      ok: true,
+      excerptVerified: true,
+      limitsVerifiedStatus: "VERIFIED_BY_USER_UPLOAD",
+      limitsVerifiedDate: p.limitsVerifiedDate,
+      userUploadedGuidelineFile: fName,
+      userUploadedGuidelineSha256: fSha,
+      profile: p,
+      issues: [],
+      warnings: []
+    };
+  }
+
   SMD.phase1 = {
     POSITIONING_PROMISE: POSITIONING_PROMISE,
     BANNED_MARKETING_CLAIMS: BANNED_MARKETING_CLAIMS,
@@ -2233,7 +2305,9 @@
     checkEthicsUploadFormat: checkEthicsUploadFormat,
     buildSessionResumeState: buildSessionResumeState,
     checkGuidelineCaptureDomain: checkGuidelineCaptureDomain,
-    checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture
+    checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture,
+    checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
+    verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture
   };
 
   if (typeof module !== "undefined" && module.exports) {
