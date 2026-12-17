@@ -3328,6 +3328,14 @@
         help: "Open ResearchMD -> Target Journal Profile -> Re-sync Guideline Source Log.",
         tpl: "Separate Excerpts: [Journal Limits Excerpt + SHA] | [EQUATOR Reporting Excerpt + SHA]",
         ex: "Journal Excerpt SHA matches profile guidelineExcerptSha256; EQUATOR STROBE/CARE/PRISMA excerpt logged separately."
+      },
+      generated_guideline_stub_rejected: {
+        what: "A QA-generated or engine-created stub PDF (" + String(it.fileName || "guideline stub") + ") was supplied as journal/university guideline evidence.",
+        why: "Only a real user-uploaded official PDF/screenshot (with session provenance) or a live capture containing the limit text can mark limits as VERIFIED.",
+        next: "Open " + String(it.sourceUrl || "the official journal/university guidelines page") + " in your browser, save/screenshot the real instructions page, and upload it in Target Journal Profile (or proceed with limits marked UNVERIFIED).",
+        help: "Open ResearchMD -> Target Journal Profile -> Upload Real Official Guideline PDF/Screenshot.",
+        tpl: "Real User Upload Provenance: fileSha256 + uploadedBy + sessionId + uploadedAt",
+        ex: "Download official RGUHS dissertation circular PDF from rguhs.ac.in and upload it; never use a generated stub."
       }
     };
 

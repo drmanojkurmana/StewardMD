@@ -1444,7 +1444,8 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   }, 140).length, 0);
   const v36Cards = [
     gates.buildGuidedRecovery({ code: "unbound_flow_counts", detail: "154 screened without intake" }, { title: "Cross-Sectional DR Study" }),
-    gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" })
+    gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" }),
+    gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" })
   ];
   assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
 });

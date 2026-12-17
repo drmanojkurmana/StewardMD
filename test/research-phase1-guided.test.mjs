@@ -453,6 +453,8 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
     fileName: "rguhs-circular-2025.pdf",
     fileSha256: "a".repeat(64),
     extractedText: "Rajiv Gandhi University of Health Sciences dissertation guidelines: maximum 25000 words, abstract 500 words.",
+    realUserUpload: true,
+    provenance: { uploadedBy: "Dr. Meera Nair", sessionId: "sess_real_01", uploadedAt: "2026-12-17T09:59:00Z" },
     confirmedByUser: true,
     confirmedBy: "Dr. Meera Nair",
     confirmedAt: "2026-12-17T10:00:00Z"
@@ -462,4 +464,31 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   const verLim = phase1.checkJournalLimits({ mainWords: 1200, abstractWords: 200, referencesCount: 12, tablesAndFiguresCount: 2 }, userUp.profile);
   assert.equal(verLim.withinLimitsStatus, "PASS");
   assert.equal(verLim.withinLimitsVerified, true);
+
+  // v37: generated stub guideline upload must be rejected (UNVERIFIED + generated_guideline_stub_rejected)
+  const stubUp = phase1.verifyUserUploadedGuidelineCapture(unvProf, {
+    fileName: "pilot_1_rguhs_circular.pdf",
+    fileSha256: "b".repeat(64),
+    extractedText: "QA_GENERATED_GUIDELINE_FIXTURE RGUHS circular stub",
+    isQaGeneratedStub: true,
+    realUserUpload: false,
+    confirmedByUser: true,
+    confirmedBy: "Dr. Meera Nair",
+    confirmedAt: "2026-12-17T10:00:00Z"
+  });
+  assert.equal(stubUp.ok, false);
+  assert.equal(stubUp.limitsVerifiedStatus, "UNVERIFIED");
+  assert.ok(stubUp.issues.some((i) => i.code === "generated_guideline_stub_rejected"));
+
+  // v37: derivePilotPersonaOutcome derives RED/wouldPay=false when fixture screening is active
+  const fixDerived = phase1.derivePilotPersonaOutcome([
+    { stepId: 1, promptShown: "Route", messyInput: "sr", errorTriggered: false, guidanceUsed: null, completedAction: "selected_sr", timestamp: "2026-12-17T10:00:00Z", viewportWidthPx: 390 },
+    { stepId: 2, promptShown: "PROSPERO", messyInput: "none", errorTriggered: true, guidanceUsed: "unverified_prospero_id_in_manuscript", completedAction: "omitted_id", timestamp: "2026-12-17T10:01:00Z", viewportWidthPx: 390 },
+    { stepId: 3, promptShown: "Screen", messyInput: "fixture", errorTriggered: false, guidanceUsed: null, completedAction: "reviewed_fixture", timestamp: "2026-12-17T10:02:00Z", viewportWidthPx: 390 },
+    { stepId: 4, promptShown: "Ethics", messyInput: "waiver", errorTriggered: false, guidanceUsed: null, completedAction: "confirmed", timestamp: "2026-12-17T10:03:00Z", viewportWidthPx: 390 },
+    { stepId: 5, promptShown: "Sign", messyInput: "sign", errorTriggered: false, guidanceUsed: null, completedAction: "signed", timestamp: "2026-12-17T10:04:00Z", viewportWidthPx: 390 }
+  ], { light: "AMBER", submissionBlocked: false, red: [], amber: [{}] }, { screeningDerivedMode: "fixture_or_unverified_screening" });
+  assert.equal(fixDerived.readiness, "RED");
+  assert.equal(fixDerived.submissionBlocked, true);
+  assert.equal(fixDerived.wouldPay, false);
 });

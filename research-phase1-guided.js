@@ -2246,11 +2246,57 @@
     var p = clonePlain(profile || {});
     var u = uploadMeta || {};
     var issues = [];
+    var warnings = [];
     var fName = String(u.fileName || "").trim();
     var fSha = String(u.fileSha256 || "").trim();
-    var fText = normalizeForExcerptMatch(u.extractedText || "");
+    var fTextRaw = String(u.extractedText || "");
+    var fText = normalizeForExcerptMatch(fTextRaw);
+    var prov = (u.provenance && typeof u.provenance === "object") ? u.provenance : {};
+    var isStub = Boolean(
+      u.isQaGeneratedStub ||
+      u.realUserUpload === false ||
+      /qa[\s_-]*(?:generated|stub|fixture)/i.test(fTextRaw + " " + String(u.sourceType || "") + " " + String(prov.uploadedBy || ""))
+    );
+    var hasProv = Boolean(prov.uploadedBy && prov.sessionId && prov.uploadedAt);
     var confirmed = Boolean(u.confirmedByUser && u.confirmedBy && u.confirmedAt);
+
+    if (isStub || u.realUserUpload !== true || !hasProv) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
+      warnings.push({
+        severity: "P1",
+        code: "guideline_limits_unverified_check_live",
+        message: "Guideline capture is a QA-generated stub or lacks live user upload provenance. Limits stay UNVERIFIED; upload the real PDF/screenshot from " + String(p.sourceUrl || "the official guidelines page") + ".",
+        limitsVerifiedStatus: "UNVERIFIED",
+        sourceUrl: String(p.sourceUrl || ""),
+        captureStatus: isStub ? "QA_GENERATED_GUIDELINE_FIXTURE" : "UNVERIFIED_UPLOAD"
+      });
+      if (isStub || u.assertVerified) {
+        issues.push({
+          severity: "P0",
+          code: "generated_guideline_stub_rejected",
+          sourceUrl: String(p.sourceUrl || ""),
+          fileName: fName,
+          message: "An engine-generated stub or QA fixture guideline PDF (" + (fName || "stub") + ") cannot verify journal/university limits. Upload the real official PDF or screenshot in ResearchMD."
+        });
+      }
+      attachGuidance(warnings, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Verification", studyType: p.routeKey || "" });
+      return {
+        ok: false,
+        excerptVerified: false,
+        limitsVerifiedStatus: "UNVERIFIED",
+        limitsVerifiedDate: null,
+        isQaGeneratedStub: isStub,
+        profile: p,
+        issues: issues,
+        warnings: warnings
+      };
+    }
+
     if (!fName || !/^[0-9a-f]{64}$/i.test(fSha) || fText.length < 40 || !confirmed) {
+      p.limitsVerifiedStatus = "UNVERIFIED";
+      p.limitsVerifiedDate = null;
       issues.push({
         severity: "P0",
         code: "guideline_excerpt_not_in_capture",
@@ -2259,13 +2305,14 @@
         message: "User-uploaded journal/university guideline capture requires a readable PDF/screenshot with SHA-256, extracted text (>= 40 chars), and user confirmation."
       });
       attachGuidance(issues, context || { title: p.journalName || "User Guideline Upload", studyType: p.routeKey || "" });
-      return { ok: false, limitsVerifiedStatus: "UNVERIFIED", limitsVerifiedDate: null, profile: p, issues: issues };
+      return { ok: false, excerptVerified: false, limitsVerifiedStatus: "UNVERIFIED", limitsVerifiedDate: null, profile: p, issues: issues, warnings: warnings };
     }
     p.limitsVerifiedStatus = "VERIFIED_BY_USER_UPLOAD";
     p.limitsVerifiedDate = String(u.confirmedAt).slice(0, 10);
     p.userUploadedGuidelineFile = fName;
     p.userUploadedGuidelineSha256 = fSha;
     p.userConfirmedBy = String(u.confirmedBy);
+    p.uploadProvenance = clonePlain(prov);
     return {
       ok: true,
       excerptVerified: true,
@@ -2273,9 +2320,54 @@
       limitsVerifiedDate: p.limitsVerifiedDate,
       userUploadedGuidelineFile: fName,
       userUploadedGuidelineSha256: fSha,
+      uploadProvenance: clonePlain(prov),
       profile: p,
       issues: [],
       warnings: []
+    };
+  }
+
+  function derivePilotPersonaOutcome(transcript, evalResult, opts) {
+    var steps = Array.isArray(transcript) ? transcript : [];
+    var ev = evalResult || {};
+    var o = opts || {};
+    var rescuesRequired = 0;
+    var completedCount = 0;
+    var errorsGuidedCount = 0;
+    var interruptedAndResumed = false;
+    var phoneViewportsOnly = steps.length > 0;
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i] || {};
+      if (s.viewportWidthPx && Number(s.viewportWidthPx) > 480) phoneViewportsOnly = false;
+      if (s.interruptedAndResumed) interruptedAndResumed = true;
+      if (s.errorTriggered) {
+        if (s.guidanceUsed) errorsGuidedCount++;
+        else rescuesRequired++;
+      }
+      if (s.completedAction) completedCount++;
+      else rescuesRequired++;
+    }
+    var allStepsCompleted = steps.length >= 5 && completedCount === steps.length;
+    var fixtureScreeningBlocked = Boolean(o.isFixtureScreening || String(o.screeningDerivedMode || "") === "fixture_or_unverified_screening");
+    var derivedSubmissionBlocked = Boolean(ev.submissionBlocked || fixtureScreeningBlocked || !allStepsCompleted);
+    var derivedReadiness = derivedSubmissionBlocked ? "RED" : String(ev.light || "GREEN");
+    var wouldPay = Boolean(rescuesRequired === 0 && !derivedSubmissionBlocked && allStepsCompleted);
+    return {
+      derivedFromTranscript: true,
+      totalSteps: steps.length,
+      completedSteps: completedCount,
+      allStepsCompleted: allStepsCompleted,
+      errorsGuidedCount: errorsGuidedCount,
+      interruptedAndResumed: interruptedAndResumed,
+      phoneViewportsOnly: phoneViewportsOnly,
+      rescuesRequired: rescuesRequired,
+      fixtureScreeningBlocked: fixtureScreeningBlocked,
+      readiness: derivedReadiness,
+      submissionBlocked: derivedSubmissionBlocked,
+      redCount: Array.isArray(ev.red) ? ev.red.length : (derivedSubmissionBlocked ? 1 : 0),
+      amberCount: Array.isArray(ev.amber) ? ev.amber.length : 0,
+      wouldPay: wouldPay,
+      finalPackageSha256: String(o.finalPackageSha256 || "")
     };
   }
 
@@ -2307,7 +2399,8 @@
     checkGuidelineCaptureDomain: checkGuidelineCaptureDomain,
     checkGuidelineExcerptInCapture: checkGuidelineExcerptInCapture,
     checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
-    verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture
+    verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
+    derivePilotPersonaOutcome: derivePilotPersonaOutcome
   };
 
   if (typeof module !== "undefined" && module.exports) {
