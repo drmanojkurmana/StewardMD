@@ -663,3 +663,41 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - Mac tests of the Q4 file: 77.6% on 539 guideline questions with book notes (69.9% before the notes training round), 68.4% on
   933 questions without notes (68.5% before). Not yet measured on a phone.
 - wrangler caps `r2 object put` at 300 MiB; bigger files go up as 40 MB multipart parts through a remote R2 binding.
+
+## Clinical Kompact V1 phone faults and fixes (iPhone 15 Pro, 2026-12-16, branch maik-kompact-convo)
+Ward-round test through the real chat box over USB. Faults and where each is fixed:
+- "Per standard international guidelines" opener: training habit (a fifth of the rows). `dropOpener()` in maik-local.js; a named guideline (NICE 2024) stays.
+- One paragraph: the model ignores layout rules in the system prompt but follows named headings after the question. `outlineFor()` (pack flag `outline`), only with book passages: from memory, long answers invented doses (hyperkalaemia "insulin 10 U/kg"). `breakUp()` is the net for a block of 4 or more sentences.
+- Lost topic: "indetail" read as a new subject. `maikDeslang()` / `unglue()`; "if not improving", "he is allergic to" now continue; a Knowledge Base card sets the topic.
+- Wrong dose with no warning while the book switch was off (magnesium 4 g for asthma). An unchecked dose is now removed (book on) or carries a warning (book off).
+- "dose of magnesium" after asthma opened the supplement label. `drug-dose.js covers()`: the label must list that use, else the book answers.
+- Heat: "Stopped early" note sat inside the medical text and hid a half-written line. `STOPPED_HOT`, `dropHalfLine()`. Serious heat = about 2 words a second, so a warm phone gets 4 to 6 bullets.
+Open: the model itself should be retrained on chat-style, multi-turn answers; these are app-side fixes.
+
+### Card answers (2026-12-16, same branch, inert until the card data ships)
+`maik-cards.js`: a plain disease question ("scrub typhus", "treatment?", "tell me in detail") is laid out from its checked encyclopedia card, with
+headings, bold, bullets and book names. No model run: about 10 ms, works on a hot phone. Anything narrower returns null and the model answers.
+Data = `kb/cards/` (names.json + 64 shards, 16 MB, 5.4 MB zipped) built by medgemma-train `lookup/enc_pack.py`; NOT in the repo yet (owner yes needed).
+No data, or the book switch off = old behaviour. Why not let the model draw dose tables: asked for one it invented total-body irradiation and
+laryngectomy for nasopharyngeal carcinoma.
+
+### Card answers: protocols first (2026-12-16)
+- `maik-cards.js` answers a plain disease question without the model. Order: clinical protocol (`kb/clinical-protocols/<id>.json`, steps plus drug and dose table), then encyclopedia card (`kb/cards/NN.json`), then the book and model.
+- `kb/cards/protocols.json` is hand-written: protocol id to the names that open it. Its `_book` list holds emergencies with no protocol whose card treatment is too thin; those go to the book and model. Add a protocol for one, then move its names out of `_book`.
+- Why: the cards' emergency treatment had holes (hyperkalaemia without insulin, DKA with insulin listed before fluids). A card with no first-line treatment never answers a treatment question.
+- The protocols are `ai_drafted`; clinician review is pending (shown inside Reference, see below).
+- The chat keeps the last question at the top while the answer streams; there is no "Show more" fold (`test/run-maik-answer-start-ui.mjs`).
+
+## Follow-ups and the list under an answer (2026-12-17)
+- The topic of a chat changes only when a question names its own disease. "reaction to it?", "when to start potassium" and "what next" keep the earlier one
+  (`maikCanonTopic` + `SMD_MAIK_CARDS.disease` + `continues()`); `maikResolveFollowup` no longer turns the topic into "next steps for X" or "antibiotics for X".
+  `pkg.asked` carries the typed words, so "treatment" late in a chat opens the protocol. Test: `test/run-maik-long-chat-ui.mjs` (4 long chats on the real screen).
+- Reference, KB page, prescription and web research are rows of one list (`.maik-next`). Card answers return `refs` (full book names, `BOOKS` in `maik-cards.js`); the text has
+  no source line and no "by AI" line (owner: never show it). A protocol not yet clinician-reviewed says so as the last line inside Reference.
+- The Reference list has class `smd-books-keep`: without it `emoji-icons.js` (smd_nobooks) replaces the real books with a fixed "Harrison, Oxford, Davidson" line.
+
+- **Sheets:** `maik-proof.js` draws every heading as a sheet for every engine; a plain bullet list becomes "Key points"; the model's own points sit under "From MaiK's own knowledge". Visible wording is always "Knowledge Base", never "book".
+- **Related clinical figures** (`kb/ai/maik-figs.js` `aboutTest`): the figure's title must name the disease asked (or the chat's topic on a follow-up); children's, pregnancy and single-site figures need the question to say so; a treatment question gets a treatment figure. Nothing fits = no strip. The online strip (`functions/_figures.js`) needs two thirds of the topic words.
+- **Model test on the Mac:** `~/medgemma-train/chat/bench.mjs` runs 100 synthetic chats through `maik-cards.js` + `maik-local.js` with the real model on port 8090.
+
+**How-to-explain follow-ups (2026-12-17).** "Not very naive in medical terms" or "I mean the same topic" carries no new subject: `maikResolveFollowup` asks the held topic again in that style, `maikCanonTopic` drops a trailing "explain simply" from the topic, the server history header tells the model never to define the message's own words, and offline uses `SMD_MAIK_CARDS.how()`.

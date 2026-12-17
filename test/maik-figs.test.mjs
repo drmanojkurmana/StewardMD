@@ -186,3 +186,23 @@ test("kb/ai/maik-figs.js uses ES5 syntax only (no let/const/arrow/class/template
   assert.equal(/\b(let|const|class)\b/.test(src), false, "no ES6 declarations");
   assert.equal(/=>|`/.test(src), false, "no arrow functions or template literals");
 });
+
+test("a figure is about the disease asked and answers the question, or nothing is shown (owner 2026-12-17)", async () => {
+  const req = createRequire(import.meta.url), F = fresh();
+  const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
+  const was = { fetch: globalThis.fetch, cards: globalThis.SMD_MAIK_CARDS };
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  try {
+    const C = req("../maik-cards.js");
+    await C.answer("dka", [], null);   // loads the disease lists
+    globalThis.SMD_MAIK_CARDS = C;
+    const titles = async (q, topic) => { F.reset(); return (await F.search(q, { force: true, rag: RAG, data, topic })).map((x) => x.t); };
+    // These used to carry a vaping-injury algorithm, a diarrhoea table, a genetics chart and the parasite's life cycle.
+    for (const q of ["Etiology pathogenesis pathophysiology and management of Pneumonia CAP", "CAP", "clinical features and treatment of leptospirosis", "tuberculous meningitis diagnosis and treatment", "malaria treatment"])
+      assert.deepEqual(await titles(q), [], q);
+    assert.deepEqual((await titles("acute severe asthma in adult management")).sort(), ["Emergency Management Algorithm for Acute Asthma Exacerbation", "Stepwise Pharmacological Management of Adult Asthma"]);
+    assert.ok((await titles("DKA")).every((t) => !/pediatric/i.test(t)), "no children's chart for an adult question");
+    assert.ok((await titles("atrial fibrillation management")).every((t) => !/without/i.test(t)));
+    assert.ok((await titles("what is the dose", "nasopharyngeal carcinoma")).every((t) => /nasopharyngeal/i.test(t)), "a follow-up keeps the topic");
+  } finally { globalThis.fetch = was.fetch; if (was.cards) globalThis.SMD_MAIK_CARDS = was.cards; else delete globalThis.SMD_MAIK_CARDS; }
+});

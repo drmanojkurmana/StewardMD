@@ -1038,6 +1038,8 @@ export function renderGroundedPrompt(pkg, maxChars) {
     L.push(pkg.newTopic
       ? "=== RECENT CONVERSATION (background only: the clinician has moved to a NEW question; answer it on its own and do NOT merge it with the earlier condition unless they explicitly link the two) ==="
       : "=== RECENT CONVERSATION (for context/continuity; do not repeat it back) ===");
+    // "Not very naive in medical terms" after a simple answer got the word "naive" defined (owner, 2026-12-17).
+    L.push("If the new message names no medical subject of its own and only says HOW to explain (e.g. 'in medical terms', 'simpler', 'not so basic', 'I mean the same topic'), it is an instruction about your LAST answer below: give that same topic again in the way asked. Never define or comment on the words of the message.");
     // Memory (owner, 2026-09-24): the client sends answer GISTS (opening line + key points), not whole
     // answers. The latest answer is what a follow-up refers to, so it keeps the most; older ones less.
     const H = pkg.history.slice(-6);

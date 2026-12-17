@@ -7454,14 +7454,27 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.classList.remove("maik-open");
       setTimeout(function () { try { if (sheet._maikAtmosphere) sheet._maikAtmosphere.destroy(); } catch (e) {} sheet.remove(); scrim.remove(); }, 380);
     }
+    /* START OF THE ANSWER STAYS ON SCREEN (owner 2026-12-16: "the screen is displaying the end of the answer, let it show the start only
+     * and let the user scroll"). The view keeps the last question at the top; the moment the reader drags it, it is theirs until the next one. */
+    var _viewFor = null, _readerMoved = false;
+    if (body) ["touchmove", "wheel"].forEach(function (n) { body.addEventListener(n, function () { _readerMoved = true; }, { passive: true }); });
     function scroll(smooth) {
       if (!body) return;
       requestAnimationFrame(function () {
         if (!body) return;
-        if (smooth) {
-          try { body.scrollTo({ top: body.scrollHeight, behavior: "smooth" }); return; } catch (e) {}
+        var all = body.querySelectorAll(".maik-b"), a = all[all.length - 1], p = all[all.length - 2], max = body.scrollHeight - body.clientHeight, top = max;
+        if (a) {
+          if (!a.classList.contains("you") && p && p.classList.contains("you")) a = p;
+          if (_viewFor !== a) { _viewFor = a; _readerMoved = false; }
+          if (_readerMoved) return;
+          var t = body.scrollTop + a.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+          if (a.classList.contains("you") && a.offsetHeight > body.clientHeight * 0.4) t += a.offsetHeight - 60;   // a long pasted question: its last lines, then the answer
+          top = Math.min(t, max);
         }
-        body.scrollTop = body.scrollHeight;
+        if (smooth) {
+          try { body.scrollTo({ top: top, behavior: "smooth" }); return; } catch (e) {}
+        }
+        body.scrollTop = top;
       });
     }
     // Prepend the faint centered wordmark watermark (§1 .maik-wm) behind the thread the first time a
@@ -7539,7 +7552,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // garbage token ("doze"). Only unambiguous non-clinical slang — applied ONLY in follow-up resolution.
     var _MAIK_DESLANG = { iz: "is", da: "the", doze: "dose", pls: "please", plz: "please", ur: "your", wat: "what", abt: "about", nd: "and", hw: "how" };
     function maikDeslang(s) {
-      return String(s || "").replace(/\b(iz|da|doze|pls|plz|ur|wat|abt|nd|hw)\b/gi, function (w) { return _MAIK_DESLANG[w.toLowerCase()] || w; });
+      // Words typed without the space ("indetail") and slips of "detail": on the phone, 2026-12-16, "Tell me about it
+      // indetail" after nasopharyngeal carcinoma became a new topic and was answered about a painkiller. Same rule: maik-local.js unglue().
+      return String(s || "").replace(/\b(in|more|about|explain)(details?|depth|brief)\b/gi, "$1 $2").replace(/\b(?:detials?|deatils?|detalis?|detaile|detal)\b/gi, "detail")
+        .replace(/\b(iz|da|doze|pls|plz|ur|wat|abt|nd|hw)\b/gi, function (w) { return _MAIK_DESLANG[w.toLowerCase()] || w; });
     }
     var MAIK_CASUAL = ["hi", "hii", "hey", "helo", "hello", "yo", "hiya", "sup", "namaste", "hai"];
     function maikRoute(q, active) {
@@ -7644,11 +7660,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _prev; do { _prev = t; t = t.replace(_px, "").trim(); } while (t && t !== _prev);
       t = t.replace(/^(treat(ment of|ing)?|manage(ment of)?|management of|rx( of)?|mx( of)?|do we treat|to treat|assess(ment of)?|evaluate)\s+/i, "").trim();
       t = t.replace(/\b(management|treatment)\b/gi, "").replace(/\s+/g, " ").trim();
+      // How to explain is not part of the topic: "Alcohol withdrawal explain simply" kept "simply" on every later answer (owner 2026-12-17).
+      t = t.replace(/(.)[\s,]+(?:please\s+)?(?:explain|describe)?(?:\s*\b(?:it|this|me|to me)\b)*\s*\b(?:explain|describe|simply|briefly|in (?:(?:very|more) )?(?:simple|easy|plain|medical|technical|layman'?s?) (?:terms?|words|language|english)|in (?:short|brief|detail))$/i, "$1").trim();
+      // "it ..." is never a topic of its own: the thread keeps the one it had ("it indetail" was saved as the topic, 2026-12-16).
+      // Nor is "reaction to it", nor a short question that names no disease ("when to start potassium"): the second became the topic and the
+      // disease was lost from the third question on (owner 2026-12-17: "its forgetting").
+      var _named = null; try { _named = SMD_MAIK_CARDS.disease(q); } catch (e) {}   // asked on every question: the first call loads the disease list
+      if (typeof _maikTopic !== "undefined" && _maikTopic && _maikTopic.topic) {
+        if (/^(it|its|this|that|them|these|those)\b/i.test(t) || /^(\S+\s+){1,4}(it|them|this|that)$/i.test(t)) return _maikTopic.topic;
+        // An instant KB card saves no turn, so the held topic stands in for it ("pathogenesis" right after one became the topic).
+        try { if (_named === "" && SMD_MAIK_LOCAL.continues(q, _maikTurns.length ? _maikTurns : [{ q: _maikTopic.topic }])) return _maikTopic.topic; } catch (e) {}
+      }
       return t || String(q || "").trim();
     }
     // Generic clinical/request words: a message made ONLY of these has no subject of its own and is a
     // follow-up on the current topic. Shared by maikResolveFollowup() and maikNovelTokens().
-    var GENERIC_FU = /^(ok(ay)?|yes|yeah|yep|sure|please|pls|go|ahead|and|so|also|what|whats|about|the|of|for|in|a|an|is|are|its|it|them|tell|me|give|now|then|this|that|first|second|third|line|initial|choice|best|treatment|treat|therapy|therapies|management|manage|mx|rx|drug|drugs|medication|medications|medicine|medicines|med|meds|recommend|recommended|suggest|suggested|suggestion|suggestions|prescribe|prescribed|prescription|write|writing|should|shall|can|could|would|will|you|we|i|need|use|used|using|which|when|why|how|better|safe|safer|safety|alternative|alternatives|avoid|contraindication|contraindications|interaction|interactions|side|effect|effects|adverse|acute|chronic|severe|mild|moderate|start|starting|begin|prefer|preferred|do|does|to|with|on|or|as|at|than|vs|any|renal|hepatic|kidney|liver|pregnancy|pregnant|elderly|adult|child|children|paediatric|pediatric|neonatal|neonate|geriatric|dose|doses|dosing|option|options|step|steps|investigation|investigations|workup|work-up|test|tests|lab|labs|complication|complications|cause|causes|sign|signs|symptom|symptoms|prognosis|criteria|classification|type|types|feature|features|diagnosis|diagnose|diagnosed|diagnostic|differential|differentials|monitoring|follow|followup|up|red|flag|flags)$/;
+    var GENERIC_FU = /^(ok(ay)?|yes|yeah|yep|sure|please|pls|go|ahead|and|so|also|what|whats|about|the|of|for|in|a|an|is|are|its|it|them|tell|me|give|now|then|this|that|first|second|third|line|initial|choice|best|treatment|treat|therapy|therapies|management|manage|mx|rx|drug|drugs|medication|medications|medicine|medicines|med|meds|recommend|recommended|suggest|suggested|suggestion|suggestions|prescribe|prescribed|prescription|write|writing|should|shall|can|could|would|will|you|we|i|need|use|used|using|which|when|why|how|better|safe|safer|safety|alternative|alternatives|avoid|contraindication|contraindications|interaction|interactions|side|effect|effects|adverse|acute|chronic|severe|mild|moderate|start|starting|begin|prefer|preferred|do|does|to|with|on|or|as|at|than|vs|any|renal|hepatic|kidney|liver|pregnancy|pregnant|elderly|adult|child|children|paediatric|pediatric|neonatal|neonate|geriatric|dose|doses|dosing|option|options|step|steps|investigation|investigations|workup|work-up|test|tests|lab|labs|complication|complications|cause|causes|sign|signs|symptom|symptoms|prognosis|criteria|classification|type|types|feature|features|diagnosis|diagnose|diagnosed|diagnostic|differential|differentials|monitoring|follow|followup|up|red|flag|flags|patho(?:gen|phys)[a-z]*|pathology|a?etio?lo?gy|epidemiology|definition|prevention|prophylaxis|mechanism|mechanisms|presentation)$/;
     // "Write it long": detail, essay, full/complete/comprehensive answer. One predicate, three callers.
     var MAIK_DETAIL_ASK = /(in (more )?detail|detailed|elaborate|in depth|essay|full answer|complete answer|comprehensive|everything about)/;
     function maikResolveFollowup(q) {
@@ -7656,6 +7683,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (t.ts && (Date.now() - t.ts) > 30 * 60 * 1000) { _maikTopic = null; return null; }   // session continuity only
       q = maikDeslang(q);   // "wat iz da treatment doze?" → "what is the treatment dose?" so the branches below match
       var n = maikNorm(q), wc = n.split(" ").filter(Boolean).length;
+      // "Not very naive in medical terms", "I mean explain the same topic": HOW to explain, not a new subject. MaiK defined the word "naive" instead (owner 2026-12-17).
+      if (/\b(?:terms(?! of)|terminology|language|jargon|naive|naively|simpl(?:y|er|e|ify)|layman|dumb|technical|scientific|rephrase|reword|rewrite|easier|english|hindi|telugu|tamil|kannada|malayalam|marathi|bengali|same (?:topic|thing|question)|i mean|i meant)\b/.test(n) && !maikNovelTokens(q).length)
+        return { question: "Explain " + t.topic + " again, this time the way the clinician now asks: \"" + q.replace(/"/g, "").trim() + "\".", depth: "concise", topic: t.topic, retrieval: t.topic };
       var DETAIL_RE = /(in (more )?detail|more detail|detailed answer|detailed|full(er)? answer|elaborate|explain (more|further)|go on|tell me more|in depth|essay|comprehensive|everything)/, DETAIL_START_RE = /^(more|detail|details|elaborate|expand|continue)\b/;
       if (DETAIL_RE.test(n) || DETAIL_START_RE.test(n)) {
         // Owner transcripts 2026-09-21: "How to treat Covid 19 tell me in detail" was rewritten to a
@@ -7669,7 +7699,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Provide a detailed, complete clinical answer on " + t.topic + " covering: " + askD + ". Write it in full, with a section for each aspect asked.", depth: "detailed", topic: t.topic, retrieval: t.topic + " " + askD };
       }
       if (/(antibiotic|antibiotics|abx|antimicrobial|drug of choice|which agent)/.test(n) && wc <= 7) {
-        return { question: "Empiric antimicrobial therapy for " + t.topic + ": agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
+        return { question: "Empiric antimicrobial therapy for " + t.topic + ": agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
       }
       if (/^(dose|dosage|doses|how much)\b/.test(n) || (/\bdose\b/.test(n) && wc <= 6)) {
         var _pop = /\b(paediatric|pediatric|child|neonat)/i.test(n) ? "Paediatric" : (/\b(renal|dialysis|ckd)\b/i.test(n) ? "Renal-adjusted" : (/\b(hepatic|liver)\b/i.test(n) ? "Hepatic-adjusted" : (/\bpregnan/i.test(n) ? "Pregnancy" : "Adult")));
@@ -7689,13 +7719,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: _pop + " doses for the first-line regimen for " + t.topic + ": each drug with dose, route, frequency and duration. Verify locally.", depth: "concise", topic: t.topic, retrieval: t.topic + " first line regimen drug dose route frequency duration" };
       }
       if (/^(what next|whats next|next|next steps?|then( what)?|and then|what to do next)\b/.test(n) || (/\bnext\b/.test(n) && wc <= 4)) {
-        return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: "next steps for " + t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
+        return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
       }
       if (/\b(in pregnancy|pregnan)/.test(n) && wc <= 5) {
-        return { question: t.topic + ": management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
+        return { question: t.topic + ": management considerations in pregnancy.", depth: "concise", topic: t.topic, retrieval: t.topic + " pregnancy management" };
       }
       if (/\b(renal (failure|impairment)|ckd|dialysis|kidney)\b/.test(n) && wc <= 6) {
-        return { question: t.topic + ": management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
+        return { question: t.topic + ": management considerations with renal impairment.", depth: "concise", topic: t.topic, retrieval: t.topic + " renal impairment dose adjustment" };
       }
       var m = q.match(/^(what about|how about|and)\s+(.+)/i);
       if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + ": " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
@@ -7722,7 +7752,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (toksF.length && toksF.every(function (w) { return GENERIC_FU.test(w); })) {
           var ask = q.replace(/^\s*(ok(ay)?|yes|yeah|yep|sure|please|pls)[,!. ]*/i, "").replace(/\?+$/, "").trim();
           if (!ask) return null;                                    // bare "ok"/"yes" → let the ack handling reply
-          return { question: t.topic + ": " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
+          return { question: t.topic + ": " + ask + ".", depth: "concise", topic: t.topic, retrieval: t.topic + " " + ask };
         }
       }
       return null;
@@ -7749,7 +7779,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * receives the recent turns either way; this decides only whether the topic is GLUED onto the
      * question, and it sets pkg.newTopic so the server prompt does not merge the two subjects.
      */
-    var MAIK_FU_FILLER = /^(essay|full|complete|completely|comprehensive|thorough|thoroughly|overview|notes|entire|whole|everything|cover|covering|include|including|aspects|aspect|headings|sections|section|paragraph|paragraphs|long|longer|big|bigger|large|proper|properly|clearly|pathophysiology|pathogenesis|aetiology|etiology|epidemiology|presentation|manifestations|manifestation|clinical|examination|imaging|scan|scans|mri|usg|ultrasound|xray|radiograph|radiology|ecg|ekg|echo|echocardiography|biopsy|culture|cultures|serology|pcr|marker|markers|level|levels|useful|helpful|indicated|indication|indications|role|utility|accuracy|sensitivity|specificity|confirm|confirmed|confirmatory|detect|detected|detects|shows|shown|reveal|reveals|just|only|please|pls|kindly|tell|me|us|give|show|explain|describe|elaborate|like|im|i'?m|am|dumb|layman|simple|simply|simpler|brief|briefly|short|shortly|quick|quickly|one|two|line|lines|word|words|sentence|sentences|point|points|send|order|need|needed|want|wanted|know|mean|meant|say|said|again|also|too|more|less|now|then|here|there|what|whats|which|when|where|why|how|much|many|is|are|was|were|be|been|can|could|should|would|will|shall|may|might|must|about|for|of|in|on|at|to|with|from|by|and|or|but|if|so|not|no|yes|ok|okay|it|its|this|that|these|those|they|them|their|he|she|his|her|we|our|you|your|my|mine|maik|doctor|doc|sir|madam|regarding|same|above|earlier|previous|previously|before|next|other|another|any|some|all|each|every|both|either|neither|such|per|as|than|very|really|actually|exactly|exact|detail|details|detailed|depth|expand|continue|go|ahead|sure|right|correct|wrong|instead|rather|else|anything|something|nothing|everything|thing|things|stuff|info|information|answer|answers|question|questions|reply|response|version|format|table|list|bullet|bullets|summary|summarise|summarize|the|a|an|does|did|do|done|get|got|make|made|take|taken|put|use|used|using|given|start|started|stop|stopped|wait|till|until|beyond|below|greater|lower|higher|level|levels|value|values|normal|high|low|via|through|patient|patients|case|safest|impairment|impaired|insufficiency|dysfunction|adjustment|adjusted|adjust|elderly|children|adults|neonates|infants|compare|compared|comparison|difference|differences|between|versus|timing|time|times|schedule|interval|intervals|frequency|duration|urgency|urgent|priority|role|indication|indications|indicated|contraindicated|preferred|preferable|recommendation|recommendations)$/;
+    var MAIK_FU_FILLER = /^(naive|naively|medical|medically|terms|term|terminology|language|topic|technical|technically|scientific|scientifically|professional|professionally|layperson|laymans|basic|easy|easier|jargon|plain|english|hindi|telugu|tamil|kannada|malayalam|marathi|bengali|understand|understandable|explained|explanation|explaining|childish|student|resident|colleague|expert|beginner|advanced|rephrase|reword|rewrite|simplify|simplified|repeat|asking|asked|way|essay|full|complete|completely|comprehensive|thorough|thoroughly|overview|notes|entire|whole|everything|cover|covering|include|including|aspects|aspect|headings|sections|section|paragraph|paragraphs|long|longer|big|bigger|large|proper|properly|clearly|pathophysiology|pathogenesis|aetiology|etiology|epidemiology|presentation|manifestations|manifestation|clinical|examination|imaging|scan|scans|mri|usg|ultrasound|xray|radiograph|radiology|ecg|ekg|echo|echocardiography|biopsy|culture|cultures|serology|pcr|marker|markers|level|levels|useful|helpful|indicated|indication|indications|role|utility|accuracy|sensitivity|specificity|confirm|confirmed|confirmatory|detect|detected|detects|shows|shown|reveal|reveals|just|only|please|pls|kindly|tell|me|us|give|show|explain|describe|elaborate|like|im|i'?m|am|dumb|layman|simple|simply|simpler|brief|briefly|short|shortly|quick|quickly|one|two|line|lines|word|words|sentence|sentences|point|points|send|order|need|needed|want|wanted|know|mean|meant|say|said|again|also|too|more|less|now|then|here|there|what|whats|which|when|where|why|how|much|many|is|are|was|were|be|been|can|could|should|would|will|shall|may|might|must|about|for|of|in|on|at|to|with|from|by|and|or|but|if|so|not|no|yes|ok|okay|it|its|this|that|these|those|they|them|their|he|she|his|her|we|our|you|your|my|mine|maik|doctor|doc|sir|madam|regarding|same|above|earlier|previous|previously|before|next|other|another|any|some|all|each|every|both|either|neither|such|per|as|than|very|really|actually|exactly|exact|detail|details|detailed|depth|expand|continue|go|ahead|sure|right|correct|wrong|instead|rather|else|anything|something|nothing|everything|thing|things|stuff|info|information|answer|answers|question|questions|reply|response|version|format|table|list|bullet|bullets|summary|summarise|summarize|the|a|an|does|did|do|done|get|got|make|made|take|taken|put|use|used|using|given|start|started|stop|stopped|wait|till|until|beyond|below|greater|lower|higher|level|levels|value|values|normal|high|low|via|through|patient|patients|case|safest|impairment|impaired|insufficiency|dysfunction|adjustment|adjusted|adjust|elderly|children|adults|neonates|infants|compare|compared|comparison|difference|differences|between|versus|timing|time|times|schedule|interval|intervals|frequency|duration|urgency|urgent|priority|role|indication|indications|indicated|contraindicated|preferred|preferable|recommendation|recommendations|improve|improves|improving|improved|respond|responds|responding|fail|fails|failed|failing|refractory|worse|worsens|worsening|deteriorates|deteriorating|persists|persistent|starting|begin|stopping|add|adding|hold|switch|switching|change|escalate|taper|allergic|allergy|intolerant|prepare|preparing|preparation|giving|target|targets|goal|goals|after|during|without|available|unavailable|work|works|working)$/;
     // Uppercase tokens that are notation, not a topic ("IV", "BD", "ICU"), so they never count as a new subject.
     var MAIK_ACRO_OK = /^(OK|IV|IM|PO|SC|SL|PR|BD|TDS|TID|OD|QID|HS|ICU|ER|ED|OPD|IPD|MG|ML|KG|HR|BP|RR|CT|MRI|USG|CXR|CBC|ABG|LFT|RFT|KFT|TFT|ECG|EKG|PRN|SOS|STAT|RX|MX|DX|DDX|HX|PT|ASAP|FYI|MEQ|MMOL|DL|IU|GM|MCG|HRS|MIN|VS)$/;
     function maikThreadBag() {
@@ -7924,7 +7954,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }).catch(function () { if (_stopped) return; _fsResumeW(); _webFail(); });
     }
     function maikWebChipEl(q) {
-      var rb = document.createElement("button"); rb.className = "maik-chip maik-webchip"; rb.innerHTML = svg("search", "smd-ico") + " Research";
+      var rb = document.createElement("button"); rb.className = "maik-chip maik-webchip"; rb.innerHTML = svg("search", "smd-ico") + " Research on the web";
       rb.setAttribute("data-maik-web", q);   // delegated body listener: survives a reopened thread
       return rb;
     }
@@ -8362,6 +8392,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             '<div class="maik-tools"><button type="button" class="maik-kbmore" data-kb-more="' + maikEscH(er.id) + '"><span>Read more in StewardMD KB<span class="maik-kbmore-sub">' + maikEscH(er.title) + '</span></span><span class="maik-kbmore-go" aria-hidden="true">→</span></button>' + maikEdgeAskChip(question) + '</div>');
           try { scroll(); } catch (e) {}
           if (!er.corrected) maikEdgeAutoOpen(_kh, er, question, "[data-kb-more]");
+          // The card is what the thread is now about: "Scrub typhus" then "drug of choice in pregnancy" was answered about preterm labour (iPhone 2026-12-16).
+          try { if (maikV2()) _maikTopic = { topic: er.title, question: question, depth: "concise", lastDrug: null, ts: Date.now() }; } catch (e) {}
           return true;
         }
         return false;
@@ -8592,17 +8624,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // A site badge or icon is not a figure: anything under 240 x 140 real pixels goes.
           im.addEventListener("load", function () { if (im.naturalWidth && (im.naturalWidth < 240 || im.naturalHeight < 140)) drop(); });
         });
-        var before = bubble.querySelector(".maik-refine, .maik-followups, .maik-proof-fu");
+        var before = bubble.querySelector(".maik-next, .maik-refine, .maik-followups, .maik-proof-fu");
         bubble.insertBefore(strip, before || null);
         _persist();
         function _persist() { try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {} }
       }).catch(function () {});
     }
-    function maikRedrawFigsStrip(bubble, question, cacheKey, active) {
+    function maikRedrawFigsStrip(bubble, question, cacheKey, active, topic) {
       var F = window.SMD_MAIK_FIGS;
       if (!F || !F.flagOn || !F.flagOn() || !question || !bubble) return;
       if (bubble.querySelector(".maik-rfigs")) return;
-      F.search(question).then(function (figs) {
+      F.search(question, { topic: topic || "" }).then(function (figs) {
         if (!figs || !figs.length || !bubble || !bubble.isConnected || bubble.querySelector(".maik-rfigs")) return;
         var rmOff = false;
         try { rmOff = localStorage.getItem("smd_remote_media") === "0"; } catch (e) {}
@@ -8633,7 +8665,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         strip.className = "maik-figs maik-rfigs" + (cleanList.length === 1 ? " one" : "");
         strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
         strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
-        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-next, .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
         strip.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         bubble.insertBefore(strip, before || null);
         try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = maikCleanHtmlForStore(bubble.innerHTML); } catch (e) {}
@@ -8786,6 +8818,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _fuParsed = _proofOn ? SMD_MAIK_PROOF.parseFollowups(md, r && r.followups) : { text: maikStripMarkers(md), followups: [] };
       md = _fuParsed.text;
       var _proofFollowups = _fuParsed.followups || [];
+      // The on-device model's "Reference: ..." line belongs in the Reference row, not in the answer.
+      var _refLine = "";
+      if (r && r.engine === "local") md = md.replace(/\n\nReference: ([^\n]+)/, function (m, t) { _refLine = t; return ""; });
       var _refine = maikParseRefine(md); md = _refine.text;   // strip the @@REFINE@@ block; its chips render below
       // Only an EMPTY or a short refusal-only reply becomes the "limited material" card. This regex used to
       // run over the whole answer, so a correct, finished answer that merely said "AJCC 8th does not
@@ -8811,13 +8846,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // numbered list (identical numbering to what the model was given) so citations line up.
       // A drug-database answer has exactly one source; the KB titles the package carried would be
       // borrowed authority (owner transcript 2026-09-19: "4 sources" under an ondansetron dose).
-      var srcArr = (r && r.engine === "drugdb") ? ["StewardMD Drugs Database (official label)"]
+      var srcArr = (r && r.refs && r.refs.length) ? r.refs : _refLine ? [_refLine] : (r && r.engine === "drugdb") ? ["StewardMD Drugs Database (official label)"]
         : (r && r.engine === "codedb") ? ["StewardMD ICD and scheme databases (reference data, no AI)"]
         : (pkg && pkg.sources && pkg.sources.length) ? pkg.sources.map(function (s) { return s.title; })
         : ((window.SMD_MaiK && SMD_MaiK.sourceList) ? SMD_MaiK.sourceList(pkg).map(function (s) { return s.title; })
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
+      srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
       var bookSvg = MK.book;
-      var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + srcArr.length + ' source' + (srcArr.length > 1 ? 's' : '') + '</summary><ol>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
       var gradeHTML = "";
       if (_hasProofSents && srcArr.length) {
         try {
@@ -8848,14 +8884,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
-      } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
-        var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
-        var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
-        // Toggle is handled by the delegated body listener (below) so it keeps working after a
-        // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src,.maik-freecheck") || null);
-      } else { think.innerHTML = full; }
+      } else { think.innerHTML = full; }   // always open in full: no "Show more" fold (owner 2026-12-16)
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
@@ -8883,12 +8912,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _kbNm = _maikKbName || topicLabel || "this topic";
           think.insertAdjacentHTML("beforeend",
             '<button type="button" class="maik-kbmore" data-kb-more="' + maikEscH(_maikKbId) + '">' +
-              '<span class="maik-kbmore-ic">' + MK.spark + '</span>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>' +
               '<span>Read more in StewardMD KB<span class="maik-kbmore-sub">' + maikEscH(_kbNm) + '</span></span>' +
-              '<span class="maik-kbmore-go" aria-hidden="true">→</span>' +
             '</button>');
         }
       } catch (e) {}
+      // Reference and the KB page open the list that prescription and web research join below.
+      [":scope > .maik-src", ":scope > .maik-kbmore"].forEach(function (s) { var el = think.querySelector(s); if (el) _maikNextRow(think).appendChild(el); });
       var refineHTML = maikRefineHTML(question, _refine.chips);
       if (refineHTML) think.insertAdjacentHTML("beforeend", refineHTML);
       // Related figures (owner, 2026-09-18): the search-result image from a trusted medical page with
@@ -8896,12 +8926,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // it (SMD_AI.figures -> /api/ai/figures -> TinyFish). The image is loaded by the phone straight
       // from the source site: nothing hosted, cached or regenerated by us. Hidden when nothing fits,
       // and any image that fails to load removes its own card, so a broken hotlink never shows.
-      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active); } catch (e) {}
+      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active, topicLabel); } catch (e) {}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
       var chipsHTML = (_proofOn && _proofFollowups.length)
         ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
-        : maikFollowupsHTML(pkg, question, assume);
-      if (_proofOn && _proofFollowups.length && assume && maikIsAssumeRelevant(assume, question, "")) {
+        : maikFollowupsHTML(pkg, question, active ? assume : null);   // without a case the list's own web row does the same search
+      if (active && _proofOn && _proofFollowups.length && assume &&maikIsAssumeRelevant(assume, question, "")) {
         chipsHTML += '<div class="maik-followups"><button class="maik-fu" data-maik-web="' + maikEscH(question) + '">' + svg("search", "smd-ico") + ' Different topic: search the web</button></div>';
       }
       if (chipsHTML) think.insertAdjacentHTML("beforeend", chipsHTML);
@@ -8925,7 +8955,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           _rxc.className = "maik-chip maik-rx";
           // Owner, 2026-11-14: the footer under an answer was overwhelming. Prescription and Research
           // now share one quiet row; the pre-fill is said once, in the label, not in brackets.
-          _rxc.textContent = _isTx ? "℞ Prescribe from this" : "℞ Create prescription";
+          _rxc.innerHTML = '<span class="maik-rowic" aria-hidden="true">℞</span> ' + (_isTx ? "Prescribe from this" : "Create prescription");
           if (_isTx) _rxc.setAttribute("aria-label", "Create prescription, pre-filled from this answer");
           _rxc.addEventListener("click", function () { try { SMD_RX.open({ topic: topicLabel || question, pkg: pkg, answerText: md }); } catch (e) {} });
           _maikNextRow(think).appendChild(_rxc);
@@ -9139,10 +9169,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _bookStatus = function (ev) {
         var d = (ev && ev.detail) || {};
         if (_maikDone || _streamStarted) { window.removeEventListener("maik:local-status", _bookStatus); return; }
-        var t = d.stage === "searching" ? "MaiK is going through your offline book"
-          : d.stage === "grounded" ? (d.passages ? "Found " + d.passages + " passage" + (d.passages === 1 ? "" : "s") + " in your " + (d.guide ? "guidelines and textbooks" : "offline book") + ". Writing the answer"
-            : "Nothing on this in your offline book. MaiK is answering from its own knowledge")
-          : d.stage === "memory" ? (d.off ? "Book is off in Settings. MaiK is answering from its own knowledge" : "This model does not read the book. Answering from its own knowledge") : "";
+        var t = d.stage === "searching" ? "MaiK is going through your Knowledge Base"
+          : d.stage === "grounded" ? (d.passages ? "Found " + d.passages + " passage" + (d.passages === 1 ? "" : "s") + " in your Knowledge Base. Writing the answer"
+            : "Nothing on this in your Knowledge Base. MaiK is answering from its own knowledge")
+          : d.stage === "memory" ? (d.off ? "Knowledge Base is off in Settings. MaiK is answering from its own knowledge" : "This model does not read the Knowledge Base. Answering from its own knowledge") : "";
         if (!t) return;
         _clearStages();   // the book status replaces the timed reassurance lines
         try { think.innerHTML = maikBufferHTML(t, "maik-thinking"); scroll(); } catch (e) {}
@@ -9204,6 +9234,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         })
         .then(function (pkg) {
           if (pkg && question) pkg.question = question;
+          if (pkg && _maikLocalTurn) pkg.asked = userQ;   // the typed words: "treatment" opens the protocol, the rewritten sentence does not
           /* CAPTURE THE KB DISEASE ID HERE, while the package still has one.
            *
            * The "Read more in StewardMD KB" chip needs the disease id, and this is the last point
@@ -9277,11 +9308,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
-              // than on a line of its own, the box never shrinks mid-stream, and the view follows the
-              // answer only while the doctor is already at the bottom.
-              var _bd = document.getElementById("maikBody"), _pin = !_bd || (_bd.scrollHeight - _bd.scrollTop - _bd.clientHeight) < 96;
+              // than on a line of its own, the box never shrinks mid-stream, and scroll() keeps the start in view.
               maikPatchStream(_live(), rn);   // live bubble, so the typewriter continues even after close→reopen
-              if (_pin) { try { scroll(); } catch (e) {} }
+              try { scroll(); } catch (e) {}
             };
             if (!_paintedOnce) { _paintedOnce = true; paint(); } else { _paintT = setTimeout(paint, 50); }
           };

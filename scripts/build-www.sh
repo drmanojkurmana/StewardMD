@@ -234,6 +234,7 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 [ -d kb/protocols ] && cp -R kb/protocols/. "$WWW/kb/protocols/"
 # Knowledge Library clinical protocols (kb-protocols.js): the catalogue + one JSON per protocol, plain
 # static content in the same trust tier. Built/validated by scripts/build-clinical-protocols.mjs.
+[ -d kb/cards ] && mkdir -p "$WWW/kb/cards" && cp kb/cards/*.json "$WWW/kb/cards/"   # offline MaiK card answers
 [ -d kb/clinical-protocols ] && mkdir -p "$WWW/kb/clinical-protocols" && cp kb/clinical-protocols/*.json "$WWW/kb/clinical-protocols/"
 # Specialty kits (specialty-kits.js): the built kit bundle, plus the WHO growth-standard LMS tables the
 # paediatric growth tool fetches on first use. Plain static content, same trust tier. Built/validated by

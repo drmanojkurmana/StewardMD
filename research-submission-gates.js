@@ -3280,6 +3280,94 @@
         help: "Open ResearchMD -> Target Journal Profile -> Verify Live Journal Domain.",
         tpl: "Same-Domain Journal Guideline Verification",
         ex: "BMJ Open must capture from bmjopen.bmj.com (or report HTTP 403 honestly), never from journals.plos.org."
+      },
+      guideline_excerpt_not_in_capture: {
+        what: "Your target journal/university profile is marked VERIFIED, but the captured guideline file does not contain the quoted excerpt or stated word limits.",
+        why: "Claiming limits are verified from an HTTP 403 page, JS challenge, or university homepage misleads authors into trusting unverified caps.",
+        next: "Mark limitsVerifiedStatus as UNVERIFIED until you open the official guidelines page (" + String(it.sourceUrl || "journal instructions") + ") in your browser or upload a screenshot/PDF of the instructions.",
+        help: "Open ResearchMD -> Target Journal Profile -> Check Live Guidelines or Upload Screenshot.",
+        tpl: "Verified Journal Limits Status: UNVERIFIED (check live page before submitting)",
+        ex: "Open " + String(it.sourceUrl || "the official guidelines URL") + " in your browser, confirm the word/table caps, or upload the instruction PDF."
+      },
+      guideline_limits_unverified_check_live: {
+        what: "Automated verification of your target journal/university limits was blocked or incomplete (" + String(it.captureStatus || "UNVERIFIED") + ").",
+        why: "Many publishers block automated fetches (HTTP 403 or JS challenge), so ResearchMD cannot guarantee the cached word and table limits are current.",
+        next: "Open " + String(it.sourceUrl || "the target journal guidelines page") + " directly in your browser and confirm the abstract, main-text, and table limits before submitting.",
+        help: "Open ResearchMD -> Target Journal Profile -> Open Live Guidelines URL.",
+        tpl: "Manual Guideline Check Checklist: Abstract words | Main words | References | Tables",
+        ex: "Tap the journal guidelines link, verify current word/table caps, and proceed when confirmed."
+      },
+      model_narrative_contradiction: {
+        what: "Your manuscript Abstract Conclusion or Discussion contradicts the fitted multivariable model (" + String(it.detail || it.message || "direction or significance mismatch") + ").",
+        why: "Calling a statistically significant predictor non-significant (or calling an OR < 1.00 a positive association) causes immediate peer-reviewer rejection.",
+        next: "Tap 'Sync Narrative to Model Results' so Abstract Conclusion and Discussion state each predictor's exact direction (OR > 1 vs < 1) and significance (p < 0.05 vs >= 0.05).",
+        help: "Open ResearchMD -> Results & Discussion -> Sync Narrative to Fitted Model.",
+        tpl: "Model-Bound Sentence: [Predictor] showed aOR [value] (95% CI [low]-[high], p [sig/ns]).",
+        ex: "Microalbuminuria was strongly and significantly associated with DR (aOR 12.42, p < 0.001), whereas hypertension (aOR 0.81, p = 0.695) was inverse and non-significant."
+      },
+      etdrs_mapping_contradiction: {
+        what: "Your ETDRS grade definitions overlap or contradict the dataset NPDR/STDR counts (" + String(it.detail || it.message || "ETDRS grade mapping mismatch") + ").",
+        why: "Assigning the same ETDRS grade (such as grade 3) to both NPDR and STDR, or stating definitions that do not match the dataset counts, causes reviewers to reject the outcome classification.",
+        next: "Tap 'Sync ETDRS Definitions to Dataset' so Methods states the exact non-overlapping mapping used by the dataset (grade 0 = no DR; grade 1 = NPDR; grades 2-3 = STDR).",
+        help: "Open ResearchMD -> Methods -> ETDRS Grading Definition Sync.",
+        tpl: "Non-Overlapping ETDRS Mapping: grade 0 = no DR | grade 1 = NPDR | grades 2-3 = STDR",
+        ex: "ETDRS grade 0 = no diabetic retinopathy; grade 1 = mild-to-moderate NPDR; grades 2-3 = referable/sight-threatening DR (STDR)."
+      },
+      unbound_flow_counts: {
+        what: "Participant screening/exclusion flow numbers in the manuscript (" + String(it.detail || it.message || "unprovenanced flow count") + ") were not entered in Intake or do not add up to the dataset N.",
+        why: "Writing '154 screened, 14 excluded' without recording those counts in your intake form risks inventing participant flow numbers.",
+        next: "Open Study Intake -> Participant Flow, enter your true screened count and exclusion reasons (or mark 'Screening log not recorded' so the manuscript states that honestly).",
+        help: "Open ResearchMD -> Study Intake -> Participant Screening & Exclusion Flow.",
+        tpl: "Flow Arithmetic: Screened - Excluded (with reason counts) = Analysed Dataset N",
+        ex: "Screened: 154 | Excluded: 14 (6 media opacity, 5 prior vitrectomy, 3 declined) | Analysed: 140."
+      },
+      guideline_excerpt_hash_mismatch: {
+        what: "The journal guideline excerpt or SHA-256 hash in your profile does not match guideline-source.txt (or conflates reporting guidelines with journal limits).",
+        why: "Two conflicting excerpt hashes in the same package look like tampered or mismatched verification records.",
+        next: "Tap 'Re-sync Guideline Source Log' so Journal Profile Excerpt and Reporting Guideline (EQUATOR) Excerpt are stored with one consistent SHA-256 each.",
+        help: "Open ResearchMD -> Target Journal Profile -> Re-sync Guideline Source Log.",
+        tpl: "Separate Excerpts: [Journal Limits Excerpt + SHA] | [EQUATOR Reporting Excerpt + SHA]",
+        ex: "Journal Excerpt SHA matches profile guidelineExcerptSha256; EQUATOR STROBE/CARE/PRISMA excerpt logged separately."
+      },
+      generated_guideline_stub_rejected: {
+        what: "A QA-generated or engine-created stub PDF (" + String(it.fileName || "guideline stub") + ") was supplied as journal/university guideline evidence.",
+        why: "Only a real user-uploaded official PDF/screenshot (with session provenance) or a live capture containing the limit text can mark limits as VERIFIED.",
+        next: "Open " + String(it.sourceUrl || "the official journal/university guidelines page") + " in your browser, save/screenshot the real instructions page, and upload it in Target Journal Profile (or proceed with limits marked UNVERIFIED).",
+        help: "Open ResearchMD -> Target Journal Profile -> Upload Real Official Guideline PDF/Screenshot.",
+        tpl: "Real User Upload Provenance: fileSha256 + uploadedBy + sessionId + uploadedAt",
+        ex: "Download official RGUHS dissertation circular PDF from rguhs.ac.in and upload it; never use a generated stub."
+      },
+      pilot_package_mismatch: {
+        what: "The pilot persona outcome (" + String(it.detail || it.message || "readiness mismatch") + ") contradicts the bound package readiness or signing provenance.",
+        why: "Claiming AMBER/GREEN or authenticated signing on a RED QA-simulated package misleads reviewers and hides blocked submission gates.",
+        next: "Derive the pilot persona readiness, submissionBlocked, and signing mode directly from the bound package JSON using derivePilotPersonaOutcome.",
+        help: "Open ResearchMD -> Pilot Persona Runner -> Re-derive Outcome from Bound Package.",
+        tpl: "Single Source of Truth: persona.derivedOutcome === boundPackage.readiness / submissionBlocked",
+        ex: "When boundPackage.readiness === 'RED' (QA_SIMULATED), persona derivedOutcome must also be RED / submissionBlocked=true."
+      },
+      pilot_identity_mismatch: {
+        what: "The doctor's entered identity/IEC (" + String(it.detail || it.message || "author or IEC mismatch") + ") does not match the bound package manuscript or intake provenance.",
+        why: "Exporting a manuscript bearing another person's name or IEC number instead of what the doctor typed is an authorship integrity failure.",
+        next: "Tap 'Sync Package to Entered Identity' so the manuscript title page, declarations, cover letter, and intake provenance use the exact authors and IEC entered by the doctor.",
+        help: "Open ResearchMD -> Author & Ethics Intake -> Re-bind Manuscript & Cover Letter.",
+        tpl: "Identity Single Source: enteredAuthors === intakeProvenance.authors === manuscript.authors",
+        ex: "Entered 'DR. SIDDHARTH HEGDE' and 'IEC/BMCRI/2023/112' must appear identically in intake-provenance.json and thesis.pdf."
+      },
+      cover_status_mismatch_when_blocked: {
+        what: "A blocked package cover letter still says 'Ready for Journal Submission' instead of 'PREVIEW - SUBMISSION BLOCKED'.",
+        why: "Sending a blocked draft with a cover letter claiming it is ready for submission misleads both the doctor and journal editors.",
+        next: "Derive the cover letter Status line and page-1 banner directly from readiness.submissionBlocked so blocked exports always display PREVIEW - SUBMISSION BLOCKED.",
+        help: "Open ResearchMD -> Export Package -> Refresh Cover Letter & Banner Status.",
+        tpl: "Cover Status Binding: submissionBlocked ? 'PREVIEW - SUBMISSION BLOCKED' : 'Ready for Submission'",
+        ex: "When submissionBlocked is true, cover letter prints 'Status: PREVIEW - SUBMISSION BLOCKED' on page 1."
+      },
+      unverified_genuine_claim: {
+        what: "A genuine GREEN submission claim was made (" + String(it.detail || it.message || "missing bound package hash, signing events, or verified guideline") + ") without full cryptographic and session evidence.",
+        why: "Marking a pilot attempt GREEN without a bound banner-free package hash, distinct per-author authenticated signing events, and verified guideline limits creates a fake-GREEN.",
+        next: "Either complete real per-author authenticated signing + official guideline upload to produce a bound GREEN package with SHA-256, or keep the attempt honestly RED (QA_SIMULATED) with preview only.",
+        help: "Open ResearchMD -> Submission Readiness -> Complete Per-Author Signing & Guideline Upload.",
+        tpl: "Genuine GREEN Requirements: [boundPackageSha256 (64 hex)] + [perAuthorSigningEvents] + [verified guideline]",
+        ex: "Until a real user-uploaded guideline and distinct per-author signing events bind to a non-blocked package.json, readiness stays RED."
       }
     };
 
@@ -3451,6 +3539,405 @@
     return issues;
   }
 
+  function checkCrossSectionalModelNarrativeConsistency(manuscriptText, stats, context) {
+    var txt = String(manuscriptText || "");
+    var st = stats || {};
+    var issues = [];
+    var maOr = Number(st.microalbAdjOr);
+    var maP = Number(st.microalbP);
+    var sbpOr = Number(st.sbpAdjOr);
+    var sbpP = Number(st.sbpP);
+
+    if (isFinite(maOr) && isFinite(maP) && maP < 0.05 && maOr > 1) {
+      if (/microalbuminuria[^.]{0,120}(?:not\s+statistically\s+significant|non-?significant|did\s+not\s+reach\s+statistical\s+significance|not\s+independently\s+associated)/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "microalbuminuria has aOR " + maOr.toFixed(2) + " (p=" + (maP < 0.001 ? "<0.001" : maP.toFixed(3)) + ") but text calls it non-significant",
+          message: "Model narrative contradiction: microalbuminuria is statistically significant (aOR " + maOr.toFixed(2) + ", p=" + (maP < 0.001 ? "<0.001" : maP.toFixed(3)) + ") but the manuscript text describes it as non-significant."
+        });
+      }
+      var absMatch = txt.match(/Conclusions?:([\s\S]{0,600})(?:Keywords:|1\.\s+Introduction|Introduction)/i);
+      if (absMatch && !/microalbuminuria|uacr/i.test(absMatch[1])) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "Abstract Conclusion omits microalbuminuria despite aOR " + maOr.toFixed(2) + " (p<0.001)",
+          message: "Model narrative contradiction: Abstract Conclusion omits microalbuminuria even though it is a statistically significant predictor (aOR " + maOr.toFixed(2) + ") in the fitted multivariable model."
+        });
+      }
+    }
+
+    if (isFinite(sbpOr) && sbpOr < 1) {
+      if (/(?:hypertension|systolic\s+blood\s+pressure|sbp)[^.]{0,120}(?:positive\s+point\s+estimate|positive\s+association|increased\s+odds)/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "model_narrative_contradiction",
+          detail: "hypertension/SBP has inverse aOR " + sbpOr.toFixed(2) + " (<1.00) but text claims positive point estimate or increased odds",
+          message: "Model narrative contradiction: hypertension/SBP has an inverse adjusted OR (" + sbpOr.toFixed(2) + " < 1.00" + (isFinite(sbpP) ? ", p=" + sbpP.toFixed(3) : "") + ") but the manuscript text claims a positive point estimate or increased odds."
+        });
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "Cross-Sectional Model Narrative Check" });
+    }
+    return issues;
+  }
+
+  function checkEtdrsMappingConsistency(manuscriptText, stats, context) {
+    var txt = String(manuscriptText || "");
+    var st = stats || {};
+    var issues = [];
+
+    function extractGrades(pattern) {
+      var m = txt.match(pattern);
+      if (!m) return [];
+      var lo = Number(m[1]);
+      var hi = m[2] != null ? Number(m[2]) : lo;
+      var out = [];
+      if (isFinite(lo) && isFinite(hi) && hi >= lo && hi - lo <= 10) {
+        for (var g = lo; g <= hi; g++) out.push(g);
+      }
+      return out;
+    }
+
+    var npdrGrades = extractGrades(/ETDRS[^.]{0,160}grades?\s*(\d)(?:\s*[-]\s*(\d))?[^.;\n]{0,80}(?:non-proliferative|\bNPDR\b)/i);
+    if (!npdrGrades.length) {
+      npdrGrades = extractGrades(/grades?\s*(\d)(?:\s*[-]\s*(\d))?\s*=\s*[^.;\n]{0,60}(?:non-proliferative|\bNPDR\b)/i);
+    }
+    var stdrGrades = extractGrades(/grades?\s*(\d)(?:\s*[-]\s*(\d))?[^.;\n]{0,80}(?:sight-threatening|\bSTDR\b)/i);
+    if (npdrGrades.length && stdrGrades.length) {
+      var overlap = [];
+      for (var i = 0; i < npdrGrades.length; i++) {
+        if (stdrGrades.indexOf(npdrGrades[i]) !== -1) overlap.push(npdrGrades[i]);
+      }
+      if (overlap.length) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "ETDRS grade(s) " + overlap.join(", ") + " appear in both NPDR (" + npdrGrades.join(",") + ") and STDR (" + stdrGrades.join(",") + ") definitions",
+          message: "ETDRS mapping contradiction: grade(s) " + overlap.join(", ") + " overlap between NPDR and STDR definitions in Methods."
+        });
+      }
+    }
+
+    if (st.npdrCount != null) {
+      var npdrM = txt.match(/NPDR\s*(?:\(|,)?\s*n\s*=\s*(\d+)/i);
+      if (npdrM && Number(npdrM[1]) !== Number(st.npdrCount)) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "NPDR count n=" + npdrM[1] + " contradicts dataset npdrCount=" + st.npdrCount,
+          message: "ETDRS mapping contradiction: stated NPDR count (" + npdrM[1] + ") does not match dataset count (" + st.npdrCount + ")."
+        });
+      }
+    }
+    if (st.stdrCount != null) {
+      var stdrM = txt.match(/STDR\s*(?:\(|,)?\s*n\s*=\s*(\d+)/i);
+      if (stdrM && Number(stdrM[1]) !== Number(st.stdrCount)) {
+        issues.push({
+          severity: "P0",
+          code: "etdrs_mapping_contradiction",
+          detail: "STDR count n=" + stdrM[1] + " contradicts dataset stdrCount=" + st.stdrCount,
+          message: "ETDRS mapping contradiction: stated STDR count (" + stdrM[1] + ") does not match dataset count (" + st.stdrCount + ")."
+        });
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "ETDRS Mapping Check" });
+    }
+    return issues;
+  }
+
+  function checkFlowCountBinding(manuscriptText, flowIntake, datasetN, context) {
+    var txt = String(manuscriptText || "");
+    var f = flowIntake || null;
+    var n = Number(datasetN);
+    var issues = [];
+    var mScr = txt.match(/(\d+)\s+(?:consecutive\s+)?(?:adults|patients|participants|records)[^.\n]{0,40}screened\s+for\s+eligibility/i);
+    var mExc = txt.match(/(\d+)\s+were\s+excluded\s+before\s+enrolment/i);
+    var hasFlowClaims = Boolean(mScr || mExc);
+
+    if (hasFlowClaims) {
+      if (!f || f.notRecorded) {
+        issues.push({
+          severity: "P0",
+          code: "unbound_flow_counts",
+          detail: "manuscript states screening/exclusion counts without recorded participantFlow intake",
+          message: "Participant flow counts appear in manuscript text, but no participantFlow counts were recorded in intake provenance."
+        });
+      } else {
+        var scr = Number(f.screenedCount);
+        var exc = Number(f.excludedCount);
+        var ana = Number(f.analysedCount);
+        if (mScr && Number(mScr[1]) !== scr) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript screened count " + mScr[1] + " != intake screenedCount " + scr,
+            message: "Manuscript screened count (" + mScr[1] + ") does not match intake participantFlow.screenedCount (" + scr + ")."
+          });
+        }
+        if (mExc && Number(mExc[1]) !== exc) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "manuscript excluded count " + mExc[1] + " != intake excludedCount " + exc,
+            message: "Manuscript excluded count (" + mExc[1] + ") does not match intake participantFlow.excludedCount (" + exc + ")."
+          });
+        }
+        if (isFinite(scr) && isFinite(exc) && isFinite(n) && (scr - exc !== n || (isFinite(ana) && ana !== n))) {
+          issues.push({
+            severity: "P0",
+            code: "unbound_flow_counts",
+            detail: "flow arithmetic " + scr + " - " + exc + " != dataset N " + n,
+            message: "Participant flow arithmetic failed: screened (" + scr + ") minus excluded (" + exc + ") must equal analysed dataset N (" + n + ")."
+          });
+        }
+        if (Array.isArray(f.exclusionReasons)) {
+          var reasonSum = 0;
+          for (var i = 0; i < f.exclusionReasons.length; i++) {
+            reasonSum += Number((f.exclusionReasons[i] && f.exclusionReasons[i].count) || 0);
+          }
+          if (isFinite(exc) && reasonSum !== exc) {
+            issues.push({
+              severity: "P0",
+              code: "unbound_flow_counts",
+              detail: "exclusionReasons sum " + reasonSum + " != excludedCount " + exc,
+              message: "Sum of exclusion reason counts (" + reasonSum + ") does not equal excludedCount (" + exc + ")."
+            });
+          }
+        }
+      }
+    }
+
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: "cross_sectional", title: "Participant Flow Binding Check" });
+    }
+    return issues;
+  }
+
+  function checkPilotPackageConsistency(personaObj, boundPackage, context) {
+    var p = personaObj || {};
+    var pkg = boundPackage || {};
+    var out = p.derivedOutcome || p.finalReadiness || {};
+    var issues = [];
+    if (String(out.readiness || "") !== String(pkg.readiness || "")) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona readiness '" + String(out.readiness || "") + "' != bound package '" + String(pkg.readiness || "") + "'",
+        message: "Pilot persona readiness (" + String(out.readiness || "") + ") contradicts bound package readiness (" + String(pkg.readiness || "") + ")."
+      });
+    }
+    if (Boolean(out.submissionBlocked) !== Boolean(pkg.submissionBlocked)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona submissionBlocked=" + String(Boolean(out.submissionBlocked)) + " != bound package " + String(Boolean(pkg.submissionBlocked)),
+        message: "Pilot persona submissionBlocked (" + String(Boolean(out.submissionBlocked)) + ") contradicts bound package (" + String(Boolean(pkg.submissionBlocked)) + ")."
+      });
+    }
+    var signObj = p.perAuthorPhoneSigning || {};
+    if (signObj.mode && pkg.signingVerificationBasis && String(signObj.mode) !== String(pkg.signingVerificationBasis)) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_package_mismatch",
+        detail: "persona signing mode '" + String(signObj.mode) + "' != bound package '" + String(pkg.signingVerificationBasis) + "'",
+        message: "Pilot persona signing mode (" + String(signObj.mode) + ") contradicts bound package signingVerificationBasis (" + String(pkg.signingVerificationBasis) + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: "Pilot Package Consistency Check" });
+    }
+    return issues;
+  }
+
+  function checkPilotIdentityBinding(personaObj, boundIntakeProv, boundManuscriptTxt, context) {
+    var p = personaObj || {};
+    var prov = boundIntakeProv || {};
+    var msTxt = String(boundManuscriptTxt || "");
+    var issues = [];
+    var fields = Array.isArray(prov.fields) ? prov.fields : [];
+    var provAuthors = "";
+    var provIec = "";
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i] || {};
+      if (f.field === "authors" && f.value) provAuthors = String(f.value);
+      if ((f.field === "iecNumber" || f.field === "iecApprovalNumber" || f.field === "iec") && f.value) provIec = String(f.value);
+    }
+    var transcript = Array.isArray(p.transcript) ? p.transcript : [];
+    var enteredAuthors = "";
+    var enteredIec = "";
+    for (var j = 0; j < transcript.length; j++) {
+      var ev = (transcript[j] && transcript[j].enteredValues) || {};
+      if (ev.authors) enteredAuthors = String(ev.authors);
+      if (ev.iecNumber) enteredIec = String(ev.iecNumber);
+    }
+    function normId(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+    if (enteredAuthors) {
+      var leadAuth = enteredAuthors.split(",")[0].trim();
+      if (provAuthors && normId(provAuthors).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in intake provenance '" + provAuthors + "'",
+          message: "Pilot entered author (" + leadAuth + ") does not match bound intake provenance (" + provAuthors + ")."
+        });
+      }
+      if (msTxt && normId(msTxt).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in bound manuscript PDF",
+          message: "Pilot entered author (" + leadAuth + ") does not appear in the bound manuscript PDF."
+        });
+      }
+    }
+    if (enteredIec && provIec && normId(provIec).indexOf(normId(enteredIec)) === -1) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_identity_mismatch",
+        detail: "entered IEC '" + enteredIec + "' != provenance '" + provIec + "'",
+        message: "Pilot entered IEC (" + enteredIec + ") does not match bound intake provenance (" + provIec + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: p.studyTitle || "Pilot Identity Binding Check" });
+    }
+    return issues;
+  }
+
+  function checkCoverStatusWhenBlocked(coverText, isBlocked, context) {
+    var txt = String(coverText || "");
+    var issues = [];
+    if (isBlocked) {
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "cover letter states 'Status: Ready for Submission' on a blocked package",
+          message: "Blocked package cover letter falsely claims 'Status: Ready for Journal Submission'."
+        });
+      }
+      if (!/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "blocked cover letter is missing PREVIEW - SUBMISSION BLOCKED banner",
+          message: "Blocked package cover letter is missing the page-1 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Cover Letter Status Check" });
+    }
+    return issues;
+  }
+
+  function checkBlockedEditorStatusFields(pkgOrText, isBlocked, context) {
+    var issues = [];
+    if (!isBlocked) return issues;
+    var obj = (pkgOrText && typeof pkgOrText === "object") ? pkgOrText : { coverLetter: String(pkgOrText || "") };
+    var fields = [
+      { name: "coverLetter", text: String(obj.coverLetter || "") },
+      { name: "declarations", text: String(obj.declarations || "") },
+      { name: "checklistSummary", text: String(obj.checklistSummary || "") },
+      { name: "manuscriptPdf", text: String(obj.manuscriptPdf || "") },
+      { name: "coverPdf", text: String(obj.coverPdf || "") },
+      { name: "checklistPdf", text: String(obj.checklistPdf || "") }
+    ];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!f.text) continue;
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(f.text) ||
+          /Submission\s+Status:\s*GREEN\b/i.test(f.text) ||
+          /Readiness\s+Gate:\s*GREEN\b/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: f.name + " claims Ready/GREEN status on a blocked package",
+          message: "Blocked package field '" + f.name + "' falsely claims Ready/GREEN status while submissionBlocked is true."
+        });
+      }
+      if ((f.name === "coverLetter" || f.name === "manuscriptPdf" || f.name === "coverPdf" || f.name === "checklistPdf") &&
+          !/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(f.text)) {
+        issues.push({
+          severity: "P0",
+          code: "red_manuscript_without_banner",
+          detail: f.name + " is missing PREVIEW - SUBMISSION BLOCKED banner on a blocked package",
+          message: "Blocked package '" + f.name + "' is missing the 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Blocked Package Status Consistency Check" });
+    }
+    return issues;
+  }
+
+  function checkGenuinePathEvidence(genuineAttempt, boundPackage, context) {
+    var g = genuineAttempt || {};
+    var out = g.derivedOutcome || g;
+    var pkg = boundPackage || null;
+    var issues = [];
+    var claimsGreen = String(out.readiness || "").toUpperCase() === "GREEN" && out.submissionBlocked === false;
+    if (claimsGreen) {
+      var pkgSha = String(out.finalPackageSha256 || g.finalPackageSha256 || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(pkgSha) || !pkg || pkg.submissionBlocked || String(pkg.readiness || "").toUpperCase() === "RED" || pkg.qaSimulatedReadiness) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "claims GREEN without a valid unblocked bound package SHA-256",
+          message: "Genuine GREEN claim lacks a valid 64-hex bound package SHA-256 or points to a blocked/QA-simulated package."
+        });
+      }
+      var signEvents = Array.isArray(g.perAuthorSigningEvents) ? g.perAuthorSigningEvents : [];
+      var validSigners = {};
+      var validEventCnt = 0;
+      for (var i = 0; i < signEvents.length; i++) {
+        var se = signEvents[i] || {};
+        if (se.signer && se.signedAt && se.sessionId && !/qa_sim/i.test(String(se.sessionId))) {
+          validSigners[String(se.signer)] = true;
+          validEventCnt++;
+        }
+      }
+      if (validEventCnt === 0 || Object.keys(validSigners).length === 0) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "missing perAuthorSigningEvents with real non-QA sessionId and timestamps",
+          message: "Genuine GREEN claim lacks per-author authenticated signing events with real session IDs and timestamps."
+        });
+      }
+      var gStatus = String(g.guidelineStatus || "").toUpperCase();
+      if (gStatus !== "VERIFIED" && gStatus !== "VERIFIED_BY_USER_UPLOAD") {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "guidelineStatus '" + gStatus + "' is not verified",
+          message: "Genuine GREEN claim requires verified journal/university guideline limits (got '" + (gStatus || "UNVERIFIED") + "')."
+        });
+      }
+      if (g.reusedQaStubInStep1) {
+        issues.push({
+          severity: "P0",
+          code: "unverified_genuine_claim",
+          detail: "reused QA stub guideline capture in step 1",
+          message: "Genuine GREEN claim cannot reuse a QA-generated stub guideline capture from step 1."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Genuine Path Evidence Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3493,6 +3980,14 @@
     buildGuidedRecovery: buildGuidedRecovery,
     attachGuidedRecovery: attachGuidedRecovery,
     checkGuidanceQuality: checkGuidanceQuality,
+    checkCrossSectionalModelNarrativeConsistency: checkCrossSectionalModelNarrativeConsistency,
+    checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
+    checkFlowCountBinding: checkFlowCountBinding,
+    checkPilotPackageConsistency: checkPilotPackageConsistency,
+    checkPilotIdentityBinding: checkPilotIdentityBinding,
+    checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
+    checkBlockedEditorStatusFields: checkBlockedEditorStatusFields,
+    checkGenuinePathEvidence: checkGenuinePathEvidence,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
