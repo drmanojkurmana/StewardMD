@@ -102,7 +102,7 @@ try {
   ok(await ev(`return window.ENDOREPORT.open();`) === false, "opening the clinical module does nothing while the flag is off");
   ok(await ev(`return [...document.scripts].some(function(s){return /endoreport-model\\.js/.test(s.src);});`) === false, "no module code is loaded while the flag is off");
   await ev(`window.ENDOLAB.open(); return 1;`);
-  ok(await waitFor(`document.querySelector('.edl-card')`, 20000), "Endoscopy Lab simulator hub opens");
+  ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "Endoscopy Lab simulator hub opens");
   ok(await ev(`return !document.querySelector('[data-act="clinical"]');`) === true, "the simulator hub shows no clinical entry while the flag is off");
   await ev(`window.ENDOLAB.close && window.ENDOLAB.close(); return 1;`);
 
@@ -123,6 +123,7 @@ try {
   /* ---- 3. new OGD case, live capture on the replayed tower ---- */
   await click('[data-act="new"][data-id="ogd"]');
   ok(await waitFor(`document.getElementById("erpNewForm")`), "new case form opens");
+  ok(await ev(`return !document.querySelector('input[name=source][value=capture]');`) === true, "no capture-device choice when the app build has no capture component");
   await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Alpha"; f.mrn.value="TEST-0001"; f.id2.value="IP-TEST-1"; f.ageSex.value="50 M"; f.endoscopist.value="Dr Test"; f.querySelector('button[type=submit]').click(); return 1;`);
   ok(await waitFor(`document.getElementById("erpStage") && ENDOREPORT._state().pipe && ENDOREPORT._state().pipe.status.state==="live"`), "live capture starts on the replayed video");
   ok(await waitFor(`ENDOREPORT._state().pipe.ring.items.length >= 12`, 15000), "frames enter the buffer");
@@ -249,7 +250,49 @@ try {
 
   /* ---- 10. the simulator still works with the flag on ---- */
   await ev(`window.ENDOLAB.open(); return 1;`);
-  ok(await waitFor(`document.querySelector('.edl-card:not([data-act="clinical"])')`, 20000), "the Endoscopy Lab simulator still opens with its own cases");
+  ok(await waitFor(`document.querySelector('.ev-home [data-act="simulate"]') && document.querySelectorAll('#evCase option').length > 0`, 20000), "the Endoscopy Lab simulator still opens with its own cases");
+
+  /* ---- 11. capture device through the native component's JavaScript contract ----
+     Harness only: a stand-in for Capacitor.Plugins.EndoCapture that sends JPEG frames of the synthetic tower, the
+     same events the iOS component sends. This checks the app side of the contract, not the native code. */
+  ok(await attach(BASE + "?endoreport=1"), "the app boots again for the capture-device check");
+  await ev(TOWER);
+  await ev(`
+    var C = window.Capacitor = window.Capacitor || {}; C.Plugins = C.Plugins || {};
+    var prev = C.isPluginAvailable; var subs = [], timer = null, calls = { start: 0, stop: 0 };
+    C.isPluginAvailable = function (n) { return n === "EndoCapture" ? true : (prev ? prev.call(C, n) : false); };
+    C.Plugins.EndoCapture = {
+      listSources: function () { return Promise.resolve({ supported: true, sources: [{ id: "h1", name: "Harness capture" }] }); },
+      addListener: function (ev, fn) { var h = { ev: ev, fn: fn, remove: function () { subs = subs.filter(function (x) { return x !== h; }); } }; subs.push(h); return h; },
+      start: function () { calls.start++; var sm = document.createElement("canvas"); sm.width = 640; sm.height = 360;
+        timer = setInterval(function () { sm.getContext("2d").drawImage(window.__tower.canvas, 0, 0, 640, 360);
+          var b64 = sm.toDataURL("image/jpeg", 0.8).split(",")[1];
+          subs.forEach(function (h) { if (h.ev === "endoFrame") h.fn({ jpeg: b64, width: 640, height: 360, uptimeMs: performance.now() }); }); }, 160);
+        return Promise.resolve({ ok: true, width: 640, height: 360 }); },
+      stop: function () { calls.stop++; clearInterval(timer); timer = null; return Promise.resolve({ ok: true }); },
+      pauseFrames: function () { clearInterval(timer); timer = null; },
+      calls: calls, subs: function () { return subs.length; }
+    };
+    return window.ENDOREPORT_LOADER.load().then(function () { return ENDOREPORT_STORE.wipe(); }).then(function () { return 1; });`);
+  await ev(`window.ENDOREPORT.open(); return 1;`);
+  await waitFor(`document.querySelector('[data-act="new"][data-id="colon"]')`);
+  await click('[data-act="new"][data-id="colon"]');
+  ok(await waitFor(`document.querySelector('input[name=source][value=capture]')`), "the capture-device choice shows when the component is present");
+  await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Delta"; f.mrn.value="TEST-0004"; f.id2.value="IP-TEST-4"; f.querySelector('input[name=source][value=capture]').checked=true; f.querySelector('button[type=submit]').click(); return 1;`);
+  ok(await waitFor(`ENDOREPORT._state().pipe && ENDOREPORT._state().pipe.status.state==="live"`), "the capture device starts");
+  ok(await ev(`return ENDOREPORT._state().pipe.status.origin;`) === "digital", "frames from a capture device are labelled digital, not monitor photographs");
+  ok(await waitFor(`ENDOREPORT._state().pipe.ring.items.length >= 8`, 15000), "capture-device frames enter the 30-second buffer");
+  const nat = await ev(`var p=ENDOREPORT._state().pipe, m=p.ring.items[p.ring.items.length-1].metrics; return JSON.stringify({ w: p.video.videoWidth, h: p.video.videoHeight, blank: m.blank, frozen: m.frozen });`);
+  console.log("   capture device:", nat);
+  ok(JSON.parse(nat).w === 640 && JSON.parse(nat).blank === false, "capture-device frames are full size and not blank");
+  await ev(`Capacitor.Plugins.EndoCapture.pauseFrames(); return 1;`);
+  ok(await waitFor(`ENDOREPORT._state().pipe.status.state==="lost"`, 6000), "when frames stop, the screen says the feed is lost");
+  // Back from live capture asks before leaving; leaving stops the source.
+  await ev(`ENDOREPORT.back(); return 1;`); await sleep(300);
+  if (await ev(`return !!document.querySelector('[data-act="leaveyes"]');`)) await click('[data-act="leaveyes"]');
+  await sleep(300);
+  ok(await waitFor(`Capacitor.Plugins.EndoCapture.calls.stop >= 1 && Capacitor.Plugins.EndoCapture.subs() === 0`, 6000), "leaving stops the capture device and drops its listener");
+  await ev(`return ENDOREPORT_STORE.wipe().then(function(){ return 1; });`);
 
   console.log(fails === 0 ? "\nALL GREEN: endoscopy clinical reporting replay test passed" : `\n${fails} FAILED`);
 } catch (e) { console.error("HARNESS ERROR:", e.message); fails++; }

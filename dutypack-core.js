@@ -7,9 +7,9 @@
  *   - antibiogram-store.js: /kb/antibiogram/antibiogram.json?v=cf3668260f3d, /kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d
  *   - calculators.js: /calculators.js?<q>, /calculators-how.js?<q>, /calculators-ext.js?v=ext2
  *   - icd.js: /icd/icd10.min.json
- *   - kb-loader.js: /kb/dist/kb.core.js?v=gold364, kb.clinical.js?v=gold364, kb.expanded.js?v=gold364,
- *       /kb/dist/enrich/manifest.json?v=gold411-s1 (or kb.enrichment.js?v=gold411 + kb.enrichment.2.js?v=gold411)
- *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118
+ *   - kb-loader.js: /kb/dist/kb.core.js?v=gold364-dsh1, kb.clinical.js?v=gold364-dsh1, kb.expanded.js?v=gold364-dsh1,
+ *       /kb/dist/enrich/manifest.json?v=gold411-dsh1-s1 (or kb.enrichment.js?v=gold411-dsh1 + kb.enrichment.2.js?v=gold411-dsh1)
+ *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118-dsh1
  *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv24-nopdf, /kb/dist/handouts/b00..b63.json?v=kbh1
  *   - kb-protocols.js: /kb/clinical-protocols/index.json?v=bd81955dcc91 (+ <id>.json?v=bd81955dcc91)
  *   - prep-loader.js / prep.js / prep-plan.js / prep-flash.js: /prep/taxonomy.json, /prep/taxonomy/crosslist.json,
@@ -25,10 +25,10 @@
     supplementVer: "sup5",
     clinicalIndexVer: "idx18",
     abgVer: "cf3668260f3d",
-    kbCoreVer: "gold364",
-    kbEnrichVer: "gold411",
-    kbEnrichManifestVer: "gold411-s1",
-    kbRagVer: "gold118",
+    kbCoreVer: "gold364-dsh1",
+    kbEnrichVer: "gold411-dsh1",
+    kbEnrichManifestVer: "gold411-dsh1-s1",
+    kbRagVer: "gold118-dsh1",
     kbV2Ver: "kbv24-nopdf",
     kbV2Buckets: 64,
     handoutsVer: "kbh1",

@@ -119,9 +119,9 @@
     // an opaque link, and counts/times. hi/te are best-effort and flagged for native clinical review
     // before the queue's non-English channel is enabled (owner TODO), same posture as the fc.* strings.
     "queue.msg.registered": {
-      en: "You're in the queue at {dept}. Track your turn live — we'll text you when it's nearly time: {link}",
-      hi: "आप {dept} की कतार में हैं। अपनी बारी लाइव देखें — समय पास आने पर हम आपको संदेश भेजेंगे: {link}",
-      te: "మీరు {dept} క్యూలో ఉన్నారు. మీ వంతును లైవ్‌గా చూడండి — సమయం దగ్గర పడినప్పుడు మేము మెసేజ్ చేస్తాము: {link}"
+      en: "You're in the queue at {dept}. Track your turn live, we'll text you when it's nearly time: {link}",
+      hi: "आप {dept} की कतार में हैं। अपनी बारी लाइव देखें, समय पास आने पर हम आपको संदेश भेजेंगे: {link}",
+      te: "మీరు {dept} క్యూలో ఉన్నారు. మీ వంతును లైవ్‌గా చూడండి, సమయం దగ్గర పడినప్పుడు మేము మెసేజ్ చేస్తాము: {link}"
     },
     // Prefixed to "registered" and "next" when the ticket has an OPD token: the number the waiting hall
     // calls out is how a patient recognises their turn. A token is not PHI (it names nobody).
@@ -136,9 +136,9 @@
       te: "{dept} వద్ద మీ ముందు సుమారు {ahead} మంది రోగులు ఉన్నారు. దయచేసి బయలుదేరండి. లైవ్ స్థితి: {link}"
     },
     "queue.msg.ahead2": {
-      en: "Almost your turn at {dept} — {ahead} patients ahead. Please be ready near the OPD. {link}",
-      hi: "{dept} पर लगभग आपकी बारी — {ahead} मरीज़ आगे। कृपया OPD के पास तैयार रहें। {link}",
-      te: "{dept} వద్ద దాదాపు మీ వంతు — {ahead} మంది ముందు ఉన్నారు. దయచేసి OPD దగ్గర సిద్ధంగా ఉండండి. {link}"
+      en: "Almost your turn at {dept}: {ahead} patients ahead. Please be ready near the OPD. {link}",
+      hi: "{dept} पर लगभग आपकी बारी: {ahead} मरीज़ आगे। कृपया OPD के पास तैयार रहें। {link}",
+      te: "{dept} వద్ద దాదాపు మీ వంతు: {ahead} మంది ముందు ఉన్నారు. దయచేసి OPD దగ్గర సిద్ధంగా ఉండండి. {link}"
     },
     "queue.msg.next": {
       en: "You're next at {dept}. Please proceed to the OPD now. {link}",

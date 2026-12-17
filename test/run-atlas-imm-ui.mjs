@@ -68,8 +68,29 @@ try {
   ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.method === "Runtime.exceptionThrown") { const d = m.params.exceptionDetails; pageErrors.push((d.exception && d.exception.description || d.text || "").split("\n")[0] + " @" + (d.url || "").split("/").pop() + ":" + d.lineNumber); } if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
 
-  // ---- entry point ----
-  ok(await attach(BASE + "?atlas3d=1"), "app loads with ATLAS + ATLAS3D");
+  // ---- default (owner, 2026-12-17): the whole-body 3D model is switched off ----
+  ok(await attach(BASE + "?atlas3d=1"), "app loads with ATLAS + ATLAS3D (whole-body model off by default)");
+  await clearIntro();
+  await ev(`localStorage.removeItem('smd_atlas_imm'); localStorage.removeItem('smd_atlas3d_wholebody'); ATLAS.open(); return 1;`);
+  ok(await until(`return !!document.querySelector('#smdAtlas .atlas-3d-card.imm')`), "catalog still shows the Immersive CT card");
+  { const c = await pinXY("#smdAtlas .atlas-3d-card.imm"); await tap(c.x, c.y); }
+  ok(await until(`return ATLAS3D.isOpen() && document.getElementById('smdAtlas3d').classList.contains('a3d-immersive')`), "Immersive CT opens");
+  ok(await settled(), "torso body streamed, CT data loaded");
+  const nb0 = await evj(`var s=ATLAS3D._state; return JSON.stringify({src:s.src, m:s.plane.m, err:s.err, body:!!s.data.body, srcs:s.data.sources.map(function(x){return x.id;}).join(), chunks:s.data.chunks.filter(function(c){return c.src===2;}).length, planes:Object.keys(s.data.planes).filter(function(k){return /ct-live-body/.test(k);}).length, flag:ATLAS3D.bodyEnabled()});`);
+  ok(nb0.src === "live" && nb0.m === "ct-live-torso-axial" && !nb0.err && !nb0.body && nb0.srcs === "atlas,bp3d,live" && nb0.chunks === 0 && nb0.planes === 0 && nb0.flag === false,
+    "with no whole-body model, Immersive CT opens on the living torso and nothing of the whole body is loaded: " + JSON.stringify(nb0));
+  ok(await ev(`return document.getElementById('a3dSub').textContent==='Living-patient CT · lower chest to pelvis' && !document.querySelector('#a3dImmRegions .atlas-chip');`) === true, "header says lower chest to pelvis, no head-to-thigh region chips");
+  await shot("imm-00-no-whole-body");
+  await ev(`ATLAS3D.close(); ATLAS3D.open({}); return 1;`);
+  ok(await until(`var s=ATLAS3D._state; return !!s.data && [].slice.call(document.querySelectorAll('#a3dSrc .a3d-srcbtn')).map(function(b){return b.textContent;}).join('|')==='Atlas|Reference|Living CT';`, 30000), "3D Anatomy tabs: Atlas, Reference, Living CT (no Whole body)");
+  await sleep(4000);
+  await shot("a3d-00-no-whole-body");
+  await ev(`ATLAS3D.close(); ATLAS3D.open({canon:'THYROID_GLAND', from:{m:'ct-live-body-axial', i:27}}); return 1;`);
+  ok(await until(`var s=ATLAS3D._state; return !!s.data && s.src!=='body' && !s.plane && s.sel.length>0 && !s.err;`, 30000), "a whole-body CT row's Show in 3D still opens the thyroid, on a body that is switched on");
+  await ev(`ATLAS3D.close(); return 1;`);
+
+  // ---- entry point (whole-body model switched back on for this device: the rest covers that path) ----
+  ok(await attach(BASE + "?atlas3d=1&a3dbody=1"), "app loads with ATLAS + ATLAS3D");
   await clearIntro();
   await ev(`localStorage.removeItem('smd_atlas_imm'); ATLAS.open(); return 1;`);
   ok(await until(`return !!document.querySelector('#smdAtlas .atlas-3d-card.imm')`), "catalog shows the Immersive CT card (flag default ON)");
@@ -177,7 +198,9 @@ try {
   const head = await pinXY("#a3dImmRegions [data-r=head]");
   await tap(head.x, head.y);
   ok(await until(`var s=ATLAS3D._state; return s.plane.i===9 && /ct-live-body-axial\\/009\\.webp$/.test(document.getElementById('a3dCtImg').getAttribute('src')) && document.querySelector('#a3dImmRegions .atlas-chip.on').textContent==='Head';`, 8000), "Head jumps to slice 9 (brain) and lights the chip");
-  ok(await settled(60000) && await ev(`var s=ATLAS3D._state; return Math.abs(s.cam.target[1] - s.data.planes['ct-live-body-axial']['9'].pos) < 1e-3;`) === true, "the camera framed the head level");
+  // The glide to the head can start a moment after the chip lights (once the slice is ready), so a
+  // settled check taken in between passed before the camera moved. Wait for it to arrive and stop.
+  ok(await until(`var s=ATLAS3D._state; return !s.camTo && Object.keys(s.loading).length===0 && (!s.plane || s.plane.ready===true) && Math.abs(s.cam.target[1] - s.data.planes['ct-live-body-axial']['9'].pos) < 1e-3;`, 60000) === true, "the camera framed the head level");
   ok(await ev(`return ATLAS3D._state.imm.atlas.slices[8].pins.some(function(p){return p.s==='brain';});`) === true, "slice 9 pins the brain");
   await shot("imm-05-head");
   const whole = await pinXY("#a3dImmRegions [data-r='']");

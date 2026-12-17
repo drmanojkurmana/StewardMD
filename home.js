@@ -286,13 +286,13 @@
       if (setBody && !setBody.querySelector("[data-smd-adv]")) {
         var engineBody = swRow("reason", "Reasoning v2", "Live differential in the workflow", flag("smd_reason_v2", true)) +
           swRow("safety", "Organ-safety overlay", "Renal / hepatic / QT flags on antibiotic advice", flag("smd_safety_overlay", true)) +
-          '<div class="smd-nav-note">' + svg("flask", "smd-ico") + ' Experimental — for clinician review.</div>';
-        var aiBody = swRow("ai", "MaiK — Medical AI Knowledge", "Grounded clinical knowledge assistant", flag("smd_ai", true)) +
+          '<div class="smd-nav-note">' + svg("flask", "smd-ico") + ' Experimental: for clinician review.</div>';
+        var aiBody = swRow("ai", "MaiK: Medical AI Knowledge", "Grounded clinical knowledge assistant", flag("smd_ai", true)) +
           swRow("maikperf", "Show AI response time", "Prints MaiK first-token + full-answer time under each answer (diagnostics)", flag("smd_maik_perf", false)) +
           ((window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML)
             ? '<div class="smd-nav-row" style="display:block">' + SMD_MAIK_ENGINE.settingsHTML() + '</div>'
             : "") +
-          '<div class="smd-nav-note">AI advisory — clinician confirmation required.</div>';
+          '<div class="smd-nav-note">AI advisory: clinician confirmation required.</div>';
         var wardBody = swRow("ghis", "GHIS Ward Sync", "Live inpatient labs & radiology", flag("smd_ghis_ward", true)) +
           (window.SMD_IS_NATIVE ? swRow("autofetch", "Auto-fetch reports", "Keep a linked patient's labs/imaging fresh on launch & resume · GHIS login stored on THIS device only (Keychain/Keystore), per-patient consent · turn on/off per patient from the Ward Sync bar", flag("smd_autofetch", false)) : "") +
           '<button class="smd-nav-btn" data-open-ghis="1">' + svg("hospital", "smd-ico") + ' Open Ward Sync</button>' +
@@ -321,10 +321,10 @@
               '<button class="smd-nav-btn" id="otaInstall" style="display:none">' + svg("download", "smd-ico") + ' Download &amp; install</button>';
           }
         } catch (e) {}
-        var xaBody = '<div class="smd-nav-note">Private beta — unlock with an access code from the StewardMD team. One code activates one device.</div>' +
-          '<button class="smd-nav-btn' + (xaActive ? ' on' : '') + '" data-xa-open="fundx">' + (xaActive ? '🟢 FundX AI — enabled' : '🔬 FundX AI — enter access code') + '</button>' +
-          '<button class="smd-nav-btn' + (kxActive ? ' on' : '') + '" data-xa-open="kardiox">' + (kxActive ? '🟢 KardioX AI — enabled' : '🫀 KardioX AI — enter access code') + '</button>' +
-          '<button class="smd-nav-btn' + (txActive ? ' on' : '') + '" data-xa-open="thorex">' + (txActive ? '🟢 ThoreX AI — enabled' : '🫁 ThoreX AI — enter access code') + '</button>' +
+        var xaBody = '<div class="smd-nav-note">Private beta: unlock with an access code from the StewardMD team. One code activates one device.</div>' +
+          '<button class="smd-nav-btn' + (xaActive ? ' on' : '') + '" data-xa-open="fundx">' + (xaActive ? '🟢 FundX AI: enabled' : '🔬 FundX AI: enter access code') + '</button>' +
+          '<button class="smd-nav-btn' + (kxActive ? ' on' : '') + '" data-xa-open="kardiox">' + (kxActive ? '🟢 KardioX AI: enabled' : '🫀 KardioX AI: enter access code') + '</button>' +
+          '<button class="smd-nav-btn' + (txActive ? ' on' : '') + '" data-xa-open="thorex">' + (txActive ? '🟢 ThoreX AI: enabled' : '🫁 ThoreX AI: enter access code') + '</button>' +
           '<button class="smd-nav-btn' + (sxActive ? ' on' : '') + '" data-xa-open="sknx">' + (sxActive ? 'SknX AI: enabled' : 'SknX AI: enter access code') + '</button>';
         setBody.insertAdjacentHTML("beforeend",
           (otaBlk ? group("update", "Software Update", otaBlk, false) : "") +
@@ -358,7 +358,7 @@
                 // Turning the MASTER switch off also stops it working for every patient, but a
                 // patient's individual enable + saved device credential are left alone (so
                 // re-enabling here resumes exactly where they left off — no need to re-consent).
-                if (!nv) { try { toast("Auto-fetch off. Per-patient settings are kept — turn this back on to resume."); } catch (e) {} }
+                if (!nv) { try { toast("Auto-fetch off. Per-patient settings are kept: turn this back on to resume."); } catch (e) {} }
               }
               else if (k === "whisper") { localStorage.setItem("smd_whisper_clinical_dictation", nv ? "1" : "0"); }
               else if (k === "maikperf") { localStorage.setItem("smd_maik_perf", nv ? "1" : "0"); }
@@ -696,7 +696,7 @@
       '<div class="smd-or">or</div>' +
       '<button type="button" class="reason-btn" id="smdReasonBtn">' +
         '<span class="rb-title">Generate Clinical Reasoning</span>' +
-        '<span class="rb-sub">Work through the full differential — including non-infective causes</span>' +
+        '<span class="rb-sub">Work through the full differential, including non-infective causes</span>' +
       '</button>' +
       '<div class="decision-legend">' +
         '<div class="dl-row"><span class="dl-dot dl-red"></span><span><b>Clinical Decision</b> · quick antibiotic answer: yes / no &amp; which agent</span></div>' +
@@ -746,7 +746,7 @@
         if (!b) return;
         var a = b.getAttribute("data-cs");
         try { console.log("[smd] case-share click:", a); } catch (x) {}
-        if (a === "share") { try { shareCase(); } catch (er) { try { console.error("[smd] shareCase err", er); } catch (z) {} toast("Share error — try again"); } }
+        if (a === "share") { try { shareCase(); } catch (er) { try { console.error("[smd] shareCase err", er); } catch (z) {} toast("Share error: try again"); } }
         else if (a === "pdf") { try { printCase(); } catch (er) {} }
       }, true);
     }
@@ -760,12 +760,12 @@
     var out = document.getElementById("outputArea");
     var t = out ? (out.innerText || out.textContent || "") : "";
     t = t.replace(/\n{3,}/g, "\n\n").trim();
-    return "StewardMD — Clinical decision\n\n" + t + "\n\nDecision support only — verify against clinical judgment & local protocol.";
+    return "StewardMD: Clinical decision\n\n" + t + "\n\nDecision support only: verify against clinical judgment & local protocol.";
   }
   function shareCase(out) {
     if (window.CASESHARE && CASESHARE.shareCurrent) { try { CASESHARE.shareCurrent(); return; } catch (e) {} }
     var txt = caseText();
-    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (navigator.share) { navigator.share({ title: "StewardMD: Clinical decision", text: txt }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Case copied to clipboard"); return; } } catch (e) {}
     toast("Sharing not supported here");
   }
@@ -780,7 +780,7 @@
       if (!d) return "";
       function e(x) { return String(x == null ? "" : x).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); }
       function rows(a) { return (a || []).slice(0, 15).map(function (r, i) { return '<div style="display:flex;justify-content:space-between;gap:10px;font:500 12.5px/1.7 sans-serif;padding:1px 0"><span>' + (i + 1) + ". " + e(r.name) + '</span><span style="color:#64748B">' + (r.score != null ? r.score + "/100" : "") + "</span></div>"; }).join("") || '<div style="font-size:12px;color:#888">—</div>'; }
-      return '<div style="margin-top:18px;padding-top:12px;border-top:1px solid #E2E8F0"><div style="font:800 13px sans-serif;margin-bottom:6px">Full differential — infectious</div>' + rows(d.inf) + '<div style="font:800 13px sans-serif;margin:12px 0 6px">Non-infectious</div>' + rows(d.ni) + '<div style="font:500 10px sans-serif;color:#888;margin-top:8px">Reasoning differential (decision support) — not a confirmed diagnosis.</div></div>';
+      return '<div style="margin-top:18px;padding-top:12px;border-top:1px solid #E2E8F0"><div style="font:800 13px sans-serif;margin-bottom:6px">Full differential: infectious</div>' + rows(d.inf) + '<div style="font:800 13px sans-serif;margin:12px 0 6px">Non-infectious</div>' + rows(d.ni) + '<div style="font:500 10px sans-serif;color:#888;margin-top:8px">Reasoning differential (decision support), not a confirmed diagnosis.</div></div>';
     } catch (err) { return ""; }
   }
   function printCase() {
@@ -797,8 +797,8 @@
           var nbar = nclone.querySelector("#smdCaseShare"); if (nbar) nbar.remove();
           var nfrag = nclone.innerHTML;
           try { var ndh = caseDifferentialHTML(); if (ndh) nfrag += ndh; } catch (e) {}
-          window.SMD_NATIVE.saveHtmlFile(nfrag, "StewardMD — Clinical decision", "StewardMD-clinical-decision").catch(function () { toast("Save unavailable"); });
-        } catch (e) { window.SMD_NATIVE.exportPdf(caseText(), "StewardMD — Clinical decision").catch(function () { toast("Save unavailable"); }); }
+          window.SMD_NATIVE.saveHtmlFile(nfrag, "StewardMD: Clinical decision", "StewardMD-clinical-decision").catch(function () { toast("Save unavailable"); });
+        } catch (e) { window.SMD_NATIVE.exportPdf(caseText(), "StewardMD: Clinical decision").catch(function () { toast("Save unavailable"); }); }
         return;
       }
       var old = document.getElementById("smdPrintArea"); if (old) old.remove();
@@ -862,6 +862,7 @@
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.textContent = "Done";
+      closeBtn.setAttribute("data-act", "close"); // lets the back swipe close this screen
       closeBtn.style.cssText = "background:var(--panel,#fff);color:var(--ink,#17252b);border:1px solid var(--line,#dfe6e4);border-radius:12px;min-height:42px;padding:8px 20px;font:600 14px var(--sans,sans-serif);cursor:pointer;flex-shrink:0";
 
       function closeHub() {
@@ -1172,7 +1173,7 @@
       var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
       if (!t || !homeToolEligible(t)) return;
       modHold("ENDOLAB");
-      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("Endoscopy Lab loading…");
+      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("EndoVision loading…");
     },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): same quiet no-op when its flag is off.
     // opts: PREP.open options from a nudge tap (plan, due reviews, a subject, friends); an open PrepNucleus reopens there.
@@ -1458,7 +1459,12 @@
         return;
       }
       var key = map[r] || (ACT[r] ? r : null);
-      if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
+      // "home" (widget, Control Center): step back out of every open screen with the app's own back, the same as
+      // swiping back. closeAllModules was called here but is defined nowhere, so this route used to do nothing.
+      if (key === "home") {
+        try { var sb = window.SMD_SWIPE_BACK; for (var gb = 0; sb && sb.goBack && gb < 8; gb++) { if (!sb.goBack()) break; } } catch (e) {}
+        return;
+      }
       // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
       if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
@@ -2086,7 +2092,7 @@
       '</header>' +
       '<main class="v3-main"><div class="v3-stack">' +
         '<div class="v4-greet"><div class="ey">' + dateV4() + '</div><div class="hi">' + greetLineV4() + '</div><div class="q">What would you like to do?</div></div>' +
-        '<section class="v4-hero" data-act="about" role="button" tabindex="0" aria-label="About & Acknowledgements" style="cursor:pointer"><div class="v4-hero-bd"><div class="v4-hero-tt">Steward<span class="v3-md">MD</span></div><span class="v4-hero-tag">Clinical decision support</span><p class="v4-hero-p">Evidence-based decisions at the point of care — antimicrobials, differentials, ICU &amp; more.</p></div><div class="v4-hero-logo"><img src="/logo.png" alt="StewardMD"></div></section>' +
+        '<section class="v4-hero" data-act="about" role="button" tabindex="0" aria-label="About & Acknowledgements" style="cursor:pointer"><div class="v4-hero-bd"><div class="v4-hero-tt">Steward<span class="v3-md">MD</span></div><span class="v4-hero-tag">Clinical decision support</span><p class="v4-hero-p">Evidence-based decisions at the point of care: antimicrobials, differentials, ICU &amp; more.</p></div><div class="v4-hero-logo"><img src="/logo.png" alt="StewardMD"></div></section>' +
         '<div class="v4-qrow">' +
           '<button class="v4-qc" data-act="syndromes" aria-label="Syndromes">' + svg("syndromes") + '<span>Syndromes</span></button>' +
           '<button class="v4-qc" data-act="hospital" aria-label="Hospital: OPD, ICU, Ward, FollowCare">' + svg("hospital") + '<span>Hospital</span></button>' +
@@ -2320,7 +2326,7 @@
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
     // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
     // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
-    { act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab", sub: "Steer a scope, grade lesions",
+    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
       eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
@@ -3060,15 +3066,15 @@
         '<button class="v3-avatar" data-act="more" aria-label="Account">G</button>' +
       '</header>' +
       '<main class="v3-main"><div class="v3-stack">' +
-        '<section class="v3-card v3-hero"><div style="flex:1;min-width:0"><h1 class="v3-h-hero">Steward<span class="v3-md">MD</span></h1><span class="v3-tag">Clinical decision support for doctors</span><p>StewardMD is a clinical decision-support platform for doctors — structured case review, clinical workflow and decision support.</p></div><div class="v3-shield" style="background:none;box-shadow:none"><img src="/logo.png" alt="StewardMD logo" style="width:62px;height:62px;object-fit:contain"></div></section>' +
+        '<section class="v3-card v3-hero"><div style="flex:1;min-width:0"><h1 class="v3-h-hero">Steward<span class="v3-md">MD</span></h1><span class="v3-tag">Clinical decision support for doctors</span><p>StewardMD is a clinical decision-support platform for doctors: structured case review, clinical workflow and decision support.</p></div><div class="v3-shield" style="background:none;box-shadow:none"><img src="/logo.png" alt="StewardMD logo" style="width:62px;height:62px;object-fit:contain"></div></section>' +
         '<div class="v3-qrow">' +
           '<button class="v3-qc" data-act="more">' + svg("user") + '<span>Account</span></button>' +
           '<button class="v3-qc" data-act="search">' + svg("search") + '<span>Search</span></button>' +
           '<button class="v3-qc" data-act="icu">' + svg("icu") + '<span>ICU</span></button>' +
           '<button class="v3-qc" data-act="theme">' + svg("sun") + '<span>Theme</span></button>' +
         '</div>' +
-        '<button class="v3-primary" data-act="startcase"><div class="ic">' + svg("stcase") + '</div><div style="flex:1;min-width:0"><div class="tt">Start a Case</div><div class="sub">New clinical decision — choose Simple or Advanced</div></div><div class="arr">' + svg("arrow") + '</div></button>' +
-        '<button class="v3-secondary" data-act="reasoning"><div class="ic">' + svg("reasoning") + '</div><div style="flex:1;min-width:0"><div class="tt">Dx My Patient</div><div class="sub">Reason through your patient — live differential, confidence &amp; next steps</div></div><div class="arr">' + svg("chev") + '</div></button>' +
+        '<button class="v3-primary" data-act="startcase"><div class="ic">' + svg("stcase") + '</div><div style="flex:1;min-width:0"><div class="tt">Start a Case</div><div class="sub">New clinical decision: choose Simple or Advanced</div></div><div class="arr">' + svg("arrow") + '</div></button>' +
+        '<button class="v3-secondary" data-act="reasoning"><div class="ic">' + svg("reasoning") + '</div><div style="flex:1;min-width:0"><div class="tt">Dx My Patient</div><div class="sub">Reason through your patient: live differential, confidence &amp; next steps</div></div><div class="arr">' + svg("chev") + '</div></button>' +
         '<div class="v3-sec-label">Quick access</div>' +
         '<div class="v3-grid">' +
           '<button class="v3-tile" data-act="cases"><div class="ic">' + svg("folder") + '</div><div style="min-width:0"><div class="tt">My Cases</div><div class="sub">Saved assessments</div></div></button>' +
@@ -3551,7 +3557,7 @@
       document.getElementById("aiUsageBody").innerHTML =
         '<div class="ai-usage-err"><div>Your usage could not be loaded.</div>' +
         '<button id="aiuRetry" type="button" class="aiu-retry">Try again</button>' +
-        '<div class="ai-usage-note" style="text-align:center">Your AI features are unaffected — this screen only reports usage.</div></div>';
+        '<div class="ai-usage-note" style="text-align:center">Your AI features are unaffected: this screen only reports usage.</div></div>';
       var rt = document.getElementById("aiuRetry"); if (rt) rt.onclick = aiuLoad;   // retry in place, no reopen
     }
     tokP.then(function (t) {
@@ -4005,7 +4011,7 @@
         '<div class="hv-acct-name">Guest mode</div>' +
         '<div class="hv-acct-email">Cases stay on this device only</div>' +
         '<button class="hv-acct-btn" data-acct="signin" type="button">Sign in to save your cases</button>' +
-        '<div class="hv-acct-note">Sign in with Google or Apple to sync your cases across devices, keep them safe, and share by code. Your current cases move with you. Signing in also issues your StewardMD ID — the ID colleagues add you to a unit by.</div>' +
+        '<div class="hv-acct-note">Sign in with Google or Apple to sync your cases across devices, keep them safe, and share by code. Your current cases move with you. Signing in also issues your StewardMD ID: the ID colleagues add you to a unit by.</div>' +
         '<button data-acct="erase" type="button" ' + dangerBtn.replace("margin-top:10px", "margin-top:12px") + '>Erase all data on this device</button></div>');
       var gs = sheetEl();
       var gsi = gs.querySelector('[data-acct="signin"]');
@@ -4701,7 +4707,7 @@
           btn.onclick = function () {
             var f = btn.getAttribute("data-edit");
             if (f === "hospital") {
-              openHospitalPicker(function (h) { save({ hospital: h }).then(function () { d.hospital = h; setRow("hospital", h, { editLabel: "Change" }); wire(); if (window.toast) toast("Hospital updated"); }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); }); });
+              openHospitalPicker(function (h) { save({ hospital: h }).then(function () { d.hospital = h; setRow("hospital", h, { editLabel: "Change" }); wire(); if (window.toast) toast("Hospital updated"); }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); }); });
               return;
             }
             // Degree and speciality are CHOICES, not free text: the option lists live in
@@ -4760,7 +4766,7 @@
             if (f === "degree" || f === "speciality") {
               var PS = window.SMD_PROFILE_SETUP;
               var opts = PS ? (f === "degree" ? PS.DEGREES : PS.SPECIALITIES) : null;
-              if (!opts) { if (window.toast) toast("Still loading — try again in a moment"); return; }
+              if (!opts) { if (window.toast) toast("Still loading: try again in a moment"); return; }
               openChoicePicker(f === "degree" ? "Choose your degree" : "Choose your speciality", opts, function (val) {
                 var obj = {}; obj[f] = val;
                 save(obj).then(function () {
@@ -4768,7 +4774,7 @@
                   // The picker replaced this sheet's contents, so re-open Profile to show the result
                   // rather than writing into a card that is no longer on screen.
                   openAccount();
-                }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); openAccount(); });
+                }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); openAccount(); });
               });
               return;
             }
@@ -4783,7 +4789,7 @@
                     if (window.SMD_VERIFY && SMD_VERIFY.openPanel) { closeSheet(); setTimeout(function () { SMD_VERIFY.openPanel(); }, 80); return; }
                   } catch (e) {}
                   restore(); setRow("regno", val, { placeholder: "Awaiting certificate" }); wire();
-                }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); restore(); });
+                }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); restore(); });
               });
               return;
             }
@@ -4793,7 +4799,7 @@
               save(obj).then(function () {
                 d[f] = val; restore(); setRow(f, val); wire();
                 if (window.toast) toast(label + " updated");
-              }).catch(function () { if (window.toast) toast("Couldn't save — check your connection"); restore(); });
+              }).catch(function () { if (window.toast) toast("Couldn't save: check your connection"); restore(); });
             });
           };
         });
@@ -4856,7 +4862,7 @@
       var btn = ap || dc; btn.disabled = true; btn.textContent = "…";
       hospAdminAuthedFetch("/api/hospital-add-requests/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
         .then(function (r) { return r.json(); }).then(function (j) {
-          if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved — added to directory" : "Declined"); } catch (e) {} load(); }
+          if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved: added to directory" : "Declined"); } catch (e) {} load(); }
           else { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; }
         }).catch(function () { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; });
     });
@@ -4934,8 +4940,8 @@
           var name = (inp ? inp.value.trim() : ""); if (!name) return;
           rq.disabled = true; rq.textContent = "Sending…";
           submitHospitalRequest(name).then(function (ok) {
-            rq.textContent = ok ? "✓ Requested — we'll review it" : "Couldn't send — try again";
-            if (ok) { try { if (window.toast) toast("Hospital requested — you can use it now; we'll verify and add it."); } catch (e) {} setTimeout(function () { closeSheet(); try { onPick(name); } catch (e) {} }, 900); }
+            rq.textContent = ok ? "✓ Requested: we'll review it" : "Couldn't send: try again";
+            if (ok) { try { if (window.toast) toast("Hospital requested: you can use it now; we'll verify and add it."); } catch (e) {} setTimeout(function () { closeSheet(); try { onPick(name); } catch (e) {} }, 900); }
             else rq.disabled = false;
           });
           return;
@@ -5039,7 +5045,7 @@
       '<p style="font:500 13px/1.6 var(--hfont,sans-serif);color:var(--hmut,#667);text-align:center;margin:0 0 16px">' +
       (guest
         ? "This permanently erases all saved cases and settings stored on this device. This cannot be undone."
-        : "This permanently deletes your StewardMD account and all saved cases — from this device and the cloud. This cannot be undone.") + '</p>' +
+        : "This permanently deletes your StewardMD account and all saved cases: from this device and the cloud. This cannot be undone.") + '</p>' +
       '<button id="smdDelYes" type="button" style="width:100%;background:var(--hdanger,#c0392b);color:#fff;border:none;border-radius:12px;padding:14px;font:800 15px var(--hfont,sans-serif);cursor:pointer;margin-bottom:10px">Yes, delete everything</button>' +
       '<button class="hv-back" data-close="1" type="button">Cancel</button>');
     var s = sheetEl();
@@ -5126,12 +5132,12 @@
         '<li><b>v10.0</b> · Reliability and polish: faster, flicker-free assessment; an editable profile with a searchable hospital directory; and a broad bug-fix sweep across the app and watch.</li>' +
         // Only SHIPPED, flag-ON work belongs here. Anything still behind a default-OFF flag is not
         // released and must not be announced as though it were.
-        '<li><b>v10.1</b> · NMC eLOGBook: the residency logbook and portfolio — postings, signed assessments, monthly authentication, configured targets, role-based access for faculty and residents, and an offline mirror so a ward with no signal still records the work.</li>' +
+        '<li><b>v10.1</b> · NMC eLOGBook: the residency logbook and portfolio; postings, signed assessments, monthly authentication, configured targets, role-based access for faculty and residents, and an offline mirror so a ward with no signal still records the work.</li>' +
         '<li><b>v10.2</b> · Insulin dosing support: basal initiation, correction, meal and combined boluses with the working shown step by step, an insulin library and guided conversion, active-insulin (IOB) accounting, and safety interrupts that stop an unsafe dose rather than footnoting it.</li>' +
         '<li><b>v10.3</b> · Field-report sweep: buttons that used to fail silently now say what is wrong; long AI steps show what they are working on instead of a frozen line; the notification and update prompts wait until you are signed in and on the home screen; and the surgical evidence review reads as prose rather than raw markup.</li>' +
       '</ul></div>' +
       '<div class="smd-vh-item"><div class="smd-vh-ver"><span class="smd-vh-now">v11 · Enterprise, Inpatient &amp; Universal Search (current)</span></div><ul>' +
-        '<li><b>v11.0</b> · Universal Search across clinical guidelines, the drug index, ICD-10, and bedside calculators — one search box for the whole engine.</li>' +
+        '<li><b>v11.0</b> · Universal Search across clinical guidelines, the drug index, ICD-10, and bedside calculators: one search box for the whole engine.</li>' +
         '<li><b>v11.1</b> · WardSynQ inpatient collaborative command centre: digital twin, bed board, shift handovers, and discharge workflow.</li>' +
         '<li><b>v11.2</b> · OncoTree comprehensive guideline navigation covering all 65 cancer types and 124+ chemo protocols, with cycle timeline, organ dose adjustment, and DDI sentry.</li>' +
         '<li><b>v11.3</b> · Scribe 1.8 ambient multilingual clinical note generation with ICD auto-suggestion.</li>' +
@@ -5311,13 +5317,13 @@
     openSheet('<div class="hv-sh-t">Subscription</div>' +
       '<div style="text-align:center;padding:6px 4px 2px">' +
         '<div style="font:800 30px/1 var(--hfont);color:var(--hp)"><span style="text-decoration:line-through;color:var(--hmut);font-size:19px;font-weight:700">₹999 / year</span>&nbsp;&nbsp;Free</div>' +
-        '<div style="font:600 13px var(--hfont);color:var(--hmut);margin-top:7px">Free for all doctors for now — full access while we test.</div>' +
+        '<div style="font:600 13px var(--hfont);color:var(--hmut);margin-top:7px">Free for all doctors for now: full access while we test.</div>' +
       '</div>' +
       '<div style="margin-top:14px;border:1px solid var(--hbd);border-radius:14px;padding:14px;background:var(--hbg)">' +
         '<div style="font:700 12px var(--hfont);text-transform:uppercase;letter-spacing:.05em;color:var(--hmut);margin-bottom:8px">Included</div>' +
-        '<div style="font:500 13px/1.9 var(--hfont);color:var(--hink)">' + svg("check", "smd-ico") + ' Full antibiotic decision engine<br>' + svg("check", "smd-ico") + ' 1,465-drug database — doses &amp; brands<br>' + svg("check", "smd-ico") + ' 400+ calculators · guidelines · ICU tools<br>' + svg("check", "smd-ico") + ' Clinical Reasoning</div>' +
+        '<div style="font:500 13px/1.9 var(--hfont);color:var(--hink)">' + svg("check", "smd-ico") + ' Full antibiotic decision engine<br>' + svg("check", "smd-ico") + ' 1,465-drug database: doses &amp; brands<br>' + svg("check", "smd-ico") + ' 400+ calculators · guidelines · ICU tools<br>' + svg("check", "smd-ico") + ' Clinical Reasoning</div>' +
       '</div>' +
-      '<button class="hv-reset" style="background:var(--hp);color:#fff;border-color:var(--hp);margin-top:14px" data-close="1">Continue — it\'s free</button>');
+      '<button class="hv-reset" style="background:var(--hp);color:#fff;border-color:var(--hp);margin-top:14px" data-close="1">Continue: it\'s free</button>');
     var subClose = sheetEl().querySelector("[data-close]");
     if (subClose) subClose.addEventListener("click", closeSheet);
   }
@@ -5326,7 +5332,7 @@
     // case in THAT engine instead of the Internal Medicine chooser. IM → falls through below.
     try { if (window.SMD_WS && SMD_WS.startActiveCase && SMD_WS.startActiveCase()) return; } catch (e) {}
     openSheet('<div class="hv-sh-t">Dx My Patient</div>' +
-      '<p style="font:500 13px/1.5 var(--hfont);color:var(--hmut);text-align:center;margin:0 0 16px">Reason through a patient — live differential, confidence &amp; next steps.</p>' +
+      '<p style="font:500 13px/1.5 var(--hfont);color:var(--hmut);text-align:center;margin:0 0 16px">Reason through a patient: live differential, confidence &amp; next steps.</p>' +
       '<button id="dxAddNew" style="width:100%;background:var(--hp);color:#fff;border:none;border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("plus") + ' Add New Patient<div style="font:500 11.5px var(--hfont);opacity:.9;margin-top:2px">Enter symptoms &amp; findings manually</div></button>' +
       '<button id="dxImportPt" style="width:100%;background:var(--hpanel);color:var(--hink);border:1px solid var(--hbd);border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("hospital") + ' Import Patient<div style="font:500 11.5px var(--hfont);color:var(--hmut);margin-top:2px">Pull labs · imaging · culture from Ward Sync, then add symptoms</div></button>' +
       '<button class="hv-back" data-close="1">Close</button>');
@@ -5334,7 +5340,7 @@
     var addN = s.querySelector("#dxAddNew");
     if (addN) addN.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.DX && DX.openWorkspace) DX.openWorkspace(); else toast("Clinical reasoning is loading…"); } catch (e) {} });
     var imp = s.querySelector("#dxImportPt");
-    if (imp) imp.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.GHIS && GHIS.startImport) GHIS.startImport(); else toast("Ward Sync is loading — try again in a moment."); } catch (e) {} });
+    if (imp) imp.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.GHIS && GHIS.startImport) GHIS.startImport(); else toast("Ward Sync is loading: try again in a moment."); } catch (e) {} });
     var c = s.querySelector("[data-close]");
     if (c) c.addEventListener("click", closeSheet);
   }
@@ -6657,7 +6663,7 @@ body.dark #maikSheet{
 .maik-hd-btn,.maik-mic,.maik-img,.maik-research,.maik-send{position:relative}
 .maik-hd-btn::after,.maik-mic::after,.maik-img::after,.maik-research::after,.maik-send::after{content:"";position:absolute;inset:-5px;border-radius:50%}
 
-/* disclaimer (shared, wraps — never clips) */
+/* disclaimer (shared, wraps: never clips) */
 .maik-disc{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--mk-soft);border-top:1px solid var(--mk-bd);border-bottom:1px solid var(--mk-bd);flex:0 0 auto}
 .maik-disc svg{flex:0 0 auto}
 /* The one sentence telling the clinician to verify independently must clear WCAG AA:
@@ -6667,7 +6673,7 @@ body.dark #maikSheet{
 body.dark #maikSheet .maik-disc span,body.v3-dark #maikSheet .maik-disc span{color:var(--mk-mut)}
 body.dark #maikSheet .maik-disc .maik-hot,body.v3-dark #maikSheet .maik-disc .maik-hot{color:#fbbf24}
 
-/* body (shared scroll area) — 56px bottom padding keeps the last bubble's chips and citations
+/* body (shared scroll area): 56px bottom padding keeps the last bubble's chips and citations
    clear of the Live Doctor's strip above the composer (sprite is 44px tall + 9px hit inset),
    so he can never cover or out-tap them (R5 #1). */
 .maik-body{position:relative;flex:1;overflow-y:auto;padding:14px 14px 56px;display:flex;flex-direction:column;gap:10px}
@@ -6767,7 +6773,7 @@ body.maik-lb-on{overflow:hidden}
 .maik-fu:hover{border-color:var(--mk-teal);color:var(--mk-teal);box-shadow:0 5px 16px var(--mk-glow);transform:translateY(-1px)}
 .maik-fu:active{transform:translateY(0);box-shadow:none}
 body.dark .maik-fu{background:var(--mk-field)}
-/* Refinement group — UpToDate-style "adjust the answer for this factor" affordance */
+/* Refinement group: UpToDate-style "adjust the answer for this factor" affordance */
 .maik-refine{margin-top:13px;padding-top:12px;border-top:1px solid var(--mk-bd)}
 .maik-refine-lbl{display:block;font:700 10.5px/1.2 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mut);margin:0 0 10px}
 .maik-refine .maik-fu{color:var(--mk-teal);background:var(--mk-tsoft);border-color:transparent}
@@ -6803,16 +6809,16 @@ body.dark .maik-fu{background:var(--mk-field)}
 .maik-dose-note{font:500 12px/1.45 'Inter';color:var(--mk-mut);margin-top:5px}
 .maik-dose-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 /* #maikSheet-scoped: body.dark .maik-fu outranks a bare class and repainted this as a plain chip.
-   (No backticks in this block — the whole stylesheet is one JS template literal.) */
+   (No backticks in this block: the whole stylesheet is one JS template literal.) */
 .maik-dose-go,#maikSheet .maik-dose-go{color:#fff;background:var(--mk-teal);border-color:transparent}
 .maik-dose-go:hover,#maikSheet .maik-dose-go:hover{color:#fff;background:var(--mk-teal);filter:brightness(1.06)}
-/* Phase 4 — "open in app" tool chips: bordered action chips with a trailing chevron */
+/* Phase 4, "open in app" tool chips: bordered action chips with a trailing chevron */
 .maik-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
 .maik-tools-lbl{width:100%;font:700 10px/1.2 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mut);margin-bottom:1px}
 .maik-tool{color:var(--mk-teal);border-color:var(--mk-bd)}
 .maik-tool::after{content:"›";font:800 14px/1 'Inter';margin-left:1px;opacity:.6}
 .maik-tool:hover::after{opacity:1}
-/* Phase 3 — grounding advisory (flag-gated; appears only on flagged claims) */
+/* Phase 3: grounding advisory (flag-gated; appears only on flagged claims) */
 .maik-conf{margin-top:9px;font:700 10.5px/1.3 'Inter';letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px}
 .maik-conf::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
 .maik-kbpreview-h{margin-bottom:6px;font:700 10.5px/1.3 'Inter';letter-spacing:.02em;color:var(--mk-teal,#0e6e63)}
@@ -6908,16 +6914,16 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .maik-thinking{color:var(--mk-mut);font:500 12.5px 'Inter'}
 .maik-thinking .d{display:inline-block;animation:maikThink 1.3s ease-in-out infinite}
 .maik-thinking .d2{animation-delay:.18s}.maik-thinking .d3{animation-delay:.36s}
-/* Live activity light — a small pulsing StewardMD-green dot shown beside any "Searching/Researching…"
+/* Live activity light: a small pulsing StewardMD-green dot shown beside any "Searching/Researching…"
    loader to signal that MaiK is actively using AI / the internet. Pure CSS glow pulse (battery-safe). */
 .maik-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16c60c;vertical-align:middle;margin-right:5px;box-shadow:0 0 6px 1px rgba(22,198,12,.75);animation:maikLive 1.35s ease-in-out infinite}
 @keyframes maikLive{0%{box-shadow:0 0 0 0 rgba(22,198,12,.6);opacity:1}70%{box-shadow:0 0 0 7px rgba(22,198,12,0);opacity:.65}100%{box-shadow:0 0 0 0 rgba(22,198,12,0);opacity:1}}
 @keyframes maikThink{0%,100%{opacity:.45}50%{opacity:1}}
-/* Buffering loader — polished skeleton shimmer + stage label (replaces the plain dots). */
+/* Buffering loader: polished skeleton shimmer + stage label (replaces the plain dots). */
 .maik-buffer{display:block}
 .maik-buffer-head{display:flex;align-items:center;gap:9px;font:700 11px/1.2 'Inter';letter-spacing:.02em;color:var(--mk-teal);margin-bottom:10px}
 .maik-buffer-head .smd-ico{width:15px;height:15px;flex:none;color:var(--mk-teal);animation:maikSpark 1.5s ease-in-out infinite}
-/* Medibot — the vector robot that listens to its own chest while MaiK generates. */
+/* Medibot: the vector robot that listens to its own chest while MaiK generates. */
 .maik-bot{flex:none;overflow:visible}
 .mkb-bob{animation:mkbBob 3.4s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes mkbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -6931,7 +6937,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .mkb-ping.p2{animation-delay:-1.05s}
 .mkb-tick{transform-box:fill-box;transform-origin:50% 100%;animation:mkbTick 3.1s cubic-bezier(.42,0,.58,1) infinite}
 @keyframes mkbTick{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-/* Stetho walkers — dark-teal pixel characters crossing the composer's top edge. */
+/* Stetho walkers: dark-teal pixel characters crossing the composer's top edge. */
 .maik-cmp{position:relative}
 .mkw{position:absolute;left:16px;top:-34px;height:34px;pointer-events:none;z-index:1}
 /* A dark-teal body is deliberately quiet; the glow is what keeps it legible on the
@@ -6973,7 +6979,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 .maik-sk span::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);animation:maikShimmer 1.15s linear infinite}
 @keyframes maikShimmer{100%{transform:translateX(100%)}}
 @keyframes maikSpark{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
-/* "Answer ready" tappable toast — shown when a query finishes while MaiK is closed (background run). */
+/* "Answer ready" tappable toast: shown when a query finishes while MaiK is closed (background run). */
 .maik-ready-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,18px);z-index:18000;background:var(--mk-teal,#0f766e);color:#fff;font:600 13px/1.25 'Inter';padding:12px 18px;border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .26s,transform .26s;cursor:pointer;max-width:88vw;display:flex;align-items:center;gap:8px}
 .maik-ready-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* tables */
@@ -6985,7 +6991,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
    ~25px hit area so it is actually tappable one-handed (R5 #5). */
 .maik-cite{cursor:pointer;padding:0 1px;line-height:0;position:relative}
 .maik-cite::after{content:"";position:absolute;inset:-8px}
-/* expandable <details> sources — the app uses <details class="maik-src">, so make it a
+/* expandable <details> sources: the app uses <details class="maik-src">, so make it a
    disclosure block (overrides the spec's flat flex row while keeping its border/spacing/teal) */
 .maik-src{display:block}
 .maik-src summary{cursor:pointer;color:var(--mk-teal);display:flex;align-items:center;gap:5px;list-style:none;font:600 10.5px 'Inter'}
@@ -6997,7 +7003,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 /* Concise-first "Know more →" pill + the revealed tier-2 detail. */
 .maik-know{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;max-width:100%;white-space:nowrap;margin:11px 0 2px;padding:8px 15px;border:1px solid var(--mk-teal);background:var(--mk-tsoft);color:var(--mk-teal);border-radius:999px;font:700 12.5px 'Inter';cursor:pointer;transition:background .15s,color .15s}
 .maik-know:hover{background:var(--mk-teal);color:#fff}
-/* "Read more in StewardMD KB" — the free, curated, offline route out of a generated answer.
+/* "Read more in StewardMD KB": the free, curated, offline route out of a generated answer.
    It GLOWS (owner's word) because it has to win attention against the refine chips below it, which
    look similar and cost tokens. The pulse runs three times and stops: a control that never stops
    moving becomes furniture, and an indefinite animation next to clinical text is a distraction.
@@ -7126,8 +7132,8 @@ body #maikSheet .maik-np-card .maik-np-fallback-btn:focus-visible{outline:2px so
    Presentation-only. Re-points the --mk-* tokens to one restrained clinical
    palette and reshapes the answer from a chat bubble into an evidence READOUT
    (teal grounding spine, hairline structure, tabular numerals, aligned data
-   tables). No DOM/logic change — flag-off is unchanged MaiK. */
-/* font: system-first (San Francisco / Segoe / Roboto) — the look approved in the
+   tables). No DOM/logic change: flag-off is unchanged MaiK. */
+/* font: system-first (San Francisco / Segoe / Roboto); the look approved in the
    demo; renders identically whether or not the Inter webfont is present. */
 body.mk2 #maikSheet,body.mk2 #maikSheet *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
 body.mk2 #maikSheet{
@@ -7172,7 +7178,7 @@ body.mk2 #maikSheet .maik-hd{background:transparent;border-bottom:1px solid var(
 /* premium easing (expo-out) on the sheet + sidebar reveal */
 body.mk2 #maikSheet{transition:transform .3s cubic-bezier(.22,1,.36,1)}
 body.mk2 #maikSheet .maik-side{transition:transform .3s cubic-bezier(.22,1,.36,1)}
-/* welcome / empty state — calmer glow, hairline cards, staggered reveal */
+/* welcome / empty state: calmer glow, hairline cards, staggered reveal */
 body.mk2 #maikSheet .maik-h1{letter-spacing:-.025em}
 body.mk2 #maikSheet .maik-hero-glow{animation-duration:4.6s}
 body.mk2 #maikSheet .maik-card{border-color:var(--mk-bd);background:var(--mk-bg);box-shadow:none;border-radius:12px;animation:mk2rise .34s cubic-bezier(.22,1,.36,1) both}
@@ -7181,9 +7187,9 @@ body.mk2 #maikSheet .maik-cards .maik-card:nth-child(3){animation-delay:.1s}
 body.mk2 #maikSheet .maik-cards .maik-card:nth-child(4){animation-delay:.15s}
 body.mk2 #maikSheet .maik-card:hover{border-color:var(--mk-teal);background:var(--mk-soft);box-shadow:none}
 @media (prefers-reduced-motion:reduce){body.mk2 #maikSheet .maik-card{animation:none}}
-/* composer — slightly less pill, instrument-grade */
+/* composer: slightly less pill, instrument-grade */
 body.mk2 #maikSheet .maik-cmp-in{border-radius:16px}
-/* conversations sidebar — re-skin + FIX the pre-existing --mk-soft-as-text contrast */
+/* conversations sidebar: re-skin + FIX the pre-existing --mk-soft-as-text contrast */
 body.mk2 #maikSheet .maik-side{background:var(--mk-bg);border-right:1px solid var(--mk-bd);box-shadow:2px 0 30px rgba(15,23,42,.14)}
 body.mk2.dark #maikSheet .maik-side,body.mk2.v3-dark #maikSheet .maik-side{box-shadow:2px 0 30px rgba(0,0,0,.5)}
 body.mk2 #maikSheet .maik-side-hd{border-bottom:1px solid var(--mk-bd);padding-bottom:11px}
@@ -7663,7 +7669,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Provide a detailed, complete clinical answer on " + t.topic + " covering: " + askD + ". Write it in full, with a section for each aspect asked.", depth: "detailed", topic: t.topic, retrieval: t.topic + " " + askD };
       }
       if (/(antibiotic|antibiotics|abx|antimicrobial|drug of choice|which agent)/.test(n) && wc <= 7) {
-        return { question: "Empiric antimicrobial therapy for " + t.topic + " — agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
+        return { question: "Empiric antimicrobial therapy for " + t.topic + ": agent/class choice, severity and host adjustment, and culture-directed de-escalation principles.", depth: "concise", topic: "antibiotics for " + t.topic, retrieval: t.topic + " empiric antibiotics antimicrobial therapy de-escalation" };
       }
       if (/^(dose|dosage|doses|how much)\b/.test(n) || (/\bdose\b/.test(n) && wc <= 6)) {
         var _pop = /\b(paediatric|pediatric|child|neonat)/i.test(n) ? "Paediatric" : (/\b(renal|dialysis|ckd)\b/i.test(n) ? "Renal-adjusted" : (/\b(hepatic|liver)\b/i.test(n) ? "Hepatic-adjusted" : (/\bpregnan/i.test(n) ? "Pregnancy" : "Adult")));
@@ -7674,7 +7680,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         var _drug = q.replace(/\?+/g, " ").replace(/\b(dose|dosage|doses|dosing|of|the|a|an|in|for|adult|paediatric|pediatric|child|neonatal|neonate|renal|dialysis|ckd|hepatic|liver|pregnancy|pregnant|how|much|what|whats|is|are|please|pls|plz|give|me|and|standard|its|it|treatment|treatments|therapy|regimen|regimens|drug|drugs|medication|medications|agent|agents|antibiotic|antibiotics|tell|ok|okay|so|can|could|you|show|us|kindly)\b/gi, " ").replace(/\s+/g, " ").trim();
         // A drug conversation ("metoprolol" then "dose?") still means that drug (audit T21).
         if (!_drug && t.lastDrug && String(t.topic).toLowerCase().indexOf(String(t.lastDrug).toLowerCase()) >= 0) _drug = t.lastDrug;
-        if (_drug) return { question: _pop + " dosing of " + _drug + " for " + t.topic + " \u2014 dose, route, titration and renal-adjustment principles. Verify locally.", depth: "concise", topic: t.topic, retrieval: _drug + " " + t.topic + " dose dosing route renal adjustment" };
+        if (_drug) return { question: _pop + " dosing of " + _drug + " for " + t.topic + ": dose, route, titration and renal-adjustment principles. Verify locally.", depth: "concise", topic: t.topic, retrieval: _drug + " " + t.topic + " dose dosing route renal adjustment" };
         // No drug named and none remembered: "and the dose?" right after a treatment answer means the
         // first-line drug for the topic we are on. Asking "which drug?" back was the single most
         // assistant-unlike thing in the owner's live battery (2026-09-04); ChatGPT resolves it in one hop.
@@ -7686,20 +7692,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return { question: "Next steps, ongoing management and monitoring for " + t.topic + ".", depth: "concise", topic: "next steps for " + t.topic, retrieval: t.topic + " monitoring ongoing management next steps escalation" };
       }
       if (/\b(in pregnancy|pregnan)/.test(n) && wc <= 5) {
-        return { question: t.topic + " — management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
+        return { question: t.topic + ": management considerations in pregnancy.", depth: "concise", topic: t.topic + " in pregnancy", retrieval: t.topic + " pregnancy management" };
       }
       if (/\b(renal (failure|impairment)|ckd|dialysis|kidney)\b/.test(n) && wc <= 6) {
-        return { question: t.topic + " — management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
+        return { question: t.topic + ": management considerations with renal impairment.", depth: "concise", topic: t.topic + " with renal impairment", retrieval: t.topic + " renal impairment dose adjustment" };
       }
       var m = q.match(/^(what about|how about|and)\s+(.+)/i);
-      if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + " — " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
+      if (m && m[2]) { var rest = m[2].replace(/\?+$/, "").trim(); if (rest) return { question: t.topic + ": " + rest + ".", depth: "concise", topic: t.topic + " · " + rest, retrieval: t.topic + " " + rest }; }
       // Affirmative reply to MaiK's own closing question -> continue on the offered content (or, if the
       // exact offer wasn't captured, the topic's management). Gated on t.offer/askedMore so a stray
       // "ok"/"yes" with no pending question still falls through to the casual acknowledgement.
       if ((t.offer || t.askedMore) && /^(?:y|yes|yeah|yep|yup|sure|ok|okay|okey|please|pls|do it|go ahead|go on|both|either|sounds good|yes please|please do|go for it)\s*\??$/.test(n)) {
         var off = (t.offer || "").trim();
-        if (off) return { question: t.topic + " — " + off + ".", depth: "detailed", topic: t.topic + " · " + off, retrieval: t.topic + " " + off };
-        return { question: "Continue with the management and treatment of " + t.topic + " — key steps, medications, and monitoring.", depth: "detailed", topic: "management of " + t.topic, retrieval: t.topic + " management treatment medications monitoring" };
+        if (off) return { question: t.topic + ": " + off + ".", depth: "detailed", topic: t.topic + " · " + off, retrieval: t.topic + " " + off };
+        return { question: "Continue with the management and treatment of " + t.topic + ": key steps, medications, and monitoring.", depth: "detailed", topic: "management of " + t.topic, retrieval: t.topic + " management treatment medications monitoring" };
       }
       // GENERIC continuation — a short message made ONLY of generic clinical words
       // ("ok first line treatment?", "complications?", "yes investigations") stays ON
@@ -7716,7 +7722,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (toksF.length && toksF.every(function (w) { return GENERIC_FU.test(w); })) {
           var ask = q.replace(/^\s*(ok(ay)?|yes|yeah|yep|sure|please|pls)[,!. ]*/i, "").replace(/\?+$/, "").trim();
           if (!ask) return null;                                    // bare "ok"/"yes" → let the ack handling reply
-          return { question: t.topic + " — " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
+          return { question: t.topic + ": " + ask + ".", depth: "concise", topic: t.topic + " · " + ask, retrieval: t.topic + " " + ask };
         }
       }
       return null;
@@ -8224,7 +8230,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       chips = (chips || []).filter(function (c) { return !maikRefineKnown(c); });
       if (!chips.length) return "";
       var h = '<div class="maik-refine"><div class="maik-refine-lbl">Refine for this patient</div><div class="maik-followups">';
-      chips.forEach(function (c) { h += '<button class="maik-fu" data-maik-refine="' + maikEscH(c) + '" data-maik-baseq="' + maikEscH(String(question || "")) + '" data-maik-q="' + maikEscH(String(question || "") + " — " + c) + '">' + maikEscH(c) + '</button>'; });
+      chips.forEach(function (c) { h += '<button class="maik-fu" data-maik-refine="' + maikEscH(c) + '" data-maik-baseq="' + maikEscH(String(question || "")) + '" data-maik-q="' + maikEscH(String(question || "") + ": " + c) + '">' + maikEscH(c) + '</button>'; });
       // ONE commit for the group. Tapping chips only STAGES them, so a patient who is 71, on
       // 1.2 creatinine and hypo-prone is described in one question instead of three separate
       // answers that each know a third of the story.
@@ -10170,7 +10176,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
       maikCopyFallback(text);
     }
-    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
+    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Copied conversation."); } catch (e) { toast("Couldn’t export: please try again."); } }
     function maikExportText(tr) {
       try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
       try { var blob = new Blob([tr.text], { type: "text/plain" }); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "maik-conversation.txt"; document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 800); toast("Saved conversation."); } catch (e) { maikCopyText(tr.text); }
@@ -10636,7 +10642,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       chip.className = "maik-fu";
       chip.setAttribute("data-maik-refine", label);
       chip.setAttribute("data-maik-baseq", baseq);
-      chip.setAttribute("data-maik-q", baseq + " — " + label);
+      chip.setAttribute("data-maik-q", baseq + ": " + label);
       chip.textContent = label;
       if (row.parentNode) row.parentNode.replaceChild(chip, row);
       maikRefineSync(group);
@@ -10664,7 +10670,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!parts.length) return "";
       var baseq = group.getAttribute("data-maik-baseq") || "";
       if (!baseq) { var b = group.querySelector("[data-maik-baseq]"); baseq = (b && b.getAttribute("data-maik-baseq")) || ""; }
-      return (baseq ? baseq + " — " : "") + parts.join(" · ");
+      return (baseq ? baseq + ": " : "") + parts.join(" · ");
     }
     function maikRefineAsk(group) {
       if (!group || _maikBusy) return;
@@ -11433,11 +11439,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { DX.addFindings(keys); } catch (e) {}
         var labelOf = {}; catalog.forEach(function (c) { labelOf[c.key] = c.label || c.key; });
         var names = keys.map(function (k) { return labelOf[k] || k; });
-        var d = bubble("ai", '<div class="maik-welcome">Added <b>' + names.length + '</b> finding' + (names.length === 1 ? "" : "s") + ' to Clinical Reasoning — <i>' + maikEscH(names.join(", ")) + '</i>. Nothing is diagnosed automatically; open the workspace to review the differential.</div>');
+        var d = bubble("ai", '<div class="maik-welcome">Added <b>' + names.length + '</b> finding' + (names.length === 1 ? "" : "s") + ' to Clinical Reasoning: <i>' + maikEscH(names.join(", ")) + '</i>. Nothing is diagnosed automatically; open the workspace to review the differential.</div>');
         var ob = document.createElement("button"); ob.className = "maik-chip"; ob.style.marginTop = "8px"; ob.textContent = "Open Clinical Reasoning →";
         ob.addEventListener("click", function () { close(); try { if (window.DX && DX.openWorkspace) DX.openWorkspace(); else if (window.DX && DX.open) DX.open({ workspace: true }); } catch (e) {} });
         d.appendChild(ob); scroll(); extractBtn.classList.remove("show");
-      }).catch(function () { exIdle(); toast("Couldn’t extract findings right now — please try again."); });
+      }).catch(function () { exIdle(); toast("Couldn’t extract findings right now: please try again."); });
     });
     qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikBuddyCue("typing"); });
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
@@ -11730,9 +11736,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><h4>Font</h4><div class="hv-fonts" id="hvFont">' +
         FONTS.map(function (f) { return '<button class="hv-fn" data-f="' + f.id + '" data-font="' + f.id + '">' + f.name + '</button>'; }).join("") +
       '</div></div>' +
-      '<div class="hv-d-sec"><h4>Headings</h4><div class="hv-seg" id="hvHead"><button data-h="default">Default</button><button data-h="script">Script</button></div><div class="hv-info" style="margin-top:6px">Decorative — titles only; never doses.</div></div>' +
+      '<div class="hv-d-sec"><h4>Headings</h4><div class="hv-seg" id="hvHead"><button data-h="default">Default</button><button data-h="script">Script</button></div><div class="hv-info" style="margin-top:6px">Decorative: titles only; never doses.</div></div>' +
       '<button class="hv-reset" id="hvReset">Reset to defaults</button>' +
-      '<div class="hv-info" style="margin-top:12px">Changes readability &amp; spacing only — never medical content. Saved on this device.</div>');
+      '<div class="hv-info" style="margin-top:12px">Changes readability &amp; spacing only: never medical content. Saved on this device.</div>');
     var s = sheetEl();
     if (window.SMD_SETTINGS_UI && SMD_SETTINGS_UI.enabled()) {
       s.classList.add("settings-display");
@@ -12379,7 +12385,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     var rows = pr("Class", ph.drug_class) + pr("Indications", ph.indications) + pr("Dose", ph.dose) + pr("Duration", ph.duration) + pr("Contraindications", ph.contraindications);
     if (!rows) return "";
-    return '<div class="dt-sec"><h4>💊 Prescribing snapshot</h4>' + rows + '<div style="margin-top:8px;font-size:11.5px;opacity:.6">AI-summarised — verify against the official label before prescribing.</div></div>';
+    return '<div class="dt-sec"><h4>💊 Prescribing snapshot</h4>' + rows + '<div style="margin-top:8px;font-size:11.5px;opacity:.6">AI-summarised: verify against the official label before prescribing.</div></div>';
   }
   function renderDetail(data) {
     var body = _detailRoot && _detailRoot.querySelector("#dtBody"); if (!body) return;
@@ -12429,7 +12435,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (sh) sh.addEventListener("click", function () {
       var url = it.url || location.href, txt = it.title || "StewardMD medical update";
       if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} }
-      else { try { navigator.clipboard.writeText(txt + " — " + url).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); } catch (e) {} }
+      else { try { navigator.clipboard.writeText(txt + ": " + url).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); } catch (e) {} }
     });
     var dl = body.querySelector("#dtDelete");
     if (dl) dl.addEventListener("click", function () {
@@ -12442,7 +12448,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           .then(function (j) {
             if (j && j.ok) { if (window.toast) toast("Deleted"); if (_detailRoot) _detailRoot.classList.remove("on"); try { fetchFeed(true).then(renderFeed); } catch (e) {} }
             else { dl.disabled = false; if (window.toast) toast(j && j.error === "unauthorised" ? "Not an owner account" : "Couldn't delete"); }
-          }, function () { dl.disabled = false; if (window.toast) toast("Couldn't delete — check connection"); });
+          }, function () { dl.disabled = false; if (window.toast) toast("Couldn't delete: check connection"); });
       }, function () { dl.disabled = false; });
     });
   }
@@ -12895,7 +12901,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           toast("Phone alerts enabled ✅"); renderPushRow();
         });
       });
-    }).catch(function () { toast("Couldn't enable notifications — try again."); renderPushRow(); });
+    }).catch(function () { toast("Couldn't enable notifications: try again."); renderPushRow(); });
   }
   function disablePush() {
     navigator.serviceWorker.ready.then(function (reg) {
@@ -13347,7 +13353,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (body.querySelector("#smdRecentCasesBtn")) return;
     var b = document.createElement("button");
     b.id = "smdRecentCasesBtn"; b.type = "button";
-    b.innerHTML = window.icon("clock") + " Recent Cases <span style=\"font-weight:600;opacity:.7\">— last 5 you worked on</span>";
+    b.innerHTML = window.icon("clock") + " Recent Cases <span style=\"font-weight:600;opacity:.7\">: last 5 you worked on</span>";
     b.style.cssText = "display:block;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line,#E2E8F0);border-radius:12px;background:var(--panel,#fff);color:var(--teal,#0F766E);font:700 13px var(--sans,'Inter',system-ui,sans-serif);cursor:pointer;text-align:left";
     b.addEventListener("click", function () { if (window.SMD_openRecentCases) window.SMD_openRecentCases(); else toast("Recent cases loading…"); });
     var bar = body.querySelector(".mcp-storage-bar");
@@ -13406,7 +13412,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     } else {
       box.innerHTML = '<div class="smd-sba-pic smd-sba-ph">?</div>' +
         '<div class="smd-sba-info"><div class="smd-sba-name">Not signed in</div>' +
-        '<div class="smd-sba-email">Guest mode — cloud sync off</div></div>' +
+        '<div class="smd-sba-email">Guest mode: cloud sync off</div></div>' +
         '<button class="smd-sba-btn" id="smdSbSignIn" type="button">Sign in</button>';
     }
   }

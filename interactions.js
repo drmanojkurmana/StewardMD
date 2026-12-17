@@ -374,7 +374,7 @@
         drugs: products,
         severity: "moderate",
         mechanism: "The same active ingredient (" + ing + ") is present in more than one of the listed medicines, including a combination product.",
-        effect: "Therapeutic duplication — unintended double dosing of " + ing + " and additive adverse-effect risk.",
+        effect: "Therapeutic duplication: unintended double dosing of " + ing + " and additive adverse-effect risk.",
         action: "Confirm this is intended; consolidate to a single source of " + ing + " at the intended total dose.",
         monitoring: "Reconcile the medication list and remove the duplicate source.",
         source: "",

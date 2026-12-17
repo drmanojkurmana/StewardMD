@@ -1,0 +1,342 @@
+/* Endoscopy Lab real-video colon. ES5.
+   The colonoscopy view is drawn from frames of one real colonoscopy (REAL-Colon 001-011, CC BY 4.0; list and lumen
+   centres in assets/endolab/rc.json). Insertion depth picks the frame through each segment's frame range; the frame is
+   moved so its own lumen sits where the model's lumen is, turned with the twist and grown as the scope goes in, and
+   cross-faded into the next. Landmarks, polyps, taps and scoring stay with the model and the 2D renderer.
+   Flag: localStorage smd_endolab_video = "0" turns it off (the 3D or 2D drawn wall comes back). */
+(function (G) {
+  "use strict";
+  var M = G.ENDOLAB_MODEL;
+  // Per route: frame list file, image prefix, frame order (rev: frames[0] is the deepest point), and the model
+  // segment ids under another name in the frame list. OGD frames run from the top of the oesophagus down.
+  var CFG = {
+    colon: { json: "rc.json", pre: "rc-", rev: true, alias: {} },
+    ogd: { json: "og.json", pre: "og-", rev: false, alias: { goj: "zline", body: "stomach" } }
+  };
+  var D = {}, loading = {}, cache = {}, ver = "", data = null, cur = "";
+
+  function on() { try { return G.localStorage.getItem("smd_endolab_video") !== "0"; } catch (e) { return true; } }
+
+  // Fractional frame index for insertion depth s; segment ranges are index ranges. rev (default true): frames[0] is
+  // the deepest point (colon); false: frames[0] is the shallowest (OGD).
+  function knotsOf(d, segs, rev, alias) {
+    var n = d.frames.length, knots = [];
+    rev = rev !== false; alias = alias || {};
+    for (var i = 0; i < segs.length; i++) {
+      var r = d.segments && d.segments[alias[segs[i].id] || segs[i].id];
+      if (r && r.length === 2 && r[1] >= r[0]) { knots.push([segs[i].from, rev ? r[1] : r[0]]); knots.push([segs[i].to, rev ? r[0] : r[1]]); }
+    }
+    if (knots.length < 2) { var a = segs[0].from, b = segs[segs.length - 1].to; knots = rev ? [[a, n - 1], [b, 0]] : [[a, 0], [b, n - 1]]; }
+    knots.sort(function (p, q) { return p[0] - q[0]; });
+    return knots;
+  }
+  // The depth range the frames cover: outside it (OGD pharynx, antrum, duodenum) the drawn view is used.
+  // Covered = inside a model segment that has frames (OGD: oesophagus to the gastric body, then D2; the antrum, pylorus and
+  // bulb between them have no real footage and stay drawn). With no segment data, the whole span.
+  function covers(d, segs, s, rev, alias) {
+    var any = false; alias = alias || {};
+    for (var i = 0; i < segs.length; i++) {
+      var r = d.segments && d.segments[alias[segs[i].id] || segs[i].id];
+      if (r && r.length === 2 && r[1] >= r[0]) { any = true; if (s >= segs[i].from && s <= segs[i].to) return true; }
+    }
+    if (any) return false;
+    var k = knotsOf(d, segs, rev, alias); return s >= k[0][0] && s <= k[k.length - 1][0];
+  }
+  function idxAt(d, segs, s, rev, alias) {
+    var n = d.frames.length, knots = knotsOf(d, segs, rev, alias);
+    if (s <= knots[0][0]) return knots[0][1];
+    for (var k = 1; k < knots.length; k++) if (s <= knots[k][0]) {
+      var p = knots[k - 1], q = knots[k], t = q[0] > p[0] ? (s - p[0]) / (q[0] - p[0]) : 1;
+      return Math.max(0, Math.min(n - 1, p[1] + (q[1] - p[1]) * t));
+    }
+    return knots[knots.length - 1][1];
+  }
+
+  function load(v, route) {
+    route = route || "colon"; var c = CFG[route];
+    if (route === "ogd") loadLx(v);
+    if (!c || D[route] || loading[route] || typeof G.fetch !== "function") return;
+    loading[route] = true; ver = v || "";
+    G.fetch("/assets/endolab/" + c.json + "?v=" + ver).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.frames && d.frames.length > 1) D[route] = d; }, function () {})
+      .then(function () { loading[route] = false; });
+  }
+  // Point data, the image cache and the prefix at the route being drawn.
+  function pick(route) { if (cur !== route) { cache = {}; cur = route; } data = D[route] || null; return data; }
+  function img(i) {
+    if (!data || i < 0 || i >= data.frames.length) return null;
+    var im = cache[i];
+    if (!im) { im = cache[i] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/" + CFG[cur].pre + ("00" + i).slice(-3) + ".jpg?v=" + ver; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  // Keep about 20 frames around the scope decoded; drop the rest so memory stays small on old phones.
+  function keep(i) {
+    for (var k = i - 6; k <= i + 12; k++) img(k);
+    for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
+  }
+
+  /* Real lesion clips (assets/endolab/lx.json, lx-<key>-NN.jpg): a short far-to-near run of frames of one real lesion,
+     shown in place of the route video while the scope closes on an OGD finding. Each frame is placed so its marked
+     lesion sits where the model projects the finding, so a tap on the picture is a tap on the finding. Pasted patches
+     were rejected (owner review 2026-12-16); a finding with no clip keeps the drawn view. */
+  var LX = null, lxLoading = false, lxCache = {}, NEAR = 0.6, FAR = 8;
+  function loadLx(v) {
+    if (LX || lxLoading || typeof G.fetch !== "function") return;
+    lxLoading = true;
+    G.fetch("/assets/endolab/lx.json?v=" + (v || "")).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.clips) LX = d; }, function () {})
+      .then(function () { lxLoading = false; });
+  }
+  // A duodenal ulcer (past the pylorus, 62.5 cm) uses its "-bulb" clip when one is loaded.
+  // Look "v1" (Lab home: Look > Earlier) shows the earlier clip ("-v1") where one is kept, and no bulb clips.
+  function lookV1() { try { return G.localStorage.getItem("smd_endolab_look") === "v1"; } catch (e) { return false; } }
+  function clipKey(f) {
+    var k = f.kind === "esoph" ? "la-" + f.cls : (f.kind === "ulcer" ? "f-" + f.cls : null), cl = LX && LX.clips;
+    if (!k || !cl) return k;
+    if (lookV1()) return cl[k + "-v1"] ? k + "-v1" : k;
+    return f.kind === "ulcer" && f.at >= 62.5 && cl[k + "-bulb"] ? k + "-bulb" : k;
+  }
+  function clipOf(f) {
+    var k = clipKey(f), c = k && LX && LX.clips ? LX.clips[k] : null;
+    return c && c.frames && c.frames.length ? c : null;
+  }
+  // The finding whose clip is on screen now, or null.
+  function lesionFor(st) {
+    if (!on() || st.retro || st.routeId !== "ogd" || !st.findings) return null;
+    for (var i = 0; i < st.findings.length; i++) {
+      var f = st.findings[i], z = f.at - st.s;
+      if (!f.hidden && z >= NEAR && z <= FAR && clipOf(f)) return f;
+    }
+    return null;
+  }
+  function allClipped(st) {
+    for (var i = 0; i < st.findings.length; i++) if (!clipOf(st.findings[i])) return false;
+    return true;
+  }
+  function lxImg(key, i) {
+    var id = key + "-" + ("0" + i).slice(-2), im = lxCache[id];
+    if (!im) { im = lxCache[id] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/lx-" + id + ".jpg?v=" + ver; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  // A looping clip as a muted inline video (kill switch: localStorage smd_endolab_lxvideo = "0") (drawn to the canvas, so it is hidden off screen). It pauses itself
+  // when no longer drawn. Returns the video once it has a frame, else null (the still loop frames are used).
+  var lxVids = {};
+  function vidOn() { try { return G.localStorage.getItem("smd_endolab_lxvideo") !== "0"; } catch (e) { return true; } }
+  function lxVid(name) {
+    var v = lxVids[name];
+    if (v === undefined) {
+      v = null;
+      try {
+        v = G.document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+        v.src = "/assets/endolab/" + name + "?v=" + ver;
+        G.document.body.appendChild(v);
+      } catch (e) { v = null; }
+      lxVids[name] = v;
+    }
+    if (!v) return null;
+    if (v.paused) { var pr = v.play(); if (pr && pr.then) pr.then(null, function () {}); }
+    clearTimeout(v._idle); v._idle = setTimeout(function () { v.pause(); }, 400);
+    return v.readyState >= 2 && v.videoWidth ? v : null;
+  }
+  // Clip frame index u (fractional) and where each frame goes: lesion point on the finding's projection, turned so
+  // the frame's lumen-to-lesion direction matches the model's, grown until the square covers the view.
+  function lesionStep(st, f, cx, cy, R) {
+    var c = clipOf(f), n = c.frames.length, z = f.at - st.s;
+    var u = Math.max(0, Math.min(n - 1, (FAR - z) / (FAR - NEAR) * (n - 1)));
+    var p = M.project(st, f.at, f.clock, f.kind === "esoph" ? 1 : 0.96) || { x: 0, y: 0 };
+    var lc = M.ringCentre(st, 6), mAng = Math.atan2(p.y - lc.y, p.x - lc.x);
+    return { c: c, n: n, u: u, qx: cx + p.x * R, qy: cy + p.y * R, mAng: mAng, grow: n > 1 ? u / (n - 1) : 1 };
+  }
+  // Frame size stays close to the route video's (no zooming in to force the fit); the lesion goes on the finding's
+  // projection when the square still covers the view there, otherwise the frame is pulled in and the lesion sits
+  // nearer the middle. Taps are scored on where the lesion is drawn (lesionPoint), so picture and score agree.
+  function placeLesion(fr, ls, tq, cx, cy, R) {
+    var lx = fr.les ? fr.les[0] : 0.5, ly = fr.les ? fr.les[1] : 0.5, co = Math.cos(tq), si = Math.sin(tq);
+    // The real look's octagon reaches 1.17 R at its corners (endolab-render viewPath), the plain circle 1.02 R:
+    // the turned square must cover that, or a corner of the view shows through as a dark wedge.
+    var oct = !!(G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn()), Rc = R * (oct ? 1.17 : 1.02);
+    var S = Math.max(R * 2.15 * (1 + 0.1 * ls.grow), 2 * Rc + R * 0.04), qx = ls.qx, qy = ls.qy;
+    var ox = (0.5 - lx) * S, oy = (0.5 - ly) * S, icx = qx + ox * co - oy * si, icy = qy + ox * si + oy * co;
+    var d = Math.sqrt((icx - cx) * (icx - cx) + (icy - cy) * (icy - cy)), lim = Math.max(0, S / 2 - Rc);
+    if (d > lim && d > 0) { var k = lim / d; qx -= (icx - cx) * (1 - k); qy -= (icy - cy) * (1 - k); }
+    return { x: qx, y: qy, lx: lx, ly: ly, S: S, r: (fr.r || 0.08) * S };
+  }
+  function lesionAngle(fr, ls, st) {
+    if (fr && fr.lumen && fr.cx != null && fr.les) {
+      var fdx = fr.les[0] - fr.cx, fdy = fr.les[1] - fr.cy;
+      if (fdx * fdx + fdy * fdy > 0.004) return ls.mAng - Math.atan2(fdy, fdx);
+    }
+    return M.twist(st);
+  }
+  function clock() { return G.performance && G.performance.now ? G.performance.now() : new Date().getTime(); }
+  // A clip with "loop" {n, fps, ux, uy, ur, lx, ly, s0, s1, seq?} plays lx-<key>-loop-NN.jpg in time (a live spurt), cut with the
+  // same far-to-near crop as its still frames (lesion at ux, uy in the loop image; crop side s0 far to s1 near). seq is the
+  // frame order of one cycle (default 0..n-1); neighbours cross-fade. Until every loop frame has loaded, the stills show.
+  // A clip with "wash" {video, ux, uy, ur, s0, s1} plays that video once when the trainee washes at the lesion (water on an
+  // adherent clot that stays put), over the stills, fading back to them at the end. Same crop rule as "loop".
+  function washVid(st, f, w) {
+    var v = lxVids[w.video], ws = st.lxWash;
+    if (v === undefined) { lxVid(w.video); v = lxVids[w.video]; if (v) { v.loop = false; v.pause(); } }   // preload while the lesion shows
+    if (!v) return null;
+    if (st.washing > 0 && (!ws || ws.id !== f.id || ws.done)) {
+      try { v.currentTime = 0; } catch (e) {}
+      var pr = v.play(); if (pr && pr.then) pr.then(null, function () {});
+      ws = st.lxWash = { id: f.id, done: false };
+    }
+    if (!v || !ws || ws.id !== f.id || ws.done) return null;
+    if (v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) { ws.done = true; return null; }
+    clearTimeout(v._idle); v._idle = setTimeout(function () { v.pause(); if (st.lxWash) st.lxWash.done = true; }, 400);
+    return v.readyState >= 2 && v.videoWidth ? v : null;
+  }
+  function drawLoop(ctx, st, f, ls, cx, cy, R, lpW, vidW) {
+    var lp = lpW || ls.c.loop, key = clipKey(f) + "-loop", ok = true, vid = vidW || (lp.video && vidOn() ? lxVid(lp.video) : null);
+    if (!vid) { for (var p = 0; p < lp.n; p++) if (!lxImg(key, p)) ok = false; }
+    if (!ok) return false;
+    var seq = lp.seq || null, len = seq ? seq.length : lp.n, ph = (clock() * lp.fps / 1000) % len, k0 = Math.floor(ph);
+    var im = vid || lxImg(key, seq ? seq[k0] : k0), im2 = vid || lxImg(key, seq ? seq[(k0 + 1) % len] : (k0 + 1) % len), fa = ph - k0, W = vid ? vid.videoWidth : im.naturalWidth;
+    var t = ls.n > 1 ? ls.u / (ls.n - 1) : 1, side = lp.s0 + (lp.s1 - lp.s0) * t, a = 0.5 + 0.35 * t;
+    // same crop as the still frames (scripts: gem2lx), so the hand-over from stills is seamless
+    var x0 = 0.5 * (1 - a) + lp.ux * a - side / 2, y0 = 0.5 * (1 - a) + lp.uy * a - side / 2;
+    var fr = { les: [(lp.ux - x0) / side, (lp.uy - y0) / side], r: lp.ur / side, lumen: false };
+    if (lp.lx != null) { var lu = (lp.lx - x0) / side, lv = (lp.ly - y0) / side; if (lu > 0.05 && lu < 0.95 && lv > 0.05 && lv < 0.95) { fr.lumen = true; fr.cx = lu; fr.cy = lv; } }
+    var tqT = lesionAngle(fr, ls, st), prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
+    var tq = st.vidRot = prev + dq * 0.18, q = placeLesion(fr, ls, tq, cx, cy, R);
+    var al = 1;
+    if (vidW) { var dur = vid.duration || 6; al = Math.max(0, Math.min(1, (dur - vid.currentTime) / 0.6, vid.currentTime / 0.25)); }
+    else { ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(q.x, q.y); ctx.rotate(tq);
+    ctx.drawImage(im, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S);
+    if (im2 !== im && fa > 0.01) { ctx.globalAlpha = fa; ctx.drawImage(im2, x0 * W, y0 * W, side * W, side * W, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.globalAlpha = 1; }
+    ctx.restore();
+    st.lxPt = { id: f.id, x: (q.x - cx) / R, y: (q.y - cy) / R, r: q.r / R };
+    return true;
+  }
+  function drawLesion(ctx, st, f, cx, cy, R) {
+    var ls = lesionStep(st, f, cx, cy, R), key = clipKey(f), i = Math.floor(ls.u), j = Math.min(i + 1, ls.n - 1);
+    if (ls.c.loop && drawLoop(ctx, st, f, ls, cx, cy, R)) return true;
+    for (var k = Math.max(0, i - 2); k <= Math.min(ls.n - 1, i + 3); k++) lxImg(key, k);
+    var a = lxImg(key, i), b = j > i ? lxImg(key, j) : null;
+    if (!a && !b) return false;
+    var fa = ls.c.frames[i], tqT = lesionAngle(fa, ls, st);
+    var prev = st.vidRot == null ? tqT : st.vidRot, dq = Math.atan2(Math.sin(tqT - prev), Math.cos(tqT - prev));
+    var tq = st.vidRot = prev + dq * 0.18;
+    ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    var w = Math.max(0, Math.min(1, (ls.u - i - 0.35) / 0.3)); w = w * w * (3 - 2 * w);
+    var pairs = [[a, fa, 1], [b, ls.c.frames[j], a ? w : 1]], lead = null;
+    for (var m = 0; m < 2; m++) {
+      var im = pairs[m][0], fr = pairs[m][1]; if (!im) continue;
+      var q = placeLesion(fr, ls, tq, cx, cy, R);
+      if (pairs[m][2] >= 0.5 || !lead) lead = q;
+      ctx.save(); ctx.globalAlpha = pairs[m][2]; ctx.translate(q.x, q.y); ctx.rotate(tq);
+      ctx.drawImage(im, -q.lx * q.S, -q.ly * q.S, q.S, q.S); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    var wv = ls.c.wash && vidOn() ? washVid(st, f, ls.c.wash) : null;
+    if (wv) { var keep = st.lxPt; drawLoop(ctx, st, f, ls, cx, cy, R, ls.c.wash, wv); st.lxPt = keep; }
+    if (lead) st.lxPt = { id: f.id, x: (lead.x - cx) / R, y: (lead.y - cy) / R, r: lead.r / R };
+    return true;
+  }
+  // Where the lesion of finding f is drawn now, in view units (-1..1), or null when no clip shows it.
+  function lesionPoint(st, f) {
+    var p = st.lxPt;
+    return p && f && p.id === f.id && lesionFor(st) === f ? p : null;
+  }
+
+  function active(st) {
+    var c = CFG[st.routeId], d = D[st.routeId];
+    if (!on() || !c || st.retro) return false;
+    if (st.routeId === "ogd" && st.findings && st.findings.length) {
+      if (lesionFor(st)) return true;
+      if (!allClipped(st)) return false;   // no real clip for this lesion: keep the drawn view
+    }
+    if (!d) return false;
+    return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
+  }
+
+  // One frame: its lumen centre (fx, fy of the image) goes to screen point (px, py), turned by tq, size S.
+  function clampPos(fr, px, py, tq, S, cx, cy, R) {
+    var fx = fr && fr.lumen && fr.cx != null ? fr.cx : 0.5, fy = fr && fr.lumen && fr.cy != null ? fr.cy : 0.5;
+    // Where the image centre lands; pull it back so the square always covers the view.
+    var ox = (0.5 - fx) * S, oy = (0.5 - fy) * S, c = Math.cos(tq), s = Math.sin(tq);
+    var icx = px + ox * c - oy * s, icy = py + ox * s + oy * c, dx = icx - cx, dy = icy - cy, d = Math.sqrt(dx * dx + dy * dy), lim = S / 2 - R * 1.05;
+    if (d > lim && d > 0) { var k = Math.max(0, lim) / d; px -= dx * (1 - k); py -= dy * (1 - k); }
+    return { x: px, y: py, fx: fx, fy: fy, c: c, s: s };
+  }
+  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+    var q = clampPos(fr, px, py, tq, S, cx, cy, R);
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq); ctx.drawImage(im, -q.fx * S, -q.fy * S, S, S); ctx.restore();
+  }
+
+  // Frame index, cross-fade state, lumen screen position and target rotation for state st.
+  function frameStep(d, st, cx, cy, R) {
+    var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias), n = d.frames.length;
+    // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
+    var i = Math.floor(u), j = Math.min(i + 1, n - 1);
+    while (i > 0 && d.frames[i].clear === false) i--;
+    while (j < n - 1 && d.frames[j].clear === false) j++;
+    var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
+    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
+    // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
+    // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
+    var fr = d.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
+    if (fr && fr.lumen && fr.cx != null) {
+      var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
+      if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
+    }
+    var p = rc.rev ? 1 - f : f, di = rc.rev ? i : j, si = rc.rev ? j : i;
+    return { i: i, j: j, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * (0.98 + 0.12 * p), Ss: S0 * (1.1 + 0.12 * p) };
+  }
+
+  // Screen positions [{id, x, y}] of any annotated landmarks ("ao", "icv") on the frame now shown.
+  function landmarks(st, cx, cy, R) {
+    if (!active(st) || lesionFor(st)) return [];
+    var d = D[st.routeId]; if (!d) return [];
+    if (cx == null) { cx = 0; cy = 0; R = 1; }
+    var sp = frameStep(d, st, cx, cy, R);
+    var tq = st.vidRot != null ? st.vidRot : sp.tq;
+    var showDeep = sp.p >= 0.5, fr = showDeep ? sp.fd : sp.fs, S = showDeep ? sp.Sd : sp.Ss;
+    if (!fr) return [];
+    var q = clampPos(fr, sp.px, sp.py, tq, S, cx, cy, R), out = [], ids = ["ao", "icv"];
+    for (var k = 0; k < ids.length; k++) {
+      var id = ids[k], pt = fr[id];
+      if (!pt || pt.length < 2) continue;
+      var lx = (pt[0] - q.fx) * S, ly = (pt[1] - q.fy) * S;
+      out.push({ id: id, x: q.x + lx * q.c - ly * q.s, y: q.y + lx * q.s + ly * q.c });
+    }
+    return out;
+  }
+
+  // The base layer for ENDOLAB_RENDER.draw: returns true when a real frame was painted.
+  function base(st) {
+    return function (ctx, cx, cy, R) {
+      if (!active(st)) return false;
+      var lf = lesionFor(st);
+      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
+      if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
+      pick(st.routeId);
+      var sp = frameStep(data, st, cx, cy, R);
+      keep(sp.i);
+      var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
+      if (!a && !b) return false;
+      var deep = sp.rev ? a : b, shal = sp.rev ? b : a;
+      // Ease towards the new angle (shortest way round) so a frame change never spins the picture.
+      var prev = st.vidRot == null ? sp.tq : st.vidRot, dq = Math.atan2(Math.sin(sp.tq - prev), Math.cos(sp.tq - prev));
+      var tq = st.vidRot = prev + dq * 0.18;
+      ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+      // p runs 0 to 1 as the scope goes in from the shallower frame to the deeper one; the deeper frame grows to full
+      // size as it is reached, the shallower one keeps growing as it is left behind and dissolves away.
+      var w = Math.max(0, Math.min(1, (sp.p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
+      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R);
+      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R); ctx.globalAlpha = 1; }
+      return true;
+    };
+  }
+
+  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor, lesionPoint: lesionPoint,
+    use: function (d, route) { if (route === "lx") LX = d; else D[route || "colon"] = d; } };
+  G.ENDOLAB_VIDEO = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : this);

@@ -272,7 +272,7 @@
       if (isNum(bnp) && bnp >= 400) { score1 += 2; cites1.push("BNP " + bnp + " pg/mL (elevated)"); }
       if (isNum(ntProBnp) && ntProBnp >= 900) { score1 += 2; cites1.push("NT-proBNP " + ntProBnp + " pg/mL (elevated)"); }
       if (isNum(ef) && ef < 40) { score1 += 2; cites1.push("EF " + ef + "% (reduced)"); }
-      if (isNum(pct) && pct < 0.25) { score1 += 1; cites1.push("PCT " + pct + " ng/mL (normal — argues against bacterial infection)"); }
+      if (isNum(pct) && pct < 0.25) { score1 += 1; cites1.push("PCT " + pct + " ng/mL (normal: argues against bacterial infection)"); }
       if (score1 > 0) {
         add("Cardiogenic pulmonary edema", score1,
           "Bilateral/edema-pattern opacities with " + cites1.join(", ") + " favor cardiogenic pulmonary edema over pneumonia.");
@@ -284,7 +284,7 @@
       var cites2 = [], score2 = 0;
       if (isNum(wbc) && wbc >= 11) { score2 += 1; cites2.push("WBC " + wbc + " x10⁹/L (elevated)"); }
       if (isNum(crp) && crp >= 50) { score2 += 1; cites2.push("CRP " + crp + " mg/L (elevated)"); }
-      if (isNum(pct) && pct >= 0.5) { score2 += 2; cites2.push("PCT " + pct + " ng/mL (elevated — supports bacterial infection)"); }
+      if (isNum(pct) && pct >= 0.5) { score2 += 2; cites2.push("PCT " + pct + " ng/mL (elevated: supports bacterial infection)"); }
       if (isNum(temp) && temp >= 38) { score2 += 1; cites2.push("temp " + temp + "°C (fever)"); }
       if (score2 > 0) {
         add("Pneumonia / infective consolidation", score2,
@@ -295,7 +295,7 @@
     // Rule 3 — effusion + reduced EF -> consider cardiac
     if (hasEffusion && isNum(ef) && ef < 40) {
       add("Cardiac contribution to effusion", 2,
-        "Pleural effusion with EF " + ef + "% (reduced) — consider cardiac (heart failure) contribution.");
+        "Pleural effusion with EF " + ef + "% (reduced): consider cardiac (heart failure) contribution.");
     }
 
     // Rule 4 — ARDS pattern: bilateral diffuse opacities with preserved EF and no elevated natriuretic peptide
@@ -309,7 +309,7 @@
         if (isNum(bnp)) cites4.push("BNP " + bnp + " pg/mL (not elevated)");
         if (isNum(ntProBnp)) cites4.push("NT-proBNP " + ntProBnp + " pg/mL (not elevated)");
         add("ARDS", 2,
-          "Bilateral diffuse opacities with " + cites4.join(", ") + " — preserved EF/normal natriuretic peptide argues against cardiogenic edema; consider ARDS.");
+          "Bilateral diffuse opacities with " + cites4.join(", ") + ": preserved EF/normal natriuretic peptide argues against cardiogenic edema; consider ARDS.");
       }
     }
 
@@ -331,7 +331,7 @@
     var conditions = Object.keys(candidates);
     if (!conditions.length) {
       return {
-        reasoning: ["Insufficient correlating data — enter labs/ABG to refine."],
+        reasoning: ["Insufficient correlating data: enter labs/ABG to refine."],
         differential: [],
         insufficientData: true
       };

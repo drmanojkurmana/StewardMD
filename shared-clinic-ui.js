@@ -79,7 +79,7 @@
           '<form id="scJoin" class="sc-form" style="margin-top:12px">' +
             '<label class="sc-f"><span>Clinic passphrase</span><input name="pw" type="password" autocomplete="off" required></label>' +
             '<button class="sc-btn2" type="submit" style="margin:0">Find + join clinic</button></form></div>' +
-        '<div class="sc-foot">The passphrase never leaves your device (kept in the Keychain) and is not stored in Drive. Only devices with it can read the clinic. Keep it safe — it cannot be recovered.</div>' +
+        '<div class="sc-foot">The passphrase never leaves your device (kept in the Keychain) and is not stored in Drive. Only devices with it can read the clinic. Keep it safe: it cannot be recovered.</div>' +
       '</div>';
     bindForm("scNew", function (d) {
       if (!String(d.name || "").trim() || !d.pw) return;
@@ -117,7 +117,7 @@
     bindForm("scUnlock", function (d) {
       if (!d.pw) return;
       renderLoading("Opening…");
-      setSecret(d.pw).then(function () { return boot(cfg, d.pw); }).then(function () { _app.syncNow(); renderList(); }, function () { toast("Could not open the clinic — check the passphrase."); renderUnlock(cfg); });
+      setSecret(d.pw).then(function () { return boot(cfg, d.pw); }).then(function () { _app.syncNow(); renderList(); }, function () { toast("Could not open the clinic: check the passphrase."); renderUnlock(cfg); });
     });
   }
 

@@ -1,0 +1,403 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const phase1 = require(path.join(ROOT, "research-phase1-guided.js"));
+const gates = require(path.join(ROOT, "research-submission-gates.js"));
+
+test("ES5 safety check: research-phase1-guided.js parses cleanly without ES6 syntax or em/en dashes", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-phase1-guided.js"), "utf8");
+  assert.equal(/\u2013|\u2014/.test(src), false, "research-phase1-guided.js must not contain Unicode em/en dashes");
+  assert.equal(/\b(?:const|let)\s+/.test(src), false, "research-phase1-guided.js must use var only (ES5)");
+  assert.equal(/=>/.test(src), false, "research-phase1-guided.js must not contain arrow functions (ES5)");
+  assert.doesNotThrow(() => new vm.Script(src));
+});
+
+test("Phase 1 step 1: 5-question route recommender & journal limits for all 5 types", () => {
+  const rCase = phase1.recommendStudyRoute({ q1_dataSource: "single_patient", q2_comparison: "none_single_case", q3_outcomeTiming: "serial_case_days", q4_sampleSizeBand: "1", q5_goal: "journal_case_report" });
+  assert.equal(rCase.routeKey, "case");
+  assert.equal(rCase.journalProfile.checklistStandard, "CARE 2013 Checklist");
+
+  const rCohort = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "exposed_vs_unexposed_followup", q3_outcomeTiming: "longitudinal_12m", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cohort" });
+  assert.equal(rCohort.routeKey, "cohort");
+  assert.equal(rCohort.journalProfile.journalName, "JAMA Network Open");
+  assert.equal(rCohort.journalProfile.maxMainWords, 3000);
+  assert.ok(/^https:\/\//.test(rCohort.journalProfile.sourceUrl));
+
+  const rCc = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cases_vs_matched_controls", q3_outcomeTiming: "retrospective_pair", q4_sampleSizeBand: "20_to_100_pairs", q5_goal: "journal_case_control" });
+  assert.equal(rCc.routeKey, "case-control");
+  assert.equal(rCc.journalProfile.journalName, "BMJ Open");
+  assert.equal(rCc.journalProfile.checklistStandard, "STROBE Case-Control Checklist");
+
+  const rSr = phase1.recommendStudyRoute({ q1_dataSource: "published_papers", q2_comparison: "pooled_trials", q3_outcomeTiming: "systematic_literature", q4_sampleSizeBand: "multi_study", q5_goal: "journal_sr" });
+  assert.equal(rSr.routeKey, "sr");
+  assert.equal(rSr.journalProfile.journalName, "The BMJ");
+  assert.equal(rSr.journalProfile.checklistStandard, "PRISMA 2020 Checklist");
+
+  const rThesis = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "pg_thesis" });
+  assert.equal(rThesis.routeKey, "thesis");
+  assert.equal(rThesis.journalProfile.minReferences, null);
+
+  const okLim = phase1.checkJournalLimits({ mainWords: 2200, abstractWords: 280, referencesCount: 14, tablesCount: 2, figuresCount: 2 }, rCohort.journalProfile, { title: "Cohort" });
+  assert.equal(okLim.withinLimits, true);
+  assert.equal(okLim.actualMetrics.tablesAndFiguresCount, 4);
+  assert.equal(phase1.checkJournalProfileSourcing(rCohort.journalProfile, okLim).length, 0);
+
+  const badLim = phase1.checkJournalLimits({ mainWords: 5800, abstractWords: 280, referencesCount: 99, tablesCount: 4, figuresCount: 4 }, rCohort.journalProfile, { title: "Cohort" });
+  assert.equal(badLim.withinLimits, false);
+  assert.ok(badLim.issues.some((i) => i.code === "journal_limit_exceeded"));
+  assert.equal(gates.checkGuidanceQuality(badLim.issues.map((i) => i.guidance)).length, 0);
+
+  const unsourcedErrs = phase1.checkJournalProfileSourcing({ profileId: "jama_generic", journalName: "Generic / Invented Journal", isGenericTemplate: false }, null, { title: "X" });
+  assert.ok(unsourcedErrs.some((e) => e.code === "unsourced_journal_profile"));
+
+  // Ambiguous / conflicting intake answers must request clarification, never silently misroute
+  const amb1 = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q5_goal: "journal_cohort" });
+  assert.equal(amb1.needsClarification, true);
+  assert.equal(amb1.routeKey, null);
+  assert.ok(amb1.candidateRoutes.length >= 2);
+  assert.ok(amb1.issues.some((i) => i.code === "ambiguous_study_route"));
+
+  const amb2 = phase1.recommendStudyRoute({ q1_dataSource: "single_patient", q2_comparison: "none_single_case", q4_sampleSizeBand: "1", q5_goal: "pg_thesis" });
+  assert.equal(amb2.needsClarification, true);
+  assert.ok(amb2.candidateRoutes.some((c) => c.routeKey === "case"));
+
+  const amb3 = phase1.recommendStudyRoute({ q1_dataSource: "published_papers", q2_comparison: "none_single_case", q5_goal: "journal_sr", picoDefined: false });
+  assert.equal(amb3.needsClarification, true);
+  assert.ok(amb3.issues.every((i) => i.guidance && i.guidance.exactNextStep));
+});
+
+test("Phase 1 step 2: ethics field extraction, waiver confirmation, distinct declaration signing, and identity validation", () => {
+  const ext = phase1.extractEthicsLetterFields("Approved by Institutional Ethics Committee of Kasturba Medical College (Ref: IEC/KMC/2024/418 dated 22/08/2024).");
+  assert.equal(ext.hasExtractableText, true);
+  assert.equal(ext.extractedIecNumber, "IEC/KMC/2024/418");
+  assert.equal(ext.extractedDate, "22/08/2024");
+  assert.equal(ext.isWaiver, false);
+
+  const unsignedCheck = phase1.validateSignedDeclarations({ funding: { statement: "None", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" } }, { title: "Study A" });
+  assert.equal(unsignedCheck.ok, false);
+  assert.equal(unsignedCheck.issues[0].code, "unsigned_declarations");
+  assert.equal(gates.checkGuidanceQuality([unsignedCheck.issues[0].guidance]).length, 0);
+
+  // Same-millisecond batch signing must be caught as batch_signed_declarations
+  const batchSigned = {
+    funding: { statement: "None", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" },
+    coi: { statement: "None declared", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" },
+    credit: { statement: "Conceptualization and analysis by authors", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" },
+    dataAvailability: { statement: "De-identified data available in supplement", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" },
+    aiUse: { statement: "Formatting assistance verified by authors", confirmedByUser: true, signedAt: "2026-12-17T08:00:00Z" }
+  };
+  const batchRes = phase1.validateSignedDeclarations(batchSigned, { title: "Study A" });
+  assert.equal(batchRes.ok, false);
+  assert.ok(batchRes.issues.some((i) => i.code === "batch_signed_declarations"));
+
+  // Distinct timestamps + explicit signer provenance passes
+  const distinctSigned = {
+    funding: { statement: "None", confirmedByUser: true, signedAt: "2026-12-17T08:00:10Z" },
+    coi: { statement: "None declared", confirmedByUser: true, signedAt: "2026-12-17T08:00:24Z" },
+    credit: { statement: "Conceptualization and analysis by authors", confirmedByUser: true, signedAt: "2026-12-17T08:00:43Z" },
+    dataAvailability: { statement: "De-identified data available in supplement", confirmedByUser: true, signedAt: "2026-12-17T08:01:02Z" },
+    aiUse: { statement: "Formatting assistance verified by authors", confirmedByUser: true, signedAt: "2026-12-17T08:01:21Z" }
+  };
+  const signingMeta = { signerIdentity: "Dr. Priya Natarajan <priya@cmcvellore.ac.in>", sessionId: "sess_01", signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION" };
+  const okSign = phase1.validateSignedDeclarations(distinctSigned, { title: "Study A" }, signingMeta);
+  assert.equal(okSign.ok, true);
+  assert.equal(okSign.distinctTimestamps, true);
+  assert.equal(okSign.minGapSec, 14);
+
+  const idMismatch = phase1.validateIdentityEthicsConsent({
+    title: "Cohort Study",
+    studyType: "cohort",
+    authorsText: "Dr. Priya Natarajan, MD",
+    affiliations: "Dept of Nephrology, CMC Vellore",
+    correspondingEmail: "priya.natarajan@cmcvellore.ac.in",
+    hasEthicsOrWaiver: true,
+    expectedIecNumber: "IEC/CMC/2024/111",
+    ethicsText: "Approval Ref: IEC/CMC/2023/999 dated 01/05/2023 from CMC Vellore.",
+    hasConsent: true,
+    declarations: distinctSigned,
+    signingMeta
+  });
+  assert.equal(idMismatch.ok, false);
+  assert.ok(idMismatch.issues.some((i) => i.code === "ethics_extraction_mismatch"));
+
+  // Waiver PDF with blank IEC ref/date requires explicit user extraction confirmation
+  const unconfirmedWaiver = phase1.validateIdentityEthicsConsent({
+    title: "Case Report",
+    studyType: "case",
+    authorsText: "Dr. Meera Nair, MD",
+    affiliations: "Dept of Medicine, St. John's Medical College",
+    correspondingEmail: "meera@sjmc.edu.in",
+    hasEthicsOrWaiver: true,
+    ethicsText: "Institutional Ethics Committee exemption confirmed for anonymized single-case report.",
+    hasConsent: true,
+    declarations: distinctSigned,
+    signingMeta
+  });
+  assert.equal(unconfirmedWaiver.ok, false);
+  assert.ok(unconfirmedWaiver.issues.some((i) => i.code === "unconfirmed_ethics_extraction"));
+  assert.equal(gates.checkGuidanceQuality(unconfirmedWaiver.issues.map((i) => i.guidance)).length, 0);
+
+  const confirmedWaiver = phase1.validateIdentityEthicsConsent({
+    title: "Case Report",
+    studyType: "case",
+    authorsText: "Dr. Meera Nair, MD",
+    affiliations: "Dept of Medicine, St. John's Medical College",
+    correspondingEmail: "meera@sjmc.edu.in",
+    hasEthicsOrWaiver: true,
+    ethicsText: "Institutional Ethics Committee exemption confirmed for anonymized single-case report.",
+    ethicsExtractionConfirmation: { confirmedByUser: true, confirmedBy: "Dr. Meera Nair", confirmedAt: "2026-12-17T08:02:00Z" },
+    hasConsent: true,
+    declarations: distinctSigned,
+    signingMeta
+  });
+  assert.equal(confirmedWaiver.ok, true);
+});
+
+test("Phase 1 step 3 & 4: SSOT plain-English results without ?/%% placeholders + traffic-light sync", () => {
+  const dsMod = require(path.join(ROOT, "research-dataset-engine.js"));
+  const cohortCsv = [
+    "id,arm,age,sex,followup_years,event,egfr_decline,rrt,death_censored,ltfu,dual_therapy_6m,egfr_slope,baseline_egfr,sbp,diabetes",
+    ...Array.from({ length: 20 }, (_, i) => `${i + 1},${i < 10 ? "pathway" : "usual"},${52 + i},${i % 2},1.0,${i % 5 === 0 ? 1 : 0},${i % 5 === 0 ? 1 : 0},0,0,0,${i < 10 ? 1 : 0},-2.1,${38 + (i % 6)},132,${i % 2}`)
+  ].join("\n");
+  const coRes = dsMod.computeFromDataset("cohort", cohortCsv);
+  const coPe = phase1.buildPlainEnglishResults("cohort", coRes.stats, { rowCount: coRes.rowCount });
+  assert.equal(phase1.checkPhase1PlaceholderLeak({ step3_plainEnglishResultsAndBadNewsEarly: coPe }).length, 0);
+  assert.ok(coPe.headlinePlainEnglish.includes(String(coRes.stats.adjCiLo)) && coPe.headlinePlainEnglish.includes(String(coRes.stats.adjP)));
+
+  const ccPe = phase1.buildPlainEnglishResults("case-control", { nPairs: 100, b: 40, c: 14, mcnemarOr: "2.86", mcnemarP: "0.001", adjOr: "2.60", adjCiLo: "1.27", adjCiHi: "5.31", adjP: "0.009" }, { rowCount: 200 });
+  assert.equal(phase1.checkPhase1PlaceholderLeak({ step3_plainEnglishResultsAndBadNewsEarly: ccPe }).length, 0);
+  assert.ok(ccPe.headlinePlainEnglish.includes("40 vs 14") && ccPe.headlinePlainEnglish.includes("1.27 to 5.31"));
+
+  const srPe = phase1.buildPlainEnglishResults("sr", { kTrials: 5, totalParticipants: 207499, pooledRr: "0.35", ciLo: "0.14", ciHi: "0.87", p: "0.023", hksjCiLo: "0.10", hksjCiHi: "1.26", hksjP: "0.085", piLo: "0.01", piHi: "10.54", i2: "96.5%" }, { rowCount: 5 });
+  assert.equal(phase1.checkPhase1PlaceholderLeak({ step3_plainEnglishResultsAndBadNewsEarly: srPe }).length, 0);
+  assert.equal(/%%/.test(JSON.stringify(srPe)), false, "SR plain-English must never emit double percent %%");
+  assert.ok(srPe.headlinePlainEnglish.includes("96.5%"));
+
+  assert.ok(phase1.checkPhase1PlaceholderLeak({ step3_plainEnglishResultsAndBadNewsEarly: { headlinePlainEnglish: "aOR 0.41 (95% CI ? to ?, p = ?) I^2 = 96.5%%" } }).some((i) => i.code === "phase1_plain_english_placeholder_leak"));
+
+  assert.ok(phase1.checkTrafficLightPackageSync({ readiness: "GREEN", submissionBlocked: false }, { step5_submissionReadinessTrafficLight: { light: "AMBER", submissionBlocked: false } }).some((i) => i.code === "readiness_traffic_light_mismatch"));
+  assert.equal(phase1.checkTrafficLightPackageSync({ readiness: "AMBER", submissionBlocked: false }, { step5_submissionReadinessTrafficLight: { light: "AMBER", submissionBlocked: false } }).length, 0);
+
+  const cleanCohortCsv = [
+    "id,arm,age,egfr,event,person_years",
+    "C1,pathway,56,42.1,0,1.0",
+    "C2,pathway,61,39.5,1,0.8",
+    "C3,usual,58,41.0,1,0.9",
+    "C4,usual,63,37.2,0,1.0",
+    "C5,pathway,54,44.3,0,1.0"
+  ].join("\n");
+  const okRes = phase1.validateDatasetPipeline("cohort", cleanCohortCsv);
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.duplicateCount, 0);
+  assert.equal(okRes.impossibleValues.length, 0);
+
+  const badCohortCsv = [
+    "id,arm,age,hba1c,event,start_date,end_date,empty_col",
+    "C1,pathway,145,8.2,0,2025-05-01,2025-01-01,",
+    "C1,usual,58,40.0,2,2025-02-01,2025-06-01,",
+    "C3,pathway,55,7.0,0,2025-02-01,2025-06-01,",
+    "C4,usual,60,7.5,1,2025-02-01,2025-06-01,",
+    "C5,pathway,62,8.1,0,2025-02-01,2025-06-01,"
+  ].join("\n");
+  const badRes = phase1.validateDatasetPipeline("cohort", badCohortCsv, { context: { title: "Bad Cohort" } });
+  assert.equal(badRes.ok, false);
+  assert.equal(badRes.duplicateCount, 1);
+  assert.ok(badRes.impossibleValues.length >= 2);
+  assert.ok(badRes.dateIssues.length >= 1);
+  assert.ok(badRes.eventCountIssues.length >= 1);
+  assert.ok(badRes.issues.every((i) => i.code === "dataset_validation_failed" && i.guidance && i.guidance.exactNextStep));
+
+  const badNews = phase1.buildPlainEnglishResults("sr", {
+    kTrials: 5,
+    totalParticipants: 207499,
+    pooledRr: "0.354",
+    ciLo: "0.145",
+    ciHi: "0.865",
+    p: "0.023",
+    hksjCiLo: "0.099",
+    hksjCiHi: "1.264",
+    hksjP: "0.085",
+    piLo: "0.012",
+    piHi: "10.541",
+    i2: "96.5%"
+  }, okRes);
+  assert.equal(badNews.hasBadNews, true);
+  assert.ok(badNews.badNewsSignals.some((s) => s.code === "estimator_sensitive_null_hksj"));
+  assert.ok(badNews.badNewsSignals.some((s) => s.code === "extreme_heterogeneity"));
+  assert.equal(badNews.options.length, 3);
+
+  const amberGate = phase1.evaluatePhase1Readiness({
+    plainEnglishResults: badNews,
+    datasetValidation: okRes
+  });
+  assert.equal(amberGate.light, "AMBER");
+  assert.equal(amberGate.submissionBlocked, false);
+  assert.ok(amberGate.amber.length >= 2);
+  assert.equal(amberGate.qaSimulatedReadiness, false);
+});
+
+test("v29 Phase 1: computeManuscriptMetrics, abstract sanity floor, sourced profiles, single-signer declarations & dumb-doctor helpers", () => {
+  const sections = [
+    { id: "abstract", heading: "Abstract", text: "Objectives: Evaluate clinical predictors of diabetic retinopathy among adults with type 2 diabetes mellitus attending a tertiary care ophthalmology clinic. Methods: Cross-sectional cohort of 140 consecutive patients with type 2 diabetes undergoing standardised fundus grading and multivariable logistic regression modelling. Results: Retinopathy occurred in 32.1% of patients with diabetes duration and glycated haemoglobin as independent predictors (AUROC 0.89). Conclusion: Longer diabetes duration and poorer glycaemic control strongly stratify retinopathy risk." },
+    { id: "intro", heading: "1. Introduction", text: "Diabetic retinopathy remains a leading cause of preventable blindness worldwide across adult populations with type 2 diabetes." },
+    { id: "methods", heading: "2. Materials and Methods", text: "Adult patients aged 18 to 75 years with type 2 diabetes mellitus were enrolled consecutively at a tertiary hospital." },
+    { id: "results", heading: "3. Results", text: "Of 140 included participants, 45 had diabetic retinopathy on ETDRS grading." },
+    { id: "discussion", heading: "4. Discussion", text: "Our findings align with prior South Asian cohorts demonstrating duration and HbA1c as robust predictors." }
+  ];
+  const metrics = phase1.computeManuscriptMetrics(sections, ["Ref 1", "Ref 2"], [{ caption: "Table 1" }], [{ caption: "Fig 1" }], "Full PDF text words");
+  assert.ok(metrics.abstractWords >= 50);
+  assert.ok(metrics.mainWords > 0 && metrics.mainWords < 200);
+  assert.equal(metrics.referencesCount, 2);
+  assert.equal(metrics.tablesCount, 1);
+  assert.equal(metrics.figuresCount, 1);
+  assert.equal(metrics.tablesAndFiguresCount, 2);
+
+  // Abstract sanity floor < 50 words -> P0 abstract_extraction_suspect
+  const lowAbsLim = phase1.checkJournalLimits({ mainWords: 5000, abstractWords: 2, referencesCount: 30, tablesAndFiguresCount: 4 }, phase1.loadJournalProfile("thesis"));
+  assert.equal(lowAbsLim.withinLimits, false);
+  assert.ok(lowAbsLim.issues.some((i) => i.code === "abstract_extraction_suspect"));
+
+  // Sourced journal profiles have guidelineExcerptSha256 & null invented minimums
+  const prof = phase1.loadJournalProfile("thesis");
+  assert.equal(prof.minMainWords, null);
+  assert.equal(prof.minReferences, null);
+  assert.ok(prof.sourceCircularOrSection && prof.guidelineExcerpt && /^[0-9a-f]{64}$/.test(prof.guidelineExcerptSha256));
+
+  // Per-ambiguity route recommendation with oneTapPickLabel & ambiguityType
+  const amb1 = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cohort" });
+  assert.equal(amb1.needsClarification, true);
+  assert.equal(amb1.ambiguityType, "cross_sectional_vs_cohort");
+  assert.ok(amb1.candidateRoutes.every((r) => r.oneTapPickLabel && r.plainEnglishWhenToPick));
+
+  // One signer per declaration enforced
+  const multiSign = phase1.validateSignedDeclarations({
+    funding: { confirmedByUser: true, signedBy: "Dr. A, Dr. B", signedAt: "2026-12-17T06:40:00Z" },
+    coi: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:41:00Z" },
+    credit: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:42:00Z" },
+    dataAvailability: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:43:00Z" },
+    aiUse: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:44:00Z" }
+  }, { title: "Cohort" }, { signerIdentity: "Dr. A and Dr. B", sessionId: "s1", signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION" });
+  assert.equal(multiSign.ok, false);
+  assert.ok(multiSign.issues.some((i) => i.code === "multiple_signers_in_single_declaration"));
+
+  // Dumb-doctor messy Excel detection (no silent date/value coercion)
+  const messy = phase1.ingestMessySpreadsheet([
+    ["Hospital Diabetes Audit 2026"],
+    ["id", "age", "sex", "sbp", "visit_date", "dose", "dose", ""],
+    ["P001", "54", "M", "138", "04/05/2026", "120 mg", "120 mg", ""],
+    ["P002", "61", "F", "142", "05/23/2026", "80 mg", "80 mg", ""],
+    ["P003", "54", "M", "136", "23/05/2026", "120 mg", "120 mg", ""],
+    ["P004", "54", "M", "138", "04/05/2026", "120 mg", "120 mg", ""]
+  ].map((r) => r.join(",")).join("\n"));
+  assert.equal(messy.ok, false);
+  assert.ok(messy.issues.some((i) => i.code === "messy_excel_detected"));
+  assert.ok(messy.issues.some((i) => i.code === "ambiguous_date_format"));
+  assert.ok(messy.issues.some((i) => i.code === "duplicate_patient_different_id"));
+
+  // Typo'd email & ORCID checksum
+  const badContact = phase1.validateEmailAndOrcid("dr.ravi@gmial.con", "0000-0002-1825-0098");
+  assert.equal(badContact.ok, false);
+  assert.ok(badContact.issues.some((i) => i.code === "typo_email_or_orcid"));
+  assert.equal(phase1.isValidOrcidChecksum("0000-0002-1825-0097"), true);
+
+  // Photo JPG instead of PDF
+  const jpgUpload = phase1.checkEthicsUploadFormat({ fileName: "IMG_20261217_iec.jpg", isRawImage: true });
+  assert.equal(jpgUpload.ok, false);
+  assert.ok(jpgUpload.issues.some((i) => i.code === "photo_upload_instead_of_pdf"));
+
+  // Interrupted session resume + skipped step detection
+  const resume = phase1.buildSessionResumeState({
+    studyType: "cohort",
+    completedSteps: ["step1_route_and_journal", "step2_authors_ethics_consent"],
+    attemptedStep: "step5_readiness_and_export"
+  });
+  assert.equal(resume.ok, false);
+  assert.equal(resume.resumeTargetStep, "step3_dataset_upload_and_stats");
+  assert.ok(resume.issues.some((i) => i.code === "skipped_required_step"));
+});
+
+test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cross_sectional route, cleanedCsv & full resume", () => {
+  const sectionsWithTables = [
+    { id: "abstract", heading: "Abstract", text: "Objectives: Evaluate clinical predictors of diabetic retinopathy among adults with type 2 diabetes mellitus attending a tertiary care ophthalmology clinic. Methods: Cross-sectional study of 140 consecutive patients undergoing standardised fundus grading. Results: Retinopathy occurred in 32.1% of patients. Conclusion: Duration and HbA1c stratify risk." },
+    { id: "results", heading: "3. Results", text: "Table 1. Baseline characteristics.\nFigure 1. ROC curve.", table: { caption: "Table 1. Baseline" }, figure: { caption: "Figure 1. ROC" } }
+  ];
+  const m = phase1.computeManuscriptMetrics(sectionsWithTables, ["Ref 1"], [], [], "Table 1. Baseline characteristics\nTable 2. Multivariable model\nFigure 1. ROC curve");
+  assert.equal(m.tablesCount, 2);
+  assert.equal(m.figuresCount, 1);
+  assert.equal(m.tablesAndFiguresCount, 3);
+
+  const overTables = phase1.checkJournalLimits({ mainWords: 2000, abstractWords: 220, referencesCount: 15, tablesCount: 5, figuresCount: 3 }, phase1.loadJournalProfile("cohort"));
+  assert.equal(overTables.withinLimits, false);
+  assert.ok(overTables.issues.some((i) => i.code === "journal_limit_exceeded" && i.limitField === "tablesAndFiguresCount"));
+  assert.equal(overTables.comparisons.find((c) => c.field === "abstractWords").limitType, "internal_sanity_floor_plus_journal_max");
+
+  const qaReady = phase1.evaluatePhase1Readiness({
+    identityCheck: { ok: true, issues: [] },
+    signingProvenance: { signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION", signerIdentity: "Dr. A <a@b.org>", sessionId: "s1" }
+  });
+  assert.equal(qaReady.qaSimulatedReadiness, true);
+  assert.equal(qaReady.submissionBlocked, true);
+  assert.equal(qaReady.previewAllowed, true);
+  assert.equal(qaReady.light, "RED");
+  assert.equal(qaReady.displayLight, "RED (QA_SIMULATED)");
+  assert.ok(qaReady.red.some((i) => i.code === "qa_simulated_signing_export_blocked"));
+  assert.equal(qaReady.green.some((g) => /Real author identity/i.test(g)), false);
+  assert.ok(qaReady.green.some((g) => /QA-SIMULATED/i.test(g)));
+
+  const ambCross = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cohort" });
+  assert.ok(ambCross.candidateRoutes.some((r) => r.routeKey === "cross_sectional"));
+  assert.equal(ambCross.candidateRoutes.some((r) => r.routeKey === "thesis"), false);
+
+  const directCross = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cross_sectional" });
+  assert.equal(directCross.routeKey, "cross_sectional");
+  assert.equal(directCross.journalProfile.profileId, "bmj_open_cross_sectional");
+
+  const thesisProf = phase1.loadJournalProfile("thesis");
+  assert.equal(thesisProf.sourceUrl, "https://www.rguhs.ac.in/");
+  assert.doesNotMatch(thesisProf.sourceCircularOrSection, /RGUHSB\/RRAC/);
+
+  const exOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "0000-0002-1825-0097");
+  assert.equal(exOrcid.ok, false);
+  assert.ok(exOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
+
+  const dupOrcid = phase1.validateEmailAndOrcid("dr.a@hosp.org", "", { authorOrcids: ["0000-0001-5109-3700", "0000-0001-5109-3700"] });
+  assert.equal(dupOrcid.ok, false);
+  assert.ok(dupOrcid.issues.some((i) => i.code === "example_or_shared_orcid"));
+
+  const messySr = phase1.ingestMessySpreadsheet([
+    ["Systematic Review Extraction Sheet"],
+    ["study_id", "year", "arm_event_tx", "arm_n_tx", "arm_event_ctrl", "arm_n_ctrl", "rob2_overall", "rob2_overall", "extracted_date", ""],
+    ["S01", "2020", "14 cases", "100", "28 cases", "100", "Low", "Low", "04/05/2026", ""],
+    ["S02", "2021", "9 cases", "80", "21 cases", "80", "Low", "Low", "23/05/2026", ""]
+  ].map((r) => r.join(",")).join("\n"), { confirmedDateFormat: "DD/MM/YYYY" });
+  assert.equal(messySr.unitSuffixedCells.length, 4);
+  assert.ok(messySr.cleanedCsv.includes("study_id,year,arm_event_tx,arm_n_tx,arm_event_ctrl,arm_n_ctrl,rob2_overall,extracted_date"));
+  assert.ok(messySr.cleanedCsv.includes("S01,2020,14,100,28,100,Low,2026-05-04"));
+  assert.ok(messySr.cleanupDiff.length >= 6);
+
+  // v32: case-control duplicate check must not false-collide distinct pairs sharing only case_age + case_sex
+  const ccMessy = phase1.ingestMessySpreadsheet([
+    ["Cardiology Matched Pairs"],
+    ["pair_id", "case_age", "ctrl_age", "case_sex", "ctrl_sex", "case_tfa_pct", "ctrl_tfa_pct"],
+    ["P1", "55", "54", "1", "1", "4.2", "2.1"],
+    ["P2", "55", "55", "1", "1", "3.8", "1.9"],
+    ["P1_DUP", "55", "54", "1", "1", "4.2", "2.1"]
+  ].map((r) => r.join(",")).join("\n"));
+  assert.equal(ccMessy.duplicatePatientRows.length, 1);
+  assert.equal(ccMessy.cleanedRowCount, 2);
+
+  // v33: guideline capture domain must match target journal profile domain
+  const bmjProf = phase1.loadJournalProfile("cross_sectional");
+  const badDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://journals.plos.org/plosone/s/submission-guidelines" });
+  assert.equal(badDom.ok, false);
+  assert.ok(badDom.issues.some((i) => i.code === "guideline_capture_domain_mismatch"));
+  const okDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://bmjopen.bmj.com/pages/authors/#research" });
+  assert.equal(okDom.ok, true);
+});

@@ -95,7 +95,7 @@
       '</div>' +
       (hasConsent() ? '' :
         '<label class="kx-fb-consent"><input type="checkbox" class="kx-fb-consent-cb"> Contribute this ECG (de-identified) to improve KardiQ X. Do not upload ECGs with visible patient identifiers.</label>') +
-      '<div class="kx-fb-done" hidden>Thanks — logged. This helps KardiQ X learn.</div>';
+      '<div class="kx-fb-done" hidden>Thanks: logged. This helps KardiQ X learn.</div>';
 
     function consentOk() {
       if (hasConsent()) return true;
@@ -105,7 +105,7 @@
     }
     function finish(payload) {
       submit(payload, currentImage()).then(function (res) {
-        if (res && res.trainingCapped) toast("Monthly training limit reached — logged, but not used for training this month.");
+        if (res && res.trainingCapped) toast("Monthly training limit reached: logged, but not used for training this month.");
       });
       el.querySelector(".kx-fb-row").hidden = true;
       var cc = el.querySelector(".kx-fb-correct"); if (cc) cc.hidden = true;

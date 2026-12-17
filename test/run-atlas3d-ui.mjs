@@ -88,6 +88,17 @@ try {
   // ---- the atlas body (Z-Anatomy) is the default; the legacy checks below run on the reference body ----
   ok(await ev(`return ATLAS3D._state.src === 'atlas' && /Z-Anatomy atlas body/.test(document.body.textContent);`) === true, "the 3D layer opens on the Z-Anatomy atlas body");
   ok(await until(`var s=ATLAS3D._state; return Object.keys(s.loading).length===0 && Object.keys(s.chunks).some(function(k){return s.chunks[k].tint==='bone'}) && Object.keys(s.chunks).every(function(k){return s.chunks[k].src===3});`, 180000), "atlas chunks stream with tissue tints (bone, ...) and nothing from the other bodies");
+  // owner, 2026-12-17: the whole-body living-CT model is removed (flag off); meshoptimizer phone LOD on the atlas body
+  ok(await ev(`var s=ATLAS3D._state; return [].slice.call(document.querySelectorAll('#a3dSrc .a3d-srcbtn')).map(function(b){return b.textContent;}).join('|')==='Atlas|Reference|Living CT' && !s.data.chunks.some(function(c){return c.src===2;}) && !s.data.sources.some(function(x){return x.id==='body';});`) === true, "tabs are Atlas, Reference, Living CT: no Whole body tab, no whole-body chunks");
+  ok(await ev(`var s=ATLAS3D._state, k=Object.keys(s.chunks); return s.lod===false && k.length>0 && k.every(function(id){return !s.chunks[id].lod;});`) === true, "this desktop-size window loads the atlas body at full detail");
+  const fullTris = await ev(`var s=ATLAS3D._state; return Object.keys(s.chunks).reduce(function(t,k){return t+s.chunks[k].n/3;},0);`);
+  await ev(`ATLAS3D.setLod(true); return 1;`);
+  ok(await until(`var s=ATLAS3D._state, k=Object.keys(s.chunks); return Object.keys(s.loading).length===0 && k.length>0 && k.every(function(id){return s.chunks[id].lod && /-lo$/.test(id) && s.chunks[id].src===3;});`, 120000), "phone detail (meshoptimizer LOD) swaps in the atlas LOD chunks only");
+  const lodTris = await ev(`var s=ATLAS3D._state; return Object.keys(s.chunks).reduce(function(t,k){return t+s.chunks[k].n/3;},0);`);
+  ok(lodTris > 0 && lodTris < fullTris * 0.7, "the phone set draws under 70% of the triangles (" + lodTris + " of " + fullTris + ")");
+  await shot("01b-atlas-phone-lod");
+  await ev(`ATLAS3D.setLod(false); return 1;`);
+  ok(await until(`var s=ATLAS3D._state, k=Object.keys(s.chunks); return Object.keys(s.loading).length===0 && k.length>0 && k.every(function(id){return !s.chunks[id].lod;});`, 120000), "Full detail swaps the full atlas chunks back");
   ok(await ev(`var s=ATLAS3D._state; return !!s.hidden[s.data.byId.ZA_Greater_omentum] && !!s.hidden[s.data.byId.ZA_Fascia_lata_r];`) === true, "membranes and fasciae (greater omentum, fascia lata) start hidden on the atlas body");
   await ev(`document.querySelector('[data-a3d-act=src][data-id=bp3d]').click(); return 1;`);
   ok(await ev(`return ATLAS3D._state.src === 'bp3d' && localStorage.getItem('smd_atlas3d_body') === 'bp3d';`) === true, "picking Reference switches the body and remembers it for the next open");
@@ -139,7 +150,12 @@ try {
   const through = await ev(`var c=document.getElementById('a3dCanvas'); return ATLAS3D._pickAt(c.width/2, c.height*0.45);`);
   ok(through !== hit, "a tap on the faded part passes through to what is behind (" + hit + " -> " + through + ")");
   await ev(`document.querySelector('#a3dBar [data-a3d-act=undo]').click(); return 1;`);
-  ok(await ev(`var s=ATLAS3D._state, c=document.getElementById('a3dCanvas'); return !s.faded[` + hit + `] && s.hist.length===0 && ATLAS3D._pickAt(c.width/2, c.height*0.45)===` + hit + `;`) === true, "Undo restores the part (picked again) and empties the history");
+  // undo() re-renders on the next frames (applyState, ensureChunks, invalidate), so the GPU pick can lag one frame behind: wait for it
+  // Undo can also start a camera glide back to the restored selection; on a slow CI runner (SwiftShader)
+  // that glide outlived the 20 s wait (main, 2026-12-17). Let the camera and chunks settle, then check.
+  await settled();
+  const undoOk = await until(`var s=ATLAS3D._state, c=document.getElementById('a3dCanvas'); return !s.faded[` + hit + `] && s.hist.length===0 && ATLAS3D._pickAt(c.width/2, c.height*0.45)===` + hit + `;`, 30000);
+  ok(undoOk, "Undo restores the part (picked again) and empties the history" + (undoOk ? "" : " " + JSON.stringify(await ev(`var s=ATLAS3D._state, c=document.getElementById('a3dCanvas'); return {faded:!!s.faded[` + hit + `], hist:s.hist.length, pick:ATLAS3D._pickAt(c.width/2, c.height*0.45), camTo:!!s.camTo};`))));
   await ev(`ATLAS3D._select([` + hit + `], {kind:'part', i:` + hit + `}, {noFocus:true}); return 1;`);
   await ev(`document.querySelector('#a3dSheet [data-a3d-act=isolate]').click(); return 1;`);
   ok(await ev(`return ATLAS3D._state.isolate===true && ATLAS3D._state.hist.length===1;`) === true, "Isolate is recorded in the history");
@@ -285,7 +301,7 @@ try {
   ok(await ev(`return ATLAS3D._state.plane===null && !document.querySelector('#a3dBar .a3d-ctseg');`) === true, "CT slice again hides the slice");
   await ev(`ATLAS3D.setSource('bp3d'); return 1;`);
   ok(await until(`var s=ATLAS3D._state; return !s.err && Object.keys(s.loading).length===0 && Object.keys(s.chunks).length>=10;`, 120000), "reference geometry streamed after switching back");
-  ok(await ev(`return !document.querySelector('#a3dBar [data-a3d-act=ctslice]') && document.querySelector('#a3dChips .atlas-chip[data-r=""]').textContent==='Whole body';`) === true, "the reference body has no CT slice button and keeps Whole body");
+  ok(await ev(`return !document.querySelector('#a3dBar [data-a3d-act=ctslice]') && document.querySelector('#a3dChips .atlas-chip[data-r=""]').textContent==='All';`) === true, "the reference body has no CT slice button; its all-regions chip says All (no Whole body to confuse with the removed tab)");
   await ev(`ATLAS3D.selectCanon('LIVER'); return 1;`);
   ok(await until(`return ATLAS3D._state.src==='live' && ATLAS3D._state.sel.length===1 && ATLAS3D._state.data.parts[ATLAS3D._state.sel[0]].id==='LIVE_liver'`), "LIVER (no reference surface) auto-switches to the living-CT liver");
   await ev(`document.querySelector('[data-a3d-act=view]').click(); return 1;`);

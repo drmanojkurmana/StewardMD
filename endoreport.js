@@ -34,7 +34,7 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = ROOT_ID; el.className = "erp-overlay";
-      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Endoscopy reports");
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoScribe");
       el.addEventListener("click", onClick);
       el.addEventListener("change", onChange);
       el.addEventListener("keydown", onKey);
@@ -155,10 +155,10 @@
   function renderHub() {
     stopLive(); st.view = "hub"; st.c = null; st.sheet = null; st.tray = []; st.ask = []; st.maik = null; dropUrls();
     if (!storeOK()) {
-      paint(top("Close", "Endoscopy reports", "") + '<div class="erp-scroll"><div class="erp-col"><p class="erp-lead">Secure storage is not available on this device, so reports cannot be kept here.</p></div></div>');
+      paint(top("Close", "EndoScribe", "") + '<div class="erp-scroll"><div class="erp-col"><p class="erp-lead">Secure storage is not available on this device, so reports cannot be kept here.</p></div></div>');
       return;
     }
-    paint(top("Close endoscopy reports", "Endoscopy reports", "OGD and colonoscopy") +
+    paint(top("Close EndoScribe", "EndoScribe", "OGD and colonoscopy") +
       '<div class="erp-scroll"><div class="erp-col">' +
       '<div id="erpRecover"></div>' +
       '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("add") + "New OGD</button>" +
@@ -203,9 +203,9 @@
       seg("lang", [["en", "English"], ["hi", "Hindi"], ["te", "Telugu"], ["mixed", "Mixed"]], "en") +
       '<p class="erp-small erp-mut">The report is always written in English. Words that change meaning in translation are flagged for you to check.</p>' +
       '<h2 class="erp-h2">Pictures from</h2>' +
-      seg("source", [["camera", "Phone camera at the monitor"]].concat(net ? [["network", "Network video"]] : []).concat([["none", "No pictures"]]), "camera") +
+      seg("source", [["camera", "Phone camera at the monitor"]].concat(net ? [["network", "Network video"]] : []).concat(C.nativeAvailable() ? [["capture", "Capture device"]] : []).concat([["none", "No pictures"]]), "camera") +
       (net ? '<div class="erp-netbox" id="erpNet" hidden>' + field("streamUrl", "Video address on the hospital network (WebRTC)", "") +
-        '<p class="erp-small erp-mut">RTSP streams and capture cards need the native capture component, which is not part of this app build yet.</p></div>' : "") +
+        '<p class="erp-small erp-mut">RTSP streams are not supported in this app build. Use a WebRTC address' + (C.nativeAvailable() ? ", a capture device" : "") + " or the phone camera.</p></div>" : "") +
       '<button type="submit" class="erp-btn erp-pri erp-wide">' + icon("play_arrow") + "Start</button>" +
       "</div></form>");
   }
@@ -223,7 +223,7 @@
     if (d.source === "network") {
       var chk = C.parseStreamUrl(d.streamUrl || "");
       if (!chk.ok) { toast(chk.reason); return; }
-      if (chk.kind === "rtsp") { toast("RTSP needs the native capture component, which is not part of this app build. Use a WebRTC address or the phone camera."); return; }
+      if (chk.kind === "rtsp") { toast("RTSP streams are not supported in this app build. Use a WebRTC address" + (C.nativeAvailable() ? ", a capture device" : "") + " or the phone camera."); return; }
     }
     var c = M.newCase({ procedure: st.newProc, cloudDraft: !!d.cloudDraft && F.bool("smd_endoreport_cloud"), consentImages: d.consentImages !== false,
       patient: { name: d.name, mrn: d.mrn, id2: d.id2, ageSex: d.ageSex, label: d.name + " · " + d.mrn },
@@ -289,9 +289,10 @@
     var c = st.c; if (!c) return;
     var src = (c.meta && c.meta.source) || "camera";
     if (src !== "none" && !st.pipe) {
-      var cal = (st.settings.calibration || {})[src === "network" ? "network" : "camera"] || null;
+      var cal = (st.settings.calibration || {})[src === "network" || src === "capture" ? src : "camera"] || null;
       st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
-      var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } : { kind: "camera", label: "Phone camera" };
+      var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } :
+        (src === "capture" ? { kind: "native", label: "Capture device" } : { kind: "camera", label: "Phone camera" });
       st.src = spec;
       st.pipe.start(spec).then(function () { mountVideo(); }, function (e) { toast(C.errorText(e)); paintChips(); });
     } else if (st.pipe) { mountVideo(); }
@@ -307,8 +308,12 @@
   }
   function startVoice() {
     var c = st.c;
+    var mic = micPref();
     st.voice = new V.Session({
       language: (c.meta && c.meta.lang) || "en",
+      clock: st.pipe ? st.pipe.clock : null,      // speech times go on the capture clock when the build reports them
+      allowBluetooth: mic.bt,
+      inputUID: mic.uid,
       onUtterance: onUtterance,
       onState: function () { paintChips(); var b = $("erpPause"); if (b) b.innerHTML = st.voice && st.voice.state === "paused" ? icon("mic") + "Resume" : icon("pause") + "Pause"; },
       onError: function (t) { toast(t); }
@@ -421,8 +426,11 @@
     if (st.voice) {
       var vs = st.voice.state, eng = st.voice.engine;
       var vl = eng === "typed" ? "Typing only (no dictation in this build)" : ({ listening: "Listening", paused: "Paused", starting: "Starting dictation", error: "Dictation stopped", downloading: "Downloading speech model" }[vs] || vs);
-      out.push(chip(vs === "listening" ? "ok" : (vs === "error" ? "bad" : ""), eng === "typed" ? "keyboard" : "mic", vl));
-      if (st.pipe) out.push(chip("", "image_search", "Photo for each finding: you choose"));
+      var vchip = chip(vs === "listening" ? "ok" : (vs === "error" ? "bad" : ""), eng === "typed" ? "keyboard" : "mic", vl);
+      // Builds that can list microphones make the dictation chip open the microphone choice.
+      if (eng !== "typed" && V.canTime()) vchip = vchip.replace('<span class="erp-chip', '<button type="button" data-act="mic" aria-label="Choose microphone" class="erp-chip').replace(/<\/span>$/, "</button>");
+      out.push(vchip);
+      if (st.pipe) out.push(chip("", "image_search", st.voice.timed() ? "Photo for each finding: matched to when you spoke" : "Photo for each finding: you choose"));
     }
     box.innerHTML = out.join("");
   }
@@ -523,7 +531,7 @@
   }
   function saveCorners(clear) {
     var p = st.pipe, cal = st.calib; st.calib = null;
-    var key = st.src && st.src.kind === "whep" ? "network" : "camera";
+    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture" : "camera");
     var all = st.settings.calibration || {};
     if (clear) { delete all[key]; if (p) p.quad = null; }
     else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } }
@@ -834,6 +842,31 @@
     r.readAsDataURL(f);
   }
 
+  /* ---------- microphone choice (builds with the endoscopy native change) ---------- */
+  // Kept on this phone only. Device names and a switch; nothing about a patient.
+  var MIC_KEY = "smd_endoreport_mic";
+  function micPref() {
+    try { var o = JSON.parse(G.localStorage.getItem(MIC_KEY) || "{}"); return { bt: o.bt === true, uid: typeof o.uid === "string" ? o.uid : null }; } catch (e) { return { bt: false, uid: null }; }
+  }
+  function saveMic(p) { try { G.localStorage.setItem(MIC_KEY, JSON.stringify({ bt: !!p.bt, uid: p.uid || null })); } catch (e) {} }
+  function restartVoice() { if (!st.voice) return; try { st.voice.stop(); } catch (e) {} st.voice = null; startVoice(); }
+  function micSheet() {
+    var p = micPref();
+    V.inputs().then(function (list) {
+      var rows = (list || []).map(function (m) {
+        var on = p.uid ? p.uid === m.uid : !!m.current;
+        return '<button class="erp-card" data-act="micuse" data-id="' + esc(m.uid) + '"><span class="erp-card-t">' + icon(on ? "radio_button_checked" : "radio_button_unchecked") + esc(m.name) + "</span></button>";
+      }).join("");
+      openSheet('<h2 class="erp-h2">Microphone</h2>' +
+        '<p>Dictation restarts on the microphone you choose. Words already in the report stay. Repeat the last sentence if it does not appear. If a headset is missing, close this and open it again.</p>' +
+        (rows || "<p>This phone did not list any microphones. The built-in microphone is used.</p>") +
+        '<button class="erp-card" data-act="micbt"><span class="erp-card-t">' + icon(p.bt ? "check_box" : "check_box_outline_blank") +
+        "Allow Bluetooth headsets such as AirPods</span><span class=\"erp-card-b erp-mut\">Turn on, then choose the headset. Music and calls on this phone sound lower quality while dictation uses Bluetooth.</span></button>" +
+        '<button class="erp-btn" data-act="micuse" data-id="">Use the phone\'s choice</button>' +
+        '<button class="erp-btn" data-act="closesheet">Close</button>');
+    });
+  }
+
   /* ---------- sheet ---------- */
   function openSheet(html, data) {
     closeSheet();
@@ -876,6 +909,9 @@
     if (act === "calibrate") return calibrate();
     if (act === "savecorners") return saveCorners(false);
     if (act === "clearcorners") return saveCorners(true);
+    if (act === "mic") return micSheet();
+    if (act === "micbt") { var mp = micPref(); mp.bt = !mp.bt; if (!mp.bt) mp.uid = null; saveMic(mp); restartVoice(); return micSheet(); }
+    if (act === "micuse") { var mq = micPref(); mq.uid = id || null; saveMic(mq); closeSheet(); restartVoice(); return; }
     if (act === "pausevoice") { if (!st.voice) return; if (st.voice.state === "paused") st.voice.resume(); else st.voice.pause(); return; }
     if (act === "undo") { if (c) { M.undoLast(c); save(); paintFindings(); paintHeard(); paintTray(); } return; }
     if (act === "dismissask") { st.ask.splice(Number(id), 1); paintAsk(); return; }

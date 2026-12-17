@@ -54,7 +54,7 @@ test("sheet: external provider discloses the handoff; prefs are labelled switche
   const providers = C.PROVIDERS.filter((p) => p.kind !== "reserved");
   const html = U.sheetHtml({ controls: EXT, provider: C.providerById("spotify"), providerName: "Spotify",
     trackTitle: "", presets: C.PRESETS, preset: "deep_focus", providers, prefs: C.defaultPrefs(), volume: 0.8, shareMsg: "" });
-  assert.match(html, /External playback — use the music app for controls/);
+  assert.match(html, /External playback: use the music app for controls/);
   assert.match(html, /role="dialog"[^>]*aria-modal="true"[^>]*aria-label="Sound"/);
   assert.match(html, /Pause before videos/);
   assert.match(html, /aria-pressed="false"/);

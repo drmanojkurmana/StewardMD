@@ -422,7 +422,7 @@
   function detailHost() { if (isWide()) { ensureSplit(); return root.querySelector("#dbMain"); } clearSplit(); return root.querySelector("#dbBody"); }
   function renderMainPlaceholder() {
     var m = root.querySelector("#dbMain"); if (!m) return;
-    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list — details open here.</div></div></div>';
+    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list: details open here.</div></div></div>';
   }
   // Re-render the current view when crossing the breakpoint (rotation, fold, resize).
   function trackWide() {
@@ -459,6 +459,7 @@
   function renderList() {
     st.name = null; setTitle("Drugs", false);
     var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; closeDrawer();
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} }
     renderSideList();
     if (isWide()) renderMainPlaceholder();
   }
@@ -1090,6 +1091,8 @@
       if (!nBrands) { bb.style.display = "none"; }
       else { bb.style.display = ""; bb.setAttribute("aria-label", cnt + (nBrands === 1 ? " brand" : " brands") + " available"); bb.innerHTML = dbIco("pills") + '<span class="db-bb-lbl"><b>' + cnt + '</b>' + (nBrands === 1 ? " brand" : " brands") + '</span>'; }
     }
+    // Save sits beside Brands as a bookmark; Renal dose / Dose for a patient join the page's action row.
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, d.composition); } catch (e) {} }
     if (dwOpen) openDrawer();
     loadStructured(d.composition);
     resolveBareCeilingPrice(d);
@@ -1129,7 +1132,7 @@
   function renderMono(c, resp) {
     if (!resp || !resp.found) { c.innerHTML = '<div class="db-mono-none">No prescribing monograph for this molecule yet (India-only or not matched). Brand &amp; price data below.</div>'; return; }
     if (resp.combo) {
-      var html = '<div class="db-msrc">Combination product — prescribing details shown per component. Verify against local guidance.</div>';
+      var html = '<div class="db-msrc">Combination product: prescribing details shown per component. Verify against local guidance.</div>';
       (resp.components || []).forEach(function (comp) {
         html += '<div class="db-cmono"><div class="db-cmono-h">' + dbIco("pills") + ' ' + esc(comp.name) + '</div>' +
           (comp.monograph ? sectionsHTML(comp.monograph, { indication: 1 }) : '<div class="db-mono-none">No monograph available for this component yet.</div>') +
@@ -1193,7 +1196,7 @@
     root.classList.add("on"); document.body.classList.add("db-lock");
     renderList();
   }
-  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
+  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.mountChrome) { try { SMD_MONO_PLUS.mountChrome(root, null); } catch (e) {} } root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
   // Demo-A sheet gesture: 1:1 drag on the grab handle dismisses, with rubber-band resistance.
   function attachSheetGestures() {
     if (!root) return;
@@ -1283,7 +1286,7 @@
       '<div class="db-msec"><div class="db-msec-h open">Drug class</div><div class="db-msec-b">' +
       (chips || esc(info["class"] || info.action_class || "See brand pack insert")) +
       (info.habit_forming ? '<div style="margin-top:8px">Habit forming: <b>' + esc(info.habit_forming) + '</b></div>' : '') +
-      '<div style="margin-top:8px;color:var(--slate-soft,#888)">Dosing, contraindications and monitoring for ' + esc(name) + ' are not in the bundled reference yet — check the pack insert or a full drug reference before prescribing.</div>' +
+      '<div style="margin-top:8px;color:var(--slate-soft,#888)">Dosing, contraindications and monitoring for ' + esc(name) + ' are not in the bundled reference yet: check the pack insert or a full drug reference before prescribing.</div>' +
       '</div></div>';
   }
   function renderStructured(c, resp) {
@@ -1298,7 +1301,7 @@
       if (!hasAny) {
         c.innerHTML = synthHTML(); return;
       }
-      var html = '<div class="db-msrc">Combination product — clinical details per component. Verify locally.</div>';
+      var html = '<div class="db-msrc">Combination product: clinical details per component. Verify locally.</div>';
       (resp.components || []).forEach(function (cp) {
         var body;
         if (cp.data) body = (cp.data.gold && parseGold(cp.data.gold)) ? goldHTML(parseGold(cp.data.gold), { brands: st.brands }) : (qfGrid(cp.data) + stSections(cp.data, { summary: 1 }));

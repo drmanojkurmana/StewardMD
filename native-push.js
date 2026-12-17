@@ -82,7 +82,7 @@
         n.onclick = function () { try { routeUrl(url); window.focus(); } catch (e) {} };
         return;
       }
-      if (window.SMD_toast) window.SMD_toast((title ? title + " — " : "") + (body || ""));
+      if (window.SMD_toast) window.SMD_toast((title ? title + "\n" : "") + (body || ""));
     } catch (e) { try { if (window.SMD_toast) window.SMD_toast(body || title || "New lab"); } catch (x) {} }
   };
 
@@ -289,7 +289,7 @@
         if (D && D.enabled() && document.visibilityState === "visible") {
           D({ title: title, message: body, symbol: "bell", haptic: true, duration: 5200, onPress: function () { routeTap(d); } });
         } else if (window.SMD_localNotify) window.SMD_localNotify(title, body, url);
-        else if (window.SMD_toast) window.SMD_toast(title + " — " + body);
+        else if (window.SMD_toast) window.SMD_toast(title + "\n" + body);
         if (window.SMD_refreshNotifBadge) window.SMD_refreshNotifBadge();
       } catch (x) {}
     });

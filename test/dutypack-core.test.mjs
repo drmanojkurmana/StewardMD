@@ -86,12 +86,12 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
 
   // KB / Knowledge Library
   const kbUrls = byId.kb.items.map((x) => x.url);
-  assert.ok(kbUrls.includes("/kb/dist/kb.core.js?v=gold364"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.clinical.js?v=gold364"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold411"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold411"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.core.js?v=gold364-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.clinical.js?v=gold364-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold411-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold411-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv24-nopdf"));
   assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv24-nopdf"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b00.json?v=kbh1"));
@@ -135,12 +135,12 @@ test("buildManifest: expands KB enrich chunks, encrypted KB, and clinical protoc
   });
   const byId = Object.fromEntries(man.packs.map((p) => [p.id, p]));
   const kbUrls = byId.kb.items.map((x) => x.url);
-  assert.ok(kbUrls.includes("/kb/dist/enrich/manifest.json?v=gold411-s1"));
+  assert.ok(kbUrls.includes("/kb/dist/enrich/manifest.json?v=gold411-dsh1-s1"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/g0.abc.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/l0.def.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/c00.111.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/c01.222.json"));
-  assert.equal(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold411"), false);
+  assert.equal(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold411-dsh1"), false);
 
   assert.deepEqual(byId.protocols.items.map((x) => x.url), [
     "/kb/clinical-protocols/index.json?v=bd81955dcc91",
@@ -150,7 +150,7 @@ test("buildManifest: expands KB enrich chunks, encrypted KB, and clinical protoc
 
   const encMan = CORE.buildManifest({ kbEncrypted: true, kbV2Buckets: 0 });
   const encKbUrls = encMan.packs.find((p) => p.id === "kb").items.map((x) => x.url);
-  assert.ok(encKbUrls.includes("/kb/dist/kb.core.js.enc?v=gold364"));
+  assert.ok(encKbUrls.includes("/kb/dist/kb.core.js.enc?v=gold364-dsh1"));
 });
 
 test("extractPrepDue + buildManifest: finds today's due MCQs and flashcards and resolves module URLs", () => {

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab.js', 'endolab-loader.js'];
+const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab-video.js', 'endolab.js', 'endolab-loader.js'];
 
 function loadModel() {
   const w = {}; w.window = w;
@@ -211,7 +211,7 @@ test('wiring: loader at boot, Home tile with kill switch, back gesture, tool gro
   const INDEX = read('index.html'), HOME = read('home.js'), SWIPE = read('swipe-back.js'), TG = read('tool-groups.js'), L = read('endolab-loader.js');
   assert.ok(/<script src="\/endolab-loader\.js\?v=edl[\w-]+" defer><\/script>/.test(INDEX));
   assert.ok(!/src="\/endolab\.js/.test(INDEX), 'endolab.js must load on first open only');
-  assert.ok(/\{ act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab"/.test(HOME));
+  assert.ok(/\{ act: "endolab", ic: "gastroenterology", tt: "EndoVision"/.test(HOME));
   assert.ok(/endolab: function \(\) \{[\s\S]{0,200}homeToolEligible\(t\)/.test(HOME));
   assert.ok(/ENDOLAB\.isOpen\(\)\) return true/.test(SWIPE) && /ENDOLAB\.back\(\)/.test(SWIPE));
   assert.ok(/endolab: "/.test(TG));
@@ -320,4 +320,610 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   assert.ok(/function drawSaliva[\s\S]*?M\.project\(st, cl\.at/.test(r), 'saliva is fixed to the wall');
   const f = fakeCtx(); const st = M.newState('ogd-photo', 2); st.s = 25; st.tipX = 0.3;
   R.drawOverlay(f.ctx, st, { now: 100 }); assert.equal(f.bad(), 0);
+  // Red-out, NBI and the hole fill live in the camera pass; the NBI button toggles st.light; saliva hides on red-out.
+  assert.ok(/uRed/.test(GL.PFS) && /uNbi/.test(GL.PFS) && /s0\.a<0\.5/.test(GL.PFS), 'red-out, NBI and hole fill are in the camera pass');
+  const ui = read('endolab.js');
+  assert.ok(/data-act="nbi"/.test(ui) && /r\.s\.light = r\.s\.light === "nbi" \? "white" : "nbi"/.test(ui), 'NBI button toggles the light');
+  assert.ok(/!\(st\.contact > 0\.5\) && !real\) drawSaliva/.test(r), 'no saliva over a red-out or a real frame');
+  // The real look draws the octagonal frame of a video processor; the stage drops its round mask.
+  assert.ok(/function viewPath[\s\S]*?lineTo/.test(r) && /\.edl-oct \.edl-canvas \{ border-radius: 0; \}/.test(read('endolab.css')), 'octagonal view');
+  // NBI off the camera pass (2D layer, 2D fallback, no pass) uses a CSS colour matrix that must equal the shader's.
+  const sh = GL.PFS.match(/c=vec3\(c\.g,c\.b\*([\d.]+)\+c\.g\*([\d.]+),c\.b\*([\d.]+)\+c\.g\*([\d.]+)\)\*([\d.]+)/);
+  assert.ok(sh, 'shader NBI mapping found');
+  const [b1, g1, b2, g2, k] = sh.slice(1).map(Number);
+  const css = ui.match(/var NBI_M = "([^"]+)"/)[1].trim().split(/\s+/).map(Number);
+  const want = [0, k, 0, 0, 0, 0, g1 * k, b1 * k, 0, 0, 0, g2 * k, b2 * k, 0, 0, 0, 0, 0, 1, 0];
+  want.forEach((w, i) => assert.ok(Math.abs(css[i] - w) < 1e-6, 'NBI matrix entry ' + i + ': ' + css[i] + ' vs ' + w));
+  assert.ok(/nbiFilter\(cv, nbi\)/.test(ui) && /nbiFilter\(\$\("edlGL"\), nbi && !\(st\.gl && st\.gl\.postOk/.test(ui), 'filter on the 2D layer always, on the 3D canvas only without the pass');
+  const f2 = fakeCtx(); const st2 = M.newState('ogd-photo', 2); st2.s = 30; st2.contact = 1; st2.light = 'nbi';
+  R.drawOverlay(f2.ctx, st2, { now: 100 }); assert.equal(f2.bad(), 0);
+});
+
+test('real photos: every photo the sheet can show ships, is small, credited, and the button has a kill switch', () => {
+  const ui = read('endolab.js');
+  const block = ui.match(/var PHOTOS = \{([\s\S]*?)\n  \};/)[1];
+  const keys = [...block.matchAll(/"?([a-z-]+)"?: \{ n: (\d+), title: "([^"]+)"/g)].map((m) => [m[1], +m[2], m[3]]);
+  assert.ok(keys.length >= 9, 'topics listed');
+  const src = JSON.parse(read('assets/endolab/SOURCES.json')).photos;
+  for (const [k, n] of keys) for (let i = 1; i <= n; i++) {
+    const name = 'ph-' + k + '-' + i + '.jpg';
+    const b = readFileSync(new URL('../assets/endolab/' + name, import.meta.url));
+    assert.ok(b[0] === 0xff && b[1] === 0xd8 && b.length < 90 * 1024, name + ' is a JPEG under 90 KB');
+    assert.ok(src[name], name + ' has its HyperKvasir source recorded');
+  }
+  // Every topic offered on a route exists, and the photos used put the credit in the debrief.
+  const topics = JSON.parse(ui.match(/var PHOTO_TOPICS = (\{[^;]+\});/)[1].replace(/(\w+):/g, '"$1":'));
+  for (const r of Object.values(topics)) for (const k of r) assert.ok(keys.some((x) => x[0] === k), 'topic ' + k + ' has photos');
+  assert.ok(/HyperKvasir/.test(ui.match(/var PHOTO_REF = "([^"]+)"/)[1]) && /r\.photoSeen\) refs\.push\(PHOTO_REF\)/.test(ui), 'credited in the debrief');
+  assert.ok(/smd_endolab_photos"\) !== "0"/.test(ui) && /photosOn\(\) \? '<button class="edl-btn" data-act="realpic"/.test(ui), 'flag hides the button');
+  assert.ok(/ph-\*\.jpg/.test(read('assets/endolab/CREDITS.md')), 'credits describe the photos');
+});
+
+test('lens: fog on entry clears, a wash leaves a drop that slides off, the wall smears, fast moves blur', () => {
+  const st = M.newState('ogd-photo', 3), run = (sec, input) => { for (let i = 0; i < sec * 20; i++) M.step(st, input || {}, 0.05); };
+  assert.ok(st.lens.fog === 1, 'fogged on entry');
+  run(2); assert.ok(st.lens.fog > 0.2 && st.lens.fog < 0.6, 'fog clearing ' + st.lens.fog);
+  run(2); assert.equal(st.lens.fog, 0, 'fog gone in about 4 s');
+  run(0.5, { wash: true }); assert.ok(st.lens.wet === 1 && !st.lens.drop, 'wet while washing, no drop yet');
+  run(0.05); const d = st.lens.drop; assert.ok(d && Math.abs(d.x) < 1 && d.r > 0.1, 'a drop is left after the wash');
+  const y0 = d.y; run(1.5); assert.ok(st.lens.drop && st.lens.drop.y > y0, 'the drop slides down');
+  run(7); assert.ok(!st.lens.drop && st.lens.wet === 0, 'drop and film gone within about 9 s');
+  st.contact = 1; M.lensStep(st, false, 1); assert.ok(st.lens.smear > 0.8, 'the wall smears the lens');
+  st.contact = 0; M.lensStep(st, true, 1); assert.ok(st.lens.smear < 0.2, 'a wash clears the smear');
+  // Stills for the drill are clean photos.
+  assert.equal(R.drillState(M.drillQuestion(5, 'paris')).lens, null);
+  // Motion blur: none when still or after a pause, along the move when fast, capped.
+  const a = GL.viewPose(st), same = GL.motionBlur(a, a, 1 / 60);
+  assert.ok(same.every((v) => v === 0), "no blur when still");
+  const st2 = Object.assign({}, st, { tipX: st.tipX + 0.05 }), mb = GL.motionBlur(a, GL.viewPose(st2), 1 / 60);
+  assert.ok(Math.abs(mb[0]) > 0.005 && Math.abs(mb[1]) < 1e-9, 'a sideways move blurs sideways ' + mb);
+  assert.ok(Math.hypot(mb[0], mb[1]) <= 0.05 + 1e-9, 'capped');
+  assert.ok(GL.motionBlur(a, GL.viewPose(st2), 0.5).every((v) => v === 0), 'a pause is not a move');
+  assert.ok(/uniform vec4 uLens, uDrop, uMb/.test(GL.PFS), 'the camera pass takes the lens and the motion');
+  // Without the camera pass the 2D layer draws the lens; the full 2D view refracts the drop.
+  st.lens = { fog: 0.5, wet: 0.5, smear: 0.5, smearSeed: 2, drop: { x: 0.2, y: 0.1, r: 0.15, a: 1 } };
+  const f = fakeCtx(); R.drawOverlay(f.ctx, st, { now: 10, lens: true }); assert.equal(f.bad(), 0);
+  const f2 = fakeCtx(); R.draw(f2.ctx, st, { now: 10 }); assert.equal(f2.bad(), 0);
+  assert.ok(/lens: !st\.gl\.postOk\(\)/.test(read('endolab.js')), 'the 2D lens is used only when the pass did not draw');
+});
+
+test('saliva: foam on the upper oesophagus wall that suction clears, bubbles that drift and pop', () => {
+  const st = M.newState('ogd-photo', 5);
+  assert.equal(st.froth.length, M.FOAM.length); assert.equal(st.bubbles.length, M.SALIVA.length);
+  for (const f of M.FOAM.filter((x) => x.at < 30)) assert.ok(f.at > 19 && f.at < 25, 'foam sits just below the upper sphincter');
+  assert.ok(M.FOAM.some((x) => x.at > 41 && x.at < 55), 'and froth lies on the gastric body');
+  // Suction clears the patches just ahead of the tip, not those far down; a wash only thins them.
+  st.s = 19.2; const far = st.froth[3];
+  for (let i = 0; i < 80; i++) M.step(st, { suction: true }, 0.05);
+  assert.ok(st.froth[0] < 0.1 && st.froth[1] < 0.5, 'near foam sucked away ' + st.froth);
+  assert.ok(st.froth[3] > far * 0.5, 'far foam stays ' + st.froth[3]);
+  const st2 = M.newState('ogd-photo', 5); st2.s = 19.2;
+  for (let i = 0; i < 40; i++) M.step(st2, { wash: true }, 0.05);
+  assert.ok(st2.froth[0] > 0.5 && st2.froth[0] < 1, 'wash thins foam a little ' + st2.froth[0]);
+  // The 3D view gets the patches in reach with what is left of each; the shader shades them on the wall.
+  const sc = GL.buildScene(st2, 0);
+  assert.ok(sc.foam.length >= 2 && sc.foam.every((f) => f.a > 0 && f.hl > 0), 'foam patches go to the 3D view');
+  assert.equal(GL.buildScene(st, 0).foam.filter((f) => f.s === M.FOAM[0].at).length, 0, 'a cleared patch is not drawn');
+  assert.ok(/uniform vec4 uFoamA\[4\]; uniform vec4 uFoamB/.test(GL.FS), 'foam is part of the lit wall');
+  assert.equal(GL.buildScene(M.newState('colon-screen', 1), 0).foam.length, 0, 'no saliva foam in the colon');
+  // Bubbles: suction near a cluster pops them; time alone pops them too; the drill still has none.
+  const st3 = M.newState('ogd-photo', 5); st3.s = 21;
+  for (let i = 0; i < 60; i++) M.step(st3, { suction: true }, 0.05);
+  assert.ok(st3.bubbles[0] < 0.2 && st3.bubbles[4] === 1, 'suction pops the near cluster only');
+  const r = read('endolab-render.js');
+  assert.ok(/var tp = 60 \+ hash/.test(r) && /Math\.sin\(t \* 0\.021/.test(r), 'bubbles have their own pop time and drift');
+  const ds = R.drillState(M.drillQuestion(3, 'la')); assert.ok(ds.froth === null && ds.bubbles === null, 'drill stills are clean');
+  for (const t of [0, 200, 900]) { const f = fakeCtx(); const s4 = M.newState('ogd-photo', 2); s4.s = 20; s4.t = t; R.draw(f.ctx, s4, { now: 1 }); R.drawOverlay(f.ctx, s4, { now: 1 }); assert.equal(f.bad(), 0); }
+});
+
+test('hand: the idle view is never still but moves like a quiet real hand; the tip lags the wheels; taps stay true', () => {
+  const st = M.newState('ogd-photo', 9); st.s = 28; centreTip(st);
+  const dt = 1 / 30, pans = [], rolls = []; let prev = null;
+  for (let i = 0; i < 30 * 40; i++) {
+    M.step(st, {}, dt);
+    const c = M.ringCentre(st, 3), r = M.twist(st);
+    if (prev) { pans.push(Math.hypot(c.x - prev.x, c.y - prev.y) / dt / 2); rolls.push(Math.abs(r - prev.r) / dt * 57.3); }
+    prev = { x: c.x, y: c.y, r };
+  }
+  const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+  // REAL-Colon 001-011, quietest third of frames: pan 0.004 to 0.07 frame widths/s, roll about 0.1 to 0.5 deg/s.
+  assert.ok(med(pans) > 0.01 && med(pans) < 0.05, 'idle pan ' + med(pans));
+  assert.ok(Math.max(...pans) < 0.09, 'idle never jumps');
+  assert.ok(med(rolls) > 0.03 && med(rolls) < 0.5, 'idle roll ' + med(rolls));
+  assert.ok(pans.filter((x) => x < 1e-4).length === 0, 'never perfectly still');
+  // Lag: a sudden turn of the wheels moves the view about two thirds of the way in 0.15 s and fully by 0.6 s.
+  const o0 = M.lumenOffset(st, 1.5).x; M.setTip(st, st.tipX + 0.3, st.tipY);
+  M.step(st, {}, 0.15); const o1 = M.lumenOffset(st, 1.5).x;
+  for (let i = 0; i < 9; i++) M.step(st, {}, 0.05); const o2 = M.lumenOffset(st, 1.5).x;
+  assert.ok(o0 - o1 > 0.14 && o0 - o1 < 0.26, 'lag at 0.15 s ' + (o0 - o1));
+  assert.ok(Math.abs(o0 - o2 - 0.3) < 0.05, 'caught up ' + (o0 - o2));
+  // Whatever the hand does, the tap test, the 2D drawing and the 3D wall use the same pose.
+  const f = { id: 'x', kind: 'polyp', at: st.s + 3, clock: 4 }, p = M.project(st, f.at, f.clock, 1);
+  const w = GL.wallScreen(st, f.at, M.clockRad(f.clock), 0, 0);
+  assert.ok(Math.abs(w.x - (w.cx + (p.x - w.cx) * w.m)) < 0.06 && Math.abs(p.x - M.ringCentre(st, 3).x - Math.sin(M.clockRad(4) + M.twist(st)) * p.r) < 1e-9, 'one pose for all');
+  assert.ok(/M\.twist\(st\)/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-render.js')), 'the views read the twist with the hand roll');
+  assert.ok(/if \(stillMotion\(\)\) s\.hand = null/.test(read('endolab.js')), 'reduced motion turns the hand off');
+});
+
+test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for Ia and Ib, washed off and creeping back', () => {
+  const mk = (cls) => { const st = M.newState('ogd-bleed', 4); st.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls, at: 58.5, clock: 7, sizeMm: 12, hidden: false }]; st.s = 56.6; centreTip(st); return st; };
+  const blood = (sc) => { let n = 0; for (let k = 0; k < sc.buf.nv; k++) if (sc.buf.v[k * GL.FLOATS + 16] === 8) n++; return n; };
+  const runs = (sc) => sc.decals.filter((d) => d.kind === 7);
+  const ia = GL.buildScene(mk('Ia'), 1.1), ib = GL.buildScene(mk('Ib'), 1.1), iia = GL.buildScene(mk('IIa'), 1.1);
+  assert.ok(blood(ia) > 150 && runs(ia).length === 1, 'Ia: a jet and a run of blood');
+  assert.ok(blood(ib) > 0 && blood(ib) < blood(ia) && runs(ib).length === 1, 'Ib: a welling bead and a run, no jet');
+  assert.ok(blood(iia) === 0 && runs(iia).length === 0, 'IIa has no active bleeding');
+  // The jet pulses with the heart: longer at the beat than between beats.
+  const reach = (t) => { const sc = GL.buildScene(mk('Ia'), t); let m = 0; const o = sc.buf.v; for (let k = 0; k < sc.buf.nv; k++) if (o[k * GL.FLOATS + 16] === 8) m = Math.max(m, Math.hypot(o[k * GL.FLOATS], o[k * GL.FLOATS + 1], o[k * GL.FLOATS + 2])); return m; };
+  assert.ok(reach(1 / 1.2 * 0.175 + 5) > reach(1 / 1.2 * 0.7 + 5), 'the jet lengthens with each beat');
+  // The run heads for 6 o'clock (the dependent wall) and the wash clears it; it creeps back afterwards.
+  const st = mk('Ib'); const d0 = runs(GL.buildScene(st, 1))[0];
+  assert.ok(Math.abs(d0.hw) >= 0.35 && d0.cls > 0.8, 'run towards the dependent wall');
+  for (let i = 0; i < 20; i++) M.step(st, { wash: true }, 0.05);
+  assert.ok(st.bleedFilm < 0.01, 'a wash clears the run');
+  for (let i = 0; i < 40; i++) M.step(st, {}, 0.05);
+  assert.ok(st.bleedFilm > 0.3 && st.bleedFilm < 0.6, 'blood creeps back ' + st.bleedFilm);
+  assert.ok(/B\.x>6\.5\){/.test(GL.FS) && /wBl=max/.test(GL.FS), 'the run and fresh blood are shaded on the wall');
+  // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
+  const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
+  assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
+});
+
+test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
+  const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
+  assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
+  assert.ok(/\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(GL.FS), 'fewer wet glints on the pharynx');
+});
+
+test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near edge, no seam, villi and folds', () => {
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  const B = GL.buildScene(st, 1).buf, F = GL.FLOATS;
+  // Shaft vertices (zone 5): the far end round the cardia (upper half, as in HyperKvasir and GastroHUN retroflexion),
+  // the near end at the top edge on the same side.
+  let far = null, near = null;
+  for (let k = 0; k < B.nv; k++) { const o = k * F; if (B.v[o + 16] !== 5) continue; const y = -B.v[o + 1] / B.v[o + 2], z = B.v[o + 2]; if (!far || z > far.z) far = { y, z }; if (!near || z < near.z) near = { y, z }; }
+  assert.ok(far.y < -0.2 && near.y < -1, 'shaft from the cardia to the top edge ' + far.y.toFixed(2) + ' ' + near.y.toFixed(2));
+  assert.ok(/41 \+ dc \* 9, th, 2\.1/.test(read('endolab-gl.js')), 'the retroflexed wall is textured round the view, with no seam');
+  assert.ok(/vn\(p\*60\.0\)/.test(GL.FS), 'duodenal villi have a fine grain');
+  // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
+  const d = M.newState('ogd-photo', 1); d.s = 69.5;
+  const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };
+  let deepest = 9; for (let s = 71; s < 73; s += 0.05) deepest = Math.min(deepest, at(s));
+  assert.ok(deepest < 0.78, 'a D2 fold narrows the lumen ' + deepest);
+  assert.ok(at(69.9) > 0.97, 'no fold on the nearest ring');
+});
+
+test('disease look: ragged erosions with pale slough, adenoma surface pattern, a close oesophagitis still', () => {
+  const fs = GL.FS;
+  assert.ok(/sqrt\(max\(0\.05,1\.0-0\.85\*u\*u\)\)/.test(fs), 'erosions taper to points (flame shapes, not bars)');
+  assert.ok(/vec3\(0\.94,0\.91,0\.85\)/.test(fs) && !/vec3\(0\.90,0\.86,0\.70\)/.test(fs), 'whitish slough, not saturated yellow');
+  assert.ok(/gy=vessel\(p\*4\.5,0\.1\)/.test(fs), 'polyps carry a gyriform pit and vessel pattern');
+  // The LA still sits 1.5 cm above the breaks, close enough to see them as a real photo does.
+  for (const g of ['A', 'B', 'C', 'D']) { const st = R.drillState(Object.assign(M.drillQuestion(5, 'la'), { cls: g })); assert.ok(Math.abs(st.s - (M.esophAt(g) - 1.5)) < 1e-9, g); }
+});
+
+test('colon real look: fine vessel tree, deeper haustra kept off the near rings, no glitter', () => {
+  const fs = GL.FS;
+  assert.ok(/vessel\(p\*2\.3,0\.011\)/.test(fs), 'finer, denser colon vessels in the real look');
+  assert.ok(/\(1\.0-wCo\)\*\(1\.0-dry\)/.test(fs) && /0\.95\*wCo\*uReal/.test(fs), 'no droplet or wet-film glitter on colonic mucosa');
+  const st = M.newState('colon-screen', 3); st.s = 30; st.air = 0.5;
+  let lo = 9; for (let s = 31; s < 36; s += 0.05) for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(st, s, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(lo < 0.7, 'haustral folds narrow the lumen ' + lo);
+  let near = 9; for (let j = 0; j < 64; j++) near = Math.min(near, GL.wallAt(st, 30.3, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(near > 0.95, 'no fold on the nearest ring ' + near);
+  const r = M.newState('colon-screen', 3); r.s = 7.6; let nr = 9; for (let j = 0; j < 64; j++) nr = Math.min(nr, GL.wallAt(r, 7.9, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(nr > 0.95, 'no valve of Houston on the nearest ring ' + nr);
+});
+
+test('stomach real look: tortuous rugae with shaded valleys, full tile detail, blob highlights, froth on the body', () => {
+  const st = M.newState('ogd-photo', 4); st.s = 44; st.air = 0.55;
+  // The body is a cavity (it opens out past the cardia) carrying rugae: within one ring the wall rises and falls.
+  let ratio = 9, val = 0, open = 0;
+  for (let s = 46; s < 50; s += 0.1) { let lo = 9, hi = 0; for (let j = 0; j < 64; j++) { const w = GL.wallAt(st, s, j / 64 * Math.PI * 2, 0); lo = Math.min(lo, w.m); hi = Math.max(hi, w.m); val = Math.max(val, w.valley); } ratio = Math.min(ratio, lo / hi); open = Math.max(open, hi); }
+  assert.ok(open > 1.3 && ratio < 0.75 && val > 0.5, 'a cavity with rugae and recorded valleys ' + open + ' ' + ratio + ' ' + val);
+  const B = GL.buildScene(st, 0).buf; let vy = 0; for (let k = 0; k < B.nv; k++) vy = Math.max(vy, B.v[k * GL.FLOATS + 15]);
+  assert.ok(vy > 0.3, 'valley depth reaches the shader (aMat.y) on the upper GI route');
+  const fs = GL.FS;
+  assert.ok(/vMat\.y>0\.02 && wCo>0\.5/.test(fs), 'colon residue no longer reads the gastric valley channel');
+  assert.ok(/tGa\/max\(texture2D\(uGaA,uvG,5\.0\)/.test(fs), 'gastric tile keeps its full local detail at the calibrated colour');
+  assert.ok(/wGa\*2\.6\)\*uReal\*smoothstep\(0\.55,0\.8,vn\(vec3\(p\.x\*3\.0/.test(fs) && /grad\*\(0\.4-0\.32\*wGa\*uReal\)/.test(fs), 'coarse wet relief for blob highlights; specular ignores the fine tile relief (no sparkle)');
+  assert.ok(GL.buildScene(Object.assign(M.newState('ogd-photo', 4), { s: 44 }), 0).foam.length >= 1, 'froth on the gastric body is drawn');
+});
+
+test('real-video colon: depth picks frames through the segment ranges, the base layer replaces the drawn wall', () => {
+  const w = { ENDOLAB_MODEL: M }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, segs = M.ROUTES.colon.segments;
+  const d = { frames: Array.from({ length: 100 }, () => ({ cx: 0.5, cy: 0.5, lumen: true })), segments: { caecum: [0, 9], ascending: [10, 29], transverse: [30, 59], descending: [60, 74], sigmoid: [75, 89], rectum: [90, 99] } };
+  assert.equal(V.idxAt(d, segs, 92), 0, 'deepest point is the caecum frame');
+  assert.equal(V.idxAt(d, segs, 0), 99, 'the anus is the last frame');
+  let last = 100;
+  for (let s = 0; s <= 92; s += 0.5) { const u = V.idxAt(d, segs, s); assert.ok(u <= last + 1e-9 && u >= 0 && u <= 99, 'monotone at ' + s); last = u; }
+  assert.ok(V.idxAt(d, segs, 52) > 59 && V.idxAt(d, segs, 52) < 60, 'the splenic flexure sits between descending and transverse');
+  // No segment ranges: a straight line over the whole route.
+  assert.ok(Math.abs(V.idxAt({ frames: d.frames }, segs, 46) - 49.5) < 0.01);
+  // The 2D renderer takes a base layer and skips its own tunnel, foam and residue when it paints.
+  const st = M.newState('colon-screen', 4); let called = 0;
+  const f = fakeCtx(); R.draw(f.ctx, st, { now: 1, base: () => { called++; return true; } }); assert.equal(f.bad(), 0); assert.equal(called, 1);
+  assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
+  assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
+});
+
+test('real-video colon: the frame is turned so its lumen lies on the side the coach names', () => {
+  const imgs = [];
+  const w = { ENDOLAB_MODEL: M, Image: function () { imgs.push(this); this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO;
+  // Every frame has its lumen on the LEFT of the picture.
+  V.use({ frames: Array.from({ length: 40 }, () => ({ cx: 0.2, cy: 0.5, lumen: true, clear: true })), segments: {} });
+  const st = M.newState('colon-screen', 2); st.s = 30; st.lens = null;
+  // Put the model's lumen to the right: find a tip pose where ringCentre is clearly right of centre.
+  st.tipX = -0.6; st.tipY = 0; let c = M.ringCentre(st, 6); if (c.x < 0) { st.tipX = 0.6; c = M.ringCentre(st, 6); }
+  assert.ok(c.x > 0.1 && Math.abs(c.y) < Math.abs(c.x), 'model lumen is to the right ' + JSON.stringify(c));
+  let rot = 0;
+  const ctx = { save() {}, restore() {}, translate() {}, rotate(a) { rot = a; }, drawImage() {}, fillRect() {}, set fillStyle(v) {}, set globalAlpha(v) {} };
+  const base = V.base(st);
+  for (let k = 0; k < 60; k++) assert.equal(base(ctx, 150, 150, 145), true);   // eased: settles over frames
+  // The frame's lumen direction (-1, 0) turned by rot must point right (+x).
+  assert.ok(Math.cos(rot) * -1 > 0.9, 'frame lumen now points right, rot ' + rot);
+});
+
+test('real-video OGD: frames run from the top of the oesophagus, only where they cover, never over a drawn lesion', () => {
+  const w = { ENDOLAB_MODEL: M, Image: function () { this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, segs = M.ROUTES.ogd.segments;
+  const d = { frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } };
+  const alias = { goj: 'zline', body: 'stomach' };
+  assert.equal(V.idxAt(d, segs, 19, false, alias), 0, 'top of the oesophagus is frame 0');
+  assert.equal(V.idxAt(d, segs, 54, false, alias), 59, 'end of the gastric body is the last frame');
+  let last = -1;
+  for (let s = 19; s <= 54; s += 0.5) { const u = V.idxAt(d, segs, s, false, alias); assert.ok(u >= last - 1e-9, 'rises with depth at ' + s); last = u; }
+  V.use(d, 'ogd');
+  const st = M.newState('ogd-photo', 2); st.findings = [];
+  st.s = 30; assert.equal(V.active(st), true, 'mid oesophagus uses real frames');
+  st.s = 10; assert.equal(V.active(st), false, 'pharynx stays drawn');
+  st.s = 64; assert.equal(V.active(st), false, 'duodenum stays drawn');
+  st.s = 30; st.findings = [{ id: 'x' }]; assert.equal(V.active(st), false, 'a case with a drawn lesion stays drawn');
+  // Colon behaviour is unchanged by the route support.
+  const dc = { frames: d.frames, segments: {} };
+  assert.ok(Math.abs(V.idxAt(dc, M.ROUTES.colon.segments, 46) - 29.5) < 0.6);
+});
+
+test('real lesion clips: spliced in near an OGD finding, lesion lands on the tap spot, no drawn lesion over it', () => {
+  const w = { Image: function () { this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const MM = w.ENDOLAB_MODEL, RR = w.ENDOLAB_RENDER, V = w.ENDOLAB_VIDEO;
+  V.use({ frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } }, 'ogd');
+  const st = MM.newState('ogd-la', 2);
+  st.findings = [{ id: 'la1', kind: 'esoph', scheme: 'la', cls: 'B', at: 38.25, clock: 3, sizeMm: 9, hidden: false }];
+  st.s = 34;
+  assert.equal(V.active(st), false, 'no clip loaded: the lesion case stays drawn');
+  const fr = (k) => ({ les: [0.55 + k * 0.01, 0.6], r: 0.08, lumen: true, cx: 0.4, cy: 0.42, clear: true });
+  V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
+  assert.equal(V.active(st), true, 'clip loaded: real view near the lesion');
+  assert.equal(V.lesionFor(st), st.findings[0], 'the clip is for this finding');
+  st.s = 25; assert.equal(V.lesionFor(st), null, 'far from the lesion: the route video, not the clip');
+  assert.equal(V.active(st), true, 'route video still on away from the lesion');
+  st.s = 34;
+  // The lesion point of the frame (local 0,0 after translate) must land where a tap marks the finding.
+  const tr = [], imgs = [];
+  const f = fakeCtx();
+  const ctx = new Proxy(f.ctx, { get(t, k) {
+    if (k === 'translate') return (x, y) => { tr.push([x, y]); };
+    if (k === 'drawImage') return (im, dx, dy, S) => { imgs.push([im.src, dx, dy, S]); };
+    if (k === 'ellipse' || k === 'stroke') return () => { throw new Error('drawn lesion over a real frame'); };
+    return t[k];
+  } });
+  RR.draw(ctx, st, { now: 100, base: V.base(st) });
+  assert.equal(f.bad(), 0);
+  assert.ok(imgs.length >= 1 && /lx-la-B-0\d\.jpg/.test(imgs[0][0]), 'a lesion clip frame is painted');
+  const W = 300, R = W / 2 * 0.97, lp = V.lesionPoint(st, st.findings[0]);
+  assert.ok(lp, 'the drawn lesion position is known');
+  const last = tr[tr.length - 1];
+  assert.ok(Math.abs(tr[0][0] - (W / 2 + lp.x * R)) < 0.5 || Math.abs(last[0] - (W / 2 + lp.x * R)) < 0.5, 'lesionPoint is where the lesion was drawn');
+  assert.ok(MM.markAt(st, lp.x, lp.y), 'a tap on the drawn lesion marks the finding');
+  assert.equal(MM.markAt(st, -lp.x, -lp.y - 0.9), null, 'a tap far from it does not');
+  // Frames stay near route-video size (no forced zoom).
+  {
+    // A bulb ulcer takes the -bulb clip when there is one; a gastric ulcer keeps the plain clip.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0)] }, 'f-IIb-bulb': { frames: [fr(1)] } } }, 'lx');
+    const seen = (at) => { const s2 = MM.newState('ogd-bleed', 1); s2.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'IIb', at, clock: 6, sizeMm: 12, hidden: false }]; s2.s = at - 1; const out = [];
+      RR.draw(new Proxy(fakeCtx().ctx, { get(t, k) { return k === 'drawImage' ? (im) => out.push(im.src) : t[k]; } }), s2, { now: 100, base: V.base(s2) }); return out.join(' '); };
+    assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'bulb ulcer shows the bulb clip');
+    assert.match(seen(58.5), /lx-f-IIb-00\.jpg/, 'antral ulcer shows the gastric clip');
+    // Earlier look: the kept -v1 clip, and no bulb clip.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0)] }, 'f-IIb-bulb': { frames: [fr(1)] }, 'f-IIb-v1': { frames: [fr(2)] } } }, 'lx');
+    w.localStorage.getItem = (k) => (k === 'smd_endolab_look' ? 'v1' : null);
+    assert.match(seen(64.2), /lx-f-IIb-v1-00\.jpg/, 'earlier look shows the earlier clip');
+    w.localStorage.getItem = () => null;
+    assert.match(seen(64.2), /lx-f-IIb-bulb-00\.jpg/, 'latest look is back to the bulb clip');
+    // A clip with a time loop plays its loop frames (the live spurt), cropped from the source.
+    V.use({ clips: { 'f-IIb': { frames: [fr(0), fr(1)], loop: { n: 3, fps: 12, ux: 0.5, uy: 0.55, ur: 0.2, s0: 0.84, s1: 0.4 } } } }, 'lx');
+    {
+      const s3 = MM.newState('ogd-bleed', 1); s3.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'IIb', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; s3.s = 56; const calls = [];
+      RR.draw(new Proxy(fakeCtx().ctx, { get(t, k) { return k === 'drawImage' ? (...args) => calls.push(args) : t[k]; } }), s3, { now: 100, base: V.base(s3) });
+      const lc = calls.find((c) => /lx-f-IIb-loop-0\d\.jpg/.test(c[0].src));
+      assert.ok(lc && lc.length === 9, 'a loop frame is drawn with a source crop');
+      assert.ok(lc[3] > 0 && lc[3] <= 384 && lc[1] >= 0 && lc[1] + lc[3] <= 384 + 1e-6, 'the crop stays inside the frame');
+      assert.ok(V.lesionPoint(s3, s3.findings[0]), 'taps still score on the drawn lesion');
+    }
+    V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
+    V.use({ clips: { 'la-B': { frames: [0, 1, 2, 3, 4].map(fr) } } }, 'lx');
+  }
+  for (const [, dx, dy, S] of imgs) assert.ok(S >= R * 2.15 - 1e-6 && S <= R * 2.15 * 1.1 + 1e-6 && Number.isFinite(dx + dy));
+  // A finding with no clip keeps the whole case drawn.
+  const su = MM.newState('ogd-bleed', 2); su.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls: 'Ia', at: 58.5, clock: 6, sizeMm: 12, hidden: false }]; su.s = 52;
+  assert.equal(V.active(su), false, 'ulcer with no clip: drawn');
+});
+
+test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks skipped over real frames, photo records real AO in centre', () => {
+  // 1. landmarks() maps a known image point through the exact drawFrame transform (including rotation and clamp).
+  const makeW = (videoOff) => {
+    const w = {
+      Image: function () { this.complete = true; this.naturalWidth = 384; },
+      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? '0' : null) }
+    };
+    w.window = w;
+    vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+    return w;
+  };
+  const w1 = makeW(false), M1 = w1.ENDOLAB_MODEL, V1 = w1.ENDOLAB_VIDEO;
+  const aoPt = [0.65, 0.35], icvPt = [0.25, 0.72];
+  V1.use({
+    frames: [
+      { cx: 0.4, cy: 0.5, lumen: true, clear: true, ao: aoPt, icv: icvPt },
+      { cx: 0.4, cy: 0.5, lumen: true, clear: true, ao: aoPt, icv: icvPt }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const st1 = M1.newState('colon-screen', 1);
+  st1.s = 92; st1.hand = null; st1.tipX = 0.9; st1.tipY = -0.3; st1.vidRot = Math.PI / 3;
+  // Record the canvas transform matrix applied by V1.base(st1) so we can verify landmarks() against drawFrame().
+  let tx = 0, ty = 0, rot = 0, mat = { x: 0, y: 0, rot: 0, dx: 0, dy: 0, dw: 0 };
+  const recCtx = {
+    save() {}, restore() {}, fillRect() {}, set fillStyle(v) {}, set globalAlpha(v) {},
+    translate(x, y) { tx = x; ty = y; },
+    rotate(a) { rot = a; },
+    drawImage(im, dx, dy, dw) { mat = { x: tx, y: ty, rot, dx, dy, dw }; }
+  };
+  const cx = 200, cy = 180, rad = 140;
+  assert.equal(V1.base(st1)(recCtx, cx, cy, rad), true);
+  // After ease in base(), st1.vidRot has updated; compute expected screen coords from mat (last drawFrame call).
+  const pts = V1.landmarks(st1, cx, cy, rad);
+  assert.equal(pts.length, 2);
+  for (const [id, pt] of [['ao', aoPt], ['icv', icvPt]]) {
+    const got = pts.find((p) => p.id === id);
+    const lx = mat.dx + pt[0] * mat.dw, ly = mat.dy + pt[1] * mat.dw;
+    const ex = mat.x + lx * Math.cos(mat.rot) - ly * Math.sin(mat.rot);
+    const ey = mat.y + lx * Math.sin(mat.rot) + ly * Math.cos(mat.rot);
+    assert.ok(Math.abs(got.x - ex) < 1e-6 && Math.abs(got.y - ey) < 1e-6, id + ' transform mismatch');
+  }
+
+  // 2. Drawn landmarks (ICV ellipse, AO arc) are not painted when opts.base paints a real frame.
+  const countMarks = (base) => {
+    let ellipses = 0, arcs = 0;
+    const f = fakeCtx();
+    const proxy = new Proxy(f.ctx, {
+      get(t, k) {
+        if (k === 'ellipse') return (...a) => { ellipses++; return t.ellipse(...a); };
+        if (k === 'arc') return (...a) => { arcs++; return t.arc(...a); };
+        return t[k];
+      }
+    });
+    const ds = M.newState('colon-screen', 1);
+    ds.s = 88; ds.findings = []; ds.bbps = null; ds.lens = null; ds.contact = 0; centreTip(ds);
+    R.draw(proxy, ds, { now: 1, base });
+    assert.equal(f.bad(), 0);
+    return { ellipses, arcs };
+  };
+  const drawnOnly = countMarks(null), realFrame = countMarks(() => true);
+  assert.ok(drawnOnly.ellipses > 0 && drawnOnly.arcs > 0, 'drawn view paints ICV and AO');
+  assert.equal(realFrame.ellipses, 0, 'no drawn ICV over a real frame');
+  assert.equal(realFrame.arcs, 0, 'no drawn AO over a real frame');
+
+  // 3. Photo press with video active records "ao" when real AO is in the central 60%, not when outside,
+  //    and leaves the model path unchanged when the frame has no marks or video is off.
+  const stIn = M1.newState('colon-screen', 1);
+  stIn.s = 90; stIn.hand = null; stIn.tipX = 0; stIn.tipY = 0;
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.52, 0.48] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.52, 0.48] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const gotIn = M1.capture(stIn);
+  assert.ok(gotIn.some((g) => g.id === 'ao'), 'real AO in centre recorded by capture');
+  assert.ok(stIn.captures.some((c) => c.id === 'ao'), 'ao stored in st.captures');
+  assert.equal(M1.score(stIn).parts.find((p) => p.id === 'photos').got, 10, 'scoring uses existing capture path');
+
+  // Outside central 60% (> 0.6 view radius): not recorded, and does not fall back to model AO.
+  const stOut = M1.newState('colon-screen', 1);
+  stOut.s = 90; stOut.hand = null; stOut.tipX = 0; stOut.tipY = 0;
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const gotOut = M1.capture(stOut);
+  assert.equal(gotOut.length, 0, 'off-centre real AO is not recorded');
+
+  // Frame with no marks: model path unchanged (records model AO at s = 90).
+  const stNoMarks = M1.newState('colon-screen', 1);
+  stNoMarks.s = 90; stNoMarks.hand = null; centreTip(stNoMarks);
+  V1.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  assert.ok(M1.capture(stNoMarks).some((g) => g.id === 'ao'), 'unannotated frame falls back to model path');
+
+  // Video off: model path unchanged even when frame has off-centre AO mark.
+  const wOff = makeW(true), MOff = wOff.ENDOLAB_MODEL, VOff = wOff.ENDOLAB_VIDEO;
+  VOff.use({
+    frames: [
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] },
+      { cx: 0.5, cy: 0.5, lumen: true, clear: true, ao: [0.95, 0.95] }
+    ],
+    segments: { caecum: [0, 1] }
+  });
+  const stOff = MOff.newState('colon-screen', 1);
+  stOff.s = 90; stOff.hand = null; centreTip(stOff);
+  assert.ok(MOff.capture(stOff).some((g) => g.id === 'ao'), 'video off uses model path');
+});
+
+test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, skips drawn path when loaded, colour-matches within 25%', () => {
+  const decalsJson = JSON.parse(read('assets/endolab/decals.json'));
+  // Owner review 2026-12-16: three flat-disc polyps and every LA erosion patch looked pasted on and were dropped.
+  assert.equal(decalsJson.polyp.length, 5, '5 polyp decals');
+  assert.equal(decalsJson['la-ab'].length + decalsJson['la-cd'].length, 0, 'no LA erosion patches');
+  assert.ok(Array.isArray(decalsJson.ulcer), 'ulcer list present');
+
+  const srcJson = JSON.parse(read('assets/endolab/SOURCES.json')).decals.images;
+  const creditsMd = read('assets/endolab/CREDITS.md');
+  assert.ok(/decal-/.test(creditsMd), 'CREDITS.md documents decals');
+
+  const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  for (const [group, list] of Object.entries(decalsJson)) {
+    for (const item of list) {
+      const b = readFileSync(new URL('../assets/endolab/' + item.file, import.meta.url));
+      assert.ok(b.length < 60 * 1024, `${group}/${item.file} is under 60 KB (${b.length})`);
+      for (let k = 0; k < 8; k++) assert.equal(b[k], PNG_SIG[k], `${item.file} has PNG signature`);
+      const w = b.readUInt32BE(16), h = b.readUInt32BE(20), ct = b[25];
+      assert.ok(w > 0 && h > 0 && Math.max(w, h) <= 256, `${item.file} dimensions ${w}x${h}`);
+      let off = 8, hasTrnsAlpha = false;
+      while (off + 8 <= b.length) {
+        const len = b.readUInt32BE(off), type = b.subarray(off + 4, off + 8).toString('ascii');
+        if (type === 'tRNS' && len > 0) {
+          for (let j = 0; j < len; j++) if (b[off + 8 + j] < 255) { hasTrnsAlpha = true; break; }
+        }
+        off += 12 + len;
+        if (type === 'IEND') break;
+      }
+      assert.ok(ct === 4 || ct === 6 || (ct === 3 && hasTrnsAlpha), `${item.file} has alpha (ct=${ct}, tRNS=${hasTrnsAlpha})`);
+      assert.ok(srcJson && srcJson[item.file], `${item.file} recorded in SOURCES.json`);
+    }
+  }
+
+  // Isolated VM to test lazy fallback, real decal drawImage path (no drawn polyp), OGD activation, and 25% tint cap.
+  let imgReady = false;
+  const makeEnv = (withCanvasTint) => {
+    const patchPx = new Uint8ClampedArray(16 * 16 * 4);
+    for (let i = 0; i < patchPx.length; i += 4) { patchPx[i] = 200; patchPx[i + 1] = 120; patchPx[i + 2] = 110; patchPx[i + 3] = 255; }
+    let lastPut = null;
+    const makeOffscreen = () => ({
+      width: 0, height: 0,
+      getContext: () => ({
+        drawImage() {},
+        getImageData: (x, y, w, h) => ({ data: patchPx, width: w, height: h }),
+        createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }),
+        putImageData: (imgd) => { lastPut = imgd; }
+      })
+    });
+    const w = {
+      Image: function () {
+        this.complete = imgReady;
+        this.naturalWidth = imgReady ? 256 : 0;
+        this.naturalHeight = imgReady ? 256 : 0;
+      },
+      localStorage: { getItem: () => null },
+      document: withCanvasTint ? { createElement: () => makeOffscreen() } : {}
+    };
+    w.window = w;
+    vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+    return { M: w.ENDOLAB_MODEL, R: w.ENDOLAB_RENDER, V: w.ENDOLAB_VIDEO, lastPut: () => lastPut };
+  };
+
+  const countDraws = (R, st, base, spotRgb) => {
+    let ellipses = 0, rects = 0, fills = 0, strokes = 0;
+    const drawnImgs = [];
+    const f = fakeCtx();
+    if (spotRgb) {
+      f.ctx.getImageData = (x, y, sw, sh) => {
+        const d = new Uint8ClampedArray(sw * sh * 4);
+        for (let i = 0; i < d.length; i += 4) { d[i] = spotRgb[0]; d[i + 1] = spotRgb[1]; d[i + 2] = spotRgb[2]; d[i + 3] = 255; }
+        return { data: d, width: sw, height: sh };
+      };
+    }
+    const proxy = new Proxy(f.ctx, {
+      get(t, k) {
+        if (k === 'ellipse') return (...a) => { ellipses++; return t.ellipse(...a); };
+        if (k === 'fillRect') return (...a) => { rects++; return t.fillRect(...a); };
+        if (k === 'fill') return (...a) => { fills++; return t.fill(...a); };
+        if (k === 'stroke') return (...a) => { strokes++; return t.stroke(...a); };
+        if (k === 'drawImage') return (src, ...a) => { drawnImgs.push(src); return t.drawImage(src, ...a); };
+        return t[k];
+      }
+    });
+    R.draw(proxy, st, { now: 100, base });
+    assert.equal(f.bad(), 0);
+    return { ellipses, rects, fills, strokes, drawnImgs };
+  };
+
+  const env = makeEnv(false);
+  const stPolyp = env.M.newState('colon-polyps', 5);
+  stPolyp.s = 82.0; stPolyp.lens = null; stPolyp.hand = null;
+  const bP = env.M.bendAt(env.M.ROUTES.colon, stPolyp.s + 1.5);
+  stPolyp.tipX = bP.x; stPolyp.tipY = bP.y;
+
+  // Before decals load: with real base, falls back to drawn polyp (no drawImage, uses ellipse/stroke).
+  imgReady = false;
+  env.R.useDecals(null);
+  const beforeLoad = countDraws(env.R, stPolyp, () => true);
+  assert.equal(beforeLoad.drawnImgs.length, 0, 'no decal drawn before decals.json loads');
+  assert.ok(beforeLoad.ellipses > 0, 'falls back to drawn polyp while loading');
+
+  // Once loaded: with real base, every Paris type with a decal uses drawImage and skips drawPolyp.
+  imgReady = true;
+  env.R.useDecals(decalsJson);
+  for (const cls of ['Ip', 'Isp', 'Is', 'IIa', 'IIc']) {
+    stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls, at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+    const withDecal = countDraws(env.R, stPolyp, () => true);
+    assert.equal(withDecal.drawnImgs.length, 1, `${cls} draws a decal image`);
+    assert.ok(new RegExp('decal-polyp-').test(withDecal.drawnImgs[0].src), `${cls} picked polyp decal`);
+    assert.equal(withDecal.ellipses, 0, `${cls} skips drawn polyp ellipses`);
+    assert.equal(withDecal.strokes, 0, `${cls} skips drawn polyp strokes`);
+    assert.equal(withDecal.rects, 1, `${cls} skips drawn plaque speckles (only canvas clear)`);
+  }
+
+  // IIb (flat) has no patch since the owner review: it falls back to the drawn polyp.
+  stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'IIb', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  assert.equal(countDraws(env.R, stPolyp, () => true).drawnImgs.length, 0, 'IIb falls back to the drawn polyp');
+
+  // Without real base (drawn mode): drawPolyp runs, drawImage does not.
+  stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'Is', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  const drawnMode = countDraws(env.R, stPolyp, null);
+  assert.equal(drawnMode.drawnImgs.length, 0, 'drawn mode does not use decals');
+  assert.ok(drawnMode.ellipses > 0, 'drawn mode uses drawn polyp');
+
+  // OGD lesion cases stay on the drawn view: the real erosion patches looked pasted on (owner review 2026-12-16).
+  env.V.use({ frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } }, 'ogd');
+  const stLa = env.M.newState('ogd-la', 2); stLa.s = 37;
+  assert.equal(env.V.active(stLa), false, 'OGD video stays off for the oesophagitis case');
+  const stUlc = env.M.newState('ogd-bleed', 2); stUlc.s = 37;
+  assert.equal(env.V.active(stUlc), false, 'OGD video stays off for the ulcer case');
+
+  // Colour-matching: sampled frame colour shifts the patch towards it by at most 25%.
+  const envTint = makeEnv(true);
+  envTint.R.useDecals(decalsJson);
+  const stT = envTint.M.newState('colon-polyps', 5);
+  stT.s = 82.0; stT.lens = null; stT.hand = null;
+  const bT = envTint.M.bendAt(envTint.M.ROUTES.colon, stT.s + 1.5);
+  stT.tipX = bT.x; stT.tipY = bT.y;
+  stT.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'Is', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  countDraws(envTint.R, stT, () => true, [40, 20, 20]);
+  const lp = envTint.lastPut();
+  assert.ok(lp, 'tinted image data generated');
+  assert.equal(lp.data[0], 150, 'red channel clamped to -25% (200 * 0.75 = 150)');
+  assert.equal(lp.data[1], 90, 'green channel clamped to -25% (120 * 0.75 = 90)');
+  assert.equal(lp.data[2], 82, 'blue channel clamped to -25% (110 * 0.75 = 82.5 -> 82)');
 });

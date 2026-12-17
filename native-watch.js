@@ -642,7 +642,7 @@
                 if (t && String(t.id) === String(a.taskId)) text = t.text || "";
               });
             } catch (e) {}
-            try { api.addTimelineEvent(a.groupId, a.patientId, { type: "task", title: "Task completed — " + (text || "task") }); } catch (e) {}
+            try { api.addTimelineEvent(a.groupId, a.patientId, { type: "task", title: "Task completed: " + (text || "task") }); } catch (e) {}
           }
         } catch (e) {}
       });
@@ -659,7 +659,7 @@
           if ((!gid || !pid) && api.currentOpenPatient) { var o = api.currentOpenPatient(); if (o) { gid = o.gid; pid = o.pid; } }
           if (!gid || !pid) return;
           var label = [a.analyte, a.value].filter(Boolean).join(" ");
-          api.addTimelineEvent(gid, pid, { type: "note", title: "Acknowledged — " + (label || "critical value") });
+          api.addTimelineEvent(gid, pid, { type: "note", title: "Acknowledged: " + (label || "critical value") });
         } catch (e) {}
       });
     } catch (e) {}
@@ -695,7 +695,7 @@
         document.head.appendChild(css);
         var el = document.createElement("div");
         el.id = "cbAlert"; el.setAttribute("role", "alertdialog");
-        el.setAttribute("aria-label", "Code Blue active — tap to open the Command Center");
+        el.setAttribute("aria-label", "Code Blue active: tap to open the Command Center");
         el.innerHTML = '<div class="cbc"><div class="cbmark"></div><div class="cbl">Steward<span>MD</span></div>' +
           '<div class="cbf">CODE BLUE</div><div class="cbh">Tap to join the code</div></div>';
         el.addEventListener("click", function (e) {
@@ -735,7 +735,7 @@
               return;
             }
           }
-          console.log("[SMD-CodeBlue] export (no patient in context) — kept on device only");
+          console.log("[SMD-CodeBlue] export (no patient in context): kept on device only");
         } catch (e) {}
       });
     } catch (e) {}

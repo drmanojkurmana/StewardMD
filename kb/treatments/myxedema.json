@@ -13,11 +13,11 @@
       "line": "management",
       "regimenLabel": "IV thyroid hormone + hydrocortisone cover + supportive ICU care",
       "steps": [
-        "ICU; IV levothyroxine (± liothyronine) — give thyroid hormone.",
+        "ICU; IV levothyroxine (± liothyronine): give thyroid hormone.",
         "Give IV HYDROCORTISONE first/concurrently (until adrenal insufficiency excluded).",
         "Passive rewarming, ventilatory support for hypoventilation/CO2 retention.",
         "Cautious correction of hyponatraemia and hypoglycaemia; IV fluids.",
-        "Treat the precipitant (commonly infection — may be afebrile)."
+        "Treat the precipitant (commonly infection: may be afebrile)."
       ],
       "drugRefs": [
         {
@@ -26,7 +26,7 @@
           "dose": "100 mg",
           "route": "IV",
           "freq": "every 8 hours",
-          "why": "Give before/with thyroid hormone until coexisting adrenal insufficiency is excluded — thyroid replacement alone can precipitate adrenal crisis."
+          "why": "Give before/with thyroid hormone until coexisting adrenal insufficiency is excluded: thyroid replacement alone can precipitate adrenal crisis."
         },
         {
           "composition": "levothyroxine (T4)",
@@ -48,16 +48,16 @@
       "evidence": {
         "source": "Harrison 22e · ATA",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Hypothyroidism / Myxoedema Coma",
+          "Harrison's Principles of Internal Medicine, 22e: Hypothyroidism / Myxoedema Coma",
           "American Thyroid Association Guidelines for Treatment of Hypothyroidism",
-          "ATA — Management of Myxoedema Coma"
+          "ATA: Management of Myxoedema Coma"
         ]
       }
     }
   ],
   "decision": {
     "status": "red",
-    "label": "ICU — IV thyroid hormone + hydrocortisone"
+    "label": "ICU: IV thyroid hormone + hydrocortisone"
   },
   "antibioticRelevant": false,
   "confirm": "Severe hypothyroidism with hypothermia, bradycardia, hypoventilation and reduced consciousness ± hyponatraemia; usually a precipitant.",

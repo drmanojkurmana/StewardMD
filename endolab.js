@@ -10,6 +10,70 @@
   var M = G.ENDOLAB_MODEL, R = G.ENDOLAB_RENDER;
   var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
   // Credit for the real mucosa tiles in the 3D view (assets/endolab/CREDITS.md).
+  // The real look shows the octagonal view of a video processor, so the stage drops its round mask.
+  // The same 540/415 nm mapping as the GL camera pass (PFS), as a colour matrix in display (sRGB) space.
+  var NBI_M = "0 1.04 0 0 0  0 0.26 0.936 0 0  0 0.1248 0.988 0 0  0 0 0 1 0";
+  var NBI_SVG = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="edlNbiF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + NBI_M + '"/></filter></svg>';
+  function nbiFilter(el, on) {
+    if (!el || el._nbi === on) return;
+    el._nbi = on; el.style.filter = on ? "url(#edlNbiF)" : ""; el.style.webkitFilter = on ? "url(#edlNbiF)" : "";
+  }
+  /* Real photos (HyperKvasir, CC BY 4.0): what a real scope shows for the finding or landmark in view, to set beside the
+     drawn view. Flag smd_endolab_photos ("0" turns it off). */
+  var PHOTOS = {
+    "la-a": { n: 6, title: "LA grade A oesophagitis" },
+    "la-bd": { n: 6, title: "LA grade B to D oesophagitis", note: "HyperKvasir groups grades B, C and D together." },
+    zline: { n: 6, title: "Z-line" },
+    cardia: { n: 6, title: "Cardia in retroflexion" },
+    pylorus: { n: 6, title: "Pylorus" },
+    polyp: { n: 6, title: "Colorectal polyp" },
+    caecum: { n: 6, title: "Caecum" },
+    ileum: { n: 4, title: "Terminal ileum" },
+    "retro-rectum": { n: 6, title: "Rectum in retroflexion" }
+  };
+  var PHOTO_TOPICS = { ogd: ["la-a", "la-bd", "zline", "cardia", "pylorus"], colon: ["polyp", "caecum", "ileum", "retro-rectum"] };
+  var PHOTO_REF = "Real endoscopy photos from HyperKvasir (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
+  function photosOn() { try { return G.localStorage.getItem("smd_endolab_photos") !== "0"; } catch (e) { return true; } }
+  // The topic that matches the view: a visible finding first, then the landmark the tip is at.
+  function photoKey(s) {
+    for (var i = 0; i < s.findings.length; i++) {
+      var f = s.findings[i]; if (!M.findingVisible(s, f)) continue;
+      if (f.scheme === "la") return f.cls === "A" ? "la-a" : "la-bd";
+      if (f.scheme === "paris") return "polyp";
+    }
+    if (s.routeId === "ogd") {
+      if (s.retro) return "cardia";
+      if (s.s >= 35 && s.s < 41.5) return "zline";
+      if (s.s >= 57 && s.s < 63) return "pylorus";
+    } else {
+      if (s.retro) return "retro-rectum";
+      if (s.s >= 85) return "caecum";
+    }
+    return null;
+  }
+  function openPhoto(key, i) {
+    var r = st.run; if (!r) return;
+    var topics = PHOTO_TOPICS[r.s.routeId] || [], p = key && PHOTOS[key], v = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "";
+    var html = "";
+    if (p) {
+      i = ((i || 0) % p.n + p.n) % p.n; r.photoSeen = true;
+      html += "<h2>Real photo: " + esc(p.title) + "</h2>" +
+        '<img class="edl-ph" src="/assets/endolab/ph-' + key + "-" + (i + 1) + ".jpg?v=" + esc(v) + '" alt="Real endoscopy photo: ' + esc(p.title) + '" width="520" height="520">' +
+        '<div class="edl-ph-nav"><button class="edl-sec" data-act="phgo" data-id="' + key + '" data-i="' + (i - 1) + '" aria-label="Previous photo">' + icon("chevron_left") + "</button>" +
+        "<span>" + (i + 1) + " of " + p.n + "</span>" +
+        '<button class="edl-sec" data-act="phgo" data-id="' + key + '" data-i="' + (i + 1) + '" aria-label="Next photo">' + icon("chevron_right") + "</button></div>" +
+        (p.note ? '<p class="edl-ph-note">' + esc(p.note) + "</p>" : "");
+    } else {
+      html += "<h2>Real photos</h2><p class=\"edl-ph-note\">No real photo matches this view yet. Pick a topic.</p>";
+    }
+    html += '<div class="edl-opts">' + topics.map(function (k) {
+      var on = k === key;
+      return '<button class="edl-opt' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="phgo" data-id="' + k + '" data-i="0">' + esc(PHOTOS[k].title) + "</button>";
+    }).join("") + "</div>" +
+      '<p class="edl-ph-ref">Reference: ' + esc(PHOTO_REF) + "</p>";
+    closeSheet(); openSheet(html, { photo: key });
+  }
+  function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
   var IMG_REF = "Mucosa texture from HyperKvasir images (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
   var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
 
@@ -17,6 +81,7 @@
   function $(id) { return G.document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ls() { try { return G.localStorage; } catch (e) { return null; } }
+  function lookV1() { var l = ls(); return !!l && l.getItem("smd_endolab_look") === "v1"; }
   function loadStore() {
     var d = null; try { d = JSON.parse((ls() && ls().getItem(STORE)) || "null"); } catch (e) { d = null; }
     if (!d || typeof d !== "object") d = {};
@@ -32,7 +97,7 @@
     if (!el) {
       el = G.document.createElement("div");
       el.id = ROOT_ID; el.className = "edl-overlay";
-      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Endoscopy Lab");
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoVision");
       G.document.body.appendChild(el);
     }
     return el;
@@ -79,9 +144,20 @@
   function stillMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   function paintView(s, t, opts) {
     var cv = $("edlCanvas"); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d");
+    var ctx = cv.getContext("2d"), nbi = s.light === "nbi";
+    // NBI: the 3D camera pass maps the colours itself; whatever it did not draw (the 2D layer, the 2D fallback, or a
+    // 3D frame without the pass) gets the same mapping as a CSS filter.
+    nbiFilter(cv, nbi);
+    nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
+    // Real-video colon: real frames on the 2D canvas; the 3D canvas is hidden, not dropped, for the other routes.
+    var VID = G.ENDOLAB_VIDEO, gcv = $("edlGL");
+    if (VID && VID.active(s)) {
+      if (gcv) gcv.style.visibility = "hidden";
+      try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, base: VID.base(s) }); return; } catch (e) {}
+    }
+    if (gcv) gcv.style.visibility = "";
     if (st.gl) {
-      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
@@ -121,27 +197,36 @@
   /* ---------- hub ---------- */
   function renderHub() {
     leave(); st.view = "hub"; st.run = null; st.drill = null;
-    var s = st.store, coached = s.mode !== "exam";
-    var cards = M.CASES.map(function (c) {
-      var b = s.best[c.id];
-      return '<button class="edl-card" data-act="case" data-id="' + c.id + '">' +
-        '<span class="edl-card-k">' + icon(c.route === "ogd" ? "gastroenterology" : "sync_alt") + esc(routeLabel(c)) + " · " + esc(c.level) + "</span>" +
-        '<span class="edl-card-t">' + esc(c.title) + "</span>" +
-        (b != null ? '<span class="edl-card-b">Best ' + b + "%</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>";
+    var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
+    var route = st.route || "ogd";
+    function tile(id, label) {
+      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '"></span>' + label + '</button>';
+    }
+    var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
+      var best = s.best[c.id];
+      return '<option value="' + esc(c.id) + '"' + (c.id === st.choice ? ' selected' : '') + '>' +
+        esc(c.title + " · " + c.level) + (best != null ? " · Best " + best + "%" : "") + '</option>';
     }).join("");
     var db = s.best.drill;
-    var html = top("Close Endoscopy Lab", "Endoscopy Lab", "Steer a scope, spot and grade lesions") +
-      '<div class="edl-scroll"><div class="edl-col">' +
-      '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn, not photographed.</p>' +
+    var html = '<div class="edl-scroll ev-home"><div class="edl-col">' +
+      '<button class="edl-back" data-act="back" aria-label="Close EndoVision">×</button>' +
+      '<strong>StewardMD</strong><h1>EndoVision</h1><div class="ev-art ev-scope"></div>' +
+      '<h2>EndoSim</h2><div class="ev-routes">' + tile("ogd", "Upper GI") + tile("colon", "Colonoscopy") + '</div>' +
+      '<select id="evCase" aria-label="Simulation case">' + options + '</select>' +
+      '<button class="ev-start" data-act="simulate">▶&nbsp; Start simulation</button>' +
+      '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
+      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
+      clinicalCard() +
+      '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
       '<button role="radio" aria-checked="' + coached + '" class="' + (coached ? "on" : "") + '" data-act="mode" data-id="coached">Coached</button>' +
       '<button role="radio" aria-checked="' + !coached + '" class="' + (!coached ? "on" : "") + '" data-act="mode" data-id="exam">Exam</button></div>' +
       '<p class="edl-mut edl-small">' + (coached ? "Coached: a tip line guides each move, and each grade is checked as you give it." : "Exam: no tips and no checks until the debrief.") + "</p>" +
-      '<h2 class="edl-h2">Cases</h2><div class="edl-cards">' + cards + "</div>" +
-      '<h2 class="edl-h2">Quick classify</h2>' +
-      '<button class="edl-card" data-act="drill"><span class="edl-card-k">' + icon("bolt") + "Stills · " + DRILL_N + " questions</span>" +
-      '<span class="edl-card-t">Forrest, Los Angeles and Paris</span>' +
-      (db != null ? '<span class="edl-card-b">Best ' + db + " of " + DRILL_N + "</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>" +
+      '<div class="edl-seg" role="radiogroup" aria-label="Look">' +
+      '<button role="radio" aria-checked="' + !v1 + '" class="' + (!v1 ? "on" : "") + '" data-act="look" data-id="latest">Latest look</button>' +
+      '<button role="radio" aria-checked="' + v1 + '" class="' + (v1 ? "on" : "") + '" data-act="look" data-id="v1">Earlier look</button></div>' +
+      '<p class="edl-mut edl-small">' + (v1 ? "Earlier look: the wall textures and lesion clips from before the December update, to compare." : "Latest look: newest wall textures and lesion clips, with duodenal bulb ulcers.") + "</p>" +
+      '</details>' +
       '<details class="edl-how"><summary>Controls</summary><ul>' +
       "<li><b>Steer:</b> drag on the image to angle the tip. Keep the dark lumen in the middle.</li>" +
       "<li><b>Push and Pull:</b> hold to advance or withdraw. Pushing into the wall gives a red-out and hurts.</li>" +
@@ -149,21 +234,15 @@
       "<li><b>Air, Suction, Wash:</b> hold. Air opens the lumen, suction clears fluid, wash clears residue and blood.</li>" +
       "<li><b>Photo:</b> records the landmarks in view. <b>Tap a lesion</b> on the image to mark and grade it.</li>" +
       "<li><b>Keyboard:</b> arrows steer, W and S push and pull, Q and E twist, A air, X suction, R wash, space photo.</li></ul></details>" +
-      clinicalCard() +
       "</div></div>";
     paint(html);
   }
 
-  // Clinical Reporting is a separate module (endoreport-*.js). Its card shows only when its clinical flag is on, so with
-  // the flag off (the default) this hub is exactly as before.
   function clinicalCard() {
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<h2 class="edl-h2">Clinical reporting</h2>' +
-      '<button class="edl-card" data-act="clinical"><span class="edl-card-k">' + icon("description") + "Real procedures · validation build</span>" +
-      '<span class="edl-card-t">Endoscopy reports</span>' +
-      '<span class="edl-card-b edl-mut">Photos from the tower and dictation into an A4 report. Separate from this simulator.</span></button>';
+    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>›</button>';
   }
 
   /* ---------- run ---------- */
@@ -172,20 +251,22 @@
     var c = M.caseById(id); if (!c) return renderHub();
     seed = seed || ((Math.random() * 1e9) | 0) + 1;
     var s = M.newState(id, seed);
+    if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "", c.route);
     var html = top("Leave the case", c.title, routeLabel(c) + " · " + (st.run.coached ? "Coached" : "Exam"),
       '<button class="edl-finish" data-act="finish">Finish</button>') +
       '<div class="edl-run">' +
       '<div class="edl-brief"><p>' + esc(c.stem) + "</p></div>" +
-      '<div class="edl-stage" id="edlStage">' +
+      '<div class="edl-stage' + octCls() + '" id="edlStage">' +
       '<canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic view"></canvas>' +
       '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
       '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
       '<div class="edl-hud edl-hud-br"><span class="edl-meter" title="Patient comfort"><span id="edlComfort"></span></span></div>' +
-      '<div class="edl-flash" id="edlFlash"></div>' +
+      '<div class="edl-flash" id="edlFlash"></div>' + NBI_SVG +
       '<div class="edl-toast" id="edlToast" aria-live="polite"></div>' +
       "</div>" +
       '<p class="edl-coach" id="edlCoach" aria-live="polite"></p>' +
@@ -202,9 +283,11 @@
       "</div>" +
       '<div class="edl-row edl-row-sm">' +
       '<button class="edl-btn" data-act="centre">' + icon("filter_center_focus") + "<span>Centre tip</span></button>" +
-      (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>"
+      (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>" +
+          '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
+      (photosOn() ? '<button class="edl-btn" data-act="realpic">' + icon("image") + "<span>Real photo</span></button>" : "") +
       "</div></div>" +
       '<div class="edl-caps" id="edlCaps"></div>' +
       "</div>";
@@ -249,6 +332,7 @@
       var cf = $("edlComfort"); if (cf) { cf.style.width = Math.round(s.comfort) + "%"; cf.className = s.comfort < 30 ? "bad" : (s.comfort < 60 ? "warn" : ""); }
       if (r.coached) set("edlCoach", M.coach(s));
       var rb = $("edlRetro"); if (rb) { rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
+      var nb = $("edlNbi"); if (nb) { var nbOn = s.light === "nbi"; nb.classList.toggle("on", nbOn); nb.setAttribute("aria-pressed", nbOn ? "true" : "false"); }
       if (s.msgs.length !== r.msgN) { r.msgN = s.msgs.length; if (s.msgs.length) toastRun(s.msgs[s.msgs.length - 1].text); }
     }
     var tt = $("edlToast"); if (tt && r.msgUntil && t > r.msgUntil) { tt.classList.remove("on"); r.msgUntil = 0; }
@@ -430,6 +514,7 @@
     }
     var refs = c.refs.slice(); if (c.goal.bbps) M.SCHEMES.bbps.refs.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
     if (c.route === "ogd" && G.ENDOLAB_GL && G.ENDOLAB_GL.realOn()) refs.push(IMG_REF);
+    if (r && r.photoSeen) refs.push(PHOTO_REF);
     var html = top("Back to cases", "Debrief", c.title) +
       '<div class="edl-scroll"><div class="edl-col">' +
       '<div class="edl-total"><b>' + sc.total + '%</b><span>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
@@ -458,7 +543,7 @@
     d.answered = false;
     var html = top("Back to cases", "Quick classify", "Question " + (d.i + 1) + " of " + d.qs.length + " · " + d.right + " right") +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
+      '<div class="edl-stage edl-stage-still' + octCls() + '" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
       '<h2 class="edl-h2">' + esc(sc.name) + "</h2><p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
       '<div class="edl-opts">' + sc.classes.map(function (c) { return '<button class="edl-opt" data-act="dpick" data-id="' + c.id + '">' + esc(c.name) + "</button>"; }).join("") + "</div>" +
@@ -511,8 +596,17 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
+    if (act === "route") {
+      st.route = id;
+      renderHub();
+      root().querySelector('[data-act="route"][data-id="' + id + '"]').focus();
+      return;
+    }
+    if (act === "simulate") return startCase($("evCase").value);
+    if (act === "mode" || act === "look") st.choice = $("evCase").value;
+    if (act === "look") { var l = ls(); if (l) { try { if (id === "v1") l.setItem("smd_endolab_look", "v1"); else l.removeItem("smd_endolab_look"); } catch (e) {} } renderHub(); $("evSettings").open = true; root().querySelector('[data-act="' + act + '"].on').focus(); return; }
     if (act === "clinical") { close(); try { if (G.ENDOREPORT) G.ENDOREPORT.open(); } catch (e) {} return; }
-    if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); return renderHub(); }
+    if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); renderHub(); $("evSettings").open = true; root().querySelector('[data-act="' + act + '"].on').focus(); return; }
     if (act === "case") return startCase(id);
     if (act === "drill") return startDrill();
     if (act === "again") return startCase(r ? r.c.id : id);
@@ -520,6 +614,9 @@
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
+    if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
+    if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }
+    if (act === "phgo" && r) { openPhoto(id, +b.getAttribute("data-i") || 0); return; }
     if (act === "position" && r) {
       var order = ["left", "supine", "right"], nx = order[(order.indexOf(r.s.position) + 1) % 3];
       M.setPosition(r.s, nx);

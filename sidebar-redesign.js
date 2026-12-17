@@ -23,6 +23,9 @@
 
   // Legacy home.js reorganizer stands down while this file owns #sbMenu.
   try { window.SMD_SBR = true; } catch (e) {}
+  // Classic drawer look (owner 2026-12-16): plain surface, flat rows, one-colour icons (settings-v2.css, html.sbr-classic).
+  // Kill switch: localStorage smd_sidebar_classic = "0" brings back the card look.
+  try { if (localStorage.getItem("smd_sidebar_classic") !== "0") document.documentElement.classList.add("sbr-classic"); } catch (e) {}
 
   var ICON = {
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
@@ -112,7 +115,7 @@
       try { location.href = "mailto:hello@maiknowledge.com?subject=StewardMD%20feedback"; } catch (e) {}
     },
     ack: function () { if (window.openAbout) openAbout(); else if (window.SB && SB.modal) SB.modal("aboutModal"); else if (window.openAck) openAck(); else toast("Acknowledgements loading…"); },
-    offlinedb: function () { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) SMD_OFFLINEDB.open(); else toast("Offline drug database — available in the app"); },
+    offlinedb: function () { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) SMD_OFFLINEDB.open(); else toast("Offline drug database: available in the app"); },
     experimental: function () { closeSB(); setTimeout(openExperimentalPage, 60); },
     notifications: function () {
       var b = document.getElementById("v3BellBtn"); if (b) return b.click();
@@ -753,7 +756,7 @@
      Subscription, AI usage, the legal pages and the owner tools moved into Settings, so nothing is listed twice. */
   var SBR_CHEV = '<span class="sbr-chev" aria-hidden="true"><svg viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   function sbrRow(act, icon, color, label, val) {
-    return '<button class="sbr-row" data-sbr-act="' + act + '"><span class="sbr-tile" style="--tile:' + color + '" aria-hidden="true">' + svg(icon) + "</span>" +
+    return '<button class="sbr-row' + (val ? " sbr-has-val" : "") + '" data-sbr-act="' + act + '"><span class="sbr-tile" style="--tile:' + color + '" aria-hidden="true">' + svg(icon) + "</span>" +
       '<span class="sbr-lbl">' + label + "</span>" + (val ? '<span class="sbr-val">' + val + "</span>" : "") + SBR_CHEV + "</button>";
   }
   function wsListV2() {

@@ -94,7 +94,7 @@
     var s = document.createElement("button");
     s.type = "button"; s.className = "abx-uisw"; s.setAttribute("role", "switch");
     s.setAttribute("aria-checked", "false"); s.setAttribute("data-abx-tomarinam", "1");
-    s.setAttribute("aria-label", "MARINAM UI off — tap to switch on");
+    s.setAttribute("aria-label", "MARINAM UI off: tap to switch on");
     s.innerHTML = '<span class="abx-uisw-lbl">MARINAM UI</span><span class="abx-uisw-track"><span class="abx-uisw-knob"></span></span>';
     return s;
   }
