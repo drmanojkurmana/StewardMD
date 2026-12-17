@@ -2200,12 +2200,13 @@
       "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; }",
-      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 26px 8px; overflow-x: auto; scroll-padding-inline: 26px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 6px; }",
+      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 10px 8px; overflow-x: auto; scroll-padding-inline: 10px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%); }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
-      "#researchMD .rmd-tabs-cue { position: absolute; top: 50%; transform: translateY(-54%); z-index: 3; width: 26px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: rgba(255, 253, 249, 0.94); color: var(--rmd-ink); font: 700 17px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(17, 28, 68, 0.12); touch-action: manipulation; }",
-      "#researchMD .rmd-tabs-cue-l { left: 4px; }",
-      "#researchMD .rmd-tabs-cue-r { right: 4px; }",
+      "#researchMD .rmd-tabs-cue { position: static; transform: none; flex: 0 0 28px; width: 28px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: rgba(255, 253, 249, 0.96); color: var(--rmd-ink); font: 700 17px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 4px rgba(17, 28, 68, 0.10); touch-action: manipulation; }",
+      "#researchMD .rmd-tabs-cue-l { order: 0; }",
+      "#researchMD .rmd-shell-tabs { order: 1; }",
+      "#researchMD .rmd-tabs-cue-r { order: 2; }",
       "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-tabs-cue-l { display: inline-flex; }",
       "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-tabs-cue-r { display: inline-flex; }",
       "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-mut); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; touch-action: manipulation; }",
@@ -2402,10 +2403,11 @@
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
-      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-      "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-banner { padding: 7px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-step-line { flex-wrap: wrap; gap: 6px 8px; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 100%; min-width: 0; white-space: normal; line-height: 1.35; display: block; overflow: visible; }",
+      "  #researchMD .rmd-step-actions { width: 100%; justify-content: flex-end; }",
+      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 6px 12px; font-size: 12px; min-height: 44px; }",
       "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
@@ -4428,15 +4430,21 @@
       ];
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
       var allDone = true;
+      var missingCount = 0;
       var firstMissing = "";
-      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
-      h += '<h3>Ready to submit</h3>';
-      h += '<ul class="rmd-ready-list">';
+      var rowsHtml = "";
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        if (!it.done) { allDone = false; if (!firstMissing) firstMissing = it.screen; }
-        h += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
+        if (!it.done) { allDone = false; missingCount++; if (!firstMissing) firstMissing = it.screen; }
+        rowsHtml += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
       }
+      var readyHeading = allDone
+        ? "Ready to submit"
+        : ("Not ready yet - " + missingCount + (missingCount === 1 ? " thing missing" : " things missing"));
+      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
+      h += '<h3 data-rmd-ready-heading="1">' + esc(readyHeading) + '</h3>';
+      h += '<ul class="rmd-ready-list">';
+      h += rowsHtml;
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {

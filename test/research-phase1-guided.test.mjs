@@ -945,8 +945,13 @@ test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consisten
   assert.match(chkSrc, /items need you\./);
   assert.match(rmdSrc, /rmd-shell-tabs-wrap/);
   assert.match(rmdSrc, /updateTabScrollCues/);
+  assert.match(rmdSrc, /data-rmd-ready-heading="1"/);
+  assert.match(rmdSrc, /Not ready yet - /);
+  assert.equal(/<h3>Ready to submit<\/h3>/.test(rmdSrc), false, "Submit heading must derive from gate state, never static Ready to submit");
+  assert.match(rmdSrc, /\.rmd-tabs-cue\s*\{\s*position:\s*static;/);
+  assert.match(rmdSrc, /\.rmd-step-text\s*\{\s*flex:\s*1 1 100%;[^}]*overflow:\s*visible;/);
 
-  for (const [name, src] of [["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
+  for (const [name, src] of [["research.js", rmdSrc], ["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
     assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
     assert.doesNotThrow(() => new vm.Script(src));
   }
