@@ -500,7 +500,9 @@
         "  data.frame(pair_id = df$pair_id, y = 0, exposed = df$ctrl_exposed, smoke = df$ctrl_smoke, dm = df$ctrl_dm, htn = df$ctrl_htn)",
         ")",
         "fit <- clogit(y ~ exposed + smoke + dm + htn + strata(pair_id), data = long_df)",
-        "summary(fit)"
+        "summary(fit)",
+        "stopifnot(abs(round(exp(coef(fit)['exposed']), 2) - " + adj.or + ") < 0.05)",
+        "sessionInfo()"
       ].join("\n")
     };
   }
@@ -694,7 +696,9 @@
         "df <- read.csv('cohort_dataset.csv')",
         "survdiff(Surv(followup_years, event) ~ arm, data = df)",
         "fit <- glm(event ~ I(arm == 'pathway') + baseline_egfr + sbp + diabetes, data = df, family = binomial())",
-        "exp(cbind(Adj_OR = coef(fit), confint.default(fit)))"
+        "exp(cbind(Adj_OR = coef(fit), confint.default(fit)))",
+        "stopifnot(abs(round(exp(coef(fit)[2]), 2) - " + hrSt.or + ") < 0.05)",
+        "sessionInfo()"
       ].join("\n")
     };
   }
@@ -828,7 +832,10 @@
         "df <- read.csv('thesis_dataset.csv')",
         "fit <- glm(dr_status ~ dm_duration_yr + hba1c_pct + (uacr_mgg >= 30) + (sbp_mmhg >= 140), data = df, family = binomial())",
         "exp(cbind(OR = coef(fit), confint.default(fit)))",
-        "auc(roc(df$dr_status, predict(fit, type = 'response')))"
+        "roc_comb <- roc(df$dr_status, predict(fit, type = 'response'))",
+        "auc(roc_comb)",
+        "stopifnot(abs(round(exp(coef(fit)['hba1c_pct']), 2) - " + hbaSt.or + ") < 0.05, abs(round(as.numeric(auc(roc_comb)), 2) - " + aucComb.auc.toFixed(2) + ") < 0.05)",
+        "sessionInfo()"
       ].join("\n")
     };
   }
@@ -995,7 +1002,9 @@
         "r_ratio <- (peak$alt / peak$uln_alt) / (peak$alp / peak$uln_alp)",
         "chk2 <- df[df$day > peak$day & df$day <= peak$day + 8, ]",
         "pct_drop <- (peak$alt - tail(chk2$alt, 1)) / peak$alt * 100",
-        "c(r_ratio = r_ratio, pct_drop = pct_drop)"
+        "c(r_ratio = r_ratio, pct_drop = pct_drop)",
+        "stopifnot(abs(round(r_ratio, 1) - " + rRatio.toFixed(1) + ") < 0.05, abs(round(pct_drop, 1) - " + dropPct.toFixed(1) + ") < 0.2)",
+        "sessionInfo()"
       ].join("\n")
     };
   }
@@ -1018,6 +1027,8 @@
         pmid: r.pmid != null ? String(r.pmid) : "",
         doi: r.doi != null ? String(r.doi) : "",
         journal: r.journal != null ? String(r.journal) : "",
+        design: r.design != null ? String(r.design) : "Controlled trial",
+        rob2: r.rob2 != null ? String(r.rob2) : "",
         events1: e1,
         n1: n1,
         events2: e2,
@@ -1123,7 +1134,9 @@
         "df <- read.csv('sr_dataset.csv')",
         "res_dl <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', data = df)",
         "res_hk <- rma(measure = 'RR', ai = events1, n1i = n1, ci = events2, n2i = n2, method = 'DL', test = 'knha', data = df)",
-        "predict(res_hk); summary(res_dl); summary(res_hk)"
+        "predict(res_hk); summary(res_dl); summary(res_hk)",
+        "stopifnot(abs(round(exp(as.numeric(res_dl$beta)), 2) - " + rr.toFixed(2) + ") < 0.05, abs(round(res_dl$QE, 2) - " + Q.toFixed(2) + ") < 0.2)",
+        "sessionInfo()"
       ].join("\n")
     };
   }

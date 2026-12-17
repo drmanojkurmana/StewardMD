@@ -517,3 +517,35 @@ test("v12 gates: scanManuscriptQaLanguage blocks CSV/code/column leaks & validat
   });
   assert.ok(semIssues.some((x) => x.code === "consent_study_mismatch" && x.severity === "P0"));
 });
+
+test("v13 gates: checkIdentifierConsistency catches PMID mismatch & uncited trial; checkPackageCompleteness, waiver mismatch, and cover-letter QA scan", () => {
+  const trials = [
+    { label: "Aronson 1948", pmid: "18891458" },
+    { label: "Rosenthal Chicago 1961", pmid: "14494079" }
+  ];
+  const badRefs = ["1. Aronson JD. Am Rev Tuberc 1948. PMID: 99999999."];
+  const idIssues = gates.checkIdentifierConsistency(trials, badRefs, "Aronson 1948 showed efficacy.");
+  assert.ok(idIssues.some((x) => x.code === "identifier_mismatch" && x.pmid === "18891458"));
+  assert.ok(idIssues.some((x) => x.code === "identifier_mismatch" && x.study.includes("Rosenthal")));
+
+  const goodRefs = [
+    "1. Aronson JD. Am Rev Tuberc 1948. PMID: 18891458.",
+    "2. Rosenthal SR. Pediatrics 1961. PMID: 14494079."
+  ];
+  assert.equal(gates.checkIdentifierConsistency(trials, goodRefs, "Aronson 1948 [1] and Rosenthal 1961 [2].").length, 0);
+
+  const pkgIssues = gates.checkPackageCompleteness(["a.pdf", "a-cover-letter.pdf"], ["a.pdf", "a-cover-letter.pdf", "a-checklist.pdf", "a-analysis.R"]);
+  assert.equal(pkgIssues.length, 2);
+  assert.ok(pkgIssues.every((x) => x.code === "missing_package_file" && x.severity === "P0"));
+
+  const coverLeak = gates.scanManuscriptQaLanguage("Patient Consent: Confirmed on file (case-consent.pdf)\nDataset SHA-256 Hash: 08488b5a\nVerified and pooled");
+  assert.ok(coverLeak.length >= 2);
+  assert.ok(coverLeak.every((x) => x.code === "qa_language_in_manuscript"));
+
+  const wrongWaiver = pdfFromSections("IRB Exemption Notice", [
+    { heading: "Exemption", text: "Institutional Review Board exemption granted for orthopedic arthroplasty retrospective chart audit." }
+  ], { submissionMode: true });
+  const waiverMeta = gates.inspectPdfBytes(wrongWaiver, "ortho-waiver.pdf");
+  const waiverIssues = gates.validateUploadedDocument(waiverMeta, "iec", { iecWaiver: true, studyKeywords: ["isoniazid", "hepatotoxicity"] });
+  assert.ok(waiverIssues.some((x) => x.code === "waiver_study_mismatch" && x.severity === "P0"));
+});

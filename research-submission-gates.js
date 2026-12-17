@@ -443,7 +443,8 @@
         if (iecMetaObj) {
           issues = issues.concat(validateUploadedDocument(iecMetaObj, "iec", {
             iecNumber: acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || "",
-            iecWaiver: !!o.iecWaiver
+            iecWaiver: !!o.iecWaiver,
+            studyKeywords: o.studyKeywords || null
           }));
         }
         var conMetaObj = o.consentFileMeta || man.consentFileMeta;
@@ -455,6 +456,12 @@
           }));
         }
         issues = issues.concat(scanManuscriptQaLanguage(fullText, { isThesisMode: !!o.isThesisMode }));
+        if (o.datasetStats && Array.isArray(o.datasetStats.trials) && Array.isArray(o.references) && o.references.length) {
+          issues = issues.concat(checkIdentifierConsistency(o.datasetStats.trials, o.references, fullText));
+        }
+        if (Array.isArray(o.presentPackageFiles) && Array.isArray(o.requiredPackageFiles)) {
+          issues = issues.concat(checkPackageCompleteness(o.presentPackageFiles, o.requiredPackageFiles));
+        }
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
         }
@@ -659,6 +666,24 @@
             });
           }
         }
+        if (ctx.iecWaiver && Array.isArray(ctx.studyKeywords) && ctx.studyKeywords.length) {
+          var wLow = txt.toLowerCase();
+          var wMatch = false;
+          for (var wi = 0; wi < ctx.studyKeywords.length; wi++) {
+            if (ctx.studyKeywords[wi] && wLow.indexOf(String(ctx.studyKeywords[wi]).toLowerCase()) >= 0) {
+              wMatch = true;
+              break;
+            }
+          }
+          if (!wMatch) {
+            issues.push({
+              severity: "P0",
+              code: "waiver_study_mismatch",
+              fileName: fname,
+              message: "Uploaded IEC exemption/waiver document ('" + fname + "') does not match the study topic (" + ctx.studyKeywords.slice(0, 3).join(", ") + ")."
+            });
+          }
+        }
       } else if (expectedKind === "consent") {
         if (!/(?:consent|participant|patient|voluntary|signed|confidential)/i.test(txt)) {
           issues.push({
@@ -718,10 +743,11 @@
     }
     var rules = [
       { rx: /\b[a-z0-9_-]+\.(?:csv|json)\b/i, label: "internal CSV/JSON filename" },
-      { rx: /\b(?:sr-search-log|sr-screening-log|sr-rob2|[a-z-]+-iec-approval\.pdf|[a-z-]+-consent\.pdf)\b/i, label: "internal supporting filename" },
+      { rx: /\b(?:sr-search-log|sr-screening-log|sr-rob2|[a-z-]+-iec-approval\.pdf|[a-z-]+-consent\.pdf|[a-z-]+-waiver-letter\.pdf)\b/i, label: "internal supporting filename" },
       { rx: /\b(?:glm|clogit|survdiff|rma)\s*\(|I\s*\(\s*arm\s*==/i, label: "raw R/statistical code" },
       { rx: /\b(?:etdrs_grade|dm_duration_yr|hba1c_pct|uacr_mgg|sbp_mmhg|dr_status|followup_years|egfr_slope|baseline_egfr|dual_therapy_6m|death_censored|case_tfa_pct|ctrl_tfa_pct|case_exposed|ctrl_exposed|pair_id)\b/, label: "raw dataset column name" },
-      { rx: /\b(?:bound\s+(?:dataset|master\s*chart|laboratory\s+(?:panel|dataset)|CKD\s+cohort|dissertation\s+dataset|clinical\s+dataset|k\s*=)|regenerate\s+identically|dataset\s+CSV)\b/i, label: "internal QA/engineering phrasing" }
+      { rx: /\b(?:bound\s+(?:dataset|master\s*chart|laboratory\s+(?:panel|dataset)|CKD\s+cohort|dissertation\s+dataset|clinical\s+dataset|k\s*=)|regenerate\s+identically|dataset\s+CSV|Verified\s+and\s+pooled|Consent\s+Uploaded|SHA-?256)\b/i, label: "internal QA/engineering phrasing" },
+      { rx: /Confirmed\s+on\s+file\s*\([^)]+\.pdf\)/i, label: "internal uploaded filename disclosure" }
     ];
     for (var ri = 0; ri < rules.length; ri++) {
       var m = scanText.match(rules[ri].rx);
@@ -731,6 +757,73 @@
           code: "qa_language_in_manuscript",
           sample: m[0],
           message: "Submission manuscript contains " + rules[ri].label + " ('" + m[0] + "'); move technical provenance to the Reproducibility Supplement."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkIdentifierConsistency(trials, references, fullText) {
+    var issues = [];
+    if (!Array.isArray(trials) || !trials.length) return issues;
+    var refPmids = {};
+    var refSurnames = {};
+    var refs = Array.isArray(references) ? references : [];
+    for (var ri = 0; ri < refs.length; ri++) {
+      var rf = refs[ri];
+      var rStr = typeof rf === "string" ? rf : ((rf && (rf.title || rf.citation || "")) + " " + ((rf && rf.pmid) ? ("PMID " + rf.pmid) : ""));
+      var pmMatch = rStr.match(/\bPMID[:\s]*(\d{4,9})\b/i) || (rf && rf.pmid ? [null, String(rf.pmid)] : null);
+      if (pmMatch && pmMatch[1]) {
+        refPmids[String(pmMatch[1])] = rStr;
+        var sur = rStr.replace(/^\d+\.\s*/, "").trim().split(/[\s,;]+/)[0].toLowerCase();
+        if (sur) refSurnames[sur] = String(pmMatch[1]);
+      }
+    }
+    var txtLow = String(fullText || "").toLowerCase();
+    for (var ti = 0; ti < trials.length; ti++) {
+      var tr = trials[ti] || {};
+      var lbl = String(tr.label || ("Trial " + (ti + 1)));
+      var tPmid = tr.pmid ? String(tr.pmid).trim() : "";
+      var firstTok = lbl.toLowerCase().split(/[\s,;]+/)[0];
+      if (firstTok === "tb" && /madras/i.test(lbl)) firstTok = "madras";
+      if (tPmid) {
+        if (!refPmids[tPmid]) {
+          issues.push({
+            severity: "P0",
+            code: "identifier_mismatch",
+            study: lbl,
+            pmid: tPmid,
+            message: "Included trial '" + lbl + "' carries PMID " + tPmid + " in dataset/Table 1, which is absent from References."
+          });
+        }
+      }
+      if (txtLow && firstTok && txtLow.indexOf(firstTok) < 0) {
+        issues.push({
+          severity: "P0",
+          code: "identifier_mismatch",
+          study: lbl,
+          pmid: tPmid,
+          message: "Included trial '" + lbl + "' is not cited in manuscript text."
+        });
+      }
+    }
+    return issues;
+  }
+
+  function checkPackageCompleteness(presentFiles, requiredFiles) {
+    var issues = [];
+    var have = {};
+    var pres = Array.isArray(presentFiles) ? presentFiles : [];
+    for (var i = 0; i < pres.length; i++) have[String(pres[i])] = true;
+    var req = Array.isArray(requiredFiles) ? requiredFiles : [];
+    for (var j = 0; j < req.length; j++) {
+      var f = String(req[j] || "");
+      if (f && !have[f]) {
+        issues.push({
+          severity: "P0",
+          code: "missing_package_file",
+          fileName: f,
+          message: "Required submission package file '" + f + "' is missing from the exported bundle."
         });
       }
     }
@@ -866,6 +959,8 @@
     inspectPdfBytes: inspectPdfBytes,
     validateUploadedDocument: validateUploadedDocument,
     scanManuscriptQaLanguage: scanManuscriptQaLanguage,
+    checkIdentifierConsistency: checkIdentifierConsistency,
+    checkPackageCompleteness: checkPackageCompleteness,
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     evaluateManuscript: evaluateManuscript
   };
