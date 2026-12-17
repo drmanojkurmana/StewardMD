@@ -993,7 +993,8 @@
       '</div>';
     document.body.classList.add("sbr-set-open");
     if (window.SMD_SETTINGS_UI) SMD_SETTINGS_UI.enhance(ov);
-    if (document.getElementById("sbrSettings")) { void ov.offsetWidth; ov.classList.add("in"); setUnder(true); edgeSwipe(); }
+    if (document.getElementById("sbrSettings") && paneOn()) { ov.classList.add("in"); paneHost(ov, false); }
+    else if (document.getElementById("sbrSettings")) { void ov.offsetWidth; ov.classList.add("in"); setUnder(true); edgeSwipe(); }
     else ov.classList.add("in");
 
     try {
@@ -1089,6 +1090,7 @@
   // Settings steps back under the page that covers it (and returns when that page goes).
   function setUnder(on) {
     var set = document.getElementById("sbrSettings"); if (!set) return;
+    if (on && paneOn()) on = false;   // iPad: the page opens beside the list, so the list stays put
     set.classList.toggle("sbr-under", !!on);
     if (on) set.setAttribute("aria-hidden", "true"); else set.removeAttribute("aria-hidden");
     var d = dimEl(); if (on) void d.offsetWidth; d.classList.toggle("on", !!on);
@@ -1141,8 +1143,10 @@
     void sh.offsetWidth; sh.style.removeProperty("transition");
     sh.style.removeProperty("--sbr-push-bg"); sh.style.removeProperty("--sbr-push-ink");
     var nav = sh.querySelector(":scope > .sbr-nav"); if (nav) nav.remove();
+    paneRelease(sh);
     var i = raised.indexOf(sh); if (i >= 0) { sh.style.zIndex = sh.getAttribute("data-sbr-z") || ""; sh.removeAttribute("data-sbr-z"); raised.splice(i, 1); }
     var sc = document.getElementById("hvScrim"), j = raised.indexOf(sc);
+    if (sc) sc.classList.remove("sv2-pane-scrim");
     if (sc && j >= 0) { sc.style.zIndex = sc.getAttribute("data-sbr-z") || ""; sc.removeAttribute("data-sbr-z"); raised.splice(j, 1); }
   }
   function popSheet() {
@@ -1156,9 +1160,10 @@
     [].forEach.call(document.body.children, function (n) {
       if (n === set || n.id === "sbrDim" || n.id === "smdAzStrip" || n.tagName === "SCRIPT" || n.tagName === "STYLE") return;
       if (before.indexOf(n) >= 0 && !(n.id === "hvSheet" || n.id === "hvScrim")) return;
-      if (!visibleFixed(n)) return;
+      if (!visibleFixed(n) && !(n.id === "hvSheet" && n.classList.contains("on"))) return;   // the pane sheet starts its fade at 0
       if (raised.indexOf(n) < 0) { raised.push(n); n.setAttribute("data-sbr-z", n.style.zIndex || ""); }
       n.style.zIndex = String(n.id === "hvScrim" ? z - 5 : z + raised.indexOf(n));
+      if (paneOn()) { if (n.id === "hvScrim") n.classList.add("sv2-pane-scrim"); else paneHost(n, paneSub); }
     });
     var sh = document.getElementById("hvSheet");
     if (sh && sh.classList.contains("on") && sh.classList.contains("sbr-pushed")) ensureNav(sh);
@@ -1195,6 +1200,7 @@
       // right edge is itself animated, and the page arrives diagonally from the bottom.
       sh.style.setProperty("transition", "none", "important");
       sh.setAttribute("data-own-motion", ""); sh.classList.add("sbr-pushed"); paintVars(sh); watchSheet(sh);
+      if (paneOn()) { paneSync(); sh.classList.add("sv2-inpane"); if (paneSub) sh.setAttribute("data-sv2-sub", ""); else sh.removeAttribute("data-sv2-sub"); }
       void sh.offsetWidth;
       sh.style.removeProperty("transition");
     }
@@ -1213,6 +1219,7 @@
      page is showing, so the two never act on the same drag. */
   var EDGE = 24;
   function pushedTop() {
+    if (paneOn()) return null;   // iPad split: nothing covers the list, so there is nothing to swipe back from
     var sh = document.getElementById("hvSheet");
     if (sh && sh.classList.contains("sbr-pushed") && sh.classList.contains("on")) return { el: sh, back: popSheet };
     var ex = document.getElementById("sbrExperimental");
@@ -1303,6 +1310,7 @@
   // notifications, appearance, wearable, and the advanced + experimental controls (engine, image
   // engine, voice models, offline DB, owner tools). Opened from the sidebar's single "Settings" row.
   function closeSettingsPage() {
+    paneClear();
     closeExperimentalPage();
     lowerRaised();
     try { var hs = document.getElementById("hvSheet"); if (hs) hs.removeAttribute("data-own-motion"); } catch (e) {}
@@ -1310,6 +1318,7 @@
     if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
     v2stack = [];
     window.removeEventListener("resize", v2onResize);
+    paneDone();
     document.body.classList.remove("sbr-set-open");
     if (ov) {
       var target = settingsOpener;
@@ -1441,20 +1450,28 @@
   var V2T = { red: "#ff3b30", blue: "#007aff", grey: "#8e8e93", green: "#34c759", orange: "#ff9500", purple: "#5856d6", indigo: "#5e5ce6", teal: "#30b0c7", pink: "#ff2d55", ink: "#636366", risk: "#d70015", amber: "#ff9f0a" };
   var V2RISK = {
     safety: { t: "Turn off the organ-safety overlay?", b: "Kidney, liver and QT warnings will stop showing on drug advice until you turn it back on." },
-    ghis: { t: "Turn off ward sync?", b: "Live ward labs and radiology will stop updating on this phone until you turn it back on." },
+    ghis: { t: "Turn off ward sync?", b: "Live ward labs and radiology will stop updating on this device until you turn it back on." },
     clinic: { t: "Turn off My Clinic?", b: "My Clinic will be hidden until you turn it back on." }
   };
   // Plain, sentence-case wording for the rows. The switches keep their ids, keys and what they do.
   var V2TG = {
     safety: { title: "Organ-safety overlay", sub: "Kidney, liver and QT warnings on drug advice", icon: "shield" },
     ghis: { title: "Ward sync (GHIS)", sub: "Live ward labs and radiology", icon: "refresh" },
-    clinic: { title: "My Clinic", sub: "Your own clinic records, kept on this phone", icon: "steth" },
+    clinic: { title: "My Clinic", sub: "Your own clinic records, kept on this device", icon: "steth" },
     reason: { title: "Reasoning v2", sub: "Live differential while you work", icon: "interact" },
     ai: { title: "Ask MaiK", sub: "Medical AI assistant", icon: "spark" },
     swipeback: { title: "Swipe from the left edge", sub: "Goes back, or opens the menu on Home", icon: "lines" }
   };
   function advT(id) { for (var i = 0; i < ADV_TOGGLES.length; i++) if (ADV_TOGGLES[i].id === id) return ADV_TOGGLES[i]; return null; }
   function v2esc(s) { return subEsc(s); }
+  // "this iPad" on an iPad, "this tablet" on other tablets, "this phone" everywhere else.
+  function v2dev() {
+    try {
+      if (!document.documentElement.classList.contains("smd-tablet")) return "phone";
+      var ios = (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "ios") || /iPad|Macintosh/.test(navigator.userAgent || "");
+      return ios ? "iPad" : "tablet";
+    } catch (e) { return "phone"; }
+  }
   function v2tile(icon, color) { return '<span class="sv2-tile" style="--tile:' + color + '" aria-hidden="true">' + svg(icon) + "</span>"; }
   function v2row(o) {
     var a = o.go ? ' data-sv2-go="' + o.go + '"' : (o.act ? ' data-sbr-act="' + o.act + '"' : "");
@@ -1581,7 +1598,7 @@
   var V2PAGES = {
     notifications: function () {
       return { title: "Notifications", html:
-        v2group("", v2row({ stat: true, icon: "bell", color: V2T.red, title: "Allowed on this phone", valKey: "notifications" }),
+        v2group("", v2row({ stat: true, icon: "bell", color: V2T.red, title: "Allowed on this " + v2dev(), valKey: "notifications" }),
           "Notifications are off in your phone's settings. Turn them on there to get alerts.", "") .replace('<p class="sv2-foot">', '<p class="sv2-foot" data-sv2-notif-foot hidden>') +
         v2group("", v2row({ act: "notifprefs", icon: "sliders", color: V2T.grey, title: "Choose what you get" }) +
           v2row({ act: "notifications", icon: "mail", color: V2T.blue, title: "Notification inbox" })) };
@@ -1743,9 +1760,10 @@
   }
   function v2isSplit(ov) { return !!(ov && ov.classList.contains("sv2-split")); }
   function v2markSel(ov) {
-    var cur = v2isSplit(ov) && v2stack.length > 1 ? v2stack[v2stack.length - 1].getAttribute("data-sv2-page") : "";
-    [].forEach.call(ov.querySelectorAll(".sv2-root [data-sv2-go]"), function (b) {
-      var on = !!cur && b.getAttribute("data-sv2-go") === cur;
+    if (!ov) return;
+    var cur = !v2isSplit(ov) ? "" : (ov.__paneSel || (v2stack.length > 1 ? v2stack[v2stack.length - 1].getAttribute("data-sv2-page") : ""));
+    [].forEach.call(ov.querySelectorAll(".sv2-root [data-sv2-go],.sv2-root [data-sbr-act]"), function (b) {
+      var on = !!cur && (b.getAttribute("data-sv2-go") || b.getAttribute("data-sbr-act")) === cur;
       b.classList.toggle("sv2-sel", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
@@ -1757,12 +1775,92 @@
     if (on && root) { root.classList.remove("sv2-under"); root.removeAttribute("aria-hidden"); }
     if (on && v2stack.length < 2) v2push(ov, "general", null, true);
     else if (!on && was && root && v2stack.length > 1) { root.classList.add("sv2-under"); root.setAttribute("aria-hidden", "true"); }
+    if (!on && was) paneClear();
+    if (on) paneSync();
     v2markSel(ov);
   }
   function v2onResize() { v2applySplit(document.getElementById("sbrSettings")); }
+
+  /* iPad, owner 2026-12-17 (screenshot with an arrow from every Settings row into the right pane): "all should open
+     by side" / "all should open here itself". In the split view every row opens beside the list, including the rows
+     whose page belongs to another module (Profile, Appearance, Apple Watch, Experimental, AI usage, Invite, About
+     and legal...). Those pages are app-wide sheets and screens, so they are not rebuilt here: the one that opens is
+     placed over the right pane (.sv2-inpane, left edge at --sv2-pane-x) and the list never steps back or dims.
+     A page opened from inside a pane page (Notifications > Choose what you get) keeps a Back button that returns to
+     it; a page opened from the list has none, as on iPadOS, and tapping another row replaces it. Phones and narrow
+     windows keep the slide-in pages. Kill switch: localStorage smd_settings_pane = "0". */
+  var paneHosted = [], paneSub = false, paneWatch = null;
+  function paneOn() {
+    var ov = document.getElementById("sbrSettings");
+    try { return !!ov && v2isSplit(ov) && localStorage.getItem("smd_settings_pane") !== "0"; } catch (e) { return false; }
+  }
+  function paneSync() {
+    var ov = document.getElementById("sbrSettings"), root = ov && ov.querySelector(".sv2-root"), de = document.documentElement;
+    if (!root) return;
+    try {
+      de.style.setProperty("--sv2-pane-x", Math.round(root.getBoundingClientRect().right) + "px");
+      var cs = getComputedStyle(root);
+      de.style.setProperty("--sv2-pane-bg", cs.backgroundColor || "");
+      de.style.setProperty("--sv2-pane-ink", cs.color || "");
+    } catch (e) {}
+  }
+  function paneShown(n) {
+    if (!n || !n.isConnected) return false;
+    if (n.id === "hvSheet") return n.classList.contains("on");
+    return visibleFixed(n);
+  }
+  function paneHost(n, sub) {
+    if (!n || n.id === "hvScrim") return;
+    if (paneHosted.indexOf(n) < 0) paneHosted.push(n);
+    paneSync();
+    n.classList.add("sv2-inpane");
+    if (sub) n.setAttribute("data-sv2-sub", ""); else if (paneHosted.length === 1) n.removeAttribute("data-sv2-sub");
+    document.documentElement.classList.add("sv2-hosting");
+    if (!paneWatch) paneWatch = setInterval(function () {
+      if (!document.getElementById("sbrSettings")) { paneDone(); return; }
+      paneHosted.slice().forEach(function (h) { if (!paneShown(h) && !(h.id === "hvSheet" && h.classList.contains("sbr-pushed"))) paneRelease(h); });
+    }, 300);
+  }
+  function paneRelease(n, onlyIfEmpty) {
+    if (!n && !onlyIfEmpty) return;
+    if (n) {
+      n.classList.remove("sv2-inpane"); n.removeAttribute("data-sv2-sub");
+      var i = paneHosted.indexOf(n); if (i >= 0) paneHosted.splice(i, 1);
+    }
+    if (!paneHosted.length) {
+      document.documentElement.classList.remove("sv2-hosting");
+      if (paneWatch) { clearInterval(paneWatch); paneWatch = null; }
+      var ov = document.getElementById("sbrSettings");
+      if (ov && ov.__paneSel) { ov.__paneSel = ""; v2markSel(ov); }
+    }
+  }
+  function paneCloseEl(n) {
+    try {
+      // The shared sheet fades out in place; unpushSheet takes the pane class off once it has gone.
+      if (n.id === "hvSheet") { var j = paneHosted.indexOf(n); if (j >= 0) paneHosted.splice(j, 1); if (n.classList.contains("on")) popSheet(); if (!paneHosted.length) paneRelease(null, true); return; }
+      else if (n.id === "sbrExperimental") closeExperimentalPage();
+      else if (n.id === "pfSetupRoot" && window.SMD_PROFILE_SETUP && SMD_PROFILE_SETUP.close) SMD_PROFILE_SETUP.close();
+      else {
+        var b = n.querySelector('.smd-modal-close,.smdaw-x,[data-sexp="close"],[aria-label="Close"],[aria-label^="Close "],[aria-label="Back"],[aria-label^="Back "]');
+        if (b) b.click();
+        if (paneShown(n) && !n.classList.contains("smd-modal") && n.parentNode) n.parentNode.removeChild(n);
+      }
+    } catch (e) {}
+    paneRelease(n);
+  }
+  // Another row was chosen, Settings closed or the window got narrow: what the pane shows goes, newest first.
+  function paneClear() { paneHosted.slice().reverse().forEach(paneCloseEl); }
+  function paneDone() {
+    paneHosted = []; paneSub = false;
+    if (paneWatch) { clearInterval(paneWatch); paneWatch = null; }
+    var de = document.documentElement; de.classList.remove("sv2-hosting");
+    de.style.removeProperty("--sv2-pane-x"); de.style.removeProperty("--sv2-pane-bg"); de.style.removeProperty("--sv2-pane-ink");
+    var sc = document.getElementById("hvScrim"); if (sc) sc.classList.remove("sv2-pane-scrim");
+  }
   function v2push(ov, id, opener, quiet) {
     var def = V2PAGES[id] && V2PAGES[id](); if (!def) return null;
     var split = v2isSplit(ov);
+    if (split) { paneClear(); ov.__paneSel = ""; }
     // Split view: the right pane holds one page, so the new one replaces whatever is there.
     if (split) while (v2stack.length > 1) {
       var old = v2stack.pop(), od = old.previousElementSibling;
@@ -1850,6 +1948,8 @@
     settingsOpener = document.activeElement;
     v2stack = [];
     var ov = document.createElement("div"); ov.id = "sbrSettings"; ov.className = "sbr-set-ov sv2";
+    // Owner 2026-12-17: "classic premium and non vibe coded". Calm type, one-colour line icons, hairlines (settings-v2.css).
+    try { if (localStorage.getItem("smd_settings_classic") !== "0") ov.classList.add("sv2-classic"); } catch (e) { ov.classList.add("sv2-classic"); }
     ov.setAttribute("data-settings-ui", "v2"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Settings");
     var root = document.createElement("div"); root.className = "sv2-page sv2-root"; root.setAttribute("data-sv2-page", "root");
     root.innerHTML = v2nav("Settings", true) + '<div class="sv2-body"><div class="sv2-results" hidden aria-live="polite"></div><div class="sv2-groups">' + v2rootHTML() + "</div></div>";
@@ -1870,6 +1970,7 @@
         if (e.target && e.target.type === "search" && e.target.value) return;
         e.preventDefault();
         var cf = ov.querySelector(".sv2-cf"); if (cf) { cf.querySelector(".sv2-cf-cancel").click(); return; }
+        if (paneHosted.length) { var top = paneHosted[paneHosted.length - 1]; paneCloseEl(top); return; }
         if (v2stack.length > 1 && !v2isSplit(ov)) v2pop(); else closeSettingsPage();
       } else if (e.key === "Tab") {
         var scope = ov.querySelector(".sv2-cf") || (v2isSplit(ov) ? ov : v2top()) || ov;
@@ -1903,11 +2004,21 @@
         return;
       }
       var r = t.closest("[data-sbr-act]");
-      if (r) runAct(r.getAttribute("data-sbr-act"));
+      if (r) runAct(r.getAttribute("data-sbr-act"), r);
     }, false);
 
-    function runAct(a) {
+    function runAct(a, row) {
       if (a === "settings") return;
+      if (paneOn()) {
+        // iPad: a row in the list replaces what the pane shows; a row inside a pane page opens on top of it.
+        paneSub = !!(row && !row.closest(".sv2-root"));
+        if (!paneSub) {
+          paneClear();
+          ov.__paneSel = a; v2markSel(ov);
+          // A row that showed a short message instead of a page leaves the pane as it was: so does the marked row.
+          setTimeout(function () { if (ov.isConnected && ov.__paneSel === a && !paneHosted.length) { ov.__paneSel = ""; v2markSel(ov); } }, 1800);
+        }
+      }
       if (a === "experimental") { openExperimentalPage(); return; }
       if (PUSH[a]) { pushFromSettings(a); return; }
       closeSettingsPage();

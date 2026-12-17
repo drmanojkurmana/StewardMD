@@ -103,6 +103,26 @@ would reflow every screen under it.
 
 Checked by `test/run-ipad-shell-ui.mjs` (workflow `ipad-shell-ui.yml`, with before pictures of main).
 
+## iPad: every row opens beside the list; classic look (owner 2026-12-17)
+Owner (iPad screenshot, an arrow from every row into the right pane): "Fix setting page to look classic premium abd
+non vibe coded and all should open by side" / "all should open here itself".
+- Pane hosting (`sidebar-redesign.js` `paneOn/paneHost/paneRelease/paneClear`, after `v2onResize`): in the split view,
+  a row that opens another module's page (Profile, Appearance, Apple Watch, Experimental, AI usage, Invite, About >
+  Privacy...) no longer covers the screen. Whatever `pushFromSettings`/`raiseNew` or `openExperimentalPage` raises gets
+  `.sv2-inpane` and is placed over the right pane (left edge `--sv2-pane-x` = the list's right edge, set on `<html>`);
+  `#hvScrim` gets `.sv2-pane-scrim` (invisible, no taps); `setUnder` never steps Settings back. Opened from the list:
+  no Back, the row is marked (`ov.__paneSel`); another row closes it (`paneCloseEl`: hvSheet via the scrim,
+  Experimental, `SMD_PROFILE_SETUP.close`, else the page's own Close/Back button). Opened from inside a pane page
+  (`data-sv2-sub`): keeps Back, which returns to that page. Escape closes the pane page first. Phones unchanged.
+  Kill switch: `localStorage smd_settings_pane = "0"`.
+- Classic look (`#sbrSettings.sv2-classic`, end of the split section in `settings-v2.css`): Manrope, accent line icons
+  with no coloured tiles (red in the safety group), small uppercase group labels, 12 px cards with a hairline, plain
+  accent Back chevron, outline Beta pill; on iPad no chevrons in the list and a soft accent tint for the open row (was
+  white on solid teal). Kill switch: `localStorage smd_settings_classic = "0"`.
+- "Allowed on this phone" says iPad/tablet on a tablet (`v2dev()`); the ward sync and My Clinic notes say "device".
+- Checked by `test/run-settings-pane-ui.mjs` (workflow `settings-pane-ui.yml`, before pictures of main, small copies
+  printed into the log).
+
 ## Home ignores Display size (owner 2026-11-11)
 Home (`#homeV2`, incl. the StewardMD Pro banner) always draws at the Auto fit size for the device, whatever font size,
 preset or density the user picks; every other screen still follows them. `home.js` `homeFitD()` (called from

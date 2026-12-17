@@ -13234,3 +13234,11 @@ a body-level full-screen layer smaller than the glass, in one shared file instea
   animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
   is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
 Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-17 - iPad Settings: other modules' pages open in the right pane, not rebuilt
+Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
+belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
+page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: Manrope, line icons,
+soft tint for the open row instead of white on solid teal.
+

@@ -194,6 +194,61 @@ html body #sbrSettings.sv2.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-sh
   html body #sbrSettings.sv2 button.sv2-row:not(.sv2-sel):hover,html body #sbrSettings.sv2 .sv2-profile:hover{background:var(--v2-press)}
 }
 
+/* ---------- iPad: every row opens beside the list (sidebar-redesign.js paneHost) ----------
+   Owner 2026-12-17, screenshot with an arrow from every row into the right pane: "all should open by side".
+   Pages that belong to other modules (the shared sheet, Apple Watch, Experimental, About, Profile) are placed over
+   the right pane: left edge at the list's right edge (--sv2-pane-x), full height, square corners, no shadow, no dim.
+   Kill switch: localStorage smd_settings_pane = "0". */
+html body #hvScrim.sv2-pane-scrim{opacity:0!important;background:transparent!important;pointer-events:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #hvSheet#hvSheet.sbr-pushed.sv2-inpane{left:var(--sv2-pane-x,340px)!important;width:auto!important;border-left:0!important;box-shadow:none!important;background:var(--sv2-pane-bg,var(--sbr-push-bg,var(--paper,#f6f7f5)))!important;color:var(--sv2-pane-ink,inherit);opacity:0!important;pointer-events:none;transform:translateX(18px)!important;transition:opacity .2s ease,transform .32s cubic-bezier(.32,.72,0,1)!important}
+html body #hvSheet#hvSheet.sbr-pushed.sv2-inpane.on{opacity:1!important;pointer-events:auto;transform:none!important}
+html body #hvSheet#hvSheet.sbr-pushed.sv2-inpane .hv-sheet-wrap{max-width:720px;margin:0 auto!important;padding-left:28px!important;padding-right:28px!important}
+html body #hvSheet#hvSheet.sbr-pushed.sv2-inpane>.sbr-nav{padding-left:16px;padding-right:16px}
+/* A page opened from the list has no Back, as on iPadOS: another row replaces it. One opened from a pane page keeps Back. */
+html body #hvSheet#hvSheet.sv2-inpane:not([data-sv2-sub]) .sbr-push-back,html body #sbrExperimental.sv2-inpane:not([data-sv2-sub]) [data-sexp="close"]{visibility:hidden;pointer-events:none}
+html body>.sv2-inpane.sv2-inpane:not(#hvSheet):not(#sv2_){position:fixed!important;inset:0 0 0 var(--sv2-pane-x,340px)!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Sheets that sit on a dimmed backdrop become a plain page in the pane. */
+html body>#pfSetupRoot.sv2-inpane{align-items:stretch!important;justify-content:stretch!important;padding:0!important;background:var(--sv2-pane-bg,#f2f2f7)!important}
+html body>#pfSetupRoot.sv2-inpane .pfs-card{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important;padding-left:max(28px,calc((100% - 664px)/2))!important;padding-right:max(28px,calc((100% - 664px)/2))!important}
+html body>.smd-modal.sv2-inpane{align-items:stretch!important;justify-content:stretch!important;padding:0!important;pointer-events:auto!important;background:var(--sv2-pane-bg,#f2f2f7)!important}
+html body>.smd-modal.sv2-inpane .smd-modal-inner{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;animation:none!important}
+
+/* ---------- Classic look (owner 2026-12-17: "classic premium and non vibe coded") ----------
+   The same calm language as the classic sidebar: the app's own typeface, one-colour line icons instead of a
+   rainbow of coloured tiles, small quiet group labels, hairline dividers, a plain Back chevron, and a soft tint
+   (not a solid fill) for the row whose page is open on iPad. Kill switch: localStorage smd_settings_classic = "0". */
+html body #sbrSettings.sv2.sv2-classic{font-family:'Manrope','Atkinson Hyperlegible Next','Inter Variable','Noto Sans Telugu','Noto Sans Devanagari',-apple-system,system-ui,sans-serif;--v2-bg:#f3f4f6;--v2-sep:rgba(20,32,43,.12)}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-classic{--v2-bg:#0b0b0c;--v2-card:#18181a;--v2-sep:rgba(255,255,255,.1)}
+html body #sbrSettings.sv2.sv2-classic .sv2-nav-t{font-weight:700;font-size:17px;letter-spacing:-.01em}
+html body #sbrSettings.sv2.sv2-classic .sbr-round-back{background:transparent;color:var(--v2-acc)}
+html body #sbrSettings.sv2.sv2-classic .sbr-round-back:active{background:var(--v2-press);transform:none}
+html body #sbrSettings.sv2.sv2-classic .sv2-search input{height:38px;line-height:38px;border-radius:10px;font-size:16px}
+html body #sbrSettings.sv2.sv2-classic .sv2-gh{padding:0 16px 8px;font-weight:600;font-size:12px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--v2-sub)}
+html body #sbrSettings.sv2.sv2-classic .sv2-group{margin-bottom:26px}
+html body #sbrSettings.sv2.sv2-classic .sv2-card{border-radius:12px;box-shadow:0 0 0 .5px var(--v2-sep)}
+html body #sbrSettings.sv2.sv2-classic .sv2-row{gap:14px;min-height:50px;padding:10px 16px;font-size:16px}
+html body #sbrSettings.sv2.sv2-classic .sv2-title{font-weight:500;font-size:16px;letter-spacing:-.005em}
+html body #sbrSettings.sv2.sv2-classic .sv2-sub,html body #sbrSettings.sv2.sv2-classic .sv2-foot{font-size:13px}
+html body #sbrSettings.sv2.sv2-classic .sv2-val{font-weight:500;font-size:15px}
+html body #sbrSettings.sv2.sv2-classic .sv2-tile{flex:0 0 24px;width:24px;height:24px;border-radius:0;background:none!important}
+html body #sbrSettings.sv2.sv2-classic .sv2-tile .sbr-ic{width:22px;height:22px;color:var(--v2-acc);stroke:var(--v2-acc)}
+html body #sbrSettings.sv2.sv2-classic .sv2-risk .sv2-tile .sbr-ic{color:var(--v2-risk);stroke:var(--v2-risk)}
+html body #sbrSettings.sv2.sv2-classic .sv2-card>.sv2-row+.sv2-row::before{left:54px}
+html body #sbrSettings.sv2.sv2-classic .sv2-card .sbr-tg-t{font-weight:500;font-size:16px}
+html body #sbrSettings.sv2.sv2-classic .sv2-avatar{flex-basis:52px;width:52px;height:52px;font-weight:700;font-size:20px}
+html body #sbrSettings.sv2.sv2-classic .sv2-pname{font-weight:700;font-size:18px}
+html body #sbrSettings.sv2.sv2-classic .sv2-badge,html body #sbrSettings.sv2.sv2-classic .sv2-badge.beta{padding:3px 8px;font-weight:600;font-size:11.5px;background:transparent;color:var(--v2-sub);box-shadow:inset 0 0 0 1px var(--v2-sep)}
+html body #sbrSettings.sv2.sv2-classic .sv2-risk .sv2-card{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--v2-risk) 40%,transparent)}
+/* iPad list: no chevrons (the open page is beside it), a soft accent tint for the open row. */
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-chev{display:none}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel:active,html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-profile.sv2-sel{background:color-mix(in srgb,var(--v2-acc) 13%,var(--v2-card))}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-sel .sv2-title,html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-sel .sv2-pname{color:var(--v2-acc);font-weight:600}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel :is(.sv2-val,.sv2-sub){color:var(--v2-sub)}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#c2410c;font-weight:500}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-val.warn{color:#fb923c}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-shadow:none}
+html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel::before,html body #sbrSettings.sv2.sv2-classic.sv2-split .sv2-root .sv2-row.sv2-sel+.sv2-row::before{display:block}
+
 /* ================= Sidebar drawer: solid, never see-through =================
    The drawer was frosted glass in every app look, so the home screen showed through it as mint
    blotches. Solid colours now, beating appearance.css (#sbDrawer:not(#_)) and the older drawer rules. */
