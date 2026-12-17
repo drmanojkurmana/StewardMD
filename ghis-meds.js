@@ -259,7 +259,7 @@
     noPatient: "Select a Ward Sync patient first.",
     empty: "No medication history available for this patient.",
     failed: "Could not fetch medication history. Try again or add medicines manually.",
-    expired: "GHIS session expired — reconnect Ward Sync."
+    expired: "GHIS session expired: reconnect Ward Sync."
   };
   function errMessage(code) {
     if (code === "session_expired") return MSG.expired;
@@ -371,7 +371,7 @@
         top.appendChild(cb);
       }
       var tw = el("div", { cls: "gi-titlewrap" });
-      tw.appendChild(el("div", { cls: "gi-mapped", text: c.generic || "Not mapped — review" }));
+      tw.appendChild(el("div", { cls: "gi-mapped", text: c.generic || "Not mapped: review" }));
       // Original GHIS drug text (verbatim) — never the product code.
       tw.appendChild(el("div", { cls: "gi-orig", text: c.originalText || c.ingredientText || "" }));
       top.appendChild(tw);
@@ -388,8 +388,8 @@
       var dup = (_draft.dupInfo || []).find(function (d) { return d.candidate === c; });
       if (dup) {
         var dupText = dup.kind === "different-dose"
-          ? "Already in list at a different dose — choose merge, keep both, or replace."
-          : "Already in your list — choose merge, keep both, or replace.";
+          ? "Already in list at a different dose: choose merge, keep both, or replace."
+          : "Already in your list: choose merge, keep both, or replace.";
         card.appendChild(el("div", { cls: "gi-dup", text: dupText }));
         var mrow = el("div", { cls: "gi-merge-row" });
         ["Merge", "Keep both", "Replace"].forEach(function (lbl, i) {

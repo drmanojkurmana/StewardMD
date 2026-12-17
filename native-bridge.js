@@ -106,7 +106,7 @@
   }
   // Wrap an HTML fragment into a standalone, print/PDF-friendly light-theme document.
   function buildHtmlDoc(fragment, title) {
-    var t = String(title || "StewardMD — Clinical decision");
+    var t = String(title || "StewardMD: Clinical decision");
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + t.replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }) + '</title>' +

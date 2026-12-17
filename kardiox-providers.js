@@ -331,7 +331,7 @@
       // true 12x1 can be slow; a stall must surface as a typed error, not a frozen "100%" screen).
       function withTimeout(p, ms) {
         return new Promise(function (resolve, reject) {
-          var done = false, t = setTimeout(function () { if (!done) { var e = new Error("On-device analysis timed out — the model may be too slow on this device."); e.code = "ondevice_timeout"; e.stage = "analysis"; reject(e); } }, ms);
+          var done = false, t = setTimeout(function () { if (!done) { var e = new Error("On-device analysis timed out: the model may be too slow on this device."); e.code = "ondevice_timeout"; e.stage = "analysis"; reject(e); } }, ms);
           Promise.resolve(p).then(function (v) { done = true; clearTimeout(t); resolve(v); }, function (er) { done = true; clearTimeout(t); reject(er); });
         });
       }

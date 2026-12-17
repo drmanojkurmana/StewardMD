@@ -240,7 +240,8 @@
     return String(s == null ? "" : s)
       .replace(/\*\*\*([^*]+?)\*\*\*/g, "$1")
       .replace(/\*\*([^*]+?)\*\*/g, "$1")
-      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1");
+      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1")
+      .replace(/\*\*/g, "");
   }
 
   function pdfEsc(s) {
@@ -270,7 +271,7 @@
     var m;
     while ((m = re.exec(s)) !== null) {
       if (m.index > last) {
-        out.push({ text: s.slice(last, m.index), bold: false, italic: false });
+        out.push({ text: s.slice(last, m.index).replace(/\*\*/g, ""), bold: false, italic: false });
       }
       if (m[1]) out.push({ text: m[1], bold: true, italic: true });
       else if (m[2]) out.push({ text: m[2], bold: true, italic: false });
@@ -278,7 +279,7 @@
       last = re.lastIndex;
     }
     if (last < s.length) {
-      out.push({ text: s.slice(last), bold: false, italic: false });
+      out.push({ text: s.slice(last).replace(/\*\*/g, ""), bold: false, italic: false });
     }
     if (!out.length) out.push({ text: "", bold: false, italic: false });
     return out;
@@ -497,6 +498,7 @@
     var pages = [];
     var pageImgRefs = [];
     var pageMeta = [];
+    var secPageTrack = [];
     var curOps = [];
     var curImgs = {};
     var curPageMeta = { isCover: false, isFrontMatter: false, drawDoubleBorder: !!acStyle.doubleBorder, drawBorder: !!acStyle.pageBorder };
@@ -630,6 +632,10 @@
         var fI = fontId(false, true, true);
         var fR = fontId(false, false, true);
         var cy = 748;
+        if (cp.previewBannerText) {
+          cy = drawCenteredLines(String(cp.previewBannerText), cy, 8.5, fB, covW, 11.5, 0.72, 0.11, 0.11, true);
+          cy -= 6;
+        }
         var quotedTitle = "\"" + String(cp.title || titleText).replace(/^"+|"+$/g, "").toUpperCase() + "\"";
         cy = drawCenteredLines(quotedTitle, cy, 13.5, fB, covW, 18.5, 0.05, 0.05, 0.05, true);
         cy -= 8;
@@ -719,6 +725,14 @@
         drawRect(0, 826, pageW, 16, "0.118 0.251 0.686", null);
         drawRect(0, 822, pageW, 4, "0.016 0.357 0.263", null);
         y = 776;
+        if (cp.previewBannerText) {
+          var banLines = wrapLines(String(cp.previewBannerText), contentW, 9, true);
+          for (var bli = 0; bli < banLines.length; bli++) {
+            drawText(marginL, y, banLines[bli], fontId(true, false), 9, 0.72, 0.11, 0.11);
+            y -= 13;
+          }
+          y -= 6;
+        }
         if (cp.category) {
           drawText(marginL, y, String(cp.category).toUpperCase(), fontId(true, false), 9.5, 0.118, 0.251, 0.686);
           y -= 20;
@@ -1175,6 +1189,9 @@
         curPageMeta.isFrontMatter = secFm;
       }
       if (sec.heading) addHeading(sec.heading, null, secIsSub, useTimes && secFm);
+      if (sec.heading && !secIsSub) {
+        secPageTrack.push({ heading: String(sec.heading), isFrontMatter: secFm, pageIndex: pages.length });
+      }
       if (sec.text) addParagraph(sec.text);
       if (sec.table) addTable(sec.table);
     }
@@ -1207,7 +1224,11 @@
     }
 
     if (Array.isArray(extras.references) && extras.references.length) {
+      if (acStyle.sectionPageBreak && curOps.length && y < topY - 4) {
+        newPage({ isCover: false, isFrontMatter: false });
+      }
       addHeading("References");
+      secPageTrack.push({ heading: "References", isFrontMatter: false, pageIndex: pages.length });
       var refIndent = 24;
       for (var ri = 0; ri < extras.references.length; ri++) {
         var refBody = String(extras.references[ri] || "").replace(/^\s*\d+\.\s*/, "").trim();
@@ -1332,6 +1353,7 @@
     var useRomanFm = !!acStyle.romanFrontMatter;
     var frontMatterOrd = 0;
     var bodyOrd = 0;
+    var pageLabels = [];
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
       var pOps = pages[pIdx];
       var pm = pageMeta[pIdx] || {};
@@ -1380,9 +1402,59 @@
       } else {
         ftr = "Page " + (pIdx + 1) + " of " + totalPages;
       }
+      pageLabels[pIdx] = ftr || String(pIdx + 1);
       if (ftr) {
         var ftrW = estWidthPt(ftr, 8.5, false);
         drawFooterText(pOps, pageW - (pm.isCover ? 36 : marginR) - ftrW, fyBase, ftr, 8.5, false, 0.25, 0.30, 0.38);
+      }
+    }
+
+    if (!extras._tocPass && acStyle.romanFrontMatter && secPageTrack.length) {
+      var tocIdx = -1;
+      for (var tsi = 0; tsi < secs.length; tsi++) {
+        if (secs[tsi] && String(secs[tsi].heading || "").trim() === "Table of Contents") {
+          tocIdx = tsi;
+          break;
+        }
+      }
+      if (tocIdx >= 0) {
+        var dynTocRows = [
+          "| S.No. | Chapter / Particular | Page No. |",
+          "|---|---|---|"
+        ];
+        var fmRomanIdx = 0;
+        var bodyArabicIdx = 0;
+        var fmNumSyms = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+        for (var pti = 0; pti < secPageTrack.length; pti++) {
+          var pt = secPageTrack[pti];
+          if (!pt || !pt.heading) continue;
+          var lblPg = pageLabels[pt.pageIndex] || String(pt.pageIndex + 1);
+          var snoCell = "";
+          if (pt.isFrontMatter) {
+            snoCell = fmNumSyms[fmRomanIdx] || String(fmRomanIdx + 1);
+            fmRomanIdx++;
+          } else {
+            bodyArabicIdx++;
+            snoCell = String(bodyArabicIdx);
+          }
+          var titleClean = String(pt.heading).replace(/\|/g, "/").trim();
+          if (titleClean.length > 68) titleClean = titleClean.slice(0, 65) + "...";
+          dynTocRows.push("| " + snoCell + " | " + titleClean + " | " + lblPg + " |");
+        }
+        var nextSecs = secs.slice();
+        nextSecs[tocIdx] = {
+          id: secs[tocIdx].id,
+          heading: secs[tocIdx].heading,
+          isFrontMatter: !!secs[tocIdx].isFrontMatter,
+          pageBreakBefore: !!secs[tocIdx].pageBreakBefore,
+          text: dynTocRows.join("\n")
+        };
+        var nextExtras = {};
+        for (var ek in extras) {
+          if (Object.prototype.hasOwnProperty.call(extras, ek)) nextExtras[ek] = extras[ek];
+        }
+        nextExtras._tocPass = true;
+        return buildPdfBytes(title, nextSecs, nextExtras);
       }
     }
 

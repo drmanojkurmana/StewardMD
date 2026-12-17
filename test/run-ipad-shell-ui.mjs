@@ -13,7 +13,7 @@
  *   - the sidebar is a floating rounded panel, opaque, wider than on the phone, with 52 px rows
  * Phone, light and dark (nothing changes there):
  *   - the "..." menu still names Dark mode and Notifications
- *   - Settings drills down with a back button; the sidebar is the plain 286 px drawer
+ *   - Settings drills down with a back button; the sidebar is the plain edge drawer (320 px at most, see run-sidebar-classic-ui.mjs)
  *
  * Usage:
  *   node test/run-ipad-shell-ui.mjs
@@ -348,7 +348,7 @@ try {
       await sleep(600);
       if (!BEFORE) {
         const d = await ev(DRAWER);
-        ok(d.l === 0 && d.t === 0 && d.radius === '0px' && d.w <= 300, `${tag}: sidebar is the plain phone drawer (${JSON.stringify(d)})`);
+        ok(d.l === 0 && d.t === 0 && d.radius === '0px' && d.w <= 320, `${tag}: sidebar is the plain phone drawer (${JSON.stringify(d)})`);
       }
       await shot(`${tag}-sidebar`);
       await ev(`(SB.close(), 1)`);

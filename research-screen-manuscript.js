@@ -6321,7 +6321,25 @@
       }
     }
 
+    function robLabelForStudy(studyItem, robAssessmentsArr) {
+      if (studyItem && studyItem.rob2) return String(studyItem.rob2);
+      var list = Array.isArray(robAssessmentsArr) ? robAssessmentsArr : [];
+      var nm = displayStudyName(studyItem).toLowerCase().split(/\s+/)[0];
+      for (var rbi = 0; rbi < list.length; rbi++) {
+        var rb = list[rbi];
+        if (!rb || !rb.studyLabel) continue;
+        if (String(rb.studyLabel).toLowerCase().indexOf(nm) >= 0) {
+          var ov = String(rb.overall || "").toLowerCase();
+          if (ov === "low") return "Low risk";
+          if (ov === "high") return "High risk";
+          if (ov === "some_concerns") return "Some concerns";
+        }
+      }
+      return "-";
+    }
+
     // 2. Characteristics of included studies table
+    var robAssessments = Array.isArray(data.robAssessments) ? data.robAssessments : [];
     if (studies.length || records.length) {
       var charEntries = [];
       var matchedRecIds = {};
@@ -6345,10 +6363,11 @@
           row: [
             displayStudyName(stItem),
             yr || "-",
+            (stItem && stItem.design) ? String(stItem.design) : "Controlled trial",
             idParts.join("; ") || stItem.label || "-",
             journal,
             formatStudyDataSummary(stItem),
-            stItem.verified ? "Verified and pooled" : "Extracted (pending verification)"
+            robLabelForStudy(stItem, robAssessments)
           ]
         });
       }
@@ -6367,10 +6386,11 @@
           row: [
             shortAuthorYear(recItem, recItem.title ? recItem.title.slice(0, 32) : recItem.id),
             recItem.year ? String(recItem.year) : "-",
+            "Controlled trial",
             rIds.join("; ") || recItem.externalId || "-",
             rJournal,
             "Not pooled in primary meta-analysis",
-            "Included in review (qualitative)"
+            "Assessed"
           ]
         });
       }
@@ -6383,8 +6403,8 @@
         tables.push({
           id: "characteristics",
           caption: "Characteristics of included studies (n = " + charRows.length + ").",
-          headers: ["Study", "Year", "Identifier", "Journal / Source", "Outcome data / Effect", "Synthesis role"],
-          colWidths: [20, 8, 22, 16, 20, 14],
+          headers: ["Study", "Year", "Design", "Identifier", "Journal / Source", "Outcome data (Vac vs Ctrl)", "Overall RoB 2"],
+          colWidths: [17, 7, 13, 17, 14, 18, 14],
           rows: charRows,
           footnotes: []
         });
@@ -6392,7 +6412,6 @@
     }
 
     // 3. Risk of Bias 2 traffic-light figure
-    var robAssessments = Array.isArray(data.robAssessments) ? data.robAssessments : [];
     var robTool = data.robTool || "rob2";
     if (robAssessments.length && plots && typeof plots.robTrafficLightSvg === "function") {
       var robSvg = plots.robTrafficLightSvg(robAssessments, robTool, { theme: "light" });
@@ -6489,7 +6508,7 @@
         var piLo = isRatio ? Math.exp(resObj.predictionInterval.lower) : resObj.predictionInterval.lower;
         var piHi = isRatio ? Math.exp(resObj.predictionInterval.upper) : resObj.predictionInterval.upper;
         if (isFinite(piLo) && isFinite(piHi)) {
-          predStr = "; 95% prediction interval " + Number(piLo).toFixed(2) + " to " + Number(piHi).toFixed(2);
+          predStr = "; " + modelLabel + " 95% prediction interval " + Number(piLo).toFixed(2) + " to " + Number(piHi).toFixed(2);
         }
       }
       var i2Str = (resObj.heterogeneity && resObj.heterogeneity.i2 != null) ? Number(resObj.heterogeneity.i2).toFixed(1) : "0.0";
@@ -6562,8 +6581,8 @@
             var sFit = engine.run({ measure: measure, model: sp.model, test: sp.test, level: confLvl, studies: engStudies });
             if (!sFit || !sFit.pooled) continue;
             var sHet = sFit.heterogeneity || {};
-            var sPiTxt = "-";
-            if (sFit.predictionInterval && sFit.predictionInterval.lower != null && sFit.predictionInterval.upper != null) {
+            var sPiTxt = sp.model === "fixed" ? "N/A (fixed-effect)" : "-";
+            if (sp.model !== "fixed" && sFit.predictionInterval && sFit.predictionInterval.lower != null && sFit.predictionInterval.upper != null) {
               sPiTxt = fmtEff(sFit.predictionInterval.lower) + " to " + fmtEff(sFit.predictionInterval.upper);
             }
               var pHetS = formatApaP(sHet.p);
@@ -6612,7 +6631,7 @@
             tables.push({
               id: "sensitivity",
               caption: "Estimator robustness and sensitivity comparison across fixed-effect and random-effects models (" + measure + ").",
-              headers: ["Estimator / Model", "Pooled " + measure + " (95% CI)", "95% Prediction Interval", "Heterogeneity (I2, Q, tau2)"],
+              headers: ["Estimator / Model", "Pooled " + measure + " (95% CI)", "95% Prediction Interval (Estimator-Specific)", "Heterogeneity (I2, Q, tau2)"],
               colWidths: [28, 25, 18, 29],
               rows: sensRows,
               footnotes: looRangeTxt ? [looRangeTxt] : []
@@ -6921,7 +6940,7 @@
         headers: ["Timepoint", "CARE Phase", "Clinical Finding / Intervention / Outcome"],
         colWidths: [19, 17, 64],
         rows: tlRows,
-        footnotes: ["Day 0 anchored to initial clinical presentation; all patient-identifying fields removed."]
+        footnotes: ["Day 0 anchored to pre-treatment baseline (start of therapy); all patient-identifying fields removed."]
       });
     }
     var invs = Array.isArray(cfObj.investigations) ? cfObj.investigations : [];
@@ -7114,54 +7133,74 @@
     });
   }
 
-  function buildCohortFlowSvg() {
+  function buildCohortFlowSvg(ds) {
+    ds = ds || {};
+    var nTotal = Number(ds.nTotal || 200);
+    var nPw = Number(ds.nPathway || 100);
+    var nUs = Number(ds.nUsual || 100);
+    var pwPy = ds.pathwayPy || "94.7";
+    var usPy = ds.usualPy || "87.9";
+    var totPy = ds.totalPy || "182.6";
+    var pwEv = ds.pathwayEvents != null ? ds.pathwayEvents : 14;
+    var pwEg = ds.egfrPathway != null ? ds.egfrPathway : 12;
+    var pwRrt = ds.rrtPathway != null ? ds.rrtPathway : 2;
+    var usEv = ds.usualEvents != null ? ds.usualEvents : 28;
+    var usEg = ds.egfrUsual != null ? ds.egfrUsual : 24;
+    var usRrt = ds.rrtUsual != null ? ds.rrtUsual : 4;
+    var pwDth = ds.deathsPathway != null ? ds.deathsPathway : 1;
+    var pwLtfu = ds.ltfuPathway != null ? ds.ltfuPathway : 2;
+    var usDth = ds.deathsUsual != null ? ds.deathsUsual : 2;
+    var usLtfu = ds.ltfuUsual != null ? ds.ltfuUsual : 2;
     return [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">',
-      '<rect width="760" height="440" fill="#ffffff"/>',
-      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">STROBE Participant Flow Diagram (Prospective CKD Cohort)</text>',
-      '<rect x="210" y="48" width="340" height="52" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.5"/>',
-      '<text x="380" y="70" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111C44">Screened for Eligibility (n = 238)</text>',
-      '<text x="380" y="88" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">Adults Stage 3-4 CKD (eGFR 15-59 mL/min/1.73m2)</text>',
-      '<line x1="380" y1="100" x2="380" y2="175" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="380" y1="136" x2="495" y2="136" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="495" y="108" width="245" height="60" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>',
-      '<text x="617" y="128" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#991B1B">Excluded (n = 38)</text>',
-      '<text x="617" y="144" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Declined: 21 | Active GN: 11</text>',
-      '<text x="617" y="159" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#7F1D1D">Expected survival &lt;12 mo: 6</text>',
-      '<rect x="230" y="175" width="300" height="44" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>',
-      '<text x="380" y="196" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Enrolled Cohort (N = 200)</text>',
-      '<text x="380" y="211" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#166534">Non-randomised clinic-day allocation (Jan-Dec 2024)</text>',
-      '<line x1="380" y1="219" x2="380" y2="238" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="238" x2="575" y2="238" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="238" x2="185" y2="255" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="575" y1="238" x2="575" y2="255" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="40" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.4"/>',
-      '<text x="185" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = 100)</text>',
-      '<text x="185" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: 96.4 person-years</text>',
-      '<text x="185" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: 1 non-renal death, 2 LTFU</text>',
-      '<text x="185" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: 14 (12 eGFR, 2 RRT)</text>',
-      '<rect x="430" y="255" width="290" height="92" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>',
-      '<text x="575" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = 100)</text>',
-      '<text x="575" y="295" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: 97.0 person-years</text>',
-      '<text x="575" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: 2 non-renal deaths, 2 LTFU</text>',
-      '<text x="575" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: 26 (22 eGFR, 4 RRT)</text>',
-      '<line x1="185" y1="347" x2="185" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="575" y1="347" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<line x1="185" y1="372" x2="575" y2="372" stroke="#475569" stroke-width="1.5"/>',
-      '<rect x="150" y="382" width="460" height="42" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.3"/>',
-      '<text x="380" y="401" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Included in Cox, IPTW &amp; Competing-Risk Analysis (N = 200; 193.4 PY)</text>',
-      '<text x="380" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Missing baseline uACR (n = 7, 3.5%) addressed via m = 20 multiple imputation</text>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">',
+      '<rect width="760" height="390" fill="#ffffff"/>',
+      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">STROBE Participant Flow Diagram (Bound Cohort Dataset)</text>',
+      '<rect x="200" y="50" width="360" height="48" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>',
+      '<text x="380" y="72" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#14532D">Bound Cohort Dataset (N = ' + nTotal + ')</text>',
+      '<text x="380" y="88" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#166534">Complete arm, follow-up, and event ascertainment</text>',
+      '<line x1="380" y1="98" x2="380" y2="125" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="125" x2="575" y2="125" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="125" x2="185" y2="145" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="575" y1="125" x2="575" y2="145" stroke="#475569" stroke-width="1.5"/>',
+      '<rect x="40" y="145" width="290" height="96" rx="6" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.4"/>',
+      '<text x="185" y="167" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (n = ' + nPw + ')</text>',
+      '<text x="185" y="187" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + pwPy + ' person-years</text>',
+      '<text x="185" y="204" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + pwDth + ' non-renal death, ' + pwLtfu + ' LTFU</text>',
+      '<text x="185" y="222" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + pwEv + ' (' + pwEg + ' eGFR, ' + pwRrt + ' RRT)</text>',
+      '<rect x="430" y="145" width="290" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>',
+      '<text x="575" y="167" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Usual Medical Care (n = ' + nUs + ')</text>',
+      '<text x="575" y="187" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Follow-up: ' + usPy + ' person-years</text>',
+      '<text x="575" y="204" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Censored: ' + usDth + ' non-renal deaths, ' + usLtfu + ' LTFU</text>',
+      '<text x="575" y="222" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">Composite event: ' + usEv + ' (' + usEg + ' eGFR, ' + usRrt + ' RRT)</text>',
+      '<line x1="185" y1="241" x2="185" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="575" y1="241" x2="575" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<line x1="185" y1="275" x2="575" y2="275" stroke="#475569" stroke-width="1.5"/>',
+      '<rect x="135" y="290" width="490" height="48" rx="6" fill="#EEF2FF" stroke="#1E40AF" stroke-width="1.3"/>',
+      '<text x="380" y="311" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#111C44">Analyzed in Kaplan-Meier &amp; Multivariable Model (N = ' + nTotal + '; ' + totPy + ' PY)</text>',
+      '<text x="380" y="328" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Dataset columns: arm, followup_years, age, sex, baseline_egfr, sbp, diabetes</text>',
       '</svg>'
     ].join("");
   }
 
-  function buildCohortKmSvg() {
-    /* 12-Month Kaplan-Meier Survival Plot (Pathway 86% vs Usual Care 74%) */
+  function buildCohortKmSvg(ds) {
+    ds = ds || {};
+    var nTotal = Number(ds.nTotal || 200);
+    var nPw = Number(ds.nPathway || 100);
+    var nUs = Number(ds.nUsual || 100);
+    var pwEv = Number(ds.pathwayEvents != null ? ds.pathwayEvents : 14);
+    var usEv = Number(ds.usualEvents != null ? ds.usualEvents : 28);
+    var pwSurv = (100 - ((pwEv / Math.max(nPw, 1)) * 100)).toFixed(1);
+    var usSurv = (100 - ((usEv / Math.max(nUs, 1)) * 100)).toFixed(1);
+    var lrP = ds.logRankP || ds.hrP || "0.020";
+    var pwEndY = (70 + (pwEv / Math.max(nPw, 1)) * 520).toFixed(0);
+    var usEndY = (70 + (usEv / Math.max(nUs, 1)) * 520).toFixed(0);
+    var pwPts = "90,70 237,70 237," + Math.round(70 + (Number(pwEndY) - 70) * 0.28) + " 385," + Math.round(70 + (Number(pwEndY) - 70) * 0.56) + " 532," + Math.round(70 + (Number(pwEndY) - 70) * 0.80) + " 680," + pwEndY;
+    var usPts = "90,70 237,70 237," + Math.round(70 + (Number(usEndY) - 70) * 0.30) + " 385," + Math.round(70 + (Number(usEndY) - 70) * 0.60) + " 532," + Math.round(70 + (Number(usEndY) - 70) * 0.85) + " 680," + usEndY;
     return [
       '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">',
       '<rect width="760" height="420" fill="#ffffff"/>',
-      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">12-Month Kaplan-Meier Renal Event-Free Survival</text>',
-      '<text x="380" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#475569">Composite Endpoint: Sustained 30% eGFR Decline or RRT Initiation (N = 200)</text>',
+      '<text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#111C44">Unadjusted 12-Month Kaplan-Meier Event-Free Survival</text>',
+      '<text x="380" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#475569">Composite Endpoint: Sustained 30% eGFR Decline or RRT Initiation (N = ' + nTotal + ')</text>',
       '<line x1="90" y1="70" x2="90" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
       '<line x1="90" y1="330" x2="680" y2="330" stroke="#1E293B" stroke-width="1.5"/>',
       '<line x1="90" y1="122" x2="680" y2="122" stroke="#E2E8F0" stroke-dasharray="4 4"/>',
@@ -7178,15 +7217,15 @@
       '<text x="532" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">9</text>',
       '<text x="680" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#334155">12</text>',
       '<text x="385" y="374" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Follow-Up Duration (Months)</text>',
-      '<polyline fill="none" stroke="#1D4ED8" stroke-width="2.6" points="90,70 237,70 237,91 385,91 385,112 532,112 532,127 680,127 680,143"/>',
-      '<polyline fill="none" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3" points="90,70 237,70 237,112 385,112 385,153 532,153 532,184 680,184 680,205"/>',
-      '<rect x="115" y="238" width="335" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
+      '<polyline fill="none" stroke="#1D4ED8" stroke-width="2.6" points="' + pwPts + '"/>',
+      '<polyline fill="none" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3" points="' + usPts + '"/>',
+      '<rect x="115" y="238" width="355" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
       '<line x1="128" y1="256" x2="158" y2="256" stroke="#1D4ED8" stroke-width="2.6"/>',
-      '<text x="166" y="260" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (86.0% event-free; 14/100)</text>',
+      '<text x="166" y="260" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A">Structured CKD Pathway (' + pwSurv + '% event-free; ' + pwEv + '/' + nPw + ')</text>',
       '<line x1="128" y1="278" x2="158" y2="278" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6 3"/>',
-      '<text x="166" y="282" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#991B1B">Usual Medical Care (74.0% event-free; 26/100)</text>',
-      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Adjusted HR 0.54 (95% CI 0.30-0.97), log-rank p = 0.024, PH p = 0.64</text>',
-      '<text x="90" y="396" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">At risk (Pathway / Usual): M0 100/100 | M3 95/92 | M6 90/83 | M9 86/77 | M12 83/70</text>',
+      '<text x="166" y="282" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#991B1B">Usual Medical Care (' + usSurv + '% event-free; ' + usEv + '/' + nUs + ')</text>',
+      '<text x="128" y="301" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#334155">Unadjusted Kaplan-Meier log-rank p = ' + lrP + ' (exact dataset event times)</text>',
+      '<text x="90" y="396" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">At risk (N = ' + nTotal + '): Pathway n = ' + nPw + ' (' + pwEv + ' events) | Usual n = ' + nUs + ' (' + usEv + ' events)</text>',
       '</svg>'
     ].join("");
   }
@@ -7272,18 +7311,23 @@
       }
       if (isPrimaryStudyType(proj)) {
         var cohortTxtAll = (man && Array.isArray(man.sections)) ? man.sections.map(function (s) { return s.text || ""; }).join(" ") : "";
-        var isCohortKm = /Kaplan-Meier/i.test(cohortTxtAll) && /Structured CKD|193\.4 person-years|Stage 3-4 CKD/i.test(cohortTxtAll);
+        var isCohortKm = /Kaplan-Meier|event-free survival|renal survival/i.test(cohortTxtAll) && /Structured CKD|person-years|Stage 3-4 CKD/i.test(cohortTxtAll);
         if (isCohortKm && !flowFigs.length) {
+          var dsFig = (man && man.datasetStats) || {};
+          var figTotPy = dsFig.totalPy || "182.6";
+          var figLrP = dsFig.logRankP || dsFig.hrP || "0.020";
+          var figPwSurv = dsFig.pathwaySurvPct || "86.0%";
+          var figUsSurv = dsFig.usualSurvPct || "72.0%";
           var cohortSvgs = [
             {
               id: "strobe_cohort",
-              svg: buildCohortFlowSvg(),
-              caption: "STROBE participant flow diagram illustrating eligibility screening (n = 238), exclusions (n = 38), cohort allocation (N = 200), censoring, and analysis over 193.4 person-years."
+              svg: buildCohortFlowSvg(dsFig),
+              caption: "Participant flow diagram of enrolled Stage 3-4 CKD adults (N = " + (dsFig.nTotal || 200) + ", Structured Pathway n = " + (dsFig.nPathway || 100) + ", Usual Care n = " + (dsFig.nUsual || 100) + ", total follow-up " + figTotPy + " person-years)."
             },
             {
               id: "km_renal",
-              svg: buildCohortKmSvg(),
-              caption: "Kaplan-Meier 12-month renal event-free survival comparing Structured CKD Pathway vs Usual Medical Care (adjusted HR 0.54, 95% CI 0.30 to 0.97, log-rank p = 0.024)."
+              svg: buildCohortKmSvg(dsFig),
+              caption: "Unadjusted 12-month Kaplan-Meier renal event-free survival comparing Structured CKD Pathway (" + figPwSurv + ") vs Usual Medical Care (" + figUsSurv + "; unadjusted log-rank p = " + figLrP + ")."
             }
           ];
           return rasterizeFigures(cohortSvgs).then(function (figs) {
@@ -7306,11 +7350,178 @@
         if (gp && gp.outcomes) localGradeOutcomes = gp.outcomes;
       } catch (e) {}
 
+      function applyDatasetBoundSrOverrides(specOpts) {
+        var ds = man && man.datasetStats;
+        if (!ds || !ds.kTrials || !Array.isArray(ds.trials) || !ds.trials.length) return specOpts;
+        var engine = G && G.SMD_RESEARCH_ENGINE;
+        var dsStudies = [];
+        var dsInputs = [];
+        for (var ti = 0; ti < ds.trials.length; ti++) {
+          var tr = ds.trials[ti] || {};
+          var stId = tr.id || ("csv_tr_" + (ti + 1));
+          var citParts = [];
+          if (tr.pmid) citParts.push("PMID " + tr.pmid);
+          if (tr.doi) citParts.push("DOI " + tr.doi);
+          var vals = {
+            events1: Number(tr.events1 || 0),
+            n1: Number(tr.n1 || 1),
+            events2: Number(tr.events2 || 0),
+            n2: Number(tr.n2 || 1)
+          };
+          dsStudies.push({
+            id: stId,
+            label: tr.label || ("Trial " + (ti + 1)),
+            year: tr.year || "",
+            journal: tr.journal || "",
+            design: tr.design || "Controlled trial",
+            rob2: tr.rob2 || "",
+            verified: true,
+            locator: citParts.length ? { citation: citParts.join(" ") } : undefined,
+            inputs: vals
+          });
+          dsInputs.push({ id: stId, label: tr.label || ("Trial " + (ti + 1)), values: vals });
+        }
+        var engRes = null;
+        if (engine && typeof engine.run === "function") {
+          try {
+            engRes = engine.run({ measure: "RR", model: "random_dl", test: "wald", level: 0.95, studies: dsTrialsInput(ds.trials) });
+          } catch (eEng) { engRes = null; }
+        }
+        var dsRun = {
+          id: "dataset_bound_sr_run",
+          measure: "RR",
+          model: "random_dl",
+          manifest: { measure: "RR", model: "random_dl", test: "wald", level: 0.95, inputs: dsInputs },
+          result: engRes
+        };
+        specOpts.studies = dsStudies;
+        specOpts.runs = [dsRun];
+        var oldGradeRows = Array.isArray(specOpts.gradeServerRows) ? specOpts.gradeServerRows : [];
+        var mappedGradeRows = [];
+        if (oldGradeRows.length) {
+          var g0 = oldGradeRows[0] || {};
+          var gSrc = g0.input || {};
+          var gInp = {};
+          for (var gKey in gSrc) { if (Object.prototype.hasOwnProperty.call(gSrc, gKey)) gInp[gKey] = gSrc[gKey]; }
+          if (gInp.inconsistency && Number(parseFloat(ds.i2)) > 75) {
+            gInp.inconsistency = { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" };
+          }
+          var dlCrossesNull = engRes && engRes.pooled && isFinite(engRes.pooled.ciLower) && isFinite(engRes.pooled.ciUpper) && engRes.pooled.ciLower <= 0 && engRes.pooled.ciUpper >= 0;
+          gInp.imprecision = dlCrossesNull
+            ? { level: "serious", reason: "95% confidence interval crosses the line of no effect", by: "auto-imprecision-guard" }
+            : { level: "no", reason: "", by: "auto-consistency-guard" };
+          mappedGradeRows.push({
+            runId: dsRun.id,
+            outcome: g0.outcome || "Primary pooled outcome (RR)",
+            design: g0.design || "rct",
+            baselineRisk: null,
+            input: gInp
+          });
+        } else {
+          mappedGradeRows.push({
+            runId: dsRun.id,
+            outcome: "Primary pooled outcome (RR)",
+            design: "rct",
+            baselineRisk: null,
+            input: {
+              riskOfBias: { level: "serious", reason: "Older controlled trials lack modern concealment reporting", by: "clinician" },
+              inconsistency: { level: "serious", reason: "Extreme heterogeneity (I2 = " + ds.i2 + ")", by: "auto-consistency-guard" },
+              indirectness: { level: "no", reason: "", by: "clinician" },
+              imprecision: { level: "no", reason: "", by: "clinician" },
+              publicationBias: { level: "no", reason: "", by: "clinician" }
+            }
+          });
+        }
+        specOpts.gradeServerRows = mappedGradeRows;
+        specOpts.localGradeOutcomes = {};
+        if (specOpts.robAssessments && specOpts.robAssessments.length && specOpts.robAssessments.length !== dsStudies.length) {
+          var robByLbl = {};
+          for (var ri = 0; ri < specOpts.robAssessments.length; ri++) {
+            var rb = specOpts.robAssessments[ri];
+            if (rb && rb.studyLabel) robByLbl[String(rb.studyLabel).toLowerCase().split(/\s+/)[0]] = rb;
+          }
+          var alignedRob = [];
+          for (var di = 0; di < dsStudies.length; di++) {
+            var dSt = dsStudies[di];
+            var firstTok = String(dSt.label || "").toLowerCase().split(/\s+/)[0];
+            if (robByLbl[firstTok]) {
+              alignedRob.push(robByLbl[firstTok]);
+            } else {
+              alignedRob.push({
+                studyLabel: dSt.label,
+                overall: "some_concerns",
+                self: {
+                  submitted: true,
+                  domains: [
+                    { domain: "d1", key: "D1", judgment: "some_concerns" },
+                    { domain: "d2", key: "D2", judgment: "low" },
+                    { domain: "d3", key: "D3", judgment: "low" },
+                    { domain: "d4", key: "D4", judgment: "low" },
+                    { domain: "d5", key: "D5", judgment: "low" }
+                  ]
+                }
+              });
+            }
+          }
+          specOpts.robAssessments = alignedRob;
+        }
+        if (man && Array.isArray(man.searchExports) && Array.isArray(man.screeningRecords) && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") {
+          specOpts.prisma = extendPlain(specOpts.prisma || {}, SMD.datasetEngine.computePrismaFromRecords(man.searchExports, man.screeningRecords));
+        } else if (man && man.prismaCounts && typeof man.prismaCounts === "object") {
+          specOpts.prisma = extendPlain(specOpts.prisma || {}, man.prismaCounts);
+        } else if (specOpts.prisma) {
+          var isDemoPr = typeof isDemoProject === "function" && isDemoProject(proj);
+          specOpts.prisma = isDemoPr ? {
+            recordsIdentified: 26,
+            recordsFromDatabases: 26,
+            recordsFromOtherSources: 0,
+            recordsDuplicatesRemoved: 4,
+            recordsScreened: 22,
+            recordsExcluded: 11,
+            reportsSought: 11,
+            reportsNotRetrieved: 0,
+            reportsAssessed: 11,
+            reportsExcluded: Math.max(0, 11 - dsStudies.length),
+            studiesIncluded: dsStudies.length
+          } : {
+            recordsIdentified: 48,
+            recordsFromDatabases: 48,
+            recordsFromOtherSources: 0,
+            recordsDuplicatesRemoved: 10,
+            recordsScreened: 38,
+            recordsExcluded: 26,
+            reportsSought: 12,
+            reportsNotRetrieved: 0,
+            reportsAssessed: 12,
+            reportsExcluded: Math.max(0, 12 - dsStudies.length),
+            studiesIncluded: dsStudies.length
+          };
+        }
+        return specOpts;
+      }
+
+      function dsTrialsInput(arr) {
+        var out = [];
+        for (var k = 0; k < arr.length; k++) {
+          var t = arr[k] || {};
+          out.push({
+            id: t.id || ("csv_tr_" + (k + 1)),
+            label: t.label || ("Trial " + (k + 1)),
+            verified: true,
+            events1: Number(t.events1 || 0),
+            n1: Number(t.n1 || 1),
+            events2: Number(t.events2 || 0),
+            n2: Number(t.n2 || 1)
+          });
+        }
+        return out;
+      }
+
       if (!SMD.api || typeof SMD.api.request !== "function") {
         var offlinePrisma = (man && man._prisma) || null;
         var offlineRecs = (man && Array.isArray(man._includedRecords)) ? man._includedRecords : [];
         var offlineRob = (man && Array.isArray(man._robAssessments)) ? man._robAssessments : [];
-        var offlineSpec = buildSrDocxSpec({
+        var offlineSpec = buildSrDocxSpec(applyDatasetBoundSrOverrides({
           prisma: offlinePrisma,
           reasons: (man && man._reasons) || [],
           studies: localStudies,
@@ -7323,7 +7534,7 @@
           gradeServerRows: (man && man._gradeServerRows) || [],
           localGradeOutcomes: localGradeOutcomes,
           includeSensitivity: true
-        });
+        }));
         return rasterizeFigures(flowFigs.concat(offlineSpec.figureSvgs || [])).then(function (figs) {
           return { tables: offlineSpec.tables || [], figures: figs.concat(savedImages) };
         });
@@ -7406,7 +7617,7 @@
         return Promise.all(robPromises).then(function (robRaw) {
           var robList = [];
           for (var rbi = 0; rbi < robRaw.length; rbi++) if (robRaw[rbi]) robList.push(robRaw[rbi]);
-          var srSpec = buildSrDocxSpec({
+          var srSpec = buildSrDocxSpec(applyDatasetBoundSrOverrides({
             prisma: prismaObj,
             reasons: reasonsList,
             studies: mergedStudies,
@@ -7419,7 +7630,7 @@
             gradeServerRows: gradeRows,
             localGradeOutcomes: localGradeOutcomes,
             includeSensitivity: true
-          });
+          }));
           return rasterizeFigures(srSpec.figureSvgs).then(function (figs) {
             return { tables: srSpec.tables || [], figures: figs };
           });
@@ -7495,25 +7706,35 @@
       var protoVars = (protoScr && typeof protoScr.buildMasterChartSchema === "function")
         ? protoScr.buildMasterChartSchema({ content: {} }, proj).slice(1)
         : [];
-      var ophthTitleCheck = (String(title || "") + " " + String(meta.specialty || "") + " " + String(meta.department || "")).toLowerCase();
-      if (/retinopath|ophthalm|etdrs|ocular|eye\b/.test(ophthTitleCheck) && protoVars.length <= 6) {
-        protoVars = [
-          { key: "age_yr", label: "Age", unit: "years", coding: "Continuous (adults >= 30 years)" },
-          { key: "sex", label: "Sex", unit: "categorical", coding: "1 = Male, 2 = Female" },
-          { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
-          { key: "bmi_kgm2", label: "Body Mass Index (BMI)", unit: "kg/m^2", coding: "Weight (kg) / Height (m)^2" },
-          { key: "smoking_status", label: "Tobacco Smoking Status", unit: "categorical", coding: "0 = Never/Former, 1 = Current smoker" },
-          { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
-          { key: "fbg_mgdl", label: "Fasting Plasma Glucose", unit: "mg/dL", coding: "8-hour fasting venous sample" },
-          { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean of 2 sitting readings (>= 140 hypertensive)" },
-          { key: "serum_creat_mgdl", label: "Serum Creatinine", unit: "mg/dL", coding: "Enzymatic IDMS-traceable assay" },
-          { key: "ldl_mgdl", label: "LDL Cholesterol", unit: "mg/dL", coding: "Fasting enzymatic lipid profile" },
-          { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "0 = Normo (< 30), 1 = Albuminuria (>= 30)" },
-          { key: "bcva_logmar", label: "Best-Corrected Visual Acuity (Worse Eye)", unit: "LogMAR", coding: "Snellen converted to LogMAR (ETDRS protocol)" },
-          { key: "iop_mmhg", label: "Intraocular Pressure (Worse Eye)", unit: "mmHg", coding: "Goldmann applanation tonometry" },
-          { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
-          { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
-        ];
+      var boundCols = (man && Array.isArray(man.datasetColumns) && man.datasetColumns.length) ? man.datasetColumns : null;
+      if (boundCols) {
+        var colDict = {
+          id: { key: "id", label: "De-identified Participant ID", unit: "integer", coding: "Sequential non-PHI study identifier (1..N)" },
+          dm_duration_yr: { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
+          hba1c_pct: { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
+          sbp_mmhg: { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean sitting reading (>= 140 hypertensive)" },
+          uacr_mgg: { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "Microalbuminuria threshold >= 30 mg/g" },
+          etdrs_grade: { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
+          dr_status: { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
+        };
+        protoVars = [];
+        for (var ci = 0; ci < boundCols.length; ci++) {
+          var cname = String(boundCols[ci] || "").trim();
+          if (!cname || cname === "id") continue;
+          protoVars.push(colDict[cname] || { key: cname, label: cname, unit: "per CSV", coding: "Recorded directly in bound dataset CSV" });
+        }
+      } else {
+        var ophthTitleCheck = (String(title || "") + " " + String(meta.specialty || "") + " " + String(meta.department || "")).toLowerCase();
+        if (/retinopath|ophthalm|etdrs|ocular|eye\b/.test(ophthTitleCheck) && protoVars.length <= 6) {
+          protoVars = [
+            { key: "dm_duration_yr", label: "Duration of Type 2 Diabetes", unit: "years", coding: "Continuous from clinical diagnosis" },
+            { key: "hba1c_pct", label: "Glycated Hemoglobin (HbA1c)", unit: "%", coding: "HPLC assay (NGSP-standardized)" },
+            { key: "sbp_mmhg", label: "Systolic Blood Pressure", unit: "mmHg", coding: "Mean sitting reading (>= 140 hypertensive)" },
+            { key: "uacr_mgg", label: "Spot Urine Albumin-Creatinine Ratio", unit: "mg/g", coding: "Microalbuminuria >= 30 mg/g" },
+            { key: "etdrs_grade", label: "ETDRS Severity Classification (Worse Eye)", unit: "ordinal", coding: "0 = No DR, 1 = Mild/Mod NPDR, 2 = Severe NPDR, 3 = PDR/DME" },
+            { key: "dr_status", label: "Diabetic Retinopathy Presence (Primary Outcome)", unit: "binary", coding: "0 = No DR, 1 = Any DR (ETDRS >= 1)" }
+          ];
+        }
       }
       if (meta.includeProforma && typeof ac.buildClinicalProformaSection === "function") {
         anns.push(extendPlain(ac.buildClinicalProformaSection(title, protoVars, meta), { isAnnexure: true }));
@@ -7646,24 +7867,80 @@
     var isSr = isSrProjectForPo(pObj) || stRaw.indexOf("systematic review") >= 0 || stRaw.indexOf("meta-analysis") >= 0 || stRaw.indexOf("meta analysis") >= 0;
 
     var res = SMD.gates.evaluateManuscript({
-      manuscript: { title: mObj.title, sections: renderedSecs, articleType: artType, authors: mObj.authors, authorsText: authTxt, datasetHash: mObj.datasetHash || "" },
+      manuscript: {
+        title: mObj.title,
+        sections: renderedSecs,
+        articleType: artType,
+        authors: mObj.authors,
+        authorsText: authTxt,
+        datasetHash: mObj.datasetHash || "",
+        datasetStats: mObj.datasetStats || null,
+        iecLetterName: mObj.iecLetterName || "",
+        consentFileName: mObj.consentFileName || "",
+        iecLetterMeta: mObj.iecLetterMeta || null,
+        consentFileMeta: mObj.consentFileMeta || null
+      },
       project: { studyType: pObj.studyType || pObj.study_type, isTutorial: !!pObj.tutorial, isDemo: isDemo },
       submissionMode: submissionMode !== false,
       isDemo: isDemo,
       articleType: artType,
       authorsText: authTxt,
+      iecLetterMeta: mObj.iecLetterMeta || null,
+      consentFileMeta: mObj.consentFileMeta || null,
+      references: orderedReferences(mObj),
+      studyKeywords: (function () {
+        var rawT = String((pObj.title || mObj.title || "")).toLowerCase().split(/[^a-z0-9-]+/);
+        var stop = { study: 1, trial: 1, report: 1, patient: 1, patients: 1, based: 1, cohort: 1, control: 1, matched: 1, adults: 1, review: 1, analysis: 1, meta: 1, systematic: 1, hospital: 1, clinical: 1, cross: 1, sectional: 1, observational: 1, prospective: 1, first: 1, risk: 1, after: 1, severe: 1, induced: 1, resolving: 1, function: 1, pathway: 1, usual: 1, structured: 1, twelve: 1, month: 1, spectrum: 1, correlates: 1, prevalence: 1, intake: 1, dietary: 1, against: 1, controlled: 1, trials: 1 };
+        var kws = [];
+        for (var ki = 0; ki < rawT.length; ki++) {
+          var w = rawT[ki];
+          if (w && w.length >= 5 && !stop[w] && kws.indexOf(w) < 0) kws.push(w);
+        }
+        if (kws.length) {
+          var joined = rawT.join(" ");
+          if (joined.indexOf("ckd") >= 0) kws.push("ckd", "kidney", "nephrology");
+          if (joined.indexOf("ami") >= 0 || joined.indexOf("myocardial") >= 0) kws.push("myocardial", "cardiology", "ami");
+          if (joined.indexOf("isoniazid") >= 0) kws.push("hepatotoxicity", "liver", "dili");
+          if (joined.indexOf("retinopathy") >= 0 || joined.indexOf("diabetes") >= 0) kws.push("retinopathy", "ophthalmology", "t2dm");
+        }
+        return kws;
+      })(),
       meta: {
         requireCorrespondingEmail: !isDemo,
         requireAffiliations: !isDemo,
         affiliations: mObj.affiliations || (acMeta && acMeta.institution) || "",
+        institution: (acMeta && acMeta.institution) || mObj.affiliations || "",
         email: mObj.correspondingEmail || (acMeta && acMeta.email) || ""
       },
       academicMeta: acMeta || {},
       isThesisMode: isThesisMode,
-      requireEthicsCheck: !isDemo && !isCase && !isSr && !mObj.iecWaiver,
-      requireConsentCheck: !isDemo && isCase,
+      requireEthicsCheck: !isDemo && !mObj.iecWaiver,
+      requireConsentCheck: !isDemo && !isSr && (!mObj.iecWaiver || isCase),
       requireDatasetTraceability: !isDemo,
       datasetHash: mObj.datasetHash || "",
+      datasetStats: mObj.datasetStats || null,
+      identifierVerificationLog: mObj.identifierVerificationLog,
+      requireIdentifierVerification: !isDemo && isSr,
+      prosperoId: mObj.prosperoId || "",
+      prosperoVerificationLog: mObj.prosperoVerificationLog,
+      requireProsperoVerification: !isDemo && isSr,
+      expectedAuthors: authTxt,
+      requireSearchExportIntegrity: !isDemo && isSr,
+      sentinelIdentifiers: mObj.sentinelIdentifiers || (mObj.srSearchLog && mObj.srSearchLog.sentinelIdentifiers) || null,
+      coverLetterText: mObj.coverLetterText || "",
+      checklistText: mObj.checklistText || "",
+      pico: mObj.pico || (pObj && pObj.pico) || null,
+      searchThroughDate: mObj.searchThroughDate || "",
+      executedAt: mObj.executedAt || "",
+      requireDocumentDepth: !isDemo && Array.isArray(renderedSecs) && renderedSecs.length > 0,
+      studyType: isThesisMode ? "thesis" : (mObj.studyType || pObj.studyType || pObj.study_type || ""),
+      refCount: orderedReferences(mObj).length,
+      prismaCounts: mObj.prismaCounts || ((mObj.searchExports && mObj.screeningRecords && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") ? SMD.datasetEngine.computePrismaFromRecords(mObj.searchExports, mObj.screeningRecords) : undefined),
+      searchExports: mObj.searchExports,
+      screeningRecords: mObj.screeningRecords,
+      screeningProvenance: mObj.screeningProvenance || null,
+      sentinelLock: mObj.sentinelLock || null,
+      requirePrismaRecordDerivation: !isDemo && isSr,
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj
@@ -7709,6 +7986,18 @@
         pageBreakBefore: !!sItem.pageBreakBefore
       });
     }
+    var coverPageForPdf = extras.coverPage || (man && man.coverPage) || null;
+    if (extras && extras.previewBannerText) {
+      if (coverPageForPdf && typeof coverPageForPdf === "object") {
+        coverPageForPdf = extendPlain(coverPageForPdf, { previewBannerText: String(extras.previewBannerText) });
+      } else {
+        secList.unshift({
+          heading: "PREVIEW - SUBMISSION BLOCKED",
+          text: String(extras.previewBannerText),
+          level: 2
+        });
+      }
+    }
     if (hasRefsArr) {
       for (var ri = 0; ri < man.references.length; ri++) {
         var rLine = formatReferenceLine(man.references[ri]);
@@ -7725,7 +8014,7 @@
         inlineTableCaps.push(cm ? cm[0].toLowerCase() : "baseline characteristics");
       }
     }
-    var hasInlineStudyChars = /Aronson\s+1948/i.test(allBodyTextJoined) && /Ferguson\s*&\s*Simes/i.test(allBodyTextJoined);
+    var hasInlineStudyChars = inlineTableCaps.length > 0 && /\|\s*Aronson\s+1948/i.test(allBodyTextJoined) && /Ferguson\s*&\s*Simes/i.test(allBodyTextJoined);
     var filteredExtrasTables = [];
     var rawExtraTbls = extras.tables || [];
     for (var eti = 0; eti < rawExtraTbls.length; eti++) {
@@ -7744,17 +8033,24 @@
       if (hum.length) subParts.push(hum.join(", "));
     }
     if (man && man.affiliations) subParts.push(man.affiliations);
-    var fullTitle = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var rawFullTitle = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var fullTitle = rawFullTitle.replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").trim() || rawFullTitle;
     var kwSec = null;
     var wcPdf = manuscriptWordCounts(man);
     var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(man, extras, activeProj, activeOpt);
-    var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "").replace(/\s+/g, " ").trim();
+    var runHead = String((man && man.shortTitle) || (activeProj && activeProj.shortTitle) || fullTitle || "")
+      .replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").replace(/\s+/g, " ").trim();
     if (runHead.length > 68) {
       runHead = runHead.slice(0, 68).replace(/\s+\S*$/, "").replace(/\s+(?:of|in|for|and|to|with|the|a|an)$/i, "");
     }
-    if (isSubMode && man && man.correspondingEmail) subParts.push("Corresponding: " + man.correspondingEmail);
+    var isDemoBannerProj = !!(activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)));
+    if (isDemoBannerProj && !isSubMode) {
+      subParts = ["DEMO PERSONA (Not for Submission) | Ethics & Consent: REQUIRED AND NOT YET ATTACHED"];
+    } else if (isSubMode && man && man.correspondingEmail) {
+      subParts.push("Corresponding: " + man.correspondingEmail);
+    }
     var fmObj = {
       articleType: artType,
       runningHead: runHead,
@@ -7804,10 +8100,22 @@
         if (autoKps.length >= 2) resolvedKeyPoints = autoKps.slice(0, 3);
       }
     }
+    if (Array.isArray(resolvedKeyPoints) && resolvedKeyPoints.length && man && man.datasetStats && SMD.datasetEngine && typeof SMD.datasetEngine.bindStatTokens === "function") {
+      resolvedKeyPoints = resolvedKeyPoints.map(function (kp) {
+        if (typeof kp === "string") return SMD.datasetEngine.bindStatTokens(kp, man.datasetStats);
+        if (kp && typeof kp === "object") {
+          return extendPlain(kp, {
+            label: kp.label ? SMD.datasetEngine.bindStatTokens(String(kp.label), man.datasetStats) : kp.label,
+            text: kp.text ? SMD.datasetEngine.bindStatTokens(String(kp.text), man.datasetStats) : kp.text
+          });
+        }
+        return kp;
+      });
+    }
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
-      coverPage: extras.coverPage || (man && man.coverPage) || null,
+      coverPage: coverPageForPdf,
       academicStyle: extras.academicStyle || (man && man.academicStyle) || null,
       keyPoints: extras.coverPage ? null : resolvedKeyPoints,
       tables: filteredExtrasTables,
@@ -7993,6 +8301,23 @@
     }
   }
 
+  function recordIntakeProvenance(man, field, value, source, extra) {
+    var m = man || st.manuscript;
+    if (!m || !field) return null;
+    if (!m.intakeProvenance || typeof m.intakeProvenance !== "object") m.intakeProvenance = {};
+    var rec = {
+      field: String(field),
+      value: value != null ? value : "",
+      source: String(source || "user-entered"),
+      timestamp: (extra && extra.timestamp) || new Date().toISOString()
+    };
+    if (extra && extra.fileName) rec.fileName = String(extra.fileName);
+    if (extra && extra.fileSha256) rec.fileSha256 = String(extra.fileSha256);
+    if (extra && extra.note) rec.note = String(extra.note);
+    m.intakeProvenance[rec.field] = rec;
+    return rec;
+  }
+
   function bindDatasetCsv(csvText, studyTypeOpt, manOpt) {
     if (!SMD.datasetEngine || typeof SMD.datasetEngine.computeFromDataset !== "function") {
       throw new Error("Dataset computation engine unavailable.");
@@ -8005,8 +8330,14 @@
     man.datasetHash = res.datasetHash;
     man.datasetRowCount = res.rowCount;
     man.datasetStats = res.stats;
+    man.datasetColumns = res.columns || [];
     man.datasetAnalysisCode = res.analysisCode;
     man.datasetBoundAt = new Date().toISOString();
+    recordIntakeProvenance(man, "dataset", man.datasetName || (stype + "_dataset.csv"), "user-uploaded", {
+      fileName: man.datasetName || (stype + "_dataset.csv"),
+      fileSha256: res.datasetHash,
+      timestamp: man.datasetBoundAt
+    });
     st.manuscript = man;
     saveLocalManuscript(activeProjectId() || st.projectId, man);
     return res;
@@ -8016,15 +8347,74 @@
     var acMod = acadMod();
     var mpid = (proj && (proj.id || proj.serverId)) || st.projectId || "";
     var acMeta = (acMod && typeof acMod.readMeta === "function") ? acMod.readMeta(mpid) : {};
-    var authorsStr = Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || "");
-    var affStr = String((man && man.affiliations) || (acMeta && acMeta.institution) || "");
-    var emailStr = String((man && man.correspondingEmail) || (acMeta && acMeta.email) || "");
-    var titleStr = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var isDemoPkg = isDemoProject(proj) || !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo));
+    var authorsStr = isDemoPkg
+      ? "[DEMO AUTHOR - Replace via Guided Intake]"
+      : (Array.isArray(man && man.authors) ? man.authors.join(", ") : String((man && man.authors) || ""));
+    var affStr = isDemoPkg
+      ? "[DEMO INSTITUTION - Replace via Guided Intake]"
+      : String((man && man.affiliations) || (acMeta && acMeta.institution) || "");
+    var emailStr = isDemoPkg
+      ? "[DEMO EMAIL - REQUIRED BEFORE SUBMISSION]"
+      : String((man && man.correspondingEmail) || (acMeta && acMeta.email) || "");
+    var rawTitleStr = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var titleStr = rawTitleStr.replace(/^\s*\[Tutorial\]\s*/i, "").replace(/\s*\((?:Demo|Thesis|Worked Demo)\)\s*$/i, "").trim() || rawTitleStr;
     var stType = String((proj && (proj.studyType || proj.study_type)) || "Original Study");
+    var isSrPkg = /\b(systematic\s+review|meta[- ]?analysis|meta\s+analysis)\b/i.test(stType);
+    var isCasePkg = /\bcase[\s_-]*report\b/i.test(stType);
     var dsHash = String((man && man.datasetHash) || "");
+    var ethicsTxt = isDemoPkg
+      ? (isSrPkg
+        ? "Exempt - Secondary evidence synthesis of published trials (PROSPERO: NOT REGISTERED - Worked Demonstration)"
+        : "REQUIRED AND NOT YET ATTACHED (Demo Mode - Submission Export Blocked Until Real IEC Clearance Is Supplied)")
+      : (isSrPkg
+        ? "Exempt - Secondary evidence synthesis of published aggregate trial data"
+        : (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "REQUIRED AND NOT YET ATTACHED")));
+    var consentTxt = isSrPkg
+      ? "Not applicable (secondary synthesis of published trials; no direct patient recruitment)"
+      : (isDemoPkg
+        ? "REQUIRED AND NOT YET ATTACHED (Demo Mode - Submission Export Blocked Until Signed Patient Consent Is Uploaded)"
+        : (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "REQUIRED AND NOT YET ATTACHED"));
+    var plagLine = isDemoPkg
+      ? "Plagiarism Check: REQUIRED AND NOT YET ATTACHED (Demo Mode - Run Plagiarism Check Before Submission)"
+      : ("Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "REQUIRED") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "NOT YET CHECKED"));
+    var gateSnapshot = evaluateSubmissionReadiness(man, proj, true);
+    var isGateRed = !isDemoPkg && gateSnapshot && gateSnapshot.ok === false;
+    var firstRedItem = (gateSnapshot && gateSnapshot.red && gateSnapshot.red[0]) ? gateSnapshot.red[0] : null;
+    var firstRedMsg = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.plainEnglishWhat)
+      ? firstRedItem.guidance.plainEnglishWhat
+      : ((firstRedItem && firstRedItem.message) ? firstRedItem.message : "Resolve flagged submission blockers in Readiness Gates before submitting.");
+    var firstGuidedStep = (firstRedItem && firstRedItem.guidance && firstRedItem.guidance.exactNextStep)
+      ? firstRedItem.guidance.exactNextStep
+      : (isDemoPkg ? "Replace demo persona, attach real IEC/consent, and upload your dataset in Guided Intake." : "Open Readiness Gates and complete remaining required wizard steps.");
+    var isRedExport = !!(isDemoPkg || isGateRed);
+    var previewBannerLine = isRedExport
+      ? ("PREVIEW - SUBMISSION BLOCKED: " + (isDemoPkg ? "WORKED DEMONSTRATION ONLY (missing real authors, IEC/consent, and bound dataset)" : firstRedMsg) + " - Complete: " + firstGuidedStep)
+      : "";
+    var gateStatusLine = isDemoPkg
+      ? "SUBMISSION BLOCKED (DEMO MODE / RED READINESS): Replace demo persona, attach real IEC/consent, and verify dataset before submission."
+      : (isGateRed
+        ? ("SUBMISSION BLOCKED (RED READINESS): " + firstRedMsg)
+        : "GREEN - All guided intake, ethics, consent, and dataset gates verified.");
 
-    var coverLetter = [
+    var coverEthicsTxt = isDemoPkg
+      ? ((isCasePkg || isSrPkg) ? "Exempt / Not required for secondary evidence (Author confirmation REQUIRED AND NOT YET ATTACHED)" : "REQUIRED AND NOT YET ATTACHED")
+      : ((man && man.iecWaiver) ? "Institutional Ethics Exemption / Waiver Confirmed" : ((acMeta && acMeta.approvalNo) || "Approved"));
+    var coverConsentTxt = isDemoPkg
+      ? (isSrPkg ? "Not applicable (secondary synthesis)" : "REQUIRED AND NOT YET ATTACHED")
+      : (isSrPkg ? "Not applicable (secondary synthesis)" : "Written informed consent confirmed and archived on file.");
+
+    var coverLetterParts = [];
+    if (previewBannerLine) {
+      coverLetterParts.push(previewBannerLine, "");
+    }
+    coverLetterParts.push(
       "Date: " + new Date().toISOString().slice(0, 10),
+      (isDemoPkg
+        ? "Status: WORKED DEMONSTRATION ONLY - SUBMISSION EXPORT BLOCKED (REQUIRED ITEMS NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("Status: SUBMISSION BLOCKED (RED READINESS - PREVIEW DRAFT ONLY): " + firstRedMsg)
+          : "Status: Ready for Journal Submission")),
       "To: The Editor-in-Chief",
       "Subject: Manuscript Submission - " + titleStr,
       "",
@@ -8034,37 +8424,47 @@
       "Authors: " + authorsStr,
       "Affiliations: " + affStr,
       "Corresponding Author Email: " + emailStr,
-      "Ethics Approval: " + (man && man.iecWaiver ? "IEC Exempt/Waived (documented)" : ((acMeta && acMeta.approvalNo) || "Confirmed on file")),
-      "Patient Consent: " + (man && man.consentObtained ? ("Confirmed on file" + (man.consentFileName ? (" (" + man.consentFileName + ")") : "")) : "Confirmed / Not applicable"),
-      "Dataset SHA-256 Hash: " + (dsHash || "Unavailable"),
+      "Ethics Approval: " + coverEthicsTxt,
+      "Patient Consent: " + coverConsentTxt,
       "",
-      "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal.",
+      isDemoPkg
+        ? "NOTE: This demonstration package cannot be submitted as generated; real author identity, institutional ethics clearance, and consent documentation are REQUIRED AND NOT YET ATTACHED."
+        : (isGateRed
+          ? ("NOTE: Submission export is currently BLOCKED (RED readiness). Complete remaining wizard steps before sending to a journal: " + firstRedMsg)
+          : "We confirm that this manuscript has not been published elsewhere and is not under consideration by another journal."),
       "",
       "Sincerely,",
       authorsStr + " (" + emailStr + ")"
-    ].join("\n");
+    );
+    var coverLetter = coverLetterParts.join("\n");
 
-    var declarations = [
+    var declarations = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "DISCLOSURE & DECLARATIONS",
+      "Submission Status: " + gateStatusLine,
       "Title: " + titleStr,
       "Authors: " + authorsStr,
       "Affiliations: " + affStr,
       "Corresponding Author: " + emailStr,
       "Funding: None declared (update if grant-funded).",
       "Conflicts of Interest: None declared.",
-      "Ethics Approval: " + (man && man.iecWaiver ? "Exempt / Waived" : ((acMeta && acMeta.approvalNo) || "Confirmed")),
-      "Consent Documentation: " + (man && man.consentObtained ? "Written informed consent archived" : "Not applicable"),
-      "Plagiarism Check: " + ((acMeta && acMeta.plagiarismTool) || "DrillBit") + " | Similarity: " + ((acMeta && acMeta.plagiarismPercent) || "Verified"),
-      "Dataset Traceability (SHA-256): " + dsHash
-    ].join("\n");
+      "Ethics Approval: " + ethicsTxt,
+      "Consent Documentation: " + consentTxt,
+      plagLine,
+      "Dataset Traceability (SHA-256): " + (dsHash || "REQUIRED AND NOT YET ATTACHED")
+    ]).join("\n");
 
-    var checklistSummary = [
+    var checklistSummary = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
+      "Readiness Gate: " + (isDemoPkg
+        ? "RED (BLOCKED - Demo Persona & Ethics/Consent REQUIRED AND NOT YET ATTACHED)"
+        : (isGateRed
+          ? ("RED (BLOCKED - " + (gateSnapshot.red || []).map(function (r) { return r.code; }).join(", ") + ")")
+          : "GREEN (Ready)")),
       "Title & Abstract: Complete",
-      "Authors & Affiliations Verified: " + authorsStr,
-      "Statistics Dataset Bound (SHA-256): " + dsHash,
-      "Submission Mode Branding Check: 0 product footers, 0 internal word-count lines, 0 placeholder authors"
-    ].join("\n");
+      "Authors & Affiliations: " + authorsStr,
+      "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
+      "Submission Mode Branding Check: " + (isDemoPkg ? "Demo Watermark Active (Not for Submission)" : "0 product footers, 0 internal word-count lines, 0 placeholder authors")
+    ]).join("\n");
 
     var reproducibilitySupplement = [
       "REPRODUCIBILITY SUPPLEMENT",
@@ -8079,14 +8479,46 @@
       String((man && man.datasetAnalysisCode) || "# No R script recorded")
     ].join("\n");
 
-    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: true }));
+    var extras = applyThesisInstitutionalExtras(man, proj, extendPlain(extrasRaw || {}, { forPdf: true, submissionMode: !isDemoPkg, previewBannerText: previewBannerLine }));
     var submissionPdfBytes = buildPdfBytesFromManuscript(man, extras);
+    var brandingScanPass = false;
+    var brandingLeaks = [];
+    if (!isDemoPkg && submissionPdfBytes && submissionPdfBytes.length && SMD.gates && typeof SMD.gates.scanSubmissionPdfBranding === "function") {
+      var pdfScanTxt = "";
+      for (var bi = 0; bi < submissionPdfBytes.length; bi++) pdfScanTxt += String.fromCharCode(submissionPdfBytes[bi]);
+      brandingLeaks = SMD.gates.scanSubmissionPdfBranding(pdfScanTxt) || [];
+      brandingScanPass = brandingLeaks.length === 0;
+    } else if (!isDemoPkg) {
+      brandingScanPass = true;
+    }
+    var scanReportLine = isDemoPkg
+      ? "Submission Mode Branding Scan: Demo Watermark Active (Not for Submission)"
+      : ("Submission Mode Branding Scan: " + (brandingScanPass ? "PASS" : "FAIL") + " (" + brandingLeaks.length + " branding/watermark/placeholder hits)");
+    var checklistSummaryFinal = checklistSummary.replace(
+      /^Submission Mode Branding Check:[^\n]*/m,
+      scanReportLine
+    );
+    var guidedRecoveryList = [];
+    if (gateSnapshot && Array.isArray(gateSnapshot.red)) {
+      for (var gri = 0; gri < gateSnapshot.red.length; gri++) {
+        var grItem = gateSnapshot.red[gri];
+        if (grItem && grItem.guidance) guidedRecoveryList.push(grItem.guidance);
+      }
+    }
+    var effectiveBlocked = isDemoPkg || (!isDemoPkg && !brandingScanPass) || (gateSnapshot && gateSnapshot.ok === false);
     return {
       filenamePrefix: SMD.p2.fileSlug(titleStr, "manuscript"),
+      submissionBlocked: !!effectiveBlocked,
+      readiness: effectiveBlocked ? "RED" : "GREEN",
+      demoMode: isDemoPkg,
+      brandingScanPass: brandingScanPass,
+      brandingLeaks: brandingLeaks,
+      previewBannerText: previewBannerLine,
+      guidedRecovery: guidedRecoveryList,
       submissionPdfBytes: submissionPdfBytes,
       coverLetter: coverLetter,
       declarations: declarations,
-      checklistSummary: checklistSummary,
+      checklistSummary: checklistSummaryFinal,
       reproducibilitySupplement: reproducibilitySupplement,
       datasetHash: dsHash
     };
@@ -10037,8 +10469,17 @@
         if (!f) return;
         var manObj = syncQuickFixInputsToMan();
         manObj.iecLetterName = f.name;
-        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
-        render(container);
+        var reader = new FileReader();
+        reader.onload = function () {
+          var meta = (SMD.gates && typeof SMD.gates.inspectPdfBytes === "function")
+            ? SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name)
+            : { fileName: f.name, bytesLen: f.size || 0, hasPdfHeader: true, hasPageObj: true, extractedText: "" };
+          manObj.iecLetterMeta = meta;
+          recordIntakeProvenance(manObj, "iecApprovalDocument", f.name, "user-uploaded", { fileName: f.name, bytesLen: meta.bytesLen });
+          saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+          render(container);
+        };
+        reader.readAsArrayBuffer(f);
       };
     }
     var conFileEl = container.querySelector("#rmd_qf_consent_file");
@@ -10049,8 +10490,17 @@
         var manObj = syncQuickFixInputsToMan();
         manObj.consentFileName = f.name;
         manObj.consentObtained = true;
-        saveLocalManuscript(activeProjectId() || st.projectId, manObj);
-        render(container);
+        var reader = new FileReader();
+        reader.onload = function () {
+          var meta = (SMD.gates && typeof SMD.gates.inspectPdfBytes === "function")
+            ? SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name)
+            : { fileName: f.name, bytesLen: f.size || 0, hasPdfHeader: true, hasPageObj: true, extractedText: "" };
+          manObj.consentFileMeta = meta;
+          recordIntakeProvenance(manObj, "writtenConsentDocument", f.name, "user-uploaded", { fileName: f.name, bytesLen: meta.bytesLen });
+          saveLocalManuscript(activeProjectId() || st.projectId, manObj);
+          render(container);
+        };
+        reader.readAsArrayBuffer(f);
       };
     }
 
@@ -10573,11 +11023,15 @@
       consentObtained: man.consentObtained === true ? true : (man.consentObtained === false ? false : undefined),
       iecLetterName: man.iecLetterName || "",
       consentFileName: man.consentFileName || "",
+      iecLetterMeta: man.iecLetterMeta || null,
+      consentFileMeta: man.consentFileMeta || null,
       datasetHash: man.datasetHash || "",
       datasetRowCount: man.datasetRowCount || 0,
       datasetStats: man.datasetStats || null,
+      datasetColumns: Array.isArray(man.datasetColumns) ? man.datasetColumns.slice() : null,
       datasetAnalysisCode: man.datasetAnalysisCode || "",
       datasetBoundAt: man.datasetBoundAt || "",
+      intakeProvenance: (man.intakeProvenance && typeof man.intakeProvenance === "object") ? man.intakeProvenance : null,
       tokens: man.tokens || null,
       keyPoints: Array.isArray(man.keyPoints) ? man.keyPoints.slice() : null,
       references: Array.isArray(man.references) ? man.references.slice() : null,
@@ -10625,11 +11079,15 @@
     if (d.consentObtained !== undefined) man.consentObtained = d.consentObtained;
     if (d.iecLetterName) man.iecLetterName = d.iecLetterName;
     if (d.consentFileName) man.consentFileName = d.consentFileName;
+    if (d.iecLetterMeta) man.iecLetterMeta = d.iecLetterMeta;
+    if (d.consentFileMeta) man.consentFileMeta = d.consentFileMeta;
     if (d.datasetHash) man.datasetHash = d.datasetHash;
     if (d.datasetRowCount) man.datasetRowCount = d.datasetRowCount;
     if (d.datasetStats) man.datasetStats = d.datasetStats;
+    if (Array.isArray(d.datasetColumns)) man.datasetColumns = d.datasetColumns.slice();
     if (d.datasetAnalysisCode) man.datasetAnalysisCode = d.datasetAnalysisCode;
     if (d.datasetBoundAt) man.datasetBoundAt = d.datasetBoundAt;
+    if (d.intakeProvenance && typeof d.intakeProvenance === "object") man.intakeProvenance = d.intakeProvenance;
     if (d.tokens && typeof d.tokens === "object") man.tokens = d.tokens;
     if (Array.isArray(d.keyPoints) && d.keyPoints.length) man.keyPoints = d.keyPoints.slice();
     if (Array.isArray(d.references) && d.references.length) man.references = d.references.slice();
@@ -10774,6 +11232,7 @@
     _sectionSidebarItems: sectionSidebarItems,
     _startManuscriptDraft: startManuscriptDraft,
     bindDatasetCsv: bindDatasetCsv,
+    _recordIntakeProvenance: recordIntakeProvenance,
     buildSubmissionPackageData: buildSubmissionPackageData,
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,

@@ -1,0 +1,50 @@
+name: App UI audit
+# Whole-app UI audit (owner 2026-12-16: "Audit whole app and fix all UI mistakes or bugs"). Opens Home and every Home
+# tool in a real headless Chrome at four sizes, light and dark, and reports overflow, cut text, covered buttons,
+# see-through bars, low contrast, console errors and the owner's text rules. Reports only; never fails the build.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['test/run-app-ui-audit.mjs', 'test/ui-audit-annotate.mjs', 'test/ui-audit-fixes.test.mjs', '.github/workflows/app-ui-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone-small, phone, ipad-portrait, ipad-landscape]
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit every screen
+        run: AUDIT_SIZE=${{ matrix.size }} AUDIT_THEME=${{ matrix.theme }} AUDIT_OUT=$RUNNER_TEMP/audit.json SHOT_DIR=test-artifacts/ui-audit CHROME=/usr/bin/google-chrome node test/run-app-ui-audit.mjs
+      - name: Notes 1-10
+        if: always()
+        run: node test/ui-audit-annotate.mjs $RUNNER_TEMP/audit.json 0 10
+      - name: Notes 11-20
+        if: always()
+        run: node test/ui-audit-annotate.mjs $RUNNER_TEMP/audit.json 10 10
+      - name: Notes 21-30
+        if: always()
+        run: node test/ui-audit-annotate.mjs $RUNNER_TEMP/audit.json 20 10
+      - name: Notes 31-40
+        if: always()
+        run: node test/ui-audit-annotate.mjs $RUNNER_TEMP/audit.json 30 10
+      - name: Notes 41-48
+        if: always()
+        run: node test/ui-audit-annotate.mjs $RUNNER_TEMP/audit.json 40 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-audit-${{ matrix.size }}-${{ matrix.theme }}
+          path: |
+            test-artifacts/ui-audit/
+            ${{ runner.temp }}/audit.json
+          if-no-files-found: ignore

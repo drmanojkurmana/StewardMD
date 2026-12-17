@@ -94,7 +94,7 @@
     var ctl = '<div class="pn-sound-ctl">';
     if (o.controls.play) ctl += '<button type="button" class="pn-sound-dbtn lg" data-act="s-play" aria-label="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>';
     if (o.controls.pause) ctl += '<button type="button" class="pn-sound-dbtn lg" data-act="s-pause" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>';
-    ctl += '<span class="pn-sound-now"><b>' + esc(o.trackTitle || o.providerName || "Sound") + "</b><small>" + esc(ext ? "External playback — use the music app for controls" : statusText(o)) + "</small></span>";
+    ctl += '<span class="pn-sound-now"><b>' + esc(o.trackTitle || o.providerName || "Sound") + "</b><small>" + esc(ext ? "External playback: use the music app for controls" : statusText(o)) + "</small></span>";
     if (o.controls.stop) ctl += '<button type="button" class="pn-sound-dbtn" data-act="s-stop" aria-label="Stop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>';
     ctl += "</div>";
     var vol = o.controls.volume
@@ -234,7 +234,7 @@
     if (dockEl) {
       var show = S.prefs.enabled && (S.sm === "ready" || S.sm === "playing_embedded" || S.sm === "paused" || S.sm === "interrupted" || S.sm === "playing_external" || S.sm === "connecting");
       var st = state();
-      st.hint = S.sm === "interrupted" ? "Paused — tap play to resume" : S.sm === "playing_external" ? "External · tap for providers" : "Tap for providers";
+      st.hint = S.sm === "interrupted" ? "Paused: tap play to resume" : S.sm === "playing_external" ? "External · tap for providers" : "Tap for providers";
       dockEl.innerHTML = (show ? dockHtml(st) : "") + (S.sheet ? sheetHtml(st) : "");
       sheetEl = S.sheet ? dockEl.querySelector(".pn-sound-sheet") : null;
       if (S.sheet && sheetEl) { var c = sheetEl.querySelector("[data-act=s-close]"); if (c) c.focus(); }
@@ -261,7 +261,7 @@
   function hush(reason) {
     if (S.sm === "playing_embedded") {
       applyMachine({ t: "HUSH" });
-      S.note = reason === "video" ? "Paused for video — tap play to resume" : "Paused — tap play to resume";
+      S.note = reason === "video" ? "Paused for video: tap play to resume" : "Paused: tap play to resume";
       render();
       return true;
     }
@@ -304,7 +304,7 @@
         var q = dockEl && dockEl.querySelector("[data-ssearch]");
         var rs = C.handoffSearch(v, q && q.value);
         if (rs.ok) { try { G.open(rs.url, "_blank", "noopener"); } catch (e) {} S.shareMsg = "Opened search. Playback stays in the provider app."; }
-        else S.shareMsg = "Search links are not verified for this provider — open the app instead.";
+        else S.shareMsg = "Search links are not verified for this provider: open the app instead.";
         render(); return;
       }
       case "s-pref":

@@ -2,14 +2,14 @@
   "id": "_revised-2022-common",
   "kindOfPack": "curriculum-common",
   "programmeType": "PG",
-  "label": "NMC 2022-revised competency-based PG curricula — the shared Teaching/Learning + Log book text",
+  "label": "NMC 2022-revised competency-based PG curricula: the shared Teaching/Learning + Log book text",
   "version": "2026-08-27",
   "appliesTo": "Specialties whose NMC guidelines were revised in 2022 and carry the identical 'Teaching and learning methods' and 'J. Log book' sections: General Medicine, Orthopaedics, Paediatrics, Pathology (and any later pack that declares extends: _revised-2022-common).",
   "source": {
     "title": "Guidelines for Competency Based Postgraduate Training Programme (revised)",
     "publisher": "National Medical Commission",
     "year": 2022,
-    "note": "The clauses below appear word-for-word in each of the revised guideline PDFs listed in appliesTo, and only those clauses are here. VERIFIED 2026-08-27 against pglog-sources/{gen_med,ortho,paeds,patho}.txt. The summative-assessment pre-requisites were REMOVED from this file on 2026-08-27 (R1 finding C4): they are NOT identical across the four — Paediatrics requires one presentation (not two), accepts state level, and treats the publication as an alternative; Pathology accepts state level and a publication draft. Each specialty pack now carries its own wording. Do not move a clause back in here without diffing all four source files. The Research Methodology clause was also removed on 2026-08-27: Paediatrics says 'an NMC recognized course' where the other three say 'an online course', so it is not shared either. It now lives in each specialty pack with that specialty's own wording.",
+    "note": "The clauses below appear word-for-word in each of the revised guideline PDFs listed in appliesTo, and only those clauses are here. VERIFIED 2026-08-27 against pglog-sources/{gen_med,ortho,paeds,patho}.txt. The summative-assessment pre-requisites were REMOVED from this file on 2026-08-27 (R1 finding C4): they are NOT identical across the four; Paediatrics requires one presentation (not two), accepts state level, and treats the publication as an alternative; Pathology accepts state level and a publication draft. Each specialty pack now carries its own wording. Do not move a clause back in here without diffing all four source files. The Research Methodology clause was also removed on 2026-08-27: Paediatrics says 'an NMC recognized course' where the other three say 'an online course', so it is not shared either. It now lives in each specialty pack with that specialty's own wording.",
     "retrieved": "2026-08-27"
   },
   "logbookClause": {
@@ -26,7 +26,7 @@
       "source": "nmc_curriculum",
       "clause": "J. Log book",
       "quote": "The log book entries must be done in real time.",
-      "note": "Measured and shown as a latency, never enforced as a block — refusing a late entry would lose a true record."
+      "note": "Measured and shown as a latency, never enforced as a block: refusing a late entry would lose a true record."
     },
     {
       "id": "rev22_hod_sign",
@@ -78,7 +78,7 @@
       "source": "nmc_curriculum",
       "clause": "J. Log book",
       "quote": "Components of good teaching practices must be assessed in all academic activity conducted by the PG student and at least two sessions dedicated for assessment of teaching skills must be conducted every year of the PG program.",
-      "note": "The curriculum writes the number as a word: \"at least two sessions ... every year\" — target 2 per year."
+      "note": "The curriculum writes the number as a word: \"at least two sessions ... every year\": target 2 per year."
     },
     {
       "id": "rev22_additional_project",

@@ -161,7 +161,7 @@
       var c = document.getElementById("pnContact"); if (c) { c.textContent = CFG.contactEmail; c.setAttribute("href", "mailto:" + CFG.contactEmail); }
       var ul = document.getElementById("pnProviders");
       if (ul && Array.isArray(CFG.serviceProviders) && CFG.serviceProviders.length) {
-        ul.innerHTML = CFG.serviceProviders.map(function (p) { return "<li><strong>" + esc(p.name) + "</strong> — " + esc(p.role) + "</li>"; }).join("");
+        ul.innerHTML = CFG.serviceProviders.map(function (p) { return "<li><strong>" + esc(p.name) + "</strong>: " + esc(p.role) + "</li>"; }).join("");
       }
     } catch (e) {}
   }

@@ -259,7 +259,7 @@
    },
    {
     "id": "gds30",
-    "title": "Geriatric Depression Scale (GDS-30) — interpreter",
+    "title": "Geriatric Depression Scale (GDS-30): interpreter",
     "desc": "Interprets a 30-item Geriatric Depression Scale total.",
     "ref": "Yesavage JA, et al. J Psychiatr Res 1982;17(1):37–49 (GDS).",
     "inputs": [
@@ -298,12 +298,12 @@
     "inputs": [
      "ISS stage",
      "Serum LDH",
-     "High-risk cytogenetics — del(17p), t(4;14) or t(14;16)"
+     "High-risk cytogenetics: del(17p), t(4;14) or t(14;16)"
     ],
     "only_here": [
      "ISS stage",
      "Serum LDH",
-     "High-risk cytogenetics — del(17p), t(4;14) or t(14;16)"
+     "High-risk cytogenetics: del(17p), t(4;14) or t(14;16)"
     ]
    }
   ],
@@ -513,7 +513,7 @@
    {
     "id": "crb65",
     "title": "CRB-65 (CAP, no labs)",
-    "desc": "Community-acquired pneumonia severity without urea — primary-care friendly.",
+    "desc": "Community-acquired pneumonia severity without urea: primary-care friendly.",
     "ref": "Lim WS et al. Thorax 2003;58(5):377-382. Adopted in BTS CAP guideline.",
     "inputs": [
      "New confusion",
@@ -629,7 +629,7 @@
    },
    {
     "id": "gose",
-    "title": "Glasgow Outcome Scale — Extended (GOS-E)",
+    "title": "Glasgow Outcome Scale: Extended (GOS-E)",
     "desc": "Functional outcome after traumatic brain injury.",
     "ref": "Wilson JTL, et al. J Neurotrauma 1998;15(8):573–85 (GOS-E).",
     "inputs": [
@@ -799,7 +799,7 @@
    {
     "id": "egfr_cysc",
     "title": "eGFR (cystatin C, CKD-EPI)",
-    "desc": "Race-free estimated GFR from serum cystatin C (CKD-EPI cystatin C) — useful when creatinine is confounded.",
+    "desc": "Race-free estimated GFR from serum cystatin C (CKD-EPI cystatin C): useful when creatinine is confounded.",
     "ref": "Inker LA et al. N Engl J Med 2012;367(1):20-29 (CKD-EPI cystatin C). KDIGO 2024 CKD guideline.",
     "inputs": [
      "Cystatin C (mg/L)",
@@ -850,7 +850,7 @@
    },
    {
     "id": "qtcf",
-    "title": "Corrected QT — Fridericia (QTcF)",
+    "title": "Corrected QT: Fridericia (QTcF)",
     "desc": "Rate-corrected QT using the Fridericia (cube-root) formula.",
     "ref": "Fridericia LS. 1920 (cube-root QT correction).",
     "inputs": [
@@ -863,7 +863,7 @@
    },
    {
     "id": "qtc_fram",
-    "title": "Corrected QT — Framingham (QTcFram)",
+    "title": "Corrected QT: Framingham (QTcFram)",
     "desc": "Linear heart-rate correction of the QT interval.",
     "ref": "Sagie A, et al. Am J Cardiol 1992;70(7):797–801 (Framingham).",
     "inputs": [
@@ -876,7 +876,7 @@
    },
    {
     "id": "qtc_hodges",
-    "title": "Corrected QT — Hodges (QTcH)",
+    "title": "Corrected QT: Hodges (QTcH)",
     "desc": "Heart-rate correction of the QT interval (Hodges).",
     "ref": "Hodges M, et al. 1983 (Hodges QT correction).",
     "inputs": [
@@ -955,7 +955,7 @@
   "members": [
    {
     "id": "wells_dvt",
-    "title": "Wells score — DVT",
+    "title": "Wells score: DVT",
     "desc": "Pre-test probability of deep vein thrombosis.",
     "ref": "Wells PS et al. Lancet 1997;350(9094):1795–8.",
     "inputs": [
@@ -985,7 +985,7 @@
    },
    {
     "id": "wells_pe",
-    "title": "Wells score — PE",
+    "title": "Wells score: PE",
     "desc": "Pre-test probability of pulmonary embolism.",
     "ref": "Wells PS et al. Thromb Haemost 2000;83(3):416–20.",
     "inputs": [
@@ -1067,7 +1067,7 @@
   "members": [
    {
     "id": "hamd",
-    "title": "HAM-D (Hamilton Depression) — interpreter",
+    "title": "HAM-D (Hamilton Depression): interpreter",
     "desc": "Interprets a 17-item Hamilton Depression Rating Scale total.",
     "ref": "Hamilton M. J Neurol Neurosurg Psychiatry 1960;23:56–62 (HDRS).",
     "inputs": [

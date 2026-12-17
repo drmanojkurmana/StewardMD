@@ -589,9 +589,11 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
 
   // 5. Table 1 resolves real journal names instead of extraction location
   const charTbl = spec.tables.find((t) => t.id === "characteristics");
-  assert.equal(charTbl.rows[0][3], "N Engl J Med");
-  assert.equal(charTbl.rows[3][3], "Am J Perinatol");
-  assert.doesNotMatch(charTbl.rows.map((r) => r[3]).join(" "), /abstract|full text/i);
+  const jCol = charTbl.headers.indexOf("Journal / Source");
+  assert.ok(jCol >= 0, "Table 1 has a Journal / Source column");
+  assert.equal(charTbl.rows[0][jCol], "N Engl J Med");
+  assert.equal(charTbl.rows[3][jCol], "Am J Perinatol");
+  assert.doesNotMatch(charTbl.rows.map((r) => r[jCol]).join(" "), /abstract|full text/i);
 
   // 6. Table 2 GRADE derives baseline risk from pooled control arms and uses Unicode symbols
   const gradeTbl = spec.tables.find((t) => t.id === "grade");
@@ -707,8 +709,10 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   });
   const charPpr = specPpr.tables.find((t) => t.id === "characteristics");
   assert.equal(charPpr.rows[0][0], "Hasan 2021");
-  assert.equal(charPpr.rows[0][3], "Research Square (Preprint)");
-  assert.equal(charPpr.rows[1][3], "BMJ");
+  const jColPpr = charPpr.headers.indexOf("Journal / Source");
+  assert.ok(jColPpr >= 0, "Table 1 has a Journal / Source column");
+  assert.equal(charPpr.rows[0][jColPpr], "Research Square (Preprint)");
+  assert.equal(charPpr.rows[1][jColPpr], "BMJ");
   const robPpr = specPpr.figureSvgs.find((f) => f.id === "rob");
   assert.match(robPpr.caption, /blue \(!\): no information/);
   const gradePpr = specPpr.tables.find((t) => t.id === "grade");
@@ -810,7 +814,9 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
     runs: [run]
   });
   const pprTbl = pprSpec.tables.find((t) => t.id === "characteristics");
-  assert.equal(pprTbl.rows[0][3], "Research Square (Preprint)");
+  const jColTbl = pprTbl.headers.indexOf("Journal / Source");
+  assert.ok(jColTbl >= 0, "Table 1 has a Journal / Source column");
+  assert.equal(pprTbl.rows[0][jColTbl], "Research Square (Preprint)");
 });
 
 test("buildDocxBytes promotes title section without duplicate heading and renders Markdown pipe tables as Word tables", () => {

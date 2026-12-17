@@ -81,7 +81,8 @@ ok("systems: 15, with colours and descriptions", manifest.systems.length === 15 
 
 // --- chunks: files, checksums, index ranges ---
 const files = readdirSync(D3).filter((f) => f.endsWith(".bin.gz"));
-const allChunks = manifest.chunks.concat(manifest.lod ? manifest.lod.chunks : []);
+const atlasLod = manifest.atlas && manifest.atlas.lod;
+const allChunks = manifest.chunks.concat(manifest.lod ? manifest.lod.chunks : [], atlasLod ? atlasLod.chunks : []);
 ok("every chunk file (full + LOD) is referenced and vice versa", files.length === allChunks.length && allChunks.every((c) => files.includes(c.url.split("/").pop())));
 ok("LOD set: 20 reference-body chunks at ~60% of the triangles", manifest.lod && manifest.lod.chunks.length === 20 && manifest.lod.stats.triangles < manifest.stats.triangles * 0.7);
 ok("living-CT chunks carry the source flag and never mix systems", manifest.chunks.filter((c) => c.src === 1).length === 13 && manifest.chunks.every((c) => c.system));
@@ -121,6 +122,28 @@ ok("triangle total matches stats (reference + torso) plus the whole body's own s
 ok("atlas body: 2,913 Z-Anatomy parts appended last (flag 3)", atlas.length === 2913 && atlas.every((p, k) => parts[2408 + k] === p) && manifest.stats.atlas_parts === 2913);
 ok("atlas triangles match its own stats, and the default (non-muscle) set stays under 16 MB gzipped",
   atlasTris === manifest.atlas.stats.triangles && manifest.chunks.filter((c) => c.src === 3 && c.system !== "muscular").reduce((t, c) => t + c.gz, 0) < 16e6);
+// The Atlas body's phone LOD (pack3d.mjs atlas-lod, meshoptimizer): one LOD chunk per full chunk, same
+// system and tint, every pid an atlas part, fewer triangles, checksums and sizes exact.
+{
+  const full = manifest.chunks.filter((c) => c.src === 3), byId = new Map(full.map((c) => [c.id, c]));
+  let lodOk = !!atlasLod && atlasLod.chunks.length === full.length && new Set(atlasLod.chunks.map((c) => c.of)).size === full.length;
+  let lodTris = 0;
+  for (const c of atlasLod ? atlasLod.chunks : []) {
+    const f = byId.get(c.of);
+    if (!f || f.system !== c.system || (f.tint || null) !== (c.tint || null) || c.src !== 3 || c.i >= f.i) lodOk = false;
+    const gz = readFileSync(join(D3, c.url.split("/").pop()));
+    if (createHash("sha256").update(gz).digest("hex") !== c.sha256 || gz.length !== c.gz || !c.url.endsWith(`.${c.sha256.slice(0, 8)}.lo.bin.gz`)) lodOk = false;
+    const raw = gunzipSync(gz);
+    if (raw.length !== c.bytes) lodOk = false;
+    const pid = new Uint16Array(raw.buffer, raw.byteOffset + c.pid, c.v), idx = new Uint32Array(raw.buffer, raw.byteOffset + c.idx, c.i);
+    for (const v of pid) if (parts[v] === undefined || parts[v][10] !== 3) lodOk = false;
+    for (const v of idx) if (v >= c.v) lodOk = false;
+    lodTris += c.i / 3;
+  }
+  ok("atlas phone LOD: one chunk per atlas chunk, same tissue colour, valid indices, hashed names", lodOk);
+  ok("atlas phone LOD: at most 70% of the triangles and under 13 MB gzipped",
+    lodTris === atlasLod.stats.triangles && lodTris <= 0.7 * manifest.atlas.stats.triangles && atlasLod.stats.gz < 13e6);
+}
 ok("every atlas chunk names a tissue colour the manifest defines, or none", manifest.chunks.filter((c) => c.src === 3).every((c) => !c.tint || /^#[0-9a-f]{6}$/i.test(manifest.tints[c.tint])));
 ok("atlas chunk filenames carry their content hash", manifest.chunks.filter((c) => c.src === 3).every((c) => c.url.endsWith(`.${c.sha256.slice(0, 8)}.bin.gz`)));
 ok("atlas credit names Z-Anatomy, CC BY-SA 4.0 and BodyParts3D", /Z-Anatomy/.test(manifest.atlas.credit) && /CC BY-SA 4\.0/.test(manifest.atlas.credit) && /BodyParts3D/.test(manifest.atlas.credit));
