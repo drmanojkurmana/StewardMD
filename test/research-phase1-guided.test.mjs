@@ -392,4 +392,12 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   ].map((r) => r.join(",")).join("\n"));
   assert.equal(ccMessy.duplicatePatientRows.length, 1);
   assert.equal(ccMessy.cleanedRowCount, 2);
+
+  // v33: guideline capture domain must match target journal profile domain
+  const bmjProf = phase1.loadJournalProfile("cross_sectional");
+  const badDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://journals.plos.org/plosone/s/submission-guidelines" });
+  assert.equal(badDom.ok, false);
+  assert.ok(badDom.issues.some((i) => i.code === "guideline_capture_domain_mismatch"));
+  const okDom = phase1.checkGuidelineCaptureDomain(bmjProf, { capturedUrl: "https://bmjopen.bmj.com/pages/authors/#research" });
+  assert.equal(okDom.ok, true);
 });

@@ -3272,6 +3272,14 @@
         help: "Open ResearchMD -> Declarations -> Sign for Real (1 Tap Per Author).",
         tpl: "Per-Author Authenticated Declaration Sign-off",
         ex: "Each listed co-author signs their own declaration row (Preview PDF remains available while blocked)."
+      },
+      guideline_capture_domain_mismatch: {
+        what: "The captured guideline file came from '" + String(it.capturedDomain || "another site") + "' instead of your target journal's own domain ('" + String(it.expectedDomain || "target journal") + "').",
+        why: "Substituting another journal's limits (such as PLOS ONE rules for BMJ Open or JAMA Network Open) causes wrong word/table caps and desk rejection.",
+        next: "Open the target journal URL directly in your browser to verify word/table caps, or mark the live capture as blocked (HTTP 403) rather than substituting another journal.",
+        help: "Open ResearchMD -> Target Journal Profile -> Verify Live Journal Domain.",
+        tpl: "Same-Domain Journal Guideline Verification",
+        ex: "BMJ Open must capture from bmjopen.bmj.com (or report HTTP 403 honestly), never from journals.plos.org."
       }
     };
 

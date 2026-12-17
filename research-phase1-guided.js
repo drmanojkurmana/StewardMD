@@ -2099,6 +2099,35 @@
     };
   }
 
+  function extractHost(u) {
+    var m = String(u || "").trim().match(/^https?:\/\/([^/:?#]+)/i);
+    return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+  }
+
+  function checkGuidelineCaptureDomain(profile, captureMeta, context) {
+    var p = profile || {};
+    var c = captureMeta || {};
+    var pHost = extractHost(p.sourceUrl || "");
+    var cHost = extractHost(c.capturedUrl || c.url || "");
+    var issues = [];
+    var same = false;
+    if (pHost && cHost) {
+      if (pHost === cHost || pHost.indexOf(cHost) >= 0 || cHost.indexOf(pHost) >= 0) same = true;
+      if (pHost === "jmedicalcasereports.biomedcentral.com" && cHost === "link.springer.com") same = true;
+    }
+    if (!pHost || !cHost || !same) {
+      issues.push({
+        severity: "P0",
+        code: "guideline_capture_domain_mismatch",
+        expectedDomain: pHost,
+        capturedDomain: cHost,
+        message: "Captured guideline domain '" + (cHost || "none") + "' does not match target journal domain '" + (pHost || "none") + "'; never silently substitute another journal's rules."
+      });
+      attachGuidance(issues, context || { title: p.journalName || "Guideline Domain Check", studyType: p.routeKey || "" });
+    }
+    return { ok: issues.length === 0, expectedDomain: pHost, capturedDomain: cHost, issues: issues };
+  }
+
   SMD.phase1 = {
     POSITIONING_PROMISE: POSITIONING_PROMISE,
     BANNED_MARKETING_CLAIMS: BANNED_MARKETING_CLAIMS,
@@ -2123,7 +2152,8 @@
     isValidOrcidChecksum: isValidOrcidChecksum,
     validateEmailAndOrcid: validateEmailAndOrcid,
     checkEthicsUploadFormat: checkEthicsUploadFormat,
-    buildSessionResumeState: buildSessionResumeState
+    buildSessionResumeState: buildSessionResumeState,
+    checkGuidelineCaptureDomain: checkGuidelineCaptureDomain
   };
 
   if (typeof module !== "undefined" && module.exports) {
