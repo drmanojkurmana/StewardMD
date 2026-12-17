@@ -22,7 +22,7 @@ test("loader facts are unique, short enough to read, and safe to place as HTML",
 test("each module gets the loader that fits it, and anything unknown gets the quiet spinner", () => {
   const { kindFor, KINDS } = createRequire(import.meta.url)("../smd-loader.js");
   const want = { KARDIOX: "heart", THOREX: "breath", NARKE: "capno", TOKOS: "ctg", ATLAS: "scan", SKNX: "image",
-    OPHTHALMOS: "eye", FUNDX: "eye", ENDOLAB: "scope", research: "think", PREP: "study", clinix: "study",
+    OPHTHALMOS: "eye", FUNDX: "eye", ENDOLAB: "scope", research: "think", PREP: "study", clinix: "clinix", CLINIX: "clinix", SURGX: "surgery",
     ward: "pulse", queue: "pulse", calculators: "pulse", icu: "pulse", undefined: "pulse" };
   for (const [name, kind] of Object.entries(want)) assert.equal(kindFor(name === "undefined" ? undefined : name), kind, name);
   for (const k of KINDS) assert.equal(kindFor(k), k);
@@ -61,4 +61,29 @@ test("funny lines are short, safe as HTML, and come about one in four, never two
   const st2 = {}, facts = [];
   while (facts.length < F.length) { const l = nextLine(st2, rnd); if (!JOKES.includes(l)) facts.push(l); }
   assert.equal(new Set(facts).size, F.length);
+});
+
+test("every loader the owner gave is used somewhere, 58 looks in all, and none turns in a circle", () => {
+  const { LOOKS, SLOT_LOOKS, KINDS, kindOfTokens } = createRequire(import.meta.url)("../smd-loader.js");
+  assert.equal(LOOKS.length, 58);
+  assert.equal(new Set(LOOKS).size, 58);
+  const used = new Set(Object.values(SLOT_LOOKS).flat());
+  for (const l of LOOKS) assert.ok(used.has(l), "not used anywhere: " + l);
+  for (const l of used) assert.ok(LOOKS.includes(l), "unknown look: " + l);
+  for (const k of KINDS) assert.ok(SLOT_LOOKS[k] && SLOT_LOOKS[k].length, "no looks for " + k);
+  // The 3 fixed drawings and the 5 styles x 9 specialties from StewardMD-Specialty-Loaders.html.
+  for (const l of ["ausc", "aperture", "signature"]) assert.ok(LOOKS.includes(l), l);
+  for (const st of ["pen", "focus", "dots", "layers", "motion"])
+    for (const sp of ["surgery", "medicine", "gyn", "obs", "endo", "gastro", "neuro", "cardio", "pulmo"]) assert.ok(LOOKS.includes(st + "-" + sp), st + "-" + sp);
+  assert.ok(!LOOKS.includes("pulse"), "the spinner is gone");
+  assert.ok(SLOT_LOOKS.heart.includes("pen-cardio") && SLOT_LOOKS.breath.includes("pen-pulmo") && SLOT_LOOKS.surgery.includes("pen-surgery") &&
+    SLOT_LOOKS.scope.includes("pen-endo") && SLOT_LOOKS.ctg.includes("pen-obs"), "specialties sit in their modules");
+  assert.equal(kindOfTokens(["surgxRoot"]), "surgery");
+  assert.equal(kindOfTokens(["clinixRoot"]), "clinix");
+});
+
+test("no rotating ring or spinner is left in the loader styles", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../smd-loader.js", import.meta.url), "utf8");
+  assert.ok(!/smd-ld-dial|smdLdSpin|smd-ld-pl\b/.test(src));
+  assert.ok(!/rotate\(360deg\)/.test(src));
 });

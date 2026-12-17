@@ -1,7 +1,7 @@
 /* test/run-loaders-ui.mjs - every loader kind in a real headless Chrome (CDP), on test/loaders-harness.html.
  *
  * Owner 2026-12-16: one heart loader everywhere did not suit every screen, and on 3D Anatomy it sat over the body and
- * hid the real progress bar. This checks, for each of the 11 kinds, inline (inside its module root, found by the real
+ * hid the real progress bar. This checks, for each of the 13 places and each of its looks (58 in all), inline (inside its module root, found by the real
  * skeletons.js) and as the full-screen cover, in light and dark, on 320 / 390 / 430 px phones and an iPad:
  *   - the right kind appears for the module, and only the study loader shows a fact inline
  *   - the picture sits inside the screen, nothing scrolls sideways, and the fact never overlaps the picture
@@ -62,18 +62,18 @@ async function shot(file, clip) {
 async function size(w, h, mobile) { await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: !!mobile }); }
 async function reduce(on) { await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: on ? "reduce" : "no-preference" }] }); }
 
-const KINDS = ["heart", "breath", "capno", "ctg", "scan", "image", "eye", "scope", "think", "study", "pulse"];
+const KINDS = ["heart", "breath", "capno", "ctg", "scan", "image", "eye", "scope", "think", "study", "clinix", "surgery", "pulse"];
 const SIZES = [["320", 320, 568, true], ["390", 390, 844, true], ["430", 430, 932, true], ["ipad", 820, 1180, false]];
 
 /* Layout facts for the loader on screen now. */
 const LAYOUT = `(() => {
   const ld = document.querySelector(".smd-ld"); if (!ld) return null;
-  /* The picture is the whole dial, so the line and the hint must clear the dial, not just the instrument on it. */
-  const vis = ld.querySelector(".smd-ld-dial").getBoundingClientRect(), fact = ld.querySelector(".smd-ld-fact"), hint = ld.querySelector(".smd-ld-hint");
+  /* The picture is the whole touch stage, so the line and the hint must clear the stage, not just the drawing on it. */
+  const vis = ld.querySelector(".smd-ld-st").getBoundingClientRect(), fact = ld.querySelector(".smd-ld-fact"), hint = ld.querySelector(".smd-ld-hint");
   const f = fact ? fact.getBoundingClientRect() : null, hb = hint ? hint.getBoundingClientRect() : null;
   const hit = (a, b) => !!(a && b) && !(a.top >= b.bottom - 0.5 || a.bottom <= b.top + 0.5 || a.left >= b.right || a.right <= b.left);
   const back = document.querySelector(".smd-ld-cover .smd-ld-back"), bb = back ? back.getBoundingClientRect() : null;
-  return { kind: ld.getAttribute("data-kind"), fact: !!fact, overlap: hit(f, vis), hint: !!hint,
+  return { kind: ld.getAttribute("data-kind"), look: ld.getAttribute("data-look"), fact: !!fact, overlap: hit(f, vis), hint: !!hint,
     hintClear: !hb || (!hit(hb, vis) && !hit(hb, f) && hb.left >= 0 && hb.right <= innerWidth && hb.bottom <= Math.max(innerHeight, ld.getBoundingClientRect().bottom)),
     backClear: !bb || (!hit(bb, vis) && !hit(bb, f)),
     serif: !f || /Georgia|serif/i.test(getComputedStyle(fact).fontFamily),
@@ -96,32 +96,37 @@ try {
   await size(390, 844, true);
   await call("Page.navigate", { url: BASE + "test/loaders-harness.html" });
   for (let i = 0; i < 40 && !(await ev(`!!(window.HARNESS && window.SMD_LOADER && window.SMD_SKEL_SEAM)`)); i++) await sleep(150);
-  ok(await ev(`!!(window.SMD_LOADER && SMD_LOADER.kinds && SMD_LOADER.kinds.length === 11)`), "smd-loader.js offers the 11 kinds");
+  ok(await ev(`!!(window.SMD_LOADER && SMD_LOADER.kinds && SMD_LOADER.kinds.length === 13)`), "smd-loader.js offers the 13 places");
+  const SETS = await ev(`SMD_LOADER.slotLooks`), LOOKS = await ev(`SMD_LOADER.looks`);
+  ok(LOOKS.length === 58 && new Set(LOOKS).size === 58, `58 different looks (got ${LOOKS.length})`);
+  ok(LOOKS.every(l => KINDS.some(k => SETS[k].includes(l))), "every look is used in at least one place");
+  /* The places each look is checked in: every look in every place that uses it, at 390 px; each place's first look elsewhere. */
+  const looksFor = (kind, label) => label === "390" ? SETS[kind] : [SETS[kind][0]];
 
   // 1. Every kind, inline and as the cover, light and dark, on every size.
   for (const [label, w, h, mobile] of SIZES) {
     await size(w, h, mobile);
     for (const dark of [false, true]) {
       await ev(`HARNESS.theme(${dark})`);
-      for (const kind of KINDS) {
+      for (const kind of KINDS) for (const look of looksFor(kind, label)) {
         for (const mode of ["inline", "cover"]) {
-          await ev(`HARNESS.clear()`);
+          await ev(`HARNESS.clear()`); await ev(`HARNESS.force(${JSON.stringify(look)})`);
           await ev(mode === "inline" ? `HARNESS.inline("${kind}")` : `HARNESS.cover("${kind}")`);
           await sleep(mode === "inline" ? 260 : 300);
           const L = await ev(LAYOUT);
-          const tag = `${kind} ${mode} ${label}px ${dark ? "dark" : "light"}`;
+          const tag = `${kind}/${look} ${mode} ${label}px ${dark ? "dark" : "light"}`;
           if (!L) { ok(false, tag + ": a loader appears"); continue; }
-          ok(L.kind === kind, `${tag}: shows the ${kind} loader (got ${L.kind})`);
-          const wantFact = mode === "cover" ? kind !== "pulse" : kind === "study";
-          ok(L.fact === wantFact, `${tag}: fact ${wantFact ? "shown" : "left out"}`);
+          ok(L.kind === kind && L.look === look, `${tag}: shows the ${kind} place with ${look} (got ${L.kind}/${L.look})`);
+          ok(L.fact, `${tag}: a fact or a funny line is shown`);
           ok(L.inside && !L.sideScroll, `${tag}: picture inside the screen, no sideways scroll (${L.visW}x${L.visH})` + (L.inside && !L.sideScroll ? "" : ": " + L.why));
           ok(!L.overlap, `${tag}: fact never overlaps the picture`);
-          ok(L.hint === (kind !== "pulse"), `${tag}: touch hint ${kind !== "pulse" ? "shown" : "left out (the spinner has nothing to read)"}`);
+          ok(L.hint, `${tag}: touch hint shown`);
+          ok(await ev(`!document.querySelector(".smd-ld-dial,.smd-ld-pl")`), `${tag}: no turning ring and no spinner`);
           ok(L.hintClear, `${tag}: hint clear of the picture and the line, inside the screen` + (L.hintClear ? "" : ": " + L.why));
           ok(L.backClear, `${tag}: back button clear of the picture and the line`);
           ok(L.serif, `${tag}: the line is set in serif`);
-          if (label === "390" || (kind === "heart" && mode === "cover")) await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
-          else if (kind === "study" || kind === "scan") await shot(`${kind}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
+          if (label === "390") await shot(`${kind}-${look}-${mode}-390-${dark ? "dark" : "light"}.png`);
+          else if (look === SETS[kind][0] && (kind === "heart" || kind === "surgery" || kind === "study")) await shot(`${kind}-${look}-${mode}-${label}-${dark ? "dark" : "light"}.png`);
         }
       }
     }
@@ -131,23 +136,24 @@ try {
   await size(390, 844, true);
   for (const dark of [false, true]) {
     await ev(`HARNESS.theme(${dark})`);
-    for (const kind of KINDS) {
-      await ev(`HARNESS.clear()`); await ev(`HARNESS.inline("${kind}")`); await sleep(300);
+    for (const kind of KINDS) for (const look of SETS[kind]) {
+      if (dark && look !== SETS[kind][0]) continue;
+      await ev(`HARNESS.clear()`); await ev(`HARNESS.force(${JSON.stringify(look)})`); await ev(`HARNESS.inline("${kind}")`); await sleep(300);
       const L = await ev(LAYOUT); if (!L) continue;
       const pad = 22, clip = { x: Math.max(0, L.vis.x - pad), y: Math.max(0, L.vis.y - pad), width: L.vis.w + pad * 2, height: L.vis.h + pad * 2 };
-      for (let f = 0; f < FRAMES; f++) { await shot(`frames/${dark ? "dark" : "light"}-${kind}-${String(f).padStart(2, "0")}.png`, clip); await sleep(110); }
+      for (let f = 0; f < FRAMES; f++) { await shot(`frames/${dark ? "dark" : "light"}-${kind}-${look}-${String(f).padStart(2, "0")}.png`, clip); await sleep(110); }
     }
   }
   await ev(`HARNESS.theme(false)`);
 
   // 3. Reduced motion: every animated part of every loader is paused.
   await reduce(true);
-  for (const kind of KINDS) {
-    await ev(`HARNESS.clear()`); await ev(`HARNESS.inline("${kind}")`); await sleep(260);
+  for (const kind of KINDS) for (const look of SETS[kind]) {
+    await ev(`HARNESS.clear()`); await ev(`HARNESS.force(${JSON.stringify(look)})`); await ev(`HARNESS.inline("${kind}")`); await sleep(260);
     const still = await ev(`(() => { const a = [...document.querySelectorAll(".smd-ld *")].filter(e => getComputedStyle(e).animationName !== "none");
       return { n: a.length, moving: a.filter(e => getComputedStyle(e).animationPlayState !== "paused").map(e => e.className.baseVal || e.className).slice(0, 3) }; })()`);
-    ok(still && still.moving.length === 0, `${kind}: holds still with reduced motion (${still && still.n} parts, moving: ${JSON.stringify(still && still.moving)})`);
-    if (kind === "scan" || kind === "eye" || kind === "scope") await shot(`${kind}-reduced-motion-390-light.png`);
+    ok(still && still.moving.length === 0, `${kind}/${look}: holds still with reduced motion (${still && still.n} parts, moving: ${JSON.stringify(still && still.moving)})`);
+    if (look === SETS[kind][0] && (kind === "scan" || kind === "eye" || kind === "scope" || kind === "surgery")) await shot(`${kind}-reduced-motion-390-light.png`);
   }
   await reduce(false);
 
@@ -166,8 +172,8 @@ try {
   const at = async (sel, fx, fy) => ev(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width * ${fx}, y: r.top + r.height * ${fy} }; })()`);
   const mouse = (type, p) => call("Input.dispatchMouseEvent", { type, x: p.x, y: p.y, button: "left", buttons: type === "mouseReleased" ? 0 : 1, clickCount: 1 });
   const tap = async (p) => { await mouse("mousePressed", p); await sleep(40); await mouse("mouseReleased", p); };
-  const open = async (kind) => {
-    await ev(`HARNESS.clear()`); await ev(`HARNESS.cover("${kind}")`); await sleep(750);
+  const open = async (kind, look) => {
+    await ev(`HARNESS.clear()`); await ev(`HARNESS.force(${JSON.stringify(look || kind)})`); await ev(`HARNESS.cover("${kind}")`); await sleep(750);
     await ev(`(window.__behind = 0, document.body.onclick = () => { window.__behind++; }, window.__pe = {}, window.__peOn || (window.__peOn = 1,
       ["pointerdown", "pointermove", "pointerup"].forEach(t => addEventListener(t, e => { __pe[t] = (__pe[t] || 0) + 1; __pe.last = t + " " + (e.target.className.baseVal || e.target.className) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY); }, true))), 1)`);
   };
@@ -212,17 +218,25 @@ try {
 
   await open("scope"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
   ok(await ev(`document.querySelector(".smd-ld-sco").classList.contains("zoom")`), "scope: a tap travels further in");
-  await open("pulse"); await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
-  ok(await ev(`document.querySelector(".smd-ld-pl").classList.contains("done") && !document.querySelector(".smd-ld-fact")`), "pulse: a tap shows the check, still with nothing to read");
-  await film(10);
+  for (const look of ["ausc", "aperture", "signature", "pen-cardio", "focus-pulmo", "dots-obs", "layers-neuro", "motion-surgery"]) {
+    const kind = KINDS.find(k => SETS[k].includes(look));
+    await open(kind, look); await film(3);
+    await tap(await at(".smd-ld-st", 0.5, 0.5)); await sleep(80);
+    ok(await ev(`(() => { const a = document.querySelector(".smd-ld-vis").getAnimations({ subtree: true }); return a.length > 0 && a.every(x => x.playbackRate > 2); })()`), `${look}: a tap quickens the drawing`);
+    ok(/Quicker/.test(await hint()) && await ev(`!!document.querySelector(".smd-ld-fact")`), `${look}: the hint answers the tap, and the line stays`);
+    await film(8);
+    ok(await ev(`window.__behind === 0`), `${look}: the tap never reaches the screen behind`);
+  }
 
   await reduce(true); await open("heart");
   await tap(await at(".smd-ld-st", 0.5, 0.45)); await sleep(60);
   ok(await ev(`!document.querySelector(".smd-ld-burst")`), "reduced motion: a tap stays still");
-  await reduce(false); await ev(`HARNESS.clear()`);
+  await reduce(false); await ev(`HARNESS.clear()`); await ev(`HARNESS.force(null)`);
 
-  // 6. Unknown modules and old callers: html() with no kind is the quiet spinner with nothing to read.
-  ok(await ev(`/data-kind="pulse"/.test(SMD_LOADER.html()) && !/smd-ld-fact/.test(SMD_LOADER.html())`), "html() with no kind is the spinner, no fact");
+  // 6. Unknown modules and old callers: html() with no kind is the "everything else" set, with a line, and each
+  //    place moves on to its next look every time it loads.
+  ok(await ev(`/data-kind="pulse"/.test(SMD_LOADER.html()) && /smd-ld-fact/.test(SMD_LOADER.html("pulse", false))`), "html() with no kind is the everything-else set, and still has a line");
+  ok(await ev(`(() => { const seen = new Set(); for (let i = 0; i < 12; i++) seen.add(/data-look="([^"]+)"/.exec(SMD_LOADER.html("ctg"))[1]); return seen.size === 11; })()`), "Tokos shows all 11 of its looks in turn");
   ok(await ev(`SMD_LOADER.kindFor("THOREX") === "breath" && SMD_LOADER.kindFor("ward") === "pulse"`), "module names map to their loader");
 } catch (e) {
   console.error(e); fails++;
