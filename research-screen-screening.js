@@ -746,6 +746,83 @@
     getLocalWizardState: function () {
       return getLocalWizardSnapshot();
     },
+    saveLocalWizardProgress: function (storageKey) {
+      var key = String(storageKey || "rmd_local_screening_progress_v1");
+      var decisionsById = {};
+      for (var i = 0; i < st.localRecords.length; i++) {
+        var r = st.localRecords[i] || {};
+        var rid = String(r.record_id || r.id || "");
+        if (rid && (r.reviewer1_timestamp || r.reviewer2_timestamp)) {
+          decisionsById[rid] = {
+            reviewer1_decision: r.reviewer1_decision || "",
+            reviewer2_decision: r.reviewer2_decision || "",
+            reviewer1_id: r.reviewer1_id || "",
+            reviewer2_id: r.reviewer2_id || "",
+            reviewer1_timestamp: r.reviewer1_timestamp || "",
+            reviewer2_timestamp: r.reviewer2_timestamp || "",
+            adjudicator_id: r.adjudicator_id || "",
+            adjudicator_timestamp: r.adjudicator_timestamp || "",
+            disagreement: r.disagreement || "no",
+            resolution_note: r.resolution_note || "",
+            screening_mode: r.screening_mode || ""
+          };
+        }
+      }
+      var payload = {
+        idx: st.localIdx || 0,
+        events: st.localEvents.slice(),
+        decisionsById: decisionsById,
+        savedAt: new Date().toISOString()
+      };
+      try {
+        if (G && G.localStorage && typeof G.localStorage.setItem === "function") {
+          G.localStorage.setItem(key, JSON.stringify(payload));
+        }
+      } catch (e) {}
+      st.localSavedNotice = "Saved progress (" + st.localEvents.length + " reviewed)";
+      if (st.localContainer) renderLocalWizard(st.localContainer);
+      return payload;
+    },
+    restoreLocalWizardProgress: function (storageKey) {
+      var key = String(storageKey || "rmd_local_screening_progress_v1");
+      var raw = null;
+      try {
+        if (G && G.localStorage && typeof G.localStorage.getItem === "function") {
+          raw = G.localStorage.getItem(key);
+        }
+      } catch (e) { raw = null; }
+      if (!raw) return null;
+      try {
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+        var map = (parsed.decisionsById && typeof parsed.decisionsById === "object") ? parsed.decisionsById : {};
+        for (var i = 0; i < st.localRecords.length; i++) {
+          var row = st.localRecords[i];
+          var rid = String((row && (row.record_id || row.id)) || "");
+          if (rid && map[rid]) {
+            var d = map[rid];
+            row.reviewer1_decision = d.reviewer1_decision;
+            row.reviewer2_decision = d.reviewer2_decision;
+            row.reviewer1_id = d.reviewer1_id;
+            row.reviewer2_id = d.reviewer2_id;
+            row.reviewer1_timestamp = d.reviewer1_timestamp;
+            row.reviewer2_timestamp = d.reviewer2_timestamp;
+            row.adjudicator_id = d.adjudicator_id;
+            row.adjudicator_timestamp = d.adjudicator_timestamp;
+            row.disagreement = d.disagreement;
+            row.resolution_note = d.resolution_note;
+            row.screening_mode = d.screening_mode;
+          }
+        }
+        st.localEvents = Array.isArray(parsed.events) ? parsed.events.slice() : [];
+        st.localIdx = Math.max(0, Math.min(Number(parsed.idx) || 0, Math.max(0, st.localFlaggedIds.length - 1)));
+        st.localSavedNotice = "Restored " + st.localEvents.length + " saved decisions";
+        if (st.localContainer) renderLocalWizard(st.localContainer);
+        return getLocalWizardSnapshot();
+      } catch (eParse) {
+        return null;
+      }
+    },
     mountLocalWizard: function (container, records, opts) {
       st.localContainer = container;
       return SMD.screens.screening.initLocalWizard(records, opts);
@@ -880,28 +957,45 @@
   function renderLocalWizard(container) {
     if (!container) return;
     var snap = getLocalWizardSnapshot();
-    var curId = snap.flaggedIds[Math.min(snap.currentIndex, Math.max(0, snap.flaggedIds.length - 1))] || "";
+    var totalQueue = snap.flaggedIds.length;
+    var curIdx = Math.max(0, Math.min(snap.currentIndex, Math.max(0, totalQueue - 1)));
+    var curId = snap.flaggedIds[curIdx] || "";
     var curRec = null;
     for (var i = 0; i < snap.records.length; i++) {
       if (String(snap.records[i].record_id || snap.records[i].id) === String(curId)) { curRec = snap.records[i]; break; }
     }
+    var doneCount = Math.min(snap.eventsCount, totalQueue);
+    var pctDone = totalQueue > 0 ? Math.round((doneCount / totalQueue) * 100) : 0;
+    var remaining = Math.max(0, totalQueue - doneCount);
+    var isDualMode = st.localScreeningMode === "dual_human_reviewer_with_third_adjudicator";
     var h = [];
-    h.push('<div class="rmd-local-scr-wizard" data-rmd-local-scr="1" style="padding:12px;border:1px solid var(--rmd-line,#CBD5E1);border-radius:10px;background:#FFFFFF;display:grid;gap:8px;max-width:420px;">');
-    h.push('  <div style="font:700 14px/1.3 sans-serif;">Clinician SR Screening &amp; Adjudication Wizard (' + esc(snap.eventsCount) + ' / ' + esc(snap.flaggedIds.length) + ' confirmed)</div>');
-    h.push('  <label style="font:500 12px/1.3 sans-serif;">Reviewer Name <input type="text" id="rmd_scr_reviewer_name" value="' + esc(st.localReviewerName) + '" style="width:100%;margin-top:4px;padding:6px;border:1px solid #CBD5E1;border-radius:6px;"></label>');
-    if (curRec && snap.eventsCount < snap.flaggedIds.length) {
-      h.push('  <div style="padding:8px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;font-size:12.5px;">');
-      h.push('    <div><strong>Record ID:</strong> ' + esc(curRec.record_id) + (String(curRec.disagreement || "").toLowerCase() === "yes" ? ' <span style="color:#B45309;font-weight:700;">[Disagreement - Adjudicate]</span>' : '') + '</div>');
+    h.push('<div class="rmd-local-scr-wizard" data-rmd-local-scr="1" style="box-sizing:border-box;width:100%;max-width:390px;padding:12px;border:1px solid var(--rmd-line,#CBD5E1);border-radius:10px;background:#FFFFFF;display:grid;gap:8px;overflow-x:hidden;">');
+    h.push('  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">');
+    h.push('    <span style="font:700 13.5px/1.3 sans-serif;color:#0F172A;">Screening Queue: ' + esc(doneCount) + ' / ' + esc(totalQueue) + ' (' + esc(pctDone) + '%)</span>');
+    h.push('    <span style="font:600 11px/1.2 sans-serif;padding:3px 7px;border-radius:999px;background:#E0F2FE;color:#0369A1;">' + esc(isDualMode ? "Dual Human + 3rd Adj" : "Single Reviewer") + '</span>');
+    h.push('  </div>');
+    h.push('  <div style="width:100%;height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;"><div style="width:' + esc(pctDone) + '%;height:100%;background:#059669;"></div></div>');
+    h.push('  <div style="font:500 11.5px/1.2 sans-serif;color:#475569;">' + esc(remaining) + ' remaining &middot; Item ' + esc(totalQueue ? (curIdx + 1) : 0) + ' of ' + esc(totalQueue) + (st.localSavedNotice ? (' &middot; ' + esc(st.localSavedNotice)) : '') + '</div>');
+    h.push('  <label style="font:500 12px/1.3 sans-serif;box-sizing:border-box;width:100%;">Reviewer Name <input type="text" id="rmd_scr_reviewer_name" value="' + esc(st.localReviewerName) + '" style="box-sizing:border-box;width:100%;margin-top:4px;padding:8px;min-height:40px;border:1px solid #CBD5E1;border-radius:6px;"></label>');
+    if (curRec && snap.eventsCount < totalQueue) {
+      h.push('  <div style="padding:10px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;font-size:12.5px;overflow-wrap:anywhere;">');
+      h.push('    <div><strong>Record ID:</strong> ' + esc(curRec.record_id) + (String(curRec.disagreement || "").toLowerCase() === "yes" ? ' <span style="color:#B45309;font-weight:700;">[Disagreement - 3rd Adj]</span>' : '') + '</div>');
       h.push('    <div style="margin-top:4px;">' + esc(curRec.citation || curRec.title || "") + '</div>');
-      if (curRec.exclusion_reason) h.push('    <div style="margin-top:4px;color:#475569;"><strong>Draft note:</strong> ' + esc(curRec.exclusion_reason) + '</div>');
+      if (curRec.exclusion_reason) h.push('    <div style="margin-top:4px;color:#475569;"><strong>Note:</strong> ' + esc(curRec.exclusion_reason) + '</div>');
       h.push('  </div>');
-      h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;">');
-      h.push('    <button type="button" data-rmd-local-decide="included" style="flex:1;padding:8px;border-radius:8px;background:#065F46;color:#FFF;border:0;font-weight:600;cursor:pointer;">Confirm Include</button>');
-      h.push('    <button type="button" data-rmd-local-decide="fulltext_excluded" style="flex:1;padding:8px;border-radius:8px;background:#991B1B;color:#FFF;border:0;font-weight:600;cursor:pointer;">Confirm Exclude</button>');
+      h.push('  <div style="display:flex;gap:6px;flex-wrap:wrap;">');
+      h.push('    <button type="button" data-rmd-local-decide="included" style="box-sizing:border-box;flex:1 1 100px;min-height:46px;padding:10px 8px;border-radius:8px;background:#065F46;color:#FFF;border:0;font-weight:600;font-size:12.5px;cursor:pointer;">Include</button>');
+      h.push('    <button type="button" data-rmd-local-decide="excluded_title_abstract" style="box-sizing:border-box;flex:1 1 100px;min-height:46px;padding:10px 8px;border-radius:8px;background:#B45309;color:#FFF;border:0;font-weight:600;font-size:12.5px;cursor:pointer;">Exclude (TA)</button>');
+      h.push('    <button type="button" data-rmd-local-decide="fulltext_excluded" style="box-sizing:border-box;flex:1 1 100px;min-height:46px;padding:10px 8px;border-radius:8px;background:#991B1B;color:#FFF;border:0;font-weight:600;font-size:12.5px;cursor:pointer;">Exclude (FT)</button>');
       h.push('  </div>');
     } else {
-      h.push('  <div style="color:#065F46;font-weight:600;">All ' + esc(snap.flaggedIds.length) + ' flagged records confirmed with real wall-clock timestamps.</div>');
+      h.push('  <div style="color:#065F46;font-weight:600;font-size:13px;">All ' + esc(totalQueue) + ' records completed (' + esc(snap.eventsCount) + ' timestamped events).</div>');
     }
+    h.push('  <div style="display:flex;gap:6px;flex-wrap:wrap;">');
+    h.push('    <button type="button" data-rmd-local-prev="1" style="box-sizing:border-box;flex:1;min-height:46px;padding:8px 6px;border-radius:8px;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-weight:600;font-size:12px;cursor:pointer;">Prev</button>');
+    h.push('    <button type="button" data-rmd-local-save="1" style="box-sizing:border-box;flex:1.4;min-height:46px;padding:8px 6px;border-radius:8px;background:#EEF2FF;color:#1D4ED8;border:1px solid #BFDBFE;font-weight:600;font-size:12px;cursor:pointer;">Save &amp; Resume Later</button>');
+    h.push('    <button type="button" data-rmd-local-next="1" style="box-sizing:border-box;flex:1;min-height:46px;padding:8px 6px;border-radius:8px;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-weight:600;font-size:12px;cursor:pointer;">Next Unreviewed</button>');
+    h.push('  </div>');
     h.push('</div>');
     container.innerHTML = h.join("\n");
     var revEl = container.querySelector("#rmd_scr_reviewer_name");
@@ -911,10 +1005,28 @@
       decBtns[bi].onclick = function () {
         var rInput = container.querySelector("#rmd_scr_reviewer_name");
         if (rInput && rInput.value.trim()) st.localReviewerName = rInput.value.trim();
-        var dec = curRec ? (curRec.consensus_stage || this.getAttribute("data-rmd-local-decide")) : this.getAttribute("data-rmd-local-decide");
-        SMD.screens.screening.recordLocalDecision(curId, dec, curRec && curRec.exclusion_reason);
+        var attrDec = this.getAttribute("data-rmd-local-decide");
+        if (isDualMode) {
+          SMD.screens.screening.recordDualHumanScreeningDecision(curId, attrDec, attrDec, { reason: curRec && curRec.exclusion_reason });
+        } else {
+          SMD.screens.screening.recordLocalDecision(curId, attrDec, curRec && curRec.exclusion_reason);
+        }
       };
     }
+    var prevBtn = container.querySelector("[data-rmd-local-prev]");
+    if (prevBtn) prevBtn.onclick = function () {
+      if (st.localIdx > 0) st.localIdx--;
+      renderLocalWizard(container);
+    };
+    var nextBtn = container.querySelector("[data-rmd-local-next]");
+    if (nextBtn) nextBtn.onclick = function () {
+      if (st.localIdx + 1 < st.localFlaggedIds.length) st.localIdx++;
+      renderLocalWizard(container);
+    };
+    var saveBtn = container.querySelector("[data-rmd-local-save]");
+    if (saveBtn) saveBtn.onclick = function () {
+      SMD.screens.screening.saveLocalWizardProgress();
+    };
   }
 
 })(typeof window !== "undefined" ? window : globalThis);

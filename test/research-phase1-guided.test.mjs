@@ -774,3 +774,77 @@ test("v48 phase1: recomputable attestationReceipt canonical payload + unbound_si
     assert.equal(phase1.getSha256(p.canonicalInput), p.attestationSha256);
   }
 });
+
+test("v50 phase1: pilot invite onboarding, rescue recorder, and real-session pass vs QA/rescue blocks", () => {
+  const invite = phase1.createPilotInviteLink({
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    baseUrl: "https://stewardmd.in/index.html",
+    invitedBy: "ResearchMD Lead"
+  });
+  assert.match(invite.inviteId, /^rmd_inv_[0-9a-f]{12}$/);
+  assert.ok(invite.inviteUrl.includes("rmd_pilot_invite=" + invite.inviteId));
+  assert.ok(Array.isArray(invite.onboardingChecklist) && invite.onboardingChecklist.length >= 3);
+
+  const qaSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "",
+    authenticatedUser: "",
+    isScriptedQaRun: true
+  });
+  assert.equal(qaSess.isFixture, true, "Empty or QA session must keep isFixture=true");
+  const qaFinal = phase1.finalizePilotSessionBundle(
+    qaSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(qaFinal.isGenuineUnaidedPass, false);
+
+  const rescuedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  assert.equal(rescuedSess.isFixture, false);
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(rescuedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotRescue(rescuedSess, { stepId: "step_3", reason: "Clarified CSV header", assistedBy: "Support", minutesLost: 4 });
+  phase1.recordPilotWouldPay(rescuedSess, true, "Very useful once explained", "INR 999");
+  const rescuedFinal = phase1.finalizePilotSessionBundle(
+    rescuedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(rescuedFinal.totalRescues, 1);
+  assert.equal(rescuedFinal.derivedOutcome.wouldPay, false, "Rescue must force wouldPay=false");
+  assert.equal(rescuedFinal.isGenuineUnaidedPass, false, "Any recorded rescue must block genuine unaided pass");
+
+  const unaidedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(unaidedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(unaidedSess, true, "Completed from messy Excel to PDF unaided", "INR 999");
+  const unaidedFinal = phase1.finalizePilotSessionBundle(
+    unaidedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(unaidedFinal.isFixture, false);
+  assert.equal(unaidedFinal.totalRescues, 0);
+  assert.equal(unaidedFinal.derivedOutcome.wouldPay, true);
+  assert.equal(unaidedFinal.isGenuineUnaidedPass, true);
+  assert.equal(phase1.getSha256(unaidedFinal.canonicalBundlePayload), unaidedFinal.bundleSha256);
+});
