@@ -5,6 +5,8 @@ atlas/3d/manifest.json as the FOURTH 3D source ("atlas", part flag 3), the defau
   python3 za_merge.py prep --work <za_export out dir>     # raw.json -> live3d.json (regions, canon, bounds)
   node pack3d.mjs live --in <work> --out atlas/3d --base <N> --prefix za- --json za.json --ratio 0.3 --error 0.003
   python3 za_merge.py merge --base <N> [--write]
+  MESHOPT_DIR=<dir> node pack3d.mjs atlas-lod --out atlas/3d --error 0.006   # phone LOD of the atlas body
+  python3 za_merge.py lod [--write]                       # atlas-lod.json -> manifest.atlas.lod
 
 WHY it is safe to drop in: Z-Anatomy is built on BodyParts3D and keeps its frame (kidneys, mandible
 and femurs coincide to the millimetre; checked in prep), so CT links and cut planes need no fit.
@@ -139,6 +141,9 @@ def merge(base, write):
     # muscles like a coat, so they start hidden in the viewer (Layers > Membranes; selection still shows them)
     hide = [p["id"] for p in za["parts"] if p.get("tints") == ["fascia"]]
     m["atlas"] = {"source": za["source"], "stats": za["stats"], "credit": CREDIT, "hide": hide}
+    lod = plan_lod(m)
+    if lod:
+        m["atlas"]["lod"] = lod
     m["stats"]["atlas_parts"] = len(za["parts"])
     chk = strip_atlas(m)
     for k in before:
@@ -153,11 +158,49 @@ def merge(base, write):
         print("checked; nothing written (pass --write)")
 
 
+def plan_lod(m):
+    """manifest.atlas.lod from atlas-lod.json, or None when it is missing or stale (an LOD chunk
+    whose full chunk is gone or changed size would show the wrong body; the viewer then keeps full)."""
+    path = os.path.join(OUT, "atlas-lod.json")
+    if not os.path.exists(path):
+        return None
+    lod = json.load(open(path))
+    full = {c["id"] for c in m["chunks"] if c.get("src") == SRC}
+    if {c["of"] for c in lod["chunks"]} != full or len(lod["chunks"]) != len(full):
+        print("atlas-lod.json does not match the atlas chunks; rebuild it (pack3d.mjs atlas-lod)")
+        return None
+    return {"ratio": lod["ratio"], "error": lod["error"], "chunks": lod["chunks"], "stats": lod["stats"]}
+
+
+def merge_lod(write):
+    path = os.path.join(OUT, "manifest.json")
+    m = load_manifest()
+    if "atlas" not in m:
+        sys.exit("no atlas body in the manifest")
+    lod = plan_lod(m)
+    if not lod:
+        sys.exit("no usable atlas-lod.json")
+    m["atlas"]["lod"] = lod
+    print("atlas LOD: %d chunks, %d -> %d triangles, %.1f -> %.1f MB gz" % (
+        len(lod["chunks"]), lod["stats"]["sourceTriangles"], lod["stats"]["triangles"],
+        lod["stats"]["sourceGz"] / 1e6, lod["stats"]["gz"] / 1e6))
+    if write:
+        open(path, "w", encoding="utf-8").write(json.dumps(m, separators=(",", ":"), ensure_ascii=False))
+        print("wrote", path)
+    else:
+        print("checked; nothing written (pass --write)")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "merge"])
+    ap.add_argument("cmd", choices=["prep", "merge", "lod"])
     ap.add_argument("--work")
     ap.add_argument("--base", type=int)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    prep(a.work) if a.cmd == "prep" else merge(a.base, a.write)
+    if a.cmd == "prep":
+        prep(a.work)
+    elif a.cmd == "lod":
+        merge_lod(a.write)
+    else:
+        merge(a.base, a.write)

@@ -13210,3 +13210,11 @@ only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choic
 work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
 SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
 Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.
+
+## 2026-12-17 - Whole-body 3D model removed from 3D Anatomy; Atlas body gets a phone LOD
+Owner, on a screenshot of 3D Anatomy with the Whole body tab and the whole-body living-CT 3D model crossed out:
+"Remove this ... model see how it looks". It is switched off by default behind `smd_atlas3d_wholebody` / `?a3dbody=1`
+(the data stays, so it can come back); Immersive CT opens on the living torso. This overrides his Dec 15 "don't hide
+anything" rule for that one model only. The 2D whole-body CT modules stay. Same day, "Install meshoptimizer": the
+Atlas (Z-Anatomy) body gets a phone LOD (40% fewer triangles, 19.4 -> 11.8 MB), used on touch devices like the
+reference body's. Details: modules/RadioAnatome 3D.md.
