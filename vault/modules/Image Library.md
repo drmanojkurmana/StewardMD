@@ -142,3 +142,7 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   steps via prep. Ophthalmos too (module repo PR 28, same `attribLine` with a tap-to-open fallback outside StewardMD; StewardMD's copies keep their patches, hashes in `test/ophthalmos-sync.json`). `kb/dist/imglib/*.json` were patched in place, not rebuilt: a rebuild with shorter credits frees
   COMMONS_BUDGET bytes, adds Commons items and shifts the redraw indexes that `kb/dist/imglib/place/` points at.
   Tests: `test/smd-attrib.test.mjs`, `test/image-library.test.mjs`.
+- **Exact redrawn pictures (owner 2026-12-17):** `redraw-figures.json` points at `figs-redraw/<book>-x/`; the small first
+  look is the same name as `.webp` under `figs-redraw/<book>/`, so upload BOTH when adding a figure
+  (`tools/upload-redraw-figures.mjs --dir`). `libraryOnly: true` keeps a figure out of lessons, modules and Ask MaiK.
+  Add new figures at the END of `redraw-figures.json`: `place/` shards point at library items by position.
