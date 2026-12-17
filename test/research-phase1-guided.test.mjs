@@ -381,4 +381,15 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.ok(messySr.cleanedCsv.includes("study_id,year,arm_event_tx,arm_n_tx,arm_event_ctrl,arm_n_ctrl,rob2_overall,extracted_date"));
   assert.ok(messySr.cleanedCsv.includes("S01,2020,14,100,28,100,Low,2026-05-04"));
   assert.ok(messySr.cleanupDiff.length >= 6);
+
+  // v32: case-control duplicate check must not false-collide distinct pairs sharing only case_age + case_sex
+  const ccMessy = phase1.ingestMessySpreadsheet([
+    ["Cardiology Matched Pairs"],
+    ["pair_id", "case_age", "ctrl_age", "case_sex", "ctrl_sex", "case_tfa_pct", "ctrl_tfa_pct"],
+    ["P1", "55", "54", "1", "1", "4.2", "2.1"],
+    ["P2", "55", "55", "1", "1", "3.8", "1.9"],
+    ["P1_DUP", "55", "54", "1", "1", "4.2", "2.1"]
+  ].map((r) => r.join(",")).join("\n"));
+  assert.equal(ccMessy.duplicatePatientRows.length, 1);
+  assert.equal(ccMessy.cleanedRowCount, 2);
 });
