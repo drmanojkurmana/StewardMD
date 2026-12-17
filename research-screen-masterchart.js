@@ -84,7 +84,7 @@
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
-      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false, isDiagnostic: false,
+      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false, isDiagnostic: false, isTutorial: false,
       figCustom: defaultFigCustom(),
       form: {
         group: "", outcomes: [], variables: [], outcome: "", predictors: [], robustHc3: false, a: "", b: "",
@@ -146,6 +146,12 @@
     mc.isStudy = mc.journey.indexOf("plan") >= 0;
     mc.isCohort = /cohort|survival|time to event/.test(t);
     mc.isDiagnostic = /diagnostic/.test(t) && !/review|synthesis/.test(t);
+    mc.isTutorial = !!(proj && proj.tutorial);
+  }
+
+  function isPatientUploadLocked() {
+    if (!mc || !mc.isStudy || mc.isTutorial) return false;
+    return mc.iecStatus !== "approved" && mc.iecStatus !== "waiver";
   }
 
   function currentStudyDesign() {
@@ -3183,7 +3189,13 @@
     if (mc.isRct && mc.ctri === false) {
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
-    if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
+    if (isPatientUploadLocked()) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><strong>Prepare-only mode:</strong> Patient data upload is locked until ethics committee approval or a waiver is recorded. You can still plan your study or try the sample sheet for practice.';
+      if (SMD.navigate) {
+        h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+      }
+      h += '</div>';
+    } else if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
       h += '<div class="rmd-banner rmd-banner-info" role="status"><span>The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</span>';
       if (SMD.navigate) {
         h += '<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
@@ -3233,8 +3245,12 @@
     var h = headHtml("Analyse my master chart", "Upload the Excel sheet with one row per patient. We pick the right tests and write Table 1 and the results.");
     h += '<div class="rmd-card rmd-mc-upload">';
     var sfOn = statFileEnabled();
-    h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
-    h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
+    if (isPatientUploadLocked()) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="upload-locked">Patient data upload locked until ethics approval</button>';
+    } else {
+      h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
+      h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
+    }
     var sampleLabel = mc.isCaseControl ? "Try a sample case-control sheet" : (mc.isCohort ? "Try a sample cohort sheet" : "Try with a sample thesis");
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
     if (loadLocal(mc.pid)) {
@@ -4721,6 +4737,11 @@
     var file = view.querySelector("#rmdMcFile");
     if (file) {
       file.onchange = function () {
+        if (isPatientUploadLocked()) {
+          mc.error = "Patient data upload is locked until ethics committee approval or a waiver is recorded.";
+          draw();
+          return;
+        }
         if (file.files && file.files[0]) handleFile(file.files[0]);
       };
     }

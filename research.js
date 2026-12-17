@@ -4334,11 +4334,18 @@
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
+      var readIecRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "iec", "iec").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
-        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; })
+        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
+        readIecRec
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -4355,7 +4362,8 @@
       var checklist = res[1] && (res[1].checklist || res[1]);
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
-      var formatCheck = res[4] || null;
+      var iecRec = res[4] || null;
+      var formatCheck = res[5] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4428,6 +4436,21 @@
         { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
         { done: checklistDone, yes: "The reporting checklist is complete.", no: "Some reporting checklist items are still missing.", screen: "checklist" }
       ];
+      var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
+      var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver");
+      var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch);
+      if (needsIecGate) {
+        items.push({
+          done: iecCleared,
+          yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
+          no: iecMismatch
+            ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
+            : "Ethics committee approval or waiver is not recorded yet.",
+          screen: "iec"
+        });
+      }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
       var allDone = true;
       var missingCount = 0;
@@ -4450,7 +4473,7 @@
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : "Fill in the study counts");
+        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : "Fill in the study counts"));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
       }
       h += '</div>';
@@ -4662,7 +4685,7 @@
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
-        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Complete approval and checklist items above to unlock submit.</span>';
+        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">' + (needsIecGate ? 'Complete approval, ethics, and checklist items above to unlock submit.' : 'Complete approval and checklist items above to unlock submit.') + '</span>';
         h += '  </div>';
       }
       h += '</div>';

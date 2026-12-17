@@ -956,3 +956,23 @@ test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consisten
     assert.doesNotThrow(() => new vm.Script(src));
   }
 });
+
+test("v56 Submit ethics gate + Master Chart prepare-only upload lock + strict ES5", () => {
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  const mcSrc = fs.readFileSync(path.join(ROOT, "research-screen-masterchart.js"), "utf8");
+
+  assert.match(rmdSrc, /G\.RMDStore\.get\(proj\.id,\s*"iec",\s*"iec"\)/);
+  assert.match(rmdSrc, /Ethics status is \\"Not submitted\\" while an approval reference is filled/);
+  assert.match(rmdSrc, /Ethics committee approval or waiver is not recorded yet\./);
+  assert.match(rmdSrc, /firstMissing === "iec" \? "Record ethics approval"/);
+
+  assert.match(mcSrc, /function isPatientUploadLocked\(\)/);
+  assert.match(mcSrc, /data-rmd-mc-iec-gate="1"/);
+  assert.match(mcSrc, /data-rmd-mc="upload-locked"/);
+  assert.match(mcSrc, /Patient data upload locked until ethics approval/);
+
+  for (const [name, src] of [["research.js", rmdSrc], ["research-screen-masterchart.js", mcSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
+  }
+});
