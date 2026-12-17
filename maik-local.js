@@ -254,6 +254,29 @@
     keep = keep.replace(/[\s,;:(\u2013\u2014-]+$/, "");
     return keep.replace(/[^a-z]+/gi, " ").trim().split(" ").length >= 5 ? keep + "." : "";
   }
+  /* THE SAME PHRASE AGAIN AND AGAIN (2026-12-18: 1 answer in 10 looped to the token limit, up to 89 s, inside a paragraph the two
+   * guards above do not see). A 60-character stretch written four times (eight in a table) is a loop; the answer ends where its second copy begins. */
+  var LOOP_LEN = 60;
+  function loopTimes(text, i) { return /^\s*\|/.test(text.slice(text.lastIndexOf("\n", i) + 1, i + 1)) ? 8 : 4; }   // rows of a comparison table share phrases
+  function loopAt(text) {
+    var seen = {}, i, w, e;
+    for (i = 0; i + LOOP_LEN <= text.length; i++) {
+      w = "_" + text.substr(i, LOOP_LEN); e = seen[w];
+      if (!e) seen[w] = { n: 1, last: i, second: -1 };
+      else if (i - e.last >= 20) {
+        e.n++; e.last = i; if (e.second < 0) e.second = i;
+        if (e.n >= loopTimes(text, i) && w.replace(/[^a-z]/gi, "").length >= 25) return e.second;
+      }
+    }
+    return -1;
+  }
+  function cutLoop(text) {
+    var at = loopAt(text), keep, end;
+    if (at < 0) return text;
+    keep = text.slice(0, /[.!?]/.test(text.charAt(at)) ? at + 1 : at) + " ";   // a full stop at the very end counts as one
+    end = Math.max(keep.lastIndexOf("\n"), keep.lastIndexOf(". ") + 1, keep.lastIndexOf("; "), keep.lastIndexOf(", "));
+    return (end > at / 2 ? keep.slice(0, end) : keep).replace(/[\s,;:|*\u2013\u2014-]+$/, "");
+  }
   function collapseRepeats(text, max) {
     var lines = String(text).split("\n"), seen = {}, out = [], dropped = false;
     for (var i = 0; i < lines.length; i++) {
@@ -263,7 +286,7 @@
       if (k) { seen[k] = (seen[k] || 0) + 1; if (seen[k] > max) { dropped = true; continue; } }
       out.push(lines[i]);
     }
-    return dropped ? out.join("\n").replace(/\s+$/, "") : text;
+    return cutLoop(dropped ? out.join("\n").replace(/\s+$/, "") : String(text));
   }
   /** True once a COMPLETE line of the stream is the fourth with the same key: the model is stuck, so
    *  generation is cancelled instead of burning the rest of the token budget. A legitimate third
@@ -271,6 +294,11 @@
   function isLooping(streamed) {
     var s = String(streamed), cut = s.lastIndexOf("\n");
     if (runawayAt(s.slice(cut + 1).slice(-700)) >= 0) return true;
+    var tail = s.slice(-LOOP_LEN), n = 0, from = Math.max(0, s.length - 4000);
+    if (tail.length === LOOP_LEN && tail.replace(/[^a-z]/gi, "").length >= 25) {
+      while ((from = s.indexOf(tail, from)) >= 0) { n++; from += 20; }
+      if (n >= loopTimes(s, s.length - LOOP_LEN)) return true;
+    }
     if (cut < 0) return false;
     var lines = s.slice(0, cut).split("\n"), seen = {};
     for (var i = 0; i < lines.length; i++) {
@@ -4333,7 +4361,7 @@
   }
 
   var API = {
-    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
+    SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, collapseRepeats: collapseRepeats, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
     estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,

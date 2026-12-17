@@ -35,3 +35,12 @@ test("library search: a page both searches found survives without the topic word
   assert.deepEqual(heads(true).sort(), ["Guide > Neck sprain", "Guide > Whiplash"]);
   assert.deepEqual(heads(false), ["Guide > Whiplash"]);
 });
+
+test("a sentence repeated inside one paragraph ends the answer; a comparison table with shared phrases is whole", () => {
+  const loop = "Continue ceftriaxone and check the fever chart daily. " + "Re-evaluate the need for steroids if the patient is not critically ill, as they are not indicated. ".repeat(30);
+  assert.equal(M.isLooping(loop), true);
+  const kept = M.collapseRepeats(loop, 2);
+  assert.ok(kept.length < 220, kept); assert.match(kept, /^Continue ceftriaxone/); assert.match(kept, /not indicated\.$/);
+  const table = "| Condition | CSF |\n|---|---|\n" + ["Bacterial", "Viral", "Fungal", "Tuberculous", "Sarcoid", "Lymphoma"].map((d) => `| ${d} | CSF: **lymphocytic pleocytosis**, **raised protein**, **low glucose**; onset over days |`).join("\n");
+  assert.equal(M.isLooping(table), false); assert.equal(M.collapseRepeats(table, 2), table);
+});
