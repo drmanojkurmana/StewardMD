@@ -7705,7 +7705,7 @@
       },
       academicMeta: acMeta || {},
       isThesisMode: isThesisMode,
-      requireEthicsCheck: !isDemo && !isCase && !isSr && !mObj.iecWaiver,
+      requireEthicsCheck: !isDemo && !mObj.iecWaiver,
       requireConsentCheck: !isDemo && !isSr && (!mObj.iecWaiver || isCase),
       requireDatasetTraceability: !isDemo,
       datasetHash: mObj.datasetHash || "",
@@ -8058,6 +8058,23 @@
     }
   }
 
+  function recordIntakeProvenance(man, field, value, source, extra) {
+    var m = man || st.manuscript;
+    if (!m || !field) return null;
+    if (!m.intakeProvenance || typeof m.intakeProvenance !== "object") m.intakeProvenance = {};
+    var rec = {
+      field: String(field),
+      value: value != null ? value : "",
+      source: String(source || "user-entered"),
+      timestamp: (extra && extra.timestamp) || new Date().toISOString()
+    };
+    if (extra && extra.fileName) rec.fileName = String(extra.fileName);
+    if (extra && extra.fileSha256) rec.fileSha256 = String(extra.fileSha256);
+    if (extra && extra.note) rec.note = String(extra.note);
+    m.intakeProvenance[rec.field] = rec;
+    return rec;
+  }
+
   function bindDatasetCsv(csvText, studyTypeOpt, manOpt) {
     if (!SMD.datasetEngine || typeof SMD.datasetEngine.computeFromDataset !== "function") {
       throw new Error("Dataset computation engine unavailable.");
@@ -8073,6 +8090,11 @@
     man.datasetColumns = res.columns || [];
     man.datasetAnalysisCode = res.analysisCode;
     man.datasetBoundAt = new Date().toISOString();
+    recordIntakeProvenance(man, "dataset", man.datasetName || (stype + "_dataset.csv"), "user-uploaded", {
+      fileName: man.datasetName || (stype + "_dataset.csv"),
+      fileSha256: res.datasetHash,
+      timestamp: man.datasetBoundAt
+    });
     st.manuscript = man;
     saveLocalManuscript(activeProjectId() || st.projectId, man);
     return res;
@@ -10699,6 +10721,7 @@
       datasetColumns: Array.isArray(man.datasetColumns) ? man.datasetColumns.slice() : null,
       datasetAnalysisCode: man.datasetAnalysisCode || "",
       datasetBoundAt: man.datasetBoundAt || "",
+      intakeProvenance: (man.intakeProvenance && typeof man.intakeProvenance === "object") ? man.intakeProvenance : null,
       tokens: man.tokens || null,
       keyPoints: Array.isArray(man.keyPoints) ? man.keyPoints.slice() : null,
       references: Array.isArray(man.references) ? man.references.slice() : null,
@@ -10752,6 +10775,7 @@
     if (Array.isArray(d.datasetColumns)) man.datasetColumns = d.datasetColumns.slice();
     if (d.datasetAnalysisCode) man.datasetAnalysisCode = d.datasetAnalysisCode;
     if (d.datasetBoundAt) man.datasetBoundAt = d.datasetBoundAt;
+    if (d.intakeProvenance && typeof d.intakeProvenance === "object") man.intakeProvenance = d.intakeProvenance;
     if (d.tokens && typeof d.tokens === "object") man.tokens = d.tokens;
     if (Array.isArray(d.keyPoints) && d.keyPoints.length) man.keyPoints = d.keyPoints.slice();
     if (Array.isArray(d.references) && d.references.length) man.references = d.references.slice();
@@ -10896,6 +10920,7 @@
     _sectionSidebarItems: sectionSidebarItems,
     _startManuscriptDraft: startManuscriptDraft,
     bindDatasetCsv: bindDatasetCsv,
+    _recordIntakeProvenance: recordIntakeProvenance,
     buildSubmissionPackageData: buildSubmissionPackageData,
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,

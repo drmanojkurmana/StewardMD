@@ -392,7 +392,7 @@
           });
         }
       }
-      if (o.requireEthicsCheck && !isCase && !isSr && !o.iecWaiver) {
+      if (o.requireEthicsCheck && !o.iecWaiver) {
         var iecRef = String(acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || (o.meta && o.meta.approvalNo) || "").trim();
         var iecOk = iecRef.length >= 4 && !/\[IEC|\[Author:|Pending|____|TBD/i.test(iecRef);
         if (!iecOk) {
