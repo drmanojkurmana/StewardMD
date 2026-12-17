@@ -448,8 +448,13 @@
         }
         var conMetaObj = o.consentFileMeta || man.consentFileMeta;
         if (conMetaObj) {
-          issues = issues.concat(validateUploadedDocument(conMetaObj, "consent", {}));
+          issues = issues.concat(validateUploadedDocument(conMetaObj, "consent", {
+            iecNumber: acMeta.approvalNo || (o.iec && (o.iec.reference || o.iec.approvalNo)) || "",
+            iecWaiver: !!o.iecWaiver,
+            studyKeywords: o.studyKeywords || null
+          }));
         }
+        issues = issues.concat(scanManuscriptQaLanguage(fullText, { isThesisMode: !!o.isThesisMode }));
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
         }
@@ -662,7 +667,71 @@
             fileName: fname,
             message: "Uploaded Consent file ('" + fname + "') does not contain signed patient/participant consent terminology."
           });
+          return issues;
         }
+        var iecConRef = String(ctx.iecNumber || "").trim();
+        var iecConTok = iecConRef ? iecConRef.split(/\s+/)[0] : "";
+        var embeddedIecMatch = txt.match(/\bIEC\/[A-Z0-9]+\/\d{4}\/\d+/i);
+        if (!ctx.iecWaiver && iecConTok && embeddedIecMatch && embeddedIecMatch[0].toLowerCase() !== iecConTok.toLowerCase()) {
+          issues.push({
+            severity: "P0",
+            code: "consent_study_mismatch",
+            fileName: fname,
+            expected: iecConTok,
+            message: "Uploaded Consent PDF ('" + fname + "') references IEC '" + embeddedIecMatch[0] + "' instead of '" + iecConTok + "'."
+          });
+        }
+        if (Array.isArray(ctx.studyKeywords) && ctx.studyKeywords.length) {
+          var txtLow = txt.toLowerCase();
+          var matchedKw = false;
+          for (var ki = 0; ki < ctx.studyKeywords.length; ki++) {
+            if (ctx.studyKeywords[ki] && txtLow.indexOf(String(ctx.studyKeywords[ki]).toLowerCase()) >= 0) {
+              matchedKw = true;
+              break;
+            }
+          }
+          if (!matchedKw) {
+            issues.push({
+              severity: "P0",
+              code: "consent_study_mismatch",
+              fileName: fname,
+              message: "Uploaded Consent PDF ('" + fname + "') does not appear to match the study topic or population (" + ctx.studyKeywords.slice(0, 3).join(", ") + ")."
+            });
+          }
+        }
+      }
+    }
+    return issues;
+  }
+
+  function scanManuscriptQaLanguage(renderedPdfText, opts) {
+    var issues = [];
+    var raw = String(renderedPdfText || "");
+    if (!raw) return issues;
+    var scanText = raw;
+    if (opts && opts.isThesisMode) {
+      var a3Idx = raw.lastIndexOf("Annexure III.");
+      var rIdx = a3Idx >= 0 ? raw.indexOf("References", a3Idx) : -1;
+      if (a3Idx >= 0) {
+        scanText = raw.slice(0, a3Idx) + "\n" + (rIdx > a3Idx ? raw.slice(rIdx) : "");
+      }
+    }
+    var rules = [
+      { rx: /\b[a-z0-9_-]+\.(?:csv|json)\b/i, label: "internal CSV/JSON filename" },
+      { rx: /\b(?:sr-search-log|sr-screening-log|sr-rob2|[a-z-]+-iec-approval\.pdf|[a-z-]+-consent\.pdf)\b/i, label: "internal supporting filename" },
+      { rx: /\b(?:glm|clogit|survdiff|rma)\s*\(|I\s*\(\s*arm\s*==/i, label: "raw R/statistical code" },
+      { rx: /\b(?:etdrs_grade|dm_duration_yr|hba1c_pct|uacr_mgg|sbp_mmhg|dr_status|followup_years|egfr_slope|baseline_egfr|dual_therapy_6m|death_censored|case_tfa_pct|ctrl_tfa_pct|case_exposed|ctrl_exposed|pair_id)\b/, label: "raw dataset column name" },
+      { rx: /\b(?:bound\s+(?:dataset|master\s*chart|laboratory\s+(?:panel|dataset)|CKD\s+cohort|dissertation\s+dataset|clinical\s+dataset|k\s*=)|regenerate\s+identically|dataset\s+CSV)\b/i, label: "internal QA/engineering phrasing" }
+    ];
+    for (var ri = 0; ri < rules.length; ri++) {
+      var m = scanText.match(rules[ri].rx);
+      if (m && m[0]) {
+        issues.push({
+          severity: "P0",
+          code: "qa_language_in_manuscript",
+          sample: m[0],
+          message: "Submission manuscript contains " + rules[ri].label + " ('" + m[0] + "'); move technical provenance to the Reproducibility Supplement."
+        });
       }
     }
     return issues;
@@ -796,6 +865,7 @@
     checkDummyAttachments: checkDummyAttachments,
     inspectPdfBytes: inspectPdfBytes,
     validateUploadedDocument: validateUploadedDocument,
+    scanManuscriptQaLanguage: scanManuscriptQaLanguage,
     checkPdfVsPackageReconciliation: checkPdfVsPackageReconciliation,
     evaluateManuscript: evaluateManuscript
   };

@@ -276,6 +276,7 @@ test("v11 deep binding: computeCase binds all 8 serial rows & computeSr exposes 
   assert.equal(rSr.stats.pooledRr, "0.35");
   assert.ok(Number(rSr.stats.hksjCiHi) > Number(rSr.stats.ciHi));
   assert.ok(Number(rSr.stats.piHi) > Number(rSr.stats.hksjCiHi));
+  assert.ok(Number(rSr.stats.dlPiLo) > 0 && Number(rSr.stats.dlPiHi) > Number(rSr.stats.dlPiLo));
   assert.equal(rSr.stats.trials.length, 5);
   assert.ok(rSr.stats.ctrlRiskPer1000 > 0);
 });

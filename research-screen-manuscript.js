@@ -6489,7 +6489,7 @@
         var piLo = isRatio ? Math.exp(resObj.predictionInterval.lower) : resObj.predictionInterval.lower;
         var piHi = isRatio ? Math.exp(resObj.predictionInterval.upper) : resObj.predictionInterval.upper;
         if (isFinite(piLo) && isFinite(piHi)) {
-          predStr = "; 95% prediction interval " + Number(piLo).toFixed(2) + " to " + Number(piHi).toFixed(2);
+          predStr = "; " + modelLabel + " 95% prediction interval " + Number(piLo).toFixed(2) + " to " + Number(piHi).toFixed(2);
         }
       }
       var i2Str = (resObj.heterogeneity && resObj.heterogeneity.i2 != null) ? Number(resObj.heterogeneity.i2).toFixed(1) : "0.0";
@@ -6612,7 +6612,7 @@
             tables.push({
               id: "sensitivity",
               caption: "Estimator robustness and sensitivity comparison across fixed-effect and random-effects models (" + measure + ").",
-              headers: ["Estimator / Model", "Pooled " + measure + " (95% CI)", "95% Prediction Interval", "Heterogeneity (I2, Q, tau2)"],
+              headers: ["Estimator / Model", "Pooled " + measure + " (95% CI)", "95% Prediction Interval (Estimator-Specific)", "Heterogeneity (I2, Q, tau2)"],
               colWidths: [28, 25, 18, 29],
               rows: sensRows,
               footnotes: looRangeTxt ? [looRangeTxt] : []
@@ -7842,6 +7842,23 @@
       authorsText: authTxt,
       iecLetterMeta: mObj.iecLetterMeta || null,
       consentFileMeta: mObj.consentFileMeta || null,
+      studyKeywords: (function () {
+        var rawT = String((pObj.title || mObj.title || "")).toLowerCase().split(/[^a-z0-9-]+/);
+        var stop = { study: 1, trial: 1, report: 1, patient: 1, patients: 1, based: 1, cohort: 1, control: 1, matched: 1, adults: 1, review: 1, analysis: 1, meta: 1, systematic: 1, hospital: 1, clinical: 1, cross: 1, sectional: 1, observational: 1, prospective: 1, first: 1, risk: 1, after: 1, severe: 1, induced: 1, resolving: 1, function: 1, pathway: 1, usual: 1, structured: 1, twelve: 1, month: 1, spectrum: 1, correlates: 1, prevalence: 1, intake: 1, dietary: 1, against: 1, controlled: 1, trials: 1 };
+        var kws = [];
+        for (var ki = 0; ki < rawT.length; ki++) {
+          var w = rawT[ki];
+          if (w && w.length >= 5 && !stop[w] && kws.indexOf(w) < 0) kws.push(w);
+        }
+        if (kws.length) {
+          var joined = rawT.join(" ");
+          if (joined.indexOf("ckd") >= 0) kws.push("ckd", "kidney", "nephrology");
+          if (joined.indexOf("ami") >= 0 || joined.indexOf("myocardial") >= 0) kws.push("myocardial", "cardiology", "ami");
+          if (joined.indexOf("isoniazid") >= 0) kws.push("hepatotoxicity", "liver", "dili");
+          if (joined.indexOf("retinopathy") >= 0 || joined.indexOf("diabetes") >= 0) kws.push("retinopathy", "ophthalmology", "t2dm");
+        }
+        return kws;
+      })(),
       meta: {
         requireCorrespondingEmail: !isDemo,
         requireAffiliations: !isDemo,
@@ -7916,7 +7933,7 @@
         inlineTableCaps.push(cm ? cm[0].toLowerCase() : "baseline characteristics");
       }
     }
-    var hasInlineStudyChars = /Aronson\s+1948/i.test(allBodyTextJoined) && /Ferguson\s*&\s*Simes/i.test(allBodyTextJoined);
+    var hasInlineStudyChars = inlineTableCaps.length > 0 && /\|\s*Aronson\s+1948/i.test(allBodyTextJoined) && /Ferguson\s*&\s*Simes/i.test(allBodyTextJoined);
     var filteredExtrasTables = [];
     var rawExtraTbls = extras.tables || [];
     for (var eti = 0; eti < rawExtraTbls.length; eti++) {

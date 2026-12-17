@@ -492,3 +492,28 @@ test("v11 upload gate: rejects blank stub PDFs & wrong-type PDFs, accepts multi-
   const realConMeta = gates.inspectPdfBytes(realConPdf, "consent.pdf");
   assert.equal(gates.validateUploadedDocument(realConMeta, "consent", {}).length, 0);
 });
+
+test("v12 gates: scanManuscriptQaLanguage blocks CSV/code/column leaks & validateUploadedDocument blocks semantic consent mismatch", () => {
+  const dirtyIssues = gates.scanManuscriptQaLanguage(
+    "Results from sr_dataset.csv using glm(event ~ I(arm == 'pathway')) and etdrs_grade from the bound dataset."
+  );
+  assert.ok(dirtyIssues.length >= 4);
+  assert.ok(dirtyIssues.every((x) => x.code === "qa_language_in_manuscript" && x.severity === "P0"));
+
+  const cleanProse = "Multivariable logistic regression evaluated age, baseline eGFR, systolic blood pressure, and diabetes mellitus across 220 adults.";
+  assert.equal(gates.scanManuscriptQaLanguage(cleanProse).length, 0);
+
+  const thesisWithDict = "Multivariable regression evaluated glycated hemoglobin.\nAnnexure III. Key to Masterchart\netdrs_grade | dm_duration_yr | hba1c_pct\nReferences\n1. Cheung N.";
+  assert.equal(gates.scanManuscriptQaLanguage(thesisWithDict, { isThesisMode: true }).length, 0);
+
+  const wrongStudyConsent = pdfFromSections("Consent Record", [
+    { heading: "Participant Consent", text: "Signed written informed consent voluntarily obtained for orthopedic knee arthroplasty protocol IEC/ORTHO/2025/09." }
+  ], { submissionMode: true });
+  const wrongStudyMeta = gates.inspectPdfBytes(wrongStudyConsent, "knee-consent.pdf");
+  const semIssues = gates.validateUploadedDocument(wrongStudyMeta, "consent", {
+    iecNumber: "IEC/KMC/2024/418",
+    iecWaiver: false,
+    studyKeywords: ["myocardial", "infarction", "cardiology"]
+  });
+  assert.ok(semIssues.some((x) => x.code === "consent_study_mismatch" && x.severity === "P0"));
+});

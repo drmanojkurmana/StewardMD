@@ -1073,11 +1073,15 @@
     var hksjPVal = tTwoSidedP(Math.abs(reMean) / Math.max(seH, 1e-8), dfH);
 
     var piLo = ciLo, piHi = ciHi;
+    var dlPiLo = ciLo, dlPiHi = ciHi;
     if (k >= 3) {
       var sdPi = Math.sqrt(tau2 + seH * seH);
       var tPi = tCrit95(k - 2);
       piLo = Math.exp(reMean - tPi * sdPi);
       piHi = Math.exp(reMean + tPi * sdPi);
+      var sdDlPi = Math.sqrt(tau2 + reSe * reSe);
+      dlPiLo = Math.exp(reMean - 1.96 * sdDlPi);
+      dlPiHi = Math.exp(reMean + 1.96 * sdDlPi);
     }
     var ctrlPer1k = totCtrl > 0 ? (totEv2 / totCtrl) * 1000 : 0;
     var vacExpPer1k = ctrlPer1k * rr;
@@ -1104,6 +1108,8 @@
         hksjP: normPVal(hksjPVal),
         piLo: piLo.toFixed(2),
         piHi: piHi.toFixed(2),
+        dlPiLo: dlPiLo.toFixed(2),
+        dlPiHi: dlPiHi.toFixed(2),
         i2: i2.toFixed(1) + "%",
         tau2: tau2.toFixed(3),
         q: Q.toFixed(2),
