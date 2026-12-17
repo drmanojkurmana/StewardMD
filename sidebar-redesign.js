@@ -1777,6 +1777,23 @@
     var lim = pg.classList.contains("sv2-root") ? 40 : 110;
     pg.addEventListener("scroll", function () { if (h) { h.classList.toggle("is-scrolled", pg.scrollTop > 2); h.classList.toggle("sv2-tshow", pg.scrollTop > lim); } }, { passive: true });
   }
+  // Apple look: the search sits under the large title; once it would scroll under the bar it floats at the bottom of
+  // the screen instead (.sv2-sfloat), with its old space kept so the list does not jump. It stays down while it has
+  // focus, so typing never moves it, and comes back up when the list is at the top again.
+  function v2searchFloat(pg) {
+    var s = pg.querySelector(".sv2-body>.sv2-search"); if (!s) return;
+    var inp = s.querySelector("input"), head = pg.querySelector(":scope > .sv2-head"), lim = 0;
+    function upd() {
+      var on = pg.classList.contains("sv2-sfloat");
+      if (!on) lim = s.offsetTop - (head ? head.offsetHeight : 56);
+      var want = pg.scrollTop > Math.max(8, lim) || (on && document.activeElement === inp && pg.scrollTop > 0);
+      if (want === on) return;
+      if (want) pg.style.setProperty("--sv2-sh", s.offsetHeight + "px");
+      pg.classList.toggle("sv2-sfloat", want);
+    }
+    pg.addEventListener("scroll", upd, { passive: true });
+    if (inp) inp.addEventListener("blur", function () { setTimeout(upd, 0); });
+  }
   /* iPad (owner 2026-12-16: "settings should be optimised for ipad"): the iPadOS Settings split view. On a tablet at
      768 px and wider the list stays on the left and the chosen page fills the pane on the right; tapping another row
      swaps the pane instead of stacking pages. Narrow Split View and phones keep the drill-down. Kill switch:
@@ -2043,14 +2060,17 @@
     var root = document.createElement("div"); root.className = "sv2-page sv2-root"; root.setAttribute("data-sv2-page", "root");
     root.innerHTML = v2nav("Settings", true) + '<div class="sv2-body"><div class="sv2-results" hidden aria-live="polite"></div><div class="sv2-groups">' + v2rootHTML() + "</div></div>";
     if (apple) {
-      // As on the iPhone: the round Back alone in the bar, the large title under it, then the search field, which stays
-      // pinned under the bar while the list scrolls. The small title shows in the bar once the large one is gone.
+      // As on the iPhone: the round Back alone in the bar, the large title under it, then the search field. Owner
+      // 2026-12-17 ("A and when scrolled bring it down"): once the list scrolls, the search floats at the bottom of the
+      // screen as on the iPhone, and goes back under the title when the list is back at the top. The small title shows
+      // in the bar once the large one is gone.
       var body = root.querySelector(".sv2-body"), srch = root.querySelector(".sv2-search");
       var big = document.createElement("h1"); big.className = "sv2-large"; big.textContent = "Settings";
       body.insertBefore(big, body.firstChild);
       if (srch) body.insertBefore(srch, big.nextSibling);
     }
     ov.appendChild(root); v2stack.push(root); v2onScroll(root);
+    if (apple) v2searchFloat(root);
     document.body.appendChild(ov);
     document.body.classList.add("sbr-set-open");
     v2applySplit(ov);

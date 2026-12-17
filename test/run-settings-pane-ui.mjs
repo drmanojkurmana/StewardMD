@@ -168,6 +168,30 @@ const CUT = `(() => {
   });
   return bad;
 })()`;
+// Owner 2026-12-17 ("A and when scrolled bring it down"): search under the title at the top, floating at the
+// bottom of the screen once the list scrolls, back under the title at the top again.
+const SEARCH_AT = (y) => `(() => {
+  const pg = document.querySelector('#sbrSettings .sv2-root'), s = pg && pg.querySelector('.sv2-search');
+  if (!pg || !s) return { err: 'no search' };
+  if (pg.scrollHeight - pg.clientHeight < ${y} + 20) return { skip: true };
+  pg.scrollTop = ${y}; pg.dispatchEvent(new Event('scroll'));
+  return { ok: true };
+})()`;
+const SEARCH_POS = `(() => {
+  const pg = document.querySelector('#sbrSettings .sv2-root'), s = pg.querySelector('.sv2-search'), r = s.getBoundingClientRect(), pr = pg.getBoundingClientRect();
+  return { float: pg.classList.contains('sv2-sfloat'), top: Math.round(r.top), gapBottom: Math.round(innerHeight - r.bottom), inside: r.left >= pr.left - 0.5 && r.right <= pr.right + 0.5, h: Math.round(r.height) };
+})()`;
+async function checkSearchFloat(tag) {
+  const st = await ev(SEARCH_AT(320));
+  if (st.skip) { ok(true, `${tag}: list too short to scroll, search stays under the title`); return; }
+  await sleep(500);
+  const down = await ev(SEARCH_POS);
+  ok(down.float && down.gapBottom >= 0 && down.gapBottom <= 60 && down.inside, `${tag}: scrolled, search floats at the bottom (${JSON.stringify(down)})`);
+  await shot(`${tag}-scrolled`);
+  await ev(SEARCH_AT(0)); await sleep(400);
+  const up = await ev(SEARCH_POS);
+  ok(!up.float && up.top < 260, `${tag}: back at the top, search returns under the title (${JSON.stringify(up)})`);
+}
 const LOOK = `(() => {
   const ov = document.querySelector('#sbrSettings');
   const tile = ov.querySelector('.sv2-root .sv2-row .sv2-tile'), title = ov.querySelector('.sv2-root .sv2-title');
@@ -219,6 +243,7 @@ try {
       const cut0 = await ev(CUT);
       ok(cut0.length === 0, `${tag}: no cut text in the list or General (${cut0.slice(0, 4).join(' | ')})`);
       await shot(`${tag}-settings`);
+      await checkSearchFloat(tag);
 
       /* Every row in the list. */
       const rows = await ev(`[...document.querySelectorAll('#sbrSettings .sv2-root [data-sv2-go], #sbrSettings .sv2-root [data-sbr-act]')].map(b => ({ go: b.getAttribute('data-sv2-go'), act: b.getAttribute('data-sbr-act') }))`);
@@ -325,6 +350,7 @@ try {
       const cut = await ev(CUT);
       ok(cut.length === 0, `${tag}: no cut text in the list (${cut.slice(0, 4).join(' | ')})`);
       await shot(`${tag}-settings`);
+      await checkSearchFloat(tag);
       await click('#sbrSettings [data-sv2-go="notifications"]'); await sleep(800);
       ok(await ev(`document.querySelectorAll('#sbrSettings .sv2-page').length === 2`), `${tag}: Notifications slides in over the list`);
       await shot(`${tag}-notifications`);

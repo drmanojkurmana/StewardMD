@@ -287,7 +287,17 @@ html body #sbrSettings.sv2.sv2-apple .sv2-head.is-scrolled{box-shadow:none}
 html body #sbrSettings.sv2.sv2-apple .sv2-head.sv2-tshow{box-shadow:0 .5px 0 var(--v2-sep)}
 /* Large title, then the search field pinned under the bar. */
 html body #sbrSettings.sv2.sv2-apple .sv2-large{margin:2px 0 14px;padding:0 0 0 2px;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:.011em;font-family:inherit;color:var(--v2-ink)}
-html body #sbrSettings.sv2.sv2-apple .sv2-body>.sv2-search{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;max-width:none;margin:0 -16px 18px;padding:0 16px 10px;background:var(--v2-bg)}
+html body #sbrSettings.sv2.sv2-apple .sv2-body>.sv2-search{position:relative;z-index:4;max-width:none;margin:0 -16px 18px;padding:0 16px 10px;background:transparent}
+/* Scrolled (owner 2026-12-17 "when scrolled bring it down"): the search floats at the bottom like the iPhone's,
+   frosted over the list; the space it left is kept under the large title so nothing jumps. */
+html body #sbrSettings.sv2.sv2-apple .sv2-root.sv2-sfloat .sv2-large{margin-bottom:calc(14px + var(--sv2-sh,54px) + 18px)}
+html body #sbrSettings.sv2.sv2-apple .sv2-root.sv2-sfloat .sv2-body>.sv2-search{position:fixed;z-index:6;top:auto;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;padding:0;animation:sv2-sfloat .32s cubic-bezier(.32,.72,0,1)}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root.sv2-sfloat .sv2-body>.sv2-search{right:auto;width:calc(var(--sv2-side) - 32px - env(safe-area-inset-left,0px))}
+html body #sbrSettings.sv2.sv2-apple .sv2-root.sv2-sfloat .sv2-search input{height:48px;line-height:48px;border-radius:24px;background-color:color-mix(in srgb,var(--v2-card) 86%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px var(--v2-sep),0 8px 28px rgba(0,0,0,.16)}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-apple .sv2-root.sv2-sfloat .sv2-search input{background-color:color-mix(in srgb,#2c2c2e 82%,transparent);box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.5)}
+html body #sbrSettings.sv2.sv2-apple .sv2-root .sv2-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@keyframes sv2-sfloat{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body #sbrSettings.sv2.sv2-apple .sv2-root.sv2-sfloat .sv2-body>.sv2-search{animation:none}}
 html body #sbrSettings.sv2.sv2-apple .sv2-search input{height:44px;line-height:44px;padding-left:42px;border-radius:22px;font-size:17px;background-position:14px center;background-size:19px}
 html body #sbrSettings.sv2.sv2-apple .sv2-body{padding-top:0}
 /* Groups and cards */

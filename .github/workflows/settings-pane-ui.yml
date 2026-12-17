@@ -35,7 +35,7 @@ jobs:
         run: SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/settings-pane node test/run-settings-pane-ui.mjs
       - name: Small copies of the key pictures in the log
         if: always()
-        run: node test/print-shots.mjs test-output/settings-pane '(ipad-1180x820-(light|dark)-(settings|appearance|experimental|profile|notifications-notifprefs)|phone-393x852-(light|dark)-(settings|general|notifications))\.jpg$'
+        run: node test/print-shots.mjs test-output/settings-pane '(ipad-1180x820-(light|dark)-(settings|scrolled|appearance|experimental|profile|notifications-notifprefs)|phone-393x852-(light|dark)-(settings|scrolled|general|notifications))\.jpg$'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
