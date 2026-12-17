@@ -961,16 +961,43 @@
         message: "Reviewer-1 vs Reviewer-2 timestamp offsets are mechanically constant (mean +" + regPair.mu + "s, SD " + regPair.sd + "s); remove synthetic dual-reviewer timestamps or disclose single-reviewer triage."
       });
     }
-    var isFixtureOrSingle = !!(prov && (prov.isFixtureScreening === true || /single_reviewer|fixture|triage|automated/i.test(String(prov.screeningModeUsed || ""))));
+    var isFixtureFlag = !!(prov && (prov.isFixtureScreening === true || /fixture|demo/i.test(String(prov.provenanceMode || "")) || /fixture|demo/i.test(String(prov.screeningModeUsed || ""))));
+    if (isFixtureFlag) {
+      issues.push({
+        severity: "P0",
+        code: "fixture_screening_in_green",
+        provenanceMode: String((prov && prov.provenanceMode) || ""),
+        screeningModeUsed: String((prov && prov.screeningModeUsed) || ""),
+        message: "Fixture/demo screening provenance (" + String((prov && (prov.provenanceMode || prov.screeningModeUsed)) || "fixture") + ") cannot be exported as a GREEN journal submission. Complete real clinician screening in the Step 3 Screening Wizard or downgrade to RED Demo Preview."
+      });
+    }
+    var isSingleReviewerMode = !!(prov && /single_reviewer|automated_ta_prefilter/i.test(String(prov.screeningModeUsed || "")));
+    if (isSingleReviewerMode && !isFixtureFlag) {
+      var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
+      var hasRealWizardTs = false;
+      for (var wi = 0; wi < wizEvents.length; wi++) {
+        if (wizEvents[wi] && wizEvents[wi].timestamp && isFinite(Date.parse(String(wizEvents[wi].timestamp)))) {
+          hasRealWizardTs = true;
+          break;
+        }
+      }
+      if (!hasRealWizardTs) {
+        issues.push({
+          severity: "P0",
+          code: "synthetic_screening_provenance",
+          message: "Real single-reviewer screening mode requires genuine clinicianWizardEvents timestamps for adjudicated full-text and discrepancy decisions."
+        });
+      }
+    }
     var txt = String(manuscriptText || "");
-    if (isFixtureOrSingle && txt) {
-      var claimsDualHuman = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps/i.test(txt);
-      var disclosesSingle = /single[- ]reviewer|automated\s+triage|deterministic\s+triage|fixture\s+screening/i.test(txt);
+    if ((isFixtureFlag || isSingleReviewerMode) && txt) {
+      var claimsDualHuman = /screened\s+independently\s+in\s+duplicate|attributed\s+dual[- ]reviewer|timestamped\s+reviewer\s+provenance|with\s+monotonic\s+timestamps|two\s+reviewers\s+independently\s+extracted/i.test(txt);
+      var disclosesSingle = /single[- ]reviewer|automated\s+triage|automated\s+pre[- ]?filter|deterministic\s+triage|fixture\s+screening/i.test(txt);
       if (claimsDualHuman || !disclosesSingle) {
         issues.push({
           severity: "P0",
           code: "synthetic_screening_provenance",
-          message: "Screening provenance reflects fixture/single-reviewer triage, but manuscript text claims independent duplicate human screening or omits single-reviewer disclosure."
+          message: "Screening provenance reflects single-reviewer/fixture workflow, but manuscript text claims independent duplicate human screening or omits single-reviewer disclosure under PRISMA 2020 Item 8."
         });
       }
     }
@@ -982,6 +1009,49 @@
     var txt = String(manuscriptText || "");
     var claimsLocked = /(?:(?:externally[- ]locked|pre[- ]?locked|locked(?:\s+(?:pre[- ]?query|before\s+query))?)\s+sentinel|sentinel[s]?(?:\s+trials?)?[^.\n]{0,80}\blocked\b)/i.test(txt);
     if (!claimsLocked && !sentinelLock) return issues;
+    if (sentinelLock && typeof sentinelLock === "object") {
+      if (String(sentinelLock.canonicalSerializationFormat || "") !== "newline_sorted_unique_ids_utf8") {
+        issues.push({
+          severity: "P0",
+          code: "unverified_sentinel_lock",
+          message: "sr-sentinel-lock record must declare canonicalSerializationFormat='newline_sorted_unique_ids_utf8' so the SHA-256 digest can be verified independently."
+        });
+      } else if (Array.isArray(sentinelLock.sentinelList) && sentinelLock.sentinelList.length) {
+        var uniqMap = {};
+        var idArr = [];
+        for (var si = 0; si < sentinelLock.sentinelList.length; si++) {
+          var item = sentinelLock.sentinelList[si];
+          var rawId = (item && typeof item === "object") ? String(item.pmid || item.doi || item.nct_id || "").trim() : String(item || "").trim();
+          if (rawId && !uniqMap[rawId]) {
+            uniqMap[rawId] = true;
+            idArr.push(rawId);
+          }
+        }
+        idArr.sort();
+        var canonPayload = idArr.join("\n") + "\n";
+        var shaFn = (SMD.datasetEngine && typeof SMD.datasetEngine.sha256Hex === "function")
+          ? SMD.datasetEngine.sha256Hex
+          : (typeof require === "function" ? require("./research-dataset-engine.js").sha256Hex : null);
+        if (sentinelLock.canonicalPayload != null && String(sentinelLock.canonicalPayload) !== canonPayload) {
+          issues.push({
+            severity: "P0",
+            code: "unverified_sentinel_lock",
+            message: "sr-sentinel-lock canonicalPayload does not match sorted unique newline-delimited IDs."
+          });
+        } else if (shaFn) {
+          var expHash = shaFn(canonPayload);
+          if (String(sentinelLock.sentinelListSha256 || "") !== expHash) {
+            issues.push({
+              severity: "P0",
+              code: "unverified_sentinel_lock",
+              expectedHash: expHash,
+              actualHash: String(sentinelLock.sentinelListSha256 || ""),
+              message: "sr-sentinel-lock SHA-256 mismatch (expected " + expHash.slice(0, 12) + "..., found " + String(sentinelLock.sentinelListSha256 || "").slice(0, 12) + "...)."
+            });
+          }
+        }
+      }
+    }
     if (claimsLocked) {
       if (!sentinelLock || typeof sentinelLock !== "object" || !sentinelLock.lockedAt || !sentinelLock.sentinelListSha256 || !Array.isArray(sentinelLock.sentinelList) || !sentinelLock.sentinelList.length) {
         issues.push({
@@ -993,13 +1063,14 @@
       }
       var lockMs = Date.parse(String(sentinelLock.lockedAt));
       var execMs = executedAt ? Date.parse(String(executedAt)) : NaN;
-      if (!isFinite(lockMs) || (isFinite(execMs) && lockMs >= execMs)) {
+      var gapMs = (isFinite(lockMs) && isFinite(execMs)) ? (execMs - lockMs) : NaN;
+      if (!isFinite(lockMs) || (isFinite(execMs) && gapMs < 1000) || sentinelLock.distinctWizardEvent !== true) {
         issues.push({
           severity: "P0",
           code: "unverified_sentinel_lock",
           lockedAt: String(sentinelLock.lockedAt || ""),
           executedAt: String(executedAt || ""),
-          message: "Sentinel list lock timestamp (" + String(sentinelLock.lockedAt || "missing") + ") must precede live search execution (" + String(executedAt || "unknown") + ")."
+          message: "Pre-query sentinel lock claim requires a distinct pre-execution wizard lock event (>= 1s before search execution, distinctWizardEvent=true); otherwise describe them honestly as 'sentinels from prior systematic reviews'."
         });
       }
     }
@@ -1184,16 +1255,54 @@
           var rd = rec.doi != null ? String(rec.doi).trim().toLowerCase() : "";
           var rn = (rec.nct_id != null ? String(rec.nct_id) : (rec.nctId != null ? String(rec.nctId) : "")).trim().toUpperCase();
           var rt = normPrismaTitleGate(rec.title);
-          if ((rp && cb.seenPmid[rp]) || (rd && cb.seenDoi[rd]) || (rn && cb.seenNct[rn]) || (rt && cb.seenTitle[rt])) {
+          if ((rp && cb.seenPmid[rp]) || (rd && cb.seenDoi[rd]) || (rn && cb.seenNct[rn])) {
             continue;
+          }
+          var priorT = rt ? cb.seenTitle[rt] : null;
+          if (priorT) {
+            var cp = Boolean(rp && priorT.pmid && rp !== priorT.pmid);
+            var cd = Boolean(rd && priorT.doi && rd !== priorT.doi);
+            var cn = Boolean(rn && priorT.nct_id && rn !== priorT.nct_id);
+            if (!cp && !cd && !cn) {
+              continue;
+            }
           }
           if (rp) cb.seenPmid[rp] = true;
           if (rd) cb.seenDoi[rd] = true;
           if (rn) cb.seenNct[rn] = true;
-          if (rt) cb.seenTitle[rt] = true;
+          if (rt && !cb.seenTitle[rt]) cb.seenTitle[rt] = { pmid: rp, doi: rd, nct_id: rn };
           cb.uniqueCount++;
         }
       }
+    }
+    var exportedPmidsMap = {};
+    var exportedPmidList = [];
+    for (var exi = 0; exi < exps.length; exi++) {
+      var exRecs = Array.isArray(exps[exi].records) ? exps[exi].records : [];
+      for (var er = 0; er < exRecs.length; er++) {
+        var ep = exRecs[er] && exRecs[er].pmid != null ? String(exRecs[er].pmid).trim() : "";
+        if (ep && !exportedPmidsMap[ep]) {
+          exportedPmidsMap[ep] = true;
+          exportedPmidList.push(ep);
+        }
+      }
+    }
+    var screenedPmidsMap = {};
+    for (var sci = 0; sci < scr.length; sci++) {
+      var spm = scr[sci] && scr[sci].pmid != null ? String(scr[sci].pmid).trim() : "";
+      if (spm) screenedPmidsMap[spm] = true;
+    }
+    var missingPmids = [];
+    for (var mpi = 0; mpi < exportedPmidList.length; mpi++) {
+      if (!screenedPmidsMap[exportedPmidList[mpi]]) missingPmids.push(exportedPmidList[mpi]);
+    }
+    if (missingPmids.length > 0) {
+      issues.push({
+        severity: "P0",
+        code: "prisma_title_collision_drop",
+        droppedPmids: missingPmids,
+        message: "Exported distinct PMID(s) (" + missingPmids.slice(0, 5).join(", ") + ") vanished during deduplication and are missing from screening decisions; never merge distinct PMIDs/DOIs by normalized title alone."
+      });
     }
     var unionDbTotal = 0;
     var unionRegTotal = 0;
@@ -2369,10 +2478,24 @@
         help: "Open ResearchMD -> PRISMA Flow -> Apply Canonical Per-Database Union Counts."
       },
       unverified_sentinel_lock: {
-        what: "Manuscript describes 'externally locked sentinels' without an archived pre-query sr-sentinel-lock record preceding search execution.",
-        why: "Claiming sentinels were locked before querying requires a hash-verified, pre-execution timestamped lock record; otherwise describe them as sentinels from prior SRs.",
-        next: "Archive sr-sentinel-lock.json with SHA-256 and a timestamp strictly earlier than executedAt, or replace 'locked' phrasing with 'sentinels from prior systematic reviews'.",
-        help: "Open ResearchMD -> Sentinel Validation -> Lock Sentinel List Before Live Search Execution."
+        what: "Sentinel metadata is missing a recomputable newline_sorted_unique_ids_utf8 SHA-256 hash or asserts a same-run/post-query lock.",
+        why: "Claiming sentinels were locked pre-query requires an earlier distinct wizard event and verifiable SHA-256 payload; otherwise describe them as sentinels from prior SRs.",
+        next: "Compute sentinelListSha256 from canonical sorted newline-delimited IDs in sr-sentinel-lock.json and use honest 'sentinels from prior systematic reviews' wording unless locked earlier.",
+        help: "Open ResearchMD -> Sentinel Validation -> Verify Sentinel SHA-256 Digest & Wording."
+      },
+      prisma_title_collision_drop: {
+        what: "Distinct exported PMID(s) (" + (Array.isArray(it.droppedPmids) ? it.droppedPmids.join(", ") : "see log") + ") were silently dropped during deduplication (title-collision bug).",
+        why: "Different studies with identical short titles (such as 'BCG vaccination') share titles but have distinct PMIDs; dropping them breaks PRISMA flow accounting.",
+        next: "Re-run ID-aware non-conflicting deduplication so distinct PMIDs/DOIs never merge on title alone, and review sr-dedup-reconciliation.json.",
+        help: "Open ResearchMD -> PRISMA Deduplication -> Recompute Non-Conflicting Database Union."
+      },
+      fixture_screening_in_green: {
+        what: "Current screening provenance is a QA fixture or demo triage file rather than real clinician screening decisions.",
+        why: "Shipping pre-generated fixture screening decisions in a GREEN submission presents fixture triage as your own clinical work, risking accidental misconduct.",
+        next: "Complete real record screening in the Screening Wizard (confirming or overriding pre-filtered TA tags and adjudicating full-text articles with live session timestamps), then copy the PRISMA 2020 Item 8 single-reviewer disclosure template.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Confirm/Override Record-by-Record with Live Progress.",
+        tpl: "PRISMA 2020 Item 8 Single-Reviewer + Automated Pre-Filter Disclosure Template",
+        ex: "Records were pre-filtered using deterministic keyword rules and verified via single-reviewer wizard evaluation under PRISMA 2020 Item 8."
       }
     };
 

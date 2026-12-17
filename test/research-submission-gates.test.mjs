@@ -933,9 +933,18 @@ test("v21 gates: unresolved_template_variable, synthetic_screening_provenance, p
   }));
   assert.ok(gates.checkScreeningProvenanceIntegrity(syntheticRows, null, "Screened").some((e) => e.code === "synthetic_screening_provenance"));
   assert.ok(gates.checkScreeningProvenanceIntegrity([], { isFixtureScreening: true, timestampsBackfilled: false }, "All records were screened independently in duplicate with timestamped reviewer provenance.").some((e) => e.code === "synthetic_screening_provenance"));
+  assert.ok(gates.checkScreeningProvenanceIntegrity([
+    { record_id: "R1", reviewer1_timestamp: "", reviewer2_timestamp: "" }
+  ], { isFixtureScreening: true, provenanceMode: "QA_TEST_FIXTURE_SCREENING", timestampsBackfilled: false, screeningModeUsed: "single_reviewer_ai_assisted_triage_fixture" }, "Screened under disclosed single-reviewer automated triage fixture under PRISMA 2020 Item 8.").some((e) => e.code === "fixture_screening_in_green"));
   assert.equal(gates.checkScreeningProvenanceIntegrity([
     { record_id: "R1", reviewer1_timestamp: "", reviewer2_timestamp: "" }
-  ], { isFixtureScreening: true, timestampsBackfilled: false, screeningModeUsed: "single_reviewer_ai_assisted_triage_fixture" }, "Screened under disclosed single-reviewer automated triage fixture under PRISMA 2020 Item 8.").length, 0);
+  ], {
+    isFixtureScreening: false,
+    provenanceMode: "REAL_WIZARD_SINGLE_REVIEWER_WITH_AUTOMATED_PREFILTER",
+    timestampsBackfilled: false,
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    clinicianWizardEvents: [{ record_id: "R1", action: "adjudicated_include", timestamp: "2026-12-17T06:50:00Z" }]
+  }, "Screened via disclosed single-reviewer wizard evaluation with automated TA pre-filter under PRISMA 2020 Item 8.").length, 0);
 
   const pubmedOverlapExports = [
     { database: "PubMed (MEDLINE)", sourceType: "database", fileName: "pm1.csv", fileSha256: "h1", records: [{ pmid: "1", title: "T1" }, { pmid: "2", title: "T2" }] },
@@ -968,15 +977,75 @@ test("v21 gates: unresolved_template_variable, synthetic_screening_provenance, p
   const cleanGuides21 = [
     "missing_real_authors", "missing_corresponding_email", "demo_submission_blocked",
     "cohort_balance_contradiction", "matched_requires_conditional",
-    "unresolved_template_variable", "synthetic_screening_provenance", "prisma_arm_double_count", "unverified_sentinel_lock"
+    "unresolved_template_variable", "synthetic_screening_provenance", "prisma_arm_double_count", "unverified_sentinel_lock",
+    "prisma_title_collision_drop", "fixture_screening_in_green"
   ].map((c) => gates.buildGuidedRecovery({ code: c, message: "Flagged " + c }, realCtx21));
   assert.equal(gates.checkGuidanceQuality(cleanGuides21).length, 0);
 
+  const { sha256Hex } = require("../research-dataset-engine.js");
+  const validLockPayload = "18891458\n326347\n";
+  const validLockSha = sha256Hex(validLockPayload);
   assert.ok(gates.checkSentinelLockEvidence("Tested against externally locked sentinels.", null, "2026-12-17T12:00:00Z").some((e) => e.code === "unverified_sentinel_lock"));
   assert.ok(gates.checkSentinelLockEvidence("2/5 sensitivity against sentinels from Colditz 1994 and Mangtani 2014 locked pre-query.", null, "2026-12-17T12:00:00Z").some((e) => e.code === "unverified_sentinel_lock"));
   assert.equal(gates.checkSentinelLockEvidence("Tested against externally locked sentinels.", {
     lockedAt: "2026-12-17T11:55:00Z",
-    sentinelListSha256: "abc123",
+    distinctWizardEvent: true,
+    canonicalSerializationFormat: "newline_sorted_unique_ids_utf8",
+    canonicalPayload: validLockPayload,
+    sentinelListSha256: validLockSha,
     sentinelList: ["18891458", "326347"]
   }, "2026-12-17T12:00:00Z").length, 0);
+});
+
+test("v22 gates: non-conflicting title-collision dedup & prisma_title_collision_drop, fixture_screening_in_green, recomputable sentinel hash & gap", () => {
+  const { computePrismaFromRecords, sha256Hex } = require("../research-dataset-engine.js");
+  const collisionExports = [
+    {
+      database: "PubMed (MEDLINE General MeSH+Abstract)",
+      sourceType: "database",
+      fileName: "mesh.csv",
+      fileSha256: "hmesh",
+      records: [
+        { record_id: "PMM-001", pmid: "900001", title: "BCG vaccination" },
+        { record_id: "PMM-002", pmid: "6112370", title: "BCG vaccination" }
+      ]
+    }
+  ];
+  const scrAll = [
+    { record_id: "PMM-001", pmid: "900001", consensus_stage: "excluded_title_abstract" },
+    { record_id: "PMM-002", pmid: "6112370", consensus_stage: "excluded_title_abstract" }
+  ];
+  const prismaOk = computePrismaFromRecords(collisionExports, scrAll);
+  assert.equal(prismaOk.recordsIdentified, 2);
+  assert.equal(prismaOk.duplicatesRemoved, 0);
+  assert.equal(gates.checkPrismaRecordDerivation(prismaOk, collisionExports, scrAll).length, 0);
+
+  const scrDropped = [
+    { record_id: "PMM-001", pmid: "900001", consensus_stage: "excluded_title_abstract" }
+  ];
+  assert.ok(gates.checkPrismaRecordDerivation(Object.assign({}, prismaOk, { recordsScreened: 1, duplicatesRemoved: 1, recordsExcluded: 1 }), collisionExports, scrDropped).some((e) => e.code === "prisma_title_collision_drop" && e.droppedPmids.includes("6112370")));
+
+  const lockPayload = "18891458\n326347\n";
+  const goodSha = sha256Hex(lockPayload);
+  assert.ok(gates.checkSentinelLockEvidence("Sentinels from prior systematic reviews.", {
+    lockedAt: "2026-12-17T11:59:59.983Z",
+    canonicalSerializationFormat: "newline_sorted_unique_ids_utf8",
+    canonicalPayload: lockPayload,
+    sentinelListSha256: "badhash0000",
+    sentinelList: ["18891458", "326347"]
+  }, "2026-12-17T12:00:00.000Z").some((e) => e.code === "unverified_sentinel_lock"));
+  assert.ok(gates.checkSentinelLockEvidence("Evaluated against externally locked sentinels.", {
+    lockedAt: "2026-12-17T11:59:59.983Z",
+    canonicalSerializationFormat: "newline_sorted_unique_ids_utf8",
+    canonicalPayload: lockPayload,
+    sentinelListSha256: goodSha,
+    sentinelList: ["18891458", "326347"]
+  }, "2026-12-17T12:00:00.000Z").some((e) => e.code === "unverified_sentinel_lock"));
+  assert.equal(gates.checkSentinelLockEvidence("Evaluated against sentinels from prior systematic reviews (Colditz 1994 and Mangtani 2014).", {
+    lockedAt: "2026-12-17T11:59:59.983Z",
+    canonicalSerializationFormat: "newline_sorted_unique_ids_utf8",
+    canonicalPayload: lockPayload,
+    sentinelListSha256: goodSha,
+    sentinelList: ["18891458", "326347"]
+  }, "2026-12-17T12:00:00.000Z").length, 0);
 });

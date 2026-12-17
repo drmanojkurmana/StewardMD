@@ -1259,13 +1259,22 @@
         var rd = r.doi != null ? String(r.doi).trim().toLowerCase() : "";
         var rnct = (r.nct_id != null ? String(r.nct_id) : (r.nctId != null ? String(r.nctId) : "")).trim().toUpperCase();
         var rt = normPrismaTitle(r.title);
-        if ((rp && bkt.seenPmid[rp]) || (rd && bkt.seenDoi[rd]) || (rnct && bkt.seenNct[rnct]) || (rt && bkt.seenTitle[rt])) {
+        if ((rp && bkt.seenPmid[rp]) || (rd && bkt.seenDoi[rd]) || (rnct && bkt.seenNct[rnct])) {
           continue;
+        }
+        var priorTitle = rt ? bkt.seenTitle[rt] : null;
+        if (priorTitle) {
+          var conflictsPmid = Boolean(rp && priorTitle.pmid && rp !== priorTitle.pmid);
+          var conflictsDoi = Boolean(rd && priorTitle.doi && rd !== priorTitle.doi);
+          var conflictsNct = Boolean(rnct && priorTitle.nct_id && rnct !== priorTitle.nct_id);
+          if (!conflictsPmid && !conflictsDoi && !conflictsNct) {
+            continue;
+          }
         }
         if (rp) bkt.seenPmid[rp] = true;
         if (rd) bkt.seenDoi[rd] = true;
         if (rnct) bkt.seenNct[rnct] = true;
-        if (rt) bkt.seenTitle[rt] = true;
+        if (rt && !bkt.seenTitle[rt]) bkt.seenTitle[rt] = { pmid: rp, doi: rd, nct_id: rnct };
         bkt.uniqueRecords++;
       }
     }
