@@ -305,8 +305,9 @@ try {
   /* ---------- Trial colours (owner 2026-12-17: "Remove teal use better color") ---------- */
   if (!BEFORE) {
     const size = TABLETS[0];
-    for (const tint of ['graphite', 'blue', 'navy']) {
-      await ev(`(localStorage.setItem('smd_settings_tint', '${tint}'), 1)`);
+    // iOS blue is the default (owner 2026-12-17: "iOS blue for Settings"), so 'blue' runs with no setting saved.
+    for (const tint of ['blue', 'graphite', 'navy']) {
+      await ev(tint === 'blue' ? `(localStorage.removeItem('smd_settings_tint'), 1)` : `(localStorage.setItem('smd_settings_tint', '${tint}'), 1)`);
       await boot(size);
       for (const dark of [false, true]) {
         const tag = `${size.name}-${dark ? 'dark' : 'light'}-tint-${tint}`;
@@ -314,6 +315,7 @@ try {
         ok(await openSettings(), `${tag}: Settings opens`);
         const ic = await ev(`getComputedStyle(document.querySelector('#sbrSettings .sv2-root .sv2-tile .sbr-ic')).color`);
         ok(!/rgb\((15, 118, 110|14, 110, 99|45, 212, 191|47, 145, 132)\)/.test(ic), `${tag}: icons are not teal (${ic})`);
+        if (tint === 'blue') ok(ic === (dark ? 'rgb(10, 132, 255)' : 'rgb(0, 122, 255)'), `${tag}: with nothing saved the icons are iOS blue (${ic})`);
         for (const id of ['appearance', 'profile']) {
           await click(`#sbrSettings .sv2-root [data-sbr-act="${id}"]`); await sleep(1900);
           const s = await ev(STATE);
@@ -325,7 +327,7 @@ try {
         await closeSettings();
       }
     }
-    await ev(`(localStorage.removeItem('smd_settings_tint'), document.documentElement.removeAttribute('data-sv2-tint'), 1)`);
+    await ev(`(localStorage.removeItem('smd_settings_tint'), 1)`);
   }
 
   /* ---------- Phone: unchanged slide-in pages ---------- */
