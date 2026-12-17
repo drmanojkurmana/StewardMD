@@ -283,6 +283,23 @@ try {
     ok(!k.classic, `${size.name}: smd_settings_classic=0 brings back the old look`);
     await closeSettings();
     await ev(`(localStorage.removeItem('smd_settings_pane'), localStorage.removeItem('smd_settings_classic'), 1)`);
+
+    /* A larger and a smaller Display size zoom the page (documentElement.style.zoom); the Display sheet takes that zoom
+       back out, Experimental and Profile do not. Every hosted page must still start exactly at the list's edge. */
+    if (!/1180x820/.test(size.name)) continue;
+    for (const fontScale of [1.2, 0.9]) {
+      await ev(`(localStorage.setItem('smd_display_v1', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('smd_display_v1') || '{}'), { fontScale: ${fontScale}, autoFit: false }))), 1)`);
+      await boot(size);
+      const z = await ev(`document.documentElement.style.zoom || '1'`);
+      await openSettings();
+      for (const id of ['appearance', 'experimental']) {
+        await click(`#sbrSettings .sv2-root [data-sbr-act="${id}"]`); await sleep(1900);
+        const s = await ev(STATE);
+        ok(inPane(s), `${size.name} Display size ${fontScale} (page zoom ${z}): ${id} starts at the list's edge (${JSON.stringify(s.hosted)} pane from ${s.x})`);
+      }
+      await closeSettings();
+    }
+    await ev(`(localStorage.removeItem('smd_display_v1'), 1)`);
   }
 
   /* ---------- Phone: unchanged slide-in pages ---------- */

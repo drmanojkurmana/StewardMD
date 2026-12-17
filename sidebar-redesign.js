@@ -1200,7 +1200,7 @@
       // right edge is itself animated, and the page arrives diagonally from the bottom.
       sh.style.setProperty("transition", "none", "important");
       sh.setAttribute("data-own-motion", ""); sh.classList.add("sbr-pushed"); paintVars(sh); watchSheet(sh);
-      if (paneOn()) { paneSync(); sh.classList.add("sv2-inpane"); if (paneSub) sh.setAttribute("data-sv2-sub", ""); else sh.removeAttribute("data-sv2-sub"); }
+      if (paneOn()) { sh.classList.add("sv2-inpane"); paneSync(); if (paneSub) sh.setAttribute("data-sv2-sub", ""); else sh.removeAttribute("data-sv2-sub"); }
       void sh.offsetWidth;
       sh.style.removeProperty("transition");
     }
@@ -1798,12 +1798,32 @@
     var ov = document.getElementById("sbrSettings"), root = ov && ov.querySelector(".sv2-root"), de = document.documentElement;
     if (!root) return;
     try {
-      de.style.setProperty("--sv2-pane-x", Math.round(root.getBoundingClientRect().right) + "px");
+      /* The Display setting zooms the page (documentElement.style.zoom), and engines disagree on whether
+         getBoundingClientRect reports zoomed px. So take the list's right edge in its own CSS px (its rect against its
+         offsetWidth), turn it into screen px with the zoom chain above it, then into each hosted layer's own CSS px with
+         that layer's zoom chain: the Display sheet carries the inverse zoom, Profile and Experimental do not. */
+      var r = root.getBoundingClientRect(), k = root.offsetWidth && r.width ? root.offsetWidth / r.width : 1;
+      paneVis = r.right * k * zoomChain(root);
+      paneVar(de, paneX(document.body));
+      paneHosted.forEach(function (h) { paneVar(h, paneX(h)); });
+      var sh = document.getElementById("hvSheet");
+      if (sh && sh.classList.contains("sv2-inpane")) paneVar(sh, paneX(sh));
       var cs = getComputedStyle(root);
       de.style.setProperty("--sv2-pane-bg", cs.backgroundColor || "");
       de.style.setProperty("--sv2-pane-ink", cs.color || "");
     } catch (e) {}
   }
+  var paneVis = 0;
+  function zoomChain(el) {
+    var z = 1;
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var v = 1; try { v = parseFloat(getComputedStyle(e).zoom); } catch (x) {}
+      if (v > 0.2 && v < 5) z *= v;
+    }
+    return z;
+  }
+  function paneVar(el, v) { if (el.style.getPropertyValue("--sv2-pane-x") !== v) el.style.setProperty("--sv2-pane-x", v); }
+  function paneX(el) { return Math.round(paneVis / (zoomChain(el) || 1) * 100) / 100 + "px"; }
   function paneShown(n) {
     if (!n || !n.isConnected) return false;
     if (n.id === "hvSheet") return n.classList.contains("on");
@@ -1812,19 +1832,20 @@
   function paneHost(n, sub) {
     if (!n || n.id === "hvScrim") return;
     if (paneHosted.indexOf(n) < 0) paneHosted.push(n);
-    paneSync();
     n.classList.add("sv2-inpane");
+    paneSync();
     if (sub) n.setAttribute("data-sv2-sub", ""); else if (paneHosted.length === 1) n.removeAttribute("data-sv2-sub");
     document.documentElement.classList.add("sv2-hosting");
     if (!paneWatch) paneWatch = setInterval(function () {
       if (!document.getElementById("sbrSettings")) { paneDone(); return; }
+      paneSync();   // a layer that sets its own zoom after it opens (the Display sheet) still lands at the list's edge
       paneHosted.slice().forEach(function (h) { if (!paneShown(h) && !(h.id === "hvSheet" && h.classList.contains("sbr-pushed"))) paneRelease(h); });
     }, 300);
   }
   function paneRelease(n, onlyIfEmpty) {
     if (!n && !onlyIfEmpty) return;
     if (n) {
-      n.classList.remove("sv2-inpane"); n.removeAttribute("data-sv2-sub");
+      n.classList.remove("sv2-inpane"); n.removeAttribute("data-sv2-sub"); n.style.removeProperty("--sv2-pane-x");
       var i = paneHosted.indexOf(n); if (i >= 0) paneHosted.splice(i, 1);
     }
     if (!paneHosted.length) {
