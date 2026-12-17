@@ -10,6 +10,181 @@
 
   var SMD = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
 
+  var _cachedKannadaBytes = null;
+  var _cachedKannadaPromise = null;
+
+  function setKannadaFontBytes(bytes) {
+    if (bytes && bytes.length) {
+      _cachedKannadaBytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    }
+  }
+
+  function ensureKannadaFontBytes() {
+    if (_cachedKannadaBytes) return Promise.resolve(_cachedKannadaBytes);
+    if (_cachedKannadaPromise) return _cachedKannadaPromise;
+    if (typeof G !== "undefined" && G.__SMD_KANNADA_TTF__) {
+      setKannadaFontBytes(G.__SMD_KANNADA_TTF__);
+      if (_cachedKannadaBytes) return Promise.resolve(_cachedKannadaBytes);
+    }
+    try {
+      if (typeof require === "function" && typeof __dirname === "string") {
+        var nfs = require("fs");
+        var npath = require("path");
+        var fpath = npath.join(__dirname, "assets", "fonts", "NotoSansKannada-Regular.ttf");
+        if (nfs.existsSync(fpath)) {
+          setKannadaFontBytes(nfs.readFileSync(fpath));
+          return Promise.resolve(_cachedKannadaBytes);
+        }
+      }
+    } catch (eFs) {}
+    if (typeof G.fetch === "function") {
+      _cachedKannadaPromise = G.fetch("/assets/fonts/NotoSansKannada-Regular.ttf").then(function (resp) {
+        if (!resp || !resp.ok) return null;
+        return resp.arrayBuffer();
+      }).then(function (buf) {
+        if (buf && buf.byteLength) setKannadaFontBytes(new Uint8Array(buf));
+        return _cachedKannadaBytes;
+      }).catch(function () { return null; });
+      return _cachedKannadaPromise;
+    }
+    return Promise.resolve(null);
+  }
+
+  function tryLoadKannadaSync() {
+    if (_cachedKannadaBytes) return _cachedKannadaBytes;
+    if (typeof G !== "undefined" && G.__SMD_KANNADA_TTF__) {
+      setKannadaFontBytes(G.__SMD_KANNADA_TTF__);
+      return _cachedKannadaBytes;
+    }
+    try {
+      if (typeof require === "function" && typeof __dirname === "string") {
+        var nfs = require("fs");
+        var npath = require("path");
+        var fpath = npath.join(__dirname, "assets", "fonts", "NotoSansKannada-Regular.ttf");
+        if (nfs.existsSync(fpath)) {
+          setKannadaFontBytes(nfs.readFileSync(fpath));
+          return _cachedKannadaBytes;
+        }
+      }
+    } catch (eFs2) {}
+    return null;
+  }
+
+  function parseTtfForPdf(rawBytes) {
+    if (!rawBytes || rawBytes.length < 64) return null;
+    var u8 = rawBytes instanceof Uint8Array ? rawBytes : new Uint8Array(rawBytes);
+    function u16(o) { return ((u8[o] << 8) | u8[o + 1]) >>> 0; }
+    function i16(o) { var v = u16(o); return v >= 0x8000 ? v - 0x10000 : v; }
+    function u32(o) { return (((u8[o] << 24) | (u8[o + 1] << 16) | (u8[o + 2] << 8) | u8[o + 3]) >>> 0); }
+    var nTbl = u16(4);
+    var tbls = {};
+    for (var ti = 0; ti < nTbl; ti++) {
+      var off = 12 + ti * 16;
+      var tag = String.fromCharCode(u8[off], u8[off + 1], u8[off + 2], u8[off + 3]);
+      tbls[tag] = { offset: u32(off + 8), len: u32(off + 12) };
+    }
+    if (!tbls.head || !tbls.hhea || !tbls.maxp || !tbls.hmtx || !tbls.cmap) return null;
+    var upem = u16(tbls.head.offset + 18) || 1000;
+    var bbox = [
+      Math.round(i16(tbls.head.offset + 36) * 1000 / upem),
+      Math.round(i16(tbls.head.offset + 38) * 1000 / upem),
+      Math.round(i16(tbls.head.offset + 40) * 1000 / upem),
+      Math.round(i16(tbls.head.offset + 42) * 1000 / upem)
+    ];
+    var asc = Math.round(i16(tbls.hhea.offset + 4) * 1000 / upem);
+    var desc = Math.round(i16(tbls.hhea.offset + 6) * 1000 / upem);
+    var nhm = u16(tbls.hhea.offset + 34);
+    var nGlyphs = u16(tbls.maxp.offset + 4);
+    var cmapOff = tbls.cmap.offset;
+    var nSub = u16(cmapOff + 2);
+    var fmt4Off = 0;
+    for (var si = 0; si < nSub; si++) {
+      var sOff = cmapOff + 4 + si * 8;
+      var pid = u16(sOff);
+      var eid = u16(sOff + 2);
+      var subOff = cmapOff + u32(sOff + 4);
+      var fmt = u16(subOff);
+      if (fmt === 4 && ((pid === 3 && eid === 1) || (pid === 0 && eid === 3))) {
+        fmt4Off = subOff;
+        if (pid === 3 && eid === 1) break;
+      }
+    }
+    if (!fmt4Off) return null;
+    var segCount = u16(fmt4Off + 6) >>> 1;
+    var endOff = fmt4Off + 14;
+    var startOff = endOff + segCount * 2 + 2;
+    var deltaOff = startOff + segCount * 2;
+    var rangeOff = deltaOff + segCount * 2;
+    var glyphMap = {};
+    for (var sg = 0; sg < segCount; sg++) {
+      var sc = u16(startOff + sg * 2);
+      var ec = u16(endOff + sg * 2);
+      if (sc === 0xFFFF && ec === 0xFFFF) continue;
+      var dl = i16(deltaOff + sg * 2);
+      var ro = u16(rangeOff + sg * 2);
+      for (var cp = sc; cp <= ec; cp++) {
+        if (cp < 0x0C80 || cp > 0x0CFF) continue;
+        var gid = 0;
+        if (ro === 0) {
+          gid = (cp + dl) & 0xFFFF;
+        } else {
+          var gAddr = (rangeOff + sg * 2) + ro + (cp - sc) * 2;
+          if (gAddr + 1 < u8.length) {
+            gid = u16(gAddr);
+            if (gid !== 0) gid = (gid + dl) & 0xFFFF;
+          }
+        }
+        if (gid > 0 && gid < nGlyphs) glyphMap[cp] = gid;
+      }
+    }
+    function gidWidth1000(gid) {
+      var idx = gid < nhm ? gid : (nhm - 1);
+      if (idx < 0) return 600;
+      var aw = u16(tbls.hmtx.offset + idx * 4);
+      return Math.round(aw * 1000 / upem);
+    }
+    return {
+      u8: u8,
+      asc: asc,
+      desc: desc,
+      bbox: bbox,
+      charToGid: function (cp) { return glyphMap[cp] || 0; },
+      gidWidth1000: gidWidth1000
+    };
+  }
+
+  function hex4(n) {
+    var s = Number(n || 0).toString(16).toUpperCase();
+    while (s.length < 4) s = "0" + s;
+    return s;
+  }
+
+  function buildToUnicodeStream(gidToCp) {
+    var gids = Object.keys(gidToCp).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return a - b; });
+    var lines = [
+      "/CIDInit /ProcSet findresource begin",
+      "12 dict begin",
+      "begincmap",
+      "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
+      "/CMapName /Adobe-Identity-UCS def",
+      "/CMapType 2 def",
+      "1 begincodespacerange",
+      "<0000> <FFFF>",
+      "endcodespacerange"
+    ];
+    for (var bi = 0; bi < gids.length; bi += 100) {
+      var chunk = gids.slice(bi, bi + 100);
+      lines.push(chunk.length + " beginbfchar");
+      for (var cj = 0; cj < chunk.length; cj++) {
+        var g = chunk[cj];
+        lines.push("<" + hex4(g) + "> <" + hex4(gidToCp[g]) + ">");
+      }
+      lines.push("endbfchar");
+    }
+    lines.push("endcmap", "CMapName currentdict /CMap defineresource pop", "end", "end");
+    return lines.join("\n");
+  }
+
   function asciiSafe(s) {
     var txt = String(s == null ? "" : s)
       .replace(/\r\n?/g, "\n")
@@ -20,15 +195,10 @@
       .replace(/\u2295/g, "+")
       .replace(/\u25EF/g, "o")
       .replace(/\u2026/g, "...")
-      .replace(/\u00B1/g, "+/-")
-      .replace(/\u2264/g, "<=")
-      .replace(/\u2265/g, ">=")
       .replace(/\u2260/g, "!=")
       .replace(/\u2248/g, "~")
       .replace(/\u2192/g, "->")
       .replace(/\u2190/g, "<-")
-      .replace(/\u00D7/g, "x")
-      .replace(/\u00B2/g, "^2")
       .replace(/\u00B3/g, "^3")
       .replace(/[\u00B5\u03BC]/g, "u")
       .replace(/\u00B0/g, " deg")
@@ -56,16 +226,22 @@
     }
     txt = txt
       .replace(/\s*\+\/-\s*/g, " \u00B1 ")
-      .replace(/\bm2\b/g, "m\u00B2")
-      .replace(/\bkg\/m2\b/g, "kg/m\u00B2");
-    return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\n]/g, " ");
+      .replace(/>=/g, "\u2265")
+      .replace(/<=/g, "\u2264")
+      .replace(/\btau\^?2\b/g, "\u03C4\u00B2")
+      .replace(/\bI\^?2\b/g, "I\u00B2")
+      .replace(/\bkg\/m\^?2\b/g, "kg/m\u00B2")
+      .replace(/\bm\^?2\b/g, "m\u00B2")
+      .replace(/(\d+(?:\.\d+)?)\s*x\s*(ULN)\b/g, "$1 \u00D7 $2");
+    return txt.replace(/[^\x20-\x7E\u00B0\u00B1\u00B2\u00B5\u00D7\u2264\u2265\u03C4\u0C80-\u0CFF\n]/g, " ");
   }
 
   function stripMdBold(s) {
     return String(s == null ? "" : s)
       .replace(/\*\*\*([^*]+?)\*\*\*/g, "$1")
       .replace(/\*\*([^*]+?)\*\*/g, "$1")
-      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1");
+      .replace(/\*([^*\s\n](?:[^*\n]*?[^*\s\n])?)\*/g, "$1")
+      .replace(/\*\*/g, "");
   }
 
   function pdfEsc(s) {
@@ -95,7 +271,7 @@
     var m;
     while ((m = re.exec(s)) !== null) {
       if (m.index > last) {
-        out.push({ text: s.slice(last, m.index), bold: false, italic: false });
+        out.push({ text: s.slice(last, m.index).replace(/\*\*/g, ""), bold: false, italic: false });
       }
       if (m[1]) out.push({ text: m[1], bold: true, italic: true });
       else if (m[2]) out.push({ text: m[2], bold: true, italic: false });
@@ -103,7 +279,7 @@
       last = re.lastIndex;
     }
     if (last < s.length) {
-      out.push({ text: s.slice(last), bold: false, italic: false });
+      out.push({ text: s.slice(last).replace(/\*\*/g, ""), bold: false, italic: false });
     }
     if (!out.length) out.push({ text: "", bold: false, italic: false });
     return out;
@@ -124,6 +300,7 @@
       else if (ch === "m" || ch === "w" || ch === "M" || ch === "W" || ch === "%") adv = isBold ? 880 : 810;
       else if (c >= 65 && c <= 90) adv = isBold ? 710 : 660;
       else if (c >= 48 && c <= 57) adv = 556;
+      else if (c >= 0x0C80 && c <= 0x0CFF) adv = 760;
       w += adv * scale;
     }
     return w;
@@ -321,6 +498,7 @@
     var pages = [];
     var pageImgRefs = [];
     var pageMeta = [];
+    var secPageTrack = [];
     var curOps = [];
     var curImgs = {};
     var curPageMeta = { isCover: false, isFrontMatter: false, drawDoubleBorder: !!acStyle.doubleBorder, drawBorder: !!acStyle.pageBorder };
@@ -360,9 +538,42 @@
       }
     }
 
+    var knFont = parseTtfForPdf(extras.kannadaFontBytes || tryLoadKannadaSync());
+    var usedKannadaGids = {};
+
+    function emitSymbolRuns(rawStr, baseFk, size) {
+      var s = asciiSafe(rawStr);
+      var parts = s.split(/([\u2264\u2265\u03C4]|[\u0C80-\u0CFF]+)/);
+      var out = [];
+      for (var pi = 0; pi < parts.length; pi++) {
+        var p = parts[pi];
+        if (!p) continue;
+        if (p === "\u2264") out.push("/F9 " + size + " Tf (\\243) Tj");
+        else if (p === "\u2265") out.push("/F9 " + size + " Tf (\\263) Tj");
+        else if (p === "\u03C4") out.push("/F9 " + size + " Tf (\\164) Tj");
+        else if (/[\u0C80-\u0CFF]/.test(p)) {
+          if (knFont) {
+            var hexSeq = "";
+            for (var ki = 0; ki < p.length; ki++) {
+              var cp = p.charCodeAt(ki);
+              var gid = knFont.charToGid(cp);
+              if (gid) usedKannadaGids[gid] = cp;
+              hexSeq += hex4(gid);
+            }
+            out.push("/F10 " + size + " Tf <" + hexSeq + "> Tj");
+          } else {
+            out.push("/" + baseFk + " " + size + " Tf ( ) Tj");
+          }
+        } else {
+          out.push("/" + baseFk + " " + size + " Tf (" + pdfEsc(p) + ") Tj");
+        }
+      }
+      return out.join(" ");
+    }
+
     function drawText(x, yPos, txt, fontKey, size, r, g, b) {
       var col = (r != null) ? (r.toFixed(2) + " " + g.toFixed(2) + " " + b.toFixed(2) + " rg ") : "0.07 0.11 0.27 rg ";
-      curOps.push("BT /" + fontKey + " " + size + " Tf " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td (" + pdfEsc(txt) + ") Tj ET");
+      curOps.push("BT " + col + x.toFixed(2) + " " + yPos.toFixed(2) + " Td " + emitSymbolRuns(txt, fontKey, size) + " ET");
     }
 
     function drawCenteredLines(text, yPos, size, fKey, widthLim, stepPt, r, g, b, isBold) {
@@ -384,7 +595,7 @@
       for (var i = 0; i < runs.length; i++) {
         var run = runs[i];
         var fk = fontId(run.bold, run.italic);
-        cmds.push("/" + fk + " " + size + " Tf (" + pdfEsc(run.text) + ") Tj");
+        cmds.push(emitSymbolRuns(run.text, fk, size));
       }
       cmds.push("ET");
       curOps.push(cmds.join(" "));
@@ -596,9 +807,10 @@
       if (extras.frontMatter && typeof extras.frontMatter === "object") {
         var fm = extras.frontMatter;
         var fmItems = [];
+        var isSubPdf = !!extras.submissionMode;
         if (fm.articleType) fmItems.push("**Article type:** " + String(fm.articleType));
-        if (fm.runningHead) fmItems.push("**Running head:** " + String(fm.runningHead));
-        if (fm.wordCountSummary) fmItems.push("**Word count:** " + String(fm.wordCountSummary));
+        if (!isSubPdf && fm.runningHead) fmItems.push("**Running head:** " + String(fm.runningHead));
+        if (!isSubPdf && fm.wordCountSummary) fmItems.push("**Word count:** " + String(fm.wordCountSummary));
         if (fm.keywords) fmItems.push("**Keywords:** " + String(fm.keywords));
         if (fmItems.length) {
           y -= 4;
@@ -726,7 +938,10 @@
       var cols = headers.length || (rows[0] ? rows[0].length : 0);
       if (!cols) return;
       var colWidths = computeColWidths(headers, rows, contentW, tbl.colWidths);
-      var tblNo = explicitNo || (tbl && tbl.caption ? tblCounter++ : 0);
+      var rawCapCheck = (tbl && tbl.caption) ? stripMdBold(tbl.caption).trim() : "";
+      var explicitCapNumM = rawCapCheck.match(/^Table\s+(\d+)\b/i);
+      var tblNo = explicitNo || (explicitCapNumM ? parseInt(explicitCapNumM[1], 10) : ((rawCapCheck || (!curPageMeta.isFrontMatter && !curSecIsAnnexure && headers.length)) ? tblCounter++ : 0));
+      if (tblNo > 0) tblCounter = Math.max(tblCounter, tblNo + 1);
       var alignRight = [];
       for (var ac = 0; ac < cols; ac++) {
         alignRight.push(isNumericAlignCol(ac, headers[ac], rows));
@@ -776,8 +991,9 @@
       var hdrMeasured = headers.length ? measureRow(headers, true) : null;
       var firstRowMeasured = rows.length ? measureRow(rows[0] || [], false) : null;
       var minKeepPt = (hdrMeasured ? hdrMeasured.rowH : 16) + (firstRowMeasured ? firstRowMeasured.rowH : 16) + 12;
-      if (tbl.caption) {
-        var capClean = stripMdBold(tbl.caption).trim();
+      var effectiveCap = (tbl && tbl.caption) ? tbl.caption : ((!curPageMeta.isFrontMatter && !curSecIsAnnexure && headers.length) ? (stripMdBold(headers[0]).replace(/\s*\(.*?\)\s*$/, "").trim() || "Summary") : "");
+      if (effectiveCap) {
+        var capClean = stripMdBold(effectiveCap).trim();
         var hasPrefix = /^Table\s+\d+\b/i.test(capClean);
         var capStr = "**" + (hasPrefix ? capClean : ("Table " + tblNo + ". " + capClean)) + "**";
         var capLines = wrapStyledLine(capStr, contentW, 10.2);
@@ -846,18 +1062,39 @@
         }
       }
       var i = 0;
+      var pendingCapTxt = "";
+      function extractCleanTableCaption(rawLine) {
+        var s = stripMdBold(rawLine).trim();
+        if (!s || s.length > 210) return "";
+        if (/^(?:Table\s+\d+[:.\s-]|Serial |Updated |Differential |Paired |Multivariable |Dose-response |Baseline |Twelve-month |Characteristics |Summary |Comparison )/i.test(s) || /\(Table\s+\d+\)\.?$/i.test(s)) {
+          return s.replace(/^Table\s+\d+\s*[:.\-\u2013]\s*/i, "").replace(/\s*\(Table\s+\d+\)\.?$/i, ".").replace(/\.\.$/, ".").trim();
+        }
+        return "";
+      }
       while (i < rawLines.length) {
         var ln = rawLines[i].trim();
         if (!ln) {
+          if (paraBuf.length === 1 && i + 2 < rawLines.length && isPipeTableRow(rawLines[i + 1].trim()) && isPipeSepRow(rawLines[i + 2].trim())) {
+            var candCap = extractCleanTableCaption(paraBuf[0]);
+            if (candCap) {
+              pendingCapTxt = candCap;
+              paraBuf.pop();
+            }
+          }
           flushPara();
           i++;
           continue;
         }
         // Detect Markdown pipe table (header row + separator row)
         if (isPipeTableRow(ln) && i + 1 < rawLines.length && isPipeSepRow(rawLines[i + 1])) {
-          var capTxt = "";
-          if (paraBuf.length === 1 && /^\*?\*?Table\s+\d+/i.test(stripMdBold(paraBuf[0]))) {
-            capTxt = paraBuf.pop();
+          var capTxt = pendingCapTxt;
+          pendingCapTxt = "";
+          if (!capTxt && paraBuf.length >= 1) {
+            var candInline = extractCleanTableCaption(paraBuf[paraBuf.length - 1]);
+            if (candInline) {
+              capTxt = candInline;
+              paraBuf.pop();
+            }
           }
           flushPara();
           var headers = parsePipeCells(ln);
@@ -925,10 +1162,12 @@
       }
     }
 
+    var curSecIsAnnexure = false;
     var secs = Array.isArray(sections) ? sections : [];
     for (var s = 0; s < secs.length; s++) {
       var sec = secs[s];
       if (!sec) continue;
+      curSecIsAnnexure = !!(sec.isAnnexure || /^Annexure\s+/i.test(String(sec.heading || "")));
       var secIsSub = !!(sec.level && Number(sec.level) > 1);
       var secFm = !!sec.isFrontMatter;
       var wantBreak = !!sec.pageBreakBefore || (!secIsSub && acStyle.sectionPageBreak && (s > 0 || curPageMeta.isFrontMatter !== secFm));
@@ -938,9 +1177,13 @@
         curPageMeta.isFrontMatter = secFm;
       }
       if (sec.heading) addHeading(sec.heading, null, secIsSub, useTimes && secFm);
+      if (sec.heading && !secIsSub) {
+        secPageTrack.push({ heading: String(sec.heading), isFrontMatter: secFm, pageIndex: pages.length });
+      }
       if (sec.text) addParagraph(sec.text);
       if (sec.table) addTable(sec.table);
     }
+    curSecIsAnnexure = false;
 
     var extraTables = Array.isArray(extras.tables) ? extras.tables : [];
     if (extraTables.length) {
@@ -969,7 +1212,11 @@
     }
 
     if (Array.isArray(extras.references) && extras.references.length) {
+      if (acStyle.sectionPageBreak && curOps.length && y < topY - 4) {
+        newPage({ isCover: false, isFrontMatter: false });
+      }
       addHeading("References");
+      secPageTrack.push({ heading: "References", isFrontMatter: false, pageIndex: pages.length });
       var refIndent = 24;
       for (var ri = 0; ri < extras.references.length; ri++) {
         var refBody = String(extras.references[ri] || "").replace(/^\s*\d+\.\s*/, "").trim();
@@ -1085,10 +1332,16 @@
 
     // Running header (p>=2, body pages) and branded footer + optional borders & Roman/Arabic numbering on EVERY page
     var totalPages = pages.length;
-    var shortHdr = titleText.length > 68 ? titleText.slice(0, 65) + "..." : titleText;
+    var rhPref = (extras.frontMatter && extras.frontMatter.runningHead) ? String(extras.frontMatter.runningHead).trim() : "";
+    var shortHdr = rhPref || titleText;
+    if (shortHdr.length > 74) {
+      var ws = shortHdr.lastIndexOf(" ", 72);
+      shortHdr = (ws > 35 ? shortHdr.slice(0, ws) : shortHdr.slice(0, 72)).replace(/[:;,\-]+$/, "").trim();
+    }
     var useRomanFm = !!acStyle.romanFrontMatter;
     var frontMatterOrd = 0;
     var bodyOrd = 0;
+    var pageLabels = [];
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
       var pOps = pages[pIdx];
       var pm = pageMeta[pIdx] || {};
@@ -1137,16 +1390,103 @@
       } else {
         ftr = "Page " + (pIdx + 1) + " of " + totalPages;
       }
+      pageLabels[pIdx] = ftr || String(pIdx + 1);
       if (ftr) {
         var ftrW = estWidthPt(ftr, 8.5, false);
         drawFooterText(pOps, pageW - (pm.isCover ? 36 : marginR) - ftrW, fyBase, ftr, 8.5, false, 0.25, 0.30, 0.38);
       }
     }
 
+    if (!extras._tocPass && acStyle.romanFrontMatter && secPageTrack.length) {
+      var tocIdx = -1;
+      for (var tsi = 0; tsi < secs.length; tsi++) {
+        if (secs[tsi] && String(secs[tsi].heading || "").trim() === "Table of Contents") {
+          tocIdx = tsi;
+          break;
+        }
+      }
+      if (tocIdx >= 0) {
+        var dynTocRows = [
+          "| S.No. | Chapter / Particular | Page No. |",
+          "|---|---|---|"
+        ];
+        var fmRomanIdx = 0;
+        var bodyArabicIdx = 0;
+        var fmNumSyms = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+        for (var pti = 0; pti < secPageTrack.length; pti++) {
+          var pt = secPageTrack[pti];
+          if (!pt || !pt.heading) continue;
+          var lblPg = pageLabels[pt.pageIndex] || String(pt.pageIndex + 1);
+          var snoCell = "";
+          if (pt.isFrontMatter) {
+            snoCell = fmNumSyms[fmRomanIdx] || String(fmRomanIdx + 1);
+            fmRomanIdx++;
+          } else {
+            bodyArabicIdx++;
+            snoCell = String(bodyArabicIdx);
+          }
+          var titleClean = String(pt.heading).replace(/\|/g, "/").trim();
+          if (titleClean.length > 68) titleClean = titleClean.slice(0, 65) + "...";
+          dynTocRows.push("| " + snoCell + " | " + titleClean + " | " + lblPg + " |");
+        }
+        var nextSecs = secs.slice();
+        nextSecs[tocIdx] = {
+          id: secs[tocIdx].id,
+          heading: secs[tocIdx].heading,
+          isFrontMatter: !!secs[tocIdx].isFrontMatter,
+          pageBreakBefore: !!secs[tocIdx].pageBreakBefore,
+          text: dynTocRows.join("\n")
+        };
+        var nextExtras = {};
+        for (var ek in extras) {
+          if (Object.prototype.hasOwnProperty.call(extras, ek)) nextExtras[ek] = extras[ek];
+        }
+        nextExtras._tocPass = true;
+        return buildPdfBytes(title, nextSecs, nextExtras);
+      }
+    }
+
     // Assemble PDF 1.4 objects (binary-safe chunks for optional JPEG XObjects)
     var objs = [];
     var pageObjIds = [];
-    var nextId = 11;
+    var nextId = 12;
+    var f10FontObjId = 0;
+    var usedGidKeys = Object.keys(usedKannadaGids);
+    if (knFont && usedGidKeys.length) {
+      var ff2Id = nextId++;
+      var fdId = nextId++;
+      var tuId = nextId++;
+      var cidId = nextId++;
+      f10FontObjId = nextId++;
+      objs.push({
+        id: ff2Id,
+        head: "<< /Length " + knFont.u8.length + " /Length1 " + knFont.u8.length + " >>\nstream\n",
+        bin: knFont.u8,
+        tail: "\nendstream"
+      });
+      objs.push({
+        id: fdId,
+        body: "<< /Type /FontDescriptor /FontName /NotoSansKannada /Flags 4 /FontBBox [" + knFont.bbox.join(" ") + "] /ItalicAngle 0 /Ascent " + knFont.asc + " /Descent " + knFont.desc + " /CapHeight " + Math.min(800, knFont.asc) + " /StemV 80 /FontFile2 " + ff2Id + " 0 R >>"
+      });
+      var tuStr = buildToUnicodeStream(usedKannadaGids);
+      objs.push({
+        id: tuId,
+        body: "<< /Length " + tuStr.length + " >>\nstream\n" + tuStr + "\nendstream"
+      });
+      var wArr = [];
+      for (var gi = 0; gi < usedGidKeys.length; gi++) {
+        var gNum = parseInt(usedGidKeys[gi], 10);
+        wArr.push(gNum + " [" + knFont.gidWidth1000(gNum) + "]");
+      }
+      objs.push({
+        id: cidId,
+        body: "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /NotoSansKannada /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor " + fdId + " 0 R /DW 750 /CIDToGIDMap /Identity /W [ " + wArr.join(" ") + " ] >>"
+      });
+      objs.push({
+        id: f10FontObjId,
+        body: "<< /Type /Font /Subtype /Type0 /BaseFont /NotoSansKannada /Encoding /Identity-H /DescendantFonts [ " + cidId + " 0 R ] /ToUnicode " + tuId + " 0 R >>"
+      });
+    }
     var imgObjIdByName = {};
     for (var ii = 0; ii < imgObjs.length; ii++) {
       var im = imgObjs[ii];
@@ -1160,6 +1500,7 @@
         tail: "\nendstream"
       });
     }
+    var f10Res = f10FontObjId ? (" /F10 " + f10FontObjId + " 0 R") : "";
     for (var pi = 0; pi < pages.length; pi++) {
       var pageObjId = nextId++;
       var contentObjId = nextId++;
@@ -1171,7 +1512,7 @@
       if (imKeys.length) {
         xobjRes = " /XObject << " + imKeys.map(function (k) { return "/" + k + " " + imgObjIdByName[k] + " 0 R"; }).join(" ") + " >>";
       }
-      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R /F7 9 0 R /F8 10 0 R >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
+      objs.push({ id: pageObjId, body: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R /F7 9 0 R /F8 10 0 R /F9 11 0 R" + f10Res + " >>" + xobjRes + " >> /Contents " + contentObjId + " 0 R >>" });
       objs.push({ id: contentObjId, body: "<< /Length " + streamStr.length + " >>\nstream\n" + streamStr + "\nendstream" });
     }
     var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
@@ -1185,7 +1526,8 @@
       { id: 7, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>" },
       { id: 8, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>" },
       { id: 9, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>" },
-      { id: 10, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>" }
+      { id: 10, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>" },
+      { id: 11, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>" }
     ].concat(objs);
     allObjs.sort(function (a, b) { return a.id - b.id; });
 
@@ -1222,8 +1564,17 @@
   }
 
   SMD.pdfFromSections = buildPdfBytes;
+  SMD.pdfDoc = {
+    setKannadaFontBytes: setKannadaFontBytes,
+    ensureKannadaFontBytes: ensureKannadaFontBytes,
+    parseTtfForPdf: parseTtfForPdf
+  };
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { pdfFromSections: buildPdfBytes };
+    module.exports = {
+      pdfFromSections: buildPdfBytes,
+      setKannadaFontBytes: setKannadaFontBytes,
+      ensureKannadaFontBytes: ensureKannadaFontBytes
+    };
   }
 })(typeof window !== "undefined" ? window : globalThis);

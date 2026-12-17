@@ -5,7 +5,7 @@
    and the Endoscopy Lab hub shows no entry. */
 (function (G) {
   "use strict";
-  var V = "erp2";
+  var V = "erp4";
   var CSS = ["endoreport.css"];
   var JS = ["endoreport-model.js", "endoreport-sync.js", "endoreport-store.js", "endoreport-capture.js", "endoreport-voice.js", "endoreport-pdf.js", "endoreport.js"];
   var loading = null, done = {};
@@ -34,7 +34,7 @@
     loading = Promise.all(JS.map(js)).then(function () { return G.ENDOREPORT; }, function (e) { loading = null; throw e; });
     return loading;
   }
-  function fail() { try { if (G.toast) G.toast("Clinical reporting could not load. Check your connection and try again."); } catch (e) {} }
+  function fail() { try { if (G.toast) G.toast("EndoScribe could not load. Check your connection and try again."); } catch (e) {} }
   function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "ENDOREPORT") : p; }
   function real() { return G.ENDOREPORT && G.ENDOREPORT !== stub ? G.ENDOREPORT : null; }
 

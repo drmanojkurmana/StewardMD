@@ -61,6 +61,8 @@ test("badges: boxed, labs, infusion and read time", () => {
   const p = MP.badgesHTML(plain);
   assert.ok(!/Boxed warning|Labs needed|IV infusion/.test(p));
   assert.match(p, />1 min read</);
+  assert.match(p, /class="mp-badge mp-b-grey mp-meta"/, "read time is meta text, not a tappable tag");
+  assert.ok(!/data-mp-save/.test(MP.headHTML("Plain")), "Save is not in the page header any more (it is in the top bar)");
 });
 
 test("read time counts authored text only, never the verbatim label", () => {
@@ -123,6 +125,8 @@ test("jump bar from rendered sections, de-duplicated", () => {
   const h = MP.jumpBarHTML([{ key: "boxed" }, { key: "dose" }, { key: "dose" }, { key: "labcal" }]);
   assert.equal((h.match(/data-mp-jump=/g) || []).length, 3);
   assert.match(h, />Fold all</);
+  assert.equal((h.match(/data-mp-fold=/g) || []).length, 1, "one fold toggle, not two links");
+  assert.match(h, /class="mp-jc mp-jc-red on" data-mp-jump="boxed" aria-current="true">Boxed warning</, "first tab starts current");
   assert.match(h, />Labs</);
   assert.equal(MP.jumpBarHTML([{ key: "dose" }]), "", "one section needs no bar");
   assert.equal(MP.secKey("Contraindications & Cautions"), "contra");
