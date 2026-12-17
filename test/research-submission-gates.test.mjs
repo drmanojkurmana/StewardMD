@@ -1292,3 +1292,31 @@ test("v26 gates: 357/2/359 TA attribution recomputation, adjudicator scoping, co
   assert.equal(wfGuide.walkthroughVideo, null);
   assert.ok(wfGuide.templateName && wfGuide.exampleText && wfGuide.exactNextStep);
 });
+
+test("v27 gates: full-text exclusion misattribution blocked & all 8 previously empty + Phase 1 codes have rich guidedRecovery", () => {
+  const misattrErrs = gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Automated pre-filtering completed 357 TA exclusions and automated TA pre-filtering staging 14 full-text exclusions.",
+    checklistText: "357 automated-only + 2 clinician TA = 359 total",
+    isGreen: true
+  });
+  assert.ok(misattrErrs.some((e) => e.code === "green_cross_artefact_mismatch" && /full-text exclusions/i.test(e.message)));
+
+  const requiredCodes = [
+    "generic_guidance_text",
+    "guidance_video_topic_mismatch",
+    "checklist_page_mismatch",
+    "branding_in_submission_pdf",
+    "wordcount_header_in_submission_pdf",
+    "placeholder_author_in_submission_pdf",
+    "missing_package_file",
+    "unsigned_declarations",
+    "journal_limit_exceeded",
+    "dataset_validation_failed",
+    "ethics_extraction_mismatch"
+  ];
+  const recoveredCards = requiredCodes.map((c) => gates.buildGuidedRecovery({ code: c, message: "Gate check " + c }, { title: "Real Clinical Study Title", institution: "CMC Vellore" }));
+  assert.equal(gates.checkGuidanceQuality(recoveredCards).length, 0, "All v27 guidedRecovery cards must pass checkGuidanceQuality");
+  for (const card of recoveredCards) {
+    assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
+  }
+});
