@@ -133,7 +133,7 @@
     try {
       recompute(_raw);                       // writes _raw.alerts on the RAW object (no re-trigger)
       _raw.meta.updated = nowTs();
-      try { localStorage.setItem(bufKey(), JSON.stringify(_raw)); } catch (e) { if (!_persistWarned) { _persistWarned = true; try { (window.toast || function () {})("Couldn't save ICU data on this device (storage full / private mode) — kept for this session only."); } catch (x) {} } }
+      try { localStorage.setItem(bufKey(), JSON.stringify(_raw)); } catch (e) { if (!_persistWarned) { _persistWarned = true; try { (window.toast || function () {})("Couldn't save ICU data on this device (storage full / private mode): kept for this session only."); } catch (x) {} } }
       for (var i = 0; i < _subs.length; i++) { try { _subs[i](_raw); } catch (e) {} }
     } finally { _busy = false; }
   }
@@ -198,48 +198,48 @@
     var pedsPt = (p.age != null && p.age !== "" && !isNaN(+p.age) && +p.age < 16);   // R1 M3: the 70 kg default is unsafe for a child
 
     // ---- Electrolytes ----
-    if (L.k != null) { if (L.k > K_CRIT_HI) add("crit", "Critical hyperkalaemia", "K⁺ " + L.k + " mEq/L (>" + K_CRIT_HI + ") — ECG + urgent treatment", "Renal / Metabolic"); else if (L.k > K_WARN_HI) add("warn", "Hyperkalaemia", "K⁺ " + L.k + " mEq/L (>" + K_WARN_HI + ")", "Renal / Metabolic"); else if (L.k < K_CRIT_LO) add("crit", "Critical hypokalaemia", "K⁺ " + L.k + " mEq/L (<" + K_CRIT_LO + ") — replace + monitor ECG", "Renal / Metabolic"); else if (L.k < K_WARN_LO) add("warn", "Hypokalaemia", "K⁺ " + L.k + " mEq/L", "Renal / Metabolic"); }
-    if (L.na != null) { if (L.na > 160 || L.na < 120) add("crit", "Critical sodium", "Na⁺ " + L.na + " mEq/L — correct at a safe rate", "Renal / Metabolic"); else if (L.na > 150 || L.na < 130) add("warn", "Sodium derangement", "Na⁺ " + L.na + " mEq/L", "Renal / Metabolic"); }
+    if (L.k != null) { if (L.k > K_CRIT_HI) add("crit", "Critical hyperkalaemia", "K⁺ " + L.k + " mEq/L (>" + K_CRIT_HI + "): ECG + urgent treatment", "Renal / Metabolic"); else if (L.k > K_WARN_HI) add("warn", "Hyperkalaemia", "K⁺ " + L.k + " mEq/L (>" + K_WARN_HI + ")", "Renal / Metabolic"); else if (L.k < K_CRIT_LO) add("crit", "Critical hypokalaemia", "K⁺ " + L.k + " mEq/L (<" + K_CRIT_LO + "): replace + monitor ECG", "Renal / Metabolic"); else if (L.k < K_WARN_LO) add("warn", "Hypokalaemia", "K⁺ " + L.k + " mEq/L", "Renal / Metabolic"); }
+    if (L.na != null) { if (L.na > 160 || L.na < 120) add("crit", "Critical sodium", "Na⁺ " + L.na + " mEq/L: correct at a safe rate", "Renal / Metabolic"); else if (L.na > 150 || L.na < 130) add("warn", "Sodium derangement", "Na⁺ " + L.na + " mEq/L", "Renal / Metabolic"); }
 
     // ---- Renal (creatinine / eGFR) + AKI composite (BUG #1, #9) ----
     // Oliguria is weight-based; for a child WITHOUT a recorded weight the 70 kg default would badly mis-set
     // the threshold, so skip the weight-based flag until a paediatric weight is entered (R1 M3).
     var oliguric = (lv.uop != null && (wtKnown || !pedsPt) && lv.uop < 0.5 * wt), renalHigh = false;
-    if (L.creat != null) { if (L.creat > 3.4) { renalHigh = true; add("crit", "Severe renal impairment", "Creatinine " + L.creat + " mg/dL (>3.4) — AKI / renal failure; review nephrotoxins & drug dosing", "Renal / Metabolic"); } else if (L.creat > 1.5) { renalHigh = true; add("warn", "Raised creatinine", "Creatinine " + L.creat + " mg/dL (>1.5)", "Renal / Metabolic"); } }
-    if (L.egfr != null) { if (L.egfr < 15) { renalHigh = true; add("crit", "Critically low eGFR", "eGFR " + L.egfr + " mL/min (<15) — renal-failure range", "Renal / Metabolic"); } else if (L.egfr < 30) { renalHigh = true; add("warn", "Low eGFR", "eGFR " + L.egfr + " mL/min (<30)", "Renal / Metabolic"); } }
+    if (L.creat != null) { if (L.creat > 3.4) { renalHigh = true; add("crit", "Severe renal impairment", "Creatinine " + L.creat + " mg/dL (>3.4): AKI / renal failure; review nephrotoxins & drug dosing", "Renal / Metabolic"); } else if (L.creat > 1.5) { renalHigh = true; add("warn", "Raised creatinine", "Creatinine " + L.creat + " mg/dL (>1.5)", "Renal / Metabolic"); } }
+    if (L.egfr != null) { if (L.egfr < 15) { renalHigh = true; add("crit", "Critically low eGFR", "eGFR " + L.egfr + " mL/min (<15): renal-failure range", "Renal / Metabolic"); } else if (L.egfr < 30) { renalHigh = true; add("warn", "Low eGFR", "eGFR " + L.egfr + " mL/min (<30)", "Renal / Metabolic"); } }
     if (oliguric) add("warn", "Oliguria", "Urine " + lv.uop + " mL/h (<0.5 mL/kg/h at " + wt + " kg" + (p.weightKg == null || +p.weightKg <= 0 ? ", assumed" : "") + ")", "Renal / Metabolic");
-    if (oliguric && renalHigh) add("crit", "Acute kidney injury (composite)", "Oliguria + raised creatinine/eGFR — screen for AKI (KDIGO); review fluids, perfusion & nephrotoxins", "Renal / Metabolic");
+    if (oliguric && renalHigh) add("crit", "Acute kidney injury (composite)", "Oliguria + raised creatinine/eGFR: screen for AKI (KDIGO); review fluids, perfusion & nephrotoxins", "Renal / Metabolic");
 
     // ---- Haematology ----
-    if (L.hb != null) { if (L.hb < 7) add("crit", "Severe anaemia", "Hb " + L.hb + " g/dL (<7) — transfusion threshold; check for bleeding", "Haematology"); else if (L.hb < 10) add("warn", "Anaemia", "Hb " + L.hb + " g/dL (<10)", "Haematology"); }
-    if (L.plt != null) { if (L.plt < 20) add("crit", "Critical thrombocytopenia", "Platelets " + L.plt + " ×10⁹/L (<20) — bleeding risk", "Haematology"); else if (L.plt < 50) add("warn", "Thrombocytopenia", "Platelets " + L.plt + " ×10⁹/L (<50)", "Haematology"); else if (L.plt > 1000) add("warn", "Thrombocytosis", "Platelets " + L.plt + " ×10⁹/L (>1000)", "Haematology"); }
-    if (L.ferritin != null && L.ferritin > 10000) add("warn", "Markedly elevated ferritin", "Ferritin " + L.ferritin + " — consider HLH / hyperinflammation", "Haematology");
+    if (L.hb != null) { if (L.hb < 7) add("crit", "Severe anaemia", "Hb " + L.hb + " g/dL (<7): transfusion threshold; check for bleeding", "Haematology"); else if (L.hb < 10) add("warn", "Anaemia", "Hb " + L.hb + " g/dL (<10)", "Haematology"); }
+    if (L.plt != null) { if (L.plt < 20) add("crit", "Critical thrombocytopenia", "Platelets " + L.plt + " ×10⁹/L (<20): bleeding risk", "Haematology"); else if (L.plt < 50) add("warn", "Thrombocytopenia", "Platelets " + L.plt + " ×10⁹/L (<50)", "Haematology"); else if (L.plt > 1000) add("warn", "Thrombocytosis", "Platelets " + L.plt + " ×10⁹/L (>1000)", "Haematology"); }
+    if (L.ferritin != null && L.ferritin > 10000) add("warn", "Markedly elevated ferritin", "Ferritin " + L.ferritin + ": consider HLH / hyperinflammation", "Haematology");
 
     // ---- Glucose (conventional / Indian units: mg/dL) ----
-    if (L.glu != null) { if (L.glu > 540) add("crit", "Severe hyperglycaemia", "Glucose " + L.glu + " mg/dL (>540) — screen for DKA / HHS", "Renal / Metabolic"); else if (L.glu > 250) add("warn", "Hyperglycaemia", "Glucose " + L.glu + " mg/dL (>250)", "Renal / Metabolic"); else if (L.glu < 45) add("crit", "Critical hypoglycaemia", "Glucose " + L.glu + " mg/dL (<45) — treat now", "Renal / Metabolic"); else if (L.glu < 70) add("warn", "Hypoglycaemia", "Glucose " + L.glu + " mg/dL (<70)", "Renal / Metabolic"); }
+    if (L.glu != null) { if (L.glu > 540) add("crit", "Severe hyperglycaemia", "Glucose " + L.glu + " mg/dL (>540): screen for DKA / HHS", "Renal / Metabolic"); else if (L.glu > 250) add("warn", "Hyperglycaemia", "Glucose " + L.glu + " mg/dL (>250)", "Renal / Metabolic"); else if (L.glu < 45) add("crit", "Critical hypoglycaemia", "Glucose " + L.glu + " mg/dL (<45): treat now", "Renal / Metabolic"); else if (L.glu < 70) add("warn", "Hypoglycaemia", "Glucose " + L.glu + " mg/dL (<70)", "Renal / Metabolic"); }
 
     // ---- Hemodynamics ----
     var mp = lv.map != null ? lv.map : mapCalc(lv.sbp, lv.dbp);
-    if (mp != null) { if (mp < 60) add("crit", "Hypotension", "MAP " + mp + " mmHg (<60) — resuscitate", "Hemodynamics"); else if (mp < 65) add("warn", "Low MAP", "MAP " + mp + " mmHg (target ≥65)", "Hemodynamics"); }
+    if (mp != null) { if (mp < 60) add("crit", "Hypotension", "MAP " + mp + " mmHg (<60): resuscitate", "Hemodynamics"); else if (mp < 65) add("warn", "Low MAP", "MAP " + mp + " mmHg (target ≥65)", "Hemodynamics"); }
     // Extreme heart rate (R1 H4): peri-arrest brady/tachycardia produced no alert before.
-    if (lv.hr != null) { if (lv.hr < 40) add("crit", "Severe bradycardia", "HR " + lv.hr + " /min (<40) — assess perfusion, 12-lead ECG", "Hemodynamics"); else if (lv.hr > 140) add("crit", "Severe tachycardia", "HR " + lv.hr + " /min (>140) — identify & treat the cause", "Hemodynamics"); }
-    if (lac != null) { if (lac > 4) add("crit", "Hyperlactataemia", "Lactate " + lac + " mmol/L (>4) — hypoperfusion", "Hemodynamics"); else if (lac > 2) add("warn", "Raised lactate", "Lactate " + lac + " mmol/L (>2)", "Hemodynamics"); }
+    if (lv.hr != null) { if (lv.hr < 40) add("crit", "Severe bradycardia", "HR " + lv.hr + " /min (<40): assess perfusion, 12-lead ECG", "Hemodynamics"); else if (lv.hr > 140) add("crit", "Severe tachycardia", "HR " + lv.hr + " /min (>140): identify & treat the cause", "Hemodynamics"); }
+    if (lac != null) { if (lac > 4) add("crit", "Hyperlactataemia", "Lactate " + lac + " mmol/L (>4): hypoperfusion", "Hemodynamics"); else if (lac > 2) add("warn", "Raised lactate", "Lactate " + lac + " mmol/L (>2)", "Hemodynamics"); }
 
     // ---- Respiratory (BUG #7: SpO₂/PaO₂ are respiratory, not haemodynamic) ----
     if (lv.spo2 != null) { if (lv.spo2 < 88) add("crit", "Severe hypoxaemia", "SpO₂ " + lv.spo2 + "% (<88)", "Respiratory"); else if (lv.spo2 < 92) add("warn", "Hypoxaemia", "SpO₂ " + lv.spo2 + "% (<92)", "Respiratory"); }
     // Extreme respiratory rate (R1 H4): impending-arrest brady/tachypnoea produced no standalone alert.
-    if (lv.rr != null) { if (lv.rr < 8) add("crit", "Bradypnoea — impending arrest", "RR " + lv.rr + " /min (<8) — support ventilation, call for help", "Respiratory"); else if (lv.rr > 30) add("crit", "Severe tachypnoea", "RR " + lv.rr + " /min (>30)", "Respiratory"); }
+    if (lv.rr != null) { if (lv.rr < 8) add("crit", "Bradypnoea: impending arrest", "RR " + lv.rr + " /min (<8): support ventilation, call for help", "Respiratory"); else if (lv.rr > 30) add("crit", "Severe tachypnoea", "RR " + lv.rr + " /min (>30)", "Respiratory"); }
 
     // ---- Temperature / pyrexia (BUG #8) ----
-    if (lv.temp != null) { if (lv.temp >= 40) add("crit", "Hyperpyrexia", "Temp " + lv.temp + " °C (≥40)", "Sepsis / Temperature"); else if (lv.temp <= 35) add("crit", "Hypothermia", "Temp " + lv.temp + " °C (≤35)", "Sepsis / Temperature"); else if (lv.temp >= 38.3) add("warn", "Pyrexia", "Temp " + lv.temp + " °C (≥38.3) — screen for infection / sepsis", "Sepsis / Temperature"); }
+    if (lv.temp != null) { if (lv.temp >= 40) add("crit", "Hyperpyrexia", "Temp " + lv.temp + " °C (≥40)", "Sepsis / Temperature"); else if (lv.temp <= 35) add("crit", "Hypothermia", "Temp " + lv.temp + " °C (≤35)", "Sepsis / Temperature"); else if (lv.temp >= 38.3) add("warn", "Pyrexia", "Temp " + lv.temp + " °C (≥38.3): screen for infection / sepsis", "Sepsis / Temperature"); }
 
     // ---- qSOFA / sepsis composite (BUG #3) — from inputs already collected ----
     var q = 0, qp = [];
     if (lv.rr != null && lv.rr >= 22) { q++; qp.push("RR " + lv.rr); }
     if ((lv.sbp != null && lv.sbp <= 100) || (lv.sbp == null && mp != null && mp < 65)) { q++; qp.push(lv.sbp != null ? "SBP " + lv.sbp : "MAP " + mp); }
     if (lv.gcs != null && lv.gcs < 15) { q++; qp.push("GCS " + lv.gcs); }
-    if (q >= 2) add("crit", "qSOFA " + q + "/3 — screen for sepsis", "Meets qSOFA (" + qp.join(", ") + "). Suspect sepsis → cultures + lactate, source control, early antibiotics; record GCS if not done.", "Sepsis / Temperature");
-    else if (q === 1 && ((lac != null && lac > 2) || (lv.temp != null && lv.temp >= 38.3))) add("warn", "Possible sepsis", "1 qSOFA criterion (" + qp.join(", ") + ") with raised lactate/fever — reassess and record GCS.", "Sepsis / Temperature");
+    if (q >= 2) add("crit", "qSOFA " + q + "/3: screen for sepsis", "Meets qSOFA (" + qp.join(", ") + "). Suspect sepsis → cultures + lactate, source control, early antibiotics; record GCS if not done.", "Sepsis / Temperature");
+    else if (q === 1 && ((lac != null && lac > 2) || (lv.temp != null && lv.temp >= 38.3))) add("warn", "Possible sepsis", "1 qSOFA criterion (" + qp.join(", ") + ") with raised lactate/fever: reassess and record GCS.", "Sepsis / Temperature");
 
     // ---- ABG ----
     if (g.ph != null) { if (g.ph < 7.2 || g.ph > 7.55) add("crit", "Severe acid–base disturbance", "pH " + g.ph, "Acid–base"); else if (g.ph < 7.30 || g.ph > 7.50) add("warn", "Acid–base disturbance", "pH " + g.ph, "Acid–base"); }
@@ -248,8 +248,8 @@
     if (pf != null && pf < 300) {
       var sev = pf < 100 ? "crit" : "warn", grade = pf < 100 ? "Severe" : pf < 200 ? "Moderate" : "Mild";
       var onVent = vt.peep != null && vt.peep >= 5;
-      if (onVent) add(sev, grade + " ARDS (P/F " + pf + ")", grade + " ARDS" + (pf < 150 ? " — consider prone positioning" : ""), "Ventilator");
-      else add(sev, grade + " hypoxaemia (P/F " + pf + ")", "Meets the ARDS oxygenation criterion — confirm PEEP ≥5 + bilateral infiltrates before calling ARDS", "Ventilator");
+      if (onVent) add(sev, grade + " ARDS (P/F " + pf + ")", grade + " ARDS" + (pf < 150 ? ": consider prone positioning" : ""), "Ventilator");
+      else add(sev, grade + " hypoxaemia (P/F " + pf + ")", "Meets the ARDS oxygenation criterion: confirm PEEP ≥5 + bilateral infiltrates before calling ARDS", "Ventilator");
     }
 
     var order = { crit: 0, warn: 1, info: 2 };
@@ -1708,10 +1708,10 @@
       ? '<span class="icu-vc-na" title="Not recorded" style="color:var(--muted)">—</span>'
       : (esc(value) + (unit ? '<span class="vu' + (unitGap(unit) ? "" : " vu-tight") + '">' + esc(unit) + "</span>" : ""));
     // R5 UX#6: severity is announced, not conveyed by colour alone.
-    var sev = status === "crit" ? " — critical, verify" : status === "warn" ? " — abnormal" : "";
+    var sev = status === "crit" ? ": critical, verify" : status === "warn" ? ": abnormal" : "";
     var al = esc(label) + (empty ? ": not recorded" : ": " + esc(String(value)) + (unit ? unitGap(unit) + esc(unit) : "")) + sev;
     var attrs = edit
-      ? ' data-icu-act="editvital:' + edit + '" role="button" tabindex="0" aria-label="' + al + ' — tap to edit"'
+      ? ' data-icu-act="editvital:' + edit + '" role="button" tabindex="0" aria-label="' + al + ': tap to edit"'
       : ' role="group" aria-label="' + al + '"';
     var pencil = edit ? '<span class="icu-vc-edit" aria-hidden="true">' + ico("edit", "✎") + '</span>' : '';
     return '<div class="icu-vc ' + (status || "") + (edit ? " icu-vc-tap" : "") + '"' + attrs + '>' + pencil + '<div class="vl">' + esc(label) + '</div><div class="vv">' + vv + "</div>" + (series ? miniSpark(series) : "") + "</div>";
@@ -1943,8 +1943,8 @@
         '<button class="icu-srcbtn ward" data-icu-act="wardfetch"><span class="i">' + ico("hospital", "🏥") + '</span><span class="l">Fetch from Ward Sync</span><span class="d">Pick patient → CBC · electrolytes · RFT · LFT</span></button>' +
         // AI Vision (Camera / Upload) is on-device-first (native ML Kit OCR) — native only.
         (window.SMD_IS_NATIVE
-          ? '<button class="icu-srcbtn" data-icu-act="impmethod:camera"><span class="i">' + ico("camera", "📷") + '</span><span class="l">Camera</span><span class="d">Snap any report/screen — labs, ABG, vitals &amp; vent read together</span></button>' +
-            '<button class="icu-srcbtn" data-icu-act="impmethod:file"><span class="i">' + ico("upload", "📄") + '</span><span class="l">Upload PDF / image</span><span class="d">Every page read — e.g. electrolytes p1 + ABG p2</span></button>'
+          ? '<button class="icu-srcbtn" data-icu-act="impmethod:camera"><span class="i">' + ico("camera", "📷") + '</span><span class="l">Camera</span><span class="d">Snap any report/screen: labs, ABG, vitals &amp; vent read together</span></button>' +
+            '<button class="icu-srcbtn" data-icu-act="impmethod:file"><span class="i">' + ico("upload", "📄") + '</span><span class="l">Upload PDF / image</span><span class="d">Every page read: e.g. electrolytes p1 + ABG p2</span></button>'
           : '') +
       '</div>' +
       '<div class="icu-ai-grid">' + cards.map(function (c) {
@@ -2107,7 +2107,7 @@
     }
     if (typeof window.openGHIS === "function") { try { openGHIS(); } catch (e) {} }
     else if (window.SMD_setGhis) { try { SMD_setGhis(true); setTimeout(function () { try { window.openGHIS && openGHIS(); } catch (e) {} }, 400); } catch (e) {} }
-    else if (window.toast) toast("Ward Sync is loading — try again in a moment.");
+    else if (window.toast) toast("Ward Sync is loading: try again in a moment.");
   }
   function importProgress(msg, err) {
     var el = document.getElementById("icuImpOv");
@@ -2149,12 +2149,12 @@
             importProgress("Rendering page 1 of " + pdf.numPages + "…");
             renderPdfPageToImage(pdf, 1, function (img) {
               if (!img) return importProgress("Could not read this PDF. Try a photo instead.", true);
-              doOcr(kind, img, pdf.numPages > 3 ? "First page of " + pdf.numPages + " (large PDF — capped)" : "");
+              doOcr(kind, img, pdf.numPages > 3 ? "First page of " + pdf.numPages + " (large PDF: capped)" : "");
             });
           }).catch(function () { importProgress("Could not open this PDF.", true); });
         };
         fr.readAsArrayBuffer(file);
-      }).catch(function () { importProgress("PDF support unavailable offline — try a photo.", true); });
+      }).catch(function () { importProgress("PDF support unavailable offline: try a photo.", true); });
       return;
     }
     // image: compress client-side BEFORE any AI call
@@ -2211,7 +2211,7 @@
         }).catch(function () { importDone(); openImportReviewAll({}, dataUrl, [], note, "Imported report"); });
         return;
       }
-      importProgress("On-device reader unavailable — enter values manually.", true); return;
+      importProgress("On-device reader unavailable: enter values manually.", true); return;
     }
     var mapKind = IMPORT_GROUP[kind] ? (kind === "abg" ? "abg" : kind) : "labs";
     // Route through the clinician-controlled Image Engine chooser (Private Device OCR vs
@@ -2227,11 +2227,11 @@
       return;
     }
     importProgress("Reading on-device…" + (note ? " (" + note + ")" : ""));
-    if (!(window.SMD_AI && SMD_AI.readImage)) { importProgress("On-device reader unavailable — enter values manually.", true); return; }
+    if (!(window.SMD_AI && SMD_AI.readImage)) { importProgress("On-device reader unavailable: enter values manually.", true); return; }
     SMD_AI.readImage(dataUrl, mapKind).then(function (r) {
       importDone();
       openImportReview(kind, extractOcrFields(r), dataUrl, (r && r.lines) || []);
-    }).catch(function () { importDone(); importProgress("Could not read this on-device — enter values manually.", true); });
+    }).catch(function () { importDone(); importProgress("Could not read this on-device: enter values manually.", true); });
   }
   // Clinician review — nothing enters the patient context until confirmed here.
   // Fields shown per report kind when we fall back to manual/tap-to-fill (no AI fields).
@@ -2249,7 +2249,7 @@
     fields = fields || {}; lines = lines || [];
     var extracted = Object.keys(fields), aiMode = extracted.length > 0;
     var showKeys = aiMode ? extracted : (IMPORT_FIELDS[kind] || IMPORT_FIELDS.labs);
-    if (!showKeys.length && !lines.length) { importProgress("No values could be read — please enter values manually.", true); return; }
+    if (!showKeys.length && !lines.length) { importProgress("No values could be read: please enter values manually.", true); return; }
     var el = document.getElementById("icuImpOv"); if (!el) { el = document.createElement("div"); el.id = "icuImpOv"; el.className = "icu-imp-ov icu-modal"; document.body.appendChild(el); }
     var L = _raw.labs.recent || {}, lastV = mergedVitals(_raw.vitals);
     var rows = showKeys.map(function (k) {
@@ -2261,7 +2261,7 @@
         '<input data-impk="' + k + '" aria-label="' + esc(IMPORT_LBL[k] || k) + '" value="' + esc(val) + '" ' + (k === "mode" ? 'type="text"' : 'type="number" step="any" inputmode="decimal"') + '>' + dup + "</label>";
     }).join("");
     var linesPanel = lines.length ? (
-      '<div class="icu-imp-note" style="margin-top:8px">' + ico("note","📝") + ' <b>Recognized on-device</b> — tap a value to drop it into the focused box.</div>' +
+      '<div class="icu-imp-note" style="margin-top:8px">' + ico("note","📝") + ' <b>Recognized on-device</b>: tap a value to drop it into the focused box.</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;max-height:170px;overflow:auto">' +
       lines.map(function (ln) { return '<button type="button" class="icu-imp-line" data-line="' + esc(ln) + '" style="font:600 12px var(--font);background:var(--panel2,#0F1A2B);border:1px solid var(--border,#1E2B43);color:var(--ink,#E7EDF5);border-radius:8px;padding:6px 9px;cursor:pointer;text-align:left">' + esc(ln) + '</button>'; }).join("") +
       '</div>'
@@ -2269,10 +2269,10 @@
     var manual = (source === "Manual");
     el.innerHTML = '<div class="icu-imp-review"><div class="icu-imp-hd">Review values<button class="icu-imp-x" id="icuImpX" aria-label="Close">' + ico("close","✕") + '</button></div>' +
       '<div class="icu-imp-note">' + (manual
-        ? ico("edit","✎") + ' <b>Manual entry</b> — confirm your values (checked against the current reading) before they enter the patient record.'
+        ? ico("edit","✎") + ' <b>Manual entry</b>: confirm your values (checked against the current reading) before they enter the patient record.'
         : (aiMode
-          ? ico("camera","📷") + ' Read on-device, structured by AI — <b>verify every value</b> against the report before applying.'
-          : ico("camera","📷") + ' Read on-device — tap the recognized values below or type them. <b>Verify every value.</b>')) + ' Nothing is added until you confirm.</div>' +
+          ? ico("camera","📷") + ' Read on-device, structured by AI: <b>verify every value</b> against the report before applying.'
+          : ico("camera","📷") + ' Read on-device: tap the recognized values below or type them. <b>Verify every value.</b>')) + ' Nothing is added until you confirm.</div>' +
       (dataUrl ? '<img class="icu-imp-thumb" data-phi-img src="' + dataUrl + '">' : "") +
       '<div class="icu-imp-rows">' + rows + "</div>" + linesPanel +
       '<div class="icu-imp-actions"><button class="icu-btn" id="icuImpCancel">Cancel</button><button class="icu-btn icu-imp-go" id="icuImpConfirm">' + ico("check","✓") + ' Add to patient context</button></div></div>';
@@ -2324,7 +2324,7 @@
   function openImportReviewAll(sections, dataUrl, lines, note, source) {
     sections = sections || {}; lines = lines || [];
     var hasVals = ["labs", "abg", "vitals", "ventilator"].some(function (s) { return sections[s] && Object.keys(sections[s]).length; });
-    if (!hasVals && !lines.length) { importProgress("No values could be read — try a clearer photo, or enter values manually.", true); return; }
+    if (!hasVals && !lines.length) { importProgress("No values could be read: try a clearer photo, or enter values manually.", true); return; }
     var aiMode = hasVals;
     var el = document.getElementById("icuImpOv"); if (!el) { el = document.createElement("div"); el.id = "icuImpOv"; el.className = "icu-imp-ov icu-modal"; document.body.appendChild(el); }
     var L = _raw.labs.recent || {}, lastV = mergedVitals(_raw.vitals), curAbg = _raw.abg || {}, curVent = _raw.ventilator || {};
@@ -2345,12 +2345,12 @@
       return '<div style="font:800 12px var(--font);color:var(--primary,#0f766e);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em">' + m[1] + '</div>' + rows;
     }).join("");
     var linesPanel = lines.length ? (
-      '<div class="icu-imp-note" style="margin-top:8px">' + ico("note","📝") + ' <b>Recognized on-device</b> — tap a value to drop it into the focused box.</div>' +
+      '<div class="icu-imp-note" style="margin-top:8px">' + ico("note","📝") + ' <b>Recognized on-device</b>: tap a value to drop it into the focused box.</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;max-height:150px;overflow:auto">' +
       lines.map(function (ln) { return '<button type="button" class="icu-imp-line" data-line="' + esc(ln) + '" style="font:600 12px var(--font);background:var(--panel2,#0F1A2B);border:1px solid var(--border,#1E2B43);color:var(--ink,#E7EDF5);border-radius:8px;padding:6px 9px;cursor:pointer;text-align:left">' + esc(ln) + '</button>'; }).join("") + '</div>'
     ) : "";
     el.innerHTML = '<div class="icu-imp-review"><div class="icu-imp-hd">Review values' + (note ? ' <span style="font:600 11px var(--font);color:var(--muted)">· ' + esc(note) + '</span>' : '') + '<button class="icu-imp-x" id="icuImpX" aria-label="Close">' + ico("close","✕") + '</button></div>' +
-      '<div class="icu-imp-note">' + (aiMode ? ico("camera","📷") + ' Read from your report(s) — <b>verify every value</b> before applying.' : ico("camera","📷") + ' Tap the recognized values below or type them. <b>Verify every value.</b>') + ' Nothing is added until you confirm.</div>' +
+      '<div class="icu-imp-note">' + (aiMode ? ico("camera","📷") + ' Read from your report(s): <b>verify every value</b> before applying.' : ico("camera","📷") + ' Tap the recognized values below or type them. <b>Verify every value.</b>') + ' Nothing is added until you confirm.</div>' +
       (dataUrl ? '<img class="icu-imp-thumb" data-phi-img src="' + dataUrl + '">' : "") +
       '<div class="icu-imp-rows">' + groupsHTML + "</div>" + linesPanel +
       '<div class="icu-imp-actions"><button class="icu-btn" id="icuImpCancel">Cancel</button><button class="icu-btn icu-imp-go" id="icuImpConfirm">' + ico("check","✓") + ' Add to patient context</button></div></div>';
@@ -2401,7 +2401,7 @@
   function trendGraph(points, opts) {
     opts = opts || {};
     points = (points || []).filter(function (p) { return p && p.v != null && isFinite(p.v); }).sort(function (a, b) { return a.ts - b.ts; });
-    if (points.length < 2) return '<div class="icu-empty">Not enough data yet — add more readings to see a trend.</div>';
+    if (points.length < 2) return '<div class="icu-empty">Not enough data yet: add more readings to see a trend.</div>';
     var W = 320, H = 78, pad = 6;
     var xs = points.map(function (p) { return p.ts; }), ys = points.map(function (p) { return p.v; });
     var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
@@ -2449,15 +2449,15 @@
    * ('down' | 'up' | null=contextual). unit: the app's stored unit (SI where wardToSI converts —
    * creat µmol/L, ca/mg/po4/glu mmol/L, alb g/L; native otherwise). src: series store. */
   var TREND_INTERP = {
-    hb:   { label: "Haemoglobin", unit: "g/dL", good: "up", src: "lab", ref: [12, 16], note: "fall — consider bleeding / haemodilution / sample variation" },
+    hb:   { label: "Haemoglobin", unit: "g/dL", good: "up", src: "lab", ref: [12, 16], note: "fall: consider bleeding / haemodilution / sample variation" },
     hct:  { label: "Haematocrit", unit: "%", good: "up", src: "lab" },
     wbc:  { label: "WBC / TLC", unit: "", good: null, src: "lab", note: "correlate with infection / steroids / clinical status" },
     neut: { label: "Neutrophils", unit: "", good: null, src: "lab", note: "correlate clinically" },
-    plt:  { label: "Platelets", unit: "", good: "up", src: "lab", ref: [150, 400], note: "fall — concerning (sepsis / DIC / drugs)" },
+    plt:  { label: "Platelets", unit: "", good: "up", src: "lab", ref: [150, 400], note: "fall: concerning (sepsis / DIC / drugs)" },
     creat:{ label: "Creatinine", unit: "mg/dL", good: "down", src: "lab", ref: [0.6, 1.3] },
     urea: { label: "Urea", unit: "mg/dL", good: "down", src: "lab", ref: [15, 45] },
     na:   { label: "Sodium", unit: "mEq/L", good: null, src: "lab", ref: [135, 145], crit: function (v) { return v < 120 || v > 160; } },
-    k:    { label: "Potassium", unit: "mEq/L", good: null, src: "lab", ref: [3.5, 5.0], crit: function (v) { return v > 6.0 || v < 2.5; }, note: "K by safety threshold — >6.0 or <2.5 is critical" },
+    k:    { label: "Potassium", unit: "mEq/L", good: null, src: "lab", ref: [3.5, 5.0], crit: function (v) { return v > 6.0 || v < 2.5; }, note: "K by safety threshold: >6.0 or <2.5 is critical" },
     cl:   { label: "Chloride", unit: "mEq/L", good: null, src: "lab", ref: [98, 107] },
     hco3: { label: "Bicarbonate", unit: "mEq/L", good: null, src: "lab", ref: [22, 28] },
     ca:   { label: "Calcium (total)", unit: "mg/dL", good: null, src: "lab", ref: [8.5, 10.5] },
@@ -2471,21 +2471,21 @@
     alp:  { label: "Alk phosphatase", unit: "U/L", good: "down", src: "lab" },
     alb:  { label: "Albumin", unit: "g/dL", good: "up", src: "lab", ref: [3.5, 5.2] },
     inr:  { label: "INR", unit: "", good: "down", src: "lab" },
-    amylase:{ label: "Amylase", unit: "U/L", good: null, src: "lab", note: "trend only — correlate clinically" },
-    lipase:{ label: "Lipase", unit: "U/L", good: null, src: "lab", note: "trend only — correlate clinically" },
+    amylase:{ label: "Amylase", unit: "U/L", good: null, src: "lab", note: "trend only: correlate clinically" },
+    lipase:{ label: "Lipase", unit: "U/L", good: null, src: "lab", note: "trend only: correlate clinically" },
     glu:  { label: "Glucose", unit: "mg/dL", good: null, src: "lab", ref: [70, 140] },
     lactate:{ label: "Lactate", unit: "mmol/L", good: "down", src: "vital" },
     crp:  { label: "CRP", unit: "mg/L", good: "down", src: "lab" },
     pct:  { label: "Procalcitonin", unit: "ng/mL", good: "down", src: "lab" },
     hr:   { label: "Heart rate", unit: "bpm", good: null, src: "vital" },
-    map:  { label: "MAP", unit: "mmHg", good: "up", src: "map", ref: [65, 110], note: "MAP <65 — perfusion at risk" },
+    map:  { label: "MAP", unit: "mmHg", good: "up", src: "map", ref: [65, 110], note: "MAP <65: perfusion at risk" },
     spo2: { label: "SpO₂", unit: "%", good: "up", src: "vital", ref: [92, 100] },
     rr:   { label: "Resp rate", unit: "/min", good: null, src: "vital" },
     temp: { label: "Temperature", unit: "°C", good: null, src: "vital" },
     uop:  { label: "Urine output", unit: "mL/h", good: "up", src: "vital" },
     /* GCS was charted by ingestMonitor and consumed by qSOFA/NEWS2/SOFA/APACHE, but had no trend
      * entry, so it never appeared as a vitals column and could not be reviewed over time. */
-    gcs:  { label: "GCS", unit: "/15", good: "up", src: "vital", ref: [15, 15], crit: function (v) { return v <= 8; }, note: "≤8 — airway at risk" }
+    gcs:  { label: "GCS", unit: "/15", good: "up", src: "vital", ref: [15, 15], crit: function (v) { return v <= 8; }, note: "≤8: airway at risk" }
   };
   var TREND_GROUPS = [
     { id: "cbc", name: "CBC / Haematology", keys: ["hb", "hct", "wbc", "neut", "plt"] },
@@ -2511,7 +2511,7 @@
     if (o.dir === "flat") { o.interp = "stable"; o.tone = "flat"; }
     else if (m.good === "down") { o.interp = o.dir === "up" ? "worsening" : "improving"; o.tone = o.dir === "up" ? "bad" : "good"; }
     else if (m.good === "up") { o.interp = o.dir === "up" ? "improving" : "concerning"; o.tone = o.dir === "up" ? "good" : "bad"; }
-    else { o.interp = "trend only — correlate clinically"; o.tone = "flat"; }
+    else { o.interp = "trend only: correlate clinically"; o.tone = "flat"; }
     if (m.crit && m.crit(latest.v)) o.tone = "bad";
     return o;
   }
@@ -2529,7 +2529,7 @@
     }
     var note = (o.note && (o.tone === "bad" || m.good == null)) ? '<div class="icu-tr-note">' + esc(o.note) + '</div>' : "";
     var srcLine = '<div class="icu-tr-src">' + pill + '<span>' + esc(src) + ' · ' + esc(fmtWhen(o.when)) + '</span></div>';
-    var chart = series.length >= 2 ? trendGraph(series, { unit: o.unit, band: m.ref }) : '<div class="icu-tr-single">Single reading — no trend yet</div>';
+    var chart = series.length >= 2 ? trendGraph(series, { unit: o.unit, band: m.ref }) : '<div class="icu-tr-single">Single reading: no trend yet</div>';
     return '<div class="icu-card icu-tr-card' + (key === _lwHighlight ? " lw-hi" : "") + '">' + head + sub + note + srcLine + chart + '</div>';
   }
   function groupSection(grp, win) {
@@ -2550,13 +2550,13 @@
     });
     flags = flags.filter(function (f, i) { return flags.indexOf(f) === i; }).slice(0, 6);
     if (!flags.length) return "";
-    return '<div class="icu-tr-flags"><div class="icu-tr-flags-h">' + ico("warn", "⚠️") + ' Significant changes <span>· trend flags — review clinically</span></div>' + flags.map(function (f) { return '<span class="icu-tr-flag">' + esc(f) + '</span>'; }).join("") + '</div>';
+    return '<div class="icu-tr-flags"><div class="icu-tr-flags-h">' + ico("warn", "⚠️") + ' Significant changes <span>· trend flags: review clinically</span></div>' + flags.map(function (f) { return '<span class="icu-tr-flag">' + esc(f) + '</span>'; }).join("") + '</div>';
   }
   function hasTrendPatient() { var p = _raw.patient; return !!(p && (p.name || p.diagnosis)) || (_raw.labs.trends || []).length > 0 || (_raw.vitals || []).length > 0; }
   function trendsEmpty() {
     return '<div class="icu-empty-state"><div class="icu-empty-ic">' + ico("trend", "📈") + '</div>' +
       '<div class="icu-empty-t">Select a patient to view trends</div>' +
-      '<div class="icu-empty-p">Trends chart a patient’s labs &amp; vitals over time — rising, falling, or stable — from Ward Sync history and your saved data.</div>' +
+      '<div class="icu-empty-p">Trends chart a patient’s labs &amp; vitals over time, rising, falling, or stable, from Ward Sync history and your saved data.</div>' +
       '<div class="icu-tr-empty-btns">' +
         '<button class="icu-btn" data-icu-act="edit:patient">' + ico("user", "🧑") + ' Select patient</button>' +
         '<button class="icu-btn ghost" data-icu-act="patients">' + ico("folder", "📋") + ' Saved patients</button>' +
@@ -2625,7 +2625,7 @@
       } // mode "critical": only crit fires
       if (!fire) return;
       var chg = (o.prev != null && o.dir !== "single") ? " (" + o.arrow + " from " + fmtNum(o.prev) + ")" : "";
-      var text = o.label + " " + fmtNum(o.latest) + (o.unit ? " " + o.unit : "") + (kind === "critical" ? " — critical" : chg);
+      var text = o.label + " " + fmtNum(o.latest) + (o.unit ? " " + o.unit : "") + (kind === "critical" ? ": critical" : chg);
       var item = { ts: ts, analyte: k, label: o.label, value: o.latest, unit: o.unit, kind: kind, text: text, ack: false };
       w.activity = w.activity || []; w.activity.unshift(item); fresh.push(item);
     });
@@ -2636,10 +2636,10 @@
   }
   function lwAnnounce(w, items) {
     var crit = items.filter(function (i) { return i.kind === "critical"; });
-    var head = crit.length ? "⚠ Lab Watch — critical" : "🔔 Lab Watch";
+    var head = crit.length ? "⚠ Lab Watch: critical" : "🔔 Lab Watch";
     var msg = items.length === 1
       ? head + ": " + items[0].text
-      : head + ": " + items.length + " new results — " + items.slice(0, 3).map(function (i) { return i.label; }).join(", ") + (items.length > 3 ? "…" : "");
+      : head + ": " + items.length + " new results: " + items.slice(0, 3).map(function (i) { return i.label; }).join(", ") + (items.length > 3 ? "…" : "");
     _lwBadge += items.length;
     try { if (window.toast) toast(msg); } catch (e) {}
     if (w.delivery === "device" || w.delivery === "both") lwDeviceNotify(head, items.length === 1 ? items[0].text : items.length + " new lab results", crit.length > 0);
@@ -2698,7 +2698,7 @@
   function lwRemaining(w) { if (!w || !w.expiresAt) return w && w.untilDischarge ? "until discharge" : "until you stop"; var ms = w.expiresAt - nowTs(); return ms <= 0 ? "expired" : fmtDur(ms) + " left"; }
 
   function lwStart() {
-    if (!lwHasPatient()) { if (window.toast) toast("Load a patient first — open Ward Sync → a patient → Load into ICU, then start Lab Watch."); return; }
+    if (!lwHasPatient()) { if (window.toast) toast("Load a patient first: open Ward Sync → a patient → Load into ICU, then start Lab Watch."); return; }
     var d = _lwDraft || {}, analytes = (d.analytes || []).slice();
     if (!analytes.length) { if (window.toast) toast("Pick at least one lab to watch."); return; }
     var mode = d.mode || "meaningful", dur = (d.dur != null ? d.dur : 12), delivery = d.delivery || "inapp";
@@ -2707,12 +2707,12 @@
       var prev = lwGet();
       lwSet({ analytes: analytes, mode: mode, dur: dur, delivery: deliv, startedAt: now, expiresAt: expiresAt, untilDischarge: dur === "discharge", paused: false, seen: lwSeedSeen(analytes), activity: (prev && prev.activity) || [] });
       _lwDraft = null; _lwBadge = 0;
-      if (window.toast) toast("Lab Watch on — " + analytes.length + " lab" + (analytes.length === 1 ? "" : "s") + ", " + lwModeLabel(mode) + ".");
+      if (window.toast) toast("Lab Watch on: " + analytes.length + " lab" + (analytes.length === 1 ? "" : "s") + ", " + lwModeLabel(mode) + ".");
       openLabWatch();
     }
     if (delivery === "device" || delivery === "both") {
       lwRequestNotifyPermission().then(function (granted) {
-        if (!granted) { if (window.toast) toast("Device notifications not enabled — Lab Watch will alert you in-app."); finalize("inapp"); }
+        if (!granted) { if (window.toast) toast("Device notifications not enabled: Lab Watch will alert you in-app."); finalize("inapp"); }
         else finalize(delivery);
       });
     } else finalize(delivery);
@@ -2734,12 +2734,12 @@
   function lwEnableBackground() {
     if (!(window.SMD_WATCH && window.SMD_AUTH && window.SMD_AUTH.currentUser)) { if (window.toast) toast("Sign in with your Google/Apple account for alerts when the app is closed."); return; }
     var pid = lwWardPid();
-    if (!pid) { if (window.toast) toast("Open this patient from Ward Sync first — background alerts poll GHIS."); return; }
+    if (!pid) { if (window.toast) toast("Open this patient from Ward Sync first: background alerts poll GHIS."); return; }
     var p = _raw.patient || {}, name = p.name || (_raw.wardSync && _raw.wardSync.name) || "patient";
     try { if (window.SMD_enableNativePush) window.SMD_enableNativePush(); } catch (e) {}
     try {
       window.SMD_WATCH.enableWithConsent({ patientId: pid, episodeId: (_raw.wardSync && _raw.wardSync.episodeId) || undefined, name: name })
-        .then(function (r) { if (r && r.ok && window.toast) toast("Background alerts on — you’ll be alerted even when the app is closed."); })
+        .then(function (r) { if (r && r.ok && window.toast) toast("Background alerts on: you’ll be alerted even when the app is closed."); })
         .catch(function () {});
     } catch (e) {}
   }
@@ -2778,7 +2778,7 @@
       '<button class="icu-btn ghost" data-icu-act="lwmgr">View Lab Watch 24/7 list</button></div>';
     return '<div class="icu-sheet icu-lw-sheet"><h3>' + ico("bell", "🔔") + ' Lab Watch</h3>' +
       '<p class="icu-doc-sub">Watch this patient’s labs. When Ward Sync brings a new result you’ll get an alert here in the app. For alerts even when StewardMD is fully closed, use <b>Background alerts</b> below.</p>' +
-      '<input id="icuLwq" type="search" autocomplete="off" placeholder="Search a lab — e.g. potassium, creatinine, CRP…" value="' + esc(d.q || "") + '" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink);margin-bottom:10px">' +
+      '<input id="icuLwq" type="search" autocomplete="off" placeholder="Search a lab: e.g. potassium, creatinine, CRP…" value="' + esc(d.q || "") + '" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink);margin-bottom:10px">' +
       '<div id="icuLwList" class="icu-lw-list">' + lwListHTML(d) + '</div>' +
       '<div class="icu-lw-opts">' +
         '<div class="icu-lw-opt"><label>Alert me on</label><div class="icu-lw-segs">' + seg("lwmode", "critical", d.mode, "Critical only") + seg("lwmode", "meaningful", d.mode, "Meaningful changes") + seg("lwmode", "every", d.mode, "Every result") + '</div></div>' +
@@ -2806,7 +2806,7 @@
     return '<div class="icu-sheet icu-lw-sheet"><h3>' + ico("bell", "🔔") + ' Lab Watch ' + state + '</h3>' +
       '<div class="icu-lw-meta">' + sel.length + ' lab' + (sel.length === 1 ? '' : 's') + ' · ' + esc(lwModeLabel(w.mode)) + ' · ' + esc(lwRemaining(w)) + ' · ' + (w.delivery === "both" ? "in-app + device" : "in-app") + '</div>' +
       '<div class="icu-lw-tags">' + chips + '</div>' +
-      '<div class="icu-lw-banner">In-app monitoring ' + (expired ? 'has ended' : w.paused ? 'is paused' : 'is active') + ' — alerts appear while StewardMD is open. For alerts when it’s fully closed, use Background alerts.</div>' +
+      '<div class="icu-lw-banner">In-app monitoring ' + (expired ? 'has ended' : w.paused ? 'is paused' : 'is active') + ': alerts appear while StewardMD is open. For alerts when it’s fully closed, use Background alerts.</div>' +
       (lwBgAvailable() ? '<button class="icu-btn ghost" data-icu-act="lwbg">' + ico("bell", "🔔") + ' Turn on Lab Watch 24/7 (even when closed)</button>' : '') +
       '<button class="icu-btn ghost" data-icu-act="lwmgr">View Lab Watch 24/7 list</button>' +
       '<div class="icu-sec-lbl">' + ico("bell", "🔔") + ' Activity</div>' + lwActivityHTML(w) +
@@ -2866,7 +2866,7 @@
       var agShown = L.alb != null ? agc : ag;
       rows.push(["Anion gap" + (L.alb != null ? " (albumin-corrected)" : ""), agShown.toFixed(0) + " mEq/L"]);
       if (agShown > 12) {
-        flags.push("High anion gap — consider lactate, ketones, renal failure, toxins (MUDPILES)");
+        flags.push("High anion gap: consider lactate, ketones, renal failure, toxins (MUDPILES)");
         var dr = (ag - 12) / (24 - hco3);
         if (isFinite(dr) && (24 - hco3) !== 0) {
           rows.push(["Delta ratio (ΔAG/ΔHCO₃)", dr.toFixed(1)]);
@@ -2891,10 +2891,10 @@
     var oliguric = lv.uop != null && pt.weightKg && lv.uop < 0.5 * pt.weightKg;
     var hypop = (map != null && map < 65) || (lv.lactate != null && lv.lactate > 2) || oliguric;
     var phase;
-    if (hypop) { phase = "Resuscitation"; recs.push("Signs of hypoperfusion (low MAP / high lactate / oliguria) — give a guided fluid challenge (250–500 mL crystalloid) and REASSESS with dynamic measures; avoid reflexive large-volume boluses."); }
-    else if (f.cumulative != null && f.cumulative > 3000) { phase = "De-resuscitation"; recs.push("Positive cumulative balance with adequate perfusion — consider de-resuscitation (net-negative / diuresis) to reduce ventilator and AKI risk."); flags.push("Cumulative fluid overload risk (+" + f.cumulative + " mL)"); }
-    else { phase = "Maintenance / conservative"; recs.push("Perfusion adequate — favour conservative/maintenance fluids with daily reassessment of balance."); }
-    if (oliguric) flags.push("Oliguria (<0.5 mL/kg/h) — assess volume status and renal perfusion");
+    if (hypop) { phase = "Resuscitation"; recs.push("Signs of hypoperfusion (low MAP / high lactate / oliguria): give a guided fluid challenge (250–500 mL crystalloid) and REASSESS with dynamic measures; avoid reflexive large-volume boluses."); }
+    else if (f.cumulative != null && f.cumulative > 3000) { phase = "De-resuscitation"; recs.push("Positive cumulative balance with adequate perfusion: consider de-resuscitation (net-negative / diuresis) to reduce ventilator and AKI risk."); flags.push("Cumulative fluid overload risk (+" + f.cumulative + " mL)"); }
+    else { phase = "Maintenance / conservative"; recs.push("Perfusion adequate: favour conservative/maintenance fluids with daily reassessment of balance."); }
+    if (oliguric) flags.push("Oliguria (<0.5 mL/kg/h): assess volume status and renal perfusion");
     return { rows: rows, recs: recs, flags: flags, phase: phase };
   }
 
@@ -2904,10 +2904,10 @@
     var map = lv.map != null ? lv.map : mapCalc(lv.sbp, lv.dbp);
     var si = (lv.hr && lv.sbp) ? lv.hr / lv.sbp : null;
     var pressors = (inf || []).filter(function (i) { return isPressor(i.drug); });
-    if (map != null && map < 65) { recs.push(pressors.length ? "MAP <65 despite vasopressors — reassess volume, consider adding vasopressin or escalating noradrenaline, and exclude an untreated cause (sepsis source, tamponade, PE)." : "MAP <65 — after appropriate fluids, start a vasopressor (noradrenaline first-line) targeting MAP ≥65."); flags.push("MAP " + map + " mmHg below target (≥65)"); }
-    if (si != null && si > 0.9) flags.push("Shock index " + si.toFixed(2) + " (>0.9) — occult hypoperfusion");
-    if (lv.lactate != null && lv.lactate > 2) recs.push("Lactate " + lv.lactate + " mmol/L — target clearance; recheck in 2–4 h as a resuscitation marker.");
-    if (!recs.length) recs.push("Hemodynamics within target — continue monitoring.");
+    if (map != null && map < 65) { recs.push(pressors.length ? "MAP <65 despite vasopressors: reassess volume, consider adding vasopressin or escalating noradrenaline, and exclude an untreated cause (sepsis source, tamponade, PE)." : "MAP <65: after appropriate fluids, start a vasopressor (noradrenaline first-line) targeting MAP ≥65."); flags.push("MAP " + map + " mmHg below target (≥65)"); }
+    if (si != null && si > 0.9) flags.push("Shock index " + si.toFixed(2) + " (>0.9): occult hypoperfusion");
+    if (lv.lactate != null && lv.lactate > 2) recs.push("Lactate " + lv.lactate + " mmol/L: target clearance; recheck in 2–4 h as a resuscitation marker.");
+    if (!recs.length) recs.push("Hemodynamics within target: continue monitoring.");
     return { map: map, si: si, pressors: pressors, recs: recs, flags: flags };
   }
 
@@ -2919,15 +2919,15 @@
     if (w) {
       rows.push(["Predicted body weight", w + " kg"]);
       rows.push(["Target tidal volume", "6 mL/kg ≈ " + Math.round(6 * w) + " mL (cap 8 mL/kg = " + Math.round(8 * w) + " mL)"]);
-      if (v.tv != null) { var mlkg = +(v.tv / w).toFixed(1); rows.push(["Current TV per PBW", mlkg + " mL/kg"]); if (mlkg > 8) { flags.push("Tidal volume " + mlkg + " mL/kg (>8) — risk of ventilator-induced lung injury"); recs.push("Reduce tidal volume toward 6 mL/kg predicted body weight (lung-protective ventilation)."); } }
+      if (v.tv != null) { var mlkg = +(v.tv / w).toFixed(1); rows.push(["Current TV per PBW", mlkg + " mL/kg"]); if (mlkg > 8) { flags.push("Tidal volume " + mlkg + " mL/kg (>8): risk of ventilator-induced lung injury"); recs.push("Reduce tidal volume toward 6 mL/kg predicted body weight (lung-protective ventilation)."); } }
     } else recs.push("Enter height & sex (Patient) to compute predicted body weight and lung-protective targets.");
-    if (v.plateau != null) { rows.push(["Plateau pressure", v.plateau + " cmH₂O"]); if (v.plateau > 30) { flags.push("Plateau >30 cmH₂O"); recs.push("Plateau >30 cmH₂O — lower tidal volume / optimise PEEP to limit alveolar overdistension."); } }
+    if (v.plateau != null) { rows.push(["Plateau pressure", v.plateau + " cmH₂O"]); if (v.plateau > 30) { flags.push("Plateau >30 cmH₂O"); recs.push("Plateau >30 cmH₂O: lower tidal volume / optimise PEEP to limit alveolar overdistension."); } }
     var dp = v.drivingP != null ? v.drivingP : (v.plateau != null && v.peep != null ? v.plateau - v.peep : null);
-    if (dp != null) { rows.push(["Driving pressure", dp + " cmH₂O"]); if (dp > 15) flags.push("Driving pressure >15 cmH₂O — associated with higher mortality"); }
+    if (dp != null) { rows.push(["Driving pressure", dp + " cmH₂O"]); if (dp > 15) flags.push("Driving pressure >15 cmH₂O: associated with higher mortality"); }
     var pf = v.pf != null ? v.pf : ((abg && abg.pao2 != null && v.fio2) ? Math.round(abg.pao2 / (v.fio2 / 100)) : null);
-    if (pf != null) { rows.push(["P/F ratio", pf + (pf < 100 ? " (severe ARDS)" : pf < 200 ? " (moderate ARDS)" : pf < 300 ? " (mild ARDS)" : "")]); if (pf < 150) recs.push("P/F <150 — consider prone positioning (≥16 h/day), neuromuscular blockade, and PEEP optimisation."); }
-    if (v.rr != null && v.tv != null && v.tv > 0) { var rsbi = Math.round(v.rr / (v.tv / 1000)); rows.push(["RSBI (RR/Vt)", rsbi + (rsbi < 105 ? " — favourable for SBT" : " — ≥105, weaning likely to fail")]); }
-    if (!recs.length) recs.push("Settings within protective targets — reassess daily for weaning readiness.");
+    if (pf != null) { rows.push(["P/F ratio", pf + (pf < 100 ? " (severe ARDS)" : pf < 200 ? " (moderate ARDS)" : pf < 300 ? " (mild ARDS)" : "")]); if (pf < 150) recs.push("P/F <150: consider prone positioning (≥16 h/day), neuromuscular blockade, and PEEP optimisation."); }
+    if (v.rr != null && v.tv != null && v.tv > 0) { var rsbi = Math.round(v.rr / (v.tv / 1000)); rows.push(["RSBI (RR/Vt)", rsbi + (rsbi < 105 ? ": favourable for SBT" : ": ≥105, weaning likely to fail")]); }
+    if (!recs.length) recs.push("Settings within protective targets: reassess daily for weaning readiness.");
     return { rows: rows, recs: recs, flags: flags, pf: pf };
   }
 
@@ -2943,10 +2943,10 @@
     { ic: "⚡", title: "Hyperkalemia", checklist: ["IV calcium to stabilise myocardium if ECG changes", "Shift: insulin + dextrose, nebulised salbutamol (± bicarbonate)", "Remove: diuretic, binder, or dialysis", "Stop K-raising drugs; recheck K & glucose"], monitoring: ["Continuous ECG", "Serial K & glucose"], evidence: ["UK Renal", "KDIGO"] },
     { ic: "🌀", title: "Status epilepticus", checklist: ["ABC, oxygen, glucose & electrolytes", "Benzodiazepine first-line (repeat once)", "IV anti-seizure med (levetiracetam / valproate / phenytoin)", "Refractory → anaesthesia (propofol/midazolam) + EEG", "Identify & treat the cause"], monitoring: ["Airway, seizure activity", "EEG if refractory"], evidence: ["NCS", "ILAE"] },
     { ic: "🫀", title: "Pulmonary embolism", checklist: ["Risk-stratify (haemodynamics, sPESI, RV strain)", "Anticoagulate unless contraindicated", "High-risk/massive → systemic thrombolysis or embolectomy", "Supportive: oxygen, cautious fluids, vasopressors"], monitoring: ["Haemodynamics, oxygenation", "RV function"], evidence: ["ESC"] },
-    { ic: "💉", title: "Anaphylaxis", checklist: ["Remove trigger; call for help", "IM adrenaline 0.5 mg (0.5 mL 1:1000) anterolateral thigh — repeat at 5 min", "High-flow oxygen; lay flat, legs raised", "IV crystalloid bolus for hypotension", "Antihistamine / steroid are second-line; observe for biphasic reaction"], monitoring: ["Airway, BP, SpO₂", "Biphasic relapse"], evidence: ["Resus Council", "WAO"] },
+    { ic: "💉", title: "Anaphylaxis", checklist: ["Remove trigger; call for help", "IM adrenaline 0.5 mg (0.5 mL 1:1000) anterolateral thigh: repeat at 5 min", "High-flow oxygen; lay flat, legs raised", "IV crystalloid bolus for hypotension", "Antihistamine / steroid are second-line; observe for biphasic reaction"], monitoring: ["Airway, BP, SpO₂", "Biphasic relapse"], evidence: ["Resus Council", "WAO"] },
     { ic: "🫁", title: "Pneumonia (CAP / HAP)", checklist: ["Confirm with CXR/CT + clinical signs; risk-stratify severity (CURB-65 / PSI, or HAP/VAP criteria)", "Blood ± sputum cultures before antibiotics, without delaying treatment", "Empirical antibiotics within 1 hour for severe/septic presentation, per local antibiogram", "Cover atypicals in severe CAP (β-lactam + macrolide, or a respiratory fluoroquinolone)", "Oxygen to target SpO₂; escalate to HFNC/NIV/invasive ventilation if worsening", "De-escalate once cultures return; reassess response at 48–72 h"], monitoring: ["Respiratory rate & SpO₂/O₂ requirement", "CRP/procalcitonin & lactate trend"], evidence: ["IDSA/ATS 2019", "BTS"] },
     { ic: "❤️", title: "Acute heart failure (decompensated)", checklist: ["Confirm: history/exam (congestion vs perfusion profile), BNP/NT-proBNP, echo when feasible", "Oxygen only if hypoxic; NIV for pulmonary oedema with respiratory distress", "IV loop diuretic for congestion; reassess urine output/symptoms within hours", "Add a vasodilator (e.g. IV nitrate) if adequate BP and persistent congestion", "Inotrope/vasopressor only if hypoperfused (cardiogenic shock) despite the above", "Identify & treat the precipitant (ACS, arrhythmia, infection, non-adherence); start/optimise guideline-directed therapy before discharge"], monitoring: ["Daily weight & strict fluid balance", "Renal function & electrolytes"], evidence: ["ESC 2021", "AHA/ACC/HFSA 2022"] },
-    { ic: "🫁", title: "CO₂ narcosis (hypercapnic respiratory failure)", checklist: ["Confirm with ABG: raised PaCO₂ with acidaemia (type 2 respiratory failure)", "Controlled oxygen to a conservative SpO₂ target (88–92%) — avoid over-oxygenation", "Trial NIV (BiPAP) early for acidotic hypercapnic failure unless contraindicated", "Treat the underlying cause (bronchodilators, steroids, antibiotics if an infective exacerbation)", "Correct reversible causes of hypoventilation (sedatives, opioids)", "Recheck ABG at ~1 h on NIV; escalate to invasive ventilation if worsening or NIV not tolerated"], monitoring: ["Serial ABG (PaCO₂, pH)", "Conscious level & respiratory effort"], evidence: ["BTS/ICS NIV Guideline", "GOLD"] }
+    { ic: "🫁", title: "CO₂ narcosis (hypercapnic respiratory failure)", checklist: ["Confirm with ABG: raised PaCO₂ with acidaemia (type 2 respiratory failure)", "Controlled oxygen to a conservative SpO₂ target (88–92%): avoid over-oxygenation", "Trial NIV (BiPAP) early for acidotic hypercapnic failure unless contraindicated", "Treat the underlying cause (bronchodilators, steroids, antibiotics if an infective exacerbation)", "Correct reversible causes of hypoventilation (sedatives, opioids)", "Recheck ABG at ~1 h on NIV; escalate to invasive ventilation if worsening or NIV not tolerated"], monitoring: ["Serial ABG (PaCO₂, pH)", "Conscious level & respiratory effort"], evidence: ["BTS/ICS NIV Guideline", "GOLD"] }
   ];
   var _openProto = {};
   var _lytesExp = {};   // which electrolyte cards are expanded in the Electrolytes tab
@@ -2964,24 +2964,24 @@
   // `ex` = a short worked example shown as the note-box placeholder, so a clinician unsure what to
   // record for an item sees the kind of thing to jot. Examples only — never auto-filled.
   var ROUNDS_ITEMS = [
-    { k: "general", g: "General", label: "Overnight events / trajectory reviewed", ex: "e.g. Stable overnight; one self-resolving desat to 88%; overall improving — continue weaning support." },
+    { k: "general", g: "General", label: "Overnight events / trajectory reviewed", ex: "e.g. Stable overnight; one self-resolving desat to 88%; overall improving: continue weaning support." },
     { k: "airway", g: "Airway", label: "Airway secure / ETT position & cuff", ex: "e.g. ETT 22 cm at lips, cuff 25 cmH₂O, well secured; CXR tip ~3 cm above carina." },
     { k: "breathing", g: "Breathing", label: "Ventilation & oxygenation reviewed", ex: "e.g. SIMV, tolerating wean; SpO₂ 96% on FiO₂ 0.4, PEEP 6; plan SBT tomorrow." },
     { k: "circulation", g: "Circulation", label: "Haemodynamics & pressors reviewed", ex: "e.g. MAP 72 off noradrenaline since 06:00; lactate cleared to 1.4." },
-    { k: "fluids", g: "Fluids", label: "Fluid balance & strategy set", ex: "e.g. Net +1.2 L/24h; now deresuscitating — target −500 mL/day, furosemide 20 mg BD." },
+    { k: "fluids", g: "Fluids", label: "Fluid balance & strategy set", ex: "e.g. Net +1.2 L/24h; now deresuscitating: target −500 mL/day, furosemide 20 mg BD." },
     { k: "renal", g: "Renal", label: "Renal function / RRT need", ex: "e.g. Creatinine 1.8 stable, UO 0.6 mL/kg/h; no RRT needed today." },
     { k: "lytes", g: "Electrolytes", label: "Electrolytes corrected / monitored", ex: "e.g. K 3.2 → 40 mmol KCl replaced, recheck 14:00; Mg 1.8 topped up." },
-    { k: "abg", g: "ABG", label: "Acid–base reviewed", ex: "e.g. pH 7.32 / pCO₂ 48 / HCO₃ 24 — compensated respiratory acidosis, improving." },
+    { k: "abg", g: "ABG", label: "Acid–base reviewed", ex: "e.g. pH 7.32 / pCO₂ 48 / HCO₃ 24: compensated respiratory acidosis, improving." },
     { k: "nutrition", g: "Nutrition", label: "Feeding plan (enteral preferred)", ex: "e.g. NG feed 40 mL/h, tolerating; target 25 kcal/kg; no high gastric residuals." },
-    { k: "sedation", g: "Sedation", label: "Sedation target / daily interruption", ex: "e.g. RASS target −1 to 0; daily sedation hold done — follows commands." },
+    { k: "sedation", g: "Sedation", label: "Sedation target / daily interruption", ex: "e.g. RASS target −1 to 0; daily sedation hold done: follows commands." },
     { k: "pain", g: "Pain", label: "Analgesia & delirium (CAM-ICU) assessed", ex: "e.g. CPOT 2, fentanyl PRN adequate; CAM-ICU negative." },
-    { k: "cultures", g: "Cultures", label: "Cultures / micro results reviewed", ex: "e.g. Blood cultures NG at 48h; urine — E. coli sensitive to nitrofurantoin." },
+    { k: "cultures", g: "Cultures", label: "Cultures / micro results reviewed", ex: "e.g. Blood cultures NG at 48h; urine: E. coli sensitive to nitrofurantoin." },
     { k: "antibiotics", g: "Antibiotics", label: "Antibiotic indication / de-escalation / stop date", ex: "e.g. Day 4 pip-tazo for HAP; de-escalate to co-amoxiclav; stop date day 7." },
     { k: "dvt", g: "Prophylaxis", label: "DVT prophylaxis prescribed", ex: "e.g. Enoxaparin 40 mg SC OD; no active bleeding / contraindication." },
     { k: "ulcer", g: "Prophylaxis", label: "Stress-ulcer prophylaxis reviewed", ex: "e.g. Pantoprazole 40 mg IV OD while ventilated; review once feeding established." },
-    { k: "lines", g: "Lines", label: "Central/arterial lines — still needed?", ex: "e.g. R IJ CVC day 5, site clean, still needed for pressors; a-line day 3." },
-    { k: "catheter", g: "Catheters", label: "Urinary catheter — still needed?", ex: "e.g. IDC day 4 — still needed for strict UO; reassess for removal tomorrow." },
-    { k: "drains", g: "Drains", label: "Drains reviewed", ex: "e.g. R chest drain 50 mL serous/24h, no air leak — consider removal." },
+    { k: "lines", g: "Lines", label: "Central/arterial lines: still needed?", ex: "e.g. R IJ CVC day 5, site clean, still needed for pressors; a-line day 3." },
+    { k: "catheter", g: "Catheters", label: "Urinary catheter: still needed?", ex: "e.g. IDC day 4: still needed for strict UO; reassess for removal tomorrow." },
+    { k: "drains", g: "Drains", label: "Drains reviewed", ex: "e.g. R chest drain 50 mL serous/24h, no air leak: consider removal." },
     { k: "family", g: "Family", label: "Family updated / counselling", ex: "e.g. Updated wife by phone 11:00 re: slow improvement; goals-of-care talk planned." },
     { k: "disposition", g: "Disposition", label: "Disposition / step-down plan", ex: "e.g. If extubated and off pressors, step down to HDU tomorrow." }
   ];
@@ -3002,7 +3002,7 @@
   }
   function buildSummary(st) {
     var s = st || _raw, p = s.patient || {}, vits = s.vitals || [], lv = mergedVitals(s.vitals), L = s.labs && s.labs.recent || {}, g = s.abg || {}, f = s.fluids || {}, v = s.ventilator || {}, mp = (lv.map != null ? lv.map : mapCalc(lv.sbp, lv.dbp)), rounds = s.rounds || {}, alerts = s.alerts || [], goals = s.goals || [], infusions = s.infusions || [], out = [];   // BUG #6: latest vital by max ts, not last-pushed
-    out.push("STEWARDMD — DAILY ICU SUMMARY");
+    out.push("STEWARDMD: DAILY ICU SUMMARY");
     out.push((p.name || "ICU patient") + (p.age != null ? ", " + p.age + "y" : "") + (p.sex ? " " + p.sex : "") + (p.bed ? " · Bed " + p.bed : "") + (p.icuDay != null ? " · ICU day " + p.icuDay : ""));
     if (p.diagnosis) out.push("Diagnosis: " + p.diagnosis);
     if (p.pastHistory) out.push("Past history: " + p.pastHistory);
@@ -3019,16 +3019,16 @@
     // Handover shows the radiologist's VERBATIM impression. An AI summary is included ONLY for a
     // study the clinician explicitly added via "Add to Daily Summary", and is CLEARLY LABELLED as
     // advisory (not the radiologist report) — it is added alongside, never supplanting, the impression.
-    if (imgs.length) out.push("\nIMPORTANT IMAGING:\n" + imgs.map(function (r) { return "• " + (r.modality || "Imaging") + (r.reportDateTime ? " (" + imgFmtDate(r.reportDateTime) + ")" : "") + ": " + String(r.impressionRaw || r.findingsRaw || r.reportRaw || "").replace(/\s+/g, " ").trim().slice(0, 240) + ((r.critical || []).length ? "  [⚠ flagged: " + r.critical.join(", ") + " — verify]" : ""); }).join("\n"));
+    if (imgs.length) out.push("\nIMPORTANT IMAGING:\n" + imgs.map(function (r) { return "• " + (r.modality || "Imaging") + (r.reportDateTime ? " (" + imgFmtDate(r.reportDateTime) + ")" : "") + ": " + String(r.impressionRaw || r.findingsRaw || r.reportRaw || "").replace(/\s+/g, " ").trim().slice(0, 240) + ((r.critical || []).length ? "  [⚠ flagged: " + r.critical.join(", ") + ": verify]" : ""); }).join("\n"));
     var aiImgs = imgs.filter(function (r) { return r.inSummary && imgAssistText(r); });
-    if (aiImgs.length) out.push("\nAI IMAGING SUMMARY (advisory — clinician-reviewed; NOT the radiologist report):\n" + aiImgs.map(function (r) { return "• " + (r.modality || "Imaging") + ":\n  " + imgAssistText(r); }).join("\n"));
-    if (alerts.length) out.push("\nACTIVE ALERTS:\n" + alerts.map(function (a) { return "• [" + a.severity.toUpperCase() + "] " + a.title + " — " + a.msg; }).join("\n"));
+    if (aiImgs.length) out.push("\nAI IMAGING SUMMARY (advisory: clinician-reviewed; NOT the radiologist report):\n" + aiImgs.map(function (r) { return "• " + (r.modality || "Imaging") + ":\n  " + imgAssistText(r); }).join("\n"));
+    if (alerts.length) out.push("\nACTIVE ALERTS:\n" + alerts.map(function (a) { return "• [" + a.severity.toUpperCase() + "] " + a.title + ": " + a.msg; }).join("\n"));
     var pend = ROUNDS_ITEMS.filter(function (it) { return !(rounds[it.k] && rounds[it.k].done); });
     if (pend.length) out.push("\nROUNDS PENDING: " + pend.map(function (it) { return it.label; }).join("; "));
     var notes = ROUNDS_ITEMS.filter(function (it) { return rounds[it.k] && rounds[it.k].note; }).map(function (it) { return "• " + it.label + ": " + rounds[it.k].note; });
     if (notes.length) out.push("\nROUNDS NOTES:\n" + notes.join("\n"));
     if (goals.length) out.push("\nGOALS:\n" + goals.map(function (x) { return "• " + x; }).join("\n"));
-    out.push("\n— Decision support only; verify against the patient. StewardMD ICU.");
+    out.push("\nDecision support only; verify against the patient. StewardMD ICU.");
     return out.join("\n");
   }
 
@@ -3191,12 +3191,12 @@
 
   // Plain-language explanations for ICU jargon (A5) — content only, no logic change.
   var JARGON = {
-    pf: ["P/F ratio", "How well the lungs oxygenate — arterial oxygen (PaO₂) divided by inspired oxygen fraction (FiO₂). Below 300 suggests ARDS; below 100 is severe."],
-    rsbi: ["RSBI", "Rapid Shallow Breathing Index — breaths per minute ÷ tidal volume (in litres). Below 105 predicts a patient is likely to pass a breathing trial and be ready to wean off the ventilator."],
-    dp: ["Driving pressure", "Plateau pressure minus PEEP — the pressure swing that actually inflates the lungs with each breath. Above 15 cmH₂O is linked to higher mortality in ARDS."],
+    pf: ["P/F ratio", "How well the lungs oxygenate: arterial oxygen (PaO₂) divided by inspired oxygen fraction (FiO₂). Below 300 suggests ARDS; below 100 is severe."],
+    rsbi: ["RSBI", "Rapid Shallow Breathing Index: breaths per minute ÷ tidal volume (in litres). Below 105 predicts a patient is likely to pass a breathing trial and be ready to wean off the ventilator."],
+    dp: ["Driving pressure", "Plateau pressure minus PEEP: the pressure swing that actually inflates the lungs with each breath. Above 15 cmH₂O is linked to higher mortality in ARDS."],
     si: ["Shock index", "Heart rate ÷ systolic blood pressure. Above 0.9 can flag early (occult) shock before the blood pressure visibly falls."],
     delta: ["Δ-ratio", "Change in anion gap ÷ change in bicarbonate (ΔAG/ΔHCO₃). Detects a second acid–base disorder hidden behind a high-anion-gap acidosis: below 0.4 or above 2 suggests a mixed picture."],
-    ag: ["Anion gap", "Sodium − (chloride + bicarbonate) — estimates unmeasured acids in the blood. Above 12 (corrected for albumin) points to acids such as lactate, ketones, or toxins."]
+    ag: ["Anion gap", "Sodium − (chloride + bicarbonate): estimates unmeasured acids in the blood. Above 12 (corrected for albumin) points to acids such as lactate, ketones, or toxins."]
   };
   function jargonKey(label) {
     var l = String(label || "").toLowerCase();
@@ -3244,13 +3244,13 @@
   function imagingCard(rec) {
     var eid = encodeURIComponent(rec.id), open = !!_imgOpen[rec.id];
     var crit = (rec.critical || []).length
-      ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Potential urgent imaging finding</b> — verify report and escalate per local protocol.<div class="icu-img-crit-t">' + rec.critical.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div></div>'
+      ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Potential urgent imaging finding</b>: verify report and escalate per local protocol.<div class="icu-img-crit-t">' + rec.critical.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div></div>'
       : "";
     var imp = rec.impressionRaw || "";
     var impBlock = imp
       ? '<div class="icu-img-imp"><span class="icu-img-k">Impression</span>' + esc(open ? imp : imgClamp(imp, 220)) + "</div>"
       : (rec.reportRaw ? '<div class="icu-img-imp"><span class="icu-img-k">Report</span>' + esc(open ? rec.reportRaw : imgClamp(rec.reportRaw, 220)) + "</div>"
-        : '<div class="icu-img-imp" style="color:var(--muted)">Insufficient report detail — open original radiology report.</div>');
+        : '<div class="icu-img-imp" style="color:var(--muted)">Insufficient report detail: open original radiology report.</div>');
     var expanded = open ? (
       (rec.indication ? '<div class="icu-img-sec"><span class="icu-img-k">Clinical indication</span>' + esc(rec.indication) + "</div>" : "") +
       (rec.findingsRaw ? '<div class="icu-img-sec"><span class="icu-img-k">Findings</span>' + esc(rec.findingsRaw) + "</div>" : "") +
@@ -3258,7 +3258,7 @@
       (rec.comment ? '<div class="icu-img-sec"><span class="icu-img-k">Clinician note</span>' + esc(rec.comment) + "</div>" : "")
     ) : "";
     var badges = '<span class="icu-img-badge">' + esc(rec.modality || "Imaging") + "</span>" +
-      (rec.parsed ? '<span class="icu-img-tag" title="Sections auto-extracted from the report text — verify">Parsed — verify</span>' : "") +
+      (rec.parsed ? '<span class="icu-img-tag" title="Sections auto-extracted from the report text, verify">Parsed, verify</span>' : "") +
       (rec.reviewed ? '<span class="icu-img-tag ok">Reviewed</span>' : "") +
       (rec.inSummary ? '<span class="icu-img-tag">In summary</span>' : "");
     var meta = [imgFmtDate(rec.reportDateTime) || "Date not documented", rec.source || "Ward Sync"];
@@ -3332,7 +3332,7 @@
       missingRows.map(function (r) { return '<div class="icu-score miss" data-icu-act="scorefill:' + esc(r.id) + '"><span class="icu-score-n">' + esc(r.label) + '</span><span class="icu-score-need">add ' + esc(r.missing.join(", ")) + '</span></div>'; }).join("") + '</details>';
     var sug = suggest.length ? '<div class="icu-score-sug">Suggested for “' + esc(dx) + '”: ' + suggest.map(function (id) { return '<button type="button" class="icu-score-chip" data-icu-act="calc:' + esc(id) + '">' + esc(scoreCalcTitle(id)) + '</button>'; }).join(" ") + '</div>' : "";
     return '<div class="icu-sec-lbl">' + ico("trend","📊") + ' Scores</div><div class="icu-card">' + body + sug +
-      '<p class="icu-doc-sub" style="margin:8px 0 0">Auto-calculated from entered data — tap any score to open the full calculator; your calculated results are saved here. Decision-support only.</p></div>';
+      '<p class="icu-doc-sub" style="margin:8px 0 0">Auto-calculated from entered data: tap any score to open the full calculator; your calculated results are saved here. Decision-support only.</p></div>';
   }
 
   /* ---- Inline score fill: ask ONLY for what the score is missing ------------------------------
@@ -3540,7 +3540,7 @@
         var latest = null; gtasks.forEach(function (t) { if (!latest || (t.ts || 0) > (latest.ts || 0)) latest = t; });
         sInstr = '<div class="icu-card icu-ov-instr"><div class="icu-sec-lbl" style="color:var(--primary);margin-bottom:8px">' + ico("rounds", "🩺") + ' Last consultant instruction</div>' +
           (latest ? '<p class="icu-ov-instr-tx">“' + esc(latest.text || "Instruction") + '”</p><p class="icu-ov-instr-by">' + esc(latest.assignedByName || "Consultant") + (latest.ts ? " · " + fmtAgo(latest.ts) : "") + '</p>'
-            : '<p class="icu-doc-sub" style="margin:0">No instructions yet — add one from Rounds.</p>') +
+            : '<p class="icu-doc-sub" style="margin:0">No instructions yet: add one from Rounds.</p>') +
           '<button class="icu-ov-viewtasks" data-icu-act="tab:rounds">View ' + gopen + ' open task' + (gopen === 1 ? "" : "s") + ' →</button></div>';
       }
 
@@ -3696,7 +3696,7 @@
       return out + grid + '<div class="icu-sec-lbl" style="margin-top:8px">Correction targets · tap to expand</div>' + cards +
         '<div class="icu-card"><button class="icu-btn ghost" data-icu-act="edit:labs">' + ico("edit","✎") + ' Update electrolytes</button>' +
         '<button class="icu-btn ghost" data-icu-act="launch:elyte">Open full Electrolyte Engine (all analytes · unit toggle)</button>' +
-        '<p style="margin:8px 0 0;color:var(--muted);font:600 11px var(--font)">Conventional (Indian) units — mg/dL · mEq/L · g/dL, as entered in Labs.</p></div>';
+        '<p style="margin:8px 0 0;color:var(--muted);font:600 11px var(--font)">Conventional (Indian) units: mg/dL · mEq/L · g/dL, as entered in Labs.</p></div>';
     },
     abg: function () {
       var g = _raw.abg || {}, L = _raw.labs.recent || {}, r = analyzeABG(g, L);
@@ -3716,7 +3716,7 @@
       var common = ["Noradrenaline", "Adrenaline", "Vasopressin", "Dopamine", "Dobutamine", "Phenylephrine"];
       var list = inf.length ? '<div class="icu-card">' + inf.map(function (i) { return row(i.drug + (i.indication ? " · " + i.indication : ""), (i.rateMlHr != null ? i.rateMlHr + " mL/h" : (i.dose != null ? i.dose + " " + (i.unit || "") : ""))); }).join("") + "</div>"
         : '<div class="icu-card"><div class="icu-empty">No infusions recorded</div></div>';
-      var quick = '<div class="icu-card"><div class="icu-sec-lbl" style="margin:0 0 8px">Quick vasopressors — tap for pump rate</div><div class="icu-vitals">' +
+      var quick = '<div class="icu-card"><div class="icu-sec-lbl" style="margin:0 0 8px">Quick vasopressors: tap for pump rate</div><div class="icu-vitals">' +
         common.map(function (d) { return '<button class="icu-vc" style="cursor:pointer;text-align:left;border-color:var(--primary-soft)" data-icu-act="drug:' + esc(d.toLowerCase()) + '"><div class="vl">weight-based</div><div class="vv" style="font:700 13px var(--font);color:var(--primary)">' + esc(d) + "</div></button>"; }).join("") + "</div>" +
         evidenceBadges(["Marino ICU", "Surviving Sepsis", "PADIS"]) +
         '<button class="icu-btn ghost" data-icu-act="edit:infusion">' + ico("edit","✎") + ' Add infusion</button>' +
@@ -3740,7 +3740,7 @@
         (window.BC_RX && typeof BC_RX.on === "function" && BC_RX.on() ? ' <button class="icu-btn" data-icu-act="bugcompass">Open BugCompass</button>' : "") +
         txPresetBarHTML(tx);
       if (!tx.length) {
-        out += '<div class="icu-card" style="margin-top:12px"><div class="icu-empty">No treatment recorded yet. Tap ＋ Add treatment to add antibiotics, fluids or supportive drugs — from the drug database or your own.</div></div>';
+        out += '<div class="icu-card" style="margin-top:12px"><div class="icu-empty">No treatment recorded yet. Tap ＋ Add treatment to add antibiotics, fluids or supportive drugs: from the drug database or your own.</div></div>';
       } else {
         out += '<div class="icu-sec-lbl" style="margin:16px 0 2px;font-size:12px;color:var(--muted)">Drugs running now</div>';
         TX_CATS.forEach(function (c) {
@@ -3762,7 +3762,7 @@
             }).join("") + '</div>';
         });
       }
-      out += '<p class="icu-doc-sub" style="margin:12px 2px 0;text-align:center">Any doctor — consultant or resident — can add or remove treatment. Every change is recorded on the patient timeline.</p>';
+      out += '<p class="icu-doc-sub" style="margin:12px 2px 0;text-align:center">Any doctor, consultant or resident, can add or remove treatment. Every change is recorded on the patient timeline.</p>';
       return out;
     },
     protocols: function () {
@@ -3824,7 +3824,7 @@
 
       // 2) Structured findings — the searchable picker. ONE "＋ Add findings" (documentation only).
       out += '<div class="icu-card"><div class="icu-sec-lbl">' + ico("pulse", "🧾") + ' Structured findings</div>' +
-        (fchips || '<p class="icu-doc-sub" style="margin:0 0 8px">Add symptoms, signs, vitals, labs or imaging findings from a fast clinical picker. Documentation only — this does not change any diagnosis or scoring.</p>') +
+        (fchips || '<p class="icu-doc-sub" style="margin:0 0 8px">Add symptoms, signs, vitals, labs or imaging findings from a fast clinical picker. Documentation only: this does not change any diagnosis or scoring.</p>') +
         '<button class="icu-btn" data-icu-act="findpick" style="margin-top:10px">' + ico("plus", "＋") + ' Add findings</button></div>';
 
       if (icuDxFlowOn()) {
@@ -3850,7 +3850,7 @@
         //    NOT gated on a working diagnosis: its output HELPS identify the diagnosis + correlate.
         var dBlock = _corrBusy ? icuThinkHTML("Deep clinical review", ["Reading the recorded labs, vitals and imaging", "Correlating the findings against each other", "Checking StewardMD's trusted sources", "Drafting what fits, and what does not"]) : (dDeep ? '<div class="icu-corr-deep">' + corrDeepHTML(dDeep) + "</div>" : (_corrErr ? '<div class="icu-corr-deep">' + corrDeepHTML(_corrErr) + "</div>" : ""));
         out += '<div class="icu-card"><div class="icu-sec-lbl">' + ico("pulse", "✨") + ' Deep clinical review <span class="icu-phase">AI</span></div>' +
-          '<p class="icu-doc-sub" style="margin:0 0 8px">Correlates your findings with available labs, imaging and vitals against StewardMD’s trusted sources — to help identify the diagnosis, flag what doesn’t fit and suggest next checks. Advisory only; you confirm the de-identified context that is sent.</p>' +
+          '<p class="icu-doc-sub" style="margin:0 0 8px">Correlates your findings with available labs, imaging and vitals against StewardMD’s trusted sources: to help identify the diagnosis, flag what doesn’t fit and suggest next checks. Advisory only; you confirm the de-identified context that is sent.</p>' +
           '<button class="icu-btn" data-icu-act="corrdeep"' + ((_corrBusy || !usable) ? " disabled" : "") + (!usable ? ' title="Add findings, labs, imaging or vitals first"' : "") + '>' + ico("pulse", "✨") + " Deep clinical review</button>" +
           (!usable ? '<p class="icu-doc-sub" style="margin:6px 0 0">Add findings, labs, imaging or vitals above to enable deep review.</p>' : "") + dBlock +
           // "Search trusted sources" — external guideline/evidence lookup (corrext → openEvidenceLookup),
@@ -3877,10 +3877,10 @@
           (icuDxFlowOn() ? '<button class="icu-btn" data-icu-act="finddx">' + ico("pulse", "🩺") + ' Find working diagnosis</button>' +
             (_dxShow ? '<div style="margin-top:10px">' + dxDifferentialHTML() + "</div>" : "") : "") +
           '<button class="icu-btn ghost" data-icu-act="dxsearch" style="margin-top:8px">' + ico("search", "🔎") + ' Search &amp; select diagnosis</button>' +
-          '<p class="icu-doc-sub" style="margin-top:8px">Searches StewardMD’s clinical knowledge base and sets the working diagnosis — clinician-editable, never auto-applied.</p>';
+          '<p class="icu-doc-sub" style="margin-top:8px">Searches StewardMD’s clinical knowledge base and sets the working diagnosis: clinician-editable, never auto-applied.</p>';
       } else {
         // Management / treatment considerations surface ONLY once a working diagnosis is selected, and stay advisory.
-        wdx += (icuDxFlowOn() ? '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Management considerations for <b>' + esc(p.diagnosis) + '</b> are <b>advisory</b> — verify against local protocol, ICMR/guideline sources and your clinical judgement.</div>' : "") +
+        wdx += (icuDxFlowOn() ? '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Management considerations for <b>' + esc(p.diagnosis) + '</b> are <b>advisory</b>: verify against local protocol, ICMR/guideline sources and your clinical judgement.</div>' : "") +
           dxManagementHTML(p.diagnosis) +
           '<button class="icu-btn ghost" data-icu-act="dxsearch" style="margin-top:10px">' + ico("search", "🔎") + ' Change working diagnosis</button>' +
           icdBtnHTML;
@@ -3908,7 +3908,7 @@
       if (!icuImagingOn()) return '<div class="icu-card"><p>Imaging Notes is turned off.</p></div>';
       var all = _raw.imaging || [], visible = all.filter(function (r) { return !r.hidden; }), hidden = all.filter(function (r) { return r.hidden; });
       var header = '<div class="icu-card"><div class="icu-sec-lbl">' + ico("camera", "🩻") + ' Imaging Notes</div>' +
-        '<p class="icu-doc-sub">Radiology reports from Ward Sync (report text only) plus your manual notes. Any urgent-finding flag is a deterministic keyword prompt to review — never a diagnosis.</p>' +
+        '<p class="icu-doc-sub">Radiology reports from Ward Sync (report text only) plus your manual notes. Any urgent-finding flag is a deterministic keyword prompt to review: never a diagnosis.</p>' +
         '<div class="icu-img-btns"><button class="icu-btn" data-icu-act="imgfetch">' + ico("hospital", "🏥") + ' Fetch imaging from Ward Sync</button>' +
         '<button class="icu-btn ghost" data-icu-act="imgadd">' + ico("plus", "＋") + ' Add imaging note</button>' +
         askMaikBtn("") + "</div></div>";
@@ -3929,7 +3929,7 @@
     fundx: function () {
       var enabled = !!(window.FUNDX && FUNDX.enabled && FUNDX.enabled());
       var body = enabled
-        ? '<p class="icu-doc-sub" style="margin:0">AI-guided fundus capture with a 20D lens — beginner alignment coaching, automatic capture, quality scoring. Scans file under this patient. Detection preview only, never a diagnosis.</p>' +
+        ? '<p class="icu-doc-sub" style="margin:0">AI-guided fundus capture with a 20D lens: beginner alignment coaching, automatic capture, quality scoring. Scans file under this patient. Detection preview only, never a diagnosis.</p>' +
           '<button class="icu-btn" data-icu-act="launch:fundx" style="margin-top:10px">' + ico("camera", "👁") + ' Open FundX AI · Retinal imaging</button>'
         : '<p class="icu-doc-sub" style="margin:0">FundX AI is turned off. Enable “FundX AI · Retinal (Beta)” in Settings to capture retinal images for this patient.</p>';
       return '<div class="icu-card"><div class="icu-sec-lbl">' + ico("camera", "👁") + ' FundX AI · Retinal imaging</div>' + body + '</div>';
@@ -3950,7 +3950,7 @@
         ? '<div class="icu-elyte-alerts" style="margin-top:8px">' + meds.map(function (m) { return '<span class="icu-chip" style="cursor:default">' + esc(m) + '</span>'; }).join("") + '</div>'
         : '<p class="icu-doc-sub" style="margin:6px 0 0">No active infusions recorded. Add them under Monitoring → Infusions, or open the full checker to search any drugs.</p>';
       return '<div class="icu-card"><div class="icu-sec-lbl">' + ico("warn", "⚠️") + ' Drug interactions</div>' +
-        '<p class="icu-doc-sub" style="margin:0">Check this patient’s active medications against each other and against any drug you’re considering. Advisory — verify against the full label.</p>' +
+        '<p class="icu-doc-sub" style="margin:0">Check this patient’s active medications against each other and against any drug you’re considering. Advisory: verify against the full label.</p>' +
         chips +
         '<button class="icu-btn" data-icu-act="launch:interactions" style="margin-top:10px">' + ico("warn", "⚠️") + ' Check drug interactions</button></div>';
     },
@@ -3958,7 +3958,7 @@
     handover: function () {
       var sbar = buildSBAR(_raw), any = hasData();
       var tlN = (grpActive() && _grpPtVM && (_grpPtVM.timeline || []).length) || 0;
-      var srcNote = "Auto-built from this patient’s recorded data" + (tlN ? " and today’s timeline (" + tlN + " event" + (tlN === 1 ? "" : "s") + ")" : "") + ". Advisory — review before you hand over.";
+      var srcNote = "Auto-built from this patient’s recorded data" + (tlN ? " and today’s timeline (" + tlN + " event" + (tlN === 1 ? "" : "s") + ")" : "") + ". Advisory: review before you hand over.";
       var cards = sbar.map(function (sec) {
         return '<div class="icu-sbar"><div class="icu-sbar-lbl" style="color:' + sec.color + '">' + esc(sec.label) + '</div><div class="icu-sbar-body">' + esc(sec.body) + '</div></div>';
       }).join("");
@@ -3974,7 +3974,7 @@
     discharge: function () {
       var txN = (_raw.treatment || []).length;
       return '<div class="icu-card"><div class="icu-sec-lbl">' + ico("rounds", "📝") + ' Discharge Creator</div>' +
-        '<p class="icu-doc-sub" style="margin:0 0 10px">A structured discharge summary auto-filled from this patient’s recorded course — diagnosis, hospital course, investigations, condition' + (txN ? ' and ' + txN + ' discharge medication' + (txN === 1 ? "" : "s") + ' from the Treatment list' : '') + '. Complete each section, then copy, print or share. Marked “Draft — review required”; nothing is finalised without you.</p>' +
+        '<p class="icu-doc-sub" style="margin:0 0 10px">A structured discharge summary auto-filled from this patient’s recorded course: diagnosis, hospital course, investigations, condition' + (txN ? ' and ' + txN + ' discharge medication' + (txN === 1 ? "" : "s") + ' from the Treatment list' : '') + '. Complete each section, then copy, print or share. Marked “Draft: review required”; nothing is finalised without you.</p>' +
         '<button class="icu-btn" data-icu-act="discharge">' + ico("rounds", "📝") + ' Open Discharge Creator</button></div>' +
         dischargePatientCard();
     },
@@ -3985,7 +3985,7 @@
       // actions and app-level settings are no longer mixed. Grouped: this patient · library · danger.
       return (window.SMD_HAS_WATCH
           ? '<div class="icu-card" style="border-color:var(--danger)"><div class="icu-sec-lbl" style="color:var(--danger)">' + ico("codeblue", "🫀") + ' Emergency</div>' +
-            '<p class="icu-doc-sub" style="margin:0 0 10px">Live CPR command center on your Apple Watch — compressions, rate, shocks, drugs &amp; ROSC.</p>' +
+            '<p class="icu-doc-sub" style="margin:0 0 10px">Live CPR command center on your Apple Watch: compressions, rate, shocks, drugs &amp; ROSC.</p>' +
             '<button class="icu-btn" data-icu-act="codeblue">' + ico("codeblue", "🫀") + ' Open Code Blue</button></div>'
           : '') +
         '<div class="icu-card"><div class="icu-sec-lbl">' + ico("codeblue", "🫀") + ' Code Blue practice</div>' +
@@ -4003,7 +4003,7 @@
         '<button class="icu-btn ghost" data-icu-act="patients">' + ico("folder", "📋") + ' Saved patients' + (n ? " (" + n + ")" : "") + '</button>' +
         '</div>' +
         '<div class="icu-card" style="border-color:var(--danger)"><div class="icu-sec-lbl" style="color:var(--danger)">' + ico("warn", "⚠️") + ' Danger zone</div>' +
-        '<p class="icu-doc-sub" style="margin:0 0 10px">Affects only this patient — can\'t be undone.</p>' +
+        '<p class="icu-doc-sub" style="margin:0 0 10px">Affects only this patient: can\'t be undone.</p>' +
         '<button class="icu-btn ghost" data-icu-act="clearfindings">' + ico("trash", "🧹") + ' Clear current findings</button>' +
         '<button class="icu-btn ghost" data-icu-act="tab:discharge">' + ico("rounds", "📝") + ' Discharge &amp; remove patient</button></div>' +
         '<p class="icu-doc-sub" style="text-align:center;margin-top:16px;opacity:.55">StewardMD ICU · ' + esc(icuBuildVer() || "build") + '</p>';
@@ -4078,12 +4078,12 @@
     return '<div class="icu-ward-row">'
       + '<div class="icu-ward' + (s.c === "ok" ? " on" : "") + '"' + (s.act ? ' data-icu-act="' + s.act + '" style="cursor:pointer"' : "") + '>' + s.t + "</div>"
       + afCtl + '</div>'
-      + (w.newUpdate ? '<div class="icu-ward-new" data-icu-act="dismissupdate"><span style="color:#2563eb">●</span> New laboratory update detected — widgets refreshed. Tap to dismiss.</div>' : "");
+      + (w.newUpdate ? '<div class="icu-ward-new" data-icu-act="dismissupdate"><span style="color:#2563eb">●</span> New laboratory update detected: widgets refreshed. Tap to dismiss.</div>' : "");
   }
   // Ward-vs-manual conflicts (clinician resolves; never auto-overwritten).
   function renderConflicts() {
     var cs = _raw.conflicts || []; if (!cs.length) return "";
-    return '<div class="icu-sec-lbl">' + ico("warn", "⚠️") + ' Value conflicts — your choice</div>' + cs.map(function (c) {
+    return '<div class="icu-sec-lbl">' + ico("warn", "⚠️") + ' Value conflicts: your choice</div>' + cs.map(function (c) {
       return '<div class="icu-card" style=""><b>' + esc(c.label) + '</b>' +
         '<div class="icu-row"><span>Ward Sync (' + fmtAgo(c.wardTs) + ')</span><b>' + esc(c.ward) + "</b></div>" +
         '<div class="icu-row"><span>Your manual entry (' + fmtAgo(c.manualTs) + ')</span><b>' + esc(c.manual) + "</b></div>" +
@@ -4143,16 +4143,16 @@
   }
   function coachCard() {
     return '<div class="icu-coach"><div class="icu-coach-h"><span>' + ico("info","👋") + ' How the ICU workstation works</span><button class="icu-coach-x" data-icu-act="coachdone" aria-label="Dismiss">' + ico("close","✕") + '</button></div>' +
-      '<p class="icu-coach-p">Track one ICU patient — <b>enter, speak, or snap</b> their vitals &amp; labs to get instant interpretation, alerts, and a round-ready summary.</p>' +
-      '<ol class="icu-coach-steps"><li>Tap <b>＋ Add my patient</b> — type it, <b>' + ico("mic","🎤") + ' speak it</b>, or <b>' + ico("camera","📷") + ' snap a photo</b>.</li>' +
-      '<li>Review the values — nothing is applied until you confirm.</li>' +
+      '<p class="icu-coach-p">Track one ICU patient: <b>enter, speak, or snap</b> their vitals &amp; labs to get instant interpretation, alerts, and a round-ready summary.</p>' +
+      '<ol class="icu-coach-steps"><li>Tap <b>＋ Add my patient</b>: type it, <b>' + ico("mic","🎤") + ' speak it</b>, or <b>' + ico("camera","📷") + ' snap a photo</b>.</li>' +
+      '<li>Review the values: nothing is applied until you confirm.</li>' +
       '<li>Read the alerts, trends &amp; round-ready summary across the tabs.</li></ol>' +
       '<button class="icu-btn" data-icu-act="coachdone">Got it</button></div>';
   }
   function emptyStateCard() {
     return '<div class="icu-empty-state"><div class="icu-empty-ic">' + ico("pulse", "🫀") + '</div>' +
       '<div class="icu-empty-t">No patient data yet</div>' +
-      '<p class="icu-empty-p">Track one ICU patient — enter, speak, or snap their vitals &amp; labs to get instant interpretation, alerts, and a round-ready summary.</p>' +
+      '<p class="icu-empty-p">Track one ICU patient: enter, speak, or snap their vitals &amp; labs to get instant interpretation, alerts, and a round-ready summary.</p>' +
       '<button class="icu-btn icu-empty-cta" data-icu-act="adddata">＋ Add my patient</button></div>';
   }
   // Persistent one-line patient banner (A6): name · ICU day · MAP · lactate · pressors.
@@ -4589,7 +4589,7 @@
     list.forEach(function (p) { counts[p.sev]++; });
     var unread = counts.critical + counts.review;
     var uhead = '<div class="icu-v2-uhead"><div class="icu-v2-uhead-top">' +
-      '<button class="icu-v2-ubtn" data-icu-act="close" aria-label="Close ' + ctxLabel() + ' — back to home" title="Close ' + ctxLabel() + ' — back to home">' + ico("home", "⌂") + '</button>' +
+      '<button class="icu-v2-ubtn" data-icu-act="close" aria-label="Close ' + ctxLabel() + ': back to home" title="Close ' + ctxLabel() + ': back to home">' + ico("home", "⌂") + '</button>' +
       '<button class="icu-v2-utitle" data-icu-act="unitpick" aria-label="Switch unit" style="background:none;border:none;color:inherit;text-align:left;cursor:pointer;padding:0;width:100%">My ' + ctxLabel() + ' patients <span aria-hidden="true" style="opacity:.55;font-size:13px">▾</span><div class="icu-v2-usub">' + (_unit.type && _unit.type !== ctxLabel() ? esc(_unit.type) + ' · ' : "") + (_unit.hospital ? esc(_unit.hospital) + ' · ' : "") + counts.total + ' patient' + (counts.total === 1 ? "" : "s") + '</div></button>' +
       '<button class="icu-v2-ubtn" data-icu-act="icualerts" aria-label="Notifications' + (unread ? " (" + unread + " unread)" : "") + '">' + ico("bell", "🔔") + (unread ? '<span class="icu-v2-ubadge">' + unread + '</span>' : "") + '</button>' +
       '</div><div class="icu-v2-strip">' +
@@ -4605,7 +4605,7 @@
       return '<div class="icu-scroll icu-v2-scroll">' + uhead + '<div class="icu-v2-board"><div class="icu-v2-empty">' +
         '<div class="icu-v2-empty-ic">' + ico("pulse", "🫀") + '</div>' +
         '<div class="icu-v2-empty-t">No patients yet</div>' +
-        '<p class="icu-v2-empty-p">Admit your first ' + ctxLabel() + ' patient to start tracking vitals, labs, instructions and a round-ready summary — all on this device.</p>' +
+        '<p class="icu-v2-empty-p">Admit your first ' + ctxLabel() + ' patient to start tracking vitals, labs, instructions and a round-ready summary: all on this device.</p>' +
         '<button class="icu-btn icu-v2-empty-cta" data-icu-act="icuadmit">＋ Admit patient</button></div></div></div>';
     }
     return '<div class="icu-scroll icu-v2-scroll">' + uhead + '<div class="icu-v2-board">' + v2BoardBodyHTML(list, counts) + '</div></div>';
@@ -4638,7 +4638,7 @@
         '<span aria-hidden="true" style="position:relative;flex:0 0 auto;width:47px;height:29px;border-radius:999px;background:' + swBg + ';transition:background .18s"><span style="position:absolute;top:3px;left:' + knob + ';width:23px;height:23px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.3)"></span></span>' +
       '</button>' +
       '<p class="icu-doc-sub" style="margin:10px 0 0">' + (grpOn
-        ? "Switching off affects this device only — your shared units stay for the rest of the team."
+        ? "Switching off affects this device only: your shared units stay for the rest of the team."
         : "Turn on to invite your team and share patients &amp; round tasks.") + '</p></div>';
     var notifCard = '<div class="icu-card"><div class="icu-sec-lbl">' + ico("bell", "🔔") + ' Notifications</div>' +
       '<p class="icu-doc-sub" style="margin:0 0 10px">Choose which unit alerts reach you, and check that push is working on this device.</p>' +
@@ -4710,8 +4710,8 @@
     // Group mode ON but no unit resolved yet → don't tell the user to "turn it on" (Settings already
     // shows it ON); guide them to pick/create a shared unit. Only say "turn it on" when truly solo.
     var note = '<div class="icu-v2-note">' + ico("info", "ⓘ") + (groupMode()
-      ? ' Group mode is <b>ON</b>. Open the <b>Unit</b> board to pick or create a shared unit — your team roster and roles appear here once you join one.'
-      : ' Multi-doctor units — roles (who can give instructions vs. update status) and a shared audit trail — are available in Group mode. Turn it on in Settings.') + '</div>';
+      ? ' Group mode is <b>ON</b>. Open the <b>Unit</b> board to pick or create a shared unit: your team roster and roles appear here once you join one.'
+      : ' Multi-doctor units: roles (who can give instructions vs. update status) and a shared audit trail: are available in Group mode. Turn it on in Settings.') + '</div>';
     var idNote = '<p class="icu-doc-sub" style="margin:-2px 2px 2px">Your permanent StewardMD ID. Share it so a colleague can add you to their unit, or quote it in a support request.</p>';
     return '<div class="icu-scroll icu-v2-scroll icu-v2-screen">' + header + '<div class="icu-v2-tlist">' + member + stewardIdCard() + idNote + note + '</div></div>';
   }
@@ -4776,7 +4776,7 @@
   function grpErrText(e) {
     var m = (e && (e.code || e.message)) || "";
     if (/permission|denied|forbidden/i.test(m)) return "You don’t have permission for that in this unit.";
-    return "Couldn’t reach the shared unit — your changes are kept and will sync when you’re back online.";
+    return "Couldn’t reach the shared unit: your changes are kept and will sync when you’re back online.";
   }
   // Only DERIVED alerts + volatile meta are excluded from the hash, so the mirror fires on real
   // clinical changes but not on its own echo (or a no-op meta.updated bump).
@@ -4898,7 +4898,7 @@
   }
   function grpOfflineBar() {
     if (!grpActive() || !grpIsOffline()) return "";
-    return '<div class="icu-v2-offline" role="status">' + ico("warn", "⚠") + '<span>Offline — changes will sync when you reconnect</span></div>';
+    return '<div class="icu-v2-offline" role="status">' + ico("warn", "⚠") + '<span>Offline: changes will sync when you reconnect</span></div>';
   }
   // Non-technical error card. Permission errors are informational (no Retry helps); connection
   // errors get a Retry that re-subscribes. Never renders a raw error string or a blank board.
@@ -5147,7 +5147,7 @@
     wrap.innerHTML =
       '<div role="dialog" aria-label="Enable ICU task alerts" style="background:var(--panel,#fff);color:var(--ink,#0f172a);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));font-family:var(--sans,system-ui);box-shadow:0 -10px 40px rgba(0,0,0,.25)">'
       + '<div style="font:800 17px/1.2 var(--serif,Georgia,serif);margin-bottom:6px">' + ico("bell","🔔") + ' Get notified for ICU tasks</div>'
-      + '<div style="font:500 12.5px/1.55 var(--sans,system-ui);color:var(--slate,#5a7184)">Get notified the instant your consultant assigns you a task in this unit — even when the app is closed. You can turn this off anytime in Settings.</div>'
+      + '<div style="font:500 12.5px/1.55 var(--sans,system-ui);color:var(--slate,#5a7184)">Get notified the instant your consultant assigns you a task in this unit: even when the app is closed. You can turn this off anytime in Settings.</div>'
       + '<div style="display:flex;gap:10px;margin-top:14px">'
       + '<button id="icuPushLater" style="flex:1;padding:12px;border:1px solid var(--line,#e4eae8);border-radius:11px;background:var(--panel,#fff);color:var(--ink,#16232e);font:700 14px var(--sans,system-ui);cursor:pointer">Not now</button>'
       + '<button id="icuPushYes" style="flex:2;padding:12px;border:none;border-radius:11px;background:var(--teal,#0e6e63);color:#fff;font:800 14px var(--sans,system-ui);cursor:pointer">Enable</button>'
@@ -5291,7 +5291,7 @@
         ? v2Spinner("Connecting to your shared units…")
         : '<div class="icu-v2-empty"><div class="icu-v2-empty-ic">' + ico("users", "👥") + '</div>' +
           '<div class="icu-v2-empty-t">Work your ICU as a team</div>' +
-          '<p class="icu-v2-empty-p">Open or create a shared unit so your consultants and residents see the same patients, instructions and timeline — live, with a full audit trail.</p>' +
+          '<p class="icu-v2-empty-p">Open or create a shared unit so your consultants and residents see the same patients, instructions and timeline: live, with a full audit trail.</p>' +
           '<button class="icu-btn icu-v2-empty-cta" data-icu-act="grppick">' + ico("folder", "📋") + ' Open a unit</button>' +
           '<button class="icu-btn ghost" data-icu-act="grpnew" style="margin-top:10px">' + ico("plus", "＋") + ' Create a unit</button></div>';
       return '<div class="icu-scroll icu-v2-scroll">' + uhead + '<div class="icu-v2-board">' + offBar + body + '</div></div>';
@@ -5303,7 +5303,7 @@
     if (!list.length) {
       return '<div class="icu-scroll icu-v2-scroll">' + uhead + '<div class="icu-v2-board">' + offBar + '<div class="icu-v2-empty">' +
         '<div class="icu-v2-empty-ic">' + ico("pulse", "🫀") + '</div><div class="icu-v2-empty-t">No patients in this unit yet</div>' +
-        '<p class="icu-v2-empty-p">Admit the first patient — everyone in ' + esc(gname) + ' will see them instantly.</p>' +
+        '<p class="icu-v2-empty-p">Admit the first patient: everyone in ' + esc(gname) + ' will see them instantly.</p>' +
         '<button class="icu-btn icu-v2-empty-cta" data-icu-act="icuadmit">＋ Admit patient</button></div></div></div>';
     }
     var attn = list.filter(function (p) { return p.sev !== "stable"; });
@@ -5402,7 +5402,7 @@
       ? '<button class="icu-btn ghost icu-v2-danger" data-icu-act="grpdelete">' + ico("trash", "🗑") + ' Delete this unit</button>'
       : '<button class="icu-btn ghost icu-v2-danger" data-icu-act="grpleave">' + ico("close", "↩") + ' Leave this unit</button>';
 
-    var note = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Roles set who can give instructions vs. update status. Anyone can leave on their own; only the unit head or a professor can add or remove others, and the head cannot be removed. An invite link only ever adds a resident/intern — never an admin.' + '</div>';
+    var note = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Roles set who can give instructions vs. update status. Anyone can leave on their own; only the unit head or a professor can add or remove others, and the head cannot be removed. An invite link only ever adds a resident/intern: never an admin.' + '</div>';
     var err = _grpErr ? '<div class="icu-v2-note" style="border-color:var(--warn);color:var(--warn)">' + ico("warn", "⚠️") + ' ' + esc(_grpErr) + '</div>' : "";
     return '<div class="icu-scroll icu-v2-scroll icu-v2-screen">' + header + '<div class="icu-v2-tlist">' + idCard + err + rows + admin + leave + note + '</div></div>';
   }
@@ -5451,7 +5451,7 @@
         '<p class="icu-doc-sub" style="margin:0 0 10px">You created this unit, but your role here is ' + esc(grpRoleLabel(_grp.myRole)) + '. Restore yourself as Unit Head so your round instructions become tracked tasks for the team.</p>' +
         '<button class="icu-btn" data-icu-act="grpreclaimhead">' + ico("user", "👑") + ' Restore me as Unit Head</button></div>';
     }
-    out += '<div class="icu-sec-lbl">' + ico("pulse", "🩺") + ' Shared unit — ' + esc((_grp && _grp.name) || "ICU") + '</div>';
+    out += '<div class="icu-sec-lbl">' + ico("pulse", "🩺") + ' Shared unit: ' + esc((_grp && _grp.name) || "ICU") + '</div>';
     // Primary compose action pinned to the TOP of the panel (above instructions & tasks) so it's the
     // first thing on the round. Instructors post tracked tasks + a timeline event; everyone else posts
     // a plain (untracked) note. Rules enforce the write boundary too.
@@ -5484,7 +5484,7 @@
     } else {
       out += '<p class="icu-doc-sub" style="margin:0">No open instructions. ' + (grpCanInstruct(_grp && _grp.myRole) ? "Give one on the round and it will appear here for the team." : "Awaiting a consultant instruction.") + '</p>';
     }
-    if (hiddenDone > 0) out += '<p class="icu-doc-sub" style="margin:8px 0 0;opacity:.7">' + hiddenDone + ' completed task' + (hiddenDone === 1 ? "" : "s") + ' cleared (older than 6h) — kept in the Timeline below.</p>';
+    if (hiddenDone > 0) out += '<p class="icu-doc-sub" style="margin:8px 0 0;opacity:.7">' + hiddenDone + ' completed task' + (hiddenDone === 1 ? "" : "s") + ' cleared (older than 6h): kept in the Timeline below.</p>';
     out += '</div>';
     var revTxt = pt.reviewedAt ? ("Reviewed " + (fmtAgo(pt.reviewedAt) || "") + (pt.reviewedByName ? " by " + pt.reviewedByName : "")) : "Mark reviewed";
     out += '<button class="icu-btn ghost" data-icu-act="grpreviewed">' + ico("check", "✓") + ' ' + esc(revTxt) + '</button>';
@@ -5574,7 +5574,7 @@
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Create a ' + esc(meta.label) + ' unit"><h3>Create a ' + esc(meta.label) + ' unit</h3>' +
       '<p class="icu-doc-sub" style="margin:0 0 10px">A shared unit lets your team see the same patients, instructions and timeline live. You become the unit head.</p>' +
       '<div class="icu-fld"><label for="grpType">Unit type</label><select id="grpType">' + typeOpts + '</select></div>' +
-      '<div class="icu-fld"><label for="grpNm">Unit name</label><input id="grpNm" type="text" placeholder="e.g. ' + esc(meta.types[0]) + ' — Unit I"></div>' +
+      '<div class="icu-fld"><label for="grpNm">Unit name</label><input id="grpNm" type="text" placeholder="e.g. ' + esc(meta.types[0]) + ': Unit I"></div>' +
       '<div class="icu-fld"><label for="grpHosp">Hospital (optional)</label><input id="grpHosp" type="text" placeholder="e.g. GIMSR" value="' + esc(_unit.hospital || "") + '"></div>' +
       '<button class="icu-btn" data-icu-act="grpcreate">Create unit</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
@@ -5604,7 +5604,7 @@
     }, function (e) {
       _grpCreating = false;
       _grpErr = grpErrText(e);
-      if (window.toast) toast("Couldn’t create the unit — " + grpErrText(e));
+      if (window.toast) toast("Couldn’t create the unit: " + grpErrText(e));
       if (ICU.isOpen()) paintPassive();
     });
   }
@@ -5636,8 +5636,8 @@
       // not-found = no directory entry for that email/ID. The email→doctor lookup (doctorDirectory/
       // e_<emailHash>) is created on ensureIdentity — so a colleague who has never opened ICU has no
       // entry yet. Guide the user with a clear, actionable message (email path gets a full sheet).
-      if (m === "not-found") { if (byEmail) grpAddNotFoundEmail(); else if (window.toast) toast("No StewardMD account found for that ID — check it, or use the invite link instead."); }
-      else if (window.toast) toast("Couldn’t add — head/professor only");
+      if (m === "not-found") { if (byEmail) grpAddNotFoundEmail(); else if (window.toast) toast("No StewardMD account found for that ID: check it, or use the invite link instead."); }
+      else if (window.toast) toast("Couldn’t add: head/professor only");
       _grpErr = null; if (ICU.isOpen()) paintPassive();
     });
   }
@@ -5650,7 +5650,7 @@
     if (!m || m.role === "head" || m.uid === grpMyUid()) return;
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Change designation"><h3>' + ico("rounds", "🩺") + ' Change designation</h3>' +
-      '<p class="icu-doc-sub" style="margin:0 0 10px">Set the designation for <b>' + esc(m.name || grpDisplayTitle(m)) + '</b> in <b>' + esc((_grp && _grp.name) || "this unit") + '</b>. This also sets what they can do — give instructions vs. update status.</p>' +
+      '<p class="icu-doc-sub" style="margin:0 0 10px">Set the designation for <b>' + esc(m.name || grpDisplayTitle(m)) + '</b> in <b>' + esc((_grp && _grp.name) || "this unit") + '</b>. This also sets what they can do: give instructions vs. update status.</p>' +
       grpDesigFieldsHTML(m.designation) +
       '<button class="icu-btn" data-icu-act="grpdesigsave:' + encodeURIComponent(uid) + '">Save designation</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
@@ -5663,7 +5663,7 @@
       if (window.toast) toast("Designation set to " + d.designation);
     }, function (e) {
       _grpErr = grpErrText(e);
-      if (window.toast) toast(d.role === "professor" ? "Consultant / Associate Professor can be set by the unit head only" : "Couldn’t update — head/professor only");
+      if (window.toast) toast(d.role === "professor" ? "Consultant / Associate Professor can be set by the unit head only" : "Couldn’t update: head/professor only");
       if (ICU.isOpen()) paintPassive();
     });
   }
@@ -5672,7 +5672,7 @@
   function grpAddNotFoundEmail() {
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="No StewardMD account found"><h3>' + ico("info", "ⓘ") + ' No StewardMD account found</h3>' +
-      '<p class="icu-doc-sub" style="margin:0 0 12px">No StewardMD account found for that email — ask them to open <b>StewardMD → ICU</b> once (to get a StewardMD ID), then add them by ID or email. Or use the invite link instead.</p>' +
+      '<p class="icu-doc-sub" style="margin:0 0 12px">No StewardMD account found for that email: ask them to open <b>StewardMD → ICU</b> once (to get a StewardMD ID), then add them by ID or email. Or use the invite link instead.</p>' +
       '<button class="icu-btn" data-icu-act="grpinvlink">' + ico("share", "🔗") + ' Invite by link instead</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Close</button></div>';
     modalEl.classList.add("on");
@@ -5690,7 +5690,7 @@
     var linkBox = _grpInvLink
       ? '<div class="icu-fld"><label for="grpInvLinkVal">Shareable link (copied)</label><input id="grpInvLinkVal" type="text" readonly value="' + esc(_grpInvLink) + '"></div>' +
         '<p class="icu-doc-sub" style="margin:-4px 0 10px">Anyone who opens this link and signs in joins <b>' + esc((_grp && _grp.name) || "this unit") + '</b> as <b>' + esc(grpRoleLabel(_grpInvRole)) + '</b> (after a confirm). Expires in ~14 days.</p>'
-      : '<p class="icu-doc-sub" style="margin:0 0 10px">Create a link a colleague can tap to join <b>' + esc((_grp && _grp.name) || "this unit") + '</b>. A link only ever adds a resident/intern/assistant — never a head or professor.</p>';
+      : '<p class="icu-doc-sub" style="margin:0 0 10px">Create a link a colleague can tap to join <b>' + esc((_grp && _grp.name) || "this unit") + '</b>. A link only ever adds a resident/intern/assistant: never a head or professor.</p>';
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Invite by link"><h3>' + ico("share", "🔗") + ' Invite by link</h3>' +
       '<div class="icu-fld"><label>They join as</label><div class="icu-v2-roleseg-row" role="group" aria-label="Link role">' + segs + '</div></div>' +
       linkBox +
@@ -5710,9 +5710,9 @@
     if (_grpInvLink) { grpCopyText(_grpInvLink, "Invite link copied"); grpOpenInviteLink(); return; }   // re-copy + keep the sheet open
     api.createInvite(_grp.id, _grpInvRole).then(function (res) {
       _grpInvLink = (res && res.url) || null;
-      if (_grpInvLink) grpCopyText(_grpInvLink, "Invite link copied — share it with your colleague");
+      if (_grpInvLink) grpCopyText(_grpInvLink, "Invite link copied: share it with your colleague");
       grpOpenInviteLink();
-    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t create the link — head/professor only"); if (ICU.isOpen()) paintPassive(); });
+    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t create the link: head/professor only"); if (ICU.isOpen()) paintPassive(); });
   }
   // Clipboard copy (reuses the app's existing navigator.clipboard pattern) with a toast.
   function grpCopyText(txt, msg) {
@@ -5725,7 +5725,7 @@
     if (!window.confirm("Leave " + ((_grp && _grp.name) || "this unit") + "? You will lose access to its patients until you are added again.")) return;
     api.leaveGroup(_grp.id).then(function () { if (window.toast) toast("You left the unit"); }, function (e) {
       var m = (e && e.message) || "";
-      if (window.toast) toast(m === "head-cannot-leave" ? "You are the head — delete the unit instead" : "Couldn’t leave the unit");
+      if (window.toast) toast(m === "head-cannot-leave" ? "You are the head: delete the unit instead" : "Couldn’t leave the unit");
       _grpErr = null; if (ICU.isOpen()) paintPassive();
     });
   }
@@ -5736,7 +5736,7 @@
       try { if (api.setActiveGroup) api.setActiveGroup(_grp.id, "head"); } catch (e) {}
       if (window.toast) toast("You are now the Unit Head");
       if (ICU.isOpen()) paintPassive();
-    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t restore head — " + grpErrText(e)); if (ICU.isOpen()) paintPassive(); });
+    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t restore head: " + grpErrText(e)); if (ICU.isOpen()) paintPassive(); });
   }
   function grpDoDelete() {
     var api = groupsApi(); if (!api || !grpActive() || !api.deleteGroup) return;
@@ -5749,7 +5749,7 @@
     var m = null, arr = _grpMembers || []; for (var i = 0; i < arr.length; i++) if (arr[i].uid === uid) { m = arr[i]; break; }
     var nm = (m && m.name) || "this member";
     if (!window.confirm("Remove " + nm + " from " + ((_grp && _grp.name) || "the unit") + "?")) return;
-    api.removeMember(_grp.id, uid).then(function () { if (window.toast) toast("Removed from unit"); }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove — head/professor only"); if (ICU.isOpen()) paintPassive(); });
+    api.removeMember(_grp.id, uid).then(function () { if (window.toast) toast("Removed from unit"); }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove: head/professor only"); if (ICU.isOpen()) paintPassive(); });
   }
   /* --------------------------- Phase 5: join-by-link (?icujoin=<gid>.<code>) ------------------- */
   function grpJoinParam() { try { return (location.search.match(/[?&]icujoin=([^&]+)/) || [])[1] || ""; } catch (e) { return ""; } }
@@ -5809,7 +5809,7 @@
     }, function (e) {
       _grpJoinConfirm = null;
       var m = (e && e.message) || "";
-      if (window.toast) toast(m === "invite-expired" ? "That invite link has expired." : "Couldn’t join — the invite may be invalid.");
+      if (window.toast) toast(m === "invite-expired" ? "That invite link has expired." : "Couldn’t join: the invite may be invalid.");
     });
   }
   function grpDoJoinDecline() { _grpJoinConfirm = null; grpCleanJoinParam(); closeForm(); }
@@ -5829,7 +5829,7 @@
     if (next === "done") { try { window.SMD_SOUND && SMD_SOUND.play("success"); } catch (e) {} }
     api.setTaskStatus(_grp.id, _grpPtId, taskId, next).then(function () {}, function (e) { _grpErr = grpErrText(e); if (ICU.isOpen()) paintPassive(); });
     // Completing a task self-logs an author-stamped audit event (see the auto-timeline set).
-    if (next === "done") { try { api.addTimelineEvent(_grp.id, _grpPtId, { type: "task", title: "Task completed — " + (t.text || "task") }); } catch (e) {} }
+    if (next === "done") { try { api.addTimelineEvent(_grp.id, _grpPtId, { type: "task", title: "Task completed: " + (t.text || "task") }); } catch (e) {} }
   }
   // Resident explains why a task is late / not yet done. Opens a small sheet; saves to the task +
   // posts an author-stamped timeline note so the whole unit sees the reason.
@@ -5839,7 +5839,7 @@
     var t = null, arr = (_grpPtVM && _grpPtVM.tasks) || []; for (var i = 0; i < arr.length; i++) if (arr[i].id === taskId) { t = arr[i]; break; }
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Explain task"><h3>' + ico("edit", "✎") + ' Explanation</h3>' +
-      '<p class="icu-doc-sub" style="margin:0 0 10px">' + esc((t && t.text) || "Task") + ' — note why it is delayed or not yet done. The whole team will see this.</p>' +
+      '<p class="icu-doc-sub" style="margin:0 0 10px">' + esc((t && t.text) || "Task") + ': note why it is delayed or not yet done. The whole team will see this.</p>' +
       '<textarea id="icuExplain" rows="3" style="width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;padding:10px;font:600 14px var(--font);color:var(--ink);background:var(--panel2)" placeholder="e.g. ABG machine down — sample sent to central lab, result expected by 3 PM">' + esc((t && t.explanation) || "") + '</textarea>' +
       '<button class="icu-btn" data-icu-act="grptaskexplainsave" style="margin-top:10px">Save explanation</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
@@ -5851,8 +5851,8 @@
     if (!txt) { if (window.toast) toast("Type an explanation first"); return; }
     if (!api || !api.explainTask || !grpActive() || !_grpPtId || !_explainTaskId) { closeForm(); return; }
     var id = _explainTaskId, t = null, arr = (_grpPtVM && _grpPtVM.tasks) || []; for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { t = arr[i]; break; }
-    api.explainTask(_grp.id, _grpPtId, id, txt).then(function () { if (window.toast) toast("Explanation saved"); }, function (e) { if (window.toast) toast("Couldn’t save — " + grpErrText(e)); });
-    try { api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: "Explanation — " + ((t && t.text) || "task"), detail: txt }); } catch (e) {}
+    api.explainTask(_grp.id, _grpPtId, id, txt).then(function () { if (window.toast) toast("Explanation saved"); }, function (e) { if (window.toast) toast("Couldn’t save: " + grpErrText(e)); });
+    try { api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: "Explanation: " + ((t && t.text) || "task"), detail: txt }); } catch (e) {}
     _explainTaskId = null; closeForm();
   }
 
@@ -5882,9 +5882,9 @@
       var dueAt = nowTs() + TASK_PRIORITY[prio].ms;   // client clock — a small skew is fine for a soft deadline
       var tasks = instructions.map(function (s) { return { text: s, priority: prio, dueAt: dueAt, onBehalfOfUid: ob ? ob.uid : null, onBehalfOfName: ob ? ob.name : "" }; });
       var by = ob ? ob.name : authorName;
-      return { tasks: tasks, event: { type: "round", title: "Round instruction — " + by, detail: n + " instruction" + (n === 1 ? "" : "s") + " · " + TASK_PRIORITY[prio].label + " priority" + (ob ? " · logged by " + authorName : "") } };
+      return { tasks: tasks, event: { type: "round", title: "Round instruction: " + by, detail: n + " instruction" + (n === 1 ? "" : "s") + " · " + TASK_PRIORITY[prio].label + " priority" + (ob ? " · logged by " + authorName : "") } };
     }
-    return { tasks: [], event: { type: "note", title: "Round note — " + authorName, detail: instructions.join("; ") } };
+    return { tasks: [], event: { type: "note", title: "Round note: " + authorName, detail: instructions.join("; ") } };
   }
 
   /* --------------------------- automatic timeline (audit trail) ------------------------------- */
@@ -5946,21 +5946,21 @@
     // Imaging — new studies added.
     var pim = {}; (prev.imaging || []).forEach(function (r) { if (r && r.id) pim[r.id] = 1; });
     var newImg = (next.imaging || []).filter(function (r) { return r && r.id && !pim[r.id]; });
-    if (newImg.length === 1) ev.push({ type: "imaging", title: "Imaging added — " + (newImg[0].studyName || "study"), detail: "" });
-    else if (newImg.length > 1) ev.push({ type: "imaging", title: "Imaging added — " + newImg.length + " studies", detail: "" });
+    if (newImg.length === 1) ev.push({ type: "imaging", title: "Imaging added: " + (newImg[0].studyName || "study"), detail: "" });
+    else if (newImg.length > 1) ev.push({ type: "imaging", title: "Imaging added: " + newImg.length + " studies", detail: "" });
     // Labs — source-aware (Ward Sync vs Manual), collapsed to one event per burst.
     var pl = (prev.labs && prev.labs.recent) || {}, nl = (next.labs && next.labs.recent) || {};
     var changed = []; Object.keys(nl).forEach(function (k) { if (String(nl[k]) !== String(pl[k])) changed.push(k); });
     if (changed.length) {
       var src = next.src || {}, ward = 0; changed.forEach(function (k) { if (src[k] && /ward/i.test(src[k].source || "")) ward++; });
-      ev.push({ type: "note", title: ward > 0 ? "Ward Sync — labs updated" : "Labs updated", detail: changed.length + " value" + (changed.length === 1 ? "" : "s") });
+      ev.push({ type: "note", title: ward > 0 ? "Ward Sync: labs updated" : "Labs updated", detail: changed.length + " value" + (changed.length === 1 ? "" : "s") });
       // Critical lab among the changes → a distinct, prominent event carrying the value. The caller
       // uses it to (a) alert the WHOLE unit via push and (b) show it at the top of the timeline.
       // TREND_INTERP holds the per-analyte critical thresholds the trend/board already use.
       changed.forEach(function (k) {
         var m = TREND_INTERP[k], raw = nl[k], num = (typeof raw === "number") ? raw : parseFloat(raw);
         if (m && m.crit && isFinite(num) && m.crit(num)) {
-          ev.push({ type: "critical", title: "🔴 Critical — " + m.label + " " + num + (m.unit ? " " + m.unit : ""), detail: "Recorded critical value — team alerted", crit: { key: k, label: m.label, value: num, unit: m.unit || "" } });
+          ev.push({ type: "critical", title: "🔴 Critical: " + m.label + " " + num + (m.unit ? " " + m.unit : ""), detail: "Recorded critical value: team alerted", crit: { key: k, label: m.label, value: num, unit: m.unit || "" } });
         }
       });
     }
@@ -6010,11 +6010,11 @@
     var rows = [];
     patients.forEach(function (p) {
       var ts = (p.lastUpdate && p.lastUpdate.at) || p.reviewedAt || p.savedAt || now;
-      if (p.sev === "critical") rows.push({ key: "crit:" + p.id + ":" + ts, id: p.id, urgent: true, icon: "⚠️", nm: p.name, nmAt: nmAt(p), title: label(p) + " — Critical", body: p.reason || "Deterioration — review this patient", ts: ts });
-      if (p.assignedTo && p.assignedTo === myUid) rows.push({ key: "assign:" + p.id, id: p.id, urgent: false, icon: "🩺", nm: p.name, nmAt: nmAt(p), title: label(p) + " — Assigned to you", body: "You are the named clinician for this patient", ts: ts });
+      if (p.sev === "critical") rows.push({ key: "crit:" + p.id + ":" + ts, id: p.id, urgent: true, icon: "⚠️", nm: p.name, nmAt: nmAt(p), title: label(p) + ": Critical", body: p.reason || "Deterioration: review this patient", ts: ts });
+      if (p.assignedTo && p.assignedTo === myUid) rows.push({ key: "assign:" + p.id, id: p.id, urgent: false, icon: "🩺", nm: p.name, nmAt: nmAt(p), title: label(p) + ": Assigned to you", body: "You are the named clinician for this patient", ts: ts });
       // "What changed" from the doc's lastUpdate — skip the OPEN patient (its rich timeline is used).
       if (p.id !== openId && p.lastUpdate && p.lastUpdate.text && !/^updated patient$/i.test(p.lastUpdate.text))
-        rows.push({ key: "lu:" + p.id + ":" + ts, id: p.id, urgent: false, icon: grpNotifIcon(p.lastUpdate.text), nm: p.name, nmAt: nmAt(p), title: label(p) + " — " + p.lastUpdate.text, body: (p.lastUpdate.byName ? "by " + p.lastUpdate.byName : "Updated"), ts: ts });
+        rows.push({ key: "lu:" + p.id + ":" + ts, id: p.id, urgent: false, icon: grpNotifIcon(p.lastUpdate.text), nm: p.name, nmAt: nmAt(p), title: label(p) + ": " + p.lastUpdate.text, body: (p.lastUpdate.byName ? "by " + p.lastUpdate.byName : "Updated"), ts: ts });
     });
     if (ptVM && openId && byId[openId]) {
       var op = byId[openId];
@@ -6022,13 +6022,13 @@
         // OVERDUE instruction — urgent alert for the whole team (fires a device notification via the
         // tick). Body flags whether the resident has explained the delay yet.
         if (t.dueAt && t.status !== "done" && now > t.dueAt)
-          rows.push({ key: "overdue:" + t.id, id: openId, urgent: true, icon: "⏰", nm: op.name, nmAt: nmAt(op), title: label(op) + " — Task overdue", body: (t.text || "task") + " · " + ((TASK_PRIORITY[t.priority] || {}).label || "") + (t.explanation ? " · explained" : " · explanation needed"), ts: t.dueAt });
-        if (t.assignedTo === myUid && t.status !== "done") rows.push({ key: "task:" + t.id, id: openId, urgent: true, icon: "🩺", nm: op.name, nmAt: nmAt(op), title: label(op) + " — Instruction for you", body: t.text || "", ts: t.ts || now });
-        else if (t.status === "done" && t.completedAt) rows.push({ key: "taskdone:" + t.id, id: openId, urgent: false, icon: "✅", nm: op.name, nmAt: nmAt(op), title: label(op) + " — Task completed", body: (t.text || "") + (t.completedByName ? " · by " + t.completedByName : ""), ts: t.completedAt });
+          rows.push({ key: "overdue:" + t.id, id: openId, urgent: true, icon: "⏰", nm: op.name, nmAt: nmAt(op), title: label(op) + ": Task overdue", body: (t.text || "task") + " · " + ((TASK_PRIORITY[t.priority] || {}).label || "") + (t.explanation ? " · explained" : " · explanation needed"), ts: t.dueAt });
+        if (t.assignedTo === myUid && t.status !== "done") rows.push({ key: "task:" + t.id, id: openId, urgent: true, icon: "🩺", nm: op.name, nmAt: nmAt(op), title: label(op) + ": Instruction for you", body: t.text || "", ts: t.ts || now });
+        else if (t.status === "done" && t.completedAt) rows.push({ key: "taskdone:" + t.id, id: openId, urgent: false, icon: "✅", nm: op.name, nmAt: nmAt(op), title: label(op) + ": Task completed", body: (t.text || "") + (t.completedByName ? " · by " + t.completedByName : ""), ts: t.completedAt });
       });
       (ptVM.timeline || []).forEach(function (e) {
         var m = grpNotifFromEvent(e); if (!m) return;
-        rows.push({ key: "tl:" + e.id, id: openId, urgent: false, icon: m.icon, nm: op.name, nmAt: nmAt(op), title: label(op) + " — " + m.title, body: e.detail || "", ts: e.ts || now });
+        rows.push({ key: "tl:" + e.id, id: openId, urgent: false, icon: m.icon, nm: op.name, nmAt: nmAt(op), title: label(op) + ": " + m.title, body: e.detail || "", ts: e.ts || now });
       });
     }
     rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
@@ -6192,22 +6192,22 @@
     function note(kind, msg) { _grpLastPush = { ts: nowTs(), kind: kind, text: msg }; if (ICU.isOpen() && _screen === "board") paintLive(); }
     try {
       idToken().then(function (tok) {
-        if (!tok) { note("error", "Couldn't send the reminder — you weren't signed in."); return; }
+        if (!tok) { note("error", "Couldn't send the reminder: you weren't signed in."); return; }
         fetch(grpPushUrl("/api/push/task-remind"), { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok }, body: JSON.stringify({ gid: gid, pid: pid, taskId: id, redo: redo }) })
           .then(function (r) { return r.json().catch(function () { return null; }); })
           .then(function (j) {
             if (j && j.sent > 0) { _grpLastPush = null; if (ICU.isOpen() && _screen === "board") paintLive(); if (window.toast) toast("Reminder sent to " + j.sent + " device" + (j.sent === 1 ? "" : "s")); return; }
             if (j && j.error === "forbidden") { if (window.toast) toast("Only instructing roles can nudge."); return; }
-            if (j && j.reminded > 0) { note("none", "Reminder queued — but no resident has notifications on yet. Ask them to enable notifications in Settings."); return; }
+            if (j && j.reminded > 0) { note("none", "Reminder queued, but no resident has notifications on yet. Ask them to enable notifications in Settings."); return; }
             // reminded === 0 with no server error = there are simply no executor-role residents on this
             // unit to notify yet (a normal state for a solo unit head) — NOT a failure. Show a calm,
             // accurate info note, never the alarming "push service unreachable" error. Only a genuine
             // server error (push-disabled, etc.) or a network failure (the .catch below) is an error.
-            if (j && !j.error && (j.reminded === 0 || j.reminded == null)) { note("none", "No residents on this unit to remind yet — nudges reach SR / JR / intern members once they join."); return; }
-            note("error", "Couldn't send the reminder — the push service is unavailable right now. Please try again.");
-          }, function () { note("error", "Couldn't send the reminder — check your connection."); })
-          .catch(function () { note("error", "Couldn't send the reminder — check your connection."); });
-      }, function () { note("error", "Couldn't send the reminder — you weren't signed in."); });
+            if (j && !j.error && (j.reminded === 0 || j.reminded == null)) { note("none", "No residents on this unit to remind yet: nudges reach SR / JR / intern members once they join."); return; }
+            note("error", "Couldn't send the reminder: the push service is unavailable right now. Please try again.");
+          }, function () { note("error", "Couldn't send the reminder: check your connection."); })
+          .catch(function () { note("error", "Couldn't send the reminder: check your connection."); });
+      }, function () { note("error", "Couldn't send the reminder: you weren't signed in."); });
     } catch (e) {}
   }
   // ── Per-user ICU notification preferences ───────────────────────────────────────────────────────
@@ -6231,7 +6231,7 @@
   function grpNotifPrefsSave(prefs) {
     var api = groupsApi(), gid = _grp && _grp.id, uid = grpMyUid(), i;
     if (_grpMembers && uid) { for (i = 0; i < _grpMembers.length; i++) { if (_grpMembers[i].uid === uid) { _grpMembers[i].notif = prefs; break; } } }   // optimistic
-    if (api && api.setNotifPrefs && gid) { try { api.setNotifPrefs(gid, prefs).catch(function () { if (window.toast) toast("Couldn't save — check your connection."); }); } catch (e) {} }
+    if (api && api.setNotifPrefs && gid) { try { api.setNotifPrefs(gid, prefs).catch(function () { if (window.toast) toast("Couldn't save: check your connection."); }); } catch (e) {} }
   }
   function grpOpenNotifPrefs() {
     if (!grpActive() || document.getElementById("icuNotifPrefs")) return;
@@ -6251,8 +6251,8 @@
       '<div role="dialog" aria-label="Notification preferences" style="background:var(--panel,#fff);color:var(--ink,#0f172a);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));font-family:var(--sans,system-ui);box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:86vh;overflow:auto">' +
       '<div style="font:800 17px/1.2 var(--serif,Georgia,serif);margin-bottom:4px">🔔 Notification preferences</div>' +
       '<div style="font:500 12.5px/1.5 var(--sans,system-ui);color:var(--slate,#5a7184);margin-bottom:12px">Choose what this unit pings you about. Critical and overdue alerts always come through.</div>' +
-      lockRow("Critical &amp; overdue", "Patient safety — can't be turned off") +
-      lockRow("Urgent orders (immediate / high)", "Time-critical — can't be turned off") +
+      lockRow("Critical &amp; overdue", "Patient safety: can't be turned off") +
+      lockRow("Urgent orders (immediate / high)", "Time-critical: can't be turned off") +
       togRow("handover", "Shift handovers", "SBAR when a shift hands over") +
       togRow("orderRoutine", "Routine orders", "New moderate / low priority tasks") +
       togRow("activity", "Unit activity", "Task completions, new admissions") +
@@ -6306,24 +6306,24 @@
     // on failure; trim the bracket once push is confirmed working end-to-end on device.
     var VER = "g421";
     var base = window.SMD_API_BASE || "(relative)";
-    function fail(reason) { note("error", "Push failed — teammates not alerted. [" + VER + " · " + base + " · " + reason + "]"); }
+    function fail(reason) { note("error", "Push failed: teammates not alerted. [" + VER + " · " + base + " · " + reason + "]"); }
     try {
       idToken().then(function (tok) {
-        if (!tok) { note("error", "Not signed in — teammates won't be alerted. [" + VER + " · token missing]"); return; }
+        if (!tok) { note("error", "Not signed in: teammates won't be alerted. [" + VER + " · token missing]"); return; }
         var status = 0;
         fetch(grpPushUrl("/api/push/instruction"), { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok }, body: JSON.stringify({ gid: gid, pid: pid, text: text, priority: priority, count: (chosen ? chosen.length : 1) }) })
           .then(function (r) { status = r.status; return r.json().catch(function () { return null; }); })
           .then(function (j) {
             // Surface push REACH so it's obvious when teammates aren't registered for notifications.
             if (j && j.sent > 0) { _grpLastPush = null; if (window.toast) toast("Pushed to " + j.sent + " device" + (j.sent === 1 ? "" : "s")); return; }
-            if (j && j.notified > 0) { note("none", "No teammate is registered for push yet — ask them to enable notifications in Settings › Ward Integration."); return; }
+            if (j && j.notified > 0) { note("none", "No teammate is registered for push yet: ask them to enable notifications in Settings › Ward Integration."); return; }
             // Teammates exist but none opted into this category (e.g. a routine order the seniors have
             // muted) — that's a deliberate preference, not a delivery failure, so don't alarm the sender.
             if (j && j.eligible > 0) { _grpLastPush = null; if (ICU.isOpen() && _screen === "board") paintLive(); return; }
             fail("HTTP " + status + (j && j.error ? " " + j.error : ""));
           })
           .catch(function (e) { fail("fetch " + ((e && e.message) || e || "failed")); });
-      }, function () { note("error", "Not signed in — teammates won't be alerted. [" + VER + " · idToken rejected]"); });
+      }, function () { note("error", "Not signed in: teammates won't be alerted. [" + VER + " · idToken rejected]"); });
     } catch (e) { fail("throw " + ((e && e.message) || e)); }
   }
   // Critical value recorded → alert the WHOLE unit IMMEDIATELY (Tier-1, bypasses prefs). Mirrors
@@ -6336,21 +6336,21 @@
     function note(kind, msg) { _grpLastPush = { ts: nowTs(), kind: kind, text: msg }; if (ICU.isOpen() && _screen === "board") paintLive(); }
     var VER = "g421";
     var base = window.SMD_API_BASE || "(relative)";
-    function fail(reason) { note("error", "Critical alert failed — teammates not alerted. [" + VER + " · " + base + " · " + reason + "]"); }
+    function fail(reason) { note("error", "Critical alert failed: teammates not alerted. [" + VER + " · " + base + " · " + reason + "]"); }
     try {
       idToken().then(function (tok) {
-        if (!tok) { note("error", "Not signed in — critical alert not sent. [" + VER + " · token missing]"); return; }
+        if (!tok) { note("error", "Not signed in: critical alert not sent. [" + VER + " · token missing]"); return; }
         var status = 0;
         fetch(grpPushUrl("/api/push/critical"), { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok }, body: JSON.stringify({ gid: gid, pid: pid, label: c.label, value: c.value, unit: c.unit, bed: c.bed }) })
           .then(function (r) { status = r.status; return r.json().catch(function () { return null; }); })
           .then(function (j) {
             if (j && j.sent > 0) { _grpLastPush = null; if (window.toast) toast("Critical alert sent to " + j.sent + " device" + (j.sent === 1 ? "" : "s")); return; }
-            if (j && j.notified > 0) { note("none", "No teammate is registered for push yet — ask them to enable notifications in Settings › Ward Integration."); return; }
+            if (j && j.notified > 0) { note("none", "No teammate is registered for push yet: ask them to enable notifications in Settings › Ward Integration."); return; }
             if (j && j.eligible > 0) { _grpLastPush = null; if (ICU.isOpen() && _screen === "board") paintLive(); return; }
             fail("HTTP " + status + (j && j.error ? " " + j.error : ""));
           })
           .catch(function (e) { fail("fetch " + ((e && e.message) || e || "failed")); });
-      }, function () { note("error", "Not signed in — critical alert not sent. [" + VER + " · idToken rejected]"); });
+      }, function () { note("error", "Not signed in: critical alert not sent. [" + VER + " · idToken rejected]"); });
     } catch (e) { fail("throw " + ((e && e.message) || e)); }
   }
   // "Hand over to next shift" → push the unit (incoming shift) that a handover is ready.
@@ -6361,7 +6361,7 @@
         if (!tok) return;
         fetch(grpPushUrl("/api/push/instruction"), { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok }, body: JSON.stringify({ gid: gid, pid: pid, text: text, kind: "handover" }) })
           .then(function (r) { return r.json(); })
-          .then(function (j) { if (window.toast && j && !j.sent && j.notified > 0) toast("Handover recorded — but no teammate is registered for push yet"); }, function () {})
+          .then(function (j) { if (window.toast && j && !j.sent && j.notified > 0) toast("Handover recorded, but no teammate is registered for push yet"); }, function () {})
           .catch(function () {});
       }, function () {});
     } catch (e) {}
@@ -6370,7 +6370,7 @@
   function renderV2AlertsGroup() {
     var rows = grpNotifRows(), seen = grpNotifSeen();
     var header = '<div class="icu-v2-shead"><button class="icu-v2-sback" data-icu-act="icuboard" aria-label="Back to unit board">‹</button><div><div class="icu-v2-shead-h">Notifications</div><div class="icu-v2-shead-s">Only clinically meaningful events</div></div></div>';
-    var note = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Live from this shared unit — critical acuity, instructions for you, completed tasks, new investigations and med changes. Derived from the unit snapshot plus the open patient’s timeline; a full per-event unit feed is a later refinement.</div>';
+    var note = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Live from this shared unit: critical acuity, instructions for you, completed tasks, new investigations and med changes. Derived from the unit snapshot plus the open patient’s timeline; a full per-event unit feed is a later refinement.</div>';
     var body = rows.length ? rows.map(function (r) {
       var fresh = (r.ts || 0) > seen;
       var at = r.nm ? r.title.indexOf(r.nm, r.nmAt || 0) : -1;
@@ -6404,7 +6404,7 @@
   function grpRoundNoteText() { return String(_roundNote || "").trim(); }
   // Priority picker (instructing roles only) — sets the deadline window a task must be done within.
   function priorityPickerHTML() {
-    return '<div class="icu-card"><div class="icu-sec-lbl" style="margin:0 0 10px">Priority — done within</div><div class="icu-v2-priopick">' +
+    return '<div class="icu-card"><div class="icu-sec-lbl" style="margin:0 0 10px">Priority: done within</div><div class="icu-v2-priopick">' +
       PRIORITY_ORDER.map(function (k) {
         var pr = TASK_PRIORITY[k], on = _roundPriority === k;
         return '<button class="icu-v2-priochip' + (on ? " on" : "") + '" data-icu-act="grproundprio:' + k + '" aria-pressed="' + on + '"' + (on ? ' style="border-color:' + pr.color + ';background:' + pr.color + '"' : "") + '>' +
@@ -6424,7 +6424,7 @@
         return '<button class="icu-v2-obchip' + (on ? " on" : "") + '" data-icu-act="grproundbehalf:' + encodeURIComponent(m.uid) + '">' + esc(m.name || grpDisplayTitle(m)) + (m.name ? ' <span class="icu-v2-obrole">' + esc(grpDisplayTitle(m)) + '</span>' : "") + '</button>';
       }).join("");
     return '<div class="icu-card"><div class="icu-sec-lbl" style="margin:0 0 8px">Instructed by <span style="opacity:.6">· optional</span></div>' +
-      '<p class="icu-doc-sub" style="margin:0 0 9px">Log a colleague’s verbal order under their name — e.g. a consultant’s round instruction.</p>' +
+      '<p class="icu-doc-sub" style="margin:0 0 9px">Log a colleague’s verbal order under their name: e.g. a consultant’s round instruction.</p>' +
       '<div class="icu-v2-obpick">' + chips + '</div></div>';
   }
   function grpRoundSetBehalf(uid) { grpRoundCaptureText(); _roundOnBehalf = (!uid || uid === "self") ? null : decodeURIComponent(uid); paint(); }
@@ -6434,7 +6434,7 @@
     var instr = grpCanInstruct(_grp && _grp.myRole);
     var header = '<div class="icu-v2-shead"><button class="icu-v2-sback" data-icu-act="grproundback" aria-label="Back to rounds">‹</button>' +
       '<div><div class="icu-v2-shead-h">Add round note</div><div class="icu-v2-shead-s">Bed ' + esc(bed) + ' · ' + phi("name", pt.name || p.name, esc(nm)) + '</div></div></div>';
-    var intro = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Tap an order — each becomes a tracked task at your chosen priority. Add your own below, and optionally log it under the consultant who gave it.</div>';
+    var intro = '<div class="icu-v2-note">' + ico("info", "ⓘ") + ' Tap an order: each becomes a tracked task at your chosen priority. Add your own below, and optionally log it under the consultant who gave it.</div>';
     var errNote = _grpErr ? '<div class="icu-v2-note" style="border-color:var(--warn);color:var(--warn)">' + ico("warn", "⚠️") + ' ' + esc(_grpErr) + '</div>' : "";
     var prio = priorityPickerHTML();
     // BOX 1 — suggestions: capped-height, scrolls INSIDE; presets + custom-added chips as wrapping tags.
@@ -6444,7 +6444,7 @@
     }).join("") + _roundExtra.map(function (txt, i) {
       return '<button class="icu-v2-rchip on" data-icu-act="grproundrm:' + i + '" aria-label="' + esc("Remove: " + txt) + '"><span class="icu-v2-rbox" aria-hidden="true">✓</span><span class="icu-v2-rtx">' + esc(txt) + '</span><span class="icu-v2-rx" aria-hidden="true">✕</span></button>';
     }).join("");
-    var sugBox = '<div class="icu-card icu-v2-sugbox"><div class="icu-sec-lbl" style="margin:0 0 10px">Common instructions — tap to add</div><div class="icu-v2-rpre">' + chips + '</div></div>';
+    var sugBox = '<div class="icu-card icu-v2-sugbox"><div class="icu-sec-lbl" style="margin:0 0 10px">Common instructions: tap to add</div><div class="icu-v2-rpre">' + chips + '</div></div>';
     // BOX 2 — add your own (always visible, right below the suggestions box).
     var custom = '<div class="icu-card icu-v2-ownbox"><div class="icu-sec-lbl" style="margin:0 0 8px">Add your own</div>' +
       '<div class="icu-v2-rcustom"><input id="icuRoundCustom" type="text" aria-label="Add your own instruction" placeholder="e.g. Increase PEEP to 8" value="' + esc(_roundText) + '"><button class="icu-btn" data-icu-act="grproundadd" aria-label="Add this instruction">Add</button></div></div>';
@@ -6485,7 +6485,7 @@
     // QA BUG-003: the clinical note posts as its own timeline entry (create + display; the timeline is
     // the audit trail, so a posted note is amended by posting a correction, not edited in place).
     if (noteTxt) {
-      try { var pn = api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: "Clinical note — " + v2AccountName(), detail: noteTxt }); if (pn && pn.then) pn.then(null, function (e) { _grpErr = grpErrText(e); if (ICU.isOpen()) paintPassive(); }); } catch (e) {}
+      try { var pn = api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: "Clinical note: " + v2AccountName(), detail: noteTxt }); if (pn && pn.then) pn.then(null, function (e) { _grpErr = grpErrText(e); if (ICU.isOpen()) paintPassive(); }); } catch (e) {}
     }
     if (!chosen.length) {
       _roundNote = "";
@@ -6531,7 +6531,7 @@
     var api = groupsApi();
     if (grpActive() && _grpPtId && api && api.addTimelineEvent) {
       try {
-        var pn = api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: (label || "Specialty tools") + " — " + v2AccountName(), detail: t });
+        var pn = api.addTimelineEvent(_grp.id, _grpPtId, { type: "note", title: (label || "Specialty tools") + ": " + v2AccountName(), detail: t });
         if (pn && pn.then) pn.then(null, function (e) { _grpErr = grpErrText(e); if (ICU.isOpen()) paintPassive(); });
         if (window.toast) toast("Posted to the patient timeline.");
         return true;
@@ -6661,7 +6661,7 @@
       return '<div class="icu-fld" style="' + (f.wide ? "grid-column:1/-1" : "") + '"><label for="' + fid + '">' + al + "</label>" + inp + "</div>";
     }).join("");
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + esc(F.title) + '</h3>' +
-      (restored ? '<div class="icu-draft-note" role="status" style="font:600 12px var(--font);color:var(--primary);background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;margin-bottom:10px">↩ Restored your unsaved draft — review before saving.</div>' : "") +
+      (restored ? '<div class="icu-draft-note" role="status" style="font:600 12px var(--font);color:var(--primary);background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;margin-bottom:10px">↩ Restored your unsaved draft: review before saving.</div>' : "") +
       '<div class="icu-grid2">' + fieldsHTML + "</div>" +
       '<button class="icu-btn" data-icu-act="save:' + domain + '">Save</button><button class="icu-btn ghost" data-icu-act="closeform">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -6805,7 +6805,7 @@
           "</div></div>";
       }).join("") + "</div>" +
       (canSnap
-        ? '<div class="icu-card" style="margin-top:12px"><span class="icu-badge" style="background:var(--ok-soft);color:var(--ok)">' + ico("camera", "📷") + ' Image Engine ready</span><p style="margin-top:8px">Capture any screen or report — you\'ll choose <b>Private Device OCR</b> (free, on-device) or <b>AI Vision</b> (Pro). A monitor/lab/ABG/ventilator photo reads the <b>whole report</b> and fills <b>every</b> relevant tab (an ABG slip fills both ABG <i>and</i> electrolytes); a case sheet / EMR screen photo reads name, age, sex, MRN, history and more into <b>Patient details</b> for you to review. <b>Verify every value.</b></p></div>'
+        ? '<div class="icu-card" style="margin-top:12px"><span class="icu-badge" style="background:var(--ok-soft);color:var(--ok)">' + ico("camera", "📷") + ' Image Engine ready</span><p style="margin-top:8px">Capture any screen or report: you\'ll choose <b>Private Device OCR</b> (free, on-device) or <b>AI Vision</b> (Pro). A monitor/lab/ABG/ventilator photo reads the <b>whole report</b> and fills <b>every</b> relevant tab (an ABG slip fills both ABG <i>and</i> electrolytes); a case sheet / EMR screen photo reads name, age, sex, MRN, history and more into <b>Patient details</b> for you to review. <b>Verify every value.</b></p></div>'
         : '<div class="icu-card" style="margin-top:12px;text-align:center"><span class="icu-badge">🚧 Snapshot · mobile app only</span><p style="margin-top:8px">Capture ICU screens and have them read into the tabs. Available in the StewardMD iOS/Android app.</p></div>') +
       '<button class="icu-btn ghost" data-icu-act="closeform">Close</button></div>';
     modalEl.classList.add("on");
@@ -6813,11 +6813,11 @@
       var ING = { monitor: "ingestMonitor", labs: "ingestLabs", ventilator: "ingestVentilator", flowsheet: "ingestFlowsheet" };
       // Shared body: compress a dataUrl/File then run vision and fill the tabs.
       function linesMsg(out, r) {
-        if (r && r.lines && r.lines.length) { if (out) out.innerHTML = "Read on-device — couldn't auto-structure. Recognized: <span style=\"color:var(--muted)\">" + r.lines.slice(0, 8).map(function (s) { return String(s).replace(/[<>&]/g, ""); }).join(" · ") + "</span>. Tap ✎ to enter manually."; return true; }
+        if (r && r.lines && r.lines.length) { if (out) out.innerHTML = "Read on-device: couldn't auto-structure. Recognized: <span style=\"color:var(--muted)\">" + r.lines.slice(0, 8).map(function (s) { return String(s).replace(/[<>&]/g, ""); }).join(" · ") + "</span>. Tap ✎ to enter manually."; return true; }
         return false;
       }
       function runSnap(kind, out, dataUrl, original) {
-        if (!dataUrl) { if (out) out.textContent = "Couldn't read that image — try again or enter manually."; return; }
+        if (!dataUrl) { if (out) out.textContent = "Couldn't read that image: try again or enter manually."; return; }
         // Patient details / EMR case sheet: its own schema (name/age/sex/history/etc. are mostly
         // free text, not the numeric labs/vitals/ABG/vent set), so it gets a dedicated review sheet
         // instead of the direct-apply-then-"verify in the tabs" flow the numeric kinds use below —
@@ -6829,12 +6829,12 @@
           runP.then(function (r) {
             if (!r || r.cancelled) { if (out) out.textContent = ""; return; }
             if (r.mode === "fields" && r.fields && Object.keys(r.fields).length) {
-              if (out) out.textContent = "✓ Read — review below.";
+              if (out) out.textContent = "✓ Read: review below.";
               openPatientReview(r.fields, dataUrl);
               return;
             }
-            if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image — try again or enter manually.";
-          }).catch(function () { if (out) out.textContent = "Couldn't read this — enter manually."; });
+            if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image: try again or enter manually.";
+          }).catch(function () { if (out) out.textContent = "Couldn't read this: enter manually."; });
           return;
         }
         // COMBINED extraction (gold250): whichever report the clinician taps (Monitor/ABG/Labs/
@@ -6860,15 +6860,15 @@
               if (sec.abg) bundle.abg = sec.abg;
               if (sec.ventilator) bundle.ventilator = sec.ventilator;
               try { ingestFromWard(bundle); paint(); } catch (e) {}
-              if (out) out.textContent = "✓ Imported " + keys.length + " value(s): " + keys.join(", ") + " — verify in the tabs.";
-            } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image — try again or enter manually.";
+              if (out) out.textContent = "✓ Imported " + keys.length + " value(s): " + keys.join(", ") + ": verify in the tabs.";
+            } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image: try again or enter manually.";
             return;
           }
           if (r.mode === "fields" && r.fields && Object.keys(r.fields).length) {
             try { if (ICU[ING[kind]]) ICU[ING[kind]](r.fields); } catch (e) {}
-            if (out) out.textContent = "✓ Imported: " + Object.keys(r.fields).join(", ") + " — verify in the tabs.";
-          } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image — try again or enter manually.";
-        }).catch(function () { if (out) out.textContent = "Couldn't read this — enter manually."; });
+            if (out) out.textContent = "✓ Imported: " + Object.keys(r.fields).join(", ") + ": verify in the tabs.";
+          } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image: try again or enter manually.";
+        }).catch(function () { if (out) out.textContent = "Couldn't read this: enter manually."; });
       }
       // QA BUG-005: a PDF (ABG slip, lab report, discharge summary) goes through the SAME reader as a
       // photo: pdf.js rasterises the page(s) here on the device, then the clinician's chosen engine reads
@@ -6882,17 +6882,17 @@
             fr.onload = function () {
               pdfjs.getDocument({ data: new Uint8Array(fr.result) }).promise.then(function (pdf) {
                 renderPdfPageToImage(pdf, 1, function (img) {
-                  if (!img) { if (out) out.textContent = "Couldn't read this PDF — try a photo or enter manually."; return; }
+                  if (!img) { if (out) out.textContent = "Couldn't read this PDF: try a photo or enter manually."; return; }
                   compressImage(img, function (d) { runSnap(kind, out, d, img); });
                 });
-              }).catch(function () { if (out) out.textContent = "Couldn't read this PDF — try a photo or enter manually."; });
+              }).catch(function () { if (out) out.textContent = "Couldn't read this PDF: try a photo or enter manually."; });
             };
             fr.onerror = function () { if (out) out.textContent = "Couldn't read this PDF."; };
             fr.readAsArrayBuffer(blob);
           }).catch(function () { if (out) out.textContent = "PDF reader unavailable right now."; });
           return;
         }
-        if (out) out.textContent = "📄 PDF sent to the reader — review the values when they appear.";
+        if (out) out.textContent = "📄 PDF sent to the reader: review the values when they appear.";
         handleImportFile(kind === "flowsheet" ? "flowsheet" : "all", blob);
       }
       modalEl.querySelectorAll("[data-snap-pdf]").forEach(function (btn) {
@@ -6902,7 +6902,7 @@
           if (window.SMD_IS_NATIVE && window.SMD_NATIVE && window.SMD_NATIVE.pickFile) {
             window.SMD_NATIVE.pickFile({ types: ["application/pdf"] }).then(function (blob) { snapPdf(kind, out, blob); })
               .catch(function (err) {
-                if (out) out.textContent = (err && /unavailable/.test(String(err.message || err))) ? "PDF picker is not available in this build — use Capture / upload." : "";
+                if (out) out.textContent = (err && /unavailable/.test(String(err.message || err))) ? "PDF picker is not available in this build: use Capture / upload." : "";
               });
             return;
           }
@@ -6934,7 +6934,7 @@
           btn.addEventListener("click", function () {
             var kind = btn.getAttribute("data-snapfile");
             var out = modalEl.querySelector('[data-out="' + kind + '"]');
-            if (!window.SMD_NATIVE.pickFile) { if (out) out.textContent = "File picker unavailable on this device — use Capture, or ✎ enter manually."; return; }
+            if (!window.SMD_NATIVE.pickFile) { if (out) out.textContent = "File picker unavailable on this device: use Capture, or ✎ enter manually."; return; }
             if (out) out.textContent = "Opening files…";
             window.SMD_NATIVE.pickFile({ types: ["application/pdf", "image/*"] })
               .then(function (blob) { if (out) out.textContent = ""; if (blob) handleImportFile(kind, blob); })
@@ -7000,7 +7000,7 @@
       return '<div class="icu-fld" style="' + (f.wide ? "grid-column:1/-1" : "") + '"><label for="' + fid + '">' + al + "</label>" + inp + "</div>";
     }).join("");
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("user", "🧑") + ' Review captured patient details</h3>' +
-      '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Read from the photo — verify every field (especially name, age, sex and MRN) before saving. Blank fields were not found; fill them in if you have them. Nothing is applied until you save.</p>' +
+      '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Read from the photo: verify every field (especially name, age, sex and MRN) before saving. Blank fields were not found; fill them in if you have them. Nothing is applied until you save.</p>' +
       (dataUrl ? '<img data-phi-img src="' + dataUrl + '" style="max-width:100%;max-height:160px;border-radius:10px;margin-bottom:10px;display:block;object-fit:contain">' : "") +
       '<div class="icu-grid2">' + rowsHTML + "</div>" +
       '<button class="icu-btn" data-icu-act="savepatientcap">' + ico("check", "✓") + ' Save to patient</button><button class="icu-btn ghost" data-icu-act="closeform">Cancel</button></div>';
@@ -7016,7 +7016,7 @@
     closeForm();
     if (!Object.keys(obj).length) return;
     ingestPatient(obj);
-    if (window.toast) toast("Patient details saved from capture (" + Object.keys(obj).length + " field" + (Object.keys(obj).length === 1 ? "" : "s") + ") — verify in Patient details.");
+    if (window.toast) toast("Patient details saved from capture (" + Object.keys(obj).length + " field" + (Object.keys(obj).length === 1 ? "" : "s") + "): verify in Patient details.");
     paint();
   }
 
@@ -7391,7 +7391,7 @@
     DISCHARGE_FIELDS.forEach(function (fl) { vals[fl.k] = base[fl.k] || ""; });
     DIS_AI_FIELDS.forEach(function (f) { if (picked[f.k] && s[f.k]) { vals[f.k] = s[f.k]; n++; } });
     openDischarge(vals);
-    if (window.toast) toast(n ? (n + (n === 1 ? " section" : " sections") + " inserted — review before you sign") : "Nothing inserted");
+    if (window.toast) toast(n ? (n + (n === 1 ? " section" : " sections") + " inserted: review before you sign") : "Nothing inserted");
   }
   function disAiCancel() { openDischarge(_disAi.vals || undefined); }
 
@@ -7405,7 +7405,7 @@
   function assembleDischarge(f) {
     f = f || dischargeFieldVals();
     var p = _raw.patient || {}, out = [];
-    out.push("STEWARDMD — " + ctxLabel().toUpperCase() + " DISCHARGE SUMMARY (DRAFT — clinician review required)");
+    out.push("STEWARDMD: " + ctxLabel().toUpperCase() + " DISCHARGE SUMMARY (DRAFT: clinician review required)");
     out.push(dischargeHeaderLine(p));
     if (f.admitDate || f.dischargeDate) out.push("Admitted: " + (f.admitDate || "[ ]") + "    Discharged: " + (f.dischargeDate || "[ ]"));
     out.push("ALLERGIES / ADR: " + (f.allergies && f.allergies.trim() ? f.allergies.trim() : "[ confirm - do not leave blank ]"));
@@ -7427,13 +7427,13 @@
     sec("FOLLOW-UP", f.followup);
     sec("ADVICE TO PATIENT / CARER", f.advice);
     if (f.doctor && f.doctor.trim()) out.push("Discharging doctor: " + f.doctor.trim());
-    out.push("— Draft generated from recorded data. Verify every value before use. Decision support only. StewardMD.");
+    out.push("Draft generated from recorded data. Verify every value before use. Decision support only. StewardMD.");
     return out.join("\n");
   }
   function copyDischarge() {
     var t = assembleDischarge();
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
-    if (window.toast) toast("Discharge summary copied — verify before use");
+    if (window.toast) toast("Discharge summary copied: verify before use");
   }
   function printDischarge() { phiExportConfirm("discharge print / PDF export", doPrintDischarge); }   // KI-H6 consent gate
   // Normalise an MR/UHID so we never DOUBLE-PREFIX it ("MR MR26134446"): if the value already begins
@@ -7595,7 +7595,7 @@
   function openDxSearch() {
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("search", "🔎") + ' Search &amp; select diagnosis</h3>' +
-      '<p class="icu-doc-sub">Searches StewardMD’s clinical knowledge base. Selecting sets this patient’s working diagnosis — you can edit it any time.</p>' +
+      '<p class="icu-doc-sub">Searches StewardMD’s clinical knowledge base. Selecting sets this patient’s working diagnosis: you can edit it any time.</p>' +
       '<input id="icuDxq" type="search" autocomplete="off" placeholder="Type a diagnosis — e.g. sepsis, DKA, pancreatitis…" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink)">' +
       '<div id="icuDxResults" class="icu-dx-results"></div>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:10px">Close</button></div>';
@@ -7607,7 +7607,7 @@
       var hits = (window.SMD_REASON && SMD_REASON.search) ? SMD_REASON.search(q, 14) : [];
       res.innerHTML = hits.length ? hits.map(function (d) {
         return '<button class="icu-dx-hit" data-icu-act="pickdx:' + encodeURIComponent(d.name) + '"><span class="nm">' + esc(d.name) + "</span>" + (d.sys ? '<span class="sys">' + esc(d.sys) + "</span>" : "") + "</button>";
-      }).join("") : '<div class="icu-dx-hint">No match — you can still type the diagnosis in Patient details.</div>';
+      }).join("") : '<div class="icu-dx-hint">No match: you can still type the diagnosis in Patient details.</div>';
     }
     if (inp) inp.addEventListener("input", run);
     setTimeout(function () { try { if (inp) inp.focus(); } catch (e) {} }, 60);
@@ -7694,9 +7694,9 @@
     }
     function render() {
       modalEl.innerHTML = '<div class="icu-sheet" id="icuFindSheet"><h3>' + ico("search", "🔎") + ' Add clinical findings</h3>' +
-        '<p class="icu-doc-sub">Type a symptom, sign, or shorthand — tap a suggestion to add it as a chip. Free text below.</p>' +
+        '<p class="icu-doc-sub">Type a symptom, sign, or shorthand: tap a suggestion to add it as a chip. Free text below.</p>' +
         '<input id="icuFindQ" type="search" autocomplete="off" placeholder="e.g. head, vom, quad, AMS, b/l plantar…" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink)">' +
-        '<div id="icuFindRes" class="icu-find-res">' + groupHTML(_extract, "Extracted — tap to add (review first)") + "</div>" +
+        '<div id="icuFindRes" class="icu-find-res">' + groupHTML(_extract, "Extracted: tap to add (review first)") + "</div>" +
         findChipsHTML(true) +
         '<div style="font:800 11px var(--font);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px">Free text</div>' +
         '<textarea id="icuFindFree" rows="2" placeholder="Add complaint, finding, or note…" style="width:100%;box-sizing:border-box;font:600 14px var(--font);padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink)"></textarea>' +
@@ -7709,15 +7709,15 @@
       var inp = modalEl.querySelector("#icuFindQ"), res = modalEl.querySelector("#icuFindRes"), t;
       function run() {
         var q = (inp.value || "").trim();
-        if (q.length < 1) { _lastList = null; res.innerHTML = groupHTML(_extract, _extract ? "Extracted — tap to add (review first)" : ""); return; }
+        if (q.length < 1) { _lastList = null; res.innerHTML = groupHTML(_extract, _extract ? "Extracted: tap to add (review first)" : ""); return; }
         var r = (window.SMD_VOCAB && SMD_VOCAB.search) ? SMD_VOCAB.search(q, { workspace: "im", limit: 24 }) : null;
         _lastList = (r && r.results) || [];   // search() returns [] when the query strips to a cue word (e.g. "no")
-        res.innerHTML = _lastList.length ? groupHTML(_lastList) : '<div class="icu-dx-hint">No match — add it below as free text.</div>';
+        res.innerHTML = _lastList.length ? groupHTML(_lastList) : '<div class="icu-dx-hint">No match: add it below as free text.</div>';
       }
       if (inp) inp.addEventListener("input", function () { _showAll = false; clearTimeout(t); t = setTimeout(run, 120); });   // ~120ms debounce; local only
       if (res) res.addEventListener("click", function (e) {
         var more = e.target.closest && e.target.closest("[data-find-more]");
-        if (more) { _showAll = true; res.innerHTML = groupHTML(_lastList || _extract, _lastList ? "" : (_extract ? "Extracted — tap to add (review first)" : "")); return; }
+        if (more) { _showAll = true; res.innerHTML = groupHTML(_lastList || _extract, _lastList ? "" : (_extract ? "Extracted: tap to add (review first)" : "")); return; }
         var b = e.target.closest && e.target.closest("[data-find]"); if (!b) return;
         var id = b.getAttribute("data-find");
         var mod = _extract ? null : queryFindingMod(inp && inp.value);   // Extract path is already present-only + negation-filtered
@@ -7745,7 +7745,7 @@
         var seen = {}, sugg = [];
         (window.SMD_VOCAB.all() || []).forEach(function (e) { var cid = e.cid || ("note:" + e.id); if (keys.indexOf(cid) >= 0 && !seen[cid]) { seen[cid] = 1; sugg.push({ id: e.id, label: e.label, group: e.group, sys: e.sys, red: !!e.red, inReasoning: !!(e.cid || (e.cids && e.cids.length)), syn: "" }); } });
         _extract = sugg.length ? sugg : null;
-        if (!sugg.length && window.toast) toast("No structured findings recognised — add manually or keep as note.");
+        if (!sugg.length && window.toast) toast("No structured findings recognised: add manually or keep as note.");
         render();
       });
       setTimeout(function () { try { if (inp) inp.focus(); } catch (e) {} }, 60);
@@ -7790,7 +7790,7 @@
     if (!window.confirm("Send this working diagnosis and findings (no name or MR number) to MaiK for ICD-10/11 code suggestions?")) return;
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("search", "🔎") + ' Suggested ICD codes <span class="icu-phase">MaiK</span></h3>' +
-      '<p class="icu-doc-sub">Decision support only. Review each suggestion before accepting — nothing is attached until you tap Accept.</p>' +
+      '<p class="icu-doc-sub">Decision support only. Review each suggestion before accepting: nothing is attached until you tap Accept.</p>' +
       '<div id="icuIcdSugBody" class="icu-dx-results"><div class="icu-dx-hint">Asking MaiK…</div></div>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:10px">Close</button></div>';
     modalEl.classList.add("on");
@@ -7804,7 +7804,7 @@
         return;
       }
       _icuIcdSug = r.suggestions || [];
-      if (!_icuIcdSug.length) { body.innerHTML = '<div class="icu-dx-hint">No confident ICD match found for this text — try Search &amp; select instead.</div>'; return; }
+      if (!_icuIcdSug.length) { body.innerHTML = '<div class="icu-dx-hint">No confident ICD match found for this text: try Search &amp; select instead.</div>'; return; }
       body.innerHTML = _icuIcdSug.map(function (s, i) {
         return '<div class="icu-icd-sugrow"><div class="icu-icd-sugtop"><span class="icu-icd-code">' + esc(s.code) + '</span><span class="icu-icd-sys">' + esc(s.system) + '</span>' +
           '<span class="icu-icd-conf icu-icd-conf-' + esc(s.confidence) + '">' + esc(s.confidence) + ' confidence</span></div>' +
@@ -7846,7 +7846,7 @@
       return '<div class="icu-fld" style="' + (f.wide ? "grid-column:1/-1" : "") + '"><label>' + esc(f.l) + "</label>" + inp + "</div>";
     }).join("");
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("camera", "🩻") + " " + (editing ? "Correct / annotate imaging" : "Add imaging note") + "</h3>" +
-      '<p class="icu-doc-sub">Manual entry. Any urgent-finding flag is a deterministic keyword prompt to review — never a diagnosis.</p>' +
+      '<p class="icu-doc-sub">Manual entry. Any urgent-finding flag is a deterministic keyword prompt to review: never a diagnosis.</p>' +
       '<div class="icu-grid2">' + fieldsHTML + "</div>" +
       '<button class="icu-btn" id="icuImgSave">Save imaging note</button><button class="icu-btn ghost" data-icu-act="closeform">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -7923,7 +7923,7 @@
   function imagingDeterministic(rec) {
     var imp = rec.impressionRaw || rec.findingsRaw || rec.reportRaw || "";
     return {
-      summary: imp ? ("Imaging report — impression: " + imgClamp(imp, 220)) : "Insufficient report detail for reliable interpretation — review original radiology report.",
+      summary: imp ? ("Imaging report, impression: " + imgClamp(imp, 220)) : "Insufficient report detail for reliable interpretation: review original radiology report.",
       positives: [], negatives: [], significance: [], differentials: [],
       correlateWith: imp ? imgCorrelateFor(rec) : [],
       redFlags: rec.critical || [], nextChecks: [], deterministic: true
@@ -7935,14 +7935,14 @@
   function renderAssistResult(res, rec, mode) {
     if (!res || res.error) {
       var msg = (res && res.error === "ai-off") ? "AI summary is turned off (cloud text disabled in Settings). Use the deterministic extract instead."
-        : (res && res.error === "quota") ? "AI usage limit reached for now — try again later, or use the deterministic extract."
+        : (res && res.error === "quota") ? "AI usage limit reached for now: try again later, or use the deterministic extract."
         // The answer engine refused for a named reason (Local mode, model lacks the capability): say it.
         : (res && res.message && (res.error === "LOCAL_CAPABILITY_REQUIRED" || res.error === "kb-only")) ? res.message + " The deterministic extract is unaffected."
         : "Couldn’t generate an AI summary right now. Use the deterministic extract instead.";
       return '<div class="icu-assist-msg">' + esc(msg) + "</div>";
     }
     var s = (mode === "ai") ? (res.summary || {}) : res;
-    var crit = (rec.critical || []).length ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Potential urgent imaging finding</b> — verify report and escalate per local protocol.<div class="icu-img-crit-t">' + rec.critical.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div></div>' : "";
+    var crit = (rec.critical || []).length ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Potential urgent imaging finding</b>: verify report and escalate per local protocol.<div class="icu-img-crit-t">' + rec.critical.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div></div>' : "";
     var redFlags = (Array.isArray(s.redFlags) && s.redFlags.length) ? s.redFlags : (rec.critical || []);
     var bodyH = '<div class="icu-assist-summary">' + esc(s.summary || "") + "</div>" +
       assistSection("Key positive findings", s.positives) +
@@ -7952,9 +7952,9 @@
       assistSection("Correlate with", s.correlateWith) +
       assistSection("Urgent red flags", redFlags) +
       assistSection("Suggested next checks", s.nextChecks);
-    var src = "Source: " + (mode === "ai" ? "AI summary" : "Deterministic extract") + " of " + (rec.modality || "imaging") + " — Ward Sync report" + (rec.reportDateTime ? " dated " + imgFmtDate(rec.reportDateTime) : "");
+    var src = "Source: " + (mode === "ai" ? "AI summary" : "Deterministic extract") + " of " + (rec.modality || "imaging") + ": Ward Sync report" + (rec.reportDateTime ? " dated " + imgFmtDate(rec.reportDateTime) : "");
     return crit +
-      '<div class="icu-assist-draft">' + (mode === "ai" ? "Draft — clinician review required. Advisory only; not a diagnosis." : "Deterministic extract. Advisory only; not a diagnosis.") + "</div>" +
+      '<div class="icu-assist-draft">' + (mode === "ai" ? "Draft: clinician review required. Advisory only; not a diagnosis." : "Deterministic extract. Advisory only; not a diagnosis.") + "</div>" +
       bodyH + '<div class="icu-assist-src">' + esc(src) + "</div>" +
       '<button class="icu-btn" data-icu-act="imgsummaryadd:' + encodeURIComponent(rec.id) + '" style="margin-top:10px">Add to Daily Summary</button>';
   }
@@ -7963,8 +7963,8 @@
     ensureModal();
     var seq = 0;   // monotonic choice token: a later choice supersedes an in-flight AI apply
     function shell(resultHTML, busy) {
-      modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("pulse", "🩻") + ' AI Assist — ' + esc(rec.studyName || "imaging") + '</h3>' +
-        '<p class="icu-doc-sub">Choose how to summarize this report. Advisory only — the deterministic engine remains the diagnostic authority; nothing here is a diagnosis. The urgent-finding flag is always deterministic.</p>' +
+      modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("pulse", "🩻") + ' AI Assist: ' + esc(rec.studyName || "imaging") + '</h3>' +
+        '<p class="icu-doc-sub">Choose how to summarize this report. Advisory only: the deterministic engine remains the diagnostic authority; nothing here is a diagnosis. The urgent-finding flag is always deterministic.</p>' +
         '<div class="icu-img-btns"><button class="icu-btn" id="icuAsAI"' + (busy ? " disabled" : "") + '>' + ico("pulse", "✨") + ' AI summary</button>' +
         '<button class="icu-btn ghost" id="icuAsDet">' + ico("check", "▤") + ' Deterministic extract</button></div>' +
         '<div id="icuAsOut" class="icu-assist-out">' + (busy ? '<div class="icu-assist-msg">Generating…</div>' : (resultHTML || '<div class="icu-assist-msg" style="color:var(--muted)">Pick a mode above.</div>')) + '</div>' +
@@ -8065,7 +8065,7 @@
     if (L.amylase != null && L.amylase > 300) add("pancreatic enzyme elevation");
     if (L.crp != null && L.crp > 50) add("raised inflammatory markers");
     // trend directions for high-yield analytes
-    ["creat", "bili", "lipase", "crp", "lactate"].forEach(function (k) { var d = labDir(k); if (d === "rising") add({ creat: "rising creatinine", bili: "rising bilirubin", lipase: "falling/rising lipase — trend only", crp: "rising CRP", lactate: "rising lactate" }[k]); });
+    ["creat", "bili", "lipase", "crp", "lactate"].forEach(function (k) { var d = labDir(k); if (d === "rising") add({ creat: "rising creatinine", bili: "rising bilirubin", lipase: "falling/rising lipase: trend only", crp: "rising CRP", lactate: "rising lactate" }[k]); });
     if (labDir("plt") === "falling") add("falling platelets");
     return out;
   }
@@ -8133,7 +8133,7 @@
   function dxDifferentialHTML() {
     var r = runWorkingDx();
     if (!r.keys.length) return '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Add symptoms/signs the engine can reason on (or run Deep clinical review) to generate a working differential.</div>';
-    if (!r.sufficient) return '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Insufficient context for a confident differential — add focused findings' + (r.suggestions.length ? " (e.g. " + r.suggestions.slice(0, 3).map(function (k) { return esc(dxLabel(k)); }).join(", ") + ")" : "") + ', or run Deep clinical review.</div>';
+    if (!r.sufficient) return '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Insufficient context for a confident differential: add focused findings' + (r.suggestions.length ? " (e.g. " + r.suggestions.slice(0, 3).map(function (k) { return esc(dxLabel(k)); }).join(", ") + ")" : "") + ', or run Deep clinical review.</div>';
     var cards = r.cards.map(function (x) {
       var c = x.c, open = !!_dxWhy[c.id], red = (c.redFlags && c.redFlags.length) ? ' <span class="icu-dx-red">⚠ red flag</span>' : "", supN = (c.supporting || []).length;
       // Expanded detail — shown only when the card is tapped open (collapsed by default: BUG B).
@@ -8151,14 +8151,14 @@
         '<div class="icu-dx-acts"><button class="icu-btn" data-icu-act="dxpick:' + encodeURIComponent(c.name) + '" aria-label="Select ' + esc(c.name) + ' as working diagnosis">Select as working diagnosis</button></div></div>';
     }).join("");
     return cards + '<div class="icu-img-btns" style="margin-top:8px"><button class="icu-btn ghost" data-icu-act="dxmanual">' + ico("search", "🔎") + ' Add my own</button><button class="icu-btn ghost" data-icu-act="dxskip">Continue without</button></div>' +
-      '<p class="icu-doc-sub" style="margin-top:8px">Deterministic pattern support — not a probability or a confirmed diagnosis. You decide.</p>';
+      '<p class="icu-doc-sub" style="margin-top:8px">Deterministic pattern support, not a probability or a confirmed diagnosis. You decide.</p>';
   }
   function pickWorkingDx(name, source) {
     if (!name) return;
     STATE.patient.diagnosis = name;
     STATE.patient.workingDx = { name: name, clinicianConfirmed: true, source: source || "manual", at: nowTs(), contextHash: correlationHash(buildClinicalContext()) };
     _dxShow = false;
-    if (window.toast) toast("Working diagnosis set — " + name);
+    if (window.toast) toast("Working diagnosis set: " + name);
   }
   // ---- Working-dx → management brief + StewardMD protocol (advisory; verify) --------------------
   // Resolve a working-dx NAME to its curated DX_MGMT brief. Direct name/synonym match first, then
@@ -8276,7 +8276,7 @@
     var TO_MS = (typeof window !== "undefined" && +window.SMD_ICU_DEEP_TIMEOUT_MS) || 40000;   // test seam; prod default 40s
     var to = setTimeout(function () {
       if (settled) return; settled = true;
-      try { console.warn("[ICU deep-review] timeout — surfacing retry"); } catch (e) {}
+      try { console.warn("[ICU deep-review] timeout: surfacing retry"); } catch (e) {}
       _corrErr = { error: "timeout" }; _corrBusy = false; paint();
     }, TO_MS);   // > native 30s so a real backend error surfaces first; backstops the never-settles case
     var done = function (fn) { return function (x) { if (settled) return; settled = true; clearTimeout(to); fn(x); }; };
@@ -8306,9 +8306,9 @@
   function openDeepReviewConfirm() {
     ensureModal();
     var items = deepReviewItems(), usable = deepReviewUsable();
-    var list = items.map(function (it) { return '<div class="icu-deep-chk ' + (it.ok ? "on" : "off") + '">' + (it.ok ? "✓ " : "○ ") + esc(it.label) + (it.ok && it.n > 1 ? " (" + it.n + ")" : "") + (it.ok ? "" : " — not available") + "</div>"; }).join("");
+    var list = items.map(function (it) { return '<div class="icu-deep-chk ' + (it.ok ? "on" : "off") + '">' + (it.ok ? "✓ " : "○ ") + esc(it.label) + (it.ok && it.n > 1 ? " (" + it.n + ")" : "") + (it.ok ? "" : ": not available") + "</div>"; }).join("");
     modalEl.innerHTML = '<div class="icu-sheet" id="icuDeepSheet" role="dialog" aria-label="Deep Clinical Review — confirm context"><h3>' + ico("pulse", "✨") + " Deep Clinical Review</h3>" +
-      '<p class="icu-doc-sub">' + (usable ? "This sends a <b>de-identified</b> summary of the context below — no name, MRN, or bed. Advisory only; verify against local protocol and your judgement." : "No usable clinical context yet — add at least one finding, lab, imaging report or vital first.") + "</p>" +
+      '<p class="icu-doc-sub">' + (usable ? "This sends a <b>de-identified</b> summary of the context below: no name, MRN, or bed. Advisory only; verify against local protocol and your judgement." : "No usable clinical context yet: add at least one finding, lab, imaging report or vital first.") + "</p>" +
       '<div class="icu-deep-list">' + list + "</div>" +
       (usable
         ? '<button class="icu-btn" data-icu-act="deepgo">' + ico("pulse", "✨") + " Review with current context</button>" +
@@ -8357,7 +8357,7 @@
     var d = askDeepResult(), s = d && (d.correlation || d);
     if (s) {
       var sec = function (lbl, v) { if (!v) return; var t = v.join ? v.join("; ") : String(v); if (t) L.push(lbl + ": " + t); };
-      L.push("— StewardMD deep clinical review (advisory) —");
+      L.push("StewardMD deep clinical review (advisory)");
       sec("Correlation", s.clinicalCorrelation);
       sec("Top considerations", s.topConsiderations);
       sec("Why these fit", s.whyFit);
@@ -8379,7 +8379,7 @@
     question = question.slice(0, 500);
     _askErr = null; _askBusy = true; _askLog.push({ q: question, a: "" }); askRender();
     var prompt = "You are answering a bedside question about the ICU patient below. Use the patient context; " +
-      "if the context is insufficient to answer safely, say what is missing. Advisory only — the clinician decides.\n\n" +
+      "if the context is insufficient to answer safely, say what is missing. Advisory only: the clinician decides.\n\n" +
       "PATIENT CONTEXT (de-identified)\n" + askContextText() +
       (_askLog.length > 1 ? "\n\nEARLIER IN THIS CONVERSATION\n" + askHistoryText() : "") +
       "\n\nCLINICIAN QUESTION: " + question;
@@ -8429,14 +8429,14 @@
     }).join("");
     var err = _askErr ? '<div class="icu-assist-msg">' + ico("warn", "⚠️") + " " + esc(
       _askErr === "ai-off" ? "MaiK is turned off (cloud text disabled in Settings)."
-      : _askErr === "quota" ? "AI usage limit reached — try again later."
+      : _askErr === "quota" ? "AI usage limit reached: try again later."
       : _askErr === "timeout" ? "MaiK took too long. Tap Ask again."
       : "MaiK could not answer that right now. Tap Ask again.") + "</div>" : "";
     var starters = _askLog.length ? "" : '<div class="icu-corr-chips" style="margin-bottom:8px">' + ASK_STARTERS.map(function (s) {
       return '<button class="icu-corr-chip" data-icu-act="askq:' + encodeURIComponent(s) + '" style="cursor:pointer">' + esc(s) + "</button>";
     }).join("") + "</div>";
     modalEl.querySelector("#icuAskBody").innerHTML =
-      '<p class="icu-doc-sub">Ask about this patient. MaiK answers from this patient’s <b>de-identified</b> context' + (d ? " and the deep clinical review" : "") + ", grounded in StewardMD’s knowledge base. Advisory only — you decide.</p>" +
+      '<p class="icu-doc-sub">Ask about this patient. MaiK answers from this patient’s <b>de-identified</b> context' + (d ? " and the deep clinical review" : "") + ", grounded in StewardMD’s knowledge base. Advisory only: you decide.</p>" +
       turns + err + starters +
       '<textarea id="icuAskQ" rows="3" placeholder="e.g. 5x3 cm saccular aneurysm — is this an indication for surgery?" style="font:600 14px var(--font);padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink);width:100%"></textarea>' +
       '<button class="icu-btn" data-icu-act="asksend"' + (_askBusy ? " disabled" : "") + ' style="margin-top:8px">' + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.html("mark", { size: 18 }) : ico("spark", "✦")) + " " + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label("Ask MaiK") : "Ask MaiK") + "</button>" +
@@ -8501,17 +8501,17 @@
     if (_evBusy) return '<div class="icu-assist-msg">Searching trusted references…</div>';
     var res = _evCache[topic];
     var terms = topic ? '<div class="icu-corr-sub">Search terms</div><div class="icu-corr-chips"><span class="icu-corr-chip">' + esc(topic) + "</span></div>" : "";
-    var hubs = '<div class="icu-corr-sub">Trusted guideline sources — tap to search this topic</div><div class="icu-ev-hubs">' + EVIDENCE_HUBS.map(function (h) {
+    var hubs = '<div class="icu-corr-sub">Trusted guideline sources: tap to search this topic</div><div class="icu-ev-hubs">' + EVIDENCE_HUBS.map(function (h) {
       var u = h.url.indexOf("{q}") >= 0 ? h.url.replace("{q}", encodeURIComponent(topic)) : h.url;
       return '<a class="icu-ev-hub" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(h.org) + "</a>";
     }).join("") + "</div>";
     var cites = "";
-    if (_evErr) cites = '<div class="icu-assist-msg">' + esc(_evErr.error === "quota" ? "Usage limit reached — try again later; use the trusted sources above." : "Couldn’t reach the reference service right now — use the trusted sources above.") + "</div>";
+    if (_evErr) cites = '<div class="icu-assist-msg">' + esc(_evErr.error === "quota" ? "Usage limit reached: try again later; use the trusted sources above." : "Couldn’t reach the reference service right now: use the trusted sources above.") + "</div>";
     else if (res && res.results && res.results.length) cites = '<div class="icu-corr-sub">Peer-reviewed guidelines &amp; reviews (' + esc(res.source || "PubMed") + ')</div>' + res.results.map(function (r) {
       return '<a class="icu-ev-cite" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="t">' + esc(r.title) + '</div><div class="m">' + esc([r.journal, r.year, r.pubtype].filter(Boolean).join(" · ")) + "</div></a>";
     }).join("");
-    else if (res) cites = '<div class="icu-assist-msg" style="color:var(--muted)">StewardMD’s built-in citation lookup returned nothing for this exact query — this does <b>not</b> mean no evidence exists. Tap a trusted source above to search this topic.</div>';
-    return terms + hubs + cites + '<div class="icu-assist-src">External references — <b>not StewardMD-verified</b>. Confirm against the source and local protocol before acting.</div>';
+    else if (res) cites = '<div class="icu-assist-msg" style="color:var(--muted)">StewardMD’s built-in citation lookup returned nothing for this exact query: this does <b>not</b> mean no evidence exists. Tap a trusted source above to search this topic.</div>';
+    return terms + hubs + cites + '<div class="icu-assist-src">External references: <b>not StewardMD-verified</b>. Confirm against the source and local protocol before acting.</div>';
   }
   function openEvidenceLookup() {
     if (!extEvidenceOn()) { if (window.toast) toast("External references are turned off in Settings."); return; }
@@ -8548,15 +8548,15 @@
   function corrDeepHTML(res) {
     if (!res || res.error) {
       var msg = res && res.error === "ai-off" ? "Deep review is turned off (cloud text disabled in Settings)."
-        : res && res.error === "quota" ? "AI usage limit reached — try again later. Your findings remain saved."
-        : res && res.error === "timeout" ? "Deep review timed out. Your findings remain saved — tap Deep clinical review to retry, or review/edit the context."
+        : res && res.error === "quota" ? "AI usage limit reached: try again later. Your findings remain saved."
+        : res && res.error === "timeout" ? "Deep review timed out. Your findings remain saved: tap Deep clinical review to retry, or review/edit the context."
         // The answer engine refused for a named reason (Local mode, model lacks the capability): say it.
         : res && res.message && (res.error === "LOCAL_CAPABILITY_REQUIRED" || res.error === "kb-only") ? res.message + " Your findings remain saved."
         : "Deep review could not be completed. Your findings remain saved. Retry, or review/edit the context.";
       return '<div class="icu-assist-msg">' + ico("warn", "⚠️") + " " + esc(msg) + "</div>";
     }
     var s = res.correlation || res;
-    return '<div class="icu-assist-draft">Draft — clinician review required. Advisory only; not a diagnosis.</div>' +
+    return '<div class="icu-assist-draft">Draft: clinician review required. Advisory only; not a diagnosis.</div>' +
       (s.clinicalCorrelation ? '<div class="icu-assist-summary">' + esc(s.clinicalCorrelation) + "</div>" : "") +
       assistSection("Top considerations", s.topConsiderations) +
       assistSection("Why these fit", s.whyFit) +
@@ -8566,7 +8566,7 @@
       assistSection("Urgent red flags", s.redFlags) +
       assistSection("Suggested next checks", s.nextChecks) +
       assistSection("Relevant StewardMD protocols", s.protocols) +
-      '<div class="icu-assist-src">Advisory synthesis from de-identified StewardMD imaging + labs — verify against the report and the deterministic engine.</div>';
+      '<div class="icu-assist-src">Advisory synthesis from de-identified StewardMD imaging + labs: verify against the report and the deterministic engine.</div>';
   }
   var _corrPt = null;
   function correlationCard() {
@@ -8580,7 +8580,7 @@
     if (!imgs.length && !labN && !fN0 && !vN0) return header + '<div class="icu-empty">Add findings, imaging or laboratory data to correlate them.</div>';
     if (!_corrAnalysed) {
       var fN = icuDxFlowOn() ? (_raw.findings || []).length : 0;
-      return header + '<div class="icu-card"><p class="icu-doc-sub">Correlate this patient’s ' + (fN ? "structured findings, " : "") + 'imaging concepts, laboratory abnormalities' + (icuDxFlowOn() ? " and vitals" : "") + ' against StewardMD’s knowledge base. Advisory only — the deterministic engine remains the diagnostic authority.</p>' +
+      return header + '<div class="icu-card"><p class="icu-doc-sub">Correlate this patient’s ' + (fN ? "structured findings, " : "") + 'imaging concepts, laboratory abnormalities' + (icuDxFlowOn() ? " and vitals" : "") + ' against StewardMD’s knowledge base. Advisory only: the deterministic engine remains the diagnostic authority.</p>' +
         '<div class="icu-corr-meta">' + (fN ? fN + " finding" + (fN === 1 ? "" : "s") + " · " : "") + imgs.length + " imaging report" + (imgs.length === 1 ? "" : "s") + " · " + labN + " lab value" + (labN === 1 ? "" : "s") + "</div>" +
         '<button class="icu-btn" data-icu-act="corranalyse">' + ico("pulse", "✨") + ' Analyse ' + (fN ? "findings + " : "") + 'imaging + labs</button></div>';
     }
@@ -8595,15 +8595,15 @@
     var considBlock, supporting = "", missing = "";
     if ((q.unmapped || []).length) {
       considBlock = '<div class="icu-corr-note">' + ico("info", "ⓘ") + " Some findings aren’t machine-matched to the knowledge base yet: <b>" + esc(q.unmapped.join(", ")) + "</b>. Run <b>Deep clinical review</b> below for a full imaging + lab correlation." +
-        (q.candidates.length ? ' <span class="icu-corr-partial">(The mapped findings alone point to ' + esc(q.candidates.slice(0, 2).map(function (c) { return c.name; }).join(", ")) + " — partial, do not rely on this.)</span>" : "") + "</div>";
+        (q.candidates.length ? ' <span class="icu-corr-partial">(The mapped findings alone point to ' + esc(q.candidates.slice(0, 2).map(function (c) { return c.name; }).join(", ")) + ": partial, do not rely on this.)</span>" : "") + "</div>";
     } else if (q.candidates.length) {
       considBlock = '<div class="icu-corr-sub">Top considerations (pattern-based, advisory)</div><ol class="icu-corr-ol">' + q.candidates.map(function (c) { return "<li>" + esc(c.name) + ' <span class="icu-corr-conf">' + (c.confidence != null ? c.confidence + "/100" : "") + "</span></li>"; }).join("") + "</ol>";
       supporting = (q.candidates[0] && (q.candidates[0].supporting || []).length) ? '<div class="icu-corr-sub">Supporting</div>' + corrChips(q.candidates[0].supporting, "ok") : "";
       missing = (q.candidates[0] && (q.candidates[0].missing || []).length) ? '<div class="icu-corr-sub">Missing / to review</div>' + corrChips(q.candidates[0].missing, "muted") : "";
     } else {
-      considBlock = '<div class="icu-corr-sub" style="color:var(--muted)">No confident internal match — run a Deep clinical review for a full correlation.</div>';
+      considBlock = '<div class="icu-corr-sub" style="color:var(--muted)">No confident internal match: run a Deep clinical review for a full correlation.</div>';
     }
-    var redflags = ev.crit.length ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Urgent imaging findings</b> — verify & escalate.<div class="icu-img-crit-t">' + ev.crit.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>" : "";
+    var redflags = ev.crit.length ? '<div class="icu-img-crit">' + ico("warn", "⚠️") + ' <b>Urgent imaging findings</b>: verify & escalate.<div class="icu-img-crit-t">' + ev.crit.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>" : "";
     // Evidence assembled now surfaces the structured findings (with negation prefix) + vitals too,
     // so the clinician sees their symptoms are included — not just imaging + labs.
     var fLabels = (ev.findings || []).map(function (f) { return (f.polarity === "absent" ? "No " : f.polarity === "possible" ? "? " : f.temporality === "historical" ? "H/o " : "") + f.label; });
@@ -8630,7 +8630,7 @@
     injectCSS(); ensureModal(); _phiPending = proceed;
     var isPrint = what.indexOf("rint") >= 0;
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("warn", "⚠️") + ' Patient-identifiable data</h3>' +
-      '<p class="icu-doc-sub">This ' + esc(what) + ' includes the patient’s name, bed, hospital, labs and imaging. Send it only through <b>approved, secure</b> channels — never personal messaging or public posts — per your local data-protection policy.</p>' +
+      '<p class="icu-doc-sub">This ' + esc(what) + ' includes the patient’s name, bed, hospital, labs and imaging. Send it only through <b>approved, secure</b> channels, never personal messaging or public posts, per your local data-protection policy.</p>' +
       '<button class="icu-btn" data-icu-act="phiexportgo">' + ico(isPrint ? "copy" : "share", isPrint ? "🖨️" : "📤") + ' ' + (isPrint ? "Print anyway" : "Share anyway") + '</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -8642,20 +8642,20 @@
       try { window.SMD_NATIVE.share({ title: title, text: txt, dialogTitle: title }).catch(function () {}); return true; } catch (e) {}
     }
     try { if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: title, text: txt }).catch(function () {}); return true; } } catch (e) {}
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); if (window.toast) toast("Case summary copied — sharing not supported here"); return true; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); if (window.toast) toast("Case summary copied: sharing not supported here"); return true; } } catch (e) {}
     return false;
   }
-  function doShareCase() { if (!shareText("StewardMD ICU — " + (_raw.patient.name || "ICU patient"), buildSummary())) openSummary(); }
+  function doShareCase() { if (!shareText("StewardMD ICU: " + (_raw.patient.name || "ICU patient"), buildSummary())) openSummary(); }
   function shareCase() { phiExportConfirm("share to another app", doShareCase); }   // KI-H6 consent gate
   // Discharge Creator "Share" must share the DISCHARGE DRAFT (with the clinician's edits), not the general
   // Daily Summary (R1/UX #1: the button used to dispatch "sharecase" and silently share the wrong document).
-  function doShareDischarge() { var name = (_raw.patient && _raw.patient.name) || (ctxLabel() + " patient"); if (!shareText("StewardMD discharge summary — " + name, assembleDischarge())) copyDischarge(); }
+  function doShareDischarge() { var name = (_raw.patient && _raw.patient.name) || (ctxLabel() + " patient"); if (!shareText("StewardMD discharge summary: " + name, assembleDischarge())) copyDischarge(); }
   function shareDischarge() { phiExportConfirm("share discharge summary", doShareDischarge); }   // KI-H6 consent gate
   function sharePatient(id) {
     if (!id || id === _raw.patient._id) { shareCase(); return; }
     var r = loadRoster(), e = null, i; for (i = 0; i < r.length; i++) { if (r[i].id === id) { e = r[i]; break; } }
-    if (e && e.state) { shareText("StewardMD ICU — " + (e.name || "patient"), buildSummary(e.state)); return; }
-    cloudGet(id).then(function (j) { if (j && j.case && j.case.state) shareText("StewardMD ICU — " + (j.case.name || "patient"), buildSummary(j.case.state)); else if (window.toast) toast("Couldn't load that case"); });
+    if (e && e.state) { shareText("StewardMD ICU: " + (e.name || "patient"), buildSummary(e.state)); return; }
+    cloudGet(id).then(function (j) { if (j && j.case && j.case.state) shareText("StewardMD ICU: " + (j.case.name || "patient"), buildSummary(j.case.state)); else if (window.toast) toast("Couldn't load that case"); });
   }
   function openClearConfirm() {
     ensureModal();
@@ -8883,7 +8883,7 @@
     ensureModal();
     var nm = (_raw.patient && _raw.patient.name) || "this patient";
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Discharge or remove patient"><h3>' + ico("trash", "🗑") + ' Discharge / remove ' + phi("name", _raw.patient && _raw.patient.name, esc(nm)) + '?</h3>' +
-      '<p class="icu-doc-sub" style="margin:0 0 14px">Removes this patient from your ICU board and your saved patients on this device (and your cloud copy). This cannot be undone — export or share the case first if you need a record.</p>' +
+      '<p class="icu-doc-sub" style="margin:0 0 14px">Removes this patient from your ICU board and your saved patients on this device (and your cloud copy). This cannot be undone: export or share the case first if you need a record.</p>' +
       '<button class="icu-btn" data-icu-act="dischargeptgo" style="background:var(--danger);background-image:none;box-shadow:none">' + ico("trash", "🗑") + ' Remove patient</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -8907,7 +8907,7 @@
     api.removePatient(gid, pid).then(function () {
       if (window.toast) toast("Patient removed from unit");
       grpTeardownPatient(); _screen = "board"; _paintTop = true; if (ICU.isOpen()) paint();
-    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove — instructing roles only"); if (ICU.isOpen()) paintPassive(); });
+    }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove: instructing roles only"); if (ICU.isOpen()) paintPassive(); });
   }
   function newPatient() {
     ICU.reset();
@@ -9010,7 +9010,7 @@
     ensureModal();
     var A = ' style="justify-content:flex-start;text-align:left"';
     modalEl.innerHTML = '<div class="icu-sheet"><h3>Add / import data</h3>' +
-      '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Enter, speak, or snap this patient’s details, vitals, labs, ABG or ventilator settings — including a photo of a case sheet or EMR screen to autofill name, age, sex, history and more. Nothing is applied until you review it.</p>' +
+      '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Enter, speak, or snap this patient’s details, vitals, labs, ABG or ventilator settings, including a photo of a case sheet or EMR screen to autofill name, age, sex, history and more. Nothing is applied until you review it.</p>' +
       '<div class="icu-grid2">' +
         '<button class="icu-btn" data-icu-act="voice"' + A + '>' + ico("mic", "🎤") + ' Speak <span style="opacity:.8;font-weight:700">· MaiK Scribe</span></button>' +
         '<button class="icu-btn ghost" data-icu-act="snapshot"' + A + '>' + ico("camera", "📷") + ' Snap a photo <span style="opacity:.8;font-weight:700">· patient details, vitals, labs, ABG, vent</span></button>' +
@@ -9090,7 +9090,7 @@
     var eid = encodeURIComponent(id);
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Discharge or remove patient"><h3>' + ico("trash", "🗑") + ' ' + phi("name", p.name, esc(nm)) + '</h3>' +
       '<p class="icu-doc-sub" style="margin:0 0 14px">' + (p.bed ? "Bed " + esc(p.bed) + " · " : "") + 'Write a discharge summary first, or clear this patient from the board. Clearing cannot be undone.</p>' + note +
-      '<button class="icu-btn" data-icu-act="ptswdis:' + eid + '">' + ico("rounds", "📝") + ' Discharge — write summary</button>' +
+      '<button class="icu-btn" data-icu-act="ptswdis:' + eid + '">' + ico("rounds", "📝") + ' Discharge: write summary</button>' +
       (canDel ? '<button class="icu-btn ghost" data-icu-act="ptswrm:' + eid + '" style="margin-top:8px;color:var(--danger);border-color:var(--danger)">' + ico("trash", "🗑") + ' Clear patient from board</button>' : "") +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -9114,7 +9114,7 @@
       if (!(api.canInstruct && api.canInstruct(_grp && _grp.myRole))) { if (window.toast) toast("Only instructing roles can remove a patient"); return; }
       api.removePatient(_grp.id, id).then(function () {
         if (window.toast) toast("Patient removed from unit");
-      }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove — instructing roles only"); if (ICU.isOpen()) paintPassive(); });
+      }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove: instructing roles only"); if (ICU.isOpen()) paintPassive(); });
       if (id === _grpPtId) grpTeardownPatient();
     } else {
       rosterRemove(id);
@@ -9230,10 +9230,10 @@
       case "discharge": openDischarge(); break;
       case "copyhandover": {
         var _sb = buildSBAR(_raw), _p0 = _raw.patient || {};
-        var _htxt = "SHIFT HANDOVER (SBAR) — " + (_p0.name || "ICU patient") + (_p0.bed ? " · Bed " + _p0.bed : "") + "\n\n" +
+        var _htxt = "SHIFT HANDOVER (SBAR): " + (_p0.name || "ICU patient") + (_p0.bed ? " · Bed " + _p0.bed : "") + "\n\n" +
           _sb.map(function (x) { return x.label.toUpperCase() + ":\n" + x.body; }).join("\n\n") +
-          "\n\n— Decision support only; verify against the patient. StewardMD ICU.";
-        grpCopyText(_htxt, "Handover copied — verify before use");
+          "\n\nDecision support only; verify against the patient. StewardMD ICU.";
+        grpCopyText(_htxt, "Handover copied: verify before use");
         break;
       }
       case "setretention": {
@@ -9310,7 +9310,7 @@
       case "imgexpand": { var _ie = decodeURIComponent(arg); _imgOpen[_ie] = !_imgOpen[_ie]; paint(); break; }
       case "imgreview": { var _ir = imgById(decodeURIComponent(arg)); if (_ir) _ir.reviewed = !_ir.reviewed; paint(); break; }
       case "imgsummary": { var _is = imgById(decodeURIComponent(arg)); if (_is) _is.inSummary = !_is.inSummary; paint(); if (window.toast) toast(_is && _is.inSummary ? "Added to Daily Summary" : "Removed from Daily Summary"); break; }
-      case "imgsummaryadd": { var _isa = imgById(decodeURIComponent(arg)); if (_isa) { _isa.inSummary = true; if (window.toast) toast(_isa.assist ? "Added to Daily Summary (incl. AI summary) — open 📋 Daily Summary" : "Added to Daily Summary — open 📋 Daily Summary"); } paint(); break; }
+      case "imgsummaryadd": { var _isa = imgById(decodeURIComponent(arg)); if (_isa) { _isa.inSummary = true; if (window.toast) toast(_isa.assist ? "Added to Daily Summary (incl. AI summary): open 📋 Daily Summary" : "Added to Daily Summary: open 📋 Daily Summary"); } paint(); break; }
       case "corranalyse": _corrAnalysed = true; paint(); break;
       case "corrdeep": openDeepReviewConfirm(); break;
       case "deepgo": closeForm(); runCorrelationDeep(); break;
@@ -9379,7 +9379,7 @@
       case "coach": _coachForce = true; paint(); break;
       case "coachdone": setIcuSeen(); _coachForce = false; paint(); break;
       case "tip": showTip(arg); break;
-      case "voice": if (modalEl) modalEl.classList.remove("on"); if (window.SMD_VOICE && SMD_VOICE.openDialog) SMD_VOICE.openDialog({ target: "icu" }); else alert("Voice intake is loading — try again in a moment."); break;
+      case "voice": if (modalEl) modalEl.classList.remove("on"); if (window.SMD_VOICE && SMD_VOICE.openDialog) SMD_VOICE.openDialog({ target: "icu" }); else alert("Voice intake is loading: try again in a moment."); break;
       case "import": startImport(arg); break;
       case "wardfetch": wardSyncFetch(); break;
       // Many patients into a unit: Ward Sync opens in Select mode (tick patients or a whole group, then Add).
@@ -9629,7 +9629,7 @@
     var freqChips = TX_FREQS.map(function (f) { return txChip("txfreq:" + f, f, d.freq === f, null); }).join("");
     var catChips = TX_CATS.map(function (c) { return txChip("txcat:" + c.k, c.label, d.cat === c.k, c.color); }).join("");
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("syringe", "💊") + ' Add treatment</h3>' +
-      '<div class="icu-fld" style="grid-column:1/-1"><label for="txq">Drug — search the database or type your own</label>' +
+      '<div class="icu-fld" style="grid-column:1/-1"><label for="txq">Drug: search the database or type your own</label>' +
       '<input id="txq" autocomplete="off" placeholder="e.g. Ceftriaxone · Normal Saline · chest physio" value="' + esc(d.name) + '"></div>' +
       '<div id="txsug" style="margin:-4px 0 6px"></div>' +
       '<div class="icu-grid2">' +
@@ -9715,8 +9715,8 @@
       var r; try { r = orig.apply(this, arguments); } catch (e) { r = null; }
       try {
         var dash = JSON.parse(localStorage.getItem("smd_icu_dashboard_v1") || "{}"), arr = (dash && dash.infusions) || [], last = arr[arr.length - 1];
-        if (last && last.key) bridgeInfusionFromCalc(last); else if (window.toast) toast("Couldn’t read the calculator result — add the infusion manually.");
-      } catch (e) { if (window.toast) toast("Couldn’t add to ICU dashboard — retry, or add manually."); }
+        if (last && last.key) bridgeInfusionFromCalc(last); else if (window.toast) toast("Couldn’t read the calculator result: add the infusion manually.");
+      } catch (e) { if (window.toast) toast("Couldn’t add to ICU dashboard: retry, or add manually."); }
       return r;
     };
   }
