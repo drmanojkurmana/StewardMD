@@ -1587,7 +1587,7 @@
     try { if (u) { name = u.displayName || ""; mail = u.email || ""; } } catch (e) {}
     var init = (name || mail || "?").replace(/^\s+/, "").charAt(0).toUpperCase() || "?";
     var title = u ? (name || mail || "Your profile") : "Profile and sign in";
-    var sub = u ? (name && mail ? mail : "StewardMD ID and verification") : "Sign in to keep your profile and plan";
+    var sub = u ? (name && mail ? mail : "StewardMD ID and verification") : "Sign in to keep your plan";
     return '<section class="sv2-group"><div class="sv2-card"><button type="button" class="sv2-profile" data-sbr-act="profile" aria-label="Profile, ID and verification">' +
       '<span class="sv2-avatar' + (u ? "" : " sv2-anon") + '" aria-hidden="true">' + (u ? v2esc(init) : svg("user")) + "</span>" +
       '<span class="sv2-text"><span class="sv2-pname">' + v2esc(title) + '</span><span class="sv2-pmail">' + v2esc(sub) + "</span></span>" + CHEV_R + "</button></div></section>";
@@ -1922,6 +1922,23 @@
     de.style.removeProperty("--sv2-pane-x"); de.style.removeProperty("--sv2-pane-bg"); de.style.removeProperty("--sv2-pane-ink");
     var sc = document.getElementById("hvScrim"); if (sc) sc.classList.remove("sv2-pane-scrim");
   }
+  // Apple look: rows that other modules draw (MaiK backup, WhatsApp, digest) come without a tile, so their text
+  // would sit left of every other row. Give each one a tile, and keep it there when the module redraws the row.
+  var V2XTILE = [[/maik/i, "spark", V2T.indigo], [/whatsapp/i, "chat", V2T.green], [/digest/i, "bell", V2T.red]];
+  function v2tileFill(pg) {
+    var rows = pg.querySelectorAll(".sv2-card>.sbr-tg");
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i]; if (r.querySelector(":scope>.sv2-tile")) continue;
+      var t = r.textContent || "", ic = "sliders", c = V2T.grey;
+      for (var j = 0; j < V2XTILE.length; j++) if (V2XTILE[j][0].test(t)) { ic = V2XTILE[j][1]; c = V2XTILE[j][2]; break; }
+      var span = document.createElement("span"); span.className = "sv2-tile"; span.style.setProperty("--tile", c);
+      span.setAttribute("aria-hidden", "true"); span.innerHTML = svg(ic); r.insertBefore(span, r.firstChild);
+    }
+  }
+  function v2tileWatch(pg) {
+    v2tileFill(pg);
+    try { new MutationObserver(function () { v2tileFill(pg); }).observe(pg, { childList: true, subtree: true }); } catch (e) {}
+  }
   function v2push(ov, id, opener, quiet) {
     var def = V2PAGES[id] && V2PAGES[id](); if (!def) return null;
     var split = v2isSplit(ov);
@@ -1942,6 +1959,7 @@
     ov.insertBefore(dim, cf || null); ov.insertBefore(pg, cf || null);
     v2stack.push(pg); v2onScroll(pg);
     try { if (def.wire) def.wire(pg); } catch (e) {}
+    if (ov.classList.contains("sv2-apple")) v2tileWatch(pg);
     void pg.offsetWidth;
     pg.classList.remove("sv2-enter"); dim.classList.add("on");
     if (split) { v2markSel(ov); return pg; }   // the list stays in view and keeps focus on the row, as on iPadOS

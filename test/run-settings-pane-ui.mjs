@@ -331,6 +331,8 @@ try {
       await click('#sbrSettings .sv2-page:last-child [data-sv2-back]'); await sleep(700);
       await click('#sbrSettings [data-sv2-go="general"]'); await sleep(800);
       ok(await ev(`[...document.querySelectorAll('#sbrSettings .sv2-page')].pop().querySelector('.sv2-hero-t')?.textContent === 'General'`), `${tag}: General opens with its top card`);
+      const bare = await ev(`[...[...document.querySelectorAll('#sbrSettings .sv2-page')].pop().querySelectorAll('.sv2-card>:is(.sv2-row,.sbr-tg)')].filter(r => !r.querySelector(':scope>.sv2-tile')).map(r => r.textContent.trim().slice(0, 30))`);
+      ok(Array.isArray(bare) && !bare.length, `${tag}: every General row has its colour tile (${JSON.stringify(bare)})`);
       await shot(`${tag}-general`);
       await click('#sbrSettings .sv2-page:last-child [data-sv2-back]'); await sleep(700);
       await click('#sbrSettings .sv2-root [data-sbr-act="appearance"]'); await sleep(1900);

@@ -294,9 +294,11 @@ html body #sbrSettings.sv2.sv2-apple .sv2-body{padding-top:0}
 html body #sbrSettings.sv2.sv2-apple .sv2-group{margin:0 0 34px}
 html body #sbrSettings.sv2.sv2-apple .sv2-gh{padding:0 20px 8px;font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--v2-sub)}
 html body #sbrSettings.sv2.sv2-apple .sv2-foot{margin:8px 20px 0;font-size:13px}
-html body #sbrSettings.sv2.sv2-apple .sv2-card{border-radius:26px;box-shadow:none}
+/* !important: refined.css gives every [class$="-card"] 16px corners and a shadow with !important. */
+html body #sbrSettings.sv2.sv2-apple .sv2-card{border-radius:26px!important;box-shadow:none!important}
 html body #sbrSettings.sv2.sv2-apple .sv2-card>*+*::before{left:18px;right:20px;height:.5px}
 html body #sbrSettings.sv2.sv2-apple .sv2-card>.sv2-row+.sv2-row::before{left:63px}
+html body #sbrSettings.sv2.sv2-apple .sv2-card>*+:has(>.sv2-tile)::before{left:63px}
 /* Rows */
 html body #sbrSettings.sv2.sv2-apple .sv2-row,html body #sbrSettings.sv2.sv2-apple .sv2-card .sbr-tg{gap:16px;min-height:56px;padding:10px 20px 10px 18px;font-size:17px}
 html body #sbrSettings.sv2.sv2-apple .sv2-title,html body #sbrSettings.sv2.sv2-apple .sv2-card .sbr-tg-t{font-weight:400;font-size:17px;letter-spacing:-.022em;color:var(--v2-ink)}
@@ -318,7 +320,7 @@ html body #sbrSettings.sv2.sv2-apple .sv2-avatar .sbr-ic,#sbrSettings.sv2 .sv2-a
 html body #sbrSettings.sv2.sv2-apple .sv2-pname{font-weight:600;font-size:20px;letter-spacing:-.02em}
 html body #sbrSettings.sv2.sv2-apple .sv2-pmail{margin-top:3px;font-size:15px;letter-spacing:-.01em}
 /* Clinical safety: same quiet card as Apple's lists; the group label stays red so the risk still shows. */
-html body #sbrSettings.sv2.sv2-apple .sv2-risk .sv2-card{box-shadow:none}
+html body #sbrSettings.sv2.sv2-apple .sv2-risk .sv2-card{box-shadow:none!important}
 /* The top card on each page: big tile, name, one line on what the page holds. */
 html body #sbrSettings.sv2.sv2-apple .sv2-hero .sv2-card{padding:20px 20px 22px}
 html body #sbrSettings.sv2.sv2-apple .sv2-hero-ic{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:14px;background:var(--tile,#8e8e93)}
