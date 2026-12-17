@@ -42,7 +42,7 @@ test("Phase 1 step 1: 5-question route recommender & journal limits for all 5 ty
 
   const rThesis = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "pg_thesis" });
   assert.equal(rThesis.routeKey, "thesis");
-  assert.equal(rThesis.journalProfile.minReferences, 30);
+  assert.equal(rThesis.journalProfile.minReferences, null);
 
   const okLim = phase1.checkJournalLimits({ mainWords: 2200, abstractWords: 280, referencesCount: 14, tablesCount: 2, figuresCount: 2 }, rCohort.journalProfile, { title: "Cohort" });
   assert.equal(okLim.withinLimits, true);
@@ -240,4 +240,85 @@ test("Phase 1 step 3 & 4: SSOT plain-English results without ?/%% placeholders +
   assert.equal(amberGate.light, "AMBER");
   assert.equal(amberGate.submissionBlocked, false);
   assert.ok(amberGate.amber.length >= 2);
+  assert.equal(amberGate.qaSimulatedReadiness, false);
+});
+
+test("v29 Phase 1: computeManuscriptMetrics, abstract sanity floor, sourced profiles, single-signer declarations & dumb-doctor helpers", () => {
+  const sections = [
+    { id: "abstract", heading: "Abstract", text: "Objectives: Evaluate clinical predictors of diabetic retinopathy among adults with type 2 diabetes mellitus attending a tertiary care ophthalmology clinic. Methods: Cross-sectional cohort of 140 consecutive patients with type 2 diabetes undergoing standardised fundus grading and multivariable logistic regression modelling. Results: Retinopathy occurred in 32.1% of patients with diabetes duration and glycated haemoglobin as independent predictors (AUROC 0.89). Conclusion: Longer diabetes duration and poorer glycaemic control strongly stratify retinopathy risk." },
+    { id: "intro", heading: "1. Introduction", text: "Diabetic retinopathy remains a leading cause of preventable blindness worldwide across adult populations with type 2 diabetes." },
+    { id: "methods", heading: "2. Materials and Methods", text: "Adult patients aged 18 to 75 years with type 2 diabetes mellitus were enrolled consecutively at a tertiary hospital." },
+    { id: "results", heading: "3. Results", text: "Of 140 included participants, 45 had diabetic retinopathy on ETDRS grading." },
+    { id: "discussion", heading: "4. Discussion", text: "Our findings align with prior South Asian cohorts demonstrating duration and HbA1c as robust predictors." }
+  ];
+  const metrics = phase1.computeManuscriptMetrics(sections, ["Ref 1", "Ref 2"], [{ caption: "Table 1" }], [{ caption: "Fig 1" }], "Full PDF text words");
+  assert.ok(metrics.abstractWords >= 50);
+  assert.ok(metrics.mainWords > 0 && metrics.mainWords < 200);
+  assert.equal(metrics.referencesCount, 2);
+  assert.equal(metrics.tablesCount, 1);
+  assert.equal(metrics.figuresCount, 1);
+  assert.equal(metrics.tablesAndFiguresCount, 2);
+
+  // Abstract sanity floor < 50 words -> P0 abstract_extraction_suspect
+  const lowAbsLim = phase1.checkJournalLimits({ mainWords: 5000, abstractWords: 2, referencesCount: 30, tablesAndFiguresCount: 4 }, phase1.loadJournalProfile("thesis"));
+  assert.equal(lowAbsLim.withinLimits, false);
+  assert.ok(lowAbsLim.issues.some((i) => i.code === "abstract_extraction_suspect"));
+
+  // Sourced journal profiles have guidelineExcerptSha256 & null invented minimums
+  const prof = phase1.loadJournalProfile("thesis");
+  assert.equal(prof.minMainWords, null);
+  assert.equal(prof.minReferences, null);
+  assert.ok(prof.sourceCircularOrSection && prof.guidelineExcerpt && /^[0-9a-f]{64}$/.test(prof.guidelineExcerptSha256));
+
+  // Per-ambiguity route recommendation with oneTapPickLabel & ambiguityType
+  const amb1 = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cohort" });
+  assert.equal(amb1.needsClarification, true);
+  assert.equal(amb1.ambiguityType, "cross_sectional_vs_cohort");
+  assert.ok(amb1.candidateRoutes.every((r) => r.oneTapPickLabel && r.plainEnglishWhenToPick));
+
+  // One signer per declaration enforced
+  const multiSign = phase1.validateSignedDeclarations({
+    funding: { confirmedByUser: true, signedBy: "Dr. A, Dr. B", signedAt: "2026-12-17T06:40:00Z" },
+    coi: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:41:00Z" },
+    credit: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:42:00Z" },
+    dataAvailability: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:43:00Z" },
+    aiUse: { confirmedByUser: true, signedBy: "Dr. A", signedAt: "2026-12-17T06:44:00Z" }
+  }, { title: "Cohort" }, { signerIdentity: "Dr. A and Dr. B", sessionId: "s1", signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION" });
+  assert.equal(multiSign.ok, false);
+  assert.ok(multiSign.issues.some((i) => i.code === "multiple_signers_in_single_declaration"));
+
+  // Dumb-doctor messy Excel detection (no silent date/value coercion)
+  const messy = phase1.ingestMessySpreadsheet([
+    ["Hospital Diabetes Audit 2026"],
+    ["id", "age", "sex", "sbp", "visit_date", "dose", "dose", ""],
+    ["P001", "54", "M", "138", "04/05/2026", "120 mg", "120 mg", ""],
+    ["P002", "61", "F", "142", "05/23/2026", "80 mg", "80 mg", ""],
+    ["P003", "54", "M", "136", "23/05/2026", "120 mg", "120 mg", ""],
+    ["P004", "54", "M", "138", "04/05/2026", "120 mg", "120 mg", ""]
+  ].map((r) => r.join(",")).join("\n"));
+  assert.equal(messy.ok, false);
+  assert.ok(messy.issues.some((i) => i.code === "messy_excel_detected"));
+  assert.ok(messy.issues.some((i) => i.code === "ambiguous_date_format"));
+  assert.ok(messy.issues.some((i) => i.code === "duplicate_patient_different_id"));
+
+  // Typo'd email & ORCID checksum
+  const badContact = phase1.validateEmailAndOrcid("dr.ravi@gmial.con", "0000-0002-1825-0098");
+  assert.equal(badContact.ok, false);
+  assert.ok(badContact.issues.some((i) => i.code === "typo_email_or_orcid"));
+  assert.equal(phase1.isValidOrcidChecksum("0000-0002-1825-0097"), true);
+
+  // Photo JPG instead of PDF
+  const jpgUpload = phase1.checkEthicsUploadFormat({ fileName: "IMG_20261217_iec.jpg", isRawImage: true });
+  assert.equal(jpgUpload.ok, false);
+  assert.ok(jpgUpload.issues.some((i) => i.code === "photo_upload_instead_of_pdf"));
+
+  // Interrupted session resume + skipped step detection
+  const resume = phase1.buildSessionResumeState({
+    studyType: "cohort",
+    completedSteps: ["step1_route_and_journal", "step2_authors_ethics_consent"],
+    attemptedStep: "step5_readiness_and_export"
+  });
+  assert.equal(resume.ok, false);
+  assert.equal(resume.resumeTargetStep, "step3_dataset_upload_and_stats");
+  assert.ok(resume.issues.some((i) => i.code === "skipped_required_step"));
 });

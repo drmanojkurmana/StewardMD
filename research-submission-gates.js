@@ -1430,6 +1430,27 @@
         message: "Exported submission folder is incomplete or inconsistent with intake/cover claims: " + missingOrBad.join("; ") + "."
       });
     }
+    var enforceOrphans = !!o.enforceNoOrphans || !!o.studyPrefix;
+    if (enforceOrphans && allDeclared.length) {
+      var prefixRe = o.studyPrefix ? new RegExp("^" + String(o.studyPrefix).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:\\.|-|_)") : null;
+      var orphans = [];
+      for (var pKey in presentMap) {
+        if (!Object.prototype.hasOwnProperty.call(presentMap, pKey)) continue;
+        if (prefixRe && !prefixRe.test(pKey)) continue;
+        if (o.studyPrefix === "case" && /^case-control(?:\.|-|_)/.test(pKey)) continue;
+        if (!subSet[pKey]) {
+          orphans.push(pKey);
+        }
+      }
+      if (orphans.length) {
+        issues.push({
+          severity: "P0",
+          code: "orphan_file_in_package_folder",
+          orphanFiles: orphans,
+          message: "Package folder contains unaccounted/orphan file(s) not listed in editorSubmissionFiles or internalQaAndProvenanceFiles: " + orphans.join(", ") + "."
+        });
+      }
+    }
     return issues;
   }
 
@@ -3128,13 +3149,100 @@
         tpl: "Clean Editor Submission File Manifest (Zero Internal QA JSON)",
         ex: "Keep sr-phase1-guided-completion.json, *-guided-flow.json, and *-intake-provenance.json in internalQaAndProvenanceFiles only."
       },
-      ambiguous_study_route: {
-        what: "Your intake answers conflict or leave key design elements undefined (" + String(it.message || "ambiguous design choice") + ").",
-        why: "Silent misrouting (for example putting a 1-patient case into a Thesis template or a single-visit survey into Cohort person-years) leads to wrong statistics and desk rejection.",
-        next: "Read the candidate designs shown below, pick the one matching your actual collected data, or define your PICO question first before creating the project.",
-        help: "Open ResearchMD -> 5-Question Route Wizard -> Select Clarified Study Design.",
-        tpl: "Plain-English Study Design Clarification Card",
-        ex: "Choose between Longitudinal Cohort (follow-up over months/years) vs Cross-Sectional (single-visit survey) before proceeding."
+      ambiguous_study_route: (function () {
+        var amb = String(it.ambiguityType || "");
+        var exTxt = "Choose between Longitudinal Cohort (follow-up over months/years) vs Cross-Sectional (single-visit survey) before proceeding.";
+        var nextTxt = "Read the candidate designs shown below, tap the one matching your actual collected data, and confirm before creating the project.";
+        if (amb === "thesis_vs_single_case") {
+          exTxt = "Choose Case Report (1-3 clinical patients, CARE checklist) vs PG Thesis Dissertation (full university protocol, ethics approval, masterchart, and multi-chapter format).";
+          nextTxt = "Pick Case Report if you only have 1-3 patients, or PG Thesis if you have a full cohort/cross-sectional thesis sample with ethics approval.";
+        } else if (amb === "sr_without_pico") {
+          exTxt = "Enter Population (e.g. adults with T2DM), Intervention (e.g. SGLT2 inhibitor), Comparator (placebo), and Outcome (renal progression) before starting a Systematic Review.";
+          nextTxt = "Fill your 4 PICO elements in the Step 1 wizard (or pick an observational study if you are analyzing your own hospital patients).";
+        } else if (amb === "cross_sectional_vs_cohort") {
+          exTxt = "Choose Longitudinal Cohort (patients followed over time for incident outcomes) vs Cross-Sectional Study (all measurements taken at a single timepoint).";
+          nextTxt = "Select Longitudinal Cohort if you recorded follow-up duration/dates, or Cross-Sectional if every patient was assessed once.";
+        }
+        return {
+          what: "Your intake answers conflict or leave key design elements undefined (" + String(it.message || "ambiguous design choice") + ").",
+          why: "Silent misrouting (for example putting a 1-patient case into a Thesis template or a single-visit survey into Cohort person-years) leads to wrong statistics and desk rejection.",
+          next: nextTxt,
+          help: "Open ResearchMD -> 5-Question Route Wizard -> Select Clarified Study Design.",
+          tpl: "Plain-English Study Design Clarification Card",
+          ex: exTxt
+        };
+      })(),
+      abstract_extraction_suspect: {
+        what: "The extracted Abstract word count (" + String(it.abstractWords != null ? it.abstractWords : "?") + " words) is below the 50-word sanity floor.",
+        why: "A Table of Contents heading or blank placeholder was matched instead of the real Abstract section, making journal word-limit checks unreliable.",
+        next: "Open ResearchMD -> Manuscript -> Abstract and ensure your full structured Abstract (>= 50 words) is populated before running journal-limit checks.",
+        help: "Open ResearchMD -> Manuscript -> Abstract -> Verify Word Count.",
+        tpl: "Structured Abstract Checklist (Background, Methods, Results, Conclusion)",
+        ex: "Objectives: ... Methods: ... Results: ... Conclusion: ... (typically 150-350 words)."
+      },
+      multiple_signers_in_single_declaration: {
+        what: "A single author declaration row lists multiple signers together (" + String(it.message || "comma or 'and' separated names") + ").",
+        why: "Journals and ethics boards require an individual signed attestation per author (ICMJE/COI), never one shared signature line.",
+        next: "Open ResearchMD -> Declarations -> Split into one declaration record per author so each co-author signs individually.",
+        help: "Open ResearchMD -> Submission Readiness -> Author Declarations -> Add Individual Signer.",
+        tpl: "Individual Author Declaration Template (1 signer per entry)",
+        ex: "Signer 1: Dr. Priya Nair (2026-12-17T06:40:00Z); Signer 2: Dr. Arjun Menon (2026-12-17T06:42:00Z)."
+      },
+      orphan_file_in_package_folder: {
+        what: "The exported package folder contains unaccounted/orphan file(s) not listed in editorSubmissionFiles or internalQaAndProvenanceFiles.",
+        why: "Unclassified files can accidentally leak internal QA/provenance logs to a journal editor or leave required submission artefacts untracked.",
+        next: "Classify every file in the package manifest under editorSubmissionFiles (for the journal) or internalQaAndProvenanceFiles (internal audit/reproducibility).",
+        help: "Open ResearchMD -> Export Package -> Manifest Audit -> Classify Unlisted Files.",
+        tpl: "Package File Manifest (Editor Submission vs Internal QA/Provenance)",
+        ex: "editorSubmissionFiles: [case.pdf, case-cover-letter.pdf, ...]; internalQaAndProvenanceFiles: [case-intake-provenance.json, case-messy-inputs-report.json]."
+      },
+      messy_excel_detected: {
+        what: "Your uploaded spreadsheet has formatting issues (title/merged banner rows, blank or duplicate column headers, or text units like '120 mg' inside numeric cells).",
+        why: "Statistical software and ResearchMD cannot compute means, ORs, or p-values until each column has one clean header and pure numbers without hidden unit text.",
+        next: "Review the highlighted cleanup preview, tap 'Apply Safe Column Cleanup' (keeps a backup of your raw sheet), or fix the header row in Excel and re-upload.",
+        help: "Open ResearchMD -> Dataset Upload -> Messy Excel Auto-Preview -> Confirm Header Row.",
+        tpl: "Clean Masterchart Column Rule (Row 1 = unique headers, numeric cells = numbers only)",
+        ex: "Rename duplicate 'BP' columns to 'sbp_mmhg' and 'dbp_mmhg'; strip 'mg' from '120 mg' -> numeric 120."
+      },
+      ambiguous_date_format: {
+        what: "Your dataset mixes DD/MM/YYYY and MM/DD/YYYY dates (e.g. 04/05/2026 vs 23/05/2026) and ResearchMD will not guess which convention you used.",
+        why: "Silently guessing DD/MM vs MM/DD swaps days and months on dates like 04/05/2026, corrupting follow-up person-years and timelines.",
+        next: "Select your clinic's date format (DD/MM/YYYY India/UK vs MM/DD/YYYY US) in the Date Format prompt so every date converts unambiguously to ISO YYYY-MM-DD.",
+        help: "Open ResearchMD -> Dataset Upload -> Date Format Confirmation -> Pick DD/MM/YYYY or MM/DD/YYYY.",
+        tpl: "Unambiguous Date Standard: ISO YYYY-MM-DD (e.g. 2026-05-04)",
+        ex: "Confirm whether '04/05/2026' means 4 May 2026 (DD/MM/YYYY) or 5 April 2026 (MM/DD/YYYY)."
+      },
+      duplicate_patient_different_id: {
+        what: "Possible duplicate patient found: identical age, sex, and visit/admission date under two different patient IDs.",
+        why: "Counting the same patient twice under two hospital IDs inflates sample size and invalidates regression and p-values.",
+        next: "Inspect the side-by-side duplicate pair and either merge/remove the duplicate row or mark them as distinct twins/patients.",
+        help: "Open ResearchMD -> Dataset Quality Check -> Possible Duplicate Patient Review.",
+        tpl: "Duplicate Patient Resolution Card (Keep Both vs Merge/Remove)",
+        ex: "Row 14 (ID: P014, Age 58, M, 2026-04-12) matches Row 29 (ID: P029, Age 58, M, 2026-04-12)."
+      },
+      typo_email_or_orcid: {
+        what: "An author email address or 16-digit ORCID check-digit failed validation (" + String(it.message || "format or checksum mismatch") + ").",
+        why: "Journal portals send verification links to the corresponding email and validate ORCID ISO 7064 Mod 11-2 checksums automatically; typos bounce decisions.",
+        next: "Check for missing '@' / domain typos (e.g. '.con' instead of '.com') or re-copy your 16-digit ORCID from orcid.org/my-orcid.",
+        help: "Open ResearchMD -> Author Intake -> Fix Email or ORCID.",
+        tpl: "Valid Email & ORCID Format: name@institution.edu | 0000-0002-1825-0097",
+        ex: "Use 'dr.name@hospital.edu' (not 'dr.name@gmial.con') and verify the final ORCID check digit."
+      },
+      photo_upload_instead_of_pdf: {
+        what: "A camera photo / image file (JPG/PNG/HEIC) was uploaded where a signed multi-line PDF document is required.",
+        why: "Image photos cannot be text-verified for IEC approval numbers or patient consent wording, and many journals reject raw phone photos of forms.",
+        next: "Tap 'Convert Photo to Searchable PDF' inside ResearchMD or scan/save your signed ethics/consent letter as a PDF before uploading.",
+        help: "Open ResearchMD -> Ethics & Consent -> Upload Signed PDF (or Convert Phone Photo).",
+        tpl: "Accepted Document Format: Text-readable PDF (>= 1 page, clear IEC/consent text)",
+        ex: "Save 'IMG_20261217_ethics.jpg' as a PDF scan with visible IEC number and signature."
+      },
+      skipped_required_step: {
+        what: "You jumped ahead to Export/Manuscript before completing required earlier step(s) (" + String(it.message || "earlier step incomplete") + ").",
+        why: "Exporting before completing Author Intake, Ethics/Consent, or Dataset Validation produces incomplete files that journals desk-reject.",
+        next: "Tap 'Jump to Next Unfinished Step' to resume exactly where you left off with all your saved answers intact.",
+        help: "Open ResearchMD -> Session Resume Banner -> Continue Next Unfinished Step.",
+        tpl: "Guided Step Order: 1 Route -> 2 Intake -> 3 Ethics -> 4 Dataset -> 5 Results -> 6 Manuscript -> 7 Export",
+        ex: "All completed fields are saved on device; tap Step 3 (Ethics) to finish in under 2 minutes."
       }
     };
 
@@ -3151,6 +3259,12 @@
       if (spec.video) {
         g.walkthroughVideo = spec.video;
         delete g.walkthroughVideoNote;
+      }
+      if (Array.isArray(it.candidateRoutes) && it.candidateRoutes.length) {
+        g.candidateRoutes = it.candidateRoutes;
+      }
+      if (it.ambiguityType) {
+        g.ambiguityType = it.ambiguityType;
       }
     }
 
