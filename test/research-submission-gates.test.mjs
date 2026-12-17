@@ -1152,3 +1152,69 @@ test("v24 gates: checkRedPreviewBanner, checkScreeningScopeConsistency, and guid
     assert.ok(g.plainEnglishWhat && g.exactNextStep);
   }
 });
+
+test("v25 gates: checkScreeningCsvEventBinding, checkGreenCrossArtefactConsistency, and guided recovery entries", () => {
+  const execAt = "2026-12-17T06:57:00Z";
+  const t1 = "2026-12-17T07:05:11Z";
+  const t2 = "2026-12-17T07:05:38Z";
+  const t3 = "2026-12-17T07:06:01Z";
+  const t4 = "2026-12-17T07:06:34Z";
+  const t5 = "2026-12-17T07:07:12Z";
+  const provGood = {
+    isFixtureScreening: false,
+    authenticatedSessionId: "qa_sim_sess_01",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
+    reviewers: [
+      { id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", name: "Dr. Ananya Subramanian", role: "Authenticated Single Clinician Reviewer" },
+      { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated TA Pre-Filter", role: "Automated Pre-Filter" }
+    ],
+    bulkRecordTimestampsOmittedReason: "Automated TA exclusions carry blank human timestamps by design under PRISMA 2020 Item 8.",
+    clinicianWizardEvents: [
+      { record_id: "R1", action: "clinician_wizard_included", timestamp: t1 },
+      { record_id: "R2", action: "clinician_wizard_fulltext_excluded", timestamp: t2 },
+      { record_id: "R3", action: "clinician_wizard_fulltext_excluded", timestamp: t3 },
+      { record_id: "R4", action: "clinician_wizard_fulltext_excluded", timestamp: t4 },
+      { record_id: "R5", action: "clinician_wizard_fulltext_excluded", timestamp: t5 }
+    ]
+  };
+  const csvBound = [
+    { record_id: "R1", consensus_stage: "included", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t1, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R2", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t2, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t3, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R4", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t4, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R5", consensus_stage: "fulltext_excluded", reviewer1_id: "R1:Single_Reviewer_Dr_Ananya_Subramanian", reviewer1_timestamp: t5, reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" },
+    { record_id: "R6", consensus_stage: "excluded_title_abstract", reviewer1_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer1_timestamp: "", reviewer2_id: "R2:Automated_TA_Prefilter_RuleEngine", reviewer2_timestamp: "", adjudicator_id: "" }
+  ];
+  assert.equal(gates.checkScreeningCsvEventBinding(csvBound, provGood, execAt).length, 0);
+
+  const csvUnbound = csvBound.map((r) => Object.assign({}, r, { reviewer1_id: "R1:Single_Reviewer_Pending_Dr_Ananya", reviewer1_timestamp: "", adjudicator_id: "Adj:Dr_Ananya_Subramanian" }));
+  assert.ok(gates.checkScreeningCsvEventBinding(csvUnbound, provGood, execAt).some((e) => e.code === "screening_csv_event_binding_mismatch"));
+
+  const goodPages = ["Page 1 Abstract", "Page 2 Methods section"];
+  const goodIntake = { checklistVerification: { items: [{ item: "Item 5", page: 2, status: "Present", anchor: "Methods" }] } };
+  assert.equal(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Title/abstract filtering was automated-only by design under PRISMA 2020 Item 8.",
+    screeningProvenance: provGood,
+    intakeProvenance: goodIntake,
+    pdfPages: goodPages,
+    isGreen: true
+  }).length, 0);
+
+  assert.ok(gates.checkGreenCrossArtefactConsistency({
+    manuscriptText: "Automated-only by design with blank reviewer timestamps.",
+    screeningProvenance: Object.assign({}, provGood, {
+      reviewers: [{ id: "R1:Pending", role: "Record-by-Record Confirmation Pending" }],
+      bulkRecordTimestampsOmittedReason: "submission remains RED until confirmed"
+    }),
+    intakeProvenance: { checklistVerification: { items: [{ item: "Item 5", page: 3, status: "Present", anchor: "Methods" }] } },
+    pdfPages: goodPages,
+    isGreen: true
+  }).some((e) => e.code === "green_cross_artefact_mismatch"));
+
+  for (const codeName of ["screening_csv_event_binding_mismatch", "green_cross_artefact_mismatch"]) {
+    const g = gates.buildGuidedRecovery({ code: codeName, message: codeName }, { studyType: "sr", title: "BCG SR" });
+    assert.equal(g.walkthroughVideo, null);
+    assert.ok(g.plainEnglishWhat && g.exactNextStep);
+  }
+});

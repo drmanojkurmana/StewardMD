@@ -490,8 +490,21 @@
           issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
         }
         if (o.requirePrismaRecordDerivation || !!(o.screeningProvenance || man.screeningProvenance || (Array.isArray(o.screeningRecords || man.screeningRecords) && (o.screeningRecords || man.screeningRecords).length > 0))) {
-          issues = issues.concat(checkScreeningProvenanceIntegrity(o.screeningRecords || man.screeningRecords, o.screeningProvenance || man.screeningProvenance || null, fullText, o.executedAt || man.executedAt || ""));
-          issues = issues.concat(checkScreeningScopeConsistency(fullText, o.screeningProvenance || man.screeningProvenance || null, null));
+          var scrRecsArg = o.screeningRecords || man.screeningRecords;
+          var scrProvArg = o.screeningProvenance || man.screeningProvenance || null;
+          var execAtArg = o.executedAt || man.executedAt || "";
+          issues = issues.concat(checkScreeningProvenanceIntegrity(scrRecsArg, scrProvArg, fullText, execAtArg));
+          issues = issues.concat(checkScreeningScopeConsistency(fullText, scrProvArg, null));
+          issues = issues.concat(checkScreeningCsvEventBinding(scrRecsArg, scrProvArg, execAtArg));
+          if (o.intakeProvenance || o.pdfPages) {
+            issues = issues.concat(checkGreenCrossArtefactConsistency({
+              manuscriptText: fullText,
+              screeningProvenance: scrProvArg,
+              intakeProvenance: o.intakeProvenance || null,
+              pdfPages: o.pdfPages || null,
+              isGreen: o.checkGreenCrossArtefacts === true
+            }));
+          }
         }
         if (o.redBannerCheckPdfText !== undefined) {
           issues = issues.concat(checkRedPreviewBanner(o.redBannerCheckPdfText, o.redBannerExpectBlocked !== false, o.redBannerDocType || "manuscript"));
@@ -1140,6 +1153,109 @@
           break;
         }
       }
+    }
+    return issues;
+  }
+
+  function checkScreeningCsvEventBinding(screeningRecords, screeningProvenance, executedAt) {
+    var issues = [];
+    var scr = Array.isArray(screeningRecords) ? screeningRecords : [];
+    var prov = (screeningProvenance && typeof screeningProvenance === "object") ? screeningProvenance : null;
+    if (!prov || !scr.length) return issues;
+    var derived = deriveScreeningProvenance(scr, prov, executedAt);
+    if (derived.derivedMode !== "verified_human_wizard_events") return issues;
+
+    var wizEvents = Array.isArray(prov.clinicianWizardEvents) ? prov.clinicianWizardEvents : [];
+    var evById = {};
+    for (var ei = 0; ei < wizEvents.length; ei++) {
+      var ev = wizEvents[ei];
+      if (ev && ev.record_id) evById[String(ev.record_id)] = ev;
+    }
+
+    var missingEventRows = [];
+    var stalePendingIds = [];
+    var badAutoRows = [];
+    for (var si = 0; si < scr.length; si++) {
+      var r = scr[si] || {};
+      var rid = String(r.record_id || "");
+      var stg = String(r.consensus_stage || "").toLowerCase();
+      var isDisagree = String(r.disagreement || "").toLowerCase() === "yes";
+      var isEventRow = stg === "included" || stg === "fulltext_excluded" || stg === "excluded_fulltext" || isDisagree;
+      var r1Id = String(r.reviewer1_id || "");
+      var r1Ts = String(r.reviewer1_timestamp || "").trim();
+      var r2Ts = String(r.reviewer2_timestamp || "").trim();
+      var adjId = String(r.adjudicator_id || "").trim();
+
+      if (isEventRow) {
+        var matchedEv = evById[rid];
+        if (!matchedEv || !r1Ts || (matchedEv.timestamp && r1Ts !== String(matchedEv.timestamp).trim()) || !adjId || /Pending/i.test(r1Id) || /Pending/i.test(adjId)) {
+          missingEventRows.push(rid || ("row_" + si));
+        }
+        if (/Pending/i.test(r1Id) || /Pending/i.test(adjId)) {
+          stalePendingIds.push(rid || ("row_" + si));
+        }
+      } else {
+        if (r1Ts || r2Ts || adjId || /Pending/i.test(r1Id) || !/automated|prefilter|rule/i.test(r1Id)) {
+          badAutoRows.push(rid || ("row_" + si));
+        }
+      }
+    }
+
+    if (missingEventRows.length || stalePendingIds.length || badAutoRows.length) {
+      issues.push({
+        severity: "P0",
+        code: "screening_csv_event_binding_mismatch",
+        missingEventRows: missingEventRows.slice(0, 10),
+        stalePendingIds: stalePendingIds.slice(0, 10),
+        badAutoRows: badAutoRows.slice(0, 10),
+        message: "Screening CSV log does not match GREEN provenance events (unbound/mismatched event rows=" + missingEventRows.length + ", stale 'Pending' IDs=" + stalePendingIds.length + ", mislabelled automated TA rows=" + badAutoRows.length + "); re-export the screening log from Step 3."
+      });
+    }
+    return issues;
+  }
+
+  function checkGreenCrossArtefactConsistency(opts) {
+    var issues = [];
+    var o = opts && typeof opts === "object" ? opts : {};
+    if (!o.isGreen) return issues;
+    var txt = String(o.manuscriptText || "");
+    var sProv = (o.screeningProvenance && typeof o.screeningProvenance === "object") ? o.screeningProvenance : null;
+    var iProv = (o.intakeProvenance && typeof o.intakeProvenance === "object") ? o.intakeProvenance : null;
+    var problems = [];
+
+    if (txt) {
+      var badTxtRx = /\bblank\s+reviewer\s+timestamps\b|\bpending\s+real\s+clinician\b|\bautomated\s+triage\s+fixture\b|\bsubmission\s+remains\s+RED\b/i;
+      var mTxt = txt.match(badTxtRx);
+      if (mTxt) {
+        problems.push("manuscript retains stale fixture/RED phrasing ('" + mTxt[0] + "')");
+      }
+    }
+    if (sProv) {
+      var revs = Array.isArray(sProv.reviewers) ? sProv.reviewers : [];
+      for (var ri = 0; ri < revs.length; ri++) {
+        var rv = revs[ri] || {};
+        if (/Pending/i.test(String(rv.id || "")) || /Pending/i.test(String(rv.role || ""))) {
+          problems.push("screening provenance reviewers[" + ri + "] still contains 'Pending' (" + String(rv.role || rv.id || "") + ")");
+        }
+      }
+      var omitReason = String(sProv.bulkRecordTimestampsOmittedReason || "");
+      if (/submission\s+remains\s+RED|stays\s+RED|until\s+an\s+authenticated\s+clinician\s+confirms/i.test(omitReason)) {
+        problems.push("screening provenance bulkRecordTimestampsOmittedReason retains RED/pending copy");
+      }
+    }
+    if (iProv && iProv.checklistVerification && Array.isArray(iProv.checklistVerification.items) && Array.isArray(o.pdfPages) && o.pdfPages.length) {
+      var pgErrs = checkChecklistPageRefs(iProv.checklistVerification.items, o.pdfPages);
+      if (pgErrs.length) {
+        problems.push("intake checklistVerification page refs mismatch rendered GREEN PDF (" + pgErrs[0].item + " cites p." + pgErrs[0].citedPage + ")");
+      }
+    }
+    if (problems.length) {
+      issues.push({
+        severity: "P0",
+        code: "green_cross_artefact_mismatch",
+        problems: problems,
+        message: "GREEN cross-artefact mismatch: " + problems.join("; ") + "."
+      });
     }
     return issues;
   }
@@ -2672,6 +2788,20 @@
         help: "Open ResearchMD -> Step 3 Screening Scope -> Reconcile Automated TA Policy & 21-Record Clinician Queue.",
         tpl: "PRISMA 2020 Item 8 Automated-Only TA Filter + 21-Record Clinician Queue Disclosure",
         ex: "Title/abstract filtering (359 exclusions) was automated-only by design under PRISMA 2020 Item 8; individual clinician confirmation covered all 21 flagged full-text and borderline-discrepancy records."
+      },
+      screening_csv_event_binding_mismatch: {
+        what: "Exported screening decisions CSV rows do not bind the authenticated clinician wizard event timestamps, reviewer ID, or scoped adjudicator IDs.",
+        why: "Submitting a screening supplement with blank timestamps on confirmed rows, 'Pending' reviewer IDs, or adjudicator tags on automated TA rows contradicts the manuscript.",
+        next: "Re-export the screening log from Step 3 Screening Wizard so the 21 confirmed full-text/conflict rows carry exact event timestamps and authenticated reviewer/adjudicator IDs while the 359 automated TA rows list the automated pre-filter with blank human timestamps.",
+        help: "Open ResearchMD -> Step 3 Screening Wizard -> Re-export Event-Bound Screening CSV Log.",
+        tpl: "PRISMA 2020 Event-Bound Screening Decision Log Template",
+        ex: "All 21 full-text and borderline discrepancy rows record individual clinician ISO-8601 timestamps and adjudicator ID; the 359 automated TA rows retain blank human timestamps and pre-filter attribution."
+      },
+      green_cross_artefact_mismatch: {
+        what: "A GREEN submission package retains stale fixture/RED/Pending phrasing or outdated page numbers across manuscript, provenance, or checklist verification (" + (Array.isArray(it.problems) ? it.problems.join("; ") : String(it.message || "artefact mismatch")) + ").",
+        why: "Cross-artefact contradictions between the rendered PDF, provenance metadata, and checklist page anchors trigger editorial rejection.",
+        next: "Re-render the GREEN submission package from post-screening state so manuscript text, provenance reviewers/descriptions, and checklist page anchors all derive cleanly from the final rendered PDF.",
+        help: "Open ResearchMD -> Readiness Gates -> Re-derive GREEN Submission Package & Page Anchors."
       }
     };
 
@@ -2861,6 +2991,8 @@
     checkScreeningProvenanceIntegrity: checkScreeningProvenanceIntegrity,
     checkRedPreviewBanner: checkRedPreviewBanner,
     checkScreeningScopeConsistency: checkScreeningScopeConsistency,
+    checkScreeningCsvEventBinding: checkScreeningCsvEventBinding,
+    checkGreenCrossArtefactConsistency: checkGreenCrossArtefactConsistency,
     checkSentinelLockEvidence: checkSentinelLockEvidence,
     checkChecklistPageRefs: checkChecklistPageRefs,
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,
