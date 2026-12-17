@@ -1446,7 +1446,9 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
     gates.buildGuidedRecovery({ code: "unbound_flow_counts", detail: "154 screened without intake" }, { title: "Cross-Sectional DR Study" }),
     gates.buildGuidedRecovery({ code: "guideline_excerpt_hash_mismatch", expectedSha: "aaaa", actualSha: "bbbb" }, { title: "Cross-Sectional DR Study" }),
     gates.buildGuidedRecovery({ code: "generated_guideline_stub_rejected", fileName: "pilot_1_rguhs_circular.pdf", sourceUrl: "https://www.rguhs.ac.in/" }, { title: "Thesis Study" }),
-    gates.buildGuidedRecovery({ code: "pilot_package_mismatch", detail: "AMBER != RED" }, { title: "Thesis Study" })
+    gates.buildGuidedRecovery({ code: "pilot_package_mismatch", detail: "AMBER != RED" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "pilot_identity_mismatch", detail: "Dr. Sneha != Dr. Siddharth" }, { title: "Thesis Study" }),
+    gates.buildGuidedRecovery({ code: "cover_status_mismatch_when_blocked", detail: "Ready for Journal Submission" }, { title: "Thesis Study" })
   ];
   assert.equal(gates.checkGuidanceQuality(v36Cards).length, 0);
 
@@ -1457,4 +1459,17 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   );
   assert.equal(badPilotPkg.length, 3);
   assert.ok(badPilotPkg.every((i) => i.code === "pilot_package_mismatch" && i.guidance));
+
+  // v39: checkPilotIdentityBinding & checkCoverStatusWhenBlocked
+  const badIdent = gates.checkPilotIdentityBinding(
+    { routeKey: "thesis", transcript: [{ enteredValues: { authors: "Dr. Sneha Kulkarni", iecNumber: "IEC/BMCRI/2026/118" } }] },
+    { fields: [{ field: "authors", value: "DR. SIDDHARTH HEGDE" }, { field: "iecNumber", value: "IEC/BMCRI/2023/112" }] },
+    "Title Page\nDR. SIDDHARTH HEGDE\nIEC/BMCRI/2023/112"
+  );
+  assert.equal(badIdent.length, 3);
+  assert.ok(badIdent.every((i) => i.code === "pilot_identity_mismatch" && i.guidance));
+  const badCover = gates.checkCoverStatusWhenBlocked("Dear Editor\nStatus: Ready for Journal Submission", true);
+  assert.equal(badCover.length, 2);
+  assert.ok(badCover.every((i) => i.code === "cover_status_mismatch_when_blocked" && i.guidance));
+  assert.equal(gates.checkCoverStatusWhenBlocked("PREVIEW - SUBMISSION BLOCKED\nStatus: PREVIEW - SUBMISSION BLOCKED", true).length, 0);
 });

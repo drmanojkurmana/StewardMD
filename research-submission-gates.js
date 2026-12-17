@@ -3344,6 +3344,22 @@
         help: "Open ResearchMD -> Pilot Persona Runner -> Re-derive Outcome from Bound Package.",
         tpl: "Single Source of Truth: persona.derivedOutcome === boundPackage.readiness / submissionBlocked",
         ex: "When boundPackage.readiness === 'RED' (QA_SIMULATED), persona derivedOutcome must also be RED / submissionBlocked=true."
+      },
+      pilot_identity_mismatch: {
+        what: "The doctor's entered identity/IEC (" + String(it.detail || it.message || "author or IEC mismatch") + ") does not match the bound package manuscript or intake provenance.",
+        why: "Exporting a manuscript bearing another person's name or IEC number instead of what the doctor typed is an authorship integrity failure.",
+        next: "Tap 'Sync Package to Entered Identity' so the manuscript title page, declarations, cover letter, and intake provenance use the exact authors and IEC entered by the doctor.",
+        help: "Open ResearchMD -> Author & Ethics Intake -> Re-bind Manuscript & Cover Letter.",
+        tpl: "Identity Single Source: enteredAuthors === intakeProvenance.authors === manuscript.authors",
+        ex: "Entered 'DR. SIDDHARTH HEGDE' and 'IEC/BMCRI/2023/112' must appear identically in intake-provenance.json and thesis.pdf."
+      },
+      cover_status_mismatch_when_blocked: {
+        what: "A blocked package cover letter still says 'Ready for Journal Submission' instead of 'PREVIEW - SUBMISSION BLOCKED'.",
+        why: "Sending a blocked draft with a cover letter claiming it is ready for submission misleads both the doctor and journal editors.",
+        next: "Derive the cover letter Status line and page-1 banner directly from readiness.submissionBlocked so blocked exports always display PREVIEW - SUBMISSION BLOCKED.",
+        help: "Open ResearchMD -> Export Package -> Refresh Cover Letter & Banner Status.",
+        tpl: "Cover Status Binding: submissionBlocked ? 'PREVIEW - SUBMISSION BLOCKED' : 'Ready for Submission'",
+        ex: "When submissionBlocked is true, cover letter prints 'Status: PREVIEW - SUBMISSION BLOCKED' on page 1."
       }
     };
 
@@ -3731,6 +3747,90 @@
     return issues;
   }
 
+  function checkPilotIdentityBinding(personaObj, boundIntakeProv, boundManuscriptTxt, context) {
+    var p = personaObj || {};
+    var prov = boundIntakeProv || {};
+    var msTxt = String(boundManuscriptTxt || "");
+    var issues = [];
+    var fields = Array.isArray(prov.fields) ? prov.fields : [];
+    var provAuthors = "";
+    var provIec = "";
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i] || {};
+      if (f.field === "authors" && f.value) provAuthors = String(f.value);
+      if ((f.field === "iecNumber" || f.field === "iecApprovalNumber" || f.field === "iec") && f.value) provIec = String(f.value);
+    }
+    var transcript = Array.isArray(p.transcript) ? p.transcript : [];
+    var enteredAuthors = "";
+    var enteredIec = "";
+    for (var j = 0; j < transcript.length; j++) {
+      var ev = (transcript[j] && transcript[j].enteredValues) || {};
+      if (ev.authors) enteredAuthors = String(ev.authors);
+      if (ev.iecNumber) enteredIec = String(ev.iecNumber);
+    }
+    function normId(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+    if (enteredAuthors) {
+      var leadAuth = enteredAuthors.split(",")[0].trim();
+      if (provAuthors && normId(provAuthors).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in intake provenance '" + provAuthors + "'",
+          message: "Pilot entered author (" + leadAuth + ") does not match bound intake provenance (" + provAuthors + ")."
+        });
+      }
+      if (msTxt && normId(msTxt).indexOf(normId(leadAuth)) === -1) {
+        issues.push({
+          severity: "P0",
+          code: "pilot_identity_mismatch",
+          detail: "entered author '" + leadAuth + "' not found in bound manuscript PDF",
+          message: "Pilot entered author (" + leadAuth + ") does not appear in the bound manuscript PDF."
+        });
+      }
+    }
+    if (enteredIec && provIec && normId(provIec).indexOf(normId(enteredIec)) === -1) {
+      issues.push({
+        severity: "P0",
+        code: "pilot_identity_mismatch",
+        detail: "entered IEC '" + enteredIec + "' != provenance '" + provIec + "'",
+        message: "Pilot entered IEC (" + enteredIec + ") does not match bound intake provenance (" + provIec + ")."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { studyType: p.routeKey || "thesis", title: p.studyTitle || "Pilot Identity Binding Check" });
+    }
+    return issues;
+  }
+
+  function checkCoverStatusWhenBlocked(coverText, isBlocked, context) {
+    var txt = String(coverText || "");
+    var issues = [];
+    if (isBlocked) {
+      if (/Status:\s*Ready\s+for\s+(?:Journal\s+)?Submission/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "cover letter states 'Status: Ready for Submission' on a blocked package",
+          message: "Blocked package cover letter falsely claims 'Status: Ready for Journal Submission'."
+        });
+      }
+      if (!/PREVIEW\s*-\s*SUBMISSION\s+BLOCKED/i.test(txt)) {
+        issues.push({
+          severity: "P0",
+          code: "cover_status_mismatch_when_blocked",
+          detail: "blocked cover letter is missing PREVIEW - SUBMISSION BLOCKED banner",
+          message: "Blocked package cover letter is missing the page-1 'PREVIEW - SUBMISSION BLOCKED' banner."
+        });
+      }
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "Cover Letter Status Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -3777,6 +3877,8 @@
     checkEtdrsMappingConsistency: checkEtdrsMappingConsistency,
     checkFlowCountBinding: checkFlowCountBinding,
     checkPilotPackageConsistency: checkPilotPackageConsistency,
+    checkPilotIdentityBinding: checkPilotIdentityBinding,
+    checkCoverStatusWhenBlocked: checkCoverStatusWhenBlocked,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
