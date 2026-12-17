@@ -281,16 +281,26 @@
       h.push('    </div>');
       h.push('    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">');
       h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="phase1-recommend-route">Recommend Study Route &amp; Load Journal Limits</button>');
-      if (phase1RouteResult) {
+      if (phase1RouteResult && !phase1RouteResult.needsClarification) {
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phase1-start-recommended">Use Recommended Route: ' + esc(phase1RouteResult.studyType) + '</button>');
       }
       h.push('    </div>');
-      if (phase1RouteResult) {
+      if (phase1RouteResult && phase1RouteResult.needsClarification) {
+        h.push('    <div data-rmd="phase1-route-clarification" style="margin-top:10px;padding:10px 12px;border:1px solid rgba(185,28,28,0.35);border-radius:8px;background:rgba(254,242,242,0.8);font-size:13px;">');
+        h.push('      <div><strong>Clarification needed:</strong> ' + esc(phase1RouteResult.clarificationQuestion || "") + '</div>');
+        var ambCands = Array.isArray(phase1RouteResult.candidateRoutes) ? phase1RouteResult.candidateRoutes : [];
+        for (var aci = 0; aci < ambCands.length; aci++) {
+          h.push('      <div style="margin-top:6px;">&bull; <strong>' + esc(ambCands[aci].label) + ':</strong> ' + esc(ambCands[aci].plainEnglishWhenToPick) + '</div>');
+        }
+        h.push('    </div>');
+      } else if (phase1RouteResult) {
         var jProf = phase1RouteResult.journalProfile || {};
+        var mainLimTxt = jProf.maxMainWords ? (String(jProf.minMainWords || 0) + '-' + String(jProf.maxMainWords) + ' words') : ('min ' + String(jProf.minMainWords || 0) + ' words (no upper cap)');
+        var refLimTxt = jProf.maxReferences ? (String(jProf.minReferences || 0) + '-' + String(jProf.maxReferences)) : ('min ' + String(jProf.minReferences || 0) + ' (no upper cap)');
         h.push('    <div data-rmd="phase1-route-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-panel);font-size:13px;">');
         h.push('      <div><strong>Recommended Route:</strong> ' + esc(phase1RouteResult.studyType) + ' (' + esc(phase1RouteResult.reportingGuideline) + ')</div>');
         h.push('      <div style="margin-top:4px;">' + esc(phase1RouteResult.plainEnglishRationale) + '</div>');
-        h.push('      <div style="margin-top:6px;"><strong>Loaded Target Journal Limits (' + esc(jProf.journalName || "") + '):</strong> Article Type = ' + esc(jProf.articleType || "") + ', Main Body = ' + esc(String(jProf.minMainWords || "")) + '-' + esc(String(jProf.maxMainWords || "")) + ' words, Abstract &lt;= ' + esc(String(jProf.maxAbstractWords || "")) + ' words, References = ' + esc(String(jProf.minReferences || "")) + '-' + esc(String(jProf.maxReferences || "")) + ', Standard = ' + esc(jProf.checklistStandard || "") + '.</div>');
+        h.push('      <div style="margin-top:6px;"><strong>Loaded Target Journal Limits (' + esc(jProf.journalName || "") + '):</strong> Article Type = ' + esc(jProf.articleType || "") + ', Main Body = ' + esc(mainLimTxt) + ', Abstract &lt;= ' + esc(String(jProf.maxAbstractWords || "")) + ' words, References = ' + esc(refLimTxt) + ', Standard = ' + esc(jProf.checklistStandard || "") + (jProf.sourceUrl ? (' (<a href="' + esc(jProf.sourceUrl) + '" target="_blank" rel="noopener">Author Instructions</a>)') : '') + '.</div>');
         h.push('    </div>');
       }
       h.push('  </details>');

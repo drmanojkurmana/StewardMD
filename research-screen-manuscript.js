@@ -8505,11 +8505,32 @@
         if (grItem && grItem.guidance) guidedRecoveryList.push(grItem.guidance);
       }
     }
+    var amberList = [];
+    if (gateSnapshot && Array.isArray(gateSnapshot.amber)) {
+      for (var abi = 0; abi < gateSnapshot.amber.length; abi++) amberList.push(gateSnapshot.amber[abi]);
+    }
+    if (!isDemoPkg && SMD.phase1 && typeof SMD.phase1.buildPlainEnglishResults === "function" && man && man.datasetStats) {
+      var p1PePkg = SMD.phase1.buildPlainEnglishResults(stType, man.datasetStats, { rowCount: man.datasetRowCount });
+      if (p1PePkg && Array.isArray(p1PePkg.badNewsSignals)) {
+        for (var bpi = 0; bpi < p1PePkg.badNewsSignals.length; bpi++) {
+          var bSig = p1PePkg.badNewsSignals[bpi];
+          var dupAmber = false;
+          for (var dai = 0; dai < amberList.length; dai++) {
+            if (amberList[dai] && amberList[dai].code === bSig.code) { dupAmber = true; break; }
+          }
+          if (!dupAmber) {
+            amberList.push({ severity: "AMBER", code: bSig.code, message: bSig.plainEnglish });
+          }
+        }
+      }
+    }
     var effectiveBlocked = isDemoPkg || (!isDemoPkg && !brandingScanPass) || (gateSnapshot && gateSnapshot.ok === false);
+    var unifiedReadiness = effectiveBlocked ? "RED" : (amberList.length > 0 ? "AMBER" : "GREEN");
     return {
       filenamePrefix: SMD.p2.fileSlug(titleStr, "manuscript"),
       submissionBlocked: !!effectiveBlocked,
-      readiness: effectiveBlocked ? "RED" : "GREEN",
+      readiness: unifiedReadiness,
+      amberWarnings: amberList,
       demoMode: isDemoPkg,
       brandingScanPass: brandingScanPass,
       brandingLeaks: brandingLeaks,
