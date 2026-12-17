@@ -1388,4 +1388,11 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
   for (const card of cards) {
     assert.ok(card.plainEnglishWhat && card.plainEnglishWhy && card.exactNextStep && card.templateName && card.exampleText, `Missing rich guidance fields on ${card.code}`);
   }
+
+  // v30: tablesAndFigures limit card & skipped_required_step step-name consistency
+  const tblCard = gates.buildGuidedRecovery({ code: "journal_limit_exceeded", limitField: "tablesAndFigures", actual: 7, limit: 5, journalName: "JAMA Network Open" }, { title: "Cohort Study" });
+  assert.match(tblCard.exactNextStep, /Supplementary/i);
+  const skipCard = gates.buildGuidedRecovery({ code: "skipped_required_step", message: "step3" }, { title: "Cohort Study" });
+  assert.doesNotMatch(skipCard.exampleText, /Step 3 \(Ethics\)/i);
+  assert.equal(gates.checkGuidanceQuality([tblCard, skipCard]).length, 0);
 });

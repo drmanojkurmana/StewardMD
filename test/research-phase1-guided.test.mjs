@@ -322,3 +322,46 @@ test("v29 Phase 1: computeManuscriptMetrics, abstract sanity floor, sourced prof
   assert.equal(resume.resumeTargetStep, "step3_dataset_upload_and_stats");
   assert.ok(resume.issues.some((i) => i.code === "skipped_required_step"));
 });
+
+test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cross_sectional route, cleanedCsv & full resume", () => {
+  const sectionsWithTables = [
+    { id: "abstract", heading: "Abstract", text: "Objectives: Evaluate clinical predictors of diabetic retinopathy among adults with type 2 diabetes mellitus attending a tertiary care ophthalmology clinic. Methods: Cross-sectional study of 140 consecutive patients undergoing standardised fundus grading. Results: Retinopathy occurred in 32.1% of patients. Conclusion: Duration and HbA1c stratify risk." },
+    { id: "results", heading: "3. Results", text: "Table 1. Baseline characteristics.\nFigure 1. ROC curve.", table: { caption: "Table 1. Baseline" }, figure: { caption: "Figure 1. ROC" } }
+  ];
+  const m = phase1.computeManuscriptMetrics(sectionsWithTables, ["Ref 1"], [], [], "Table 1. Baseline characteristics\nTable 2. Multivariable model\nFigure 1. ROC curve");
+  assert.equal(m.tablesCount, 2);
+  assert.equal(m.figuresCount, 1);
+  assert.equal(m.tablesAndFiguresCount, 3);
+
+  const overTables = phase1.checkJournalLimits({ mainWords: 2000, abstractWords: 220, referencesCount: 15, tablesCount: 5, figuresCount: 3 }, phase1.loadJournalProfile("cohort"));
+  assert.equal(overTables.withinLimits, false);
+  assert.ok(overTables.issues.some((i) => i.code === "journal_limit_exceeded" && i.limitField === "tablesAndFiguresCount"));
+  assert.equal(overTables.comparisons.find((c) => c.field === "abstractWords").limitType, "internal_sanity_floor_plus_journal_max");
+
+  const qaReady = phase1.evaluatePhase1Readiness({
+    identityCheck: { ok: true, issues: [] },
+    signingProvenance: { signingProvenanceMode: "QA_SIMULATED_AUTHENTICATED_SESSION", signerIdentity: "Dr. A <a@b.org>", sessionId: "s1" }
+  });
+  assert.equal(qaReady.qaSimulatedReadiness, true);
+  assert.equal(qaReady.displayLight, "GREEN (QA_SIMULATED)");
+  assert.equal(qaReady.green.some((g) => /Real author identity/i.test(g)), false);
+  assert.ok(qaReady.green.some((g) => /QA-SIMULATED/i.test(g)));
+
+  const ambCross = phase1.recommendStudyRoute({ q1_dataSource: "patient_spreadsheet", q2_comparison: "cross_sectional_predictors", q3_outcomeTiming: "point_prevalence", q4_sampleSizeBand: "100_plus_cohort", q5_goal: "journal_cohort" });
+  assert.ok(ambCross.candidateRoutes.some((r) => r.routeKey === "cross_sectional"));
+  assert.equal(ambCross.candidateRoutes.some((r) => r.routeKey === "thesis"), false);
+
+  const thesisProf = phase1.loadJournalProfile("thesis");
+  assert.match(thesisProf.sourceUrl, /diss_guidelines/i);
+
+  const messySr = phase1.ingestMessySpreadsheet([
+    ["Systematic Review Extraction Sheet"],
+    ["study_id", "year", "arm_event_tx", "arm_n_tx", "arm_event_ctrl", "arm_n_ctrl", "rob2_overall", "rob2_overall", "extracted_date", ""],
+    ["S01", "2020", "14 cases", "100", "28 cases", "100", "Low", "Low", "04/05/2026", ""],
+    ["S02", "2021", "9 cases", "80", "21 cases", "80", "Low", "Low", "23/05/2026", ""]
+  ].map((r) => r.join(",")).join("\n"), { confirmedDateFormat: "DD/MM/YYYY" });
+  assert.equal(messySr.unitSuffixedCells.length, 4);
+  assert.ok(messySr.cleanedCsv.includes("study_id,year,arm_event_tx,arm_n_tx,arm_event_ctrl,arm_n_ctrl,rob2_overall,extracted_date"));
+  assert.ok(messySr.cleanedCsv.includes("S01,2020,14,100,28,100,Low,2026-05-04"));
+  assert.ok(messySr.cleanupDiff.length >= 6);
+});
