@@ -75,3 +75,12 @@ test("gemma4Turns wraps system and user in Gemma 4 turns only for a chatFormat g
   assert.equal(g.nPredict, 10);
   assert.equal(a.system, "You are MaiK.", "the caller's object is not mutated");
 });
+
+test("NeoPulse on a critical phone shows the sources without running the model", async () => {
+  const L = loadLocal();
+  L.noteHeat({ thermalEnd: "critical" });
+  const r = await L.webPolish("CAP?", [{ url: "https://www.cdc.gov/cap", title: "CDC", site: "CDC", text: "Amoxicillin 500 mg three times daily for 5 days." }], { pack: "maik-lite", neopulse: true });
+  assert.equal(r.polished, false);
+  assert.match(r.text, /too hot/);
+  L.noteHeat({ thermalEnd: "nominal" });
+});
