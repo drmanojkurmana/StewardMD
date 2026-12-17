@@ -39,6 +39,7 @@
 import * as pubmed from "./_connectors/pubmed.js";
 import * as europepmc from "./_connectors/europepmc.js";
 import * as crossref from "./_connectors/crossref.js";
+import { searchWorks as openalexSearchWorks } from "./_connectors/openalex.js";
 import { efetchAbstracts } from "./_connectors/pubmed_efetch.js";
 import { fetchWithRetry, readJson, politeUserAgent, requireContactEmail, createBucket, ConnectorError } from "./_connectors/_http.js";
 import { dedupRecords, normaliseDoi, firstAuthorKey } from "./_dedup.js";
@@ -76,7 +77,15 @@ const FINDING_MEASURES = ["RR", "OR", "HR", "MD", "SMD", "RD"];
 const STOP = new Set(["with", "from", "that", "this", "were", "have", "been", "into", "over", "under", "than", "then", "them", "they", "their", "about", "after", "before", "between", "among", "using", "used", "study", "trial", "patients", "patient"]);
 
 const DEFAULT_SOURCE_TIMEOUT_MS = 10000;
-const SOURCE_LABELS = { pubmed: "PubMed", europe_pmc: "Europe PMC", crossref: "Crossref" };
+const SOURCE_LABELS = { pubmed: "PubMed", europe_pmc: "Europe PMC", crossref: "Crossref", openalex: "OpenAlex" };
+
+function defaultCache() {
+  try {
+    return typeof caches !== "undefined" && caches && caches.default ? caches.default : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 function configOf(env) {
   const rawTimeout = env && env.RESEARCH_SOURCE_TIMEOUT_MS ? parseInt(env.RESEARCH_SOURCE_TIMEOUT_MS, 10) : NaN;
@@ -84,7 +93,9 @@ function configOf(env) {
   return {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
     apiKey: pubmed.resolveNcbiApiKey(env),
+    openAlexApiKey: String((env && env.OPENALEX_API_KEY) || "").trim(),
     plusToken: env.RESEARCH_CROSSREF_TOKEN,
+    cache: defaultCache(),
     sourceTimeoutMs,
     timeoutMs: sourceTimeoutMs,
     maxRetries: 1,
@@ -217,7 +228,7 @@ function mergeDedup(records) {
   const byId = new Map(records.map((r) => [r.id, r]));
   const { groups } = dedupRecords(records.map((r) => ({
     id: r.id,
-    source: r.source === "europe_pmc" ? "europe_pmc" : (r.source === "crossref" ? "crossref" : "pubmed"),
+    source: r.source === "europe_pmc" ? "europe_pmc" : (r.source === "crossref" ? "crossref" : (r.source === "openalex" ? "openalex" : "pubmed")),
     externalId: r.pmid || r.doi || r.id, title: r.title, authors: r.authors, year: r.year,
     doi: r.doi, pmid: r.pmid, createdTs: r.createdTs,
   })));
@@ -242,13 +253,13 @@ function mergeDedup(records) {
     }
     out.push(merged);
   }
-  const tailBySource = { pubmed: [], europe_pmc: [], crossref: [] };
+  const tailBySource = { pubmed: [], europe_pmc: [], crossref: [], openalex: [] };
   for (const r of records) {
     if (grouped.has(r.id)) continue;
     const key = tailBySource[r.source] ? r.source : "pubmed";
     tailBySource[key].push(Object.assign({}, r, { sources: [r.source] }));
   }
-  const buckets = [tailBySource.pubmed, tailBySource.europe_pmc, tailBySource.crossref];
+  const buckets = [tailBySource.pubmed, tailBySource.europe_pmc, tailBySource.crossref, tailBySource.openalex];
   let idx = 0;
   for (;;) {
     let added = false;
@@ -383,6 +394,9 @@ async function runSourceWithTimeout(name, fn, baseConfig) {
   });
   try {
     const items = await Promise.race([fn(srcConfig), timeoutP]);
+    if (items && !Array.isArray(items) && items.quotaExhausted) {
+      return { source: name, ok: false, quotaExhausted: true, guidance: items.guidance || null };
+    }
     return { source: name, ok: true, items: Array.isArray(items) ? items : [] };
   } catch (e) {
     return { source: name, ok: false, error: (e && e.message) || String(e || "failed") };
@@ -406,18 +420,42 @@ export async function findStudies(ctx, projectId, body) {
   if (!env.RESEARCH_CONTACT_EMAIL)
     return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
   const config = configOf(env);
-  const outcomes = await Promise.all([
+  if (ctx.cache !== undefined) config.cache = ctx.cache;
+  const tasks = [
     runSourceWithTimeout("pubmed", (c) => pubmedLimited(q, limit, c), config),
     runSourceWithTimeout("europe_pmc", (c) => epmcLimited(q, limit, c), config),
     runSourceWithTimeout("crossref", (c) => crossrefLimited(q, limit, c), config),
-  ]);
+  ];
+  if (config.openAlexApiKey) {
+    tasks.push(runSourceWithTimeout("openalex", async (c) => {
+      const oaRes = await openalexSearchWorks(q, {
+        apiKey: config.openAlexApiKey,
+        contactEmail: config.contactEmail,
+        limit,
+        cache: config.cache,
+        fetch: ctx.fetch,
+        deadline: c.deadline,
+        timeoutMs: c.timeoutMs,
+        maxRetries: 1,
+        guideDontBlock: true,
+      });
+      if (oaRes && oaRes.quotaExhausted) {
+        return { quotaExhausted: true, guidance: oaRes.guidance, items: [] };
+      }
+      return (oaRes && oaRes.items) || [];
+    }, config));
+  }
+  const outcomes = await Promise.all(tasks);
   const records = [];
   const failedSources = [];
   const okSources = [];
+  const sourceGuidance = [];
   for (const o of outcomes) {
     if (o.ok) {
       okSources.push(SOURCE_LABELS[o.source] || o.source);
       records.push(...o.items);
+    } else if (o.quotaExhausted) {
+      if (o.guidance) sourceGuidance.push(o.guidance);
     } else {
       failedSources.push(o.source);
     }
@@ -431,6 +469,12 @@ export async function findStudies(ctx, projectId, body) {
     out.partial = true;
     out.failedSources = failedSources;
     out.notice = "Partial results from " + okSources.join(" and ") + " (" + failedNames.join(", ") + " timed out or could not be reached).";
+  }
+  if (sourceGuidance.length) {
+    out.sourceGuidance = sourceGuidance;
+    if (!out.notice && sourceGuidance[0] && sourceGuidance[0].userGuidance) {
+      out.notice = sourceGuidance[0].userGuidance;
+    }
   }
   return json(out, 200, { "x-request-id": requestId });
 }
@@ -806,16 +850,42 @@ function extractPmcId(s) {
   return m ? m[1].toUpperCase() : "";
 }
 async function openAlexLookup(pmid, doi, config) {
+  const oaKey = config && config.openAlexApiKey ? String(config.openAlexApiKey).trim() : "";
+  if (!oaKey) return null;
   const email = config && config.contactEmail ? config.contactEmail : "";
   let pathId = "";
-  if (doi && doi.indexOf("10.") === 0) pathId = "https://doi.org/" + doi;
-  else if (pmid && /^\d+$/.test(pmid)) pathId = "pmid:" + pmid;
-  else return null;
+  let cacheUrl = "";
+  if (doi && doi.indexOf("10.") === 0) {
+    pathId = "https://doi.org/" + doi;
+    cacheUrl = "https://stewardmd.in/__research_cache/openalex/lookup/v1/doi/" + encodeURIComponent(doi);
+  } else if (pmid && /^\d+$/.test(pmid)) {
+    pathId = "pmid:" + pmid;
+    cacheUrl = "https://stewardmd.in/__research_cache/openalex/lookup/v1/pmid/" + encodeURIComponent(pmid);
+  } else {
+    return null;
+  }
+  const cache = config && config.cache;
+  if (cache && typeof cache.match === "function") {
+    try {
+      const hitRes = await cache.match(cacheUrl);
+      if (hitRes) {
+        const hitBody = await hitRes.json();
+        if (hitBody && typeof hitBody === "object") return hitBody;
+      }
+    } catch (e) {}
+  }
   const p = new URLSearchParams();
+  p.set("api_key", oaKey);
   if (email) p.set("mailto", email);
-  const url = "https://api.openalex.org/works/" + encodeURIComponent(pathId) + (p.toString() ? ("?" + p.toString()) : "");
+  const url = "https://api.openalex.org/works/" + encodeURIComponent(pathId) + "?" + p.toString();
   const headers = email ? { "User-Agent": politeUserAgent(email), "Accept": "application/json" } : { "Accept": "application/json" };
-  const body = await readJson(await fetchWithRetry(url, transport(config, headers)));
+  let body = null;
+  try {
+    const tOpts = Object.assign(transport(config, headers), { failFastOnDailyQuota: true });
+    body = await readJson(await fetchWithRetry(url, tOpts));
+  } catch (e) {
+    return null;
+  }
   if (!body || typeof body !== "object" || !body.id) return null;
   const bestOa = body.best_oa_location || {};
   const primaryLoc = body.primary_location || {};
@@ -826,7 +896,7 @@ async function openAlexLookup(pmid, doi, config) {
   const oaPdfUrl = rawPdf
     ? String(rawPdf)
     : ((pmcid && oa.is_oa) ? ("https://europepmc.org/backend/ptpmcrender.fcgi?accid=" + pmcid + "&blobtype=pdf") : "");
-  return {
+  const out = {
     title: body.title ? String(body.title) : "",
     year: typeof body.publication_year === "number" ? body.publication_year : null,
     pmcid,
@@ -835,6 +905,14 @@ async function openAlexLookup(pmid, doi, config) {
     oaPdfUrl,
     abstract: reconstructOpenAlexAbstract(body.abstract_inverted_index),
   };
+  if (cache && typeof cache.put === "function") {
+    try {
+      await cache.put(cacheUrl, new Response(JSON.stringify(out), {
+        headers: { "content-type": "application/json", "cache-control": "max-age=" + (7 * 24 * 60 * 60) },
+      }));
+    } catch (e) {}
+  }
+  return out;
 }
 async function epmcLookup(pmid, doi, config) {
   const parts = [];

@@ -560,4 +560,31 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   });
   assert.equal(realTapSign.ok, true);
   assert.equal(realTapSign.distinctTimestamps, true);
+
+  // v45: Local SR screening wizard TA count, self-adjudication guard, and QA provenance honesty
+  globalThis.SMD_RESEARCH = globalThis.SMD_RESEARCH || {};
+  globalThis.SMD_RESEARCH.gates = require(path.join(ROOT, "research-submission-gates.js"));
+  globalThis.SMD_RESEARCH.datasetEngine = require(path.join(ROOT, "research-dataset-engine.js"));
+  require(path.join(ROOT, "research-screen-screening.js"));
+  const scrMod = globalThis.SMD_RESEARCH.screens.screening;
+  scrMod.initLocalWizard([
+    { record_id: "R1", consensus_stage: "excluded_title_abstract", disagreement: "no" },
+    { record_id: "R2", consensus_stage: "excluded_title_abstract", disagreement: "yes" },
+    { record_id: "R3", consensus_stage: "fulltext_excluded", disagreement: "no" },
+    { record_id: "R4", consensus_stage: "included", disagreement: "yes" }
+  ], {
+    reviewerName: "Dr. Ananya Subramanian",
+    adjudicatorName: "Dr. Ananya Subramanian",
+    searchExports: [{ database: "PubMed", sourceType: "database", records: [{ pmid: "1001" }, { pmid: "1002" }, { pmid: "1003" }, { pmid: "1004" }] }],
+    isScriptedQaRun: true
+  });
+  scrMod.recordLocalDecision("R2", "excluded_title_abstract", "Off-topic");
+  scrMod.recordLocalDecision("R4", "included", "");
+  const selfSnap = scrMod.getLocalWizardState();
+  assert.equal(selfSnap.records.find((r) => r.record_id === "R4").adjudicator_id, "");
+  assert.equal(selfSnap.records.find((r) => r.record_id === "R4").single_reviewer_resolution, true);
+  assert.equal(selfSnap.screeningProvenance.distinctAdjudicatorUsed, false);
+  assert.equal(selfSnap.screeningProvenance.provenanceMode, "QA_SIMULATED_AUTHENTICATED_SESSION");
+  assert.match(selfSnap.screeningProvenance.requiredClinicianScope, /1 automated-only TA exclusions out of 2 total TA/);
+  assert.ok((selfSnap.derivedPrisma?.recordsIdentified || 0) > 0);
 });

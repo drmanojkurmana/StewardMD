@@ -8497,6 +8497,10 @@
       "Dataset Traceability (SHA-256): " + (dsHash || "REQUIRED AND NOT YET ATTACHED")
     ]).join("\n");
 
+    var gMetaPkg = (man && man.guidelineUploadMeta && typeof man.guidelineUploadMeta === "object") ? man.guidelineUploadMeta : null;
+    var gLimLine = (gMetaPkg && gMetaPkg.limitsVerifiedStatus === "VERIFIED_BY_USER_UPLOAD")
+      ? ("Journal Limits Check: VERIFIED_BY_USER_UPLOAD (SHA-256: " + String(gMetaPkg.fileSha256 || "").slice(0, 12) + "...; Status: " + String((gMetaPkg.boundLimitsCheck && gMetaPkg.boundLimitsCheck.withinLimitsStatus) || "PASS") + (gMetaPkg.sourceUrl ? ("; Source: " + gMetaPkg.sourceUrl) : "") + ")")
+      : "Journal Limits Check: UNVERIFIED (check official URL or paste limits paragraph in Readiness)";
     var checklistSummary = (previewBannerLine ? [previewBannerLine, ""] : []).concat([
       "REPORTING CHECKLIST SUMMARY (" + stType + ")",
       "Readiness Gate: " + (isDemoPkg
@@ -8504,6 +8508,7 @@
         : (isGateRed
           ? ("RED (BLOCKED - " + (gateSnapshot.red || []).map(function (r) { return r.code; }).join(", ") + ")")
           : "GREEN (Ready)")),
+      gLimLine,
       "Title & Abstract: Complete",
       "Authors & Affiliations: " + authorsStr,
       "Statistics Dataset Bound (SHA-256): " + (dsHash || "Not bound"),
@@ -10587,14 +10592,20 @@
         var corrSigner = authFirst + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : "");
         if (!manObj.signingProvenance || typeof manObj.signingProvenance !== "object") {
           st.authSessionId = st.authSessionId || ("rmd_sess_" + Date.now());
+          var spModeSync = G.__RMD_QA_E2E_MODE ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION";
           manObj.signingProvenance = {
             signerIdentity: corrSigner,
             sessionId: st.authSessionId,
-            signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+            signingProvenanceMode: spModeSync,
+            isScriptedQaRun: !!G.__RMD_QA_E2E_MODE,
             events: []
           };
         } else {
           manObj.signingProvenance.signerIdentity = corrSigner;
+          if (G.__RMD_QA_E2E_MODE) {
+            manObj.signingProvenance.signingProvenanceMode = "QA_SIMULATED_AUTHENTICATED_SESSION";
+            manObj.signingProvenance.isScriptedQaRun = true;
+          }
         }
         for (var dsi = 0; dsi < SMD.phase1.REQUIRED_DECLARATIONS.length; dsi++) {
           var dk = SMD.phase1.REQUIRED_DECLARATIONS[dsi].key;
@@ -10649,14 +10660,17 @@
         signedBy: corrSigner,
         signedAt: checked ? tapIso : ""
       };
+      var spModeTap = G.__RMD_QA_E2E_MODE ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION";
       st.authSessionId = st.authSessionId || ("rmd_sess_" + Date.now());
       manObj.signingProvenance = manObj.signingProvenance || {
         signerIdentity: corrSigner,
         sessionId: st.authSessionId,
-        signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+        signingProvenanceMode: spModeTap,
+        isScriptedQaRun: !!G.__RMD_QA_E2E_MODE,
         events: []
       };
-      manObj.signingProvenance.signingProvenanceMode = "AUTHENTICATED_CLINICIAN_SESSION";
+      manObj.signingProvenance.signingProvenanceMode = spModeTap;
+      manObj.signingProvenance.isScriptedQaRun = !!G.__RMD_QA_E2E_MODE;
       manObj.signingProvenance.events = Array.isArray(manObj.signingProvenance.events) ? manObj.signingProvenance.events : [];
       manObj.signingProvenance.events.push({ key: dk, signedBy: corrSigner, signedAt: tapIso, action: checked ? "signed" : "unsigned" });
       recordIntakeProvenance(manObj, "declaration_" + dk, checked ? ("Signed by " + corrSigner) : "Unsigned", "user-tapped", { timestamp: tapIso });
@@ -10764,11 +10778,18 @@
             sessionId: st.authSessionId || ("rmd_sess_" + Date.now()),
             confirmedAt: new Date().toISOString()
           }, { title: manObj.title || "", studyType: stypeG });
+          var limCheck = null;
+          if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
+            var pMetrics = SMD.phase1.computeManuscriptMetrics(manObj.sections || [], manObj.references || [], [], [], "");
+            limCheck = SMD.phase1.checkJournalLimits(pMetrics, gRes.profile, { studyType: stypeG });
+          }
           manObj.guidelineUploadMeta = {
             pastedText: pasteTxt,
             fileSha256: gRes.userUploadedGuidelineSha256 || "",
             limitsVerifiedStatus: gRes.limitsVerifiedStatus || "UNVERIFIED",
             limitsVerifiedDate: gRes.limitsVerifiedDate || null,
+            sourceUrl: (gRes.profile && gRes.profile.sourceUrl) || "",
+            boundLimitsCheck: limCheck,
             issues: gRes.issues || [],
             uploadProvenance: gRes.uploadProvenance || null
           };

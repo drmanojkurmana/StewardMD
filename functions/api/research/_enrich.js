@@ -98,6 +98,10 @@ export async function enrichOpenAlexRoute(ctx) {
     });
     return api.json({ available: true, source: "OpenAlex", works }, 200, { "x-request-id": requestId });
   } catch (e) {
-    return api.json({ available: false, works: [] }, 200, { "x-request-id": requestId });
+    const out = { available: false, works: [] };
+    if (e && (e.dailyQuotaExhausted || e.quotaExhausted) && e.retryAfterUtc) {
+      out.retryAfterUtc = e.retryAfterUtc;
+    }
+    return api.json(out, 200, { "x-request-id": requestId });
   }
 }

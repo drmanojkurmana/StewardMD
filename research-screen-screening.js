@@ -53,6 +53,9 @@
     localFlaggedIds: [],
     localIdx: 0,
     localExecutedAt: "",
+    localAdjudicatorName: "",
+    localProvenanceMode: "",
+    localIsScriptedQa: false,
     localContainer: null
   };
   var seq = 0;
@@ -610,6 +613,9 @@
       var o = opts || {};
       st.localMode = true;
       st.localReviewerName = String(o.reviewerName || "Clinician Reviewer").trim();
+      st.localAdjudicatorName = String(o.adjudicatorName || "").trim();
+      st.localIsScriptedQa = Boolean(o.isScriptedQaRun || G.__RMD_QA_E2E_MODE);
+      st.localProvenanceMode = String(o.provenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"));
       st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
       st.localExecutedAt = String(o.executedAt || "").trim();
       st.localSearchExports = Array.isArray(o.searchExports) ? o.searchExports.slice() : [];
@@ -631,6 +637,8 @@
     recordLocalDecision: function (recordId, decision, reasonStr) {
       var ts = new Date().toISOString();
       var revClean = String(st.localReviewerName || "Clinician Reviewer").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var adjClean = String(st.localAdjudicatorName || "").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      var hasDistinctAdj = Boolean(adjClean && adjClean !== revClean);
       var revId = "R1:Single_Reviewer_" + (revClean || "Clinician");
       for (var i = 0; i < st.localRecords.length; i++) {
         var row = st.localRecords[i];
@@ -641,7 +649,10 @@
         row.reviewer1_id = revId;
         row.reviewer1_timestamp = ts;
         if (reasonStr) row.exclusion_reason = String(reasonStr);
-        row.adjudicator_id = isDis ? ("Adj:" + (revClean || "Clinician")) : "";
+        row.adjudicator_id = (isDis && hasDistinctAdj) ? ("Adj:" + adjClean) : "";
+        if (isDis && !hasDistinctAdj) {
+          row.single_reviewer_resolution = true;
+        }
         row.screening_mode = "single_reviewer_wizard_events_with_automated_ta_prefilter";
         st.localEvents.push({
           record_id: String(recordId),
@@ -686,20 +697,27 @@
       var r = st.localRecords[i] || {};
       var stg = String(r.consensus_stage || "").toLowerCase();
       var isClin = !!evById[String(r.record_id || r.id)];
-      if (stg === "title_abstract_excluded") {
+      if (stg === "title_abstract_excluded" || stg === "excluded_title_abstract") {
         if (isClin) clinTaCount++;
         else taCount++;
-      } else if (stg === "fulltext_excluded" || stg === "included") {
+      } else if (stg === "fulltext_excluded" || stg === "excluded_fulltext" || stg === "included") {
         ftCount++;
       }
       if (String(r.disagreement || "").toLowerCase() === "yes") disCount++;
     }
+    var revCleanSnap = String(st.localReviewerName || "Clinician Reviewer").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    var adjCleanSnap = String(st.localAdjudicatorName || "").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    var distinctAdj = Boolean(adjCleanSnap && adjCleanSnap !== revCleanSnap);
+    var adjLabelSnap = distinctAdj ? ("Adj:" + adjCleanSnap) : "";
     var prov = {
-      isFixtureScreening: false,
-      provenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+      isFixtureScreening: Boolean(st.localIsScriptedQa && st.localEvents.length === 0),
+      isScriptedQaRun: st.localIsScriptedQa,
+      provenanceMode: st.localProvenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
       screeningModeUsed: "single_reviewer_wizard_events_with_automated_ta_prefilter",
       taExclusionPolicy: "automated_only_by_design_prisma_item_8",
       requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions confirmed (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
+      adjudicatorIdentity: adjLabelSnap,
+      distinctAdjudicatorUsed: distinctAdj,
       authenticatedSessionId: st.localSessionId,
       authenticatedUser: st.localReviewerName,
       clinicianWizardEvents: st.localEvents.slice()

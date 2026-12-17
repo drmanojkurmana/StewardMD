@@ -521,6 +521,14 @@
         if (o.datasetStats || man.datasetStats) {
           issues = issues.concat(checkStatisticalSanity(o.datasetStats || man.datasetStats));
         }
+        issues = issues.concat(scanOpenAlexClientKeyLeak({
+          manuscriptText: fullText,
+          coverLetterText: o.coverLetterText || "",
+          checklistText: o.checklistText || "",
+          searchExports: o.searchExports || null,
+          srSearchLog: o.srSearchLog || null,
+          clientFilesText: o.clientFilesText || ""
+        }));
       }
     }
     issues = issues.concat(checkArticleType(stRaw, o.articleType || man.articleType));
@@ -3392,6 +3400,22 @@
         help: "Open ResearchMD -> Submission Readiness -> Complete Per-Author Signing & Guideline Upload.",
         tpl: "Genuine GREEN Requirements: [boundPackageSha256 (64 hex)] + [perAuthorSigningEvents] + [verified guideline]",
         ex: "Until a real user-uploaded guideline and distinct per-author signing events bind to a non-blocked package.json, readiness stays RED."
+      },
+      OPENALEX_CLIENT_KEY_LEAK: {
+        what: "An OpenAlex API key or parameterized api.openalex.org URL containing api_key= appeared in client-side code, logs, or exported submission artifacts.",
+        why: "OpenAlex API keys must stay strictly server-side in encrypted environment secrets and must never be shipped inside the mobile app, web bundle, or submission files.",
+        next: "Remove api_key= from any logged OpenAlex URLs or client assets and route OpenAlex requests only through the Cloudflare server-side env.OPENALEX_API_KEY connector.",
+        help: "Open ResearchMD -> Server Search Connector -> Strip Client OpenAlex Keys.",
+        tpl: "Server-Side Secret Only: env.OPENALEX_API_KEY appended only inside server fetch",
+        ex: "Logged lookupUrl uses https://doi.org/... or https://api.openalex.org/works without api_key=."
+      },
+      OPENALEX_QUOTA_DEFERRED: {
+        what: "OpenAlex refreshes daily at 00:00 UTC and is temporarily deferred for today's budget.",
+        why: "Rather than blocking your workflow with a technical quota message, ResearchMD guides you to active databases right now.",
+        next: "Keep working with PubMed, Europe PMC, or Crossref (or import a RIS/CSV file), and retry OpenAlex after 00:00 UTC.",
+        help: "Open ResearchMD -> Literature Search -> Tap 'Search PubMed instead' or 'Search Europe PMC instead'.",
+        tpl: "Guide-Don't-Block Literature Fallback: PubMed / Europe PMC / Crossref",
+        ex: "Tap 'Search PubMed instead' to continue searching immediately, then retry OpenAlex after 00:00 UTC."
       }
     };
 
@@ -3988,6 +4012,34 @@
     return issues;
   }
 
+  function scanOpenAlexClientKeyLeak(opts, context) {
+    var o = opts || {};
+    var issues = [];
+    var parts = [
+      String(o.manuscriptText || ""),
+      String(o.coverLetterText || ""),
+      String(o.checklistText || ""),
+      String(o.clientFilesText || ""),
+      o.searchExports ? JSON.stringify(o.searchExports) : "",
+      o.srSearchLog ? JSON.stringify(o.srSearchLog) : ""
+    ].join("\n");
+    var hasLeak = /https?:\/\/api\.openalex\.org[^\s"'\x60]*[?&]api_key=[^\s"'\x60&]+/i.test(parts) ||
+      /\bOPENALEX_API_KEY\s*[:=]\s*["']?[A-Za-z0-9_-]{6,}/i.test(parts) ||
+      /\bOPENALEX_API_KEY\b/.test(String(o.clientFilesText || ""));
+    if (hasLeak) {
+      issues.push({
+        severity: "P0",
+        code: "OPENALEX_CLIENT_KEY_LEAK",
+        detail: "client-side or exported artifact contains api_key= on api.openalex.org or OPENALEX_API_KEY",
+        message: "OpenAlex API key or parameterized api_key= URL leaked into client or exported submission artifacts; keep OPENALEX_API_KEY strictly server-side."
+      });
+    }
+    if (issues.length) {
+      attachGuidedRecovery(issues, context || { title: "OpenAlex Server-Side Key Hygiene Check" });
+    }
+    return issues;
+  }
+
   SMD.gates = {
     checkCiPConsistency: checkCiPConsistency,
     checkEventPlausibility: checkEventPlausibility,
@@ -4039,6 +4091,7 @@
     checkBlockedEditorStatusFields: checkBlockedEditorStatusFields,
     checkSmokeTestLabelIntegrity: checkSmokeTestLabelIntegrity,
     checkGenuinePathEvidence: checkGenuinePathEvidence,
+    scanOpenAlexClientKeyLeak: scanOpenAlexClientKeyLeak,
     VERIFIED_WALKTHROUGH_VIDEOS: VERIFIED_WALKTHROUGH_VIDEOS,
     evaluateManuscript: evaluateManuscript
   };
