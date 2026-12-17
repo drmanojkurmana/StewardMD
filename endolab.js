@@ -198,17 +198,26 @@
   function renderHub() {
     leave(); st.view = "hub"; st.run = null; st.drill = null;
     var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
-    var cards = M.CASES.map(function (c) {
-      var b = s.best[c.id];
-      return '<button class="edl-card" data-act="case" data-id="' + c.id + '">' +
-        '<span class="edl-card-k">' + icon(c.route === "ogd" ? "gastroenterology" : "sync_alt") + esc(routeLabel(c)) + " · " + esc(c.level) + "</span>" +
-        '<span class="edl-card-t">' + esc(c.title) + "</span>" +
-        (b != null ? '<span class="edl-card-b">Best ' + b + "%</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>";
+    var route = st.route || "ogd";
+    function tile(id, label) {
+      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '"></span>' + label + '</button>';
+    }
+    var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
+      var best = s.best[c.id];
+      return '<option value="' + esc(c.id) + '"' + (c.id === st.choice ? ' selected' : '') + '>' +
+        esc(c.title + " · " + c.level) + (best != null ? " · Best " + best + "%" : "") + '</option>';
     }).join("");
     var db = s.best.drill;
-    var html = top("Close EndoVision", "EndoVision", "EndoSim: steer a scope, spot and grade lesions") +
-      '<div class="edl-scroll"><div class="edl-col">' +
-      '<p class="edl-lead">Drive a simulated endoscope through the upper gut or the colon. Find the lumen, take the photo set, then mark and grade what you see. Every view is drawn; Real photo shows genuine endoscopy photos of what you are looking at.</p>' +
+    var html = '<div class="edl-scroll ev-home"><div class="edl-col">' +
+      '<button class="edl-back" data-act="back" aria-label="Close EndoVision">×</button>' +
+      '<strong>StewardMD</strong><h1>EndoVision</h1><div class="ev-art ev-scope"></div>' +
+      '<h2>EndoSim</h2><div class="ev-routes">' + tile("ogd", "Upper GI") + tile("colon", "Colonoscopy") + '</div>' +
+      '<select id="evCase" aria-label="Simulation case">' + options + '</select>' +
+      '<button class="ev-start" data-act="simulate">▶&nbsp; Start simulation</button>' +
+      '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
+      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
+      clinicalCard() +
+      '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
       '<button role="radio" aria-checked="' + coached + '" class="' + (coached ? "on" : "") + '" data-act="mode" data-id="coached">Coached</button>' +
       '<button role="radio" aria-checked="' + !coached + '" class="' + (!coached ? "on" : "") + '" data-act="mode" data-id="exam">Exam</button></div>' +
@@ -217,11 +226,7 @@
       '<button role="radio" aria-checked="' + !v1 + '" class="' + (!v1 ? "on" : "") + '" data-act="look" data-id="latest">Latest look</button>' +
       '<button role="radio" aria-checked="' + v1 + '" class="' + (v1 ? "on" : "") + '" data-act="look" data-id="v1">Earlier look</button></div>' +
       '<p class="edl-mut edl-small">' + (v1 ? "Earlier look: the wall textures and lesion clips from before the December update, to compare." : "Latest look: newest wall textures and lesion clips, with duodenal bulb ulcers.") + "</p>" +
-      '<h2 class="edl-h2">Cases</h2><div class="edl-cards">' + cards + "</div>" +
-      '<h2 class="edl-h2">Quick classify</h2>' +
-      '<button class="edl-card" data-act="drill"><span class="edl-card-k">' + icon("bolt") + "Stills · " + DRILL_N + " questions</span>" +
-      '<span class="edl-card-t">Forrest, Los Angeles and Paris</span>' +
-      (db != null ? '<span class="edl-card-b">Best ' + db + " of " + DRILL_N + "</span>" : '<span class="edl-card-b edl-mut">Not tried yet</span>') + "</button>" +
+      '</details>' +
       '<details class="edl-how"><summary>Controls</summary><ul>' +
       "<li><b>Steer:</b> drag on the image to angle the tip. Keep the dark lumen in the middle.</li>" +
       "<li><b>Push and Pull:</b> hold to advance or withdraw. Pushing into the wall gives a red-out and hurts.</li>" +
@@ -229,21 +234,15 @@
       "<li><b>Air, Suction, Wash:</b> hold. Air opens the lumen, suction clears fluid, wash clears residue and blood.</li>" +
       "<li><b>Photo:</b> records the landmarks in view. <b>Tap a lesion</b> on the image to mark and grade it.</li>" +
       "<li><b>Keyboard:</b> arrows steer, W and S push and pull, Q and E twist, A air, X suction, R wash, space photo.</li></ul></details>" +
-      clinicalCard() +
       "</div></div>";
     paint(html);
   }
 
-  // Clinical Reporting is a separate module (endoreport-*.js). Its card shows only when its clinical flag is on, so with
-  // the flag off (the default) this hub is exactly as before.
   function clinicalCard() {
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<h2 class="edl-h2">EndoScribe</h2>' +
-      '<button class="edl-card" data-act="clinical"><span class="edl-card-k">' + icon("description") + "Real procedures · validation build</span>" +
-      '<span class="edl-card-t">EndoScribe procedure reports</span>' +
-      '<span class="edl-card-b edl-mut">Photos from the tower and dictation into an A4 report. Separate from this simulator.</span></button>';
+    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>›</button>';
   }
 
   /* ---------- run ---------- */
@@ -597,9 +596,17 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
-    if (act === "look") { var l = ls(); if (l) { try { if (id === "v1") l.setItem("smd_endolab_look", "v1"); else l.removeItem("smd_endolab_look"); } catch (e) {} } return renderHub(); }
+    if (act === "route") {
+      st.route = id;
+      renderHub();
+      root().querySelector('[data-act="route"][data-id="' + id + '"]').focus();
+      return;
+    }
+    if (act === "simulate") return startCase($("evCase").value);
+    if (act === "mode" || act === "look") st.choice = $("evCase").value;
+    if (act === "look") { var l = ls(); if (l) { try { if (id === "v1") l.setItem("smd_endolab_look", "v1"); else l.removeItem("smd_endolab_look"); } catch (e) {} } renderHub(); $("evSettings").open = true; root().querySelector('[data-act="' + act + '"].on').focus(); return; }
     if (act === "clinical") { close(); try { if (G.ENDOREPORT) G.ENDOREPORT.open(); } catch (e) {} return; }
-    if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); return renderHub(); }
+    if (act === "mode") { st.store.mode = id === "exam" ? "exam" : "coached"; saveStore(); renderHub(); $("evSettings").open = true; root().querySelector('[data-act="' + act + '"].on').focus(); return; }
     if (act === "case") return startCase(id);
     if (act === "drill") return startDrill();
     if (act === "again") return startCase(r ? r.c.id : id);
