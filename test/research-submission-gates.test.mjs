@@ -624,6 +624,7 @@ test("v15 gates: computePrismaFromRecords, checkPrismaRecordDerivation, checkPro
     registeredAuthors: "Dr. Ananya Subramanian, Dr. Rohan Verma",
     registeredDate: "2025-10-14",
     source: "NIHR PROSPERO Registry",
+    capturedResponseFile: "sr-prospero-registration-record.pdf",
     fetchedAt: "2026-12-17T00:00:00Z",
     responseSha256: "a1b2c3d4e5f67890a1b2c3d4e5f67890"
   };
@@ -660,7 +661,7 @@ test("v16 gates: checkSearchExportIntegrity (Crossref PMID, sequential PMID, unv
   const wrongProsp = {
     prosperoId: "CRD42025614892", verified: true, registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
     registeredTitle: "Statins in acute coronary syndrome", registeredAuthors: "Dr. Someone Else",
-    registeredDate: "2025-10-14", source: "PROSPERO", fetchedAt: "2026-12-17T00:00:00Z", responseSha256: "abcdef0123456789abcdef"
+    registeredDate: "2025-10-14", source: "PROSPERO", capturedResponseFile: "sr-prospero-registration-record.pdf", fetchedAt: "2026-12-17T00:00:00Z", responseSha256: "abcdef0123456789abcdef"
   };
   const misIssues = gates.checkProsperoVerificationLog("CRD42025614892", wrongProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian");
   assert.equal(misIssues.filter((x) => x.code === "prospero_mismatch").length, 2);
@@ -673,4 +674,46 @@ test("v16 gates: checkSearchExportIntegrity (Crossref PMID, sequential PMID, unv
   const cohRes = computeFromDataset("cohort", cohCsv);
   assert.equal(cohRes.stats.sensNTotal, 22);
   assert.ok(Number(cohRes.stats.sensAdjOr) > 0);
+});
+
+test("v17 gates: fixture_prospero_source, search export raw integrity (truncated, non-contiguous, peer review, date mismatch), checkDocumentDepth", () => {
+  const fixProsp = {
+    prosperoId: "CRD42025614892",
+    verified: true,
+    registryUrl: "https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42025614892",
+    registeredTitle: "Bacillus Calmette-Guerin Vaccination Against Tuberculosis",
+    registeredAuthors: "Dr. Ananya Subramanian",
+    registeredDate: "2025-10-14",
+    source: "QA Test Fixture PROSPERO Registry HTTP JSON Endpoint",
+    capturedResponseFile: "sr-prospero-registration-record.pdf",
+    fetchedAt: "2026-12-17T00:00:00Z",
+    responseSha256: "abcdef0123456789abcdef01"
+  };
+  assert.ok(gates.checkProsperoVerificationLog("CRD42025614892", fixProsp, "Bacillus Calmette-Guerin Vaccination Against Tuberculosis", "Dr. Ananya Subramanian").some((e) => e.code === "fixture_prospero_source"));
+
+  const truncExp = [{ database: "OpenAlex", fileName: "oa.csv", fileSha256: "a", totalHits: 120, records: [{ record_id: "OA-01", doi: "10.1000/a", title: "BCG trial A" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(truncExp, null).some((e) => e.code === "truncated_search_export"));
+
+  const nonContig = [{ database: "OpenAlex", fileName: "oa.csv", fileSha256: "a", totalHits: 2, records: [{ record_id: "OA-01", doi: "10.1000/a", title: "Trial 1" }, { record_id: "OA-04", doi: "10.1000/b", title: "Trial 4" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(nonContig, null).some((e) => e.code === "non_contiguous_export_ids"));
+
+  const peerRev = [{ database: "Crossref", fileName: "cr.csv", fileSha256: "b", totalHits: 1, records: [{ record_id: "CR-01", doi: "10.3410/f.1", title: "Faculty Opinions recommendation of BCG protection" }] }];
+  assert.ok(gates.checkSearchExportIntegrity(peerRev, null).some((e) => e.code === "peer_review_artefact_in_export"));
+
+  const dateMis = gates.checkSearchExportIntegrity([{ database: "PubMed", fileName: "pm.csv", records: [{ record_id: "PM-01", pmid: "18891458", title: "Aronson" }] }], null, { searchThroughDate: "2026-11-30", executedAt: "2026-12-17T02:00:00Z" });
+  assert.ok(dateMis.some((e) => e.code === "search_date_mismatch"));
+
+  const shallowThesis = gates.checkDocumentDepth("thesis", [
+    { id: "abstract", text: "Short abstract." },
+    { id: "literature", text: Array.from({ length: 450 }, () => "word").join(" ") }
+  ], 22);
+  assert.ok(shallowThesis.some((e) => e.code === "thesis_rol_depth_insufficient"));
+  assert.ok(shallowThesis.some((e) => e.code === "thesis_total_depth_insufficient"));
+  assert.ok(shallowThesis.some((e) => e.code === "thesis_ref_count_insufficient"));
+
+  const deepThesis = gates.checkDocumentDepth("thesis", [
+    { id: "literature", text: Array.from({ length: 1650 }, () => "word").join(" ") },
+    { id: "discussion", text: Array.from({ length: 3000 }, () => "word").join(" ") }
+  ], 32);
+  assert.equal(deepThesis.length, 0);
 });

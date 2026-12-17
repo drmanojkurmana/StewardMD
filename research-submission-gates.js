@@ -466,7 +466,13 @@
           issues = issues.concat(checkProsperoVerificationLog(o.prosperoId || man.prosperoId || "", o.prosperoVerificationLog || man.prosperoVerificationLog, o.manuscript && o.manuscript.title, o.expectedAuthors || o.authorsText));
         }
         if (o.requireSearchExportIntegrity || (Array.isArray(o.searchExports) && o.searchExports.length)) {
-          issues = issues.concat(checkSearchExportIntegrity(o.searchExports, o.identifierVerificationLog));
+          issues = issues.concat(checkSearchExportIntegrity(o.searchExports, o.identifierVerificationLog, {
+            searchThroughDate: o.searchThroughDate || man.searchThroughDate || "",
+            executedAt: o.executedAt || man.executedAt || ""
+          }));
+        }
+        if (o.requireDocumentDepth || o.enforceDepthGate) {
+          issues = issues.concat(checkDocumentDepth(o.studyType || (man && man.studyType) || (o.isThesisMode ? "thesis" : ""), (man && man.sections) || o.sections, Array.isArray(o.references) ? o.references.length : o.refCount));
         }
         if (o.requirePrismaRecordDerivation || o.prismaCounts !== undefined || o.searchExports !== undefined || o.screeningRecords !== undefined) {
           issues = issues.concat(checkPrismaRecordDerivation(o.prismaCounts, o.searchExports, o.screeningRecords));
@@ -1054,6 +1060,23 @@
         message: "PROSPERO verification log does not confirm verified registration for " + idTrim + "."
       });
     }
+    if (/fixture|test|demo|mock|stub|synthetic/i.test(String(prosperoLog.source || ""))) {
+      issues.push({
+        severity: "P0",
+        code: "fixture_prospero_source",
+        prosperoId: idTrim,
+        source: String(prosperoLog.source || ""),
+        message: "PROSPERO verification source ('" + prosperoLog.source + "') is a fixture/demo source; fetch the live NIHR PROSPERO record or upload the official registration certificate PDF."
+      });
+    }
+    if (!String(prosperoLog.capturedResponseFile || prosperoLog.capturedResponseBody || "").trim()) {
+      issues.push({
+        severity: "P0",
+        code: "unverified_prospero",
+        prosperoId: idTrim,
+        message: "PROSPERO verification record for " + idTrim + " must reference a captured registry document file (capturedResponseFile) in the submission package so responseSha256 is independently verifiable."
+      });
+    }
     if (!String(prosperoLog.registryUrl || "").trim() || !String(prosperoLog.registeredTitle || "").trim() || !String(prosperoLog.registeredDate || "").trim() || !String(prosperoLog.source || "").trim() || !String(prosperoLog.fetchedAt || prosperoLog.verifiedAt || "").trim() || String(prosperoLog.responseSha256 || "").trim().length < 16) {
       issues.push({
         severity: "P0",
@@ -1099,10 +1122,24 @@
     return issues;
   }
 
-  function checkSearchExportIntegrity(searchExports, identifierLog) {
+  function checkSearchExportIntegrity(searchExports, identifierLog, opt) {
     var issues = [];
+    var o = opt || {};
     var exps = Array.isArray(searchExports) ? searchExports : [];
     if (!exps.length) return issues;
+    if (o.searchThroughDate && o.executedAt) {
+      var stIso = String(o.searchThroughDate).trim().slice(0, 10);
+      var exIso = String(o.executedAt).trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(stIso) && /^\d{4}-\d{2}-\d{2}$/.test(exIso) && stIso !== exIso) {
+        issues.push({
+          severity: "P0",
+          code: "search_date_mismatch",
+          searchThroughDate: stIso,
+          executedAt: exIso,
+          message: "Stated search cutoff date (" + stIso + ") contradicts live database execution date (" + exIso + ")."
+        });
+      }
+    }
     var byPmid = {};
     var byDoi = {};
     var hasLog = !!(identifierLog && typeof identifierLog === "object" && (Array.isArray(identifierLog.records) || typeof identifierLog.records === "object"));
@@ -1139,12 +1176,52 @@
         });
       }
       var numPmids = [];
+      var seqNums = [];
       var reportedCrossref = false;
       var reportedUnverified = false;
+      var reportedPeerReview = false;
+      if (ex.totalHits != null && isFinite(Number(ex.totalHits)) && Number(ex.totalHits) > recs.length && !String(ex.samplingRule || "").trim()) {
+        issues.push({
+          severity: "P0",
+          code: "truncated_search_export",
+          database: dbName,
+          totalHits: Number(ex.totalHits),
+          retrievedCount: recs.length,
+          message: "Database " + dbName + " reported " + Number(ex.totalHits) + " total hits, but only " + recs.length + " records were retrieved without a documented filter or deterministic samplingRule."
+        });
+      }
+      if (ex.searchThroughDate && ex.executedAt) {
+        var dbSt = String(ex.searchThroughDate).trim().slice(0, 10);
+        var dbEx = String(ex.executedAt).trim().slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dbSt) && /^\d{4}-\d{2}-\d{2}$/.test(dbEx) && dbSt !== dbEx) {
+          issues.push({
+            severity: "P0",
+            code: "search_date_mismatch",
+            database: dbName,
+            searchThroughDate: dbSt,
+            executedAt: dbEx,
+            message: "Database " + dbName + " states search-through date " + dbSt + " vs execution date " + dbEx + "."
+          });
+        }
+      }
       for (var ri = 0; ri < recs.length; ri++) {
         var row = recs[ri] || {};
         var rp = row.pmid != null ? String(row.pmid).trim() : "";
         var rd = row.doi != null ? String(row.doi).trim().toLowerCase() : "";
+        var ridMatch = String(row.record_id || "").match(/^[A-Z]+-(\d+)$/);
+        if (ridMatch) {
+          seqNums.push(Number(ridMatch[1]));
+        }
+        if (!reportedPeerReview && /\bfaculty opinions\b|\bpeer review\b|\bdecision letter\b|\bauthor response\b|\breferee report\b/i.test(String(row.title || ""))) {
+          reportedPeerReview = true;
+          issues.push({
+            severity: "P0",
+            code: "peer_review_artefact_in_export",
+            database: dbName,
+            title: String(row.title || ""),
+            message: "Export " + dbName + " includes a peer-review/recommendation artefact ('" + String(row.title || "") + "') instead of an original research article."
+          });
+        }
         if (isCrossref && rp && !reportedCrossref) {
           reportedCrossref = true;
           issues.push({
@@ -1187,6 +1264,93 @@
           }
         }
       }
+      if (seqNums.length >= 2 && seqNums.length === recs.length) {
+        seqNums.sort(function (a, b) { return a - b; });
+        for (var si = 0; si < seqNums.length; si++) {
+          if (seqNums[si] !== si + 1) {
+            issues.push({
+              severity: "P0",
+              code: "non_contiguous_export_ids",
+              database: dbName,
+              expectedSeq: si + 1,
+              actualSeq: seqNums[si],
+              message: "Export " + dbName + " has non-contiguous record_id sequence (expected #" + (si + 1) + ", found #" + seqNums[si] + "), indicating post-hoc curation."
+            });
+            break;
+          }
+        }
+      }
+    }
+    return issues;
+  }
+
+  function countWordsSimple(text) {
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    return s ? s.split(" ").length : 0;
+  }
+
+  function checkDocumentDepth(docType, sectionsInput, refCount) {
+    var issues = [];
+    var dt = String(docType || "").toLowerCase();
+    var totalWords = 0;
+    var rolWords = 0;
+    if (Array.isArray(sectionsInput)) {
+      for (var i = 0; i < sectionsInput.length; i++) {
+        var sec = sectionsInput[i] || {};
+        if (sec.id === "title" || sec.id === "keywords") continue;
+        var w = countWordsSimple(sec.text || "");
+        totalWords += w;
+        if (sec.id === "literature" || /review of literature/i.test(String(sec.heading || ""))) {
+          rolWords += w;
+        }
+      }
+    } else if (sectionsInput && typeof sectionsInput === "object") {
+      for (var k in sectionsInput) {
+        if (!Object.prototype.hasOwnProperty.call(sectionsInput, k) || k === "title" || k === "keywords") continue;
+        var wk = countWordsSimple(sectionsInput[k]);
+        totalWords += wk;
+        if (k === "literature" || /review/i.test(k)) {
+          rolWords += wk;
+        }
+      }
+    }
+    if (dt === "thesis" || dt.indexOf("thesis") >= 0 || dt.indexOf("dissertation") >= 0) {
+      if (rolWords < 1500) {
+        issues.push({
+          severity: "P0",
+          code: "thesis_rol_depth_insufficient",
+          rolWords: rolWords,
+          requiredWords: 1500,
+          message: "Thesis Review of Literature is only " + rolWords + " words (minimum 1,500 words across themed subsections required for postgraduate university submission)."
+        });
+      }
+      if (totalWords < 3400) {
+        issues.push({
+          severity: "P0",
+          code: "thesis_total_depth_insufficient",
+          totalWords: totalWords,
+          requiredWords: 3400,
+          message: "Thesis core chapter prose is only " + totalWords + " words (minimum 3,400 core words / ~6,500 total dissertation words required)."
+        });
+      }
+      if (refCount != null && Number(refCount) < 30) {
+        issues.push({
+          severity: "P0",
+          code: "thesis_ref_count_insufficient",
+          refCount: Number(refCount),
+          requiredRefs: 30,
+          message: "Thesis cites only " + Number(refCount) + " references (minimum 30 peer-reviewed citations required for dissertation Review of Literature and Discussion)."
+        });
+      }
+    } else if (sectionsInput && totalWords > 0 && totalWords < 1600) {
+      issues.push({
+        severity: "P0",
+        code: "manuscript_depth_insufficient",
+        docType: dt,
+        totalWords: totalWords,
+        requiredWords: 1600,
+        message: "Manuscript body depth (" + totalWords + " words) is below the 1,600-word journal submission floor."
+      });
     }
     return issues;
   }
@@ -1420,6 +1584,7 @@
     checkPrismaRecordDerivation: checkPrismaRecordDerivation,
     checkProsperoVerificationLog: checkProsperoVerificationLog,
     checkSearchExportIntegrity: checkSearchExportIntegrity,
+    checkDocumentDepth: checkDocumentDepth,
     checkCohortBalanceConsistency: checkCohortBalanceConsistency,
     checkIdentifierConsistency: checkIdentifierConsistency,
     checkIdentifierVerificationLog: checkIdentifierVerificationLog,
