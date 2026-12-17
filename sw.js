@@ -99,6 +99,8 @@ self.addEventListener("fetch", function (e) {
   // NEVER cache API responses (e.g. /api/ghis/* carries live PHI — labs, radiology,
   // patient lists). Let them go straight to the network so nothing is persisted.
   if (url.pathname.indexOf("/api/") === 0) return;
+  // Media needs byte-range (206) replies; a cached full response breaks playback in WebKit.
+  if (req.headers.get("range") || /\.mp4$/.test(url.pathname)) return;
 
   // RadioAnatome 3D geometry (/atlas/3d/*.bin.gz, ~31 MB in total) is fetched on demand by
   // atlas3d.js. Keep it out of the versioned SW cache: every CACHE bump would otherwise
