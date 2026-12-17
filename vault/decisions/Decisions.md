@@ -13239,6 +13239,6 @@ Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.l
 Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
 belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
 page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
-`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: Manrope, line icons,
-soft tint for the open row instead of white on solid teal.
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: line icons,
+soft tint for the open row instead of white on solid teal. Typeface stays the Apple system face (SF Pro), as in Apple's Settings.
 

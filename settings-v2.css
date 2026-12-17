@@ -210,6 +210,11 @@ html body>.sv2-inpane.sv2-inpane:not(#hvSheet):not(#sv2_){position:fixed!importa
 /* Sheets that sit on a dimmed backdrop become a plain page in the pane. */
 html body>#pfSetupRoot.sv2-inpane{align-items:stretch!important;justify-content:stretch!important;padding:0!important;background:var(--sv2-pane-bg,#f2f2f7)!important}
 html body>#pfSetupRoot.sv2-inpane .pfs-card{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important;padding-left:max(28px,calc((100% - 664px)/2))!important;padding-right:max(28px,calc((100% - 664px)/2))!important}
+html body .sv2-inpane .sv2-pane-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;margin:0 6px 0 -6px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sbr-acc,#0f766e);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .sv2-inpane .sv2-pane-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body .sv2-inpane .sv2-pane-back:active{background:rgba(127,127,127,.16)}
+html body .sv2-inpane[data-sv2-sub] .smd-modal-header:has(.sv2-pane-back){justify-content:flex-start;gap:4px}
+html body .sv2-inpane[data-sv2-sub]:has(.sv2-pane-back) .smd-modal-close{display:none!important}
 html body>.smd-modal.sv2-inpane{align-items:stretch!important;justify-content:stretch!important;padding:0!important;pointer-events:auto!important;background:var(--sv2-pane-bg,#f2f2f7)!important}
 html body>.smd-modal.sv2-inpane .smd-modal-inner{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;animation:none!important}
 
@@ -217,7 +222,7 @@ html body>.smd-modal.sv2-inpane .smd-modal-inner{width:100%!important;max-width:
    The same calm language as the classic sidebar: the app's own typeface, one-colour line icons instead of a
    rainbow of coloured tiles, small quiet group labels, hairline dividers, a plain Back chevron, and a soft tint
    (not a solid fill) for the row whose page is open on iPad. Kill switch: localStorage smd_settings_classic = "0". */
-html body #sbrSettings.sv2.sv2-classic{font-family:'Manrope','Atkinson Hyperlegible Next','Inter Variable','Noto Sans Telugu','Noto Sans Devanagari',-apple-system,system-ui,sans-serif;--v2-bg:#f3f4f6;--v2-sep:rgba(20,32,43,.12)}
+html body #sbrSettings.sv2.sv2-classic{--v2-bg:#f3f4f6;--v2-sep:rgba(20,32,43,.12)}
 html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-classic{--v2-bg:#0b0b0c;--v2-card:#18181a;--v2-sep:rgba(255,255,255,.1)}
 html body #sbrSettings.sv2.sv2-classic .sv2-nav-t{font-weight:700;font-size:17px;letter-spacing:-.01em}
 html body #sbrSettings.sv2.sv2-classic .sbr-round-back{background:transparent;color:var(--v2-acc)}

@@ -1835,6 +1835,7 @@
     n.classList.add("sv2-inpane");
     paneSync();
     if (sub) n.setAttribute("data-sv2-sub", ""); else if (paneHosted.length === 1) n.removeAttribute("data-sv2-sub");
+    if (sub) paneBack(n);
     document.documentElement.classList.add("sv2-hosting");
     if (!paneWatch) paneWatch = setInterval(function () {
       if (!document.getElementById("sbrSettings")) { paneDone(); return; }
@@ -1846,6 +1847,7 @@
     if (!n && !onlyIfEmpty) return;
     if (n) {
       n.classList.remove("sv2-inpane"); n.removeAttribute("data-sv2-sub"); n.style.removeProperty("--sv2-pane-x");
+      var pb = n.querySelector(".sv2-pane-back"); if (pb && pb.parentNode) pb.parentNode.removeChild(pb);
       var i = paneHosted.indexOf(n); if (i >= 0) paneHosted.splice(i, 1);
     }
     if (!paneHosted.length) {
@@ -1854,6 +1856,16 @@
       var ov = document.getElementById("sbrSettings");
       if (ov && ov.__paneSel) { ov.__paneSel = ""; v2markSel(ov); }
     }
+  }
+  /* A page opened from inside a pane page (About > Privacy policy) gets a Back chevron in its own header, as in
+     Apple's Settings, when it has none of its own (the shared sheet and Experimental bring theirs). */
+  function paneBack(n) {
+    if (n.id === "hvSheet" || n.id === "sbrExperimental" || !n.firstElementChild || n.querySelector(".sbr-push-back")) return;
+    var host = n.querySelector(".smd-modal-header") || n.querySelector(".smd-modal-inner") || n;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sbr-round-back sbr-push-back sv2-pane-back"; b.setAttribute("aria-label", "Back"); b.innerHTML = CHEV_L;
+    b.addEventListener("click", function (e) { e.stopPropagation(); paneCloseEl(n); });
+    host.insertBefore(b, host.firstChild);
   }
   function paneCloseEl(n) {
     try {

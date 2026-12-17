@@ -203,7 +203,7 @@ try {
       ok(s0.pages.length === 1 && s0.listOk, `${tag}: list on the left, one page on the right (${JSON.stringify({ pages: s0.pages, listOk: s0.listOk })})`);
       const look = await ev(LOOK);
       ok(look.classic, `${tag}: classic look is on`);
-      ok(/manrope/i.test(look.font), `${tag}: rows use the app's typeface (${look.font.slice(0, 40)})`);
+      ok(/^-apple-system/.test(look.font), `${tag}: rows use the Apple system typeface (SF Pro on the iPad) (${look.font.slice(0, 40)})`);
       ok(/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg), `${tag}: icons have no coloured tile (${look.tileBg})`);
       ok(!/rgb\(255, 255, 255\)/.test(look.selInk), `${tag}: the open row is a soft tint, not white text on a solid fill (${look.selInk})`);
       const cut0 = await ev(CUT);

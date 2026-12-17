@@ -115,7 +115,7 @@ non vibe coded and all should open by side" / "all should open here itself".
   Experimental, `SMD_PROFILE_SETUP.close`, else the page's own Close/Back button). Opened from inside a pane page
   (`data-sv2-sub`): keeps Back, which returns to that page. Escape closes the pane page first. Phones unchanged.
   Kill switch: `localStorage smd_settings_pane = "0"`.
-- Classic look (`#sbrSettings.sv2-classic`, end of the split section in `settings-v2.css`): Manrope, accent line icons
+- Classic look (`#sbrSettings.sv2-classic`, end of the split section in `settings-v2.css`): the Apple system typeface (SF Pro, set by `settings-ui.css`; the classic sidebar's Manrope was tried and dropped), accent line icons
   with no coloured tiles (red in the safety group), small uppercase group labels, 12 px cards with a hairline, plain
   accent Back chevron, outline Beta pill; on iPad no chevrons in the list and a soft accent tint for the open row (was
   white on solid teal). Kill switch: `localStorage smd_settings_classic = "0"`.
