@@ -14,7 +14,7 @@
       "regimenLabel": "Dual antiplatelet + anticoagulation + reperfusion & secondary prevention",
       "steps": [
         "Aspirin 300 mg + a second antiplatelet (ticagrelor/clopidogrel); analgesia, oxygen only if hypoxic.",
-        "STEMI: primary PCI (or thrombolysis if PCI unavailable) — time-critical.",
+        "STEMI: primary PCI (or thrombolysis if PCI unavailable); time-critical.",
         "NSTE-ACS: anticoagulate (e.g. fondaparinux/LMWH) and risk-stratify (GRACE) for early angiography.",
         "Start high-intensity statin, beta-blocker and ACE-inhibitor as tolerated; add a non-statin agent (ezetimibe, a PCSK9 inhibitor, inclisiran or bempedoic acid) if LDL cholesterol stays at 70 mg/dL (1.8 mmol/L) or more on the maximum tolerated statin, and recheck lipids 4 to 8 weeks after any change (2025 ACC/AHA).",
         "Continuous monitoring; treat arrhythmia/heart failure.",
@@ -27,7 +27,7 @@
           "dose": "300 mg loading, then 75 mg maintenance",
           "route": "PO",
           "freq": "loading once, then once daily",
-          "why": "Immediate antiplatelet — reduces thrombus propagation; give as soon as ACS suspected."
+          "why": "Immediate antiplatelet: reduces thrombus propagation; give as soon as ACS suspected."
         },
         {
           "composition": "ticagrelor",
@@ -91,7 +91,7 @@
       "evidence": {
         "source": "Harrison 22e · ESC ACS",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Acute Coronary Syndromes (STEMI/NSTE-ACS)",
+          "Harrison's Principles of Internal Medicine, 22e: Acute Coronary Syndromes (STEMI/NSTE-ACS)",
           "ESC 2023 Guidelines for the Management of Acute Coronary Syndromes",
           "ACC/AHA Guideline for Coronary Artery Disease / ACS",
           "Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI guideline for the management of patients with acute coronary syndromes. J Am Coll Cardiol 2025; doi 10.1016/j.jacc.2024.11.009"
@@ -101,7 +101,7 @@
   ],
   "decision": {
     "status": "red",
-    "label": "Time-critical — reperfusion + dual antiplatelet"
+    "label": "Time-critical: reperfusion + dual antiplatelet"
   },
   "antibioticRelevant": false,
   "confirm": "Ischaemic chest pain ± ECG changes and troponin rise. Distinguish STEMI from NSTE-ACS by ECG.",
