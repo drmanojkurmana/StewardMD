@@ -318,6 +318,8 @@ try {
           await click(`#sbrSettings .sv2-root [data-sbr-act="${id}"]`); await sleep(1900);
           const s = await ev(STATE);
           if (s.hosted.length) ok(inPane(s), `${tag}: ${id} still opens beside the list`);
+          const pc = await ev(`(() => { const sh = document.getElementById('hvSheet'); const b = sh && sh.classList.contains('on') && sh.querySelector('.hv-tg.on,.hv-acct-btn:not(.out)'); return b ? getComputedStyle(b).backgroundColor : ''; })()`);
+          if (pc) ok(!/rgb\((15, 118, 110|14, 110, 99|45, 212, 191|47, 145, 132)\)/.test(pc), `${tag}: ${id}: its switch or button is not teal (${pc})`);
           await shot(`${tag}-${id}`);
         }
         await closeSettings();

@@ -262,7 +262,7 @@ html[data-sv2-tint="blue"] body:is(.dark,.v3-dark){--sv2-t:#0a84ff;--sv2-t-soft:
 html[data-sv2-tint="navy"]{--sv2-t:#1f3b63;--sv2-t-soft:#e7edf6}
 html[data-sv2-tint="navy"] body:is(.dark,.v3-dark){--sv2-t:#5a86c5;--sv2-t-soft:#14243a}
 html[data-sv2-tint] body #sbrSettings.sv2.sv2-classic{--v2-acc:var(--sv2-t);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft)}
-html[data-sv2-tint] body :is(.sv2-inpane,#hvSheet.sbr-pushed){--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft);--rds-primary:var(--sv2-t);--rds-primary-soft:var(--sv2-t-soft);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t)}
+html[data-sv2-tint] body :is(.sv2-inpane,#hvSheet.sbr-pushed){--hp:var(--sv2-t);--v3-primary:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft);--rds-primary:var(--sv2-t);--rds-primary-soft:var(--sv2-t-soft);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t)}
 
 /* ================= Sidebar drawer: solid, never see-through =================
    The drawer was frosted glass in every app look, so the home screen showed through it as mint
