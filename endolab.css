@@ -86,7 +86,7 @@ body.edl-lock { overflow: hidden; }
 .edl-btn span:last-child { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .edl-btn.edl-big { flex-grow: 1.4; background: var(--el-s2); }
 .edl-btn.down, .edl-btn.on { background: var(--el-acc-fill); border-color: var(--el-acc); }
-.edl-row-sm .edl-btn { min-height: 44px; flex-direction: row; gap: 6px; }
+.edl-row-sm .edl-btn { min-height: 48px; }   /* icon over label: five buttons fit a 375px phone without cutting labels */
 .edl-row-sm .edl-ic { font-size: 18px; }
 .edl-caps { width: 100%; max-width: 560px; margin-top: 10px; }
 .edl-caps p { margin: 0 0 6px; }
