@@ -28,6 +28,8 @@ function fakeNode() {
     setAttribute: (k, v) => { n.attrs[k] = String(v); },
     removeAttribute: (k) => { delete n.attrs[k]; },
     getAttribute: (k) => n.attrs[k],
+    _ls: {},
+    addEventListener: (t, f) => { n._ls[t] = f; },
   };
   return n;
 }
@@ -170,4 +172,107 @@ test("probe: a rejected fetch records its message instead of being swallowed", a
   for (let i = 0; i < 100 && !m.read(Date.now(), "download").err; i++) { try { vm.runInContext("0", g); } catch (e) {} await sleep(10); }
   stop();
   assert.equal(m.read(Date.now(), "download").err, "Load failed");
+});
+
+/* Owner's iPhone, 2026-12-17: "97%, about 3 s left" for 30+ minutes on a 294.6 MB update. The estimate comes from the
+ * probe, so once it reaches its ceiling it must stop counting down. */
+test("meter: once the estimate reaches its ceiling there is no countdown", () => {
+  const { SMD_OTA } = load();
+  const m = SMD_OTA._meter(10 * MB);
+  m.sample(4 * MB, 1000);
+  const t = Date.now();
+  m.read(t, "download");
+  const r = m.read(t + 5000, "download");   // 5 s at 4 MB/s is past 10 MB: the estimate sits at 97%
+  assert.equal(r.capped, true, "estimate is flagged as capped");
+  assert.equal(r.eta, null, "no ETA once capped: " + r.eta);
+  const r2 = m.read(t + 15000, "download");
+  assert.ok(r2.cappedFor >= 9000, "how long it has sat at the ceiling is known: " + r2.cappedFor);
+});
+
+test("card: a capped estimate says 'Still downloading' with time so far, no percent and no 's left'", () => {
+  const { SMD_OTA } = load();
+  const host = fakeHost();
+  const pu = SMD_OTA.progressUI(host);
+  const m = SMD_OTA._meter(Math.round(294.6 * MB));
+  m.sample(300 * MB, 1000);   // fast enough to reach the ceiling inside the 20 s "waiting" window
+  const t = Date.now();
+  m.read(t, "download");
+  const info = m.read(t + 2000, "download");
+  info.elapsed = 31 * 60000;
+  info.attempt = 1;
+  pu.update(97, "", info);
+  assert.equal(host.querySelector(".otp-ph").textContent, "Still downloading");
+  assert.equal(host.querySelector(".otp-pc").textContent, "", "no near-full percent");
+  assert.doesNotMatch(host.querySelector(".otp-sp").textContent, /left/, "no countdown: " + host.querySelector(".otp-sp").textContent);
+  assert.match(host.querySelector(".otp-sp").textContent, /min so far/, "time so far is shown: " + host.querySelector(".otp-sp").textContent);
+  assert.match(host.querySelector(".otp-mb").textContent, /294\.6 MB/);
+  assert.equal(host.querySelector(".otp-bar")._classes.ind, true, "bar shows it is working without claiming a percent");
+  info.attempt = 2; pu.update(97, "", info);
+  assert.match(host.querySelector(".otp-sp").textContent, /second try/, "a second try is named");
+});
+
+test("card: fail(message, retry) keeps the card as a plain error with a Try again button", () => {
+  const { SMD_OTA } = load();
+  const host = fakeHost();
+  const pu = SMD_OTA.progressUI(host);
+  let retried = 0;
+  pu.fail("The connection was too slow or dropped.", () => { retried++; });
+  assert.equal(host.hidden, false, "card stays visible");
+  assert.match(host.innerHTML, /Try again/);
+  assert.match(host.innerHTML, /role="alert"/);
+  assert.equal(host.querySelector(".otp-msg").textContent, "The connection was too slow or dropped.");
+  host.querySelector(".otp-retry")._ls.click();
+  assert.equal(retried, 1, "Try again runs the retry");
+  const host2 = fakeHost(); const pu2 = SMD_OTA.progressUI(host2); pu2.fail();
+  assert.equal(host2.hidden, true, "fail() with no message still hides the card (banner)");
+});
+
+function fakeUpdater() {
+  const u = { downloads: [], sets: [], nexts: [], listeners: [], resolvers: [] };
+  u.plugin = {
+    download: (args) => { u.downloads.push(args); return new Promise((res, rej) => u.resolvers.push({ res, rej })); },
+    set: (a) => { u.sets.push(a); return Promise.resolve(); },
+    next: (a) => { u.nexts.push(a); return Promise.resolve(); },
+    addListener: (ev, fn) => { u.listeners.push(fn); return Promise.resolve({ remove: () => {} }); },
+  };
+  return u;
+}
+const PENDING = () => ({ version: 1009, zipUrl: "https://stewardmd.pages.dev/api/ota/file/" + "d".repeat(64), zipHash: "d".repeat(64), zipSize: 294 * MB });
+
+test("install: a second request for the version already downloading joins it instead of starting another", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = fakeUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  const silent = g.SMD_OTA.install(PENDING(), null, false);           // Automatic updates, on open
+  await sleep(5);
+  const seen = [];
+  const tapped = g.SMD_OTA.install(PENDING(), (pct, label, info) => { if (info) seen.push(info); });   // Settings tap
+  await sleep(20);
+  assert.equal(u.downloads.length, 1, "one native download, not two (got " + u.downloads.length + ")");
+  u.resolvers[0].res({ id: "abc" });
+  const [a, b] = await Promise.all([silent, tapped]);
+  assert.equal(a.ok, true); assert.equal(b.ok, true);
+  assert.deepEqual(u.nexts.map((x) => x.id), ["abc"], "the silent path queues it");
+  assert.deepEqual(u.sets.map((x) => x.id), ["abc"], "the tap applies it now");
+  assert.ok(seen.length > 0, "the joining caller still gets a progress card");
+  const third = g.SMD_OTA.install(PENDING(), null, false);
+  await sleep(5);
+  assert.equal(u.downloads.length, 2, "after it settles, a new request starts a new download");
+  u.resolvers[1].res({ id: "def" }); await third;
+});
+
+test("install: a retry after a timeout is shown as a second try that starts over", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = fakeUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  const seen = [];
+  const run = g.SMD_OTA.install(PENDING(), (pct, label, info) => { if (info) seen.push(info); });
+  await sleep(20);
+  u.resolvers[0].rej(new Error("Timed out downloading bundle"));
+  await sleep(20);
+  assert.equal(u.downloads.length, 2, "one automatic retry");
+  assert.equal(seen[seen.length - 1].attempt, 2, "the card knows it is the second try");
+  u.resolvers[1].rej(new Error("Timed out downloading bundle"));
+  const res = await run;
+  assert.equal(res.ok, false); assert.equal(res.error, "network");
 });
