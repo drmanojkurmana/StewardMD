@@ -64,7 +64,7 @@
   // route, titration and renal-adjustment principles. Verify locally." That frame named "renal", so the
   // renal section was shown instead of the adult dose (owner transcript, 2026-09-19). The leading
   // population word is authoritative; the frame after the dash is not part of the ask.
-  var REWRITE = /^\s*(adult|paediatric|pediatric|renal-adjusted|hepatic-adjusted|pregnancy)\s+(?:first-line\s+drug\s+and\s+)?dos(?:e|ing)\s+(?:of\s+)?(.+?)(?:\s+for\s+.+)?$/i;
+  var REWRITE = /^\s*(adult|paediatric|pediatric|renal-adjusted|hepatic-adjusted|pregnancy)\s+(?:first-line\s+drug\s+and\s+)?dos(?:e|ing)\s+(?:of\s+)?(.+?)(?:\s+for\s+(.+))?$/i;
   var POP = { adult: "adult", paediatric: "ped", pediatric: "ped", "renal-adjusted": "renal", "hepatic-adjusted": "hepatic", pregnancy: "pregnancy" };
 
   // -> { name, section } for a dose question, else null.
@@ -246,6 +246,14 @@
     return md.join("\n");
   }
 
+  // Does the dose text name the thread's disease? Words of five letters or more, matched on their first six.
+  function covers(data, topic) {
+    var d = data || {}, hay = norm(String(d.gold || "") + " " + String(d.adult_dose || ""));
+    var ws = String(topic).toLowerCase().match(/[a-z]{5,}/g) || [];
+    ws = ws.filter(function (w) { return !/^(acute|chronic|severe|adult|adults|disease|syndrome|management|treatment|infection)$/.test(w); });
+    return !ws.length || ws.some(function (w) { return hay.indexOf(w.slice(0, 6)) >= 0; });
+  }
+
   /* ── entry point ─────────────────────────────────────────────────────────────────────────── */
   // -> Promise<{ text, drug, section } | null>. null means "not a dose question I can answer from
   // the database" and the caller must run its normal grounded answer.
@@ -253,12 +261,15 @@
     deps = deps || {};
     var W = (typeof window !== "undefined") ? window : {};
     var M = deps.MEDAPI || W.MEDAPI, fuzzy = deps.DrugFuzzy || W.DrugFuzzy;
-    var it = intent(q);
+    var it = intent(q), rw = REWRITE.exec(String(q || "").split(/\s+[—–-]\s+/)[0].trim()), topic = (rw && rw[3]) || "";
     if (!it || !M || !M.structured) return Promise.resolve(null);
     return resolve(it.name, { MEDAPI: M, DrugFuzzy: fuzzy }).then(function (hit) {
       if (!hit) return null;
       return Promise.resolve(M.structured(hit.name)).then(function (resp) {
         if (!resp || !resp.found) return null;
+        // Asked inside a disease thread: the label answers only if it lists that use. "dose of magnesium" after acute severe asthma
+        // came back as the dietary supplement dose (iPhone 2026-12-16); without a match the normal answer runs.
+        if (topic && !covers(resp.data, topic)) return null;
         var text = render(hit, it.section, resp, it.name);
         return text ? { text: text, drug: hit.name, section: it.section, engine: "drugdb" } : null;
       }, function () { return null; });

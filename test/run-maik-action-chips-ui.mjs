@@ -87,7 +87,7 @@ try {
     await ev(BUILD); await sleep(250);
     const m = JSON.parse(await ev(MEASURE));
     console.log(`   ${width}px: Research chip ${m.w}x${m.h}px  text="${m.text}"  spill=${m.spillW}x${m.spillH}  overlapsHelp=${m.overlapsHelp}`);
-    ok(m.text === "Research", `${width}px: the label is still "Research"`);
+    ok(m.text === "Research on the web", `${width}px: the label is still "Research on the web"`);
     ok(m.w >= 70, `${width}px: the chip is at least 70px wide (measured ${m.w})`);
     ok(m.h <= 44, `${width}px: the chip is no taller than 44px (measured ${m.h})`);
     ok(!m.overlapsHelp, `${width}px: the chip box does not reach the "Was this helpful?" row`);

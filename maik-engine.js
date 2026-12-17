@@ -1450,12 +1450,12 @@
     }
     var KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC, guide = guideBookOn();
     var guideActive = !!(KB && KB.GUIDE);
-    var guideLines = !guide ? "" : (KB && KB.GUIDE_NEEDS_UPDATE) ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:#991b1b">Guidelines and textbooks need the latest app version from TestFlight. Until then MaiK reads the standard + cancer book.</div>' : dlLine("book", "Guideline book", guideMB(),
+    var guideLines = !guide ? "" : (KB && KB.GUIDE_NEEDS_UPDATE) ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:#991b1b">Guidelines and textbooks need the latest app version from TestFlight. Until then MaiK reads the standard + cancer knowledge base.</div>' : dlLine("book", "Guideline knowledge base", guideMB(),
         !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null, !guideActive) +
       (!pack ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">Meaning search needs the On-phone search pack (210 MB) from the model list above.</div>'
         : (KB && KB.NATIVE) ? ""   // iPhone: the vectors are part of the guideline book download (Rust reads them from disk)
         : dlLine("vec", "Guideline search data", GUIDE_VEC_MB, !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null, !guideActive));
-    var bookLine = (guide || !onc) ? "" : dlLine("book", "Cancer book", 45,
+    var bookLine = (guide || !onc) ? "" : dlLine("book", "Cancer knowledge base", 45,
       !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null,
       !(KB && KB.NAME === "maik-lite-kb-onco1.jsonl"));
     var vecLine = !(vec && canVec) ? "" : dlLine("vec", "Search data", 43,
@@ -1473,10 +1473,10 @@
           '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-booklevel="' + val + '" role="switch" aria-checked="' + on + '" aria-label="' + label + '"><span></span></button>' +
         '</div>';
     }
-    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Book on this phone">' +
-        '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Book on this phone (MaiK reads it before answering)</div>' +
-        (ragLinked() ? "" : '<div class="smd-nav-sub" style="padding:0 2px 6px;color:#991b1b;font-weight:600">Off: MaiK is not reading any book. Turn on "Check answers against the Knowledge Base" above, or pick a book below.</div>') +
-        choice("std", "Standard Knowledge Base", "The default book. Searched by words. No extra download.") +
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge base on this phone">' +
+        '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge base on this phone (MaiK reads it before answering)</div>' +
+        (ragLinked() ? "" : '<div class="smd-nav-sub" style="padding:0 2px 6px;color:#991b1b;font-weight:600">Off: MaiK is not reading the knowledge base. Turn on "Check answers against the Knowledge Base" above, or pick one below.</div>') +
+        choice("std", "Standard Knowledge Base", "The default. Searched by words. No extra download.") +
         choice("onco", "Standard + cancer notes", "Adds 13,209 cancer notes. One 45 MB download, applies after you restart the app.") +
         (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
         choice("guide", "Standard + cancer notes + guidelines and textbooks",
@@ -1579,25 +1579,25 @@
     });
   }
 
-  /* "Preparing the offline book" on the answering pack's card while the background warm-up builds the index (owner 2026-11-30:
+  /* "Preparing the offline knowledge base" on the answering pack's card while the background warm-up builds the index (owner 2026-11-30:
    * an orb loading animation until it is ready, then ask). Uses the same Thinking Orbs as MaiK's buffering state. */
   function bookPrepHTML(on) {
     var KB = window.SMD_MAIK_KB_STORE;
     if (!on || !KB || !KB.loading) return "";
     var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
     var crash = KB.GUIDE_CRASHED ? '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
-      '<span style="' + line + ';flex:1;color:#991b1b">The guidelines and textbooks book needed more memory than this phone had free, and the app restarted. MaiK is using the standard + cancer book for now.</span>' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The guidelines and textbooks knowledge base needed more memory than this phone had free, and the app restarted. MaiK is using the standard + cancer knowledge base for now.</span>' +
       '<button class="smd-nav-btn" data-me-guideretry style="margin:0;min-height:44px;flex:0 0 auto">Try again</button></div>' : "";
-    if (KB.ready && KB.ready()) return crash || '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
+    if (KB.ready && KB.ready()) return crash || '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline knowledge base ready. Ask MaiK anything.</div>';
     if (crash && !KB.loading()) return crash;
     var err = KB.lastError && KB.lastError();
     if (!KB.loading() && err) return '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
-      '<span style="' + line + ';flex:1;color:#991b1b">The offline book did not load (' + esc(err) + '). MaiK is answering from its own knowledge.</span>' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The offline knowledge base did not load (' + esc(err) + '). MaiK is answering from its own knowledge.</span>' +
       '<button class="smd-nav-btn" data-me-bookretry style="margin:0;min-height:44px;flex:0 0 auto">Retry</button></div>';
-    if (!KB.loading()) return _warmTried ? "" : '<div data-me-bookprep data-me-bookwarm style="' + line + ';margin-top:8px">Checking the offline book...</div>';
-    var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline book", "") : "";
+    if (!KB.loading()) return _warmTried ? "" : '<div data-me-bookprep data-me-bookwarm style="' + line + ';margin-top:8px">Checking the offline knowledge base...</div>';
+    var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline knowledge base", "") : "";
     return '<div data-me-bookprep role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;margin-top:10px">' + orb +
-      '<span style="' + line + '">Preparing the offline book, about 20 seconds. You can ask once it is ready.</span></div>';
+      '<span style="' + line + '">Preparing the offline knowledge base, about 20 seconds. You can ask once it is ready.</span></div>';
   }
   var _warmTried = false;
   function warmSoon(root) {
@@ -1630,7 +1630,7 @@
     root.querySelectorAll("[data-me-guideretry]").forEach(function (b) {
       b.addEventListener("click", function () {
         var K = window.SMD_MAIK_KB_STORE; if (K && K.retryGuide) K.retryGuide();
-        toast("The guidelines and textbooks book will load again after you restart the app.");
+        toast("The guidelines and textbooks knowledge base will load again after you restart the app.");
       });
     });
     root.querySelectorAll("[data-me-bookretry]").forEach(function (b) {
@@ -1666,7 +1666,7 @@
         var kind = b.getAttribute("data-me-bookdl"), KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC;
         var src = kind === "book" ? KB : BV;
         if (!src) return;
-        var label = kind === "book" ? (KB && KB.GUIDE ? "guideline book" : "cancer book") : "search data";
+        var label = kind === "book" ? (KB && KB.GUIDE ? "guideline knowledge base" : "cancer knowledge base") : "search data";
         var stop = src.subscribe ? src.subscribe(function (st) {
           var el = document.querySelector('[data-me-bookst="' + kind + '"]');
           if (el && st && st.downloading) el.textContent = "Downloading " + label + ", " + Math.round((st.frac || 0) * 100) + "%";
@@ -1674,7 +1674,7 @@
         b.disabled = true;
         var run = kind === "book" ? KB.ensure() : BV.load();
         Promise.resolve(run).then(function () {
-          toast(kind === "book" ? "Cancer book is on this phone." : "Search data is on this phone.");
+          toast(kind === "book" ? "The cancer knowledge base is on this phone." : "Search data is on this phone.");
         }, function () {
           toast("Download stopped. Tap Download to try again.");
         }).then(function () { if (stop) stop(); rerender(b, root); });
