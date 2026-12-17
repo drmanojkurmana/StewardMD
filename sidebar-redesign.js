@@ -1873,8 +1873,13 @@
       if (n.id === "hvSheet") { var j = paneHosted.indexOf(n); if (j >= 0) paneHosted.splice(j, 1); if (n.classList.contains("on")) popSheet(); if (!paneHosted.length) paneRelease(null, true); return; }
       else if (n.id === "sbrExperimental") closeExperimentalPage();
       else if (n.id === "pfSetupRoot" && window.SMD_PROFILE_SETUP && SMD_PROFILE_SETUP.close) SMD_PROFILE_SETUP.close();
+      else if ((n.classList.contains("smd-modal") || n.classList.contains("smd-modal-backdrop")) && typeof window.closeModal === "function") {
+        // About > Privacy and the other info pages share one backdrop: closing one closes both, so both leave the pane.
+        window.closeModal();
+        paneHosted.slice().forEach(function (h) { if (h !== n && (h.classList.contains("smd-modal") || h.classList.contains("smd-modal-backdrop"))) paneRelease(h); });
+      }
       else {
-        var b = n.querySelector('.smd-modal-close,.smdaw-x,[data-sexp="close"],[aria-label="Close"],[aria-label^="Close "],[aria-label="Back"],[aria-label^="Back "]');
+        var b = n.querySelector('.smd-modal-close,.smdaw-x,[data-sexp="close"],[aria-label="Close"],[aria-label^="Close "],[aria-label="Back"]:not(.sv2-pane-back),[aria-label^="Back "]');
         if (b) b.click();
         if (paneShown(n) && !n.classList.contains("smd-modal") && n.parentNode) n.parentNode.removeChild(n);
       }
