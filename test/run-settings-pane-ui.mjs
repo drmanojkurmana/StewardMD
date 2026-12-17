@@ -12,10 +12,11 @@
  *   - a page opened from inside a pane page (Notifications > Choose what you get, About > Privacy) opens in the pane
  *     with a Back button; Back returns to the page under it.
  *   - another row replaces what the pane shows; Escape closes the pane page first, then Settings.
- *   - classic look: the app's typeface, line icons without coloured tiles, a soft tint (not white on teal) for the
- *     open row; no text cut on any page.
+ *   - Apple look (owner 2026-12-17, screenshots of the iPhone's own Settings: "Should look ditto same to same in dark
+ *     mode and light mode"): large "Settings" title, coloured icon tiles with white glyphs, 26 px card corners, iOS
+ *     switches (green when on), a top card on each page, the open row filled with iOS blue; no text cut on any page.
  * Phone: nothing changes, rows still slide in full screen over Settings.
- * Kill switches: smd_settings_pane=0 (iPad rows cover the screen again), smd_settings_classic=0 (old look).
+ * Kill switches: smd_settings_pane=0 (iPad rows cover the screen again), smd_settings_look=classic (line-icon look).
  *
  * Usage:
  *   node test/run-settings-pane-ui.mjs
@@ -171,8 +172,13 @@ const LOOK = `(() => {
   const ov = document.querySelector('#sbrSettings');
   const tile = ov.querySelector('.sv2-root .sv2-row .sv2-tile'), title = ov.querySelector('.sv2-root .sv2-title');
   const sel = ov.querySelector('.sv2-root .sv2-sel .sv2-title');
-  return { classic: ov.classList.contains('sv2-classic'), tileBg: tile ? getComputedStyle(tile).backgroundColor : '', font: title ? getComputedStyle(title).fontFamily : '',
-    selInk: sel ? getComputedStyle(sel).color : '' };
+  const big = ov.querySelector('.sv2-root .sv2-large'), card = ov.querySelector('.sv2-root .sv2-card');
+  const selRow = ov.querySelector('.sv2-root .sv2-row.sv2-sel'), sw = ov.querySelector('.sv2-page .sbr-sw.on');
+  const hero = [...ov.querySelectorAll('.sv2-page:not(.sv2-root) .sv2-hero-t')].pop();
+  return { apple: ov.classList.contains('sv2-apple'), tileBg: tile ? getComputedStyle(tile).backgroundColor : '', font: title ? getComputedStyle(title).fontFamily : '',
+    selInk: sel ? getComputedStyle(sel).color : '', selBg: selRow ? getComputedStyle(selRow).backgroundColor : '',
+    big: big ? big.textContent + ' ' + getComputedStyle(big).fontSize + ' ' + getComputedStyle(big).fontWeight : '',
+    radius: card ? getComputedStyle(card).borderTopLeftRadius : '', sw: sw ? getComputedStyle(sw).backgroundColor : '', hero: hero ? hero.textContent : '' };
 })()`;
 
 try {
@@ -189,7 +195,7 @@ try {
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test Tablet"}));["smd_settings_v2","smd_settings_split","smd_settings_pane","smd_settings_classic"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}` });
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test Tablet"}));["smd_settings_v2","smd_settings_split","smd_settings_pane","smd_settings_classic","smd_settings_look","smd_settings_tint"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}` });
 
   /* ---------- iPad ---------- */
   for (const size of TABLETS) {
@@ -202,10 +208,14 @@ try {
       const s0 = await ev(STATE);
       ok(s0.pages.length === 1 && s0.listOk, `${tag}: list on the left, one page on the right (${JSON.stringify({ pages: s0.pages, listOk: s0.listOk })})`);
       const look = await ev(LOOK);
-      ok(look.classic, `${tag}: classic look is on`);
+      ok(look.apple, `${tag}: Apple look is on`);
       ok(/^-apple-system/.test(look.font), `${tag}: rows use the Apple system typeface (SF Pro on the iPad) (${look.font.slice(0, 40)})`);
-      ok(/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg), `${tag}: icons have no coloured tile (${look.tileBg})`);
-      ok(!/rgb\(255, 255, 255\)/.test(look.selInk), `${tag}: the open row is a soft tint, not white text on a solid fill (${look.selInk})`);
+      ok(!/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg), `${tag}: icons sit on coloured tiles (${look.tileBg})`);
+      ok(look.big === 'Settings 34px 700', `${tag}: large bold Settings title (${look.big})`);
+      ok(look.radius === '26px', `${tag}: cards have Apple's round corners (${look.radius})`);
+      ok(look.selBg === (dark ? 'rgb(10, 132, 255)' : 'rgb(0, 122, 255)') && look.selInk === 'rgb(255, 255, 255)', `${tag}: the open row is iOS blue with white text (${look.selBg} / ${look.selInk})`);
+      ok(look.sw === (dark ? 'rgb(48, 209, 88)' : 'rgb(52, 199, 89)'), `${tag}: switches that are on are iOS green (${look.sw})`);
+      ok(look.hero === 'General', `${tag}: the General page opens with its top card (${look.hero})`);
       const cut0 = await ev(CUT);
       ok(cut0.length === 0, `${tag}: no cut text in the list or General (${cut0.slice(0, 4).join(' | ')})`);
       await shot(`${tag}-settings`);
@@ -302,34 +312,6 @@ try {
     await ev(`(localStorage.removeItem('smd_display_v1'), 1)`);
   }
 
-  /* ---------- Trial colours (owner 2026-12-17: "Remove teal use better color") ---------- */
-  if (!BEFORE) {
-    const size = TABLETS[0];
-    // iOS blue is the default (owner 2026-12-17: "iOS blue for Settings"), so 'blue' runs with no setting saved.
-    for (const tint of ['blue', 'graphite', 'navy']) {
-      await ev(tint === 'blue' ? `(localStorage.removeItem('smd_settings_tint'), 1)` : `(localStorage.setItem('smd_settings_tint', '${tint}'), 1)`);
-      await boot(size);
-      for (const dark of [false, true]) {
-        const tag = `${size.name}-${dark ? 'dark' : 'light'}-tint-${tint}`;
-        await setTheme(dark);
-        ok(await openSettings(), `${tag}: Settings opens`);
-        const ic = await ev(`getComputedStyle(document.querySelector('#sbrSettings .sv2-root .sv2-tile .sbr-ic')).color`);
-        ok(!/rgb\((15, 118, 110|14, 110, 99|45, 212, 191|47, 145, 132)\)/.test(ic), `${tag}: icons are not teal (${ic})`);
-        if (tint === 'blue') ok(ic === (dark ? 'rgb(10, 132, 255)' : 'rgb(0, 122, 255)'), `${tag}: with nothing saved the icons are iOS blue (${ic})`);
-        for (const id of ['appearance', 'profile']) {
-          await click(`#sbrSettings .sv2-root [data-sbr-act="${id}"]`); await sleep(1900);
-          const s = await ev(STATE);
-          if (s.hosted.length) ok(inPane(s), `${tag}: ${id} still opens beside the list`);
-          const pc = await ev(`(() => { const sh = document.getElementById('hvSheet'); const b = sh && sh.classList.contains('on') && sh.querySelector('.hv-tg.on,.hv-acct-btn:not(.out)'); return b ? getComputedStyle(b).backgroundColor : ''; })()`);
-          if (pc) ok(!/rgb\((15, 118, 110|14, 110, 99|45, 212, 191|47, 145, 132)\)/.test(pc), `${tag}: ${id}: its switch or button is not teal (${pc})`);
-          await shot(`${tag}-${id}`);
-        }
-        await closeSettings();
-      }
-    }
-    await ev(`(localStorage.removeItem('smd_settings_tint'), 1)`);
-  }
-
   /* ---------- Phone: unchanged slide-in pages ---------- */
   for (const size of PHONES) {
     await boot(size);
@@ -339,13 +321,17 @@ try {
       await setTheme(dark);
       ok(await openSettings(), `${tag}: Settings opens`);
       const look = await ev(LOOK);
-      ok(look.classic && /rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg), `${tag}: classic look on the phone too`);
+      ok(look.apple && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg) && look.big === 'Settings 34px 700', `${tag}: Apple look on the phone too (${look.tileBg} / ${look.big})`);
       const cut = await ev(CUT);
       ok(cut.length === 0, `${tag}: no cut text in the list (${cut.slice(0, 4).join(' | ')})`);
       await shot(`${tag}-settings`);
       await click('#sbrSettings [data-sv2-go="notifications"]'); await sleep(800);
       ok(await ev(`document.querySelectorAll('#sbrSettings .sv2-page').length === 2`), `${tag}: Notifications slides in over the list`);
       await shot(`${tag}-notifications`);
+      await click('#sbrSettings .sv2-page:last-child [data-sv2-back]'); await sleep(700);
+      await click('#sbrSettings [data-sv2-go="general"]'); await sleep(800);
+      ok(await ev(`[...document.querySelectorAll('#sbrSettings .sv2-page')].pop().querySelector('.sv2-hero-t')?.textContent === 'General'`), `${tag}: General opens with its top card`);
+      await shot(`${tag}-general`);
       await click('#sbrSettings .sv2-page:last-child [data-sv2-back]'); await sleep(700);
       await click('#sbrSettings .sv2-root [data-sbr-act="appearance"]'); await sleep(1900);
       const p = await ev(`(() => { const sh = document.getElementById('hvSheet'); const r = sh && sh.classList.contains('on') ? sh.getBoundingClientRect() : null; return { l: r ? Math.round(r.left) : -1, w: r ? Math.round(r.width) : 0, inpane: !!document.querySelector('.sv2-inpane') }; })()`);

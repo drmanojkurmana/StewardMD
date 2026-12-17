@@ -1509,6 +1509,29 @@
       "</header>";
   }
 
+  /* Apple look (owner 2026-12-17, four screenshots of the iPhone's own Settings app, light and dark: "Should look ditto
+     same to same in dark mode and light mode"). Large "Settings" title, coloured icon tiles, iOS switches, and on every
+     page of ours a top card with a big icon, the page name and one line on what it holds. Styles: settings-v2.css
+     .sv2-apple. Kill switch: localStorage smd_settings_look = "classic" brings back the plain line-icon look. */
+  function v2apple() { try { return localStorage.getItem("smd_settings_look") !== "classic"; } catch (e) { return true; } }
+  var V2HERO = {
+    notifications: { icon: "bell", color: V2T.red, d: "Choose which alerts StewardMD sends you, and open your notification inbox." },
+    general: { icon: "gear", color: V2T.grey, d: "Gestures, MaiK backup, WhatsApp sharing and your daily digest." },
+    safety: { icon: "shield", color: V2T.risk, d: "The clinical safety checks on drug advice and patient data, and the clinical tools that use them." },
+    maik: { icon: "spark", color: V2T.indigo, d: "Choose how MaiK answers your clinical questions." },
+    image: { icon: "atlas", color: V2T.teal, d: "Choose how StewardMD makes medical images." },
+    voice: { icon: "chat", color: V2T.orange, d: "Download and manage the voice models used for dictation." },
+    subscription: { icon: "award", color: V2T.amber, d: "Your plan, billing and UPI AutoPay." },
+    update: { icon: "refresh", color: V2T.grey, d: "Check for the newest version of StewardMD and choose automatic updates." },
+    about: { icon: "info", color: V2T.grey, d: "About StewardMD, the medical disclaimer, the privacy policy and the terms of use." },
+    admin: { icon: "lock", color: V2T.ink, d: "Tools that only owner accounts can see." }
+  };
+  function v2hero(id, title) {
+    var h = V2HERO[id]; if (!h) return "";
+    return '<section class="sv2-group sv2-hero"><div class="sv2-card"><span class="sv2-hero-ic" style="--tile:' + h.color + '" aria-hidden="true">' + svg(h.icon) + "</span>" +
+      '<h1 class="sv2-hero-t">' + title + '</h1><p class="sv2-hero-d">' + h.d + "</p></div></section>";
+  }
+
   // ---- What each row shows on the right ----
   function v2user() { try { return (window.SMD_AUTH && SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
   function v2themeName() {
@@ -1566,7 +1589,7 @@
     var title = u ? (name || mail || "Your profile") : "Profile and sign in";
     var sub = u ? (name && mail ? mail : "StewardMD ID and verification") : "Sign in to keep your profile and plan";
     return '<section class="sv2-group"><div class="sv2-card"><button type="button" class="sv2-profile" data-sbr-act="profile" aria-label="Profile, ID and verification">' +
-      '<span class="sv2-avatar" aria-hidden="true">' + v2esc(init) + "</span>" +
+      '<span class="sv2-avatar' + (u ? "" : " sv2-anon") + '" aria-hidden="true">' + (u ? v2esc(init) : svg("user")) + "</span>" +
       '<span class="sv2-text"><span class="sv2-pname">' + v2esc(title) + '</span><span class="sv2-pmail">' + v2esc(sub) + "</span></span>" + CHEV_R + "</button></div></section>";
   }
   function v2hasVoice() { try { return !!((window.SMD_VOICE && SMD_VOICE.modelSettingsHTML) || (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice"))); } catch (e) { return false; } }
@@ -1751,7 +1774,8 @@
   function v2top() { return v2stack[v2stack.length - 1] || null; }
   function v2onScroll(pg) {
     var h = pg.querySelector(":scope > .sv2-head");
-    pg.addEventListener("scroll", function () { if (h) h.classList.toggle("is-scrolled", pg.scrollTop > 2); }, { passive: true });
+    var lim = pg.classList.contains("sv2-root") ? 40 : 110;
+    pg.addEventListener("scroll", function () { if (h) { h.classList.toggle("is-scrolled", pg.scrollTop > 2); h.classList.toggle("sv2-tshow", pg.scrollTop > lim); } }, { passive: true });
   }
   /* iPad (owner 2026-12-16: "settings should be optimised for ipad"): the iPadOS Settings split view. On a tablet at
      768 px and wider the list stays on the left and the chosen page fills the pane on the right; tapping another row
@@ -1912,7 +1936,7 @@
     var dim = document.createElement("div"); dim.className = "sv2-dim"; dim.setAttribute("aria-hidden", "true");
     var pg = document.createElement("div"); pg.className = "sv2-page sv2-enter"; pg.setAttribute("data-sv2-page", id);
     pg.setAttribute("role", "region"); pg.setAttribute("aria-label", def.title);
-    pg.innerHTML = v2nav(def.title, false) + '<div class="sv2-body">' + def.html + "</div>";
+    pg.innerHTML = v2nav(def.title, false) + '<div class="sv2-body">' + (ov.classList.contains("sv2-apple") ? v2hero(id, def.title) : "") + def.html + "</div>";
     pg.__opener = opener || null;
     var cf = ov.querySelector(".sv2-cf");
     ov.insertBefore(dim, cf || null); ov.insertBefore(pg, cf || null);
@@ -1990,13 +2014,24 @@
     v2stack = [];
     var ov = document.createElement("div"); ov.id = "sbrSettings"; ov.className = "sbr-set-ov sv2";
     // Owner 2026-12-17: "classic premium and non vibe coded". Calm type, one-colour line icons, hairlines (settings-v2.css).
-    try { if (localStorage.getItem("smd_settings_classic") !== "0") ov.classList.add("sv2-classic"); } catch (e) { ov.classList.add("sv2-classic"); }
+    var apple = v2apple();
+    if (apple) ov.classList.add("sv2-apple");
+    else try { if (localStorage.getItem("smd_settings_classic") !== "0") ov.classList.add("sv2-classic"); } catch (e) { ov.classList.add("sv2-classic"); }
+    if (apple) document.documentElement.setAttribute("data-sv2-look", "apple"); else document.documentElement.removeAttribute("data-sv2-look");
     // Owner 2026-12-17: "Remove teal use better color", then "iOS blue for Settings". iOS blue is the default;
     // smd_settings_tint = graphite | navy picks another, "teal" brings back the old colour.
     try { var tn = localStorage.getItem("smd_settings_tint") || "blue"; if (/^(graphite|blue|navy)$/.test(tn)) document.documentElement.setAttribute("data-sv2-tint", tn); else document.documentElement.removeAttribute("data-sv2-tint"); } catch (e) { document.documentElement.setAttribute("data-sv2-tint", "blue"); }
     ov.setAttribute("data-settings-ui", "v2"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Settings");
     var root = document.createElement("div"); root.className = "sv2-page sv2-root"; root.setAttribute("data-sv2-page", "root");
     root.innerHTML = v2nav("Settings", true) + '<div class="sv2-body"><div class="sv2-results" hidden aria-live="polite"></div><div class="sv2-groups">' + v2rootHTML() + "</div></div>";
+    if (apple) {
+      // As on the iPhone: the round Back alone in the bar, the large title under it, then the search field, which stays
+      // pinned under the bar while the list scrolls. The small title shows in the bar once the large one is gone.
+      var body = root.querySelector(".sv2-body"), srch = root.querySelector(".sv2-search");
+      var big = document.createElement("h1"); big.className = "sv2-large"; big.textContent = "Settings";
+      body.insertBefore(big, body.firstChild);
+      if (srch) body.insertBefore(srch, big.nextSibling);
+    }
     ov.appendChild(root); v2stack.push(root); v2onScroll(root);
     document.body.appendChild(ov);
     document.body.classList.add("sbr-set-open");

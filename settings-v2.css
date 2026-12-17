@@ -127,6 +127,7 @@ html body #sbrSettings.sv2 .sv2-card :is(.sbr-card,.sbr-sub-card){margin:0;borde
 html body #sbrSettings.sv2 .sv2-profile{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;margin:0;padding:12px 16px;border:0;background:transparent;color:var(--v2-ink);text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #sbrSettings.sv2 .sv2-profile:active{background:var(--v2-press)}
 html body #sbrSettings.sv2 .sv2-avatar{flex:0 0 56px;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;font-weight:600;font-size:22px;line-height:1;font-family:inherit;color:#fff;background:var(--v2-acc)}
+html body #sbrSettings.sv2 .sv2-avatar .sbr-ic{width:30px;height:30px;margin:0;color:#fff;stroke:#fff}
 html body #sbrSettings.sv2 .sv2-pname{display:block;font-weight:600;font-size:20px;line-height:1.25;font-family:inherit;letter-spacing:-.01em;color:var(--v2-ink);overflow-wrap:anywhere}
 html body #sbrSettings.sv2 .sv2-pmail{display:block;margin-top:2px;font-weight:400;font-size:14px;line-height:1.35;font-family:inherit;color:var(--v2-sub);overflow-wrap:anywhere}
 
@@ -261,8 +262,83 @@ html[data-sv2-tint="blue"]{--sv2-t:#007aff;--sv2-t-soft:#e5f0ff}
 html[data-sv2-tint="blue"] body:is(.dark,.v3-dark){--sv2-t:#0a84ff;--sv2-t-soft:#0b2540}
 html[data-sv2-tint="navy"]{--sv2-t:#1f3b63;--sv2-t-soft:#e7edf6}
 html[data-sv2-tint="navy"] body:is(.dark,.v3-dark){--sv2-t:#5a86c5;--sv2-t-soft:#14243a}
-html[data-sv2-tint] body #sbrSettings.sv2.sv2-classic{--v2-acc:var(--sv2-t);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft)}
+html[data-sv2-tint] body #sbrSettings.sv2{--v2-acc:var(--sv2-t);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft)}
 html[data-sv2-tint] body :is(.sv2-inpane,#hvSheet.sbr-pushed){--hp:var(--sv2-t);--v3-primary:var(--sv2-t);--teal:var(--sv2-t);--teal-soft:var(--sv2-t-soft);--rds-primary:var(--sv2-t);--rds-primary-soft:var(--sv2-t-soft);--sbr-acc:var(--sv2-t);--sbr-acc-d:var(--sv2-t)}
+
+/* ---------- Apple look (owner 2026-12-17, four screenshots of the iPhone's own Settings app, light and dark:
+   "Should look ditto same to same in dark mode and light mode") ----------
+   Measured from his screenshots (393 pt wide): cards 16 from the edges with 26 corners and 34 between groups, rows
+   about 56 tall, a 29 tile 18 in from the card edge with a white glyph, text 62 in, hairlines from the text to 20
+   short of the right edge, grey values and chevrons, iOS 26 switches (green when on), a 60 round profile picture,
+   a 34 bold large title, a 44 round Back button, and on each page a top card with a 60 tile, its name and one line.
+   sidebar-redesign.js adds .sv2-apple. Kill switch: localStorage smd_settings_look = "classic". */
+html body #sbrSettings.sv2.sv2-apple{--v2-bg:#f2f2f7;--v2-card:#fff;--v2-ink:#000;--v2-sub:rgba(60,60,67,.6);--v2-sep:rgba(60,60,67,.2);--v2-press:#e5e5ea;--v2-chev:rgba(60,60,67,.3);--v2-on:#34c759;--v2-off:#e9e9eb;--v2-back:#fff;--v2-back-ring:rgba(0,0,0,.08)}
+html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-apple{--v2-bg:#000;--v2-card:#1c1c1e;--v2-ink:#fff;--v2-sub:rgba(235,235,245,.6);--v2-sep:rgba(84,84,88,.6);--v2-press:#2c2c2e;--v2-chev:rgba(235,235,245,.3);--v2-on:#30d158;--v2-off:#39393d;--v2-back:#1c1c1e;--v2-back-ring:rgba(255,255,255,.1)}
+html body #sbrSettings.sv2.sv2-apple,html body #sbrSettings.sv2.sv2-apple .sv2-page{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--sans,system-ui),sans-serif}
+/* Bar: the round Back alone; the small centred title shows only once the large title or top card has scrolled away. */
+html body #sbrSettings.sv2.sv2-apple .sv2-nav{height:56px}
+html body #sbrSettings.sv2.sv2-apple .sv2-nav .sbr-round-back{top:6px;left:max(16px,env(safe-area-inset-left,0px))}
+html body #sbrSettings.sv2.sv2-apple .sbr-round-back{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--v2-back);color:var(--v2-ink);box-shadow:0 0 0 .5px var(--v2-back-ring),0 2px 10px rgba(0,0,0,.06)}
+html body #sbrSettings.sv2.sv2-apple .sbr-round-back svg{width:22px;height:22px}
+html body #sbrSettings.sv2.sv2-apple .sbr-round-back:active{background:var(--v2-press);transform:none}
+html body #sbrSettings.sv2.sv2-apple .sv2-nav-t{font-weight:600;font-size:17px;opacity:0;transition:opacity .18s ease}
+html body #sbrSettings.sv2.sv2-apple .sv2-head.sv2-tshow .sv2-nav-t{opacity:1}
+html body #sbrSettings.sv2.sv2-apple .sv2-head.is-scrolled{box-shadow:none}
+html body #sbrSettings.sv2.sv2-apple .sv2-head.sv2-tshow{box-shadow:0 .5px 0 var(--v2-sep)}
+/* Large title, then the search field pinned under the bar. */
+html body #sbrSettings.sv2.sv2-apple .sv2-large{margin:2px 0 14px;padding:0 0 0 2px;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:.011em;font-family:inherit;color:var(--v2-ink)}
+html body #sbrSettings.sv2.sv2-apple .sv2-body>.sv2-search{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;max-width:none;margin:0 -16px 18px;padding:0 16px 10px;background:var(--v2-bg)}
+html body #sbrSettings.sv2.sv2-apple .sv2-search input{height:44px;line-height:44px;padding-left:42px;border-radius:22px;font-size:17px;background-position:14px center;background-size:19px}
+html body #sbrSettings.sv2.sv2-apple .sv2-body{padding-top:0}
+/* Groups and cards */
+html body #sbrSettings.sv2.sv2-apple .sv2-group{margin:0 0 34px}
+html body #sbrSettings.sv2.sv2-apple .sv2-gh{padding:0 20px 8px;font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--v2-sub)}
+html body #sbrSettings.sv2.sv2-apple .sv2-foot{margin:8px 20px 0;font-size:13px}
+html body #sbrSettings.sv2.sv2-apple .sv2-card{border-radius:26px;box-shadow:none}
+html body #sbrSettings.sv2.sv2-apple .sv2-card>*+*::before{left:18px;right:20px;height:.5px}
+html body #sbrSettings.sv2.sv2-apple .sv2-card>.sv2-row+.sv2-row::before{left:63px}
+/* Rows */
+html body #sbrSettings.sv2.sv2-apple .sv2-row,html body #sbrSettings.sv2.sv2-apple .sv2-card .sbr-tg{gap:16px;min-height:56px;padding:10px 20px 10px 18px;font-size:17px}
+html body #sbrSettings.sv2.sv2-apple .sv2-title,html body #sbrSettings.sv2.sv2-apple .sv2-card .sbr-tg-t{font-weight:400;font-size:17px;letter-spacing:-.022em;color:var(--v2-ink)}
+html body #sbrSettings.sv2.sv2-apple .sv2-sub,html body #sbrSettings.sv2.sv2-apple .sv2-card .sbr-tg-s{font-size:13px;letter-spacing:-.005em}
+html body #sbrSettings.sv2.sv2-apple .sv2-val{font-weight:400;font-size:17px;letter-spacing:-.022em;color:var(--v2-sub)}
+html body #sbrSettings.sv2.sv2-apple .sv2-tile{flex:0 0 29px;width:29px;height:29px;border-radius:7px;background:var(--tile,#8e8e93)}
+html body #sbrSettings.sv2.sv2-apple .sv2-tile .sbr-ic{width:19px;height:19px;color:#fff;stroke:#fff}
+html body #sbrSettings.sv2.sv2-apple .sv2-chev{flex:0 0 8px;width:8px;height:14px;color:var(--v2-chev)}
+html body #sbrSettings.sv2.sv2-apple .sv2-badge,html body #sbrSettings.sv2.sv2-apple .sv2-badge.beta{padding:3px 8px;font-weight:500;font-size:13px;background:transparent;color:var(--v2-sub);box-shadow:none}
+/* Switches: the iOS 26 shape, green when on. */
+html body #sbrSettings.sv2.sv2-apple .sbr-sw{flex:0 0 63px;width:63px;min-width:63px;height:28px;min-height:28px;background:var(--v2-off)}
+html body #sbrSettings.sv2.sv2-apple .sbr-sw.on{background:var(--v2-on)}
+html body #sbrSettings.sv2.sv2-apple .sbr-sw>span{top:2px;left:2px;width:38px;height:24px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+html body #sbrSettings.sv2.sv2-apple .sbr-sw.on>span{left:23px}
+/* Profile: round picture, bold name, grey line under it. */
+html body #sbrSettings.sv2.sv2-apple .sv2-profile{gap:14px;min-height:88px;padding:14px 20px 14px 18px}
+html body #sbrSettings.sv2.sv2-apple .sv2-avatar{flex:0 0 60px;width:60px;height:60px;font-weight:600;font-size:24px;color:#fff;background:linear-gradient(180deg,#a9a9ae,#86868b)}
+html body #sbrSettings.sv2.sv2-apple .sv2-avatar .sbr-ic,#sbrSettings.sv2 .sv2-avatar .sbr-ic{width:34px;height:34px;color:#fff;stroke:#fff}
+html body #sbrSettings.sv2.sv2-apple .sv2-pname{font-weight:600;font-size:20px;letter-spacing:-.02em}
+html body #sbrSettings.sv2.sv2-apple .sv2-pmail{margin-top:3px;font-size:15px;letter-spacing:-.01em}
+/* Clinical safety: same quiet card as Apple's lists; the group label stays red so the risk still shows. */
+html body #sbrSettings.sv2.sv2-apple .sv2-risk .sv2-card{box-shadow:none}
+/* The top card on each page: big tile, name, one line on what the page holds. */
+html body #sbrSettings.sv2.sv2-apple .sv2-hero .sv2-card{padding:20px 20px 22px}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero-ic{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:14px;background:var(--tile,#8e8e93)}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero-ic .sbr-ic{width:36px;height:36px;margin:0;color:#fff;stroke:#fff}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero-ic .sbr-ic g{stroke-width:1.6}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero-t{margin:16px 0 6px;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:.012em;font-family:inherit;color:var(--v2-ink)}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero-d{margin:0;font-weight:400;font-size:17px;line-height:1.5;letter-spacing:-.022em;font-family:inherit;color:var(--v2-sub)}
+html body #sbrSettings.sv2.sv2-apple .sv2-hero .sv2-card>*+*::before{display:none}
+/* iPad: the list keeps the large title; the open row is filled with the accent and white text, as on iPadOS. */
+html body #sbrSettings.sv2.sv2-apple.sv2-split{--sv2-sel:var(--v2-acc)}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-chev{display:none}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-pname{font-size:18px}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-row.sv2-sel,html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-row.sv2-sel:active,html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-profile.sv2-sel{background:var(--v2-acc)}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-sel :is(.sv2-title,.sv2-val,.sv2-sub,.sv2-pname,.sv2-pmail){color:#fff}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-tile{box-shadow:none}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-root .sv2-row.sv2-sel .sv2-badge{color:#fff}
+html body #sbrSettings.sv2.sv2-apple.sv2-split .sv2-page:not(.sv2-root) .sv2-body{padding-top:4px}
+/* Pages from other parts of the app that open from Settings (Display, Profile): iOS switches there too. */
+html[data-sv2-look="apple"] body :is(.sv2-inpane,#hvSheet.sbr-pushed) .hv-tg.on{background:#34c759}
+html[data-sv2-look="apple"] body:is(.dark,.v3-dark) :is(.sv2-inpane,#hvSheet.sbr-pushed) .hv-tg.on{background:#30d158}
 
 /* ================= Sidebar drawer: solid, never see-through =================
    The drawer was frosted glass in every app look, so the home screen showed through it as mint
