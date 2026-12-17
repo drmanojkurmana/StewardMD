@@ -49,6 +49,10 @@ test("only Clinical Kompact gets the layout request, a single-fact question stay
   assert.match(M.outlineFor("Scrub typhus", "k", {}), /## .*Overview/);
   assert.match(M.outlineFor("Septic shock management", "k", {}), /Immediate steps/);
   assert.match(M.outlineFor("when to start potassium", "k", {}), /exactly that/);
+  for (const q of ["why does smith fracture happen", "pathogenesis", "he also has chronic kidney disease", "red flags?"]) assert.match(M.outlineFor(q, "k", {}), /exactly that/, q);
+  assert.doesNotMatch(M.outlineFor("why does smith fracture happen", "k", {}), /Treatment|Follow-up/);
+  assert.match(M.outlineFor("how do I tell gout from its close mimics", "k", {}), /table/);
+  assert.match(M.outlineFor("suspected tetanus, how do I work this up", "k", {}), /First tests/);
   assert.match(M.outlineFor("Difference between Crohns and ulcerative colitis", "k", {}), /table/);
   assert.equal(M.outlineFor("Scrub typhus", "other", {}), "");
   assert.equal(M.outlineFor("Scrub typhus", "k", { depth: "brief" }), "");

@@ -854,6 +854,13 @@
     var pk = (models() && models().PACKS[packId]) || {};
     if (!pk.outline || (opts && (opts.systemOverride || opts.mode || opts.depth === "brief")) || VALUE_Q.test(q)) return "";
     if (/\b(?:dos(?:e|es|age|ing)|how much|duration|how long|when to|what if|if not|which|contraindicat\w*|drug of choice|allerg\w*|side effects?)\b/i.test(q) && !/\bcovering:/.test(q)) return "\n\nAnswer exactly that, in 2 to 5 short bullet points.";
+    // The question decides the shape: "why does it happen" was given Diagnosis, Treatment and Follow-up headings, and the model padded them (2026-12-17).
+    var FIT = " Start each with its key term in **bold**. Add nothing that was not asked.";
+    if (/\bcovering:/.test(q)) { /* a composed question names its own parts */ }
+    else if (/\bwhy\b|\bpatho(?:gen|phys)\w*|\bmechanism\b/i.test(q)) return "\n\nAnswer exactly that: the cause first, then what follows from it, in 3 to 5 short bullet points." + FIT;
+    else if (/\b(?:mimics?|differentials?|tell \S.* from|distinguish|differentiate)\b/i.test(q)) return "\n\nAnswer as a Markdown table: one row per condition, with the feature that separates it.";
+    else if (/\b(?:monitor\w*|mistakes?|pitfalls?|avoid|refer|referral|red flags?|shorter|in short|briefly|tell the patient|negative|also has|is also)\b/i.test(q)) return "\n\nAnswer exactly that, in 3 to 6 short bullet points, the most important first." + FIT;
+    else if (/\b(?:work (?:this|it|him|her|them)? ?up|workup|investigat\w*|diagnos\w*)\b/i.test(q) && !/\b(?:treat|manag)/i.test(q)) return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 4 short bullet points under each: First tests, Confirming the diagnosis, Red flags." + FIT + " Leave out a heading the reference material says nothing about.";
     if (heatLevel() >= 1) return "\n\nAnswer in 4 to 6 short bullet points, the most important first.";   // a warm phone writes about 2 words a second
     if (/\b(?:difference|compare|versus|vs)\b/i.test(q)) return "\n\nAnswer as a Markdown table with one row per feature.";
     var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
