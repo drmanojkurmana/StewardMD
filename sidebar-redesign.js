@@ -779,7 +779,7 @@
         sbrRow("tour", "play", "#ff9500", "App tour") +
         sbrRow("settings", "gear", "#8e8e93", "Settings") +
       "</div>" +
-      '<div class="sbr-status"><b></b>System online</div>';
+      '<div class="sbr-status"><b></b>MaiK AI Online</div>';
   }
   function build(menu) {
     paintHeaderVersion();
@@ -806,7 +806,7 @@
       row("disclaimer", "shield", "Medical disclaimer") +
       row("privacy", "lock", "Privacy policy") +
       row("terms", "book", "Terms of use") +
-      '<div class="sbr-status"><b></b>System Online</div>';
+      '<div class="sbr-status"><b></b>MaiK AI Online</div>';
 
     // Unread counts the rows used to carry in the More sheet.
     try {
