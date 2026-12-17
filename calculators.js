@@ -789,7 +789,7 @@
     compute:function(v){
       var s=Number(v.e)+Number(v.vrb)+Number(v.m);
       var sev=s>=13?"mild":s>=9?"moderate":"severe";
-      return { v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+" — <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." };
+      return { v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+": <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." };
     } },
 
   { id:"nihss", cat:"Neurology", icon:"", title:"NIHSS (stroke severity)",

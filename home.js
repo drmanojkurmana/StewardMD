@@ -10670,7 +10670,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!parts.length) return "";
       var baseq = group.getAttribute("data-maik-baseq") || "";
       if (!baseq) { var b = group.querySelector("[data-maik-baseq]"); baseq = (b && b.getAttribute("data-maik-baseq")) || ""; }
-      return (baseq ? baseq + " — " : "") + parts.join(" · ");
+      return (baseq ? baseq + ": " : "") + parts.join(" · ");
     }
     function maikRefineAsk(group) {
       if (!group || _maikBusy) return;

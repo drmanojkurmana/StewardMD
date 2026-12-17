@@ -1914,7 +1914,7 @@
             outFindings.push({
               sev: sev,
               type: "ddi",
-              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? " — " + f.action : "")
+              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? ": " + f.action : "")
             });
           });
         });

@@ -344,7 +344,7 @@
           var lastBand;
           s.items.forEach(function (it) {
             if (it.band !== lastBand) { lines.push("[" + (it.band || "Not banded") + " confidence]"); lastBand = it.band; }
-            lines.push("- " + it.label + " (" + it.severityLabel + ")" + (it.relevance ? " — " + it.relevance : ""));
+            lines.push("- " + it.label + " (" + it.severityLabel + ")" + (it.relevance ? ": " + it.relevance : ""));
           });
         }
       } else if (key === "differential") {
@@ -352,7 +352,7 @@
           lines.push("No differential considerations crossed the AI operating threshold.");
         } else {
           s.items.forEach(function (d) {
-            lines.push("- " + d.label + (d.confPct != null ? " — " + d.confPct + "% AI confidence" : "") + (d.band ? " (" + d.band + ")" : ""));
+            lines.push("- " + d.label + (d.confPct != null ? ": " + d.confPct + "% AI confidence" : "") + (d.band ? " (" + d.band + ")" : ""));
             if (d.dx) lines.push("    Consider: " + d.dx + ".");
           });
         }
@@ -397,7 +397,7 @@
             lastBand = it.band;
           }
           out += '<li><b>' + esc(it.label) + '</b> <span class="tx-report-sevtag">' + esc(it.severityLabel) + '</span>' +
-            (it.relevance ? ' — ' + esc(it.relevance) : '') + '</li>';
+            (it.relevance ? ': ' + esc(it.relevance) : '') + '</li>';
         });
         out += "</ul>";
         body = out;
@@ -493,14 +493,14 @@
     var findItems = arr(S.findings.items);
     var findingsList = findItems.length
       ? findItems.map(function (f) {
-          return '<li><b>' + esc(f.label) + '</b>' + (f.confPct != null ? ' — ' + f.confPct + '% AI confidence' : '') +
+          return '<li><b>' + esc(f.label) + '</b>' + (f.confPct != null ? ': ' + f.confPct + '% AI confidence' : '') +
             (f.band ? ' (' + esc(f.band) + ')' : '') + (f.relevance ? '. ' + esc(f.relevance) : '') + '</li>';
         }).join("")
       : '<li>No significant abnormality detected above the AI operating threshold. This does not exclude disease.</li>';
     var ddxItems = arr(S.differential.items);
     var ddxList = ddxItems.length
       ? ddxItems.map(function (d) {
-          return '<li><b>' + esc(d.label) + '</b>' + (d.confPct != null ? ' — <span class="conf">' + d.confPct + '%</span>' : '') +
+          return '<li><b>' + esc(d.label) + '</b>' + (d.confPct != null ? ': <span class="conf">' + d.confPct + '%</span>' : '') +
             (d.band ? ' <span class="band">' + esc(d.band) + '</span>' : '') +
             (d.dx ? '<div class="ddxdx">Consider: ' + esc(d.dx) + '.</div>' : '') + '</li>';
         }).join("")

@@ -285,7 +285,7 @@
           '<p class="tx-perm-body" id="txClinBody">Optional: a short history makes the ThoreX AI report more accurate. Type it, or dictate with MaiK Scribe.</p>' +
           '<div class="tx-clin-dlg-field">' +
             '<button type="button" class="tx-clin-mic" data-act="tx-scribe" aria-label="Dictate clinical details with MaiK Scribe">' + ic("mic") + "<span>MaiK Scribe</span></button>" +
-            '<textarea class="tx-clin-ta" data-hook="clinCtx" rows="3" placeholder="e.g. 62M, smoker, breathless 3 days, febrile — symptoms, history, key numbers">' + esc(state.clinicalContext || "") + "</textarea>" +
+            '<textarea class="tx-clin-ta" data-hook="clinCtx" rows="3" placeholder="e.g. 62M, smoker, breathless 3 days, febrile: symptoms, history, key numbers">' + esc(state.clinicalContext || "") + "</textarea>" +
           "</div>" +
           '<button class="tx-perm-allow" type="button" data-act="tx-clin-continue">' + ic("check") + "Analyze X-ray</button>" +
           '<button class="tx-perm-deny" type="button" data-act="tx-clin-skip">Skip &amp; analyze</button>' +
@@ -762,7 +762,7 @@
         '<div class="tx-aidx-sub">Correlates the AI findings with the clinical history to give the 2 best-fit differentials.</div>' +
         '<div class="tx-aidx-field">' +
           '<button type="button" class="tx-clin-mic" data-act="tx-aidx-scribe" aria-label="Dictate history with MaiK Scribe">' + ic("mic") + "<span>MaiK Scribe</span></button>" +
-          '<textarea class="tx-clin-ta" data-hook="aidxHx" rows="2" placeholder="Symptoms &amp; history — e.g. fever, foul sputum, IV drug use">' + esc((a && a.__context) || "") + "</textarea>" +
+          '<textarea class="tx-clin-ta" data-hook="aidxHx" rows="2" placeholder="Symptoms &amp; history, e.g. fever, foul sputum, IV drug use">' + esc((a && a.__context) || "") + "</textarea>" +
         "</div>" +
         // QA BUG-001: the same glowing Ask MaiK banner the OPD assessment uses (aurora sheen + bloom).
         '<button type="button" class="tx-aidx-go tx-maik-cta" data-act="tx-aidx-go" aria-label="Ask MaiK for the best-fit diagnoses">' +

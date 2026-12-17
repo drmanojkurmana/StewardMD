@@ -34,7 +34,7 @@
       '<path d="M0 28 H36 l6 -2 6 4 4 -18 5 30 6 -14 H88 l6 -2 6 4 4 -18 5 30 6 -14 H160 l6 -2 6 4 4 -18 5 30 6 -14 H236 l6 -2 6 4 4 -18 5 30 6 -14 H320"/>' +
       '</svg>';
     return '' +
-      '<div class="kx-home-card" role="button" tabindex="0" data-act="kardiox" aria-label="Open KardiQ X AI — ECG interpretation, learning and decision support">' +
+      '<div class="kx-home-card" role="button" tabindex="0" data-act="kardiox" aria-label="Open KardiQ X AI: ECG interpretation, learning and decision support">' +
         '<div class="kx-home-head">' +
           '<span class="kx-home-heart">' + ic("cardiology") + '</span>' +
           '<span class="kx-home-pill">' + ic("bolt") + 'AI ECG</span>' +

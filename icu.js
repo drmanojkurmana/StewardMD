@@ -3067,7 +3067,7 @@
     if (g.ph != null) { var ab = analyzeABG(g, L); asmt.push("ABG pH " + g.ph + (g.paco2 != null ? " / pCO₂ " + g.paco2 : "") + (g.hco3 != null ? " / HCO₃ " + g.hco3 : "") + (ab && ab.primary ? " → " + ab.primary : "")); }
     var keyL = ["na", "k", "creat", "hb", "plt", "crp", "lactate"].filter(function (k) { return L[k] != null; }).map(function (k) { return k.toUpperCase() + " " + L[k]; });
     if (keyL.length) asmt.push("Labs: " + keyL.join(", "));
-    asmt.push(sev === "stable" ? "Clinically stable." : (sev === "review" ? "Needs review" : "Not yet stabilised") + (reason ? " — " + reason : "") + ".");
+    asmt.push(sev === "stable" ? "Clinically stable." : (sev === "review" ? "Needs review" : "Not yet stabilised") + (reason ? ": " + reason : "") + ".");
     // RECOMMENDATION — goals, active criticals, pending rounds, escalation thresholds.
     var rec = [];
     if (goals.length) rec.push("Today's goals: " + goals.slice(0, 5).join("; "));
@@ -3514,7 +3514,7 @@
       var out = "";
 
       // 1) Current status (author + time).
-      var statusTx = p.status ? p.status : (V2_LABEL[sev] + (reason ? " — " + reason : ""));
+      var statusTx = p.status ? p.status : (V2_LABEL[sev] + (reason ? ": " + reason : ""));
       var sStatus = '<div class="icu-card"><div class="icu-sec-lbl">' + ico("pulse", "❤️") + ' Current status</div>' +
         '<p class="icu-dx-cur" style="margin:0 0 4px">' + esc(statusTx) + '</p>' +
         '<p class="icu-doc-sub" style="margin:0">' + esc(who) + (updTs ? " · updated " + fmtAgo(updTs) : "") + '</p>' +
@@ -3797,7 +3797,7 @@
           var r = _raw.rounds[it.k] || {};
           // R5 UX#5: icon-only round buttons need a VoiceOver name + a >=44pt tap target.
           return '<div class="icu-row" style="align-items:center;gap:8px"><button data-icu-act="round:' + it.k + '" aria-label="' + (r.done ? "Mark not done: " : "Mark done: ") + esc(it.label) + '" aria-pressed="' + (r.done ? "true" : "false") + '" style="border:none;background:none;cursor:pointer;min-width:46px;min-height:46px;display:inline-flex;align-items:center;justify-content:center"><span class="icu-rcb' + (r.done ? " on" : "") + '" aria-hidden="true">' + (r.done ? ico("check", "✓") : "") + "</span></button>" +
-            '<span style="flex:1">' + esc(it.label) + (r.note ? ' <span style="color:var(--muted);font-size:12px">— ' + esc(r.note) + "</span>" : "") + "</span>" +
+            '<span style="flex:1">' + esc(it.label) + (r.note ? ' <span style="color:var(--muted);font-size:12px">' + esc(r.note) + "</span>" : "") + "</span>" +
             '<button data-icu-act="roundnote:' + it.k + '" aria-label="Edit note: ' + esc(it.label) + '" style="border:none;background:none;color:var(--primary);cursor:pointer;min-width:46px;min-height:46px;display:inline-flex;align-items:center;justify-content:center">' + ico("edit", "✎") + '</button></div>';
         }).join("");
       }).join("");
@@ -5254,7 +5254,7 @@
     // Phase 3: the bell badge = count of meaningful UNSEEN events (per-user last-seen), not raw acuity.
     var unread = grpActive() ? grpUnreadCount(grpNotifRows(), grpNotifSeen()) : (counts.critical + counts.review);
     var uhead = '<div class="icu-v2-uhead"><div class="icu-v2-uhead-top">' +
-      '<button class="icu-v2-ubtn" data-icu-act="close" aria-label="Close ICU — back to home" title="Close ICU — back to home">' + ico("home", "⌂") + '</button>' +
+      '<button class="icu-v2-ubtn" data-icu-act="close" aria-label="Close ICU, back to home" title="Close ICU, back to home">' + ico("home", "⌂") + '</button>' +
       '<button class="icu-v2-utitle icu-v2-gswitch" data-icu-act="grppick" aria-label="Switch or create a unit">' + esc(gname) + ' ▾<div class="icu-v2-usub">' + gsub + '</div></button>' +
       (grpActive() ? grpAvatarsHTML() : "") +
       '<button class="icu-v2-ubtn" data-icu-act="icualerts" aria-label="Notifications' + (unread ? " (" + unread + " unread)" : "") + '">' + ico("bell", "🔔") + (unread ? '<span class="icu-v2-ubadge">' + unread + '</span>' : "") + '</button>' +
@@ -5471,7 +5471,7 @@
         var instructorNm = t.onBehalfOfName || t.assignedByName;
         var byTxt = instructorNm ? ("by " + instructorNm + ((t.onBehalfOfName && t.assignedByName && t.onBehalfOfName !== t.assignedByName) ? " · logged by " + t.assignedByName : "")) : "";
         var meta = [byTxt, dueTxt].filter(Boolean).join(" · ");
-        var expl = t.explanation ? '<div class="icu-v2-taskexpl">' + ico("info", "ⓘ") + " " + esc(t.explanation) + (t.explainedByName ? " — " + esc(t.explainedByName) : "") + "</div>" : "";
+        var expl = t.explanation ? '<div class="icu-v2-taskexpl">' + ico("info", "ⓘ") + " " + esc(t.explanation) + (t.explainedByName ? ": " + esc(t.explainedByName) : "") + "</div>" : "";
         var explBtn = (t.status !== "done") ? '<button class="icu-btn ghost" data-icu-act="grptaskexplain:' + encodeURIComponent(t.id) + '" style="margin-top:6px;padding:6px 10px;min-height:32px;width:auto;font:700 12px var(--font)">' + ico("edit", "✎") + (t.explanation ? " Update explanation" : (overdue ? " Explain the delay" : " Add explanation")) + "</button>" : "";
         // Instructing roles can re-ping the executor roles (SR/JR/intern) to do the task — or, once
         // it's marked done, to do it again. Server (task-remind) re-checks the caller's role.
@@ -5840,7 +5840,7 @@
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Explain task"><h3>' + ico("edit", "✎") + ' Explanation</h3>' +
       '<p class="icu-doc-sub" style="margin:0 0 10px">' + esc((t && t.text) || "Task") + ': note why it is delayed or not yet done. The whole team will see this.</p>' +
-      '<textarea id="icuExplain" rows="3" style="width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;padding:10px;font:600 14px var(--font);color:var(--ink);background:var(--panel2)" placeholder="e.g. ABG machine down — sample sent to central lab, result expected by 3 PM">' + esc((t && t.explanation) || "") + '</textarea>' +
+      '<textarea id="icuExplain" rows="3" style="width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;padding:10px;font:600 14px var(--font);color:var(--ink);background:var(--panel2)" placeholder="e.g. ABG machine down; sample sent to central lab, result expected by 3 PM">' + esc((t && t.explanation) || "") + '</textarea>' +
       '<button class="icu-btn" data-icu-act="grptaskexplainsave" style="margin-top:10px">Save explanation</button>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Cancel</button></div>';
     modalEl.classList.add("on");
@@ -6581,7 +6581,7 @@
     } else {
       var fab = isMonWs() ? '<button id="icuSnap" data-icu-act="snapshot" aria-label="ICU Snapshot">' + ico("camera", "📷") + '</button>' : "";
       var watchFab = labWatchOn()
-        ? '<button id="icuWatch" data-icu-act="lwmgr" aria-label="Lab Watch 24/7 — alerts even when the app is closed">' + ico("bell", "🔔") + '<span class="icu-lw-lbl">Lab Watch 24/7</span></button>'
+        ? '<button id="icuWatch" data-icu-act="lwmgr" aria-label="Lab Watch 24/7: alerts even when the app is closed">' + ico("bell", "🔔") + '<span class="icu-lw-lbl">Lab Watch 24/7</span></button>'
         : "";
       var kitFab = kitToolsOn() ? '<button id="icuKitFab" data-icu-act="kittools" aria-label="Specialty tools">' + ico("tool", "🛠") + '<span class="icu-kit-lbl">Specialty tools</span></button>' : "";
       rootEl.innerHTML = renderV2Banner() + renderV2Presence() + grpOfflineBar() + renderV2TopTabs() + renderBody() + watchFab + kitFab + fab;
@@ -7596,7 +7596,7 @@
     ensureModal();
     modalEl.innerHTML = '<div class="icu-sheet"><h3>' + ico("search", "🔎") + ' Search &amp; select diagnosis</h3>' +
       '<p class="icu-doc-sub">Searches StewardMD’s clinical knowledge base. Selecting sets this patient’s working diagnosis: you can edit it any time.</p>' +
-      '<input id="icuDxq" type="search" autocomplete="off" placeholder="Type a diagnosis — e.g. sepsis, DKA, pancreatitis…" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink)">' +
+      '<input id="icuDxq" type="search" autocomplete="off" placeholder="Type a diagnosis, e.g. sepsis, DKA, pancreatitis…" style="width:100%;box-sizing:border-box;font:600 15px var(--font);padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink)">' +
       '<div id="icuDxResults" class="icu-dx-results"></div>' +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:10px">Close</button></div>';
     modalEl.classList.add("on");
@@ -8307,7 +8307,7 @@
     ensureModal();
     var items = deepReviewItems(), usable = deepReviewUsable();
     var list = items.map(function (it) { return '<div class="icu-deep-chk ' + (it.ok ? "on" : "off") + '">' + (it.ok ? "✓ " : "○ ") + esc(it.label) + (it.ok && it.n > 1 ? " (" + it.n + ")" : "") + (it.ok ? "" : ": not available") + "</div>"; }).join("");
-    modalEl.innerHTML = '<div class="icu-sheet" id="icuDeepSheet" role="dialog" aria-label="Deep Clinical Review — confirm context"><h3>' + ico("pulse", "✨") + " Deep Clinical Review</h3>" +
+    modalEl.innerHTML = '<div class="icu-sheet" id="icuDeepSheet" role="dialog" aria-label="Deep Clinical Review: confirm context"><h3>' + ico("pulse", "✨") + " Deep Clinical Review</h3>" +
       '<p class="icu-doc-sub">' + (usable ? "This sends a <b>de-identified</b> summary of the context below: no name, MRN, or bed. Advisory only; verify against local protocol and your judgement." : "No usable clinical context yet: add at least one finding, lab, imaging report or vital first.") + "</p>" +
       '<div class="icu-deep-list">' + list + "</div>" +
       (usable
@@ -8438,7 +8438,7 @@
     modalEl.querySelector("#icuAskBody").innerHTML =
       '<p class="icu-doc-sub">Ask about this patient. MaiK answers from this patient’s <b>de-identified</b> context' + (d ? " and the deep clinical review" : "") + ", grounded in StewardMD’s knowledge base. Advisory only: you decide.</p>" +
       turns + err + starters +
-      '<textarea id="icuAskQ" rows="3" placeholder="e.g. 5x3 cm saccular aneurysm — is this an indication for surgery?" style="font:600 14px var(--font);padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink);width:100%"></textarea>' +
+      '<textarea id="icuAskQ" rows="3" placeholder="e.g. 5x3 cm saccular aneurysm: is this an indication for surgery?" style="font:600 14px var(--font);padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--ink);width:100%"></textarea>' +
       '<button class="icu-btn" data-icu-act="asksend"' + (_askBusy ? " disabled" : "") + ' style="margin-top:8px">' + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.html("mark", { size: 18 }) : ico("spark", "✦")) + " " + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label("Ask MaiK") : "Ask MaiK") + "</button>" +
       '<button class="icu-btn ghost" data-icu-act="closeform" style="margin-top:8px">Close</button>';
     try { var sh = modalEl.querySelector("#icuAskSheet"); if (sh) sh.scrollTop = sh.scrollHeight; } catch (e) {}

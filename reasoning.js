@@ -2005,7 +2005,7 @@
         '<div id="dxImported" class="dx-imported"></div>' +
         '<div id="dxHosp" class="dx-hosp"></div>' +
         '<div class="dx-find-wrap">' +
-          '<button id="dxSpeak" class="dx-speak" type="button" aria-label="Speak about your patient — MaiK Scribe">' + rIco("mic") + ' Speak about your patient <span class="dx-speak-tag">MaiK Scribe</span></button>' +
+          '<button id="dxSpeak" class="dx-speak" type="button" aria-label="Speak about your patient, MaiK Scribe">' + rIco("mic") + ' Speak about your patient <span class="dx-speak-tag">MaiK Scribe</span></button>' +
           '<div class="dx-search-box">' +
             '<label class="dx-field-label" for="dxSearch">Find a symptom, sign or result</label><div class="dx-search-field"><input id="dxSearch" class="dx-search" type="text" placeholder="Search findings, e.g. fever or dysuria" autocomplete="off" role="combobox" aria-controls="dxSearchDrop" aria-expanded="false" aria-autocomplete="list"><button id="dxSearchClear" class="dx-search-clear" type="button" aria-label="Clear search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>' +
             '<div id="dxSearchDrop" class="dx-search-drop" role="listbox" style="display:none"></div>' +
@@ -3660,7 +3660,7 @@
     var rxList = function (arr) {
       return (arr && arr.length) ? '<ul class="ev-ul">' + arr.map(function (r) {
         var line = [r.drug, r.dose, r.route, r.dur].filter(Boolean).join(" · ");
-        return '<li>' + medFormat(line) + (r.note ? ' <span class="ev-rx-note">— ' + esc(r.note) + '</span>' : '') + '</li>';
+        return '<li>' + medFormat(line) + (r.note ? ' <span class="ev-rx-note">' + esc(r.note) + '</span>' : '') + '</li>';
       }).join("") + '</ul>' : "";
     };
     var body = evSub("First-line", rxList(rx.firstLine)) + evSub("Alternative", rxList(rx.alt));
@@ -3787,7 +3787,7 @@
       if (!parts.length) { el.style.display = "none"; return; }
       el.style.display = ""; el.innerHTML = '<strong>What changed:</strong> ' + (S.lastAdded ? 'after adding ' + esc(S.lastAdded) + ', ' : '') + parts.join("; ") + '.';
     }
-    else if (msgs.length) { el.style.display = ""; el.innerHTML = '<b>What changed</b> ' + (S.lastAdded ? 'adding <b>' + esc(S.lastAdded) + '</b> — ' : "") + msgs.slice(0, 3).map(esc).join("  ·  "); }
+    else if (msgs.length) { el.style.display = ""; el.innerHTML = '<b>What changed</b> ' + (S.lastAdded ? 'adding <b>' + esc(S.lastAdded) + '</b>: ' : "") + msgs.slice(0, 3).map(esc).join("  ·  "); }
     else el.style.display = "none";
   }
 
@@ -6678,7 +6678,7 @@
     var rad = (imp.radiology || []).map(function (r) { return '<div class="dx-imp-rad"><b>' + esc2(r.name) + '</b><div>' + esc2(r.report) + '</div></div>'; }).join("");
     var cult = (imp.culture || []).map(function (c) { return '<div class="dx-imp-rad"><b>🧫 ' + esc2(c.name || "Culture") + '</b><div>' + esc2(c.detail) + '</div></div>'; }).join("");
     el.innerHTML =
-      '<div class="dx-imp-wrap"><div class="dx-imp-h">📋 Imported from Ward Sync' + (imp.patientName ? ' — ' + esc2(imp.patientName) : '') + ' <button class="dx-imp-x" id="dxImpClear" title="Clear import">✕</button></div>' +
+      '<div class="dx-imp-wrap"><div class="dx-imp-h">📋 Imported from Ward Sync' + (imp.patientName ? ': ' + esc2(imp.patientName) : '') + ' <button class="dx-imp-x" id="dxImpClear" title="Clear import">✕</button></div>' +
       (sugKeys.length ? '<div class="dx-imp-sec">💡 Findings suggested by these labs, <b>tap to confirm</b> (nothing added automatically):<div class="dx-chips" style="margin-top:6px">' + chips + '</div></div>' : '') +
       (labs ? '<details class="dx-imp-sec" open><summary>🧪 Laboratory (' + (imp.labs || []).length + ')</summary><table class="dx-imp-tbl"><tbody>' + labs + '</tbody></table></details>' : '') +
       (rad ? '<details class="dx-imp-sec"><summary>🩻 Imaging</summary>' + rad + '</details>' : '') +
@@ -9161,7 +9161,7 @@
       if (rx.length) html += '<ul class="smd-safety-ul">' + rx.map(function (d) {
         var dose = (crcl !== null) ? smdRenalDoseFor(d.key, d.label, crcl) : null;
         var body;
-        if (dose && dose.dose) body = '<b>' + esc(dose.dose) + '</b>' + (dose.note ? " — " + esc(dose.note) : "") + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
+        if (dose && dose.dose) body = '<b>' + esc(dose.dose) + '</b>' + (dose.note ? ": " + esc(dose.note) : "") + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
         else if (dose && dose.noChange) body = "usual dose: no reduction at this CrCl" + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
         else body = esc(d.renal || "see product label");
         return '<li><b>' + esc(d.label) + ':</b> ' + body + '</li>';
@@ -9176,7 +9176,7 @@
       html += '<div class="smd-safety-row"><span class="smd-safety-ic">' + rIco(card.ok ? "check" : "heart") + '</span><div><b>Cardiac (QT)</b> ' + esc(card.text) + '</div></div>';
       // Alternatives: the syndrome's other regimens.
       if (alts.length) html += '<div class="smd-safety-row"><span class="smd-safety-ic">🔁</span><div><b>Alternatives</b><ul class="smd-safety-ul">' +
-        alts.map(function (a) { return '<li><b>' + esc(a.drug) + '</b>' + (a.dose ? " — " + esc(a.dose) : "") + (a.duration ? " · " + esc(a.duration) : "") + (a.coverage ? '<br><span class="smd-safety-sub">' + esc(a.coverage) + '</span>' : "") + '</li>'; }).join("") + '</ul></div></div>';
+        alts.map(function (a) { return '<li><b>' + esc(a.drug) + '</b>' + (a.dose ? ": " + esc(a.dose) : "") + (a.duration ? " · " + esc(a.duration) : "") + (a.coverage ? '<br><span class="smd-safety-sub">' + esc(a.coverage) + '</span>' : "") + '</li>'; }).join("") + '</ul></div></div>';
       lines.innerHTML = html;
     } catch (e) { /* never break the page */ }
   }
@@ -9508,7 +9508,7 @@
       var gd = SMD_TB.guidelines();
       if (gd.length) {
         html += '<div class="smd-tb-sec"><b>📖 Guideline reference</b><ul class="smd-tb-det" style="margin:5px 0 0;padding-left:18px">' +
-          gd.map(function (g) { return '<li class="smd-tb-src"><b>' + esc(g.title) + '</b> — ' + esc(g.body) + ' (' + esc(g.version) + (g.jurisdiction && g.jurisdiction !== "—" ? ", " + esc(g.jurisdiction) : "") + ')<br>' + esc(g.keySections || "") + '</li>'; }).join("") + '</ul></div>';
+          gd.map(function (g) { return '<li class="smd-tb-src"><b>' + esc(g.title) + '</b>: ' + esc(g.body) + ' (' + esc(g.version) + (g.jurisdiction && g.jurisdiction !== "—" ? ", " + esc(g.jurisdiction) : "") + ')<br>' + esc(g.keySections || "") + '</li>'; }).join("") + '</ul></div>';
       }
       // sources
       var srcs = SMD_TB.data().reg;

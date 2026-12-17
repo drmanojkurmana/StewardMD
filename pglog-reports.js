@@ -348,7 +348,7 @@
     r.sections.push({
       heading: "Assessments",
       columns: ["Date", "Template", "Period / activity", "Score", "Outcome", "Discussed with trainee", "Assessor", "Status"],
-      note2: "A dash in Score means the NMC form for that assessment prints no total — the element ratings are the record.",
+      note2: "A dash in Score means the NMC form for that assessment prints no total: the element ratings are the record.",
       rows: arr(ctx.assessments).slice().sort(function (a, b) { return (a.assessedAt || 0) - (b.assessedAt || 0); }).map(function (a) {
         // A template the NMC prints WITHOUT a total row must not acquire one here. The MD General
         // Medicine appraisal (Annexure 1) is a banded per-element rating; "105 / 135" is a mark that
@@ -563,7 +563,7 @@
       assessmentReport(ctx), feedbackReport(ctx)
     ];
     parts.forEach(function (p) {
-      r.sections.push({ heading: "— " + p.title + " —", columns: [], rows: [], divider: true });
+      r.sections.push({ heading: p.title, columns: [], rows: [], divider: true });
       p.sections.forEach(function (sec) { r.sections.push(sec); });
     });
     r.sections.push(monthlyAttestationSection(ctx));
@@ -626,7 +626,7 @@
       assessmentReport(ctx), feedbackReport(ctx)
     ];
     parts.forEach(function (p) {
-      r.sections.push({ heading: "— " + p.title + " —", columns: [], rows: [], divider: true });
+      r.sections.push({ heading: p.title, columns: [], rows: [], divider: true });
       p.sections.forEach(function (sec) { r.sections.push(sec); });
     });
     r.sections.push(monthlyAttestationSection(ctx));
@@ -792,7 +792,7 @@
   function activityLabel(e) {
     var m = M();
     if (e.kind === "procedure") return s(e.procedureText || e.procedureId);
-    if (e.kind === "academic") return ((m && m.ACADEMIC_LABEL[e.academicType]) || s(e.academicType)) + (e.topic ? " — " + e.topic : "");
+    if (e.kind === "academic") return ((m && m.ACADEMIC_LABEL[e.academicType]) || s(e.academicType)) + (e.topic ? ": " + e.topic : "");
     if (e.kind === "research") return s(e.projectTitle || e.milestone || e.subtype);
     if (e.kind === "certification") return s(e.subtype);
     if (e.kind === "reflection") return s(e.subtype);

@@ -311,7 +311,7 @@ window.MEDCALC_HOW={
 "gcs":{x:0,t:[{"k":"s","n":"s","e":"{e} + {vrb} + {m}","r":[],"i":["e","vrb","m"]},{"k":"s","n":"sev","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.e)+Number(v.vrb)+Number(v.m);__S(0,s,[]);
       var sev=s>=13?"mild":s>=9?"moderate":"severe";__S(1,sev,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+" — <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+": <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." });
     };}},
 "nihss":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","keys","i"],"i":[],"o":"+"},{"k":"s","n":"sev","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var keys=["loc","locq","locc","gaze","vis","face","larm","rarm","lleg","rleg","ataxia","sens","lang","dys","ext"];__S(0,keys,[]);

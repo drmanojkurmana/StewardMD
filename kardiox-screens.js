@@ -2883,7 +2883,7 @@
       ["Vent. rate", m.ventRateBpm!=null?m.ventRateBpm+" bpm":"—"], ["Rhythm", m.rhythm&&m.rhythm!=="-"?m.rhythm:"—"],
       ["PR", m.prMs!=null?m.prMs+" ms":"—"], ["QRS", m.qrsMs!=null?m.qrsMs+" ms":"—"],
       ["QTc", m.qtcMs!=null?m.qtcMs+" ms":"—"], ["Axis", m.axisDeg!=null?m.axisDeg+"°":"—"]];
-    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?" — "+e(f.detail):"")+"</li>";}).join("");
+    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?": "+e(f.detail):"")+"</li>";}).join("");
     var diff = (a.differentials||[]).map(function(d){return "<li>"+e(d.label)+": "+Math.round((d.probability||0)*100)+"%</li>";}).join("");
     var frag = document.createElement("div");
     frag.innerHTML = "<h2>KardiQ X AI: ECG Report</h2><table style='border-collapse:collapse'>"+

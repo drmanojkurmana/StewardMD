@@ -82,7 +82,7 @@
         n.onclick = function () { try { routeUrl(url); window.focus(); } catch (e) {} };
         return;
       }
-      if (window.SMD_toast) window.SMD_toast((title ? title + " — " : "") + (body || ""));
+      if (window.SMD_toast) window.SMD_toast((title ? title + "\n" : "") + (body || ""));
     } catch (e) { try { if (window.SMD_toast) window.SMD_toast(body || title || "New lab"); } catch (x) {} }
   };
 

@@ -1455,12 +1455,12 @@
       else L.push("  No significant retinal features detected this scan.");
       L.push("");
       var rc = rep.recommendations || {};
-      if (rc.referral) L.push("Referral: " + rc.referral.to + " · " + rc.referral.priority + (rc.referral.reason ? " — " + rc.referral.reason : ""));
+      if (rc.referral) L.push("Referral: " + rc.referral.to + " · " + rc.referral.priority + (rc.referral.reason ? ": " + rc.referral.reason : ""));
       if (rc.followUp) L.push("Follow-up: " + rc.followUp.interval);
       if (rc.investigations && rc.investigations.length) L.push("Suggested: " + rc.investigations.join(", "));
       if (rep.safetyFlags && rep.safetyFlags.length) L.push("Flags: " + rep.safetyFlags.map(function (s) { return s.replace(/_/g, " "); }).join(", "));
       var rv = record.clinicianReview;
-      if (rv && rv.status && rv.status !== "pending") L.push("", "Clinician review: " + rv.status + (rv.note ? " — " + rv.note : "") + (rv.editedConclusion ? "  · edited: " + rv.editedConclusion : ""));
+      if (rv && rv.status && rv.status !== "pending") L.push("", "Clinician review: " + rv.status + (rv.note ? ": " + rv.note : "") + (rv.editedConclusion ? "  · edited: " + rv.editedConclusion : ""));
       L.push("", rep.disclaimer);
     } else {
       L.push("(Enable the clinical assessment in Settings for the advisory differential + recommendations.)");
