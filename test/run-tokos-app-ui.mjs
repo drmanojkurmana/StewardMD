@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 // One Review Desk item per drill file, so the drill count is read from disk rather than fixed.
 const drillCount = readdirSync(join(HERE, "..", "tokos/drill")).filter((f) => f.endsWith(".json")).length;
+// One Review Desk item per Clinic card: each emergency and quick reference, the antenatal schedule and the by-problem list.
+const clinicJ = JSON.parse(readFileSync(join(HERE, "..", "tokos/clinic.json"), "utf8")), clinicCount = clinicJ.emergencies.length + clinicJ.quick.length + 2;
 // BASE (a running server) or PORT (the server this harness starts) and CHROME_PORT override the defaults, so parallel sessions do not collide.
 const BASE = (process.env.BASE || "http://localhost:" + (process.env.PORT || 8996) + "/").replace(/\/?$/, "/");
 const PORT = +(process.env.CHROME_PORT || 9398), userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/tokos-app-chrome-" + PORT;
@@ -93,8 +95,8 @@ try {
   await until(`return !!document.querySelector('#smdReview [data-rv-act="kind:tokos"]');`, 10000);
   await ev(`document.querySelector('#smdReview [data-rv-act="kind:tokos"]').click(); return 1;`);
   // 16 CTG cases + 3 text blocks, plus Tokós 2.0: 40 units, 17 bank topics, 6 drills, the labour room, 13 calculators,
-  // 6 explorers, 2 ultrasound clinics; the units holding claims to verify come first
-  ok(await until(`return document.querySelectorAll('#smdReview .rv-row').length === ${98 + drillCount};`, 20000), "Review Desk Tokós tab lists every Tokós content item: " + await ev(`return document.querySelectorAll('#smdReview .rv-row').length;`));
+  // 6 explorers, 2 ultrasound clinics, the Clinic cards; the units holding claims to verify come first
+  ok(await until(`return document.querySelectorAll('#smdReview .rv-row').length === ${98 + drillCount + clinicCount};`, 20000), "Review Desk Tokós tab lists every Tokós content item: " + await ev(`return document.querySelectorAll('#smdReview .rv-row').length;`));
   // The units holding claims to verify come first, in unit order, then everything else. Which units those are follows
   // the content (the realistic-image lessons carry a verify note too), so the expected list is read from the index.
   const tIx = JSON.parse(readFileSync(join(HERE, "..", "tokos/learn/index.json"), "utf8"));
