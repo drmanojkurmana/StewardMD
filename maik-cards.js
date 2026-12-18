@@ -113,6 +113,12 @@
   var KIND = { treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
   var PLAIN = ["recognise", "immediate", "treatment", "escalate", "pitfalls"];
   function cell(t) { return String(t || "").replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
+  function drugTable(drugs) { return "## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"); }
+  function protoRefs(p) {
+    var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
+    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
+    return R;
+  }
   function composeProtocol(p, ask) {
     var kinds = ask.sections.length ? [] : ask.detail ? null : PLAIN, i;
     for (i = 0; i < ask.sections.length; i++) { if (!KIND[ask.sections[i]]) return null; kinds = kinds.concat(KIND[ask.sections[i]]); }
@@ -121,10 +127,24 @@
     var out = ["**" + p.title + "**"], drugs = (!ask.sections.length || ask.sections.indexOf("treatment") >= 0) && p.drugs || [];
     if (!ask.sections.length) out.push(p.summary);
     secs.forEach(function (s) { out.push("## " + s.title + "\n" + s.items.map(function (x) { return "- " + lead(x); }).join("\n")); });
-    if (drugs.length) out.push("## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"));
-    var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
-    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
-    return { text: out.filter(Boolean).join("\n\n"), refs: R };
+    if (drugs.length) out.push(drugTable(drugs));
+    return { text: out.filter(Boolean).join("\n\n"), refs: protoRefs(p) };
+  }
+  /* "He also has chronic kidney disease", asked while a protocol is open: that protocol's own kidney lines and drug rows, word for word. The
+   * model invented unsafe advice here ("avoid salbutamol", 2026-12-18). On unless smd_maik_kidney = "0". */
+  var KIDNEY_Q = /\b(?:ckd|esrd|(?:chronic |end[- ]stage )?(?:kidney|renal) (?:disease|failure|impairment|insufficiency)|(?:ha?emo|peritoneal )?dialysis)\b/i;
+  var KIDNEY = /\b(?:ckd|chronic kidney disease|gfr|egfr|crcl|creatinine clearance|(?:on|receiving|maintenance) (?:ha?emo)?dialysis|(?:renal|kidney) (?:impairment|insufficiency|dysfunction|dos\w+|adjust\w*)|impaired (?:renal|kidney) function|(?:severe|advanced|chronic|end[- ]stage) (?:renal|kidney) (?:failure|disease)|(?:adjust|reduc|avoid|contraindicat)\w*[^.;]{0,40}\b(?:renal|kidney)|(?:renal|kidney)[^.;]{0,25}\b(?:adjust|reduc|avoid)\w*)\b/i;
+  var KIDNEY_KIND = ["immediate", "treatment", "escalate", "special", "pitfalls", "monitoring"];
+  function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
+  function composeKidney(p) {
+    var items = [], drugs = (p.drugs || []).filter(function (d) { return KIDNEY.test(d.dose || "") || KIDNEY.test(d.notes || ""); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (KIDNEY.test(x)) items.push(x); }); });
+    var out = ["**" + p.title + ": kidney disease**"];
+    if (!items.length && !drugs.length) out.push("This protocol has no advice specific to kidney disease. Check each drug's label for dosing by eGFR or creatinine clearance before prescribing.");
+    else out.push("These are the lines in this protocol that mention kidney function. A drug that is not listed here has not been checked for kidney disease.");
+    if (items.length) out.push("## Kidney advice in this protocol\n" + items.map(function (x) { return "- " + lead(x); }).join("\n"));
+    if (drugs.length) out.push(drugTable(drugs));
+    return { text: out.join("\n\n"), refs: protoRefs(p) };
   }
   function getJSON(path) { return root.fetch(path).then(function (r) { if (!r.ok) throw new Error("cards " + r.status); return r.json(); }); }
   function names() { return _names ? Promise.resolve(_names) : getJSON("/kb/cards/names.json").then(function (j) { return (_names = j); }); }
@@ -178,6 +198,10 @@
     var ask = parse(question);
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
+      if (h.length && adds(question) && KIDNEY_Q.test(question) && kidneyOn()) {
+        var id0 = P[topic(h, continues)];
+        if (id0 && !/kidney/.test(id0)) return getJSON("/kb/clinical-protocols/" + id0 + ".json").then(function (d) { var k = composeKidney(d); return { text: k.text, refs: k.refs, id: id0, name: d.title, protocol: true }; });
+      }
       if (h.length && (adds(question) || how(question))) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
       if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
@@ -208,7 +232,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, composeKidney: composeKidney, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);
