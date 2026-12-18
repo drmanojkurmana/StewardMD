@@ -2559,9 +2559,54 @@
   }
 
   /* ── 7. Real Clinician Pilot Invite, Onboarding & Rescue Recorder (v50) ── */
+  function buildPersonaOnboardingChecklist(role, routeKey) {
+    if (routeKey === "cohort" || /faculty/i.test(role)) {
+      return [
+        "1. Sign in with your institutional faculty email so your longitudinal/promotion session carries an authenticated clinician ID.",
+        "2. Answer the 5 plain-English study questions (selecting Cohort / observational study) and upload your messy patient Excel, target journal URL (or paste limits manually if HTTP 403), IEC letter, and consent PDF.",
+        "3. Sign individual per-author declarations (every co-author taps separately) and verify every adjusted effect estimate traces to your dataset.",
+        "4. Answer the final honest readiness and would-you-pay prompt."
+      ];
+    }
+    if (routeKey === "sr" || /sr_/i.test(role)) {
+      return [
+        "1. Sign in with your real email; if you have no PROSPERO ID yet, tap 'I don't have one' for guided registration pre-filled from your PICO (never fabricate an ID).",
+        "2. Run server-side PubMed + OpenAlex search (or import exports), complete dual-human title/abstract & full-text screening on your phone, and resolve disagreements with an adjudicator.",
+        "3. Extract arm counts and RoB 2 domains, review heterogeneity/GRADE outputs, and sign reviewer declarations.",
+        "4. Answer the final honest readiness and would-you-pay prompt."
+      ];
+    }
+    return [
+      "1. Sign in with your real institutional PG resident email so your dissertation session carries an authenticated clinician ID.",
+      "2. Answer the 5 plain-English study questions (Thesis route) and upload your messy thesis Excel, university format guidelines (e.g. RGUHS), IEC letter, and Kannada/English consent PDF.",
+      "3. Confirm ambiguous dates (DD/MM/YYYY vs MM/DD/YYYY), obtain guide & co-guide individual declarations, and verify thesis Review of Literature & masterchart counts.",
+      "4. Answer the final honest readiness and would-you-pay prompt."
+    ];
+  }
+
+  function redactPilotInviteForExport(invite) {
+    if (!invite || typeof invite !== "object") return null;
+    var role = String(invite.personaRole || "pg_thesis_resident").trim();
+    var routeKey = normalizeRouteKey(invite.routeKey || "thesis");
+    var baseRaw = String(invite.inviteUrl || "https://stewardmd.in/index.html").split("?")[0];
+    return {
+      schemaVersion: String(invite.schemaVersion || "v50-pilot-invite"),
+      inviteId: "rmd_inv_[REDACTED]",
+      inviteToken: "[REDACTED]",
+      tokenRedacted: true,
+      personaRole: role,
+      routeKey: routeKey,
+      invitedBy: String(invite.invitedBy || "StewardMD Pilot Coordinator"),
+      createdAt: String(invite.createdAt || ""),
+      expiresAt: String(invite.expiresAt || ""),
+      inviteUrl: baseRaw + "?rmd_pilot_invite=[REDACTED]&route=" + encodeURIComponent(routeKey) + "&role=" + encodeURIComponent(role),
+      onboardingChecklist: Array.isArray(invite.onboardingChecklist) ? invite.onboardingChecklist.slice() : buildPersonaOnboardingChecklist(role, routeKey)
+    };
+  }
+
   function createPilotInviteLink(opts) {
     var o = opts || {};
-    var role = String(o.personaRole || "pg_thesis_resident").trim();
+    var role = String(o.personaRole || o.role || "pg_thesis_resident").trim();
     var routeKey = normalizeRouteKey(o.routeKey || "thesis");
     var baseUrl = String(o.baseUrl || "https://stewardmd.in/index.html").replace(/\/+$/, "");
     var expDays = Math.max(1, Math.min(90, parseInt(o.expiresInDays, 10) || 14));
@@ -2575,23 +2620,20 @@
     var inviteToken = fullSha.slice(0, 32);
     var sep = baseUrl.indexOf("?") >= 0 ? "&" : "?";
     var inviteUrl = baseUrl + sep + "rmd_pilot_invite=" + encodeURIComponent(inviteId) + "&route=" + encodeURIComponent(routeKey) + "&role=" + encodeURIComponent(role);
-    return {
+    var out = {
       schemaVersion: "v50-pilot-invite",
       inviteId: inviteId,
       inviteToken: inviteToken,
+      tokenRedacted: false,
       personaRole: role,
       routeKey: routeKey,
       invitedBy: invitedBy,
       createdAt: createdAt,
       expiresAt: expiresAt,
       inviteUrl: inviteUrl,
-      onboardingChecklist: [
-        "1. Sign in with your real institutional email so the session carries an authenticated clinician ID.",
-        "2. Answer the 5 plain-English study questions and upload your own spreadsheet / ethics PDF / consent PDF.",
-        "3. Tap each individual declaration as your own co-authors and confirm any cleanup or guideline paste prompts without external help.",
-        "4. Answer the final honest readiness and would-you-pay prompt."
-      ]
+      onboardingChecklist: buildPersonaOnboardingChecklist(role, routeKey)
     };
+    return o.redactToken ? redactPilotInviteForExport(out) : out;
   }
 
   function isSyntheticPilotIdentity(user, email, sessId) {
@@ -2847,6 +2889,7 @@
     getSha256: getSha256,
     derivePilotPersonaOutcome: derivePilotPersonaOutcome,
     createPilotInviteLink: createPilotInviteLink,
+    redactPilotInviteForExport: redactPilotInviteForExport,
     startRealPilotSession: startRealPilotSession,
     recordPilotStep: recordPilotStep,
     recordPilotRescue: recordPilotRescue,

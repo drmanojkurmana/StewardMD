@@ -3278,6 +3278,111 @@
   }
 
   var accountSaveNotice = "";
+  var PILOT_KEY = "smd_rmd_pilot_v1";
+  var activePilotSession = null;
+
+  function parsePilotInviteFromSearch(searchStr) {
+    var q = String(searchStr != null ? searchStr : ((G.location && G.location.search) || ""));
+    if (!q || q.indexOf("rmd_pilot_invite=") === -1) return null;
+    if (q.charAt(0) === "?") q = q.slice(1);
+    var parts = q.split("&");
+    var out = { inviteId: "", routeKey: "thesis", personaRole: "pg_thesis_resident" };
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      if (kv.length < 2) continue;
+      var k = decodeURIComponent(kv[0] || "");
+      var v = decodeURIComponent(kv.slice(1).join("=") || "");
+      if (k === "rmd_pilot_invite") out.inviteId = v;
+      else if (k === "route") out.routeKey = v || out.routeKey;
+      else if (k === "role") out.personaRole = v || out.personaRole;
+    }
+    return out.inviteId ? out : null;
+  }
+
+  function savePilotSessionToStorage(sess) {
+    if (!sess) return;
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(PILOT_KEY, JSON.stringify(sess));
+      } else if (G.localStorage) {
+        G.localStorage.setItem(PILOT_KEY, JSON.stringify(sess));
+      }
+    } catch (e) {}
+  }
+
+  function readPilotSessionFromStorage() {
+    try {
+      var raw = typeof localStorage !== "undefined"
+        ? localStorage.getItem(PILOT_KEY)
+        : (G.localStorage ? G.localStorage.getItem(PILOT_KEY) : "");
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function startPilotSession(opts) {
+    var o = opts || {};
+    var p1 = G.SMD_RMD_PHASE1 || SMD.phase1;
+    var existing = readPilotSessionFromStorage();
+    if (existing && o.inviteId && existing.inviteId === o.inviteId && !o.forceNew) {
+      activePilotSession = existing;
+      return activePilotSession;
+    }
+    if (p1 && typeof p1.startRealPilotSession === "function") {
+      activePilotSession = p1.startRealPilotSession({
+        inviteId: o.inviteId || "",
+        routeKey: o.routeKey || "thesis",
+        personaRole: o.personaRole || "pg_thesis_resident",
+        authenticatedSessionId: o.authenticatedSessionId || "",
+        authenticatedUser: o.authenticatedUser || "",
+        authenticatedEmail: o.authenticatedEmail || "",
+        isScriptedQaRun: Boolean(o.isScriptedQaRun)
+      });
+    } else {
+      activePilotSession = {
+        schemaVersion: "v50-real-pilot-session",
+        inviteId: String(o.inviteId || ""),
+        routeKey: String(o.routeKey || "thesis"),
+        personaRole: String(o.personaRole || "pg_thesis_resident"),
+        isFixture: true,
+        provenanceMode: "QA_SIMULATED",
+        steps: [],
+        rescues: []
+      };
+    }
+    savePilotSessionToStorage(activePilotSession);
+    return activePilotSession;
+  }
+
+  function recordPilotRescueAction(stepId, reason) {
+    if (!activePilotSession) activePilotSession = readPilotSessionFromStorage();
+    if (!activePilotSession) return null;
+    var p1 = G.SMD_RMD_PHASE1 || SMD.phase1;
+    var entry = null;
+    if (p1 && typeof p1.recordPilotRescue === "function") {
+      entry = p1.recordPilotRescue(activePilotSession, {
+        stepId: stepId || currentScreen || "unknown_step",
+        reason: reason || ("Clinician requested help on " + (stepId || currentScreen || "step"))
+      });
+    } else {
+      if (!activePilotSession.rescues) activePilotSession.rescues = [];
+      entry = {
+        rescueId: "rescue_" + (activePilotSession.rescues.length + 1),
+        stepId: String(stepId || currentScreen || "unknown_step"),
+        reason: String(reason || "Clinician requested help"),
+        timestamp: new Date().toISOString()
+      };
+      activePilotSession.rescues.push(entry);
+    }
+    savePilotSessionToStorage(activePilotSession);
+    return entry;
+  }
+
+  function getPilotSession() {
+    if (!activePilotSession) activePilotSession = readPilotSessionFromStorage();
+    return activePilotSession;
+  }
 
   var PILL_LABELS = {
     screening: "Screen",
@@ -4025,6 +4130,13 @@
       h += '<div class="rmd-banner rmd-banner-warn" role="status"><span>' + esc(accountSaveNotice) + '</span></div>';
       accountSaveNotice = "";
     }
+    if (activePilotSession && activePilotSession.inviteId) {
+      var rescueCount = activePilotSession.rescues ? activePilotSession.rescues.length : 0;
+      h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" id="rmdPilotBanner" role="status">';
+      h += '<span>Pilot session ' + esc(activePilotSession.inviteId) + ' &middot; Rescues: ' + rescueCount + '</span>';
+      h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="pilot-rescue">Record help needed</button>';
+      h += '</div>';
+    }
     if (screenName === "studies" && localOnly(proj)) {
       h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" role="status">';
       h += '<span>' + (proj.practice ? "Practice project (offline). Explore freely or make your own copy." : "Saved on this phone only.") + '</span>';
@@ -4299,6 +4411,10 @@
           if (j[i] === currentScreen && i + 1 < j.length) { navigate(j[i + 1], {}); break; }
         }
       }
+    } else if (act === "pilot-rescue") {
+      recordPilotRescueAction(currentScreen, el.getAttribute("data-reason") || ("Clinician requested help on " + currentScreen));
+      var rProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+      renderHelp(currentScreen, rProj);
     }
   }
 
@@ -5105,6 +5221,10 @@
 
   function open(opts) {
     injectCSS();
+    var inviteOpts = (opts && opts.pilotInvite) ? opts.pilotInvite : parsePilotInviteFromSearch();
+    if (inviteOpts && inviteOpts.inviteId) {
+      startPilotSession(inviteOpts);
+    }
     if (SMD.store) SMD.store.init();
     drainQueue();
     if (G.RMDStore && G.RMDStore.available) {
@@ -5197,7 +5317,13 @@
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
     setStepBannerGateLock: setStepBannerGateLock,
-    getResumeScreen: getResumeScreen
+    getResumeScreen: getResumeScreen,
+    pilot: {
+      start: startPilotSession,
+      recordRescue: recordPilotRescueAction,
+      getSession: getPilotSession,
+      parseInviteFromSearch: parsePilotInviteFromSearch
+    }
   };
 
   for (var k in SHELL) {
