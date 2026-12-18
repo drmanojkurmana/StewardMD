@@ -277,6 +277,28 @@
     end = Math.max(keep.lastIndexOf("\n"), keep.lastIndexOf(". ") + 1, keep.lastIndexOf("; "), keep.lastIndexOf(", "));
     return (end > at / 2 ? keep.slice(0, end) : keep).replace(/[\s,;:|*\u2013\u2014-]+$/, "");
   }
+  /** A long line as written, without its bullet, marks and [n]: "" for a short line or a table row. */
+  function sameKey(line) {
+    if (/^\s*\|/.test(line)) return "";
+    var k = String(line).replace(LIST_LINE, "").replace(/\[\d+(?:,\s*\d+)*\]/g, "").replace(/[^a-z0-9%.<>]+/gi, " ").trim().toLowerCase();
+    return k.length >= 40 ? k : "";
+  }
+  function headLevel(line) {
+    var m = /^\s*(#{1,6})\s+\S/.exec(line);
+    return m ? m[1].length : /^\s*\*\*[^*]{2,60}\*\*:?\s*$/.test(line) ? 7 : 0;
+  }
+  /* The claim check moves lines out and left headings with nothing under them ("Drug treatment", then "Monitoring"), and the
+   * same line could stand twice (iPhone 2026-12-19). Second copies go; a heading with no text before the next one goes. */
+  function tidyAnswer(text) {
+    var seen = {}, lines = String(text || "").split("\n").filter(function (ln) { var k = sameKey(ln); if (!k) return true; if (seen[k]) return false; seen[k] = 1; return true; });
+    for (var i = lines.length - 1; i >= 0; i--) {
+      var lv = headLevel(lines[i]); if (!lv) continue;
+      var j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
+      var nx = j < lines.length ? lines[j] : "", nl = headLevel(nx);
+      if (!nx || (nl && nl <= lv) || nx.indexOf(GENERAL_HEAD) === 0 || /^\s*(?:[-*•]\s+)?\W*verify against local protocol\W*$/i.test(nx)) lines.splice(i, 1);
+    }
+    return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
   function collapseRepeats(text, max) {
     var lines = String(text).split("\n"), seen = {}, out = [], dropped = false;
     for (var i = 0; i < lines.length; i++) {
@@ -300,8 +322,11 @@
       if (n >= loopTimes(s, s.length - LOOP_LEN)) return true;
     }
     if (cut < 0) return false;
-    var lines = s.slice(0, cut).split("\n"), seen = {};
+    var lines = s.slice(0, cut).split("\n"), seen = {}, same = {}, again = 0;
     for (var i = 0; i < lines.length; i++) {
+      var sk = sameKey(lines[i]);
+      if (sk && same[sk]) { if (++again >= 2) return true; }   // two whole lines written again: the answer has started over
+      else if (sk) same[sk] = 1;
       var k = repeatKey(lines[i]);
       if (k && (seen[k] = (seen[k] || 0) + 1) > 3) return true;
     }
@@ -1843,14 +1868,20 @@
   }
   /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
    * all and the model wrote 18 mmol/L (the protocol says 10, or 8 at high risk; iPhone 2026-12-18). */
-  var PROTO_LINES = 1300;
+  var PROTO_LINES = 900;
+  function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   function protocolLines(d, q) {
-    var ws = String(q || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
+    var add = "", sg = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b/i.exec(q || "");
+    if (sg && +sg[1] < 70) add += " glucose dextrose";   // "rbs came 42" never reached the protocol's dextrose line (a fitting child, iPhone 2026-12-19)
+    if (/\blys(?:e|is|ed|ing)\b|\bthromboly/i.test(q || "")) add += " fibrinolysis contraindications";
+    var ws = foldSp(String(q || "") + add).split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate|only|just|told|came|having|pain|then|them|they|also|dist|hosp|hospital|giving|gave|started)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
     var all = [], seen = {};
     (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) { all.push({ t: String(x), k: s.kind }); }); });
     (d.drugs || []).forEach(function (x) { all.push({ t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), k: "drug" }); });
-    var df = {}; ws.forEach(function (w) { df[w] = all.filter(function (a) { return a.t.toLowerCase().indexOf(w) >= 0; }).length; });
-    all.forEach(function (a, i) { var t = a.t.toLowerCase(); a.i = i; a.s = (a.k === "immediate" ? 0.3 : 0); ws.forEach(function (w) { if (df[w] && t.indexOf(w) >= 0) a.s += 1 / Math.sqrt(df[w]); }); });
+    var df = {}; ws.forEach(function (w) { df[w] = all.filter(function (a) { return foldSp(a.t).indexOf(w) >= 0; }).length; });
+    all.forEach(function (a, i) { var t = foldSp(a.t); a.i = i; a.s = (a.k === "immediate" ? 0.3 : 0); ws.forEach(function (w) { if (df[w] && t.indexOf(w) >= 0) a.s += 1 / Math.sqrt(df[w]); });
+      // A "must not" line that names something in the question decides the answer: it goes before general lines.
+      if (a.s > 0.3 && /^(?:absolute )?contraindic|^(?:do not|never|avoid|stop|limit)\b/i.test(a.t)) a.s += 1; });
     var out = [], n = 0;
     all.sort(function (a, b) { return b.s - a.s || a.i - b.i; }).forEach(function (a) { if (a.s > 0 && !seen[a.t] && n + a.t.length <= PROTO_LINES) { seen[a.t] = 1; n += a.t.length; out.push(a); } });
     return out.sort(function (a, b) { return a.i - b.i; }).map(function (a) { return cleanPassage(a.t); }).join(" ");
@@ -1867,7 +1898,7 @@
         var rest = ((g && g.passages) || []).filter(function (x) { return !x.protocol; });
         // A drug question keeps its drug row in front.
         var lead = rest.filter(function (x) { return x.drug; }).slice(0, 1), tail = rest.filter(function (x) { return lead.indexOf(x) < 0; });
-        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 3);
+        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 2);   // a third passage cost 250 tokens of reading
         return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
       }).catch(function () { return g; });
     } catch (e) { return Promise.resolve(g); }
@@ -2649,7 +2680,7 @@
         // value the book never states): the model answered from its own knowledge, so say so.
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
-        if (!quotedPassage) text = emphasize(text);
+        if (!quotedPassage) text = emphasize(tidyAnswer(text));
         if (hotStop) text += "\n\n" + HOT_NOTE;
         var out = {
           text: text,
@@ -4532,7 +4563,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

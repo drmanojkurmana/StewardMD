@@ -72,3 +72,25 @@ test("a drug named elsewhere in the answer does not excuse a dose without one; a
   for (const t of ["**Lorazepam**\n- Give 4 mg IV over 2 minutes.\n- Give 4 mg IV again after 10 minutes.", "Use lorazepam. Give 4 mg IV over 2 minutes."]) assert.equal(L.dropNoDrug(t, { question: "fits" }), t);
   assert.equal(L.dropNoDrug("Give 1 mg/kg SC every 12 hours.", { question: "dose of enoxaparin for DVT" }), "Give 1 mg/kg SC every 12 hours.");
 });
+
+// iPhone 2026-12-19: "can i lyse him" after a recent stroke never saw the contraindication, and a fitting child with a sugar of 42 was not given dextrose.
+const lines = (id, q) => L.protocolLines(JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8")), q);
+test("the line that decides the question reaches the model, in either spelling", () => {
+  for (const q of ["had an ischemic stroke 3 months ago, ok to thrombolyse with tenecteplase?", "only streptokinase here, he had ischaemic stroke in august, lyse or not"]) assert.match(lines("stemi", q), /Absolute contraindications/);
+  for (const q of ["still fitting, grbs 38", "sugar is 45, iv line in, next step"]) assert.match(lines("status-epilepticus", q), /2 mL\/kg of 25% dextrose/);
+  assert.ok(lines("stemi", "plan for anterior mi with chest pain, aspirin given, tenecteplase available").length <= 910);
+});
+test("no heading without text under it, and no line twice", () => {
+  const a = "## Immediate steps\n- Place the patient on a cardiac monitor with a defibrillator at hand. [1]\n\n## Drug treatment\n\n## If there is no response\n- Proceed to immediate rescue PCI if the pain and ST elevation persist. [1]\n\n**Monitoring**\n\nVerify against local protocol.";
+  const t = L.tidyAnswer(a);
+  assert.doesNotMatch(t, /Drug treatment|Monitoring/); assert.match(t, /## Immediate steps\n- Place/); assert.match(t, /Verify against local protocol\.$/);
+  const l = "- A relative contraindication is advanced liver disease of any cause. [2]", o = "- Give aspirin 300 mg.";
+  assert.equal(L.tidyAnswer([l, o, l, o].join("\n")), [l, o, o].join("\n"));
+  const nested = "# Plan\n## Drugs\n- Aspirin 300 mg chewed"; assert.equal(L.tidyAnswer(nested), nested);
+  const row = "| Tenecteplase given as a single weight based bolus | 30 to 50 mg |"; assert.equal(L.tidyAnswer(row + "\n" + row), row + "\n" + row);
+});
+test("writing stops when the answer starts over, not at one repeated line", () => {
+  const x = ["- A relative contraindication is advanced liver disease.", "- A relative contraindication is active peptic ulcer disease.", "- Transfer him to a centre that can do primary PCI at once."];
+  assert.equal(L.isLooping(x.concat(x[0]).join("\n") + "\n"), false);
+  assert.equal(L.isLooping(x.concat(x[2], x[0]).join("\n") + "\n"), true);
+});
