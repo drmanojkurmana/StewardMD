@@ -507,6 +507,12 @@ test('colon polyps are raised out of the living wall, with the drawn ones as fal
   assert.ok(/real && st\.wallId === f\.id\) continue/.test(read('endolab-render.js')), 'never drawn twice');
 });
 
+test('the case header is one short line', () => {
+  assert.ok(/c\.title\.split\(":"\)\[0\], st\.run\.coached/.test(read('endolab.js')));
+  for (const c of M.CASES) assert.ok(c.title.split(':')[0].length <= 22, c.title);
+  assert.ok(/\[data-view=run\] \.edl-title h1 \{[^}]*white-space: nowrap/.test(read('endovision.css')));
+});
+
 test('water: the jet crosses the view, lands, runs down and pools, then clears; suction drains it faster', () => {
   const w0 = {}; vm.runInNewContext(read('endolab-water.js'), { window: w0, Math, Float32Array, Object });
   const W = w0.ENDOLAB_WATER, run = (w, held, suction, sec) => { for (let t = 0; t < sec; t += 0.02) W.flow(w, held, suction, 0.02); return w; };

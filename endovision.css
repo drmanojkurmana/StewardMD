@@ -31,6 +31,10 @@
 .ev-classic.edl-overlay .edl-draft { color: var(--mut); font-size: 10px; }
 
 /* Simulator */
+/* One slim row during a case: the picture needs the height. The full case text is in the Case brief. */
+.ev-classic[data-view=run] .edl-top { padding-block: 4px; }
+.ev-classic[data-view=run] .edl-title { gap: 0; min-width: 0; }
+.ev-classic[data-view=run] .edl-title h1 { font-size: 18px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-classic .edl-run { padding: 0 15px 6px; gap: 10px; }
 .ev-classic .edl-run .edl-monitor { flex: 1 0 154px; border-radius: var(--radius); position: relative; }
 .ev-classic .edl-run .edl-status { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 24px; }
