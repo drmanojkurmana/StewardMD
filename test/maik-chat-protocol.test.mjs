@@ -126,6 +126,15 @@ test("a proposal or a dose for this patient is answered by the protocol's own ru
   assert.match(await top(cp, "giv exact rx for nebs, steroid, abx for him"), /Salbutamol: 2\.5 to 5 mg[^]*Prednisolone: 40 mg/);
   assert.match(await top(cp, "ph 7.28 pco2 68, shd i start niv"), /NIV if any of: respiratory acidosis/);
 });
+// The live app gave this patient crystalloid; the first version of the protocol fallback showed "stop or reduce IV fluids" and the discharge line.
+test("protocol lines for a patient in trouble are about acting now, never about stopping or discharge", async () => {
+  const say = (...qs) => L.protocolSays({ question: qs[qs.length - 1], asked: qs[qs.length - 1], history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  const dengue = "24M 5th day of fever, NS1 positive. BP 96/74, PR 116/min, cold extremities, Hct 51%. Give me immediate management orders";
+  const first = await say(dengue), later = await say(dengue, "After 2 fluid boluses, BP is still 88/64, repeat Hct dropped from 51% to 38%. immediate next step?");
+  assert.match(first, /\n- [^\n]*crystalloid 10 to 20 mL\/kg/); assert.match(later, /haematocrit falling[^\n]*transfuse/);
+  for (const t of [first, later]) assert.doesNotMatch(t, /- (?:Stop|Discharge)/);
+  assert.match(await say("26f sudden severe lower abd pain, fainted, lmp 7 wks bak, bp 84/50. imm mx?"), /\n- Resuscitate with warmed crystalloid and blood/);
+});
 test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
   const W = " (dose not checked: confirm it in the Drug Database).", gone = (l) => assert.match(L.dropFarDoses(l + W, null), /far above the Drug Database, so it is not shown/, l), kept = (l) => assert.equal(L.dropFarDoses(l + W, null), l + W, l);
   gone("- Give IV nitroglycerin 50–100 mg over 2 min"); gone("- IV lorazepam 4 mg or 10 mg/kg (children)"); gone("Give IV nitroglycerin 0.4 mg/kg bolus");

@@ -832,7 +832,7 @@
   var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route|which (?:single |one |best |first )?(?:test|investigation|drug|antibiotic|scan|imaging)|what (?:if|next)|next step|mistakes?|refer(?:ral)?|improving|respond(?:ing|s)?|worsen(?:s|ing)?|monitor|symptoms|(?:the|this|that) (?:patient|test|drug|rash|fever|pain)|he|she|they)\b/i;
   // "It rose 14 in 10 hours" after a sodium of 112 was answered with COVID-19 case numbers (iPhone 2026-12-18). News about the patient being
   // discussed has new words and any length; only a new patient (an age with a sex, "45F", "28 year old woman") opens a new case.
-  var SAME_PATIENT = /^\s*(?:(?:ok|okay|so|but|and|now|then|still)[\s,]+)*(?:it|he|she|they|his|her|their|him|bp|hr|pulse|spo2|sugar|rbs|grbs|abg|ecg|usg|upt|repeat|after|gave|given|started|stopped|taking|suppose|if (?:he|she|his|her)|on (?:re-?)?exam\w*|on (?:thorough )?re-?exam\w*)\b|\b(?:attender|attendant|relatives?|parents?|the patient|this patient|pt|he|she|his|her)\b/i;
+  var SAME_PATIENT = /^\s*(?:(?:ok|okay|so|but|and|now|then|still)[\s,]+)*(?:it|he|she|they|his|her|their|him|bp|hr|pulse|spo2|sugar|rbs|grbs|abg|ecg|usg|upt|repeat|after|gave|given|started|stopped|taking|suppose|if (?:he|she|his|her)|on (?:re-?)?exam\w*|on (?:thorough )?re-?exam\w*)\b|^\s*(?:ph|pa?co2|hco3|hb|hct|pcv|plt|platelets?|creat\w*|lactate|inr|trop\w*|urine output|rr|hr|temp|gcs)\b\s*(?:is|was|of|now|=|:)?\s*\d|\b(?:attender|attendant|relatives?|parents?|the patient|this patient|pt|he|she|his|her)\b/i;
   var NEW_PATIENT = /(?:^|[^.\d])\d{1,2}\s*(?:y(?:ea)?rs?|yo|y\/o|months?|days?|weeks?)?[\s-]*(?:old)?[\s-]*(?:m|f|male|female|man|woman|boy|girl|lady|gentleman|child|baby|infant)\b/i;
   var THE_PATIENT = /\b(?:he|she|him|his|her)\b/i;   // counts even when the message names an illness: "if his HbA1c were 9.2%", "he has new-onset AF"
   var ASKS_ON = /^(?:now|still|suddenly)\b|^(?:can|could|shall|should|may) (?:i|we)\b|^make (?:it|this|them)\b|\b(?:which|any|one) of (?:these|those|them)\b|^(?:give |any )(?:me )?(?:an? )?mnemonic|^difference (?:from|with)\b/i;
@@ -1883,14 +1883,17 @@
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
   var WARD_WORDS = [[/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
-    [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"]];
+    [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
+  var ILL_NOW = /\b(?:imm\w*|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
+  // When to END a treatment ("Stop IV fluids when BP is normal"), not a "must not".
+  var END_LINE = /^(?:stop|reduce|taper|discharge|step down|de-?escalate)\b[^.;:]*\b(?:when|once|after|within)\b/i;
   function protocolScored(d, q, now) {
     var add = "", ward = foldSp(wardWords(q)).split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.slice(0, 6); }), sg = LOW_SUGAR.exec(q || "");
     if (sg && +sg[1] < 70) add += " glucose dextrose";   // "rbs came 42" never reached the protocol's dextrose line (a fitting child, iPhone 2026-12-19)
     if (/\blys(?:e|is|ed|ing)\b|\bthromboly/i.test(q || "")) add += " fibrinolysis contraindications";
-    var kid = isChildQ(q || "") , gotIv = /\b(?:got|have|has|secured|now) (?:an? )?(?:iv|i\.v\.?|line|access)\b/i.test(now || ""), ill = /\b(?:imm\w*|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i.test(now || ""), noIv = /\b(?:no|without|cant get|can't get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(now || q || "");
-    if (/\b(?:still|persist\w*|not (?:stop\w*|respond\w*|improv\w*|better)|no (?:response|improvement)|failed)\b/i.test(now || q || "")) add += " continues further fails";
+    var kid = isChildQ(q || "") , gotIv = /\b(?:got|have|has|secured|now) (?:an? )?(?:iv|i\.v\.?|line|access)\b/i.test(now || ""), ill = ILL_NOW.test(now || ""), noIv = /\b(?:no|without|cant get|can't get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(now || q || "");
+    if (/\b(?:still|persist\w*|not (?:stop\w*|respond\w*|improv\w*|better)|no (?:response|improvement)|failed)\b/i.test(now || q || "")) add += " continues further fails persists";
     if (noIv) add += " access";
     var ws = foldSp(String(q || "") + add).split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate|only|just|told|came|having|pain|then|them|they|also|dist|hosp|hospital|giving|gave|started)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
     var all = [];
@@ -1903,7 +1906,7 @@
       if (kid && /\bchild|\bmonths?\b|\binfants?\b/.test(t)) a.s += 1;   // "3yr old 14kg, 1st drug": the age-band dose was never picked
       if (noIv && /\bno iv access|buccal|intranasal/.test(t)) a.s += 1;
       // A "must not" line that names something in the question decides the answer: it goes before general lines.
-      if (a.s > 0.3 && /^(?:absolute )?contraindic|^(?:do not|never|avoid|stop|limit)\b/i.test(a.t)) a.s += 1; });
+      if (a.s > 0.3 && !END_LINE.test(a.t) && /^(?:absolute )?contraindic|^(?:do not|never|avoid|stop|limit)\b/i.test(a.t)) a.s += 1; });
     return all.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
   }
   function protocolLines(d, q, now) {
@@ -1932,7 +1935,7 @@
         var rest = ((g && g.passages) || []).filter(function (x) { return !x.protocol; });
         // A drug question keeps its drug row in front.
         var lead = rest.filter(function (x) { return x.drug; }).slice(0, 1), tail = rest.filter(function (x) { return lead.indexOf(x) < 0 && aboutProtocol(x, p); });
-        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 2);   // a third passage cost 250 tokens of reading
+        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 3);   // the third page held "give calcium gluconate" for magnesium overdose; cutting it lost the antidote (Mac replay 2026-12-19)
         return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
       }).catch(function () { return g; });
     } catch (e) { return Promise.resolve(g); }
@@ -2369,7 +2372,11 @@
   }
   function nowLines(d, pkg) {
     var now = String(pkg && pkg.question || ""), past = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" "), kid = isChildQ(now) || isChildQ(past);
-    return protocolScored(d, now + (kid ? " child" : ""), now).filter(function (a) { return a.s >= 1; }).slice(0, 3).map(function (a) { return a.t; });
+    // A dengue patient in shock was shown "stop or reduce IV fluids" and the discharge line (Mac replay 2026-12-19): only lines about acting now.
+    var all = protocolScored(d, now + (kid ? " child" : ""), now).filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t); });
+    // A new emergency gets the protocol's immediate steps. Later in the chat it may be a complication of them, so the words must match.
+    var first = !past && ILL_NOW.test(now) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
+    return (first.length ? first.slice(0, 4) : all.filter(function (a) { return a.s >= 1; }).slice(0, 3)).map(function (a) { return a.t; });
   }
   /* The answer had nothing the Knowledge Base supports, or every line was a dose it contradicts ("IV lorazepam 4 mg/kg, max 60 mg" for a child, Mac
    * replay 2026-12-19): a doctor with a patient in front of them gets the protocol's own matching lines, word for word, not an error. */
@@ -2402,7 +2409,7 @@
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
-        if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0; }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept !== GENERAL_HEAD ? "\n\n" + kept : ""); return r; }
+        if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0 && !isDrugName(ln); }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept !== GENERAL_HEAD ? "\n\n" + kept : ""); return r; }
         if (!doseOpen(r.text)) return r;
         return doseFinder().then(function (find) {
           r.text = dropFarDoses(r.text, find);
@@ -4727,7 +4734,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
