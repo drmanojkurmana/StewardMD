@@ -2197,17 +2197,25 @@
     if (!p || !URGENT[p.id] || q.split(/\s+/).length > 14) return "";
     return labProtocolId(q) === p.id || (h.length && p.id === "hypoglycaemia" && LOW_SUGAR_SIGNS.test(q)) ? p.id : "";
   }
-  function dropNoDrug(text) {
-    var D = typeof window !== "undefined" && window.SMD_DRUGLINK;
-    if (D && D.drugsIn && D.drugsIn(text).length) return text;
-    var cut = false, out = String(text).split("\n").map(function (ln) {
-      return ln.split(/([.!?]\s+(?=[A-Z]))/).reduce(function (a, x, i, all) { if (i % 2) return a; if (NO_DRUG_DOSE.test(x)) { cut = true; return a; } return a + x + (all[i + 1] || ""); }, "");
+  /* The drug has to be where the reader looks for it: the same line, the sentence before, the heading or lead line above the list, or the question. */
+  function dropNoDrug(text, pkg, quiet) {
+    var D = window.SMD_DRUGLINK, h = (pkg && pkg.history) || [], q = String(pkg && (pkg.asked || pkg.question) || "");
+    function named(x) { return !!(x && D && D.drugsIn && D.drugsIn(x).length); }
+    if (named(q) || (h.length && continues(q, h) && named(h[h.length - 1].q))) return text;
+    var cut = false, lead = "", before = "", out = String(text).split("\n").map(function (ln) {
+      if (ln.trim() && !/^\s*(?:[-*•]\s|\d+[.)]\s)/.test(ln)) lead = ln;
+      return ln.split(/([.!?]\s+(?=[A-Z]))/).reduce(function (a, x, i, all) {
+        if (i % 2) return a;
+        if (NO_DRUG_DOSE.test(x) && !named(ln) && !named(before) && !named(lead)) { cut = true; return a; }
+        if (x.trim()) before = x;
+        return a + x + (all[i + 1] || "");
+      }, "");
     }).join("\n").trim();
-    return cut ? out + "\n\n" + NO_DRUG_NOTE : text;
+    return cut ? out + (quiet ? "" : "\n\n" + NO_DRUG_NOTE) : text;
   }
   function answer(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
-      if (r && r.text) r.text = dropNoDrug(r.text);
+      if (r && r.text) r.text = dropNoDrug(r.text, pkg);
       if (!r || !r.text || !doseOpen(r.text)) return r;
       return dbDoses(r.text, pkg).then(function (s) { if (s) r.text = s + "\n\n" + (/^(?:#|From MaiK)/.test(r.text) ? "" : "## Answer\n") + r.text; return r; });
     });
@@ -2352,7 +2360,7 @@
         if (done !== _mtSrc) { _mtSrc = done; _mtOut = METATALK.scrub(done); }
         return _mtOut + s.slice(cut);
       }
-      function paintNow() { _paintT = null; _paintDirty = false; _paintLast = Date.now(); if (_detached) return; try { onDelta(liveScrub(streamView(stripReasoning(acc)))); } catch (e) {} }
+      function paintNow() { _paintT = null; _paintDirty = false; _paintLast = Date.now(); if (_detached) return; try { onDelta(dropNoDrug(liveScrub(streamView(stripReasoning(acc))), pkg, true)); } catch (e) {} }
       function paint() {
         _paintDirty = true;
         if (_paintT) return;

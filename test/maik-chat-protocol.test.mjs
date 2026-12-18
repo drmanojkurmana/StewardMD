@@ -8,8 +8,13 @@ const require = createRequire(import.meta.url), at = (f) => new URL(".." + f, im
 globalThis.window = globalThis;
 globalThis.fetch = async (p) => ({ ok: existsSync(at(p)), json: async () => JSON.parse(readFileSync(at(p), "utf8")) });
 const CARDS = window.SMD_MAIK_CARDS = require("../maik-cards.js"); window.SMD_MAIK_RAG = { TOPK: 3 };
+// The app's own drug list: both guards below ask it, so a test without it proves nothing about the phone.
+const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" };
+window.MEDDRUGS = { _list: Function("return [" + readFileSync(at("/drugs.js"), "utf8").match(/\{ cat:"[^\n]*generic:"[^\n]*\}/g).join(",\n") + "]")() };
+new Function("window", "document", readFileSync(at("/drug-lexicon.js"), "utf8"))(window, doc);
+new Function("window", "module", readFileSync(at("/drug-link.js"), "utf8"))(window, undefined);
 const src = readFileSync(at("/maik-local.js"), "utf8");
-new Function("window", "document", src)(window, { addEventListener() {}, getElementById: () => null, readyState: "loading" });
+new Function("window", "document", src)(window, doc);
 const L = window.SMD_MAIK_LOCAL, P = await L.loadProtocols(); await CARDS.answer("dengue", [], () => false);
 function chat(...qs) {
   const h = [], out = [];
@@ -57,4 +62,13 @@ test("the model is given the protocol's own ceiling for sodium", async () => {
 test("a dose with no drug named is not shown; fluids and named drugs stay", () => {
   assert.match(L.dropNoDrug("Give 100 mg/kg IV over 20 minutes (dose not checked)."), /without naming the drug/);
   for (const t of ["Give 30 mL/kg crystalloid over 3 hours.", "Give 2 units of packed red cells.", "Urine protein above 3.5 g per day."]) assert.equal(L.dropNoDrug(t), t);
+});
+test("a drug named elsewhere in the answer does not excuse a dose without one; a heading or the question does", () => {
+  assert.deepEqual(window.SMD_DRUGLINK.drugsIn("Insulin infusion").length > 0, true, "drug list loaded");
+  const bad = "- Start regular insulin infusion.\n- Check potassium every 2 hours.\n- Give 100 mg/kg IV over 20 minutes.";
+  assert.doesNotMatch(L.dropNoDrug(bad, { question: "pt sugar 450 wat to giv" }), /100 mg/);
+  assert.match(L.dropNoDrug(bad, { question: "pt sugar 450 wat to giv" }), /insulin infusion/);
+  assert.doesNotMatch(L.dropNoDrug("- Give 100 mg/kg IV", { question: "x" }, true), /100|without naming/, "hidden while it is being written too");
+  for (const t of ["**Lorazepam**\n- Give 4 mg IV over 2 minutes.\n- Give 4 mg IV again after 10 minutes.", "Use lorazepam. Give 4 mg IV over 2 minutes."]) assert.equal(L.dropNoDrug(t, { question: "fits" }), t);
+  assert.equal(L.dropNoDrug("Give 1 mg/kg SC every 12 hours.", { question: "dose of enoxaparin for DVT" }), "Give 1 mg/kg SC every 12 hours.");
 });
