@@ -1094,3 +1094,47 @@ test('snare margin checks both sides and repeated mesh builds stay finite', () =
     q.x=0; q.width=15; assert.ok(!GL.clearance(q).aligned);
   }
 });
+
+test('therapy guards non-lift, obscured bleeding, recurrent flow and site mismatch', () => {
+  const q = M.newTherapy('nonlift');
+  M.therapyStep(q,'lift');
+  assert.equal(q.phase,'lift');
+  q.x=4.5; M.therapyStep(q,'lift'); M.therapyStep(q,'snare');
+  assert.equal(q.phase,'review'); assert.equal(q.cut,false);
+  M.therapyStep(q,'stop'); assert.equal(q.phase,'stopped');
+  for (const mode of ['standard','rebleed']) {
+    const a = M.newTherapy(mode);
+    const s = R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=78.4; s.findings[0].at=80; s.snare=a;
+    function step(op,phase,patch={}) {
+      Object.assign(a,patch);
+      const b=GL.buildScene(s,2.85,{force:true}).buf;
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+      M.therapyStep(a,op); assert.equal(a.phase,phase);
+    }
+    step('lift','lift',{x:NaN}); step('lift','snare',{x:4.5});
+    step('snare','snare'); step('snare','clear',{width:9});
+    step('control','clear'); step('clear','control'); step('control','control');
+    step('control','inspect',{x:a.vessel});
+    if(mode==='rebleed'){step('inspect','clear');step('clear','control');step('control','inspect',{x:-2});}
+    step('inspect','close'); step('close','close',{x:-1.75,angle:90});
+    step('close','close',{x:-1.75,angle:90}); step('close','retrieve',{x:1.75,angle:90});
+    step('retrieve','retrieve'); step('retrieve','label',{x:4,y:2});
+    step('wrong','label'); step('label','done');
+    assert.equal(a.clips.length,mode==='standard'?3:4);
+    assert.ok(a.cut && a.recovered);
+  }
+});
+
+test('drawn wire agrees with model clearance at rotation and half turn',()=>{
+  for(const angle of [30,210,-150]){
+    const q={angle,size:8,width:10.5,x:0.4,y:0.3};
+    let near=Infinity;
+    for(let i=0;i<720;i++){
+      const [x,y]=GL.snarePoint(q,i*Math.PI/360);
+      near=Math.min(near,Math.hypot(x,y)-4);
+    }
+    assert.ok(Math.abs(near-M.clearance(q).low)<0.01);
+  }
+});

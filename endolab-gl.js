@@ -378,20 +378,13 @@
     var r = q.angle * TAU / 360;
     return [q.x + x * Math.cos(r) - y * Math.sin(r), q.y + x * Math.sin(r) + y * Math.cos(r)];
   }
-  function clearance(q) {
-    var low = Infinity, high = -Infinity, side = 0;
-    for (var i = 0; i < 360; i++) {
-      var a = i * TAU / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * TAU / 360;
-      var u = q.width * Math.cos(r), v = (q.width + 0.7) * Math.sin(r);
-      var gap = q.x * x + q.y * y + (Math.sqrt(u * u + v * v) - q.size) / 2;
-      if (gap < low) { low = gap; side = i; }
-      high = Math.max(high, gap);
-    }
-    return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
-  }
+  var clearance = M.clearance;
   function snareScene(B, st, f, t, sway, rw) {
     var q = st.snare, scale = 2 * rw / q.size, a0 = clockRad(f.clock);
     var radius = M.ringRadius(st, f.at - st.s, f.at) * (f.at - st.s);
+    if (![q.x,q.y,q.width,q.angle,scale].every(function (value) { return typeof value === "number" && isFinite(value); })) return;
+    var frLocal = wallFrame(st,f.at,a0,t,sway);
+    if (q.phase) { scale = 0.062; rw = scale*4; }
     function surface(x, y, h) {
       var s = f.at + y * scale, th = a0 - x * scale / radius;
       var p = wallScreen(st, s, th, t, sway), a = th + M.twist(st);
@@ -403,8 +396,10 @@
       for (j = 0; j <= 64; j++) {
         a = j * TAU / 64;
         var h = rw * (0.017 + 0.62 * Math.pow(1 - r * r / 1.003, 1.45) * (1 + 0.07 * r * Math.cos(5 * a)));
-        p = surface(r * q.size / 2 * Math.cos(a), r * q.size / 2 * Math.sin(a), h);
-        B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,0.91,0.48,0.44,0.6,0,0,4,1);
+        if (q.phase) h = q.cut ? 0.022+0.016*r*r : 0.019 + (q.phase==="snare"?0.19:0.055)*(1-r*r)*(1+0.11*Math.sin(7*a)*r);
+        var narrow = q.secured ? (q.phase === "close" ? 0.63+0.32*Math.cos(a) : 0.24) : 1;
+        p = surface(r * q.size / 2 * Math.cos(a), narrow*r * q.size / 2 * Math.sin(a), h);
+        B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,0.91,0.48,0.44,0.6,r,a,q.cut ? 12 : 4,1);
       }
     }
     B.gridNormals(base,19,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
@@ -423,10 +418,80 @@
       }
       B.grid(start,count+1,9);
     }
+    function rod(from,to,thick,zone) {
+      wire(function (u) { return [lerp(from[0],to[0],u),lerp(from[1],to[1],u),lerp(from[2],to[2],u)]; },6,thick,zone);
+    }
+    function shaft(to) { rod([0.37,-0.49,0.29],to,0.035,10); }
+    function ring(x,y,rx,ry,h,zone) {
+      wire(function (u) { return surface(x+rx*Math.cos(TAU*u),y+ry*Math.sin(TAU*u),h); },48,0.012,zone);
+    }
+    function jaws(c, open) {
+      var a = c.angle*TAU/360, mid = surface(c.x+(open ? 1.25 : 0),c.y,open ? 0.24 : 0.15);
+      for (var k=-1;k<=1;k+=2) {
+        var dx = k*Math.cos(a)*c.span/2, dy = k*Math.sin(a)*c.span/2;
+        var end = surface(c.x+dx,c.y+dy,0.08);
+        rod(mid,end,0.022,9);
+        rod(end,surface(c.x+dx*0.87,c.y+dy*0.87,0.032),0.016,9);
+      }
+      if (open) shaft(mid);
+    }
+    if (q.phase) {
+      var phase = q.phase;
+      if (phase === "lift") {
+        ring(0,0,4.6,4.6,0.024,13);
+        var hub = surface(q.x,q.y,0.26);
+        shaft(hub); rod(hub,surface(q.x,q.y,0.025),0.012,9);
+        return;
+      }
+      if (phase !== "snare") {
+        q.clips.forEach(function (c) { jaws(c,false); });
+        if (phase === "clear" || phase === "control") {
+          if (phase === "clear") {
+            var pool = B.nv;
+            for (i=0; i<=15; i++) {
+              var radB = (i+0.01)/15.01;
+              for (j=0; j<=56; j++) {
+                a = TAU*j/56;
+                var ripple = 1+0.08*Math.sin(3*a+t)+0.05*Math.sin(7*a-t*1.7)+0.02*Math.cos(13*a);
+                var px = q.vessel+radB*3.6*Math.cos(a)*ripple;
+                var py = -2+radB*4.7*Math.sin(a)*ripple;
+                var depth = 0.046+0.09*(1-radB*radB)+0.008*Math.sin(4*px+t*3+py);
+                p = surface(px,py,depth);
+                B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,1,1,1,1,radB,0,11,1);
+              }
+            }
+            B.gridNormals(pool,16,57,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
+            B.grid(pool,16,57);
+          }
+          wire(function (u) {
+            return surface(q.vessel+0.48*Math.sin(6*u+t*1.7)*u,-u*4.4,0.065+0.05*Math.sin(u*Math.PI));
+          },24,0.023,11);
+          ring(q.vessel,0,0.29,0.29,0.077,11);
+        }
+        if (phase === "close") {
+          var tx = q.secured ? 1.8 : -1.8;
+          ring(tx,3.5,0.38,0.38,0.06,13); ring(tx,-3.5,0.38,0.38,0.06,13);
+        }
+        if (phase === "close" || phase === "control") jaws({x:q.x,y:q.y,angle:q.angle,span:phase==="close"?7:2.4},true);
+        if (phase === "retrieve") {
+          var o = surface(4,2,0.13);
+          ellipsoid(B,o,frLocal.tS,frLocal.b,frLocal.n,1.6*scale,1.45*scale,0.105,0,4,[0.88,0.39,0.36],11);
+          var rad = q.width/2;
+          ring(q.x,q.y,rad,rad,0.25,9);
+          for (var m=-3;m<=3;m++) {
+            var off=m*rad/4, chord=Math.sqrt(rad*rad-off*off);
+            rod(surface(q.x+off,q.y-chord,0.25),surface(q.x+off,q.y+chord,0.25),0.004,13);
+            rod(surface(q.x-chord,q.y+off,0.25),surface(q.x+chord,q.y+off,0.25),0.004,13);
+          }
+          shaft(surface(q.x,q.y-rad,0.25));
+        }
+        return;
+      }
+    }
     function loop(u) {
       var pt = snarePoint(q, TAU*u);
       var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
-      return surface(pt[0],pt[1],0.028 + rw * 0.68 * Math.pow(inside,1.45));
+      return surface(pt[0],pt[1],0.028 + (q.phase ? 0.20 : rw * 0.68) * Math.pow(inside,1.45));
     }
     wire(loop,96,0.009,9);
     var tip = loop(0.75);
@@ -679,7 +744,7 @@
     "#endif",
     "#define NDEC " + NDEC,
     "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat;",
-    "uniform float uContact, uZline, uFar, uExp, uTime;",
+    "uniform vec3 uBed; uniform float uContact, uZline, uFar, uExp, uTime;",
     "uniform vec3 uSq, uGa;",
     "uniform vec3 uL0, uL1;",
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
@@ -700,7 +765,10 @@
     "  float s=vWall.x, th=vWall.y, rn=vWall.z; bool obj=vWall.w>0.5;",
     "  vec3 p= obj ? vWall.xyz : vec3(s*1.0, cos(th)*rn*1.3, sin(th)*rn*1.3);",
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
-    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.12,0.38,0.51) : vec3(0.57,0.65,0.72); gl_FragColor=vec4(metal*(0.38+0.74*k)+vec3(0.62*pow(k,16.0)),1.0); return; }",
+    "  if(zone>12.5){gl_FragColor=vec4(0.35,0.94,0.9,1.0);return;}",
+    "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); gl_FragColor=vec4(mix(bed,vec3(0.67,0.19,0.14),edge),1.0);return;}",
+    "  if(zone>10.5){float sheen=abs(dot(normalize(vNrm),normalize(vPos))); float film=vn(vPos*24.0+vec3(0.0,0.0,uTime*1.7)); vec3 blood=mix(vec3(0.34,0.023,0.016),vec3(0.88,0.11,0.066),0.45*vMat.x+0.48*film); gl_FragColor=vec4(blood+0.74*pow(sheen,18.0)+0.24*smoothstep(0.72,0.89,film),1.0);return;}",
+    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.20,0.50,0.62) : vec3(0.57,0.65,0.72); gl_FragColor=vec4(metal*(0.47+0.79*k)+vec3(0.85*pow(k,10.0)),1.0); return; }",
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
     "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
     "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0)), wBl=max(0.0,1.0-abs(zone-8.0));",
@@ -938,6 +1006,7 @@
     "  float gaGlint=clamp(vMat.x*1.35+gaPeak*0.95,0.0,1.0)*(1.0-0.65*clamp(vMat.y,0.0,1.0));",
     "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=(1.0-0.8*smoothstep(59.3,60.8,s)*(1.0-smoothstep(61.4,62.2,s)))*1.85*(1.0-0.7*step(s,15.8)*(1.0-dry)*(1.0-wCo))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  if(uRelief>0.5 && !obj){ float sheen=smoothstep(0.52,0.82,vn(p*3.8)); spec*=mix(0.54,1.16,sheen)*(1.0-0.68*wDu)*(1.0-0.55*wCo); alb=mix(alb,vec3(dot(alb,vec3(0.38,0.45,0.17))),0.14*wCo+0.12*wSq); }",
+    "  if(uRelief>0.5 && !obj){ float film=vn(p*vec3(1.8,4.2,4.2)); float furrow=1.0-smoothstep(0.02,0.44,dot(N,V)); alb*=mix(vec3(1.0),vec3(0.89,0.79,0.76),furrow*(0.35+0.65*film)); spec*=0.85+0.46*smoothstep(0.34,0.73,film); }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
     "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
     "  vec3 col=vec3(0.0); float hl=0.0;",
@@ -956,6 +1025,7 @@
     "  if(uReal>0.5 && uZline>0.0 && !obj){ float stS=s-vPos.z; float lesShad=1.0-0.996*smoothstep(39.1,40.3,s)*(1.0-smoothstep(39.7,40.45,stS)); col*=lesShad; hl*=lesShad; }",
     "  if(uRelief>0.5 && !obj){ col+=a*(0.035+0.11*wGa)*vec3(1.0,0.76,0.72)/(max(0.5,uExp)*(1.0+0.075*vPos.z*vPos.z)); col*=1.0+0.55*wGa; hl*=1.0-0.8*wDu-0.55*wCo; }",
     "  if(uRelief>0.5 && !obj){ float pocket=smoothstep(0.12,0.8,vMat.x); float rim=smoothstep(0.08,0.65,dot(N,V)); col*=mix(vec3(0.84,0.75,0.72),vec3(1.05),rim); col*=1.0+0.11*pocket; }",
+    "  if(!obj && uBed.x>0.0){float dist=length(vec2(s-uBed.x,(th-3.141593)*rn));float shade=1.0-smoothstep(uBed.y*0.8,uBed.y*1.55,dist);col*=1.0-vec3(0.31,0.47,0.49)*shade*uBed.z;}",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tp=mix(vec3(0.0,0.4,0.45),vec3(0.0,0.38,0.34),wGa); vec3 tint=pow(vec3(clamp(lm*mix(1.1,1.65,wGa),0.02,1.0)),tp); col*=mix(vec3(1.0),tint,mix(0.45,0.42,wGa)); }",
@@ -1104,7 +1174,7 @@
     } catch (e) { return null; }
     var loc = {}, names = ["aPos", "aNrm", "aWall", "aCol", "aMat"], sizes = [3, 3, 4, 4, 4], offs = [0, 3, 6, 10, 14];
     names.forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
-    ["uFrame", "uContact", "uZline", "uFar", "uExp", "uTime", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uBed", "uFrame", "uContact", "uZline", "uFar", "uExp", "uTime", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     // Arrays by their first element: some WebGL implementations only answer to the [0] form.
     loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]");
     loc.uFoamA = gl.getUniformLocation(prog, "uFoamA[0]"); loc.uFoamB = gl.getUniformLocation(prog, "uFoamB");
@@ -1200,7 +1270,8 @@
       gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.uTime, t % 97);
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       var focus = st.snare && wallScreen(st, st.findings[0].at, Math.PI, t, 0.012 * breath(t));
-      gl.uniform3f(loc.uFrame, focus ? focus.x * 0.97 : 0, focus ? -focus.y * 0.97 : 0, focus ? 12.6 / st.snare.size : 1);
+      gl.uniform3f(loc.uBed, focus ? st.findings[0].at : -1, focus ? (st.snare.phase ? 0.248 : st.snare.size*0.044) : 0, focus && st.snare.cut ? 0.32 : 1);
+      gl.uniform3f(loc.uFrame, focus ? focus.x * 0.97 : 0, focus ? -focus.y * 0.97 : 0, focus ? (st.snare.phase ? 1.85 : 12.6 / st.snare.size) : 1);
       gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
       var ex = exposure(st), now = opts.now || 0;
       // Motion blur: how far the view moved over one exposure, eased over a couple of frames.

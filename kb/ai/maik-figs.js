@@ -316,16 +316,19 @@
     function test(it, bm, sim) {
       var title = String(it.t || it.title || ""), t = " " + plain(title) + " ";
       if (!child && CHILD.test(title)) return false;
+      var pace = /\b(acute|chronic)\b/i.exec(d || "");   // acute myeloid leukaemia is not the chronic one
+      if (pace && new RegExp("\\b" + (/acute/i.test(pace[1]) ? "chronic" : "acute") + "\\b", "i").test(title) && !new RegExp("\\b" + pace[1] + "\\b", "i").test(title)) return false;
       if (/pregnan|obstetric|maternal/i.test(title) && !/pregnan|obstetric|maternal|eclampsia|partum|gestation/i.test(query + " " + (topic || "") + " " + d)) return false;
       var site = /\bof the (\w+)/i.exec(title);   // "Tuberculosis of the Hip" is not an answer about tuberculosis
       if (site && plain(query + " " + (topic || "") + " " + d).indexOf(site[1].toLowerCase()) === -1) return false;
       function has(w) { return t.indexOf(" " + (w.length > 6 ? w.slice(0, -2) : w + (w.length < 5 ? " " : ""))) !== -1; }
       if (names.length) return names.some(function (n) { return n.every(has); });
+      if (topic) return false;   // a chat about something the cards do not name: loose words ("negative", "pathogenesis") are no match
       if (specific.length && specific.every(has)) return true;
       t += plain((it.tg || it.tags || []).join(" ")) + " ";
       return (bm >= bmMin && specific.some(has)) || sim >= 0.85;
     }
-    test.disease = !!names.length;
+    test.disease = !!names.length; test.followUp = !!(topic && C && C.disease && !C.disease(query));
     return test;
   }
 
@@ -365,14 +368,24 @@
         if (fuseOpt.bmMin == null) fuseOpt.bmMin = 1;
         if (fuseOpt.denseMin == null && about.disease) fuseOpt.denseMin = 0;
         var hits = fuse(bmHits, denseHits, fuseOpt);
-        // Useful = answers what was asked: a treatment question gets a treatment figure, a plain question either kind, never a life cycle or a lab curve.
-        var tq = /\b(?:treat|manag|therap|drug|dose|rx\b)/i.test(q), dq = /\b(?:diagnos|investigat|workup|criteria|ecg)/i.test(q), any = !tq && !dq;
+        // Useful = the figure shows the very thing asked (2026-12-18: one figure repeated under every follow-up of a chat). Monitoring, referral,
+        // mistakes, another illness or a negative test have no figure of their own, so nothing is shown.
+        var KINDS = [
+          [/\b(?:monitor|follow.?up|refer|mistakes?|avoid|also has|negative|prognosis|counsel|side effects?)\b/i, null],
+          [/\b(?:mimics?|differentials?|differentiate|distinguish|versus|vs)\b/i, /differential|comparison|distinguish/i],
+          [/patho(?:genesis|physiology|logy)|mechanism|\bcauses?\b|\bwhy\b/i, /patho|mechanism|cascade|causes|etiolog/i],
+          [/\b(?:treat\w*|manag\w*|therap\w*|drugs?|dos(?:e|es|age|ing)|rx|not improving|what next|first.?line|protocol)\b/i, /treat|manag|therap|algorithm|drug|pathway/i],
+          [/\b(?:classif\w*|severity|stag(?:e|ing)|grad(?:e|ing))\b/i, /classif|severity|staging|stages|grading|criteria/i],
+          [/\b(?:diagnos\w*|investigat\w*|workup|work up|criteria|tests?|ecg|ekg|x.?ray|scan)\b/i, /^(?!.*(?:treat|manage|therap)).*(?:diagnos|approach|criteria|algorithm|ecg|electrocard|echocard|radiograph|biopsy)/i],
+          [/\b(?:features?|signs?|symptoms?|rash|present\w*|manifest\w*|look like|examination)\b/i, /manifest|feature|findings|sign|rash|skin|clinical/i]
+        ], want = /treat|manag|therap|algorithm|drug|diagnos|approach|criteria|classif|severity|ecg|electrocard|findings|manifest/i, kq;
+        for (i = 0; i < KINDS.length; i++) { kq = KINDS[i][0].exec(q); if (kq && !(KINDS[i][1] === null && /\btreat|\bmanag/i.test(q) && !about.followUp)) { want = KINDS[i][1]; break; } }
         function useful(r) {
           var t = String(r.t || r.title || "");
           if (/\bwithout\b/i.test(t)) return false;   // "... Without Atrial Fibrillation"
-          if (/outcomes?\b|distribution|prevalence|incidence|survival|determinants|differential/i.test(t) && !/outcome|prognos|differential|epidemiol/i.test(q)) return false;
+          if (/outcomes?\b|distribution|prevalence|incidence|survival|determinants|differential/i.test(t) && !/outcome|prognos|differential|epidemiol|mimic/i.test(q)) return false;
           if (!about.disease) return true;
-          return ((tq || any) && /treat|manag|therap|algorithm|drug/i.test(t)) || ((dq || any) && /diagnos|approach|criteria|classif|severity|algorithm|ecg|electrocard|findings|manifest/i.test(t));
+          return !!want && want.test(t);
         }
         for (i = 0; i < hits.length && out.length < lim; i++) {
           var raw = ctx.items[hits[i].idx];
