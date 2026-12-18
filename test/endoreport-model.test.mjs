@@ -195,3 +195,11 @@ test('no app-facing text in the module uses an em-dash', () => {
     assert.deepEqual(lines, [], f);
   });
 });
+
+test('a decimal measurement stays attached to its finding',()=>{
+  const c=M.newCase({procedure:'ogd'});
+  say(c,'Antrum, single 1.5 cm ulcer, clean base.');
+  assert.equal(live(c).length,1);
+  const f=live(c)[0];
+  assert.deepEqual([f.size.value,f.size.unit],[1.5,'cm']);
+});

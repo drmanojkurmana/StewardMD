@@ -43,8 +43,14 @@
 
   // Split into whole sentences; return { done: [..], rest: "..." }.
   function sentences(buf) {
-    var out = [], re = /[^.!?।]+[.!?।]+/g, m, last = 0;
-    while ((m = re.exec(buf))) { out.push(m[0].trim()); last = re.lastIndex; }
+    var out = [], last = 0;
+    for (var i=0; i<buf.length; i++) {
+      if (!/[.!?।]/.test(buf.charAt(i))) continue;
+      if (buf.charAt(i)==="." && /[0-9]/.test(buf.charAt(i-1)) &&
+          (i+1===buf.length || /[0-9]/.test(buf.charAt(i+1)))) continue;
+      while (/[.!?।]/.test(buf.charAt(i+1))) i++;
+      out.push(buf.slice(last,i+1).trim()); last=i+1;
+    }
     return { done: out.filter(Boolean), rest: buf.slice(last).trim() };
   }
 
@@ -86,6 +92,9 @@
     function piece(text, timing, final) {
       var carry = self.pend; self.pend = null;
       var all = (carry && carry.text ? carry.text + " " : "") + String(text || "");
+      if (carry && /[0-9]\.$/.test(carry.text) && /^[0-9]/.test(String(text || ""))) {
+        all = carry.text + text;
+      }
       var startTiming = carry && carry.text ? carry.timing : timing;
       var sp = sentences(all);
       sp.done.forEach(function (s, i) { emit(s, i === 0 ? startTiming : NONE); });

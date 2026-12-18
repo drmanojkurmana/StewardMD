@@ -264,7 +264,7 @@
     if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
       var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
       h.push('  <details class="rmd-card" data-rmd="phase1-route-wizard"' + (phase1RouteResult ? ' open' : '') + ' style="margin-bottom:14px;">');
-      h.push('    <summary style="cursor:pointer;font:700 15px/1.35 var(--rmd-f);color:var(--rmd-ink);">Not sure which design? Answer 5 plain questions to pick your study route &amp; journal limits</summary>');
+      h.push('    <summary class="rmd-disclosure-summary"><span>Not sure which design? Answer 5 plain questions to pick your study route &amp; journal limits</span>' + (SMD.icon ? SMD.icon("chevron", 18).replace('aria-hidden="true"', 'class="rmd-disclosure-chev" aria-hidden="true"') : '') + '</summary>');
       h.push('    <p class="rmd-muted" style="margin:6px 0 10px;font-size:13px;">' + esc(SMD.phase1.POSITIONING_PROMISE || "We catch the mistakes that get papers rejected before review.") + '</p>');
       h.push('    <div style="display:grid;gap:8px;">');
       for (var pqi = 0; pqi < p1Qs.length; pqi++) {
@@ -409,8 +409,8 @@
 
         h.push('      <div class="rmd-card-actions">');
         h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-open-project="' + esc(p.id) + '">Open Workspace</button>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-rename-project="' + esc(p.id) + '">Rename</button>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-delete-project="' + esc(p.id) + '">Delete</button>');
+        h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("edit", "Rename project", 'data-rmd-rename-project="' + esc(p.id) + '"', "rmd-icon-btn-quiet") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-rename-project="' + esc(p.id) + '">Rename</button>'));
+        h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("trash", "Delete project", 'data-rmd-delete-project="' + esc(p.id) + '"', "rmd-icon-btn-quiet rmd-icon-btn-danger") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-delete-project="' + esc(p.id) + '">Delete</button>'));
         h.push('      </div>');
         h.push('    </div>');
       }

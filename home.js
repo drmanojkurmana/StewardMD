@@ -2321,8 +2321,8 @@
     { act: "atlas", ic: "body_system", tt: "RadioAnatome", sub: "Anatomy on CT and MRI",
       eligible: function () { try { var q = (location.search.match(/[?&]atlas=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_atlas") !== "0"; } catch (e) { return true; } } },
     // AnatoMotion (anatomotion.mjs via anatomotion-loader.js): real 3D muscles that contract and move the bones, upper
-    // limb first (stage 1 of the whole body). Also a card inside RadioAnatome. Default ON while the app is in testing
-    // (owner 2026-12-18); kill switch smd_anatomotion="0" or ?anatomotion=0. Facts carry the draft mark until reviewed.
+    // limb first (stage 1 of the whole body). Also a card inside RadioAnatome. Default ON
+    // (2026-12-18); kill switch smd_anatomotion="0" or ?anatomotion=0. Facts carry the draft mark until reviewed.
     { act: "anatomotion", ic: "sports_gymnastics", tt: "AnatoMotion", sub: "Muscles in 3D motion",
       eligible: function () { try { var q = (location.search.match(/[?&]anatomotion=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_anatomotion") !== "0"; } catch (e) { return true; } } },
     // Ophthalmós (ophthalmos.js): eye-imaging clinic trainer. ON for all (owner decision 2026-09-27);
@@ -3869,13 +3869,13 @@
         }
       }).catch(function (e) {
         alertBtn.disabled = false;
-        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+        if (msg) msg.textContent = "Check your connection and try again.";
       });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {
       var ta = host.querySelector("#aicRcJson"), msg = host.querySelector("#aicRcMsg"); if (!ta) return;
-      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "Invalid JSON: " + e.message; return; }
+      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "That JSON isn't valid. Check commas and quotes, then try again."; return; }
       if (msg) msg.textContent = "Saving…";
       aiAdminFetch("/admin/config", { method: "POST", body: body }).then(function (r) {
         if (r && r.ok) { if (window.toast) toast("Remote config saved"); loadAiControl(); }
@@ -8452,8 +8452,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // PrepNucleus "10 questions on lymphoma" (edge-router.js start_mcq): opens the bank, never a model. startMcq is
       // false when smd_prep is off, and MaiK then answers as before.
       if (er.kind === "start_mcq") {
-        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && SMD_EDGE.startMcq(er))) return false;
-        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>'); try { scroll(); } catch (e) {}
+        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && window.PREP && typeof PREP.open === "function")) return false;
+        // "Create 10 MCQs" with no topic named is about what this chat is about.
+        var _mt = er.topic || er.mode === "mistakes" ? null : _maikTopic;
+        if (_mt && _mt.topic && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
+        try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+        // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
+        close(); setTimeout(function () { try { SMD_EDGE.startMcq(er); } catch (e) {} }, 180);
         return true;
       }
       return false;

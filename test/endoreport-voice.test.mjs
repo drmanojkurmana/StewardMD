@@ -225,3 +225,9 @@ test('the iOS Whisper change is opt-in and keeps the old event shape', () => {
   assert.deepEqual(order.slice(-3).join(','), 'liveHush,clockNow,audioInputs');
   assert.ok(/@objc func clockNow\(/.test(plug) && /@objc func audioInputs\(/.test(plug));
 });
+
+test('dictation keeps decimal measurements together across partial results',()=>{
+  const split=voiceWorld().w.ENDOREPORT_VOICE.sentences;
+  assert.equal(split('Antrum 1.').rest,'Antrum 1.');
+  assert.deepEqual([...split('Antrum 1.5 cm ulcer. Body normal.').done],['Antrum 1.5 cm ulcer.','Body normal.']);
+});

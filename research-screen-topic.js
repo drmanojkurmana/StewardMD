@@ -325,7 +325,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {

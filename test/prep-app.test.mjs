@@ -554,3 +554,14 @@ test("image credit chip, sheet, and menu screen wiring", () => {
   assert.match(J, /if \(closeCreditSheet\(\)\) return true;/, "back() closes credit sheet first");
 });
 
+// Owner 2026-12-19: "create mcqs" from MaiK opened the wrong module. Real module list, the words a doctor types.
+test("findModule on the real list: spelling, short forms and a shared general word", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects, all = tax.branches.flatMap((b) => b.subjects);
+  const title = (q, list = mbbs) => { const h = P.findModule(list, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = list.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  for (const [q, want] of [["acute leukemia", /^medicine: Acute leukaemias/], ["heart failure", /^medicine: Heart failure/], ["stroke", /^medicine: Stroke/], ["diabetes", /^medicine: Diabetes/], ["tb", /^medicine: Tuberculosis/],
+    ["MI", /^medicine: Acute coronary/], ["renal failure", /^medicine: Acute kidney/], ["anemia", /^medicine: .*anaemia/], ["pharmacology", /^subject pharmacology$/], ["beta blockers", /^pharmacology: Beta/]]) assert.match(String(title(q)), want, q);
+  assert.equal(title("medical oncology", all), "subject ss-medical-oncology");
+  assert.equal(title("acute disease"), null, "general words alone pick nothing");
+});

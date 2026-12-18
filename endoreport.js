@@ -70,13 +70,13 @@
     return [p.name, p.mrn, p.id2, p.ageSex].filter(Boolean).join("  |  ");
   }
   function save() {
-    if (!st.c) return;
+    if (!st.c || st.c.status==="signed") return;
     if (st.saveT) G.clearTimeout(st.saveT);
     var c = st.c;
     st.saveT = G.setTimeout(function () { st.saveT = 0; S.saveCase(c).catch(function () { toast("Could not save on this device. Keep the app open and try again."); }); }, 350);
   }
   function saveNow() {
-    if (!st.c) return Promise.resolve();
+    if (!st.c || st.c.status === "signed") return Promise.resolve();
     if (st.saveT) { G.clearTimeout(st.saveT); st.saveT = 0; }
     return S.saveCase(st.c);
   }
@@ -129,6 +129,7 @@
   function isOpen() { var el = $(ROOT_ID); return !!(el && el.classList.contains("on")); }
   function back() {
     if (!isOpen()) return false;
+    if (st.signing) return true;
     if (st.sheet) { closeSheet(); return true; }
     if (st.view === "hub") { close(); return true; }
     if (st.view === "live") { leaveLive(); return true; }
@@ -539,6 +540,7 @@
       return out.blob.arrayBuffer().then(function (buf) {
         var key = "img-" + M.randHex(8);
         return S.putBlob(cid, key, new Uint8Array(buf), "jpeg").then(function () {
+          if (st.c!==c || st.signing || c.status==="signed") return null;
           var ph = M.addPhoto(st.c, { source: out.origin === "digital" ? "digital" : "monitor-photo", t: fr.t, epoch: fr.epoch, caseId: cid, hash: fr.metrics && fr.metrics.dhash,
             quality: fr.metrics ? { score: fr.metrics.score, warnings: fr.metrics.warnings } : null, crop: { w: out.width, h: out.height }, transform: out.transform, storeKey: key, origin: origin });
           save(); paintTray(); paintFindings();
@@ -883,7 +885,7 @@
   function makePdf() {
     var c = st.c; if (!c) return;
     var r = M.reportModel(c);
-    var imgs = {}, cid = c.id;
+    var imgs = {}, cid = c.id, revision=c.revision;
     P.load().then(function () {
       return Promise.all(r.figures.map(function (f) {
         var ph = M.photoById(c, f.photoId); if (!ph) return null;
@@ -891,6 +893,7 @@
       }));
     }).then(function () {
       var s = st.settings || {};
+      if (st.c!==c || c.revision!==revision) throw new Error("report-changed");
       var doc = P.build({ report: r, header: headerFor(c), brand: { name: s.hospital, unit: s.unit, address: s.address, phone: s.phone, logo: s.logo, footer: s.footer }, images: imgs, validated: VALIDATED });
       S.audit("pdf-exported", cid, { revision: r.revision });
       return P.share(P.bytesOf(doc), P.fileName(r));
@@ -922,17 +925,32 @@
     if (!name) { toast("Enter the name of the person signing."); return; }
     if (st.previewRev !== c.revision) { renderSign(); return; }
     var pin = $("erpPin") ? $("erpPin").value : "";
+    var reviewed=c.revision;
     L.confirmIdentity("Sign the endoscopy report", pin).then(function (r) {
       if (!r || !r.ok) { toast((r && r.text) || "Not confirmed."); return; }
-      var res = M.sign(c, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
+      if (st.signing || st.c!==c || reviewed!==c.revision || st.previewRev!==c.revision ||
+          c.status==="signed" || $("erpIdOk")!==ok || !ok.checked) return;
+      var signed=JSON.parse(JSON.stringify(c));
+      var res = M.sign(signed, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
       if (!res.ok) { toast(res.reason === "unresolved" ? "Some items still need resolving." : "The report could not be signed."); renderReview(); return; }
       // A signed report takes nothing more: stop the camera and microphone now, not after the save, so they never run on
       // past signing (and stay stopped if the save fails).
       stopLive();
       st.settings.signatory = name; st.settings.reg = reg; S.setSetting("brand", stripCal(st.settings)).catch(function () {});
-      saveNow().then(function () { S.audit("case-signed", c.id, { revision: c.revision }); return S.setActive(null); }).then(function () {
+      if (st.saveT) { G.clearTimeout(st.saveT); st.saveT=0; }
+      st.signing=true;
+      S.saveCase(signed).then(function () {
+        st.signing=false;
+        S.audit("case-signed", signed.id, { revision:signed.revision });
+        if (st.c!==c) return;
+        st.c=signed; S.setActive(null).catch(function () {});
         toast("Signed."); renderPreview();
-      }, function () { toast("Signed, but saving failed. Do not close the app; try Open PDF to keep a copy."); renderPreview(); });
+      }, function () {
+        st.signing=false;
+        if (st.c!==c) return;
+        save(); st.previewRev=-1; renderReview();
+        toast("Signing failed. Check photos and storage, then preview again.");
+      });
     });
   }
   function stripCal(s) { var o = {}; Object.keys(s || {}).forEach(function (k) { if (k !== "calibration") o[k] = s[k]; }); return o; }
@@ -945,14 +963,12 @@
     var why = String(($("erpAmendWhy") || {}).value || "").trim(); if (!why) { toast("Give a reason."); return; }
     var old = st.c, next = M.amend(old, { name: (st.settings && st.settings.signatory) || "" }, why); if (!next) return;
     closeSheet();
-    S.saveCase(old).then(function () { return S.createCase(next); }).then(function () { st.c = next; st.previewRev = -1; dropUrls(); return copyBlobs(old, next); }).then(function () { renderReview(); }, function () { toast("The amendment could not be created."); });
+    S.createAmendment(old,next).then(function () {
+      if (st.c !== old) return;
+      st.c=next; st.previewRev=-1; dropUrls(); renderReview();
+    }, function () { toast("Amendment failed. Check the original photos and available storage."); });
   }
-  // The amendment keeps its own encrypted copies of the photographs, so each case stays separate.
-  function copyBlobs(from, to) {
-    return Promise.all(to.photos.map(function (p) {
-      return S.getBlob(from.id, p.storeKey).then(function (b) { if (b) return S.putBlob(to.id, p.storeKey, b, "jpeg"); });
-    })).then(function () { to.photos.forEach(function (p) { p.caseId = to.id; }); return S.saveCase(to); });
-  }
+
 
   /* ---------- settings ---------- */
   function renderSettings() {
@@ -1031,6 +1047,7 @@
 
   /* ---------- events ---------- */
   function onClick(ev) {
+    if (st.signing) return;
     var b = ev.target.closest ? ev.target.closest("[data-act]") : null; if (!b || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     var c = st.c;
@@ -1090,7 +1107,7 @@
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="nophotoyes" data-id="' + esc(id) + '">Save</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
     }
     if (act === "nophotoyes") { M.setNoPhotoReason(c, id, ($("erpNoPh") || {}).value); save(); closeSheet(); refresh(); return; }
-    if (act === "delphoto") { M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.deleteBlob(c.id, ph.storeKey).catch(function () {}); save(); renderReview(); return; }
+    if (act === "delphoto") { if (!c || c.status==="signed") return; M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.saveCase(c).then(function () { return S.deleteBlob(c.id, ph.storeKey); }).catch(function () { toast("Photo removal could not be saved."); }); else save(); renderReview(); return; }
     if (act === "addfinding") {
       return openSheet('<h2 class="erp-h2">Add a finding</h2><label class="erp-field"><span>As you would say it</span><input id="erpAddIn" placeholder="for example: bulb, two erosions"></label>' +
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="addyes">Add</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
