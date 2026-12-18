@@ -427,10 +427,14 @@
     }, after);
   }
 
-  /* ------------------------------- welcome (before sign-in) ------------------------------- */
-  /* Owner, 2026-12-16: a full-screen, interactive welcome ahead of "Who are you?" (welcome-hero.js, flag
-     smd_welcome_hero, default ON). The arrow goes on to the step the flow started at before it existed; Skip
-     sits where the "Sign in" pill was and does the same thing (straight to the disclaimer and sign-in). */
+  /* ------------------------------- welcome (after sign-up) ------------------------------- */
+  /* Owner, 2026-12-16: a full-screen, interactive welcome (welcome-hero.js, flag smd_welcome_hero, default ON).
+     It first opened the before-sign-in onboarding. Owner, 2026-12-18: "Use this after sign up is done", "Not at
+     start": it no longer shows before sign-in at all (runPre starts at firstPreStep() again). It shows once per
+     account, the first time Home is in front after sign-up: onboarding.js maybeAuto asks welcomeAfter() first.
+     Get started carries on to whatever came next before (the setup questions, or the short welcome and tour);
+     Skip goes straight to Home. Not shown after "Sign in" with a known account (the returning mark).
+     step9 is kept so a resumed pre-sign-in state saved at step 9 still renders, and moves on from there. */
   function welcomeOn() { return !!(G.SMD_WELCOME && G.SMD_WELCOME.enabled && G.SMD_WELCOME.enabled()); }
   function firstPreStep() { return personaOn() ? 10 : storyReady() ? 0 : 1; }
   function whOff() {
@@ -447,6 +451,36 @@
       onSkip: function () { track("ob2_welcome_skip", {}); finishPre("signin"); }
     });
     if (!S.viewed9) { S.viewed9 = 1; track("ob2_welcome_view", {}); }
+  }
+  var _whPost = null;
+  function welcomeAfter(next) {
+    var u = user();
+    if (!u || !u.uid || _whPost || !welcomeOn() || !G.SMD_WELCOME.mount) return false;
+    var k = "smd_wh_seen:" + u.uid;
+    try {
+      if (G.localStorage.getItem(k) === "1" || G.localStorage.getItem(RETURNING) === "1") return false;
+      G.localStorage.setItem(k, "1");   // once per account on this phone, even if the app is closed on it
+    } catch (e) { return false; }
+    var box = D.createElement("div"); box.id = "smdWhPost";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Welcome to StewardMD");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147482100";
+    D.body.appendChild(box);
+    var ov = D.body.style.overflow; D.body.style.overflow = "hidden";
+    function close(skipped) {
+      if (!_whPost) return;
+      try { _whPost.destroy(); } catch (e) {}
+      _whPost = null;
+      try { box.remove(); } catch (e) {}
+      D.body.style.overflow = ov;
+      try { if (next) next(skipped); } catch (e) {}
+    }
+    _whPost = G.SMD_WELCOME.mount(box, {
+      hap: hap,
+      onNext: function () { track("ob2_welcome_next", {}); close(false); },
+      onSkip: function () { track("ob2_welcome_skip", {}); close(true); }
+    });
+    track("ob2_welcome_view", {});
+    return true;
   }
 
   /* ------------------------------- persona: who, toolkit, Pro ------------------------------- */
@@ -1143,7 +1177,7 @@
     css(); preCss();
     D.documentElement.classList.add("smd-ob2pre");
     var pa = preAnswers() || {};
-    S = { v: 1, pre: true, step: welcomeOn() ? 9 : firstPreStep(), role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
+    S = { v: 1, pre: true, step: firstPreStep(), role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
       practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now(), finished: false, storyRunning: false };
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
@@ -1221,7 +1255,7 @@
     try { G.addEventListener(ev, function () { try { G.localStorage.removeItem(PRE_DONE); G.sessionStorage.removeItem(PRE_DONE); G.localStorage.removeItem(PRE_KEY); G.localStorage.removeItem(RETURNING); } catch (e) {} }); } catch (e) {}
   });
 
-  G.SMD_OB2 = { runPre: runPre, preActive: preActive, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
+  G.SMD_OB2 = { runPre: runPre, preActive: preActive, welcomeAfter: welcomeAfter, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
 
   // Decide as soon as the session is signed in, so onboarding.js has an answer by the time home is up.
   function boot() {

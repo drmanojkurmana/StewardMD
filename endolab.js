@@ -953,8 +953,14 @@
         if (op !== "stop" && q.phase !== "label" && !field()) {
           work.querySelector("[role=status]").textContent="Target outside the working view. Recenter the scope."; return;
         }
+        var before=q.phase;
         if (st.gl) M.therapyStep(q,op);
         render();
+        if (before!==q.phase && stage && stage.getBoundingClientRect) {
+          var scroller=work.closest(".edl-scroll");
+          var overlap=stage.getBoundingClientRect().bottom+10-work.getBoundingClientRect().top;
+          if (scroller && overlap>0) scroller.scrollTop-=overlap;
+        }
       };
       draw(); refresh();
     }
