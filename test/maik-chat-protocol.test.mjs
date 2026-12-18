@@ -159,6 +159,24 @@ test("common questions: severe asthma, where to admit, iron deficiency from its 
   assert.equal(L.chatProtocol(p("32f hb 8.2 mcv 68 ferritin 6. treatment and how long"), P).id, "iron-deficiency-anaemia");
   assert.notEqual((L.chatProtocol(p("ferritin 900 with fever, what next"), P) || {}).id, "iron-deficiency-anaemia");
 });
+test("a reading the doctor never gave is not shown as this patient's finding", () => {
+  const H = "From MaiK's own knowledge (not in the StewardMD Knowledge Base):", p = { question: "30f acute severe asthma, spo2 90, hr 130, neb given", history: [] };
+  const t = L.dropInvented(["Checked: PEF 50%.", H, "- SpO2 94% on room air.", "- PEF 35% predicted.", "- **PaCO2** 4.8 kPa (48 mm Hg).", "- SpO2 90% on arrival.", "- **Oxygen**: keep SpO2 92 to 95%.", "- Admit if PEF < 50%.", "- Dyspnoea, wheeze."].join("\n"), p);
+  assert.equal(t, ["Checked: PEF 50%.", H, "- SpO2 90% on arrival.", "- **Oxygen**: keep SpO2 92 to 95%.", "- Admit if PEF < 50%.", "- Dyspnoea, wheeze."].join("\n"));
+  const g = H + "\n- Normal pH 7.40."; assert.equal(L.dropInvented(g, { question: "what is acidosis" }), g);
+});
+test("loose motions and burning micturition find their protocols, adult or child", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("loose motions since morning, what to give"), "acute-infectious-diarrhoea-adult"); assert.equal(id("2yr old 12kg loose motions, ors how much"), "paediatric-dehydration-diarrhoea-india");
+  assert.equal(id("24f burning micturition 2 days"), "urinary-tract-infection");
+  for (const q of ["loose stools for 3 months with weight loss", "fever, no loose stools"]) assert.notEqual(id(q), "acute-infectious-diarrhoea-adult", q);
+});
+test("antibiotic or steroid, yes or no: the protocol's own no comes first", async () => {
+  const top = (q) => L.decisiveTop({ question: q, asked: q, history: [] }, { pack: "maik-lite" });
+  assert.match(await top("adult loose stools 6/day watery 1 day no blood no fever. antibiotic?"), /\n- No antibiotic for acute watery diarrhoea in adults/);
+  assert.match(await top("acute pancreatitis lipase 1500, shd i start antibiotics"), /\n- No prophylactic antibiotics/);
+  assert.doesNotMatch(await top("which antibiotic for cholera diarrhoea"), /^[^\n]*\n- No antibiotic/);
+});
 test("kidney and Child-Pugh do not make an adult a child", () => {
   for (const q of ["pain relief that won't hurt his kidneys", "meropenem in chronic kidney disease", "HCC, Child-Pugh A cirrhosis", "woman of child-bearing age"]) assert.equal(L.isChildQ(q), false, q);
   for (const q of ["dose for a child", "kid with fever", "children with asthma", "3yr old boy", "childhood asthma"]) assert.equal(L.isChildQ(q), true, q);

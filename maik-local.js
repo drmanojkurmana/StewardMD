@@ -1847,6 +1847,9 @@
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
     var fe = /\bferritin\s*(?:of|is|was|=|:)?\s*(\d{1,4}(?:\.\d+)?)/i.exec(q);
     if (fe && +fe[1] < 30 && !PREG_Q.test(q)) return "iron-deficiency-anaemia";
+    // The everyday words of an Indian clinic. Weeks or months of it is another illness.
+    if (/\b(?:loose|watery) (?:stools?|motions?)\b|\bloosies\b/i.test(q) && !/\b(?:no|without|nil) (?:loose|watery)|\b(?:chronic|weeks?|wks?|months?(?![- ]?(?:old|baby|child|infant|boy|girl|male|female))|constipat\w*|antibiotic[- ]associated|blood thinner)\b/i.test(q)) return isChildQ(q) ? "paediatric-dehydration-diarrhoea-india" : "acute-infectious-diarrhoea-adult";
+    if (/\b(?:dysuria|burning (?:micturition|urination|urine|while passing urine)|burning micturation)\b/i.test(q) && !/\b(?:no|without|nil) (?:dysuria|burning)|\bdischarge\b|\bulcer/i.test(q) && !isChildQ(q)) return "urinary-tract-infection";
     for (var i = 0; i < CLUES.length; i++) if (CLUES[i][1].test(q) && !(CLUES[i][2] && CLUES[i][2].test(q))) return CLUES[i][0];
     var fit = /\b(?:fit(?:s|ing|ting)|seiz\w*|convuls\w*)\b[^.]{0,25}?\b(\d{1,3})\s*min/i.exec(q);
     if (fit && +fit[1] >= 5) return "status-epilepticus";
@@ -2365,6 +2368,21 @@
     if (!p || !URGENT[p.id] || q.split(/\s+/).length > 14) return "";
     return labProtocolId(q) === p.id || (h.length && p.id === "hypoglycaemia" && LOW_SUGAR_SIGNS.test(q)) ? p.id : "";
   }
+  /* FINDINGS NOBODY GAVE. "SpO2 94% on room air, PEF 35% predicted, PaCO2 4.8 kPa" under MaiK's own knowledge, for a patient whose message had
+   * none of them (Mac replay 2026-12-19). A reading stated as fact goes unless its number is in the doctor's messages. Targets and limits stay. */
+  var READING = /\b(?:spo2|sao2|bp|blood pressure|heart rate|hr|pulse|rr|respiratory rate|pef|fev1|paco2|pao2|ph|hco3|bicarbonate|temp(?:erature)?|ha?emoglobin|hb|hct|platelets?|wbc|creatinine|egfr|potassium|sodium|glucose|lactate|gcs|crp|inr)\b[^\d\n]{0,14}(\d+(?:[.,]\d+)?)/ig;
+  var LIMIT = /[<>\u2264\u2265]|\b(?:target\w*|aim|goal|keep|maintain\w*|titrat\w*|if|when|until|unless|above|below|under|over|less|more|least|greater|lower|higher|normal|range|usually|typically|defined|criteri\w*|stage|grade|give|start|avoid|stop|hold|monitor\w*|check|measure|repeat)\b/i;
+  function dropInvented(text, pkg) {
+    var i = String(text || "").indexOf(GENERAL_HEAD); if (i < 0 || !/\d/.test(text)) return text;
+    var said = " " + [pkg && pkg.question, pkg && pkg.asked].concat(((pkg && pkg.history) || []).map(function (t) { return t && t.q; })).join(" ") + " ";
+    if (!PATIENT_Q.test(said)) return text;
+    return text.slice(0, i) + text.slice(i).split("\n").filter(function (ln) {
+      var bare = ln.replace(/\(dose not checked[^)]*\)/i, ""), m, bad = false; if (LIMIT.test(bare)) return true;
+      READING.lastIndex = 0;
+      while ((m = READING.exec(bare))) if (!new RegExp("(?:^|[^\\d.])" + m[1].replace(/[.,]/, "[.,]") + "(?![\\d])").test(said)) bad = true;
+      return !bad;
+    }).join("\n");
+  }
   /* The drug has to be where the reader looks for it: the same line, the sentence before, the heading or lead line above the list, or the question. */
   function dropNoDrug(text, pkg, quiet) {
     var D = window.SMD_DRUGLINK, h = (pkg && pkg.history) || [], q = String(pkg && (pkg.asked || pkg.question) || "");
@@ -2388,6 +2406,12 @@
     var items = [], out = [], sg = LOW_SUGAR.exec(q || "");
     ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (x) { items.push(String(x)); }); });
     if (sg && +sg[1] < 70) items.some(function (x) { return /^check (?:capillary |blood )?glucose/i.test(x) && /dextrose|% glucose/i.test(x) && out.push(x); });
+    // "Antibiotic?" for watery diarrhoea got a page of drugs; the protocol says "No antibiotic for acute watery diarrhoea" (2026-12-19).
+    var yn = !/\b(?:which|what|wat|wht)\b/i.test(q || "") && /\b(antibiotic|abx|steroid)\w*\b/i.exec(q || "");
+    if (yn && (PROPOSE_Q.test(q) || /\b(?:antibiotics?|abx|steroids?)(?: (?:needed|required|reqd|now|or not))?\s*\?/i.test(q))) {
+      var NOT = /^s/i.test(yn[1]) ? /^(?:no|avoid|do not (?:give|use)|never give) (?:routine )?(?:cortico)?steroids?\b/i : /^(?:(?:no|avoid|do not (?:give|use)) (?:routine |prophylactic )*antibiotics?\b|antibiotics are not)/i;
+      items.filter(function (x) { return NOT.test(x); }).slice(0, 1).forEach(function (x) { out.push(x); });
+    }
     if (LYSE_Q.test(q || "")) {
       // "no h/o stroke or bleeding" rules it out, and "stroke 3 yrs back" is outside every limit on the list
       var words = foldSp(String(q).toLowerCase().replace(/\b(?:no|not|nil|denies|without|never)\b[^.,;?]*/g, " ").replace(/[^.,;?]*\b(?:\d+|many|few|several)\s*(?:yrs?|years?)\s+(?:back|ago)\b/g, " ")).split(/[^a-z]+/).filter(function (w) { return w.length > 4 && !LYSE_Q.test(w); }).map(function (w) { return w.slice(0, 6); });
@@ -2503,7 +2527,7 @@
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       var none = r && r.error === EMPTY_ANSWER, own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
-      if (r && r.text) r.text = dropNoDrug(r.text, pkg);
+      if (r && r.text) r.text = dropInvented(dropNoDrug(r.text, pkg), pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
@@ -4843,7 +4867,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
