@@ -677,6 +677,15 @@
     var autoSw = root.querySelector("[data-ota-auto]"), statusEl = root.querySelector("#otaStatus");
     var checkBtn = root.querySelector("#otaCheck"), installBtn = root.querySelector("#otaInstall");
     var pending = null;
+    /* An update the automatic download already fetched waits for a restart (native-ota.js askRestart): say so here and
+     * offer the restart, instead of "Check for updates" leading to a second download of the same version. */
+    var ready = null; try { ready = SMD_OTA.ready ? SMD_OTA.ready() : null; } catch (e) {}
+    function setInstallLabel(t) { var l = installBtn && installBtn.querySelector(".sv2-title,.sbr-lbl"); if (l) l.textContent = t; }
+    if (ready && installBtn) {
+      var rl = ready.version; try { rl = SMD_OTA.versionLabel ? SMD_OTA.versionLabel(ready.version) : ready.version; } catch (e) {}
+      if (statusEl) statusEl.textContent = "Version " + rl + " is downloaded. Restart the app to use it.";
+      setInstallLabel("Restart to update"); installBtn.style.display = ""; if (checkBtn) checkBtn.style.display = "none";
+    }
     if (autoSw) autoSw.addEventListener("click", function () {
       var on = !autoSw.classList.contains("on");
       try { SMD_OTA.setAuto(on); } catch (e) {}
@@ -693,6 +702,15 @@
       });
     });
     if (installBtn) installBtn.addEventListener("click", function () {
+      if (ready && (!pending || String(pending.version) === String(ready.version))) {
+        installBtn.disabled = true; setInstallLabel("Restarting\u2026");
+        SMD_OTA.restartNow().then(function (res) {
+          if (res && res.ok) return;   // the app is reloading into the new version
+          installBtn.disabled = false; setInstallLabel("Restart to update");
+          if (statusEl) statusEl.textContent = "Couldn't restart into the new version. It will be used the next time you open the app.";
+        });
+        return;
+      }
       if (!pending) return;
       installBtn.disabled = true;
       // The download card (native-ota.js progressUI): bar, MB, live speed and a speed graph, so people can see it working.
