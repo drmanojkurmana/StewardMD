@@ -3026,7 +3026,7 @@
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
@@ -3281,7 +3281,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3342,7 +3342,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3357,7 +3357,7 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
@@ -5217,7 +5217,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";
