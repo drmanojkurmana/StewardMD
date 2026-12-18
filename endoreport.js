@@ -210,6 +210,7 @@
       '<p class="erp-small erp-mut">The report is always written in English. Words that change meaning in translation are flagged for you to check.</p>' +
       '<h2 class="erp-h2">Pictures from</h2>' +
       seg("source", [["camera", "Phone camera at the monitor"]].concat(net ? [["network", "Network video"]] : []).concat(C.nativeAvailable() ? [["capture", "Capture device"]] : []).concat([["none", "No pictures"]]), "camera") +
+      (C.nativeAvailable() ? '<label class="erp-field" id="erpTowerBox" hidden><span>Video input</span><select id="erpTower" name="tower"><option value="">Choose a connected device</option></select></label>' : "") +
       (net ? '<div class="erp-netbox" id="erpNet" hidden>' + field("streamUrl", "Video address on the hospital network (WebRTC)", "") +
         '<p class="erp-small erp-mut">RTSP streams are not supported in this app build. Use a WebRTC address' + (C.nativeAvailable() ? ", a capture device" : "") + " or the phone camera.</p></div>" : "") +
       '<button type="submit" class="erp-btn erp-pri erp-wide">' + icon("play_arrow") + "Start</button>" +
@@ -223,9 +224,20 @@
       return '<label class="erp-seg-o"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (o[0] === val ? " checked" : "") + "><span>" + esc(o[1]) + "</span></label>";
     }).join("") + "</div>";
   }
+  function refreshTower() {
+    var select=$("erpTower"); if (!select) return;
+    select.options.length=1; select.options[0].text="Looking for capture devices";
+    C.towerSources().then(function (sources) {
+      if ($("erpTower")!==select) return;
+      select.options[0].text=sources.length ? "Choose a capture device" : "No device found. Reconnect and reselect capture.";
+      sources.forEach(function (x,i) { select.add(new G.Option(x.name || ("Input "+(i+1)),String(x.id))); });
+      if (sources.length===1) select.selectedIndex=1;
+    },function () { select.options[0].text="Could not list capture devices"; });
+  }
   function submitNew(form) {
     var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (!e.name) return; if (e.type === "checkbox") d[e.name] = e.checked; else if (e.type === "radio") { if (e.checked) d[e.name] = e.value; } else d[e.name] = String(e.value || "").trim(); });
     if (!d.name || !d.mrn || !d.id2) { toast("Enter the patient's name and two identifiers."); return; }
+    if (d.source==="capture" && !d.tower) { toast("Choose a connected capture device."); return; }
     if (d.source === "network") {
       var chk = C.parseStreamUrl(d.streamUrl || "");
       if (!chk.ok) { toast(chk.reason); return; }
@@ -234,7 +246,7 @@
     var c = M.newCase({ procedure: st.newProc, cloudDraft: !!d.cloudDraft && F.bool("smd_endoreport_cloud"), consentImages: d.consentImages !== false,
       patient: { name: d.name, mrn: d.mrn, id2: d.id2, ageSex: d.ageSex, label: d.name + " · " + d.mrn },
       author: d.endoscopist });
-    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
+    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", tower:d.source==="capture"?d.tower:null, streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
     st.busy = true;
     S.createCase(c).then(function () { return S.setActive(c.id); }).then(function () {
       st.busy = false; st.c = c; st.previewRev = -1; st.needCheck = false; st.tray = []; st.ask = [];
@@ -362,11 +374,11 @@
     var c = st.c; if (!c) return;
     var src = (c.meta && c.meta.source) || "camera";
     if (src !== "none" && !st.pipe) {
-      var cal = (st.settings.calibration || {})[src === "network" || src === "capture" ? src : "camera"] || null;
+      var cal = (st.settings.calibration || {})[src==="capture" ? "capture:"+c.meta.tower : src==="network" ? src : "camera"] || null;
       st.det = { mode: cal && cal.quad ? "saved" : "auto", hits: 0, cand: null, at: 0, warn: {} };
       st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); detectTick(); paintVf(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
       var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } :
-        (src === "capture" ? { kind: "native", label: "Capture device" } : { kind: "camera", label: "Phone camera" });
+        (src === "capture" ? { kind: "native", deviceId:c.meta.tower, label: "Capture device" } : { kind: "camera", label: "Phone camera" });
       st.src = spec;
       st.pipe.start(spec).then(function () { mountVideo(); }, function (e) { toast(C.errorText(e)); paintChips(); });
     } else if (st.pipe) { mountVideo(); }
@@ -486,16 +498,17 @@
     if (st.needCheck) return;   // nothing is added until the patient is confirmed again
     var res = M.addUtterance(c, u);
     if (!res.utterance) return;
-    res.effects.forEach(function (e) { handleEffect(e, res.utterance); });
+    var multiple=res.effects.filter(function (e) { return e.type==="finding"; }).length>1;
+    res.effects.forEach(function (e) { handleEffect(e, res.utterance, multiple); });
     save(); paintFindings(); paintHeard(); paintAsk(); paintTray();
   }
-  function handleEffect(e, ut) {
+  function handleEffect(e, ut, multiple) {
     if (e.type === "command") return runCommand(e.command);
     if (e.type === "ask") { st.ask.push(e); return; }
     if (e.type === "finding") {
       var f = M.findingById(st.c, e.findingId);
       if (!f || f.polarity !== "present" || !st.pipe) return;
-      photoForFinding(f, ut);
+      photoForFinding(f, multiple ? { timing:"none" } : ut);
     }
   }
   function runCommand(cmd) {
@@ -519,6 +532,7 @@
     }
     if (r.status === "none") return;
     var stamp = p.now();
+    if (ut.epoch!=null && ut.epoch!==stamp.epoch) return;
     p.pin(stamp.t, stamp.epoch, "tray-" + f.id);
     var frames = p.ring.window(stamp.t - 30000, stamp.t, stamp.epoch);
     var sc = Y.scenes(frames).slice(-4).map(function (s) {
@@ -670,7 +684,7 @@
   }
   function saveCorners(clear) {
     var p = st.pipe, cal = st.calib; st.calib = null;
-    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture" : "camera");
+    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture:"+st.src.deviceId : "camera");
     var all = st.settings.calibration || {};
     if (clear) { delete all[key]; if (p) p.quad = null; if (st.det) st.det.mode = "whole"; }
     else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } if (st.det) st.det.mode = "manual"; }
@@ -1135,7 +1149,10 @@
   function onChange(ev) {
     var t = ev.target, c = st.c;
     if (t.id === "erpLogo") return readLogo(t);
-    if (t.name === "source") { var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
+    if (t.name === "source") {
+      var box=$("erpTowerBox");
+      if (box) { box.hidden=t.value!=="capture"; if (!box.hidden) refreshTower(); }
+      var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
     if (!c || c.status === "signed") return;
     if (t.getAttribute && t.getAttribute("data-site")) { M.setSite(c, t.getAttribute("data-site"), t.value, "clinician"); save(); renderReview(); return; }
     if (t.getAttribute && t.getAttribute("data-field")) { M.setField(c, t.getAttribute("data-field"), String(t.value || "").trim(), "clinician"); save(); return; }

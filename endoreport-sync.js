@@ -138,6 +138,11 @@
     var hold = null;
     sc.forEach(function (s) { if (s.from <= ev.onset) hold = s; });
     if (!hold) hold = sc[0];
+    var at=hold.frames.filter(function (f) { return f.t<=ev.onset; }).pop();
+    var stable=at && at.metrics && qualityScore(at.metrics)>0 && hold.frames.some(function (f) {
+      return f.t<at.t && at.t-f.t<=400 && qualityScore(f.metrics)>0 &&
+        hamming64(f.metrics.dhash,at.metrics.dhash)<=10;
+    });
     var ranked = frames.map(function (f) {
       var q = qualityScore(f.metrics);
       var dt = f.t - ev.onset;
@@ -161,6 +166,8 @@
     else if (best.scene!=="held") reason="the view changed while you were speaking";
     else if (hold.from>ev.onset || ev.onset-hold.to>500 || Math.abs(best.dt)>750)
       reason="no close view at speech onset";
+    else if (!stable || ev.onset-at.t>350 || hamming64(m.dhash,at.metrics.dhash)>10)
+      reason="check the view at speech onset";
     var status=reason ? "choose" : "auto";
     return { status: status, best: best, alternatives: alts, reason: reason, scenes: sc.length };
   }

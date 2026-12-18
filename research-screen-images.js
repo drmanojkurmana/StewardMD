@@ -173,7 +173,7 @@
         h.push('<div class="rmd-img-thumbmeta">' + (v.width || 0) + ' by ' + (v.height || 0) + (v.redacted ? " · de-identified" : "") + '</div>');
         h.push('<div class="rmd-img-thumbactions">');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-img-open="' + esc(rec.id) + '">Open</button>');
-        h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-img-del="' + esc(rec.id) + '">Delete</button>');
+        h.push(SMD.iconBtn ? SMD.iconBtn("trash", "Delete image", 'data-rmd-img-del="' + esc(rec.id) + '"', "rmd-icon-btn-quiet rmd-icon-btn-danger") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-img-del="' + esc(rec.id) + '">Delete</button>');
         h.push('</div></div></div>');
       }
       h.push('</div>');

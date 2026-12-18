@@ -1320,3 +1320,76 @@ test('sustained pressure produces delayed indentation and unloaded tissue settle
   assert.ok(q.patch.resting);
   for(const a of [q.patch.z,q.patch.memory,q.patch.v]) assert.ok(a.every(v=>Math.abs(v)<0.001));
 });
+
+test('flow travels down the bed, conserves volume through wash, then drains after clipping',()=>{
+  for(const fps of [20,60,120]){
+    const q=M.newTherapy('rebleed');
+    q.phase='clear';
+    const b=q.flow;
+    const check=()=>{
+      const total=b.cells.reduce((sum,v)=>sum+v,b.pool);
+      assert.ok(b.cells.every(v=>v>=0) && b.pool>=0);
+      assert.ok(Math.abs(total+b.drained-b.entered)<1e-5);
+    };
+    M.advanceFlow(q,1/120);
+    assert.ok(b.cells[0]>0 && b.cells[15]===0);
+    for(let i=0;i<fps*2;i++) M.advanceFlow(q,1/fps);
+    check();
+    const pool=b.pool;
+    assert.ok(pool>0.4);
+    M.therapyStep(q,'clear');
+    assert.ok(b.pool<pool*0.1 && b.cells[0]>0);
+    check();
+    q.x=2;
+    M.therapyStep(q,'control');
+    const input=b.entered;
+    for(let i=0;i<fps*4;i++) M.advanceFlow(q,1/fps);
+    check();
+    assert.ok(b.entered===input && b.residual<0.001);
+    M.therapyStep(q,'inspect');
+    assert.ok(q.flow!==b && q.flow.pool>0 && q.vessel===-2);
+    M.dismissFlow(q.flow);
+    assert.equal(q.flow.residual,0);
+  }
+});
+
+test('jaw height follows the bed and a prior clip prevents deployment',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='control';q.x=-2;
+  const c={x:-2,y:0,angle:0,span:2.4};
+  const [x,y,h]=M.jawContact(q,c,-1);
+  assert.equal(h,M.bedHeight(x,y));
+  q.clips.push({...c});
+  assert.ok(M.blockedJaw(q));
+  M.therapyStep(q,'control');
+  assert.equal(q.clips.length,1);
+  assert.equal(q.phase,'control');
+  assert.match(q.feedback,/existing clip/);
+  q.x=2;
+  assert.equal(M.blockedJaw(q),false);
+});
+
+test('image-derived radial profiles close smoothly and remain bounded',()=>{
+  for(const site of Object.keys(M.SITES)){
+    for(let i=-40;i<=40;i++){
+      const a=i*0.2, offset=M.outline(site,a);
+      assert.ok(Math.abs(offset)<=0.14);
+      assert.ok(Math.abs(offset-M.outline(site,a+2*Math.PI))<1e-10);
+    }
+  }
+});
+
+test('blood begins beneath the lifting specimen and persists across the stage change',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='separate'; q.cut=true;
+  M.advanceFlow(q,0.05);
+  assert.equal(q.flow.entered,0);
+  q.release=0.2;
+  M.advanceFlow(q,0.05);
+  assert.ok(q.flow.entered>0);
+  const initial=q.flow;
+  q.release=1;
+  M.therapyStep(q,'separate');
+  assert.equal(q.phase,'clear');
+  assert.equal(q.flow,initial);
+});

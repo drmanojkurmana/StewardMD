@@ -491,7 +491,9 @@
       else { running = false; }
       return false;
     }
-    return {
+    var ctl = {
+      // True while this session is listening (not paused, not stopped): native-ota.js waits instead of asking to restart.
+      live: function () { return running && !paused; },
       stop: teardown,
       // Returns true when an in-flight window is being flushed AND that flush will deliver it (same
       // contract as stop/teardown), so the caller must NOT also refine with its own stale transcript.
@@ -509,9 +511,14 @@
       resume: function () { paused = false; pausing = false; if (running && !stopping && !curSession) armChunk(); },
       _tick: tick                                       // exposed for the controller test
     };
+    _live.push(ctl);
+    return ctl;
   }
+  var _live = [];
+  // Any scribe session still listening. Stopped ones are dropped on each call.
+  function live() { _live = _live.filter(function (c) { return c.live(); }); return _live.length > 0; }
 
-  var API = { start: start, reduce: reduce, splitReported: splitReported, needsLLM: needsLLM, accumulate: accumulate, needsRefine: needsRefine, detectScript: detectScript, isSilence: isSilence, useFlush: useFlush, probeRoute: probeRoute, _version: "1.0" };
+  var API = { start: start, live: live, reduce: reduce, splitReported: splitReported, needsLLM: needsLLM, accumulate: accumulate, needsRefine: needsRefine, detectScript: detectScript, isSilence: isSilence, useFlush: useFlush, probeRoute: probeRoute, _version: "1.0" };
   if (root) root.SMD_AMBIENT = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);

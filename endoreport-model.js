@@ -340,22 +340,32 @@
       .split(/\s+/).filter(Boolean);
   }
   // Read spoken or written numbers out of a token list. Returns [{ value, start, end }]. "one eight" stays two numbers.
+  function fraction(toks,i) {
+    var digits="";
+    while (i<toks.length && /^(?:[0-9]+|zero|one|two|three|four|five|six|seven|eight|nine)$/.test(toks[i])) {
+      digits+=has(NUM_WORDS,toks[i]) ? String(NUM_WORDS[toks[i]]) : toks[i];
+      i++;
+    }
+    return { digits:digits, end:i };
+  }
   function readNumbers(toks) {
     var out = [], i = 0;
     while (i < toks.length) {
       var t = toks[i];
       if (/^\d+(\.\d+)?$/.test(t)) {
         var v = parseFloat(t), j = i + 1;
-        if (toks[j] === "point" && /^\d+$/.test(toks[j + 1] || "")) { v = parseFloat(t + "." + toks[j + 1]); j += 2; }
+        if (toks[j]==="point" && t.indexOf(".")<0) {
+          var tail=fraction(toks,j+1);
+          if (tail.digits) { v=parseFloat(t+"."+tail.digits); j=tail.end; }
+        }
         out.push({ value: v, start: i, end: j }); i = j; continue;
       }
       if (has(NUM_WORDS, t) && t !== "a" && t !== "an" && t !== "single" && t !== "solitary" && t !== "couple") {
         var val = NUM_WORDS[t], k = i + 1;
         if (val >= 20 && val < 100 && has(NUM_WORDS, toks[k] || "") && NUM_WORDS[toks[k]] < 10 && NUM_WORDS[toks[k]] >= 1 && toks[k] !== "a" && toks[k] !== "an") { val += NUM_WORDS[toks[k]]; k++; }
         if (toks[k] === "point") {
-          var dec = "", m2 = k + 1;
-          while (m2 < toks.length && has(NUM_WORDS, toks[m2]) && NUM_WORDS[toks[m2]] < 10 && toks[m2] !== "a" && toks[m2] !== "an") { dec += String(NUM_WORDS[toks[m2]]); m2++; }
-          if (dec) { val = parseFloat(String(val) + "." + dec); k = m2; }
+          var part=fraction(toks,k+1);
+          if (part.digits) { val=parseFloat(String(val)+"."+part.digits); k=part.end; }
         }
         if (toks[k] === "and" && toks[k + 1] === "a" && toks[k + 2] === "half") { val += 0.5; k += 3; }
         out.push({ value: val, start: i, end: k }); i = k; continue;
