@@ -2444,7 +2444,7 @@
       if (out.length < 2 && /^(?:stopping|omitting|do not (?:stop|omit)|never (?:stop|omit))\b/i.test(x) && foldSp(x).indexOf(foldSp(stopQ[1]).slice(0, 7)) >= 0) out.push(lineText({ k: s.kind, t: String(x) })); }); });
     // "Antibiotic?" for watery diarrhoea got a page of drugs; the protocol says "No antibiotic for acute watery diarrhoea" (2026-12-19).
     var yn = !/\b(?:which|what|wat|wht)\b/i.test(q || "") && /\b(antibiotic|abx|steroid|platelet)\w*\b/i.exec(q || "");
-    if (yn && (PROPOSE_Q.test(q) || /\b(?:antibiotics?|abx|steroids?)(?: (?:needed|required|reqd|now|or not))?\s*\?/i.test(q))) {
+    if (yn && (PROPOSE_Q.test(q) || /\b(?:do|need to|shall) (?:i |we )?(?:transfuse|give)\b/i.test(q) || /\b(?:antibiotics?|abx|steroids?)(?: (?:needed|required|reqd|now|or not))?\s*\?/i.test(q))) {
       var NOT = /^p/i.test(yn[1]) ? /\bno prophylactic platelet|\btransfuse platelets for active bleeding/i : /^s/i.test(yn[1]) ? /^(?:no|avoid|do not (?:give|use)|never give) (?:routine )?(?:cortico)?steroids?\b/i : /^(?:(?:no|avoid|do not (?:give|use)) (?:routine |prophylactic )*antibiotics?\b|antibiotics are not)/i;
       items.filter(function (x) { return NOT.test(x); }).slice(0, /^p/i.test(yn[1]) ? 2 : 1).forEach(function (x) { out.push(x); });
     }
@@ -2634,8 +2634,11 @@
     return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
   }
   function planLines(d, pkg) {
-    var named = foldSp(pkg && pkg.question).match(/\b(?:falciparum|vivax|complicated|severe|prophyla\w+)\b/g) || [];
-    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).map(function (x, i) {
+    var named = foldSp(pkg && pkg.question).match(/\b(?:falciparum|vivax|complicated|severe|prophyla\w+)\b/g) || [], q = String(pkg && pkg.question || ""), fal = /falciparum/i.test(q) && !/vivax|mixed/i.test(q);
+    if (fal) named = ["act-sp", "act-al", "falciparum"];   // the two ACT rows do not name the species, and chloroquine does not treat it
+    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
+      return !(fal && /chloroquine|vivax/i.test(x.name)) && !(/^first[- ]trimester/i.test(x.notes || "") && !PREG_Q.test(q));
+    }).map(function (x, i) {
       // "Falciparum, which drug": the chloroquine and vivax rows came first. The type named in the question goes first; the order is kept otherwise.
       return { x: x, i: i, s: named.some(function (w) { return foldSp(x.name + " " + (x.notes || "") + " " + x.dose).indexOf(w) >= 0; }) ? 1 : 0 };
     }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (y) { return y.x; }).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
