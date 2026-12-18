@@ -40,30 +40,33 @@
     var pp = r.primaryPool || {};
 
     h.push('<div class="rmd-card" data-rmd="gap-verdict-card" style="display:flex;flex-direction:column;gap:14px;">');
-    h.push('  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">');
-    h.push('    <div style="min-width:0;flex:1;">');
+    h.push('  <div style="display:flex;flex-direction:column;gap:8px;">');
+    h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">');
     h.push('      <span class="rmd-badge ' + badgeTone(r.verdict) + '" data-rmd-gap-verdict="' + esc(r.verdict) + '">' + esc(r.verdictLabel || r.verdict) + '</span>');
-    h.push('      <h3 style="margin:8px 0 4px;color:var(--rmd-ink);">' + esc(r.queryText || "Gap check result") + '</h3>');
-    h.push('      <p class="rmd-muted" style="margin:0;font-size:13px;">Checked ' + esc(r.checkedDate || "") + (r.checkedDate ? ' UTC' : '') + ' &middot; 0 MaiK tokens used</p>');
+    h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="gap-recheck">Recheck</button>');
     h.push('    </div>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="gap-recheck">Recheck</button>');
+    h.push('    <h3 style="margin:0;color:var(--rmd-ink);font-size:18px;line-height:1.3;">' + esc(r.queryText || "Gap check result") + '</h3>');
+    h.push('    <div class="rmd-muted" style="display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:13px;">');
+    h.push('      <span>Checked ' + esc(r.checkedDate || "") + (r.checkedDate ? ' UTC' : '') + '</span>');
+    h.push('      <span>0 MaiK tokens used</span>');
+    h.push('    </div>');
     h.push('  </div>');
     h.push('  <p style="margin:0;font-size:15px;line-height:1.5;color:var(--rmd-ink);">' + esc(r.summary || "") + '</p>');
 
-    // Derived counts strip
-    h.push('  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">');
+    // Derived counts strip (2 balanced top tiles + full-width 3rd row, zero orphan half-row)
+    h.push('  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">');
     h.push('    <div style="background:var(--rmd-fill);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;">');
     h.push('      <div class="rmd-muted" style="font-size:12px;font-weight:600;">Reviews found</div>');
-    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);">' + esc(String(r.existingReviewCountReported != null ? r.existingReviewCountReported : revList.length)) + '</div>');
+    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);margin-top:2px;">' + esc(String(r.existingReviewCountReported != null ? r.existingReviewCountReported : revList.length)) + '</div>');
     h.push('    </div>');
     h.push('    <div style="background:var(--rmd-fill);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;">');
     h.push('      <div class="rmd-muted" style="font-size:12px;font-weight:600;">Primary studies</div>');
-    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);">' + esc(String(pp.totalCount || 0)) + '</div>');
+    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);margin-top:2px;">' + esc(String(pp.totalCount || 0)) + '</div>');
     h.push('    </div>');
-    h.push('    <div style="background:var(--rmd-fill);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;">');
     var newLbl = pp.newCountScope === "ahead_of_print_cover_year" ? "Later issue date (ahead of print)" : "New since last review";
-    h.push('      <div class="rmd-muted" style="font-size:12px;font-weight:600;">' + esc(newLbl) + '</div>');
-    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);">' + esc(String(pp.newSinceLastReview || 0)) + '</div>');
+    h.push('    <div style="grid-column:1 / -1;background:var(--rmd-fill);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">');
+    h.push('      <div class="rmd-muted" style="font-size:12.5px;font-weight:600;">' + esc(newLbl) + '</div>');
+    h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);white-space:nowrap;">' + esc(String(pp.newSinceLastReview || 0)) + '</div>');
     h.push('    </div>');
     h.push('  </div>');
 

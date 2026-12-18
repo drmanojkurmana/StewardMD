@@ -143,6 +143,10 @@ test("Gap Finder Phase 1 client screen + Hub card syntax & wiring", () => {
   const prjSrc = fs.readFileSync(path.join(ROOT, "research-screen-projects.js"), "utf8");
   assert.match(prjSrc, /Check gap first/);
   assert.match(prjSrc, /data-rmd="check-gap"/);
+  assert.match(prjSrc, /white-space:nowrap;[^>]*>0 MaiK tokens/);
+
+  assert.match(gapSrc, /grid-column:1 \/ -1/);
+  assert.doesNotMatch(gapSrc, /&middot;\s*0 MaiK tokens used/);
 
   const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.match(idxHtml, /research-screen-gap\.js/);

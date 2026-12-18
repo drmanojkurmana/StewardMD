@@ -264,7 +264,8 @@
     h.push('  <div class="rmd-card" data-rmd="gap-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
     h.push('    <div style="min-width:0;flex:1 1 220px;">');
     h.push('      <h3 style="margin:0 0 4px;">Planning a systematic review?</h3>');
-    h.push('      <p class="rmd-muted" style="margin:0;">Check PubMed, Europe PMC, and PROSPERO before you start. <strong style="color:var(--rmd-acc);">0 MaiK tokens</strong>.</p>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Check PubMed, Europe PMC, and PROSPERO before you start.</p>');
+    h.push('      <span class="rmd-badge rmd-badge-pill" style="margin-top:8px;display:inline-flex;white-space:nowrap;">0 MaiK tokens</span>');
     h.push('    </div>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="check-gap">Check gap first</button>');
     h.push('  </div>');
