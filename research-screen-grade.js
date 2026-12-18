@@ -1082,8 +1082,17 @@
         '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="to-run">Go to Run</button></div>';
       var toR = container.querySelector('[data-rmd="to-run"]');
       if (toR) toR.onclick = function () { SMD.navigate("run", {}); };
+      if (typeof SMD.setStepBannerGateLock === "function") {
+        SMD.setStepBannerGateLock("grade", {
+          blocked: true,
+          text: "Run a meta-analysis before grading certainty",
+          ctaLabel: "Fix: Run meta-analysis",
+          targetTab: "run"
+        });
+      }
       return;
     }
+    if (typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("grade", { blocked: false });
     loadServerGrades(container, project, runs);
     if (st.view === "sof") {
       renderSof(container, project, runs);

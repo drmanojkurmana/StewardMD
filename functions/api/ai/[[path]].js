@@ -36,6 +36,7 @@
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
+import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -1405,7 +1406,44 @@ export async function onRequest(context) {
     if (seg === "admin/audit") return json({ audit: await getAudit(store) });
 
     if (seg === "admin/clientlog") {
-      if (request.method === "POST") { await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now()); }
+      if (request.method === "POST") {
+        let cb = {}; try { cb = (await request.json()) || {}; } catch (e) {}
+        if (cb.action === "alert-dryrun") {
+          const dryUrl = String(env.ALERT_WEBHOOK_URL || "").trim();
+          const probe = {
+            kind: "alert_dryrun",
+            level: "fatal",
+            rule: "owner_alert_dryrun",
+            fatalCount: 2,
+            message: String(cb.message || "StewardMD alert webhook dry-run verification").slice(0, 200),
+            url: "https://stewardmd.in/research?redacted=1",
+            ts: Date.now()
+          };
+          if (!dryUrl) {
+            await auditRecord(store, "clientlog", "alert-dryrun-missing-webhook", actorId, Date.now());
+            return json({
+              ok: true,
+              mode: "DRYRUN_MISSING_ALERT_WEBHOOK_URL",
+              delivered: false,
+              missingSecret: "ALERT_WEBHOOK_URL",
+              exactConsoleStep: "npx wrangler pages secret put ALERT_WEBHOOK_URL --project-name=stewardmd",
+              scrubbedPayload: probe
+            });
+          }
+          try {
+            const dr = await fetch(dryUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(probe)
+            });
+            await auditRecord(store, "clientlog", "alert-dryrun-sent:" + dr.status, actorId, Date.now());
+            return json({ ok: true, mode: "LIVE_ALERT_WEBHOOK", delivered: dr.ok, webhookStatus: dr.status, scrubbedPayload: probe });
+          } catch (err) {
+            return json({ ok: false, mode: "LIVE_ALERT_WEBHOOK", delivered: false, error: String(err && err.message || "fetch-failed"), scrubbedPayload: probe }, 502);
+          }
+        }
+        await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now());
+      }
       return json({ errors: await getClientErrors(store) });
     }
 
@@ -1932,6 +1970,10 @@ export async function onRequest(context) {
       // it to Gemini with the KB-primary system prompt. The whole KB never transits.
       const pkg = body.package || (body.grounding || body.reasoning ? body : null);
       if (pkg && (pkg.grounding || pkg.reasoning)) {
+        // Image questions (owner 2026-12-18): up to 3 images, always HIGH, on their own daily counter.
+        const _imgs = parseQuestionImages(body && body.images);
+        if (_imgs.error) return json({ error: "bad-images", message: _imgs.error }, 400);
+        let _imgInfo = null;
         /* STAGE INSTRUMENTATION (?diag=1 only; no content, no PHI, no behaviour change).
          * Retrieval happens ON DEVICE - the client posts an already-grounded package - so the server
          * stages are: quota gate -> cross-encoder re-rank (Workers AI) -> Connect context -> runtime
@@ -1976,6 +2018,29 @@ export async function onRequest(context) {
         // Effective MaiK config = owner runtime overrides (AI Control Center, KV) layered over env,
         // cached per isolate like the other config (T15; maikCfg).
         const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
+        if (_imgs.count) {
+          const _iOwner = await Promise.resolve(ownerOK(request, env)).catch(() => false);
+          const _iClaims = await verifiedClaimsFor(request, env).catch(() => null);
+          let _iKey = _tierDocKey;
+          if (!_iKey && _iClaims) {
+            const _iWho = await identify(request, env).catch(() => null);
+            const _iRaw = _iWho ? usageKeyFor(_iWho) : null;
+            _iKey = (_acStore && _iRaw) ? await poolKeyFor(_acStore, _iRaw) : _iRaw;
+          }
+          // 429 + message, like the other MaiK limits, so the app shows the reason in the chat.
+          if (!_iOwner && (!_iClaims || !_iKey)) return json({ error: "quota", reason: "image-sign-in", message: "Sign in to send images to MaiK." }, 429);
+          let _plan = "free";
+          try { _plan = effectiveTierFor(_iClaims ? await getEntitlement(env, _iClaims.sub) : null); } catch (e) { _plan = "free"; }
+          if (_plan === "free" && _iClaims && _iClaims.pro === true && (!_iClaims.proExp || +_iClaims.proExp > Date.now())) _plan = "pro";
+          const _iLimit = imageDailyLimit(env, _plan);
+          const _iUsed = await getImageUsage(_acStore, _iKey);
+          if (!_iOwner && _iUsed + _imgs.count > _iLimit) {
+            return json({ error: "quota", reason: "image-daily-limit", used: _iUsed, limit: _iLimit, plan: _plan, message: imageLimitMessage(env, _plan, _iLimit) }, 429);
+          }
+          _imgInfo = { key: _iKey, used: _iUsed, limit: _iLimit };
+          // Always HIGH, and never spends one of the daily HIGH answers (_didConsumeHigh skips image questions).
+          if (_tierRes) _tierRes = Object.assign({}, _tierRes, { requested: "high", actual: "high", model: tierModel(env, "high"), downgraded: false, reason: "images", note: null });
+        }
         const _effModel = (_tierRes && _tierRes.model) || null;
         // All three tiers can be Runware models now (owner 2026-12-10: HIGH = DeepSeek V4.1 Flash).
         const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium" || _tierRes.actual === "high"));
@@ -1997,6 +2062,7 @@ export async function onRequest(context) {
             highLimit: _tierRes.highLimit,
             highUsed: used,
             highRemaining: rem,
+            ...(_imgInfo ? { imagesUsed: _imgInfo.used + _imgs.count, imagesLimit: _imgInfo.limit, imagesRemaining: Math.max(0, _imgInfo.limit - _imgInfo.used - _imgs.count) } : {}),
           };
         };
         _at("cfg");
@@ -2033,7 +2099,7 @@ export async function onRequest(context) {
          * skips the READ but still writes, so the fresh answer replaces the one the doctor rejected. */
         const _tier = (body && body.tier) || 0;
         const _tierCacheable = (_tier === 0 || _tier === 1) && !(body && body.priorLead);
-        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg);
+        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg) && !_imgs.count;   // an image answer is never shared
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
@@ -2165,7 +2231,7 @@ export async function onRequest(context) {
         // Default stays OFF: absent the param and the env flag, behaviour is byte-identical, so a
         // regression here cannot reach a clinician who did not ask for it.
         // (liveStream is computed above, before the cache read.)
-        if (wantStream && liveStream) {
+        if (wantStream && liveStream && !_imgs.count) {   // image questions take the whole-answer path below
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
           const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
@@ -2241,7 +2307,7 @@ export async function onRequest(context) {
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
         const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
         const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined };
-        try { text = await gen([{ text: grounded }], nsCap, _nsGenOpts); }
+        try { text = await gen([{ text: grounded }].concat(_imgs.parts), nsCap, _nsGenOpts); }
         catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
          * is a cut answer that used to be served as if whole. One more attempt, on a different sample (which
@@ -2258,7 +2324,7 @@ export async function onRequest(context) {
               const _retryOpts = (_gm && _gm.fallbackReason && _gm.model)
                 ? Object.assign({}, _nsGenOpts, { model: _gm.model, preferRunware: false, firstTokenMs: undefined, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) })
                 : Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) });
-              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
+              const t2 = await gen([{ text: grounded }].concat(_imgs.parts), _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;
             } catch (e) { text = _first.text; _finish = _first.finish; }
@@ -2276,8 +2342,9 @@ export async function onRequest(context) {
         const _medFallback = (_tierRes && _tierRes.actual === "medium" && !isTutor && _gm && _gm.fallbackReason) ? _gm.fallbackReason : null;
         const _tok = tokens(nsSys.length + grounded.length, text);
         const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
-        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2);
+        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2 && !_imgs.count);
         if (_didConsumeHigh && _acStore && _tierDocKey) _later(recordHighUse(_acStore, _tierDocKey));
+        if (text && _imgInfo && _imgInfo.key) _later(recordImageUse(_acStore, _imgInfo.key, _imgs.count));
         _later(Promise.resolve(recordUsage(gate, { ..._tok, model: _usedModel, status: text ? "success" : "failed", noCount: _tier === 2 }))
           .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: _totalMs, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
         if (_tierRes && _tierRes.actual === "medium" && !isTutor && text) {

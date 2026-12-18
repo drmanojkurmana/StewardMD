@@ -13249,3 +13249,49 @@ a body-level full-screen layer smaller than the glass, in one shared file instea
   animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
   is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
 Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-17 - iPad Settings: other modules' pages open in the right pane, not rebuilt
+Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
+belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
+page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: line icons,
+soft tint for the open row instead of white on solid teal. Typeface stays the Apple system face (SF Pro), as in Apple's Settings.
+
+## 2026-12-17 - Tokós gets a Clinic tab for bedside use
+Owner: "Change UI Ux to make it both usefull for teaching learning and clinical purpose rather than just learning type
+now", then "Build it . Make it perfect. No failures. Use latest standard guidelines values only no hallucinations. Merge
+and Ota". Tokós keeps Learn and Test and gains a third tab, Clinic (emergency cards, doses, dating, quick references,
+grouped calculators). Every clinical value was checked against a current named guideline and cites it; anything that could
+not be confirmed from a readable current guideline was left out, not guessed (list in modules/Tokós.md). The shared
+engine gains `host.registerHome`. Kill switch `smd_tokos_clinic`. Engine and Tokós headings now say "Reference", not
+"Sources", per the owner's standing rule.
+
+## 2026-12-18 - DeepSeek V4.1 Flash 1214 for MaiK High and all of ResearchMD
+Owner: MaiK High moves from `deepseek:v4.1@flash-1017` to `deepseek:v4.1@flash-1214` (same price on Runware, $0.15 in / $0.60 out per 1M).
+Medium stays `deepseek:v4@flash`, Low stays Luna. ResearchMD used Gemini names that Runware ignored, so Luna answered it;
+now every ResearchMD tier asks for flash-1214 first (`researchTierModel` in functions/api/research/_credits.js, also used for quotes),
+with the old Gemini tier model as the fallback. `RESEARCH_T1/T2/T3_MODEL` still pins a Gemini model. One id: `RUNWARE_DEEPSEEK_MODEL` in functions/_runware.js.
+
+## 2026-12-18 - Images in Ask MaiK (MaiK Cloud)
+The composer's camera button now works for MaiK Cloud too: up to 3 photos or PDF first pages per question, shrunk to about 1600 px JPEG
+on the phone, sent once with the question and then cleared. An image question always answers at High on flash-1214 and does not spend a
+daily High answer. Images have their own daily counter per plan (functions/_maik_images.js, KV `aiu:img:<doctor>:<IST day>`):
+Free 5, Trainee 5, Co-Resident 8, Pro 10, Physician 15, Physician Pro 20, Ultimate 30 (`MAIK_IMAGE_LIMIT_<PLAN>` overrides).
+Sign-in required; owner not limited; image answers are never cached. Cost is metered at real token usage (about Rs 0.24 for 5 report
+photos), not the flat Rs 0.35 per image. One-time notice before the first upload asks the doctor to crop out names, faces and IDs.
+On-device image reading is unchanged.
+
+## 2026-12-18 - Tokós Clinic: antenatal visits, contraception by condition, preterm and arrest cards
+Owner: "Build the rest" of the Tokós plan, on the same standard (current guideline values only, cited as Reference, merge
+and OTA). Added the antenatal schedule with the visit due now, an every-visit checklist, contraception by condition, a
+maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
+still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
+patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.
+
+## 2026-12-18 - Tokós Clinic reuses the app's drug database, calculators, kits and pathways
+Owner asked for everything left in Tokós in one run, reusing the drug database, specialty kits and other backends the
+app already has instead of new data. Tokós now links to them and adds a pregnancy and breastfeeding drug finder on the
+existing drug database, more quick references (each value read in its current guideline), a by-problem list and a
+patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
+Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
+Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.

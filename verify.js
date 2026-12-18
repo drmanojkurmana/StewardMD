@@ -473,12 +473,12 @@
       }
       if (data.status === "rejected" && data.reason === "registration_already_claimed") {
         stopSteps();
-        setStatusMsg("error", "This registration number is already linked to another StewardMD account. If that's you, sign in with that account, or write to support@stewardmd.in.");
+        setStatusMsg("error", "This registration number is already linked to another StewardMD account. If that's you, sign in with that account, or write to Hello@MaiKnowledge.com.");
         showStatus();
         submitting = false; if (btn) { btn.disabled = false; btn.textContent = "Verify now"; } return;
       }
       stopSteps();
-      setStatusMsg("error", "We couldn't read that file. Try a clearer photo or a PDF of the full certificate, or write to support@stewardmd.in.");
+      setStatusMsg("error", "We couldn't read that file. Try a clearer photo or a PDF of the full certificate, or write to Hello@MaiKnowledge.com.");
       showStatus();
       submitting = false; if (btn) { btn.disabled = false; btn.textContent = "Verify now"; }
     } catch (e) {

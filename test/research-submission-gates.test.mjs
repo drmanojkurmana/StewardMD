@@ -1696,4 +1696,30 @@ test("v49 gates: checkFullDualHumanScreeningCompleteness blocks partial/automate
   assert.equal(snap.flaggedIds.length, 2, "includeAllRecordsForDualScreening must queue every record");
   assert.equal(snap.screeningProvenance.srProductLimitCappedRed, true);
   assert.equal(snap.screeningProvenance.srScreeningProductLimit.automationOnlyGreenClaimAllowed, false);
+
+  // v51 negative test: automated 370-style load test proof (isAutomatedLoadTestProof=true) must NEVER lift the SR RED cap
+  const loadTestSnap = scrWiz.initLocalWizard(fullDualScr, {
+    includeAllRecordsForDualScreening: true,
+    reviewerName: "Dr. Ananya Subramanian",
+    reviewer2Name: "Dr. Rohan Verma",
+    adjudicatorName: "Prof. Karthik Narayanan",
+    screeningMode: "dual_human_reviewer_with_third_adjudicator",
+    isAutomatedLoadTestProof: true,
+    isScriptedQaRun: true,
+    sessionId: "load_test_370_sess"
+  });
+  for (const row of fullDualScr) {
+    scrWiz.recordDualHumanScreeningDecision(row.record_id, row.consensus_stage, row.consensus_stage, {
+      reviewer1Timestamp: "2026-12-18T01:00:01Z",
+      reviewer2Timestamp: "2026-12-18T01:00:25Z"
+    });
+  }
+  const doneLoadSnap = scrWiz.getLocalWizardState();
+  assert.equal(doneLoadSnap.screeningProvenance.isAutomatedLoadTestProof, true);
+  assert.equal(doneLoadSnap.screeningProvenance.srProductLimitCappedRed, true);
+  assert.equal(doneLoadSnap.screeningProvenance.liftsSrRedCap, false);
+  assert.equal(doneLoadSnap.screeningProvenance.srScreeningProductLimit.genuineDualHumanCompletedCount, 0);
+  assert.equal(doneLoadSnap.screeningProvenance.srScreeningProductLimit.simulatedDualHumanCompletedCount, 2);
+  const loadTestGateIssues = gates.checkFullDualHumanScreeningCompleteness(doneLoadSnap.records, doneLoadSnap.screeningProvenance, { studyType: "sr", title: "BCG SR" });
+  assert.ok(loadTestGateIssues.some((i) => i.code === "automated_load_test_cannot_lift_sr_red_cap" && i.productLimitCappedRed === true && i.liftsSrRedCap === false && i.guidance));
 });

@@ -1102,10 +1102,11 @@
     if (st.filled) {
       counts = st.filled.counts || {};
       var totCnt = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt = (counts.partial || 0) + (counts.missing || 0);
+      var remReq = remainingRequiredCount();
+      var needCnt = remReq >= 0 ? remReq : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt = Math.max(0, totCnt - needCnt);
       var cntSummary = needCnt > 0
-        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
+        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + (needCnt === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt + " items filled.");
       h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">' + esc(cntSummary) + '</p>');
       h.push('<div class="rmd-checklist-layout">');
@@ -1137,7 +1138,10 @@
     var pre = container.querySelector("#rmdChecklistCsv");
     if (pre) pre.textContent = st.csv || "";
     bind(container);
-    if (st.filled) mountDocEditor(container);
+    if (st.filled) {
+      mountDocEditor(container);
+      updateApproveDom();
+    }
   }
 
   function isItemControl(el) {
@@ -1244,10 +1248,11 @@
     el = root.querySelector("[data-rmd-counts]");
     if (el) {
       var totCnt2 = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt2 = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt2 = (counts.partial || 0) + (counts.missing || 0);
+      var remReq2 = remainingRequiredCount();
+      var needCnt2 = remReq2 >= 0 ? remReq2 : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt2 = Math.max(0, totCnt2 - needCnt2);
       el.textContent = needCnt2 > 0
-        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
+        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + (needCnt2 === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt2 + " items filled.");
     }
   }
@@ -1305,6 +1310,27 @@
     var btn = root.querySelector("[data-rmd-approve]");
     var reason = root.querySelector("[data-rmd-approve-reason]");
     var rem, msg;
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var chkRem = remainingRequiredCount();
+      if (!st.approved && chkRem > 0) {
+        var needsIec = false;
+        var itemsAll = (st.filled && st.filled.items) || [];
+        for (var ci = 0; ci < itemsAll.length; ci++) {
+          var itC = itemsAll[ci];
+          if ((itC.status === "missing" || itC.status === "partial") && /ethic|iec|irb|consent/i.test(String(itC.title || "") + " " + String(itC.section || ""))) {
+            needsIec = true; break;
+          }
+        }
+        SMD.setStepBannerGateLock("checklist", {
+          blocked: true,
+          text: chkRem + " checklist " + (chkRem === 1 ? "item needs" : "items need") + " completion before submission",
+          ctaLabel: needsIec ? "Fix: Ethics approval" : "Fix: Complete manuscript",
+          targetTab: needsIec ? "iec" : "manuscript"
+        });
+      } else {
+        SMD.setStepBannerGateLock("checklist", { blocked: false });
+      }
+    }
     if (!btn || st.approved || st.approving) return;
     rem = remainingRequiredCount();
     msg = approveReasonText();

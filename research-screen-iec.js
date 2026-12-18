@@ -105,8 +105,8 @@
       "#researchMD .rmd-iec-savestatus { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 0; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
       "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; }",
-      "#researchMD .rmd-iec-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
+      "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }",
+      "#researchMD .rmd-iec-screen input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -140,8 +140,15 @@
       st.container.innerHTML = h.join("");
       return;
     }
+    var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+    if (proj && proj.tutorial && st.rec.status === "none" && String(st.rec.reference || "").trim() === "IEC/RMD/2026/041") {
+      st.rec.reference = "";
+    }
     h.push('<div class="rmd-card">');
     h.push('<h3>Ethics committee</h3>');
+    if (st.rec.status === "none" && String(st.rec.reference || "").trim()) {
+      h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1">Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>');
+    }
     if (st.mode === "report") {
       h.push('<div class="rmd-banner rmd-banner-info" role="note">Ask your ethics committee or HOD whether they need to review it; many institutions issue a permission or waiver letter. Patient consent is still needed.</div>');
     } else {

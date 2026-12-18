@@ -669,7 +669,7 @@
       return true;
     }
     installOpeners("workspaces", ["SMD_WS"], "Workspaces", {
-      asyncMethods: ["openInCase"],
+      asyncMethods: ["openInCase", "openSpecialty"],
       syncProps: {
         active: wsActive,
         registry: WS_REG,

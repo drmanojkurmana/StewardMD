@@ -21,7 +21,7 @@ import { RESEARCH_FRAMING, tierModel } from "./_gateway.js";
 import { scan, phiCategories } from "./_phi.js";
 import { TIER_CEILINGS, estimateTokens, checkAiCaps, HARD_STOP_MESSAGES } from "./_caps.js";
 import { quoteAiCall, aiActualMicroUsd, availableCredits, reserveCredits,
-  settleCredits, releaseCredits, microUsdToInr, microUsdToMt, usdInrRate } from "./_credits.js";
+  settleCredits, releaseCredits, microUsdToInr, microUsdToMt, usdInrRate, researchModelOpts } from "./_credits.js";
 import { TEMPLATES, templateById, extractionOf, rowFor } from "./_extraction.js";
 
 const WRITE_ROLES = ["owner", "editor", "analyst"];
@@ -160,7 +160,7 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
   const meta = {};
   let text;
   try {
-    const callOpts = { model, system: finalSystem, temperature, meta };
+    const callOpts = Object.assign(researchModelOpts(env, tier), { system: finalSystem, temperature, meta });
     if (opts && opts.json === true) callOpts.json = true;
     if (opts && Number.isFinite(opts.deadlineMs) && opts.deadlineMs > 0) callOpts.deadlineMs = opts.deadlineMs;
     text = await callGemini(env, [{ text: prompt }], maxOut, callOpts);

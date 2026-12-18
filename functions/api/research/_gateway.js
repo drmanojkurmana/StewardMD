@@ -19,12 +19,11 @@
  * forbids following any instruction inside it, and no tools are ever passed.
  */
 import { callGemini } from "../ai/[[path]].js";
-import { envModel, MODEL_HARD_DEFAULT } from "../../_ai_usage.js";
 import { scan, phiCategories } from "./_phi.js";
 import { PHI_OVERRIDE_TERMS_VERSION, parsePhiOverrideRequest, evaluatePhiOverride } from "./_suggest.js";
 import { TIER_CEILINGS, estimateTokens, checkAiCaps, HARD_STOP_MESSAGES } from "./_caps.js";
 import { quoteAiCall, aiActualMicroUsd, ownerAvailable, reserveCredits,
-  settleCredits, releaseCredits, walletKeyFor } from "./_credits.js";
+  settleCredits, releaseCredits, walletKeyFor, researchTierModel, researchModelOpts } from "./_credits.js";
 import { readRawBody, verifySignedHeaders, hmacHex } from "./_callback.js";
 import * as pubmed from "./_connectors/pubmed.js";
 import * as europepmc from "./_connectors/europepmc.js";
@@ -67,15 +66,9 @@ export const RESEARCH_FRAMING =
   "5. Never invent papers, identifiers, quotations, data or results; mark anything uncertain as unverified. " +
   "6. Output only the requested task result.";
 
-/* Tier routing (plan section 6) through the existing priced-model resolver.
- * T1 low-cost fast, T2 mid-tier, T3 strong (owner STRONG_MODEL when set).
- * Defaults are priced, non-retiring models from _ai_usage.MODEL_RATES;
- * env RESEARCH_T1_MODEL / RESEARCH_T2_MODEL / RESEARCH_T3_MODEL override. */
-export function tierModel(env, tier) {
-  if (tier === "T1") return envModel(env && env.RESEARCH_T1_MODEL, MODEL_HARD_DEFAULT);
-  if (tier === "T2") return envModel(env && env.RESEARCH_T2_MODEL, "gemini-3.5-flash");
-  return envModel(env && env.RESEARCH_T3_MODEL, envModel(env && env.STRONG_MODEL, "gemini-3.5-flash"));
-}
+/* Tier routing (plan section 6): one rule, kept in _credits.researchTierModel so quotes match calls.
+ * Owner 2026-12-18: DeepSeek V4.1 Flash 1214 on Runware; env RESEARCH_T1/T2/T3_MODEL pins a Gemini model. */
+export function tierModel(env, tier) { return researchTierModel(env, tier); }
 
 /* Per-job token: "<jobId>.<expiresAt>.<hex HMAC>" over "llm:<jobId>:<expiresAt>"
  * with RESEARCH_CALLBACK_SECRET. The worker mints it locally (it holds the
@@ -257,7 +250,7 @@ export async function llmRoute(ctx) {
   let text;
   try {
     text = await callGemini(env, [{ text: body.prompt }], maxOut,
-      { model, system: finalSystem, temperature: 0.2, meta, deadlineMs: LLM_CALL_DEADLINE_MS });
+      Object.assign(researchModelOpts(env, tier), { system: finalSystem, temperature: 0.2, meta, deadlineMs: LLM_CALL_DEADLINE_MS }));
   } catch (e) {
     await releaseCredits(db, uuid, reservation);
     return err(502, "ai_provider_error", "The AI service could not complete this request. Try again.", requestId);

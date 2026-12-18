@@ -228,6 +228,7 @@ body.sp-lock { overflow: hidden; }
 .sp-root .ln-tabs { display: flex; width: 100%; margin: 4px 0 20px; }
 .sp-root .ln-tabs button { flex: 1 1 0; }
 .sp-root .ln-tabs .smd-ico { width: 18px; height: 18px; }
+.sp-root .ln-tabs3 button { padding: 0 8px; gap: 4px; }
 .sp-root .ln-first .sp-col { padding-top: 8px; }
 .sp-root .ln-h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 4px; text-wrap: balance; }
 .sp-root .ln-sub { margin: 0 0 20px; font-size: 16px; color: var(--sp-mut); }

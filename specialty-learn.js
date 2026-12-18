@@ -182,9 +182,12 @@
       I.paint(html, focusSel);
     }
     function tabs(active) {
-      return '<div class="sp-seg ln-tabs" role="group" aria-label="' + s("mode") + '">' + ["learn", "test"].map(function (x) {
+      var extra = I.homes ? I.homes() : [];
+      return '<div class="sp-seg ln-tabs' + (extra.length ? " ln-tabs" + (2 + extra.length) : "") + '" role="group" aria-label="' + s("mode") + '">' + ["learn", "test"].map(function (x) {
         return '<button type="button" data-act="tab" data-t="' + x + '" aria-pressed="' + (x === active) + '">' + ico(x === "learn" ? "book" : "target") + s(x) + "</button>";
-      }).join("") + "</div>";
+      }).concat(extra.map(function (h) {
+        return '<button type="button" data-act="tab" data-t="' + esc(h.id) + '" aria-pressed="' + (h.id === active) + '">' + ico(h.icon || "list") + esc(I.t(h.title)) + "</button>";
+      })).join("") + "</div>";
     }
     function badge(id) { var x = I.trial(id); return x === "open" ? "" : '<span class="sp-pro' + (x === "used" ? " used" : "") + '">' + ico("lock") + s(x === "trial" ? "trial1" : "trialUsed") + "</span>"; }
 
@@ -204,6 +207,9 @@
         '<ul class="ln-choices">' +
         '<li><button type="button" class="ln-choice" data-act="pick" data-t="learn"><span class="sp-lead" aria-hidden="true">' + lthumb + '</span><span class="ln-choice-b"><b>' + s("learn") + "</b><span>" + s("learnLine") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>" +
         '<li><button type="button" class="ln-choice" data-act="pick" data-t="test"><span class="sp-lead" aria-hidden="true">' + I.tile("target") + '</span><span class="ln-choice-b"><b>' + s("test") + "</b><span>" + s("testLine") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>" +
+        (I.homes ? I.homes() : []).map(function (h) {
+          return '<li><button type="button" class="ln-choice" data-act="pick" data-t="' + esc(h.id) + '"><span class="sp-lead" aria-hidden="true">' + I.tile(h.icon || "list") + '</span><span class="ln-choice-b"><b>' + esc(I.t(h.title)) + "</b><span>" + (h.line ? esc(I.t(h.line)) : "") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>";
+        }).join("") +
         "</ul>" +
         '<p class="sp-small ln-later">' + s("switchLater") + "</p></div></div>", ".ln-choice");
     }

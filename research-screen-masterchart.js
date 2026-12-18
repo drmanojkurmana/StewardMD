@@ -84,7 +84,7 @@
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
-      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false, isDiagnostic: false,
+      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false, isDiagnostic: false, isTutorial: false,
       figCustom: defaultFigCustom(),
       form: {
         group: "", outcomes: [], variables: [], outcome: "", predictors: [], robustHc3: false, a: "", b: "",
@@ -146,6 +146,12 @@
     mc.isStudy = mc.journey.indexOf("plan") >= 0;
     mc.isCohort = /cohort|survival|time to event/.test(t);
     mc.isDiagnostic = /diagnostic/.test(t) && !/review|synthesis/.test(t);
+    mc.isTutorial = !!(proj && proj.tutorial);
+  }
+
+  function isPatientUploadLocked() {
+    if (!mc || !mc.isStudy || mc.isTutorial) return false;
+    return mc.iecStatus !== "approved" && mc.iecStatus !== "waiver";
   }
 
   function currentStudyDesign() {
@@ -2437,6 +2443,11 @@
     };
     mc.stage = "results";
     draw();
+    if (opts && opts.sendToManuscript && mc.sample && !mc.isTutorial) {
+      mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+      draw();
+      return;
+    }
     if (opts && opts.sendToManuscript && combined && SMD.appendManuscriptResults) {
       SMD.appendManuscriptResults(mc.pid, combined).then(function () {
         if (opts.openManuscript && SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
@@ -3045,6 +3056,11 @@
 
   function useInManuscript() {
     if (!mc.results) return;
+    if (mc.sample && !mc.isTutorial) {
+      mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+      draw();
+      return;
+    }
     saveAggregateAnalysis(mc.results);
     if (!SMD.appendManuscriptResults) {
       mc.error = "The manuscript screen is not available.";
@@ -3183,7 +3199,13 @@
     if (mc.isRct && mc.ctri === false) {
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
-    if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
+    if (isPatientUploadLocked()) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><strong>Prepare-only mode:</strong> Patient data upload is locked until ethics committee approval or a waiver is recorded. You can still plan your study or try the sample sheet for practice.';
+      if (SMD.navigate) {
+        h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+      }
+      h += '</div>';
+    } else if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
       h += '<div class="rmd-banner rmd-banner-info" role="status"><span>The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</span>';
       if (SMD.navigate) {
         h += '<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
@@ -3233,8 +3255,12 @@
     var h = headHtml("Analyse my master chart", "Upload the Excel sheet with one row per patient. We pick the right tests and write Table 1 and the results.");
     h += '<div class="rmd-card rmd-mc-upload">';
     var sfOn = statFileEnabled();
-    h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
-    h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
+    if (isPatientUploadLocked()) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="upload-locked">Patient data upload locked until ethics approval</button>';
+    } else {
+      h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
+      h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
+    }
     var sampleLabel = mc.isCaseControl ? "Try a sample case-control sheet" : (mc.isCohort ? "Try a sample cohort sheet" : "Try with a sample thesis");
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
     if (loadLocal(mc.pid)) {
@@ -4683,10 +4709,17 @@
       h += mcFigureCustomiseHtml();
       h += '</div>';
     }
+    if (mc.sample && !mc.isTutorial) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-sample-lock="1"><strong>Practice sample results only:</strong> These numbers come from the sample sheet and cannot be added to a real manuscript or exported as clinical data.</div>';
+    }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
     if (r.kind === "table1") h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-docx">Download Table 1 (DOCX)</button>';
-    h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="use-manuscript">Use in my manuscript</button>';
+    if (mc.sample && !mc.isTutorial) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="use-manuscript-locked">Use in manuscript (locked for sample data)</button>';
+    } else {
+      h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="use-manuscript">Use in my manuscript</button>';
+    }
     if (mc.isDiagnostic) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-strobe">STARD flow</button>';
     if (mc.isRct) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-consort">CONSORT flow</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="open-manuscript">Open manuscript</button>';
@@ -4715,12 +4748,20 @@
     else if (mc.stage === "results") body = drawResults();
     view.innerHTML = '<div class="rmd-mc-screen">' + body + '</div>';
     bindControls();
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      SMD.setStepBannerGateLock("masterchart", isPatientUploadLocked() ? { blocked: true, iecMissing: true } : { blocked: false });
+    }
   }
 
   function bindControls() {
     var file = view.querySelector("#rmdMcFile");
     if (file) {
       file.onchange = function () {
+        if (isPatientUploadLocked()) {
+          mc.error = "Patient data upload is locked until ethics committee approval or a waiver is recorded.";
+          draw();
+          return;
+        }
         if (file.files && file.files[0]) handleFile(file.files[0]);
       };
     }
@@ -4981,6 +5022,7 @@
       mc = freshState(pid);
       updateFlags();
       draw();
+      loadBanners(pid); // freshState drops the ethics status; without this an approved study stays locked
     } else if (act === "save-phone") {
       saveLocal();
     } else if (act === "to-question" || act === "ask-another") {
@@ -5013,6 +5055,11 @@
     } else if (act === "run-auto-battery") {
       runAutoBattery({ sendToManuscript: false, openManuscript: false });
     } else if (act === "battery-to-manuscript") {
+      if (mc.sample && !mc.isTutorial) {
+        mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+        draw();
+        return;
+      }
       if (mc.results && mc.results.kind === "battery" && mc.results.combinedText && SMD.appendManuscriptResults) {
         SMD.appendManuscriptResults(mc.pid, mc.results.combinedText).then(function () {
           if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });

@@ -1332,7 +1332,7 @@
     var adv = (kit.advice || []).length ? '<section class="kit-card"><h3>' + ms("record_voice_over") + "Patient advice</h3>" + kit.advice.map(function (a) {
       return '<div class="kit-adv"><b>' + esc(a.title) + "</b><p>" + esc(a.text) + "</p>" + addBtn("adv:" + a.id, host, host.kind === "opd" ? "Add to " + targetName(host, a.target) : "Copy") + "</div>";
     }).join("") + "</section>" : "";
-    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Sources</h3><ol>" + (kit.sources || []).map(function (s) {
+    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Reference</h3><ol>" + (kit.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a><span>" + esc(s.org) + " · " + esc(s.year) + "</span></li>";
     }).join("") + '</ol><p class="kit-muted">Decision support only. The kit adds text for you to check and edit; it never saves, signs or orders anything.</p>' +
       '<p class="kit-duty">' + esc(DUTY_LINE) + "</p></section>";

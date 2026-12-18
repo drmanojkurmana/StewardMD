@@ -163,7 +163,7 @@
 
   /* ================= shared UI helpers ================= */
   var STR = {
-    rule: T("Rule", "नियम"), sources: T("Sources", "स्रोत"), learnOnly: T("For learning, not for clinical decisions.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं।"),
+    rule: T("Rule", "नियम"), sources: T("Reference", "संदर्भ"), learnOnly: T("For learning, not for clinical decisions.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं।"),
     drafted: T("Rule-based, pending specialist review.", "नियम-आधारित, विशेषज्ञ समीक्षा बाकी।"),
     result: T("Result", "नतीजा"), example: T("Worked example {n}", "हल किया उदाहरण {n}"), examples: T("Worked examples from the source", "स्रोत से हल किए उदाहरण"),
     fill: T("Fill in the inputs", "इनपुट भरें"), check: T("Check {x}", "{x} जाँचें"), backTools: T("Back to calculators", "कैलकुलेटर पर वापस"),

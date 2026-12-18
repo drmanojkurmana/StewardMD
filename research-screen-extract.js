@@ -1347,6 +1347,18 @@
     }
     h.push('</div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (st.loaded && !st.studies.length && !st.loading) {
+        SMD.setStepBannerGateLock("extract", {
+          blocked: true,
+          text: "Include full-text studies in Screening before extraction",
+          ctaLabel: "Fix: Screening",
+          targetTab: "screening"
+        });
+      } else {
+        SMD.setStepBannerGateLock("extract", { blocked: false });
+      }
+    }
     if (st.artifactId && SMD.pricing && SMD.pricing.ensureLoaded) SMD.pricing.ensureLoaded();
     bind(container, canEdit);
     if (st.pdfJobStatus === "queued" || st.pdfJobStatus === "running") {

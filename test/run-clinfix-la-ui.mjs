@@ -96,8 +96,8 @@ try {
   ok(await until(`return !!(window.SMD_LA_DOSES && window.SMD_KITS && window.NARKE && window.MEDCALC && window.SMD_KBPROTO);`, 25000),
     "app boots with SMD_LA_DOSES, SMD_KITS, NARKE, MEDCALC, SMD_KBPROTO");
   await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k);if(e)e.remove();}); return 1;`);
-  ok(await ev(`return window.SMD_LA_DOSES.table.review.status === "pending_owner_review" && window.NARKE_LOADER.V === "nrk20";`),
-    "shared table marked pending_owner_review and Narkē loader at nrk20");
+  ok(await ev(`return window.SMD_LA_DOSES.table.review.status === "pending_owner_review" && window.NARKE_LOADER.V === "nrk22";`),
+    "shared table marked pending_owner_review and Narkē loader at nrk22");
 
   // 1. Specialty Kits la-dose in standalone kit sheet DOM for all 9 agents x {50, 70, 90} kg
   await ev(`SMD_KITS.open(); return 1;`);

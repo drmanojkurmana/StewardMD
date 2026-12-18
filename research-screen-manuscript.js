@@ -492,7 +492,11 @@
     moreMenuOpen: false,
     draftOption: null,
     draftWarnings: [],
-    poQuoteOptionKey: ""
+    poQuoteOptionKey: "",
+    iecStatus: null,
+    iecRef: "",
+    mcEntry: null,
+    prereqsChecked: false
   };
 
   function draftOptionsApi() {
@@ -1191,6 +1195,13 @@
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      st.exportNotice = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     var opt = getActiveDraftOption();
     var optKey = draftOptionKey(opt);
     st.poConfirm = { quote: st.poQuoteMicroUsd };
@@ -1485,9 +1496,69 @@
     });
   }
 
+  function manuscriptStudyDataBlock(proj) {
+    var out = { blocked: false, reasons: [], iecMissing: false, iecMismatch: false, sampleDataOnly: false, noRealDataset: false, watermark: "" };
+    var pObj = proj || (SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null);
+    if (!pObj) return out;
+    if (pObj.tutorial || pObj.isTutorial || pObj.isDemo || isDemoProject(pObj)) return out;
+    var localPid = (pObj && pObj.id) || st.projectId || "";
+    var apiPid = (pObj && pObj.serverId) || localPid;
+    var localMc = readLocalMasterChartEntry(localPid, apiPid);
+    var mcObj = st.mcEntry || localMc || null;
+    if (mcObj && mcObj.sample === true) {
+      out.sampleDataOnly = true;
+      out.blocked = true;
+      out.reasons.push("Only the practice sample master chart is loaded. Sample numbers cannot be used to draft, approve, or export a real manuscript.");
+      out.watermark = "PRACTICE SAMPLE DATA - NOT FOR SUBMISSION";
+    }
+    if (!st.prereqsChecked) return out;
+    var journey = [];
+    try { journey = (SMD.journeyFor && pObj) ? (SMD.journeyFor(pObj) || []) : []; } catch (e) { journey = []; }
+    var isSingleCase = isCaseProject(pObj) && !isCaseSeriesProject(pObj);
+    var needsIec = journey.indexOf("plan") >= 0 || (journey.indexOf("iec") >= 0 && !isSingleCase);
+    var needsMc = journey.indexOf("masterchart") >= 0;
+    if (needsIec) {
+      var iecSt = String(st.iecStatus || "none").toLowerCase();
+      var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
+      var manObjIec = st.manuscript || null;
+      var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
+      if (iecSt !== "approved" && iecSt !== "waiver" && !manHasIec) {
+        out.iecMissing = true;
+        out.iecMismatch = (iecSt === "none" && iecRef.length > 0);
+        out.blocked = true;
+        if (out.iecMismatch) {
+          out.reasons.push("Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted before drafting or exporting.");
+        } else {
+          out.reasons.push("Ethics committee approval or waiver is not recorded yet. Prepare-only mode locks manuscript generation, final approval, and export.");
+        }
+      }
+    }
+    if (needsMc && !out.sampleDataOnly) {
+      var curMan = st.manuscript || null;
+      var hasServerDataset = !!(curMan && (curMan.datasetHash || curMan.datasetStats));
+      var hasLocalRealRows = !!(mcObj && !mcObj.sample && Array.isArray(mcObj.rows) && mcObj.rows.length > 0);
+      if (!hasServerDataset && !hasLocalRealRows) {
+        out.noRealDataset = true;
+        out.blocked = true;
+        out.reasons.push("No real patient master chart has been uploaded yet. Upload your de-identified dataset after ethics approval to unlock drafting, approval, and export.");
+      }
+    }
+    if (out.blocked && !out.watermark) {
+      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION (NO ETHICS / NO REAL DATA)";
+    }
+    return out;
+  }
+
   function startPoDraft(container) {
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
     var target = container || lastContainer;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.poStatus = "failed";
+      st.poError = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      if (target) render(target);
+      return;
+    }
     if (!SMD.api || typeof SMD.api.request !== "function") {
       st.poStatus = "failed";
       st.poError = "API not available";
@@ -1643,6 +1714,10 @@
       st.draftOption = null;
       st.draftWarnings = [];
       st.poQuoteOptionKey = "";
+      st.iecStatus = null;
+      st.iecRef = "";
+      st.mcEntry = null;
+      st.prereqsChecked = false;
     }
     st.projectId = newPid;
     if (params && params.sectionId) {
@@ -1674,7 +1749,9 @@
        * earlier session can still resolve its {{run:...}} tokens after reload. */
       var pRuns = SMD.api ? SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; }) : Promise.resolve(null);
       var pStudies = SMD.api ? SMD.api.request("GET", base + "/studies?limit=100").catch(function () { return null; }) : Promise.resolve(null);
-      return Promise.all([pMan, pVers, pRuns, pStudies]);
+      var pIec = readStoreRec(activeProjectId(), mpid, "iec", "iec");
+      var pMc = readStoreRec(activeProjectId(), mpid, "masterchart", "chart");
+      return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc]);
     }).then(function (res) {
       if (!res || mySeq !== seq) return;
       st.loading = false;
@@ -1682,6 +1759,12 @@
       var versRes = res && res[1];
       var runsRes = res && res[2];
       var studiesRes = res && res[3];
+      var iecRes = res && res[4];
+      var mcRes = res && res[5];
+      st.iecStatus = String((iecRes && iecRes.status) || "none").toLowerCase();
+      st.iecRef = String((iecRes && iecRes.reference) || "").replace(/^\s+|\s+$/g, "");
+      st.mcEntry = mcRes || readLocalMasterChartEntry(activeProjectId(), mpid) || null;
+      st.prereqsChecked = true;
       st.serverRuns[st.projectId] = (runsRes && runsRes.runs) || [];
       st.serverStudies[st.projectId] = (studiesRes && studiesRes.studies) || [];
       if (manRes && manRes.manuscript) {
@@ -2491,6 +2574,13 @@
   function openCaseReportDraftModal(container) {
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      st.exportNotice = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     var pid = (proj && proj.id) || activeProjectId();
     var apiPid = (proj && (proj.serverId || proj.id)) || pid;
     var isSeries = isCaseSeriesProject(proj);
@@ -3053,6 +3143,7 @@
 
   function renderDraftCard(man, proj, isCaseReport, hasDraft) {
     var srForPo = isSrProjectForPo(proj);
+    var gateBlock = manuscriptStudyDataBlock(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
     var caseStillEmpty = isCaseReport && !hasSectionText(man, "casePresentation") && !hasSectionText(man, "abstract");
@@ -3062,6 +3153,15 @@
     var draftOpt = getActiveDraftOption();
     var h = [];
     if (!showFullCard) {
+      if (gateBlock.blocked) {
+        h.push('<div class="rmd-man-redraft-bar" data-rmd-man-draft-blocked="1">');
+        h.push('  <span class="rmd-man-redraft-note">Prepare-only mode: drafting and redrafting are locked until ethics approval and real patient data are recorded.</span>');
+        h.push('  <div class="rmd-man-redraft-actions">');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" disabled aria-disabled="true" data-rmd="manuscript-draft-locked">Redraft (Locked)</button>');
+        h.push('  </div>');
+        h.push('</div>');
+        return h.join("\n");
+      }
       h.push('<div class="rmd-man-redraft-bar">');
       h.push('  <span class="rmd-man-redraft-note">Draft ready. Check every section before marking as final.</span>');
       h.push('  <div class="rmd-man-redraft-actions">');
@@ -3096,7 +3196,18 @@
       }));
     }
     h.push('  <div class="rmd-man-draft-options">');
-    if (!isCaseReport) {
+    if (gateBlock.blocked) {
+      h.push('    <div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-draft-blocked="1"><strong>Drafting locked:</strong> ' + esc(gateBlock.reasons[0] || "Complete ethics approval and real patient data first.") + '</div>');
+      h.push('    <div class="rmd-ai-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">');
+      if (gateBlock.iecMissing) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-open-iec">Record ethics approval</button>');
+      }
+      if (gateBlock.sampleDataOnly || gateBlock.noRealDataset) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-open-mc">Open Master chart</button>');
+      }
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" disabled aria-disabled="true" data-rmd="manuscript-draft-locked">' + (isCaseReport ? "Ask MaiK to draft it (Locked)" : "Quick draft (Ask MaiK) - Locked") + '</button>');
+      h.push('    </div>');
+    } else if (!isCaseReport) {
       var showPoCard = isPoEnabled() && srForPo;
       if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
@@ -3323,6 +3434,10 @@
     var localPid = activeProjectId();
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      return Promise.reject({ message: gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded." });
+    }
     var man = st.manuscript || localManuscript(st.projectId);
     var savedResults = "";
     var secs = (man && man.sections) || [];
@@ -5115,6 +5230,12 @@
 
   function approveManuscript(container) {
     if (!st.manuscript || st.manuscript.status === "locked") return;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.saveNotice = gateBlock.reasons[0] || "Approval is locked until ethics approval and real patient data are recorded.";
+      render(container);
+      return;
+    }
     var pid = encodeURIComponent(apiProjectId());
     var payload = { version: st.manuscript.version, decision: "approved" };
 
@@ -5152,6 +5273,12 @@
 
   function lockManuscript(container) {
     if (!st.manuscript || st.manuscript.status === "locked") return;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.saveNotice = gateBlock.reasons[0] || "Locking is disabled until ethics approval and real patient data are recorded.";
+      render(container);
+      return;
+    }
     var pid = encodeURIComponent(apiProjectId());
     var payload = { version: st.manuscript.version };
 
@@ -7801,7 +7928,13 @@
   }
 
   function evaluateSubmissionReadiness(man, proj, submissionMode) {
+    var pObjGate = proj || (SMD.store && typeof SMD.store.getProject === "function" ? SMD.store.getProject(st.projectId) : (SMD.store && typeof SMD.store.getActiveProject === "function" ? SMD.store.getActiveProject() : null)) || {};
+    var prereqBlock = manuscriptStudyDataBlock(pObjGate);
     if (!SMD.gates || typeof SMD.gates.evaluateManuscript !== "function") {
+      if (prereqBlock.blocked) {
+        var bIssues = prereqBlock.reasons.map(function (r) { return { severity: "P0", code: "study_prereq_blocked", message: r }; });
+        return { ok: false, light: "RED", red: bIssues, amber: [], green: [], issues: bIssues, isDemo: false };
+      }
       return { ok: true, light: "GREEN", red: [], amber: [], green: [], issues: [], isDemo: false };
     }
     var mObj = man || defaultManuscript(st.projectId);
@@ -7972,6 +8105,15 @@
         res.ok = false;
         res.light = "RED";
       }
+    }
+    if (prereqBlock.blocked) {
+      for (var pbi = 0; pbi < prereqBlock.reasons.length; pbi++) {
+        var pIssue = { severity: "P0", code: prereqBlock.sampleDataOnly ? "sample_data_not_submittable" : "study_ethics_or_data_missing", message: prereqBlock.reasons[pbi] };
+        res.red = (res.red || []).concat([pIssue]);
+        res.issues = (res.issues || []).concat([pIssue]);
+      }
+      res.ok = false;
+      res.light = "RED";
     }
     if (!isDemo && mObj.guidelineUploadMeta && mObj.guidelineUploadMeta.issues && mObj.guidelineUploadMeta.issues.length) {
       res.red = (res.red || []).concat(mObj.guidelineUploadMeta.issues);
@@ -8154,6 +8296,12 @@
         return kp;
       });
     }
+    var gateBlockW = manuscriptStudyDataBlock(activeProj || null);
+    var resolvedWatermark = (extras && extras.watermark)
+      ? extras.watermark
+      : (gateBlockW.blocked
+        ? gateBlockW.watermark
+        : ((activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)) && !isSubMode) ? "DEMONSTRATION - NOT FOR SUBMISSION" : ""));
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
@@ -8164,7 +8312,7 @@
       figures: extras.figures || [],
       references: refsOut,
       submissionMode: isSubMode,
-      watermark: (extras && extras.watermark) ? extras.watermark : ((activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)) && !isSubMode) ? "DEMONSTRATION - NOT FOR SUBMISSION" : "")
+      watermark: resolvedWatermark
     });
   }
 
@@ -8173,6 +8321,13 @@
 
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
+    var dataEthicsBlock = manuscriptStudyDataBlock(proj);
+    if (dataEthicsBlock.blocked) {
+      st.exportNotice = dataEthicsBlock.reasons[0] || "Export is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     if (proj && !proj.serverId) {
       st.exportNotice = "This project is saved on this phone only. Save it to your account to download the file.";
       st.exportNoticeKind = "warn";
@@ -9401,6 +9556,7 @@
     var hasDraft = hasAnyDraftText(man);
     var draftedList = draftedSectionsForApproval(man);
     var allApproved = allSectionsApproved(man);
+    var manGateBlock = manuscriptStudyDataBlock(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
 
@@ -9432,23 +9588,23 @@
     /* Stage-matched action buttons */
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
-      h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export">Download Word file</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Download Word (Locked)' : 'Download Word file') + '</button>');
       var isDemoProjBtn = !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo || isDemoProject(proj)));
       var btnReadinessEval = evaluateSubmissionReadiness(man, proj, true);
-      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download Draft PDF</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Draft PDF (Locked)' : 'Download Draft PDF') + '</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-submission-pdf"' +
-        (isDemoProjBtn ? ' disabled title="Demo project - start a real project with your own data and ethics approval to export a clean Submission PDF."' : '') +
-        '>' + (isDemoProjBtn ? 'Submission PDF (Demo Locked)' : 'Submission PDF') + '</button>');
+        ((isDemoProjBtn || manGateBlock.blocked) ? ' disabled title="Locked until ethics approval and real patient data are recorded."' : '') +
+        '>' + (isDemoProjBtn ? 'Submission PDF (Demo Locked)' : (manGateBlock.blocked ? 'Submission PDF (Locked)' : 'Submission PDF')) + '</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-package"' +
-        ((isDemoProjBtn || !btnReadinessEval.ok) ? ' disabled title="Complete Readiness intake (GREEN) to unlock clean unbranded Submission Package."' : '') +
+        ((isDemoProjBtn || manGateBlock.blocked || !btnReadinessEval.ok) ? ' disabled title="Complete Readiness intake (GREEN) to unlock clean unbranded Submission Package."' : '') +
         '>Export Submission Package</button>');
       if (isPrimaryStudyType(proj)) {
         h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-thesis-setup">College &amp; thesis cover</button>');
       }
       if (allApproved && !isApproved) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-approve">Mark as final</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-approve"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Mark as final (Locked)' : 'Mark as final') + '</button>');
       } else if (isApproved && !isLocked) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-lock">Lock this version</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-lock"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Lock this version</button>');
       }
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="to-format-check">Journal format check</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-mode-editor">Editor</button>');
@@ -9501,11 +9657,30 @@
       h.push('  <button type="button" role="tab" aria-selected="' + (st.phoneTab === "approve" ? "true" : "false") + '" class="rmd-man-phone-btn' + (st.phoneTab === "approve" ? " rmd-seg-active" : "") + '" data-rmd-phone-tab="approve">Approve</button>');
       h.push('</div>');
       h.push('<div class="rmd-phone-notice">');
-      h.push('  Tap a section to read, edit, or approve.');
+      h.push('  ' + (manGateBlock.blocked ? 'Prepare-only mode: tap a section to outline or read. Drafting, approval, and export are locked.' : 'Tap a section to read, edit, or approve.'));
       h.push('</div>');
       if (st.phoneTab === "sections" && st.exportNotice) {
         h.push('<div style="padding:0 12px;">' + exportNoticeBannerHtml() + '</div>');
       }
+    }
+
+    if (manGateBlock.blocked) {
+      h.push('<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-prereq-gate="1" style="margin:10px 16px;">');
+      h.push('  <strong>Prepare-only mode (' + esc(manGateBlock.watermark) + '):</strong> Manuscript generation, final clinician approval, and submission export are locked.');
+      h.push('  <ul style="margin:6px 0 8px 18px;padding:0;">');
+      for (var mbi = 0; mbi < manGateBlock.reasons.length; mbi++) {
+        h.push('    <li>' + esc(manGateBlock.reasons[mbi]) + '</li>');
+      }
+      h.push('  </ul>');
+      h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;">');
+      if (manGateBlock.iecMissing) {
+        h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-open-iec">Record ethics approval</button>');
+      }
+      if (manGateBlock.sampleDataOnly || manGateBlock.noRealDataset) {
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-open-mc">Open Master chart</button>');
+      }
+      h.push('  </div>');
+      h.push('</div>');
     }
 
     /* Unified Draft your paper card (collapses to Redraft once draft exists) */
@@ -9728,7 +9903,7 @@
       h.push('<div class="rmd-approve-list">');
       h.push('  <div class="rmd-approve-card">');
       h.push('    <h4 class="rmd-approve-card-title">Approve sections (' + appCount + ' of ' + draftedList.length + ')</h4>');
-      h.push('    <p class="rmd-approve-card-preview">' + (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.') + '</p>');
+      h.push('    <p class="rmd-approve-card-preview">' + (manGateBlock.blocked ? 'Prepare-only mode: section and final approval stay locked until ethics approval and real patient data are recorded.' : (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.')) + '</p>');
       h.push('  </div>');
       for (var di = 0; di < draftedList.length; di++) {
         var dSec = draftedList[di];
@@ -9748,7 +9923,7 @@
         h.push('    <div class="rmd-approve-card-actions">');
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-read-sec="' + esc(dSec.id) + '">Read section</button>');
         if (!isLocked) {
-          h.push('      <button type="button" class="rmd-btn ' + (dApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(dSec.id) + '">' + (dApproved ? 'Approved section' : 'Approve section') + '</button>');
+          h.push('      <button type="button" class="rmd-btn ' + (dApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(dSec.id) + '"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Approve locked' : (dApproved ? 'Approved section' : 'Approve section')) + '</button>');
         }
         h.push('    </div>');
         h.push('  </div>');
@@ -9756,7 +9931,10 @@
       h.push('  <div class="rmd-approve-card">');
       h.push('    <h4 class="rmd-approve-card-title">Mark as final and lock</h4>');
       h.push('    <p class="rmd-approve-card-preview">Check the numbers and claims, then mark this version as final. Locking is final and cannot be undone.</p>');
-      if (isLocked) {
+      if (manGateBlock.blocked) {
+        h.push('    <div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-approve-blocked="1">Final approval and export are locked until ethics approval and real patient data are recorded.</div>');
+        h.push('    <div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd="manuscript-approve-locked">Mark as final (Locked)</button></div>');
+      } else if (isLocked) {
         h.push('    <div><span class="rmd-badge rmd-badge-pill">Locked</span></div>');
       } else if (isApproved) {
         h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary" data-rmd="manuscript-lock">Lock this version (make it read-only)</button></div>');
@@ -9788,10 +9966,10 @@
       if (!isLocked && !phone) {
         h.push('    <div class="rmd-editor-actions">');
         if (curSec && isDraftableSectionId(curSec.id)) {
-          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Draft section</button>');
         }
-        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording">Ask MaiK: polish the wording</button>');
-        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Ask MaiK: polish the wording</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Humanize text</button>');
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="insert-result">Insert a result</button>');
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
@@ -9812,7 +9990,7 @@
           h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
         }
         if (curSec && wordCount(secText) > 0) {
-          h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
+          h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Approve locked' : (curSecApproved ? 'Approved section' : 'Approve section')) + '</button>');
         }
         if (curSec && isDraftableSectionId(curSec.id)) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
@@ -10054,6 +10232,18 @@
     h.push('</div>'); /* /rmd-manuscript-screen */
 
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var bannerLockState = manGateBlock;
+      if (!bannerLockState.blocked && st.consentBlocked) {
+        bannerLockState = {
+          blocked: true,
+          text: "Record publication consent before exporting",
+          ctaLabel: "Fix: Publication consent",
+          targetTab: "pubconsent"
+        };
+      }
+      SMD.setStepBannerGateLock("manuscript", bannerLockState);
+    }
     bindEvents(container);
     var poSlot = container.querySelector("#rmdPoSnakeSlot");
     if (poSlot && (st.poCreating || st.poStatus === "queued" || st.poStatus === "running")) {
@@ -10528,6 +10718,19 @@
           st.exportNoticeKind = "error";
         }
         render(container);
+      };
+    }
+
+    var openIecBtns = container.querySelectorAll('[data-rmd="manuscript-open-iec"]');
+    for (var oib = 0; oib < openIecBtns.length; oib++) {
+      openIecBtns[oib].onclick = function () {
+        if (SMD.navigate) SMD.navigate("iec", {});
+      };
+    }
+    var openMcBtns = container.querySelectorAll('[data-rmd="manuscript-open-mc"]');
+    for (var omb = 0; omb < openMcBtns.length; omb++) {
+      openMcBtns[omb].onclick = function () {
+        if (SMD.navigate) SMD.navigate("masterchart", {});
       };
     }
 
@@ -11653,6 +11856,7 @@
     buildSubmissionPackageData: buildSubmissionPackageData,
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,
+    _manuscriptStudyDataBlock: manuscriptStudyDataBlock,
     _saveLocalManuscript: saveLocalManuscript,
     _reRender: function () { if (lastContainer) render(lastContainer); },
     showDraftPreviewModal: showDraftPreviewModal

@@ -141,16 +141,16 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches t
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
   const vecBin = readFileSync(new URL("../kb/ai/maik-figs-vec.i8", import.meta.url));
-  assert.equal(data.items.length, 6976);
-  assert.equal(vecMeta.rows, 6976);
-  assert.equal(vecMeta.ids.length, 6976);
-  assert.equal(vecBin.byteLength, 6976 * 768);
+  assert.equal(data.items.length, 7002);
+  assert.equal(vecMeta.rows, 7002);
+  assert.equal(vecMeta.ids.length, 7002);
+  assert.equal(vecBin.byteLength, 7002 * 768);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");
 
   const procs = data.items.filter((x) => x.k === "procedure");
-  assert.equal(procs.length, 5);
+  assert.equal(procs.length, 31);
   const vecIdSet = new Set(vecMeta.ids);
   const F = fresh();
   for (const p of procs) {

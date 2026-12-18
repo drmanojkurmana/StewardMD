@@ -33,7 +33,9 @@
     var el = $(ROOT_ID);
     if (!el) {
       el = G.document.createElement("div");
-      el.id = ROOT_ID; el.className = "erp-overlay";
+      el.id = ROOT_ID; el.className = "erp-overlay ev-classic";
+      // A rapid close and reopen must not leave the full screen translated offscreen by dialog-motion.
+      el.setAttribute("data-own-motion", "");
       el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoScribe");
       el.addEventListener("click", onClick);
       el.addEventListener("change", onChange);
@@ -58,7 +60,7 @@
   function statusBar(on) {
     try {
       var SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar;
-      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "DARK" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#0e1114" }); return; }
+      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "LIGHT" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#f5f9fd" }); return; }
       if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI();
     } catch (e) {}
   }
@@ -160,9 +162,9 @@
     }
     paint(top("Close EndoScribe", "EndoScribe", "OGD and colonoscopy") +
       '<div class="erp-scroll"><div class="erp-col">' +
-      '<div id="erpRecover"></div>' +
-      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("add") + "New OGD</button>" +
-      '<button class="erp-btn erp-pri" data-act="new" data-id="colon">' + icon("add") + "New colonoscopy</button></div>" +
+      '<div id="erpRecover"></div><div class="erp-over">Create a procedure report</div>' +
+      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("medical_services") + "<span>Upper GI<small>OGD examination</small></span>" + icon("add") + "</button>" +
+      '<button class="erp-btn erp-pri" data-act="new" data-id="colon">' + icon("gastroenterology") + "<span>Colonoscopy<small>Lower GI examination</small></span>" + icon("add") + "</button></div>" +
       '<h2 class="erp-h2">Reports on this device</h2><div id="erpList" class="erp-list"><p class="erp-mut">Loading...</p></div>' +
       '<h2 class="erp-h2">Set up</h2><button class="erp-card" data-act="settings"><span class="erp-card-t">' + icon("apartment") + "Hospital, signatory and storage</span>" +
       '<span class="erp-card-b erp-mut">Letterhead and logo for the PDF, your name and registration, and how long drafts are kept.</span></button>' +
@@ -194,9 +196,12 @@
     paint(top("Back to reports", proc === "colon" ? "New colonoscopy" : "New OGD", "Patient and procedure") +
       '<form class="erp-scroll" id="erpNewForm" autocomplete="off"><div class="erp-col">' +
       '<p class="erp-small erp-mut">Two identifiers are needed. They stay encrypted on this phone and are printed on the report.</p>' +
+      '<h2 class="erp-h2">Patient details</h2>' +
       field("name", "Patient name", "", true) + field("mrn", "Hospital ID (UHID or MRN)", "", true) +
       field("id2", "Second identifier (date of birth or IP number)", "", true) + field("ageSex", "Age and sex", "") +
+      '<h2 class="erp-h2">Clinical team</h2>' +
       field("referrer", "Referred by", "") + field("endoscopist", "Endoscopist", s.signatory || "") + field("assistant", "Assistant", "") +
+      '<h2 class="erp-h2">Capture settings</h2>' +
       '<label class="erp-check"><input type="checkbox" name="consentImages" checked> Photographs may be stored with this report</label>' +
       (cloud ? '<label class="erp-check"><input type="checkbox" name="cloudDraft"> Let MaiK suggest wording for the draft. Only findings text is sent, never names, IDs, audio or images.</label>' : "") +
       '<h2 class="erp-h2">Language you will dictate in</h2>' +

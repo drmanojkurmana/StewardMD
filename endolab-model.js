@@ -283,7 +283,7 @@
     {
       id: "colon-screen", route: "colon", level: "Navigate", title: "Screening colonoscopy: reach the caecum",
       stem: "A 60 year old, positive faecal immunochemical test, for colonoscopy. Reach the caecum without hurting the patient, photograph the caecal landmarks, withdraw slowly and score the bowel preparation.",
-      goal: { reach: "caecum", landmarks: ["icv", "ao"], withdrawalMin: 6, bbps: true },
+      goal: { reach: "caecum", landmarks: ["icv", "ao"], inspection: true, bbps: true },
       teach: "Caecal intubation is proven by photos of the appendiceal orifice and the ileocaecal valve. Pull back to straighten a loop rather than pushing through it. Score the preparation after washing.",
       refs: ["Kaminski MF et al. Performance measures for lower gastrointestinal endoscopy: a European Society of Gastrointestinal Endoscopy (ESGE) Quality Improvement Initiative. Endoscopy 2017;49(4):378-397.", SCHEMES.bbps.refs[0]],
       findings: function () { return []; }
@@ -291,7 +291,7 @@
     {
       id: "colon-polyps", route: "colon", level: "Detect", title: "Polyp hunt: detect and describe",
       stem: "A 58 year old for surveillance colonoscopy. Reach the caecum, then on the way out find every polyp, mark it, give its Paris type and size.",
-      goal: { reach: "caecum", landmarks: ["icv", "ao"], withdrawalMin: 6 },
+      goal: { reach: "caecum", landmarks: ["icv", "ao"], inspection: true },
       teach: "Most polyps are found on the way out. Look behind folds by deflecting the tip and twisting, wash away residue, and take your time.",
       refs: [SCHEMES.paris.refs[0], "Ferlitsch M et al. Colorectal polypectomy and endoscopic mucosal resection: European Society of Gastrointestinal Endoscopy (ESGE) Guideline, update 2024. Endoscopy 2024;56(7):516-545."],
       findings: function (r) {
@@ -326,7 +326,7 @@
       retro: false, pressure: 0, position: "left", washing: 0, suctioning: 0,
       reached: false, reachedT: null, withdrawEndT: null, ended: false,
       captures: [], marks: [], misses: 0, bbpsAnswer: null,
-      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0,
+      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0, fossa: {},
       // The lens: fogged on entry, wet after a wash (a film and a drop that slides off), smeared by the wall.
       lens: { fog: 1, wet: 0, smear: 0, smearSeed: 0, drop: null, washing: false },
       // The hand on the scope: the view's offset from the set tip (lag behind the wheels, drift, tremor) and roll.
@@ -479,6 +479,7 @@
     input = input || {};
     dt = clamp(dt || 0, 0, 0.25);
     var rt = route(st), end = routeEnd(rt), seg = segAt(rt, st.s);
+    var priorDepth = st.s;
     var push = clamp(input.push || 0, -1, 1), twist = clamp(input.twist || 0, -1, 1);
     st.t += dt * TIME_SCALE;
     if (st.pressure > 0) st.pressure = Math.max(0, st.pressure - dt);
@@ -538,6 +539,8 @@
       }
       st.s = Math.max(0.5, st.s - pull);
     }
+    // The pyriform fossae, either side of the larynx: seen when the view swings to that side near the start.
+    if (seg.id === "pharynx" && st.s < 10) { var fo = lumenOffset(st, 1.5); if (fo.y > 0.3 && Math.abs(fo.x) > 0.6) st.fossa[fo.x > 0 ? "left" : "right"] = 1; }
     if (seg.sphincter && push > 0 && mis <= seg.sphincter) st.swallowT += dt;
     st.contact = lerp(st.contact, contact, clamp(dt * 8, 0, 1));
     if (st.contact > 0.5) st.wallTime += dt;
@@ -556,11 +559,16 @@
     if (rt.id === "ogd" && seg.id === "pharynx" && push > 0 && mis > 0.4) hurt += 6;
     st.comfort = clamp(st.comfort - hurt * dt + (hurt === 0 ? 3 * dt : 0), 0, 100);
 
-    // Looking around: remember which clock sectors were inspected in each segment on the way out.
-    if (st.reached) {
-      var ld = lookDir(st), key = seg.id;
-      if (!st.look[key]) st.look[key] = {};
-      st.look[key][ld == null ? "c" : String(Math.round(ld) % 12)] = 1;
+    if (st.reached && rt.id === "colon" && st.s <= priorDepth && !viewProblem(st)) {
+      var ld = lookDir(st), zone = segAt(rt, st.s);
+      if (ld != null) {
+        var cells = st.look[zone.id] || (st.look[zone.id] = {});
+        var bands = Math.ceil((zone.to - zone.from) / 3);
+        var band = Math.min(bands - 1, Math.floor((st.s - zone.from) / 3));
+        var sector = Math.round(ld * 8 / 12) % 8;
+        var index = band * 8 + sector;
+        cells[index] = Math.min(1, (cells[index] || 0) + dt / 0.25);
+      }
     }
     var goal = caseOf(st).goal;
     if (!st.reached && goal.reach) {
@@ -646,22 +654,30 @@
 
   /* ---------- scoring ---------- */
   function withdrawalMinutes(st) { if (!st.reached || st.reachedT == null) return 0; return ((st.withdrawEndT != null ? st.withdrawEndT : st.t) - st.reachedT) / 60; }
+  function viewProblem(st) {
+    if (st.medium === "Frame pending") return "Waiting for the next frame";
+    if (st.contact > 0.25) return "Wall contact";
+    if (st.washing > 0 || st.lens.wet > 0.45) return "Wash in progress";
+    if (st.lens.fog > 0.35 || st.lens.smear > 0.5) return "Lens obscured";
+    if (obscured(st, st.s) > 0.45) return "Residue obscures the view";
+    return "";
+  }
+  function inspection(st) {
+    return route(st).segments.map(function (sg) {
+      var cells = st.look[sg.id] || {}, total = Math.ceil((sg.to - sg.from) / 3) * 8, seen = 0;
+      for (var i = 0; i < total; i++) seen += cells[i] || 0;
+      return { name: sg.name, seen: seen, total: total };
+    });
+  }
   function coverage(st) {
-    // Share of the segments passed on the way out in which the tip looked in at least 4 of the 8 directions.
-    var rt = route(st), n = 0, good = 0;
-    for (var i = 0; i < rt.segments.length; i++) {
-      var sg = rt.segments[i]; if (sg.from >= st.maxS) continue;
-      var l = st.look[sg.id]; n++;
-      if (!l) continue;
-      var dirs = 0; for (var k in l) if (k !== "c") dirs++;
-      if (dirs >= 4) good++;
-    }
-    return n ? good / n : 0;
+    var seen = 0, total = 0;
+    inspection(st).forEach(function (x) { seen += x.seen; total += x.total; });
+    return total ? seen / total : 0;
   }
   function score(st) {
     var c = caseOf(st), g = c.goal, rt = route(st), parts = [];
     var target = g.reach ? segById(rt, g.reach) : null;
-    parts.push({ id: "reach", label: "Reached " + (target ? target.name.toLowerCase() : "the target"), got: st.reached ? 20 : Math.round(20 * clamp((st.maxS - rt.start) / ((target ? target.from : routeEnd(rt)) - rt.start), 0, 0.9)), max: 20 });
+    parts.push({ id: "reach", label: (st.reached ? "Reached " : "Progress toward ") + (target ? target.name.toLowerCase() : "the target"), got: st.reached ? 20 : Math.round(20 * clamp((st.maxS - rt.start) / ((target ? target.from : routeEnd(rt)) - rt.start), 0, 0.9)), max: 20 });
     var lmGot = 0, missing = [];
     for (var i = 0; i < g.landmarks.length; i++) {
       var hit = false; for (var j = 0; j < st.captures.length; j++) if (st.captures[j].id === g.landmarks[i]) hit = true;
@@ -691,10 +707,9 @@
     var progress = st.reached ? 1 : clamp((st.maxS - rt.start) / ((target ? target.from : routeEnd(rt)) - rt.start), 0, 1);
     tech = Math.max(0, Math.round(tech * progress));
     parts.push({ id: "technique", label: "Technique and comfort", got: tech, max: 20, wall: wall, loop: Math.round(st.maxLoop), comfortLow: Math.round(st.comfort) });
-    if (g.withdrawalMin) {
+    if (g.inspection) {
       var wm = withdrawalMinutes(st), cov = coverage(st);
-      var wGot = st.reached ? Math.round(10 * clamp(wm / g.withdrawalMin, 0, 1) + 10 * cov) : 0;
-      parts.push({ id: "withdrawal", label: "Withdrawal " + (Math.round(wm * 10) / 10) + " min, " + Math.round(cov * 100) + "% of segments inspected all round", got: wGot, max: 20, minutes: wm, coverage: cov });
+      parts.push({ id: "withdrawal", label: "Withdrawal " + (Math.round(wm * 10) / 10) + " simulated min, " + Math.round(cov * 100) + "% of viewing sectors", got: st.reached ? Math.round(20 * cov) : 0, max: 20, minutes: wm, coverage: cov });
     }
     if (g.bbps && st.bbps) {
       var bb = 0, ans = st.bbpsAnswer || {};
@@ -715,10 +730,16 @@
     if (st.loop > 10) return "A loop is forming. Pull back, twist clockwise, or ask for abdominal pressure.";
     if (st.air < 0.3) return "The lumen has collapsed. Add some air.";
     if (st.contact > 0.5) return "Red-out: the tip is against the wall. Pull back a little and find the lumen.";
+    if (seg.id === "pharynx" && st.s < 9 && !st.reached && !(st.fossa.left && st.fossa.right)) {
+      if (st.fossa.left || st.fossa.right) return (st.fossa.left ? "Left" : "Right") + " side seen. Now steer " + (st.fossa.left ? "right" : "left") + " to see the other pyriform fossa.";
+      return "Look first: steer left, then right, to see the pyriform fossa on each side of the larynx.";
+    }
     if (m > 0.3) {
       var dir = (o.y < -0.15 ? "up" : (o.y > 0.15 ? "down" : "")) + ((o.x < -0.15 || o.x > 0.15) && (o.y < -0.15 || o.y > 0.15) ? " and " : "") + (o.x < -0.15 ? "left" : (o.x > 0.15 ? "right" : ""));
+      if (seg.id === "pharynx") return "Go for the oesophageal opening, not the glottis. Steer " + dir + ".";
       return "The lumen is " + dir + ". Steer " + dir + " before you push.";
     }
+    if (seg.id === "pharynx") return "The oesophageal opening is ahead, behind the larynx. Push gently as the patient swallows.";
     if (seg.sphincter) return "Centred on the " + seg.name.toLowerCase() + ". Push gently to pass.";
     if (seg.helps && seg.helps.position && st.position !== seg.helps.position) return "At the " + seg.name.toLowerCase() + ", turning the patient " + (seg.helps.position === "right" ? "onto the right side" : "onto the left side") + " can help.";
     if (seg.retro && caseOf(st).goal.landmarks.indexOf("cardia") >= 0 && !hasCapture(st, "cardia")) return "In the stomach: retroflex to see the cardia, take a photo, then straighten.";
@@ -736,7 +757,178 @@
     return { scheme: sc, kind: kind, cls: cls, sizeMm: mm, clock: 1 + Math.floor(r() * 12), seed: seed, options: SCHEMES[sc].classes.map(function (c) { return { id: c.id, name: c.name }; }) };
   }
 
+  function clearance(q) {
+    var low = Infinity, high = -Infinity, side = 0;
+    for (var i = 0; i < 360; i++) {
+      var a = i * (2 * Math.PI) / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * (2 * Math.PI) / 360;
+      var u = q.width * Math.cos(r), v = (q.width + 0.7) * Math.sin(r);
+      var gap = q.x * x + q.y * y + (Math.sqrt(u * u + v * v) - q.size) / 2;
+      if (gap < low) { low = gap; side = i; }
+      high = Math.max(high, gap);
+    }
+    return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
+  }
+  function energyStep(q, dt, visible) {
+    if (q.phase === "done" || q.phase === "stopped") return;
+    if (q.phase !== "energy" || q.gap !== 0 || !q.armed || visible !== true ||
+        !(typeof dt === "number" && isFinite(dt) && dt > 0 && dt <= 0.25) ||
+        (q.effect !== "divide" && q.effect !== "coag") ||
+        !isFinite(q.heat) || !isFinite(q.division) || !(clearance(q).low >= 0.15 && q.width <= 11)) {
+      q.armed = false;
+      return;
+    }
+    q.heat = Math.min(1,q.heat + dt*(q.effect==="divide"?0.27:0.86));
+    q.exposure += dt;
+    if (q.effect === "divide") q.divideTime += dt;
+    else q.coagTime += dt;
+    if (q.heat >= 1) {
+      q.armed = false;
+      q.phase = "thermal";
+      q.feedback = "Model heat limit reached. Review the affected rim. Division is incomplete.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (q.effect === "divide") q.division = Math.min(1,q.division+dt*0.63);
+    if (q.division >= 1) {
+      q.armed = false; q.phase = "separate"; q.cut = true;
+      q.feedback = "Tissue separated. Follow the specimen.";
+      q.log.push(q.feedback);
+    }
+  }
+  var SITES = {
+    ascending: { name:"Ascending colon", at:80, span:1, stiffness:1, skew:0.14, fold:0.11, angle:0 },
+    transverse: { name:"Transverse colon", at:62, span:1.18, stiffness:0.78, skew:-0.21, fold:0.21, angle:0.55 },
+    sigmoid: { name:"Sigmoid colon", at:26, span:0.85, stiffness:1.32, skew:0.32, fold:0.16, angle:-0.44 },
+    rectum: { name:"Rectum", at:8, span:1.12, stiffness:0.91, skew:-0.12, fold:0.24, angle:0.29 }
+  };
+  function contactSites(q) {
+    if (!isFinite(q.gap+q.x+q.y+q.angle+q.width) || q.gap>0 || q.phase==="done" || q.phase==="stopped") return [];
+    if (q.phase==="lift") return [[q.x,q.y]];
+    if (q.phase==="control" || q.phase==="close") {
+      var r=q.phase==="control"?1.2:3.5, a=q.angle*Math.PI/180;
+      return [[q.x+r*Math.cos(a),q.y+r*Math.sin(a)],[q.x-r*Math.cos(a),q.y-r*Math.sin(a)]];
+    }
+    if (q.phase!=="snare" && q.phase!=="energy") return [];
+    var pts=[], factor=q.phase==="energy"?0.82-0.75*q.division:1;
+    for (var i=0;i<24;i++) {
+      var b=i*Math.PI/12, c=q.angle*Math.PI/180, x=q.width*Math.cos(b)/2, y=(q.width+0.7)*Math.sin(b)/2;
+      pts.push([factor*(q.x+x*Math.cos(c)-y*Math.sin(c)),factor*(q.y+x*Math.sin(c)+y*Math.cos(c))]);
+    }
+    return pts;
+  }
+  function newPatch() {
+    return { z:new Float32Array(1089), v:new Float32Array(1089), load:new Float32Array(1089), peak:0, resting:false };
+  }
+  function patchHeight(p,x,y) {
+    if (!p || !(Math.abs(x)<12 && Math.abs(y)<12)) return 0;
+    var u=x/0.75+16,v=y/0.75+16,i=Math.floor(u),j=Math.floor(v),k=i+j*33;
+    return lerp(lerp(p.z[k],p.z[k+1],u-i),lerp(p.z[k+33],p.z[k+34],u-i),v-j);
+  }
+  function advancePatch(q,dt) {
+    var p=q.patch;
+    if (!p || !(dt>0 && isFinite(dt))) return;
+    var sites=contactSites(q), stiff=SITES[q.site].stiffness;
+    var load=q.phase==="energy"?0.64+0.34*q.division:clamp(0.32-q.gap*0.37,0,1);
+    var i,j,k;
+    for (k=0;k<1089;k++) p.load[k]=0;
+    sites.forEach(function (pt) {
+      var cx=16+pt[0]/0.75, cy=16+pt[1]/0.75;
+      for (j=Math.max(1,Math.floor(cy)-4);j<=Math.min(31,Math.ceil(cy)+4);j++) {
+        for (i=Math.max(1,Math.floor(cx)-4);i<=Math.min(31,Math.ceil(cx)+4);i++) {
+          var dx=i-cx,dy=j-cy;
+          k=j*33+i;
+          p.load[k]=Math.max(p.load[k],load*Math.exp(-0.43*(dx*dx+dy*dy)));
+        }
+      }
+    });
+    var steps=Math.ceil(Math.min(dt,0.1)*120), h=Math.min(dt,0.1)/steps, speed=0;
+    for (var n=0;n<steps;n++) {
+      for (j=1;j<32;j++) for (i=1;i<32;i++) {
+        k=j*33+i;
+        var z=p.z[k], lap=p.z[k-33]+p.z[k+33]+p.z[k-1]+p.z[k+1]-4*z;
+        p.v[k]+=h*(385*lap-305*stiff*z-27*p.v[k]-39*p.load[k]);
+      }
+      for (k=34;k<1055;k++) {
+        p.z[k]=clamp(p.z[k]+p.v[k]*h,-0.145,0.016);
+        p.peak=Math.max(p.peak,-p.z[k]);
+        speed=Math.max(speed,Math.abs(p.v[k]));
+      }
+    }
+    p.resting=speed<0.001;
+  }
+  function newTherapy(mode,site) {
+    if (!Object.prototype.hasOwnProperty.call(SITES,site)) site="ascending";
+    return { site:site, patch:newPatch(), gap:0, divideTime:0, coagTime:0, effect:"divide", heat:0, exposure:0, armed:false, division:0, release:0, mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
+      clips: [], attempts: 0, log: [], cut: false, recovered: false, secured: false,
+      vessel: mode === "rebleed" ? 2 : -2, feedback: "" };
+  }
+  function therapyStep(q, action) {
+    var phase = q.phase, d = Math.PI * q.angle / 180, x = q.x, y = q.y;
+    if (phase === "done" || phase === "stopped") return;
+    function fail(message) { q.feedback = message; q.log.push(message); }
+    function next(name, message) {
+      q.phase = name; q.feedback = message; q.log.push(message);
+      q.gap = q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
+    }
+    q.attempts++;
+    if (action === "stop") q.armed = false;
+    if (action === "stop") return next("stopped", "Paused for expert review. No further actions recorded.");
+    if (phase === "label" && action === "wrong") return fail("Site mismatch. Recheck the case location.");
+    if (q.gap < -1) return fail("Excess pressure. Ease the tool away from the wall.");
+    if (!(q.gap<=0)) return fail("The tool is above the tissue. Return Tool lift to zero.");
+    if (action !== phase) return fail("Action unavailable at this stage.");
+    if (![x,y,q.width,q.angle].every(function (v) { return typeof v === "number" && isFinite(v); }) ||
+        Math.abs(x)>6 || Math.abs(y)>6 || q.width<4 || q.width>12 || Math.abs(q.angle)>90) return fail("Reset the instrument controls.");
+    if (phase === "lift") {
+      var r = Math.sqrt(x*x + y*y);
+      if (r < 4 || r > 5.3) return fail("Aim at the marked perimeter of the model.");
+      if (q.mode === "nonlift") return next("review", "The lesion did not lift. Reassess before proceeding.");
+      return next("snare", "Lift visible. Inspect the entire perimeter.");
+    }
+    if (phase === "review") return fail("Resection locked. Pause for expert assessment.");
+    if (phase === "snare") {
+      var minimum = clearance(q).low;
+      if (minimum < 0.15 || q.width > 11) return fail("The loop misses the rim or extends beyond the practice field.");
+      q.gap = 0; q.phase = "energy";
+      q.feedback = "Loop secured. Activation pauses on release.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (phase === "separate" && q.cut && q.release >= 1) {
+      return next("clear", "Blood obscures the bed.");
+    }
+    if (phase === "clear") return next("control", "Field cleared. Identify the active point.");
+    if (phase === "control") {
+      if (Math.abs(x-q.vessel)>0.65 || Math.abs(y)>0.65 || Math.abs(Math.sin(d))>0.4)
+        return fail("The jaws must straddle the red point across the model vessel.");
+      q.clips.push({ x:x, y:y, angle:q.angle, span:2.4 });
+      return next("inspect", "Flow has stopped in this view. Recheck the bed.");
+    }
+    if (phase === "inspect") {
+      if (q.mode === "rebleed" && q.clips.length === 1) {
+        q.vessel = -2;
+        return next("clear", "A second point is bleeding. Reassess visibility.");
+      }
+      return next("close", "No further flow seen in the model.");
+    }
+    if (phase === "close") {
+      var target = q.secured ? 1.8 : -1.8;
+      if (Math.abs(x-target)>0.65 || Math.abs(y)>0.6 || Math.abs(Math.cos(d))>0.22)
+        return fail("Both jaws need to reach the paired edge markers. Rotate or recenter.");
+      q.clips.push({x:target,y:0,angle:90,span:7});
+      if (!q.secured) { q.secured = true; return next("close","First edge pair approximated. Check the other side."); }
+      return next("retrieve","Both pairs approximated. Locate the detached specimen.");
+    }
+    if (phase === "retrieve") {
+      if (Math.sqrt((x-4)*(x-4)+(y-2)*(y-2))+1.6 > q.width/2) return fail("Part of the specimen lies outside the net.");
+      q.recovered = true;
+      return next("label","Specimen in the trap. Confirm its site.");
+    }
+    if (phase === "label" && q.recovered) return next("done",SITES[q.site].name+" specimen accounted for.");
+  }
+
   var API = {
+    SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,
@@ -745,7 +937,7 @@
     setPosition: setPosition, press: press, capture: capture, markAt: markAt, hitTest: hitTest, answer: answer, end: end,
     lumenOffset: lumenOffset, misalign: misalign, ringRadius: ringRadius, ringCentre: ringCentre, project: project,
     findingVisible: findingVisible, findingRadius: findingRadius, landmarkVisible: landmarkVisible, visibleLandmarks: visibleLandmarks,
-    obscured: obscured, lookDir: lookDir, coverage: coverage, withdrawalMinutes: withdrawalMinutes,
+    inspection: inspection, viewProblem: viewProblem, obscured: obscured, lookDir: lookDir, coverage: coverage, withdrawalMinutes: withdrawalMinutes,
     score: score, schemeClass: schemeClass, sizeBucket: sizeBucket, polypPlan: polypPlan, bbpsTotal: bbpsTotal, bbpsAdequate: bbpsAdequate,
     coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById, lensStep: lensStep, handStep: handStep, twist: twist, FOAM: FOAM, SALIVA: SALIVA, salivaStep: salivaStep
   };

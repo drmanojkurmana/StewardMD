@@ -406,6 +406,7 @@
     if (real && st.routeId === "ogd") return;   // a real OGD view carries its own lesion clip; drawn ones looked pasted
     for (var i = st.findings.length - 1; i >= 0; i--) {
       var f = st.findings[i];
+      if (real && st.wallId === f.id) continue;   // the living wall has already raised this polyp
       if (!force && !M.findingVisible(st, f)) {
         // A lesion not "in view" for marking is still drawn faintly at a distance so the eye can catch it, unless hidden.
         if (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9 || st.retro) continue;
@@ -639,7 +640,8 @@
     var L = st.lens; if (!L) return;
     ctx.save();
     if (L.fog > 0.01) { ctx.fillStyle = "rgba(236,214,206," + (0.55 * Math.min(1, L.fog * 1.3)) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
-    if (L.wet > 0.01) { ctx.fillStyle = "rgba(255,240,236," + (0.1 * L.wet) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+    var water = !!(G.ENDOLAB_WATER && G.ENDOLAB_WATER.ready());   // draws its own film and drops
+    if (L.wet > 0.01 && !water) { ctx.fillStyle = "rgba(255,240,236," + (0.1 * L.wet) + ")"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
     if (L.smear > 0.02) for (var k = 0; k < 3; k++) {
       var sx = cx + (hash(L.smearSeed * 3 + k) - 0.5) * R * 1.2, sy = cy + (hash(L.smearSeed * 5 + k) - 0.5) * R * 1.2, sr = R * (0.3 + 0.25 * hash(L.smearSeed + k * 7));
       var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
@@ -647,7 +649,7 @@
       ctx.fillStyle = g; ctx.fillRect(sx - sr, sy - sr, 2 * sr, 2 * sr);
     }
     var d = L.drop;
-    if (d && d.a > 0.02) {
+    if (d && d.a > 0.02 && !water) {
       var dx = cx + d.x * R, dy = cy + d.y * R, dr = d.r * R;
       ctx.globalAlpha = d.a;
       if (refract && ctx.drawImage) {
@@ -661,12 +663,14 @@
     }
     ctx.restore();
   }
-  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens, real) {
-    if (st.washing > 0) {
-      var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
-      ctx.save(); ctx.strokeStyle = "rgba(235,245,255," + (0.45 * a) + ")"; ctx.lineCap = "round";
-      for (var i = 0; i < 4; i++) { ctx.lineWidth = R * (0.05 - i * 0.01); ctx.beginPath(); ctx.moveTo(cx + R * 0.55, cy + R * 0.6); ctx.quadraticCurveTo(cx + R * 0.25, cy + R * 0.2 + Math.sin(t + i) * 4, cx + R * (0.05 - i * 0.03), cy + R * (0.02 + i * 0.03)); ctx.stroke(); }
-      ctx.restore();
+  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens, real, src) {
+    var WT = G.ENDOLAB_WATER;
+    if (!(WT && src && WT.draw(ctx, st, src, cx, cy, R, now || 0)) && st.washing > 0.55) {   // no WebGL: a plain tapering jet
+      var sw = Math.sin((now || 0) / 90) * 0.01, jg = ctx.createRadialGradient(cx, cy + R * 0.2, 0, cx, cy + R * 0.2, R);
+      jg.addColorStop(0, "rgba(245,248,250,0.75)"); jg.addColorStop(0.15, "rgba(240,246,250,0.4)"); jg.addColorStop(1, "rgba(235,245,255,0.22)");
+      ctx.save(); ctx.fillStyle = jg; ctx.beginPath(); ctx.moveTo(cx + R * 0.46, cy + R * 1.1); ctx.lineTo(cx + R * 0.72, cy + R);
+      ctx.lineTo(cx + R * (0.08 + sw), cy + R * 0.17); ctx.lineTo(cx + R * (0.01 + sw), cy + R * 0.22); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + R * 0.045, cy + R * 0.2, R * (0.09 + sw), 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
     if (st.contact > 0.05) {
       var ca = soft ? st.contact * 0.45 : st.contact;
@@ -699,7 +703,7 @@
     ctx.save();
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
-    var real = false;
+    var real = false; st.force = !!opts.force; st.wallId = null;
     if (st.retro) {
       real = !!(opts.base && opts.base(ctx, cx, cy, R));   // a real retroflexed photo, when the video layer has one
       if (!real) drawRetro(ctx, st, cx, cy, R);
@@ -714,19 +718,19 @@
       }
       drawFindings(ctx, st, cx, cy, R, now, !!opts.force, real);
     }
-    drawOverlays(ctx, st, cx, cy, R, now, false, "full", real);
+    drawOverlays(ctx, st, cx, cy, R, now, false, "full", real, ctx.canvas);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }
   /* The layer drawn over the 3D view on a transparent canvas: the wash jet, bubbles, a light red-out wash, the
-     vignette and the marks. The wall itself, lesions and active bleeding included, comes from ENDOLAB_GL. */
+     vignette and the marks. opts.src is the 3D canvas, so the water can bend what is behind it. The wall itself, lesions and active bleeding included, comes from ENDOLAB_GL. */
   function drawOverlay(ctx, st, opts) {
     opts = opts || {};
     var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
-    drawOverlays(ctx, st, cx, cy, R, now, true, opts.lens ? "veil" : null);
+    drawOverlays(ctx, st, cx, cy, R, now, true, opts.lens ? "veil" : null, false, opts.src);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
     // Black outside the view, as on the endoscopy screen.

@@ -665,7 +665,7 @@ test("gateway llm: per-job token, PHI first, tier routing via callGemini, usage 
   const r = await llmCall(env, job, llmBody(job), token);
   assert.equal(r.http, 200, JSON.stringify(r));
   assert.equal(r.text, "mock answer");
-  assert.equal(r.model, "gemini-3.1-flash-lite", "T1 routes to the low-cost model, not the requested one");
+  assert.equal(r.model, "deepseek:v4.1@flash-1214", "T1 routes to DeepSeek 1214 (owner 2026-12-18), not the requested one");
   assert.deepEqual(r.usage, { inputTokens: 100, outputTokens: 50 });
   /* Routed through the existing facade with framing + no tools. */
   assert.equal(llm.calls.length, 1);
@@ -673,7 +673,9 @@ test("gateway llm: per-job token, PHI first, tier routing via callGemini, usage 
   assert.ok(opts.system.startsWith(RESEARCH_FRAMING));
   assert.ok(opts.system.includes("You extract study data."));
   assert.equal(opts.tools, undefined);
-  assert.equal(opts.model, "gemini-3.1-flash-lite");
+  assert.equal(opts.model, "deepseek:v4.1@flash-1214");
+  assert.equal(opts.fallbackModel, "gemini-3.1-flash-lite");
+  assert.equal(opts.preferRunware, true);
   assert.equal(llm.calls[0].maxTokens, 2000);
   assert.deepEqual(llm.calls[0].parts, [{ text: llmBody(job).prompt }]);
   /* Usage row: metadata only. */
@@ -692,10 +694,10 @@ test("gateway llm: per-job token, PHI first, tier routing via callGemini, usage 
   /* T2/T3 routing. */
   const t2 = await llmCall(env, job, llmBody(job, { tier: "T2" }), token);
   assert.equal(t2.http, 200);
-  assert.equal(t2.model, "gemini-3.5-flash");
+  assert.equal(t2.model, "deepseek:v4.1@flash-1214");
   const t3 = await llmCall(env, job, llmBody(job, { tier: "T3" }), token);
   assert.equal(t3.http, 200);
-  assert.equal(t3.model, "gemini-3.5-flash");
+  assert.equal(t3.model, "deepseek:v4.1@flash-1214");
   env.RESEARCH_T3_MODEL = "gemini-3.6-flash";
   const t3b = await llmCall(env, job, llmBody(job, { tier: "T3" }), token);
   assert.equal(t3b.model, "gemini-3.6-flash", "env override honoured for the strong tier");
