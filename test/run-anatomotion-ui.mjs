@@ -252,14 +252,15 @@ try {
       await sleep(1300);
       const drawn = await ev(DRAWN);
       ok(drawn && drawn.lit > 0.02 && drawn.red > 0.002, `${tag}: the 3D view really draws bone and muscle (${JSON.stringify(drawn)})`);
-      ok(await ev(`${T}.S.move === 'el_flex' && ${T}.S.k > 0.05`), `${tag}: biceps opens on elbow flexion, and it plays`);
+      // software WebGL in CI draws about one frame a second, so give the movement time to get going
+      ok(await ev(`${T}.S.move === 'el_flex' && ${T}.S.playing`) && await until(`${T}.S.k > 0.05`, 20000), `${tag}: biceps opens on elbow flexion, and it plays`);
       bad = await ev(CONTRAST('.am-root.on .am-panel'));
       ok(bad.length === 0, `${tag}: Learn text readable (${bad.slice(0, 5).join(' | ')})`);
       wide = await ev(WIDE('.am-root.on .am-viewer'));
       ok(wide.length === 0, `${tag}: the viewer fits the screen (${wide.join(',')})`);
       await shot(`${tag}-biceps-learn`);
       // hold the top of the movement for a still picture
-      await ev(`(${T}.S.playing = false, ${T}.S.k = 1, 1)`); await sleep(900);
+      await ev(`(() => { const k = document.getElementById('amK'); k.value = 100; k.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`); await sleep(3000);
       await shot(`${tag}-biceps-contracted`);
 
       /* Card */
@@ -273,7 +274,7 @@ try {
       ok(await ev(`!!${T}.S.test && ${T}.S.test.qs.length === 6`), `${tag}: Test me has 6 questions`);
       await shot(`${tag}-biceps-test`);
       const mcqAt = await ev(`${T}.S.test.qs.findIndex((q) => q.type === 'mcq')`);
-      for (let i = 0; i < mcqAt; i++) { await ev(`(${T}.S.test.answered = true, ${T}.S.test.res[${T}.S.test.i] = false, 1)`); await click('.am-root.on [data-am="next"]'); await sleep(250); }
+      await ev(`(${T}.S.test.i = ${mcqAt}, ${T}.S.test.answered = false, ${T}.renderTest(), 1)`); await sleep(300);
       await click('.am-root.on .am-opt'); await sleep(500);
       ok(await ev(`/Correct|Not quite/.test(document.getElementById('amFb').textContent)`), `${tag}: a Test me answer is marked`);
       bad = await ev(CONTRAST('.am-root.on .am-panel'));
@@ -292,7 +293,7 @@ try {
         await pickMuscle('supinator', 400);
         await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
         const roots = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
-          const lit = {}; r.querySelectorAll('.am-root').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
+          const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
         ok(roots && roots.C6 === 1 && roots.C5 > 0 && roots.C5 < 1 && roots.C7 > 0 && roots.C7 < roots.C5, `${tag}: supinator roots: C6 main, C5, sometimes C7 (${JSON.stringify(roots)})`);
         ok(await ev(`/C6 mainly, with C5 and sometimes C7/.test(document.querySelector('.am-panel').innerText)`), `${tag}: supinator roots text`);
         await shot(`${tag}-supinator-nerve`);

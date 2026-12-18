@@ -595,6 +595,7 @@ function loop() {
   if (!M || !E.built) return;
   const k0 = S.k;
   if (S.playing && !S.test && S.move && !S.scrub) { S.t = (S.t + dt) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph; }
+  if (S.playing && !S.scrub) { const pc = Math.round(S.k * 100); if (pc !== loop.pc) { loop.pc = pc; const ki = $('amK'), ko = $('amKo'); if (ki) ki.value = pc; if (ko) ko.textContent = pc + '%'; } }
   const dk = (S.k - k0) / Math.max(dt, 1e-3);
   if (!S.playing && !S.scrub) S.ph = S.k > 0.01 ? 2 : 0;
   if (S.scrub) S.ph = dk > 0.05 ? 1 : dk < -0.05 ? 3 : (S.k > 0.01 ? 2 : 0);
@@ -668,7 +669,7 @@ function tip(text) {
 function rootsHtml(f) {
   const lit = f.rootsLit || {};
   const none = !Object.keys(lit).length;
-  return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + ROOTS.map(r => '<span class="am-root' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>').join('') + '</div>' +
+  return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + ROOTS.map(r => '<span class="am-rt' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>').join('') + '</div>' +
     (none ? '<div class="am-rootnote">Motor supply is a cranial nerve, not these spinal roots.</div>' : '');
 }
 function factsHtml(f) {
@@ -965,7 +966,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select,
+  _test: { S, renderTest, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
