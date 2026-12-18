@@ -224,6 +224,21 @@ test("a protocol's mistakes are labelled, harm on treatment gets the stop line, 
   const mal = L.planLines(doc("malaria"), { question: "falciparum malaria adult uncomplicated, which drug to start" }).join("\n"); assert.doesNotMatch(mal, /^Chloroquine|first trimester/m); assert.match(mal, /artemether|ACT-SP/i);
   assert.deepEqual(L.drugNames("took sildenafil. can i give gtn now").map((d) => d.g).sort(), ["nitroglycerin", "sildenafil"]);
 });
+test("emergencies after a drug find their own page", () => {
+  const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
+  same("anaphylaxis", "collapsed after ceftriaxone injection, wheeze, bp 70/40. 1st drug dose route"); same("anaphylaxis", "bee sting 10 min back, lips swollen, breathless");
+  for (const q of ["asthma pt, wheeze, breathless, hydrocortisone injection given", "collapsed after insulin injection, sweating", "ceftriaxone given, no wheeze, bp 80/50"]) assert.notEqual(chat(q)[0], "anaphylaxis", q);
+  same("hyperthyroidism-graves", "pt on carbimazole 3 wks, now fever and sore throat. what to do"); assert.equal(chat("sore throat and fever 2 days")[0], "acute-pharyngitis");
+  const a = L.decisive(doc("hyperthyroidism-graves"), "pt on carbimazole 3 wks, now fever and sore throat. what to do"); assert.match(a[0], /^Fever, sore throat or mouth ulcers[^]*stop the drug and get an urgent full blood count/);
+  same("heparin-induced-thrombocytopenia", "on heparin day 7, platelets fell 240 to 80. next step");
+  same("pulmonary-tuberculosis", "tb pt on hrze day 25, vomiting", "bilirubin 4 alt 320. continue same tablets?");
+  assert.match(L.decisive(doc("pulmonary-tuberculosis"), "bilirubin 4 alt 320. continue same tablets?")[0], /Stop H, R and Z/);
+  assert.equal(L.dropYes("From MaiK:\n\nYes. Give X", { question: "1st drug dose route" }), "From MaiK:\n\nGive X"); assert.equal(L.dropYes("Yes. Stop it", { question: "should i stop the drug" }), "Yes. Stop it");
+});
+test("a warned drug is not called fine, and gets no dose row, under its warning", () => {
+  const t = L.dropFlagged("They are not contraindicated together.\nCo-trimoxazole 160/800 mg twice daily if susceptible. Monitor potassium.\nAvoid co-trimoxazole 160 mg with methotrexate.\nNitrofurantoin 100 mg twice daily", ["cotrimoxazole"], []);
+  assert.equal(t, "Avoid co-trimoxazole 160 mg with methotrexate.\nNitrofurantoin 100 mg twice daily");
+});
 test("no Yes to a question that is not yes or no; no resistant regimen for a new TB patient", async () => {
   const y = (q, t) => L.dropYes(t, { question: q });
   assert.equal(y("50m bp 162/100. which drug to start", "Yes. Start an ACE inhibitor."), "Start an ACE inhibitor."); assert.equal(y("antibiotic dose days", "Yes. **Nitrofurantoin** 100 mg"), "**Nitrofurantoin** 100 mg");

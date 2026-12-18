@@ -822,7 +822,7 @@
     q = unglue(q);
     hist = histTurns(hist);
     if (!hist.length) return false;
-    if (POINTS_AT.test(q)) return true;
+    if (POINTS_AT.test(q) || /\bsame (?:tablets?|drugs?|medicines?|treatment|dose)\b/i.test(q)) return true;
     if (isFollowUp(q)) return true;
     var subj = subjectTokens(q);
     if (!subj.length) return true;
@@ -1858,6 +1858,10 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    // A trigger, an allergic sign and a falling circulation or breath: "collapsed after ceftriaxone injection, wheeze" got asthma drugs (Mac replay 2026-12-19).
+    ["anaphylaxis", /^(?=[\s\S]*\b(?:inj(?:ection)?|injected|vaccin\w*|contrast|antivenom|asv|penicillin|\w*cillin|cef\w+|sting|stung|bee|wasp|peanuts?|prawns?|shellfish)\b)(?=[\s\S]*\b(?:wheez\w*|stridor|hives|urticaria|(?:lips?|tongue|face|throat) (?:is |are )?(?:swell\w*|swollen)|swollen (?:lips?|tongue|face|throat))\b)(?=[\s\S]*\b(?:collaps\w*|faint\w*|shock|breathless\w*|bp [4-8]\d ?\/))/i, /\b(?:no|without) (?:wheez|stridor|hives|urticaria)|\b(?:hydrocort\w*|dexameth\w*|aminophyl\w*|deriphyl\w*|terbutaline|magnesium) (?:inj|given)/i],
+    ["hyperthyroidism-graves", /^(?=[\s\S]*\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b)(?=[\s\S]*\b(?:fever|sore throat|throat pain|mouth ulcers?|jaundice)\b)/i, /\b(?:no|without) (?:fever|sore throat)/i],
+    ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:heparin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
     ["stemi", /\bst[\s-]*(?:segment\s*)?elev\w*/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
@@ -2191,7 +2195,9 @@
     var own = text.indexOf(GENERAL_HEAD); if (own > 0) text = text.slice(0, own).trim();   // "lithium level not required" was in it
     var name = new RegExp("\\b(?:" + bad.map(function (g) { return String(g).split(/[^a-z]/i)[0]; }).join("|") + ")", "i");
     var no = /\b(?:avoid\w*|stop\w*|contraindicat\w*|not|never|risk\w*|toxic\w*|instead|worsen\w*|rais\w*|increas\w*|unsafe|interact\w*|monitor\w*|hold|withh\w*)\b/i, ok = /\b(?:safe|appropriate|adequate|acceptable|suitable|reasonable|no (?:significant )?interactions?)\b/i, fine = /\b(?:is|are) (?:generally |considered |relatively )?(?:safe|appropriate|adequate|acceptable|suitable|reasonable)\b/i;
-    return String(text).split("\n").filter(function (ln) { return !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
+    // "They are not contraindicated together" and a dose row for the drug stood under the block that forbids it (Mac replay 2026-12-19).
+    var clash = /\b(?:not contraindicated|no (?:known )?contraindications?)\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
+    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
       .replace(/^(?:#+ .*|\*\*[^*\n]+\*\*:?)\s*\n+(?=#+ |$)/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* -> Promise<passage[]>, never rejects. */
@@ -2427,7 +2433,8 @@
   /* Jaundice on TB tablets got "give 2 tablets of 4FDC" (Mac replay 2026-12-19). A harm named while on a treatment asks for the protocol's stop line.
    * -> the words such a line must hold, or null. */
   var HARMS = [[/\b(?:jaundice\w*|icter\w*|bilirubin|alt|sgpt|lfts?)\b/i, /jaundice|\bALT\b|\bLFT|bilirubin/i], [/\b(?:blurr\w*|vision|visual)\b/i, /vision/i], [/\b(?:muscle pain|myalgi\w*|ck)\b/i, /\bCK\b|myopath|muscle/i],
-    [/\b(?:rash|sjs|blister\w*)\b/i, /\brash|hypersensitiv/i], [/\bplatelets? (?:fell|drop\w*|low)\b/i, /platelet|\bHIT\b/i]];
+    [/\b(?:rash|sjs|blister\w*)\b/i, /\brash|hypersensitiv/i], [/\bplatelets? (?:fell|drop\w*|low)\b/i, /platelet|\bHIT\b/i],
+    [/\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b[\s\S]*\b(?:fever|throat|mouth ulcers?)\b/i, /agranulocytosis, neutrophils/i]];
   function onDrugHarm(q) {
     q = String(q || ""); if (!/\b(?:on|taking|started|after starting)\b[^.?]{0,40}\b(?:att|hrze|[a-z]{6,})\b|\bsame (?:tablets?|drugs?|medicines?)\b/i.test(q)) return null;
     var has = q.replace(/\b[a-z]+ (?:is |are |was )?normal\b|\b(?:no|not|without|denies|normal)\b[^.,;?]*/gi, " ");
@@ -2439,7 +2446,7 @@
     ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (x) { items.push(String(x)); }); });
     if (sg && +sg[1] < 70) items.some(function (x) { return /^check (?:capillary |blood )?glucose/i.test(x) && /dextrose|% glucose/i.test(x) && out.push(x); });
     var tox = onDrugHarm(q), stopQ = /\b(?:stop|hold|omit)\s+(?:the |his |her |iv )*([a-z]{5,})[^?.]*\?/i.exec(q || "");
-    if (tox) items.filter(function (x) { return /\b(?:stop|withhold|hold)\b/i.test(x) && tox.test(x); }).slice(0, 2).forEach(function (x) { out.push(x); });
+    if (tox) items.filter(function (x) { return /\b(?:stop|withhold|hold)\b/i.test(x) && tox.test(x); }).slice(0, 2).forEach(function (x) { out.push(x.replace(/^Not warning the patient: (\w)/, function (m, c) { return c.toUpperCase(); })); });
     if (stopQ) ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (x) {
       if (out.length < 2 && /^(?:stopping|omitting|do not (?:stop|omit)|never (?:stop|omit))\b/i.test(x) && foldSp(x).indexOf(foldSp(stopQ[1]).slice(0, 7)) >= 0) out.push(lineText({ k: s.kind, t: String(x) })); }); });
     // "Antibiotic?" for watery diarrhoea got a page of drugs; the protocol says "No antibiotic for acute watery diarrhoea" (2026-12-19).
@@ -2705,7 +2712,7 @@
   /* "which drug to start" was answered "Yes. Start an ACE inhibitor". The word goes when the question offers no yes or no. */
   function dropYes(t, pkg) {
     var q = String(pkg && pkg.question || "");
-    return /\b(?:wh?at|wt|wht|which|how|when|where|dose|regimen|treatment)\b/i.test(q) && !/\b(?:is|are|can|shd|should|do|does|did|will|ok|safe|needed)\b/i.test(q) ? String(t).replace(/^(?:\*\*)?yes(?:\*\*)?[.,:]\s+(?=\S)(?:\*\*)?/i, function (m) { return /\*\*$/.test(m) ? "**" : ""; }) : t;
+    return /\b(?:wh?at|wt|wht|which|how|when|where|dose|regimen|treatment|drugs?|days|route)\b/i.test(q) && !/\b(?:is|are|can|shd|should|do|does|did|will|ok|safe|needed)\b/i.test(q) ? String(t).replace(/^(?:\*\*)?yes(?:\*\*)?[.,:]\s+(?=\S)(?:\*\*)?/im, function (m) { return /\*\*$/.test(m) ? "**" : ""; }) : t;
   }
   /* Every line can be dropped by the checks above: the heading and the footer were then shown with nothing between them (Mac replay 2026-12-19). */
   function answerBody(pkg, opts, onDelta) {
