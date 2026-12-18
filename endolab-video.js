@@ -257,25 +257,25 @@
     return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
   }
 
-  // Retroflexion frames (one real retroflexed photo of the cardia, far to near), or null when none are loaded.
+  // Retroflexion frames: the cardia while a real endoscopist turns round the shaft, in order of the turn. Null when none.
   function retroRange(st) {
     var d = D[st.routeId], r = st.routeId === "ogd" && d && d.segments ? d.segments.retro : null;
     return r && r.length === 2 && r[1] > r[0] ? r : null;
   }
-  // In retroflexion pulling back (lower s) brings the cardia closer: the run goes far to near from 60 cm to 42 cm,
-  // turned with the twist.
+  // The twist picks the frame, so the wall turns round the shaft as in the clip; pulling back (lower s) brings it closer.
+  // shortcut: the clip holds one sweep, so past 90 degrees either way it plays back; a full-turn clip would lift that.
+  function retroIdx(r, tq) { return r[0] + (r[1] - r[0]) * (0.5 + Math.asin(Math.sin(tq)) / Math.PI); }
   function drawRetroReal(ctx, st, cx, cy, R) {
     var r = retroRange(st); if (!r) return false;
     pick(st.routeId);
-    var t = Math.max(0, Math.min(1, (st.s - 42) / 18)), u = r[0] + (r[1] - r[0]) * (1 - t);
-    var i = Math.floor(u), j = Math.min(i + 1, r[1]), f = u - i;
+    var u = retroIdx(r, M.twist(st)), i = Math.floor(u), j = Math.min(i + 1, r[1]), f = Math.max(0, Math.min(1, (u - i - 0.35) / 0.3));   // a short dissolve mid-step, so a resting view is one sharp frame
     keep(i);
     var a = img(i), b = j > i ? img(j) : null;
     if (!a && !b) return false;
-    var tq = M.twist(st), S = R * 2.2;
+    var S = R * (2.6 - 0.45 * Math.max(0, Math.min(1, (st.s - 42) / 18)));
     ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    if (a) drawFrame(ctx, a, null, cx, cy, tq, S, cx, cy, R);
-    if (b && f > 0) { ctx.globalAlpha = a ? f : 1; drawFrame(ctx, b, null, cx, cy, tq, S, cx, cy, R); ctx.globalAlpha = 1; }
+    if (a) drawFrame(ctx, a, null, cx, cy, 0, S, cx, cy, R);
+    if (b && f > 0) { ctx.globalAlpha = a ? f : 1; drawFrame(ctx, b, null, cx, cy, 0, S, cx, cy, R); ctx.globalAlpha = 1; }
     return true;
   }
 
@@ -359,7 +359,7 @@
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor, lesionPoint: lesionPoint,
+  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
     use: function (d, route) { if (route === "lx") LX = d; else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

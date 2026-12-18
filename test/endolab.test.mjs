@@ -3,7 +3,7 @@
 //   node --test test/endolab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
@@ -926,4 +926,17 @@ test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, s
   assert.equal(lp.data[0], 150, 'red channel clamped to -25% (200 * 0.75 = 150)');
   assert.equal(lp.data[1], 90, 'green channel clamped to -25% (120 * 0.75 = 90)');
   assert.equal(lp.data[2], 82, 'blue channel clamped to -25% (110 * 0.75 = 82.5 -> 82)');
+});
+
+test('OGD real frames: every segment is covered, every file ships, and the twist turns the retroflexed view without a jump', () => {
+  const dir = new URL('../assets/endolab/', import.meta.url), og = JSON.parse(readFileSync(new URL('og.json', dir), 'utf8'));
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => null } };
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, alias = { goj: 'zline', body: 'stomach' };
+  M.ROUTES.ogd.segments.forEach((s) => { const r = og.segments[alias[s.id] || s.id]; assert.ok(r && r[1] >= r[0] && r[1] < og.frames.length, s.id + ' has frames'); });
+  og.frames.forEach((f, i) => assert.ok(existsSync(new URL('og-' + String(i).padStart(3, '0') + '.jpg', dir)), 'frame file ' + i));
+  const r = og.segments.retro;
+  assert.equal(V.retroIdx(r, -Math.PI / 2), r[0]); assert.equal(V.retroIdx(r, Math.PI / 2), r[1]);
+  assert.ok(Math.abs(V.retroIdx(r, Math.PI) - V.retroIdx(r, -Math.PI)) < 1e-9, 'no jump where the torque wraps');
+  for (let t = -Math.PI; t <= Math.PI; t += 0.05) { const u = V.retroIdx(r, t); assert.ok(u >= r[0] - 1e-9 && u <= r[1] + 1e-9); }
 });
