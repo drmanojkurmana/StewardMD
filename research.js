@@ -2972,7 +2972,8 @@
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
         var shownLabel = active ? fullLabel : pillLabel;
-        var labelAttr = ' aria-label="' + esc(fullLabel) + '" title="' + esc(fullLabel) + '"';
+        var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
+        var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
         h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
       }
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-label="More screens and tools" title="More screens and tools" aria-expanded="' + (moreOpen ? "true" : "false") + '">' + tabIconSvg("more") + '<span class="rmd-tab-lbl">More</span></button>');
