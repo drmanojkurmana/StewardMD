@@ -1903,7 +1903,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -2462,10 +2462,50 @@
     gates = gates.slice(0, 3); rows = rows.slice(0, 3);
     return ask ? gates.concat(rows) : rows.concat(gates.slice(0, 2));
   }
+  /* Sums and cut-offs are worked out here, never by the model: it made the gap 1.5 for Na 136, Cl 100, HCO3 12 and called an HbA1c of 6.1% diabetes
+   * (Mac replay 2026-12-19). Same formulas as the calculators (anion_gap, winters, delta_ratio). */
+  function num(q, re) { var m = re.exec(q); return m ? +m[1] : NaN; }
+  function gasAnswer(q) {
+    if (!/\b(?:abg|vbg|blood gas|anion gap|delta|acid[- ]base)\b/i.test(q) || !/\b(?:interpret\w*|anion gap|delta|acid[- ]base|compensat\w*|what (?:is|does) (?:the |this )?(?:abg|gas|disorder))\b/i.test(q)) return "";
+    var N = "[^\\d.;]{0,14}?(\\d{1,3}(?:\\.\\d+)?)", na = num(q, new RegExp("\\b(?:na\\+?|sodium)(?![a-z])" + N, "i")), cl = num(q, new RegExp("\\b(?:cl-?|chloride)(?![a-z])" + N, "i"));
+    var b = num(q, /\b(?:hco3-?|bicarb\w*)(?![a-z\d])[^\d.;]{0,14}?(\d{1,2}(?:\.\d+)?)/i), ph = num(q, /\bph(?![a-z])[^\d.;]{0,8}?([67]\.\d{1,3})/i), co = num(q, /\bp(?:a)?co2\b[^\d.;]{0,14}?(\d{1,3}(?:\.\d+)?)(?!\d|\.\d|\s*kpa)/i);
+    var alb = num(q, /\balb(?:umin)?\b[^\d.;]{0,14}?(\d{1,2}(?:\.\d+)?)/i), r1 = function (x) { return Math.round(x * 10) / 10; };
+    if (!(na >= 100 && na <= 190 && cl >= 60 && cl <= 150 && b >= 1 && b <= 50)) return "";
+    if (alb >= 10) alb = alb / 10;   // g/L
+    var ag = na - cl - b, cag = alb > 0 && alb < 7 ? ag + 2.5 * (4 - alb) : ag, out = [], acid = b < 22 && !(ph >= 7.35), high = cag > 12;
+    out.push("**Anion gap** = " + na + " - (" + cl + " + " + b + ") = **" + r1(ag) + " mEq/L**" + (cag !== ag ? ". Corrected for albumin " + r1(alb) + " g/dL: **" + r1(cag) + " mEq/L**" : "") + " (normal 8 to 12).");
+    if (acid) {
+      var e = 1.5 * b + 8;
+      if (co > 0) out.push("**Compensation** (Winter's formula): expected PaCO2 " + r1(e - 2) + " to " + r1(e + 2) + " mmHg, measured " + co + ". " + (co > e + 2 ? "Higher than expected: respiratory acidosis as well." : co < e - 2 ? "Lower than expected: respiratory alkalosis as well." : "This is the expected breathing response, not a second disorder."));
+      if (high) { var dr = (cag - 12) / (24 - b); out.push("**Delta ratio** = (" + r1(cag) + " - 12) / (24 - " + b + ") = **" + r1(dr) + "**: " + (dr < 0.4 ? "a normal anion gap acidosis is also present." : dr <= 1 ? "combined high and normal anion gap acidosis." : dr <= 2 ? "pure high anion gap acidosis." : "a metabolic alkalosis or chronic respiratory acidosis is also present.")); }
+    }
+    var head = acid ? (high ? "High" : "Normal") + " anion gap metabolic acidosis" + (ph ? " (pH " + ph + ")" : "") : "Anion gap worked out from your numbers";
+    if (acid && high) out.push("**Look for the cause**: lactate, ketones, kidney failure, toxic alcohols and salicylate.");
+    return "**" + head + ".**\n" + out.map(function (x) { return "- " + x; }).join("\n") + "\n\nWorked out from the numbers you typed, with the StewardMD calculator formulas.";
+  }
+  function sugarAnswer(q, d) {
+    var isDm = /\b(?:k\/?c\/?o|known|on|taking) (?:a )?(?:case of )?(?:t[12]dm|dm|diabet\w*|metformin|insulin|glimepiride)\b/i;
+    if (isDm.test(q) || PREG_Q.test(q) || isChildQ(q) || !/\b(?:classif\w*|diagnos\w*|pre-?diabet\w*|is (?:it|this|he|she) (?:a )?(?:diabet\w*|normal|dm)|diabetic\?|interpret\w*)/i.test(q)) return "";
+    var f = num(q, /\b(?:fasting(?: (?:blood|plasma))?(?: (?:glucose|sugar))?|fbs|fpg|fbg)\b[^\d.;]{0,14}?(\d{2,3})\b(?!\s*mmol|\.\d)/i), t = num(q, /\b(?:ogtt|2 ?-?h(?:r|our)?s?(?: (?:ogtt|glucose|pg))?|ppbs)\b[^\d.;]{0,14}?(\d{2,3})\b(?!\s*mmol|\.\d)/i), a = num(q, /\bhba1c\b[^\d.;]{0,14}?(\d{1,2}(?:\.\d+)?)/i);
+    var got = [], worst = 0;
+    function add(n, v, unit, lo, hi, band) { if (!(v > 0)) return; var k = v >= hi ? 2 : v >= lo ? 1 : 0; worst = Math.max(worst, k); got.push("**" + n + " " + v + unit + "**: " + ["normal", "prediabetes", "diabetes range"][k] + " (prediabetes " + band + ")"); }
+    add("Fasting glucose", f, " mg/dL", 100, 126, "100 to 125 by ICMR, 110 to 125 by RSSDI"); add("2-hour glucose", t, " mg/dL", 140, 200, "140 to 199"); add("HbA1c", a, "%", 5.7, 6.5, "5.7 to 6.4%");
+    if (got.length < 2) return "";
+    var bmi = num(q, /\bbmi\b[^\d.;]{0,8}?(\d{2}(?:\.\d+)?)/i);
+    if (bmi) got.push("**BMI " + bmi + "**: " + (bmi >= 25 ? "obese" : bmi >= 23 ? "overweight, not normal," : "not overweight") + " by Asian Indian cut-offs (overweight 23 to 24.9, obese 25 or more)");
+    var plan = []; if (worst === 1) ((d && d.sections) || []).forEach(function (x) { (x.items || []).forEach(function (i) { if (x.kind === "treatment" && /^prediabetes/i.test(i)) plan.push(i); }); });
+    if (worst === 2) plan.push("With no symptoms, confirm with a repeat test before you call it diabetes.");
+    return "**" + ["These numbers are normal.", "This is prediabetes, not diabetes.", "These numbers are in the diabetes range."][worst] + "**\n" + got.map(function (x) { return "- " + x + "."; }).join("\n").replace(/\.\.$/gm, ".") + (plan.length ? "\n\n" + plan.map(function (x) { return "- " + x; }).join("\n") : "") + "\n\nReference: StewardMD Knowledge Base.";
+  }
+  function worked(q) {
+    var g = gasAnswer(q); if (g) return Promise.resolve(g);
+    if (!sugarAnswer(q, null)) return Promise.resolve("");
+    return fetch("/kb/clinical-protocols/type-2-diabetes-management-india.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return sugarAnswer(q, d); });
+  }
   function decisiveTop(pkg, opts) {
     if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || typeof fetch !== "function") return Promise.resolve("");
     var q = String(pkg && (pkg.asked || pkg.question) || "");
-    return loadProtocols().then(function (L0) {
+    return worked(q).then(function (w) { return w || loadProtocols().then(function (L0) {
       // "has GI bleeding last week, thrombolyse?" reads as a new illness; the clot-buster question is still about the patient already being discussed.
       var h = (pkg && pkg.history) || [], was = LYSE_Q.test(q) && h.length ? chatProtocol({ question: h[h.length - 1].q, history: h.slice(0, -1) }, L0) : null;
       var p = was || chatProtocol(pkg, L0); if (!p) return "";
@@ -2478,7 +2518,7 @@
         if (first.length) nowLines(d, pkg).forEach(function (t) { if (top.indexOf(t) < 0 && top.length < 4 && !(LYSE_Q.test(q) && /^absolute contra/i.test(t))) top.push(t); });
         return "**" + TOP_HEAD + ": " + p.title + "**\n" + (NEW_ILL.test(q) && !h.length && !first.length ? shortPlan(d) : "") + top.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
       });
-    }).catch(function () { return ""; });
+    }); }).catch(function () { return ""; });
   }
   var PLACE_Q = /\b(?:where (?:to|do i|should i|shd i) (?:admit|treat)|(?:needs?|does (?:he|she|it) need|shift to|admit (?:to|in)) (?:the )?(?:icu|hdu|ward)|icu or|ward or|send (?:him|her|them|pt|patient)?\s?home|discharge (?:him|her|the patient|pt)|(?:can|should|shd) (?:i|we|he|she) (?:be )?(?:admit|discharge|refer))/i;
   /* The protocol's own one-paragraph plan leads the first answer. Single lines alone were side details: "new TB, regimen?" got the isoniazid-resistant
@@ -2501,6 +2541,8 @@
    * replay 2026-12-19): a doctor with a patient in front of them gets the protocol's own matching lines, word for word, not an error. */
   /* "H pylori positive, regimen and days": the model's version had two of the four drugs, and for gout an old hourly colchicine scheme from memory
    * (common questions, 2026-12-19). A first question about treatment gets the protocol's plan and drugs when the model's own doses are unchecked. */
+  var RX_Q = /\b(?:empiric\w*|treatment|treat|antibiotics?|abx|which drug|what drug|rx)\b/i;
+  var LATER_Q = /\b(?:lifelong|life long|long[- ]term|for how long|rest of (?:his|her) life|counsel\w*|parents? (?:are |r )?(?:panick\w*|asking|worried)|attenders? (?:are |is )?asking)\b/i;
   var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe|criteria|differential|dd|ddx|diagnosis)\b/i;
   function planQ(pkg) {
     var q = String(pkg && pkg.question || "");
@@ -2516,6 +2558,8 @@
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
         var L1 = whole ? planLines(d, pkg) : nowLines(d, pkg, sure);
+        // "Give empirical treatment" for an eschar got two lines about doxycycline and no dose (Mac replay 2026-12-19).
+        if (!whole && !sure && RX_Q.test(String(pkg && pkg.question || "")) && !L1.some(function (t) { return DOSE_IN_TEXT.test(t); })) L1 = L1.slice(0, 2).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         var plan = !sure && !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
         return L1.length || plan ? "**" + TOP_HEAD + ": " + p.title + "**\n" + plan + L1.map(function (t) { return "- " + t; }).join("\n") : "";
       });
@@ -2541,10 +2585,16 @@
       if (onDelta) try { onDelta(s.text); } catch (e) {}
       return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) r.text = s.text + "\n\n" + dropFlagged(r.text, s.bad, s.dosed);
+        if (r && r.text) { var left = dropFlagged(r.text, s.bad, s.dosed); r.text = s.text + "\n\n" + (bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
       });
     });
+  }
+  /* Headings, the database's dose list and the notes, with no sentence of an answer left between them. */
+  function bare(t) {
+    var i = String(t).indexOf("## Answer"), x = i >= 0 ? t.slice(i + 9) : t.indexOf(DB_HEAD) >= 0 ? t.slice(t.indexOf(DB_HEAD) + DB_HEAD.length).replace(/^- \*\*.*$/gm, "") : t;
+    x = x.split("\n").filter(function (ln) { return ln.trim() && !/^\s*(?:#+ |\**#+|\*\*[^*]+\*\*:?\s*$|Reference\b|From MaiK's own|The doses MaiK wrote|Verify against)/.test(ln); }).join(" ");
+    return x.replace(/[^a-z]+/gi, " ").trim().split(" ").length < 5;
   }
   function answerPlain(pkg, opts, onDelta) {
     return decisiveTop(pkg, opts).then(function (top) {
@@ -2553,13 +2603,21 @@
       return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
     });
   }
+  /* From memory it said "stop all oral hypoglycaemic agents and insulin" when TB treatment starts (Mac replay 2026-12-19). Stopping a regular medicine
+   * needs a source, so such lines go from the remembered part. */
+  var STOPS = /^\W*(?:\*\*)?(?:stop|hold|withhold|discontinue|do(?:\*\*)? not(?:\*\*)? start)\b[^.]*\b(?:insulin|hypoglyc\w*|antidiabet\w*|antihypertens\w*|anticoag\w*|antiplatelet\w*|antiepilep\w*|anti-?seizure|steroids?|glimepiride|metformin)\b/i;
+  function dropStops(t) {
+    var i = String(t).indexOf(GENERAL_HEAD); if (i < 0) return t;
+    return t.slice(0, i) + t.slice(i).split("\n").filter(function (ln) { return !STOPS.test(ln.replace(/\*\*/g, "")); }).join("\n");
+  }
   function answerBody(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       var none = r && r.error === EMPTY_ANSWER, own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
-      if (r && r.text) r.text = dropInvented(dropNoDrug(r.text, pkg), pkg);
+      if (r && r.text) r.text = dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg));
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
+      if (LATER_Q.test(String(pkg && pkg.question || ""))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
       var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text));
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
@@ -2569,7 +2627,7 @@
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
         // It stands alone: the model wrote "continue 10 L non-rebreather" under a target of 88 to 92%, and "second bolus" under "transfuse" (Mac replay 2026-12-19).
         if (say && !act2) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
-        if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0 && !isDrugName(ln); }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept !== GENERAL_HEAD ? "\n\n" + kept : ""); return r; }
+        if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0 && !isDrugName(ln); }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept.replace(GENERAL_HEAD, "").replace(/[^a-z]+/gi, " ").trim().split(" ").length > 6 ? "\n\n" + kept : ""); return r; }
         if (!doseOpen(r.text)) return r;
         return doseFinder().then(function (find) {
           r.text = dropFarDoses(r.text, find);
@@ -4899,7 +4957,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, sugarAnswer: sugarAnswer, dropStops: dropStops, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

@@ -176,6 +176,22 @@ test("a first treatment question can be answered by the protocol's plan and its 
   assert.equal(id("22f fever 8 days, step ladder, coated tongue, loose stools. antibiotic to start?"), "enteric-fever");
   assert.equal(id("itching worse at night whole family, burrows in finger webs. rx"), "scabies");
 });
+test("blood gas sums and diabetes cut-offs are worked out, not guessed", async () => {
+  const gas = await top("62M urosepsis CKD 4. ABG: pH 7.24, PaCO2 28 mmHg, HCO3 12 mEq/L, Na 136, Cl 100, Albumin 2.0 g/dL. Interpret this ABG completely, including corrected anion gap and delta-delta ratio.");
+  assert.match(gas, /^\*\*High anion gap metabolic acidosis \(pH 7\.24\)/); assert.match(gas, /= \*\*24 mEq\/L\*\*.*\*\*29 mEq\/L/); assert.match(gas, /24 to 28 mmHg, measured 28\. This is the expected/); assert.match(gas, /\*\*1\.4\*\*: pure high/);
+  assert.equal(L.gasAnswer("abg ph 7.1 hco3 8 na 130 cl 95, start insulin?"), ""); assert.match(L.gasAnswer("interpret abg ph 7.30 pco2 30 hco3 15 na 140 cl 115"), /^\*\*Normal anion gap metabolic acidosis/);
+  const pre = await top("38M BMI 24.5. Fasting blood glucose 116 mg/dL, 2-hr OGTT 152 mg/dL, HbA1c 6.1%. Father has T2DM. Is his BMI normal, and how do I classify and counsel him?");
+  assert.match(pre, /^\*\*This is prediabetes, not diabetes/); assert.match(pre, /2-hour glucose 152/); assert.match(pre, /overweight, not normal/); assert.match(pre, /lose 5 to 10% of weight/);
+  assert.match(L.sugarAnswer("fbs 140 hba1c 7.2 diagnosis?", null), /diabetes range/); assert.equal(L.sugarAnswer("k/c/o dm fbs 140 hba1c 7.2 interpret", null), "");
+});
+test("vasopressor, empirical treatment, stopping medicines and emptied answers", async () => {
+  const say = (q, h) => L.protocolSays({ question: q, asked: q, history: h.map((x) => ({ q: x, a: "" })) }, 0);
+  assert.match(await say("MAP is 54 mmHg despite 30 mL/kg crystalloids, lactate 4.8, and he has new-onset atrial fibrillation with HR 138/min. Which vasopressor do I start first and which should I avoid?", ["62M in ICU with urosepsis and CKD Stage 4"]), /\n- Start noradrenaline if MAP/);
+  assert.match(await say("I found a painless black crusted lesion under her right axilla. Malaria card negative. give empirical treatment", ["45F 7 days fever"]), /Doxycycline[^\n]*100 mg/);
+  const own = "Supported line.\n\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\n- **Stop** all oral hypoglycaemic agents and insulin.\n- Check liver function.";
+  assert.doesNotMatch(L.dropStops(own), /hypoglycaemic/); assert.match(L.dropStops(own), /Check liver function/);
+  assert.equal(L.bare("## Answer\n\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\n\nReference for the checked part: StewardMD Knowledge Base."), true); assert.equal(L.bare("Use paracetamol first and check the level."), false);
+});
 test("an illness the doctor rules out does not choose the protocol", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   for (const q of ["50m bp 162/100 on 2 visits, no dm no ckd. which drug to start", "bp 170/100 without ckd or diabetes, first drug"]) assert.equal(id(q), "hypertension-management-india", q);
