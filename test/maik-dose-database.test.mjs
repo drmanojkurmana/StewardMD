@@ -55,3 +55,8 @@ test("the dose calculator is fetched when it has not been opened yet", async () 
   assert.match(await M.dbDoses("Rasburicase 10 mg IV every 12 hours.", { question: "tumour lysis syndrome", history: [] }), /Rasburicase\*\*: .*tumour lysis.*0\.2 mg\/kg/);
   assert.equal(asked, "dose_calc");
 });
+
+test("a dose whose drug is named in the sentence before is looked up too", async () => {
+  const s = await L.dbDoses("Allopurinol is the first-line agent. Start before chemotherapy. The usual adult dose is 300 mg four times daily.", { question: "tumour lysis syndrome", history: [] });
+  assert.match(s, /\*\*Allopurinol\*\*: /);
+});

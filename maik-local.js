@@ -2097,7 +2097,9 @@
   function dbDoses(text, pkg) {
     try {
       var D = window.SMD_DRUGLINK; if (!D || !D.drugsIn) return Promise.resolve("");
-      var said = String(text || "").replace(/([.!?])\s+(?=[A-Z(])/g, "$1\n").split("\n").filter(function (ln) { return DOSE_IN_TEXT.test(ln); }).join("\n").replace(/\*/g, "");
+      var said = String(text || "").replace(/([.!?])\s+(?=[A-Z(])/g, "$1\n").replace(/\*/g, "").split("\n"), last = "";
+      // "Allopurinol is first line. The usual dose is 300 mg": a dose with no drug in its own sentence belongs to the one named before it.
+      said = said.map(function (ln) { var own = D.drugsIn(ln).length, dose = DOSE_IN_TEXT.test(ln), out = dose ? (own ? ln : last) : ""; if (own) last = ln; return out; }).join("\n");
       var names = D.drugsIn(said).slice(0, 5).map(function (d) { return { g: d.generic, n: d.name || d.generic }; });
       if (!names.length) return Promise.resolve("");
       var q = String(pkg && pkg.question || ""), words = doseWords(q + " " + heldTopic(pkg)), past = (pkg && pkg.history || []).map(function (t) { return t && t.q || ""; }).join(" ");
