@@ -53,7 +53,7 @@ def frame(src, oes, t):
     # Half-width and half-height of the opening: a narrow gap from afar, past the edge of the view at the end.
     w = smooth(0.55, 1.0, t)
     A = 95 + (0.50 * SIDE1 - 95) * w
-    B = 5 + (0.47 * SIDE1 - 5) * w
+    B = 5 + (0.47 * SIDE1 - 5) * w ** 0.75     # opens round, not almond shaped
     th = np.arctan2(dy / B, dx / A)
     wob = 1 + 0.05 * np.sin(3 * th + 0.6) + 0.035 * np.sin(5 * th + 2.1) + 0.02 * np.sin(9 * th)
     rho = np.hypot(dx / A, dy / B) / wob
@@ -74,6 +74,9 @@ def frame(src, oes, t):
     # The lining just inside the rim keeps the warm colour of the throat, and pales further in.
     warm = np.exp(np.minimum(d, 0) / (40 + 60 * w))[..., None]
     inner = inner * shade[..., None] * (1 + warm * (np.array([1.22, 0.80, 0.74]) - 1))
+    # A narrow gap is plain dark: a round lumen showing in a slit reads as an eye.
+    see = smooth(0.35, 0.85, w)
+    inner = inner * see + np.array([46.0, 18.0, 17.0]) * (1 + 0.9 * warm) * (1 - see)
     soft = max(3.0, side / SIZE * 2.5) + 22 * w
     m = np.clip(0.5 - d / (2 * soft), 0, 1)
     m = (m * m * (3 - 2 * m))[..., None]
