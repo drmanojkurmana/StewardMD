@@ -6510,7 +6510,7 @@
           // the selected engine is on-device AND that pack can see AND its projector is downloaded.
           // Cloud/KB answers have no image path, so showing it there would be a dead button.
           '<button class="maik-img" id="maikImg" type="button" hidden title="Read an image or PDF offline" aria-label="Read an image or PDF with the on-device model">' + svg("camera", "smd-ico") + '</button>' +
-          '<input type="file" id="maikImgFile" accept="image/*,application/pdf" hidden>' +
+          '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
           // Model chip: shows what will answer, tap to switch (Cloud / KB only / any downloaded
           // on-device model). It lived in the header's top-right slot, capped at 150px, where a
           // label like "MAiK Lite (not ready)" never fit (owner screenshot, 2026-09-20). The
@@ -8745,6 +8745,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _npNote = _maikTurnNotice; _maikTurnNotice = "";
       var npNoteHTML = _npNote ? ('<div class="maik-np-notice" style="font:500 11.5px/1.35 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin:0 0 8px">' + maikEscH(_npNote) + '</div>') : "";
       var _tierNote = (effortTiersOn() && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+      if (r && r.tierInfo && typeof r.tierInfo.imagesRemaining === "number") {
+        var _ir = r.tierInfo.imagesRemaining;
+        _tierNote = (_tierNote ? _tierNote + " " : "") + (_ir === 1 ? "1 image upload" : _ir + " image uploads") + " left today.";
+      }
       var tierNoteHTML = _tierNote ? ('<div class="maik-tiernote" role="note">' + maikEscH(_tierNote) + '</div>') : "";
       /* Quota: say WHICH limit (owner, 2026-10-10, an owner account saw the bare "usage limit reached"
        * and nobody could tell which of ~10 limits fired). The server's own message when it sent one,
@@ -9549,9 +9553,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _tier = (maikLazyOn() && depth !== "detailed") ? 1 : undefined;   // lazy: bottom line first, except when the doctor asked for detail (audit T17)
             var _regen = _maikRegen; _maikRegen = false;
             var _proof = (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) ? 1 : undefined;
+            var _imgs = (window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudTake) ? window.__MAIK_IMAGES.cloudTake() : [];
+            if (_imgs.length) _tier = undefined;   // an image answer is one full High answer, not a lazy lead
+            var _imgOpt = _imgs.length ? _imgs : undefined;
             var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen });
+              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }, onDelta)
+              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt });
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -9562,7 +9569,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen }).catch(function () { return r; });
+              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }).catch(function () { return r; });
             });
             return call.then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
@@ -9829,6 +9836,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
        */
       var _sentThumb = "";
       try { if (window.__MAIK_IMAGES && window.__MAIK_IMAGES.attached().length) _sentThumb = window.__MAIK_IMAGES.thumb() || ""; } catch (e) {}
+      try { if (!_sentThumb && window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudPending) _sentThumb = window.__MAIK_IMAGES.cloudPending()[0] || ""; } catch (e) {}
       _maikHist.push({ q: q });
       try { if (_mkc) _mkc.cue("send", q); else maikDocCue(maikDocClassify(q)); } catch (e) {}   // the doctor acts out the question (on-device keywords; nothing leaves the phone)
       bubble("you", (_sentThumb ? '<img class="maik-sent-img" alt="Attached image" src="' + _sentThumb + '">' : "") + maikEscH(q));
@@ -9934,7 +9942,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // so it guards rules() and route() alike and never leaks into the next question. Before this, the
       // rules() pass above follow-up resolution (#1360) ignored the calculator card's skip and bounced
       // straight back to the card.
-      var _skipEdge = _maikSkipEdge || !!fromDrugAsk; _maikSkipEdge = false; _maikSkipCalc = false;
+      // Images attached for MaiK Cloud: the question is about the pictures, so no Edge card, calculator or casual reply.
+      var _cloudImgQ = false; try { _cloudImgQ = !!(window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudPending && window.__MAIK_IMAGES.cloudPending().length); } catch (e) {}
+      var _skipEdge = _maikSkipEdge || !!fromDrugAsk || _cloudImgQ; _maikSkipEdge = false; _maikSkipCalc = false;
       if (!_skipEdge && window.SMD_EDGE && SMD_EDGE.rules) {
         var _r0 = null; try { _r0 = SMD_EDGE.rules(q); } catch (e) { _r0 = null; }
         if (_r0) { var _s0 = false; try { _s0 = !!maikEdgeRender(_r0, q); } catch (e) { _s0 = false; } if (_s0) return; }
@@ -9946,6 +9956,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }
       _maikSkipCalc = _skipEdge;   // consumed by maikRoute on this line, so it cannot leak either
       var route = maikRoute(q, active);
+      if (_cloudImgQ && route.kind !== "clinical") route = { kind: "clinical" };
       if (route.kind === "casual") { bubble("ai", '<div class="maik-welcome">' + maikEscH(route.reply) + '</div>'); return; }
       if (route.kind === "calculator") { bubble("ai", maikCalcHTML(route.calc, q)); try { scroll(); } catch (e) {} return; }
       // Topic chip live: the question is about that page's disease, and retrieval leads with its name.
@@ -11135,7 +11146,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // The attached image persists across turns (see __MAIK_IMAGES below); _asked tracks whether it has
     // already been read once, so a second question is a FOLLOW-UP rather than a fresh reading.
     var _pendingImages = [], _pendingThumb = "", _pendingName = "", _asked = false;
+    // MaiK Cloud images (owner, 2026-12-18): up to 3 per question, sent once with the next question and
+    // then cleared, because each image counts toward the plan's daily image limit. The server answers
+    // these at High effort and keeps the count; nothing here is stored.
+    var MAIK_CLOUD_IMG_MAX = 3, _cloudImages = [];
+    function maikCloudMode() {
+      try { var E = window.SMD_MAIK_ENGINE; return !E || !E.effective || E.effective() === "cloud"; } catch (e) { return false; }
+    }
     function maikVisionAvailable() {
+      if (maikCloudMode()) return true;
       try {
         var E = window.SMD_MAIK_ENGINE, L = window.SMD_MAIK_LOCAL;
         if (!E || !L || !L.visionReady) return false;
@@ -11147,7 +11166,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!imgBtn) return;
       var on = maikVisionAvailable();
       if (on) imgBtn.removeAttribute("hidden"); else imgBtn.setAttribute("hidden", "");
-      imgBtn.classList.toggle("has", _pendingImages.length > 0);
+      imgBtn.classList.toggle("has", _pendingImages.length > 0 || _cloudImages.length > 0);
+      var _cl = on && maikCloudMode();
+      imgBtn.title = _cl ? "Add images (up to 3)" : "Read an image or PDF offline";
+      imgBtn.setAttribute("aria-label", _cl ? "Add up to 3 images to your question" : "Read an image or PDF with the on-device model");
       maikRenderAttachChip();
     }
 
@@ -11163,6 +11185,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var cmp = sheet.querySelector(".maik-cmp");
       if (!cmp) return;
       var host = cmp.querySelector("#maikAttach");
+      if (_cloudImages.length && maikCloudMode()) { maikRenderCloudChip(cmp, host); return; }
       if (!_pendingImages.length) { if (host) host.remove(); return; }
       if (!host) {
         host = document.createElement("div");
@@ -11182,13 +11205,77 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (x) x.addEventListener("click", function () { maikClearImages(); });
     }
 
+    function maikRenderCloudChip(cmp, host) {
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "maikAttach";
+        host.className = "maik-attach";
+        cmp.insertBefore(host, cmp.querySelector(".maik-cmp-in"));
+      }
+      var n = _cloudImages.length, th = "";
+      for (var i = 0; i < n; i++) th += '<img class="maik-attach-th" alt="" src="' + _cloudImages[i] + '">';
+      host.innerHTML = th +
+        '<span class="maik-attach-meta">' +
+          '<span class="maik-attach-nm">' + n + (n === 1 ? " image" : " images") + " attached" + '</span>' +
+          '<span class="maik-attach-sub">' + (n < MAIK_CLOUD_IMG_MAX ? "Add up to " + MAIK_CLOUD_IMG_MAX + ". " : "") + "Answered in detail." + '</span>' +
+        '</span>' +
+        '<button type="button" class="maik-attach-x" id="maikAttachX" title="Remove" aria-label="Remove the attached images">' + svg("x", "smd-ico") + '</button>';
+      var x = host.querySelector("#maikAttachX");
+      if (x) x.addEventListener("click", function () { _cloudImages = []; maikSyncImageBtn(); });
+    }
+    // Shrink to about 1600 px JPEG on the phone: enough to read printed values, and a few hundred KB to send.
+    function maikShrinkDataUrl(dataUrl) {
+      return new Promise(function (res, rej) {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var k = Math.min(1, 1600 / Math.max(im.naturalWidth || 1, im.naturalHeight || 1));
+            var cv = document.createElement("canvas");
+            cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+            res(cv.toDataURL("image/jpeg", 0.82));
+          } catch (e) { rej(e); }
+        };
+        im.onerror = function () { rej(new Error("decode")); };
+        im.src = dataUrl;
+      });
+    }
+    function maikCloudImageConsent() {
+      try { if (localStorage.getItem("smd_maik_img_ok") === "1") return true; } catch (e) {}
+      var ok = window.confirm("Images are sent to MaiK Cloud to answer your question and are not saved. Crop out patient names, faces and ID numbers first.");
+      if (ok) { try { localStorage.setItem("smd_maik_img_ok", "1"); } catch (e) {} }
+      return ok;
+    }
+    function maikStageCloudImages(files) {
+      var room = MAIK_CLOUD_IMG_MAX - _cloudImages.length;
+      if (room <= 0) { toast("Up to " + MAIK_CLOUD_IMG_MAX + " images per question."); return; }
+      if (files.length > room) toast("Up to " + MAIK_CLOUD_IMG_MAX + " images per question. Added the first " + room + ".");
+      var picked = Array.prototype.slice.call(files, 0, room);
+      picked.reduce(function (chain, f) {
+        return chain.then(function () {
+          var isPdf = /pdf$/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
+          return (isPdf ? maikPdfFirstPageDataUrl(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
+            if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
+            maikSyncImageBtn();
+          }, function () { toast("Could not attach " + (f.name || "that image") + "."); });
+        });
+      }, Promise.resolve()).then(function () {
+        if (_cloudImages.length && !(qEl.value || "").trim()) qEl.value = "What does this show?";
+        try { qEl.focus(); } catch (e) {}
+      });
+    }
+
     function maikClearImages() {
       _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false;
       maikSyncImageBtn();
     }
     if (imgBtn && imgFile) {
-      imgBtn.addEventListener("click", function () { try { imgFile.value = ""; imgFile.click(); } catch (e) {} });
+      imgBtn.addEventListener("click", function () {
+        if (maikCloudMode() && !maikCloudImageConsent()) return;
+        try { imgFile.value = ""; imgFile.click(); } catch (e) {}
+      });
       imgFile.addEventListener("change", function () {
+        if (maikCloudMode()) { if (imgFile.files && imgFile.files.length) maikStageCloudImages(imgFile.files); return; }
         var f = imgFile.files && imgFile.files[0];
         if (!f) return;
         // Written to a real file and passed by PATH, never base64: mtmd reads the file itself, and a
@@ -11315,6 +11402,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         asked: function () { return _asked; },
         markAsked: function () { _asked = true; maikRenderAttachChip(); },
         thumb: function () { return _pendingThumb; },
+        // Cloud: the images for THIS question, then cleared (each one counts toward today's image limit).
+        cloudPending: function () { return maikCloudMode() ? _cloudImages.slice() : []; },
+        cloudTake: function () { if (!maikCloudMode()) return []; var a = _cloudImages; _cloudImages = []; maikSyncImageBtn(); return a; },
         clear: maikClearImages,
         sync: maikSyncImageBtn
       };

@@ -55,7 +55,7 @@ async function callAi(env, seg, body, opts = {}) {
 test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-lite, HIGH = gemini-3.8-flash with dated 2027 price step-up", () => {
   assert.deepEqual(EFFORT_TIERS, ["low", "medium", "high"]);
   assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
-  assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1017");   // owner 2026-12-10
+  assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1214");   // owner 2026-12-10
   assert.equal(effortTiersOn({}), true);
   assert.equal(effortTiersOn({ MAIK_EFFORT_TIERS: "0" }), false);
 
@@ -72,15 +72,15 @@ test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-l
   assert.equal(cheapestGeminiModel(after25Retire), "gemini-3.1-flash-lite");
   assert.equal(TIER_MODELS.medium, "deepseek:v4@flash");   // owner 2026-12-10
   assert.deepEqual(MODEL_RATES["deepseek:v4@flash"], { in: 0.0073, out: 0.0147 });
-  assert.deepEqual(MODEL_RATES["deepseek:v4.1@flash-1017"], { in: 0.0144, out: 0.0576 });
-  assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1017"), true);
-  assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1017"), -1);
-  assert.equal(envModel("deepseek:v4.1@flash-1017", "fb"), "fb");
+  assert.deepEqual(MODEL_RATES["deepseek:v4.1@flash-1214"], { in: 0.0144, out: 0.0576 });
+  assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1214"), true);
+  assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1214"), -1);
+  assert.equal(envModel("deepseek:v4.1@flash-1214", "fb"), "fb");
   assert.equal(tierModel({}, "low", after25Retire), "openai:gpt@6-luna");
   assert.equal(tierModel({}, "medium", after25Retire), "deepseek:v4@flash");
 
   // High: Gemini 3.8 Flash (default gemini-3.8-flash; $0.75/$3.75 through 2026-12-31, $1.50/$7.50 starting 2027-01-01)
-  assert.equal(tierModel({}, "high", after25Retire), "deepseek:v4.1@flash-1017");
+  assert.equal(tierModel({}, "high", after25Retire), "deepseek:v4.1@flash-1214");
   assert.deepEqual(MODEL_RATES["gemini-3.8-flash"], { in: 0.072, out: 0.360 });
   assert.equal(rateConfirmed({}, "gemini-3.8-flash"), true);
   assert.deepEqual(MODEL_RATE_CHANGES["gemini-3.8-flash"], [{ from: "2027-01-01", in: 0.144, out: 0.720 }]);
@@ -131,7 +131,7 @@ test("entitlement gating: free / trial / free-week / guest NEVER get HIGH; payin
   const freeRes = await resolveExplainTier(env, kv, { doctorKey: "em:u2@example.com", claims: freeClaims, depth: "detailed", now });
   assert.equal(freeRes.requested, "high");
   assert.equal(freeRes.actual, "high");
-  assert.equal(freeRes.model, "deepseek:v4.1@flash-1017");
+  assert.equal(freeRes.model, "deepseek:v4.1@flash-1214");
   assert.equal(freeRes.canUseHigh, true);
   assert.equal(freeRes.pro, false);
   assert.equal(freeRes.highLimit, 2);
@@ -183,7 +183,7 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
     const r1 = await callAi(env, "explain", Object.assign({}, Q, { depth: "detailed", question: Q.question + " 1" }), { headers: { Authorization: "Bearer " + tok } });
     assert.equal(r1.status, 200);
     assert.equal(r1.json.tierInfo.actual, "high");
-    assert.equal(r1.json.tierInfo.model, "deepseek:v4.1@flash-1017");
+    assert.equal(r1.json.tierInfo.model, "deepseek:v4.1@flash-1214");
     assert.equal(r1.json.tierInfo.highUsed, 1);
     assert.equal(r1.json.tierInfo.highRemaining, 1);
     assert.equal(r1.json.tierNote, undefined);
@@ -206,7 +206,7 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
     assert.equal(r3.json.tierNote, "Daily Detailed limit (2 per day) reached. Answered as Balanced.");
     assert.equal(r3.json.tierNote.indexOf("\u2014"), -1, "no em-dash");
     assert.equal(r3.json.tierNote.indexOf("\u2013"), -1, "no en-dash");
-    assert.deepEqual(modelsHit, ["deepseek:v4.1@flash-1017", "deepseek:v4.1@flash-1017", "deepseek:v4@flash"]);
+    assert.deepEqual(modelsHit, ["deepseek:v4.1@flash-1214", "deepseek:v4.1@flash-1214", "deepseek:v4@flash"]);
 
     // Usage & billing status reflect 2/2 used, 0 left
     const uRes = await callAi(env, "usage", null, { method: "GET", headers: { Authorization: "Bearer " + tok } });
@@ -293,7 +293,7 @@ test("metering maths per model in ledgers: Luna < Medium Gemini < High Gemini, w
     // Luna:   2*0.0096 + 1*0.048  = 0.0672 INR (~134 MT)
     // Medium (DeepSeek V4 Flash):   2*0.0073 + 1*0.0147 = 0.0293 INR
     // High (DeepSeek V4.1 Flash):   2*0.0144 + 1*0.0576 = 0.0864 INR
-    const highRate = modelRate({}, "deepseek:v4.1@flash-1017");
+    const highRate = modelRate({}, "deepseek:v4.1@flash-1214");
     const expectedHighCost = 2 * highRate.in + 1 * highRate.out;
     assert.ok(Math.abs(expectedHighCost - 0.0864) < 1e-9);
     assert.ok(Math.abs(low.glob.cost - 0.0672) < 1e-6, "global ledger Luna cost: " + low.glob.cost);
@@ -381,8 +381,8 @@ test("provider fallback order stays unchanged: LOW uses Runware first & falls ba
     const rHighFb = await callAi(env3, "explain", Object.assign({}, Q, { depth: "detailed" }), { headers: { Authorization: "Bearer " + tok } });
     assert.equal(rHighFb.status, 200);
     // owner 2026-12-10: HIGH is DeepSeek V4.1 Flash on Runware, tried first; Gemini is no longer asked.
-    assert.deepEqual(hits, ["runware:deepseek:v4.1@flash-1017"]);
-    assert.equal(rHighFb.json.tierInfo.model, "deepseek:v4.1@flash-1017");
+    assert.deepEqual(hits, ["runware:deepseek:v4.1@flash-1214"]);
+    assert.equal(rHighFb.json.tierInfo.model, "deepseek:v4.1@flash-1214");
     const glob3 = await kv3.get("maik:global:" + istDay(Date.now()), "json");
     assert.ok(Math.abs(glob3.cost - 0.072) < 1e-6, "meters V4.1 rate (1000 in x 0.0144 + 1000 out x 0.0576)");
   } finally { globalThis.fetch = real; }

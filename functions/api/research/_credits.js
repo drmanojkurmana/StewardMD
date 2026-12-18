@@ -34,6 +34,7 @@ import { getCreditRecord, putCreditRecord, getCredits, MT_PER_INR, inrToMt, mtTo
 import { modelRate, envModel, MODEL_HARD_DEFAULT } from "../../_ai_usage.js";
 import { TIER_CEILINGS } from "./_caps.js";
 import { refundCloudFallbackForJob } from "./_cloud_fallback.js";
+import { RUNWARE_DEEPSEEK_MODEL } from "../../_runware.js";
 import DRAFT_OPTIONS from "../../../research-draft-options.js";
 
 export { MT_PER_INR, inrToMt, mtToInr };
@@ -47,10 +48,21 @@ export function microUsdToInr(microUsd, rate) { return Math.round((Number(microU
 export function microUsdToInrExact(microUsd, rate) { return (Math.max(0, Number(microUsd) || 0) / 1e6) * (Number(rate) || 96); }
 export function microUsdToMt(microUsd, rate) { return inrToMt(microUsdToInrExact(microUsd, rate)); }
 
-export function researchTierModel(env, tier) {
+/* Owner 2026-12-18: every ResearchMD AI tier answers on Runware DeepSeek V4.1 Flash 1214, unless
+ * RESEARCH_T1/T2/T3_MODEL pins a Gemini model. The Gemini tier model is the fallback when Runware fails. */
+export function researchFallbackModel(env, tier) {
   if (tier === "T1") return envModel(env && env.RESEARCH_T1_MODEL, MODEL_HARD_DEFAULT);
   if (tier === "T2") return envModel(env && env.RESEARCH_T2_MODEL, "gemini-3.5-flash");
   return envModel(env && env.RESEARCH_T3_MODEL, envModel(env && env.STRONG_MODEL, "gemini-3.5-flash"));
+}
+export function researchTierModel(env, tier) {
+  const pinned = envModel(env && env["RESEARCH_" + tier + "_MODEL"], "");
+  return pinned || RUNWARE_DEEPSEEK_MODEL;
+}
+/* callGemini options that send an AIR id to Runware first and fall back to Gemini elsewhere. */
+export function researchModelOpts(env, tier) {
+  const model = researchTierModel(env, tier);
+  return { model, fallbackModel: researchFallbackModel(env, tier), preferRunware: model.indexOf(":") > 0 };
 }
 
 const TASK_QUOTE_PROFILES = {

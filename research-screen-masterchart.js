@@ -5022,6 +5022,7 @@
       mc = freshState(pid);
       updateFlags();
       draw();
+      loadBanners(pid); // freshState drops the ethics status; without this an approved study stays locked
     } else if (act === "save-phone") {
       saveLocal();
     } else if (act === "to-question" || act === "ask-another") {
