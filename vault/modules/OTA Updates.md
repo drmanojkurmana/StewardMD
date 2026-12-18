@@ -274,8 +274,16 @@ we restart to use new version before restart". His phone sat on "Installing 100%
   `test/run-ota-progress-ui.mjs` (question on phone + iPad, light + dark; Later; Restart now).
 
 
-### Three looks for the question (2026-12-18)
-Owner on the first look (blue download tile, Apple alert): "This looks vibe coded". `askRestart` now has three looks, picked by
-`localStorage smd_ota_ask_style` (`card` default, `sheet`, `banner`): real app icon (`apple-touch-icon.png`), system font, glass
-surface, light and dark, title "StewardMD X is ready". The banner blocks nothing (no dim, `pointer-events:none` outside the box).
-Keep one and drop the others once he picks. Pictures: `test/run-ota-progress-ui.mjs` writes `otp-ask-<style>-<size>-<mode>.jpg`.
+### Three looks, each where it fits (2026-12-18)
+Owner on the first look (blue download tile, Apple alert): "This looks vibe coded". Three looks were made (real app icon
+`apple-touch-icon.png`, system font, glass surface, light and dark). Shown all three he said "Use as per situation", so
+`askSituation()` in `native-ota.js` picks one each time:
+- **wait, show nothing** while he types in a field, dictates (`.smdv-sheet[data-state=recording|listening|transcribing]`), a
+  scribe session listens (`SMD_AMBIENT.live()`, added in `voice-ambient.js`) or a video/audio plays;
+- **card** (centred) when he asks himself (`askRestart(true)`) or on Home after he has said Later once (`smd_ota_later_n`);
+- **sheet** (bottom) for the first ask on Home with nothing open (`#homeV2.on`, no `.v3-screen.on`, centre of screen is Home);
+- **banner** (top, no dim, `pointer-events:none` outside the box) inside any other screen; slides away by itself after 10 s
+  (not a Later) and comes once per app session, then the question waits for Home.
+All still take their turn through `SMD_PROMPT`. `localStorage smd_ota_ask_style` forces one look (tests and pictures only).
+`readyClear()` also clears the Later time and count. Pictures: `test/run-ota-progress-ui.mjs` writes
+`otp-sit-<home-first|home-after-later|in-screen>-<size>-<mode>.jpg`.

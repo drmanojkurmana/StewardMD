@@ -208,11 +208,90 @@ try {
       const cut = await J(`return JSON.stringify([].map.call(document.querySelectorAll("#smdOtaAsk h2, #smdOtaAsk p:not([hidden])"), function (x) { return x.scrollWidth > x.clientWidth + 1 ? x.textContent : ""; }).filter(Boolean));`);
       ok(cut.length === 0, tag + ": no text is cut off: " + JSON.stringify(cut));
       if (style === "banner") ok(d && d.pe === "none" && /rgba\(0, 0, 0, 0\)|transparent/.test(d.dim), tag + ": the banner leaves the screen usable (no dimming)");
-      if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-ask-" + style + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); }
     }
   }
   await ev(`var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) o.click(); localStorage.removeItem("smd_ota_ask_style"); return 1;`);
   await sleep(500);
+
+  /* Owner 2026-12-18, shown the three looks: "Use as per situation". Each look where it fits: the bottom sheet on Home
+   * for the first ask, the centred card on Home once he has said Later, the top banner inside a screen (it blocks
+   * nothing and slides away by itself), and nothing at all while he types, dictates or records. SMD_PROMPT's own
+   * turn-taking (calm period, gap after the last prompt) is skipped here so each case shows at once. */
+  await ev(`window.__realPrompt = window.SMD_PROMPT; window.SMD_PROMPT = { try: function () { return true; }, done: function () {} }; return 1;`);
+  async function clearAsk() {
+    // Close any open question the way a doctor would not see: remove it and reset the module's own record of it.
+    await ev(`var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) { o.click(); } return 1;`);
+    await sleep(500);
+    await ev(`localStorage.removeItem("smd_ota_later_at"); localStorage.removeItem("smd_ota_later_n"); SMD_OTA._askReset(); return 1;`);
+  }
+  async function openScreen() {
+    await ev(`if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else if (window.ELYTE && ELYTE.open) ELYTE.open(); else if (window.SMD_hideHome) SMD_hideHome(); return 1;`);
+    await sleep(900);
+  }
+  async function goHomeNow() { await ev(`if (window.SMD_goHome) SMD_goHome(); return 1;`); await sleep(700); }
+  async function look() { return J(`var e = document.getElementById("smdOtaAsk"); return JSON.stringify(e ? e.className.replace(/\bon\b/, "").trim() : null);`); }
+  const sitShot = async (name, nm, dark) => { if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-sit-" + name + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); } };
+  for (const [nm, w, h] of sizes) for (const dark of [false, true]) {
+    const tag = nm + (dark ? " dark" : " light");
+    await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
+    await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); return 1;`);
+    // 1. Home, first ask: the bottom sheet.
+    await clearAsk(); await goHomeNow();
+    ok(await J(`return JSON.stringify(SMD_OTA._askSituation(false));`) === "sheet", tag + ": on Home the first ask is the bottom sheet");
+    await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+    ok(await look() === "oa-sheet", tag + ": the bottom sheet appears on Home: " + await look());
+    await sitShot("home-first", nm, dark);
+    // 2. Home after Later: the centred card (once the day has passed).
+    await ev(`document.querySelector("#smdOtaAsk .oa-later").click(); return 1;`); await sleep(600);
+    ok(await ev(`return localStorage.getItem("smd_ota_later_n") === "1";`) === true, tag + ": Later is counted");
+    await ev(`localStorage.setItem("smd_ota_later_at", String(Date.now() - 25 * 3600 * 1000)); SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+    ok(await look() === "oa-card", tag + ": the next day, after a Later, Home shows the centred card: " + await look());
+    await sitShot("home-after-later", nm, dark);
+    // 3. Inside a screen: the top banner, which blocks nothing and slides away by itself.
+    await clearAsk(); await openScreen();
+    ok(await J(`return JSON.stringify(SMD_OTA._askSituation(false));`) === "banner", tag + ": inside a screen it is the top banner");
+    await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+    ok(await look() === "oa-banner", tag + ": the banner appears inside the screen: " + await look());
+    await sitShot("in-screen", nm, dark);
+    if (nm === "phone" && !dark) {
+      await sleep(10600);
+      ok(await look() === null, "the banner slides away by itself after about 10 seconds");
+      ok(await ev(`return !localStorage.getItem("smd_ota_later_at") && !!SMD_OTA.ready();`) === true, "sliding away is not a Later: the update still waits");
+      await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+      ok(await look() === null, "inside a screen the banner comes once; after that the question waits for Home");
+      await goHomeNow(); await sleep(2400);
+      ok(await look() === "oa-sheet", "back on Home, the waiting question shows as the bottom sheet: " + await look());
+    }
+    await goHomeNow();
+  }
+  // 4. Busy: no question at all while he types, dictates or records; it shows once he stops.
+  await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await ev(`document.body.classList.remove("dark"); document.documentElement.classList.remove("dark"); return 1;`);
+  await clearAsk(); await goHomeNow();
+  await ev(`var i = document.createElement("input"); i.id = "__typing"; i.type = "text"; i.style.cssText = "position:fixed;top:0;left:0;opacity:0.01"; document.body.appendChild(i); i.focus(); return 1;`);
+  await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+  ok(await look() === null, "while he is typing in a field, nothing appears");
+  await ev(`var i = document.getElementById("__typing"); i.blur(); i.remove(); return 1;`); await sleep(2400);
+  ok(await look() === "oa-sheet", "once he stops typing, the question shows: " + await look());
+  await clearAsk();
+  await ev(`var d = document.createElement("div"); d.id = "__dict"; d.className = "smdv-sheet"; d.setAttribute("data-state", "recording"); document.body.appendChild(d); return 1;`);
+  await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+  ok(await look() === null, "while dictation is recording, nothing appears");
+  await ev(`document.getElementById("__dict").setAttribute("data-state", "idle"); return 1;`); await sleep(2400);
+  ok(await look() === "oa-sheet", "when dictation stops, the question shows");
+  await ev(`document.getElementById("__dict").remove(); return 1;`);
+  await clearAsk();
+  await ev(`window.__realAmb = window.SMD_AMBIENT; window.SMD_AMBIENT = { live: function () { return !!window.__ambLive; } }; window.__ambLive = true; SMD_OTA.askRestart(); return 1;`); await sleep(2400);
+  ok(await look() === null, "while a scribe session is listening, nothing appears");
+  await ev(`window.__ambLive = false; return 1;`); await sleep(2400);
+  ok(await look() === "oa-sheet", "when the scribe session stops, the question shows");
+  await ev(`window.SMD_AMBIENT = window.__realAmb; return 1;`);
+  // 5. He asks for it himself (askRestart(true)): the centred card, wherever he is.
+  await clearAsk();
+  ok(await J(`return JSON.stringify(SMD_OTA._askSituation(true));`) === "card", "when he asks for it himself, it is the centred card");
+  await clearAsk();
+  await ev(`window.SMD_PROMPT = window.__realPrompt; return 1;`);
+
   await ev(`localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
   await sleep(600);
   await ev(`document.body.classList.remove("dark"); document.documentElement.classList.remove("dark"); return 1;`);
