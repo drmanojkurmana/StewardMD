@@ -280,6 +280,11 @@
    "label": "CDC. US MEC 2024, Appendix: postpartum and breastfeeding categories (MMWR Recomm Rep 2024;73(4))",
    "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm",
    "short": "US MEC 2024"
+  },
+  "who-cxscreen-2021": {
+   "label": "WHO. Guideline for screening and treatment of cervical pre-cancer lesions, 2nd edition, 2021",
+   "url": "https://www.who.int/news/item/06-07-2021-new-recommendations-for-screening-and-treatment-to-prevent-cervical-cancer",
+   "short": "WHO cervical screening 2021"
   }
  },
  "emergencies": [
@@ -361,7 +366,12 @@
     }
    ],
    "drill": "pph",
-   "tool": null
+   "tool": null,
+   "learn": [
+    "ob6-pph-first-response",
+    "ob6-pph-escalation",
+    "obr3-moh-resuscitation"
+   ]
   },
   {
    "id": "eclampsia",
@@ -441,7 +451,11 @@
     }
    ],
    "drill": "eclampsia",
-   "tool": "mgso4"
+   "tool": "mgso4",
+   "learn": [
+    "ob5-eclampsia",
+    "ob5-magnesium"
+   ]
   },
   {
    "id": "shoulder",
@@ -515,7 +529,10 @@
    "drugs": [],
    "drill": "shoulder",
    "tool": null,
-   "recogniseGeneric": true
+   "recogniseGeneric": true,
+   "learn": [
+    "ob10-shoulder"
+   ]
   },
   {
    "id": "cord",
@@ -602,7 +619,11 @@
     }
    ],
    "drugs": [],
-   "drill": "collapse"
+   "drill": "collapse",
+   "learn": [
+    "obr4-collapse-first-minutes",
+    "obr4-collapse-causes"
+   ]
   },
   {
    "id": "rupture",
@@ -660,6 +681,10 @@
      "kind": "em",
      "id": "neonate"
     }
+   ],
+   "learn": [
+    "ob10-rupture",
+    "obr5-tolac-labour"
    ]
   },
   {
@@ -708,7 +733,10 @@
      "id": "pph"
     }
    ],
-   "drugs": []
+   "drugs": [],
+   "learn": [
+    "obr4-afe"
+   ]
   },
   {
    "id": "sepsis",
@@ -765,6 +793,9 @@
      "kind": "em",
      "id": "arrest"
     }
+   ],
+   "learn": [
+    "obr4-maternal-sepsis"
    ]
   },
   {
@@ -826,6 +857,10 @@
      "kind": "em",
      "id": "fetal"
     }
+   ],
+   "learn": [
+    "ob6-abruption",
+    "ob6-aph-approach"
    ]
   },
   {
@@ -878,7 +913,11 @@
      "id": "praevia-plan"
     }
    ],
-   "drugs": []
+   "drugs": [],
+   "learn": [
+    "ob6-placenta-previa",
+    "ob6-aph-approach"
+   ]
   },
   {
    "id": "fetal",
@@ -945,6 +984,10 @@
      "id": "ctg",
      "title": "CTG classification"
     }
+   ],
+   "learn": [
+    "ob12-ctg-decels",
+    "ob12-ctg-read"
    ]
   },
   {
@@ -1022,6 +1065,9 @@
      "id": "",
      "title": "Neonatal tools"
     }
+   ],
+   "learn": [
+    "ob3-newborn-first-minutes"
    ]
   }
  ],
@@ -1050,6 +1096,10 @@
    ],
    "refs": [
     "who-anc-2016"
+   ],
+   "learn": [
+    "ob2-schedule-pmsma",
+    "ob2-investigations-scans"
    ]
   },
   {
@@ -1090,7 +1140,10 @@
     "mohfw-gdm-2018",
     "ada-2026-s15"
    ],
-   "tool": "dipsi"
+   "tool": "dipsi",
+   "learn": [
+    "ob7-gdm"
+   ]
   },
   {
    "id": "htn",
@@ -1124,6 +1177,10 @@
    ],
    "refs": [
     "nice-ng133"
+   ],
+   "learn": [
+    "ob5-classification",
+    "ob5-bp-control"
    ]
   },
   {
@@ -1160,7 +1217,43 @@
     "nice-ng133",
     "fogsi-hdp-2019",
     "ada-2026-s15"
-   ]
+   ],
+   "learn": [
+    "ob5-pathophysiology"
+   ],
+   "check": {
+    "groups": [
+     {
+      "label": "High risk (1 is enough)",
+      "need": 1,
+      "items": [
+       "Hypertensive disease in a previous pregnancy",
+       "Chronic kidney disease",
+       "Autoimmune disease such as SLE or antiphospholipid syndrome",
+       "Type 1 or type 2 diabetes",
+       "Chronic hypertension"
+      ]
+     },
+     {
+      "label": "Moderate risk (2 or more)",
+      "need": 2,
+      "items": [
+       "First pregnancy",
+       "Age 40 or more",
+       "More than 10 years since the last pregnancy",
+       "BMI 35 or more at the first visit",
+       "Family history of pre-eclampsia",
+       "Multiple pregnancy"
+      ]
+     }
+    ],
+    "yes": "Advise aspirin 75 to 150 mg once a day from 12 weeks until birth.",
+    "no": "These ticks do not meet the NICE criteria for aspirin.",
+    "x": true,
+    "refs": [
+     "nice-ng133"
+    ]
+   }
   },
   {
    "id": "vaccines",
@@ -1186,6 +1279,9 @@
    ],
    "refs": [
     "cdc-vax-preg"
+   ],
+   "learn": [
+    "ob2-supplements-vaccines"
    ]
   },
   {
@@ -1213,7 +1309,10 @@
    "refs": [
     "cdc-spr-2024-ec"
    ],
-   "tool": "mec"
+   "tool": "mec",
+   "learn": [
+    "gy8-emergency"
+   ]
   },
   {
    "id": "infertility",
@@ -1255,6 +1354,10 @@
    ],
    "refs": [
     "asrm-2026"
+   ],
+   "learn": [
+    "gy7-when-to-look",
+    "gy7-treatment-ladder"
    ]
   },
   {
@@ -1299,6 +1402,10 @@
    "refs": [
     "who-acs-2022",
     "nice-ng25"
+   ],
+   "learn": [
+    "ob8-preterm-steroids",
+    "ob8-tocolysis"
    ]
   },
   {
@@ -1334,6 +1441,10 @@
    ],
    "refs": [
     "fogsi-anc-2023"
+   ],
+   "learn": [
+    "ob2-supplements-vaccines",
+    "ob9-rh-antid"
    ]
   },
   {
@@ -1365,6 +1476,9 @@
    "refs": [
     "mohfw-td",
     "fogsi-anc-2023"
+   ],
+   "learn": [
+    "ob2-supplements-vaccines"
    ]
   },
   {
@@ -1403,6 +1517,9 @@
    ],
    "refs": [
     "cdc-sti-2021-pid"
+   ],
+   "learn": [
+    "gy4-pid"
    ]
   },
   {
@@ -1439,6 +1556,9 @@
     "cdc-sti-2021-bv",
     "cdc-sti-2021-vvc",
     "cdc-sti-2021-chart"
+   ],
+   "learn": [
+    "gy4-discharge"
    ]
   },
   {
@@ -1469,6 +1589,10 @@
    ],
    "refs": [
     "cdc-sti-2021-chart"
+   ],
+   "learn": [
+    "gy4-cervicitis",
+    "ob7-syphilis"
    ]
   },
   {
@@ -1495,6 +1619,9 @@
    ],
    "refs": [
     "idsa-asb-2019"
+   ],
+   "learn": [
+    "ob7-uti"
    ]
   },
   {
@@ -1659,6 +1786,55 @@
    "refs": [
     "delphi-fgr-2016",
     "isuog-fgr-2020"
+   ],
+   "learn": [
+    "obr1-fgr-definition",
+    "obr1-doppler-surveillance",
+    "obr1-fgr-delivery"
+   ]
+  },
+  {
+   "id": "cxscreen",
+   "group": "Gynae oncology",
+   "title": "Cervical screening (WHO 2021)",
+   "x": true,
+   "rows": [
+    [
+     "First choice",
+     "HPV DNA test, in a screen-and-treat or a screen, triage and treat approach"
+    ],
+    [
+     "Start",
+     "Age 30; age 25 for women living with HIV"
+    ],
+    [
+     "Interval, HPV DNA",
+     "Every 5 to 10 years; every 3 to 5 years for women living with HIV"
+    ],
+    [
+     "Where HPV DNA is not yet available",
+     "VIA or cytology every 3 years"
+    ],
+    [
+     "Priority",
+     "Women aged 30 to 49"
+    ],
+    [
+     "After 50",
+     "Stop after two consecutive negative results"
+    ],
+    [
+     "Self-sampling",
+     "The HPV DNA test can use a sample the woman collects herself"
+    ]
+   ],
+   "refs": [
+    "who-cxscreen-2021"
+   ],
+   "learn": [
+    "gy10-who-when",
+    "gy10-three-tests",
+    "gy10-positive-result"
    ]
   },
   {
@@ -1717,6 +1893,10 @@
    ],
    "refs": [
     "figo-cervix-2021"
+   ],
+   "learn": [
+    "gy12-cervix",
+    "gyr5-cervix"
    ]
   },
   {
@@ -1743,6 +1923,9 @@
    ],
    "refs": [
     "who-pnc-2022"
+   ],
+   "learn": [
+    "ob4-postnatal-care"
    ]
   },
   {
@@ -1773,6 +1956,9 @@
    ],
    "refs": [
     "ata-2017"
+   ],
+   "learn": [
+    "ob7-thyroid"
    ]
   },
   {
@@ -1807,6 +1993,10 @@
    ],
    "refs": [
     "nams-2022"
+   ],
+   "learn": [
+    "gy9-hrt-who",
+    "gy9-hrt-regimens"
    ]
   },
   {
@@ -1879,7 +2069,10 @@
    "refs": [
     "figo-endo-2023"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr5-endometrium"
+   ]
   },
   {
    "id": "figo-ovary",
@@ -1946,7 +2139,11 @@
    "refs": [
     "figo-ovary-2014"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr5-ovary",
+    "gy12-ovarian"
+   ]
   },
   {
    "id": "figo-vulva",
@@ -1993,7 +2190,10 @@
    "refs": [
     "figo-vulva-2021"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gy12-staging"
+   ]
   },
   {
    "id": "cancer-referral",
@@ -2032,7 +2232,10 @@
    "refs": [
     "nice-ng12"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr5-adnexal-triage"
+   ]
   },
   {
    "id": "pmb",
@@ -2069,7 +2272,10 @@
     "acog-co734",
     "nice-ng12"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gy12-pmb"
+   ]
   },
   {
    "id": "aub",
@@ -2113,7 +2319,11 @@
    "refs": [
     "figo-aub-2023"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gy2-palm-coein",
+    "gy2-aub-care"
+   ]
   },
   {
    "id": "early",
@@ -2169,7 +2379,12 @@
    "refs": [
     "nice-ng126"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr7-pul-hcg",
+    "gyr7-ectopic",
+    "gyr7-miscarriage"
+   ]
   },
   {
    "id": "abortion",
@@ -2216,7 +2431,10 @@
    "refs": [
     "who-abortion-2022"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr8-mtp-practice"
+   ]
   },
   {
    "id": "mtp",
@@ -2251,7 +2469,11 @@
    "refs": [
     "mtp-act-2021"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr8-mtp-act",
+    "ob10-mtp"
+   ]
   },
   {
    "id": "twins",
@@ -2291,7 +2513,11 @@
    "refs": [
     "nice-ng137"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "ob9-twins-chorion",
+    "obr2-chorionicity-surveillance"
+   ]
   },
   {
    "id": "praevia-plan",
@@ -2330,7 +2556,11 @@
    "refs": [
     "rcog-gtg27a"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "obr3-pas-diagnosis",
+    "obr3-pas-birth-plan"
+   ]
   },
   {
    "id": "mastitis",
@@ -2369,7 +2599,10 @@
    "refs": [
     "abm-36"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "ob4-breast-problems"
+   ]
   },
   {
    "id": "ppcontra",
@@ -2416,7 +2649,10 @@
    "refs": [
     "cdc-us-mec-2024-app"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "ob4-postpartum-contraception"
+   ]
   },
   {
    "id": "pcos",
@@ -2456,7 +2692,11 @@
    "refs": [
     "pcos-2023"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gy3-diagnose",
+    "gy3-manage"
+   ]
   },
   {
    "id": "semen",
@@ -2500,7 +2740,10 @@
    "refs": [
     "who-semen-2021"
    ],
-   "x": true
+   "x": true,
+   "learn": [
+    "gy7-semen"
+   ]
   }
  ],
  "calcGroups": [
@@ -3596,6 +3839,12 @@
      "kind": "ref",
      "id": "figo-cervix"
     }
+   ],
+   "xlinks": [
+    {
+     "kind": "ref",
+     "id": "cxscreen"
+    }
    ]
   },
   {
@@ -4222,7 +4471,11 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "gyr7-pul-hcg",
+    "ob11-ectopic-dx"
+   ]
   },
   {
    "id": "pelvic-pain",
@@ -4348,7 +4601,11 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "ob11-ectopic-dx",
+    "gy4-pid"
+   ]
   },
   {
    "id": "discharge",
@@ -4451,7 +4708,11 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "gy4-discharge",
+    "gy4-syndromic"
+   ]
   },
   {
    "id": "aub-tree",
@@ -4561,7 +4822,11 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "gy2-palm-coein",
+    "gy2-aub-care"
+   ]
   },
   {
    "id": "pmb-tree",
@@ -4662,7 +4927,10 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "gy12-pmb"
+   ]
   },
   {
    "id": "amenorrhoea",
@@ -4770,7 +5038,11 @@
      ]
     }
    },
-   "x": true
+   "x": true,
+   "learn": [
+    "gy2-amenorrhoea",
+    "gyr2-primary-amenorrhoea"
+   ]
   }
  ],
  "library": [

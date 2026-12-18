@@ -151,3 +151,17 @@ html.tcl-lift #smdKit { z-index: 1200; }
   .tok-root .sp-top, .tok-root .tcl-tools, .tok-root .tcl-mynote, .tok-root .tcl-timer, .tok-root .tcl-acts, .tok-root .tcl-copy, .tok-root .ln-tabs { display: none !important; }
   .tok-root .sp-scroll.tcl-dark { background: #fff; color: #000; --sp-text: #000; --sp-mut: #333; --sp-bg: #fff; --sp-s1: #fff; --sp-card: #fff; --sp-line: #999; --sp-bad: #b3261e; }
 }
+
+/* Fourth round: the Emergency button on every card's toolbar, and the Learn links. */
+.tcl-tool.tcl-tool-sos { background: #b3261e; color: #fff; border-color: #b3261e; }
+.tcl-learn { margin-top: 16px; }
+@media print { .tcl-learn, .tcl-tool-sos { display: none !important; } }
+
+.tcl-check { margin-top: 16px; }
+.tcl-chkg { border: 1px solid var(--sp-line, #ddd); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.tcl-chkg legend { font-weight: 600; padding: 0 4px; }
+.tcl-chki { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; min-height: 32px; }
+.tcl-chki input { width: 22px; height: 22px; flex: none; }
+.tcl-chkout { font-weight: 600; padding: 10px 12px; border-radius: 10px; background: var(--sp-card, #f4f4f4); }
+.tcl-chkout.yes { background: #e6f4ea; color: #0b5d1e; }
+@media print { .tcl-check form { display: none; } }

@@ -297,3 +297,23 @@ test("the fourth-round emergency and reference cards read as the guidelines give
   assert.match(q("pcos")["Polycystic ovary on ultrasound"], /^20 or more follicles per ovary/);
   assert.match(q("figo-vulva")["IA"], /2 cm or less, stromal invasion 1 mm or less/);
 });
+
+test("every Learn link names a lesson that exists in Learn", () => {
+  const ix = JSON.parse(readFileSync(new URL("../tokos/learn/index.json", import.meta.url), "utf8")).lessons;
+  let n = 0;
+  for (const arr of ["emergencies", "quick", "trees"]) for (const x of data[arr]) for (const l of x.learn || []) { n++; assert.ok(ix[l], arr + " " + x.id + " links an unknown lesson " + l); }
+  assert.ok(n >= 60, "cards link their lessons: " + n);
+  const bad = JSON.parse(RAW); bad.quick[0].learn = ["no-such-lesson"];
+  assert.match(C.validate(bad, { ...known(), lessons: Object.keys(ix) }).join("\n"), /unknown lesson no-such-lesson/);
+});
+
+test("the aspirin checker asks the NICE NG133 factors and the rule its card gives", () => {
+  const q = data.quick.find((x) => x.id === "aspirin"), c = q.check, rows = Object.fromEntries(q.rows);
+  assert.deepEqual(c.groups.map((g) => g.need), [1, 2]);
+  assert.equal(c.groups[0].items.length, 5); assert.equal(c.groups[1].items.length, 6);
+  assert.match(rows["Give if"], /1 high-risk factor, or more than 1 moderate-risk factor/);
+  assert.match(c.yes, /75 to 150 mg once a day from 12 weeks/);
+  assert.deepEqual(c.refs, ["nice-ng133"]);
+  const bad = JSON.parse(RAW); bad.quick.find((x) => x.id === "aspirin").check.groups[1].need = 1.5;
+  assert.match(C.validate(bad, known()).join("\n"), /a whole need/);
+});

@@ -133,6 +133,25 @@
       (n.xlinks || []).forEach(function (l) { link(w, l); });
     });
     (d.emergencies || []).forEach(function (e) { (e.related || []).forEach(function (l) { link("emergency " + e.id + " related", l); }); });
+    // "learn": lesson ids in Learn (tokos/learn/index.json); checked when the lesson list is known.
+    ["emergencies", "quick", "trees"].forEach(function (arr) {
+      (d[arr] || []).forEach(function (x) {
+        if (x.learn == null) return;
+        if (!Array.isArray(x.learn) || !x.learn.length) return p.push(arr + " " + x.id + ": learn must be a list of lesson ids");
+        if (known.lessons) x.learn.forEach(function (l) { if (known.lessons.indexOf(l) < 0) p.push(arr + " " + x.id + ": unknown lesson " + l); });
+      });
+    });
+    // A tick-box checker on a quick card: groups of items, each with how many ticks are enough.
+    (d.quick || []).forEach(function (q) {
+      var c = q.check;
+      if (c == null) return;
+      var w = "quick " + q.id + " check";
+      if (!Array.isArray(c.groups) || !c.groups.length || !c.yes || !c.no) return p.push(w + ": groups, yes and no are required");
+      c.groups.forEach(function (g, i) {
+        if (!g.label || !(g.need >= 1) || Math.floor(g.need) !== g.need || !Array.isArray(g.items) || g.items.length < g.need) p.push(w + " group " + i + ": label, a whole need and at least that many items");
+      });
+      refList(w, c.refs);
+    });
     // A decision tree: every answer leads to a node that exists, every node can be reached from the start, and every
     // outcome names its guideline (or is marked generic, as "refer" or "examine" advice that needs none).
     (d.trees || []).forEach(function (t) {
@@ -308,6 +327,12 @@
     mineEdit: T("Edit card", "कार्ड बदलें"),
     mineDel: T("Delete card", "कार्ड हटाएँ"),
     mineDelQ: T("Delete this card from this phone?", "यह कार्ड इस फ़ोन से हटाएँ?"),
+    learnThis: T("Learn this", "यह सीखें"),
+    checkT: T("Check her risk", "जोखिम जाँचें"),
+    checkNote: T("Ticks stay on this screen only and are not saved.", "टिक केवल इसी स्क्रीन पर रहते हैं, सेव नहीं होते।"),
+    checkNone: T("Tick what applies.", "जो लागू हो उसे टिक करें।"),
+    learnLine: T("The lessons behind this card, in Learn", "इस कार्ड के पीछे के पाठ, Learn में"),
+    sosShort: T("Emergency", "आपातकाल"),
     mineEmpty: T("No cards yet. Add your unit's own protocol.", "अभी कोई कार्ड नहीं। अपनी यूनिट का प्रोटोकॉल जोड़ें।"),
     mineNeed: T("Enter a title.", "शीर्षक दर्ज करें।"),
     mineFull: T("You can keep 40 cards. Delete one first.", "आप 40 कार्ड रख सकते हैं। पहले एक हटाएँ।"),
@@ -382,7 +407,8 @@
       tools: host._tools.map(function (x) { return x.id; }),
       drills: host._sims.map(function (x) { return x.id; }),
       explorers: host._explore.map(function (x) { return x.id; }),
-      mec: mecModel() ? mecModel().inputs[0].options.map(function (o) { return o.value; }) : []
+      mec: mecModel() ? mecModel().inputs[0].options.map(function (o) { return o.value; }) : [],
+      lessons: C.lessons ? Object.keys(C.lessons) : null
     };
   }
   function load() {
@@ -391,7 +417,10 @@
     C.loading = I.getJSON("clinic.json").then(function (d) {
       C.data = d;
       // The Review Desk ledger: a card a named reviewer approved says so. A missing ledger changes nothing.
-      return Promise.resolve(I.getJSON("reviews.json")).then(function (r) { C.ledger = (r && r.items) || {}; }, function () { C.ledger = {}; }).then(function () { return d; });
+      return Promise.resolve(I.getJSON("reviews.json")).then(function (r) { C.ledger = (r && r.items) || {}; }, function () { C.ledger = {}; })
+        // The Learn index gives the "Learn this" links their titles; without it the links are simply left off.
+        .then(function () { return Promise.resolve(I.getJSON("learn/index.json")).then(function (x) { C.lessons = (x && x.lessons) || null; }, function () { C.lessons = null; }); })
+        .then(function () { return d; });
     }, function () { C.err = true; C.loading = null; return null; });
     return C.loading;
   }
@@ -605,7 +634,7 @@
     var note = foot != null ? foot : r && r.status === "reviewed" && r.reviewer ? s("reviewed", { r: r.reviewer }) : s("note", { d: fmtDate(C.data.checked) });
     I.paint(I.top(D_t(STR.backClinic), en(title), sub ? en(sub) : "", I.langBtn()) +
       '<div class="sp-scroll sp-pad' + (opts.dark ? " tcl-dark" : "") + '"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
-      (opts.fav ? toolsBar(opts.fav, title) : "") + '<div class="tcl-body">' + body + "</div>" + (opts.fav ? noteHtml(opts.fav) : "") +
+      (opts.fav ? toolsBar(opts.fav, title) : "") + '<div class="tcl-body">' + body + "</div>" + (opts.fav ? learnHtml(opts.fav) + noteHtml(opts.fav) : "") +
       (note ? '<p class="sp-note">' + note + "</p>" : "") + "</div></div>", focusSel);
   }
   function D_t(o) { return o[L()] || o.en; }
@@ -640,7 +669,36 @@
         (q.tool && tool(q.tool) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcltool" data-t="' + esc(q.tool) + '">' + ico("calc") + " " + s("openTool") + "</button>" : "") +
         (q.drill && sim(q.drill) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcldrill" data-t="' + esc(q.drill) + '">' + ico("target") + " " + s("drill") + "</button>" : "") +
         "</div>" : "") +
-      refSection(q.refs), focusSel, null, "clinic-ref-" + id, { fav: "ref:" + id });
+      (q.check && vis(q.check) ? checkHtml(q.check) : "") +
+      refSection(q.refs.concat(q.check && vis(q.check) ? q.check.refs : [])), focusSel, null, "clinic-ref-" + id, { fav: "ref:" + id });
+    if (q.check && vis(q.check)) checkWire(q.check);
+  }
+  // A tick-box checker (fourth round): nothing is stored; the result updates as boxes are ticked.
+  function checkHtml(c) {
+    return '<section class="tcl-check" aria-labelledby="tclChkH"><h2 class="sp-h2" id="tclChkH">' + s("checkT") + '</h2><form id="tclChk">' +
+      c.groups.map(function (g, gi) {
+        return '<fieldset class="tcl-chkg"><legend>' + en(g.label) + "</legend>" + g.items.map(function (it, ii) {
+          return '<label class="tcl-chki"><input type="checkbox" data-g="' + gi + '" value="' + ii + '"> <span>' + en(it) + "</span></label>";
+        }).join("") + "</fieldset>";
+      }).join("") + '</form><p class="tcl-chkout" id="tclChkOut" role="status" aria-live="polite">' + s("checkNone") + "</p>" +
+      '<p class="sp-small">' + s("checkNote") + refChips(c.refs) + "</p></section>";
+  }
+  function checkResult(c, ticked) {
+    var any = false, n = c.groups.map(function () { return 0; });
+    ticked.forEach(function (g) { n[g]++; any = true; });
+    if (!any) return null;
+    return c.groups.some(function (g, i) { return n[i] >= g.need; });
+  }
+  function checkWire(c) {
+    var f = G.document.getElementById("tclChk");
+    if (!f) return;
+    f.addEventListener("change", function () {
+      var t = [].filter.call(f.querySelectorAll("input"), function (x) { return x.checked; }).map(function (x) { return +x.getAttribute("data-g"); });
+      var r = checkResult(c, t), out = G.document.getElementById("tclChkOut");
+      if (!out) return;
+      out.className = "tcl-chkout" + (r === true ? " yes" : "");
+      out.innerHTML = r === null ? s("checkNone") : en(r ? c.yes : c.no);
+    });
   }
 
   function copyBtn(text) {
@@ -1046,7 +1104,19 @@
       '<button type="button" class="tcl-tool" data-act="tclfav" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + ico("star") + "<span>" + s(on ? "favDel" : "favAdd") + "</span></button>" +
       '<button type="button" class="tcl-tool" data-act="tclshare" data-t="' + esc(title) + '">' + ico("share") + "<span>" + s("share") + "</span></button>" +
       (!native() && typeof G.print === "function" ? '<button type="button" class="tcl-tool" data-act="tclprint">' + ico("print") + "<span>" + s("print") + "</span></button>" : "") +
+      '<button type="button" class="tcl-tool tcl-tool-sos" data-act="tclsos">' + ico("siren") + "<span>" + s("sosShort") + "</span></button>" +
       "</div>";
+  }
+  // "Learn this": the Learn lessons a card names (its "learn" list), opened in Learn. Lessons the index does not know are left off.
+  function learnHtml(k) {
+    var m = /^(em|ref|tree):(.+)$/.exec(k || ""), x = null;
+    if (!m || !C.lessons) return "";
+    x = m[1] === "em" ? em(m[2]) : m[1] === "ref" ? qref(m[2]) : tree(m[2]);
+    var b = ((x && x.learn) || []).filter(function (l) { return C.lessons[l]; }).map(function (l) {
+      var t = C.lessons[l].title, name = t && typeof t === "object" ? (t[L()] || t.en) : t;
+      return '<button type="button" class="sp-btn sec sp-wide" data-act="lesson" data-l="' + esc(l) + '">' + ico("book") + " " + esc(name || l) + "</button>";
+    }).join("");
+    return b ? '<section class="tcl-learn"><h2 class="sp-h2">' + s("learnThis") + '</h2><p class="sp-small">' + s("learnLine") + '</p><div class="tcl-acts">' + b + "</div></section>" : "";
   }
   function noteHtml(k) {
     var t = notes()[k] || "";
@@ -1247,5 +1317,5 @@
   A.tcldrill = function (b) { goFrom(sim(b.getAttribute("data-t"))); };
 
   host.registerHome({ id: "clinic", icon: "steth", title: STR.clinic, line: STR.clinicLine, enabled: enabled, render: render });
-  host._clinicHome = { load: load, state: C, known: known, board: BOARD, xOn: xOn, trees: { depth: depth }, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
+  host._clinicHome = { checkResult: checkResult, load: load, state: C, known: known, board: BOARD, xOn: xOn, trees: { depth: depth }, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
 })(typeof window !== "undefined" ? window : this);

@@ -86,7 +86,10 @@ mastitis (ABM 36), postpartum contraception (US MEC 2024), PCOS (2023 guideline)
 of the app's own O&G protocols and pathways (`library`). On-device only: favourites (`smd_tokos_favs`), a note per card
 (`smd_tokos_notes`) and your own protocol cards (`smd_tokos_mine`, up to 40, never synced). Share (Capacitor Share, then
 Web Share, then copy) and print on every card; a contraction timer (memory only); the search hands drug words to the drug
-finder. Review Desk adds `clinic-tree-*`. Recovery branch `recovery/pre-tokos-x`. Left out: lochia day ranges, the
+finder. Every emergency, quick card and tree links the Learn lessons behind it (`learn`, lesson ids checked against
+`tokos/learn/index.json`, opened with the Learn `lesson` action). Every card toolbar has a red Emergency button. The
+aspirin card has a tick-box checker (`check`: groups with `need`, NICE NG133; ticks are never stored). A WHO 2021
+cervical screening card. Review Desk adds `clinic-tree-*`. Recovery branch `recovery/pre-tokos-x`. Left out: lochia day ranges, the
 letrozole ovulation-induction dose, the RCOG GTG 27a window for complicated praevia, amenorrhoea test cut-offs and the
 newborn volume dose.
 
