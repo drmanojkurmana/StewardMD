@@ -231,3 +231,12 @@ test('dictation keeps decimal measurements together across partial results',()=>
   assert.equal(split('Antrum 1.').rest,'Antrum 1.');
   assert.deepEqual([...split('Antrum 1.5 cm ulcer. Body normal.').done],['Antrum 1.5 cm ulcer.','Body normal.']);
 });
+
+test('invalid speech clocks cannot pick photos',()=>{
+  const V=voiceWorld().w.ENDOREPORT_VOICE;
+  for(const speechStartMs of [null,'',false,-1,NaN,Infinity,200]){
+    const event={speechStartMs,speechEndMs:100,epoch:1};
+    assert.equal(V.timingOf(event).kind,'none');
+    assert.equal(V.mapUptime(event,{offset:0},{now:()=>300}).kind,'none');
+  }
+});

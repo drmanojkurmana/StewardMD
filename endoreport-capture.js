@@ -40,7 +40,7 @@
   }
   function nativePlugin() { try { var P = G.Capacitor && G.Capacitor.Plugins; return P && P.EndoCapture ? P.EndoCapture : null; } catch (e) { return null; } }
   function nativeAvailable() {
-    try { return !!(G.Capacitor && G.Capacitor.isPluginAvailable && G.Capacitor.isPluginAvailable("EndoCapture") && nativePlugin()); } catch (e) { return false; }
+    try { return !!(G.Capacitor && (!G.Capacitor.getPlatform || G.Capacitor.getPlatform()!=="android") && G.Capacitor.isPluginAvailable && G.Capacitor.isPluginAvailable("EndoCapture") && nativePlugin()); } catch (e) { return false; }
   }
 
   /* ---------------- the pipeline ---------------- */
@@ -71,31 +71,39 @@
     var self = this;
     this.stop("restart");
     this.clock.restart("source");
+    var generation=this.generation;
     this.source = src;
+    this.muted=false; this.lostSince=0; this.status.lastFrameAt=0;
     this.setStatus({ state: "starting", label: src.label || "", kind: src.kind });
     var p;
     if (src.kind === "camera") p = startCamera(src);
     else if (src.kind === "whep") p = startWhep(src);
     else if (src.kind === "element") p = Promise.resolve({ video: src.element, stream: src.element.srcObject || null });
-    else if (src.kind === "native") p = nativeAvailable() ? startNative(src) : Promise.reject(new Error("native-unavailable"));
+    else if (src.kind === "native") p = nativeAvailable() ? startNative(src, function (reason) { if (generation===self.generation) self.feedLost(reason); }) : Promise.reject(new Error("native-unavailable"));
     else p = Promise.reject(new Error("unknown-source"));
     return p.then(function (r) {
+      if (generation!==self.generation) {
+        if (r.stream && r.stream.getTracks) r.stream.getTracks().forEach(function (track) { track.stop(); });
+        if (r.pc) r.pc.close();
+        if (r.video && r.video.stopNative) r.video.stopNative();
+        throw new Error("source-changed");
+      }
       self.video = r.video; self.stream = r.stream; self.pc = r.pc || null; self.nat = r.nat || null;
       if (self.stream && self.stream.getVideoTracks) self.stream.getVideoTracks().forEach(function (t) {
-        t.onended = function () { self.feedLost("ended"); };
-        t.onmute = function () { self.feedLost("muted"); };
-        t.onunmute = function () { self.lostSince = 0; self.setStatus({ state: "live" }); };
+        t.onended = function () { if (generation===self.generation) { self.muted=true; self.feedLost("ended"); } };
+        t.onmute = function () { if (generation===self.generation) { self.muted=true; self.feedLost("muted"); } };
+        t.onunmute = function () { if (generation===self.generation) { self.muted=false; self.prevLuma=null; } };
       });
       self.setStatus({ state: "live", label: src.label || "", origin: (src.kind === "whep" || src.kind === "native") ? "digital" : (src.kind === "element" ? (src.origin || "monitor-photo") : "monitor-photo") });
       self.timer = G.setInterval(function () { self.tick(); }, Math.round(1000 / self.fps));
       return self.status;
     }, function (e) {
-      self.setStatus({ state: "error", error: errorText(e) });
+      if (generation===self.generation) self.setStatus({ state: "error", error: errorText(e) });
       throw e;
     });
   };
   function errorText(e) {
-    var m = (e && (e.name || e.message)) || "";
+    var m = (e && (e.name==="Error" ? e.message : e.name || e.message)) || "";
     if (/NotAllowed|Permission/i.test(m)) return "Camera permission is off for StewardMD. Turn it on in Settings, then try again.";
     if (/NotFound|Overconstrained/i.test(m)) return "No camera could be opened.";
     if (m === "native-unavailable") return "The native capture component is not part of this app build.";
@@ -109,7 +117,15 @@
   // drawn into a canvas that stands in for a video element: tick() reads videoWidth, videoHeight and readyState
   // from it like any video. readyState drops below 2 when no frame has come for 1.5 s, which tick() reports as a
   // lost feed. Nothing here keeps frames beyond the canvas; the ring buffer does that as for every other source.
-  function startNative(src) {
+  function towerSources() {
+    return Promise.resolve().then(function () {
+      if (!nativeAvailable()) throw new Error("native-unavailable");
+      return nativePlugin().listSources();
+    }).then(function (r) {
+      return ((r && r.sources) || []).filter(function (x) { return x && x.id!=null && String(x.id).length; });
+    });
+  }
+  function startNative(src, lost) {
     var N = nativePlugin(), subs = [], last = 0, painting = false, alive = true;
     var cv = G.document.createElement("canvas"); cv.width = 2; cv.height = 2;
     var shim = {
@@ -134,13 +150,19 @@
       im.onerror = function () { painting = false; };
       im.src = "data:image/jpeg;base64," + d.jpeg;
     }
-    function add(ev, fn) { try { var h = N.addListener(ev, fn); if (h && h.then) h.then(function (x) { subs.push(x); }); else subs.push(h); } catch (e) {} }
+    function add(ev, fn) { try { var h = N.addListener(ev, fn); if (h && h.then) h.then(function (x) { if (alive) subs.push(x); else x.remove(); }); else subs.push(h); } catch (e) {} }
     cv.stopNative = function () { alive = false; subs.forEach(function (h) { try { h.remove(); } catch (e) {} }); subs = []; try { N.stop(); } catch (e) {} };
     add("endoFrame", onFrame);
-    return Promise.resolve(N.listSources()).then(function (r) {
+    add("endoState", function (event) {
+      if (!alive || !event || (event.state!=="lost" && event.state!=="error")) return;
+      alive=false; shim.videoWidth=0; shim.videoHeight=0;
+      lost(event.reason || "device");
+    });
+    return Promise.resolve().then(function () { return N.listSources(); }).then(function (r) {
       var list = (r && r.sources) || [];
       if (!list.length) throw new Error(r && r.supported === false ? "native-unsupported" : "no-device");
-      var pick = src.deviceId && list.filter(function (x) { return x.id === src.deviceId; })[0] || list[0];
+      var pick=src.deviceId!=null ? list.filter(function (x) { return String(x.id)===String(src.deviceId); })[0] : (list.length===1 ? list[0] : null);
+      if (!pick) throw new Error("no-device");
       return N.start({ id: pick.id, maxWidth: 960, fps: 6 }).then(function () {
         return { video: cv, stream: null, nat: { name: pick.name } };
       });
@@ -206,13 +228,18 @@
     });
   }
   Pipeline.prototype.feedLost = function (why) {
+    if (this.status.state!=="lost") {
+      this.clock.restart("feed-lost");
+      this.ring.clear(this.caseId);
+      if (why!=="stalled") this.prevLuma=null;
+    }
     if (!this.lostSince) this.lostSince = this.clock.now();
     this.setStatus({ state: "lost", lost: why, warnings: ["Image feed lost"] });
     if (this.onFrame) try { this.onFrame(null); } catch (e) {}   // the screen blanks its preview
   };
   // One sample: crop, check, encode, buffer.
   Pipeline.prototype.tick = function () {
-    var v = this.video; if (!v || this.busy) return;
+    var v = this.video; if (!v || this.busy || this.muted) return;
     var vw = v.videoWidth, vh = v.videoHeight;
     if (!vw || !vh || v.readyState < 2) { if (this.status.state === "live" && this.clock.now() - (this.status.lastFrameAt || 0) > 1500) this.feedLost("no-frames"); return; }
     var stamp = this.clock.stamp();
@@ -244,13 +271,19 @@
       self.busy = false;
       if (!blob || source!==self.video || self.caseId!==captureCase || self.clock.epoch!==stamp.epoch) return;
       var f = { t: stamp.t, epoch: stamp.epoch, caseId: self.caseId, metrics: m, blob: blob, crop: { bb: bb, scale: k, w: cw, h: ch }, origin: self.status.origin || "monitor-photo" };
-      self.ring.push(f);
       var lost = m.blank || m.frozen;
+      if (lost && self.status.state==="lost") return;
+      if (!lost && self.status.state==="lost") {
+        self.clock.restart("reconnected");
+        f.epoch=self.clock.epoch; f.t=self.clock.now();
+      }
+      self.ring.push(f);
       if (lost && !self.lostSince) self.lostSince = stamp.t;
       if (!lost) self.lostSince = 0;
       var longLost = self.lostSince && stamp.t - self.lostSince > 2000;
-      self.setStatus({ state: longLost ? "lost" : "live", warnings: m.warnings, lastFrameAt: stamp.t, frames: self.status.frames + 1, quality: m.score, buffered: self.ring.items.length });
-      if (self.onFrame) try { self.onFrame(longLost ? null : f); } catch (e) {}
+      if (longLost) { self.feedLost("stalled"); return; }
+      self.setStatus({ state: "live", warnings: m.warnings, lastFrameAt: stamp.t, frames: self.status.frames + 1, quality: m.score, buffered: self.ring.items.length });
+      if (self.onFrame) try { self.onFrame(f); } catch (e) {}
     }, "image/jpeg", 0.85);
   };
   function bbox(q, vw, vh) {
@@ -274,7 +307,7 @@
     var st = this.clock.stamp();
     var fr = this.ring.window(st.t - 700, st.t, st.epoch).filter(function (f) { return f.metrics && f.metrics.score > 0; });
     fr.sort(function (a, b) { return b.metrics.score - a.metrics.score; });
-    return fr[0] || this.latest();
+    return this.status.state==="live" && fr.length ? fr[0] : null;
   };
   Pipeline.prototype.previousView = function () {
     var st = this.clock.stamp();
@@ -289,7 +322,7 @@
   // Returns Promise<{ blob, width, height, transform[] }>.
   Pipeline.prototype.finish = function (f, opts) {
     opts = opts || {};
-    if (!f || f.caseId!==this.caseId) return Promise.reject(new Error("frame-owner"));
+    if (!f || f.caseId!==this.caseId || f.epoch!==this.clock.epoch) return Promise.reject(new Error("frame-owner"));
     var self = this, transform = [];
     var neighbours = opts.noAverage ? [] : this.ring.window(f.t - 400, f.t + 400, f.epoch).filter(function (x) { return x !== f && x.caseId===f.caseId && x.metrics && f.metrics &&
         x.metrics.score>0 && !x.metrics.blurred && !x.metrics.overexposed && !x.metrics.underexposed &&
@@ -339,6 +372,7 @@
   }
   // Destroy the buffer and release the camera.
   Pipeline.prototype.stop = function (why) {
+    this.generation=(this.generation || 0)+1;
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
     if (this.stream && this.stream.getTracks) this.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
     if (this.pc) { try { this.pc.close(); } catch (e) {} this.pc = null; }
@@ -369,7 +403,7 @@
   }
 
   G.ENDOREPORT_CAPTURE = {
-    Pipeline: Pipeline, parseStreamUrl: parseStreamUrl, privateHost: privateHost, nativeAvailable: nativeAvailable,
+    towerSources:towerSources, Pipeline: Pipeline, parseStreamUrl: parseStreamUrl, privateHost: privateHost, nativeAvailable: nativeAvailable,
     proposeCorners: proposeCorners, listCameras: listCameras, lockCamera: lockCamera, errorText: errorText
   };
 })(typeof window !== "undefined" ? window : this);

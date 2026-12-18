@@ -171,3 +171,17 @@ test('unreliable onset views require manual selection',()=>{
     assert.equal(Y.choose(ring,{onset:1000,epoch:1,caseId:'C1',timing:'measured'}).status,'choose');
   }
 });
+
+test('a new view needs visual support before automatic matching',()=>{
+  const ring=new Y.Ring({caseId:'C1'});
+  const pick=onset=>Y.choose(ring,{onset,epoch:1,caseId:'C1',timing:'measured'}).status;
+  ring.push(frame(800,3));
+  assert.equal(pick(800),'choose');
+  ring.push(frame(1000,3));
+  assert.equal(pick(1000),'auto');
+  ring.push(frame(1200,9));
+  assert.equal(pick(1200),'choose');
+  ring.push(frame(1400,9));
+  assert.equal(pick(1400),'auto');
+  assert.equal(pick(1900),'choose');
+});
