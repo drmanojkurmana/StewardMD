@@ -260,6 +260,15 @@
     h.push('  </div>');
     h.push('  <div id="rmdTopicEntryErr"></div>');
 
+    // Phase 1 Gap Finder entry: one tap from Projects Hub before starting a Systematic Review.
+    h.push('  <div class="rmd-card" data-rmd="gap-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:0;flex:1 1 220px;">');
+    h.push('      <h3 style="margin:0 0 4px;">Planning a systematic review?</h3>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Check PubMed, Europe PMC, and PROSPERO before you start. <strong style="color:var(--rmd-acc);">0 MaiK tokens</strong>.</p>');
+    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="check-gap">Check gap first</button>');
+    h.push('  </div>');
+
     // Phase 1 Additive 5-Question Plain-English Route Recommender + Journal Limit Loader
     if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
       var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
@@ -639,6 +648,13 @@
           if (errBox) errBox.innerHTML = bannerHtml(err && err.message
             ? err : { message: "Could not open the topic finder. Check your connection and sign in, then try again." });
         });
+      };
+    }
+
+    var gapBtn = container.querySelector('[data-rmd="check-gap"]');
+    if (gapBtn) {
+      gapBtn.onclick = function () {
+        if (SMD.navigate) SMD.navigate("gap", {});
       };
     }
 

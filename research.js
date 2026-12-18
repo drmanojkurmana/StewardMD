@@ -461,7 +461,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -3943,6 +3943,7 @@
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
