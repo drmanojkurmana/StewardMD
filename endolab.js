@@ -33,6 +33,11 @@
   };
   var PHOTO_TOPICS = { ogd: ["la-a", "la-bd", "zline", "cardia", "pylorus"], colon: ["polyp", "caecum", "ileum", "retro-rectum"] };
   var PHOTO_REF = "Real endoscopy photos from HyperKvasir (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
+  /* Owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen". Under a photo the credit
+     is the app's one quiet "Image attribution and license" line (smd-attrib.js); the full reference stays in the debrief. */
+  function photoCredit() {
+    return G.SMD_ATTRIB ? '<p class="edl-ph-ref">' + G.SMD_ATTRIB.link({ cr: "Borgli H, et al. HyperKvasir, Sci Data 2020;7:283", li: "CC BY 4.0", u: "https://osf.io/mh9sj/" }) + "</p>" : "";
+  }
   function photosOn() { try { return G.localStorage.getItem("smd_endolab_photos") !== "0"; } catch (e) { return true; } }
   // The topic that matches the view: a visible finding first, then the landmark the tip is at.
   function photoKey(s) {
@@ -128,7 +133,7 @@
       html += '<div class="ev-actions">' + (blind ? (revealed ? atlasButton("miss", "Review again") + atlasButton("match", "Matched", true) : atlasButton("reveal", "Reveal label", true)) :
         atlasButton("prev", "Previous") + atlasButton("pin", a.pin ? "Unpin" : "Compare") + atlasButton("next", "Next", true)) + '</div>';
     }
-    html += '<p class="edl-ph-ref">Labels apply to the original images. Cropping can hide findings. These examples cannot confirm histology or competence.</p><p class="edl-ph-ref">' + esc(PHOTO_REF) + '</p></div></div>';
+    html += '<p class="edl-ph-ref">Labels apply to the original images. Cropping can hide findings. These examples cannot confirm histology or competence.</p>' + photoCredit() + '</div></div>';
     paint(html);
     $("evTopic").onchange = function () { atlasStart(this.value); };
     var focus = root().querySelector(".ev-counter") || $("evTopic");
@@ -184,7 +189,7 @@
       var on = k === key;
       return '<button class="edl-opt' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="phgo" data-id="' + k + '" data-i="0">' + esc(PHOTOS[k].title) + "</button>";
     }).join("") + "</div>" +
-      '<p class="edl-ph-ref">Reference: ' + esc(PHOTO_REF) + "</p>";
+      photoCredit();
     closeSheet(); openSheet(html, { photo: key });
   }
   function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
@@ -320,7 +325,7 @@
     var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
     var route = st.route || "ogd";
     function tile(id, label) {
-      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '"></span>' + label + '</button>';
+      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '" aria-hidden="true"></span><span class="ev-route-t">' + label + '</span></button>';
     }
     var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
       var best = s.best[c.id + "-v2"];
@@ -332,13 +337,13 @@
       '<button class="edl-back" data-act="back" aria-label="Close EndoVision">×</button>' +
       '<strong>StewardMD</strong><h1>EndoVision</h1><div class="ev-art ev-scope"></div>' +
       '<h2>EndoSim</h2><div class="ev-routes">' + tile("ogd", "Upper GI") + tile("colon", "Colonoscopy") + '</div>' +
-      '<select id="evCase" aria-label="Simulation case">' + options + '</select>' +
-      '<button class="ev-start" data-act="simulate">▶&nbsp; Start simulation</button>' +
+      '<div class="ev-pick"><select id="evCase" aria-label="Simulation case">' + options + '</select>' + icon("expand_more") + '</div>' +
+      '<button class="ev-start" data-act="simulate">' + icon("play_arrow") + '<span>Start simulation</span></button>' +
       '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
-      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
-      (photosOn() ? '<button class="ev-row" data-act="atlas"><span>Photo atlas<small>954 clinical images · Compare views and review blind</small></span>›</button>' : "") +
-      (G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() ? '<button class="ev-row" data-act="snare"><span>Cold snare practice<small>3D placement · Three polyp sizes</small></span>›</button>' : "") +
-      (therapyOn() ? '<button class="ev-row" data-act="therapy"><span>Therapy lab<small>EMR, haemostasis, closure and retrieval</small></span>›</button>' : "") +
+      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>' + icon("chevron_right") + '</button>' +
+      (photosOn() ? '<button class="ev-row" data-act="atlas"><span>Photo atlas<small>954 clinical images · Compare views and review blind</small></span>' + icon("chevron_right") + '</button>' : "") +
+      (G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() ? '<button class="ev-row" data-act="snare"><span>Cold snare practice<small>3D placement · Three polyp sizes</small></span>' + icon("chevron_right") + '</button>' : "") +
+      (therapyOn() ? '<button class="ev-row" data-act="therapy"><span>Therapy lab<small>EMR, haemostasis, closure and retrieval</small></span>' + icon("chevron_right") + '</button>' : "") +
       clinicalCard() +
       '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
@@ -365,7 +370,7 @@
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>›</button>';
+    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>' + icon("chevron_right") + '</button>';
   }
 
   /* ---------- run ---------- */

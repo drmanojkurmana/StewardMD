@@ -142,8 +142,8 @@ body.edl-lock { overflow: hidden; }
 .ev-routes button { position:relative; display:flex; align-items:center; justify-content:center; padding:6px; border:1px solid var(--el-line); border-radius:16px; background:#15181e; font-size:14px; font-weight:600; min-height:88px; flex-wrap:wrap; overflow-wrap:anywhere; }
 .ev-routes button[aria-pressed=true] { border-color:var(--el-acc); box-shadow:inset 0 0 0 1px var(--el-acc); background:#172139; }
 .ev-routes button[aria-pressed=true]::after { content:"✓"; position:absolute; top:4px; right:9px; color:var(--el-acc); }
-.ev-routes .ev-art { width:68px; height:68px; background-size:240%; background-position:7% 93%; mix-blend-mode:screen; }
-.ev-routes .ev-colon { background-position:93% 93%; }
+.ev-routes .ev-art { width:68px; height:68px; background:url(/assets/endolab/ev-stomach.webp) center / contain no-repeat; }
+.ev-routes .ev-colon { background-image:url(/assets/endolab/ev-colon.webp); }
 .ev-home select { width:100%; background:transparent; color:#ccd4e2; font:inherit; font-size:14px; min-height:48px; border:0; margin:3px 0; }
 .ev-home option { background:#171b20; }
 .ev-home .ev-start { background:#a3c1ff; color:#101932; width:100%; min-height:54px; border:0; font-size:18px; font-weight:700; border-radius:14px; }
