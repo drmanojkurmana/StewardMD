@@ -2103,7 +2103,7 @@
      * and tutorial cards. One clear label everywhere. */
     var costStr = "No MaiK tokens needed";
     var stepTag = idx >= 0 ? ("Step " + (idx + 1) + " of " + journey.length) : "Guided practice";
-    var shortTip = stepTips[screenName] || (tabLabels[screenName] || screenName);
+    var shortTip = (SMD.stepTipFor ? SMD.stepTipFor(screenName, proj) : stepTips[screenName]) || (tabLabels[screenName] || screenName);
     var toggleChev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
     var checkIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
     var primaryLabel = !stepCompleted

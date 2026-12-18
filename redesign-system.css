@@ -1428,13 +1428,13 @@ html[data-theme="contrast"]{--sbr-acc:#00463d}
 html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb, var(--op-mut, #5a6b78) 45%, transparent); }
 
 /* v87 Home Premium Polish: smooth fade scrim behind floating pill nav + bottom scroll clearance
- * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar. */
-#homeV2.rnav { position: relative; }
+ * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar.
+ * Keep #homeV2.rnav's existing position (never override to relative, which pushes the floating bar down). */
 #homeV2.rnav .rnav-stack { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 #homeV2.rnav .hrf-tabbar::before { content: none; }
 #homeV2.rnav::after {
   content: "";
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
