@@ -1120,6 +1120,21 @@
     render();
     D.addEventListener("keydown", onKey, true);
     if (!state.localOnly && state.pid) prefillOutcome();
+    if (G.RMDStore && typeof G.RMDStore.get === "function" && state.project && state.project.id) {
+      G.RMDStore.get(state.project.id, "gap", "candidates").then(function (gapRec) {
+        if (!gapRec || !state.open || state.results.length || state.searched) return;
+        var items = Array.isArray(gapRec.items) ? gapRec.items : [];
+        if (!items.length && !gapRec.queryText) return;
+        if (gapRec.queryText && !state.query) state.query = String(gapRec.queryText);
+        if (gapRec.outcome && !state.outcome) state.outcome = String(gapRec.outcome);
+        if (items.length) {
+          state.results = items.slice(0, 10);
+          state.searched = true;
+          state.retrievedAt = Date.now();
+        }
+        render();
+      }).catch(function () {});
+    }
   }
 
   function close() {

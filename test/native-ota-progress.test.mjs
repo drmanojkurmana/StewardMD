@@ -276,3 +276,87 @@ test("install: a retry after a timeout is shown as a second try that starts over
   const res = await run;
   assert.equal(res.ok, false); assert.equal(res.error, "network");
 });
+
+/* Owner 2026-12-18: "When automatic updates are on they should be automatically downloaded in background once app is open
+ * and ask can we restart to use new version before restart". The automatic download must never apply the bundle by
+ * itself (next() is applied by the updater whenever the app goes to the background); it stores it and asks. */
+function readyUpdater(bundles) {
+  const u = fakeUpdater();
+  u.plugin.list = () => Promise.resolve({ bundles: bundles || [{ id: "abc", version: "1009", status: "pending" }] });
+  return u;
+}
+test("auto: the background download stores the update and neither restarts nor queues it", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  const run = g.SMD_OTA.install(PENDING(), null, "ready");
+  await sleep(5);
+  u.resolvers[0].res({ id: "abc", version: "1009" });
+  const res = await run;
+  assert.equal(res.ok, true); assert.equal(res.ready, true);
+  assert.equal(u.sets.length, 0, "no set(): nothing restarts without a yes");
+  assert.equal(u.nexts.length, 0, "no next(): the updater would apply it on leaving the app");
+  assert.deepEqual(g.SMD_OTA.ready(), { id: "abc", version: 1009, at: g.SMD_OTA.ready().at }, "the waiting update is remembered");
+});
+
+test("auto: a Settings tap for the same version uses the stored download, with no second download", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  g.localStorage.setItem("smd_ota_ready", JSON.stringify({ id: "abc", version: 1009 }));
+  const res = await g.SMD_OTA.install(PENDING(), () => {});
+  assert.equal(res.ok, true);
+  assert.equal(u.downloads.length, 0, "no download");
+  assert.deepEqual(u.sets.map((x) => x.id), ["abc"], "restarts into the stored bundle");
+  assert.equal(g.SMD_OTA.ready(), null, "cleared once applied");
+});
+
+test("auto: a stored update that has gone missing is downloaded again", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater([]);
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  g.localStorage.setItem("smd_ota_ready", JSON.stringify({ id: "gone", version: 1009 }));
+  const run = g.SMD_OTA.install(PENDING(), null, "ready");
+  await sleep(20);
+  assert.equal(u.downloads.length, 1, "downloads it again");
+  u.resolvers[0].res({ id: "abc2" }); await run;
+  assert.equal(g.SMD_OTA.ready().id, "abc2");
+});
+
+test("Later: the waiting update is applied when the app next starts, and a bundle that fails twice is dropped", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  g.localStorage.setItem("smd_ota_version", "1008");
+  g.localStorage.setItem("smd_ota_ready", JSON.stringify({ id: "abc", version: 1009 }));
+  g.SMD_OTA._applyReadyAtLaunch(); await sleep(10);
+  assert.deepEqual(u.sets.map((x) => x.id), ["abc"], "next start switches to it");
+  // The updater rolled it back (it never reported ready): still on 1008 at the next start.
+  g.SMD_OTA._applyReadyAtLaunch(); await sleep(10);
+  assert.equal(u.sets.length, 2, "one more try");
+  g.SMD_OTA._applyReadyAtLaunch(); await sleep(10);
+  assert.equal(u.sets.length, 2, "no third try: no restart loop");
+  assert.equal(g.SMD_OTA.ready(), null, "dropped");
+});
+
+test("Later: once the phone runs the new version the waiting record is cleared without another restart", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  g.localStorage.setItem("smd_ota_version", "1009");
+  g.localStorage.setItem("smd_ota_ready", JSON.stringify({ id: "abc", version: 1009, tries: 1 }));
+  g.SMD_OTA._applyReadyAtLaunch(); await sleep(10);
+  assert.equal(u.sets.length, 0);
+  assert.equal(g.SMD_OTA.ready(), null);
+});
+
+test("Restart now: restartNow() applies the waiting update with set()", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  g.localStorage.setItem("smd_ota_ready", JSON.stringify({ id: "abc", version: 1009 }));
+  const res = await g.SMD_OTA.restartNow();
+  assert.equal(res.ok, true);
+  assert.deepEqual(u.sets.map((x) => x.id), ["abc"]);
+  assert.equal(u.nexts.length, 0);
+});

@@ -461,7 +461,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -1804,32 +1804,32 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Cohesive StewardMD palette (2026-12-19): Clean White, Dark Navy, One Teal, Inter/Helvetica */",
-      "  --rmd-bg: #f6f7f5;",
+      "  /* Owner palette 2026-11-24 (restored per owner 2026-12-19 02:53 IST): Deep Navy #111C44, Cobalt #2457FF / #1b41bf, Cream #f7f4ec */",
+      "  --rmd-bg: #f7f4ec;",
       "  --rmd-panel: #ffffff;",
-      "  --rmd-ink: #14202b;",
-      "  --rmd-body: #2d4356;",
-      "  --rmd-mut: #5a7184;",
-      "  --rmd-line: #d7dee3;",
-      "  --rmd-acc: #0e6e63;",
-      "  --rmd-acc-soft: #e3f1ee;",
-      "  --rmd-acc-dark: #0a544b;",
+      "  --rmd-ink: #101820;",
+      "  --rmd-body: #3c4a56;",
+      "  --rmd-mut: #5a6773;",
+      "  --rmd-line: #e5e0d5;",
+      "  --rmd-acc: #1b41bf;",
+      "  --rmd-acc-soft: #e8eefc;",
+      "  --rmd-acc-dark: #142f8c;",
       "  --rmd-ok: #15803d;",
       "  --rmd-ok-soft: #ecfdf5;",
-      "  --rmd-warn: #92620a;",
-      "  --rmd-warn-soft: #fdf2de;",
+      "  --rmd-warn: #a34e1c;",
+      "  --rmd-warn-soft: #fdebdf;",
       "  --rmd-bad: #b42318;",
       "  --rmd-bad-soft: #fdecea;",
-      "  --rmd-fill: rgba(20, 32, 43, 0.045);",
-      "  --rmd-acc-grad: linear-gradient(180deg, #10796d 0%, #0e6e63 100%);",
+      "  --rmd-fill: rgba(16, 24, 32, 0.045);",
+      "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
       "  --rmd-wash: none;",
       "  --rmd-r-card: 18px;",
       "  --rmd-r-ctl: 12px;",
       "  --rmd-r-chip: 999px;",
       "  --rmd-r-chk: 6px;",
-      "  --rmd-logo-a: #0e6e63;",
-      "  --rmd-logo-b: #14202b;",
-      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(20, 32, 43, 0.14), 0 3px 8px -3px rgba(20, 32, 43, 0.18);",
+      "  --rmd-logo-a: #2457ff;",
+      "  --rmd-logo-b: #101820;",
+      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
       "  --rmd-f: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
@@ -3026,7 +3026,7 @@
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
@@ -3281,7 +3281,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3342,7 +3342,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3357,7 +3357,7 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
@@ -3943,6 +3943,7 @@
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
@@ -4617,10 +4618,10 @@
         '<h3>Submission check timed out</h3>' +
         '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
-        '<button type="button" class="rmd-btn rmd-btn-pri" data-rmd-go="ready">Retry</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="iec">Ethics</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="manuscript">Manuscript</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="checklist">Checklist</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
         '</div></section>';
       container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
         b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
@@ -5216,7 +5217,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";
@@ -5481,6 +5482,7 @@
     queryEuropePmcDirect: queryEuropePmcDirect,
     HELP: HELP,
     STEP_TIPS: STEP_TIPS,
+    stepTipFor: stepTipFor,
     TAB_LABELS: TAB_LABELS,
     drainQueue: drainQueue,
     openSyncSheet: openSyncSheet,

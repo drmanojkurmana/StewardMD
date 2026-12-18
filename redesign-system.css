@@ -1427,14 +1427,14 @@ html[data-theme="contrast"]{--sbr-acc:#00463d}
  * so its tools search box is calmed here: a neutral border instead of the accent. */
 html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb, var(--op-mut, #5a6b78) 45%, transparent); }
 
-/* v87 Home Premium Polish: smooth fade scrim behind floating pill nav + bottom scroll clearance
- * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar. */
-#homeV2.rnav { position: relative; }
+/* v89 Restored Home Premium Polish (owner 03:25 IST, fixed version): smooth fade scrim behind floating pill nav + bottom scroll clearance
+ * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar.
+ * Never override #homeV2.rnav position (keeps floating nav bar pinned cleanly at the bottom). */
 #homeV2.rnav .rnav-stack { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 #homeV2.rnav .hrf-tabbar::before { content: none; }
 #homeV2.rnav::after {
   content: "";
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
@@ -1446,5 +1446,5 @@ html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb
 body.dark #homeV2.rnav::after {
   background: linear-gradient(180deg, rgba(7, 19, 24, 0) 0%, rgba(7, 19, 24, 0.9) 50%, #071318 100%);
 }
-/* Ensure Ask MaiK bottom sphere stays crisp and matches PrepNucleus clean teal-navy mark without clutter. */
+/* Ensure Ask MaiK bottom sphere stays crisp above the fade scrim. */
 #homeV2#homeV2#homeV2.rnav .hrf-tabbar { z-index: 6; }

@@ -767,7 +767,7 @@
     return [q.x+x*Math.cos(r)-y*Math.sin(r),q.y+x*Math.sin(r)+y*Math.cos(r)];
   }
   function cinch(q) {
-    return 0.82-0.75*q.division;
+    return 1-0.97*q.division;
   }
   function clearance(q) {
     if (q.phase) {
@@ -829,6 +829,75 @@
     sigmoid: { name:"Sigmoid colon", at:26, span:0.85, stiffness:1.32, skew:0.32, fold:0.16, angle:-0.44 },
     rectum: { name:"Rectum", at:8, span:1.12, stiffness:0.91, skew:-0.12, fold:0.24, angle:0.29 }
   };
+  var outlines = {
+    ascending:[-80,-59,-26,17,71,60,60,28,6,6,60,71,-59,-26,-37,-91],
+    transverse:[140,140,19,-140,4,-96,-53,-67,-39,19,-39,-82,-140,62,140,76],
+    sigmoid:[-72,-99,-59,140,75,-5,22,140,140,22,-112,-126,-85,-5,-5,-59],
+    rectum:[140,71,-58,-6,-6,45,122,-32,-32,-140,-140,-109,-109,140,-140,122]
+  };
+  function outline(site,a) {
+    var v=outlines[site], u=a*8/Math.PI, j=Math.floor(u), f=u-j;
+    var left=(v[(j-1)&15]+2*v[j&15]+v[(j+1)&15])/4;
+    var right=(v[j&15]+2*v[(j+1)&15]+v[(j+2)&15])/4;
+    return lerp(left,right,f*f*(3-2*f))*0.001;
+  }
+  function newFlow() {
+    return { cells:new Float32Array(16), time:0, entered:0, drained:0, pool:0, residual:0 };
+  }
+  function dismissFlow(b) {
+    if (!b.residual) return;
+    b.drained=b.entered;
+    b.pool=b.residual=0;
+    for (var i=0;i<b.cells.length;i++) b.cells[i]=0;
+  }
+  function advanceFlow(q,dt) {
+    var b=q.flow;
+    if (!b || !(dt>0 && isFinite(dt))) return;
+    var active=q.phase==="clear" || q.phase==="control" || (q.phase==="separate" && q.release>0.08);
+    if (!active && (b.residual<0.0001 || (q.phase!=="inspect" && q.phase!=="close"))) return;
+    var span=Math.min(dt,0.25), n=Math.ceil(span*120), h=span/n;
+    for (var step=0;step<n;step++) {
+      b.time+=h;
+      var pulse=Math.pow(0.5+0.5*Math.sin(7.4*b.time),5);
+      var incoming=active?h*(0.51+1.55*pulse):0;
+      b.entered+=incoming;
+      for (var i=0;i<16;i++) {
+        var out=b.cells[i]*h*27;
+        b.cells[i]+=incoming-out;
+        incoming=out;
+      }
+      b.pool+=incoming;
+      var loss=b.pool*h*(q.phase==="clear" || q.phase==="separate"?0.43:4.8);
+      b.drained+=loss; b.pool-=loss;
+    }
+    b.residual=b.pool;
+    for (var k=0;k<16;k++) b.residual+=b.cells[k];
+  }
+  function bedHeight(x,y) {
+    var r=Math.sqrt(x*x+y*y)/4,a=Math.atan2(y,x);
+    if (r>=1.1) return 0;
+    var rim=Math.exp(-110*(r-0.91)*(r-0.91));
+    return (0.017+0.015*r*r+rim*(0.023+0.007*Math.sin(17*a))+0.004*r*Math.cos(23*a+4*r))*clamp((1.1-r)*10,0,1);
+  }
+  function jawContact(q,c,k) {
+    var a=c.angle*Math.PI/180, x=c.x+k*Math.cos(a)*c.span/2,y=c.y+k*Math.sin(a)*c.span/2;
+    var h=bedHeight(x,y);
+    if (q.clips.indexOf(c)>=0) return [x,y,h,false];
+    for (var i=0;i<q.clips.length;i++) {
+      var other=q.clips[i];
+      if (other===c) continue;
+      var dx=x-other.x, dy=y-other.y, b=other.angle*Math.PI/180;
+      var u=clamp(dx*Math.cos(b)+dy*Math.sin(b),-other.span/2,other.span/2);
+      dx-=u*Math.cos(b);dy-=u*Math.sin(b);
+      if (dx*dx+dy*dy<0.36) return [x,y,0.18,true];
+    }
+    return [x,y,h,false];
+  }
+  function blockedJaw(q) {
+    if (q.phase!=="control" && q.phase!=="close") return false;
+    var c={x:q.x,y:q.y,angle:q.angle,span:q.phase==="control"?2.4:7};
+    return jawContact(q,c,-1)[3] || jawContact(q,c,1)[3];
+  }
   function contactSites(q) {
     if (!isFinite(q.gap+q.x+q.y+q.angle+q.width) || q.gap>0 || q.phase==="done" || q.phase==="stopped") return [];
     if (q.phase==="lift") return [[q.x,q.y]];
@@ -879,7 +948,7 @@
       q.lift.amount=Math.min(1,q.lift.amount+Math.min(dt,0.1)*2.4);
       if (q.phase!=="snare") q.lift.amount=1;
     }
-    var sites=contactSites(q), stiff=SITES[q.site].stiffness;
+    var sites=blockedJaw(q)?[]:contactSites(q), stiff=SITES[q.site].stiffness;
     var load=q.phase==="energy"?0.64+0.34*q.division:clamp(0.32-q.gap*0.37,0,1);
     var i,j,k;
     for (k=0;k<1089;k++) p.load[k]=0;
@@ -912,7 +981,7 @@
   }
   function newTherapy(mode,site) {
     if (!Object.prototype.hasOwnProperty.call(SITES,site)) site="ascending";
-    return { site:site, patch:newPatch(), gap:0, divideTime:0, coagTime:0, effect:"divide", heat:0, exposure:0, armed:false, division:0, release:0, mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
+    return { site:site, flow:newFlow(), patch:newPatch(), gap:0, divideTime:0, coagTime:0, effect:"divide", heat:0, exposure:0, armed:false, division:0, release:0, mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
       clips: [], attempts: 0, log: [], cut: false, recovered: false, secured: false,
       vessel: mode === "rebleed" ? 2 : -2, feedback: "" };
   }
@@ -921,7 +990,18 @@
     if (phase === "done" || phase === "stopped") return;
     function fail(message) { q.feedback = message; q.log.push(message); }
     function next(name, message) {
-      q.phase = name; q.feedback = message; q.log.push(message);
+      q.phase = name;
+      if (name==="clear" && (phase==="inspect" || !q.flow.entered)) {
+        q.flow=newFlow();
+        for (var n=0;n<4;n++) advanceFlow(q,0.25);
+      }
+      if (name==="control") {
+        var washed=0.94*q.flow.pool;
+        q.flow.pool-=washed;
+        q.flow.drained+=washed;
+        q.flow.residual-=washed;
+      }
+      q.feedback = message; q.log.push(message);
       q.gap = q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
     }
     q.attempts++;
@@ -930,6 +1010,7 @@
     if (phase === "label" && action === "wrong") return fail("Site mismatch. Recheck the case location.");
     if (q.gap < -1) return fail("Excess pressure. Ease the tool away from the wall.");
     if (!(q.gap<=0)) return fail("The tool is above the tissue. Return Tool lift to zero.");
+    if (blockedJaw(q)) return fail("Jaw touching an existing clip. Reposition before closing.");
     if (action !== phase) return fail("Action unavailable at this stage.");
     if (![x,y,q.width,q.angle].every(function (v) { return typeof v === "number" && isFinite(v); }) ||
         Math.abs(x)>6 || Math.abs(y)>6 || q.width<4 || q.width>12 || Math.abs(q.angle)>90) return fail("Reset the instrument controls.");
@@ -983,7 +1064,7 @@
   }
 
   var API = {
-    steer:steer, cushion:cushion, snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
+    dismissFlow:dismissFlow, advanceFlow:advanceFlow, outline:outline, bedHeight:bedHeight, jawContact:jawContact, blockedJaw:blockedJaw, steer:steer, cushion:cushion, snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,

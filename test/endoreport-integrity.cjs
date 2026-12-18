@@ -17,6 +17,31 @@ const {chromium}=require('playwright');
       const image=await capture.finish(fr);
       const data=new Uint8Array(await image.blob.arrayBuffer());
       check(data.length>1000);
+      let send,started,state;
+      const tower={
+        listSources:async()=>({sources:[{id:'A'},{id:'B'}]}),
+        addListener:(name,fn)=>{if(name==="endoFrame")send=fn;else state=fn;return {remove(){}};},
+        start:async opts=>{started=opts.id;},stop:()=>{}
+      };
+      window.Capacitor={isPluginAvailable:()=>true,Plugins:{EndoCapture:tower}};
+      const C=window.ENDOREPORT_CAPTURE;
+      check((await C.towerSources()).length===2);
+      const pipe=new C.Pipeline({caseId:c.id});
+      await rejects(pipe.start({kind:'native',deviceId:'missing'}));
+      check(!started);
+      await pipe.start({kind:'native',deviceId:'B'});
+      check(started==='B');
+      const received=new Promise((resolve,reject)=>{
+        const timeout=setTimeout(()=>reject(Error('no tower frame')),4000);
+        pipe.onFrame=f=>{if(f){clearTimeout(timeout);resolve(f)}};
+      });
+      send({jpeg});
+      const towerFrame=await received;
+      check(towerFrame.origin==='digital' && pipe.captureNow()===towerFrame);
+      state({state:'lost',reason:'disconnected'});
+      check(pipe.captureNow()===null && !pipe.ring.items.length);
+      await rejects(pipe.finish(towerFrame));
+      pipe.stop();
       capture.switchCase('other');
       await rejects(capture.finish(fr));
       const report=M.reportModel(c),pdf=window.ENDOREPORT_PDF;
@@ -50,6 +75,6 @@ const {chromium}=require('playwright');
       check((await S.getBlob(c.id,'synthetic')).join()===data.join());
       check(JSON.stringify(original)===JSON.stringify(await S.loadCase(c.id)));
     },jpeg);
-    console.log('Signed original, stale save, collision rollback, independent photo copy and deletion passed');
+    console.log('Tower selection and disconnect, signed original, stale save, collision rollback, independent photo copy and deletion passed');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

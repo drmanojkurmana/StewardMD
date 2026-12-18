@@ -76,3 +76,7 @@ reviewed change sets it after validation.
 The store rejects writes over signed cases. Signing uses a separate snapshot and checks that each retained photo can be decrypted. The original signed case stays unchanged during amendment. The new draft and independently encrypted photos commit together with fresh keys. PDF creation stops if a figure cannot be loaded or embedded.
 
 Speech parsing preserves decimal measurements. Frame selection requests review for unreliable timing and quality. Pending captures are discarded when the source or case changes. See the validation document for replay counts, test commands and limits.
+
+## ERP9 dictation and matching
+
+The parser accepts mixed spoken and numeric decimal parts. Invalid times, unsupported views and multiple findings at one speech onset require manual matching. A lost feed clears buffered frames and starts a new clock epoch. Native input selection and saved calibration are device-specific. The iOS bridge rejects a missing selected device. The Android plugin does not offer native external input.

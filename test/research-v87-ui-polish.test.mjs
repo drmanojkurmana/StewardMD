@@ -61,9 +61,9 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
   assert.match(delBtn, /rmd-icon-btn-danger/);
 
   const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
-  assert.match(rsSrc, /--rmd-bg:\s*#f6f7f5;/);
-  assert.match(rsSrc, /--rmd-ink:\s*#14202b;/);
-  assert.match(rsSrc, /--rmd-acc:\s*#0e6e63;/);
+  assert.match(rsSrc, /--rmd-bg:\s*#f7f4ec;/);
+  assert.match(rsSrc, /--rmd-ink:\s*#101820;/);
+  assert.match(rsSrc, /--rmd-acc:\s*#1b41bf;/);
   assert.match(rsSrc, /rmd-icon-btn/);
   assert.match(rsSrc, /maikAskHtml:\s*maikAskHtml/);
 
@@ -78,10 +78,15 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
   assert.match(startSrc, /SMD\.iconBtn\("save", "Save plan"/);
   assert.match(startSrc, /SMD\.iconBtn\("copy", "Copy ethics draft"/);
 
-  const dpSrc = fs.readFileSync(path.join(ROOT, "dutypack-ui.js"), "utf8");
-  assert.match(dpSrc, /Offline duty pack · Tap to download/);
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  new vm.Script(tutSrc, { filename: "research-tutorial.js" });
+  assert.match(tutSrc, /SMD\.stepTipFor/);
 
   const css = fs.readFileSync(path.join(ROOT, "redesign-system.css"), "utf8");
   assert.match(css, /#homeV2\.rnav::after/);
+  assert.equal(/#homeV2\.rnav\s*\{\s*position:\s*relative/.test(css), false, "must NOT override #homeV2.rnav position to relative");
   assert.match(css, /#homeV2\.rnav \.rnav-stack/);
+  assert.match(css, /position:\s*fixed;/);
+  const dpSrc = fs.readFileSync(path.join(ROOT, "dutypack-ui.js"), "utf8");
+  assert.match(dpSrc, /Duty pack · Tap to download/);
 });

@@ -113,3 +113,9 @@ Local replay sampled eight authorized clips at five frames per second. Across 1,
 Existing reports that lost photo access before erp8 require separate review. Keep related amendments and exported copies until the originals have been checked. The update does not reconstruct missing images. Routine report deletion, device wipe and draft retention still apply.
 
 Physical device, native audio, tower capture, clinical and governance checks above remain open. Keep clinical validation disabled.
+
+## ERP9 matching and tower checks
+
+Local replay used 1,850 frames from eight authorized clips at five frames per second. At 370 simulated speech onsets the matcher proposed 221 views and deferred 149 to manual review. The previous build proposed 326. Each of 101 separately sampled stills required manual review because a single frame cannot establish a stable scene. These are proposal counts. No clinician-labeled matches or reference transcripts were available to calculate accuracy.
+
+The Chromium integrity harness mocks two native inputs, checks that a missing input fails, delivers a credited REAL-Colon JPEG over the selected input and disconnects it. It verifies that the earlier frame cannot be reused. The iOS plugin passed Swift parsing only. Physical capture, audio synchronization, disconnect recovery, supported adapters and end-to-end clinical accuracy still require validation. Android native capture remains unsupported.
