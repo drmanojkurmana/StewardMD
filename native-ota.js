@@ -804,7 +804,7 @@
       /* shared: system font, glass surface, real icon, pill buttons */
       "#smdOtaAsk{position:fixed;inset:0;z-index:100070;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#000;opacity:0;transition:opacity .28s ease}" +
       "#smdOtaAsk.on{opacity:1}" +
-      "#smdOtaAsk .oa-box{position:relative;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 24px 60px -18px rgba(0,0,0,.32);transition:transform .42s cubic-bezier(.32,.72,0,1)}" +
+      "#smdOtaAsk .oa-box{position:relative;background:rgba(250,250,252,.94);-webkit-backdrop-filter:blur(50px) saturate(180%);backdrop-filter:blur(50px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 24px 60px -18px rgba(0,0,0,.32);transition:transform .42s cubic-bezier(.32,.72,0,1)}" +
       "#smdOtaAsk .oa-ic{display:block;flex:none;width:60px;height:60px;border-radius:13.5px;background:#fff center/cover no-repeat url(apple-touch-icon.png);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 4px 12px -4px rgba(0,0,0,.22)}" +
       "#smdOtaAsk h2{margin:0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.02em}" +
       "#smdOtaAsk p{margin:4px 0 0;font-size:15px;line-height:1.35;letter-spacing:-.01em;color:rgba(60,60,67,.62)}" +
@@ -816,7 +816,7 @@
       "#smdOtaAsk .oa-go{min-height:50px;border-radius:999px;padding:0 22px;background:#007aff;color:#fff;font-weight:600}" +
       "#smdOtaAsk .oa-later{min-height:50px;border-radius:999px;padding:0 22px;background:rgba(120,120,128,.14);color:#000;font-weight:500}" +
       D("#smdOtaAsk") + "{color:#fff}" +
-      D("#smdOtaAsk .oa-box") + "{background:rgba(36,36,38,.86);box-shadow:0 0 0 .5px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.6)}" +
+      D("#smdOtaAsk .oa-box") + "{background:rgba(36,36,38,.94);box-shadow:0 0 0 .5px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.6)}" +
       D("#smdOtaAsk p") + "{color:rgba(235,235,245,.6)}" +
       D("#smdOtaAsk .oa-err") + "{color:#ff6961}" +
       D("#smdOtaAsk .oa-go") + "{background:#0a84ff}" +
@@ -843,13 +843,14 @@
       "#smdOtaAsk.oa-banner{inset:0 0 auto 0;display:flex;justify-content:center;padding:max(8px,calc(env(safe-area-inset-top) + 4px)) 8px 0;pointer-events:none}" +
       "#smdOtaAsk.oa-banner .oa-box{pointer-events:auto;width:min(440px,100%);border-radius:26px;padding:12px 8px 12px 12px;display:flex;align-items:center;gap:12px;transform:translateY(-130%)}" +
       "#smdOtaAsk.oa-banner.on .oa-box{transform:none}" +
-      "#smdOtaAsk.oa-banner .oa-ic{width:44px;height:44px;border-radius:10px}" +
+      "#smdOtaAsk.oa-banner .oa-ic{width:48px;height:48px;border-radius:11px}" +
       "#smdOtaAsk.oa-banner .oa-tx{flex:1 1 auto;min-width:0}" +
-      "#smdOtaAsk.oa-banner h2{font-size:15px;line-height:1.25;letter-spacing:-.01em}" +
-      "#smdOtaAsk.oa-banner p{margin-top:1px;font-size:13px}" +
+      "#smdOtaAsk.oa-banner h2{font-size:15px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      "#smdOtaAsk.oa-banner p{margin-top:1px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      "#smdOtaAsk.oa-banner .oa-err{white-space:normal}" +
       "#smdOtaAsk.oa-banner .oa-bt{display:flex;align-items:center;gap:2px;flex:none}" +
-      "#smdOtaAsk.oa-banner .oa-go{min-height:44px;padding:0 16px;font-size:15px}" +
-      "#smdOtaAsk.oa-banner .oa-later{order:2;width:44px;min-height:44px;padding:0;background:none;display:grid;place-items:center;color:rgba(60,60,67,.6)}" +
+      "#smdOtaAsk.oa-banner .oa-go{min-height:48px;padding:0 18px;font-size:15px}" +
+      "#smdOtaAsk.oa-banner .oa-later{order:2;width:48px;min-height:48px;padding:0;background:none;display:grid;place-items:center;color:rgba(60,60,67,.6)}" +
       "#smdOtaAsk.oa-banner .oa-later svg{width:14px;height:14px}" +
       D("#smdOtaAsk.oa-banner .oa-later") + "{background:none;color:rgba(235,235,245,.6)}" +
       "@media(prefers-reduced-motion:reduce){#smdOtaAsk,#smdOtaAsk .oa-box{transition:none!important}}";
@@ -872,11 +873,12 @@
     askCss();
     var st = askStyle(), ver = versionLabel(r.version), banner = st === "banner";
     var el = document.createElement("div"); el.id = "smdOtaAsk"; el.className = "oa-" + st;
-    var line = banner ? "Restart to start using it." : "Restart now to use it, or it opens the next time you start the app.";
+    var title = banner ? "New version ready" : "StewardMD " + ver + " is ready";
+    var line = banner ? "Restart to use StewardMD " + ver : "Restart now to use it, or it opens the next time you start the app.";
     var goLbl = banner ? "Restart" : "Restart now";
     el.innerHTML = '<div class="oa-box" role="alertdialog"' + (banner ? "" : ' aria-modal="true"') + ' aria-labelledby="smdOtaAskT" aria-describedby="smdOtaAskD">' +
       '<span class="oa-ic" aria-hidden="true"></span>' +
-      '<div class="oa-tx"><h2 id="smdOtaAskT">StewardMD ' + ver + ' is ready</h2>' +
+      '<div class="oa-tx"><h2 id="smdOtaAskT">' + title + '</h2>' +
       '<p id="smdOtaAskD">' + line + '</p><p class="oa-err" role="alert" hidden></p></div>' +
       '<div class="oa-bt"><button type="button" class="oa-later"' + (banner ? ' aria-label="Later"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg>' : '>Later') + '</button>' +
       '<button type="button" class="oa-go">' + goLbl + '</button></div></div>';

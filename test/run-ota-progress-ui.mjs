@@ -199,7 +199,7 @@ try {
         return JSON.stringify({ cls: e.className, t: e.textContent, w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top), bh: Math.round(b.height), bs: bs, fg: getComputedStyle(e.querySelector("h2")).color, ic: getComputedStyle(ic).backgroundImage, icw: Math.round(icr.width), role: e.querySelector('[role="alertdialog"]') ? 1 : 0, dim: getComputedStyle(e).backgroundColor, pe: getComputedStyle(e).pointerEvents });`);
       const tag = style + " " + nm + (dark ? " dark" : " light");
       ok(d && d.cls.indexOf("oa-" + style) >= 0, tag + ": the chosen look is used");
-      ok(d && /StewardMD \d+\.\d+ is ready/.test(d.t), tag + ": the title names the version: " + (d && d.t));
+      ok(d && /ready/.test(d.t) && /StewardMD \d+\.\d+/.test(d.t), tag + ": says it is ready and names the version: " + (d && d.t));
       ok(d && d.role === 1 && d.bs.length === 2 && (d.bs[0].t === "Later" || d.bs[0].a === "Later") && /^Restart/.test(d.bs[1].t), tag + ": Later and Restart buttons: " + JSON.stringify(d && d.bs));
       ok(d && d.bs.every(function (b) { return b.h >= 44 && b.w >= 44; }), tag + ": every button is at least 44 points: " + JSON.stringify(d && d.bs));
       ok(d && d.x >= 0 && d.x + d.w <= w && d.y >= 0 && d.y + d.bh <= h && Math.abs((d.x + d.w / 2) - w / 2) <= 1, tag + ": on screen and centred across");
@@ -217,7 +217,7 @@ try {
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   // Later: closes, nothing restarts, the update waits for the next start, and the question does not come back today.
   await ev(`window.__calls = []; document.querySelector("#smdOtaAsk .oa-later").click(); return 1;`);
-  await sleep(400);
+  await sleep(700);
   ok(await ev(`return !document.getElementById("smdOtaAsk") && window.__calls.length === 0 && !!SMD_OTA.ready() && !!localStorage.getItem("smd_ota_later_at");`) === true, "Later closes the question, restarts nothing and keeps the update for the next start");
   await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(300);
   ok(await ev(`return !document.getElementById("smdOtaAsk");`) === true, "after Later it is not asked again the same day");
