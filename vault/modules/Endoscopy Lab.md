@@ -221,3 +221,11 @@ The stiffness, displacement and pressure limits are illustrative. They have no c
 The therapy lab uses a tapered wire with a pointed distal bend and a stepped sheath. Capture checks the same 96 segments that form the visible loop. The deformation grid samples every fourth point. The separate positioning drill retains its original ellipse.
 
 The grid stiffens under compression and distributes load differently along and across the lumen. During division the specimen underside follows the contracting wire. The exposed bed has a raised irregular edge. These are visual approximations. The model does not predict tissue failure or measure force.
+
+### edl69 reference study
+
+The ascending and transverse examples show simulated dye after lift. The sigmoid and rectal examples retain their original colors. This split provides visual variety only. It does not indicate when to use dye.
+
+We sampled 1,002 HyperKvasir dyed lifted polyp images and 989 dyed resection margin images. In a central crop, pixels with blue above 70, blue more than 16 above red and green more than 4 above red had median RGB values of (89,134,139) and (89,132,136). These rough color estimates can include unrelated pixels. They inform the procedural palette. The bed pattern uses local mesh coordinates so it follows the tissue.
+
+Eight local clips sampled at three frames per second showed wide variation in exposure and bright highlights. We kept highlights localized. No footage, filenames or extracted frames ship with this change.

@@ -454,6 +454,7 @@
     }
     function tissue(bed) {
       var start = B.nv, fragment = !bed && q.cut;
+      var dyed = (q.site==="ascending" || q.site==="transverse") && (q.phase==="snare" || dividing || q.cut);
       var rows = !bed && (dividing || fragment) ? 33 : 25;
       for (i=0;i<rows;i++) {
         var underside = Math.max(0,i-24)/8;
@@ -496,7 +497,7 @@
             } else { x *= pinch; y *= pinch; }
           }
           p = surface(x,y,h);
-          B.vert(p[0],p[1],p[2],0,0,1,x*0.062,y*0.062,h,2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
+          B.vert(p[0],p[1],p[2],0,0,1,x*0.062,y*0.062,h,dyed?3:2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
         }
       }
       B.gridNormals(start,rows,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
@@ -889,7 +890,18 @@
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
     "  if(zone>13.5){gl_FragColor=vec4(0.08,0.13,0.15,1.0);return;}",
     "  if(zone>12.5){gl_FragColor=vec4(0.35,0.94,0.9,1.0);return;}",
-    "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); vec3 rim=mix(vec3(0.67,0.19,0.14),vec3(0.92,0.81,0.64),vMat.y); gl_FragColor=vec4(mix(bed,rim,edge),1.0);return;}",
+    "  if(zone>11.5){",
+    "    float grain=vn(p*34.0); float edge=smoothstep(0.76,0.99,vMat.x+0.16*(grain-0.5));",
+    "    float strand=vn(p*vec3(135.0,21.0,19.0)+grain*2.0);",
+    "    float fibril=0.58*grain+0.42*strand;",
+    "    vec3 bed=mix(vec3(0.61,0.31,0.25),vec3(1.0,0.91,0.79),fibril);",
+    "    if(vWall.w>2.5) bed=mix(vec3(0.09,0.22,0.31),vec3(0.57,0.79,0.79),fibril);",
+    "    float pearl=smoothstep(0.58,0.84,strand)*smoothstep(0.37,0.76,grain);",
+    "    vec3 rim=mix(vec3(0.56,0.19,0.15),vec3(0.95,0.86,0.73),clamp(vMat.y+0.42*grain,0.0,1.0));",
+    "    vec3 surface=mix(bed,rim,edge);",
+    "    float wet=pow(abs(dot(normalize(vNrm),normalize(vPos))),18.0);",
+    "    gl_FragColor=vec4(surface+0.29*pearl+wet*0.62,1.0);return;}",
+
     "  if(zone>10.5){",
     "    float sheen=abs(dot(normalize(vNrm),normalize(vPos)));",
     "    float film=vn(vWall.xyz*9.0+vec3(0.0,0.0,uTime*0.38));",
@@ -1183,6 +1195,15 @@
     "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3)*(1.0-0.75*wGa); col+=vec3(1.0,0.99,0.985)*max(hl*min(uExp,1.45)*mix(1.0,0.95,wGa)-0.25+0.02*wGa+0.15*wCo,0.0)*3.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
+    "  if(abs(zone-4.0)<0.01 && vWall.w>1.5){",
+    "    float film=vn(p*37.0); float lum=dot(col,vec3(0.3,0.5,0.2));",
+    "    if(vWall.w>2.5){",
+    "      float pool=smoothstep(0.48,1.02,vMat.x+0.41*(vn(p*12.0)-0.5));",
+    "      vec3 dye=vec3(0.35,0.525,0.545)*clamp(lum*1.76+0.32*(film-0.5),0.4,1.56);",
+    "      col=mix(col,dye,pool*(1.0-smoothstep(0.73,0.98,lum))*(1.0-vMat.y));",
+    "    }",
+    "    col+=0.54*smoothstep(0.66,0.91,film)*smoothstep(0.54,0.85,lum);",
+    "  }",
     "  gl_FragColor=vec4(col,1.0);",
     "}"
   ].join("\n");
