@@ -712,3 +712,11 @@ laryngectomy for nasopharyngeal carcinoma.
 - Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
 - `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+
+## Smaller guideline library (2026-12-18)
+- New installs download 405 MB instead of 573 MB: only the word index changes, `maik-kb-guide1-s.mbx` (150 MB, was 318). Book text, dictionary and the 768-number meaning file are the same.
+- Built from the published index: `scripts/slim-maik-book-index.py maik-kb-guide1.mbx maik-kb-guide1-s.mbx 3` drops word pairs found on fewer than 3 pages (single words untouched).
+- 539-question exam, twice, side by side on the merged app code: 77.7 against 77.4% (p=0.89) and 78.3 against 79.2% (p=0.58), so no measurable loss. Right page among the 3 given: 63.4% against 63.8%. Not measured on a phone.
+- A phone whose full index is installed keeps it (`hasFullIndex`), so there is no second download. Same binary format, so no new app build is needed.
+- `maik-kb-guide1-s.mbx` must be on models.stewardmd.in BEFORE this code reaches phones.
+- Vectors cut to 256 numbers (a further 61 MB) were tried first and left out.

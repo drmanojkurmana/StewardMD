@@ -47,6 +47,17 @@
                   vec: { dims: 768, scale: 350.97271728515625 } }
               ] }
   };
+  /* Smaller word index for the same guide1 rows (2026-12-18): word pairs found on fewer than 3 pages dropped, 150 MB instead of 318.
+   * 539-question exam twice, side by side: 77.7 against 77.4%, 78.3 against 79.2%. A phone that already has the full index keeps it,
+   * so nobody downloads again or loses the offline library. */
+  var FULL_MBX = BOOKS.guide1.native[0];
+  function hasFullIndex() {
+    try { return localStorage.getItem("smd_maik_kb_installed:" + FULL_MBX.name) === "1" && localStorage.getItem("smd_maik_kb_sha:" + FULL_MBX.name) === FULL_MBX.sha; } catch (e) { return false; }
+  }
+  if (!hasFullIndex()) BOOKS.guide1.native = [
+    { name: "maik-kb-guide1-s.mbx", bytes: 150050814, sha: "ee43604d00b5e718dd63f69a337ad6aea6695706a66a091ed503d02cecd2dc1f" },
+    BOOKS.guide1.native[1], BOOKS.guide1.native[2]
+  ];
   var FLAG_ONCO = "smd_maik_kb_onco";
   function oncoOn() { try { return localStorage.getItem(FLAG_ONCO) === "1"; } catch (e) { return false; } }
   /* Guideline book: an explicit switch wins ("1" on, "0" off); with no switch it follows the active pack, so MAiK Clinical

@@ -57,7 +57,7 @@ test("iOS: the guideline book uses the native Rust search when the app has it, a
     ios({ MaikBook: {} });
     let KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true);
-    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "book + index + dictionary + vectors");
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968, "book + index + dictionary + vectors");
     ios({});   // 2.1 (66) and older: no MaikBook plugin
     KB = load(kv);
     assert.equal(KB.GUIDE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, true);
@@ -73,7 +73,7 @@ test("Android: the guideline book uses the Rust search only with the new plugin;
     android({ MaikBook: {} });
     let KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
-    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "same files as iPhone");
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968, "same files as iPhone");
     android({});   // Android build without the plugin: exactly the old behaviour
     KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
@@ -134,4 +134,14 @@ test("iOS keeps its behaviour: a Rust open failure is reported, never a WebView 
   assert.equal(r.err, "open index: bad file");
   assert.equal(r.lastError, "open index: bad file");
   assert.equal(r.off, undefined);
+});
+
+test("smaller search files: new phones get them, a phone that already has the full index keeps it (2026-12-18)", () => {
+  const full = { "stewardmd.maikPack": "clinical-kompact-v1", "smd_maik_kb_installed:maik-kb-guide1.mbx": "1",
+    "smd_maik_kb_sha:maik-kb-guide1.mbx": "3a5b2a682d22a1761ef3c818c3e5e623c42a9d1a2148c2f936e9afbcca0b4524" };
+  globalThis.window = { Capacitor: { getPlatform: () => "ios", isNativePlatform: () => true, Plugins: { MaikBook: {} } } };
+  try {
+    assert.equal(load(full).TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "no second download");
+    assert.equal(load({ ...full, "smd_maik_kb_installed:maik-kb-guide1.mbx": "0" }).TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968);
+  } finally { delete globalThis.window; }
 });
