@@ -95,6 +95,7 @@
       var chk = K.checked ? "values checked " + K.checked : "values checked against the named guidelines";
       (K.emergencies || []).forEach(function (e) { add("clinic-em-" + e.id, "Tokós Clinic emergency: " + e.title, (e.steps || []).length + " steps, " + (e.drugs || []).length + " drug doses; " + chk); });
       (K.quick || []).forEach(function (q) { add("clinic-ref-" + q.id, "Tokós Clinic reference: " + q.title, (q.rows || []).length + " rows; " + chk); });
+      (K.trees || []).forEach(function (t) { add("clinic-tree-" + t.id, "Tokós Clinic decision tree: " + t.title, Object.keys(t.nodes || {}).length + " questions and outcomes; " + chk); });
       if (K.antenatal) add("clinic-antenatal", "Tokós Clinic: antenatal visits", (K.antenatal.visits || []).length + " visits and the every-visit checklist; " + chk);
       if (K.navigator) add("clinic-nav", "Tokós Clinic: by problem", K.navigator.length + " problems and where each one leads");
     }
@@ -189,7 +190,7 @@
         (c.points || []).forEach(function (pt) { rows.push([h, pt.en, pt.hi]); });
       });
       Object.keys(m.SOURCES || {}).forEach(function (k) { rows.push(["Source", m.SOURCES[k].label, ""]); });
-    } else if (host === "tokos" && /^clinic-(em-|ref-|antenatal$|nav$)/.test(id)) {
+    } else if (host === "tokos" && /^clinic-(em-|ref-|tree-|antenatal$|nav$)/.test(id)) {
       var K = S.tokosClinic, refs = (K && K.refs) || {};
       function refRows(list) { (list || []).forEach(function (k) { if (refs[k]) rows.push(["Reference", refs[k].label + " " + refs[k].url, ""]); }); }
       if (!K) return rows;
@@ -207,6 +208,16 @@
         (K.antenatal.visits || []).forEach(function (v) { (v.items || []).forEach(function (x) { rows.push([v.title + " (" + v.when + ")", x.t, ""]); keep(x.refs); }); });
         (K.antenatal.every || []).forEach(function (x) { rows.push(["Every visit", x.t, ""]); keep(x.refs); });
         if (K.antenatal.note) { rows.push(["Note", K.antenatal.note, ""]); keep(K.antenatal.noteRefs); }
+      } else if (/^clinic-tree-/.test(id)) {
+        var tr = (K.trees || []).filter(function (x) { return "clinic-tree-" + x.id === id; })[0];
+        if (tr) {
+          keep(tr.refs);
+          Object.keys(tr.nodes || {}).forEach(function (k) {
+            var nd = tr.nodes[k];
+            if (nd.opts) rows.push(["Question " + k, nd.q + " " + nd.opts.map(function (o) { return o[0] + " leads to " + o[1]; }).join("; "), ""]);
+            else { rows.push(["Outcome " + k, nd.out, ""]); keep(nd.refs); }
+          });
+        }
       } else if (id === "clinic-nav") {
         (K.navigator || []).forEach(function (n) { rows.push([n.group + ": " + n.title, n.links.map(function (l) { return l.title || (l.kind + " " + l.id); }).join("; "), ""]); });
       }

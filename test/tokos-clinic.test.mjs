@@ -249,3 +249,71 @@ test("the newer reference cards read as the guidelines give them", () => {
   assert.match(q("postnatal")["Postnatal contacts"], /48 to 72 hours, between days 7 and 14, and in week 6/);
   assert.match(q("asb")["How long"], /^4 to 7 days/);
 });
+
+test("decision trees: every answer leads somewhere, every node is reachable, every outcome says what to do", () => {
+  assert.ok(data.trees.length >= 6, "six or more trees");
+  for (const t of data.trees) {
+    const seen = new Set(), stack = [t.start];
+    while (stack.length) { const k = stack.pop(); if (seen.has(k)) continue; seen.add(k); for (const o of t.nodes[k].opts || []) stack.push(o[1]); }
+    assert.deepEqual([...seen].sort(), Object.keys(t.nodes).sort(), t.id + ": every node can be reached");
+    const outs = Object.keys(t.nodes).filter((k) => k[0] === "@");
+    assert.ok(outs.length >= 2, t.id + " has at least two outcomes");
+    for (const k of outs) assert.ok(t.nodes[k].out && (t.nodes[k].generic || (t.nodes[k].refs || []).length), t.id + " " + k + " says what to do, with its reference");
+  }
+  const bad = JSON.parse(RAW);
+  bad.trees[0].nodes[bad.trees[0].start].opts[0][1] = "nowhere";
+  bad.trees[1].nodes["@orphan"] = { out: "x", refs: [] };
+  bad.library.push({ kind: "proto", id: "no-such-protocol", title: "x" });
+  bad.navigator[0].xlinks = [{ kind: "tree", id: "no-such-tree" }];
+  const p = C.validate(bad, known()).join("\n");
+  assert.match(p, /each answer is \[label, an existing node\]/);
+  assert.match(p, /@orphan: cannot be reached from the start/);
+  assert.match(p, /unknown proto no-such-protocol/);
+  assert.match(p, /unknown tree no-such-tree/);
+});
+
+test("the fourth-round emergency and reference cards read as the guidelines give them", () => {
+  const e = (id) => data.emergencies.find((x) => x.id === id);
+  const q = (id) => Object.fromEntries(data.quick.find((x) => x.id === id).rows);
+  for (const id of ["rupture", "afe", "sepsis", "abruption", "praevia", "fetal", "neonate"]) assert.ok(e(id) && e(id).x, id + " is a fourth-round emergency");
+  assert.deepEqual(e("neonate").drugs.map((x) => x.dose.split(",")[0].split(":")[0]), ["0.01 to 0.03 mg/kg", "0.05 to 0.1 mg/kg"]);
+  assert.match(e("fetal").drugs[0].dose, /^0\.25 mg subcutaneously/);
+  assert.match(e("sepsis").steps.map((x) => x.t).join(" "), /within 1 hour/);
+  const s = q("semen");
+  assert.deepEqual([s["Volume"], s["Concentration"], s["Total number"], s["Progressive motility"], s["Vitality"], s["Normal forms"]],
+    ["1.4 mL", "16 million per mL", "39 million per ejaculate", "30%", "54%", "4%"]);
+  assert.match(q("mastitis")["Bacterial mastitis, first line"], /500 mg four times a day.*for 10 to 14 days/);
+  assert.match(q("twins")["MCDA scans"], /every 2 weeks from 16 to 34 weeks/);
+  assert.match(q("twins")["Birth, uncomplicated"], /^DCDA at 37 weeks; MCDA at 36 weeks/);
+  assert.match(q("abortion")["Under 12 weeks"], /^Mifepristone 200 mg orally, then 1 to 2 days later misoprostol 800 micrograms/);
+  assert.match(q("mtp")["Up to 20 weeks"], /one registered medical practitioner/);
+  assert.match(q("mtp")["20 to 24 weeks"], /two registered medical practitioners/);
+  assert.match(q("early")["hCG at 48 hours (pregnancy of unknown location)"], /Rise over 63%.*Fall over 50%/);
+  assert.match(q("early")["Methotrexate for ectopic"], /under 35 mm.*hCG under 1500 IU\/L/);
+  assert.match(q("pmb")["Endometrium 4 mm or less"], /over 99%/);
+  assert.match(q("cancer-referral")["Persistent bloating, early fullness, pelvic pain or urinary urgency"], /CA125 35 IU\/mL or more/);
+  assert.match(q("praevia-plan")["Suspected accreta"], /35\+0 to 36\+6 weeks/);
+  assert.match(q("praevia-plan")["Corticosteroids"], /34\+0 and 36\+0 weeks/);
+  assert.match(q("pcos")["Polycystic ovary on ultrasound"], /^20 or more follicles per ovary/);
+  assert.match(q("figo-vulva")["IA"], /2 cm or less, stromal invasion 1 mm or less/);
+});
+
+test("every Learn link names a lesson that exists in Learn", () => {
+  const ix = JSON.parse(readFileSync(new URL("../tokos/learn/index.json", import.meta.url), "utf8")).lessons;
+  let n = 0;
+  for (const arr of ["emergencies", "quick", "trees"]) for (const x of data[arr]) for (const l of x.learn || []) { n++; assert.ok(ix[l], arr + " " + x.id + " links an unknown lesson " + l); }
+  assert.ok(n >= 60, "cards link their lessons: " + n);
+  const bad = JSON.parse(RAW); bad.quick[0].learn = ["no-such-lesson"];
+  assert.match(C.validate(bad, { ...known(), lessons: Object.keys(ix) }).join("\n"), /unknown lesson no-such-lesson/);
+});
+
+test("the aspirin checker asks the NICE NG133 factors and the rule its card gives", () => {
+  const q = data.quick.find((x) => x.id === "aspirin"), c = q.check, rows = Object.fromEntries(q.rows);
+  assert.deepEqual(c.groups.map((g) => g.need), [1, 2]);
+  assert.equal(c.groups[0].items.length, 5); assert.equal(c.groups[1].items.length, 6);
+  assert.match(rows["Give if"], /1 high-risk factor, or more than 1 moderate-risk factor/);
+  assert.match(c.yes, /75 to 150 mg once a day from 12 weeks/);
+  assert.deepEqual(c.refs, ["nice-ng133"]);
+  const bad = JSON.parse(RAW); bad.quick.find((x) => x.id === "aspirin").check.groups[1].need = 1.5;
+  assert.match(C.validate(bad, known()).join("\n"), /a whole need/);
+});
