@@ -1819,7 +1819,7 @@
   // "a 50 year old man" is not a child: an age counts only under 18 years, a weight under 40 kg.
   function isChildQ(q) {
     if (CHILD_W.test(q)) return true;
-    var y = /\b(\d{1,3}) ?(?:yrs?|years?)[- ]?old\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q);
+    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q);   // "3yr boy", "8y/m"
     return !!((y && +y[1] < 18) || (kg && +kg[1] < 40));
   }
   /* Lab-value / shorthand vignettes the router cannot match ("k 6.8 with peaked T, what now", "SOB, BNP
@@ -1869,9 +1869,10 @@
   /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
    * all and the model wrote 18 mmol/L (the protocol says 10, or 8 at high risk; iPhone 2026-12-18). */
   var PROTO_LINES = 900;
+  var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   function protocolLines(d, q) {
-    var add = "", sg = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b/i.exec(q || "");
+    var add = "", sg = LOW_SUGAR.exec(q || "");
     if (sg && +sg[1] < 70) add += " glucose dextrose";   // "rbs came 42" never reached the protocol's dextrose line (a fitting child, iPhone 2026-12-19)
     if (/\blys(?:e|is|ed|ing)\b|\bthromboly/i.test(q || "")) add += " fibrinolysis contraindications";
     var ws = foldSp(String(q || "") + add).split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate|only|just|told|came|having|pain|then|them|they|also|dist|hosp|hospital|giving|gave|started)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
@@ -2211,7 +2212,7 @@
       if (!names.length) return Promise.resolve("");
       var q = String(pkg && pkg.question || ""), words = doseWords(q + " " + heldTopic(pkg)), past = (pkg && pkg.history || []).map(function (t) { return t && t.q || ""; }).join(" ");
       if (!words.length || heldTopic(pkg)) words = words.concat(doseWords(past));
-      var child = isChildQ(q) || (!!heldTopic(pkg) && isChildQ(past));
+      var child = isChildQ(q) || (isChildQ(past) && (!!heldTopic(pkg) || continues(q, pkg && pkg.history)));   // an adult propofol dose stood in a 3 year old's chat (2026-12-19)
       return doseFinder().then(function (find) {
         return DB_HEAD + "\n" + names.map(function (n) { return dbDoseLine(n, words, child, find); }).join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
       }).catch(function () { return ""; });
@@ -2223,8 +2224,14 @@
   var NO_DRUG_NOTE = "MaiK wrote a dose without naming the drug, so it is not shown. Name the illness or the drug and ask again, or open the Drug Database.";
   // Emergencies where a wrong first line harms: the stored protocol itself answers. Anything asked about it later goes to the model with the same protocol.
   var URGENT = { hypoglycaemia: 1, "inpatient-hyperglycaemia": 1 };
+  /* A NEW emergency case that asks only for the plan ("giv imm mx stat"): the stored page, in two seconds. The model took 3 to 4 minutes over the same
+   * heart attack and left the page's doses out (iPhone 2026-12-19). A question about one thing ("can i lyse him") is not a plan question. */
+  var FIRST_PAGE = { stemi: 1, "organophosphate-poisoning": 1, "ectopic-pregnancy": 1, "pre-eclampsia-eclampsia-india": 1, "copd-exacerbation": 1, "status-epilepticus": 1 };
+  var PLAN_Q = /\b(?:mx|rx|mgmt|manag\w*|treat\w*|plan|(?:what|wat|wht)\s+(?:to|2)\s+(?:do|giv\w*)|(?:what|wat|wht)\s+(?:nxt|next)|next steps?|stat)\b/i;
+  var ONE_THING_Q = /\b(?:can|could|shall|should|shd|is it ok|safe|contra\w*|avoid|d\/d|ddx?|differentials?|diagnos\w*|why|when|how (?:long|fast|many)|which|dose of)\b/i;
   function urgentId(pkg, protos) {
     var q = String(pkg && (pkg.asked || pkg.question) || ""), p = isChildQ(q) ? null : chatProtocol(pkg, protos), h = pkg && pkg.history || [];
+    if (p && FIRST_PAGE[p.id] && !(h.length && continues(q, h)) && labProtocolId(q) === p.id && PLAN_Q.test(q) && !ONE_THING_Q.test(q)) return p.id;
     if (!p || !URGENT[p.id] || q.split(/\s+/).length > 14) return "";
     return labProtocolId(q) === p.id || (h.length && p.id === "hypoglycaemia" && LOW_SUGAR_SIGNS.test(q)) ? p.id : "";
   }
@@ -2244,7 +2251,53 @@
     }).join("\n").trim();
     return cut ? out + (quiet ? "" : "\n\n" + NO_DRUG_NOTE) : text;
   }
+  /* THE LINE THAT DECIDES, ON TOP, word for word from the chat's protocol. Two cases only, where missing it harms: a clot-buster question when the patient
+   * has something on the absolute contraindication list, and a sugar below 70 in an illness whose protocol gives glucose. Anything else stays with the model. */
+  var LYSE_Q = /\b(?:lys(?:e|is|ed|ing)|thromboly\w*|fibrinoly\w*|streptokinase|strepto|tenecteplase|alteplase|reteplase|tpa|tnk)\b/i;
+  function decisive(d, q) {
+    var items = [], out = [], sg = LOW_SUGAR.exec(q || "");
+    ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (x) { items.push(String(x)); }); });
+    if (sg && +sg[1] < 70) items.some(function (x) { return /^check (?:capillary |blood )?glucose/i.test(x) && /dextrose|% glucose/i.test(x) && out.push(x); });
+    if (LYSE_Q.test(q || "")) {
+      // "no h/o stroke or bleeding" rules it out, and "stroke 3 yrs back" is outside every limit on the list
+      var words = foldSp(String(q).toLowerCase().replace(/\b(?:no|not|nil|denies|without|never)\b[^.,;?]*/g, " ").replace(/[^.,;?]*\b(?:\d+|many|few|several)\s*(?:yrs?|years?)\s+(?:back|ago)\b/g, " ")).split(/[^a-z]+/).filter(function (w) { return w.length > 4 && !LYSE_Q.test(w); }).map(function (w) { return w.slice(0, 6); });
+      items.forEach(function (x) {
+        if (!/^absolute contraindications?:/i.test(x)) return;
+        var hit = x.replace(/^[^:]*:\s*/, "").split(/,\s*(?![^(]*\))/).filter(function (ph) {
+          var f = foldSp(ph), n = {}; words.forEach(function (w) { if (f.indexOf(w) >= 0) n[w] = 1; }); n = Object.keys(n).length;
+          return n >= 2 || (n === 1 && ((/dissection/.test(f) && words.indexOf("dissec") >= 0) || (/^gi bleeding/.test(f.trim()) && /\bgi bleed|\bmala?ena\b|\bh(?:a)?ematemesis\b/i.test(q))));
+        });
+        if (hit.length) out.push("Absolute contraindication to fibrinolysis: " + hit.join(", ").replace(/\.$/, "") + ". If this fits the patient, do not give a clot-buster.");
+      });
+    }
+    return out.slice(0, 2);
+  }
+  function decisiveTop(pkg, opts) {
+    if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || typeof fetch !== "function") return Promise.resolve("");
+    var q = String(pkg && (pkg.asked || pkg.question) || "");
+    if (!LYSE_Q.test(q) && !LOW_SUGAR.test(q)) return Promise.resolve("");
+    return loadProtocols().then(function (L0) {
+      // "has GI bleeding last week, thrombolyse?" reads as a new illness; the clot-buster question is still about the patient already being discussed.
+      var h = (pkg && pkg.history) || [], was = LYSE_Q.test(q) && h.length ? chatProtocol({ question: h[h.length - 1].q, history: h.slice(0, -1) }, L0) : null;
+      var p = was || chatProtocol(pkg, L0); if (!p) return "";
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var top = decisive(d, q); return top.length ? "**" + TOP_HEAD + "**\n" + top.map(function (x) { return "- " + x; }).join("\n") : "";
+      });
+    }).catch(function () { return ""; });
+  }
+  var TOP_HEAD = "Check this first (StewardMD protocol)";
   function answer(pkg, opts, onDelta) {
+    if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
+    return decisiveTop(pkg, opts).then(function (top) {
+      if (!top) return answerBody(pkg, opts, onDelta);
+      if (onDelta) try { onDelta(top); } catch (e) {}
+      return answerBody(pkg, opts, onDelta && function (t) { onDelta(top + "\n\n" + t); }).then(function (r) {
+        if (r && r.text) r.text = top + "\n\n" + r.text;
+        return r;
+      });
+    });
+  }
+  function answerBody(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       if (r && r.text) r.text = dropNoDrug(r.text, pkg);
       if (!r || !r.text || !doseOpen(r.text)) return r;
@@ -2511,6 +2564,8 @@
           // across diagnosis, management, doses and cautions, against at most three short passages,
           // made the model write past its evidence and the claim check then stripped or regenerated
           // it. With reference material the answer covers what the material supports, no word target.
+          // A patient being treated now, with the protocol in hand: the answer, not a chapter. 1,033 tokens took four minutes on the phone (2026-12-19).
+          else if (grounding && grounding.passages && grounding.passages.some(function (x) { return x.protocol; })) { common.nPredict = Math.min(common.nPredict, 450); common.system += "\nLENGTH: BEDSIDE. The first sentence answers the question for this patient (yes, no, or what to give). Then at most 6 short bullets, the most urgent first. Say each thing once. Use only what the reference material says."; }
           else if (grounding) { common.nPredict = Math.min(common.nPredict, 1100); common.system += "\nLENGTH: BALANCED. Open with one plain sentence that answers the question, then cover it as fully as the reference material supports, in short bullets or sections. Do not add sections, figures or drugs the material does not contain."; }
           else { common.nPredict = Math.min(common.nPredict, 1100); common.system += "\nLENGTH: BALANCED. Open with one plain sentence that answers the question, then cover the key points a clinician needs in 2 to 4 short sections or 6 to 12 bullets, as the question calls for (key facts, diagnosis, management, doses, cautions); about 200 to 350 words. Do not stop after two or three bullets."; }
           // The per-question line goes LAST, so a thread's prompts share everything before it (T24).
@@ -4563,7 +4618,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, decisiveTop: decisiveTop, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

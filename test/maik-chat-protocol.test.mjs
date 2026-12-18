@@ -94,3 +94,24 @@ test("writing stops when the answer starts over, not at one repeated line", () =
   assert.equal(L.isLooping(x.concat(x[0]).join("\n") + "\n"), false);
   assert.equal(L.isLooping(x.concat(x[2], x[0]).join("\n") + "\n"), true);
 });
+
+// iPhone 2026-12-19: three answers to "can i lyse him?" never said no, and a fitting child with a sugar of 42 was never given dextrose.
+const top = (...qs) => L.decisiveTop({ question: qs[qs.length - 1], asked: qs[qs.length - 1], history: qs.slice(0, -1).map((q) => ({ q, a: "" })) }, { pack: "maik-lite" });
+const MI = "58M ST elevation inferior leads";
+test("a clot-buster question gets the matching contraindication on top, and only then", async () => {
+  assert.match(await top(MI, "bt attender just told pt had ischemic stroke 2 mnths bak. can i lyse him?"), /ischaemic stroke in the last 6 months.*do not give a clot-buster/);
+  assert.match(await top(MI, "has GI bleeding last week, thrombolyse?"), /GI bleeding in the last month/);
+  assert.match(await top(MI, "ct shows aortic dissection, still lyse?"), /aortic dissection/);
+  for (const q of ["no h/o stroke or bleeding, can i lyse", "had ischemic stroke 3 yrs back, lyse?", "which lytic, tenecteplase dose", "what next"]) assert.equal(await top(MI, q), "", q);
+});
+test("a low sugar in a fitting patient puts the glucose line on top", async () => {
+  assert.match(await top("3yr old boy 14kg fitting since 15min, 1st drug?", "gave midaz, still seizing. rbs came 42 mg/dl, wat nxt"), /2 mL\/kg of 25% dextrose/);
+  assert.equal(await top("3yr old boy 14kg fitting since 15min, 1st drug?", "rbs 110, still seizing"), "");
+});
+test("a new emergency asking for the plan gets the stored page; a narrower question does not", () => {
+  const id = (q, h = []) => L.urgentId({ question: q, asked: q, history: h }, P);
+  assert.equal(id("55m severe cp 2hr, bp 190/110, ecg shows st elev in v1-v4. giv imm mx stat."), "stemi");
+  for (const q of ["55m st elev v1-v4, can i lyse", "55m st elev v1-v4, d/d and mx?"]) assert.equal(id(q), "", q);
+  assert.notEqual(id("3yr boy fitting 15 min, treatment stat"), "status-epilepticus");
+  assert.equal(id("bp 195/112 still pain, mx?", [{ q: MI, a: "" }]), "");
+});
