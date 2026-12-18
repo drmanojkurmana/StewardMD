@@ -212,3 +212,26 @@ button.erp-chip { font: inherit; font-size: 13px; cursor: pointer; }
   .erp-grid2, .erp-sites { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .erp-overlay * { transition: none !important; animation: none !important; } }
+
+/* EndoVision clinical workspace. Keep validation, recording and warning colours distinct. */
+.erp-overlay { --er-bg:#090c0e; --er-s1:#141a20; --er-s2:#202932; --er-mut:#bac7d1; --er-acc-fill:#126c59; }
+.erp-top { background:#10161a; padding:8px 12px; }
+.erp-title h1 { white-space:normal; font-size:17px; letter-spacing:-.025em; line-height:1.22; }
+.erp-title p { color:var(--er-acc); margin-top:3px; white-space:normal; overflow-wrap:anywhere; }
+.erp-back, .erp-icbtn, .erp-finish { min-width:44px; min-height:44px; }
+.erp-overlay .erp-pri { background:#86e2ca; border-color:transparent; color:#08251e; font-weight:700; }
+.erp-overlay .erp-btn { min-height:48px; overflow-wrap:anywhere; }
+.erp-overlay .erp-btn:active { filter:brightness(.82); }
+.erp-h2 { font-size:19px; letter-spacing:-.02em; margin:22px 0 10px; }
+.erp-field { color:#c7d4df; font-weight:500; }
+.erp-field input, .erp-field select, .erp-ta, .erp-type input { font-size:16px; min-height:46px; border-radius:12px; background:#10161c; }
+.erp-card, .erp-item, .erp-tray, .erp-issues { border:1px solid var(--er-line); border-radius:16px; padding:14px; background:var(--er-s1); }
+.erp-item-t, .erp-item-b, .erp-paper { overflow-wrap:anywhere; }
+.erp-sheet-in { border:1px solid var(--er-line); border-bottom:none; border-radius:22px 22px 0 0; }
+.erp-sheetact { padding-top:12px; border-top:1px solid var(--er-line); }
+.erp-live .erp-shutter-row { background:#10161a; border-bottom:1px solid var(--er-line); }
+.erp-paper { border-radius:12px; line-height:1.55; }
+@media (max-width:359px) {
+  .erp-grid2, .erp-row3 { grid-template-columns:1fr; }
+}
+.erp-live .erp-shutter { min-width:72px; min-height:72px; }

@@ -96,7 +96,9 @@
     var el = $(ROOT_ID);
     if (!el) {
       el = G.document.createElement("div");
-      el.id = ROOT_ID; el.className = "edl-overlay";
+      el.id = ROOT_ID; el.className = "edl-overlay ev-classic";
+      // A rapid close and reopen must not leave the full screen translated offscreen by dialog-motion.
+      el.setAttribute("data-own-motion", "");
       el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoVision");
       G.document.body.appendChild(el);
     }
@@ -104,6 +106,7 @@
   }
   function paint(html) {
     var el = root();
+    el.setAttribute("data-view", st.view);
     el.innerHTML = html + '<p class="edl-draft">Draft content, awaiting clinical review</p>';
     return el;
   }
@@ -114,7 +117,7 @@
   function statusBar(on) {
     try {
       var SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar;
-      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "DARK" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#0e1114" }); return; }
+      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "LIGHT" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#f5f9fd" }); return; }
       if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI();
     } catch (e) {}
   }
@@ -256,20 +259,25 @@
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
     if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "", c.route);
-    var html = top("Leave the case", c.title, routeLabel(c) + " · " + (st.run.coached ? "Coached" : "Exam"),
+    var html = top("Leave the case", c.title.replace(/^Diagnostic OGD: the photo set$/, "Diagnostic OGD"), (ogd ? "" : routeLabel(c) + " · ") + (st.run.coached ? "Coached" : "Exam") + " · EndoSim",
       '<button class="edl-finish" data-act="finish">Finish</button>') +
       '<div class="edl-run">' +
-      '<div class="edl-brief"><p>' + esc(c.stem) + "</p></div>" +
+      '<div class="edl-status">' +
+      '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
+      '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
+      '<div class="edl-hud edl-hud-br">Comfort <span class="edl-meter" title="Patient comfort"><span id="edlComfort"></span></span></div>' +
+      '</div>' +
+      '<div class="edl-monitor">' +
       '<div class="edl-stage' + octCls() + '" id="edlStage">' +
       '<canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic view"></canvas>' +
-      '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
-      '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
-      '<div class="edl-hud edl-hud-br"><span class="edl-meter" title="Patient comfort"><span id="edlComfort"></span></span></div>' +
       '<div class="edl-flash" id="edlFlash"></div>' + NBI_SVG +
       '<div class="edl-toast" id="edlToast" aria-live="polite"></div>' +
-      "</div>" +
-      '<p class="edl-coach" id="edlCoach" aria-live="polite"></p>' +
+      "</div></div>" +
+      '<div class="edl-lesson">' +
+      '<button class="edl-brief" data-act="brief">' + icon("assignment") + 'Case brief<span id="edlCount"></span>' + icon("chevron_right") + '</button>' +
+      (st.run.coached ? '<p class="edl-coach" id="edlCoach" aria-live="polite"></p>' : "") +
+      '</div><div class="edl-deck">' +
       '<div class="edl-ctl">' +
       '<div class="edl-row">' +
       hold("twist", -1, "rotate_left", "Twist anticlockwise") +
@@ -279,18 +287,17 @@
       "</div>" +
       '<div class="edl-row">' +
       hold("air", 1, "air", "Air") + hold("suction", 1, "vertical_align_bottom", "Suction") + hold("wash", 1, "water_drop", "Wash") +
-      '<button class="edl-btn edl-photo" data-act="photo" aria-label="Photo">' + icon("photo_camera") + "<span>Photo</span></button>" +
+      '<button class="edl-btn" data-act="centre" aria-label="Centre tip">' + icon("filter_center_focus") + "<span>Centre</span></button>" +
       "</div>" +
       '<div class="edl-row edl-row-sm">' +
-      '<button class="edl-btn" data-act="centre">' + icon("filter_center_focus") + "<span>Centre tip</span></button>" +
       (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>" +
           '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
-        : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left side</span></button>" +
+        : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
       (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="true">' + icon("videocam") + "<span>Real view</span></button>" : "") +
-      (photosOn() ? '<button class="edl-btn" data-act="realpic">' + icon("image") + "<span>Real photo</span></button>" : "") +
-      "</div></div>" +
-      '<div class="edl-caps" id="edlCaps"></div>' +
+      (photosOn() ? '<button class="edl-btn" data-act="realpic" aria-label="Photo atlas">' + icon("image") + "<span>Atlas</span></button>" : "") +
+      '<button class="edl-btn edl-photo" data-act="photo" aria-label="Capture photo">' + icon("photo_camera") + "<span>Capture</span></button>" +
+      "</div></div></div>" +
       "</div>";
     paint(html);
     wireRun();
@@ -298,10 +305,17 @@
     startGL();
     sizeCanvas();
     st.run.last = now();
+    showBrief();
     loop();
   }
+  function showBrief() {
+    var c = st.run.c;
+    openSheet('<div class="edl-over">EndoSim · ' + routeLabel(c) + '</div><h2>Case brief</h2><p>' + esc(c.stem) + '</p><div class="edl-caps" id="edlCaps"></div>' +
+      '<div class="edl-sheet-foot"><button class="edl-pri" data-act="sheetx">' + (st.run.s.t > 0 ? "Resume" : "Begin procedure") + "</button></div>");
+    renderCaps();
+  }
   function hold(kind, val, ic, label, big) {
-    return '<button class="edl-btn edl-hold' + (big ? " edl-big" : "") + '" data-hold="' + kind + '" data-val="' + val + '" aria-label="' + esc(label) + '">' + icon(ic) + "<span>" + esc(label) + "</span></button>";
+    return '<button class="edl-btn edl-hold' + (big ? " edl-big" : "") + '" data-hold="' + kind + '" data-val="' + val + '" aria-label="' + esc(label) + '">' + icon(ic) + "<span>" + esc(kind === "twist" ? (val < 0 ? "Twist left" : "Twist right") : label) + "</span></button>";
   }
   function sizeCanvas() {
     var cv = $("edlCanvas"), stage = $("edlStage"); if (!cv || !stage) return;
@@ -332,7 +346,7 @@
       set("edlSeg", r.coached ? seg.name : "");
       var cf = $("edlComfort"); if (cf) { cf.style.width = Math.round(s.comfort) + "%"; cf.className = s.comfort < 30 ? "bad" : (s.comfort < 60 ? "warn" : ""); }
       if (r.coached) set("edlCoach", M.coach(s));
-      var rb = $("edlRetro"); if (rb) { rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
+      var rb = $("edlRetro"); if (rb) { rb.setAttribute("aria-pressed", String(!!s.retro)); rb.classList.toggle("on", !!s.retro); rb.disabled = !s.retro && !M.canRetro(s); }
       var rv = $("edlReal"); if (rv) { var rvOn = G.ENDOLAB_VIDEO.on(); rv.classList.toggle("on", rvOn); rv.setAttribute("aria-pressed", rvOn ? "true" : "false"); }
       var nb = $("edlNbi"); if (nb) { var nbOn = s.light === "nbi"; nb.classList.toggle("on", nbOn); nb.setAttribute("aria-pressed", nbOn ? "true" : "false"); }
       if (s.msgs.length !== r.msgN) { r.msgN = s.msgs.length; if (s.msgs.length) toastRun(s.msgs[s.msgs.length - 1].text); }
@@ -389,13 +403,16 @@
     function ku(e) { r.keys[e.key] = false; if (e.key.length === 1) { r.keys[e.key.toLowerCase()] = false; r.keys[e.key.toUpperCase()] = false; } }
     function rs() { sizeCanvas(); }
     G.addEventListener("keydown", kd); G.addEventListener("keyup", ku); G.addEventListener("resize", rs);
-    bound = { el: el, hdown: hdown, hup: hup, kd: kd, ku: ku, rs: rs };
+    var observer = G.ResizeObserver ? new G.ResizeObserver(rs) : null;
+    if (observer) observer.observe($("edlStage"));
+    bound = { observer: observer, el: el, hdown: hdown, hup: hup, kd: kd, ku: ku, rs: rs };
   }
   function unwireRun() {
     if (!bound) return;
     bound.el.removeEventListener("pointerdown", bound.hdown); bound.el.removeEventListener("pointerup", bound.hup);
     bound.el.removeEventListener("pointercancel", bound.hup); bound.el.removeEventListener("lostpointercapture", bound.hup);
     G.removeEventListener("keydown", bound.kd); G.removeEventListener("keyup", bound.ku); G.removeEventListener("resize", bound.rs);
+    if (bound.observer) bound.observer.disconnect();
     bound = null;
   }
   function photo() {
@@ -406,10 +423,12 @@
     renderCaps();
   }
   function renderCaps() {
-    var r = st.run, el = $("edlCaps"); if (!r || !el) return;
+    var r = st.run, el = $("edlCaps"); if (!r) return;
     var g = r.c.goal.landmarks, done = {};
     r.s.captures.forEach(function (c) { if (c.id) done[c.id] = 1; });
-    el.innerHTML = '<p class="edl-small edl-mut">Photo set</p><ul class="edl-chips">' + g.map(function (id) {
+    $("edlCount").textContent = g.length ? g.filter(function (id) { return done[id]; }).length + " / " + g.length + " photos" : "Instructions";
+    if (!el || !g.length) return;
+    el.innerHTML = '<p class="edl-small edl-mut">Landmark checklist</p><ul class="edl-chips">' + g.map(function (id) {
       var lm = M.landmarkById(r.s.routeId, id);
       return '<li class="' + (done[id] ? "ok" : "") + '">' + (done[id] ? icon("check") : "") + esc(lm.name) + "</li>";
     }).join("") + "</ul>";
@@ -463,11 +482,22 @@
     var el = root(), sh = G.document.createElement("div");
     sh.className = "edl-scrim"; sh.id = "edlSheet";
     sh.innerHTML = '<div class="edl-sheet" role="dialog" aria-modal="true"><button class="edl-x" data-act="sheetx" aria-label="Close">' + icon("close") + "</button>" + html + "</div>";
+    st.sheet.returnFocus = G.document.activeElement;
+    Array.prototype.forEach.call(el.children, function (child) { child.inert = true; });
     el.appendChild(sh);
     var r = st.run; if (r) { r.held = {}; r.keys = {}; }
     try { var b = sh.querySelector("button"); if (b) b.focus(); } catch (e) {}
   }
-  function closeSheet() { var e = $("edlSheet"); if (e && e.parentNode) e.parentNode.removeChild(e); st.sheet = null; if (st.run) st.run.last = now(); }
+  function closeSheet() {
+    var e = $("edlSheet"), target = st.sheet && st.sheet.returnFocus;
+    if (e && e.parentNode) {
+      e.parentNode.removeChild(e);
+      Array.prototype.forEach.call(root().children, function (child) { child.inert = false; });
+    }
+    st.sheet = null;
+    if (st.run) st.run.last = now();
+    if (target && target.isConnected && target.focus) target.focus({ preventScroll: true });
+  }
 
   function finish() {
     var r = st.run; if (!r) return;
@@ -519,7 +549,7 @@
     if (r && r.photoSeen) refs.push(PHOTO_REF);
     var html = top("Back to cases", "Debrief", c.title) +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<div class="edl-total"><b>' + sc.total + '%</b><span>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
+      '<div class="edl-total"><b>' + sc.total + '%</b><span><strong class="edl-summary">Procedure score</strong>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
       '<ul class="edl-parts">' + parts + "</ul>" +
       (finds ? '<h2 class="edl-h2">Findings</h2><ul class="edl-finds">' + finds + "</ul>" : "") + bb +
       '<h2 class="edl-h2">Teaching point</h2><p>' + esc(c.teach) + "</p>" +
@@ -545,9 +575,11 @@
     d.answered = false;
     var html = top("Back to cases", "Quick classify", "Question " + (d.i + 1) + " of " + d.qs.length + " · " + d.right + " right") +
       '<div class="edl-scroll"><div class="edl-col">' +
+      '<progress class="edl-progress" aria-label="Question" value="' + (d.i + 1) + '" max="' + d.qs.length + '"></progress>' +
+      '<h2 class="edl-h2">' + esc(sc.name) + "</h2>" +
       '<div class="edl-stage edl-stage-still' + octCls() + '" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
-      '<h2 class="edl-h2">' + esc(sc.name) + "</h2><p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
+      "<p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
       '<div class="edl-opts">' + sc.classes.map(function (c) { return '<button class="edl-opt" data-act="dpick" data-id="' + c.id + '">' + esc(c.name) + "</button>"; }).join("") + "</div>" +
       '<div class="edl-fb" id="edlFb" aria-live="polite"></div>' +
       "</div></div>";
@@ -578,6 +610,7 @@
     var fb = $("edlFb");
     if (fb) fb.innerHTML = '<p class="' + (ok ? "edl-ok" : "edl-bad") + '"><b>' + (ok ? "Right: " : "This is ") + esc(c.name) + ".</b> " + esc(c.look) + esc(plan) + "</p>" +
       '<div class="edl-foot"><button class="edl-pri" data-act="dnext">' + (last ? "See the score" : "Next") + "</button></div>";
+    if (fb) fb.scrollIntoView({ block: "nearest" });
   }
   function drillNext() {
     var d = st.drill; if (!d) return;
@@ -612,6 +645,7 @@
     if (act === "case") return startCase(id);
     if (act === "drill") return startDrill();
     if (act === "again") return startCase(r ? r.c.id : id);
+    if (act === "brief") return showBrief();
     if (act === "finish") return finish();
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
@@ -624,7 +658,7 @@
     if (act === "position" && r) {
       var order = ["left", "supine", "right"], nx = order[(order.indexOf(r.s.position) + 1) % 3];
       M.setPosition(r.s, nx);
-      var lab = b.querySelector("span:last-child"); if (lab) lab.textContent = nx === "left" ? "Left side" : (nx === "right" ? "Right side" : "On the back");
+      var lab = b.querySelector("span:last-child"); if (lab) lab.textContent = nx === "left" ? "Left" : (nx === "right" ? "Right" : "Supine");
       toastRun(nx === "left" ? "Patient on the left side." : (nx === "right" ? "Patient on the right side." : "Patient on the back."));
       return;
     }
