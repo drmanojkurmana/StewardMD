@@ -375,9 +375,10 @@
     var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias);
     var q = stepAt(d, u), i = q.i, j = q.j, f = q.f;
     var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, fr = d.frames[i];
-    // Throat frames ("up") are drawn larger from the start of a case (frame 8) on, so the tip has room to bring the
-    // opening to the middle; further out the whole larynx shows.
-    var S0 = R * (fr && fr.up ? 2.45 + 0.45 * Math.max(0, Math.min(1, (fr.t + f - 8) / 5)) : 2.2);
+    // Throat frames ("up"): a case starts (frame 8) with the larynx in the middle and the opening low in the view, room to
+    // look into each pyriform fossa; steering down or going on brings the opening to the middle.
+    var k = fr && fr.up ? fr.t + f : 0, S0 = R * (fr && fr.up ? 2.45 + 0.5 * Math.min(1, k / 8) : 2.2);
+    if (fr && fr.up) py += 0.6 * c.y * R * Math.max(0, Math.min(1, (11 - k) / 3));
     // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
     // way to steer. The throat only turns with the twist, so the larynx stays the right way up. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
     var tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);

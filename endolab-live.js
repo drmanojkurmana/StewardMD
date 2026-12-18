@@ -141,6 +141,8 @@
       if (seg === "oesophagus") { per = 11; dur = 3.2; amp = 0.07; }
       else if (seg === "antrum" || seg === "pylorus") { per = 20; dur = 8; amp = 0.085; }
       else if (seg === "bulb" || seg === "d2") { per = 8; dur = 2.6; amp = 0.07; }
+      // A swallow: the larynx rises and the opening gapes for a second.
+      if (seg === "pharynx" || seg === "uos") { var sw = (t % 7) / 1.2; if (sw < 1) { sw = Math.pow(Math.sin(Math.PI * sw), 2); o.gape = -0.6 * sw; o.by -= 0.11 * sw; } }
     } else { o.pul = 0.008 * beat; per = 19; dur = 3.5; amp = 0.045; }
     if (per) { var h = (t % per) / dur; if (h < 1) { o.ring = 1.35 - 1.3 * h; o.ringA = amp * Math.sin(Math.PI * h); } }
     return o;
@@ -163,7 +165,7 @@
       var w = ok ? f : Math.max(0, Math.min(1, (f - 0.25) / 0.5));
       gl.uniform2f(U.L0, e.x, e.y); gl.uniform2f(U.E, e.ex, e.ey); gl.uniform2f(U.cA, cA[0], cA[1]); gl.uniform2f(U.cB, cB[0], cB[1]);
       gl.uniform2f(U.br, L.bx, L.by); gl.uniform1f(U.S, o.S); gl.uniform1f(U.inw, e.inw); gl.uniform1f(U.tq, o.tq); gl.uniform1f(U.f, f); gl.uniform1f(U.w, w * w * (3 - 2 * w));
-      gl.uniform1f(U.ok, ok ? 1 : 0); gl.uniform1f(U.shut, shutOf(o.air) * room(o, f)); gl.uniform1f(U.pul, L.pul); gl.uniform1f(U.pa, L.pa); gl.uniform1f(U.ring, L.ring); gl.uniform1f(U.ringA, L.ringA);
+      gl.uniform1f(U.ok, ok ? 1 : 0); gl.uniform1f(U.shut, shutOf(o.air) * room(o, f) + (L.gape || 0)); gl.uniform1f(U.pul, L.pul); gl.uniform1f(U.pa, L.pa); gl.uniform1f(U.ring, L.ring); gl.uniform1f(U.ringA, L.ringA);
       gl.uniform1f(U.t, o.t % 600); gl.uniform1f(U.zm, o.zoom); gl.uniform1f(U.lum, o.lumen === false ? 0 : 1);
       var l = o.lesion, m = 0, brk = 0;
       if (l) { m = Math.sqrt(l.ox * l.ox + l.oy * l.oy) || 1; brk = 0.35 + 0.65 * Math.min(1, m); }
