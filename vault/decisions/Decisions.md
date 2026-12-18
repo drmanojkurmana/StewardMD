@@ -13331,3 +13331,11 @@ existing drug database, more quick references (each value read in its current gu
 patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
 Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
 Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.
+
+## 2026-12-18 - Tokós Clinic fourth round: everything a bedside O&G app should have
+Owner asked for Tokós to be far ahead of the competitor app he showed, built in one run and shipped. Added the remaining
+emergencies, a dark emergency mode with an event timer, decision trees for the common gynae presentations, cancer staging,
+abortion care, twins, postpartum and infertility cards, a library of the app's own protocols, favourites, notes and own
+protocol cards kept only on the phone, share and print, and a contraction timer. Same rule: every value read in its
+current guideline and cited as Reference; what no guideline confirmed stays out (list in modules/Tokós.md). Kill switch
+`smd_tokos_clinic_x`; recovery branch `recovery/pre-tokos-x`.

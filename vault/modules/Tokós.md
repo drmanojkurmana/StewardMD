@@ -72,6 +72,24 @@ score, ACOG acute severe-hypertension doses, NICE NG229 CTG and NICHD categories
 MHT specifics, trimester-specific lab ranges, Doppler centiles, BPP and AFI cut-offs in a card (the calculators exist),
 IVF dating, fullPIERS, sFlt-1/PlGF, a WHO MEC 2015 mode, the named reviewer's sign-off and a native home-screen widget.
 
+**Clinic, fourth round (2026-12-18, kill switch `smd_tokos_clinic_x = "0"` / `?tokosx=0`, needs the wide round on):**
+items marked `"x": true` in clinic.json. Seven more emergency cards (uterine rupture, amniotic fluid embolism, sepsis
+bundle SMFM 67, abruption, praevia bleeding, fetal compromise with intrauterine resuscitation NICE NG229, newborn life
+support AHA NRP 2025), each with links to related cards (`related`). A red Emergency button opens every emergency on a
+dark screen; emergency cards are always dark and carry one event timer (memory only, keeps running across the cards,
+marks, screen wake lock while it runs). Decision trees (`trees`: early pregnancy bleeding, pelvic pain, discharge, AUB,
+postmenopausal bleeding, amenorrhoea): each node is `{q, opts: [[label, next]]}` or an outcome `"@id": {out, refs, links}`;
+validate() checks that every answer leads to a node, every node is reachable and every outcome has its reference. Quick
+cards for FIGO endometrium 2023, ovary 2014 and vulva 2021 staging, NICE NG12 cancer referral, PMB, AUB workup, early
+pregnancy (NICE NG126), abortion regimens (WHO 2022), MTP Act 2021, twins (NICE NG137), praevia and accreta planning,
+mastitis (ABM 36), postpartum contraception (US MEC 2024), PCOS (2023 guideline) and semen analysis (WHO 2021). A library
+of the app's own O&G protocols and pathways (`library`). On-device only: favourites (`smd_tokos_favs`), a note per card
+(`smd_tokos_notes`) and your own protocol cards (`smd_tokos_mine`, up to 40, never synced). Share (Capacitor Share, then
+Web Share, then copy) and print on every card; a contraction timer (memory only); the search hands drug words to the drug
+finder. Review Desk adds `clinic-tree-*`. Recovery branch `recovery/pre-tokos-x`. Left out: lochia day ranges, the
+letrozole ovulation-induction dose, the RCOG GTG 27a window for complicated praevia, amenorrhoea test cut-offs and the
+newborn volume dose.
+
 **Integrated 2026-09-30 (branch `feat/tokos2`):** 40 units / 227 lessons, 9,196-question bank, 13 calculators, 6 drills,
 labour room simulator (`tokos-sim-labour.js`), 6 explorers (`tokos-explore-ui.js`), CTG + fetal planes + HC biometry
 clinics (`tokos-clinic-us.js`), and an "OSCE and viva stations" entry that calls `CLINIX.openDeep("tokos-osce")`. The loader

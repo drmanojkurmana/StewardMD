@@ -12,7 +12,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // One Review Desk item per drill file, so the drill count is read from disk rather than fixed.
 const drillCount = readdirSync(join(HERE, "..", "tokos/drill")).filter((f) => f.endsWith(".json")).length;
 // One Review Desk item per Clinic card: each emergency and quick reference, the antenatal schedule and the by-problem list.
-const clinicJ = JSON.parse(readFileSync(join(HERE, "..", "tokos/clinic.json"), "utf8")), clinicCount = clinicJ.emergencies.length + clinicJ.quick.length + 2;
+const clinicJ = JSON.parse(readFileSync(join(HERE, "..", "tokos/clinic.json"), "utf8")), clinicCount = clinicJ.emergencies.length + clinicJ.quick.length + clinicJ.trees.length + 2;
 // BASE (a running server) or PORT (the server this harness starts) and CHROME_PORT override the defaults, so parallel sessions do not collide.
 const BASE = (process.env.BASE || "http://localhost:" + (process.env.PORT || 8996) + "/").replace(/\/?$/, "/");
 const PORT = +(process.env.CHROME_PORT || 9398), userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/tokos-app-chrome-" + PORT;
