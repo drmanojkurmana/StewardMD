@@ -117,6 +117,12 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
     takes the 40 best pairs per screen, and judges them with the bge-reranker-v2-m3 cross-encoder. Writes
     `kb/dist/imglib/place/` (index + 108 shards by FNV(screen id), about 0.5 MB); `--write-only --min X` re-cuts
     the saved scores without the models.
+  - Since 2026-12-19 a vision model decides, not the 0.8 cut. Every pair scoring 0.3 or more (61,828) was shown to
+    Qwen4-35B-A3B on Kaggle: picture, stored caption and paragraph, answer A (shows it), B (acceptable) or C (no).
+    Placed when A + B is 0.5 or more (owner: one model, low rejection). Write it with `place-images.py --write-only
+    --verdicts FILE --min 0.5`; pairs with no verdict are left out. Redrawn figures take part, and one figure's
+    versions never share a screen. `at` in place/index.json holds a count and hash per system, checked by the test.
+  - Older text-only cut, used before that:
   - Cut at 0.8, chosen on a hand-checked sample of 200 pairs (2026-12-03): good fit about 70% at 0.4 to 0.6, 79% at
     0.6 to 0.7, 87% at 0.7 to 0.8, 95% at 0.8 and above. At 0.8: 10,692 placements; screens with pictures KB
     2,790/5,310, CliniX skills 687/1,440, SurgX 89/140, lessons 755/1,411. At most 3 after one block, 12 per screen.
