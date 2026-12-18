@@ -36,6 +36,11 @@ test("a past or background illness does not take the chat over", () => {
 test("drug and test names are never read as an illness", () => {
   for (const q of ["is methotrexate safe", "atropine dose", "platelet transfusion now?"]) assert.ok(!["psoriasis", "bradycardia-with-pulse", "rheumatoid-arthritis"].includes(chat(q)[0]), q);
 });
+test("a protocol's mistakes reach the model labelled as mistakes", () => {
+  const t = L.protocolLines(JSON.parse(readFileSync(at("/kb/clinical-protocols/diabetic-ketoacidosis.json"), "utf8")), "dka glucose normalises ketones persist stopping insulin infusion dextrose");
+  assert.match(t, /Mistake to avoid: stopping the insulin infusion/);
+  assert.doesNotMatch(t.replace(/Mistake to avoid: /g, "#"), /[^#]stopping the insulin infusion/i);
+});
 test("a new patient or a new illness starts fresh", () => {
   assert.equal(chat("dengue fever", "30F with ST elevation")[1], "stemi");
   assert.equal(chat("dengue fever", "treatment of malaria")[1].replace("-international", ""), "malaria");

@@ -1853,7 +1853,10 @@
     all.forEach(function (a, i) { var t = a.t.toLowerCase(); a.i = i; a.s = (a.k === "immediate" ? 0.3 : 0); ws.forEach(function (w) { if (df[w] && t.indexOf(w) >= 0) a.s += 1 / Math.sqrt(df[w]); }); });
     var out = [], n = 0;
     all.sort(function (a, b) { return b.s - a.s || a.i - b.i; }).forEach(function (a) { if (a.s > 0 && !seen[a.t] && n + a.t.length <= PROTO_LINES) { seen[a.t] = 1; n += a.t.length; out.push(a); } });
-    return out.sort(function (a, b) { return a.i - b.i; }).map(function (a) { return cleanPassage(a.t); }).join(" ");
+    return out.sort(function (a, b) { return a.i - b.i; }).map(function (a) {
+      // "Stopping the insulin when ketones persist" is a listed mistake. Without that label the model gave it as advice (Mac replay 2026-12-19).
+      return cleanPassage(a.k === "pitfalls" ? "Mistake to avoid: " + a.t.charAt(0).toLowerCase() + a.t.slice(1) : a.t);
+    }).join(" ");
   }
   /** Puts the chat's protocol, with its matching lines, first in the evidence. Never rejects. */
   function withProtocol(g, pkg, packId, protos) {

@@ -156,7 +156,7 @@
   function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
   function composeAlso(p, a) {
     var items = [], drugs = (p.drugs || []).filter(function (d) { return a.line.test(d.dose || "") || a.line.test(d.notes || ""); });
-    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(x); }); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(s.kind === "pitfalls" ? "Mistake to avoid: " + x.charAt(0).toLowerCase() + x.slice(1) : x); }); });
     var out = ["**" + p.title + ": " + a.name + "**"], hit = items.length || drugs.length;
     if (!hit && !a.none) return null;
     if (!hit) out.push("This protocol has no advice specific to " + a.name + ". " + a.none);
