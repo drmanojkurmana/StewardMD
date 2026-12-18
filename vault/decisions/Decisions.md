@@ -13356,3 +13356,6 @@ RadioAnatome card and its own Home module, upper limb first (arm, shoulder, fore
 BodyParts3D (CC BY 4.0) and one Z-Anatomy mesh (CC BY-SA 4.0), credits only behind the info button. The geometry pack is
 bundled in the app (about 6 MB) because stewardmd.in sends no CORS headers for static files. Supinator roots follow the
 owner: C6 mainly, with C5 and sometimes C7. Facts stay a draft until he checks a sample. Kill switch `smd_anatomotion`.
+Update (same day, owner answer 2B): the pack moved OUT of the bundle and out of git. It is served only to signed-in app
+users through the existing gated bank route (R2 `prep-bank/app/anatomotion/`), like PrepNucleus lessons and CliniX media,
+so it cannot be downloaded from the site or the public repo. Copies in the PR's earlier commits stay on GitHub.

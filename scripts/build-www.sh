@@ -253,13 +253,17 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # rendered empty on the device because the data never reached www/.)
 [ -d kb/onco ] && mkdir -p "$WWW/kb/onco" && cp -R kb/onco/. "$WWW/kb/onco/"
 # MaiK Ask clinical pathways (fetched at runtime by pathways.js SMD_PATHWAYS.loadAll)
-# AnatoMotion (anatomotion-loader.js / anatomotion.mjs): the 3D arm (one ~6 MB .bin.gz), its manifest and the muscle
-# facts ship IN the bundle so the module works offline. The live host sends no CORS headers for static files, so a
-# native fetch of stewardmd.in/anatomotion/ would fail; three.js comes from vendor/three/ (copied above).
+# AnatoMotion (anatomotion-loader.js / anatomotion.mjs): the manifests (*.json) and the muscle facts ship in the bundle.
+# The 3D geometry packs (*.<hash>.bin.gz) are NOT in git (owner 2026-12-18: "loads from server only on app so no one
+# can steal it"): they live on R2 at prep-bank/app/anatomotion/ and the app loads them, signed in, through
+# /api/prep/bank/app/anatomotion/ (tools/upload-app-media.mjs). A local pack (pipeline output, or fetched by the
+# anatomotion-ui workflow) is copied for test builds only; SMD_REMOTE_MEDIA=1 (OTA) never ships one.
 if [ -d anatomotion ]; then
   mkdir -p "$WWW/anatomotion"
-  cp anatomotion/upper-limb.json anatomotion/muscles.json "$WWW/anatomotion/"
-  cp anatomotion/upper-limb.*.bin.gz "$WWW/anatomotion/"
+  cp anatomotion/*.json "$WWW/anatomotion/"
+  if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
+    for f in anatomotion/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/anatomotion/"; done
+  fi
 fi
 
 # RadioAnatome: ship the JSON but NOT the .webp slices -- those stay on Pages and

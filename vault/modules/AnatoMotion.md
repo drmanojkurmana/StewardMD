@@ -21,9 +21,13 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Status:** facts are a draft ("To be verified · draft" on the module home) until the owner checks the sample.
 
 ## Gotchas
-- **The 3D pack ships inside the app bundle.** stewardmd.in sends no CORS headers for static files, so the app
-  (capacitor:// origin) cannot fetch it from there; `build-www.sh` copies `anatomotion/`. The loader falls back to
-  `https://stewardmd.in/anatomotion/` only in a browser test harness.
+- **The 3D pack is server only (owner 2026-12-18, 2B: "loads from server only on app so no one can steal it").** Not in
+  git (`.gitignore` `anatomotion/*.bin.gz`), not in the OTA bundle (`build-www.sh` copies a local pack only when
+  `SMD_REMOTE_MEDIA` is not 1). It lives on R2 at `prep-bank/app/anatomotion/` and the app reads it signed in through
+  `/api/prep/bank/app/anatomotion/<pack>` with prep-bank-client.js headers (loaded on demand), then keeps it in the Cache
+  API `smd-anatomotion-v1`. Upload a new pack: put it on a branch, run Actions > "App media upload" on that branch with
+  `only = anatomotion`, then `git rm --cached` it before merging (squash). Tests and CI get it with
+  `node tools/fetch-anatomotion-pack.mjs` (tool token, sha256 checked against the manifest).
 - **Pack file names carry the sha.** A rebuild writes a new `upper-limb.<sha8>.bin.gz`; delete the old one only if no
   shipped build named it.
 - **Skin buffer stride is 8 bytes per vertex** (4 segment ids, 4 weights). A chain shorter than 4 segments must be

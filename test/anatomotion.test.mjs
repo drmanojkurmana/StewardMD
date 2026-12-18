@@ -11,6 +11,8 @@ const R = new URL('../', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, R), 'utf8');
 const MAN = JSON.parse(read('anatomotion/upper-limb.json'));
 const FACTS = JSON.parse(read('anatomotion/muscles.json'));
+// The pack is not in git (server only); CI fetches it with tools/fetch-anatomotion-pack.mjs before the suite.
+if (!fs.existsSync(new URL('anatomotion/' + MAN.bin, R))) throw new Error('anatomotion/' + MAN.bin + ' is missing: run node tools/fetch-anatomotion-pack.mjs (needs SMD_TOOL_TOKEN)');
 const GZ = fs.readFileSync(new URL('anatomotion/' + MAN.bin, R));
 const RAW = zlib.gunzipSync(GZ);
 const BUF = RAW.buffer.slice(RAW.byteOffset, RAW.byteOffset + RAW.byteLength);
@@ -151,7 +153,7 @@ test('wiring: loader at boot, Home tile, RadioAnatome card, back gesture, tool g
   assert.ok(SWIPE.indexOf('ANATOMOTION.back()') > 0 && SWIPE.indexOf('ANATOMOTION.back()') < SWIPE.indexOf('ATLAS.back()'));
   assert.ok(/anatomotion: "/.test(TG) && /"atlas", "anatomotion"/.test(TG));
   assert.ok(/ANATOMOTION: "scan"/.test(LD), 'the fact loader shows while it downloads, never a spinner');
-  assert.ok(/cp anatomotion\/upper-limb\.json anatomotion\/muscles\.json/.test(BUILD) && /upper-limb\.\*\.bin\.gz/.test(BUILD), 'build-www ships the 3D data');
+  assert.ok(/cp anatomotion\/\*\.json "\$WWW\/anatomotion\/"/.test(BUILD), 'build-www ships the manifests and facts (the pack comes from the server)');
   assert.ok(/cp -R vendor/.test(BUILD), 'build-www ships vendor/three');
   for (const f of ['three.module.min.js', 'LICENSE', 'addons/controls/OrbitControls.js', 'addons/postprocessing/UnrealBloomPass.js', 'addons/environments/RoomEnvironment.js']) {
     assert.ok(fs.existsSync(new URL('vendor/three/' + f, R)), 'vendor/three/' + f);
@@ -165,4 +167,21 @@ test('wiring: loader at boot, Home tile, RadioAnatome card, back gesture, tool g
   };
   assert.equal(run({}, ''), true); assert.equal(run({ smd_anatomotion: '0' }, ''), false);
   assert.equal(run({}, '?anatomotion=0'), false); assert.equal(run({ smd_anatomotion: '0' }, '?anatomotion=1'), true);
+});
+
+test('3D pack is server only: bank route, upload tool and build agree, and it is not in git', async () => {
+  const { SOURCES, contentType } = await import(new URL('tools/upload-app-media.mjs', R).href);
+  const s = SOURCES.find((x) => x.dir === 'anatomotion');
+  assert.ok(s && s.re.test(MAN.bin), 'upload tool sends the pack');
+  assert.ok(s.skip.test('upper-limb.json') && s.skip.test('muscles.json'), 'manifests stay in the app');
+  assert.equal(contentType(MAN.bin), 'application/octet-stream');
+  const { bankPath } = await import(new URL('functions/api/prep/bank/[[path]].js', R).href);
+  assert.equal(bankPath({ path: ['app', 'anatomotion', MAN.bin] }), 'app/anatomotion/' + MAN.bin, 'bank route serves it');
+  assert.equal(bankPath({ path: ['app', 'anatomotion', 'muscles.json'] }), null, 'bank route serves nothing else there');
+  const sh = read('scripts/build-www.sh');
+  assert.match(sh, /SMD_REMOTE_MEDIA:-\}" != "1" \]; then\n\s+for f in anatomotion\/\*\.bin\.gz/, 'OTA builds never carry the pack');
+  assert.match(read('.gitignore'), /^anatomotion\/\*\.bin\.gz$/m, 'pack is gitignored');
+  const src = read('anatomotion.mjs');
+  assert.match(src, /\/api\/prep\/bank\//, 'app reads the pack through the signed bank route');
+  assert.ok(!/REMOTE \+ man\.bin/.test(src), 'no public download of the pack');
 });

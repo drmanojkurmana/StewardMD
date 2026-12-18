@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: AnatoMotion 3D pack (not in git; read from the bank and checked against the manifest)
+        env:
+          SMD_TOOL_TOKEN: ${{ secrets.SMD_TOOL_TOKEN }}
+        run: node tools/fetch-anatomotion-pack.mjs
       - name: AnatoMotion home, 3D viewer, Card and Test me in light and dark
         run: SMALL_SHOTS=1 SHOT_DIR=test-output/anatomotion node test/run-anatomotion-ui.mjs
       - uses: actions/checkout@v4

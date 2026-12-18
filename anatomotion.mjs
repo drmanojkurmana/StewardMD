@@ -88,9 +88,9 @@ let root = null, eng = null;                          // DOM root, 3D engine (ma
 let dataP = null;
 
 /* ---------------------------------------------------------------- data */
-function fetchBytes(url, onp) {
-  return G.fetch(url).then(r => {
-    if (!r || !r.ok) throw new Error('http ' + (r && r.status));
+function fetchBytes(url, onp, headers) {
+  return G.fetch(url, headers ? { method: 'GET', headers, cache: 'no-store' } : undefined).then(r => {
+    if (!r || !r.ok) { const e = new Error('http ' + (r && r.status)); e.status = r && r.status; throw e; }
     const total = +r.headers.get('content-length') || 0;
     if (!r.body || !r.body.getReader) return r.arrayBuffer();
     const rd = r.body.getReader(), parts = []; let got = 0;
@@ -119,18 +119,60 @@ function loadFacts() {
   if (F) return Promise.resolve(F);
   return json('muscles.json').then(d => { F = d; FM = {}; d.muscles.forEach(m => { FM[m.id] = m; }); return F; });
 }
-// The geometry ships in the app bundle; a build without it falls back to the live host (cached on the phone).
+/* The 3D geometry is NOT in the app or in git (owner 2026-12-18: "loads from server only on app so no one can steal
+ * it"). It lives on R2 and comes through the signed-in bank route, /api/prep/bank/app/anatomotion/<pack>, with the
+ * same signed headers as the PrepNucleus files (prep-bank-client.js), then stays on the phone in the Cache API (the pack
+ * name carries its content hash, so a cached copy never goes stale). A test build that has the pack beside the
+ * manifest (pipeline output, or the anatomotion-ui workflow) reads it from there first. */
+const BANK = 'app/anatomotion/', CACHE = 'smd-anatomotion-v1';
+let clientP = null;
+function bankClient() {   // prep-bank-client.js loads with PrepNucleus; AnatoMotion may open first (same as kb-figure.js)
+  if (G.PREP_BANK_CLIENT) return Promise.resolve(G.PREP_BANK_CLIENT);
+  if (clientP) return clientP;
+  const d = G.document;
+  if (!d || !d.head) return Promise.resolve(null);
+  clientP = new Promise(res => {
+    const s = d.createElement('script');
+    s.src = '/prep-bank-client.js?v=img3'; s.async = true;
+    s.onload = () => res(G.PREP_BANK_CLIENT || null);
+    s.onerror = () => { clientP = null; res(null); };
+    d.head.appendChild(s);
+  });
+  return clientP;
+}
+function bankPack(name, onp) {
+  return bankClient().then(C => bankPackWith(C, name, onp));
+}
+function bankPackWith(C, name, onp) {
+  const p = BANK + name, key = 'https://stewardmd.in/api/prep/bank/' + p;
+  const open = () => (G.caches && G.caches.open ? G.caches.open(CACHE).catch(() => null) : Promise.resolve(null));
+  return open().then(c => (c ? c.match(key).catch(() => null) : Promise.resolve(null)).then(hit => {
+    if (hit) return { buf: hit.arrayBuffer(), save() {}, drop() { if (c) c.delete(key).catch(() => {}); } };
+    if (!C || !C.signRequestHeaders) { const e = new Error('no bank client'); e.status = 401; throw e; }
+    const hosts = (C.mediaHosts && C.mediaHosts()) || [];
+    if (!hosts.length) hosts.push(String(G.SMD_API_BASE || '').replace(/\/$/, ''));
+    let i = 0;
+    const next = () => {
+      const host = hosts[i++];
+      return C.signRequestHeaders(p).then(h => fetchBytes(host + '/api/prep/bank/' + p, onp, h)).catch(e => {
+        if (C.mediaHostFailed) C.mediaHostFailed(host);
+        if (i >= hosts.length || e.status === 401 || e.status === 403 || e.status === 429) throw e;
+        return next();
+      });
+    };
+    return next().then(b => ({
+      buf: Promise.resolve(b),
+      save() { if (c) c.put(key, new Response(b.slice(0), { headers: { 'Content-Type': 'application/octet-stream' } })).catch(() => {}); },
+      drop() {},
+    }));
+  }));
+}
 function loadGeometry(onp) {
   if (dataP) return dataP;
   dataP = json('upper-limb.json').then(man => {
     M = man;
-    const local = DATA + man.bin, remote = REMOTE + man.bin;
-    const mc = G.SMD_THOREX_MODEL_CACHE;
-    const fromRemote = () => (mc && mc.loadModelBytes
-      ? mc.loadModelBytes(remote, { cacheName: 'smd-anatomotion-v1' }).then(b => b instanceof ArrayBuffer ? b : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))
-      : fetchBytes(remote, onp));
-    return fetchBytes(local, onp).then(b => gunzip(b, man.bytes))
-      .catch(() => fromRemote().then(b => gunzip(b, man.bytes)));
+    const fromBank = () => bankPack(man.bin, onp).then(r => r.buf.then(b => gunzip(b, man.bytes)).then(out => { r.save(); return out; }, e => { r.drop(); throw e; }));
+    return fetchBytes(DATA + man.bin, onp).then(b => gunzip(b, man.bytes)).catch(fromBank);
   }).then(b => { BUF = b; return b; }, e => { dataP = null; throw e; });
   return dataP;
 }
@@ -885,7 +927,7 @@ function openViewer(id) {
       applyLook(eng); resize(eng); fitView(eng, true);
       setLoading(null, null, true); start();
     })
-    .catch(err => { eng.buildP = null; setLoading('Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
+    .catch(err => { eng.buildP = null; setLoading(err && (err.status === 401 || err.status === 403) ? 'Sign in to load the 3D muscles. The facts are below.' : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
   eng.buildP.catch(() => {});
 }
 function showHomeView() {
