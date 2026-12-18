@@ -9,6 +9,8 @@
 (function (root) {
   "use strict";
   var SECT = [
+    ["refer", /\b(?:(?:when|who|whom) (?:(?:do|should|must|shall|to) )?(?:(?:i|we|you) )?(?:to )?(?:refer|transfer)(?: (?:him|her|them|the patient|this patient))?|(?:indications|criteria) for referral|referral(?: criteria| indications)?|refer)\b/g],
+    ["pitfalls", /\b(?:common )?(?:pitfalls?|mistakes?)(?: (?:(?:that|which) )?(?:(?:should|do|can|must) )?(?:(?:i|we|you|doctors) )?(?:(?:should|must|to|not to) )?(?:avoid|make))?\b/g],
     ["treatment", /\b(?:treat(?:ment|ments|ed|ing)?|rx|tx|mx|mgmt|manage(?:ment|d)?|managing|therapy|therapies|regimen|antibiotics?|drugs?|medicines?|medications?)\b/g],
     ["differentials", /\b(?:differentials?|ddx?|dds)\b(?: diagnos[ei]s)?/g],
     ["diagnosis", /\b(?:diagnos(?:is|e|ed|tic|tics)|dx|investigations?|workup|work up|tests?|ix|labs?)\b/g],
@@ -110,7 +112,7 @@
     return { text: out.filter(Boolean).join("\n\n"), refs: refs(src) };
   }
   /* Protocol sections by kind. "features"/"causes"/"differentials" are the card's job, so they are not here. */
-  var KIND = { treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
+  var KIND = { refer: [], pitfalls: ["pitfalls"], treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
   var PLAIN = ["recognise", "immediate", "treatment", "escalate", "pitfalls"];
   function cell(t) { return String(t || "").replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
   function drugTable(drugs) { return "## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"); }
@@ -119,7 +121,16 @@
     if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
     return R;
   }
+  /* "When do I refer": every protocol line about referral, ICU or specialist help, word for word. */
+  var REFER = /\b(?:refer(?:ral|red|rals)?\b(?! (?:to as|range))|transfer (?:to|out)|before transfer|(?:admit|admission|move|transfer)\w* to (?:an? |the )?(?:ICU|HDU|PICU|NICU|intensive|higher)|(?:ICU|HDU|PICU|NICU) (?:for|if|admission|referral|review|care)\b|higher cent(?:re|er)|(?:call|involve|inform|discuss with|consult|seek|get|urgent|early|same-day)\b[^.;]{0,40}\b(?:ICU|anaesthe\w+|surg(?:eon|ery|ical)|specialist|nephrolog\w+|cardiolog\w+|neurolog\w+|neurosurg\w+|haematolog\w+|hepatolog\w+|obstetric\w*|urolog\w+|gastroenterolog\w+|ophthalmolog\w+|ENT)\b)/i;
+  function composeRefer(p) {
+    var L = [], main = false;
+    (p.sections || []).forEach(function (s) { if (s.kind !== "recognise" && s.kind !== "prevention") (s.items || []).forEach(function (x) { if (REFER.test(x)) { L.push("- " + lead(x)); if (s.kind === "escalate" || /^(?:refer|admit|ICU|transfer)\b/i.test(x)) main = true; } }); });
+    // A stray line alone (dengue: pregnancy; meningitis: audiology) reads as "refer nobody else", so the model answers instead.
+    return main ? { text: "**" + p.title + "**\n\nThese are the lines in this protocol that mention referral, ICU or specialist help. They may not cover every reason to refer.\n\n## Referral, ICU and specialist help\n" + L.join("\n"), refs: protoRefs(p) } : null;
+  }
   function composeProtocol(p, ask) {
+    if (ask.sections.indexOf("refer") >= 0) return ask.sections.length === 1 ? composeRefer(p) : null;
     var kinds = ask.sections.length ? [] : ask.detail ? null : PLAIN, i;
     for (i = 0; i < ask.sections.length; i++) { if (!KIND[ask.sections[i]]) return null; kinds = kinds.concat(KIND[ask.sections[i]]); }
     var secs = (p.sections || []).filter(function (s) { return s.items && s.items.length && (!kinds || kinds.indexOf(s.kind) >= 0); });
