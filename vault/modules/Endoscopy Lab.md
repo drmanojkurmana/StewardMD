@@ -192,3 +192,6 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   is mirrored past its edges instead of streaked. Still ONE AI image (frames 896 px). "Left" and "right" are sides of the
   view. No real throat footage is licensed: the clips the owner sent (YouTube pmIHVawWdlU, Instagram DTVFDbtk3vq) show no
   open licence and were looked at for reference only.
+- **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
+  right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
+  video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
