@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-./d1-backups/$(date -u +%Y%m%dT%H%M%SZ)}"
 mkdir -p "$OUT"
-DBS=(stewardmd-nmc stewardmd-updates stewardmd-connect)
+DBS=(stewardmd-nmc stewardmd-updates stewardmd-connect stewardmd-research stewardmd-prod stewardmd-govschemes stewardmd-icd)
 fail=0
 for db in "${DBS[@]}"; do
   echo "== exporting $db =="

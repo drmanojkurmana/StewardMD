@@ -1,8 +1,8 @@
 {
- "v": 1,
+ "v": 2,
  "review": {
   "status": "ai_drafted",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "note": "Every value was read in the reference named beside it on the date above. Pending obstetrician review in the Review Desk."
  },
  "refs": {
@@ -70,6 +70,41 @@
    "label": "ASRM Practice Committee. Fertility evaluation of infertile women: a committee opinion, 2026",
    "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026/",
    "short": "ASRM 2026"
+  },
+  "nice-ng201": {
+   "label": "NICE NG201 Antenatal care (August 2021)",
+   "url": "https://www.nice.org.uk/guidance/ng201",
+   "short": "NICE NG201"
+  },
+  "fogsi-anc-2023": {
+   "label": "FOGSI-ICOG Good Clinical Practice Recommendations: Routine antenatal care for the healthy pregnant woman (2023)",
+   "url": "https://fogsi.org/wp-content/uploads/2024/08/Binder_Routine-Antenatal-Care-for-the-Healthy-Pregnant-Women.pdf",
+   "short": "FOGSI 2023"
+  },
+  "nice-ng25": {
+   "label": "NICE NG25 Preterm labour and birth (2015, updated June 2022)",
+   "url": "https://www.nice.org.uk/guidance/ng25",
+   "short": "NICE NG25"
+  },
+  "who-acs-2022": {
+   "label": "WHO recommendations on antenatal corticosteroids for improving preterm birth outcomes (2022)",
+   "url": "https://www.who.int/publications/i/item/9789240057296",
+   "short": "WHO 2022"
+  },
+  "rcuk-2025": {
+   "label": "Resuscitation Council UK 2025 guidelines: special circumstances, cardiac arrest in pregnancy",
+   "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+   "short": "RCUK 2025"
+  },
+  "mohfw-td": {
+   "label": "MoHFW, National Health Mission: Td vaccine operational guidelines",
+   "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/Td_vaccine_operational_guidelines.pdf",
+   "short": "MoHFW Td"
+  },
+  "cdc-us-mec-2024": {
+   "label": "CDC. US Medical Eligibility Criteria for Contraceptive Use, 2024 (MMWR Recomm Rep 2024;73(4))",
+   "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1.htm",
+   "short": "US MEC 2024"
   }
  },
  "emergencies": [
@@ -356,6 +391,43 @@
    "drill": null,
    "tool": null,
    "recogniseGeneric": true
+  },
+  {
+   "id": "arrest",
+   "icon": "heart",
+   "title": "Maternal cardiac arrest",
+   "line": "Uterine displacement, early hysterotomy, the 4 Ps",
+   "recognise": "Unresponsive with no normal breathing in a pregnant woman. Above 20 weeks the uterus compresses the aorta and vena cava, so relieve it as early as possible.",
+   "recogniseRefs": [
+    "rcuk-2025"
+   ],
+   "steps": [
+    {
+     "t": "Call for help and start CPR by adult life support.",
+     "refs": [],
+     "generic": true
+    },
+    {
+     "t": "Above 20 weeks: manual left uterine displacement, started as early as possible and kept up throughout. Manual displacement is preferred over tilting her.",
+     "refs": [
+      "rcuk-2025"
+     ]
+    },
+    {
+     "t": "Prepare early for resuscitative hysterotomy. It is time-sensitive: do it as soon as possible, at the site of the arrest, by a skilled team.",
+     "refs": [
+      "rcuk-2025"
+     ]
+    },
+    {
+     "t": "Look for reversible causes: the 4 Hs and 4 Ts, and the 4 Ps: pre-eclampsia and eclampsia, puerperal sepsis, placental and uterine complications, peripartum cardiomyopathy.",
+     "refs": [
+      "rcuk-2025"
+     ]
+    }
+   ],
+   "drugs": [],
+   "drill": "collapse"
   }
  ],
  "quick": [
@@ -589,6 +661,116 @@
    "refs": [
     "asrm-2026"
    ]
+  },
+  {
+   "id": "preterm",
+   "group": "Pregnancy",
+   "title": "Preterm birth: steroids and magnesium",
+   "drill": "steroids",
+   "rows": [
+    [
+     "Steroids, when (WHO)",
+     "24 to 34 weeks, when gestational age is accurately known, preterm birth is considered imminent, there is no clinical maternal infection, and adequate childbirth and newborn care are available"
+    ],
+    [
+     "Dexamethasone (WHO)",
+     "6 mg IM every 12 hours, 4 doses (24 mg in all)"
+    ],
+    [
+     "Betamethasone (WHO)",
+     "12 mg IM every 24 hours, 2 doses (24 mg in all)"
+    ],
+    [
+     "Repeat course (WHO)",
+     "One repeat course only, if she has not given birth 7 or more days after the first course and birth is again likely within 7 days, still within 24 to 34 weeks"
+    ],
+    [
+     "Steroids not advised (WHO)",
+     "Planned caesarean at 34+0 to 36+6 weeks"
+    ],
+    [
+     "Magnesium for neuroprotection (NICE)",
+     "Offer at 24+0 to 29+6 weeks; consider at 30+0 to 33+6 weeks; discuss at 23+0 to 23+6 weeks. In established preterm labour or a planned preterm birth within 24 hours"
+    ],
+    [
+     "Magnesium dose (NICE)",
+     "4 g IV over 15 minutes, then 1 g an hour until birth or for 24 hours, whichever is sooner"
+    ],
+    [
+     "Monitoring (NICE)",
+     "Pulse, BP, respiratory rate and deep tendon reflexes at least every 4 hours; with oliguria or renal failure, monitor more often and reduce or stop the dose"
+    ]
+   ],
+   "refs": [
+    "who-acs-2022",
+    "nice-ng25"
+   ]
+  },
+  {
+   "id": "supplements",
+   "group": "Pregnancy",
+   "title": "Supplements and anti-D (FOGSI)",
+   "tool": "antid",
+   "rows": [
+    [
+     "Folic acid",
+     "400 µg a day"
+    ],
+    [
+     "Iron",
+     "100 mg elemental iron a day for at least 180 days, from the second trimester"
+    ],
+    [
+     "Calcium",
+     "1.5 g elemental calcium a day in 3 divided doses with meals, from the first trimester"
+    ],
+    [
+     "Deworming",
+     "Can be considered in the second trimester"
+    ],
+    [
+     "Anti-D, routine",
+     "300 µg at 28 weeks if Rh-negative with no antibodies"
+    ],
+    [
+     "Anti-D dose",
+     "150 µg IM (deltoid) before 20 weeks; 300 µg IM (deltoid) after 20 weeks"
+    ]
+   ],
+   "refs": [
+    "fogsi-anc-2023"
+   ]
+  },
+  {
+   "id": "td",
+   "group": "Pregnancy",
+   "title": "Td vaccine in pregnancy (India)",
+   "rows": [
+    [
+     "Td-1",
+     "Early in pregnancy"
+    ],
+    [
+     "Td-2",
+     "4 weeks after Td-1"
+    ],
+    [
+     "Td booster",
+     "One dose if this pregnancy is within 3 years of the last and she had 2 Td doses then"
+    ],
+    [
+     "Dose",
+     "0.5 mL IM, upper arm"
+    ],
+    [
+     "Tdap instead (FOGSI)",
+     "A single dose of Tdap at 27 to 36 weeks in place of 2 doses of Td"
+    ]
+   ],
+   "refs": [
+    "mohfw-td",
+    "fogsi-anc-2023"
+   ]
   }
  ],
  "calcGroups": [
@@ -636,5 +818,787 @@
   "tool": "edd",
   "note": "EDD here is LMP plus 280 days, for a regular 28-day cycle. Confirm or correct the dates with an early scan."
  },
- "checked": "2026-12-17"
+ "checked": "2026-12-18",
+ "antenatal": {
+  "note": "Visits follow the FOGSI and WHO schedule of 8 contacts plus 41 weeks. NICE offers 10 appointments in a first pregnancy and 7 after.",
+  "noteRefs": [
+   "fogsi-anc-2023",
+   "who-anc-2016",
+   "nice-ng201"
+  ],
+  "visits": [
+   {
+    "id": "v12",
+    "title": "First contact",
+    "when": "As early as possible, ideally by 12 weeks",
+    "from": 0,
+    "to": 97,
+    "items": [
+     {
+      "t": "Book early: by 10+0 weeks (NICE), in the first 12 weeks (WHO, FOGSI).",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Height, weight and BMI; BP; urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Blood group, Rh and antibody screen; haemoglobin; offer HIV, syphilis and hepatitis B tests.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "TSH, rubella status and urine culture for asymptomatic bacteriuria.",
+      "refs": [
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "GDM test: 75 g glucose by mouth, plasma glucose at 2 hours; 140 mg/dL or more is GDM.",
+      "refs": [
+       "fogsi-anc-2023",
+       "mohfw-gdm-2018"
+      ]
+     },
+     {
+      "t": "Dating scan; combined screening at 11+2 to 14+1 weeks where offered.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Pre-eclampsia risk: if high risk, aspirin from 11+0 to 14+6 weeks (FOGSI) or from 12 weeks (NICE).",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng133"
+      ]
+     },
+     {
+      "t": "Folic acid 400 µg a day; calcium 1.5 g a day; Td-1.",
+      "refs": [
+       "fogsi-anc-2023",
+       "mohfw-td"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "ref",
+      "id": "aspirin"
+     },
+     {
+      "kind": "ref",
+      "id": "gdm"
+     },
+     {
+      "kind": "tool",
+      "id": "dipsi"
+     },
+     {
+      "kind": "ref",
+      "id": "supplements"
+     },
+     {
+      "kind": "ref",
+      "id": "td"
+     }
+    ]
+   },
+   {
+    "id": "v20",
+    "title": "20 weeks",
+    "when": "14 to 20 weeks",
+    "from": 98,
+    "to": 146,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Anomaly scan at 18+0 to 20+6 weeks (NICE); FOGSI allows up to 23+6 weeks.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Td-2, 4 weeks after Td-1.",
+      "refs": [
+       "mohfw-td"
+      ]
+     },
+     {
+      "t": "Start iron, 100 mg elemental a day for at least 180 days, in the second trimester.",
+      "refs": [
+       "fogsi-anc-2023"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "ref",
+      "id": "supplements"
+     },
+     {
+      "kind": "ref",
+      "id": "td"
+     }
+    ]
+   },
+   {
+    "id": "v26",
+    "title": "26 weeks",
+    "when": "21 to 26 weeks",
+    "from": 147,
+    "to": 188,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "From 24 weeks: symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Repeat the GDM test at 24 to 28 weeks if the first was negative.",
+      "refs": [
+       "fogsi-anc-2023",
+       "mohfw-gdm-2018"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "ref",
+      "id": "gdm"
+     },
+     {
+      "kind": "tool",
+      "id": "dipsi"
+     }
+    ]
+   },
+   {
+    "id": "v30",
+    "title": "28 to 30 weeks",
+    "when": "27 to 30 weeks",
+    "from": 189,
+    "to": 216,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "At 28 weeks: haemoglobin and antibody screen.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Rh-negative with no antibodies: anti-D 300 µg at 28 weeks.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "If giving Tdap instead of Td: one dose at 27 to 36 weeks.",
+      "refs": [
+       "fogsi-anc-2023",
+       "cdc-vax-preg"
+      ]
+     },
+     {
+      "t": "Advise her not to go to sleep on her back after 28 weeks.",
+      "refs": [
+       "nice-ng201"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "tool",
+      "id": "antid"
+     },
+     {
+      "kind": "ref",
+      "id": "vaccines"
+     }
+    ]
+   },
+   {
+    "id": "v34",
+    "title": "34 weeks",
+    "when": "31 to 34 weeks",
+    "from": 217,
+    "to": 244,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Reassess her risk of venous thromboembolism.",
+      "refs": [
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Growth scan in the third trimester where feasible.",
+      "refs": [
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "RSV vaccine (Abrysvo) at 32+0 to 36+6 weeks in the RSV season, where it is used.",
+      "refs": [
+       "cdc-vax-preg"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "ref",
+      "id": "vaccines"
+     },
+     {
+      "kind": "tool",
+      "id": "efw"
+     }
+    ]
+   },
+   {
+    "id": "v36",
+    "title": "36 weeks",
+    "when": "35 to 36 weeks",
+    "from": 245,
+    "to": 258,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "From 36+0 weeks: check for breech presentation by abdominal palpation.",
+      "refs": [
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Talk through the birth plan, breastfeeding and contraception after birth.",
+      "refs": [
+       "fogsi-anc-2023"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "drill",
+      "id": "breech"
+     },
+     {
+      "kind": "mec",
+      "id": "pp_bf_lt21"
+     }
+    ]
+   },
+   {
+    "id": "v38",
+    "title": "38 weeks",
+    "when": "37 to 38 weeks",
+    "from": 259,
+    "to": 272,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Check presentation.",
+      "refs": [
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Discuss the options if the pregnancy goes beyond 41 weeks.",
+      "refs": [
+       "nice-ng201"
+      ]
+     }
+    ],
+    "links": []
+   },
+   {
+    "id": "v40",
+    "title": "40 weeks",
+    "when": "39 to 40 weeks",
+    "from": 273,
+    "to": 286,
+    "items": [
+     {
+      "t": "BP and urine dipstick for protein.",
+      "refs": [
+       "fogsi-anc-2023",
+       "nice-ng201"
+      ]
+     },
+     {
+      "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Check presentation.",
+      "refs": [
+       "nice-ng201"
+      ]
+     }
+    ],
+    "links": []
+   },
+   {
+    "id": "v41",
+    "title": "41 weeks",
+    "when": "41 weeks onwards",
+    "from": 287,
+    "to": 308,
+    "items": [
+     {
+      "t": "More frequent monitoring: BP, urine protein, fetal movements, symphysis-fundal height and fetal position.",
+      "refs": [
+       "fogsi-anc-2023"
+      ]
+     },
+     {
+      "t": "Offer induction of labour (NICE). FOGSI: consider induction if she is suitable and the cervix is favourable; refer if needed.",
+      "refs": [
+       "nice-ng201",
+       "fogsi-anc-2023"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "tool",
+      "id": "bishop"
+     }
+    ]
+   }
+  ],
+  "every": [
+   {
+    "t": "Ask how she is and review her risks; new problems change the plan.",
+    "refs": [
+     "nice-ng201"
+    ]
+   },
+   {
+    "t": "Blood pressure.",
+    "refs": [
+     "fogsi-anc-2023",
+     "nice-ng201"
+    ]
+   },
+   {
+    "t": "Urine dipstick for protein.",
+    "refs": [
+     "fogsi-anc-2023",
+     "nice-ng201"
+    ]
+   },
+   {
+    "t": "Pulse, pallor and oedema.",
+    "refs": [
+     "fogsi-anc-2023"
+    ]
+   },
+   {
+    "t": "Abdominal palpation after 14 weeks.",
+    "refs": [
+     "fogsi-anc-2023"
+    ]
+   },
+   {
+    "t": "After 24 weeks: symphysis-fundal height, plotted, no more often than every 2 weeks.",
+    "refs": [
+     "nice-ng201",
+     "fogsi-anc-2023"
+    ]
+   },
+   {
+    "t": "After 24 weeks: ask about fetal movements and tell her to report reduced movements. Daily formal counting is not recommended.",
+    "refs": [
+     "nice-ng201",
+     "fogsi-anc-2023"
+    ]
+   },
+   {
+    "t": "From 36 weeks: check presentation.",
+    "refs": [
+     "nice-ng201"
+    ]
+   },
+   {
+    "t": "Check she is taking iron, folic acid and calcium.",
+    "refs": [
+     "fogsi-anc-2023"
+    ]
+   }
+  ]
+ },
+ "mecRefs": [
+  "cdc-us-mec-2024"
+ ],
+ "navigator": [
+  {
+   "group": "Pregnancy",
+   "title": "High BP in pregnancy",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "htn"
+    },
+    {
+     "kind": "ref",
+     "id": "aspirin"
+    },
+    {
+     "kind": "em",
+     "id": "eclampsia"
+    },
+    {
+     "kind": "tool",
+     "id": "mgso4"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Raised blood sugar in pregnancy",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "gdm"
+    },
+    {
+     "kind": "tool",
+     "id": "dipsi"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Threatened preterm birth",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "preterm"
+    },
+    {
+     "kind": "drill",
+     "id": "steroids"
+    },
+    {
+     "kind": "drill",
+     "id": "cerclage"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Small for dates",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "fgr"
+    },
+    {
+     "kind": "tool",
+     "id": "efw"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Twins or breech",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "twins"
+    },
+    {
+     "kind": "drill",
+     "id": "breech"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Heart disease in pregnancy",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "cardiac"
+    }
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "title": "Labour",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "labour"
+    },
+    {
+     "kind": "tool",
+     "id": "bishop"
+    },
+    {
+     "kind": "tool",
+     "id": "vbac"
+    },
+    {
+     "kind": "tool",
+     "id": "apgar"
+    }
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "title": "Bleeding after birth",
+   "links": [
+    {
+     "kind": "em",
+     "id": "pph"
+    },
+    {
+     "kind": "drill",
+     "id": "pph"
+    }
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "title": "Collapse",
+   "links": [
+    {
+     "kind": "em",
+     "id": "arrest"
+    },
+    {
+     "kind": "drill",
+     "id": "collapse"
+    },
+    {
+     "kind": "tool",
+     "id": "meows"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Pain or bleeding in early pregnancy",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "ectopic"
+    },
+    {
+     "kind": "drill",
+     "id": "pul"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Heavy or irregular bleeding",
+   "links": [
+    {
+     "kind": "explorer",
+     "id": "palm-coein"
+    },
+    {
+     "kind": "drill",
+     "id": "fibroid"
+    },
+    {
+     "kind": "drill",
+     "id": "pcos"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Bleeding after the menopause",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "pmb"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Pelvic or ovarian mass",
+   "links": [
+    {
+     "kind": "explorer",
+     "id": "ovarian-triage"
+    },
+    {
+     "kind": "tool",
+     "id": "rmi"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Pelvic pain, discharge or fever",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "pid"
+    },
+    {
+     "kind": "drill",
+     "id": "endo"
+    },
+    {
+     "kind": "drill",
+     "id": "ectopic"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Trouble conceiving",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "infertility"
+    },
+    {
+     "kind": "drill",
+     "id": "ovulation"
+    },
+    {
+     "kind": "drill",
+     "id": "pcos"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Contraception",
+   "links": [
+    {
+     "kind": "mec",
+     "id": "htn_severe"
+    },
+    {
+     "kind": "tool",
+     "id": "mec"
+    },
+    {
+     "kind": "ref",
+     "id": "ec"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Menopause",
+   "links": [
+    {
+     "kind": "drill",
+     "id": "hrt"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Prolapse",
+   "links": [
+    {
+     "kind": "explorer",
+     "id": "popq"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Cervical screening",
+   "links": [
+    {
+     "kind": "explorer",
+     "id": "cervical-screening"
+    }
+   ]
+  }
+ ]
 }

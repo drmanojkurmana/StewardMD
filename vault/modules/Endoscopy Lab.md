@@ -122,13 +122,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   turned so its own lumen lies where the model's lumen is (so the coach and the picture agree), grows as you push and
   dissolves briefly into the next. It replaces only `drawTunnel` in `ENDOLAB_RENDER.draw` (`opts.base`); landmarks,
   polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
-- **Living colon wall (`edl59`):** the colon frames are now picked by `scripts/endolab-colon-path.py` (`measure`, then `ship`;
+- **Living colon wall (`edl60`):** the colon frames are now picked by `scripts/endolab-colon-path.py` (`measure`, then `ship`;
   it replaces the `ship` step of `endolab-realcolon.py`, do not run that one again). It reads every fifth source frame, drops
   jets, stool, red-out and blur, and keeps runs where the scope really travels: 263 frames, 217 moving steps
   (`rc-flow.json`), 46 cuts. Source frames 20905-21085 are kept out: they show a possible real polyp the case does not list.
   Polyps are raised out of the wall in the `endolab-live.js` shader (`lesion()`, one at a time, the nearest);
   `st.wallId` names it so `drawFindings` does not draw it again. Without WebGL the drawn polyps come back.
-- **Real view is on for every new case (`edl59`):** the button hides it for the current case only and saves nothing. The
+- **Real view is on for every new case (`edl60`):** the button hides it for the current case only and saves nothing. The
   kill switch is now `smd_endolab_video` = `"off"`; a `"0"` saved by the older button is ignored on purpose.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;

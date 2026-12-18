@@ -63,7 +63,7 @@ test('only the flags and the loader load at boot; the loader lists every module 
   for (const f of MODULE) assert.ok(!INDEX.includes('/' + f + '?'), f + ' must not load at boot');
   const w = boot();
   assert.equal(w.ENDOREPORT_LOADER.JS.join(','), MODULE.join(','));
-  assert.equal(w.ENDOREPORT_LOADER.CSS.join(','), 'endoreport.css');
+  assert.equal(w.ENDOREPORT_LOADER.CSS.join(','), 'endoreport.css,endovision.css');
   for (const f of MODULE.concat(['endoreport.css'])) assert.ok(read(f).length > 100, f + ' exists');
 });
 

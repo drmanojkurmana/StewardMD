@@ -209,7 +209,8 @@ const colCard = (name) => text(`[data-rmd-mc-colcard="${name}"]`);
 
 try {
   let version;
-  for (let i = 0; i < 60; i++) {
+  // Up to 60 s: a busy CI runner can take over 12 s to start Chrome.
+  for (let i = 0; i < 300; i++) {
     try {
       version = await (await fetch(`http://localhost:${CDP}/json/version`)).json();
       break;
@@ -248,6 +249,15 @@ try {
   ok(await until(`!!document.querySelector('#rmdStartForm')`, 3000), 'naming form appears');
   await ev(`(()=>{document.getElementById('rmd_start_title').value='SPSS thesis';return true})()`);
   await click('[data-rmd="start-create"]');
+  // Patient data upload stays locked until ethics approval or a waiver is recorded.
+  ok(await until(`!!document.querySelector('[data-rmd-mc="upload-locked"]')`, 5000), 'new study: upload is locked until ethics approval');
+  ok(await ev(`!document.querySelector('#rmdMcFile')`), 'locked step has no file picker');
+  await ev(`(async()=>{
+    const pid = SMD_RESEARCH.store.getActiveProject().id;
+    await RMDStore.put(pid, 'iec', 'iec', { status: 'approved', reference: 'IEC/2026/1', date: '2026-01-05' });
+    SMD_RESEARCH.navigate('masterchart', {});
+    return 1;
+  })()`);
   ok(await until(`!!document.querySelector('#rmdMcFile')`, 5000), 'lands on the master chart upload step');
 
   // 1. Upload wording and file picker accept list.
