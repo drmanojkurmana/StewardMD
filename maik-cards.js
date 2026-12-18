@@ -9,6 +9,8 @@
 (function (root) {
   "use strict";
   var SECT = [
+    ["refer", /\b(?:(?:when|who|whom) (?:(?:do|should|must|shall|to) )?(?:(?:i|we|you) )?(?:to )?(?:refer|transfer)(?: (?:him|her|them|the patient|this patient))?|(?:indications|criteria) for referral|referral(?: criteria| indications)?|refer)\b/g],
+    ["pitfalls", /\b(?:common )?(?:pitfalls?|mistakes?)(?: (?:(?:that|which) )?(?:(?:should|do|can|must) )?(?:(?:i|we|you|doctors) )?(?:(?:should|must|to|not to) )?(?:avoid|make))?\b/g],
     ["treatment", /\b(?:treat(?:ment|ments|ed|ing)?|rx|tx|mx|mgmt|manage(?:ment|d)?|managing|therapy|therapies|regimen|antibiotics?|drugs?|medicines?|medications?)\b/g],
     ["differentials", /\b(?:differentials?|ddx?|dds)\b(?: diagnos[ei]s)?/g],
     ["diagnosis", /\b(?:diagnos(?:is|e|ed|tic|tics)|dx|investigations?|workup|work up|tests?|ix|labs?)\b/g],
@@ -110,10 +112,25 @@
     return { text: out.filter(Boolean).join("\n\n"), refs: refs(src) };
   }
   /* Protocol sections by kind. "features"/"causes"/"differentials" are the card's job, so they are not here. */
-  var KIND = { treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
+  var KIND = { refer: [], pitfalls: ["pitfalls"], treatment: ["immediate", "treatment", "escalate", "special", "pitfalls"], diagnosis: ["recognise", "investigations"], red_flags: ["escalate", "pitfalls"], monitoring: ["monitoring", "disposition"] };
   var PLAIN = ["recognise", "immediate", "treatment", "escalate", "pitfalls"];
   function cell(t) { return String(t || "").replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
+  function drugTable(drugs) { return "## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"); }
+  function protoRefs(p) {
+    var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
+    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
+    return R;
+  }
+  /* "When do I refer": every protocol line about referral, ICU or specialist help, word for word. */
+  var REFER = /\b(?:refer(?:ral|red|rals)?\b(?! (?:to as|range))|transfer (?:to|out)|before transfer|(?:admit|admission|move|transfer)\w* to (?:an? |the )?(?:ICU|HDU|PICU|NICU|intensive|higher)|(?:ICU|HDU|PICU|NICU) (?:for|if|admission|referral|review|care)\b|higher cent(?:re|er)|(?:call|involve|inform|discuss with|consult|seek|get|urgent|early|same-day)\b[^.;]{0,40}\b(?:ICU|anaesthe\w+|surg(?:eon|ery|ical)|specialist|nephrolog\w+|cardiolog\w+|neurolog\w+|neurosurg\w+|haematolog\w+|hepatolog\w+|obstetric\w*|urolog\w+|gastroenterolog\w+|ophthalmolog\w+|ENT)\b)/i;
+  function composeRefer(p) {
+    var L = [], main = false;
+    (p.sections || []).forEach(function (s) { if (s.kind !== "recognise" && s.kind !== "prevention") (s.items || []).forEach(function (x) { if (REFER.test(x)) { L.push("- " + lead(x)); if (s.kind === "escalate" || /^(?:refer|admit|ICU|transfer)\b/i.test(x)) main = true; } }); });
+    // A stray line alone (dengue: pregnancy; meningitis: audiology) reads as "refer nobody else", so the model answers instead.
+    return main ? { text: "**" + p.title + "**\n\nThese are the lines in this protocol that mention referral, ICU or specialist help. They may not cover every reason to refer.\n\n## Referral, ICU and specialist help\n" + L.join("\n"), refs: protoRefs(p) } : null;
+  }
   function composeProtocol(p, ask) {
+    if (ask.sections.indexOf("refer") >= 0) return ask.sections.length === 1 ? composeRefer(p) : null;
     var kinds = ask.sections.length ? [] : ask.detail ? null : PLAIN, i;
     for (i = 0; i < ask.sections.length; i++) { if (!KIND[ask.sections[i]]) return null; kinds = kinds.concat(KIND[ask.sections[i]]); }
     var secs = (p.sections || []).filter(function (s) { return s.items && s.items.length && (!kinds || kinds.indexOf(s.kind) >= 0); });
@@ -121,10 +138,32 @@
     var out = ["**" + p.title + "**"], drugs = (!ask.sections.length || ask.sections.indexOf("treatment") >= 0) && p.drugs || [];
     if (!ask.sections.length) out.push(p.summary);
     secs.forEach(function (s) { out.push("## " + s.title + "\n" + s.items.map(function (x) { return "- " + lead(x); }).join("\n")); });
-    if (drugs.length) out.push("## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"));
-    var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
-    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
-    return { text: out.filter(Boolean).join("\n\n"), refs: R };
+    if (drugs.length) out.push(drugTable(drugs));
+    return { text: out.filter(Boolean).join("\n\n"), refs: protoRefs(p) };
+  }
+  /* "He also has chronic kidney disease", asked while a protocol is open: that protocol's own kidney lines and drug rows, word for word. The
+   * model invented unsafe advice here ("avoid salbutamol", 2026-12-18). On unless smd_maik_kidney = "0". */
+  var KIDNEY_Q = /\b(?:ckd|esrd|(?:chronic |end[- ]stage )?(?:kidney|renal) (?:disease|failure|impairment|insufficiency)|(?:ha?emo|peritoneal )?dialysis)\b/i;
+  var KIDNEY = /\b(?:ckd|chronic kidney disease|gfr|egfr|crcl|creatinine clearance|(?:on|receiving|maintenance) (?:ha?emo)?dialysis|(?:renal|kidney) (?:impairment|insufficiency|dysfunction|dos\w+|adjust\w*)|impaired (?:renal|kidney) function|(?:severe|advanced|chronic|end[- ]stage) (?:renal|kidney) (?:failure|disease)|(?:adjust|reduc|avoid|contraindicat)\w*[^.;]{0,40}\b(?:renal|kidney)|(?:renal|kidney)[^.;]{0,25}\b(?:adjust|reduc|avoid)\w*)\b/i;
+  var KIDNEY_KIND = ["immediate", "treatment", "escalate", "special", "pitfalls", "monitoring"];
+  /* Other things a doctor adds about the patient, answered the same way. skip = protocols about that very thing, or about children. none = what
+   * to say when the protocol is silent; without it the model answers. */
+  var ALSO = [
+    { name: "kidney disease", q: KIDNEY_Q, line: KIDNEY, skip: /kidney/, drug: "kidney disease", none: "Check each drug's label for dosing by eGFR or creatinine clearance before prescribing." },
+    { name: "pregnancy", q: /\b(?:pregnan(?:t|cy)|(?:first|second|third|1st|2nd|3rd) trimester|breast-?feeding|lactating)\b/i, line: /(?:^|[^-\w])(?:pregnan(?:t|cy|cies)\b(?! test)|trimester|breast-?feeding|lactation|childbearing|child-bearing)\b/i, skip: /pregnan|gestational|eclamp|partum|ectopic|neonat|paediatric|child|polycystic|jaundice/, drug: "pregnancy or breastfeeding" },
+    { name: "liver disease", q: /\b(?:(?:chronic )?liver (?:disease|failure|impairment|dysfunction)|hepatic (?:failure|impairment|dysfunction)|cirrho(?:sis|tic)|cld|dcld)\b/i, line: /\b(?:(?:severe |chronic |advanced )?(?:liver|hepatic) (?:or \w+ )?(?:disease|impairment|dysfunction|insufficiency)|(?:severe|chronic) (?:liver|hepatic) failure|cirrho\w+|child-pugh)\b/i, skip: /liver|hepat|varic|ascites|neonat|paediatric/, drug: "liver disease" }
+  ];
+  function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
+  function composeAlso(p, a) {
+    var items = [], drugs = (p.drugs || []).filter(function (d) { return a.line.test(d.dose || "") || a.line.test(d.notes || ""); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(x); }); });
+    var out = ["**" + p.title + ": " + a.name + "**"], hit = items.length || drugs.length;
+    if (!hit && !a.none) return null;
+    if (!hit) out.push("This protocol has no advice specific to " + a.name + ". " + a.none);
+    else out.push("These are the lines in this protocol that mention " + (a.name === "kidney disease" ? "kidney function" : a.drug) + ". A drug that is not listed here has not been checked for " + a.drug + ".");
+    if (items.length) out.push("## " + a.name.charAt(0).toUpperCase() + a.name.slice(1) + " advice in this protocol\n" + items.map(function (x) { return "- " + lead(x); }).join("\n"));
+    if (drugs.length) out.push(drugTable(drugs));
+    return { text: out.join("\n\n"), refs: protoRefs(p) };
   }
   function getJSON(path) { return root.fetch(path).then(function (r) { if (!r.ok) throw new Error("cards " + r.status); return r.json(); }); }
   function names() { return _names ? Promise.resolve(_names) : getJSON("/kb/cards/names.json").then(function (j) { return (_names = j); }); }
@@ -134,6 +173,10 @@
     });
   }
   function none() { return {}; }
+  var URGENT_LEAD = {
+    hypoglycaemia: "**Check the blood sugar now.** If it is below 70 mg/dL, or cannot be checked at once, treat as low blood sugar (hypoglycaemia).",
+    "inpatient-hyperglycaemia": "**First rule out diabetic ketoacidosis (DKA) and the hyperosmolar state (HHS):** check ketones, blood gas, sodium, potassium, kidney function and how alert the patient is. If either is present, ask for \"DKA\" or \"HHS\": the treatment is different from what is below."
+  };
   /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
   /* "He also has chronic kidney disease": a second illness in the patient being discussed, not a new subject. It took over the chat, so
    * "when do I refer" after pneumonia was answered about the kidney (100-chat test, 2026-12-17). */
@@ -150,6 +193,8 @@
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
+  /** The protocol id of the illness a message names. Illness names only: the protocols' own search words also hold drugs and tests. */
+  function protocolOf(q) { var d = named(q); return (d && _protos && _protos[d]) || ""; }
   /** Every stored name of the same disease ("cap" -> "pneumonia", "community acquired pneumonia", ...). */
   function aliases(name) {
     var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
@@ -174,10 +219,19 @@
   }
   /** {text, id, name} or null. history = [{q}] oldest first; a question with no subject of its own is about the last disease named.
    *  continues(q, earlier) says whether an unmatched earlier question ("duration?") was itself a follow-up, so it is looked past. */
-  function answer(question, history, continues) {
+  function answer(question, history, continues, urgent) {
     var ask = parse(question);
+    if (urgent) return getJSON("/kb/clinical-protocols/" + urgent + ".json").then(function (d) {
+      var t = composeProtocol(d, { sections: [], detail: false }); if (!t) return null;
+      return { text: (URGENT_LEAD[urgent] ? URGENT_LEAD[urgent] + "\n\n" : "") + t.text, refs: t.refs, id: urgent, name: d.title, protocol: true };
+    }).catch(function () { return null; });
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
+      var also = h.length && adds(question) && kidneyOn() ? ALSO.filter(function (a) { return a.q.test(question); }) : [];
+      if (also.length === 1) {   // two at once ("CKD and cirrhosis") is for the model to weigh
+        var id0 = P[topic(h, continues)];
+        if (id0 && !also[0].skip.test(id0)) return getJSON("/kb/clinical-protocols/" + id0 + ".json").then(function (d) { var k = composeAlso(d, also[0]); return k && { text: k.text, refs: k.refs, id: id0, name: d.title, protocol: true }; });
+      }
       if (h.length && (adds(question) || how(question))) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
       if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
@@ -208,7 +262,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -439,7 +439,7 @@
 
   /* ---------------- clause reader ---------------- */
   function splitClauses(en) {
-    return String(en || "").split(/(?:[.;\n]+|\band then\b|\bnext\b|\bmoving on\b)/i).map(function (c) { return c.trim(); }).filter(function (c) { return c.length > 0; });
+    return String(en || "").split(/(?:[;\n]+|\.(?!\d)|\band then\b|\bnext\b|\bmoving on\b)/i).map(function (c) { return c.trim(); }).filter(function (c) { return c.length > 0; });
   }
   var FIELD_KEYS = [
     { k: "indication", re: /^(?:indication|indications|reason for (?:the )?procedure)\s*(?:is|was|:)?\s*(.+)$/ },
@@ -891,6 +891,7 @@
 
   /* ---------------- photos and links ---------------- */
   function addPhoto(c, p) {
+    if (c.status === "signed") return null;
     var ph = { id: nextId(c, "p"), source: p.source === "digital" ? "digital" : (p.source === "import" ? "import" : "monitor-photo"), t: num(p.t), epoch: p.epoch != null ? p.epoch : null,
       caseId: c.id, hash: p.hash || null, quality: p.quality || null, crop: p.crop || null, transform: p.transform || [], storeKey: p.storeKey || null,
       thumbKey: p.thumbKey || null, status: "kept", caption: p.caption || "", origin: p.origin || "manual", wall: p.wall || Date.now() };
@@ -900,10 +901,15 @@
     return ph;
   }
   function link(c, photoId, findingId, origin, confidence) {
+    if (c.status === "signed") return null;
     if (!photoById(c, photoId) || !findingById(c, findingId)) return null;
     for (var i = 0; i < c.links.length; i++) {
       var l = c.links[i];
-      if (l.photoId === photoId && l.findingId === findingId) { l.status = origin === "auto" ? l.status : "confirmed"; if (l.status === "removed") l.status = "proposed"; return l; }
+      if (l.photoId === photoId && l.findingId === findingId) {
+        var updated=origin==="auto" ? (l.status==="removed" ? "proposed" : l.status) : "confirmed";
+        if (updated!==l.status) { l.status=updated; bump(c,"link"); }
+        return l;
+      }
     }
     var nl = { photoId: photoId, findingId: findingId, origin: origin || "manual", confidence: confidence == null ? null : confidence, status: origin === "auto" ? "proposed" : "confirmed" };
     c.links.push(nl);
@@ -911,11 +917,13 @@
     return nl;
   }
   function unlink(c, photoId, findingId) {
+    if (c.status === "signed") return 0;
     var n = 0; c.links.forEach(function (l) { if (l.photoId === photoId && l.findingId === findingId && l.status !== "removed") { l.status = "removed"; n++; } });
     if (n) bump(c, "unlink");
     return n;
   }
   function confirmLink(c, photoId, findingId) {
+    if (c.status === "signed") return 0;
     var n = 0; c.links.forEach(function (l) { if (l.photoId === photoId && l.findingId === findingId && l.status !== "removed") { l.status = "confirmed"; n++; } });
     if (n) bump(c, "link-confirm");
     return n;
@@ -1162,7 +1170,7 @@
     next.amends = { caseId: c.id, revision: c.revision, reason: String(reason).trim(), by: who && who.name || "", at: Date.now() };
     next.status = "draft"; next.signature = null; next.amendments = (c.amendments || []).concat([{ caseId: c.id, revision: c.revision, at: Date.now(), reason: String(reason).trim() }]);
     next.audit = []; next.revision = 0;
-    c.supersededBy = next.id;
+    next.createdAt = Date.now();
     return next;
   }
 

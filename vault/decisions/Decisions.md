@@ -13141,6 +13141,42 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   own tagline, no new claims.
 - Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
 
+## 2026-12-18 - Welcome screen moves to after sign-up (owner: "Use this after sign up is done", "Not at start")
+- No longer shown before sign-in: `runPre` starts at `firstPreStep()` again (Who are you? / story). `step9` stays only so a
+  saved pre-sign-in state at step 9 still renders.
+- New `SMD_OB2.welcomeAfter(next)` (onboard-v2.js): once per account per phone (`smd_wh_seen:<uid>`), not after "Sign in"
+  with a known account (`smd_ob2_returning`). onboarding.js `maybeAuto` asks it first, the first time Home is in front
+  after sign-up. Get started -> carries on to what came next before (v2 setup for the test group, else the short welcome
+  and tour). Skip -> straight to Home this time (the usual first run comes on the next open). Same flags:
+  `smd_welcome_hero` = "0" never shows it, `smd_welcome_gl` = "0" keeps the drawn capsule. Tokens: onboarding.js `-wh1`,
+  onboard-v2.js `-wh2`, welcome-hero.js `wh4`.
+
+## 2026-12-18 - Welcome screen: real 3D capsule, Get started button (owner's answers "AACBB")
+- Token `wh3`. New flag `smd_welcome_gl` ("0" or `?whgl=0` keeps the drawn SVG capsule); `smd_welcome_hero` unchanged.
+- The capsule is a real 3D object drawn by our own WebGL1 fragment shader (one quad, ray traced: two capsule shapes, cap
+  and body; key light, warm fill, sky/floor colours, tall softbox streak, fresnel; the S mark wrapped round the cap as a
+  texture). No three.js (ESM-only, ~650 KB, against the buildless ES5 app, same call as the earlier WebGL decision).
+  About 10 KB of code, nothing to download, the mark PNG is already in the bundle.
+- Cost kept down: canvas only round the capsule, at most 2x pixels, low-power context, stops when the app is hidden or the
+  screen is left. `failIfMajorPerformanceCaveat` so software GPUs, missing WebGL, shader failure or a lost context all
+  fall back to the SVG capsule. Spins on its long axis (about 8 s a turn), leans with the finger, tap adds a fast spin.
+  Reduced motion: one still frame.
+- The step dots and round arrow are replaced by one wide white "Get started" button (single screen, so dots misled).
+- Subtitle stays "Built for doctors and medical students." (owner picked it).
+- Not yet seen on a phone or in a browser here: the shader compiles (glslangValidator, GLSL ES 1.00) and a numpy port of
+  it was rendered to check the look. Needs a device check before it ships.
+
+## 2026-12-18 - Welcome screen polish (owner: "I think it can better", "Make it 10")
+- Same screen, same flag (`smd_welcome_hero`, "0" still restores the old flow), token `wh2`.
+- The capsule turns on its long axis: the mark rolls round the cap (x = sin, width = cos) under fixed highlights and hides
+  on the far half of each turn, so the hero reads as a 3D object instead of a flat picture inside a 3D ring. It drops in on
+  entry and does a full turn (with a haptic tick) when tapped.
+- Seven soft light motes drift up behind it for depth (CSS only). Ring letters use Bricolage's real top weight (800, the
+  font has no 900) and a firmer shadow so they read over the aqua band; back letters dimmer (.36).
+- Subtitle "Built for doctors and medical students." so it no longer repeats the ring's tagline (owner may pick other copy).
+- Animations pause while the app is in the background. Reduced motion: still capsule, no motes, no drop or twirl.
+- Kept as he set it from the reference: gradient, dots + arrow layout, Skip.
+
 ## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
 - Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
   source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
@@ -13287,3 +13323,28 @@ and OTA). Added the antenatal schedule with the visit due now, an every-visit ch
 maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
 still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
 patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.
+
+## 2026-12-18 - Tokós Clinic reuses the app's drug database, calculators, kits and pathways
+Owner asked for everything left in Tokós in one run, reusing the drug database, specialty kits and other backends the
+app already has instead of new data. Tokós now links to them and adds a pregnancy and breastfeeding drug finder on the
+existing drug database, more quick references (each value read in its current guideline), a by-problem list and a
+patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
+Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
+Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.
+
+## 2026-12-18 - Tokós Clinic fourth round: everything a bedside O&G app should have
+Owner asked for Tokós to be far ahead of the competitor app he showed, built in one run and shipped. Added the remaining
+emergencies, a dark emergency mode with an event timer, decision trees for the common gynae presentations, cancer staging,
+abortion care, twins, postpartum and infertility cards, a library of the app's own protocols, favourites, notes and own
+protocol cards kept only on the phone, share and print, and a contraction timer. Same rule: every value read in its
+current guideline and cited as Reference; what no guideline confirmed stays out (list in modules/Tokós.md). Kill switch
+`smd_tokos_clinic_x`; recovery branch `recovery/pre-tokos-x`.
+
+## 2026-12-18 Tokós Clinic fifth round: the twelve answers, checked at their sources
+
+Built the answers Manoj gave to the twelve open clinical questions, treating each value in them as a lead and reading the
+primary guideline before it shipped. Where a newer edition existed it won: FOGSI-Gestosis-ICOG HDP 3rd edition 2026 (over
+2019), NICE NG229 updated November 2025, ACOG CPG 10 (2025, replaces PB 106), the RCOG 37a position statement (changed VTE
+points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACOG first with a folded Indian note; FIGO,
+NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
+`ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.

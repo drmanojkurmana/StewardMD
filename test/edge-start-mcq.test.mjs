@@ -155,3 +155,8 @@ test("frozen sets: with the flag ON no row is read as a quiz (rules coverage unc
   }
   assert.ok(n > 1000, "the frozen sets were read (" + n + " rows)");
 });
+
+test("making words and pronouns are never the topic; an exam name after \"for\" does not hide it", () => {
+  prepFlag = true;
+  for (const [q, topic] of [["create 10 mcqs", null], ["create mcqs on this", null], ["make 5 hard mcqs on sepsis", "sepsis"], ["breast cancer mcqs for neet ss", "breast cancer"], ["generate 20 mcq on dka", "dka"]]) assert.equal(E.mcqParse(q).topic, topic, q);
+});

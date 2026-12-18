@@ -3,9 +3,10 @@
 
 No freely licensed real pharynx footage exists, so the pharynx (0-16 cm) and the sphincter (16-19 cm) use one
 AI-generated teaching image (Google Gemini, made with the CC BY-SA 3.0 Wikimedia photo Larynx_endo_2.jpg as anatomy
-reference). This cuts it into a far-to-near run closing on the oesophageal opening below the larynx. The image shows the
-opening shut, so the slit is warped open a little more in each frame, and the first real oesophagus frame (og-000,
-HyperKvasir, CC BY 4.0) shows through it: the run ends inside that frame.
+reference). This cuts it into a far-to-near run closing on the oesophageal opening below the larynx. The first frames hold
+the whole larynx with both pyriform fossae, so the trainee can look round before going on. The opening stays shut until
+the sphincter (16 cm), where the slit is warped open and the first real oesophagus frame (og-000, HyperKvasir, CC BY 4.0)
+shows through it: the run ends inside that frame.
 
 Usage: python3 scripts/endolab-pharynx-frames.py <gemini 2048px png>
 Replaces the frames of the "pharynx" and "uos" segments in place.
@@ -15,11 +16,10 @@ import numpy as np
 from PIL import Image
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "endolab")
-N, SIZE = 24, 640
+N, SIZE = 24, 896
 SLIT = (960.0, 1468.0)       # middle of the shut opening, source pixels
 XMAX = 1890                  # the Gemini mark lies right of this
 SIDE0, SIDE1 = 1850.0, 620.0
-OES_LUMEN = (0.333, 0.4835)  # og-000: centre of its lumen
 
 
 def smooth(a, b, t):
@@ -37,21 +37,22 @@ def box(t):
 
 def sample(im, x, y):
     h, w = im.shape[:2]
+    x, y = (w - 2) - np.abs(np.abs(x) - (w - 2)), (h - 2) - np.abs(np.abs(y) - (h - 2))   # mirrored past an edge, never streaked
     x, y = np.clip(x, 0, w - 1.001), np.clip(y, 0, h - 1.001)
     i, j = x.astype(int), y.astype(int)
     u, v = (x - i)[..., None], (y - j)[..., None]
     return (im[j, i] * (1 - u) + im[j, i + 1] * u) * (1 - v) + (im[j + 1, i] * (1 - u) + im[j + 1, i + 1] * u) * v
 
 
-def frame(src, oes, t):
+def frame(src, oes, lumen, t):
     x0, y0, side = box(t)
     g = (np.arange(SIZE) + 0.5) / SIZE * side
     X, Y = np.meshgrid(x0 + g, y0 + g)
     dx, dy = X - SLIT[0], Y - SLIT[1]
     # Half-width and half-height of the opening: a narrow gap from afar, past the edge of the view at the end.
-    w = smooth(0.3, 1.0, t)
-    A = 105 + (0.50 * SIDE1 - 105) * w
-    B = 17 + (0.47 * SIDE1 - 17) * w
+    w = smooth(0.55, 1.0, t)
+    A = 95 + (0.50 * SIDE1 - 95) * w
+    B = 5 + (0.47 * SIDE1 - 5) * w ** 0.75     # opens round, not almond shaped
     th = np.arctan2(dy / B, dx / A)
     wob = 1 + 0.05 * np.sin(3 * th + 0.6) + 0.035 * np.sin(5 * th + 2.1) + 0.02 * np.sin(9 * th)
     rho = np.hypot(dx / A, dy / B) / wob
@@ -63,15 +64,18 @@ def frame(src, oes, t):
     out = out * (1 - (0.42 - 0.2 * w) * np.exp(-np.maximum(d, 0) / (26.0 + 30 * w)))[..., None]
     # Beyond the opening: the real oesophagus, dim from afar and full size by the last frame.
     k = oes.shape[0] / (SIDE1 * (0.45 + 0.31 * w))
-    lx, ly = OES_LUMEN[0] * oes.shape[1], OES_LUMEN[1] * oes.shape[0]
-    # og-000 has its lumen left of centre: the wall missing past its left edge comes from the opposite side, so no
-    # second lumen can appear.
-    e = np.clip((lx + dx * k - 8) / 60.0, 0, 1)[..., None]
-    inner = sample(oes, lx + dx * k, ly + dy * k) * e + sample(oes, lx - dx * k, ly + dy * k) * (1 - e)
+    lx, ly = lumen[0] * oes.shape[1], lumen[1] * oes.shape[0]
+    # Far from the lumen the steps shrink, so the wall never runs out inside the opening (a mirror showed a second ring).
+    rr, near, far = np.hypot(dx, dy) * k + 1e-6, 0.30 * oes.shape[0], 0.15 * oes.shape[0]
+    g = np.where(rr < near, 1.0, (near + far * (1 - np.exp(-np.maximum(rr - near, 0) / far))) / rr) * k
+    inner = sample(oes, lx + dx * g, ly + dy * g)
     shade = (0.42 + 0.58 * w) * (1 - (0.75 - 0.35 * w) * np.exp(np.minimum(d, 0) / (14 + 26 * w)))
     # The lining just inside the rim keeps the warm colour of the throat, and pales further in.
     warm = np.exp(np.minimum(d, 0) / (40 + 60 * w))[..., None]
     inner = inner * shade[..., None] * (1 + warm * (np.array([1.22, 0.80, 0.74]) - 1))
+    # A narrow gap is plain dark: a round lumen showing in a slit reads as an eye.
+    see = smooth(0.35, 0.85, w)
+    inner = inner * see + np.array([46.0, 18.0, 17.0]) * (1 + 0.9 * warm) * (1 - see)
     soft = max(3.0, side / SIZE * 2.5) + 22 * w
     m = np.clip(0.5 - d / (2 * soft), 0, 1)
     m = (m * m * (3 - 2 * m))[..., None]
@@ -86,12 +90,13 @@ def main(path):
     oes = np.asarray(Image.open(os.path.join(OUT, "og-000.jpg")).convert("RGB")).astype(float)
     jp = os.path.join(OUT, "og.json")
     d = json.load(open(jp))
+    lumen = d["frames"][0]["cx"], d["frames"][0]["cy"]   # og-000
     first = d["segments"]["pharynx"][0]
     assert d["segments"]["uos"][1] == first + N - 1, "pharynx and uos must hold %d frames in a row" % N
     for k in range(N):
-        # A case starts at 8 cm (frame 8): until there the larynx and the opening stay in view together.
-        t = 0.1 * k / 8 if k < 8 else 0.1 + 0.9 * (k - 8) / (N - 9)
-        pic, (cx, cy) = frame(src, oes, t)
+        # A case starts at 8 cm (frame 8): until there the larynx, both fossae and the opening stay in the picture.
+        t = 0.03 * k / 8 if k < 8 else 0.03 + 0.97 * (k - 8) / (N - 9)
+        pic, (cx, cy) = frame(src, oes, lumen, t)
         pic.save(os.path.join(OUT, "og-%03d.jpg" % (first + k)), quality=84)
         # "up": the player moves the opening with the tip but never turns the larynx to match it.
         d["frames"][first + k] = {"video": "gemini-hypopharynx", "t": k, "cx": round(cx, 4), "cy": round(cy, 4),

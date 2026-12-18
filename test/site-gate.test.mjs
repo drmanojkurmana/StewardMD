@@ -103,3 +103,30 @@ test("preview deployments are gated exactly like stewardmd.in: no web app in a b
 test("emergency valve SITE_ALLOW_WEB=1 restores the web app instantly", async () => {
   assert.equal(await text(await onRequest(ctx("/home.js", { env: { SITE_ALLOW_WEB: "1" } }))), APP);
 });
+
+test("owner 2026-12-19: root no-cache, SW kill-switch, and AASA excludes /", async () => {
+  const root = await onRequest(ctx("/"));
+  assert.equal(root.status, 200);
+  assert.match(root.headers.get("cache-control") || "", /no-store/i);
+  assert.match(root.headers.get("pragma") || "", /no-cache/i);
+
+  for (const swPath of ["/sw.js", "/service-worker.js", "/wardsynq-sw.js", "/firebase-messaging-sw.js"]) {
+    const r = await onRequest(ctx(swPath));
+    assert.equal(r.status, 200, swPath);
+    assert.match(r.headers.get("content-type") || "", /javascript/i, swPath);
+    assert.match(r.headers.get("cache-control") || "", /no-store/i, swPath);
+    assert.match(r.headers.get("clear-site-data") || "", /"cache"/i, swPath);
+    const body = await text(r);
+    assert.match(body, /caches\.delete/i, swPath);
+    assert.match(body, /self\.registration\.unregister/i, swPath);
+  }
+
+  const aasaRes = await onRequest(ctx("/.well-known/apple-app-site-association"));
+  assert.equal(aasaRes.status, 200);
+  const aasa = JSON.parse(await text(aasaRes));
+  const details = aasa.applinks?.details || [];
+  const rootExcl = details.some((d) => (d.components || []).some((c) => c["/"] === "/" && c.exclude === true));
+  const rootIncl = details.some((d) => (d.paths || []).includes("/"));
+  assert.equal(rootIncl, false, "AASA must NOT include bare / path");
+  assert.equal(rootExcl, true, "AASA must explicitly exclude / so root opens marketing in browser");
+});

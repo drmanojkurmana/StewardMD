@@ -439,6 +439,15 @@ const CASES = [
   ["newborn jaundice phototherapy threshold", /neonatal jaundice/i],
   ["jaundice in an adult with fever", N, 1],
   ["simple renal cyst follow up", N, 1],
+  // Set E (owner, 2026-12-19): ward shorthand. An everyday word is not a disease name.
+  ["ok transferring for primary pci (90 min away). bp still 195/112, pt still having pain. wat iv drug to drop bp safely bfr transfer?", /coronary|myocardial/i, 1],
+  ["spo2 92% on RA, dry cough and myalgia for 7 days, what next", N],
+  ["taking for emergency lap. her blood grp is O neg. anything else imp to give post op?", N],
+  ["34 weeks pregnant, BP 170/114, urine protein 3+, what to give first", /eclampsia|hypertens/i, 1],
+  ["farmer drank chlorpyrifos 1hr bak, profuse salivation, pinpoint pupils, hr 46, crepts both sides, what now", /organophosph/i, 1],
+  ["Still disease treatment", /still/i],
+  ["sweet syndrome treatment", /sweet/i],
+  ["protein S deficiency", /protein s/i],
 ];
 
 const LS = { smd_hybrid: "0" };

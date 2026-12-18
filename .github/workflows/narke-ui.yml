@@ -23,5 +23,13 @@ jobs:
         run: node test/run-narke-app-ui.mjs
       - name: Narkē explorers (390 px, both themes, keyboard)
         run: node test/run-narke-explore-ui.mjs
+        env:
+          SHOTS: test-output/narke-explore
       - name: Narkē capnography and monitor clinics
         run: node test/run-narke-clinic-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narke-explorer-screenshots
+          path: test-output/narke-explore/*.png
+          if-no-files-found: ignore

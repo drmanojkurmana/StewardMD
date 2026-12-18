@@ -379,7 +379,7 @@
     var pv=document.getElementById("fc-privacy");
     if(pv && FCI){
       var note=FCI.t("fc.portal.privacy",LANG), noteEn=FCI.t("fc.portal.privacy","en");
-      var links=' <a href="/privacy" style="color:var(--teal)">'+esc(FCI.t("fc.portal.privacy_link",LANG))+'</a> &middot; <a href="mailto:support@stewardmd.in" style="color:var(--teal)">'+esc(FCI.t("fc.portal.contact",LANG))+'</a>';
+      var links=' <a href="/privacy" style="color:var(--teal)">'+esc(FCI.t("fc.portal.privacy_link",LANG))+'</a> &middot; <a href="mailto:Hello@MaiKnowledge.com" style="color:var(--teal)">'+esc(FCI.t("fc.portal.contact",LANG))+'</a>';
       var h=esc(note)+links;
       if(LANG!=="en" && note!==noteEn) h+='<br><span style="opacity:.7">'+esc(noteEn)+'</span>';
       pv.innerHTML=h;

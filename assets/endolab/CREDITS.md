@@ -73,3 +73,15 @@ The `lx-<key>-NN.jpg` files are short far-to-near approach clips (216 frames acr
 ## Earlier look (Lab home: Look > Earlier look)
 
 Files ending `-v1` (and `tex-flat.jpg`, a plain grey tile) keep the textures and lesion clips from before the December 2026 update so both can be compared in the app: `tex-sq-albedo-v1.jpg`, `tex-sq-height-v1.jpg`, `sq_palisade-v1.jpg` (HyperKvasir, CC BY 4.0, credited above), `lx-la-A-v1-*` (HyperKvasir), `lx-la-C-v1-*` (PMC12202123, Tsai MC et al., Endoscopy 2025, doi:10.1055/a-2615-6258, CC BY 4.0) and `lx-f-IIb-v1-*` (PMC12202128, Al Alawi S et al., Endoscopy 2025, doi:10.1055/a-2610-3096, CC BY 4.0). Changes as described for their originals.
+
+## EndoVision photo atlas
+
+The 954 atlas-*.webp teaching images come from [HyperKvasir](https://osf.io/mh9sj/),
+Borgli et al., Scientific Data 7, 283 (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copies were cropped to reduce overlays, resized to at most 640 pixels, stripped of metadata
+and encoded as WebP. SOURCES.json records the original filenames and crop rectangles.
+Labels describe the original images. Individual crops still need clinical review.
+
+### Therapeutic mucosa texture (edl67)
+
+`tex-mucosa67.jpg` combines a synthetic Nano Banana texture generated with Antigravity and fine surface detail extracted from `rc-078.jpg`. The generator did not report a model version. The REAL-Colon frame comes from video 001-011, credited above under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dataset](https://doi.org/10.25452/figshare.plus.22202866). We filtered and blended the detail, matched tile edges and compressed the result as a 512 px JPEG. This texture is for simulated views only.

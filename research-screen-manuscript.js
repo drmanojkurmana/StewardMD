@@ -1520,14 +1520,20 @@
     if (needsIec) {
       var iecSt = String(st.iecStatus || "none").toLowerCase();
       var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
+      var iecJunk = !!iecRef && (/^(.)\1{2,}$/i.test(iecRef) || /^(test|tbd|na|n\/a|none|placeholder|sample|example|demo|xxx+|abc+|asdf+)$/i.test(iecRef));
+      var iecBlankApproved = (iecSt === "approved" && !iecRef);
       var manObjIec = st.manuscript || null;
       var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
-      if (iecSt !== "approved" && iecSt !== "waiver" && !manHasIec) {
+      if ((iecSt !== "approved" && iecSt !== "waiver" && !manHasIec) || iecJunk || (iecBlankApproved && !manHasIec)) {
         out.iecMissing = true;
         out.iecMismatch = (iecSt === "none" && iecRef.length > 0);
         out.blocked = true;
         if (out.iecMismatch) {
           out.reasons.push("Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted before drafting or exporting.");
+        } else if (iecJunk) {
+          out.reasons.push("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before drafting or exporting.");
+        } else if (iecBlankApproved) {
+          out.reasons.push("Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step.");
         } else {
           out.reasons.push("Ethics committee approval or waiver is not recorded yet. Prepare-only mode locks manuscript generation, final approval, and export.");
         }
@@ -1536,15 +1542,26 @@
     if (needsMc && !out.sampleDataOnly) {
       var curMan = st.manuscript || null;
       var hasServerDataset = !!(curMan && (curMan.datasetHash || curMan.datasetStats));
-      var hasLocalRealRows = !!(mcObj && !mcObj.sample && Array.isArray(mcObj.rows) && mcObj.rows.length > 0);
+      var localRowCount = (mcObj && !mcObj.sample && Array.isArray(mcObj.rows)) ? mcObj.rows.length : 0;
+      var hasLocalRealRows = localRowCount > 0;
+      var hasCleanupRejects = !!(mcObj && mcObj.cleanupSummary && Array.isArray(mcObj.cleanupSummary.rejected) && mcObj.cleanupSummary.rejected.length > 0);
       if (!hasServerDataset && !hasLocalRealRows) {
         out.noRealDataset = true;
         out.blocked = true;
         out.reasons.push("No real patient master chart has been uploaded yet. Upload your de-identified dataset after ethics approval to unlock drafting, approval, and export.");
+      } else if (!hasServerDataset && hasCleanupRejects && hasLocalRealRows && localRowCount < 5) {
+        out.insufficientRows = true;
+        out.blocked = true;
+        out.reasons.push("Only " + localRowCount + " clean patient row(s) remain after data cleaning - at least 5 clean rows are needed to draft or export a real study manuscript. Review the rejected rows in Master chart or upload a complete sheet.");
+        out.watermark = "PREPARE-ONLY - INSUFFICIENT CLEAN ROWS (< 5) - NOT FOR SUBMISSION";
       }
     }
     if (out.blocked && !out.watermark) {
-      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION (NO ETHICS / NO REAL DATA)";
+      var missingTags = [];
+      if (out.iecMissing || out.iecMismatch) missingTags.push("NO VALID ETHICS");
+      if (out.sampleDataOnly) missingTags.push("SAMPLE DATA ONLY");
+      else if (out.noRealDataset) missingTags.push("NO REAL DATA");
+      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION" + (missingTags.length ? (" - " + missingTags.join(" / ")) : "");
     }
     return out;
   }
@@ -9666,7 +9683,7 @@
 
     if (manGateBlock.blocked) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-prereq-gate="1" style="margin:10px 16px;">');
-      h.push('  <strong>Prepare-only mode (' + esc(manGateBlock.watermark) + '):</strong> Manuscript generation, final clinician approval, and submission export are locked.');
+      h.push('  <strong>Prepare-only mode:</strong> ' + esc(manGateBlock.watermark) + '. Manuscript generation, final clinician approval, and submission export are locked.');
       h.push('  <ul style="margin:6px 0 8px 18px;padding:0;">');
       for (var mbi = 0; mbi < manGateBlock.reasons.length; mbi++) {
         h.push('    <li>' + esc(manGateBlock.reasons[mbi]) + '</li>');

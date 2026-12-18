@@ -705,3 +705,27 @@ laryngectomy for nasopharyngeal carcinoma.
 **Pages cut mid-dose and runaway lists (2026-12-17).** Encyclopedia treatment rows reached the on-phone model as raw `{"line","what","source"}` text sliced at 700 characters: 40% of treatment pages ended mid-treatment and the model invented the rest (atropine "2 mg, then 4 mg ..." into billions). `cleanPassage` now writes rows as plain text, `promptText`/`cutAt` drop source names and end at a finished statement, and `isLooping`/`cutRunaway` stop and remove a runaway line.
 
 **The claim check broke tables and headings (2026-12-17).** `groundAnswer` (kb/ai/maik-grounding.js) split every line into claims, so `## ` marks were stripped, a table's header row was moved out as an unsupported claim and `[n]` landed outside the row. Headings and table rows are now parsed as layout: a row is checked as one claim, a wrong dose in a row or heading is still caught, and a heading or table left empty is removed. Replayed on 510 saved answers: headings kept 38 of 253 -> 251, whole tables 0 of 28 -> 25.
+
+### Guideline library: 3 better pages (2026-12-18, branch maik-lean-pages)
+- `rerankPassages` with `mixed` (guideline library + meaning search): keeps the order both searches agreed on, limits by the full heading (the part before ">" is a whole source there), and keeps a top-5 page found by BOTH searches even without the topic word. Answer page among 5: 58.5% to 70.2%.
+- Pages per question 5 to 3, each cut by `trimToQuestion` to at most 900 characters. 539-question exam with the phone's own search and the shipped model: before 76.1%, 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4% (3 pages against before: won 56, lost 40, p=0.125, so not proven better). Reading length is about the same as before (762 against 755 tokens).
+- Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
+- `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
+- Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+- **Kidney follow-up (2026-12-18, flag `smd_maik_kidney`, "0" turns it off):** "he also has CKD" inside a protocol chat is answered by `composeKidney` in `maik-cards.js`: that protocol's own kidney lines and whole drug rows, word for word, no model. A protocol with none says so and names no drug. Spelling the question out for the model was tried first and gave unsafe advice (avoid salbutamol in asthma, avoid penicillin in leptospirosis). `drug-dose.js` renal data is online-only, so it cannot help offline. Other added illnesses still go to the model. Tests: `test/maik-cards-kidney.test.mjs`.
+- **Mistakes and referral follow-ups (2026-12-18):** "what mistakes should I avoid" lays out the protocol's pitfalls section; "when do I refer" lays out its referral, ICU and specialist lines (`composeRefer`), only when one is in the escalate section or starts with refer, admit, ICU or transfer. No model. "Which single test" still goes to the model.
+- **Pregnancy and liver disease follow-ups (2026-12-18):** "she is pregnant" and "he also has cirrhosis" use the same path as kidney disease (`ALSO`, `composeAlso`; same flag `smd_maik_kidney`). Protocol lines and drug rows word for word. If the protocol is silent, or two such illnesses are named together, the model answers. Blood-test lines ("renal and liver function", "pregnancy test") do not count as advice. No regex lookbehind here: iOS before 16.4 cannot parse it.
+
+## Unchecked doses show the Drug Database's dose (2026-12-18)
+Owner decision: a dose the model wrote that the Knowledge Base did not confirm stays visible, with a warning, and the answer opens with the
+stored dose of each drug it doses (`dbDoses` in `maik-local.js`, card "Doses from the StewardMD Drug Database"). Source: the ward formulary
+(`drugs.js`) and `data/dose-rules.json.gz`, matched to the illness under discussion; no match is said plainly. The dose calculator is lazy,
+so `doseFinder()` loads it: before this, offline drug questions could not see its 1,554 drugs until the calculator had been opened once.
+A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after it reaches the stored protocol.
+
+### Which protocol a chat is about (2026-12-19)
+`chatProtocol()` in `maik-local.js`: a finding that points one way (`labProtocolId`, `CLUES`) decides, then the illness the chat opened with
+(`SMD_MAIK_CARDS.protocolOf`, illness names only). An illness merely mentioned later does not move the chat. `withProtocol()` puts that
+protocol's matching lines in the model's evidence. High and low sugar answer straight from the stored protocol (`urgentId`). A dose with no
+drug named is removed (`dropNoDrug`). The `CLUES` patterns were tuned on the owner's 15 question sets, so those sets are not an independent
+test of the matching. Clinical sign-off of the patterns is pending.

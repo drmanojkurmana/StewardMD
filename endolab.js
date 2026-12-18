@@ -33,6 +33,11 @@
   };
   var PHOTO_TOPICS = { ogd: ["la-a", "la-bd", "zline", "cardia", "pylorus"], colon: ["polyp", "caecum", "ileum", "retro-rectum"] };
   var PHOTO_REF = "Real endoscopy photos from HyperKvasir (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
+  /* Owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen". Under a photo the credit
+     is the app's one quiet "Image attribution and license" line (smd-attrib.js); the full reference stays in the debrief. */
+  function photoCredit() {
+    return G.SMD_ATTRIB ? '<p class="edl-ph-ref">' + G.SMD_ATTRIB.link({ cr: "Borgli H, et al. HyperKvasir, Sci Data 2020;7:283", li: "CC BY 4.0", u: "https://osf.io/mh9sj/" }) + "</p>" : "";
+  }
   function photosOn() { try { return G.localStorage.getItem("smd_endolab_photos") !== "0"; } catch (e) { return true; } }
   // The topic that matches the view: a visible finding first, then the landmark the tip is at.
   function photoKey(s) {
@@ -51,6 +56,120 @@
     }
     return null;
   }
+  var SERIES = [
+    ["barretts", "Barrett's oesophagus", 40],
+    ["barretts-short-segment", "Short-segment Barrett's", 48],
+    ["esophagitis-a", "LA grade A", 40],
+    ["esophagitis-b-d", "LA grades B to D", 50],
+    ["z-line", "Z-line", 40],
+    ["retroflex-stomach", "Retroflexed stomach", 35],
+    ["pylorus", "Pylorus", 30],
+    ["polyps", "Colorectal polyps", 150],
+    ["dyed-lifted-polyps", "Dyed, lifted polyps", 85],
+    ["dyed-resection-margins", "Dyed resection margins", 85],
+    ["hemorrhoids", "Haemorrhoids", 5],
+    ["cecum", "Caecum", 21],
+    ["retroflex-rectum", "Retroflexed rectum", 35],
+    ["bbps-0-1", "Bowel preparation, BBPS 0 to 1", 19],
+    ["ulcerative-colitis-grade-0-1", "UC grade 0 to 1", 26],
+    ["ulcerative-colitis-grade-1", "UC grade 1", 65],
+    ["ulcerative-colitis-grade-1-2", "UC grade 1 to 2", 6],
+    ["ulcerative-colitis-grade-2", "UC grade 2", 85],
+    ["ulcerative-colitis-grade-2-3", "UC grade 2 to 3", 19],
+    ["ulcerative-colitis-grade-3", "UC grade 3", 70]
+  ];
+  var atlas = null;
+  function imagePath(x) { return "/assets/endolab/atlas-" + SERIES[x.group][0] + "-" + x.num + ".webp"; }
+  function imageTitle(x) { return SERIES[x.group][1] + " · " + x.num; }
+  function atlasStart(group) {
+    var items = [];
+    SERIES.forEach(function (series, i) {
+      if (group === "uc" ? i < 14 : group === "upper" ? i > 6 : group === "lower" ? i < 7 : group !== "all" && i !== +group) return;
+      for (var n = 1; n <= series[2]; n++) items.push({ group: i, num: n });
+    });
+    var blind = isNaN(+group);
+    if (blind) {
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), x = items[j];
+        items[j] = items[i]; items[i] = x;
+      }
+      items = items.slice(0, 10);
+    }
+    atlas = { group: group, items: items, pos: 0, blind: blind, pin: !blind && atlas && atlas.pin, missed: [], start: Date.now() };
+    st.view = "atlas";
+    atlasPaint();
+  }
+  function atlasButton(act, text, main) {
+    return '<button class="' + (main ? "edl-pri" : "edl-sec") + '" data-act="atlas-' + act + '">' + esc(text) + '</button>';
+  }
+  function atlasPaint() {
+    var a = atlas, x = a.items[a.pos], blind = a.blind, revealed = !blind || a.shown;
+    var options = [["all", "Mixed"], ["uc", "Ulcerative colitis"], ["upper", "Upper GI"], ["lower", "Lower GI"]];
+    var html = top("Back to cases", blind ? "Blind review" : "Photo atlas", "HyperKvasir · Cropped clinical images") +
+      '<div class="edl-scroll"><div class="edl-col ev-atlas">';
+    function option(key, label) {
+      return '<option value="' + key + '"' + (String(key) === a.group ? " selected" : "") + '>' + esc(label) + '</option>';
+    }
+    html += '<select id="evTopic" aria-label="Review series"><optgroup label="Blind review · 10 images">' +
+      options.map(function (o) { return option(o[0], o[1]); }).join("") + '</optgroup><optgroup label="Browse by dataset label">' +
+      SERIES.map(function (s, i) { return option(i, s[1] + " (" + s[2] + ")"); }).join("") + '</optgroup></select>';
+    if (!x) {
+      html += '<h2 class="edl-h2">Review complete</h2><p>' + (a.items.length - a.missed.length) + ' of ' + a.items.length +
+        ' self-reported matches in ' + fmtTime(Math.floor((Date.now() - a.start) / 1000)) + '.</p><div class="ev-actions">' +
+        (a.missed.length ? atlasButton("retry", "Retry " + a.missed.length, true) : "") + atlasButton("more", "New round") + '</div>';
+    } else {
+      html += '<p class="ev-counter" tabindex="-1">' + (a.pos + 1) + ' of ' + a.items.length + (blind ? ' · ' + (revealed ? "Dataset label" : "Describe the finding before revealing") : ' · Tap an image to enlarge') + '</p>';
+      function figure(item, action, label) {
+        return '<figure><button class="ev-frame" data-act="atlas-' + action + '" aria-label="Enlarge ' + esc(label) + '"><img src="' + imagePath(item) + '" alt="' + esc(label) + '"></button><figcaption>' + esc(label) + '</figcaption></figure>';
+      }
+      html += '<div class="ev-pair">' + (a.pin ? figure(a.pin, "pinned", imageTitle(a.pin)) : "") +
+        figure(x, "zoom", revealed ? imageTitle(x) : "Unlabelled view") + '</div>';
+      if (revealed) {
+        var prompt = x.group >= 14 ? "Compare vascular pattern, friability and ulceration. Keep grouped grades together." :
+          x.group < 5 ? "Identify the top of the gastric folds and the squamocolumnar junction. A crop may omit either landmark." :
+          x.group >= 7 && x.group <= 9 ? "Describe the contour, border and visible surface. Record which features are obscured." : "Which landmarks support the label? What would you need to see in another view?";
+        html += '<p class="edl-small">' + esc(prompt) + '</p>';
+      }
+      html += '<div class="ev-actions">' + (blind ? (revealed ? atlasButton("miss", "Review again") + atlasButton("match", "Matched", true) : atlasButton("reveal", "Reveal label", true)) :
+        atlasButton("prev", "Previous") + atlasButton("pin", a.pin ? "Unpin" : "Compare") + atlasButton("next", "Next", true)) + '</div>';
+    }
+    html += '<p class="edl-ph-ref">Labels apply to the original images. Cropping can hide findings. These examples cannot confirm histology or competence.</p>' + photoCredit() + '</div></div>';
+    paint(html);
+    $("evTopic").onchange = function () { atlasStart(this.value); };
+    var focus = root().querySelector(".ev-counter") || $("evTopic");
+    focus.focus({ preventScroll: true });
+    var img = root().querySelector(".ev-pair figure:last-child img");
+    if (img) {
+      var check = function () {
+        var ok = img.naturalWidth > 0;
+        var actions = root().querySelectorAll(".ev-actions button");
+        if (!img.isConnected) return;
+        for (var i = 0; i < actions.length; i++) actions[i].disabled = !ok && blind;
+        if (img.complete && !ok) {
+          img.alt = "Image unavailable";
+          root().querySelector(".ev-actions").innerHTML = atlasButton("reload", "Reload image") + atlasButton("skip", "Skip");
+        }
+      };
+      img.onload = img.onerror = check; check();
+    }
+  }
+  function atlasAction(act) {
+    var a = atlas, x = a.items[a.pos];
+    if (act === "zoom" || act === "pinned") {
+      var item = act === "pinned" ? a.pin : x;
+      openSheet('<h2>' + esc(a.blind && !a.shown ? "Unlabelled view" : imageTitle(item)) + '</h2><div class="ev-detail"><img src="' + imagePath(item) + '" alt="Clinical image"></div>', {});
+      return;
+    }
+    if (act === "more") return atlasStart(a.group);
+    if (act === "retry") { a.items = a.missed; a.missed = []; a.pos = 0; a.start = Date.now(); }
+    if (act === "pin") { a.pin = a.pin ? null : x; if (a.pin) act = "next"; }
+    if (act === "next" || act === "prev") a.pos = (a.pos + (act === "prev" ? -1 : 1) + a.items.length) % a.items.length;
+    if (act === "skip") { a.items.splice(a.pos, 1); if (!a.items.length) return atlasStart(a.group); }
+    if (act === "miss" || act === "match") { if (act === "miss") a.missed.push(x); a.pos++; }
+    if (act !== "reload") a.shown = act === "reveal";
+    atlasPaint();
+  }
+
   function openPhoto(key, i) {
     var r = st.run; if (!r) return;
     var topics = PHOTO_TOPICS[r.s.routeId] || [], p = key && PHOTOS[key], v = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "";
@@ -70,7 +189,7 @@
       var on = k === key;
       return '<button class="edl-opt' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="phgo" data-id="' + k + '" data-i="0">' + esc(PHOTOS[k].title) + "</button>";
     }).join("") + "</div>" +
-      '<p class="edl-ph-ref">Reference: ' + esc(PHOTO_REF) + "</p>";
+      photoCredit();
     closeSheet(); openSheet(html, { photo: key });
   }
   function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
@@ -107,7 +226,7 @@
   function paint(html) {
     var el = root();
     el.setAttribute("data-view", st.view);
-    el.innerHTML = html + '<p class="edl-draft">Draft content, awaiting clinical review</p>';
+    el.innerHTML = html + '<p class="edl-draft"><span id="edlMedium"></span>Draft content, awaiting clinical review</p>';
     return el;
   }
   function top(backLabel, title, sub, extra) {
@@ -135,7 +254,7 @@
     if (gc && GLM && GLM.enabled()) { try { st.gl = GLM.create(gc); } catch (e) { st.gl = null; } }
     if (!st.gl) { if (gc && gc.parentNode) gc.parentNode.removeChild(gc); return; }
     if (stage) stage.classList.add("edl-3d");
-    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} dropGL(); });
+    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} if ($("edlGL") === gc) dropGL(); });
   }
   function dropGL() {
     if (!st.gl) return;
@@ -154,6 +273,7 @@
     nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
     // Real-video colon: real frames on the 2D canvas; the 3D canvas is hidden, not dropped, for the other routes.
     var VID = G.ENDOLAB_VIDEO, gcv = $("edlGL");
+    s.medium = "2D simulation";
     if (VID && VID.active(s)) {
       if (gcv) gcv.style.visibility = "hidden";
       try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, base: VID.base(s) }); return; } catch (e) {}
@@ -162,7 +282,7 @@
     if (st.gl) {
       try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk(), src: gcv });
         if (s.water && st.gl.postOk()) nbiFilter(cv, false);   // the water shows the 3D picture, which has its NBI colours already
-        return; }
+        s.medium = "3D simulation"; return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
@@ -201,14 +321,14 @@
 
   /* ---------- hub ---------- */
   function renderHub() {
-    leave(); st.view = "hub"; st.run = null; st.drill = null;
+    atlas = null; leave(); st.view = "hub"; st.run = null; st.drill = null;
     var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
     var route = st.route || "ogd";
     function tile(id, label) {
-      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '"></span>' + label + '</button>';
+      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '" aria-hidden="true"></span><span class="ev-route-t">' + label + '</span></button>';
     }
     var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
-      var best = s.best[c.id];
+      var best = s.best[c.id + "-v2"];
       return '<option value="' + esc(c.id) + '"' + (c.id === st.choice ? ' selected' : '') + '>' +
         esc(c.title + " · " + c.level) + (best != null ? " · Best " + best + "%" : "") + '</option>';
     }).join("");
@@ -217,10 +337,13 @@
       '<button class="edl-back" data-act="back" aria-label="Close EndoVision">×</button>' +
       '<strong>StewardMD</strong><h1>EndoVision</h1><div class="ev-art ev-scope"></div>' +
       '<h2>EndoSim</h2><div class="ev-routes">' + tile("ogd", "Upper GI") + tile("colon", "Colonoscopy") + '</div>' +
-      '<select id="evCase" aria-label="Simulation case">' + options + '</select>' +
-      '<button class="ev-start" data-act="simulate">▶&nbsp; Start simulation</button>' +
+      '<div class="ev-pick"><select id="evCase" aria-label="Simulation case">' + options + '</select>' + icon("expand_more") + '</div>' +
+      '<button class="ev-start" data-act="simulate">' + icon("play_arrow") + '<span>Start simulation</span></button>' +
       '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
-      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
+      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>' + icon("chevron_right") + '</button>' +
+      (photosOn() ? '<button class="ev-row" data-act="atlas"><span>Photo atlas<small>954 clinical images · Compare views and review blind</small></span>' + icon("chevron_right") + '</button>' : "") +
+      (G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() ? '<button class="ev-row" data-act="snare"><span>Cold snare practice<small>3D placement · Three polyp sizes</small></span>' + icon("chevron_right") + '</button>' : "") +
+      (therapyOn() ? '<button class="ev-row" data-act="therapy"><span>Therapy lab<small>EMR, haemostasis, closure and retrieval</small></span>' + icon("chevron_right") + '</button>' : "") +
       clinicalCard() +
       '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
@@ -247,7 +370,7 @@
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>›</button>';
+    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>' + icon("chevron_right") + '</button>';
   }
 
   /* ---------- run ---------- */
@@ -294,10 +417,10 @@
       "</div>" +
       '<div class="edl-row edl-row-sm">' +
       (ogd ? '<button class="edl-btn" data-act="retro" id="edlRetro">' + icon("u_turn_left") + "<span>Retroflex</span></button>" +
-          '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>NBI</span></button>"
+          '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>Sim NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
-      (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="true">' + icon("videocam") + "<span>Real view</span></button>" : "") +
+      (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="true">' + icon("videocam") + "<span>Frames</span></button>" : "") +
       (photosOn() ? '<button class="edl-btn" data-act="realpic" aria-label="Photo atlas">' + icon("image") + "<span>Atlas</span></button>" : "") +
       '<button class="edl-btn edl-photo" data-act="photo" aria-label="Capture photo">' + icon("photo_camera") + "<span>Capture</span></button>" +
       "</div></div></div>" +
@@ -347,6 +470,7 @@
     if (t - r.hudT > 120) {
       r.hudT = t;
       var set = function (id, v) { var e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+      set("edlMedium", (s.medium || "Simulation") + " · ");
       set("edlCm", Math.round(s.s + s.loop) + " cm" + (s.loop > 4 ? " · loop" : ""));
       set("edlTime", fmtTime(s.t) + (s.reached ? " · out " + fmtTime(Math.max(0, s.t - s.reachedT)) : ""));
       set("edlSeg", r.coached ? seg.name : "");
@@ -421,9 +545,45 @@
     if (bound.observer) bound.observer.disconnect();
     bound = null;
   }
+  function snap(r) {
+    try {
+      var cv = $("edlCanvas"), c = G.document.createElement("canvas");
+      c.width = c.height = 384;
+      var ctx = c.getContext("2d");
+      paintView(r.s, now(), { marks: [] });
+      if (r.s.medium === "Frame pending") return null;
+      if (r.s.medium === "3D simulation") ctx.drawImage($("edlGL"), 0, 0, 384, 384);
+      ctx.drawImage(cv, 0, 0, 384, 384);
+      return c.toDataURL("image/jpeg", 0.9);
+    } catch (e) { return null; }
+  }
+  function reviewImages(r) {
+    var html = "";
+    if (r.c.goal.inspection) {
+      html += '<h2 class="edl-h2">Inspection by segment</h2><p class="edl-small">Each 3 cm section has eight directions. Aim off centre and hold each view clear for a quarter second. Repeated views earn no extra credit. This estimates steering, not mucosal coverage.</p>';
+      html += M.inspection(r.s).map(function (x) {
+        var n = Math.round(100 * x.seen / x.total);
+        return '<div class="ev-sector"><span>' + esc(x.name) + '</span><progress value="' + n + '" max="100" aria-label="' + esc(x.name) + '"></progress><b>' + n + '%</b></div>';
+      }).join("");
+    }
+    if (r.shots) html += '<h2 class="edl-h2">Last ' + r.shots.length + ' captures</h2><p class="edl-small">Review framing and clarity. Only landmark presence is scored. Images clear when you leave.</p><div class="ev-shots">' +
+      r.shots.map(function (x, i) {
+        return '<button data-act="enlarge" data-id="' + i + '"><img alt="" src="' + x.image + '">' + esc(x.caption) + '</button>';
+      }).join("") + '</div>';
+    return html;
+  }
   function photo() {
     var r = st.run; if (!r) return;
+    var issue = M.viewProblem(r.s);
+    if (r.s.light === "nbi") issue = "Switch to white light for a photo";
+    if (issue) { toastRun(issue + ". Retake when clear."); return; }
+    var shot = snap(r);
+    if (!shot) { toastRun("Image unavailable. Try again."); return; }
     var got = M.capture(r.s);
+    r.shots = r.shots || [];
+    var name = got.map(function (g) { return g.name; }).join(", ") || "No landmark";
+    r.shots.push({ image: shot, caption: name + " · " + Math.round(r.s.s) + " cm · " + r.s.medium });
+    if (r.shots.length > 24) r.shots.shift();
     var fl = $("edlFlash"); if (fl) { fl.classList.add("on"); r.flash = now() + 160; }
     toastRun(got.length ? "Photo: " + got.map(function (g) { return g.name; }).join(", ") : "Photo taken. No landmark in view.");
     renderCaps();
@@ -527,8 +687,8 @@
   function renderDebrief() {
     var r = st.run, s = r.s, c = r.c, sc = M.score(s);
     st.view = "debrief";
-    var best = st.store.best[c.id];
-    if (best == null || sc.total > best) { st.store.best[c.id] = sc.total; saveStore(); }
+    var best = st.store.best[c.id + "-v2"];
+    if (best == null || sc.total > best) { st.store.best[c.id + "-v2"] = sc.total; saveStore(); }
     var parts = sc.parts.map(function (p) {
       var pct = Math.round(100 * p.got / p.max);
       return '<li><div class="edl-part"><span>' + esc(p.label) + "</span><b>" + p.got + " / " + p.max + '</b></div><span class="edl-bar"><span style="width:' + pct + '%"></span></span>' +
@@ -555,8 +715,9 @@
     if (r && r.photoSeen) refs.push(PHOTO_REF);
     var html = top("Back to cases", "Debrief", c.title) +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<div class="edl-total"><b>' + sc.total + '%</b><span><strong class="edl-summary">Procedure score</strong>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
+      '<div class="edl-total"><b>' + sc.total + '%</b><span><strong class="edl-summary">Practice score</strong>' + (sc.total >= 80 ? "Well done." : (sc.total >= 50 ? "A fair run. The breakdown shows where the points went." : "Worth another go. The breakdown shows where the points went.")) + "</span></div>" +
       '<ul class="edl-parts">' + parts + "</ul>" +
+      reviewImages(r) +
       (finds ? '<h2 class="edl-h2">Findings</h2><ul class="edl-finds">' + finds + "</ul>" : "") + bb +
       '<h2 class="edl-h2">Teaching point</h2><p>' + esc(c.teach) + "</p>" +
       '<h2 class="edl-h2">Reference</h2><ol class="edl-refs">' + refs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" +
@@ -566,6 +727,308 @@
   }
 
   /* ---------- quick classify drill ---------- */
+  function therapyOn() {
+    try { return !!G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() && (!ls() || ls().getItem("smd_endolab_therapy") !== "0"); }
+    catch (e) { return false; }
+  }
+  function therapyLab(mode,location) {
+    leave();
+    st.view = "therapy";
+    var q = M.newTherapy(mode,location), site=M.SITES[q.site], s = R.drillState({scheme:"paris",kind:"polyp",cls:"Is",clock:6,seed:22,sizeMm:8});
+    s.s = site.at-1.6; s.findings[0].at = site.at; s.tipX = 0; s.tipY = 0.34; s.air = 0.92; s.snare = q;
+    var phases = {
+      lift:["Submucosal lift","Position the needle tip on the turquoise perimeter.","Simulate lift","xy"],
+      review:["Absent lift","Reassess the lesion. This model cannot establish the cause.","",""],
+      snare:["EMR capture","Adjust the loop to enclose the raised perimeter without extending beyond the working area.","Secure loop","xywa"],
+      energy:["Virtual electrosurgery","Hold to activate. Release to pause. Coagulation adds heat without dividing this model. The scales do not represent device settings or clinical timing.","",""],
+      separate:["Division","Following the separated specimen.","",""],
+      thermal:["Heat limit","Activation locked. Review the incomplete division and stop.","",""],
+      clear:["Obscured bed","Restore visibility before attempting targeted haemostasis.","Irrigate and aspirate",""],
+      control:["Bleeding point","Centre the clip across the visible red point.","Deploy clip","xya"],
+      inspect:["Reinspection","Check the bed for renewed flow before closure.","Recheck field",""],
+      close:["Defect closure","Span the paired turquoise marks with the clip jaws.","Approximate edges","xya"],
+      retrieve:["Specimen retrieval","Enclose the free fragment in the net.","Retrieve specimen","xyw"],
+      label:["Specimen check","Which location belongs on the specimen label?",site.name,""],
+      done:["Case review","Simulation finished.","",""],
+      stopped:["Case review","Exercise paused for review.","",""]
+    };
+    paint(top("Back to cases","Therapy lab",site.name+" · Simulated EMR") +
+      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-label="3D therapy field"></canvas><canvas id="edlCanvas" hidden></canvas></div>' +
+      '<div class="edl-scroll"><div class="edl-col ev-bench"><div class="ev-sites"><select id="evSite" aria-label="Anatomical site">' + Object.keys(M.SITES).map(function (key) { return '<option value="'+key+'">'+M.SITES[key].name+'</option>'; }).join("") + '</select><select id="evScenario" aria-label="Scenario"><option value="standard">EMR and clip closure</option><option value="rebleed">Recurrent bleeding</option><option value="nonlift">Absent lift</option></select></div>' +
+      '<div id="evMotion"><div class="ev-modes"><button id="evScope">Drag scope</button><button id="evTool">Drag tool</button><button id="evCentre">Recenter</button></div>' +
+      '<div class="ev-axes"><label>Pull / push<input id="evDepth" type="range" min="-150" max="65" value="0"></label><label>Roll<input id="evRoll" type="range" min="-180" max="180" value="0"></label></div></div>' +
+      '<div id="evWork"></div><p class="edl-ph-ref">Synthetic lesion selected for EMR. Closure is a practice task, not a recommendation for every site. Controls use model coordinates. This exercise omits energy settings, tissue depth, retrieval logistics and patient management. Practice only. ESGE 2024 · doi:10.1055/a-2304-3219.</p></div></div>');
+    var sites = $("evSite"); sites.value=q.site; sites.onchange=function () { therapyLab(mode,sites.value); };
+    var select = $("evScenario"); select.value = mode; select.onchange = function () { therapyLab(select.value,q.site); };
+    startGL(); sizeCanvas();
+    var work = $("evWork"), timer, loaded = -1, start = now();
+    if ($("edlGL")) $("edlGL").addEventListener("webglcontextlost",function () {
+      halt(); if (work.isConnected) work.textContent = "3D view lost. Reopen the case to restart.";
+    });
+    var previous=now(), settling=0, target, moving=false;
+    function settle() {
+      if (settling || !work.isConnected || !st.gl) return;
+      settling=G.requestAnimationFrame(function () {
+        settling=0;
+        if (!st.gl || !work.isConnected) return;
+        draw();
+        if ((moving || !q.patch.resting) && !q.armed) settle();
+      });
+    }
+    function draw() {
+      if (!st.gl || !work.isConnected) return;
+      var stamp=now();
+      var elapsed=Math.max(0,(stamp-previous)/1000);
+      if (moving && elapsed>0) moving=M.steer(s,target,elapsed,stillMotion());
+      if (q.lift && stillMotion()) q.lift.amount=1;
+      M.advancePatch(q,Math.max(0.002,elapsed)); previous=stamp;
+      if ((moving || !q.patch.resting) && !q.armed) settle();
+      var touch=$("evTouch");
+      if (touch) {
+        touch.textContent=q.gap>0?"Above tissue":q.gap < -1?"Excess pressure":q.gap<0?"Compressing tissue":"In contact";
+        touch.style.color=q.gap < -1?"var(--el-bad)":"var(--el-mut)";
+      }
+      viewTime = stillMotion()?3.2:now()/1000;
+      st.gl.draw(s,{now:viewTime*1000,force:true});
+      $("evCentre").textContent = field()?"Recenter":"Off target";
+      $("evCentre").classList.toggle("ev-off",!field());
+    }
+    function refresh() {
+      if (!work.isConnected || !st.gl) return;
+      var pulse = !stillMotion() && (q.phase === "clear" || q.phase === "control");
+      if (pulse || loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
+      if (pulse || now()-start<4000) timer = G.setTimeout(refresh,pulse?90:250);
+    }
+    var GL = G.ENDOLAB_GL, stage = $("edlStage"), panel = $("evMotion");
+    var control = "scope", drag = null, frame = 0, held = null, last = 0, viewTime = 3.2;
+    function stopCamera() {
+      if (moving) {
+        $("evDepth").value=Math.round((s.s-site.at+1.6)*100);
+        $("evRoll").value=Math.round((s.camera.roll-site.angle)*180/Math.PI);
+      }
+      moving=false;
+      target={yaw:s.camera.yaw,pitch:s.camera.pitch,roll:s.camera.roll,depth:s.s,zoom:s.camera.zoom};
+    }
+    function centre() {
+      s.s = site.at-1.6; s.camera = GL.therapyCamera(s); s.camera.roll=site.angle; stopCamera();
+      $("evDepth").value = 0; $("evRoll").value = 0;
+    }
+    centre();
+    function field() { return GL.fieldClear(s,viewTime); }
+    function pause() {
+      held = null; q.armed = false;
+      if (frame && q.phase !== "separate") { G.cancelAnimationFrame(frame); frame = 0; }
+      var pedal = $("evPedal");
+      if (pedal) pedal.setAttribute("aria-pressed","false");
+    }
+    function halt() {
+      pause(); drag = null;
+      if (frame) G.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    function visibility() {
+      if (G.document.hidden) { stopCamera(); halt(); }
+      else if (!frame && q.phase === "separate") { last = now(); frame = G.requestAnimationFrame(advance); }
+    }
+    function readout() {
+      var el = $("evMeter");
+      if (el) el.textContent = "Division " + Math.round(q.division*100) + "% · Heat " + Math.round(q.heat*100) + "%";
+    }
+    function advance() {
+      frame = 0;
+      if (!work.isConnected || !st.gl || G.document.hidden) return halt();
+      var t = now(), dt = Math.min(0.1,Math.max(0,(t-last)/1000)); last=t;
+      if (q.phase === "separate") {
+        q.release = stillMotion() ? 1 : Math.min(1,q.release+dt*1.35);
+        if (q.release >= 1) { M.therapyStep(q,"separate"); render(); return; }
+      } else if (q.armed) {
+        M.energyStep(q,dt,field());
+        if (!q.armed) {
+          pause(); render();
+          if (q.phase !== "separate") return;
+        }
+      } else return;
+      draw(); readout();
+      frame = G.requestAnimationFrame(advance);
+    }
+    function activate(e) {
+      if (q.phase !== "energy" || held !== null || drag || !st.gl || G.document.hidden) return;
+      if (!field()) { work.querySelector("[role=status]").textContent="Centre the target before activation."; return; }
+      stopCamera();
+      held = e.pointerId == null ? "key" : e.pointerId;
+      if (held !== "key") e.currentTarget.setPointerCapture(held);
+      q.armed = true; last = now();
+      e.currentTarget.setAttribute("aria-pressed","true");
+      frame = G.requestAnimationFrame(advance);
+    }
+    function pedalEvents() {
+      var pedal = $("evPedal");
+      if (!pedal) return;
+      pedal.onpointerdown = function (e) { if (e.button===0) activate(e); };
+      pedal.onpointerup = pedal.onpointercancel = pedal.onlostpointercapture = function (e) { if (held === e.pointerId) pause(); };
+      pedal.onblur = pause;
+      pedal.onkeydown = function (e) { if (e.key===" " || e.key==="Enter") { e.preventDefault(); if (!e.repeat) activate(e); } };
+      pedal.onkeyup = function (e) { if (e.key===" " || e.key==="Enter") pause(); };
+      pedal.oncontextmenu = function (e) { e.preventDefault(); };
+    }
+    function dragMode(next) {
+      stopCamera(); control=next;
+      $("evScope").setAttribute("aria-pressed",String(next==="scope"));
+      $("evTool").setAttribute("aria-pressed",String(next==="tool"));
+    }
+    $("evScope").onclick = function () { dragMode("scope"); };
+    $("evTool").onclick = function () { dragMode("tool"); };
+    $("evCentre").onclick = function () { pause(); centre(); draw(); };
+    panel.oninput = function () {
+      pause();
+      moving=true; target.depth = site.at-1.6+(+$("evDepth").value)/100;
+      target.roll = site.angle+(+$("evRoll").value)*Math.PI/180;
+      draw();
+    };
+    function aim(dx,dy) {
+      var p=GL.therapyPoint(s,q.x,q.y,0.04+Math.max(q.gap,0)*0.06,viewTime);
+      var a=GL.therapyPoint(s,q.x+0.1,q.y,0.04+Math.max(q.gap,0)*0.06,viewTime), b=GL.therapyPoint(s,q.x,q.y+0.1,0.04+Math.max(q.gap,0)*0.06,viewTime);
+      var ax=a.x-p.x, ay=a.y-p.y, bx=b.x-p.x, by=b.y-p.y, det=ax*by-ay*bx;
+      if (Math.abs(det)<0.000001) return;
+      q.x=M.clamp(q.x+0.1*(dx*by-dy*bx)/det,-6,6);
+      q.y=M.clamp(q.y+0.1*(ax*dy-ay*dx)/det,-6,6);
+      ["x","y"].forEach(function (k) {
+        var el=work.querySelector('[data-key="'+k+'"]');
+        if (el) { el.value=q[k]; el.previousElementSibling.textContent=q[k].toFixed(2); }
+      });
+    }
+    stage.onpointerdown = function (e) {
+      if (drag || e.button!==0 || !st.gl) return;
+      pause(); stopCamera(); stage.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    };
+    stage.onpointermove = function (e) {
+      if (!drag || drag.id!==e.pointerId) return;
+      var dx=2*(e.clientX-drag.x)/stage.clientWidth, dy=2*(e.clientY-drag.y)/stage.clientHeight;
+      drag.x=e.clientX; drag.y=e.clientY;
+      if (control==="tool" && !$("evTool").disabled) aim(dx,dy);
+      else {
+        moving=true; var cam=target, c=Math.cos(s.camera.roll), r=Math.sin(s.camera.roll);
+        cam.yaw=M.clamp(cam.yaw+(dx*c-dy*r)/cam.zoom,-1.05,1.05);
+        cam.pitch=M.clamp(cam.pitch+(dy*c+dx*r)/cam.zoom,-1.12,1.12);
+      }
+      draw();
+    };
+    stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=function (e) { if (drag && drag.id===e.pointerId) drag=null; };
+    function focusLost() { pause(); stopCamera(); drag=null; }
+    G.addEventListener("blur",focusLost);
+    G.document.addEventListener("visibilitychange",visibility);
+    st.onLeave = function () {
+      halt(); G.clearTimeout(timer); if (settling) G.cancelAnimationFrame(settling);
+      G.removeEventListener("blur",focusLost);
+      G.document.removeEventListener("visibilitychange",visibility);
+    };
+
+    function render() {
+      G.clearTimeout(timer);
+      if (!st.gl) { work.textContent = "WebGL unavailable. Reopen the exercise with 3D enabled."; return; }
+      var v = phases[q.phase], end = q.phase === "done" || q.phase === "stopped";
+      $("evTool").disabled = !v[3];
+      dragMode(v[3] ? "tool" : "scope");
+      var html = '<h2 class="edl-h2">' + v[0] + '</h2><p class="edl-small">' + v[1] + '</p><div class="ev-axes">';
+      function axis(id,key,label,min,max,step) {
+        if (id==="z" ? !v[3] : v[3].indexOf(id)<0) return;
+        html += '<label>'+label+'<output>'+q[key]+'</output><input type="range" data-key="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+q[key]+'"></label>';
+      }
+      axis("x","x","Across",-6,6,0.25); axis("y","y","Along",-6,6,0.25);
+      axis("z","gap","Lift / press",-2,5,0.25);
+      axis("w","width","Opening",4,12,0.25); axis("a","angle","Rotation °",-90,90,5);
+      if (v[3]) html += '<span id="evTouch" class="edl-small"></span>';
+      html += '</div><p role="status" class="edl-small">'+esc(q.feedback)+'</p><div class="ev-actions">';
+      function button(id,text,primary) { return '<button data-op="'+id+'" class="'+(primary?"edl-pri":"edl-sec")+'">'+text+'</button>'; }
+      if (q.phase === "energy") {
+        html += '<div class="ev-modes"><button data-op="divide" aria-pressed="'+(q.effect==="divide")+'">Divide</button><button data-op="coag" aria-pressed="'+(q.effect==="coag")+'">Coagulate</button></div><span id="evMeter"></span><button id="evPedal" class="edl-pri" aria-pressed="false">Hold to activate</button>';
+      }
+      if (v[2]) html += button(q.phase,v[2],true);
+      if (q.phase === "label") html += button("wrong",q.site==="sigmoid"?"Ascending colon":"Sigmoid colon");
+      html += end ? button("reset","Repeat case",true) : button("stop","Stop and review");
+      html += '</div>';
+      if (end) html += '<p>Division '+Math.round(100*q.division)+'% · Peak heat '+Math.round(100*q.heat)+'%</p><p>Virtual activation · Divide '+q.divideTime.toFixed(1)+' s · Coagulate '+q.coagTime.toFixed(1)+' s</p><p>'+q.clips.length+' clips · '+(q.recovered?"Specimen retrieved":"No specimen retrieved")+'</p><ol>'+q.log.map(function (m) { return "<li>"+esc(m)+"</li>"; }).join("")+'</ol>';
+      work.innerHTML = html; pedalEvents(); readout();
+      panel.classList.toggle("ev-activation",q.phase==="energy" || q.phase==="separate");
+      work.oninput = function (e) {
+        var k = e.target.getAttribute("data-key"); if (!k) return;
+        q[k] = +e.target.value; e.target.previousElementSibling.textContent = e.target.value;
+        if (!st.raf) st.raf = G.requestAnimationFrame(function () { st.raf = 0; draw(); });
+      };
+      work.onclick = function (e) {
+        var op = e.target.getAttribute("data-op"); if (!op) return;
+        if (op === "reset") return therapyLab(mode,q.site);
+        if (op === "stop") halt();
+        if (op === "divide" || op === "coag") {
+          pause(); q.effect=op; render(); return;
+        }
+        if (op !== "stop" && q.phase !== "label" && !field()) {
+          work.querySelector("[role=status]").textContent="Target outside the working view. Recenter the scope."; return;
+        }
+        stopCamera();
+        var before=q.phase;
+        if (st.gl) M.therapyStep(q,op);
+        render();
+        if (before!==q.phase && stage && stage.getBoundingClientRect) {
+          var scroller=work.closest(".edl-scroll");
+          var overlap=stage.getBoundingClientRect().bottom+10-work.getBoundingClientRect().top;
+          if (scroller && overlap>0) scroller.scrollTop-=overlap;
+        }
+      };
+      draw(); refresh();
+    }
+    render();
+  }
+
+  var bench;
+  function snareLab(index) {
+    leave();
+    st.view = "snare";
+    var size = [6,8,9][index], q = { size:size, x:[1.5,-1,1][index], y:[-1,1.5,-1][index], width:size+[2,3,4][index], angle:[0,35,-55][index] };
+    var s = R.drillState({ scheme:"paris", kind:"polyp", cls:"Is", clock:6, seed:17+index, sizeMm:size });
+    s.findings[0].sizeMm = size; s.snare = q; s.s = 42.4; s.air = 0.94;
+    bench = { index:index, state:s, tries:0 };
+    function range(key, title, min, max, step) {
+      return '<label>' + title + '<output id="read-' + key + '"></output><input type="range" aria-label="' + title + '" data-axis="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + q[key] + '"></label>';
+    }
+    paint(top("Back to cases","Cold snare","Positioning practice · " + size + " mm sessile polyp") +
+      '<div class="edl-scroll"><div class="edl-col ev-bench"><div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-label="Simulated polyp and snare"></canvas><canvas id="edlCanvas" hidden></canvas></div>' +
+      '<p class="edl-small">Enclose the base with a 1 to 2 mm rim. The near edge can hide behind the wire.</p>' +
+      '<div class="ev-axes">' + range("x","Across",-3,3,0.1) + range("y","Along",-3,3,0.1) + range("width","Opening",5,15,0.1) + range("angle","Rotation",-90,90,5) + '</div>' +
+      '<div class="ev-actions">' + atlasButton("assess","Check placement",true) + atlasButton("case","Next size") + '</div>' +
+      '<p id="evResult" role="status"></p><p class="edl-ph-ref">ESGE 2024 · doi:10.1055/a-2304-3219. Modelled margins in the local wall plane. Tissue capture, cutting and resection completeness are outside this exercise.</p></div></div>');
+    startGL(); sizeCanvas();
+    var loaded = -1, started = now();
+    function refresh() {
+      if (st.view !== "snare" || !st.gl || bench.state !== s) return;
+      if (loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
+      if (loaded < G.ENDOLAB_GL.TEXF.length && now() - started < 5000) G.setTimeout(refresh, 150);
+    }
+    refresh();
+    var sliders = root().querySelectorAll("[data-axis]");
+    function draw() {
+      if (!st.gl) { $("evResult").textContent = "3D rendering unavailable. Reopen with WebGL enabled."; return; }
+      st.gl.draw(s,{ now:3200, force:true });
+    }
+    Array.prototype.forEach.call(sliders,function (input) {
+      var key = input.getAttribute("data-axis");
+      input.oninput = function () {
+        q[key] = +input.value;
+        $("read-"+key).textContent = key === "angle" ? q[key]+"°" : q[key].toFixed(1)+" mm";
+        $("evResult").textContent = "";
+        if (!st.raf) st.raf = G.requestAnimationFrame(function () { st.raf = 0; if (st.view === "snare") draw(); });
+      };
+      input.oninput();
+    });
+  }
+  function assessSnare() {
+    if (!st.gl) return;
+    var result = G.ENDOLAB_GL.clearance(bench.state.snare);
+    var side = ["right","far right","far","far left","left","near left","near","near right"][Math.round(result.side/45)%8];
+    var feedback = result.aligned ? "Within the model target." : result.low < 0 ? "The loop crosses or misses the base." : result.low < 1 ? "Too little rim." : "The widest margin exceeds the target.";
+    $("evResult").textContent = "Attempt " + (++bench.tries) + ". " + feedback + " Minimum " + result.low.toFixed(2) + " mm (" + side + "). Maximum " + result.high.toFixed(2) + " mm.";
+  }
   function startDrill() {
     leave();
     var seed = ((Math.random() * 1e9) | 0) + 1, qs = [], order = ["forrest", "la", "paris"];
@@ -637,6 +1100,17 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
+    if (act === "therapy" && therapyOn()) return therapyLab("standard");
+    if (act === "snare") return snareLab(0);
+    if (act === "atlas-assess" && st.view === "snare") return assessSnare();
+    if (act === "atlas-case" && st.view === "snare") return snareLab((bench.index+1)%3);
+    if (act === "atlas" && photosOn()) return atlasStart(st.route === "colon" ? "7" : "0");
+    if (act.indexOf("atlas-") === 0 && st.view === "atlas") return atlasAction(act.slice(6));
+    if (act === "enlarge" && r && r.shots && r.shots[id]) {
+      var shot = r.shots[id];
+      openSheet('<h2>' + esc(shot.caption) + '</h2><img class="edl-ph" src="' + shot.image + '" alt="Simulation capture">', { kind: "capture" });
+      return;
+    }
     if (act === "route") {
       st.route = id;
       renderHub();
@@ -658,7 +1132,7 @@
     // Real view on: real endoscopy frames where the lab has them; off: the 3D view, until the next case starts.
     if (act === "realview") { G.ENDOLAB_VIDEO.show(!G.ENDOLAB_VIDEO.on()); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
-    if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
+    if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; toastRun(r.s.light === "nbi" ? "Simulated colour filter only. Do not use for optical diagnosis." : "White light"); return; }
     if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }
     if (act === "phgo" && r) { openPhoto(id, +b.getAttribute("data-i") || 0); return; }
     if (act === "position" && r) {
