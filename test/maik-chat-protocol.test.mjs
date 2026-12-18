@@ -239,6 +239,11 @@ test("a warned drug is not called fine, and gets no dose row, under its warning"
   const t = L.dropFlagged("They are not contraindicated together.\nCo-trimoxazole 160/800 mg twice daily if susceptible. Monitor potassium.\nAvoid co-trimoxazole 160 mg with methotrexate.\nNitrofurantoin 100 mg twice daily", ["cotrimoxazole"], []);
   assert.equal(t, "Avoid co-trimoxazole 160 mg with methotrexate.\nNitrofurantoin 100 mg twice daily");
 });
+test("digoxin toxicity is named, and only then", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  for (const t of [await f("70m af on digoxin 0.25", "creat 2.4, hr 42, vomiting. what now"), await f("on digoxin, nausea and yellow vision, k 2.9. plan")]) { assert.match(t, /Stop digoxin now/); assert.match(t, /antibody fragments/); assert.match(t, /Fab fragments/); }
+  for (const q of ["creat 2.4, hr 42, vomiting. what now", "on digoxin, hr 78, vomiting since morning", "on digoxin, hr 48, no vomiting"]) assert.equal(await f(q), "", q);
+});
 test("no Yes to a question that is not yes or no; no resistant regimen for a new TB patient", async () => {
   const y = (q, t) => L.dropYes(t, { question: q });
   assert.equal(y("50m bp 162/100. which drug to start", "Yes. Start an ACE inhibitor."), "Start an ACE inhibitor."); assert.equal(y("antibiotic dose days", "Yes. **Nitrofurantoin** 100 mg"), "**Nitrofurantoin** 100 mg");

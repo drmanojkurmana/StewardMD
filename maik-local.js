@@ -2549,6 +2549,10 @@
   /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
    * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
   var FACTS = [
+    // "creat 2.4, hr 42, vomiting" on digoxin: the model began a digoxin loading dose, was cut off, and the doctor saw an error (Mac replay 2026-12-19).
+    { chat: /\bon digoxin\b|\btaking digoxin\b/i, now: /\byellow (?:vision|halo\w*)|\b(?:vomit\w*|nausea)\b[\s\S]*\b(?:hr|pulse|heart rate)\s*(?:is )?[2-4]\d\b|\b(?:hr|pulse|heart rate)\s*(?:is )?[2-4]\d\b[\s\S]*\b(?:vomit\w*|nausea)\b/i,
+      say: "**Suspect digoxin toxicity. Stop digoxin now. Do an ECG, and check potassium, magnesium, creatinine and a digoxin level.**",
+      from: [["bradycardia-with-pulse", /^digoxin toxicity with life-threatening/i], ["poisoning-general-approach", /^digoxin toxicity with potassium/i]] },
     { now: /\b(?:att|anti-?\s?tb|anti-?tubercul\w*|rifamp\w*|tb (?:treatment|drugs?|medicines?))\b/i, and: /\b(?:oads?|ohas?|glimepiride|gliclazide|metformin|sulfonylureas?|insulin|gly[ck]a?emic|sugars?|hba1c)\b/i,
       say: "**Keep the diabetes medicines going. Rifampicin can weaken sulfonylureas, so sugar may rise: check it often and adjust the doses.**",
       from: [["pulmonary-tuberculosis-international", /^rifampicin lowers levels/i], ["pulmonary-tuberculosis", /\bdiabetes: screen all/i]] },
