@@ -272,10 +272,13 @@ try {
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await ev(`document.body.classList.remove("dark"); document.documentElement.classList.remove("dark"); return 1;`);
   await clearAsk(); await goHomeNow();
-  await ev(`var i = document.createElement("input"); i.id = "__typing"; i.type = "text"; i.style.cssText = "position:fixed;top:12px;left:12px;width:120px;height:30px;z-index:5"; document.body.appendChild(i);
-    window.__fl = []; i.addEventListener("blur", function () { window.__fl.push("blur@" + (performance.now() | 0) + ":" + (new Error().stack || "").split("\\n").slice(2, 5).join(" | ")); }); i.focus(); window.__fl.push("focus:" + (document.activeElement === i)); setTimeout(function () { window.__fl.push("after1s:" + (document.activeElement === i) + ":" + (document.activeElement && document.activeElement.tagName)); }, 1000); return 1;`).then(function (v) { if (v !== 1) console.log("   typing setup: " + JSON.stringify(v)); });
+  // A real tap on the field: the app (native-bridge.js) blurs a field focused by code, to keep the keyboard down.
+  await ev(`var i = document.createElement("input"); i.id = "__typing"; i.type = "text"; i.style.cssText = "position:fixed;top:12px;left:12px;width:120px;height:30px;z-index:2147483000"; document.body.appendChild(i); return 1;`);
+  await call("Input.dispatchMouseEvent", { type: "mousePressed", x: 60, y: 27, button: "left", clickCount: 1 });
+  await call("Input.dispatchMouseEvent", { type: "mouseReleased", x: 60, y: 27, button: "left", clickCount: 1 });
+  await sleep(300);
   await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
-  const typ = await J(`var a = document.activeElement; return JSON.stringify({ fl: window.__fl, look: (document.getElementById("smdOtaAsk") || {}).className || null, active: a && (a.tagName + "#" + a.id), sit: SMD_OTA._askSituation(false) });`);
+  const typ = await J(`var a = document.activeElement; return JSON.stringify({ look: (document.getElementById("smdOtaAsk") || {}).className || null, active: a && (a.tagName + "#" + a.id), sit: SMD_OTA._askSituation(false) });`);
   ok(typ.look === null, "while he is typing in a field, nothing appears: " + JSON.stringify(typ));
   await ev(`var i = document.getElementById("__typing"); i.blur(); i.remove(); return 1;`); await sleep(2400);
   ok(await look() === "oa-sheet", "once he stops typing, the question shows: " + await look());
