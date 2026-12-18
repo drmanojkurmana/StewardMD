@@ -183,7 +183,7 @@ CREATE TABLE IF NOT EXISTS research_search_runs (
   id TEXT PRIMARY KEY,
   project_id TEXT NOT NULL REFERENCES research_projects(id) ON DELETE CASCADE,
   database TEXT NOT NULL
-    CHECK(database IN ('pubmed','europe_pmc','crossref','semantic_scholar','import')),
+    CHECK(database IN ('pubmed','europe_pmc','crossref','openalex','semantic_scholar','import')),
   query TEXT NOT NULL DEFAULT '',
   filters_json TEXT NOT NULL DEFAULT '{}',
   date_to TEXT,
@@ -396,10 +396,10 @@ SELECT
   (SELECT COUNT(*) FROM research_records r WHERE r.project_id = p.id)
     AS records_identified,
   (SELECT COUNT(*) FROM research_records r WHERE r.project_id = p.id
-     AND r.source IN ('pubmed','europe_pmc','crossref','semantic_scholar'))
+     AND r.source IN ('pubmed','europe_pmc','crossref','openalex','semantic_scholar'))
     AS records_from_databases,
   (SELECT COUNT(*) FROM research_records r WHERE r.project_id = p.id
-     AND r.source NOT IN ('pubmed','europe_pmc','crossref','semantic_scholar'))
+     AND r.source NOT IN ('pubmed','europe_pmc','crossref','openalex','semantic_scholar'))
     AS records_from_other_sources,
   (SELECT COUNT(DISTINCT m.record_id) FROM research_dedup_members m
      JOIN research_dedup_groups g ON g.id = m.group_id
