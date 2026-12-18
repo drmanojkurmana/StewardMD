@@ -808,6 +808,7 @@
       "#smdOtaAsk button+button{border-left:.5px solid rgba(60,60,67,.29);font-weight:600}" +
       "#smdOtaAsk button:active{background:rgba(0,0,0,.06)}" +
       "#smdOtaAsk button[disabled]{color:#8e8e93}" +
+      "#smdOtaAsk button:focus{outline:none}#smdOtaAsk button:focus-visible{background:rgba(0,122,255,.12)}" +
       "body.dark #smdOtaAsk .oa-box,body.v3-dark #smdOtaAsk .oa-box,html.dark #smdOtaAsk .oa-box{background:rgba(44,44,46,.97);color:#fff}" +
       "body.dark #smdOtaAsk p,body.v3-dark #smdOtaAsk p,html.dark #smdOtaAsk p{color:rgba(235,235,245,.6)}" +
       "body.dark #smdOtaAsk .oa-ic,body.v3-dark #smdOtaAsk .oa-ic,html.dark #smdOtaAsk .oa-ic{background:#0a84ff}" +
@@ -857,7 +858,7 @@
         er.textContent = "Couldn't restart into the new version. It will be used the next time you open the app.";
       });
     });
-    requestAnimationFrame(function () { el.classList.add("on"); try { go.focus({ preventScroll: true }); } catch (e) {} });
+    requestAnimationFrame(function () { el.classList.add("on"); });
   }
 
   /* Automatic updates on: download quietly in the background as soon as the app opens (one download; a tap in Settings
