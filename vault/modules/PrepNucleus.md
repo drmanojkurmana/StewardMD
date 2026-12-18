@@ -39,7 +39,10 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
   pattern (`MOCKS`: NEET-PG +4/-1, INI-CET +1/-1/3, NEET-SS +4/-1, USMLE block, FMGE +1/0 in parts of 150) with per-subject analysis.
 - Offline teacher: `prep-teacher.js` ("Why is B wrong? Ask MaiK offline", native with a downloaded pack only;
   answers checked for numbers and drug names against the grounding, else the stored explanation).
-- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]).
+- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]). MaiK closes its sheet
+  first (it sits above PrepNucleus), and "create 10 MCQs" with no topic uses the chat's topic. `findModule` (2026-12-19) reads
+  US and UK spelling alike, knows short forms (`FM_SHORT`), needs the rarest word to match, and opens a whole subject by name.
+  Test: `test/run-maik-mcq-prep-ui.mjs`.
 - Review Desk: "PrepNucleus reports" tab (owners and signers see the tab; the list is owner-only).
 - Build tools (dev only, `tools/` is 404 on the web): `prep-embed.py` (local bge-small classifier, $0),
   `prep-build-bank.mjs` (Layer A from MedMCQA, $0; `--upload`; writes `vault/plans/prep-bank-<date>.md`),
