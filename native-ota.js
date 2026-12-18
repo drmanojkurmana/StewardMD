@@ -830,8 +830,8 @@
   // Which look fits right now, or null to wait.
   function askSituation(force) {
     var f = askForced(); if (f) return f;
+    if (force) return "card";   // he asked for it himself: show it now, wherever he is
     if (askBusy()) return null;
-    if (force) return "card";
     if (askOnHome()) return laterCount() > 0 ? "card" : "sheet";
     return _askBannerShown ? null : "banner";
   }
@@ -899,19 +899,20 @@
     var r = readyGet();
     if (!r || _applying || _askEl) return;
     if (!force) { try { var lt = parseInt(localStorage.getItem(LATERKEY) || "0", 10); if (lt && Date.now() - lt < ASK_AGAIN_MS) return; } catch (e) {} }
+    if (force) { showAsk(r, askSituation(true)); return; }
     var st = null;
     try {
       var gate = function () {   // true = not now: sign-in gate up, he is busy, or another prompt has the turn
         if (typeof window.SMD_PROMPT_OK === "function" && !window.SMD_PROMPT_OK()) return true;
         st = askSituation(force); if (!st) return true;
-        return !!(!force && window.SMD_PROMPT && !window.SMD_PROMPT.try("ota", "notice"));
+        return !!(window.SMD_PROMPT && !window.SMD_PROMPT.try("ota", "notice"));
       };
       if (gate()) {
         if (!_askWait) _askWait = setInterval(function () { if (!readyGet()) { clearInterval(_askWait); _askWait = null; return; } if (gate()) return; try { clearInterval(_askWait); } catch (e2) {} _askWait = null; showAsk(readyGet(), st); }, 1500);
         return;
       }
     } catch (e) {}
-    showAsk(r, st || askSituation(force) || "card");
+    if (st) showAsk(r, st);
   }
   function showAsk(r, st) {
     if (_askEl || _applying) return;

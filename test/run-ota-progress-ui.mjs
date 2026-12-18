@@ -217,7 +217,8 @@ try {
    * for the first ask, the centred card on Home once he has said Later, the top banner inside a screen (it blocks
    * nothing and slides away by itself), and nothing at all while he types, dictates or records. SMD_PROMPT's own
    * turn-taking (calm period, gap after the last prompt) is skipped here so each case shows at once. */
-  await ev(`window.__realPrompt = window.SMD_PROMPT; window.SMD_PROMPT = { try: function () { return true; }, done: function () {} }; return 1;`);
+  // The test tester account is not a Firebase sign-in, so SMD_PROMPT_OK (signed in, no gate up) is stood in for too.
+  await ev(`window.__realPrompt = window.SMD_PROMPT; window.__realOK = window.SMD_PROMPT_OK; window.SMD_PROMPT = { try: function () { return true; }, done: function () {} }; window.SMD_PROMPT_OK = function () { return true; }; return 1;`);
   async function clearAsk() {
     // Close any open question the way a doctor would not see: remove it and reset the module's own record of it.
     await ev(`var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) { o.click(); } return 1;`);
@@ -290,7 +291,7 @@ try {
   await clearAsk();
   ok(await J(`return JSON.stringify(SMD_OTA._askSituation(true));`) === "card", "when he asks for it himself, it is the centred card");
   await clearAsk();
-  await ev(`window.SMD_PROMPT = window.__realPrompt; return 1;`);
+  await ev(`window.SMD_PROMPT = window.__realPrompt; window.SMD_PROMPT_OK = window.__realOK; return 1;`);
 
   await ev(`localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
   await sleep(600);
