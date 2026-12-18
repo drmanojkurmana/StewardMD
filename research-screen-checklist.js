@@ -1138,7 +1138,10 @@
     var pre = container.querySelector("#rmdChecklistCsv");
     if (pre) pre.textContent = st.csv || "";
     bind(container);
-    if (st.filled) mountDocEditor(container);
+    if (st.filled) {
+      mountDocEditor(container);
+      updateApproveDom();
+    }
   }
 
   function isItemControl(el) {
@@ -1307,6 +1310,27 @@
     var btn = root.querySelector("[data-rmd-approve]");
     var reason = root.querySelector("[data-rmd-approve-reason]");
     var rem, msg;
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var chkRem = remainingRequiredCount();
+      if (!st.approved && chkRem > 0) {
+        var needsIec = false;
+        var itemsAll = (st.filled && st.filled.items) || [];
+        for (var ci = 0; ci < itemsAll.length; ci++) {
+          var itC = itemsAll[ci];
+          if ((itC.status === "missing" || itC.status === "partial") && /ethic|iec|irb|consent/i.test(String(itC.title || "") + " " + String(itC.section || ""))) {
+            needsIec = true; break;
+          }
+        }
+        SMD.setStepBannerGateLock("checklist", {
+          blocked: true,
+          text: chkRem + " checklist " + (chkRem === 1 ? "item needs" : "items need") + " completion before submission",
+          ctaLabel: needsIec ? "Fix: Ethics approval" : "Fix: Complete manuscript",
+          targetTab: needsIec ? "iec" : "manuscript"
+        });
+      } else {
+        SMD.setStepBannerGateLock("checklist", { blocked: false });
+      }
+    }
     if (!btn || st.approved || st.approving) return;
     rem = remainingRequiredCount();
     msg = approveReasonText();

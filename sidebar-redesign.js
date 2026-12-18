@@ -1716,8 +1716,26 @@
       var rows = "";
       try { if (window.SMD_moreAct) rows += v2row({ act: "aictl", icon: "lines", color: V2T.ink, title: "AI Control Center" }); } catch (e) {}
       rows += v2row({ act: "hospadmin", icon: "shield", color: V2T.orange, title: "Hospital requests" });
+      rows += v2row({ go: "legalSignoff", icon: "book", color: V2T.red, title: "Legal sign-off sheet", val: "Action needed" });
       try { if (window.SMD_MAIL && SMD_MAIL.enabled && SMD_MAIL.enabled()) rows += v2row({ act: "mail", icon: "mail", color: V2T.blue, title: "Mail" }); } catch (e) {}
       return { title: "Admin tools", html: v2group("", rows, "Only owner accounts see this page. The server checks every admin action again.") };
+    },
+    legalSignoff: function () {
+      if (!isOwner()) return null;
+      var items = [
+        ["L1 Entity & Address", "Drafted: MAIKNOWLEDGE LLP (LLPIN ADA-6560), Visakhapatnam, AP, India", "Confirm full street postal address with counsel."],
+        ["L2 Grievance Officer / DPO", "Drafted: Dr. Manoj Kumar Kurmana (privacy@stewardmd.in)", "Confirm DPDP Act 2023 & IT Rules 2011 contact & SLA."],
+        ["L3 Sub-processors & Transfers", "Drafted: Google Cloud (Mumbai/US/EU), Runware, Groq, Cloudflare; PubMed, Europe PMC, Crossref, ClinicalTrials.gov, OpenAlex", "Verify final processor schedule & DPDP transfer status."],
+        ["L4 Ward Sync Scope", "Drafted: GIMSR / GITAM institutional conduit (Privacy s10, Terms s12)", "Confirm pilot-only vs public end-user scope."],
+        ["L5 Paid Plans & India Disclosures", "Drafted: Terms s15, Apple/Google Play, Razorpay/PhonePe, MaiK Tokens (*Conditions apply)", "Confirm UPI AutoPay, GST & Consumer Protection Rules text."],
+        ["L6 Arbitral Seat & Law", "Drafted: Laws of India; sole arbitrator (Arbitration & Conciliation Act 1996); seat Visakhapatnam; CPA 2019 carve-out (s24-25)", "Confirm court venue & consumer carve-out with counsel."],
+        ["L7 Statutory & Drafting Comments", "Live HTML privacy.html, terms.html, disclaimer.html still retain internal Drafting note comments", "Remove internal Drafting note HTML comments only after counsel sign-off."]
+      ];
+      var html = v2group("Status", '<div class="sv2-note" style="padding:12px 14px;color:var(--sv2-ink)"><strong>Awaiting counsel sign-off</strong> (containsDraftingNotes=true). Existing drafted values from live HTML are shown below; none are invented.</div>') +
+        v2group("Counsel Sign-Off Items (L1-L7)", items.map(function (it) {
+          return '<div class="sv2-row" style="cursor:default;align-items:flex-start"><span class="sv2-text"><span class="sv2-title">' + v2esc(it[0]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px">' + v2esc(it[1]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px;color:var(--sv2-red)">Action: ' + v2esc(it[2]) + '</span></span></div>';
+        }).join(""));
+      return { title: "Legal sign-off sheet", html: html };
     }
   };
 
@@ -1748,7 +1766,10 @@
     if (v2hasVoice()) L.push({ t: "Voice models", k: "dictation scribe whisper speech read aloud", go: "voice", in: "AI" });
     if (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()) L.push({ t: "Invite colleagues", k: "referral", act: "invite", in: "Account" });
     try { if (window.SMD_OTA && SMD_OTA.available()) L.push({ t: "Software update", k: "ota version check automatic updates", go: "update", in: "Settings" }); } catch (e) {}
-    if (isOwner()) L.push({ t: "Admin tools", k: "ai control center hospital requests mail owner", go: "admin", in: "Admin" });
+    if (isOwner()) {
+      L.push({ t: "Admin tools", k: "ai control center hospital requests mail owner", go: "admin", in: "Admin" });
+      L.push({ t: "Legal sign-off sheet", k: "privacy terms drafting note counsel entity grievance officer", go: "legalSignoff", in: "Admin" });
+    }
     return L;
   }
   function v2search(ov, q) {

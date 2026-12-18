@@ -4112,14 +4112,16 @@
     var label = TAB_LABELS[screenName] || (HELP[screenName] && HELP[screenName].name) || screenName;
     if (lockState && lockState.blocked) {
       if (textEl) {
-        var lockedTip = screenName === "masterchart"
+        var lockedTip = lockState.text || (screenName === "masterchart"
           ? "Prepare-only (patient upload locked until ethics approval)"
-          : "Prepare-only (drafting & approval locked until prerequisites)";
+          : "Prepare-only (drafting & approval locked until prerequisites)");
         textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + ': ' + esc(lockedTip);
       }
       if (nextBtn) {
-        var targetScreen = lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec");
-        nextBtn.textContent = lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart";
+        var targetScreen = lockState.targetTab || (lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec"));
+        var ctaLabel = lockState.ctaLabel || (lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart");
+        nextBtn.textContent = ctaLabel;
+        nextBtn.removeAttribute("data-help-sel");
         nextBtn.setAttribute("data-help-fallback", targetScreen);
       }
       banner.setAttribute("data-rmd-step-locked", "1");

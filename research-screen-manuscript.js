@@ -10233,7 +10233,16 @@
 
     container.innerHTML = h.join("\n");
     if (typeof SMD.setStepBannerGateLock === "function") {
-      SMD.setStepBannerGateLock("manuscript", manGateBlock);
+      var bannerLockState = manGateBlock;
+      if (!bannerLockState.blocked && st.consentBlocked) {
+        bannerLockState = {
+          blocked: true,
+          text: "Record publication consent before exporting",
+          ctaLabel: "Fix: Publication consent",
+          targetTab: "pubconsent"
+        };
+      }
+      SMD.setStepBannerGateLock("manuscript", bannerLockState);
     }
     bindEvents(container);
     var poSlot = container.querySelector("#rmdPoSnakeSlot");

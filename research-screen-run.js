@@ -827,6 +827,18 @@
     h.push('</div>'); // .rmd-run-screen
 
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (!verifiedStudies.length) {
+        SMD.setStepBannerGateLock("run", {
+          blocked: true,
+          text: "Extract verified outcome data before running meta-analysis",
+          ctaLabel: "Fix: Go to Studies",
+          targetTab: "studies"
+        });
+      } else {
+        SMD.setStepBannerGateLock("run", { blocked: false });
+      }
+    }
     bindEvents(container, project, verifiedStudies);
     bindSensitivity(container, project, verifiedStudies, activeResult);
   }

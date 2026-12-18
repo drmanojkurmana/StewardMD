@@ -82,3 +82,13 @@ test("v56 clientlog alert webhook dry-run: 2 fatal errors cross threshold, POST 
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test("v59 admin/clientlog alert-dryrun route enforces owner auth and supports configured webhook or honest missing-secret response", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const aiRouteTxt = fs.readFileSync(path.join(process.cwd(), "functions/api/ai/[[path]].js"), "utf8");
+  assert.ok(aiRouteTxt.includes('cb.action === "alert-dryrun"'), "admin/clientlog must support action=alert-dryrun");
+  assert.ok(aiRouteTxt.includes("DRYRUN_MISSING_ALERT_WEBHOOK_URL"), "Must report honest DRYRUN_MISSING_ALERT_WEBHOOK_URL when ALERT_WEBHOOK_URL absent");
+  assert.ok(aiRouteTxt.includes("LIVE_ALERT_WEBHOOK"), "Must support live webhook delivery when ALERT_WEBHOOK_URL is configured");
+  assert.ok(aiRouteTxt.includes('if (!(await aiAdminAuthed(request, env, url))) return json({ error: "forbidden" }, 403);'), "admin/clientlog must remain owner-authenticated (403)");
+});

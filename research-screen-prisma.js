@@ -270,6 +270,19 @@
 
     h.push('</div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var prismaEmpty = !(st.prisma && hasData) && st.loaded && !st.loading && !st.error;
+      if (prismaEmpty) {
+        SMD.setStepBannerGateLock("prisma", {
+          blocked: true,
+          text: "Search and screen studies to build PRISMA counts",
+          ctaLabel: "Fix: Go to Search",
+          targetTab: "search"
+        });
+      } else {
+        SMD.setStepBannerGateLock("prisma", { blocked: false });
+      }
+    }
     bindEvents(container);
   }
 

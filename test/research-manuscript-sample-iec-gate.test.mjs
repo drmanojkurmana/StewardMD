@@ -170,3 +170,30 @@ test("v57 Manuscript blocks sample Master Chart data even when IEC is approved, 
   assert.equal(realBlock.blocked, false);
   assert.doesNotMatch(realContainer.innerHTML, /data-rmd-man-prereq-gate="1"/);
 });
+
+test("v59 Systemic single-truth step banner locks across Thesis, SR, IPD, and Checklist prerequisites", () => {
+  const rootDir = ROOT;
+
+  const checks = [
+    ["research-screen-thesis.js", ['needPagesHtml(container, "thesis-type")', 'needPagesHtml(container, "thesis-journal")', 'needPagesHtml(container, "thesis-draft")', 'needPagesHtml(container, "thesis-tables")', 'needPagesHtml(container, "thesis-refs")', 'ctaLabel: "Fix: Upload thesis"', 'targetTab: "thesis"']],
+    ["research-screen-grade.js", ['SMD.setStepBannerGateLock("grade"', 'ctaLabel: "Fix: Run meta-analysis"', 'targetTab: "run"']],
+    ["research-screen-extract.js", ['SMD.setStepBannerGateLock("extract"', 'ctaLabel: "Fix: Screening"', 'targetTab: "screening"']],
+    ["research-screen-screening.js", ['SMD.setStepBannerGateLock("screening"', 'ctaLabel: st.stage === "title_abstract" ? "Fix: Go to Search" : "Fix: Title & Abstract"']],
+    ["research-screen-prisma.js", ['SMD.setStepBannerGateLock("prisma"', 'ctaLabel: "Fix: Go to Search"', 'targetTab: "search"']],
+    ["research-screen-rob.js", ['SMD.setStepBannerGateLock("rob"', 'ctaLabel: "Fix: Go to Studies"', 'targetTab: "studies"']],
+    ["research-screen-run.js", ['SMD.setStepBannerGateLock("run"', 'ctaLabel: "Fix: Go to Studies"', 'targetTab: "studies"']],
+    ["research-screen-ipd.js", ['SMD.setStepBannerGateLock("ipd"', 'ctaLabel: "Fix: Ethics approval"', 'targetTab: "iec"']],
+    ["research-screen-checklist.js", ['SMD.setStepBannerGateLock("checklist"', 'needsIec ? "Fix: Ethics approval" : "Fix: Complete manuscript"']],
+    ["research-screen-manuscript.js", ['targetTab: "pubconsent"', 'ctaLabel: "Fix: Publication consent"']],
+    ["sidebar-redesign.js", ['go: "legalSignoff"', 'title: "Legal sign-off sheet"', 'containsDraftingNotes=true']]
+  ];
+
+  for (const [relFile, needles] of checks) {
+    const src = fs.readFileSync(path.join(rootDir, relFile), "utf8");
+    // Verify valid ES5/JS syntax via vm.Script
+    new vm.Script(src, { filename: relFile });
+    for (const needle of needles) {
+      assert.ok(src.includes(needle), `${relFile} must include ${needle}`);
+    }
+  }
+});

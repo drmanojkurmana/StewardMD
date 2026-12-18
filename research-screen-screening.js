@@ -509,6 +509,18 @@
 
     h.push('</div></div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (!items.length && st.loaded && !st.loading && !allItems.length) {
+        SMD.setStepBannerGateLock("screening", {
+          blocked: true,
+          text: st.stage === "title_abstract" ? "Run a search or import references before screening" : "Include records at Title & Abstract before full-text screening",
+          ctaLabel: st.stage === "title_abstract" ? "Fix: Go to Search" : "Fix: Title & Abstract",
+          targetTab: st.stage === "title_abstract" ? "search" : "screening"
+        });
+      } else {
+        SMD.setStepBannerGateLock("screening", { blocked: false });
+      }
+    }
     bindEvents(container, project);
   }
 
