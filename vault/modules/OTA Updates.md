@@ -273,3 +273,9 @@ we restart to use new version before restart". His phone sat on "Installing 100%
 - Tests: `test/native-ota-progress.test.mjs` (ready mode, fast path, launch apply, two-try limit), browser check
   `test/run-ota-progress-ui.mjs` (question on phone + iPad, light + dark; Later; Restart now).
 
+
+### Three looks for the question (2026-12-18)
+Owner on the first look (blue download tile, Apple alert): "This looks vibe coded". `askRestart` now has three looks, picked by
+`localStorage smd_ota_ask_style` (`card` default, `sheet`, `banner`): real app icon (`apple-touch-icon.png`), system font, glass
+surface, light and dark, title "StewardMD X is ready". The banner blocks nothing (no dim, `pointer-events:none` outside the box).
+Keep one and drop the others once he picks. Pictures: `test/run-ota-progress-ui.mjs` writes `otp-ask-<style>-<size>-<mode>.jpg`.

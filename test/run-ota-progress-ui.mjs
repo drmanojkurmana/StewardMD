@@ -161,9 +161,13 @@ try {
    * is open and ask can we restart to use new version before restart". The automatic download stores the update and
    * asks; nothing restarts until Restart now. */
   // A fresh start of the page: the card checks above left an apply in flight (the fake set() does not reload).
-  await call("Page.reload", {});
+  // This time start as a returning signed-in tester, so the pictures show the question over the real Home screen.
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test"}))}catch(e){}` });
+  await call("Page.navigate", { url: BASE + "?tour=0" });
   for (let i = 0; i < 90; i++) { await sleep(300); if (await ev(`return typeof window.SMD_OTA`) === "object") break; }
-  await ev(`["introPoster","splash","smdBootSplash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
+  for (let i = 0; i < 50; i++) { if (await ev(`return !!document.querySelector("#homeV2 .hrf-head")`)) break; await sleep(300); }
+  await ev(`["introPoster","splash","smdBootSplash","accountGate","introOverlay","smdOb2Pre"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
+  await sleep(900);
   await ev(`document.getElementById("otpHost") && document.getElementById("otpHost").remove(); window.__calls = []; window.__bundles = [];
     window.Capacitor.Plugins.CapacitorUpdater.list = function () { return Promise.resolve({ bundles: window.__bundles }); };
     window.__auto = SMD_OTA.install({ version: 1031, zipUrl: "https://stewardmd.in/api/ota/file/rdy", zipHash: "rdy", zipSize: 20 * 1048576 }, null, "ready");
@@ -174,25 +178,39 @@ try {
   ok(au.r && au.r.ok && au.r.ready, "the background download finishes as ready: " + JSON.stringify(au.r));
   ok(au.calls.indexOf("set") === -1 && au.calls.indexOf("next") === -1, "nothing restarts or is queued by itself: " + au.calls.join(","));
   ok(au.ready && au.ready.id === "bundle-9" && au.ready.version === 1031, "the waiting update is remembered");
+  /* Owner 2026-12-18 on the first look: "This looks vibe coded". Three looks (localStorage smd_ota_ask_style) for him
+   * to pick from, each checked on phone and iPad, light and dark: text, 44-point buttons, on screen, the real app icon. */
+  const STYLES = ["card", "sheet", "banner"];
   const sizes = [["phone", 390, 844], ["ipad", 820, 1180]];
+  async function askOnce(style, dark) {
+    await ev(`var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) o.click(); return 1;`);
+    await sleep(500);
+    await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); localStorage.setItem("smd_ota_ask_style", "${style}"); localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
+    await sleep(700);
+  }
   for (const [nm, w, h] of sizes) {
     await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
-    for (const dark of [false, true]) {
-      await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) o.click(); return 1;`);
-      await sleep(350);
-      await ev(`localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
-      await sleep(500);
-      const d = await J(`var e = document.getElementById("smdOtaAsk"); if (!e) return JSON.stringify(null); var b = e.querySelector(".oa-box").getBoundingClientRect(); var bs = [].map.call(e.querySelectorAll("button"), function (x) { var r = x.getBoundingClientRect(); return { t: x.textContent, h: Math.round(r.height), w: Math.round(r.width), fs: getComputedStyle(x).fontSize }; });
-        return JSON.stringify({ t: e.textContent, w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top), bh: Math.round(b.height), bs: bs, bg: getComputedStyle(e.querySelector(".oa-box")).backgroundColor, role: e.querySelector('[role="alertdialog"]') ? 1 : 0 });`);
-      const tag = nm + (dark ? " dark" : " light");
-      ok(d && /A new version is ready/.test(d.t) && /Restart StewardMD to use version/.test(d.t) && /next time you open the app/.test(d.t), tag + ": the question shows with its text");
-      ok(d && d.role === 1 && d.bs.length === 2 && d.bs[0].t === "Later" && d.bs[1].t === "Restart now", tag + ": Later and Restart now buttons");
-      ok(d && d.bs.every(function (b) { return b.h >= 44 && b.w >= 100 && b.fs === "17px"; }), tag + ": buttons are at least 44 points tall, text 17: " + JSON.stringify(d && d.bs));
-      ok(d && Math.abs((d.x + d.w / 2) - w / 2) <= 1 && d.y > 0 && d.y + d.bh < h, tag + ": the box is centred and on screen");
-      ok(d && (dark ? /^rgba?\(44, 44, 46/.test(d.bg) : /^rgba?\(242, 242, 247/.test(d.bg)), tag + ": the right background for the mode: " + (d && d.bg));
-      if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 75 }); (await import("node:fs")).writeFileSync(shot + "/otp-ask-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); }
+    for (const style of STYLES) for (const dark of [false, true]) {
+      await askOnce(style, dark);
+      const d = await J(`var e = document.getElementById("smdOtaAsk"); if (!e) return JSON.stringify(null); var bx = e.querySelector(".oa-box"), b = bx.getBoundingClientRect(); var bs = [].map.call(e.querySelectorAll("button"), function (x) { var r = x.getBoundingClientRect(); return { t: x.textContent, a: x.getAttribute("aria-label") || "", h: Math.round(r.height), w: Math.round(r.width) }; });
+        var ic = e.querySelector(".oa-ic"), icr = ic.getBoundingClientRect();
+        return JSON.stringify({ cls: e.className, t: e.textContent, w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top), bh: Math.round(b.height), bs: bs, fg: getComputedStyle(e.querySelector("h2")).color, ic: getComputedStyle(ic).backgroundImage, icw: Math.round(icr.width), role: e.querySelector('[role="alertdialog"]') ? 1 : 0, dim: getComputedStyle(e).backgroundColor, pe: getComputedStyle(e).pointerEvents });`);
+      const tag = style + " " + nm + (dark ? " dark" : " light");
+      ok(d && d.cls.indexOf("oa-" + style) >= 0, tag + ": the chosen look is used");
+      ok(d && /StewardMD \d+\.\d+ is ready/.test(d.t), tag + ": the title names the version: " + (d && d.t));
+      ok(d && d.role === 1 && d.bs.length === 2 && (d.bs[0].t === "Later" || d.bs[0].a === "Later") && /^Restart/.test(d.bs[1].t), tag + ": Later and Restart buttons: " + JSON.stringify(d && d.bs));
+      ok(d && d.bs.every(function (b) { return b.h >= 44 && b.w >= 44; }), tag + ": every button is at least 44 points: " + JSON.stringify(d && d.bs));
+      ok(d && d.x >= 0 && d.x + d.w <= w && d.y >= 0 && d.y + d.bh <= h && Math.abs((d.x + d.w / 2) - w / 2) <= 1, tag + ": on screen and centred across");
+      ok(d && /apple-touch-icon\.png/.test(d.ic) && d.icw >= 44, tag + ": the real StewardMD icon");
+      ok(d && (dark ? /^rgb\(255, 255, 255/.test(d.fg) : /^rgb\(0, 0, 0/.test(d.fg)), tag + ": title colour fits the mode: " + (d && d.fg));
+      if (style === "banner") ok(d && d.pe === "none" && /rgba\(0, 0, 0, 0\)|transparent/.test(d.dim), tag + ": the banner leaves the screen usable (no dimming)");
+      if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-ask-" + style + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); }
     }
   }
+  await ev(`var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) o.click(); localStorage.removeItem("smd_ota_ask_style"); return 1;`);
+  await sleep(500);
+  await ev(`localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
+  await sleep(600);
   await ev(`document.body.classList.remove("dark"); document.documentElement.classList.remove("dark"); return 1;`);
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   // Later: closes, nothing restarts, the update waits for the next start, and the question does not come back today.

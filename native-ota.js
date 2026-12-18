@@ -785,38 +785,74 @@
     }, function (e) { _applying = false; return { ok: false, error: otaCode(e, "apply-failed") }; });
   }
 
-  /* "A new version is ready. Restart now / Later". An Apple-style alert, asked only when Home is calm (SMD_PROMPT, the same
-   * turn-taking as the banner and the notification ask), never over a screen the doctor is working in. Later: the update
-   * is used the next time the app starts, and the question comes back at most once a day while it waits. */
-  var _askEl = null, _askWait = null, ASK_AGAIN_MS = 24 * 60 * 60 * 1000;
+  /* "StewardMD 94.9 is ready. Restart now / Later". Asked only when Home is calm (SMD_PROMPT, the same turn-taking as the
+   * banner and the notification ask), never over a screen the doctor is working in. Later: the update is used the next
+   * time the app starts, and the question comes back at most once a day while it waits.
+   * Three looks while the owner picks one (localStorage smd_ota_ask_style): "card" (centred glass card), "sheet" (floating
+   * sheet at the bottom), "banner" (slim glass banner at the top that blocks nothing). All carry the real app icon, the
+   * system font and matching light and dark. */
+  var _askEl = null, _askWait = null, ASK_AGAIN_MS = 24 * 60 * 60 * 1000, ASK_STYLES = { card: 1, sheet: 1, banner: 1 }, ASK_DEFAULT = "card";
+  function askStyle() {
+    try { var v = localStorage.getItem("smd_ota_ask_style"); if (v && ASK_STYLES[v]) return v; } catch (e) {}
+    return ASK_DEFAULT;
+  }
   function askCss() {
     if (document.getElementById("smdOtaAskCss")) return;
+    var D = function (sel) { return "body.dark " + sel + ",body.v3-dark " + sel + ",html.dark " + sel; };
     var s = document.createElement("style"); s.id = "smdOtaAskCss";
     s.textContent =
-      "#smdOtaAsk{position:fixed;inset:0;z-index:100070;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.32);opacity:0;transition:opacity .2s ease;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif}" +
+      /* shared: system font, glass surface, real icon, pill buttons */
+      "#smdOtaAsk{position:fixed;inset:0;z-index:100070;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#000;opacity:0;transition:opacity .28s ease}" +
       "#smdOtaAsk.on{opacity:1}" +
-      "#smdOtaAsk .oa-box{width:min(300px,100%);border-radius:16px;overflow:hidden;background:rgba(242,242,247,.97);color:#000;text-align:center;box-shadow:0 20px 50px -12px rgba(0,0,0,.35);transform:scale(1.06);transition:transform .25s cubic-bezier(.32,.72,0,1)}" +
-      "#smdOtaAsk.on .oa-box{transform:scale(1)}" +
-      "#smdOtaAsk .oa-tx{padding:20px 18px 18px}" +
-      "#smdOtaAsk .oa-ic{width:44px;height:44px;margin:0 auto 10px;border-radius:11px;display:grid;place-items:center;background:#007aff;color:#fff}" +
-      "#smdOtaAsk .oa-ic svg{width:24px;height:24px}" +
-      "#smdOtaAsk h2{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em}" +
-      "#smdOtaAsk p{margin:0;font-size:13px;line-height:1.4;color:#3c3c43}" +
-      "#smdOtaAsk .oa-err{margin-top:8px;color:#d70015}" +
-      "#smdOtaAsk .oa-bt{display:flex;border-top:.5px solid rgba(60,60,67,.29)}" +
-      "#smdOtaAsk button{flex:1 1 50%;min-height:48px;border:0;background:none;font-family:inherit;font-size:17px;line-height:1.2;font-weight:400;color:#007aff;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
-      "#smdOtaAsk button+button{border-left:.5px solid rgba(60,60,67,.29);font-weight:600}" +
-      "#smdOtaAsk button:active{background:rgba(0,0,0,.06)}" +
-      "#smdOtaAsk button[disabled]{color:#8e8e93}" +
-      "#smdOtaAsk button:focus{outline:none}#smdOtaAsk button:focus-visible{background:rgba(0,122,255,.12)}" +
-      "body.dark #smdOtaAsk .oa-box,body.v3-dark #smdOtaAsk .oa-box,html.dark #smdOtaAsk .oa-box{background:rgba(44,44,46,.97);color:#fff}" +
-      "body.dark #smdOtaAsk p,body.v3-dark #smdOtaAsk p,html.dark #smdOtaAsk p{color:rgba(235,235,245,.6)}" +
-      "body.dark #smdOtaAsk .oa-ic,body.v3-dark #smdOtaAsk .oa-ic,html.dark #smdOtaAsk .oa-ic{background:#0a84ff}" +
-      "body.dark #smdOtaAsk .oa-err,body.v3-dark #smdOtaAsk .oa-err,html.dark #smdOtaAsk .oa-err{color:#ff6961}" +
-      "body.dark #smdOtaAsk .oa-bt,body.v3-dark #smdOtaAsk .oa-bt,html.dark #smdOtaAsk .oa-bt,body.dark #smdOtaAsk button+button,body.v3-dark #smdOtaAsk button+button,html.dark #smdOtaAsk button+button{border-color:rgba(84,84,88,.65)}" +
-      "body.dark #smdOtaAsk button,body.v3-dark #smdOtaAsk button,html.dark #smdOtaAsk button{color:#0a84ff}" +
-      "body.dark #smdOtaAsk button:active,body.v3-dark #smdOtaAsk button:active,html.dark #smdOtaAsk button:active{background:rgba(255,255,255,.08)}" +
-      "@media(prefers-reduced-motion:reduce){#smdOtaAsk,#smdOtaAsk .oa-box{transition:none}}";
+      "#smdOtaAsk .oa-box{position:relative;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 24px 60px -18px rgba(0,0,0,.32);transition:transform .42s cubic-bezier(.32,.72,0,1)}" +
+      "#smdOtaAsk .oa-ic{display:block;flex:none;width:60px;height:60px;border-radius:13.5px;background:#fff center/cover no-repeat url(apple-touch-icon.png);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 4px 12px -4px rgba(0,0,0,.22)}" +
+      "#smdOtaAsk h2{margin:0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.02em}" +
+      "#smdOtaAsk p{margin:4px 0 0;font-size:15px;line-height:1.35;letter-spacing:-.01em;color:rgba(60,60,67,.62)}" +
+      "#smdOtaAsk .oa-err{color:#d70015}" +
+      "#smdOtaAsk button{border:0;margin:0;font-family:inherit;font-size:17px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,opacity .15s ease}" +
+      "#smdOtaAsk button:active{transform:scale(.97);opacity:.85}" +
+      "#smdOtaAsk button[disabled]{opacity:.55}" +
+      "#smdOtaAsk button:focus{outline:none}#smdOtaAsk button:focus-visible{box-shadow:0 0 0 3px rgba(0,122,255,.35)}" +
+      "#smdOtaAsk .oa-go{min-height:50px;border-radius:999px;padding:0 22px;background:#007aff;color:#fff;font-weight:600}" +
+      "#smdOtaAsk .oa-later{min-height:50px;border-radius:999px;padding:0 22px;background:rgba(120,120,128,.14);color:#000;font-weight:500}" +
+      D("#smdOtaAsk") + "{color:#fff}" +
+      D("#smdOtaAsk .oa-box") + "{background:rgba(36,36,38,.86);box-shadow:0 0 0 .5px rgba(255,255,255,.1),0 24px 60px -18px rgba(0,0,0,.6)}" +
+      D("#smdOtaAsk p") + "{color:rgba(235,235,245,.6)}" +
+      D("#smdOtaAsk .oa-err") + "{color:#ff6961}" +
+      D("#smdOtaAsk .oa-go") + "{background:#0a84ff}" +
+      D("#smdOtaAsk .oa-later") + "{background:rgba(120,120,128,.28);color:#fff}" +
+      /* card: centred, icon on top, stacked buttons */
+      "#smdOtaAsk.oa-card{display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.24)}" +
+      "#smdOtaAsk.oa-card .oa-box{width:min(320px,100%);border-radius:30px;padding:28px 20px 20px;text-align:center;transform:scale(.94)}" +
+      "#smdOtaAsk.oa-card.on .oa-box{transform:none}" +
+      "#smdOtaAsk.oa-card .oa-ic{width:64px;height:64px;border-radius:14.5px;margin:0 auto 16px}" +
+      "#smdOtaAsk.oa-card p{margin:6px 8px 0}" +
+      "#smdOtaAsk.oa-card .oa-bt{display:flex;flex-direction:column-reverse;gap:8px;margin-top:22px}" +
+      "#smdOtaAsk.oa-card .oa-later{background:none;color:#007aff;font-weight:400}" +
+      D("#smdOtaAsk.oa-card .oa-later") + "{background:none;color:#0a84ff}" +
+      /* sheet: floats at the bottom, icon beside the text, buttons side by side */
+      "#smdOtaAsk.oa-sheet{display:flex;align-items:flex-end;justify-content:center;padding:0 10px max(10px,env(safe-area-inset-bottom));background:rgba(0,0,0,.18)}" +
+      "#smdOtaAsk.oa-sheet .oa-box{width:min(440px,100%);border-radius:34px;padding:22px 20px 20px;transform:translateY(calc(100% + 24px))}" +
+      "#smdOtaAsk.oa-sheet.on .oa-box{transform:none}" +
+      "#smdOtaAsk.oa-sheet .oa-tx{display:flex;align-items:center;gap:14px}" +
+      "#smdOtaAsk.oa-sheet .oa-tw{min-width:0}" +
+      "#smdOtaAsk.oa-sheet .oa-bt{display:flex;gap:10px;margin-top:20px}" +
+      "#smdOtaAsk.oa-sheet .oa-bt button{flex:1 1 0}" +
+      "@media(min-width:700px){#smdOtaAsk.oa-sheet{padding-bottom:max(24px,env(safe-area-inset-bottom))}}" +
+      /* banner: slim glass banner at the top; no dimming, the screen behind stays usable */
+      "#smdOtaAsk.oa-banner{inset:0 0 auto 0;display:flex;justify-content:center;padding:max(8px,calc(env(safe-area-inset-top) + 4px)) 8px 0;pointer-events:none}" +
+      "#smdOtaAsk.oa-banner .oa-box{pointer-events:auto;width:min(440px,100%);border-radius:26px;padding:12px 8px 12px 12px;display:flex;align-items:center;gap:12px;transform:translateY(-130%)}" +
+      "#smdOtaAsk.oa-banner.on .oa-box{transform:none}" +
+      "#smdOtaAsk.oa-banner .oa-ic{width:44px;height:44px;border-radius:10px}" +
+      "#smdOtaAsk.oa-banner .oa-tx{flex:1 1 auto;min-width:0}" +
+      "#smdOtaAsk.oa-banner h2{font-size:15px;line-height:1.25;letter-spacing:-.01em}" +
+      "#smdOtaAsk.oa-banner p{margin-top:1px;font-size:13px}" +
+      "#smdOtaAsk.oa-banner .oa-bt{display:flex;align-items:center;gap:2px;flex:none}" +
+      "#smdOtaAsk.oa-banner .oa-go{min-height:44px;padding:0 16px;font-size:15px}" +
+      "#smdOtaAsk.oa-banner .oa-later{order:2;width:44px;min-height:44px;padding:0;background:none;display:grid;place-items:center;color:rgba(60,60,67,.6)}" +
+      "#smdOtaAsk.oa-banner .oa-later svg{width:14px;height:14px}" +
+      D("#smdOtaAsk.oa-banner .oa-later") + "{background:none;color:rgba(235,235,245,.6)}" +
+      "@media(prefers-reduced-motion:reduce){#smdOtaAsk,#smdOtaAsk .oa-box{transition:none!important}}";
     document.head.appendChild(s);
   }
   function askRestart(force) {
@@ -834,18 +870,26 @@
       }
     } catch (e) {}
     askCss();
-    var el = document.createElement("div"); el.id = "smdOtaAsk";
-    el.innerHTML = '<div class="oa-box" role="alertdialog" aria-modal="true" aria-labelledby="smdOtaAskT" aria-describedby="smdOtaAskD"><div class="oa-tx">' +
-      '<div class="oa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></div>' +
-      '<h2 id="smdOtaAskT">A new version is ready</h2>' +
-      '<p id="smdOtaAskD">Restart StewardMD to use version ' + versionLabel(r.version) + '. It takes a few seconds. If you choose Later, it will be used the next time you open the app.</p>' +
-      '<p class="oa-err" role="alert" hidden></p></div>' +
-      '<div class="oa-bt"><button type="button" class="oa-later">Later</button><button type="button" class="oa-go">Restart now</button></div></div>';
+    var st = askStyle(), ver = versionLabel(r.version), banner = st === "banner";
+    var el = document.createElement("div"); el.id = "smdOtaAsk"; el.className = "oa-" + st;
+    var line = banner ? "Restart to start using it." : "Restart now to use it, or it opens the next time you start the app.";
+    var goLbl = banner ? "Restart" : "Restart now";
+    el.innerHTML = '<div class="oa-box" role="alertdialog"' + (banner ? "" : ' aria-modal="true"') + ' aria-labelledby="smdOtaAskT" aria-describedby="smdOtaAskD">' +
+      '<span class="oa-ic" aria-hidden="true"></span>' +
+      '<div class="oa-tx"><h2 id="smdOtaAskT">StewardMD ' + ver + ' is ready</h2>' +
+      '<p id="smdOtaAskD">' + line + '</p><p class="oa-err" role="alert" hidden></p></div>' +
+      '<div class="oa-bt"><button type="button" class="oa-later"' + (banner ? ' aria-label="Later"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg>' : '>Later') + '</button>' +
+      '<button type="button" class="oa-go">' + goLbl + '</button></div></div>';
+    if (!banner) {   // card and sheet: the icon sits with the text block
+      var box = el.querySelector(".oa-box"), ic = el.querySelector(".oa-ic"), tx = el.querySelector(".oa-tx");
+      if (st === "sheet") { tx.insertBefore(ic, tx.firstChild); var wrap = document.createElement("div"); wrap.className = "oa-tw"; while (tx.childNodes.length > 1) wrap.appendChild(tx.childNodes[1]); tx.appendChild(wrap); }
+      else { box.insertBefore(ic, box.firstChild); }
+    }
     document.body.appendChild(el); _askEl = el;
     var go = el.querySelector(".oa-go"), later = el.querySelector(".oa-later");
     function close() {
       el.classList.remove("on");
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 420);
       _askEl = null; try { if (window.SMD_PROMPT) window.SMD_PROMPT.done("ota"); } catch (e) {}
     }
     later.addEventListener("click", function () { try { localStorage.setItem(LATERKEY, String(Date.now())); } catch (e) {} close(); });
@@ -853,12 +897,12 @@
       go.disabled = true; later.disabled = true; go.textContent = "Restarting\u2026";
       applyNow(r).then(function (res) {
         if (res.ok) return;   // set() is reloading the app into the new version
-        go.disabled = false; later.disabled = false; go.textContent = "Restart now";
+        go.disabled = false; later.disabled = false; go.textContent = goLbl;
         var er = el.querySelector(".oa-err"); er.hidden = false;
-        er.textContent = "Couldn't restart into the new version. It will be used the next time you open the app.";
+        er.textContent = "Couldn't restart now. The new version opens the next time you start the app.";
       });
     });
-    requestAnimationFrame(function () { el.classList.add("on"); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("on"); }); });
   }
 
   /* Automatic updates on: download quietly in the background as soon as the app opens (one download; a tap in Settings
