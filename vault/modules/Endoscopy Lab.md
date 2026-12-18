@@ -197,7 +197,7 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
 - **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
-- **EndoVision dark mode and organ cut-outs (`edl62-and2-ev1`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+- **EndoVision dark mode and organ cut-outs (`edl63-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
   was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
   Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
   `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
