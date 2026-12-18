@@ -326,7 +326,7 @@
       retro: false, pressure: 0, position: "left", washing: 0, suctioning: 0,
       reached: false, reachedT: null, withdrawEndT: null, ended: false,
       captures: [], marks: [], misses: 0, bbpsAnswer: null,
-      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0,
+      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0, fossa: {},
       // The lens: fogged on entry, wet after a wash (a film and a drop that slides off), smeared by the wall.
       lens: { fog: 1, wet: 0, smear: 0, smearSeed: 0, drop: null, washing: false },
       // The hand on the scope: the view's offset from the set tip (lag behind the wheels, drift, tremor) and roll.
@@ -538,6 +538,8 @@
       }
       st.s = Math.max(0.5, st.s - pull);
     }
+    // The pyriform fossae, either side of the larynx: seen when the view swings to that side near the start.
+    if (seg.id === "pharynx" && st.s < 10) { var fo = lumenOffset(st, 1.5); if (fo.y > 0.3 && Math.abs(fo.x) > 0.6) st.fossa[fo.x > 0 ? "left" : "right"] = 1; }
     if (seg.sphincter && push > 0 && mis <= seg.sphincter) st.swallowT += dt;
     st.contact = lerp(st.contact, contact, clamp(dt * 8, 0, 1));
     if (st.contact > 0.5) st.wallTime += dt;
@@ -715,6 +717,10 @@
     if (st.loop > 10) return "A loop is forming. Pull back, twist clockwise, or ask for abdominal pressure.";
     if (st.air < 0.3) return "The lumen has collapsed. Add some air.";
     if (st.contact > 0.5) return "Red-out: the tip is against the wall. Pull back a little and find the lumen.";
+    if (seg.id === "pharynx" && st.s < 9 && !st.reached && !(st.fossa.left && st.fossa.right)) {
+      if (st.fossa.left || st.fossa.right) return (st.fossa.left ? "Left" : "Right") + " side seen. Now steer " + (st.fossa.left ? "right" : "left") + " to see the other pyriform fossa.";
+      return "Look first: steer left, then right, to see the pyriform fossa on each side of the larynx.";
+    }
     if (m > 0.3) {
       var dir = (o.y < -0.15 ? "up" : (o.y > 0.15 ? "down" : "")) + ((o.x < -0.15 || o.x > 0.15) && (o.y < -0.15 || o.y > 0.15) ? " and " : "") + (o.x < -0.15 ? "left" : (o.x > 0.15 ? "right" : ""));
       if (seg.id === "pharynx") return "Go for the oesophageal opening, not the glottis. Steer " + dir + ".";
