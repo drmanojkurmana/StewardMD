@@ -56,3 +56,23 @@ test("onboarding wiring: loaded before onboard-v2, step 9 first, the old first s
   const an = readFileSync(join(ROOT, "functions/_analytics.js"), "utf8");
   for (const e of ["ob2_welcome_view", "ob2_welcome_next", "ob2_welcome_skip"]) assert.ok(an.includes('"' + e + '"'), e + " is allow-listed");
 });
+
+test("polish pass (owner 2026-12-18): turning capsule, tap to spin, motes, legible ring, still under reduced motion", () => {
+  const src = readFileSync(join(ROOT, "welcome-hero.js"), "utf8");
+  // the subtitle no longer repeats the ring's tagline
+  assert.ok(!W.COPY.sub.toLowerCase().includes("clinical decision support"), "subtitle repeats the ring");
+  // the mark rolls round the cap, clipped to it, and hides on the far half of each turn
+  assert.ok(/class="wh-roll"/.test(src) && src.includes("@keyframes whRoll") && /50%,100%\{transform:translateX\(50px\) scaleX\(\.06\);opacity:0\}/.test(src));
+  assert.ok(src.includes('kc)"><g class="wh-roll">'), "mark clipped to the cap");
+  // the ring uses the display font's real top weight (800), not a faux bold
+  assert.ok(src.includes("font:800 var(--wh-fs)") && !src.includes("font:900 var(--wh-fs)"));
+  // tap to spin, and every animation pauses while the app is in the background
+  assert.ok(src.includes('sw.addEventListener("click", twirl)') && src.includes("@keyframes whTwirl"));
+  assert.ok(src.includes('D.addEventListener("visibilitychange", onVis)') && src.includes('D.removeEventListener("visibilitychange", onVis)'));
+  // reduced motion: roll, drop and motes are still, both via the class and the media query
+  for (const sel of [".wh-rm .wh-roll", ".wh-rm .wh-drop", ".wh-rm .wh-motes{display:none}", "@media (prefers-reduced-motion:reduce){"]) assert.ok(src.includes(sel), sel);
+  assert.ok(/@media \(prefers-reduced-motion:reduce\)\{[^"]*\.wh-roll[^"]*\.wh-motes\{display:none\}/.test(src), "media query covers roll and motes");
+  // the new build reaches phones: version token bumped
+  const html = readFileSync(join(ROOT, "index.html"), "utf8");
+  assert.ok(html.includes("/welcome-hero.js?v=wh2"), "cache-bust token");
+});

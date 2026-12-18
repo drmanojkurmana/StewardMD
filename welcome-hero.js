@@ -16,7 +16,12 @@
 
    Flag: localStorage smd_welcome_hero = "0" (or ?wh=0) turns it off and the onboarding starts at "Who are you?"
    exactly as before. Default ON. mount() also runs inside a plain element (design/welcome-showcase).
-   Pure helpers load under node (test/welcome-hero.test.mjs). No em-dash in any string. */
+   Pure helpers load under node (test/welcome-hero.test.mjs). No em-dash in any string.
+
+   Owner, 2026-12-18 ("I think it can better", "Make it 10"): polish pass. The capsule now turns on its long axis
+   (the mark rolls round the cap under a fixed highlight and hides on the far side), drops in on entry, and spins
+   when tapped; soft light motes drift behind it; the ring uses the font's real weight with a firmer shadow so it
+   reads over the aqua band; the subtitle no longer repeats the ring; animations pause while the app is hidden. */
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
@@ -27,7 +32,7 @@
   var COPY = {
     title1: "Welcome to",
     title2: "StewardMD!",
-    sub: "Clinical decision support for doctors and medical students.",
+    sub: "Built for doctors and medical students.",
     skip: "Skip",
     skipLabel: "Skip, go to sign in",
     nextLabel: "Next"
@@ -85,19 +90,38 @@
       ".wh-sw{position:relative;width:var(--wh-s);height:var(--wh-s)}" +
       ".wh-scene{position:absolute;inset:0;perspective:calc(var(--wh-s) * 2.4);perspective-origin:50% 44%}" +
       ".wh-stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-12deg) rotateZ(-6deg)}" +
-      ".wh-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:whSpin 26s linear infinite}" +
+      ".wh-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;animation:whSpin 26s linear infinite}" +
       "@keyframes whSpin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}" +
       ".wh-ch{position:absolute;left:0;top:0;transform-style:preserve-3d}" +
-      ".wh-ch i{position:absolute;display:block;text-align:center;font:900 var(--wh-fs)/1 var(--wh-dsp);font-style:normal;color:#fff;letter-spacing:0;" +
-      "-webkit-backface-visibility:hidden;backface-visibility:hidden;text-shadow:0 2px 10px rgba(6,50,45,.22)}" +
-      ".wh-ch i.b{opacity:.5;transform:rotateY(180deg) scaleX(-1)}" +
+      ".wh-ch i{position:absolute;display:block;text-align:center;font:800 var(--wh-fs)/1 var(--wh-dsp);font-style:normal;color:#fff;letter-spacing:0;" +
+      "-webkit-backface-visibility:hidden;backface-visibility:hidden;text-shadow:0 1px 2px rgba(4,40,36,.34),0 3px 14px rgba(4,40,36,.3)}" +
+      ".wh-ch i.b{opacity:.36;text-shadow:none;transform:rotateY(180deg) scaleX(-1)}" +
       // the hero plane sits at z=0 inside the same 3D context, so front letters pass over it and back ones under
       ".wh-hero{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotateZ(6deg) rotateX(12deg)}" +
       ".wh-par{position:absolute;left:0;top:0;width:0;height:0}" +
       ".wh-float{position:absolute;width:calc(var(--wh-s) * .34);height:calc(var(--wh-s) * .78);left:calc(var(--wh-s) * -.17);top:calc(var(--wh-s) * -.42);" +
-      "transform:rotate(-32deg);animation:whFloat 6.4s ease-in-out infinite alternate}" +
+      "transform:rotate(-32deg);will-change:transform;animation:whFloat 6.4s ease-in-out infinite alternate}" +
       "@keyframes whFloat{0%{transform:translateY(calc(var(--wh-s) * .018)) rotate(-33deg)}50%{transform:translateY(calc(var(--wh-s) * -.022)) rotate(-28deg)}100%{transform:translateY(calc(var(--wh-s) * .006)) rotate(-35deg)}}" +
       ".wh-float svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(4,46,41,.32))}" +
+      // the capsule turning on its long axis: the mark rolls round the cap (x = sin, width = cos) and is hidden on
+      // the far half of each turn, while the highlights stay put, as they would on a real turning capsule
+      ".wh-roll{transform-box:fill-box;transform-origin:50% 50%;animation:whRoll 7s linear infinite}" +
+      "@keyframes whRoll{0%{transform:translateX(-50px) scaleX(.06);opacity:0}8.33%{transform:translateX(-43.3px) scaleX(.5);opacity:.55}" +
+      "16.67%{transform:translateX(-25px) scaleX(.87);opacity:.85}25%{transform:translateX(0) scaleX(1);opacity:.92}33.33%{transform:translateX(25px) scaleX(.87);opacity:.85}" +
+      "41.67%{transform:translateX(43.3px) scaleX(.5);opacity:.55}50%,100%{transform:translateX(50px) scaleX(.06);opacity:0}}" +
+      // drop-in on entry, and a full turn when tapped
+      ".wh-drop{position:absolute;inset:0}" +
+      ".wh-in .wh-drop{animation:whDrop 1.25s .12s var(--wh-ease) both}" +
+      "@keyframes whDrop{from{opacity:0;transform:translateY(calc(var(--wh-s) * -.16)) scale(.86)}60%{opacity:1}to{opacity:1;transform:none}}" +
+      ".wh-drop.wh-twirl{animation:whTwirl .95s var(--wh-ease) both}" +
+      "@keyframes whTwirl{0%{transform:rotateY(0) scale(1)}35%{transform:rotateY(150deg) scale(1.06)}100%{transform:rotateY(360deg) scale(1)}}" +
+      ".wh-sw{cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+      // soft light motes drifting up behind the hero, for depth
+      ".wh-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}" +
+      ".wh-motes i{position:absolute;display:block;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));" +
+      "opacity:0;animation:whMote linear infinite}" +
+      "@keyframes whMote{0%{opacity:0;transform:translateY(0) scale(.8)}20%{opacity:.7}80%{opacity:.5}100%{opacity:0;transform:translateY(-140px) scale(1.1)}}" +
+      ".wh-paused,.wh-paused *{animation-play-state:paused!important}" +
       ".wh-shadow{position:absolute;left:50%;bottom:3%;width:46%;height:7%;margin-left:-23%;border-radius:50%;pointer-events:none;" +
       "background:radial-gradient(closest-side,rgba(12,58,52,.42),rgba(12,58,52,0));animation:whShadow 6.4s ease-in-out infinite alternate}" +
       "@keyframes whShadow{0%{transform:scale(1);opacity:.95}50%{transform:scale(.8);opacity:.62}100%{transform:scale(.94);opacity:.88}}" +
@@ -125,10 +149,10 @@
       ".wh-out .wh-foot{transition:opacity .3s ease;opacity:0}" +
       // reduced motion: a still composition
       ".wh-rm .wh-ring{animation:none;transform:rotateY(-14deg)}" +
-      ".wh-rm .wh-float,.wh-rm .wh-shadow{animation:none}" +
+      ".wh-rm .wh-float,.wh-rm .wh-shadow,.wh-rm .wh-roll,.wh-rm .wh-drop{animation:none!important}.wh-rm .wh-roll{opacity:.9}.wh-rm .wh-motes{display:none}" +
       ".wh-rm.wh-in .wh-head,.wh-rm.wh-in .wh-sub,.wh-rm.wh-in .wh-sw,.wh-rm.wh-in .wh-foot,.wh-rm.wh-in .wh-skip{animation:none}" +
       ".wh-rm.wh-out *{transition:none!important}" +
-      "@media (prefers-reduced-motion:reduce){.wh-ring{animation:none;transform:rotateY(-14deg)}.wh-float,.wh-shadow{animation:none}}" +
+      "@media (prefers-reduced-motion:reduce){.wh-ring{animation:none;transform:rotateY(-14deg)}.wh-float,.wh-shadow,.wh-roll,.wh-drop{animation:none!important}.wh-roll{opacity:.9}.wh-motes{display:none}}" +
       // the onboarding's own "Sign in" pill would sit where Skip is; Skip does the same job on this screen
       "html.smd-wh-on #smdOb2Pre{display:none}";
     (D.head || D.documentElement).appendChild(st);
@@ -154,6 +178,7 @@
         '<filter id="' + u + 'b" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
         '<filter id="' + u + 'b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>' +
         '<clipPath id="' + u + 'k"><path d="M36 170H164V336A64 64 0 0 1 36 336Z"/><path d="M30 90A70 70 0 0 1 170 90V250H30Z"/></clipPath>' +
+        '<clipPath id="' + u + 'kc"><path d="M31 90A69 69 0 0 1 169 90V240H31Z"/></clipPath>' +
       '</defs>' +
       // body (pearl), then the cap (teal) over it, as a real capsule's cap sleeves its body
       '<path d="M36 170H164V336A64 64 0 0 1 36 336Z" fill="' + g("p") + '"/>' +
@@ -161,7 +186,7 @@
       '<rect x="36" y="250" width="128" height="30" fill="' + g("o") + '"/>' +
       '<path d="M30 90A70 70 0 0 1 170 90V250H30Z" fill="' + g("c") + '"/>' +
       '<rect x="30" y="241" width="140" height="9" fill="' + g("g") + '"/>' +
-      '<image href="' + (markSrc || "/mark-white.png") + '" x="72" y="120" width="56" height="56" opacity=".9"/>' +
+      '<g clip-path="url(#' + u + 'kc)"><g class="wh-roll"><image href="' + (markSrc || "/mark-white.png") + '" x="72" y="120" width="56" height="56"/></g></g>' +
       '<g clip-path="url(#' + u + 'k)">' +
         '<rect x="56" y="40" width="15" height="350" rx="7.5" fill="#fff" opacity=".62" filter="url(#' + u + 'b)"/>' +
         '<ellipse cx="80" cy="58" rx="24" ry="13" fill="#fff" opacity=".7" filter="url(#' + u + 'b)"/>' +
@@ -169,6 +194,17 @@
         '<ellipse cx="100" cy="404" rx="52" ry="12" fill="#0b2f2b" opacity=".18" filter="url(#' + u + 'b2)"/>' +
       '</g>' +
     '</svg>';
+  }
+
+  // fixed positions (left %, top %, size px, seconds, delay s), so the scene is the same on every open
+  var MOTES = [[14, 62, 26, 9, 0], [78, 70, 18, 11, 2.5], [30, 82, 14, 8, 4], [64, 48, 34, 13, 1], [88, 36, 12, 10, 6], [8, 30, 16, 12, 3.5], [50, 88, 22, 10, 7]];
+  function motes() {
+    var h = "";
+    for (var i = 0; i < MOTES.length; i++) {
+      var m = MOTES[i];
+      h += '<i style="left:' + m[0] + '%;top:' + m[1] + '%;width:' + m[2] + 'px;height:' + m[2] + 'px;animation-duration:' + m[3] + 's;animation-delay:' + m[4] + 's"></i>';
+    }
+    return h;
   }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -191,9 +227,10 @@
       '<button type="button" class="wh-skip" aria-label="' + esc(COPY.skipLabel) + '">' + esc(COPY.skip) + '</button>' +
       '<div class="wh-head"><h1 class="wh-title" tabindex="-1"><span>' + esc(COPY.title1) + '</span><span>' + esc(COPY.title2) + '</span></h1>' +
         '<p class="wh-sub">' + esc(COPY.sub) + '</p></div>' +
-      '<div class="wh-zone"><div class="wh-sw" aria-hidden="true"><div class="wh-shadow"></div><div class="wh-scene"><div class="wh-stage">' +
+      '<div class="wh-zone"><div class="wh-motes" aria-hidden="true">' + motes() + '</div>' +
+        '<div class="wh-sw" aria-hidden="true"><div class="wh-shadow"></div><div class="wh-scene"><div class="wh-stage">' +
         '<div class="wh-ring"></div>' +
-        '<div class="wh-hero"><div class="wh-par"><div class="wh-float">' + capsuleSvg(opts.markSrc) + '</div></div></div>' +
+        '<div class="wh-hero"><div class="wh-par"><div class="wh-float"><div class="wh-drop">' + capsuleSvg(opts.markSrc) + '</div></div></div></div>' +
       '</div></div></div></div>' +
       '<div class="wh-foot"><div class="wh-dots" role="img" aria-label="Step ' + (act + 1) + ' of ' + nd + '">' + dots + '</div>' +
         '<button type="button" class="wh-next" aria-label="' + esc(COPY.nextLabel) + '">' +
@@ -269,6 +306,16 @@
       root.classList.remove("wh-in"); root.classList.add("wh-out");
       setTimeout(function () { if (cb) cb(); }, rm ? 0 : 400);
     }
+    var drop = root.querySelector(".wh-drop");
+    function twirl() {
+      if (rm || !alive || leaving) return;
+      try { if (opts.hap) opts.hap(); } catch (e) {}
+      drop.classList.remove("wh-twirl"); void drop.offsetWidth; drop.classList.add("wh-twirl");
+    }
+    drop.addEventListener("animationend", function (e) { if (e.animationName === "whTwirl") drop.classList.remove("wh-twirl"); });
+    sw.addEventListener("click", twirl);
+    function onVis() { root.classList.toggle("wh-paused", !!D.hidden); }
+    D.addEventListener("visibilitychange", onVis);
     root.querySelector(".wh-next").onclick = function () { try { if (opts.hap) opts.hap(); } catch (e) {} leave(opts.onNext); };
     root.querySelector(".wh-skip").onclick = function () { try { if (opts.hap) opts.hap(); } catch (e) {} if (opts.onSkip) opts.onSkip(); };
     if (opts.focus !== false) { try { root.querySelector(".wh-title").focus({ preventScroll: true }); } catch (e) {} }
@@ -280,6 +327,7 @@
       root.removeEventListener("touchmove", onPointer);
       G.removeEventListener("deviceorientation", onTilt);
       G.removeEventListener("resize", layout);
+      D.removeEventListener("visibilitychange", onVis);
       try { if (ro) ro.disconnect(); } catch (e) {}
       try { root.remove(); } catch (e) {}
     }

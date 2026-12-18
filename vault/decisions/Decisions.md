@@ -13141,6 +13141,17 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   own tagline, no new claims.
 - Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
 
+## 2026-12-18 - Welcome screen polish (owner: "I think it can better", "Make it 10")
+- Same screen, same flag (`smd_welcome_hero`, "0" still restores the old flow), token `wh2`.
+- The capsule turns on its long axis: the mark rolls round the cap (x = sin, width = cos) under fixed highlights and hides
+  on the far half of each turn, so the hero reads as a 3D object instead of a flat picture inside a 3D ring. It drops in on
+  entry and does a full turn (with a haptic tick) when tapped.
+- Seven soft light motes drift up behind it for depth (CSS only). Ring letters use Bricolage's real top weight (800, the
+  font has no 900) and a firmer shadow so they read over the aqua band; back letters dimmer (.36).
+- Subtitle "Built for doctors and medical students." so it no longer repeats the ring's tagline (owner may pick other copy).
+- Animations pause while the app is in the background. Reduced motion: still capsule, no motes, no drop or twirl.
+- Kept as he set it from the reference: gradient, dots + arrow layout, Skip.
+
 ## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
 - Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
   source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
