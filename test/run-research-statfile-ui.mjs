@@ -209,7 +209,8 @@ const colCard = (name) => text(`[data-rmd-mc-colcard="${name}"]`);
 
 try {
   let version;
-  for (let i = 0; i < 60; i++) {
+  // Up to 60 s: a busy CI runner can take over 12 s to start Chrome.
+  for (let i = 0; i < 300; i++) {
     try {
       version = await (await fetch(`http://localhost:${CDP}/json/version`)).json();
       break;
