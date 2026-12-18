@@ -1,5 +1,7 @@
 # Endoscopy Lab
 
+**Taking over? Read [[2026-12-18-endovision]] (`vault/handoff/`) first: what is not perfect, why, and what is next.**
+
 **Shown in the app as EndoVision (owner, 2026-12-17).** The hub is EndoVision; the simulator inside it is EndoSim; the
 clinical reporting module ([[Endoscopy Clinical Reporting]]) is EndoScribe. Code names, files, flags (`endolab`,
 `smd_endolab`, `endoreport`) are unchanged.
