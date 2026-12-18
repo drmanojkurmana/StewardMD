@@ -160,6 +160,10 @@ try {
   /* ---- owner 2026-12-18: "When automatic updates are on they should be automatically downloaded in background once app
    * is open and ask can we restart to use new version before restart". The automatic download stores the update and
    * asks; nothing restarts until Restart now. */
+  // A fresh start of the page: the card checks above left an apply in flight (the fake set() does not reload).
+  await call("Page.reload", {});
+  for (let i = 0; i < 90; i++) { await sleep(300); if (await ev(`return typeof window.SMD_OTA`) === "object") break; }
+  await ev(`["introPoster","splash","smdBootSplash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
   await ev(`document.getElementById("otpHost") && document.getElementById("otpHost").remove(); window.__calls = []; window.__bundles = [];
     window.Capacitor.Plugins.CapacitorUpdater.list = function () { return Promise.resolve({ bundles: window.__bundles }); };
     window.__auto = SMD_OTA.install({ version: 1031, zipUrl: "https://stewardmd.in/api/ota/file/rdy", zipHash: "rdy", zipSize: 20 * 1048576 }, null, "ready");

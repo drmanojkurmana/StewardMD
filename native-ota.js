@@ -91,7 +91,9 @@
   /* The app has just started (or reloaded) and an update the doctor chose "Later" for is waiting: switch to it now,
    * before they are in the middle of anything. Two failed starts of the same bundle (the updater rolls back a bundle
    * that never reports ready) and it is dropped, so a bad bundle can never loop the app. */
-  var _applying = false;
+  var _applying = false, _applyingT = null;
+  // set() reloads the app; if it ever resolves without doing so, stop holding the question back after 20 s.
+  function markApplying() { _applying = true; try { clearTimeout(_applyingT); } catch (e) {} _applyingT = setTimeout(function () { _applying = false; }, 20000); }
   function applyReadyAtLaunch() {
     var r = readyGet(), p = plugin();
     if (!r || !p || !p.set) return;
@@ -99,7 +101,7 @@
     storedBundle(r.id).then(function (b) {
       if (!b) { readyClear(); return; }
       r.tries = (r.tries || 0) + 1; readySet(r);
-      _applying = true;
+      markApplying();
       Promise.resolve(p.set({ id: r.id })).then(null, function () { _applying = false; });
     });
   }
@@ -460,7 +462,7 @@
             readySet({ id: bundle.id, version: Number(pending.version), at: Date.now() });
             return { ok: true, ready: true, bundle: bundle };
           }
-          if (immediate !== false) { _applying = true; readyClear(); }
+          if (immediate !== false) { markApplying(); readyClear(); }
           var applied = (immediate === false) ? p.next({ id: bundle.id }) : p.set({ id: bundle.id });
           return applied.then(function () {
             setMyVersion(pending.version);
@@ -776,7 +778,7 @@
     var p = plugin();
     r = r || readyGet();
     if (!p || !p.set || !r) return Promise.resolve({ ok: false, error: "unavailable" });
-    _applying = true;
+    markApplying();
     return Promise.resolve(p.set({ id: r.id })).then(function () {
       readyClear(); setMyVersion(r.version);
       return { ok: true, immediate: true };
