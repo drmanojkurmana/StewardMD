@@ -137,13 +137,16 @@ try {
 
   /* ---- dermatomes ---- */
   ok(await openX("dermatomes"), "dermatomes opens");
-  ok(await ev(`return !!document.querySelector(".nkx-body .nkx-lvl") && !document.querySelector(".nkx-body text");`) === true, "original body SVG, no text inside");
+  ok(await ev(`return document.querySelectorAll(".nkx-body .nkx-dz").length > 40 && !document.querySelector(".nkx-body text");`) === true, "front and back bodies drawn, no text inside the SVG");
+  ok(await ev(`var p=document.querySelectorAll(".nkx-dl.is-sel"); return p.length===2 && p[0].textContent==="T10" && document.querySelectorAll(".nkx-body .nkx-dz.is-sel[data-lv=T10]").length===2;`) === true, "T10 picked out on both views");
+  ok(await ev(`var l=[].map.call(document.querySelectorAll(".nkx-dl"),function(e){return e.textContent;}); return l.length>0 && l.every(function(t){return /^(C[2-8]|T([1-9]|1[0-2])|L[1-5]|S[1-5])$/.test(t);});`) === true, "every label is a real level");
   ok(/Enough: Hip surgery/.test(await text("#nkxLive2")), "T10 is enough for hip surgery");
   await ev(`var s=document.querySelector('[data-xin=op]'); s.value="caesarean"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1;`);
   ok(/Not enough: Caesarean delivery needs T4, 6 segments higher/.test(await text("#nkxLive2")), "caesarean at T10: not enough, 6 segments short");
   await slide("[data-xin=level]", 10); // C2..C8 = 0..6, T1 = 7, T4 = 10
   ok(/^T4/.test(await text(".nkx-readout .nkx-big")) && /Enough/.test(await text("#nkxLive2")) && /bradycardia/.test(await text("#nkxLive")), "T4: enough for caesarean, cardiac accelerator warning");
   ok(await ev(`return document.querySelector("[data-xin=level]").getAttribute("aria-valuetext")==="T4";`) === true, "slider speaks the level");
+  ok(await ev(`var p=document.querySelectorAll(".nkx-dl.is-sel"); return p.length===2 && p[0].textContent==="T4" && !document.querySelector(".nkx-dz.is-on[data-lv=T3]") && !!document.querySelector(".nkx-dz.is-on[data-lv=S2]");`) === true, "slider at T4: T4 picked out, T3 faded, below coloured");
   ok(await noOverflow(), "dermatomes: no horizontal overflow");
   await shot("04-dermatomes-dark");
 

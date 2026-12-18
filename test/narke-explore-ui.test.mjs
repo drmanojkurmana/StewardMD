@@ -20,11 +20,39 @@ test("twoBreaths repeats the breath once, continuing in time", () => {
   assert.deepEqual(two[11].paw, r.points[1].paw);
 });
 
-test("every dermatome has a place on the body, top to bottom", () => {
-  assert.deepEqual(Object.keys(U.DERM_Y), derm.levels);
-  const ys = derm.levels.map((l) => U.DERM_Y[l]);
-  for (let i = 1; i < ys.length; i++) assert.ok(ys[i] >= ys[i - 1]);
-  assert.ok(U.DERM_Y.T4 < U.DERM_Y.T6 && U.DERM_Y.T6 < U.DERM_Y.T10 && U.DERM_Y.T10 < U.DERM_Y.L1);
+test("every dermatome is drawn, labelled, and the trunk bands run top to bottom", () => {
+  const D = U.DERM, all = new Set();
+  for (const key of ["front", "back"]) {
+    const v = D.VIEWS[key], drawn = new Set();
+    for (const part of ["trunk", "head", "arm", "leg"]) for (const r of v[part]) {
+      assert.ok(derm.levels.includes(r[0]), key + " " + part + ": unknown level " + r[0]);
+      assert.ok(/^M[\d. LQAaZ-]+$/.test(r[1]), key + " " + r[0] + ": path data only");
+      drawn.add(r[0]); all.add(r[0]);
+    }
+    const lab = v.anchors.map((a) => a.lv);
+    assert.equal(new Set(lab).size, lab.length, key + ": one label per level");
+    for (const lv of drawn) assert.ok(lab.includes(lv), key + ": " + lv + " is drawn but has no label");
+    for (const a of v.anchors) assert.ok(a.x > -40 && a.x < 280 && a.y > 0 && a.y < 520, key + ": " + a.lv + " label on the figure");
+    const t = D.trunkEdges[key];
+    for (let i = 1; i < t.ys.length; i++) assert.ok(t.ys[i] > t.ys[i - 1], key + ": bands top to bottom");
+    for (let i = 1; i < t.names.length; i++) assert.ok(derm.levels.indexOf(t.names[i]) > derm.levels.indexOf(t.names[i - 1]), key + ": levels in order");
+  }
+  assert.deepEqual([...all].sort(), [...derm.levels].sort(), "every level appears somewhere");
+  // Landmarks sit inside their own band on the front: T4 nipple, T6 xiphoid, T10 umbilicus.
+  const f = D.trunkEdges.front;
+  for (const lv of ["T4", "T6", "T10"]) {
+    const i = f.names.indexOf(lv);
+    assert.ok(D.landmarkY[lv] > f.ys[i] && D.landmarkY[lv] < f.ys[i + 1], lv + " landmark inside its band");
+  }
+  // The saddle (S3 to S5) is on the back only; the face is not a dermatome.
+  for (const lv of ["S3", "S4", "S5"]) assert.ok(D.VIEWS.back.trunk.some((r) => r[0] === lv) && !D.VIEWS.front.trunk.some((r) => r[0] === lv));
+  assert.equal(D.VIEWS.front.head.length, 0);
+});
+
+test("dermatome colours are hex, and neighbouring levels differ", () => {
+  const cs = derm.levels.map((l) => U.dermColor(l));
+  for (const c of cs) assert.match(c, /^#[0-9a-f]{6}$/);
+  for (let i = 1; i < cs.length; i++) assert.notEqual(cs[i], cs[i - 1]);
 });
 
 test("fresh gas steps are valid model inputs and include 1 L/min and a flow equal to the default minute ventilation", () => {

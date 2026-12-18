@@ -40,12 +40,146 @@
       return { id: lid, title: les[lid].title, minutes: les[lid].minutes, level: lv === "resident" ? "resident" : "mbbs" };
     });
   }
-  // Dermatome map: top of each level's band on the 200 x 360 body (front view). C5 to T1 run down the arms.
-  var DERM_Y = { C2: 50, C3: 58, C4: 66, C5: 72, C6: 72, C7: 72, C8: 72, T1: 72, T2: 76, T3: 86, T4: 96, T5: 106, T6: 116, T7: 126, T8: 136, T9: 146,
-    T10: 156, T11: 168, T12: 180, L1: 192, L2: 210, L3: 250, L4: 272, L5: 300, S1: 328, S2: 352, S3: 352, S4: 352, S5: 352 };
+  /* Dermatome body: an original drawing of the front and the back, each dermatome a coloured region, after the map of
+     Keegan and Garrett (1948) as drawn in Morgan and Mikhail. One figure is 240 wide and centred on x = 120; the left half
+     (the patient's right on the front, the patient's left on the back) is drawn and mirrored. An arm is drawn in its own
+     frame, hanging from the shoulder at ARM, lateral side to the left; legs and trunk in the figure's frame.
+     Landmarks on the front: nipples y 143 (T4), xiphoid y 166 (T6), umbilicus y 220 (T10), inguinal crease (L1).
+     The face is the trigeminal nerve, not a dermatome, so it stays uncoloured; the vertex too. */
+  var DERM = (function () {
+    var CX = 120, ARM = { x: 76, y: 100, deg: 9 }, i;
+    function f(n) { return Math.round(n * 10) / 10; }
+    function mx(x) { return f(2 * CX - x); }
+    // A closed outline symmetric about the midline, from its left half: a start on the midline and cubic segments
+    // [c1x, c1y, c2x, c2y, x, y], the last ending on the midline.
+    function sym(st, seg) {
+      var d = "M" + st[0] + " " + st[1], j, p, q;
+      for (j = 0; j < seg.length; j++) d += "C" + seg[j].join(" ");
+      for (j = seg.length - 1; j >= 0; j--) {
+        p = seg[j]; q = j ? seg[j - 1] : [0, 0, 0, 0, st[0], st[1]];
+        d += "C" + [mx(p[2]), p[3], mx(p[0]), p[1], mx(q[4]), q[5]].join(" ");
+      }
+      return d + "Z";
+    }
+    function poly(pts) { return "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join("L") + "Z"; }
+    // A trunk band from y0 to y1 on the midline; each edge sits d higher at the flanks (d below 0: lower).
+    function band(y0, d0, y1, d1) {
+      return "M10 " + (y0 - d0) + "Q120 " + (y0 + d0) + " 230 " + (y0 - d0) + "L230 " + (y1 - d1) + "Q120 " + (y1 + d1) + " 10 " + (y1 - d1) + "Z";
+    }
+    function ell(cx, cy, rx, ry) { return "M" + (cx - rx) + " " + cy + "a" + rx + " " + ry + " 0 1 0 " + 2 * rx + " 0a" + rx + " " + ry + " 0 1 0 " + -2 * rx + " 0Z"; }
+    function armPt(x, y) {
+      var a = ARM.deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      return [f(ARM.x + x * c - y * s), f(ARM.y + x * s + y * c)];
+    }
+    var TOP = [[112, 54, 110, 54, 108, 54], [108.5, 64, 107, 74, 106, 80], [98, 88, 88, 90, 78, 95], [70, 98, 66, 104, 66, 112],
+      [66, 122, 74, 132, 80, 136], [84, 160, 90, 185, 88, 205], [86, 222, 78, 238, 80, 252]];
+    var SHAPE = {
+      head: "M120 13C134 13 143 24 143 39C143 52 137 62 128 67C124 69 116 69 112 67C103 62 97 52 97 39C97 24 106 13 120 13Z",
+      ears: ell(97, 41, 3, 6) + ell(143, 41, 3, 6),
+      front: sym([120, 54], TOP.concat([[81, 262, 82, 268, 82, 275], [95, 282, 110, 289, 120, 290]])),
+      back: sym([120, 54], TOP.concat([[81, 264, 80, 278, 82, 292], [92, 302, 108, 303, 120, 300]])),
+      leg: "M80 250C78 280 82 305 86 330C88 350 90 368 90 385C91 400 92 412 93 425C95 445 98 462 99 476C99 488 93 494 92 500" +
+        "C93 506 106 508 114 506C118 500 117 490 115 482C113 478 112 475 112 472C113 455 115 440 114 425C113 410 113 398 114 385" +
+        "C116 350 120 315 119 290C110 260 90 250 80 250Z",
+      arm: "M-14 4C-18 14 -17 28 -15 40C-13 60 -11 82 -10 98C-11 120 -9 150 -7 170C-8 180 -11 190 -10 200C-9 214 -6 224 -2 226" +
+        "C1 228 4 228 6 224C9 214 9 204 8 196C7 186 6 178 6 170C7 150 10 128 9 110C9 104 8 100 8 96C9 70 12 45 11 30" +
+        "C10 12 8 0 2 -2C-6 -6 -12 -2 -14 4Z"
+    };
+    // Trunk bands: level names and their midline edges, top to bottom.
+    function bands(names, ys, ds) {
+      return names.map(function (lv, j) { return [lv, band(ys[j], ds[j], ys[j + 1], ds[j + 1])]; });
+    }
+    var TN = ["C2", "C3", "C4"], BN = ["C3", "C4"], TD = [0, 0, 0], BD = [0, 0], TY, BY;
+    for (i = 2; i <= 12; i++) { TN.push("T" + i); TD.push(6); }
+    TN.push("L1"); TD.push(6, 0);
+    TY = [56, 74, 86, 108, 121, 134, 147, 160, 173, 186, 199, 212, 225, 238, 251, 330];
+    for (i = 1; i <= 12; i++) { BN.push("T" + i); BD.push(-5); }
+    BN.push("L1", "L2", "L3", "S1", "S2"); BD.push(-5, -5, -5, -5, -5, 0);
+    BY = [50, 80, 100, 112, 124, 136, 148, 160, 172, 184, 196, 208, 220, 232, 244, 256, 268, 280, 289, 330];
+    var ARM_TOP = [["C5", poly([[-30, -20], [-1, -20], [0, 52], [1, 100], [-30, 104]])], ["T2", poly([[-1, -20], [30, -20], [30, 50], [0, 52]])]];
+    var VIEWS = {
+      front: {
+        trunk: bands(TN, TY, TD),
+        head: [],
+        arm: ARM_TOP.concat([
+          ["T1", poly([[0, 52], [30, 50], [30, 128], [2, 130], [1, 100]])],
+          ["C8", poly([[2, 130], [30, 128], [30, 240], [2, 240], [2, 170]])],
+          ["C6", poly([[-30, 104], [1, 100], [2, 130], [2, 170], [-4, 170], [-4, 240], [-30, 240]])],
+          ["C7", poly([[-4, 170], [2, 170], [2, 240], [-4, 240]])]]),
+        leg: [
+          ["L1", poly([[60, 230], [130, 230], [130, 306], [78, 262], [60, 262]])],
+          ["L2", poly([[60, 262], [78, 262], [130, 306], [130, 348], [60, 300]])],
+          ["L3", poly([[60, 300], [130, 348], [130, 390], [60, 352]])],
+          ["L4", poly([[60, 352], [130, 390], [130, 515], [113, 515], [106, 478], [102, 398], [60, 392]])],
+          ["L5", poly([[60, 392], [102, 398], [106, 478], [113, 515], [98, 515], [98, 474], [60, 466]])],
+          ["S1", poly([[60, 466], [98, 474], [98, 515], [60, 515]])]],
+        // Labels: [level, x, y, shown before it is selected, frame]; frame "a" = the left arm's own, "r" = mirrored.
+        labels: [["C2", 120, 71, 0], ["C3", 120, 80, 1], ["C4", 130, 97, 1], ["T2", 130, 115, 1], ["T3", 130, 128, 0], ["T4", 130, 141, 1],
+          ["T5", 130, 154, 0], ["T6", 130, 167, 1], ["T7", 130, 180, 0], ["T8", 130, 193, 1], ["T9", 130, 206, 0], ["T10", 130, 219, 1],
+          ["T11", 130, 232, 0], ["T12", 130, 245, 1], ["L1", 130, 266, 1],
+          ["C5", -8, 40, 1, "a"], ["T1", 5, 80, 1, "a"], ["C6", -5, 135, 1, "a"], ["C8", 6, 150, 1, "a"], ["C7", -1, 205, 1, "a"],
+          ["L2", 97, 300, 1], ["L3", 100, 356, 1, "r"], ["L4", 109, 440, 1], ["L5", 98, 440, 1, "r"], ["S1", 95, 492, 1]],
+        marks: '<path class="nkx-mk" d="M108 89Q95 92 82 95M132 89Q145 92 158 95M120 98V160M116 164 120 168 124 164"/>' +
+          '<circle class="nkx-mkd" cx="98" cy="143" r="1.8"/><circle class="nkx-mkd" cx="142" cy="143" r="1.8"/>' +
+          '<path class="nkx-mkd" d="' + ell(120, 220, 1.6, 2.4) + '"/>'
+      },
+      back: {
+        trunk: bands(BN, BY, BD).concat([["S3", ell(120, 296, 17, 18)], ["S4", ell(120, 298, 8.5, 11)], ["S5", ell(120, 300, 3.5, 6)]]),
+        head: [["C2", "M90 30Q120 22 150 30L150 80L90 80Z"]],
+        arm: ARM_TOP.concat([
+          ["T1", poly([[0, 52], [30, 50], [30, 100], [1, 100]])],
+          ["C6", poly([[-30, 104], [-3, 102], [-3, 170], [-4, 240], [-30, 240]])],
+          ["C7", poly([[-3, 102], [3, 100], [3, 170], [2, 240], [-4, 240], [-3, 170]])],
+          ["C8", poly([[3, 100], [30, 100], [30, 240], [2, 240], [3, 170]])]]),
+        leg: [
+          ["S2", poly([[93, 270], [112, 270], [110, 395], [106, 432], [98, 432], [95, 395]])],
+          ["L2", poly([[60, 270], [93, 270], [94, 335], [60, 335]])], ["L2", poly([[112, 270], [130, 270], [130, 335], [111, 335]])],
+          ["L3", poly([[60, 335], [94, 335], [95, 395], [60, 398]])], ["L3", poly([[111, 335], [130, 335], [130, 398], [110, 395]])],
+          ["L4", poly([[130, 398], [110, 395], [106, 432], [108, 470], [111, 515], [130, 515]])],
+          ["L5", poly([[60, 398], [95, 395], [98, 432], [97, 455], [60, 455]])],
+          ["S1", poly([[60, 455], [97, 455], [98, 432], [106, 432], [108, 470], [111, 515], [60, 515]])]],
+        labels: [["C2", 120, 45, 1], ["C3", 120, 74, 1], ["C4", 120, 91, 1], ["T1", 120, 106, 1], ["T2", 120, 118, 0], ["T3", 120, 130, 1],
+          ["T4", 120, 142, 0], ["T5", 120, 154, 1], ["T6", 120, 166, 0], ["T7", 120, 178, 1], ["T8", 120, 190, 0], ["T9", 120, 202, 1],
+          ["T10", 120, 214, 0], ["T11", 120, 226, 1], ["T12", 120, 238, 0], ["L1", 120, 250, 1], ["L2", 100, 264, 1], ["L3", 140, 276, 1],
+          ["S1", 98, 288, 1], ["S2", 102, 335, 1], ["S3", 134, 295, 1], ["S4", 120, 289, 0], ["S5", 120, 300, 0],
+          ["C5", -8, 40, 1, "a"], ["C6", -6, 128, 1, "a"], ["C8", 6, 150, 1, "a"], ["C7", -1, 205, 1, "a"],
+          ["L3", 88, 365, 0], ["L4", 111, 440, 1, "r"], ["L5", 94, 425, 1], ["S1", 102, 490, 0]],
+        marks: '<path class="nkx-mk" d="M120 70V272M96 118Q91 140 100 158M144 118Q149 140 140 158M120 280V300"/>'
+      }
+    };
+    // Each view: label positions in the figure's frame, one per level (the first listed wins).
+    Object.keys(VIEWS).forEach(function (k) {
+      var v = VIEWS[k], seen = {};
+      v.anchors = [];
+      v.labels.forEach(function (a) {
+        if (seen[a[0]]) return;
+        seen[a[0]] = 1;
+        var p = a[4] === "a" ? armPt(a[1], a[2]) : [a[4] === "r" ? mx(a[1]) : a[1], a[2]];
+        v.anchors.push({ lv: a[0], x: p[0], y: p[1], shown: !!a[3] });
+      });
+    });
+    return { W: 240, CX: CX, ARM: ARM, SHAPE: SHAPE, VIEWS: VIEWS, armPt: armPt, mx: mx,
+      landmarkY: { T4: 143, T6: 166, T10: 220 }, trunkEdges: { front: { names: TN, ys: TY }, back: { names: BN, ys: BY } } };
+  })();
+  // A colour for each dermatome: cervical violet, thoracic red to yellow, lumbar green to teal, sacral blue to rose,
+  // with alternate levels lighter and darker so neighbours stand apart.
+  function dermColor(lv) {
+    var g = lv.charAt(0), n = +lv.slice(1), odd = n % 2 === 1, h, sat, l;
+    if (g === "C") { h = 258 + (n - 2) * 7; sat = 62; l = odd ? 60 : 50; }
+    else if (g === "T") { h = 2 + (n - 1) * 4.5; sat = 80; l = odd ? 57 : 48; }
+    else if (g === "L") { h = 100 + (n - 1) * 16; sat = 58; l = odd ? 47 : 38; }
+    else { h = [200, 216, 286, 318, 340][n - 1]; sat = 66; l = odd ? 55 : 45; }
+    return hex(h, sat / 100, l / 100);
+  }
+  // HSL to #rrggbb (every renderer reads hex).
+  function hex(h, sat, l) {
+    var a = sat * Math.min(l, 1 - l);
+    function ch(n) { var k = (n + h / 30) % 12, c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return ("0" + Math.round(c * 255).toString(16)).slice(-2); }
+    return "#" + ch(0) + ch(8) + ch(4);
+  }
   // Fresh gas flow steps for the slider (L/min).
   var FGF_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
-  var PURE = { clamp: clamp, lin: lin, f1: f1, pathOf: pathOf, twoBreaths: twoBreaths, lessonsFor: lessonsFor, DERM_Y: DERM_Y, FGF_STEPS: FGF_STEPS };
+  var PURE = { clamp: clamp, lin: lin, f1: f1, pathOf: pathOf, twoBreaths: twoBreaths, lessonsFor: lessonsFor, DERM: DERM, dermColor: dermColor, FGF_STEPS: FGF_STEPS };
   if (typeof module !== "undefined" && module.exports) { module.exports = PURE; return; }
   G.NARKE_EXPLORE_UI = PURE;
 
@@ -62,7 +196,7 @@
     draft: T("AI draft, awaiting specialist review", "AI ड्राफ़्ट, विशेषज्ञ समीक्षा बाकी"),
     learnThis: T("Learn this", "यह सीखें"),
     isoH: T("The machine, working", "चलती हुई मशीन"), isoMore: T("Vaporizer and gas sampling", "Vaporizer और gas sampling"), min: T("{n} min", "{n} मिनट"),
-    sources: T("Sources and notes", "स्रोत और टिप्पणियाँ"), reset: T("Reset", "रीसेट"),
+    sources: T("References and notes", "संदर्भ और टिप्पणियाँ"), reset: T("Reset", "रीसेट"),
     // odc
     pao2: T("PaO2", "PaO2"), sat: T("Saturation", "Saturation"), p50: T("P50", "P50"), shifts: T("What shifts the curve", "Curve को क्या खिसकाता है"),
     ph: T("pH", "pH"), temp: T("Temperature", "तापमान"), pco2: T("PaCO2", "PaCO2"), dpg: T("2,3-DPG", "2,3-DPG"),
@@ -89,7 +223,9 @@
     symp: T("Sympathetic about {l}", "Sympathetic लगभग {l}"), motor: T("Motor about {l}", "Motor लगभग {l}"),
     enough: T("Enough: {op} needs {l}.", "पर्याप्त: {op} के लिए {l} चाहिए।"), notEnough: T("Not enough: {op} needs {l}, {g} segments higher.", "पर्याप्त नहीं: {op} के लिए {l} चाहिए, {g} segment ऊपर।"),
     landmarks: T("Landmarks", "पहचान बिंदु"), covered: T("covered", "ढका"), notCovered: T("not covered", "नहीं ढका"),
-    bodyAlt: T("Front of the body, shaded from {l} down", "शरीर का सामने का भाग, {l} से नीचे तक छायांकित"),
+    bodyAlt: T("Front and back of the body. Dermatomes from {l} down are coloured; those above are faded.", "शरीर का सामने और पीछे का भाग। {l} से नीचे के dermatomes रंगीन हैं; ऊपर वाले फीके हैं।"),
+    front: T("Front", "सामने"), back: T("Back", "पीछे"), cerv: T("Cervical", "Cervical"), thor: T("Thoracic", "Thoracic"),
+    lumb: T("Lumbar", "Lumbar"), sacr: T("Sacral", "Sacral"), faded: T("Faded: not blocked", "फीका: block नहीं"),
     // ventilator
     mode: T("Mode", "Mode"), vc: T("Volume control", "Volume control"), pc: T("Pressure control", "Pressure control"), lung: T("Lung", "फेफड़ा"),
     compliance: T("Compliance", "Compliance"), resistance: T("Resistance", "Resistance"), peep: T("PEEP", "PEEP"), vt: T("Tidal volume", "Tidal volume"),
@@ -335,47 +471,83 @@
 
   /* ================= dermatomes ================= */
   var DM = { level: "T10", op: "hip" };
-  // Original front-view figure: trunk and legs share one clip (shaded by height); the arms are shaded only for C5 to T1.
-  var BODY = {
-    head: '<ellipse cx="100" cy="28" rx="17" ry="21"/>',
-    neck: '<path d="M91 46h18v16H91z"/>',
-    trunk: '<path d="M60 70Q100 58 140 70L144 80Q148 124 138 162L138 196H62L62 162Q52 124 56 80Z"/>',
-    legs: '<path d="M62 196H98L96 300 95 346H75L73 300Z"/><path d="M102 196H138L127 300 125 346H105L104 300Z"/>',
-    arms: '<path d="M58 74 38 150 30 212 42 214 52 154 64 104Z"/><path d="M142 74 162 150 170 212 158 214 148 154 136 104Z"/>'
-  };
+  var DVIEW = { front: { ox: -30, part: "front" }, back: { ox: 160, part: "back" } }, DOY = -6, DVW = 380, DVH = 506;
+  var MIRROR = ' transform="matrix(-1 0 0 1 240 0)"';
+  // Class of a region or label for the chosen level k: coloured when blocked (at or below k), outlined when it is k.
+  function dmCls(base, lv, m, k) { var i = m.index(lv); return base + (i >= k ? " is-on" : "") + (i === k ? " is-sel" : ""); }
+  // One body part: skin, its dermatome regions (the chosen level last, so its outline is on top), shading and outline.
+  function dmPart(shape, clip, regions, m, k, shade) {
+    var list = regions.slice().sort(function (a, b) { return (m.index(a[0]) === k ? 1 : 0) - (m.index(b[0]) === k ? 1 : 0); });
+    return '<g clip-path="url(#' + clip + ')"><path class="nkx-skin" d="' + shape + '"/>' +
+      list.map(function (r) { return '<path class="' + dmCls("nkx-dz", r[0], m, k) + '" data-lv="' + r[0] + '" fill="' + dermColor(r[0]) + '" d="' + r[1] + '"/>'; }).join("") +
+      '<path class="nkx-shade" fill="url(#' + (shade || "nkxDsh") + ')" d="' + shape + '"/></g><path class="nkx-ol" d="' + shape + '"/>';
+  }
+  function dmView(key, m, k) {
+    var v = DERM.VIEWS[key], S = DERM.SHAPE, A = DERM.ARM, o = DVIEW[key];
+    var leg = dmPart(S.leg, "nkxDcL", v.leg, m, k), arm = '<g transform="translate(' + A.x + " " + A.y + ") rotate(" + A.deg + ')">' + dmPart(S.arm, "nkxDcA", v.arm, m, k) + "</g>";
+    return '<g transform="translate(' + o.ox + " " + DOY + ')">' + leg + "<g" + MIRROR + ">" + leg + "</g>" +
+      dmPart(S[o.part], "nkxDcT" + key, v.trunk, m, k) + arm + "<g" + MIRROR + ">" + arm + "</g>" +
+      '<path class="nkx-skin nkx-ol" d="' + S.ears + '"/>' + dmPart(S.head, "nkxDcH", v.head, m, k, "nkxDshR") + v.marks + "</g>";
+  }
+  function dmLabels(key, m, k) {
+    var o = DVIEW[key];
+    return DERM.VIEWS[key].anchors.map(function (a) {
+      var x = (a.x + o.ox) / DVW * 100, y = (a.y + DOY) / DVH * 100;
+      return '<span class="' + dmCls("nkx-dl" + (a.shown ? "" : " is-hid"), a.lv, m, k) + '" data-lv="' + a.lv + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%">' + a.lv + "</span>";
+    }).join("");
+  }
+  function dmFig(m) {
+    var k = m.index(DM.level), S = DERM.SHAPE;
+    var sh = '<linearGradient id="nkxDsh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".22" stop-color="#000" stop-opacity="0"/>' +
+      '<stop offset=".55" stop-color="#fff" stop-opacity=".14"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>' +
+      '<radialGradient id="nkxDshR" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>';
+    var clips = '<clipPath id="nkxDcL"><path d="' + S.leg + '"/></clipPath><clipPath id="nkxDcA"><path d="' + S.arm + '"/></clipPath>' +
+      '<clipPath id="nkxDcH"><path d="' + S.head + '"/></clipPath><clipPath id="nkxDcTfront"><path d="' + S.front + '"/></clipPath>' +
+      '<clipPath id="nkxDcTback"><path d="' + S.back + '"/></clipPath>';
+    var key = '<ul class="nkx-dkey">' + [["cerv", "C6"], ["thor", "T7"], ["lumb", "L3"], ["sacr", "S2"]].map(function (g) {
+      return '<li><i style="background:' + dermColor(g[1]) + '"></i>' + s(g[0]) + "</li>";
+    }).join("") + '<li class="nkx-dkey-off"><i></i>' + s("faded") + "</li></ul>";
+    return '<figure class="nkx-derm" id="nkxDerm" role="img" aria-label="' + esc(raw("bodyAlt", { l: DM.level })) + '"><div class="nkx-dfig">' +
+      '<svg class="nkx-body" viewBox="0 0 ' + DVW + " " + DVH + '" aria-hidden="true" focusable="false"><defs>' + sh + clips + "</defs>" +
+      dmView("front", m, k) + dmView("back", m, k) + "</svg>" + dmLabels("front", m, k) + dmLabels("back", m, k) + "</div>" +
+      '<p class="nkx-dcap" aria-hidden="true"><span>' + s("front") + "</span><span>" + s("back") + "</span></p>" + key + "</figure>";
+  }
+  // Slider moves: recolour in place (no repaint), so the fade and the outline move smoothly.
+  function dmSet(m) {
+    var fig = $("nkxDerm"), k = m.index(DM.level);
+    if (!fig) return;
+    fig.setAttribute("aria-label", raw("bodyAlt", { l: DM.level }));
+    [].forEach.call(fig.querySelectorAll("[data-lv]"), function (el) {
+      var base = (el.getAttribute("class") || "").replace(/\s*\bis-(on|sel)\b/g, "");
+      el.setAttribute("class", dmCls(base, el.getAttribute("data-lv"), m, k));
+      if (m.index(el.getAttribute("data-lv")) === k && el.tagName.toLowerCase() === "path") {
+        var top = el.parentNode.querySelector(".nkx-shade");
+        if (top) el.parentNode.insertBefore(el, top);
+      }
+    });
+  }
   X.dermatomes = {
     test: { mcqTopic: "local-regional" },
     body: function (m) {
       var k = m.index(DM.level);
-      return '<section class="nkx-sec nkx-first" aria-labelledby="nkxDmH"><h2 class="nkx-h" id="nkxDmH">' + s("level") + "</h2>" +
-        '<div id="nkxLive">' + this.live(m) + "</div>" +
-        range("level", s("level"), 0, m.levels.length - 1, 1, k, DM.level, DM.level) + "</section>" +
+      return '<section class="nkx-sec nkx-first" aria-labelledby="nkxDmH"><h2 class="nkx-h" id="nkxDmH">' + s("level") + "</h2>" + dmFig(m) +
+        range("level", s("level"), 0, m.levels.length - 1, 1, k, DM.level, DM.level) +
+        '<div id="nkxLive">' + this.live(m) + "</div></section>" +
         '<section class="nkx-sec" aria-labelledby="nkxDmO"><h2 class="sp-h2" id="nkxDmO">' + s("operation") + "</h2>" +
         '<label class="nkx-field"><span class="sp-sr">' + s("operation") + '</span><select class="nkx-select" data-xin="op"><option value=""' + (DM.op ? "" : " selected") + ">" + s("none") + "</option>" +
         m.operations.map(function (o) { return '<option value="' + o.id + '"' + (o.id === DM.op ? " selected" : "") + ">" + tx(o.name) + " (" + o.level + ")</option>"; }).join("") + "</select></label>" +
         '<div id="nkxLive2">' + this.live2(m) + "</div></section>";
     },
     live: function (m) {
-      var b = m.block(DM.level), y = DERM_Y[DM.level], sy = DERM_Y[b.sympathetic], armOn = b.index <= m.index("T1");
-      var marks = m.landmarks.map(function (lm) { var ly = DERM_Y[lm.level]; return '<line class="nkx-lm' + (b.index <= m.index(lm.level) ? " is-on" : "") + '" x1="56" y1="' + ly + '" x2="144" y2="' + ly + '"/>'; }).join("");
-      var svg = '<svg class="nkx-body" viewBox="0 0 200 360" width="200" height="360" aria-hidden="true" focusable="false">' +
-        '<defs><clipPath id="nkxBodyClip">' + BODY.trunk + BODY.legs + "</clipPath></defs>" +
-        '<g class="nkx-skin">' + BODY.head + BODY.neck + BODY.arms + BODY.trunk + BODY.legs + "</g>" +
-        '<g class="nkx-blk' + (armOn ? " is-on" : "") + '">' + BODY.arms + "</g>" +
-        '<rect class="nkx-blk is-on" clip-path="url(#nkxBodyClip)" x="40" y="' + y + '" width="120" height="' + (360 - y) + '"/>' +
-        '<path class="nkx-blk is-on" d="M92 196 100 206 108 196Z"/>' +
-        '<g class="nkx-outline">' + BODY.head + BODY.neck + BODY.arms + BODY.trunk + BODY.legs + "</g>" +
-        '<circle class="nkx-pt" cx="82" cy="96" r="2.5"/><circle class="nkx-pt" cx="118" cy="96" r="2.5"/><path class="nkx-pt" d="M97 113 103 113 100 119Z"/><circle class="nkx-pt" cx="100" cy="156" r="2.5"/>' +
-        marks + (sy < y ? '<line class="nkx-symp" x1="50" y1="' + sy + '" x2="150" y2="' + sy + '"/>' : "") +
-        '<line class="nkx-lvl" x1="44" y1="' + y + '" x2="156" y2="' + y + '"/></svg>';
+      var b = m.block(DM.level);
       var lm = '<ul class="nkx-lms">' + m.landmarks.map(function (x) {
         var on = b.index <= m.index(x.level);
         return '<li class="' + (on ? "is-on" : "") + '"><b>' + x.level + "</b><span>" + tx(x.name) + '</span><span class="sp-small">' + s(on ? "covered" : "notCovered") + "</span></li>";
       }).join("") + "</ul>";
-      return '<div class="nkx-bodyrow"><figure class="nkx-fig" role="img" aria-label="' + esc(raw("bodyAlt", { l: DM.level })) + '">' + svg + "</figure>" +
-        '<div class="nkx-bodyside"><div class="nkx-readout"><p class="nkx-big"><output>' + DM.level + "</output></p>" +
+      return '<div class="nkx-dread"><div class="nkx-readout"><p class="nkx-big"><output>' + DM.level + "</output></p>" +
         '<p class="sp-small">' + s("symp", { l: b.sympathetic }) + "<br>" + s("motor", { l: b.motor }) + "</p></div>" +
-        '<h3 class="nkx-h3">' + s("landmarks") + "</h3>" + lm + "</div></div>" + alertsHtml(b.warnings);
+        '<div><h3 class="nkx-h3">' + s("landmarks") + "</h3>" + lm + "</div></div>" + alertsHtml(b.warnings);
     },
     live2: function (m) {
       if (!DM.op) return "";
@@ -390,6 +562,7 @@
       if (k === "op") { DM.op = el.value; var l2 = $("nkxLive2"); if (l2) l2.innerHTML = X.dermatomes.live2(m); say("dermatomes"); touched("dermatomes"); return; }
       DM.level = m.levels[+el.value];
       setOut(el, DM.level);
+      dmSet(m);
       repaintLive("dermatomes");
       var l3 = $("nkxLive2"); if (l3) l3.innerHTML = X.dermatomes.live2(m);
       say("dermatomes"); touched("dermatomes");
