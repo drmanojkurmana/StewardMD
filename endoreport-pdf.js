@@ -88,8 +88,8 @@
       var capH = capLines.length * 3.4 + 1;
       var ih = maxH - capH, iw = w;
       if (im && im.w && im.h) { var k = Math.min(w / im.w, ih / im.h); iw = im.w * k; ih = im.h * k; }
-      if (im && im.bytes) { try { doc.addImage(im.bytes, "JPEG", x + (w - iw) / 2, top, iw, ih); } catch (e) { doc.setDrawColor(180); doc.rect(x, top, w, ih); } }
-      else { doc.setDrawColor(180); doc.rect(x, top, w, ih); font("normal", 7.5); doc.text("Image not available", x + 2, top + 5); }
+      if (!im || !im.bytes || !im.bytes.length) throw new Error("photo-missing");
+      doc.addImage(im.bytes, "JPEG", x + (w - iw) / 2, top, iw, ih);
       font("normal", 7.5); doc.setTextColor(60); doc.text(capLines, x, top + ih + 3.2); doc.setTextColor(20);
       return ih + capH + 3;
     }

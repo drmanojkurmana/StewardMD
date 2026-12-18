@@ -239,9 +239,10 @@
     this.prevLuma = luma;
     var self = this;
     this.busy = true;
+    var captureCase=this.caseId, source=this.video;
     this.work.toBlob(function (blob) {
       self.busy = false;
-      if (!blob) return;
+      if (!blob || source!==self.video || self.caseId!==captureCase || self.clock.epoch!==stamp.epoch) return;
       var f = { t: stamp.t, epoch: stamp.epoch, caseId: self.caseId, metrics: m, blob: blob, crop: { bb: bb, scale: k, w: cw, h: ch }, origin: self.status.origin || "monitor-photo" };
       self.ring.push(f);
       var lost = m.blank || m.frozen;
@@ -288,8 +289,12 @@
   // Returns Promise<{ blob, width, height, transform[] }>.
   Pipeline.prototype.finish = function (f, opts) {
     opts = opts || {};
+    if (!f || f.caseId!==this.caseId) return Promise.reject(new Error("frame-owner"));
     var self = this, transform = [];
-    var neighbours = opts.noAverage ? [] : this.ring.window(f.t - 400, f.t + 400, f.epoch).filter(function (x) { return x !== f; }).slice(0, 3);
+    var neighbours = opts.noAverage ? [] : this.ring.window(f.t - 400, f.t + 400, f.epoch).filter(function (x) { return x !== f && x.caseId===f.caseId && x.metrics && f.metrics &&
+        x.metrics.score>0 && !x.metrics.blurred && !x.metrics.overexposed && !x.metrics.underexposed &&
+        S().hamming64(x.metrics.dhash,f.metrics.dhash)<=6;
+    }).sort(function (a,b) { return Math.abs(a.t-f.t)-Math.abs(b.t-f.t); }).slice(0, 3);
     return Promise.all([f].concat(neighbours).map(function (x) { return decode(x.blob); })).then(function (imgs) {
       var base = imgs[0], w = base.width, h = base.height;
       var c = self.canvas(w, h), ctx = c.getContext("2d", { willReadFrequently: true });
@@ -344,6 +349,7 @@
     this.setStatus({ state: why === "restart" ? "starting" : "idle", warnings: [] });
   };
   Pipeline.prototype.switchCase = function (newCaseId) {
+    this.prevLuma=null; this.lostSince=null;
     this.ring.clear(newCaseId); this.caseId = newCaseId; this.clock.restart("case");
   };
 
