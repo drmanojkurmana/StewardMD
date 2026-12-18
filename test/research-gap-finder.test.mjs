@@ -119,9 +119,18 @@ test("Gap Finder Phase 1: ahead-of-print 2027 issue in Dec 2026 explains plainly
     currentYear: 2026
   });
   assert.equal(res.verdict, "already_done");
-  assert.match(res.summary, /2027 issue — already published online ahead of print in 2026/);
+  assert.match(res.summary, /2027 issue, already published online ahead of print in 2026/);
   assert.match(res.summary, /no newer primary studies/);
   assert.doesNotMatch(res.summary, /\(2027\)/);
+
+  const resWithNext = computeGapVerdict({
+    existingReviews: [{ year: 2027, indexedYear: 2026, aheadOfPrint: true }],
+    prospero: { registeredCount: 0 },
+    primaryPool: { totalCount: 1165, newSinceLastReview: 4 },
+    currentYear: 2026
+  });
+  assert.match(resWithNext.summary, /4 primary studies carrying a 2027\+ journal issue date \(ahead of print\)/);
+  assert.doesNotMatch(resWithNext.summary, /indexed since 2026/);
 });
 
 test("Gap Finder Phase 1 client screen + Hub card syntax & wiring", () => {

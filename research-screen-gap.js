@@ -44,7 +44,7 @@
     h.push('    <div style="min-width:0;flex:1;">');
     h.push('      <span class="rmd-badge ' + badgeTone(r.verdict) + '" data-rmd-gap-verdict="' + esc(r.verdict) + '">' + esc(r.verdictLabel || r.verdict) + '</span>');
     h.push('      <h3 style="margin:8px 0 4px;color:var(--rmd-ink);">' + esc(r.queryText || "Gap check result") + '</h3>');
-    h.push('      <p class="rmd-muted" style="margin:0;font-size:13px;">Checked ' + esc(r.checkedDate || "") + ' &middot; 0 MaiK tokens used</p>');
+    h.push('      <p class="rmd-muted" style="margin:0;font-size:13px;">Checked ' + esc(r.checkedDate || "") + (r.checkedDate ? ' UTC' : '') + ' &middot; 0 MaiK tokens used</p>');
     h.push('    </div>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="gap-recheck">Recheck</button>');
     h.push('  </div>');
@@ -61,7 +61,8 @@
     h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);">' + esc(String(pp.totalCount || 0)) + '</div>');
     h.push('    </div>');
     h.push('    <div style="background:var(--rmd-fill);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;">');
-    h.push('      <div class="rmd-muted" style="font-size:12px;font-weight:600;">New since last review</div>');
+    var newLbl = pp.newCountScope === "ahead_of_print_cover_year" ? "Later issue date (ahead of print)" : "New since last review";
+    h.push('      <div class="rmd-muted" style="font-size:12px;font-weight:600;">' + esc(newLbl) + '</div>');
     h.push('      <div style="font:700 20px/1.2 var(--rmd-f);color:var(--rmd-ink);">' + esc(String(pp.newSinceLastReview || 0)) + '</div>');
     h.push('    </div>');
     h.push('  </div>');

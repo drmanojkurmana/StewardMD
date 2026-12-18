@@ -276,11 +276,13 @@ export function computeGapVerdict({ existingReviews, prospero, primaryPool, curr
   }
   if (srCount > 0 && latestReviewYear != null && ageYears <= 3 && newPrimary < 5) {
     const recency = hasAheadOfPrint
-      ? `${latestIssueYear} issue — already published online ahead of print in ${latestReviewYear}`
+      ? `${latestIssueYear} issue, already published online ahead of print in ${latestReviewYear}`
       : `${latestReviewYear}`;
-    const newLabel = newPrimary === 1 ? "1 newer primary study" : `${newPrimary} newer primary studies`;
+    const newLabel = newPrimary === 1 ? "1 primary study" : `${newPrimary} primary studies`;
     const newerClause = newPrimary > 0
-      ? `with ${newLabel} indexed since ${latestReviewYear}`
+      ? (latestReviewYear >= yr
+          ? `with ${newLabel} carrying a ${latestReviewYear + 1}+ journal issue date (ahead of print)`
+          : `with ${newLabel} indexed after ${latestReviewYear}`)
       : `with no newer primary studies indexed after it`;
     return {
       verdict: "already_done",
@@ -354,6 +356,7 @@ export async function runGapCheck(input, opts = {}) {
     .sort((a, b) => b - a)[0] || null;
   const primaryPool = await searchPrimaryPool(fetchFn, q, email, apiKey, latestYr);
   const v = computeGapVerdict({ existingReviews, prospero, primaryPool, currentYear });
+  primaryPool.newCountScope = latestYr && latestYr >= currentYear ? "ahead_of_print_cover_year" : "later_pub_year";
 
   return {
     ok: true,
