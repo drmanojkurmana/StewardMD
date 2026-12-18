@@ -1495,8 +1495,8 @@
           for (var i = 0; i < chks.length; i++) {
             if (!chks[i].checked) { chks[i].checked = true; chks[i].dispatchEvent(new Event("change", { bubbles: true })); }
           }
-          setInput(body.querySelector("#rmdIecStatus"), key === "case" ? "exempt" : "approved");
-          setInput(body.querySelector("#rmdIecRef"), "IEC/RMD/2026/041");
+          setInput(body.querySelector("#rmdIecStatus"), key === "case" ? "waiver" : "approved");
+          setInput(body.querySelector("#rmdIecRef"), "EXAMPLE-IEC/PRACTICE/001");
           setInput(body.querySelector("#rmdIecDate"), nowIsoDate());
           return "Recorded Ethics committee clearance (" + (key === "case" ? "Case report waiver" : "IEC approved") + ").";
         }
@@ -2115,11 +2115,9 @@
     h.push('<div class="rmd-tut-bar" id="rmdTutBar" role="region" aria-label="Interactive tutorial coach">');
     h.push('  <div class="rmd-tut-compact">');
     h.push('    <div class="rmd-tut-compact-main">');
-    h.push('      <p class="rmd-tut-eyebrow">' + esc(stepTag) + '</p>');
+    h.push('      <p class="rmd-tut-eyebrow">' + esc(stepTag) + ' &middot; <span class="rmd-badge" style="font-size:10px;padding:1px 6px;background:var(--rmd-acc-soft);color:var(--rmd-acc);" data-rmd-tut-watermark="1">TUTORIAL EXAMPLE</span></p>');
     h.push('      <p class="rmd-tut-title">' + esc(shortTip) + '</p>');
-    if (idx === 0) {
-      h.push('      <p class="rmd-tut-meta">Tutorial &middot; ' + esc(ex.label) + ' &middot; ' + esc(ex.journal || 'Journal') + ' &middot; ' + esc(costStr) + '</p>');
-    }
+    h.push('      <p class="rmd-tut-meta" data-rmd-tut-meta="1">Tutorial practice only &middot; ' + esc(ex.label) + ' &middot; ' + esc(ex.journal || 'Journal') + ' &middot; ' + esc(costStr) + '</p>');
     h.push('    </div>');
     h.push('    <div class="rmd-tut-compact-btns">');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" ' + primaryAttr + '>' + esc(primaryLabel) + '</button>');

@@ -190,6 +190,38 @@ try {
     ok(await ev(`return Object.keys(TOKOS._mcq.items).length <= 1;`) === true, "exam topics are not kept in memory");
   }
 
+  // Clinic: the bedside tab beside Learn and Test (tokos-clinic.js, tokos/clinic.json).
+  await ev(`try{localStorage.removeItem("smd_tokos_prefs");localStorage.removeItem("smd_tokos_clinic");}catch(e){} document.body.innerHTML='<div id="smdTokos"></div>'; TOKOS.open(); return 1;`);
+  ok(await until(`return !!document.querySelector('[data-act=pick][data-t=clinic]');`, 10000), "first open offers Clinic beside Learn and Test");
+  await ev(`document.querySelector('[data-act=pick][data-t=clinic]').click(); return 1;`);
+  ok(await until(`return document.querySelectorAll('.tcl-grid [data-act=tclem]').length === 4;`, 10000), "Clinic shows the four emergency cards");
+  ok(await ev(`return document.querySelectorAll('.ln-tabs [data-act=tab]').length === 3 && document.querySelector('.ln-tabs [data-t=clinic]').getAttribute('aria-pressed') === 'true';`) === true, "three tabs, Clinic pressed");
+  ok(await ev(`return document.querySelectorAll('[data-act=tcltool]').length >= 10 && document.querySelectorAll('[data-act=tclref]').length === 7 && document.querySelectorAll('.tcl [data-act=exopen]').length === 4;`) === true, "calculators, quick references and explorers are listed");
+  ok(await ev(`var h=document.documentElement.scrollWidth, r=document.querySelector('.tcl-grid').getBoundingClientRect(); return r.right <= 390 && h <= 390;`) === true, "no sideways scroll at 390 px");
+  // LMP 70 days before today: 10 weeks 0 days, EDD 210 days after today (local dates, as the screen uses).
+  await ev(`function f(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)} var n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-70), e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+210); window.__edd=e.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][e.getMonth()]+' '+e.getFullYear(); var i=document.getElementById('tclLmp'); i.value=f(a); i.dispatchEvent(new Event('change')); return 1;`);
+  ok(await until(`var t=document.getElementById('tclDateOut').textContent; return /10 weeks 0 days/.test(t) && t.indexOf(window.__edd) >= 0;`), "LMP gives gestational age and the EDD");
+  await ev(`var q=document.getElementById('tclQ'); q.value='carboprost'; q.dispatchEvent(new Event('input')); return 1;`);
+  ok(await ev(`var v=[].filter.call(document.querySelectorAll('.tcl [data-k]'),function(x){return !x.hidden}); return v.length >= 1 && !!document.querySelector('[data-act=tclem][data-t=pph]') && !document.querySelector('[data-act=tclem][data-t=pph]').closest('[hidden]') && v.every(function(x){return /carboprost/i.test(x.getAttribute('data-k'))});`) === true, "searching a drug finds the emergency that uses it");
+  await ev(`var q=document.getElementById('tclQ'); q.value='zzzqqq'; q.dispatchEvent(new Event('input')); return 1;`);
+  ok(await ev(`return !document.getElementById('tclNone').hidden;`) === true, "a search with no hits says so");
+  await ev(`var q=document.getElementById('tclQ'); q.value=''; q.dispatchEvent(new Event('input')); document.querySelector('[data-act=tclem][data-t=pph]').click(); return 1;`);
+  ok(await until(`return document.querySelectorAll('.tcl-steps li').length >= 4 && document.querySelectorAll('.tcl-drug').length >= 5 && document.querySelectorAll('.sp-sources a[target=_blank]').length >= 2;`), "PPH card shows steps, doses and its references");
+  ok(await ev(`return !/\bSources?\b/.test(document.getElementById('smdTokos').textContent);`) === true, "the card says Reference, never Source");
+  await ev(`document.querySelector('[data-act=tcldrill][data-t=pph]').click(); return 1;`);
+  ok(await until(`return TOKOS._st.view === 'drill';`, 10000), "Practise the drill opens the PPH drill");
+  await ev(`TOKOS.back(); return 1;`);
+  ok(await until(`return !!document.querySelector('.tcl-steps');`, 10000), "back from the drill returns to the PPH card");
+  await ev(`TOKOS.back(); return 1;`);
+  ok(await until(`return document.querySelectorAll('.tcl-grid [data-act=tclem]').length === 4;`, 10000), "back from the card returns to Clinic");
+  await ev(`document.querySelector('[data-act=tclref][data-t=gdm]').click(); return 1;`);
+  ok(await until(`return document.querySelectorAll('.tcl-table tr').length >= 5;`), "a quick reference opens as a table");
+  await ev(`TOKOS.back(); TOKOS.close(); document.body.innerHTML='<div id="smdTokos"></div>'; TOKOS.open(); return 1;`);
+  ok(await until(`return document.querySelectorAll('.tcl-grid [data-act=tclem]').length === 4;`, 10000), "Clinic is remembered as the last tab");
+  await ev(`TOKOS.close(); localStorage.setItem("smd_tokos_clinic","0"); document.body.innerHTML='<div id="smdTokos"></div>'; TOKOS.open(); return 1;`);
+  ok(await until(`return !!document.querySelector('[data-act=tab][data-t=test][aria-pressed=true]') && !document.querySelector('[data-t=clinic]');`, 10000), "switched off, Clinic is gone and the hub falls back to Test");
+  await ev(`TOKOS.close(); localStorage.removeItem("smd_tokos_clinic"); return 1;`);
+
   ok(errors.length === 0, "no uncaught Tokós errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));
   console.log(fails === 0 ? "\nALL GREEN" : `\n${fails} FAILED`);
 } catch (e) { console.error("HARNESS ERROR:", e.message); fails++; }

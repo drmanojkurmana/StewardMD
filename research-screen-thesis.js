@@ -2304,13 +2304,21 @@
     }
   }
 
-  function needPagesHtml(container) {
+  function needPagesHtml(container, screenName) {
     container.innerHTML = '<div class="rmd-p2-screen rmd-thesis-screen"><div class="rmd-card">' +
       '<h2>Upload your thesis first</h2>' +
       '<p class="rmd-screen-subtitle">We read your thesis before we can shape it into a paper.</p>' +
       '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-thesis-next="thesis">Go to upload</button>' +
       '</div></div>';
     bindNext(container);
+    if (screenName && SMD && typeof SMD.setStepBannerGateLock === "function") {
+      SMD.setStepBannerGateLock(screenName, {
+        blocked: true,
+        text: "Upload your thesis before continuing",
+        ctaLabel: "Fix: Upload thesis",
+        targetTab: "thesis"
+      });
+    }
   }
 
   function bindNext(container) {
@@ -2888,7 +2896,8 @@
       bindTutorialOwnGate(container);
       return;
     }
-    if (!ts.pages || !ts.pages.length) { needPagesHtml(container); return; }
+    if (!ts.pages || !ts.pages.length) { needPagesHtml(container, "thesis-type"); return; }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-type", { blocked: false });
     var sug = suggestPaperType(ts.pages && ts.pages.length ? ts.pages : allThesisText());
     var chosen = ts.paperType || sug.key;
     if (!ts.paperType) {
@@ -3295,7 +3304,8 @@
       bindTutorialOwnGate(container);
       return;
     }
-    if (!ts.pages || !ts.pages.length) { needPagesHtml(container); return; }
+    if (!ts.pages || !ts.pages.length) { needPagesHtml(container, "thesis-journal"); return; }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-journal", { blocked: false });
     if (!proj.targetJournal && ts && ts.journal) syncProjectJournal(tpid, ts.journal);
     var seq = ++journalSeq;
     var sel = journalOf();
@@ -4337,7 +4347,8 @@
       return;
     }
     var gate = aiGate(proj);
-    if (!ts.pages || !ts.pages.length) { needPagesHtml(container); return; }
+    if (!ts.pages || !ts.pages.length) { needPagesHtml(container, "thesis-draft"); return; }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-draft", { blocked: false });
     var jr = journalOf();
     var dOpt = thesisDraftOpt();
     var mayAi = gate.allowed;
@@ -4770,6 +4781,8 @@
       bindTutorialOwnGate(container);
       return;
     }
+    if (!ts.pages || !ts.pages.length) { needPagesHtml(container, "thesis-tables"); return; }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-tables", { blocked: false });
     var tables = (ts.draft && ts.draft.tables) || [];
     var picks = ts.tablePicks || [];
     var h = ['<div class="rmd-p2-screen rmd-thesis-screen"><div class="rmd-card">'];
@@ -4823,6 +4836,8 @@
       bindTutorialOwnGate(container);
       return;
     }
+    if (!ts.pages || !ts.pages.length) { needPagesHtml(container, "thesis-refs"); return; }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-refs", { blocked: false });
     var refs = (ts.draft && ts.draft.references) || [];
     var flags = referenceFlags(refs);
     var style = journalOf().referenceStyle;
@@ -6197,8 +6212,17 @@
       container.innerHTML = '<div class="rmd-panel"><div class="rmd-card"><h2 class="rmd-h2">Make My Journal Paper</h2><p class="rmd-muted">Upload your thesis PDF or Word (.docx) first, then tap Make my journal paper.</p><div class="rmd-card-actions"><button type="button" class="rmd-btn rmd-btn-primary" id="rmdAutoUploadFirst">Go to upload</button></div></div></div>';
       var upBtn = container.querySelector("#rmdAutoUploadFirst");
       if (upBtn) upBtn.onclick = function () { if (SMD && SMD.navigate) SMD.navigate("thesis"); };
+      if (SMD && typeof SMD.setStepBannerGateLock === "function") {
+        SMD.setStepBannerGateLock("thesis-auto", {
+          blocked: true,
+          text: "Upload your thesis before generating a paper",
+          ctaLabel: "Fix: Upload thesis",
+          targetTab: "thesis"
+        });
+      }
       return;
     }
+    if (SMD && typeof SMD.setStepBannerGateLock === "function") SMD.setStepBannerGateLock("thesis-auto", { blocked: false });
     var a = ensureAutoState();
     saveAutoState(a);
     paintAutoScreen(container, a, proj);

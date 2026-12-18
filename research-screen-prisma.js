@@ -270,6 +270,25 @@
 
     h.push('</div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var prismaHasCounts = false;
+      if (pr) {
+        for (var ci = 0; ci < COUNT_ROWS.length; ci++) {
+          if (Number(pr[COUNT_ROWS[ci][0]]) > 0) { prismaHasCounts = true; break; }
+        }
+      }
+      var prismaEmpty = !prismaHasCounts && st.loaded && !st.loading && !st.error;
+      if (prismaEmpty) {
+        SMD.setStepBannerGateLock("prisma", {
+          blocked: true,
+          text: "Search and screen studies to build PRISMA counts",
+          ctaLabel: "Fix: Go to Search",
+          targetTab: "search"
+        });
+      } else {
+        SMD.setStepBannerGateLock("prisma", { blocked: false });
+      }
+    }
     bindEvents(container);
   }
 

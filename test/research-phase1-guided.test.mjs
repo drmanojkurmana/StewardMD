@@ -666,3 +666,313 @@ test("v30 Phase 1: real table/figure counts, QA-simulated readiness wording, cro
   assert.equal(qaBlocked.light, "RED");
   assert.equal(qaBlocked.submissionBlocked, true);
 });
+
+test("v47 phase1: buildSigningAttestationReceipt, coauthor_attestation_incomplete, and real per-author signing + manual 403 guideline completion -> GREEN", () => {
+  const realProf = phase1.loadJournalProfile("cohort");
+  const manualPasteOk = phase1.verifyManualGuidelinePaste(realProf, {
+    fileName: "cohort-manual-guideline-limits.txt",
+    pastedText: "JAMA Network Open Original Investigation: Abstract <= 350 words (structured), Main Body <= 3,000 words, up to 5 tables/figures combined, STROBE checklist required.",
+    confirmedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>",
+    confirmedAt: "2026-12-18T00:10:00Z",
+    sessionId: "rmd_sess_real_doctor_v47"
+  }, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(manualPasteOk.ok, true);
+  assert.equal(manualPasteOk.limitsVerifiedStatus, "VERIFIED_BY_USER_UPLOAD");
+
+  const realLimCheck = phase1.checkJournalLimits({
+    mainWords: 2073,
+    abstractWords: 280,
+    totalPdfWords: 2570,
+    referencesCount: 18,
+    tablesAndFiguresCount: 4
+  }, manualPasteOk.profile, { title: "CKD Pathway Cohort Study", studyType: "cohort" });
+  assert.equal(realLimCheck.withinLimitsStatus, "PASS");
+
+  // Single signer on 2-author manuscript when requireAllAuthorsSigned=true must fail with coauthor_attestation_incomplete
+  const singleSignerDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:01.300Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:02.600Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:03.900Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", signedAt: "2026-12-18T00:11:05.200Z" }
+  };
+  const missingCoRes = phase1.validateSignedDeclarations(
+    singleSignerDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  );
+  assert.equal(missingCoRes.ok, false);
+  assert.ok(missingCoRes.issues.some((i) => i.code === "coauthor_attestation_incomplete" && Array.isArray(i.missingCoAuthors) && i.missingCoAuthors.includes("Dr. Arjun Menon") && i.guidance));
+
+  // Two distinct co-author signers with >=1s timestamps -> receiptSha256 + GREEN readiness
+  const multiSignerDecls = Object.assign({}, singleSignerDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:02.600Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Arjun Menon", signedAt: "2026-12-18T00:11:05.200Z" }
+  });
+  const realIdOk = phase1.validateIdentityEthicsConsent({
+    title: "CKD Pathway Cohort Study",
+    studyType: "cohort",
+    authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon",
+    affiliations: "Department of Nephrology, JSS Medical College, Mysuru",
+    correspondingEmail: "kavya.deshpande@jss.edu",
+    hasEthicsOrWaiver: true,
+    expectedIecNumber: "IEC/JSS/2023/209",
+    ethicsText: "IEC/JSS/2023/209 approved 14/12/2023.",
+    ethicsExtractionConfirmation: { confirmedByUser: true, confirmedBy: "Dr. Kavya Deshpande", confirmedAt: "2026-12-18T00:10:30Z" },
+    hasConsent: true,
+    declarations: multiSignerDecls,
+    signingMeta: { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jss.edu>", sessionId: "rmd_sess_real_doctor_v47", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, datasetHash: "a".repeat(64) }
+  }, { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon" });
+  assert.equal(realIdOk.ok, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.allListedAuthorsSigned, true);
+  assert.equal(realIdOk.declarationsSummary.attestationReceipt.distinctSignerCount, 2);
+  assert.match(realIdOk.declarationsSummary.attestationReceipt.receiptSha256, /^[0-9a-f]{64}$/);
+
+  const genuineGreen = phase1.evaluatePhase1Readiness({
+    intake: { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Dr. Arjun Menon", institution: "JSS Mysuru" },
+    journalCheck: realLimCheck,
+    guidelineCaptureCheck: manualPasteOk,
+    identityCheck: realIdOk,
+    signingProvenance: realIdOk.declarationsSummary.signingProvenance
+  });
+  assert.equal(genuineGreen.light, "GREEN");
+  assert.equal(genuineGreen.submissionBlocked, false);
+});
+
+test("v48 phase1: recomputable attestationReceipt canonical payload + unbound_signer_identity enforcement", () => {
+  const unboundDecls = {
+    funding: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:00.000Z" },
+    coi: { statement: "None declared.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:04.500Z" },
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda", signedAt: "2026-12-18T00:20:14.200Z" },
+    aiUse: { statement: "Deterministic engine.", confirmedByUser: true, signedBy: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", signedAt: "2026-12-18T00:20:19.000Z" }
+  };
+  const failRes = phase1.validateSignedDeclarations(
+    unboundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(failRes.ok, false);
+  assert.ok(failRes.issues.some((i) => i.code === "unbound_signer_identity" && i.unboundSigners.includes("Prof. Rajeshwari Gowda")));
+
+  const boundDecls = Object.assign({}, unboundDecls, {
+    credit: { statement: "Equal contribution.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:09.100Z" },
+    dataAvailability: { statement: "CSV attached.", confirmedByUser: true, signedBy: "Prof. Rajeshwari Gowda <rajeshwari.gowda@jssmed.edu.in>", signedAt: "2026-12-18T00:20:14.200Z" }
+  });
+  const okRes = phase1.validateSignedDeclarations(
+    boundDecls,
+    { title: "CKD Pathway Cohort Study", authorsText: "Dr. Kavya Deshpande, Prof. Rajeshwari Gowda", correspondingEmail: "kavya.deshpande@jssmed.edu.in" },
+    { signerIdentity: "Dr. Kavya Deshpande <kavya.deshpande@jssmed.edu.in>", sessionId: "rmd_sess_v48", signingProvenanceMode: "AUTHENTICATED_CLINICIAN_SESSION", requireAllAuthorsSigned: true, requireBoundSignerIdentities: true, datasetHash: "b".repeat(64) }
+  );
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.attestationReceipt.allSignersHaveBoundEmail, true);
+  assert.equal(okRes.attestationReceipt.unboundSigners.length, 0);
+  assert.equal(phase1.getSha256(okRes.attestationReceipt.canonicalReceiptPayload), okRes.attestationReceipt.receiptSha256);
+  for (const k of Object.keys(okRes.attestationReceipt.perDeclarationReceipts)) {
+    const p = okRes.attestationReceipt.perDeclarationReceipts[k];
+    assert.ok(p.signerEmail && p.canonicalInput);
+    assert.equal(phase1.getSha256(p.canonicalInput), p.attestationSha256);
+  }
+});
+
+test("v50 phase1: pilot invite onboarding, rescue recorder, and real-session pass vs QA/rescue blocks", () => {
+  const invite = phase1.createPilotInviteLink({
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    baseUrl: "https://stewardmd.in/index.html",
+    invitedBy: "ResearchMD Lead"
+  });
+  assert.match(invite.inviteId, /^rmd_inv_[0-9a-f]{12}$/);
+  assert.ok(invite.inviteUrl.includes("rmd_pilot_invite=" + invite.inviteId));
+  assert.ok(Array.isArray(invite.onboardingChecklist) && invite.onboardingChecklist.length >= 3);
+
+  const qaSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "",
+    authenticatedUser: "",
+    isScriptedQaRun: true
+  });
+  assert.equal(qaSess.isFixture, true, "Empty or QA session must keep isFixture=true");
+  const qaFinal = phase1.finalizePilotSessionBundle(
+    qaSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(qaFinal.isGenuineUnaidedPass, false);
+
+  const rescuedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  assert.equal(rescuedSess.isFixture, false);
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(rescuedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotRescue(rescuedSess, { stepId: "step_3", reason: "Clarified CSV header", assistedBy: "Support", minutesLost: 4 });
+  phase1.recordPilotWouldPay(rescuedSess, true, "Very useful once explained", "INR 999");
+  const rescuedFinal = phase1.finalizePilotSessionBundle(
+    rescuedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
+  );
+  assert.equal(rescuedFinal.totalRescues, 1);
+  assert.equal(rescuedFinal.derivedOutcome.wouldPay, false, "Rescue must force wouldPay=false");
+  assert.equal(rescuedFinal.isGenuineUnaidedPass, false, "Any recorded rescue must block genuine unaided pass");
+
+  const unaidedSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(unaidedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(unaidedSess, true, "Completed from messy Excel to PDF unaided", "INR 999");
+  const fakePkgHash = phase1.getSha256("real_cohort_pkg_payload_v51");
+  const unaidedFinal = phase1.finalizePilotSessionBundle(
+    unaidedSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION", finalPackageSha256: fakePkgHash }
+  );
+  assert.equal(unaidedFinal.isFixture, false);
+  assert.equal(unaidedFinal.totalRescues, 0);
+  assert.equal(unaidedFinal.derivedOutcome.wouldPay, true);
+  assert.equal(unaidedFinal.isGenuineUnaidedPass, true);
+  assert.equal(unaidedFinal.finalPackageSha256, fakePkgHash);
+  assert.equal(phase1.getSha256(unaidedFinal.canonicalBundlePayload), unaidedFinal.bundleSha256);
+
+  // v51 negative tests: unit/contract proofs, empty finalPackageSha256, and synthetic test identity MUST fail as genuine evidence
+  const unitSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_real_looking_sess",
+    authenticatedUser: "Dr. Real Looking Name",
+    authenticatedEmail: "doctor@jssmed.edu.in",
+    isUnitProof: true
+  });
+  assert.equal(unitSess.isFixture, true);
+  assert.equal(unitSess.provenanceMode, "QA_SIMULATED");
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(unitSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(unitSess, true, "Simulated contract check", "INR 999");
+  const unitFinal = phase1.finalizePilotSessionBundle(
+    unitSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION", finalPackageSha256: fakePkgHash }
+  );
+  assert.equal(unitFinal.isFixture, true);
+  assert.equal(unitFinal.provenanceMode, "QA_SIMULATED");
+  assert.equal(unitFinal.isGenuineUnaidedPass, false);
+  assert.equal(unitFinal.derivedOutcome.readiness, "RED");
+  assert.equal(unitFinal.derivedOutcome.submissionBlocked, true);
+  assert.equal(unitFinal.derivedOutcome.wouldPay, false);
+  assert.ok(unitFinal.rejectionReasons.includes("unit_or_harness_proof_rejected"));
+
+  const emptyHashSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_dr_kavya_real_2026",
+    authenticatedUser: "Dr. Kavya Deshpande",
+    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
+  });
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(emptyHashSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(emptyHashSess, true, "No package hash supplied", "INR 999");
+  const emptyHashFinal = phase1.finalizePilotSessionBundle(
+    emptyHashSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION", finalPackageSha256: "" }
+  );
+  assert.equal(emptyHashFinal.isGenuineUnaidedPass, false);
+  assert.equal(emptyHashFinal.derivedOutcome.readiness, "RED");
+  assert.equal(emptyHashFinal.derivedOutcome.wouldPay, false);
+  assert.ok(emptyHashFinal.rejectionReasons.includes("missing_or_invalid_final_package_sha256"));
+
+  const synthSess = phase1.startRealPilotSession({
+    inviteId: invite.inviteId,
+    personaRole: "faculty_cohort",
+    routeKey: "cohort",
+    authenticatedSessionId: "uid_contract_test_only",
+    authenticatedUser: "Dr. Contract Test",
+    authenticatedEmail: "test@example.edu"
+  });
+  for (let i = 1; i <= 5; i++) {
+    phase1.recordPilotStep(synthSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  }
+  phase1.recordPilotWouldPay(synthSess, true, "Synthetic test identity", "INR 999");
+  const synthFinal = phase1.finalizePilotSessionBundle(
+    synthSess,
+    { light: "GREEN", submissionBlocked: false },
+    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION", finalPackageSha256: fakePkgHash }
+  );
+  assert.equal(synthFinal.isFixture, true);
+  assert.equal(synthFinal.isGenuineUnaidedPass, false);
+  assert.ok(synthFinal.rejectionReasons.includes("synthetic_or_test_identity_rejected"));
+
+  const genuineCount = phase1.countGenuinePilotPasses([qaFinal, rescuedFinal, unitFinal, emptyHashFinal, synthFinal]);
+  assert.equal(genuineCount.genuinePasses, 0, "Any mixture of QA/unit/empty-hash/synthetic bundles must count 0 genuine passes");
+  assert.equal(genuineCount.rejectedCount, 5);
+});
+
+test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consistent IEC waiver/example ref, strict ES5", () => {
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  const iecSrc = fs.readFileSync(path.join(ROOT, "research-screen-iec.js"), "utf8");
+  const chkSrc = fs.readFileSync(path.join(ROOT, "research-screen-checklist.js"), "utf8");
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+
+  assert.equal(/IEC\/RMD\/2026\/041/.test(tutSrc), false, "Tutorial must not use realistic fake IEC/RMD/2026/041 ref");
+  assert.match(tutSrc, /EXAMPLE-IEC\/PRACTICE\/001/);
+  assert.match(tutSrc, /key === "case" \? "waiver" : "approved"/);
+  assert.match(tutSrc, /data-rmd-tut-watermark="1"/);
+  assert.match(iecSrc, /data-rmd-iec-mismatch="1"/);
+  assert.match(iecSrc, /box-sizing:\s*border-box/);
+  assert.match(rmdSrc, /input\[type=date\].*min-width:\s*0/);
+  assert.match(chkSrc, /var remReq = remainingRequiredCount\(\)/);
+  assert.match(chkSrc, /item needs you\./);
+  assert.match(chkSrc, /items need you\./);
+  assert.match(rmdSrc, /rmd-shell-tabs-wrap/);
+  assert.match(rmdSrc, /updateTabScrollCues/);
+  assert.match(rmdSrc, /data-rmd-ready-heading="1"/);
+  assert.match(rmdSrc, /Not ready yet - /);
+  assert.equal(/<h3>Ready to submit<\/h3>/.test(rmdSrc), false, "Submit heading must derive from gate state, never static Ready to submit");
+  assert.match(rmdSrc, /\.rmd-tabs-cue\s*\{\s*position:\s*static;/);
+  assert.match(rmdSrc, /\.rmd-step-text\s*\{\s*flex:\s*1 1 100%;[^}]*overflow:\s*visible;/);
+
+  for (const [name, src] of [["research.js", rmdSrc], ["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
+  }
+});
+
+test("v56 Submit ethics gate + Master Chart prepare-only upload lock + strict ES5", () => {
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  const mcSrc = fs.readFileSync(path.join(ROOT, "research-screen-masterchart.js"), "utf8");
+
+  assert.match(rmdSrc, /G\.RMDStore\.get\(proj\.id,\s*"iec",\s*"iec"\)/);
+  assert.match(rmdSrc, /Ethics status is \\"Not submitted\\" while an approval reference is filled/);
+  assert.match(rmdSrc, /Ethics committee approval or waiver is not recorded yet\./);
+  assert.match(rmdSrc, /firstMissing === "iec" \? "Record ethics approval"/);
+
+  assert.match(mcSrc, /function isPatientUploadLocked\(\)/);
+  assert.match(mcSrc, /data-rmd-mc-iec-gate="1"/);
+  assert.match(mcSrc, /data-rmd-mc="upload-locked"/);
+  assert.match(mcSrc, /Patient data upload locked until ethics approval/);
+
+  for (const [name, src] of [["research.js", rmdSrc], ["research-screen-masterchart.js", mcSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
+  }
+});

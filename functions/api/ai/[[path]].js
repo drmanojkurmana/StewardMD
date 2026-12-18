@@ -1406,7 +1406,44 @@ export async function onRequest(context) {
     if (seg === "admin/audit") return json({ audit: await getAudit(store) });
 
     if (seg === "admin/clientlog") {
-      if (request.method === "POST") { await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now()); }
+      if (request.method === "POST") {
+        let cb = {}; try { cb = (await request.json()) || {}; } catch (e) {}
+        if (cb.action === "alert-dryrun") {
+          const dryUrl = String(env.ALERT_WEBHOOK_URL || "").trim();
+          const probe = {
+            kind: "alert_dryrun",
+            level: "fatal",
+            rule: "owner_alert_dryrun",
+            fatalCount: 2,
+            message: String(cb.message || "StewardMD alert webhook dry-run verification").slice(0, 200),
+            url: "https://stewardmd.in/research?redacted=1",
+            ts: Date.now()
+          };
+          if (!dryUrl) {
+            await auditRecord(store, "clientlog", "alert-dryrun-missing-webhook", actorId, Date.now());
+            return json({
+              ok: true,
+              mode: "DRYRUN_MISSING_ALERT_WEBHOOK_URL",
+              delivered: false,
+              missingSecret: "ALERT_WEBHOOK_URL",
+              exactConsoleStep: "npx wrangler pages secret put ALERT_WEBHOOK_URL --project-name=stewardmd",
+              scrubbedPayload: probe
+            });
+          }
+          try {
+            const dr = await fetch(dryUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(probe)
+            });
+            await auditRecord(store, "clientlog", "alert-dryrun-sent:" + dr.status, actorId, Date.now());
+            return json({ ok: true, mode: "LIVE_ALERT_WEBHOOK", delivered: dr.ok, webhookStatus: dr.status, scrubbedPayload: probe });
+          } catch (err) {
+            return json({ ok: false, mode: "LIVE_ALERT_WEBHOOK", delivered: false, error: String(err && err.message || "fetch-failed"), scrubbedPayload: probe }, 502);
+          }
+        }
+        await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now());
+      }
       return json({ errors: await getClientErrors(store) });
     }
 

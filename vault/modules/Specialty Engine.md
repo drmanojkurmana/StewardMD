@@ -20,7 +20,9 @@ drills, notes, explorers). Extracted from [[Ophthalmós]] without changing Ophth
   item, done)})`: the engine loads the deck, builds the FSRS session under `<id>.<level>`, gates Resident with trial
   `clinic.<id>` before any fetch, calls render per case and shows the done screen; `host.openCase(id)` runs one case),
   `_sims` (drills from models; `host.registerSim` replaces a model's placeholder with a custom UI), `_banks`, `_tools`,
-  `_reads`, `_explore` (`host.registerExplorer({id, title, line, open(host, x)})`, painted through
+  `_homes` (`host.registerHome({id, icon, title, line, render(focusSel), enabled?()})`: an extra hub tab beside Learn and
+  Test, also offered on the first-run screen; only "clinic" survives `loadPrefs`, and a switched-off home falls back to
+  Test; Tokós Clinic is the first), `_reads`, `_explore` (`host.registerExplorer({id, title, line, open(host, x)})`, painted through
   `host._exploreUI.frame`).
 - **Models:** plain objects on `window[cfg.models][id]` (contract in the Tokós 2.0 plan). Tool: form from `inputs`,
   `compute(values)` result (string values such as dates render as-is), rule, sources, worked examples (buttons fill the

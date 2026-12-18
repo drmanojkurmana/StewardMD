@@ -1514,10 +1514,212 @@ test("v29 gates: orphan package file check, per-ambiguity route cards, and all 9
 
   // Orchestrator genuine-path checks: ES5 check on modified files via acorn/vm parse
   const vm = require("node:vm");
-  const srcFiles = ["research-phase1-guided.js", "research-screen-manuscript.js", "research-screen-screening.js", "research-submission-gates.js"];
+  const srcFiles = ["research-dataset-engine.js", "research-phase1-guided.js", "research-screen-manuscript.js", "research-screen-screening.js", "research-submission-gates.js"];
   for (const sf of srcFiles) {
     const code = fs.readFileSync(path.join(ROOT, sf), "utf8");
     assert.doesNotThrow(() => new vm.Script(code, { filename: sf }), `${sf} must parse cleanly`);
     assert.equal(/\u2014|\u2013/.test(code) && sf === "research-submission-gates.js", false, `${sf} must not contain em/en dashes`);
   }
+});
+
+test("v47 gates: case-insensitive DOI cross-source dedup derivation & prisma_unverified_duplicate_count", () => {
+  const { computePrismaFromRecords } = require("../research-dataset-engine.js");
+  const exportsArr = [
+    {
+      database: "PubMed (MEDLINE)",
+      fileName: "sr-export-pubmed.csv",
+      fileSha256: "h_pm",
+      records: [
+        { record_id: "PM-1", pmid: "16214599", doi: "10.1016/S0140-6736(05)67145-0", title: "BCG revaccination Brazil" },
+        { record_id: "PM-2", pmid: "18891458", doi: "10.1001/archinternmed.2008.1", title: "Aronson trial" }
+      ]
+    },
+    {
+      database: "OpenAlex",
+      fileName: "sr-export-openalex.csv",
+      fileSha256: "h_oa",
+      records: [
+        { record_id: "OA-2", pmid: "", doi: "10.1016/s0140-6736(05)67145-0", title: "BCG revaccination Brazil" },
+        { record_id: "OA-3", pmid: "", doi: "10.1016/j.unique.2025.01", title: "Unique OpenAlex Trial" }
+      ]
+    }
+  ];
+  const scrClean = [
+    { record_id: "PM-1", pmid: "16214599", consensus_stage: "excluded_title_abstract" },
+    { record_id: "PM-2", pmid: "18891458", consensus_stage: "included" },
+    { record_id: "OA-3", pmid: "", doi: "10.1016/j.unique.2025.01", consensus_stage: "excluded_title_abstract" }
+  ];
+  const derived = computePrismaFromRecords(exportsArr, scrClean);
+  assert.equal(derived.recordsIdentified, 4);
+  assert.equal(derived.derivedCrossSourceDuplicatesCount, 1);
+  assert.equal(derived.crossSourceDuplicatePairs.length, 1);
+  assert.equal(derived.crossSourceDuplicatePairs[0].matchKeyType, "exact_doi_case_insensitive");
+  assert.equal(derived.crossSourceDuplicatePairs[0].sameCaseDoi, false);
+  assert.equal(derived.derivedUniqueUnionCount, 3);
+  assert.equal(derived.dedupPairEvidenced, true);
+  assert.equal(gates.checkPrismaRecordDerivation(derived, exportsArr, scrClean).length, 0);
+
+  // Invented balancing duplicate count (2 claimed when only 1 exact duplicate pair exists) must trigger RED + guidance
+  const scrInvented = scrClean.slice(0, 2);
+  const badPrisma = computePrismaFromRecords(exportsArr, scrInvented);
+  const dupErrs = gates.checkPrismaRecordDerivation(badPrisma, exportsArr, scrInvented);
+  assert.ok(dupErrs.some((e) => e.code === "prisma_unverified_duplicate_count"));
+  const guided = gates.buildGuidedRecovery({ code: "prisma_unverified_duplicate_count", claimedDuplicates: 2, derivedCrossSourceDuplicates: 1, expectedScreened: 3 }, { title: "BCG SR", studyType: "sr" });
+  assert.ok(guided && guided.plainEnglishWhat && guided.exactNextStep && /sr-duplicate-pairs\.csv/i.test(guided.exactNextStep));
+});
+
+test("v48 gates: self_adjudication_detected, blocked_declarations_all_verified_contradiction, and duplicate_checklist_limits_contradiction", () => {
+  const scrBase = [
+    {
+      record_id: "PM-1",
+      consensus_stage: "excluded_title_abstract",
+      disagreement: "no",
+      reviewer1_id: "RuleEngine_Automated_TA_Prefilter",
+      reviewer2_id: "Automated_TA_Prefilter_RuleEngine",
+      reviewer1_timestamp: "",
+      reviewer2_timestamp: "",
+      adjudicator_id: "",
+      resolution_note: "Automated TA exclusion"
+    },
+    {
+      record_id: "PM-2",
+      consensus_stage: "included",
+      disagreement: "yes",
+      reviewer1_id: "R1:Ananya_Subramanian",
+      reviewer2_id: "R2:Rohan_Verma",
+      reviewer1_timestamp: "2026-12-18T00:05:10Z",
+      reviewer2_timestamp: "2026-12-18T00:06:14Z",
+      adjudicator_id: "Adj:Prof_Karthik_Narayanan",
+      resolution_note: "Prof. Karthik Narayanan (third adjudicator) resolved R1 vs R2 disagreement"
+    }
+  ];
+  const provClean = {
+    isFixtureScreening: false,
+    isScriptedQaRun: false,
+    provenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+    screeningModeUsed: "dual_human_reviewer_with_third_adjudicator",
+    authenticatedSessionId: "sess_v48_1",
+    authenticatedUser: "Dr. Ananya Subramanian",
+    reviewers: [
+      { id: "R1:Ananya_Subramanian", name: "Dr. Ananya Subramanian", role: "Independent Reviewer 1" },
+      { id: "R2:Rohan_Verma", name: "Dr. Rohan Verma", role: "Independent Reviewer 2" },
+      { id: "Adj:Prof_Karthik_Narayanan", name: "Prof. Karthik Narayanan", role: "Distinct Third Adjudicator" }
+    ],
+    clinicianWizardEvents: [
+      { record_id: "PM-2", reviewer1_id: "R1:Ananya_Subramanian", reviewer2_id: "R2:Rohan_Verma", adjudicator_id: "Adj:Prof_Karthik_Narayanan", timestamp: "2026-12-18T00:05:10Z", reviewer2_timestamp: "2026-12-18T00:06:14Z" }
+    ]
+  };
+  assert.equal(gates.checkScreeningCsvEventBinding(scrBase, provClean, "2026-12-18T00:00:00Z").length, 0);
+
+  const scrSelfAdj = [
+    scrBase[0],
+    Object.assign({}, scrBase[1], { adjudicator_id: "R1:Ananya_Subramanian", resolution_note: "Single-reviewer clinician adjudication overriding reviewer" })
+  ];
+  const selfIssues = gates.checkScreeningCsvEventBinding(scrSelfAdj, provClean, "2026-12-18T00:00:00Z");
+  assert.ok(selfIssues.some((x) => x.code === "self_adjudication_detected"));
+
+  const blockedFields = {
+    coverLetter: "PREVIEW - SUBMISSION BLOCKED: missing item - Complete: step\nStatus: PREVIEW",
+    declarations: "PREVIEW - SUBMISSION BLOCKED: missing item - Complete: step\nSubmission Status: RED (PREVIEW - SUBMISSION BLOCKED) - All guided intake, ethics, consent, signing, guidelines, and dataset gates verified.",
+    checklistSummary: "Readiness Gate: RED\nJournal Limits Check: UNVERIFIED (check official URL)\nJournal Limits Check: VERIFIED_BY_USER_UPLOAD (SHA-256: abc)"
+  };
+  const blkIssues = gates.checkBlockedEditorStatusFields(blockedFields, true, { title: "Cohort", studyType: "cohort" });
+  assert.ok(blkIssues.some((x) => x.code === "blocked_declarations_all_verified_contradiction"));
+  assert.ok(blkIssues.some((x) => x.code === "duplicate_checklist_limits_contradiction"));
+
+  for (const code of ["self_adjudication_detected", "unbound_signer_identity", "blocked_declarations_all_verified_contradiction", "duplicate_checklist_limits_contradiction"]) {
+    const g = gates.buildGuidedRecovery({ code, selfAdjudicatedIds: ["PM-2"], unboundSigners: ["Prof. Rajeshwari Gowda"] }, { title: "Test", studyType: "sr" });
+    assert.ok(g && g.plainEnglishWhat && g.exactNextStep && !/see above/i.test(g.plainEnglishWhat), "Missing guided recovery for " + code);
+  }
+});
+
+test("v49 gates: checkFullDualHumanScreeningCompleteness blocks partial/automated TA from GREEN and ScreeningWizard supports includeAllRecordsForDualScreening", () => {
+  const partialScr = [
+    {
+      record_id: "PM-AUTO-1",
+      consensus_stage: "excluded_title_abstract",
+      disagreement: "no",
+      reviewer1_id: "RuleEngine_Automated_TA_Prefilter",
+      reviewer2_id: "Automated_TA_Prefilter_RuleEngine",
+      reviewer1_timestamp: "",
+      reviewer2_timestamp: "",
+      adjudicator_id: "",
+      screening_mode: "automated_ta_prefilter_only_by_design"
+    },
+    {
+      record_id: "PM-HUMAN-2",
+      consensus_stage: "included",
+      disagreement: "yes",
+      reviewer1_id: "R1:Ananya_Subramanian",
+      reviewer2_id: "R2:Rohan_Verma",
+      reviewer1_timestamp: "2026-12-18T00:05:10Z",
+      reviewer2_timestamp: "2026-12-18T00:06:14Z",
+      adjudicator_id: "Adj:Prof_Karthik_Narayanan",
+      screening_mode: "dual_human_reviewer_with_third_adjudicator"
+    }
+  ];
+  const authProv = {
+    isFixtureScreening: false,
+    isScriptedQaRun: false,
+    provenanceMode: "AUTHENTICATED_CLINICIAN_SESSION",
+    authenticatedSessionId: "sess_real_dual_v49",
+    authenticatedUser: "Dr. Ananya Subramanian"
+  };
+  const partialIssues = gates.checkFullDualHumanScreeningCompleteness(partialScr, authProv, { studyType: "sr", title: "BCG SR" });
+  assert.ok(partialIssues.some((i) => i.code === "automation_only_ta_exclusion_blocks_green" && i.productLimitCappedRed === true && i.automationOnlyTaCount === 1 && i.guidance && !/see above/i.test(i.guidance.plainEnglishWhat)));
+
+  const fullDualScr = [
+    {
+      record_id: "PM-AUTO-1",
+      consensus_stage: "excluded_title_abstract",
+      disagreement: "no",
+      reviewer1_id: "R1:Ananya_Subramanian",
+      reviewer2_id: "R2:Rohan_Verma",
+      reviewer1_timestamp: "2026-12-18T00:04:01Z",
+      reviewer2_timestamp: "2026-12-18T00:04:49Z",
+      adjudicator_id: "",
+      screening_mode: "dual_human_reviewer_with_third_adjudicator"
+    },
+    partialScr[1]
+  ];
+  assert.equal(gates.checkFullDualHumanScreeningCompleteness(fullDualScr, authProv, { studyType: "sr", title: "BCG SR" }).length, 0);
+
+  require("../research-screen-screening.js");
+  const scrWiz = globalThis.SMD_RESEARCH.screens.screening;
+  const snap = scrWiz.initLocalWizard(partialScr, {
+    includeAllRecordsForDualScreening: true,
+    reviewerName: "Dr. Ananya Subramanian",
+    reviewer2Name: "Dr. Rohan Verma",
+    adjudicatorName: "Prof. Karthik Narayanan",
+    isScriptedQaRun: true
+  });
+  assert.equal(snap.flaggedIds.length, 2, "includeAllRecordsForDualScreening must queue every record");
+  assert.equal(snap.screeningProvenance.srProductLimitCappedRed, true);
+  assert.equal(snap.screeningProvenance.srScreeningProductLimit.automationOnlyGreenClaimAllowed, false);
+
+  // v51 negative test: automated 370-style load test proof (isAutomatedLoadTestProof=true) must NEVER lift the SR RED cap
+  const loadTestSnap = scrWiz.initLocalWizard(fullDualScr, {
+    includeAllRecordsForDualScreening: true,
+    reviewerName: "Dr. Ananya Subramanian",
+    reviewer2Name: "Dr. Rohan Verma",
+    adjudicatorName: "Prof. Karthik Narayanan",
+    screeningMode: "dual_human_reviewer_with_third_adjudicator",
+    isAutomatedLoadTestProof: true,
+    isScriptedQaRun: true,
+    sessionId: "load_test_370_sess"
+  });
+  for (const row of fullDualScr) {
+    scrWiz.recordDualHumanScreeningDecision(row.record_id, row.consensus_stage, row.consensus_stage, {
+      reviewer1Timestamp: "2026-12-18T01:00:01Z",
+      reviewer2Timestamp: "2026-12-18T01:00:25Z"
+    });
+  }
+  const doneLoadSnap = scrWiz.getLocalWizardState();
+  assert.equal(doneLoadSnap.screeningProvenance.isAutomatedLoadTestProof, true);
+  assert.equal(doneLoadSnap.screeningProvenance.srProductLimitCappedRed, true);
+  assert.equal(doneLoadSnap.screeningProvenance.liftsSrRedCap, false);
+  assert.equal(doneLoadSnap.screeningProvenance.srScreeningProductLimit.genuineDualHumanCompletedCount, 0);
+  assert.equal(doneLoadSnap.screeningProvenance.srScreeningProductLimit.simulatedDualHumanCompletedCount, 2);
+  const loadTestGateIssues = gates.checkFullDualHumanScreeningCompleteness(doneLoadSnap.records, doneLoadSnap.screeningProvenance, { studyType: "sr", title: "BCG SR" });
+  assert.ok(loadTestGateIssues.some((i) => i.code === "automated_load_test_cannot_lift_sr_red_cap" && i.productLimitCappedRed === true && i.liftsSrRedCap === false && i.guidance));
 });

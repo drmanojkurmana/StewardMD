@@ -13250,6 +13250,22 @@ a body-level full-screen layer smaller than the glass, in one shared file instea
   is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
 Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
 
+## 2026-12-17 - iPad Settings: other modules' pages open in the right pane, not rebuilt
+Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
+belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
+page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: line icons,
+soft tint for the open row instead of white on solid teal. Typeface stays the Apple system face (SF Pro), as in Apple's Settings.
+
+## 2026-12-17 - Tokós gets a Clinic tab for bedside use
+Owner: "Change UI Ux to make it both usefull for teaching learning and clinical purpose rather than just learning type
+now", then "Build it . Make it perfect. No failures. Use latest standard guidelines values only no hallucinations. Merge
+and Ota". Tokós keeps Learn and Test and gains a third tab, Clinic (emergency cards, doses, dating, quick references,
+grouped calculators). Every clinical value was checked against a current named guideline and cites it; anything that could
+not be confirmed from a readable current guideline was left out, not guessed (list in modules/Tokós.md). The shared
+engine gains `host.registerHome`. Kill switch `smd_tokos_clinic`. Engine and Tokós headings now say "Reference", not
+"Sources", per the owner's standing rule.
+
 ## 2026-12-18 - DeepSeek V4.1 Flash 1214 for MaiK High and all of ResearchMD
 Owner: MaiK High moves from `deepseek:v4.1@flash-1017` to `deepseek:v4.1@flash-1214` (same price on Runware, $0.15 in / $0.60 out per 1M).
 Medium stays `deepseek:v4@flash`, Low stays Luna. ResearchMD used Gemini names that Runware ignored, so Luna answered it;

@@ -126,7 +126,7 @@
     mbbs: T("MBBS", "MBBS"), resident: T("Resident", "रेज़िडेंट"),
     draft: T("AI draft, awaiting specialist review", "AI ड्राफ़्ट, विशेषज्ञ समीक्षा बाकी"),
     learnThis: T("Learn this", "यह सीखें"), min: T("{n} min", "{n} मिनट"),
-    sources: T("Sources and notes", "स्रोत और टिप्पणियाँ"),
+    sources: T("Reference and notes", "संदर्भ और टिप्पणियाँ"),
     loading: T("Loading\u2026", "लोड हो रहा है\u2026"), retry: T("Try again", "फिर कोशिश करें"),
     loadErr: T("This could not load. Check your connection and try again.", "यह लोड नहीं हो सका। कनेक्शन जाँचें और फिर कोशिश करें।"),
     // mechanism

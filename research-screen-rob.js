@@ -502,6 +502,18 @@
     h.push('</div>');
     h.push('</div></div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (st.loaded && !st.studies.length && !st.loading) {
+        SMD.setStepBannerGateLock("rob", {
+          blocked: true,
+          text: "Add or extract included studies before Risk of Bias",
+          ctaLabel: "Fix: Go to Studies",
+          targetTab: "studies"
+        });
+      } else {
+        SMD.setStepBannerGateLock("rob", { blocked: false });
+      }
+    }
     bind(container, role);
   }
 

@@ -1958,7 +1958,7 @@
       "#researchMD .rmd-ai-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-acc); background: var(--rmd-acc-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-fillin-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-warn); background: var(--rmd-warn-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-consent-preview { font-size: 13.5px; color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; }",
-      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-field label { font: 500 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); }",
@@ -1968,7 +1968,7 @@
       "}",
       "#researchMD input::placeholder, #researchMD textarea::placeholder { color: #8a97a3; opacity: 1; }",
       "#researchMD input[type=checkbox] { border-radius: var(--rmd-r-chk, 6px); }",
-      "#researchMD input[type=date] { display: block; }",
+      "#researchMD input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }",
       "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
       "#researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus, #researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus-visible, #researchMD select:focus, #researchMD select:focus-visible, #researchMD textarea:focus, #researchMD textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
@@ -2200,8 +2200,15 @@
       "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 20px 8px; overflow-x: auto; scroll-padding-inline: 20px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 6px; }",
+      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 10px 8px; overflow-x: auto; scroll-padding-inline: 10px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%); }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
+      "#researchMD .rmd-tabs-cue { position: static; transform: none; flex: 0 0 28px; width: 28px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: rgba(255, 253, 249, 0.96); color: var(--rmd-ink); font: 700 17px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 4px rgba(17, 28, 68, 0.10); touch-action: manipulation; }",
+      "#researchMD .rmd-tabs-cue-l { order: 0; }",
+      "#researchMD .rmd-shell-tabs { order: 1; }",
+      "#researchMD .rmd-tabs-cue-r { order: 2; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-tabs-cue-l { display: inline-flex; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-tabs-cue-r { display: inline-flex; }",
       "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-mut); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; touch-action: manipulation; }",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2299,7 +2306,8 @@
       "  #researchMD .rmd-pane-right { padding: 18px 16px 40px; }",
       "  #researchMD .rmd-modal-card { max-width: 880px; }",
       "  #researchMD .rmd-modal-wide { max-width: 880px; }",
-      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; }",
+      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-tabs-cue { display: none !important; }",
       "  #researchMD #rmdHelpWrap { padding: 0 24px; }",
       "  #researchMD .rmd-btn { min-height: 44px; }",
       "  #researchMD .rmd-tab { min-height: 44px; }",
@@ -2395,10 +2403,11 @@
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
-      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-      "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-banner { padding: 7px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-step-line { flex-wrap: wrap; gap: 6px 8px; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 100%; min-width: 0; white-space: normal; line-height: 1.35; display: block; overflow: visible; }",
+      "  #researchMD .rmd-step-actions { width: 100%; justify-content: flex-end; }",
+      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 6px 12px; font-size: 12px; min-height: 44px; }",
       "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
@@ -2944,6 +2953,8 @@
       for (var ji = 0; ji < journey.length; ji++) {
         if (journey[ji] === currentScreen) curIdx = ji;
       }
+      h.push('<div class="rmd-shell-tabs-wrap" data-rmd-tabs-wrap="1">');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll research steps left">&#8249;</button>');
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
@@ -2956,6 +2967,8 @@
       }
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
       h.push('</nav>');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll research steps right">&#8250;</button>');
+      h.push('</div>');
       if (moreOpen) {
         h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
@@ -2982,6 +2995,19 @@
     if (G.requestAnimationFrame) G.requestAnimationFrame(scrollActiveTabsIntoView);
   }
 
+  function updateTabScrollCues() {
+    if (!root) return;
+    var wrap = root.querySelector("[data-rmd-tabs-wrap]");
+    if (!wrap) return;
+    var nav = wrap.querySelector(".rmd-shell-tabs");
+    if (!nav || !nav.clientWidth) return;
+    var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+    var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
+    var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
+    wrap.classList.toggle("has-left", hasLeft);
+    wrap.classList.toggle("has-right", hasRight);
+  }
+
   function scrollActiveTabsIntoView() {
     if (!root) return;
     var navs = root.querySelectorAll(".rmd-shell-tabs");
@@ -2998,11 +3024,35 @@
         nav.scrollLeft = clamped;
       }
     }
+    updateTabScrollCues();
+    if (G.setTimeout) G.setTimeout(updateTabScrollCues, 240);
   }
 
   function bindShellEvents() {
     if (!root) return;
     bindSyncBadgeEvent();
+    var tabWrap = root.querySelector("[data-rmd-tabs-wrap]");
+    if (tabWrap) {
+      var primaryNav = tabWrap.querySelector(".rmd-shell-tabs");
+      if (primaryNav) {
+        primaryNav.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      }
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!primaryNav) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((primaryNav.clientWidth || 240) * 0.65));
+          if (typeof primaryNav.scrollBy === "function") {
+            primaryNav.scrollBy({ left: dir * step, behavior: "smooth" });
+          } else {
+            primaryNav.scrollLeft += dir * step;
+          }
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+      updateTabScrollCues();
+    }
 
     var closeBtn = root.querySelector('[data-rmd="close"]');
     if (closeBtn) {
@@ -4044,6 +4094,51 @@
     }
   }
 
+  function setStepBannerGateLock(screenName, lockState) {
+    if (!root || currentScreen !== screenName) return;
+    var banner = root.querySelector('[data-rmd="proj-progress"]');
+    if (!banner) return;
+    var store = SMD.store;
+    var proj = store && store.getActiveProject ? store.getActiveProject() : null;
+    if (!proj || proj.tutorial) return;
+    var journey = journeyFor(proj);
+    var idx = -1;
+    for (var i = 0; i < journey.length; i++) {
+      if (journey[i] === screenName) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var textEl = banner.querySelector(".rmd-step-text");
+    var nextBtn = banner.querySelector(".rmd-step-next");
+    var label = TAB_LABELS[screenName] || (HELP[screenName] && HELP[screenName].name) || screenName;
+    if (lockState && lockState.blocked) {
+      if (textEl) {
+        var lockedTip = lockState.text || (screenName === "masterchart"
+          ? "Prepare-only (patient upload locked until ethics approval)"
+          : "Prepare-only (drafting & approval locked until prerequisites)");
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + ': ' + esc(lockedTip);
+      }
+      if (nextBtn) {
+        var targetScreen = lockState.targetTab || (lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec"));
+        var ctaLabel = lockState.ctaLabel || (lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart");
+        nextBtn.textContent = ctaLabel;
+        nextBtn.removeAttribute("data-help-sel");
+        nextBtn.setAttribute("data-help-fallback", targetScreen);
+      }
+      banner.setAttribute("data-rmd-step-locked", "1");
+    } else {
+      var tip = STEP_TIPS[screenName] || "";
+      var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
+      if (textEl) {
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
+      }
+      if (nextBtn && nextName) {
+        nextBtn.textContent = "Next: " + (TAB_LABELS[nextName] || nextName);
+        nextBtn.setAttribute("data-help-fallback", nextName);
+      }
+      banner.removeAttribute("data-rmd-step-locked");
+    }
+  }
+
   function practiceCardHtml(proj) {
     var h = '<div class="rmd-p2-screen"><div class="rmd-card rmd-practice-card">';
     if (proj.practice) {
@@ -4284,11 +4379,18 @@
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
+      var readIecRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "iec", "iec").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
-        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; })
+        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
+        readIecRec
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -4305,7 +4407,8 @@
       var checklist = res[1] && (res[1].checklist || res[1]);
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
-      var formatCheck = res[4] || null;
+      var iecRec = res[4] || null;
+      var formatCheck = res[5] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4378,23 +4481,44 @@
         { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
         { done: checklistDone, yes: "The reporting checklist is complete.", no: "Some reporting checklist items are still missing.", screen: "checklist" }
       ];
+      var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
+      var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver");
+      var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch);
+      if (needsIecGate) {
+        items.push({
+          done: iecCleared,
+          yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
+          no: iecMismatch
+            ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
+            : "Ethics committee approval or waiver is not recorded yet.",
+          screen: "iec"
+        });
+      }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
       var allDone = true;
+      var missingCount = 0;
       var firstMissing = "";
-      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
-      h += '<h3>Ready to submit</h3>';
-      h += '<ul class="rmd-ready-list">';
+      var rowsHtml = "";
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        if (!it.done) { allDone = false; if (!firstMissing) firstMissing = it.screen; }
-        h += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
+        if (!it.done) { allDone = false; missingCount++; if (!firstMissing) firstMissing = it.screen; }
+        rowsHtml += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
       }
+      var readyHeading = allDone
+        ? "Ready to submit"
+        : ("Not ready yet - " + missingCount + (missingCount === 1 ? " thing missing" : " things missing"));
+      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
+      h += '<h3 data-rmd-ready-heading="1">' + esc(readyHeading) + '</h3>';
+      h += '<ul class="rmd-ready-list">';
+      h += rowsHtml;
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : "Fill in the study counts");
+        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : "Fill in the study counts"));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
       }
       h += '</div>';
@@ -4606,7 +4730,7 @@
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
-        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Complete approval and checklist items above to unlock submit.</span>';
+        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">' + (needsIecGate ? 'Complete approval, ethics, and checklist items above to unlock submit.' : 'Complete approval and checklist items above to unlock submit.') + '</span>';
         h += '  </div>';
       }
       h += '</div>';
@@ -5072,6 +5196,7 @@
     getSyncBadgeHtml: getSyncBadgeHtml,
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
+    setStepBannerGateLock: setStepBannerGateLock,
     getResumeScreen: getResumeScreen
   };
 

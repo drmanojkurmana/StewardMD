@@ -217,4 +217,30 @@ describe("Submit (ready) screen single source of truth (BUG-09)", () => {
     assert.equal((html.match(/>The Lancet</g) || []).length, 1, "The Lancet appears once in Target Journal dropdown");
     assert.ok(html.indexOf("Some reporting checklist items are still missing.") >= 0, "unpersisted format-check fail prevents premature Done pill");
   });
+
+  test("Cohort study with unapproved ethics / mismatch reference adds Missing ethics item and keeps Submit blocked", async () => {
+    const sb = createSandbox({
+      "/v1/checklists/strobe": { checklist: CARE },
+      "/v1/projects/p2/checklist-snapshot": { snapshot: { checklistManual: { strobe: { checklist_approval: JSON.stringify({ approved: true, guidelineId: "strobe", approvedAt: 1770000000000 }) } } } },
+      "/v1/projects/p2/manuscript": { manuscript: { id: "m2", status: "approved", sections: [] } },
+      "/v1/projects/p2/format-check": { checks: [{ check: "word_count", status: "pass", label: "Manuscript word count" }] }
+    });
+    sb.win.SMD_RESEARCH.store = {
+      getActiveProject: function () {
+        return { id: "p2", serverId: "p2", title: "Cohort ethics test", studyType: "Cohort" };
+      }
+    };
+    sb.win.RMDStore = {
+      get: function () {
+        return Promise.resolve({ status: "none", reference: "Aaaaaaa", date: "" });
+      }
+    };
+    const container = createContainer();
+    await renderReadyAsync(sb, container);
+    const html = container.innerHTML;
+    assert.ok(html.indexOf("Not ready yet - 1 thing missing") >= 0, "cohort ethics mismatch must block ready heading");
+    assert.ok(html.indexOf("Ethics status is &quot;Not submitted&quot; while an approval reference is filled") >= 0 || html.indexOf("Not submitted") >= 0, "mismatch guidance must appear in Missing list");
+    assert.ok(html.indexOf("Record ethics approval") >= 0, "CTA points directly to ethics screen");
+    assert.ok(/data-rmd="submit-paper"[^>]* disabled/.test(html), "Confirm & Submit Paper stays disabled");
+  });
 });

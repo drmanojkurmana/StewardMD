@@ -269,28 +269,96 @@
     paint(top("Leave capture", c.procedure === "colon" ? "Colonoscopy" : "OGD", patientLine(c),
       '<button class="erp-finish" data-act="toreview">Review</button>') +
       '<div class="erp-live">' +
-      (src === "none" ? "" : '<div class="erp-stage" id="erpStage"><div class="erp-vid" id="erpVid"></div><svg class="erp-quad" id="erpQuad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>' +
-        '<div class="erp-lost" id="erpLost" hidden>' + icon("videocam_off") + "<span>No picture. Check the monitor and the camera.</span></div></div>") +
+      // Viewfinder first: it is what the clinician aims. The outline and the dimmed surround show the part that is kept.
+      (src === "none" ? "" : '<section class="erp-vf" aria-label="Camera">' +
+        '<div class="erp-stage" id="erpStage"><div class="erp-vid" id="erpVid"></div>' +
+        '<svg class="erp-quad" id="erpQuad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>' +
+        '<span class="erp-vf-rec" id="erpVfRec" hidden><i aria-hidden="true"></i>REC</span>' +
+        '<p class="erp-guide" id="erpGuide" role="status" aria-live="polite" hidden></p>' +
+        '<div class="erp-lost" id="erpLost" hidden>' + icon("videocam_off") + "<span>No picture. Check the monitor and the camera.</span></div></div>" +
+        '<div class="erp-shutter-row"><button type="button" class="erp-side" data-act="prevview">' + icon("history") + "<span>Previous view</span></button>" +
+        '<button type="button" class="erp-shutter" data-act="capture" aria-label="Capture photo now"><span aria-hidden="true"></span></button>' +
+        '<button type="button" class="erp-side" data-act="calibrate">' + icon("crop_free") + "<span>Adjust screen</span></button></div></section>") +
+      // The dictation bar: right under the picture, so the clinician sees at a glance whether the phone hears them.
+      '<section class="erp-rec" id="erpRec" data-state="starting" aria-label="Dictation">' +
+        '<div class="erp-rec-row"><span class="erp-rec-dot" aria-hidden="true"></span>' +
+        '<span class="erp-rec-lab" id="erpRecLab" role="status" aria-live="polite">Starting microphone</span>' +
+        '<span class="erp-rec-time" id="erpRecTime"></span>' +
+        '<span class="erp-meter" id="erpMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
+        '<span class="erp-rec-sp"></span>' +
+        (V.canTime() ? '<button type="button" class="erp-rec-ic" data-act="mic" aria-label="Choose microphone">' + icon("headset_mic") + "</button>" : "") +
+        '<button type="button" class="erp-rec-btn" data-act="pausevoice" id="erpPause">' + icon("pause") + "Pause</button></div>" +
+        '<p class="erp-rec-live" id="erpLive"></p></section>' +
       '<div class="erp-chips" id="erpChips"></div>' +
-      (src === "none" ? "" : '<div class="erp-row3"><button class="erp-btn" data-act="capture">' + icon("photo_camera") + "Capture now</button>" +
-        '<button class="erp-btn" data-act="prevview">' + icon("history") + "Previous view</button>" +
-        '<button class="erp-btn" data-act="calibrate">' + icon("crop_free") + "Screen corners</button></div>") +
       '<div id="erpAsk"></div><div id="erpTray"></div>' +
-      '<div class="erp-row3"><button class="erp-btn" data-act="pausevoice" id="erpPause">' + icon("pause") + "Pause</button>" +
-      '<button class="erp-btn" data-act="undo">' + icon("undo") + "Undo</button>" +
+      '<div class="erp-row2"><button class="erp-btn" data-act="undo">' + icon("undo") + "Undo</button>" +
       '<button class="erp-btn" data-act="toreview">' + icon("checklist") + "Finish</button></div>" +
       '<form class="erp-type" id="erpType"><input id="erpTypeIn" placeholder="Type a finding, for example: antrum, 8 mm ulcer, clean base" autocomplete="off" spellcheck="false"><button class="erp-btn" type="submit">Add</button></form>' +
       '<h2 class="erp-h2">Findings</h2><div id="erpFind" class="erp-find"></div>' +
       '<h2 class="erp-h2">What was heard</h2><ol id="erpHeard" class="erp-heard" reversed></ol>' +
       "</div>");
-    paintFindings(); paintHeard(); paintAsk(); paintTray(); paintChips();
+    paintFindings(); paintHeard(); paintAsk(); paintTray(); paintChips(); paintRec();
+  }
+  // Recording bar. State words are what the clinician needs to act on; the meter shows the phone hears sound.
+  var REC = {
+    starting: ["", "Starting microphone"], downloading: ["", "Getting speech ready"], listening: ["on", "Recording"],
+    paused: ["warn", "Paused"], interrupted: ["warn", "Paused by the phone (a call or another app)"], resuming: ["", "Starting microphone"],
+    error: ["bad", "Microphone stopped"], stopped: ["", "Microphone off"], typed: ["", "Typing only: this build has no dictation"]
+  };
+  function paintRec() {
+    var bar = $("erpRec"); if (!bar) return;
+    var v = st.voice, s = v ? v.state : "stopped", r = REC[s] || ["", s];
+    bar.setAttribute("data-state", s);
+    bar.className = "erp-rec" + (r[0] ? " erp-rec-" + r[0] : "");
+    var lab = r[1];
+    if (s === "downloading" && st.recPct != null) lab += " " + Math.round(st.recPct * 100) + "%";
+    var l = $("erpRecLab"); if (l && l.textContent !== lab) l.textContent = lab;
+    var b = $("erpPause");
+    if (b) {
+      var retry = s === "error" || s === "stopped" || s === "interrupted";
+      var html = retry ? icon("mic") + "Try again" : (s === "paused" ? icon("mic") + "Resume" : icon("pause") + "Pause");
+      if (b.innerHTML !== html) b.innerHTML = html;
+      b.setAttribute("data-act", retry ? "retryvoice" : "pausevoice");
+      b.disabled = s === "typed";
+    }
+    var m = $("erpMeter"); if (m) m.hidden = !(v && v.engine === "live" && s === "listening");
+    if (s === "listening" && !st.recAt) st.recAt = Date.now();
+    if (s !== "listening") st.recAt = 0;
+    if (s !== "listening") paintLevel(0);
+    paintRecTime(); paintLiveText();
+  }
+  function paintRecTime() {
+    var t = $("erpRecTime"); if (!t) return;
+    var sec = st.recAt ? Math.floor((Date.now() - st.recAt) / 1000) : -1;
+    var txt = sec < 0 ? "" : Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+    if (t.textContent !== txt) t.textContent = txt;
+  }
+  // The meter: five bars, each lighting at a higher level. Level from the live engine is RMS (quiet speech ~0.02-0.1).
+  function paintLevel(v) {
+    var m = $("erpMeter"); if (!m) return;
+    var x = Math.min(1, Math.sqrt(Math.max(0, v) * 8)), bars = m.children;
+    for (var i = 0; i < bars.length; i++) { var on = x > (i + 0.5) / bars.length; if (bars[i].className !== (on ? "on" : "")) bars[i].className = on ? "on" : ""; }
+  }
+  // What the phone is hearing now (not settled) after the last settled words; a prompt while nothing has been said.
+  function paintLiveText() {
+    var p = $("erpLive"); if (!p) return;
+    var v = st.voice, s = v ? v.state : "";
+    var html;
+    if (st.recPartial) html = (st.recLast ? '<span class="erp-rec-last">' + esc(st.recLast) + "</span> " : "") + '<span class="erp-rec-now">' + esc(st.recPartial) + "</span>";
+    else if (st.recLast) html = '<span class="erp-rec-last">' + esc(st.recLast) + "</span>";
+    else if (s === "listening") html = '<span class="erp-mut">' + (v.engine === "live" ? "Speak now. Your words appear here as you say them." : "Speak now. Your words appear here a few seconds after you say them.") + "</span>";
+    else if (s === "downloading") html = '<span class="erp-mut">First use on this phone: the speech model is being set up. Stay on Wi-Fi.</span>';
+    else if (s === "error" || s === "stopped") html = '<span class="erp-mut">Nothing is being heard. Tap Try again, or type below.</span>';
+    else html = "";
+    if (p.innerHTML !== html) p.innerHTML = html;
   }
   function startSources() {
     var c = st.c; if (!c) return;
     var src = (c.meta && c.meta.source) || "camera";
     if (src !== "none" && !st.pipe) {
       var cal = (st.settings.calibration || {})[src === "network" || src === "capture" ? src : "camera"] || null;
-      st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
+      st.det = { mode: cal && cal.quad ? "saved" : "auto", hits: 0, cand: null, at: 0, warn: {} };
+      st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); detectTick(); paintVf(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
       var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } :
         (src === "capture" ? { kind: "native", label: "Capture device" } : { kind: "camera", label: "Phone camera" });
       st.src = spec;
@@ -304,7 +372,76 @@
     var v = st.pipe.video; v.className = "erp-video";
     if (v.parentNode !== box) { box.innerHTML = ""; box.appendChild(v); }
     try { v.play(); } catch (e) {}
+    fitStage(); drawQuad(); paintVf();
+  }
+  // The stage takes the camera's own shape (no stretching), capped so the controls stay on screen.
+  function fitStage() {
+    var s = $("erpStage"), v = st.pipe && st.pipe.video; if (!s || !v || !v.videoWidth) return;
+    var ar = v.videoWidth + " / " + v.videoHeight;
+    if (s.getAttribute("data-ar") === ar) return;
+    s.setAttribute("data-ar", ar); s.style.aspectRatio = ar;
+    s.style.setProperty("--vfw", v.videoWidth); s.style.setProperty("--vfh", v.videoHeight);
+  }
+
+  /* ---------- finding the monitor in the camera picture ----------
+     Phone camera only (network and capture-device feeds are the screen already). Every half second until locked, the
+     brightest screen-shaped area is looked for; three matching sightings in a row lock it, and only that area is kept.
+     After locking it keeps checking every 1.5 s, so a phone that moves follows the monitor. Corners the clinician set by
+     hand, or "use the whole picture", stop the automatic search until they ask for it again. */
+  function quadMove(a, b, vw, vh) { var m = 0; for (var i = 0; i < 4; i++) m = Math.max(m, Math.abs(a[i].x - b[i].x) / vw, Math.abs(a[i].y - b[i].y) / vh); return m; }
+  function detectTick() {
+    var p = st.pipe, d = st.det;
+    if (!p || !d || !st.src || st.src.kind !== "camera" || st.calib || d.mode === "manual" || d.mode === "whole") return;
+    var v = p.video; if (!v || !v.videoWidth || p.status.state !== "live") return;
+    var now = Date.now(); if (now - d.at < (p.quad ? 1500 : 500)) return; d.at = now;
+    var vw = v.videoWidth, vh = v.videoHeight, prop = null;
+    try { prop = C.proposeCorners(v); } catch (e) { prop = null; }
+    if (!prop || prop.confidence < 0.5) { d.hits = 0; d.cand = null; drawQuad(); return; }
+    if (p.quad && quadMove(p.quad, prop.quad, vw, vh) < 0.06) { d.hits = 0; d.cand = null; return; }   // still the same screen
+    d.hits = d.cand && quadMove(d.cand, prop.quad, vw, vh) < 0.03 ? d.hits + 1 : 1;
+    d.cand = prop.quad;
+    if (d.hits >= 3) {
+      p.quad = prop.quad; p.prevLuma = null; d.mode = "auto"; d.hits = 0; d.cand = null;
+      var all = st.settings.calibration || {}; all.camera = { quad: prop.quad, at: now, auto: true };
+      st.settings.calibration = all; S.setSetting("calibration", all).catch(function () {});
+    }
     drawQuad();
+  }
+  // On-camera instructions: one line, the one thing to do now. A picture problem shows only after 1.5 s, so a single
+  // blurred frame while the scope moves does not flash a warning.
+  var TIPS = [["Image is blank", "The monitor looks blank. Check the endoscope is on."], ["Image looks frozen", "The picture looks frozen. Check the endoscope monitor."],
+    ["View may be blocked", "Something is in front of the camera."], ["Too bright or glare", "Glare on the monitor. Tilt the phone a little."],
+    ["Too dark", "Too dark. Move closer or turn the monitor brightness up."], ["Screen flicker bands", "Flicker bands. Move the phone a little further back."],
+    ["Image is blurred", "Blurred. Hold the phone still."]];
+  function warnTip(s) {
+    var d = st.det || {}, seen = d.warn || (d.warn = {}), w = s.warnings || [], now = Date.now();
+    Object.keys(seen).forEach(function (k) { if (w.indexOf(k) < 0) delete seen[k]; });
+    for (var i = 0; i < TIPS.length; i++) {
+      if (w.indexOf(TIPS[i][0]) < 0) continue;
+      if (!seen[TIPS[i][0]]) seen[TIPS[i][0]] = now;
+      if (now - seen[TIPS[i][0]] >= 1500) return { tone: "warn", text: TIPS[i][1] };
+    }
+    return null;
+  }
+  function vfGuide() {
+    var p = st.pipe; if (!p) return null;
+    var s = p.status || {}, cam = st.src && st.src.kind === "camera", d = st.det || {};
+    if (s.state === "error") return { tone: "bad", text: cam ? "The camera could not start. Allow camera access for StewardMD in Settings, then start again." : "The video could not start. Check the device and start again." };
+    if (s.state === "lost") return null;   // the No picture panel says it
+    if (s.state !== "live") return { tone: "", text: cam ? "Starting camera" : "Connecting to the video" };
+    if (!cam) return warnTip(s) || { tone: "ok", text: "Recording the video feed" };
+    if (d.mode === "whole") return { tone: "warn", text: "Recording the whole picture. Tap Adjust screen to keep only the monitor." };
+    if (!p.quad) return d.cand ? { tone: "", text: "Monitor found. Hold the phone still." } : { tone: "", text: "Point the camera at the endoscopy monitor. Keep the whole screen in the picture." };
+    return warnTip(s) || { tone: "ok", text: "Recording the monitor screen only" };
+  }
+  function paintVf() {
+    var g = $("erpGuide"); if (!g) return;
+    fitStage();
+    var m = vfGuide(), cls = "erp-guide" + (m && m.tone ? " erp-guide-" + m.tone : "");
+    if (g.className !== cls) g.className = cls;
+    if (m && g.textContent !== m.text) g.textContent = m.text;
+    g.hidden = !m;
+    var r = $("erpVfRec"); if (r) r.hidden = !(st.pipe && st.pipe.status.state === "live");
   }
   function startVoice() {
     var c = st.c;
@@ -314,17 +451,23 @@
       clock: st.pipe ? st.pipe.clock : null,      // speech times go on the capture clock when the build reports them
       allowBluetooth: mic.bt,
       inputUID: mic.uid,
-      onUtterance: onUtterance,
-      onState: function () { paintChips(); var b = $("erpPause"); if (b) b.innerHTML = st.voice && st.voice.state === "paused" ? icon("mic") + "Resume" : icon("pause") + "Pause"; },
-      onError: function (t) { toast(t); }
+      onUtterance: function (u) { st.recLast = u.text; onUtterance(u); paintLiveText(); },
+      onPartial: function (t) { st.recPartial = t || ""; paintLiveText(); },
+      onLevel: function (lv) { paintLevel(lv); },
+      onProgress: function (p) { st.recPct = p; paintRec(); },
+      onState: function () { paintChips(); paintRec(); },
+      onError: function (t) { toast(t); paintRec(); }
     });
+    st.recPartial = ""; st.recLast = ""; st.recPct = null; st.recAt = 0;
+    if (!st.recTick) st.recTick = setInterval(paintRecTime, 1000);
     st.voice.start();
-    paintChips();
+    paintChips(); paintRec();
   }
   function stopLive() {
     if (st.pipe) { try { st.pipe.stop("leave"); } catch (e) {} st.pipe = null; }
     if (st.voice) { try { st.voice.stop(); } catch (e) {} st.voice = null; }
-    st.src = null; st.calib = null;
+    if (st.recTick) { clearInterval(st.recTick); st.recTick = null; }
+    st.src = null; st.calib = null; st.det = null;
   }
   function leaveLive() {
     openSheet('<h2 class="erp-h2">Leave capture?</h2><p>The camera and microphone stop and the last 30 seconds of video are discarded. The report stays as a draft.</p>' +
@@ -415,23 +558,8 @@
   function paintChips() {
     var box = $("erpChips"); if (!box) return;
     var out = [];
-    if (st.pipe) {
-      var s = st.pipe.status;
-      var lab = { idle: "Video off", starting: "Starting video", live: "Video live", lost: "No picture", error: "Video error" }[s.state] || s.state;
-      out.push(chip(s.state === "live" ? "ok" : (s.state === "starting" ? "" : "bad"), "videocam", lab));
-      (s.warnings || []).slice(0, 3).forEach(function (w) { out.push(chip("warn", "warning", w)); });
-      if (s.state === "live") out.push(chip("", "timer", Math.min(30, Math.round(((s.buffered || 0) / st.pipe.fps))) + " s kept"));
-      if (!st.pipe.quad) out.push(chip("warn", "crop_free", "Screen corners not set"));
-    }
-    if (st.voice) {
-      var vs = st.voice.state, eng = st.voice.engine;
-      var vl = eng === "typed" ? "Typing only (no dictation in this build)" : ({ listening: "Listening", paused: "Paused", starting: "Starting dictation", error: "Dictation stopped", downloading: "Downloading speech model" }[vs] || vs);
-      var vchip = chip(vs === "listening" ? "ok" : (vs === "error" ? "bad" : ""), eng === "typed" ? "keyboard" : "mic", vl);
-      // Builds that can list microphones make the dictation chip open the microphone choice.
-      if (eng !== "typed" && V.canTime()) vchip = vchip.replace('<span class="erp-chip', '<button type="button" data-act="mic" aria-label="Choose microphone" class="erp-chip').replace(/<\/span>$/, "</button>");
-      out.push(vchip);
-      if (st.pipe) out.push(chip("", "image_search", st.voice.timed() ? "Photo for each finding: matched to when you spoke" : "Photo for each finding: you choose"));
-    }
+    // Camera state and picture problems are on the picture itself (paintVf); dictation state is in its bar (paintRec).
+    if (st.voice && st.pipe) out.push(chip("", "image_search", st.voice.timed() ? "Photo for each finding: matched to when you spoke" : "Photo for each finding: you choose"));
     box.innerHTML = out.join("");
   }
   function chip(tone, ic, text) { return '<span class="erp-chip ' + (tone ? "erp-" + tone : "") + '">' + icon(ic) + esc(text) + "</span>"; }
@@ -503,17 +631,21 @@
     var q = prop ? prop.quad : [{ x: vw * 0.1, y: vh * 0.1 }, { x: vw * 0.9, y: vh * 0.1 }, { x: vw * 0.9, y: vh * 0.9 }, { x: vw * 0.1, y: vh * 0.9 }];
     st.calib = { quad: q, vw: vw, vh: vh, drag: -1, found: !!prop };
     drawQuad();
-    openSheet('<h2 class="erp-h2">Screen corners</h2><p>' + (prop ? "The monitor was found. Drag a corner if it is off, then save." : "The monitor was not found. Drag the four corners onto the monitor's picture, then save.") + "</p>" +
+    openSheet('<h2 class="erp-h2">Adjust screen</h2><p>' + (prop ? "The monitor was found. Drag a corner if it is off, then save. Only the area inside is recorded." : "The monitor was not found. Drag the four corners onto the monitor's picture, then save. Only the area inside is recorded.") + "</p>" +
       '<p class="erp-small erp-mut">Hold the phone still. Focus and exposure are locked where the phone allows it.</p>' +
-      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="savecorners">Save corners</button><button class="erp-btn" data-act="clearcorners">Use the whole picture</button></div>', { calib: true });
+      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="savecorners">Save corners</button><button class="erp-btn" data-act="clearcorners">Use the whole picture</button></div>' +
+      (st.src && st.src.kind === "camera" ? '<button class="erp-btn erp-wide" data-act="redetect">' + icon("center_focus_strong") + "Find the screen again</button>" : ""), { calib: true });
   }
   function drawQuad() {
     var svg = $("erpQuad"); if (!svg) return;
-    var p = st.pipe, cal = st.calib, q = cal ? cal.quad : (p && p.quad);
+    var p = st.pipe, cal = st.calib, cand = !cal && p && !p.quad && st.det && st.det.cand;
+    var q = cal ? cal.quad : (p && (p.quad || cand));
     var vw = cal ? cal.vw : (p && p.video && p.video.videoWidth), vh = cal ? cal.vh : (p && p.video && p.video.videoHeight);
-    if (!q || !vw) { svg.innerHTML = ""; return; }
+    if (!q || !vw) { if (svg.innerHTML) svg.innerHTML = ""; return; }
     var pts = q.map(function (pt) { return (pt.x / vw * 100).toFixed(2) + "," + (pt.y / vh * 100).toFixed(2); });
-    svg.innerHTML = '<polygon points="' + pts.join(" ") + '" class="erp-qpoly"/>' + (cal ? q.map(function (pt, i) { return '<circle cx="' + (pt.x / vw * 100).toFixed(2) + '" cy="' + (pt.y / vh * 100).toFixed(2) + '" r="3.2" class="erp-qdot" data-corner="' + i + '"/>'; }).join("") : "");
+    // Locked: everything outside the screen is dimmed, so the clinician sees exactly what is kept. Searching: a dashed guess.
+    var dim = !cal && !cand ? '<path class="erp-qdim" fill-rule="evenodd" d="M0,0H100V100H0Z M' + pts.join(" L") + 'Z"/>' : "";
+    svg.innerHTML = dim + '<polygon points="' + pts.join(" ") + '" class="erp-qpoly' + (cand ? " erp-qcand" : "") + '"/>' + (cal ? q.map(function (pt, i) { return '<circle cx="' + (pt.x / vw * 100).toFixed(2) + '" cy="' + (pt.y / vh * 100).toFixed(2) + '" r="3.2" class="erp-qdot" data-corner="' + i + '"/>'; }).join("") : "");
     svg.classList.toggle("erp-edit", !!cal);
   }
   function cornerPointer(ev) {
@@ -533,12 +665,21 @@
     var p = st.pipe, cal = st.calib; st.calib = null;
     var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture" : "camera");
     var all = st.settings.calibration || {};
-    if (clear) { delete all[key]; if (p) p.quad = null; }
-    else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } }
+    if (clear) { delete all[key]; if (p) p.quad = null; if (st.det) st.det.mode = "whole"; }
+    else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } if (st.det) st.det.mode = "manual"; }
     else { toast("Those corners are too close together."); }
     st.settings.calibration = all;
     S.setSetting("calibration", all).catch(function () {});
-    closeSheet(); drawQuad(); paintChips();
+    closeSheet(); drawQuad(); paintChips(); paintVf();
+  }
+  // Back to automatic: forget the hand-set corners and look for the monitor again.
+  function redetect() {
+    var p = st.pipe; st.calib = null;
+    if (p) { p.quad = null; p.prevLuma = null; }
+    st.det = { mode: "auto", hits: 0, cand: null, at: 0, warn: {} };
+    var all = st.settings.calibration || {}; delete all.camera; st.settings.calibration = all;
+    S.setSetting("calibration", all).catch(function () {});
+    closeSheet(); drawQuad(); paintVf();
   }
 
   /* ---------- finding editor ---------- */
@@ -909,9 +1050,11 @@
     if (act === "calibrate") return calibrate();
     if (act === "savecorners") return saveCorners(false);
     if (act === "clearcorners") return saveCorners(true);
+    if (act === "redetect") return redetect();
     if (act === "mic") return micSheet();
     if (act === "micbt") { var mp = micPref(); mp.bt = !mp.bt; if (!mp.bt) mp.uid = null; saveMic(mp); restartVoice(); return micSheet(); }
     if (act === "micuse") { var mq = micPref(); mq.uid = id || null; saveMic(mq); closeSheet(); restartVoice(); return; }
+    if (act === "retryvoice") { if (st.voice) restartVoice(); else if (st.c) startVoice(); return; }
     if (act === "pausevoice") { if (!st.voice) return; if (st.voice.state === "paused") st.voice.resume(); else st.voice.pause(); return; }
     if (act === "undo") { if (c) { M.undoLast(c); save(); paintFindings(); paintHeard(); paintTray(); } return; }
     if (act === "dismissask") { st.ask.splice(Number(id), 1); paintAsk(); return; }
