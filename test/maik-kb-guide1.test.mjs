@@ -57,7 +57,7 @@ test("iOS: the guideline book uses the native Rust search when the app has it, a
     ios({ MaikBook: {} });
     let KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true);
-    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 30630656, "book + index + dictionary + vectors");
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968, "book + index + dictionary + vectors");
     ios({});   // 2.1 (66) and older: no MaikBook plugin
     KB = load(kv);
     assert.equal(KB.GUIDE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, true);
@@ -73,7 +73,7 @@ test("Android: the guideline book uses the Rust search only with the new plugin;
     android({ MaikBook: {} });
     let KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
-    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 30630656, "same files as iPhone");
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968, "same files as iPhone");
     android({});   // Android build without the plugin: exactly the old behaviour
     KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
@@ -142,28 +142,6 @@ test("smaller search files: new phones get them, a phone that already has the fu
   globalThis.window = { Capacitor: { getPlatform: () => "ios", isNativePlatform: () => true, Plugins: { MaikBook: {} } } };
   try {
     assert.equal(load(full).TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "no second download");
-    assert.equal(load({ ...full, "smd_maik_kb_installed:maik-kb-guide1.mbx": "0" }).TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 30630656);
+    assert.equal(load({ ...full, "smd_maik_kb_installed:maik-kb-guide1.mbx": "0" }).TOTAL_BYTES, 154827810 + 150050814 + 8045472 + 91891968);
   } finally { delete globalThis.window; }
-});
-
-test("the query vector is cut to the vector file's size and kept at unit length", async () => {
-  const sent = {};
-  const MaikBook = { open: async () => ({}), close: async () => ({}), openVec: async (o) => { sent.dims = o.dims; return {}; },
-    vecSearch: async (o) => { sent.req = JSON.parse(o.req); return { json: '{"hits":[[0.9,7]]}' }; } };
-  const size = { "maik-kb-guide1.jsonl": 154827810, "maik-kb-guide1-s.mbx": 150050814, "maik-kb-guide1.mbd": 8045472, "maik-kb-guide1-s.vec-q8.i8": 30630656 };
-  const Filesystem = { stat: async (o) => ({ size: size[o.path.split("/").pop()] || 0 }), mkdir: async () => ({}), getUri: async (o) => ({ uri: "file:///" + o.path }), deleteFile: async () => ({}) };
-  const kv = { "stewardmd.maikPack": "clinical-kompact-v1" };
-  globalThis.window = { Capacitor: { getPlatform: () => "ios", isNativePlatform: () => true, convertFileSrc: (u) => u, Plugins: { Filesystem, MaikBook } },
-    SMD_MAIK_BOOK_NATIVE: { parseDict: () => ({}), NativeBook: function (d, be) { this.be = be; this.n = 119651; } } };
-  const oldFetch = globalThis.fetch; globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
-  try {
-    load(kv);   // learn the pinned hashes from the source, then mark every file as installed
-    const src = (await import("node:fs")).readFileSync(STORE, "utf8");
-    for (const n of Object.keys(size)) { const sha = src.match(new RegExp('name: "' + n.replace(/\./g, "\\.") + '"[^}]*?sha: "([0-9a-f]{64})"'))[1]; const x = n.endsWith(".jsonl") ? "" : ":" + n; kv["smd_maik_kb_installed" + x] = "1"; kv["smd_maik_kb_sha" + x] = sha; }
-    const book = await load(kv).loadBook({});
-    const hits = await book.be.vec(Array.from({ length: 768 }, (_, i) => (i < 256 ? 0.05 : 0.02)), 30);
-    assert.deepEqual(hits, [[0.9, 7]]);
-    assert.equal(sent.dims, 256); assert.equal(sent.req.q.length, 256); assert.equal(sent.req.scale, 245.62649536132812);
-    assert.ok(Math.abs(Math.hypot(...sent.req.q) - 1) < 1e-9);
-  } finally { delete globalThis.window; globalThis.fetch = oldFetch; }
 });

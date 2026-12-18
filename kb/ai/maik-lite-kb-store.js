@@ -47,8 +47,8 @@
                   vec: { dims: 768, scale: 350.97271728515625 } }
               ] }
   };
-  /* Smaller search files for the same guide1 rows (2026-12-18): word pairs found on fewer than 3 pages dropped, vectors cut to 256
-   * numbers. 181 MB instead of 410 MB; 539-question exam 78.8% against 79.0%. A phone that already has the full index keeps it,
+  /* Smaller word index for the same guide1 rows (2026-12-18): word pairs found on fewer than 3 pages dropped, 150 MB instead of 318.
+   * 539-question exam twice, side by side: 77.7 against 77.4%, 78.3 against 79.2%. A phone that already has the full index keeps it,
    * so nobody downloads again or loses the offline library. */
   var FULL_MBX = BOOKS.guide1.native[0];
   function hasFullIndex() {
@@ -56,9 +56,7 @@
   }
   if (!hasFullIndex()) BOOKS.guide1.native = [
     { name: "maik-kb-guide1-s.mbx", bytes: 150050814, sha: "ee43604d00b5e718dd63f69a337ad6aea6695706a66a091ed503d02cecd2dc1f" },
-    BOOKS.guide1.native[1],
-    { name: "maik-kb-guide1-s.vec-q8.i8", bytes: 30630656, sha: "96abb996bf0f8fe2573e2cc5df40a23c59693d93fd7981507ba4a5bf798da406",
-      vec: { dims: 256, scale: 245.62649536132812 } }
+    BOOKS.guide1.native[1], BOOKS.guide1.native[2]
   ];
   var FLAG_ONCO = "smd_maik_kb_onco";
   function oncoOn() { try { return localStorage.getItem(FLAG_ONCO) === "1"; } catch (e) { return false; } }
@@ -377,11 +375,6 @@
     var was = _open; _open = null;
     return was.then(function () { return P.close(); }).catch(function () {});
   }
-  /** First `dims` numbers of a query vector, back to unit length (EmbeddingGemma vectors are made to be cut this way). */
-  function cutVec(qv, dims) {
-    var q = Array.prototype.slice.call(qv, 0, dims), n = Math.sqrt(q.reduce(function (a, x) { return a + x * x; }, 0)) || 1;
-    return qv.length > dims ? q.map(function (x) { return x / n; }) : q;
-  }
   function loadNative(RAG) {
     var F = fs(), c = capP(), P = c.Plugins.MaikBook, NB = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_NATIVE;
     if (!NB) return Promise.reject(new Error("native book module missing"));
@@ -402,7 +395,7 @@
         vec: function (qv, k) {
           return openNative().then(function () {
             if (!_vecOk) return null;
-            return call("vecSearch", "req", { q: cutVec(qv, vf.vec.dims), k: k, scale: vf.vec.scale }).then(function (j) { return j.hits; });
+            return call("vecSearch", "req", { q: Array.prototype.slice.call(qv), k: k, scale: vf.vec.scale }).then(function (j) { return j.hits; });
           });
         }
       };

@@ -714,8 +714,9 @@ laryngectomy for nasopharyngeal carcinoma.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
 
 ## Smaller guideline library (2026-12-18)
-- New installs download 344 MB instead of 573 MB: `maik-kb-guide1-s.mbx` (150 MB) and `maik-kb-guide1-s.vec-q8.i8` (256 numbers per row, 31 MB). Book text and dictionary are unchanged.
-- Built from the published files: `scripts/slim-maik-book-index.py maik-kb-guide1.mbx maik-kb-guide1-s.mbx 3` drops word pairs found on fewer than 3 pages (single words untouched); vectors are the first 256 numbers, back to unit length, int8, scale 245.62649536132812.
-- Measured with the real Rust search: right page among the 3 given 63.0% (full 63.8%); 539-question exam 78.8% (full 79.0%); search 85 ms against 247 ms on the Mac. Not measured on a phone.
+- New installs download 405 MB instead of 573 MB: only the word index changes, `maik-kb-guide1-s.mbx` (150 MB, was 318). Book text, dictionary and the 768-number meaning file are the same.
+- Built from the published index: `scripts/slim-maik-book-index.py maik-kb-guide1.mbx maik-kb-guide1-s.mbx 3` drops word pairs found on fewer than 3 pages (single words untouched).
+- 539-question exam, twice, side by side on the merged app code: 77.7 against 77.4% (p=0.89) and 78.3 against 79.2% (p=0.58), so no measurable loss. Right page among the 3 given: 63.4% against 63.8%. Not measured on a phone.
 - A phone whose full index is installed keeps it (`hasFullIndex`), so there is no second download. Same binary format, so no new app build is needed.
-- The two `-s` files must be on models.stewardmd.in BEFORE this code reaches phones.
+- `maik-kb-guide1-s.mbx` must be on models.stewardmd.in BEFORE this code reaches phones.
+- Vectors cut to 256 numbers (a further 61 MB) were tried first and left out.
