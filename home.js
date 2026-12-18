@@ -9777,6 +9777,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           '<button class="maik-fu" data-maik-anyway="' + maikEscH(question) + '">Let MaiK answer</button>' +
         '</div></div>';
       bubble("ai", html); scroll();
+      // The card is a turn too: "and in kidney failure" after an enoxaparin card was answered about levothyroxine (2026-12-18).
+      try {
+        if (maikV2()) _maikTopic = { topic: drug.generic, question: question, depth: "concise", lastDrug: drug.generic, ts: Date.now() };
+        maikRememberTurn(question, [drug.generic + ": " + dose, drug.notes || ""].join("\n"));
+      } catch (e) {}
       try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
     }
     function maikDrugAskCard(drugs, question) {
