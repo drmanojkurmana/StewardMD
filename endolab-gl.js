@@ -250,6 +250,7 @@
         m *= 1 - 0.14 * k; crest = Math.max(crest, k);
       }
     }
+    if (st.snare) m = lerp(m, 1, smooth((1.55 - Math.abs(s - st.findings[0].at)) / 0.65));
     out.m = m; out.crest = crest;
     return out;
   }
@@ -372,6 +373,66 @@
     return out;
   }
 
+  function snarePoint(q, a) {
+    var x = q.width * Math.cos(a) / 2, y = (q.width + 0.7) * Math.sin(a) / 2;
+    var r = q.angle * TAU / 360;
+    return [q.x + x * Math.cos(r) - y * Math.sin(r), q.y + x * Math.sin(r) + y * Math.cos(r)];
+  }
+  function clearance(q) {
+    var low = Infinity, high = -Infinity, side = 0;
+    for (var i = 0; i < 360; i++) {
+      var a = i * TAU / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * TAU / 360;
+      var u = q.width * Math.cos(r), v = (q.width + 0.7) * Math.sin(r);
+      var gap = q.x * x + q.y * y + (Math.sqrt(u * u + v * v) - q.size) / 2;
+      if (gap < low) { low = gap; side = i; }
+      high = Math.max(high, gap);
+    }
+    return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
+  }
+  function snareScene(B, st, f, t, sway, rw) {
+    var q = st.snare, scale = 2 * rw / q.size, a0 = clockRad(f.clock);
+    var radius = M.ringRadius(st, f.at - st.s, f.at) * (f.at - st.s);
+    function surface(x, y, h) {
+      var s = f.at + y * scale, th = a0 - x * scale / radius;
+      var p = wallScreen(st, s, th, t, sway), a = th + M.twist(st);
+      return [p.x * p.z - h * Math.sin(a), -p.y * p.z - h * Math.cos(a), p.z];
+    }
+    var base = B.nv, i, j, a, p;
+    for (i = 0; i <= 18; i++) {
+      var r = 0.001 + i / 18;
+      for (j = 0; j <= 64; j++) {
+        a = j * TAU / 64;
+        var h = rw * (0.017 + 0.62 * Math.pow(1 - r * r / 1.003, 1.45) * (1 + 0.07 * r * Math.cos(5 * a)));
+        p = surface(r * q.size / 2 * Math.cos(a), r * q.size / 2 * Math.sin(a), h);
+        B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,0.91,0.48,0.44,0.6,0,0,4,1);
+      }
+    }
+    B.gridNormals(base,19,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
+    B.grid(base,19,65);
+    function wire(path, count, thick, zone) {
+      var start = B.nv;
+      for (var k = 0; k <= count; k++) {
+        var c = path(k/count), l = path((k-0.1)/count), d = path((k+0.1)/count);
+        var axis = norm([d[0]-l[0],d[1]-l[1],d[2]-l[2]]);
+        var b = norm(cross(axis,[0.1,1,0.1])), n = cross(b,axis);
+        for (var m = 0; m <= 8; m++) {
+          var u = Math.cos(m*TAU/8), v = Math.sin(m*TAU/8);
+          var nx = b[0]*u+n[0]*v, ny = b[1]*u+n[1]*v, nz = b[2]*u+n[2]*v;
+          B.vert(c[0]+nx*thick,c[1]+ny*thick,c[2]+nz*thick,nx,ny,nz,0,0,0,1,1,1,1,1,0,0,zone,1);
+        }
+      }
+      B.grid(start,count+1,9);
+    }
+    function loop(u) {
+      var pt = snarePoint(q, TAU*u);
+      var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
+      return surface(pt[0],pt[1],0.028 + rw * 0.68 * Math.pow(inside,1.45));
+    }
+    wire(loop,96,0.009,9);
+    var tip = loop(0.75);
+    wire(function (u) { return [lerp(tip[0],0.31,u),lerp(tip[1],-0.46,u),lerp(tip[2],0.28,u)]; },12,0.036,10);
+  }
+
   function buildTube(st, t, opts, B, dec) {
     var rt = M.ROUTES[st.routeId], end = M.routeEnd(rt);
     var sway = 0.012 * breath(t);
@@ -421,6 +482,7 @@
       var pp = M.project(st, f.at, f.clock, lift);
       if (!pp) continue;
       var rw = M.findingRadius(st, f, pp) * fr.worldPerScreen;   // lesion radius in scene units
+      if (st.snare) { snareScene(B, st, f, t, sway, rw); continue; }
       var dim = M.obscured(st, f.at);
       if (f.kind === "polyp") {
         if (FLAT[f.cls]) { dec.push({ s: f.at, th: th0, hl: rw * 1.05, hw: rw * 1.05, kind: 3, cls: FLAT[f.cls], seed: f.at, x: dim }); continue; }
@@ -598,12 +660,13 @@
 
   /* ---------- shaders ---------- */
   var VS = [
-    "attribute vec3 aPos; attribute vec3 aNrm; attribute vec4 aWall; attribute vec4 aCol; attribute vec4 aMat;",
+    "uniform vec3 uFrame; attribute vec3 aPos; attribute vec3 aNrm; attribute vec4 aWall; attribute vec4 aCol; attribute vec4 aMat;",
     "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat;",
     "void main(){",
     "  vPos=aPos; vNrm=aNrm; vWall=aWall; vCol=aCol; vMat=aMat;",
     "  float n=0.05, f=60.0;",
     "  gl_Position=vec4(aPos.x*0.97, aPos.y*0.97, aPos.z*(f+n)/(f-n)-2.0*f*n/(f-n), aPos.z);",
+    "  gl_Position.xy=(gl_Position.xy-uFrame.xy*aPos.z)*uFrame.z;",
     "}"
   ].join("\n");
 
@@ -637,6 +700,7 @@
     "  float s=vWall.x, th=vWall.y, rn=vWall.z; bool obj=vWall.w>0.5;",
     "  vec3 p= obj ? vWall.xyz : vec3(s*1.0, cos(th)*rn*1.3, sin(th)*rn*1.3);",
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
+    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.12,0.38,0.51) : vec3(0.57,0.65,0.72); gl_FragColor=vec4(metal*(0.38+0.74*k)+vec3(0.62*pow(k,16.0)),1.0); return; }",
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
     "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
     "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0)), wBl=max(0.0,1.0-abs(zone-8.0));",
@@ -646,6 +710,7 @@
     // branch so the mip level stays right.
     "  float sT= obj ? s : s-min(vWall.w,0.0);",   // texture length along the wall (see arcOff)
     "  vec2 uvS=vec2(sT*0.9, th*(6.0/TAU)), uvG=vec2(sT*0.95, th*(11.0/TAU));",
+    "  if(uRelief>0.5 && !obj){ uvS+=0.052*vec2(sin(th*3.0+s*1.7),sin(2.0*th-s*0.78)); uvG+=0.04*vec2(cos(th*4.0+s),sin(th+s*1.2)); }",
     "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
     // Rugae detail (folds run along the tube): the tile against its own blurred mean, so it only adds fold shading.
     "  vec2 uvR=vec2(th*(3.0/TAU), s*0.3); vec3 tRug=texture2D(uRug,uvR).rgb, tRugM=texture2D(uRug,uvR,6.0).rgb;",
@@ -729,7 +794,7 @@
     // fine red-brown vessels, small sharp glints rather than one big sheen.
     "    float lob=fbm(p*2.4), pit=vn(p*14.0), gy=vessel(p*4.5,0.1)*fadeF(lod,4.5);",
     "    alb=mix(alb,alb*vec3(1.04,0.84,0.86),wLe*(0.45*lob)); alb*=1.0-wLe*0.12*pit; alb=mix(alb,alb*vec3(0.78,0.52,0.52),wLe*gy*0.55);",
-    "    h+=wLe*hs*0.55*lob; spec=mix(spec,1.1,wLe); shin=mix(shin,90.0,wLe);",
+    "    h+=wLe*hs*0.55*lob; spec=mix(spec,uRelief>0.5 ? 0.37 : 1.1,wLe); shin=mix(shin,90.0,wLe);",
     "  }",
     "  if(wSh>0.0){ float band=step(fract(s*0.9),0.05)+step(abs(fract(s*0.9)-0.5),0.01); alb=mix(alb,vec3(0.45),wSh*clamp(band,0.0,1.0)*0.5); spec=mix(spec,0.9,wSh); shin=mix(shin,40.0,wSh); }",
     "  if(wCl>0.0){ alb=mix(alb,vec3(0.25,0.02,0.03)*(0.8+0.4*fbm(p*3.0)),wCl); h+=wCl*hs*0.4*fbm(p*4.0); spec=mix(spec,1.6,wCl); shin=mix(shin,110.0,wCl); }",
@@ -890,6 +955,7 @@
     "  if(uReal>0.5 && wGa>0.01){ col+=a*vec3(0.92,0.54,0.48)*0.025*wGa*(1.0-0.75*clamp(vMat.y,0.0,1.0)*smoothstep(59.5,61.5,s))/(max(uExp*0.35,1.0)*(1.0+0.06*vPos.z*vPos.z)); }",
     "  if(uReal>0.5 && uZline>0.0 && !obj){ float stS=s-vPos.z; float lesShad=1.0-0.996*smoothstep(39.1,40.3,s)*(1.0-smoothstep(39.7,40.45,stS)); col*=lesShad; hl*=lesShad; }",
     "  if(uRelief>0.5 && !obj){ col+=a*(0.035+0.11*wGa)*vec3(1.0,0.76,0.72)/(max(0.5,uExp)*(1.0+0.075*vPos.z*vPos.z)); col*=1.0+0.55*wGa; hl*=1.0-0.8*wDu-0.55*wCo; }",
+    "  if(uRelief>0.5 && !obj){ float pocket=smoothstep(0.12,0.8,vMat.x); float rim=smoothstep(0.08,0.65,dot(N,V)); col*=mix(vec3(0.84,0.75,0.72),vec3(1.05),rim); col*=1.0+0.11*pocket; }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tp=mix(vec3(0.0,0.4,0.45),vec3(0.0,0.38,0.34),wGa); vec3 tint=pow(vec3(clamp(lm*mix(1.1,1.65,wGa),0.02,1.0)),tp); col*=mix(vec3(1.0),tint,mix(0.45,0.42,wGa)); }",
@@ -1038,7 +1104,7 @@
     } catch (e) { return null; }
     var loc = {}, names = ["aPos", "aNrm", "aWall", "aCol", "aMat"], sizes = [3, 3, 4, 4, 4], offs = [0, 3, 6, 10, 14];
     names.forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
-    ["uContact", "uZline", "uFar", "uExp", "uTime", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uFrame", "uContact", "uZline", "uFar", "uExp", "uTime", "uSq", "uGa", "uL0", "uL1"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     // Arrays by their first element: some WebGL implementations only answer to the [0] form.
     loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]");
     loc.uFoamA = gl.getUniformLocation(prog, "uFoamA[0]"); loc.uFoamB = gl.getUniformLocation(prog, "uFoamB");
@@ -1133,6 +1199,8 @@
       var sq = M.PAL.oesophagus.base, ga = M.PAL.stomach.base;
       gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.uTime, t % 97);
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
+      var focus = st.snare && wallScreen(st, st.findings[0].at, Math.PI, t, 0.012 * breath(t));
+      gl.uniform3f(loc.uFrame, focus ? focus.x * 0.97 : 0, focus ? -focus.y * 0.97 : 0, focus ? 12.6 / st.snare.size : 1);
       gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
       var ex = exposure(st), now = opts.now || 0;
       // Motion blur: how far the view moved over one exposure, eased over a couple of frames.
@@ -1203,7 +1271,7 @@
       postOk: function () { return lastPass; } };
   }
 
-  var API = { supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
+  var API = { clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
   G.ENDOLAB_GL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

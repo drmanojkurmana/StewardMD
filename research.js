@@ -3020,18 +3020,26 @@
 
   function scrollActiveTabsIntoView() {
     if (!root) return;
-    var navs = root.querySelectorAll(".rmd-shell-tabs");
-    for (var i = 0; i < navs.length; i++) {
-      var nav = navs[i];
-      var active = nav.querySelector(".rmd-tab-active");
-      if (!active || !nav.clientWidth) continue;
-      var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-      var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
-      var clamped = Math.max(0, Math.min(max, target));
-      nav.scrollLeft = clamped;
+    function centerNavs() {
+      var navs = root.querySelectorAll(".rmd-shell-tabs");
+      for (var i = 0; i < navs.length; i++) {
+        var nav = navs[i];
+        var active = nav.querySelector(".rmd-tab-active");
+        if (!active || !nav.clientWidth) continue;
+        var prevBehavior = nav.style.scrollBehavior;
+        nav.style.scrollBehavior = "auto";
+        var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+        var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        nav.scrollLeft = Math.max(0, Math.min(max, target));
+        nav.style.scrollBehavior = prevBehavior;
+      }
     }
+    centerNavs();
     updateTabScrollCues();
-    if (G.setTimeout) G.setTimeout(updateTabScrollCues, 240);
+    // Re-center once after chevrons toggle (.has-left/.has-right) so active tab never clips behind a chevron
+    centerNavs();
+    updateTabScrollCues();
+    if (G.setTimeout) G.setTimeout(function () { centerNavs(); updateTabScrollCues(); }, 120);
   }
 
   function bindShellEvents() {
