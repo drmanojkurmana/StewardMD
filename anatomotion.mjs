@@ -869,20 +869,24 @@ function openViewer(id) {
   }
   resize(eng);
   if (eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
+  // One build per engine: opening a second muscle while the first load is still running must not build twice
+  // (two skeletons, duplicate meshes). Later calls share the same promise and only re-aim the view.
+  if (eng.buildP) { eng.buildP.then(() => { if (S.view === 'viewer' && S.sel === id) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); } }, () => {}); return; }
   setLoading('Getting ready…', 0.02);
   const mb = x => (x / 1048576).toFixed(1);
-  loadGeometry((g, t) => setLoading(t ? 'Loading the 3D arm, ' + mb(g) + ' of ' + mb(t) + ' MB' : 'Loading the 3D arm, ' + mb(g) + ' MB', t ? g / t * 0.9 : 0.5))
+  eng.buildP = loadGeometry((g, t) => setLoading(t ? 'Loading the 3D arm, ' + mb(g) + ' of ' + mb(t) + ' MB' : 'Loading the 3D arm, ' + mb(g) + ' MB', t ? g / t * 0.9 : 0.5))
     .then(() => {
       setLoading('Building the muscles…', 0.95);
       return new Promise(r => setTimeout(r, 30));
     })
     .then(() => {
-      build(eng); eng.built = true;
+      if (!eng.built) { build(eng); eng.built = true; }
       applyPose(eng, poseAt(S.move, 0));
       applyLook(eng); resize(eng); fitView(eng, true);
       setLoading(null, null, true); start();
     })
-    .catch(err => { setLoading('Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} });
+    .catch(err => { eng.buildP = null; setLoading('Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
+  eng.buildP.catch(() => {});
 }
 function showHomeView() {
   S.view = 'home'; root.classList.remove('viewer');
