@@ -768,8 +768,35 @@
     }
     return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
   }
+  function energyStep(q, dt, visible) {
+    if (q.phase === "done" || q.phase === "stopped") return;
+    if (q.phase !== "energy" || q.gap !== 0 || !q.armed || visible !== true ||
+        !(typeof dt === "number" && isFinite(dt) && dt > 0 && dt <= 0.25) ||
+        (q.effect !== "divide" && q.effect !== "coag") ||
+        !isFinite(q.heat) || !isFinite(q.division) || !(clearance(q).low >= 0.15 && q.width <= 11)) {
+      q.armed = false;
+      return;
+    }
+    q.heat = Math.min(1,q.heat + dt*(q.effect==="divide"?0.27:0.86));
+    q.exposure += dt;
+    if (q.effect === "divide") q.divideTime += dt;
+    else q.coagTime += dt;
+    if (q.heat >= 1) {
+      q.armed = false;
+      q.phase = "thermal";
+      q.feedback = "Model heat limit reached. Review the affected rim. Division is incomplete.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (q.effect === "divide") q.division = Math.min(1,q.division+dt*0.63);
+    if (q.division >= 1) {
+      q.armed = false; q.phase = "separate"; q.cut = true;
+      q.feedback = "Tissue separated. Follow the specimen.";
+      q.log.push(q.feedback);
+    }
+  }
   function newTherapy(mode) {
-    return { mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
+    return { gap:0, divideTime:0, coagTime:0, effect:"divide", heat:0, exposure:0, armed:false, division:0, release:0, mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
       clips: [], attempts: 0, log: [], cut: false, recovered: false, secured: false,
       vessel: mode === "rebleed" ? 2 : -2, feedback: "" };
   }
@@ -779,11 +806,13 @@
     function fail(message) { q.feedback = message; q.log.push(message); }
     function next(name, message) {
       q.phase = name; q.feedback = message; q.log.push(message);
-      q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
+      q.gap = q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
     }
     q.attempts++;
+    if (action === "stop") q.armed = false;
     if (action === "stop") return next("stopped", "Paused for expert review. No further actions recorded.");
     if (phase === "label" && action === "wrong") return fail("Site mismatch. Recheck the case location.");
+    if (q.gap !== 0) return fail("The tool is above the tissue. Return Tool lift to zero.");
     if (action !== phase) return fail("Action unavailable at this stage.");
     if (![x,y,q.width,q.angle].every(function (v) { return typeof v === "number" && isFinite(v); }) ||
         Math.abs(x)>6 || Math.abs(y)>6 || q.width<4 || q.width>12 || Math.abs(q.angle)>90) return fail("Reset the instrument controls.");
@@ -797,8 +826,13 @@
     if (phase === "snare") {
       var minimum = clearance(q).low;
       if (minimum < 0.15 || q.width > 11) return fail("The loop misses the rim or extends beyond the practice field.");
-      q.cut = true;
-      return next("clear", "Simulated resection complete. Blood obscures the bed.");
+      q.phase = "energy";
+      q.feedback = "Loop secured. Activation pauses on release.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (phase === "separate" && q.cut && q.release >= 1) {
+      return next("clear", "Blood obscures the bed.");
     }
     if (phase === "clear") return next("control", "Field cleared. Identify the active point.");
     if (phase === "control") {
@@ -831,7 +865,7 @@
   }
 
   var API = {
-    clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
+    energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,
