@@ -9657,7 +9657,7 @@
       h.push('  <button type="button" role="tab" aria-selected="' + (st.phoneTab === "approve" ? "true" : "false") + '" class="rmd-man-phone-btn' + (st.phoneTab === "approve" ? " rmd-seg-active" : "") + '" data-rmd-phone-tab="approve">Approve</button>');
       h.push('</div>');
       h.push('<div class="rmd-phone-notice">');
-      h.push('  Tap a section to read, edit, or approve.');
+      h.push('  ' + (manGateBlock.blocked ? 'Prepare-only mode: tap a section to outline or read. Drafting, approval, and export are locked.' : 'Tap a section to read, edit, or approve.'));
       h.push('</div>');
       if (st.phoneTab === "sections" && st.exportNotice) {
         h.push('<div style="padding:0 12px;">' + exportNoticeBannerHtml() + '</div>');
@@ -9903,7 +9903,7 @@
       h.push('<div class="rmd-approve-list">');
       h.push('  <div class="rmd-approve-card">');
       h.push('    <h4 class="rmd-approve-card-title">Approve sections (' + appCount + ' of ' + draftedList.length + ')</h4>');
-      h.push('    <p class="rmd-approve-card-preview">' + (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.') + '</p>');
+      h.push('    <p class="rmd-approve-card-preview">' + (manGateBlock.blocked ? 'Prepare-only mode: section and final approval stay locked until ethics approval and real patient data are recorded.' : (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.')) + '</p>');
       h.push('  </div>');
       for (var di = 0; di < draftedList.length; di++) {
         var dSec = draftedList[di];
@@ -10232,6 +10232,9 @@
     h.push('</div>'); /* /rmd-manuscript-screen */
 
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      SMD.setStepBannerGateLock("manuscript", manGateBlock);
+    }
     bindEvents(container);
     var poSlot = container.querySelector("#rmdPoSnakeSlot");
     if (poSlot && (st.poCreating || st.poStatus === "queued" || st.poStatus === "running")) {

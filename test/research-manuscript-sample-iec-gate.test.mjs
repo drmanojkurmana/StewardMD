@@ -96,6 +96,8 @@ test("v57 Manuscript blocks prepare-only / unapproved IEC / sample-only / no-dat
     iecRec: { status: "none", reference: "Aaaaaaa", date: "" },
     mcRec: null
   });
+  let shellBannerLock = null;
+  ctx.SMD.setStepBannerGateLock = (scr, lock) => { shellBannerLock = { scr, lock }; };
   const container = {
     innerHTML: "",
     querySelector: () => null,
@@ -111,6 +113,15 @@ test("v57 Manuscript blocks prepare-only / unapproved IEC / sample-only / no-dat
   assert.equal(block.iecMismatch, true);
   assert.equal(block.noRealDataset, true);
   assert.match(block.watermark, /PREPARE-ONLY/);
+  assert.equal(shellBannerLock?.scr, "manuscript");
+  assert.equal(shellBannerLock?.lock?.blocked, true);
+
+  // Ensure zero phone-notice contradiction if phone width renders:
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  assert.match(rmdSrc, /Prepare-only \(drafting & approval locked until prerequisites\)/);
+  assert.match(rmdSrc, /Fix: Ethics approval/);
+  assert.match(manSrc, /Prepare-only mode: tap a section to outline or read\. Drafting, approval, and export are locked\./);
 
   assert.match(container.innerHTML, /data-rmd-man-prereq-gate="1"/);
   assert.match(container.innerHTML, /data-rmd-man-draft-blocked="1"/);

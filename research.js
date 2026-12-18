@@ -4094,6 +4094,49 @@
     }
   }
 
+  function setStepBannerGateLock(screenName, lockState) {
+    if (!root || currentScreen !== screenName) return;
+    var banner = root.querySelector('[data-rmd="proj-progress"]');
+    if (!banner) return;
+    var store = SMD.store;
+    var proj = store && store.getActiveProject ? store.getActiveProject() : null;
+    if (!proj || proj.tutorial) return;
+    var journey = journeyFor(proj);
+    var idx = -1;
+    for (var i = 0; i < journey.length; i++) {
+      if (journey[i] === screenName) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var textEl = banner.querySelector(".rmd-step-text");
+    var nextBtn = banner.querySelector(".rmd-step-next");
+    var label = TAB_LABELS[screenName] || (HELP[screenName] && HELP[screenName].name) || screenName;
+    if (lockState && lockState.blocked) {
+      if (textEl) {
+        var lockedTip = screenName === "masterchart"
+          ? "Prepare-only (patient upload locked until ethics approval)"
+          : "Prepare-only (drafting & approval locked until prerequisites)";
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + ': ' + esc(lockedTip);
+      }
+      if (nextBtn) {
+        var targetScreen = lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec");
+        nextBtn.textContent = lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart";
+        nextBtn.setAttribute("data-help-fallback", targetScreen);
+      }
+      banner.setAttribute("data-rmd-step-locked", "1");
+    } else {
+      var tip = STEP_TIPS[screenName] || "";
+      var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
+      if (textEl) {
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
+      }
+      if (nextBtn && nextName) {
+        nextBtn.textContent = "Next: " + (TAB_LABELS[nextName] || nextName);
+        nextBtn.setAttribute("data-help-fallback", nextName);
+      }
+      banner.removeAttribute("data-rmd-step-locked");
+    }
+  }
+
   function practiceCardHtml(proj) {
     var h = '<div class="rmd-p2-screen"><div class="rmd-card rmd-practice-card">';
     if (proj.practice) {
@@ -5151,6 +5194,7 @@
     getSyncBadgeHtml: getSyncBadgeHtml,
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
+    setStepBannerGateLock: setStepBannerGateLock,
     getResumeScreen: getResumeScreen
   };
 

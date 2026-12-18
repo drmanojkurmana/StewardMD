@@ -4748,6 +4748,9 @@
     else if (mc.stage === "results") body = drawResults();
     view.innerHTML = '<div class="rmd-mc-screen">' + body + '</div>';
     bindControls();
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      SMD.setStepBannerGateLock("masterchart", isPatientUploadLocked() ? { blocked: true, iecMissing: true } : { blocked: false });
+    }
   }
 
   function bindControls() {
