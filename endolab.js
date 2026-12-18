@@ -205,7 +205,7 @@
     var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
     var route = st.route || "ogd";
     function tile(id, label) {
-      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '"></span>' + label + '</button>';
+      return '<button data-act="route" data-id="' + id + '" aria-pressed="' + (route === id) + '"><span class="ev-art ev-' + id + '" aria-hidden="true"></span><span class="ev-route-t">' + label + '</span></button>';
     }
     var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
       var best = s.best[c.id];
@@ -217,10 +217,10 @@
       '<button class="edl-back" data-act="back" aria-label="Close EndoVision">×</button>' +
       '<strong>StewardMD</strong><h1>EndoVision</h1><div class="ev-art ev-scope"></div>' +
       '<h2>EndoSim</h2><div class="ev-routes">' + tile("ogd", "Upper GI") + tile("colon", "Colonoscopy") + '</div>' +
-      '<select id="evCase" aria-label="Simulation case">' + options + '</select>' +
-      '<button class="ev-start" data-act="simulate">▶&nbsp; Start simulation</button>' +
+      '<div class="ev-pick"><select id="evCase" aria-label="Simulation case">' + options + '</select>' + icon("expand_more") + '</div>' +
+      '<button class="ev-start" data-act="simulate">' + icon("play_arrow") + '<span>Start simulation</span></button>' +
       '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
-      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
+      (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>' + icon("chevron_right") + '</button>' +
       clinicalCard() +
       '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
@@ -247,7 +247,7 @@
     var L = G.ENDOREPORT_LOADER; var on = false;
     try { on = !!(L && L.enabled()); } catch (e) { on = false; }
     if (!on) return "";
-    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>›</button>';
+    return '<button class="ev-row" data-act="clinical"><span>EndoScribe<small>Procedure reports</small></span>' + icon("chevron_right") + '</button>';
   }
 
   /* ---------- run ---------- */

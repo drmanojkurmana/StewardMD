@@ -12,15 +12,19 @@
   --title: 24px; --weight: 630; --text: 16px; --label: 13px; --tracking: -.014em;
   --ok: #224fa8; --bad: #a62923; --detail: #4e6481;
   --er-warn: #8a4b00; --el-warn: #8a4b00;
+  /* Named here so dark mode can flip them (owner 2026-12-18: dark and light "just like whole app"). */
+  --fill: var(--brand); --lesson: #eaf2fd; --lesson-line: #c7d5ed; --icon: #1e407f; --ring: #acbfd5; --okline: #90aadd;
+  --val-bg: #fff1d8; --val-ink: #6e4304; --total: #18355c; --total-ink: #dceaff;
+  --art-shadow: drop-shadow(0 7px 6px rgba(20,41,67,.24)) drop-shadow(0 1px 1px rgba(20,41,67,.32));
   color-scheme: light; accent-color: var(--brand); font-optical-sizing: auto;
 }
 
 .ev-classic:is(.edl-overlay,.erp-overlay) {
-  --el-acc: var(--brand); --el-acc-fill: var(--brand); --el-bg: var(--bg); --el-text: var(--ink); --el-mut: var(--mut); --el-s1: var(--paper); --el-s2: var(--tint); --el-s3: var(--line); --el-line: var(--line); --el-bad: var(--bad); --el-ok: var(--ok);
-  --er-bg: var(--bg); --er-text: var(--ink); --er-mut: var(--mut); --er-s1: var(--paper); --er-s2: var(--tint); --er-s3: var(--line); --er-line: var(--line); --er-acc: var(--brand); --er-acc-fill: var(--brand); --er-ok: var(--ok); --er-bad: var(--bad);
+  --el-acc: var(--brand); --el-acc-fill: var(--fill); --el-bg: var(--bg); --el-text: var(--ink); --el-mut: var(--mut); --el-s1: var(--paper); --el-s2: var(--tint); --el-s3: var(--line); --el-line: var(--line); --el-bad: var(--bad); --el-ok: var(--ok);
+  --er-bg: var(--bg); --er-text: var(--ink); --er-mut: var(--mut); --er-s1: var(--paper); --er-s2: var(--tint); --er-s3: var(--line); --er-line: var(--line); --er-acc: var(--brand); --er-acc-fill: var(--fill); --er-ok: var(--ok); --er-bad: var(--bad);
   background: var(--bg); color: var(--ink); color-scheme: light;
 }
-.ev-classic.edl-overlay[data-view]:not([data-view=hub]) { --el-acc: var(--brand); --el-acc-fill: var(--brand); --el-bg: var(--bg); --el-text: var(--ink); --el-mut: var(--mut); --el-s1: var(--paper); --el-s2: var(--tint); --el-line: var(--line); }
+.ev-classic.edl-overlay[data-view]:not([data-view=hub]) { --el-acc: var(--brand); --el-acc-fill: var(--fill); --el-bg: var(--bg); --el-text: var(--ink); --el-mut: var(--mut); --el-s1: var(--paper); --el-s2: var(--tint); --el-line: var(--line); }
 
 /* Navigation */
 .ev-classic :is(.edl-top,.erp-top) { background: var(--bg); padding: 12px 15px; border: 0; gap: 10px; }
@@ -47,8 +51,8 @@
 .ev-classic.edl-overlay .edl-btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 3px 0; border-radius: var(--radius); min-height: 56px; gap: 4px; }
 .ev-classic.edl-overlay .edl-btn .edl-ic { color: inherit; font-size: 22px; }
 .ev-classic.edl-overlay .edl-btn.on { background: var(--tint); border-color: var(--brand); color: var(--brand); }
-.ev-classic.edl-overlay .edl-btn.down, .ev-classic.edl-overlay .edl-btn:active { background: var(--brand); color: var(--inv); }
-.ev-classic.edl-overlay .edl-photo, .ev-classic.edl-overlay .edl-pri, .ev-classic.erp-overlay .erp-pri, .ev-classic .ev-home .ev-start, .ev-classic .edl-seg button.on, .ev-classic .edl-opt.on { color: var(--inv); background: var(--brand); border: 0; border-radius: var(--radius); }
+.ev-classic.edl-overlay .edl-btn.down, .ev-classic.edl-overlay .edl-btn:active { background: var(--fill); color: var(--inv); }
+.ev-classic.edl-overlay .edl-photo, .ev-classic.edl-overlay .edl-pri, .ev-classic.erp-overlay .erp-pri, .ev-classic .ev-home .ev-start, .ev-classic .edl-seg button.on, .ev-classic .edl-opt.on { color: var(--inv); background: var(--fill); border: 0; border-radius: var(--radius); }
 .ev-classic.edl-overlay .edl-btn.edl-photo:active { filter: brightness(.83); }
 
 /* Sheets and assessment */
@@ -70,7 +74,7 @@
 .ev-classic .edl-bar { background: var(--line); }
 .ev-classic .edl-opts { gap: 9px; }
 .ev-classic.edl-overlay .edl-opt { background: var(--paper); border-radius: var(--radius); text-align: left; font-weight: 550; padding: 12px; line-height: 1.35; font-size: 14px; }
-.ev-classic.edl-overlay .edl-opt.on { background: var(--brand); color: var(--inv); }
+.ev-classic.edl-overlay .edl-opt.on { background: var(--fill); color: var(--inv); }
 .ev-classic.edl-overlay .edl-opt.right { background: var(--tint); color: var(--ok); }
 .ev-classic.edl-overlay .edl-opt.wrong { color: var(--bad); }
 .ev-classic .edl-scroll, .ev-classic .erp-scroll { scrollbar-width: thin; }
@@ -80,7 +84,7 @@
 /* Reporting */
 .ev-classic .erp-field { color: var(--ink); font-size: 14px; gap: 6px; margin: 15px 0; }
 .ev-classic .erp-field input, .ev-classic .erp-field select, .ev-classic .erp-ta { border-radius: 10px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); min-height: 48px; }
-.ev-classic.erp-overlay .erp-val { font-size: 12px; background: #fff1d8; color: #6e4304; padding: 9px 15px; }
+.ev-classic.erp-overlay .erp-val { font-size: 12px; background: var(--val-bg); color: var(--val-ink); padding: 9px 15px; }
 .ev-classic .erp-col>.erp-over { margin: 8px 0 12px; }
 .ev-classic.erp-overlay [data-act=new] { display: flex; align-items: center; justify-content: start; gap: 12px; padding: 18px 14px; text-align: left; }
 .ev-classic [data-act=new] small { display: block; font-size: 12px; opacity: .9; margin-top: 2px; }
@@ -103,15 +107,15 @@
 .ev-classic .edl-run { gap: 8px; }
 
 /* Coaching and controls */
-.ev-classic .edl-lesson { display: flex; flex-direction: column; background: #eaf2fd; border-radius: 12px; padding: 0 13px 11px; }
+.ev-classic .edl-lesson { display: flex; flex-direction: column; background: var(--lesson); border-radius: 12px; padding: 0 13px 11px; }
 .ev-classic .edl-lesson .edl-brief { color: var(--brand); min-height: 42px; }
-.ev-classic .edl-lesson .edl-coach { border-top: 1px solid #c7d5ed; background: none; padding: 9px 0 0; font-size: 13px; border-radius: 0; min-height: 0; }
+.ev-classic .edl-lesson .edl-coach { border-top: 1px solid var(--lesson-line); background: none; padding: 9px 0 0; font-size: 13px; border-radius: 0; min-height: 0; }
 .ev-classic .edl-deck { border-radius: 18px; background: var(--paper); border: 1px solid var(--line); padding: 4px 5px; }
 .ev-classic .edl-ctl { gap: 0; }
 .ev-classic .edl-row { gap: 2px; padding: 3px 0; }
 .ev-classic .edl-row+.edl-row { border-top: 1px solid var(--line); }
 .ev-classic.edl-overlay .edl-btn:not(.edl-photo) { border: 0; background: none; border-radius: 10px; }
-.ev-classic.edl-overlay .edl-btn:not(.edl-photo) .edl-ic { color: #1e407f; font-size: 23px; }
+.ev-classic.edl-overlay .edl-btn:not(.edl-photo) .edl-ic { color: var(--icon); font-size: 23px; }
 .ev-classic.edl-overlay .edl-btn.on:not(.edl-photo), .ev-classic.edl-overlay .edl-btn.down:not(.edl-photo) { background: var(--tint); color: var(--brand); }
 .ev-classic.edl-overlay .edl-big { background: var(--tint); }
 .ev-classic .edl-row-sm .edl-btn { min-height: 56px; }
@@ -137,18 +141,18 @@
 .ev-classic .erp-live .erp-shutter-row { background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); padding: 10px 0; }
 .ev-classic .erp-side { color: var(--ink); font-size: 12px; min-width: 0; }
 .ev-classic .erp-shutter { border-color: var(--brand); }
-.ev-classic .erp-shutter span { background: var(--brand); }
+.ev-classic .erp-shutter span { background: var(--fill); }
 .ev-classic .erp-rec { color: var(--ink); background: var(--paper); border-color: var(--line); }
-.ev-classic .erp-rec-btn, .ev-classic.erp-overlay .erp-finish { background: var(--brand); color: var(--inv); border: none; }
+.ev-classic .erp-rec-btn, .ev-classic.erp-overlay .erp-finish { background: var(--fill); color: var(--inv); border: none; }
 .ev-classic .erp-chips { font-size: 12px; color: var(--mut); }
 .ev-classic .erp-stage { border-radius: var(--radius) var(--radius) 0 0; }
 .ev-classic .erp-type input { min-width: 0; background: var(--paper); color: var(--ink); }
-.ev-classic .erp-type button { background: var(--brand); color: var(--inv); }
+.ev-classic .erp-type button { background: var(--fill); color: var(--inv); }
 .ev-classic .erp-type button { min-width: 60px; white-space: nowrap; }
 .ev-classic .erp-rec-btn { white-space: nowrap; }
-.ev-classic .edl-chips li.ok { border-color: #90aadd; }
+.ev-classic .edl-chips li.ok { border-color: var(--okline); }
 .ev-classic .edl-meter span.warn { background: #af6304; }
-.ev-classic .erp-chip.erp-ok, .ev-classic .erp-fchip.erp-ok { color: var(--brand); background: var(--tint); border-color: #90aadd; }
+.ev-classic .erp-chip.erp-ok, .ev-classic .erp-fchip.erp-ok { color: var(--brand); background: var(--tint); border-color: var(--okline); }
 
 /* Typography and matte surfaces */
 .ev-classic:is(.edl-overlay,.erp-overlay) { font-family: var(--body); font-size: var(--text); }
@@ -157,16 +161,16 @@
 .ev-classic :is(.edl-title,.erp-title) p, .ev-classic .edl-over, .ev-classic .erp-over, .ev-classic .edl-summary, .ev-classic [data-act=new] small, .ev-classic .edl-sheet-foot button, .ev-classic .edl-foot button, .ev-classic .edl-opts:not(.edl-opts-4) .edl-opt:before { font-family: var(--body); font-weight: 550; letter-spacing: .005em; text-transform: none; }
 .ev-classic :is(.edl-title,.erp-title) p, .ev-classic .edl-over, .ev-classic .erp-over, .ev-classic .edl-summary { font-size: var(--label); }
 .ev-classic.edl-overlay .edl-btn span:last-child { font: 560 var(--label)/1.15 var(--body); letter-spacing: -.006em; }
-.ev-classic .edl-lesson { background: #eaf2fd; }
+.ev-classic .edl-lesson { background: var(--lesson); }
 .ev-classic .edl-lesson .edl-coach { font-family: var(--body); font-size: calc(var(--text) - .5px); line-height: 1.32; }
 .ev-classic.edl-overlay .edl-brief, .ev-classic.edl-overlay .edl-finish { font-size: var(--text); font-weight: 600; }
 .ev-classic .edl-status .edl-hud, .ev-classic #edlCount { font-size: var(--label); font-variant-numeric: tabular-nums; }
-.ev-classic .edl-monitor .edl-stage, .ev-classic .edl-stage-still { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg),0 0 0 4px #acbfd5; }
+.ev-classic .edl-monitor .edl-stage, .ev-classic .edl-stage-still { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg),0 0 0 4px var(--ring); }
 /* The picture stops 3% short of its canvas: grow it so the round window has no black slivers. Taps read the grown box. */
 .ev-classic .edl-stage canvas { transform: scale(1.035); }
 .ev-classic .edl-deck, .ev-classic.edl-overlay .edl-btn.on:not(.edl-photo) { box-shadow: none; }
-.ev-classic .edl-total { background: #18355c; color: white; }
-.ev-classic .edl-total .edl-summary { color: #dceaff; }
+.ev-classic .edl-total { background: var(--total); color: white; }
+.ev-classic .edl-total .edl-summary { color: var(--total-ink); }
 .ev-classic .erp-field, .ev-classic .edl-small, .ev-classic .erp-small, .ev-classic .edl-part, .ev-classic .edl-chips li, .ev-classic.edl-overlay .edl-opt { font-size: calc(var(--text) - .5px); }
 
 /* Keep camera warnings legible against the dark viewfinder. */
@@ -180,8 +184,7 @@
 .ev-classic .edl-run .edl-photo:active { color: white; }
 .ev-classic .edl-run .edl-btn:focus-visible { outline-offset: 0; }
 .ev-classic .edl-draft { position: static; font-size: 10px; line-height: 1.2; padding: 3px 0 calc(4px + env(safe-area-inset-bottom, 0px)); }
-.ev-classic .ev-home option { background: white; color: var(--ink); }
-.ev-classic .ev-home .ev-routes button[aria-pressed=true]::after { background: var(--brand); color: white; }
+.ev-classic .ev-home option { background: var(--paper); color: var(--ink); }
 .ev-classic .erp-h2 { margin-top: 20px; }
 .ev-classic #erpNewForm .erp-h2 { padding-top: 14px; border-top: 1px solid var(--line); }
 .ev-classic .edl-sheet-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); bottom: calc(-24px - env(safe-area-inset-bottom, 0px)); }
@@ -207,3 +210,59 @@
   .ev-classic .edl-run { grid-template-rows:auto minmax(min-content,1fr) auto; }
   .ev-classic .edl-run .edl-lesson { align-self: end; }
 }
+
+/* EndoVision home (owner 2026-12-18, his screenshot): the titles were white on the light page, the organ pictures sat in a
+   faint box and the colon picture did not show, emoji play and tick, uneven gaps. Cut-out organ models now
+   (assets/endolab/ev-stomach.webp, ev-colon.webp, transparent, from the hub artwork), real icons, one spacing rhythm. */
+.ev-classic .ev-home { padding-inline: 18px; }
+.ev-classic .ev-home > .edl-col { padding-top: 4px; }
+.ev-classic .ev-home .edl-back { display: inline-flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; margin-top: 2px; }
+.ev-classic .ev-home > .edl-col > strong { display: block; font: 600 var(--label)/1.3 var(--body); letter-spacing: .01em; color: var(--detail); padding-top: 12px; }
+.ev-classic .ev-home h1 { color: var(--ink); font-size: 34px; line-height: 1.12; margin: 2px 0 16px; clear: none; }
+.ev-classic .ev-home h2 { color: var(--ink); font-size: 22px; line-height: 1.2; margin: 0 0 12px; }
+.ev-classic .ev-home .ev-scope { margin: 0 0 24px; }
+.ev-classic .ev-routes { gap: 12px; }
+.ev-classic .ev-home .ev-routes button { flex-direction: column; flex-wrap: nowrap; gap: 8px; min-height: 132px; padding: 16px 10px 14px; border-radius: 16px; font: 600 16px/1.25 var(--body); color: var(--ink); }
+.ev-classic .ev-routes .ev-art { width: 84px; height: 76px; filter: var(--art-shadow); transition: transform .2s ease; }
+.ev-classic .ev-routes button[aria-pressed=true] .ev-art { transform: scale(1.05); }
+.ev-classic .ev-home .ev-routes button[aria-pressed=true]::after {
+  content: "check"; font: 700 16px/1 'Material Symbols Rounded'; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';
+  position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--fill); color: var(--inv);
+}
+.ev-classic .ev-pick { position: relative; margin: 12px 0; }
+.ev-classic .ev-home .ev-pick select { -webkit-appearance: none; appearance: none; display: block; margin: 0; width: 100%; min-height: 52px; padding: 12px 44px 12px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 500 15px/1.3 var(--body); text-overflow: ellipsis; }
+.ev-classic .ev-pick .edl-ic { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--mut); pointer-events: none; }
+.ev-classic .ev-home .ev-start { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; font: 650 17px/1.2 var(--body); margin: 0 0 16px; }
+.ev-classic .ev-home .ev-start .edl-ic { font-size: 26px; }
+.ev-classic .ev-home .ev-row { gap: 12px; margin: 0 0 10px; padding: 14px 12px 14px 16px; border: 1px solid var(--line); font: 650 17px/1.25 var(--body); }
+.ev-classic .ev-home .ev-row small { margin-top: 3px; font: 400 14px/1.35 var(--body); }
+.ev-classic .ev-home .ev-row > .edl-ic { flex: none; color: var(--mut); }
+.ev-classic .ev-home .edl-how { margin: 0 0 10px; padding: 0 16px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.ev-classic .ev-home .edl-how summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0; font: 600 16px/1.3 var(--body); }
+.ev-classic .ev-home .edl-how summary::-webkit-details-marker { display: none; }
+.ev-classic .ev-home .edl-how summary::after { content: "expand_more"; font: 24px/1 'Material Symbols Rounded'; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; color: var(--mut); transition: transform .2s ease; }
+.ev-classic .ev-home .edl-how[open] summary::after { transform: rotate(180deg); }
+.ev-classic .ev-home .edl-how[open] { padding-bottom: 14px; }
+.ev-classic .ev-home .edl-how .edl-seg { display: flex; margin: 6px 0 0; background: var(--bg); border: 1px solid var(--line); }
+.ev-classic .ev-home .edl-how .edl-seg button { flex: 1 1 0; min-height: 40px; }
+.ev-classic .ev-home .edl-how .edl-seg button:not(.on) { color: var(--mut); }
+.ev-classic .ev-home .edl-how p { margin: 8px 0 12px; line-height: 1.45; }
+.ev-classic .ev-home .edl-how ul { margin: 2px 0 0; padding-left: 18px; line-height: 1.45; }
+.ev-classic .ev-home .edl-how li { margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) { .ev-classic .ev-routes .ev-art, .ev-classic .ev-home .edl-how summary::after { transition: none; } }
+
+/* Dark mode, as the rest of the app (body.dark), owner 2026-12-18. Surfaces and text match the app's dark palette;
+   sapphire stays the brand, lighter for text and a deeper fill under white labels (both at least 4.5:1). */
+body.dark .ev-classic {
+  --bg: #0b1622; --paper: #12202f; --ink: #e7edf3; --mut: #9db2c6; --line: #29394b; --tint: #15294a;
+  --brand: #9dbcff; --fill: #3a66cc; --inv: #fff; --ok: #9dbcff; --bad: #ff9a90; --detail: #a9bed6;
+  --er-warn: #f3bf6b; --el-warn: #f3bf6b;
+  --lesson: #13263f; --lesson-line: #24406a; --icon: #a9c4ff; --ring: #35506e; --okline: #4b6fb0;
+  --val-bg: #3a2c10; --val-ink: #ffe2a8; --total: #18355c; --total-ink: #dceaff;
+  --art-shadow: drop-shadow(0 8px 7px rgba(0,0,0,.55)) drop-shadow(0 1px 1px rgba(0,0,0,.5));
+  color-scheme: dark;
+}
+body.dark .ev-classic:is(.edl-overlay,.erp-overlay) { color-scheme: dark; }
+body.dark .ev-classic .ev-home .ev-scope { box-shadow: inset 0 0 0 1px var(--line); }
