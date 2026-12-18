@@ -3754,7 +3754,9 @@
     // 2b) Client crashes / errors (fleet telemetry from /api/clientlog)
     var ce = clientErrors || [];
     h += '<div class="aic-sec"><div class="aic-h">Client errors (crashes)' +
-      (ce.length ? ' <button class="aic-chip" data-aic-clientlog-clear="1" style="float:right">Clear</button>' : '') + '</div>';
+      ' <button class="aic-chip" data-aic-alert-dryrun="1" style="float:right;margin-left:6px">Test alert</button>' +
+      (ce.length ? ' <button class="aic-chip" data-aic-clientlog-clear="1" style="float:right">Clear</button>' : '') + '</div>' +
+      '<div class="aic-note" id="aicAlertMsg"></div>';
     if (!ce.length) h += '<div class="aic-note">No client errors reported. (Fleet crash telemetry is live.)</div>';
     else h += ce.slice(0, 25).map(function (e) {
       var first = (e.stack || "").split("\n")[0] || "";
@@ -3836,6 +3838,26 @@
     if (clClear) clClear.addEventListener("click", function () {
       if (!window.confirm("Clear the client error log?")) return;
       aiAdminFetch("/admin/clientlog", { method: "POST", body: {} }).then(function () { if (window.toast) toast("Client errors cleared"); loadAiControl(); });
+    });
+    var alertBtn = host.querySelector("[data-aic-alert-dryrun]");
+    if (alertBtn) alertBtn.addEventListener("click", function () {
+      var msg = host.querySelector("#aicAlertMsg");
+      if (msg) msg.textContent = "Sending test alert via /api/ai/admin/clientlog...";
+      alertBtn.disabled = true;
+      aiAdminFetch("/admin/clientlog", { method: "POST", body: { action: "alert-dryrun", message: "StewardMD owner one-tap alert webhook check" } }).then(function (r) {
+        alertBtn.disabled = false;
+        if (!msg) return;
+        if (r && r.delivered) {
+          msg.textContent = "Alert delivered (HTTP " + (r.webhookStatus || 200) + ", mode: " + (r.mode || "LIVE_ALERT_WEBHOOK") + "). Check your ntfy topic.";
+        } else if (r && r.missingSecret) {
+          msg.textContent = "Missing secret: " + r.missingSecret + ". Run: " + (r.exactConsoleStep || "wrangler pages secret put ALERT_WEBHOOK_URL");
+        } else {
+          msg.textContent = "Alert failed: " + ((r && (r.error || r.mode)) || "check auth/webhook") + (r && r.webhookStatus ? " (HTTP " + r.webhookStatus + ")" : "");
+        }
+      }).catch(function (e) {
+        alertBtn.disabled = false;
+        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+      });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {

@@ -27,7 +27,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="stewardmd.in" />
+                <data android:scheme="https" android:host="stewardmd.in" android:pathPrefix="/i/" />
+                <data android:scheme="https" android:host="stewardmd.in" android:pathPrefix="/add/" />
             </intent-filter>
             <!-- stewardmd://add/SMD-XXXXXX from the colleague invite page (functions/add/[id].js), the
                  "I have StewardMD: open it" button when the App Link was not verified. iOS registers

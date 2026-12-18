@@ -1,0 +1,57 @@
+name: Firestore Free-Tier Encrypted Backup (R2)
+
+on:
+  schedule:
+    # Daily at 21:00 UTC (02:30 IST)
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Full Firestore REST backup -> AES-256-GCM -> Cloudflare R2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check required secrets
+        id: secrets
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_FIRESTORE_BACKUP_SA_JSON }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_KEY: ${{ secrets.FIRESTORE_BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$GCP_SA_KEY" ] || [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || [ -z "$BACKUP_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Missing one or more required secrets (GCP_FIRESTORE_BACKUP_SA_JSON, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, FIRESTORE_BACKUP_PASSPHRASE)."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        if: steps.secrets.outputs.ready == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_FIRESTORE_BACKUP_SA_JSON }}
+          token_format: access_token
+
+      - name: Run full Firestore backup & R2 restore verification
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_PASSPHRASE: ${{ secrets.FIRESTORE_BACKUP_PASSPHRASE }}
+        run: |
+          node scripts/backup-firestore-rest-free.mjs \
+            --project stewardmd-498ec \
+            --r2-bucket stewardmd-firestore-backups \
+            --proof-out /tmp/firestore-backup-proof.json
