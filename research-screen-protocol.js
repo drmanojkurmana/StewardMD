@@ -390,6 +390,17 @@
       if (canEdit) h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-create">' +
         (topicReady ? "Create Protocol from your topic" : "Create Protocol") + '</button>');
       else h.push('<p class="rmd-muted">Only an owner or editor can create the protocol.</p>');
+      if (!primaryProj) {
+        h.push('<div class="rmd-card" style="margin-top:14px;text-align:left;" data-rmd-prospero-guide="1">');
+        h.push('  <h4 style="margin:0 0 6px;">PROSPERO Registration Guide (No ID Yet?)</h4>');
+        h.push('  <p class="rmd-muted" style="margin:0 0 6px;"><strong>What PROSPERO is:</strong> The international prospective register for systematic reviews (NIHR/York). Journals require registration before screening starts.</p>');
+        h.push('  <ol style="margin:0 0 6px;padding-left:18px;font-size:13px;">');
+        h.push('    <li>Tap <strong>Create Protocol</strong> above to draft your PICO, eligibility, and outcomes here first.</li>');
+        h.push('    <li>Register free at <strong>crd.york.ac.uk/prospero</strong> and paste your real <code>CRD420...</code> ID once issued.</li>');
+        h.push('    <li><strong>Never invent an ID:</strong> if you have not registered yet, leave PROSPERO blank and note it honestly in your manuscript.</li>');
+        h.push('  </ol>');
+        h.push('</div>');
+      }
       h.push('</div>');
     }
 

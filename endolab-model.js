@@ -757,7 +757,35 @@
     return { scheme: sc, kind: kind, cls: cls, sizeMm: mm, clock: 1 + Math.floor(r() * 12), seed: seed, options: SCHEMES[sc].classes.map(function (c) { return { id: c.id, name: c.name }; }) };
   }
 
+  function snarePoint(q,a) {
+    var u=Math.cos(a), v=Math.sin(a), r=q.angle*Math.PI/180;
+    var x=q.width*u/2, y=(q.width+0.7)*v/2;
+    if (q.phase) {
+      x*=1-0.23*v*v;
+      y*=1+0.19*u*u+0.14*Math.pow(Math.abs(v),42)*(1-Math.abs(u));
+    }
+    return [q.x+x*Math.cos(r)-y*Math.sin(r),q.y+x*Math.sin(r)+y*Math.cos(r)];
+  }
+  function cinch(q) {
+    return 0.82-0.75*q.division;
+  }
   function clearance(q) {
+    if (q.phase) {
+      if (![q.width,q.size,q.x,q.y,q.angle].every(function (v) { return typeof v==="number" && isFinite(v); }) ||
+          q.width<=0 || q.size<=0) return {low:-Infinity,high:Infinity,side:0,aligned:false};
+      var prev=snarePoint(q,0), near=Infinity, far=0, inside=false, bearing=0;
+      for (var j=1;j<=96;j++) {
+        var pt=snarePoint(q,j*Math.PI/48), dx=pt[0]-prev[0], dy=pt[1]-prev[1];
+        var t=clamp(-(prev[0]*dx+prev[1]*dy)/(dx*dx+dy*dy),0,1);
+        var px=prev[0]+t*dx, py=prev[1]+t*dy, dist=px*px+py*py;
+        if (dist<near) { near=dist; bearing=Math.atan2(py,px); }
+        far=Math.max(far,pt[0]*pt[0]+pt[1]*pt[1]);
+        if ((prev[1]>0)!==(pt[1]>0) && prev[0]-prev[1]*dx/dy>0) inside=!inside;
+        prev=pt;
+      }
+      var min=(inside?1:-1)*Math.sqrt(near)-q.size/2, max=Math.sqrt(far)-q.size/2;
+      return {low:min,high:max,side:(bearing*180/Math.PI+360)%360,aligned:min>=1 && max<=2};
+    }
     var low = Infinity, high = -Infinity, side = 0;
     for (var i = 0; i < 360; i++) {
       var a = i * (2 * Math.PI) / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * (2 * Math.PI) / 360;
@@ -809,10 +837,10 @@
       return [[q.x+r*Math.cos(a),q.y+r*Math.sin(a)],[q.x-r*Math.cos(a),q.y-r*Math.sin(a)]];
     }
     if (q.phase!=="snare" && q.phase!=="energy") return [];
-    var pts=[], factor=q.phase==="energy"?0.82-0.75*q.division:1;
+    var pts=[], factor=q.phase==="energy"?cinch(q):1;
     for (var i=0;i<24;i++) {
-      var b=i*Math.PI/12, c=q.angle*Math.PI/180, x=q.width*Math.cos(b)/2, y=(q.width+0.7)*Math.sin(b)/2;
-      pts.push([factor*(q.x+x*Math.cos(c)-y*Math.sin(c)),factor*(q.y+x*Math.sin(c)+y*Math.cos(c))]);
+      var pt=snarePoint(q,i*Math.PI/12);
+      pts.push([factor*pt[0],factor*pt[1]]);
     }
     return pts;
   }
@@ -846,7 +874,7 @@
       for (j=1;j<32;j++) for (i=1;i<32;i++) {
         k=j*33+i;
         var z=p.z[k], lap=p.z[k-33]+p.z[k+33]+p.z[k-1]+p.z[k+1]-4*z;
-        p.v[k]+=h*(385*lap-305*stiff*z-27*p.v[k]-39*p.load[k]);
+        p.v[k]+=h*(385*lap+65*(p.z[k-33]+p.z[k+33]-2*z)-305*stiff*z*(1+48*z*z)-27*p.v[k]-39*p.load[k]);
       }
       for (k=34;k<1055;k++) {
         p.z[k]=clamp(p.z[k]+p.v[k]*h,-0.145,0.016);
@@ -928,7 +956,7 @@
   }
 
   var API = {
-    SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
+    snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,

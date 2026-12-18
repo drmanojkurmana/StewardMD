@@ -925,17 +925,22 @@
     mc.varUnits = table.varUnits || {};
     mc.valueLabels = table.valueLabels || {};
     mc.columns = table.columns.slice();
-    mc.rows = table.rows;
     mc.rawColumns = table.columns.slice();
     mc.rawRows = cloneJsonSafe(table.rows) || table.rows.slice();
-    mc.auditLog = [{ ts: Date.now(), action: "upload", detail: "Uploaded " + fileName + " (" + table.rows.length + " rows, " + table.columns.length + " columns). Original raw snapshot preserved." }];
+    var cleanup = cleanMessyMasterRows(mc.columns, table.rows, table.parseMeta || {});
+    mc.rows = cleanup.cleanedRows;
+    mc.cleanupSummary = cleanup;
+    mc.auditLog = [{ ts: Date.now(), action: "upload", detail: "Uploaded " + fileName + " (" + table.rows.length + " raw rows -> " + mc.rows.length + " clean rows, " + table.columns.length + " columns). Original raw snapshot preserved." }];
     mc.types = {};
     mc.results = null;
     mc.analysis = "";
     mc.error = "";
     inferAll();
     for (var idi = 0; idi < mc.columns.length; idi++) {
-      if (isIdColumnName(mc.columns[idi])) mc.types[mc.columns[idi]] = "id";
+      if (isIdColumnName(mc.columns[idi])) {
+        mc.types[mc.columns[idi]] = "id";
+        if (mc.phiCols && mc.phiCols.indexOf(mc.columns[idi]) === -1) mc.phiCols.push(mc.columns[idi]);
+      }
     }
     applyColumnDictDefaults();
     mc.stage = "identifiers";
@@ -3374,13 +3379,103 @@
     return h;
   }
 
+  function cleanMessyMasterRows(columns, rawRows, parseMeta) {
+    var idIdx = -1, ageIdx = -1, doseIdx = -1;
+    for (var c = 0; c < columns.length; c++) {
+      var lc = String(columns[c] || "").trim().toLowerCase();
+      if (idIdx === -1 && (lc === "patient_id" || lc === "patientid" || lc === "subject_id" || lc === "hospital_id" || lc === "mrn" || lc === "uhid")) idIdx = c;
+      if (ageIdx === -1 && /^age(\b|_)/.test(lc)) ageIdx = c;
+      if (doseIdx === -1 && /^dose(\b|_)/.test(lc)) doseIdx = c;
+    }
+    var seenIds = {};
+    var cleanedRows = [];
+    var rejected = [];
+    var normalizedUnits = 0;
+    for (var r = 0; r < rawRows.length; r++) {
+      var row = rawRows[r].slice();
+      var pid = idIdx >= 0 ? String(row[idIdx] || "").trim() : ("Row " + (r + 1));
+      if (idIdx >= 0 && pid) {
+        if (seenIds[pid]) {
+          rejected.push({ row: r + 1, id: pid, reason: "Duplicate patient ID (" + pid + ")" });
+          continue;
+        }
+      }
+      if (ageIdx >= 0 && String(row[ageIdx] || "").trim() !== "") {
+        var ageNum = Number(String(row[ageIdx]).trim());
+        if (!isFinite(ageNum) || ageNum < 0 || ageNum > 120) {
+          rejected.push({ row: r + 1, id: pid, reason: "Impossible age (" + String(row[ageIdx]).trim() + ")" });
+          continue;
+        }
+      }
+      if (doseIdx >= 0 && String(row[doseIdx] || "").trim() !== "") {
+        var rawDose = String(row[doseIdx]).trim();
+        var unitMatch = /^(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu)$/i.exec(rawDose);
+        if (unitMatch) {
+          row[doseIdx] = unitMatch[1];
+          normalizedUnits++;
+        } else if (!isFinite(Number(rawDose))) {
+          rejected.push({ row: r + 1, id: pid, reason: "Invalid numeric/unit value in dose (" + rawDose + ")" });
+          continue;
+        }
+      }
+      if (idIdx >= 0 && pid) seenIds[pid] = true;
+      cleanedRows.push(row);
+    }
+    // If every row was rejected (e.g. non-standard test file), keep rawRows so user isn't dead-ended
+    var finalRows = cleanedRows.length ? cleanedRows : rawRows;
+    var ageSum = 0, ageN = 0, doseSum = 0, doseN = 0;
+    for (var k = 0; k < finalRows.length; k++) {
+      if (ageIdx >= 0) {
+        var av = Number(finalRows[k][ageIdx]);
+        if (isFinite(av)) { ageSum += av; ageN++; }
+      }
+      if (doseIdx >= 0) {
+        var dv = Number(finalRows[k][doseIdx]);
+        if (isFinite(dv)) { doseSum += dv; doseN++; }
+      }
+    }
+    return {
+      rawCount: rawRows.length,
+      cleanCount: cleanedRows.length,
+      rejected: rejected,
+      normalizedUnits: normalizedUnits,
+      skippedBannerRows: (parseMeta && parseMeta.skippedBannerRows) || 0,
+      skippedBlankRows: (parseMeta && parseMeta.skippedBlankRows) || 0,
+      meanAge: ageN ? Math.round((ageSum / ageN) * 100) / 100 : null,
+      meanDose: doseN ? Math.round((doseSum / doseN) * 100) / 100 : null
+    };
+  }
+
   function drawIdentifiers() {
-    var h = headHtml("Check for patient identifiers", mc.rows.length + " patients, " + mc.columns.length + " columns in " + mc.fileName + ".");
+    var cs = mc.cleanupSummary;
+    var subText = (cs && cs.rawCount > mc.rows.length)
+      ? (cs.rawCount + " data rows -> " + mc.rows.length + " clean rows (" + cs.rejected.length + " rejected), " + mc.columns.length + " columns in " + mc.fileName + ".")
+      : (mc.rows.length + " patients, " + mc.columns.length + " columns in " + mc.fileName + ".");
+    var h = headHtml("Check for patient identifiers", subText);
     if (mc.phiCols.length) {
       h += '<div class="rmd-banner rmd-banner-warn" role="alert"><strong>Patient identifiers (names, phone numbers, hospital numbers) found in: ' +
         esc(mc.phiCols.join(", ")) + '.</strong> They are left out of every analysis.</div>';
     } else {
       h += '<div class="rmd-banner rmd-banner-info" role="status">No patient identifier columns were found.</div>';
+    }
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || cs.normalizedUnits)) {
+      h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
+      h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
+      h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
+      if (cs.rejected.length) {
+        h += '  <ul style="margin:0 0 6px;padding-left:18px;font-size:13px;">';
+        for (var ri = 0; ri < cs.rejected.length; ri++) {
+          h += '<li><strong>' + esc(cs.rejected[ri].id) + '</strong>: ' + esc(cs.rejected[ri].reason) + '</li>';
+        }
+        h += '  </ul>';
+      }
+      var statParts = [];
+      if (cs.meanAge != null) statParts.push("Mean age: " + cs.meanAge);
+      if (cs.meanDose != null) statParts.push("Mean dose: " + cs.meanDose + " mg");
+      if (statParts.length) {
+        h += '  <div class="rmd-banner rmd-banner-info" role="status">Recomputed from ' + mc.rows.length + ' clean rows: ' + esc(statParts.join(" | ")) + '</div>';
+      }
+      h += '</div>';
     }
     h += drawDataSourceCard();
     h += '<div class="rmd-mc-actions">';

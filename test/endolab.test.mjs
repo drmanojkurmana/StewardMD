@@ -1239,3 +1239,40 @@ test('each therapeutic site starts in view and produces valid geometry under loa
     }
   }
 });
+
+test('leaf wire is symmetric, closes and contracts with the contact footprint',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='snare'; q.width=9;
+  assert.ok(GL.snarePoint(q,Math.PI/2)[1]>5.3);
+  for(let j=0;j<=48;j++){
+    const a=j*Math.PI/24;
+    const [x,y]=GL.snarePoint(q,a), [u,v]=GL.snarePoint(q,Math.PI-a);
+    assert.ok(Math.abs(x+u)+Math.abs(y-v)<1e-9);
+  }
+  assert.ok(Math.abs(GL.snarePoint(q,2*Math.PI)[1])<1e-9);
+  q.phase='energy'; q.angle=32;
+  let last=Infinity;
+  for(const t of [0,0.2,0.6,0.99]){
+    q.division=t;
+    const points=M.contactSites(q);
+    let area=0;
+    points.forEach(([x,y],i)=>{
+      const [u,v]=GL.snarePoint(q,i*Math.PI/12);
+      assert.ok(Math.abs(x-u*M.cinch(q))+Math.abs(y-v*M.cinch(q))<1e-9);
+      const next=points[(i+1)%points.length];
+      area+=x*next[1]-y*next[0];
+    });
+    assert.ok(area>0 && area<last);
+    last=area;
+  }
+});
+
+test('therapeutic capture rejects an external loop and invalid poses',()=>{
+  for(const x of [1,10,NaN,Infinity]){
+    const q=M.newTherapy('standard');
+    q.phase='snare'; q.width=9; q.x=x;
+    assert.ok(M.clearance(q).low<0);
+    M.therapyStep(q,'snare');
+    assert.equal(q.phase,'snare');
+  }
+});
