@@ -241,7 +241,7 @@ test("the newer reference cards read as the guidelines give them", () => {
   assert.match(gbs["High-risk allergy, resistant or unknown"], /20 mg\/kg IV every 8 hours, at most 2 g a dose/);
   const vte = q("vte");
   assert.equal(vte["Antenatal score 3"], "Consider prophylaxis from 28 weeks");
-  assert.match(vte["Enoxaparin by booking weight"], /50 to 90 kg: 40 mg daily/);
+  assert.match(vte["Enoxaparin by booking weight"], /^Under 100 kg: 40 mg daily; 100 to 129 kg: 60 mg; 130 to 169 kg: 80 mg; 170 kg or more: 0\.6 mg\/kg a day/);
   const fc = q("figo-cervix");
   assert.match(fc["IB2"], /Over 2 cm and up to 4 cm/);
   assert.match(fc["IIIC1, IIIC2"], /Pelvic lymph nodes only; para-aortic lymph nodes/);
@@ -316,4 +316,74 @@ test("the aspirin checker asks the NICE NG133 factors and the rule its card give
   assert.deepEqual(c.refs, ["nice-ng133"]);
   const bad = JSON.parse(RAW); bad.quick.find((x) => x.id === "aspirin").check.groups[1].need = 1.5;
   assert.match(C.validate(bad, known()).join("\n"), /a whole need/);
+});
+
+test("fifth round: the twelve answers read as their primary guidelines give them", () => {
+  const card = (id) => data.quick.find((x) => x.id === id);
+  const q = (id) => Object.fromEntries(card(id).rows);
+  const vte = q("vte");
+  assert.equal(vte["BMI 50 or more"], "4, and offer LMWH through pregnancy and for 6 weeks after birth");
+  assert.equal(vte["Surgery in pregnancy or the puerperium (not immediate perineal repair)"], "4");
+  assert.equal(vte["Systemic infection needing IV antibiotics or admission"], "4");
+  assert.equal(vte["Postnatal score 2 or more"], "Consider prophylaxis for at least 10 days");
+  assert.deepEqual(card("vte").refs, ["rcog-37a-ps"]);
+  const sev = q("sevhtn");
+  assert.match(sev["Labetalol IV"], /^20 mg over 2 minutes; BP at 10 minutes\. Still severe: 40 mg, then 80 mg/);
+  assert.match(sev["Hydralazine IV"], /^5 to 10 mg over 2 minutes; BP at 20 minutes\. Still severe: 10 mg/);
+  assert.match(sev["Nifedipine immediate-release"], /never sublingual.*20 mg, then 20 mg again/);
+  assert.match(sev["Treat when"], /160 systolic or 110 diastolic.*15 minutes.*30 to 60 minutes/);
+  const note = Object.fromEntries(card("sevhtn").note.rows);
+  assert.match(note["Labetalol"], /double every 20 to 30 minutes up to 80 mg.*300 mg/);
+  assert.match(note["Nifedipine"], /30 to 45 minutes.*120 mg/);
+  const ecl = data.emergencies.find((e) => e.id === "eclampsia");
+  assert.match(ecl.drugs.find((x) => x.name === "Labetalol").dose, /^20 mg slow IV, then double every 20 to 30 minutes up to 80 mg a dose\. Maximum 300 mg/);
+  assert.ok(!JSON.stringify(ecl).includes("fogsi-hdp-2019"), "eclampsia now cites FOGSI 2026");
+  const oxy = q("oxytocin");
+  assert.match(oxy["Increase"], /no more often than every 30 minutes/);
+  assert.match(oxy["Maximum"], /^20 mU a minute/);
+  assert.match(oxy["Standard dilution"], /1 mU a minute is 6 mL an hour/);
+  assert.match(q("ivf-dating")["Day-5 embryo"], /261 days/);
+  assert.match(q("ivf-dating")["Day-3 embryo"], /263 days/);
+  const sf = q("sflt");
+  assert.match(sf["20 to 33+6 weeks"], /33 or less.*85 or more/);
+  assert.match(sf["34 weeks to birth"], /33 or less.*110 or more/);
+  assert.match(sf["24 to 36+6 weeks, prediction"], /38 or less rules out pre-eclampsia for 1 week/);
+  assert.match(q("labs")["Platelets, reference (x10^9/L)"], /174 to 391; 2: 155 to 409; 3: 146 to 429/);
+  assert.match(q("bpp-act")["6"], /37 weeks or more.*repeat within 24 hours/);
+  assert.match(q("ctg-nice")["Decelerations"], /any late deceleration/);
+  assert.deepEqual(card("ctg-nice").refs, ["nice-ng229-2025"]);
+  assert.deepEqual(card("ctg-acog").refs, ["acog-cpg10"]);
+  assert.match(q("mht")["India (IMS)"], /most effective treatment/);
+  assert.equal(card("mht").refs[0], "ims-2020");
+  assert.ok(data.refs["who-mec-2025"] && card("ppcontra").refs.includes("who-mec-2025"));
+  for (const id of ["sevhtn", "labs", "fullpiers", "sflt", "doppler", "bpp-act", "ivf-dating", "oxytocin", "ctg-nice", "ctg-acog"]) assert.equal(card(id).y, true, id + " is a fifth-round card");
+  assert.equal(data.review.status, "ai_drafted", "content stays unreviewed until a named obstetrician signs off");
+});
+
+test("fifth round calculators: fullPIERS, sFlt-1/PlGF, IVF due date and oxytocin rate", () => {
+  // fullPIERS, von Dadelszen 2011, worked by hand from the published equation.
+  const lo = C.fullpiers({ ga: 35, cp: false, spo2: 97, plt: 200, cr: 60, ast: 30 });
+  assert.ok(Math.abs(lo - 0.00973) < 0.0002, String(lo));
+  const hi = C.fullpiers({ ga: 30, cp: true, spo2: 90, plt: 80, cr: 120, ast: 200 });
+  assert.ok(Math.abs(hi - 0.6453) < 0.001, String(hi));
+  assert.equal(C.fullpiers({ ga: 35, spo2: "", plt: 200, cr: 60, ast: 30 }), null);
+  // sFlt-1/PlGF: Elecsys only, NICE cut-offs.
+  assert.deepEqual(C.sflt({ assay: "other", weeks: 30, days: 0, ratio: 90 }), { err: "assay" });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 19, days: 6, ratio: 90 }), { err: "early" });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 22, days: 0, ratio: 33 }), { dx: "low", hi: 85, pr: null });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 30, days: 0, ratio: 85 }), { dx: "high", hi: 85, pr: "in" });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 33, days: 6, ratio: 38 }), { dx: "mid", hi: 85, pr: "out" });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 34, days: 0, ratio: 100 }), { dx: "mid", hi: 110, pr: "in" });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 37, days: 0, ratio: 110 }), { dx: "high", hi: 110, pr: null });
+  assert.deepEqual(C.sflt({ assay: "elecsys", weeks: 30, days: 0, ratio: "" }), { err: "input" });
+  // IVF: ACOG CO 700.
+  assert.deepEqual(C.ivfDue("2026-05-01", 5, "2026-12-18"), { edd: "2027-01-17", weeks: 35, days: 5 });
+  assert.deepEqual(C.ivfDue("2026-05-01", 3, "2026-05-01"), { edd: "2027-01-19", weeks: 2, days: 3 });
+  assert.deepEqual(C.ivfDue("2026-05-02", 5, "2026-05-01"), { err: "future" });
+  assert.deepEqual(C.ivfDue("2026-05-01", 4, "2026-05-01"), { err: "input" });
+  // Oxytocin: 5 IU in 500 mL is 10 mU per mL, so 1 mU a minute is 6 mL an hour.
+  assert.deepEqual(C.oxyRate(1, 5, 500), { mlh: 6, per: 10, high: false });
+  assert.deepEqual(C.oxyRate(20, 5, 500), { mlh: 120, per: 10, high: false });
+  assert.equal(C.oxyRate(21, 5, 500).high, true);
+  assert.equal(C.oxyRate(0, 5, 500), null);
 });

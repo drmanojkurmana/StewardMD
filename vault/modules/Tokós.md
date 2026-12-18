@@ -93,6 +93,22 @@ cervical screening card. Review Desk adds `clinic-tree-*`. Recovery branch `reco
 letrozole ovulation-induction dose, the RCOG GTG 27a window for complicated praevia, amenorrhoea test cut-offs and the
 newborn volume dose.
 
+**Clinic, fifth round (2026-12-18, kill switch `smd_tokos_clinic_y = "0"` / `?tokosy=0`, needs the fourth round on):**
+items marked `"y": true` in clinic.json, built from Manoj's answers to the twelve open questions, each value read in the
+primary guideline first. Severe BP first hour (ACOG CO 767) with the FOGSI 2026 differences folded under it (`note`:
+title, rows, refs); CTG cards in the NICE NG229 (updated 12 Nov 2025) and ACOG CPG 10 (Oct 2025) systems beside the FIGO
+2015 calculator, never merged; low-dose oxytocin (NICE NG235 titration, ACOG PB 107 low dose, UK SmPC maximum 20 mU/min);
+lab values in pregnancy (Abbassi-Ghanavati platelets and creatinine as reference intervals, FOGSI 2026 act-now values
+apart, TSH from the lab's own range); a Doppler reading card (FMF 2019 rules, no centile table); BPP actions (ACOG PB 229);
+IVF dating (ACOG CO 700). Calculators on cards (`calc.kind`: fullpiers, sflt, ivf, oxy; pure functions exported as
+`fullpiers`, `sflt`, `ivfDue`, `oxyRate`): fullPIERS (Lancet 2011 equation), sFlt-1/PlGF interpreted for Roche Elecsys only
+(NICE cut-offs 33/85/110, prediction 38), IVF due date (+261 day 5, +263 day 3), oxytocin pump rate. Quick cards can carry
+`links`; problems can carry `ylinks`. Updated to the newer guideline: VTE card to the RCOG 37a position statement (BMI 50 or
+more scores 4, surgery, infection and immobility 4, new enoxaparin bands); eclampsia and aspirin to FOGSI 2026 (3rd
+edition); MHT with the Indian Menopause Society first; WHO MEC 6th edition (Nov 2025) named on postpartum contraception.
+Recovery branch `recovery/pre-tokos-y`. Left out: a Doppler centile calculator (FMF 2019 equations not readable), the WHO
+MEC 6th edition matrix (not extracted), trimester ranges other than platelets and creatinine, an "adequate at 12 mU/min" line.
+
 **Integrated 2026-09-30 (branch `feat/tokos2`):** 40 units / 227 lessons, 9,196-question bank, 13 calculators, 6 drills,
 labour room simulator (`tokos-sim-labour.js`), 6 explorers (`tokos-explore-ui.js`), CTG + fetal planes + HC biometry
 clinics (`tokos-clinic-us.js`), and an "OSCE and viva stations" entry that calls `CLINIX.openDeep("tokos-osce")`. The loader
