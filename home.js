@@ -3856,13 +3856,13 @@
         }
       }).catch(function (e) {
         alertBtn.disabled = false;
-        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+        if (msg) msg.textContent = "Check your connection and try again.";
       });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {
       var ta = host.querySelector("#aicRcJson"), msg = host.querySelector("#aicRcMsg"); if (!ta) return;
-      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "Invalid JSON: " + e.message; return; }
+      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "That JSON isn't valid. Check commas and quotes, then try again."; return; }
       if (msg) msg.textContent = "Saving…";
       aiAdminFetch("/admin/config", { method: "POST", body: body }).then(function (r) {
         if (r && r.ok) { if (window.toast) toast("Remote config saved"); loadAiControl(); }

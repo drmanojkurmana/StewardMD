@@ -1480,8 +1480,8 @@
       h.push('<div class="rmd-consent-saved-head">');
       h.push("<h3>Consent document (" + esc(sLangName) + ")</h3>");
       h.push('<div class="rmd-consent-saved-actions">');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("edit", "Edit consent document", 'data-rmd="pubconsent-edit"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy consent document", 'data-rmd="pubconsent-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
       h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="pubconsent-docx">Download (DOCX)</button>');
       h.push("</div></div>");
       h.push('<div id="rmd-pubconsent-status" class="rmd-pc-status"></div>');

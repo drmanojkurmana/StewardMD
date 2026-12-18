@@ -155,13 +155,13 @@
       h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc);">Manuscript Registration Sentence</h4>');
       h.push('<div style="background:var(--rmd-panel); border:1px solid var(--rmd-line); padding:12px; border-radius:6px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">');
       h.push('<span id="rmd-ctri-reg-text" style="font-size:13px;">' + esc(sentence) + '</span>');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-reg-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy registration sentence", 'data-rmd="copy-reg-sentence" style="margin-left:12px;"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-reg-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');
       h.push('</div>');
 
       h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc);">Data Sharing Statement Placeholder</h4>');
       h.push('<div style="background:var(--rmd-panel); border:1px solid var(--rmd-line); padding:12px; border-radius:6px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">');
       h.push('<span id="rmd-ctri-ds-text" style="font-size:13px;">' + esc(dataSharing) + '</span>');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-ds-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy data sharing statement", 'data-rmd="copy-ds-sentence" style="margin-left:12px;"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-ds-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');
       h.push('</div>');
       h.push('</div>');
     }

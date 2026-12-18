@@ -1426,3 +1426,25 @@ html[data-theme="contrast"]{--sbr-acc:#00463d}
 /* Owner 2026-12-14: no coloured focus box on text fields. Ophthalmos CSS is byte-synced with its module repo,
  * so its tools search box is calmed here: a neutral border instead of the accent. */
 html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb, var(--op-mut, #5a6b78) 45%, transparent); }
+
+/* v87 Home Premium Polish: smooth fade scrim behind floating pill nav + bottom scroll clearance
+ * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar. */
+#homeV2.rnav { position: relative; }
+#homeV2.rnav .rnav-stack { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+#homeV2.rnav .hrf-tabbar::before { content: none; }
+#homeV2.rnav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(108px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(247, 250, 253, 0) 0%, rgba(247, 250, 253, 0.9) 50%, #f7fafd 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+body.dark #homeV2.rnav::after {
+  background: linear-gradient(180deg, rgba(7, 19, 24, 0) 0%, rgba(7, 19, 24, 0.9) 50%, #071318 100%);
+}
+/* Ensure Ask MaiK bottom sphere stays crisp and matches PrepNucleus clean teal-navy mark without clutter. */
+#homeV2#homeV2#homeV2.rnav .hrf-tabbar { z-index: 6; }

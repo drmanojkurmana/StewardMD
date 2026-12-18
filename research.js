@@ -402,6 +402,58 @@
     });
   }
 
+  function friendlyStatusMsg(statusCode) {
+    var st = Number(statusCode) || 0;
+    if (st === 0) return "Check your connection and try again.";
+    if (st === 401) return "Please sign in again to continue.";
+    if (st === 402) return "You have used today's free MaiK Tokens. Add tokens or go Pro to continue.";
+    if (st === 403) return "You don't have access to this project. Ask the owner to share it.";
+    if (st === 404) return "We couldn't find that item. Refresh and try again.";
+    if (st === 408 || st === 504 || st === 524) return "That took too long. Check your connection and try again.";
+    if (st === 409) return "Someone updated this record. Refresh to see the latest version.";
+    if (st === 429) return "Too many requests just now. Wait a moment and try again.";
+    return "Something went wrong on our side. Please try again.";
+  }
+
+  function stripRawErrorText(msg) {
+    var s = String(msg || "").trim();
+    if (!s) return "";
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(/i.test(s)) {
+      return "";
+    }
+    return s;
+  }
+
+  /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
+  var RMD_ICONS = {
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    add: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    back: '<polyline points="15 18 9 12 15 6"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevron: '<polyline points="6 9 12 15 18 9"/>'
+  };
+  function rmdIcon(name, size) {
+    var sz = size || 18;
+    var body = RMD_ICONS[name] || "";
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function rmdIconBtn(iconName, ariaLabel, attrs, cls) {
+    return '<button type="button" class="rmd-icon-btn' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(ariaLabel) + '" title="' + esc(ariaLabel) + '"' + (attrs ? ' ' + attrs : '') + '>' + rmdIcon(iconName, 18) + '</button>';
+  }
+  function maikAskHtml(label, size) {
+    var M = G.SMD_MAIK_MARK;
+    var txt = label || "Ask MaiK";
+    var ico = M ? M.html("tile", { size: size || 26 }) : '';
+    return ico + '<span>' + (M ? M.label(txt) : esc(txt)) + '</span>';
+  }
+
   function dispatchRequest(method, path, body, options) {
     var headers = { "Accept": "application/json" };
     var opts = { method: method, headers: headers };
@@ -441,7 +493,7 @@
           var statusCode = (res && res.status) || 200;
           if (statusCode >= 400 || statusCode === 0) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + statusCode + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(statusCode));
             err.status = statusCode;
             err.code = env.code || ("http_" + statusCode);
             err.current = data && data.current;
@@ -459,7 +511,7 @@
           try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
           if (!res.ok) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + res.status + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(res.status));
             err.status = res.status;
             err.code = env.code || ("http_" + res.status);
             err.current = data && data.current;
@@ -482,7 +534,7 @@
         throw tout;
       }
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -567,7 +619,7 @@
         try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
         if (!res.ok) {
           var env = (data && data.error) || {};
-          var err = new Error(env.message || ("Upload failed (HTTP " + res.status + "). Retry with a smaller file."));
+          var err = new Error(stripRawErrorText(env.message) || "Upload couldn't finish. Check your connection or try a smaller file.");
           err.status = res.status;
           err.code = env.code || ("http_" + res.status);
           throw err;
@@ -576,7 +628,7 @@
       });
     }).catch(function (e) {
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -607,7 +659,8 @@
       if (/SocketTimeoutException|timed?\s*out|ETIMEDOUT/i.test(String(e.message || ""))) {
         return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
       }
-      return { message: e.message || "Something went wrong on our side.", action: "retry", actionLabel: "Try again" };
+      var cleanMsg = stripRawErrorText(e.message);
+      return { message: cleanMsg || "Check your connection and try again.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "link_unrecognised") {
       return { message: e.message || "We could not recognise this link. Check the link and try again.", action: "retry", actionLabel: "Try again" };
@@ -1013,7 +1066,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {
@@ -1746,40 +1804,40 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 */",
-      "  --rmd-bg: #f7f4ec;",
+      "  /* Cohesive StewardMD palette (2026-12-19): Clean White, Dark Navy, One Teal, Inter/Helvetica */",
+      "  --rmd-bg: #f6f7f5;",
       "  --rmd-panel: #ffffff;",
-      "  --rmd-ink: #101820;",
-      "  --rmd-body: #3c4a56;",
-      "  --rmd-mut: #5a6773;",
-      "  --rmd-line: #e5e0d5;",
-      "  --rmd-acc: #1b41bf;",
-      "  --rmd-acc-soft: #e8eefc;",
-      "  --rmd-acc-dark: #142f8c;",
+      "  --rmd-ink: #14202b;",
+      "  --rmd-body: #2d4356;",
+      "  --rmd-mut: #5a7184;",
+      "  --rmd-line: #d7dee3;",
+      "  --rmd-acc: #0e6e63;",
+      "  --rmd-acc-soft: #e3f1ee;",
+      "  --rmd-acc-dark: #0a544b;",
       "  --rmd-ok: #15803d;",
       "  --rmd-ok-soft: #ecfdf5;",
-      "  --rmd-warn: #a34e1c;",
-      "  --rmd-warn-soft: #fdebdf;",
+      "  --rmd-warn: #92620a;",
+      "  --rmd-warn-soft: #fdf2de;",
       "  --rmd-bad: #b42318;",
       "  --rmd-bad-soft: #fdecea;",
-      "  --rmd-fill: rgba(16, 24, 32, 0.045);",
-      "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
+      "  --rmd-fill: rgba(20, 32, 43, 0.045);",
+      "  --rmd-acc-grad: linear-gradient(180deg, #10796d 0%, #0e6e63 100%);",
       "  --rmd-wash: none;",
-      "  --rmd-r-card: 20px;",
+      "  --rmd-r-card: 18px;",
       "  --rmd-r-ctl: 12px;",
       "  --rmd-r-chip: 999px;",
       "  --rmd-r-chk: 6px;",
-      "  --rmd-logo-a: #2457ff;",
-      "  --rmd-logo-b: #101820;",
-      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
-      "  --rmd-f: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;",
+      "  --rmd-logo-a: #0e6e63;",
+      "  --rmd-logo-b: #14202b;",
+      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(20, 32, 43, 0.14), 0 3px 8px -3px rgba(20, 32, 43, 0.18);",
+      "  --rmd-f: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
       "  inset: 0;",
       "  z-index: 10050;",
       "  background: var(--rmd-bg);",
       "  color: var(--rmd-body);",
-      "  font: 400 15px/1.45 var(--rmd-f);",
+      "  font: 400 15px/1.5 var(--rmd-f);",
       "  letter-spacing: -0.004em;",
       "  display: flex;",
       "  flex-direction: column;",
@@ -2237,6 +2295,19 @@
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
+      "#researchMD .rmd-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl); background: var(--rmd-panel); color: var(--rmd-ink); cursor: pointer; flex: 0 0 auto; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent; }",
+      "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); border-color: rgba(20, 32, 43, 0.24); }",
+      "#researchMD .rmd-icon-btn:active { transform: scale(0.95); }",
+      "#researchMD .rmd-icon-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-icon-btn-primary { background: var(--rmd-acc); border-color: var(--rmd-acc); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-primary:hover { background: var(--rmd-acc-dark); border-color: var(--rmd-acc-dark); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-quiet { background: transparent; border-color: transparent; color: var(--rmd-mut); }",
+      "#researchMD .rmd-icon-btn-quiet:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
+      "#researchMD .rmd-icon-btn-danger:hover, #researchMD .rmd-icon-btn-danger:active { background: var(--rmd-bad-soft); border-color: rgba(180, 35, 24, 0.25); color: var(--rmd-bad); }",
+      "#researchMD .rmd-disclosure-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-disclosure-summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-disclosure-chev { flex: 0 0 auto; color: var(--rmd-mut); transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }",
+      "#researchMD details[open] > .rmd-disclosure-summary .rmd-disclosure-chev { transform: rotate(180deg); }",
       "#researchMD .rmd-banner-code { font: 500 11.5px var(--rmd-mono); opacity: 0.85; }",
       "#researchMD .rmd-loading { padding: 16px 0; text-align: left; color: var(--rmd-ink); font-size: 15px; }",
       "#researchMD .rmd-loading-box { padding: 8px 0; }",
@@ -5286,8 +5357,8 @@
           delete failedItemMap[item.id];
           return processNext(index + 1);
         }
-        // Network or 5xx error: record error on item and stop drain for now
-        var errMsg = (err && (err.message || err.code || (st ? "Server error " + st : ""))) || "Could not send";
+        // Network or 5xx error: friendly message only (never raw code / HTTP status)
+        var errMsg = (st === 0 || !st) ? "Check your connection and try again." : "Could not sync right now. We will retry automatically.";
         item.error = errMsg;
         failedItemMap[item.id] = errMsg;
         isDraining = false;
@@ -5395,6 +5466,10 @@
     close: close,
     navigate: navigate,
     refreshScreen: function () { navigate(currentScreen, {}, true); },
+    friendlyError: friendlyError,
+    icon: rmdIcon,
+    iconBtn: rmdIconBtn,
+    maikAskHtml: maikAskHtml,
     esc: esc,
     orbHtml: orbHtml,
     haptic: haptic,

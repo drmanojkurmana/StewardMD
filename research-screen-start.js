@@ -773,7 +773,7 @@
       : 'Sample size, ethics committee application, and consent form.') + '</p>');
     h.push('    </div>');
     h.push('    <div>');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>');
+    h.push('      ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save plan", 'data-rmd="plan-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>'));
     h.push('    </div>');
     h.push('  </div>');
 
@@ -1078,9 +1078,9 @@
     h.push('        <input type="text" id="rmd_iec_vuln" data-iec="vulnerablePopulations" value="' + esc(id.vulnerablePopulations) + '">' + noteBadge(st.iecDrafted, "vulnerablePopulations", id.vulnerablePopulations));
     h.push('      </div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy ethics draft", 'data-rmd="iec-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="iec-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save ethics draft", 'data-rmd="iec-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="iec-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 2
@@ -1191,9 +1191,9 @@
     }
     h.push('      <div id="rmd_consent_status" style="margin-top:8px;font-size:13px;"></div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy consent form", 'data-rmd="consent-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="consent-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save consent form", 'data-rmd="consent-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="consent-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 3
@@ -1299,9 +1299,9 @@
     h.push('        <textarea id="rmd_ctri_sum" data-ctri="briefSummary" rows="3">' + esc(ctd.briefSummary) + '</textarea>' + noteBadge(st.ctriDrafted, "briefSummary", ctd.briefSummary));
     h.push('      </div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy CTRI summary", 'data-rmd="ctri-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ctri-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save CTRI draft", 'data-rmd="ctri-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ctri-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 4
