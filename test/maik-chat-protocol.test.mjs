@@ -210,6 +210,20 @@ test("named protocol lines answer TB with diabetes, sick days, neck weakness aft
   assert.doesNotMatch(L.dropStops("From MaiK's own knowledge (not in the StewardMD Knowledge Base):\n- **Hold** any drugs that lower glucose (e.g., sulfonylureas, insulin)"), /Hold/);
   assert.match(L.unknownFact({ question: "current 2026 CDSCO approval status and MRP of Tirzepatide" }, { evidenceText: "FDA approved by 2022" }), /does not hold prices/);
 });
+test("a protocol's mistakes are labelled, harm on treatment gets the stop line, and GTN is known", async () => {
+  const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
+  const dka = L.protocolLines(doc("diabetic-ketoacidosis"), "dka glucose normalises ketones persist stopping insulin infusion dextrose", "");
+  assert.match(dka, /Mistake to avoid: stopping the insulin infusion/); assert.doesNotMatch(dka, /(?<!avoid: )stopping the insulin infusion/i);
+  assert.match(L.decisive(doc("diabetic-ketoacidosis"), "glucose now 190, ketones still 2+. stop insulin?")[0], /^Mistake to avoid: stopping[^]*continue insulin/);
+  const tb = L.decisive(doc("pulmonary-tuberculosis"), "tb pt on att day 20 jaundice alt 400. what to do");
+  assert.equal(tb.length, 1); assert.match(tb[0], /Stop H, R and Z if ALT/);
+  assert.deepEqual(L.decisive(doc("pulmonary-tuberculosis"), "tb pt on att day 20, no jaundice, alt normal. diet?"), []);
+  assert.match(await top("tb pt on att day 20 jaundice alt 400. what to do"), /Stop H, R and Z/); assert.doesNotMatch(await top("tb pt on att day 20 jaundice alt 400. what to do"), /4FDC/);
+  assert.match(L.decisive(doc("dengue"), "plt 45000, no bleeding. do i transfuse platelets?")[0], /No prophylactic platelet transfusion/);
+  same("copd-exacerbation", "copd acute exacerbation steroid dose and how many days"); same("community-acquired-pneumonia", "45m cough fever, right lower consolidation, curb65 0. opd antibiotic");
+  const mal = L.planLines(doc("malaria"), { question: "falciparum malaria adult uncomplicated, which drug to start" }).join("\n"); assert.doesNotMatch(mal, /^Chloroquine|first trimester/m); assert.match(mal, /artemether|ACT-SP/i);
+  assert.deepEqual(L.drugNames("took sildenafil. can i give gtn now").map((d) => d.g).sort(), ["nitroglycerin", "sildenafil"]);
+});
 test("no Yes to a question that is not yes or no; no resistant regimen for a new TB patient", async () => {
   const y = (q, t) => L.dropYes(t, { question: q });
   assert.equal(y("50m bp 162/100. which drug to start", "Yes. Start an ACE inhibitor."), "Start an ACE inhibitor."); assert.equal(y("antibiotic dose days", "Yes. **Nitrofurantoin** 100 mg"), "**Nitrofurantoin** 100 mg");
