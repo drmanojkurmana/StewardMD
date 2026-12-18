@@ -8393,7 +8393,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { scroll(); } catch (e) {}
           if (!er.corrected) maikEdgeAutoOpen(_kh, er, question, "[data-kb-more]");
           // The card is what the thread is now about: "Scrub typhus" then "drug of choice in pregnancy" was answered about preterm labour (iPhone 2026-12-16).
-          try { if (maikV2()) _maikTopic = { topic: er.title, question: question, depth: "concise", lastDrug: null, ts: Date.now() }; } catch (e) {}
+          // It is also a turn: with no history "she is pregnant" skipped the stored protocol and the model invented a lorazepam dose (iPhone 2026-12-18).
+          try { if (maikV2()) { _maikTopic = { topic: er.title, question: question, depth: "concise", lastDrug: null, ts: Date.now() }; maikRememberTurn(question, er.title + " is in the StewardMD Knowledge Base."); } } catch (e) {}
           return true;
         }
         return false;
