@@ -320,6 +320,7 @@
     keep(sp.i, v);
     var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
     if (!a && !b) return false;
+    if ((a && A.up) || (b && B.up)) st.medium = "AI simulation";
     last = { im: a || b, fr: a ? A : B };
     if (!a) { a = b; A = B; b = null; }
     var mid = function (fr) { return fr.lumen && fr.cx != null ? [fr.cx, fr.cy] : [0.5, 0.5]; }, q = LV.still(), seg = M.segAt(rt, v.s);
@@ -414,11 +415,19 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
-      if (st.retro) return drawRetroReal(ctx, st, cx, cy, R);
+      if (st.retro) {
+        var ok = drawRetroReal(ctx, st, cx, cy, R);
+        if (ok) st.medium = "Video + simulation";
+        return ok;
+      }
       var lf = lesionFor(st);
-      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
+      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) {
+        st.medium = clipOf(lf).ai ? "AI simulation" : "Clinical clip";
+        return true;
+      }
       if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
       pick(st.routeId);
+      st.medium = "Video + simulation";
       if (drawLive(ctx, st, cx, cy, R)) return true;
       var sp = frameStep(data, st, cx, cy, R);
       keep(sp.i, st);
@@ -426,8 +435,10 @@
       if (!a && !b) {   // not loaded yet: hold the last picture, never flash the drawn wall
         if (!last) return false;
         ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        st.medium = "Frame pending";
         drawFrame(ctx, last.im, last.fr, sp.px, sp.py, sp.tq, sp.Sd, cx, cy, R); return true;
       }
+      if ((a && data.frames[sp.i].up) || (b && data.frames[sp.j].up)) st.medium = "AI simulation";
       last = { im: a || b, fr: data.frames[a ? sp.i : sp.j] };
       var deep = sp.rev ? a : b, shal = sp.rev ? b : a;
       // Ease towards the new angle (shortest way round) so a frame change never spins the picture.
