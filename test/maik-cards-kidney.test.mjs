@@ -30,3 +30,11 @@ test("everything else keeps its old path", async () => {
   const r = await ask(CKD); assert.ok(!r || !/in this protocol/.test(r.text), "no history, as in the 539 exam");
   off = "0"; assert.equal(await ask(CKD, "atrial fibrillation"), null); off = null;
 });
+test("mistakes and referral come from the protocol, word for word", async () => {
+  const p = (id) => JSON.parse(fs.readFileSync(file("/kb/clinical-protocols/" + id + ".json"), "utf8")), plain = (s) => s.replace(/\*\*/g, "");
+  const cap = p("community-acquired-pneumonia"), pit = cap.sections.filter((s) => s.kind === "pitfalls").flatMap((s) => s.items);
+  for (const q of ["what mistakes should I avoid", "common mistakes", "pitfalls?"]) { const r = await ask(q, "community acquired pneumonia"); for (const x of pit) assert.ok(plain(r.text).includes(x), q); assert.doesNotMatch(r.text, /## Drugs and doses/); }
+  for (const q of ["when do I refer", "when should I refer him", "referral criteria"]) { const r = await ask(q, "epilepsy"); assert.match(plain(r.text), /Refer to a tertiary epilepsy service/, q); }
+  assert.equal(await ask("when do I refer", "dengue fever"), null, "a pregnancy line alone is not the referral advice");
+  assert.equal(await ask("drugs to avoid", "community acquired pneumonia"), null, "a drug question is not a pitfalls question");
+});
