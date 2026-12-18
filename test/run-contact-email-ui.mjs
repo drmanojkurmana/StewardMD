@@ -111,6 +111,7 @@ const OLD = /support@stewardmd\.in/i;
 const mails = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)} + ' a[href^="mailto:"]')].map(a => a.getAttribute('href').slice(7).split('?')[0])`;
 const vis = (sel) => `(() => { const e = document.querySelector(${JSON.stringify(sel)}); return e ? e.innerText : ''; })()`;
 async function closeAll() { await ev(`(typeof closeModal === 'function' && closeModal(), window.SB && SB.closeModal && SB.closeModal(), document.getElementById('smdApplock')?.remove(), 1)`); await sleep(300); }
+async function clean() { await ev(`(document.getElementById('smdApplock')?.remove(), document.querySelectorAll('.smd-applock, [id^="smdApplock"]').forEach(e => e.remove()), 1)`); await sleep(200); }
 async function into(sel) { await ev(`(document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({ block: 'center' }), 1)`); await sleep(400); }
 try {
   let version;
@@ -129,7 +130,7 @@ try {
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",${JSON.stringify(JSON.stringify(ACCOUNT))});localStorage.removeItem("smd_settings_v2");if(!/sbc=0/.test(location.search))localStorage.removeItem("smd_sidebar_classic")}catch(e){}` });
 
   for (const size of SIZES) {
-    await boot(size);
+    await boot(size, "&applock=0");
     for (const dark of [false, true]) {
       const tag = `${size.name}-${dark ? 'dark' : 'light'}`;
       await setTheme(dark);
@@ -143,9 +144,9 @@ try {
         const t = await ev(vis('#contactModal'));
         ok(t.includes(NEW) && !OLD.test(t), `${tag}: Help and support shows ${NEW} and not the old address`);
       }
-      await shot(`${tag}-contact-top`);
+      await clean(); await shot(`${tag}-contact-top`);
       await into('#contactModal .smd-modal-body a[href^="mailto:"]:not(.smd-contact-card)');
-      await shot(`${tag}-contact-direct`);
+      await clean(); await shot(`${tag}-contact-direct`);
       await closeAll();
       /* About, MaiKnowledge contact line */
       await ev(`(document.getElementById('smdApplock')?.remove(), window.openAbout ? openAbout() : openModal('aboutModal'), 1)`);
@@ -157,7 +158,7 @@ try {
         ok(t.includes('Contact: ' + NEW) && !OLD.test(t), `${tag}: About shows "Contact: ${NEW}"`);
       }
       await into('#aboutModal a[href^="mailto:"]');
-      await shot(`${tag}-about-contact`);
+      await clean(); await shot(`${tag}-about-contact`);
       /* About, Credits tab: "Want your name here?" */
       await ev(`(document.querySelector('#aboutModal .smd-ab-tab[data-t="ack"]')?.click(), 1)`);
       await sleep(500);
@@ -166,7 +167,7 @@ try {
         ok(m.length === 4 && m.every(x => x === NEW), `${tag}: Credits "Want your name here?" tags mail ${NEW} (${m.join(', ')})`);
       }
       await into('#aboutModal .smd-ab-panel[data-tab="ack"] .ack-contribute');
-      await shot(`${tag}-about-credits`);
+      await clean(); await shot(`${tag}-about-credits`);
       await closeAll();
     }
     if (!BEFORE) {
