@@ -30,6 +30,29 @@ test("v77 parseCsv detects semicolon delimiter after merged banner and normalize
   assert.equal(parsed.rows[1][4], "120.5 mg");
 });
 
+test("v79 parseCsv skips multiple consecutive merged banner rows + blank row and parses messy_merged_header_v78.csv", () => {
+  const ctx = { console, window: {} };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "research-stats.js"), "utf8"), ctx);
+  const csv = [
+    "Department of Medicine - Ward 4 Audit Export (Merged Title),,,,,",
+    "CONFIDENTIAL - Internal Review Only,,,,,",
+    ",,,,,",
+    "patient_id,age,group,event,follow_up_date,dose",
+    "P001,55,pathway,1,2025-01-12,80 mg",
+    "P002,60,control,0,12/02/2025,120 mg",
+    "P002,60,control,0,12/02/2025,120 mg",
+    "P003,999,pathway,1,2025-03-01,40 mg",
+    "P004,48,control,0,2025-03-15,bad_unit"
+  ].join("\n");
+  const parsed = ctx.SMD_RESEARCH_STATS.parseCsv(csv);
+  assert.equal(parsed.parseMeta.skippedBannerRows, 2);
+  assert.equal(parsed.parseMeta.skippedBlankRows, 1);
+  assert.deepEqual(Array.from(parsed.columns), ["patient_id", "age", "group", "event", "follow_up_date", "dose"]);
+  assert.equal(parsed.rows.length, 5);
+});
+
 test("v77 Submit screen blocks junk IEC ref (Aaaaaaa) and blank-when-approved, and unblocks on valid ref", () => {
   const resSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
   assert.match(resSrc, /var iecJunkRef = !!iecRef/);

@@ -581,9 +581,11 @@
       return cnt;
     }
     while (records.length > 1 && nonEmptyCount(records[0]) <= 1) {
-      var nextIdx = 1;
-      while (nextIdx < records.length && rowBlank(records[nextIdx])) nextIdx++;
-      if (nextIdx < records.length && nonEmptyCount(records[nextIdx]) >= 2) {
+      var foundMultiColBelow = false;
+      for (var nextIdx = 1; nextIdx < records.length; nextIdx++) {
+        if (nonEmptyCount(records[nextIdx]) >= 2) { foundMultiColBelow = true; break; }
+      }
+      if (foundMultiColBelow) {
         if (rowBlank(records[0])) skippedBlankRows++;
         else skippedBannerRows++;
         records.shift();
@@ -610,7 +612,7 @@
         for (var ex = columns.length; ex < rec.length; ex++) {
           if (trim(rec[ex]) !== "") { extraNonEmpty = true; break; }
         }
-        if (extraNonEmpty) bad("row has more columns than the header");
+        if (extraNonEmpty) bad("Row " + (r + 1) + " has more filled cells than the header row. In Excel, delete any extra merged title rows at the top so row 1 holds your column names (e.g. patient_id, age, group, event).");
         rec = rec.slice(0, columns.length);
       }
       while (rec.length < columns.length) rec.push("");
