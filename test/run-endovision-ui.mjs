@@ -247,6 +247,16 @@ try {
       }
 
       await openHub();
+      if (await click('.edl-overlay.on [data-act="therapy"]')) {
+        await sleep(2000);
+        const bad8 = await ev(CONTRAST('.edl-overlay.on'));
+        ok(bad8.length === 0, `${tag}: Therapy lab text readable (${bad8.slice(0, 5).join(' | ')})`);
+        const over8 = await ev(`document.querySelector('.edl-overlay.on .edl-scroll').scrollWidth - document.querySelector('.edl-overlay.on .edl-scroll').clientWidth`);
+        ok(over8 <= 0, `${tag}: Therapy lab fits the screen width (${over8})`);
+        await shot(`${tag}-therapy`);
+      }
+
+      await openHub();
       await click('.edl-overlay.on [data-act="simulate"]'); await sleep(2500);
       await shot(`${tag}-simulation`);
       const bad4 = await ev(CONTRAST('.edl-overlay.on'));

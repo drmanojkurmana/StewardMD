@@ -757,7 +757,81 @@
     return { scheme: sc, kind: kind, cls: cls, sizeMm: mm, clock: 1 + Math.floor(r() * 12), seed: seed, options: SCHEMES[sc].classes.map(function (c) { return { id: c.id, name: c.name }; }) };
   }
 
+  function clearance(q) {
+    var low = Infinity, high = -Infinity, side = 0;
+    for (var i = 0; i < 360; i++) {
+      var a = i * (2 * Math.PI) / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * (2 * Math.PI) / 360;
+      var u = q.width * Math.cos(r), v = (q.width + 0.7) * Math.sin(r);
+      var gap = q.x * x + q.y * y + (Math.sqrt(u * u + v * v) - q.size) / 2;
+      if (gap < low) { low = gap; side = i; }
+      high = Math.max(high, gap);
+    }
+    return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
+  }
+  function newTherapy(mode) {
+    return { mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
+      clips: [], attempts: 0, log: [], cut: false, recovered: false, secured: false,
+      vessel: mode === "rebleed" ? 2 : -2, feedback: "" };
+  }
+  function therapyStep(q, action) {
+    var phase = q.phase, d = Math.PI * q.angle / 180, x = q.x, y = q.y;
+    if (phase === "done" || phase === "stopped") return;
+    function fail(message) { q.feedback = message; q.log.push(message); }
+    function next(name, message) {
+      q.phase = name; q.feedback = message; q.log.push(message);
+      q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
+    }
+    q.attempts++;
+    if (action === "stop") return next("stopped", "Paused for expert review. No further actions recorded.");
+    if (phase === "label" && action === "wrong") return fail("Site mismatch. Recheck the case location.");
+    if (action !== phase) return fail("Action unavailable at this stage.");
+    if (![x,y,q.width,q.angle].every(function (v) { return typeof v === "number" && isFinite(v); }) ||
+        Math.abs(x)>6 || Math.abs(y)>6 || q.width<4 || q.width>12 || Math.abs(q.angle)>90) return fail("Reset the instrument controls.");
+    if (phase === "lift") {
+      var r = Math.sqrt(x*x + y*y);
+      if (r < 4 || r > 5.3) return fail("Aim at the marked perimeter of the model.");
+      if (q.mode === "nonlift") return next("review", "The lesion did not lift. Reassess before proceeding.");
+      return next("snare", "Lift visible. Inspect the entire perimeter.");
+    }
+    if (phase === "review") return fail("Resection locked. Pause for expert assessment.");
+    if (phase === "snare") {
+      var minimum = clearance(q).low;
+      if (minimum < 0.15 || q.width > 11) return fail("The loop misses the rim or extends beyond the practice field.");
+      q.cut = true;
+      return next("clear", "Simulated resection complete. Blood obscures the bed.");
+    }
+    if (phase === "clear") return next("control", "Field cleared. Identify the active point.");
+    if (phase === "control") {
+      if (Math.abs(x-q.vessel)>0.65 || Math.abs(y)>0.65 || Math.abs(Math.sin(d))>0.4)
+        return fail("The jaws must straddle the red point across the model vessel.");
+      q.clips.push({ x:x, y:y, angle:q.angle, span:2.4 });
+      return next("inspect", "Flow has stopped in this view. Recheck the bed.");
+    }
+    if (phase === "inspect") {
+      if (q.mode === "rebleed" && q.clips.length === 1) {
+        q.vessel = -2;
+        return next("clear", "A second point is bleeding. Reassess visibility.");
+      }
+      return next("close", "No further flow seen in the model.");
+    }
+    if (phase === "close") {
+      var target = q.secured ? 1.8 : -1.8;
+      if (Math.abs(x-target)>0.65 || Math.abs(y)>0.6 || Math.abs(Math.cos(d))>0.22)
+        return fail("Both jaws need to reach the paired edge markers. Rotate or recenter.");
+      q.clips.push({x:target,y:0,angle:90,span:7});
+      if (!q.secured) { q.secured = true; return next("close","First edge pair approximated. Check the other side."); }
+      return next("retrieve","Both pairs approximated. Locate the detached specimen.");
+    }
+    if (phase === "retrieve") {
+      if (Math.sqrt((x-4)*(x-4)+(y-2)*(y-2))+1.6 > q.width/2) return fail("Part of the specimen lies outside the net.");
+      q.recovered = true;
+      return next("label","Specimen in the trap. Confirm its site.");
+    }
+    if (phase === "label" && q.recovered) return next("done","Ascending colon specimen accounted for.");
+  }
+
   var API = {
+    clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,

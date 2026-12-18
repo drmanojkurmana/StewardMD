@@ -186,7 +186,7 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   reachable and tappable, scoring, schemes, render smoke against a stand-in 2D context, 3D mesh soundness, 3D wall on
   the tap test's screen places, inward normals, near ring covers the view, 3D flag and fallback, ES5 and text rules,
   wiring). Frames were checked by rendering with headless-gl.
-- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
+- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and free-navigation therapeutic procedures, Barrett's
   (Prague), varices, a lower GI bleed case, real lesion photos on the 3D wall.
 - **Throat look-round (`edl62`, 2026-12-18):** a case opens on the larynx with the opening low in the view. At 8 to 10 cm
   the tip can look into each pyriform fossa (`st.fossa`, coached, not scored). The slit stays shut until the sphincter
@@ -197,7 +197,7 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
 - **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
-- **EndoVision dark mode and organ cut-outs (`edl66-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+- **EndoVision dark mode and organ cut-outs (`edl67-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
   was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
   Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
   `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
@@ -205,3 +205,12 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   cut-outs of the module's own sprite (no `mix-blend-mode: screen`, which hid the colon on white). Icons are Material
   Symbols (`icon()`), not ▶ ✓ ›. Check: `test/run-endovision-ui.mjs` (workflow `endovision-ui.yml`, phone + iPad, light +
   dark, contrast, pictures, overflow; before pictures from main printed into the log).
+
+## Therapy lab (edl65)
+
+Open Therapy lab from the hub with WebGL enabled. Set `smd_endolab_therapy` to `0` to hide it.
+The three synthetic ascending-colon exercises share a fixed view. The controls use arbitrary model coordinates.
+The non-lifting case blocks resection. In the recurrent bleeding case the second point appears on reinspection.
+The two closure targets, net position and specimen label are exercise checks. They cannot assess procedural competence.
+The model omits electrosurgery, actual tissue division, delayed complications and patient management.
+Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
