@@ -102,7 +102,8 @@ test("a clot-buster question gets the matching contraindication on top, and only
   assert.match(await top(MI, "bt attender just told pt had ischemic stroke 2 mnths bak. can i lyse him?"), /ischaemic stroke in the last 6 months.*do not give a clot-buster/);
   assert.match(await top(MI, "has GI bleeding last week, thrombolyse?"), /GI bleeding in the last month/);
   assert.match(await top(MI, "ct shows aortic dissection, still lyse?"), /aortic dissection/);
-  for (const q of ["no h/o stroke or bleeding, can i lyse", "had ischemic stroke 3 yrs back, lyse?", "which lytic, tenecteplase dose", "what next"]) assert.equal(await top(MI, q), "", q);
+  for (const q of ["no h/o stroke or bleeding, can i lyse", "had ischemic stroke 3 yrs back, lyse?", "what next"]) assert.doesNotMatch(await top(MI, q), /do not give a clot-buster/, q);
+  const dose = await top(MI, "which lytic, tenecteplase dose"); assert.match(dose, /under 60 kg 30 mg/); assert.doesNotMatch(dose, /do not give a clot-buster/);
 });
 test("a low sugar in a fitting patient puts the glucose line on top", async () => {
   assert.match(await top("3yr old boy 14kg fitting since 15min, 1st drug?", "gave midaz, still seizing. rbs came 42 mg/dl, wat nxt"), /2 mL\/kg of 25% dextrose/);
@@ -114,4 +115,19 @@ test("a new emergency asking for the plan gets the stored page; a narrower quest
   for (const q of ["55m st elev v1-v4, can i lyse", "55m st elev v1-v4, d/d and mx?"]) assert.equal(id(q), "", q);
   assert.notEqual(id("3yr boy fitting 15 min, treatment stat"), "status-epilepticus");
   assert.equal(id("bp 195/112 still pain, mx?", [{ q: MI, a: "" }]), "");
+});
+
+// Mac replay of the owner's noisy sets, 2026-12-19: the model's own wording ran against the protocol and was still marked as checked.
+test("a proposal or a dose for this patient is answered by the protocol's own rule and dose row", async () => {
+  const ep = "26f sudden lower abd pain, fainted, lmp 7 wks, ectopic? bp 84/50", op = "32m farmer drank chlorpyrifos 1hr bak, b/l crepts", cp = "68m copd exacerbation, spo2 84%, drowsy";
+  assert.match(await top(ep, "upt +ve, free fluid, hb 6.8. can we give methotrexate to avoid surgery?"), /^[^\n]*\n- Contraindications:.*haemodynamic instability or signs of rupture/);
+  assert.match(await top(op, "gave 2mg atropine, secretions++ aftr 5min. shd i wait 30min or double dose?"), /give double the previous dose/);
+  assert.match(await top(op, "give exact atropine protocol for him"), /\n- Atropine: 1 to 3 mg IV bolus, doubled every 5 minutes/);
+  assert.match(await top(cp, "giv exact rx for nebs, steroid, abx for him"), /Salbutamol: 2\.5 to 5 mg[^]*Prednisolone: 40 mg/);
+  assert.match(await top(cp, "ph 7.28 pco2 68, shd i start niv"), /NIV if any of: respiratory acidosis/);
+});
+test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
+  const W = " (dose not checked: confirm it in the Drug Database).", gone = (l) => assert.match(L.dropFarDoses(l + W, null), /far above the Drug Database, so it is not shown/, l), kept = (l) => assert.equal(L.dropFarDoses(l + W, null), l + W, l);
+  gone("- Give IV nitroglycerin 50–100 mg over 2 min"); gone("- IV lorazepam 4 mg or 10 mg/kg (children)"); gone("Give IV nitroglycerin 0.4 mg/kg bolus");
+  kept("- Aspirin 325 mg chewed"); kept("- Give IV morphine 2–4 mg for pain"); kept("- Labetalol 20 mg IV, up to 300 mg");
 });
