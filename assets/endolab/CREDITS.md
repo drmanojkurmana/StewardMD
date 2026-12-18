@@ -81,3 +81,7 @@ Borgli et al., Scientific Data 7, 283 (2020), [CC BY 4.0](https://creativecommon
 Copies were cropped to reduce overlays, resized to at most 640 pixels, stripped of metadata
 and encoded as WebP. SOURCES.json records the original filenames and crop rectangles.
 Labels describe the original images. Individual crops still need clinical review.
+
+### Therapeutic mucosa texture (edl67)
+
+`tex-mucosa67.jpg` combines a synthetic Nano Banana texture generated with Antigravity and fine surface detail extracted from `rc-078.jpg`. The generator did not report a model version. The REAL-Colon frame comes from video 001-011, credited above under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dataset](https://doi.org/10.25452/figshare.plus.22202866). We filtered and blended the detail, matched tile edges and compressed the result as a 512 px JPEG. This texture is for simulated views only.

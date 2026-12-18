@@ -757,7 +757,35 @@
     return { scheme: sc, kind: kind, cls: cls, sizeMm: mm, clock: 1 + Math.floor(r() * 12), seed: seed, options: SCHEMES[sc].classes.map(function (c) { return { id: c.id, name: c.name }; }) };
   }
 
+  function snarePoint(q,a) {
+    var u=Math.cos(a), v=Math.sin(a), r=q.angle*Math.PI/180;
+    var x=q.width*u/2, y=(q.width+0.7)*v/2;
+    if (q.phase) {
+      x*=1-0.23*v*v;
+      y*=1+0.19*u*u+0.14*Math.pow(Math.abs(v),42)*(1-Math.abs(u));
+    }
+    return [q.x+x*Math.cos(r)-y*Math.sin(r),q.y+x*Math.sin(r)+y*Math.cos(r)];
+  }
+  function cinch(q) {
+    return 0.82-0.75*q.division;
+  }
   function clearance(q) {
+    if (q.phase) {
+      if (![q.width,q.size,q.x,q.y,q.angle].every(function (v) { return typeof v==="number" && isFinite(v); }) ||
+          q.width<=0 || q.size<=0) return {low:-Infinity,high:Infinity,side:0,aligned:false};
+      var prev=snarePoint(q,0), near=Infinity, far=0, inside=false, bearing=0;
+      for (var j=1;j<=96;j++) {
+        var pt=snarePoint(q,j*Math.PI/48), dx=pt[0]-prev[0], dy=pt[1]-prev[1];
+        var t=clamp(-(prev[0]*dx+prev[1]*dy)/(dx*dx+dy*dy),0,1);
+        var px=prev[0]+t*dx, py=prev[1]+t*dy, dist=px*px+py*py;
+        if (dist<near) { near=dist; bearing=Math.atan2(py,px); }
+        far=Math.max(far,pt[0]*pt[0]+pt[1]*pt[1]);
+        if ((prev[1]>0)!==(pt[1]>0) && prev[0]-prev[1]*dx/dy>0) inside=!inside;
+        prev=pt;
+      }
+      var min=(inside?1:-1)*Math.sqrt(near)-q.size/2, max=Math.sqrt(far)-q.size/2;
+      return {low:min,high:max,side:(bearing*180/Math.PI+360)%360,aligned:min>=1 && max<=2};
+    }
     var low = Infinity, high = -Infinity, side = 0;
     for (var i = 0; i < 360; i++) {
       var a = i * (2 * Math.PI) / 360, x = Math.cos(a), y = Math.sin(a), r = a - q.angle * (2 * Math.PI) / 360;
@@ -768,8 +796,97 @@
     }
     return { low: low, high: high, side: side, aligned: low >= 0.99999 && high <= 2.00001 };
   }
-  function newTherapy(mode) {
-    return { mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
+  function energyStep(q, dt, visible) {
+    if (q.phase === "done" || q.phase === "stopped") return;
+    if (q.phase !== "energy" || q.gap !== 0 || !q.armed || visible !== true ||
+        !(typeof dt === "number" && isFinite(dt) && dt > 0 && dt <= 0.25) ||
+        (q.effect !== "divide" && q.effect !== "coag") ||
+        !isFinite(q.heat) || !isFinite(q.division) || !(clearance(q).low >= 0.15 && q.width <= 11)) {
+      q.armed = false;
+      return;
+    }
+    q.heat = Math.min(1,q.heat + dt*(q.effect==="divide"?0.27:0.86));
+    q.exposure += dt;
+    if (q.effect === "divide") q.divideTime += dt;
+    else q.coagTime += dt;
+    if (q.heat >= 1) {
+      q.armed = false;
+      q.phase = "thermal";
+      q.feedback = "Model heat limit reached. Review the affected rim. Division is incomplete.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (q.effect === "divide") q.division = Math.min(1,q.division+dt*0.63);
+    if (q.division >= 1) {
+      q.armed = false; q.phase = "separate"; q.cut = true;
+      q.feedback = "Tissue separated. Follow the specimen.";
+      q.log.push(q.feedback);
+    }
+  }
+  var SITES = {
+    ascending: { name:"Ascending colon", at:80, span:1, stiffness:1, skew:0.14, fold:0.11, angle:0 },
+    transverse: { name:"Transverse colon", at:62, span:1.18, stiffness:0.78, skew:-0.21, fold:0.21, angle:0.55 },
+    sigmoid: { name:"Sigmoid colon", at:26, span:0.85, stiffness:1.32, skew:0.32, fold:0.16, angle:-0.44 },
+    rectum: { name:"Rectum", at:8, span:1.12, stiffness:0.91, skew:-0.12, fold:0.24, angle:0.29 }
+  };
+  function contactSites(q) {
+    if (!isFinite(q.gap+q.x+q.y+q.angle+q.width) || q.gap>0 || q.phase==="done" || q.phase==="stopped") return [];
+    if (q.phase==="lift") return [[q.x,q.y]];
+    if (q.phase==="control" || q.phase==="close") {
+      var r=q.phase==="control"?1.2:3.5, a=q.angle*Math.PI/180;
+      return [[q.x+r*Math.cos(a),q.y+r*Math.sin(a)],[q.x-r*Math.cos(a),q.y-r*Math.sin(a)]];
+    }
+    if (q.phase!=="snare" && q.phase!=="energy") return [];
+    var pts=[], factor=q.phase==="energy"?cinch(q):1;
+    for (var i=0;i<24;i++) {
+      var pt=snarePoint(q,i*Math.PI/12);
+      pts.push([factor*pt[0],factor*pt[1]]);
+    }
+    return pts;
+  }
+  function newPatch() {
+    return { z:new Float32Array(1089), v:new Float32Array(1089), load:new Float32Array(1089), peak:0, resting:false };
+  }
+  function patchHeight(p,x,y) {
+    if (!p || !(Math.abs(x)<12 && Math.abs(y)<12)) return 0;
+    var u=x/0.75+16,v=y/0.75+16,i=Math.floor(u),j=Math.floor(v),k=i+j*33;
+    return lerp(lerp(p.z[k],p.z[k+1],u-i),lerp(p.z[k+33],p.z[k+34],u-i),v-j);
+  }
+  function advancePatch(q,dt) {
+    var p=q.patch;
+    if (!p || !(dt>0 && isFinite(dt))) return;
+    var sites=contactSites(q), stiff=SITES[q.site].stiffness;
+    var load=q.phase==="energy"?0.64+0.34*q.division:clamp(0.32-q.gap*0.37,0,1);
+    var i,j,k;
+    for (k=0;k<1089;k++) p.load[k]=0;
+    sites.forEach(function (pt) {
+      var cx=16+pt[0]/0.75, cy=16+pt[1]/0.75;
+      for (j=Math.max(1,Math.floor(cy)-4);j<=Math.min(31,Math.ceil(cy)+4);j++) {
+        for (i=Math.max(1,Math.floor(cx)-4);i<=Math.min(31,Math.ceil(cx)+4);i++) {
+          var dx=i-cx,dy=j-cy;
+          k=j*33+i;
+          p.load[k]=Math.max(p.load[k],load*Math.exp(-0.43*(dx*dx+dy*dy)));
+        }
+      }
+    });
+    var steps=Math.ceil(Math.min(dt,0.1)*120), h=Math.min(dt,0.1)/steps, speed=0;
+    for (var n=0;n<steps;n++) {
+      for (j=1;j<32;j++) for (i=1;i<32;i++) {
+        k=j*33+i;
+        var z=p.z[k], lap=p.z[k-33]+p.z[k+33]+p.z[k-1]+p.z[k+1]-4*z;
+        p.v[k]+=h*(385*lap+65*(p.z[k-33]+p.z[k+33]-2*z)-305*stiff*z*(1+48*z*z)-27*p.v[k]-39*p.load[k]);
+      }
+      for (k=34;k<1055;k++) {
+        p.z[k]=clamp(p.z[k]+p.v[k]*h,-0.145,0.016);
+        p.peak=Math.max(p.peak,-p.z[k]);
+        speed=Math.max(speed,Math.abs(p.v[k]));
+      }
+    }
+    p.resting=speed<0.001;
+  }
+  function newTherapy(mode,site) {
+    if (!Object.prototype.hasOwnProperty.call(SITES,site)) site="ascending";
+    return { site:site, patch:newPatch(), gap:0, divideTime:0, coagTime:0, effect:"divide", heat:0, exposure:0, armed:false, division:0, release:0, mode: mode, phase: "lift", x: 0, y: 0, angle: 0, width: 7, size: 8,
       clips: [], attempts: 0, log: [], cut: false, recovered: false, secured: false,
       vessel: mode === "rebleed" ? 2 : -2, feedback: "" };
   }
@@ -779,11 +896,14 @@
     function fail(message) { q.feedback = message; q.log.push(message); }
     function next(name, message) {
       q.phase = name; q.feedback = message; q.log.push(message);
-      q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
+      q.gap = q.x = q.y = q.angle = 0; q.width = name === "snare" ? 7 : 8;
     }
     q.attempts++;
+    if (action === "stop") q.armed = false;
     if (action === "stop") return next("stopped", "Paused for expert review. No further actions recorded.");
     if (phase === "label" && action === "wrong") return fail("Site mismatch. Recheck the case location.");
+    if (q.gap < -1) return fail("Excess pressure. Ease the tool away from the wall.");
+    if (!(q.gap<=0)) return fail("The tool is above the tissue. Return Tool lift to zero.");
     if (action !== phase) return fail("Action unavailable at this stage.");
     if (![x,y,q.width,q.angle].every(function (v) { return typeof v === "number" && isFinite(v); }) ||
         Math.abs(x)>6 || Math.abs(y)>6 || q.width<4 || q.width>12 || Math.abs(q.angle)>90) return fail("Reset the instrument controls.");
@@ -797,8 +917,13 @@
     if (phase === "snare") {
       var minimum = clearance(q).low;
       if (minimum < 0.15 || q.width > 11) return fail("The loop misses the rim or extends beyond the practice field.");
-      q.cut = true;
-      return next("clear", "Simulated resection complete. Blood obscures the bed.");
+      q.gap = 0; q.phase = "energy";
+      q.feedback = "Loop secured. Activation pauses on release.";
+      q.log.push(q.feedback);
+      return;
+    }
+    if (phase === "separate" && q.cut && q.release >= 1) {
+      return next("clear", "Blood obscures the bed.");
     }
     if (phase === "clear") return next("control", "Field cleared. Identify the active point.");
     if (phase === "control") {
@@ -827,11 +952,11 @@
       q.recovered = true;
       return next("label","Specimen in the trap. Confirm its site.");
     }
-    if (phase === "label" && q.recovered) return next("done","Ascending colon specimen accounted for.");
+    if (phase === "label" && q.recovered) return next("done",SITES[q.site].name+" specimen accounted for.");
   }
 
   var API = {
-    clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
+    snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,

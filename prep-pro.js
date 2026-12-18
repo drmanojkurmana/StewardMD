@@ -285,7 +285,7 @@
   }
   // Refund request through the in-app support desk (POST /api/support); without sign-in or on failure, an email.
   function refund(btn) {
-    var mail = function () { try { G.location.href = "mailto:support@stewardmd.in?subject=Refund%20request%20(PrepNucleus)"; } catch (e) {} };
+    var mail = function () { try { G.location.href = "mailto:Hello@MaiKnowledge.com?subject=Refund%20request%20(PrepNucleus)"; } catch (e) {} };
     var u = G.SMD_AUTH && G.SMD_AUTH.currentUser; if (!u || !u.getIdToken) return mail();
     btn.disabled = true;
     u.getIdToken().then(function (tok) {

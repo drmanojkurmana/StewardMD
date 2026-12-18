@@ -562,18 +562,59 @@
       row.push(field);
       records.push(row);
     }
+    while (records.length && rowBlank(records[0])) records.shift();
     while (records.length && rowBlank(records[records.length - 1])) records.pop();
     if (!records.length) bad("csv is empty");
-    columns = records[0];
+    var skippedBannerRows = 0;
+    var skippedBlankRows = 0;
+    function nonEmptyCount(recArr) {
+      var cnt = 0;
+      for (var k = 0; k < recArr.length; k++) {
+        if (trim(recArr[k]) !== "") cnt++;
+      }
+      return cnt;
+    }
+    while (records.length > 1 && nonEmptyCount(records[0]) <= 1) {
+      var nextIdx = 1;
+      while (nextIdx < records.length && rowBlank(records[nextIdx])) nextIdx++;
+      if (nextIdx < records.length && nonEmptyCount(records[nextIdx]) >= 2) {
+        if (rowBlank(records[0])) skippedBlankRows++;
+        else skippedBannerRows++;
+        records.shift();
+        while (records.length && rowBlank(records[0])) {
+          skippedBlankRows++;
+          records.shift();
+        }
+      } else {
+        break;
+      }
+    }
+    columns = [];
+    for (r = 0; r < records[0].length; r++) {
+      columns.push(trim(records[0][r]));
+    }
+    while (columns.length && columns[columns.length - 1] === "") columns.pop();
     if (!columns.length) bad("csv header is empty");
     rows = [];
     for (r = 1; r < records.length; r++) {
       rec = records[r];
-      if (rec.length > columns.length) bad("row has more columns than the header");
+      if (rowBlank(rec)) { skippedBlankRows++; continue; }
+      if (rec.length > columns.length) {
+        var extraNonEmpty = false;
+        for (var ex = columns.length; ex < rec.length; ex++) {
+          if (trim(rec[ex]) !== "") { extraNonEmpty = true; break; }
+        }
+        if (extraNonEmpty) bad("row has more columns than the header");
+        rec = rec.slice(0, columns.length);
+      }
       while (rec.length < columns.length) rec.push("");
       rows.push(rec);
     }
-    return { columns: columns, rows: rows };
+    return {
+      columns: columns,
+      rows: rows,
+      parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows }
+    };
   }
 
   function inferColumn(name, values) {
