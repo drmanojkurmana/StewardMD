@@ -5,7 +5,7 @@
 .am-root {
   --am-bg: #f5f5f7; --am-s1: #ffffff; --am-s2: #eef0f4; --am-line: rgba(20, 24, 36, .10);
   --am-ink: #14161c; --am-soft: #4a5060; --am-mute: #5c6271; --am-acc: #0a64d8;
-  --am-red: #e5312b; --am-blue: #1f6fe0; --am-ok: #138a52; --am-bad: #c62d24; --am-art: #d63a30; --am-nrv: #c99400;
+  --am-red: #e5312b; --am-blue: #1f6fe0; --am-ok: #0f7a47; --am-bad: #c62d24; --am-art: #d63a30; --am-nrv: #c99400;
   --am-btn: #14161c; --am-btn-ink: #ffffff;
   position: fixed; inset: 0; z-index: 890; display: none;
   background: var(--am-bg); color: var(--am-ink);
@@ -22,7 +22,7 @@ body.dark .am-root, body.v3-dark .am-root {
 .am-root.on { display: block; }
 body.am-lock { overflow: hidden; }
 .am-root * { box-sizing: border-box; min-width: 0; }
-.am-root button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:where(.am-root) button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .am-root button:focus-visible, .am-root input:focus-visible { outline: 2px solid var(--am-acc); outline-offset: 2px; }
 .am-root button:disabled { cursor: default; }
 .am-ic { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
@@ -142,7 +142,7 @@ body.am-lock { overflow: hidden; }
 .am-btn { border: 0; border-radius: 12px; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 15px; background: var(--am-btn); color: var(--am-btn-ink); }
 .am-btn.ghost { background: var(--am-s2); color: var(--am-ink); }
 .am-play { width: 44px; padding: 0; display: grid; place-items: center; }
-.am-chip { border: 1px solid var(--am-line); background: var(--am-s1); border-radius: 999px; min-height: 36px; padding: 0 13px; font-size: 13px; font-weight: 500; color: var(--am-soft);
+.am-chip { border: 1px solid var(--am-line); background: var(--am-s1); border-radius: 999px; min-height: 36px; padding: 0 13px; font-size: 14px; font-weight: 500; color: var(--am-soft);
   display: inline-flex; align-items: center; gap: 7px; }
 .am-chip[aria-pressed=true] { color: var(--am-btn-ink); background: var(--am-btn); border-color: var(--am-btn); }
 .am-chip em { font-style: normal; font-size: 11px; opacity: .7; }

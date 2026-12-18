@@ -591,7 +591,9 @@ function meters(act) {
 function loop() {
   const E = eng; if (!E || !S.open || S.view !== 'viewer') { if (E) E.raf = 0; return; }
   E.raf = G.requestAnimationFrame(loop);
-  const dt = Math.min(E.clock.getDelta(), 0.05); E.U.uTime.value += dt;
+  // dt drives the movement (capped so a stall does not jump it); dtv drives easing of the camera and the effort
+  // fill, so a slow device still settles in the same wall-clock time
+  const raw = E.clock.getDelta(), dt = Math.min(raw, 0.05), dtv = Math.min(raw, 0.25); E.U.uTime.value += dt;
   if (!M || !E.built) return;
   const k0 = S.k;
   if (S.playing && !S.test && S.move && !S.scrub) { S.t = (S.t + dt) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph; }
@@ -603,7 +605,7 @@ function loop() {
     applyPose(E, poseAt(S.move, S.k)); E.lastK = S.k; E.lastMove = S.move; E.dirtyPose = false;
   }
   const act = activations(S.move, S.k, S.ph, dk);
-  const sm = Math.min(1, dt * 6);
+  const sm = Math.min(1, dtv * 6);
   for (const id in E.muscles) {
     const m = E.muscles[id]; const target = act[id] || 0;
     m.userData.act += (target - m.userData.act) * sm;
@@ -628,7 +630,7 @@ function loop() {
   if (an) { const mv = F && F.moves.find(x => x.id === S.move); const txt = mv ? mv.label : ''; if (an.dataset.t !== txt) { an.dataset.t = txt; an.innerHTML = mv ? '<span>Movement</span><b>' + esc(txt) + '</b>' : ''; an.hidden = !mv; } }
   const rs = $('amRoots');
   if (rs && S.nerve && !rs.hidden) { const a = (E.muscles[S.sel] || {}).userData; const lvl = a ? a.act : 0; rs.style.setProperty('--fire', lvl.toFixed(2)); }
-  if (E.camGoal) { E.camGoal.k += dt * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, kk * 0.2); E.camera.position.lerp(E.camGoal.p, kk * 0.2); if (E.camGoal.k >= 1.4) E.camGoal = null; }
+  if (E.camGoal) { E.camGoal.k += dtv * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); E.camera.position.lerp(E.camGoal.p, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); if (E.camGoal.k >= 1.4) E.camGoal = null; }
   E.controls.update();
   updateLabels(E);
   E.composer.render();
