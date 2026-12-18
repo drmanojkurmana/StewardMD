@@ -162,8 +162,8 @@ try {
       await ev(`(document.querySelector('#aboutModal .smd-ab-tab[data-t="ack"]')?.click(), 1)`);
       await sleep(500);
       if (!BEFORE) {
-        const m = await ev(mails('#aboutModal .smd-ab-panel[data-tab="ack"]'));
-        ok(m.length >= 4 && m.every(x => x === NEW), `${tag}: Credits "Want your name here?" tags mail ${NEW} (${m.join(', ')})`);
+        const m = await ev(mails('#aboutModal .smd-ab-panel[data-tab="ack"] .ack-contribute'));
+        ok(m.length === 4 && m.every(x => x === NEW), `${tag}: Credits "Want your name here?" tags mail ${NEW} (${m.join(', ')})`);
       }
       await into('#aboutModal .smd-ab-panel[data-tab="ack"] .ack-contribute');
       await shot(`${tag}-about-credits`);
