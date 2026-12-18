@@ -2169,7 +2169,7 @@
           var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t)) return;
           if (t.length > 300) t = t.slice(0, 300).replace(/[^.]*$/, "") || t.slice(0, 300);
           if (AVOID.test(t) && !/\b(?:reduc\w*|adjust\w*|every \d+)\b/i.test(t) && bad.indexOf(n.g) < 0) bad.push(n.g);
-          dosed.push(n.g);
+          if (!/\bno (?:fixed )?dose (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
         return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed } : null;
@@ -2515,14 +2515,50 @@
     return twice.concat(nsaid).map(function (x) { return "- " + x; }).join("\n") + (twice.length || nsaid.length ? "\n\n" : "") + "**What is in each brand**\n" + got.map(function (x) { return "- **" + x.n + "**: " + x.g.join(" + "); }).join("\n") + "\n\nCheck each strip: brands can change their contents and strengths.\n\nReference: StewardMD Drug Database.";
   }
   function worked(q) {
-    var g = gasAnswer(q) || brandAnswer(q); if (g) return Promise.resolve(g);
+    var g = gasAnswer(q) || brandAnswer(q) || syrupAnswer(q); if (g) return Promise.resolve(g);
     if (!sugarAnswer(q, null)) return Promise.resolve("");
     return fetch("/kb/clinical-protocols/type-2-diabetes-management-india.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return sugarAnswer(q, d); });
+  }
+  /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
+   * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
+  var FACTS = [
+    { now: /\b(?:att|anti-?\s?tb|anti-?tubercul\w*|rifamp\w*|tb (?:treatment|drugs?|medicines?))\b/i, and: /\b(?:oads?|ohas?|glimepiride|gliclazide|metformin|sulfonylureas?|insulin|gly[ck]a?emic|sugars?|hba1c)\b/i,
+      say: "**Keep the diabetes medicines going. Rifampicin can weaken sulfonylureas, so sugar may rise: check it often and adjust the doses.**",
+      from: [["pulmonary-tuberculosis-international", /^rifampicin lowers levels/i], ["pulmonary-tuberculosis", /\bdiabetes: screen all/i]] },
+    { now: /\bsick[- ]?day\b|\b(?:which|what|wat|any)\b[^?]{0,60}\b(?:hold|stop|pause|withhold)\b/i, and: /\b(?:gastroenteritis|diarrh\w*|watery|loose (?:stools?|motions?)|vomit\w*|dehydrat\w*)\b/i,
+      say: "**Pause these until eating and drinking normally: metformin, SGLT2 inhibitors (gliflozins), ACE inhibitors and ARBs (-pril, -sartan), diuretics and NSAIDs.**",
+      from: [["chronic-kidney-disease", /\bsick day guidance\b/i], ["type-2-diabetes-management", /^metformin:.*dehydrating/i], ["type-2-diabetes-management", /^sglt2 inhibitors:.*sick-day/i]] },
+    { chat: /\borgano\s?phos\w*|\bop poison\w*|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b/i, now: /\b(?:neck|head)\b[^?]{0,40}\b(?:lift|weak\w*|drop|hold|flex\w*)|\b(?:lift|weak\w*|hold|flex\w*)\b[^?]{0,25}\b(?:neck|head)\b/i,
+      say: "**This fits intermediate syndrome. The danger is respiratory failure: call ICU and be ready to intubate.**",
+      from: [["organophosphate-poisoning", /^intermediate syndrome:/i], ["organophosphate-poisoning", /^test neck flexion/i], ["organophosphate-poisoning", /^need for intubation/i]] },
+    { now: /\b(?:discharge|send (?:him|her|them|pt|patient)?\s?home)\b/i, and: /\b(?:kayexalate|resonium|polystyrene|k-?bind)\b/i,
+      say: "**No, do not discharge on a binder alone. Give IV calcium if the ECG has changed, then insulin with glucose, and recheck the potassium.**",
+      from: [["hyperkalaemia", /^moderate or severe: 10 units/i], ["hyperkalaemia", /^check blood glucose before insulin/i], ["hyperkalaemia", /^calcium resonium/i], ["hyperkalaemia", /^if potassium is still/i]] },
+    { chat: /\bappend[ie]c\w*/i, now: /\b(?:pod|post[- ]?op\w*)\b/i, and: /\bfever\b[\s\S]*\b(?:guarding|rif|wbc|tlc|abdom\w*|collection)\b/i,
+      say: "**Most likely an infected collection (abscess) in the abdomen after the appendix operation. Best test: CT abdomen and pelvis with contrast. Treatment: antibiotics and drainage.**",
+      from: [["acute-appendicitis", /^abscess:/i], ["acute-appendicitis", /^complicated appendicitis/i], ["acute-appendicitis", /^ct features/i]] }
+  ];
+  function factAnswer(pkg) {
+    var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q, f = FACTS.filter(function (x) { return x.now.test(q) && (!x.and || x.and.test(q)) && (!x.chat || x.chat.test(all)); })[0];
+    if (!f || isChildQ(all)) return Promise.resolve("");
+    return Promise.all(f.from.map(function (y) {
+      return fetch("/kb/clinical-protocols/" + y[0] + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); }); return hit;
+      });
+    })).then(function (L1) { return L1.every(Boolean) ? f.say + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+  }
+  /* "90 mg/kg/day in 2 doses, 10.5 kg, 400 mg per 5 mL": the sum is done here. The doctor's own dose is used as typed, not judged. */
+  function syrupAnswer(q) {
+    q = String(q || ""); var d = /(\d+(?:\.\d+)?)\s*mg\s*\/\s*kg\s*(?:\/|per\s*)(?:day|d\b)/i.exec(q), w = /(\d+(?:\.\d+)?)\s*kg\b/i.exec(q.replace(/mg\s*\/\s*kg/ig, " ")), n = /\b(?:in|into)?\s*(\d)\s*(?:equally\s*)?divided\b/i.exec(q);
+    var k = n ? +n[1] : /\b(?:bd|bid|twice)\b/i.test(q) ? 2 : /\b(?:tds|tid|thrice)\b/i.test(q) ? 3 : 0, c = /\((\d+(?:\.\d+)?)\s*mg[^)]*?\/?\s*(?:per\s*)?5\s*ml\)/i.exec(q) || /(\d+(?:\.\d+)?)\s*mg\s*(?:\/|per|in)\s*5\s*ml/i.exec(q);
+    if (!d || !w || !k || !c || !+c[1]) return "";
+    var day = d[1] * w[1], one = day / k, ml = one / (c[1] / 5), f = function (x) { return String(Math.round(x * 10) / 10); };
+    return "**" + f(ml) + " mL per dose, " + k + " times a day.**\n- **Per day:** " + d[1] + " mg/kg x " + w[1] + " kg = " + f(day) + " mg\n- **Per dose:** " + f(day) + " / " + k + " = " + f(one) + " mg\n- **Volume:** " + f(one) + " mg at " + c[1] + " mg per 5 mL = " + f(ml) + " mL\n\nWorked out from the numbers you typed. Check the maximum dose and the strength on the bottle.";
   }
   function decisiveTop(pkg, opts) {
     if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || typeof fetch !== "function") return Promise.resolve("");
     var q = String(pkg && (pkg.asked || pkg.question) || "");
-    return worked(q).then(function (w) { return w || loadProtocols().then(function (L0) {
+    return worked(q).then(function (w) { return w || factAnswer(pkg); }).then(function (w) { return w || loadProtocols().then(function (L0) {
       // "has GI bleeding last week, thrombolyse?" reads as a new illness; the clot-buster question is still about the patient already being discussed.
       var h = (pkg && pkg.history) || [], was = LYSE_Q.test(q) && h.length ? chatProtocol({ question: h[h.length - 1].q, history: h.slice(0, -1) }, L0) : null;
       var p = was || chatProtocol(pkg, L0); if (!p) return "";
@@ -2559,6 +2595,8 @@
     var first = !past && (ILL_NOW.test(now) || NEW_ILL.test(now)) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
     // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
     first = first.slice(0, 4).sort(function (a, b) { return a.i - b.i; });
+    // "Which IV drug to drop the BP?": the line on that drug leads, not the transfer times.
+    if (/\bnitrates\b/.test(wardWords(now))) all.sort(function (a, b) { return /^nitrates?\b/i.test(b.t) - /^nitrates?\b/i.test(a.t); });
     return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate" || /\btoxicity: stop\b/i.test(a.t)); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
   }
   /* The answer had nothing the Knowledge Base supports, or every line was a dose it contradicts ("IV lorazepam 4 mg/kg, max 60 mg" for a child, Mac
@@ -2599,7 +2637,7 @@
       var name = m[1].trim(), key = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
       if (key.length > 4 && pages.indexOf(key) < 0) return "The Knowledge Base has nothing on the **" + name + "** " + (/study$/.test(m[0]) ? "study" : "trial") + ", so MaiK cannot give its results or confirm that it exists." + ask;
     }
-    if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && !/mrp|approvedby|approvalstatus|cdsco|dcgi|fdaapprov/.test(pages)) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
+    if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && (/\b(?:MRP|price|CDSCO|DCGI)\b/i.test(q) || !/approvedby|approvalstatus|fdaapprov/.test(pages))) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
     return "";
   }
   function answer(pkg, opts, onDelta) {
@@ -2629,7 +2667,7 @@
   }
   /* From memory it said "stop all oral hypoglycaemic agents and insulin" when TB treatment starts (Mac replay 2026-12-19). Stopping a regular medicine
    * needs a source, so such lines go from the remembered part. */
-  var STOPS = /^\W*(?:\*\*)?(?:stop|hold|withhold|discontinue|do(?:\*\*)? not(?:\*\*)? start)\b[^.]*\b(?:insulin|hypoglyc\w*|antidiabet\w*|antihypertens\w*|anticoag\w*|antiplatelet\w*|antiepilep\w*|anti-?seizure|steroids?|glimepiride|metformin)\b/i;
+  var STOPS = /^\W*(?:\*\*)?(?:stop|hold|withhold|discontinue|do(?:\*\*)? not(?:\*\*)? start)\b.*\b(?:insulin|sulfonylurea\w*|hypoglyc\w*|antidiabet\w*|antihypertens\w*|anticoag\w*|antiplatelet\w*|antiepilep\w*|anti-?seizure|steroids?|glimepiride|metformin)\b/i;
   function dropStops(t) {
     var i = String(t).indexOf(GENERAL_HEAD); if (i < 0) return t;
     return t.slice(0, i) + t.slice(i).split("\n").filter(function (ln) { return !STOPS.test(ln.replace(/\*\*/g, "")); }).join("\n");
@@ -4986,7 +5024,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

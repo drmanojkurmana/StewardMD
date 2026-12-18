@@ -192,6 +192,22 @@ test("vasopressor, empirical treatment, stopping medicines and emptied answers",
   assert.doesNotMatch(L.dropStops(own), /hypoglycaemic/); assert.match(L.dropStops(own), /Check liver function/);
   assert.equal(L.bare("## Answer\n\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\n\nReference for the checked part: StewardMD Knowledge Base."), true); assert.equal(L.bare("Use paracetamol first and check the level."), false);
 });
+test("named protocol lines answer TB with diabetes, sick days, neck weakness after poisoning and fever after appendix surgery", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  assert.match(await f("hba1c 9.2 on Glimepiride + Metformin, how does starting ATT affect his OADs?"), /Keep the diabetes medicines[^]*sulfonylureas, statins/);
+  assert.match(await f("he has gastroenteritis, 8 watery stools. which medicines should he hold"), /metformin, SGLT2[^]*Hold during dehydrating illness/);
+  assert.match(await f("32m drank chlorpyrifos", "48hrs later he cant lift his neck/head n rr droping"), /intermediate syndrome[^]*any neck flexor weakness/);
+  assert.match(await f("POD-3 lap appendectomy, flatus passed", "On POD-5 he develops fever 101.8, guarding in RIF, WBC 18,500"), /abscess[^]*percutaneous drainage/);
+  assert.match(await f("Potassium 6.4, creatinine 4.2, insulin-dextrose dose and should I discharge him after Kayexalate"), /do not discharge[^]*25 g glucose IV[^]*Calcium resonium/);
+  const stemi = JSON.parse(readFileSync(at("/kb/clinical-protocols/stemi.json"), "utf8"));
+  assert.match(L.nowLines(stemi, { question: "transferring for primary pci (90 min away). bp still 195/112, pt still having pain. wat iv drug to drop bp safely bfr transfer?", history: [{ q: "st elevation v1-v4" }] })[0], /^Nitrates/);
+  for (const q of ["neck pain since 2 days, cant lift head", "starting ATT for lymph node TB, dose?", "diarrhoea for 2 days, antibiotic?", "fever POD-1 after hernia repair"]) assert.equal(await f(q), "", q);
+  const a = L.syrupAnswer("10.5 kg child, amoxicillin-clavulanate 90 mg/kg/day in 2 divided doses. syrup 457 mg/5 mL (400 mg Amox + 57 mg Clav per 5 mL)");
+  assert.match(a, /^\*\*5\.9 mL per dose, 2 times a day/); assert.match(a, /= 945 mg[^]*= 472\.5 mg/); assert.match(L.syrupAnswer("paracetamol 60 mg/kg/day tds, 12 kg, 250 mg/5 ml"), /^\*\*4\.8 mL per dose, 3/);
+  assert.equal(L.syrupAnswer("amoxicillin 90 mg/kg/day in 2 divided doses for 10 kg"), "");
+  assert.doesNotMatch(L.dropStops("From MaiK's own knowledge (not in the StewardMD Knowledge Base):\n- **Hold** any drugs that lower glucose (e.g., sulfonylureas, insulin)"), /Hold/);
+  assert.match(L.unknownFact({ question: "current 2026 CDSCO approval status and MRP of Tirzepatide" }, { evidenceText: "FDA approved by 2022" }), /does not hold prices/);
+});
 test("no Yes to a question that is not yes or no; no resistant regimen for a new TB patient", async () => {
   const y = (q, t) => L.dropYes(t, { question: q });
   assert.equal(y("50m bp 162/100. which drug to start", "Yes. Start an ACE inhibitor."), "Start an ACE inhibitor."); assert.equal(y("antibiotic dose days", "Yes. **Nitrofurantoin** 100 mg"), "**Nitrofurantoin** 100 mg");
