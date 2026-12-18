@@ -257,3 +257,19 @@ body.edl-lock { overflow: hidden; }
 .ev-bench #evWork h2 { margin: 12px 0 4px; }
 .ev-bench #evWork p { margin: 6px 0; }
 .ev-bench #evWork ol { padding-inline-start: 22px; line-height: 1.5; }
+.ev-bench .ev-modes { display:flex; width:100%; gap:5px; margin:6px 0; }
+.ev-bench .ev-modes button { flex:1; min-height:44px; border:1px solid var(--el-line); background:var(--el-s1); color:var(--el-text); border-radius:9px; font-size:14px; font-weight:600; }
+.ev-bench .ev-modes button[aria-pressed=true] { background:var(--el-s2); color:var(--el-acc); border-color:currentColor; }
+.ev-bench .ev-modes button:disabled { opacity:.48; }
+.ev-bench .ev-modes .ev-off { color:var(--el-bad); }
+.ev-bench #evPedal { touch-action:none; user-select:none; -webkit-touch-callout:none; width:100%; }
+.ev-bench #evPedal[aria-pressed=true] { background:#9d351c; color:white; }
+#evMeter { width:100%; text-align:center; font-variant-numeric:tabular-nums; }
+.ev-bench #evWork .ev-actions { margin:6px 0; }
+.ev-bench #evMotion .ev-axes { margin-bottom:-6px; }
+.ev-bench #evMotion.ev-activation #evTool { display: none; }
+.ev-bench #evMotion.ev-activation #evScope { pointer-events:none; }
+.edl-overlay[data-view=therapy] .edl-stage-still { width: min(100%,32vh,420px); }
+.edl-overlay[data-view=therapy] .edl-scroll { scroll-padding-block: 12px; }
+.edl-overlay[data-view=therapy] #edlStage { margin: 10px auto 6px; width: min(90vw,34vh,420px); }
+.edl-overlay[data-view=therapy] #edlStage .edl-gl { display:block; }

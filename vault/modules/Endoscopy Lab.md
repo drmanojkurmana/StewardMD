@@ -198,11 +198,12 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
 
-## Therapy lab (edl65)
+## Therapy lab (edl66)
 
 Open Therapy lab from the hub with WebGL enabled. Set `smd_endolab_therapy` to `0` to hide it.
-The three synthetic ascending-colon exercises share a fixed view. The controls use arbitrary model coordinates.
+The three synthetic ascending-colon exercises allow drag steering, insertion, withdrawal and roll near the lesion. The controls use arbitrary model coordinates.
 The non-lifting case blocks resection. In the recurrent bleeding case the second point appears on reinspection.
 The two closure targets, net position and specimen label are exercise checks. They cannot assess procedural competence.
-The model omits electrosurgery, actual tissue division, delayed complications and patient management.
+The virtual pedal applies a fictional cumulative heat model. Hold to activate and release to pause. The contact check uses model coordinates and the visibility guard checks projection into the field. It does not detect every occlusion.
+Division gradually narrows the tissue, exposes the bed and releases a separate specimen mesh. These effects have no validated relationship to generator settings, tissue depth, thermal spread or clinical timing. The model omits delayed complications and patient management.
 Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
