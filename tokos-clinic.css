@@ -81,3 +81,18 @@
 .tok-root .tcl-copy svg { width: 16px; height: 16px; }
 .tok-root .tcl-copy:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 1px; }
 .tok-root .tcl-drug > b { display: block; padding-right: 88px; }
+/* Drug finder chips, patient board, and other parts of StewardMD opened above Tokós */
+.tok-root .tcl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tok-root .tcl-chip { min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid var(--sp-line); background: var(--sp-bg); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.tok-root .tcl-chip:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 1px; }
+.tok-root .tcl-bform { display: flex; flex-direction: column; gap: 6px; margin: 16px 0 20px; }
+.tok-root .tcl-bform label { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.tok-root .tcl-bform input { min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--sp-line); background: var(--sp-bg); color: inherit; font: inherit; }
+.tok-root .tcl-bform button { margin-top: 12px; }
+.tok-root .tcl-board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tok-root .tcl-board li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 12px; border: 1px solid var(--sp-line); border-radius: 12px; }
+.tok-root .tcl-board li > div { min-width: 0; overflow-wrap: anywhere; }
+.tok-root .tcl-board p { margin: 6px 0 0; }
+html.tcl-lift .mc-overlay { z-index: 1300; }
+html.tcl-lift body .sbref-overlay, html.tcl-lift body.ui-v2 .sbref-overlay { z-index: 1300 !important; }
+html.tcl-lift #smdKit { z-index: 1200; }

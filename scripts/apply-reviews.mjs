@@ -69,6 +69,13 @@ export function tokosTarget(id, root, read, exists, host = "tokos") {
   if (H === "tokos" && id === "sim-labour") return { files: [{ file: join(root, "tokos-models/drill-labour.js"), how: "js" }] };
   if (/^(tool|explorer)-[a-z0-9-]+$/.test(id)) return { files: [{ file: join(root, HM, id + ".js"), how: "js" }] };
   if (H === "narke" && /^clinic-(capno|monitor)$/.test(id)) return exists(join(root, "narke-models/signals.js")) ? { files: [] } : null; // ledger only
+  if (H === "tokos" && /^clinic-(em-[a-z0-9-]+|ref-[a-z0-9-]+|antenatal|nav)$/.test(id)) { // Clinic tab cards: ledger only, when the card exists
+    const f = "tokos/clinic.json";
+    if (!exists(join(root, f))) return null;
+    const K = J(f), em = /^clinic-em-(.+)$/.exec(id), qr = /^clinic-ref-(.+)$/.exec(id);
+    const ok = em ? (K.emergencies || []).some((e) => e.id === em[1]) : qr ? (K.quick || []).some((q) => q.id === qr[1]) : id === "clinic-antenatal" ? !!K.antenatal : !!K.navigator;
+    return ok ? { files: [] } : null;
+  }
   if (H === "tokos" && (m = /^clinic-(fetal-planes|hc-biometry)$/.exec(id))) return { files: [{ file: join(root, "tokos/decks", m[1] + ".json"), how: "string" }] };
   if ((m = /^bank-([a-z-]+)$/.exec(id))) {
     const f = H + "/decks/mcq/index.json";

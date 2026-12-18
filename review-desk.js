@@ -90,6 +90,14 @@
     if (host !== "tokos") return out;
     add("clinic-fetal-planes", "Tokós clinic: fetal ultrasound planes", "Teaching points per plane (ISUOG), English and Hindi");
     add("clinic-hc-biometry", "Tokós clinic: fetal head circumference", "Teaching points, HC scoring bands and GA from HC");
+    var K = x.clinic;
+    if (K) { // the Clinic tab's bedside cards (tokos/clinic.json): each emergency and reference card, the visits, the problem list
+      var chk = K.checked ? "values checked " + K.checked : "values checked against the named guidelines";
+      (K.emergencies || []).forEach(function (e) { add("clinic-em-" + e.id, "Tokós Clinic emergency: " + e.title, (e.steps || []).length + " steps, " + (e.drugs || []).length + " drug doses; " + chk); });
+      (K.quick || []).forEach(function (q) { add("clinic-ref-" + q.id, "Tokós Clinic reference: " + q.title, (q.rows || []).length + " rows; " + chk); });
+      if (K.antenatal) add("clinic-antenatal", "Tokós Clinic: antenatal visits", (K.antenatal.visits || []).length + " visits and the every-visit checklist; " + chk);
+      if (K.navigator) add("clinic-nav", "Tokós Clinic: by problem", K.navigator.length + " problems and where each one leads");
+    }
     return out;
   }
   function words(s) { var w = String(s || "").replace(/_/g, " ").replace(/\./g, ": "); return w.charAt(0).toUpperCase() + w.slice(1); }
@@ -181,6 +189,28 @@
         (c.points || []).forEach(function (pt) { rows.push([h, pt.en, pt.hi]); });
       });
       Object.keys(m.SOURCES || {}).forEach(function (k) { rows.push(["Source", m.SOURCES[k].label, ""]); });
+    } else if (host === "tokos" && /^clinic-(em-|ref-|antenatal$|nav$)/.test(id)) {
+      var K = S.tokosClinic, refs = (K && K.refs) || {};
+      function refRows(list) { (list || []).forEach(function (k) { if (refs[k]) rows.push(["Reference", refs[k].label + " " + refs[k].url, ""]); }); }
+      if (!K) return rows;
+      var e = /^clinic-em-/.test(id) && (K.emergencies || []).filter(function (x) { return "clinic-em-" + x.id === id; })[0];
+      var q = /^clinic-ref-/.test(id) && (K.quick || []).filter(function (x) { return "clinic-ref-" + x.id === id; })[0];
+      var seen = [];
+      function keep(list) { (list || []).forEach(function (k) { if (seen.indexOf(k) < 0) seen.push(k); }); }
+      if (e) {
+        rows.push(["Recognise", e.recognise, ""]); keep(e.recogniseRefs);
+        (e.steps || []).forEach(function (x, i) { rows.push(["Step " + (i + 1), x.t, ""]); keep(x.refs); });
+        (e.drugs || []).forEach(function (x) { rows.push(["Dose: " + x.name, x.dose + (x.caution ? " Caution: " + x.caution : ""), ""]); keep(x.refs); });
+      } else if (q) {
+        (q.rows || []).forEach(function (r) { rows.push([r[0], r[1], ""]); }); keep(q.refs);
+      } else if (id === "clinic-antenatal" && K.antenatal) {
+        (K.antenatal.visits || []).forEach(function (v) { (v.items || []).forEach(function (x) { rows.push([v.title + " (" + v.when + ")", x.t, ""]); keep(x.refs); }); });
+        (K.antenatal.every || []).forEach(function (x) { rows.push(["Every visit", x.t, ""]); keep(x.refs); });
+        if (K.antenatal.note) { rows.push(["Note", K.antenatal.note, ""]); keep(K.antenatal.noteRefs); }
+      } else if (id === "clinic-nav") {
+        (K.navigator || []).forEach(function (n) { rows.push([n.group + ": " + n.title, n.links.map(function (l) { return l.title || (l.kind + " " + l.id); }).join("; "), ""]); });
+      }
+      refRows(seen);
     } else if (host === "tokos" && /^clinic-/.test(id) && G.TOKOS_US) {
       var U = G.TOKOS_US;
       if (id === "clinic-fetal-planes") Object.keys(U.PLANES).forEach(function (k) { U.PLANES[k].points.forEach(function (pt) { rows.push([words(k), pt.en, pt.hi]); }); });
@@ -196,9 +226,9 @@
     // Tokós switched off (smd_tokos "0" / ?tokos=0): list its content from the data files only, never load its code.
     var code = L && L.load && (!L.enabled || L.enabled()) ? L.load().then(null, function () {}) : Promise.resolve();
     function soft(p) { return j(p).then(null, function () { return null; }); } // Tokós 2.0 files: a missing one lists nothing
-    return Promise.all([j("decks/ctg.json"), j("rationale.json"), code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json")]).then(function (res) {
-      S.tokosRat = res[1]; S.specLearn.tokos = res[3];
-      return tokosItems(res[0], res[1], { learn: res[3], bank: res[4], models: G.TOKOS_MODELS, ledger: res[5] && res[5].items });
+    return Promise.all([j("decks/ctg.json"), j("rationale.json"), code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json"), soft("clinic.json")]).then(function (res) {
+      S.tokosRat = res[1]; S.specLearn.tokos = res[3]; S.tokosClinic = res[6];
+      return tokosItems(res[0], res[1], { learn: res[3], bank: res[4], models: G.TOKOS_MODELS, ledger: res[5] && res[5].items, clinic: res[6] });
     });
   }
   // Narkē: learn, bank and reviews from its data files; its code (models) loads only when it is switched on.

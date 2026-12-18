@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { createRequire } from "node:module";
 const req = createRequire(import.meta.url);
 const C = req("../tokos-clinic.js");
@@ -23,6 +24,15 @@ function known() {
     else if (kind === "drill") k.drills.push(m.id || id.slice(6));
     else if (kind === "explorer") k.explorers.push(m.id);
   }
+  // Links into the rest of StewardMD: calculator ids, protocol ids, O&G pathway presentations, O&G kit tools and drug names.
+  const calcSrc = readFileSync("calculators.js", "utf8") + readFileSync("calculators-ext.js", "utf8");
+  k.calc = [...calcSrc.matchAll(/\bid:\s*["']([a-z0-9_]+)["']/g)].map((m) => m[1]);
+  k.proto = JSON.parse(readFileSync("kb/clinical-protocols/index.json", "utf8")).protocols.map((p) => p.id);
+  globalThis.window = globalThis.window || {};
+  req("../ws-obstetrics_gynaecology.js");
+  k.path = globalThis.window.SMD_WS_ENGINES.obstetrics_gynaecology.syndromes.map((x) => x.id);
+  k.kitTools = JSON.parse(readFileSync("kb/specialty-kits/kits.json", "utf8")).kits.find((x) => x.id === "obgyn").tools;
+  k.drugs = Object.keys(JSON.parse(gunzipSync(readFileSync("data/offline-clinical.json.gz"))).struct);
   return k;
 }
 
@@ -193,4 +203,49 @@ test("contraception by condition: all six methods from the same chart the calcul
     assert.equal(cell.band, ex.expect.band, ex.values.condition + " " + ex.values.method);
   }
   assert.equal(MEC.matrix("nope").ok, false);
+});
+
+test("links into the rest of StewardMD: every calculator, protocol, pathway, kit tool and drug exists", () => {
+  const k = known();
+  assert.ok(k.calc.length > 100 && k.proto.length > 50 && k.path.length >= 10 && k.drugs.length > 1000, "the id lists loaded");
+  for (const id of ["shock_index", "epds", "ctg", "partograph", "robson", "bpp", "afi", "ga_crl", "orads"]) assert.ok(k.calc.includes(id), id);
+  const kinds = new Set();
+  for (const n of data.navigator) for (const l of n.links) kinds.add(l.kind);
+  for (const kind of ["calc", "proto", "path", "kit", "neo", "drug"]) assert.ok(kinds.has(kind), "the problem list links a " + kind);
+  assert.ok(data.drugChips.length >= 20 && data.apps.length >= 5 && data.appCalcs.length >= 3);
+  const bad = JSON.parse(RAW);
+  bad.navigator[0].links.push({ kind: "calc", id: "no_such_calc", title: "X" }, { kind: "proto", id: "no-such-protocol", title: "Y" },
+    { kind: "path", id: "no_such_syndrome", title: "Z" }, { kind: "drug", id: "Nodrugamab", title: "D" }, { kind: "proto", id: "contraception" },
+    { kind: "kit", id: "obgyn", tool: "no-tool", title: "K" });
+  bad.drugChips.push("Unobtainium");
+  bad.appCalcs[0].ids.push(["nope_calc", "Nope"]);
+  const p = C.validate(bad, k).join("\n");
+  for (const re of [/unknown calc no_such_calc/, /unknown proto no-such-protocol/, /unknown path no_such_syndrome/, /unknown drug Nodrugamab/,
+    /a proto link needs a title/, /unknown kit tool no-tool/, /drug chips: unknown drug Unobtainium/, /unknown calc nope_calc/]) assert.match(p, re);
+});
+
+test("the newer reference cards read as the guidelines give them", () => {
+  const q = (id) => Object.fromEntries(data.quick.find((x) => x.id === id).rows);
+  const pid = q("pid");
+  assert.match(pid["Outpatient"], /^Ceftriaxone 500 mg IM once, plus doxycycline 100 mg orally twice daily for 14 days, plus metronidazole 500 mg orally twice daily for 14 days$/);
+  assert.match(pid["Inpatient"], /^Ceftriaxone 1 g IV every 24 hours/);
+  const v = q("vaginitis");
+  assert.match(v["Candida in pregnancy"], /Vaginal azole for 7 days only. Do not use oral fluconazole/);
+  assert.match(v["Trichomonas (women)"], /^Metronidazole 500 mg orally twice daily for 7 days$/);
+  const sti = q("sti");
+  assert.match(sti["Chlamydia in pregnancy"], /^Azithromycin 1 g orally once/);
+  assert.match(sti["Early syphilis (primary, secondary, early latent), pregnancy too"], /^Benzathine penicillin G 2.4 million units IM once$/);
+  const gbs = q("gbs");
+  assert.match(gbs["Screen"], /36\+0 to 37\+6 weeks/);
+  assert.match(gbs["Penicillin G (first choice)"], /^5 million units IV, then 2.5 to 3.0 million units IV every 4 hours/);
+  assert.match(gbs["High-risk allergy, resistant or unknown"], /20 mg\/kg IV every 8 hours, at most 2 g a dose/);
+  const vte = q("vte");
+  assert.equal(vte["Antenatal score 3"], "Consider prophylaxis from 28 weeks");
+  assert.match(vte["Enoxaparin by booking weight"], /50 to 90 kg: 40 mg daily/);
+  const fc = q("figo-cervix");
+  assert.match(fc["IB2"], /Over 2 cm and up to 4 cm/);
+  assert.match(fc["IIIC1, IIIC2"], /Pelvic lymph nodes only; para-aortic lymph nodes/);
+  assert.match(q("thyroid")["No local range"], /4\.0 mU\/L/);
+  assert.match(q("postnatal")["Postnatal contacts"], /48 to 72 hours, between days 7 and 14, and in week 6/);
+  assert.match(q("asb")["How long"], /^4 to 7 days/);
 });
