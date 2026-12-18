@@ -165,6 +165,25 @@ test("a reading the doctor never gave is not shown as this patient's finding", (
   assert.equal(t, ["Checked: PEF 50%.", H, "- SpO2 90% on arrival.", "- **Oxygen**: keep SpO2 92 to 95%.", "- Admit if PEF < 50%.", "- Dyspnoea, wheeze."].join("\n"));
   const g = H + "\n- Normal pH 7.40."; assert.equal(L.dropInvented(g, { question: "what is acidosis" }), g);
 });
+test("a first treatment question can be answered by the protocol's plan and its drugs", async () => {
+  const pkg = (q, h = []) => ({ question: q, asked: q, history: h.map((x) => ({ q: x, a: "" })) });
+  const hp = await L.protocolSays(pkg("h pylori positive, regimen and days"), 0, true);
+  for (const w of [/14 days/, /Bismuth:/, /Tetracycline: 500 mg/, /Metronidazole: 500 mg/]) assert.match(hp, w);
+  assert.match(await L.protocolSays(pkg("acute gout attack started today, start allopurinol now?"), 0, true), /during a flare is acceptable[^]*Colchicine \(flare\): 1 mg then 0\.5 mg/);
+  assert.equal(L.planQ(pkg("h pylori positive, regimen and days")), true);
+  for (const p of [pkg("compare regimens for h pylori"), pkg("why give bismuth"), pkg("and the dose?", ["h pylori regimen"])]) assert.equal(L.planQ(p), false);
+  const id = (q) => (L.chatProtocol(pkg(q), P) || {}).id;
+  assert.equal(id("22f fever 8 days, step ladder, coated tongue, loose stools. antibiotic to start?"), "enteric-fever");
+  assert.equal(id("itching worse at night whole family, burrows in finger webs. rx"), "scabies");
+});
+test("an illness the doctor rules out does not choose the protocol", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  for (const q of ["50m bp 162/100 on 2 visits, no dm no ckd. which drug to start", "bp 170/100 without ckd or diabetes, first drug"]) assert.equal(id(q), "hypertension-management-india", q);
+  assert.notEqual(id("45f fever cough, no h/o asthma, no tb contact. which antibiotic"), "pulmonary-tuberculosis");
+  assert.notEqual(id("24f headache, no seizure, no meningitis signs"), "acute-bacterial-meningitis");
+  assert.match(id("no improvement in asthma after 3 nebs"), /asthma/); assert.equal(id("no fever now, dengue ns1 positive"), "dengue");
+  assert.notEqual(id("bp 170/100 severe headache blurred vision which drug"), "hypertension-management-india");
+});
 test("loose motions and burning micturition find their protocols, adult or child", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   assert.equal(id("loose motions since morning, what to give"), "acute-infectious-diarrhoea-adult"); assert.equal(id("2yr old 12kg loose motions, ors how much"), "paediatric-dehydration-diarrhoea-india");

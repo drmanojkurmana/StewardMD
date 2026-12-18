@@ -1858,6 +1858,8 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
+    ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
     ["stemi", /\bst[\s-]*(?:segment\s*)?elev\w*/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
@@ -1871,6 +1873,13 @@
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
   /** The protocol a message is about: its own, else the one the chat is on. "He is shaking now, sweating" after an insulin question is a low sugar. */
+  /* An illness the doctor rules out is not the subject: "bp 162/100, no dm no ckd, which drug" got the kidney protocol (common questions, 2026-12-19).
+   * Only the word ruled out goes, so "no improvement in asthma" and "no fever, dengue positive" keep their illness. */
+  var RULED_1 = "(?:(?:a|any|known|h\\/o|history of|signs? of|evidence of|features of|acute|chronic|previous|prior|iron|heart|kidney|liver|renal)\\s+)*[a-z][\\w-]*(?:\\s+(?:failure|disease|deficiency|mellitus|injury|infection))?";
+  var RULED_OUT = new RegExp("\\b(?:no|not|nil|without|denies|never had|negative for|ruled out)\\s+" + RULED_1 + "(?:\\s*(?:\\bor\\b|\\bnor\\b|\\/)\\s*" + RULED_1 + ")*", "ig");
+  // A raised pressure with nothing else wrong names no illness; asked last, so a stroke or a pregnancy named in the message decides first.
+  var OPD_BP = /\bbp\b[^\d]{0,12}1[4-7]\d ?\/ ?(?:9\d|1[01]\d)\b/i, BP_ASK = /\b(?:drug|medicine|tablet|start|treat\w*|rx|manage\w*)\b/i;
+  var BP_ILL = /\b(?:headache|vision|visual|chest|breath\w*|dyspn\w*|weakness|drows\w*|confus\w*|vomit\w*|seiz\w*|fits?|bleed\w*|pain|fever|creat\w*|icu|casualty|er)\b/i;
   function chatProtocol(pkg, protos) {
     protos = protos || _protoList; if (!protos || !protos.length) return null;
     var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
@@ -1884,7 +1893,8 @@
     if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return byId("hypoglycaemia");
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
     for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
-    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ")))) : protocolFor({ question: chain[i] }, protos);
+    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(RULED_OUT, " ") }, protos);
+    if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) p = byId("hypertension-management-india");
     return p;
   }
   /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
@@ -1893,7 +1903,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -2489,13 +2499,23 @@
   }
   /* The answer had nothing the Knowledge Base supports, or every line was a dose it contradicts ("IV lorazepam 4 mg/kg, max 60 mg" for a child, Mac
    * replay 2026-12-19): a doctor with a patient in front of them gets the protocol's own matching lines, word for word, not an error. */
-  function protocolSays(pkg, sure) {
+  /* "H pylori positive, regimen and days": the model's version had two of the four drugs, and for gout an old hourly colchicine scheme from memory
+   * (common questions, 2026-12-19). A first question about treatment gets the protocol's plan and drugs when the model's own doses are unchecked. */
+  var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe|criteria|differential|dd|ddx|diagnosis)\b/i;
+  function planQ(pkg) {
+    var q = String(pkg && pkg.question || "");
+    return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
+  }
+  function planLines(d, pkg) {
+    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
+  }
+  function protocolSays(pkg, sure, whole) {
     return loadProtocols().then(function (L0) {
       var p = chatProtocol(pkg, L0);
-      if (!p || typeof fetch !== "function" || !bedside(pkg, { passages: [{ protocol: p.id }] })) return "";
+      if (!p || typeof fetch !== "function" || !(whole || bedside(pkg, { passages: [{ protocol: p.id }] }))) return "";
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
-        var L1 = nowLines(d, pkg, sure);
+        var L1 = whole ? planLines(d, pkg) : nowLines(d, pkg, sure);
         var plan = !sure && !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
         return L1.length || plan ? "**" + TOP_HEAD + ": " + p.title + "**\n" + plan + L1.map(function (t) { return "- " + t; }).join("\n") : "";
       });
@@ -2541,7 +2561,9 @@
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
-      return (act ? protocolSays(pkg, act2 ? 0 : 2.5) : Promise.resolve("")).then(function (say) {
+      var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text));
+      return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
+        if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
@@ -4877,7 +4899,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
