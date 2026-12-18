@@ -712,3 +712,11 @@ laryngectomy for nasopharyngeal carcinoma.
 - Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
 - `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+
+## Library page order (2026-12-18)
+- Guideline library mode (keyword + meaning search) keeps the fused order: RRF with k = 6 (`BV.fuse` 5th argument) and no re-scoring by topic words, value or treatment rules afterwards. The encyclopedia path is unchanged.
+- 539 exam with the shipped model on the same Mac: 79.0% to 81.6% (won 38, lost 24, p=0.098). NOT confirmed: the Kaggle repeat with the same prompts gave 79.8% to 80.1% (won 36, lost 34, p=0.905), so treat the accuracy as unchanged. Right page among the 3 given: 63.8% to 63.6% on exam questions, 71.8% to 74.2% on 1,200 practice questions. 30-chat test: numbers not in pages 22 to 25 of 76, repeats 9 to 7, middle time 4.6 to 3.8 s.
+- Why it was worth trying: when the right page is among the 3, the model scores 87.4%, against 64.8% without it; 154 of 193 misses were found by search but ranked out.
+- Re-ordering helper tried and dropped: bge-reranker-v2-m3 put the right page in the 3 given for 76.5% of questions against 67.7%, but the exam was lower in both Kaggle runs (80.0 vs 80.9%, 79.4 vs 80.3%). Two identical runs differ on about 34 of 539 answers, so run every exam twice.
+- Middle-size library (small word index, full 768 vectors, about 405 MB against 573): 79.4% against 80.1% in the same Kaggle run (won 29, lost 33, p=0.704).
+- Caveat: many practice questions were written from bibliography pages, which `isIndexPage` rightly drops; judge search changes on the exam, not on practice right-page counts.
