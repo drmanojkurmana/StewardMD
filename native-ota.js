@@ -36,6 +36,17 @@
    * (smd_ota_auto_mig1), so an older "0" does not keep a phone behind; after that the Settings choice is respected. */
   try { if (!localStorage.getItem("smd_ota_auto_mig1")) { if (localStorage.getItem(AUTOKEY) === "0") localStorage.removeItem(AUTOKEY); localStorage.setItem("smd_ota_auto_mig1", "1"); } } catch (e) {}
   function isAuto() { try { return localStorage.getItem(AUTOKEY) !== "0"; } catch (e) { return true; } }
+  /* A DOWNLOADED UPDATE WAITS FOR A YES (owner 2026-12-18: "When automatic updates are on they should be automatically
+   * downloaded in background once app is open and ask can we restart to use new version before restart").
+   * The automatic download used to end in next(). The updater applies a next() bundle on its own the moment the app goes
+   * to the background (CapacitorUpdaterPlugin.appMovedToBackground -> installNext), so the screen reloaded under the
+   * doctor without a word. Now the download only stores the bundle and remembers it here; the app then asks
+   * "Restart now / Later". Restart now applies it with set(). Later leaves it for the next time the app starts, when
+   * applyReadyAtLaunch() switches to it before anything is on screen. */
+  var READYKEY = "smd_ota_ready", LATERKEY = "smd_ota_later_at";
+  function readyGet() { try { var r = JSON.parse(localStorage.getItem(READYKEY) || "null"); return r && r.id && r.version ? r : null; } catch (e) { return null; } }
+  function readySet(r) { try { localStorage.setItem(READYKEY, JSON.stringify(r)); } catch (e) {} }
+  function readyClear() { try { localStorage.removeItem(READYKEY); } catch (e) {} }
   function setAuto(on) { try { localStorage.setItem(AUTOKEY, on ? "1" : "0"); } catch (e) {} }
 
   // Native build number (the store-release version), NOT the OTA bundle version — used only for
@@ -68,11 +79,36 @@
       if (n > 0) setMyVersion(n);
     }, function () {});
   }
+  // Is this bundle still stored on the phone, and not marked failed? Resolves the plugin's record or null.
+  function storedBundle(id) {
+    var p = plugin();
+    if (!p || !p.list || !id) return Promise.resolve(null);
+    return Promise.resolve(p.list()).then(function (r) {
+      var b = ((r && r.bundles) || []).filter(function (x) { return x && x.id === id; })[0];
+      return b && !DOOMED_STATUS[String(b.status || "").toLowerCase()] ? b : null;
+    }, function () { return null; });
+  }
+  /* The app has just started (or reloaded) and an update the doctor chose "Later" for is waiting: switch to it now,
+   * before they are in the middle of anything. Two failed starts of the same bundle (the updater rolls back a bundle
+   * that never reports ready) and it is dropped, so a bad bundle can never loop the app. */
+  var _applying = false;
+  function applyReadyAtLaunch() {
+    var r = readyGet(), p = plugin();
+    if (!r || !p || !p.set) return;
+    if (myVersion() >= Number(r.version) || (r.tries || 0) >= 2) { readyClear(); return; }
+    storedBundle(r.id).then(function (b) {
+      if (!b) { readyClear(); return; }
+      r.tries = (r.tries || 0) + 1; readySet(r);
+      _applying = true;
+      Promise.resolve(p.set({ id: r.id })).then(null, function () { _applying = false; });
+    });
+  }
   (function callAppReady() {
     if (!isNative()) return;
     var p = plugin();
     if (p && p.notifyAppReady) { try { p.notifyAppReady().catch(function () {}); } catch (e) {} }
     _truth = reconcileVersion();
+    _truth.then(applyReadyAtLaunch);
     // Reclaim space from bundles nothing will load again — well after launch, never blocking it.
     setTimeout(function () { try { purgeOld(); } catch (e) {} }, 8000);
   })();
@@ -331,6 +367,16 @@
   function install(pending, onProgress, immediate) {
     var p = plugin();
     if (!p || !p.download || !pending || !pending.zipUrl) return Promise.resolve({ ok: false, error: "unavailable" });
+    // This version is already downloaded and waiting (the automatic download finished): no second download.
+    var rd = readyGet();
+    if (rd && String(rd.version) === String(pending.version)) {
+      return storedBundle(rd.id).then(function (b) {
+        if (!b) { readyClear(); return install(pending, onProgress, immediate); }
+        if (immediate === "ready") return { ok: true, ready: true, bundle: b };
+        if (onProgress) { try { onProgress(100, "Restarting to finish\u2026", null); } catch (e) {} }
+        return applyNow(rd);
+      });
+    }
     var job = _job && _job.version === String(pending.version) ? _job : (_job = startJob(p, pending));
     var offDl = null, tick = null;
     /* WHAT THE BAR CAN KNOW (owner, 2026-09-27: "progress didn't show 0 to 100 but restarted and
@@ -409,11 +455,17 @@
           }
         } catch (e) { keyReady = Promise.resolve(false); }
         return keyReady.then(function () {
+          // Download only: keep the bundle and ask before restarting into it (maybeAutoApply -> askRestart).
+          if (immediate === "ready") {
+            readySet({ id: bundle.id, version: Number(pending.version), at: Date.now() });
+            return { ok: true, ready: true, bundle: bundle };
+          }
+          if (immediate !== false) { _applying = true; readyClear(); }
           var applied = (immediate === false) ? p.next({ id: bundle.id }) : p.set({ id: bundle.id });
           return applied.then(function () {
             setMyVersion(pending.version);
             return { ok: true, immediate: immediate !== false, delta: job.mode === "delta" };
-          }, function (e) { return { ok: false, error: otaCode(e, "apply-failed") }; });
+          }, function (e) { _applying = false; return { ok: false, error: otaCode(e, "apply-failed") }; });
         });
       }, function (e) {
         cleanup();
@@ -608,6 +660,9 @@
     purgeOld: purgeOld,
     reconcile: function () { _truth = reconcileVersion(); return _truth; },
     check: check, install: install, progressUI: progressUI, _meter: makeMeter, _startProbe: startProbe,
+    // The downloaded update waiting for a restart ({id, version}) or null; restartNow() applies it; askRestart(true) shows the question.
+    ready: function () { return readyGet(); }, restartNow: function () { return applyNow(); }, askRestart: askRestart,
+    _applyReadyAtLaunch: applyReadyAtLaunch,
   };
 
   // ---- The banner (the part home.js's dormant Settings row never had) -----------------------
@@ -716,12 +771,98 @@
   }
   function hideBanner() { if (_bannerEl) _bannerEl.classList.remove("on"); _bannerPending = null; try { if (window.SMD_PROMPT) window.SMD_PROMPT.done("ota"); } catch (e) {} }
 
-  // Silent auto-update: only when the user opted in via SMD_OTA.setAuto(true). Downloads in the
-  // background and queues with next() (never set()) — the update lands on a FUTURE natural
-  // restart, so it is never felt mid-session even with auto-updates on.
+  // Restart into the waiting update now (the doctor said yes). set() reloads the app into it straight away.
+  function applyNow(r) {
+    var p = plugin();
+    r = r || readyGet();
+    if (!p || !p.set || !r) return Promise.resolve({ ok: false, error: "unavailable" });
+    _applying = true;
+    return Promise.resolve(p.set({ id: r.id })).then(function () {
+      readyClear(); setMyVersion(r.version);
+      return { ok: true, immediate: true };
+    }, function (e) { _applying = false; return { ok: false, error: otaCode(e, "apply-failed") }; });
+  }
+
+  /* "A new version is ready. Restart now / Later". An Apple-style alert, asked only when Home is calm (SMD_PROMPT, the same
+   * turn-taking as the banner and the notification ask), never over a screen the doctor is working in. Later: the update
+   * is used the next time the app starts, and the question comes back at most once a day while it waits. */
+  var _askEl = null, _askWait = null, ASK_AGAIN_MS = 24 * 60 * 60 * 1000;
+  function askCss() {
+    if (document.getElementById("smdOtaAskCss")) return;
+    var s = document.createElement("style"); s.id = "smdOtaAskCss";
+    s.textContent =
+      "#smdOtaAsk{position:fixed;inset:0;z-index:100070;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.32);opacity:0;transition:opacity .2s ease;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif}" +
+      "#smdOtaAsk.on{opacity:1}" +
+      "#smdOtaAsk .oa-box{width:min(300px,100%);border-radius:16px;overflow:hidden;background:rgba(242,242,247,.97);color:#000;text-align:center;box-shadow:0 20px 50px -12px rgba(0,0,0,.35);transform:scale(1.06);transition:transform .25s cubic-bezier(.32,.72,0,1)}" +
+      "#smdOtaAsk.on .oa-box{transform:scale(1)}" +
+      "#smdOtaAsk .oa-tx{padding:20px 18px 18px}" +
+      "#smdOtaAsk .oa-ic{width:44px;height:44px;margin:0 auto 10px;border-radius:11px;display:grid;place-items:center;background:#007aff;color:#fff}" +
+      "#smdOtaAsk .oa-ic svg{width:24px;height:24px}" +
+      "#smdOtaAsk h2{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em}" +
+      "#smdOtaAsk p{margin:0;font-size:13px;line-height:1.4;color:#3c3c43}" +
+      "#smdOtaAsk .oa-err{margin-top:8px;color:#d70015}" +
+      "#smdOtaAsk .oa-bt{display:flex;border-top:.5px solid rgba(60,60,67,.29)}" +
+      "#smdOtaAsk button{flex:1 1 50%;min-height:48px;border:0;background:none;font-family:inherit;font-size:17px;line-height:1.2;font-weight:400;color:#007aff;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+      "#smdOtaAsk button+button{border-left:.5px solid rgba(60,60,67,.29);font-weight:600}" +
+      "#smdOtaAsk button:active{background:rgba(0,0,0,.06)}" +
+      "#smdOtaAsk button[disabled]{color:#8e8e93}" +
+      "body.dark #smdOtaAsk .oa-box,body.v3-dark #smdOtaAsk .oa-box,html.dark #smdOtaAsk .oa-box{background:rgba(44,44,46,.97);color:#fff}" +
+      "body.dark #smdOtaAsk p,body.v3-dark #smdOtaAsk p,html.dark #smdOtaAsk p{color:rgba(235,235,245,.6)}" +
+      "body.dark #smdOtaAsk .oa-ic,body.v3-dark #smdOtaAsk .oa-ic,html.dark #smdOtaAsk .oa-ic{background:#0a84ff}" +
+      "body.dark #smdOtaAsk .oa-err,body.v3-dark #smdOtaAsk .oa-err,html.dark #smdOtaAsk .oa-err{color:#ff6961}" +
+      "body.dark #smdOtaAsk .oa-bt,body.v3-dark #smdOtaAsk .oa-bt,html.dark #smdOtaAsk .oa-bt,body.dark #smdOtaAsk button+button,body.v3-dark #smdOtaAsk button+button,html.dark #smdOtaAsk button+button{border-color:rgba(84,84,88,.65)}" +
+      "body.dark #smdOtaAsk button,body.v3-dark #smdOtaAsk button,html.dark #smdOtaAsk button{color:#0a84ff}" +
+      "body.dark #smdOtaAsk button:active,body.v3-dark #smdOtaAsk button:active,html.dark #smdOtaAsk button:active{background:rgba(255,255,255,.08)}" +
+      "@media(prefers-reduced-motion:reduce){#smdOtaAsk,#smdOtaAsk .oa-box{transition:none}}";
+    document.head.appendChild(s);
+  }
+  function askRestart(force) {
+    var r = readyGet();
+    if (!r || _applying || _askEl) return;
+    if (!force) { try { var lt = parseInt(localStorage.getItem(LATERKEY) || "0", 10); if (lt && Date.now() - lt < ASK_AGAIN_MS) return; } catch (e) {} }
+    try {
+      var wait = function () {
+        if (typeof window.SMD_PROMPT_OK === "function" && !window.SMD_PROMPT_OK()) return true;
+        return !!(window.SMD_PROMPT && !window.SMD_PROMPT.try("ota", "notice"));
+      };
+      if (!force && wait()) {
+        if (!_askWait) _askWait = setInterval(function () { if (wait()) return; try { clearInterval(_askWait); } catch (e2) {} _askWait = null; askRestart(); }, 1500);
+        return;
+      }
+    } catch (e) {}
+    askCss();
+    var el = document.createElement("div"); el.id = "smdOtaAsk";
+    el.innerHTML = '<div class="oa-box" role="alertdialog" aria-modal="true" aria-labelledby="smdOtaAskT" aria-describedby="smdOtaAskD"><div class="oa-tx">' +
+      '<div class="oa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></div>' +
+      '<h2 id="smdOtaAskT">A new version is ready</h2>' +
+      '<p id="smdOtaAskD">Restart StewardMD to use version ' + versionLabel(r.version) + '. It takes a few seconds. If you choose Later, it will be used the next time you open the app.</p>' +
+      '<p class="oa-err" role="alert" hidden></p></div>' +
+      '<div class="oa-bt"><button type="button" class="oa-later">Later</button><button type="button" class="oa-go">Restart now</button></div></div>';
+    document.body.appendChild(el); _askEl = el;
+    var go = el.querySelector(".oa-go"), later = el.querySelector(".oa-later");
+    function close() {
+      el.classList.remove("on");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+      _askEl = null; try { if (window.SMD_PROMPT) window.SMD_PROMPT.done("ota"); } catch (e) {}
+    }
+    later.addEventListener("click", function () { try { localStorage.setItem(LATERKEY, String(Date.now())); } catch (e) {} close(); });
+    go.addEventListener("click", function () {
+      go.disabled = true; later.disabled = true; go.textContent = "Restarting\u2026";
+      applyNow(r).then(function (res) {
+        if (res.ok) return;   // set() is reloading the app into the new version
+        go.disabled = false; later.disabled = false; go.textContent = "Restart now";
+        var er = el.querySelector(".oa-err"); er.hidden = false;
+        er.textContent = "Couldn't restart into the new version. It will be used the next time you open the app.";
+      });
+    });
+    requestAnimationFrame(function () { el.classList.add("on"); try { go.focus({ preventScroll: true }); } catch (e) {} });
+  }
+
+  /* Automatic updates on: download quietly in the background as soon as the app opens (one download; a tap in Settings
+   * joins it), then ask before restarting. Off: the banner offers the update and nothing downloads until a tap. */
   function maybeAutoApply(pending) {
     if (!isAuto()) { showBanner(pending); return; }
-    install(pending, null, false).then(function (res) { if (!res.ok) showBanner(pending); });
+    install(pending, null, "ready").then(function (res) { if (res.ok) askRestart(); else showBanner(pending); });
   }
 
   var CHECK_COOLDOWN_MS = 30 * 60 * 1000;   // checks on returning to the app: at most once per 30 min (every cold open checks)

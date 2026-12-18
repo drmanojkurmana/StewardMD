@@ -156,6 +156,51 @@ try {
   if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 70, clip: { x: 0, y: 0, width: 390, height: 300, scale: 1 } }); (await import("node:fs")).writeFileSync(shot + "/otp-error.jpg", Buffer.from(r.result.data, "base64")); }
   await ev(`document.querySelector("#otpHost .otp-retry").click(); return 1;`);
   ok(await ev(`return window.__retried === 1;`) === true, "Try again runs the retry");
+
+  /* ---- owner 2026-12-18: "When automatic updates are on they should be automatically downloaded in background once app
+   * is open and ask can we restart to use new version before restart". The automatic download stores the update and
+   * asks; nothing restarts until Restart now. */
+  await ev(`document.getElementById("otpHost") && document.getElementById("otpHost").remove(); window.__calls = []; window.__bundles = [];
+    window.Capacitor.Plugins.CapacitorUpdater.list = function () { return Promise.resolve({ bundles: window.__bundles }); };
+    window.__auto = SMD_OTA.install({ version: 1031, zipUrl: "https://stewardmd.in/api/ota/file/rdy", zipHash: "rdy", zipSize: 20 * 1048576 }, null, "ready");
+    return 1;`);
+  await sleep(400);
+  await ev(`window.__bundles = [{ id: "bundle-9", version: "1031", status: "pending" }]; window.__finishDownload(); return 1;`);
+  const au = await J(`return window.__auto.then(function (r) { return JSON.stringify({ r: r, calls: window.__calls.map(function (c) { return c[0]; }), ready: SMD_OTA.ready() }); });`);
+  ok(au.r && au.r.ok && au.r.ready, "the background download finishes as ready: " + JSON.stringify(au.r));
+  ok(au.calls.indexOf("set") === -1 && au.calls.indexOf("next") === -1, "nothing restarts or is queued by itself: " + au.calls.join(","));
+  ok(au.ready && au.ready.id === "bundle-9" && au.ready.version === 1031, "the waiting update is remembered");
+  const sizes = [["phone", 390, 844], ["ipad", 820, 1180]];
+  for (const [nm, w, h] of sizes) {
+    await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
+    for (const dark of [false, true]) {
+      await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); var o = document.getElementById("smdOtaAsk"); if (o) o.remove(); SMD_OTA.askRestart(true); return 1;`);
+      await sleep(500);
+      const d = await J(`var e = document.getElementById("smdOtaAsk"); if (!e) return JSON.stringify(null); var b = e.querySelector(".oa-box").getBoundingClientRect(); var bs = [].map.call(e.querySelectorAll("button"), function (x) { var r = x.getBoundingClientRect(); return { t: x.textContent, h: Math.round(r.height), w: Math.round(r.width), fs: getComputedStyle(x).fontSize }; });
+        return JSON.stringify({ t: e.textContent, w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top), bh: Math.round(b.height), bs: bs, bg: getComputedStyle(e.querySelector(".oa-box")).backgroundColor, role: e.querySelector('[role="alertdialog"]') ? 1 : 0 });`);
+      const tag = nm + (dark ? " dark" : " light");
+      ok(d && /A new version is ready/.test(d.t) && /Restart StewardMD to use version/.test(d.t) && /next time you open the app/.test(d.t), tag + ": the question shows with its text");
+      ok(d && d.role === 1 && d.bs.length === 2 && d.bs[0].t === "Later" && d.bs[1].t === "Restart now", tag + ": Later and Restart now buttons");
+      ok(d && d.bs.every(function (b) { return b.h >= 44 && b.w >= 100 && b.fs === "17px"; }), tag + ": buttons are at least 44 points tall, text 17: " + JSON.stringify(d && d.bs));
+      ok(d && Math.abs((d.x + d.w / 2) - w / 2) <= 1 && d.y > 0 && d.y + d.bh < h, tag + ": the box is centred and on screen");
+      ok(d && (dark ? /^rgba?\(44, 44, 46/.test(d.bg) : /^rgba?\(242, 242, 247/.test(d.bg)), tag + ": the right background for the mode: " + (d && d.bg));
+      if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 75 }); (await import("node:fs")).writeFileSync(shot + "/otp-ask-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); }
+    }
+  }
+  await ev(`document.body.classList.remove("dark"); document.documentElement.classList.remove("dark"); return 1;`);
+  await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  // Later: closes, nothing restarts, the update waits for the next start, and the question does not come back today.
+  await ev(`window.__calls = []; document.querySelector("#smdOtaAsk .oa-later").click(); return 1;`);
+  await sleep(400);
+  ok(await ev(`return !document.getElementById("smdOtaAsk") && window.__calls.length === 0 && !!SMD_OTA.ready() && !!localStorage.getItem("smd_ota_later_at");`) === true, "Later closes the question, restarts nothing and keeps the update for the next start");
+  await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(300);
+  ok(await ev(`return !document.getElementById("smdOtaAsk");`) === true, "after Later it is not asked again the same day");
+  // Restart now: applies the stored download with set(), no second download.
+  await ev(`window.__calls = []; SMD_OTA.askRestart(true); return 1;`); await sleep(400);
+  await ev(`document.querySelector("#smdOtaAsk .oa-go").click(); return 1;`); await sleep(400);
+  const rn = await J(`return JSON.stringify(window.__calls.map(function (c) { return [c[0], c[1] && c[1].id]; }));`);
+  ok(rn.length === 1 && rn[0][0] === "set" && rn[0][1] === "bundle-9", "Restart now restarts into the stored update, with no second download: " + JSON.stringify(rn));
+  ok(await ev(`return SMD_OTA.ready() === null;`), "the waiting record is cleared once applied");
 } catch (e) { console.log("❌ harness: " + (e && e.stack || e)); fails++; }
 finally { try { chrome.kill(); } catch {} try { serveProc && serveProc.kill(); } catch {} }
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
