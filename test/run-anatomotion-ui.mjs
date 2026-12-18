@@ -212,11 +212,11 @@ try {
       const atl = await until(`!!document.querySelector('#atlasBrowse')`, 30000);
       if (atl) {
         await sleep(800);
-        const card = await ev(`(() => { const c = document.querySelector('#atlasBrowse .atlas-3d-card.am'); if (c) c.scrollIntoView({ block: 'center' }); return !!c; })()`);
+        const card = await ev(`(() => { const c = document.querySelector('#atlasBrowse .atlas-am-card'); if (c) c.scrollIntoView({ block: 'center' }); return !!c; })()`);
         ok(card, `${tag}: RadioAnatome catalog shows the AnatoMotion card`);
         await shot(`${tag}-radioanatome`);
         if (!BEFORE && card) {
-          await click('#atlasBrowse .atlas-3d-card.am');
+          await click('#atlasBrowse .atlas-am-card');
           ok(await until(`window.ANATOMOTION.isOpen() && document.querySelectorAll('.am-root.on .am-row').length >= 50`, 30000), `${tag}: the card opens AnatoMotion`);
           await ev(`(window.ANATOMOTION.back(), 1)`); await sleep(300);
           ok(await ev(`!window.ANATOMOTION.isOpen() && window.ATLAS.isOpen()`), `${tag}: back from AnatoMotion returns to RadioAnatome`);

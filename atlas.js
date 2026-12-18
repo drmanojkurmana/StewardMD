@@ -774,7 +774,7 @@
   function anatoMotion() { return !!(G.ANATOMOTION && G.ANATOMOTION.enabled && G.ANATOMOTION.enabled()); }
   function anatoMotionCard() {
     if (!anatoMotion()) return "";
-    return '<button class="atlas-3d-card am" data-atlas-act="anatomotion"><i aria-hidden="true"></i>' +
+    return '<button class="atlas-am-card" data-atlas-act="anatomotion"><i aria-hidden="true"></i>' +
       '<span><b>AnatoMotion</b><span>Muscles in real 3D · contract them, see the bones move</span></span></button>';
   }
   // Immersive CT (atlas3d.js, flag smd_atlas_imm) lives inside the 3D layer, so it needs both flags.

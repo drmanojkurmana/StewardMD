@@ -6,7 +6,7 @@ blue, effort bars show who does the work, nerve roots light on a C3 to T1 strip,
 and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 
 - **Entry points:** Home tile `anatomotion` (Learn tab; `home.js` act + `HOME_TOOLS`) · RadioAnatome catalog card
-  "AnatoMotion" (`atlas.js` `anatoMotionCard`) · `ANATOMOTION.open({from, muscle})`, `ANATOMOTION.openMuscle(id)`
+  "AnatoMotion" (`atlas.js` `anatoMotionCard`, class `.atlas-am-card`, never `.atlas-3d-card`: other tests treat that class as the 3D Anatomy card and expect it gone when 3D Anatomy is off) · `ANATOMOTION.open({from, muscle})`, `ANATOMOTION.openMuscle(id)`
 - **Files:** `anatomotion-loader.js` (only thing loaded at boot; stub `window.ANATOMOTION`), `anatomotion.mjs`
   (whole module: data load, three.js scene, rig, UI), `anatomotion.css`, `anatomotion/upper-limb.json` (manifest),
   `anatomotion/upper-limb.<sha8>.bin.gz` (geometry pack, about 6 MB), `anatomotion/muscles.json` (facts),
