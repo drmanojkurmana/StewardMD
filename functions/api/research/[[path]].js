@@ -1629,7 +1629,7 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   try {
     const fetchIds = isEpmc && result.ids.length > 200 ? result.ids.slice(0, 200) : result.ids;
     if (fetchIds.length < result.ids.length) partial = true;
-    raws = await connector.fetchRecords(fetchIds, config);
+    raws = Array.isArray(result.records) && result.records.length ? result.records : await connector.fetchRecords(fetchIds, config);
     if (isEpmc && (!raws || !raws.length) && Array.isArray(result.liteRecords) && result.liteRecords.length) {
       raws = result.liteRecords;
       partial = true;
