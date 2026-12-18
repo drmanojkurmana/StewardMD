@@ -301,7 +301,7 @@
     loop();
   }
   function hold(kind, val, ic, label, big) {
-    return '<button class="edl-btn edl-hold' + (big ? " edl-big" : "") + '" data-hold="' + kind + '" data-val="' + val + '" aria-label="' + esc(label) + '">' + icon(ic) + "<span>" + esc(label) + "</span></button>";
+    return '<button class="edl-btn edl-hold' + (big ? " edl-big" : "") + '" data-hold="' + kind + '" data-val="' + val + '" aria-label="' + esc(label) + '">' + icon(ic) + "<span>" + esc(label.replace(/ (anti)?clockwise$/, "")) + "</span></button>";
   }
   function sizeCanvas() {
     var cv = $("edlCanvas"), stage = $("edlStage"); if (!cv || !stage) return;

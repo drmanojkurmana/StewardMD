@@ -469,6 +469,17 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
 });
 
+test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {
+  const og = JSON.parse(readFileSync(new URL('../assets/endolab/og.json', import.meta.url), 'utf8'));
+  const fr = og.frames.slice(og.segments.pharynx[0], og.segments.uos[1] + 1);
+  assert.ok(fr.every(f => f.up && f.lumen && f.cy >= 0.5), 'opening marked, at or below the middle, larynx never turned');
+  assert.ok(fr[0].cy > 0.65 && Math.abs(fr[fr.length - 1].cy - 0.5) < 0.02, 'below the larynx at first, centred at the end');
+  const st = M.newState('ogd-photo', 1); st.hand = null; st.s = 10;
+  M.setTip(st, 0, 0); assert.match(M.coach(st), /oesophageal opening, not the glottis\. Steer down/);
+  const o = M.lumenOffset(st, 1.5); M.setTip(st, st.tipX + o.x, st.tipY + o.y);
+  assert.match(M.coach(st), /opening is ahead/);
+});
+
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
   assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');

@@ -288,8 +288,9 @@
     if (d > lim && d > 0) { var k = Math.max(0, lim) / d; px -= dx * (1 - k); py -= dy * (1 - k); }
     return { x: px, y: py, fx: fx, fy: fy, c: c, s: s };
   }
-  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R, at) {
     var q = clampPos(fr, px, py, tq, S, cx, cy, R);
+    if (at) { q.x = at.x; q.y = at.y; }
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq); ctx.drawImage(im, -q.fx * S, -q.fy * S, S, S); ctx.restore();
   }
 
@@ -301,15 +302,19 @@
     while (i > 0 && d.frames[i].clear === false) i--;
     while (j < n - 1 && d.frames[j].clear === false) j++;
     var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
-    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
+    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, fr = d.frames[i];
+    // Throat frames ("up") are drawn larger from the start of a case (frame 8) on, so the tip has room to bring the
+    // opening to the middle; further out the whole larynx shows.
+    var S0 = R * (fr && fr.up ? 2.45 + 0.45 * Math.max(0, Math.min(1, (fr.t + f - 8) / 5)) : 2.2);
     // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
-    // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
-    var fr = d.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
-    if (fr && fr.lumen && fr.cx != null) {
+    // way to steer. The throat only turns with the twist, so the larynx stays the right way up. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
+    var tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
+    if (fr && fr.lumen && fr.cx != null && !fr.up) {
       var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
       if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
     }
     var p = rc.rev ? 1 - f : f, di = rc.rev ? i : j, si = rc.rev ? j : i;
+    if (fr && fr.up) return { i: i, j: j, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * 1.04, Ss: S0 * 1.04 };   // these frames carry their own zoom
     return { i: i, j: j, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * (0.98 + 0.12 * p), Ss: S0 * (1.1 + 0.12 * p) };
   }
 
@@ -353,8 +358,14 @@
       // p runs 0 to 1 as the scope goes in from the shallower frame to the deeper one; the deeper frame grows to full
       // size as it is reached, the shallower one keeps growing as it is left behind and dissolves away.
       var w = Math.max(0, Math.min(1, (sp.p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
-      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R);
-      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R); ctx.globalAlpha = 1; }
+      // Throat: both frames of a dissolve put the opening on the same point, or it would show double.
+      var at = null;
+      if (sp.fd && sp.fd.up && sp.fs && sp.fs.up) {
+        var qs = clampPos(sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R), qd = clampPos(sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R);
+        at = { x: qs.x + (qd.x - qs.x) * w, y: qs.y + (qd.y - qs.y) * w };
+      }
+      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R, at);
+      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R, at); ctx.globalAlpha = 1; }
       return true;
     };
   }

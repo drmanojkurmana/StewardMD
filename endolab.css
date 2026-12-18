@@ -21,7 +21,7 @@ body.edl-lock { overflow: hidden; }
 .edl-ic { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
   text-transform: none; white-space: nowrap; direction: ltr; display: inline-block; vertical-align: middle;
   -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; }
-.edl-draft { position: absolute; left: 0; right: 0; bottom: calc(2px + env(safe-area-inset-bottom, 0px)); margin: 0; font-size: 4px; line-height: 1; text-align: center; color: var(--el-mut); pointer-events: none; }
+.edl-draft { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 4px; line-height: 1; text-align: center; color: var(--el-mut); pointer-events: none; }
 
 .edl-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--el-line); flex: 0 0 auto; }
 .edl-back, .edl-x { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--el-s1); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
@@ -86,7 +86,7 @@ body.edl-lock { overflow: hidden; }
 .edl-btn span:last-child { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .edl-btn.edl-big { flex-grow: 1.4; background: var(--el-s2); }
 .edl-btn.down, .edl-btn.on { background: var(--el-acc-fill); border-color: var(--el-acc); }
-.edl-row-sm .edl-btn { min-height: 48px; }   /* icon over label: five buttons fit a 375px phone without cutting labels */
+.edl-row-sm .edl-btn { min-height: 48px; padding: 4px 1px; }   /* icon over label: five buttons fit a 375px phone without cutting labels */
 .edl-row-sm .edl-ic { font-size: 18px; }
 .edl-caps { width: 100%; max-width: 560px; margin-top: 10px; }
 .edl-caps p { margin: 0 0 6px; }

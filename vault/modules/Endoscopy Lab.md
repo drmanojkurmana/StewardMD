@@ -127,12 +127,16 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
   (og-273..296, segments `pharynx` 0-16 cm and `uos` 16-19 cm) are zoom crops of ONE AI Gemini hypopharynx image
   (`scripts/endolab-pharynx-frames.py`, CC BY-SA 3.0 via its Wikimedia reference; no free real pharynx footage
-  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Antrum, pylorus, bulb
+  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. edl56: the shut slit below the larynx
+  is warped open frame by frame with og-000 showing through, so the trainee sees the oesophageal opening and passes into
+  the real oesophagus; frames flagged `up` move with the tip but never turn to match the lumen. Antrum, pylorus, bulb
   (og-297..332) and retroflexion (og-333..372, segment `retro`) are cut from HyperKvasir labelled VIDEOS
   (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl55; only og-301..311 are a zoom of one pylorus still). In
   retroflexion the twist picks the frame (`retroIdx`), so the wall turns round the shaft. The bulb clip (`89893d3f`,
   14.0-20.4 s) is only labelled "pylorus": that it shows the bulb needs the owner's eye. The videos are on the SSD at
   `stewardmd/hyperkvasir-videos/labeled-videos`. Every OGD segment now has real frames; only the throat is AI-made.
+  Simulator testing: the app runs its downloaded OTA, not the installed files; turn `native-ota.js` off in the test copy
+  and raise CFBundleVersion, or you are looking at the published version.
   A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
   with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
