@@ -198,11 +198,34 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
 
-## Therapy lab (edl65)
+## Therapy lab (edl66)
 
 Open Therapy lab from the hub with WebGL enabled. Set `smd_endolab_therapy` to `0` to hide it.
-The three synthetic ascending-colon exercises share a fixed view. The controls use arbitrary model coordinates.
+The three synthetic ascending-colon exercises allow drag steering, insertion, withdrawal and roll near the lesion. The controls use arbitrary model coordinates.
 The non-lifting case blocks resection. In the recurrent bleeding case the second point appears on reinspection.
 The two closure targets, net position and specimen label are exercise checks. They cannot assess procedural competence.
-The model omits electrosurgery, actual tissue division, delayed complications and patient management.
+The virtual pedal applies a fictional cumulative heat model. Hold to activate and release to pause. The contact check uses model coordinates and the visibility guard checks projection into the field. It does not detect every occlusion.
+Division gradually narrows the tissue, exposes the bed and releases a separate specimen mesh. These effects have no validated relationship to generator settings, tissue depth, thermal spread or clinical timing. The model omits delayed complications and patient management.
 Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
+
+### edl67 therapeutic contact
+
+The ascending colon, transverse colon, sigmoid and rectum each have a different approach angle, fold contour and simulated stiffness. Each supports the three scenario branches. Specimen labels follow the selected site.
+
+A 33 by 33 spring grid responds to the needle, 24 snare points or two clip jaws. Positive tool lift releases contact. Pressing below -1 blocks the action. The needle and open loop sample the same raised surface as the lesion. The wall material combines generated texture with filtered REAL-Colon detail. See assets/endolab/CREDITS.md.
+
+The stiffness, displacement and pressure limits are illustrative. They have no calibrated relationship to force, tissue injury or generator settings.
+
+### edl68 wire and division
+
+The therapy lab uses a tapered wire with a pointed distal bend and a stepped sheath. Capture checks the same 96 segments that form the visible loop. The deformation grid samples every fourth point. The separate positioning drill retains its original ellipse.
+
+The grid stiffens under compression and distributes load differently along and across the lumen. During division the specimen underside follows the contracting wire. The exposed bed has a raised irregular edge. These are visual approximations. The model does not predict tissue failure or measure force.
+
+### edl69 reference study
+
+The ascending and transverse examples show simulated dye after lift. The sigmoid and rectal examples retain their original colors. This split provides visual variety only. It does not indicate when to use dye.
+
+We sampled 1,002 HyperKvasir dyed lifted polyp images and 989 dyed resection margin images. In a central crop, pixels with blue above 70, blue more than 16 above red and green more than 4 above red had median RGB values of (89,134,139) and (89,132,136). These rough color estimates can include unrelated pixels. They inform the procedural palette. The bed pattern uses local mesh coordinates so it follows the tissue.
+
+Eight local clips sampled at three frames per second showed wide variation in exposure and bright highlights. We kept highlights localized. No footage, filenames or extracted frames ship with this change.

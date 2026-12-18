@@ -137,15 +137,24 @@ try {
 
   /* ---- dermatomes ---- */
   ok(await openX("dermatomes"), "dermatomes opens");
-  ok(await ev(`return !!document.querySelector(".nkx-body .nkx-lvl") && !document.querySelector(".nkx-body text");`) === true, "original body SVG, no text inside");
+  ok(await until(`var c=document.querySelectorAll(".nkx-derm canvas.nkx-dcv.is-ready"); return c.length===2 && c[0].getAttribute("data-view")==="front" && c[1].getAttribute("data-view")==="back";`), "front and back bodies painted");
+  ok(await ev(`var p=document.querySelectorAll(".nkx-dl.is-sel"); return p.length===2 && p[0].textContent==="T10" && p[1].textContent==="T10";`) === true, "T10 picked out on both views");
+  ok(await ev(`var c=document.querySelector("canvas[data-view=back]"), a=NARKE_EXPLORE_UI.DERM.VIEWS.back.at.S2, d=c.getContext("2d").getImageData(Math.round(a[0]*c.width),Math.round(a[1]*c.height),1,1).data; return d[3]===255 && d[2]>d[0]+30;`) === true, "back: S2 painted blue");
+  ok(await ev(`var l=[].map.call(document.querySelectorAll(".nkx-dl"),function(e){return e.textContent;}); return l.length>0 && l.every(function(t){return /^(C[2-8]|T([1-9]|1[0-2])|L[1-5]|S[1-5])$/.test(t);});`) === true, "every label is a real level");
   ok(/Enough: Hip surgery/.test(await text("#nkxLive2")), "T10 is enough for hip surgery");
   await ev(`var s=document.querySelector('[data-xin=op]'); s.value="caesarean"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1;`);
   ok(/Not enough: Caesarean delivery needs T4, 6 segments higher/.test(await text("#nkxLive2")), "caesarean at T10: not enough, 6 segments short");
   await slide("[data-xin=level]", 10); // C2..C8 = 0..6, T1 = 7, T4 = 10
   ok(/^T4/.test(await text(".nkx-readout .nkx-big")) && /Enough/.test(await text("#nkxLive2")) && /bradycardia/.test(await text("#nkxLive")), "T4: enough for caesarean, cardiac accelerator warning");
   ok(await ev(`return document.querySelector("[data-xin=level]").getAttribute("aria-valuetext")==="T4";`) === true, "slider speaks the level");
+  ok(await ev(`var p=document.querySelectorAll(".nkx-dl.is-sel"); return p.length===2 && p[0].textContent==="T4" && !document.querySelector(".nkx-dl.is-on[data-lv=T3]") && !!document.querySelector(".nkx-dl.is-on[data-lv=S2]");`) === true, "slider at T4: T4 picked out, T3 faded, below coloured");
   ok(await noOverflow(), "dermatomes: no horizontal overflow");
   await shot("04-dermatomes-dark");
+  await click('[data-act=nkxdmv][data-v="lat"]');
+  ok(await until(`var c=document.querySelectorAll(".nkx-derm canvas.nkx-dcv.is-ready"); return c.length===2 && c[0].getAttribute("data-view")==="side" && document.querySelector('[data-act=nkxdmv][data-v=lat]').getAttribute("aria-pressed")==="true";`), "Lateral: side and front painted");
+  ok(await noOverflow(), "dermatomes lateral: no horizontal overflow");
+  await shot("04b-dermatomes-lateral");
+  await click('[data-act=nkxdmv][data-v="ant"]');
 
   /* ---- ventilator ---- */
   ok(await openX("ventilator"), "ventilator opens");

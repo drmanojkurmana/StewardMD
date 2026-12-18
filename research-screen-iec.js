@@ -146,8 +146,13 @@
     }
     h.push('<div class="rmd-card">');
     h.push('<h3>Ethics committee</h3>');
-    if (st.rec.status === "none" && String(st.rec.reference || "").trim()) {
+    var refVal = String(st.rec.reference || "").trim();
+    var isJunkRef = !!refVal && (/(.)\1{4,}/.test(refVal) || /^(test|demo|sample|placeholder|none|nil|na|n\/a|xxx+|12345|abcde)$/i.test(refVal) || refVal.length < 4);
+    if (st.rec.status === "none" && refVal) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1">Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>');
+    }
+    if (isJunkRef) {
+      h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><strong>Check this reference ("' + esc(refVal) + '"):</strong> It looks like a placeholder or repeated-character entry. Enter the real letter number from your ethics committee (e.g. IEC/INST/2026/014), or leave it blank until issued. Never invent an IEC number.</div>');
     }
     if (st.mode === "report") {
       h.push('<div class="rmd-banner rmd-banner-info" role="note">Ask your ethics committee or HOD whether they need to review it; many institutions issue a permission or waiver letter. Patient consent is still needed.</div>');
