@@ -4523,6 +4523,30 @@
     var waitThesis = (G.SMD_RESEARCH_THESIS && typeof G.SMD_RESEARCH_THESIS.pendingSave === "function")
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
+    var readyDone = false;
+    var readyTimer = setTimeout(function () {
+      if (readyDone) return;
+      readyDone = true;
+      if (startScreen === "ready" && currentScreen !== "ready") return;
+      if (container && (!container.isConnected && root)) {
+        var lb = root.querySelector("#rmdScreenBody");
+        if (lb) container = lb;
+      }
+      if (!container) return;
+      container.innerHTML =
+        '<section class="rmd-card" role="alert" data-rmd-ready-timeout="1">' +
+        '<h3>Submission check timed out</h3>' +
+        '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+        '<button type="button" class="rmd-btn rmd-btn-pri" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="checklist">Checklist</button>' +
+        '</div></section>';
+      container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
+        b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
+      });
+    }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
@@ -4543,6 +4567,9 @@
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
       }
       return Promise.all(reqs).then(function (res) {
+      if (readyDone) return;
+      readyDone = true;
+      try { clearTimeout(readyTimer); } catch (_rt) {}
       if (startScreen === "ready" && currentScreen !== "ready") return;
       if (container && typeof container.isConnected === "boolean" && !container.isConnected) {
         var liveBody = root ? root.querySelector("#rmdScreenBody") : null;

@@ -725,6 +725,7 @@
         };
       }
       st.loading = false;
+      if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
       try {
         compute();
       } catch (err) {
@@ -756,8 +757,16 @@
     st.loading = true;
     st.error = "";
     st.errObj = null;
-    st.checklist = null;
     st.filled = null;
+    if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
+    st._loadTimer = setTimeout(function () {
+      if (seq === st.seq && st.loading && !st.filled) {
+        st.loading = false;
+        st.error = "Checklist took too long to load. Check your connection and tap Retry.";
+        st.errObj = { message: st.error, code: "timeout" };
+        if (lastContainer) paint(lastContainer);
+      }
+    }, 8000);
     st.approved = false;
     st.approving = false;
     st.approveError = "";
@@ -783,6 +792,7 @@
       }
       if (!id) {
         st.loading = false;
+      if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
         st.error = "No reporting guidelines are available.";
         if (lastContainer) paint(lastContainer);
         return;

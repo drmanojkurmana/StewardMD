@@ -31,3 +31,15 @@ test("v81 UX fix 3 & 4: Projects hub removes raw -> arrow and replaces 0 studies
   assert.match(src, /Single patient case/);
   assert.match(src, /Patient dataset workspace/);
 });
+
+test("v82 timeout guards: Checklist and Submit never spin infinitely on slow/offline networks", () => {
+  const clSrc = fs.readFileSync(path.join(ROOT, "research-screen-checklist.js"), "utf8");
+  new vm.Script(clSrc, { filename: "research-screen-checklist.js" });
+  assert.match(clSrc, /Checklist took too long to load/);
+  assert.match(clSrc, /st\._loadTimer = setTimeout/);
+
+  const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  new vm.Script(rsSrc, { filename: "research.js" });
+  assert.match(rsSrc, /data-rmd-ready-timeout="1"/);
+  assert.match(rsSrc, /Submission check timed out/);
+});
