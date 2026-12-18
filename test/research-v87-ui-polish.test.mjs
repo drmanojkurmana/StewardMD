@@ -61,9 +61,9 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
   assert.match(delBtn, /rmd-icon-btn-danger/);
 
   const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
-  assert.match(rsSrc, /--rmd-bg:\s*#f6f7f5;/);
-  assert.match(rsSrc, /--rmd-ink:\s*#14202b;/);
-  assert.match(rsSrc, /--rmd-acc:\s*#0e6e63;/);
+  assert.match(rsSrc, /--rmd-bg:\s*#f7f4ec;/);
+  assert.match(rsSrc, /--rmd-ink:\s*#101820;/);
+  assert.match(rsSrc, /--rmd-acc:\s*#1b41bf;/);
   assert.match(rsSrc, /rmd-icon-btn/);
   assert.match(rsSrc, /maikAskHtml:\s*maikAskHtml/);
 
