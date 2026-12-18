@@ -264,7 +264,7 @@
         m=lerp(m,contour,blend);
         crest=Math.max(crest,lip*blend);
         if (Math.abs(fx)<12 && Math.abs(fy)<12) {
-          var shift=M.patchHeight(q.patch,fx,fy);
+          var shift=M.patchHeight(q.patch,fx,fy)+M.cushion(q,fx,fy);
           for (var ci=0;ci<q.clips.length;ci++) {
             var clip=q.clips[ci];
             if (clip.span>3) shift+=0.078*gauss(fx-clip.x,1.3)*gauss(fy,3.6);
@@ -450,7 +450,7 @@
       var site = M.SITES[q.site];
       var ridge = 1+0.16*Math.sin(5*a+2*r+site.angle*5)*r+0.09*Math.cos(9*a-3*r)*r+site.skew*r*Math.cos(a);
       ridge += 0.14*Math.sin(x*2.4+y)*Math.cos(y*2.7-x*0.8);
-      return 0.019+(lifted?0.175:0.068)*Math.pow(1-r*r,0.76)*ridge;
+      return 0.019+(lifted?0.068+0.107*(q.lift?q.lift.amount:1):0.068)*Math.pow(1-r*r,0.76)*ridge;
     }
     function tissue(bed) {
       var start = B.nv, fragment = !bed && q.cut;
@@ -896,6 +896,7 @@
     "    float fibril=0.58*grain+0.42*strand;",
     "    vec3 bed=mix(vec3(0.61,0.31,0.25),vec3(1.0,0.91,0.79),fibril);",
     "    if(vWall.w>2.5) bed=mix(vec3(0.09,0.22,0.31),vec3(0.57,0.79,0.79),fibril);",
+    "    if(uCoT>0.5){vec2 uv=p.xy*1.45; vec3 textureRatio=texture2D(uDuo,uv).rgb/max(texture2D(uDuo,uv,4.0).rgb,vec3(0.06)); bed*=clamp(dot(textureRatio,vec3(0.333)),0.76,1.22);}",
     "    float pearl=smoothstep(0.58,0.84,strand)*smoothstep(0.37,0.76,grain);",
     "    vec3 rim=mix(vec3(0.56,0.19,0.15),vec3(0.95,0.86,0.73),clamp(vMat.y+0.42*grain,0.0,1.0));",
     "    vec3 surface=mix(bed,rim,edge);",

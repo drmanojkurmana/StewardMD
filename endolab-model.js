@@ -844,8 +844,28 @@
     }
     return pts;
   }
+  function steer(s,target,dt,instant) {
+    var c=s.camera, dx=target.yaw-c.yaw, dy=target.pitch-c.pitch;
+    var dr=target.roll-c.roll, dz=target.depth-s.s;
+    if (!(dt>0 || instant) || !(c.zoom>0) || !isFinite(dx+dy+dr+dz+dt+c.zoom)) return false;
+    var h=clamp(dt,0,0.08), distance=Math.sqrt(dx*dx+dy*dy)*c.zoom/2;
+    var follow=1-Math.exp(-h/0.057);
+    var pan=Math.min(distance*follow,0.644*h);
+    if (instant || distance<0.00045) { c.yaw=target.yaw; c.pitch=target.pitch; }
+    else { c.yaw+=dx*pan/distance; c.pitch+=dy*pan/distance; }
+    c.roll=instant || Math.abs(dr)<0.001 ? target.roll : c.roll+clamp(dr*follow,-4*h,4*h);
+    s.s=instant || Math.abs(dz)<0.001 ? target.depth : s.s+clamp(dz*follow,-2.5*h,2.5*h);
+    return c.yaw!==target.yaw || c.pitch!==target.pitch || c.roll!==target.roll || s.s!==target.depth;
+  }
+  function cushion(q,x,y) {
+    if (!q.lift) return 0;
+    var l=q.lift, spread=l.amount;
+    var dx=x-l.x*(1-0.72*spread), dy=y-l.y*(1-0.72*spread);
+    var r=(dx*dx+0.78*dy*dy)/(5+20*spread);
+    return 0.062*spread*(1-0.58*q.release)*Math.exp(-r)*Math.max(0,1-(x*x+y*y)/144);
+  }
   function newPatch() {
-    return { z:new Float32Array(1089), v:new Float32Array(1089), load:new Float32Array(1089), peak:0, resting:false };
+    return { memory:new Float32Array(1089), z:new Float32Array(1089), v:new Float32Array(1089), load:new Float32Array(1089), peak:0, resting:false };
   }
   function patchHeight(p,x,y) {
     if (!p || !(Math.abs(x)<12 && Math.abs(y)<12)) return 0;
@@ -855,6 +875,10 @@
   function advancePatch(q,dt) {
     var p=q.patch;
     if (!p || !(dt>0 && isFinite(dt))) return;
+    if (q.lift) {
+      q.lift.amount=Math.min(1,q.lift.amount+Math.min(dt,0.1)*2.4);
+      if (q.phase!=="snare") q.lift.amount=1;
+    }
     var sites=contactSites(q), stiff=SITES[q.site].stiffness;
     var load=q.phase==="energy"?0.64+0.34*q.division:clamp(0.32-q.gap*0.37,0,1);
     var i,j,k;
@@ -870,19 +894,21 @@
       }
     });
     var steps=Math.ceil(Math.min(dt,0.1)*120), h=Math.min(dt,0.1)/steps, speed=0;
+    var relaxation=1-Math.exp(-h/0.21);
     for (var n=0;n<steps;n++) {
       for (j=1;j<32;j++) for (i=1;i<32;i++) {
         k=j*33+i;
         var z=p.z[k], lap=p.z[k-33]+p.z[k+33]+p.z[k-1]+p.z[k+1]-4*z;
-        p.v[k]+=h*(385*lap+65*(p.z[k-33]+p.z[k+33]-2*z)-305*stiff*z*(1+48*z*z)-27*p.v[k]-39*p.load[k]);
+        p.memory[k]+=(z-p.memory[k])*relaxation;
+        p.v[k]+=h*(385*lap+65*(p.z[k-33]+p.z[k+33]-2*z)-305*stiff*z*(1+48*z*z)-27*p.v[k]-39*p.load[k]-145*(z-p.memory[k]));
       }
       for (k=34;k<1055;k++) {
         p.z[k]=clamp(p.z[k]+p.v[k]*h,-0.145,0.016);
         p.peak=Math.max(p.peak,-p.z[k]);
-        speed=Math.max(speed,Math.abs(p.v[k]));
+        speed=Math.max(speed,Math.abs(p.v[k]),Math.abs(p.memory[k]-p.z[k])*3);
       }
     }
-    p.resting=speed<0.001;
+    p.resting=speed<0.001 && (!q.lift || q.lift.amount===1);
   }
   function newTherapy(mode,site) {
     if (!Object.prototype.hasOwnProperty.call(SITES,site)) site="ascending";
@@ -911,6 +937,7 @@
       var r = Math.sqrt(x*x + y*y);
       if (r < 4 || r > 5.3) return fail("Aim at the marked perimeter of the model.");
       if (q.mode === "nonlift") return next("review", "The lesion did not lift. Reassess before proceeding.");
+      q.lift={x:x,y:y,amount:0};
       return next("snare", "Lift visible. Inspect the entire perimeter.");
     }
     if (phase === "review") return fail("Resection locked. Pause for expert assessment.");
@@ -956,7 +983,7 @@
   }
 
   var API = {
-    snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
+    steer:steer, cushion:cushion, snarePoint:snarePoint, cinch:cinch, SITES:SITES, advancePatch:advancePatch, patchHeight:patchHeight, contactSites:contactSites, energyStep: energyStep, clearance: clearance, newTherapy: newTherapy, therapyStep: therapyStep,
     REVIEW: REVIEW, TIME_SCALE: TIME_SCALE, VIEW_R: VIEW_R, PAL: PAL, ROUTES: ROUTES, SCHEMES: SCHEMES, LANDMARKS: LANDMARKS,
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,
