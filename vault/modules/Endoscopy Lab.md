@@ -197,6 +197,14 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
 - **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
+- **EndoVision dark mode and organ cut-outs (`edl70-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+  was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
+  Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
+  `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
+  #12202f cards). The Upper GI and Colonoscopy tiles use `assets/endolab/ev-stomach.webp` and `ev-colon.webp`: transparent
+  cut-outs of the module's own sprite (no `mix-blend-mode: screen`, which hid the colon on white). Icons are Material
+  Symbols (`icon()`), not ▶ ✓ ›. Check: `test/run-endovision-ui.mjs` (workflow `endovision-ui.yml`, phone + iPad, light +
+  dark, contrast, pictures, overflow; before pictures from main printed into the log).
 
 ## Therapy lab (edl66)
 
@@ -229,3 +237,11 @@ The ascending and transverse examples show simulated dye after lift. The sigmoid
 We sampled 1,002 HyperKvasir dyed lifted polyp images and 989 dyed resection margin images. In a central crop, pixels with blue above 70, blue more than 16 above red and green more than 4 above red had median RGB values of (89,134,139) and (89,132,136). These rough color estimates can include unrelated pixels. They inform the procedural palette. The bed pattern uses local mesh coordinates so it follows the tissue.
 
 Eight local clips sampled at three frames per second showed wide variation in exposure and bright highlights. We kept highlights localized. No footage, filenames or extracted frames ship with this change.
+
+### edl70 scope motion and lift
+
+We sampled eight local videos at 15 fps in grayscale at 192 by 144 pixels. Phase correlation estimated horizontal and vertical shifts in three overlapping 96 px windows. We kept nonzero median shifts where at least two windows were within two pixels of the median. Across 2,655 accepted pairs, median apparent speed was 0.175 frame widths per second and the 95th percentile was 0.644. Long clips contribute more pairs. Tissue motion, lighting changes and camera motion all affect these estimates.
+
+Therapy pan uses the upper percentile as a near-center speed limit. Depth and roll have separate illustrative limits. Reduced motion bypasses easing. Starting an intervention stops pending camera travel.
+
+The grid retains a decaying record of deformation to approximate delayed recovery. A successful lift expands from the chosen point, then partially subsides as the specimen separates. Nonlifting cases bypass the cushion. The bed uses local luminance detail from the existing credited mucosal texture. The motion study cannot establish tissue stiffness, force or timing for clinical use. No source video is bundled.

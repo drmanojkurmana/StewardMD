@@ -1276,3 +1276,47 @@ test('therapeutic capture rejects an external loop and invalid poses',()=>{
     assert.equal(q.phase,'snare');
   }
 });
+
+test('scope pan is bounded across refresh rates and converges without overshoot',()=>{
+  const target={yaw:0.45,pitch:-0.3,roll:1.2,depth:79};
+  for(const fps of [15,30,60,120]){
+    const s={camera:{yaw:0,pitch:0,roll:0,zoom:2.12},s:78};
+    const c=s.camera;
+    for(let i=0;i<fps*2;i++){
+      const {yaw,pitch}=c;
+      M.steer(s,target,1/fps,false);
+      assert.ok(Math.hypot(c.yaw-yaw,c.pitch-pitch)*c.zoom/2<=0.644/fps+1e-9);
+      assert.ok(c.yaw>=yaw && c.yaw<=target.yaw && c.pitch<=pitch && c.pitch>=target.pitch);
+    }
+    assert.deepEqual([c.yaw,c.pitch,c.roll,s.s],[0.45,-0.3,1.2,79]);
+    assert.equal(M.steer(s,{...target,yaw:-0.2},0,true),false);
+    assert.equal(c.yaw,-0.2);
+  }
+});
+
+test('lift spreads from the selected edge and subsides after separation',()=>{
+  const q=M.newTherapy('standard');q.x=4.5;
+  M.therapyStep(q,'lift'); M.advancePatch(q,0.05);
+  assert.ok(M.cushion(q,4,0)>M.cushion(q,-4,0));
+  const start=M.cushion(q,0,0);
+  for(let i=0;i<30;i++) M.advancePatch(q,1/60);
+  const full=M.cushion(q,0,0);
+  assert.ok(full>start && M.cushion(q,12,0)===0);
+  q.release=1;
+  assert.ok(M.cushion(q,0,0)<full);
+  const failed=M.newTherapy('nonlift');failed.x=4.5;
+  M.therapyStep(failed,'lift');M.advancePatch(failed,0.1);
+  assert.equal(M.cushion(failed,0,0),0);
+});
+
+test('sustained pressure produces delayed indentation and unloaded tissue settles',()=>{
+  const q=M.newTherapy('standard');q.gap=-1;
+  M.advancePatch(q,0.1);
+  const early=M.patchHeight(q.patch,0,0);
+  for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+  assert.ok(M.patchHeight(q.patch,0,0)<early && early<0);
+  q.gap=1;
+  for(let i=0;i<180;i++) M.advancePatch(q,1/60);
+  assert.ok(q.patch.resting);
+  for(const a of [q.patch.z,q.patch.memory,q.patch.v]) assert.ok(a.every(v=>Math.abs(v)<0.001));
+});
