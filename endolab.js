@@ -726,11 +726,11 @@
     try { return !!G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() && (!ls() || ls().getItem("smd_endolab_therapy") !== "0"); }
     catch (e) { return false; }
   }
-  function therapyLab(mode) {
+  function therapyLab(mode,location) {
     leave();
     st.view = "therapy";
-    var q = M.newTherapy(mode), s = R.drillState({scheme:"paris",kind:"polyp",cls:"Is",clock:6,seed:22,sizeMm:8});
-    s.s = 78.4; s.findings[0].at = 80; s.tipX = 0; s.tipY = 0.34; s.air = 0.92; s.snare = q;
+    var q = M.newTherapy(mode,location), site=M.SITES[q.site], s = R.drillState({scheme:"paris",kind:"polyp",cls:"Is",clock:6,seed:22,sizeMm:8});
+    s.s = site.at-1.6; s.findings[0].at = site.at; s.tipX = 0; s.tipY = 0.34; s.air = 0.92; s.snare = q;
     var phases = {
       lift:["Submucosal lift","Position the needle tip on the turquoise perimeter.","Simulate lift","xy"],
       review:["Absent lift","Reassess the lesion. This model cannot establish the cause.","",""],
@@ -743,24 +743,43 @@
       inspect:["Reinspection","Check the bed for renewed flow before closure.","Recheck field",""],
       close:["Defect closure","Span the paired turquoise marks with the clip jaws.","Approximate edges","xya"],
       retrieve:["Specimen retrieval","Enclose the free fragment in the net.","Retrieve specimen","xyw"],
-      label:["Specimen check","Which location belongs on the specimen label?","Ascending colon",""],
+      label:["Specimen check","Which location belongs on the specimen label?",site.name,""],
       done:["Case review","Simulation finished.","",""],
       stopped:["Case review","Exercise paused for review.","",""]
     };
-    paint(top("Back to cases","Therapy lab","Ascending colon · Simulated EMR") +
+    paint(top("Back to cases","Therapy lab",site.name+" · Simulated EMR") +
       '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-label="3D therapy field"></canvas><canvas id="edlCanvas" hidden></canvas></div>' +
-      '<div class="edl-scroll"><div class="edl-col ev-bench"><select id="evScenario" aria-label="Scenario"><option value="standard">EMR and clip closure</option><option value="rebleed">Recurrent bleeding</option><option value="nonlift">Absent lift</option></select>' +
+      '<div class="edl-scroll"><div class="edl-col ev-bench"><div class="ev-sites"><select id="evSite" aria-label="Anatomical site">' + Object.keys(M.SITES).map(function (key) { return '<option value="'+key+'">'+M.SITES[key].name+'</option>'; }).join("") + '</select><select id="evScenario" aria-label="Scenario"><option value="standard">EMR and clip closure</option><option value="rebleed">Recurrent bleeding</option><option value="nonlift">Absent lift</option></select></div>' +
       '<div id="evMotion"><div class="ev-modes"><button id="evScope">Drag scope</button><button id="evTool">Drag tool</button><button id="evCentre">Recenter</button></div>' +
       '<div class="ev-axes"><label>Pull / push<input id="evDepth" type="range" min="-150" max="65" value="0"></label><label>Roll<input id="evRoll" type="range" min="-180" max="180" value="0"></label></div></div>' +
-      '<div id="evWork"></div><p class="edl-ph-ref">Synthetic right-colon lesion selected for EMR. Controls use model coordinates. This exercise omits energy settings, tissue depth, retrieval logistics and patient management. Practice only. ESGE 2024 · doi:10.1055/a-2304-3219.</p></div></div>');
-    var select = $("evScenario"); select.value = mode; select.onchange = function () { therapyLab(select.value); };
+      '<div id="evWork"></div><p class="edl-ph-ref">Synthetic lesion selected for EMR. Closure is a practice task, not a recommendation for every site. Controls use model coordinates. This exercise omits energy settings, tissue depth, retrieval logistics and patient management. Practice only. ESGE 2024 · doi:10.1055/a-2304-3219.</p></div></div>');
+    var sites = $("evSite"); sites.value=q.site; sites.onchange=function () { therapyLab(mode,sites.value); };
+    var select = $("evScenario"); select.value = mode; select.onchange = function () { therapyLab(select.value,q.site); };
     startGL(); sizeCanvas();
     var work = $("evWork"), timer, loaded = -1, start = now();
     if ($("edlGL")) $("edlGL").addEventListener("webglcontextlost",function () {
       halt(); if (work.isConnected) work.textContent = "3D view lost. Reopen the case to restart.";
     });
+    var previous=now(), settling=0;
+    function settle() {
+      if (settling || !work.isConnected || !st.gl) return;
+      settling=G.requestAnimationFrame(function () {
+        settling=0;
+        if (!st.gl || !work.isConnected) return;
+        draw();
+        if (!q.patch.resting && !q.armed) settle();
+      });
+    }
     function draw() {
       if (!st.gl || !work.isConnected) return;
+      var stamp=now();
+      M.advancePatch(q,Math.max(0.002,(stamp-previous)/1000)); previous=stamp;
+      if (!q.patch.resting && !q.armed) settle();
+      var touch=$("evTouch");
+      if (touch) {
+        touch.textContent=q.gap>0?"Above tissue":q.gap < -1?"Excess pressure":q.gap<0?"Compressing tissue":"In contact";
+        touch.style.color=q.gap < -1?"var(--el-bad)":"var(--el-mut)";
+      }
       viewTime = stillMotion()?3.2:now()/1000;
       st.gl.draw(s,{now:viewTime*1000,force:true});
       $("evCentre").textContent = field()?"Recenter":"Off target";
@@ -775,7 +794,7 @@
     var GL = G.ENDOLAB_GL, stage = $("edlStage"), panel = $("evMotion");
     var control = "scope", drag = null, frame = 0, held = null, last = 0, viewTime = 3.2;
     function centre() {
-      s.s = 78.4; s.camera = GL.therapyCamera(s);
+      s.s = site.at-1.6; s.camera = GL.therapyCamera(s); s.camera.roll=site.angle;
       $("evDepth").value = 0; $("evRoll").value = 0;
     }
     centre();
@@ -845,13 +864,13 @@
     $("evCentre").onclick = function () { pause(); centre(); draw(); };
     panel.oninput = function () {
       pause();
-      s.s = 78.4+(+$("evDepth").value)/100;
-      s.camera.roll = (+$("evRoll").value)*Math.PI/180;
+      s.s = site.at-1.6+(+$("evDepth").value)/100;
+      s.camera.roll = site.angle+(+$("evRoll").value)*Math.PI/180;
       draw();
     };
     function aim(dx,dy) {
-      var p=GL.therapyPoint(s,q.x,q.y,0.04+q.gap*0.06,viewTime);
-      var a=GL.therapyPoint(s,q.x+0.1,q.y,0.04+q.gap*0.06,viewTime), b=GL.therapyPoint(s,q.x,q.y+0.1,0.04+q.gap*0.06,viewTime);
+      var p=GL.therapyPoint(s,q.x,q.y,0.04+Math.max(q.gap,0)*0.06,viewTime);
+      var a=GL.therapyPoint(s,q.x+0.1,q.y,0.04+Math.max(q.gap,0)*0.06,viewTime), b=GL.therapyPoint(s,q.x,q.y+0.1,0.04+Math.max(q.gap,0)*0.06,viewTime);
       var ax=a.x-p.x, ay=a.y-p.y, bx=b.x-p.x, by=b.y-p.y, det=ax*by-ay*bx;
       if (Math.abs(det)<0.000001) return;
       q.x=M.clamp(q.x+0.1*(dx*by-dy*bx)/det,-6,6);
@@ -882,7 +901,7 @@
     G.addEventListener("blur",pause);
     G.document.addEventListener("visibilitychange",visibility);
     st.onLeave = function () {
-      halt(); G.clearTimeout(timer);
+      halt(); G.clearTimeout(timer); if (settling) G.cancelAnimationFrame(settling);
       G.removeEventListener("blur",pause);
       G.document.removeEventListener("visibilitychange",visibility);
     };
@@ -899,15 +918,16 @@
         html += '<label>'+label+'<output>'+q[key]+'</output><input type="range" data-key="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+q[key]+'"></label>';
       }
       axis("x","x","Across",-6,6,0.25); axis("y","y","Along",-6,6,0.25);
-      axis("z","gap","Tool lift",0,5,0.25);
+      axis("z","gap","Lift / press",-2,5,0.25);
       axis("w","width","Opening",4,12,0.25); axis("a","angle","Rotation °",-90,90,5);
+      if (v[3]) html += '<span id="evTouch" class="edl-small"></span>';
       html += '</div><p role="status" class="edl-small">'+esc(q.feedback)+'</p><div class="ev-actions">';
       function button(id,text,primary) { return '<button data-op="'+id+'" class="'+(primary?"edl-pri":"edl-sec")+'">'+text+'</button>'; }
       if (q.phase === "energy") {
         html += '<div class="ev-modes"><button data-op="divide" aria-pressed="'+(q.effect==="divide")+'">Divide</button><button data-op="coag" aria-pressed="'+(q.effect==="coag")+'">Coagulate</button></div><span id="evMeter"></span><button id="evPedal" class="edl-pri" aria-pressed="false">Hold to activate</button>';
       }
       if (v[2]) html += button(q.phase,v[2],true);
-      if (q.phase === "label") html += button("wrong","Sigmoid colon");
+      if (q.phase === "label") html += button("wrong",q.site==="sigmoid"?"Ascending colon":"Sigmoid colon");
       html += end ? button("reset","Repeat case",true) : button("stop","Stop and review");
       html += '</div>';
       if (end) html += '<p>Division '+Math.round(100*q.division)+'% · Peak heat '+Math.round(100*q.heat)+'%</p><p>Virtual activation · Divide '+q.divideTime.toFixed(1)+' s · Coagulate '+q.coagTime.toFixed(1)+' s</p><p>'+q.clips.length+' clips · '+(q.recovered?"Specimen retrieved":"No specimen retrieved")+'</p><ol>'+q.log.map(function (m) { return "<li>"+esc(m)+"</li>"; }).join("")+'</ol>';
@@ -920,7 +940,7 @@
       };
       work.onclick = function (e) {
         var op = e.target.getAttribute("data-op"); if (!op) return;
-        if (op === "reset") return therapyLab(mode);
+        if (op === "reset") return therapyLab(mode,q.site);
         if (op === "stop") halt();
         if (op === "divide" || op === "coag") {
           pause(); q.effect=op; render(); return;
