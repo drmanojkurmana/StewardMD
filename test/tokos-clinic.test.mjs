@@ -11,8 +11,9 @@ const RAW = readFileSync("tokos/clinic.json", "utf8");
 const data = JSON.parse(RAW);
 const list = JSON.parse(readFileSync("tokos/models.json", "utf8")).models;
 
+const MEC = req("../tokos-models/tool-mec.js");
 function known() {
-  const k = { tools: [], drills: [], explorers: [] };
+  const k = { tools: [], drills: [], explorers: [], mec: MEC.inputs[0].options.map((o) => o.value) };
   for (const id of list) {
     if (id === "drill-core") continue;
     let m;
@@ -80,7 +81,8 @@ test("only plain steps that need no citation go without a reference", () => {
   assert.deepEqual(bare, [
     "eclampsia: Call for help. Left lateral, protect the airway, oxygen.",
     "shoulder recognise: The head is born but the shoulders do not follow with gentle traction.",
-    "cord recognise: Cord seen or felt at or below the presenting part after the membranes have ruptured."
+    "cord recognise: Cord seen or felt at or below the presenting part after the membranes have ruptured.",
+    "arrest: Call for help and start CPR by adult life support."
   ]);
   for (const e of data.emergencies) for (const d of e.drugs) assert.ok(d.refs.length, e.id + " " + d.name + " has a reference");
 });
@@ -110,4 +112,85 @@ test("the values a ward depends on read as the guidelines give them", () => {
   assert.match(drug(ecl, "Nifedipine"), /never sublingual.*Maximum 120 mg/);
   assert.match(text, /At least 8/);
   assert.match(text, /2-hour value 140 mg\/dL or more/);
+});
+
+test("visitAt: the visit whose window holds the gestation, otherwise the next one", () => {
+  const v = data.antenatal.visits;
+  assert.deepEqual(C.visitAt(0, v), { i: 0, now: true });
+  assert.equal(v[C.visitAt(12 * 7 + 6, v).i].id, "v12");
+  assert.equal(v[C.visitAt(13 * 7 + 6, v).i].id, "v12", "a woman not yet booked at 13+6 weeks still needs the first contact");
+  assert.equal(v[C.visitAt(14 * 7, v).i].id, "v20");
+  assert.equal(v[C.visitAt(28 * 7, v).i].id, "v30");
+  assert.equal(v[C.visitAt(36 * 7, v).i].id, "v36");
+  assert.equal(v[C.visitAt(41 * 7, v).i].id, "v41");
+  assert.equal(C.visitAt(44 * 7 + 1, v), null, "past the last window");
+  assert.equal(C.visitAt(-1, v), null);
+  assert.deepEqual(C.visitAt(5, [{ from: 10, to: 20 }]), { i: 0, now: false }, "before the first window: the next visit, not due yet");
+  assert.equal(C.visitAt(5, []), null);
+});
+
+test("antenatal schedule: windows run on without gaps, each visit names its guideline, and the key values read as the guidelines give them", () => {
+  const v = data.antenatal.visits;
+  assert.equal(v[0].from, 0);
+  for (let i = 1; i < v.length; i++) assert.equal(v[i].from, v[i - 1].to + 1, v[i].id);
+  const text = JSON.stringify(data.antenatal);
+  assert.match(text, /anti-D 300 µg at 28 weeks/);
+  assert.match(text, /Anomaly scan at 18\+0 to 20\+6 weeks/);
+  assert.match(text, /140 mg\/dL or more is GDM/);
+  assert.match(text, /aspirin from 11\+0 to 14\+6 weeks/);
+  assert.match(text, /no more often than every 2 weeks/);
+  assert.match(text, /Daily formal counting is not recommended/);
+});
+
+test("the validator catches a gap in the visit windows, a visit item with no reference and a dead link", () => {
+  const bad = JSON.parse(RAW);
+  bad.antenatal.visits[2].from += 1;
+  bad.antenatal.visits[1].items[0].refs = [];
+  bad.antenatal.visits[0].links.push({ kind: "drill", id: "no-such-drill" });
+  bad.navigator[0].links.push({ kind: "ref", id: "nope" });
+  bad.navigator[1].links.push({ kind: "mec", id: "no-such-row" });
+  bad.quick.find((q) => q.id === "preterm").drill = "gone";
+  const p = C.validate(bad, known()).join("\n");
+  assert.match(p, /visit v26: its window must start the day after/);
+  assert.match(p, /visit v20 item 1: no reference/);
+  assert.match(p, /unknown drill no-such-drill/);
+  assert.match(p, /unknown ref nope/);
+  assert.match(p, /unknown mec no-such-row/);
+  assert.match(p, /reference preterm: unknown drill gone/);
+});
+
+test("preterm, supplements, Td and cardiac arrest read as the guidelines give them", () => {
+  const q = (id) => Object.fromEntries(data.quick.find((x) => x.id === id).rows);
+  const pt = q("preterm");
+  assert.match(pt["Dexamethasone (WHO)"], /^6 mg IM every 12 hours, 4 doses/);
+  assert.match(pt["Betamethasone (WHO)"], /^12 mg IM every 24 hours, 2 doses/);
+  assert.match(pt["Steroids, when (WHO)"], /^24 to 34 weeks/);
+  assert.match(pt["Magnesium dose (NICE)"], /^4 g IV over 15 minutes, then 1 g an hour until birth or for 24 hours/);
+  assert.match(pt["Magnesium for neuroprotection (NICE)"], /Offer at 24\+0 to 29\+6 weeks; consider at 30\+0 to 33\+6 weeks/);
+  const su = q("supplements");
+  assert.match(su["Iron"], /100 mg elemental iron a day for at least 180 days/);
+  assert.equal(su["Folic acid"], "400 µg a day");
+  assert.match(su["Calcium"], /^1\.5 g elemental calcium/);
+  const td = q("td");
+  assert.equal(td["Td-2"], "4 weeks after Td-1");
+  assert.equal(td["Dose"], "0.5 mL IM, upper arm");
+  const arrest = data.emergencies.find((e) => e.id === "arrest");
+  assert.ok(arrest.steps.some((s) => /manual left uterine displacement/i.test(s.t)));
+  assert.ok(arrest.steps.some((s) => /4 Ps: pre-eclampsia and eclampsia, puerperal sepsis, placental and uterine complications, peripartum cardiomyopathy/.test(s.t)));
+  assert.equal(arrest.drill, "collapse");
+});
+
+test("contraception by condition: all six methods from the same chart the calculator uses", () => {
+  const r = MEC.matrix("htn_severe");
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.cells.map((c) => c.method + ":" + c.i), ["cu:1", "lng:2", "imp:2", "dmpa:3", "pop:2", "chc:4"]);
+  assert.deepEqual(r.cells.map((c) => c.band), ["normal", "caution", "caution", "caution", "caution", "danger"]);
+  const pp = MEC.matrix("pp_bf_lt21");
+  assert.equal(pp.cells[0].i, null, "IUDs are not classified on this hormonal row");
+  assert.equal(pp.cells[5].i, "4");
+  for (const ex of MEC.examples) {
+    const cell = MEC.matrix(ex.values.condition).cells.find((c) => c.method === ex.values.method);
+    assert.equal(cell.band, ex.expect.band, ex.values.condition + " " + ex.values.method);
+  }
+  assert.equal(MEC.matrix("nope").ok, false);
 });

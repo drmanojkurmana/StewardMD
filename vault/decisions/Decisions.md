@@ -13280,3 +13280,10 @@ Free 5, Trainee 5, Co-Resident 8, Pro 10, Physician 15, Physician Pro 20, Ultima
 Sign-in required; owner not limited; image answers are never cached. Cost is metered at real token usage (about Rs 0.24 for 5 report
 photos), not the flat Rs 0.35 per image. One-time notice before the first upload asks the doctor to crop out names, faces and IDs.
 On-device image reading is unchanged.
+
+## 2026-12-18 - Tokós Clinic: antenatal visits, contraception by condition, preterm and arrest cards
+Owner: "Build the rest" of the Tokós plan, on the same standard (current guideline values only, cited as Reference, merge
+and OTA). Added the antenatal schedule with the visit due now, an every-visit checklist, contraception by condition, a
+maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
+still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
+patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.

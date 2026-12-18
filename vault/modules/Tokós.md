@@ -28,10 +28,23 @@ explorers. Every value in `clinic.json` names the guideline it was checked again
 ICMR PPH STW Dec 2025, RCOG GTG 52 and 50, FOGSI HDP 2019, NICE NG133, NHS Scotland shoulder dystocia Feb 2026, WHO ANC
 2016, MoHFW GDM 2018, ADA Standards 2026 s15, CDC vaccines 2025, CDC US SPR 2024, ASRM 2026). Left out because the current
 guideline text could not be read: GBS intrapartum prophylaxis, BPP scoring and liquor (AFI/SVP) cut-offs, ACOG acute
-severe-hypertension doses, India's Td schedule, Doppler/MCA-PSV/biometry tables. Clinical text stays English (a Hindi
+severe-hypertension doses, India's Td schedule (added on 2026-12-18), Doppler/MCA-PSV/biometry tables. Clinical text stays English (a Hindi
 note says why); chrome is bilingual. Kill switch `smd_tokos_clinic = "0"` or `?tokosclinic=0` (the hub falls back to
 Test). `test/tokos-clinic.test.mjs` fails any value without a reference, any link to a missing calculator, drill or
-explorer, an em dash or the word "source"; `test/run-tokos-ui.mjs` drives the tab at 390 px. Loader token `tok21`.
+explorer, an em dash or the word "source"; `test/run-tokos-ui.mjs` drives the tab at 390 px. Loader token `tok22`.
+**Clinic, second round (2026-12-18):** owner: "Build the rest". Added an antenatal visit schedule (9 visits, first contact
+to 41 weeks, windows in days from the LMP with no gaps; the dates box shows the visit due now and the list marks it), a
+tickable every-visit checklist (ticks are never saved), contraception by condition (all six US MEC 2024 methods for one
+condition, from `tool-mec.js`'s new `matrix()`; no new values), a maternal cardiac arrest card (RCUK 2025, linked to the
+collapse drill), quick references for preterm birth (WHO 2022 antenatal corticosteroids, NICE NG25 magnesium for
+neuroprotection, linked to the steroids drill), supplements and anti-D (FOGSI 2023) and Td in pregnancy (MoHFW Td
+operational guidelines; FOGSI 2023 for Tdap), a by-problem list that only links to the app's own cards, calculators,
+drills and explorers, and copy buttons on every dose. Checked 2026-12-18 against NICE NG201 and NG25, FOGSI-ICOG 2023
+routine antenatal care, WHO 2022 corticosteroids, RCUK 2025 special circumstances and the MoHFW Td guidelines. India's Td
+schedule is now in. Still left out (no readable current guideline): GBS intrapartum prophylaxis, BPP and AFI/SVP
+cut-offs, ACOG acute severe-hypertension doses, Doppler/MCA-PSV/biometry tables, IVF dating (ACOG CO 700 not reachable),
+Robson groups (WHO manual not reachable), TSH ranges in pregnancy, NICE NG229 CTG, fullPIERS and sFlt-1/PlGF. Second kill
+switch for the newer parts only: `smd_tokos_clinic_more = "0"` or `?tokosmore=0`.
 Same change: every Tokós and engine heading that said "Sources" now says "Reference"; the Wikipedia lines were removed
 from the EDD and Bishop calculators. The carboprost line in the PPH drill (every 20 minutes, up to 8 doses) matches ICMR
 Dec 2025 and is correct.

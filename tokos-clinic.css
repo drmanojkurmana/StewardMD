@@ -52,3 +52,32 @@
 .tok-root .tcl-table th, .tok-root .tcl-table td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--sp-line); line-height: 1.45; }
 .tok-root .tcl-table th { font-weight: 600; width: 36%; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .tok-root .tcl-em { transition: none; } .tok-root .tcl-em:active { transform: none; } }
+/* Antenatal visits, every-visit checklist, contraception by condition, by-problem links, copy buttons */
+.tok-root .tcl-due { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5;
+  border: 1.5px solid var(--sp-acc); color: var(--sp-acc); vertical-align: middle; }
+.tok-root .tcl-due-b { margin: 16px 0 0; margin-left: 0; }
+.tok-root .tcl-duebtn { margin-top: 8px; }
+.tok-root .tcl-items { margin: 12px 0 0; padding: 0 0 0 20px; }
+.tok-root .tcl-items li { padding: 8px 0; line-height: 1.5; border-bottom: 1px solid var(--sp-line); }
+.tok-root .tcl-inl { background: none; border: 0; padding: 0; color: var(--sp-acc); font: inherit; text-decoration: underline; cursor: pointer; min-height: 24px; }
+.tok-root .tcl-vnav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.tok-root .tcl-tick { list-style: none; margin: 12px 0 0; padding: 0; }
+.tok-root .tcl-tick li { border-bottom: 1px solid var(--sp-line); }
+.tok-root .tcl-tick label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; line-height: 1.5; cursor: pointer; min-height: 44px; }
+.tok-root .tcl-tick input { width: 22px; height: 22px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--sp-acc); }
+.tok-root .tcl-tick input:checked + span { color: var(--sp-mut); }
+.tok-root .tcl-lab { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+.tok-root .tcl-sel { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--sp-line); background: var(--sp-bg); color: inherit; font: inherit; }
+.tok-root .tcl-cat { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+.tok-root .tcl-b-normal .tcl-cat, .tok-root .tcl-cat.tcl-b-normal { background: var(--sp-s1); color: var(--sp-ok, inherit); border: 1.5px solid var(--sp-ok, var(--sp-line)); }
+.tok-root .tcl-b-caution .tcl-cat, .tok-root .tcl-cat.tcl-b-caution { background: var(--sp-s1); border: 1.5px solid var(--sp-warn, var(--sp-line)); }
+.tok-root .tcl-b-danger .tcl-cat, .tok-root .tcl-cat.tcl-b-danger { background: var(--sp-s1); color: var(--sp-bad); border: 1.5px solid var(--sp-bad); }
+.tok-root .tcl-b-none .tcl-cat { color: var(--sp-mut); font-weight: 400; }
+.tok-root .tcl-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; line-height: 1.45; }
+.tok-root .tcl-links { margin-top: 12px; }
+.tok-root .tcl-drug { position: relative; }
+.tok-root .tcl-copy { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--sp-line); background: var(--sp-bg); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.tok-root .tcl-copy svg { width: 16px; height: 16px; }
+.tok-root .tcl-copy:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 1px; }
+.tok-root .tcl-drug > b { display: block; padding-right: 88px; }
