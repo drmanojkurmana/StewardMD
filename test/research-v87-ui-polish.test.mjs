@@ -78,11 +78,12 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
   assert.match(startSrc, /SMD\.iconBtn\("save", "Save plan"/);
   assert.match(startSrc, /SMD\.iconBtn\("copy", "Copy ethics draft"/);
 
-  const dpSrc = fs.readFileSync(path.join(ROOT, "dutypack-ui.js"), "utf8");
-  assert.match(dpSrc, /Duty pack · Tap to download/);
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  new vm.Script(tutSrc, { filename: "research-tutorial.js" });
+  assert.match(tutSrc, /SMD\.stepTipFor/);
 
   const css = fs.readFileSync(path.join(ROOT, "redesign-system.css"), "utf8");
-  assert.match(css, /#homeV2\.rnav::after/);
-  assert.equal(/#homeV2\.rnav\s*\{\s*position:\s*relative/.test(css), false, "must NOT override #homeV2.rnav position to relative");
-  assert.match(css, /#homeV2\.rnav \.rnav-stack/);
+  assert.equal(/v87 Home Premium Polish/.test(css), false, "non-ResearchMD Home UI must remain untouched");
+  const dpSrc = fs.readFileSync(path.join(ROOT, "dutypack-ui.js"), "utf8");
+  assert.match(dpSrc, /Duty pack · Tap to prepare/);
 });
