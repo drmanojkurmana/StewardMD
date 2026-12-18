@@ -1848,7 +1848,7 @@
     var fe = /\bferritin\s*(?:of|is|was|=|:)?\s*(\d{1,4}(?:\.\d+)?)/i.exec(q);
     if (fe && +fe[1] < 30 && !PREG_Q.test(q)) return "iron-deficiency-anaemia";
     // The everyday words of an Indian clinic. Weeks or months of it is another illness.
-    if (/\b(?:loose|watery) (?:stools?|motions?)\b|\bloosies\b/i.test(q) && !/\b(?:no|without|nil) (?:loose|watery)|\b(?:chronic|weeks?|wks?|months?(?![- ]?(?:old|baby|child|infant|boy|girl|male|female))|constipat\w*|antibiotic[- ]associated|blood thinner)\b/i.test(q)) return isChildQ(q) ? "paediatric-dehydration-diarrhoea-india" : "acute-infectious-diarrhoea-adult";
+    if (/\b(?:loose|watery) (?:stools?|motions?)\b|\bloosies\b/i.test(q) && !/\b(?:no|without|nil) (?:loose|watery)|\b(?:chronic|weeks?|wks?|months?(?![- ]?(?:old|baby|child|infant|boy|girl|male|female))|constipat\w*|antibiotic[- ]associated|blood thinner|step\s?ladder|coated tongue|fever (?:for |since |x ?)?(?:[5-9]|1\d|2\d) ?d\w*)\b/i.test(q)) return isChildQ(q) ? "paediatric-dehydration-diarrhoea-india" : "acute-infectious-diarrhoea-adult";
     if (/\b(?:dysuria|burning (?:micturition|urination|urine|while passing urine)|burning micturation)\b/i.test(q) && !/\b(?:no|without|nil) (?:dysuria|burning)|\bdischarge\b|\bulcer/i.test(q) && !isChildQ(q)) return "urinary-tract-infection";
     for (var i = 0; i < CLUES.length; i++) if (CLUES[i][1].test(q) && !(CLUES[i][2] && CLUES[i][2].test(q))) return CLUES[i][0];
     var fit = /\b(?:fit(?:s|ing|ting)|seiz\w*|convuls\w*)\b[^.]{0,25}?\b(\d{1,3})\s*min/i.exec(q);
@@ -1893,7 +1893,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -1921,6 +1921,7 @@
       if (noIv && /\bno iv access|buccal|intranasal/.test(t)) a.s += 1;
       // "Acute severe asthma in pregnancy" was the whole answer for a woman who is not pregnant (2026-12-19).
       if (a.k === "special" && ((/\bpregnan|breastfe|lactat/.test(t) && !preg) || (/^(?:child|infant|neonat)/.test(t) && !kid))) a.s = 0;
+      if (/\b(?:drop(?:s|ped|ping)?|fell|fallen|falling)\b/i.test(now || "") && /still high|rising/.test(t) && !/falling/.test(t)) a.s -= 2;
       // A "must not" line that names something in the question decides the answer: it goes before general lines.
       if (a.s > 0.3 && !END_LINE.test(a.t) && /^(?:absolute )?contraindic|^(?:do not|never|avoid|stop|limit)\b/i.test(a.t)) a.s += 1; });
     return all.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
@@ -2146,7 +2147,7 @@
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|safe|together|along with|combine)\b\s*\??/i.test(q);
-        var lines = [], bad = [], seen = [], IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
+        var lines = [], bad = [], dosed = [], seen = [], IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
@@ -2158,15 +2159,20 @@
           var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t)) return;
           if (t.length > 300) t = t.slice(0, 300).replace(/[^.]*$/, "") || t.slice(0, 300);
           if (AVOID.test(t) && !/\b(?:reduc\w*|adjust\w*|every \d+)\b/i.test(t) && bad.indexOf(n.g) < 0) bad.push(n.g);
+          dosed.push(n.g);
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
-        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad } : null;
+        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed } : null;
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
   /* Below a safety block, no line may recommend the drug it warns about or call the plan safe. */
-  function dropFlagged(text, bad) {
+  function dropFlagged(text, bad, dosed) {
+    // Its usual dose does not stand under "half dose in this kidney function", and nobody is told there are no red flags.
+    var D = (dosed || []).length && new RegExp("\\b(?:" + dosed.map(function (g) { return String(g).split(/[^a-z]/i).filter(function (w) { return !/^(?:sodium|potassium|)$/i.test(w); })[0]; }).join("|") + ")", "i");
+    text = String(text).split("\n").filter(function (ln) { return !(D && D.test(ln) && DOSE_IN_TEXT.test(ln)) && !/\bno (?:major |significant |specific )?(?:red flags?|interactions?|concerns?)\b/i.test(ln); }).join("\n");
     if (!bad.length) return text;
+    var own = text.indexOf(GENERAL_HEAD); if (own > 0) text = text.slice(0, own).trim();   // "lithium level not required" was in it
     var name = new RegExp("\\b(?:" + bad.map(function (g) { return String(g).split(/[^a-z]/i)[0]; }).join("|") + ")", "i");
     var no = /\b(?:avoid\w*|stop\w*|contraindicat\w*|not|never|risk\w*|toxic\w*|instead|worsen\w*|rais\w*|increas\w*|unsafe|interact\w*|monitor\w*|hold|withh\w*)\b/i, ok = /\b(?:safe|appropriate|adequate|acceptable|suitable|reasonable|no (?:significant )?interactions?)\b/i, fine = /\b(?:is|are) (?:generally |considered |relatively )?(?:safe|appropriate|adequate|acceptable|suitable|reasonable)\b/i;
     return String(text).split("\n").filter(function (ln) { return !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
@@ -2460,11 +2466,14 @@
         if (!top.length) return "";
         // What else the protocol says about the words in THIS question, never about the ones before it.
         if (first.length) nowLines(d, pkg).forEach(function (t) { if (top.indexOf(t) < 0 && top.length < 4 && !(LYSE_Q.test(q) && /^absolute contra/i.test(t))) top.push(t); });
-        return "**" + TOP_HEAD + ": " + p.title + "**\n" + top.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
+        return "**" + TOP_HEAD + ": " + p.title + "**\n" + (NEW_ILL.test(q) && !h.length && !first.length ? shortPlan(d) : "") + top.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
       });
     }).catch(function () { return ""; });
   }
   var PLACE_Q = /\b(?:where (?:to|do i|should i|shd i) (?:admit|treat)|(?:needs?|does (?:he|she|it) need|shift to|admit (?:to|in)) (?:the )?(?:icu|hdu|ward)|icu or|ward or|send (?:him|her|them|pt|patient)?\s?home|discharge (?:him|her|the patient|pt)|(?:can|should|shd) (?:i|we|he|she) (?:be )?(?:admit|discharge|refer))/i;
+  /* The protocol's own one-paragraph plan leads the first answer. Single lines alone were side details: "new TB, regimen?" got the isoniazid-resistant
+   * regimen, iron deficiency "recurrent IDA: long-term iron" (common questions, 2026-12-19). */
+  function shortPlan(d) { return d && d.summary ? "**In short:** " + String(d.summary).trim() + "\n\n" : ""; }
   function nowLines(d, pkg, sure) {
     var now = String(pkg && pkg.question || ""), past = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" "), kid = isChildQ(now) || isChildQ(past);
     // A dengue patient in shock was shown "stop or reduce IV fluids" and the discharge line (Mac replay 2026-12-19): only lines about acting now.
@@ -2476,7 +2485,7 @@
     var first = !past && (ILL_NOW.test(now) || NEW_ILL.test(now)) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
     // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
     first = first.slice(0, 4).sort(function (a, b) { return a.i - b.i; });
-    return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate"); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
+    return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate" || /\btoxicity: stop\b/i.test(a.t)); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
   }
   /* The answer had nothing the Knowledge Base supports, or every line was a dose it contradicts ("IV lorazepam 4 mg/kg, max 60 mg" for a child, Mac
    * replay 2026-12-19): a doctor with a patient in front of them gets the protocol's own matching lines, word for word, not an error. */
@@ -2487,7 +2496,8 @@
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
         var L1 = nowLines(d, pkg, sure);
-        return L1.length ? "**" + TOP_HEAD + ": " + p.title + "**\n" + L1.map(function (t) { return "- " + t; }).join("\n") : "";
+        var plan = !sure && !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
+        return L1.length || plan ? "**" + TOP_HEAD + ": " + p.title + "**\n" + plan + L1.map(function (t) { return "- " + t; }).join("\n") : "";
       });
     }).catch(function () { return ""; });
   }
@@ -2509,9 +2519,9 @@
     return drugSafety(pkg, opts).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
       if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad)); }).then(function (r) {
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) r.text = s.text + "\n\n" + dropFlagged(r.text, s.bad);
+        if (r && r.text) r.text = s.text + "\n\n" + dropFlagged(r.text, s.bad, s.dosed);
         return r;
       });
     });
@@ -2535,8 +2545,8 @@
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
-        // What MaiK remembers goes: it said "continue 10 L non-rebreather" under a target of 88 to 92% (Mac replay 2026-12-19).
-        if (say && !act2) { var g = r.text.indexOf(GENERAL_HEAD); r.text = say + "\n\n" + (g < 0 ? r.text : g ? r.text.slice(0, g).trim() : "Reference: StewardMD Knowledge Base."); return r; }
+        // It stands alone: the model wrote "continue 10 L non-rebreather" under a target of 88 to 92%, and "second bolus" under "transfuse" (Mac replay 2026-12-19).
+        if (say && !act2) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0 && !isDrugName(ln); }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept !== GENERAL_HEAD ? "\n\n" + kept : ""); return r; }
         if (!doseOpen(r.text)) return r;
         return doseFinder().then(function (find) {

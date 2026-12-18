@@ -177,6 +177,16 @@ test("antibiotic or steroid, yes or no: the protocol's own no comes first", asyn
   assert.match(await top("acute pancreatitis lipase 1500, shd i start antibiotics"), /\n- No prophylactic antibiotics/);
   assert.doesNotMatch(await top("which antibiotic for cholera diarrhoea"), /^[^\n]*\n- No antibiotic/);
 });
+test("the protocol's own short plan leads a first answer; a strong act-now line stands alone", async () => {
+  const say = (q, h = [], sure) => L.protocolSays({ question: q, asked: q, history: h.map((x) => ({ q: x, a: "" })) }, sure);
+  assert.match(await say("new sputum positive tb 55kg drug regimen months"), /\*\*In short:\*\*[^\n]*2HRZE\/4HRE/);
+  assert.match(await say("30f acute severe asthma in er, can't complete sentences, spo2 90. what to give"), /prednisolone 40 to 50 mg/);
+  const d = await say("After 2 fluid boluses, BP is still 88/64 and repeat Hct dropped from 51% to 38%. immediate next step?", ["24M 5th day of fever, NS1 positive. BP 96/74, cold extremities, Hct 51%"], 2.5);
+  assert.match(d, /\n- Shock persists with haematocrit falling/); assert.doesNotMatch(d, /still high|In short/);
+  assert.match(await say("4 hours into MgSO4 maintenance her respiratory rate drops to 10/min and patellar reflexes are absent. immediate steps?", ["28F G2P1 at 34 weeks, BP 170/114, severe headache, urine protein 3+, pre-eclampsia. magnesium dose"], 2.5), /Toxicity: stop magnesium[^\n]*calcium gluconate/);
+  assert.equal(L.chatProtocol({ question: "22f fever 8 days, step ladder, coated tongue, loose stools. antibiotic to start?", history: [] }, P)?.id === "acute-infectious-diarrhoea-adult", false);
+  assert.equal(L.dropFlagged("- Start meropenem 1 g IV every 8 h\n- Valproate: no red flags noted\n- Repeat cultures", [], ["meropenem"]), "- Repeat cultures");
+});
 test("kidney and Child-Pugh do not make an adult a child", () => {
   for (const q of ["pain relief that won't hurt his kidneys", "meropenem in chronic kidney disease", "HCC, Child-Pugh A cirrhosis", "woman of child-bearing age"]) assert.equal(L.isChildQ(q), false, q);
   for (const q of ["dose for a child", "kid with fever", "children with asthma", "3yr old boy", "childhood asthma"]) assert.equal(L.isChildQ(q), true, q);
