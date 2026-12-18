@@ -316,6 +316,9 @@
     var r = st.run; if (!r || st.view !== "run") return;
     var t = now(), dt = Math.min(0.1, Math.max(0, (t - r.last) / 1000)); r.last = t;
     keyInput(r);
+    // The scope is eased in, not switched on: a push or pull starts slowly and reaches full speed in about 0.6 s.
+    var pw = r.input.push; r.pv = pw ? Math.min(1, Math.max(0.3, r.pvS === pw ? r.pv : 0) + dt * 1.2) : 0; r.pvS = pw;
+    r.input.push = pw * r.pv;
     if (!st.sheet) M.step(r.s, r.input, dt);
     paintView(r.s, t, { marks: r.s.marks.map(function (m) { return m.id; }) });
     hud(r, t);

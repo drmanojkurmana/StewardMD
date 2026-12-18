@@ -133,10 +133,17 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   (og-297..332) and retroflexion (og-333..372, segment `retro`) are cut from HyperKvasir labelled VIDEOS
   (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl55; only og-301..311 are a zoom of one pylorus still). In
   retroflexion the twist picks the frame (`retroIdx`), so the wall turns round the shaft. The bulb clip (`89893d3f`,
-  14.0-20.4 s) is only labelled "pylorus": that it shows the bulb needs the owner's eye. The videos are on the SSD at
+  14.0-20.4 s) is only labelled "pylorus"; the owner confirmed on 2026-12-18 that it shows the bulb, and that the
+  throat opening is right. The videos are on the SSD at
   `stewardmd/hyperkvasir-videos/labeled-videos`. Every OGD segment now has real frames; only the throat is AI-made.
   Simulator testing: the app runs its downloaded OTA, not the installed files; turn `native-ota.js` off in the test copy
   and raise CFBundleVersion, or you are looking at the published version.
+  Living wall (edl57, `endolab-live.js`, WebGL, flag `smd_endolab_live` = "0" off): the OGD frames are drawn as a wall
+  that moves instead of photos that cross-fade. `scripts/endolab-flow.py` measures the motion between neighbours and
+  drops frames where the endoscopist went backwards (`og-flow.json`; **run it again after any change to the frames**).
+  Steering swings the lumen, air opens and suction shuts it, the wall breathes, pulses and squeezes. Frames are preloaded
+  by depth, not list order (clips are not in list order), and the last picture is held while one loads: otherwise the
+  drawn 3D wall flashed for a moment at 18 cm. The colon and the lesion clips still use the older 2D path.
   A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
   with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real

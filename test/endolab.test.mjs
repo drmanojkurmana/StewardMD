@@ -480,6 +480,31 @@ test('throat: the oesophageal opening is marked in every frame, widens into the 
   assert.match(M.coach(st), /opening is ahead/);
 });
 
+test('living wall: forward path, motion fields, air, steering and quiet motion settings', () => {
+  const w = {}; vm.runInNewContext(read('endolab-live.js'), { window: w, Math, JSON, Float32Array, Uint8Array, Object });
+  const L = w.ENDOLAB_LIVE, og = JSON.parse(read('assets/endolab/og.json')), fl = JSON.parse(read('assets/endolab/og-flow.json'));
+  assert.equal(fl.f.length, og.frames.length, 'one entry a frame: run scripts/endolab-flow.py after any change to the frames');
+  assert.ok(fl.f.every(s => s === null || Buffer.from(s, 'base64').length === fl.n * fl.n * 2));
+  for (const [k, [a, z]] of Object.entries(og.segments)) {
+    assert.ok(!fl.skip.includes(a) && !fl.skip.includes(z), k + ' keeps its first and last frame');
+    const kept = og.frames.slice(a, z + 1).filter((f, i) => f.clear !== false && !fl.skip.includes(a + i));
+    assert.ok(kept.length >= 4, k + ' still has a run of frames');
+  }
+  assert.ok(Math.abs(L.shutOf(0.55)) < 1e-9 && L.shutOf(0.1) > 1 && L.shutOf(1) < 0, 'suction shuts the lumen, air opens it');
+  assert.ok(L.shutOf(0) < 2.2, 'the wall never folds back on itself');
+  const o = { cA: [0.5, 0.5], cB: [0.5, 0.5], f: 0, S: 2.35, tq: 0, L: [0.6, 0] }, q = L.place(o);
+  assert.ok(q.x + q.ex > 0.55, 'steering swings the lumen across the view');
+  for (const c of [[0.1, 0.9], [0.9, 0.2], [0.5, 0.5]]) {   // an unmatched pair: the picture reaches the edge of the view, never past it
+    const g = { b: 1, cA: c, cB: [1 - c[0], 1 - c[1]], f: 0.5, S: 2.35, tq: 0.8, L: [0.3, -0.4] }, e = L.place(g), u = L.own(g, c, e), k = Math.cos(0.8), s = Math.sin(0.8);
+    const mx = u[0] + (-e.x * k - e.y * s) / 2.35, my = u[1] + (e.x * s - e.y * k) / 2.35;
+    assert.ok(Math.hypot(mx - 0.5, my - 0.5) <= 0.5 - 1 / 2.35 + 1e-6, 'covered');
+  }
+  const far = L.place(Object.assign({}, o, { L: [3, 0] })); assert.ok(far.x + far.ex < 1, 'and stops at the edge of the picture');
+  for (let t = 0; t < 40; t += 0.1) for (const g of ['oesophagus', 'body', 'antrum', 'd2']) { const l = L.life('ogd', g, 30, t); assert.ok(Math.abs(l.by) < 0.05 && l.pul < 0.06 && l.ringA < 0.1); }
+  assert.ok(/prefers-reduced-motion/.test(read('endolab-live.js')) && /smd_endolab_live"\) !== "0"/.test(read('endolab-live.js')), 'reduced motion and kill switch');
+  assert.ok(/endolab-live\.js", "endolab-video\.js/.test(read('endolab-loader.js')), 'loaded before the frame player');
+});
+
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
   assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
