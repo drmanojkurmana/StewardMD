@@ -235,6 +235,20 @@ try {
   ok(await until(`return document.querySelectorAll('.tcl-grid [data-act=tclem]').length === 5;`, 10000), "back from the card returns to Clinic");
   await ev(`document.querySelector('[data-act=tclref][data-t=gdm]').click(); return 1;`);
   ok(await until(`return document.querySelectorAll('.tcl-table tr').length >= 5;`), "a quick reference opens as a table");
+  // Drug finder on the app's drug database, and the patient board kept on this phone only.
+  await ev(`TOKOS.back(); return 1;`);
+  ok(await until(`return !!document.querySelector('[data-act=tcldrugs]') && !!document.querySelector('[data-act=tclboard]');`, 10000), "Clinic lists the drug finder and the patient board");
+  await ev(`document.querySelector('[data-act=tcldrugs]').click(); return 1;`);
+  ok(await until(`return !!document.getElementById('tclDq') && document.querySelectorAll('.tcl-chips .tcl-chip').length >= 20;`), "the drug finder opens with a search box and common pregnancy drugs");
+  await ev(`TOKOS.back(); return 1;`);
+  await until(`return !!document.querySelector('[data-act=tclboard]');`, 10000);
+  await ev(`try{localStorage.removeItem('smd_tokos_board');}catch(e){} document.querySelector('[data-act=tclboard]').click(); return 1;`);
+  ok(await until(`return !!document.getElementById('tclBform');`), "the patient board opens with its form");
+  await ev(`function f(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)} var n=new Date(); document.getElementById('tclBl').value='Bed 4'; document.getElementById('tclBd').value=f(new Date(n.getFullYear(),n.getMonth(),n.getDate()-252)); document.getElementById('tclBform').dispatchEvent(new Event('submit',{cancelable:true})); return 1;`);
+  ok(await until(`var t=document.getElementById('smdTokos').textContent; return /Bed 4/.test(t) && /36 weeks/.test(t) && JSON.parse(localStorage.getItem('smd_tokos_board')).items.length === 1;`), "a board entry shows its gestational age and stays on this phone");
+  ok(await ev(`return document.documentElement.scrollWidth <= 390;`) === true, "the board has no sideways scroll at 390 px");
+  await ev(`document.querySelector('[data-act=tclbclear]').click(); return 1;`);
+  ok(await until(`return JSON.parse(localStorage.getItem('smd_tokos_board')).items.length === 0;`), "Clear empties the board");
   await ev(`TOKOS.back(); TOKOS.close(); document.body.innerHTML='<div id="smdTokos"></div>'; TOKOS.open(); return 1;`);
   ok(await until(`return document.querySelectorAll('.tcl-grid [data-act=tclem]').length === 5;`, 10000), "Clinic is remembered as the last tab");
   await ev(`TOKOS.close(); localStorage.setItem("smd_tokos_clinic","0"); document.body.innerHTML='<div id="smdTokos"></div>'; TOKOS.open(); return 1;`);

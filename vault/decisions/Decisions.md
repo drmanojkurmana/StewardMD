@@ -13287,3 +13287,11 @@ and OTA). Added the antenatal schedule with the visit due now, an every-visit ch
 maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
 still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
 patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.
+
+## 2026-12-18 - Tokós Clinic reuses the app's drug database, calculators, kits and pathways
+Owner asked for everything left in Tokós in one run, reusing the drug database, specialty kits and other backends the
+app already has instead of new data. Tokós now links to them and adds a pregnancy and breastfeeding drug finder on the
+existing drug database, more quick references (each value read in its current guideline), a by-problem list and a
+patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
+Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
+Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.

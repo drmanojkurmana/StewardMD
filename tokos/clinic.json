@@ -105,6 +105,76 @@
    "label": "CDC. US Medical Eligibility Criteria for Contraceptive Use, 2024 (MMWR Recomm Rep 2024;73(4))",
    "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1.htm",
    "short": "US MEC 2024"
+  },
+  "cdc-sti-2021-pid": {
+   "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Pelvic inflammatory disease",
+   "url": "https://www.cdc.gov/std/treatment-guidelines/pid.htm",
+   "short": "CDC STI 2021"
+  },
+  "cdc-sti-2021-bv": {
+   "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Bacterial vaginosis",
+   "url": "https://www.cdc.gov/std/treatment-guidelines/bv.htm",
+   "short": "CDC STI 2021"
+  },
+  "cdc-sti-2021-vvc": {
+   "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Vulvovaginal candidiasis",
+   "url": "https://www.cdc.gov/std/treatment-guidelines/candidiasis.htm",
+   "short": "CDC STI 2021"
+  },
+  "cdc-sti-2021-chart": {
+   "label": "CDC. Summary of STI Treatment Guidelines, 2021 (wall chart)",
+   "url": "https://www.cdc.gov/std/treatment-guidelines/wall-chart.pdf",
+   "short": "CDC STI 2021"
+  },
+  "acog-co797": {
+   "label": "ACOG Committee Opinion No. 797 (2020): Prevention of group B streptococcal early-onset disease in newborns",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31977795/",
+   "short": "ACOG 2020"
+  },
+  "cdc-gbs": {
+   "label": "CDC. Prevent Group B Strep: intrapartum antibiotic regimens",
+   "url": "https://www2.cdc.gov/vaccines/m/gbs3/antibiotics.html",
+   "short": "CDC GBS"
+  },
+  "idsa-asb-2019": {
+   "label": "Nicolle LE et al. Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by IDSA. Clin Infect Dis 2019",
+   "url": "https://doi.org/10.1093/cid/ciy1121",
+   "short": "IDSA 2019"
+  },
+  "ggc-vte-2023": {
+   "label": "NHS Greater Glasgow and Clyde. Thromboprophylaxis during pregnancy and the puerperium (580), based on RCOG Green-top Guideline No. 37a",
+   "url": "https://www.rightdecisions.scot.nhs.uk/maternity-gynaecology-guidelines/maternity/antenatal-general/thromboprophylaxis-during-pregnancy-and-the-puerperium-580/",
+   "short": "RCOG 37a via NHS GGC"
+  },
+  "delphi-fgr-2016": {
+   "label": "Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016",
+   "url": "https://doi.org/10.1002/uog.15884",
+   "short": "Gordijn 2016"
+  },
+  "isuog-fgr-2020": {
+   "label": "ISUOG Practice Guidelines (2020): diagnosis and management of small-for-gestational-age fetus and fetal growth restriction",
+   "url": "https://doi.org/10.1002/uog.22134",
+   "short": "ISUOG 2020"
+  },
+  "figo-cervix-2021": {
+   "label": "FIGO Cancer Report 2021: Cancer of the cervix uteri (FIGO 2018 staging). Int J Gynaecol Obstet 2021",
+   "url": "https://doi.org/10.1002/ijgo.13865",
+   "short": "FIGO 2018"
+  },
+  "who-pnc-2022": {
+   "label": "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022)",
+   "url": "https://www.who.int/publications/i/item/9789240045989",
+   "short": "WHO 2022"
+  },
+  "ata-2017": {
+   "label": "Alexander EK et al. 2017 Guidelines of the American Thyroid Association for the diagnosis and management of thyroid disease during pregnancy and the postpartum. Thyroid 2017",
+   "url": "https://doi.org/10.1089/thy.2016.0457",
+   "short": "ATA 2017"
+  },
+  "nams-2022": {
+   "label": "The 2022 hormone therapy position statement of The North American Menopause Society. Menopause 2022",
+   "url": "https://doi.org/10.1097/GME.0000000000002028",
+   "short": "NAMS 2022"
   }
  },
  "emergencies": [
@@ -771,6 +841,448 @@
     "mohfw-td",
     "fogsi-anc-2023"
    ]
+  },
+  {
+   "id": "pid",
+   "group": "Gynaecology",
+   "title": "Pelvic inflammatory disease (CDC 2021)",
+   "rows": [
+    [
+     "Treat when",
+     "Pelvic or lower abdominal pain with no other cause found, and cervical motion, uterine or adnexal tenderness on examination"
+    ],
+    [
+     "Outpatient",
+     "Ceftriaxone 500 mg IM once, plus doxycycline 100 mg orally twice daily for 14 days, plus metronidazole 500 mg orally twice daily for 14 days"
+    ],
+    [
+     "Inpatient",
+     "Ceftriaxone 1 g IV every 24 hours, plus doxycycline 100 mg orally or IV every 12 hours, plus metronidazole 500 mg orally or IV every 12 hours"
+    ],
+    [
+     "Switch to oral",
+     "Usually within 24 to 48 hours of clinical improvement; doxycycline and metronidazole complete 14 days in all"
+    ],
+    [
+     "Admit when",
+     "A surgical emergency such as appendicitis cannot be excluded, tubo-ovarian abscess, pregnancy, severe illness, vomiting or temperature over 38.5 °C, cannot take oral treatment, or no response to oral treatment"
+    ],
+    [
+     "Tubo-ovarian abscess",
+     "Observe in hospital for more than 24 hours"
+    ],
+    [
+     "Over 150 kg with gonorrhoea",
+     "Ceftriaxone 1 g"
+    ]
+   ],
+   "refs": [
+    "cdc-sti-2021-pid"
+   ]
+  },
+  {
+   "id": "vaginitis",
+   "group": "Gynaecology",
+   "title": "Vaginal discharge: BV, candida and trichomonas (CDC 2021)",
+   "rows": [
+    [
+     "Bacterial vaginosis",
+     "Metronidazole 500 mg orally twice daily for 7 days, or metronidazole gel 0.75% 5 g vaginally once daily for 5 days, or clindamycin cream 2% 5 g vaginally at bedtime for 7 days"
+    ],
+    [
+     "BV in pregnancy",
+     "Treat if symptomatic, with any recommended regimen; oral clindamycin and clindamycin ovules can also be used. Avoid tinidazole and secnidazole. Do not screen and treat BV without symptoms to prevent preterm birth"
+    ],
+    [
+     "Trichomonas (women)",
+     "Metronidazole 500 mg orally twice daily for 7 days"
+    ],
+    [
+     "Candida, uncomplicated",
+     "Fluconazole 150 mg orally once, or a vaginal azole such as clotrimazole 1% cream 5 g daily for 7 to 14 days"
+    ],
+    [
+     "Candida in pregnancy",
+     "Vaginal azole for 7 days only. Do not use oral fluconazole"
+    ],
+    [
+     "Recurrent candida",
+     "Vaginal azole for 7 to 14 days, or fluconazole on days 1, 4 and 7; then fluconazole 100, 150 or 200 mg weekly for 6 months"
+    ]
+   ],
+   "refs": [
+    "cdc-sti-2021-bv",
+    "cdc-sti-2021-vvc",
+    "cdc-sti-2021-chart"
+   ]
+  },
+  {
+   "id": "sti",
+   "group": "Gynaecology",
+   "title": "Chlamydia, gonorrhoea and syphilis (CDC 2021)",
+   "rows": [
+    [
+     "Chlamydia",
+     "Doxycycline 100 mg orally twice daily for 7 days"
+    ],
+    [
+     "Chlamydia in pregnancy",
+     "Azithromycin 1 g orally once; alternative amoxicillin 500 mg orally three times daily for 7 days"
+    ],
+    [
+     "Gonorrhoea (under 150 kg), pregnancy too",
+     "Ceftriaxone 500 mg IM once"
+    ],
+    [
+     "Early syphilis (primary, secondary, early latent), pregnancy too",
+     "Benzathine penicillin G 2.4 million units IM once"
+    ],
+    [
+     "Late latent syphilis",
+     "Benzathine penicillin G 2.4 million units IM weekly for 3 doses (7.2 million units in all)"
+    ]
+   ],
+   "refs": [
+    "cdc-sti-2021-chart"
+   ]
+  },
+  {
+   "id": "asb",
+   "group": "Pregnancy",
+   "title": "Bacteria in the urine without symptoms (IDSA 2019)",
+   "rows": [
+    [
+     "Screen",
+     "Urine culture at one of the first antenatal visits"
+    ],
+    [
+     "Counts as bacteriuria",
+     "At least 10^5 CFU/mL in a voided urine sample, with no urinary symptoms"
+    ],
+    [
+     "Treat",
+     "Yes, in pregnancy (strong recommendation)"
+    ],
+    [
+     "How long",
+     "4 to 7 days of antibiotics rather than a shorter course; use the shortest effective course"
+    ]
+   ],
+   "refs": [
+    "idsa-asb-2019"
+   ]
+  },
+  {
+   "id": "gbs",
+   "group": "Labour and birth",
+   "title": "Group B strep prophylaxis in labour (ACOG 2020)",
+   "rows": [
+    [
+     "Screen",
+     "Vaginal-rectal culture at 36+0 to 37+6 weeks, whatever the planned mode of birth"
+    ],
+    [
+     "Give antibiotics in labour if",
+     "GBS-positive culture this pregnancy, GBS in the urine at any time this pregnancy, or a previous baby with invasive GBS disease"
+    ],
+    [
+     "Also if GBS status unknown and",
+     "Birth before 37+0 weeks, membranes ruptured 18 hours or more, or temperature 38.0 °C or more in labour; or GBS in a previous pregnancy at term"
+    ],
+    [
+     "Not needed",
+     "Caesarean before labour with intact membranes; negative culture at 36+0 weeks or later with no risk factors"
+    ],
+    [
+     "Penicillin G (first choice)",
+     "5 million units IV, then 2.5 to 3.0 million units IV every 4 hours until birth"
+    ],
+    [
+     "Ampicillin",
+     "2 g IV, then 1 g IV every 4 hours until birth"
+    ],
+    [
+     "Penicillin allergy, low risk",
+     "Cefazolin 2 g IV, then 1 g IV every 8 hours until birth"
+    ],
+    [
+     "High-risk allergy, isolate clindamycin-sensitive",
+     "Clindamycin 900 mg IV every 8 hours until birth"
+    ],
+    [
+     "High-risk allergy, resistant or unknown",
+     "Vancomycin 20 mg/kg IV every 8 hours, at most 2 g a dose"
+    ]
+   ],
+   "refs": [
+    "acog-co797",
+    "cdc-gbs"
+   ]
+  },
+  {
+   "id": "vte",
+   "group": "Pregnancy",
+   "title": "Clot risk in pregnancy and after birth (RCOG)",
+   "rows": [
+    [
+     "Previous VTE (not a single event after major surgery)",
+     "4"
+    ],
+    [
+     "Previous VTE after major surgery",
+     "3"
+    ],
+    [
+     "Known high-risk thrombophilia",
+     "3"
+    ],
+    [
+     "Medical comorbidity such as cancer or heart failure",
+     "3"
+    ],
+    [
+     "Age over 35, parity 3 or more, smoker, gross varicose veins",
+     "1 each"
+    ],
+    [
+     "Family history of unprovoked or oestrogen-related VTE in a first-degree relative",
+     "1"
+    ],
+    [
+     "Known low-risk thrombophilia (no VTE)",
+     "1"
+    ],
+    [
+     "Obesity",
+     "Scores 1 or 2 points by BMI band; check the band in the full RCOG table before scoring"
+    ],
+    [
+     "Pre-eclampsia, IVF (antenatal only), multiple pregnancy",
+     "1 each"
+    ],
+    [
+     "Caesarean in labour",
+     "2"
+    ],
+    [
+     "Elective caesarean, mid-cavity or rotational instrumental birth, labour over 24 hours, PPH over 1 litre or transfusion, preterm birth, stillbirth",
+     "1 each"
+    ],
+    [
+     "Surgery in pregnancy or the puerperium (not immediate perineal repair), hyperemesis",
+     "3 each"
+    ],
+    [
+     "OHSS (first trimester only)",
+     "4"
+    ],
+    [
+     "Current systemic infection",
+     "1"
+    ],
+    [
+     "Antenatal score 4 or more",
+     "Consider prophylaxis from the first trimester"
+    ],
+    [
+     "Antenatal score 3",
+     "Consider prophylaxis from 28 weeks"
+    ],
+    [
+     "Postnatal score 2 or more",
+     "Consider prophylaxis for at least 10 days"
+    ],
+    [
+     "Admitted antenatally, or 3 days or more or readmitted after birth",
+     "Consider prophylaxis"
+    ],
+    [
+     "Enoxaparin by booking weight",
+     "Under 50 kg: 20 mg daily; 50 to 90 kg: 40 mg daily; 91 to 130 kg: 60 mg daily; 131 to 170 kg: 80 mg daily; over 170 kg: 0.6 mg/kg daily"
+    ]
+   ],
+   "refs": [
+    "ggc-vte-2023"
+   ]
+  },
+  {
+   "id": "fgr",
+   "group": "Pregnancy",
+   "title": "Fetal growth restriction (Delphi consensus, ISUOG)",
+   "rows": [
+    [
+     "Early FGR (before 32 weeks)",
+     "AC or EFW below the 3rd centile, or absent end-diastolic flow in the umbilical artery"
+    ],
+    [
+     "Or early, combined",
+     "AC or EFW below the 10th centile with uterine artery PI above the 95th centile and/or umbilical artery PI above the 95th centile"
+    ],
+    [
+     "Late FGR (32 weeks or later)",
+     "AC or EFW below the 3rd centile"
+    ],
+    [
+     "Or late, 2 of these 3",
+     "AC or EFW below the 10th centile; AC or EFW crossing more than two quartiles; cerebroplacental ratio below the 5th centile or umbilical artery PI above the 95th centile"
+    ],
+    [
+     "Applies to",
+     "Fetuses without congenital anomalies"
+    ]
+   ],
+   "refs": [
+    "delphi-fgr-2016",
+    "isuog-fgr-2020"
+   ]
+  },
+  {
+   "id": "figo-cervix",
+   "group": "Gynaecology",
+   "title": "Cervical cancer staging (FIGO 2018)",
+   "rows": [
+    [
+     "IA1",
+     "Microscopic only; stromal invasion 3 mm deep or less"
+    ],
+    [
+     "IA2",
+     "Microscopic only; stromal invasion over 3 mm and up to 5 mm"
+    ],
+    [
+     "IB1",
+     "Invasion over 5 mm deep and 2 cm or less in greatest dimension"
+    ],
+    [
+     "IB2",
+     "Over 2 cm and up to 4 cm"
+    ],
+    [
+     "IB3",
+     "Over 4 cm, still confined to the cervix"
+    ],
+    [
+     "IIA1, IIA2",
+     "Upper two-thirds of the vagina, no parametrial spread; 4 cm or less, or over 4 cm"
+    ],
+    [
+     "IIB",
+     "Parametrial spread, not to the pelvic wall"
+    ],
+    [
+     "IIIA",
+     "Lower third of the vagina, not to the pelvic wall"
+    ],
+    [
+     "IIIB",
+     "Pelvic wall, or hydronephrosis or non-functioning kidney"
+    ],
+    [
+     "IIIC1, IIIC2",
+     "Pelvic lymph nodes only; para-aortic lymph nodes (any tumour size)"
+    ],
+    [
+     "IVA",
+     "Biopsy-proven bladder or rectal mucosa, or spread to adjacent pelvic organs"
+    ],
+    [
+     "IVB",
+     "Distant spread"
+    ]
+   ],
+   "refs": [
+    "figo-cervix-2021"
+   ]
+  },
+  {
+   "id": "postnatal",
+   "group": "Labour and birth",
+   "title": "Postnatal care (WHO 2022)",
+   "rows": [
+    [
+     "After a facility birth",
+     "Care in the facility for at least 24 hours"
+    ],
+    [
+     "Postnatal contacts",
+     "At least three more in the first 6 weeks: at 48 to 72 hours, between days 7 and 14, and in week 6; home visits where feasible"
+    ],
+    [
+     "More contacts",
+     "When a risk is found in the mother or the baby"
+    ],
+    [
+     "At each contact",
+     "Screen for postnatal depression and anxiety, counsel on exclusive breastfeeding, and offer contraception"
+    ]
+   ],
+   "refs": [
+    "who-pnc-2022"
+   ]
+  },
+  {
+   "id": "thyroid",
+   "group": "Pregnancy",
+   "title": "Thyroid in pregnancy (ATA 2017)",
+   "rows": [
+    [
+     "TSH range",
+     "Use a pregnancy-specific range from the local laboratory or population"
+    ],
+    [
+     "No local range",
+     "Use an upper limit of 4.0 mU/L"
+    ],
+    [
+     "Treat with levothyroxine",
+     "TPO antibody positive and TSH above 4.0 mU/L"
+    ],
+    [
+     "May consider treating",
+     "TPO antibody positive and TSH above 2.5 mU/L; or TPO antibody negative and TSH 4.0 to 10.0 mU/L"
+    ],
+    [
+     "Already on levothyroxine",
+     "Raise the dose by about 25 to 30% once pregnancy is confirmed; aim for TSH below 2.5 mU/L; check every 4 weeks in the first half and again near 30 weeks"
+    ]
+   ],
+   "refs": [
+    "ata-2017"
+   ]
+  },
+  {
+   "id": "mht",
+   "group": "Gynaecology",
+   "title": "Menopause hormone therapy (NAMS 2022)",
+   "rows": [
+    [
+     "Best use",
+     "The most effective treatment for hot flushes and genitourinary syndrome; also prevents bone loss and fracture"
+    ],
+    [
+     "Under 60 or within 10 years of menopause",
+     "Benefit outweighs risk for bothersome hot flushes and bone protection, if no contraindication"
+    ],
+    [
+     "Over 60 or more than 10 years after menopause",
+     "Benefit-risk less favourable: higher absolute risk of heart disease, stroke, VTE and dementia"
+    ],
+    [
+     "Risk depends on",
+     "Type, dose, duration, route, timing of starting, and whether a progestogen is used"
+    ],
+    [
+     "Vaginal symptoms only",
+     "Low-dose vaginal oestrogen, or vaginal DHEA or oral ospemifene, if over-the-counter treatments fail"
+    ],
+    [
+     "Longer use",
+     "For a documented reason such as persistent hot flushes, with shared decisions and regular review"
+    ]
+   ],
+   "refs": [
+    "nams-2022"
+   ]
   }
  ],
  "calcGroups": [
@@ -1333,6 +1845,11 @@
     {
      "kind": "tool",
      "id": "mgso4"
+    },
+    {
+     "kind": "proto",
+     "id": "pre-eclampsia-eclampsia-india",
+     "title": "Pre-eclampsia and eclampsia protocol (FOGSI)"
     }
    ]
   },
@@ -1347,6 +1864,11 @@
     {
      "kind": "tool",
      "id": "dipsi"
+    },
+    {
+     "kind": "proto",
+     "id": "gestational-diabetes",
+     "title": "GDM protocol (DIPSI pathway)"
     }
    ]
   },
@@ -1365,6 +1887,15 @@
     {
      "kind": "drill",
      "id": "cerclage"
+    },
+    {
+     "kind": "proto",
+     "id": "preterm-labour",
+     "title": "Preterm labour and PPROM protocol"
+    },
+    {
+     "kind": "ref",
+     "id": "gbs"
     }
    ]
   },
@@ -1379,6 +1910,20 @@
     {
      "kind": "tool",
      "id": "efw"
+    },
+    {
+     "kind": "ref",
+     "id": "fgr"
+    },
+    {
+     "kind": "calc",
+     "id": "afi",
+     "title": "Amniotic fluid index"
+    },
+    {
+     "kind": "calc",
+     "id": "bpp",
+     "title": "Biophysical profile"
     }
    ]
   },
@@ -1425,6 +1970,26 @@
     {
      "kind": "tool",
      "id": "apgar"
+    },
+    {
+     "kind": "kit",
+     "id": "obgyn",
+     "tool": "labour-care",
+     "title": "WHO Labour Care Guide"
+    },
+    {
+     "kind": "calc",
+     "id": "partograph",
+     "title": "Partograph"
+    },
+    {
+     "kind": "calc",
+     "id": "ctg",
+     "title": "CTG classification (FIGO 2015)"
+    },
+    {
+     "kind": "ref",
+     "id": "gbs"
     }
    ]
   },
@@ -1439,6 +2004,26 @@
     {
      "kind": "drill",
      "id": "pph"
+    },
+    {
+     "kind": "calc",
+     "id": "shock_index",
+     "title": "Shock index"
+    },
+    {
+     "kind": "proto",
+     "id": "postpartum-haemorrhage-india",
+     "title": "PPH protocol (ICMR)"
+    },
+    {
+     "kind": "drug",
+     "id": "Carboprost",
+     "title": "Carboprost"
+    },
+    {
+     "kind": "drug",
+     "id": "Tranexamic Acid",
+     "title": "Tranexamic acid"
     }
    ]
   },
@@ -1471,6 +2056,21 @@
     {
      "kind": "drill",
      "id": "pul"
+    },
+    {
+     "kind": "path",
+     "id": "ectopic_pregnancy",
+     "title": "Ectopic pregnancy pathway"
+    },
+    {
+     "kind": "path",
+     "id": "miscarriage",
+     "title": "Miscarriage pathway"
+    },
+    {
+     "kind": "proto",
+     "id": "ectopic-pregnancy",
+     "title": "Ectopic pregnancy protocol"
     }
    ]
   },
@@ -1489,6 +2089,21 @@
     {
      "kind": "drill",
      "id": "pcos"
+    },
+    {
+     "kind": "proto",
+     "id": "heavy-menstrual-bleeding",
+     "title": "Heavy menstrual bleeding protocol"
+    },
+    {
+     "kind": "proto",
+     "id": "polycystic-ovary-syndrome",
+     "title": "PCOS protocol"
+    },
+    {
+     "kind": "calc",
+     "id": "ferriman_gallwey",
+     "title": "Ferriman-Gallwey score"
     }
    ]
   },
@@ -1513,6 +2128,21 @@
     {
      "kind": "tool",
      "id": "rmi"
+    },
+    {
+     "kind": "calc",
+     "id": "orads",
+     "title": "O-RADS"
+    },
+    {
+     "kind": "calc",
+     "id": "iota_simple_rules",
+     "title": "IOTA simple rules"
+    },
+    {
+     "kind": "path",
+     "id": "ovarian_torsion",
+     "title": "Ovarian torsion pathway"
     }
    ]
   },
@@ -1531,6 +2161,38 @@
     {
      "kind": "drill",
      "id": "ectopic"
+    },
+    {
+     "kind": "ref",
+     "id": "pid"
+    },
+    {
+     "kind": "ref",
+     "id": "vaginitis"
+    },
+    {
+     "kind": "ref",
+     "id": "sti"
+    },
+    {
+     "kind": "path",
+     "id": "pid",
+     "title": "PID pathway"
+    },
+    {
+     "kind": "path",
+     "id": "tubo_ovarian_abscess",
+     "title": "Tubo-ovarian abscess pathway"
+    },
+    {
+     "kind": "path",
+     "id": "vaginitis",
+     "title": "Vaginitis pathway"
+    },
+    {
+     "kind": "proto",
+     "id": "sexually-transmitted-infections",
+     "title": "STI treatment protocol"
     }
    ]
   },
@@ -1549,6 +2211,11 @@
     {
      "kind": "drill",
      "id": "pcos"
+    },
+    {
+     "kind": "drug",
+     "id": "Letrozole",
+     "title": "Letrozole"
     }
    ]
   },
@@ -1567,6 +2234,11 @@
     {
      "kind": "ref",
      "id": "ec"
+    },
+    {
+     "kind": "proto",
+     "id": "contraception",
+     "title": "Contraception protocol"
     }
    ]
   },
@@ -1577,6 +2249,15 @@
     {
      "kind": "drill",
      "id": "hrt"
+    },
+    {
+     "kind": "ref",
+     "id": "mht"
+    },
+    {
+     "kind": "proto",
+     "id": "menopause",
+     "title": "Menopause and HRT protocol"
     }
    ]
   },
@@ -1597,8 +2278,321 @@
     {
      "kind": "explorer",
      "id": "cervical-screening"
+    },
+    {
+     "kind": "calc",
+     "id": "bethesda_cervical",
+     "title": "Bethesda system"
+    },
+    {
+     "kind": "ref",
+     "id": "figo-cervix"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Anaemia in pregnancy",
+   "links": [
+    {
+     "kind": "proto",
+     "id": "anaemia-in-pregnancy",
+     "title": "Anaemia in pregnancy protocol"
+    },
+    {
+     "kind": "tool",
+     "id": "ganzoni"
+    },
+    {
+     "kind": "ref",
+     "id": "supplements"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Nausea and vomiting",
+   "links": [
+    {
+     "kind": "calc",
+     "id": "puqe_score",
+     "title": "PUQE score"
+    },
+    {
+     "kind": "drug",
+     "id": "Doxylamine",
+     "title": "Doxylamine in pregnancy"
+    },
+    {
+     "kind": "drug",
+     "id": "Ondansetron",
+     "title": "Ondansetron in pregnancy"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Urine infection",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "asb"
+    },
+    {
+     "kind": "drug",
+     "id": "Nitrofurantoin",
+     "title": "Nitrofurantoin in pregnancy"
+    },
+    {
+     "kind": "drug",
+     "id": "Cefalexin",
+     "title": "Cefalexin in pregnancy"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Thyroid in pregnancy",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "thyroid"
+    },
+    {
+     "kind": "proto",
+     "id": "hypothyroidism",
+     "title": "Primary hypothyroidism protocol"
+    }
+   ]
+  },
+  {
+   "group": "Pregnancy",
+   "title": "Clot risk",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "vte"
+    },
+    {
+     "kind": "drug",
+     "id": "Enoxaparin",
+     "title": "Enoxaparin in pregnancy"
+    }
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "title": "After birth",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "postnatal"
+    },
+    {
+     "kind": "calc",
+     "id": "epds",
+     "title": "EPDS for low mood"
+    },
+    {
+     "kind": "ref",
+     "id": "vte"
+    }
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "title": "Newborn",
+   "links": [
+    {
+     "kind": "neo",
+     "id": "",
+     "title": "Neonatal tools"
+    },
+    {
+     "kind": "proto",
+     "id": "neonatal-resuscitation",
+     "title": "Neonatal resuscitation at birth"
+    },
+    {
+     "kind": "proto",
+     "id": "neonatal-sepsis",
+     "title": "Neonatal sepsis"
+    },
+    {
+     "kind": "proto",
+     "id": "neonatal-jaundice-india",
+     "title": "Neonatal jaundice (IAP)"
+    },
+    {
+     "kind": "calc",
+     "id": "ballard",
+     "title": "New Ballard score"
+    }
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "title": "Cervical cancer",
+   "links": [
+    {
+     "kind": "ref",
+     "id": "figo-cervix"
     }
    ]
   }
+ ],
+ "apps": [
+  {
+   "kind": "kit",
+   "id": "obgyn",
+   "tool": "labour-care",
+   "title": "WHO Labour Care Guide",
+   "line": "Labour monitoring with alert thresholds, in the O&G kit"
+  },
+  {
+   "kind": "kit",
+   "id": "obgyn",
+   "title": "O&G specialty kit",
+   "line": "Pregnancy dating, labour care, protocols and investigations"
+  },
+  {
+   "kind": "path",
+   "id": "",
+   "title": "O&G infection and emergency pathways",
+   "line": "PID, ectopic, miscarriage, sepsis, torsion and more, step by step"
+  },
+  {
+   "kind": "proto",
+   "id": "",
+   "title": "Clinical protocols",
+   "line": "Antenatal care, pre-eclampsia, PPH, GDM, anaemia and more"
+  },
+  {
+   "kind": "neo",
+   "id": "",
+   "title": "Neonatal tools",
+   "line": "Newborn doses, fluids, growth, jaundice and resuscitation"
+  },
+  {
+   "kind": "drug",
+   "id": "",
+   "title": "Drug database",
+   "line": "Every drug's full page: doses, brands, cautions"
+  }
+ ],
+ "appCalcs": [
+  {
+   "group": "Pregnancy",
+   "ids": [
+    [
+     "ga_crl",
+     "Gestational age from CRL"
+    ],
+    [
+     "iom_weight_gain",
+     "Pregnancy weight-gain target (IOM)"
+    ],
+    [
+     "puqe_score",
+     "PUQE score for nausea and vomiting"
+    ],
+    [
+     "afi",
+     "Amniotic fluid index"
+    ],
+    [
+     "bpp",
+     "Biophysical profile"
+    ]
+   ]
+  },
+  {
+   "group": "Labour and birth",
+   "ids": [
+    [
+     "partograph",
+     "Partograph (WHO labour curve)"
+    ],
+    [
+     "ctg",
+     "CTG classification (FIGO 2015)"
+    ],
+    [
+     "robson",
+     "Robson ten-group classification"
+    ],
+    [
+     "shock_index",
+     "Shock index"
+    ]
+   ]
+  },
+  {
+   "group": "After birth",
+   "ids": [
+    [
+     "epds",
+     "Edinburgh Postnatal Depression Scale (EPDS)"
+    ],
+    [
+     "ballard",
+     "New Ballard score (newborn gestational age)"
+    ]
+   ]
+  },
+  {
+   "group": "Gynaecology",
+   "ids": [
+    [
+     "orads",
+     "O-RADS ovarian categories"
+    ],
+    [
+     "iota_simple_rules",
+     "IOTA simple rules"
+    ],
+    [
+     "bethesda_cervical",
+     "Bethesda system (cervical cytology)"
+    ],
+    [
+     "ferriman_gallwey",
+     "Ferriman-Gallwey hirsutism score"
+    ]
+   ]
+  }
+ ],
+ "drugChips": [
+  "Labetalol",
+  "Nifedipine",
+  "Methyldopa",
+  "Magnesium Sulphate",
+  "Oxytocin",
+  "Misoprostol",
+  "Carboprost",
+  "Tranexamic Acid",
+  "Metformin",
+  "Ondansetron",
+  "Doxylamine",
+  "Paracetamol",
+  "Ibuprofen",
+  "Cefalexin",
+  "Nitrofurantoin",
+  "Metronidazole",
+  "Azithromycin",
+  "Fluconazole",
+  "Enoxaparin",
+  "Aspirin",
+  "Folic Acid",
+  "Iron Sucrose",
+  "Sertraline",
+  "Dydrogesterone",
+  "Progesterone",
+  "Betamethasone",
+  "Methylergometrine",
+  "Ceftriaxone",
+  "Doxycycline",
+  "Cabergoline",
+  "Letrozole"
  ]
 }
