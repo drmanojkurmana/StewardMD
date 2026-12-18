@@ -13339,3 +13339,12 @@ abortion care, twins, postpartum and infertility cards, a library of the app's o
 protocol cards kept only on the phone, share and print, and a contraction timer. Same rule: every value read in its
 current guideline and cited as Reference; what no guideline confirmed stays out (list in modules/Tokós.md). Kill switch
 `smd_tokos_clinic_x`; recovery branch `recovery/pre-tokos-x`.
+
+## 2026-12-18 Tokós Clinic fifth round: the twelve answers, checked at their sources
+
+Built the answers Manoj gave to the twelve open clinical questions, treating each value in them as a lead and reading the
+primary guideline before it shipped. Where a newer edition existed it won: FOGSI-Gestosis-ICOG HDP 3rd edition 2026 (over
+2019), NICE NG229 updated November 2025, ACOG CPG 10 (2025, replaces PB 106), the RCOG 37a position statement (changed VTE
+points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACOG first with a folded Indian note; FIGO,
+NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
+`ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.

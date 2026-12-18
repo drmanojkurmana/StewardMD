@@ -13,6 +13,9 @@
    Fourth round (smd_tokos_clinic_x = "0" or ?tokosx=0 hides it): twelve emergency cards with a dark emergency mode and one
    event timer, decision trees, a protocol library, favourites, a note per card and your own cards (all on this phone only),
    share and print, and a contraction timer.
+   Fifth round (smd_tokos_clinic_y = "0" or ?tokosy=0 hides it): the cards built from the answers to the twelve open questions
+   (severe BP first hour, CTG in NICE and ACOG views, low-dose oxytocin, lab values, Doppler, BPP, IVF dating, fullPIERS,
+   sFlt-1/PlGF) with their calculators, and a second guideline folded under a card.
    Pure helpers are exported under node (module.exports) and as window.TOKOS_CLINIC in the browser. */
 (function (G) {
   "use strict";
@@ -60,6 +63,7 @@
   }
   // Checks the clinic data. known: {tools: [], drills: [], explorers: [], mec: []} ids the app has (any list may be omitted).
   // Returns a list of problems; an empty list means the data is fit to show.
+  var CALCS = ["fullpiers", "sflt", "ivf", "oxy"];
   function validate(d, known) {
     var p = [];
     known = known || {};
@@ -92,6 +96,15 @@
       refList(w, q.refs, false);
       if (q.tool && !has("tools", q.tool)) p.push(w + ": unknown tool " + q.tool);
       if (q.drill && !has("drills", q.drill)) p.push(w + ": unknown drill " + q.drill);
+      if (q.note) {
+        if (!q.note.title || !Array.isArray(q.note.rows) || !q.note.rows.length) p.push(w + " note: title and rows are required");
+        (q.note.rows || []).forEach(function (r) { if (!Array.isArray(r) || r.length !== 2 || !r[0] || !r[1]) p.push(w + " note: each row is [label, value]"); });
+        refList(w + " note", q.note.refs, false);
+      }
+      if (q.calc) {
+        if (CALCS.indexOf(q.calc.kind) < 0) p.push(w + ": unknown calculator " + q.calc.kind);
+        refList(w + " calculator", q.calc.refs, false);
+      }
     });
     var EMS = (d.emergencies || []).map(function (x) { return x.id; }), QS = (d.quick || []).map(function (x) { return x.id; }),
       TREES = (d.trees || []).map(function (x) { return x.id; });
@@ -131,7 +144,9 @@
       if (!n.title || !n.group || !Array.isArray(n.links) || !n.links.length) p.push(w + ": title, group and links are required");
       (n.links || []).forEach(function (l) { link(w, l); });
       (n.xlinks || []).forEach(function (l) { link(w, l); });
+      (n.ylinks || []).forEach(function (l) { link(w, l); });
     });
+    (d.quick || []).forEach(function (q) { (q.links || []).forEach(function (l) { link("reference " + q.id + " links", l); }); });
     (d.emergencies || []).forEach(function (e) { (e.related || []).forEach(function (l) { link("emergency " + e.id + " related", l); }); });
     // "learn": lesson ids in Learn (tokos/learn/index.json); checked when the lesson list is known.
     ["emergencies", "quick", "trees"].forEach(function (arr) {
@@ -201,7 +216,43 @@
     return p;
   }
 
-  var API = { dayNum: dayNum, dayStr: dayStr, dating: dating, fmtDate: fmtDate, matches: matches, visitAt: visitAt, validate: validate };
+  // fullPIERS (von Dadelszen 2011): chance of an adverse maternal outcome within 48 hours. Creatinine in umol/L, platelets x10^9/L.
+  function fullpiers(i) {
+    var ga = +i.ga, sp = +i.spo2, pl = +i.plt, cr = +i.cr, ast = +i.ast;
+    if ([i.ga, i.spo2, i.plt, i.cr, i.ast].some(function (v) { return v == null || String(v).trim() === ""; })) return null;
+    if (!(ga >= 20 && ga <= 44 && sp >= 50 && sp <= 100 && pl > 0 && pl < 1500 && cr > 0 && cr < 2000 && ast >= 0 && ast < 5000)) return null;
+    var z = 2.68 - 0.0541 * ga + 1.23 * (i.cp ? 1 : 0) - 0.0271 * cr + 0.207 * pl + 0.00004 * pl * pl + 0.0101 * ast - 0.00000305 * ast * ast +
+      0.00025 * cr * pl - 0.0000699 * pl * ast - 0.00256 * pl * sp;
+    return 1 / (1 + Math.exp(-z));
+  }
+  // sFlt-1/PlGF (Roche Elecsys only), cut-offs as NICE gives them.
+  function sflt(i) {
+    if (i.assay !== "elecsys") return { err: "assay" };
+    var w = +i.weeks, dd = +(i.days || 0), r = +i.ratio;
+    if (i.ratio == null || String(i.ratio).trim() === "" || String(i.weeks == null ? "" : i.weeks).trim() === "" ||
+      !(w >= 0 && w <= 44 && dd >= 0 && dd <= 6 && r >= 0 && isFinite(r))) return { err: "input" };
+    var g = w * 7 + dd;
+    if (g < 140) return { err: "early" };
+    var hi = g < 238 ? 85 : 110;
+    return { dx: r <= 33 ? "low" : r >= hi ? "high" : "mid", hi: hi, pr: g >= 168 && g <= 258 ? (r <= 38 ? "out" : "in") : null };
+  }
+  function ymd(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
+  // ACOG CO 700: the due date is 263 days after a day-3 transfer and 261 days after a day-5 transfer.
+  function ivfDue(transfer, day, today) {
+    var t = ymd(transfer), n = ymd(today), add = +day === 3 ? 263 : +day === 5 ? 261 : 0;
+    if (!add || isNaN(t) || isNaN(n)) return { err: "input" };
+    var e = t + add * 864e5, ga = 280 - Math.round((e - n) / 864e5);
+    if (ga < 280 - add) return { err: "future" };
+    if (ga > 300) return { err: "past" };
+    return { edd: new Date(e).toISOString().slice(0, 10), weeks: Math.floor(ga / 7), days: ga % 7 };
+  }
+  // Pump rate for an oxytocin dose: mL/h = mU/min x 60 x bag mL / (bag IU x 1000).
+  function oxyRate(mu, iu, ml) {
+    mu = +mu; iu = +iu; ml = +ml;
+    if (!(mu > 0 && mu <= 100 && iu > 0 && iu <= 100 && ml > 0 && ml <= 2000)) return null;
+    return { mlh: Math.round(mu * 60 * ml / (iu * 1000) * 10) / 10, per: Math.round(iu * 1000 / ml * 100) / 100, high: mu > 20 };
+  }
+  var API = { fullpiers: fullpiers, sflt: sflt, ivfDue: ivfDue, oxyRate: oxyRate, dayNum: dayNum, dayStr: dayStr, dating: dating, fmtDate: fmtDate, matches: matches, visitAt: visitAt, validate: validate };
   if (node) { module.exports = API; return; }
   G.TOKOS_CLINIC = API;
 
@@ -361,6 +412,44 @@
       "केवल समय, मेमोरी में रखा जाता है, कभी सहेजा नहीं जाता। इसे पार्टोग्राफ़ या लेबर केयर गाइड और अपनी यूनिट के प्रोटोकॉल के साथ पढ़ें।"),
     ctxNone: T("No contractions timed yet.", "अभी कोई संकुचन नहीं मापा गया।"),
     drugQ: T("Search the drug database for \u201c{q}\u201d", "दवा डेटाबेस में \u201c{q}\u201d खोजें"),
+    cfT: T("Calculator", "कैलकुलेटर"),
+    cfNone: T("Fill in every box.", "हर बॉक्स भरें।"),
+    cfGa: T("Gestation (weeks)", "गर्भावधि (सप्ताह)"),
+    cfCp: T("Chest pain or breathlessness", "सीने में दर्द या साँस फूलना"),
+    cfSp: T("SpO2 (%)", "SpO2 (%)"),
+    cfPl: T("Platelets (x10^9/L)", "प्लेटलेट (x10^9/L)"),
+    cfCr: T("Creatinine", "क्रिएटिनिन"),
+    cfUnit: T("Creatinine unit", "क्रिएटिनिन की इकाई"),
+    cfAst: T("AST (U/L)", "AST (U/L)"),
+    cfPiers: T("Chance of a serious maternal complication within 48 hours: {p}%. This is not a rule for when to deliver.",
+      "48 घंटे के भीतर माँ में गंभीर जटिलता की संभावना: {p}%। यह प्रसव कब कराना है, इसका नियम नहीं है।"),
+    cfAssay: T("Assay", "जाँच (एसे)"),
+    cfPick: T("Choose", "चुनें"),
+    cfOther: T("Another assay", "कोई और जाँच"),
+    cfAssayNo: T("These cut-offs are for Roche Elecsys only. Read another assay against its own cut-offs.",
+      "ये कट-ऑफ़ केवल Roche Elecsys के लिए हैं। किसी और जाँच को उसके अपने कट-ऑफ़ से पढ़ें।"),
+    cfWeeks: T("Gestation, weeks", "गर्भावधि, सप्ताह"),
+    cfDays: T("and days", "और दिन"),
+    cfRatio: T("sFlt-1/PlGF ratio", "sFlt-1/PlGF अनुपात"),
+    cfEarly: T("No cut-off before 20 weeks.", "20 सप्ताह से पहले कोई कट-ऑफ़ नहीं।"),
+    cfLow: T("33 or less: pre-eclampsia unlikely.", "33 या कम: प्री-एक्लेम्पसिया की संभावना कम।"),
+    cfHigh: T("{h} or more: supports pre-eclampsia.", "{h} या अधिक: प्री-एक्लेम्पसिया का समर्थन करता है।"),
+    cfMid: T("Between 34 and {h}: neither rules in nor out. Go by the clinical picture.",
+      "34 और {h} के बीच: न पुष्टि, न खंडन। क्लिनिकल स्थिति के अनुसार चलें।"),
+    cfPrOut: T("38 or less: pre-eclampsia ruled out for the next week.", "38 या कम: अगले सप्ताह के लिए प्री-एक्लेम्पसिया की संभावना नहीं।"),
+    cfPrIn: T("Over 38: points to pre-eclampsia within 4 weeks.", "38 से अधिक: 4 सप्ताह के भीतर प्री-एक्लेम्पसिया की ओर इशारा।"),
+    cfTransfer: T("Embryo transfer date", "भ्रूण ट्रांसफ़र की तारीख"),
+    cfEmbryo: T("Embryo age at transfer", "ट्रांसफ़र के समय भ्रूण की आयु"),
+    cfDay5: T("Day 5 (blastocyst)", "दिन 5 (ब्लास्टोसिस्ट)"),
+    cfDay3: T("Day 3", "दिन 3"),
+    cfFuture: T("The transfer date is after today.", "ट्रांसफ़र की तारीख आज के बाद की है।"),
+    cfPast: T("That transfer is more than 43 weeks ago.", "वह ट्रांसफ़र 43 सप्ताह से अधिक पहले का है।"),
+    cfDose: T("Dose (mU a minute)", "खुराक (mU प्रति मिनट)"),
+    cfIu: T("Oxytocin in the bag (IU)", "बैग में ऑक्सीटोसिन (IU)"),
+    cfMl: T("Bag volume (mL)", "बैग की मात्रा (mL)"),
+    cfRate: T("Pump at {r} mL an hour ({c} mU in each mL).", "पंप {r} mL प्रति घंटा ({c} mU प्रति mL)।"),
+    cfHighDose: T("Above 20 mU a minute: only with senior review and a written unit protocol.",
+      "20 mU प्रति मिनट से अधिक: केवल वरिष्ठ समीक्षा और लिखित यूनिट प्रोटोकॉल के साथ।"),
     enNote: T("", "क्लिनिकल पाठ अंग्रेज़ी में है, ताकि खुराक दिशानिर्देश के शब्दों से मेल खाए।")
   };
   function L() { return I.lang(); }
@@ -398,7 +487,10 @@
   // The fourth round (smd_tokos_clinic_x "0" hides it): the cards marked x in clinic.json, decision trees, the disease
   // library, emergency mode, favourites, notes, your own protocol cards, share and print, and the timers.
   function xOn() { return wide() && flag("tokosx", "smd_tokos_clinic_x"); }
-  function vis(x) { return !!x && (!x.x || xOn()); }
+  // The fifth round (smd_tokos_clinic_y "0" hides it): the cards marked y in clinic.json, built from the answers to the
+  // twelve open clinical questions, with their calculators (fullPIERS, sFlt-1/PlGF, IVF due date, oxytocin rate).
+  function yOn() { return xOn() && flag("tokosy", "smd_tokos_clinic_y"); }
+  function vis(x) { return !!x && (!x.x || xOn()) && (!x.y || yOn()); }
   function mecModel() { var m = G.TOKOS_MODELS && G.TOKOS_MODELS.mec; return m && m.matrix && m.inputs && m.inputs[0] ? m : null; }
 
   var C = { data: null, loading: null, err: false, q: "" };
@@ -432,7 +524,7 @@
   function em(id) { var r = null; (C.data.emergencies || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
   function qref(id) { var r = null; (C.data.quick || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
   function tree(id) { var r = null; if (xOn()) (C.data.trees || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
-  function navLinks(n) { return n.links.concat(xOn() && n.xlinks ? n.xlinks : []); }
+  function navLinks(n) { return n.links.concat(xOn() && n.xlinks ? n.xlinks : [], yOn() && n.ylinks ? n.ylinks : []); }
   function plain(o) { return o && typeof o === "object" ? (o.en || "") + " " + (o.hi || "") : String(o || ""); }
 
   function frame(sub, body, focusSel) {
@@ -670,8 +762,13 @@
         (q.drill && sim(q.drill) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcldrill" data-t="' + esc(q.drill) + '">' + ico("target") + " " + s("drill") + "</button>" : "") +
         "</div>" : "") +
       (q.check && vis(q.check) ? checkHtml(q.check) : "") +
-      refSection(q.refs.concat(q.check && vis(q.check) ? q.check.refs : [])), focusSel, null, "clinic-ref-" + id, { fav: "ref:" + id });
+      (q.calc && yOn() ? calcHtml(q.calc) : "") +
+      (q.note && yOn() ? guideNoteHtml(q.note) : "") +
+      (q.links && yOn() ? linksHtml(q.links) : "") +
+      refSection(q.refs.concat(q.check && vis(q.check) ? q.check.refs : [], q.calc && yOn() ? q.calc.refs : [], q.note && yOn() ? q.note.refs : [])),
+      focusSel, null, "clinic-ref-" + id, { fav: "ref:" + id });
     if (q.check && vis(q.check)) checkWire(q.check);
+    if (q.calc && yOn()) calcWire(q.calc);
   }
   // A tick-box checker (fourth round): nothing is stored; the result updates as boxes are ticked.
   function checkHtml(c) {
@@ -699,6 +796,72 @@
       out.className = "tcl-chkout" + (r === true ? " yes" : "");
       out.innerHTML = r === null ? s("checkNone") : en(r ? c.yes : c.no);
     });
+  }
+
+
+  /* ---------- fifth round: a second guideline folded under a card, and calculators (nothing is stored) ---------- */
+  function guideNoteHtml(n) {
+    var rows = n.rows.map(function (r) { return '<tr><th scope="row">' + en(r[0]) + "</th><td>" + en(r[1]) + "</td></tr>"; }).join("");
+    return '<details class="tcl-note"><summary>' + en(n.title) + '</summary><table class="tcl-table"><tbody>' + rows + "</tbody></table>" +
+      '<p class="sp-small">' + refChips(n.refs) + "</p></details>";
+  }
+  function num(id, label, attrs) {
+    return '<label class="tcl-calci"><span>' + s(label) + '</span><input type="number" inputmode="decimal" id="' + id + '" ' + (attrs || "") + "></label>";
+  }
+  function calcHtml(c) {
+    var k = c.kind, f;
+    if (k === "fullpiers") f = num("tcfGa", "cfGa", 'min="20" max="44" step="0.1"') +
+      '<label class="tcl-chki"><input type="checkbox" id="tcfCp"> <span>' + s("cfCp") + "</span></label>" +
+      num("tcfSp", "cfSp", 'min="50" max="100"') + num("tcfPl", "cfPl", 'min="1" max="1500"') +
+      '<label class="tcl-calci"><span>' + s("cfCr") + '</span><span class="tcl-calcu"><input type="number" inputmode="decimal" id="tcfCr" min="0" step="any">' +
+      '<select id="tcfCu" aria-label="' + s("cfUnit") + '"><option value="umol">\u00b5mol/L</option><option value="mg">mg/dL</option></select></span></label>' +
+      num("tcfAst", "cfAst", 'min="0" max="5000"');
+    else if (k === "sflt") f = '<label class="tcl-calci"><span>' + s("cfAssay") + '</span><select id="tcfAs"><option value="">' + s("cfPick") +
+      '</option><option value="elecsys">Roche Elecsys</option><option value="other">' + s("cfOther") + "</option></select></label>" +
+      num("tcfW", "cfWeeks", 'min="20" max="42"') + num("tcfD", "cfDays", 'min="0" max="6" value="0"') + num("tcfR", "cfRatio", 'min="0" step="any"');
+    else if (k === "ivf") f = '<label class="tcl-calci"><span>' + s("cfTransfer") + '</span><input type="date" id="tcfT"></label>' +
+      '<label class="tcl-calci"><span>' + s("cfEmbryo") + '</span><select id="tcfE"><option value="5">' + s("cfDay5") + '</option><option value="3">' +
+      s("cfDay3") + "</option></select></label>";
+    else f = num("tcfMu", "cfDose", 'min="0.5" max="40" step="0.5" value="2"') + num("tcfIu", "cfIu", 'min="1" max="100" value="5"') +
+      num("tcfMl", "cfMl", 'min="1" max="2000" value="500"');
+    return '<section class="tcl-check tcl-calc" aria-labelledby="tclCfH"><h2 class="sp-h2" id="tclCfH">' + s("cfT") + '</h2><form id="tclCf">' + f +
+      '</form><p class="tcl-chkout" id="tclCfOut" role="status" aria-live="polite">' + s("cfNone") + '</p><p class="sp-small">' + s("checkNote") +
+      refChips(c.refs) + "</p></section>";
+  }
+  function val(id) { var e = G.document.getElementById(id); return e ? (e.type === "checkbox" ? e.checked : e.value) : ""; }
+  function calcOut(k) {
+    if (k === "fullpiers") {
+      var cr = val("tcfCr"), p = fullpiers({ ga: val("tcfGa"), cp: val("tcfCp"), spo2: val("tcfSp"), plt: val("tcfPl"),
+        cr: String(cr).trim() === "" ? "" : val("tcfCu") === "mg" ? +cr * 88.4 : cr, ast: val("tcfAst") });
+      return p == null ? [s("cfNone"), false] : [s("cfPiers", { p: (Math.round(p * 1000) / 10).toFixed(1) }), false];
+    }
+    if (k === "sflt") {
+      var r = sflt({ assay: val("tcfAs"), weeks: val("tcfW"), days: val("tcfD"), ratio: val("tcfR") });
+      if (r.err) return [s(r.err === "assay" ? (val("tcfAs") ? "cfAssayNo" : "cfNone") : r.err === "early" ? "cfEarly" : "cfNone"), false];
+      return [s(r.dx === "low" ? "cfLow" : r.dx === "high" ? "cfHigh" : "cfMid", { h: r.hi }) +
+        (r.pr ? "<br>" + s(r.pr === "out" ? "cfPrOut" : "cfPrIn") : ""), r.dx === "high" || r.pr === "in"];
+    }
+    if (k === "ivf") {
+      var v = ivfDue(val("tcfT"), val("tcfE"), todayStr());
+      if (v.err) return [s(v.err === "future" ? "cfFuture" : v.err === "past" ? "cfPast" : "cfNone"), false];
+      return [s("edd", { e: fmtDate(v.edd) }) + "<br>" + s("ga", { w: v.weeks, d: v.days }), false];
+    }
+    var o = oxyRate(val("tcfMu"), val("tcfIu"), val("tcfMl"));
+    if (!o) return [s("cfNone"), false];
+    return [s("cfRate", { r: o.mlh, c: o.per }) + (o.high ? "<br>" + s("cfHighDose") : ""), o.high];
+  }
+  function calcWire(c) {
+    var f = G.document.getElementById("tclCf");
+    if (!f) return;
+    function go() {
+      var out = G.document.getElementById("tclCfOut"), r = calcOut(c.kind);
+      if (!out) return;
+      out.className = "tcl-chkout" + (r[1] ? " warn" : "");
+      out.innerHTML = r[0];
+    }
+    f.addEventListener("input", go); f.addEventListener("change", go);
+    f.addEventListener("submit", function (ev) { ev.preventDefault(); go(); });
+    go();
   }
 
   function copyBtn(text) {
@@ -1317,5 +1480,5 @@
   A.tcldrill = function (b) { goFrom(sim(b.getAttribute("data-t"))); };
 
   host.registerHome({ id: "clinic", icon: "steth", title: STR.clinic, line: STR.clinicLine, enabled: enabled, render: render });
-  host._clinicHome = { checkResult: checkResult, load: load, state: C, known: known, board: BOARD, xOn: xOn, trees: { depth: depth }, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
+  host._clinicHome = { calcs: { fullpiers: fullpiers, sflt: sflt, ivf: ivfDue, oxy: oxyRate }, yOn: yOn, checkResult: checkResult, load: load, state: C, known: known, board: BOARD, xOn: xOn, trees: { depth: depth }, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
 })(typeof window !== "undefined" ? window : this);
