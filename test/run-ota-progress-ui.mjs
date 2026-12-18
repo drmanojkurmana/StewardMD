@@ -178,7 +178,9 @@ try {
   for (const [nm, w, h] of sizes) {
     await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true });
     for (const dark of [false, true]) {
-      await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); var o = document.getElementById("smdOtaAsk"); if (o) o.remove(); SMD_OTA.askRestart(true); return 1;`);
+      await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); var o = document.querySelector("#smdOtaAsk .oa-later"); if (o) o.click(); return 1;`);
+      await sleep(350);
+      await ev(`localStorage.removeItem("smd_ota_later_at"); SMD_OTA.askRestart(true); return 1;`);
       await sleep(500);
       const d = await J(`var e = document.getElementById("smdOtaAsk"); if (!e) return JSON.stringify(null); var b = e.querySelector(".oa-box").getBoundingClientRect(); var bs = [].map.call(e.querySelectorAll("button"), function (x) { var r = x.getBoundingClientRect(); return { t: x.textContent, h: Math.round(r.height), w: Math.round(r.width), fs: getComputedStyle(x).fontSize }; });
         return JSON.stringify({ t: e.textContent, w: Math.round(b.width), x: Math.round(b.left), y: Math.round(b.top), bh: Math.round(b.height), bs: bs, bg: getComputedStyle(e.querySelector(".oa-box")).backgroundColor, role: e.querySelector('[role="alertdialog"]') ? 1 : 0 });`);
