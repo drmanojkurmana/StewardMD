@@ -249,7 +249,7 @@
     if (gc && GLM && GLM.enabled()) { try { st.gl = GLM.create(gc); } catch (e) { st.gl = null; } }
     if (!st.gl) { if (gc && gc.parentNode) gc.parentNode.removeChild(gc); return; }
     if (stage) stage.classList.add("edl-3d");
-    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} dropGL(); });
+    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} if ($("edlGL") === gc) dropGL(); });
   }
   function dropGL() {
     if (!st.gl) return;
@@ -337,6 +337,7 @@
       '<button class="ev-row" data-act="drill"><span>Quick classify<small>Forrest, Los Angeles and Paris · ' + DRILL_N + ' questions' +
       (db != null ? ' · Best ' + db + '/' + DRILL_N : '') + '</small></span>›</button>' +
       (photosOn() ? '<button class="ev-row" data-act="atlas"><span>Photo atlas<small>954 clinical images · Compare views and review blind</small></span>›</button>' : "") +
+      (G.ENDOLAB_GL && G.ENDOLAB_GL.enabled() ? '<button class="ev-row" data-act="snare"><span>Cold snare practice<small>3D placement · Three polyp sizes</small></span>›</button>' : "") +
       clinicalCard() +
       '<details class="edl-how" id="evSettings"><summary>Simulation settings · ' + (coached ? 'Coached' : 'Exam') + '</summary>' +
       '<div class="edl-seg" role="radiogroup" aria-label="Mode">' +
@@ -720,6 +721,54 @@
   }
 
   /* ---------- quick classify drill ---------- */
+  var bench;
+  function snareLab(index) {
+    leave();
+    st.view = "snare";
+    var size = [6,8,9][index], q = { size:size, x:[1.5,-1,1][index], y:[-1,1.5,-1][index], width:size+[2,3,4][index], angle:[0,35,-55][index] };
+    var s = R.drillState({ scheme:"paris", kind:"polyp", cls:"Is", clock:6, seed:17+index, sizeMm:size });
+    s.findings[0].sizeMm = size; s.snare = q; s.s = 42.4; s.air = 0.94;
+    bench = { index:index, state:s, tries:0 };
+    function range(key, title, min, max, step) {
+      return '<label>' + title + '<output id="read-' + key + '"></output><input type="range" aria-label="' + title + '" data-axis="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + q[key] + '"></label>';
+    }
+    paint(top("Back to cases","Cold snare","Positioning practice · " + size + " mm sessile polyp") +
+      '<div class="edl-scroll"><div class="edl-col ev-bench"><div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-label="Simulated polyp and snare"></canvas><canvas id="edlCanvas" hidden></canvas></div>' +
+      '<p class="edl-small">Enclose the base with a 1 to 2 mm rim. The near edge can hide behind the wire.</p>' +
+      '<div class="ev-axes">' + range("x","Across",-3,3,0.1) + range("y","Along",-3,3,0.1) + range("width","Opening",5,15,0.1) + range("angle","Rotation",-90,90,5) + '</div>' +
+      '<div class="ev-actions">' + atlasButton("assess","Check placement",true) + atlasButton("case","Next size") + '</div>' +
+      '<p id="evResult" role="status"></p><p class="edl-ph-ref">ESGE 2024 · doi:10.1055/a-2304-3219. Modelled margins in the local wall plane. Tissue capture, cutting and resection completeness are outside this exercise.</p></div></div>');
+    startGL(); sizeCanvas();
+    var loaded = -1, started = now();
+    function refresh() {
+      if (st.view !== "snare" || !st.gl || bench.state !== s) return;
+      if (loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
+      if (loaded < G.ENDOLAB_GL.TEXF.length && now() - started < 5000) G.setTimeout(refresh, 150);
+    }
+    refresh();
+    var sliders = root().querySelectorAll("[data-axis]");
+    function draw() {
+      if (!st.gl) { $("evResult").textContent = "3D rendering unavailable. Reopen with WebGL enabled."; return; }
+      st.gl.draw(s,{ now:3200, force:true });
+    }
+    Array.prototype.forEach.call(sliders,function (input) {
+      var key = input.getAttribute("data-axis");
+      input.oninput = function () {
+        q[key] = +input.value;
+        $("read-"+key).textContent = key === "angle" ? q[key]+"°" : q[key].toFixed(1)+" mm";
+        $("evResult").textContent = "";
+        if (!st.raf) st.raf = G.requestAnimationFrame(function () { st.raf = 0; if (st.view === "snare") draw(); });
+      };
+      input.oninput();
+    });
+  }
+  function assessSnare() {
+    if (!st.gl) return;
+    var result = G.ENDOLAB_GL.clearance(bench.state.snare);
+    var side = ["right","far right","far","far left","left","near left","near","near right"][Math.round(result.side/45)%8];
+    var feedback = result.aligned ? "Within the model target." : result.low < 0 ? "The loop crosses or misses the base." : result.low < 1 ? "Too little rim." : "The widest margin exceeds the target.";
+    $("evResult").textContent = "Attempt " + (++bench.tries) + ". " + feedback + " Minimum " + result.low.toFixed(2) + " mm (" + side + "). Maximum " + result.high.toFixed(2) + " mm.";
+  }
   function startDrill() {
     leave();
     var seed = ((Math.random() * 1e9) | 0) + 1, qs = [], order = ["forrest", "la", "paris"];
@@ -791,6 +840,9 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b || !root().contains(b) || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), r = st.run;
     if (act === "back") return back();
+    if (act === "snare") return snareLab(0);
+    if (act === "atlas-assess" && st.view === "snare") return assessSnare();
+    if (act === "atlas-case" && st.view === "snare") return snareLab((bench.index+1)%3);
     if (act === "atlas" && photosOn()) return atlasStart(st.route === "colon" ? "7" : "0");
     if (act.indexOf("atlas-") === 0 && st.view === "atlas") return atlasAction(act.slice(6));
     if (act === "enlarge" && r && r.shots && r.shots[id]) {

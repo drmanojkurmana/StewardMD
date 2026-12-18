@@ -246,3 +246,10 @@ body.edl-lock { overflow: hidden; }
 .ev-sector progress { width: 100%; accent-color: var(--el-acc); }
 .ev-sector b { text-align: right; font-variant-numeric: tabular-nums; }
 .edl-overlay .ev-atlas :is(button,select):focus-visible { outline: 3px solid var(--el-acc); outline-offset: 2px; }
+.edl-overlay .ev-bench { max-width: 580px; }
+.ev-bench .edl-gl { display: block; }
+.ev-axes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 8px 18px; }
+.ev-axes label { font-size:14px; font-weight:600; }
+.ev-axes output { float:right; color:var(--el-mut); font-variant-numeric:tabular-nums; }
+.ev-axes input { display:block; width:100%; height:44px; margin:0; accent-color:var(--el-acc); }
+.ev-bench [role=status] { font-size:15px; line-height:1.45; }
