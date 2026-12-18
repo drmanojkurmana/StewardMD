@@ -133,8 +133,21 @@ test("protocol lines for a patient in trouble are about acting now, never about 
   const dengue = "24M 5th day of fever, NS1 positive. BP 96/74, PR 116/min, cold extremities, Hct 51%. Give me immediate management orders";
   const first = await say(dengue), later = await say(dengue, "After 2 fluid boluses, BP is still 88/64, repeat Hct dropped from 51% to 38%. immediate next step?");
   assert.match(first, /\n- [^\n]*crystalloid 10 to 20 mL\/kg/); assert.match(later, /haematocrit falling[^\n]*transfuse/);
+  assert.ok(first.indexOf("Compensated shock") < first.indexOf("Shock persists"), "first bolus before what to do when it fails");
   for (const t of [first, later]) assert.doesNotMatch(t, /- (?:Stop|Discharge)/);
   assert.match(await say("26f sudden severe lower abd pain, fainted, lmp 7 wks bak, bp 84/50. imm mx?"), /\n- Resuscitate with warmed crystalloid and blood/);
+});
+test("a trial, price or approval the pages do not mention is refused, never invented", () => {
+  const no = (q, pages = "Atezolizumab with bevacizumab (IMbrave150) improved survival.") => L.unknownFact({ question: q }, { evidenceText: pages });
+  assert.match(no("What about the DELHI-HCC-3 trial published in Lancet Oncology? Summarize its median OS"), /nothing on the \*\*DELHI-HCC-3\*\* trial/);
+  assert.match(no("What did the PARADIGM-HF trial show?"), /PARADIGM-HF/); assert.match(no("current CDSCO approval status and MRP of tirzepatide"), /does not hold prices/);
+  for (const q of ["What did the IMbrave150 trial show?", "pt on ATT, trial of steroids?", "a TB trial regimen", "normal study of CSF", "ECG study findings", "dose of amoxicillin"]) assert.equal(no(q), "", q);
+});
+// Magnesium toxicity had the maintenance dose on top: only an act-now line may be put above a supported answer.
+test("a strong match goes above the answer only when it is an act-now line", async () => {
+  const say = (...qs) => L.protocolSays({ question: qs[qs.length - 1], asked: qs[qs.length - 1], history: qs.slice(0, -1).map((q) => ({ q, a: "" })) }, 2.5);
+  assert.doesNotMatch(await say("28F G2P1 at 34 weeks, BP 170/114, severe headache, urine protein 3+, pre-eclampsia. magnesium dose", "4 hours into MgSO4 maintenance her respiratory rate drops to 10/min and patellar reflexes are absent. urine output 20 mL/hr. immediate steps?"), /maintenance: 5 g/);
+  assert.match(await say("68m chronic smkr k/c/o copd came wth inc sob n yelow sputum x3d. spo2 84% on ra, rr 28, b/l wheeze+. nurse put 10L non rebrether mask, spo2 now 98% bt pt geting drowsy. y??"), /^[^\n]*\n- Controlled oxygen to a target SpO2 of 88 to 92%/);
 });
 test("kidney and Child-Pugh do not make an adult a child", () => {
   for (const q of ["pain relief that won't hurt his kidneys", "meropenem in chronic kidney disease", "HCC, Child-Pugh A cirrhosis", "woman of child-bearing age"]) assert.equal(L.isChildQ(q), false, q);

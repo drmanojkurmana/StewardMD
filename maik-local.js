@@ -2431,7 +2431,9 @@
     var all = protocolScored(d, now + (kid ? " child" : ""), now).filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t); });
     // A new emergency gets the protocol's immediate steps. Later in the chat it may be a complication of them, so the words must match.
     var first = !past && ILL_NOW.test(now) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
-    return (first.length ? first.slice(0, 4) : all.filter(function (a) { return a.s >= (sure || 1); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
+    // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
+    first = first.slice(0, 4).sort(function (a, b) { return a.i - b.i; });
+    return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate"); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
   }
   /* The answer had nothing the Knowledge Base supports, or every line was a dose it contradicts ("IV lorazepam 4 mg/kg, max 60 mg" for a child, Mac
    * replay 2026-12-19): a doctor with a patient in front of them gets the protocol's own matching lines, word for word, not an error. */
@@ -2447,6 +2449,18 @@
     }).catch(function () { return ""; });
   }
   var TOP_HEAD = "From the StewardMD protocol";
+  /* A named trial, a price or a market approval that no page found mentions: say so. The model wrote a median survival and a confidence interval
+   * for a trial that does not exist (Mac replay 2026-12-19). "" when there is nothing to refuse. */
+  function unknownFact(pkg, grounding) {
+    var q = String(pkg && pkg.question || ""), pages = String(grounding && grounding.evidenceText || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    var ask = " Check the source itself, or ask MaiK Cloud when you are online.", m, RE = /\b([A-Z][A-Za-z]*[A-Z][A-Za-z]*(?:[- ]?[A-Z]*\d*)*)(?:,? (?:phase \d |randomi[sz]ed )?)(?:trial|study)\b/g;
+    while ((m = RE.exec(q))) {
+      var name = m[1].trim(), key = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (key.length > 4 && pages.indexOf(key) < 0) return "The Knowledge Base has nothing on the **" + name + "** " + (/study$/.test(m[0]) ? "study" : "trial") + ", so MaiK cannot give its results or confirm that it exists." + ask;
+    }
+    if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && !/mrp|approvedby|approvalstatus|cdsco|dcgi|fdaapprov/.test(pages)) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
+    return "";
+  }
   function answer(pkg, opts, onDelta) {
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     return drugSafety(pkg, opts).then(function (s) {
@@ -2472,12 +2486,14 @@
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
       if (r && r.text) r.text = dropNoDrug(r.text, pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
-      var act = r && (none || r.text) && !(opts && (opts.mode || opts.systemOverride)) && ACT_Q.test(String(pkg && pkg.question || ""));
-      return (act ? protocolSays(pkg, none || own ? 0 : 2.5) : Promise.resolve("")).then(function (say) {
+      var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
+      var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
+      return (act ? protocolSays(pkg, act2 ? 0 : 2.5) : Promise.resolve("")).then(function (say) {
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
-        if (say && !own) { r.text = say + "\n\n" + r.text; say = ""; }
+        // What MaiK remembers goes: it said "continue 10 L non-rebreather" under a target of 88 to 92% (Mac replay 2026-12-19).
+        if (say && !act2) { var g = r.text.indexOf(GENERAL_HEAD); r.text = say + "\n\n" + (g < 0 ? r.text : g ? r.text.slice(0, g).trim() : "Reference: StewardMD Knowledge Base."); return r; }
         if (say) { var kept = r.text.split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) && ln.indexOf(DOSE_LEFT_OUT) < 0 && !isDrugName(ln); }).join("\n").trim(); r.text = say + "\n\nReference: StewardMD Knowledge Base." + (kept && kept !== GENERAL_HEAD ? "\n\n" + kept : ""); return r; }
         if (!doseOpen(r.text)) return r;
         return doseFinder().then(function (find) {
@@ -2547,6 +2563,11 @@
     return groundingP.then(function (grounding) {
       return (_willSearch ? releaseSearch() : Promise.resolve()).then(function () { return grounding; });
     }).then(function (grounding) {
+    var _cant = !images.length && !(opts && (opts.mode || opts.systemOverride)) && ragEligible(packId) && unknownFact(pkg, grounding);
+    if (_cant) {
+      if (onDelta) try { onDelta(_cant); } catch (e) {}
+      return { text: _cant, checked: true, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+    }
     if (_willSearch && ragEligible(packId)) {
       var _n = (grounding && grounding.passages && grounding.passages.length) || 0, _K = (typeof window !== "undefined") && window.SMD_MAIK_KB_STORE;
       localStatus({ stage: "grounded", passages: _n, guide: !!(_K && _K.GUIDE) });
@@ -4803,7 +4824,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, protocolScored: protocolScored, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
