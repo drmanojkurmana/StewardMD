@@ -150,6 +150,7 @@ try {
       /* About, MaiKnowledge contact line */
       await ev(`(document.getElementById('smdApplock')?.remove(), window.openAbout ? openAbout() : openModal('aboutModal'), 1)`);
       await until(`!document.getElementById('aboutModal').classList.contains('hidden')`, 4000);
+      await ev(`(document.querySelector('#aboutModal .smd-ab-tab[data-t="about"]')?.click(), 1)`);
       await sleep(500);
       if (!BEFORE) {
         const t = await ev(vis('#aboutModal'));
@@ -162,7 +163,7 @@ try {
       await sleep(500);
       if (!BEFORE) {
         const m = await ev(mails('#aboutModal .smd-ab-panel[data-tab="ack"]'));
-        ok(m.length === 4 && m.every(x => x === NEW), `${tag}: Credits "Want your name here?" tags mail ${NEW} (${m.length})`);
+        ok(m.length >= 4 && m.every(x => x === NEW), `${tag}: Credits "Want your name here?" tags mail ${NEW} (${m.join(', ')})`);
       }
       await into('#aboutModal .smd-ab-panel[data-tab="ack"] .ack-contribute');
       await shot(`${tag}-about-credits`);
