@@ -63,7 +63,7 @@ try {
   // Asked from a chat opened on top of PrepNucleus: it moves there instead of doing nothing.
   await openMaik(); await ask("10 mcqs on dengue"); const d = await see(/Dengue/i);
   ok(/Dengue/i.test(d.text) && d.top && !d.sheet, "with PrepNucleus already open, the new topic opens" + (/Dengue/i.test(d.text) ? "" : " | saw: " + d.text.slice(0, 160)));
-  if (process.env.SHOT) { const r = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync(process.env.SHOT, Buffer.from(r.result.data, "base64")); }
+  if (process.env.SHOT) { await sleep(4000); const r = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync(process.env.SHOT, Buffer.from(r.result.data, "base64")); }
 } catch (e) { console.log("❌ " + (e && e.stack || e)); fails++; }
 finally { try { ws.close(); } catch {} chrome.kill(); if (serveProc) serveProc.kill(); }
 console.log(fails ? fails + " FAILED" : "all passed"); process.exit(fails ? 1 : 0);
