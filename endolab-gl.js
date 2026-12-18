@@ -250,7 +250,29 @@
         m *= 1 - 0.14 * k; crest = Math.max(crest, k);
       }
     }
-    if (st.snare) m = lerp(m, 1, smooth((1.55 - Math.abs(s - st.findings[0].at)) / 0.65));
+    if (st.snare && st.snare.phase) {
+      var q=st.snare, site=M.SITES[q.site], at=site.at, dz=s-at;
+      if (Math.abs(dz)<1.85) {
+        var r0=M.ringRadius(st,at-st.s,at)*(at-st.s);
+        var arc=angGap(th,Math.PI), local=-arc*r0;
+        var fx=local/(0.062*site.span), fy=dz/0.062;
+        var blend=smooth((1.85-Math.abs(dz))/0.98);
+        var sweep=dz-0.62-site.skew*Math.sin(arc*2);
+        var lip=gauss(sweep,0.21)*(0.62+0.38*Math.cos(arc+site.angle));
+        var contour=1-site.fold*lip+0.11*Math.sin(2*arc+site.angle+dz*0.9)
+          +0.055*Math.sin(3*arc+site.angle*5+dz*1.6)+0.023*Math.cos(6*arc+dz*3.2);
+        m=lerp(m,contour,blend);
+        crest=Math.max(crest,lip*blend);
+        if (Math.abs(fx)<12 && Math.abs(fy)<12) {
+          var shift=M.patchHeight(q.patch,fx,fy);
+          for (var ci=0;ci<q.clips.length;ci++) {
+            var clip=q.clips[ci];
+            if (clip.span>3) shift+=0.078*gauss(fx-clip.x,1.3)*gauss(fy,3.6);
+          }
+          m-=shift/Math.max(0.2,M.ringRadius(st,s-st.s,s)*(s-st.s));
+        }
+      }
+    } else if (st.snare) m = lerp(m, 1, smooth((1.55 - Math.abs(s - st.findings[0].at)) / 0.65));
     out.m = m; out.crest = crest;
     return out;
   }
@@ -371,7 +393,7 @@
   }
   function therapyPoint(st,x,y,h,t) {
     var f = st.findings[0], cam = st.camera, z = f.at-st.s;
-    var th = Math.PI-x*0.062/(M.ringRadius(st,z,f.at)*z), s = f.at+y*0.062;
+    var th = Math.PI-x*0.062*M.SITES[st.snare.site].span/(M.ringRadius(st,z,f.at)*z), s = f.at+y*0.062;
     var p = wallScreen(st,s,th,t,0.012*breath(t)), a = th+M.twist(st);
     var b = {nv:1,v:[p.x*p.z-h*Math.sin(a),-p.y*p.z-h*Math.cos(a),p.z,0,0,0]};
     rotateView(b,cam);
@@ -383,7 +405,7 @@
       var a=i*TAU/16, p=therapyPoint(st,4*Math.cos(a),4*Math.sin(a),0.03,t);
       if (!(p.z>0.1 && p.x*p.x+p.y*p.y<0.85)) return false;
     }
-    var tip=therapyPoint(st,q.x,q.y,0.04+q.gap*0.06,t);
+    var tip=therapyPoint(st,q.x,q.y,0.04+Math.max(0,q.gap)*0.06,t);
     return tip.z>0.1 && tip.x*tip.x+tip.y*tip.y<0.88;
   }
   function buildScene(st, t, opts, B) {
@@ -419,13 +441,21 @@
 
     if (q.phase) { scale = 0.062; rw = scale*4; }
     function surface(x, y, h) {
-      var s = f.at + y * scale, th = a0 - x * scale / radius;
+      var s = f.at + y * scale, th = a0 - x * scale * (q.phase ? M.SITES[q.site].span : 1) / radius;
       var p = wallScreen(st, s, th, t, sway), a = th + M.twist(st);
       return [p.x * p.z - h * Math.sin(a), -p.y * p.z - h * Math.cos(a), p.z];
     }
     var i, j, a, p;
     var dividing = q.phase === "energy" || q.phase === "thermal" || (!q.cut && q.division>0);
     var progress = q.division || 0, release = smooth(q.release || 0);
+    function capHeight(x,y,lifted) {
+      var r=Math.sqrt(x*x+y*y)*2/q.size, a=Math.atan2(y,x);
+      if (r>=1) return 0.019;
+      var site = M.SITES[q.site];
+      var ridge = 1+0.16*Math.sin(5*a+2*r+site.angle*5)*r+0.09*Math.cos(9*a-3*r)*r+site.skew*r*Math.cos(a);
+      ridge += 0.14*Math.sin(x*2.4+y)*Math.cos(y*2.7-x*0.8);
+      return 0.019+(lifted?0.175:0.068)*Math.pow(1-r*r,0.76)*ridge;
+    }
     function tissue(bed) {
       var start = B.nv, fragment = !bed && q.cut;
       var rows = !bed && (dividing || fragment) ? 33 : 25;
@@ -445,9 +475,7 @@
           } else if (q.phase) {
             var tension = dividing || fragment ? 0.16+0.84*progress : 0;
             var pinch = 1-tension*(0.25+0.26*smooth((r-0.67)/0.33));
-            var ridge = 1+0.075*Math.sin(7*a+2*r)*r+0.035*Math.cos(11*a-3*r);
-            var lifted = q.phase==="snare" || dividing || fragment;
-            h = 0.019+(lifted?0.19:0.055)*(1-r*r)*ridge;
+            h = capHeight(x,y,q.phase==="snare" || dividing || fragment);
             h += tension*(0.05+0.095*(1-r*r)+0.025*Math.cos(5*a)*r);
             heat = q.heat*smooth((r-0.52)/0.45);
             if (underside>0) {
@@ -462,7 +490,7 @@
             } else { x *= pinch; y *= pinch; }
           }
           p = surface(x,y,h);
-          B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
+          B.vert(p[0],p[1],p[2],0,0,1,x*0.062,y*0.062,h,2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
         }
       }
       B.gridNormals(start,rows,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
@@ -487,8 +515,17 @@
     function rod(from,to,thick,zone) {
       wire(function (u) { return [lerp(from[0],to[0],u),lerp(from[1],to[1],u),lerp(from[2],to[2],u)]; },6,thick,zone);
     }
-    var gap = q.phase ? q.gap*0.06 : 0;
-    function shaft(to) { rod([0.37,-0.49,0.29],to,0.035,10); }
+    var gap = q.phase ? Math.max(0,q.gap)*0.06 : 0;
+    function shaft(to) {
+      var start=[0.37,-0.49,0.29];
+      function path(u) {
+        var bend=0.12*u*(1-u);
+        return [lerp(start[0],to[0],u)+bend,lerp(start[1],to[1],u)-bend,lerp(start[2],to[2],u)];
+      }
+      wire(path,18,0.034,10);
+      rod(path(0.93),to,0.036,9);
+      rod(path(0.89),path(0.91),0.035,14);
+    }
     function ring(x,y,rx,ry,h,zone) {
       wire(function (u) { return surface(x+rx*Math.cos(TAU*u),y+ry*Math.sin(TAU*u),h); },48,0.012,zone);
     }
@@ -508,7 +545,7 @@
       if (phase === "lift") {
         ring(0,0,4.6,4.6,0.024,13);
         var hub = surface(q.x,q.y,0.26+gap);
-        shaft(hub); rod(hub,surface(q.x,q.y,0.025+gap),0.012,9);
+        shaft(hub); rod(hub,surface(q.x,q.y,capHeight(q.x,q.y,false)+0.009+gap),0.012,9);
         return;
       }
       if (phase !== "snare" && !dividing) {
@@ -561,10 +598,11 @@
         return surface(pt[0]*cinch,pt[1]*cinch,0.041+0.014*progress);
       }
       var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
-      return surface(pt[0],pt[1],0.028 + gap + (q.phase ? 0.20 : rw * 0.68) * Math.pow(inside,1.45));
+      return surface(pt[0],pt[1],q.phase ? gap+capHeight(pt[0],pt[1],true)+0.016 : 0.028+rw*0.68*Math.pow(inside,1.45));
     }
     wire(loop,96,0.009,9);
     var tip = loop(0.75);
+    if (q.phase) { shaft(tip); return; }
     wire(function (u) { return [lerp(tip[0],0.31,u),lerp(tip[1],-0.46,u),lerp(tip[2],0.28,u)]; },12,0.036,10);
   }
 
@@ -575,7 +613,12 @@
     var rings = [];
     // A ring just ahead of the tip, so a collapsed lumen still fills the whole view with wall (no black corners).
     if (s0 - st.s > 0.13) rings.push(st.s + 0.12);
-    for (var s = s0; s < s1 - 1e-6; s += STEP) rings.push(s);
+    for (var s = s0; s < s1 - 1e-6; s += STEP) {
+      rings.push(s);
+      if (st.camera && Math.abs(s-st.findings[0].at)<0.78 && s+STEP<s1) {
+        rings.push(s+STEP/3,s+2*STEP/3);
+      }
+    }
     rings.push(s1);
     if (rings.length < 2) return;
     var cols = NSEG + 1, base = B.nv, centres = [];
@@ -835,10 +878,11 @@
     "  float s=vWall.x, th=vWall.y, rn=vWall.z; bool obj=vWall.w>0.5;",
     "  vec3 p= obj ? vWall.xyz : vec3(s*1.0, cos(th)*rn*1.3, sin(th)*rn*1.3);",
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
+    "  if(zone>13.5){gl_FragColor=vec4(0.08,0.13,0.15,1.0);return;}",
     "  if(zone>12.5){gl_FragColor=vec4(0.35,0.94,0.9,1.0);return;}",
     "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); vec3 rim=mix(vec3(0.67,0.19,0.14),vec3(0.92,0.81,0.64),vMat.y); gl_FragColor=vec4(mix(bed,rim,edge),1.0);return;}",
     "  if(zone>10.5){float sheen=abs(dot(normalize(vNrm),normalize(vPos))); float film=vn(vPos*24.0+vec3(0.0,0.0,uTime*1.7)); vec3 blood=mix(vec3(0.34,0.023,0.016),vec3(0.88,0.11,0.066),0.45*vMat.x+0.48*film); gl_FragColor=vec4(blood+0.74*pow(sheen,18.0)+0.24*smoothstep(0.72,0.89,film),1.0);return;}",
-    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.20,0.50,0.62) : vec3(0.57,0.65,0.72); gl_FragColor=vec4(metal*(0.47+0.79*k)+vec3(0.85*pow(k,10.0)),1.0); return; }",
+    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.12,0.35,0.42) : vec3(0.48,0.51,0.54); float glint=pow(max(0.0,dot(n,normalize(vec3(0.5,0.75,-0.31)-normalize(vPos)))),32.0); gl_FragColor=vec4(metal*(0.26+0.92*k)+vec3(0.68*pow(k,18.0)+0.88*glint)+vec3(0.22,0.09,0.06)*(1.0-k),1.0); return; }",
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
     "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
     "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0)), wBl=max(0.0,1.0-abs(zone-8.0));",
@@ -913,10 +957,11 @@
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
     "  if(wCo>0.0 && uCoT>0.5){",
-    // Latest look: an AI-generated colonic mucosa tile (branching submucosal vessels). Only its detail is used, as a
+    // Latest look: a synthetic mucosa tile with REAL-Colon surface detail. Only its detail is used, as a
     // ratio to its own blurred colour, so the palette, lighting and prep tint stay the model's.
-    "    vec2 uvC=vec2(th*(5.0/TAU), sT*0.42); vec3 tC=texture2D(uDuo,uvC).rgb, tCM=texture2D(uDuo,uvC,6.0).rgb;",
-    "    vec3 rC=clamp(tC/max(tCM,vec3(0.05)),0.55,1.3); float apC=1.0-smoothstep(90.6,91.6,s); alb*=mix(vec3(1.0),rC,wCo*vstr*0.95*apC); h+=wCo*(0.06*dot(tC-tCM,vec3(0.333))*apC+0.012*fbm(p*10.0)*fadeF(lod,10.0));",
+    "    vec2 uvC=vec2(th*(2.0/TAU), sT*0.25)+0.04*vec2(sin(2.0*sT+th),cos(th*3.0-sT)); vec3 tC=texture2D(uDuo,uvC).rgb, tCM=texture2D(uDuo,uvC,6.0).rgb;",
+    "    vec3 rC=clamp(tC/max(tCM,vec3(0.05)),0.55,1.3); float apC=1.0-smoothstep(90.6,91.6,s); alb*=mix(vec3(1.0),rC,wCo*vstr*1.65*apC); h+=wCo*(0.13*dot(tC-tCM,vec3(0.333))*apC+0.012*fbm(p*10.0)*fadeF(lod,10.0));",
+    "    if(uRelief>0.5){ float wash=vn(p*vec3(2.1,2.8,2.8)); alb*=mix(vec3(1.05,0.93,0.83),vec3(1.04,1.07,1.03),wash); }",
     "    spec=mix(spec,1.5,wCo); shin=mix(shin,60.0,wCo);",
     "  } else if(wCo>0.0){",
     // Real look: a finer, denser branching tree (real colon vessels are delicate, not thick loops).
@@ -927,6 +972,7 @@
     "  }",
     "  if(wCo>0.0){ float apex=wCo*smoothstep(90.4,91.4,s); spec*=1.0-0.97*apex; h*=1.0-apex; }",
     // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
+    "  if(wLe>0.0 && uCoT>0.5 && vWall.w>1.5){ vec2 uv=vWall.xy*1.25; vec3 m=texture2D(uDuo,uv).rgb/max(texture2D(uDuo,uv,5.0).rgb,vec3(0.05)); alb*=clamp(1.0+1.5*(m-1.0),0.68,1.26)*vec3(1.06,1.10,1.03); }",
     "  if(wLe>0.0){",
     // Real adenomas (HyperKvasir polyps): pinker and redder than the wall, lobulated, a gyriform pit pattern edged by
     // fine red-brown vessels, small sharp glints rather than one big sheen.
@@ -1087,6 +1133,7 @@
     "    float ndl=dot(N,L); float wrap=max((ndl+0.3)/1.3,0.0); float sFade=smoothstep(-0.06,0.16,ndl);",
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
     "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06*(1.0-0.85*wGa))*sFade*spec + drop*pow(max(dot(N,H),0.0),6.0)*0.9;",
+    "    if(uRelief>0.5 && (wCo>0.01 || wLe>0.01)){ float film=vn(p*11.0); float bead=smoothstep(0.65,0.84,film)*smoothstep(0.32,0.72,vn(p*3.3)); float wetLobe=pow(max(dot(N,H),0.0),18.0); sp+=sFade*(0.11*wetLobe+bead*1.2*pow(nh,5.0)); }",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
     "    float hlExp=mix(max(shin0*0.52,28.0),max(shin0*1.1,160.0),wGa);",
     "    float hlAtt=mix(min(att*2.2,0.9),min(att*1.2,0.68)*gaGlint,wGa);",
@@ -1200,9 +1247,9 @@
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
   }
   var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
-  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "tex-colon.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
+  var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "tex-mucosa67.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
   // Look "v1" (Lab home: Look > Earlier) loads the tiles from before the Gemini textures; flat tiles switch the fold layers off.
-  var V1 = { "tex-sq-albedo.jpg": "tex-sq-albedo-v1.jpg", "tex-sq-height.jpg": "tex-sq-height-v1.jpg", "sq_palisade.jpg": "sq_palisade-v1.jpg", "tex-rugae.jpg": "tex-flat.jpg", "tex-duo.jpg": "tex-flat.jpg" };
+  var V1 = { "tex-mucosa67.jpg":"tex-colon.jpg", "tex-sq-albedo.jpg": "tex-sq-albedo-v1.jpg", "tex-sq-height.jpg": "tex-sq-height-v1.jpg", "sq_palisade.jpg": "sq_palisade-v1.jpg", "tex-rugae.jpg": "tex-flat.jpg", "tex-duo.jpg": "tex-flat.jpg" };
   function reliefOn() {
     try { return realOn() && !lookV1() && G.localStorage.getItem("smd_endolab_relief") !== "0"; }
     catch (e) { return realOn(); }
