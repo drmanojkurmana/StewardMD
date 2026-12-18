@@ -4630,16 +4630,22 @@
       ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver");
+      var iecJunkRef = !!iecRef && (/^(.)\1{2,}$/i.test(iecRef) || /^(test|tbd|na|n\/a|none|placeholder|sample|example|demo|xxx+|abc+|asdf+)$/i.test(iecRef));
+      var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
-      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch || iecJunkRef);
       if (needsIecGate) {
         items.push({
           done: iecCleared,
           yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
           no: iecMismatch
             ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
-            : "Ethics committee approval or waiver is not recorded yet.",
+            : (iecJunkRef
+              ? ("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before submitting.")
+              : (iecBlankWhenApproved
+                ? "Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step."
+                : "Ethics committee approval or waiver is not recorded yet.")),
           screen: "iec"
         });
       }

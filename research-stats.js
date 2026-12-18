@@ -479,7 +479,7 @@
 
   function detectDelim(text) {
     var i = 0, n = text.length, inQ = false, c;
-    var commas = 0, semis = 0, tabs = 0, best = ",", bestN;
+    var commas = 0, semis = 0, tabs = 0, linesScanned = 0, best = ",", bestN;
     while (i < n) {
       c = text.charAt(i);
       if (inQ) {
@@ -491,7 +491,13 @@
         continue;
       }
       if (c === '"') { inQ = true; i++; continue; }
-      if (c === "\n" || c === "\r") break;
+      if (c === "\n" || c === "\r") {
+        linesScanned++;
+        if (linesScanned >= 10 && (commas > 0 || semis > 0 || tabs > 0)) break;
+        if (linesScanned >= 15) break;
+        i++;
+        continue;
+      }
       if (c === ",") commas++;
       else if (c === ";") semis++;
       else if (c === "\t") tabs++;
@@ -608,12 +614,19 @@
         rec = rec.slice(0, columns.length);
       }
       while (rec.length < columns.length) rec.push("");
+      if (delim === ";") {
+        for (var dci = 0; dci < rec.length; dci++) {
+          var dv = trim(rec[dci]);
+          if (/^-?\d+,\d+$/.test(dv)) rec[dci] = dv.replace(",", ".");
+          else if (/^-?\d+,\d+\s*(mg|mcg|g|ml|iu)$/i.test(dv)) rec[dci] = dv.replace(",", ".");
+        }
+      }
       rows.push(rec);
     }
     return {
       columns: columns,
       rows: rows,
-      parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows }
+      parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows, delimiter: delim }
     };
   }
 

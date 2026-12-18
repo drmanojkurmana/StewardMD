@@ -659,12 +659,28 @@
           }
           grid.push(arr);
         }
+        var skippedBannerRows = 0;
+        var skippedBlankRows = 0;
+        function xlsxNonEmpty(arr) {
+          var cnt = 0;
+          for (var k = 0; k < arr.length; k++) {
+            if (String(arr[k] == null ? "" : arr[k]).trim() !== "") cnt++;
+          }
+          return cnt;
+        }
         var headerAt = -1;
         for (var h = 0; h < grid.length; h++) {
-          for (var k = 0; k < grid[h].length; k++) {
-            if (String(grid[h][k] || "").trim() !== "") { headerAt = h; break; }
+          var nec = xlsxNonEmpty(grid[h]);
+          if (nec === 0) { skippedBlankRows++; continue; }
+          if (nec <= 1) {
+            var hasMultiColBelow = false;
+            for (var h2 = h + 1; h2 < grid.length; h2++) {
+              if (xlsxNonEmpty(grid[h2]) >= 2) { hasMultiColBelow = true; break; }
+            }
+            if (hasMultiColBelow) { skippedBannerRows++; continue; }
           }
-          if (headerAt >= 0) break;
+          headerAt = h;
+          break;
         }
         if (headerAt < 0) throw new Error("The first sheet is empty. " + XLSX_CSV_HINT);
         var headers = [];
@@ -681,8 +697,9 @@
             row.push(v);
           }
           if (any) rows.push(row);
+          else skippedBlankRows++;
         }
-        resolve({ columns: headers, rows: rows });
+        resolve({ columns: headers, rows: rows, parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows } });
       }).then(resolve, reject);
     });
   }
