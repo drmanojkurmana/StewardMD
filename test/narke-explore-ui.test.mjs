@@ -20,33 +20,45 @@ test("twoBreaths repeats the breath once, continuing in time", () => {
   assert.deepEqual(two[11].paw, r.points[1].paw);
 });
 
-test("every dermatome is drawn, labelled, and the trunk bands run top to bottom", () => {
+test("dermatome body: three rendered views, every level labelled somewhere, landmarks in order", () => {
   const D = U.DERM, all = new Set();
-  for (const key of ["front", "back"]) {
-    const v = D.VIEWS[key], drawn = new Set();
-    for (const part of ["trunk", "head", "arm", "leg"]) for (const r of v[part]) {
-      assert.ok(derm.levels.includes(r[0]), key + " " + part + ": unknown level " + r[0]);
-      assert.ok(/^M[\d. LQAaZ-]+$/.test(r[1]), key + " " + r[0] + ": path data only");
-      drawn.add(r[0]); all.add(r[0]);
+  assert.deepEqual(D.LEVELS, derm.levels, "same levels as the model, same order");
+  for (const v of ["front", "back", "side"]) {
+    const o = D.VIEWS[v], file = new URL("../narke/derm/derm-" + v + ".webp", import.meta.url), b = readFileSync(file);
+    assert.equal(b.toString("latin1", 0, 4) + b.toString("latin1", 8, 12), "RIFFWEBP", v + ": a WebP image");
+    assert.ok(b.length < 140000, v + ": small enough to ship");
+    assert.equal(b.readUInt32LE(4) + 8, b.length, v + ": whole file");
+    for (const [lv, a] of Object.entries(o.at)) {
+      assert.ok(derm.levels.includes(lv), v + ": unknown level " + lv);
+      assert.ok(a[0] > 0 && a[0] < 1 && a[1] > 0 && a[1] < 1 && a[2] > 0, v + ": " + lv + " label on the figure");
+      all.add(lv);
     }
-    const lab = v.anchors.map((a) => a.lv);
-    assert.equal(new Set(lab).size, lab.length, key + ": one label per level");
-    for (const lv of drawn) assert.ok(lab.includes(lv), key + ": " + lv + " is drawn but has no label");
-    for (const a of v.anchors) assert.ok(a.x > -40 && a.x < 280 && a.y > 0 && a.y < 520, key + ": " + a.lv + " label on the figure");
-    const t = D.trunkEdges[key];
-    for (let i = 1; i < t.ys.length; i++) assert.ok(t.ys[i] > t.ys[i - 1], key + ": bands top to bottom");
-    for (let i = 1; i < t.names.length; i++) assert.ok(derm.levels.indexOf(t.names[i]) > derm.levels.indexOf(t.names[i - 1]), key + ": levels in order");
   }
-  assert.deepEqual([...all].sort(), [...derm.levels].sort(), "every level appears somewhere");
-  // Landmarks sit inside their own band on the front: T4 nipple, T6 xiphoid, T10 umbilicus.
-  const f = D.trunkEdges.front;
-  for (const lv of ["T4", "T6", "T10"]) {
-    const i = f.names.indexOf(lv);
-    assert.ok(D.landmarkY[lv] > f.ys[i] && D.landmarkY[lv] < f.ys[i + 1], lv + " landmark inside its band");
-  }
-  // The saddle (S3 to S5) is on the back only; the face is not a dermatome.
-  for (const lv of ["S3", "S4", "S5"]) assert.ok(D.VIEWS.back.trunk.some((r) => r[0] === lv) && !D.VIEWS.front.trunk.some((r) => r[0] === lv));
-  assert.equal(D.VIEWS.front.head.length, 0);
+  assert.deepEqual([...all].sort(), [...derm.levels].sort(), "every level has a label in some view");
+  const f = D.VIEWS.front.at, k = D.VIEWS.back.at;
+  // Front, top to bottom: T4 (nipples), T6 (xiphoid), T10 (umbilicus), L1 (groin).
+  assert.ok(f.T4[1] < f.T6[1] && f.T6[1] < f.T10[1] && f.T10[1] < f.L1[1]);
+  // The saddle, S3 to S5, is seen from behind, not from the front.
+  for (const lv of ["S3", "S4", "S5"]) assert.ok(k[lv] && !(f[lv] && D.shown(lv, f[lv][2])), lv + " labelled on the back only");
+  for (const lv of ["S3", "S4"]) assert.ok(D.shown(lv, k[lv][2]), lv + " label shown on the back");
+  // Two views for each switch position.
+  for (const p of ["ant", "post", "lat"]) for (const v of D.PAIRS[p]) assert.ok(D.VIEWS[v], p + ": " + v);
+});
+
+test("dermatome painting: code decoded from green, levels above the block faded, chosen border white", () => {
+  const D = U.DERM, w = 4, h = 1, src = new Uint8ClampedArray(w * h * 4);
+  // Pixels: outside, plain skin, T3 (code 10), T4 (code 11).
+  [[0, 0, 0, 0], [200, 0, 0, 255], [200, 80, 0, 255], [200, 88, 0, 255]].forEach((p, i) => src.set(p, i * 4));
+  const P = D.prep(src, w, h);
+  assert.deepEqual([...P.code], [255, 0, 10, 11]);
+  assert.deepEqual([...P.seam], [0, 1, 1, 1]);
+  const out = D.paint(src, P, derm.levels.indexOf("T4"), new Uint8ClampedArray(w * h * 4));
+  assert.equal(out[3], 0, "outside stays clear");
+  assert.deepEqual([...out.slice(8, 11)], [255, 255, 255], "T3 next to T4 (chosen): white border");
+  const P2 = { w: 3, h: 1, code: new Uint8Array([10, 10, 25]), seam: new Uint8Array(3) }, s2 = new Uint8ClampedArray([180, 0, 0, 255, 180, 0, 0, 255, 180, 0, 0, 255]);
+  const t4 = D.paint(s2, P2, derm.levels.indexOf("T4"), new Uint8ClampedArray(12)), t2 = D.paint(s2, P2, derm.levels.indexOf("T2"), new Uint8ClampedArray(12));
+  const sat = (o) => Math.max(o[0], o[1], o[2]) - Math.min(o[0], o[1], o[2]);
+  assert.ok(sat(t2.slice(0, 3)) > sat(t4.slice(0, 3)), "T3 faded when the block is T4, full when it is T2");
 });
 
 test("dermatome colours are hex, and neighbouring levels differ", () => {

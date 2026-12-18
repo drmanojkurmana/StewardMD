@@ -89,7 +89,7 @@
       level: { en: "The level is the highest dermatome with lost sensation. Test cold or pinprick on both sides.", hi: "Level वह सबसे ऊँचा dermatome है जहाँ संवेदना नहीं है। दोनों तरफ़ ठंडक या pinprick से जाँचें।" },
       spread: { en: "Sympathetic block usually sits about 2 segments above the sensory level, motor block about 2 below.", hi: "Sympathetic block आमतौर पर sensory level से लगभग 2 segment ऊपर, motor block लगभग 2 नीचे होता है।" },
       visceral: { en: "Pulling on the peritoneum can be felt above the skin level. This is one reason caesarean delivery needs T4.", hi: "Peritoneum खींचना त्वचा के level से ऊपर महसूस हो सकता है। यही एक कारण है कि caesarean delivery में T4 चाहिए।" },
-      drawing: { en: "The body map is an original drawing after Keegan and Garrett. Real dermatomes overlap and vary between people. The face is supplied by the trigeminal nerve, so it is not coloured.", hi: "शरीर का नक्शा Keegan और Garrett के आधार पर बना मूल चित्र है। असली dermatomes एक-दूसरे पर चढ़ते हैं और लोगों में अलग होते हैं। चेहरा trigeminal nerve से आता है, इसलिए रंगीन नहीं है।" }
+      drawing: { en: "The body is the MakeHuman base model (CC0), shaded and coloured after Keegan and Garrett. Real dermatomes overlap and vary between people. The face is supplied by the trigeminal nerve, so it is not coloured.", hi: "शरीर MakeHuman base model (CC0) है, जिसे Keegan और Garrett के आधार पर रंगा गया है। असली dermatomes एक-दूसरे पर चढ़ते हैं और लोगों में अलग होते हैं। चेहरा trigeminal nerve से आता है, इसलिए रंगीन नहीं है।" }
     },
     levels: LEVELS, landmarks: LANDMARKS, operations: OPERATIONS,
     constants: { sympatheticAbove: SYMP_ABOVE, motorBelow: MOTOR_BELOW },
