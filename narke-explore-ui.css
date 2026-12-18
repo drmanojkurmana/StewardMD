@@ -156,14 +156,15 @@ body:not(.dark):not(.v3-dark) .nrk-root { --nkx-skin: #ebe4d4; --nkx-block: rgba
 .nrk-root .nkx-dfig { position: relative; }
 .nrk-root .nkx-dcv { display: block; width: 100%; height: auto; opacity: 0; transition: opacity 220ms ease; }
 .nrk-root .nkx-dcv.is-ready { opacity: 1; }
-.nrk-root .nkx-dl { position: absolute; transform: translate(-50%, -50%); font-size: 9px; line-height: 1; font-weight: 700; letter-spacing: .01em;
-  color: #fff; text-shadow: 0 0 2px rgba(0, 0, 0, .95), 0 1px 2px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none;
-  font-variant-numeric: tabular-nums; }
+.nrk-root .nkx-derm { font-family: 'Inter Variable', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.nrk-root .nkx-dl { position: absolute; transform: translate(-50%, -50%); font-size: 9.5px; line-height: 1; font-weight: 650; letter-spacing: .02em;
+  color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 1px rgba(0, 0, 0, .6); white-space: nowrap; pointer-events: none;
+  font-feature-settings: "tnum" 1, "cv11" 1; }
 .nrk-root .nkx-dl:not(.is-on) { opacity: .7; }
 .nrk-root .nkx-dl.is-hid { display: none; }
-.nrk-root .nkx-dl.is-sel { display: block; opacity: 1; z-index: 1; font-size: 11px; padding: 3px 6px; border-radius: 7px; text-shadow: none;
-  background: #fff; color: #0c1222; box-shadow: 0 1px 5px rgba(0, 0, 0, .55); }
-.nrk-root .nkx-dcap { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: rgba(231, 235, 244, .78); }
+.nrk-root .nkx-dl.is-sel { display: block; opacity: 1; z-index: 1; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-shadow: none;
+  background: #fff; color: #0c1222; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+.nrk-root .nkx-dcap { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: rgba(231, 235, 244, .78); }
 .nrk-root .nkx-derm .nkx-segrow { margin-top: 12px; }
 .nrk-root .nkx-derm .nkx-lbl { color: rgba(231, 235, 244, .78); }
 .nrk-root .nkx-seg.nkx-fill3 { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; background: rgba(255, 255, 255, .08); }
