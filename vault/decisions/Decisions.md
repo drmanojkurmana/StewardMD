@@ -13141,6 +13141,16 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   own tagline, no new claims.
 - Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
 
+## 2026-12-18 - Welcome screen moves to after sign-up (owner: "Use this after sign up is done", "Not at start")
+- No longer shown before sign-in: `runPre` starts at `firstPreStep()` again (Who are you? / story). `step9` stays only so a
+  saved pre-sign-in state at step 9 still renders.
+- New `SMD_OB2.welcomeAfter(next)` (onboard-v2.js): once per account per phone (`smd_wh_seen:<uid>`), not after "Sign in"
+  with a known account (`smd_ob2_returning`). onboarding.js `maybeAuto` asks it first, the first time Home is in front
+  after sign-up. Get started -> carries on to what came next before (v2 setup for the test group, else the short welcome
+  and tour). Skip -> straight to Home this time (the usual first run comes on the next open). Same flags:
+  `smd_welcome_hero` = "0" never shows it, `smd_welcome_gl` = "0" keeps the drawn capsule. Tokens: onboarding.js `-wh1`,
+  onboard-v2.js `-wh2`, welcome-hero.js `wh4`.
+
 ## 2026-12-18 - Welcome screen: real 3D capsule, Get started button (owner's answers "AACBB")
 - Token `wh3`. New flag `smd_welcome_gl` ("0" or `?whgl=0` keeps the drawn SVG capsule); `smd_welcome_hero` unchanged.
 - The capsule is a real 3D object drawn by our own WebGL1 fragment shader (one quad, ray traced: two capsule shapes, cap

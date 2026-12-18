@@ -45,14 +45,19 @@ test("flag: default on, smd_welcome_hero=0 or ?wh=0 turns it off", () => {
   assert.equal(W.flagOn(ls("0"), "?wh=1"), true);
 });
 
-test("onboarding wiring: loaded before onboard-v2, step 9 first, the old first step after it", () => {
+test("onboarding wiring: not before sign-in; once after sign-up, ahead of the usual first run (owner 2026-12-18)", () => {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   const a = html.indexOf("/welcome-hero.js?v="), b = html.indexOf("/onboard-v2.js?v=");
   assert.ok(a > 0 && b > a, "welcome-hero.js loads in the onboard block ahead of onboard-v2.js");
   const ob = readFileSync(join(ROOT, "onboard-v2.js"), "utf8");
-  assert.ok(ob.includes("step: welcomeOn() ? 9 : firstPreStep()"), "runPre starts at the welcome when it is on");
+  assert.ok(ob.includes("pre: true, step: firstPreStep(),") && !ob.includes("welcomeOn() ? 9"), "runPre no longer starts at the welcome");
   assert.ok(/function firstPreStep\(\) \{ return personaOn\(\) \? 10 : storyReady\(\) \? 0 : 1; \}/.test(ob), "falls back to the old first step");
-  assert.ok(ob.includes('finishPre("signin")') && ob.includes("ob2_welcome_skip"), "Skip goes to sign-in like the Sign in pill");
+  assert.ok(/function welcomeAfter\(next\)/.test(ob) && ob.includes("welcomeAfter: welcomeAfter"), "after-sign-up welcome exposed");
+  assert.ok(ob.includes('"smd_wh_seen:" + u.uid') && ob.includes("G.localStorage.getItem(RETURNING) === \"1\""), "once per account, not for Sign in with a known account");
+  assert.ok(ob.includes("onNext: function () { track(\"ob2_welcome_next\", {}); close(false); }") && ob.includes("onSkip: function () { track(\"ob2_welcome_skip\", {}); close(true); }"));
+  const oj = readFileSync(join(ROOT, "onboarding.js"), "utf8");
+  assert.ok(oj.includes("O.welcomeAfter(function (skipped) { if (!skipped) firstRun(O); })) return;\n      firstRun(O);"), "Get started carries on to the usual first run, Skip goes Home");
+  assert.ok(html.includes("dsh1-wh1\"") && html.includes("paywallcut1-wh2\""), "onboarding.js and onboard-v2.js tokens bumped");
   const an = readFileSync(join(ROOT, "functions/_analytics.js"), "utf8");
   for (const e of ["ob2_welcome_view", "ob2_welcome_next", "ob2_welcome_skip"]) assert.ok(an.includes('"' + e + '"'), e + " is allow-listed");
 });
@@ -74,7 +79,7 @@ test("polish pass (owner 2026-12-18): turning capsule, tap to spin, motes, legib
   assert.ok(/@media \(prefers-reduced-motion:reduce\)\{[^"]*\.wh-roll[^"]*\.wh-motes\{display:none\}/.test(src), "media query covers roll and motes");
   // the new build reaches phones: version token bumped
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.ok(html.includes("/welcome-hero.js?v=wh3"), "cache-bust token");
+  assert.ok(html.includes("/welcome-hero.js?v=wh4"), "cache-bust token");
 });
 
 test("owner's answers AACBB (2026-12-18): real 3D capsule with a fallback, one wide Get started button", () => {
