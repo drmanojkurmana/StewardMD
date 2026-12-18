@@ -230,7 +230,7 @@ try {
     await sleep(900);
   }
   async function goHomeNow() { await ev(`if (window.SMD_goHome) SMD_goHome(); return 1;`); await sleep(700); }
-  async function look() { return J(`var e = document.getElementById("smdOtaAsk"); return JSON.stringify(e ? e.className.replace(/\bon\b/, "").trim() : null);`); }
+  async function look() { return J(`var e = document.getElementById("smdOtaAsk"); return JSON.stringify(e ? e.className.split(" ")[0] : null);`); }
   const sitShot = async (name, nm, dark) => { if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-sit-" + name + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); } };
   for (const [nm, w, h] of sizes) for (const dark of [false, true]) {
     const tag = nm + (dark ? " dark" : " light");
@@ -238,7 +238,9 @@ try {
     await ev(`document.body.classList.toggle("dark", ${dark}); document.documentElement.classList.toggle("dark", ${dark}); return 1;`);
     // 1. Home, first ask: the bottom sheet.
     await clearAsk(); await goHomeNow();
-    ok(await J(`return JSON.stringify(SMD_OTA._askSituation(false));`) === "sheet", tag + ": on Home the first ask is the bottom sheet");
+    const sitNow = await J(`return JSON.stringify(SMD_OTA._askSituation(false));`);
+    if (sitNow !== "sheet") console.log("   home probe: " + await ev(`var h = document.getElementById("homeV2"), c = document.elementFromPoint(innerWidth / 2, innerHeight / 2), a = document.activeElement, ch = []; for (var n = c; n && ch.length < 6; n = n.parentElement) ch.push(n.tagName + (n.id ? "#" + n.id : "") + (typeof n.className === "string" && n.className ? "." + n.className.split(" ").slice(0, 2).join(".") : "")); return JSON.stringify({ home: h && h.className, screens: h ? [].map.call(h.querySelectorAll(".v3-screen.on,.hv-casepanel.on"), function (x) { return x.id || x.className; }) : null, centre: ch, active: a && (a.tagName + "#" + a.id + "." + a.className), media: [].map.call(document.querySelectorAll("video,audio"), function (m) { return m.tagName + ":" + m.paused + ":" + m.readyState; }) });`));
+    ok(sitNow === "sheet", tag + ": on Home the first ask is the bottom sheet: " + sitNow);
     await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
     ok(await look() === "oa-sheet", tag + ": the bottom sheet appears on Home: " + await look());
     await sitShot("home-first", nm, dark);
