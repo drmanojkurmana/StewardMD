@@ -3435,8 +3435,9 @@
       }
     }
     return {
+      cleanedRows: finalRows,
       rawCount: rawRows.length,
-      cleanCount: cleanedRows.length,
+      cleanCount: finalRows.length,
       rejected: rejected,
       normalizedUnits: normalizedUnits,
       skippedBannerRows: (parseMeta && parseMeta.skippedBannerRows) || 0,
