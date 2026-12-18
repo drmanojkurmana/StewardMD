@@ -873,8 +873,8 @@
     askCss();
     var st = askStyle(), ver = versionLabel(r.version), banner = st === "banner";
     var el = document.createElement("div"); el.id = "smdOtaAsk"; el.className = "oa-" + st;
-    var title = banner ? "New version ready" : "StewardMD " + ver + " is ready";
-    var line = banner ? "Restart to use StewardMD " + ver : "Restart now to use it, or it opens the next time you start the app.";
+    var title = banner ? "Update ready" : "StewardMD " + ver + " is ready";
+    var line = banner ? "StewardMD " + ver : "Restart now to use it, or it opens the next time you start the app.";
     var goLbl = banner ? "Restart" : "Restart now";
     el.innerHTML = '<div class="oa-box" role="alertdialog"' + (banner ? "" : ' aria-modal="true"') + ' aria-labelledby="smdOtaAskT" aria-describedby="smdOtaAskD">' +
       '<span class="oa-ic" aria-hidden="true"></span>' +

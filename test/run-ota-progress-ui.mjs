@@ -205,6 +205,8 @@ try {
       ok(d && d.x >= 0 && d.x + d.w <= w && d.y >= 0 && d.y + d.bh <= h && Math.abs((d.x + d.w / 2) - w / 2) <= 1, tag + ": on screen and centred across");
       ok(d && /apple-touch-icon\.png/.test(d.ic) && d.icw >= 44, tag + ": the real StewardMD icon");
       ok(d && (dark ? /^rgb\(255, 255, 255/.test(d.fg) : /^rgb\(0, 0, 0/.test(d.fg)), tag + ": title colour fits the mode: " + (d && d.fg));
+      const cut = await J(`return JSON.stringify([].map.call(document.querySelectorAll("#smdOtaAsk h2, #smdOtaAsk p:not([hidden])"), function (x) { return x.scrollWidth > x.clientWidth + 1 ? x.textContent : ""; }).filter(Boolean));`);
+      ok(cut.length === 0, tag + ": no text is cut off: " + JSON.stringify(cut));
       if (style === "banner") ok(d && d.pe === "none" && /rgba\(0, 0, 0, 0\)|transparent/.test(d.dim), tag + ": the banner leaves the screen usable (no dimming)");
       if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-ask-" + style + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); }
     }
