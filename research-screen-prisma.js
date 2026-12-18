@@ -271,7 +271,13 @@
     h.push('</div>');
     container.innerHTML = h.join("\n");
     if (typeof SMD.setStepBannerGateLock === "function") {
-      var prismaEmpty = !(st.prisma && hasData) && st.loaded && !st.loading && !st.error;
+      var prismaHasCounts = false;
+      if (pr) {
+        for (var ci = 0; ci < COUNT_ROWS.length; ci++) {
+          if (Number(pr[COUNT_ROWS[ci][0]]) > 0) { prismaHasCounts = true; break; }
+        }
+      }
+      var prismaEmpty = !prismaHasCounts && st.loaded && !st.loading && !st.error;
       if (prismaEmpty) {
         SMD.setStepBannerGateLock("prisma", {
           blocked: true,

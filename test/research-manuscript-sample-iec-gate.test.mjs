@@ -197,3 +197,52 @@ test("v59 Systemic single-truth step banner locks across Thesis, SR, IPD, and Ch
     }
   }
 });
+
+test("v59 PRISMA screen runtime render with zero counts sets Fix: Go to Search banner lock without ReferenceError", () => {
+  const bannerCalls = [];
+  const docEl = {
+    getElementById: () => ({ id: "rmdPrismaCss" }),
+    createElement: () => ({ id: "", textContent: "" }),
+    head: {}
+  };
+  const ctx = {
+    console,
+    setTimeout,
+    clearTimeout,
+    document: docEl,
+    SMD_RESEARCH: {
+      esc: (s) => String(s == null ? "" : s),
+      p2: {
+        loadingHtml: () => "<div>Loading</div>",
+        errHtml: (e) => "<div>" + String(e) + "</div>",
+        fmtTs: (t) => String(t)
+      },
+      plots: { prismaFlowSvg: () => "<svg></svg>" },
+      api: {
+        request: () => Promise.resolve({
+          prisma: { databasesIdentified: 0, recordsScreened: 0, includedStudies: 0 },
+          generatedTs: Date.now()
+        })
+      },
+      store: {
+        getActiveProject: () => ({ id: "p_sr_empty", serverId: "p_sr_empty", title: "Empty SR", studyType: "Systematic Review", tutorial: false })
+      },
+      setStepBannerGateLock: (scr, stObj) => bannerCalls.push({ scr, stObj }),
+      screens: {}
+    }
+  };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "research-screen-prisma.js"), "utf8"), ctx);
+
+  const container = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
+  ctx.SMD_RESEARCH.screens.prisma.render(container);
+  return new Promise((r) => setTimeout(r, 30)).then(() => {
+    const last = bannerCalls[bannerCalls.length - 1];
+    assert.ok(last && last.scr === "prisma", "PRISMA render must invoke setStepBannerGateLock");
+    assert.equal(last.stObj.blocked, true, "Zero PRISMA counts must lock step banner");
+    assert.equal(last.stObj.ctaLabel, "Fix: Go to Search");
+    assert.equal(last.stObj.targetTab, "search");
+    assert.doesNotMatch(container.innerHTML, /hasData|ReferenceError/i);
+  });
+});
