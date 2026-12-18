@@ -3525,7 +3525,9 @@
         h += '  </div>';
         h += '  <div class="rmd-mc-meta-row">';
         h += '    <div class="rmd-mc-meta-field"><label for="rmdMcLbl_' + i + '">Label</label><input type="text" id="rmdMcLbl_' + i + '" data-rmd-mc-label="' + esc(name) + '" value="' + esc(curLabel) + '"></div>';
-        h += '    <div class="rmd-mc-meta-field"><label for="rmdMcUnit_' + i + '">Unit</label><input type="text" id="rmdMcUnit_' + i + '" data-rmd-mc-unit="' + esc(name) + '" value="' + esc(curUnit) + '" placeholder="e.g. %, mg/dL"></div>';
+        if (mc.types[name] === "numeric") {
+          h += '    <div class="rmd-mc-meta-field"><label for="rmdMcUnit_' + i + '">Unit</label><input type="text" id="rmdMcUnit_' + i + '" data-rmd-mc-unit="' + esc(name) + '" value="' + esc(curUnit) + '" placeholder="e.g. %, mg/dL"></div>';
+        }
         h += '  </div>';
         var levels = (inf && Array.isArray(inf.levels)) ? inf.levels : [];
         if ((mc.types[name] === "binary" || mc.types[name] === "categorical") && levels.length > 0 && levels.length <= 6) {

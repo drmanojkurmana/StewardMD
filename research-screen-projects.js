@@ -264,7 +264,7 @@
     if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
       var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
       h.push('  <details class="rmd-card" data-rmd="phase1-route-wizard"' + (phase1RouteResult ? ' open' : '') + ' style="margin-bottom:14px;">');
-      h.push('    <summary style="cursor:pointer;font:700 15px/1.35 var(--rmd-f);color:var(--rmd-ink);">Not sure which design? Answer 5 plain questions -&gt; (Recommends Study Route &amp; Journal Limits)</summary>');
+      h.push('    <summary style="cursor:pointer;font:700 15px/1.35 var(--rmd-f);color:var(--rmd-ink);">Not sure which design? Answer 5 plain questions to pick your study route &amp; journal limits</summary>');
       h.push('    <p class="rmd-muted" style="margin:6px 0 10px;font-size:13px;">' + esc(SMD.phase1.POSITIONING_PROMISE || "We catch the mistakes that get papers rejected before review.") + '</p>');
       h.push('    <div style="display:grid;gap:8px;">');
       for (var pqi = 0; pqi < p1Qs.length; pqi++) {
@@ -387,9 +387,18 @@
         }
 
         h.push('      <div class="rmd-project-meta">');
+        var stLower = String(p.studyType || "").toLowerCase();
+        var isPatientOrThesis = /thesis|dissertation|case report|case series|cohort|case-control|case control|cross-sectional|cross sectional|random|rct|observational/.test(stLower);
         h.push('        <div class="rmd-meta-item">');
-        h.push('          <span class="rmd-meta-val">' + studies.length + '</span>');
-        h.push('          <span class="rmd-meta-lbl">studies (' + verifiedCount + ' verified)</span>');
+        if (isPatientOrThesis && studies.length === 0) {
+          var metaTxt = /thesis|dissertation/.test(stLower) ? "Dissertation workspace"
+            : /case report/.test(stLower) ? "Single patient case"
+            : "Patient dataset workspace";
+          h.push('          <span class="rmd-meta-lbl">' + esc(metaTxt) + '</span>');
+        } else {
+          h.push('          <span class="rmd-meta-val">' + studies.length + '</span>');
+          h.push('          <span class="rmd-meta-lbl">studies (' + verifiedCount + ' verified)</span>');
+        }
         h.push('        </div>');
         if (p.updatedAt) {
           h.push('        <div class="rmd-meta-date">Updated ' + esc(formatDate(p.updatedAt)) + '</div>');

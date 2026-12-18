@@ -1557,7 +1557,11 @@
       }
     }
     if (out.blocked && !out.watermark) {
-      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION (NO ETHICS / NO REAL DATA)";
+      var missingTags = [];
+      if (out.iecMissing || out.iecMismatch) missingTags.push("NO VALID ETHICS");
+      if (out.sampleDataOnly) missingTags.push("SAMPLE DATA ONLY");
+      else if (out.noRealDataset) missingTags.push("NO REAL DATA");
+      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION" + (missingTags.length ? (" - " + missingTags.join(" / ")) : "");
     }
     return out;
   }
@@ -9679,7 +9683,7 @@
 
     if (manGateBlock.blocked) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-prereq-gate="1" style="margin:10px 16px;">');
-      h.push('  <strong>Prepare-only mode (' + esc(manGateBlock.watermark) + '):</strong> Manuscript generation, final clinician approval, and submission export are locked.');
+      h.push('  <strong>Prepare-only mode:</strong> ' + esc(manGateBlock.watermark) + '. Manuscript generation, final clinician approval, and submission export are locked.');
       h.push('  <ul style="margin:6px 0 8px 18px;padding:0;">');
       for (var mbi = 0; mbi < manGateBlock.reasons.length; mbi++) {
         h.push('    <li>' + esc(manGateBlock.reasons[mbi]) + '</li>');
