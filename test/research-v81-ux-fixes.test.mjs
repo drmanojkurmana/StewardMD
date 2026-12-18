@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const ROOT = process.cwd();
+
+test("v81 UX fix 1: Master Chart hides Unit input on non-numeric columns", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-screen-masterchart.js"), "utf8");
+  new vm.Script(src, { filename: "research-screen-masterchart.js" });
+  assert.match(src, /if \(mc\.types\[name\] === "numeric"\) \{\s*\n\s*h \+= '    <div class="rmd-mc-meta-field"><label for="rmdMcUnit_'/);
+});
+
+test("v81 UX fix 2: Manuscript prepare-only watermark derives exact missing reason without nested parens", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  new vm.Script(src, { filename: "research-screen-manuscript.js" });
+  assert.equal(src.includes("PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION (NO ETHICS / NO REAL DATA)"), false);
+  assert.equal(src.includes("<strong>Prepare-only mode (' + esc(manGateBlock.watermark) + '):</strong>"), false);
+  assert.match(src, /missingTags\.push\("NO VALID ETHICS"\)/);
+  assert.match(src, /missingTags\.push\("NO REAL DATA"\)/);
+  assert.match(src, /<strong>Prepare-only mode:<\/strong>/);
+});
+
+test("v81 UX fix 3 & 4: Projects hub removes raw -> arrow and replaces 0 studies jargon on patient/thesis cards", () => {
+  const src = fs.readFileSync(path.join(ROOT, "research-screen-projects.js"), "utf8");
+  new vm.Script(src, { filename: "research-screen-projects.js" });
+  assert.equal(src.includes("Answer 5 plain questions -&gt;"), false);
+  assert.match(src, /Answer 5 plain questions to pick your study route/);
+  assert.match(src, /Dissertation workspace/);
+  assert.match(src, /Single patient case/);
+  assert.match(src, /Patient dataset workspace/);
+});
+
+test("v82 timeout guards: Checklist and Submit never spin infinitely on slow/offline networks", () => {
+  const clSrc = fs.readFileSync(path.join(ROOT, "research-screen-checklist.js"), "utf8");
+  new vm.Script(clSrc, { filename: "research-screen-checklist.js" });
+  assert.match(clSrc, /Checklist took too long to load/);
+  assert.match(clSrc, /st\._loadTimer = setTimeout/);
+
+  const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  new vm.Script(rsSrc, { filename: "research.js" });
+  assert.match(rsSrc, /data-rmd-ready-timeout="1"/);
+  assert.match(rsSrc, /Submission check timed out/);
+});

@@ -4523,6 +4523,30 @@
     var waitThesis = (G.SMD_RESEARCH_THESIS && typeof G.SMD_RESEARCH_THESIS.pendingSave === "function")
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
+    var readyDone = false;
+    var readyTimer = setTimeout(function () {
+      if (readyDone) return;
+      readyDone = true;
+      if (startScreen === "ready" && currentScreen !== "ready") return;
+      if (container && (!container.isConnected && root)) {
+        var lb = root.querySelector("#rmdScreenBody");
+        if (lb) container = lb;
+      }
+      if (!container) return;
+      container.innerHTML =
+        '<section class="rmd-card" role="alert" data-rmd-ready-timeout="1">' +
+        '<h3>Submission check timed out</h3>' +
+        '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+        '<button type="button" class="rmd-btn rmd-btn-pri" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn" data-rmd-go="checklist">Checklist</button>' +
+        '</div></section>';
+      container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
+        b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
+      });
+    }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
@@ -4543,6 +4567,9 @@
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
       }
       return Promise.all(reqs).then(function (res) {
+      if (readyDone) return;
+      readyDone = true;
+      try { clearTimeout(readyTimer); } catch (_rt) {}
       if (startScreen === "ready" && currentScreen !== "ready") return;
       if (container && typeof container.isConnected === "boolean" && !container.isConnected) {
         var liveBody = root ? root.querySelector("#rmdScreenBody") : null;
@@ -4630,16 +4657,22 @@
       ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver");
+      var iecJunkRef = !!iecRef && (/^(.)\1{2,}$/i.test(iecRef) || /^(test|tbd|na|n\/a|none|placeholder|sample|example|demo|xxx+|abc+|asdf+)$/i.test(iecRef));
+      var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
-      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch || iecJunkRef);
       if (needsIecGate) {
         items.push({
           done: iecCleared,
           yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
           no: iecMismatch
             ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
-            : "Ethics committee approval or waiver is not recorded yet.",
+            : (iecJunkRef
+              ? ("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before submitting.")
+              : (iecBlankWhenApproved
+                ? "Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step."
+                : "Ethics committee approval or waiver is not recorded yet.")),
           screen: "iec"
         });
       }

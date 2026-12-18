@@ -10,6 +10,12 @@
    that only points at the app's own cards, calculators, drills and explorers.
    Kill switch: localStorage smd_tokos_clinic = "0", or ?tokosclinic=0 for this load. The newer parts (visits, checklist,
    contraception table, by-problem list, copy buttons) have their own: smd_tokos_clinic_more = "0", or ?tokosmore=0. All content is review "ai_drafted".
+   Fourth round (smd_tokos_clinic_x = "0" or ?tokosx=0 hides it): twelve emergency cards with a dark emergency mode and one
+   event timer, decision trees, a protocol library, favourites, a note per card and your own cards (all on this phone only),
+   share and print, and a contraction timer.
+   Fifth round (smd_tokos_clinic_y = "0" or ?tokosy=0 hides it): the cards built from the answers to the twelve open questions
+   (severe BP first hour, CTG in NICE and ACOG views, low-dose oxytocin, lab values, Doppler, BPP, IVF dating, fullPIERS,
+   sFlt-1/PlGF) with their calculators, and a second guideline folded under a card.
    Pure helpers are exported under node (module.exports) and as window.TOKOS_CLINIC in the browser. */
 (function (G) {
   "use strict";
@@ -57,6 +63,7 @@
   }
   // Checks the clinic data. known: {tools: [], drills: [], explorers: [], mec: []} ids the app has (any list may be omitted).
   // Returns a list of problems; an empty list means the data is fit to show.
+  var CALCS = ["fullpiers", "sflt", "ivf", "oxy"];
   function validate(d, known) {
     var p = [];
     known = known || {};
@@ -89,8 +96,18 @@
       refList(w, q.refs, false);
       if (q.tool && !has("tools", q.tool)) p.push(w + ": unknown tool " + q.tool);
       if (q.drill && !has("drills", q.drill)) p.push(w + ": unknown drill " + q.drill);
+      if (q.note) {
+        if (!q.note.title || !Array.isArray(q.note.rows) || !q.note.rows.length) p.push(w + " note: title and rows are required");
+        (q.note.rows || []).forEach(function (r) { if (!Array.isArray(r) || r.length !== 2 || !r[0] || !r[1]) p.push(w + " note: each row is [label, value]"); });
+        refList(w + " note", q.note.refs, false);
+      }
+      if (q.calc) {
+        if (CALCS.indexOf(q.calc.kind) < 0) p.push(w + ": unknown calculator " + q.calc.kind);
+        refList(w + " calculator", q.calc.refs, false);
+      }
     });
-    var EMS = (d.emergencies || []).map(function (x) { return x.id; }), QS = (d.quick || []).map(function (x) { return x.id; });
+    var EMS = (d.emergencies || []).map(function (x) { return x.id; }), QS = (d.quick || []).map(function (x) { return x.id; }),
+      TREES = (d.trees || []).map(function (x) { return x.id; });
     // Links into the rest of StewardMD carry their own title; an id is checked when a list of known ids is given.
     var APPK = { calc: "calc", proto: "proto", path: "path", kit: "kit", neo: "", drug: "drugs", adultref: "" };
     function appLink(where, l, needId) {
@@ -104,7 +121,7 @@
       if (l && Object.prototype.hasOwnProperty.call(APPK, l.kind)) return appLink(where, l, l.kind !== "kit");
       if (!l || !l.kind || !l.id) return p.push(where + ": a link needs kind and id");
       var k = l.kind, ok = k === "ref" ? QS.indexOf(l.id) >= 0 : k === "em" ? EMS.indexOf(l.id) >= 0 : k === "tool" ? has("tools", l.id) :
-        k === "drill" ? has("drills", l.id) : k === "explorer" ? has("explorers", l.id) : k === "mec" ? has("mec", l.id) : false;
+        k === "drill" ? has("drills", l.id) : k === "explorer" ? has("explorers", l.id) : k === "mec" ? has("mec", l.id) : k === "tree" ? TREES.indexOf(l.id) >= 0 : false;
       if (!ok) p.push(where + ": unknown " + k + " " + l.id);
     }
     if (d.antenatal) {
@@ -126,6 +143,58 @@
       var w = "problem " + (n.title || i + 1);
       if (!n.title || !n.group || !Array.isArray(n.links) || !n.links.length) p.push(w + ": title, group and links are required");
       (n.links || []).forEach(function (l) { link(w, l); });
+      (n.xlinks || []).forEach(function (l) { link(w, l); });
+      (n.ylinks || []).forEach(function (l) { link(w, l); });
+    });
+    (d.quick || []).forEach(function (q) { (q.links || []).forEach(function (l) { link("reference " + q.id + " links", l); }); });
+    (d.emergencies || []).forEach(function (e) { (e.related || []).forEach(function (l) { link("emergency " + e.id + " related", l); }); });
+    // "learn": lesson ids in Learn (tokos/learn/index.json); checked when the lesson list is known.
+    ["emergencies", "quick", "trees"].forEach(function (arr) {
+      (d[arr] || []).forEach(function (x) {
+        if (x.learn == null) return;
+        if (!Array.isArray(x.learn) || !x.learn.length) return p.push(arr + " " + x.id + ": learn must be a list of lesson ids");
+        if (known.lessons) x.learn.forEach(function (l) { if (known.lessons.indexOf(l) < 0) p.push(arr + " " + x.id + ": unknown lesson " + l); });
+      });
+    });
+    // A tick-box checker on a quick card: groups of items, each with how many ticks are enough.
+    (d.quick || []).forEach(function (q) {
+      var c = q.check;
+      if (c == null) return;
+      var w = "quick " + q.id + " check";
+      if (!Array.isArray(c.groups) || !c.groups.length || !c.yes || !c.no) return p.push(w + ": groups, yes and no are required");
+      c.groups.forEach(function (g, i) {
+        if (!g.label || !(g.need >= 1) || Math.floor(g.need) !== g.need || !Array.isArray(g.items) || g.items.length < g.need) p.push(w + " group " + i + ": label, a whole need and at least that many items");
+      });
+      refList(w, c.refs);
+    });
+    // A decision tree: every answer leads to a node that exists, every node can be reached from the start, and every
+    // outcome names its guideline (or is marked generic, as "refer" or "examine" advice that needs none).
+    (d.trees || []).forEach(function (t) {
+      var w = "tree " + t.id, nodes = t.nodes || {}, seen = {}, stack = nodes[t.start] ? [t.start] : [];
+      if (!t.id || !t.title || !t.group || !t.start || !nodes[t.start]) p.push(w + ": id, title, group and a start node are required");
+      refList(w, t.refs, true);
+      while (stack.length) {
+        var at = stack.pop();
+        if (seen[at]) continue;
+        seen[at] = 1;
+        ((nodes[at] && nodes[at].opts) || []).forEach(function (o) { if (Array.isArray(o) && nodes[o[1]]) stack.push(o[1]); });
+      }
+      Object.keys(nodes).forEach(function (k) {
+        var nd = nodes[k] || {}, ww = w + " node " + k;
+        if (!seen[k]) p.push(ww + ": cannot be reached from the start");
+        if (k.charAt(0) === "@") {
+          if (!nd.out) p.push(ww + ": an outcome needs text");
+          if (nd.refs || !nd.generic) refList(ww, nd.refs, !!nd.generic);
+          (nd.links || []).forEach(function (l) { link(ww, l); });
+        } else {
+          if (!nd.q || !Array.isArray(nd.opts) || nd.opts.length < 2) p.push(ww + ": a question needs text and at least two answers");
+          (nd.opts || []).forEach(function (o) { if (!Array.isArray(o) || o.length !== 2 || !o[0] || !nodes[o[1]]) p.push(ww + ": each answer is [label, an existing node]"); });
+        }
+      });
+    });
+    (d.library || []).forEach(function (l, i) {
+      if (!l || (l.kind !== "proto" && l.kind !== "path")) return p.push("library " + (i + 1) + ": kind must be proto or path");
+      appLink("library " + (l.title || i + 1), l, true);
     });
     if (d.mecRefs) refList("contraception table", d.mecRefs, false);
     (d.calcGroups || []).forEach(function (g) { (g.tools || []).forEach(function (id) { if (!has("tools", id)) p.push("calculators " + g.title + ": unknown tool " + id); }); });
@@ -147,7 +216,43 @@
     return p;
   }
 
-  var API = { dayNum: dayNum, dayStr: dayStr, dating: dating, fmtDate: fmtDate, matches: matches, visitAt: visitAt, validate: validate };
+  // fullPIERS (von Dadelszen 2011): chance of an adverse maternal outcome within 48 hours. Creatinine in umol/L, platelets x10^9/L.
+  function fullpiers(i) {
+    var ga = +i.ga, sp = +i.spo2, pl = +i.plt, cr = +i.cr, ast = +i.ast;
+    if ([i.ga, i.spo2, i.plt, i.cr, i.ast].some(function (v) { return v == null || String(v).trim() === ""; })) return null;
+    if (!(ga >= 20 && ga <= 44 && sp >= 50 && sp <= 100 && pl > 0 && pl < 1500 && cr > 0 && cr < 2000 && ast >= 0 && ast < 5000)) return null;
+    var z = 2.68 - 0.0541 * ga + 1.23 * (i.cp ? 1 : 0) - 0.0271 * cr + 0.207 * pl + 0.00004 * pl * pl + 0.0101 * ast - 0.00000305 * ast * ast +
+      0.00025 * cr * pl - 0.0000699 * pl * ast - 0.00256 * pl * sp;
+    return 1 / (1 + Math.exp(-z));
+  }
+  // sFlt-1/PlGF (Roche Elecsys only), cut-offs as NICE gives them.
+  function sflt(i) {
+    if (i.assay !== "elecsys") return { err: "assay" };
+    var w = +i.weeks, dd = +(i.days || 0), r = +i.ratio;
+    if (i.ratio == null || String(i.ratio).trim() === "" || String(i.weeks == null ? "" : i.weeks).trim() === "" ||
+      !(w >= 0 && w <= 44 && dd >= 0 && dd <= 6 && r >= 0 && isFinite(r))) return { err: "input" };
+    var g = w * 7 + dd;
+    if (g < 140) return { err: "early" };
+    var hi = g < 238 ? 85 : 110;
+    return { dx: r <= 33 ? "low" : r >= hi ? "high" : "mid", hi: hi, pr: g >= 168 && g <= 258 ? (r <= 38 ? "out" : "in") : null };
+  }
+  function ymd(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
+  // ACOG CO 700: the due date is 263 days after a day-3 transfer and 261 days after a day-5 transfer.
+  function ivfDue(transfer, day, today) {
+    var t = ymd(transfer), n = ymd(today), add = +day === 3 ? 263 : +day === 5 ? 261 : 0;
+    if (!add || isNaN(t) || isNaN(n)) return { err: "input" };
+    var e = t + add * 864e5, ga = 280 - Math.round((e - n) / 864e5);
+    if (ga < 280 - add) return { err: "future" };
+    if (ga > 300) return { err: "past" };
+    return { edd: new Date(e).toISOString().slice(0, 10), weeks: Math.floor(ga / 7), days: ga % 7 };
+  }
+  // Pump rate for an oxytocin dose: mL/h = mU/min x 60 x bag mL / (bag IU x 1000).
+  function oxyRate(mu, iu, ml) {
+    mu = +mu; iu = +iu; ml = +ml;
+    if (!(mu > 0 && mu <= 100 && iu > 0 && iu <= 100 && ml > 0 && ml <= 2000)) return null;
+    return { mlh: Math.round(mu * 60 * ml / (iu * 1000) * 10) / 10, per: Math.round(iu * 1000 / ml * 100) / 100, high: mu > 20 };
+  }
+  var API = { fullpiers: fullpiers, sflt: sflt, ivfDue: ivfDue, oxyRate: oxyRate, dayNum: dayNum, dayStr: dayStr, dating: dating, fmtDate: fmtDate, matches: matches, visitAt: visitAt, validate: validate };
   if (node) { module.exports = API; return; }
   G.TOKOS_CLINIC = API;
 
@@ -243,6 +348,108 @@
     boardGa: T("{w} weeks {d} days", "{w} सप्ताह {d} दिन"),
     boardOff: T("This phone cannot save the board.", "यह फ़ोन बोर्ड सहेज नहीं सकता।"),
     reviewed: T("Reviewed by {r}. Follow your unit's protocol.", "{r} द्वारा समीक्षित। अपनी यूनिट के प्रोटोकॉल का पालन करें।"),
+    back: T("Back", "वापस"),
+    sos: T("Emergency", "आपात"),
+    sosLine: T("Every emergency card, large and dark", "हर आपात कार्ड, बड़ा और डार्क"),
+    sosTitle: T("Emergency mode", "आपात मोड"),
+    trees: T("Decide step by step", "चरण दर चरण निर्णय"),
+    treeLine: T("{n} questions or fewer", "अधिकतम {n} प्रश्न"),
+    treeBack: T("Previous question", "पिछला प्रश्न"),
+    treeAgain: T("Start again", "फिर से शुरू करें"),
+    treeOut: T("What to do", "क्या करें"),
+    treeSoFar: T("Your answers", "आपके उत्तर"),
+    library: T("Disease library", "रोग पुस्तकालय"),
+    libProto: T("Protocol", "प्रोटोकॉल"),
+    libPath: T("Clinical pathway", "क्लिनिकल पाथवे"),
+    favs: T("Favourites", "पसंदीदा"),
+    favAdd: T("Add to favourites", "पसंदीदा में जोड़ें"),
+    favDel: T("Remove from favourites", "पसंदीदा से हटाएँ"),
+    myNote: T("My note", "मेरा नोट"),
+    noteWarn: T("Saved on this phone only and never synced. Never write patient details.", "केवल इस फ़ोन पर सहेजा जाता है, कभी सिंक नहीं होता। मरीज़ की जानकारी कभी न लिखें।"),
+    noteSave: T("Save note", "नोट सहेजें"),
+    noteSaved: T("Note saved", "नोट सहेजा गया"),
+    noteOff: T("This phone cannot save notes.", "यह फ़ोन नोट सहेज नहीं सकता।"),
+    mine: T("My protocol cards", "मेरे प्रोटोकॉल कार्ड"),
+    mineLine: T("Your unit's own steps, on this phone only", "आपकी यूनिट के अपने कदम, केवल इस फ़ोन पर"),
+    mineNew: T("New card", "नया कार्ड"),
+    mineT: T("Title", "शीर्षक"),
+    mineB: T("Steps or notes", "कदम या नोट"),
+    mineSave: T("Save card", "कार्ड सहेजें"),
+    mineEdit: T("Edit card", "कार्ड बदलें"),
+    mineDel: T("Delete card", "कार्ड हटाएँ"),
+    mineDelQ: T("Delete this card from this phone?", "यह कार्ड इस फ़ोन से हटाएँ?"),
+    learnThis: T("Learn this", "यह सीखें"),
+    checkT: T("Check her risk", "जोखिम जाँचें"),
+    checkNote: T("Ticks stay on this screen only and are not saved.", "टिक केवल इसी स्क्रीन पर रहते हैं, सेव नहीं होते।"),
+    checkNone: T("Tick what applies.", "जो लागू हो उसे टिक करें।"),
+    learnLine: T("The lessons behind this card, in Learn", "इस कार्ड के पीछे के पाठ, Learn में"),
+    sosShort: T("Emergency", "आपातकाल"),
+    mineEmpty: T("No cards yet. Add your unit's own protocol.", "अभी कोई कार्ड नहीं। अपनी यूनिट का प्रोटोकॉल जोड़ें।"),
+    mineNeed: T("Enter a title.", "शीर्षक दर्ज करें।"),
+    mineFull: T("You can keep 40 cards. Delete one first.", "आप 40 कार्ड रख सकते हैं। पहले एक हटाएँ।"),
+    mineFoot: T("Written by you. Not checked by StewardMD.", "आपके द्वारा लिखा गया। StewardMD द्वारा जाँचा नहीं गया।"),
+    share: T("Share", "शेयर करें"),
+    print: T("Print", "प्रिंट करें"),
+    shareFoot: T("From StewardMD Tokós. Check against your unit's protocol.", "StewardMD Tokós से। अपनी यूनिट के प्रोटोकॉल से मिलाएँ।"),
+    timer: T("Event timer", "घटना टाइमर"),
+    timerStart: T("Start timer", "टाइमर शुरू करें"),
+    timerStop: T("Stop timer", "टाइमर रोकें"),
+    timerMark: T("Mark a step", "कदम चिह्नित करें"),
+    timerReset: T("Reset timer", "टाइमर रीसेट करें"),
+    timerNote: T("For the record of the event. Times are not saved.", "घटना के रिकॉर्ड के लिए। समय सहेजे नहीं जाते।"),
+    timerMarkAt: T("Step at {t}", "{t} पर कदम"),
+    tools: T("Bedside tools", "बेडसाइड टूल"),
+    ctx: T("Contraction timer", "संकुचन टाइमर"),
+    ctxLine: T("Time contractions and count them in 10 minutes", "संकुचन का समय और 10 मिनट में गिनती"),
+    ctxGo: T("Contraction started", "संकुचन शुरू हुआ"),
+    ctxEnd: T("Contraction ended", "संकुचन खत्म हुआ"),
+    ctxNow: T("Contraction for {t}", "संकुचन {t} से"),
+    ctxCount: T("{n} in the last 10 minutes", "पिछले 10 मिनट में {n}"),
+    ctxLast: T("Last one lasted {d} seconds", "पिछला {d} सेकंड चला"),
+    ctxGap: T("{t} from the start of one to the next", "एक की शुरुआत से अगले तक {t}"),
+    ctxReset: T("Clear all", "सब हटाएँ"),
+    ctxNote: T("Timing only, kept in memory and never saved. Read it with the partograph or Labour Care Guide and your unit's protocol.",
+      "केवल समय, मेमोरी में रखा जाता है, कभी सहेजा नहीं जाता। इसे पार्टोग्राफ़ या लेबर केयर गाइड और अपनी यूनिट के प्रोटोकॉल के साथ पढ़ें।"),
+    ctxNone: T("No contractions timed yet.", "अभी कोई संकुचन नहीं मापा गया।"),
+    drugQ: T("Search the drug database for \u201c{q}\u201d", "दवा डेटाबेस में \u201c{q}\u201d खोजें"),
+    cfT: T("Calculator", "कैलकुलेटर"),
+    cfNone: T("Fill in every box.", "हर बॉक्स भरें।"),
+    cfGa: T("Gestation (weeks)", "गर्भावधि (सप्ताह)"),
+    cfCp: T("Chest pain or breathlessness", "सीने में दर्द या साँस फूलना"),
+    cfSp: T("SpO2 (%)", "SpO2 (%)"),
+    cfPl: T("Platelets (x10^9/L)", "प्लेटलेट (x10^9/L)"),
+    cfCr: T("Creatinine", "क्रिएटिनिन"),
+    cfUnit: T("Creatinine unit", "क्रिएटिनिन की इकाई"),
+    cfAst: T("AST (U/L)", "AST (U/L)"),
+    cfPiers: T("Chance of a serious maternal complication within 48 hours: {p}%. This is not a rule for when to deliver.",
+      "48 घंटे के भीतर माँ में गंभीर जटिलता की संभावना: {p}%। यह प्रसव कब कराना है, इसका नियम नहीं है।"),
+    cfAssay: T("Assay", "जाँच (एसे)"),
+    cfPick: T("Choose", "चुनें"),
+    cfOther: T("Another assay", "कोई और जाँच"),
+    cfAssayNo: T("These cut-offs are for Roche Elecsys only. Read another assay against its own cut-offs.",
+      "ये कट-ऑफ़ केवल Roche Elecsys के लिए हैं। किसी और जाँच को उसके अपने कट-ऑफ़ से पढ़ें।"),
+    cfWeeks: T("Gestation, weeks", "गर्भावधि, सप्ताह"),
+    cfDays: T("and days", "और दिन"),
+    cfRatio: T("sFlt-1/PlGF ratio", "sFlt-1/PlGF अनुपात"),
+    cfEarly: T("No cut-off before 20 weeks.", "20 सप्ताह से पहले कोई कट-ऑफ़ नहीं।"),
+    cfLow: T("33 or less: pre-eclampsia unlikely.", "33 या कम: प्री-एक्लेम्पसिया की संभावना कम।"),
+    cfHigh: T("{h} or more: supports pre-eclampsia.", "{h} या अधिक: प्री-एक्लेम्पसिया का समर्थन करता है।"),
+    cfMid: T("Between 34 and {h}: neither rules in nor out. Go by the clinical picture.",
+      "34 और {h} के बीच: न पुष्टि, न खंडन। क्लिनिकल स्थिति के अनुसार चलें।"),
+    cfPrOut: T("38 or less: pre-eclampsia ruled out for the next week.", "38 या कम: अगले सप्ताह के लिए प्री-एक्लेम्पसिया की संभावना नहीं।"),
+    cfPrIn: T("Over 38: points to pre-eclampsia within 4 weeks.", "38 से अधिक: 4 सप्ताह के भीतर प्री-एक्लेम्पसिया की ओर इशारा।"),
+    cfTransfer: T("Embryo transfer date", "भ्रूण ट्रांसफ़र की तारीख"),
+    cfEmbryo: T("Embryo age at transfer", "ट्रांसफ़र के समय भ्रूण की आयु"),
+    cfDay5: T("Day 5 (blastocyst)", "दिन 5 (ब्लास्टोसिस्ट)"),
+    cfDay3: T("Day 3", "दिन 3"),
+    cfFuture: T("The transfer date is after today.", "ट्रांसफ़र की तारीख आज के बाद की है।"),
+    cfPast: T("That transfer is more than 43 weeks ago.", "वह ट्रांसफ़र 43 सप्ताह से अधिक पहले का है।"),
+    cfDose: T("Dose (mU a minute)", "खुराक (mU प्रति मिनट)"),
+    cfIu: T("Oxytocin in the bag (IU)", "बैग में ऑक्सीटोसिन (IU)"),
+    cfMl: T("Bag volume (mL)", "बैग की मात्रा (mL)"),
+    cfRate: T("Pump at {r} mL an hour ({c} mU in each mL).", "पंप {r} mL प्रति घंटा ({c} mU प्रति mL)।"),
+    cfHighDose: T("Above 20 mU a minute: only with senior review and a written unit protocol.",
+      "20 mU प्रति मिनट से अधिक: केवल वरिष्ठ समीक्षा और लिखित यूनिट प्रोटोकॉल के साथ।"),
     enNote: T("", "क्लिनिकल पाठ अंग्रेज़ी में है, ताकि खुराक दिशानिर्देश के शब्दों से मेल खाए।")
   };
   function L() { return I.lang(); }
@@ -277,6 +484,13 @@
   // The links into the rest of StewardMD, the drug finder and the newer reference cards (smd_tokos_clinic_wide "0" hides them).
   function wide() { return more() && flag("tokoswide", "smd_tokos_clinic_wide"); }
   function boardOn() { return wide() && flag("tokosboard", "smd_tokos_board"); }
+  // The fourth round (smd_tokos_clinic_x "0" hides it): the cards marked x in clinic.json, decision trees, the disease
+  // library, emergency mode, favourites, notes, your own protocol cards, share and print, and the timers.
+  function xOn() { return wide() && flag("tokosx", "smd_tokos_clinic_x"); }
+  // The fifth round (smd_tokos_clinic_y "0" hides it): the cards marked y in clinic.json, built from the answers to the
+  // twelve open clinical questions, with their calculators (fullPIERS, sFlt-1/PlGF, IVF due date, oxytocin rate).
+  function yOn() { return xOn() && flag("tokosy", "smd_tokos_clinic_y"); }
+  function vis(x) { return !!x && (!x.x || xOn()) && (!x.y || yOn()); }
   function mecModel() { var m = G.TOKOS_MODELS && G.TOKOS_MODELS.mec; return m && m.matrix && m.inputs && m.inputs[0] ? m : null; }
 
   var C = { data: null, loading: null, err: false, q: "" };
@@ -285,7 +499,8 @@
       tools: host._tools.map(function (x) { return x.id; }),
       drills: host._sims.map(function (x) { return x.id; }),
       explorers: host._explore.map(function (x) { return x.id; }),
-      mec: mecModel() ? mecModel().inputs[0].options.map(function (o) { return o.value; }) : []
+      mec: mecModel() ? mecModel().inputs[0].options.map(function (o) { return o.value; }) : [],
+      lessons: C.lessons ? Object.keys(C.lessons) : null
     };
   }
   function load() {
@@ -294,7 +509,10 @@
     C.loading = I.getJSON("clinic.json").then(function (d) {
       C.data = d;
       // The Review Desk ledger: a card a named reviewer approved says so. A missing ledger changes nothing.
-      return Promise.resolve(I.getJSON("reviews.json")).then(function (r) { C.ledger = (r && r.items) || {}; }, function () { C.ledger = {}; }).then(function () { return d; });
+      return Promise.resolve(I.getJSON("reviews.json")).then(function (r) { C.ledger = (r && r.items) || {}; }, function () { C.ledger = {}; })
+        // The Learn index gives the "Learn this" links their titles; without it the links are simply left off.
+        .then(function () { return Promise.resolve(I.getJSON("learn/index.json")).then(function (x) { C.lessons = (x && x.lessons) || null; }, function () { C.lessons = null; }); })
+        .then(function () { return d; });
     }, function () { C.err = true; C.loading = null; return null; });
     return C.loading;
   }
@@ -303,8 +521,10 @@
   function tool(id) { for (var i = 0; i < host._tools.length; i++) if (host._tools[i].id === id) return host._tools[i]; return null; }
   function sim(id) { for (var i = 0; i < host._sims.length; i++) if (host._sims[i].id === id) return host._sims[i]; return null; }
   function exp(id) { for (var i = 0; i < host._explore.length; i++) if (host._explore[i].id === id) return host._explore[i]; return null; }
-  function em(id) { var r = null; (C.data.emergencies || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
-  function qref(id) { var r = null; (C.data.quick || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function em(id) { var r = null; (C.data.emergencies || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
+  function qref(id) { var r = null; (C.data.quick || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
+  function tree(id) { var r = null; if (xOn()) (C.data.trees || []).forEach(function (x) { if (x.id === id && vis(x)) r = x; }); return r; }
+  function navLinks(n) { return n.links.concat(xOn() && n.xlinks ? n.xlinks : [], yOn() && n.ylinks ? n.ylinks : []); }
   function plain(o) { return o && typeof o === "object" ? (o.en || "") + " " + (o.hi || "") : String(o || ""); }
 
   function frame(sub, body, focusSel) {
@@ -322,7 +542,7 @@
       return;
     }
     var d = C.data;
-    var grid = (d.emergencies || []).map(function (e) {
+    var grid = (d.emergencies || []).filter(vis).map(function (e) {
       var k = [e.title, e.line, e.id, e.recognise].concat((e.drugs || []).map(function (x) { return x.name; }), e.steps.map(function (x) { return x.t; })).join(" ");
       return '<li data-k="' + esc(k) + '"><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '">' +
         '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
@@ -335,9 +555,9 @@
       (d.dating.tool && tool(d.dating.tool) ? '<button type="button" class="sp-btn sec" data-act="tcltool" data-t="' + esc(d.dating.tool) + '">' + ico("calc") + " " + s("eddTool") + "</button>" : "") +
       "</div></section>" : "";
     var groups = [];
-    (d.quick || []).forEach(function (q) { if (groups.indexOf(q.group) < 0) groups.push(q.group); });
+    (d.quick || []).forEach(function (q) { if (vis(q) && groups.indexOf(q.group) < 0) groups.push(q.group); });
     var quick = groups.map(function (g) {
-      return '<h3 class="tcl-h3">' + en(g) + '</h3><ul class="sp-rows">' + d.quick.filter(function (q) { return q.group === g; }).map(function (q) {
+      return '<h3 class="tcl-h3">' + en(g) + '</h3><ul class="sp-rows">' + d.quick.filter(function (q) { return q.group === g && vis(q); }).map(function (q) {
         var k = q.title + " " + g + " " + q.rows.map(function (r) { return r.join(" "); }).join(" ");
         return I.row("tclref", ' data-t="' + esc(q.id) + '"', I.tile("list"), en(q.title), en(q.rows[0][0] + ": " + q.rows[0][1]), "").replace("<li>", '<li data-k="' + esc(k) + '">');
       }).join("") + (g === "Gynaecology" && more() && mecModel() ? I.row("tclmec", "", I.tile("shield"), s("mecTitle"), s("mecLine"), "")
@@ -362,11 +582,11 @@
         return I.row("tclvisit", ' data-t="' + esc(v.id) + '"', I.tile("pregnant"), en(v.title) + tag, en(v.when), "").replace("<li>", '<li data-k="' + esc(k) + '">');
       }).join("") + "</ul></section>" : "";
     var navGroups = [];
-    if (more()) (d.navigator || []).forEach(function (n) { if (navGroups.indexOf(n.group) < 0) navGroups.push(n.group); });
+    if (more()) (d.navigator || []).forEach(function (n) { if (vis(n) && navGroups.indexOf(n.group) < 0) navGroups.push(n.group); });
     var nav = navGroups.map(function (g) {
       var rows = d.navigator.map(function (n, i) {
-        if (n.group !== g) return "";
-        var names = n.links.map(linkName).filter(Boolean);
+        if (n.group !== g || !vis(n)) return "";
+        var names = navLinks(n).map(linkName).filter(Boolean);
         if (!names.length) return "";
         return I.row("tclprob", ' data-t="' + i + '"', I.tile("compass"), en(n.title), names.join(", "), "").replace("<li>", '<li data-k="' + esc(n.title + " " + g + " " + names.join(" ")) + '">');
       }).join("");
@@ -378,17 +598,20 @@
     var drugRow = wide() && drugOn() ? '<section data-sec="1" aria-labelledby="tclDrH"><h2 class="sp-h2" id="tclDrH">' + s("drugTitle") + '</h2><ul class="sp-rows">' +
       I.row("tcldrugs", "", I.tile("drug"), s("drugTitle"), s("drugLine"), "").replace("<li>", '<li data-k="' + esc("drugs medicines pregnancy breastfeeding lactation safety category " + (d.drugChips || []).join(" ") + " " + plain(STR.drugTitle)) + '">') + "</ul></section>" : "";
     I.root() && G.document.documentElement.classList.remove("tcl-lift");
+    var X = xOn() ? xHome(d) : {};
     frame(s("sub"),
+      (X.sos || "") +
       '<div class="tcl-search"><span aria-hidden="true">' + ico("search") + '</span><input type="search" id="tclQ" autocomplete="off" aria-label="' + s("search") +
         '" placeholder="' + s("search") + '" value="' + esc(C.q) + '"></div>' +
-      '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" +
-      (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
+      '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" + (X.drugQ || "") +
+      (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + (X.favs || "") +
       '<section data-sec="1" aria-labelledby="tclEmH"><h2 class="sp-h2" id="tclEmH">' + s("emerg") + '</h2><ul class="tcl-grid">' + grid + "</ul></section>" +
-      dt + boardRow + an +
+      dt + boardRow + an + (X.trees || "") +
       (quick ? '<section data-sec="1" aria-labelledby="tclQrH"><h2 class="sp-h2" id="tclQrH">' + s("quick") + "</h2>" + quick + "</section>" : "") +
-      (calcs ? '<section data-sec="1" aria-labelledby="tclCaH"><h2 class="sp-h2" id="tclCaH">' + s("calcs") + "</h2>" + calcs + "</section>" : "") +
       (nav ? '<section data-sec="1" aria-labelledby="tclPrH"><h2 class="sp-h2" id="tclPrH">' + s("problems") + "</h2>" + nav + "</section>" : "") +
-      drugRow + wideHtml +
+      (X.tools || "") +
+      (calcs ? '<section data-sec="1" aria-labelledby="tclCaH"><h2 class="sp-h2" id="tclCaH">' + s("calcs") + "</h2>" + calcs + "</section>" : "") +
+      drugRow + (X.library || "") + (X.mine || "") + wideHtml +
       (exs ? '<section data-sec="1" aria-labelledby="tclExH"><h2 class="sp-h2" id="tclExH">' + s("explore") + '</h2><ul class="sp-rows">' + exs + "</ul></section>" : "") +
       '<p class="sp-note">' + s("note", { d: fmtDate(d.checked) }) + "</p>", focusSel);
     wire();
@@ -412,6 +635,8 @@
   }
   // The display name of a link, or "" when what it points at is not in the app (so it is left out, never a dead button).
   var APP_ICON = { calc: "calc", proto: "book", path: "route", kit: "steth", neo: "baby", drug: "drug", adultref: "flask" };
+  // Titles that live in clinic.json are plain English strings; the app's own titles are {en, hi}.
+  function own(k) { return k === "ref" || k === "em" || k === "tree"; }
   function isApp(k) { return Object.prototype.hasOwnProperty.call(APP_ICON, k); }
   function drugOn() { return !!((G.MEDAPI && G.MEDAPI.structured) || (G.SMD_OFFLINE_CLINICAL && G.SMD_OFFLINE_CLINICAL.structured)); }
   // Whether the part of StewardMD a link opens is in this build (and switched on); a link to a missing part is left out.
@@ -430,19 +655,20 @@
   }
   function linkName(l) {
     if (isApp(l.kind)) return appOn(l.kind) ? l.title : "";
-    var x = l.kind === "ref" ? qref(l.id) : l.kind === "em" ? em(l.id) : l.kind === "tool" ? tool(l.id) : l.kind === "drill" ? sim(l.id) : l.kind === "explorer" ? exp(l.id) : null;
+    var x = l.kind === "ref" ? qref(l.id) : l.kind === "em" ? em(l.id) : l.kind === "tool" ? tool(l.id) : l.kind === "drill" ? sim(l.id) :
+      l.kind === "explorer" ? exp(l.id) : l.kind === "tree" ? tree(l.id) : null;
     if (l.kind === "mec") return mecModel() ? D_t(STR.mecTitle) : "";
     if (!x) return "";
-    return l.kind === "ref" || l.kind === "em" ? x.title : D_t(x.title);
+    return own(l.kind) ? x.title : D_t(x.title);
   }
   function linkBtn(l) {
     var name = linkName(l);
     if (!name) return "";
     if (isApp(l.kind)) return appBtn(l, "sp-btn sec sp-wide");
-    var act = { ref: "tclref", em: "tclem", tool: "tcltool", drill: "tcldrill", explorer: "exopen", mec: "tclmec" }[l.kind];
-    var icon = { ref: "list", em: "siren", tool: "calc", drill: "target", explorer: "compass", mec: "shield" }[l.kind];
+    var act = { ref: "tclref", em: "tclem", tool: "tcltool", drill: "tcldrill", explorer: "exopen", mec: "tclmec", tree: "tcltree" }[l.kind];
+    var icon = { ref: "list", em: "siren", tool: "calc", drill: "target", explorer: "compass", mec: "shield", tree: "check" }[l.kind];
     return '<button type="button" class="sp-btn sec sp-wide" data-act="' + act + '" ' + (l.kind === "explorer" ? "data-x" : "data-t") + '="' + esc(l.id) + '">' +
-      ico(icon) + " " + (l.kind === "ref" || l.kind === "em" ? en(name) : esc(name)) + "</button>";
+      ico(icon) + " " + (own(l.kind) ? en(name) : esc(name)) + "</button>";
   }
   function linksHtml(list) {
     var b = (list || []).map(linkBtn).join("");
@@ -467,6 +693,12 @@
     });
     var n = G.document.getElementById("tclNone");
     if (n) n.hidden = any;
+    var dq = G.document.getElementById("tclDrugQ"), q = String(C.q || "").trim();
+    if (dq) {
+      dq.hidden = q.length < 2;
+      var b = dq.querySelector("button");
+      if (b) { b.setAttribute("data-t", q); b.innerHTML = ico("search") + " " + s("drugQ", { q: q }); }
+    }
   }
 
   /* ---------- emergency and reference cards ---------- */
@@ -485,13 +717,16 @@
   }
   // foot: the closing line; by default the "checked against the guidelines" note, or the reviewer's name once the
   // Review Desk ledger marks this item (reviewId) reviewed.
-  function card(view, again, title, sub, body, focusSel, foot, reviewId) {
+  // opts (with the fourth round on): { fav: "em:pph" (star, share, print and a note of your own), dark: true (emergency mode) }.
+  function card(view, again, title, sub, body, focusSel, foot, reviewId, opts) {
     I.leave();
     st.view = view; st.again = again;
+    opts = xOn() && opts ? opts : {};
     var r = reviewId && C.ledger && C.ledger[reviewId];
     var note = foot != null ? foot : r && r.status === "reviewed" && r.reviewer ? s("reviewed", { r: r.reviewer }) : s("note", { d: fmtDate(C.data.checked) });
     I.paint(I.top(D_t(STR.backClinic), en(title), sub ? en(sub) : "", I.langBtn()) +
-      '<div class="sp-scroll sp-pad"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + body +
+      '<div class="sp-scroll sp-pad' + (opts.dark ? " tcl-dark" : "") + '"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
+      (opts.fav ? toolsBar(opts.fav, title) : "") + '<div class="tcl-body">' + body + "</div>" + (opts.fav ? learnHtml(opts.fav) + noteHtml(opts.fav) : "") +
       (note ? '<p class="sp-note">' + note + "</p>" : "") + "</div></div>", focusSel);
   }
   function D_t(o) { return o[L()] || o.en; }
@@ -508,10 +743,13 @@
     var acts = (e.drill && sim(e.drill) ? '<button type="button" class="sp-btn pri sp-wide" data-act="tcldrill" data-t="' + esc(e.drill) + '">' + ico("target") + " " + s("drill") + "</button>" : "") +
       (e.tool && tool(e.tool) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcltool" data-t="' + esc(e.tool) + '">' + ico("calc") + " " + s("openTool") + "</button>" : "");
     card("tclem", function (f) { openEm(id, f); }, e.title, e.line,
+      (xOn() ? timerHtml(id) : "") +
       '<section class="tcl-recog"><h2 class="sp-h2">' + s("recognise") + "</h2><p>" + en(e.recognise) + refChips(e.recogniseRefs) + "</p></section>" +
       '<h2 class="sp-h2">' + s("steps") + '</h2><ol class="tcl-steps">' + steps + "</ol>" +
       (drugs ? '<h2 class="sp-h2">' + s("drugs") + '</h2><ul class="tcl-drugs">' + drugs + "</ul>" : "") +
-      (acts ? '<div class="tcl-acts">' + acts + "</div>" : "") + refSection(keys), focusSel, null, "clinic-em-" + id);
+      (acts ? '<div class="tcl-acts">' + acts + "</div>" : "") + (xOn() ? linksHtml(e.related) : "") + refSection(keys), focusSel, null, "clinic-em-" + id,
+      { fav: "em:" + id, dark: true });
+    if (xOn()) timerWire(id);
   }
   function openRef(id, focusSel) {
     var q = C.data && qref(id);
@@ -523,7 +761,107 @@
         (q.tool && tool(q.tool) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcltool" data-t="' + esc(q.tool) + '">' + ico("calc") + " " + s("openTool") + "</button>" : "") +
         (q.drill && sim(q.drill) ? '<button type="button" class="sp-btn sec sp-wide" data-act="tcldrill" data-t="' + esc(q.drill) + '">' + ico("target") + " " + s("drill") + "</button>" : "") +
         "</div>" : "") +
-      refSection(q.refs), focusSel, null, "clinic-ref-" + id);
+      (q.check && vis(q.check) ? checkHtml(q.check) : "") +
+      (q.calc && yOn() ? calcHtml(q.calc) : "") +
+      (q.note && yOn() ? guideNoteHtml(q.note) : "") +
+      (q.links && yOn() ? linksHtml(q.links) : "") +
+      refSection(q.refs.concat(q.check && vis(q.check) ? q.check.refs : [], q.calc && yOn() ? q.calc.refs : [], q.note && yOn() ? q.note.refs : [])),
+      focusSel, null, "clinic-ref-" + id, { fav: "ref:" + id });
+    if (q.check && vis(q.check)) checkWire(q.check);
+    if (q.calc && yOn()) calcWire(q.calc);
+  }
+  // A tick-box checker (fourth round): nothing is stored; the result updates as boxes are ticked.
+  function checkHtml(c) {
+    return '<section class="tcl-check" aria-labelledby="tclChkH"><h2 class="sp-h2" id="tclChkH">' + s("checkT") + '</h2><form id="tclChk">' +
+      c.groups.map(function (g, gi) {
+        return '<fieldset class="tcl-chkg"><legend>' + en(g.label) + "</legend>" + g.items.map(function (it, ii) {
+          return '<label class="tcl-chki"><input type="checkbox" data-g="' + gi + '" value="' + ii + '"> <span>' + en(it) + "</span></label>";
+        }).join("") + "</fieldset>";
+      }).join("") + '</form><p class="tcl-chkout" id="tclChkOut" role="status" aria-live="polite">' + s("checkNone") + "</p>" +
+      '<p class="sp-small">' + s("checkNote") + refChips(c.refs) + "</p></section>";
+  }
+  function checkResult(c, ticked) {
+    var any = false, n = c.groups.map(function () { return 0; });
+    ticked.forEach(function (g) { n[g]++; any = true; });
+    if (!any) return null;
+    return c.groups.some(function (g, i) { return n[i] >= g.need; });
+  }
+  function checkWire(c) {
+    var f = G.document.getElementById("tclChk");
+    if (!f) return;
+    f.addEventListener("change", function () {
+      var t = [].filter.call(f.querySelectorAll("input"), function (x) { return x.checked; }).map(function (x) { return +x.getAttribute("data-g"); });
+      var r = checkResult(c, t), out = G.document.getElementById("tclChkOut");
+      if (!out) return;
+      out.className = "tcl-chkout" + (r === true ? " yes" : "");
+      out.innerHTML = r === null ? s("checkNone") : en(r ? c.yes : c.no);
+    });
+  }
+
+
+  /* ---------- fifth round: a second guideline folded under a card, and calculators (nothing is stored) ---------- */
+  function guideNoteHtml(n) {
+    var rows = n.rows.map(function (r) { return '<tr><th scope="row">' + en(r[0]) + "</th><td>" + en(r[1]) + "</td></tr>"; }).join("");
+    return '<details class="tcl-note"><summary>' + en(n.title) + '</summary><table class="tcl-table"><tbody>' + rows + "</tbody></table>" +
+      '<p class="sp-small">' + refChips(n.refs) + "</p></details>";
+  }
+  function num(id, label, attrs) {
+    return '<label class="tcl-calci"><span>' + s(label) + '</span><input type="number" inputmode="decimal" id="' + id + '" ' + (attrs || "") + "></label>";
+  }
+  function calcHtml(c) {
+    var k = c.kind, f;
+    if (k === "fullpiers") f = num("tcfGa", "cfGa", 'min="20" max="44" step="0.1"') +
+      '<label class="tcl-chki"><input type="checkbox" id="tcfCp"> <span>' + s("cfCp") + "</span></label>" +
+      num("tcfSp", "cfSp", 'min="50" max="100"') + num("tcfPl", "cfPl", 'min="1" max="1500"') +
+      '<label class="tcl-calci"><span>' + s("cfCr") + '</span><span class="tcl-calcu"><input type="number" inputmode="decimal" id="tcfCr" min="0" step="any">' +
+      '<select id="tcfCu" aria-label="' + s("cfUnit") + '"><option value="umol">\u00b5mol/L</option><option value="mg">mg/dL</option></select></span></label>' +
+      num("tcfAst", "cfAst", 'min="0" max="5000"');
+    else if (k === "sflt") f = '<label class="tcl-calci"><span>' + s("cfAssay") + '</span><select id="tcfAs"><option value="">' + s("cfPick") +
+      '</option><option value="elecsys">Roche Elecsys</option><option value="other">' + s("cfOther") + "</option></select></label>" +
+      num("tcfW", "cfWeeks", 'min="20" max="42"') + num("tcfD", "cfDays", 'min="0" max="6" value="0"') + num("tcfR", "cfRatio", 'min="0" step="any"');
+    else if (k === "ivf") f = '<label class="tcl-calci"><span>' + s("cfTransfer") + '</span><input type="date" id="tcfT"></label>' +
+      '<label class="tcl-calci"><span>' + s("cfEmbryo") + '</span><select id="tcfE"><option value="5">' + s("cfDay5") + '</option><option value="3">' +
+      s("cfDay3") + "</option></select></label>";
+    else f = num("tcfMu", "cfDose", 'min="0.5" max="40" step="0.5" value="2"') + num("tcfIu", "cfIu", 'min="1" max="100" value="5"') +
+      num("tcfMl", "cfMl", 'min="1" max="2000" value="500"');
+    return '<section class="tcl-check tcl-calc" aria-labelledby="tclCfH"><h2 class="sp-h2" id="tclCfH">' + s("cfT") + '</h2><form id="tclCf">' + f +
+      '</form><p class="tcl-chkout" id="tclCfOut" role="status" aria-live="polite">' + s("cfNone") + '</p><p class="sp-small">' + s("checkNote") +
+      refChips(c.refs) + "</p></section>";
+  }
+  function val(id) { var e = G.document.getElementById(id); return e ? (e.type === "checkbox" ? e.checked : e.value) : ""; }
+  function calcOut(k) {
+    if (k === "fullpiers") {
+      var cr = val("tcfCr"), p = fullpiers({ ga: val("tcfGa"), cp: val("tcfCp"), spo2: val("tcfSp"), plt: val("tcfPl"),
+        cr: String(cr).trim() === "" ? "" : val("tcfCu") === "mg" ? +cr * 88.4 : cr, ast: val("tcfAst") });
+      return p == null ? [s("cfNone"), false] : [s("cfPiers", { p: (Math.round(p * 1000) / 10).toFixed(1) }), false];
+    }
+    if (k === "sflt") {
+      var r = sflt({ assay: val("tcfAs"), weeks: val("tcfW"), days: val("tcfD"), ratio: val("tcfR") });
+      if (r.err) return [s(r.err === "assay" ? (val("tcfAs") ? "cfAssayNo" : "cfNone") : r.err === "early" ? "cfEarly" : "cfNone"), false];
+      return [s(r.dx === "low" ? "cfLow" : r.dx === "high" ? "cfHigh" : "cfMid", { h: r.hi }) +
+        (r.pr ? "<br>" + s(r.pr === "out" ? "cfPrOut" : "cfPrIn") : ""), r.dx === "high" || r.pr === "in"];
+    }
+    if (k === "ivf") {
+      var v = ivfDue(val("tcfT"), val("tcfE"), todayStr());
+      if (v.err) return [s(v.err === "future" ? "cfFuture" : v.err === "past" ? "cfPast" : "cfNone"), false];
+      return [s("edd", { e: fmtDate(v.edd) }) + "<br>" + s("ga", { w: v.weeks, d: v.days }), false];
+    }
+    var o = oxyRate(val("tcfMu"), val("tcfIu"), val("tcfMl"));
+    if (!o) return [s("cfNone"), false];
+    return [s("cfRate", { r: o.mlh, c: o.per }) + (o.high ? "<br>" + s("cfHighDose") : ""), o.high];
+  }
+  function calcWire(c) {
+    var f = G.document.getElementById("tclCf");
+    if (!f) return;
+    function go() {
+      var out = G.document.getElementById("tclCfOut"), r = calcOut(c.kind);
+      if (!out) return;
+      out.className = "tcl-chkout" + (r[1] ? " warn" : "");
+      out.innerHTML = r[0];
+    }
+    f.addEventListener("input", go); f.addEventListener("change", go);
+    f.addEventListener("submit", function (ev) { ev.preventDefault(); go(); });
+    go();
   }
 
   function copyBtn(text) {
@@ -586,8 +924,8 @@
   }
   function probCard(i, focusSel) {
     var n = C.data && C.data.navigator && C.data.navigator[i];
-    if (!n) return;
-    card("tclprob", function (f) { probCard(i, f); }, n.title, n.group, '<div class="tcl-acts tcl-links">' + n.links.map(linkBtn).join("") + "</div>", focusSel, null, "clinic-nav");
+    if (!n || !vis(n)) return;
+    card("tclprob", function (f) { probCard(i, f); }, n.title, n.group, '<div class="tcl-acts tcl-links">' + navLinks(n).map(linkBtn).join("") + "</div>", focusSel, null, "clinic-nav");
   }
   function copyText(text, done) {
     var nav = G.navigator;
@@ -613,10 +951,10 @@
   A.tclevery = function () { everyCard(); };
   A.tclclear = function () { var el = I.root(); if (el) Array.prototype.forEach.call(el.querySelectorAll(".tcl-tick input"), function (x) { x.checked = false; }); };
   A.tclmec = function (b) { var t = b.getAttribute("data-t"); mecCard(t || C.mec); };
-  A.tclprob = function (b) { probCard(+b.getAttribute("data-t")); };
+  A.tclprob = function (b) { chain(function () { probCard(+b.getAttribute("data-t")); }); };
   A.tclretry = function () { C.loading = null; C.err = false; render("[data-act=tab][data-t=clinic]"); };
-  A.tclem = function (b) { openEm(b.getAttribute("data-t")); };
-  A.tclref = function (b) { openRef(b.getAttribute("data-t")); };
+  A.tclem = function (b) { chain(function () { openEm(b.getAttribute("data-t")); }); };
+  A.tclref = function (b) { chain(function () { openRef(b.getAttribute("data-t")); }); };
   // A calculator or drill opened from here comes back here: to the card it was opened from, or to the Clinic home.
   function goFrom(x) {
     if (!x || !x.open) return;
@@ -827,9 +1165,320 @@
   A.tclbdel = function (b) { BOARD.drop(b.getAttribute("data-t")); boardCard("#tclBl"); };
   A.tclbclear = function () { BOARD.clear(); boardCard("#tclBl"); };
 
+
+  /* ================= the fourth round (xOn) ================= */
+  // Back from a card opened from another card goes to that card, and from there on to where it came from.
+  function chain(open) {
+    var from = xOn() && st.view !== "hub" ? st.again : null, ret = st.ret, lab = st.retLabel;
+    open();
+    if (from && from !== st.again) I.setRet(function () { from(); if (ret) I.setRet(ret, lab && lab.t); }, D_t(STR.back));
+  }
+  // Re-render the same card without losing where back goes.
+  function keepRet(fn) { var r = st.ret, lab = st.retLabel; fn(); if (r) I.setRet(r, lab && lab.t); }
+
+  /* ---------- on-device stores: favourites, notes, your own cards (never synced) ---------- */
+  function lsGet(key, dflt) { try { var v = JSON.parse(G.localStorage.getItem(key) || "null"); return v == null ? dflt : v; } catch (e) { return dflt; } }
+  function lsSet(key, v) { try { G.localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  var FAV_KEY = "smd_tokos_favs", NOTE_KEY = "smd_tokos_notes", MINE_KEY = "smd_tokos_mine", MINE_MAX = 40;
+  function favs() { var f = lsGet(FAV_KEY, []); return Array.isArray(f) ? f.filter(function (x) { return typeof x === "string"; }).slice(0, 60) : []; }
+  function isFav(k) { return favs().indexOf(k) >= 0; }
+  function toggleFav(k) { var f = favs(), i = f.indexOf(k); if (i >= 0) f.splice(i, 1); else f.unshift(k); lsSet(FAV_KEY, f); return i < 0; }
+  function notes() { var n = lsGet(NOTE_KEY, {}); return n && typeof n === "object" && !Array.isArray(n) ? n : {}; }
+  function mine() { var m = lsGet(MINE_KEY, null); return m && Array.isArray(m.items) ? m.items.filter(function (x) { return x && x.id && x.title; }) : []; }
+  function mineGet(id) { var r = null; mine().forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function mineSave(id, title, body) {
+    title = String(title || "").trim().slice(0, 80); body = String(body || "").slice(0, 4000);
+    if (!title) return { err: "mineNeed" };
+    var items = mine(), at = Date.now(), x = null;
+    items.forEach(function (y) { if (y.id === id) x = y; });
+    if (!x) { if (items.length >= MINE_MAX) return { err: "mineFull" }; x = { id: at.toString(36) + Math.random().toString(36).slice(2, 6) }; items.unshift(x); }
+    x.title = title; x.body = body; x.at = at;
+    return lsSet(MINE_KEY, { v: 1, items: items }) ? { id: x.id } : { err: "noteOff" };
+  }
+  function mineDrop(id) {
+    lsSet(MINE_KEY, { v: 1, items: mine().filter(function (x) { return x.id !== id; }) });
+    var f = favs().filter(function (k) { return k !== "mine:" + id; }); lsSet(FAV_KEY, f);
+    var n = notes(); delete n["mine:" + id]; lsSet(NOTE_KEY, n);
+  }
+  // What a favourite key points at, or null when it is gone or switched off.
+  function favItem(k) {
+    var m = /^(em|ref|tree|mine):(.+)$/.exec(k || ""), x;
+    if (!m) return null;
+    if (m[1] === "em") return (x = em(m[2])) ? { act: "tclem", id: x.id, title: x.title, line: x.line, icon: "siren" } : null;
+    if (m[1] === "ref") return (x = qref(m[2])) ? { act: "tclref", id: x.id, title: x.title, line: x.group, icon: "list" } : null;
+    if (m[1] === "tree") return (x = tree(m[2])) ? { act: "tcltree", id: x.id, title: x.title, line: x.group, icon: "check" } : null;
+    return (x = mineGet(m[2])) ? { act: "tclmine", id: x.id, title: x.title, line: D_t(STR.mine), icon: "note", mine: true } : null;
+  }
+
+  /* ---------- the extra parts of the Clinic home ---------- */
+  function xHome(d) {
+    var X = {};
+    X.sos = '<button type="button" class="tcl-sos" data-act="tclsos"><span aria-hidden="true">' + ico("siren") + "</span><span><b>" + s("sos") + "</b><span>" + s("sosLine") + "</span></span></button>";
+    X.drugQ = drugOn() ? '<p class="tcl-drugq" id="tclDrugQ" hidden><button type="button" class="sp-btn sec sp-wide" data-act="tcldrugq" data-t=""></button></p>' : "";
+    var fl = favs().map(function (k) { var x = favItem(k); return x ? { k: k, x: x } : null; }).filter(Boolean);
+    X.favs = fl.length ? '<section data-sec="1" aria-labelledby="tclFvH"><h2 class="sp-h2" id="tclFvH">' + s("favs") + '</h2><ul class="sp-rows">' + fl.map(function (f) {
+      return I.row(f.x.act, ' data-t="' + esc(f.x.id) + '"', I.tile(f.x.icon), f.x.mine ? esc(f.x.title) : en(f.x.title), f.x.mine ? esc(f.x.line) : en(f.x.line), "")
+        .replace("<li>", '<li data-k="' + esc(f.x.title + " " + f.x.line + " favourite") + '">');
+    }).join("") + "</ul></section>" : "";
+    var tg = [];
+    (d.trees || []).forEach(function (t) { if (vis(t) && tg.indexOf(t.group) < 0) tg.push(t.group); });
+    X.trees = tg.length ? '<section data-sec="1" aria-labelledby="tclTrH"><h2 class="sp-h2" id="tclTrH">' + s("trees") + "</h2>" + tg.map(function (g) {
+      return '<h3 class="tcl-h3">' + en(g) + '</h3><ul class="sp-rows">' + d.trees.filter(function (t) { return vis(t) && t.group === g; }).map(function (t) {
+        var txt = Object.keys(t.nodes).map(function (k) { var n = t.nodes[k]; return (n.q || "") + " " + (n.out || ""); }).join(" ");
+        return I.row("tcltree", ' data-t="' + esc(t.id) + '"', I.tile("check"), en(t.title), s("treeLine", { n: depth(t) }), "")
+          .replace("<li>", '<li data-k="' + esc(t.title + " " + g + " decide decision tree algorithm " + txt) + '">');
+      }).join("") + "</ul>";
+    }).join("") + "</section>" : "";
+    X.tools = '<section data-sec="1" aria-labelledby="tclToH"><h2 class="sp-h2" id="tclToH">' + s("tools") + '</h2><ul class="sp-rows">' +
+      I.row("tclctx", "", I.tile("clock"), s("ctx"), s("ctxLine"), "").replace("<li>", '<li data-k="' + esc("contraction timer labour frequency duration 10 minutes tocometry " + plain(STR.ctx)) + '">') +
+      "</ul></section>";
+    var lib = (d.library || []).filter(function (l) { return appOn(l.kind); });
+    X.library = lib.length ? '<section data-sec="1" aria-labelledby="tclLbH"><h2 class="sp-h2" id="tclLbH">' + s("library") + '</h2><ul class="sp-rows">' + lib.map(function (l) {
+      var line = D_t(l.kind === "proto" ? STR.libProto : STR.libPath);
+      return I.row("tclapp", appAttrs(l), I.tile(APP_ICON[l.kind]), esc(l.title), esc(line), "").replace("<li>", '<li data-k="' + esc(l.title + " " + line + " disease library") + '">');
+    }).join("") + "</ul></section>" : "";
+    var my = mine();
+    X.mine = '<section data-sec="1" aria-labelledby="tclMyH"><h2 class="sp-h2" id="tclMyH">' + s("mine") + '</h2><ul class="sp-rows">' + my.map(function (x) {
+      return I.row("tclmine", ' data-t="' + esc(x.id) + '"', I.tile("note"), esc(x.title), esc(String(x.body || "").split("\n")[0].slice(0, 80)), "")
+        .replace("<li>", '<li data-k="' + esc(x.title + " " + x.body + " my protocol card") + '">');
+    }).join("") + I.row("tclmineedit", ' data-t=""', I.tile("plus"), s("mineNew"), s("mineLine"), "")
+      .replace("<li>", '<li data-k="' + esc("my protocol cards new card own unit " + plain(STR.mine)) + '">') + "</ul></section>";
+    return X;
+  }
+  // The longest run of questions from the start to an outcome.
+  function depth(t) {
+    function go(k, seen) {
+      var n = t.nodes[k];
+      if (!n || !n.opts || seen[k]) return 0;
+      seen[k] = 1;
+      var m = 0;
+      n.opts.forEach(function (o) { m = Math.max(m, go(o[1], seen)); });
+      seen[k] = 0;
+      return 1 + m;
+    }
+    return go(t.start, {});
+  }
+
+  /* ---------- star, share, print and a note of your own on a card ---------- */
+  function native() { try { return !!(G.Capacitor && G.Capacitor.isNativePlatform && G.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+  function toolsBar(k, title) {
+    var on = isFav(k);
+    return '<div class="tcl-tools">' +
+      '<button type="button" class="tcl-tool" data-act="tclfav" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + ico("star") + "<span>" + s(on ? "favDel" : "favAdd") + "</span></button>" +
+      '<button type="button" class="tcl-tool" data-act="tclshare" data-t="' + esc(title) + '">' + ico("share") + "<span>" + s("share") + "</span></button>" +
+      (!native() && typeof G.print === "function" ? '<button type="button" class="tcl-tool" data-act="tclprint">' + ico("print") + "<span>" + s("print") + "</span></button>" : "") +
+      '<button type="button" class="tcl-tool tcl-tool-sos" data-act="tclsos">' + ico("siren") + "<span>" + s("sosShort") + "</span></button>" +
+      "</div>";
+  }
+  // "Learn this": the Learn lessons a card names (its "learn" list), opened in Learn. Lessons the index does not know are left off.
+  function learnHtml(k) {
+    var m = /^(em|ref|tree):(.+)$/.exec(k || ""), x = null;
+    if (!m || !C.lessons) return "";
+    x = m[1] === "em" ? em(m[2]) : m[1] === "ref" ? qref(m[2]) : tree(m[2]);
+    var b = ((x && x.learn) || []).filter(function (l) { return C.lessons[l]; }).map(function (l) {
+      var t = C.lessons[l].title, name = t && typeof t === "object" ? (t[L()] || t.en) : t;
+      return '<button type="button" class="sp-btn sec sp-wide" data-act="lesson" data-l="' + esc(l) + '">' + ico("book") + " " + esc(name || l) + "</button>";
+    }).join("");
+    return b ? '<section class="tcl-learn"><h2 class="sp-h2">' + s("learnThis") + '</h2><p class="sp-small">' + s("learnLine") + '</p><div class="tcl-acts">' + b + "</div></section>" : "";
+  }
+  function noteHtml(k) {
+    var t = notes()[k] || "";
+    return '<section class="tcl-mynote"><h2 class="sp-h2"><label for="tclNote">' + s("myNote") + "</label></h2>" +
+      '<p class="sp-small">' + s("noteWarn") + "</p>" +
+      '<textarea id="tclNote" class="tcl-ta" rows="3" maxlength="1000">' + esc(t) + "</textarea>" +
+      '<button type="button" class="sp-btn sec" data-act="tclnote" data-t="' + esc(k) + '">' + ico("save") + " " + s("noteSave") + "</button>" +
+      '<p class="sp-small" id="tclNoteMsg" role="status" aria-live="polite"></p></section>';
+  }
+  A.tclfav = function (b) {
+    var on = toggleFav(b.getAttribute("data-t"));
+    b.setAttribute("aria-pressed", String(on));
+    var sp = b.querySelector("span");
+    if (sp) sp.textContent = D_t(on ? STR.favDel : STR.favAdd);
+  };
+  A.tclnote = function (b) {
+    var ta = G.document.getElementById("tclNote"), msg = G.document.getElementById("tclNoteMsg"), n = notes(), k = b.getAttribute("data-t");
+    var v = ta ? String(ta.value || "").slice(0, 1000) : "";
+    if (v.trim()) n[k] = v; else delete n[k];
+    var ok = lsSet(NOTE_KEY, n);
+    if (msg) msg.textContent = D_t(ok ? STR.noteSaved : STR.noteOff);
+  };
+  function cardText() {
+    var el = I.root(), b = el && el.querySelector(".tcl-card .tcl-body");
+    if (!b) return "";
+    var t = b.innerText != null && b.innerText !== "" ? b.innerText : b.textContent;
+    return String(t || "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 6000);
+  }
+  A.tclshare = function (b) {
+    var title = b.getAttribute("data-t") || "", text = title + "\n\n" + cardText() + "\n\n" + D_t(STR.shareFoot);
+    var cap = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Share;
+    function copy() { copyText(text, function () { try { if (I.toast) I.toast(D_t(STR.copied)); } catch (e) {} }); }
+    try {
+      if (native() && cap && cap.share) { Promise.resolve(cap.share({ title: title, text: text, dialogTitle: title })).catch(function () {}); return; }
+      if (G.navigator && G.navigator.share) { G.navigator.share({ title: title, text: text }).catch(function () {}); return; }
+    } catch (e) {}
+    copy();
+  };
+  A.tclprint = function () { try { G.print(); } catch (e) {} };
+
+  /* ---------- emergency mode: every emergency card, large and dark ---------- */
+  function sosCard(focusSel) {
+    if (!C.data) return;
+    var g = (C.data.emergencies || []).filter(vis).map(function (e) {
+      return '<li><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '"><span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) +
+        "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
+    }).join("");
+    card("tclsos", function (f) { sosCard(f); }, D_t(STR.sosTitle), D_t(STR.sosLine), '<ul class="tcl-grid tcl-sosgrid">' + g + "</ul>", focusSel || ".tcl-sosgrid button", "", null, { dark: true });
+  }
+  A.tclsos = function () { sosCard(); };
+
+  /* ---------- event timer on an emergency card (memory only) ---------- */
+  var TM = { id: null, start: 0, stop: 0, marks: [], tick: null, lock: null };
+  function mmss(ms) { var t = Math.max(0, Math.floor(ms / 1000)); return ("0" + Math.floor(t / 60)).slice(-2) + ":" + ("0" + (t % 60)).slice(-2); }
+  function tmRun() { return TM.start && !TM.stop; }
+  function tmNow() { return TM.start ? (TM.stop || Date.now()) - TM.start : 0; }
+  function timerHtml(id) {
+    TM.id = id; // one timer for the whole event: it keeps running across the emergency cards
+    var run = tmRun();
+    return '<section class="tcl-timer" aria-labelledby="tclTmH"><h2 class="sp-h2" id="tclTmH">' + s("timer") + "</h2>" +
+      '<p class="tcl-tm" id="tclTm" role="timer" aria-live="off">' + mmss(tmNow()) + "</p>" +
+      '<div class="tcl-tmb"><button type="button" class="sp-btn ' + (run ? "sec" : "pri") + '" data-act="tcltm">' + ico(run ? "stop" : "play") + " " + s(run ? "timerStop" : "timerStart") + "</button>" +
+      (run ? '<button type="button" class="sp-btn sec" data-act="tcltmmark">' + ico("check") + " " + s("timerMark") + "</button>" : "") +
+      (TM.start && !run ? '<button type="button" class="sp-btn sec" data-act="tcltmreset">' + ico("refresh") + " " + s("timerReset") + "</button>" : "") + "</div>" +
+      (TM.marks.length ? '<ol class="tcl-marks">' + TM.marks.map(function (m) { return "<li>" + s("timerMarkAt", { t: mmss(m) }) + "</li>"; }).join("") + "</ol>" : "") +
+      '<p class="sp-small">' + s("timerNote") + "</p></section>";
+  }
+  function lockOn() {
+    try { if (!TM.lock && G.navigator && G.navigator.wakeLock && G.navigator.wakeLock.request) G.navigator.wakeLock.request("screen").then(function (l) { TM.lock = l; }, function () {}); } catch (e) {}
+  }
+  function lockOff() { try { if (TM.lock) TM.lock.release(); } catch (e) {} TM.lock = null; }
+  function tmClear() { if (TM.tick) { clearInterval(TM.tick); TM.tick = null; } }
+  function timerWire() {
+    tmClear();
+    if (!tmRun()) return;
+    lockOn();
+    TM.tick = setInterval(function () {
+      var el = G.document.getElementById("tclTm");
+      if (!el) { tmClear(); lockOff(); return; }
+      el.textContent = mmss(tmNow());
+    }, 1000);
+    st.onLeave = function () { tmClear(); lockOff(); };
+  }
+  function timerRedo() { var id = TM.id; keepRet(function () { openEm(id, "[data-act=tcltm]"); }); }
+  A.tcltm = function () { if (tmRun()) { TM.stop = Date.now(); lockOff(); } else { TM.start = Date.now() - (TM.stop ? TM.stop - TM.start : 0); TM.stop = 0; } timerRedo(); };
+  A.tcltmmark = function () { if (tmRun()) { TM.marks.push(tmNow()); timerRedo(); } };
+  A.tcltmreset = function () { TM.start = 0; TM.stop = 0; TM.marks = []; timerRedo(); };
+
+  /* ---------- contraction timer (memory only) ---------- */
+  var CX = { list: [], cur: 0, tick: null };
+  function ctxSummary() {
+    var now = Date.now(), done = CX.list, last = done[done.length - 1], prev = done[done.length - 2];
+    var n10 = done.filter(function (x) { return now - x.s <= 600000; }).length + (CX.cur && now - CX.cur <= 600000 ? 1 : 0);
+    return '<p class="tcl-ctxn"><b>' + s("ctxCount", { n: n10 }) + "</b></p>" +
+      (last ? "<p>" + s("ctxLast", { d: Math.round((last.e - last.s) / 1000) }) + "</p>" : "") +
+      (prev ? "<p>" + s("ctxGap", { t: mmss(last.s - prev.s) }) + "</p>" : "");
+  }
+  function ctxCard(focusSel) {
+    if (!C.data) return;
+    var rows = CX.list.slice(-10).reverse().map(function (x, i, arr) {
+      var before = arr[i + 1];
+      return "<tr><td>" + esc(new Date(x.s).toTimeString().slice(0, 8)) + "</td><td>" + Math.round((x.e - x.s) / 1000) + " s</td><td>" + (before ? mmss(x.s - before.s) : "-") + "</td></tr>";
+    }).join("");
+    keepRet(function () {
+      card("tclctx", function (f) { ctxCard(f); }, D_t(STR.ctx), D_t(STR.ctxLine),
+        '<button type="button" class="tcl-ctxbtn' + (CX.cur ? " on" : "") + '" data-act="tclctxgo" aria-pressed="' + !!CX.cur + '">' + s(CX.cur ? "ctxEnd" : "ctxGo") + "</button>" +
+        '<p class="tcl-tm" id="tclCx" role="timer" aria-live="off">' + (CX.cur ? s("ctxNow", { t: mmss(Date.now() - CX.cur) }) : "") + "</p>" +
+        '<div id="tclCxSum" aria-live="polite">' + (CX.list.length || CX.cur ? ctxSummary() : '<p class="sp-mut">' + s("ctxNone") + "</p>") + "</div>" +
+        (rows ? '<table class="tcl-table tcl-ctxt"><tbody>' + rows + "</tbody></table>" : "") +
+        (CX.list.length || CX.cur ? '<div class="tcl-acts"><button type="button" class="sp-btn sec sp-wide" data-act="tclctxreset">' + ico("refresh") + " " + s("ctxReset") + "</button></div>" : "") +
+        '<p class="sp-small">' + s("ctxNote") + "</p>", focusSel || "[data-act=tclctxgo]", "");
+    });
+    if (CX.tick) clearInterval(CX.tick);
+    CX.tick = setInterval(function () {
+      var el = G.document.getElementById("tclCx"), sum = G.document.getElementById("tclCxSum");
+      if (!el) { clearInterval(CX.tick); CX.tick = null; return; }
+      if (CX.cur) el.textContent = D_t(STR.ctxNow).replace("{t}", mmss(Date.now() - CX.cur));
+      if (sum && (CX.list.length || CX.cur)) sum.innerHTML = ctxSummary();
+    }, 1000);
+    st.onLeave = function () { if (CX.tick) { clearInterval(CX.tick); CX.tick = null; } };
+  }
+  A.tclctx = function () { chain(function () { ctxCard(); }); };
+  A.tclctxgo = function () {
+    var t = Date.now();
+    if (CX.cur) { CX.list.push({ s: CX.cur, e: t }); if (CX.list.length > 200) CX.list.shift(); CX.cur = 0; } else CX.cur = t;
+    ctxCard();
+  };
+  A.tclctxreset = function () { CX.list = []; CX.cur = 0; ctxCard(); };
+
+  /* ---------- decision trees ---------- */
+  function treeCard(id, path, picks, focusSel) {
+    var t = C.data && tree(id);
+    if (!t) return;
+    path = path && path.length ? path : [t.start]; picks = picks || [];
+    var at = path[path.length - 1], n = t.nodes[at];
+    if (!n) { path = [t.start]; picks = []; at = t.start; n = t.nodes[at]; }
+    C.tree = { id: id, path: path, picks: picks };
+    var so = picks.length ? '<h2 class="sp-h2">' + s("treeSoFar") + '</h2><ol class="tcl-sofar">' + picks.map(function (p, i) {
+      return "<li>" + en(t.nodes[path[i]].q) + " <b>" + en(p) + "</b></li>";
+    }).join("") + "</ol>" : "";
+    var body, keys = (t.refs || []).slice();
+    if (n.opts) {
+      body = '<h2 class="sp-h2 tcl-q" id="tclQ1">' + en(n.q) + '</h2><div class="tcl-acts">' + n.opts.map(function (o, i) {
+        return '<button type="button" class="sp-btn sec sp-wide tcl-ans" data-act="tclans" data-t="' + i + '">' + en(o[0]) + "</button>";
+      }).join("") + "</div>";
+    } else {
+      keys = keys.concat(n.refs || []);
+      body = '<section class="tcl-out"><h2 class="sp-h2">' + s("treeOut") + "</h2><p>" + en(n.out) + refChips(n.refs) + "</p></section>" + linksHtml(n.links);
+    }
+    var nav = (path.length > 1 ? '<button type="button" class="sp-btn sec" data-act="tclprevq">' + s("treeBack") + "</button>" : "") +
+      (path.length > 1 ? '<button type="button" class="sp-btn sec" data-act="tclrestart">' + ico("refresh") + " " + s("treeAgain") + "</button>" : "");
+    card("tcltree", function (f) { treeCard(id, C.tree.path, C.tree.picks, f); }, t.title, t.group,
+      so + body + (nav ? '<div class="tcl-vnav">' + nav + "</div>" : "") + refSection(keys), focusSel || (n.opts ? ".tcl-ans" : ".tcl-out"), null, "clinic-tree-" + id, { fav: "tree:" + id });
+  }
+  A.tcltree = function (b) { chain(function () { treeCard(b.getAttribute("data-t")); }); };
+  A.tclans = function (b) {
+    var c = C.tree, t = c && tree(c.id), n = t && t.nodes[c.path[c.path.length - 1]], o = n && n.opts && n.opts[+b.getAttribute("data-t")];
+    if (!o) return;
+    keepRet(function () { treeCard(c.id, c.path.concat([o[1]]), c.picks.concat([o[0]])); });
+  };
+  A.tclprevq = function () { var c = C.tree; if (c && c.path.length > 1) keepRet(function () { treeCard(c.id, c.path.slice(0, -1), c.picks.slice(0, -1)); }); };
+  A.tclrestart = function () { var c = C.tree; if (c) keepRet(function () { treeCard(c.id); }); };
+
+  /* ---------- your own protocol cards ---------- */
+  function mineCard(id, focusSel) {
+    var x = mineGet(id);
+    if (!x) return;
+    card("tclmine", function (f) { mineCard(id, f); }, x.title, D_t(STR.mine),
+      '<div class="tcl-minebody">' + esc(x.body || "").replace(/\n/g, "<br>") + "</div>" +
+      '<div class="tcl-acts"><button type="button" class="sp-btn sec sp-wide" data-act="tclmineedit" data-t="' + esc(id) + '">' + ico("edit") + " " + s("mineEdit") + "</button>" +
+      '<button type="button" class="sp-btn sec sp-wide" data-act="tclminedel" data-t="' + esc(id) + '">' + ico("trash") + " " + s("mineDel") + "</button></div>",
+      focusSel, s("mineFoot"), null, { fav: "mine:" + id });
+  }
+  function mineForm(id, msg, focusSel) {
+    var x = id ? mineGet(id) : null;
+    card("tclmineedit", function (f) { mineForm(id, null, f); }, x ? x.title : D_t(STR.mineNew), D_t(STR.mine),
+      '<p class="tcl-caution"><span aria-hidden="true">' + ico("warn") + "</span>" + s("noteWarn") + "</p>" +
+      '<form class="tcl-bform" id="tclMform" novalidate><label for="tclMt">' + s("mineT") + '</label><input id="tclMt" maxlength="80" autocomplete="off" value="' + esc(x ? x.title : "") + '">' +
+      '<label for="tclMb">' + s("mineB") + '</label><textarea id="tclMb" class="tcl-ta" rows="10" maxlength="4000">' + esc(x ? x.body : "") + "</textarea>" +
+      '<p class="tcl-none" id="tclMmsg" role="alert"' + (msg ? "" : " hidden") + ">" + (msg ? s(msg) : "") + "</p>" +
+      '<button type="submit" class="sp-btn pri sp-wide">' + ico("save") + " " + s("mineSave") + "</button></form>", focusSel || "#tclMt", s("mineFoot"));
+    var f = G.document.getElementById("tclMform");
+    if (f) f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var r = mineSave(id, G.document.getElementById("tclMt").value, G.document.getElementById("tclMb").value);
+      if (r.err) return keepRet(function () { mineForm(id, r.err, "#tclMt"); });
+      I.renderHub("[data-act=tclmine][data-t=\"" + r.id + "\"]");
+    });
+  }
+  A.tclmine = function (b) { chain(function () { mineCard(b.getAttribute("data-t")); }); };
+  A.tclmineedit = function (b) { var id = b.getAttribute("data-t") || ""; chain(function () { mineForm(id); }); };
+  A.tclminedel = function (b) { try { if (G.confirm && !G.confirm(D_t(STR.mineDelQ))) return; } catch (e) {} mineDrop(b.getAttribute("data-t")); I.renderHub("[data-act=tclmineedit]"); };
+
+  /* ---------- global search: hand the words to the drug database ---------- */
+  A.tcldrugq = function (b) { C.dq = b.getAttribute("data-t") || ""; dfrom(); drugFinder(); };
+
   A.tcltool = function (b) { goFrom(tool(b.getAttribute("data-t"))); };
   A.tcldrill = function (b) { goFrom(sim(b.getAttribute("data-t"))); };
 
   host.registerHome({ id: "clinic", icon: "steth", title: STR.clinic, line: STR.clinicLine, enabled: enabled, render: render });
-  host._clinicHome = { load: load, state: C, known: known, board: BOARD, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
+  host._clinicHome = { calcs: { fullpiers: fullpiers, sflt: sflt, ivf: ivfDue, oxy: oxyRate }, yOn: yOn, checkResult: checkResult, load: load, state: C, known: known, board: BOARD, xOn: xOn, trees: { depth: depth }, validate: function () { return C.data ? validate(C.data, known()) : ["not loaded"]; } };
 })(typeof window !== "undefined" ? window : this);

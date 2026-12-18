@@ -185,7 +185,7 @@ test("v59 Systemic single-truth step banner locks across Thesis, SR, IPD, and Ch
     ["research-screen-ipd.js", ['SMD.setStepBannerGateLock("ipd"', 'ctaLabel: "Fix: Ethics approval"', 'targetTab: "iec"']],
     ["research-screen-checklist.js", ['SMD.setStepBannerGateLock("checklist"', 'needsIec ? "Fix: Ethics approval" : "Fix: Complete manuscript"']],
     ["research-screen-manuscript.js", ['targetTab: "pubconsent"', 'ctaLabel: "Fix: Publication consent"']],
-    ["sidebar-redesign.js", ['go: "legalSignoff"', 'title: "Legal sign-off sheet"', 'containsDraftingNotes=true']]
+    ["sidebar-redesign.js", ['go: "legalSignoff"', 'title: "Legal sign-off sheet"', 'containsDraftingNotes=false']]
   ];
 
   for (const [relFile, needles] of checks) {

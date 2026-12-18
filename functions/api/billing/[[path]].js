@@ -21,7 +21,7 @@ import { ownerOK } from "../../_adminauth.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
 import { reconcileVerifiedClaim } from "../../_verify_claim.js";
-import { verifyPurchase, daysFromExpiry, iapConfigured } from "../../_iap.js";
+import { verifyPurchase, daysFromExpiry, iapConfigured, verifyAppleNotificationV2, verifyGooglePlayRtdn } from "../../_iap.js";
 import { lookupUidByEmail, lookupUserByUid, getUserClaims } from "../../_fbadmin.js";
 import { emailProConfirmation } from "../../_email.js";
 import { createCoupon, redeemCoupon, revokeCoupon, listCoupons } from "../../_coupons.js";
@@ -413,6 +413,18 @@ export async function onRequest(context) {
         if (seen) return json({ ok: seen.uid === uid, valid: true, already: true, platform: platform }, seen.uid === uid ? 200 : 409);
         try { await seenKv.put(seenKey, JSON.stringify({ uid: uid, at: Date.now() }), { expirationTtl: 400 * 86400 }); } catch (e) {}
       }
+      // Persist store-identifier -> uid mapping so future Apple ASSN v2 / Play RTDN renewals & refunds resolve to this account.
+      if (seenKv) {
+        try {
+          if (platform === "apple" && (v.originalTransactionId || body.originalTransactionId || v.transactionId || tok)) {
+            const origId = String(v.originalTransactionId || body.originalTransactionId || v.transactionId || tok);
+            await seenKv.put("iap:apple:origtx:" + origId, JSON.stringify({ uid, productId: body.productId || null, at: Date.now() }), { expirationTtl: 400 * 86400 });
+          } else if (platform === "google" && tok) {
+            const gHash = (await sha256Hex(String(tok))).slice(0, 40);
+            await seenKv.put("iap:google:tok:" + gHash, JSON.stringify({ uid, productId: body.productId || null, at: Date.now() }), { expirationTtl: 400 * 86400 });
+          }
+        } catch (e) {}
+      }
       // A failed credit frees the receipt so the app can retry it.
       const unsee = async () => { try { if (seenKv) await seenKv.delete(seenKey); } catch (e) {} };
       // Consumable MaiK Token packs (in.stewardmd.tokens.<pack>) are NOT subscriptions: they have no
@@ -612,19 +624,85 @@ export async function onRequest(context) {
       return json({ ok: true });   // always 200 so PhonePe doesn't retry-storm
     }
 
-    // ---- Apple App Store Server Notifications v2 (native iOS IAP) — scaffold ----
-    // Finish once the App Store Connect subscription product + issuer key exist: verify the signed
-    // JWS payload, then on SUBSCRIBED/DID_RENEW -> grantPro(uid, months); EXPIRED/REFUND -> revokePro.
+    // ---- Apple App Store Server Notifications v2 (native iOS IAP) ----
     if (method === "POST" && seg === "apple" && sub === "notify") {
       if (!env.APPLE_IAP_ENABLED) return json({ error: "apple-not-configured" }, 501);
-      // TODO: decode+verify signedPayload (JWS), map original_transaction_id -> uid, grant/revoke.
-      return json({ ok: true, todo: "verify JWS + map to uid" });
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) { return json({ error: "bad-json" }, 400); }
+      const v = await verifyAppleNotificationV2(env, body);
+      if (!v.ok) return json({ ok: false, error: v.reason }, v.status || 401);
+      const kv = usageKv(env);
+      const evtKey = "iap:evt:apple:" + String(v.notificationUUID);
+      if (kv) {
+        let seen = null; try { seen = await kv.get(evtKey, "json"); } catch (e) {}
+        if (seen) return json({ ok: true, already: true, notificationType: v.notificationType, notificationUUID: v.notificationUUID });
+        try { await kv.put(evtKey, JSON.stringify({ at: Date.now(), action: v.action, notificationType: v.notificationType }), { expirationTtl: 400 * 86400 }); } catch (e) {}
+      }
+      let uid = null;
+      if (kv && v.originalTransactionId) {
+        try {
+          const rec = await kv.get("iap:apple:origtx:" + v.originalTransactionId, "json");
+          if (rec && rec.uid) uid = rawUid(String(rec.uid));
+        } catch (e) {}
+      }
+      if (!uid && v.appAccountToken) uid = rawUid(String(v.appAccountToken));
+      if (!uid) {
+        return json({ ok: true, unmapped: true, action: v.action, notificationType: v.notificationType, notificationUUID: v.notificationUUID });
+      }
+      try {
+        if (v.action === "grant") {
+          const days = v.expiresAt ? daysFromExpiry(v.expiresAt) : 30;
+          await grantPro(env, uid, { days, source: "iap-apple-notify" });
+          try { await recordTierPurchase(env, uid, planKeyFromProductId(v.productId), { days }); } catch (e) {}
+        } else if (v.action === "revoke") {
+          await revokePro(env, uid);
+        }
+      } catch (e) {
+        if (kv) { try { await kv.delete(evtKey); } catch (_e) {} }
+        return json({ ok: false, error: "apple-notify-apply-failed" }, 500);
+      }
+      return json({ ok: true, action: v.action, uid, notificationType: v.notificationType, notificationUUID: v.notificationUUID });
     }
-    // ---- Google Play Real-time Developer Notifications (native Android IAP) — scaffold ----
+    // ---- Google Play Real-time Developer Notifications (native Android IAP) ----
     if (method === "POST" && seg === "google" && sub === "rtdn") {
       if (!env.PLAY_IAP_ENABLED) return json({ error: "play-not-configured" }, 501);
-      // TODO: decode Pub/Sub message, call Play Developer API to verify the subscription, grant/revoke.
-      return json({ ok: true, todo: "verify via Play Developer API + map to uid" });
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) { return json({ error: "bad-json" }, 400); }
+      const v = await verifyGooglePlayRtdn(env, body, request);
+      if (!v.ok) return json({ ok: false, error: v.reason }, v.status || 400);
+      const kv = usageKv(env);
+      const evtKey = "iap:evt:play:" + String(v.messageId);
+      if (kv) {
+        let seen = null; try { seen = await kv.get(evtKey, "json"); } catch (e) {}
+        if (seen) return json({ ok: true, already: true, messageId: v.messageId, notificationType: v.notificationType });
+        try { await kv.put(evtKey, JSON.stringify({ at: Date.now(), action: v.action, notificationType: v.notificationType }), { expirationTtl: 400 * 86400 }); } catch (e) {}
+      }
+      if (v.action === "ignore") {
+        return json({ ok: true, action: "ignore", messageId: v.messageId, notificationType: v.notificationType });
+      }
+      let uid = null;
+      if (kv && v.purchaseToken) {
+        try {
+          const tokHash = (await sha256Hex(String(v.purchaseToken))).slice(0, 40);
+          const rec = await kv.get("iap:google:tok:" + tokHash, "json");
+          if (rec && rec.uid) uid = rawUid(String(rec.uid));
+        } catch (e) {}
+      }
+      if (!uid && v.obfuscatedExternalAccountId) uid = rawUid(String(v.obfuscatedExternalAccountId));
+      if (!uid) {
+        return json({ ok: true, unmapped: true, action: v.action, messageId: v.messageId, notificationType: v.notificationType });
+      }
+      try {
+        if (v.action === "grant") {
+          const days = v.expiresAt ? daysFromExpiry(v.expiresAt) : 30;
+          await grantPro(env, uid, { days, source: "iap-google-rtdn" });
+          try { await recordTierPurchase(env, uid, planKeyFromProductId(v.subscriptionId), { days }); } catch (e) {}
+        } else if (v.action === "revoke") {
+          await revokePro(env, uid);
+        }
+      } catch (e) {
+        if (kv) { try { await kv.delete(evtKey); } catch (_e) {} }
+        return json({ ok: false, error: "play-rtdn-apply-failed" }, 500);
+      }
+      return json({ ok: true, action: v.action, uid, messageId: v.messageId, notificationType: v.notificationType, state: v.state });
     }
 
     // ---- institution coupons: owner issues/lists/revokes; any signed-in doctor redeems ----

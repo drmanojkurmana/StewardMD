@@ -186,7 +186,7 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   reachable and tappable, scoring, schemes, render smoke against a stand-in 2D context, 3D mesh soundness, 3D wall on
   the tap test's screen places, inward normals, near ring covers the view, 3D flag and fallback, ES5 and text rules,
   wiring). Frames were checked by rendering with headless-gl.
-- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
+- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and free-navigation therapeutic procedures, Barrett's
   (Prague), varices, a lower GI bleed case, real lesion photos on the 3D wall.
 - **Throat look-round (`edl62`, 2026-12-18):** a case opens on the larynx with the opening low in the view. At 8 to 10 cm
   the tip can look into each pyriform fossa (`st.fossa`, coached, not scored). The slit stays shut until the sphincter
@@ -197,3 +197,51 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
 - **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
+- **EndoVision dark mode and organ cut-outs (`edl70-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+  was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
+  Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
+  `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
+  #12202f cards). The Upper GI and Colonoscopy tiles use `assets/endolab/ev-stomach.webp` and `ev-colon.webp`: transparent
+  cut-outs of the module's own sprite (no `mix-blend-mode: screen`, which hid the colon on white). Icons are Material
+  Symbols (`icon()`), not ▶ ✓ ›. Check: `test/run-endovision-ui.mjs` (workflow `endovision-ui.yml`, phone + iPad, light +
+  dark, contrast, pictures, overflow; before pictures from main printed into the log).
+
+## Therapy lab (edl66)
+
+Open Therapy lab from the hub with WebGL enabled. Set `smd_endolab_therapy` to `0` to hide it.
+The three synthetic ascending-colon exercises allow drag steering, insertion, withdrawal and roll near the lesion. The controls use arbitrary model coordinates.
+The non-lifting case blocks resection. In the recurrent bleeding case the second point appears on reinspection.
+The two closure targets, net position and specimen label are exercise checks. They cannot assess procedural competence.
+The virtual pedal applies a fictional cumulative heat model. Hold to activate and release to pause. The contact check uses model coordinates and the visibility guard checks projection into the field. It does not detect every occlusion.
+Division gradually narrows the tissue, exposes the bed and releases a separate specimen mesh. These effects have no validated relationship to generator settings, tissue depth, thermal spread or clinical timing. The model omits delayed complications and patient management.
+Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
+
+### edl67 therapeutic contact
+
+The ascending colon, transverse colon, sigmoid and rectum each have a different approach angle, fold contour and simulated stiffness. Each supports the three scenario branches. Specimen labels follow the selected site.
+
+A 33 by 33 spring grid responds to the needle, 24 snare points or two clip jaws. Positive tool lift releases contact. Pressing below -1 blocks the action. The needle and open loop sample the same raised surface as the lesion. The wall material combines generated texture with filtered REAL-Colon detail. See assets/endolab/CREDITS.md.
+
+The stiffness, displacement and pressure limits are illustrative. They have no calibrated relationship to force, tissue injury or generator settings.
+
+### edl68 wire and division
+
+The therapy lab uses a tapered wire with a pointed distal bend and a stepped sheath. Capture checks the same 96 segments that form the visible loop. The deformation grid samples every fourth point. The separate positioning drill retains its original ellipse.
+
+The grid stiffens under compression and distributes load differently along and across the lumen. During division the specimen underside follows the contracting wire. The exposed bed has a raised irregular edge. These are visual approximations. The model does not predict tissue failure or measure force.
+
+### edl69 reference study
+
+The ascending and transverse examples show simulated dye after lift. The sigmoid and rectal examples retain their original colors. This split provides visual variety only. It does not indicate when to use dye.
+
+We sampled 1,002 HyperKvasir dyed lifted polyp images and 989 dyed resection margin images. In a central crop, pixels with blue above 70, blue more than 16 above red and green more than 4 above red had median RGB values of (89,134,139) and (89,132,136). These rough color estimates can include unrelated pixels. They inform the procedural palette. The bed pattern uses local mesh coordinates so it follows the tissue.
+
+Eight local clips sampled at three frames per second showed wide variation in exposure and bright highlights. We kept highlights localized. No footage, filenames or extracted frames ship with this change.
+
+### edl70 scope motion and lift
+
+We sampled eight local videos at 15 fps in grayscale at 192 by 144 pixels. Phase correlation estimated horizontal and vertical shifts in three overlapping 96 px windows. We kept nonzero median shifts where at least two windows were within two pixels of the median. Across 2,655 accepted pairs, median apparent speed was 0.175 frame widths per second and the 95th percentile was 0.644. Long clips contribute more pairs. Tissue motion, lighting changes and camera motion all affect these estimates.
+
+Therapy pan uses the upper percentile as a near-center speed limit. Depth and roll have separate illustrative limits. Reduced motion bypasses easing. Starting an intervention stops pending camera travel.
+
+The grid retains a decaying record of deformation to approximate delayed recovery. A successful lift expands from the chosen point, then partially subsides as the specimen separates. Nonlifting cases bypass the cushion. The bed uses local luminance detail from the existing credited mucosal texture. The motion study cannot establish tissue stiffness, force or timing for clinical use. No source video is bundled.

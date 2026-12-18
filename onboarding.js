@@ -928,6 +928,13 @@
       if (_sessionShown || !shouldAuto() || !homeForeground()) return;
       _sessionShown = true;
       var O = window.SMD_OB2;
+      // Owner, 2026-12-18: the full-screen welcome (welcome-hero.js) shows here, once per account, right after
+      // sign-up. Get started carries on below exactly as before; Skip goes straight to Home.
+      if (O && O.welcomeAfter && O.welcomeAfter(function (skipped) { if (!skipped) firstRun(O); })) return;
+      firstRun(O);
+    }, 650);
+  }
+  function firstRun(O) {
       if (O && O.shouldRun()) {
         O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
         return;
@@ -941,7 +948,6 @@
       // Finished v2 on this device: the role was asked there, so go straight to the tour.
       if (O && O.doneHere()) { try { startAppTour(); } catch (e) {} return; }
       try { showWelcome(false); } catch (e) {}
-    }, 650);
   }
   function watch() {
     var tries = 0;

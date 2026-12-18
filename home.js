@@ -3754,7 +3754,9 @@
     // 2b) Client crashes / errors (fleet telemetry from /api/clientlog)
     var ce = clientErrors || [];
     h += '<div class="aic-sec"><div class="aic-h">Client errors (crashes)' +
-      (ce.length ? ' <button class="aic-chip" data-aic-clientlog-clear="1" style="float:right">Clear</button>' : '') + '</div>';
+      ' <button class="aic-chip" data-aic-alert-dryrun="1" style="float:right;margin-left:6px">Test alert</button>' +
+      (ce.length ? ' <button class="aic-chip" data-aic-clientlog-clear="1" style="float:right">Clear</button>' : '') + '</div>' +
+      '<div class="aic-note" id="aicAlertMsg"></div>';
     if (!ce.length) h += '<div class="aic-note">No client errors reported. (Fleet crash telemetry is live.)</div>';
     else h += ce.slice(0, 25).map(function (e) {
       var first = (e.stack || "").split("\n")[0] || "";
@@ -3836,6 +3838,26 @@
     if (clClear) clClear.addEventListener("click", function () {
       if (!window.confirm("Clear the client error log?")) return;
       aiAdminFetch("/admin/clientlog", { method: "POST", body: {} }).then(function () { if (window.toast) toast("Client errors cleared"); loadAiControl(); });
+    });
+    var alertBtn = host.querySelector("[data-aic-alert-dryrun]");
+    if (alertBtn) alertBtn.addEventListener("click", function () {
+      var msg = host.querySelector("#aicAlertMsg");
+      if (msg) msg.textContent = "Sending test alert via /api/ai/admin/clientlog...";
+      alertBtn.disabled = true;
+      aiAdminFetch("/admin/clientlog", { method: "POST", body: { action: "alert-dryrun", message: "StewardMD owner one-tap alert webhook check" } }).then(function (r) {
+        alertBtn.disabled = false;
+        if (!msg) return;
+        if (r && r.delivered) {
+          msg.textContent = "Alert delivered (HTTP " + (r.webhookStatus || 200) + ", mode: " + (r.mode || "LIVE_ALERT_WEBHOOK") + "). Check your ntfy topic.";
+        } else if (r && r.missingSecret) {
+          msg.textContent = "Missing secret: " + r.missingSecret + ". Run: " + (r.exactConsoleStep || "wrangler pages secret put ALERT_WEBHOOK_URL");
+        } else {
+          msg.textContent = "Alert failed: " + ((r && (r.error || r.mode)) || "check auth/webhook") + (r && r.webhookStatus ? " (HTTP " + r.webhookStatus + ")" : "");
+        }
+      }).catch(function (e) {
+        alertBtn.disabled = false;
+        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+      });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {
@@ -8393,7 +8415,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { scroll(); } catch (e) {}
           if (!er.corrected) maikEdgeAutoOpen(_kh, er, question, "[data-kb-more]");
           // The card is what the thread is now about: "Scrub typhus" then "drug of choice in pregnancy" was answered about preterm labour (iPhone 2026-12-16).
-          try { if (maikV2()) _maikTopic = { topic: er.title, question: question, depth: "concise", lastDrug: null, ts: Date.now() }; } catch (e) {}
+          // It is also a turn: with no history "she is pregnant" skipped the stored protocol and the model invented a lorazepam dose (iPhone 2026-12-18).
+          try { if (maikV2()) { _maikTopic = { topic: er.title, question: question, depth: "concise", lastDrug: null, ts: Date.now() }; maikRememberTurn(question, er.title + " is in the StewardMD Knowledge Base."); } } catch (e) {}
           return true;
         }
         return false;
@@ -9776,6 +9799,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           '<button class="maik-fu" data-maik-anyway="' + maikEscH(question) + '">Let MaiK answer</button>' +
         '</div></div>';
       bubble("ai", html); scroll();
+      // The card is a turn too: "and in kidney failure" after an enoxaparin card was answered about levothyroxine (2026-12-18).
+      try {
+        if (maikV2()) _maikTopic = { topic: drug.generic, question: question, depth: "concise", lastDrug: drug.generic, ts: Date.now() };
+        maikRememberTurn(question, [drug.generic + ": " + dose, drug.notes || ""].join("\n"));
+      } catch (e) {}
       try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
     }
     function maikDrugAskCard(drugs, question) {

@@ -3939,7 +3939,7 @@
       var h = null; ((window.HOSPITAL && window.HOSPITAL.list) || []).forEach(function (x) { if (x.id === id) h = x; });
       if (!h || h.hasPolicy || h.abg || h.abgScope || h.type === "region" || h.type === "study" || h.type === "network" || h.type === "local" || h.id === "ICMR") return;
       var name = h.name || h.short || "my hospital";
-      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Support@StewardMD.in: attach your latest antibiogram PDF before sending.");
+      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Hello@MaiKnowledge.com: attach your latest antibiogram PDF before sending.");
       if (!go) return;
       var subject = "StewardMD: Local antibiogram upload (" + name + ")";
       var body = "Hi StewardMD Support Team,\n\nI would like StewardMD to support my hospital's local antimicrobial policy / antibiogram.\n\nHospital: " + name + "\nCity / location: \nDepartment / unit: \n\nI have attached our latest local antibiogram / antibiotic policy PDF.\n(Please attach the PDF before sending.)\n\nThank you!";
@@ -3949,7 +3949,7 @@
         window.SMD_NATIVE.share({ title: subject, text: body, dialogTitle: "Email antibiogram" }).catch(function () {});
         return;
       }
-      window.location.href = "mailto:Support@StewardMD.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:Hello@MaiKnowledge.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     } catch (e) {}
   }
 

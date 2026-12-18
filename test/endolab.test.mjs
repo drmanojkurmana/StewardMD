@@ -1094,3 +1094,229 @@ test('snare margin checks both sides and repeated mesh builds stay finite', () =
     q.x=0; q.width=15; assert.ok(!GL.clearance(q).aligned);
   }
 });
+
+test('therapy guards non-lift, obscured bleeding, recurrent flow and site mismatch', () => {
+  const q = M.newTherapy('nonlift');
+  M.therapyStep(q,'lift');
+  assert.equal(q.phase,'lift');
+  q.x=4.5; M.therapyStep(q,'lift'); M.therapyStep(q,'snare');
+  assert.equal(q.phase,'review'); assert.equal(q.cut,false);
+  M.therapyStep(q,'stop'); assert.equal(q.phase,'stopped');
+  for (const mode of ['standard','rebleed']) {
+    const a = M.newTherapy(mode);
+    const s = R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=78.4; s.findings[0].at=80; s.snare=a;
+    function step(op,phase,patch={}) {
+      Object.assign(a,patch);
+      const b=GL.buildScene(s,2.85,{force:true}).buf;
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+      M.therapyStep(a,op); assert.equal(a.phase,phase);
+    }
+    step('lift','lift',{x:NaN}); step('lift','snare',{x:4.5});
+    step('snare','snare'); step('snare','energy',{width:9});
+    a.armed=true;
+    for(let j=0;j<16;j++) M.energyStep(a,0.1,true);
+    assert.equal(a.phase,'separate');
+    a.release=1; step('separate','clear');
+    step('control','clear'); step('clear','control'); step('control','control');
+    step('control','inspect',{x:a.vessel});
+    if(mode==='rebleed'){step('inspect','clear');step('clear','control');step('control','inspect',{x:-2});}
+    step('inspect','close'); step('close','close',{x:-1.75,angle:90});
+    step('close','close',{x:-1.75,angle:90}); step('close','retrieve',{x:1.75,angle:90});
+    step('retrieve','retrieve'); step('retrieve','label',{x:4,y:2});
+    step('wrong','label'); step('label','done');
+    assert.equal(a.clips.length,mode==='standard'?3:4);
+    assert.ok(a.cut && a.recovered);
+  }
+});
+
+test('drawn wire agrees with model clearance at rotation and half turn',()=>{
+  for(const angle of [30,210,-150]){
+    const q={angle,size:8,width:10.5,x:0.4,y:0.3};
+    let near=Infinity;
+    for(let i=0;i<720;i++){
+      const [x,y]=GL.snarePoint(q,i*Math.PI/360);
+      near=Math.min(near,Math.hypot(x,y)-4);
+    }
+    assert.ok(Math.abs(near-M.clearance(q).low)<0.01);
+  }
+});
+
+test('virtual activation locks out missed views, invalid ticks, overheat and stopped cases',()=>{
+  function ready(){
+    const q=M.newTherapy('standard');
+    q.x=4.5; M.therapyStep(q,'lift'); q.width=9; M.therapyStep(q,'snare');
+    assert.equal(q.phase,'energy'); return q;
+  }
+  const q=ready();
+  for(const dt of [0,NaN,Infinity,-1,1]){
+    q.armed=true; M.energyStep(q,dt,true); assert.equal(q.armed,false);
+  }
+  q.armed=true; M.energyStep(q,0.1,false);
+  assert.equal(q.division,0); assert.equal(q.armed,false);
+  q.armed=true; M.energyStep(q,0.1,true);
+  assert.ok(q.division>0 && !q.cut);
+  M.therapyStep(q,'stop');
+  const frozen=JSON.stringify(q);
+  M.therapyStep(q,'lift'); M.energyStep(q,0.1,true);
+  assert.equal(JSON.stringify(q),frozen);
+  const hot=ready(); hot.effect='coag'; hot.armed=true;
+  for(let i=0;i<15;i++) M.energyStep(hot,0.1,true);
+  assert.equal(hot.phase,'thermal'); assert.equal(hot.cut,false);
+  assert.equal(hot.division,0); assert.equal(hot.armed,false);
+});
+
+test('scope moves independently and the staged tissue mesh remains finite',()=>{
+  const s=R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+  s.s=78.4; s.tipX=0;s.tipY=0.34;s.air=0.92;s.findings[0].at=80;
+  const q=s.snare=M.newTherapy('standard'); s.camera=GL.therapyCamera(s);
+  assert.ok(GL.fieldClear(s,3.2));
+  s.camera.yaw+=0.8;assert.ok(!GL.fieldClear(s,3.2));
+  assert.equal(q.x,0); assert.equal(s.findings[0].at,80);
+  for(const depth of [76.9,78.4,79.05]) for(const u of [0,0.25,0.75,1]){
+    s.s=depth; s.camera.roll=u*Math.PI; q.phase=u===1?'separate':'energy';
+    q.division=u; q.cut=u===1; q.release=u*0.7; q.width=9;
+    const b=GL.buildScene(s,3.2,{force:true}).buf;
+    assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+    assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+  }
+});
+
+test('a raised tool cannot secure the snare and a completed review is immutable',()=>{
+  const q=M.newTherapy('standard');
+  q.x=4.5; M.therapyStep(q,'lift');
+  q.width=9; q.gap=1; M.therapyStep(q,'snare');
+  assert.equal(q.phase,'snare');
+  q.gap=0; M.therapyStep(q,'snare');
+  assert.equal(q.phase,'energy');
+  q.phase='done'; const before=JSON.stringify(q);
+  M.therapyStep(q,'stop'); M.energyStep(q,0.1,true);
+  assert.equal(JSON.stringify(q),before);
+});
+
+test('contact indents the local patch, rebounds after release and blocks overpressure',()=>{
+  const peaks=[];
+  for(const site of Object.keys(M.SITES)){
+    const q=M.newTherapy('standard',site);
+    q.x=4.5; q.gap=-2;
+    M.therapyStep(q,'lift');
+    assert.equal(q.phase,'lift');
+    q.gap=-1;
+    for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+    const z=M.patchHeight(q.patch,q.x,0);
+    assert.ok(z < -0.01 && z<M.patchHeight(q.patch,-4,0));
+    peaks.push(z);
+    q.gap=2;
+    assert.equal(M.contactSites(q).length,0);
+    for(let i=0;i<90;i++) M.advancePatch(q,1/60);
+    assert.ok(Math.abs(M.patchHeight(q.patch,q.x,0))<0.001);
+    q.gap=0; q.phase='snare';
+    assert.equal(M.contactSites(q).length,24);
+    q.phase='close';
+    assert.equal(M.contactSites(q).length,2);
+    q.angle=NaN;
+    assert.equal(M.contactSites(q).length,0);
+  }
+  assert.ok(new Set(peaks).size>=3);
+});
+
+test('each therapeutic site starts in view and produces valid geometry under load',()=>{
+  for(const [site,profile] of Object.entries(M.SITES)){
+    const s=R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=profile.at-1.6; s.findings[0].at=profile.at;
+    s.tipX=0;s.tipY=0.34;s.air=0.92;
+    const q=s.snare=M.newTherapy('standard',site);
+    s.camera=GL.therapyCamera(s);s.camera.roll=profile.angle;
+    assert.ok(GL.fieldClear(s,3.2),site);
+    for(const phase of ['lift','snare','control','close']){
+      q.phase=phase;
+      M.advancePatch(q,0.1);
+      const b=GL.buildScene(s,3.2,{force:true}).buf;
+      assert.ok(b.nv>0 && b.nv<20000);
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+    }
+  }
+});
+
+test('leaf wire is symmetric, closes and contracts with the contact footprint',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='snare'; q.width=9;
+  assert.ok(GL.snarePoint(q,Math.PI/2)[1]>5.3);
+  for(let j=0;j<=48;j++){
+    const a=j*Math.PI/24;
+    const [x,y]=GL.snarePoint(q,a), [u,v]=GL.snarePoint(q,Math.PI-a);
+    assert.ok(Math.abs(x+u)+Math.abs(y-v)<1e-9);
+  }
+  assert.ok(Math.abs(GL.snarePoint(q,2*Math.PI)[1])<1e-9);
+  q.phase='energy'; q.angle=32;
+  let last=Infinity;
+  for(const t of [0,0.2,0.6,0.99]){
+    q.division=t;
+    const points=M.contactSites(q);
+    let area=0;
+    points.forEach(([x,y],i)=>{
+      const [u,v]=GL.snarePoint(q,i*Math.PI/12);
+      assert.ok(Math.abs(x-u*M.cinch(q))+Math.abs(y-v*M.cinch(q))<1e-9);
+      const next=points[(i+1)%points.length];
+      area+=x*next[1]-y*next[0];
+    });
+    assert.ok(area>0 && area<last);
+    last=area;
+  }
+});
+
+test('therapeutic capture rejects an external loop and invalid poses',()=>{
+  for(const x of [1,10,NaN,Infinity]){
+    const q=M.newTherapy('standard');
+    q.phase='snare'; q.width=9; q.x=x;
+    assert.ok(M.clearance(q).low<0);
+    M.therapyStep(q,'snare');
+    assert.equal(q.phase,'snare');
+  }
+});
+
+test('scope pan is bounded across refresh rates and converges without overshoot',()=>{
+  const target={yaw:0.45,pitch:-0.3,roll:1.2,depth:79};
+  for(const fps of [15,30,60,120]){
+    const s={camera:{yaw:0,pitch:0,roll:0,zoom:2.12},s:78};
+    const c=s.camera;
+    for(let i=0;i<fps*2;i++){
+      const {yaw,pitch}=c;
+      M.steer(s,target,1/fps,false);
+      assert.ok(Math.hypot(c.yaw-yaw,c.pitch-pitch)*c.zoom/2<=0.644/fps+1e-9);
+      assert.ok(c.yaw>=yaw && c.yaw<=target.yaw && c.pitch<=pitch && c.pitch>=target.pitch);
+    }
+    assert.deepEqual([c.yaw,c.pitch,c.roll,s.s],[0.45,-0.3,1.2,79]);
+    assert.equal(M.steer(s,{...target,yaw:-0.2},0,true),false);
+    assert.equal(c.yaw,-0.2);
+  }
+});
+
+test('lift spreads from the selected edge and subsides after separation',()=>{
+  const q=M.newTherapy('standard');q.x=4.5;
+  M.therapyStep(q,'lift'); M.advancePatch(q,0.05);
+  assert.ok(M.cushion(q,4,0)>M.cushion(q,-4,0));
+  const start=M.cushion(q,0,0);
+  for(let i=0;i<30;i++) M.advancePatch(q,1/60);
+  const full=M.cushion(q,0,0);
+  assert.ok(full>start && M.cushion(q,12,0)===0);
+  q.release=1;
+  assert.ok(M.cushion(q,0,0)<full);
+  const failed=M.newTherapy('nonlift');failed.x=4.5;
+  M.therapyStep(failed,'lift');M.advancePatch(failed,0.1);
+  assert.equal(M.cushion(failed,0,0),0);
+});
+
+test('sustained pressure produces delayed indentation and unloaded tissue settles',()=>{
+  const q=M.newTherapy('standard');q.gap=-1;
+  M.advancePatch(q,0.1);
+  const early=M.patchHeight(q.patch,0,0);
+  for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+  assert.ok(M.patchHeight(q.patch,0,0)<early && early<0);
+  q.gap=1;
+  for(let i=0;i<180;i++) M.advancePatch(q,1/60);
+  assert.ok(q.patch.resting);
+  for(const a of [q.patch.z,q.patch.memory,q.patch.v]) assert.ok(a.every(v=>Math.abs(v)<0.001));
+});

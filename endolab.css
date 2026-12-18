@@ -142,8 +142,8 @@ body.edl-lock { overflow: hidden; }
 .ev-routes button { position:relative; display:flex; align-items:center; justify-content:center; padding:6px; border:1px solid var(--el-line); border-radius:16px; background:#15181e; font-size:14px; font-weight:600; min-height:88px; flex-wrap:wrap; overflow-wrap:anywhere; }
 .ev-routes button[aria-pressed=true] { border-color:var(--el-acc); box-shadow:inset 0 0 0 1px var(--el-acc); background:#172139; }
 .ev-routes button[aria-pressed=true]::after { content:"✓"; position:absolute; top:4px; right:9px; color:var(--el-acc); }
-.ev-routes .ev-art { width:68px; height:68px; background-size:240%; background-position:7% 93%; mix-blend-mode:screen; }
-.ev-routes .ev-colon { background-position:93% 93%; }
+.ev-routes .ev-art { width:68px; height:68px; background:url(/assets/endolab/ev-stomach.webp) center / contain no-repeat; }
+.ev-routes .ev-colon { background-image:url(/assets/endolab/ev-colon.webp); }
 .ev-home select { width:100%; background:transparent; color:#ccd4e2; font:inherit; font-size:14px; min-height:48px; border:0; margin:3px 0; }
 .ev-home option { background:#171b20; }
 .ev-home .ev-start { background:#a3c1ff; color:#101932; width:100%; min-height:54px; border:0; font-size:18px; font-weight:700; border-radius:14px; }
@@ -253,3 +253,27 @@ body.edl-lock { overflow: hidden; }
 .ev-axes output { float:right; color:var(--el-mut); font-variant-numeric:tabular-nums; }
 .ev-axes input { display:block; width:100%; height:44px; margin:0; accent-color:var(--el-acc); }
 .ev-bench [role=status] { font-size:15px; line-height:1.45; }
+.ev-bench #evScenario { width: 100%; min-height: 44px; margin-bottom: 10px; padding-inline: 10px; background: var(--el-s1); border: 1px solid var(--el-line); border-radius: 10px; color: var(--el-text); font: inherit; }
+.ev-bench #evWork h2 { margin: 12px 0 4px; }
+.ev-bench #evWork p { margin: 6px 0; }
+.ev-bench #evWork ol { padding-inline-start: 22px; line-height: 1.5; }
+.ev-bench .ev-modes { display:flex; width:100%; gap:5px; margin:6px 0; }
+.ev-bench .ev-modes button { flex:1; min-height:44px; border:1px solid var(--el-line); background:var(--el-s1); color:var(--el-text); border-radius:9px; font-size:14px; font-weight:600; }
+.ev-bench .ev-modes button[aria-pressed=true] { background:var(--el-s2); color:var(--el-acc); border-color:currentColor; }
+.ev-bench .ev-modes button:disabled { opacity:.48; }
+.ev-bench .ev-modes .ev-off { color:var(--el-bad); }
+.ev-bench #evPedal { touch-action:none; user-select:none; -webkit-touch-callout:none; width:100%; }
+.ev-bench #evPedal[aria-pressed=true] { background:#9d351c; color:white; }
+#evMeter { width:100%; text-align:center; font-variant-numeric:tabular-nums; }
+.ev-bench #evWork .ev-actions { margin:6px 0; }
+.ev-bench #evMotion .ev-axes { margin-bottom:-6px; }
+.ev-bench #evMotion.ev-activation #evTool { display: none; }
+.ev-bench #evMotion.ev-activation #evScope { pointer-events:none; }
+.edl-overlay[data-view=therapy] .edl-stage-still { width: min(100%,32vh,420px); }
+.edl-overlay[data-view=therapy] .edl-scroll { scroll-padding-block: 12px; }
+.edl-overlay[data-view=therapy] #edlStage { margin: 10px auto 6px; width: min(90vw,34vh,420px); }
+.edl-overlay[data-view=therapy] #edlStage .edl-gl { display:block; }
+.ev-sites { display:grid; grid-template-columns:2fr 3fr; gap:8px; }
+.ev-sites select { min-width:0; }
+.ev-bench #evSite { width:100%; height:44px; font:inherit; color:var(--el-text); background:var(--el-s1); border:1px solid var(--el-line); border-radius:10px; padding-inline:8px; }
+#evTouch { align-self:center; font-size:14px; }

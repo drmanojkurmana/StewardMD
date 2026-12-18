@@ -107,7 +107,15 @@ async function verifyGooglePlay(env, purchase, fetchFn) {
   const state = sd.subscriptionState || "";
   const valid = state === "SUBSCRIPTION_STATE_ACTIVE" || state === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD";
   const expiry = sd.lineItems && sd.lineItems.length ? sd.lineItems[sd.lineItems.length - 1].expiryTime : null;
-  return { configured: true, valid: valid, expiresAt: expiry ? Date.parse(expiry) : null, source: "google-play", state: state };
+  return {
+    configured: true,
+    valid: valid,
+    expiresAt: expiry ? Date.parse(expiry) : null,
+    source: "google-play",
+    state: state,
+    obfuscatedExternalAccountId: (sd.externalAccountIdentifiers && sd.externalAccountIdentifiers.obfuscatedAccountId) || null,
+    productId: (sd.lineItems && sd.lineItems.length && sd.lineItems[0].productId) || null
+  };
 }
 
 // Consumables in StewardMD: MaiK Token packs (in.stewardmd.tokens.<pack>) and quota packs
@@ -201,4 +209,291 @@ export function daysFromExpiry(expiresAtMs, now) {
   now = now || Date.now();
   const d = Math.ceil((Number(expiresAtMs) - now) / (24 * 3600 * 1000));
   return Math.max(1, isFinite(d) ? d : 1);
+}
+
+// ---- Server-to-server notification verification (Apple ASSN v2 JWS + Google Play RTDN) ----------
+export function b64urlDecodeToBytes(s) {
+  s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+function b64ToBytes(s) {
+  const bin = atob(String(s || "").replace(/\s+/g, ""));
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+function timingSafeStrEq(a, b) {
+  a = String(a || ""); b = String(b || "");
+  if (a.length !== b.length || a.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function readDerNode(bytes, offset) {
+  if (offset >= bytes.length) throw new Error("asn1-eof");
+  const tag = bytes[offset];
+  let lenByte = bytes[offset + 1];
+  let headerLen = 2;
+  let len = 0;
+  if ((lenByte & 0x80) === 0) {
+    len = lenByte;
+  } else {
+    const numOctets = lenByte & 0x7f;
+    if (numOctets === 0 || numOctets > 4 || offset + 2 + numOctets > bytes.length) throw new Error("asn1-bad-len");
+    for (let i = 0; i < numOctets; i++) len = (len << 8) | bytes[offset + 2 + i];
+    headerLen = 2 + numOctets;
+  }
+  const start = offset + headerLen;
+  const end = start + len;
+  if (end > bytes.length) throw new Error("asn1-truncated");
+  return { tag, offset, start, end, totalEnd: end };
+}
+
+// Extract SubjectPublicKeyInfo (DER) from an X.509 DER certificate (pure JS; Workers + Node compatible).
+export function extractSpkiFromX509Der(derBytes) {
+  const u = derBytes instanceof Uint8Array ? derBytes : new Uint8Array(derBytes);
+  const cert = readDerNode(u, 0);
+  if (cert.tag !== 0x30) throw new Error("x509-not-seq");
+  const tbs = readDerNode(u, cert.start);
+  if (tbs.tag !== 0x30) throw new Error("x509-tbs-not-seq");
+  let pos = tbs.start;
+  let n = readDerNode(u, pos);
+  if (n.tag === 0xa0) { pos = n.totalEnd; n = readDerNode(u, pos); } // optional [0] version
+  // serialNumber, signature, issuer, validity, subject -> skip 5 nodes
+  for (let i = 0; i < 5; i++) {
+    pos = n.totalEnd;
+    n = readDerNode(u, pos);
+  }
+  // 6th node is subjectPublicKeyInfo (SEQUENCE)
+  if (n.tag !== 0x30) throw new Error("x509-spki-not-seq");
+  return u.slice(n.offset, n.totalEnd);
+}
+
+export function decodeJwsParts(jws) {
+  const parts = String(jws || "").split(".");
+  if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) {
+    return { ok: false, reason: "malformed-jws" };
+  }
+  try {
+    const header = JSON.parse(b64urlDecodeToStr(parts[0]));
+    const payload = JSON.parse(b64urlDecodeToStr(parts[1]));
+    if (!header || typeof header !== "object" || !payload || typeof payload !== "object") {
+      return { ok: false, reason: "malformed-jws" };
+    }
+    return {
+      ok: true,
+      header,
+      payload,
+      signingInput: parts[0] + "." + parts[1],
+      signature: b64urlDecodeToBytes(parts[2])
+    };
+  } catch (e) {
+    return { ok: false, reason: "malformed-jws" };
+  }
+}
+
+// Verify an ES256 JWS (RFC 7515 raw 64-byte IEEE P1363 signature) using either an injected CryptoKey
+// or the leaf certificate's SPKI extracted from header.x5c[0]. Enforces alg=ES256 and x5c chain presence.
+export async function verifyJwsEs256(jws, opts) {
+  opts = opts || {};
+  const parsed = decodeJwsParts(jws);
+  if (!parsed.ok) return { ok: false, status: 400, reason: parsed.reason };
+  if (parsed.header.alg !== "ES256") return { ok: false, status: 401, reason: "unsupported-jws-alg" };
+  if (parsed.signature.length !== 64) return { ok: false, status: 401, reason: "bad-signature-length" };
+
+  const subtle = opts.subtle || (typeof crypto !== "undefined" && crypto.subtle);
+  if (!subtle) return { ok: false, status: 500, reason: "no-webcrypto" };
+
+  let pubKey = opts.publicKey || null;
+  if (!pubKey) {
+    const x5c = parsed.header.x5c;
+    if (!Array.isArray(x5c) || x5c.length === 0) return { ok: false, status: 401, reason: "missing-x5c" };
+    if (x5c.length < 2 && !opts.allowSelfSignedForTest) return { ok: false, status: 401, reason: "incomplete-x5c-chain" };
+    try {
+      const spki = extractSpkiFromX509Der(b64ToBytes(x5c[0]));
+      pubKey = await subtle.importKey("spki", spki.buffer.slice(spki.byteOffset, spki.byteOffset + spki.byteLength),
+        { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    } catch (e) {
+      return { ok: false, status: 401, reason: "invalid-x5c-cert" };
+    }
+  }
+
+  let validSig = false;
+  try {
+    validSig = await subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" },
+      pubKey,
+      parsed.signature,
+      new TextEncoder().encode(parsed.signingInput)
+    );
+  } catch (e) {
+    return { ok: false, status: 401, reason: "signature-verify-error" };
+  }
+  if (!validSig) return { ok: false, status: 401, reason: "invalid-jws-signature" };
+
+  return { ok: true, status: 200, header: parsed.header, payload: parsed.payload };
+}
+
+// Apple App Store Server Notifications v2 verifier (pure + injectable crypto/io for unit tests).
+// Grants on SUBSCRIBED/DID_RENEW/OFFER_REDEEMED/DID_CHANGE_RENEWAL_STATUS(autoRenew); revokes on EXPIRED/REVOKE/REFUND/GRACE_PERIOD_EXPIRED.
+export async function verifyAppleNotificationV2(env, body, io) {
+  io = io || {};
+  const signedPayload = body && typeof body.signedPayload === "string" ? body.signedPayload.trim() : "";
+  if (!signedPayload) return { ok: false, status: 400, reason: "missing-signed-payload" };
+
+  const a = appleCfg(env);
+  const expectedBundleId = a.bundleId || (env && env.APPLE_BUNDLE_ID) || "in.stewardmd.app";
+  const outer = await verifyJwsEs256(signedPayload, {
+    publicKey: io.publicKey || null,
+    allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest)
+  });
+  if (!outer.ok) return outer;
+
+  const np = outer.payload || {};
+  const notificationType = String(np.notificationType || "");
+  const subtype = String(np.subtype || "");
+  const notificationUUID = String(np.notificationUUID || "");
+  const data = np.data && typeof np.data === "object" ? np.data : {};
+
+  if (!notificationType || !notificationUUID) {
+    return { ok: false, status: 400, reason: "missing-notification-fields" };
+  }
+  if (data.bundleId && String(data.bundleId) !== expectedBundleId) {
+    return { ok: false, status: 403, reason: "bundle-mismatch" };
+  }
+
+  let tx = null;
+  if (typeof data.signedTransactionInfo === "string" && data.signedTransactionInfo) {
+    const inner = await verifyJwsEs256(data.signedTransactionInfo, {
+      publicKey: io.publicKey || null,
+      allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest)
+    });
+    if (!inner.ok) return { ok: false, status: inner.status, reason: "inner-tx-" + inner.reason };
+    tx = inner.payload || {};
+    if (!tx.bundleId || String(tx.bundleId) !== expectedBundleId) {
+      return { ok: false, status: 403, reason: "bundle-mismatch" };
+    }
+    if (tx.environment && data.environment && String(tx.environment) !== String(data.environment)) {
+      return { ok: false, status: 403, reason: "environment-mismatch" };
+    }
+  } else if (data.bundleId !== expectedBundleId) {
+    return { ok: false, status: 400, reason: "missing-signed-transaction-info" };
+  }
+
+  const GRANT_TYPES = new Set(["SUBSCRIBED", "DID_RENEW", "OFFER_REDEEMED"]);
+  const REVOKE_TYPES = new Set(["EXPIRED", "REVOKE", "REFUND", "GRACE_PERIOD_EXPIRED"]);
+  let action = "ignore";
+  if (GRANT_TYPES.has(notificationType)) action = "grant";
+  else if (REVOKE_TYPES.has(notificationType)) action = "revoke";
+  else if (notificationType === "DID_CHANGE_RENEWAL_PREF" || notificationType === "DID_CHANGE_RENEWAL_STATUS") action = "ignore";
+
+  const expiresAt = tx && tx.expiresDate ? Number(tx.expiresDate) : null;
+  const originalTransactionId = tx && tx.originalTransactionId ? String(tx.originalTransactionId) : null;
+  const transactionId = tx && tx.transactionId ? String(tx.transactionId) : null;
+  const productId = tx && tx.productId ? String(tx.productId) : null;
+  const appAccountToken = tx && tx.appAccountToken ? String(tx.appAccountToken) : null;
+
+  return {
+    ok: true,
+    status: 200,
+    action,
+    notificationType,
+    subtype,
+    notificationUUID,
+    originalTransactionId,
+    transactionId,
+    productId,
+    expiresAt,
+    appAccountToken,
+    environment: (tx && tx.environment) || data.environment || null
+  };
+}
+
+// Google Play RTDN (Pub/Sub push) verifier: validates optional token, decodes base64 message.data,
+// checks packageName, then ALWAYS re-verifies subscription state server-side via Play Developer API.
+export async function verifyGooglePlayRtdn(env, body, request, io) {
+  io = io || {};
+  const fetchFn = io.fetch || (typeof fetch !== "undefined" ? fetch : null);
+  const expectedToken = env && env.PLAY_RTDN_TOKEN ? String(env.PLAY_RTDN_TOKEN).trim() : "";
+  if (expectedToken) {
+    let supplied = "";
+    if (request) {
+      const auth = String(request.headers.get("Authorization") || "").trim();
+      if (auth.toLowerCase().startsWith("bearer ")) supplied = auth.slice(7).trim();
+      if (!supplied) {
+        try { supplied = new URL(request.url).searchParams.get("token") || ""; } catch (e) {}
+      }
+    }
+    if (!timingSafeStrEq(supplied, expectedToken)) {
+      return { ok: false, status: 401, reason: "invalid-rtdn-token" };
+    }
+  }
+
+  const msg = body && body.message && typeof body.message === "object" ? body.message : null;
+  if (!msg || typeof msg.data !== "string" || !msg.data.trim()) {
+    return { ok: false, status: 400, reason: "missing-pubsub-data" };
+  }
+  const messageId = String(msg.messageId || "");
+  if (!messageId) return { ok: false, status: 400, reason: "missing-pubsub-message-id" };
+
+  let decoded;
+  try {
+    const raw = b64urlDecodeToStr(msg.data);
+    decoded = JSON.parse(raw);
+  } catch (e) {
+    return { ok: false, status: 400, reason: "malformed-pubsub-data" };
+  }
+  if (!decoded || typeof decoded !== "object") return { ok: false, status: 400, reason: "malformed-pubsub-data" };
+
+  const expectedPkg = String((env && env.GOOGLE_PLAY_PACKAGE) || "in.stewardmd.app");
+  if (!decoded.packageName || String(decoded.packageName) !== expectedPkg) {
+    return { ok: false, status: 403, reason: "package-mismatch" };
+  }
+
+  if (decoded.testNotification) {
+    return { ok: true, status: 200, action: "ignore", messageId, notificationType: "TEST" };
+  }
+  const subNotif = decoded.subscriptionNotification && typeof decoded.subscriptionNotification === "object"
+    ? decoded.subscriptionNotification : null;
+  if (!subNotif || !subNotif.purchaseToken) {
+    return { ok: true, status: 200, action: "ignore", messageId, reason: "non-subscription-notification" };
+  }
+
+  const notifType = Number(subNotif.notificationType || 0);
+  const purchaseToken = String(subNotif.purchaseToken);
+  const verified = await verifyGooglePlay(env, { purchaseToken }, fetchFn);
+  if (!verified || verified.configured === false) {
+    return { ok: false, status: 501, reason: "play-not-configured" };
+  }
+  if (verified.reason && !verified.state) {
+    return { ok: false, status: 502, reason: verified.reason };
+  }
+
+  // Play RTDN notificationType: 1=RECOVERED, 2=RENEWED, 3=CANCELED, 4=PURCHASED, 7=RESTARTED, 12=REVOKED, 13=EXPIRED
+  const GRANT_TYPES = new Set([1, 2, 4, 7]);
+  const REVOKE_TYPES = new Set([12, 13]);
+  let action = "ignore";
+  if (GRANT_TYPES.has(notifType) && verified.valid) action = "grant";
+  else if (REVOKE_TYPES.has(notifType) || verified.state === "SUBSCRIPTION_STATE_EXPIRED" || verified.state === "SUBSCRIPTION_STATE_REVOKED") action = "revoke";
+  else if (notifType === 3 && !verified.valid) action = "revoke";
+
+  return {
+    ok: true,
+    status: 200,
+    action,
+    messageId,
+    notificationType: notifType,
+    purchaseToken,
+    subscriptionId: subNotif.subscriptionId || verified.productId || null,
+    state: verified.state || "",
+    expiresAt: verified.expiresAt || null,
+    obfuscatedExternalAccountId: verified.obfuscatedExternalAccountId || null
+  };
 }
