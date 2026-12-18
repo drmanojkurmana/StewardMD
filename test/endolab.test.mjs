@@ -1030,3 +1030,48 @@ test('OGD real frames: every segment is covered, every file ships, and the twist
   assert.ok(Math.abs(V.retroIdx(r, Math.PI) - V.retroIdx(r, -Math.PI)) < 1e-9, 'no jump where the torque wraps');
   for (let t = -Math.PI; t <= Math.PI; t += 0.05) { const u = V.retroIdx(r, t); assert.ok(u >= r[0] - 1e-9 && u <= r[1] + 1e-9); }
 });
+
+test('withdrawal requires distinct clear views, with no credit for elapsed time', () => {
+  const s = M.newState('colon-screen', 123);
+  assert.match(M.score(s).parts[0].label, /Progress toward/);
+  s.reached = true; s.reachedT = 0; s.t = 600; s.s = 31;
+  s.bbps.left = 3; s.residue.left = 0; s.lens.fog = 0;
+  M.step(s, {}, 0.25);
+  assert.equal(M.score(s).parts.find(p => p.id === 'withdrawal').got, 0);
+  M.setTip(s, 0.6, 0);
+  M.step(s, {wash:true}, 0.25);
+  assert.equal(M.coverage(s), 0);
+  for (let i = 0; i < 30; i++) M.step(s, {}, 0.25);
+  const first = M.coverage(s);
+  assert.ok(first > 0);
+  M.step(s, {}, 0.25);
+  assert.equal(M.coverage(s), first);
+  M.setTip(s, 0, 0.6);
+  M.step(s, {}, 0.25);
+  assert.ok(M.coverage(s) > first);
+});
+
+test('atlas series exactly match the attributed WebP copies', () => {
+  const groups = JSON.parse(read('endolab.js').match(/var SERIES = (\[[\s\S]*?\n  \]);/)[1]);
+  const refs = JSON.parse(read('assets/endolab/SOURCES.json')).atlas.images;
+  const names = new Set();
+  for (const [id, , count] of groups) for (let i=1; i<=count; i++) {
+    const file = 'atlas-' + id + '-' + i + '.webp';
+    const data = readFileSync(new URL('../assets/endolab/' + file, import.meta.url));
+    assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(!data.includes('EXIF'));
+    names.add(refs[file][0]);
+  }
+  assert.equal(names.size, Object.keys(refs).length);
+  assert.equal(names.size, 954);
+});
+
+test('a held frame earns no inspection credit', () => {
+  const s = M.newState('colon-screen', 123);
+  s.reached = true; s.s = 31; s.bbps.left = 3; s.residue.left = 0; s.lens.fog = 0;
+  M.setTip(s, 0.6, 0);
+  s.medium = 'Frame pending';
+  M.step(s, {}, 0.25);
+  assert.equal(M.coverage(s), 0);
+  assert.match(M.viewProblem(s), /Waiting/);
+});

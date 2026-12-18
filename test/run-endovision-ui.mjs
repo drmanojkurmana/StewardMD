@@ -220,6 +220,14 @@ try {
       await shot(`${tag}-classify`);
 
       await openHub();
+      if (await click('.edl-overlay.on [data-act="atlas"]')) {
+        await sleep(2500);
+        const bad6 = await ev(CONTRAST('.edl-overlay.on'));
+        ok(bad6.length === 0, `${tag}: Photo atlas text readable (${bad6.slice(0, 5).join(' | ')})`);
+        await shot(`${tag}-atlas`);
+      }
+
+      await openHub();
       await click('.edl-overlay.on [data-act="simulate"]'); await sleep(2500);
       await shot(`${tag}-simulation`);
       const bad4 = await ev(CONTRAST('.edl-overlay.on'));

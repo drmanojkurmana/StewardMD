@@ -573,6 +573,14 @@
     active: activeWorkspace,
     startActiveCase: startActiveCase,
     setDefault: setDefault,
+    // Opens one specialty's pathway shell, and with syn its presentation (Tokós links its problems here).
+    openSpecialty: function (id, syn) {
+      openSpecialtyShell(id);
+      if (syn && /^[a-z0-9_]+$/.test(syn) && _shell && _shell.classList.contains("on")) {
+        var b = _shell.querySelector('#swSyn .sw-synbtn[data-syn="' + syn + '"]');
+        if (b) b.click();
+      }
+    },
     suggest: suggestWorkspace,
     registry: REG,
     _prefs: function () { return prefs; }

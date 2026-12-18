@@ -31,6 +31,7 @@
   var FLOATS = 18;              // pos3 nrm3 wall4 col4 mat4
   var MAXV = 20000, MAXI = 120000;
   var NDEC = 10;
+  var RELIEF = reliefOn();
   var REAL = realOn();          // read once at load, like the 3D flag
 
   /* ---------- small maths ---------- */
@@ -117,6 +118,15 @@
       }
       if (s > 18.5 && s < 39.3) {
         // A collapsed oesophagus lies in lengthwise folds; air smooths them out.
+        if (RELIEF) {
+          var z = s - st.s, soft = smooth((s - 18.5) / 2) * smooth((39.3 - s) / 2);
+          var turn = th + 0.18 * Math.sin(s * 0.53) + 0.04 * breath(t);
+          var wave = 0.5 + 0.5 * Math.cos(5 * turn + 0.85 * Math.sin(2 * th + 0.6 * s));
+          var fold = wave * wave * (0.73 + 0.27 * Math.cos(th * 3 - s * 0.34));
+          var relax = (1 - 0.82 * air) * soft * smooth((z - 0.16) / 0.56);
+          m *= 1 - relax * (0.46 * fold + 0.52 * Math.cos(turn * 2) * smooth((z - 0.4) / 1.25) + 0.21 * Math.sin(th - 0.67 * s));
+          crest = Math.max(crest, relax * fold);
+        }
         var col = clamp((0.8 - air) / 0.5, 0, 1);
         if (col > 0 && REAL) {
           // Real look: folds of uneven height and spacing, and the collapsed lumen flattened front to back into a slit.
@@ -159,7 +169,7 @@
         m *= 1 + cav * (0.45 + 0.75 * clockMask(th, 7, 4.5));
         // Thick rugae run along the greater curve, still there with air in.
         k = Math.pow(0.5 + 0.5 * Math.cos(7 * th + 1.1 * Math.sin(s * 0.8 + th * 1.7) + 0.4 * Math.sin(s * 2.3)), 1.4) * clockMask(th, 7, 4) * smooth((s - 41.2) / 1.6) * smooth((54.5 - s) / 2.0);
-        m *= 1 - 0.25 * k * clamp(1.5 - air, 0.45, 1); crest = Math.max(crest, k);
+        m *= 1 - (RELIEF ? 0.34 : 0.25) * k * clamp(1.5 - air, 0.45, 1); crest = Math.max(crest, k);
         // The valleys between those rugae, for the shader to shade (the lights sit beside the lens; a groove gets little).
         out.valley = Math.max(out.valley, (1 - k) * clockMask(th, 7, 4) * smooth((s - 41.2) / 1.6) * smooth((54.5 - s) / 2.0) * clamp(1.5 - air, 0.45, 1) * smooth((s - st.s - 0.6) / 1.4));
       }
@@ -201,7 +211,7 @@
       if (s > 66.2) {
         // Circular folds of the duodenum, each round most of the wall, offset from the next.
         var fp = (s - 66) / 1.4, fk = Math.round(fp);
-        d = (fp - fk) * 1.4;
+        d = (fp - fk) * 1.4 + (RELIEF ? 0.16 * Math.sin(th + fk) : 0);
         mask = smooth((0.5 + 0.5 * Math.cos(angGap(th, hash(fk + 7) * TAU)) - 0.12) / 0.25);
         k = gauss(d, 0.22) * mask * smooth((s - st.s - 0.6) / 0.8); m *= 1 - (REAL ? 0.44 : 0.3) * k; crest = Math.max(crest, k);
       }
@@ -220,7 +230,15 @@
           var hp = (s - seg.from) / seg.folds - j / 3, hk = Math.round(hp);
           d = (hp - hk) * seg.folds;
           var a0 = seg.shape === "tri" ? 0.914 + j * TAU / 3 : j * TAU / 3 + hash(hk * 3 + j + seg.from) * 0.9;
-          k = gauss(d, 0.3) * angMask(th, a0, 1.45) * fnr;
+          if (RELIEF) {
+            var phase = hash(17 * hk + j * 31 + seg.from + (st.seed || 1));
+            var arc = th - a0, u = Math.cos(arc);
+            var lip = d + 0.19 * Math.sin(arc) + 0.28 * (1 - u) + 0.18 * (phase - 0.5);
+            var edge = smooth((s - st.s - 0.22) / 0.67);
+            var broad = smooth((u + 0.42) / 1.32);
+            k = gauss(lip, lip < 0 ? 0.29 : 0.19) * broad * edge * (0.86 + 0.36 * phase);
+            m *= 1 + 0.08 * broad * gauss(lip + 0.57, 0.31) * edge;
+          } else k = gauss(d, 0.3) * angMask(th, a0, 1.45) * fnr;
           m *= 1 - fh * k; crest = Math.max(crest, k);
         }
       }
@@ -604,7 +622,7 @@
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
     "uniform vec4 uFoamA[4]; uniform vec4 uFoamB;",
     // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
-    "uniform float uTex, uReal, uCoT; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug, uDuo;",
+    "uniform float uRelief, uTex, uReal, uCoT; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb, uRug, uDuo;",
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
     "float h3(vec3 p){ p=fract(p*0.3183099+vec3(0.71,0.113,0.419)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
     "float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);",
@@ -854,6 +872,7 @@
     "  float gaPeak=smoothstep(0.56,0.78,vn(p*3.2+2.1))*(0.35+0.65*smoothstep(0.45,0.72,vn(p*8.0+6.3)))*(1.0-0.8*smoothstep(59.3,60.8,s));",
     "  float gaGlint=clamp(vMat.x*1.35+gaPeak*0.95,0.0,1.0)*(1.0-0.65*clamp(vMat.y,0.0,1.0));",
     "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=(1.0-0.8*smoothstep(59.3,60.8,s)*(1.0-smoothstep(61.4,62.2,s)))*1.85*(1.0-0.7*step(s,15.8)*(1.0-dry)*(1.0-wCo))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
+    "  if(uRelief>0.5 && !obj){ float sheen=smoothstep(0.52,0.82,vn(p*3.8)); spec*=mix(0.54,1.16,sheen)*(1.0-0.68*wDu)*(1.0-0.55*wCo); alb=mix(alb,vec3(dot(alb,vec3(0.38,0.45,0.17))),0.14*wCo+0.12*wSq); }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
     "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
     "  vec3 col=vec3(0.0); float hl=0.0;",
@@ -870,6 +889,7 @@
     "  }",
     "  if(uReal>0.5 && wGa>0.01){ col+=a*vec3(0.92,0.54,0.48)*0.025*wGa*(1.0-0.75*clamp(vMat.y,0.0,1.0)*smoothstep(59.5,61.5,s))/(max(uExp*0.35,1.0)*(1.0+0.06*vPos.z*vPos.z)); }",
     "  if(uReal>0.5 && uZline>0.0 && !obj){ float stS=s-vPos.z; float lesShad=1.0-0.996*smoothstep(39.1,40.3,s)*(1.0-smoothstep(39.7,40.45,stS)); col*=lesShad; hl*=lesShad; }",
+    "  if(uRelief>0.5 && !obj){ col+=a*(0.035+0.11*wGa)*vec3(1.0,0.76,0.72)/(max(0.5,uExp)*(1.0+0.075*vPos.z*vPos.z)); col*=1.0+0.55*wGa; hl*=1.0-0.8*wDu-0.55*wCo; }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tp=mix(vec3(0.0,0.4,0.45),vec3(0.0,0.38,0.34),wGa); vec3 tint=pow(vec3(clamp(lm*mix(1.1,1.65,wGa),0.02,1.0)),tp); col*=mix(vec3(1.0),tint,mix(0.45,0.42,wGa)); }",
@@ -976,6 +996,10 @@
   var TEXF = ["tex-sq-albedo.jpg", "tex-sq-height.jpg", "tex-ga-albedo.jpg", "tex-ga-height.jpg", "sq_palisade.jpg", "tex-rugae.jpg", "tex-duo.jpg", "tex-colon.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
   // Look "v1" (Lab home: Look > Earlier) loads the tiles from before the Gemini textures; flat tiles switch the fold layers off.
   var V1 = { "tex-sq-albedo.jpg": "tex-sq-albedo-v1.jpg", "tex-sq-height.jpg": "tex-sq-height-v1.jpg", "sq_palisade.jpg": "sq_palisade-v1.jpg", "tex-rugae.jpg": "tex-flat.jpg", "tex-duo.jpg": "tex-flat.jpg" };
+  function reliefOn() {
+    try { return realOn() && !lookV1() && G.localStorage.getItem("smd_endolab_relief") !== "0"; }
+    catch (e) { return realOn(); }
+  }
   function lookV1() { try { return G.localStorage.getItem("smd_endolab_look") === "v1"; } catch (e) { return false; } }
   var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
 
@@ -998,6 +1022,7 @@
 
   /* create(canvas): returns a view { draw(st, opts), drawDrill(q, opts), dispose() } or null when WebGL is missing. */
   function create(canvas, glIn) {
+    RELIEF = reliefOn();
     var gl = glIn;
     try {
       if (!gl) {
@@ -1021,7 +1046,7 @@
     var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
     var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
     var dead = false;
-    ["uTex", "uReal", "uCoT", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug", "uDuo"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uRelief", "uTex", "uReal", "uCoT", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb", "uRug", "uDuo"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
     // Real look: four mucosa tiles on units 0 to 3 (a 1 pixel grey stand-in until each loads), and the camera pass.
     var real = realOn(), texs = [], texReady = 0;
@@ -1127,6 +1152,7 @@
       for (var tu = 0; tu < 8; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu < 5 ? tu : tu === 5 ? zb : tu === 7 && st.routeId === "colon" ? 7 : tu - 1]); }
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5); gl.uniform1i(loc.uRug, 6); gl.uniform1i(loc.uDuo, 7);
+      gl.uniform1f(loc.uRelief, RELIEF ? 1 : 0);
       gl.uniform1f(loc.uTex, real && texReady >= TEXF.length ? 1 : 0);
       gl.uniform1f(loc.uCoT, real && texReady >= TEXF.length && st.routeId === "colon" && !lookV1() ? 1 : 0); gl.uniform1f(loc.uReal, real ? 1 : 0);
       gl.uniform3f(loc.uSq, sq[0] / 255, sq[1] / 255, sq[2] / 255);

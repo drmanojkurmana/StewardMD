@@ -47,14 +47,14 @@
       "#researchMD .rmd-prisma-head .rmd-card-heading { margin: 0; min-width: 0; }",
       "#researchMD .rmd-prisma-fit-btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; flex: 0 0 auto; }",
       "#researchMD .rmd-prisma-scroll-wrap { position: relative; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 10px; background: var(--rmd-bg, #f8f1e4); overflow: hidden; }",
-      "#researchMD .rmd-svg-scroll-container { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px; box-sizing: border-box; }",
+      "#researchMD .rmd-svg-scroll-container { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding: 6px; box-sizing: border-box; }",
       "#researchMD .rmd-prisma-svg { width: 100%; min-width: 0; max-width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-prisma-scroll-wrap.is-scrollable .rmd-prisma-svg { min-width: 560px; max-width: none; }",
-      "#researchMD .rmd-prisma-scroll-wrap.is-scrollable::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--rmd-bg, #f8f1e4) 92%); }",
+      "#researchMD .rmd-prisma-scroll-wrap.is-scrollable::after { content: '→'; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font: 700 14px/1 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-acc, #1d4ed8); position: absolute; top: 0; right: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(90deg, rgba(248, 241, 228, 0), var(--rmd-bg, #f8f1e4) 72%); }",
       "#researchMD .rmd-prisma-scroll-wrap.is-at-end::after, #researchMD .rmd-prisma-scroll-wrap.is-fit::after { display: none; }",
       "#researchMD .rmd-prisma-scroll-wrap.is-fit .rmd-svg-scroll-container { overflow-x: hidden; padding: 6px; }",
       "#researchMD .rmd-prisma-scroll-wrap.is-fit .rmd-prisma-svg { min-width: 0; max-width: 100%; width: 100%; height: auto; }",
-      "#researchMD .rmd-prisma-hint { margin: 6px 0 0; font: 400 12.5px/1.4 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-mut, #5b607a); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-prisma-hint { margin: 0 0 8px; font: 500 12.5px/1.4 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-mut, #5b607a); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "@media (min-width: 700px) { #researchMD .rmd-prisma-hint, #researchMD .rmd-prisma-fit-btn { display: none; } }"
     ].join("\n");
     D.head.appendChild(el);
@@ -249,10 +249,10 @@
       h.push('<h3 class="rmd-card-heading">Flow Diagram</h3>');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-prisma-fit-btn" data-rmd="prisma-fit" aria-pressed="' + (st.fitMode ? "true" : "false") + '">' + (st.fitMode ? "Full size" : "Fit screen") + '</button>');
       h.push('</div>');
+      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Full size — swipe diagram sideways (← / →) to see excluded branches, or tap Fit screen.") + '</p>');
       h.push('<div class="rmd-prisma-scroll-wrap ' + (st.fitMode ? "is-fit" : "is-scrollable") + '">');
       h.push('<div class="rmd-svg-scroll-container" tabindex="0" aria-label="PRISMA 2020 flow diagram scroll area">' + buildDiagramSvg(pr) + '</div>');
       h.push('</div>');
-      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Swipe sideways to view full diagram, or tap Fit screen.") + '</p>');
       h.push('</div>');
 
       h.push('<div class="rmd-card">');
