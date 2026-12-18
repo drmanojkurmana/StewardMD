@@ -480,6 +480,33 @@ test('throat: the oesophageal opening is marked in every frame, widens into the 
   assert.match(M.coach(st), /opening is ahead/);
 });
 
+test('Real view is on for every case; the button hides it for that case only', () => {
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');
+  V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
+  assert.ok(/ENDOLAB_VIDEO\.show\(true\);\s+st\.run = /.test(read('endolab.js')), 'a new case turns it on');
+});
+
+test('colon frames: every segment travels, with measured motion and frames on disk', () => {
+  const d = JSON.parse(read('assets/endolab/rc.json')), fl = JSON.parse(read('assets/endolab/rc-flow.json')), n = d.frames.length;
+  assert.equal(fl.f.length, n); assert.ok(existsSync(new URL('../assets/endolab/rc-' + String(n - 1).padStart(3, '0') + '.jpg', import.meta.url)) && !existsSync(new URL('../assets/endolab/rc-' + String(n).padStart(3, '0') + '.jpg', import.meta.url)));
+  for (const s of M.ROUTES.colon.segments) assert.ok(d.segments[s.id] && d.segments[s.id][1] > d.segments[s.id][0], s.id);
+  for (let i = 1; i < n; i++) assert.ok(d.frames[i].f > d.frames[i - 1].f, 'withdrawal order');
+  assert.ok(fl.f.filter(Boolean).length > n * 0.7, 'most steps move instead of dissolving');
+  for (const f of d.frames) assert.ok(f.f < 20905 || f.f > 21085, 'the possible real polyp stays out');
+});
+
+test('colon polyps are raised out of the living wall, with the drawn ones as fallback', () => {
+  const live = read('endolab-live.js'), vid = read('endolab-video.js');
+  for (const [k, n] of Object.entries({ Is: 1, Ip: 2, Isp: 3, IIa: 4, IIb: 5, IIc: 6 })) assert.ok(new RegExp(k + ': ' + n + '[ ,}]').test(vid), k);
+  assert.ok(/if\(P\.z>0\.\)k=lesion\(k\)/.test(live));
+  const st = M.newState('colon-polyps', 3), f = st.findings[0]; Object.assign(f, { cls: 'Is', hidden: false, clock: 3 }); st.findings.length = 1; st.s = f.at - 2;
+  const ops = (id) => { const c = fakeCtx(); let n = 0; const ctx = new Proxy(c.ctx, { get: (o, k) => { if (k === 'fill' || k === 'drawImage') n++; return o[k]; }, set: (o, k, v) => { o[k] = v; return true; } });
+    R.draw(ctx, st, { now: 1, base: () => { st.wallId = id; return true; } }); return n; };
+  assert.ok(ops(f.id) < ops(null), 'the drawn polyp is skipped only when the wall raised it');
+  assert.ok(/real && st\.wallId === f\.id\) continue/.test(read('endolab-render.js')), 'never drawn twice');
+});
+
 test('water: the jet crosses the view, lands, runs down and pools, then clears; suction drains it faster', () => {
   const w0 = {}; vm.runInNewContext(read('endolab-water.js'), { window: w0, Math, Float32Array, Object });
   const W = w0.ENDOLAB_WATER, run = (w, held, suction, sec) => { for (let t = 0; t < sec; t += 0.02) W.flow(w, held, suction, 0.02); return w; };
@@ -593,7 +620,7 @@ test('real-video colon: depth picks frames through the segment ranges, the base 
   const st = M.newState('colon-screen', 4); let called = 0;
   const f = fakeCtx(); R.draw(f.ctx, st, { now: 1, base: () => { called++; return true; } }); assert.equal(f.bad(), 0); assert.equal(called, 1);
   assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
-  assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
+  assert.ok(/smd_endolab_video"\) !== "off"/.test(read('endolab-video.js')), 'kill switch');
 });
 
 test('real-video colon: the frame is turned so its lumen lies on the side the coach names', () => {
@@ -710,7 +737,7 @@ test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks
   const makeW = (videoOff) => {
     const w = {
       Image: function () { this.complete = true; this.naturalWidth = 384; },
-      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? '0' : null) }
+      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? 'off' : null) }
     };
     w.window = w;
     vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });

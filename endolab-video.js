@@ -3,7 +3,7 @@
    centres in assets/endolab/rc.json). Insertion depth picks the frame through each segment's frame range; the frame is
    moved so its own lumen sits where the model's lumen is, turned with the twist and grown as the scope goes in, and
    cross-faded into the next. Landmarks, polyps, taps and scoring stay with the model and the 2D renderer.
-   Flag: localStorage smd_endolab_video = "0" turns it off (the 3D or 2D drawn wall comes back). */
+   Kill switch: localStorage smd_endolab_video = "off". The Real view button hides it for the current case only (show()). */
 (function (G) {
   "use strict";
   var M = G.ENDOLAB_MODEL;
@@ -15,7 +15,8 @@
   };
   var D = {}, loading = {}, cache = {}, ver = "", data = null, cur = "", last = null;
 
-  function on() { try { return G.localStorage.getItem("smd_endolab_video") !== "0"; } catch (e) { return true; } }
+  var hidden = false;
+  function on() { if (hidden) return false; try { return G.localStorage.getItem("smd_endolab_video") !== "off"; } catch (e) { return true; } }
 
   // Fractional frame index for insertion depth s; segment ranges are index ranges. rev (default true): frames[0] is
   // the deepest point (colon); false: frames[0] is the shallowest (OGD).
@@ -59,13 +60,13 @@
     loading[route] = true; ver = v || "";
     G.fetch("/assets/endolab/" + c.json + "?v=" + ver).then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.frames && d.frames.length > 1) D[route] = d; }, function () {})
-      .then(function () { loading[route] = false; if (route === "ogd" && D[route]) loadFlow(D[route], v); });
+      .then(function () { loading[route] = false; if (D[route]) loadFlow(D[route], c.pre, v); });
   }
   // How the wall moves between frames, and the frames to pass over because the endoscopist was going backwards. Only used
   // with the living wall (endolab-live.js); without it every clear frame is shown as before.
-  function loadFlow(d, v) {
+  function loadFlow(d, pre, v) {
     if (!G.ENDOLAB_LIVE || !G.ENDOLAB_LIVE.ready()) return;
-    G.fetch("/assets/endolab/og-flow.json?v=" + (v || "")).then(function (r) { return r.json(); })
+    G.fetch("/assets/endolab/" + pre + "flow.json?v=" + (v || "")).then(function (r) { return r.json(); })
       .then(function (w) { useFlow(d, w); }, function () {});
   }
   function useFlow(d, w) {
@@ -289,14 +290,31 @@
   // shortcut: the clip holds one sweep, so past 90 degrees either way it plays back; a full-turn clip would lift that.
   function retroIdx(r, tq) { return r[0] + (r[1] - r[0]) * (0.5 + Math.asin(Math.sin(tq)) / Math.PI); }
   var NOLIFE = { bx: 0, by: 0, pul: 0, pa: 0, ring: 2, ringA: 0 };
-  /* The living wall (OGD): one moving picture between frames sp.i and sp.j. The scope glides to a stop: the depth shown
+  /* The living wall: one moving picture between frames sp.i and sp.j. The scope glides to a stop: the depth shown
      trails the model's by about 0.15 s. */
+  // The nearest colon polyp in view, for the living wall to raise out of itself. st.wallId: the one drawn there.
+  var PARIS = { Is: 1, Ip: 2, Isp: 3, IIa: 4, IIb: 5, IIc: 6 };
+  function wallLesion(st) {
+    var best = null;
+    (st.findings || []).forEach(function (f) {
+      var z = f.at - st.s;
+      if (f.kind !== "polyp" || !PARIS[f.cls] || z < 0.3 || z > 9 || (best && best.at < f.at)) return;
+      if (f.hidden && !st.force && !M.findingVisible(st, f)) return;
+      best = f;
+    });
+    var p = best && M.project(st, best.at, best.clock, 0.96); if (!p || !p.onScreen) return null;
+    var c = M.ringCentre(st, p.z), hid = M.obscured(st, best.at);
+    return { id: best.id, x: p.x, y: p.y, r: M.findingRadius(st, best, p), ox: p.x - c.x, oy: p.y - c.y, kind: PARIS[best.cls], seed: best.at % 7,
+      lit: Math.max(0.3, Math.min(1, 1.15 / (1 + Math.pow(p.z / 4.5, 2)))) * (1 - 0.6 * hid) };
+  }
   function drawLive(ctx, st, cx, cy, R) {
-    var LV = G.ENDOLAB_LIVE; if (!LV || st.routeId !== "ogd" || !LV.ready()) return false;
+    st.wallId = null;
+    var LV = G.ENDOLAB_LIVE; if (!LV || !LV.ready()) return false;
     var t = clock() / 1000, dt = Math.max(0, Math.min(0.1, t - (st.vidT || t))), prev = st.vidS;
     if (prev == null || Math.abs(prev - st.s) > 4) prev = st.s;
     var v = Object.create(st); v.s = prev + (st.s - prev) * (1 - Math.exp(-dt / 0.15));
-    if (!covers(data, M.ROUTES.ogd.segments, v.s, false, CFG.ogd.alias)) v.s = st.s;
+    var rt = M.ROUTES[st.routeId], rc = CFG[st.routeId];
+    if (!covers(data, rt.segments, v.s, rc.rev, rc.alias)) v.s = st.s;
     st.vidS = v.s; st.vidT = t;
     var sp = frameStep(data, v, cx, cy, R), A = data.frames[sp.i], B = data.frames[sp.j], fl = data.flow;
     keep(sp.i, v);
@@ -304,11 +322,17 @@
     if (!a && !b) return false;
     last = { im: a || b, fr: a ? A : B };
     if (!a) { a = b; A = B; b = null; }
-    var mid = function (fr) { return fr.lumen && fr.cx != null ? [fr.cx, fr.cy] : [0.5, 0.5]; }, q = LV.still(), seg = M.segAt(M.ROUTES.ogd, v.s);
-    var lf = q ? NOLIFE : LV.life("ogd", seg.id, v.s, t);
+    var mid = function (fr) { return fr.lumen && fr.cx != null ? [fr.cx, fr.cy] : [0.5, 0.5]; }, q = LV.still(), seg = M.segAt(rt, v.s);
+    var lf = q ? NOLIFE : LV.life(st.routeId, seg.id, v.s, t);
     if (!A.lumen && !B.lumen) lf.ringA = 0;   // no lumen in view: a squeeze would draw a circle on a bare wall
-    return LV.draw(ctx, { a: a, b: b, flow: b && fl && sp.j < data.frames.length ? fl.f[sp.i] : null, n: fl ? fl.n : 0, f: sp.f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
+    var fw = b && fl ? fl.f[sp.i] : null, f = sp.f;
+    // At a cut the picture being left behind is the one that grows; in the colon that is the later frame in the list.
+    if (b && !fw && rc.rev) { var sw = a; a = b; b = sw; sw = A; A = B; B = sw; f = 1 - f; }
+    var le = wallLesion(st);
+    var ok = LV.draw(ctx, { lesion: le, a: a, b: b, flow: fw, n: fl ? fl.n : 0, f: f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
       S: A.up ? sp.Sd / R : 2.35, tq: M.twist(st), zoom: 0.16, life: lf, air: st.air, t: q ? 0 : t }, cx, cy, R);
+    if (ok && le) st.wallId = le.id;
+    return ok;
   }
   function drawRetroReal(ctx, st, cx, cy, R) {
     var r = retroRange(st); if (!r) return false;
@@ -424,8 +448,8 @@
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
-    use: function (d, route) { if (route === "lx") LX = d; else if (route === "ogd-flow") useFlow(D.ogd, d); else D[route || "colon"] = d; } };
+  var API = { on: on, show: function (v) { hidden = !v; }, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
+    use: function (d, route) { if (route === "lx") LX = d; else if (/-flow$/.test(route || "")) useFlow(D[route.slice(0, -5)], d); else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

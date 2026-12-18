@@ -33,8 +33,9 @@ file of each photo is listed under "photos" in SOURCES.json.
 ## Real-video colon
 
 The rc-*.jpg files are withdrawal frames from one complete real colonoscopy in the REAL-Colon dataset (video 001-011),
-cropped to the octagonal frame bounding square and resized to 384x384. No frames outside the body or patient text are
-included. Frame indices, lumen centres and segment boundaries are recorded in rc.json.
+cropped to the octagonal frame bounding square and resized to 448x448. No frames outside the body or patient text are
+included. Frame indices, lumen centres and segment boundaries are recorded in rc.json, the measured motion between frames in
+rc-flow.json. Polyps in the colon cases are computer-drawn on these frames; they are not findings of the patient filmed.
 
 - Dataset: REAL-Colon, video 001-011. https://doi.org/10.25452/figshare.plus.22202866
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: withdrawal frames selected, cropped, resized.

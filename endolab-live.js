@@ -11,11 +11,11 @@
   // lumen and fading towards the edge, so the picture always covers the view.
   var FS = [
     "#ifdef GL_FRAGMENT_PRECISION_HIGH", "precision highp float;", "#else", "precision mediump float;", "#endif",
-    "varying vec2 p;uniform sampler2D A,B,F;uniform vec2 L0,E,cA,cB,br;uniform float S,inw,tq,f,w,ok,shut,pul,pa,ring,ringA,t,zm,lum;",
+    "varying vec2 p;uniform sampler2D A,B,F;uniform vec2 L0,E,cA,cB,br;uniform float S,inw,tq,f,w,ok,shut,pul,pa,ring,ringA,t,zm,lum;uniform vec4 P,Q;",
     // Near its edge the picture is stretched more and more, so it never ends inside the view (a mirrored edge showed
     // the same glints twice).
     "vec2 far(vec2 u){vec2 d=u-.5,a=abs(d);return .5+sign(d)*mix(a,.45+.045*(1.-exp(-(a-.45)/.045)),step(.45,a));}",
-    "void main(){",
+    "vec3 wall(vec2 p){",
     "  vec2 L=L0+E,d=p-L;float r=length(d);",
     "  vec2 q=p-E*(1.-smoothstep(.12,mix(1.45,1.1,inw),max(r,inw*length(p))))-L0;",
     "  r=length(q)+1e-4;vec2 n=q/r;",
@@ -35,7 +35,44 @@
     "  k*=1.-.35*max(shut,0.)*lum*exp(-9.*r*r);",
     "  k*=1.+wet*.1*sin(dot(p,vec2(7.,5.))+t*2.3+br.y*160.);",
     "  k*=1.+.22*smoothstep(.1,.8,length(E))*smoothstep(1.4,0.,length(p))*(1.-smoothstep(0.,.5,r))*step(.06,y);",
-    "  gl_FragColor=vec4(k,1.);}"
+    "  return k;}",
+    // A colon polyp: the wall itself, raised. P: centre, radius, strength; Q: outward direction, Paris kind, seed.
+    // Kinds: 1 Is, 2 Ip, 3 Isp, 4 IIa, 5 IIb, 6 IIc. Its skin is the wall beside it (away from the dark lumen), evened out,
+    // redder, finely pitted, and lit from the lens.
+    "float h2(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5);}",
+    "float vn(vec2 x){vec2 i=floor(x),u=fract(x);u=u*u*(3.-2.*u);return mix(mix(h2(i),h2(i+vec2(1.,0.)),u.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),u.x),u.y);}",
+    "vec3 skin(vec2 e,vec3 base,vec3 tint,float lift){",   // e: -1..1 over the head; lift: how far it stands up
+    "  float q=dot(e,e),z=sqrt(max(0.,1.-q));",
+    "  float b=vn(e*3.2+Q.w),bx=vn(e*3.2+Q.w+vec2(.25,0.))-b,by=vn(e*3.2+Q.w+vec2(0.,.25))-b;",
+    "  vec3 N=normalize(vec3(e*lift-vec2(bx,by)*.9,z+.35)),H=normalize(vec3(0.,-.3,1.));",
+    "  float pit=vn(e*13.+Q.w*3.),dif=max(0.,dot(N,H));",
+    "  vec3 c=base*tint*(.42+.68*dif)*(.9+.2*pit);",
+    "  return c+vec3(.85,.8,.75)*pow(dif,70.)*smoothstep(.45,.62,vn(e*9.+Q.w+5.));}",
+    "vec3 lesion(vec3 k){",
+    "  vec2 d=p-P.xy,o=Q.xy;vec2 e=vec2(d.x*o.y-d.y*o.x,dot(d,o))/P.z;",   // e.y grows outwards, away from the lumen
+    "  if(dot(e,e)>14.)return k;",
+    "  vec3 s=wall(P.xy+o*P.z*(1.2+.35*e.y)+vec2(o.y,-o.x)*e.x*P.z*.5);",
+    "  float y=dot(s,vec3(.3,.59,.11)),lit=P.w*.5;",
+    "  s=mix(vec3(.80,.43,.36)*lit*1.35,s*clamp(lit/max(y,.04),.5,3.),.5);s=min(s,vec3(.9,.55,.48));",
+    "  float kind=Q.z,a=atan(e.y,e.x),wob=1.+.06*sin(3.*a+Q.w)+.04*sin(5.*a+Q.w*2.);",
+    "  if(kind>4.5&&kind<5.5){float m=smoothstep(1.15,.7,length(e*vec2(1.,1.25))/wob);float pt=vn(e*11.+Q.w);",
+    "    return mix(k,k*vec3(1.06,.8,.78)*(.88+.24*pt),m*.85);}",
+    "  if(kind>3.5){",                                                         // a plate: flat top, low rolled edge
+    "    vec2 g=e*vec2(1.,1.3)/wob;float r=length(g),m=smoothstep(1.06,.8,r);",
+    "    float rim=smoothstep(.62,.92,r),up=dot(g/(r+1e-4),vec2(0.,1.));",
+    "    vec3 c=mix(k,s,.42)*vec3(1.1,.88,.85)*(.94+.12*vn(e*12.+Q.w))*(1.08+.3*rim*up);",
+    "    c+=vec3(.5,.46,.42)*pow(rim*(1.-smoothstep(.92,1.,r)),2.)*max(0.,up)*smoothstep(.4,.65,vn(e*6.+Q.w))*P.w;",
+    "    if(kind>5.5){float dp=smoothstep(.68,.3,r*(1.+.12*sin(4.*a+Q.w)));c=mix(c,mix(k,s,.4)*vec3(.95,.55,.54),dp*.8);c*=1.+.18*smoothstep(.12,0.,abs(r-.58))*-up;}",
+    "    k*=1.-.28*smoothstep(1.35,.95,r)*smoothstep(.5,-.6,up);return mix(k,c,m);}",
+    "  vec2 c0=vec2(0.,kind>2.5?-.35:kind>1.5?-1.25:-.1);float hr=kind>1.5&&kind<2.5?.85:1.;",
+    "  float ring=length((e-c0-vec2(0.,-.18))*vec2(1.,1.15))/hr;k*=1.-.5*smoothstep(1.45,.85,ring);",   // its shadow on the wall
+    "  if(kind>1.5){",                                                         // the neck, from the wall to the head
+    "    float hw=kind>2.5?.66:.27,u=clamp(-e.y/max(.01,-c0.y),0.,1.);hw*=1.+.9*(1.-u)*(1.-u);",
+    "    float x=e.x/hw,m=smoothstep(1.,.86,abs(x))*smoothstep(.12,-.3,e.y)*step(c0.y,e.y);",
+    "    vec3 n=mix(k,s,.35+.5*u)*vec3(1.04,.92,.9)*(.5+.6*sqrt(max(0.,1.-x*x)))*(.92+.16*vn(e*vec2(9.,3.)+Q.w));k=mix(k,n,m);}",
+    "  vec2 g=(e-c0)*vec2(1.,1.12)/(hr*wob);float r=length(g);",
+    "  return mix(k,skin(g,s,vec3(1.08,.8,.78),1.15),smoothstep(1.,.93,r));}",
+    "void main(){vec3 k=wall(p);if(P.z>0.)k=lesion(k);gl_FragColor=vec4(k,1.);}"
   ].join("\n");
   var cv = null, gl = null, pr = null, U = {}, tex = {}, flowTex = {}, dead = false, use = 0;
 
@@ -61,7 +98,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      ["A", "B", "F", "L0", "E", "cA", "cB", "br", "S", "inw", "tq", "f", "w", "ok", "shut", "pul", "pa", "ring", "ringA", "t", "zm", "lum"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+      ["A", "B", "F", "L0", "E", "cA", "cB", "br", "S", "inw", "tq", "f", "w", "ok", "shut", "pul", "pa", "ring", "ringA", "t", "zm", "lum", "P", "Q"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
       gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.F, 2);
     } catch (e) { if (G.console) G.console.warn("endolab-live", e && e.message); gl = null; dead = true; }
     return !!gl;
@@ -113,7 +150,7 @@
 
   /* o: {a, b: images (b may be null), flow: string or null, n: flow grid, f: 0..1 from a to b, cA, cB: lumen in each
      picture, L: where the lumen should be, S: picture width, tq: turn, zoom: how much an unmatched step grows,
-     life: life() result, air, t seconds, lumen: false in retroflexion} in view radii. */
+     lesion: {x, y, r, ox, oy: from the lumen to it, kind, seed, lit: 0..1} or null, life: life() result, air, t seconds, lumen: false in retroflexion} in view radii. */
   function draw(ctx, o, cx, cy, R) {
     if (!on() || !init()) return false;
     try {
@@ -128,6 +165,10 @@
       gl.uniform2f(U.br, L.bx, L.by); gl.uniform1f(U.S, o.S); gl.uniform1f(U.inw, e.inw); gl.uniform1f(U.tq, o.tq); gl.uniform1f(U.f, f); gl.uniform1f(U.w, w * w * (3 - 2 * w));
       gl.uniform1f(U.ok, ok ? 1 : 0); gl.uniform1f(U.shut, shutOf(o.air) * room(o, f)); gl.uniform1f(U.pul, L.pul); gl.uniform1f(U.pa, L.pa); gl.uniform1f(U.ring, L.ring); gl.uniform1f(U.ringA, L.ringA);
       gl.uniform1f(U.t, o.t % 600); gl.uniform1f(U.zm, o.zoom); gl.uniform1f(U.lum, o.lumen === false ? 0 : 1);
+      var l = o.lesion, m = 0, brk = 0;
+      if (l) { m = Math.sqrt(l.ox * l.ox + l.oy * l.oy) || 1; brk = 0.35 + 0.65 * Math.min(1, m); }
+      gl.uniform4f(U.P, l ? l.x - L.bx * brk : 0, l ? l.y - L.by * brk : 0, l ? l.r : 0, l ? l.lit : 0);
+      gl.uniform4f(U.Q, l ? l.ox / m : 0, l ? l.oy / m : 1, l ? l.kind : 0, l ? l.seed : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (gl.isContextLost()) return false;
       ctx.drawImage(cv, cx - R, cy - R, 2 * R, 2 * R);

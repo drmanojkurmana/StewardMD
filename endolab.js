@@ -255,6 +255,7 @@
     var s = M.newState(id, seed);
     if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(true);
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
     if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "", c.route);
@@ -620,8 +621,8 @@
     if (act === "finish") return finish();
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
-    // Real view on: real endoscopy frames where the lab has them; off: the 3D view everywhere (kept across sessions).
-    if (act === "realview") { try { G.localStorage.setItem("smd_endolab_video", G.ENDOLAB_VIDEO.on() ? "0" : "1"); } catch (e) {} return; }
+    // Real view on: real endoscopy frames where the lab has them; off: the 3D view, until the next case starts.
+    if (act === "realview") { G.ENDOLAB_VIDEO.show(!G.ENDOLAB_VIDEO.on()); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
     if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
     if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }

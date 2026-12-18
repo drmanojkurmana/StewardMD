@@ -406,6 +406,7 @@
     if (real && st.routeId === "ogd") return;   // a real OGD view carries its own lesion clip; drawn ones looked pasted
     for (var i = st.findings.length - 1; i >= 0; i--) {
       var f = st.findings[i];
+      if (real && st.wallId === f.id) continue;   // the living wall has already raised this polyp
       if (!force && !M.findingVisible(st, f)) {
         // A lesion not "in view" for marking is still drawn faintly at a distance so the eye can catch it, unless hidden.
         if (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9 || st.retro) continue;
@@ -702,7 +703,7 @@
     ctx.save();
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); viewPath(ctx, cx, cy, R); ctx.clip();
-    var real = false;
+    var real = false; st.force = !!opts.force; st.wallId = null;
     if (st.retro) {
       real = !!(opts.base && opts.base(ctx, cx, cy, R));   // a real retroflexed photo, when the video layer has one
       if (!real) drawRetro(ctx, st, cx, cy, R);
