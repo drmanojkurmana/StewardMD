@@ -94,7 +94,8 @@
         var rv = revList[i];
         h.push('      <div style="background:var(--rmd-panel);border:1px solid var(--rmd-line);border-radius:12px;padding:10px 12px;">');
         h.push('        <div style="font:600 14px/1.4 var(--rmd-f);color:var(--rmd-ink);">' + esc(rv.title) + '</div>');
-        h.push('        <div class="rmd-muted" style="font-size:12.5px;margin-top:3px;">' + esc([rv.journal, rv.year, rv.pmid ? ("PMID " + rv.pmid) : "", rv.source].filter(Boolean).join(" · ")) + '</div>');
+        var yrTxt = rv.year ? (rv.aheadOfPrint ? (rv.year + " issue (online ahead of print)") : String(rv.year)) : "";
+        h.push('        <div class="rmd-muted" style="font-size:12.5px;margin-top:3px;">' + esc([rv.journal, yrTxt, rv.pmid ? ("PMID " + rv.pmid) : "", rv.source].filter(Boolean).join(" · ")) + '</div>');
         if (rv.url) h.push('        <a href="' + esc(rv.url) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--rmd-acc);font-weight:600;display:inline-block;margin-top:4px;">View record</a>');
         h.push('      </div>');
       }

@@ -51,6 +51,26 @@ function yearFromPubDate(raw) {
   return m ? Number(m[0]) : null;
 }
 
+function indexedYearFromHistory(rec) {
+  if (!rec || !Array.isArray(rec.history)) return null;
+  for (const status of ["pubmed", "entrez", "medline", "pmc-release"]) {
+    const h = rec.history.find((x) => x && x.pubstatus === status && x.date);
+    if (h) {
+      const y = yearFromPubDate(h.date);
+      if (y) return y;
+    }
+  }
+  return null;
+}
+
+function formatReviewRecencyLabel(latestReviewYear, currentYear, hasAheadOfPrint) {
+  if (latestReviewYear == null) return "";
+  if (latestReviewYear > currentYear || hasAheadOfPrint) {
+    return `${latestReviewYear} journal issue, already published online ahead of print`;
+  }
+  return String(latestReviewYear);
+}
+
 async function fetchJsonTimeout(fetchFn, url, timeoutMs = 6000) {
   const ctrl = typeof AbortController === "function" ? new AbortController() : null;
   const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, timeoutMs) : null;
@@ -83,10 +103,17 @@ async function searchPubMedSr(fetchFn, q, email, apiKey) {
   for (const id of ids) {
     const rec = result[id];
     if (!rec || !rec.title) continue;
+    const issueYear = yearFromPubDate(rec.pubdate || rec.sortpubdate);
+    const epubYear = yearFromPubDate(rec.epubdate);
+    const indexedYear = indexedYearFromHistory(rec);
+    const nowYear = new Date().getUTCFullYear();
+    const aheadOfPrint = Boolean(issueYear && issueYear > nowYear);
     items.push({
       pmid: String(id),
       title: String(rec.title).replace(/\s+/g, " ").replace(/\.$/, "").trim(),
-      year: yearFromPubDate(rec.pubdate || rec.sortpubdate),
+      year: issueYear,
+      indexedYear: epubYear || indexedYear || issueYear,
+      aheadOfPrint,
       journal: String(rec.fulljournalname || rec.source || "").trim(),
       source: "PubMed",
       url: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(String(id))}/`
@@ -221,8 +248,20 @@ async function checkProsperoFragile(fetchFn, q, nowMs, skipCache) {
 export function computeGapVerdict({ existingReviews, prospero, primaryPool, currentYear }) {
   const yr = currentYear || new Date().getUTCFullYear();
   const srCount = Array.isArray(existingReviews) ? existingReviews.length : 0;
-  const years = (existingReviews || []).map((r) => Number(r.year)).filter((y) => y >= 1900 && y <= yr + 1);
-  const latestReviewYear = years.length ? Math.max(...years) : null;
+  const reviews = Array.isArray(existingReviews) ? existingReviews : [];
+  const effectiveYears = reviews
+    .map((r) => {
+      const issue = Number(r.year);
+      const indexed = Number(r.indexedYear);
+      // Use the actual online/indexed year when a journal assigns a future cover-issue year (ahead of print).
+      if (issue > yr && indexed >= 1900 && indexed <= yr) return indexed;
+      return issue;
+    })
+    .filter((y) => y >= 1900 && y <= yr + 1);
+  const rawYears = reviews.map((r) => Number(r.year)).filter((y) => y >= 1900 && y <= yr + 1);
+  const latestReviewYear = effectiveYears.length ? Math.max(...effectiveYears) : null;
+  const latestIssueYear = rawYears.length ? Math.max(...rawYears) : null;
+  const hasAheadOfPrint = Boolean(latestIssueYear != null && latestIssueYear > yr);
   const ageYears = latestReviewYear != null ? (yr - latestReviewYear) : null;
   const newPrimary = Number(primaryPool?.newSinceLastReview) || 0;
   const totalPrimary = Number(primaryPool?.totalCount) || 0;
@@ -236,16 +275,24 @@ export function computeGapVerdict({ existingReviews, prospero, primaryPool, curr
     };
   }
   if (srCount > 0 && latestReviewYear != null && ageYears <= 3 && newPrimary < 5) {
+    const recency = hasAheadOfPrint
+      ? `${latestIssueYear} issue — already published online ahead of print in ${latestReviewYear}`
+      : `${latestReviewYear}`;
+    const newLabel = newPrimary === 1 ? "1 newer primary study" : `${newPrimary} newer primary studies`;
+    const newerClause = newPrimary > 0
+      ? `with ${newLabel} indexed since ${latestReviewYear}`
+      : `with no newer primary studies indexed after it`;
     return {
       verdict: "already_done",
       verdictLabel: "Already done",
-      summary: `A recent review (${latestReviewYear}) exists with ${newPrimary} newer primary study(ies) indexed after it. Consider narrowing your PICO or checking a different outcome.`
+      summary: `A recent review (${recency}) exists ${newerClause}. Consider narrowing your PICO or checking a different outcome.`
     };
   }
   if (srCount > 0 && ((ageYears != null && ageYears > 3) || newPrimary >= 5)) {
+    const yearTxt = formatReviewRecencyLabel(latestReviewYear, yr, false);
     const why = ageYears != null && ageYears > 3
-      ? `latest review is from ${latestReviewYear} (${ageYears} years old)`
-      : `${newPrimary} newer primary studies found after ${latestReviewYear}`;
+      ? `latest review is from ${yearTxt} (${ageYears} years old)`
+      : `${newPrimary === 1 ? "1 newer primary study" : `${newPrimary} newer primary studies`} found after ${yearTxt}`;
     return {
       verdict: "outdated_update",
       verdictLabel: "Outdated — update opportunity",
@@ -297,7 +344,14 @@ export async function runGapCheck(input, opts = {}) {
   }
   existingReviews.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
 
-  const latestYr = existingReviews.map((r) => Number(r.year)).filter((y) => y >= 1900).sort((a, b) => b - a)[0] || null;
+  const latestYr = existingReviews
+    .map((r) => {
+      const issue = Number(r.year);
+      const indexed = Number(r.indexedYear);
+      return (issue > currentYear && indexed >= 1900 && indexed <= currentYear) ? indexed : issue;
+    })
+    .filter((y) => y >= 1900)
+    .sort((a, b) => b - a)[0] || null;
   const primaryPool = await searchPrimaryPool(fetchFn, q, email, apiKey, latestYr);
   const v = computeGapVerdict({ existingReviews, prospero, primaryPool, currentYear });
 

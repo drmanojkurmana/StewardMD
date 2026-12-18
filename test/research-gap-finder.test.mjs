@@ -111,6 +111,19 @@ test("Gap Finder Phase 1: outdated review & PROSPERO match verdicts derive hones
   assert.match(q.prosperoDeepLink, /crd\.york\.ac\.uk\/prospero/);
 });
 
+test("Gap Finder Phase 1: ahead-of-print 2027 issue in Dec 2026 explains plainly without confusing clinicians", () => {
+  const res = computeGapVerdict({
+    existingReviews: [{ year: 2027, indexedYear: 2026, aheadOfPrint: true }],
+    prospero: { registeredCount: 0 },
+    primaryPool: { totalCount: 1165, newSinceLastReview: 0 },
+    currentYear: 2026
+  });
+  assert.equal(res.verdict, "already_done");
+  assert.match(res.summary, /2027 issue — already published online ahead of print in 2026/);
+  assert.match(res.summary, /no newer primary studies/);
+  assert.doesNotMatch(res.summary, /\(2027\)/);
+});
+
 test("Gap Finder Phase 1 client screen + Hub card syntax & wiring", () => {
   const gapSrc = fs.readFileSync(path.join(ROOT, "research-screen-gap.js"), "utf8");
   new vm.Script(gapSrc, { filename: "research-screen-gap.js" });
