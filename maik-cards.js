@@ -146,14 +146,22 @@
   var KIDNEY_Q = /\b(?:ckd|esrd|(?:chronic |end[- ]stage )?(?:kidney|renal) (?:disease|failure|impairment|insufficiency)|(?:ha?emo|peritoneal )?dialysis)\b/i;
   var KIDNEY = /\b(?:ckd|chronic kidney disease|gfr|egfr|crcl|creatinine clearance|(?:on|receiving|maintenance) (?:ha?emo)?dialysis|(?:renal|kidney) (?:impairment|insufficiency|dysfunction|dos\w+|adjust\w*)|impaired (?:renal|kidney) function|(?:severe|advanced|chronic|end[- ]stage) (?:renal|kidney) (?:failure|disease)|(?:adjust|reduc|avoid|contraindicat)\w*[^.;]{0,40}\b(?:renal|kidney)|(?:renal|kidney)[^.;]{0,25}\b(?:adjust|reduc|avoid)\w*)\b/i;
   var KIDNEY_KIND = ["immediate", "treatment", "escalate", "special", "pitfalls", "monitoring"];
+  /* Other things a doctor adds about the patient, answered the same way. skip = protocols about that very thing, or about children. none = what
+   * to say when the protocol is silent; without it the model answers. */
+  var ALSO = [
+    { name: "kidney disease", q: KIDNEY_Q, line: KIDNEY, skip: /kidney/, drug: "kidney disease", none: "Check each drug's label for dosing by eGFR or creatinine clearance before prescribing." },
+    { name: "pregnancy", q: /\b(?:pregnan(?:t|cy)|(?:first|second|third|1st|2nd|3rd) trimester|breast-?feeding|lactating)\b/i, line: /(?:^|[^-\w])(?:pregnan(?:t|cy|cies)\b(?! test)|trimester|breast-?feeding|lactation|childbearing|child-bearing)\b/i, skip: /pregnan|gestational|eclamp|partum|ectopic|neonat|paediatric|child|polycystic|jaundice/, drug: "pregnancy or breastfeeding" },
+    { name: "liver disease", q: /\b(?:(?:chronic )?liver (?:disease|failure|impairment|dysfunction)|hepatic (?:failure|impairment|dysfunction)|cirrho(?:sis|tic)|cld|dcld)\b/i, line: /\b(?:(?:severe |chronic |advanced )?(?:liver|hepatic) (?:or \w+ )?(?:disease|impairment|dysfunction|insufficiency)|(?:severe|chronic) (?:liver|hepatic) failure|cirrho\w+|child-pugh)\b/i, skip: /liver|hepat|varic|ascites|neonat|paediatric/, drug: "liver disease" }
+  ];
   function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
-  function composeKidney(p) {
-    var items = [], drugs = (p.drugs || []).filter(function (d) { return KIDNEY.test(d.dose || "") || KIDNEY.test(d.notes || ""); });
-    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (KIDNEY.test(x)) items.push(x); }); });
-    var out = ["**" + p.title + ": kidney disease**"];
-    if (!items.length && !drugs.length) out.push("This protocol has no advice specific to kidney disease. Check each drug's label for dosing by eGFR or creatinine clearance before prescribing.");
-    else out.push("These are the lines in this protocol that mention kidney function. A drug that is not listed here has not been checked for kidney disease.");
-    if (items.length) out.push("## Kidney advice in this protocol\n" + items.map(function (x) { return "- " + lead(x); }).join("\n"));
+  function composeAlso(p, a) {
+    var items = [], drugs = (p.drugs || []).filter(function (d) { return a.line.test(d.dose || "") || a.line.test(d.notes || ""); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(x); }); });
+    var out = ["**" + p.title + ": " + a.name + "**"], hit = items.length || drugs.length;
+    if (!hit && !a.none) return null;
+    if (!hit) out.push("This protocol has no advice specific to " + a.name + ". " + a.none);
+    else out.push("These are the lines in this protocol that mention " + (a.name === "kidney disease" ? "kidney function" : a.drug) + ". A drug that is not listed here has not been checked for " + a.drug + ".");
+    if (items.length) out.push("## " + a.name.charAt(0).toUpperCase() + a.name.slice(1) + " advice in this protocol\n" + items.map(function (x) { return "- " + lead(x); }).join("\n"));
     if (drugs.length) out.push(drugTable(drugs));
     return { text: out.join("\n\n"), refs: protoRefs(p) };
   }
@@ -209,9 +217,10 @@
     var ask = parse(question);
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
-      if (h.length && adds(question) && KIDNEY_Q.test(question) && kidneyOn()) {
+      var also = h.length && adds(question) && kidneyOn() ? ALSO.filter(function (a) { return a.q.test(question); }) : [];
+      if (also.length === 1) {   // two at once ("CKD and cirrhosis") is for the model to weigh
         var id0 = P[topic(h, continues)];
-        if (id0 && !/kidney/.test(id0)) return getJSON("/kb/clinical-protocols/" + id0 + ".json").then(function (d) { var k = composeKidney(d); return { text: k.text, refs: k.refs, id: id0, name: d.title, protocol: true }; });
+        if (id0 && !also[0].skip.test(id0)) return getJSON("/kb/clinical-protocols/" + id0 + ".json").then(function (d) { var k = composeAlso(d, also[0]); return k && { text: k.text, refs: k.refs, id: id0, name: d.title, protocol: true }; });
       }
       if (h.length && (adds(question) || how(question))) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
@@ -243,7 +252,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, composeKidney: composeKidney, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -38,3 +38,10 @@ test("mistakes and referral come from the protocol, word for word", async () => 
   assert.equal(await ask("when do I refer", "dengue fever"), null, "a pregnancy line alone is not the referral advice");
   assert.equal(await ask("drugs to avoid", "community acquired pneumonia"), null, "a drug question is not a pitfalls question");
 });
+test("pregnancy and liver disease come from the protocol; a silent protocol leaves it to the model", async () => {
+  const r = await ask("she is pregnant", "status epilepticus"); assert.match(r.text, /Avoid in liver or mitochondrial disease, under 2 years, pregnancy/); assert.match(r.text, /has not been checked for pregnancy or breastfeeding/);
+  assert.match((await ask("he also has cirrhosis", "osteoarthritis")).text, /hepatic impairment or alcohol excess/);
+  assert.equal(await ask("she is pregnant", "postpartum hemorrhage"), null);
+  assert.equal(await ask("he also has chronic liver disease", "dengue fever"), null);
+  assert.equal(await ask("he also has CKD and cirrhosis", "atrial fibrillation"), null);
+});
