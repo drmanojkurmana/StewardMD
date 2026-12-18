@@ -1520,7 +1520,9 @@
     if (needsIec) {
       var iecSt = String(st.iecStatus || "none").toLowerCase();
       var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
-      if (iecSt !== "approved" && iecSt !== "waiver") {
+      var manObjIec = st.manuscript || null;
+      var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
+      if (iecSt !== "approved" && iecSt !== "waiver" && !manHasIec) {
         out.iecMissing = true;
         out.iecMismatch = (iecSt === "none" && iecRef.length > 0);
         out.blocked = true;
@@ -3974,13 +3976,6 @@
   function syncDraftSectionsToServer(sectionsList, referencesList) {
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
-    var dataEthicsBlock = manuscriptStudyDataBlock(proj);
-    if (dataEthicsBlock.blocked) {
-      st.exportNotice = dataEthicsBlock.reasons[0] || "Export is locked until ethics approval and real patient data are recorded.";
-      st.exportNoticeKind = "warn";
-      render(container);
-      return;
-    }
     var hasSections = !!(sectionsList && sectionsList.length);
     var hasRefs = !!(Array.isArray(referencesList) && referencesList.length);
     if (!SMD.api || (proj && !proj.serverId && proj.practice) || (!hasSections && !hasRefs)) {
@@ -8526,13 +8521,6 @@
     }
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
-    var dataEthicsBlock = manuscriptStudyDataBlock(proj);
-    if (dataEthicsBlock.blocked) {
-      st.exportNotice = dataEthicsBlock.reasons[0] || "Export is locked until ethics approval and real patient data are recorded.";
-      st.exportNoticeKind = "warn";
-      render(container);
-      return;
-    }
     var man = manOpt || st.manuscript || defaultManuscript(st.projectId);
     var stype = studyTypeOpt || (proj && (proj.studyType || proj.study_type)) || "cohort";
     var res = SMD.datasetEngine.computeFromDataset(stype, csvText);
@@ -8769,13 +8757,6 @@
   function exportSubmissionPackage(container) {
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
-    var dataEthicsBlock = manuscriptStudyDataBlock(proj);
-    if (dataEthicsBlock.blocked) {
-      st.exportNotice = dataEthicsBlock.reasons[0] || "Export is locked until ethics approval and real patient data are recorded.";
-      st.exportNoticeKind = "warn";
-      render(container);
-      return;
-    }
     var man = st.manuscript || defaultManuscript(st.projectId);
     var gateEval = evaluateSubmissionReadiness(man, proj, true);
     if (!gateEval.ok) {
