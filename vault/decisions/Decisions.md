@@ -13141,6 +13141,21 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   own tagline, no new claims.
 - Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
 
+## 2026-12-18 - Welcome screen: real 3D capsule, Get started button (owner's answers "AACBB")
+- Token `wh3`. New flag `smd_welcome_gl` ("0" or `?whgl=0` keeps the drawn SVG capsule); `smd_welcome_hero` unchanged.
+- The capsule is a real 3D object drawn by our own WebGL1 fragment shader (one quad, ray traced: two capsule shapes, cap
+  and body; key light, warm fill, sky/floor colours, tall softbox streak, fresnel; the S mark wrapped round the cap as a
+  texture). No three.js (ESM-only, ~650 KB, against the buildless ES5 app, same call as the earlier WebGL decision).
+  About 10 KB of code, nothing to download, the mark PNG is already in the bundle.
+- Cost kept down: canvas only round the capsule, at most 2x pixels, low-power context, stops when the app is hidden or the
+  screen is left. `failIfMajorPerformanceCaveat` so software GPUs, missing WebGL, shader failure or a lost context all
+  fall back to the SVG capsule. Spins on its long axis (about 8 s a turn), leans with the finger, tap adds a fast spin.
+  Reduced motion: one still frame.
+- The step dots and round arrow are replaced by one wide white "Get started" button (single screen, so dots misled).
+- Subtitle stays "Built for doctors and medical students." (owner picked it).
+- Not yet seen on a phone or in a browser here: the shader compiles (glslangValidator, GLSL ES 1.00) and a numpy port of
+  it was rendered to check the look. Needs a device check before it ships.
+
 ## 2026-12-18 - Welcome screen polish (owner: "I think it can better", "Make it 10")
 - Same screen, same flag (`smd_welcome_hero`, "0" still restores the old flow), token `wh2`.
 - The capsule turns on its long axis: the mark rolls round the cap (x = sin, width = cos) under fixed highlights and hides

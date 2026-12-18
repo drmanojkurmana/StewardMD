@@ -74,5 +74,30 @@ test("polish pass (owner 2026-12-18): turning capsule, tap to spin, motes, legib
   assert.ok(/@media \(prefers-reduced-motion:reduce\)\{[^"]*\.wh-roll[^"]*\.wh-motes\{display:none\}/.test(src), "media query covers roll and motes");
   // the new build reaches phones: version token bumped
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.ok(html.includes("/welcome-hero.js?v=wh2"), "cache-bust token");
+  assert.ok(html.includes("/welcome-hero.js?v=wh3"), "cache-bust token");
+});
+
+test("owner's answers AACBB (2026-12-18): real 3D capsule with a fallback, one wide Get started button", () => {
+  const src = readFileSync(join(ROOT, "welcome-hero.js"), "utf8");
+  assert.equal(W.COPY.sub, "Built for doctors and medical students.");
+  assert.equal(W.COPY.nextLabel, "Get started");
+  // no step dots on a single screen; the button carries its own words
+  assert.ok(!src.includes("wh-dots") && src.includes('class="wh-next"><span>'), "dots gone, labelled button");
+  // the 3D capsule: own WebGL1 shader, no library, and the drawn capsule whenever WebGL cannot be used
+  assert.ok(src.includes("failIfMajorPerformanceCaveat: true") && src.includes('"webglcontextlost"') && src.includes("WEBGL_lose_context"));
+  assert.ok(src.includes("if (!gl3) svgFallback()") && src.includes("drop.innerHTML = capsuleSvg(opts.markSrc)"), "falls back to the SVG capsule");
+  assert.ok(!/three(\.min)?\.js|import\s/.test(src), "no library");
+  assert.ok(src.includes("Math.min(2, G.devicePixelRatio || 1)"), "at most 2x pixels");
+  assert.ok(src.includes("if (gl3) gl3.pause(true)") && src.includes("gl3.pause(!!D.hidden || leaving)"), "stops when hidden or leaving");
+  assert.ok(src.includes("if (gl3) { gl3.kick(); return; }"), "tap spins the 3D capsule");
+  // flag smd_welcome_gl: default on, "0" or ?whgl=0 keeps the drawn capsule
+  const ls = (v) => ({ getItem: () => v });
+  assert.equal(W.glOn(ls(null), ""), true);
+  assert.equal(W.glOn(ls("0"), ""), false);
+  assert.equal(W.glOn(ls(null), "?whgl=0"), false);
+  assert.equal(W.glOn(ls("0"), "?whgl=1"), true);
+  // the capsule's shape: the cap is wider than the body it sleeves, the band sits at the cap's rim
+  const C = W.CAPSULE;
+  assert.ok(C.cap[2] > C.body[2] && C.body[1] > C.cap[0] && C.body[0] < C.cap[0] && C.band > 0 && C.band < 0.2);
+  assert.ok(C.logo[0] > C.cap[0] + C.band && C.logo[1] < C.cap[1] + C.cap[2], "the mark sits on the cap");
 });

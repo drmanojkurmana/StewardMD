@@ -8,7 +8,7 @@
  *   5. Signing out brings it back for the next person.
  *   6. A signed-in phone never sees it.
  *   0. Owner 2026-12-16: the welcome screen (welcome-hero.js) comes first: headline, Skip top right, the capsule and
- *      the turning tagline ring, dots and the arrow; the arrow goes on to "Who are you?", Skip goes to sign-in.
+ *      the turning tagline ring and the wide Get started button; it goes on to "Who are you?", Skip goes to sign-in.
  * Run: node test/serve.mjs . 8962 & node test/run-onboard-pre-ui.mjs */
 import { createRequire } from "node:module";
 const require = createRequire("/usr/lib/node_modules/");
@@ -37,19 +37,19 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   ok(await waitFor(p, "#ob2Root .wh-root"), "welcome screen after the brand intro");
   const w = await p.evaluate(() => {
     const q = (s) => document.querySelector("#ob2Root " + s), r = (s) => q(s) && q(s).getBoundingClientRect();
-    const sk = r(".wh-skip"), nx = r(".wh-next"), dt = r(".wh-dots"), t = q(".wh-title");
+    const sk = r(".wh-skip"), nx = r(".wh-next"), t = q(".wh-title");
     return { title: t && t.textContent, skipRight: innerWidth - sk.right, skipTop: sk.top, skipH: sk.height, nextRight: innerWidth - nx.right, nextBottom: innerHeight - nx.bottom,
-      nextH: nx.height, dotsLeft: dt.left, letters: document.querySelectorAll("#ob2Root .wh-ch").length, pill: getComputedStyle(document.getElementById("smdOb2Pre")).display,
+      nextH: nx.height, nextLeft: nx.left, nextText: q(".wh-next").textContent, letters: document.querySelectorAll("#ob2Root .wh-ch").length, pill: getComputedStyle(document.getElementById("smdOb2Pre")).display,
       ring: getComputedStyle(q(".wh-ring")).animationName };
   });
   ok(w.title === "Welcome toStewardMD!", "headline " + w.title);
   ok(w.skipRight < 30 && w.skipTop < 70 && w.skipH >= 44, "Skip top right, 44 px tall " + JSON.stringify(w));
-  ok(w.nextRight < 40 && w.nextBottom < 80 && w.nextH >= 44 && w.dotsLeft < 40, "dots bottom left, arrow bottom right");
+  ok(w.nextRight < 40 && w.nextLeft < 40 && w.nextBottom < 80 && w.nextH >= 44 && w.nextText === "Get started", "wide Get started button at the bottom " + JSON.stringify(w));
   ok(w.letters > 15, "tagline ring built (" + w.letters + " letters)");
   ok(w.ring === "whSpin", "ring turns");
   ok(w.pill === "none", "the Sign in pill steps aside for Skip");
   await p.click("#ob2Root .wh-next");
-  ok(await waitFor(p, "#ob2Root .obp-role"), "the arrow goes on to Who are you?");
+  ok(await waitFor(p, "#ob2Root .obp-role"), "Get started goes on to Who are you?");
   ok(!(await has(p, "#ob2Root .wh-root")) && (await has(p, "#smdOb2Pre button")), "welcome gone, Sign in pill back");
   ok(p._errs.length === 0, "no page errors " + p._errs.join(" | "));
   await p.context().close();
