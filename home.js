@@ -9793,7 +9793,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         '<div class="maik-dose-n">' + maikEscH(drug.generic) + '</div>' +
         (drug.cls ? '<div class="maik-dose-c">' + maikEscH(drug.cls) + '</div>' : '') +
         (dose ? '<div class="maik-dose-d">' + maikEscH(dose) + '</div>' : '') +
+        (drug.guide ? '<div class="maik-dose-note">Guideline use, not on the label: ' + maikEscH(drug.guide) + '</div>' : '') +
         (drug.notes ? '<div class="maik-dose-note">' + maikEscH(drug.notes) + '</div>' : '') +
+        (dose ? '<div class="maik-dose-note">' + (drug.label ? "Dose from the US FDA drug label." : "Usual practice dose, not from a US drug label.") + '</div>' : '') +
         '<div class="maik-dose-acts">' +
           '<button class="maik-fu maik-dose-go" data-maik-drugidx="' + maikEscH(drug.generic) + '">Open in Drug Index</button>' +
           '<button class="maik-fu" data-maik-anyway="' + maikEscH(question) + '">Let MaiK answer</button>' +

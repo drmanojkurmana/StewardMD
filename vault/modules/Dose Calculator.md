@@ -63,3 +63,11 @@ adjusted weight in obesity, kidney (CrCl bands, dialysis) and liver (Child-Pugh)
 - Light by default; under `body.dark`/`body.v3-dark` it goes OLED black (`#doseCalc.dc3` tokens).
 - Engine fact worth knowing: a row with `b:"actual"` switches to the drug's other basis (ideal/adjusted) once
   the patient counts as obese (over 120% of ideal weight), e.g. hydroxyurea at 60 kg, 155 cm F uses 47.9 kg.
+
+## One dose everywhere, from the drug label (owner 2026-12-18)
+- `drugs.js`: `dose` is the US FDA label dose when the entry has `label: 1`; `guide` is guideline use that is not on the label, shown on
+  its own line. No `label` = usual practice dose (no US label, or the only US label is another product).
+- The calculator prints the same list line (`wardLine`, read live from `MEDDRUGS`), adults only, with the source in small print.
+- `data/dose-rules.json.gz` carries `lb: 1` when the monograph cites the FDA label or DailyMed (VER `dr3`; dutypack pins it too).
+- `icu.js` `txParseDose` fills an ICU order only from one plain dose: "1 mg/kg" used to fill in as "1 mg".
+- Test: `test/drug-label-doses.test.mjs`. Clinical read of the changed doses is pending.

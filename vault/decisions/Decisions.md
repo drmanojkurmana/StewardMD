@@ -13348,3 +13348,8 @@ primary guideline before it shipped. Where a newer edition existed it won: FOGSI
 points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACOG first with a folded Indian note; FIGO,
 NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
 `ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
+
+## 2026-12-18 Drug doses follow the US FDA label, with guideline use on its own line
+
+Owner: the dose calculator goes by the drug label, says so in small print, and the drug list and calculator show the same dose.
+Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".

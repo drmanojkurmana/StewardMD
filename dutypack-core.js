@@ -2,7 +2,7 @@
  * readiness computation, and partial-failure reporting.
  * ES5 IIFE, dual export (window.SMD_DUTYPACK_CORE and module.exports for node:test).
  * Asset URLs match the app's real loaders:
- *   - dose-calc.js: /dose-rules.json.gz?v=dr2 (fallback /dose-rules.json?v=dr2)
+ *   - dose-calc.js: /dose-rules.json.gz?v=dr3 (fallback /dose-rules.json?v=dr3)
  *   - offline-clinical.js: /clinical-index.js?v=idx18, /offline-clinical.json.gz?v=gold241, /clinical-supplement.json.gz?v=sup5
  *   - antibiogram-store.js: /kb/antibiogram/antibiogram.json?v=cf3668260f3d, /kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d
  *   - calculators.js: /calculators.js?<q>, /calculators-how.js?<q>, /calculators-ext.js?v=ext2
@@ -20,7 +20,7 @@
   "use strict";
 
   var DEFAULTS = {
-    doseRulesVer: "dr2",
+    doseRulesVer: "dr3",
     clinicalVer: "gold241",
     supplementVer: "sup5",
     clinicalIndexVer: "idx18",

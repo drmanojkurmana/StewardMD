@@ -1871,7 +1871,10 @@
   function formularyEntry(g) {
     var list = (window.MEDDRUGS && window.MEDDRUGS._list) || [], key = String(g).toLowerCase();
     for (var i = 0; i < list.length; i++) {
-      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) return list[i];
+      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) {
+        if (!list[i].guide) return list[i];
+        return { generic: list[i].generic, cls: list[i].cls, notes: list[i].notes, dose: list[i].dose + " Guideline use, not on the label: " + list[i].guide };
+      }
     }
     return null;
   }
