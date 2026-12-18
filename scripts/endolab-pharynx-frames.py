@@ -3,9 +3,10 @@
 
 No freely licensed real pharynx footage exists, so the pharynx (0-16 cm) and the sphincter (16-19 cm) use one
 AI-generated teaching image (Google Gemini, made with the CC BY-SA 3.0 Wikimedia photo Larynx_endo_2.jpg as anatomy
-reference). This cuts it into a far-to-near run closing on the oesophageal opening below the larynx. The image shows the
-opening shut, so the slit is warped open a little more in each frame, and the first real oesophagus frame (og-000,
-HyperKvasir, CC BY 4.0) shows through it: the run ends inside that frame.
+reference). This cuts it into a far-to-near run closing on the oesophageal opening below the larynx. The first frames hold
+the whole larynx with both pyriform fossae, so the trainee can look round before going on. The opening stays shut until
+the sphincter (16 cm), where the slit is warped open and the first real oesophagus frame (og-000, HyperKvasir, CC BY 4.0)
+shows through it: the run ends inside that frame.
 
 Usage: python3 scripts/endolab-pharynx-frames.py <gemini 2048px png>
 Replaces the frames of the "pharynx" and "uos" segments in place.
@@ -15,7 +16,7 @@ import numpy as np
 from PIL import Image
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "endolab")
-N, SIZE = 24, 640
+N, SIZE = 24, 896
 SLIT = (960.0, 1468.0)       # middle of the shut opening, source pixels
 XMAX = 1890                  # the Gemini mark lies right of this
 SIDE0, SIDE1 = 1850.0, 620.0
@@ -37,6 +38,7 @@ def box(t):
 
 def sample(im, x, y):
     h, w = im.shape[:2]
+    x, y = (w - 2) - np.abs(np.abs(x) - (w - 2)), (h - 2) - np.abs(np.abs(y) - (h - 2))   # mirrored past an edge, never streaked
     x, y = np.clip(x, 0, w - 1.001), np.clip(y, 0, h - 1.001)
     i, j = x.astype(int), y.astype(int)
     u, v = (x - i)[..., None], (y - j)[..., None]
@@ -49,9 +51,9 @@ def frame(src, oes, t):
     X, Y = np.meshgrid(x0 + g, y0 + g)
     dx, dy = X - SLIT[0], Y - SLIT[1]
     # Half-width and half-height of the opening: a narrow gap from afar, past the edge of the view at the end.
-    w = smooth(0.3, 1.0, t)
-    A = 105 + (0.50 * SIDE1 - 105) * w
-    B = 17 + (0.47 * SIDE1 - 17) * w
+    w = smooth(0.55, 1.0, t)
+    A = 95 + (0.50 * SIDE1 - 95) * w
+    B = 5 + (0.47 * SIDE1 - 5) * w
     th = np.arctan2(dy / B, dx / A)
     wob = 1 + 0.05 * np.sin(3 * th + 0.6) + 0.035 * np.sin(5 * th + 2.1) + 0.02 * np.sin(9 * th)
     rho = np.hypot(dx / A, dy / B) / wob
@@ -89,8 +91,8 @@ def main(path):
     first = d["segments"]["pharynx"][0]
     assert d["segments"]["uos"][1] == first + N - 1, "pharynx and uos must hold %d frames in a row" % N
     for k in range(N):
-        # A case starts at 8 cm (frame 8): until there the larynx and the opening stay in view together.
-        t = 0.1 * k / 8 if k < 8 else 0.1 + 0.9 * (k - 8) / (N - 9)
+        # A case starts at 8 cm (frame 8): until there the larynx, both fossae and the opening stay in the picture.
+        t = 0.03 * k / 8 if k < 8 else 0.03 + 0.97 * (k - 8) / (N - 9)
         pic, (cx, cy) = frame(src, oes, t)
         pic.save(os.path.join(OUT, "og-%03d.jpg" % (first + k)), quality=84)
         # "up": the player moves the opening with the tip but never turns the larynx to match it.

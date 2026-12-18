@@ -480,6 +480,16 @@ test('throat: the oesophageal opening is marked in every frame, widens into the 
   assert.match(M.coach(st), /opening is ahead/);
 });
 
+test('throat: the coach asks for both pyriform fossae first, then the opening; pushing on is never blocked', () => {
+  const st = M.newState('ogd-photo', 1); st.hand = null;
+  assert.match(M.coach(st), /Look first: steer left, then right/);
+  M.setTip(st, -0.9, 0); M.step(st, {}, 0.05); st.hand = null;
+  assert.match(M.coach(st), /^Left side seen\. Now steer right/);
+  M.setTip(st, 0.9, 0); M.step(st, {}, 0.05); st.hand = null; M.setTip(st, 0, 0);
+  assert.match(M.coach(st), /oesophageal opening, not the glottis/);
+  const b = M.newState('ogd-photo', 1); b.hand = null; b.s = 10; assert.doesNotMatch(M.coach(b), /fossa/);
+});
+
 test('Real view is on for every case; the button hides it for that case only', () => {
   const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
   const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');

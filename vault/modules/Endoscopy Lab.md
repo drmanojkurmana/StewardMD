@@ -186,3 +186,9 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   wiring). Frames were checked by rendering with headless-gl.
 - **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
   (Prague), varices, a lower GI bleed case, landmark photos shown back as thumbnails, real lesion photos on the 3D wall.
+- **Throat look-round (`edl62`, 2026-12-18):** a case opens on the larynx with the opening low in the view. At 8 to 10 cm
+  the tip can look into each pyriform fossa (`st.fossa`, coached, not scored). The slit stays shut until the sphincter
+  (16 cm), gapes briefly with a swallow every 7 s (`life().gape`, off with reduced motion), and the oesophagus behind it
+  is mirrored past its edges instead of streaked. Still ONE AI image (frames 896 px). "Left" and "right" are sides of the
+  view. No real throat footage is licensed: the clips the owner sent (YouTube pmIHVawWdlU, Instagram DTVFDbtk3vq) show no
+  open licence and were looked at for reference only.
