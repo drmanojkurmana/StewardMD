@@ -192,6 +192,21 @@ test("vasopressor, empirical treatment, stopping medicines and emptied answers",
   assert.doesNotMatch(L.dropStops(own), /hypoglycaemic/); assert.match(L.dropStops(own), /Check liver function/);
   assert.equal(L.bare("## Answer\n\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\n\nReference for the checked part: StewardMD Knowledge Base."), true); assert.equal(L.bare("Use paracetamol first and check the level."), false);
 });
+test("no Yes to a question that is not yes or no; no resistant regimen for a new TB patient", async () => {
+  const y = (q, t) => L.dropYes(t, { question: q });
+  assert.equal(y("50m bp 162/100. which drug to start", "Yes. Start an ACE inhibitor."), "Start an ACE inhibitor."); assert.equal(y("antibiotic dose days", "Yes. **Nitrofurantoin** 100 mg"), "**Nitrofurantoin** 100 mg");
+  assert.equal(y("can i give metronidazole", "Yes. With care."), "Yes. With care.");
+  const q = "new sputum positive tb 55kg drug regimen months", tb = await L.protocolSays({ question: q, asked: q, history: [] }, 0, true);
+  assert.doesNotMatch(tb, /resistant regimen/); assert.match(tb, /4FDC HRZE/);
+});
+test("brands are decoded from the app's list, and a low-sugar fit is not called epilepsy", async () => {
+  const had = globalThis.window.SMD_BRANDS; const { createRequire } = await import("node:module"); globalThis.window.SMD_BRANDS = createRequire(import.meta.url)("../brand-generics.js");
+  const a = L.brandAnswer("bag of meds: Telma-H 40, Ecosprin-AV 75/20, Glycomet-GP 2, Dolo 650 and Combiflam. Decode every Indian brand to its generic composition");
+  assert.match(a, /\*\*Ecosprin-AV\*\*: aspirin \+ atorvastatin/); assert.match(a, /\*\*Telma-H\*\*: telmisartan \+ hydrochlorothiazide/); assert.match(a, /paracetamol is in Dolo and Combiflam/); assert.doesNotMatch(a, /valsartan/);
+  assert.equal(L.brandAnswer("dolo 650 dose in dengue"), ""); assert.deepEqual(globalThis.window.SMD_BRANDS.generics("Ecosprin AV 75"), ["aspirin", "atorvastatin"]); assert.deepEqual(globalThis.window.SMD_BRANDS.generics("Ecosprin 75"), ["aspirin"]);
+  globalThis.window.SMD_BRANDS = had;
+  assert.match(await top("3yr old boy 14kg fitting since 15min, fever 103F", "still seizing aftr 5min. rbs came 42 mg/dl!! wat nxt imm?", "seizure stpd aftr dextrose + iv loraz. parents asking if he needs lifelong anti epileptic meds."), /does not by itself need lifelong medicine[^]*this is not epilepsy/);
+});
 test("an illness the doctor rules out does not choose the protocol", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   for (const q of ["50m bp 162/100 on 2 visits, no dm no ckd. which drug to start", "bp 170/100 without ckd or diabetes, first drug"]) assert.equal(id(q), "hypertension-management-india", q);

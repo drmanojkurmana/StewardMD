@@ -2497,8 +2497,25 @@
     if (worst === 2) plan.push("With no symptoms, confirm with a repeat test before you call it diabetes.");
     return "**" + ["These numbers are normal.", "This is prediabetes, not diabetes.", "These numbers are in the diabetes range."][worst] + "**\n" + got.map(function (x) { return "- " + x + "."; }).join("\n").replace(/\.\.$/gm, ".") + (plan.length ? "\n\n" + plan.map(function (x) { return "- " + x; }).join("\n") : "") + "\n\nReference: StewardMD Knowledge Base.";
   }
+  /* Brand names come from the app's own list (brand-generics.js): the model read Ecosprin-AV as aspirin + valsartan (Mac replay 2026-12-19). */
+  function brandAnswer(q) {
+    var B = typeof window !== "undefined" && window.SMD_BRANDS && window.SMD_BRANDS.BRANDS;
+    if (!B || !/\b(?:decode|composition|compositions|contents?|generic\w*|salts?|what is in|whats in|contains?)\b/i.test(q)) return "";
+    var left = " " + String(q).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ", got = [], use = {}, twice = [];
+    Object.keys(B).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
+      var n = " " + k.replace(/[^a-z0-9]+/g, " ") + " ", i = left.indexOf(n);
+      if (i < 0 || B[k].indexOf(k) >= 0) return;
+      left = left.replace(n, " "); got.push({ i: String(q).toLowerCase().replace(/[^a-z0-9]/g, " ").indexOf(n.trim()), n: k, g: B[k] });
+    });
+    if (!got.length) return "";
+    got.sort(function (a, b) { return a.i - b.i; });
+    got.forEach(function (x) { x.n = x.n.replace(/^[a-z]/, function (c) { return c.toUpperCase(); }).replace(/-[a-z]+$/, function (c) { return c.toUpperCase(); }); x.g.forEach(function (g) { (use[g] = use[g] || []).push(x.n); }); });
+    Object.keys(use).forEach(function (g) { if (use[g].length > 1) twice.push("**Same drug twice:** " + g + " is in " + use[g].join(" and ") + ". Add both up for the total daily dose, or stop one."); });
+    var nsaid = use.ibuprofen && use.aspirin ? ["**Ibuprofen with aspirin:** more stomach bleeding, and ibuprofen can block aspirin's protection of the heart."] : [];
+    return twice.concat(nsaid).map(function (x) { return "- " + x; }).join("\n") + (twice.length || nsaid.length ? "\n\n" : "") + "**What is in each brand**\n" + got.map(function (x) { return "- **" + x.n + "**: " + x.g.join(" + "); }).join("\n") + "\n\nCheck each strip: brands can change their contents and strengths.\n\nReference: StewardMD Drug Database.";
+  }
   function worked(q) {
-    var g = gasAnswer(q); if (g) return Promise.resolve(g);
+    var g = gasAnswer(q) || brandAnswer(q); if (g) return Promise.resolve(g);
     if (!sugarAnswer(q, null)) return Promise.resolve("");
     return fetch("/kb/clinical-protocols/type-2-diabetes-management-india.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return sugarAnswer(q, d); });
   }
@@ -2509,6 +2526,12 @@
       // "has GI bleeding last week, thrombolyse?" reads as a new illness; the clot-buster question is still about the patient already being discussed.
       var h = (pkg && pkg.history) || [], was = LYSE_Q.test(q) && h.length ? chatProtocol({ question: h[h.length - 1].q, history: h.slice(0, -1) }, L0) : null;
       var p = was || chatProtocol(pkg, L0); if (!p) return "";
+      // "Lifelong anti-epileptic medicines?" after a fit from low sugar or fever: the seizure protocols answer it, the status one only treats the fit.
+      if (/\b(?:lifelong|life long|long[- ]term)\b/i.test(q) && /\b(?:anti-?\s?(?:epilep|seizure|convuls)\w*|aeds?|asms?)\b/i.test(q) && h.length && (LOW_SUGAR.test(h.map(function (t) { return t.q; }).join(" ")) || /\bdextrose\b/i.test(q)))
+        return fetch("/kb/clinical-protocols/first-unprovoked-seizure.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          var x = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (/^provoked \(acute symptomatic\)/i.test(t)) x.push(t); }); });
+          return x.length ? "**A seizure caused by low blood sugar does not by itself need lifelong medicine.** Find out why the sugar fell, and prevent it.\n- " + x[0] + "\n- Review again if a seizure happens without a cause.\n\nReference: StewardMD Knowledge Base." : "";
+        });
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
         var first = decisive(d, q), top = first.length ? first : bedside(pkg, { passages: [{ protocol: p.id }] }) ? (NEW_ILL.test(q) && !h.length ? nowLines(d, pkg) : ruleFor(d, q)) : [];
@@ -2530,7 +2553,8 @@
     var all = protocolScored(d, now + (kid ? " child" : "") + (PREG_Q.test(past) ? " pregnant" : ""), now);
     // "Where to admit?", "can I send him home?": the protocol's own admission and discharge lines, not its list of tests.
     if (PLACE_Q.test(now)) return all.filter(function (a) { return /^(?:escalate|disposition)$/.test(a.k); }).slice(0, 3).map(function (a) { return a.t; });
-    all = all.filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t); });
+    all = all.filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t)
+      && !(/\bresistant regimen\b/i.test(a.t) && !/\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(now)); });
     // A new emergency gets the protocol's immediate steps. Later in the chat it may be a complication of them, so the words must match.
     var first = !past && (ILL_NOW.test(now) || NEW_ILL.test(now)) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
     // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
@@ -2549,7 +2573,7 @@
     return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
   }
   function planLines(d, pkg) {
-    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
   }
   function protocolSays(pkg, sure, whole) {
     return loadProtocols().then(function (L0) {
@@ -2610,11 +2634,16 @@
     var i = String(t).indexOf(GENERAL_HEAD); if (i < 0) return t;
     return t.slice(0, i) + t.slice(i).split("\n").filter(function (ln) { return !STOPS.test(ln.replace(/\*\*/g, "")); }).join("\n");
   }
+  /* "which drug to start" was answered "Yes. Start an ACE inhibitor". The word goes when the question offers no yes or no. */
+  function dropYes(t, pkg) {
+    var q = String(pkg && pkg.question || "");
+    return /\b(?:wh?at|wt|wht|which|how|when|where|dose|regimen|treatment)\b/i.test(q) && !/\b(?:is|are|can|shd|should|do|does|did|will|ok|safe|needed)\b/i.test(q) ? String(t).replace(/^(?:\*\*)?yes(?:\*\*)?[.,:]\s+(?=\S)(?:\*\*)?/i, function (m) { return /\*\*$/.test(m) ? "**" : ""; }) : t;
+  }
   function answerBody(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       var none = r && r.error === EMPTY_ANSWER, own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
-      if (r && r.text) r.text = dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg));
+      if (r && r.text) r.text = dropYes(dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg)), pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
       if (LATER_Q.test(String(pkg && pkg.question || ""))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
@@ -4957,7 +4986,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, sugarAnswer: sugarAnswer, dropStops: dropStops, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
