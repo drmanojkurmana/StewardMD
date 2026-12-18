@@ -1075,3 +1075,22 @@ test('a held frame earns no inspection credit', () => {
   assert.equal(M.coverage(s), 0);
   assert.match(M.viewProblem(s), /Waiting/);
 });
+
+test('snare margin checks both sides and repeated mesh builds stay finite', () => {
+  for (const size of [6,8,9]) {
+    const s = R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:size,seed:17});
+    s.findings[0].sizeMm = size; s.s = 42.4; s.air = 0.94;
+    const q = s.snare = {size, width:size+2.5, angle:0, x:0, y:0};
+    let buf;
+    for (const angle of [-90,0,45,90]) {
+      q.angle = angle;
+      assert.ok(GL.clearance(q).aligned);
+      buf = GL.buildScene(s,3.2,{force:true},buf).buf;
+      assert.ok(buf.v.subarray(0,buf.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(buf.i.subarray(0,buf.ni).every(i=>i<buf.nv));
+      assert.ok(buf.v.subarray(0,buf.nv*GL.FLOATS).some((x,i)=>i%GL.FLOATS===16 && x===10));
+    }
+    q.x=3; assert.ok(GL.clearance(q).low<0);
+    q.x=0; q.width=15; assert.ok(!GL.clearance(q).aligned);
+  }
+});

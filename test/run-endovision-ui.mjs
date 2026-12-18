@@ -237,6 +237,16 @@ try {
       }
 
       await openHub();
+      if (await click('.edl-overlay.on [data-act="snare"]')) {
+        await sleep(2000);
+        const bad7 = await ev(CONTRAST('.edl-overlay.on'));
+        ok(bad7.length === 0, `${tag}: Cold snare practice text readable (${bad7.slice(0, 5).join(' | ')})`);
+        const over7 = await ev(`document.querySelector('.edl-overlay.on .edl-scroll').scrollWidth - document.querySelector('.edl-overlay.on .edl-scroll').clientWidth`);
+        ok(over7 <= 0, `${tag}: Cold snare practice fits the screen width (${over7})`);
+        await shot(`${tag}-snare`);
+      }
+
+      await openHub();
       await click('.edl-overlay.on [data-act="simulate"]'); await sleep(2500);
       await shot(`${tag}-simulation`);
       const bad4 = await ev(CONTRAST('.edl-overlay.on'));
