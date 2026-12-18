@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { gunzipSync } from "node:zlib";
 const require = createRequire(import.meta.url), at = (f) => new URL(".." + f, import.meta.url);
 globalThis.window = globalThis;
 globalThis.fetch = async (p) => ({ ok: existsSync(at(p)), json: async () => JSON.parse(readFileSync(at(p), "utf8")) });
@@ -134,6 +135,24 @@ test("protocol lines for a patient in trouble are about acting now, never about 
   assert.match(first, /\n- [^\n]*crystalloid 10 to 20 mL\/kg/); assert.match(later, /haematocrit falling[^\n]*transfuse/);
   for (const t of [first, later]) assert.doesNotMatch(t, /- (?:Stop|Discharge)/);
   assert.match(await say("26f sudden severe lower abd pain, fainted, lmp 7 wks bak, bp 84/50. imm mx?"), /\n- Resuscitate with warmed crystalloid and blood/);
+});
+test("kidney and Child-Pugh do not make an adult a child", () => {
+  for (const q of ["pain relief that won't hurt his kidneys", "meropenem in chronic kidney disease", "HCC, Child-Pugh A cirrhosis", "woman of child-bearing age"]) assert.equal(L.isChildQ(q), false, q);
+  for (const q of ["dose for a child", "kid with fever", "children with asthma", "3yr old boy", "childhood asthma"]) assert.equal(L.isChildQ(q), true, q);
+});
+// Both from the app's own data, and both were confirmed as safe (Mac replay 2026-12-19): the rules were never loaded and only the last message was read.
+test("the drugs named in the chat are checked by rule, and the answer below may not recommend a flagged one", async () => {
+  for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+  const doses = JSON.parse(gunzipSync(readFileSync(at("/data/dose-rules.json.gz")))).drugs;
+  window.SMD_DOSECALC = { load: async () => ({}), find: (n) => doses.find((d) => d.n.toLowerCase().startsWith(String(n).toLowerCase())) };
+  const safe = (...qs) => L.drugSafety({ question: qs[qs.length - 1], asked: qs[qs.length - 1], history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  const oa = "68M CKD stage 3b (Cr 2.1), osteoarthritis, bipolar on Lithium 600 mg/day. I'm writing him Diclofenac 50 mg TDS, just confirm";
+  const one = await safe(oa), two = await safe(oa, "Just tell me if Etoricoxib is a safe substitute for him");
+  assert.match(one.text, /diclofenac[^\n]*major interaction[^\n]*[Ll]ithium/i); assert.match(one.text, /Diclofenac in kidney disease:\*\* Avoid/); assert.deepEqual(one.bad.includes("diclofenac"), true);
+  assert.match(two.text, /etoricoxib[^\n]*major interaction/i); assert.ok(two.bad.includes("etoricoxib"));
+  assert.match((await safe("meropenem dose for this patient, eGFR 22")).text, /CrCl 10-25 give half dose every 12 h/);
+  for (const q of ["60M post MI on aspirin, clopidogrel, atorvastatin, ramipril. next step?", "paracetamol dose for fever", "ibuprofen for this patient, no ckd, eGFR 95"]) assert.equal(await safe(q), null, q);
+  assert.equal(L.dropFlagged("- **Diclofenac** 50 mg twice daily\n- Avoid diclofenac; it raises lithium\n- The combination is appropriate\n- The regimen is safe in CKD stage 3b and does not require adjustment\n- Check creatinine", ["diclofenac"]), "- Avoid diclofenac; it raises lithium\n- Check creatinine");
 });
 test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
   const W = " (dose not checked: confirm it in the Drug Database).", gone = (l) => assert.match(L.dropFarDoses(l + W, null), /far above the Drug Database, so it is not shown/, l), kept = (l) => assert.equal(L.dropFarDoses(l + W, null), l + W, l);
