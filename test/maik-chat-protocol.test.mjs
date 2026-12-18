@@ -201,7 +201,9 @@ test("named protocol lines answer TB with diabetes, sick days, neck weakness aft
   assert.match(await f("Potassium 6.4, creatinine 4.2, insulin-dextrose dose and should I discharge him after Kayexalate"), /do not discharge[^]*25 g glucose IV[^]*Calcium resonium/);
   const stemi = JSON.parse(readFileSync(at("/kb/clinical-protocols/stemi.json"), "utf8"));
   assert.match(L.nowLines(stemi, { question: "transferring for primary pci (90 min away). bp still 195/112, pt still having pain. wat iv drug to drop bp safely bfr transfer?", history: [{ q: "st elevation v1-v4" }] })[0], /^Nitrates/);
-  for (const q of ["neck pain since 2 days, cant lift head", "starting ATT for lymph node TB, dose?", "diarrhoea for 2 days, antibiotic?", "fever POD-1 after hernia repair"]) assert.equal(await f(q), "", q);
+  for (const q of ["neck pain since 2 days, cant lift head", "starting ATT for lymph node TB, dose?", "diarrhoea for 2 days, antibiotic?", "fever POD-1 after hernia repair",
+    "Convert to a SOAP note: S/P lap appendectomy POD-3, pain at incision. No fever, no vomiting. P/A soft, tender RIF", "POD-3 appendectomy, no fever, RIF mildly tender, WBC 9000. plan?", "POD-2 appendectomy, fever, cough, creps right base, abdomen pain mild",
+    "write a note on sick day rules for diarrhoea", "K 5.0, no kayexalate given. can I discharge him"]) assert.equal(await f(q), "", q);
   const a = L.syrupAnswer("10.5 kg child, amoxicillin-clavulanate 90 mg/kg/day in 2 divided doses. syrup 457 mg/5 mL (400 mg Amox + 57 mg Clav per 5 mL)");
   assert.match(a, /^\*\*5\.9 mL per dose, 2 times a day/); assert.match(a, /= 945 mg[^]*= 472\.5 mg/); assert.match(L.syrupAnswer("paracetamol 60 mg/kg/day tds, 12 kg, 250 mg/5 ml"), /^\*\*4\.8 mL per dose, 3/);
   assert.equal(L.syrupAnswer("amoxicillin 90 mg/kg/day in 2 divided doses for 10 kg"), "");

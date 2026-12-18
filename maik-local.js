@@ -2534,13 +2534,16 @@
     { now: /\b(?:discharge|send (?:him|her|them|pt|patient)?\s?home)\b/i, and: /\b(?:kayexalate|resonium|polystyrene|k-?bind)\b/i,
       say: "**No, do not discharge on a binder alone. Give IV calcium if the ECG has changed, then insulin with glucose, and recheck the potassium.**",
       from: [["hyperkalaemia", /^moderate or severe: 10 units/i], ["hyperkalaemia", /^check blood glucose before insulin/i], ["hyperkalaemia", /^calcium resonium/i], ["hyperkalaemia", /^if potassium is still/i]] },
-    { chat: /\bappend[ie]c\w*/i, now: /\b(?:pod|post[- ]?op\w*)\b/i, and: /\bfever\b[\s\S]*\b(?:guarding|rif|wbc|tlc|abdom\w*|collection)\b/i,
+    { chat: /\bappend[ie]c\w*/i, now: /\b(?:pod|post[- ]?op\w*)\b/i, and: /\bfever\b[\s\S]*\b(?:guarding|rif|collection|abdom\w* (?:pain|tender\w*|rigid\w*))\b/i, not: /\b(?:cough|crep\w*|sputum|calf|dysuria)\b/i,
       say: "**Most likely an infected collection (abscess) in the abdomen after the appendix operation. Best test: CT abdomen and pelvis with contrast. Treatment: antibiotics and drainage.**",
       from: [["acute-appendicitis", /^abscess:/i], ["acute-appendicitis", /^complicated appendicitis/i], ["acute-appendicitis", /^ct features/i]] }
   ];
   function factAnswer(pkg) {
-    var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q, f = FACTS.filter(function (x) { return x.now.test(q) && (!x.and || x.and.test(q)) && (!x.chat || x.chat.test(all)); })[0];
-    if (!f || isChildQ(all)) return Promise.resolve("");
+    var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q;
+    // "POD-3 ... No fever, no vomiting. Make a SOAP note" was called an abscess: what is ruled out does not count, and a writing task is not a clinical question.
+    var has = q.replace(/\b(?:no|not|nil|without|denies|never|afebrile)\b[^.,;?]*/gi, " ");
+    var f = FACTS.filter(function (x) { return x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)); })[0];
+    if (!f || isChildQ(all) || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
     return Promise.all(f.from.map(function (y) {
       return fetch("/kb/clinical-protocols/" + y[0] + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); }); return hit;
