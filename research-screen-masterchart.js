@@ -2443,6 +2443,11 @@
     };
     mc.stage = "results";
     draw();
+    if (opts && opts.sendToManuscript && mc.sample && !mc.isTutorial) {
+      mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+      draw();
+      return;
+    }
     if (opts && opts.sendToManuscript && combined && SMD.appendManuscriptResults) {
       SMD.appendManuscriptResults(mc.pid, combined).then(function () {
         if (opts.openManuscript && SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
@@ -3051,6 +3056,11 @@
 
   function useInManuscript() {
     if (!mc.results) return;
+    if (mc.sample && !mc.isTutorial) {
+      mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+      draw();
+      return;
+    }
     saveAggregateAnalysis(mc.results);
     if (!SMD.appendManuscriptResults) {
       mc.error = "The manuscript screen is not available.";
@@ -4699,10 +4709,17 @@
       h += mcFigureCustomiseHtml();
       h += '</div>';
     }
+    if (mc.sample && !mc.isTutorial) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-sample-lock="1"><strong>Practice sample results only:</strong> These numbers come from the sample sheet and cannot be added to a real manuscript or exported as clinical data.</div>';
+    }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
     if (r.kind === "table1") h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-docx">Download Table 1 (DOCX)</button>';
-    h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="use-manuscript">Use in my manuscript</button>';
+    if (mc.sample && !mc.isTutorial) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="use-manuscript-locked">Use in manuscript (locked for sample data)</button>';
+    } else {
+      h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="use-manuscript">Use in my manuscript</button>';
+    }
     if (mc.isDiagnostic) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-strobe">STARD flow</button>';
     if (mc.isRct) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-consort">CONSORT flow</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="open-manuscript">Open manuscript</button>';
@@ -5034,6 +5051,11 @@
     } else if (act === "run-auto-battery") {
       runAutoBattery({ sendToManuscript: false, openManuscript: false });
     } else if (act === "battery-to-manuscript") {
+      if (mc.sample && !mc.isTutorial) {
+        mc.error = "Practice sample results cannot be added to a real manuscript. Record ethics approval and upload your own patient dataset first.";
+        draw();
+        return;
+      }
       if (mc.results && mc.results.kind === "battery" && mc.results.combinedText && SMD.appendManuscriptResults) {
         SMD.appendManuscriptResults(mc.pid, mc.results.combinedText).then(function () {
           if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
