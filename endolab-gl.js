@@ -354,11 +354,44 @@
   var FLAT = { IIa: 1, IIb: 2, IIc: 3 };
 
   /* Everything in the scene for this frame. Pure (no GL): returns the vertex and index buffers and the wall decals. */
+  function therapyCamera(st) {
+    var at = st.findings[0].at, c = wallScreen(st,at,Math.PI,0,0);
+    return { yaw:Math.atan(c.x), pitch:Math.atan(c.y/Math.sqrt(1+c.x*c.x)), roll:0, zoom:2.12 };
+  }
+  function rotateView(B, cam) {
+    var ca = Math.cos(cam.yaw), sa = Math.sin(cam.yaw), cb = Math.cos(cam.pitch), sb = Math.sin(cam.pitch);
+    var cr = Math.cos(cam.roll), sr = Math.sin(cam.roll), v = B.v;
+    for (var i=0;i<B.nv*FLOATS;i+=FLOATS) {
+      for (var j=i;j<=i+3;j+=3) {
+        var x = ca*v[j]-sa*v[j+2], z = sa*v[j]+ca*v[j+2], y = cb*v[j+1]+sb*z;
+        v[j+2] = cb*z-sb*v[j+1];
+        v[j] = cr*x-sr*y; v[j+1] = sr*x+cr*y;
+      }
+    }
+  }
+  function therapyPoint(st,x,y,h,t) {
+    var f = st.findings[0], cam = st.camera, z = f.at-st.s;
+    var th = Math.PI-x*0.062/(M.ringRadius(st,z,f.at)*z), s = f.at+y*0.062;
+    var p = wallScreen(st,s,th,t,0.012*breath(t)), a = th+M.twist(st);
+    var b = {nv:1,v:[p.x*p.z-h*Math.sin(a),-p.y*p.z-h*Math.cos(a),p.z,0,0,0]};
+    rotateView(b,cam);
+    return {x:0.97*cam.zoom*b.v[0]/b.v[2], y:-0.97*cam.zoom*b.v[1]/b.v[2], z:b.v[2]};
+  }
+  function fieldClear(st,t) {
+    var q=st.snare;
+    for (var i=0;i<16;i++) {
+      var a=i*TAU/16, p=therapyPoint(st,4*Math.cos(a),4*Math.sin(a),0.03,t);
+      if (!(p.z>0.1 && p.x*p.x+p.y*p.y<0.85)) return false;
+    }
+    var tip=therapyPoint(st,q.x,q.y,0.04+q.gap*0.06,t);
+    return tip.z>0.1 && tip.x*tip.x+tip.y*tip.y<0.88;
+  }
   function buildScene(st, t, opts, B) {
     opts = opts || {}; B = B || new Buf(); B.reset();
     var dec = [];
     if (st.retro) buildRetro(st, t, B);
     else buildTube(st, t, opts, B, dec);
+    if (st.camera) rotateView(B,st.camera);
     return { buf: B, decals: dec, retro: !!st.retro, foam: st.retro ? [] : foamList(st) };
   }
   /* Saliva foam patches in reach, with how much is left of each (suction erodes a patch from its edges). */
@@ -383,27 +416,60 @@
     var q = st.snare, scale = 2 * rw / q.size, a0 = clockRad(f.clock);
     var radius = M.ringRadius(st, f.at - st.s, f.at) * (f.at - st.s);
     if (![q.x,q.y,q.width,q.angle,scale].every(function (value) { return typeof value === "number" && isFinite(value); })) return;
-    var frLocal = wallFrame(st,f.at,a0,t,sway);
+
     if (q.phase) { scale = 0.062; rw = scale*4; }
     function surface(x, y, h) {
       var s = f.at + y * scale, th = a0 - x * scale / radius;
       var p = wallScreen(st, s, th, t, sway), a = th + M.twist(st);
       return [p.x * p.z - h * Math.sin(a), -p.y * p.z - h * Math.cos(a), p.z];
     }
-    var base = B.nv, i, j, a, p;
-    for (i = 0; i <= 18; i++) {
-      var r = 0.001 + i / 18;
-      for (j = 0; j <= 64; j++) {
-        a = j * TAU / 64;
-        var h = rw * (0.017 + 0.62 * Math.pow(1 - r * r / 1.003, 1.45) * (1 + 0.07 * r * Math.cos(5 * a)));
-        if (q.phase) h = q.cut ? 0.022+0.016*r*r : 0.019 + (q.phase==="snare"?0.19:0.055)*(1-r*r)*(1+0.11*Math.sin(7*a)*r);
-        var narrow = q.secured ? (q.phase === "close" ? 0.63+0.32*Math.cos(a) : 0.24) : 1;
-        p = surface(r * q.size / 2 * Math.cos(a), narrow*r * q.size / 2 * Math.sin(a), h);
-        B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,0.91,0.48,0.44,0.6,r,a,q.cut ? 12 : 4,1);
+    var i, j, a, p;
+    var dividing = q.phase === "energy" || q.phase === "thermal" || (!q.cut && q.division>0);
+    var progress = q.division || 0, release = smooth(q.release || 0);
+    function tissue(bed) {
+      var start = B.nv, fragment = !bed && q.cut;
+      var rows = !bed && (dividing || fragment) ? 33 : 25;
+      for (i=0;i<rows;i++) {
+        var underside = Math.max(0,i-24)/8;
+        var r = (Math.min(i,24)+0.001)/24.001;
+        for (j=0;j<=64;j++) {
+          a = j*TAU/64;
+          var h = rw*(0.017+0.62*Math.pow(1-r*r/1.003,1.45)*(1+0.07*r*Math.cos(5*a)));
+          var x = r*q.size/2*Math.cos(a), y = r*q.size/2*Math.sin(a);
+          var narrow = q.secured ? (q.phase==="close" ? 0.63+0.32*Math.cos(a) : 0.24) : 1;
+          var heat = 0;
+          if (bed) {
+            h = 0.022+0.016*r*r;
+            y *= narrow;
+            heat = q.heat;
+          } else if (q.phase) {
+            var tension = dividing || fragment ? 0.16+0.84*progress : 0;
+            var pinch = 1-tension*(0.25+0.26*smooth((r-0.67)/0.33));
+            var ridge = 1+0.075*Math.sin(7*a+2*r)*r+0.035*Math.cos(11*a-3*r);
+            var lifted = q.phase==="snare" || dividing || fragment;
+            h = 0.019+(lifted?0.19:0.055)*(1-r*r)*ridge;
+            h += tension*(0.05+0.095*(1-r*r)+0.025*Math.cos(5*a)*r);
+            heat = q.heat*smooth((r-0.52)/0.45);
+            if (underside>0) {
+              pinch *= 1-underside*(fragment ? 0.999 : 0.24+0.75*progress);
+              h = lerp(h,fragment ? 0.008 : 0.019,underside);
+              heat = Math.min(1,heat+0.18*underside);
+            }
+            if (fragment) {
+              x = x*pinch*(1-0.2*release)+4*release;
+              y = y*pinch*(1-0.27*release)+2*release;
+              h = h*(1-0.6*release)+0.044*release+0.18*Math.sin(release*Math.PI);
+            } else { x *= pinch; y *= pinch; }
+          }
+          p = surface(x,y,h);
+          B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
+        }
       }
+      B.gridNormals(start,rows,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
+      B.grid(start,rows,65);
     }
-    B.gridNormals(base,19,65,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
-    B.grid(base,19,65);
+    if (q.cut || progress>0) tissue(true);
+    if (!q.recovered) tissue(false);
     function wire(path, count, thick, zone) {
       var start = B.nv;
       for (var k = 0; k <= count; k++) {
@@ -421,17 +487,19 @@
     function rod(from,to,thick,zone) {
       wire(function (u) { return [lerp(from[0],to[0],u),lerp(from[1],to[1],u),lerp(from[2],to[2],u)]; },6,thick,zone);
     }
+    var gap = q.phase ? q.gap*0.06 : 0;
     function shaft(to) { rod([0.37,-0.49,0.29],to,0.035,10); }
     function ring(x,y,rx,ry,h,zone) {
       wire(function (u) { return surface(x+rx*Math.cos(TAU*u),y+ry*Math.sin(TAU*u),h); },48,0.012,zone);
     }
     function jaws(c, open) {
-      var a = c.angle*TAU/360, mid = surface(c.x+(open ? 1.25 : 0),c.y,open ? 0.24 : 0.15);
+      var lift = open ? gap : 0;
+      var a = c.angle*TAU/360, mid = surface(c.x+(open ? 1.25 : 0),c.y,open ? 0.24+lift : 0.15);
       for (var k=-1;k<=1;k+=2) {
         var dx = k*Math.cos(a)*c.span/2, dy = k*Math.sin(a)*c.span/2;
-        var end = surface(c.x+dx,c.y+dy,0.08);
+        var end = surface(c.x+dx,c.y+dy,0.08+lift);
         rod(mid,end,0.022,9);
-        rod(end,surface(c.x+dx*0.87,c.y+dy*0.87,0.032),0.016,9);
+        rod(end,surface(c.x+dx*0.87,c.y+dy*0.87,0.032+lift),0.016,9);
       }
       if (open) shaft(mid);
     }
@@ -439,11 +507,11 @@
       var phase = q.phase;
       if (phase === "lift") {
         ring(0,0,4.6,4.6,0.024,13);
-        var hub = surface(q.x,q.y,0.26);
-        shaft(hub); rod(hub,surface(q.x,q.y,0.025),0.012,9);
+        var hub = surface(q.x,q.y,0.26+gap);
+        shaft(hub); rod(hub,surface(q.x,q.y,0.025+gap),0.012,9);
         return;
       }
-      if (phase !== "snare") {
+      if (phase !== "snare" && !dividing) {
         q.clips.forEach(function (c) { jaws(c,false); });
         if (phase === "clear" || phase === "control") {
           if (phase === "clear") {
@@ -474,24 +542,26 @@
         }
         if (phase === "close" || phase === "control") jaws({x:q.x,y:q.y,angle:q.angle,span:phase==="close"?7:2.4},true);
         if (phase === "retrieve") {
-          var o = surface(4,2,0.13);
-          ellipsoid(B,o,frLocal.tS,frLocal.b,frLocal.n,1.6*scale,1.45*scale,0.105,0,4,[0.88,0.39,0.36],11);
           var rad = q.width/2;
-          ring(q.x,q.y,rad,rad,0.25,9);
+          ring(q.x,q.y,rad,rad,0.25+gap,9);
           for (var m=-3;m<=3;m++) {
             var off=m*rad/4, chord=Math.sqrt(rad*rad-off*off);
-            rod(surface(q.x+off,q.y-chord,0.25),surface(q.x+off,q.y+chord,0.25),0.004,13);
-            rod(surface(q.x-chord,q.y+off,0.25),surface(q.x+chord,q.y+off,0.25),0.004,13);
+            rod(surface(q.x+off,q.y-chord,0.25+gap),surface(q.x+off,q.y+chord,0.25+gap),0.004,13);
+            rod(surface(q.x-chord,q.y+off,0.25+gap),surface(q.x+chord,q.y+off,0.25+gap),0.004,13);
           }
-          shaft(surface(q.x,q.y-rad,0.25));
+          shaft(surface(q.x,q.y-rad,0.25+gap));
         }
         return;
       }
     }
     function loop(u) {
       var pt = snarePoint(q, TAU*u);
+      if (dividing) {
+        var cinch = 0.82-0.75*progress;
+        return surface(pt[0]*cinch,pt[1]*cinch,0.041+0.014*progress);
+      }
       var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
-      return surface(pt[0],pt[1],0.028 + (q.phase ? 0.20 : rw * 0.68) * Math.pow(inside,1.45));
+      return surface(pt[0],pt[1],0.028 + gap + (q.phase ? 0.20 : rw * 0.68) * Math.pow(inside,1.45));
     }
     wire(loop,96,0.009,9);
     var tip = loop(0.75);
@@ -766,7 +836,7 @@
     "  vec3 p= obj ? vWall.xyz : vec3(s*1.0, cos(th)*rn*1.3, sin(th)*rn*1.3);",
     "  float zone=vMat.z; float lod=max(length(dFdx(p)),length(dFdy(p)));",
     "  if(zone>12.5){gl_FragColor=vec4(0.35,0.94,0.9,1.0);return;}",
-    "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); gl_FragColor=vec4(mix(bed,vec3(0.67,0.19,0.14),edge),1.0);return;}",
+    "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); vec3 rim=mix(vec3(0.67,0.19,0.14),vec3(0.92,0.81,0.64),vMat.y); gl_FragColor=vec4(mix(bed,rim,edge),1.0);return;}",
     "  if(zone>10.5){float sheen=abs(dot(normalize(vNrm),normalize(vPos))); float film=vn(vPos*24.0+vec3(0.0,0.0,uTime*1.7)); vec3 blood=mix(vec3(0.34,0.023,0.016),vec3(0.88,0.11,0.066),0.45*vMat.x+0.48*film); gl_FragColor=vec4(blood+0.74*pow(sheen,18.0)+0.24*smoothstep(0.72,0.89,film),1.0);return;}",
     "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.20,0.50,0.62) : vec3(0.57,0.65,0.72); gl_FragColor=vec4(metal*(0.47+0.79*k)+vec3(0.85*pow(k,10.0)),1.0); return; }",
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
@@ -1007,6 +1077,7 @@
     "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=(1.0-0.8*smoothstep(59.3,60.8,s)*(1.0-smoothstep(61.4,62.2,s)))*1.85*(1.0-0.7*step(s,15.8)*(1.0-dry)*(1.0-wCo))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  if(uRelief>0.5 && !obj){ float sheen=smoothstep(0.52,0.82,vn(p*3.8)); spec*=mix(0.54,1.16,sheen)*(1.0-0.68*wDu)*(1.0-0.55*wCo); alb=mix(alb,vec3(dot(alb,vec3(0.38,0.45,0.17))),0.14*wCo+0.12*wSq); }",
     "  if(uRelief>0.5 && !obj){ float film=vn(p*vec3(1.8,4.2,4.2)); float furrow=1.0-smoothstep(0.02,0.44,dot(N,V)); alb*=mix(vec3(1.0),vec3(0.89,0.79,0.76),furrow*(0.35+0.65*film)); spec*=0.85+0.46*smoothstep(0.34,0.73,film); }",
+    "  if(obj && abs(zone-4.0)<0.01 && vMat.y>0.0 && vWall.w>1.5){ float blanch=smoothstep(0.03,0.5,vMat.y*(0.7+vn(p*36.0))); alb=mix(alb,vec3(0.96,0.85,0.71),blanch); spec*=1.0-0.45*blanch; }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
     "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
     "  vec3 col=vec3(0.0); float hl=0.0;",
@@ -1271,7 +1342,8 @@
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       var focus = st.snare && wallScreen(st, st.findings[0].at, Math.PI, t, 0.012 * breath(t));
       gl.uniform3f(loc.uBed, focus ? st.findings[0].at : -1, focus ? (st.snare.phase ? 0.248 : st.snare.size*0.044) : 0, focus && st.snare.cut ? 0.32 : 1);
-      gl.uniform3f(loc.uFrame, focus ? focus.x * 0.97 : 0, focus ? -focus.y * 0.97 : 0, focus ? (st.snare.phase ? 1.85 : 12.6 / st.snare.size) : 1);
+      if (st.camera) gl.uniform3f(loc.uFrame,0,0,st.camera.zoom);
+      else gl.uniform3f(loc.uFrame, focus ? focus.x * 0.97 : 0, focus ? -focus.y * 0.97 : 0, focus ? (st.snare.phase ? 1.85 : 12.6 / st.snare.size) : 1);
       gl.uniform1f(loc.uFar, sc.retro ? 99 : FAR);
       var ex = exposure(st), now = opts.now || 0;
       // Motion blur: how far the view moved over one exposure, eased over a couple of frames.
@@ -1342,7 +1414,7 @@
       postOk: function () { return lastPass; } };
   }
 
-  var API = { clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
+  var API = { therapyCamera:therapyCamera, therapyPoint:therapyPoint, fieldClear:fieldClear, clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose, TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
   G.ENDOLAB_GL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
