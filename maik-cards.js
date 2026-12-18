@@ -173,6 +173,10 @@
     });
   }
   function none() { return {}; }
+  var URGENT_LEAD = {
+    hypoglycaemia: "**Check the blood sugar now.** If it is below 70 mg/dL, or cannot be checked at once, treat as low blood sugar (hypoglycaemia).",
+    "inpatient-hyperglycaemia": "**First rule out diabetic ketoacidosis (DKA) and the hyperosmolar state (HHS):** check ketones, blood gas, sodium, potassium, kidney function and how alert the patient is. If either is present, ask for \"DKA\" or \"HHS\": the treatment is different from what is below."
+  };
   /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
   /* "He also has chronic kidney disease": a second illness in the patient being discussed, not a new subject. It took over the chat, so
    * "when do I refer" after pneumonia was answered about the kidney (100-chat test, 2026-12-17). */
@@ -189,6 +193,8 @@
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
+  /** The protocol id of the illness a message names. Illness names only: the protocols' own search words also hold drugs and tests. */
+  function protocolOf(q) { var d = named(q); return (d && _protos && _protos[d]) || ""; }
   /** Every stored name of the same disease ("cap" -> "pneumonia", "community acquired pneumonia", ...). */
   function aliases(name) {
     var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
@@ -213,8 +219,12 @@
   }
   /** {text, id, name} or null. history = [{q}] oldest first; a question with no subject of its own is about the last disease named.
    *  continues(q, earlier) says whether an unmatched earlier question ("duration?") was itself a follow-up, so it is looked past. */
-  function answer(question, history, continues) {
+  function answer(question, history, continues, urgent) {
     var ask = parse(question);
+    if (urgent) return getJSON("/kb/clinical-protocols/" + urgent + ".json").then(function (d) {
+      var t = composeProtocol(d, { sections: [], detail: false }); if (!t) return null;
+      return { text: (URGENT_LEAD[urgent] ? URGENT_LEAD[urgent] + "\n\n" : "") + t.text, refs: t.refs, id: urgent, name: d.title, protocol: true };
+    }).catch(function () { return null; });
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
       var also = h.length && adds(question) && kidneyOn() ? ALSO.filter(function (a) { return a.q.test(question); }) : [];
@@ -252,7 +262,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

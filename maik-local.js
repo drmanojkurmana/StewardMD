@@ -805,10 +805,19 @@
    * "Side effects of linagliptin" names its subject: a drug asked about as a drug stays a fresh question. Only wording that leans on something
    * said before counts: a bare unknown name ("kyasanur forest disease") must never be answered about the older disease. */
   var LEANS = /\b(?:dos(?:e|es|age)|how (?:much|many|long|often|fast|soon)|why|when (?:to|can|do|should)|criteria|attack|discharge|admit|admission|icu|target|role of|need for|any role|repeat|rate|route|which (?:single |one |best |first )?(?:test|investigation|drug|antibiotic|scan|imaging)|what (?:if|next)|next step|mistakes?|refer(?:ral)?|improving|respond(?:ing|s)?|worsen(?:s|ing)?|monitor|symptoms|(?:the|this|that) (?:patient|test|drug|rash|fever|pain)|he|she|they)\b/i;
+  // "It rose 14 in 10 hours" after a sodium of 112 was answered with COVID-19 case numbers (iPhone 2026-12-18). News about the patient being
+  // discussed has new words and any length; only a new patient (an age with a sex, "45F", "28 year old woman") opens a new case.
+  var SAME_PATIENT = /^\s*(?:(?:ok|okay|so|but|and|now|then|still)[\s,]+)*(?:it|he|she|they|his|her|their|him|bp|hr|pulse|spo2|sugar|rbs|grbs|abg|ecg|usg|upt|repeat|after|gave|given|started|stopped|taking|suppose|if (?:he|she|his|her)|on (?:re-?)?exam\w*|on (?:thorough )?re-?exam\w*)\b|\b(?:attender|attendant|relatives?|parents?|the patient|this patient|pt|he|she|his|her)\b/i;
+  var NEW_PATIENT = /(?:^|[^.\d])\d{1,2}\s*(?:y(?:ea)?rs?|yo|y\/o|months?|days?|weeks?)?[\s-]*(?:old)?[\s-]*(?:m|f|male|female|man|woman|boy|girl|lady|gentleman|child|baby|infant)\b/i;
+  var THE_PATIENT = /\b(?:he|she|him|his|her)\b/i;   // counts even when the message names an illness: "if his HbA1c were 9.2%", "he has new-onset AF"
+  var ASKS_ON = /^(?:now|still|suddenly)\b|^(?:can|could|shall|should|may) (?:i|we)\b|^make (?:it|this|them)\b|\b(?:which|any|one) of (?:these|those|them)\b|^(?:give |any )(?:me )?(?:an? )?mnemonic|^difference (?:from|with)\b/i;
   function shortAndNoDisease(q) {
     var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
+    if (!NEW_PATIENT.test(q) && THE_PATIENT.test(q)) return true;
     if (!K || !K.disease || K.disease(q) !== "") return false;
+    if (!NEW_PATIENT.test(q) && ASKS_ON.test(String(q).trim()) && String(q).trim().split(/\s+/).length <= 10) return true;
     if (K.how && K.how(q)) return true;
+    if (!NEW_PATIENT.test(q) && SAME_PATIENT.test(q)) return true;
     return LEANS.test(q) && String(q).trim().split(/\s+/).length <= 8 && !/\b(?:side|adverse) effects?\b|\binteractions?\b|\bmechanism\b|\bmoa\b/i.test(q);
   }
   /** The disease under discussion when the question itself does not name it: kept through any number of follow-ups (the prompt holds only the last
@@ -1795,8 +1804,75 @@
     var k = /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(\d{1,2}(?:\.\d+)?)\b/i.exec(q);
     if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10) return "hyperkalaemia";
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
-    return "";
+    for (var i = 0; i < CLUES.length; i++) if (CLUES[i][1].test(q) && !(CLUES[i][2] && CLUES[i][2].test(q))) return CLUES[i][0];
+    var fit = /\b(?:fit(?:s|ing|ting)|seiz\w*|convuls\w*)\b[^.]{0,25}?\b(\d{1,3})\s*min/i.exec(q);
+    if (fit && +fit[1] >= 5) return "status-epilepticus";
+    var s = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl|fbs|ppbs)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i.exec(q);
+    return s && +s[1] < 70 ? "hypoglycaemia" : s && +s[1] >= 250 ? "inpatient-hyperglycaemia" : "";
   }
+  /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
+  var CLUES = [
+    ["stemi", /\bst[\s-]*(?:segment\s*)?elev\w*/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
+    ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
+    ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
+    ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
+    ["pre-eclampsia-eclampsia-india", /\b(?:gestation|pregnan\w*|g\d+p\d+)\b[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b|\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b[\s\S]*\b(?:gestation|pregnan\w*)\b/i],
+    ["pulmonary-tuberculosis", /\bmtb\s+(?:is\s+|was\s+)?(?:detected|positive)/i],
+    ["sepsis-septic-shock", /\b(?:uro)?sepsis\b|\bseptic\b/i, /\bneonat\w*|\bnewborn/i],
+    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|wheez\w*)/i],
+    ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i]
+  ];
+  var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
+  var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
+  /** The protocol a message is about: its own, else the one the chat is on. "He is shaking now, sweating" after an insulin question is a low sugar. */
+  function chatProtocol(pkg, protos) {
+    protos = protos || _protoList; if (!protos || !protos.length) return null;
+    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
+    function byId(id) { for (var i = 0; i < protos.length; i++) if (protos[i] && protos[i].id === id && protos[i].summary) return protos[i]; return null; }
+    var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null;
+    for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
+    var child = chain.some(isChildQ);
+    function fits(x) { return x && !(child && /^adults?$/i.test(String(x.population || "").trim())) ? x : null; }
+    function found(x) { return fits(byId(labProtocolId(x))); }
+    var last = chain.length > 1 ? h[h.length - 1] : null;
+    if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return byId("hypoglycaemia");
+    // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
+    for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
+    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ")))) : protocolFor({ question: chain[i] }, protos);
+    return p;
+  }
+  /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
+   * all and the model wrote 18 mmol/L (the protocol says 10, or 8 at high risk; iPhone 2026-12-18). */
+  var PROTO_LINES = 1300;
+  function protocolLines(d, q) {
+    var ws = String(q || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
+    var all = [], seen = {};
+    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) { all.push({ t: String(x), k: s.kind }); }); });
+    (d.drugs || []).forEach(function (x) { all.push({ t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), k: "drug" }); });
+    var df = {}; ws.forEach(function (w) { df[w] = all.filter(function (a) { return a.t.toLowerCase().indexOf(w) >= 0; }).length; });
+    all.forEach(function (a, i) { var t = a.t.toLowerCase(); a.i = i; a.s = (a.k === "immediate" ? 0.3 : 0); ws.forEach(function (w) { if (df[w] && t.indexOf(w) >= 0) a.s += 1 / Math.sqrt(df[w]); }); });
+    var out = [], n = 0;
+    all.sort(function (a, b) { return b.s - a.s || a.i - b.i; }).forEach(function (a) { if (a.s > 0 && !seen[a.t] && n + a.t.length <= PROTO_LINES) { seen[a.t] = 1; n += a.t.length; out.push(a); } });
+    return out.sort(function (a, b) { return a.i - b.i; }).map(function (a) { return cleanPassage(a.t); }).join(" ");
+  }
+  /** Puts the chat's protocol, with its matching lines, first in the evidence. Never rejects. */
+  function withProtocol(g, pkg, packId, protos) {
+    try {
+      var RAG = (g && g.RAG) || window.SMD_MAIK_RAG, p = ragEligible(packId) && RAG ? chatProtocol(pkg, protos) : null;
+      if (!p || typeof fetch !== "function") return Promise.resolve(g);
+      var h = (pkg.history || []), q = (pkg.question || "") + (h.length && continues(pkg.question, h) ? " " + (h[h.length - 1].q || "") : "");
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d) return g;
+        var text = cleanPassage(p.summary) + " " + protocolLines(d, q);
+        var rest = ((g && g.passages) || []).filter(function (x) { return !x.protocol; });
+        // A drug question keeps its drug row in front.
+        var lead = rest.filter(function (x) { return x.drug; }).slice(0, 1), tail = rest.filter(function (x) { return lead.indexOf(x) < 0; });
+        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 3);
+        return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
+      }).catch(function () { return g; });
+    } catch (e) { return Promise.resolve(g); }
+  }
+  function isDrugName(a) { try { var D = window.SMD_DRUGLINK; return !!(D && D.drugsIn && D.drugsIn(a).length); } catch (e) { return false; } }
   function protocolFor(pkg, protos) {
     if (!protos || !protos.length) return null;
     var q = String((pkg && pkg.question) || "").toLowerCase();
@@ -1815,7 +1891,7 @@
         names.forEach(function (n) { if (n === a || (n.length >= 5 && a.indexOf(n) !== -1) || (a.length >= 6 && n.indexOf(a) !== -1)) s = Math.max(s, 3); });
         // A question naming the protocol outright ("acute heart failure", "hyperkalaemia"): worth a
         // full match when the router found nothing, and only for a specific term (6+ letters).
-        if (s < 3 && new RegExp("\\b" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)) s = Math.max(s, qOnly && a.length >= 6 ? 3 : 2);
+        if (s < 3 && !isDrugName(a) && new RegExp("\\b" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)) s = Math.max(s, qOnly && a.length >= 6 ? 3 : 2);
       });
       if (!s) return;
       var kids = /child|paediatric|pediatric|infant|neonat|newborn/i.test(String(p.population || "") + " " + p.title);
@@ -2031,7 +2107,7 @@
   function evidenceOf(passages) {
     return passages.map(function (p, n) {
       var head = String(p.heading || "").trim(), headPart = head ? " (" + head.slice(0, 90) + ")" : "";
-      return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, Math.max(400, PASSAGE_CHARS - headPart.length - 1));
+      return "[" + (n + 1) + "]" + headPart + " " + promptText(p.text, p.full ? PROTO_LINES + 700 : Math.max(400, PASSAGE_CHARS - headPart.length - 1));
     }).join("\n\n");
   }
   function withCurated(g, pkg, packId, protos, drugPs, refPs) {
@@ -2111,8 +2187,35 @@
     } catch (e) { return Promise.resolve(""); }
   }
   function doseOpen(t) { return t.indexOf(DB_HEAD) < 0 && [DOSE_UNCHECKED, DOSE_OPEN, DOSE_NO_BOOK, DOSE_BOOK_OFF].some(function (m) { return t.indexOf(m) >= 0; }); }
+  /* "Give 100 mg/kg IV over 20 minutes", and no drug named anywhere (iPhone 2026-12-18, "pt sugar 450 wat to giv"): never shown. */
+  var NO_DRUG_DOSE = /^\W*(?:please\s+)?(?:give|administer|start|infuse|inject)\s+(?:(?:an?|the|initial|loading|single|bolus|iv|oral|dose|of|with|at)\s+)*\d[\d.,\s-]*(?:to\s*\d[\d.,]*\s*)?(?:mg|mcg|µg|ug|g|units?|iu|ml|mmol|meq)(?:\s*\/\s*\w+)*(?!\s*(?:\/|of\b|\w*\s*(?:saline|fluid|dextrose|glucose|crystalloid|insulin)))(?=\s*(?:$|[.,;(]|iv\b|im\b|sc\b|po\b|oral|intra|sub|over|every|once|twice|daily|as\b|in\b|by\b|slow|stat|bolus))/i;
+  var NO_DRUG_NOTE = "MaiK wrote a dose without naming the drug, so it is not shown. Name the illness or the drug and ask again, or open the Drug Database.";
+  // Emergencies where a wrong first line harms: the stored protocol itself answers. Anything asked about it later goes to the model with the same protocol.
+  var URGENT = { hypoglycaemia: 1, "inpatient-hyperglycaemia": 1 };
+  function urgentId(pkg, protos) {
+    var q = String(pkg && (pkg.asked || pkg.question) || ""), p = isChildQ(q) ? null : chatProtocol(pkg, protos), h = pkg && pkg.history || [];
+    if (!p || !URGENT[p.id] || q.split(/\s+/).length > 14) return "";
+    return labProtocolId(q) === p.id || (h.length && p.id === "hypoglycaemia" && LOW_SUGAR_SIGNS.test(q)) ? p.id : "";
+  }
+  /* The drug has to be where the reader looks for it: the same line, the sentence before, the heading or lead line above the list, or the question. */
+  function dropNoDrug(text, pkg, quiet) {
+    var D = window.SMD_DRUGLINK, h = (pkg && pkg.history) || [], q = String(pkg && (pkg.asked || pkg.question) || "");
+    function named(x) { return !!(x && D && D.drugsIn && D.drugsIn(x).length); }
+    if (named(q) || (h.length && continues(q, h) && named(h[h.length - 1].q))) return text;
+    var cut = false, lead = "", before = "", out = String(text).split("\n").map(function (ln) {
+      if (ln.trim() && !/^\s*(?:[-*•]\s|\d+[.)]\s)/.test(ln)) lead = ln;
+      return ln.split(/([.!?]\s+(?=[A-Z]))/).reduce(function (a, x, i, all) {
+        if (i % 2) return a;
+        if (NO_DRUG_DOSE.test(x) && !named(ln) && !named(before) && !named(lead)) { cut = true; return a; }
+        if (x.trim()) before = x;
+        return a + x + (all[i + 1] || "");
+      }, "");
+    }).join("\n").trim();
+    return cut ? out + (quiet ? "" : "\n\n" + NO_DRUG_NOTE) : text;
+  }
   function answer(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
+      if (r && r.text) r.text = dropNoDrug(r.text, pkg);
       if (!r || !r.text || !doseOpen(r.text)) return r;
       return dbDoses(r.text, pkg).then(function (s) { if (s) r.text = s + "\n\n" + (/^(?:#|From MaiK)/.test(r.text) ? "" : "## Answer\n") + r.text; return r; });
     });
@@ -2124,7 +2227,7 @@
     // CARD ANSWERS (maik-cards.js): a plain disease question is laid out from its checked card, no model run, so it also works on a hot phone.
     var CARDS = (typeof window !== "undefined") && window.SMD_MAIK_CARDS;
     if (CARDS && !(opts && (opts._noCard || opts.mode || opts.systemOverride || (opts.images && opts.images.length))) && ragEligible(packId)) {
-      return CARDS.answer(pkg && (pkg.asked || pkg.question), pkg && pkg.history, continues).then(function (c) {
+      return loadProtocols().then(function (L0) { return CARDS.answer(pkg && (pkg.asked || pkg.question), pkg && pkg.history, continues, urgentId(pkg, L0)); }).then(function (c) {
         if (!c) { var o = {}, k; for (k in (opts || {})) o[k] = opts[k]; o._noCard = true; return answer(pkg, o, onDelta); }
         if (onDelta) try { onDelta(c.text); } catch (e) {}
         return { text: c.text, checked: true, card: c.id, refs: c.refs, sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null, model: (models() && models().PACKS[packId] && models().PACKS[packId].label) || packId };
@@ -2168,7 +2271,7 @@
       // pkg goes in so expansionTerms() can mine RAG #1's own vocabulary. It is read HERE, before
       // the citation-bearing fields are stripped off the package further down.
       groundingP = Promise.all([_rgP, loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
-        .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
+        .then(function (r) { return withProtocol(withCurated(r[0], pkg, packId, r[1], r[2], r[3]), pkg, packId, r[1]); });
     }
 
     // One thing at a time (owner 2026-11-30): the search is finished here, so its tools leave memory before MaiK writes.
@@ -2257,7 +2360,7 @@
         if (done !== _mtSrc) { _mtSrc = done; _mtOut = METATALK.scrub(done); }
         return _mtOut + s.slice(cut);
       }
-      function paintNow() { _paintT = null; _paintDirty = false; _paintLast = Date.now(); if (_detached) return; try { onDelta(liveScrub(streamView(stripReasoning(acc)))); } catch (e) {} }
+      function paintNow() { _paintT = null; _paintDirty = false; _paintLast = Date.now(); if (_detached) return; try { onDelta(dropNoDrug(liveScrub(streamView(stripReasoning(acc))), pkg, true)); } catch (e) {} }
       function paint() {
         _paintDirty = true;
         if (_paintT) return;
@@ -4429,7 +4532,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

@@ -722,3 +722,10 @@ stored dose of each drug it doses (`dbDoses` in `maik-local.js`, card "Doses fro
 (`drugs.js`) and `data/dose-rules.json.gz`, matched to the illness under discussion; no match is said plainly. The dose calculator is lazy,
 so `doseFinder()` loads it: before this, offline drug questions could not see its 1,554 drugs until the calculator had been opened once.
 A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after it reaches the stored protocol.
+
+### Which protocol a chat is about (2026-12-19)
+`chatProtocol()` in `maik-local.js`: a finding that points one way (`labProtocolId`, `CLUES`) decides, then the illness the chat opened with
+(`SMD_MAIK_CARDS.protocolOf`, illness names only). An illness merely mentioned later does not move the chat. `withProtocol()` puts that
+protocol's matching lines in the model's evidence. High and low sugar answer straight from the stored protocol (`urgentId`). A dose with no
+drug named is removed (`dropNoDrug`). The `CLUES` patterns were tuned on the owner's 15 question sets, so those sets are not an independent
+test of the matching. Clinical sign-off of the patterns is pending.
