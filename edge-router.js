@@ -69,6 +69,7 @@
   // Words that are never the topic: the request's own cue, filler, counts, exam names, Hinglish/Tenglish verbs.
   var MCQ_FILL = { mcq: 1, mcqs: 1, question: 1, questions: 1, qs: 1, qn: 1, qns: 1, ques: 1, quiz: 1, quizzes: 1, test: 1, tests: 1, exam: 1, exams: 1, paper: 1, papers: 1,
     timed: 1, mock: 1, grand: 1, practice: 1, practise: 1, revise: 1, revision: 1, solve: 1, attempt: 1, redo: 1, repeat: 1, review: 1, start: 1, begin: 1, take: 1,
+    create: 1, make: 1, generate: 1, frame: 1, prepare: 1, write: 1, build: 1, hard: 1, easy: 1, difficult: 1, tough: 1, good: 1, "this": 1, that: 1, it: 1, same: 1, above: 1, topic: 1, topics: 1, based: 1,
     give: 1, ask: 1, show: 1, open: 1, me: 1, my: 1, i: 1, some: 1, few: 1, more: 1, please: 1, pls: 1, now: 1, lets: 1, let: 1, us: 1, do: 1, set: 1, mode: 1, session: 1,
     mistakes: 1, mistake: 1, wrong: 1, answers: 1, ones: 1, missed: 1, incorrect: 1, got: 1, prep: 1, nucleus: 1, prepnucleus: 1, bank: 1, qbank: 1, q: 1,
     neet: 1, pg: 1, ss: 1, inicet: 1, "ini-cet": 1, usmle: 1, fmge: 1, step: 1, can: 1, you: 1, want: 1, need: 1, would: 1, like: 1, to: 1,
@@ -86,7 +87,9 @@
     // The topic: the words after the first "on / about / from / regarding / covering / in / of / for", else the whole
     // request; cue and filler words dropped anywhere, joining words trimmed from the ends ("diseases of the liver" kept).
     var pm = /\b(?:on|about|from|regarding|covering|in|of|for)\s+(.+)$/.exec(low);
-    var words = (pm ? pm[1] : low).split(" ").filter(function (w) { return w && !MCQ_FILL[w] && !/^\d+$/.test(w) && !MCQ_NUMW[w]; });
+    var topicOf = function (t) { return t.split(" ").filter(function (w) { return w && !MCQ_FILL[w] && !/^\d+$/.test(w) && !MCQ_NUMW[w]; }); };
+    var words = topicOf(pm ? pm[1] : low);
+    if (pm && !words.length) words = topicOf(low.slice(0, pm.index));   // "breast cancer mcqs for neet ss"
     while (words.length && MCQ_EDGE[words[0]]) words.shift();
     while (words.length && MCQ_EDGE[words[words.length - 1]]) words.pop();
     if (words.length > 6) return null;   // a sentence, not a topic: a quiz request names its topic briefly

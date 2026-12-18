@@ -43,3 +43,9 @@ test("v82 timeout guards: Checklist and Submit never spin infinitely on slow/off
   assert.match(rsSrc, /data-rmd-ready-timeout="1"/);
   assert.match(rsSrc, /Submission check timed out/);
 });
+
+test("v85 a11y fix: SR Search tab aria-label disambiguated from global app header Search", () => {
+  const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  new vm.Script(rsSrc, { filename: "research.js" });
+  assert.match(rsSrc, /Search databases \(PubMed, OpenAlex\)/);
+});

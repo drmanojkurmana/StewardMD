@@ -8439,8 +8439,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // PrepNucleus "10 questions on lymphoma" (edge-router.js start_mcq): opens the bank, never a model. startMcq is
       // false when smd_prep is off, and MaiK then answers as before.
       if (er.kind === "start_mcq") {
-        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && SMD_EDGE.startMcq(er))) return false;
-        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>'); try { scroll(); } catch (e) {}
+        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && window.PREP && typeof PREP.open === "function")) return false;
+        // "Create 10 MCQs" with no topic named is about what this chat is about.
+        var _mt = er.topic || er.mode === "mistakes" ? null : _maikTopic;
+        if (_mt && _mt.topic && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
+        try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+        // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
+        close(); setTimeout(function () { try { SMD_EDGE.startMcq(er); } catch (e) {} }, 180);
         return true;
       }
       return false;
