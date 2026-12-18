@@ -428,11 +428,7 @@
     return out;
   }
 
-  function snarePoint(q, a) {
-    var x = q.width * Math.cos(a) / 2, y = (q.width + 0.7) * Math.sin(a) / 2;
-    var r = q.angle * TAU / 360;
-    return [q.x + x * Math.cos(r) - y * Math.sin(r), q.y + x * Math.sin(r) + y * Math.cos(r)];
-  }
+  var snarePoint = M.snarePoint;
   var clearance = M.clearance;
   function snareScene(B, st, f, t, sway, rw) {
     var q = st.snare, scale = 2 * rw / q.size, a0 = clockRad(f.clock);
@@ -469,7 +465,10 @@
           var narrow = q.secured ? (q.phase==="close" ? 0.63+0.32*Math.cos(a) : 0.24) : 1;
           var heat = 0;
           if (bed) {
-            h = 0.022+0.016*r*r;
+            var rim=Math.exp(-110*(r-0.91)*(r-0.91));
+            var ripple=0.052*Math.sin(7*a)+0.026*Math.cos(13*a+q.vessel);
+            x*=1+ripple*r; y*=1+ripple*r;
+            h = 0.017+0.015*r*r+rim*(0.023+0.007*Math.sin(17*a))+0.004*r*Math.cos(23*a+4*r);
             y *= narrow;
             heat = q.heat;
           } else if (q.phase) {
@@ -487,6 +486,13 @@
               x = x*pinch*(1-0.2*release)+4*release;
               y = y*pinch*(1-0.27*release)+2*release;
               h = h*(1-0.6*release)+0.044*release+0.18*Math.sin(release*Math.PI);
+            } else if (underside>0) {
+              var edge=snarePoint(q,a-q.angle*Math.PI/180);
+              var neck=M.cinch(q), blend=smooth(underside);
+              var outer=1-tension*0.51;
+              x=lerp(x*outer,edge[0]*neck,blend);
+              y=lerp(y*outer,edge[1]*neck,blend);
+              h+=0.013*Math.sin(underside*Math.PI)*Math.sin(19*a+3*progress);
             } else { x *= pinch; y *= pinch; }
           }
           p = surface(x,y,h);
@@ -522,9 +528,12 @@
         var bend=0.12*u*(1-u);
         return [lerp(start[0],to[0],u)+bend,lerp(start[1],to[1],u)-bend,lerp(start[2],to[2],u)];
       }
-      wire(path,18,0.034,10);
-      rod(path(0.93),to,0.036,9);
-      rod(path(0.89),path(0.91),0.035,14);
+      wire(path,28,0.029,10);
+      rod(path(0.84),path(0.86),0.030,9);
+      rod(path(0.91),path(0.95),0.032,14);
+      rod(path(0.94),path(0.982),0.033,9);
+      rod(path(0.982),to,0.021,9);
+      rod(path(0.89),path(0.91),0.030,14);
     }
     function ring(x,y,rx,ry,h,zone) {
       wire(function (u) { return surface(x+rx*Math.cos(TAU*u),y+ry*Math.sin(TAU*u),h); },48,0.012,zone);
@@ -594,8 +603,8 @@
     function loop(u) {
       var pt = snarePoint(q, TAU*u);
       if (dividing) {
-        var cinch = 0.82-0.75*progress;
-        return surface(pt[0]*cinch,pt[1]*cinch,0.041+0.014*progress);
+        var cinch = M.cinch(q);
+        return surface(pt[0]*cinch,pt[1]*cinch,0.041+0.014*progress+gap);
       }
       var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
       return surface(pt[0],pt[1],q.phase ? gap+capHeight(pt[0],pt[1],true)+0.016 : 0.028+rw*0.68*Math.pow(inside,1.45));
@@ -881,8 +890,23 @@
     "  if(zone>13.5){gl_FragColor=vec4(0.08,0.13,0.15,1.0);return;}",
     "  if(zone>12.5){gl_FragColor=vec4(0.35,0.94,0.9,1.0);return;}",
     "  if(zone>11.5){float edge=smoothstep(0.78,1.02,vMat.x+0.13*(vn(vPos*25.0)-0.5)); float fibril=0.62*vn(vPos*46.0)+0.38*vn(vPos*vec3(75.0,8.0,12.0)); vec3 bed=mix(vec3(0.76,0.44,0.34),vec3(0.99,0.89,0.78),fibril); vec3 rim=mix(vec3(0.67,0.19,0.14),vec3(0.92,0.81,0.64),vMat.y); gl_FragColor=vec4(mix(bed,rim,edge),1.0);return;}",
-    "  if(zone>10.5){float sheen=abs(dot(normalize(vNrm),normalize(vPos))); float film=vn(vPos*24.0+vec3(0.0,0.0,uTime*1.7)); vec3 blood=mix(vec3(0.34,0.023,0.016),vec3(0.88,0.11,0.066),0.45*vMat.x+0.48*film); gl_FragColor=vec4(blood+0.74*pow(sheen,18.0)+0.24*smoothstep(0.72,0.89,film),1.0);return;}",
-    "  if(zone>8.5){ vec3 n=normalize(vNrm); float k=abs(dot(n,normalize(-vPos))); vec3 metal=zone>9.5 ? vec3(0.12,0.35,0.42) : vec3(0.48,0.51,0.54); float glint=pow(max(0.0,dot(n,normalize(vec3(0.5,0.75,-0.31)-normalize(vPos)))),32.0); gl_FragColor=vec4(metal*(0.26+0.92*k)+vec3(0.68*pow(k,18.0)+0.88*glint)+vec3(0.22,0.09,0.06)*(1.0-k),1.0); return; }",
+    "  if(zone>10.5){",
+    "    float sheen=abs(dot(normalize(vNrm),normalize(vPos)));",
+    "    float film=vn(vWall.xyz*9.0+vec3(0.0,0.0,uTime*0.38));",
+    "    float thin=smoothstep(0.48,1.04,vMat.x+0.14*(film-0.5));",
+    "    vec3 blood=mix(vec3(0.24,0.025,0.033),vec3(0.71,0.115,0.085),0.26*film+0.74*thin);",
+    "    float wet=0.43*pow(sheen,36.0)*smoothstep(0.41,0.79,film);",
+    "    gl_FragColor=vec4(blood+wet+vec3(0.12,0.045,0.02)*(1.0-sheen),1.0);return;}",
+
+    "  if(zone>8.5){",
+    "    vec3 n=normalize(vNrm), view=normalize(-vPos); float k=abs(dot(n,view));",
+    "    vec3 refl=reflect(-view,n); float strip=pow(max(0.0,1.0-abs(refl.x+0.32*refl.y)),8.0);",
+    "    float light=pow(max(0.0,dot(refl,normalize(vec3(-0.24,0.38,-1.0)))),14.0);",
+    "    vec3 steel=mix(vec3(0.32,0.18,0.13),vec3(0.65,0.72,0.78),smoothstep(-0.6,0.45,refl.y));",
+    "    vec3 sleeve=mix(vec3(0.19,0.27,0.32),vec3(0.86,0.91,0.90),k*k);",
+    "    vec3 body=zone>9.5?sleeve:steel*(0.6+0.46*k);",
+    "    gl_FragColor=vec4(body+0.32*strip+0.68*light+0.17*pow(k,24.0),1.0);return;}",
+
     "  float hs= obj ? vMat.w/3.0 : 1.0;",
     "  float wSq=max(0.0,1.0-abs(zone-0.0)), wGa=max(0.0,1.0-abs(zone-1.0)), wDu=max(0.0,1.0-abs(zone-2.0)), wCo=max(0.0,1.0-abs(zone-3.0));",
     "  float wLe=max(0.0,1.0-abs(zone-4.0)), wSh=max(0.0,1.0-abs(zone-5.0)), wCl=max(0.0,1.0-abs(zone-6.0)), wNo=max(0.0,1.0-abs(zone-7.0)), wBl=max(0.0,1.0-abs(zone-8.0));",
