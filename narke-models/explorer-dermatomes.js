@@ -80,14 +80,16 @@
     sources: [
       { label: "Butterworth JF, Mackey DC, Wasnick JD. Morgan and Mikhail's Clinical Anesthesiology, 7th edition, chapter 45 (dermatomal landmarks; Table 45-3, block levels for operations; sympathetic and motor levels)" },
       { label: "Miller's Anesthesia, 9th edition, chapters on spinal, epidural and caudal anaesthesia and on obstetric anaesthesia (T4 for caesarean delivery)" },
-      { label: "Ajay Yadav. Short Textbook of Anaesthesia, chapter on spinal anaesthesia (Indian standard)" }
+      { label: "Ajay Yadav. Short Textbook of Anaesthesia, chapter on spinal anaesthesia (Indian standard)" },
+      { label: "Keegan JJ, Garrett FD. The segmental distribution of the cutaneous nerves in the limbs of man. Anat Rec 1948;102:409-437 (limb dermatome map)" },
+      { label: "Lee MWL, McPhee RW, Stringer MD. An evidence-based approach to human dermatomes. Clin Anat 2008;21:363-373" }
     ],
     review: "ai_drafted",
     notes: {
       level: { en: "The level is the highest dermatome with lost sensation. Test cold or pinprick on both sides.", hi: "Level वह सबसे ऊँचा dermatome है जहाँ संवेदना नहीं है। दोनों तरफ़ ठंडक या pinprick से जाँचें।" },
       spread: { en: "Sympathetic block usually sits about 2 segments above the sensory level, motor block about 2 below.", hi: "Sympathetic block आमतौर पर sensory level से लगभग 2 segment ऊपर, motor block लगभग 2 नीचे होता है।" },
       visceral: { en: "Pulling on the peritoneum can be felt above the skin level. This is one reason caesarean delivery needs T4.", hi: "Peritoneum खींचना त्वचा के level से ऊपर महसूस हो सकता है। यही एक कारण है कि caesarean delivery में T4 चाहिए।" },
-      drawing: { en: "The body map is a simple original diagram. Real dermatomes overlap and vary between people.", hi: "शरीर का नक्शा एक सरल मूल चित्र है। असली dermatomes एक-दूसरे पर चढ़ते हैं और लोगों में अलग होते हैं।" }
+      drawing: { en: "The body is the MakeHuman base model (CC0), shaded and coloured after Keegan and Garrett. Real dermatomes overlap and vary between people. The face is supplied by the trigeminal nerve, so it is not coloured.", hi: "शरीर MakeHuman base model (CC0) है, जिसे Keegan और Garrett के आधार पर रंगा गया है। असली dermatomes एक-दूसरे पर चढ़ते हैं और लोगों में अलग होते हैं। चेहरा trigeminal nerve से आता है, इसलिए रंगीन नहीं है।" }
     },
     levels: LEVELS, landmarks: LANDMARKS, operations: OPERATIONS,
     constants: { sympatheticAbove: SYMP_ABOVE, motorBelow: MOTOR_BELOW },
