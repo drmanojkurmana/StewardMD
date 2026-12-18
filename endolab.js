@@ -160,7 +160,9 @@
     }
     if (gcv) gcv.style.visibility = "";
     if (st.gl) {
-      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk(), src: gcv });
+        if (s.water && st.gl.postOk()) nbiFilter(cv, false);   // the water shows the 3D picture, which has its NBI colours already
+        return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
@@ -256,10 +258,11 @@
     var s = M.newState(id, seed);
     if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(true);
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
     if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "", c.route);
-    var html = top("Leave the case", c.title.replace(/^Diagnostic OGD: the photo set$/, "Diagnostic OGD"), (ogd ? "" : routeLabel(c) + " · ") + (st.run.coached ? "Coached" : "Exam") + " · EndoSim",
+    var html = top("Leave the case", c.title.split(":")[0], st.run.coached ? "Coached" : "Exam",
       '<button class="edl-finish" data-act="finish">Finish</button>') +
       '<div class="edl-run">' +
       '<div class="edl-status">' +
@@ -330,6 +333,9 @@
     var r = st.run; if (!r || st.view !== "run") return;
     var t = now(), dt = Math.min(0.1, Math.max(0, (t - r.last) / 1000)); r.last = t;
     keyInput(r);
+    // The scope is eased in, not switched on: a push or pull starts slowly and reaches full speed in about 0.6 s.
+    var pw = r.input.push; r.pv = pw ? Math.min(1, Math.max(0.3, r.pvS === pw ? r.pv : 0) + dt * 1.2) : 0; r.pvS = pw;
+    r.input.push = pw * r.pv;
     if (!st.sheet) M.step(r.s, r.input, dt);
     paintView(r.s, t, { marks: r.s.marks.map(function (m) { return m.id; }) });
     hud(r, t);
@@ -649,8 +655,8 @@
     if (act === "finish") return finish();
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
-    // Real view on: real endoscopy frames where the lab has them; off: the 3D view everywhere (kept across sessions).
-    if (act === "realview") { try { G.localStorage.setItem("smd_endolab_video", G.ENDOLAB_VIDEO.on() ? "0" : "1"); } catch (e) {} return; }
+    // Real view on: real endoscopy frames where the lab has them; off: the 3D view, until the next case starts.
+    if (act === "realview") { G.ENDOLAB_VIDEO.show(!G.ENDOLAB_VIDEO.on()); return; }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
     if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; return; }
     if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }

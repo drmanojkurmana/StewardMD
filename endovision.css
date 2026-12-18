@@ -27,10 +27,14 @@
 .ev-classic :is(.edl-title,.erp-title) { display: flex; flex-direction: column-reverse; gap: 3px; }
 .ev-classic :is(.edl-title,.erp-title) p, .ev-classic .edl-over, .ev-classic .erp-over, .ev-classic .edl-summary { margin: 0; font: 700 10px/1.4 var(--body); letter-spacing: .105em; text-transform: uppercase; color: var(--brand); }
 .ev-classic :is(.edl-back,.erp-back,.edl-x,.erp-icbtn) { background: var(--paper); border: 1px solid var(--line); border-radius: 50%; width: 44px; height: 44px; color: var(--ink); }
-.ev-classic.edl-overlay .edl-finish { background: transparent; border: 1px solid var(--line); color: var(--brand); border-radius: 28px; padding: 8px 14px; font-size: 14px; }
+.ev-classic.edl-overlay .edl-finish { background: transparent; border: 1px solid var(--line); color: var(--brand); border-radius: 28px; padding: 8px 14px; flex: 0 0 auto; font-size: 14px; }
 .ev-classic.edl-overlay .edl-draft { color: var(--mut); font-size: 10px; }
 
 /* Simulator */
+/* One slim row during a case: the picture needs the height. The full case text is in the Case brief. */
+.ev-classic[data-view=run] .edl-top { padding-block: 4px; }
+.ev-classic[data-view=run] .edl-title { gap: 0; min-width: 0; }
+.ev-classic[data-view=run] .edl-title h1 { font-size: 18px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-classic .edl-run { padding: 0 15px 6px; gap: 10px; }
 .ev-classic .edl-run .edl-monitor { flex: 1 0 154px; border-radius: var(--radius); position: relative; }
 .ev-classic .edl-run .edl-status { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 24px; }
@@ -158,6 +162,8 @@
 .ev-classic.edl-overlay .edl-brief, .ev-classic.edl-overlay .edl-finish { font-size: var(--text); font-weight: 600; }
 .ev-classic .edl-status .edl-hud, .ev-classic #edlCount { font-size: var(--label); font-variant-numeric: tabular-nums; }
 .ev-classic .edl-monitor .edl-stage, .ev-classic .edl-stage-still { border-radius: 50%; box-shadow: 0 0 0 3px var(--bg),0 0 0 4px #acbfd5; }
+/* The picture stops 3% short of its canvas: grow it so the round window has no black slivers. Taps read the grown box. */
+.ev-classic .edl-stage canvas { transform: scale(1.035); }
 .ev-classic .edl-deck, .ev-classic.edl-overlay .edl-btn.on:not(.edl-photo) { box-shadow: none; }
 .ev-classic .edl-total { background: #18355c; color: white; }
 .ev-classic .edl-total .edl-summary { color: #dceaff; }

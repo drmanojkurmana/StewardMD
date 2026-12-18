@@ -6,9 +6,9 @@
    Kill switch (same rule as the home tile in home.js): localStorage smd_endolab = "0" or ?endolab=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "edl56";
+  var V = "edl61-and2";
   var CSS = ["endolab.css", "endovision.css"];
-  var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab-video.js", "endolab.js"];
+  var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab-live.js", "endolab-water.js", "endolab-video.js", "endolab.js"];
   var loading = null, done = {};
 
   function enabled() {

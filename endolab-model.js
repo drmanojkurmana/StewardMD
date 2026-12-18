@@ -717,8 +717,10 @@
     if (st.contact > 0.5) return "Red-out: the tip is against the wall. Pull back a little and find the lumen.";
     if (m > 0.3) {
       var dir = (o.y < -0.15 ? "up" : (o.y > 0.15 ? "down" : "")) + ((o.x < -0.15 || o.x > 0.15) && (o.y < -0.15 || o.y > 0.15) ? " and " : "") + (o.x < -0.15 ? "left" : (o.x > 0.15 ? "right" : ""));
+      if (seg.id === "pharynx") return "Go for the oesophageal opening, not the glottis. Steer " + dir + ".";
       return "The lumen is " + dir + ". Steer " + dir + " before you push.";
     }
+    if (seg.id === "pharynx") return "The oesophageal opening is ahead, behind the larynx. Push gently as the patient swallows.";
     if (seg.sphincter) return "Centred on the " + seg.name.toLowerCase() + ". Push gently to pass.";
     if (seg.helps && seg.helps.position && st.position !== seg.helps.position) return "At the " + seg.name.toLowerCase() + ", turning the patient " + (seg.helps.position === "right" ? "onto the right side" : "onto the left side") + " can help.";
     if (seg.retro && caseOf(st).goal.landmarks.indexOf("cardia") >= 0 && !hasCapture(st, "cardia")) return "In the stomach: retroflex to see the cardia, take a photo, then straighten.";

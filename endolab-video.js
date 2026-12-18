@@ -3,7 +3,7 @@
    centres in assets/endolab/rc.json). Insertion depth picks the frame through each segment's frame range; the frame is
    moved so its own lumen sits where the model's lumen is, turned with the twist and grown as the scope goes in, and
    cross-faded into the next. Landmarks, polyps, taps and scoring stay with the model and the 2D renderer.
-   Flag: localStorage smd_endolab_video = "0" turns it off (the 3D or 2D drawn wall comes back). */
+   Kill switch: localStorage smd_endolab_video = "off". The Real view button hides it for the current case only (show()). */
 (function (G) {
   "use strict";
   var M = G.ENDOLAB_MODEL;
@@ -13,9 +13,10 @@
     colon: { json: "rc.json", pre: "rc-", rev: true, alias: {} },
     ogd: { json: "og.json", pre: "og-", rev: false, alias: { goj: "zline", body: "stomach" } }
   };
-  var D = {}, loading = {}, cache = {}, ver = "", data = null, cur = "";
+  var D = {}, loading = {}, cache = {}, ver = "", data = null, cur = "", last = null;
 
-  function on() { try { return G.localStorage.getItem("smd_endolab_video") !== "0"; } catch (e) { return true; } }
+  var hidden = false;
+  function on() { if (hidden) return false; try { return G.localStorage.getItem("smd_endolab_video") !== "off"; } catch (e) { return true; } }
 
   // Fractional frame index for insertion depth s; segment ranges are index ranges. rev (default true): frames[0] is
   // the deepest point (colon); false: frames[0] is the shallowest (OGD).
@@ -59,20 +60,43 @@
     loading[route] = true; ver = v || "";
     G.fetch("/assets/endolab/" + c.json + "?v=" + ver).then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.frames && d.frames.length > 1) D[route] = d; }, function () {})
-      .then(function () { loading[route] = false; });
+      .then(function () { loading[route] = false; if (D[route]) loadFlow(D[route], c.pre, v); });
+  }
+  // How the wall moves between frames, and the frames to pass over because the endoscopist was going backwards. Only used
+  // with the living wall (endolab-live.js); without it every clear frame is shown as before.
+  function loadFlow(d, pre, v) {
+    if (!G.ENDOLAB_LIVE || !G.ENDOLAB_LIVE.ready()) return;
+    G.fetch("/assets/endolab/" + pre + "flow.json?v=" + (v || "")).then(function (r) { return r.json(); })
+      .then(function (w) { useFlow(d, w); }, function () {});
+  }
+  function useFlow(d, w) {
+    if (!w || !w.f || w.f.length !== d.frames.length) return;
+    d.flow = w;
+    for (var i = 0; i < w.skip.length; i++) d.frames[w.skip[i]].skip = true;
   }
   // Point data, the image cache and the prefix at the route being drawn.
-  function pick(route) { if (cur !== route) { cache = {}; cur = route; } data = D[route] || null; return data; }
+  function pick(route) { if (cur !== route) { cache = {}; cur = route; last = null; } data = D[route] || null; return data; }
   function img(i) {
     if (!data || i < 0 || i >= data.frames.length) return null;
     var im = cache[i];
     if (!im) { im = cache[i] = new G.Image(); im.decoding = "async"; im.src = "/assets/endolab/" + CFG[cur].pre + ("00" + i).slice(-3) + ".jpg?v=" + ver; }
     return im.complete && im.naturalWidth ? im : null;
   }
-  // Keep about 20 frames around the scope decoded; drop the rest so memory stays small on old phones.
-  function keep(i) {
-    for (var k = i - 6; k <= i + 12; k++) img(k);
-    for (var key in cache) if (cache.hasOwnProperty(key) && Math.abs(key - i) > 24) delete cache[key];
+  // The shown frames on either side of fractional index u: clear ones (no stool, jet, blur or red-out), none passed over.
+  function stepAt(d, u) {
+    var n = d.frames.length, i = Math.floor(u), j = Math.min(i + 1, n - 1);
+    while (i > 0 && (d.frames[i].clear === false || d.frames[i].skip)) i--;
+    while (j < n - 1 && (d.frames[j].clear === false || d.frames[j].skip)) j++;
+    return { i: i, j: j, f: j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0 };
+  }
+  // Keep the frames from 3 cm behind the scope to 6 cm ahead decoded, by depth: the next clip may sit anywhere in the
+  // list. The rest are dropped, so memory stays small on old phones. In retroflexion the neighbours in the list are kept.
+  function keep(i, st) {
+    var want = {}, k;
+    if (st) for (k = -3; k <= 6; k += 0.5) { var q = stepAt(data, idxAt(data, M.ROUTES[cur].segments, st.s + k, CFG[cur].rev, CFG[cur].alias)); want[q.i] = want[q.j] = 1; }
+    else for (k = i - 6; k <= i + 12; k++) want[k] = 1;
+    for (k in want) if (want.hasOwnProperty(k)) img(+k);
+    for (k in cache) if (cache.hasOwnProperty(k) && !want[k] && Math.abs(k - i) > 12) delete cache[k];
   }
 
   /* Real lesion clips (assets/endolab/lx.json, lx-<key>-NN.jpg): a short far-to-near run of frames of one real lesion,
@@ -257,25 +281,77 @@
     return c.rev || covers(d, M.ROUTES[st.routeId].segments, st.s, c.rev, c.alias);
   }
 
-  // Retroflexion frames (one real retroflexed photo of the cardia, far to near), or null when none are loaded.
+  // Retroflexion frames: the cardia while a real endoscopist turns round the shaft, in order of the turn. Null when none.
   function retroRange(st) {
     var d = D[st.routeId], r = st.routeId === "ogd" && d && d.segments ? d.segments.retro : null;
     return r && r.length === 2 && r[1] > r[0] ? r : null;
   }
-  // In retroflexion pulling back (lower s) brings the cardia closer: the run goes far to near from 60 cm to 42 cm,
-  // turned with the twist.
+  // The twist picks the frame, so the wall turns round the shaft as in the clip; pulling back (lower s) brings it closer.
+  // shortcut: the clip holds one sweep, so past 90 degrees either way it plays back; a full-turn clip would lift that.
+  function retroIdx(r, tq) { return r[0] + (r[1] - r[0]) * (0.5 + Math.asin(Math.sin(tq)) / Math.PI); }
+  var NOLIFE = { bx: 0, by: 0, pul: 0, pa: 0, ring: 2, ringA: 0 };
+  /* The living wall: one moving picture between frames sp.i and sp.j. The scope glides to a stop: the depth shown
+     trails the model's by about 0.15 s. */
+  // The nearest colon polyp in view, for the living wall to raise out of itself. st.wallId: the one drawn there.
+  var PARIS = { Is: 1, Ip: 2, Isp: 3, IIa: 4, IIb: 5, IIc: 6 };
+  function wallLesion(st) {
+    var best = null;
+    (st.findings || []).forEach(function (f) {
+      var z = f.at - st.s;
+      if (f.kind !== "polyp" || !PARIS[f.cls] || z < 0.3 || z > 9 || (best && best.at < f.at)) return;
+      if (f.hidden && !st.force && !M.findingVisible(st, f)) return;
+      best = f;
+    });
+    var p = best && M.project(st, best.at, best.clock, 0.96); if (!p || !p.onScreen) return null;
+    var c = M.ringCentre(st, p.z), hid = M.obscured(st, best.at);
+    return { id: best.id, x: p.x, y: p.y, r: M.findingRadius(st, best, p), ox: p.x - c.x, oy: p.y - c.y, kind: PARIS[best.cls], seed: best.at % 7,
+      lit: Math.max(0.3, Math.min(1, 1.15 / (1 + Math.pow(p.z / 4.5, 2)))) * (1 - 0.6 * hid) };
+  }
+  function drawLive(ctx, st, cx, cy, R) {
+    st.wallId = null;
+    var LV = G.ENDOLAB_LIVE; if (!LV || !LV.ready()) return false;
+    var t = clock() / 1000, dt = Math.max(0, Math.min(0.1, t - (st.vidT || t))), prev = st.vidS;
+    if (prev == null || Math.abs(prev - st.s) > 4) prev = st.s;
+    var v = Object.create(st); v.s = prev + (st.s - prev) * (1 - Math.exp(-dt / 0.15));
+    var rt = M.ROUTES[st.routeId], rc = CFG[st.routeId];
+    if (!covers(data, rt.segments, v.s, rc.rev, rc.alias)) v.s = st.s;
+    st.vidS = v.s; st.vidT = t;
+    var sp = frameStep(data, v, cx, cy, R), A = data.frames[sp.i], B = data.frames[sp.j], fl = data.flow;
+    keep(sp.i, v);
+    var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
+    if (!a && !b) return false;
+    last = { im: a || b, fr: a ? A : B };
+    if (!a) { a = b; A = B; b = null; }
+    var mid = function (fr) { return fr.lumen && fr.cx != null ? [fr.cx, fr.cy] : [0.5, 0.5]; }, q = LV.still(), seg = M.segAt(rt, v.s);
+    var lf = q ? NOLIFE : LV.life(st.routeId, seg.id, v.s, t);
+    if (!A.lumen && !B.lumen) lf.ringA = 0;   // no lumen in view: a squeeze would draw a circle on a bare wall
+    var fw = b && fl ? fl.f[sp.i] : null, f = sp.f;
+    // At a cut the picture being left behind is the one that grows; in the colon that is the later frame in the list.
+    if (b && !fw && rc.rev) { var sw = a; a = b; b = sw; sw = A; A = B; B = sw; f = 1 - f; }
+    var le = wallLesion(st);
+    var ok = LV.draw(ctx, { lesion: le, a: a, b: b, flow: fw, n: fl ? fl.n : 0, f: f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
+      S: A.up ? sp.Sd / R : 2.35, tq: M.twist(st), zoom: 0.16, life: lf, air: st.air, t: q ? 0 : t }, cx, cy, R);
+    if (ok && le) st.wallId = le.id;
+    return ok;
+  }
   function drawRetroReal(ctx, st, cx, cy, R) {
     var r = retroRange(st); if (!r) return false;
     pick(st.routeId);
-    var t = Math.max(0, Math.min(1, (st.s - 42) / 18)), u = r[0] + (r[1] - r[0]) * (1 - t);
-    var i = Math.floor(u), j = Math.min(i + 1, r[1]), f = u - i;
+    var u = retroIdx(r, M.twist(st)), i = Math.floor(u), j = Math.min(i + 1, r[1]), f = Math.max(0, Math.min(1, (u - i - 0.35) / 0.3));   // a short dissolve mid-step, so a resting view is one sharp frame
     keep(i);
     var a = img(i), b = j > i ? img(j) : null;
     if (!a && !b) return false;
-    var tq = M.twist(st), S = R * 2.2;
+    var S = R * (2.6 - 0.45 * Math.max(0, Math.min(1, (st.s - 42) / 18)));
+    var LV = G.ENDOLAB_LIVE, fl = data.flow;
+    if (LV && LV.ready() && a) {
+      // In retroflexion there is no lumen to steer to: the tip and the hand move the whole picture a little.
+      var h = st.hand || { x: 0, y: 0 };
+      if (LV.draw(ctx, { a: a, b: b, flow: fl && b ? fl.f[i] : null, n: fl ? fl.n : 0, f: u - i, cA: [0.5, 0.5], cB: [0.5, 0.5], L: [-0.25 * st.tipX - h.x, -0.25 * st.tipY - h.y], S: S / R, tq: 0,
+        zoom: 0, life: LV.still() ? NOLIFE : LV.life(st.routeId, "body", st.s, clock() / 1000), air: st.air, t: LV.still() ? 0 : clock() / 1000, lumen: false }, cx, cy, R)) return true;
+    }
     ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    if (a) drawFrame(ctx, a, null, cx, cy, tq, S, cx, cy, R);
-    if (b && f > 0) { ctx.globalAlpha = a ? f : 1; drawFrame(ctx, b, null, cx, cy, tq, S, cx, cy, R); ctx.globalAlpha = 1; }
+    if (a) drawFrame(ctx, a, null, cx, cy, 0, S, cx, cy, R);
+    if (b && f > 0) { ctx.globalAlpha = a ? f : 1; drawFrame(ctx, b, null, cx, cy, 0, S, cx, cy, R); ctx.globalAlpha = 1; }
     return true;
   }
 
@@ -288,29 +364,30 @@
     if (d > lim && d > 0) { var k = Math.max(0, lim) / d; px -= dx * (1 - k); py -= dy * (1 - k); }
     return { x: px, y: py, fx: fx, fy: fy, c: c, s: s };
   }
-  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R) {
+  function drawFrame(ctx, im, fr, px, py, tq, S, cx, cy, R, at) {
     var q = clampPos(fr, px, py, tq, S, cx, cy, R);
+    if (at) { q.x = at.x; q.y = at.y; }
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(tq); ctx.drawImage(im, -q.fx * S, -q.fy * S, S, S); ctx.restore();
   }
 
   // Frame index, cross-fade state, lumen screen position and target rotation for state st.
   function frameStep(d, st, cx, cy, R) {
-    var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias), n = d.frames.length;
-    // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
-    var i = Math.floor(u), j = Math.min(i + 1, n - 1);
-    while (i > 0 && d.frames[i].clear === false) i--;
-    while (j < n - 1 && d.frames[j].clear === false) j++;
-    var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
-    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
+    var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias);
+    var q = stepAt(d, u), i = q.i, j = q.j, f = q.f;
+    var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, fr = d.frames[i];
+    // Throat frames ("up") are drawn larger from the start of a case (frame 8) on, so the tip has room to bring the
+    // opening to the middle; further out the whole larynx shows.
+    var S0 = R * (fr && fr.up ? 2.45 + 0.45 * Math.max(0, Math.min(1, (fr.t + f - 8) / 5)) : 2.2);
     // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
-    // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
-    var fr = d.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
-    if (fr && fr.lumen && fr.cx != null) {
+    // way to steer. The throat only turns with the twist, so the larynx stays the right way up. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
+    var tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
+    if (fr && fr.lumen && fr.cx != null && !fr.up) {
       var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
       if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
     }
     var p = rc.rev ? 1 - f : f, di = rc.rev ? i : j, si = rc.rev ? j : i;
-    return { i: i, j: j, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * (0.98 + 0.12 * p), Ss: S0 * (1.1 + 0.12 * p) };
+    if (fr && fr.up) return { i: i, j: j, f: f, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * 1.04, Ss: S0 * 1.04 };   // these frames carry their own zoom
+    return { i: i, j: j, f: f, p: p, rev: rc.rev, px: px, py: py, tq: tq, di: di, si: si, fd: d.frames[di], fs: d.frames[si], Sd: S0 * (0.98 + 0.12 * p), Ss: S0 * (1.1 + 0.12 * p) };
   }
 
   // Screen positions [{id, x, y}] of any annotated landmarks ("ao", "icv") on the frame now shown.
@@ -341,10 +418,16 @@
       if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
       if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
       pick(st.routeId);
+      if (drawLive(ctx, st, cx, cy, R)) return true;
       var sp = frameStep(data, st, cx, cy, R);
-      keep(sp.i);
+      keep(sp.i, st);
       var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
-      if (!a && !b) return false;
+      if (!a && !b) {   // not loaded yet: hold the last picture, never flash the drawn wall
+        if (!last) return false;
+        ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        drawFrame(ctx, last.im, last.fr, sp.px, sp.py, sp.tq, sp.Sd, cx, cy, R); return true;
+      }
+      last = { im: a || b, fr: data.frames[a ? sp.i : sp.j] };
       var deep = sp.rev ? a : b, shal = sp.rev ? b : a;
       // Ease towards the new angle (shortest way round) so a frame change never spins the picture.
       var prev = st.vidRot == null ? sp.tq : st.vidRot, dq = Math.atan2(Math.sin(sp.tq - prev), Math.cos(sp.tq - prev));
@@ -353,14 +436,20 @@
       // p runs 0 to 1 as the scope goes in from the shallower frame to the deeper one; the deeper frame grows to full
       // size as it is reached, the shallower one keeps growing as it is left behind and dissolves away.
       var w = Math.max(0, Math.min(1, (sp.p - 0.35) / 0.3)); w = w * w * (3 - 2 * w);   // a short dissolve mid-step
-      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R);
-      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R); ctx.globalAlpha = 1; }
+      // Throat: both frames of a dissolve put the opening on the same point, or it would show double.
+      var at = null;
+      if (sp.fd && sp.fd.up && sp.fs && sp.fs.up) {
+        var qs = clampPos(sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R), qd = clampPos(sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R);
+        at = { x: qs.x + (qd.x - qs.x) * w, y: qs.y + (qd.y - qs.y) * w };
+      }
+      if (shal) drawFrame(ctx, shal, sp.fs, sp.px, sp.py, tq, sp.Ss, cx, cy, R, at);
+      if (deep) { ctx.globalAlpha = shal ? w : 1; drawFrame(ctx, deep, sp.fd, sp.px, sp.py, tq, sp.Sd, cx, cy, R, at); ctx.globalAlpha = 1; }
       return true;
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, lesionFor: lesionFor, lesionPoint: lesionPoint,
-    use: function (d, route) { if (route === "lx") LX = d; else D[route || "colon"] = d; } };
+  var API = { on: on, show: function (v) { hidden = !v; }, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
+    use: function (d, route) { if (route === "lx") LX = d; else if (/-flow$/.test(route || "")) useFlow(D[route.slice(0, -5)], d); else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

@@ -115,22 +115,47 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   opens a sheet of genuine HyperKvasir photos (CC BY 4.0) of what the view shows: a visible finding first (LA grade, polyp),
   then retroflexion (cardia, rectum), then position (Z-line, pylorus, caecum). 52 photos `assets/endolab/ph-<key>-<n>.jpg`
   (520 px, about 57 KB each), listed in `SOURCES.json` "photos" and `CREDITS.md`; the debrief adds the reference when used.
-- **Real-video colon (`edl16`, flag `smd_endolab_video`, default ON; `"0"` gives the drawn wall back):** `endolab-video.js`
+- **Real-video colon (`edl16`, flag `smd_endolab_video`, default ON; `"off"` gives the drawn wall back):** `endolab-video.js`
   draws the colonoscopy from 320 frames of one real withdrawal (REAL-Colon 001-011, CC BY 4.0; `assets/endolab/rc-NNN.jpg`,
   `rc.json` with lumen centre, segment ranges and a `clear` mark per frame; made by `scripts/endolab-realcolon.py` plus a
   stool/jet/blur filter). Depth picks the frame through each segment's range, only clear frames are used, the frame is
   turned so its own lumen lies where the model's lumen is (so the coach and the picture agree), grows as you push and
   dissolves briefly into the next. It replaces only `drawTunnel` in `ENDOLAB_RENDER.draw` (`opts.base`); landmarks,
   polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
+- **Living colon wall (`edl60`):** the colon frames are now picked by `scripts/endolab-colon-path.py` (`measure`, then `ship`;
+  it replaces the `ship` step of `endolab-realcolon.py`, do not run that one again). It reads every fifth source frame, drops
+  jets, stool, red-out and blur, and keeps runs where the scope really travels: 263 frames, 217 moving steps
+  (`rc-flow.json`), 46 cuts. Source frames 20905-21085 are kept out: they show a possible real polyp the case does not list.
+  Polyps are raised out of the wall in the `endolab-live.js` shader (`lesion()`, one at a time, the nearest);
+  `st.wallId` names it so `drawFindings` does not draw it again. Without WebGL the drawn polyps come back.
+- **Real view is on for every new case (`edl60`):** the button hides it for the current case only and saves nothing. The
+  kill switch is now `smd_endolab_video` = `"off"`; a `"0"` saved by the older button is ignored on purpose.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
   (og-273..296, segments `pharynx` 0-16 cm and `uos` 16-19 cm) are zoom crops of ONE AI Gemini hypopharynx image
   (`scripts/endolab-pharynx-frames.py`, CC BY-SA 3.0 via its Wikimedia reference; no free real pharynx footage
-  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Antrum, pylorus and bulb (og-297..318)
-  and retroflexion (og-319..330, segment `retro`, near as the scope pulls back) are zoom crops of two real HyperKvasir
-  stills (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl53); the bulb is the run into the pyloric opening
-  (the D2 frames have circular folds, wrong for a bulb). Every OGD segment now has real frames.
+  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. edl56: the shut slit below the larynx
+  is warped open frame by frame with og-000 showing through, so the trainee sees the oesophageal opening and passes into
+  the real oesophagus; frames flagged `up` move with the tip but never turn to match the lumen. Antrum, pylorus, bulb
+  (og-297..332) and retroflexion (og-333..372, segment `retro`) are cut from HyperKvasir labelled VIDEOS
+  (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl55; only og-301..311 are a zoom of one pylorus still). In
+  retroflexion the twist picks the frame (`retroIdx`), so the wall turns round the shaft. The bulb clip (`89893d3f`,
+  14.0-20.4 s) is only labelled "pylorus"; the owner confirmed on 2026-12-18 that it shows the bulb, and that the
+  throat opening is right. The videos are on the SSD at
+  `stewardmd/hyperkvasir-videos/labeled-videos`. Every OGD segment now has real frames; only the throat is AI-made.
+  Simulator testing: the app runs its downloaded OTA, not the installed files; turn `native-ota.js` off in the test copy
+  and raise CFBundleVersion, or you are looking at the published version.
+  Living wall (edl57, `endolab-live.js`, WebGL, flag `smd_endolab_live` = "0" off): the OGD frames are drawn as a wall
+  that moves instead of photos that cross-fade. `scripts/endolab-flow.py` measures the motion between neighbours and
+  drops frames where the endoscopist went backwards (`og-flow.json`; **run it again after any change to the frames**).
+  Steering swings the lumen, air opens and suction shuts it, the wall breathes, pulses and squeezes. Frames are preloaded
+  by depth, not list order (clips are not in list order), and the last picture is held while one loads: otherwise the
+  drawn 3D wall flashed for a moment at 18 cm. The colon and the lesion clips still use the older 2D path.
+  Water jet (edl58, `endolab-water.js`, WebGL, flag `smd_endolab_water` = "0" off): one layer for both the 3D and the
+  real view. It bends the picture behind it and draws the jet, splash, spray, run-off to 6 o'clock, pool and lens drops;
+  `flow()` holds the timings, suction drains it faster. It replaces the lens drop and most of the wet blur of the older
+  camera pass. Without WebGL a plain tapering jet is drawn.
   A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
   with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real

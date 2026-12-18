@@ -3,7 +3,7 @@
 //   node --test test/endolab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
@@ -469,6 +469,86 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
 });
 
+test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {
+  const og = JSON.parse(readFileSync(new URL('../assets/endolab/og.json', import.meta.url), 'utf8'));
+  const fr = og.frames.slice(og.segments.pharynx[0], og.segments.uos[1] + 1);
+  assert.ok(fr.every(f => f.up && f.lumen && f.cy >= 0.5), 'opening marked, at or below the middle, larynx never turned');
+  assert.ok(fr[0].cy > 0.65 && Math.abs(fr[fr.length - 1].cy - 0.5) < 0.02, 'below the larynx at first, centred at the end');
+  const st = M.newState('ogd-photo', 1); st.hand = null; st.s = 10;
+  M.setTip(st, 0, 0); assert.match(M.coach(st), /oesophageal opening, not the glottis\. Steer down/);
+  const o = M.lumenOffset(st, 1.5); M.setTip(st, st.tipX + o.x, st.tipY + o.y);
+  assert.match(M.coach(st), /opening is ahead/);
+});
+
+test('Real view is on for every case; the button hides it for that case only', () => {
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');
+  V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
+  assert.ok(/ENDOLAB_VIDEO\.show\(true\);\s+st\.run = /.test(read('endolab.js')), 'a new case turns it on');
+});
+
+test('colon frames: every segment travels, with measured motion and frames on disk', () => {
+  const d = JSON.parse(read('assets/endolab/rc.json')), fl = JSON.parse(read('assets/endolab/rc-flow.json')), n = d.frames.length;
+  assert.equal(fl.f.length, n); assert.ok(existsSync(new URL('../assets/endolab/rc-' + String(n - 1).padStart(3, '0') + '.jpg', import.meta.url)) && !existsSync(new URL('../assets/endolab/rc-' + String(n).padStart(3, '0') + '.jpg', import.meta.url)));
+  for (const s of M.ROUTES.colon.segments) assert.ok(d.segments[s.id] && d.segments[s.id][1] > d.segments[s.id][0], s.id);
+  for (let i = 1; i < n; i++) assert.ok(d.frames[i].f > d.frames[i - 1].f, 'withdrawal order');
+  assert.ok(fl.f.filter(Boolean).length > n * 0.7, 'most steps move instead of dissolving');
+  for (const f of d.frames) assert.ok(f.f < 20905 || f.f > 21085, 'the possible real polyp stays out');
+});
+
+test('colon polyps are raised out of the living wall, with the drawn ones as fallback', () => {
+  const live = read('endolab-live.js'), vid = read('endolab-video.js');
+  for (const [k, n] of Object.entries({ Is: 1, Ip: 2, Isp: 3, IIa: 4, IIb: 5, IIc: 6 })) assert.ok(new RegExp(k + ': ' + n + '[ ,}]').test(vid), k);
+  assert.ok(/if\(P\.z>0\.\)k=lesion\(k\)/.test(live));
+  const st = M.newState('colon-polyps', 3), f = st.findings[0]; Object.assign(f, { cls: 'Is', hidden: false, clock: 3 }); st.findings.length = 1; st.s = f.at - 2;
+  const ops = (id) => { const c = fakeCtx(); let n = 0; const ctx = new Proxy(c.ctx, { get: (o, k) => { if (k === 'fill' || k === 'drawImage') n++; return o[k]; }, set: (o, k, v) => { o[k] = v; return true; } });
+    R.draw(ctx, st, { now: 1, base: () => { st.wallId = id; return true; } }); return n; };
+  assert.ok(ops(f.id) < ops(null), 'the drawn polyp is skipped only when the wall raised it');
+  assert.ok(/real && st\.wallId === f\.id\) continue/.test(read('endolab-render.js')), 'never drawn twice');
+});
+
+test('the case header is one short line', () => {
+  assert.ok(/c\.title\.split\(":"\)\[0\], st\.run\.coached/.test(read('endolab.js')));
+  for (const c of M.CASES) assert.ok(c.title.split(':')[0].length <= 22, c.title);
+  assert.ok(/\[data-view=run\] \.edl-title h1 \{[^}]*white-space: nowrap/.test(read('endovision.css')));
+});
+
+test('water: the jet crosses the view, lands, runs down and pools, then clears; suction drains it faster', () => {
+  const w0 = {}; vm.runInNewContext(read('endolab-water.js'), { window: w0, Math, Float32Array, Object });
+  const W = w0.ENDOLAB_WATER, run = (w, held, suction, sec) => { for (let t = 0; t < sec; t += 0.02) W.flow(w, held, suction, 0.02); return w; };
+  const w = run(W.fresh(), true, false, 0.06); assert.ok(w.lead > 0.2 && w.lead < 1 && w.hit === 0 && w.film === 0, 'nothing splashes before the jet lands');
+  run(w, true, false, 2.5); assert.ok(w.lead === 1 && w.hit === 1 && w.film === 1 && w.pool > 0.3 && w.bead === 1);
+  const a = Object.assign({}, w), b = Object.assign({}, w); run(a, false, false, 0.5); assert.ok(a.lead === 0 && a.hit === 0 && a.film > 0.7, 'the jet stops, the wall stays wet');
+  run(a, false, false, 1); run(b, false, true, 1.5); assert.ok(b.film === 0 && b.pool < a.pool, 'suction drains it faster');
+  run(a, false, false, 10); for (const k of ['lead', 'hit', 'film', 'pool', 'bead']) assert.equal(a[k], 0, k + ' clears');
+  assert.ok(/smd_endolab_water"\) !== "0"/.test(read('endolab-water.js')), 'kill switch');
+});
+
+test('living wall: forward path, motion fields, air, steering and quiet motion settings', () => {
+  const w = {}; vm.runInNewContext(read('endolab-live.js'), { window: w, Math, JSON, Float32Array, Uint8Array, Object });
+  const L = w.ENDOLAB_LIVE, og = JSON.parse(read('assets/endolab/og.json')), fl = JSON.parse(read('assets/endolab/og-flow.json'));
+  assert.equal(fl.f.length, og.frames.length, 'one entry a frame: run scripts/endolab-flow.py after any change to the frames');
+  assert.ok(fl.f.every(s => s === null || Buffer.from(s, 'base64').length === fl.n * fl.n * 2));
+  for (const [k, [a, z]] of Object.entries(og.segments)) {
+    assert.ok(!fl.skip.includes(a) && !fl.skip.includes(z), k + ' keeps its first and last frame');
+    const kept = og.frames.slice(a, z + 1).filter((f, i) => f.clear !== false && !fl.skip.includes(a + i));
+    assert.ok(kept.length >= 4, k + ' still has a run of frames');
+  }
+  assert.ok(Math.abs(L.shutOf(0.55)) < 1e-9 && L.shutOf(0.1) > 1 && L.shutOf(1) < 0, 'suction shuts the lumen, air opens it');
+  assert.ok(L.shutOf(0) < 2.2, 'the wall never folds back on itself');
+  const o = { cA: [0.5, 0.5], cB: [0.5, 0.5], f: 0, S: 2.35, tq: 0, L: [0.6, 0] }, q = L.place(o);
+  assert.ok(q.x + q.ex > 0.55, 'steering swings the lumen across the view');
+  for (const c of [[0.1, 0.9], [0.9, 0.2], [0.5, 0.5]]) {   // an unmatched pair: the picture reaches the edge of the view, never past it
+    const g = { b: 1, cA: c, cB: [1 - c[0], 1 - c[1]], f: 0.5, S: 2.35, tq: 0.8, L: [0.3, -0.4] }, e = L.place(g), u = L.own(g, c, e), k = Math.cos(0.8), s = Math.sin(0.8);
+    const mx = u[0] + (-e.x * k - e.y * s) / 2.35, my = u[1] + (e.x * s - e.y * k) / 2.35;
+    assert.ok(Math.hypot(mx - 0.5, my - 0.5) <= 0.5 - 1 / 2.35 + 1e-6, 'covered');
+  }
+  const far = L.place(Object.assign({}, o, { L: [3, 0] })); assert.ok(far.x + far.ex < 1, 'and stops at the edge of the picture');
+  for (let t = 0; t < 40; t += 0.1) for (const g of ['oesophagus', 'body', 'antrum', 'd2']) { const l = L.life('ogd', g, 30, t); assert.ok(Math.abs(l.by) < 0.05 && l.pul < 0.06 && l.ringA < 0.1); }
+  assert.ok(/prefers-reduced-motion/.test(read('endolab-live.js')) && /smd_endolab_live"\) !== "0"/.test(read('endolab-live.js')), 'reduced motion and kill switch');
+  assert.ok(/endolab-live\.js", "endolab-water\.js", "endolab-video\.js/.test(read('endolab-loader.js')), 'loaded before the frame player');
+});
+
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
   assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
@@ -546,7 +626,7 @@ test('real-video colon: depth picks frames through the segment ranges, the base 
   const st = M.newState('colon-screen', 4); let called = 0;
   const f = fakeCtx(); R.draw(f.ctx, st, { now: 1, base: () => { called++; return true; } }); assert.equal(f.bad(), 0); assert.equal(called, 1);
   assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
-  assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
+  assert.ok(/smd_endolab_video"\) !== "off"/.test(read('endolab-video.js')), 'kill switch');
 });
 
 test('real-video colon: the frame is turned so its lumen lies on the side the coach names', () => {
@@ -663,7 +743,7 @@ test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks
   const makeW = (videoOff) => {
     const w = {
       Image: function () { this.complete = true; this.naturalWidth = 384; },
-      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? '0' : null) }
+      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? 'off' : null) }
     };
     w.window = w;
     vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
@@ -926,4 +1006,17 @@ test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, s
   assert.equal(lp.data[0], 150, 'red channel clamped to -25% (200 * 0.75 = 150)');
   assert.equal(lp.data[1], 90, 'green channel clamped to -25% (120 * 0.75 = 90)');
   assert.equal(lp.data[2], 82, 'blue channel clamped to -25% (110 * 0.75 = 82.5 -> 82)');
+});
+
+test('OGD real frames: every segment is covered, every file ships, and the twist turns the retroflexed view without a jump', () => {
+  const dir = new URL('../assets/endolab/', import.meta.url), og = JSON.parse(readFileSync(new URL('og.json', dir), 'utf8'));
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => null } };
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, alias = { goj: 'zline', body: 'stomach' };
+  M.ROUTES.ogd.segments.forEach((s) => { const r = og.segments[alias[s.id] || s.id]; assert.ok(r && r[1] >= r[0] && r[1] < og.frames.length, s.id + ' has frames'); });
+  og.frames.forEach((f, i) => assert.ok(existsSync(new URL('og-' + String(i).padStart(3, '0') + '.jpg', dir)), 'frame file ' + i));
+  const r = og.segments.retro;
+  assert.equal(V.retroIdx(r, -Math.PI / 2), r[0]); assert.equal(V.retroIdx(r, Math.PI / 2), r[1]);
+  assert.ok(Math.abs(V.retroIdx(r, Math.PI) - V.retroIdx(r, -Math.PI)) < 1e-9, 'no jump where the torque wraps');
+  for (let t = -Math.PI; t <= Math.PI; t += 0.05) { const u = V.retroIdx(r, t); assert.ok(u >= r[0] - 1e-9 && u <= r[1] + 1e-9); }
 });
