@@ -274,7 +274,8 @@ try {
   await clearAsk(); await goHomeNow();
   await ev(`var i = document.createElement("input"); i.id = "__typing"; i.type = "text"; i.style.cssText = "position:fixed;top:0;left:0;opacity:0.01"; document.body.appendChild(i); i.focus(); return 1;`);
   await ev(`SMD_OTA.askRestart(); return 1;`); await sleep(2400);
-  ok(await look() === null, "while he is typing in a field, nothing appears");
+  const typ = await J(`var a = document.activeElement; return JSON.stringify({ look: (document.getElementById("smdOtaAsk") || {}).className || null, active: a && (a.tagName + "#" + a.id), sit: SMD_OTA._askSituation(false) });`);
+  ok(typ.look === null, "while he is typing in a field, nothing appears: " + JSON.stringify(typ));
   await ev(`var i = document.getElementById("__typing"); i.blur(); i.remove(); return 1;`); await sleep(2400);
   ok(await look() === "oa-sheet", "once he stops typing, the question shows: " + await look());
   await clearAsk();
