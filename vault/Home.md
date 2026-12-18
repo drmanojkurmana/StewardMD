@@ -40,7 +40,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[FollowCare]] — post-discharge recovery intelligence
 - [[KardiQ X]] — ECG interpretation + unified Learn (ECG atlas, echo lessons, cases, ProbeLab, AngioLAB, MCQs)
 - [[Kardia]] — echo and ECG trainer on the Specialty Engine (opened from KardiQ X Learn and `stewardmd://kardia/*` deep links; separate Home tile merged into KardiQ X on 2026-12-09); flag `smd_kardia` default ON
-- [[RadioAnatome]] — cross-sectional CT/MRI atlas · [[RadioAnatome 3D]] — BodyParts3D 3D layer on the same ontology
+- [[RadioAnatome]] — cross-sectional CT/MRI atlas · [[RadioAnatome 3D]] — BodyParts3D 3D layer on the same ontology · [[AnatoMotion]] — muscles in real 3D motion (upper limb)
 - [[ThoreX]] — chest X-ray support
 - [[FundX]] — smartphone fundus/retinal imaging
 - [[Image Library]] — one central bank of every captioned image in the app (flag `smd_imglib`, default ON); opened from the Knowledge Library, PrepNucleus and Ophthalmós Learn

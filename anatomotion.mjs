@@ -1,0 +1,976 @@
+/* AnatoMotion: real 3D muscles that contract and move the bones (upper limb, stage 1 of the whole body).
+   Loaded on first open by anatomotion-loader.js (window.ANATOMOTION stub), which this module replaces.
+
+   Data (atlas-pipeline/anatomotion_build.py, anatomotion_facts.py):
+     anatomotion/upper-limb.json       manifest: rig (21 segments, joints with pivot + axes), bones, muscles, arteries
+     anatomotion/upper-limb.<sha>.bin.gz  geometry: int16 positions, indices, skin weights, attachment glow lists
+     anatomotion/muscles.json          facts (origin, insertion, nerve, roots, blood, actions, clinical, daily, gym), roles
+   Bones ride rigidly on their segment. Muscles and arteries are skinned over the segments they cross (up to 4 per
+   vertex), so a muscle shortens and lengthens as its bones move; the belly also thickens with effort (GPU bulge).
+   Geometry is BodyParts3D (CC BY 4.0, DBCLS); latissimus dorsi is Z-Anatomy (CC BY-SA 4.0). The credit is shown only
+   behind the small i button (owner rule). The 3D source has no limb nerves, so nerves are shown as root levels, not drawn. */
+import * as THREE from './vendor/three/three.module.min.js';
+import { OrbitControls } from './vendor/three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from './vendor/three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from './vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from './vendor/three/addons/postprocessing/OutputPass.js';
+
+const G = window;
+const DATA = '/anatomotion/';
+const REMOTE = 'https://stewardmd.in/anatomotion/';
+const ROOTS = ['C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1'];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduced = () => { try { return G.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const DEG = Math.PI / 180;
+
+/* ---------------------------------------------------------------- movements
+   Angles in degrees per joint.dof (manifest joints). `base` is held, `to` is reached at the top of the movement.
+   Rest pose is the anatomical position (palm forward), with the elbow a little bent so it reads as relaxed. */
+const REST = { 'elbow.flex': 8 };
+const FING = (mcp, pip, dip) => { const o = {}; for (const f of [2, 3, 4, 5]) { o['mcp' + f + '.flex'] = mcp; o['pip' + f + '.flex'] = pip; o['dip' + f + '.flex'] = dip; } return o; };
+const MOVES = {
+  shrug: { to: { 'sc.elev': 11 } },
+  depress: { to: { 'sc.elev': -6 } },
+  protract: { to: { 'sc.prot': 14, 'gh.flex': 10 } },
+  retract: { to: { 'sc.prot': -12 } },
+  // Raising the arm also lifts the clavicle and turns the scapula up (scapulohumeral rhythm), so the acromion rises.
+  sh_flex: { to: { 'gh.flex': 115, 'ac.uprot': 35, 'sc.elev': 12 } },
+  // Extension is shown the way it works in life: pulling the raised arm down and back (rowing, a pull-down).
+  sh_ext: { base: { 'gh.flex': 100, 'ac.uprot': 28, 'sc.elev': 10 }, to: { 'gh.flex': -30, 'ac.uprot': 0, 'sc.elev': 0 } },
+  sh_abd: { to: { 'gh.abd': 105, 'ac.uprot': 45, 'gh.lrot': 25, 'sc.elev': 14 } },
+  sh_add: { base: { 'gh.abd': 90, 'ac.uprot': 35, 'sc.elev': 12 }, to: { 'gh.abd': 0, 'ac.uprot': 0, 'sc.elev': 0 } },
+  sh_medrot: { base: { 'elbow.flex': 90, 'rui.pron': 70 }, to: { 'gh.lrot': -60 } },
+  sh_latrot: { base: { 'elbow.flex': 90, 'rui.pron': 70 }, to: { 'gh.lrot': 55 } },
+  el_flex: { to: { 'elbow.flex': 140 } },
+  el_ext: { base: { 'elbow.flex': 140 }, to: { 'elbow.flex': 5 } },
+  supinate: { base: { 'elbow.flex': 90, 'rui.pron': 85 }, to: { 'rui.pron': 0 } },
+  pronate: { base: { 'elbow.flex': 90 }, to: { 'rui.pron': 85 } },
+  wr_flex: { base: { 'elbow.flex': 25 }, to: { 'wrist.flex': 65 } },
+  wr_ext: { base: { 'elbow.flex': 25 }, to: { 'wrist.flex': -55 } },
+  wr_raddev: { base: { 'elbow.flex': 25 }, to: { 'wrist.uldev': -18 } },
+  wr_uldev: { base: { 'elbow.flex': 25 }, to: { 'wrist.uldev': 30 } },
+  fist: { base: { 'elbow.flex': 30 }, to: Object.assign(FING(85, 100, 65), { 'cmc.flex': 25, 'tmcp.flex': 40, 'tip.flex': 45 }) },
+  fing_ext: { base: Object.assign({ 'elbow.flex': 30 }, FING(35, 45, 25)), to: FING(-8, 0, 0) },
+  pip_flex: { base: { 'elbow.flex': 30 }, to: FING(10, 95, 0) },
+  dip_flex: { base: { 'elbow.flex': 30 }, to: FING(40, 90, 70) },
+  tabletop: { base: { 'elbow.flex': 30 }, to: FING(80, 0, 0) },
+  spread: { base: { 'elbow.flex': 30 }, to: { 'mcp2.abd': 14, 'mcp4.abd': 10, 'mcp5.abd': 20 } },
+  close: { base: { 'elbow.flex': 30, 'mcp2.abd': 14, 'mcp4.abd': 10, 'mcp5.abd': 20 }, to: { 'mcp2.abd': 0, 'mcp4.abd': 0, 'mcp5.abd': 0 } },
+  th_flex: { base: { 'elbow.flex': 30 }, to: { 'cmc.flex': 25, 'tmcp.flex': 50, 'tip.flex': 60 } },
+  th_ext: { base: { 'elbow.flex': 30 }, to: { 'cmc.flex': -22, 'tmcp.flex': -8, 'tip.flex': -12 } },
+  th_abd: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 40 } },
+  th_add: { base: { 'elbow.flex': 30, 'cmc.abd': 35 }, to: { 'cmc.abd': -4, 'cmc.flex': 8 } },
+  oppose: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 35, 'cmc.flex': 45, 'tmcp.flex': 25, 'tip.flex': 15, 'mcp5.flex': 35, 'pip5.flex': 20 } },
+};
+const DUR = 4.6;
+// 0 to 1 and back: up 1.8 s, hold 0.6 s, down 1.6 s, rest 0.6 s. Returns { k, phase }.
+function curve(t) {
+  if (t < 1.8) return { k: ease(t / 1.8), ph: 1 };
+  if (t < 2.4) return { k: 1, ph: 2 };
+  if (t < 4.0) return { k: 1 - ease((t - 2.4) / 1.6), ph: 3 };
+  return { k: 0, ph: 0 };
+}
+// Which part of the limb a movement needs on screen.
+const MOVE_FRAME = { shoulder_girdle: 'shoulder', shoulder: 'shoulder', arm: 'arm', forearm: 'forearm', hand: 'hand' };
+
+/* ---------------------------------------------------------------- state */
+const S = {
+  open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
+  nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null
+};
+let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest, geometry buffer
+let root = null, eng = null;                          // DOM root, 3D engine (made on first viewer open)
+let dataP = null;
+
+/* ---------------------------------------------------------------- data */
+function fetchBytes(url, onp) {
+  return G.fetch(url).then(r => {
+    if (!r || !r.ok) throw new Error('http ' + (r && r.status));
+    const total = +r.headers.get('content-length') || 0;
+    if (!r.body || !r.body.getReader) return r.arrayBuffer();
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    const pump = () => rd.read().then(({ done, value }) => {
+      if (done) { const out = new Uint8Array(got); let o = 0; for (const c of parts) { out.set(c, o); o += c.length; } return out.buffer; }
+      parts.push(value); got += value.length; if (onp) onp(got, total); return pump();
+    });
+    return pump();
+  });
+}
+function gunzip(buf, raw) {
+  if (buf.byteLength === raw) return Promise.resolve(buf);
+  const h = new Uint8Array(buf, 0, 2);
+  if (!(h[0] === 0x1f && h[1] === 0x8b)) return Promise.reject(new Error('not gzip'));
+  if (typeof G.DecompressionStream === 'undefined') return Promise.reject(new Error('This phone cannot unpack the 3D data.'));
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(out => {
+    if (out.byteLength !== raw) throw new Error('3D data size mismatch');
+    return out;
+  });
+}
+function json(name) {
+  return G.fetch(DATA + name).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => G.fetch(REMOTE + name).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }));
+}
+function loadFacts() {
+  if (F) return Promise.resolve(F);
+  return json('muscles.json').then(d => { F = d; FM = {}; d.muscles.forEach(m => { FM[m.id] = m; }); return F; });
+}
+// The geometry ships in the app bundle; a build without it falls back to the live host (cached on the phone).
+function loadGeometry(onp) {
+  if (dataP) return dataP;
+  dataP = json('upper-limb.json').then(man => {
+    M = man;
+    const local = DATA + man.bin, remote = REMOTE + man.bin;
+    const mc = G.SMD_THOREX_MODEL_CACHE;
+    const fromRemote = () => (mc && mc.loadModelBytes
+      ? mc.loadModelBytes(remote, { cacheName: 'smd-anatomotion-v1' }).then(b => b instanceof ArrayBuffer ? b : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))
+      : fetchBytes(remote, onp));
+    return fetchBytes(local, onp).then(b => gunzip(b, man.bytes))
+      .catch(() => fromRemote().then(b => gunzip(b, man.bytes)));
+  }).then(b => { BUF = b; return b; }, e => { dataP = null; throw e; });
+  return dataP;
+}
+
+/* ---------------------------------------------------------------- DOM shell */
+function ico(name) { return '<span class="am-ic" aria-hidden="true">' + name + '</span>'; }
+function rootEl() {
+  if (root) return root;
+  root = document.createElement('div');
+  root.id = 'amRoot'; root.className = 'am-root';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'AnatoMotion');
+  root.innerHTML = '<div class="am-home" id="amHome"></div><div class="am-viewer" id="amViewer"></div><div class="am-sheet" id="amSheet" aria-hidden="true"></div>';
+  document.body.appendChild(root);
+  root.addEventListener('click', onClick);
+  root.addEventListener('input', onInput);
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); back(); } });
+  return root;
+}
+const $ = id => root && root.querySelector('#' + id);
+
+function regionName(r) { const x = F && F.regions.find(z => z.id === r); return x ? x.name : r; }
+function hasMesh(id) { return !M || !!(M.muscles.find(m => m.id === id) || {}).mesh; }
+
+/* ---------- module home */
+function homeHtml() {
+  const q = S.q.trim().toLowerCase();
+  const list = F ? F.muscles.filter(m => !q || m.name.toLowerCase().includes(q) || (m.nerve || '').toLowerCase().includes(q) || regionName(m.region).toLowerCase().includes(q)) : [];
+  const groups = F ? F.regions.map(r => ({ r, ms: list.filter(m => m.region === r.id) })).filter(g => g.ms.length) : [];
+  const rows = groups.map(g => '<section class="am-grp"><h3>' + esc(g.r.name) + '<span>' + g.ms.length + '</span></h3>' +
+    g.ms.map(m => '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
+      '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(m.nerve.split(/[;(]/)[0].trim()) + (m.roots ? ' · ' + esc(shortRoots(m)) : '') + '</span></span>' +
+      '<span class="am-chev" aria-hidden="true">›</span></button>').join('') + '</section>').join('');
+  return '<div class="am-top">' +
+      '<button class="am-back" data-am="close" aria-label="Close">‹</button>' +
+      '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
+      '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button></div>' +
+    '<div class="am-scroll">' +
+      '<button class="am-hero" data-am="start">' +
+        '<span class="am-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="amg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a52"/><stop offset="1" stop-color="#7a0f22"/></radialGradient></defs>' +
+        '<path d="M34 18c10 10 14 22 14 38s-6 28-6 42" fill="none" stroke="#e8dcc6" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M52 20c20 8 30 24 28 44-1 14-10 22-22 34" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linecap="round" opacity=".85"/>' +
+        '<ellipse cx="60" cy="54" rx="15" ry="27" fill="url(#amg)" transform="rotate(-8 60 54)"/>' +
+        '<circle cx="47" cy="24" r="6" fill="#ff3b30"/><circle cx="62" cy="88" r="6" fill="#3d8bff"/></svg></span>' +
+        '<span class="am-hero-t"><b>Upper limb</b><span>' + (F ? F.muscles.length : 50) + ' muscles that contract and move real bones. Tap one to see it work.</span>' +
+        '<span class="am-hero-cta">Open the 3D arm</span></span></button>' +
+      '<div class="am-stages" aria-label="Body stages">' +
+        '<span class="am-stage on">Upper limb</span><span class="am-stage">Lower limb · next</span><span class="am-stage">Back and trunk · next</span><span class="am-stage">Head and neck · next</span></div>' +
+      '<label class="am-search"><span class="am-ic" aria-hidden="true">search</span><input id="amQ" type="search" placeholder="Search a muscle or nerve" value="' + esc(S.q) + '" autocomplete="off"></label>' +
+      '<div id="amList">' + (F ? (rows || '<div class="am-empty">No muscle matches that search.</div>') : '<div class="am-empty">Loading the muscles…</div>') + '</div>' +
+      '<div class="am-foot">' + (F && F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span> ' : '') + 'Educational reference only.</div>' +
+    '</div>';
+}
+function shortRoots(m) { return String(m.roots || '').split('(')[0].trim(); }
+function paintHome() { const h = $('amHome'); if (h) h.innerHTML = homeHtml(); }
+function paintList() { const l = $('amList'); if (l) { const tmp = document.createElement('div'); tmp.innerHTML = homeHtml(); const n = tmp.querySelector('#amList'); l.innerHTML = n ? n.innerHTML : ''; } }
+
+/* ---------- viewer shell */
+function viewerHtml() {
+  return '<div class="am-stage-wrap" id="amStage">' +
+      '<div class="am-vtop">' +
+        '<button class="am-back dark" data-am="back" aria-label="Back">‹</button>' +
+        '<span class="am-vhd"><span class="am-vttl" id="amName">AnatoMotion</span><span class="am-vsub" id="amRegion"></span></span>' +
+        '<button class="am-icon" data-am="list" aria-label="All muscles">' + ico('format_list_bulleted') + '</button>' +
+        '<button class="am-icon" data-am="reset" aria-label="Reset view">' + ico('center_focus_strong') + '</button>' +
+        '<button class="am-icon" data-am="info" aria-label="About this model">' + ico('info') + '</button>' +
+      '</div>' +
+      '<div class="am-roots" id="amRoots" hidden></div>' +
+      '<div class="am-labels" id="amLabels"></div>' +
+      '<div class="am-tip" id="amTip" hidden></div>' +
+      '<div class="am-hud"><div class="am-meters" id="amMeters"></div><div class="am-angle" id="amAngle"></div></div>' +
+      '<div class="am-loading" id="amLoading"><b>Loading the 3D arm</b><span id="amLt">Getting ready…</span><div class="am-pb"><span id="amLp"></span></div></div>' +
+    '</div>' +
+    '<div class="am-panel">' +
+      '<div class="am-seg" role="tablist">' +
+        '<button role="tab" data-tab="learn" aria-selected="true">Learn</button>' +
+        '<button role="tab" data-tab="card" aria-selected="false">Card</button>' +
+        '<button role="tab" data-tab="test" aria-selected="false">Test me</button></div>' +
+      '<div class="am-body" id="amBody"></div>' +
+    '</div>';
+}
+
+/* ---------------------------------------------------------------- 3D engine */
+function makeEngine() {
+  const stage = $('amStage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  if (!renderer.getContext()) throw new Error('webgl');
+  renderer.setPixelRatio(Math.min(G.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.className = 'am-canvas';
+  stage.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#0d1220'); gr.addColorStop(.55, '#070a12'); gr.addColorStop(1, '#030407');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+  const bg = new THREE.CanvasTexture(c); bg.colorSpace = THREE.SRGBColorSpace; scene.background = bg;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.38;
+
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.minDistance = 0.12; controls.maxDistance = 3.4; controls.rotateSpeed = 0.7;
+
+  const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x8fa8ff, 0.45); fill.position.set(1.5, 0.6, 1.2); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x6fa8ff, 3.2); rim.position.set(0.6, 1.4, -2.2); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xff9a7a, 1.1); rim2.position.set(-2.0, 0.2, -1.4); scene.add(rim2);
+  scene.add(new THREE.HemisphereLight(0x3a4a70, 0x120808, 0.35));
+
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.55, 1.05));
+  composer.addPass(new OutputPass());
+
+  const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
+    bones: [], muscles: {}, art: null, segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false };
+  scene.add(E.rig);
+  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
+  const ro = new ResizeObserver(() => resize(E)); ro.observe(stage); E.ro = ro;
+  bindPicking(E);
+  return E;
+}
+function resize(E) {
+  const w = E.stage.clientWidth, h = E.stage.clientHeight;
+  if (!w || !h) return;
+  E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
+  // Keep the model clear of the header: draw the view centre a little lower on phones.
+  E.camera.setViewOffset(w, h, 0, w > 700 ? -h * 0.03 : -h * 0.07, w, h);
+  E.camera.updateProjectionMatrix();
+}
+
+/* ---------- materials */
+const PN = `
+vec3 pnArb(vec3 sp, vec3 sn, vec2 dH, float fd){
+  vec3 sx = normalize(dFdx(sp)); vec3 sy = normalize(dFdy(sp));
+  vec3 r1 = cross(sy, sn); vec3 r2 = cross(sn, sx);
+  float det = dot(sx, r1) * fd;
+  vec3 g = sign(det) * (dH.x*r1 + dH.y*r2);
+  return normalize(abs(det)*sn - g);
+}
+`;
+function boneMat(E, ctx) {
+  const m = new THREE.MeshPhysicalMaterial({ color: ctx ? 0xb9ad98 : 0xe9dcc6, roughness: 0.6, metalness: 0, sheen: 0.35, sheenColor: 0xfff1da, sheenRoughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5 });
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uTime = E.U.uTime; sh.uniforms.uGlow = E.U.uGlow;
+    sh.vertexShader = 'attribute vec2 aAtt;\nvarying vec2 vAtt;\nvarying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAtt = aAtt; vWP = position;');
+    sh.fragmentShader = 'uniform float uTime; uniform float uGlow;\nvarying vec2 vAtt;\nvarying vec3 vWP;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float n1 = fract(sin(dot(floor(vWP*900.0), vec3(12.9898,78.233,37.719)))*43758.5453);
+      diffuseColor.rgb *= 0.95 + 0.05*n1;
+      vec2 at = vAtt * uGlow;
+      float pulse = 0.78 + 0.22*sin(uTime*2.6);
+      vec3 cR = vec3(1.0,0.10,0.07); vec3 cB = vec3(0.10,0.42,1.0);
+      diffuseColor.rgb = mix(diffuseColor.rgb, cR*0.55, at.x*0.9);
+      diffuseColor.rgb = mix(diffuseColor.rgb, cB*0.55, at.y*0.9);
+      totalEmissiveRadiance += (cR*at.x + cB*at.y) * pulse * 2.2;`);
+  };
+  m.customProgramCacheKey = () => 'am-bone';
+  return m;
+}
+function muscleMat(E, colour) {
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.32, sheen: 0.5, sheenColor: 0xff8f80, sheenRoughness: 0.45 });
+  m.userData.uAct = { value: 0 }; m.userData.uBulge = { value: 0 }; m.userData.uSel = { value: 0 };
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uTime = E.U.uTime; sh.uniforms.uAct = m.userData.uAct; sh.uniforms.uBulge = m.userData.uBulge; sh.uniforms.uSel = m.userData.uSel;
+    sh.vertexShader = 'attribute vec4 aFib;\nvarying vec4 vFib;\nuniform float uBulge;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFib = aFib;\ntransformed += objectNormal * aFib.w * uBulge;');
+    sh.fragmentShader = 'uniform float uTime; uniform float uAct; uniform float uSel;\nvarying vec4 vFib;\n' + PN + sh.fragmentShader
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        float ang = atan(vFib.y, vFib.x);
+        float belly = vFib.w;
+        float f1 = ang*46.0 + 5.0*sin(vFib.z*8.0); float f2 = ang*118.0 + vFib.z*31.0;
+        float aa1 = 1.0 - smoothstep(0.4, 1.2, fwidth(f1)); float aa2 = 1.0 - smoothstep(0.4, 1.2, fwidth(f2));
+        float h = (0.6*sin(f1)*aa1 + 0.35*sin(f2)*aa2) * (0.25 + 0.75*belly);
+        vec2 dH = vec2(dFdx(h), dFdy(h)) * 0.06 * uSel;
+        normal = pnArb(-vViewPosition, normal, dH, faceDirection);`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float wave = 0.65 + 0.35*sin(uTime*9.0 - vFib.z*14.0);
+        totalEmissiveRadiance += vec3(0.85,0.05,0.04) * uAct * belly * wave * 0.55 * uSel;`);
+  };
+  m.customProgramCacheKey = () => 'am-muscle';
+  return m;
+}
+
+/* ---------- geometry from the pack */
+function deq(e) {
+  const q = new Uint16Array(BUF, e.pos, e.n * 3), lo = M.qlo, hi = M.qhi, out = new Float32Array(e.n * 3);
+  const s = [(hi[0] - lo[0]) / 65535, (hi[1] - lo[1]) / 65535, (hi[2] - lo[2]) / 65535];
+  for (let i = 0; i < e.n; i++) { out[i * 3] = lo[0] + q[i * 3] * s[0]; out[i * 3 + 1] = lo[1] + q[i * 3 + 1] * s[1]; out[i * 3 + 2] = lo[2] + q[i * 3 + 2] * s[2]; }
+  return out;
+}
+function geom(e) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(deq(e), 3));
+  const idx = e.it === 'u2' ? new Uint16Array(BUF, e.idx, e.ni).slice() : new Uint32Array(BUF, e.idx, e.ni).slice();
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals();
+  return g;
+}
+function skinAttrs(g, e) {
+  const ib = new THREE.InterleavedBuffer(new Uint8Array(BUF, e.skin, e.n * 8).slice(), 8);
+  g.setAttribute('skinIndex', new THREE.InterleavedBufferAttribute(ib, 4, 0, false));
+  g.setAttribute('skinWeight', new THREE.InterleavedBufferAttribute(ib, 4, 4, true));
+}
+// Fibre frame + belly weight per vertex: (across1, across2, t along origin->insertion, belly 0..1), and the colour ramp
+// from tendon (ivory) to belly (the muscle's colour).
+function fibreAttrs(g, O, I, colour) {
+  const p = g.attributes.position.array, n = p.length / 3;
+  const o = new THREE.Vector3().fromArray(O), d = new THREE.Vector3().fromArray(I).sub(o), L0 = Math.max(d.length(), 1e-4), u = d.clone().normalize();
+  const ref = Math.abs(u.z) < .9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+  const e1 = ref.clone().sub(u.clone().multiplyScalar(ref.dot(u))).normalize(), e2 = u.clone().cross(e1);
+  const fib = new Float32Array(n * 4), col = new Float32Array(n * 3), v = new THREE.Vector3(), w = new THREE.Vector3();
+  const NB = 40, bins = new Float32Array(NB), cnt = new Float32Array(NB), t = new Float32Array(n), rad = new Float32Array(n);
+  let rsum = 0;
+  for (let i = 0; i < n; i++) {
+    v.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).sub(o);
+    const ti = v.dot(u) / L0; t[i] = ti;
+    w.copy(v).addScaledVector(u, -ti * L0);
+    fib[i * 4] = w.dot(e1); fib[i * 4 + 1] = w.dot(e2); fib[i * 4 + 2] = ti;
+    rad[i] = w.length(); rsum += rad[i];
+    const b = clamp(Math.floor(ti * NB), 0, NB - 1); bins[b] += rad[i]; cnt[b]++;
+  }
+  let mx = 0; for (let b = 0; b < NB; b++) { bins[b] = cnt[b] ? bins[b] / cnt[b] : 0; mx = Math.max(mx, bins[b]); }
+  const c1 = new THREE.Color(colour), c2 = new THREE.Color(0xe6ded0), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const b = clamp(Math.floor(t[i] * NB), 0, NB - 1);
+    const belly = smooth(0.22, 0.5, mx ? bins[b] / mx : 1) * smooth(-0.05, 0.12, t[i]) * smooth(1.05, 0.88, t[i]);
+    fib[i * 4 + 3] = belly;
+    c.copy(c2).lerp(c1, Math.max(belly, 0.35)); const k = 0.9 + 0.1 * Math.sin(t[i] * 37 + fib[i * 4] * 400);
+    col[i * 3] = c.r * k; col[i * 3 + 1] = c.g * k; col[i * 3 + 2] = c.b * k;
+  }
+  g.setAttribute('aFib', new THREE.BufferAttribute(fib, 4));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return { L0, thick: rsum / Math.max(n, 1) };
+}
+
+function build(E) {
+  const nseg = M.segs.length;
+  for (let s = 0; s < nseg; s++) { E.segW.push(new THREE.Matrix4()); E.segBones.push([]); }
+  E.skBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
+  E.skeleton = new THREE.Skeleton(E.skBones, M.segs.map(() => new THREE.Matrix4()));
+  const bm = boneMat(E, false), cm = boneMat(E, true);
+  M.bones.forEach((e, i) => {
+    const g = geom(e); g.setAttribute('aAtt', new THREE.BufferAttribute(new Float32Array(e.n * 2), 2));
+    const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
+    mesh.matrixAutoUpdate = false; mesh.name = 'bone:' + e.key;
+    mesh.userData = { kind: 'bone', i, key: e.key, label: e.label, seg: e.seg };
+    E.bones.push(mesh); E.segBones[e.seg].push(mesh); E.rig.add(mesh);
+  });
+  const ident = new THREE.Matrix4();
+  M.muscles.forEach(e => {
+    if (!e.mesh) return;
+    const f = FM[e.id] || { colour: '#c0392b', name: e.id };
+    const g = geom(e); skinAttrs(g, e);
+    const info = fibreAttrs(g, e.O, e.I, f.colour);
+    const mat = muscleMat(E, f.colour);
+    const mesh = new THREE.SkinnedMesh(g, mat);
+    mesh.bindMode = THREE.DetachedBindMode; mesh.bind(E.skeleton, ident);
+    mesh.frustumCulled = false; mesh.name = 'muscle:' + e.id;
+    mesh.userData = { kind: 'muscle', id: e.id, e, L0: info.L0, thick: info.thick, act: 0 };
+    E.muscles[e.id] = mesh; E.rig.add(mesh);
+  });
+  if (M.arteries) {
+    const e = M.arteries, g = geom(e); skinAttrs(g, e);
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0xe0281f, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2, emissive: 0x7a0a05, emissiveIntensity: 0.6 });
+    mat.onBeforeCompile = sh => { sh.uniforms.uTime = E.U.uTime; sh.fragmentShader = 'uniform float uTime;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat hb = pow(max(0.0, sin(uTime*7.5)), 8.0);\ntotalEmissiveRadiance *= 1.0 + 1.6*hb;'); };
+    const mesh = new THREE.SkinnedMesh(g, mat); mesh.bindMode = THREE.DetachedBindMode; mesh.bind(E.skeleton, ident);
+    mesh.frustumCulled = false; mesh.visible = false; mesh.name = 'arteries'; mesh.userData = { kind: 'artery' };
+    E.art = mesh; E.rig.add(mesh);
+  }
+  // origin (red) and insertion (blue) orbs
+  const oc = document.createElement('canvas'); oc.width = oc.height = 128; const og = oc.getContext('2d');
+  const rg = og.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.18, 'rgba(255,255,255,.9)'); rg.addColorStop(0.35, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  og.fillStyle = rg; og.fillRect(0, 0, 128, 128);
+  const ot = new THREE.CanvasTexture(oc);
+  E.orbs = [0xff3b30, 0x3d8bff].map(col => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ot, color: col, blending: THREE.AdditiveBlending, depthTest: false, transparent: true })); s.renderOrder = 10; E.scene.add(s); return s; });
+  E.joints = M.joints;
+  E.jointBySeg = M.segs.map(() => []);
+  Object.keys(M.joints).forEach(k => { const j = M.joints[k]; E.jointBySeg[j.seg].push(k); });
+}
+
+/* ---------- rig */
+const _m = new THREE.Matrix4(), _r = new THREE.Matrix4(), _t = new THREE.Matrix4(), _ax = new THREE.Vector3();
+function rotAbout(out, p, axis, ang) {
+  _t.makeTranslation(p[0], p[1], p[2]); _r.makeRotationAxis(_ax.fromArray(axis), ang);
+  out.multiply(_t).multiply(_r); _t.makeTranslation(-p[0], -p[1], -p[2]); out.multiply(_t);
+}
+function poseAt(mv, k) {
+  const P = Object.assign({}, REST);
+  const D = MOVES[mv];
+  if (D) {
+    const base = Object.assign({}, REST, D.base || {});
+    const keys = new Set(Object.keys(base).concat(Object.keys(D.to)));
+    keys.forEach(key => { const a = base[key] || 0, b = key in D.to ? D.to[key] : a; P[key] = a + (b - a) * k; });
+  }
+  return P;
+}
+function applyPose(E, P) {
+  const nseg = M.segs.length;
+  for (let s = 0; s < nseg; s++) {
+    const W = E.segW[s]; const par = M.parent[s];
+    if (par >= 0) W.copy(E.segW[par]); else W.identity();
+    for (const jk of E.jointBySeg[s]) {
+      const j = M.joints[jk];
+      for (const dof in j.dofs) { const a = P[jk + '.' + dof]; if (a) rotAbout(W, j.pivot, j.dofs[dof], a * DEG); }
+    }
+    E.skBones[s].matrixWorld.copy(W);
+    for (const b of E.segBones[s]) { b.matrix.copy(W); b.matrixWorldNeedsUpdate = true; }
+  }
+  for (const id in E.muscles) { const m = E.muscles[id]; m.boundingSphere = null; m.boundingBox = null; }
+  if (E.art) { E.art.boundingSphere = null; }
+}
+// Current origin -> insertion length of a muscle (origin on its origin segment, insertion on its insertion segment).
+// An attachment spread over several segments (FDP on four distal phalanges, pronator teres on humerus and ulna) follows
+// the mean of where those segments carry it.
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
+function attachPoint(E, p, segs, out) {
+  out.set(0, 0, 0);
+  for (const s of segs) out.add(_c.fromArray(p).applyMatrix4(E.segW[s]));
+  return out.multiplyScalar(1 / segs.length);
+}
+function muscleLen(E, e) { return attachPoint(E, e.O, e.oseg, _a).distanceTo(attachPoint(E, e.I, e.iseg, _b)); }
+
+/* ---------- look */
+function applyLook(E) {
+  const sel = S.sel, test = !!S.test;
+  for (const id in E.muscles) {
+    const m = E.muscles[id], mat = m.material, on = id === sel;
+    const op = on ? 1 : (S.ctx ? (test ? 0.1 : 0.16) : 0);
+    m.visible = op > 0;
+    const tr = op < 1;
+    if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
+    mat.opacity = op; mat.depthWrite = !tr; m.renderOrder = tr ? 3 : 0;
+    mat.userData.uSel.value = on ? 1 : 0;
+    if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
+  }
+  if (E.art) E.art.visible = S.artery;
+  setGlow(E);
+}
+function setGlow(E) {
+  if (E.glowBones) for (const i of E.glowBones) { const a = E.bones[i].geometry.attributes.aAtt; a.array.fill(0); a.needsUpdate = true; }
+  E.glowBones = [];
+  const e = M.muscles.find(x => x.id === S.sel);
+  if (!e || !e.glow) return;
+  for (const gl of e.glow) {
+    const a = E.bones[gl.b].geometry.attributes.aAtt, v = new Uint32Array(BUF, gl.v, gl.n), w = new Uint8Array(BUF, gl.w, gl.n), off = gl.k === 'i' ? 1 : 0;
+    for (let i = 0; i < gl.n; i++) a.array[v[i] * 2 + off] = Math.max(a.array[v[i] * 2 + off], w[i] / 255);
+    a.needsUpdate = true; if (E.glowBones.indexOf(gl.b) < 0) E.glowBones.push(gl.b);
+  }
+}
+
+/* ---------- camera */
+const _box = new THREE.Box3(), _v = new THREE.Vector3();
+function frameFor(E) {
+  _box.makeEmpty();
+  const e = M.muscles.find(x => x.id === S.sel);
+  const f = FM[S.sel];
+  const mvRegion = (F && S.move && (F.moves.find(x => x.id === S.move) || {}).region) || (f && f.region) || 'arm';
+  const frame = MOVE_FRAME[mvRegion] || 'arm';
+  const segsFor = { shoulder: [1, 2, 3, 4, 5], arm: [2, 3, 4], forearm: [3, 4, 5], hand: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] }[frame];
+  for (const s of segsFor) for (const b of E.segBones[s]) { b.geometry.computeBoundingBox(); _box.union(b.geometry.boundingBox.clone().applyMatrix4(b.matrix)); }
+  if (frame === 'shoulder') { const h = E.bones.find(b => b.userData.key === 'manubrium'); if (h) { h.geometry.computeBoundingBox(); _box.union(h.geometry.boundingBox); } }
+  // the whole movement must stay in view: include the far end of the moving part at the top of the movement
+  if (e && E.muscles[e.id]) { const g = E.muscles[e.id].geometry; g.computeBoundingBox(); _box.union(g.boundingBox); }
+  const ctr = _box.getCenter(new THREE.Vector3()), sz = _box.getSize(new THREE.Vector3());
+  // back muscles are seen from behind
+  let back = false;
+  if (e && E.muscles[e.id]) { const c = E.muscles[e.id].geometry.boundingBox.getCenter(_v); const ref = frame === 'hand' ? null : ctr; if (ref && c.z < ref.z - 0.02 && f && f.region !== 'hand') back = true; }
+  if (f && /posterior|dorsal|extensor/.test((f.group || '') + ' ' + f.id) && f.region !== 'hand') back = true;
+  if (f && f.region === 'hand' && /extensor|dorsal_interossei/.test(f.id)) back = true;
+  let dir = back ? new THREE.Vector3(-0.55, 0.18, -1) : new THREE.Vector3(-0.75, 0.16, 0.95);
+  if (frame === 'hand') dir = back ? new THREE.Vector3(-0.25, 0.25, -1) : new THREE.Vector3(-0.3, 0.2, 1);
+  const r = Math.max(sz.length() * 0.5, 0.05);
+  const fov = E.camera.fov * DEG, asp = Math.max(E.camera.aspect || 1, 0.2);
+  const eff = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * asp));
+  const dist = r / Math.sin(eff / 2) * (frame === 'hand' ? 1.0 : 0.92);
+  return { t: ctr, p: ctr.clone().add(dir.normalize().multiplyScalar(dist)) };
+}
+function fitView(E, instant) {
+  if (!E || !M) return;
+  const v = frameFor(E);
+  if (instant) { E.controls.target.copy(v.t); E.camera.position.copy(v.p); E.controls.update(); E.camGoal = null; }
+  else E.camGoal = { t: v.t, p: v.p, k: 0 };
+}
+
+/* ---------- labels */
+function labelEls(E) {
+  if (E.lab) return E.lab;
+  const box = $('amLabels'); box.innerHTML = '';
+  const mk = (cls, text) => { const ln = document.createElement('div'); ln.className = 'am-lead'; const d = document.createElement('div'); d.className = 'am-lab ' + cls; d.innerHTML = '<i></i><span>' + esc(text) + '</span>'; box.append(ln, d); return { el: d, ln }; };
+  E.lab = { org: mk('org', 'Origin'), ins: mk('ins', 'Insertion'), mus: mk('mus', '') };
+  return E.lab;
+}
+function placeLabel(E, L, p, side, w, h, placed) {
+  if (!p) { L.el.style.opacity = 0; L.ln.style.opacity = 0; return; }
+  const q = p.clone().project(E.camera);
+  const ax = (q.x * .5 + .5) * w, ay = (-q.y * .5 + .5) * h;
+  const bw = L.el.offsetWidth || 90;
+  const right = side > 0;
+  let x = right ? Math.min(w - 10 - bw, ax + 34) : Math.max(10, ax - 34 - bw);
+  let y = ay - 10;
+  for (const o of placed) if (Math.abs(o.y - y) < 30 && Math.abs(o.x - x) < bw) y = o.y + 30;
+  placed.push({ x, y });
+  const vis = q.z < 1 && ay > 70 && ay < h - 50 && ax > 0 && ax < w;
+  L.el.style.opacity = vis ? 1 : 0; L.ln.style.opacity = vis ? 1 : 0;
+  L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translateY(-50%)';
+  const ex = right ? x : x + bw, dx = ex - ax, dy = y - ay;
+  L.ln.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
+  L.ln.style.width = Math.hypot(dx, dy).toFixed(1) + 'px';
+}
+function orbPoints(E) {
+  const e = M.muscles.find(x => x.id === S.sel);
+  if (!e || !e.mesh) return null;
+  return { o: attachPoint(E, e.O, e.oseg, new THREE.Vector3()), i: attachPoint(E, e.I, e.iseg, new THREE.Vector3()) };
+}
+function updateLabels(E) {
+  const L = labelEls(E), w = E.stage.clientWidth, h = E.stage.clientHeight, placed = [];
+  const pts = orbPoints(E), show = S.labels && !S.test && pts;
+  const f = FM[S.sel];
+  if (f && L.mus.name !== f.name) { L.mus.el.querySelector('span').textContent = f.name; L.mus.el.querySelector('i').style.background = f.colour; L.mus.name = f.name; }
+  const side = (p) => { const c = E.controls.target.clone().project(E.camera); return p.clone().project(E.camera).x >= c.x ? 1 : -1; };
+  if (show) {
+    placeLabel(E, L.org, pts.o, side(pts.o), w, h, placed);
+    placeLabel(E, L.ins, pts.i, side(pts.i), w, h, placed);
+    const mid = pts.o.clone().lerp(pts.i, 0.5);
+    placeLabel(E, L.mus, mid, -side(pts.i), w, h, placed);
+  } else { [L.org, L.ins, L.mus].forEach(x => { x.el.style.opacity = 0; x.ln.style.opacity = 0; }); }
+  const glowOn = E.U.uGlow.value > 0.5;
+  E.orbs.forEach((o, k) => {
+    o.visible = !!pts && glowOn && (S.labels || S.tab === 'card' || !!S.test);
+    if (!pts) return; o.position.copy(k ? pts.i : pts.o);
+    const s = 0.75 + 0.25 * Math.sin(E.U.uTime.value * 2.6 + k);
+    const d = E.camera.position.distanceTo(o.position);
+    o.scale.setScalar(0.024 * s * clamp(d / 1.2, 0.35, 1.4));
+  });
+}
+
+/* ---------- effort */
+function activations(mv, k, ph, dk) {
+  // role x phase: lifting (concentric) works hardest, holding less, lowering under control (eccentric) least
+  const out = {};
+  if (!F || !mv) return out;
+  const phase = ph === 1 ? 0.55 + 0.45 * clamp(Math.abs(dk) * 0.8, 0, 1) : ph === 2 ? 0.6 : ph === 3 ? 0.3 : 0.06;
+  for (const m of F.muscles) { const r = (m.roles || {})[mv]; if (r) out[m.id] = r * phase; }
+  return out;
+}
+function meters(act) {
+  const list = Object.keys(act).sort((a, b) => (b === S.sel) - (a === S.sel) || act[b] - act[a]);
+  if (S.sel && list.indexOf(S.sel) < 0) list.unshift(S.sel);
+  return list.slice(0, 3);
+}
+
+/* ---------- loop */
+function loop() {
+  const E = eng; if (!E || !S.open || S.view !== 'viewer') { if (E) E.raf = 0; return; }
+  E.raf = G.requestAnimationFrame(loop);
+  const dt = Math.min(E.clock.getDelta(), 0.05); E.U.uTime.value += dt;
+  if (!M || !E.built) return;
+  const k0 = S.k;
+  if (S.playing && !S.test && S.move && !S.scrub) { S.t = (S.t + dt) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph; }
+  const dk = (S.k - k0) / Math.max(dt, 1e-3);
+  if (!S.playing && !S.scrub) S.ph = S.k > 0.01 ? 2 : 0;
+  if (S.scrub) S.ph = dk > 0.05 ? 1 : dk < -0.05 ? 3 : (S.k > 0.01 ? 2 : 0);
+  if (S.k !== E.lastK || S.move !== E.lastMove || E.dirtyPose) {
+    applyPose(E, poseAt(S.move, S.k)); E.lastK = S.k; E.lastMove = S.move; E.dirtyPose = false;
+  }
+  const act = activations(S.move, S.k, S.ph, dk);
+  const sm = Math.min(1, dt * 6);
+  for (const id in E.muscles) {
+    const m = E.muscles[id]; const target = act[id] || 0;
+    m.userData.act += (target - m.userData.act) * sm;
+    if (id === S.sel) {
+      const u = m.material.userData; u.uAct.value = m.userData.act;
+      const short = clamp((m.userData.L0 - muscleLen(E, m.userData.e)) / m.userData.L0, -0.3, 0.5);
+      u.uBulge.value = clamp(m.userData.thick * (0.35 * m.userData.act + 0.9 * Math.max(0, short)), 0, 0.006);
+    }
+  }
+  // HUD
+  const ms = $('amMeters');
+  if (ms) {
+    const ids = meters(act);
+    const key = ids.join(',');
+    if (ms.dataset.k !== key) {
+      ms.dataset.k = key;
+      ms.innerHTML = ids.map(id => '<div class="am-meter"><span>' + esc((FM[id] || {}).name || id) + '</span><div class="am-bar"><span data-m="' + esc(id) + '" style="background:' + esc((FM[id] || {}).colour || '#d33') + '"></span></div></div>').join('');
+    }
+    ms.querySelectorAll('[data-m]').forEach(b => { const m = E.muscles[b.dataset.m]; const v = m ? m.userData.act : (act[b.dataset.m] || 0); b.style.width = (clamp(v, 0, 1) * 100).toFixed(0) + '%'; });
+  }
+  const an = $('amAngle');
+  if (an) { const mv = F && F.moves.find(x => x.id === S.move); const txt = mv ? mv.label : ''; if (an.dataset.t !== txt) { an.dataset.t = txt; an.innerHTML = mv ? '<span>Movement</span><b>' + esc(txt) + '</b>' : ''; an.hidden = !mv; } }
+  const rs = $('amRoots');
+  if (rs && S.nerve && !rs.hidden) { const a = (E.muscles[S.sel] || {}).userData; const lvl = a ? a.act : 0; rs.style.setProperty('--fire', lvl.toFixed(2)); }
+  if (E.camGoal) { E.camGoal.k += dt * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, kk * 0.2); E.camera.position.lerp(E.camGoal.p, kk * 0.2); if (E.camGoal.k >= 1.4) E.camGoal = null; }
+  E.controls.update();
+  updateLabels(E);
+  E.composer.render();
+}
+function start() { if (eng && !eng.raf) { eng.clock.getDelta(); eng.raf = G.requestAnimationFrame(loop); } }
+
+/* ---------- picking */
+function bindPicking(E) {
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+  const el = E.renderer.domElement;
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7 || !E.built) { down = null; return; }
+    down = null;
+    const r = el.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, E.camera);
+    const cand = E.bones.concat(Object.values(E.muscles).filter(m => m.visible));
+    const hits = ray.intersectObjects(cand, false);
+    if (S.test) return testTap(E, hits);
+    if (!hits.length) { tip(null); return; }
+    const selHit = hits.find(h => h.object.userData.id === S.sel);
+    const first = hits[0];
+    if (selHit && (first.object.userData.kind !== 'bone' || selHit.distance - first.distance < 0.02)) { tip(FM[S.sel] ? FM[S.sel].name : null); return; }
+    if (first.object.userData.kind === 'muscle') { select(first.object.userData.id); return; }
+    if (first.object.userData.kind === 'bone') tip(first.object.userData.label);
+  });
+}
+let tipT = 0;
+function tip(text) {
+  const t = $('amTip'); if (!t) return;
+  clearTimeout(tipT);
+  if (!text) { t.hidden = true; return; }
+  t.textContent = text; t.hidden = false; tipT = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+/* ---------------------------------------------------------------- panel */
+function rootsHtml(f) {
+  const lit = f.rootsLit || {};
+  const none = !Object.keys(lit).length;
+  return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + ROOTS.map(r => '<span class="am-root' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>').join('') + '</div>' +
+    (none ? '<div class="am-rootnote">Motor supply is a cranial nerve, not these spinal roots.</div>' : '');
+}
+function factsHtml(f) {
+  return '<div class="am-facts">' +
+    '<div class="am-fact"><span class="am-dot org"></span><div><span class="am-k">Origin</span>' + f.origin.map(esc).join('<br>') + '</div></div>' +
+    '<div class="am-fact"><span class="am-dot ins"></span><div><span class="am-k">Insertion</span>' + f.insertion.map(esc).join('<br>') + '</div></div>' +
+    '<div class="am-fact"><span class="am-dot nrv"></span><div><span class="am-k">Nerve</span>' + esc(f.nerve) + (f.roots ? '<span class="am-roots-t">Roots: ' + esc(f.roots) + '</span>' : '') + '</div></div>' +
+    '<div class="am-fact"><span class="am-dot art"></span><div><span class="am-k">Blood supply</span>' + esc(f.blood) + '</div></div></div>';
+}
+function regionMuscles(r) { return F.muscles.filter(m => m.region === r); }
+function navHtml(f) {
+  const list = regionMuscles(f.region), i = list.findIndex(m => m.id === f.id);
+  const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  return '<div class="am-nav"><button class="am-navb" data-am="muscle" data-id="' + esc(prev.id) + '" aria-label="Previous muscle: ' + esc(prev.name) + '">‹ ' + esc(prev.name) + '</button>' +
+    '<span class="am-navc">' + (i + 1) + ' of ' + list.length + '</span>' +
+    '<button class="am-navb r" data-am="muscle" data-id="' + esc(next.id) + '" aria-label="Next muscle: ' + esc(next.name) + '">' + esc(next.name) + ' ›</button></div>';
+}
+function movesFor(f) { return Object.keys(f.roles || {}).sort((a, b) => f.roles[b] - f.roles[a]); }
+function learnHtml(f) {
+  const mvs = movesFor(f);
+  const noMesh = !hasMesh(f.id);
+  return navHtml(f) +
+    (noMesh ? '<div class="am-note">This muscle is too thin to have its own 3D model. Its facts are below.</div>' : '') +
+    (mvs.length ? '<div class="am-row2">' +
+      '<button class="am-btn am-play" data-am="play" aria-label="' + (S.playing ? 'Pause' : 'Play') + '">' + ico(S.playing ? 'pause' : 'play_arrow') + '</button>' +
+      mvs.map(id => { const mv = F.moves.find(x => x.id === id); return '<button class="am-chip" data-am="move" data-id="' + esc(id) + '" aria-pressed="' + (S.move === id) + '">' + esc(mv ? mv.label : id) + (f.roles[id] < 1 ? '<em>helps</em>' : '') + '</button>'; }).join('') +
+      '</div>' +
+      '<label class="am-sl"><span>Move</span><input id="amK" type="range" min="0" max="100" step="1" value="' + Math.round(S.k * 100) + '" aria-label="Move the joint"><output id="amKo">' + Math.round(S.k * 100) + '%</output></label>' : '') +
+    '<div class="am-row2 am-togs">' +
+      '<button class="am-chip" data-am="tog" data-id="nerve" aria-pressed="' + S.nerve + '"><i class="nrv"></i>Nerve</button>' +
+      '<button class="am-chip" data-am="tog" data-id="artery" aria-pressed="' + S.artery + '"><i class="art"></i>Artery</button>' +
+      '<button class="am-chip" data-am="tog" data-id="ctx" aria-pressed="' + S.ctx + '"><i class="ctx"></i>Nearby muscles</button>' +
+      '<button class="am-chip" data-am="tog" data-id="labels" aria-pressed="' + S.labels + '">Labels</button></div>' +
+    '<div class="am-sec"><h3>How it works</h3><p>' + esc(f.how) + '</p></div>' +
+    factsHtml(f) +
+    '<div class="am-sec"><h3>Clinical link</h3><p>' + esc(f.clinical) + '</p></div>' +
+    '<div class="am-sec"><h3>In daily life and the gym</h3><p>' + esc(f.daily) + (f.gym ? ' Gym: ' + esc(f.gym) : '') + '</p></div>';
+}
+function cardHtml(f) {
+  return navHtml(f) + '<article class="am-card"><span class="am-tag">Muscle card · ' + esc(regionName(f.region)) + '</span><h2>' + esc(f.name) + '</h2>' +
+    factsHtml(f) + rootsHtml(f) +
+    '<div class="am-sec"><h3>Actions</h3><ul>' + f.actions.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +
+    '<div class="am-sec"><h3>Clinical link</h3><p>' + esc(f.clinical) + '</p></div>' +
+    '<div class="am-sec"><h3>Daily life · Gym</h3><p>' + esc(f.daily) + (f.gym ? ' · ' + esc(f.gym) : '') + '</p></div>' +
+    (f.notes && f.notes.length ? '<div class="am-sec am-texts"><h3>Where texts differ</h3><p>' + f.notes.map(esc).join('<br>') + '</p></div>' : '') +
+    (F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span>' : '') + '</article>';
+}
+function renderPanel() {
+  const body = $('amBody'); if (!body || !F) return;
+  const f = FM[S.sel]; if (!f) return;
+  root.querySelectorAll('.am-seg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
+  if (S.tab === 'learn') body.innerHTML = learnHtml(f);
+  else if (S.tab === 'card') body.innerHTML = cardHtml(f);
+  else renderTest();
+  const n = $('amName'), r = $('amRegion');
+  if (n) n.textContent = S.test ? 'Test me' : f.name;
+  if (r) r.textContent = S.test ? f.name : regionName(f.region) + ' · Right side';
+  const rs = $('amRoots');
+  if (rs) { rs.hidden = !S.nerve || !!S.test; if (S.nerve) rs.innerHTML = '<span class="am-rootn">' + esc(f.nerve.split(/[;(]/)[0].trim()) + '</span>' + rootsHtml(f); }
+}
+
+/* ---------- test me */
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function pickOthers(f, get, n, seed) {
+  const mine = get(f), seen = new Set([mine]), out = [];
+  const pool = F.muscles.filter(m => m.id !== f.id).sort((a, b) => hash(a.id + seed) - hash(b.id + seed));
+  const near = pool.filter(m => m.region === f.region).concat(pool.filter(m => m.region !== f.region));
+  for (const m of near) { const v = get(m); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= n) break; } }
+  return out;
+}
+function mcq(q, right, wrong, seed) {
+  const opts = [right].concat(wrong).sort((a, b) => hash(a + seed) - hash(b + seed));
+  return { q, type: 'mcq', opts, ans: opts.indexOf(right) };
+}
+function buildTest(f) {
+  const seed = String(Date.now() % 997);
+  const nerveName = m => m.nerve.split(/[;(]/)[0].trim();
+  const mainAction = m => m.actions[0];
+  const qs = [];
+  if (hasMesh(f.id)) {
+    qs.push({ q: 'Tap where the ' + f.name.toLowerCase() + ' starts.', hint: f.origin[0], type: 'tap', which: 'o' });
+    qs.push({ q: 'Tap where the ' + f.name.toLowerCase() + ' ends.', hint: f.insertion[0], type: 'tap', which: 'i' });
+  }
+  qs.push(mcq('Which nerve supplies the ' + f.name.toLowerCase() + '?', nerveName(f), pickOthers(f, nerveName, 3, seed), seed));
+  if (f.roots) qs.push(mcq('Which nerve roots supply it?', shortRoots(f), pickOthers(f, shortRoots, 3, seed + 'r'), seed + 'r'));
+  qs.push(mcq('What is its main action?', mainAction(f), pickOthers(f, mainAction, 3, seed + 'a'), seed + 'a'));
+  qs.push(mcq('Which clinical point belongs to the ' + f.name.toLowerCase() + '?', f.clinical, pickOthers(f, m => m.clinical, 2, seed + 'c'), seed + 'c'));
+  qs.push(mcq('What blood supply does it get?', f.blood, pickOthers(f, m => m.blood, 3, seed + 'b'), seed + 'b'));
+  return qs.slice(0, 6);
+}
+function startTest() {
+  const f = FM[S.sel];
+  S.test = { qs: buildTest(f), i: 0, res: [], done: false, answered: false };
+  S.tab = 'test'; S.playing = false; S.k = 0; S.ph = 0;
+  if (eng) { eng.U.uGlow.value = 0; applyLook(eng); }
+  renderPanel();
+}
+function endTest() { S.test = null; if (eng) { eng.U.uGlow.value = 1; applyLook(eng); } }
+function renderTest() {
+  const T = S.test, body = $('amBody'); if (!T || !body) return;
+  const dots = '<div class="am-dots">' + T.qs.map((_, i) => '<i class="' + (T.res[i] === true ? 'ok' : T.res[i] === false ? 'no' : i === T.i ? 'cur' : '') + '"></i>').join('') + '</div>';
+  if (T.done) {
+    const sc = T.res.filter(Boolean).length;
+    body.innerHTML = dots + '<div class="am-q">You got ' + sc + ' of ' + T.qs.length + '.</div><p class="am-qs">' + (sc === T.qs.length ? 'All correct. Well done.' : 'Try again to beat your score, or go back to Learn.') + '</p>' +
+      '<div class="am-row2"><button class="am-btn" data-am="again">Try again</button><button class="am-btn ghost" data-am="tolearn">Back to Learn</button></div>';
+    return;
+  }
+  const Q = T.qs[T.i];
+  body.innerHTML = dots + '<div class="am-q">' + esc(Q.q) + '</div><div class="am-qs">' + (Q.type === 'tap' ? 'Tap on the 3D model. You can turn it with one finger.' : 'Pick one.') + '</div>' +
+    (Q.type === 'mcq' ? '<div class="am-opts">' + Q.opts.map((o, i) => '<button class="am-opt" data-am="opt" data-id="' + i + '">' + esc(o) + '</button>').join('') + '</div>' : '') +
+    '<div class="am-fb" id="amFb" role="status"></div><div class="am-row2">' + (T.answered ? '<button class="am-btn" data-am="next">' + (T.i === T.qs.length - 1 ? 'See score' : 'Next') + '</button>' : '') + '</div>';
+}
+function answer(ok, msg) {
+  const T = S.test; if (!T || T.answered) return;
+  T.answered = true; T.res[T.i] = ok;
+  if (eng) eng.U.uGlow.value = 1;
+  const Q = T.qs[T.i]; const picked = T.picked;
+  renderTest();
+  const fb = $('amFb'); if (fb) { fb.className = 'am-fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? 'Correct.' : msg; }
+  if (Q.type === 'mcq') root.querySelectorAll('.am-opt').forEach((b, k) => { b.disabled = true; if (k === Q.ans) b.classList.add('ok'); else if (k === picked) b.classList.add('no'); });
+}
+function testTap(E, hits) {
+  const T = S.test; if (!T || T.done || T.answered) return;
+  const Q = T.qs[T.i]; if (Q.type !== 'tap') return;
+  const pts = orbPoints(E); const target = pts ? (Q.which === 'o' ? pts.o : pts.i) : null;
+  let ok = false;
+  for (const h of hits.slice(0, 3)) {
+    const ud = h.object.userData;
+    if (ud.kind === 'bone' && h.face) {
+      const a = h.object.geometry.attributes.aAtt.array, off = Q.which === 'i' ? 1 : 0;
+      if (Math.max(a[h.face.a * 2 + off], a[h.face.b * 2 + off], a[h.face.c * 2 + off]) > 0.12) ok = true;
+    }
+    if (target && h.point.distanceTo(target) < 0.02) ok = true;
+    if (ok) break;
+  }
+  answer(ok, 'Not quite. It is: ' + Q.hint + '. The right spot is glowing now.');
+}
+
+/* ---------------------------------------------------------------- muscles sheet */
+function sheetHtml() {
+  return '<div class="am-sheet-card" role="dialog" aria-label="All muscles"><div class="am-sheet-h"><b>All muscles</b><button class="am-icon light" data-am="sheetclose" aria-label="Close list">' + ico('close') + '</button></div>' +
+    '<div class="am-sheet-b">' + F.regions.map(r => '<section class="am-grp"><h3>' + esc(r.name) + '</h3>' +
+      regionMuscles(r.id).map(m => '<button class="am-row' + (m.id === S.sel ? ' on' : '') + '" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i><span class="am-row-t"><b>' + esc(m.name) + '</b></span></button>').join('') + '</section>').join('') + '</div></div>';
+}
+function openSheet(on) {
+  const s = $('amSheet'); if (!s) return;
+  S.sheet = on; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on));
+  if (on) { s.innerHTML = sheetHtml(); const r = s.querySelector('.am-row.on'); if (r) r.scrollIntoView({ block: 'center' }); }
+}
+
+/* ---------------------------------------------------------------- info */
+function infoText() {
+  const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
+  return '<b>About AnatoMotion</b><p>Real 3D anatomy of the right upper limb. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
+    '<p>The 3D source has no arm nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis is too thin to have a 3D model.</p>' +
+    (F ? '<p>' + esc(F.statusNote) + ' Sources: ' + esc(F.sources.join('; ')) + '.</p>' : '') +
+    '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
+}
+function toggleInfo() {
+  let p = root.querySelector('.am-infop');
+  if (p) { p.remove(); return; }
+  p = document.createElement('div'); p.className = 'am-infop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'About this model');
+  p.innerHTML = infoText() + '<button class="am-btn" data-am="infoclose">Done</button>';
+  root.appendChild(p);
+}
+
+/* ---------------------------------------------------------------- actions */
+function select(id, keepMove) {
+  const f = FM[id]; if (!f) return;
+  if (S.test) endTest();
+  if (S.tab === 'test') S.tab = 'learn';
+  S.sel = id;
+  if (!keepMove) { S.move = movesFor(f)[0] || null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move; }
+  if (eng && eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, false); }
+  renderPanel();
+  try { G.localStorage.setItem('smd_anatomotion_last', id); } catch (e) {}
+}
+function setLoading(text, frac, done) {
+  const l = $('amLoading'); if (!l) return;
+  if (done) { l.classList.add('gone'); setTimeout(() => { if (l.classList.contains('gone')) l.hidden = true; }, 500); return; }
+  l.hidden = false; l.classList.remove('gone');
+  if (text) $('amLt').textContent = text;
+  if (frac != null) $('amLp').style.width = (clamp(frac, 0, 1) * 100).toFixed(0) + '%';
+}
+function openViewer(id) {
+  S.view = 'viewer';
+  root.classList.add('viewer');
+  const v = $('amViewer');
+  if (!v.firstChild) v.innerHTML = viewerHtml();
+  S.sel = id; S.tab = 'learn';
+  const f = FM[id]; S.move = f ? movesFor(f)[0] || null : null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move;
+  renderPanel();
+  if (!eng) {
+    try { eng = makeEngine(); } catch (e) { setLoading('This phone cannot show 3D right now (WebGL is off). The facts are below.'); return; }
+  }
+  resize(eng);
+  if (eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
+  setLoading('Getting ready…', 0.02);
+  const mb = x => (x / 1048576).toFixed(1);
+  loadGeometry((g, t) => setLoading(t ? 'Loading the 3D arm, ' + mb(g) + ' of ' + mb(t) + ' MB' : 'Loading the 3D arm, ' + mb(g) + ' MB', t ? g / t * 0.9 : 0.5))
+    .then(() => {
+      setLoading('Building the muscles…', 0.95);
+      return new Promise(r => setTimeout(r, 30));
+    })
+    .then(() => {
+      build(eng); eng.built = true;
+      applyPose(eng, poseAt(S.move, 0));
+      applyLook(eng); resize(eng); fitView(eng, true);
+      setLoading(null, null, true); start();
+    })
+    .catch(err => { setLoading('Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} });
+}
+function showHomeView() {
+  S.view = 'home'; root.classList.remove('viewer');
+  if (S.test) endTest();
+  openSheet(false);
+  paintHome();
+}
+function onClick(e) {
+  const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
+  const a = b.dataset.am, id = b.dataset.id;
+  if (b.dataset.tab) {
+    const tab = b.dataset.tab;
+    if (tab === 'test') startTest();
+    else { if (S.test) endTest(); S.tab = tab; if (tab === 'card') { S.playing = false; S.k = 0; } renderPanel(); if (eng) fitView(eng, false); }
+    return;
+  }
+  switch (a) {
+    case 'close': close(); break;
+    case 'back': back(); break;
+    case 'info': toggleInfo(); break;
+    case 'infoclose': toggleInfo(); break;
+    case 'start': openViewer(lastMuscle()); break;
+    case 'muscle': if (S.view !== 'viewer') openViewer(id); else { openSheet(false); select(id); } break;
+    case 'list': openSheet(true); break;
+    case 'sheetclose': openSheet(false); break;
+    case 'reset': if (eng) fitView(eng, false); break;
+    case 'play': S.playing = !S.playing; renderPanel(); break;
+    case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng) fitView(eng, false); break;
+    case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve') renderPanel(); break;
+    case 'opt': if (S.test) { S.test.picked = +id; const Q = S.test.qs[S.test.i]; answer(+id === Q.ans, 'Not quite. The answer is: ' + Q.opts[Q.ans]); } break;
+    case 'next': { const T = S.test; if (!T) break; if (eng) eng.U.uGlow.value = 0; T.answered = false; T.picked = null; if (T.i === T.qs.length - 1) T.done = true; else T.i++; renderTest(); break; }
+    case 'again': startTest(); break;
+    case 'tolearn': endTest(); S.tab = 'learn'; renderPanel(); break;
+  }
+}
+function onInput(e) {
+  const t = e.target;
+  if (t.id === 'amQ') { S.q = t.value; paintList(); }
+  if (t.id === 'amK') { S.playing = false; S.scrub = true; S.k = +t.value / 100; const o = $('amKo'); if (o) o.textContent = t.value + '%'; const p = root.querySelector('.am-play'); if (p) { p.innerHTML = ico('play_arrow'); p.setAttribute('aria-label', 'Play'); } clearTimeout(onInput.tm); onInput.tm = setTimeout(() => { S.scrub = false; }, 250); }
+}
+function lastMuscle() {
+  let id = null; try { id = G.localStorage.getItem('smd_anatomotion_last'); } catch (e) {}
+  return FM[id] ? id : 'biceps_brachii';
+}
+
+/* ---------------------------------------------------------------- public surface */
+function open(opts) {
+  opts = opts || {};
+  rootEl();
+  S.from = opts.from === 'atlas' ? 'atlas' : 'home';
+  if (!S.open) { try { S.prevFocus = document.activeElement; } catch (e) {} }
+  S.open = true;
+  root.classList.add('on');
+  document.body.classList.add('am-lock');
+  if (S.from === 'home') { try { if (G.SMD_hideHome) G.SMD_hideHome(); } catch (e) {} }
+  showHomeView();
+  loadFacts().then(() => { if (S.view === 'home') paintHome(); if (opts.muscle && FM[opts.muscle]) openViewer(opts.muscle); })
+    .catch(() => { const l = $('amList'); if (l) l.innerHTML = '<div class="am-empty">Could not load the muscles. Check your connection and try again.</div>'; });
+  // start the 3D download early: the module home is usually a short stop
+  loadGeometry(null).catch(() => {});
+  setTimeout(() => { const b = root.querySelector('.am-back'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  return true;
+}
+function openMuscle(id, opts) { return open(Object.assign({}, opts || {}, { muscle: id })); }
+function isOpen() { return !!S.open; }
+function back() {
+  if (!S.open) return false;
+  if (root.querySelector('.am-infop')) { toggleInfo(); return true; }
+  if (S.sheet) { openSheet(false); return true; }
+  if (S.view === 'viewer') { showHomeView(); return true; }
+  close(); return true;
+}
+function close() {
+  if (!root) return;
+  S.open = false;
+  root.classList.remove('on');
+  document.body.classList.remove('am-lock');
+  if (eng && eng.raf) { G.cancelAnimationFrame(eng.raf); eng.raf = 0; }
+  // Opened from Home: Home was hidden, so bring it back (see SMD_showHome in home.js). From RadioAnatome: it is still open underneath.
+  if (S.from === 'home') { try { if (G.SMD_showHome) G.SMD_showHome(); } catch (e) {} }
+  try { if (S.prevFocus && S.prevFocus.focus) S.prevFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+
+G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
+  // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
+  _test: { S, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select,
+    attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); },
+    rig() {
+      const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
+        jointBySeg: M.segs.map(() => []), muscles: {}, art: null };
+      Object.keys(M.joints).forEach(k => E.jointBySeg[M.joints[k].seg].push(k));
+      return E;
+    },
+    get engine() { return eng; }, get manifest() { return M; }, get facts() { return F; }, THREE } };

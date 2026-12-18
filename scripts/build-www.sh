@@ -253,6 +253,15 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # rendered empty on the device because the data never reached www/.)
 [ -d kb/onco ] && mkdir -p "$WWW/kb/onco" && cp -R kb/onco/. "$WWW/kb/onco/"
 # MaiK Ask clinical pathways (fetched at runtime by pathways.js SMD_PATHWAYS.loadAll)
+# AnatoMotion (anatomotion-loader.js / anatomotion.mjs): the 3D arm (one ~6 MB .bin.gz), its manifest and the muscle
+# facts ship IN the bundle so the module works offline. The live host sends no CORS headers for static files, so a
+# native fetch of stewardmd.in/anatomotion/ would fail; three.js comes from vendor/three/ (copied above).
+if [ -d anatomotion ]; then
+  mkdir -p "$WWW/anatomotion"
+  cp anatomotion/upper-limb.json anatomotion/muscles.json "$WWW/anatomotion/"
+  cp anatomotion/upper-limb.*.bin.gz "$WWW/anatomotion/"
+fi
+
 # RadioAnatome: ship the JSON but NOT the .webp slices -- those stay on Pages and
 # atlas.js rewrites their URLs natively, mirroring kardiox-screens.js kxImg().
 if [ -d atlas ]; then

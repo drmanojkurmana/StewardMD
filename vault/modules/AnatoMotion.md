@@ -1,0 +1,37 @@
+# AnatoMotion
+
+Muscles in real 3D motion. Tap a muscle: it contracts, its bones move, the origin glows red and the insertion
+blue, effort bars show who does the work, nerve roots light on a C3 to T1 strip, and a flat Card and a
+6-question Test me sit under the 3D stage. Upper limb first (50 muscles, 49 in 3D); then lower limb, back
+and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
+
+- **Entry points:** Home tile `anatomotion` (Learn tab; `home.js` act + `HOME_TOOLS`) · RadioAnatome catalog card
+  "AnatoMotion" (`atlas.js` `anatoMotionCard`) · `ANATOMOTION.open({from, muscle})`, `ANATOMOTION.openMuscle(id)`
+- **Files:** `anatomotion-loader.js` (only thing loaded at boot; stub `window.ANATOMOTION`), `anatomotion.mjs`
+  (whole module: data load, three.js scene, rig, UI), `anatomotion.css`, `anatomotion/upper-limb.json` (manifest),
+  `anatomotion/upper-limb.<sha8>.bin.gz` (geometry pack, about 6 MB), `anatomotion/muscles.json` (facts),
+  `vendor/three/` (three.js r170 + the addons it uses, MIT)
+- **Pipeline (dev only):** `atlas-pipeline/anatomotion_build.py --write` (BodyParts3D meshes from `$SOMA`, Z-Anatomy
+  latissimus from `$DAG`; rig joints measured from the bones, 4-influence skin weights, attachment glow bands) and
+  `atlas-pipeline/anatomotion_facts.py` (facts from `/mnt/project-files/kinetiq/upper-limb.json`)
+- **Flag:** `smd_anatomotion` (default ON; localStorage `0` or `?anatomotion=0` hides the tile, the card and the module)
+- **Tests:** `test/anatomotion.test.mjs` (pack checksum and slices, facts, rig directions, prime movers shorten,
+  Test me, wiring) · `test/run-anatomotion-ui.mjs` in `.github/workflows/anatomotion-ui.yml` (headless Chrome with
+  SwiftShader WebGL, phone + iPad, light + dark, before/after shots as an artifact)
+- **Status:** facts are a draft ("To be verified · draft" on the module home) until the owner checks the sample.
+
+## Gotchas
+- **The 3D pack ships inside the app bundle.** stewardmd.in sends no CORS headers for static files, so the app
+  (capacitor:// origin) cannot fetch it from there; `build-www.sh` copies `anatomotion/`. The loader falls back to
+  `https://stewardmd.in/anatomotion/` only in a browser test harness.
+- **Pack file names carry the sha.** A rebuild writes a new `upper-limb.<sha8>.bin.gz`; delete the old one only if no
+  shipped build named it.
+- **Skin buffer stride is 8 bytes per vertex** (4 segment ids, 4 weights). A chain shorter than 4 segments must be
+  padded, or every vertex after the first reads the wrong bytes (bug found 2026-12-18 in 15 girdle and hand muscles;
+  the test now checks every muscle).
+- **Frame:** metres, +x = patient LEFT (the right arm is at negative x), +y up, +z anterior.
+- **No 3D nerves.** BodyParts3D has no arm nerve meshes; nerves show as the named nerve plus the root strip.
+- **Palmaris brevis** has no mesh in either source: card only, no tap questions.
+- **Shortening is checked origin-to-insertion in a straight line**, so wrap-around muscles (serratus round the chest)
+  and group muscles (interossei) can read as not shortening; the test allows a few.
+- **Never invent labels:** bone labels come from the mesh names in the manifest; muscle names and facts only from the dataset.
