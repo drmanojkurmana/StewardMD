@@ -229,7 +229,8 @@ try {
     await ev(`if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else if (window.ELYTE && ELYTE.open) ELYTE.open(); else if (window.SMD_hideHome) SMD_hideHome(); return 1;`);
     await sleep(900);
   }
-  async function goHomeNow() { await ev(`if (window.SMD_goHome) SMD_goHome(); return 1;`); await sleep(700); }
+  // The first-run "download for offline" sheet (first-resources.js) is its own prompt; it is taken away so Home is clear.
+  async function goHomeNow() { await ev(`var f = document.getElementById("frsSheet"); if (f) f.remove(); if (window.SMD_goHome) SMD_goHome(); return 1;`); await sleep(700); }
   async function look() { return J(`var e = document.getElementById("smdOtaAsk"); return JSON.stringify(e ? e.className.split(" ")[0] : null);`); }
   const sitShot = async (name, nm, dark) => { if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-sit-" + name + "-" + nm + "-" + (dark ? "dark" : "light") + ".jpg", Buffer.from(r.result.data, "base64")); } };
   for (const [nm, w, h] of sizes) for (const dark of [false, true]) {
