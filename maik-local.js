@@ -1451,11 +1451,12 @@
       var topicN = headAnchors.length ? headAnchors.filter(function (a) { return c.hay.indexOf(a) !== -1; }).length : c.anchorN;
       // Guideline library (F.mixed): `cited` arrives in the order keyword + meaning search agreed on, so that order is the
       // signal. A leading page BOTH searches found counts as on topic even without the topic word ("whiplash" vs "neck sprain").
-      c.supported = (topicN > 0) || (c.expN > 0) || !!(F.mixed && ci < 5 && c.both);
+      c.supported = F.mixed || (topicN > 0) || (c.expN > 0);
       var bm = F.mixed ? 1 - ci / cited.length : Math.min(1, c.score / best);
       var aCov = nAnchor ? c.anchorN / nAnchor : 0;
       var eCov = nExp ? c.expN / nExp : 0;
       var s = 0.50 * bm + 0.34 * aCov + 0.16 * eCov;
+      if (F.mixed) { c.rank = bm; return; }   // library: the fused order is the ranking
       // A passage that names the disease outright is still the strongest evidence there is; the
       // change is that not naming it is survivable, not that naming it stopped mattering.
       if (c.anchorN > 1) s *= 1.12;
@@ -1471,9 +1472,9 @@
     // A DEFINITIONS chapter is not the answer to a treatment question: once a real answer passage
     // survives, the intro is dropped rather than merely demoted (it is ~175 prefill tokens spent
     // saying what the disease is called).
-    if (F.treat) { var real = kept.filter(function (c) { return !INTRO_HEAD.test(c.p.heading || ""); }); if (real.length) kept = real; }
+    if (F.treat && !F.mixed) { var real = kept.filter(function (c) { return !INTRO_HEAD.test(c.p.heading || ""); }); if (real.length) kept = real; }
     // A value question: the passages that state the value lead; none means the book lacks the fact.
-    if (F.value) {
+    if (F.value && !F.mixed) {
       kept.forEach(function (c) { c.val = statesValue(c.p.text, F.anchors) ? 1 : 0; });
       if (!kept.some(function (c) { return c.val; })) return [];
       kept.sort(function (a, b) { return (b.val - a.val) || (b.rank - a.rank); });
@@ -1658,7 +1659,9 @@
       var both = {};   // rows found by the keyword search AND the meaning search
       function searchP(qq, k) { return bk.searchP ? bk.searchP(qq, k) : Promise.resolve(bk.search(qq, k)); }
       return searchP(q, dense ? BV.POOL : PICK).then(function (h0) {
-        var hits = dense ? BV.fuse(h0, dense, PICK, RAG.MIN_SCORE) : h0;
+        // Guideline library: a tight fusion (k = 6) and no re-scoring after it. Right page among the 3 given: 63.8% to 66.6% on the
+        // 539 exam questions, 71.8% to 83.9% on 422 practice questions (2026-12-18).
+        var hits = dense ? BV.fuse(h0, dense, PICK, RAG.MIN_SCORE, GUIDE ? 6 : 0) : h0;
         if (GUIDE && dense) { var kw = {}; h0.forEach(function (h) { kw[h[1]] = 1; }); dense.forEach(function (d) { if (kw[d[1]]) both[d[1]] = 1; }); }
         if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
         // A value question also searches its own words: the expansion ("valve") pushed the passage with

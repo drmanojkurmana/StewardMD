@@ -166,10 +166,10 @@
   /** Reciprocal-rank fusion of the keyword pool and the dense pool, in Book.search's [score, row]
    * shape. Keyword hits keep their own score; dense-only rows get a keyword-scale score so the
    * MIN_SCORE gate and the rerank downstream treat them like any other candidate. */
-  function fuse(bm, dense, k, minScore) {
+  function fuse(bm, dense, k, minScore, rrfK) {
     if (!dense || !dense.length) return bm.slice(0, k);
-    var rrf = {}, order = [], bmScore = {}, sim = {}, top = bm.length ? bm[0][0] : minScore;
-    function add(i, r) { if (!(i in rrf)) { rrf[i] = 0; order.push(i); } rrf[i] += 1 / (RRF_K + r); }
+    var rrf = {}, order = [], bmScore = {}, sim = {}, top = bm.length ? bm[0][0] : minScore, K = rrfK || RRF_K;
+    function add(i, r) { if (!(i in rrf)) { rrf[i] = 0; order.push(i); } rrf[i] += 1 / (K + r); }
     bm.forEach(function (h, r) { bmScore[h[1]] = h[0]; add(h[1], r); });
     dense.forEach(function (h, r) { sim[h[1]] = h[0]; add(h[1], r); });
     order.sort(function (a, b) { return rrf[b] - rrf[a]; });
