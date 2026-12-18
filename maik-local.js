@@ -1890,7 +1890,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -2141,12 +2141,14 @@
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
       if (!now.length || (all.length < 2 && !kid)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
+        // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
+        var may = PROPOSE_Q.test(q) || /\b(?:ok|safe|together|along with|combine)\b\s*\??/i.test(q);
         var lines = [], bad = [], seen = [], IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
-          if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
+          if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
           if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; })) return;
-          seen.push(f.effect); f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
+          seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
           lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
@@ -2410,7 +2412,7 @@
     var ask = PROPOSE_Q.test(q), dose = DOSE_ASK_Q.test(q); if (!ask && !dose) return [];
     var full = foldSp(String(q) + wardWords(q)), named = [], rows = [], gates = [];
     ((d && d.drugs) || []).forEach(function (x) {
-      var ks = foldSp(x.name).split(/[^a-z]+/).filter(function (w) { return w.length > 5 && !/^(?:sodium|infusion|access|chloride|soluble|glucose|regular|single|without|calcium)$/.test(w); });
+      var ks = foldSp(x.name).split(/[^a-z]+/).filter(function (w) { return w.length > 5 && !/^(?:sodium|infusion|access|chloride|soluble|glucose|regular|regimen|resistant|single|without|calcium)$/.test(w); });
       var k = ks.filter(function (w) { return full.indexOf(w.slice(0, 8)) >= 0; })[0];
       if (k) { if (named.indexOf(k) < 0) named.push(k); rows.push(x.name + ": " + x.dose + (x.notes ? ". " + x.notes : "")); }
     });

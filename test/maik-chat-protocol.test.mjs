@@ -154,6 +154,7 @@ test("common questions: severe asthma, where to admit, iron deficiency from its 
   const p = (q) => ({ question: q, asked: q, history: [] }), say = (q) => L.protocolSays(p(q));
   const a = await say("30f acute severe asthma in er, can't complete sentences, spo2 90. what to give");
   assert.match(a, /\n- Severe: salbutamol/); assert.doesNotMatch(a, /pregnan/i);
+  assert.match(await L.protocolSays({ question: "still spo2 88, silent chest now. next?", asked: "still spo2 88, silent chest now. next?", history: [{ q: "30f acute severe asthma, neb given", a: "" }] }), /IV magnesium sulfate 2 g|call ICU/);
   assert.match(await say("70f pneumonia, confused, urea 60, rr 32, bp 88/50. where to admit"), /\n- ICU or HDU for any major/);
   assert.equal(L.chatProtocol(p("32f hb 8.2 mcv 68 ferritin 6. treatment and how long"), P).id, "iron-deficiency-anaemia");
   assert.notEqual((L.chatProtocol(p("ferritin 900 with fever, what next"), P) || {}).id, "iron-deficiency-anaemia");
@@ -173,6 +174,8 @@ test("the drugs named in the chat are checked by rule, and the answer below may 
   assert.match(one.text, /diclofenac[^\n]*major interaction[^\n]*[Ll]ithium/i); assert.match(one.text, /Diclofenac in kidney disease:\*\* Avoid/); assert.deepEqual(one.bad.includes("diclofenac"), true);
   assert.match(two.text, /etoricoxib[^\n]*major interaction/i); assert.ok(two.bad.includes("etoricoxib"));
   assert.match((await safe("meropenem dose for this patient, eGFR 22")).text, /CrCl 10-25 give half dose every 12 h/);
+  const war = await safe("pt on warfarin, can i give metronidazole for dental abscess");
+  assert.match(war.text, /major interaction/); assert.match(war.text, /INR/); assert.deepEqual(war.bad, []);
   for (const q of ["60M post MI on aspirin, clopidogrel, atorvastatin, ramipril. next step?", "paracetamol dose for fever", "ibuprofen for this patient, no ckd, eGFR 95"]) assert.equal(await safe(q), null, q);
   assert.equal(L.dropFlagged("- **Diclofenac** 50 mg twice daily\n- Avoid diclofenac; it raises lithium\n- The combination is appropriate\n- The regimen is safe in CKD stage 3b and does not require adjustment\n- Check creatinine", ["diclofenac"]), "- Avoid diclofenac; it raises lithium\n- Check creatinine");
 });
