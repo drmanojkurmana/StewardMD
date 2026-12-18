@@ -218,3 +218,31 @@ body.edl-lock { overflow: hidden; }
   .edl-overlay .edl-btn { min-height:46px; }
   .edl-top { padding-block:4px; }
 }
+
+.edl-overlay .ev-atlas { max-width: 900px; padding-bottom: 24px; }
+.edl-overlay .ev-atlas select {
+  width: 100%; min-height: 48px; padding: 0 10px; color: var(--el-text); font: inherit;
+  background: var(--el-s1); border: 1px solid var(--el-line); border-radius: 10px; font-size: 16px;
+}
+.ev-atlas .ev-counter { font-size: 14px; line-height: 1.4; margin: 14px 0 8px; color: var(--el-mut); font-variant-numeric: tabular-nums; }
+.ev-atlas .ev-counter:focus { outline: none; }
+.ev-pair, .ev-shots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ev-pair figure { margin: 0; min-width: 0; }
+.ev-pair figure:only-child { grid-column: 1/-1; }
+.ev-pair figcaption { margin-top: 8px; line-height: 1.35; font-size: 16px; font-weight: 600; }
+.edl-overlay .ev-frame, .edl-overlay .ev-shots button { padding: 0; width: 100%; border: 0; background: transparent; text-align: left; color: inherit; }
+.edl-overlay .ev-frame { display: block; cursor: zoom-in; }
+.ev-frame img { width: 100%; height: min(42vh, 82vw, 490px); background: #08090a; object-fit: contain; display: block; border-radius: 8px; }
+.ev-pair figure:not(:only-child) img { height: min(43vw, 42vh, 390px); }
+.ev-detail { overflow: auto; max-height: 65vh; }
+.ev-detail img { display: block; width: max(100%,640px); max-width: none; }
+.ev-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.edl-overlay .ev-actions button { flex: 1 1 auto; min-height: 48px; padding: 8px 10px; width: auto; }
+.ev-actions button:disabled { opacity: .5; }
+.ev-atlas button:active { opacity: .72; }
+.ev-shots img { display: block; width: 100%; margin-bottom: 6px; }
+.edl-overlay .ev-shots button { font-size: 14px; line-height: 1.4; align-self: start; }
+.ev-sector { display: grid; grid-template-columns: minmax(0,1.5fr) 1fr 46px; align-items: center; gap: 10px; margin-block: 8px; font-size: 14px; }
+.ev-sector progress { width: 100%; accent-color: var(--el-acc); }
+.ev-sector b { text-align: right; font-variant-numeric: tabular-nums; }
+.edl-overlay .ev-atlas :is(button,select):focus-visible { outline: 3px solid var(--el-acc); outline-offset: 2px; }

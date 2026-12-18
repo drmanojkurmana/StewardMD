@@ -320,6 +320,7 @@
     keep(sp.i, v);
     var a = img(sp.i), b = sp.j > sp.i ? img(sp.j) : null;
     if (!a && !b) return false;
+    if ((a && A.up) || (b && B.up)) st.medium = "AI simulation";
     last = { im: a || b, fr: a ? A : B };
     if (!a) { a = b; A = B; b = null; }
     var mid = function (fr) { return fr.lumen && fr.cx != null ? [fr.cx, fr.cy] : [0.5, 0.5]; }, q = LV.still(), seg = M.segAt(rt, v.s);
@@ -375,9 +376,10 @@
     var rc = CFG[st.routeId], segs = M.ROUTES[st.routeId].segments, u = idxAt(d, segs, st.s, rc.rev, rc.alias);
     var q = stepAt(d, u), i = q.i, j = q.j, f = q.f;
     var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, fr = d.frames[i];
-    // Throat frames ("up") are drawn larger from the start of a case (frame 8) on, so the tip has room to bring the
-    // opening to the middle; further out the whole larynx shows.
-    var S0 = R * (fr && fr.up ? 2.45 + 0.45 * Math.max(0, Math.min(1, (fr.t + f - 8) / 5)) : 2.2);
+    // Throat frames ("up"): a case starts (frame 8) with the larynx in the middle and the opening low in the view, room to
+    // look into each pyriform fossa; steering down or going on brings the opening to the middle.
+    var k = fr && fr.up ? fr.t + f : 0, S0 = R * (fr && fr.up ? 2.45 + 0.5 * Math.min(1, k / 8) : 2.2);
+    if (fr && fr.up) py += 0.6 * c.y * R * Math.max(0, Math.min(1, (11 - k) / 3));
     // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
     // way to steer. The throat only turns with the twist, so the larynx stays the right way up. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
     var tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
@@ -413,11 +415,19 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
-      if (st.retro) return drawRetroReal(ctx, st, cx, cy, R);
+      if (st.retro) {
+        var ok = drawRetroReal(ctx, st, cx, cy, R);
+        if (ok) st.medium = "Video + simulation";
+        return ok;
+      }
       var lf = lesionFor(st);
-      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) return true;
+      if (lf && drawLesion(ctx, st, lf, cx, cy, R)) {
+        st.medium = clipOf(lf).ai ? "AI simulation" : "Clinical clip";
+        return true;
+      }
       if (!D[st.routeId] || (st.routeId === "ogd" && !covers(D.ogd, M.ROUTES.ogd.segments, st.s, false, CFG.ogd.alias))) return false;
       pick(st.routeId);
+      st.medium = "Video + simulation";
       if (drawLive(ctx, st, cx, cy, R)) return true;
       var sp = frameStep(data, st, cx, cy, R);
       keep(sp.i, st);
@@ -425,8 +435,10 @@
       if (!a && !b) {   // not loaded yet: hold the last picture, never flash the drawn wall
         if (!last) return false;
         ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        st.medium = "Frame pending";
         drawFrame(ctx, last.im, last.fr, sp.px, sp.py, sp.tq, sp.Sd, cx, cy, R); return true;
       }
+      if ((a && data.frames[sp.i].up) || (b && data.frames[sp.j].up)) st.medium = "AI simulation";
       last = { im: a || b, fr: data.frames[a ? sp.i : sp.j] };
       var deep = sp.rev ? a : b, shal = sp.rev ? b : a;
       // Ease towards the new angle (shortest way round) so a frame change never spins the picture.

@@ -1,13 +1,15 @@
 # Endoscopy Lab
 
+**Taking over? Read [[2026-12-18-endovision]] (`vault/handoff/`) first: what is not perfect, why, and what is next.**
+
 **Shown in the app as EndoVision (owner, 2026-12-17).** The hub is EndoVision; the simulator inside it is EndoSim; the
 clinical reporting module ([[Endoscopy Clinical Reporting]]) is EndoScribe. Code names, files, flags (`endolab`,
 `smd_endolab`, `endoreport`) are unchanged.
 
 An endoscopy simulator, in the spirit of the echo lab inside [[Kardia]] (EchoSuite Probe Lab, shown as "Echo Lab"), but
 original in look and content. The trainee drives an endoscope through the upper gut (OGD) or the colon, takes the
-standard photo set, then marks and grades what they see. Every view is built from a model of the route: no photographs,
-no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the Canvas 2D drawing stays as the fallback.
+standard photo set, then marks and grades what they see. The simulator combines a rendered route with clinical frames and generated teaching views.
+The separate atlas offers 954 cropped HyperKvasir images for comparison and blind self-review. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the Canvas 2D drawing stays as the fallback.
 
 - **Entry points:** Home tile `endolab` ("Endoscopy Lab", icon `gastroenterology`) · `ENDOLAB.open()`. Tool groups:
   Students section, Learn tab, Medicine branch, the gastro-hepatology specialty pack; search words such as endoscopy,
@@ -176,7 +178,7 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   patient position eases the flexures. Sim time runs 4 times real time, so a 6 minute withdrawal takes 90 seconds.
   `project()` is shared by the renderer and the tap test, so what is drawn is what can be tapped.
 - **Scoring:** reach, photo set, detection, classification (Paris 70% class, 30% size band), technique (wall time,
-  loop size, missed taps; scaled by distance covered), withdrawal time and all-round inspection, Boston scores.
+  loop size, missed taps; scaled by distance covered), clear viewing sectors during withdrawal (elapsed time is descriptive only), Boston scores.
 - **Content status:** `REVIEW = "ai_drafted"`. Overlay carries the small draft mark. Each case and scheme lists its
   references (Forrest 1974, Gralnek ESGE 2021, Lundell 1999, Paris 2003, Ferlitsch ESGE 2024, Lai 2009, Kaminski ESGE
   2017, Rey and Lambert 2001, Bisschops ESGE 2016). Needs a gastroenterologist's review before the mark comes off.
@@ -185,4 +187,13 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   the tap test's screen places, inward normals, near ring covers the view, 3D flag and fallback, ES5 and text rules,
   wiring). Frames were checked by rendering with headless-gl.
 - **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
-  (Prague), varices, a lower GI bleed case, landmark photos shown back as thumbnails, real lesion photos on the 3D wall.
+  (Prague), varices, a lower GI bleed case, real lesion photos on the 3D wall.
+- **Throat look-round (`edl62`, 2026-12-18):** a case opens on the larynx with the opening low in the view. At 8 to 10 cm
+  the tip can look into each pyriform fossa (`st.fossa`, coached, not scored). The slit stays shut until the sphincter
+  (16 cm), gapes briefly with a swallow every 7 s (`life().gape`, off with reduced motion), and the oesophagus behind it
+  is mirrored past its edges instead of streaked. Still ONE AI image (frames 896 px). "Left" and "right" are sides of the
+  view. No real throat footage is licensed: the clips the owner sent (YouTube pmIHVawWdlU, Instagram DTVFDbtk3vq) show no
+  open licence and were looked at for reference only.
+- **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
+  right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
+  video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.

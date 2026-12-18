@@ -25,7 +25,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6-ld1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-hs1-ld1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6-ld1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-hs1-ld1-tokx1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2474,7 +2474,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Clinical Documents */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinical_docs",["/clinical-docs.js?v=docs4-col1-wa1.598e7e3c41bc-hap1"],{deps:["specialty_kits"]});</script>
 <!-- Clinical review desk: clinicians approve or comment on AI-drafted protocols, kits and consent templates,
      then export the decisions (applied with scripts/apply-reviews.mjs). Flag smd_review_desk (default ON). -->
-<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1-hap1"],{deps:["specialty_kits","kb_protocols","bulletins"]});</script>
+<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1-hap1-tcl1"],{deps:["specialty_kits","kb_protocols","bulletins"]});</script>
 <!-- Clinical Bulletins: signed practice updates on the disease reader (flag smd_kb_bulletins, default off)
      + the Review Desk signing tab. docs/CLINICAL_AUTO_UPDATE_ENGINEERING_SPEC.md -->
 <script>/* smd_lazy_boot: Clinical Bulletins */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("bulletins",["/bulletins.js?v=bl6-cme1","/bulletins-desk.js?v=bl10"]);</script>
@@ -2712,7 +2712,7 @@ window.openExternal = function (u) {
 <script src="/screen-fit.js?v=fit1" defer></script>
 <script src="/blur-up.js?v=pm2" defer></script>
 <script src="/launch-morph.js?v=pm2" defer></script>
-<script>/* smd_lazy_boot: Clinical Workspaces */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("workspaces",["/workspaces.js?v=gold1051-wsroute-surgx1-energy1-esc1-neo1-mkai1-mkw1-ipad2-dsh1","/ws-surgery.js?v=gold363-dsh1","/ws-ent.js?v=gold363-dsh1","/ws-ophthalmology.js?v=gold363-dsh1","/ws-obstetrics_gynaecology.js?v=gold363-dsh1","/ws-urology.js?v=gold363-dsh1","/ws-dentistry_omfs.js?v=gold363-dsh1","/ws-paediatrics.js?v=gold363-dsh1"]);</script>
+<script>/* smd_lazy_boot: Clinical Workspaces */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("workspaces",["/workspaces.js?v=gold1051-wsroute-surgx1-energy1-esc1-neo1-mkai1-mkw1-ipad2-dsh1-tokx1","/ws-surgery.js?v=gold363-dsh1","/ws-ent.js?v=gold363-dsh1","/ws-ophthalmology.js?v=gold363-dsh1","/ws-obstetrics_gynaecology.js?v=gold363-dsh1","/ws-urology.js?v=gold363-dsh1","/ws-dentistry_omfs.js?v=gold363-dsh1","/ws-paediatrics.js?v=gold363-dsh1"]);</script>
 <!-- Clinical vocabulary registry (SMD_VOCAB) + ICU dashboard + collab backend -->
 <script>/* smd_lazy_boot: ICU Workstation */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icu",["/clinical-vocab.js?v=gold363","/icu.js?v=hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5-hap1-dsh1","/discharge-ghis.js?v=dg1-dsh1","/icu-crypto.js?v=secicu1","/icu-collab.js?v=gold455-energy1-grp1-secicu2"],{deps:["calculators","drugs_ddi"],onLoad:function(){if(window.INF&&window.ICU&&window.ICU.open)window.INF.openDashboard=window.ICU.open;}});</script>
 
@@ -3270,9 +3270,9 @@ window.openExternal = function (u) {
 <script src="/image-zoom.js?v=iz2-nosave1" defer></script>
 <script src="/prep-viewer.js?v=pv-wm2-nosave1-rdfleg1" defer></script>
 <!-- Tokós: only the loader at boot; the engine and Tokós files load on first open (tokos-loader.js) -->
-<script src="/tokos-loader.js?v=tok22" defer></script>
+<script src="/tokos-loader.js?v=tok23" defer></script>
 <!-- Endoscopy Lab: only the loader at boot; the model, renderer and screens load on first open (endolab-loader.js) -->
-<script src="/endolab-loader.js?v=edl61-and2" defer></script>
+<script src="/endolab-loader.js?v=edl63-and2" defer></script>
 <script src="/endoreport-flags.js?v=erp2" defer></script>
 <script src="/endoreport-loader.js?v=erp7" defer></script>
 <!-- PrepNucleus: only the loader at boot; prep.css, specialty-core.js and prep.js load on first open (prep-loader.js).
