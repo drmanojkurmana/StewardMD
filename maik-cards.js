@@ -193,6 +193,8 @@
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
+  /** The protocol id of the illness a message names. Illness names only: the protocols' own search words also hold drugs and tests. */
+  function protocolOf(q) { var d = named(q); return (d && _protos && _protos[d]) || ""; }
   /** Every stored name of the same disease ("cap" -> "pneumonia", "community acquired pneumonia", ...). */
   function aliases(name) {
     var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
@@ -260,7 +262,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);
