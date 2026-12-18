@@ -768,7 +768,9 @@
     h.push('  <div class="rmd-screen-header">');
     h.push('    <div>');
     h.push('      <h2 class="rmd-screen-title">Plan my study</h2>');
-    h.push('      <p class="rmd-screen-subtitle">Sample size, ethics committee application, consent form, and trial registry.</p>');
+    h.push('      <p class="rmd-screen-subtitle">' + (isTrialProject(proj)
+      ? 'Sample size, ethics committee application, consent form, and trial registry.'
+      : 'Sample size, ethics committee application, and consent form.') + '</p>');
     h.push('    </div>');
     h.push('    <div>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>');

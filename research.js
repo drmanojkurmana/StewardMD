@@ -3758,6 +3758,13 @@
     }
   };
 
+  function stepTipFor(screenName, proj) {
+    if (screenName === "plan" && proj && studyKey(proj) !== "rct") {
+      return "Calculate sample size, draft ethics, and consent";
+    }
+    return STEP_TIPS[screenName] || "";
+  }
+
   var STEP_TIPS = {
     plan: "Calculate sample size, draft ethics, consent, and CTRI",
     studies: "Add the studies to combine",
@@ -4183,7 +4190,7 @@
     }
     if (info && idx >= 0 && !(proj && proj.tutorial) && helpPrefs()[screenName] !== "closed") {
       var seen = seenPrefs();
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
@@ -4270,7 +4277,7 @@
       }
       banner.setAttribute("data-rmd-step-locked", "1");
     } else {
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       if (textEl) {
         textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
@@ -4557,12 +4564,19 @@
             return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
           }).catch(function () { return null; })
         : Promise.resolve(null);
+      var readCtriRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "ctri", "registration").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "ctri", "registration").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
-        readIecRec
+        readIecRec,
+        readCtriRec
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -4583,7 +4597,8 @@
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
       var iecRec = res[4] || null;
-      var formatCheck = res[5] || null;
+      var ctriRec = res[5] || null;
+      var formatCheck = res[6] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4677,6 +4692,23 @@
           screen: "iec"
         });
       }
+      if (typeKey === "rct") {
+        var ctriRawNum = String((ctriRec && (ctriRec.ctriNumber || ctriRec.number)) || "").trim().toUpperCase();
+        var ctriIsRef = /^REF\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriFormatOk = /^CTRI\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriStatus = String((ctriRec && ctriRec.status) || "").toLowerCase();
+        var ctriDone = ctriFormatOk && ctriStatus === "registered";
+        items.push({
+          done: ctriDone,
+          yes: "Trial registration (CTRI) is recorded (" + ctriRawNum + ").",
+          no: ctriIsRef
+            ? "CTRI number is a submission reference (" + ctriRawNum + "), not your final registration number. Update it on the CTRI step."
+            : (ctriRawNum && !ctriFormatOk
+              ? "CTRI registration number (\"" + ctriRawNum + "\") does not match CTRI/YYYY/MM/XXXXXX. Check it on the CTRI step."
+              : "Trial registration (CTRI) is not recorded yet. ICMJE journals require prospective registration before enrolment."),
+          screen: "ctri"
+        });
+      }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
       var allDone = true;
       var missingCount = 0;
@@ -4699,7 +4731,7 @@
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : "Fill in the study counts"));
+        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : (firstMissing === "ctri" ? "Record CTRI registration" : "Fill in the study counts")));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
       }
       h += '</div>';
