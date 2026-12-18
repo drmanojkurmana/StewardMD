@@ -1194,3 +1194,48 @@ test('a raised tool cannot secure the snare and a completed review is immutable'
   M.therapyStep(q,'stop'); M.energyStep(q,0.1,true);
   assert.equal(JSON.stringify(q),before);
 });
+
+test('contact indents the local patch, rebounds after release and blocks overpressure',()=>{
+  const peaks=[];
+  for(const site of Object.keys(M.SITES)){
+    const q=M.newTherapy('standard',site);
+    q.x=4.5; q.gap=-2;
+    M.therapyStep(q,'lift');
+    assert.equal(q.phase,'lift');
+    q.gap=-1;
+    for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+    const z=M.patchHeight(q.patch,q.x,0);
+    assert.ok(z < -0.01 && z<M.patchHeight(q.patch,-4,0));
+    peaks.push(z);
+    q.gap=2;
+    assert.equal(M.contactSites(q).length,0);
+    for(let i=0;i<90;i++) M.advancePatch(q,1/60);
+    assert.ok(Math.abs(M.patchHeight(q.patch,q.x,0))<0.001);
+    q.gap=0; q.phase='snare';
+    assert.equal(M.contactSites(q).length,24);
+    q.phase='close';
+    assert.equal(M.contactSites(q).length,2);
+    q.angle=NaN;
+    assert.equal(M.contactSites(q).length,0);
+  }
+  assert.ok(new Set(peaks).size>=3);
+});
+
+test('each therapeutic site starts in view and produces valid geometry under load',()=>{
+  for(const [site,profile] of Object.entries(M.SITES)){
+    const s=R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=profile.at-1.6; s.findings[0].at=profile.at;
+    s.tipX=0;s.tipY=0.34;s.air=0.92;
+    const q=s.snare=M.newTherapy('standard',site);
+    s.camera=GL.therapyCamera(s);s.camera.roll=profile.angle;
+    assert.ok(GL.fieldClear(s,3.2),site);
+    for(const phase of ['lift','snare','control','close']){
+      q.phase=phase;
+      M.advancePatch(q,0.1);
+      const b=GL.buildScene(s,3.2,{force:true}).buf;
+      assert.ok(b.nv>0 && b.nv<20000);
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+    }
+  }
+});

@@ -197,7 +197,7 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
 - **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
   right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
   video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
-- **EndoVision dark mode and organ cut-outs (`edl68-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+- **EndoVision dark mode and organ cut-outs (`edl69-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
   was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
   Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
   `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
@@ -215,3 +215,11 @@ The two closure targets, net position and specimen label are exercise checks. Th
 The virtual pedal applies a fictional cumulative heat model. Hold to activate and release to pause. The contact check uses model coordinates and the visibility guard checks projection into the field. It does not detect every occlusion.
 Division gradually narrows the tissue, exposes the bed and releases a separate specimen mesh. These effects have no validated relationship to generator settings, tissue depth, thermal spread or clinical timing. The model omits delayed complications and patient management.
 Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
+
+### edl67 therapeutic contact
+
+The ascending colon, transverse colon, sigmoid and rectum each have a different approach angle, fold contour and simulated stiffness. Each supports the three scenario branches. Specimen labels follow the selected site.
+
+A 33 by 33 spring grid responds to the needle, 24 snare points or two clip jaws. Positive tool lift releases contact. Pressing below -1 blocks the action. The needle and open loop sample the same raised surface as the lesion. The wall material combines generated texture with filtered REAL-Colon detail. See assets/endolab/CREDITS.md.
+
+The stiffness, displacement and pressure limits are illustrative. They have no calibrated relationship to force, tissue injury or generator settings.
