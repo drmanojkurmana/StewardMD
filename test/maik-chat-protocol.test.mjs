@@ -149,6 +149,15 @@ test("a strong match goes above the answer only when it is an act-now line", asy
   assert.doesNotMatch(await say("28F G2P1 at 34 weeks, BP 170/114, severe headache, urine protein 3+, pre-eclampsia. magnesium dose", "4 hours into MgSO4 maintenance her respiratory rate drops to 10/min and patellar reflexes are absent. urine output 20 mL/hr. immediate steps?"), /maintenance: 5 g/);
   assert.match(await say("68m chronic smkr k/c/o copd came wth inc sob n yelow sputum x3d. spo2 84% on ra, rr 28, b/l wheeze+. nurse put 10L non rebrether mask, spo2 now 98% bt pt geting drowsy. y??"), /^[^\n]*\n- Controlled oxygen to a target SpO2 of 88 to 92%/);
 });
+// From the common-questions set (POSEIDON topics, 2026-12-19).
+test("common questions: severe asthma, where to admit, iron deficiency from its numbers", async () => {
+  const p = (q) => ({ question: q, asked: q, history: [] }), say = (q) => L.protocolSays(p(q));
+  const a = await say("30f acute severe asthma in er, can't complete sentences, spo2 90. what to give");
+  assert.match(a, /\n- Severe: salbutamol/); assert.doesNotMatch(a, /pregnan/i);
+  assert.match(await say("70f pneumonia, confused, urea 60, rr 32, bp 88/50. where to admit"), /\n- ICU or HDU for any major/);
+  assert.equal(L.chatProtocol(p("32f hb 8.2 mcv 68 ferritin 6. treatment and how long"), P).id, "iron-deficiency-anaemia");
+  assert.notEqual((L.chatProtocol(p("ferritin 900 with fever, what next"), P) || {}).id, "iron-deficiency-anaemia");
+});
 test("kidney and Child-Pugh do not make an adult a child", () => {
   for (const q of ["pain relief that won't hurt his kidneys", "meropenem in chronic kidney disease", "HCC, Child-Pugh A cirrhosis", "woman of child-bearing age"]) assert.equal(L.isChildQ(q), false, q);
   for (const q of ["dose for a child", "kid with fever", "children with asthma", "3yr old boy", "childhood asthma"]) assert.equal(L.isChildQ(q), true, q);

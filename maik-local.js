@@ -241,10 +241,16 @@
    * Twelve doses in a row: the longest real list, warfarin tablet strengths, has nine. */
   var LADDER = /(?:\d[\d,.]*\s*(?:mg|mcg|\u00b5g|g|ml|units?|iu|mmol|meq)\b[^\d\n]{0,14}){12}/i;
   function runawayAt(line) {
-    var m = LADDER.exec(line);
+    var m = LADDER.exec(line) || /(?:\d+(?:\.\d+)?,\s*){18}/.exec(line);   // or 18 bare numbers in a row ("at weeks 4, 8, 12, ...")
     if (m) return m.index;
     m = /([^\n|]{6,60}?)\1{4}/.exec(line);
-    return m && /[a-z]{3}/i.test(m[1]) ? m.index : -1;
+    if (m && /[a-z]{3}/i.test(m[1])) return m.index;
+    // The same words with the numbers changing ("10 mg/kg daily for 3 days, then 5 mg/kg daily for 3 days, ...", Mac replay 2026-12-19): eight copies.
+    var at = [], bare = String(line).replace(/\d+(?:\.\d+)?/g, function (n, i) { at.push([i, n.length]); return "#"; });
+    m = /([^\n|]{6,60}?)\1{7}/.exec(bare);
+    if (!m || !/[a-z]{3}/i.test(m[1])) return -1;
+    var pos = m.index; at.some(function (a) { if (a[0] >= pos) return true; pos += a[1] - 1; return false; });
+    return pos;
   }
   function cutRunaway(line) {
     var at = runawayAt(line);
@@ -1839,6 +1845,8 @@
     var k = /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(\d{1,2}(?:\.\d+)?)\b/i.exec(q);
     if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10) return "hyperkalaemia";
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
+    var fe = /\bferritin\s*(?:of|is|was|=|:)?\s*(\d{1,4}(?:\.\d+)?)/i.exec(q);
+    if (fe && +fe[1] < 30 && !PREG_Q.test(q)) return "iron-deficiency-anaemia";
     for (var i = 0; i < CLUES.length; i++) if (CLUES[i][1].test(q) && !(CLUES[i][2] && CLUES[i][2].test(q))) return CLUES[i][0];
     var fit = /\b(?:fit(?:s|ing|ting)|seiz\w*|convuls\w*)\b[^.]{0,25}?\b(\d{1,3})\s*min/i.exec(q);
     if (fit && +fit[1] >= 5) return "status-epilepticus";
@@ -1886,14 +1894,16 @@
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
-  var NEW_ILL = /\b(?:imm(?:ed\w*)?|stat)\b|\bbp ?[4-8]\d ?\//i;   // "immediate orders", or a systolic below 90
+  // "immediate orders", a systolic below 90, a saturation of 90 or less, or words that mean the same
+  var NEW_ILL = /\b(?:imm(?:ed\w*)?|stat)\b|\bbp ?[4-8]\d ?\/|\bspo2 ?(?:is |of |only )?(?:[5-8]\d|90)\b|\b(?:acute severe|life[- ]threatening|silent chest|unconscious|in shock)\b/i;
   // When to END a treatment ("Stop IV fluids when BP is normal"), not a "must not".
   var END_LINE = /^(?:stop|reduce|taper|discharge|step down|de-?escalate)\b[^.;:]*\b(?:when|once|after|within)\b/i;
+  var PREG_Q = /\bpregnan|\bgestation|\btrimester|\b(?:breast\s?feed|lactat)|\bantenatal|\bpostpartum|\blabou?r room|\bg\d ?p\d|\bupt\b|\b\d+ ?(?:wks?|weeks?) (?:preg|gest)/i;
   function protocolScored(d, q, now) {
     var add = "", ward = foldSp(wardWords(q)).split(/[^a-z]+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.slice(0, 6); }), sg = LOW_SUGAR.exec(q || "");
     if (sg && +sg[1] < 70) add += " glucose dextrose";   // "rbs came 42" never reached the protocol's dextrose line (a fitting child, iPhone 2026-12-19)
     if (/\blys(?:e|is|ed|ing)\b|\bthromboly/i.test(q || "")) add += " fibrinolysis contraindications";
-    var kid = isChildQ(q || "") , gotIv = /\b(?:got|have|has|secured|now) (?:an? )?(?:iv|i\.v\.?|line|access)\b/i.test(now || ""), ill = ILL_NOW.test(now || ""), noIv = /\b(?:no|without|cant get|can't get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(now || q || "");
+    var preg = PREG_Q.test((q || "") + " " + (d.title || "")), kid = isChildQ(q || "") , gotIv = /\b(?:got|have|has|secured|now) (?:an? )?(?:iv|i\.v\.?|line|access)\b/i.test(now || ""), ill = ILL_NOW.test(now || ""), noIv = /\b(?:no|without|cant get|can't get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(now || q || "");
     if (/\b(?:still|persist\w*|not (?:stop\w*|respond\w*|improv\w*|better)|no (?:response|improvement)|failed)\b/i.test(now || q || "")) add += " continues further fails persists";
     if (noIv) add += " access";
     var ws = foldSp(String(q || "") + add).split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate|only|just|told|came|having|pain|then|them|they|also|dist|hosp|hospital|giving|gave|started)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
@@ -1906,6 +1916,8 @@
       if (gotIv && /\bno iv access/.test(t)) a.s -= 3;
       if (kid && /\bchild|\bmonths?\b|\binfants?\b/.test(t)) a.s += 1;   // "3yr old 14kg, 1st drug": the age-band dose was never picked
       if (noIv && /\bno iv access|buccal|intranasal/.test(t)) a.s += 1;
+      // "Acute severe asthma in pregnancy" was the whole answer for a woman who is not pregnant (2026-12-19).
+      if (a.k === "special" && ((/\bpregnan|breastfe|lactat/.test(t) && !preg) || (/^(?:child|infant|neonat)/.test(t) && !kid))) a.s = 0;
       // A "must not" line that names something in the question decides the answer: it goes before general lines.
       if (a.s > 0.3 && !END_LINE.test(a.t) && /^(?:absolute )?contraindic|^(?:do not|never|avoid|stop|limit)\b/i.test(a.t)) a.s += 1; });
     return all.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
@@ -2418,6 +2430,7 @@
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
         var first = decisive(d, q), top = first.length ? first : bedside(pkg, { passages: [{ protocol: p.id }] }) ? (NEW_ILL.test(q) && !h.length ? nowLines(d, pkg) : ruleFor(d, q)) : [];
+        if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
         if (!top.length) return "";
         // What else the protocol says about the words in THIS question, never about the ones before it.
         if (first.length) nowLines(d, pkg).forEach(function (t) { if (top.indexOf(t) < 0 && top.length < 4 && !(LYSE_Q.test(q) && /^absolute contra/i.test(t))) top.push(t); });
@@ -2425,12 +2438,16 @@
       });
     }).catch(function () { return ""; });
   }
+  var PLACE_Q = /\b(?:where (?:to|do i|should i|shd i) (?:admit|treat)|(?:needs?|does (?:he|she|it) need|shift to|admit (?:to|in)) (?:the )?(?:icu|hdu|ward)|icu or|ward or|send (?:him|her|them|pt|patient)?\s?home|discharge (?:him|her|the patient|pt)|(?:can|should|shd) (?:i|we|he|she) (?:be )?(?:admit|discharge|refer))/i;
   function nowLines(d, pkg, sure) {
     var now = String(pkg && pkg.question || ""), past = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" "), kid = isChildQ(now) || isChildQ(past);
     // A dengue patient in shock was shown "stop or reduce IV fluids" and the discharge line (Mac replay 2026-12-19): only lines about acting now.
-    var all = protocolScored(d, now + (kid ? " child" : ""), now).filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t); });
+    var all = protocolScored(d, now + (kid ? " child" : "") + (PREG_Q.test(past) ? " pregnant" : ""), now);
+    // "Where to admit?", "can I send him home?": the protocol's own admission and discharge lines, not its list of tests.
+    if (PLACE_Q.test(now)) return all.filter(function (a) { return /^(?:escalate|disposition)$/.test(a.k); }).slice(0, 3).map(function (a) { return a.t; });
+    all = all.filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t); });
     // A new emergency gets the protocol's immediate steps. Later in the chat it may be a complication of them, so the words must match.
-    var first = !past && ILL_NOW.test(now) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
+    var first = !past && (ILL_NOW.test(now) || NEW_ILL.test(now)) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
     // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
     first = first.slice(0, 4).sort(function (a, b) { return a.i - b.i; });
     return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate"); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
