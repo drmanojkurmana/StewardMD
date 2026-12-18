@@ -225,6 +225,15 @@ try {
         const bad6 = await ev(CONTRAST('.edl-overlay.on'));
         ok(bad6.length === 0, `${tag}: Photo atlas text readable (${bad6.slice(0, 5).join(' | ')})`);
         await shot(`${tag}-atlas`);
+        const cred = await ev(`(() => { const o = document.querySelector('.edl-overlay.on'); const b = o.querySelector('.smd-attrib');
+          return { visible: /Borgli|CC BY|osf\\.io/.test(o.innerText.replace(b ? b.innerText : '', '')), btn: !!b }; })()`);
+        ok(!cred.visible && cred.btn, `${tag}: atlas credit is behind the attribution line, not printed (${JSON.stringify(cred)})`);
+        if (cred.btn) {
+          await click('.edl-overlay.on .smd-attrib'); await sleep(600);
+          ok(await ev(`(() => { const d = document.querySelector('.smd-attrib-sheet'); return !!d && /HyperKvasir|Borgli/.test(d.innerText) && /CC BY 4\\.0/.test(d.innerText); })()`), `${tag}: tapping it shows the HyperKvasir credit and licence`);
+          await shot(`${tag}-atlas-credit`);
+          await ev(`(document.querySelectorAll('.smd-attrib-sheet').forEach((d) => d.remove()), 1)`);
+        }
       }
 
       await openHub();

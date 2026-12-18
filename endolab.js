@@ -33,6 +33,11 @@
   };
   var PHOTO_TOPICS = { ogd: ["la-a", "la-bd", "zline", "cardia", "pylorus"], colon: ["polyp", "caecum", "ileum", "retro-rectum"] };
   var PHOTO_REF = "Real endoscopy photos from HyperKvasir (CC BY 4.0, osf.io/mh9sj): Borgli H, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data 2020;7:283.";
+  /* Owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen". Under a photo the credit
+     is the app's one quiet "Image attribution and license" line (smd-attrib.js); the full reference stays in the debrief. */
+  function photoCredit() {
+    return G.SMD_ATTRIB ? '<p class="edl-ph-ref">' + G.SMD_ATTRIB.link({ cr: "Borgli H, et al. HyperKvasir, Sci Data 2020;7:283", li: "CC BY 4.0", u: "https://osf.io/mh9sj/" }) + "</p>" : "";
+  }
   function photosOn() { try { return G.localStorage.getItem("smd_endolab_photos") !== "0"; } catch (e) { return true; } }
   // The topic that matches the view: a visible finding first, then the landmark the tip is at.
   function photoKey(s) {
@@ -128,7 +133,7 @@
       html += '<div class="ev-actions">' + (blind ? (revealed ? atlasButton("miss", "Review again") + atlasButton("match", "Matched", true) : atlasButton("reveal", "Reveal label", true)) :
         atlasButton("prev", "Previous") + atlasButton("pin", a.pin ? "Unpin" : "Compare") + atlasButton("next", "Next", true)) + '</div>';
     }
-    html += '<p class="edl-ph-ref">Labels apply to the original images. Cropping can hide findings. These examples cannot confirm histology or competence.</p><p class="edl-ph-ref">' + esc(PHOTO_REF) + '</p></div></div>';
+    html += '<p class="edl-ph-ref">Labels apply to the original images. Cropping can hide findings. These examples cannot confirm histology or competence.</p>' + photoCredit() + '</div></div>';
     paint(html);
     $("evTopic").onchange = function () { atlasStart(this.value); };
     var focus = root().querySelector(".ev-counter") || $("evTopic");
@@ -184,7 +189,7 @@
       var on = k === key;
       return '<button class="edl-opt' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="phgo" data-id="' + k + '" data-i="0">' + esc(PHOTOS[k].title) + "</button>";
     }).join("") + "</div>" +
-      '<p class="edl-ph-ref">Reference: ' + esc(PHOTO_REF) + "</p>";
+      photoCredit();
     closeSheet(); openSheet(html, { photo: key });
   }
   function octCls() { return G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() ? " edl-oct" : ""; }
