@@ -1165,7 +1165,7 @@
    * "rasburicase 10-20 mg IV every 12 hours" under the own-knowledge heading; usual dose ~0.2 mg/kg daily).
    * Marked, not removed: showing MaiK's own knowledge under its heading is an owner decision. `dropped`
    * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
-  var DOSE_UNCHECKED = " (dose not checked against the Knowledge Base)";
+  var DOSE_UNCHECKED = " (dose not checked: confirm it in the Drug Database)";
   var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
   function stripDoseLines(s) {
     var dropped = false;
@@ -1205,9 +1205,10 @@
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
   var DOSE_FIG = /\d\s*(?:\*\*)?\s*(?:mg|mcg|µg|g|ml|iu|units?|mmol|meq|u)\b/i;
-  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the Knowledge Base. Confirm every dose before treating.";
-  var DOSE_BOOK_OFF = "Doses here were not checked: the offline Knowledge Base is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose before treating.";
-  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in the Knowledge Base, so it is not shown. Check the dose before treating.";
+  var DOSE_NO_BOOK = "Doses here were not checked: this model does not read the Knowledge Base. Confirm every dose in the Drug Database before treating.";
+  var DOSE_BOOK_OFF = "Doses here were not checked: the offline Knowledge Base is switched off. Turn on \"Check answers against the Knowledge Base\" in MaiK settings, and confirm every dose in the Drug Database before treating.";
+  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in the Knowledge Base, so it is not shown. Check the dose in the Drug Database before treating.";
+  var DOSE_OPEN = "MaiK wrote these doses from memory. Confirm every dose in the Drug Database before treating.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
   var REGEN_NUDGE = "\nState only the drugs, doses and figures that appear in the reference material above. Where it does not cover part of the question, say that detail varies and to verify it locally; never mention the material.";
@@ -1946,6 +1947,15 @@
     }
     return next();
   }
+  /* The dose calculator is loaded on first use (lazy-boot.js): until it was opened, SMD_DOSECALC was a stub with no load(), and an offline
+   * dose question never saw its 1,554 drugs (iPhone 2026-12-18). -> Promise<find|null>, never rejects. */
+  function doseFinder() {
+    function ready() { var D = window.SMD_DOSECALC; return D && D.load && D.find ? D.load().then(function () { return D.find; }) : null; }
+    try {
+      var B = window.SMD_LAZY_BOOT;
+      return Promise.resolve(ready() || (B && B.load ? B.load("dose_calc").then(ready) : null)).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
   /* -> Promise<passage[]>, never rejects. */
   function drugEvidence(pkg) {
     try {
@@ -1954,7 +1964,7 @@
       var names = w.SMD_DRUGLINK.drugsIn(q).slice(0, 3).map(function (d) { return { g: d.generic, n: d.name || d.generic }; });
       var many = names.length > 1;
       if (!names.length || (!many && !DRUG_DOSE_Q.test(q) && !PREG_Q.test(q))) return Promise.resolve([]);
-      var DC = w.SMD_DOSECALC, findP = (DC && DC.load && DC.find) ? DC.load().then(function () { return DC.find; }, function () { return null; }) : Promise.resolve(null);
+      var findP = doseFinder();
       var pregP = PREG_Q.test(q) ? pregnancyPassage(names[0], LACT_Q.test(q)).catch(function () { return null; }) : Promise.resolve(null);
       var monoP = !many ? monoPassage(names[0], q).catch(function () { return null; }) : Promise.resolve(null);
       return Promise.all([findP, pregP, monoP]).then(function (r) {
@@ -2065,7 +2075,49 @@
     return ln.join("\n");
   }
   var HOT_NOTE = "This answer stopped early because the phone is too hot. Let it cool, then ask for the rest.";
+  /* THE DATABASE'S OWN DOSE (owner 2026-12-18: "show with a warning and ask them to go to drug database"). After "Status epilepticus", "she is
+   * pregnant" the model wrote lorazepam 2 mg/kg, max 40 mg (iPhone 15 Pro); the database says 4 mg IV. Any answer that carries an unchecked
+   * dose now opens with the stored dose of each drug it doses: the rows for the illness being discussed, else the drug's usual dose, named so. */
+  var DB_HEAD = "## Doses from the StewardMD Drug Database";
+  var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
+  function doseWords(s) { return Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); }); }
+  function doseHits(s, words) { s = String(s || "").toLowerCase(); return words.filter(function (w) { return s.indexOf(w) >= 0; }).length; }
+  function dbDoseLine(n, words, child, find) {
+    var dr = find ? find(n.g) : null, md = child ? null : formularyEntry(n.g), say = "- **" + n.n + "**: ";
+    var rows = (dr && dr.rows || []).filter(function (x) { return x.d && (child ? /child|neonat|infant/.test(x.pop) : /adult|any/.test(x.pop) || /\badult/i.test(x.ctx || "")); });
+    var own = rows.map(function (x, i) { return { x: x, i: i, h: doseHits(x.ctx + " " + x.rt, words) }; }).filter(function (o) { return o.h; })
+      .sort(function (a, b) { return b.h - a.h || a.i - b.i; }).slice(0, 2).map(function (o) { return o.x.ctx + (o.x.rt ? " (" + o.x.rt + ")" : "") + ": " + o.x.d + (o.x.t && o.x.d.indexOf(o.x.t) < 0 ? ", " + o.x.t : ""); });
+    if (md && doseHits(md.dose, words)) own = [md.dose.replace(/\.\s*$/, "")];
+    if (own.length) return say + own.join("; ") + ".";
+    var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
+    if (usual) return say + "no dose listed for this illness. Adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
+    return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
+  }
+  /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
+  function dbDoses(text, pkg) {
+    try {
+      var D = window.SMD_DRUGLINK; if (!D || !D.drugsIn) return Promise.resolve("");
+      var said = String(text || "").replace(/([.!?])\s+(?=[A-Z(])/g, "$1\n").replace(/\*/g, "").split("\n"), last = "";
+      // "Allopurinol is first line. The usual dose is 300 mg": a dose with no drug in its own sentence belongs to the one named before it.
+      said = said.map(function (ln) { var own = D.drugsIn(ln).length, dose = DOSE_IN_TEXT.test(ln), out = dose ? (own ? ln : last) : ""; if (own) last = ln; return out; }).join("\n");
+      var names = D.drugsIn(said).slice(0, 5).map(function (d) { return { g: d.generic, n: d.name || d.generic }; });
+      if (!names.length) return Promise.resolve("");
+      var q = String(pkg && pkg.question || ""), words = doseWords(q + " " + heldTopic(pkg)), past = (pkg && pkg.history || []).map(function (t) { return t && t.q || ""; }).join(" ");
+      if (!words.length || heldTopic(pkg)) words = words.concat(doseWords(past));
+      var child = isChildQ(q) || (!!heldTopic(pkg) && isChildQ(past));
+      return doseFinder().then(function (find) {
+        return DB_HEAD + "\n" + names.map(function (n) { return dbDoseLine(n, words, child, find); }).join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
+      }).catch(function () { return ""; });
+    } catch (e) { return Promise.resolve(""); }
+  }
+  function doseOpen(t) { return t.indexOf(DB_HEAD) < 0 && [DOSE_UNCHECKED, DOSE_OPEN, DOSE_NO_BOOK, DOSE_BOOK_OFF].some(function (m) { return t.indexOf(m) >= 0; }); }
   function answer(pkg, opts, onDelta) {
+    return answerOnce(pkg, opts, onDelta).then(function (r) {
+      if (!r || !r.text || !doseOpen(r.text)) return r;
+      return dbDoses(r.text, pkg).then(function (s) { if (s) r.text = s + "\n\n" + (/^(?:#|From MaiK)/.test(r.text) ? "" : "## Answer\n") + r.text; return r; });
+    });
+  }
+  function answerOnce(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
     var packId = (opts && opts.pack) || currentPack();
@@ -2487,7 +2539,7 @@
         else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
           if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
             var _free = stripDoseLines(text);
-            text = (_free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" : "") + DOSE_LEFT_OUT;
+            text = _free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" + DOSE_OPEN : DOSE_LEFT_OUT;
           } else text += "\n\n" + (ragLinkedPref() ? DOSE_NO_BOOK : DOSE_BOOK_OFF);
         }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
@@ -4364,7 +4416,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, collapseRepeats: collapseRepeats, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

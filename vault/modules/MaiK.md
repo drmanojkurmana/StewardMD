@@ -714,3 +714,11 @@ laryngectomy for nasopharyngeal carcinoma.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
 - **Kidney follow-up (2026-12-18, flag `smd_maik_kidney`, "0" turns it off):** "he also has CKD" inside a protocol chat is answered by `composeKidney` in `maik-cards.js`: that protocol's own kidney lines and whole drug rows, word for word, no model. A protocol with none says so and names no drug. Spelling the question out for the model was tried first and gave unsafe advice (avoid salbutamol in asthma, avoid penicillin in leptospirosis). `drug-dose.js` renal data is online-only, so it cannot help offline. Other added illnesses still go to the model. Tests: `test/maik-cards-kidney.test.mjs`.
 - **Mistakes and referral follow-ups (2026-12-18):** "what mistakes should I avoid" lays out the protocol's pitfalls section; "when do I refer" lays out its referral, ICU and specialist lines (`composeRefer`), only when one is in the escalate section or starts with refer, admit, ICU or transfer. No model. "Which single test" still goes to the model.
+- **Pregnancy and liver disease follow-ups (2026-12-18):** "she is pregnant" and "he also has cirrhosis" use the same path as kidney disease (`ALSO`, `composeAlso`; same flag `smd_maik_kidney`). Protocol lines and drug rows word for word. If the protocol is silent, or two such illnesses are named together, the model answers. Blood-test lines ("renal and liver function", "pregnancy test") do not count as advice. No regex lookbehind here: iOS before 16.4 cannot parse it.
+
+## Unchecked doses show the Drug Database's dose (2026-12-18)
+Owner decision: a dose the model wrote that the Knowledge Base did not confirm stays visible, with a warning, and the answer opens with the
+stored dose of each drug it doses (`dbDoses` in `maik-local.js`, card "Doses from the StewardMD Drug Database"). Source: the ward formulary
+(`drugs.js`) and `data/dose-rules.json.gz`, matched to the illness under discussion; no match is said plainly. The dose calculator is lazy,
+so `doseFinder()` loads it: before this, offline drug questions could not see its 1,554 drugs until the calculator had been opened once.
+A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after it reaches the stored protocol.

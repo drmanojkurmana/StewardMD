@@ -43,7 +43,7 @@ test("searchQuestion spells out potassium/sodium values and mx/abx, but not vita
 test("stripDoseLines marks unchecked dose sentences, keeps unit-less targets and the rest", () => {
   const L = loadLocal();
   const r = L.stripDoseLines("- For high-risk TLS, rasburicase (10-20 mg IV every 12 hours) is used. Monitor potassium closely.\nTarget INR is 2.5-3.5.");
-  assert.match(r.text, /rasburicase \(10-20 mg IV every 12 hours\) is used \(dose not checked against the Knowledge Base\)\./);
+  assert.match(r.text, /rasburicase \(10-20 mg IV every 12 hours\) is used \(dose not checked: confirm it in the Drug Database\)\./);
   assert.match(r.text, /Monitor potassium closely\.$/m);
   assert.match(r.text, /Target INR is 2\.5-3\.5\.$/m);
   assert.doesNotMatch(r.text, /INR is 2\.5-3\.5 \(dose not checked/);
