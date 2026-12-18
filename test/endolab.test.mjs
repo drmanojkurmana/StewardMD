@@ -480,6 +480,17 @@ test('throat: the oesophageal opening is marked in every frame, widens into the 
   assert.match(M.coach(st), /opening is ahead/);
 });
 
+test('water: the jet crosses the view, lands, runs down and pools, then clears; suction drains it faster', () => {
+  const w0 = {}; vm.runInNewContext(read('endolab-water.js'), { window: w0, Math, Float32Array, Object });
+  const W = w0.ENDOLAB_WATER, run = (w, held, suction, sec) => { for (let t = 0; t < sec; t += 0.02) W.flow(w, held, suction, 0.02); return w; };
+  const w = run(W.fresh(), true, false, 0.06); assert.ok(w.lead > 0.2 && w.lead < 1 && w.hit === 0 && w.film === 0, 'nothing splashes before the jet lands');
+  run(w, true, false, 2.5); assert.ok(w.lead === 1 && w.hit === 1 && w.film === 1 && w.pool > 0.3 && w.bead === 1);
+  const a = Object.assign({}, w), b = Object.assign({}, w); run(a, false, false, 0.5); assert.ok(a.lead === 0 && a.hit === 0 && a.film > 0.7, 'the jet stops, the wall stays wet');
+  run(a, false, false, 1); run(b, false, true, 1.5); assert.ok(b.film === 0 && b.pool < a.pool, 'suction drains it faster');
+  run(a, false, false, 10); for (const k of ['lead', 'hit', 'film', 'pool', 'bead']) assert.equal(a[k], 0, k + ' clears');
+  assert.ok(/smd_endolab_water"\) !== "0"/.test(read('endolab-water.js')), 'kill switch');
+});
+
 test('living wall: forward path, motion fields, air, steering and quiet motion settings', () => {
   const w = {}; vm.runInNewContext(read('endolab-live.js'), { window: w, Math, JSON, Float32Array, Uint8Array, Object });
   const L = w.ENDOLAB_LIVE, og = JSON.parse(read('assets/endolab/og.json')), fl = JSON.parse(read('assets/endolab/og-flow.json'));
@@ -502,7 +513,7 @@ test('living wall: forward path, motion fields, air, steering and quiet motion s
   const far = L.place(Object.assign({}, o, { L: [3, 0] })); assert.ok(far.x + far.ex < 1, 'and stops at the edge of the picture');
   for (let t = 0; t < 40; t += 0.1) for (const g of ['oesophagus', 'body', 'antrum', 'd2']) { const l = L.life('ogd', g, 30, t); assert.ok(Math.abs(l.by) < 0.05 && l.pul < 0.06 && l.ringA < 0.1); }
   assert.ok(/prefers-reduced-motion/.test(read('endolab-live.js')) && /smd_endolab_live"\) !== "0"/.test(read('endolab-live.js')), 'reduced motion and kill switch');
-  assert.ok(/endolab-live\.js", "endolab-video\.js/.test(read('endolab-loader.js')), 'loaded before the frame player');
+  assert.ok(/endolab-live\.js", "endolab-water\.js", "endolab-video\.js/.test(read('endolab-loader.js')), 'loaded before the frame player');
 });
 
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {

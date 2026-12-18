@@ -11,7 +11,7 @@
   // lumen and fading towards the edge, so the picture always covers the view.
   var FS = [
     "#ifdef GL_FRAGMENT_PRECISION_HIGH", "precision highp float;", "#else", "precision mediump float;", "#endif",
-    "varying vec2 p;uniform sampler2D A,B,F;uniform vec2 L0,E,cA,cB,br;uniform float S,inw,tq,f,w,ok,shut,pul,pa,ring,ringA,wash,t,zm,lum;",
+    "varying vec2 p;uniform sampler2D A,B,F;uniform vec2 L0,E,cA,cB,br;uniform float S,inw,tq,f,w,ok,shut,pul,pa,ring,ringA,t,zm,lum;",
     // Near its edge the picture is stretched more and more, so it never ends inside the view (a mirrored edge showed
     // the same glints twice).
     "vec2 far(vec2 u){vec2 d=u-.5,a=abs(d);return .5+sign(d)*mix(a,.45+.045*(1.-exp(-(a-.45)/.045)),step(.45,a));}",
@@ -24,7 +24,6 @@
     "  float g=exp(-pow((r-ring)/.17,2.));m+=ringA*g/r;",
     "  float side=max(0.,dot(n,vec2(cos(pa),sin(pa))));m-=pul*side*side*smoothstep(.2,.8,r);",
     "  q=q*m+br*(.35+.65*smoothstep(0.,1.,r));",
-    "  q+=wash*vec2(sin(q.y*19.+t*9.),cos(q.x*17.-t*8.));",
     "  float c=cos(tq),s=sin(tq);vec2 v=vec2(q.x*c+q.y*s,-q.x*s+q.y*c)/S;",
     "  vec2 ua,ub;",
     "  if(ok>.5){vec2 u=mix(cA,cB,f)+v;vec2 o=(texture2D(F,clamp(u,.042,.958)).ra*255.-128.)/400.;ua=u-f*o;ub=u+(1.-f)*o;}",
@@ -62,7 +61,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      ["A", "B", "F", "L0", "E", "cA", "cB", "br", "S", "inw", "tq", "f", "w", "ok", "shut", "pul", "pa", "ring", "ringA", "wash", "t", "zm", "lum"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+      ["A", "B", "F", "L0", "E", "cA", "cB", "br", "S", "inw", "tq", "f", "w", "ok", "shut", "pul", "pa", "ring", "ringA", "t", "zm", "lum"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
       gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.F, 2);
     } catch (e) { if (G.console) G.console.warn("endolab-live", e && e.message); gl = null; dead = true; }
     return !!gl;
@@ -114,7 +113,7 @@
 
   /* o: {a, b: images (b may be null), flow: string or null, n: flow grid, f: 0..1 from a to b, cA, cB: lumen in each
      picture, L: where the lumen should be, S: picture width, tq: turn, zoom: how much an unmatched step grows,
-     life: life() result, air, wash 0..1, t seconds, lumen: false in retroflexion} in view radii. */
+     life: life() result, air, t seconds, lumen: false in retroflexion} in view radii. */
   function draw(ctx, o, cx, cy, R) {
     if (!on() || !init()) return false;
     try {
@@ -128,7 +127,7 @@
       gl.uniform2f(U.L0, e.x, e.y); gl.uniform2f(U.E, e.ex, e.ey); gl.uniform2f(U.cA, cA[0], cA[1]); gl.uniform2f(U.cB, cB[0], cB[1]);
       gl.uniform2f(U.br, L.bx, L.by); gl.uniform1f(U.S, o.S); gl.uniform1f(U.inw, e.inw); gl.uniform1f(U.tq, o.tq); gl.uniform1f(U.f, f); gl.uniform1f(U.w, w * w * (3 - 2 * w));
       gl.uniform1f(U.ok, ok ? 1 : 0); gl.uniform1f(U.shut, shutOf(o.air) * room(o, f)); gl.uniform1f(U.pul, L.pul); gl.uniform1f(U.pa, L.pa); gl.uniform1f(U.ring, L.ring); gl.uniform1f(U.ringA, L.ringA);
-      gl.uniform1f(U.wash, 0.006 * (o.wash || 0)); gl.uniform1f(U.t, o.t % 600); gl.uniform1f(U.zm, o.zoom); gl.uniform1f(U.lum, o.lumen === false ? 0 : 1);
+      gl.uniform1f(U.t, o.t % 600); gl.uniform1f(U.zm, o.zoom); gl.uniform1f(U.lum, o.lumen === false ? 0 : 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (gl.isContextLost()) return false;
       ctx.drawImage(cv, cx - R, cy - R, 2 * R, 2 * R);

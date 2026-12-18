@@ -157,7 +157,9 @@
     }
     if (gcv) gcv.style.visibility = "";
     if (st.gl) {
-      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk(), src: gcv });
+        if (s.water && st.gl.postOk()) nbiFilter(cv, false);   // the water shows the 3D picture, which has its NBI colours already
+        return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}

@@ -308,7 +308,7 @@
     var lf = q ? NOLIFE : LV.life("ogd", seg.id, v.s, t);
     if (!A.lumen && !B.lumen) lf.ringA = 0;   // no lumen in view: a squeeze would draw a circle on a bare wall
     return LV.draw(ctx, { a: a, b: b, flow: b && fl && sp.j < data.frames.length ? fl.f[sp.i] : null, n: fl ? fl.n : 0, f: sp.f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
-      S: A.up ? sp.Sd / R : 2.35, tq: M.twist(st), zoom: 0.16, life: lf, air: st.air, wash: Math.min(1, st.washing * 2), t: q ? 0 : t }, cx, cy, R);
+      S: A.up ? sp.Sd / R : 2.35, tq: M.twist(st), zoom: 0.16, life: lf, air: st.air, t: q ? 0 : t }, cx, cy, R);
   }
   function drawRetroReal(ctx, st, cx, cy, R) {
     var r = retroRange(st); if (!r) return false;
@@ -323,7 +323,7 @@
       // In retroflexion there is no lumen to steer to: the tip and the hand move the whole picture a little.
       var h = st.hand || { x: 0, y: 0 };
       if (LV.draw(ctx, { a: a, b: b, flow: fl && b ? fl.f[i] : null, n: fl ? fl.n : 0, f: u - i, cA: [0.5, 0.5], cB: [0.5, 0.5], L: [-0.25 * st.tipX - h.x, -0.25 * st.tipY - h.y], S: S / R, tq: 0,
-        zoom: 0, life: LV.still() ? NOLIFE : LV.life(st.routeId, "body", st.s, clock() / 1000), air: st.air, wash: Math.min(1, st.washing * 2), t: LV.still() ? 0 : clock() / 1000, lumen: false }, cx, cy, R)) return true;
+        zoom: 0, life: LV.still() ? NOLIFE : LV.life(st.routeId, "body", st.s, clock() / 1000), air: st.air, t: LV.still() ? 0 : clock() / 1000, lumen: false }, cx, cy, R)) return true;
     }
     ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     if (a) drawFrame(ctx, a, null, cx, cy, 0, S, cx, cy, R);

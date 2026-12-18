@@ -144,6 +144,10 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   Steering swings the lumen, air opens and suction shuts it, the wall breathes, pulses and squeezes. Frames are preloaded
   by depth, not list order (clips are not in list order), and the last picture is held while one loads: otherwise the
   drawn 3D wall flashed for a moment at 18 cm. The colon and the lesion clips still use the older 2D path.
+  Water jet (edl58, `endolab-water.js`, WebGL, flag `smd_endolab_water` = "0" off): one layer for both the 3D and the
+  real view. It bends the picture behind it and draws the jet, splash, spray, run-off to 6 o'clock, pool and lens drops;
+  `flow()` holds the timings, suction drains it faster. It replaces the lens drop and most of the wet blur of the older
+  camera pass. Without WebGL a plain tapering jet is drawn.
   A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
   with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
