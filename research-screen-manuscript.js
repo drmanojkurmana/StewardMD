@@ -11265,13 +11265,35 @@
           referenceStyle: (styleEl && styleEl.value) ? styleEl.value : (autoExt.referenceStyle || ""),
           foundFields: autoExt.foundFields || []
         };
+        var curManP = (st && st.manuscript) || {};
+        var prevMetaP = (curManP.guidelineUploadMeta && typeof curManP.guidelineUploadMeta === "object") ? curManP.guidelineUploadMeta : {};
+        var preservedPStatus = prevMetaP.liveAutoFetchStatus || prevMetaP.captureStatus || (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "USER_MANUAL_PASTE";
+        var isQaStubP = /QA_GENERATED_GUIDELINE_FIXTURE|AUTO_GENERATED_STUB/i.test(cleanTxt);
         st.guidelineDraft = {
           url: chosenUrl,
           text: cleanTxt,
           fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || "",
-          liveAutoFetchStatus: (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "USER_MANUAL_PASTE",
+          liveAutoFetchStatus: preservedPStatus,
           extractedLimits: mergedExt
         };
+        if (isQaStubP) {
+          curManP.guidelineUploadMeta = {
+            pastedText: cleanTxt,
+            fileName: st.guidelineDraft.fileName || "manual-paste.txt",
+            fileSha256: "",
+            limitsVerifiedStatus: "UNVERIFIED",
+            liveAutoFetchStatus: preservedPStatus,
+            guidelineVerificationPath: "UNVERIFIED_LIVE_BLOCKED",
+            sourceUrl: chosenUrl || prevMetaP.sourceUrl || "",
+            issues: [{ code: "generated_guideline_stub_rejected", severity: "error", message: "Placeholder/test guideline text cannot be bound. Paste real official author instructions." }]
+          };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = "";
+          st.exportNotice = "This looks like a placeholder or test guideline stub. Paste real official author instructions from the journal website.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
         var okPreview = cleanTxt.length >= 40 && hasAnyGuidelineLimit(mergedExt);
         st.guidelineEditedSincePreview = false;
         st.guidelinePreviewedKey = okPreview
@@ -11335,7 +11357,7 @@
             confirmedAt: new Date().toISOString()
           }, { title: manObj.title || "", studyType: stypeG });
           var prevMeta = (manObj.guidelineUploadMeta && typeof manObj.guidelineUploadMeta === "object") ? manObj.guidelineUploadMeta : {};
-          var preservedLiveStatus = (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
+          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "UNVERIFIED";
           var limCheck = null;
           if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
             var pMetrics = (manObj.verifiedManuscriptMetrics && typeof manObj.verifiedManuscriptMetrics === "object")
