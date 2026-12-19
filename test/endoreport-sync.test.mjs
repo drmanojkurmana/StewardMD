@@ -162,3 +162,26 @@ test('the scene hash follows what is inside the view, and ignores noise', () => 
   const noisy = view(3); for (let i = 0; i < noisy.data.length; i += 7) noisy.data[i] = Math.max(0, Math.min(255, noisy.data[i] + ((i % 5) - 2)));
   assert.ok(Y.hamming64(a, Y.assess(noisy, null, {}).dhash) <= 4);
 });
+
+test('unreliable onset views require manual selection',()=>{
+  for(const [t,flag] of [[1100,null],[100,null],[1000,'blurred'],[1000,'overexposed'],[1000,'underexposed']]){
+    const ring=new Y.Ring({caseId:'C1'}), f=frame(t,3);
+    if(flag) f.metrics[flag]=true;
+    ring.push(f);
+    assert.equal(Y.choose(ring,{onset:1000,epoch:1,caseId:'C1',timing:'measured'}).status,'choose');
+  }
+});
+
+test('a new view needs visual support before automatic matching',()=>{
+  const ring=new Y.Ring({caseId:'C1'});
+  const pick=onset=>Y.choose(ring,{onset,epoch:1,caseId:'C1',timing:'measured'}).status;
+  ring.push(frame(800,3));
+  assert.equal(pick(800),'choose');
+  ring.push(frame(1000,3));
+  assert.equal(pick(1000),'auto');
+  ring.push(frame(1200,9));
+  assert.equal(pick(1200),'choose');
+  ring.push(frame(1400,9));
+  assert.equal(pick(1400),'auto');
+  assert.equal(pick(1900),'choose');
+});

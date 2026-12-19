@@ -56,7 +56,18 @@
     localAdjudicatorName: "",
     localProvenanceMode: "",
     localIsScriptedQa: false,
-    localContainer: null
+    localContainer: null,
+    inviteOpen: false,
+    inviteEmail: "",
+    inviteRole: "reviewer",
+    inviteBusy: false,
+    inviteNotice: "",
+    inviteNoticeKind: "info",
+    inviteList: [],
+    inviteLastToken: "",
+    inviteRevealToken: false,
+    acceptTokenInput: "",
+    acceptBusy: false
   };
   var seq = 0;
 
@@ -503,11 +514,13 @@
       h.push('<p class="rmd-progress-line"><span>Item ' + (idx + 1) + ' of ' + allItems.length + '</span><span>' + (st.stage === "title_abstract" ? "Title &amp; abstract stage" : "Full-text stage") + '</span></p>');
       h.push(renderItemDetail(item, role));
     } else if (st.loaded && !st.loading) {
-      h.push('<div class="rmd-empty-state"><h3>Nothing to screen</h3><p>The queue for this stage is empty.</p></div>');
+    h.push('    <div class="rmd-empty-state"><h3>Nothing to screen</h3><p>The queue for this stage is empty.</p></div>');
     }
     h.push('</div>');
 
-    h.push('</div></div>');
+    h.push('</div>');
+    h.push(renderTeamInviteCard(project, role));
+    h.push('</div>');
     container.innerHTML = h.join("\n");
     if (typeof SMD.setStepBannerGateLock === "function") {
       if (!items.length && st.loaded && !st.loading && !allItems.length) {
@@ -522,6 +535,67 @@
       }
     }
     bindEvents(container, project);
+  }
+
+  function renderTeamInviteCard(project, role) {
+    var canInvite = role === "owner" || role === "editor";
+    var h = [];
+    h.push('<details class="rmd-card" data-rmd="sr-team-invites"' + (st.inviteOpen ? ' open' : '') + ' style="margin:12px 16px 20px;padding:12px;">');
+    h.push('  <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+    h.push('    <span>Team &amp; dual-screening invites</span>');
+    h.push('    <span class="rmd-badge rmd-badge-soft">Blinded dual review</span>');
+    h.push('  </summary>');
+    h.push('  <div style="margin-top:10px;display:grid;gap:10px;font-size:12.5px;">');
+    h.push('    <p class="rmd-muted" style="margin:0;">Invite a second clinician (reviewer) or adjudicator (editor) so both votes stay blinded until both decide.</p>');
+    if (st.inviteNotice) {
+      h.push('    <div class="rmd-banner ' + (st.inviteNoticeKind === "warn" ? 'rmd-banner-warn' : 'rmd-banner-info') + '" role="status">' + esc(st.inviteNotice) + '</div>');
+    }
+    if (canInvite && project && project.id) {
+      h.push('    <div style="display:grid;gap:6px;">');
+      h.push('      <label style="font-weight:600;color:var(--rmd-ink);">Colleague email<input type="email" id="rmd_sr_inv_email" class="rmd-input" placeholder="colleague@hospital.org" value="' + esc(st.inviteEmail) + '" style="width:100%;margin-top:3px;min-height:40px;"></label>');
+      h.push('      <div style="display:grid;gap:8px;">');
+      h.push('        <select id="rmd_sr_inv_role" class="rmd-input" aria-label="Invite role" style="width:100%;min-height:42px;">');
+      h.push('          <option value="reviewer"' + (st.inviteRole === "reviewer" ? ' selected' : '') + '>Reviewer (dual screen)</option>');
+      h.push('          <option value="editor"' + (st.inviteRole === "editor" ? ' selected' : '') + '>Editor (adjudicator)</option>');
+      h.push('          <option value="analyst"' + (st.inviteRole === "analyst" ? ' selected' : '') + '>Analyst</option>');
+      h.push('          <option value="viewer"' + (st.inviteRole === "viewer" ? ' selected' : '') + '>Viewer (read-only)</option>');
+      h.push('        </select>');
+      h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="sr-create-invite"' + (st.inviteBusy ? ' disabled' : '') + ' style="width:100%;min-height:42px;">' + (st.inviteBusy ? 'Creating...' : 'Create invite') + '</button>');
+      h.push('      </div>');
+      if (st.inviteLastToken) {
+        var shownTok = st.inviteRevealToken ? st.inviteLastToken : (st.inviteLastToken.slice(0, 6) + "••••••••[hidden]");
+        h.push('      <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+        h.push('        <span style="font-family:monospace;font-size:11.5px;overflow-wrap:anywhere;">Token: ' + esc(shownTok) + '</span>');
+        h.push('        <span style="display:flex;gap:6px;">');
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-toggle-token">' + (st.inviteRevealToken ? 'Hide' : 'Reveal') + '</button>');
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-copy-token">Copy</button>');
+        h.push('        </span>');
+        h.push('      </div>');
+      }
+      h.push('    </div>');
+      h.push('    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">');
+      h.push('      <span class="rmd-muted">' + (st.inviteList.length ? (st.inviteList.length + ' invite(s) listed') : 'Load sent invites to check status.') + '</span>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-refresh-invites">Refresh list</button>');
+      h.push('    </div>');
+      if (st.inviteList.length) {
+        h.push('    <div style="display:grid;gap:4px;">');
+        for (var ii = 0; ii < Math.min(5, st.inviteList.length); ii++) {
+          var iv = st.inviteList[ii];
+          h.push('      <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--rmd-line);border-radius:6px;background:#fff;font-size:11.5px;flex-wrap:wrap;">');
+          h.push('        <span style="overflow-wrap:anywhere;"><strong>' + esc(iv.email || "colleague") + '</strong> (' + esc(iv.role || "reviewer") + ')</span>');
+          h.push('        <span class="rmd-badge rmd-badge-neutral">' + esc(iv.status || "pending") + '</span>');
+          h.push('      </div>');
+        }
+        h.push('    </div>');
+      }
+    }
+    h.push('    <div style="border-top:1px solid var(--rmd-line);padding-top:8px;display:grid;gap:6px;">');
+    h.push('      <label style="font-weight:600;color:var(--rmd-ink);">Have an invite token? Join a review<input type="password" id="rmd_sr_accept_token" class="rmd-input" placeholder="Paste invite token" value="' + esc(st.acceptTokenInput) + '" style="width:100%;margin-top:3px;min-height:40px;" autocomplete="off"></label>');
+    h.push('      <div><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-accept-invite"' + (st.acceptBusy ? ' disabled' : '') + ' style="min-height:40px;">' + (st.acceptBusy ? 'Joining...' : 'Accept invite &amp; join') + '</button></div>');
+    h.push('    </div>');
+    h.push('  </div>');
+    h.push('</details>');
+    return h.join("\n");
   }
 
   function bindEvents(container, project) {
@@ -616,6 +690,97 @@
         render: function () { render(container); }
       });
     }
+
+    var invDetails = container.querySelector('[data-rmd="sr-team-invites"]');
+    if (invDetails) {
+      invDetails.ontoggle = function () { st.inviteOpen = !!this.open; };
+    }
+    on('[data-rmd="sr-create-invite"]', function () {
+      var emEl = container.querySelector("#rmd_sr_inv_email");
+      var rlEl = container.querySelector("#rmd_sr_inv_role");
+      st.inviteEmail = emEl ? String(emEl.value || "").trim() : "";
+      st.inviteRole = rlEl ? String(rlEl.value || "reviewer") : "reviewer";
+      st.inviteOpen = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.inviteEmail)) {
+        st.inviteNotice = "Enter a valid colleague email address first.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+        return;
+      }
+      st.inviteBusy = true;
+      st.inviteNotice = "";
+      render(container);
+      SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(project.id) + "/invitations", {
+        email: st.inviteEmail, role: st.inviteRole, expiresInDays: 14
+      }).then(function (data) {
+        st.inviteBusy = false;
+        st.inviteLastToken = (data && data.token) || "";
+        st.inviteRevealToken = false;
+        if (data && data.invitation) st.inviteList = [data.invitation].concat(st.inviteList);
+        st.inviteNotice = "Invite created (token hidden for privacy). Tap Copy and share it directly with your colleague.";
+        st.inviteNoticeKind = "info";
+        render(container);
+      }, function () {
+        st.inviteBusy = false;
+        st.inviteNotice = "Could not create the invite right now. Check your connection and sign in, then try again.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
+    on('[data-rmd="sr-toggle-token"]', function () {
+      st.inviteOpen = true;
+      st.inviteRevealToken = !st.inviteRevealToken;
+      render(container);
+    });
+    on('[data-rmd="sr-copy-token"]', function () {
+      st.inviteOpen = true;
+      if (st.inviteLastToken && G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
+        G.navigator.clipboard.writeText(st.inviteLastToken).catch(function () {});
+      }
+      st.inviteNotice = "Token copied to clipboard (kept hidden on screen).";
+      st.inviteNoticeKind = "info";
+      render(container);
+    });
+    on('[data-rmd="sr-refresh-invites"]', function () {
+      st.inviteOpen = true;
+      SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(project.id) + "/invitations").then(function (data) {
+        st.inviteList = (data && data.invitations) || [];
+        st.inviteNotice = st.inviteList.length ? ("Loaded " + st.inviteList.length + " invite(s).") : "No invitations sent yet for this project.";
+        st.inviteNoticeKind = "info";
+        render(container);
+      }, function () {
+        st.inviteNotice = "Could not load invitations right now. Check your connection and retry.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
+    on('[data-rmd="sr-accept-invite"]', function () {
+      var tokEl = container.querySelector("#rmd_sr_accept_token");
+      st.acceptTokenInput = tokEl ? String(tokEl.value || "").trim() : "";
+      st.inviteOpen = true;
+      if (st.acceptTokenInput.length < 32) {
+        st.inviteNotice = "Paste the full invite token sent by your review owner (at least 32 characters).";
+        st.inviteNoticeKind = "warn";
+        render(container);
+        return;
+      }
+      st.acceptBusy = true;
+      render(container);
+      SMD.api.request("POST", "/v1/invitations/accept", { token: st.acceptTokenInput }).then(function (data) {
+        st.acceptBusy = false;
+        st.acceptTokenInput = "";
+        var roleGot = (data && data.membership && data.membership.role) || "reviewer";
+        st.inviteNotice = "Joined review as " + roleGot + ". Reloading your blinded queue.";
+        st.inviteNoticeKind = "info";
+        st.loaded = false;
+        render(container);
+      }, function () {
+        st.acceptBusy = false;
+        st.inviteNotice = "That invite token could not be accepted (it may be expired, used, or invalid). Ask the owner for a fresh invite.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
   }
 
   SMD.screens.screening = {

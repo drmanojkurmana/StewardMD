@@ -245,3 +245,11 @@ We sampled eight local videos at 15 fps in grayscale at 192 by 144 pixels. Phase
 Therapy pan uses the upper percentile as a near-center speed limit. Depth and roll have separate illustrative limits. Reduced motion bypasses easing. Starting an intervention stops pending camera travel.
 
 The grid retains a decaying record of deformation to approximate delayed recovery. A successful lift expands from the chosen point, then partially subsides as the specimen separates. Nonlifting cases bypass the cushion. The bed uses local luminance detail from the existing credited mucosal texture. The motion study cannot establish tissue stiffness, force or timing for clinical use. No source video is bundled.
+
+### edl71 flow, contact and contour references
+
+The simulated vessel feeds 16 linked flow cells. Blood travels toward a pool whose footprint varies with the local contour. Clearing removes most pooled blood while the vessel continues to feed the stream. After a successful clip, the remaining film drains. A second source can open during review. Reduced motion uses still views. Volume, rate, pulse and direction are illustrative.
+
+Clip tips sample the bed height. A tip near the segment occupied by a prior clip stops above it and blocks deployment. This check covers tip contact only. The shaft and tissue do not have a full collision solver. During division the tissue bridge narrows unevenly around the loop. The final underside follows the same mesh into release.
+
+The four lumen outlines use 16 radial brightness samples per image. The first uses a cropped frame from a locally authorized endoscopy clip. The others use the credited REAL-Colon frames rc-147, rc-189 and rc-154 from video 001-011. Each ray ends at a mean RGB intensity above 105 or the sampling limit. The renderer normalizes, bounds and smooths radial variation before blending it into a fold. Assignments to simulated sites are illustrative. The images provide no metric depth, confirmed segment correspondence or patient-specific 3D reconstruction. No personal source images ship in the app.

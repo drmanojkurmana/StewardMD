@@ -332,7 +332,8 @@
 
   function failLoad(e) {
     st.loading = false;
-    st.error = (e && e.message) ? String(e.message) : "Could not load the checklist.";
+    var f = (SMD && typeof SMD.friendlyError === "function") ? SMD.friendlyError(e) : null;
+    st.error = (f && f.message) ? f.message : "Could not load the checklist. Check your connection and try again.";
     st.errObj = e || null;
     if (lastContainer) paint(lastContainer);
   }

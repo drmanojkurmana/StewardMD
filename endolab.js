@@ -781,11 +781,13 @@
       var elapsed=Math.max(0,(stamp-previous)/1000);
       if (moving && elapsed>0) moving=M.steer(s,target,elapsed,stillMotion());
       if (q.lift && stillMotion()) q.lift.amount=1;
+      if (!stillMotion()) M.advanceFlow(q,elapsed);
+      else if (q.phase==="inspect" || q.phase==="close") M.dismissFlow(q.flow);
       M.advancePatch(q,Math.max(0.002,elapsed)); previous=stamp;
       if ((moving || !q.patch.resting) && !q.armed) settle();
       var touch=$("evTouch");
       if (touch) {
-        touch.textContent=q.gap>0?"Above tissue":q.gap < -1?"Excess pressure":q.gap<0?"Compressing tissue":"In contact";
+        touch.textContent=q.gap>0?"Above tissue":M.blockedJaw(q)?"Clip contact":q.gap < -1?"Excess pressure":q.gap<0?"Compressing tissue":"In contact";
         touch.style.color=q.gap < -1?"var(--el-bad)":"var(--el-mut)";
       }
       viewTime = stillMotion()?3.2:now()/1000;
@@ -795,9 +797,9 @@
     }
     function refresh() {
       if (!work.isConnected || !st.gl) return;
-      var pulse = !stillMotion() && (q.phase === "clear" || q.phase === "control");
+      var pulse = !stillMotion() && (q.phase === "clear" || q.phase === "control" || ((q.phase==="inspect" || q.phase==="close") && q.flow.residual>0.003));
       if (pulse || loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
-      if (pulse || now()-start<4000) timer = G.setTimeout(refresh,pulse?90:250);
+      if (pulse || now()-start<4000) timer = G.setTimeout(refresh,pulse?50:250);
     }
     var GL = G.ENDOLAB_GL, stage = $("edlStage"), panel = $("evMotion");
     var control = "scope", drag = null, frame = 0, held = null, last = 0, viewTime = 3.2;

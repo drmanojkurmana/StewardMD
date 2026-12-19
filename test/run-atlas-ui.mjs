@@ -649,6 +649,7 @@ try {
   await clearIntro(); await settleZoom();
   await ev(`ATLAS.open(); return 1;`);
   ok(await until(`return document.querySelectorAll('#smdAtlas .atlas-row').length > 5 && !document.querySelector('#smdAtlas .atlas-3d-card')`), "flag off: catalog renders without the 3D card");
+  ok(await ev(`return !!document.querySelector('#smdAtlas .atlas-am-card')`), "3D Anatomy off: the AnatoMotion card (its own flag) still shows");
   ok(await ev(`return !document.querySelector('#smdAtlas .atlas-row[data-atlas-mod="brain-mri-axial-t1"]')`), "modules marked hidden are left out of the catalog");
   await ev(`ATLAS.openAt('ct-live-torso-axial','kidney',5); return 1;`);
   ok(await until(`var sh=document.getElementById('atlasSheet'); return ATLAS._state.locked==='kidney' && !!sh && sh.classList.contains('on') && !sh.querySelector('[data-atlas-act="3d"]')`), "flag off: openAt still opens and locks, with no 3D pill");

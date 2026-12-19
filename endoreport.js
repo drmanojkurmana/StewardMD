@@ -70,13 +70,13 @@
     return [p.name, p.mrn, p.id2, p.ageSex].filter(Boolean).join("  |  ");
   }
   function save() {
-    if (!st.c) return;
+    if (!st.c || st.c.status==="signed") return;
     if (st.saveT) G.clearTimeout(st.saveT);
     var c = st.c;
     st.saveT = G.setTimeout(function () { st.saveT = 0; S.saveCase(c).catch(function () { toast("Could not save on this device. Keep the app open and try again."); }); }, 350);
   }
   function saveNow() {
-    if (!st.c) return Promise.resolve();
+    if (!st.c || st.c.status === "signed") return Promise.resolve();
     if (st.saveT) { G.clearTimeout(st.saveT); st.saveT = 0; }
     return S.saveCase(st.c);
   }
@@ -129,6 +129,7 @@
   function isOpen() { var el = $(ROOT_ID); return !!(el && el.classList.contains("on")); }
   function back() {
     if (!isOpen()) return false;
+    if (st.signing) return true;
     if (st.sheet) { closeSheet(); return true; }
     if (st.view === "hub") { close(); return true; }
     if (st.view === "live") { leaveLive(); return true; }
@@ -209,6 +210,7 @@
       '<p class="erp-small erp-mut">The report is always written in English. Words that change meaning in translation are flagged for you to check.</p>' +
       '<h2 class="erp-h2">Pictures from</h2>' +
       seg("source", [["camera", "Phone camera at the monitor"]].concat(net ? [["network", "Network video"]] : []).concat(C.nativeAvailable() ? [["capture", "Capture device"]] : []).concat([["none", "No pictures"]]), "camera") +
+      (C.nativeAvailable() ? '<label class="erp-field" id="erpTowerBox" hidden><span>Video input</span><select id="erpTower" name="tower"><option value="">Choose a connected device</option></select></label>' : "") +
       (net ? '<div class="erp-netbox" id="erpNet" hidden>' + field("streamUrl", "Video address on the hospital network (WebRTC)", "") +
         '<p class="erp-small erp-mut">RTSP streams are not supported in this app build. Use a WebRTC address' + (C.nativeAvailable() ? ", a capture device" : "") + " or the phone camera.</p></div>" : "") +
       '<button type="submit" class="erp-btn erp-pri erp-wide">' + icon("play_arrow") + "Start</button>" +
@@ -222,9 +224,20 @@
       return '<label class="erp-seg-o"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (o[0] === val ? " checked" : "") + "><span>" + esc(o[1]) + "</span></label>";
     }).join("") + "</div>";
   }
+  function refreshTower() {
+    var select=$("erpTower"); if (!select) return;
+    select.options.length=1; select.options[0].text="Looking for capture devices";
+    C.towerSources().then(function (sources) {
+      if ($("erpTower")!==select) return;
+      select.options[0].text=sources.length ? "Choose a capture device" : "No device found. Reconnect and reselect capture.";
+      sources.forEach(function (x,i) { select.add(new G.Option(x.name || ("Input "+(i+1)),String(x.id))); });
+      if (sources.length===1) select.selectedIndex=1;
+    },function () { select.options[0].text="Could not list capture devices"; });
+  }
   function submitNew(form) {
     var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (!e.name) return; if (e.type === "checkbox") d[e.name] = e.checked; else if (e.type === "radio") { if (e.checked) d[e.name] = e.value; } else d[e.name] = String(e.value || "").trim(); });
     if (!d.name || !d.mrn || !d.id2) { toast("Enter the patient's name and two identifiers."); return; }
+    if (d.source==="capture" && !d.tower) { toast("Choose a connected capture device."); return; }
     if (d.source === "network") {
       var chk = C.parseStreamUrl(d.streamUrl || "");
       if (!chk.ok) { toast(chk.reason); return; }
@@ -233,7 +246,7 @@
     var c = M.newCase({ procedure: st.newProc, cloudDraft: !!d.cloudDraft && F.bool("smd_endoreport_cloud"), consentImages: d.consentImages !== false,
       patient: { name: d.name, mrn: d.mrn, id2: d.id2, ageSex: d.ageSex, label: d.name + " · " + d.mrn },
       author: d.endoscopist });
-    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
+    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", tower:d.source==="capture"?d.tower:null, streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
     st.busy = true;
     S.createCase(c).then(function () { return S.setActive(c.id); }).then(function () {
       st.busy = false; st.c = c; st.previewRev = -1; st.needCheck = false; st.tray = []; st.ask = [];
@@ -361,11 +374,11 @@
     var c = st.c; if (!c) return;
     var src = (c.meta && c.meta.source) || "camera";
     if (src !== "none" && !st.pipe) {
-      var cal = (st.settings.calibration || {})[src === "network" || src === "capture" ? src : "camera"] || null;
+      var cal = (st.settings.calibration || {})[src==="capture" ? "capture:"+c.meta.tower : src==="network" ? src : "camera"] || null;
       st.det = { mode: cal && cal.quad ? "saved" : "auto", hits: 0, cand: null, at: 0, warn: {} };
       st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); detectTick(); paintVf(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
       var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } :
-        (src === "capture" ? { kind: "native", label: "Capture device" } : { kind: "camera", label: "Phone camera" });
+        (src === "capture" ? { kind: "native", deviceId:c.meta.tower, label: "Capture device" } : { kind: "camera", label: "Phone camera" });
       st.src = spec;
       st.pipe.start(spec).then(function () { mountVideo(); }, function (e) { toast(C.errorText(e)); paintChips(); });
     } else if (st.pipe) { mountVideo(); }
@@ -485,16 +498,17 @@
     if (st.needCheck) return;   // nothing is added until the patient is confirmed again
     var res = M.addUtterance(c, u);
     if (!res.utterance) return;
-    res.effects.forEach(function (e) { handleEffect(e, res.utterance); });
+    var multiple=res.effects.filter(function (e) { return e.type==="finding"; }).length>1;
+    res.effects.forEach(function (e) { handleEffect(e, res.utterance, multiple); });
     save(); paintFindings(); paintHeard(); paintAsk(); paintTray();
   }
-  function handleEffect(e, ut) {
+  function handleEffect(e, ut, multiple) {
     if (e.type === "command") return runCommand(e.command);
     if (e.type === "ask") { st.ask.push(e); return; }
     if (e.type === "finding") {
       var f = M.findingById(st.c, e.findingId);
       if (!f || f.polarity !== "present" || !st.pipe) return;
-      photoForFinding(f, ut);
+      photoForFinding(f, multiple ? { timing:"none" } : ut);
     }
   }
   function runCommand(cmd) {
@@ -518,6 +532,7 @@
     }
     if (r.status === "none") return;
     var stamp = p.now();
+    if (ut.epoch!=null && ut.epoch!==stamp.epoch) return;
     p.pin(stamp.t, stamp.epoch, "tray-" + f.id);
     var frames = p.ring.window(stamp.t - 30000, stamp.t, stamp.epoch);
     var sc = Y.scenes(frames).slice(-4).map(function (s) {
@@ -539,6 +554,7 @@
       return out.blob.arrayBuffer().then(function (buf) {
         var key = "img-" + M.randHex(8);
         return S.putBlob(cid, key, new Uint8Array(buf), "jpeg").then(function () {
+          if (st.c!==c || st.signing || c.status==="signed") return null;
           var ph = M.addPhoto(st.c, { source: out.origin === "digital" ? "digital" : "monitor-photo", t: fr.t, epoch: fr.epoch, caseId: cid, hash: fr.metrics && fr.metrics.dhash,
             quality: fr.metrics ? { score: fr.metrics.score, warnings: fr.metrics.warnings } : null, crop: { w: out.width, h: out.height }, transform: out.transform, storeKey: key, origin: origin });
           save(); paintTray(); paintFindings();
@@ -668,7 +684,7 @@
   }
   function saveCorners(clear) {
     var p = st.pipe, cal = st.calib; st.calib = null;
-    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture" : "camera");
+    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture:"+st.src.deviceId : "camera");
     var all = st.settings.calibration || {};
     if (clear) { delete all[key]; if (p) p.quad = null; if (st.det) st.det.mode = "whole"; }
     else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } if (st.det) st.det.mode = "manual"; }
@@ -883,7 +899,7 @@
   function makePdf() {
     var c = st.c; if (!c) return;
     var r = M.reportModel(c);
-    var imgs = {}, cid = c.id;
+    var imgs = {}, cid = c.id, revision=c.revision;
     P.load().then(function () {
       return Promise.all(r.figures.map(function (f) {
         var ph = M.photoById(c, f.photoId); if (!ph) return null;
@@ -891,6 +907,7 @@
       }));
     }).then(function () {
       var s = st.settings || {};
+      if (st.c!==c || c.revision!==revision) throw new Error("report-changed");
       var doc = P.build({ report: r, header: headerFor(c), brand: { name: s.hospital, unit: s.unit, address: s.address, phone: s.phone, logo: s.logo, footer: s.footer }, images: imgs, validated: VALIDATED });
       S.audit("pdf-exported", cid, { revision: r.revision });
       return P.share(P.bytesOf(doc), P.fileName(r));
@@ -922,17 +939,32 @@
     if (!name) { toast("Enter the name of the person signing."); return; }
     if (st.previewRev !== c.revision) { renderSign(); return; }
     var pin = $("erpPin") ? $("erpPin").value : "";
+    var reviewed=c.revision;
     L.confirmIdentity("Sign the endoscopy report", pin).then(function (r) {
       if (!r || !r.ok) { toast((r && r.text) || "Not confirmed."); return; }
-      var res = M.sign(c, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
+      if (st.signing || st.c!==c || reviewed!==c.revision || st.previewRev!==c.revision ||
+          c.status==="signed" || $("erpIdOk")!==ok || !ok.checked) return;
+      var signed=JSON.parse(JSON.stringify(c));
+      var res = M.sign(signed, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
       if (!res.ok) { toast(res.reason === "unresolved" ? "Some items still need resolving." : "The report could not be signed."); renderReview(); return; }
       // A signed report takes nothing more: stop the camera and microphone now, not after the save, so they never run on
       // past signing (and stay stopped if the save fails).
       stopLive();
       st.settings.signatory = name; st.settings.reg = reg; S.setSetting("brand", stripCal(st.settings)).catch(function () {});
-      saveNow().then(function () { S.audit("case-signed", c.id, { revision: c.revision }); return S.setActive(null); }).then(function () {
+      if (st.saveT) { G.clearTimeout(st.saveT); st.saveT=0; }
+      st.signing=true;
+      S.saveCase(signed).then(function () {
+        st.signing=false;
+        S.audit("case-signed", signed.id, { revision:signed.revision });
+        if (st.c!==c) return;
+        st.c=signed; S.setActive(null).catch(function () {});
         toast("Signed."); renderPreview();
-      }, function () { toast("Signed, but saving failed. Do not close the app; try Open PDF to keep a copy."); renderPreview(); });
+      }, function () {
+        st.signing=false;
+        if (st.c!==c) return;
+        save(); st.previewRev=-1; renderReview();
+        toast("Signing failed. Check photos and storage, then preview again.");
+      });
     });
   }
   function stripCal(s) { var o = {}; Object.keys(s || {}).forEach(function (k) { if (k !== "calibration") o[k] = s[k]; }); return o; }
@@ -945,14 +977,12 @@
     var why = String(($("erpAmendWhy") || {}).value || "").trim(); if (!why) { toast("Give a reason."); return; }
     var old = st.c, next = M.amend(old, { name: (st.settings && st.settings.signatory) || "" }, why); if (!next) return;
     closeSheet();
-    S.saveCase(old).then(function () { return S.createCase(next); }).then(function () { st.c = next; st.previewRev = -1; dropUrls(); return copyBlobs(old, next); }).then(function () { renderReview(); }, function () { toast("The amendment could not be created."); });
+    S.createAmendment(old,next).then(function () {
+      if (st.c !== old) return;
+      st.c=next; st.previewRev=-1; dropUrls(); renderReview();
+    }, function () { toast("Amendment failed. Check the original photos and available storage."); });
   }
-  // The amendment keeps its own encrypted copies of the photographs, so each case stays separate.
-  function copyBlobs(from, to) {
-    return Promise.all(to.photos.map(function (p) {
-      return S.getBlob(from.id, p.storeKey).then(function (b) { if (b) return S.putBlob(to.id, p.storeKey, b, "jpeg"); });
-    })).then(function () { to.photos.forEach(function (p) { p.caseId = to.id; }); return S.saveCase(to); });
-  }
+
 
   /* ---------- settings ---------- */
   function renderSettings() {
@@ -1031,6 +1061,7 @@
 
   /* ---------- events ---------- */
   function onClick(ev) {
+    if (st.signing) return;
     var b = ev.target.closest ? ev.target.closest("[data-act]") : null; if (!b || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     var c = st.c;
@@ -1090,7 +1121,7 @@
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="nophotoyes" data-id="' + esc(id) + '">Save</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
     }
     if (act === "nophotoyes") { M.setNoPhotoReason(c, id, ($("erpNoPh") || {}).value); save(); closeSheet(); refresh(); return; }
-    if (act === "delphoto") { M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.deleteBlob(c.id, ph.storeKey).catch(function () {}); save(); renderReview(); return; }
+    if (act === "delphoto") { if (!c || c.status==="signed") return; M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.saveCase(c).then(function () { return S.deleteBlob(c.id, ph.storeKey); }).catch(function () { toast("Photo removal could not be saved."); }); else save(); renderReview(); return; }
     if (act === "addfinding") {
       return openSheet('<h2 class="erp-h2">Add a finding</h2><label class="erp-field"><span>As you would say it</span><input id="erpAddIn" placeholder="for example: bulb, two erosions"></label>' +
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="addyes">Add</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
@@ -1118,7 +1149,10 @@
   function onChange(ev) {
     var t = ev.target, c = st.c;
     if (t.id === "erpLogo") return readLogo(t);
-    if (t.name === "source") { var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
+    if (t.name === "source") {
+      var box=$("erpTowerBox");
+      if (box) { box.hidden=t.value!=="capture"; if (!box.hidden) refreshTower(); }
+      var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
     if (!c || c.status === "signed") return;
     if (t.getAttribute && t.getAttribute("data-site")) { M.setSite(c, t.getAttribute("data-site"), t.value, "clinician"); save(); renderReview(); return; }
     if (t.getAttribute && t.getAttribute("data-field")) { M.setField(c, t.getAttribute("data-field"), String(t.value || "").trim(), "clinician"); save(); return; }
