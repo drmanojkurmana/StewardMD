@@ -13413,3 +13413,9 @@ answer". Neither MaiK Cloud, the on-device model nor EmbeddingGemma calls tools,
 - "mcqs" with no topic asks which subject or topic. Insulin opens its own calculator with the words read in; MaiK never
   writes an insulin dose. A child's dose opens the dose calculator only when age AND weight are given.
 - Not filled: scores made of tick boxes or choices (Child-Pugh, CHA2DS2-VASc, Wells). They open for the doctor to tick.
+
+## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
+Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.
+Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
+its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
+Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.

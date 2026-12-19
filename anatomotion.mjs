@@ -8,7 +8,8 @@
    Bones ride rigidly on their segment. Muscles and arteries are skinned over the segments they cross (up to 4 per
    vertex), so a muscle shortens and lengthens as its bones move; the belly also thickens with effort (GPU bulge).
    Geometry is BodyParts3D (CC BY 4.0, DBCLS); latissimus dorsi is Z-Anatomy (CC BY-SA 4.0). The credit is shown only
-   behind the small i button (owner rule). The 3D source has no limb nerves, so nerves are shown as root levels, not drawn. */
+   behind the small i button (owner rule). Nerves are drawn from Z-Anatomy and skinned like the arteries; the chosen muscle's nerve lights up with its parent
+   trunk back to the plexus. Nerves with no model (phrenic, ansa cervicalis, dorsal rami and a few more) keep the name and roots. */
 import * as THREE from './vendor/three/three.module.min.js';
 import { OrbitControls } from './vendor/three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from './vendor/three/addons/environments/RoomEnvironment.js';
@@ -425,7 +426,7 @@ function makeEngine() {
   composer.addPass(new OutputPass());
 
   const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
-    bones: [], muscles: {}, art: null, segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false };
+    bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false };
   scene.add(E.rig);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
   const ro = new ResizeObserver(() => resize(E)); ro.observe(stage); E.ro = ro;
@@ -579,6 +580,18 @@ function build(E) {
     mesh.frustumCulled = false; mesh.visible = false; mesh.name = 'arteries'; mesh.userData = { kind: 'artery' };
     E.art = mesh; E.rig.add(mesh);
   }
+  (M.nerves || []).forEach(e => {
+    const g = geom(e); skinAttrs(g, e);
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0xf6c94a, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.25, emissive: 0x8a5d00, emissiveIntensity: 0.5 });
+    // a little thicker than the scan (nerves are 2 to 4 mm tubes, hard to see on a phone) and drawn over the muscles when
+    // lit, so a deep nerve (sciatic under the hamstrings) can still be traced from the plexus to the muscle
+    mat.userData.uInflate = { value: 0.0012 };
+    mat.onBeforeCompile = sh => { sh.uniforms.uInflate = mat.userData.uInflate; sh.vertexShader = 'uniform float uInflate;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += objectNormal * uInflate;'); };
+    const mesh = new THREE.SkinnedMesh(g, mat); mesh.bindMode = THREE.DetachedBindMode; mesh.bind(E.skeleton, ident);
+    mesh.frustumCulled = false; mesh.visible = false; mesh.name = 'nerve:' + e.key;
+    mesh.userData = { kind: 'nerve', key: e.key, label: e.label, re: new RegExp(e.match, 'i'), parent: e.parent || null, on: false };
+    E.nerves.push(mesh); E.rig.add(mesh);
+  });
   // origin (red) and insertion (blue) orbs
   const oc = document.createElement('canvas'); oc.width = oc.height = 128; const og = oc.getContext('2d');
   const rg = og.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -598,7 +611,7 @@ function teardown(E) {
   E.rig.children.slice().forEach(o => { E.rig.remove(o); if (o.geometry) o.geometry.dispose(); const m = o.material; if (m && !gone.has(m)) { gone.add(m); m.dispose(); } });
   (E.orbs || []).forEach(o => { E.scene.remove(o); o.material.dispose(); });
   if (E.skeleton) E.skeleton.dispose();
-  Object.assign(E, { bones: [], muscles: {}, art: null, segW: [], segBones: [], skBones: [], skeleton: null, orbs: [], glowBones: null,
+  Object.assign(E, { bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], skBones: [], skeleton: null, orbs: [], glowBones: null,
     built: false, limb: null, lastK: null, lastMove: null, dirtyPose: true });
 }
 
@@ -668,7 +681,27 @@ function applyLook(E) {
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
   if (E.art) E.art.visible = S.artery;
+  const lit = litNerves(E, FM[sel]);
+  for (const n of E.nerves) {
+    const on = lit.has(n.userData.key), mat = n.material, tr = true;
+    n.userData.on = on; n.visible = S.nerve && (on || (S.ctx && !test));
+    if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
+    mat.opacity = on ? 0.96 : 0.22; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
+  }
   setGlow(E);
+}
+// The nerves that supply a muscle: every drawn nerve whose pattern matches the muscle's nerve text, with the trunk each
+// one branches from, back to the plexus (so the path reads from the spine to the muscle).
+// Motor part of the nerve text: a clause that is only about sensation (diaphragm: "sensory also from the lower
+// intercostal nerves") does not light a nerve.
+const motorText = f => (f.nerve || '').split(';').filter(c => !/sensory|sensation/i.test(c)).join(';');
+function litNerves(E, f) {
+  const lit = new Set();
+  if (!f || !E.nerves.length) return lit;
+  const txt = motorText(f);
+  const by = {}; E.nerves.forEach(n => { by[n.userData.key] = n; });
+  for (const n of E.nerves) if (n.userData.re.test(txt)) { let k = n.userData.key; while (k && !lit.has(k)) { lit.add(k); k = by[k] && by[k].userData.parent; } }
+  return lit;
 }
 function setGlow(E) {
   if (E.glowBones) for (const i of E.glowBones) { const a = E.bones[i].geometry.attributes.aAtt; a.array.fill(0); a.needsUpdate = true; }
@@ -846,7 +879,11 @@ function loop() {
   const an = $('amAngle');
   if (an) { const mv = F && F.moves.find(x => x.id === S.move); const txt = mv ? mv.label : ''; if (an.dataset.t !== txt) { an.dataset.t = txt; an.innerHTML = mv ? '<span>Movement</span><b>' + esc(txt) + '</b>' : ''; an.hidden = !mv; } }
   const rs = $('amRoots');
-  if (rs && S.nerve && !rs.hidden) { const a = (E.muscles[S.sel] || {}).userData; const lvl = a ? a.act : 0; rs.style.setProperty('--fire', lvl.toFixed(2)); }
+  if (rs && S.nerve && !rs.hidden) {
+    const a = (E.muscles[S.sel] || {}).userData; const lvl = a ? a.act : 0; rs.style.setProperty('--fire', lvl.toFixed(2));
+    const k = 0.6 + 1.6 * clamp(lvl, 0, 1) * (0.75 + 0.25 * Math.sin(E.U.uTime.value * 9));   // the lit nerve brightens as it fires
+    for (const n of E.nerves) if (n.userData.on) n.material.emissiveIntensity = k;
+  }
   if (E.camGoal) { E.camGoal.k += dtv * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); E.camera.position.lerp(E.camGoal.p, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); if (E.camGoal.k >= 1.4) E.camGoal = null; }
   E.controls.update();
   updateLabels(E);
@@ -957,7 +994,15 @@ function renderPanel() {
   if (n) n.textContent = S.test ? 'Test me' : f.name;
   if (r) r.textContent = S.test ? f.name : regionName(f.region) + ' · Right side';
   const rs = $('amRoots');
-  if (rs) { rs.hidden = !S.nerve || !!S.test; if (S.nerve) rs.innerHTML = '<span class="am-rootn">' + esc(f.nerve.split(/[;(]/)[0].trim()) + '</span>' + rootsHtml(f); }
+  if (rs) {
+    rs.hidden = !S.nerve || !!S.test;
+    // judge from the selected muscle's own pack (the panel can render before a switched limb's pack is in use);
+    // a pack not loaded yet says nothing either way, and the panel is drawn again once it is built
+    const PM = (PACKS[limbOf(f.id)] || {}).M, nv = PM ? PM.nerves || [] : [];
+    const drawn = !PM || !nv.length || nv.some(e => new RegExp(e.match, 'i').test(motorText(f)));
+    if (S.nerve) rs.innerHTML = '<span class="am-rootn">' + esc(f.nerve.split(/[;(]/)[0].trim()) + '</span>' + rootsHtml(f) +
+      (drawn ? '' : '<div class="am-rootnote am-nodraw">No 3D model of this nerve yet, so its roots are shown.</div>');
+  }
 }
 
 /* ---------- test me */
@@ -1053,7 +1098,7 @@ function openSheet(on) {
 function infoText() {
   const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
   return '<b>About AnatoMotion</b><p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
-    '<p>The 3D source has no limb, trunk or neck nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border. Buccinator and longissimus cervicis have facts but no 3D model yet. Laryngeal, pharyngeal, palatal, tongue and extraocular muscles are not included.</p>' +
+    '<p>Turn on Nerve to see the nerves in yellow: the chosen muscle\'s nerve lights up with the trunk it branches from, and glows as the muscle works. They are drawn from Z-Anatomy and placed on the BodyParts3D bones. A few nerves have no 3D model (the phrenic nerve, ansa cervicalis, the dorsal rami, the inferior gluteal nerve, the nerve to obturator internus and the small direct branches of the spinal nerves), so those muscles show the nerve name and its roots only. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
     (F ? '<p>' + esc(F.statusNote) + '</p><p><b>References</b></p><ol class="am-refs">' + (F.references || F.sources || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>' : '') +
     '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }
@@ -1068,8 +1113,8 @@ function toggleInfo() {
 /* ---------------------------------------------------------------- actions */
 function select(id, keepMove) {
   const f = FM[id]; if (!f) return;
+  if (S.test) endTest();                                   // leave Test me first, also when the muscle is on another limb
   if (S.view === 'viewer' && eng && (eng.limb || eng.buildLimb) && limbOf(id) !== (eng.buildLimb || eng.limb)) { openViewer(id); return; }
-  if (S.test) endTest();
   if (S.tab === 'test') S.tab = 'learn';
   S.sel = id;
   if (!keepMove) { S.move = movesFor(f)[0] || null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move; }
@@ -1098,7 +1143,8 @@ function openViewer(id) {
   resize(eng);
   remember(id);
   const limb = limbOf(id), noun = limbInfo(limb).noun;
-  if (eng.built && eng.limb === limb) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
+  // back to the limb already built: a pending build of another limb must not replace it when it lands
+  if (eng.built && eng.limb === limb) { eng.buildLimb = limb; applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
   // One build per limb: opening a second muscle of the same limb while its load is still running must not build twice
   // (two skeletons, duplicate meshes). Later calls share the same promise and only re-aim the view.
   if (eng.buildP && eng.buildLimb === limb) { eng.buildP.then(() => { if (S.view === 'viewer' && S.sel === id) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); } }, () => {}); return; }
@@ -1118,6 +1164,7 @@ function openViewer(id) {
       build(eng); eng.built = true; eng.limb = limb;
       applyPose(eng, poseAt(S.move, 0));
       applyLook(eng); resize(eng); fitView(eng, true);
+      if (S.nerve) renderPanel();                            // the nerve note now knows this pack's nerves
       setLoading(null, null, true); start();
     })
     .catch(err => {
@@ -1227,7 +1274,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select,
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),

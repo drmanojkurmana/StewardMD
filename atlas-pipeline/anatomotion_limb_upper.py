@@ -236,6 +236,34 @@ ap, at = merge([prep(*dag(fj), 3000) for fj, _ in ART])
 limb_keys = ['clavicle', 'scapula', 'humerus', 'ulna', 'radius', 'scaphoid', 'lunate', 'capitate', 'hamate', 'trapezium', 'mc1', 'mc2', 'mc3', 'mc4', 'mc5',
              'f2_p', 'f3_p', 'f4_p', 'f5_p', 'th_p']
 art_chain = [SEG['girdle'], SEG['humerus'], SEG['ulna'], SEG['radius'], SEG['hand'], SEG['mc1'], SEG['th_p'], SEG['f2_p'], SEG['f3_p'], SEG['f4_p'], SEG['f5_p']]
+
+# ---------------------------------------------------------------- nerves (Z-Anatomy, right side)
+_BP = ['Roots_of_brachial_plexus', 'Superior_trunk_of_brachial_plexus', 'Middle_trunk_of_brachial_plexus', 'Inferior_trunk_of_brachial_plexus',
+       'Anterior_division_of_superior_trunk_of_brachial_plexus', 'Posterior_division_of_superior_trunk_of_brachial_plexus',
+       'Anterior_division_of_middle_trunk_of_brachial_plexus', 'Posterior_division_of_middle_trunk_of_brachial_plexus',
+       'Anterior_division_of_inferior_trunk_of_brachial_plexus', 'Posterior_division_of_inferior_trunk_of_brachial_plexus',
+       'Posterior_cord_of_brachial_plexus']
+NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
+    ('plexus', 'Brachial plexus', _BP, 'brachial plexus', None),
+    ('musculocutaneous', 'Musculocutaneous nerve', ['Musculocutaneous_nerve'], 'musculocutaneous', 'plexus'),
+    ('axillary', 'Axillary nerve', ['Axillary_nerve', 'Muscular_branches_of_axillary_nerve'], 'axillary', 'plexus'),
+    ('radial', 'Radial nerve', ['Radial_nerve', 'Muscular_branches_of_radial_nerve'], 'radial', 'plexus'),
+    ('radial_deep', 'Deep branch of the radial nerve', ['Deep_branch_of_radial_nerve', 'Posterior_interosseous_nerve_of_forearm'], 'deep branch of (the )?radial|posterior interosseous', 'radial'),
+    ('median', 'Median nerve', ['Median_nerve', 'Muscular_branches_of_median_nerve'], 'median', 'plexus'),
+    ('ain', 'Anterior interosseous nerve', ['Anterior_interosseous_nerve_of_forearm'], 'anterior interosseous', 'median'),
+    ('ulnar', 'Ulnar nerve', ['Ulnar_nerve', 'Muscular_branches_of_ulnar_nerve'], 'ulnar', 'plexus'),
+    ('ulnar_deep', 'Deep branch of the ulnar nerve', ['Deep_branch_of_ulnar_nerve'], 'deep branch of (the )?ulnar', 'ulnar'),
+    ('ulnar_sup', 'Superficial branch of the ulnar nerve', ['Superficial_branch_of_ulnar_nerve'], 'superficial branch of (the )?ulnar', 'ulnar'),
+    ('suprascapular', 'Suprascapular nerve', ['Suprascapular_nerve'], 'suprascapular', 'plexus'),
+    ('subscapular', 'Upper and lower subscapular nerves', ['Superior_subscapular_nerve', 'Inferior_subscapular_nerve'], 'subscapular nerve', 'plexus'),
+    ('thoracodorsal', 'Thoracodorsal nerve', ['Thoracodorsal_nerve'], 'thoracodorsal', 'plexus'),
+    ('lat_pectoral', 'Lateral pectoral nerve', ['Lateral_pectoral_nerve'], 'lateral pectoral', 'plexus'),
+    ('med_pectoral', 'Medial pectoral nerve', ['Medial_pectoral_nerve'], 'medial pectoral', 'plexus'),
+    ('subclavius', 'Nerve to subclavius', ['Subclavian_nerve'], 'subclavius', 'plexus'),
+    ('long_thoracic', 'Long thoracic nerve', ['Long_thoracic_nerve'], 'long thoracic', None),
+    ('dorsal_scapular', 'Dorsal scapular nerve', ['Dorsal_scapular_nerve'], 'dorsal scapular', None),
+    ('accessory', 'Spinal accessory nerve (CN XI)', ['Accessory_nerve_XI'], 'accessory nerve', None)]]
+NERVE_CHAIN = [SEG['trunk']] + art_chain
 ART_LABEL = 'Arteries of the upper limb'
 CREDIT = ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. '
           'Smoothed, recoloured, rigged and animated by StewardMD.',
