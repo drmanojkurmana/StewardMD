@@ -464,8 +464,17 @@
   function startVoice() {
     var c = st.c;
     var mic = micPref();
+    var language = (c.meta && c.meta.lang) || "en";
+    var key = (st.settings || {}).voiceModel;
+    var selected = key && V.voiceModels().filter(function (m) { return m.key === key; })[0];
+    if (key && !selected) toast("Saved model unavailable. Using Automatic.");
+    if (selected && selected.language && selected.language !== language) {
+      toast("The selected model does not support this language. Using Automatic.");
+      selected = null;
+    }
     st.voice = new V.Session({
-      language: (c.meta && c.meta.lang) || "en",
+      language: language,
+      model: selected ? selected.key : null,
       clock: st.pipe ? st.pipe.clock : null,      // speech times go on the capture clock when the build reports them
       allowBluetooth: mic.bt,
       inputUID: mic.uid,
@@ -743,8 +752,8 @@
       '<button class="erp-btn erp-danger" data-act="fremove" data-id="' + f.id + '">Remove</button></div>', { finding: f.id });
     fillThumbs();
   }
-  function sel(id, label, opts, val, blank) {
-    return '<label class="erp-field"><span>' + esc(label) + '</span><select id="' + id + '">' + (blank ? '<option value=""' + (val ? "" : " selected") + ">Choose</option>" : "") +
+  function sel(id, label, opts, val, blank, name) {
+    return '<label class="erp-field"><span>' + esc(label) + '</span><select id="' + id + '"' + (name ? ' name="' + esc(name) + '"' : '') + '>' + (blank ? '<option value=""' + (val ? "" : " selected") + ">Choose</option>" : "") +
       opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>";
   }
   function readFindingForm(f) {
@@ -985,11 +994,22 @@
 
 
   /* ---------- settings ---------- */
+  function voiceSettings(key) {
+    var models = V.voiceModels();
+    var choices = [["", "Automatic"]].concat(models.map(function (m) { return [m.key, m.label]; }));
+    var missing = key && !models.some(function (m) { return m.key === key; });
+    return '<h2 class="erp-h2">Dictation</h2>' +
+      sel("erpVoiceModel", "Offline voice model", choices, missing ? "" : key || "", false, "voiceModel") +
+      '<p class="erp-small erp-mut">' + (missing ? "Your previous model is unavailable. " : "") +
+      (models.length ? "Missing models download when you start dictation. Other languages use Automatic if the model supports only one language." :
+        "No downloadable models are available in this build.") + "</p>";
+  }
   function renderSettings() {
     st.view = "settings";
     var s = st.settings || {};
     paint(top("Back to reports", "Report settings", "No patient details here") +
       '<form class="erp-scroll" id="erpSetForm"><div class="erp-col">' +
+      voiceSettings(s.voiceModel) +
       '<h2 class="erp-h2">Letterhead</h2>' + field("hospital", "Hospital name", s.hospital || "") + field("unit", "Department or unit", s.unit || "") +
       field("address", "Address", s.address || "") + field("phone", "Phone", s.phone || "") + field("footer", "Footer line", s.footer || "") +
       '<label class="erp-field"><span>Logo (PNG or JPEG, small)</span><input type="file" id="erpLogo" accept="image/png,image/jpeg"></label>' +
@@ -1004,10 +1024,9 @@
     S.auditLines(50).then(function (lines) { var u = $("erpAudit"); if (u) u.innerHTML = lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") || "<li>Nothing yet.</li>"; }, function () {});
   }
   function saveSettings(form) {
-    var s = st.settings || {};
+    var s = stripCal(st.settings);
     Array.prototype.forEach.call(form.elements, function (e) { if (!e.name) return; if (e.type === "radio") { if (e.checked) s[e.name] = Number(e.value); } else if (e.type !== "file") s[e.name] = String(e.value || "").trim(); });
-    st.settings = s;
-    S.setSetting("brand", stripCal(s)).then(function () { toast("Saved."); renderHub(); }, function () { toast("Settings could not be saved."); });
+    S.setSetting("brand", s).then(function () { s.calibration = (st.settings || {}).calibration || {}; st.settings = s; toast("Saved."); renderHub(); }, function () { toast("Settings could not be saved."); });
   }
   function readLogo(input) {
     var f = input.files && input.files[0]; if (!f) return;
