@@ -205,6 +205,11 @@
     for (k in _names || {}) if (n && _names[k] === n && out.indexOf(k) < 0) out.push(k);
     return out;
   }
+  /** Knowledge-page ids of a disease, its own name first ("cap" -> ["pneumonia"]). */
+  function kbIds(name) {
+    var out = []; aliases(name).forEach(function (k) { var id = _names && _names[k]; if (id && out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
   /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
   function topic(history, continues) {
     for (var h = history || [], i = h.length - 1, d; i >= 0; i--) {
@@ -265,7 +270,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, kbIds: kbIds, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -220,7 +220,7 @@ async function setupContext(browser, dsf = 1) {
     const rel = url.pathname.replace(/^.*\/api\/prep\/bank\/figs-redraw\//, "");
     const safeRel = normalize(rel).replace(/^(\.\.[/\\])+/, "");
     // Exact copies (<book>-x/) and the small copies of the 2026-12-17 photos sit beside the older small ones.
-    const fp = [join(WEB_DIR, safeRel), join(WEB_DIR, "..", "exact", "web", safeRel), join(WEB_DIR, "..", "exact", "small", safeRel)].find(existsSync) || "";
+    const fp = [join(WEB_DIR, safeRel), join(WEB_DIR, "..", "exact", "web", safeRel), join(WEB_DIR, "..", "exact", "small", safeRel), join(WEB_DIR, "..", "p12", "web", safeRel)].find(existsSync) || "";
     if (!fp) {
       route.fulfill({ status: 404, body: "Not found: " + safeRel });
       return;
@@ -572,7 +572,7 @@ try {
           h: im ? im.naturalHeight : 0,
         };
       });
-      ok(procInfo.cards === 3 && /3 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
+      ok(procInfo.cards === 5 && /5 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
         `${theme}: Image Library Procedure filter renders animated procedure WebP (${procInfo.cards} cards, ${procInfo.w}x${procInfo.h})`);
       await assertAntiSave(page, "#smdImgLib .igl-grid", ".igl-card img", `${theme}: Image Library Procedure card`);
 
