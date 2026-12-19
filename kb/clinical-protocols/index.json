@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "484b285ca6d5",
- "count": 257,
+ "version": "2c433c1c24ad",
+ "count": 261,
  "subjects": [
   {
    "key": "emergency",
@@ -46,17 +46,17 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 14
+   "count": 15
   },
   {
    "key": "toxicology",
    "label": "Toxicology and Envenomation",
-   "count": 11
+   "count": 12
   },
   {
    "key": "haematology-oncology",
    "label": "Haematology and Oncology",
-   "count": 12
+   "count": 13
   },
   {
    "key": "rheumatology-dermatology",
@@ -76,7 +76,7 @@
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 26
+   "count": 27
   },
   {
    "key": "surgery-trauma",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 224
+   "count": 228
   },
   {
    "key": "india",
@@ -2453,6 +2453,31 @@
    "status": "ai_drafted"
   },
   {
+   "id": "corrosive-ingestion",
+   "title": "Corrosive (caustic) ingestion",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "corrosive ingestion",
+    "caustic ingestion",
+    "corrosive poisoning",
+    "acid ingestion",
+    "swallowed acid",
+    "toilet cleaner ingestion",
+    "alkali ingestion",
+    "bleach ingestion",
+    "drain cleaner ingestion"
+   ],
+   "summary": "Secure the airway first. Do not neutralise, induce vomiting, wash out the stomach, give milk or water, or pass a blind nasogastric tube. In adults, contrast CT of the neck, chest and abdomen at 3 to 6 hours decides between emergency surgery and observation. In children, endoscopy is the first test. Assess mental health before discharge (WSES 2015, 2019).",
+   "sources": [
+    "World Society of Emergency Surgery 2015",
+    "World Society of Emergency Surgery 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "covid-19",
    "title": "COVID-19 (adult): severity-based treatment",
    "subject": "infectious-disease",
@@ -2476,6 +2501,28 @@
     "WHO 2025",
     "IDSA 2026",
     "WHO 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "croup",
+   "title": "Croup (laryngotracheobronchitis)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "croup",
+    "acute laryngotracheobronchitis",
+    "viral croup",
+    "barking cough",
+    "barking cough with stridor",
+    "barking cough in a child",
+    "stridor in a child with cough"
+   ],
+   "summary": "Viral upper airway swelling, usually between 6 months and 6 years, with barking cough, hoarseness and stridor. Keep the child calm. If stridor is present give one oral steroid: dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Severe croup needs nebulised adrenaline plus dexamethasone 0.6 mg/kg (maximum 12 mg) and senior airway help (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
    ],
    "status": "ai_drafted"
   },
@@ -3616,6 +3663,32 @@
     "CDC 2024",
     "CDC 2024",
     "IDSA (Dworkin et al.) 2007"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "high-inr-without-bleeding",
+   "title": "High INR on warfarin without bleeding",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "high INR",
+    "raised INR",
+    "supratherapeutic INR",
+    "INR high no bleeding",
+    "INR above 8",
+    "INR 9 not bleeding",
+    "warfarin overdose INR",
+    "over-anticoagulation with warfarin",
+    "asymptomatic high INR"
+   ],
+   "summary": "For adults on warfarin with a high INR and no bleeding. INR above 5: withhold 1 to 2 doses, lower the maintenance dose and find the cause. INR above 8: also give oral vitamin K 1 to 5 mg. With a mechanical heart valve, discuss vitamin K with cardiology or haematology first. Any bleeding needs the bleeding protocol instead (BCSH 2011, ACC/AHA 2020).",
+   "sources": [
+    "British Committee for Standards in Haematology 2011",
+    "ACC/AHA 2020",
+    "NHS Borders 2025"
    ],
    "status": "ai_drafted"
   },
@@ -6632,6 +6705,29 @@
    "sources": [
     "ASHP / IDSA / SIS / SHEA 2013",
     "WHO 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cauda-equina-syndrome",
+   "title": "Suspected cauda equina syndrome",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cauda equina",
+    "cauda equina syndrome",
+    "cauda equina compression",
+    "saddle anaesthesia",
+    "saddle numbness",
+    "back pain with urinary retention",
+    "sciatica with bladder symptoms"
+   ],
+   "summary": "Back or leg pain with new bladder, bowel, saddle or sexual symptoms, or weakness of both legs, is cauda equina syndrome until MRI shows otherwise. Get an emergency MRI as soon as possible and within 4 hours of the request. If compression is confirmed, refer immediately to spinal surgery and keep nil by mouth. A normal bladder scan does not exclude it (GIRFT, NHS England 2026).",
+   "sources": [
+    "Getting It Right First Time, NHS England 2026",
+    "British Association of Urological Surgeons 2026"
    ],
    "status": "ai_drafted"
   },

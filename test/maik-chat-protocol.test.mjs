@@ -72,3 +72,16 @@ test("a drug named elsewhere in the answer does not excuse a dose without one; a
   for (const t of ["**Lorazepam**\n- Give 4 mg IV over 2 minutes.\n- Give 4 mg IV again after 10 minutes.", "Use lorazepam. Give 4 mg IV over 2 minutes."]) assert.equal(L.dropNoDrug(t, { question: "fits" }), t);
   assert.equal(L.dropNoDrug("Give 1 mg/kg SC every 12 hours.", { question: "dose of enoxaparin for DVT" }), "Give 1 mg/kg SC every 12 hours.");
 });
+test("croup, high INR, cauda equina and corrosive ingestion have their own page (2026-12-19)", async () => {
+  same("croup", "3 yr old barking cough with stridor at rest, what to give");
+  same("cauda-equina-syndrome", "back pain with saddle numbness and cant pass urine");
+  same("corrosive-ingestion", "acid ingestion, do we give milk");
+  // Neighbours keep their own route.
+  for (const q of ["anaphylaxis with stridor", "warfarin bleeding with inr 8", "acid eye injury", "bph with urinary retention", "sore throat with fever"])
+    assert.ok(!["croup", "high-inr-without-bleeding", "cauda-equina-syndrome", "corrosive-ingestion"].includes(chat(q)[0]), q);
+  const text = async (q) => (await CARDS.answer(q, [], () => false)).text;
+  assert.match(await text("high inr management"), /no bleeding[\s\S]*INR above 8[^\n]*1 to 5 mg[\s\S]*valve/i);
+  assert.match(await text("cauda equina syndrome management"), /within 4 hours/);
+  assert.match(await text("corrosive ingestion treatment"), /not neutralise[\s\S]*psychiatric/);
+  assert.match(await text("croup treatment"), /0\.15 mg\/kg[\s\S]*0\.6 mg\/kg \(maximum 12 mg\)/);
+});

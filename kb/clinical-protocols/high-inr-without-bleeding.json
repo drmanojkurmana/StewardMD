@@ -1,0 +1,109 @@
+{
+ "id": "high-inr-without-bleeding",
+ "title": "High INR on warfarin without bleeding",
+ "subject": "haematology-oncology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Primary care, emergency department, ward",
+ "aliases": [
+  "high INR",
+  "raised INR",
+  "supratherapeutic INR",
+  "INR high no bleeding",
+  "INR above 8",
+  "INR 9 not bleeding",
+  "warfarin overdose INR",
+  "over-anticoagulation with warfarin",
+  "asymptomatic high INR"
+ ],
+ "summary": "For adults on warfarin with a high INR and no bleeding. INR above 5: withhold 1 to 2 doses, lower the maintenance dose and find the cause. INR above 8: also give oral vitamin K 1 to 5 mg. With a mechanical heart valve, discuss vitamin K with cardiology or haematology first. Any bleeding needs the bleeding protocol instead (BCSH 2011, ACC/AHA 2020).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Check that this page fits",
+   "items": [
+    "Use it only when there is no bleeding. Ask about headache, head injury, black stools, blood in urine, gum or nose bleeds, and new bruising or muscle swelling.",
+    "Any bleeding: go to the anticoagulant-associated bleeding protocol. If bleeding in the head is strongly suspected after an injury, reverse warfarin at once without waiting for the INR or CT.",
+    "Bleeding risk is higher with older age, uncontrolled hypertension, diabetes, kidney or liver failure, a previous gut or brain bleed, or antiplatelet drugs."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Act on the INR",
+   "items": [
+    "First make sure there is no bleeding. Any bleeding, or a suspected bleed in the head, needs the anticoagulant-associated bleeding protocol, not these steps.",
+    "INR above 5: withhold 1 to 2 doses of warfarin, then restart at a lower maintenance dose.",
+    "INR 5 to 8: vitamin K is not needed routinely. Consider a small oral dose if the bleeding risk is high.",
+    "INR above 8: give oral vitamin K 1 to 5 mg as well as withholding warfarin. Doses studied were 2.5 mg for INR 8 to 12 and 5 mg for INR above 12.",
+    "Oral is preferred to IV when there is no bleeding; the correction at 24 hours is the same.",
+    "Mechanical heart valve: the benefit of adding oral vitamin K for INR above 5 is uncertain. Discuss with cardiology or haematology before giving it."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Find the cause",
+   "items": [
+    "New or stopped medicines, especially antibiotics; herbal and over-the-counter products.",
+    "Extra tablets or dosing mistakes, alcohol, and acute illness such as infection.",
+    "Check full blood count, kidney function and liver function."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "Recheck and restart",
+   "items": [
+    "Repeat the INR at 24 hours.",
+    "Restart warfarin when the INR is below 5, at a lower dose, and arrange an early repeat INR."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Head injury or urgent surgery",
+   "items": [
+    "Head injury on warfarin, however minor: measure the INR and keep a low threshold for urgent CT. Loss of consciousness, amnesia or a reduced GCS needs an immediate CT head.",
+    "A normal first CT does not exclude a delayed bleed, so bring a high INR back into range with oral vitamin K.",
+    "Surgery that can wait 6 to 12 hours: IV vitamin K. Surgery that cannot wait: prothrombin complex concentrate plus IV vitamin K, with haematology advice."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Do not give prothrombin complex concentrate or plasma only to correct a number when there is no bleeding and no emergency surgery.",
+    "Do not restart the same dose without finding the cause.",
+    "These INR steps are for warfarin. Acenocoumarol acts for a shorter time, and DOACs are not monitored by INR; take haematology advice."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Phytomenadione (vitamin K1), oral",
+   "dose": "1 to 5 mg once for INR above 8 without bleeding",
+   "notes": "Not routine for INR 5 to 8. Discuss first if there is a mechanical heart valve."
+  }
+ ],
+ "sources": [
+  {
+   "org": "British Committee for Standards in Haematology",
+   "title": "Guidelines on oral anticoagulation with warfarin, fourth edition",
+   "year": 2011,
+   "url": "https://www.gloshospitals.nhs.uk/documents/1895/BCSH_Guidelines_for_Oral_Anticoagulation_with_Warfarin.pdf"
+  },
+  {
+   "org": "ACC/AHA",
+   "title": "Guideline for the Management of Patients With Valvular Heart Disease, section 11.4",
+   "year": 2020,
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000923"
+  },
+  {
+   "org": "NHS Borders",
+   "title": "Reversal of warfarin (oral)",
+   "year": 2025,
+   "url": "https://www.rightdecisions.scot.nhs.uk/nhs-borders-drugs-and-therapeutics/anticoagulation/reversal-of-warfarin-oral"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
