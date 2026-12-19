@@ -1,0 +1,119 @@
+{
+ "id": "hyperemesis-gravidarum",
+ "title": "Severe vomiting in pregnancy (hyperemesis gravidarum)",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "setting": "Primary care, day care, ward",
+ "aliases": [
+  "hyperemesis gravidarum",
+  "severe vomiting in pregnancy",
+  "nausea and vomiting of pregnancy",
+  "morning sickness"
+ ],
+ "summary": "Give an antiemetic, replace fluid with 0.9% sodium chloride plus potassium guided by daily electrolytes, and give thiamine before any dextrose. Start with an antihistamine, a phenothiazine or doxylamine with pyridoxine; ondansetron and metoclopramide are second line. Ketones in the urine do not measure dehydration or severity (RCOG 2024).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Assess severity",
+   "items": [
+    "Use the PUQE-24 score: 6 or less is mild, 7 to 12 moderate, 13 to 15 severe.",
+    "Check weight, pulse, blood pressure and hydration. Loss of 5% or more of pre-pregnancy weight is a sign of malnutrition.",
+    "Confusion, nystagmus or ataxia could mean Wernicke's encephalopathy.",
+    "Ask about abdominal pain, urinary symptoms, infection and drugs, to exclude other causes.",
+    "Do not use urine ketones to judge dehydration or severity."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urea, electrolytes and creatinine, full blood count and blood glucose. Exclude ketoacidosis if the woman has diabetes.",
+    "Urine dipstick for infection, and culture if it suggests one.",
+    "Ultrasound to confirm a viable intrauterine pregnancy and look for multiple pregnancy or trophoblastic disease.",
+    "Resistant cases or previous admissions: also check thyroid and liver function, calcium, phosphate, amylase and a venous gas."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Not dehydrated: antiemetic, oral fluids, and small frequent meals at home.",
+    "Cannot keep down tablets or fluids: day care with IV fluids, thiamine and injected antiemetics.",
+    "IV fluid: 0.9% sodium chloride with potassium chloride in each bag, guided by daily electrolytes.",
+    "Thiamine for every woman admitted with vomiting or very poor intake, especially before dextrose or parenteral nutrition.",
+    "If one antiemetic is not enough, combine different drugs.",
+    "Ondansetron should not be withheld if first-line drugs fail. In the first trimester there is a very small increase in the absolute risk of cleft lip or palate; weigh it against the risks of poorly controlled vomiting.",
+    "Corticosteroids are third line, only after standard treatment has failed. Add them to the antiemetics that were helping."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Consider admission",
+   "items": [
+    "Vomiting continues and she cannot keep oral antiemetics down.",
+    "Vomiting continues with dehydration or weight loss above 5% despite oral antiemetics.",
+    "She has another illness that raises the risk, such as a urinary infection when she cannot take oral antibiotics, diabetes, epilepsy, HIV or adrenal insufficiency.",
+    "Offer low-molecular-weight heparin to women admitted with hyperemesis unless it is contraindicated."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Giving dextrose before thiamine can precipitate Wernicke's encephalopathy.",
+    "Injecting metoclopramide fast. Give IV doses over at least 3 minutes, and stop it if abnormal movements appear."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Doxylamine with pyridoxine (first line)",
+   "dose": "20 mg/20 mg orally at night",
+   "notes": "Can add 10 mg/10 mg in the morning and 10 mg/10 mg at lunchtime."
+  },
+  {
+   "name": "Cyclizine (first line)",
+   "dose": "50 mg orally, IM or IV every 8 hours"
+  },
+  {
+   "name": "Promethazine (first line)",
+   "dose": "12.5 to 25 mg orally, IM or IV every 4 to 8 hours"
+  },
+  {
+   "name": "Prochlorperazine (first line)",
+   "dose": "5 to 10 mg orally every 6 to 8 hours, or 12.5 mg IM or IV every 8 hours"
+  },
+  {
+   "name": "Metoclopramide (second line)",
+   "dose": "5 to 10 mg orally, IV, IM or SC every 8 hours",
+   "notes": "Maximum 30 mg or 0.5 mg/kg in 24 hours, whichever is lower, for up to 5 days. IV over at least 3 minutes."
+  },
+  {
+   "name": "Ondansetron (second line)",
+   "dose": "4 mg orally every 8 hours or 8 mg orally every 12 hours; or 8 mg IV over 15 minutes every 12 hours",
+   "notes": "May need a laxative for constipation."
+  },
+  {
+   "name": "Thiamine",
+   "dose": "100 mg orally three times a day, or IV as part of a vitamin B complex"
+  },
+  {
+   "name": "Hydrocortisone (third line)",
+   "dose": "100 mg IV twice daily, then prednisolone 40 to 50 mg orally daily once improved",
+   "notes": "Taper by 5 to 10 mg a week to the lowest dose that controls symptoms. Monitor blood pressure and screen for diabetes."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Royal College of Obstetricians and Gynaecologists",
+   "title": "Green-top Guideline No. 69: The Management of Nausea and Vomiting in Pregnancy and Hyperemesis Gravidarum",
+   "year": 2024,
+   "url": "https://obgyn.onlinelibrary.wiley.com/doi/10.1111/1471-0528.17739"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
