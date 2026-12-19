@@ -514,7 +514,7 @@
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design <span class="rmd-req">*</span></label>');
       h.push('          <select id="rmd_proj_type" name="studyType" required>');
-      h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design (see guide below)</option>');
+      h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design...</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study"' + (phase1SelectedStudyType === "Cross-Sectional / Master Chart Study" ? ' selected' : '') + '>Ward Excel / Master Chart (STROBE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
       h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
@@ -530,7 +530,7 @@
       h.push('            <option value="Observational Cohort Synthesis">Cohort Synthesis</option>');
       h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Review (STARD)</option>');
       h.push('          </select>');
-      h.push('          <div class="rmd-banner rmd-banner-info" id="rmd_proj_type_guide" data-rmd-design-guide="1" role="note" style="margin-top:6px;padding:8px 10px;font-size:12.5px;">Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</div>');
+      h.push('          <div class="rmd-banner rmd-banner-info" id="rmd_proj_type_guide" data-rmd-design-guide="1" role="note" style="margin-top:6px;padding:8px 10px;font-size:12.5px;line-height:1.45;"><span>Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</span></div>');
       if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
         h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="open-5q-from-modal" style="align-self:flex-start;margin-top:4px;min-height:36px;">Not sure? Answer 5 plain questions</button>');
       }
@@ -645,17 +645,17 @@
         if (!gEl) return;
         var v = String(this.value || "");
         if (!v) {
-          gEl.innerHTML = 'Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.';
+          gEl.innerHTML = '<span>Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</span>';
         } else if (/Master Chart|Cohort|Case-Control|Survey/i.test(v)) {
-          gEl.innerHTML = '<strong>Good for patient Excel sheets:</strong> We will guide you through ethics, data checks (duplicates, units, identifiers), tables, and STROBE reporting.';
+          gEl.innerHTML = '<span><strong>Good for patient Excel sheets:</strong> We will guide you through ethics, data checks (duplicates, units, identifiers), tables, and STROBE reporting.</span>';
         } else if (/Systematic Review|Synthesis|Diagnostic Accuracy Review|RCT Review/i.test(v)) {
-          gEl.innerHTML = '<strong>Good for published papers only:</strong> Search PubMed/Europe PMC, screen studies, build a PRISMA flow diagram, and pool results. Do not pick this for a ward Excel sheet.';
+          gEl.innerHTML = '<span><strong>Good for published papers only:</strong> Search PubMed/Europe PMC, screen studies, build a PRISMA flow diagram, and pool results. Do not pick this for a ward Excel sheet.</span>';
         } else if (/Case Report|Case Series/i.test(v)) {
-          gEl.innerHTML = '<strong>Good for 1 to a few patients:</strong> Guided CARE checklist, consent for publication, and timeline.';
+          gEl.innerHTML = '<span><strong>Good for 1 to a few patients:</strong> Guided CARE checklist, consent for publication, and timeline.</span>';
         } else if (/Thesis|Dissertation/i.test(v)) {
-          gEl.innerHTML = '<strong>Good for MD/MS/DNB thesis work:</strong> Structured dissertation or thesis-to-journal workflow.';
+          gEl.innerHTML = '<span><strong>Good for MD/MS/DNB thesis work:</strong> Structured dissertation or thesis-to-journal workflow.</span>';
         } else {
-          gEl.innerHTML = 'Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.';
+          gEl.innerHTML = '<span>Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.</span>';
         }
       };
     }

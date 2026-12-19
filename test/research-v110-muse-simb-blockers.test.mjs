@@ -8,7 +8,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 test("v110 blocker 1: New Project modal does not silently default to SR PRISMA and guides ward Excel / 5 plain questions", () => {
   const src = read("research-screen-projects.js");
-  assert.match(src, /<option value=""[^>]*>Choose study design \(see guide below\)<\/option>/);
+  assert.match(src, /<option value=""[^>]*>Choose study design\.\.\.<\/option>/);
   assert.match(src, /id="rmd_proj_type_guide"/);
   assert.match(src, /Ward Excel \/ Master Chart/);
   assert.match(src, /data-rmd="open-5q-from-modal"/);
