@@ -317,7 +317,7 @@ test("a remembered dose far above the Drug Database is not shown, per kg and sec
 test("ward words for an emergency reach its protocol, and everyday look-alikes do not", async () => {
   const id = (q) => chat(q)[0];
   same("subarachnoid-haemorrhage", "worst headache of life sudden onset 2 hrs back, neck stiff"); same("giant-cell-arteritis", "70f new headache one side, scalp tender, jaw pain on chewing, esr 90");
-  same("acute-pancreatitis", "epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?"); same("iron-deficiency-anaemia", "hb not rising after 4 wk oral iron, what to check");
+  same("acute-pancreatitis", "epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?");
   same("status-epilepticus", "adult fitting 12 min, lorazepam 4 mg given once, still fitting"); same("diabetic-ketoacidosis", "55f dka on insulin infusion", "glucose now 190, ketones still 2+. stop insulin?");
   for (const q of ["28f migraine headache, not the worst headache", "jaw pain after tooth extraction", "lipase 80, epigastric burning", "hb not rising, 28 wk pregnant on oral iron"]) assert.ok(!["subarachnoid-haemorrhage", "giant-cell-arteritis", "acute-pancreatitis", "iron-deficiency-anaemia"].includes(id(q)), q);
   assert.match(await top("worst headache of life sudden onset 2 hrs back, neck stiff"), /needs CT, with LP/);
@@ -326,7 +326,6 @@ test("ward words for an emergency reach its protocol, and everyday look-alikes d
   const p = await top("epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?"); assert.match(p, /- No prophylactic antibiotics/); assert.match(p, /Ringer lactate/);
   assert.match(await top("55f dka on insulin infusion", "glucose now 190, ketones still 2+. stop insulin?"), /Mistake to avoid: stopping the insulin infusion[^\n]*continue insulin/);
   assert.match(await top("30f acute severe asthma, neb given", "still spo2 88, silent chest now. next?"), /^(?=[^]*call ICU or anaesthesia)[^]*magnesium sulfate 2 g/i);
-  assert.match(await L.protocolSays({ question: "hb not rising after 4 wk oral iron, what to check", history: [] }), /check adherence/);
   assert.doesNotMatch(await top("3yr old boy 14kg fitting since 15min, no iv line yet. 1st drug n exact dose?"), /In short/);
 });
 test("a very high CK on a statin, severe malaria and a common cold get the stored answer, and only they do", async () => {
@@ -337,4 +336,13 @@ test("a very high CK on a statin, severe malaria and a common cold get the store
   for (const q of ["fever falciparum malaria adult uncomplicated, which drug to start", "falciparum malaria, not drowsy, no fits. drug?", "falciparum malaria last year, now fits", "malaria negative, drowsy, fits", "5 yr child falciparum malaria, fits"]) assert.equal(await f(q), "", q);
   assert.match(await f("22f runny nose, sneezing, mild fever 2 days. antibiotic needed?"), /^\*\*No antibiotic needed/);
   for (const q of ["runny nose 12 days, facial pain, antibiotic?", "runny nose, breathless, spo2 91, antibiotic?", "runny nose on chemo, which antibiotic", "runny nose and sneezing every morning for 3 months"]) assert.equal(await f(q), "", q);
+});
+test("a child gets the children's protocol, never the adult one, and iron that fails is checked first", async () => {
+  const id = (q) => chat(q)[0];
+  same("acute-asthma-child", "6 yr child acute asthma, neb salbutamol dose", "still wheezing, give more?"); same("childhood-pneumonia", "child pneumonia amoxicillin dose 12 kg"); same("paediatric-dka", "8 yr child dka insulin dose");
+  same("paediatric-septic-shock", "4 yr child septic shock, fluid bolus"); same("neonatal-sepsis", "newborn sepsis antibiotics dose"); same("neonatal-sepsis", "10 day old baby sepsis, which antibiotic");
+  assert.equal(id("30m acute asthma, neb salbutamol dose"), "acute-asthma-adult"); assert.equal(id("60m septic shock, bp 70/40"), "sepsis-septic-shock"); assert.equal(id("child hyponatraemia seizure"), "");
+  assert.match(await top("6 yr child acute asthma, neb salbutamol dose"), /Salbutamol nebulised: 2\.5 mg/);
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(await f("hb not rising after 4 wk oral iron, what to check"), /check adherence/); for (const q of ["hb 7, start oral iron", "hb not rising, 28 wk pregnant on oral iron", "hb rising on iron"]) assert.equal(await f(q), "", q);
 });
