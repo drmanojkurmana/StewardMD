@@ -153,10 +153,12 @@ const CONTRAST = (rootSel) => `(() => {
 })()`;
 const WIDE = (rootSel) => `(() => { const r = document.querySelector(${JSON.stringify(rootSel)}); if (!r) return ['none'];
   return [...r.querySelectorAll('*')].filter((n) => { const b = n.getBoundingClientRect(); return b.width && (b.right > innerWidth + 0.5 || b.left < -0.5) && !n.closest('.am-stages,.am-labels'); }).map((n) => n.className || n.tagName).slice(0, 4); })()`;
-/* The 3D canvas really draws: copy one frame (right after the module's own render in the same frame) into a 2D canvas and
-   count bright pixels (bone ivory, muscle red) against the near-black studio. */
+/* The 3D canvas really draws: render one frame and, in the same task (WebGL clears its buffer once it is shown), copy it
+   into a 2D canvas and count bright pixels (bone ivory, muscle red) against the near-black studio. Reading in a frame
+   callback that happened to run before the module's own render saw an empty buffer and failed at random. */
 const DRAWN = `new Promise((res) => requestAnimationFrame(() => { try {
   const c = document.querySelector('.am-root.on .am-canvas'); if (!c) return res(-1);
+  window.ANATOMOTION._test.renderNow();
   const w = 160, h = Math.round(160 * c.height / c.width), k = document.createElement('canvas'); k.width = w; k.height = h;
   const g = k.getContext('2d'); g.drawImage(c, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
   let lit = 0, red = 0; for (let i = 0; i < d.length; i += 4) { const L = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; if (L > 90) lit++; if (d[i] > 120 && d[i] > d[i + 1] * 1.6) red++; }
