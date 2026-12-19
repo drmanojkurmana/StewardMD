@@ -645,3 +645,25 @@ test("common clinic findings open the right page (second locked test 2026-12-19)
   for (const id of Object.keys(not)) for (const q of not[id]) assert.notEqual(chat(q)[0], id, q);
   assert.equal(chat("ckd stage 3, no oedema. which bp drug")[0], "chronic-kidney-disease");
 });
+test("six common clinic problems open their own pages, and look-alikes do not", () => {
+  const want = {
+    "low-back-pain-sciatica": ["low back pain 5 days after lifting, no leg weakness, urine normal. mri needed?", "backache 1 week which tablet"],
+    "anal-fissure": ["bright red blood on toilet paper, painful passing stool, small tear at anus. treatment"],
+    "impetigo": ["child honey coloured crusts around nose. what to give"],
+    "tinea-corporis-cruris-india": ["ring shaped itchy patch in groin 3 wks, used steroid cream. treatment", "ringworm on body dose"],
+    "leprosy-india": ["pale patch on arm, no sensation, thick nerve. treatment"],
+    "essential-tremor": ["hands shake when holding cup, father same. which tablet"],
+    "septic-arthritis": ["60f diabetic, knee swollen hot, ckd nil. what test"]
+  };
+  for (const id of Object.keys(want)) for (const q of want[id]) assert.equal(chat(q)[0], id, q);
+  const not = {
+    "low-back-pain-sciatica": ["low back pain, cannot pass urine, legs weak", "back pain and fever, injects drugs"],
+    "essential-tremor": ["hand shaking at rest one side, slow walking, small handwriting", "salbutamol given, hands shake holding glass"],
+    "leprosy-india": ["shingles patch with numb skin"],
+    "septic-arthritis": ["knee hot and swollen after fall", "both knees swollen warm 6 months"],
+    "anal-fissure": ["perineal tear after delivery, pain passing stool"]
+  };
+  for (const id of Object.keys(not)) for (const q of not[id]) assert.notEqual(chat(q)[0], id, q);
+  for (const q of ["low back pain, cannot pass urine, legs weak", "backache 2 days, no urine since morning", "sciatica, now numb around both legs"]) assert.equal(chat(q)[0], "cauda-equina-syndrome", q);
+  assert.equal(chat("low back pain since lifting, which tablet", "now he cannot pass urine")[1], "cauda-equina-syndrome");
+});

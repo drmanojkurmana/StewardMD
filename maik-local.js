@@ -1921,6 +1921,13 @@
     ["bradycardia-with-pulse", /^(?=[\s\S]*\b(?:hr|heart rate|pulse)\s*(?:is |of )?(?:2\d|3\d|4[0-5])\b)(?=[\s\S]*\b(?:faint\w*|syncope|dizz\w*|giddy|collaps\w*|block|bp ?[4-8]\d ?\/))/i, /\b(?:temp\w* ?(?:2\d|3[0-4])|hypotherm\w*|overdos\w*|organophos\w*|pesticide)\b/i],
     ["acute-gout", /^(?=[\s\S]*\b(?:big toe|great toe|podagra|1st mtp|first mtp)\b)(?=[\s\S]*\b(?:red|hot|swell\w*|swollen|pain\w*|uric)\b)|^(?=[\s\S]*\buric acid\b)(?=[\s\S]*\b(?:toe|ankle|knee|joint)\b)(?=[\s\S]*\b(?:red|hot|swell\w*|swollen)\b)/i, /\b(?:ulcer|gangrene|black|nail|ingrown|fever|pus|injur\w*|trauma)\b/i],
     ["hyperthyroidism-graves", /^(?=[\s\S]*\btsh\b[^\d.?]{0,14}(?:<? ?0?\.[0-2]\d*|low|suppressed|undetectable)\b)(?=[\s\S]*\b(?:f?t[34]|free t[34])\b[^.?,;]{0,14}\b(?:high|raised|elevated|increased)\b)/i, /\b(?:pregnan\w*|post-?\s?partum|deliver\w*|amiodarone|thyroxine|eltroxin|thyronorm|storm|delirium)\b/i],
+    ["septic-arthritis", /^(?=[\s\S]*\b(?:knee|ankle|hip|elbow|wrist|shoulder|joint)\b)(?=[\s\S]*\b(?:hot|warm)\b)(?=[\s\S]*\bswoll?en|[\s\S]*\bswelling\b)/i, /\b(?:both|joints|knees|uric|gout|injur\w*|trauma|twist\w*|fell|fall|months?|years? pain|replacement|prosthe\w*|calf|leg|cellulitis|child|\d+ ?(?:yrs?|years?)? ?(?:boy|girl)|[1-9] ?(?:yr|year)s?)\b/i],
+    ["low-back-pain-sciatica", /\b(?:(?:low(?:er)?[- ]?back(?:ache)?|back) ?(?:pain|ache|strain)|backache|sciatica|slipped disc)\b/i, /\b(?:fever|cancer|tb|weight loss|weak\w*|numb\w*|urine|stool|incontinen\w*|retention|saddle|perineal|bladder|bowel|trauma|fell|fall|accident|fracture|osteopor\w*|steroids?|vomit\w*|radiat\w* to (?:the )?groin|loin|flank|pregnan\w*|chest|abdom\w*|epigastr\w*|aneurysm|bp|stiff\w*|morning|child|dialysis|creatinine|platelets?)\b/i],
+    ["anal-fissure", /\bfissure in ano\b|\banal (?:fissure|tear)\b|^(?=[\s\S]*\b(?:tear|cut|crack)\b)(?=[\s\S]*\b(?:anus|anal|motion|stools?|toilet)\b)/i, /\b(?:deliver\w*|episiotomy|abscess|fistula|crohn\w*)\b/i],
+    ["impetigo", /\bhoney[- ]?colou?red\b|\bgolden crusts?\b/i, /\b(?:eczema herpeticum)\b/i],
+    ["tinea-corporis-cruris-india", /\b(?:ring ?worm|jock itch|athlete'?s foot)\b|^(?=[\s\S]*\b(?:ring[- ]?(?:shaped|like)|round|annular)\b)(?=[\s\S]*\bitch\w*\b)(?=[\s\S]*\b(?:groin|waist|thigh|buttock|body|arm|back|patch\w*)\b)/i, /\b(?:numb\w*|loss of sensation|no sensation|anaesthe\w*|tick|scalp|hair)\b/i],
+    ["leprosy-india", /^(?=[\s\S]*\b(?:patch\w*|lesions?)\b)(?=[\s\S]*\b(?:numb\w*|loss of sensation|sensation (?:lost|absent|reduced)|no sensation|an(?:a)?esthetic)\b)/i, /\b(?:shingles|zoster|sudden\w*|stroke)\b/i],
+    ["essential-tremor", /^(?=[\s\S]*\b(?:tremors?|hands? (?:shak\w*|trembl\w*)|shak\w* (?:of )?(?:both )?hands?)\b)(?=[\s\S]*\b(?:cup|glass|writing|holding|pouring|family|father|mother|drinks? reduc\w*|alcohol (?:helps|reduces))\b)/i, /\b(?:at rest|resting|slow\w*|stiff\w*|rigid\w*|alcoholic|withdrawal|salbutamol|lithium|valpro\w*|thyro\w*|tsh|jaundice|liver|sugar|glucose)\b/i],
     ["chronic-heart-failure-hfref-india", /^(?=[\s\S]*(?:\b(?:lv)?ef\b\D{0,8}(?:[12]\d|3\d|40)\b|\bhfref\b))(?=[\s\S]*\b(?:four|4|long[- ]?term|discharge|opd|stable|pillars?)\b[^.?]{0,14}\b(?:drugs?|medicines?|tablets?|pillars?|treatment)\b)/i, /\b(?:shock|bp ?[4-8]\d ?\/|spo2 ?[6-8]\d)\b/i],
     ["asthma-long-term-management", /^(?=[\s\S]*\basthma\w*\b)(?=[\s\S]*\b(?:step (?:up|down)|controller|preventer|every day|daily|most days|(?:times|nights?|twice|once) (?:a|per) (?:week|month))\b)/i, /\b(?:spo2|speak\w*|silent chest|accessory|exacerbat\w*|attack|acute|neb\w*|now|pregnan\w*)\b/i],
     ["acute-migraine", /^(?=[\s\S]*\b(?:throbbing|pulsating|one[- ]sided?|unilateral|half) ?(?:throbbing |pulsating )?(?:headache|head ache|head pain)\b)(?=[\s\S]*\b(?:vomit\w*|nausea|light|photophob\w*|aura|zig ?zag)\b)/i, /\b(?:prevent\w*|prophyla\w*|(?:times|days|attacks) (?:a|per|every) (?:week|month)|fever|neck|worst|thunder\w*|sudden\w*|jaw|scalp|weak\w*|eyeball|haloes?|pupil|pregnan\w*)\b/i],
@@ -1987,6 +1994,12 @@
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
     for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
     for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(RULED_OUT, " ") }, protos);
+    // Back pain with leg weakness or a bladder that stopped is an emergency, and back pain with fever, cancer or a fall is not simple back pain.
+    if (p && p.id === "low-back-pain-sciatica") {
+      var bk = chain.join(" . ").replace(/\b(?:no|not pass(?:ing|ed)?|unable to pass|can'?t pass) urine\b/gi, "cannot pass urine").replace(/\b(?:no|not|nil|without|denies|never)\b[^.,;?]*/gi, " ");
+      if (/\b(?:cannot pass urine|retention|incontinen\w*|saddle|perineal|perianal|bladder|bowel|foot drop|paraly\w*|paraplegi\w*|leaking urine)\b|\b(?:weak\w*|numb\w*|heavy)\b[^.?]{0,25}\b(?:legs?|foot|feet|limbs?)\b|\b(?:legs?|foot|feet|limbs?)\b[^.?]{0,25}\b(?:weak\w*|numb\w*|not moving)\b/i.test(bk)) p = byId("cauda-equina-syndrome");
+      else if (/\b(?:fever|cancer|carcinoma|myeloma|metasta\w*|weight loss|injects|iv drug|hiv|tb|tuberculosis|fell|fall|accident|trauma|osteoporo\w*|pregnan\w*|aneurysm|tearing|loin|flank|epigastr\w*|abdom\w*)\b/i.test(bk)) p = null;
+    }
     // "Drank toilet acid, mouth burns" got the skin burns page.
     if (p && p.id === "burns-initial-management" && chain.some(function (t) { return /\b(?:drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*)\b/i.test(t); })) p = null;
     // "Loose motions" names this page, but weak legs after them is not diarrhoea, and neither is a year of them (locked test 2026-12-19).
@@ -2682,6 +2695,9 @@
     { now: /\b(?:hbsag|hep(?:atitis)? ?b|hbv)\b/i, and: /\b(?:start|treat\w*|tenofovir|entecavir|drug|medicine)\b/i, all: /^(?=[\s\S]*\balt (?:is )?normal\b|[\s\S]*\bnormal alt\b)(?=[\s\S]*\b(?:dna|viral load)\b\D{0,10}(?:1?\d{1,3}|2000)\b(?!\d))/i, not: /\b(?:pregnan\w*|chemo\w*|rituximab|steroid\w*|transplant\w*|hiv|hcv|hdv|acute|family)\b|(?:^|[^o] )cirrhosis (?:yes|present)/i,
       say: "**Not on these numbers alone. Check fibrosis and the other reasons to treat first.**",
       from: [["chronic-hepatitis-b", /^treat any adult or adolescent/i], ["chronic-hepatitis-b", /^OR HBV DNA above 2000/i], ["chronic-hepatitis-b", /^OR regardless of fibrosis/i], ["chronic-hepatitis-b", /^not yet eligible for treatment/i]] },
+    { now: /\b(?:back ?(?:pain|ache)|sciatica)\b/i, and: /\b(?:mri|x-? ?rays?|xray|scan|imaging|ct)\b/i, not: /\b(?:fever|cancer|tb|weight loss|weak\w*|numb\w*|urine|incontinen\w*|retention|saddle|bladder|bowel|trauma|fell|fall|accident|fracture|osteopor\w*|steroids?|foot drop|iv drug|injects?|hiv|night pain|chest|abdom\w*|pregnan\w*|months?)\b/i,
+      say: "**Not needed now if there is no red flag.**",
+      from: [["low-back-pain-sciatica", /^do not routinely offer imaging/i], ["low-back-pain-sciatica", /^emergency: new leg weakness/i], ["low-back-pain-sciatica", /^look for cancer, infection/i], ["low-back-pain-sciatica", /^low back pain: consider an oral NSAID/i]] },
     // "Her CrCl is 24 now. same dose continue?" on dabigatran was answered "Yes", in the live app too (locked test 2026-12-19).
     { chat: /\b(?:dabigatran|pradaxa)\b/i, now: /\b(?:crcl|creatinine clearance|egfr|gfr)\b\D{0,14}(?:[12]?\d)\b(?!\.?\d)/i, not: /\b(?:surgery|operation|procedure|bleed\w*|overdos\w*|revers\w*)\b/i,
       say: "**No. Dabigatran is contraindicated when CrCl is below 30 mL/min. Arrange a different anticoagulant with senior advice.**",
@@ -2850,13 +2866,13 @@
   var LATER_Q = /\b(?:lifelong|life long|long[- ]term|for how long|rest of (?:his|her) life|counsel\w*|parents? (?:are |r )?(?:panick\w*|asking|worried)|attenders? (?:are |is )?asking)\b/i;
   var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe(?! (?:antibiotics?|abx|drugs?|medicines?|tablets?|pain ?killers?))|criteria|differential|dd|ddx|diagnosis)\b/i;
   var NUMBER_Q = /\b(?:dos(?:e|es|age)|(?:fluid|infusion|drip) rate|rate of (?:fluid|infusion)|how much)\b/i;
-  var DRUG_ASK = /\b(?:which|what|first) (?:drugs?|injections?|inhalers?|tablets?|medicines?|antibiotics?|pills?)\b/i;
+  var DRUG_ASK = /\b(?:which|what|first) (?:(?:four|4|two|long[- ]term|oral|iv|acute) ){0,2}(?:drugs?|injections?|inhalers?|tablets?|medicines?|antibiotics?|pills?|creams?|ointments?|controllers?|preventers?)\b|\binjection ?\?/i;
   // Sugar 28, unconscious: glucose tablets and juice led the answer (2026-12-19). Nothing goes by mouth.
   var CANT_SWALLOW = /\bunconscious|\bunresponsive|\bcomatose|\bcan ?no?'?t swallow|\bnil by mouth\b|\bfitting\b|\bconvulsing\b/i, BY_MOUTH = /\boral(?:ly)?\b|\bby mouth\b|\bjuice\b|\bswallow/i, NOT_MOUTH = /\b(?:iv|im|sc|intraven\w*|intramusc\w*|intranasal|buccal|nasogastric|tube)\b/i;
   var NOT_HERE = /\b(?:not|non)[- ]pregnan\w*|\bupt (?:is )?neg\w*|\b(?:no|without|nil) (?:pus|abscess|collection|pregnancy)\b/ig;   // "no pus" got the drainage lines, "not pregnant" the pregnancy line
   function planQ(pkg) {
     var q = String(pkg && pkg.question || "");
-    return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || NUMBER_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
+    return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || NUMBER_Q.test(q) || DRUG_ASK.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
   }
   /* "20 wk pregnant, burning urine": co-trimoxazole was listed under a line that names four other drugs (Mac replay 2026-12-19). A drug the page's own
    * pregnancy line says to avoid goes; when that line names two or more of the page's drugs, only those stay. */
@@ -3006,7 +3022,7 @@
       if (r && r.text) r.text = dropYes(dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg)), pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
-      if (LATER_Q.test(String(pkg && pkg.question || ""))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
+      if (LATER_Q.test(String(pkg && pkg.question || "")) && !(planQ(pkg) && DRUG_ASK.test(String(pkg.question)))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
       // "Which statin dose" got "Initiate a statin", "fluid rate" got the warning signs (common questions, 2026-12-19): a number was asked for and none came.
       var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text) || NUMBER_Q.test(String(pkg && pkg.question || "")) || DRUG_ASK.test(String(pkg && pkg.question || "")) || /^\W*(?:(?:overview|answer)\W+)?yes\b/i.test(r.text) || DOSE_IN_TEXT.test(r.text));   // a cited dose can still be the wrong plan's: 75 mL/kg of Ringer lactate for severe dehydration (locked test 2026-12-19)
