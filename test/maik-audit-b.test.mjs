@@ -22,7 +22,7 @@ test("T46: handing a turn to web research leaves the Firestore pause to the rese
 });
 
 test("T47: streaming paints are coalesced and never run after Stop or the final render", () => {
-  assert.match(H, /if \(_maikStopped \|\| _streamFinal\) return;/);
+  assert.match(H, /if \(_maikStopped \|\| _timedOut \|\| _streamFinal \|\| _shown >= _len\) \{/);
   assert.match(H, /_paintT = setTimeout\(paint, 50\);/);
   assert.match(H, /_streamFinal = true; if \(_paintT\) \{ clearTimeout\(_paintT\); _paintT = null; \}/);
 });

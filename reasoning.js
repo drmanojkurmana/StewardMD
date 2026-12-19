@@ -7445,9 +7445,8 @@
        *     ABANDONING the stream instead of waiting for it to die. A leaked request is survivable;
        *     a clinician staring at a spinner is not.
        *
-       * Reversible: localStorage smd_maik_native_stream="0" restores the fetch-then-replay behaviour.
+       * Streaming has no off switch (owner, 2026-12-20).
        */
-      var nativeStreamOn = (function () { try { return localStorage.getItem("smd_maik_native_stream") !== "0"; } catch (e) { return true; } })();
       // .bind(window): an unbound fetch throws "Illegal invocation" - native-bridge.js:631 binds it the same way.
       var pristine = (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") ? window.CapacitorWebFetch.bind(window) : null;
       // `|| !pristine` restores what the block comment above still promises: with no pristine fetch
@@ -7455,14 +7454,14 @@
       // bridge. Behaviour-preserving - a null sfetch already fell back at the !sfetch check ~100
       // lines below - but it says so HERE, next to the reasoning, and stops us doing a page of
       // stream setup we are about to throw away. (test/maik-native-stream.test.mjs asserts it.)
-      if (isNative && (!nativeStreamOn || !pristine)) return fallback();
+      if (isNative && !pristine) return fallback();
       var sfetch = isNative ? pristine : ((typeof fetch === "function") ? fetch : null);
       // Remember a native stream failure for the session so we don't keep paying the probe timeout.
       // Time-boxed, NOT a session-long latch: one transient stream failure (a flaky first request,
       // a momentary CORS/WebKit hiccup) must not force EVERY later query onto the slower whole-answer
       // fetch for the whole session. We record WHEN it failed and re-probe streaming after a cooldown.
       function nsBad(set) {
-        var COOL = 180000;   // 3 min — after this, try the pristine SSE stream again
+        var COOL = 30000;   // skips a dead stream's 12 s probe on an immediate re-ask, no longer (owner, 2026-12-20)
         try {
           if (set === undefined) { var t = +sessionStorage.getItem("smd_maik_nstream_bad") || 0; return t > 0 && (Date.now() - t) < COOL; }
           if (set) sessionStorage.setItem("smd_maik_nstream_bad", String(Date.now()));
@@ -7484,7 +7483,7 @@
        * costs one short watchdog and nothing more, instead of 25 seconds. Use the PRISTINE XHR:
        * CapacitorHttp patches the global one to buffer through the native bridge.
        *
-       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 3 minutes
+       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 30 seconds
        * (nsBad) so a device where this does not stream pays the probe once, not once per question.
        */
       if (isNative) {
