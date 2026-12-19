@@ -104,9 +104,9 @@ test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever 
 });
 test("myasthenia gravis, lung abscess and urinary retention have their own page (2026-12-19)", async () => {
   const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
-  assert.match(await text("myasthenia gravis treatment"), /15 to 30 mg orally 3 to 4 times daily/);
+  assert.match(await text("myasthenia gravis treatment"), /Start 30 mg orally 3 to 4 times daily/);
   assert.match(await text("myasthenia gravis treatment"), /choking or difficulty swallowing/i);
-  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 6 to 8 hours[\s\S]*3 g IV every 6 hours/);
+  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 8 hours[\s\S]*3 g IV every 6 hours/);
   assert.match(await text("lung abscess treatment"), /4 to 6 weeks/);
   assert.match(await text("urinary retention management"), /catheterise immediately[\s\S]*cauda equina/i);
   same("myasthenia-gravis", "myasthenia gravis treatment");

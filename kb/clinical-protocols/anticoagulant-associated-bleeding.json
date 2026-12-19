@@ -31,7 +31,7 @@
         "Major bleed if any: haemodynamic instability (SBP below 90 mmHg, fall of more than 40 mmHg, MAP below 65 mmHg, or postural drop), bleeding at a critical site, Hb fall of 2 g/dL or more, or need for 2 or more red cell units.",
         "Critical sites: intracranial, intraocular, spinal, airway, pericardial, thoracic, intra-abdominal, retroperitoneal, intra-articular, and intramuscular with compartment syndrome.",
         "Record the anticoagulant, dose, time of last dose, creatinine clearance, and any antiplatelet, NSAID or interacting drug.",
-        "Non-major bleeding: local measures and supportive care; reversal agents are not indicated for DOACs. For warfarin, consider vitamin K 2 to 5 mg orally or IV."
+        "Non-major bleeding: local measures and supportive care; reversal agents are not indicated for DOACs. For warfarin: withhold it, give vitamin K 1 to 3 mg IV if the INR is above the target range, and recheck the INR next day. No PCC."
       ]
     },
     {
@@ -102,7 +102,7 @@
   "drugs": [
     {
       "name": "Vitamin K (phytomenadione)",
-      "dose": "Major bleeding: 5 to 10 mg IV by slow infusion. Non-major bleeding: 2 to 5 mg orally or IV",
+      "dose": "Major bleeding: 5 to 10 mg IV by slow infusion. Non-major bleeding with INR above range: 1 to 3 mg IV",
       "notes": "Always combine with PCC for major warfarin-associated bleeding."
     },
     {
@@ -165,6 +165,12 @@
       "title": "AstraZeneca withdraws factor Xa reversal agent (andexanet alfa) from US market",
       "year": 2025,
       "url": "https://www.aabb.org/news-resources/news/article/2025/12/23/astrazeneca-withdraws-factor-xa-reversal-agent-from-u.s.-market"
+    },
+    {
+      "org": "British Committee for Standards in Haematology",
+      "title": "Guideline on the management of bleeding in patients on antithrombotic agents",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23116425/"
     }
   ],
   "review": {
