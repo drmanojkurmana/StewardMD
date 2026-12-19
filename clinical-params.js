@@ -146,7 +146,11 @@
     var k, j, f;
     for (k = 1; k <= 3; k++) {
       j = i - k; if (j < 0 || tok[j].num !== null) break;
-      f = fieldByLabel(tok[j].s); if (f) return { field: f, labelTok: tok[j] };
+      f = fieldByLabel(tok[j].s);
+      // "ideal body weight 170 cm": a unit only another field uses contradicts the label, so the unit decides.
+      var uf = f && i + 1 < tok.length && tok[i + 1].num === null ? fieldByUnit(tok[i + 1].s) : null;
+      if (uf && uf !== f) return { field: uf, unitTok: tok[i + 1] };
+      if (f) return { field: f, labelTok: tok[j] };
       if (!FILLER[tok[j].s]) break;
     }
     for (k = 1; k <= 2; k++) {
@@ -240,7 +244,7 @@
       mark(m.index, m.index + m[0].length);
     }
     // Compact age+sex "72F", "65m", "72 yo M", and "72 year old".
-    re = /\b(\d{1,3})\s?(m|f)\b(?![a-z\/])/g;
+    re = /\b(\d{1,3})\s?\/?\s?(m|f)\b(?![a-z\/])/g;
     while ((m = re.exec(low))) {
       if (isTaken(m.index)) continue;
       var a = parseFloat(m[1]);
@@ -259,7 +263,7 @@
     while ((m = re.exec(low))) {
       if (isTaken(m.index)) continue;
       var ag = parseFloat(m[1]);
-      if (within("age_years", ag)) { rec("age_years", ag, "years", m.index, m.index + m[1].length, contextOf(clauseAt(clauses, m.index))); mark(m.index, m.index + m[0].length); }
+      if (within("age_years", ag)) { rec("age_years", ag, "years", m.index, m.index + m[0].length, contextOf(clauseAt(clauses, m.index))); mark(m.index, m.index + m[0].length); }
     }
 
     // 2. Every remaining number: nearest-label attribution.
@@ -310,6 +314,11 @@
         var sm = SEX_WORDS[sx].exec(low);
         if (sm) { rec("sex", sx, "", sm.index, sm.index + sm[0].length, contextOf(clauseAt(clauses, sm.index))); break; }
       }
+      // "his age is 53", "what is her gfr": the pronoun is the patient's, unless a relative is named or both are used.
+      var he = /\b(he|his|him)\b/.exec(low), she = /\b(she|her)\b/.exec(low), pr = he && she ? null : he || she;
+      if (pr && !FAMILY.test(low) && !records.some(function (r) { return r.field === "sex"; })) {
+        rec("sex", he ? "male" : "female", "", pr.index, pr.index + pr[0].length, { assertion: "present", time_context: "current" });
+      }
     }
 
     // 4. Booleans: explicit wording only. Absent wording wins over a bare present word in its clause.
@@ -358,7 +367,7 @@
     return chars.join("").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").replace(/^[\s,.;:]+|[\s,.;:]+$/g, "");
   }
 
-  var API = { parse: parse, validateSlot: validateSlot, stripValues: stripValues, FIELDS: FIELDS, SCHEMA_VERSION: SCHEMA_VERSION, _clausesOf: clausesOf, _version: "1.0" };
+  var API = { parse: parse, validateSlot: validateSlot, stripValues: stripValues, contextAt: function (text, pos) { return contextOf(clauseAt(clausesOf(text), pos)); }, FIELDS: FIELDS, SCHEMA_VERSION: SCHEMA_VERSION, _clausesOf: clausesOf, _version: "1.0" };
   if (root) root.SMD_CPARAMS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);

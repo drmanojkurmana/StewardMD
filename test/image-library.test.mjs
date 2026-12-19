@@ -552,3 +552,31 @@ test("client strict top-up: another kind of the same disease is left off a Knowl
   assert.equal(PURE.foreignHead("Hypokalemic Periodic Paralysis", own("Hypokalaemic periodic paralysis"), "paralysi"), false, "spelling");
   assert.equal(PURE.headWord("Diabetes mellitus type 2"), "", "a number is no head");
 });
+
+test("viewer v3 liquid glass: neutral chrome, symmetrical capsule, no boxy Prev/Next/Report (owner 2026-12-19)", () => {
+  const js = fs.readFileSync(path.join(ROOT, "image-library.js"), "utf8");
+  const css = fs.readFileSync(path.join(ROOT, "image-library.css"), "utf8");
+  assert.ok(!js.includes("igl-vnav"), "boxy nav buttons gone");
+  assert.ok(!/>‹ Prev|Next ›|>Report</.test(js), "no Prev/Next/Report text buttons");
+  for (const cls of ["igl-vbtn", "igl-vpos", "igl-vprog", "igl-vedge", "igl-vmeta", "igl-vgrab", "igl-vchips", "igl-chrome-off", "igl-vamb", "igl-veye", "igl-vfoot", "igl-vsep"])
+    assert.ok(js.includes(cls) && css.includes("." + cls), cls + " wired in JS and CSS");
+  assert.ok(js.includes('aria-label="Report this image"'), "report is an icon button with a label");
+  assert.ok(js.includes('"ArrowRight"') && js.includes('"ArrowLeft"'), "keyboard arrows navigate");
+  assert.ok(js.includes("g.dismiss") && js.includes("closeViewer()"), "swipe down closes");
+  assert.ok(css.includes("body.dark .igl-viewer"), "viewer follows light and dark");
+  assert.ok(css.includes("prefers-reduced-motion"), "reduced motion respected");
+  assert.ok(css.includes("env(safe-area-inset-top)") && css.includes("env(safe-area-inset-bottom)"), "safe areas respected");
+  assert.ok(css.includes("backdrop-filter:blur(26px) saturate(190%)"), "liquid glass material with blur and saturation");
+  assert.ok(css.includes("--igl-glass:linear-gradient(180deg,rgba(255,255,255,.74)"), "milky glass has body, not pure transparency");
+  assert.ok(css.includes("rgba(66,66,74,.64)"), "smoked glass in dark");
+  assert.ok(css.includes('"-apple-system"') || css.includes("-apple-system"), "SF Pro system type");
+  assert.ok(!/\.igl-vmeta h2\{[^}]*Georgia/.test(css), "no serif title");
+  assert.ok(!css.includes("#0b6e63") && !css.includes("#4fd8c4"), "no teal in viewer chrome");
+  assert.ok(/\.igl-veye\{[^}]*color:var\(--igl-ink2\)/.test(css), "eyebrow neutral, not teal");
+  assert.ok(/\.igl-vprog span\{[^}]*background:var\(--igl-ink\)/.test(css), "progress neutral");
+  assert.ok(css.includes("grid-template-columns:52px 1px minmax(0,1fr) 1px 52px"), "capsule zones symmetrical, counter centred");
+  assert.ok(css.includes("border-radius:32px"), "Apple squircle caption card");
+  assert.ok(js.includes("igl-vzoom") && js.includes('data-igl="vreset"'), "zoom reset pill when zoomed");
+  assert.ok(js.includes("viewerMomentum"), "pan momentum");
+  assert.ok(css.includes("will-change:transform"), "transform-only zoom, no jitter");
+});
