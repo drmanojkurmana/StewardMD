@@ -332,8 +332,8 @@ test("a very high CK on a statin, severe malaria and a common cold get the store
   const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
   for (const t of [await f("on atorvastatin, severe muscle pain, ck 9000. what now"), await f("60m on rosuvastatin 20, body pain", "cpk came 12,400")]) { assert.match(t, /^\*\*Stop the statin now/); assert.match(t, /isotonic crystalloid/); }
   for (const q of ["on atorvastatin, mild muscle pain, ck 400", "ck 9000 after crush injury", "st elevation, atorvastatin given, ck 3000", "on atorvastatin, no muscle pain. ck needed?"]) assert.equal(await f(q), "", q);
-  for (const t of [await f("fever malaria smear falciparum, drowsy, fits. drug and dose"), await f("rdt malaria positive, fever 4 days", "now unconscious")]) { assert.match(t, /IV artesunate 2\.4 mg\/kg/); assert.match(t, /blood glucose/); }
-  for (const q of ["fever falciparum malaria adult uncomplicated, which drug to start", "falciparum malaria, not drowsy, no fits. drug?", "falciparum malaria last year, now fits", "malaria negative, drowsy, fits", "5 yr child falciparum malaria, fits"]) assert.equal(await f(q), "", q);
+  for (const t of [await f("fever malaria smear falciparum, drowsy, fits. drug and dose"), await f("rdt malaria positive, fever 4 days", "now unconscious"), await f("5 yr 16 kg child falciparum malaria, fits. drug dose")]) { assert.match(t, /IV artesunate 2\.4 mg\/kg/); assert.match(t, /blood glucose/); }
+  for (const q of ["fever falciparum malaria adult uncomplicated, which drug to start", "falciparum malaria, not drowsy, no fits. drug?", "falciparum malaria last year, now fits", "malaria negative, drowsy, fits"]) assert.equal(await f(q), "", q);
   assert.match(await f("22f runny nose, sneezing, mild fever 2 days. antibiotic needed?"), /^\*\*No antibiotic needed/);
   for (const q of ["runny nose 12 days, facial pain, antibiotic?", "runny nose, breathless, spo2 91, antibiotic?", "runny nose on chemo, which antibiotic", "runny nose and sneezing every morning for 3 months"]) assert.equal(await f(q), "", q);
 });
@@ -345,4 +345,12 @@ test("a child gets the children's protocol, never the adult one, and iron that f
   assert.match(await top("6 yr child acute asthma, neb salbutamol dose"), /Salbutamol nebulised: 2\.5 mg/);
   const f = (q) => L.factAnswer({ question: q, history: [] });
   assert.match(await f("hb not rising after 4 wk oral iron, what to check"), /check adherence/); for (const q of ["hb 7, start oral iron", "hb not rising, 28 wk pregnant on oral iron", "hb rising on iron"]) assert.equal(await f(q), "", q);
+});
+test("everyday child questions reach the child's dose, and an adult's years of illness are not an age", async () => {
+  for (const q of ["3 yr runny nose, cough", "1 yr 9 kg loose motions"]) assert.equal(L.isChildQ(q), true, q);
+  for (const q of ["10 yr diabetes on insulin", "htn since 5 yrs", "2 yrs post pci", "5 yr h/o copd", "fever 3 months"]) assert.equal(L.isChildQ(q), false, q);
+  assert.match(await top("1 yr 9 kg loose motions, sunken eyes, drinks eagerly. ors how much"), /75 mL\/kg over 4 hours/);
+  assert.match(await top("6 month old wheeze, runny nose, spo2 93. neb salbutamol or antibiotics needed?"), /\n- No role for antibiotics/);
+  assert.match(await top("newborn day 3 sepsis, which antibiotics and dose"), /Ampicillin: 50 mg\/kg[^]*Gentamicin: 5 mg\/kg/); assert.match(await top("8 yr child dka, ph 7.1, insulin dose"), /0\.05 to 0\.1 units\/kg\/h/);
+  assert.match(await top("term newborn day 4 bilirubin 18, phototherapy needed?"), /^\*\*Plot the bilirubin/); assert.doesNotMatch(await top("45m alcoholic day 4 admission, jaundice, bilirubin 18"), /Plot the bilirubin/);
 });

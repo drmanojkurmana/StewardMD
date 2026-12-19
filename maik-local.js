@@ -946,7 +946,7 @@
   function newIll(q) { return NEW_ILL.test(q) || (PRESENTS.test(labProtocolId(q)) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
-    return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || PRESENTS.test(labProtocolId(q)) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
+    return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || isChildQ(q) || PRESENTS.test(labProtocolId(q)) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
   }
   var BEDSIDE_ASK = "\n\nThis is one patient, being treated now. First line: the direct answer for this patient, in one sentence (what to do or give next, or yes or no with the reason). Then 2 to 5 short bullet points, each a different action, the most urgent first, each starting with its key term in **bold**. Use the protocol lines above, with their doses. Do not define the illness. Do not repeat a point.";
   var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|next|nxt|now|drug|dose|iv|vent|abx|antibiotic)\b|\b(?:giv|give|drug|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
@@ -1839,6 +1839,8 @@
   function isChildQ(q) {
     if (CHILD_W.test(q)) return true;
     var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q);   // "3yr boy", "8y/m"
+    // "3 yr runny nose": an age that opens the message, unless it is how long an illness has lasted ("10 yr diabetes").
+    y = y || /^\s*(\d{1,2}) ?(?:yrs?|years?)\b(?!\s*(?:back|ago|h\/o|k\/?c|history|of|post|since|after|later|on|known|old (?:dm|htn|cabg|stent)|dm|t[12]dm|diabet\w*|htn|hypert\w*|copd|ckd|cad|smok\w*|alcohol\w*|survival|follow))/i.exec(q);
     return !!((y && +y[1] < 18) || (kg && +kg[1] < 40));
   }
   /* Lab-value / shorthand vignettes the router cannot match ("k 6.8 with peaked T, what now", "SOB, BNP
@@ -1869,6 +1871,7 @@
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
     ["giant-cell-arteritis", /^(?=[\s\S]*\b(?:headache|esr|vision|visual)\b)(?=[\s\S]*(?:\bscalp (?:is )?tender|\bjaw (?:pain|claudication|ache)[^.?]{0,15}(?:chew|eat|claud)|\bjaw claudication))/i, /\b(?:no|without) (?:scalp|jaw)/i],
     ["acute-pancreatitis", /\b(?:lipase|amylase)\b[^\d.?]{0,12}(?:[5-9]\d\d|\d{4,5})\b/i],
+    ["bronchiolitis-india", /^(?=[\s\S]*(?:\b(?:[1-9]|1\d|2[0-3]) ?(?:months?|mths?|mo)\b|\binfant\b))(?=[\s\S]*\b(?:wheez\w*|fast breathing|chest indrawing))(?=[\s\S]*\b(?:runny nose|coryza|cold|cough)\b)/i, /\b(?:no|without) wheez|\b(?:yrs?|years?)\b|\bpneumonia\b/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
     ["stemi", /\bst[\s-]*(?:segment\s*)?elev\w*/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
@@ -1921,7 +1924,7 @@
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
   var WARD_WORDS = [[/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
-    [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\b(?:lipase|amylase|pancreatitis)\b/i, "ringer"], [/\bsilent chest\b/i, "magnesium sulfate anaesthesia"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
+    [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\b(?:lipase|amylase|pancreatitis)\b/i, "ringer"], [/\bsilent chest\b/i, "magnesium sulfate anaesthesia"], [/\bors\b/i, "osmolarity"], [/\b(?:newborn|neonat\w*|days?[- ]old)\b[\s\S]*\bantibiotics?\b|\bantibiotics?\b[\s\S]*\b(?:newborn|neonat\w*)\b/i, "ampicillin gentamicin"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
   // "immediate orders", a systolic below 90, a saturation of 90 or less, or words that mean the same
@@ -2464,7 +2467,7 @@
     // "Antibiotic?" for watery diarrhoea got a page of drugs; the protocol says "No antibiotic for acute watery diarrhoea" (2026-12-19).
     var yn = !/\b(?:which|what|wat|wht)\b/i.test(q || "") && /\b(antibiotic|abx|steroid|platelet)\w*\b/i.exec(q || "");
     if (yn && (PROPOSE_Q.test(q) || /\b(?:do|need to|shall) (?:i |we )?(?:transfuse|give)\b/i.test(q) || /\b(?:antibiotics?|abx|steroids?)(?: (?:needed|required|reqd|now|or not))?\s*\?/i.test(q))) {
-      var NOT = /^p/i.test(yn[1]) ? /\bno prophylactic platelet|\btransfuse platelets for active bleeding/i : /^s/i.test(yn[1]) ? /^(?:no|avoid|do not (?:give|use)|never give) (?:routine )?(?:cortico)?steroids?\b/i : /^(?:(?:no|avoid|do not (?:give|use)) (?:routine |prophylactic )*antibiotics?\b|antibiotics are not)/i;
+      var NOT = /^p/i.test(yn[1]) ? /\bno prophylactic platelet|\btransfuse platelets for active bleeding/i : /^s/i.test(yn[1]) ? /^(?:no|avoid|do not (?:give|use)|never give) (?:routine )?(?:cortico)?steroids?\b/i : /^(?:(?:no|avoid|do not (?:give|use)) (?:role for |routine |prophylactic )*antibiotics?\b|antibiotics are not)/i;
       items.filter(function (x) { return NOT.test(x); }).slice(0, /^p/i.test(yn[1]) ? 2 : 1).forEach(function (x) { out.push(x); });
     }
     if (LYSE_Q.test(q || "")) {
@@ -2566,13 +2569,17 @@
       say: "**Stop the statin now. A CK this high means possible rhabdomyolysis: check potassium, ECG, creatinine and urine output.**",
       from: [["dyslipidaemia-management", /^ck only if muscle symptoms/i], ["rhabdomyolysis", /^start isotonic crystalloid/i], ["rhabdomyolysis", /^target urine output/i], ["rhabdomyolysis", /^check potassium and ecg/i]] },
     // "smear falciparum, drowsy, fits. drug and dose" named no drug.
-    { chat: /\bfalciparum\b|\b(?:malaria|mp|rdt)\b[^.;?]{0,25}\b(?:positive|pos|\+ve)\b|\b(?:severe|cerebral) malaria\b/i, now: /\b(?:drows\w*|unconscious|coma\w*|confus\w*|altered sensorium|fits?|fitting|seiz\w*|convuls\w*)\b|\b(?:severe|cerebral) malaria\b/i, not: /\b(?:last|past|previous|prior) (?:year|month|malaria)|\bh\/o (?:falciparum|malaria)|\bprophyla\w*/i,
+    { kid: true, chat: /\bfalciparum\b|\b(?:malaria|mp|rdt)\b[^.;?]{0,25}\b(?:positive|pos|\+ve)\b|\b(?:severe|cerebral) malaria\b/i, now: /\b(?:drows\w*|unconscious|coma\w*|confus\w*|altered sensorium|fits?|fitting|seiz\w*|convuls\w*)\b|\b(?:severe|cerebral) malaria\b/i, not: /\b(?:last|past|previous|prior) (?:year|month|malaria)|\bh\/o (?:falciparum|malaria)|\bprophyla\w*/i,
       say: "**This is severe malaria. Give IV artesunate now, and check the blood sugar.**",
       from: [["malaria", /^iv artesunate 2\.4/i], ["malaria", /^give parenteral treatment for at least 24/i], ["malaria", /^if artesunate is unavailable/i], ["malaria", /^check blood glucose/i]] },
     // "Hb not rising on iron, what to check" was told to switch to IV iron, with nothing to check.
     { chat: /\biron\b/i, now: /\b(?:hb|ha?emoglobin)\b/i, all: /\b(?:hb|ha?emoglobin)\b[^.?]{0,20}\b(?:(?:not|no) (?:ris\w*|improv\w*|increas\w*|respond\w*|going up)|same|static)\b/i, not: /\bpregnan|\bgestation|\btrimester|\bantenatal/i,
       say: "**First check that the iron is being taken, then look for bleeding, poor absorption or a wrong diagnosis.**",
       from: [["iron-deficiency-anaemia", /^poor response: check adherence/i], ["iron-deficiency-anaemia", /^check hb at 2 to 4 weeks/i], ["iron-deficiency-anaemia", /^use iv iron if oral iron/i]] },
+    // "Term newborn day 4 bilirubin 18": the model made up a table of cut-offs by day.
+    { kid: true, now: /\b(?:newborn|neonat\w*|(?:pre)?term baby|\d{1,2} ?days?[- ]old)\b/i, and: /\b(?:bilirubin|tsb|jaundice\w*|phototherapy)\b/i, not: /\b\d+ ?(?:yrs?|years?)\b/i,
+      say: "**Plot the bilirubin on an hour-specific AAP or NICE chart. The cut-off depends on age in hours, gestation and risk, so one number cannot decide it.**",
+      from: [["neonatal-jaundice-india", /^start intensive phototherapy at once/i], ["neonatal-jaundice-india", /^serious jaundice:/i], ["neonatal-jaundice-india", /^risk factors needing/i], ["neonatal-jaundice-india", /^immediate exchange/i]] },
     // Two days of a runny nose got amoxicillin, 500 mg three times a day.
     { now: /\b(?:runny nose|running nose|sneez\w*|common cold|blocked nose|coryza)\b/i, and: /\b(?:antibiotics?|abx|amox\w*|augmentin|azithro\w*|azee)\b/i, not: /\b(?:breathless\w*|dyspn\w*|sob|spo2|chest|crep\w*|consolidation|pneumonia|ear|exudate|pus|face|facial|sinus\w*|worse\w*|neutrop\w*|chemo\w*|hiv|transplant|steroids?|pregnan\w*|copd|asthma|weeks?|months?)\b|\b[1-9]\d ?days?\b/i,
       say: "**No antibiotic needed. This fits a common cold, which is viral. Treat the symptoms.**",
@@ -2602,7 +2609,7 @@
     // "POD-3 ... No fever, no vomiting. Make a SOAP note" was called an abscess: what is ruled out does not count, and a writing task is not a clinical question.
     var has = q.replace(/\b(?:no|not|nil|without|denies|never|afebrile)\b[^.,;?]*/gi, " ");
     var f = FACTS.filter(function (x) { return x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)) && (!x.all || x.all.test(q)); })[0];
-    if (!f || isChildQ(all) || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
+    if (!f || (isChildQ(all) && !f.kid) || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
     return Promise.all(f.from.map(function (y) {
       return fetch("/kb/clinical-protocols/" + y[0] + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); }); return hit;
