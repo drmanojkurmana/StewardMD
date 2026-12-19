@@ -213,7 +213,7 @@ test("named protocol lines answer TB with diabetes, sick days, neck weakness aft
 test("a protocol's mistakes are labelled, harm on treatment gets the stop line, and GTN is known", async () => {
   const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
   const dka = L.protocolLines(doc("diabetic-ketoacidosis"), "dka glucose normalises ketones persist stopping insulin infusion dextrose", "");
-  assert.match(dka, /Mistake to avoid: stopping the insulin infusion/); assert.doesNotMatch(dka, /(?<!avoid: )stopping the insulin infusion/i);
+  assert.doesNotMatch(dka, /stopping the insulin infusion|mistake to avoid/i, "the model never sees a mistake line");
   assert.match(L.decisive(doc("diabetic-ketoacidosis"), "glucose now 190, ketones still 2+. stop insulin?")[0], /^Mistake to avoid: stopping[^]*continue insulin/);
   const tb = L.decisive(doc("pulmonary-tuberculosis"), "tb pt on att day 20 jaundice alt 400. what to do");
   assert.equal(tb.length, 1); assert.match(tb[0], /Stop H, R and Z if ALT/);
@@ -392,12 +392,13 @@ test("a recent stent, carbimazole in pregnancy and a tooth on a DOAC get the che
 test("the protocol vectors match the protocols, and only a clear winner finds a page", async () => {
   const { docs, hash } = await import("../scripts/build-maik-proto-vec.mjs"), j = JSON.parse(readFileSync(at("/kb/ai/maik-proto-vec.json"), "utf8")), d = docs();
   assert.equal(j.hash, hash(d), "a protocol changed: run scripts/build-maik-proto-vec.mjs"); assert.deepEqual(j.ids, d.map((x) => x[0]));
-  const v = new Int8Array(Buffer.from(j.v, "base64")), row = (id) => Array.from(v.slice(j.ids.indexOf(id) * 768, (j.ids.indexOf(id) + 1) * 768)), add = (a, b) => a.map((x, i) => x + b[i]);
-  const V = { "zzq one": row("depression-adult"), "zzq two": add(row("depression-adult"), row("scabies")), "zzq mg for a baby": row("paracetamol-overdose"), "zzq swallowed 30": row("paracetamol-overdose") };
+  const v = new Int8Array(Buffer.from(j.v, "base64")), row = (id) => { const n = j.ids.indexOf(id, j.pages), a = Array.from(v.slice(n * 768, (n + 1) * 768)), m = Math.hypot(...a); return a.map((x) => x / m); }, add = (a, b) => a.map((x, i) => x + b[i]);
+  const V = { "zzq one": row("depression-adult"), "zzq two": add(row("septic-arthritis"), row("scabies")), "zzq mg for a baby": row("paracetamol-overdose"), "zzq swallowed 30": row("paracetamol-overdose"), "zzq none of ours": row("-") };
+  for (const i of j.ids.slice(j.pages)) assert.ok(i === "-" || P.some((p) => p.id.replace(/-(?:india|international)$/, "") === i), "no such protocol: " + i);
   const was = window.SMD_MAIK_BOOK_VEC; window.SMD_MAIK_BOOK_VEC = { queryVec: async (q) => V[q] };
   const id = async (q) => { await L.near(q); return (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id; };
   try {
-    assert.equal(await id("zzq one"), "depression-adult"); assert.equal(await id("zzq two"), undefined);
+    assert.equal(await id("zzq one"), "depression-adult"); assert.equal(await id("zzq two"), undefined); assert.equal(await id("zzq none of ours"), undefined);
     assert.equal(await id("zzq mg for a baby"), undefined); assert.equal(await id("zzq swallowed 30"), "paracetamol-overdose");
     window.SMD_MAIK_BOOK_VEC = null; assert.equal(await id("zzq none"), undefined);
   } finally { window.SMD_MAIK_BOOK_VEC = was; }
@@ -437,4 +438,30 @@ test("a near page is not given for another illness, and the classic signs find t
   assert.equal(id("4 yr crying with ear pain, drum red and bulging"), "acute-otitis-media");
   assert.notEqual(id("9 yr boy sore throat 2 weeks back, now knee then ankle pain and swelling"), "acute-pharyngitis");
   assert.equal(id("sore throat with fever, no joint pain, antibiotic?"), id("sore throat with fever, antibiotic?"));
+});
+
+test("a drug for a pregnant patient starts from the page's pregnancy line, and severe dehydration gets the drip", async () => {
+  const L2 = async (q) => { const r = await L.withProtocol({ passages: [] }, { question: q, history: [] }, "maik-lite", P); return (r.passages[0] || {}).text || ""; };
+  const uti = await L2("24 weeks pregnant with uti, e coli grown, which antibiotic is safe"); assert.match(uti, /Pregnancy: screen for and treat[^]*Avoid fluoroquinolones/); assert.doesNotMatch(uti, /antibiotics alone/i);
+  assert.match(await L2("8 month baby diarrhoea, sunken eyes, unable to drink, fluid amount"), /30 mL\/kg over 1 hour then 70 mL\/kg over 5 hours/);
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.notEqual(id("loose motions last week, now both legs weak and no knee jerks"), "acute-infectious-diarrhoea-adult");
+  assert.equal(id("30m loose motions since 2 days"), "acute-infectious-diarrhoea-adult");
+});
+
+test("sugar with ketones is DKA, sugar with high osmolality is HHS, plain high sugar is neither, a needle stick is prophylaxis", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("41f sugar 390, urine ketones 2+, hco3 9, insulin plan"), "diabetic-ketoacidosis");
+  assert.equal(id("70m grbs 710, ketones negative, dry tongue, sleepy"), "hyperosmolar-hyperglycaemic-state");
+  assert.equal(id("ward patient on steroids, sugar 290, insulin?"), "inpatient-hyperglycaemia");
+  assert.equal(id("intern had needle prick from hiv patient, what to start"), "hiv-post-exposure-prophylaxis");
+  assert.equal(id("diarrhoea after clindamycin course, wbc high"), undefined);
+});
+
+test("an epilepsy drug is not stopped in pregnancy, thyroiditis after delivery is thought of", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  assert.match(await f("29f on lamotrigine for fits", "now pregnant 6 weeks, stop the tablet?"), /^\*\*Do not stop it suddenly/);
+  assert.equal(await f("29f on lamotrigine for fits", "no fits for 3 years, can we stop"), "");
+  assert.match(await f("2 months after delivery, palpitations, tsh 0.02, start carbimazole?"), /^\*\*Not yet\./);
+  assert.equal(await f("graves, tsh 0.02, carbimazole dose"), "");
 });
