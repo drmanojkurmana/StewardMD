@@ -2503,8 +2503,8 @@
       "#researchMD .rmd-tab-later { color: var(--rmd-mut); opacity: 1; }",
       "#researchMD .rmd-tab-more { font-weight: 600; }",
       "#researchMD .rmd-tab-stepback { color: var(--rmd-acc); font-weight: 600; }",
-      "#researchMD .rmd-shell-tabs-more { padding-top: 0; }",
-      "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
+      "#researchMD .rmd-shell-tabs-more { padding-top: 0; flex: 0 0 auto; overflow-x: auto; align-items: center; }",
+      "#researchMD .rmd-more-search { flex: 0 0 auto; padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-proj-progress { padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 2px 16px 8px; gap: 0; border-bottom: 1px solid var(--rmd-line); }",
@@ -2952,6 +2952,7 @@
 
   function renderProjProgressHtml(proj, curScreen) {
     var journey = journeyFor(proj);
+    if (curScreen === "topic" && journey.length === 1) return "";
     var curIdx = -1;
     for (var ji = 0; ji < journey.length; ji++) {
       if (journey[ji] === curScreen) curIdx = ji;
@@ -3020,7 +3021,7 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-center">');
-    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form">');
+    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form" novalidate>');
     h.push('      <input type="text" class="rmd-head-read-input" data-rmd="header-paste-link" placeholder="Paste study link or DOI (10.xxxx)" aria-label="Paste study link or DOI" autocomplete="off" />');
     h.push('      <button type="submit" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-read-btn" data-rmd="header-read-study">Read study</button>');
     h.push('    </form>');
@@ -4280,7 +4281,10 @@
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
       h += '<div class="rmd-step-line">';
-      h += '<span class="rmd-step-text"><strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? ": " + esc(tip) : "") + '</span>';
+      var stepHead = (journey.length === 1 && screenName === "topic")
+        ? ('<strong>' + esc(label) + '</strong>')
+        : ('<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label));
+      h += '<span class="rmd-step-text">' + stepHead + (tip ? ": " + esc(tip) : "") + '</span>';
       h += '<span class="rmd-step-actions">';
       if (nextName) {
         h += '<button type="button" class="rmd-step-next" data-rmd-action="help-next" data-help-sel="" data-help-fallback="' + esc(nextName) + '">Next: ' + esc(TAB_LABELS[nextName] || nextName) + '</button>';

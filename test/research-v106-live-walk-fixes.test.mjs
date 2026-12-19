@@ -10,8 +10,9 @@ const researchJs = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
 
 test("v106: Create New Research Project uses novalidate inline blank/junk title guidance", () => {
   assert.match(projectsJs, /id="rmdNewProjForm" class="rmd-form" novalidate/);
-  assert.match(projectsJs, /data-rmd-title-err="blank"/);
-  assert.match(projectsJs, /data-rmd-title-err="junk"/);
+  assert.match(projectsJs, /code:\s*"blank"/);
+  assert.match(projectsJs, /code:\s*"junk"/);
+  assert.match(projectsJs, /data-rmd-title-err="' \+ titleErr\.code \+ '"/);
   assert.match(projectsJs, /Please enter a project title/);
   assert.match(projectsJs, /This title looks like a placeholder or typo/);
 });
