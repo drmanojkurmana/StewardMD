@@ -194,12 +194,11 @@ body.am-lock { overflow: hidden; }
 .am-sheet-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; font-size: 17px; }
 .am-sheet-b { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 16px 20px; }
 .am-sheet-b .am-grp { margin-top: 14px; }
-.am-infop { position: absolute; z-index: 7; right: calc(env(safe-area-inset-right, 0px) + 12px); top: calc(env(safe-area-inset-top, 0px) + 56px); width: min(340px, calc(100% - 24px));
-  max-height: calc(100% - 80px); overflow-y: auto; background: var(--am-s1); color: var(--am-ink); border: 1px solid var(--am-line); border-radius: 16px; padding: 14px 16px;
-  font-size: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
-.am-infop p { margin: 8px 0; color: var(--am-soft); }
-.am-infop .am-credit { font-size: 12px; color: var(--am-mute); }
-.am-infop .am-btn { margin-top: 6px; width: 100%; }
+.am-infop { position: absolute; inset: 0; z-index: 7; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .35); }
+.am-info-card { max-height: calc(100% - env(safe-area-inset-top, 0px) - 24px); color: var(--am-ink); font-size: 14px; }
+.am-done { border: 0; background: none; color: var(--am-acc); font-size: 17px; font-weight: 600; min-height: 44px; padding: 0 4px; margin-right: -4px; }
+.am-info-b p { margin: 8px 0; color: var(--am-soft); }
+.am-info-b .am-credit { font-size: 12px; color: var(--am-mute); }
 
 /* ---------------- iPad and wide screens: panel on the right */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
@@ -211,6 +210,11 @@ body.am-lock { overflow: hidden; }
   .am-meters { width: 280px; }
 }
 @media (min-width: 700px) and (max-aspect-ratio: 1/1) { .am-panel { height: min(40vh, 520px); } }
+/* Test me: the panel shrinks to the question, so the 3D view is bigger to tap on; on a wide screen the panel stays at the side */
+.am-root.testing .am-panel { height: auto; max-height: min(44vh, 440px); }
+.am-root.testing .am-body { min-height: 0; padding-bottom: 14px; }
+.am-root.testing .am-hud { display: none; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .am-root.testing .am-panel { max-height: none; height: auto; } }
 @media (prefers-reduced-motion: reduce) { .am-root * { transition: none !important; } }
 
 .am-refs{margin:6px 0 10px;padding-left:20px}.am-refs li{margin:4px 0}

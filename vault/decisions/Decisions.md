@@ -13419,3 +13419,7 @@ Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Ana
 Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
 its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
 Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.
+
+## 2026-12-20 AnatoMotion: Test me view and info sheet
+- Test me adds the `testing` class to the root: the panel shrinks to the question (max 44vh on phones), the effort bars hide, and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
+- The info (i) panel is now a bottom sheet like the muscle list, with Done in its header, so Done is always on screen (owner said the floating Done was cut off).

@@ -1040,8 +1040,16 @@ function startTest() {
   S.tab = 'test'; S.playing = false; S.k = 0; S.ph = 0;
   if (eng) { eng.U.uGlow.value = 0; applyLook(eng); }
   renderPanel();
+  testLayout();
 }
-function endTest() { S.test = null; if (eng) { eng.U.uGlow.value = 1; applyLook(eng); } }
+function endTest() { S.test = null; if (eng) { eng.U.uGlow.value = 1; applyLook(eng); } testLayout(); }
+// Test me gives the 3D view more room: the panel shrinks to its question and the effort bars go. Frame the model again once the view has resized.
+function testLayout() {
+  const on = !!S.test;
+  if (root.classList.contains('testing') === on) return;
+  root.classList.toggle('testing', on);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (eng && eng.built) { resize(eng); fitView(eng, false); } }));
+}
 function renderTest() {
   const T = S.test, body = $('amBody'); if (!T || !body) return;
   const dots = '<div class="am-dots">' + T.qs.map((_, i) => '<i class="' + (T.res[i] === true ? 'ok' : T.res[i] === false ? 'no' : i === T.i ? 'cur' : '') + '"></i>').join('') + '</div>';
@@ -1097,16 +1105,19 @@ function openSheet(on) {
 /* ---------------------------------------------------------------- info */
 function infoText() {
   const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
-  return '<b>About AnatoMotion</b><p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
+  return '<p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
     '<p>Turn on Nerve to see the nerves in yellow: the chosen muscle\'s nerve lights up with the trunk it branches from, and glows as the muscle works. They are drawn from Z-Anatomy and placed on the BodyParts3D bones. A few nerves have no 3D model (the phrenic nerve, ansa cervicalis, the dorsal rami, the inferior gluteal nerve, the nerve to obturator internus and the small direct branches of the spinal nerves), so those muscles show the nerve name and its roots only. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
     (F ? '<p>' + esc(F.statusNote) + '</p><p><b>References</b></p><ol class="am-refs">' + (F.references || F.sources || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>' : '') +
     '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }
+// A sheet from the bottom, like the muscle list: Done sits in its header, so it stays on screen however long the text is.
 function toggleInfo() {
   let p = root.querySelector('.am-infop');
   if (p) { p.remove(); return; }
-  p = document.createElement('div'); p.className = 'am-infop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'About this model');
-  p.innerHTML = infoText() + '<button class="am-btn" data-am="infoclose">Done</button>';
+  p = document.createElement('div'); p.className = 'am-infop';
+  p.innerHTML = '<div class="am-sheet-card am-info-card" role="dialog" aria-label="About AnatoMotion"><div class="am-sheet-h"><b>About AnatoMotion</b>' +
+    '<button class="am-done" data-am="infoclose">Done</button></div><div class="am-sheet-b am-info-b">' + infoText() + '</div></div>';
+  p.addEventListener('click', e => { if (e.target === p) p.remove(); });
   root.appendChild(p);
 }
 
