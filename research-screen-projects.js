@@ -539,8 +539,8 @@
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
       h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
-      h.push('        <div id="rmdProjCreateErr"></div>');
-      h.push('        <div class="rmd-modal-footer">');
+      h.push('        <div id="rmdProjCreateErr" data-rmd-create-err-box="1"></div>');
+      h.push('        <div class="rmd-modal-footer" data-rmd-create-footer="1">');
       h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="create-project-cancel">Cancel</button>');
       h.push('          <button type="submit" class="rmd-btn rmd-btn-primary" data-rmd="create-project-submit">Create Project</button>');
       h.push('        </div>');
@@ -678,16 +678,18 @@
         if (titleErr) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
+            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
           }
-          if (titleInput && titleInput.focus) titleInput.focus();
+          if (titleInput && titleInput.focus && !errBox) titleInput.focus();
           return false;
         }
         var chosenType = String(typeInput ? typeInput.value : "").trim();
         if (!chosenType) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-type-err="missing">Please choose a study design above (for example, Ward Excel / Master Chart or Cohort Study). Not sure? Tap "Not sure? Answer 5 plain questions".</div>';
+            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
           }
-          if (typeInput && typeInput.focus) typeInput.focus();
+          if (typeInput && typeInput.focus && !errBox) typeInput.focus();
           return false;
         }
 
