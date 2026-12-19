@@ -517,3 +517,26 @@ test("a non ST elevation MI is never given the STEMI protocol (2026-12-19)", () 
   for (const q of ["non st elevation mi what next", "non-ST elevation MI, can we thrombolyse", "treatment of non ST elevation myocardial infarction", "nstemi can we thrombolyse"]) assert.notEqual(chat(q)[0], "stemi", q);
   assert.equal(chat("st elevation mi what next")[0], "stemi");
 });
+test("warfarin with a bleed, sudden liver failure, and unending fits open the right page (2026-12-19)", () => {
+  for (const q of ["on warfarin inr 8 and black stools", "taking rivaroxaban, vomiting blood since morning"]) assert.equal(chat(q)[0], "anticoagulant-associated-bleeding", q);
+  assert.equal(chat("jaundice 5 days, confused, inr 6.2, no bleeding")[0], "acute-liver-failure");
+  assert.equal(chat("cirrhosis jaundice and confused")[0], "hepatic-encephalopathy");
+  assert.equal(chat("seizure not stopping, which drug first")[0], "status-epilepticus");
+  for (const q of ["on warfarin for af, had gi bleed last month, restart?", "on warfarin, no black stools, dose?", "inr 2.4 on warfarin, no bleeding"]) assert.ok(!["anticoagulant-associated-bleeding", "high-inr-without-bleeding"].includes(chat(q)[0]), q);
+});
+test("a fitting mother gets the eclampsia page (2026-12-19)", () => {
+  for (const q of ["36 wk primi, having fits, bp 180/120", "delivered 2 days back, had a fit, bp 160/110"]) assert.equal(chat(q)[0], "pre-eclampsia-eclampsia-india", q);
+  assert.notEqual(chat("30f epileptic had a fit, bp 120/80")[0], "pre-eclampsia-eclampsia-india");
+});
+test("a drug whose own note rules it out in pregnancy is never listed for a pregnant patient (2026-12-19)", () => {
+  const doc = (p) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p + ".json"), "utf8"));
+  const names = (p, q, past) => L.forPregnancy(doc(p), { question: q, asked: q, history: past ? [{ q: past, a: "" }] : [] }).drugs.map((x) => x.name).join("|");
+  assert.doesNotMatch(names("urinary-tract-infection", "20 wk pregnant, burning urine"), /trimoxazole/i);
+  assert.match(names("urinary-tract-infection", "20 wk pregnant, burning urine"), /Nitrofurantoin[\s\S]*Fosfomycin/);
+  assert.doesNotMatch(names("leptospirosis", "which drug", "14 wk pregnant with leptospirosis"), /doxycycline/i);
+  assert.doesNotMatch(names("malaria", "10 wk pregnant, falciparum"), /primaquine|doxycycline|sulfadoxine/i);
+  assert.match(names("malaria", "10 wk pregnant, falciparum"), /Artemether-lumefantrine[\s\S]*Quinine \(oral\)/);
+  assert.match(names("malaria", "24 wk pregnant, falciparum"), /Artemether-lumefantrine/);
+  assert.match(names("postpartum-haemorrhage", "pregnant, bleeding after delivery"), /Tranexamic/);
+  for (const q of ["not pregnant, 30f cystitis", "30m cystitis"]) assert.match(names("urinary-tract-infection", q), /trimoxazole/i, q);
+});
