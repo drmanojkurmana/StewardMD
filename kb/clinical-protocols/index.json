@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "f11455917238",
- "count": 455,
+ "version": "23b30ea33c32",
+ "count": 456,
  "subjects": [
   {
    "key": "emergency",
@@ -81,7 +81,7 @@
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 28
+   "count": 29
   },
   {
    "key": "urology",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 413
+   "count": 414
   },
   {
    "key": "india",
@@ -4693,6 +4693,26 @@
    "sources": [
     "AHA 2020",
     "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "frozen-shoulder",
+   "title": "Frozen shoulder (adhesive capsulitis)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Frozen shoulder",
+    "Adhesive capsulitis",
+    "Periarthritis shoulder",
+    "Painful stiff shoulder",
+    "Frozen shoulder in diabetes"
+   ],
+   "summary": "A clinical diagnosis: global loss of active and passive shoulder movement, worst in external rotation, with a normal X-ray apart from osteopenia. Rest plus gentle movement within pain, simple analgesia, an intra-articular steroid injection for moderate to severe pain, and surgical referral only after 10 to 12 months without progress.",
+   "sources": [
+    "UpToDate (Wolters Kluwer) 2026"
    ],
    "status": "ai_drafted"
   },
