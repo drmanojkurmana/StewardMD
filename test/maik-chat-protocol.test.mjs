@@ -329,3 +329,12 @@ test("ward words for an emergency reach its protocol, and everyday look-alikes d
   assert.match(await L.protocolSays({ question: "hb not rising after 4 wk oral iron, what to check", history: [] }), /check adherence/);
   assert.doesNotMatch(await top("3yr old boy 14kg fitting since 15min, no iv line yet. 1st drug n exact dose?"), /In short/);
 });
+test("a very high CK on a statin, severe malaria and a common cold get the stored answer, and only they do", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  for (const t of [await f("on atorvastatin, severe muscle pain, ck 9000. what now"), await f("60m on rosuvastatin 20, body pain", "cpk came 12,400")]) { assert.match(t, /^\*\*Stop the statin now/); assert.match(t, /isotonic crystalloid/); }
+  for (const q of ["on atorvastatin, mild muscle pain, ck 400", "ck 9000 after crush injury", "st elevation, atorvastatin given, ck 3000", "on atorvastatin, no muscle pain. ck needed?"]) assert.equal(await f(q), "", q);
+  for (const t of [await f("fever malaria smear falciparum, drowsy, fits. drug and dose"), await f("rdt malaria positive, fever 4 days", "now unconscious")]) { assert.match(t, /IV artesunate 2\.4 mg\/kg/); assert.match(t, /blood glucose/); }
+  for (const q of ["fever falciparum malaria adult uncomplicated, which drug to start", "falciparum malaria, not drowsy, no fits. drug?", "falciparum malaria last year, now fits", "malaria negative, drowsy, fits", "5 yr child falciparum malaria, fits"]) assert.equal(await f(q), "", q);
+  assert.match(await f("22f runny nose, sneezing, mild fever 2 days. antibiotic needed?"), /^\*\*No antibiotic needed/);
+  for (const q of ["runny nose 12 days, facial pain, antibiotic?", "runny nose, breathless, spo2 91, antibiotic?", "runny nose on chemo, which antibiotic", "runny nose and sneezing every morning for 3 months"]) assert.equal(await f(q), "", q);
+});

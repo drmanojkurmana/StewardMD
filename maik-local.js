@@ -2558,6 +2558,18 @@
   /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
    * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
   var FACTS = [
+    // CK 9000 on atorvastatin was answered "continue atorvastatin" with its dose, in the live app too (Mac replay 2026-12-19). 2000 is 10 times a normal of 200.
+    { chat: /\b\w+statin\b/i, now: /\b(?:ck|cpk|creatine kinase)\b[^\d.?]{0,15}(?:[2-9]\d{3}|\d{5,6}|[2-9],\d{3}|\d{2,3},\d{3})\b/i, not: /\bck-?mb\b|\bst\b[^.?]{0,12}\belev|\btrop\w*/i,
+      say: "**Stop the statin now. A CK this high means possible rhabdomyolysis: check potassium, ECG, creatinine and urine output.**",
+      from: [["dyslipidaemia-management", /^ck only if muscle symptoms/i], ["rhabdomyolysis", /^start isotonic crystalloid/i], ["rhabdomyolysis", /^target urine output/i], ["rhabdomyolysis", /^check potassium and ecg/i]] },
+    // "smear falciparum, drowsy, fits. drug and dose" named no drug.
+    { chat: /\bfalciparum\b|\b(?:malaria|mp|rdt)\b[^.;?]{0,25}\b(?:positive|pos|\+ve)\b|\b(?:severe|cerebral) malaria\b/i, now: /\b(?:drows\w*|unconscious|coma\w*|confus\w*|altered sensorium|fits?|fitting|seiz\w*|convuls\w*)\b|\b(?:severe|cerebral) malaria\b/i, not: /\b(?:last|past|previous|prior) (?:year|month|malaria)|\bh\/o (?:falciparum|malaria)|\bprophyla\w*/i,
+      say: "**This is severe malaria. Give IV artesunate now, and check the blood sugar.**",
+      from: [["malaria", /^iv artesunate 2\.4/i], ["malaria", /^give parenteral treatment for at least 24/i], ["malaria", /^if artesunate is unavailable/i], ["malaria", /^check blood glucose/i]] },
+    // Two days of a runny nose got amoxicillin, 500 mg three times a day.
+    { now: /\b(?:runny nose|running nose|sneez\w*|common cold|blocked nose|coryza)\b/i, and: /\b(?:antibiotics?|abx|amox\w*|augmentin|azithro\w*|azee)\b/i, not: /\b(?:breathless\w*|dyspn\w*|sob|spo2|chest|crep\w*|consolidation|pneumonia|ear|exudate|pus|face|facial|sinus\w*|worse\w*|neutrop\w*|chemo\w*|hiv|transplant|steroids?|pregnan\w*|copd|asthma|weeks?|months?)\b|\b[1-9]\d ?days?\b/i,
+      say: "**No antibiotic needed. This fits a common cold, which is viral. Treat the symptoms.**",
+      from: [["acute-rhinosinusitis", /^viral rhinosinusitis: no antibiotic/i], ["acute-rhinosinusitis", /^presumed acute bacterial/i], ["acute-rhinosinusitis", /^high risk of complications/i]] },
     // "creat 2.4, hr 42, vomiting" on digoxin: the model began a digoxin loading dose, was cut off, and the doctor saw an error (Mac replay 2026-12-19).
     { chat: /\bon digoxin\b|\btaking digoxin\b/i, now: /\byellow (?:vision|halo\w*)|\b(?:vomit\w*|nausea)\b[\s\S]*\b(?:hr|pulse|heart rate)\s*(?:is )?[2-4]\d\b|\b(?:hr|pulse|heart rate)\s*(?:is )?[2-4]\d\b[\s\S]*\b(?:vomit\w*|nausea)\b/i,
       say: "**Suspect digoxin toxicity. Stop digoxin now. Do an ECG, and check potassium, magnesium, creatinine and a digoxin level.**",
