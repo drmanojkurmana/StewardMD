@@ -129,6 +129,7 @@ try {
   const note = await ev(`(function(){ var n = document.querySelector('#homeV2 .hrf-greet-note'); if (!n) return null; return getComputedStyle(n).letterSpacing; })()`);
   ok(note === null || note === 'normal' || note === '0px', `greeting note keeps normal letter spacing (got ${note})`);
 
+  await shot('home');
   /* 1. Home scrolled so the Clinical Tools heading sits in the lower part of the screen, as in his picture. */
   await ev(`(function(){ var h = document.getElementById('rnavToolsH'); if (!h) return 0; var sc = null; for (var e = h.parentElement; e; e = e.parentElement) { var cs = getComputedStyle(e); if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 20) { sc = e; break; } } var r = h.getBoundingClientRect(); var want = innerHeight * 0.72; if (sc) sc.scrollTop += r.top - want; else window.scrollBy(0, r.top - want); return 1; })()`);
   await sleep(500);
@@ -140,7 +141,7 @@ try {
   /* Before picture: the old 60% glass with the blur gone, the way his Android phone drew it. */
   await ev(`(function(){ var s = document.getElementById('hvSheet'); s.dataset.keep = s.getAttribute('style') || ''; s.style.setProperty('background', 'color-mix(in srgb, var(--panel, #ffffff) 60%, transparent)', 'important'); s.style.setProperty('backdrop-filter', 'none', 'important'); s.style.setProperty('-webkit-backdrop-filter', 'none', 'important'); return 1; })()`);
   await sleep(400);
-  console.log('paint probe: ' + JSON.stringify(await ev(`(function(){ var b = getComputedStyle(document.body), h = document.getElementById('homeV2'); var s = document.getElementById('hvSheet'); return { bodyOp: b.opacity, bodyVis: b.visibility, home: h ? getComputedStyle(h).opacity + '/' + getComputedStyle(h).display : null, sheetOp: s && getComputedStyle(s).opacity, sheetTf: s && getComputedStyle(s).transform, mid: (document.elementFromPoint(innerWidth/2, innerHeight/3) || {}).className }; })()`)));
+  console.log('paint probe: ' + JSON.stringify(await ev(`(function(){ var b = getComputedStyle(document.body), h = document.getElementById('homeV2'); var s = document.getElementById('hvSheet'); return { bodyOp: b.opacity, bodyVis: b.visibility, home: h ? getComputedStyle(h).opacity + '/' + getComputedStyle(h).display : null, sheetOp: s && getComputedStyle(s).opacity, sheetTf: s && getComputedStyle(s).transform, mid: (document.elementFromPoint(innerWidth/2, innerHeight/3) || {}).className, sheetRect: s && JSON.stringify(s.getBoundingClientRect()), scrollY: scrollY, htmlTf: getComputedStyle(document.documentElement).transform + '|' + getComputedStyle(document.documentElement).zoom + '|' + getComputedStyle(document.body).transform, stack: document.elementsFromPoint(innerWidth/2, innerHeight*0.8).slice(0, 8).map(function (e) { var c = getComputedStyle(e); return e.tagName + '#' + e.id + '.' + String(e.className).split(' ')[0] + ' op' + c.opacity + ' bg' + c.backgroundColor + ' z' + c.zIndex; }) }; })()`)));
   await shot('before');
   await ev(`(function(){ var s = document.getElementById('hvSheet'); s.setAttribute('style', s.dataset.keep); return 1; })()`);
   await sleep(250);
