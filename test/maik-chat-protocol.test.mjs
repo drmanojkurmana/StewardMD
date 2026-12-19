@@ -619,3 +619,8 @@ test("findings that name no illness open the right page (locked test 2026-12-19)
   };
   for (const id of Object.keys(not)) for (const q of not[id]) assert.notEqual(chat(q)[0], id, q);
 });
+test("a kidney follow-up keeps only the dose of the drug asked about (2026-12-19)", () => {
+  const t = "- Dabigatran 150 mg twice daily\n- Apixaban 5 mg twice daily\n- Repeat creatinine";
+  assert.equal(L.dropFlagged(t, [], [], ["Apixaban"]).trim(), "- Apixaban 5 mg twice daily\n- Repeat creatinine");
+  assert.equal(L.dropFlagged(t, [], []).trim(), t);
+});

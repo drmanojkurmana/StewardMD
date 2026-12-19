@@ -2257,9 +2257,9 @@
   function drugSafety(pkg, opts) {
     try {
       if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) return Promise.resolve(null);
-      var q = String(pkg && pkg.question || ""), now = drugNames(q), before = caseText(pkg), kid = kidneyBad(q) || kidneyBad(before);
+      var q = String(pkg && pkg.question || ""), now = drugNames(q), before = caseText(pkg), kid = kidneyBad(q) || kidneyBad(before), only = null;
       // On apixaban, then "egfr 24. continue?": the drug is the one just discussed. It was answered about ACE inhibitors (2026-12-19).
-      if (!now.length && kidneyBad(q) && /\b(?:continue|same|dos(?:e|es|age)|ok|okay|safe|stop|change|reduce|adjust|hold)\b/i.test(q)) now = drugNames(before);
+      if (!now.length && kidneyBad(q) && /\b(?:continue|same|dos(?:e|es|age)|ok|okay|safe|stop|change|reduce|adjust|hold)\b/i.test(q)) { now = drugNames(before); only = now.map(function (n) { return n.g; }); }
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
       if (!now.length || (all.length < 2 && !kid)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
@@ -2281,12 +2281,14 @@
           if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
-        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed } : null;
+        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed, only: only } : null;
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
   /* Below a safety block, no line may recommend the drug it warns about or call the plan safe. */
-  function dropFlagged(text, bad, dosed) {
+  function dropFlagged(text, bad, dosed, only) {
+    // "egfr 24. continue?" on apixaban also listed dabigatran 150 mg, which that kidney function rules out: only the drug asked about keeps a dose.
+    if (only) text = String(text).split("\n").filter(function (ln) { return !DOSE_IN_TEXT.test(ln) || !drugNames(ln).some(function (d) { return only.indexOf(d.g) < 0; }); }).join("\n");
     // Its usual dose does not stand under "half dose in this kidney function", and nobody is told there are no red flags.
     var D = (dosed || []).length && new RegExp("\\b(?:" + dosed.map(function (g) { return String(g).split(/[^a-z]/i).filter(function (w) { return !/^(?:sodium|potassium|)$/i.test(w); })[0]; }).join("|") + ")", "i");
     text = String(text).split("\n").filter(function (ln) { return !(D && D.test(ln) && DOSE_IN_TEXT.test(ln)) && !/\bno (?:major |significant |specific )?(?:red flags?|interactions?|concerns?)\b/i.test(ln); }).join("\n");
@@ -2926,11 +2928,14 @@
   function answer(pkg, opts, onDelta) {
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     return drugSafety(pkg, opts).then(function (s) {
+      // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
+      return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*No\. \w+ is contraindicated/.test(f || "") ? null : s; }) : s;
+    }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
       if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed)); }).then(function (r) {
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed, s.only)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) { var left = dropFlagged(r.text, s.bad, s.dosed); r.text = s.text + "\n\n" + (bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
+        if (r && r.text) { var left = dropFlagged(r.text, s.bad, s.dosed, s.only); r.text = s.text + "\n\n" + (bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
       });
     });
