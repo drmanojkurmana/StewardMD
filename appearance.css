@@ -1154,29 +1154,54 @@ html[data-appearance] body.dark #sbrefOverlay:not(#_):not(#_) .kblib-discover .k
   color: #17153a !important;
 }
 
-/* 5. Sheets and pop-up dialogs stay solid (owner 2026-12-19, Android: "Fix this shit").
- *    The glass material made every bottom sheet 60% see-through and relied on the blur to hide
- *    what was behind it. On his Android phone the blur did not hold (the same failure as MaiK in
- *    section 1), so the Drugs & Interactions sheet showed the Home screen's Clinical Tools heading,
- *    tabs, tiles and tab bar sharp underneath its own rows: two screens' text on top of each other.
- *    A sheet or dialog now takes its own solid panel colour in every appearance and theme, on every
- *    device. The cards on the page keep their glass; only things that float over the page are solid. */
-html[data-appearance] body .hv-sheet:not(#_):not(#_) {
+/* 5. Sheets and pop-up dialogs are solid where the phone cannot draw the blur (owner 2026-12-19).
+ *    His Android: "Fix this shit". The glass material made every bottom sheet see-through and relied on
+ *    the blur to hide what was behind it. On his Android phone the blur does not hold (fastup-blur.js
+ *    turns it off there and marks <html> with .smd-noblur), so the Drugs & Interactions sheet showed the
+ *    Home screen's Clinical Tools heading, tabs, tiles and tab bar sharp underneath its own rows.
+ *    Owner's pick (2026-12-19, "B"): glass where the phone can blur, solid where it can't. So a sheet or
+ *    dialog takes its own solid panel colour on html.smd-noblur (Android, low-memory phones, Reduce
+ *    Transparency) and on any browser engine without backdrop-filter, in every appearance including
+ *    Standard. Where the blur works (iPhone, iPad) the sheets keep their glass, including the
+ *    "Sheets v4" liquid glass in home.js. */
+html.smd-noblur body .hv-sheet:not(#_):not(#_) {
   background: var(--hpanel, var(--panel, #ffffff)) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-html[data-appearance] body .rds-sheet:not(#_):not(#_),
-html[data-appearance] body .rds-dialog:not(#_):not(#_) {
+html.smd-noblur body .rds-sheet:not(#_):not(#_),
+html.smd-noblur body .rds-dialog:not(#_):not(#_) {
   background: var(--rds-surface, var(--panel, #ffffff)) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-html[data-appearance] body .sw-sheet:not(#_):not(#_),
-html[data-appearance] body .sw-confirm:not(#_):not(#_) .box,
-html[data-appearance] body #miOverlay:not(#_):not(#_) .ml-sheet,
-html[data-appearance] body #smdAfSheet:not(#_):not(#_) > div[role="dialog"] {
+html.smd-noblur body .sw-sheet:not(#_):not(#_),
+html.smd-noblur body .sw-confirm:not(#_):not(#_) .box,
+html.smd-noblur body #miOverlay:not(#_):not(#_) .ml-sheet,
+html.smd-noblur body #smdAfSheet:not(#_):not(#_) > div[role="dialog"] {
   background: var(--panel, #ffffff) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-html[data-appearance] body #kardioxRoot:not(#_):not(#_) .kx-perm-sheet { background: var(--kx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html[data-appearance] body #thorexRoot:not(#_):not(#_) .tx-perm-sheet { background: var(--tx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html[data-appearance] body .kx-pdf-sheet:not(#_):not(#_) .kx-pdf-card { background: var(--kx-card, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.smd-noblur body #kardioxRoot:not(#_):not(#_) .kx-perm-sheet { background: var(--kx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.smd-noblur body #thorexRoot:not(#_):not(#_) .tx-perm-sheet { background: var(--tx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.smd-noblur body .kx-pdf-sheet:not(#_):not(#_) .kx-pdf-card { background: var(--kx-card, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+html body .hv-sheet:not(#_):not(#_) {
+  background: var(--hpanel, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body .rds-sheet:not(#_):not(#_),
+html body .rds-dialog:not(#_):not(#_) {
+  background: var(--rds-surface, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body .sw-sheet:not(#_):not(#_),
+html body .sw-confirm:not(#_):not(#_) .box,
+html body #miOverlay:not(#_):not(#_) .ml-sheet,
+html body #smdAfSheet:not(#_):not(#_) > div[role="dialog"] {
+  background: var(--panel, #ffffff) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body #kardioxRoot:not(#_):not(#_) .kx-perm-sheet { background: var(--kx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body #thorexRoot:not(#_):not(#_) .tx-perm-sheet { background: var(--tx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .kx-pdf-sheet:not(#_):not(#_) .kx-pdf-card { background: var(--kx-card, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}

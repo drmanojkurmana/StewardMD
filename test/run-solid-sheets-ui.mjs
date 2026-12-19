@@ -1,4 +1,4 @@
-/* test/run-solid-sheets-ui.mjs - sheets and pop-up dialogs are solid in every appearance (owner 2026-12-19).
+/* test/run-solid-sheets-ui.mjs - sheets and pop-up dialogs are solid where the phone cannot blur (owner 2026-12-19, pick B: glass where it can).
  *
  * Owner's Android phone: the Drugs & Interactions sheet opened over Home was see-through. The glass appearance
  * (default "Liquid") painted every sheet at 60% and relied on the blur; on his phone the blur did not hold, so the
@@ -6,11 +6,13 @@
  *
  * In a real headless Chrome, at one size and theme (SHEET_SIZE phone|ipad, SHEET_THEME light|dark):
  *  1. Home scrolled so Clinical Tools sits low on the screen, then Drugs & Interactions opened.
- *  2. The sheet's own background is fully solid in every appearance (liquid, frosted, tinted3d, blend, standard).
+ *  2. On html.smd-noblur (Android, set by fastup-blur.js) the sheet's own background is fully solid in every appearance
+ *     (liquid, frosted, tinted3d, blend, standard); without it (iPhone, iPad) the sheet keeps its glass blur.
  *  3. Every row of the sheet is what a tap at its centre lands on (nothing from Home on top of it).
- *  4. The other floating sheets and dialogs (.rds-sheet, .rds-dialog, Settings sheet and confirm box) are solid too.
+ *  4. The other floating sheets and dialogs (.rds-sheet, .rds-dialog, Settings sheet and confirm box) are solid too
+ *     where the phone cannot blur.
  *  5. The greeting's small note keeps normal letter spacing (it inherited -0.48px from the big greeting).
- * Pictures (SHOTS dir): before = the old 60% glass with no blur (how the phone showed it), after = now.
+ * Pictures (SHOTS dir): before = the old 60% glass with no blur (how the phone showed it), after = now (phone solid, iPad glass).
  * Exit 1 on any failure. */
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -148,16 +150,31 @@ try {
   await shot('before');
   await ev(`(function(){ var s = document.getElementById('hvSheet'); s.setAttribute('style', s.dataset.keep); return 1; })()`);
   await sleep(250);
+  /* Owner's pick (2026-12-19, "B"): glass where the phone can blur, solid where it can't. fastup-blur.js marks
+   * <html> with .smd-noblur on Android (and low-memory phones). The phone runs as his Android, the iPad as iOS. */
+  const natural = await ev(`document.documentElement.classList.contains('smd-noblur')`);
+  console.log('smd-noblur on load: ' + natural);
+  if (SIZE_NAME !== 'ipad') ok(natural, 'Android: fastup-blur marks the page as one that cannot blur (smd-noblur)');
+  const setNoBlur = (on) => ev(`(document.documentElement.classList.toggle('smd-noblur', ${on ? 'true' : 'false'}), 1)`);
+  await setNoBlur(SIZE_NAME !== 'ipad');
+  await sleep(250);
   await shot('after');
 
-  /* 2. Solid in every appearance. */
+  /* 2. Where the phone cannot blur (smd-noblur): solid in every appearance. Where it can: the glass stays. */
+  const BLUR = `(function(el){ var c = getComputedStyle(el); var b = c.backdropFilter || c.webkitBackdropFilter || 'none'; return b; })(document.getElementById('hvSheet'))`;
   for (const a of ['liquid', 'frosted', 'tinted3d', 'blend', 'standard']) {
     await ev(`(${a === 'standard'} ? document.documentElement.removeAttribute('data-appearance') : document.documentElement.setAttribute('data-appearance', ${JSON.stringify(a)}), 1)`);
+    await setNoBlur(true);
     await sleep(120);
     const al = await ev(`window.__alpha(document.getElementById('hvSheet'))`);
-    ok(al >= 0.999, `${a}: Drugs sheet background is solid (alpha ${al})`);
+    ok(al >= 0.999, `${a}, cannot blur: Drugs sheet background is solid (alpha ${al})`);
+    await setNoBlur(false);
+    await sleep(120);
+    const bl = await ev(BLUR);
+    ok(bl !== 'none', `${a}, can blur: the sheet keeps its glass (backdrop-filter ${bl})`);
   }
   await ev(`(document.documentElement.setAttribute('data-appearance', 'liquid'), 1)`);
+  await setNoBlur(true);
   await sleep(150);
 
   /* 3. Each row is on top where it is drawn. */
@@ -175,13 +192,14 @@ try {
 
   /* 4. The other floating sheets and dialogs, built as plain elements so each rule is checked alone. */
   const others = await ev(`(function(){
-    var out = {}, host = document.createElement('div'); document.body.appendChild(host);
+    var out = {}, host = document.createElement('div'); document.body.appendChild(host); document.documentElement.classList.add('smd-noblur');
     host.innerHTML = '<div class="rds-sheet" id="t1"></div><div class="rds-dialog" id="t2"></div><div class="sw-sheet" id="t3"></div><div class="sw-confirm"><div class="box" id="t4"></div></div>';
     ['liquid','frosted','tinted3d','blend'].forEach(function (a) {
       document.documentElement.setAttribute('data-appearance', a);
       ['t1','t2','t3','t4'].forEach(function (id) { out[a + ' ' + document.getElementById(id).className + (id === 't4' ? ' box' : '')] = window.__alpha(document.getElementById(id)); });
     });
     host.remove(); document.documentElement.setAttribute('data-appearance', 'liquid');
+    document.documentElement.classList.toggle('smd-noblur', ${SIZE_NAME !== 'ipad' ? 'true' : 'false'});
     return out;
   })()`);
   Object.entries(others).forEach(([k, al]) => ok(al >= 0.999, `${k} is solid (alpha ${al})`));
