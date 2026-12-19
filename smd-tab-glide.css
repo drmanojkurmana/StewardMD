@@ -1,0 +1,74 @@
+/* StewardMD tab pill glide + search expand (smd-tab-glide.css) v4 premium
+   iOS 26 liquid glass: glass track with body, specular pill sheen, soft
+   shadow that deepens in flight. ONLY owner-named segmented/subtab rows
+   (Tokos, Syndromes); main menu/tab bar untouched.
+   Motion is spring-driven in JS (transform/opacity per frame). */
+.smd-glide{position:relative!important;isolation:isolate}
+.smd-glide{touch-action:pan-y}
+/* Glass track with body: milky light, hairline, inner depth. Layout,
+   padding and size are the module's own; only material is added. */
+.tok-root .ln-tabs.smd-glide,.tok-seg.smd-glide,.sbref-tabs.smd-glide{
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 1px 3px rgba(20,16,40,.10),inset 0 0 0 .5px rgba(20,16,40,.07),inset 0 -1px 0 rgba(255,255,255,.45)}
+body.dark .tok-root .ln-tabs.smd-glide,body.v3-dark .tok-root .ln-tabs.smd-glide,
+body.dark .tok-seg.smd-glide,body.v3-dark .tok-seg.smd-glide,
+body.dark .sbref-tabs.smd-glide,body.v3-dark .sbref-tabs.smd-glide{
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.38),inset 0 0 0 .5px rgba(255,255,255,.09),inset 0 -1px 0 rgba(255,255,255,.10)}
+.smd-glide-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden;
+  border-radius:var(--smd-glide-radius,999px);transform-origin:50% 50%;
+  background:var(--smd-glide-bg,rgba(255,255,255,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(20,16,40,.05),
+    inset 0 0 0 .5px rgba(20,16,40,.06),0 2px 6px rgba(20,16,40,.12),0 8px 20px -8px rgba(20,16,40,.22);
+  transition:box-shadow .28s ease,opacity .18s ease;will-change:transform}
+/* Specular sheen: light catches the top of the liquid pill */
+.smd-glide-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,.10) 42%,rgba(255,255,255,0) 62%)}
+.smd-glide-flying .smd-glide-pill{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(20,16,40,.04),
+    inset 0 0 0 .5px rgba(20,16,40,.05),0 4px 10px rgba(20,16,40,.16),0 14px 28px -10px rgba(20,16,40,.30)}
+.smd-glide>*:not(.smd-glide-pill){position:relative;z-index:1}
+.smd-glide .smd-glide-tab{background:transparent!important;box-shadow:none!important;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .26s ease,opacity .26s ease,transform .30s cubic-bezier(.32,1.3,.36,1)}
+/* Selected / drag-preview label: gentle 1.02 emphasis, colour cross-fade.
+   Weight is the module's own (no width shift); Tokos equal-flex can carry
+   semibold safely. */
+.smd-glide .smd-glide-tab.active,.smd-glide .smd-glide-tab.on,
+.smd-glide .smd-glide-tab[aria-pressed="true"],.smd-glide .smd-glide-tab[aria-selected="true"],
+.smd-glide .smd-glide-tab.smd-glide-preview{transform:scale(1.02)}
+.tok-root .ln-tabs.smd-glide .smd-glide-tab.active,
+.tok-root .ln-tabs.smd-glide .smd-glide-tab[aria-pressed="true"],
+.tok-root .ln-tabs.smd-glide .smd-glide-tab.smd-glide-preview{font-weight:600}
+body.dark .smd-glide-pill,body.v3-dark .smd-glide-pill{
+  background:var(--smd-glide-bg,rgba(92,92,104,.78));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.22),
+    inset 0 0 0 .5px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.34),0 10px 24px -8px rgba(0,0,0,.52)}
+body.dark .smd-glide-pill::after,body.v3-dark .smd-glide-pill::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 62%)}
+body.dark .smd-glide-flying .smd-glide-pill,body.v3-dark .smd-glide-flying .smd-glide-pill{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,0,0,.20),
+    inset 0 0 0 .5px rgba(255,255,255,.14),0 5px 12px rgba(0,0,0,.42),0 16px 32px -10px rgba(0,0,0,.60)}
+/* Search expand */
+.smd-search-wrap{position:relative;display:flex;align-items:center;gap:8px;width:100%}
+.smd-search-wrap>input{flex:1;min-width:0}
+.smd-search-field{transform-origin:left center}
+.smd-search-field.smd-search-in{animation:smdSearchIn .42s cubic-bezier(.32,1.18,.36,1) both}
+@keyframes smdSearchIn{from{opacity:0;transform:scaleX(.72)}to{opacity:1;transform:scaleX(1)}}
+.smd-search-field.smd-search-out{animation:smdSearchOut .24s ease both}
+@keyframes smdSearchOut{from{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(.82)}}
+.smd-search-cancel{flex:none;min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;
+  font-weight:600;font-size:16px;font-family:-apple-system,system-ui,sans-serif;color:inherit;opacity:0;transform:translateX(8px);
+  transition:opacity .26s ease .06s,transform .30s cubic-bezier(.32,1.18,.36,1) .06s}
+.smd-search-wrap.smd-search-open .smd-search-cancel,.smd-search-wrap:focus-within .smd-search-cancel{opacity:1;transform:none}
+.smd-search-clear{position:absolute;right:70px;top:50%;transform:translateY(-50%) scale(.8);width:32px;height:32px;
+  border:0;border-radius:999px;cursor:pointer;display:grid;place-items:center;font-size:15px;line-height:1;
+  background:rgba(120,120,128,.24);color:#5a5a62;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .22s cubic-bezier(.32,1.3,.36,1)}
+.smd-search-wrap.smd-search-has .smd-search-clear{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.smd-search-btn{transition:transform .18s cubic-bezier(.32,1.22,.36,1)}
+.smd-search-btn:active{transform:scale(.88)}
+@media (prefers-reduced-motion:reduce){
+  .smd-glide-pill,.smd-glide .smd-glide-tab,.smd-search-cancel,.smd-search-clear,.smd-search-btn{transition:none!important}
+  .smd-glide .smd-glide-tab.active,.smd-glide .smd-glide-tab.smd-glide-preview{transform:none}
+  .smd-search-field.smd-search-in,.smd-search-field.smd-search-out{animation:none!important}
+}
