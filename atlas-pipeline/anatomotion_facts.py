@@ -16,22 +16,12 @@ SRC = os.environ.get('SRC', '/mnt/project-files/kinetiq/upper-limb.json')
 SRC_LOWER = os.environ.get('SRC_LOWER', '/mnt/project-files/kinetiq/lower-limb.json')
 d = json.load(open(SRC))
 dl = json.load(open(SRC_LOWER))
-SRC_TRUNK = os.environ.get('SRC_TRUNK', '/mnt/project-files/kinetiq/trunk.json')   # anatomotion_trunk_data.py
-dt = json.load(open(SRC_TRUNK))
-SRC_HEAD = os.environ.get('SRC_HEAD', '/mnt/project-files/kinetiq/head-neck.json')     # anatomotion_head_data.py
-dh = json.load(open(SRC_HEAD))
 
 REGION_NAME = {'shoulder_girdle': 'Shoulder girdle', 'shoulder': 'Shoulder', 'arm': 'Arm', 'forearm': 'Forearm', 'hand': 'Hand',
-               'gluteal': 'Buttock', 'hip_front': 'Front of the hip', 'thigh': 'Thigh', 'leg': 'Leg', 'foot': 'Foot',
-               'abdomen': 'Abdominal wall', 'thorax': 'Chest wall and breathing', 'back': 'Deep back', 'pelvic_floor': 'Pelvic floor',
-               'neck_front': 'Front and side of the neck', 'hyoid': 'Hyoid and larynx', 'neck_back': 'Back of the neck',
-               'jaw': 'Chewing', 'face': 'Face'}
-TRUNK_ROOTS = ['C3', 'C4', 'C5', 'C6', 'C7', 'C8'] + ['T%d' % i for i in range(1, 13)] + ['L%d' % i for i in range(1, 6)] + ['S%d' % i for i in range(1, 6)]
+               'gluteal': 'Buttock', 'hip_front': 'Front of the hip', 'thigh': 'Thigh', 'leg': 'Leg', 'foot': 'Foot'}
 LIMBS = [  # id, name, manifest in anatomotion/, nerve roots shown on the strip, its regions
     ('upper_limb', 'Upper limb', 'upper-limb.json', ['C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1'], d['regions']),
     ('lower_limb', 'Lower limb', 'lower-limb.json', ['L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'S3'], dl['regions']),
-    ('trunk', 'Back and trunk', 'trunk.json', TRUNK_ROOTS, dt['regions']),
-    ('head_neck', 'Head and neck', 'head-neck.json', ['C%d' % i for i in range(1, 9)] + ['T1', 'T2'], dh['regions']),
 ]
 LIMB_OF = {r: l[0] for l in LIMBS for r in l[4]}
 
@@ -62,25 +52,6 @@ MOVES = [
     ('invert', 'Turn the sole in', 'leg'), ('evert', 'Turn the sole out', 'leg'),
     ('toe_flex', 'Curl the toes', 'foot'), ('toe_ext', 'Lift the toes', 'foot'),
     ('hx_flex', 'Bend the big toe', 'foot'), ('hx_ext', 'Lift the big toe', 'foot'),
-    # back and trunk (abdomen frames the belly, thorax the rib cage, back the whole spine from behind)
-    ('trunk_flex', 'Curl the trunk forward (sit-up)', 'abdomen'), ('trunk_ext', 'Straighten up and arch back', 'back'),
-    ('side_bend', 'Bend to the right side', 'back'), ('rot_r', 'Turn the trunk to the right', 'abdomen'),
-    ('rot_l', 'Turn the trunk to the left', 'abdomen'), ('inhale', 'Breathe in', 'thorax'),
-    ('exhale', 'Breathe out hard', 'thorax'), ('brace', 'Brace the belly (cough, lift)', 'abdomen'),
-    ('pf_lift', 'Lift the pelvic floor', 'pelvic_floor'),
-    # head and neck (right-side muscles: tilt is to the right; the right sternocleidomastoid turns the face to the left)
-    ('neck_flex', 'Bend the head forward', 'neck_front'), ('neck_ext', 'Look up', 'neck_back'),
-    ('neck_lat', 'Tilt the head to the right', 'neck_front'), ('head_rot_r', 'Turn the face to the right', 'neck_back'),
-    ('head_rot_l', 'Turn the face to the left', 'neck_front'), ('nod_back', 'Tip the head back a little', 'neck_back'),
-    ('deep_breath', 'Lift the upper ribs (deep breath in)', 'neck_front'),
-    ('jaw_open', 'Open the mouth', 'jaw'), ('jaw_close', 'Bite (close the jaw)', 'jaw'),
-    ('jaw_fwd', 'Push the jaw forward', 'jaw'), ('jaw_back', 'Pull the jaw back', 'jaw'),
-    ('jaw_left', 'Move the jaw to the left', 'jaw'),
-    ('swallow', 'Swallow (hyoid and larynx go up)', 'hyoid'), ('hyoid_down', 'Bring the hyoid and larynx down', 'hyoid'),
-    ('smile', 'Smile', 'face'), ('sad', 'Turn the mouth corners down', 'face'), ('lip_up', 'Lift the upper lip', 'face'),
-    ('lip_down', 'Pull the lower lip down', 'face'), ('pout', 'Pout (push the lower lip out)', 'face'), ('grin', 'Grin wide', 'face'),
-    ('brow_up', 'Raise the eyebrows', 'face'), ('frown', 'Frown', 'face'), ('eyes_shut', 'Close the eyes tightly', 'face'),
-    ('purse', 'Purse the lips', 'face'), ('nostrils', 'Flare the nostrils', 'face'),
 ]
 MOVE_IDS = {m[0] for m in MOVES}
 
@@ -158,41 +129,6 @@ ROLES = {
     'flexor_digitorum_brevis': {'toe_flex': P}, 'abductor_digiti_minimi_foot': {'toe_flex': A}, 'quadratus_plantae': {'toe_flex': A},
     'lumbricals_foot': {'toe_flex': A}, 'flexor_hallucis_brevis': {'hx_flex': P}, 'adductor_hallucis': {'hx_flex': A},
     'flexor_digiti_minimi_brevis_foot': {'toe_flex': A}, 'plantar_interossei': {'toe_flex': A}, 'dorsal_interossei_foot': {'toe_flex': A},
-    # back and trunk (right-side muscles: side bend is to the right; the right external oblique, multifidus, rotatores and
-    # semispinalis turn the trunk to the left, the right internal oblique to the right)
-    'rectus_abdominis': {'trunk_flex': P, 'exhale': A, 'brace': A},
-    'external_oblique': {'rot_l': P, 'side_bend': P, 'exhale': P, 'trunk_flex': A, 'brace': A},
-    'internal_oblique': {'rot_r': P, 'side_bend': P, 'exhale': A, 'trunk_flex': A, 'brace': A},
-    'transversus_abdominis': {'brace': P, 'exhale': P}, 'pyramidalis': {'brace': A},
-    'quadratus_lumborum': {'side_bend': P, 'inhale': A},
-    'diaphragm': {'inhale': P, 'brace': A}, 'external_intercostals': {'inhale': P},
-    'internal_intercostals': {'exhale': P}, 'innermost_intercostals': {'exhale': A}, 'transversus_thoracis': {'exhale': A},
-    'levatores_costarum': {'inhale': A}, 'serratus_posterior_superior': {'inhale': A}, 'serratus_posterior_inferior': {'exhale': A},
-    'iliocostalis': {'trunk_ext': P, 'side_bend': A}, 'longissimus': {'trunk_ext': P, 'side_bend': A},
-    'spinalis': {'trunk_ext': P}, 'semispinalis_thoracis': {'trunk_ext': A, 'rot_l': A},
-    'multifidus': {'trunk_ext': P, 'rot_l': A}, 'rotatores': {'rot_l': A, 'trunk_ext': A},
-    'interspinales': {'trunk_ext': A}, 'intertransversarii': {'side_bend': A},
-    'levator_ani': {'pf_lift': P, 'brace': A}, 'coccygeus': {'pf_lift': A},
-    # head and neck
-    'sternocleidomastoid': {'neck_lat': P, 'head_rot_l': P, 'neck_flex': P, 'deep_breath': A},
-    'scalenus_anterior': {'deep_breath': P, 'neck_lat': A, 'neck_flex': A}, 'scalenus_medius': {'deep_breath': P, 'neck_lat': P},
-    'scalenus_posterior': {'deep_breath': P, 'neck_lat': A}, 'longus_colli': {'neck_flex': P}, 'longus_capitis': {'neck_flex': P},
-    'platysma': {'sad': A, 'lip_down': A, 'jaw_open': A},
-    'digastric': {'jaw_open': P, 'swallow': A}, 'stylohyoid': {'swallow': P}, 'mylohyoid': {'swallow': P, 'jaw_open': A},
-    'geniohyoid': {'swallow': P, 'jaw_open': A}, 'sternohyoid': {'hyoid_down': P}, 'sternothyroid': {'hyoid_down': P},
-    'thyrohyoid': {'swallow': A, 'hyoid_down': A}, 'omohyoid': {'hyoid_down': P},
-    'splenius_capitis': {'neck_ext': P, 'head_rot_r': P, 'neck_lat': A}, 'splenius_cervicis': {'neck_ext': P, 'head_rot_r': A},
-    'semispinalis_capitis': {'neck_ext': P, 'nod_back': A}, 'semispinalis_cervicis': {'neck_ext': P, 'head_rot_l': A},
-    'longissimus_capitis': {'neck_ext': A, 'head_rot_r': A, 'neck_lat': A}, 'iliocostalis_cervicis': {'neck_ext': A, 'neck_lat': A},
-    'rectus_capitis_posterior_major': {'nod_back': P, 'head_rot_r': A}, 'rectus_capitis_posterior_minor': {'nod_back': P},
-    'obliquus_capitis_superior': {'nod_back': P, 'neck_lat': A}, 'obliquus_capitis_inferior': {'head_rot_r': P},
-    'masseter': {'jaw_close': P, 'jaw_fwd': A}, 'temporalis': {'jaw_close': P, 'jaw_back': P},
-    'lateral_pterygoid': {'jaw_fwd': P, 'jaw_open': P, 'jaw_left': P}, 'medial_pterygoid': {'jaw_close': P, 'jaw_fwd': A, 'jaw_left': A},
-    'occipitofrontalis': {'brow_up': P}, 'orbicularis_oculi': {'eyes_shut': P}, 'corrugator_supercilii': {'frown': P},
-    'procerus': {'frown': A}, 'nasalis': {'nostrils': P}, 'orbicularis_oris': {'purse': P},
-    'zygomaticus_major': {'smile': P}, 'zygomaticus_minor': {'lip_up': A, 'smile': A}, 'levator_labii_superioris': {'lip_up': P},
-    'levator_anguli_oris': {'smile': A}, 'risorius': {'grin': P}, 'depressor_anguli_oris': {'sad': P},
-    'depressor_labii_inferioris': {'lip_down': P}, 'mentalis': {'pout': P},
 }
 
 # Rich, distinct muscle colours (dark studio stage). Neighbours get different hues.
@@ -219,7 +155,7 @@ def roots_lit(s, order):
 
 muscles = []
 ROOTS_OF = {l[0]: l[3] for l in LIMBS}
-for i, m in enumerate(d['muscles'] + dl['muscles'] + dt['muscles'] + dh['muscles']):
+for i, m in enumerate(d['muscles'] + dl['muscles']):
     mid = m['id']
     assert mid in ROLES, mid
     for k in ROLES[mid]: assert k in MOVE_IDS, (mid, k)
@@ -244,7 +180,7 @@ for i, m in enumerate(d['muscles'] + dl['muscles'] + dt['muscles'] + dh['muscles
 
 out = dict(version=2, status='draft',
            statusNote='Written from standard anatomy texts. A sample is waiting for review by Dr. Manoj Kumar.',
-           sources=list(dict.fromkeys(d.get('sources', []) + dl.get('sources', []) + dt.get('sources', []) + dh.get('sources', []))),
+           sources=d.get('sources', []) + [x for x in dl.get('sources', []) if x not in d.get('sources', [])],
            limbs=[dict(id=a, name=b, pack=c, roots=r) for a, b, c, r, _ in LIMBS],
            regions=[dict(id=r, name=REGION_NAME[r], limb=LIMB_OF[r]) for l in LIMBS for r in l[4]],
            moves=[dict(id=a, label=b, region=c) for a, b, c in MOVES], muscles=muscles)

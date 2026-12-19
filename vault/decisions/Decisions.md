@@ -13365,15 +13365,3 @@ Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb
 its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
 opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
 Back and trunk, then head and neck, follow the same pattern.
-
-## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
-Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
-(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
-breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
-measure the wrong length. Head and neck is next (stage 4).
-
-## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
-The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
-so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
-the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
-are shown working in place.
