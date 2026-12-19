@@ -67,6 +67,18 @@
       if (flag("smd_surgx_haptics") && window.SMD_HAPTICS && SMD_HAPTICS[k]) SMD_HAPTICS[k]();
     } catch (e) {}
   }
+
+  /* Custom mic glyph, SF Symbols mic.fill proportions (capsule head, arc cradle, stem):
+   * drawn SVG, no emoji/Material. Listening: same button becomes a clean solid orb in place. */
+  function micSVG(cls) {
+    return '<svg class="sgx-micglyph ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="9" y="2.4" width="6" height="11.2" rx="3" fill="currentColor"/>' +
+      '<path d="M5.6 10.6a6.4 6.4 0 0 0 12.8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<path d="M12 17.4v3.1M8.8 20.9h6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  }
+  function orbHTML() {
+    return '<span class="sgx-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+  }
   function toast(m) {
     try { if (window.toast) return window.toast(m); } catch (e) {}
     try { if (window.SB && SB.toast) return SB.toast(m); } catch (e) {}
@@ -144,7 +156,7 @@
       (isHome ? "" : '<button class="sgx-hbtn sgx-close" data-sgx="close" aria-label="Close SURGX">' + ic("close") + "</button>") +
       "</div>";
   }
-  function wrap(inner) { return '<div class="sgx-wrap">' + inner + "</div>"; }
+  function wrap(inner, cls) { return '<div class="sgx-wrap' + (cls ? " " + cls : "") + '">' + inner + "</div>"; }
   function loading() { return '<div class="sgx-skel"><i></i><i></i><i></i></div>'; }
   function emptyState(icon, title, sub, action) {
     return '<div class="sgx-state"><div class="ic">' + ic(icon) + "</div>" +
@@ -1309,6 +1321,119 @@
    * local or cloud (or refuses with a named reason). applyExtraction() in surgx-model.js is the
    * ONLY path from a model's output into a note: schema, never-AI-fillable, confirmed-field and
    * numeric guards, in that order. Everything that survives is amber until the surgeon confirms it. */
+
+  /* Audio Scribe (owner 2026-12-20): speak the note, the EXISTING on-device voice model
+   * (SMD_VOICE engine:"clinical" = Whisper, model chosen/downloaded by voice.js, Settings >
+   * Voice models) transcribes on the phone, then the existing Structure-with-MaiK path fills
+   * the rows. Audio never leaves the device for transcription; the transcript is editable
+   * before/after structuring, and applyExtraction's guards are unchanged. Per-field mics
+   * dictate straight into one row as provenance "voice" (confirm still required). */
+  var scribe = { on: false, target: null, base: "", committed: "", t0: 0, timer: null, cancelled: false, stopping: false };
+  function scribeLang() { try { var l = localStorage.getItem("smd_scribe_lang"); return (l === "hi" || l === "te" || l === "auto") ? l : "en"; } catch (e) { return "en"; } }
+  function scribeEl() {
+    if (!scribe.target) return null;
+    return scribe.target === "__dictation" ? document.getElementById("sgxDictation") : document.getElementById("sgxF-" + scribe.target);
+  }
+  function scribeJoin(a, b) { a = String(a || "").trim(); b = String(b || "").trim(); return a && b ? a + " " + b : (a || b); }
+  function scribePaint(status) {
+    var btn = document.querySelector('[data-sgx="scribemain"]');
+    if (btn) { btn.classList.toggle("rec", scribe.on); btn.setAttribute("aria-pressed", scribe.on ? "true" : "false"); btn.setAttribute("aria-label", scribe.on ? "Stop dictation" : "Start Audio Scribe dictation"); }
+    var st = document.getElementById("sgxScribeStatus"); if (st && status != null) st.textContent = status;
+    var cancel = document.querySelector('[data-sgx="scribecancel"]'); if (cancel) cancel.hidden = !scribe.on;
+    [].forEach.call(document.querySelectorAll('[data-sgx="fieldmic"]'), function (b) {
+      var mine = scribe.on && b.getAttribute("data-k") === scribe.target;
+      b.classList.toggle("rec", mine); b.setAttribute("aria-pressed", mine ? "true" : "false");
+    });
+  }
+  function scribeTick() {
+    var el = document.getElementById("sgxScribeTimer"); if (!el) return;
+    var sec = Math.max(0, Math.floor((Date.now() - scribe.t0) / 1000));
+    el.textContent = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  }
+  function scribeSet(text) {
+    var el = scribeEl(); if (el) { el.value = text; el.scrollTop = el.scrollHeight; }
+    if (scribe.target === "__dictation" && state.note) state.note.dictation = text;
+    else if (scribe.target && state.note) { state.note.values[scribe.target] = text; }
+  }
+  function scribeFinish(autoStructure) {
+    var target = scribe.target, wasCancelled = scribe.cancelled;
+    if (scribe.timer) { clearInterval(scribe.timer); scribe.timer = null; }
+    scribe.on = false; scribe.stopping = false; scribe.target = null; scribe.cancelled = false;
+    if (!state.note) return;
+    if (wasCancelled) { render(); return; }
+    if (target && target !== "__dictation") {
+      if (String(state.note.values[target] || "").trim()) state.note.provenance[target] = "voice";
+      render(); return;
+    }
+    render();
+    if (autoStructure && String(state.note.dictation || "").trim()) structureNote();
+  }
+  function scribeError(code) {
+    var msg = {
+      "clinical-unavailable": "On-device voice is not ready on this phone. Download the voice model in Settings > Voice models, or type instead.",
+      "mic-denied": "Microphone permission is off. Allow microphone access for StewardMD in Settings, or type instead.",
+      "model-missing": "The voice model needs to download first. Settings > Voice models, or tap the mic again on Wi-Fi.",
+      "model-corrupted": "The voice model needs to download again. Settings > Voice models.",
+      "model-download-failed": "The voice model did not download. Tap the mic to try again on Wi-Fi, or type.",
+      "insufficient-storage": "Not enough storage for the voice model. Free space, or type instead.",
+      "low-memory": "This phone is low on memory for on-device dictation. Close other apps, or type instead."
+    }[code] || "Dictation stopped. Your text so far is kept. Tap the mic to continue, or type.";
+    if (state.note) state.note.structureNote = msg;
+    toast(msg);
+    scribeFinish(false);
+  }
+  function startScribe(target) {
+    if (!state.note || state.note.finalized) return;
+    if (scribe.on) { if (scribe.target === target) stopScribe(false); else toast("Dictation is already running. Tap the mic to stop it first."); return; }
+    var V = window.SMD_VOICE;
+    if (!(V && V.listen && V.available && V.available().whisper)) {
+      var msg = "On-device voice is not part of this app build. Download the voice model in Settings > Voice models, or type instead.";
+      state.note.structureNote = msg; toast(msg); render(); return;
+    }
+    var el = target === "__dictation" ? document.getElementById("sgxDictation") : document.getElementById("sgxF-" + target);
+    scribe.on = true; scribe.target = target; scribe.cancelled = false; scribe.stopping = false;
+    scribe.base = el ? String(el.value || "") : ""; scribe.committed = ""; scribe.t0 = Date.now();
+    haptic("light");
+    scribePaint("Preparing on-device voice…"); scribeTick();
+    scribe.timer = setInterval(scribeTick, 500);
+    var handle = V.listen({
+      engine: "clinical", language: scribeLang(),
+      initialPrompt: "Surgical operative note dictation in Indian English. Terms include general anaesthesia, spinal anaesthesia, supine, lithotomy, incision, findings, gallbladder, appendix, hernia, sutured, drain, blood loss, specimen, post-operative instructions.",
+      onPartial: function (t) { if (scribe.on && !scribe.cancelled) scribeSet(scribeJoin(scribeJoin(scribe.base, scribe.committed), t)); },
+      onFlush: function (t) { if (scribe.on && !scribe.cancelled) { scribe.committed = scribeJoin(scribe.committed, t); scribeSet(scribeJoin(scribe.base, scribe.committed)); } },
+      onFinal: function (t) {
+        if (scribe.cancelled) return;
+        if (t) scribe.committed = scribeJoin(scribe.committed, t);
+        scribeSet(scribeJoin(scribe.base, scribe.committed));
+        scribeFinish(target === "__dictation");
+      },
+      onError: function (e) { if (!scribe.cancelled) scribeError(String(e || "")); },
+      onDownloadProgress: function (v) { scribePaint("Downloading voice model… " + Math.round((v || 0) * 100) + "% (first use, on Wi-Fi)"); },
+      onState: function (st) {
+        if (!scribe.on) return;
+        if (st === "listening" || st === "recording") scribePaint("Listening… speak the note, tap mic to stop");
+        else if (st === "transcribing") scribePaint("Transcribing on this device…");
+        else if (st === "preparing" || st === "downloading") scribePaint("Preparing on-device voice…");
+      }
+    });
+    if (!handle && scribe.on) { /* onError already fired */ }
+  }
+  function stopScribe(cancel) {
+    if (!scribe.on) return;
+    if (cancel) {
+      scribe.cancelled = true;
+      scribeSet(scribe.base);
+      try { window.SMD_VOICE.stop(); } catch (e) {}
+      scribeFinish(false);
+      return;
+    }
+    scribe.stopping = true;
+    scribePaint("Transcribing on this device…");
+    try { window.SMD_VOICE.stop(); } catch (e) { scribeFinish(scribe.target === "__dictation"); }
+    // If the engine never sends a final (older build), do not strand the UI in recording state.
+    setTimeout(function () { if (scribe.on && scribe.stopping) scribeFinish(scribe.target === "__dictation"); }, 20000);
+  }
+
   function structureNote() {
     var n = state.note, schema = state.noteSchema, mm = M();
     if (!n || !schema || !mm || !mm.applyExtraction) return;
@@ -1330,11 +1455,15 @@
       var res = mm.applyExtraction(schema.sections, n.values, n.provenance, r.fields || {}, text, "ai");
       n.values = res.values; n.provenance = res.provenance;
       n.audit = n.audit || []; n.audit.push({ a: "structure", applied: res.applied.map(function (x) { return x.k; }), rejected: res.rejected.length, engine: r.engine || "cloud" });
-      var parts = [res.applied.length + " field" + (res.applied.length === 1 ? "" : "s") + " filled from your dictation, amber until you confirm each"];
+      state.justFilled = {}; res.applied.forEach(function (x, i) { state.justFilled[x.k] = i + 1; });
+      var labelOf = {}; (schema.sections || []).forEach(function (sec) { (sec.fields || []).forEach(function (f) { labelOf[f.k] = f.label || f.k; }); });
+      var parts = [res.applied.length + " field" + (res.applied.length === 1 ? "" : "s") + " filled from your dictation" +
+        (res.applied.length ? " (" + res.applied.map(function (x) { return labelOf[x.k] || x.k; }).join(", ") + ")" : "") +
+        ", amber until you confirm each"];
       if (res.fabricated.length) parts.push(res.fabricated.length + " dropped for a number you did not say");
       if ((r.dropped || []).length) parts.push(r.dropped.length + " not allowed for AI");
       n.structureNote = parts.join(". ") + ".";
-      haptic("light"); render();
+      haptic(res.applied.length ? "success" : "warning"); render();
     }, function () { if (state.note === n) { n.structureNote = "Could not structure this dictation."; render(); } });
   }
 
@@ -1584,19 +1713,33 @@
     var comp = mm.noteCompleteness(schema.sections, n.values, n.provenance);
 
     var body = "";
-    if (n.finalized) {
-      body += '<div class="sgx-banner info">' + ic("verified") + " Finalised" +
-        (n.finalizedAt ? " on " + esc(n.finalizedAt) : "") + ". Editing reopens it as a draft.</div>";
-    } else {
-      body += '<div class="sgx-banner warn">' + ic("edit_note") +
-        " DRAFT. Nothing here is a record until you confirm every required field and finalise it.</div>";
-    }
-    body += '<div class="sgx-banner info">' + ic("palette") +
-      " Green is yours. Amber is generated structure you have not confirmed. Red is required and missing.</div>";
+    body += '<div class="sgx-notetitle"><h2>' + esc(schema.title) + '</h2><p>' +
+      (n.finalized ? "Finalised" + (n.finalizedAt ? " on " + esc(n.finalizedAt) : "") + ". Editing reopens it as a draft."
+        : "Draft. Nothing here is a record until you confirm every required field and finalise it.") + "</p>" +
+      '<div class="sgx-legend" aria-label="Field colours">' +
+      '<span><i class="dot ok"></i>Yours</span><span><i class="dot ai"></i>Generated, unconfirmed</span><span><i class="dot bad"></i>Required, missing</span></div></div>';
 
     body += '<div class="sgx-fld"><label for="sgxNoteLabel">Note label (no patient identifiers)</label>' +
       '<input id="sgxNoteLabel" type="text" data-sgx-label value="' + attr(n.label) + '" placeholder="e.g. Bed 12 lap chole"></div>';
 
+    if (!n.finalized) {
+      // Audio Scribe first (owner 2026-12-20): speak once, rows fill. Text kept on the note.
+      body += '<div class="sgx-card sgx-dictcard">' +
+        '<div class="sgx-dict-head"><h4>Audio Scribe</h4><span class="sgx-ondevice">' + ic("lock") + ' On-device voice</span></div>' +
+        '<p class="sgx-dict-note">Tap the mic and speak the note. It is transcribed on this phone, then MaiK fills the rows below. ' +
+        'MaiK only decides which field each thing you said belongs in. It never adds a fact, and a field with a number you did not say is dropped, not corrected.</p>' +
+        '<div class="sgx-microw">' +
+          '<button type="button" class="sgx-mic" data-sgx="scribemain" aria-pressed="false" aria-label="Start Audio Scribe dictation">' + micSVG() + orbHTML() + '</button>' +
+          '<span class="sgx-micmeta"><span id="sgxScribeStatus" role="status">Tap mic and speak. Rows fill automatically.</span>' +
+          '<span id="sgxScribeTimer" class="sgx-mictimer"></span></span>' +
+          '<button type="button" class="sgx-btn sgx-miccancel" data-sgx="scribecancel" hidden>Cancel</button>' +
+        '</div>' +
+        '<label class="sgx-dict-label" for="sgxDictation">Transcript (editable)</label>' +
+        '<textarea id="sgxDictation" class="sgx-dict-text" rows="5" placeholder="e.g. Under GA, supine, right subcostal incision. Findings: ...">' + esc(n.dictation || "") + '</textarea>' +
+        '<div class="sgx-btnrow"><button class="sgx-btn pri wide" data-sgx="notestructure">' + ic("auto_awesome") + " Structure with MaiK · fill all rows</button></div>" +
+        (n.structureNote ? '<div class="sgx-struct-note" role="status">' + esc(n.structureNote) + "</div>" : "") +
+        "</div>";
+    }
     schema.sections.forEach(function (sec) {
       body += '<div class="sgx-notesec"><div class="h">' + esc(sec.title) + "</div>" +
         (sec.note ? '<div class="n">' + esc(sec.note) + "</div>" : "");
@@ -1606,18 +1749,7 @@
       body += "</div>";
     });
 
-    if (!n.finalized) {
-      // Dictation -> fields (2026-09-11). Until now the server's "surgx-note" structuring had no
-      // client caller at all. The text is kept on the note so a re-render does not lose it.
-      body += '<div class="sgx-card"><h4>Dictation</h4>' +
-        '<div class="n">Type or paste what you did. MaiK only decides which field each thing you said belongs in. It never adds a fact, ' +
-        'and a field with a number you did not say is dropped, not corrected.</div>' +
-        '<textarea id="sgxDictation" rows="4" placeholder="e.g. Under GA, supine, right subcostal incision. Findings: ...">' + esc(n.dictation || "") + '</textarea>' +
-        '<div class="sgx-btnrow"><button class="sgx-btn" data-sgx="notestructure">' + ic("auto_awesome") + " Structure with MaiK</button></div>" +
-        (n.structureNote ? '<div class="n">' + esc(n.structureNote) + "</div>" : "") +
-        "</div>";
-    }
-    body += '<div class="sgx-card"><h4>Preview</h4><pre class="sgx-pre" id="sgxNotePreview">' +
+    body += '<div class="sgx-card sgx-previewcard"><h4>Preview</h4><pre class="sgx-pre" id="sgxNotePreview">' +
       esc(mm.renderNoteText(schema.sections, n.values, n.provenance, {
         title: schema.title, finalized: n.finalized, finalizedBy: n.finalizedBy, finalizedAt: n.finalizedAt
       })) + "</pre>" +
@@ -1647,7 +1779,8 @@
     var jumpTo = (comp.missing[0] || comp.unconfirmed[0] || {}).k || "";
     var sticky = '<div class="sgx-sticky"><div class="stat' + cls + '"' +
       (jumpTo ? ' data-sgx="notejump" data-k="' + attr(jumpTo) + '" role="button" tabindex="0" style="cursor:pointer;text-decoration:underline"' : "") +
-      ">" + stat + " · " + comp.filled + " of " + comp.total + " filled</div>" +
+      ">" + stat + '<span class="sub">' + comp.filled + " of " + comp.total + " filled" + '</span><span class="sgx-prog" aria-hidden="true"><i style="width:' +
+      (comp.total ? Math.round(comp.filled * 100 / comp.total) : 0) + '%"></i></span></div>' +
       '<button class="sgx-btn" data-sgx="notesave">' + ic("save") + " Save</button>" +
       (n.finalized
         ? '<button class="sgx-btn" data-sgx="noteunfinal">Reopen</button>'
@@ -1656,7 +1789,7 @@
           (isArmed("notefinal", "") ? ic("warning") + " Tap again to finalise" : "Finalise") + "</button>") +
       "</div>";
 
-    return head(schema.title, "01 · " + (n.finalized ? "Finalised" : "Draft")) + wrap(body) + sticky;
+    return head(schema.title, "01 · " + (n.finalized ? "Finalised" : "Draft"), { titleless: true }) + wrap(body, "sgx-notewrap") + sticky;
   }
 
   function renderField(f, n) {
@@ -1667,11 +1800,14 @@
     var cls = pv ? " is-" + pv : "";
     var provLabel = { clinician: "yours", voice: "dictated", ai: "generated", missing: "missing" }[pv] || "";
 
-    var h = '<div class="sgx-fld' + cls + '" data-fk="' + attr(f.k) + '">' +
+    var h = '<div class="sgx-fld' + cls + (state.justFilled && state.justFilled[f.k] ? " just-filled" : "") + '" data-fk="' + attr(f.k) + '"' +
+      ">" +
       '<label for="sgxF-' + attr(f.k) + '">' + esc(f.label) +
       (f.required ? ' <span class="req" title="Required">*</span>' : "") +
       (f.aiFillable === false && f.type !== "choice" ? " " + ic("lock") : "") +
       (provLabel ? '<span class="sgx-prov ' + pv + '">' + provLabel + "</span>" : "") +
+      (f.type !== "choice" && !(state.note && state.note.finalized)
+        ? '<button type="button" class="sgx-fieldmic" data-sgx="fieldmic" data-k="' + attr(f.k) + '" aria-pressed="false" aria-label="Dictate into ' + attr(f.label) + '">' + micSVG("sm") + orbHTML() + "</button>" : "") +
       "</label>";
     if (f.help) h += '<div class="help">' + esc(f.help) + "</div>";
     if (f.type === "choice" && f.options && f.options.length) {
@@ -2010,6 +2146,9 @@
       }
       if (act === "mknote") { createNote(t.getAttribute("data-t"), t.getAttribute("data-tpl")); return; }
       if (act === "notestructure") { structureNote(); return; }
+      if (act === "scribemain") { startScribe("__dictation"); return; }
+      if (act === "scribecancel") { stopScribe(true); return; }
+      if (act === "fieldmic") { startScribe(t.getAttribute("data-k")); return; }
       if (act === "choice") {
         if (!state.note || state.note.finalized) return;
         var ck = t.getAttribute("data-k"), cv = t.getAttribute("data-v");
