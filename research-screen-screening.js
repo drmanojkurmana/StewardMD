@@ -553,14 +553,14 @@
     if (canInvite && project && project.id) {
       h.push('    <div style="display:grid;gap:6px;">');
       h.push('      <label style="font-weight:600;color:var(--rmd-ink);">Colleague email<input type="email" id="rmd_sr_inv_email" class="rmd-input" placeholder="colleague@hospital.org" value="' + esc(st.inviteEmail) + '" style="width:100%;margin-top:3px;min-height:40px;"></label>');
-      h.push('      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
-      h.push('        <select id="rmd_sr_inv_role" class="rmd-input" aria-label="Invite role" style="flex:1 1 140px;min-height:40px;">');
+      h.push('      <div style="display:grid;gap:8px;">');
+      h.push('        <select id="rmd_sr_inv_role" class="rmd-input" aria-label="Invite role" style="width:100%;min-height:42px;">');
       h.push('          <option value="reviewer"' + (st.inviteRole === "reviewer" ? ' selected' : '') + '>Reviewer (dual screen)</option>');
       h.push('          <option value="editor"' + (st.inviteRole === "editor" ? ' selected' : '') + '>Editor (adjudicator)</option>');
       h.push('          <option value="analyst"' + (st.inviteRole === "analyst" ? ' selected' : '') + '>Analyst</option>');
       h.push('          <option value="viewer"' + (st.inviteRole === "viewer" ? ' selected' : '') + '>Viewer (read-only)</option>');
       h.push('        </select>');
-      h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="sr-create-invite"' + (st.inviteBusy ? ' disabled' : '') + ' style="min-height:40px;">' + (st.inviteBusy ? 'Creating...' : 'Create invite') + '</button>');
+      h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="sr-create-invite"' + (st.inviteBusy ? ' disabled' : '') + ' style="width:100%;min-height:42px;">' + (st.inviteBusy ? 'Creating...' : 'Create invite') + '</button>');
       h.push('      </div>');
       if (st.inviteLastToken) {
         var shownTok = st.inviteRevealToken ? st.inviteLastToken : (st.inviteLastToken.slice(0, 6) + "••••••••[hidden]");

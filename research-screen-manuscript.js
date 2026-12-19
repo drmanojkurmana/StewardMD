@@ -8914,6 +8914,61 @@
     return fixed;
   }
 
+  function renderGuidelineUploadCardHtml(man, proj, isCompactWrapper) {
+    var gUpMeta = (man && man.guidelineUploadMeta) || null;
+    var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
+    var curRouteG = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    var isExt03Route = /case|thesis|dissertation|cross/.test(curRouteG);
+    var autoOpenGuideline = (gSt !== "VERIFIED_BY_USER_UPLOAD" && isExt03Route);
+    var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
+      ? SMD.phase1.loadJournalProfile(curRouteG)
+      : null;
+    var gPreview = (gUpMeta && gUpMeta.extractedLimits) || (st.guidelineDraft && st.guidelineDraft.extractedLimits) || null;
+    var gDraftText = (st.guidelineDraft && st.guidelineDraft.text != null) ? st.guidelineDraft.text : ((gUpMeta && gUpMeta.pastedText) || "");
+    var gDraftUrl = (st.guidelineDraft && st.guidelineDraft.url != null) ? st.guidelineDraft.url : ((gUpMeta && gUpMeta.sourceUrl) || (curGProf && curGProf.sourceUrl) || "");
+    var out = [];
+    if (isCompactWrapper) out.push('<div style="margin:10px 0 12px;">');
+    out.push('    <details data-rmd="guideline-verify-details"' + (autoOpenGuideline || st.guidelineDraft ? ' open' : '') + ' style="padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-card,#fff);font-size:12.5px;">');
+    out.push('      <summary style="cursor:pointer;font-weight:700;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>Journal / University Limits (2 min setup)</span><span class="rmd-badge ' + (gSt === "VERIFIED_BY_USER_UPLOAD" ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' + esc(gSt === "VERIFIED_BY_USER_UPLOAD" ? "Verified" : "Needs upload") + '</span></summary>');
+    out.push('      <div style="margin-top:8px;display:grid;gap:8px;">');
+    if (curGProf && curGProf.sourceUrl) {
+      out.push('        <div style="color:var(--rmd-mut);font-size:12px;">Default link: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
+    }
+    out.push('        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">');
+    out.push('          <input type="url" id="rmd_qf_guideline_url" class="rmd-input" placeholder="Paste https:// journal guidelines URL" value="' + esc(gDraftUrl) + '" style="flex:1 1 180px;min-height:40px;font-size:12.5px;">');
+    out.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-fetch-guideline-url" style="min-height:40px;">Fetch page</button>');
+    out.push('        </div>');
+    out.push('        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
+    out.push('          <label class="rmd-btn rmd-btn-subtle rmd-btn-sm" for="rmd_qf_guideline_file" style="min-height:40px;display:inline-flex;align-items:center;cursor:pointer;">Upload PDF / HTML / TXT</label>');
+    out.push('          <input type="file" id="rmd_qf_guideline_file" accept=".pdf,.txt,.html,.htm,.md,application/pdf,text/plain,text/html" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">');
+    if (st.guidelineDraft && st.guidelineDraft.fileName) {
+      out.push('          <span style="font-size:11.5px;color:var(--rmd-ink);font-weight:600;overflow-wrap:anywhere;">' + esc(st.guidelineDraft.fileName) + '</span>');
+    }
+    out.push('        </div>');
+    out.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If a publisher blocks reading (e.g. HTTP 403), save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
+    out.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official abstract word count, main text limit, references, and table/figure limits...">' + esc(gDraftText) + '</textarea>');
+    out.push('        <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
+    out.push('          <div style="font-weight:600;font-size:12px;color:var(--rmd-ink);">Preview &amp; confirm limits before saving</div>');
+    out.push('          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc((gPreview && gPreview.maxAbstractWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc((gPreview && gPreview.maxMainWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc((gPreview && gPreview.maxReferences) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gPreview && gPreview.referenceStyle === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gPreview && gPreview.referenceStyle === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gPreview && gPreview.referenceStyle === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gPreview && gPreview.referenceStyle === "apa" ? ' selected' : '') + '>APA</option></select></label>');
+    out.push('          </div>');
+    out.push('          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">');
+    out.push('            <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-preview-guideline" style="min-height:38px;">Preview limits</button>');
+    out.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste" style="min-height:38px;">Confirm &amp; Bind Guidelines</button>');
+    if (gUpMeta && gUpMeta.fileSha256) {
+      out.push('            <span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA-256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>');
+    }
+    out.push('          </div>');
+    out.push('        </div>');
+    out.push('      </div>');
+    out.push('    </details>');
+    if (isCompactWrapper) out.push('</div>');
+    return out.join("\n");
+  }
+
   function renderPreflightGateHtml(man, isLocked) {
     var pf = computeManuscriptPreflight(man);
     var store = SMD.store;
@@ -9067,54 +9122,7 @@
           h.push('      </div>');
           h.push('    </div>');
         }
-        var gUpMeta = (man && man.guidelineUploadMeta) || null;
-        var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
-        var curRouteG = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
-        var isExt03Route = /case|thesis|dissertation|cross/.test(curRouteG);
-        var autoOpenGuideline = (gSt !== "VERIFIED_BY_USER_UPLOAD" && isExt03Route);
-        var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
-          ? SMD.phase1.loadJournalProfile(curRouteG)
-          : null;
-        var gPreview = (gUpMeta && gUpMeta.extractedLimits) || (st.guidelineDraft && st.guidelineDraft.extractedLimits) || null;
-        var gDraftText = (st.guidelineDraft && st.guidelineDraft.text != null) ? st.guidelineDraft.text : ((gUpMeta && gUpMeta.pastedText) || "");
-        var gDraftUrl = (st.guidelineDraft && st.guidelineDraft.url != null) ? st.guidelineDraft.url : ((gUpMeta && gUpMeta.sourceUrl) || (curGProf && curGProf.sourceUrl) || "");
-        h.push('    <details data-rmd="guideline-verify-details"' + (autoOpenGuideline || st.guidelineDraft ? ' open' : '') + ' style="padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-card,#fff);font-size:12.5px;">');
-        h.push('      <summary style="cursor:pointer;font-weight:700;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>Journal / University Limits (2 min setup)</span><span class="rmd-badge ' + (gSt === "VERIFIED_BY_USER_UPLOAD" ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' + esc(gSt === "VERIFIED_BY_USER_UPLOAD" ? "Verified" : "Needs upload") + '</span></summary>');
-        h.push('      <div style="margin-top:8px;display:grid;gap:8px;">');
-        if (curGProf && curGProf.sourceUrl) {
-          h.push('        <div style="color:var(--rmd-mut);font-size:12px;">Default link: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
-        }
-        h.push('        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">');
-        h.push('          <input type="url" id="rmd_qf_guideline_url" class="rmd-input" placeholder="Paste https:// journal guidelines URL" value="' + esc(gDraftUrl) + '" style="flex:1 1 180px;min-height:40px;font-size:12.5px;">');
-        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-fetch-guideline-url" style="min-height:40px;">Fetch page</button>');
-        h.push('        </div>');
-        h.push('        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
-        h.push('          <label class="rmd-btn rmd-btn-subtle rmd-btn-sm" for="rmd_qf_guideline_file" style="min-height:40px;display:inline-flex;align-items:center;cursor:pointer;">Upload PDF / HTML / TXT</label>');
-        h.push('          <input type="file" id="rmd_qf_guideline_file" accept=".pdf,.txt,.html,.htm,.md,application/pdf,text/plain,text/html" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">');
-        if (st.guidelineDraft && st.guidelineDraft.fileName) {
-          h.push('          <span style="font-size:11.5px;color:var(--rmd-ink);font-weight:600;overflow-wrap:anywhere;">' + esc(st.guidelineDraft.fileName) + '</span>');
-        }
-        h.push('        </div>');
-        h.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If a publisher blocks reading (e.g. HTTP 403), save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
-        h.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official abstract word count, main text limit, references, and table/figure limits...">' + esc(gDraftText) + '</textarea>');
-        h.push('        <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
-        h.push('          <div style="font-weight:600;font-size:12px;color:var(--rmd-ink);">Preview &amp; confirm limits before saving</div>');
-        h.push('          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">');
-        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc((gPreview && gPreview.maxAbstractWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc((gPreview && gPreview.maxMainWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc((gPreview && gPreview.maxReferences) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gPreview && gPreview.referenceStyle === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gPreview && gPreview.referenceStyle === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gPreview && gPreview.referenceStyle === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gPreview && gPreview.referenceStyle === "apa" ? ' selected' : '') + '>APA</option></select></label>');
-        h.push('          </div>');
-        h.push('          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">');
-        h.push('            <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-preview-guideline" style="min-height:38px;">Preview limits</button>');
-        h.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste" style="min-height:38px;">Confirm &amp; Bind Guidelines</button>');
-        if (gUpMeta && gUpMeta.fileSha256) {
-          h.push('            <span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA-256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>');
-        }
-        h.push('          </div>');
-        h.push('        </div>');
-        h.push('      </div>');
-        h.push('    </details>');
+        h.push(renderGuidelineUploadCardHtml(man, proj, false));
         if (st.pendingMessyReport && st.pendingMessyCsv) {
           var pmr = st.pendingMessyReport;
           h.push('    <div class="rmd-messy-mapping-card" data-rmd-messy-card="1" style="padding:10px;border:1px solid #D97706;border-radius:8px;background:rgba(254,243,199,0.55);display:grid;gap:6px;">');
@@ -9744,6 +9752,8 @@
 
     if (hasDraft) {
       h.push(renderPreflightGateHtml(man, isLocked));
+    } else if ((!proj || !proj.isTutorial) && (!phone || st.phoneTab === "sections")) {
+      h.push(renderGuidelineUploadCardHtml(man, proj, true));
     }
 
     /* Main split layout */
