@@ -13,8 +13,13 @@ test("v107: .rmd-shell-tabs-more does not inherit flex:1 vertical stretch and .r
   const rj = read("research.js");
   assert.match(
     rj,
-    /#researchMD \.rmd-shell-tabs-more\s*\{[^}]*flex:\s*0 0 auto;[^}]*\}/,
-    "More tools tray must set flex: 0 0 auto so it cannot expand a giant empty vertical band"
+    /#researchMD \.rmd-shell-tabs-more-wrap\s*\{[^}]*flex:\s*0 0 auto;[^}]*\}/,
+    "More tools tray wrapper must set flex: 0 0 auto so it cannot expand a giant empty vertical band"
+  );
+  assert.match(
+    rj,
+    /#researchMD \.rmd-shell-tabs-more\s*\{[^}]*flex:\s*1 1 0;[^}]*min-width:\s*0;[^}]*overflow-x:\s*auto;/,
+    "More tools nav must set flex: 1 1 0; min-width: 0 inside its wrapper so scroll chevrons render"
   );
   assert.match(
     rj,

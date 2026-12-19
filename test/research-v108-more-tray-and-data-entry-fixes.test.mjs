@@ -13,6 +13,16 @@ test("v108: More tray renders icon+text buttons inside scroll-cued wrapper with 
   const rj = read("research.js");
   assert.match(
     rj,
+    /\.rmd-shell-tabs-more-wrap\s*\{\s*flex:\s*0 0 auto;\s*\}/,
+    "More tray wrapper (vertical flex child) must stay compact with flex: 0 0 auto"
+  );
+  assert.match(
+    rj,
+    /\.rmd-shell-tabs-more\s*\{[^}]*flex:\s*1 1 0;[^}]*min-width:\s*0;[^}]*overflow-x:\s*auto;/,
+    "More tray nav (horizontal flex child) must use flex: 1 1 0; min-width: 0 so right scroll chevron displays when overflowing"
+  );
+  assert.match(
+    rj,
     /class="rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap" data-rmd-tabs-wrap="more"/,
     "More tray must be wrapped in .rmd-shell-tabs-wrap with left/right scroll chevrons and edge fades"
   );
