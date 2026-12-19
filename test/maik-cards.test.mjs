@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 globalThis.window = globalThis;
 const require = createRequire(import.meta.url), C = require("../maik-cards.js"), L = require("../maik-local.js");
 const card = { n: "Scrub typhus", s: "A rickettsial infection. Spread by mites.", features: ["Incubation period of 6\u201321 days", "Eschar at the bite site"],
@@ -66,7 +67,8 @@ test("a second illness joins the case, and a disease with no summary still holds
     assert.equal(C.disease("he also has chronic kidney disease stage 4"), "");
     assert.equal(C.disease("chronic kidney disease stage 4"), "chronic kidney disease");
     assert.equal(C.topic([{ q: "scrub typhus" }, { q: "he also has chronic kidney disease stage 4" }], yes), "scrub typhus");
-    assert.equal(await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes), null);
+    assert.match((await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes)).text, /^\*\*Scrub typhus: kidney disease/);   // its own kidney advice since 2026-12-18
+    assert.equal(await C.answer("he also has asthma", [{ q: "scrub typhus" }], yes), null);   // the model weighs any other second illness
     assert.equal(C.topic([{ q: "measles" }, { q: "pathogenesis" }], first), "measles");
     assert.equal(C.topic([{ q: "he has gout" }], first), "gout");
     // the owner's alcohol withdrawal chat, 2026-12-17
