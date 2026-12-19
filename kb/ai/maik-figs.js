@@ -299,13 +299,15 @@
    * the disease (any of its names), a children's figure needs a child in the question, and a question with no known disease needs one of its
    * own specific words in the title. Nothing fits = no strip. */
   var COMMON = /^(?:what|when|which|does|with|from|that|this|have|about|explain|detail|details|show|give|should|acute|chronic|severe|mild|moderate|adult|adults|child|children|childhood|paediatric|pediatric|patient|patients|disease|diseases|disorder|disorders|syndrome|infection|infections|treat|treatment|management|manage|diagnosis|diagnostic|clinical|features|feature|signs|symptoms|causes|etiology|aetiology|criteria|approach|algorithm|classification|initial|first|line|drug|drugs|dose|doses|therapy|risk|factors|changes|levels|level|findings|pathway|pathways|types|type|stages|staging|grading|complications|monitoring|evaluation|assessment|steps|between|difference|normal|used|using|unspecified)$/;
+  // Bare words the disease list stores as names ("distal" = a wrist condition): alone they name no disease.
+  var LOOSE = /^(?:distal|congenital|diffuse|temporal|cardiogenic|mediastinum|thyroid|endoscopy|malignancy|falls|flutter)$/;
   var CHILD = /\b(?:child(?:ren|hood)?|p(?:a)?ediatric|infants?|neonat\w*|newborns?|toddlers?|adolescents?)\b/i;
   function plain(s) { return String(s || "").toLowerCase().replace(/['\u2019]s?\b/g, "").replace(/aem/g, "em").replace(/oed/g, "ed").replace(/pr(?:a)?evia\b/g, "previa").replace(/[^a-z0-9]+/g, " ").replace(/\bpre eclamp/g, "preeclamp").trim(); }
   function words(s) { return plain(s).split(" ").filter(function (w) { return w.length > 1 && !/^(?:of|in|the|and|or|to|for|with|by|an|is|as|on|at)$/.test(w); }); }
   /** A test (item, bm, sim) -> is this figure about what was asked? .disease = the question, or the chat's topic, names a known disease. */
   function aboutTest(query, topic, bmMin) {
     var C = g().SMD_MAIK_CARDS, d = "", all = [];
-    try { d = (C && C.disease && (C.disease(query) || C.disease(topic))) || ""; if (d) all = C.aliases(d); } catch (e) { d = ""; }
+    try { d = (C && C.disease && (C.disease(query) || C.disease(topic))) || ""; if (LOOSE.test(d)) d = ""; if (d) all = C.aliases(d); } catch (e) { d = ""; }
     function key(n) { var w = words(n), s = w.filter(function (x) { return !COMMON.test(x); }); return s.length ? s : w; }
     function shares(a, b) { return a.some(function (x) { return x.length > 3 && b.indexOf(x) !== -1; }); }
     // The disease itself, its full name when typed as letters ("dka"), and other names sharing a word with those; never a group name ("tropical medicine").
@@ -327,6 +329,7 @@
       function has(w) { return t.indexOf(" " + (w.length > 6 ? w.slice(0, -2) : w + (w.length < 5 ? " " : ""))) !== -1; }
       if (names.length) return names.some(function (n) { return n.every(has); });
       if (scans.length && !scans.some(function (a) { return a[1].test(title + " " + (it.tg || it.tags || []).join(" ")); })) return false;   // "infarction ECG" wants an ECG
+      if (specific.length === 1 && /\bnormal\b|\blevels?\b/i.test(query)) return false;   // "normal sodium level" wants a number
       if (specific.length === 1 && asks.length && !asks.some(function (a) { return a[1].test(title); })) return false;   // "amoxicillin dose" is not its rash
       if (specific.length && specific.every(has)) return true;
       // One or two shared words put a bile-duct chart under "absent distal pulse" and a shoulder under "hip joint": a third of the question's

@@ -237,6 +237,7 @@ test("the checked placements of the disease's own page reach the answer (owner 2
       assert.ok(r.length > 0 && r.length <= 2, q);
       assert.ok(r.every((x) => t.test(x.t) && (!k || k.test(x.k))), q + ": " + r.map((x) => x.t + "/" + x.k));
     }
-    for (const q of ["psoriasis: when to refer", "monitoring in pneumonia", "leptospirosis clinical features and treatment"]) assert.deepEqual(await ask(q), [], q);
+    assert.match((await ask("management of absent distal pulse and limb vascular injury after fracture"))[0].t, /limb vascular/i);   // the disease list holds a bare "distal"
+    for (const q of ["psoriasis: when to refer", "monitoring in pneumonia", "leptospirosis clinical features and treatment", "normal sodium level"]) assert.deepEqual(await ask(q), [], q);
   } finally { for (const k in was) was[k] ? Object.defineProperty(globalThis, k, was[k]) : delete globalThis[k]; }
 });
