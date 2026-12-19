@@ -1,0 +1,90 @@
+{
+ "id": "painful-diabetic-neuropathy",
+ "title": "Painful diabetic neuropathy",
+ "subject": "endocrinology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Outpatient, primary care",
+ "aliases": [
+  "painful diabetic neuropathy",
+  "diabetic neuropathy pain",
+  "diabetic peripheral neuropathic pain",
+  "painful diabetic peripheral neuropathy",
+  "burning feet in diabetes",
+  "diabetic neuropathy"
+ ],
+ "summary": "Offer amitriptyline, duloxetine, gabapentin or pregabalin first. If one does not work or is not tolerated, change to another of the four (NICE CG173). Check kidney function before duloxetine or pregabalin.",
+ "sections": [
+  {
+   "kind": "treatment",
+   "title": "Choosing the drug",
+   "items": [
+    "Start with one of these four: amitriptyline, duloxetine, gabapentin or pregabalin.",
+    "Not effective or not tolerated: offer one of the other three, and switch again if needed.",
+    "Review early after starting or changing a drug for dose, benefit and side effects.",
+    "Localised pain when oral treatment is not wanted or not tolerated: consider capsaicin cream.",
+    "Tramadol only for short rescue treatment."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "At each review",
+   "items": [
+    "Pain, sleep, daily activities, mood, side effects, and whether the drug is still needed.",
+    "Taper when stopping or switching. Do not stop suddenly."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Refer",
+   "items": [
+    "Consider a specialist pain or diabetes service at any stage if pain is severe, limits sleep or daily activities, or the underlying condition has worsened."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Duloxetine in chronic liver disease or cirrhosis, or with GFR below 30 mL/min: avoid.",
+    "Full-dose pregabalin in kidney disease. The dose is reduced when creatinine clearance is below 60 mL/min.",
+    "Starting morphine, long-term tramadol, topiramate, lamotrigine, valproate or venlafaxine for this pain without specialist advice."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Duloxetine",
+   "dose": "60 mg orally once daily",
+   "notes": "A lower starting dose may be considered if tolerability is a concern or kidney function is reduced. Doses above 60 mg add no significant benefit. Avoid if GFR is below 30 mL/min or in chronic liver disease (US label)."
+  },
+  {
+   "name": "Pregabalin (creatinine clearance 60 mL/min or more)",
+   "dose": "Start 50 mg orally three times daily; may increase to 100 mg three times daily within 1 week",
+   "notes": "Maximum 300 mg/day for this use (US label). Reduce the dose if creatinine clearance is below 60 mL/min."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Neuropathic pain in adults: pharmacological management in non-specialist settings (CG173)",
+   "year": 2020,
+   "url": "https://www.nice.org.uk/guidance/cg173"
+  },
+  {
+   "org": "US label, DailyMed",
+   "title": "Cymbalta (duloxetine) prescribing information",
+   "year": 2016,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00acd9e9-b26a-4626-949e-112ecd2f27e6"
+  },
+  {
+   "org": "US label, DailyMed",
+   "title": "Lyrica (pregabalin) prescribing information",
+   "year": 2026,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
