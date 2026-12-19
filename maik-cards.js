@@ -46,6 +46,9 @@
   }
   /** The stored name a subject means, or null. The whole subject must be a disease name: a word left over means a narrower question.
    *  names = {name: card id}, protos = {name: protocol id}. */
+  /* "Hepatitis B treatment" got the hepatitis C drugs: one letter apart is another disease when that letter is the type (2026-12-19). */
+  function kindOf(s) { return s.split(" ").filter(function (w) { return w.length < 3 || /\d/.test(w) || w === "iii"; }).join(" "); }
+  function otherKind(a, b) { return kindOf(a) !== kindOf(b) || (/hypo/.test(a) && /hyper/.test(b)) || (/hyper/.test(a) && /hypo/.test(b)); }
   function match(subject, names, protos) {
     protos = protos || {};
     function has(k) { return !!(names[k] || protos[k]); }
@@ -63,7 +66,7 @@
     var max = subject.length >= 12 ? 2 : 1, best = 99, key = null, tie = false;
     [names, protos].forEach(function (set) {
       for (var k in set) {
-        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max) continue;
+        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max || otherKind(k, subject)) continue;
         var d = lev(k, subject, max);
         if (d < best) { best = d; key = k; tie = false; }
         else if (d === best && k !== key && !(names[k] && names[k] === names[key]) && !(protos[k] && protos[k] === protos[key])) tie = true;
@@ -189,7 +192,7 @@
   function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
     var w = norm(q).split(" "), n, i, k;
-    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if ((_protos && _protos[k]) || (_names && _names[k])) return k; }
+    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && ((_protos && _protos[k]) || (_names && _names[k]))) return k; }   // "non ST elevation MI" is not a STEMI
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
@@ -200,6 +203,11 @@
     var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
     for (k in _protos || {}) if (p && _protos[k] === p) { out.push(k); if (!n && _names && _names[k]) n = _names[k]; }
     for (k in _names || {}) if (n && _names[k] === n && out.indexOf(k) < 0) out.push(k);
+    return out;
+  }
+  /** Knowledge-page ids of a disease, its own name first ("cap" -> ["pneumonia"]). */
+  function kbIds(name) {
+    var out = []; aliases(name).forEach(function (k) { var id = _names && _names[k]; if (id && out.indexOf(id) < 0) out.push(id); });
     return out;
   }
   /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
@@ -262,7 +270,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, kbIds: kbIds, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

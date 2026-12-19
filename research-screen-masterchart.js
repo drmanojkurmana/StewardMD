@@ -976,7 +976,9 @@
     mc.columns = table.columns.slice();
     mc.rawColumns = table.columns.slice();
     mc.rawRows = cloneJsonSafe(table.rows) || table.rows.slice();
-    var cleanup = cleanMessyMasterRows(mc.columns, table.rows, table.parseMeta || {});
+    mc.parseMeta = table.parseMeta || {};
+    mc.dupPolicy = "keep_first";
+    var cleanup = cleanMessyMasterRows(mc.columns, table.rows, mc.parseMeta);
     mc.rows = cleanup.cleanedRows;
     mc.cleanupSummary = cleanup;
     mc.auditLog = [{ ts: Date.now(), action: "upload", detail: "Uploaded " + fileName + " (" + table.rows.length + " raw rows -> " + mc.rows.length + " clean rows, " + table.columns.length + " columns). Original raw snapshot preserved." }];
@@ -3563,10 +3565,15 @@
       } catch (e) { todayDays = null; }
     }
 
+    var dupPolicy = (parseMeta && parseMeta.dupPolicy === "keep_latest") ? "keep_latest" : "keep_first";
     var seenIds = {};
     var seenRowKeys = {};
     var cleanedRows = [];
     var rejected = [];
+    var exactDuplicates = [];
+    var conflictingDuplicates = [];
+    var blankIdRows = [];
+    var variantDuplicates = [];
     var normalizedUnits = 0;
     var convertedDoseUnits = 0;
     var convertedAgeUnits = 0;
@@ -3599,7 +3606,10 @@
           cleanedUnicodeCells++;
         }
       }
-      var pid = idIdx >= 0 ? String(row[idIdx] || "").trim() : ("Row " + (r + 1));
+      var rawPidOrig = idIdx >= 0 ? String(row[idIdx] == null ? "" : row[idIdx]) : "";
+      var pid = idIdx >= 0 ? rawPidOrig.trim() : ("Row " + (r + 1));
+      var isBlankId = (idIdx >= 0 && pid === "");
+      var pidDisplay = isBlankId ? ("Row " + (r + 1) + " (blank ID)") : pid;
       var firstCell = String(row[0] == null ? "" : row[0]).trim();
       var idCell = idIdx >= 0 ? pid : firstCell;
       if (summaryLabelRe.test(idCell) || summaryLabelRe.test(firstCell)) {
@@ -3607,12 +3617,6 @@
         continue;
       }
       var pidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
-      if (idIdx >= 0 && pidKey) {
-        if (seenIds[pidKey]) {
-          rejected.push({ row: r + 1, id: pid, reason: "Duplicate patient ID (" + pid + ")" });
-          continue;
-        }
-      }
       var rowKeyParts = [];
       var nonEmptyCount = 0;
       for (var rk = 0; rk < row.length; rk++) {
@@ -3621,8 +3625,63 @@
         rowKeyParts.push(cellNorm);
       }
       var rowKey = nonEmptyCount ? rowKeyParts.join("\u001f") : "";
-      if (rowKey && seenRowKeys[rowKey]) {
-        rejected.push({ row: r + 1, id: pid, reason: "Exact duplicate row (matches an earlier patient row)" });
+      var rawRowCopy = row.slice();
+      var pendingDupReplace = null;
+      if (idIdx >= 0 && pidKey && seenIds[pidKey]) {
+        var prevRec = seenIds[pidKey];
+        var prevRaw = prevRec.rawRow || prevRec.row;
+        var prevPidOrig = prevRec.rawPidOrig != null ? prevRec.rawPidOrig : String(prevRaw[idIdx] == null ? "" : prevRaw[idIdx]);
+        var idVariantParts = [];
+        if (prevPidOrig !== rawPidOrig) {
+          var prevTrim = prevPidOrig.trim();
+          var curTrim = rawPidOrig.trim();
+          if (rawPidOrig !== curTrim || prevPidOrig !== prevTrim) idVariantParts.push("extra spaces");
+          if (prevTrim !== curTrim && prevTrim.toLowerCase() === curTrim.toLowerCase()) idVariantParts.push("different letter case");
+          if (prevTrim.toLowerCase() !== curTrim.toLowerCase() && prevTrim.toLowerCase().replace(/\s+/g, "") === curTrim.toLowerCase().replace(/\s+/g, "")) idVariantParts.push("inner spacing");
+          if (!idVariantParts.length) idVariantParts.push("spelling/space variant");
+        }
+        var idVariantNote = idVariantParts.length
+          ? ("ID formatting mismatch: '" + prevPidOrig + "' vs '" + rawPidOrig + "' (" + idVariantParts.join(", ") + ")")
+          : "";
+        var diffs = [];
+        for (var dcI = 0; dcI < columns.length; dcI++) {
+          if (dcI === idIdx) continue;
+          var pvRaw = String(prevRaw[dcI] == null ? "" : prevRaw[dcI]).trim();
+          var cvRaw = String(rawRowCopy[dcI] == null ? "" : rawRowCopy[dcI]).trim();
+          if (pvRaw.toLowerCase().replace(/\s+/g, " ") !== cvRaw.toLowerCase().replace(/\s+/g, " ")) {
+            diffs.push({ col: columns[dcI], firstVal: pvRaw || "(blank)", dupVal: cvRaw || "(blank)" });
+          }
+        }
+        if (idVariantNote) {
+          variantDuplicates.push({ id: pid, firstRow: prevRec.rawRowNum, row: r + 1, firstRawId: prevPidOrig, dupRawId: rawPidOrig, note: idVariantNote });
+        }
+        if (diffs.length === 0) {
+          var exReason = "Exact duplicate row (matches row " + prevRec.rawRowNum + " identically" + (idVariantNote ? "; " + idVariantNote : "") + ")";
+          exactDuplicates.push({ id: pid, firstRow: prevRec.rawRowNum, row: r + 1, idVariantNote: idVariantNote, reason: exReason });
+          rejected.push({ row: r + 1, id: pidDisplay, kind: "exact_duplicate", reason: "Duplicate patient ID (" + pidDisplay + "): exact duplicate of row " + prevRec.rawRowNum + (idVariantNote ? " [" + idVariantNote + "]" : "") + " (skipped so patient is not double-counted)" });
+          continue;
+        }
+        var diffParts = [];
+        for (var dfI = 0; dfI < diffs.length; dfI++) {
+          diffParts.push(diffs[dfI].col + ": " + diffs[dfI].firstVal + " vs " + diffs[dfI].dupVal);
+        }
+        var diffText = diffParts.join("; ");
+        if (dupPolicy === "keep_latest") {
+          pendingDupReplace = {
+            prevRec: prevRec,
+            replacedRowNum: prevRec.rawRowNum,
+            diffs: diffs,
+            diffText: diffText,
+            idVariantNote: idVariantNote
+          };
+        } else {
+          conflictingDuplicates.push({ id: pid, firstRow: prevRec.rawRowNum, row: r + 1, firstRawId: prevPidOrig, dupRawId: rawPidOrig, idVariantNote: idVariantNote, diffs: diffs, diffText: diffText, keptRow: prevRec.rawRowNum, droppedRow: r + 1, keptReason: "Kept first row " + prevRec.rawRowNum + " per 'Keep first' policy" });
+          rejected.push({ row: r + 1, id: pidDisplay, kind: "conflicting_duplicate", reason: "Duplicate patient ID (" + pidDisplay + "): " + (idVariantNote ? idVariantNote + "; " : "") + "conflicting values (" + diffText + "). Kept first row " + prevRec.rawRowNum + " per 'Keep first' policy" });
+          continue;
+        }
+      } else if (rowKey && seenRowKeys[rowKey]) {
+        exactDuplicates.push({ id: pidDisplay, firstRow: seenRowKeys[rowKey], row: r + 1, idVariantNote: "", reason: "Exact duplicate row (matches row " + seenRowKeys[rowKey] + " identically)" });
+        rejected.push({ row: r + 1, id: pidDisplay, kind: "exact_duplicate", reason: "Exact duplicate row (matches row " + seenRowKeys[rowKey] + " identically, skipped so patient is not double-counted)" });
         continue;
       }
       var parsedAgeNum = null;
@@ -4019,8 +4078,20 @@
           }
         }
       }
-      if (idIdx >= 0 && pidKey) seenIds[pidKey] = true;
-      if (rowKey) seenRowKeys[rowKey] = true;
+      if (pendingDupReplace) {
+        var pr = pendingDupReplace.prevRec;
+        cleanedRows[pr.cleanIdx] = row;
+        seenIds[pidKey] = { cleanIdx: pr.cleanIdx, rawRowNum: r + 1, row: row, rawRow: rawRowCopy, rawPidOrig: rawPidOrig, rowKey: rowKey };
+        conflictingDuplicates.push({ id: pid, firstRow: pendingDupReplace.replacedRowNum, row: r + 1, firstRawId: pr.rawPidOrig, dupRawId: rawPidOrig, idVariantNote: pendingDupReplace.idVariantNote || "", diffs: pendingDupReplace.diffs, diffText: pendingDupReplace.diffText, keptRow: r + 1, droppedRow: pendingDupReplace.replacedRowNum, keptReason: "Kept latest row " + (r + 1) + " per 'Keep latest' policy" });
+        rejected.push({ row: pendingDupReplace.replacedRowNum, id: pidDisplay, kind: "conflicting_duplicate", reason: "Duplicate patient ID (" + pidDisplay + "): " + (pendingDupReplace.idVariantNote ? pendingDupReplace.idVariantNote + "; " : "") + "conflicting values (" + pendingDupReplace.diffText + "). Kept latest row " + (r + 1) + " per 'Keep latest' policy" });
+        if (rowKey) seenRowKeys[rowKey] = r + 1;
+        continue;
+      }
+      if (isBlankId) {
+        blankIdRows.push({ row: r + 1, label: "Row " + (r + 1), note: "Kept individually (blank study ID - NOT merged into one patient and NOT dropped)" });
+      }
+      if (idIdx >= 0 && pidKey) seenIds[pidKey] = { cleanIdx: cleanedRows.length, rawRowNum: r + 1, row: row, rawRow: rawRowCopy, rawPidOrig: rawPidOrig, rowKey: rowKey };
+      if (rowKey) seenRowKeys[rowKey] = r + 1;
       cleanedRows.push(row);
     }
     if (doseHasMass && doseHasVol) {
@@ -4060,11 +4131,22 @@
       if (hba1cIdx >= 0) { var a1cv = Number(finalRows[k][hba1cIdx]); if (isFinite(a1cv) && a1cv >= 3 && a1cv <= 25) { a1cSum += a1cv; a1cN++; } }
       if (hbIdx >= 0) { var hbv = Number(finalRows[k][hbIdx]); if (isFinite(hbv) && hbv > 0 && hbv <= 25) { hbSum += hbv; hbN++; } }
     }
+    var keptExplParts = [];
+    if (exactDuplicates.length) keptExplParts.push(exactDuplicates.length + " exact duplicate(s) skipped");
+    if (conflictingDuplicates.length) keptExplParts.push(conflictingDuplicates.length + " conflicting ID(s) resolved via '" + (dupPolicy === "keep_latest" ? "Keep latest" : "Keep first") + "'");
+    if (blankIdRows.length) keptExplParts.push(blankIdRows.length + " blank-ID row(s) kept individually (not merged)");
+    var keptRowExplanation = keptExplParts.length ? keptExplParts.join(", ") : "";
     return {
       cleanedRows: finalRows,
       rawCount: rawRows.length,
       cleanCount: finalRows.length,
       rejected: rejected,
+      exactDuplicates: exactDuplicates,
+      conflictingDuplicates: conflictingDuplicates,
+      variantDuplicates: variantDuplicates,
+      blankIdRows: blankIdRows,
+      duplicatePolicy: dupPolicy,
+      keptRowExplanation: keptRowExplanation,
       normalizedUnits: normalizedUnits,
       cleanedUnicodeCells: cleanedUnicodeCells,
       convertedDoseUnits: convertedDoseUnits,
@@ -4112,10 +4194,44 @@
     } else {
       h += '<div class="rmd-banner rmd-banner-info" role="status">No patient identifier columns were found.</div>';
     }
-    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
+    if (cs && cs.conflictingDuplicates && cs.conflictingDuplicates.length) {
+      var curPol = cs.duplicatePolicy === "keep_latest" ? "keep_latest" : "keep_first";
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-dup-conflicts="1">';
+      h += '  <strong>Conflicting duplicate study ID(s) (' + cs.conflictingDuplicates.length + ') - choose which row to keep:</strong>';
+      h += '  <ul style="margin:6px 0 8px;padding-left:18px;font-size:13px;">';
+      for (var cdi = 0; cdi < cs.conflictingDuplicates.length; cdi++) {
+        var cd = cs.conflictingDuplicates[cdi];
+        h += '<li><strong>' + esc(cd.id) + '</strong> (row ' + cd.firstRow + ' vs row ' + cd.row + '): ' + (cd.idVariantNote ? esc(cd.idVariantNote) + '; ' : '') + 'differs in <strong>' + esc(cd.diffText) + '</strong>. ' + esc(cd.keptReason) + '.</li>';
+      }
+      h += '  </ul>';
+      h += '  <div style="display:flex;flex-wrap:wrap;gap:8px;">';
+      h += '    <button type="button" class="rmd-btn ' + (curPol === "keep_first" ? "rmd-btn-primary" : "rmd-btn-subtle") + ' rmd-btn-sm" data-rmd-mc="dup-keep-first" aria-pressed="' + (curPol === "keep_first" ? "true" : "false") + '">Keep first row</button>';
+      h += '    <button type="button" class="rmd-btn ' + (curPol === "keep_latest" ? "rmd-btn-primary" : "rmd-btn-subtle") + ' rmd-btn-sm" data-rmd-mc="dup-keep-latest" aria-pressed="' + (curPol === "keep_latest" ? "true" : "false") + '">Keep latest row</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-mc="back-upload">Edit in Excel &amp; re-upload</button>';
+      h += '  </div>';
+      h += '</div>';
+    }
+    if (cs && cs.blankIdRows && cs.blankIdRows.length) {
+      var bNums = [];
+      for (var bi = 0; bi < cs.blankIdRows.length; bi++) bNums.push("row " + cs.blankIdRows[bi].row);
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-blank-ids="1">';
+      h += '  <strong>Blank study ID row(s) (' + cs.blankIdRows.length + '): ' + esc(bNums.join(", ")) + '</strong>';
+      h += '  <span>Each blank-ID row is kept individually as its own patient (NOT merged into one patient and NOT dropped). Add unique study IDs in Excel and re-upload so duplicate checks can cover these rows.</span>';
+      h += '</div>';
+    }
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
       h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
       h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
       h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
+      if (cs.exactDuplicates && cs.exactDuplicates.length) {
+        h += '  <div class="rmd-banner rmd-banner-info" role="status" data-rmd-mc-dup-exact="1" style="margin:0 0 6px;"><strong>Exact duplicate row(s) skipped (' + cs.exactDuplicates.length + '):</strong> ';
+        var exParts = [];
+        for (var exi = 0; exi < cs.exactDuplicates.length; exi++) {
+          var exd = cs.exactDuplicates[exi];
+          exParts.push(exd.id + " (row " + exd.row + " matches row " + exd.firstRow + ")");
+        }
+        h += esc(exParts.join(", ")) + '. Skipped so no patient is double-counted.</div>';
+      }
       if (cs.rejected.length) {
         h += '  <ul style="margin:0 0 6px;padding-left:18px;font-size:13px;">';
         for (var ri = 0; ri < cs.rejected.length; ri++) {
@@ -4161,7 +4277,8 @@
       if (cs.meanHba1cPct != null) statParts.push("Mean HbA1c: " + cs.meanHba1cPct + "%");
       if (cs.meanHbGdL != null) statParts.push("Mean Hb: " + cs.meanHbGdL + " g/dL");
       if (statParts.length) {
-        h += '  <div class="rmd-banner rmd-banner-info" role="status">Recomputed from ' + mc.rows.length + ' clean rows: ' + esc(statParts.join(" | ")) + '</div>';
+        var polSuffix = cs.keptRowExplanation ? (" (" + cs.keptRowExplanation + ")") : "";
+        h += '  <div class="rmd-banner rmd-banner-info" role="status">Recomputed from ' + mc.rows.length + ' clean rows' + esc(polSuffix) + ': ' + esc(statParts.join(" | ")) + '</div>';
       }
       h += '</div>';
     }
@@ -5783,6 +5900,18 @@
       lookupSourceDoi();
     } else if (act === "toggle-source-edit") {
       mc.editingSource = !mc.editingSource;
+      draw();
+    } else if (act === "dup-keep-first" || act === "dup-keep-latest") {
+      var newPol = act === "dup-keep-latest" ? "keep_latest" : "keep_first";
+      mc.dupPolicy = newPol;
+      var pm = {};
+      if (mc.parseMeta) { for (var pk in mc.parseMeta) { if (Object.prototype.hasOwnProperty.call(mc.parseMeta, pk)) pm[pk] = mc.parseMeta[pk]; } }
+      pm.dupPolicy = newPol;
+      var reclean = cleanMessyMasterRows(mc.rawColumns, mc.rawRows, pm);
+      mc.rows = reclean.cleanedRows;
+      mc.cleanupSummary = reclean;
+      mc.auditLog = (mc.auditLog || []).concat([{ ts: Date.now(), action: "dup_policy", detail: "Applied duplicate policy '" + newPol + "' (" + mc.rows.length + " clean rows kept)." }]);
+      inferAll();
       draw();
     } else if (act === "continue-identifiers") {
       mc.stage = "columns";

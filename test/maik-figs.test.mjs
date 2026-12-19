@@ -206,3 +206,44 @@ test("a figure is about the disease asked and answers the question, or nothing i
     assert.ok((await titles("what is the dose", "nasopharyngeal carcinoma")).every((t) => /nasopharyngeal/i.test(t)), "a follow-up keeps the topic");
   } finally { globalThis.fetch = was.fetch; if (was.cards) globalThis.SMD_MAIK_CARDS = was.cards; else delete globalThis.SMD_MAIK_CARDS; }
 });
+
+test("a new question needs no topic, a follow-up must match it, and one shared word is no match (owner 2026-12-19)", async () => {
+  const F = fresh(), data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
+  const titles = async (q, o) => (await F.search(q, { force: true, rag: RAG, data, ...o })).map((x) => x.t);
+  assert.match((await titles("Seldinger technique central venous cannulation"))[0], /Seldinger/);
+  assert.ok((await titles("brachial plexus anatomy")).every((t) => /brachial plexus/i.test(t)));
+  assert.match((await titles("glaucoma: treatment", { topic: "glaucoma" }))[0], /glaucoma/i);
+  assert.deepEqual(await titles("hip joint: pathogenesis", { topic: "hip joint" }), []);
+  for (const q of ["explain the anatomy of the hip joint", "hello", "amoxicillin dose"]) assert.deepEqual(await titles(q), [], q);
+  assert.ok((await titles("myocardial infarction ECG")).every((t) => /ecg|electrocardio/i.test(t)));
+  const first = await F.search("brachial plexus anatomy", { force: true, rag: RAG, data });
+  assert.ok((await F.search("brachial plexus anatomy", { force: true, rag: RAG, data, shown: first.map((x) => x.s) })).every((x) => !first.some((y) => y.s === x.s)), "not shown twice in a chat");
+});
+
+test("the checked placements of the disease's own page reach the answer (owner 2026-12-19)", async () => {
+  const req = createRequire(import.meta.url), F = fresh(), read = (p) => JSON.parse(readFileSync(new URL(".." + p.split("?")[0], import.meta.url), "utf8"));
+  const was = {}; for (const k of ["fetch", "SMD_MAIK_CARDS", "SMD_IMGLIB", "location", "document", "localStorage"]) was[k] = Object.getOwnPropertyDescriptor(globalThis, k);
+  const set = (k, value) => Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
+  try {
+    set("fetch", async (p) => ({ ok: true, json: async () => read(p) })); set("location", { search: "" }); set("localStorage", ls({}));
+    const C = req("../maik-cards.js"); await C.answer("dka", [], null); set("SMD_MAIK_CARDS", C);
+    assert.ok(C.kbIds("appendicitis").includes("acute_appendicitis"));
+    const data = read("/kb/ai/maik-figs-data.json");
+    new Function("window", readFileSync(new URL("../image-library.js", import.meta.url), "utf8"))(globalThis);   // the real library over the real placement files
+    assert.equal(typeof globalThis.SMD_IMGLIB.placed, "function");
+    const ask = (q, topic) => F.search(q, { force: true, rag: RAG, data, topic });
+    for (const [q, t, k] of [["psoriasis", /psoriasis/i], ["tetralogy of Fallot", /fallot/i], ["appendicitis CT", /append/i, /^CT$/], ["multiple sclerosis MRI", /sclerosis/i, /^MRI$/], ["vitiligo", /vitiligo/i]]) {
+      const r = await ask(q);
+      assert.ok(r.length > 0 && r.length <= 2, q);
+      assert.ok(r.every((x) => t.test(x.t) && (!k || k.test(x.k))), q + ": " + r.map((x) => x.t + "/" + x.k));
+    }
+    const scan = (c) => F._rank("pneumonia x ray", ["CAP"], [{ s: "a.webp", t: "Chest film", k: "X-ray", c }]).length;
+    assert.equal(scan("Right lower lobe pneumonia."), 1);
+    for (const c of ["No evidence of pneumonia.", "Lung collapse mimics pneumonia."]) assert.equal(scan(c), 0, c);
+    assert.ok((await ask("35 year old man with a wrist injury")).every((x) => /wrist/i.test(x.t)), "a new question carries nothing from the last disease, and an age is no match");
+    for (const [q, t] of [["hepatitis B treatment", /hepatitis b/i], ["hepatitis C treatment", /hepatitis c/i], ["type 1 diabetes", /type 1/i], ["type 2 diabetes treatment", /type 2/i], ["non small cell lung cancer", /non.small/i], ["type 2 respiratory failure", /respiratory/i]])
+      assert.ok((await ask(q)).every((x) => t.test(x.t)), q);
+    assert.match((await ask("management of absent distal pulse and limb vascular injury after fracture"))[0].t, /limb vascular/i);   // the disease list holds a bare "distal"
+    for (const q of ["psoriasis: when to refer", "monitoring in pneumonia", "leptospirosis clinical features and treatment", "normal sodium level"]) assert.deepEqual(await ask(q), [], q);
+  } finally { for (const k in was) was[k] ? Object.defineProperty(globalThis, k, was[k]) : delete globalThis[k]; }
+});

@@ -2273,9 +2273,10 @@
       "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
       "#researchMD .rmd-tab-lbl { display: inline; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { padding: 0 11px; min-width: 44px; min-height: 44px; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab:not(.rmd-tab-active) .rmd-tab-lbl { display: none; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 6px 13px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 4px; scroll-snap-type: x proximity; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { gap: 4px; padding: 5px 9px; font-size: 12.5px; min-width: 44px; min-height: 44px; scroll-snap-align: start; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 5px 11px; }",
       "}",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -3043,7 +3044,7 @@
         var stateCls = active ? " rmd-tab-active" : (curIdx >= 0 && t < curIdx ? " rmd-tab-done" : " rmd-tab-later");
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
-        var shownLabel = active ? fullLabel : pillLabel;
+        var shownLabel = pillLabel;
         var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
         var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
         h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
@@ -3493,8 +3494,14 @@
     conflicts: "Conflicts",
     "thesis-auto": "One-tap",
     "thesis-type": "Type",
+    "thesis-journal": "Journal",
+    "thesis-draft": "Draft",
+    "thesis-tables": "Tables",
     "thesis-refs": "Refs",
     masterchart: "Chart",
+    manuscript: "Paper",
+    checklist: "Check",
+    rob: "Bias",
     iec: "Ethics",
     pubconsent: "Consent",
     consort: "CONSORT",

@@ -1,6 +1,7 @@
 /* kb/ai/maik-figs.js — window.SMD_MAIK_FIGS
  *
- * On-device-first HybridRAG over the bundled redrawn textbook figures (~1,557 rows).
+ * On-device-first HybridRAG over the bundled redrawn textbook figures, plus the library pictures
+ * checked against the asked disease's own knowledge page (image-library.js placed()).
  * Reuses kb/ai/maik-lite-rag.js (tokenizer + BM25 Book index) and pairs it with
  * EmbeddingGemma 2 int8 vectors (kb/ai/maik-figs-vec.{json,i8}) via window.SMD_EMBED_LOCAL
  * when the On-phone search pack is ready, else falls back cleanly to BM25 only.
@@ -298,23 +299,40 @@
    * the disease (any of its names), a children's figure needs a child in the question, and a question with no known disease needs one of its
    * own specific words in the title. Nothing fits = no strip. */
   var COMMON = /^(?:what|when|which|does|with|from|that|this|have|about|explain|detail|details|show|give|should|acute|chronic|severe|mild|moderate|adult|adults|child|children|childhood|paediatric|pediatric|patient|patients|disease|diseases|disorder|disorders|syndrome|infection|infections|treat|treatment|management|manage|diagnosis|diagnostic|clinical|features|feature|signs|symptoms|causes|etiology|aetiology|criteria|approach|algorithm|classification|initial|first|line|drug|drugs|dose|doses|therapy|risk|factors|changes|levels|level|findings|pathway|pathways|types|type|stages|staging|grading|complications|monitoring|evaluation|assessment|steps|between|difference|normal|used|using|unspecified)$/;
+  // Bare words the disease list stores as names ("distal" = a wrist condition): alone they name no disease.
+  var LOOSE = /^(?:distal|congenital|diffuse|temporal|cardiogenic|mediastinum|thyroid|endoscopy|malignancy|falls|flutter|type \d)$/;
   var CHILD = /\b(?:child(?:ren|hood)?|p(?:a)?ediatric|infants?|neonat\w*|newborns?|toddlers?|adolescents?)\b/i;
-  function plain(s) { return String(s || "").toLowerCase().replace(/['\u2019]s?\b/g, "").replace(/aem/g, "em").replace(/oed/g, "ed").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function plain(s) { return String(s || "").toLowerCase().replace(/['\u2019]s?\b/g, "").replace(/aem/g, "em").replace(/oed/g, "ed").replace(/pr(?:a)?evia\b/g, "previa").replace(/[^a-z0-9]+/g, " ").replace(/\bpre eclamp/g, "preeclamp").trim(); }
   function words(s) { return plain(s).split(" ").filter(function (w) { return w.length > 1 && !/^(?:of|in|the|and|or|to|for|with|by|an|is|as|on|at)$/.test(w); }); }
+  /* The letter or number that makes it another disease: hepatitis B is not C, type 1 diabetes is not type 2. */
+  function kinds(s) {
+    var out = [], re = /\b(hepatitis|influenza|vitamin|type|group|factor|hemophilia) (a|b|c|d|e|g|k|iii|ii|iv|i|\d{1,2})\b/g, m;
+    s = plain(s).replace(/\bt([12])dm?\b/g, "type $1").replace(/\bh([abce])v\b/g, "hepatitis $1");
+    while ((m = re.exec(s))) out.push(m[1] + " " + ({ i: 1, ii: 2, iii: 3, iv: 4 }[m[2]] || m[2]));
+    return out;
+  }
   /** A test (item, bm, sim) -> is this figure about what was asked? .disease = the question, or the chat's topic, names a known disease. */
   function aboutTest(query, topic, bmMin) {
     var C = g().SMD_MAIK_CARDS, d = "", all = [];
-    try { d = (C && C.disease && (C.disease(query) || C.disease(topic))) || ""; if (d) all = C.aliases(d); } catch (e) { d = ""; }
+    try { d = (C && C.disease && (C.disease(query) || C.disease(topic))) || ""; if (LOOSE.test(d)) d = ""; if (d) all = C.aliases(d); } catch (e) { d = ""; }
     function key(n) { var w = words(n), s = w.filter(function (x) { return !COMMON.test(x); }); return s.length ? s : w; }
     function shares(a, b) { return a.some(function (x) { return x.length > 3 && b.indexOf(x) !== -1; }); }
     // The disease itself, its full name when typed as letters ("dka"), and other names sharing a word with those; never a group name ("tropical medicine").
     var base = d ? [d].concat(all.filter(function (n) { return n.split(" ").length > 1 && plain(n).split(" ").map(function (w) { return w.charAt(0); }).join("") === d; })) : [];
     var core = []; base.forEach(function (n) { core = core.concat(key(n)); });
     var names = base.concat(all.filter(function (n) { return shares(key(n), core); })).map(key);
+    if (!names.length && topic && words(topic).length) names = [key(topic)];   // a chat about something the cards do not name: the title still names it
     var child = CHILD.test(query + " " + (topic || "") + " " + d);
-    var specific = words(query).filter(function (w) { return w.length > 3 && !COMMON.test(w); });
+    var specific = words(query).filter(function (w) { return w.length > 2 && !COMMON.test(w) && !/^(?:how|you|are|can|its|did|has|had|who|any|use|via|per|new|fever|normal|levels?|years?|old|man|men|woman|women|male|female|boy|girl|days?|weeks?|months?|history|case|after)$/.test(w); });
+    var kind = kinds(query + " . " + (topic || "") + " . " + d);
+    var non = /\bnon ([a-z]+)/.exec(plain(query + " " + (topic || "")));
+    var asks = asked(query), scans = asks.filter(function (a) { return a[3]; });
     function test(it, bm, sim) {
       var title = String(it.t || it.title || ""), t = " " + plain(title) + " ";
+      if (/boceprevir|telaprevir/i.test(title) && !/boceprevir|telaprevir/i.test(query)) return false;   // withdrawn drugs: never beside today's treatment
+      if (non) { if (t.indexOf(" non " + non[1] + " ") === -1) return false; }   // non-small-cell is not small-cell
+      else t = t.replace(/ non \w+/g, "");
+      if (kind.length) { var tk = kinds(title); if (!kind.some(function (x) { return tk.indexOf(x) !== -1; })) return false; }
       if (!child && CHILD.test(title)) return false;
       var pace = /\b(acute|chronic)\b/i.exec(d || "");   // acute myeloid leukaemia is not the chronic one
       if (pace && new RegExp("\\b" + (/acute/i.test(pace[1]) ? "chronic" : "acute") + "\\b", "i").test(title) && !new RegExp("\\b" + pace[1] + "\\b", "i").test(title)) return false;
@@ -323,13 +341,68 @@
       if (site && plain(query + " " + (topic || "") + " " + d).indexOf(site[1].toLowerCase()) === -1) return false;
       function has(w) { return t.indexOf(" " + (w.length > 6 ? w.slice(0, -2) : w + (w.length < 5 ? " " : ""))) !== -1; }
       if (names.length) return names.some(function (n) { return n.every(has); });
-      if (topic) return false;   // a chat about something the cards do not name: loose words ("negative", "pathogenesis") are no match
+      if (scans.length && !scans.some(function (a) { return a[1].test(title + " " + (it.tg || it.tags || []).join(" ")); })) return false;   // "infarction ECG" wants an ECG
+      if (specific.length === 1 && /\bnormal\b|\blevels?\b/i.test(query)) return false;   // "normal sodium level" wants a number
+      if (specific.length === 1 && asks.length && !asks.some(function (a) { return a[1].test(title); })) return false;   // "amoxicillin dose" is not its rash
       if (specific.length && specific.every(has)) return true;
+      // One or two shared words put a bile-duct chart under "absent distal pulse" and a shoulder under "hip joint": a third of the question's
+      // own words must match, two at least when it has two, and one of them (two in a long question) in the title or tags.
       t += plain((it.tg || it.tags || []).join(" ")) + " ";
-      return (bm >= bmMin && specific.some(has)) || sim >= 0.85;
+      var top = specific.filter(has).length >= (specific.length > 5 ? 2 : 1); t += plain(it.c || "") + " ";
+      return (bm >= bmMin && top && specific.filter(has).length >= Math.max(Math.min(2, specific.length), Math.ceil(specific.length / 3))) || sim >= 0.85;
     }
-    test.disease = !!names.length; test.followUp = !!(topic && C && C.disease && !C.disease(query));
+    test.known = d; test.disease = !!names.length; test.followUp = !!(topic && C && C.disease && !C.disease(query));
     return test;
+  }
+
+  /* What kind of picture the question asks for: [asked, the title says it, the picture is of that kind, a scan or test]. */
+  var ASKS = [
+    [/\b(?:ecg|ekg|electrocardio\w*)\b/i, /\b(?:ecg|electrocardio\w*)/i, /^ecg$/i, true],
+    [/\b(?:x.?rays?|cxr|radiograph\w*|radiolog\w*|imaging)\b/i, /x.?ray|radiograph|imaging/i, /^(?:x-ray|ct|mri|ultrasound)$/i, true],
+    [/\bct\b/i, /\bct\b|tomograph/i, /^ct$/i, true],
+    [/\bmri?\b/i, /\bmri?\b|magnetic resonance/i, /^mri$/i, true],
+    [/\b(?:ultrasound|usg|sonograph\w*|echo(?:cardio\w*)?)\b/i, /ultraso|sonogra|echocardio/i, /^ultrasound$/i, true],
+    [/\b(?:smear|blood film|histolog\w*|histopatholog\w*|biopsy|microscop\w*|cytolog\w*)\b/i, /smear|blood film|histo|biops|microscop|cytolog/i, /^(?:histo|cyto|immuno)/i, true],
+    [/\b(?:fundus|oct)\b/i, /fundus|\boct\b/i, /^(?:fundus|oct)$/i, true],
+    [/patho(?:genesis|physiology|logy)|mechanism|\bcauses?\b|a?etiolog|\bwhy\b/i, /patho|mechanism|cascade|cause|etiolog/i, /^(?:histo|gross|animation)/i],
+    [/\b(?:treat\w*|manag\w*|therap\w*|drugs?|dos(?:e|es|age|ing)|rx|first.?line|protocol)\b/i, /treat|manag|therap|drug|stepwise|regimen/i, null],
+    [/\b(?:classif\w*|severity|stag(?:e|ing)|grad(?:e|ing)|types?)\b/i, /classif|severity|stag(?:e|ing)|grading|types/i, null],
+    [/\b(?:diagnos\w*|investigat\w*|work ?up|criteria)\b/i, /diagnos|criteria|approach|findings|imaging/i, /^(?:ecg|x-ray|ct|mri|ultrasound|histo|cyto)/i],
+    [/\b(?:features?|signs?|symptoms?|rash|lesions?|present\w*|manifest\w*|looks? like|examination|deformit\w*|complications?)\b/i, /manifest|feature|findings|sign|rash|lesion|complication|deformit/i, /^(?:clinical photo|slit lamp|fundus)$/i],
+    [/\b(?:anatomy|landmarks?)\b/i, /anatom|landmark/i, /^anatomy$/i]
+  ];
+  function asked(q) { return ASKS.filter(function (a) { return a[0].test(q); }); }
+  /* The pictures a vision check already tied to the disease's own knowledge page, and the searched figures, ranked by what was asked. */
+  var NOT_IT = /\b(?:no|not|without|absen\w*|exclud\w*|rul\w* out|mimic\w*|differential|versus|vs|rather than|unlike|negative)\b/i;   // "no evidence of pneumonia"
+  function rank(q, about, ids, list) {
+    var asks = asked(q), scans = asks.filter(function (a) { return a[3]; }), own = words(about.known);
+    if (scans.length) asks = scans;   // "pneumonia x ray findings" wants the x-ray
+    var qw = words(q), extra = words(ASKS.reduce(function (s, a) { return s.replace(a[0], " "); }, q)).filter(function (w) { return w.length > 2 && own.indexOf(w) === -1 && !COMMON.test(w); });
+    var out = list.map(function (e, i) {
+      var t = String(e.t || ""), tw = words(t), k = String(e.k || ""), cw = words(t + " " + (e.c || "")), searched = e._bm != null;
+      var named = searched || ids.indexOf(e.ka) !== -1 || about(e, 0, 0);
+      var hit = asks.filter(function (a) { return a[1].test(t) || (a[2] && a[2].test(k)); }).length;
+      if (asks.length && !hit && (scans.length || !searched)) return null;
+      if (!named && !(hit && scans.length && !NOT_IT.test(e.c || "") && about({ t: e.c }, 0, 0))) return null;   // a checked scan whose caption names the disease
+      if (/\bwithout\b|^no /i.test(t) || (/prevalence|incidence|survival|outcomes?\b/i.test(t) && !/prevalence|incidence|survival|outcome|prognos|epidemiol/i.test(q))) return null;
+      var same = tw.filter(function (w, j) { return tw.indexOf(w) === j && (own.indexOf(w) !== -1 || qw.indexOf(w) !== -1); }).length;
+      var x = extra.filter(function (w) { return cw.indexOf(w) !== -1; }).length;
+      return { e: e, i: i, x: x, s: hit * 2 + x + same / (tw.length || 1) + same * 0.4 + (searched && asks.length ? 1 : 0) - (named ? 0 : 2) - (!asks.length && k === "Table" ? 0.5 : 0) };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    // "malaria life cycle": beside a picture of the life cycle, one that only says malaria adds nothing.
+    if (out.length && out[0].x) out = out.filter(function (r) { return r.x; });
+    return out.map(function (r) { return r.e; });
+  }
+  var NO_PICTURE = /\b(?:monitor\w*|follow.?up|refer|mistakes?|avoid|also has|negative|prognosis|counsel|side effects?)\b/i;
+  /** Library pictures placed on the knowledge page of the disease asked; [] when the cards name none. */
+  function placedFor(q, about) {
+    var C = g().SMD_MAIK_CARDS, L = g().SMD_LAZY_BOOT, ids = about.known && C && C.kbIds ? C.kbIds(about.known) : [];
+    if (!ids.length || (NO_PICTURE.test(q) && (about.followUp || !/\btreat|\bmanag/i.test(q)))) return Promise.resolve({ ids: ids, list: [] });
+    var ready = L && L.isLazy && L.isLazy("fig_viewer") && !L.loaded("fig_viewer") ? Promise.resolve(L.load("fig_viewer")) : Promise.resolve();
+    return ready.then(function () {
+      var I = g().SMD_IMGLIB;
+      return I && I.placed ? Promise.all(ids.slice(0, 3).map(I.placed)) : [];
+    }).then(function (r) { return { ids: ids, list: [].concat.apply([], r) }; }).catch(function () { return { ids: ids, list: [] }; });
   }
 
   function search(query, opt) {
@@ -371,7 +444,7 @@
         // Useful = the figure shows the very thing asked (2026-12-18: one figure repeated under every follow-up of a chat). Monitoring, referral,
         // mistakes, another illness or a negative test have no figure of their own, so nothing is shown.
         var KINDS = [
-          [/\b(?:monitor|follow.?up|refer|mistakes?|avoid|also has|negative|prognosis|counsel|side effects?)\b/i, null],
+          [/\b(?:monitor\w*|follow.?up|refer|mistakes?|avoid|also has|negative|prognosis|counsel|side effects?)\b/i, null],
           [/\b(?:mimics?|differentials?|differentiate|distinguish|versus|vs)\b/i, /differential|comparison|distinguish/i],
           [/patho(?:genesis|physiology|logy)|mechanism|\bcauses?\b|\bwhy\b/i, /patho|mechanism|cascade|causes|etiolog/i],
           [/\b(?:treat\w*|manag\w*|therap\w*|drugs?|dos(?:e|es|age|ing)|rx|not improving|what next|first.?line|protocol)\b/i, /treat|manag|therap|algorithm|drug|pathway/i],
@@ -387,7 +460,7 @@
           if (!about.disease) return true;
           return !!want && want.test(t);
         }
-        for (i = 0; i < hits.length && out.length < lim; i++) {
+        for (i = 0; i < hits.length && out.length < (about.disease && lim ? 12 : lim); i++) {
           var raw = ctx.items[hits[i].idx];
           if (!raw || !about(raw, hits[i].bm, hits[i].sim)) continue;
           var rawId = String(raw.id || "");
@@ -399,7 +472,7 @@
           } else if (/-g$/.test(rawId) && (baseId in ctx.idToIdx)) {
             raw = ctx.items[ctx.idToIdx[baseId]] || raw;
           }
-          if (!useful(raw)) continue;
+          if (!useful(raw) || (opt.shown && opt.shown.indexOf(raw.s) !== -1)) continue;
           var item = viewerItem(raw);
           if (item) {
             item._score = hits[i].rrf;
@@ -408,7 +481,15 @@
             out.push(item);
           }
         }
-        return out;
+        if (!about.disease || !lim) return out;
+        return placedFor(q, about).then(function (P) {
+          var got = {};
+          return rank(q, about, P.ids, P.list.length ? P.list.concat(out) : out).filter(function (e) {
+            var id = String(e.s).split("/").pop().replace(/(?:-v2|-g)?\.\w+$/, ""), same = e.t + "|" + e.c;
+            if (got[id] || got[same] || (opt.shown && opt.shown.indexOf(e.s) !== -1)) return false;
+            return (got[id] = got[same] = true);
+          }).slice(0, lim);
+        });
       });
     }).catch(function () { return []; });
   }
@@ -437,6 +518,7 @@
     fuse: fuse,
     viewerItem: viewerItem,
     search: search,
+    _rank: function (q, ids, list) { return rank(q, aboutTest(q, "", BM_MIN), ids, list); },
     reset: reset
   };
 });
