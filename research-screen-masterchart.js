@@ -3181,8 +3181,8 @@
     s.textContent = [
       "#researchMD .rmd-mc-screen { padding: 16px 16px 24px; max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }",
       "#researchMD .rmd-mc-head h2 { margin: 0 0 4px; font: 700 20px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-mc-privacy { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 10px; }",
-      "#researchMD .rmd-mc-privacy svg { flex: 0 0 auto; color: var(--rmd-acc); }",
+      "#researchMD .rmd-mc-privacy { display: flex; align-items: flex-start; gap: 7px; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 10px; }",
+      "#researchMD .rmd-mc-privacy svg { flex: 0 0 auto; color: var(--rmd-acc); margin-top: 2px; }",
       "#researchMD .rmd-mc-samplebadge { display: inline-block; margin: 0 0 8px; }",
       "#researchMD .rmd-mc-upload { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 16px; }",
       "#researchMD .rmd-mc-fileinput { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }",
@@ -3309,7 +3309,7 @@
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
     if (isPatientUploadLocked()) {
-      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><strong>Patient data upload locked:</strong> Record ethics committee approval or a waiver before uploading real patient rows. Next step: tap <strong>Record ethics approval</strong> below, or practice with the sample sheet.';
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><span><strong>Patient data upload locked:</strong> Record ethics committee approval or a waiver before uploading real patient rows. Next step: tap <strong>Record ethics approval</strong> below, or practice with the sample sheet.</span>';
       if (SMD.navigate) {
         h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
       }
