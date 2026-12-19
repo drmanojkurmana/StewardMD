@@ -1,0 +1,123 @@
+{
+ "id": "lung-abscess",
+ "title": "Lung abscess",
+ "subject": "respiratory",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Ward, emergency department",
+ "aliases": [
+  "lung abscess",
+  "pulmonary abscess",
+  "cavitating pneumonia",
+  "lung cavity with air fluid level",
+  "foul smelling sputum"
+ ],
+ "summary": "A pus-filled cavity in the lung, usually after aspiration. Treat with IV antibiotics that cover anaerobes, then change to oral once improving. Expect weeks of treatment, not days. Look for tuberculosis, a blocked bronchus and cancer, and get a drainage or surgical opinion if it is large or not settling.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Fever and cough with large amounts of purulent sputum, usually over days to weeks.",
+    "Risk factors: aspiration, heavy alcohol use, poor dental hygiene and reduced consciousness.",
+    "Chest X-ray: an irregular cavity with an air-fluid level. CT gives the most detail."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Chest X-ray, then CT chest.",
+    "Sputum culture, and blood cultures before antibiotics if this causes no delay.",
+    "Test sputum for tuberculosis.",
+    "Bronchoscopy if a tumour or foreign body may be blocking the bronchus, or if the cause stays unclear."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Start IV antibiotics with anaerobic cover: amoxicillin-clavulanate or ampicillin-sulbactam.",
+    "After chest or oesophageal surgery, a pleural procedure, or hospital-acquired pneumonia: piperacillin-tazobactam, or cefepime with metronidazole. Add vancomycin if MRSA is likely locally.",
+    "Adjust to culture results. Change to oral once clearly improving.",
+    "Duration: 4 to 6 weeks if it has not been drained; 2 to 4 weeks from drainage once the fever has settled.",
+    "Send sputum tests for tuberculosis in every patient with a cavity. Reduce antibiotic doses in kidney impairment."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Get a chest or surgical opinion",
+   "items": [
+    "Abscess larger than 6 cm: antibiotics alone are less likely to work.",
+    "Getting worse after 7 to 14 days of IV antibiotics: aspiration, drainage or surgery should be considered.",
+    "Higher risk of antibiotic failure: weak immunity, underlying cancer, older age, reduced consciousness, or Klebsiella, Pseudomonas or Staphylococcus aureus infection.",
+    "Pus in the pleural space is empyema, not lung abscess, and needs drainage."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Stopping antibiotics after a standard 5 to 7 day pneumonia course.",
+    "Missing tuberculosis, cancer, a foreign body or vasculitis behind a cavity that does not settle.",
+    "Forgetting melioidosis where it occurs: it needs different antibiotics."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Amoxicillin-clavulanate",
+   "dose": "1.2 g IV every 6 to 8 hours"
+  },
+  {
+   "name": "Ampicillin-sulbactam (alternative first choice)",
+   "dose": "3 g IV every 6 hours"
+  },
+  {
+   "name": "Ceftriaxone with metronidazole (alternative)",
+   "dose": "Ceftriaxone 2 g IV every 24 hours with metronidazole 500 mg IV every 8 hours"
+  },
+  {
+   "name": "Clindamycin (antibiotic allergy)",
+   "dose": "600 mg IV or orally every 8 hours"
+  },
+  {
+   "name": "Piperacillin-tazobactam (after a procedure or hospital-acquired)",
+   "dose": "4.5 g IV every 6 to 8 hours",
+   "notes": "If every 8 hours, infuse over 3 to 4 hours."
+  },
+  {
+   "name": "Cefepime with metronidazole (after a procedure or hospital-acquired)",
+   "dose": "Cefepime 2 g IV every 8 hours with metronidazole 500 mg IV every 8 hours"
+  },
+  {
+   "name": "Vancomycin (if MRSA is likely)",
+   "dose": "15 to 20 mg/kg IV every 8 to 12 hours, maximum 2 g per dose",
+   "notes": "Adjust to levels and kidney function."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Ministry of Health Malaysia",
+   "title": "National Antimicrobial Guideline, A11 Respiratory infections: lung abscess and empyema",
+   "year": 2024,
+   "url": "https://sites.google.com/moh.gov.my/nag/contents/section-a-adult/a11-respiratory-infections"
+  },
+  {
+   "org": "Journal of Thoracic Disease",
+   "title": "Lung abscess: the non-conservative management: a narrative review",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11170420/"
+  },
+  {
+   "org": "Case series and review",
+   "title": "Effects of Prolonged Antibiotic Therapy in Lung Abscesses",
+   "year": 2025,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12517991/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

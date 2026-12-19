@@ -1,0 +1,115 @@
+{
+ "id": "acute-rheumatic-fever",
+ "title": "Acute rheumatic fever",
+ "subject": "cardiology",
+ "population": "Adults and children",
+ "basis": "international",
+ "setting": "Ward, outpatient",
+ "aliases": [
+  "acute rheumatic fever",
+  "rheumatic fever",
+  "sydenham chorea",
+  "rheumatic carditis",
+  "migratory joint pain after sore throat"
+ ],
+ "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (600,000 units below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Diagnose",
+   "items": [
+    "First episode: 2 major manifestations, or 1 major and 2 minor, plus evidence of a preceding group A streptococcal infection.",
+    "Recurrence in someone with previous rheumatic fever or rheumatic heart disease: the same, or 3 minor plus evidence of infection.",
+    "Major: carditis (including silent valvulitis on echocardiogram), polyarthritis, Sydenham chorea, erythema marginatum, subcutaneous nodules. In high-risk groups, polyarthralgia or aseptic monoarthritis also counts.",
+    "Minor, high-risk groups: fever 38°C or above, pain in one joint, ESR 30 mm/h or above or CRP 30 mg/L or above, prolonged PR interval.",
+    "Minor, low-risk groups: fever 38.5°C or above, polyarthralgia or aseptic monoarthritis, ESR 60 mm/h or above or CRP 30 mg/L or above, prolonged PR interval.",
+    "High risk in this guideline means a community with more than 30 cases per 100,000 a year at age 5 to 14, or rheumatic heart disease above 2 per 1,000.",
+    "Chorea alone is enough if other causes are excluded. Do not count joint signs, or carditis and a long PR interval, as both major and minor."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "ECG, echocardiogram, full blood count, ESR, CRP, ASO and anti-DNase B.",
+    "When relevant: throat or skin sore swab, blood cultures and joint fluid. Check creatinine, since NSAIDs can affect the kidneys."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Acute treatment",
+   "items": [
+    "Give treatment for streptococcus even if cultures are negative.",
+    "Before the diagnosis is confirmed, use paracetamol for pain. An early NSAID can mask the moving joint pain and fever.",
+    "After it is confirmed: naproxen, ibuprofen or aspirin for arthritis or severe joint pain.",
+    "Carditis with heart failure: rest, furosemide, and early cardiology advice. Corticosteroids are considered only in selected cases of severe carditis.",
+    "Chorea: no drug if mild. If it interferes with daily life, carbamazepine is preferred first; sodium valproate is the alternative but should be avoided in pregnancy."
+   ]
+  },
+  {
+   "kind": "prevention",
+   "title": "Prevent recurrence",
+   "items": [
+    "Benzathine benzylpenicillin IM every 28 days, counted from the first treatment dose. Consider every 21 days after a breakthrough attack on full treatment, or with severe valve disease or previous valve surgery.",
+    "Definite or probable, heart not involved: at least 5 years after the last episode or until age 21, whichever is longer.",
+    "Definite with a conduction abnormality: at least 10 years or until age 21, whichever is longer. With rheumatic heart disease, duration depends on its severity.",
+    "Possible, heart not involved: 12 months, then reassess."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Before discharge",
+   "items": [
+    "Tell the family and the local clinic the date of the next injection, and arrange follow-up and echocardiogram. Register the patient where a register exists.",
+    "Arrange dental review."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Choosing a macrolide first: 3 to 30% of group A streptococci are resistant.",
+    "Repeating the first injection when one has already been given for the streptococcus. Only one dose is needed, then the next in 21 to 28 days."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Benzathine benzylpenicillin (treatment)",
+   "dose": "600,000 units IM once below 20 kg; 1,200,000 units IM once from 20 kg",
+   "notes": "The same dose every 28 days prevents recurrence."
+  },
+  {
+   "name": "Phenoxymethylpenicillin (if IM is not possible)",
+   "dose": "15 mg/kg, maximum 500 mg, orally every 12 hours for 10 days (adult 500 mg)"
+  },
+  {
+   "name": "Cefalexin (non-severe penicillin allergy)",
+   "dose": "25 mg/kg, maximum 1 g, orally every 12 hours for 10 days (adult 1 g)"
+  },
+  {
+   "name": "Azithromycin (severe penicillin allergy)",
+   "dose": "12 mg/kg, maximum 500 mg, orally daily for 5 days (adult 500 mg)"
+  },
+  {
+   "name": "Naproxen (after diagnosis)",
+   "dose": "Child 10 to 20 mg/kg/day orally in 2 divided doses; adult 250 to 500 mg twice daily"
+  },
+  {
+   "name": "Paracetamol (before diagnosis)",
+   "dose": "15 mg/kg orally every 4 hours, maximum 60 mg/kg/day or 4 g/day (adult 1 g per dose)"
+  }
+ ],
+ "sources": [
+  {
+   "org": "RHDAustralia, Menzies School of Health Research",
+   "title": "Australian guideline for the prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease, edition 3.4",
+   "year": 2026,
+   "url": "https://rhdaustralia.org.au/arf-rhd-guidelines/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

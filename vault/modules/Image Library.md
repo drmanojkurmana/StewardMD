@@ -154,3 +154,8 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   Add new figures at the END of `redraw-figures.json`: `place/` shards point at library items by position.
   Gemini logo: normally 96 px from the right and bottom edge, but one photo (paediatrics-v2 fig 0210) had it bigger and
   higher; check the corner after removal, a miss leaves a dark star beside the logo.
+
+## Pictures under MaiK's answers (2026-12-19)
+- `kb/ai/maik-figs.js` picks at most 2. Candidates: the redrawn figures, plus `SMD_IMGLIB.placed(id)` (every checked placement on the knowledge page of the disease asked; `SMD_MAIK_CARDS.kbIds` turns the name into page ids). No AI call.
+- A scan or test in the question (ECG, X-ray, CT, MRI, ultrasound, smear, fundus) needs a picture of that kind. Follow-ups such as "when to refer" or "monitoring" get none. A picture is not repeated in the same chat.
+- Gotcha: pass `topic` only for a follow-up (`_maikFollowUp`). Until 2026-12-19 every new question passed its own words as the topic, and any question the cards did not name got no picture.

@@ -1,4 +1,4 @@
-/* AnatoMotion: real 3D muscles that contract and move the bones (upper limb, stage 1 of the whole body).
+/* AnatoMotion: real 3D muscles that contract and move the bones (upper limb, lower limb, back and trunk, head and neck).
    Loaded on first open by anatomotion-loader.js (window.ANATOMOTION stub), which this module replaces.
 
    Data (atlas-pipeline/anatomotion_build.py, anatomotion_facts.py):
@@ -32,6 +32,22 @@ const DEG = Math.PI / 180;
    Angles in degrees per joint.dof (manifest joints). `base` is held, `to` is reached at the top of the movement.
    Rest pose is the anatomical position (palm forward), with the elbow a little bent so it reads as relaxed. */
 const REST = { 'elbow.flex': 8 };
+// Rest pose per limb: the leg stands with the knee just off full lock.
+const RESTS = { upper_limb: REST, lower_limb: { 'knee.flex': 4 }, trunk: {}, head_neck: {} };
+// head and neck (joints of head-neck.json): v_<c7..c3, axis>.flex / .lat / .rot; aa.rot (atlas on the dens); ao.flex / .lat
+// (skull on the atlas); tmj.open, tmj_p.prot, tmj_s.side (chin to the left); hy.elev, lx.elev (about 1 cm per degree);
+// rib1/rib2.elev; face markers mouth.smile / .down / .wide, lip_up.up, lip_lo.down / .out, chin.up, brow.up / .down_in,
+// nose.down (each about 1 cm per degree)
+const CERV = ['c7', 'c6', 'c5', 'c4', 'c3', 'axis'];
+const NECK = (dof, a, extra) => { const o = {}; CERV.forEach(v => { o['v_' + v + '.' + dof] = a; }); return Object.assign(o, extra || {}); };
+// back and trunk (joints of trunk.json): v_<vertebra>.flex / .lat / .rot, one per vertebra L5 to T1; <side>r<n>.elev, one per rib;
+// stern.elev; dome.desc (the central tendon of the diaphragm, about 2 cm down per degree)
+const LUMB = ['l5', 'l4', 'l3', 'l2', 'l1'], THOR = ['t12', 't11', 't10', 't9', 't8', 't7', 't6', 't5', 't4', 't3', 't2', 't1'];
+const SPINE = (dof, l, t) => { const o = {}; LUMB.forEach(v => { o['v_' + v + '.' + dof] = l; }); THOR.forEach(v => { o['v_' + v + '.' + dof] = t; }); return o; };
+const RIBS = (k, extra) => { const o = {}; const a = [4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 5, 5];
+  for (let n = 1; n <= 12; n++) { o['rr' + n + '.elev'] = a[n - 1] * k; o['lr' + n + '.elev'] = a[n - 1] * k; }
+  return Object.assign(o, extra || {}); };
+const BREATH_IN = RIBS(1, Object.assign({ 'stern.elev': 4, 'dome.desc': 0.9 }, SPINE('flex', 0, -0.4)));
 const FING = (mcp, pip, dip) => { const o = {}; for (const f of [2, 3, 4, 5]) { o['mcp' + f + '.flex'] = mcp; o['pip' + f + '.flex'] = pip; o['dip' + f + '.flex'] = dip; } return o; };
 const MOVES = {
   shrug: { to: { 'sc.elev': 11 } },
@@ -66,6 +82,60 @@ const MOVES = {
   th_abd: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 40 } },
   th_add: { base: { 'elbow.flex': 30, 'cmc.abd': 35 }, to: { 'cmc.abd': -4, 'cmc.flex': 8 } },
   oppose: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 35, 'cmc.flex': 45, 'tmcp.flex': 25, 'tip.flex': 15, 'mcp5.flex': 35, 'pip5.flex': 20 } },
+  // lower limb (joints of lower-limb.json: hip, knee, ankle, subtalar, mtp1, ip1, mtp)
+  hip_flex: { to: { 'hip.flex': 95, 'knee.flex': 85 } },
+  hip_ext: { base: { 'hip.flex': 45, 'knee.flex': 10 }, to: { 'hip.flex': -15, 'knee.flex': 4 } },
+  hip_abd: { to: { 'hip.abd': 40 } },
+  hip_add: { base: { 'hip.abd': 35 }, to: { 'hip.abd': -8 } },
+  hip_medrot: { base: { 'hip.flex': 60, 'knee.flex': 90 }, to: { 'hip.lrot': -35 } },
+  hip_latrot: { base: { 'hip.flex': 60, 'knee.flex': 90 }, to: { 'hip.lrot': 40 } },
+  knee_flex: { to: { 'knee.flex': 120, 'hip.flex': 10 } },
+  // the seated leg extension: the hip stays bent and the knee straightens
+  knee_ext: { base: { 'hip.flex': 60, 'knee.flex': 100 }, to: { 'knee.flex': 0 } },
+  ankle_df: { to: { 'ankle.df': 20 } },
+  ankle_pf: { to: { 'ankle.df': -45 } },
+  invert: { base: { 'ankle.df': -10 }, to: { 'subtalar.inv': 25 } },
+  evert: { to: { 'subtalar.inv': -15 } },
+  toe_flex: { to: { 'mtp1.flex': 30, 'ip1.flex': 35, 'mtp.flex': 40 } },
+  toe_ext: { to: { 'mtp1.flex': -40, 'mtp.flex': -35 } },
+  hx_flex: { to: { 'mtp1.flex': 25, 'ip1.flex': 45 } },
+  hx_ext: { to: { 'mtp1.flex': -45, 'ip1.flex': -10 } },
+  // back and trunk
+  trunk_flex: { to: SPINE('flex', 6, 3) },
+  trunk_ext: { base: SPINE('flex', 5, 2.4), to: SPINE('flex', -3, -0.5) },
+  side_bend: { to: SPINE('lat', 5, 2) },
+  rot_r: { to: SPINE('rot', 1, 3) },
+  rot_l: { to: SPINE('rot', -1, -3) },
+  inhale: { to: BREATH_IN },
+  exhale: { base: RIBS(0.4, { 'stern.elev': 1.6, 'dome.desc': 0.35 }), to: RIBS(-0.55, Object.assign({ 'stern.elev': -2, 'dome.desc': -0.45 }, SPINE('flex', 1, 0.5))) },
+  brace: { to: RIBS(-0.15, { 'dome.desc': 0.25 }) },
+  pf_lift: { to: {} },
+  // head and neck
+  neck_flex: { to: NECK('flex', 7, { 'ao.flex': 8 }) },
+  neck_ext: { to: NECK('flex', -7, { 'ao.flex': -10 }) },
+  neck_lat: { to: NECK('lat', 6, { 'ao.lat': 4 }) },
+  head_rot_r: { to: NECK('rot', 3, { 'aa.rot': 35 }) },
+  head_rot_l: { to: NECK('rot', -3, { 'aa.rot': -35 }) },
+  nod_back: { to: { 'ao.flex': -15 } },
+  deep_breath: { to: { 'rib1.elev': 6, 'rib2.elev': 6 } },
+  jaw_open: { to: { 'tmj.open': 26, 'hy.elev': -0.3 } },
+  jaw_close: { base: { 'tmj.open': 24 }, to: { 'tmj.open': 0 } },
+  jaw_fwd: { to: { 'tmj_p.prot': 0.6 } },
+  jaw_back: { base: { 'tmj_p.prot': 0.6 }, to: { 'tmj_p.prot': -0.15 } },
+  jaw_left: { to: { 'tmj_s.side': 6 } },
+  swallow: { to: { 'hy.elev': 1.5, 'lx.elev': 0.8 } },
+  hyoid_down: { base: { 'hy.elev': 1.5, 'lx.elev': 0.8 }, to: { 'hy.elev': -0.3, 'lx.elev': 0 } },
+  smile: { to: { 'mouth.smile': 0.9 } },
+  sad: { to: { 'mouth.down': 0.6 } },
+  lip_up: { to: { 'lip_up.up': 0.5 } },
+  lip_down: { to: { 'lip_lo.down': 0.5 } },
+  pout: { to: { 'chin.up': 0.4, 'lip_lo.out': 0.3 } },
+  grin: { to: { 'mouth.wide': 0.8 } },
+  brow_up: { to: { 'brow.up': 0.9 } },
+  frown: { to: { 'brow.down_in': 0.5, 'nose.down': 0.3 } },
+  eyes_shut: { to: {} },
+  purse: { to: {} },
+  nostrils: { to: {} },
 };
 const DUR = 4.6;
 // 0 to 1 and back: up 1.8 s, hold 0.6 s, down 1.6 s, rest 0.6 s. Returns { k, phase }.
@@ -76,14 +146,41 @@ function curve(t) {
   return { k: 0, ph: 0 };
 }
 // Which part of the limb a movement needs on screen.
-const MOVE_FRAME = { shoulder_girdle: 'shoulder', shoulder: 'shoulder', arm: 'arm', forearm: 'forearm', hand: 'hand' };
+const MOVE_FRAME = { shoulder_girdle: 'shoulder', shoulder: 'shoulder', arm: 'arm', forearm: 'forearm', hand: 'hand',
+  gluteal: 'hip', hip_front: 'hip', thigh: 'thigh', leg: 'leg', foot: 'foot',
+  abdomen: 'abdomen', thorax: 'chest', back: 'trunk', pelvic_floor: 'pelvis',
+  neck_front: 'neck', neck_back: 'neck', hyoid: 'throat', jaw: 'head', face: 'face' };
+// Segments each frame keeps on screen, per limb (segment order of the limb's manifest).
+const FRAME_SEGS = {
+  upper_limb: { shoulder: [1, 2, 3, 4, 5], arm: [2, 3, 4], forearm: [3, 4, 5], hand: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+  lower_limb: { hip: [0, 1], thigh: [1, 2], leg: [2, 3], foot: [3, 4, 5, 6] },
+  // trunk: 0 pelvis, 1-17 L5 to T1, 18-29 right ribs, 30-41 left ribs, 42 sternum, 43 central tendon
+  trunk: { trunk: rng(0, 42), chest: rng(6, 42), abdomen: rng(0, 11).concat(rng(24, 29), rng(36, 41)), pelvis: [0, 1] },
+  // head and neck: 0 base, 1-2 right 1st and 2nd ribs, 3-9 C7 to atlas, 10 skull, 11 mandible, 12 hyoid, 13 larynx, 14-19 face markers
+  head_neck: { neck: rng(0, 10), throat: [6, 7, 11, 12, 13], head: [10, 11], face: [11].concat(rng(14, 19)) },
+};
+function rng(a, b) { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; }
+const LIMB_DEFAULT = {
+  upper_limb: { pack: 'upper-limb.json', roots: ['C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1'], first: 'biceps_brachii', noun: 'arm' },
+  lower_limb: { pack: 'lower-limb.json', roots: ['L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'S3'], first: 'gluteus_maximus', noun: 'leg' },
+  // the trunk spans the whole cord: its strip shows only the stretch around each muscle's roots (rootsHtml)
+  trunk: { pack: 'trunk.json', roots: ['C3', 'C4', 'C5', 'C6', 'C7', 'C8'].concat(rng(1, 12).map(i => 'T' + i), rng(1, 5).map(i => 'L' + i), rng(1, 5).map(i => 'S' + i)),
+    window: true, first: 'rectus_abdominis', noun: 'trunk' },
+  head_neck: { pack: 'head-neck.json', roots: rng(1, 8).map(i => 'C' + i).concat(['T1', 'T2']), window: true, first: 'sternocleidomastoid', noun: 'head and neck' },
+};
+const LIMB_NAME = { upper_limb: 'Upper limb', lower_limb: 'Lower limb', trunk: 'Back and trunk', head_neck: 'Head and neck' };
 
 /* ---------------------------------------------------------------- state */
 const S = {
   open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
   nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null
 };
-let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest, geometry buffer
+let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest and geometry of the limb on screen
+const PACKS = {};                                     // limb id -> { M, BUF, p } (each limb is its own 3D pack)
+let LIMB = 'upper_limb';                              // limb whose pack M / BUF point at
+function limbOf(id) { const f = FM[id]; return (f && f.limb) || 'upper_limb'; }
+function limbInfo(l) { const x = F && F.limbs && F.limbs.find(z => z.id === l); return Object.assign({ id: l }, LIMB_DEFAULT[l] || LIMB_DEFAULT.upper_limb, x || {}); }
+function useLimb(l) { const P = PACKS[l]; LIMB = l; M = P ? P.M : null; BUF = P ? P.BUF : null; }
 let root = null, eng = null;                          // DOM root, 3D engine (made on first viewer open)
 let dataP = null;
 
@@ -167,14 +264,16 @@ function bankPackWith(C, name, onp) {
     }));
   }));
 }
-function loadGeometry(onp) {
-  if (dataP) return dataP;
-  dataP = json('upper-limb.json').then(man => {
-    M = man;
+function loadGeometry(onp, limb) {
+  limb = limb || LIMB;
+  const P = PACKS[limb] || (PACKS[limb] = {});
+  if (P.p) return P.p;
+  P.p = json(limbInfo(limb).pack).then(man => {
+    P.M = man;
     const fromBank = () => bankPack(man.bin, onp).then(r => r.buf.then(b => gunzip(b, man.bytes)).then(out => { r.save(); return out; }, e => { r.drop(); throw e; }));
     return fetchBytes(DATA + man.bin, onp).then(b => gunzip(b, man.bytes)).catch(fromBank);
-  }).then(b => { BUF = b; return b; }, e => { dataP = null; throw e; });
-  return dataP;
+  }).then(b => { P.BUF = b; if (limb === LIMB) { M = P.M; BUF = b; } return P; }, e => { P.p = null; throw e; });
+  return P.p;
 }
 
 /* ---------------------------------------------------------------- DOM shell */
@@ -194,7 +293,7 @@ function rootEl() {
 const $ = id => root && root.querySelector('#' + id);
 
 function regionName(r) { const x = F && F.regions.find(z => z.id === r); return x ? x.name : r; }
-function hasMesh(id) { return !M || !!(M.muscles.find(m => m.id === id) || {}).mesh; }
+function hasMesh(id) { const P = PACKS[limbOf(id)], man = P && P.M; return !man || !!(man.muscles.find(m => m.id === id) || {}).mesh; }
 
 /* ---------- module home */
 function homeHtml() {
@@ -210,20 +309,41 @@ function homeHtml() {
       '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
       '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button></div>' +
     '<div class="am-scroll">' +
-      '<button class="am-hero" data-am="start">' +
-        '<span class="am-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="amg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a52"/><stop offset="1" stop-color="#7a0f22"/></radialGradient></defs>' +
-        '<path d="M34 18c10 10 14 22 14 38s-6 28-6 42" fill="none" stroke="#e8dcc6" stroke-width="7" stroke-linecap="round"/>' +
-        '<path d="M52 20c20 8 30 24 28 44-1 14-10 22-22 34" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linecap="round" opacity=".85"/>' +
-        '<ellipse cx="60" cy="54" rx="15" ry="27" fill="url(#amg)" transform="rotate(-8 60 54)"/>' +
-        '<circle cx="47" cy="24" r="6" fill="#ff3b30"/><circle cx="62" cy="88" r="6" fill="#3d8bff"/></svg></span>' +
-        '<span class="am-hero-t"><b>Upper limb</b><span>' + (F ? F.muscles.length : 50) + ' muscles that contract and move real bones. Tap one to see it work.</span>' +
-        '<span class="am-hero-cta">Open the 3D arm</span></span></button>' +
+      heroHtml('upper_limb') + heroHtml('lower_limb') + heroHtml('trunk') + heroHtml('head_neck') +
       '<div class="am-stages" aria-label="Body stages">' +
-        '<span class="am-stage on">Upper limb</span><span class="am-stage">Lower limb · next</span><span class="am-stage">Back and trunk · next</span><span class="am-stage">Head and neck · next</span></div>' +
+        '<span class="am-stage on">Upper limb</span><span class="am-stage on">Lower limb</span><span class="am-stage on">Back and trunk</span><span class="am-stage on">Head and neck</span></div>' +
       '<label class="am-search"><span class="am-ic" aria-hidden="true">search</span><input id="amQ" type="search" placeholder="Search a muscle or nerve" value="' + esc(S.q) + '" autocomplete="off"></label>' +
       '<div id="amList">' + (F ? (rows || '<div class="am-empty">No muscle matches that search.</div>') : '<div class="am-empty">Loading the muscles…</div>') + '</div>' +
       '<div class="am-foot">' + (F && F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span> ' : '') + 'Educational reference only.</div>' +
     '</div>';
+}
+const HERO_ART = {
+  upper_limb: '<path d="M34 18c10 10 14 22 14 38s-6 28-6 42" fill="none" stroke="#e8dcc6" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="M52 20c20 8 30 24 28 44-1 14-10 22-22 34" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linecap="round" opacity=".85"/>' +
+    '<ellipse cx="60" cy="54" rx="15" ry="27" fill="url(#amg)" transform="rotate(-8 60 54)"/>' +
+    '<circle cx="47" cy="24" r="6" fill="#ff3b30"/><circle cx="62" cy="88" r="6" fill="#3d8bff"/>',
+  lower_limb: '<path d="M50 12c4 16 6 30 6 46" fill="none" stroke="#e8dcc6" stroke-width="8" stroke-linecap="round"/>' +
+    '<path d="M56 66c0 14-2 28-4 40" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M52 106l18 2" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linecap="round" opacity=".85"/>' +
+    '<ellipse cx="62" cy="40" rx="13" ry="25" fill="url(#amg)" transform="rotate(6 62 40)"/>' +
+    '<circle cx="54" cy="16" r="6" fill="#ff3b30"/><circle cx="58" cy="70" r="6" fill="#3d8bff"/>',
+  trunk: '<path d="M60 10v100" fill="none" stroke="#e8dcc6" stroke-width="7" stroke-linecap="round" stroke-dasharray="7 4"/>' +
+    '<path d="M58 30c-16 2-26 10-28 22M58 44c-15 2-24 10-26 20M58 58c-13 2-20 8-22 16M62 30c16 2 26 10 28 22M62 44c15 2 24 10 26 20M62 58c13 2 20 8 22 16" fill="none" stroke="#e8dcc6" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+    '<rect x="40" y="66" width="13" height="40" rx="6" fill="url(#amg)"/>' +
+    '<circle cx="46" cy="104" r="6" fill="#3d8bff"/><circle cx="46" cy="66" r="6" fill="#ff3b30"/>',
+  head_neck: '<path d="M60 16c-20 0-32 14-32 32 0 12 6 22 14 27v12h30V75c9-5 20-15 20-29 0-18-12-30-32-30z" fill="none" stroke="#e8dcc6" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M54 87v24M66 87v24" fill="none" stroke="#e8dcc6" stroke-width="5" stroke-linecap="round" opacity=".8"/>' +
+    '<path d="M44 80l30 30" stroke="url(#amg)" stroke-width="11" stroke-linecap="round"/>' +
+    '<circle cx="44" cy="80" r="6" fill="#3d8bff"/><circle cx="74" cy="110" r="6" fill="#ff3b30"/>',
+};
+function heroHtml(l) {
+  const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : 50, info = limbInfo(l);
+  const name = LIMB_NAME[l] || 'Upper limb';
+  return '<button class="am-hero" data-am="start" data-id="' + l + '">' +
+    '<span class="am-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="amg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a52"/><stop offset="1" stop-color="#7a0f22"/></radialGradient></defs>' +
+    HERO_ART[l] + '</svg></span>' +
+    '<span class="am-hero-t"><b>' + name + '</b><span>' + n + ' muscles that contract and move real bones. Tap one to see it work.</span>' +
+    '<span class="am-hero-cta">Open the 3D ' + info.noun + '</span></span></button>';
 }
 function shortRoots(m) { return String(m.roots || '').split('(')[0].trim(); }
 function paintHome() { const h = $('amHome'); if (h) h.innerHTML = homeHtml(); }
@@ -423,6 +543,7 @@ function build(E) {
     const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
     mesh.matrixAutoUpdate = false; mesh.name = 'bone:' + e.key;
     mesh.userData = { kind: 'bone', i, key: e.key, label: e.label, seg: e.seg };
+    if (e.hide) mesh.visible = false;
     E.bones.push(mesh); E.segBones[e.seg].push(mesh); E.rig.add(mesh);
   });
   const ident = new THREE.Matrix4();
@@ -435,7 +556,7 @@ function build(E) {
     const mesh = new THREE.SkinnedMesh(g, mat);
     mesh.bindMode = THREE.DetachedBindMode; mesh.bind(E.skeleton, ident);
     mesh.frustumCulled = false; mesh.name = 'muscle:' + e.id;
-    mesh.userData = { kind: 'muscle', id: e.id, e, L0: info.L0, thick: info.thick, act: 0 };
+    mesh.userData = { kind: 'muscle', id: e.id, e, L0: restLen(e, info.L0), thick: info.thick, act: 0 };
     E.muscles[e.id] = mesh; E.rig.add(mesh);
   });
   if (M.arteries) {
@@ -458,6 +579,17 @@ function build(E) {
   Object.keys(M.joints).forEach(k => { const j = M.joints[k]; E.jointBySeg[j.seg].push(k); });
 }
 
+// Take the limb on screen apart so another limb's pack can be built in the same renderer (lights, camera and the
+// post-processing stay).
+function teardown(E) {
+  const gone = new Set();
+  E.rig.children.slice().forEach(o => { E.rig.remove(o); if (o.geometry) o.geometry.dispose(); const m = o.material; if (m && !gone.has(m)) { gone.add(m); m.dispose(); } });
+  (E.orbs || []).forEach(o => { E.scene.remove(o); o.material.dispose(); });
+  if (E.skeleton) E.skeleton.dispose();
+  Object.assign(E, { bones: [], muscles: {}, art: null, segW: [], segBones: [], skBones: [], skeleton: null, orbs: [], glowBones: null,
+    built: false, limb: null, lastK: null, lastMove: null, dirtyPose: true });
+}
+
 /* ---------- rig */
 const _m = new THREE.Matrix4(), _r = new THREE.Matrix4(), _t = new THREE.Matrix4(), _ax = new THREE.Vector3();
 function rotAbout(out, p, axis, ang) {
@@ -465,10 +597,11 @@ function rotAbout(out, p, axis, ang) {
   out.multiply(_t).multiply(_r); _t.makeTranslation(-p[0], -p[1], -p[2]); out.multiply(_t);
 }
 function poseAt(mv, k) {
-  const P = Object.assign({}, REST);
+  const R = RESTS[LIMB] || REST;
+  const P = Object.assign({}, R);
   const D = MOVES[mv];
   if (D) {
-    const base = Object.assign({}, REST, D.base || {});
+    const base = Object.assign({}, R, D.base || {});
     const keys = new Set(Object.keys(base).concat(Object.keys(D.to)));
     keys.forEach(key => { const a = base[key] || 0, b = key in D.to ? D.to[key] : a; P[key] = a + (b - a) * k; });
   }
@@ -498,7 +631,16 @@ function attachPoint(E, p, segs, out) {
   for (const s of segs) out.add(_c.fromArray(p).applyMatrix4(E.segW[s]));
   return out.multiplyScalar(1 / segs.length);
 }
-function muscleLen(E, e) { return attachPoint(E, e.O, e.oseg, _a).distanceTo(attachPoint(E, e.I, e.iseg, _b)); }
+// A tendon that wraps a joint (quadriceps over the femoral condyles, long toe flexors under the metatarsal heads) runs
+// through a via point carried by its own segment.
+const _d = new THREE.Vector3();
+function muscleLen(E, e) {
+  const o = attachPoint(E, e.O, e.oseg, _a), i = attachPoint(E, e.I, e.iseg, _b);
+  if (!e.via) return o.distanceTo(i);
+  const v = _d.fromArray(e.via).applyMatrix4(E.segW[e.vseg]);
+  return o.distanceTo(v) + v.distanceTo(i);
+}
+const restLen = (e, L0) => e.via ? Math.hypot(...e.O.map((x, k) => x - e.via[k])) + Math.hypot(...e.via.map((x, k) => x - e.I[k])) : L0;
 
 /* ---------- look */
 function applyLook(E) {
@@ -535,24 +677,45 @@ function frameFor(E) {
   const e = M.muscles.find(x => x.id === S.sel);
   const f = FM[S.sel];
   const mvRegion = (F && S.move && (F.moves.find(x => x.id === S.move) || {}).region) || (f && f.region) || 'arm';
-  const frame = MOVE_FRAME[mvRegion] || 'arm';
-  const segsFor = { shoulder: [1, 2, 3, 4, 5], arm: [2, 3, 4], forearm: [3, 4, 5], hand: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] }[frame];
+  const lower = LIMB === 'lower_limb', trunk = LIMB === 'trunk', head = LIMB === 'head_neck', table = FRAME_SEGS[LIMB] || FRAME_SEGS.upper_limb;
+  const dflt = head ? 'neck' : trunk ? 'trunk' : lower ? 'thigh' : 'arm';
+  let frame = MOVE_FRAME[mvRegion] || dflt;
+  if (!table[frame]) frame = dflt;
+  const segsFor = table[frame];
   for (const s of segsFor) for (const b of E.segBones[s]) { b.geometry.computeBoundingBox(); _box.union(b.geometry.boundingBox.clone().applyMatrix4(b.matrix)); }
   if (frame === 'shoulder') { const h = E.bones.find(b => b.userData.key === 'manubrium'); if (h) { h.geometry.computeBoundingBox(); _box.union(h.geometry.boundingBox); } }
   // the whole movement must stay in view: include the far end of the moving part at the top of the movement
   if (e && E.muscles[e.id]) { const g = E.muscles[e.id].geometry; g.computeBoundingBox(); _box.union(g.boundingBox); }
   const ctr = _box.getCenter(new THREE.Vector3()), sz = _box.getSize(new THREE.Vector3());
   // back muscles are seen from behind
-  let back = false;
-  if (e && E.muscles[e.id]) { const c = E.muscles[e.id].geometry.boundingBox.getCenter(_v); const ref = frame === 'hand' ? null : ctr; if (ref && c.z < ref.z - 0.02 && f && f.region !== 'hand') back = true; }
-  if (f && /posterior|dorsal|extensor/.test((f.group || '') + ' ' + f.id) && f.region !== 'hand') back = true;
-  if (f && f.region === 'hand' && /extensor|dorsal_interossei/.test(f.id)) back = true;
+  let back = false, sole = false, above = false, side = false;
+  if (head) {
+    // the back of the neck from behind, chewing muscles from the side, the face and the front of the neck from the front
+    back = !!f && f.region === 'neck_back';
+    side = !!f && (f.region === 'jaw' || /scalen|sternocleido|splenius|longissimus/.test(f.id));
+  } else if (trunk) {
+    // the back muscles and the back wall of the abdomen from behind, the pelvic floor from above, the rest from the front
+    back = !!f && (f.region === 'back' || /posterior/.test(f.group || '') || /serratus_posterior|levatores/.test(f.id));
+    above = !!f && f.region === 'pelvic_floor';
+  } else if (lower) {
+    // the leg: buttock and back of thigh and calf from behind, the sole from below, everything else from the front
+    back = !!f && /posterior|gluteal|rotators/.test(f.group || '');
+    sole = !!f && /sole/.test(f.group || '') && frame === 'foot';
+  } else {
+    if (e && E.muscles[e.id]) { const c = E.muscles[e.id].geometry.boundingBox.getCenter(_v); const ref = frame === 'hand' ? null : ctr; if (ref && c.z < ref.z - 0.02 && f && f.region !== 'hand') back = true; }
+    if (f && /posterior|dorsal|extensor/.test((f.group || '') + ' ' + f.id) && f.region !== 'hand') back = true;
+    if (f && f.region === 'hand' && /extensor|dorsal_interossei/.test(f.id)) back = true;
+  }
   let dir = back ? new THREE.Vector3(-0.55, 0.18, -1) : new THREE.Vector3(-0.75, 0.16, 0.95);
   if (frame === 'hand') dir = back ? new THREE.Vector3(-0.25, 0.25, -1) : new THREE.Vector3(-0.3, 0.2, 1);
+  if (frame === 'foot') dir = sole ? new THREE.Vector3(-0.35, -0.9, 0.3) : new THREE.Vector3(-0.55, 0.6, 0.75);
+  // the pelvic floor is seen from in front and below: from above the rib cage would be in the way
+  if (trunk) dir = above ? new THREE.Vector3(-0.25, -0.7, 0.65) : back ? new THREE.Vector3(-0.45, 0.15, -1) : new THREE.Vector3(-0.6, 0.12, 1);
+  if (head) dir = back ? new THREE.Vector3(-0.5, 0.15, -1) : side ? new THREE.Vector3(-1, 0.1, 0.35) : new THREE.Vector3(-0.45, 0.05, 1);
   const r = Math.max(sz.length() * 0.5, 0.05);
   const fov = E.camera.fov * DEG, asp = Math.max(E.camera.aspect || 1, 0.2);
   const eff = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * asp));
-  const dist = r / Math.sin(eff / 2) * (frame === 'hand' ? 1.0 : 0.92);
+  const dist = r / Math.sin(eff / 2) * (frame === 'hand' || frame === 'foot' ? 1.0 : 0.92);
   return { t: ctr, p: ctr.clone().add(dir.normalize().multiplyScalar(dist)) };
 }
 function fitView(E, instant) {
@@ -690,7 +853,7 @@ function bindPicking(E) {
     const r = el.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(ndc, E.camera);
-    const cand = E.bones.concat(Object.values(E.muscles).filter(m => m.visible));
+    const cand = E.bones.filter(b => b.visible).concat(Object.values(E.muscles).filter(m => m.visible));
     const hits = ray.intersectObjects(cand, false);
     if (S.test) return testTap(E, hits);
     if (!hits.length) { tip(null); return; }
@@ -713,7 +876,17 @@ function tip(text) {
 function rootsHtml(f) {
   const lit = f.rootsLit || {};
   const none = !Object.keys(lit).length;
-  return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + ROOTS.map(r => '<span class="am-rt' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>').join('') + '</div>' +
+  const info = limbInfo(f.limb || 'upper_limb');
+  let roots = info.roots || ROOTS;
+  const chip = r => '<span class="am-rt' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>';
+  // a muscle of the trunk or neck with a cranial nerve shows the note alone (its own strip would be all unlit)
+  if (info.window && none) return '<div class="am-rootnote">Motor supply is a cranial nerve, not the spinal roots.</div>';
+  if (info.window && !none) {
+    const idx = roots.map((r, i) => lit[r] ? i : -1).filter(i => i >= 0), a = idx[0], b = idx[idx.length - 1];
+    if (b - a + 1 > 8) return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + chip(roots[a]) + '<span class="am-rtto">to</span>' + chip(roots[b]) + '</div>';
+    roots = roots.slice(Math.max(0, a - 1), Math.min(roots.length, b + 2));
+  }
+  return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + roots.map(chip).join('') + '</div>' +
     (none ? '<div class="am-rootnote">Motor supply is a cranial nerve, not these spinal roots.</div>' : '');
 }
 function factsHtml(f) {
@@ -779,7 +952,7 @@ function renderPanel() {
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function pickOthers(f, get, n, seed) {
   const mine = get(f), seen = new Set([mine]), out = [];
-  const pool = F.muscles.filter(m => m.id !== f.id).sort((a, b) => hash(a.id + seed) - hash(b.id + seed));
+  const pool = F.muscles.filter(m => m.id !== f.id && (m.limb || 'upper_limb') === (f.limb || 'upper_limb')).sort((a, b) => hash(a.id + seed) - hash(b.id + seed));
   const near = pool.filter(m => m.region === f.region).concat(pool.filter(m => m.region !== f.region));
   for (const m of near) { const v = get(m); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= n) break; } }
   return out;
@@ -867,8 +1040,8 @@ function openSheet(on) {
 /* ---------------------------------------------------------------- info */
 function infoText() {
   const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
-  return '<b>About AnatoMotion</b><p>Real 3D anatomy of the right upper limb. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
-    '<p>The 3D source has no arm nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis is too thin to have a 3D model.</p>' +
+  return '<b>About AnatoMotion</b><p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
+    '<p>The 3D source has no limb, trunk or neck nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
     (F ? '<p>' + esc(F.statusNote) + ' Sources: ' + esc(F.sources.join('; ')) + '.</p>' : '') +
     '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }
@@ -883,13 +1056,14 @@ function toggleInfo() {
 /* ---------------------------------------------------------------- actions */
 function select(id, keepMove) {
   const f = FM[id]; if (!f) return;
+  if (S.view === 'viewer' && eng && (eng.limb || eng.buildLimb) && limbOf(id) !== (eng.buildLimb || eng.limb)) { openViewer(id); return; }
   if (S.test) endTest();
   if (S.tab === 'test') S.tab = 'learn';
   S.sel = id;
   if (!keepMove) { S.move = movesFor(f)[0] || null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move; }
   if (eng && eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, false); }
   renderPanel();
-  try { G.localStorage.setItem('smd_anatomotion_last', id); } catch (e) {}
+  remember(id);
 }
 function setLoading(text, frac, done) {
   const l = $('amLoading'); if (!l) return;
@@ -910,25 +1084,33 @@ function openViewer(id) {
     try { eng = makeEngine(); } catch (e) { setLoading('This phone cannot show 3D right now (WebGL is off). The facts are below.'); return; }
   }
   resize(eng);
-  if (eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
-  // One build per engine: opening a second muscle while the first load is still running must not build twice
+  remember(id);
+  const limb = limbOf(id), noun = limbInfo(limb).noun;
+  if (eng.built && eng.limb === limb) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
+  // One build per limb: opening a second muscle of the same limb while its load is still running must not build twice
   // (two skeletons, duplicate meshes). Later calls share the same promise and only re-aim the view.
-  if (eng.buildP) { eng.buildP.then(() => { if (S.view === 'viewer' && S.sel === id) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); } }, () => {}); return; }
+  if (eng.buildP && eng.buildLimb === limb) { eng.buildP.then(() => { if (S.view === 'viewer' && S.sel === id) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); } }, () => {}); return; }
   setLoading('Getting ready…', 0.02);
+  $('amLoading').querySelector('b').textContent = 'Loading the 3D ' + noun;
   const mb = x => (x / 1048576).toFixed(1);
-  eng.buildP = loadGeometry((g, t) => setLoading(t ? 'Loading the 3D arm, ' + mb(g) + ' of ' + mb(t) + ' MB' : 'Loading the 3D arm, ' + mb(g) + ' MB', t ? g / t * 0.9 : 0.5))
+  eng.buildLimb = limb;
+  const p = loadGeometry((g, t) => { if (eng.buildLimb === limb) setLoading(t ? 'Loading the 3D ' + noun + ', ' + mb(g) + ' of ' + mb(t) + ' MB' : 'Loading the 3D ' + noun + ', ' + mb(g) + ' MB', t ? g / t * 0.9 : 0.5); }, limb)
     .then(() => {
-      setLoading('Building the muscles…', 0.95);
+      if (eng.buildLimb === limb) setLoading('Building the muscles…', 0.95);
       return new Promise(r => setTimeout(r, 30));
     })
     .then(() => {
-      if (!eng.built) { build(eng); eng.built = true; }
+      if (eng.buildLimb !== limb) return;                    // another limb was asked for meanwhile
+      if (eng.built) teardown(eng);
+      useLimb(limb);
+      build(eng); eng.built = true; eng.limb = limb;
       applyPose(eng, poseAt(S.move, 0));
       applyLook(eng); resize(eng); fitView(eng, true);
       setLoading(null, null, true); start();
     })
-    .catch(err => { eng.buildP = null; setLoading(err && (err.status === 401 || err.status === 403) ? 'Sign in to load the 3D muscles. The facts are below.' : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D arm. Check your connection, then close and open again.'); try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
-  eng.buildP.catch(() => {});
+    .catch(err => { if (eng.buildP === p) eng.buildP = null; if (eng.buildLimb === limb) { eng.buildLimb = eng.limb; setLoading(err && (err.status === 401 || err.status === 403) ? 'Sign in to load the 3D muscles. The facts are below.' : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D ' + noun + '. Check your connection, then close and open again.'); } try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
+  eng.buildP = p;
+  p.catch(() => {});
 }
 function showHomeView() {
   S.view = 'home'; root.classList.remove('viewer');
@@ -950,7 +1132,7 @@ function onClick(e) {
     case 'back': back(); break;
     case 'info': toggleInfo(); break;
     case 'infoclose': toggleInfo(); break;
-    case 'start': openViewer(lastMuscle()); break;
+    case 'start': openViewer(lastMuscle(id)); break;
     case 'muscle': if (S.view !== 'viewer') openViewer(id); else { openSheet(false); select(id); } break;
     case 'list': openSheet(true); break;
     case 'sheetclose': openSheet(false); break;
@@ -969,9 +1151,12 @@ function onInput(e) {
   if (t.id === 'amQ') { S.q = t.value; paintList(); }
   if (t.id === 'amK') { S.playing = false; S.scrub = true; S.k = +t.value / 100; const o = $('amKo'); if (o) o.textContent = t.value + '%'; const p = root.querySelector('.am-play'); if (p) { p.innerHTML = ico('play_arrow'); p.setAttribute('aria-label', 'Play'); } clearTimeout(onInput.tm); onInput.tm = setTimeout(() => { S.scrub = false; }, 250); }
 }
-function lastMuscle() {
-  let id = null; try { id = G.localStorage.getItem('smd_anatomotion_last'); } catch (e) {}
-  return FM[id] ? id : 'biceps_brachii';
+// The last muscle opened, per limb (a limb's hero card reopens where that limb was left).
+function remember(id) { try { G.localStorage.setItem('smd_anatomotion_last' + (limbOf(id) === 'upper_limb' ? '' : '_' + limbOf(id)), id); } catch (e) {} }
+function lastMuscle(limb) {
+  limb = limb || 'upper_limb';
+  let id = null; try { id = G.localStorage.getItem('smd_anatomotion_last' + (limb === 'upper_limb' ? '' : '_' + limb)); } catch (e) {}
+  return FM[id] && limbOf(id) === limb ? id : limbInfo(limb).first;
 }
 
 /* ---------------------------------------------------------------- public surface */
@@ -987,8 +1172,8 @@ function open(opts) {
   showHomeView();
   loadFacts().then(() => { if (S.view === 'home') paintHome(); if (opts.muscle && FM[opts.muscle]) openViewer(opts.muscle); })
     .catch(() => { const l = $('amList'); if (l) l.innerHTML = '<div class="am-empty">Could not load the muscles. Check your connection and try again.</div>'; });
-  // start the 3D download early: the module home is usually a short stop
-  loadGeometry(null).catch(() => {});
+  // start the 3D download early (the limb last used): the module home is usually a short stop
+  loadFacts().then(() => loadGeometry(null, limbOf(opts.muscle && FM[opts.muscle] ? opts.muscle : lastMuscle('upper_limb')))).catch(() => {});
   setTimeout(() => { const b = root.querySelector('.am-back'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
   return true;
 }
@@ -1015,7 +1200,7 @@ function close() {
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
   _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select,
-    attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); },
+    attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
         jointBySeg: M.segs.map(() => []), muscles: {}, art: null };

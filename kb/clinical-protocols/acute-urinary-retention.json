@@ -1,0 +1,110 @@
+{
+ "id": "acute-urinary-retention",
+ "title": "Urinary retention (acute and chronic)",
+ "subject": "urology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Emergency department, ward, primary care",
+ "aliases": [
+  "acute urinary retention",
+  "urinary retention",
+  "AUR",
+  "retention of urine",
+  "unable to pass urine",
+  "cannot pass urine",
+  "TWOC",
+  "trial without catheter",
+  "chronic urinary retention",
+  "postpartum urinary retention"
+ ],
+ "summary": "Sudden painful inability to pass urine: confirm a full bladder and catheterise at once. Check for cauda equina syndrome, review the medicines, and check kidney function. In men, give an alpha-blocker before the catheter comes out.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise and find the cause",
+   "items": [
+    "Sudden inability to pass urine with lower abdominal pain. Chronic retention is often painless.",
+    "Men: enlarged prostate is the commonest cause. Also stricture, stones, clots, prostatitis, prostate cancer and tight foreskin.",
+    "Women: prolapse, a pelvic mass, a trapped retroverted pregnant uterus, vulval infection or herpes, and after delivery.",
+    "Anyone: constipation, recent surgery, urine infection, diabetes, spinal cord disease and medicines.",
+    "Medicines: anticholinergics, tricyclics, sedating antihistamines, decongestants (pseudoephedrine), opioids, antipsychotics and NSAIDs."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Confirm a full bladder by examination or bladder scan, then catheterise immediately. Do not wait for blood results.",
+    "Ask about back pain, leg weakness and numbness around the anus, and check anal tone. If any is abnormal, treat as cauda equina syndrome and get an emergency MRI.",
+    "Past stricture, urethral injury, or bladder or urethral surgery: call urology before trying a catheter. Pelvic injury: the same.",
+    "Do not keep retrying a failed catheter, as this can injure the urethra. Call urology for a different catheter or a suprapubic one.",
+    "Record the volume drained."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Creatinine, electrolytes, glucose and urinalysis.",
+    "Examine the abdomen and nervous system in everyone, with a rectal examination in men and a pelvic examination in women.",
+    "Ultrasound of kidneys and bladder if creatinine is raised or retention is chronic.",
+    "PSA can be raised by retention itself, so do not read it as cancer at this point."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "After the catheter is in",
+   "items": [
+    "Men: give an alpha-blocker before the catheter is removed. Starting it when the catheter goes in is reasonable.",
+    "Stop medicines that cause retention where possible, and treat constipation and infection.",
+    "Trial without catheter after 3 to 7 days.",
+    "Large volume drained: watch urine output, blood pressure and electrolytes, because heavy urine loss or bleeding can follow.",
+    "Trial fails, more than 300 mL is left after passing urine, or there were troublesome symptoms before: refer to urology within 2 to 3 weeks."
+   ]
+  },
+  {
+   "kind": "special",
+   "title": "Chronic retention",
+   "items": [
+    "Suspect it if more than 1 litre stays in the bladder, or the bladder can be felt or percussed. Check creatinine and scan the kidneys.",
+    "Raised creatinine or hydronephrosis: catheterise.",
+    "Otherwise consider intermittent self-catheterisation before a long-term catheter."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Missing cauda equina syndrome in painless retention.",
+    "Mistaking overflow leakage for incontinence.",
+    "Prescribing an anticholinergic for frequency without checking what is left in the bladder.",
+    "Blaming the prostate without reviewing the medicines."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Tamsulosin (men)",
+   "dose": "400 micrograms (0.4 mg) orally once daily, started before the catheter is removed",
+   "notes": "Can cause a drop in blood pressure on standing."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Lower urinary tract symptoms in men: management (CG97)",
+   "year": 2015,
+   "url": "https://www.nice.org.uk/guidance/cg97/chapter/Recommendations"
+  },
+  {
+   "org": "American Academy of Family Physicians",
+   "title": "Urinary Retention in Adults: Evaluation and Initial Management",
+   "year": 2018,
+   "url": "https://www.aafp.org/pubs/afp/issues/2018/1015/p496.html"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

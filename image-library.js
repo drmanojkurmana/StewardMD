@@ -968,6 +968,21 @@
       return placeShards[f].then(function (sh) { return { ix: ix, map: sh[id] || {} }; });
     });
   }
+  /* placed(id): every library picture checked against a paragraph of knowledge page id, most used first (Ask MaiK). */
+  function placed(id) {
+    if (!enabled()) return Promise.resolve([]);
+    return placeFor("kb", String(id)).then(function (P) {
+      var n = {}, slugs = [];
+      Object.keys(P.map).forEach(function (k) { P.map[k].forEach(function (x) {
+        var s = P.ix.sys[x[0]], key = s + ":" + x[1];
+        n[key] = (n[key] || 0) + 1;
+        if (slugs.indexOf(s) < 0) slugs.push(s);
+      }); });
+      return Promise.all(slugs.map(loadSystem)).then(function () {
+        return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (k) { var p = k.split(":"); return (cache[p[0]] || [])[p[1]]; }).filter(Boolean);
+      });
+    });
+  }
   function inline(host, opts) {
     opts = opts || {};
     if (!host || !opts.screen || opts.id == null || !enabled() || !inlineOn()) return Promise.resolve(0);
@@ -1047,5 +1062,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksFor: redrawLinksFor, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksFor: redrawLinksFor, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, placed: placed, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);
