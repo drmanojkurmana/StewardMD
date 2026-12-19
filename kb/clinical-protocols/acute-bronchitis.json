@@ -1,0 +1,109 @@
+{
+ "id": "acute-bronchitis",
+ "title": "Acute bronchitis",
+ "subject": "respiratory",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Acute bronchitis",
+  "Chest cold",
+  "Acute tracheobronchitis"
+ ],
+ "summary": "Rule out pneumonia first by checking vital signs and lung auscultation, reassure the patient that acute bronchitis is >90% viral and lasts 2 to 3 weeks, and avoid routine antibiotics.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute cough (dry initially, then mucoid or purulent sputum) lasting 1 to 3 weeks following a viral URI.",
+    "Normal vital signs: HR <100/min, RR <24/min, temperature <38°C, SpO2 >=95%, and no focal consolidation signs (bronchial breathing, egophony, dullness).",
+    "Purulent (yellow/green) sputum reflects sloughed epithelial cells and neutrophils, it does NOT prove bacterial infection.",
+    "May have mild retrosternal chest soreness from coughing and scattered transient rhonchi that clear with coughing."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check full vital signs (BP, HR, RR, temperature, SpO2) and auscultate all lung fields carefully.",
+    "If HR >=100, RR >=24, fever >=38°C, SpO2 <94%, focal crackles/consolidation, or elderly/frail: evaluate for community-acquired pneumonia (order CXR).",
+    "Screen for asthma/COPD exacerbation, pertussis (whooping/post-tussive vomiting), influenza, or COVID-19.",
+    "Explain expected natural course (cough takes 14 to 21 days to resolve) to set realistic expectations and curb unnecessary antibiotic demand."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "No routine chest X-ray, sputum culture, or blood tests in healthy adults with normal vitals and clear lungs.",
+    "Chest X-ray ONLY if abnormal vital signs, focal lung findings, haemoptysis, hypoxia, or age >=75 years with comorbidities.",
+    "Rapid influenza/COVID-19 test during outbreaks if within antiviral window (48 h for oseltamivir) or high-risk host."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Supportive care: adequate oral fluids, warm liquids/honey (age >1 year), humidified air, smoking avoidance.",
+    "No routine antibiotics (meta-analyses show no meaningful benefit and increased adverse effects/resistance).",
+    "Short-acting bronchodilator (salbutamol inhaler) ONLY if wheezing or underlying reactive airways.",
+    "Treat specifically if pertussis (macrolide) or high-risk influenza (oseltamivir within 48 h) is confirmed."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Hypoxia (SpO2 <92 to 94%), tachypnoea, haemodynamic instability, or suspected pneumonia/COPD exacerbation.",
+    "Cough persisting >3 to 4 weeks (re-evaluate for TB, asthma, pertussis, or post-infectious cough) or haemoptysis."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing azithromycin or amoxicillin-clavulanate solely because sputum is yellow or green.",
+    "Prescribing oral steroids or OTC cough suppressants to healthy children with acute bronchitis.",
+    "Missing pneumonia in an elderly patient who has tachypnoea or confusion without fever."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Analgesia/antipyretic",
+   "dose": "Paracetamol 500 to 1,000 mg PO q6 to 8h PRN (max 4 g/day)."
+  },
+  {
+   "name": "Symptom relief (adults)",
+   "dose": "Honey 1 to 2 teaspoons PRN; optional Dextromethorphan 10 to 20 mg PO q4 to 6h PRN for severe dry nocturnal cough (avoid in children <6 yr)."
+  },
+  {
+   "name": "If wheezing",
+   "dose": "Salbutamol 100 mcg MDI 2 puffs q4 to 6h PRN via spacer."
+  },
+  {
+   "name": "Antibiotics",
+   "dose": "NOT indicated for uncomplicated acute bronchitis. (If pertussis suspected: Azithromycin 500 mg Day 1, then 250 mg OD Days 2 to 5)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paracetamol 15 mg/kg PO q6h PRN; honey 2.5 to 5 mL PRN ONLY if age >=1 year (never <1 year due to botulism); avoid OTC cough syrups in children <6 years."
+  },
+  {
+   "name": "Kidney disease / Pregnancy",
+   "dose": "Paracetamol and inhaled salbutamol are safe; avoid NSAIDs in CKD and 3rd trimester."
+  }
+ ],
+ "sources": [
+  {
+   "org": "CHEST",
+   "title": "Acute Cough Due to Acute Bronchitis in Immunocompetent Adult Outpatients: CHEST Expert Panel Report",
+   "year": 2020,
+   "url": "https://doi.org/10.1016/j.chest.2020.01.044"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

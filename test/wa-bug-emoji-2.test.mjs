@@ -102,5 +102,5 @@ test("menus: every destination has exactly one home (owner, 2026-10-14)", () => 
 
 test("home.js: .hv-sheet (the More sheet, and every other sheet) dark-themes", () => {
   const s = read("home.js");
-  assert.ok(s.includes("body.dark .hv-sheet{"), "a dark-mode override for .hv-sheet exists (it used to only exist scoped to #homeV2, which .hv-sheet is never a descendant of)");
+  assert.ok(/body\.dark \.hv-sheet(?:,body\.v3-dark \.hv-sheet)?\{[^}]*--hpanel:/.test(s), "a dark-mode override for .hv-sheet exists (it used to only exist scoped to #homeV2, which .hv-sheet is never a descendant of)");
 });

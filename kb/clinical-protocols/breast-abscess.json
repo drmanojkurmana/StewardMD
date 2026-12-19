@@ -1,0 +1,132 @@
+{
+ "id": "breast-abscess",
+ "title": "Breast abscess",
+ "subject": "surgery-trauma",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Breast abscess",
+  "Lactational breast abscess",
+  "Mammary abscess",
+  "Suppurative mastitis",
+  "Subareolar abscess"
+ ],
+ "summary": "Drain the pus promptly via ultrasound-guided needle aspiration (or incision and drainage if skin is thinned/necrotic), start anti-staphylococcal antibiotics, and strongly encourage continued breastfeeding or pumping from the affected breast.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Painful, erythematous, warm, tender, fluctuant breast mass, most commonly in lactating women 2 to 6 weeks postpartum (Staphylococcus aureus).",
+    "Often preceded by engorgement, cracked nipple, or untreated mastitis with fever and malaise.",
+    "Non-lactational subareolar abscess occurs mainly in smokers (anaerobes + S. aureus) and tends to recur or form mammary duct fistula.",
+    "Red flag: erythema/induration without pus failing to improve after 1 week of antibiotics, must exclude inflammatory breast cancer."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check vital signs to rule out systemic sepsis (tachycardia, hypotension, high fever).",
+    "Order targeted breast ultrasound to confirm a drainable fluid collection and measure size/loculations.",
+    "Arrange prompt ultrasound-guided needle aspiration (preferred for abscesses <3 to 5 cm with intact overlying skin) and send pus for Gram stain and culture/sensitivity (including MRSA).",
+    "Provide analgesia and support continued milk drainage (breastfeeding or gentle pumping)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Targeted breast ultrasound (distinguishes mastitis/phlegmon from drainable abscess and guides aspiration).",
+    "Pus Gram stain, aerobic/anaerobic culture, and MRSA susceptibility (plus AFB/Xpert in India if chronic/recurrent non-healing abscess, rule out TB mastitis).",
+    "CBC and blood cultures if febrile/systemically unwell; biopsy of abscess wall if non-lactational, recurrent, or suspicious for malignancy."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Ultrasound-guided needle aspiration (may repeat every 2 to 3 days if re-accumulates) or percutaneous catheter drainage for collections <5 cm with healthy overlying skin, better cosmesis and uninterrupted breastfeeding.",
+    "Formal surgical incision and drainage (I&D) if overlying skin is ischaemic/pointing, multiloculated >5 cm, or fails serial aspiration.",
+    "Empiric oral anti-staphylococcal antibiotics (add anaerobic coverage for non-lactational abscesses); tailor to pus culture.",
+    "Continue breastfeeding from both breasts (unless incision directly prevents latching, then express/pump regularly) to prevent stasis."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Systemic sepsis, severe cellulitis, immunocompromised host, or need for formal surgical I&D under anaesthesia.",
+    "Non-resolving erythema/mass after 7 to 10 days of appropriate drainage and antibiotics (urgent breast clinic/biopsy to exclude inflammatory breast cancer or TB mastitis)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Advising the mother to stop breastfeeding, milk stasis worsens mastitis and abscess recurrence.",
+    "Treating a confirmed abscess with antibiotics alone without drainage.",
+    "Forgetting to biopsy or test for TB mastitis/inflammatory breast cancer in recurrent or non-healing breast abscesses."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Lactational (1st-line MSSA)",
+   "dose": "Cloxacillin/Dicloxacillin 500 mg PO QID OR Cephalexin 500 mg PO QID OR Amoxicillin-clavulanate 625 mg PO TDS x 7 to 10 days."
+  },
+  {
+   "name": "Suspected MRSA / penicillin allergy",
+   "dose": "Clindamycin 300 to 450 mg PO TDS x 7 to 10 days OR Trimethoprim-sulfamethoxazole 160/800 mg PO BID x 7 to 10 days (avoid TMP-SMX if infant <1 mo, G6PD-deficient, or jaundiced)."
+  },
+  {
+   "name": "Non-lactational / subareolar (anaerobic + S. aureus)",
+   "dose": "Amoxicillin-clavulanate 625 mg PO TDS x 10 days OR Clindamycin 300 to 450 mg PO TDS x 10 days."
+  },
+  {
+   "name": "Severe sepsis (IV)",
+   "dose": "Ceftriaxone/Cloxacillin or Vancomycin 15 to 20 mg/kg IV q8 to 12h + Metronidazole 500 mg IV q8h."
+  },
+  {
+   "name": "Analgesia",
+   "dose": "Ibuprofen 400 mg PO q8h and/or Paracetamol 500 to 1,000 mg PO q6 to 8h (both safe in lactation)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Rare (neonatal mastitis: admit for IV anti-staphylococcal + Gram-negative coverage)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust cephalexin, amox-clav, TMP-SMX, and vancomycin if CrCl <30 to 50 mL/min; clindamycin needs no adjustment."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "Cloxacillin, cephalexin, amox-clav, and clindamycin are safe in pregnancy and breastfeeding."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Academy of Breastfeeding Medicine",
+   "title": "Academy of Breastfeeding Medicine Clinical Protocol #36: The Mastitis Spectrum, Revised 2022",
+   "year": 2022,
+   "url": "https://doi.org/10.1089/bfm.2022.29207.kbm"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "lactational-mastitis-fig1",
+   "type": "image",
+   "title": "Lactational Mastitis and Breast Abscess",
+   "src": "v1/kb/media/lactational-mastitis-fig1.webp",
+   "alt": "Sagittal cross section of a lactating breast illustrating a nipple fissure, inflamed lobule, and a localized breast abscess cavity.",
+   "caption": "Sagittal breast cross section showing nipple fissure, duct stasis, and abscess formation. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

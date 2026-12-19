@@ -1,0 +1,124 @@
+{
+ "id": "ankylosing-spondylitis",
+ "title": "Ankylosing spondylitis",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Ankylosing spondylitis",
+  "Axial spondyloarthritis",
+  "axSpA",
+  "Radiographic axSpA",
+  "Non-radiographic axSpA",
+  "Bechterew disease"
+ ],
+ "summary": "Suspect axial spondyloarthritis in adults <45 years with >=3 months of inflammatory back pain (insidious onset, morning stiffness >30 min, improves with exercise, worsens with rest); start full-dose NSAIDs + daily spinal mobility physiotherapy first-line, and escalate early to TNF or IL-17 inhibitors (after mandatory TB/HBV screening) for active axial disease.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Inflammatory back pain (onset <45 yr, duration >3 months): insidious onset, morning stiffness >30 to 60 minutes, improves with exercise/movement, NOT relieved by rest, and alternating buttock pain or second-half-of-night awakening.",
+    "Extra-articular manifestations: Acute anterior uveitis (painful red eye with photophobia, occurs in 25 to 30%, urgent ophthalmology!), Achilles enthesitis/plantar fasciitis, dactylitis ('sausage digits'), psoriasis, and inflammatory bowel disease.",
+    "Late signs: Loss of lumbar lordosis (positive modified Schober test <5 cm expansion), thoracic kyphosis, reduced chest expansion (<2.5 to 5 cm), and bamboo spine (high risk of unstable spinal fractures even after minor falls)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect axial spondyloarthritis in adults <45 years with >=3 months of inflammatory back pain (insidious onset, morning stiffness >30 min, improves with exercise, worsens with rest); start full-dose NSAIDs + daily spinal mobility physiotherapy first-line, and escalate early to TNF or IL-17 inhibitors (after mandatory TB/HBV screening) for active axial disease, conventional DMARDs like methotrexate do NOT work for spinal disease.",
+    "Screen immediately for acute anterior uveitis (red painful eye, blurred vision -> same-day ophthalmology) and spinal fracture red flags (new focal back pain after even minor trauma in fused spine -> urgent CT/MRI spine).",
+    "Distinguish inflammatory back pain from mechanical disc pain and spinal TB (Pott's spine, fever, weight loss, focal kyphosis, night sweats in India).",
+    "Start structured daily physiotherapy/postural exercises and smoking cessation immediately (smoking accelerates spinal fusion)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Pelvic X-ray (AP view of sacroiliac joints) first-line -> if normal/equivocal with strong clinical suspicion, order MRI of sacroiliac joints (STIR/T1 sequences, detects bone marrow oedema years before X-ray changes).",
+    "HLA-B27 (positive in ~80 to 90% of AS, supportive but not diagnostic alone), ESR, and CRP (normal in up to 40% of active axSpA).",
+    "Mandatory pre-biologic screening: IGRA + Chest X-ray (latent TB screen, CRITICAL in India), HBsAg/anti-HBc, anti-HCV, HIV, CBC, LFT, RFT."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line (all patients): Regular supervised physiotherapy/home mobility & extension exercises, smoking cessation, PLUS full-dose NSAIDs (trial at least 2 different NSAIDs over >=4 weeks at maximum tolerated dose).",
+    "2nd-line (active axial disease despite >=2 NSAIDs, ASDAS >=2.1 or BASDAI >=4): Biologic DMARD, TNF-alpha inhibitor (adalimumab, etanercept, infliximab, golimumab, certolizumab) OR IL-17A inhibitor (secukinumab, ixekizumab) OR JAK inhibitor (upadacitinib, tofacitinib).",
+    "Choose biologic by extra-articular disease: Recurrent uveitis or active IBD -> monoclonal anti-TNF (adalimumab/infliximab; avoid etanercept and AVOID IL-17 inhibitors in active IBD); prominent psoriasis -> IL-17i or anti-TNF.",
+    "Peripheral arthritis only (not axial): Sulfasalazine 2 to 3 g/day PO or local intra-articular steroid injection; avoid long-term systemic oral steroids."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate emergency evaluation if minor trauma in a patient with ankylosed spine (high risk of unstable 'chalk-stick' fracture and cord injury) or acute painful red eye (uveitis).",
+    "Rheumatology referral for MRI confirmation, persistent active disease despite 2 NSAIDs, and biologic/JAK inhibitor initiation."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing methotrexate, leflunomide, or long-term oral prednisolone for axial (spinal) ankylosing spondylitis, they are ineffective for spinal disease and add toxicity.",
+    "Starting TNF inhibitors without rigorous latent TB screening (CXR + IGRA/Mantoux) in India, causes catastrophic disseminated TB reactivation.",
+    "Dismissing minor fall-related new back pain in a fused-spine patient without CT/MRI ('chalk-stick' fractures are easily missed on plain X-ray)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line NSAIDs",
+   "dose": "Naproxen 500 mg PO BID OR Etoricoxib 60 to 90 mg PO OD OR Indomethacin 25 to 50 mg PO TID (add PPI if GI risk; monitor BP and creatinine)."
+  },
+  {
+   "name": "Peripheral arthritis adjunct (NOT for axial spine)",
+   "dose": "Sulfasalazine 500 mg PO OD, titrated over 4 weeks to 1 g PO BID to TID."
+  },
+  {
+   "name": "Biologics (rheumatology, AFTER latent TB/HBV clearance)",
+   "dose": "Adalimumab 40 mg SC every 2 weeks; OR Etanercept 50 mg SC weekly; OR Secukinumab 150 mg SC wk 0,1,2,3,4 then monthly; OR Tofacitinib 5 mg PO BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Juvenile enthesitis-related arthritis (ERA) -> Naproxen 10 to 15 mg/kg/day div BID; Adalimumab/Etanercept weight-based under paediatric rheumatology."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Strictly avoid NSAIDs if eGFR <30 (use caution if 30 to 60); TNF and IL-17 biologics require no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Certolizumab pegol (minimal placental transfer) is safest biologic throughout pregnancy; other anti-TNFs safe in 1st to 2nd trimester; avoid NSAIDs after 20 weeks (strictly contraindicated >28 to 30 wk); Sulfasalazine safe with folic acid 5 mg/day."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ASAS and EULAR",
+   "title": "ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update",
+   "year": 2023,
+   "url": "https://doi.org/10.1136/ard-2022-223296"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "ankylosing-spondylitis-fig1",
+   "type": "image",
+   "title": "Whole-body MRI Ankylosing Spondylitis",
+   "src": "v1/kb/media/ankylosing-spondylitis-fig1.webp",
+   "alt": "Coronal whole-body MRI demonstrating bone marrow edema in thoracic and lumbar vertebral bodies, bilateral sacroiliac joints, left hip joint, and pubic symphysis.",
+   "caption": "Coronal MRI showing spondylitis, sacroiliitis, and enthesitis. Image: Weber et al., CC BY 2.0, Wikimedia Commons.",
+   "ar": 1.3994,
+   "credit": "Weber et al",
+   "licence": "CC BY 2.0"
+  }
+ ]
+}

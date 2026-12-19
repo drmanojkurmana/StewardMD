@@ -1,0 +1,119 @@
+{
+ "id": "acute-vertigo-and-vestibular-neuritis",
+ "title": "Acute vertigo and vestibular neuritis",
+ "subject": "neurology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Acute vertigo and vestibular neuritis",
+  "acute vertigo",
+  "vestibular neuritis",
+  "Acute vestibular syndrome",
+  "Vestibular neuronitis",
+  "Labyrinthitis"
+ ],
+ "summary": "Always rule out a posterior-circulation (brainstem/cerebellar) stroke first using the HINTS exam and gait/neurological assessment; treat benign vestibular neuritis with short-term vestibular suppressants (<=3 days only!), a brief oral corticosteroid taper, and early vestibular rehabilitation, and treat BPPV with the Epley manoeuvre.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Vestibular neuritis: sudden-onset continuous severe spinning vertigo lasting days, with nausea/vomiting and unsteadiness, WITHOUT hearing loss or focal neuro signs (if hearing loss present = labyrinthitis).",
+    "BPPV (most common outpatient vertigo): brief (<60 seconds) spinning triggered by rolling in bed or looking up; confirmed by positive Dix-Hallpike test (upbeating torsional nystagmus).",
+    "Central stroke RED FLAGS (HINTS-Plus, INFARCT): Normal Head Impulse test (no corrective saccade), Direction-changing Nystagmus, Vertical Skew deviation, acute new unilateral hearing loss, severe truncal ataxia (unable to sit/stand unaided), diplopia, dysarthria, or limb ataxia."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check vital signs, blood glucose, and full posterior-fossa neurological exam (cranial nerves, limb ataxia, truncal ataxia/gait, always try to sit/stand the patient safely!).",
+    "In continuous acute vertigo with spontaneous nystagmus, perform the HINTS exam (if trained): ANY central feature OR vascular risk factors -> treat as acute posterior-circulation stroke (urgent MRI DWI brain, NOT just plain CT which misses >50% of brainstem strokes).",
+    "For brief positional vertigo (<1 min), perform the Dix-Hallpike manoeuvre and treat immediately with the Epley canalith repositioning manoeuvre.",
+    "In confirmed peripheral vestibular neuritis, give IV/oral antiemetics/vestibular suppressants for severe vomiting (strictly <=72 hours)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical bedside differentiation (TiTrATE approach + HINTS for continuous AVS; Dix-Hallpike for brief positional vertigo).",
+    "Urgent MRI brain with DWI (preferred over CT, which misses early cerebellar/brainstem infarcts) if ANY central/HINTS red flag, inability to walk, vascular risk factors, or sudden hearing loss.",
+    "Audiometry if concomitant hearing loss (labyrinthitis or Meniere disease)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Vestibular neuritis: Short-term vestibular suppressants/antiemetics for MAX 2 to 3 days (prolonged use blocks central vestibular compensation!) + short oral corticosteroid taper (started within 72 h improves vestibular recovery) + early progressive vestibular rehabilitation exercises once acute vomiting settles.",
+    "BPPV: Epley manoeuvre (posterior canal, >85% cure in 1 to 2 sessions), do NOT treat BPPV with chronic betahistine or cinnarizine.",
+    "Cerebellar/brainstem stroke: Emergency stroke protocol (thrombolysis/thrombectomy/antiplatelets)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate emergency stroke evaluation/admission for ANY central HINTS sign, inability to sit/walk unaided (truncal ataxia), focal neuro deficit, severe new headache/neck pain (vertebral dissection), or sudden hearing loss.",
+    "ENT/neurology referral if vertigo fails to improve after 2 weeks or recurs episodically."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out a cerebellar/brainstem stroke with a normal non-contrast CT head (sensitivity is <30 to 40% in the posterior fossa).",
+    "Prescribing cinnarizine, betahistine, or prochlorperazine for weeks after vestibular neuritis (delays central compensation and causes chronic disequilibrium).",
+    "Treating BPPV with pills instead of performing the 2-minute Epley manoeuvre."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute severe vomiting/vertigo (MAX 2 to 3 days ONLY)",
+   "dose": "Prochlorperazine 5 to 10 mg PO/IM/IV q8h OR Promethazine 25 mg PO/IM q6 to 8h OR Dimenhydrinate 50 mg PO/IV q6h OR Ondansetron 4 to 8 mg IV/PO q8h."
+  },
+  {
+   "name": "Vestibular neuritis corticosteroid (start within 72 h, non-diabetic/no contraindication)",
+   "dose": "Prednisolone 60 mg PO OD x 5 days, then taper by 10 mg/day over next 5 days (total 10 days)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Acute vertigo in children, rule out cerebellar tumour, migraine equivalent, or otitis media; Ondansetron 0.15 mg/kg IV/PO."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Short-term antiemetics and prednisolone require no major renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Epley manoeuvre is safe for BPPV; Meclizine 25 mg PO q8h or Ondansetron/Promethazine short-term for severe vomiting."
+  }
+ ],
+ "sources": [
+  {
+   "org": "SAEM",
+   "title": "Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo in the emergency department",
+   "year": 2023,
+   "url": "https://doi.org/10.1111/acem.14728"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "vestibular-neuritis-fig1",
+   "type": "image",
+   "title": "Vestibular Neuritis Inner Ear Anatomy",
+   "src": "v1/kb/media/vestibular-neuritis-fig1.webp",
+   "alt": "Illustration of the inner ear demonstrating the semicircular canals and an inflamed, hyperemic vestibular nerve branch alongside an intact, unaffected cochlea and spared cochlear nerve.",
+   "caption": "Vestibulocochlear apparatus showing inflamed vestibular nerve branch with spared cochlear nerve. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

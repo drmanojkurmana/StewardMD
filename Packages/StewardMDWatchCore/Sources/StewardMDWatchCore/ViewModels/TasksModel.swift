@@ -14,6 +14,10 @@ public final class TasksModel: ObservableObject {
 
     private static let doneGrace: Double = 6 * 3600
 
+    public func replaceSnapshot(_ incoming: [WatchTask]) {
+        tasks = Self.rank(incoming, now: Date().timeIntervalSince1970)
+    }
+
     public func ingest(_ incoming: [WatchTask], now: Double = Date().timeIntervalSince1970) {
         var byID = Dictionary(tasks.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         for t in incoming { byID[t.id] = t }

@@ -606,6 +606,18 @@
     return out;
   }
 
+  function startLoadTimer(seq) {
+    if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
+    st._loadTimer = setTimeout(function () {
+      if (seq === st.seq && st.loading && !st.filled) {
+        st.loading = false;
+        st.error = "Checklist took too long to load. Check your connection and tap Retry.";
+        st.errObj = { message: st.error, code: "timeout" };
+        if (lastContainer) paint(lastContainer);
+      }
+    }, 8000);
+  }
+
   function loadGuideline(pid, gid, seq) {
     var base;
     var proj = activeProject();
@@ -615,6 +627,7 @@
     st.loading = true;
     st.error = "";
     st.errObj = null;
+    startLoadTimer(seq);
     st.approved = false;
     st.approving = false;
     st.approveError = "";
@@ -706,7 +719,15 @@
       });
     }).then(function (bundle) {
       var manObj, runsList, snapSecs, manSecs, chosenSecs, rawTitle, tokensMap, refsList;
-      if (seq !== st.seq || !bundle) return;
+      if (seq !== st.seq) return;
+      if (!bundle) {
+        st.loading = false;
+        if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
+        st.error = "Checklist items could not be loaded for this project yet. Tap Retry to reload here.";
+        st.errObj = { message: st.error, code: "checklist_empty" };
+        if (lastContainer) paint(lastContainer);
+        return;
+      }
       manObj = bundle.manObj || null;
       runsList = bundle.runsList || null;
       st.manuscript = manObj;
@@ -767,15 +788,7 @@
     st.error = "";
     st.errObj = null;
     st.filled = null;
-    if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
-    st._loadTimer = setTimeout(function () {
-      if (seq === st.seq && st.loading && !st.filled) {
-        st.loading = false;
-        st.error = "Checklist took too long to load. Check your connection and tap Retry.";
-        st.errObj = { message: st.error, code: "timeout" };
-        if (lastContainer) paint(lastContainer);
-      }
-    }, 8000);
+    startLoadTimer(seq);
     st.approved = false;
     st.approving = false;
     st.approveError = "";
@@ -1116,7 +1129,9 @@
       }
     }
     if (st.loading && !st.filled) {
-      h.push('<p class="rmd-checklist-note">Loading the checklist.</p>');
+      h.push('<p class="rmd-checklist-note" data-rmd-checklist-loading="1">Loading your reporting checklist in place. Please wait a moment.</p>');
+    } else if (!st.filled && !st.error) {
+      h.push('<div class="rmd-checklist-banner" role="status" data-rmd-checklist-empty-fallback="1"><strong>Checklist items did not load yet.</strong><span>Stay on this screen and tap Retry to reload the reporting checklist.</span><button type="button" class="rmd-checklist-btn" data-rmd="retry">Retry</button></div>');
     }
     if (st.filled) {
       counts = st.filled.counts || {};

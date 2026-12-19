@@ -1,0 +1,112 @@
+{
+ "id": "spinal-cord-injury",
+ "title": "Spinal cord injury",
+ "subject": "surgery-trauma",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Acute SCI",
+  "Traumatic spinal cord injury"
+ ],
+ "summary": "Immobilise the entire spine immediately, prevent secondary cord ischaemia by maintaining MAP >=85 to 90 mmHg and SpO2 >=94%, perform a complete ASIA neurological exam, obtain urgent MRI/CT spine, and arrange early surgical decompression (ideally within 24 hours), routine high-dose IV methylprednisolone is NO longer recommended.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Motor weakness (paraplegia/quadriplegia) and sensory level below the injury after RTA, fall, diving, or violent trauma; also non-traumatic causes (metastatic cord compression, spinal epidural abscess, Pott's spine/TB).",
+    "Neurogenic shock (cervical/high thoracic >=T6 injury): hypotension WITH paradoxical bradycardia (loss of sympathetic tone, unopposed vagal tone) and warm extremities, distinguish from spinal shock (transient loss of reflexes below lesion).",
+    "Respiratory failure in high cervical (C3 to C5 phrenic nerve) injuries; priapism, loss of anal tone/bulbocavernosus reflex, and urinary retention.",
+    "Autonomic dysreflexia (chronic/subacute >=T6): sudden severe hypertension, pounding headache, flushing/sweating above lesion triggered by full bladder/bowel."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Maintain strict spinal motion restriction (cervical collar + log-roll precautions) while securing ABCs; intubate early with video laryngoscopy + manual in-line stabilisation if C3 to C5 injury, FVC <15 mL/kg, or rising PaCO2.",
+    "Treat neurogenic shock aggressively: IV isotonic crystalloid first (exclude occult haemorrhage!), then IV Noradrenaline to maintain MAP 85 to 90 mmHg (for 3 to 7 days per guidelines) + Atropine if symptomatic bradycardia.",
+    "Perform and document baseline ISNCSCI / ASIA neurological exam (motor key muscles 0 to 5, sensory level, sacral sparing/rectal tone).",
+    "Insert Foley catheter (relieve urinary retention, monitor output) and arrange urgent spine CT + MRI spine + neurosurgery/spine surgery consult."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Whole-spine CT (bone fractures, alignment, stability) + urgent MRI spine (cord compression, oedema, haemorrhage, ligamentous injury, epidural haematoma/abscess).",
+    "Baseline ABG/SpO2, serial FVC/NIF (cervical/high thoracic injuries), CBC, coags, electrolytes, blood group & crossmatch.",
+    "Trauma pan-scan / eFAST if polytrauma (never assume hypotension is solely neurogenic until bleeding is excluded)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Early surgical decompression and stabilisation: Perform within 24 hours of acute traumatic SCI (AOSpine 2024 strong recommendation) to maximise neurological recovery.",
+    "Haemodynamic support: Target MAP 75 to 80 to 85 to 90 mmHg for 3 to 7 days post-injury (AOSpine/CNS guidelines) to preserve cord perfusion; avoid hypotension (SBP <90 mmHg) and hypoxia.",
+    "Steroids: Do NOT give routine high-dose IV methylprednisolone for acute traumatic SCI (CNS/AANS guidelines advise against due to GI bleed/sepsis/pneumonia risk without proven benefit). Exception: Dexamethasone IS indicated for malignant spinal cord compression.",
+    "Prevent complications: Early DVT prophylaxis (LMWH within 48 to 72 h once bleeding excluded + IPC), stress ulcer prophylaxis, pressure ulcer turning q2h, bowel/bladder regime, and early neurorehabilitation."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate ICU admission and urgent spine/neurosurgery referral for all acute spinal cord injuries.",
+    "Urgent transfer to a dedicated spine trauma centre if MRI and 24-hour surgical decompression are not available locally."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Assuming hypotension is neurogenic shock without ruling out occult internal haemorrhage (thorax, abdomen, pelvis).",
+    "Giving routine high-dose methylprednisolone (NASCIS protocol) in traumatic SCI, increases severe sepsis, pneumonia, and GI haemorrhage.",
+    "Missing paediatric SCIWORA or ligamentous injury because plain X-rays/CT look normal despite neurological deficits."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Neurogenic shock vasopressor",
+   "dose": "Noradrenaline 0.05 to 0.5 mcg/kg/min IV infusion (preferred for combined alpha+beta1 effect) to keep MAP 85 to 90 mmHg; Atropine 0.5 to 1 mg IV for symptomatic bradycardia."
+  },
+  {
+   "name": "DVT prophylaxis (start within 48 to 72 h if no active haemorrhage)",
+   "dose": "Enoxaparin 40 mg SC OD (or 30 mg SC q12h in major trauma)."
+  },
+  {
+   "name": "Malignant spinal cord compression ONLY (not traumatic SCI)",
+   "dose": "Dexamethasone 10 to 16 mg IV load then 4 mg IV/PO q6h."
+  },
+  {
+   "name": "Autonomic dysreflexia (subacute/chronic >=T6)",
+   "dose": "Sit upright, empty bladder/bowel immediately; if SBP >150 mmHg persists -> Nitroglycerin 2% paste 1 to 2 inches topical or Captopril 25 mg SL/PO."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Age-appropriate MAP targets; Noradrenaline 0.05 to 0.5 mcg/kg/min; paediatric SCIWORA (spinal cord injury without radiographic abnormality) requires MRI even if CT is normal."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust enoxaparin to 30 mg SC OD (or UFH 5000 U SC q8 to 12h) if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Left lateral tilt (>=20 wk), maintain maternal MAP >=85 mmHg, urgent MRI (safe without gadolinium) and multidisciplinary spine/obstetric management."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AO Spine",
+   "title": "An Update of a Clinical Practice Guideline for the Management of Patients With Acute Spinal Cord Injury: Recommendations on the Role and Timing of Decompressive Surgery",
+   "year": 2024,
+   "url": "https://doi.org/10.1177/21925682231181883"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

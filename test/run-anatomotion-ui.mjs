@@ -336,7 +336,6 @@ try {
         ok(done.t >= 0 && done.b <= done.h, `${tag}: the info sheet's Done button is on screen (${JSON.stringify(done)})`);
         await click('.am-root.on .am-infop .am-done'); await sleep(200);
         ok(await ev(`!document.querySelector('.am-infop')`), `${tag}: Done closes the info sheet`);
-        await ev(`(window.ANATOMOTION.back(), 1)`); await sleep(200);
       }
 
       /* Lower limb: a leg muscle builds the leg's own 3D pack in the same view, and an arm muscle brings the arm back */

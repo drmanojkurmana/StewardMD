@@ -1,0 +1,114 @@
+{
+ "id": "placenta-praevia-and-abruption",
+ "title": "Placenta praevia and abruption",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "aliases": [
+  "Placenta praevia and abruption",
+  "placenta praevia",
+  "abruptio placenta",
+  "Antepartum haemorrhage",
+  "APH"
+ ],
+ "summary": "NEVER perform a digital vaginal examination before ultrasound excludes placenta praevia; resuscitate maternal haemodynamics aggressively, give RhIG if Rh-negative, and deliver urgently by C-section for maternal instability, severe bleeding, or fetal distress.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Placenta praevia: painless, bright-red vaginal bleeding in 2nd/3rd trimester; soft, non-tender uterus; high presenting part or malpresentation.",
+    "Placental abruption: painful, dark-red bleeding (or concealed haemorrhage with shock out of proportion to visible blood), woody hard tender uterus, frequent uterine contractions, and fetal distress/demise.",
+    "Risk factors: prior C-section/uterine surgery (also screen for placenta accreta spectrum), smoking, hypertension/pre-eclampsia, trauma, multiparity."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "STRICTLY AVOID digital vaginal examination until transabdominal/transvaginal ultrasound rules out placenta praevia.",
+    "Secure two large-bore (16 to 18G) IV cannulae, start isotonic crystalloids, and send blood for type & crossmatch (4 units PRBC), CBC, coagulation profile (fibrinogen, PT/aPTT), and Kleihauer-Betke if Rh-negative.",
+    "Apply continuous fetal heart monitoring (CTG) and maternal vital sign/urine output monitoring.",
+    "Activate massive transfusion protocol (1:1:1 PRBC:FFP:platelets + cryoprecipitate if fibrinogen <200 mg/dL) for haemodynamic instability or DIC."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Transabdominal followed by gentle transvaginal ultrasound (gold standard for placental edge-to-os distance; colour Doppler for accreta/vasa praevia). Note: abruption is a clinical diagnosis, normal USG does NOT rule out abruption.",
+    "CBC, blood group/crossmatch, PT/INR, aPTT, serum fibrinogen (<200 mg/dL predicts severe haemorrhage/DIC), RFT, LFT.",
+    "Continuous CTG (fetal status)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Unstable mother, severe haemorrhage, or category III FHR tracing: Immediate resuscitation and emergency caesarean delivery (regardless of gestational age).",
+    "Stable placenta praevia (<34 wk, mild/stopped bleed): Inpatient observation, antenatal corticosteroids, iron optimisation; planned C-section at 36 to 37+6 weeks (34 to 35+6 weeks if accreta suspected).",
+    "Abruption with live fetus: Emergency C-section if fetal distress or severe abruption; vaginal delivery only if mild/stable with reassuring CTG and imminent delivery. Abruption with fetal demise: vaginal delivery preferred if mother is stable and coagulopathy is corrected.",
+    "Give anti-D immunoglobulin (RhIG) within 72 hours to all Rh-negative unsensitised mothers."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL patients with antepartum haemorrhage (>20 weeks) require immediate hospital admission to a facility with 24/7 blood bank, C-section, and NICU capability.",
+    "Refer suspected placenta accreta spectrum (prior C-section + anterior low placenta) early to a tertiary multidisciplinary centre."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Performing a digital PV exam before ultrasound confirms placental location (can provoke catastrophic torrential haemorrhage).",
+    "Ruling out placental abruption because an ultrasound did not show a retroplacental clot (ultrasound sensitivity is <50%).",
+    "Underestimating concealed haemorrhage in abruption when BP looks normal initially due to maternal physiological compensation."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Antenatal corticosteroids (24 to 34 weeks, if stable/expectant)",
+   "dose": "Betamethasone 12 mg IM q24h x 2 doses OR Dexamethasone 6 mg IM q12h x 4 doses."
+  },
+  {
+   "name": "Fetal neuroprotection (<32 weeks, imminent delivery)",
+   "dose": "Magnesium sulphate 4 g IV load over 20 min, then 1 g/h IV infusion (max 24 h)."
+  },
+  {
+   "name": "Rh-negative mother",
+   "dose": "Anti-D immunoglobulin (RhIG) 300 mcg IM within 72 hours (adjust dose by Kleihauer-Betke)."
+  },
+  {
+   "name": "Tranexamic acid (if active PPH/severe haemorrhage at delivery)",
+   "dose": "1 g IV over 10 min within 3 hours; repeat 1 g if bleeding continues after 30 min."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce MgSO4 maintenance/monitor reflexes & urine output closely in renal impairment; adjust tranexamic acid if CrCl <30 mL/min."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Avoid tocolytics in active severe bleeding or abruption."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Placenta Praevia and Placenta Accreta: Diagnosis and Management: Green-top Guideline No. 27a",
+   "year": 2019,
+   "url": "https://doi.org/10.1111/1471-0528.15306"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

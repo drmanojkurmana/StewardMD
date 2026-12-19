@@ -7889,9 +7889,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       });
       return out;
     }
-    // Phase 2 — streaming is ON by default (self-falls-back on any failure); set localStorage
-    // smd_maik_stream="0" to force the classic non-stream path.
-    function maikStreamOn() { try { return localStorage.getItem("smd_maik_stream") !== "0"; } catch (e) { return true; } }
     function maikKbPreviewOn() { try { return localStorage.getItem("smd_maik_kb_preview") !== "0"; } catch (e) { return true; } }
     // Diagnostics: when smd_maik_perf="1" (Settings › Interface › "AI response timing"), MaiK prints
     // first-token + full-answer time under each answer so real-device / native TTFT is readable.
@@ -8922,6 +8919,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         tryB.addEventListener("click", function () {
           if (_maikBusy) return;
           var bub = think.closest(".maik-b") || think; try { bub.remove(); } catch (e) {}
+          _maikWrite = true;
           runClinical(question, question, depth, active, topicLabel);
         });
         think.appendChild(tryB);
@@ -9000,6 +8998,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else { think.innerHTML = full; }   // always open in full: no "Show more" fold (owner 2026-12-16)
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
+      if (r && r.ask) think.insertAdjacentHTML("beforeend", '<div class="maik-refine maik-ask"><div class="maik-refine-lbl">Still want MaiK to write an answer?</div><div class="maik-followups">' +
+        '<button type="button" class="maik-fu" style="min-height:48px" data-maik-write="' + maikEscH(question) + '" data-depth="' + maikEscH(depth || "") + '" data-topic="' + maikEscH(topicLabel || "") + '">Write answer</button></div></div>');
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
       // UpToDate-style LLM refinement chips first (primary), then the KB-derived follow-ups.
@@ -9136,12 +9136,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { if (window.SMD_MAIK_ENGINE && window.SMD_MAIK_ENGINE.effective) eng = window.SMD_MAIK_ENGINE.effective() + ((window.SMD_MAIK_ENGINE.activePack && window.SMD_MAIK_ENGINE.activePack()) || ""); } catch (e) {}
       return maikNorm(q) + "|" + eng + "|" + maikLenPref() + (active ? "|case" : "");
     }
+    var _maikWrite = false;   // one-shot: the doctor asked for a written answer, so skip the saved and Knowledge Base answers
     function runClinical(question, retrieval, depth, active, topicLabel) {
       depth = maikApplyLen(depth);   // the length preference rides the depth channel (Short / Balanced / Detailed)
+      var _write = _maikWrite || _maikRegen; _maikWrite = false;
       var userQ = _maikUserQ || question; _maikUserQ = null;   // what the clinician typed, before any topic prefix
       var _isProofFu = _maikProofFuCase; _maikProofFuCase = false;
       var cacheKey = maikCacheKey(question, active);
-      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
+      if (!active && !_write && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
       _maikBusy = true; maikSetSendMode(true);
       var think = bubble("ai", maikBufferHTML("Searching StewardMD knowledge", "maik-thinking"));
       // Tie the answer to the CONVERSATION, not this sheet instance. If the user closes MaiK and reopens
@@ -9180,13 +9182,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         _maikDone = true; _clearStages(); clearTimeout(_maikTO); _fsResume();
         try {
           var h = _live(), s = h.querySelector(".maik-streaming");
-          var pv = h.querySelector(".maik-kbpreview");
           if (s && s.textContent.trim()) {
             var c = s.querySelector(".maik-caret"); if (c) c.parentNode.removeChild(c);
             s.className = "maik-stopped-answer";
-            h.insertAdjacentHTML("beforeend", '<div class="maik-stopped">Stopped</div>');
-          } else if (pv) {
-            var pvh = pv.querySelector(".maik-kbpreview-h"); if (pvh) pvh.textContent = "From the StewardMD Knowledge Base";
             h.insertAdjacentHTML("beforeend", '<div class="maik-stopped">Stopped</div>');
           } else {
             h.innerHTML = '<div class="maik-welcome">Stopped.</div>';
@@ -9266,7 +9264,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { _tw.removeAttribute("data-mg"); } catch (e) {}
           _persist();
           var _rl = _tw.querySelector(".maik-retry");
-          if (_rl) _rl.addEventListener("click", function (ev) { ev.preventDefault(); try { _tw.parentNode && _tw.parentNode.removeChild(_tw); } catch (e) {} runClinical(question, retrieval, depth, active, topicLabel); });
+          if (_rl) _rl.addEventListener("click", function (ev) { ev.preventDefault(); try { _tw.parentNode && _tw.parentNode.removeChild(_tw); } catch (e) {} _maikWrite = true; runClinical(question, retrieval, depth, active, topicLabel); });
         } catch (e) {}
         _maikBusy = false; maikSetSendMode(false);
         try { console.warn("[MaiK] knowledge search timed out after " + MAIK_TO_MS + "ms with no progress:", question); } catch (e) {}
@@ -9415,12 +9413,18 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             // Paint at most every 50 ms, always the latest text (audit T47): every chunk used to re-render
             // the whole answer's markdown. The first chunk paints at once. A pending paint never runs after
             // Stop or once the final answer is being rendered.
+            // Words always appear progressively (owner, 2026-12-20): a whole answer landing in one piece
+            // (offline card, lookup, replay, buffered stream) is still revealed over at most about 3 s.
             _paintAcc = acc;
             if (_paintT) return;
             var paint = function () {
               _paintT = null;
-              if (_maikStopped || _streamFinal) return;
-              var _accS = maikStripMarkers(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
+              var _len = _paintAcc.length;
+              if (_maikStopped || _timedOut || _streamFinal || _shown >= _len) { if (_typedDone) { var _td = _typedDone; _typedDone = null; _td(); } return; }
+              _shown = document.hidden ? _len : Math.min(_len, _shown + Math.max(30, Math.ceil((_len - _shown) / 25)));
+              while (_shown < _len && !/\s/.test(_paintAcc.charAt(_shown))) _shown++;
+              _paintT = (_shown < _len || _typedDone) ? setTimeout(paint, 50) : null;
+              var _accS = maikStripMarkers(_paintAcc.slice(0, _shown)).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
@@ -9430,7 +9434,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             };
             if (!_paintedOnce) { _paintedOnce = true; paint(); } else { _paintT = setTimeout(paint, 50); }
           };
-          var _paintAcc = "", _paintT = null, _paintedOnce = false, _streamFinal = false;
+          var _paintAcc = "", _paintT = null, _paintedOnce = false, _streamFinal = false, _shown = 0, _typedDone = null;
+          // Resolves once every word of the finished answer has been typed out (or the turn was stopped).
+          var _typeOut = function (r) {
+            if (!r || r.error || !r.text || _maikDone) return r;
+            return new Promise(function (res) { _typedDone = function () { res(r); }; onDelta(String(r.text)); });
+          };
           // Streaming on every platform: explainGroundedStream (reasoning.js) streams on web and, on native,
           // through the pristine WebView fetch/XHR to the absolute API origin (audit T14); if the stream
           // stalls or fails it falls back to the bounded whole-answer call and a typewriter replay.
@@ -9447,7 +9456,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           function finishKB(kb, pkgForKb, label) {
             _streamStarted = true; _clearStages();
             var _h = _live();
-            maikRenderAnswer(_h, { text: kb.text, mode: "kb", kb: true, confidence: kb.confidence, intent: kb.intent }, pkgForKb, active, cacheKey, topicLabel, question, depth, assume);
+            maikRenderAnswer(_h, { text: kb.text, mode: "kb", kb: true, ask: kb.ask,confidence: kb.confidence, intent: kb.intent }, pkgForKb, active, cacheKey, topicLabel, question, depth, assume);
             // Trust signal: a qualitative KB-match confidence chip. "Lower → verify" is the honest,
             // cite-or-abstain client cue (a doctor should know when the match is only moderate).
             try {
@@ -9658,7 +9667,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               w.appendChild(up); w.appendChild(dn); host.appendChild(w);
             } catch (e) {}
           }
-          var _pvKB = null;   // the Knowledge Base preview on screen while the model writes (see _strictKB)
           function _gemini() {
             try { _brainEnrichPkg(pkg); } catch (e) {}
             var _effort = effortTiersOn() ? maikEffortFromDepth(depth) : undefined;
@@ -9668,9 +9676,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _imgs = (window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudTake) ? window.__MAIK_IMAGES.cloudTake() : [];
             if (_imgs.length) _tier = undefined;   // an image answer is one full High answer, not a lazy lead
             var _imgOpt = _imgs.length ? _imgs : undefined;
-            var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt });
+            // Streaming is a hard rule with no off switch (owner, 2026-12-20).
+            var _ask = function () { return window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }, onDelta); };
+            var call = _ask();
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -9681,9 +9689,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }).catch(function () { return r; });
+              return _ask().catch(function () { return r; });
             });
-            return call.then(function (r) {
+            return call.then(_typeOut).then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
               // Stopped (audit T03): the request could not be recalled (CapacitorHttp ignores abort), so
               // its answer is dropped here. Rendering it overwrote "Stopped" and freed the composer while a
@@ -9694,7 +9702,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // Network gone (audit T18): the provider call resolves {error} rather than rejecting, so the
               // Knowledge Base fallback in .catch below never ran and the doctor got "MaiK is unavailable".
               // Answer from the on-device Knowledge Base instead, labelled as the offline answer.
-              if (r && r.error && _pvKB) { finishKB(_pvKB, pkg, "preview"); return; }   // the KB preview already on screen stays as the answer
               if (r && r.error && !active && window.MaiKKB && /timeout|fetch|network|load failed|offline|internet|connection/i.test(String(r.error))) {
                 try { var _kbN = window.MaiKKB.compose(question, pkg, {}); if (_kbN && _kbN.text) { maikBuddyCue("offline"); finishKB(_kbN, pkg, "offline"); return; } } catch (e) {}
               }
@@ -9788,7 +9795,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             } catch (e) {}
             return null;
           }
-          var _kbOn = window.MaiKKB && maikKB() && !active && !maikLLMFirst();   // LLM-first: skip templated-KB short-circuits, answer via Gemini with the KB as grounding
+          var _kbOn = window.MaiKKB && maikKB() && !active && !_write && !maikLLMFirst();  // LLM-first: skip templated-KB short-circuits, answer via Gemini with the KB as grounding
           // ── CLINICAL DIALOGUE MANAGER (above the router): an underspecified BROAD concept (meningitis,
           // diabetes, shock…) must NOT silently answer an arbitrary subtype. Prefer a general overview +
           // subtype drill-down chips; ask ONE clarification only when the KB has no safe general answer.
@@ -9827,22 +9834,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _lf = _strictKB();
             if (_lf) { finishKB(_lf, pkg, "instant"); return; }                            // deterministic, unambiguous → instant, no Vertex
           }
-          // Knowledge Base preview (audit section 8: show the zero-token answer first). In LLM-first mode the
-          // model writes every answer, so an exact, unambiguous KB match (the same gate as the instant path
-          // above) is shown at once, labelled as a preview; the model's first words replace it, and if the
-          // model call fails the preview becomes the answer. Flag smd_maik_kb_preview, default ON; "0" = off.
-          if (!_kbOn && !active && window.MaiKKB && maikKB() && maikKbPreviewOn()) {
-            _pvKB = _strictKB();
-            if (_pvKB) {
-              try {
-                _streamStarted = true; _clearStages();
-                var _pvT = maikParseRefine(maikStripMarkers(String(_pvKB.text).trim())).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
-                _pvT = _pvS.detail ? (_pvS.lead + "\n\n" + _pvS.detail) : _pvS.lead;
-                var _pvMd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_pvT) : maikEscH(_pvT);
-                _live().innerHTML = '<div class="maik-kbpreview"><div class="maik-kbpreview-h">From the StewardMD Knowledge Base. MaiK is writing the full answer.</div>' + _pvMd + '</div>';
-                scroll();
-              } catch (e) {}
-            }
+          // An exact Knowledge Base match (same gate as the instant path) ends the turn and asks whether MaiK
+          // should still write an answer (owner, 2026-12-20). Off: smd_maik_kb_preview = "0".
+          // An attached photo needs the model, so it never stops here.
+          var _hasImg = false; try { _hasImg = !!(window.__MAIK_IMAGES.attached().length || window.__MAIK_IMAGES.cloudPending().length); } catch (e) {}
+          if (!_kbOn && !_write && !active && !_hasImg && window.MaiKKB && maikKB() && maikKbPreviewOn()) {
+            var _pvKB = _strictKB();
+            if (_pvKB) { _pvKB.ask = true; finishKB(_pvKB, pkg, "preview"); return; }
           }
           // ── V4 — the UNIVERSAL SEMANTIC ROUTER runs on EVERY query (cached): parse the medical meaning
           // → canonical concept + intent → deterministic KB retrieval keyed on that concept; genuine
@@ -11080,6 +11078,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         runClinical(npQ, npQ, npD, maikActiveCase(), maikV2() ? maikCanonTopic(npQ) : npQ);
         return;
       }
+      var wr = ev.target && ev.target.closest ? ev.target.closest("[data-maik-write]") : null;
+      if (wr) {
+        ev.preventDefault();
+        if (_maikBusy) return;
+        var wq = wr.getAttribute("data-maik-write") || "", wc = wr.closest(".maik-ask");
+        if (wc) wc.remove();
+        _maikWrite = true;
+        runClinical(wq, wq, wr.getAttribute("data-depth") || undefined, maikActiveCase(), wr.getAttribute("data-topic") || wq);
+        return;
+      }
       var anyway = ev.target && ev.target.closest ? ev.target.closest("[data-maik-anyway]") : null;
       if (anyway) {
         ev.preventDefault();
@@ -11087,6 +11095,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (anyway.hasAttribute("data-maik-ptnoask")) { try { localStorage.setItem("smd_maik_ptask", "0"); toast("MaiK will answer patient cases directly. Start Case and Dx My Patient stay on the home screen."); } catch (e) {} }
         var aq = anyway.getAttribute("data-maik-anyway") || "";
         var acard = anyway.closest(".maik-dosecard"); if (acard) acard.querySelector(".maik-dose-acts").remove();
+        _maikWrite = true;
         runClinical(aq, aq, "concise", maikActiveCase(), maikV2() ? maikCanonTopic(aq) : aq);
         return;
       }

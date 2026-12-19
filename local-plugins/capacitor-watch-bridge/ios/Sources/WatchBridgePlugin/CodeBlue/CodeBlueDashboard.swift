@@ -26,6 +26,8 @@ struct CodeBlueDashboard: View {
     private let blue = Color(red: 0.39, green: 0.71, blue: 1)
     private let surface = Color(red: 0.065, green: 0.10, blue: 0.15)
     private var p: CodeBluePresentation { .init(state: state, connected: connected, receivedAt: receivedAt, now: now) }
+    private var isStaleRunning: Bool { state.running && !p.isFresh }
+    private var isEndedUnknownTime: Bool { !state.running && p.hasRecord && receivedAt == nil }
     private var events: [CodeEvent] {
         state.events.sorted { $0.elapsed > $1.elapsed }.filter {
             filter == "All" || (filter == "Shocks" && $0.kind == .shock) ||
@@ -37,6 +39,9 @@ struct CodeBlueDashboard: View {
     var body: some View {
         VStack(spacing: 0) {
             header.fixedSize(horizontal: false, vertical: true).layoutPriority(1)
+            if isStaleRunning {
+                staleBanner.fixedSize(horizontal: false, vertical: true).layoutPriority(1)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     connection
@@ -67,9 +72,10 @@ struct CodeBlueDashboard: View {
             Image(systemName: "waveform.path.ecg")
                 .font(.system(size: 23, weight: .semibold)).foregroundStyle(blue)
                 .frame(width: 46, height: 46).background(blue.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
-            VStack(alignment: .leading, spacing: 3) {
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Code Blue").font(.title2.weight(.bold))
-                Text("COMMAND CENTER").font(.system(size: 10, weight: .semibold)).tracking(2).foregroundStyle(muted)
+                Text("Command center").font(.caption).foregroundStyle(muted)
             }
             Spacer(minLength: 8)
             Button(action: onClose) {
@@ -80,6 +86,33 @@ struct CodeBlueDashboard: View {
         .padding(.horizontal, 20).padding(.vertical, 14)
         .background(surface)
         .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.08)).frame(height: 1) }
+    }
+
+    /// Pinned above the scroll area so stale state stays visible while scrolling the timeline.
+    private var staleBanner: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.title3)
+                .foregroundStyle(.orange)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(receivedAt == nil ? "Stale session · timestamp unknown" : "Stale watch session")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.orange)
+                Text("\(p.syncLabel). Clock and estimates are paused at the last snapshot.")
+                    .font(.caption)
+                    .foregroundStyle(ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.16))
+        .overlay(alignment: .bottom) { Rectangle().fill(Color.orange.opacity(0.55)).frame(height: 1) }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(receivedAt == nil ? "Stale session, timestamp unknown" : "Stale watch session"). \(p.syncLabel). Clock and estimates are paused at the last snapshot.")
     }
 
     private var connection: some View {
@@ -94,44 +127,68 @@ struct CodeBlueDashboard: View {
                         .accessibilityLabel("Last reported watch battery \(Int(min(1, max(0, state.batteryLevel)) * 100)) percent")
                 }
             }
-            if state.running && !p.isFresh {
-                notice("Updates delayed", "Showing the last watch snapshot. Timers and motion estimates are not live.", icon: "wifi.exclamationmark", tint: .orange)
+            if isEndedUnknownTime {
+                notice("Update time unknown", "This saved snapshot has no watch timestamp.", icon: "clock.badge.questionmark", tint: .orange)
             }
         }
     }
 
     private var timer: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                Label(p.status, systemImage: state.running && p.isFresh ? "record.circle" : "clock")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(state.running && p.isFresh ? blue : muted)
+            HStack(spacing: 8) {
+                Label(p.status, systemImage: state.running && p.isFresh ? "record.circle" : (isStaleRunning ? "exclamationmark.triangle.fill" : "clock"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isStaleRunning ? .orange : (state.running && p.isFresh ? blue : muted))
                 Spacer()
-                Text("CYCLE \(state.cycle)").font(.caption.weight(.semibold)).foregroundStyle(muted)
+                if isStaleRunning {
+                    Text("Not live")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Color.orange, in: Capsule())
+                }
+                Text("Cycle \(state.cycle)").font(.caption.weight(.semibold)).foregroundStyle(muted)
             }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .bottom, spacing: 20) { elapsed; Spacer(); rhythm }
                 VStack(alignment: .leading, spacing: 16) { elapsed; rhythm }
             }
-            Text(p.syncLabel).font(.caption).foregroundStyle(muted)
+            Text(p.syncLabel)
+                .font(.caption)
+                .foregroundStyle(isStaleRunning ? .orange : muted)
         }
         .padding(20)
-        .background(LinearGradient(colors: [blue.opacity(0.12), surface], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(blue.opacity(0.2)))
+        .background(surface, in: RoundedRectangle(cornerRadius: 24))
+        .overlay(
+            RoundedRectangle(cornerRadius: 24)
+                .strokeBorder(isStaleRunning ? Color.orange.opacity(0.65) : blue.opacity(0.22), lineWidth: isStaleRunning ? 1.5 : 1)
+        )
     }
 
     private var elapsed: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(TimeFormat.mmss(state.elapsed)).font(.system(size: 58, weight: .semibold, design: .rounded)).monospacedDigit()
-                .accessibilityLabel("Elapsed time \(TimeFormat.mmss(state.elapsed))")
-            Text(state.running ? "ELAPSED TIME" : "RECORDED DURATION").font(.system(size: 10, weight: .semibold)).tracking(1.5).foregroundStyle(muted)
+            Text(TimeFormat.mmss(state.elapsed))
+                .font(.system(size: 58, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(isStaleRunning ? ink.opacity(0.75) : ink)
+                .accessibilityLabel("\(isStaleRunning ? "Last received elapsed time" : "Elapsed time") \(TimeFormat.mmss(state.elapsed))")
+            Text(state.running ? (isStaleRunning ? "Last received elapsed time" : "Elapsed time") : "Recorded duration")
+                .font(.caption)
+                .foregroundStyle(isStaleRunning ? .orange : muted)
         }
     }
 
     private var rhythm: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(state.running ? p.rhythmCountdown : "Ended").font(.title2.weight(.semibold)).monospacedDigit().foregroundStyle(blue)
-            Text(state.running ? "to rhythm check" : "session").font(.caption).foregroundStyle(muted)
-        }.padding(.bottom, 4)
+            Text(state.running ? p.rhythmCountdown : "Ended")
+                .font(.title2.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(isStaleRunning ? .orange : blue)
+            Text(state.running ? (isStaleRunning ? "at last snapshot" : "to rhythm check") : "session")
+                .font(.caption).foregroundStyle(muted)
+        }
+        .padding(.bottom, 4)
+        .accessibilityElement(children: .combine)
     }
 
     private var measurements: some View {
@@ -140,12 +197,17 @@ struct CodeBlueDashboard: View {
                 notice("Pause detected · \(TimeFormat.mmss(state.pauseSeconds))", "Motion-based pause estimate" + (p.isFresh ? "" : " from last snapshot"), icon: "pause.circle.fill", tint: .orange)
             }
             HStack(alignment: .top, spacing: 12) {
-                metric(state.instantaneousRateCPM > 0 ? "\(state.instantaneousRateCPM)" : "--", "Rate /min · est.", icon: "waveform.path", tint: blue)
-                metric("\(state.compressionCount)", "Compressions · est.", icon: "hand.raised.fingers.spread", tint: ink)
+                metric(state.instantaneousRateCPM > 0 ? "\(state.instantaneousRateCPM)" : "--",
+                       isStaleRunning ? "Rate /min (last snapshot)" : "Rate /min (est.)",
+                       icon: "waveform.path", tint: isStaleRunning ? .orange : blue)
+                metric("\(state.compressionCount)",
+                       isStaleRunning ? "Compressions (last snapshot)" : "Compressions (est.)",
+                       icon: "hand.raised.fingers.spread", tint: isStaleRunning ? ink.opacity(0.8) : ink)
             }
             if !state.paused && p.isFresh && state.coachZone != .idle {
                 HStack {
                     Image(systemName: state.coachZone == .onTarget ? "metronome" : "arrow.up.arrow.down")
+                        .accessibilityHidden(true)
                     Text(RateCoach.guidance(state.coachZone)).fontWeight(.semibold)
                     Spacer()
                     Text("Rate guidance").foregroundStyle(muted)
@@ -156,12 +218,13 @@ struct CodeBlueDashboard: View {
 
     private func metric(_ value: String, _ title: String, icon: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Image(systemName: icon).foregroundStyle(tint).font(.headline)
+            Image(systemName: icon).foregroundStyle(tint).font(.headline).accessibilityHidden(true)
             Text(value).font(.system(size: 32, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(tint)
                 .minimumScaleFactor(0.6).lineLimit(1)
             Text(title).font(.caption).foregroundStyle(muted).fixedSize(horizontal: false, vertical: true)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
             .background(surface, in: RoundedRectangle(cornerRadius: 18))
+            .accessibilityElement(children: .combine)
     }
 
     private var counters: some View {
@@ -178,7 +241,9 @@ struct CodeBlueDashboard: View {
         VStack(spacing: 4) {
             Text("\(count)").font(.title2.weight(.semibold)).monospacedDigit().foregroundStyle(tint)
             Text(title).font(.caption).foregroundStyle(muted)
-        }.frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 
     private var standby: some View {
@@ -281,7 +346,7 @@ struct CodeBlueDashboard: View {
     private var actionDock: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("RECORD AN EVENT").font(.system(size: 10, weight: .semibold)).tracking(1.5).foregroundStyle(muted)
+                Text("Record an event").font(.caption.weight(.semibold)).foregroundStyle(muted)
                 Spacer()
                 Text("Log only").font(.caption2).foregroundStyle(muted)
             }
@@ -291,7 +356,11 @@ struct CodeBlueDashboard: View {
                 action("Rhythm", "waveform.path.ecg", blue, onRhythm)
                 action("ROSC", "heart.fill", .mint, onROSC)
             }
-            if !p.isFresh { Text("Event times use the last received watch clock.").font(.caption2).foregroundStyle(.orange) }
+            if !p.isFresh {
+                Label("Stale watch clock. Logged events use the last received time.", systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.orange)
+            }
         }.padding(.horizontal, 16).padding(.vertical, 12)
             .background(surface)
             .overlay(alignment: .top) { Rectangle().fill(.white.opacity(0.1)).frame(height: 1) }

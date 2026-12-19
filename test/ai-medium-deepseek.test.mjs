@@ -56,12 +56,14 @@ function fakeKv(seed = {}) {
 }
 
 const flush = () => new Promise((r) => setImmediate(r));
-async function waitUntilCond(pred, maxTurns = 50) {
-  for (let i = 0; i < maxTurns; i++) {
-    if (pred()) return;
-    await flush();
+// Authentication runs on real time before the simulated streaming clock starts.
+const realTimeout = globalThis.setTimeout;
+async function waitUntilCond(pred) {
+  const deadline = performance.now() + 5000;
+  while (!pred()) {
+    if (performance.now() >= deadline) throw new Error("mock stream did not start within 5 seconds");
+    await new Promise((resolve) => realTimeout(resolve, 2));
   }
-  throw new Error("condition not met after " + maxTurns + " turns");
 }
 
 const Q = {

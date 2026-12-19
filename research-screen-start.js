@@ -313,6 +313,7 @@
       topicNote: "",
       topicAppliedStamp: "",
       planSavedFromDisk: false,
+      ssUsingExamples: true,
 
       /* IEC form state */
       iecOpen: false,
@@ -717,6 +718,9 @@
       var hasDrop = ssHasDropout();
       var dropPct = Math.round((Number(inp.dropout) || 0) * 100);
       h.push('    <div class="rmd-data-box" style="margin-top:8px;">');
+      if (st.ssUsingExamples) {
+        h.push('      <div class="rmd-banner rmd-banner-warn" role="status" data-rmd-ss-example-note="1" style="margin:0 0 8px;">Using example starting values (not your study data). Replace and confirm each number before copying into your synopsis.</div>');
+      }
       h.push('      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
       if (r.cases != null) {
         h.push('        <div><strong style="font-size:16px;">' + r.cases + ' cases</strong> <span class="rmd-mut">and ' + r.controls + ' controls (' + r.total + ' total)</span></div>');
@@ -773,7 +777,12 @@
       st = defaultPlanState();
       st.projectId = proj.id;
       st.planSavedFromDisk = loadSaved(proj.id);
-      if (!st.planSavedFromDisk) st.aim = defaultAimForProject(proj);
+      if (st.planSavedFromDisk) {
+        st.ssUsingExamples = false;
+      } else {
+        st.aim = defaultAimForProject(proj);
+        st.ssUsingExamples = true;
+      }
       maybeApplyTopicPrefill(proj.id);
     }
     maybeApplyTopicPrefill(proj.id);
@@ -812,6 +821,12 @@
     h.push('      <h3 class="rmd-card-heading">Sample size (how many patients you need)</h3>');
     h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
     h.push('    </div>');
+    if (st.ssUsingExamples) {
+      h.push('    <div class="rmd-banner rmd-banner-warn" role="status" id="rmdSsExampleBanner" data-rmd-ss-example-banner="1" style="margin:8px 0;">');
+      h.push('      <span><strong>Example starting values shown</strong> (not your study data). Replace and confirm every number using a similar published study or your pilot before saving.</span>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:36px;margin-top:4px;">Confirm these values</button>');
+      h.push('    </div>');
+    }
 
     // Study aim picker
     h.push('    <div class="rmd-field">');
@@ -829,11 +844,11 @@
     h.push('    <div class="rmd-form-row">');
     if (st.aim === "two_proportions") {
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_p1">Group 1 proportion (p1) (e.g. 0.30 for 30%)</label>');
+      h.push('        <label for="rmd_ss_p1">Group 1 proportion (p1) (example: 0.30 for 30% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_p1" step="0.01" min="0.001" max="0.999" value="' + esc(inp.p1) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_p2">Group 2 proportion (p2) (e.g. 0.15 for 15%)</label>');
+      h.push('        <label for="rmd_ss_p2">Group 2 proportion (p2) (example: 0.15 for 15% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_p2" step="0.01" min="0.001" max="0.999" value="' + esc(inp.p2) + '">');
       h.push('      </div>');
     } else if (st.aim === "two_means") {
@@ -908,7 +923,7 @@
       h.push('        <input type="number" id="rmd_ss_spec" step="0.01" min="0.01" max="0.99" value="' + esc(inp.specificity) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_prev">Expected disease prevalence (e.g. 0.30 for 30%)</label>');
+      h.push('        <label for="rmd_ss_prev">Expected disease prevalence (example: 0.30 for 30% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_prev" step="0.01" min="0.01" max="0.99" value="' + esc(inp.prevalence) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
@@ -931,7 +946,7 @@
       h.push('      </div>');
     }
     h.push('      <div class="rmd-field">');
-    h.push('        <label for="rmd_ss_dropout">Loss to follow-up (dropout) (e.g. 0.10 for 10%)</label>');
+    h.push('        <label for="rmd_ss_dropout">Loss to follow-up (dropout) (example: 0.10 for 10% - confirm)</label>');
     h.push('        <input type="number" id="rmd_ss_dropout" step="0.05" min="0" max="0.5" value="' + esc(inp.dropout) + '">');
     h.push('      </div>');
     if (st.aim === "single_proportion") {
@@ -1393,6 +1408,9 @@
         if (el) {
           el.oninput = function () {
             st.ssInputs[item.k] = this.value;
+            st.ssUsingExamples = false;
+            var exBan = container.querySelector("#rmdSsExampleBanner");
+            if (exBan && exBan.parentNode) exBan.parentNode.removeChild(exBan);
             st.ssResult = calculateSampleSize();
             var ssOut = container.querySelector("#rmdSsResult");
             if (ssOut) {
@@ -1415,6 +1433,10 @@
       if (st.ssResult && st.ssResult.paragraph) {
         copyToClipboard(st.ssResult.paragraph, container, "Synopsis paragraph copied.");
       }
+    });
+    on('[data-rmd="ss-confirm-examples"]', function () {
+      st.ssUsingExamples = false;
+      render(container);
     });
 
     // Copy Choosing controls methods paragraph

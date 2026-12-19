@@ -1,0 +1,116 @@
+{
+ "id": "infant-colic-and-reflux",
+ "title": "Infant colic and reflux",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "aliases": [
+  "Infant colic and reflux",
+  "infant colic",
+  "reflux in infants",
+  "infant reflux",
+  "Infantile colic",
+  "GERD in infants",
+  "Happy spitter"
+ ],
+ "summary": "Rule out surgical and infectious red flags first, reassure parents that physiologic reflux ('happy spitter') and colic are self-limiting, and avoid routine PPIs or H2 blockers unless true erosive GERD is proven.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Infant colic: paroxysmal inconsolable crying >=3 hours/day, >=3 days/week in an otherwise thriving infant aged 2 weeks to 4 months (peaks at 6 weeks, resolves by 3 to 4 months).",
+    "Physiologic GER: effortless post-feed spitting up/regurgitation in a thriving, content infant ('happy spitter'), resolving by 12 to 18 months.",
+    "GERD (pathologic): reflux causing poor weight gain/FTT, feeding refusal, arching/Sandifer posture, haematemesis, or recurrent aspiration/apnoea.",
+    "Red flags: bilious vomiting, forceful projectile vomiting (pyloric stenosis), bloody stools, abdominal distension, fever, lethargy, bulging fontanelle, or onset >6 months."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Plot weight, length, and head circumference on WHO growth charts to confirm healthy weight gain.",
+    "Examine abdomen, hernial orifices, fontanelle, cornea (rule out corneal abrasion), and fingers/toes (rule out hair tourniquet) in an acutely crying infant.",
+    "Assess feeding volume and technique, overfeeding and poor burping are frequent reversible causes.",
+    "Screen caregiver stress and fatigue to prevent shaken baby syndrome."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "No routine investigations, barium swallow, or ultrasound for uncomplicated colic or physiologic GER.",
+    "If projectile non-bilious vomiting at 3 to 8 weeks: abdominal ultrasound for hypertrophic pyloric stenosis.",
+    "If bilious vomiting: urgent upper GI contrast series to exclude malrotation with midgut volvulus."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line (both colic and GER): Parental reassurance, avoid overfeeding (smaller more frequent feeds), burp well, keep infant upright for 20 to 30 min after feeds while awake, always place supine to sleep.",
+    "Consider thickened feeds (rice cereal or commercial AR formula) for troublesome regurgitation.",
+    "If cow's milk protein allergy (CMPA) is suspected (eczema, bloody/mucoid stools, severe irritability): 2 to 4 week trial of maternal dairy elimination (breastfed) or extensively hydrolysed formula.",
+    "Do NOT prescribe PPIs, H2 blockers, domperidone, metoclopramide, or simethicone for routine colic or uncomplicated GER.",
+    "No routine drugs for colic or uncomplicated physiologic GER (PPIs do not reduce crying or non-acid reflux and increase respiratory/GI infection risk)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Bilious vomiting, projectile vomiting with dehydration, GI bleeding, apnoea/BRUE, or fever/lethargy (urgent hospital admission).",
+    "Failure to thrive, persistent feeding aversion, or reflux persisting beyond 12 to 18 months (refer to pediatric gastroenterology)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing PPIs (omeprazole/lansoprazole) or prokinetics (domperidone, QT prolongation risk) for a thriving 'happy spitter' or colicky baby.",
+    "Advising prone sleeping for reflux (increases SIDS risk, always supine).",
+    "Missing a hair tourniquet, incarcerated hernia, or UTI in an acutely inconsolable infant."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Proven GERD / erosive oesophagitis only (specialist-guided 4 to 8 week trial, then taper/stop)",
+   "dose": "Omeprazole 0.7 to 1 mg/kg/day (up to 1.5 to 2 mg/kg/day) PO OD 30 min before first feed."
+  },
+  {
+   "name": "Probiotic option (breastfed colic only)",
+   "dose": "Lactobacillus reuteri DSM 17938 5 drops (10^8 CFU) PO OD x 21 days may modestly reduce crying."
+  },
+  {
+   "name": "Adult dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid magnesium/aluminium antacids in infants; omeprazole needs no renal adjustment."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "Maternal cow's milk elimination trial requires maternal calcium (1,000 mg/day) + vitamin D supplementation."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NASPGHAN and ESPGHAN",
+   "title": "Pediatric Gastroesophageal Reflux Clinical Practice Guidelines: Joint Recommendations of the North American Society for Pediatric Gastroenterology, Hepatology, and Nutrition and the European Society for Pediatric Gastroenterology, Hepatology, and Nutrition",
+   "year": 2018,
+   "url": "https://doi.org/10.1097/mpg.0000000000001889"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

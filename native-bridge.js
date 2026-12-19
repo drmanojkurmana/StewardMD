@@ -1247,7 +1247,7 @@
       (function go() {
         if (route === "codeblue") {
           var P2 = plugins(); var cbp = P2 && P2.WatchBridge;
-          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue().catch(function () {}); } catch (e) {} return; }
+          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue(window.SMD_WATCH_CHART ? window.SMD_WATCH_CHART() : {}).catch(function () {}); } catch (e) {} return; }
         }
         if (window.SMD_openRoute) { try { window.SMD_openRoute(route, ropts); } catch (e) {} return; }
         if (tries++ < 40) setTimeout(go, 250);
