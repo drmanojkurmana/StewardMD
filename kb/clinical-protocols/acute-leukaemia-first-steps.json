@@ -1,0 +1,118 @@
+{
+ "id": "acute-leukaemia-first-steps",
+ "title": "Acute leukaemia: first steps",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Acute leukaemia: first steps",
+  "acute leukaemia",
+  "acute leukemia",
+  "AML",
+  "APL",
+  "Acute myeloid leukaemia",
+  "Acute lymphoblastic leukaemia"
+ ],
+ "summary": "Treat as an urgent haematologic emergency: inspect the peripheral smear immediately (if Auer rods/promyelocytes suggest APL, start oral ATRA TODAY to prevent fatal brain haemorrhage), manage febrile neutropenia within 1 hour, prevent tumour lysis syndrome with IV hydration plus allopurinol/rasburicase, and refer immediately to tertiary haematology/oncology.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Rapid onset (days to weeks) of bone marrow failure: fatigue/pallor (anaemia), mucosal bleeding/petechiae (thrombocytopenia), and fever/infections (neutropenia).",
+    "Bone/joint pain (especially children with ALL), gingival hypertrophy (monocytic AML), lymphadenopathy, hepatosplenomegaly, or mediastinal mass (T-ALL -> airway/SVC risk).",
+    "CBC shows leukocytosis (or leukopenia/pancytopenia) with circulating blasts on peripheral smear.",
+    "Four immediate killers: (1) APL coagulopathy/DIC, (2) Febrile neutropenia/sepsis, (3) Tumour lysis syndrome (TLS), (4) Leukostasis (WBC >100,000/uL with hypoxia/confusion)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Inspect peripheral blood smear IMMEDIATELY; if hypergranular promyelocytes/Auer rods or severe DIC/hypofibrinogenaemia suggest APL -> give oral ATRA IMMEDIATELY before FISH/PCR returns and keep platelets >30,000 to 50,000 and fibrinogen >150 mg/dL.",
+    "If febrile (T >=38.0°C) with neutropenia: draw 2 blood cultures and give IV anti-pseudomonal beta-lactam (piperacillin-tazobactam or cefepime) WITHIN 1 HOUR.",
+    "Start aggressive IV hydration (2 to 3 L/m2/day without potassium!) + allopurinol (or rasburicase if high-risk TLS/uric acid >8 mg/dL, check G6PD first!) and monitor TLS labs q6 to 8h.",
+    "AVOID red blood cell transfusion if WBC >100,000/uL unless life-threatening hypoxia (RBCs dramatically worsen blood viscosity and precipitate fatal leukostasis stroke!)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC + manual peripheral blood smear, coagulation panel (PT/INR, aPTT, fibrinogen, D-dimer, urgent for APL/DIC).",
+    "TLS panel q6 to 8h: serum uric acid, potassium, phosphate, calcium, creatinine, LDH.",
+    "Bone marrow aspirate/biopsy (or peripheral blood if high blasts) for flow cytometry immunophenotyping (AML vs B-ALL vs T-ALL), cytogenetics, and molecular panel (PML-RARA, FLT3, NPM1, BCR-ABL1).",
+    "Chest X-ray (mediastinal mass in T-ALL), blood cultures if febrile, viral serology (HIV/HBV/HCV), baseline echocardiogram (before anthracyclines)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Immediate stabilisation of APL coagulopathy, sepsis, TLS, and leukostasis BEFORE definitive induction chemotherapy.",
+    "Leukostasis (WBC >100,000 with dyspnoea/confusion/priapism): Urgent cytoreduction with oral hydroxyurea (50 to 100 mg/kg/day) +/- leukapheresis (avoid leukapheresis in APL, worsens bleeding!).",
+    "Transfusion thresholds: Irradiated leucodepleted platelets if <10,000/uL (<20,000 if febrile; <30,000 to 50,000 if active bleeding or APL); PRBCs if Hb <7 to 8 g/dL (caution if hyperleukocytosis).",
+    "Definitive induction chemotherapy/targeted therapy (e.g., ATRA+ATO for APL; 7+3/venetoclax-azacitidine for AML; multi-agent protocol for ALL) initiated immediately by haematology/oncology."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "IMMEDIATE inpatient tertiary haematology/oncology admission for ALL patients with circulating blasts or suspected acute leukaemia.",
+    "Immediate ICU if leukostasis, TLS with hyperkalaemia/AKI, septic shock, CNS bleeding, or mediastinal mass causing airway compression."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Transfusing PRBCs to a patient with Hb 7.5 g/dL and WBC 150,000/uL (triggers fatal hyperviscosity/leukostasis stroke).",
+    "Waiting 3 to 5 days for PML-RARA PCR before starting ATRA in suspected APL (intracranial haemorrhage kills within 24 to 48 hours).",
+    "Giving rasburicase without checking G6PD status (causes severe haemolytic crisis and methaemoglobinaemia in G6PD deficiency) or giving steroids in suspected ALL before diagnostic immunophenotyping."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Suspected APL (START IMMEDIATELY)",
+   "dose": "All-trans retinoic acid (ATRA) 45 mg/m2/day PO divided BID (haematology)."
+  },
+  {
+   "name": "TLS prophylaxis (moderate risk)",
+   "dose": "Allopurinol 300 mg PO OD (child 10 mg/kg/day div TID, max 800 mg) + IV 0.9% NaCl / D5-0.45% NaCl 2 to 3 L/m2/day (no K+)."
+  },
+  {
+   "name": "High-risk TLS / uric acid >8 mg/dL (exclude G6PD deficiency first!)",
+   "dose": "Rasburicase 0.2 mg/kg IV (or fixed 3 to 6 mg IV in adults) once."
+  },
+  {
+   "name": "Febrile neutropenia (within 1 hour)",
+   "dose": "Piperacillin-tazobactam 4.5 g IV q6h OR Cefepime 2 g IV q8h (child: Cefepime 50 mg/kg IV q8h)."
+  },
+  {
+   "name": "Hyperleukocytosis cytoreduction (AML, non-APL)",
+   "dose": "Hydroxyurea 50 to 100 mg/kg/day PO (2 to 4 g/day div BID to TID)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce allopurinol (100 to 200 mg/day if CrCl <30); rasburicase needs no renal adjustment; adjust cefepime/piperacillin-tazobactam by CrCl."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "High-risk maternal/fetal emergency, ATRA is avoided in 1st trimester (teratogenic) unless life-threatening; manage via tertiary oncology-obstetrics MDT."
+  }
+ ],
+ "sources": [
+  {
+   "org": "BSH",
+   "title": "British Society for Haematology updated guidelines for the diagnosis and management of tumour lysis syndrome in adults and children with haematological malignancies: A focus on patient safety",
+   "year": 2025,
+   "url": "https://doi.org/10.1111/bjh.70092"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -716,7 +716,7 @@ test("simple vivax leads with chloroquine, severe vivax with IV artesunate, on b
 test("fresh questions 2026-12-19: emergencies and stable COPD open their page, near misses do not", () => {
   const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
   is("copd-stable-management", "68m copd stable, breathless on walking. which inhaler"); is("copd-exacerbation", "copd patient more breathless, sputum, spo2 82", "known copd was stable, now worse, spo2 80");
-  is("fever-in-under-5s", "fever with rash not fading on glass, 6 yr, drowsy. give what"); is("acute-bacterial-meningitis", "22m fever, rash not fading on glass, drowsy"); not("fever-in-under-5s", "fever, rash not fading on glass, diabetic, 6 yr, drowsy"); not("acute-bacterial-meningitis", "fever, petechiae, platelets 20000, dengue positive", "rash fades on pressure, fever");
+  is("meningitis-in-children", "fever with rash not fading on glass, 6 yr, drowsy. give what"); is("acute-bacterial-meningitis", "22m fever, rash not fading on glass, drowsy"); not("fever-in-under-5s", "fever, rash not fading on glass, diabetic, 6 yr, drowsy"); not("acute-bacterial-meningitis", "fever, petechiae, platelets 20000, dengue positive", "rash fades on pressure, fever");
   is("acute-ischaemic-stroke", "60m left face droop, arm weak 1 hr, sugar 110. next step"); not("acute-ischaemic-stroke", "face droop and arm weak 20 min, now fully normal", "face droop, cannot close eye, arm normal", "face droop arm weak 1 hr, ct shows bleed", "left arm weak, slurred 1 hr, sugar 38");
   is("acute-urinary-retention", "75m not passing urine since night, lower belly swelling. what to do"); is("cauda-equina-syndrome", "back pain, legs weak, not passed urine, bladder full");
   is("spontaneous-pneumothorax", "24m tall thin, sudden right chest pain, pneumothorax 3 cm on xray, breathless");
@@ -727,4 +727,15 @@ test("a non-selective beta-blocker in a patient with asthma is stopped first", a
   for (const r of [await safe("propranolol for prevention?", [{ q: "24f asthma and migraine, 5 attacks a month", a: "" }]), await safe("asthmatic 30m with essential tremor, can i start propranolol")]) { assert.match(r.text, /Propranolol in asthma:\*\* avoid/); assert.ok(r.bad.length); }
   assert.equal(await safe("no asthma, migraine 6 per month. propranolol dose"), null);
   assert.match((await safe("atenolol ok?", [{ q: "50m asthma and high bp", a: "" }])).text, /Atenolol in asthma:\*\* avoid unless there is no alternative/); assert.equal(await safe("no asthma, high bp. atenolol dose"), null);
+});
+
+test("the 177 disease pages: each opens by its name, and a sign named on the way does not take another illness's question", async () => {
+  const C = (await import("../maik-cards.js")).default, rd = (f) => JSON.parse(readFileSync(at(f), "utf8"));
+  const was = globalThis.fetch; globalThis.fetch = async (p) => ({ ok: true, json: async () => rd(String(p).split("?")[0]) });
+  try {
+    C.protocolOf("x"); await new Promise((r) => setTimeout(r, 50));
+    for (const [q, id] of [["kawasaki disease treatment", "kawasaki-disease"], ["how to treat piles", "haemorrhoids"], ["drug rash and dress", "drug-rash-and-dress"], ["haematuria", "haematuria-work-up"], ["metabolic acidosis", "metabolic-acidosis-and-renal-tubular-acidosis"], ["DKA with metabolic acidosis, bicarb?", "diabetic-ketoacidosis"], ["nephrotic syndrome in children", "nephrotic-syndrome-in-children"], ["acute otitis media", "acute-otitis-media"]]) assert.equal(C.protocolOf(q).replace(/-(?:india|international)$/, ""), id, q);
+    for (const id of ["intestinal-obstruction", "paraquat-poisoning", "digoxin-toxicity", "foreign-body-aspiration", "orbital-cellulitis", "salicylate-poisoning", "iron-poisoning", "carbon-monoxide-poisoning", "diphtheria"]) assert.equal(C.protocolOf(id.replace(/-/g, " ") + " treatment"), id);   // were on the "no page" list
+    for (const q of ["25m neck stiffness, fever, petechial rash", "mole on the back growing", "legs hanging from bed"]) assert.equal(C.protocolOf(q), "", q);
+  } finally { globalThis.fetch = was; }
 });

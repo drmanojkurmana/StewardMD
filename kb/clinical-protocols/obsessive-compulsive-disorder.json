@@ -1,0 +1,107 @@
+{
+ "id": "obsessive-compulsive-disorder",
+ "title": "Obsessive-compulsive disorder (OCD)",
+ "subject": "psychiatry",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Obsessive-compulsive disorder (OCD)",
+  "Obsessive-compulsive disorder",
+  "Obsessional neurosis"
+ ],
+ "summary": "Treat OCD first-line with Exposure and Response Prevention (ERP), a specialised form of CBT, and/or high-dose SSRIs (e.g., fluoxetine, sertraline, fluvoxamine, escitalopram) maintained for an adequate 8 to 12 week trial, because OCD requires HIGHER SSRI doses and LONGER response times than depression; always screen for suicidality and bipolar disorder before starting SSRIs.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Obsessions: recurrent, intrusive, unwanted, distressing (ego-dystonic) thoughts, images, or urges (contamination, harm/checking, symmetry/exactness, taboo religious/blasphemous or sexual thoughts, patient recognises them as unwanted).",
+    "Compulsions: repetitive physical behaviours (handwashing, lock checking, counting, ordering) or covert mental acts (praying, mental reviewing, reassurance-seeking) performed to neutralise anxiety, consuming >1 hour/day or causing major impairment.",
+    "Distinguish ego-dystonic OCD intrusive harm thoughts (patient is horrified and avoids harm) from psychotic delusions/command hallucinations; screen for comorbid depression (common), tic disorders, and bipolar disorder."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Normalise intrusive thoughts empathetically (patients often hide taboo/harm/blasphemous obsessions for years out of shame) and assess suicide risk.",
+    "Screen for past mania/hypomania (MDQ) before prescribing high-dose SSRIs (risk of manic switch in bipolar disorder).",
+    "Quantify severity using Y-BOCS (Yale-Brown Obsessive Compulsive Scale) and explain that SSRIs take 8 to 12 weeks at higher doses for OCD."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis (DSM-5 / ICD-11) + Y-BOCS severity score (mild 8 to 15, moderate 16 to 23, severe >=24).",
+    "Baseline ECG if planning high-dose citalopram/escitalopram/clomipramine or antipsychotic augmentation; baseline CBC, LFT, electrolytes/Na+ in older adults on SSRIs.",
+    "Paediatric acute-onset explosive OCD + tics -> evaluate for post-streptococcal neuropsychiatric symptoms (PANS/PANDAS) alongside standard OCD care."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Mild-to-moderate OCD: 1st-line is Exposure and Response Prevention (ERP/CBT) alone OR SSRI alone (or combined depending on preference/access).",
+    "Moderate-to-severe OCD: Combined ERP + high-dose SSRI (fluoxetine, sertraline, fluvoxamine, paroxetine, or escitalopram) for at least 12 weeks (with >=4 to 6 weeks at maximum tolerated dose) before declaring non-response.",
+    "Inadequate response after 1st SSRI: Switch to a 2nd SSRI OR Clomipramine (most potent serotonergic TCA, monitor ECG/anticholinergic effects), OR augment partial SSRI response with low-dose atypical antipsychotic (Risperidone 0.5 to 2 mg or Aripiprazole 5 to 15 mg).",
+    "Maintenance: Continue effective pharmacotherapy for at least 1 to 2 years (often longer) after remission; taper very slowly to prevent relapse."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Urgent psychiatry admission for active suicidal intent, severe self-neglect/inability to eat/drink due to contamination rituals, or severe comorbid depression/psychosis.",
+    "Psychiatry & clinical psychology referral for ERP therapy, severe OCD (Y-BOCS >=24), paediatric OCD, or failure of 2 SSRI trials (consider TMS/DBS in ultra-refractory)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Stopping an SSRI after 4 weeks at a low depression dose (e.g., sertraline 50 mg) and calling it 'treatment-resistant', OCD requires high doses for 8 to 12 weeks.",
+    "Prescribing benzodiazepines chronically for OCD anxiety (ineffective for core obsessions, interferes with ERP learning, high dependence risk).",
+    "Mistaking ego-dystonic intrusive harm/taboo thoughts for psychosis and starting high-dose antipsychotics alone."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line SSRIs (higher target doses than depression!)",
+   "dose": "Fluoxetine 20 mg OD -> titrate to 40 to 80 mg/day; OR Sertraline 50 mg OD -> titrate to 150 to 200 mg/day; OR Fluvoxamine 50 mg HS -> titrate to 100 to 300 mg/day (div BID if >100 mg); OR Escitalopram 10 mg -> 20 to 40 mg/day (check QTc if >20 mg)."
+  },
+  {
+   "name": "2nd-line (after >=2 failed SSRIs)",
+   "dose": "Clomipramine 25 mg HS, slow titration over 2 to 4 wk to 150 to 250 mg/day (max 250 mg; baseline & follow-up ECG; dangerous in overdose)."
+  },
+  {
+   "name": "Augmentation for partial SSRI response (psychiatry)",
+   "dose": "Risperidone 0.5 to 2 mg PO HS OR Aripiprazole 5 to 15 mg PO OD (monitor weight/glucose/lipids)."
+  },
+  {
+   "name": "Child/adolescent dose (1st-line ERP + SSRI if mod-severe)",
+   "dose": "Sertraline (>=6 yr) start 25 mg OD -> up to 200 mg/day; Fluoxetine (>=7 yr) start 10 mg -> 20 to 60 mg/day; Fluvoxamine (>=8 yr) start 25 mg -> 100 to 200 mg/day; monitor closely for early behavioural activation/suicidality."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "SSRIs generally require no renal dose adjustment (start low in severe CKD); monitor Na+ for SIADH in elderly."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "ERP/CBT is 1st-line; if severe OCD requires medication, Sertraline or Fluoxetine has the best safety data (avoid Paroxetine in 1st trimester due to small cardiac risk; avoid Clomipramine if possible)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Indian Psychiatric Society",
+   "title": "Clinical practice guidelines for obsessive-compulsive disorder: 2025 update",
+   "year": 2026,
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1259_25"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "bedwetting",
+ "title": "Bedwetting",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "aliases": [
+  "Bedwetting",
+  "Nocturnal enuresis",
+  "Primary monosymptomatic nocturnal enuresis",
+  "Enuresis"
+ ],
+ "summary": "First rule out secondary causes (UTI, diabetes mellitus/insipidus, constipation, daytime LUTS, or spinal dysraphism) with a focused history, exam, and urinalysis; for primary monosymptomatic bedwetting in children >=5 to 6 years, reassure without punishment, treat constipation, and use an enuresis alarm (best long-term cure) or oral desmopressin.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Involuntary voiding during sleep >=2 nights/week in a child aged >=5 years (affects ~15% of 5-year-olds and resolves spontaneously at ~15%/year).",
+    "Primary monosymptomatic (PMNE): child has never been consistently dry for >=6 months and has NO daytime urgency, frequency, dribbling, or straining.",
+    "Secondary enuresis (dry >=6 months then relapsed): strongly investigate for UTI, new-onset Type 1 diabetes (polyuria/polydipsia/weight loss), constipation, obstructive sleep apnoea, or psychosocial stress.",
+    "Non-monosymptomatic (daytime incontinence, holding manoeuvres, weak stream): indicates bladder-bowel dysfunction or anatomical/neurogenic cause."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Reassure child and parents immediately that bedwetting is involuntary, strictly discourage scolding, shaming, or punishment.",
+    "Perform a urine dipstick (specific gravity, glucose, ketones, leukocytes, nitrites) to screen out UTI, diabetes mellitus, and diabetes insipidus.",
+    "Screen actively for occult constipation (Rome IV / Bristol stool chart) and daytime urinary symptoms.",
+    "Examine abdomen (faecal mass/distended bladder), genitalia, and lumbosacral spine (sacral dimple, hair tuft, lipoma) plus lower-limb reflexes."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urinalysis (dipstick +/- microscopy/culture), the ONLY routine test needed in uncomplicated PMNE.",
+    "2-week bladder/bowel diary (fluid intake, daytime voiding frequency, stool pattern, wet vs dry nights).",
+    "Renal/bladder ultrasound with post-void residual ONLY if non-monosymptomatic (daytime symptoms), recurrent UTIs, or abnormal exam.",
+    "Fasting/random blood glucose if polydipsia, polyuria, or weight loss."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Urotherapy (first step for all): Regular daytime hydration (front-load fluids morning/afternoon, limit fluids 1 to 2 h before bed, avoid caffeine/carbonated drinks), double voiding at bedtime, and aggressive treatment of constipation (PEG 3350).",
+    "Enuresis moisture alarm (1st-line for long-term cure, 60 to 75% success, lowest relapse): Use consistently for 2 to 3 months until 14 consecutive dry nights; requires motivated family.",
+    "Desmopressin (1st-line when alarm is impractical, for rapid short-term dryness e.g. sleepovers/camps, or nocturnal polyuria): High initial response (~60 to 70%) but higher relapse on stopping; strict evening fluid restriction mandatory.",
+    "Refractory PMNE or non-monosymptomatic enuresis: Refer to paediatric urology/nephrology (anticholinergics like oxybutynin only after excluding constipation/high PVR)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate evaluation/admission if new-onset polyuria/polydipsia with ketonuria (DKA) or spinal cord signs.",
+    "Paediatric nephrology/urology referral for daytime incontinence, weak/interrupted stream, recurrent UTIs, suspected neurogenic bladder, or failure of alarm + desmopressin."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Failing to counsel strict evening fluid restriction with desmopressin, risking life-threatening water intoxication and hyponatraemic seizures.",
+    "Overlooking occult constipation, rectal faecal loading compresses the bladder and causes treatment failure until cleared.",
+    "Using intranasal desmopressin for enuresis (withdrawn for this indication due to severe hyponatraemia) or prescribing tricyclics (imipramine) first-line."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Desmopressin (oral tablet or sublingual melt)",
+   "dose": "0.2 mg tablet (or 120 mcg melt) PO 1 hour before bedtime; may titrate to 0.4 mg tablet (240 mcg melt) if needed. STRICT fluid restriction: <=200 mL from 1 h before dose until 8 h after to prevent hyponatraemic seizures. Reassess every 3 months with a 1-week drug-free trial."
+  },
+  {
+   "name": "Constipation (if present)",
+   "dose": "Polyethylene glycol (PEG 3350) 0.4 to 0.8 g/kg/day PO titrated to soft daily stools."
+  },
+  {
+   "name": "Refractory non-monosymptomatic overactive bladder (specialist)",
+   "dose": "Oxybutynin 0.2 mg/kg/dose PO BID to TID (age >=5 yr; max 15 mg/day) or Tolterodine."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Pharmacotherapy reserved for age >=6 to 7 years; avoid intranasal desmopressin (high hyponatraemia risk) and avoid imipramine except refractory specialist cases (cardiotoxicity in overdose)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Desmopressin is contraindicated if CrCl <50 mL/min or polydipsia/SIADH."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Not applicable to paediatric target group; in adolescents/adults, desmopressin is Category B/compatible if indicated."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Bedwetting in under 19s (CG111)",
+   "year": 2010,
+   "url": "https://www.nice.org.uk/guidance/cg111"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

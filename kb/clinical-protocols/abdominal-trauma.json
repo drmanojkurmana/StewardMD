@@ -1,0 +1,121 @@
+{
+ "id": "abdominal-trauma",
+ "title": "Abdominal trauma",
+ "subject": "surgery-trauma",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Abdominal trauma",
+  "Blunt abdominal trauma",
+  "Penetrating abdominal trauma",
+  "Splenic injury",
+  "Liver laceration",
+  "Haemoperitoneum"
+ ],
+ "summary": "Follow ATLS primary survey (ABCDE) immediately; haemodynamically unstable blunt trauma with a positive eFAST, or penetrating trauma with peritonitis, evisceration, or hypotension, goes straight to emergency laparotomy (never to the CT scanner), while stable patients undergo contrast CT abdomen/pelvis for non-operative vs operative planning.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Blunt trauma (RTA, falls, handlebar injury in children, assault): abdominal tenderness, guarding/rigidity, seatbelt sign (high risk of hollow viscus/mesenteric injury), flank bruising, or unexplained haemorrhagic shock (tachycardia, narrow pulse pressure, hypotension).",
+    "Penetrating trauma (stab/gunshot): entry/exit wounds, evisceration, peritonitis, GI bleeding, or haemodynamic instability.",
+    "Solid organs (spleen, liver) are most commonly injured in blunt trauma; hollow viscus (small bowel, colon) injury may have minimal initial signs and declare 6 to 24 hours later."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Execute ATLS ABCDE: secure airway with C-spine precautions, high-flow O2, 2 large-bore IV cannulae (14 to 16G), draw type & crossmatch, CBC, coags, VBG/lactate, and beta-hCG.",
+    "Perform bedside eFAST immediately (free fluid in hepatorenal/Morison pouch, splenorenal, pelvis, pericardium, plus pneumothorax).",
+    "Initiate balanced blood-product resuscitation (1:1:1 PRBC:FFP:platelets) and permissive hypotension (target SBP 80 to 90 mmHg unless concomitant TBI) rather than excessive crystalloids; give IV Tranexamic Acid within 3 hours of injury.",
+    "UNSTABLE + positive eFAST (or peritonitis/evisceration/GSW traversing peritoneum) -> IMMEDIATE emergency laparotomy. Do NOT take an unstable patient to CT."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Bedside eFAST (rapid, repeatable; detects >=200 to 500 mL free fluid, does NOT exclude retroperitoneal or hollow viscus injury).",
+    "Contrast-enhanced CT abdomen/pelvis (ONLY in haemodynamically stable or responder patients): grades solid organ injuries (AAST I to V), identifies active contrast blush (for angioembolisation), and detects free air/mesenteric injury.",
+    "Baseline labs: Type & crossmatch, CBC (initial Hb may be normal!), PT/INR/fibrinogen (or TEG/ROTEM), serum lactate/base deficit, LFT, lipase, urinalysis (gross haematuria -> CT cystogram/renal imaging)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Emergency laparotomy (damage control surgery if lethal triad: hypothermia, acidosis, coagulopathy): indicated for unstable blunt trauma with positive eFAST, peritonitis, evisceration, impalement, or peritoneal-breaching gunshot wound.",
+    "Non-operative management (NOM): Standard of care for haemodynamically stable blunt splenic, hepatic, and renal injuries (serial abdominal exams, serial Hb, bed rest, angioembolisation if CT shows active arterial blush/pseudoaneurysm).",
+    "Hollow viscus injury: Urgent surgical repair/resection + broad-spectrum perioperative antibiotics.",
+    "Post-splenectomy prophylaxis: Vaccinate against encapsulated organisms (pneumococcal, meningococcal, Hib) >=14 days post-op (or before discharge if follow-up uncertain)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate trauma/general surgery admission and trauma-centre transfer for all significant blunt/penetrating abdominal injuries.",
+    "Immediate operating theatre for haemodynamic instability, peritonitis, evisceration, or failing NOM."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Taking a haemodynamically unstable trauma patient to the CT scanner ('the donut of death').",
+    "Relying on a normal initial haemoglobin or a negative eFAST to discharge a patient with a seatbelt sign or persistent tenderness (hollow viscus and retroperitoneal injuries are missed on early eFAST).",
+    "Giving >2 L of normal saline instead of early blood products and tranexamic acid (causes dilutional coagulopathy and hypothermia)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Antifibrinolytic (CRASH-2, within 3 h of injury with significant haemorrhage)",
+   "dose": "Tranexamic acid 1 g IV over 10 min, then 1 g IV infusion over 8 hours."
+  },
+  {
+   "name": "Penetrating trauma / suspected hollow viscus perforation (broad-spectrum prophylaxis)",
+   "dose": "Cefoxitin 2 g IV q6h OR Ceftriaxone 2 g IV OD + Metronidazole 500 mg IV q8h OR Piperacillin-Tazobactam 4.5 g IV q6 to 8h (24 h only if no established peritonitis; 4 to 5 d if peritonitis)."
+  },
+  {
+   "name": "Tetanus prophylaxis (penetrating/open wounds)",
+   "dose": "Td/Tdap 0.5 mL IM +/- TIG 250 to 500 IU IM if unimmunised/unknown."
+  },
+  {
+   "name": "Analgesia (titrated once assessed)",
+   "dose": "Fentanyl 0.5 to 1 mcg/kg IV q15 to 30min PRN."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Balanced resuscitation (20 mL/kg crystalloid max 1 to 2 boluses then 10 mL/kg PRBC); Tranexamic acid 15 mg/kg IV (max 1 g) over 10 min then 2 mg/kg/h x 8 h; paediatric NOM success >90% for stable solid organ injuries."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid nephrotoxins/NSAIDs; monitor urine output (>=0.5 mL/kg/h adult; >=1 mL/kg/h child)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Place in left lateral tilt (15 to 30 degrees) if >=20 wk to relieve aortocaval compression; prioritise maternal resuscitation; Kleihauer-Betke + Anti-D (RhoGAM) if Rh-negative; perform fetal CTG monitoring >=4 to 24 h if viable (>=23 to 24 wk)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WSES",
+   "title": "Splenic trauma: WSES classification and guidelines for adult and pediatric patients",
+   "year": 2017,
+   "url": "https://doi.org/10.1186/s13017-017-0151-4"
+  },
+  {
+   "org": "Wolters Kluwer",
+   "title": "The Washington Manual of Critical Care, 4th edition",
+   "year": 2024,
+   "url": "https://shop.lww.com/The-Washington-Manual-of-Critical-Care/p/9781975215453"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

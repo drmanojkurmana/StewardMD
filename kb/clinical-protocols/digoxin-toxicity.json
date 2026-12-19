@@ -1,0 +1,114 @@
+{
+ "id": "digoxin-toxicity",
+ "title": "Digoxin toxicity",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Digitalis toxicity",
+  "Digoxin overdose",
+  "Cardiac glycoside toxicity"
+ ],
+ "summary": "Stop digoxin immediately, place on continuous ECG monitoring, correct hypokalaemia and hypomagnesaemia, and administer digoxin-specific Fab fragments urgently for life-threatening arrhythmias, severe bradycardia/AV block, or serum potassium >5.0 to 5.5 mEq/L in acute overdose.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute overdose: prominent nausea, vomiting, abdominal pain, hyperkalaemia (marker of Na+/K+-ATPase inhibition), and bradyarrhythmias/AV block.",
+    "Chronic toxicity (common in elderly with AKI, dehydration, or interacting drugs, amiodarone, verapamil, clarithromycin): anorexia, confusion/delirium, yellow-green visual halos (xanthopsia), and arrhythmias.",
+    "Classic ECG arrhythmias: bidirectional VT (pathognomonic), atrial tachycardia with AV block, regularised AF (complete heart block + junctional escape), PVCs, and sinus bradycardia (note: 'scooped' ST depression = digoxin effect, NOT toxicity)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Attach continuous ECG telemetry and obtain 12-lead ECG; stop digoxin and interacting drugs (verapamil, amiodarone, clarithromycin, loop/thiazide diuretics if hypokalaemic).",
+    "Check serum potassium, magnesium, creatinine/eGFR, and serum digoxin level (interpret >=6 hours post-acute ingestion).",
+    "Give single-dose activated charcoal (50 g PO) if acute ingestion <2 hours and airway protected.",
+    "Administer Digoxin-specific Fab fragments immediately if life-threatening arrhythmia, haemodynamic instability, or acute overdose with K+ >5.0 to 5.5 mEq/L."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "12-lead ECG and continuous telemetry.",
+    "Serum potassium, magnesium, calcium, RFT/eGFR, and serum digoxin concentration (therapeutic 0.5 to 0.9 ng/mL in HF; toxicity often >2.0 ng/mL, but can occur at lower levels with hypokalaemia).",
+    "Note: Standard digoxin assays become falsely elevated after Fab administration (measures bound + free drug), do not recheck levels after Fab."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Definitive antidote: Digoxin-specific antibody fragments (DigiFab/Digibind), binds free digoxin within minutes and reverses arrhythmias and hyperkalaemia.",
+    "Indications for Fab: Ventricular arrhythmias (VT/VF), symptomatic bradycardia/high-grade AV block unresponsive to atropine, acute ingestion >10 mg (adult) or >4 mg (child), steady-state level >10 ng/mL (acute), or K+ >5.0 to 5.5 mEq/L in acute poisoning.",
+    "Symptomatic bradycardia while awaiting Fab: IV atropine; ventricular arrhythmias: IV lidocaine or IV magnesium sulphate.",
+    "Correct hypokalaemia (target K+ 4.0 to 4.5 mEq/L) and hypomagnesaemia in chronic toxicity; treat hyperkalaemia with Fab + insulin-dextrose (avoid IV calcium if possible)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Admit ALL patients with suspected digoxin toxicity to a monitored telemetry/ICU bed until arrhythmias resolve and digoxin/K+ normalise.",
+    "Cardiology/toxicology referral if temporary pacing needed or rebound toxicity in renal failure."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ordering haemodialysis to remove digoxin (huge volume of distribution makes dialysis completely ineffective).",
+    "Using routine DC cardioversion for digoxin-induced arrhythmias (can trigger intractable VF, give Fab first; use lowest energy only if pulseless/unstable).",
+    "Rechecking serum digoxin levels after giving DigiFab and panicking at the artificially huge 'total digoxin' reading."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Digoxin-specific Fab (DigiFab, 40 mg/vial binds 0.5 mg digoxin)",
+   "dose": "Acute overdose unknown dose = 10 vials IV over 30 min (repeat 10 vials if no response); Chronic toxicity = 3 to 6 vials IV (or calculate: [Serum digoxin ng/mL x Weight kg] / 100, rounded up). Child chronic: 1 to 2 vials; acute: up to 10 vials."
+  },
+  {
+   "name": "Atropine (symptomatic bradycardia)",
+   "dose": "0.5 to 1 mg IV q3 to 5 min (max 3 mg; child 0.02 mg/kg)."
+  },
+  {
+   "name": "Ventricular arrhythmias",
+   "dose": "Lidocaine 1 to 1.5 mg/kg IV bolus then 1 to 4 mg/min; Magnesium sulphate 2 g IV over 10 to 15 min."
+  },
+  {
+   "name": "Activated charcoal (<2 h acute)",
+   "dose": "50 g PO once (child 1 g/kg)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Digoxin is primarily renally cleared, AKI is the #1 trigger of chronic toxicity; Fab-digoxin complex clearance is prolonged in ESRD (monitor for rebound toxicity for 5 to 7 days); haemodialysis does NOT remove digoxin."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "DigiFab is safe and indicated for maternal life-threatening toxicity."
+  }
+ ],
+ "sources": [
+  {
+   "org": "EXTRIP",
+   "title": "Extracorporeal treatment for digoxin poisoning: systematic review and recommendations from the EXTRIP Workgroup",
+   "year": 2016,
+   "url": "https://doi.org/10.3109/15563650.2015.1118488"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Goldfrank's Toxicologic Emergencies, 11th edition",
+   "year": 2019,
+   "url": "https://accessemergencymedicine.mhmedical.com/book.aspx?bookID=2569"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

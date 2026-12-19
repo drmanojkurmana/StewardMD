@@ -1,0 +1,118 @@
+{
+ "id": "opioid-dependence",
+ "title": "Opioid dependence",
+ "subject": "psychiatry",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Opioid dependence",
+  "opioid use disorder",
+  "heroin dependence",
+  "OUD"
+ ],
+ "summary": "Offer long-term Opioid Substitution Therapy (sublingual buprenorphine-naloxone or methadone) as the gold standard that cuts overdose mortality by >50%, wait for objective mild-to-moderate withdrawal before starting buprenorphine to avoid precipitated withdrawal, and co-prescribe take-home naloxone.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Compulsive opioid use (heroin/'smack', opium/'doda', tramadol, pentazocine, codeine, tapentadol), tolerance, craving, and continued use despite harm.",
+    "Acute opioid withdrawal (uncomfortable, rarely fatal): lacrimation, rhinorrhoea, yawning, piloerection, myalgia, abdominal cramps, diarrhoea, dilated pupils, tachycardia, and anxiety (COWS score).",
+    "Acute opioid overdose (FATAL): pinpoint pupils, respiratory rate <12/min, cyanosis, and unresponsiveness -> immediate IV/IN/IM naloxone.",
+    "High rates of blood-borne infections (HIV, HCV, HBV) and injection abscesses/endocarditis in people who inject drugs (PWID)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "If acute overdose (respiratory depression/coma): support airway/bag-mask ventilation and give Naloxone 0.4 to 2 mg IV/IM/IN immediately, repeating q2 to 3 min until breathing resumes.",
+    "If seeking treatment for dependence: score withdrawal objectively with COWS before giving the first dose of buprenorphine (must have COWS >=8 to 12 to prevent severe precipitated withdrawal).",
+    "Screen for HIV, HBsAg, anti-HCV, TB, pregnancy, and comorbid alcohol/benzodiazepine use.",
+    "Engage empathetically without stigma and counsel on overdose prevention and take-home naloxone."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urine opioid drug screen, HIV, HBsAg, anti-HCV, LFT, RFT, CBC, and urine pregnancy test.",
+    "12-lead ECG (baseline QTc) mandatory BEFORE starting methadone.",
+    "Clinical Opiate Withdrawal Scale (COWS) during buprenorphine induction."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Opioid Substitution Therapy (OST, strongly preferred over detoxification alone, which has >80% relapse and high post-detox overdose death): Sublingual buprenorphine-naloxone (4:1) or oral methadone.",
+    "Buprenorphine-naloxone induction: Wait >=12 to 16 h after short-acting opioid (>=24 to 48 h after methadone) until COWS >=8 to 12; give 2 to 4 mg SL, reassess in 1 to 2 h, up to 8 to 12 mg Day 1; typical maintenance 8 to 16 mg/day (max 24 mg/day).",
+    "Relapse prevention (ONLY after full 7 to 10 day opioid-free detox): Oral naltrexone 50 mg OD or monthly IM XR-naltrexone.",
+    "Pair OST with psychosocial counselling, needle-syringe harm reduction, HBV vaccination, and HIV/HCV linkage."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute opioid overdose (emergency admission for naloxone titration and observation), severe polysubstance/alcohol/benzodiazepine withdrawal, or infective endocarditis/sepsis.",
+    "Link all patients to an NDDTC/NACO-accredited OST clinic or addiction psychiatrist for ongoing supervised maintenance."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving buprenorphine before objective withdrawal (COWS <8) or too soon after methadone/fentanyl (causes violent precipitated withdrawal).",
+    "Pushing rapid 'cold-turkey' detoxification without maintenance OST (dramatically increases fatal overdose after loss of tolerance).",
+    "Co-prescribing sedative benzodiazepines casually with methadone/buprenorphine without close monitoring (major cause of overdose death)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Buprenorphine-naloxone (1st-line OST, 4:1 sublingual tab)",
+   "dose": "Induction 2/0.5 to 4/1 mg SL once COWS >=8 to 12, repeat 2 to 4 mg q2h (max 8 to 12 mg Day 1); Maintenance 8/2 to 16/4 mg SL OD (max 24/6 mg/day)."
+  },
+  {
+   "name": "Methadone (1st-line OST, supervised clinic)",
+   "dose": "Start 20 to 30 mg PO OD (NEVER >30 mg Day 1; slow titration +5 to 10 mg q5 to 7d due to long half-life); maintenance 60 to 120 mg PO OD (monitor QTc)."
+  },
+  {
+   "name": "Naltrexone (abstinent patients ONLY, >=7 to 10 days opioid-free)",
+   "dose": "50 mg PO OD (or 380 mg IM q4wk). Do NOT give if any recent opioid use (triggers severe withdrawal)."
+  },
+  {
+   "name": "Overdose rescue",
+   "dose": "Naloxone 0.4 mg IV/IM (or 4 mg intranasal spray), repeat q2 to 3 min PRN (observe >=2 to 4 h for re-sedation)."
+  },
+  {
+   "name": "Symptomatic withdrawal adjuncts",
+   "dose": "Clonidine 0.1 mg PO q6 to 8h PRN (check BP >90/60), Loperamide 4 mg then 2 mg PRN, Ondansetron 4 mg PO/IV, Ibuprofen/Paracetamol."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Specialist addiction/pediatric psychiatry; buprenorphine approved >=16 yr."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Buprenorphine and methadone require no routine renal dose adjustment (monitor sedation in severe CKD)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "OST (buprenorphine monotherapy or buprenorphine-naloxone, or methadone) is STRONGLY recommended over detox (detox causes fetal distress/miscarriage and high maternal relapse); monitor newborn for Neonatal Abstinence Syndrome (NAS)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ASAM",
+   "title": "The ASAM National Practice Guideline for the Treatment of Opioid Use Disorder: 2020 Focused Update",
+   "year": 2020,
+   "url": "https://doi.org/10.1097/adm.0000000000000633"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
