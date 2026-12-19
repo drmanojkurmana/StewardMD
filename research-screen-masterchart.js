@@ -3437,19 +3437,98 @@
 
   function cleanMessyMasterRows(columns, rawRows, parseMeta) {
     var idIdx = -1, ageIdx = -1, doseIdx = -1;
+    var glucoseIdx = -1, weightIdx = -1, heightIdx = -1, bmiIdx = -1, volIdx = -1, tempIdx = -1, bpIdx = -1, sbpIdx = -1, dbpIdx = -1;
+    var dobIdx = -1, admitIdx = -1, dischIdx = -1, baseIdx = -1, fupIdx = -1;
+    var dateColIdxs = [];
     for (var c = 0; c < columns.length; c++) {
       var rawCol = String(columns[c] || "").trim();
       var lc = rawCol.toLowerCase();
       if (idIdx === -1 && isIdColumnName(rawCol)) idIdx = c;
       if (ageIdx === -1 && (/^(?:age|aeg|ag)(?:[\s_(]|$)/.test(lc) || /^(?:आयु|उम्र)/.test(rawCol))) ageIdx = c;
       if (doseIdx === -1 && (/^(?:dose|doss|dos)(?:[\s_(]|$)/.test(lc) || /^(?:खुराक|मात्रा)/.test(rawCol))) doseIdx = c;
+      if (glucoseIdx === -1 && /(?:glucose|blood[\s_-]*sugar|fbs|rbs|ppbs|fbg|rbg|glycemia)/i.test(lc) && !/hba1c|a1c/i.test(lc)) glucoseIdx = c;
+      if (weightIdx === -1 && /(?:^|[\s_-])(?:weight|wt|body[\s_-]*wt|birth[\s_-]*wt)(?:[\s_(]|$)/i.test(lc)) weightIdx = c;
+      if (heightIdx === -1 && /(?:^|[\s_-])(?:height|ht|stature)(?:[\s_(]|$)/i.test(lc)) heightIdx = c;
+      if (bmiIdx === -1 && /(?:^|[\s_-])bmi(?:[\s_(]|$)/i.test(lc)) bmiIdx = c;
+      if (volIdx === -1 && /(?:volume|fluid|urine[\s_-]*out|intake|output|bolus)/i.test(lc)) volIdx = c;
+      if (tempIdx === -1 && /(?:^|[\s_-])(?:temp|temperature)(?:[\s_(]|$)/i.test(lc)) tempIdx = c;
+      if (bpIdx === -1 && /(?:^|[\s_-])(?:bp|blood[\s_-]*pressure)(?:[\s_(]|$)/i.test(lc)) bpIdx = c;
+      if (sbpIdx === -1 && /(?:^|[\s_-])(?:sbp|systolic)(?:[\s_(]|$)/i.test(lc)) sbpIdx = c;
+      if (dbpIdx === -1 && /(?:^|[\s_-])(?:dbp|diastolic)(?:[\s_(]|$)/i.test(lc)) dbpIdx = c;
+      var isDateCol = /(?:date|dob|doa|visit[\s_-]*0)/i.test(lc);
+      if (dobIdx === -1 && /(?:dob|date[\s_-]*of[\s_-]*birth|birth[\s_-]*date)/i.test(lc)) dobIdx = c;
+      else if (admitIdx === -1 && /(?:admi(?:t|ssion)[\s_-]*date|date[\s_-]*of[\s_-]*admi|\bdoa\b)/i.test(lc)) admitIdx = c;
+      else if (dischIdx === -1 && /(?:disch(?:arge)?[\s_-]*date|date[\s_-]*of[\s_-]*disch)/i.test(lc)) dischIdx = c;
+      else if (baseIdx === -1 && /(?:baseline[\s_-]*date|enroll(?:ment)?[\s_-]*date|visit[\s_-]*0|start[\s_-]*date)/i.test(lc)) baseIdx = c;
+      else if (fupIdx === -1 && /(?:follow[\s_-]*up[\s_-]*date|fup[\s_-]*date|last[\s_-]*visit[\s_-]*date|review[\s_-]*date|end[\s_-]*date)/i.test(lc)) fupIdx = c;
+      if (isDateCol) dateColIdxs.push(c);
     }
+
+    function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+    function daysInMonth(y, m) {
+      if (m === 2) return isLeapYear(y) ? 29 : 28;
+      if (m === 4 || m === 6 || m === 9 || m === 11) return 30;
+      return 31;
+    }
+    function daysFromYmd(y, m, d) {
+      if (!isFinite(y) || !isFinite(m) || !isFinite(d) || y < 1850 || y > 2200 || m < 1 || m > 12) return null;
+      if (d < 1 || d > daysInMonth(y, m)) return null;
+      var total = 0;
+      var yr;
+      for (yr = 1970; yr < y; yr++) total += isLeapYear(yr) ? 366 : 365;
+      for (yr = y; yr < 1970; yr++) total -= isLeapYear(yr) ? 366 : 365;
+      for (var mo = 1; mo < m; mo++) total += daysInMonth(y, mo);
+      return total + (d - 1);
+    }
+    function parseClinicalDate(val) {
+      var s = String(val == null ? "" : val).trim();
+      if (!s || /^(?:n\/?a|nil|none|null|missing|-|\.)$/i.test(s)) return { empty: true, days: null };
+      var iso = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T\s].*)?$/.exec(s);
+      if (iso) {
+        var iy = Number(iso[1]), im = Number(iso[2]), id = Number(iso[3]);
+        var idays = daysFromYmd(iy, im, id);
+        return idays == null ? { invalid: true, raw: s, days: null } : { days: idays, raw: s, y: iy, m: im, d: id };
+      }
+      var dmy = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(s);
+      if (dmy) {
+        var a = Number(dmy[1]), b = Number(dmy[2]), yr = Number(dmy[3]);
+        var day = a, mon = b;
+        if (b > 12 && a <= 12) { mon = a; day = b; }
+        var ddays = daysFromYmd(yr, mon, day);
+        return ddays == null ? { invalid: true, raw: s, days: null } : { days: ddays, raw: s, y: yr, m: mon, d: day };
+      }
+      return { invalid: true, raw: s, days: null };
+    }
+    var todayDays = null;
+    if (parseMeta && parseMeta.todayYmd) {
+      var tp = parseClinicalDate(parseMeta.todayYmd);
+      if (tp && tp.days != null) todayDays = tp.days;
+    } else if (typeof Date === "function") {
+      try {
+        var now = new Date();
+        todayDays = daysFromYmd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      } catch (e) { todayDays = null; }
+    }
+
     var seenIds = {};
     var seenRowKeys = {};
     var cleanedRows = [];
     var rejected = [];
     var normalizedUnits = 0;
     var convertedDoseUnits = 0;
+    var convertedAgeUnits = 0;
+    var convertedGlucoseUnits = 0;
+    var convertedWeightUnits = 0;
+    var convertedHeightUnits = 0;
+    var convertedVolumeUnits = 0;
+    var convertedTempUnits = 0;
+    var doseFreqRows = 0;
+    var doseHasMass = false, doseHasVol = false;
+    var glucoseUnitlessHigh = false, glucoseUnitlessLow = false;
+    var unitWarnings = [];
+    var doseFrequencyWarnings = [];
+    var dateWarnings = [];
+    var dateIssues = { swappedAdmitDischarge: 0, followUpBeforeBaseline: 0, futureDates: 0, ageDobMismatches: 0, invalidDates: 0 };
     var summaryLabelRe = /^(?:grand\s*total|sub\s*-?\s*total|total|average|avg|mean|median|mode|std\.?\s*dev\.?|sd|sum|count|min|max|range|summary|footer)$/i;
     for (var r = 0; r < rawRows.length; r++) {
       var row = rawRows[r].slice();
@@ -3479,6 +3558,9 @@
         rejected.push({ row: r + 1, id: pid, reason: "Exact duplicate row (matches an earlier patient row)" });
         continue;
       }
+      var parsedAgeNum = null;
+      var rowNormDelta = 0, rowConvAge = 0, rowConvDose = 0, rowConvVol = 0, rowDoseFreq = 0, rowDoseMass = false, rowDoseVol = false;
+      var rowDoseFreqWarns = [];
       if (ageIdx >= 0 && String(row[ageIdx] || "").trim() !== "") {
         var rawAge = String(row[ageIdx]).trim();
         if (/^#(?:REF!|DIV\/0!|VALUE!|NAME\?|N\/A|NUM!|NULL!)$/i.test(rawAge)) {
@@ -3490,6 +3572,10 @@
           continue;
         }
         var ageCompMatch = /^(\d+(?:\.\d+)?)\s*(?:yrs?|years?|y)\s+(\d+(?:\.\d+)?)\s*(?:mos?|months?|m)$/i.exec(rawAge);
+        var ageWkDayMatch = /^(\d+(?:\.\d+)?)\s*(?:wks?|weeks?|w)\s+(\d+(?:\.\d+)?)\s*(?:days?|d)$/i.exec(rawAge);
+        var ageMoDayMatch = /^(\d+(?:\.\d+)?)\s*(?:mos?|months?|m)\s+(\d+(?:\.\d+)?)\s*(?:days?|d)$/i.exec(rawAge);
+        var ageWkMatch = /^(\d+(?:\.\d+)?)\s*(?:wks?|weeks?|w)$/i.exec(rawAge);
+        var ageDayMatch = /^(\d+(?:\.\d+)?)\s*(?:days?|d)$/i.exec(rawAge);
         var ageMoMatch = /^(\d+(?:\.\d+)?)\s*(?:mos?|months?|m)$/i.exec(rawAge);
         var ageUnitMatch = /^(\d+(?:\.\d+)?)\s*(?:yrs?|years?|y)$/i.exec(rawAge);
         if (ageCompMatch) {
@@ -3497,23 +3583,54 @@
           var mVal = Number(ageCompMatch[2]);
           if (isFinite(yVal) && isFinite(mVal) && mVal >= 0 && mVal < 120) {
             row[ageIdx] = String(Math.round((yVal + mVal / 12) * 100) / 100);
-            normalizedUnits++;
+            rowNormDelta++;
+            rowConvAge++;
+          }
+        } else if (ageWkDayMatch) {
+          var wkV = Number(ageWkDayMatch[1]), dyV = Number(ageWkDayMatch[2]);
+          if (isFinite(wkV) && isFinite(dyV) && wkV >= 0 && dyV >= 0) {
+            row[ageIdx] = String(Math.round(((wkV * 7 + dyV) / 365.25) * 1000) / 1000);
+            rowNormDelta++;
+            rowConvAge++;
+          }
+        } else if (ageMoDayMatch) {
+          var moV = Number(ageMoDayMatch[1]), mdV = Number(ageMoDayMatch[2]);
+          if (isFinite(moV) && isFinite(mdV) && moV >= 0 && mdV >= 0) {
+            row[ageIdx] = String(Math.round((moV / 12 + mdV / 365.25) * 1000) / 1000);
+            rowNormDelta++;
+            rowConvAge++;
+          }
+        } else if (ageWkMatch) {
+          var wkOnly = Number(ageWkMatch[1]);
+          if (isFinite(wkOnly) && wkOnly >= 0) {
+            row[ageIdx] = String(Math.round((wkOnly * 7 / 365.25) * 1000) / 1000);
+            rowNormDelta++;
+            rowConvAge++;
+          }
+        } else if (ageDayMatch) {
+          var dyOnly = Number(ageDayMatch[1]);
+          if (isFinite(dyOnly) && dyOnly >= 0) {
+            row[ageIdx] = String(Math.round((dyOnly / 365.25) * 1000) / 1000);
+            rowNormDelta++;
+            rowConvAge++;
           }
         } else if (ageMoMatch) {
           var moOnly = Number(ageMoMatch[1]);
           if (isFinite(moOnly) && moOnly >= 0) {
             row[ageIdx] = String(Math.round((moOnly / 12) * 100) / 100);
-            normalizedUnits++;
+            rowNormDelta++;
+            rowConvAge++;
           }
         } else if (ageUnitMatch) {
           row[ageIdx] = ageUnitMatch[1];
-          normalizedUnits++;
+          rowNormDelta++;
         }
         var ageNum = Number(String(row[ageIdx]).trim());
         if (!isFinite(ageNum) || ageNum < 0 || ageNum > 120) {
           rejected.push({ row: r + 1, id: pid, reason: "Impossible age (" + rawAge + ")" });
           continue;
         }
+        parsedAgeNum = ageNum;
       }
       if (doseIdx >= 0 && String(row[doseIdx] || "").trim() !== "") {
         var rawDose = String(row[doseIdx]).trim();
@@ -3525,46 +3642,238 @@
           rejected.push({ row: r + 1, id: pid, reason: "Missing value (" + rawDose + ") in dose" });
           continue;
         }
+        if (/^(?:od|bd|bid|tds|tid|qid|hs|sos|prn|stat|q\d+h|once\s+daily|twice\s+daily|thrice\s+daily)$/i.test(rawDose)) {
+          rejected.push({ row: r + 1, id: pid, reason: "Dose frequency only (" + rawDose + ") with no numeric strength: enter the numeric dose (for example 500 mg)" });
+          continue;
+        }
         var doseNoComma = rawDose.replace(/(\d),(?=\d{3}(?:\b|\D))/g, "$1");
-        var unitMatch = /^(\d+(?:\.\d+)?)\s*(mg|mcg|ug|g|gm|ml|iu)(?:\s*\/\s*(?:day|kg|hr|h)|\s+(?:od|bd|tds|qid|hs))?$/i.exec(doseNoComma);
+        var unitMatch = /^(\d+(?:\.\d+)?)\s*(mg|mcg|ug|g|gm|ml|cc|l|iu)(?:\s*\/\s*(?:day|kg|hr|h)|\s+(od|bd|bid|tds|tid|qid|hs|sos|prn|q\d+h))?$/i.exec(doseNoComma);
         if (unitMatch) {
           var dVal = Number(unitMatch[1]);
           var dUnit = String(unitMatch[2] || "").toLowerCase();
+          var dFreq = String(unitMatch[3] || "").toUpperCase();
           if (dUnit === "g" || dUnit === "gm") {
             dVal = Math.round(dVal * 1000 * 1000) / 1000;
-            convertedDoseUnits++;
+            rowConvDose++;
+            rowDoseMass = true;
           } else if (dUnit === "mcg" || dUnit === "ug") {
             dVal = Math.round((dVal / 1000) * 10000) / 10000;
-            convertedDoseUnits++;
+            rowConvDose++;
+            rowDoseMass = true;
+          } else if (dUnit === "mg") {
+            rowDoseMass = true;
+          } else if (dUnit === "l") {
+            dVal = Math.round(dVal * 1000 * 1000) / 1000;
+            rowConvVol++;
+            rowDoseVol = true;
+          } else if (dUnit === "ml" || dUnit === "cc") {
+            rowDoseVol = true;
+          }
+          if (dFreq) {
+            rowDoseFreq++;
+            rowDoseFreqWarns.push(pid + ": '" + rawDose + "' kept as single-dose strength (" + dVal + "), NOT multiplied for " + dFreq + ". Convert to total daily dose or keep frequency in a separate column before averaging.");
           }
           row[doseIdx] = String(dVal);
-          normalizedUnits++;
+          rowNormDelta++;
         } else if (isFinite(Number(doseNoComma))) {
           if (doseNoComma !== rawDose) {
             row[doseIdx] = doseNoComma;
-            normalizedUnits++;
+            rowNormDelta++;
           }
         } else {
           rejected.push({ row: r + 1, id: pid, reason: "Invalid numeric/unit value in dose (" + rawDose + ")" });
           continue;
         }
       }
+      normalizedUnits += rowNormDelta;
+      convertedAgeUnits += rowConvAge;
+      convertedDoseUnits += rowConvDose;
+      convertedVolumeUnits += rowConvVol;
+      doseFreqRows += rowDoseFreq;
+      if (rowDoseMass) doseHasMass = true;
+      if (rowDoseVol) doseHasVol = true;
+      for (var dfi = 0; dfi < rowDoseFreqWarns.length; dfi++) doseFrequencyWarnings.push(rowDoseFreqWarns[dfi]);
+      if (glucoseIdx >= 0 && String(row[glucoseIdx] || "").trim() !== "") {
+        var rawGlu = String(row[glucoseIdx]).trim();
+        var gMatch = /^(\d+(?:\.\d+)?)\s*(mmol\/l|mmol|mg\/dl|mgdl)?$/i.exec(rawGlu);
+        if (gMatch) {
+          var gVal = Number(gMatch[1]);
+          var gUnit = String(gMatch[2] || "").toLowerCase();
+          if (gUnit === "mmol/l" || gUnit === "mmol") {
+            row[glucoseIdx] = String(Math.round(gVal * 18.0182 * 10) / 10);
+            convertedGlucoseUnits++;
+            normalizedUnits++;
+          } else if (gUnit === "mg/dl" || gUnit === "mgdl") {
+            row[glucoseIdx] = String(gVal);
+            normalizedUnits++;
+          } else if (isFinite(gVal)) {
+            if (gVal > 0 && gVal < 25) glucoseUnitlessLow = true;
+            if (gVal > 80) glucoseUnitlessHigh = true;
+          }
+        }
+      }
+      var parsedWeightKg = null;
+      if (weightIdx >= 0 && String(row[weightIdx] || "").trim() !== "") {
+        var rawWt = String(row[weightIdx]).trim();
+        var wMatch = /^(\d+(?:\.\d+)?)\s*(kg|kgs|g|gm|grams?)?$/i.exec(rawWt.replace(/(\d),(?=\d{3}(?:\b|\D))/g, "$1"));
+        if (wMatch) {
+          var wVal = Number(wMatch[1]);
+          var wUnit = String(wMatch[2] || "").toLowerCase();
+          if (wUnit === "g" || wUnit === "gm" || wUnit === "gram" || wUnit === "grams") {
+            wVal = Math.round((wVal / 1000) * 1000) / 1000;
+            row[weightIdx] = String(wVal);
+            convertedWeightUnits++;
+            normalizedUnits++;
+          } else if (wUnit === "kg" || wUnit === "kgs") {
+            row[weightIdx] = String(wVal);
+            normalizedUnits++;
+          }
+          if (isFinite(wVal) && wVal > 0 && wVal <= 400) parsedWeightKg = wVal;
+          else if (isFinite(wVal) && wVal > 400 && !wUnit) {
+            unitWarnings.push(pid + ": Weight '" + rawWt + "' looks like grams without a unit label. Add 'g' or 'kg' so BMI and dosing are not off by 1000x.");
+          }
+        }
+      }
+      var parsedHeightCm = null;
+      if (heightIdx >= 0 && String(row[heightIdx] || "").trim() !== "") {
+        var rawHt = String(row[heightIdx]).trim();
+        var hMatch = /^(\d+(?:\.\d+)?)\s*(cm|m|meter|metre|meters|metres)?$/i.exec(rawHt);
+        if (hMatch) {
+          var hVal = Number(hMatch[1]);
+          var hUnit = String(hMatch[2] || "").toLowerCase();
+          if (hUnit === "m" || hUnit === "meter" || hUnit === "metre" || hUnit === "meters" || hUnit === "metres") {
+            hVal = Math.round(hVal * 100 * 10) / 10;
+            row[heightIdx] = String(hVal);
+            convertedHeightUnits++;
+            normalizedUnits++;
+          } else if (hUnit === "cm") {
+            row[heightIdx] = String(hVal);
+            normalizedUnits++;
+          } else if (isFinite(hVal) && hVal > 0 && hVal < 3) {
+            unitWarnings.push(pid + ": Height '" + rawHt + "' looks like meters without an 'm' unit label. Confirm cm vs m before calculating BMI.");
+          }
+          if (isFinite(hVal) && hVal >= 30 && hVal <= 260) parsedHeightCm = hVal;
+        }
+      }
+      if (bmiIdx >= 0 && parsedWeightKg != null && parsedHeightCm != null) {
+        var rawBmi = Number(String(row[bmiIdx] || "").trim());
+        var expectedBmi = parsedWeightKg / Math.pow(parsedHeightCm / 100, 2);
+        if (isFinite(rawBmi) && rawBmi > 0 && Math.abs(rawBmi - expectedBmi) > 2.0) {
+          unitWarnings.push(pid + ": BMI (" + rawBmi + ") does not match weight/height (" + (Math.round(expectedBmi * 10) / 10) + "). Check cm vs m or kg vs g.");
+        }
+      }
+      if (volIdx >= 0 && String(row[volIdx] || "").trim() !== "") {
+        var rawVol = String(row[volIdx]).trim();
+        var vMatch = /^(\d+(?:\.\d+)?)\s*(l|liter|litre|liters|litres|ml|cc)?$/i.exec(rawVol.replace(/(\d),(?=\d{3}(?:\b|\D))/g, "$1"));
+        if (vMatch) {
+          var vVal = Number(vMatch[1]);
+          var vUnit = String(vMatch[2] || "").toLowerCase();
+          if (vUnit === "l" || vUnit === "liter" || vUnit === "litre" || vUnit === "liters" || vUnit === "litres") {
+            row[volIdx] = String(Math.round(vVal * 1000 * 10) / 10);
+            convertedVolumeUnits++;
+            normalizedUnits++;
+          } else if (vUnit === "ml" || vUnit === "cc") {
+            row[volIdx] = String(vVal);
+            normalizedUnits++;
+          }
+        }
+      }
+      if (tempIdx >= 0 && String(row[tempIdx] || "").trim() !== "") {
+        var rawTmp = String(row[tempIdx]).trim();
+        var tMatch = /^(\d+(?:\.\d+)?)\s*(?:°|deg\.?\s*)?([fc])?$/i.exec(rawTmp);
+        if (tMatch) {
+          var tVal = Number(tMatch[1]);
+          var tUnit = String(tMatch[2] || "").toLowerCase();
+          if (tUnit === "f") {
+            row[tempIdx] = String(Math.round((((tVal - 32) * 5) / 9) * 100) / 100);
+            convertedTempUnits++;
+            normalizedUnits++;
+          } else if (tUnit === "c") {
+            row[tempIdx] = String(tVal);
+            normalizedUnits++;
+          } else if (isFinite(tVal) && tVal > 45 && tVal < 115) {
+            unitWarnings.push(pid + ": Temperature '" + rawTmp + "' looks like Fahrenheit without 'F'. Add 'F' or 'C' so it is not mixed with Celsius.");
+          }
+        }
+      }
+      if (bpIdx >= 0 && String(row[bpIdx] || "").trim() !== "") {
+        var rawBp = String(row[bpIdx]).trim();
+        var bpMatch = /^(\d{2,3})\s*\/\s*(\d{2,3})(?:\s*mm\s*hg)?$/i.exec(rawBp);
+        if (bpMatch) {
+          var sbpV = Number(bpMatch[1]), dbpV = Number(bpMatch[2]);
+          if (sbpV <= dbpV) {
+            unitWarnings.push(pid + ": Blood pressure '" + rawBp + "' looks swapped (top number must be higher than bottom number).");
+          } else {
+            unitWarnings.push(pid + ": Combined BP '" + rawBp + "' detected. Split into separate Systolic (SBP) and Diastolic (DBP) columns before running statistics.");
+          }
+        } else if (/\/|\d{2,3}\s*\/\s*$|^\s*\/\s*\d{2,3}/.test(rawBp)) {
+          unitWarnings.push(pid + ": Incomplete blood pressure reading '" + rawBp + "'. Use separate SBP and DBP numeric columns.");
+        }
+      }
+      if (sbpIdx >= 0 && dbpIdx >= 0) {
+        var sNum = Number(String(row[sbpIdx] || "").trim());
+        var dNum = Number(String(row[dbpIdx] || "").trim());
+        if (isFinite(sNum) && isFinite(dNum) && sNum > 0 && dNum > 0 && sNum <= dNum) {
+          unitWarnings.push(pid + ": Systolic BP (" + sNum + ") is not higher than Diastolic BP (" + dNum + "). Check for swapped columns.");
+        }
+      }
+      // Date trap checks (non-destructive warnings so doctors fix Excel without silently dropping patients)
+      var dobP = dobIdx >= 0 ? parseClinicalDate(row[dobIdx]) : null;
+      var admP = admitIdx >= 0 ? parseClinicalDate(row[admitIdx]) : null;
+      var disP = dischIdx >= 0 ? parseClinicalDate(row[dischIdx]) : null;
+      var basP = baseIdx >= 0 ? parseClinicalDate(row[baseIdx]) : null;
+      var fupP = fupIdx >= 0 ? parseClinicalDate(row[fupIdx]) : null;
+      for (var dci = 0; dci < dateColIdxs.length; dci++) {
+        var dc = dateColIdxs[dci];
+        var dp = parseClinicalDate(row[dc]);
+        if (dp && dp.invalid) {
+          dateIssues.invalidDates++;
+          dateWarnings.push(pid + ": Invalid date '" + dp.raw + "' in " + columns[dc] + ". Use YYYY-MM-DD or DD/MM/YYYY.");
+        } else if (dp && dp.days != null && todayDays != null && dp.days > todayDays) {
+          dateIssues.futureDates++;
+          dateWarnings.push(pid + ": Future date '" + dp.raw + "' in " + columns[dc] + ". Check the year before analysis.");
+        }
+      }
+      if (admP && disP && admP.days != null && disP.days != null && disP.days < admP.days) {
+        dateIssues.swappedAdmitDischarge++;
+        dateWarnings.push(pid + ": Discharge date (" + disP.raw + ") is before admission date (" + admP.raw + "). Check for swapped dates.");
+      }
+      if (basP && fupP && basP.days != null && fupP.days != null && fupP.days < basP.days) {
+        dateIssues.followUpBeforeBaseline++;
+        dateWarnings.push(pid + ": Follow-up date (" + fupP.raw + ") is before baseline date (" + basP.raw + "). Check chronological order.");
+      }
+      if (dobP && dobP.days != null && parsedAgeNum != null) {
+        var refDays = (admP && admP.days != null) ? admP.days : ((basP && basP.days != null) ? basP.days : todayDays);
+        if (refDays != null) {
+          var ageFromDob = (refDays - dobP.days) / 365.25;
+          if (Math.abs(parsedAgeNum - ageFromDob) > 1.5) {
+            dateIssues.ageDobMismatches++;
+            dateWarnings.push(pid + ": Age (" + parsedAgeNum + " yrs) does not match DOB (" + dobP.raw + ", approx. " + (Math.round(ageFromDob * 10) / 10) + " yrs). Verify before analysis.");
+          }
+        }
+      }
       if (idIdx >= 0 && pidKey) seenIds[pidKey] = true;
       if (rowKey) seenRowKeys[rowKey] = true;
       cleanedRows.push(row);
     }
+    if (doseHasMass && doseHasVol) {
+      unitWarnings.unshift("Dose column mixes mass units (mg/g/mcg) with volume units (mL/L). Do not average them together without medication concentration.");
+    }
+    if (glucoseUnitlessHigh && glucoseUnitlessLow) {
+      unitWarnings.unshift("Glucose column mixes values below 25 and above 80 without unit labels. Confirm mmol/L vs mg/dL (1 mmol/L = 18.02 mg/dL).");
+    }
     // If every row was rejected (e.g. non-standard test file), keep rawRows so user isn't dead-ended
     var finalRows = cleanedRows.length ? cleanedRows : rawRows;
     var ageSum = 0, ageN = 0, doseSum = 0, doseN = 0;
+    var gluSum = 0, gluN = 0, wtSum = 0, wtN = 0, htSum = 0, htN = 0, volSum = 0, volN = 0, tmpSum = 0, tmpN = 0;
     for (var k = 0; k < finalRows.length; k++) {
-      if (ageIdx >= 0) {
-        var av = Number(finalRows[k][ageIdx]);
-        if (isFinite(av)) { ageSum += av; ageN++; }
-      }
-      if (doseIdx >= 0) {
-        var dv = Number(finalRows[k][doseIdx]);
-        if (isFinite(dv)) { doseSum += dv; doseN++; }
-      }
+      if (ageIdx >= 0) { var av = Number(finalRows[k][ageIdx]); if (isFinite(av)) { ageSum += av; ageN++; } }
+      if (doseIdx >= 0) { var dv = Number(finalRows[k][doseIdx]); if (isFinite(dv)) { doseSum += dv; doseN++; } }
+      if (glucoseIdx >= 0) { var gv = Number(finalRows[k][glucoseIdx]); if (isFinite(gv)) { gluSum += gv; gluN++; } }
+      if (weightIdx >= 0) { var wv = Number(finalRows[k][weightIdx]); if (isFinite(wv) && wv > 0 && wv <= 400) { wtSum += wv; wtN++; } }
+      if (heightIdx >= 0) { var hv = Number(finalRows[k][heightIdx]); if (isFinite(hv) && hv >= 30 && hv <= 260) { htSum += hv; htN++; } }
+      if (volIdx >= 0) { var vv = Number(finalRows[k][volIdx]); if (isFinite(vv)) { volSum += vv; volN++; } }
+      if (tempIdx >= 0) { var tv = Number(finalRows[k][tempIdx]); if (isFinite(tv) && tv >= 25 && tv <= 45) { tmpSum += tv; tmpN++; } }
     }
     return {
       cleanedRows: finalRows,
@@ -3573,10 +3882,26 @@
       rejected: rejected,
       normalizedUnits: normalizedUnits,
       convertedDoseUnits: convertedDoseUnits,
+      convertedAgeUnits: convertedAgeUnits,
+      convertedGlucoseUnits: convertedGlucoseUnits,
+      convertedWeightUnits: convertedWeightUnits,
+      convertedHeightUnits: convertedHeightUnits,
+      convertedVolumeUnits: convertedVolumeUnits,
+      convertedTempUnits: convertedTempUnits,
+      doseFreqRows: doseFreqRows,
+      doseFrequencyWarnings: doseFrequencyWarnings,
+      unitWarnings: unitWarnings,
+      dateWarnings: dateWarnings,
+      dateIssues: dateIssues,
       skippedBannerRows: (parseMeta && parseMeta.skippedBannerRows) || 0,
       skippedBlankRows: (parseMeta && parseMeta.skippedBlankRows) || 0,
       meanAge: ageN ? Math.round((ageSum / ageN) * 100) / 100 : null,
-      meanDose: doseN ? Math.round((doseSum / doseN) * 100) / 100 : null
+      meanDose: doseN ? Math.round((doseSum / doseN) * 100) / 100 : null,
+      meanGlucose: gluN ? Math.round((gluSum / gluN) * 10) / 10 : null,
+      meanWeightKg: wtN ? Math.round((wtSum / wtN) * 100) / 100 : null,
+      meanHeightCm: htN ? Math.round((htSum / htN) * 10) / 10 : null,
+      meanVolumeMl: volN ? Math.round((volSum / volN) * 10) / 10 : null,
+      meanTempC: tmpN ? Math.round((tmpSum / tmpN) * 100) / 100 : null
     };
   }
 
@@ -3592,7 +3917,7 @@
     } else {
       h += '<div class="rmd-banner rmd-banner-info" role="status">No patient identifier columns were found.</div>';
     }
-    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || cs.normalizedUnits)) {
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
       h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
       h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
       h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
@@ -3603,12 +3928,36 @@
         }
         h += '  </ul>';
       }
-      var statParts = [];
-      if (cs.meanAge != null) statParts.push("Mean age: " + cs.meanAge);
-      if (cs.meanDose != null) statParts.push("Mean dose: " + cs.meanDose + " mg");
-      if (cs.convertedDoseUnits) {
-        h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Converted ' + cs.convertedDoseUnits + ' mixed dose unit(s) to mg (g x 1000, mcg / 1000) before averaging.</p>';
+      var convNotes = [];
+      if (cs.convertedDoseUnits) convNotes.push(cs.convertedDoseUnits + " dose (g/mcg -> mg)");
+      if (cs.convertedAgeUnits) convNotes.push(cs.convertedAgeUnits + " age (wks/mos/days -> yrs)");
+      if (cs.convertedGlucoseUnits) convNotes.push(cs.convertedGlucoseUnits + " glucose (mmol/L -> mg/dL)");
+      if (cs.convertedWeightUnits) convNotes.push(cs.convertedWeightUnits + " weight (g -> kg)");
+      if (cs.convertedHeightUnits) convNotes.push(cs.convertedHeightUnits + " height (m -> cm)");
+      if (cs.convertedVolumeUnits) convNotes.push(cs.convertedVolumeUnits + " volume (L -> mL)");
+      if (cs.convertedTempUnits) convNotes.push(cs.convertedTempUnits + " temp (F -> C)");
+      if (convNotes.length) {
+        h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Normalized units before averaging: ' + esc(convNotes.join(", ")) + '.</p>';
       }
+      var allSafetyWarns = []
+        .concat(cs.doseFrequencyWarnings || [])
+        .concat(cs.unitWarnings || [])
+        .concat(cs.dateWarnings || []);
+      if (allSafetyWarns.length) {
+        h += '  <div class="rmd-banner rmd-banner-warn" role="alert" style="margin:6px 0;"><strong>Check these unit/date warnings (' + allSafetyWarns.length + '):</strong><ul style="margin:4px 0 0;padding-left:18px;font-size:12.5px;">';
+        var showN = Math.min(allSafetyWarns.length, 8);
+        for (var wi = 0; wi < showN; wi++) h += '<li>' + esc(allSafetyWarns[wi]) + '</li>';
+        if (allSafetyWarns.length > showN) h += '<li>...and ' + (allSafetyWarns.length - showN) + ' more warning(s).</li>';
+        h += '  </ul></div>';
+      }
+      var statParts = [];
+      if (cs.meanAge != null) statParts.push("Mean age: " + cs.meanAge + " yrs");
+      if (cs.meanDose != null) statParts.push("Mean dose: " + cs.meanDose + " mg");
+      if (cs.meanGlucose != null) statParts.push("Mean glucose: " + cs.meanGlucose + " mg/dL");
+      if (cs.meanWeightKg != null) statParts.push("Mean weight: " + cs.meanWeightKg + " kg");
+      if (cs.meanHeightCm != null) statParts.push("Mean height: " + cs.meanHeightCm + " cm");
+      if (cs.meanVolumeMl != null) statParts.push("Mean volume: " + cs.meanVolumeMl + " mL");
+      if (cs.meanTempC != null) statParts.push("Mean temp: " + cs.meanTempC + " C");
       if (statParts.length) {
         h += '  <div class="rmd-banner rmd-banner-info" role="status">Recomputed from ' + mc.rows.length + ' clean rows: ' + esc(statParts.join(" | ")) + '</div>';
       }
