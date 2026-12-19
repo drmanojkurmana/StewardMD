@@ -1,0 +1,113 @@
+{
+ "id": "panic-disorder",
+ "title": "Panic disorder",
+ "subject": "psychiatry",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Panic disorder",
+  "Panic attacks",
+  "Panic disorder with agoraphobia",
+  "Acute anxiety attack"
+ ],
+ "summary": "Rule out life-threatening cardiopulmonary and endocrine mimics (ACS, PE, arrhythmia, hyperthyroidism) first, offer CBT and/or a first-line SSRI (starting at half dose to prevent initial jitteriness), and avoid routine long-term benzodiazepines or propranolol.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Recurrent unexpected surges of intense fear peaking within 10 minutes with >=4 somatic/cognitive symptoms: palpitations, chest pain, dyspnoea/choking, sweating, trembling, dizziness, paresthesias, derealisation, or fear of dying/losing control.",
+    "Followed by >=1 month of persistent worry about future attacks or maladaptive avoidance (agoraphobia).",
+    "Always exclude organic mimics: acute coronary syndrome, SVT/AF, pulmonary embolism, asthma, hyperthyroidism, hypoglycaemia, phaeochromocytoma, or caffeine/stimulant/withdrawal states."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check vitals, pulse oximetry, blood glucose, and a 12-lead ECG during an acute presentation to rule out ACS, arrhythmia, or hypoxia.",
+    "Provide calm reassurance and paced slow breathing (inhale 4 s, exhale 6 s) rather than paper-bag rebreathing.",
+    "Screen for depression, suicidal ideation, alcohol/substance self-medication, and excessive caffeine.",
+    "Explain that SSRIs take 2 to 4 weeks to work and can briefly heighten anxiety in week 1, so starting low is essential."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "12-lead ECG (and troponin/CXR/D-dimer only if cardiopulmonary risk factors present).",
+    "TSH, CBC, fasting blood glucose, and electrolytes to exclude medical mimics.",
+    "Screen for comorbid depression/GAD (PHQ-9, GAD-7)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line: Cognitive behavioural therapy (CBT with interoceptive/situational exposure) AND/OR an SSRI (sertraline, escitalopram, paroxetine, or fluoxetine).",
+    "Second-line (if SSRI fails after 8 to 12 weeks at therapeutic dose): Switch to another SSRI or an SNRI (venlafaxine XR).",
+    "Continue effective pharmacotherapy for at least 6 to 12 months after remission, then taper gradually over >=4 to 8 weeks to avoid discontinuation syndrome.",
+    "Avoid routine long-term benzodiazepines (dependence, falls, cognitive impairment) and avoid propranolol (ineffective for panic disorder and toxic in overdose per NICE CG113)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Active suicidal ideation, severe functional incapacity/agoraphobia, or suspected acute cardiac/pulmonary emergency.",
+    "Failure to respond to 2 adequate antidepressant trials + CBT, or comorbid bipolar/substance use disorder (psychiatry referral)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting SSRIs at full dose (triggers intense initial jitteriness and causes the patient to abandon treatment).",
+    "Prescribing chronic alprazolam/clonazepam monotherapy (worsens long-term outcomes and causes severe dependence).",
+    "Dismissing acute chest pain/dyspnoea as 'panic' in a patient with cardiac risk factors without an ECG."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Sertraline (1st-line)",
+   "dose": "Start 25 mg PO OD x 1 week, then 50 mg PO OD; titrate by 25 to 50 mg every 1 to 2 wk to 50 to 200 mg/day."
+  },
+  {
+   "name": "Escitalopram (1st-line)",
+   "dose": "Start 5 mg PO OD x 1 week, then 10 mg PO OD (max 20 mg/day; watch QTc)."
+  },
+  {
+   "name": "Venlafaxine XR (2nd-line SNRI)",
+   "dose": "Start 37.5 mg PO OD x 1 week, then 75 mg OD (max 225 mg/day; monitor BP)."
+  },
+  {
+   "name": "Short-term bridge ONLY (severe incapacitating attacks during first 1 to 2 wk of SSRI, if no addiction history)",
+   "dose": "Clonazepam 0.25 to 0.5 mg PO BID or Lorazepam 0.5 to 1 mg PO PRN for <=2 weeks, then taper off."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "CBT is 1st-line; Sertraline start 12.5 to 25 mg PO OD (monitor closely for suicidal thoughts)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Sertraline/escitalopram need no major adjustment (monitor Na+ in elderly); reduce venlafaxine 25 to 50% if CrCl <30 mL/min."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "CBT is safest; Sertraline is the preferred SSRI in pregnancy and breastfeeding; avoid paroxetine (1st-trimester cardiac risk) and chronic benzodiazepines."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Indian Psychiatric Society",
+   "title": "Clinical Practice Guidelines for the Management of Generalised Anxiety Disorder (GAD) and Panic Disorder (PD)",
+   "year": 2017,
+   "url": "https://doi.org/10.4103/0019-5545.196975"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

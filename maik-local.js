@@ -1853,6 +1853,8 @@
   function labProtocolId(q) {
     var k = /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(\d{1,2}(?:\.\d+)?)\b/i.exec(q);
     if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10) return "hyperkalaemia";
+    var ca = /\b(?:corrected |serum |total )*(?:calcium|ca)\s*(?:of|is|was|=|:)?\s*(1[2-9](?:\.\d+)?)\b(?!\s*(?:m[gl]|%|\/))/i.exec(q);
+    if (ca && !/\bca ?-?\d/i.test(ca[0]) && !isChildQ(q)) return "hypercalcaemia";   // "myeloma, calcium 13.8" needs the calcium treated first
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
     var fe = /\bferritin\s*(?:of|is|was|=|:)?\s*(\d{1,4}(?:\.\d+)?)/i.exec(q);
     if (fe && +fe[1] < 30 && !PREG_Q.test(q)) return "iron-deficiency-anaemia";
@@ -1872,6 +1874,9 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
+    ["hanging-and-strangulation", /^\s*hanging\s*$|\b(?:attempted|suicidal|after|partial|case of) hanging\b|\bhanging (?:attempt|case|patient|injury)\b/i],
+    ["acute-otitis-media-adult", /\badults?\b.{0,20}\b(?:aom|acute otitis media)\b|\b(?:aom|acute otitis media)\b.{0,12}\badults?\b/i],
     // Sugar 480 with ketones 3+ and pH 7.1, and sugar 620 with osmolality 345: both got the ward sugar page (2026-12-19).
     ["diabetic-ketoacidosis", /^(?=[\s\S]*\bketo\w*\b[^.,;]{0,14}(?:\+|\bplus\b|\bpositive\b|\blarge\b|\bstrong\w*))(?=[\s\S]*\b(?:ph\W{0,3}[67]\.[0-2]|(?:bicarb\w*|hco3)\D{0,6}(?:\d|1[0-7])\b|(?:sugar|glucose|rbs|grbs|cbg)\D{0,12}(?:2[5-9]\d|[3-9]\d\d)))/i, /\bosm\w*\D{0,6}3[2-9]\d|\bno keto/i],
     ["hyperosmolar-hyperglycaemic-state", /^(?=[\s\S]*(?:\bno keto|\bketo\w*[^.,;]{0,10}(?:\bneg\w*|\bnil\b|\babsent\b|\btrace\b)|\bosm\w*\D{0,6}3[2-9]\d))(?=[\s\S]*\b(?:sugar|glucose|rbs|grbs|cbg)\D{0,12}(?:[6-9]\d\d|1\d{3})\b)/i],
@@ -1977,11 +1982,11 @@
   var OPD_BP = /\bbp\b[^\d]{0,12}1[4-7]\d ?\/ ?(?:9\d|1[01]\d)\b/i, BP_ASK = /\b(?:drug|medicine|tablet|start|treat\w*|rx|manage\w*)\b/i;
   var BP_ILL = /\b(?:headache|vision|visual|chest|breath\w*|dyspn\w*|weakness|drows\w*|confus\w*|vomit\w*|seiz\w*|fits?|bleed\w*|pain|fever|creat\w*|icu|casualty|er)\b/i;
   // "6 yr child acute asthma, neb salbutamol dose" found the adult page, which a child may not have, and then nothing (Mac replay 2026-12-19).
-  var CHILD_PAGE = { "acute-bacterial-meningitis": "fever-in-under-5s", "acute-asthma-adult": "acute-asthma-child", "community-acquired-pneumonia": "childhood-pneumonia", "diabetic-ketoacidosis": "paediatric-dka", "acute-infectious-diarrhoea-adult": "paediatric-dehydration-diarrhoea-india", "sepsis-septic-shock": "paediatric-septic-shock", "urinary-tract-infection": "urinary-tract-infection-children-india" };
+  var CHILD_PAGE = { "acute-bacterial-meningitis": "meningitis-in-children", "acute-otitis-media-adult": "acute-otitis-media", "nephrotic-syndrome-in-adults": "nephrotic-syndrome-in-children", "pulmonary-tuberculosis": "childhood-tuberculosis", "pulmonary-tuberculosis-international": "childhood-tuberculosis", "chronic-constipation": "constipation-in-children", "acute-asthma-adult": "acute-asthma-child", "community-acquired-pneumonia": "childhood-pneumonia", "diabetic-ketoacidosis": "paediatric-dka", "acute-infectious-diarrhoea-adult": "paediatric-dehydration-diarrhoea-india", "sepsis-septic-shock": "paediatric-septic-shock", "urinary-tract-infection": "urinary-tract-infection-children-india" };
   /* "30f low mood, no sleep 2 months" names no illness, so no name or clue finds its page. The search model compares the question with every protocol
    * (kb/ai/maik-proto-vec.json); first the page's own words, then short cases typed the way
    * doctors type (scripts/maik-proto-cases.txt, the rows after `pages`). Both must point to one page, or the cases must be clearly ahead. A case marked "-" is
-   * a common problem with no protocol, and stops a near miss. On 227 labelled questions: 115 or more right by name, clue or meaning, 1 wrong (2026-12-19). An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
+   * a common problem with no protocol, and stops a near miss. On 227 labelled questions: 115 or more right by name, clue or meaning, 1 wrong (2026-12-19). When that finds none, page (7 parts) and cases (3 parts) together may, if one page is far ahead (2026-12-20). An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
   function other(q) { var K = window.SMD_MAIK_CARDS; try { var d = K && K.disease && K.disease(q); return !!d && !(K.protocolOf && K.protocolOf(q)); } catch (e) { return false; } }
   var _near = {}, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
   function near(q) {
@@ -1991,7 +1996,7 @@
       if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
       return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
     })]).then(function (x) {
-      var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big; if (!qv || !N || qv.length !== N.d) return;
+      var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big, sure; if (!qv || !N || qv.length !== N.d) return;
       for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
       N.ids.forEach(function (id, n) {
         var dot = 0, dn = 0, w, f = id.replace(/-(?:india|international)$/, ""); for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
@@ -1999,11 +2004,15 @@
         if (n < N.pages) { if (!page[f] || dot > page[f].s) page[f] = { id: id, f: f, s: dot }; }
         else { f = id === "-" ? "-" + n : id; (cases[f] = cases[f] || []).push(dot); }
       });
+      at = Object.keys(page).map(function (f) { return page[f].s; }).sort(function (a, b) { return b - a; })[5];
+      sure = Object.keys(cases).map(function (f) { var a = cases[f].sort(function (x1, y1) { return y1 - x1; }); return { f: f, s: 0.3 * (0.7 * a[0] + 0.3 * (a.length > 1 ? a[1] : a[0] - 0.04)) + 0.7 * (page[f] ? page[f].s : at) }; }).sort(function (a, b) { return b.s - a.s; });
+      sure = page[sure[0].f] && sure[0].s >= 0.7 && sure[0].s - sure[1].s >= 0.045 ? page[sure[0].f] : null;
       page = Object.keys(page).map(function (f) { return page[f]; }).sort(function (a, b) { return b.s - a.s; });
       top = Object.keys(cases).map(function (f) { var a = cases[f].sort(function (x1, y1) { return y1 - x1; }).slice(0, 2); return { f: f, s: (a[0] + (a.length > 1 ? a[1] : a[0])) / 2 }; }).sort(function (a, b) { return b.s - a.s; });
       t = top[0]; m = t.s - top[1].s; at = page.map(function (a) { return a.f; }).indexOf(t.f);
       big = t.s >= 0.78 && m >= 0.055;
       top = at >= 0 && (big || (at === 0 ? t.s >= 0.74 && m >= 0.02 : at < 6 && t.s >= 0.78 && m >= 0.03)) ? [page[at]] : [{ id: "" }];
+      if (sure && !top[0].id) top = [sure];
       _near[q] = (big || !other(q)) && !(/overdose|poison/.test(top[0].id) && !TAKEN.test(q))
         && !(top[0].id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
         && !(/bleeding$/.test(top[0].id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " "))) ? top[0].id : "";   // "INR 7, no bleed" found the page that gives PCC
@@ -2016,9 +2025,11 @@
     var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null;
     for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
     var child = chain.some(isChildQ);
+    var newborn = chain.some(function (t) { return /\b(?:newborn|neonat\w*|\d+ ?days?[- ]old)\b/i.test(t); });
     function fits(x) {
+      if (x && !child && x.id === "acute-otitis-media" && chain.some(function (t) { return /\badults?\b|\b(?:1[89]|[2-9]\d) ?(?:yrs?|years?|y|m|f)\b/i.test(t); })) return byId("acute-otitis-media-adult") || x;
       if (!x || !child || !/^adults?$/i.test(String(x.population || "").trim())) return x || null;
-      return byId(x.id === "sepsis-septic-shock" && chain.some(function (t) { return /\b(?:newborn|neonat\w*|\d+ ?days?[- ]old)\b/i.test(t); }) ? "neonatal-sepsis" : CHILD_PAGE[x.id]);
+      return byId(newborn && x.id === "sepsis-septic-shock" ? "neonatal-sepsis" : newborn && x.id === "hypoglycaemia" ? "neonatal-hypoglycaemia" : CHILD_PAGE[x.id]);
     }
     function found(x) { return fits(byId(labProtocolId(x))); }
     var last = chain.length > 1 ? h[h.length - 1] : null;

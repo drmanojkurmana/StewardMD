@@ -1,0 +1,109 @@
+{
+ "id": "dhatura-poisoning",
+ "title": "Dhatura (datura) poisoning",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Dhatura (datura) poisoning",
+  "dhatura poisoning",
+  "dhatura",
+  "datura",
+  "Datura stramonium",
+  "Thorn apple poisoning",
+  "Anticholinergic plant poisoning"
+ ],
+ "summary": "Control severe anticholinergic agitation and delirium with titrated IV benzodiazepines, cool hyperthermia aggressively, check for urinary retention and QTc prolongation, and reserve physostigmine strictly for refractory severe delirium with a normal ECG.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic anticholinergic toxidrome from tropane alkaloids (atropine, scopolamine, hyoscyamine) in seeds/leaves/flowers (often accidental in children or criminal/roadside stupefaction in India).",
+    "Peripheral signs: dilated non-reactive pupils (mydriasis), dry flushed skin, dry mucous membranes, tachycardia, absent bowel sounds, urinary retention, hyperthermia.",
+    "Central signs: agitated delirium, visual/tactile hallucinations ('picking at imaginary objects'), confusion, ataxia, seizures, or coma.",
+    "Symptoms typically begin within 30 to 60 minutes and can persist 24 to 48 hours due to delayed gastric emptying."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Stabilise ABCs, apply continuous ECG monitoring (check QRS and QTc), pulse oximetry, and core temperature.",
+    "Calm agitated delirium promptly with titrated IV benzodiazepines (safer and more widely available in Indian EDs than physostigmine).",
+    "Cool hyperthermia (>39°C) rapidly with evaporative misting, fans, and cooled IV crystalloids.",
+    "Check bladder scan / insert Foley catheter for painful urinary retention (a major driver of agitation) and check bedside blood glucose."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "12-lead ECG (sinus tachycardia; rule out QRS >100 ms or QTc prolongation from co-ingestants).",
+    "Bedside blood glucose, serum electrolytes, RFT, and creatine kinase (rhabdomyolysis from severe agitation/hyperthermia).",
+    "Bladder ultrasound for urinary retention; urine/serum toxicology screen only if mixed overdose suspected."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Supportive care in a quiet, dimly lit room with IV isotonic fluids and titrated IV benzodiazepines is definitive for most patients.",
+    "Activated charcoal (1 g/kg, max 50 g PO) may be considered if presenting within 1 to 2 hours (or slightly later given slowed gut motility) ONLY if airway is fully awake/protected.",
+    "Avoid routine gastric lavage unless massive recent seed ingestion with protected airway.",
+    "Physostigmine (if available and no contraindications) reverses both central and peripheral delirium rapidly, but never use if QRS >100 ms, bradycardia, asthma, or TCA co-ingestion."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Admit all symptomatic patients for at least 24 hours of cardiac and neurological monitoring until delirium and tachycardia resolve.",
+    "ICU admission for hyperthermia >40°C, refractory seizures, coma/airway compromise, rhabdomyolysis, or dysrhythmias."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving haloperidol or chlorpromazine for agitation, antipsychotics have anticholinergic properties that worsen delirium, hyperthermia, and QTc prolongation.",
+    "Giving physostigmine without first checking a 12-lead ECG to exclude QRS widening or TCA co-ingestion (risk of fatal asystole).",
+    "Ignoring a distended bladder as a treatable cause of extreme agitation."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Benzodiazepines (1st-line for agitation/seizures)",
+   "dose": "Lorazepam 2 to 4 mg IV q10 to 15 min PRN (child 0.05 to 0.1 mg/kg IV, max 4 mg) OR Diazepam 5 to 10 mg IV q10 to 15 min PRN (child 0.1 to 0.2 mg/kg IV) OR Midazolam 2 to 5 mg IV/IM."
+  },
+  {
+   "name": "Activated charcoal (early, protected airway only)",
+   "dose": "50 g PO once (child 1 g/kg PO)."
+  },
+  {
+   "name": "Physostigmine (2nd-line, severe refractory anticholinergic delirium with normal QRS/ECG only)",
+   "dose": "Adult 0.5 to 2 mg IV slowly over 5 min (child 0.02 mg/kg IV, max 0.5 mg/dose over 5 min); have atropine ready for cholinergic crisis."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "No acute dose change for benzodiazepines/physostigmine; ensure brisk IV hydration if CK elevated."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Supportive care and benzodiazepines are safe for acute life-threatening agitation/seizures."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Goldfrank's Toxicologic Emergencies, 11th edition",
+   "year": 2019,
+   "url": "https://accessemergencymedicine.mhmedical.com/book.aspx?bookID=2569"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

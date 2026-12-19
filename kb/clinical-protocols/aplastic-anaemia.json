@@ -1,0 +1,103 @@
+{
+ "id": "aplastic-anaemia",
+ "title": "Aplastic anaemia",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Aplastic anaemia",
+  "Severe aplastic anaemia",
+  "Bone marrow failure"
+ ],
+ "summary": "Admit urgently for neutropenic fever or severe bleeding, confirm hypocellular marrow (<25% cellularity) by bone marrow biopsy while excluding leukaemia, B12/folate deficiency, PNH, and inherited syndromes, use ONLY irradiated leucodepleted blood products (never from family donors!), and refer immediately for matched-sibling HSCT (<40 yr) or horse ATG plus cyclosporine plus eltrombopag.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Pancytopenia (anaemia, neutropenia, thrombocytopenia) with low reticulocyte count and NO hepatosplenomegaly or lymphadenopathy (organomegaly points to leukaemia/lymphoma/kala-azar instead!).",
+    "Presents with fatigue/pallor, mucosal bleeding/petechiae/ecchymoses, or recurrent/severe bacterial and fungal infections.",
+    "Camitta criteria for Severe Aplastic Anaemia (SAA): marrow cellularity <25% PLUS >=2 of: ANC <500/uL, platelets <20,000/uL, corrected reticulocytes <20,000/uL (Very Severe AA: ANC <200/uL)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check vital signs and fever, if febrile (T >=38.0°C) with ANC <500/uL, draw blood cultures and give IV anti-pseudomonal beta-lactam (piperacillin-tazobactam or cefepime) WITHIN 1 HOUR!",
+    "Use ONLY irradiated, leucodepleted PRBCs and platelets (transfuse platelets if <10,000/uL or <20,000 if febrile/bleeding; PRBCs if symptomatic or Hb <7 to 8 g/dL) and NEVER transfuse blood from family members (causes HLA alloimmunisation that ruins future HSCT!).",
+    "Stop any potentially offending drugs (chloramphenicol, carbamazepine, sulfonamides, NSAIDs, gold, herbal/unregulated remedies).",
+    "Refer urgently to haematology for bone marrow trephine biopsy and HLA typing of patient and siblings."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC, peripheral smear (normocytic/macrocytic, no blasts), reticulocyte count, Vitamin B12, folate, LFT, RFT, LDH, viral panel (HIV, HBV, HCV, EBV, Parvovirus B19).",
+    "Bone marrow aspirate AND trephine biopsy (mandatory, shows empty fatty hypocellular marrow without dysplasia, fibrosis, or blasts) + cytogenetics.",
+    "Flow cytometry for PNH clone (CD55/CD59/FLAER) and chromosomal breakage test (DEB/MMC) in patients <40 to 50 yr to exclude Fanconi anaemia; HLA typing."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Curative 1st-line (age <40 yr with HLA-matched sibling donor): Allogeneic haematopoietic stem cell transplantation (HSCT).",
+    "1st-line immunosuppressive therapy (age >=40 yr or no matched sibling donor): Triple therapy, Horse ATG + Cyclosporine + Eltrombopag (RACE trial proved superior complete response vs ATG+CsA alone).",
+    "Supportive: Irradiated leucodepleted transfusions, prompt febrile neutropenia antibiotics, antifungal prophylaxis (posaconazole/voriconazole) in severe neutropenia, and iron chelation if chronically transfused."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for febrile neutropenia (ANC <500), active bleeding, platelets <10,000 to 20,000/uL, or symptomatic severe anaemia.",
+    "Urgent tertiary haematology referral for ALL confirmed or suspected aplastic anaemia cases."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Transfusing directed blood from a sibling or parent (sensitises the patient to minor HLA antigens and causes fatal graft rejection during HSCT).",
+    "Forgetting to request irradiated blood products (risk of fatal transfusion-associated GVHD).",
+    "Giving prolonged empirical steroids or G-CSF alone instead of definitive HSCT or ATG + cyclosporine + eltrombopag."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Febrile neutropenia emergency",
+   "dose": "Piperacillin-tazobactam 4.5 g IV q6h OR Cefepime 2 g IV q8h (within 1 hour of fever)."
+  },
+  {
+   "name": "Immunosuppressive therapy (haematology specialist only)",
+   "dose": "Horse ATG 40 mg/kg/day IV x 4 days (with methylprednisolone 1 mg/kg/day to prevent serum sickness) + Cyclosporine 5 mg/kg/day PO div BID (target trough 150 to 250 ng/mL, >=12 mo with slow taper) + Eltrombopag 150 mg PO OD (start at 75 mg OD in East or South-East Asian ancestry) for 6 months."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Matched sibling HSCT preferred; if IST, Horse ATG + Cyclosporine +/- Eltrombopag (age-adjusted)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Cyclosporine is nephrotoxic, monitor SCr/troughs closely and reduce dose if Cr rises >30%."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "High maternal/fetal risk, manage in tertiary haematology-obstetrics with irradiated transfusions and cyclosporine (avoid ATG/eltrombopag in pregnancy if possible)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "BSH",
+   "title": "Guidelines for the diagnosis and management of adult aplastic anaemia: A British Society for Haematology Guideline",
+   "year": 2024,
+   "url": "https://doi.org/10.1111/bjh.19236"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

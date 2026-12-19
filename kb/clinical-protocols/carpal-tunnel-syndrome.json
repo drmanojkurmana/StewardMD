@@ -1,0 +1,106 @@
+{
+ "id": "carpal-tunnel-syndrome",
+ "title": "Carpal tunnel syndrome",
+ "subject": "neurology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Carpal tunnel syndrome",
+  "CTS",
+  "Median nerve entrapment",
+  "Median neuropathy at wrist"
+ ],
+ "summary": "Start neutral nocturnal wrist splinting for mild-to-moderate CTS and screen for diabetes, hypothyroidism, and rheumatoid arthritis; add local corticosteroid injection for persistent symptoms, and refer promptly for surgical carpal tunnel release if thenar wasting, constant numbness, or severe nerve conduction loss is present.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Nocturnal burning pain, tingling, and numbness in the palmar thumb, index, middle, and radial half of the ring finger (median nerve territory); patients classically shake their hand for relief ('flick sign').",
+    "Provocative signs: positive Phalen test (wrist flexion) and Tinel sign over carpal tunnel; reduced 2-point discrimination in fingertips.",
+    "Severe/advanced CTS: weakness of thumb abduction (abductor pollicis brevis) and visible thenar eminence wasting.",
+    "Common underlying triggers: diabetes mellitus, hypothyroidism, pregnancy (3rd trimester), rheumatoid arthritis, acromegaly, CKD/dialysis, and repetitive wrist flexion."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Inspect the thenar eminence for muscle wasting and test thumb abduction strength (palmar abduction against resistance), if weak or wasted, refer early for surgical decompression.",
+    "Check palmar sensation over the thenar eminence (supplied by palmar cutaneous branch, which passes ABOVE the carpal tunnel, if numb, suspect proximal median nerve or C6 radiculopathy instead!).",
+    "Screen for reversible systemic causes: HbA1c/fasting glucose, TSH, and inflammatory arthritis history.",
+    "Start a neutral-position nocturnal wrist splint immediately for mild-to-moderate symptoms."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis in typical mild cases; nerve conduction studies (NCS) + EMG before surgery or when diagnosis is uncertain (grades severity: mild/moderate/severe axonal loss).",
+    "HbA1c/glucose and TSH (and ESR/RF if inflammatory synovitis suspected).",
+    "Wrist ultrasound (optional: median nerve cross-sectional area >=10 to 12 mm2 at tunnel inlet)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Mild-to-moderate CTS (1st-line): Neutral wrist splint worn every night (and during aggravating daytime tasks) for 6 to 12 weeks + ergonomic/activity modification.",
+    "Persistent mild-to-moderate CTS: Single local corticosteroid injection into the carpal tunnel (ultrasound-guided preferred to avoid intraneural injection; provides 1 to 6 months relief).",
+    "NOTE: Routine oral NSAIDs, diuretics, and Vitamin B6 (pyridoxine) have NO proven benefit over placebo for CTS.",
+    "Severe CTS (constant numbness, APB weakness, thenar atrophy, axonal loss on NCS) or failure of splinting/injection: Definitive open or endoscopic carpal tunnel release surgery."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Thenar muscle atrophy, thumb abduction weakness, constant sensory loss, or severe axonal loss on NCS (urgent hand/orthopaedic/neurosurgery referral, delay causes irreversible nerve damage).",
+    "Failure to improve after 6 to 12 weeks of nocturnal splinting and/or local steroid injection."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing chronic high-dose Vitamin B6 (pyridoxine >100 to 200 mg/day), it does NOT cure CTS and actually causes sensory peripheral neuropathy.",
+    "Delaying surgical referral in a patient with thenar wasting (conservative splinting will not reverse axonal motor loss).",
+    "Missing C6 cervical radiculopathy or diabetic polyneuropathy by skipping a neck/sensory exam."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Local corticosteroid injection (mild-moderate persistent, trained clinician)",
+   "dose": "Methylprednisolone acetate 40 mg OR Triamcinolone acetonide 40 mg + 1 mL 1% lidocaine injected into carpal tunnel (avoid direct nerve injection; max 1 to 2 injections)."
+  },
+  {
+   "name": "Short oral steroid bridge (if injection declined/unavailable, non-diabetic)",
+   "dose": "Prednisolone 20 mg PO OD x 2 weeks, then 10 mg OD x 2 weeks (less durable than injection)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Rare in children, if present, screen for mucopolysaccharidosis or hereditary neuropathy."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Splinting and local steroid injection need no renal adjustment (CTS is common in long-term haemodialysis due to beta-2 microglobulin amyloidosis)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Very common in 3rd trimester and usually resolves postpartum, treat conservatively with nocturnal neutral wrist splints (and local steroid injection only if severe)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AAOS and ASSH",
+   "title": "American Academy of Orthopaedic Surgeons/ASSH Clinical Practice Guideline Summary Management of Carpal Tunnel Syndrome",
+   "year": 2025,
+   "url": "https://doi.org/10.5435/jaaos-d-24-01179"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

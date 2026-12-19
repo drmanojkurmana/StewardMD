@@ -1,0 +1,104 @@
+{
+ "id": "breast-lump",
+ "title": "Breast lump",
+ "subject": "surgery-trauma",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Breast lump",
+  "Breast mass",
+  "Palpable breast lump",
+  "Fibroadenoma"
+ ],
+ "summary": "Evaluate every discrete breast lump with formal triple assessment, clinical exam, age-appropriate imaging (ultrasound <30 to 35 yr; mammogram + ultrasound >=30 to 35 yr), and core needle biopsy, never dismiss a solid lump on clinical feel alone.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Benign clues (e.g., fibroadenoma, simple cyst): young age (<30 yr), smooth, well-circumscribed, mobile, rubbery or fluctuant, cyclic tenderness.",
+    "Malignant clues: age >40 yr, hard, irregular/ill-defined borders, tethered to skin or chest wall, painless, nipple retraction, peau d'orange, bloody unilateral nipple discharge, or matted axillary nodes.",
+    "Infectious/inflammatory: tender, warm, erythematous fluctuant mass in lactating woman (mastitis/abscess) or subareolar smoker (duct ectasia/periductal mastitis).",
+    "Always assess both breasts, supraclavicular fossae, and axillae systematically."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Take a focused history: duration, size change with menses, nipple discharge, trauma, lactation, family history of breast/ovarian cancer (BRCA), and prior biopsies.",
+    "Perform a structured bilateral clinical breast and axillary lymph node examination.",
+    "Order age-appropriate breast imaging before biopsy so haematoma does not distort imaging.",
+    "Arrange core needle biopsy (preferred over FNAC) for any solid or indeterminate lesion (BI-RADS 4 to 5, or discordant BI-RADS 3)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Age <30 to 35 years or pregnant/lactating: High-resolution targeted breast ultrasound first.",
+    "Age >=30 to 35 years: Bilateral diagnostic mammogram PLUS targeted breast ultrasound.",
+    "Image-guided core needle biopsy (CNB) for histopathology and ER/PR/HER2 receptor status if malignant (superior to FNAC for distinguishing in situ vs invasive cancer).",
+    "Simple cyst aspiration only if symptomatic; send fluid for cytology only if bloody or residual mass remains."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Simple benign cyst (BI-RADS 2): Reassure; aspirate only if painful/large.",
+    "Proven fibroadenoma (<3 cm, concordant triple assessment): Reassure and observe, or excise if >3 to 5 cm, rapidly growing (exclude phyllodes tumour), or patient preference.",
+    "Suspicious or biopsy-proven malignancy: Refer promptly to surgical/medical oncology MDT for staging and multimodality treatment.",
+    "Breast abscess: Ultrasound-guided needle aspiration (or I&D if pointing/necrotic skin) + anti-staphylococcal antibiotics; continue breastfeeding/pumping.",
+    "No drug therapy for benign solid lumps or malignancy workup."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Any BI-RADS 4 to 5 lesion, biopsy-proven cancer, phyllodes tumour, bloody unilateral nipple discharge, or inflammatory breast cancer (erythema/peau d'orange not resolving after 1 week of antibiotics).",
+    "Discordant triple assessment (e.g., clinically suspicious lump with benign/inadequate biopsy), always escalate to surgical excision/repeat core biopsy."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Relying on a normal mammogram alone to dismiss a palpable lump (10 to 15% of palpable cancers are mammographically occult, always add ultrasound and biopsy).",
+    "Assuming a breast lump in a pregnant or lactating woman is just a 'milk duct' without ultrasound evaluation.",
+    "Doing excisional biopsy before imaging or core biopsy, which ruins staging and surgical margins if malignant."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "If acute lactational mastitis/abscess",
+   "dose": "Cloxacillin/Dicloxacillin 500 mg PO QID OR Cephalexin 500 mg PO QID OR Amoxicillin-clavulanate 625 mg PO TDS x 7 to 10 days (MRSA risk: Clindamycin 300 to 450 mg PO TDS x 7 to 10 days)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable (breast buds in prepubertal girls must NEVER be biopsied/excised)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust cephalexin/amox-clav intervals if CrCl <30 mL/min; clindamycin needs no adjustment."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "Ultrasound and core biopsy are completely safe in pregnancy/lactation; avoid routine screening mammogram unless malignancy suspected (shielded diagnostic mammogram is safe)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "CRC Press",
+   "title": "Bailey and Love's Short Practice of Surgery, 28th edition",
+   "year": 2023,
+   "url": "https://www.routledge.com/Bailey--Loves-Short-Practice-of-Surgery---28th-Edition/OConnell-McCaskie-Sayers/p/book/9780367548117"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

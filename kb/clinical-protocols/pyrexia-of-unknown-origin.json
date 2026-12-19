@@ -1,0 +1,101 @@
+{
+ "id": "pyrexia-of-unknown-origin",
+ "title": "Pyrexia of unknown origin",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Pyrexia of unknown origin",
+  "PUO",
+  "FUO",
+  "Fever of unknown origin",
+  "Prolonged undiagnosed fever"
+ ],
+ "summary": "Stop non-essential drugs to rule out drug fever, avoid blind empiric antibiotics or corticosteroids in stable patients, and conduct a structured search for diagnostic clues targeting India's leading causes: extrapulmonary TB, enteric/zoonotic infections, lymphoma, and connective tissue/vasculitic diseases.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic PUO: documented fever >=38.3°C (101°F) on multiple occasions for >=3 weeks without a diagnosis despite initial outpatient/inpatient minimal workup.",
+    "Four core etiologic buckets in India: (1) Infections (~40 to 50%: extrapulmonary/miliary TB, infective endocarditis, occult abscess, kala-azar, brucellosis, HIV/OIs); (2) Malignancies (~15 to 20%: lymphoma, leukaemia, RCC, HCC); (3) Non-infectious inflammatory (~15 to 20%: Adult-Onset Still disease, SLE, giant-cell arteritis/Takayasu, PAN); (4) Miscellaneous (drug fever, factitious fever, DVT/PE).",
+    "Careful repeated physical exams often reveal evolving clues (new murmur, lymph node, rash, temporal artery tenderness, hepatosplenomegaly)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Confirm true documented fever (observed temperature measurement) and review the complete medication list (stop non-essential drugs for 72 h to test for drug fever).",
+    "Take a deep exposure history: TB contacts, travel (kala-azar/malaria belts), raw milk/animals (brucellosis), sexual/IVDU history, prosthetic valves/implants, and family/autoimmune history.",
+    "In stable patients, WITHHOLD empiric antibiotics, ATT, and corticosteroids until blood cultures, imaging, and targeted tissue biopsies are completed.",
+    "In unstable/septic, neutropenic, or suspected TB meningitis/endocarditis patients, draw cultures and start targeted empiric therapy immediately."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Tier 1 (minimum baseline): CBC + peripheral smear, ESR, CRP, ferritin (markedly >1,000 in Still's/HLH), LFT, RFT, LDH, urinalysis + culture, 3 sets of blood cultures (off antibiotics), HIV, HBsAg, anti-HCV, malaria/dengue/scrub/typhoid/Brucella/rK39 (by geography), ANA, RF, chest X-ray, and abdominal ultrasound.",
+    "Tier 2 (targeted by clues): Contrast CT chest-abdomen-pelvis, transthoracic/transoesophageal echo (IE), serum protein electrophoresis, thyroid panel, ANCA.",
+    "Tier 3 (high-yield localisation): Whole-body FDG PET-CT (identifies occult lymphoma, large-vessel vasculitis, or deep TB/abscess for biopsy) + directed biopsy (lymph node, bone marrow, liver, temporal artery)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Definitive treatment is strictly diagnosis-driven once the underlying cause is confirmed.",
+    "Symptomatic fever control with paracetamol while investigating (avoid masking patterns with scheduled steroids/NSAIDs unnecessarily).",
+    "Empiric ATT trial is a LAST resort ONLY in deteriorating Indian patients with high pretest probability of miliary/extrapulmonary TB after exhaustive biopsy/imaging workup, never give empiric steroids without ruling out TB and lymphoma.",
+    "Up to 15 to 30% of classic PUOs remain undiagnosed despite modern workup and most carry a favourable prognosis with spontaneous resolution.",
+    "Do NOT start empiric antibiotics, ATT, or corticosteroids in haemodynamically stable PUO patients prior to diagnostic sampling."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Haemodynamic instability, neutropenia, suspected infective endocarditis, miliary TB/TBM, or rapid clinical deterioration (immediate hospital admission).",
+    "Refer to internal medicine/infectious disease for FDG PET-CT, bone marrow biopsy, or subspecialty biopsy when Tier 1 to 2 workup is unrevealing."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving empiric corticosteroids ('diagnostic steroid trial') before excluding lymphoma and disseminated TB (masks lymphoma histology and triggers fatal miliary TB).",
+    "Giving sequential blind courses of broad-spectrum antibiotics that sterilise blood cultures and mask infective endocarditis.",
+    "Skipping repeated head-to-toe physical exams (new heart murmurs, nodes, or skin lesions often appear days into evaluation)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Symptomatic antipyretic (if uncomfortable)",
+   "dose": "Paracetamol 500 to 1,000 mg PO q6 to 8h PRN (max 3 to 4 g/day; child 15 mg/kg/dose)."
+  },
+  {
+   "name": "Kidney disease / Pregnancy",
+   "dose": "Paracetamol is safe; avoid NSAIDs and tailor imaging (MRI/ultrasound over CT/PET in pregnancy)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  },
+  {
+   "org": "Oxford University Press",
+   "title": "Oxford Handbook of Tropical Medicine, 5th edition",
+   "year": 2021,
+   "url": "https://academic.oup.com/book/35983"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

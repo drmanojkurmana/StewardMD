@@ -95,7 +95,7 @@ test("a spelling guess never changes the type of a disease, and a loose word nam
     for (const q of ["treatment?", "investigations?"]) assert.equal(await id(q, [{ q: "type 2 respiratory failure" }]), "acute-respiratory-failure-niv-hfnc", q);   // was a kidney tubule disease
     assert.equal(C.protocolOf("non st elevation mi, what next"), ""); assert.equal(C.protocolOf("st elevation mi, what next"), "stemi");
     assert.equal(C.disease("non hodgkin lymphoma treatment"), "non hodgkin lymphoma");
-    assert.equal(await id("investigations?", [{ q: "congenital heart disease management" }]), "");
+    assert.equal(await id("investigations?", [{ q: "congenital heart disease management" }]), "congenital-heart-disease-and-cyanotic-spell");
     assert.equal(await id("treatment?", [{ q: "diffuse large b cell lymphoma treatment" }]), "");
   } finally { globalThis.fetch = was; }
 });
