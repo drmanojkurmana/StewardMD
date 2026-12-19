@@ -1,0 +1,111 @@
+{
+ "id": "smoking-and-tobacco-cessation",
+ "title": "Smoking and tobacco cessation",
+ "subject": "psychiatry",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Smoking and tobacco cessation",
+  "tobacco cessation",
+  "quit smoking",
+  "stopping smoking",
+  "Tobacco use disorder",
+  "Nicotine dependence",
+  "Smoking cessation"
+ ],
+ "summary": "Deliver brief 5As counselling at every clinical encounter and combine behavioural support with first-line pharmacotherapy, varenicline or dual nicotine replacement therapy (patch plus gum/lozenge), which doubles to triples 6-month quit rates.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Daily or regular use of smoked tobacco (cigarettes, bidis, hookah) or smokeless tobacco (gutkha, khaini, zarda, paan masala, extremely common in India and a major driver of oral cancer).",
+    "High nicotine dependence clues: smoking/chewing within 30 minutes of waking, >10 to 20 cigarettes/day, or prior withdrawal irritability/cravings (Fagerstrom Test).",
+    "Nicotine withdrawal peaks at 2 to 3 days and lasts 2 to 4 weeks: craving, irritability, restlessness, poor concentration, insomnia, and increased appetite."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Apply the 5As at every visit: Ask about all tobacco (including smokeless/bidi), Advise quitting clearly, Assess readiness, Assist with a quit date + pharmacotherapy, and Arrange follow-up within 1 to 2 weeks.",
+    "Screen for contraindications to specific drugs: seizure disorder/eating disorder/brain tumour (avoid bupropion), severe renal failure (adjust varenicline), or recent acute MI <2 wk (caution with NRT).",
+    "Check for oral premalignant lesions (leukoplakia, erythroplakia, submucous fibrosis) in smokeless tobacco users."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "No mandatory laboratory tests; Fagerstrom Test for Nicotine Dependence guides NRT dosing.",
+    "Oral cavity examination for all smokeless tobacco/bidi users; baseline eGFR if prescribing varenicline in CKD."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Combine structured behavioural counselling (or India National Tobacco Quitline 1800-11-2356 / mCessation) with first-line pharmacotherapy for 12 weeks.",
+    "First-line (highest efficacy): Varenicline monotherapy OR Combination NRT (24-h nicotine patch + short-acting nicotine gum/lozenge for breakthrough cravings).",
+    "Alternative first-line: Bupropion SR (helpful if comorbid depression or concern about weight gain).",
+    "For smokeless tobacco (gutkha/khaini): Varenicline and nicotine lozenge/gum have the strongest evidence.",
+    "Follow up at 1 to 2 weeks post-quit date; treat relapse non-judgmentally as a learning step."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Oral non-healing ulcer, red/white patch, or progressive trismus (submucous fibrosis) in smokeless tobacco user (urgent ENT/oral oncology referral).",
+    "Severe psychiatric comorbidity or repeated quit failures (refer to tobacco cessation clinic / de-addiction centre)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Forgetting to ask specifically about smokeless tobacco (gutkha, khaini, paan masala) in Indian patients who say 'I don't smoke'.",
+    "Telling patients to chew nicotine gum like regular chewing gum (causes hiccups, nausea, and poor buccal absorption, teach 'chew and park').",
+    "Withholding varenicline in stable psychiatric patients due to outdated black-box fears (EAGLES trial proved no excess neuropsychiatric risk)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Varenicline (1st-line, highest single-agent quit rate)",
+   "dose": "Start 1 week before quit date, 0.5 mg PO OD Days 1 to 3 -> 0.5 mg PO BID Days 4 to 7 -> 1 mg PO BID Weeks 2 to 12 (take with food/water; may extend another 12 wk to prevent relapse)."
+  },
+  {
+   "name": "Combination NRT (1st-line)",
+   "dose": "Nicotine transdermal patch 21 mg/24 h (>10 cig/day; 14 mg if <=10 cig/day) OD x 6 to 8 wk then step down 14 mg x 2 wk -> 7 mg x 2 wk PLUS Nicotine gum/lozenge 2 mg (or 4 mg if first tobacco <30 min of waking) 1 piece q1 to 2h PRN cravings (chew slowly and 'park' between cheek and gum)."
+  },
+  {
+   "name": "Bupropion SR (1st-line alternative)",
+   "dose": "Start 1 to 2 wk before quit date, 150 mg PO OD x 3 days, then 150 mg PO BID x 7 to 12 weeks. Contraindicated in seizure disorder, bulimia/anorexia, MAOI use, or abrupt alcohol withdrawal."
+  },
+  {
+   "name": "Child/adolescent dose (<18 yr)",
+   "dose": "Behavioural counselling is first-line; NRT may be considered off-label in heavily dependent adolescents under specialist guidance."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Varenicline CrCl <30 mL/min: start 0.5 mg PO OD, max 0.5 mg BID (ESRD on HD: max 0.5 mg OD). Bupropion: reduce to 150 mg OD in moderate-severe CKD. NRT needs no major renal change."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Intensive behavioural counselling is 1st-line; if unable to quit, intermittent short-acting NRT (gum/lozenge) or 16-h patch removed at night is safer than continued smoking; avoid varenicline and bupropion in pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "American Thoracic Society",
+   "title": "Initiating Pharmacologic Treatment in Tobacco-Dependent Adults. An Official American Thoracic Society Clinical Practice Guideline",
+   "year": 2020,
+   "url": "https://doi.org/10.1164/rccm.202005-1982st"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

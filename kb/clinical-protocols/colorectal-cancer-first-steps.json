@@ -1,0 +1,116 @@
+{
+ "id": "colorectal-cancer-first-steps",
+ "title": "Colorectal cancer: first steps",
+ "subject": "surgery-trauma",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Colorectal cancer: first steps",
+  "colorectal cancer",
+  "Colon cancer",
+  "Rectal cancer",
+  "CRC",
+  "Carcinoma colon",
+  "Carcinoma rectum",
+  "Bowel cancer"
+ ],
+ "summary": "Investigate unexplained iron-deficiency anaemia, persistent change in bowel habit, or rectal bleeding with a full colonoscopy and biopsy (never assume 'piles' in adults >40 yr without evaluation); once confirmed.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Right-sided colon cancer: unexplained iron-deficiency anaemia (fatigue, pallor), occult GI blood loss, weight loss, or right iliac fossa mass.",
+    "Left-sided / rectal cancer: progressive change in bowel habit (constipation/alternating diarrhoea), haematochezia/mucus, tenesmus (feeling of incomplete evacuation), or narrowing of stool calibre.",
+    "Emergency presentations (15 to 20%): large bowel obstruction (distension, obstipation, bilious vomiting), perforation/peritonitis, or brisk lower GI bleed.",
+    "Rising incidence of early-onset CRC (<50 yr) in India and globally, do not dismiss alarm symptoms in young adults."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Investigate unexplained iron-deficiency anaemia, persistent change in bowel habit, or rectal bleeding with a full colonoscopy and biopsy (never assume 'piles' in adults >40 yr without evaluation); once confirmed, complete full staging (CT chest/abdomen/pelvis + MRI pelvis for rectal cancer + CEA) and mandatory molecular testing (MSI/MMR, KRAS/NRAS, BRAF) before multidisciplinary oncology treatment.",
+    "Screen for surgical emergencies first: bowel obstruction, perforation, or massive bleeding -> NBM, IV fluids, NG decompression, urgent CT abdomen, and surgical consult.",
+    "Perform a digital rectal examination (DRE) and abdominal exam in every patient with rectal bleeding or bowel habit change.",
+    "Refer urgently for complete colonoscopy with biopsy (even if haemorrhoids are seen, haemorrhoids and cancer frequently coexist).",
+    "Order baseline CBC, iron studies, LFT, RFT, and serum CEA (baseline prognostic/surveillance marker, NOT a screening test)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Complete colonoscopy (to caecum, to exclude synchronous 3 to 5% lesions) with multiple tissue biopsies.",
+    "Staging imaging: Contrast-enhanced CT chest, abdomen, and pelvis (liver/lung metastases); PLUS high-resolution pelvic MRI (and/or endorectal USG) for ALL rectal cancers to define T/N stage and circumferential resection margin (CRM).",
+    "Baseline serum CEA (carcinoembryonic antigen).",
+    "Mandatory pathology/molecular profiling: MMR IHC / MSI testing (universal in ALL CRC, identifies Lynch syndrome and immunotherapy eligibility); in metastatic CRC add KRAS, NRAS, BRAF V600E, and HER2."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Localised colon cancer (Stage I to III): Curative-intent surgical resection (colectomy with >=12 regional lymph nodes) -> adjuvant chemotherapy (CAPOX or FOLFOX for 3 to 6 months) for Stage III and high-risk Stage II.",
+    "Locally advanced rectal cancer (T3/T4 or N+): Total Neoadjuvant Therapy (TNT: pelvic chemoradiation + systemic CAPOX/FOLFOX) before Total Mesorectal Excision (TME); dMMR/MSI-H rectal cancer shows dramatic complete response to neoadjuvant PD-1 blockade (dostarlimab/pembrolizumab).",
+    "Metastatic CRC (Stage IV): MDT evaluation for resectable liver/lung oligometastases; systemic therapy guided by sidedness and biomarkers (dMMR/MSI-H -> pembrolizumab/nivolumab+ipilimumab; pMMR -> FOLFOX/FOLFIRI/CAPOX + bevacizumab or anti-EGFR cetuximab/panitumumab if left-sided RAS/BRAF wild-type).",
+    "Pre-op optimisation: Correct iron-deficiency anaemia (IV ferric carboxymaltose/iron sucrose preferred over blood transfusion when stable)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate surgical admission for large bowel obstruction, perforation, or haemodynamically significant bleeding.",
+    "Urgent multidisciplinary tumour board referral (surgical oncology, medical oncology, radiation oncology) for every confirmed colorectal cancer."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Attributing rectal bleeding or iron-deficiency anaemia in an adult to 'haemorrhoids' or 'diet' without a colonoscopy.",
+    "Operating on a locally advanced mid/low rectal cancer without a staging pelvic MRI and neoadjuvant chemoradiation/TNT (markedly increases local recurrence).",
+    "Failing to test universal MMR/MSI status (misses Lynch syndrome families and highly effective immunotherapy)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Pre-op iron-deficiency anaemia (Hb 8 to 11 g/dL, stable)",
+   "dose": "Ferric carboxymaltose 500 to 1000 mg IV infusion over 15 min (or Iron sucrose 200 mg IV x 3 to 5 doses) to avoid perioperative transfusion."
+  },
+  {
+   "name": "Adjuvant Stage III colon cancer (oncology)",
+   "dose": "CAPOX (Oxaliplatin 130 mg/m2 IV Day 1 + Capecitabine 1000 mg/m2 PO BID Days 1 to 14, q21d x 4 to 8 cycles) OR mFOLFOX6 (Oxaliplatin 85 mg/m2 + Leucovorin + 5-FU q14d x 6 to 12 cycles)."
+  },
+  {
+   "name": "First-line dMMR/MSI-H metastatic CRC (oncology)",
+   "dose": "Pembrolizumab 200 mg IV q3w (or 400 mg q6w)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Adult oncology condition (paediatric CRC is exceptionally rare; evaluate polyposis syndromes like FAP/Lynch)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce Capecitabine by 25% if CrCl 30 to 50 mL/min; contraindicated if CrCl <30. Avoid Oxaliplatin if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Surgical resection feasible in 1st to 2nd trimester; 5-FU/FOLFOX can be given cautiously in 2nd to 3rd trimester if urgently needed; strictly avoid pelvic radiation and anti-VEGF/anti-EGFR agents."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESMO",
+   "title": "Localised colon cancer: ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up",
+   "year": 2020,
+   "url": "https://doi.org/10.1016/j.annonc.2020.06.022"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

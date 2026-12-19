@@ -172,3 +172,15 @@ test("wiring: scripts load after reasoning.js, content ships in the native bundl
 test("app-facing UI strings carry no em or en dash", () => {
   for (const f of ["kb-protocols.js", "kb-protocols-flags.js", "kb-protocols.css"]) assert.doesNotMatch(read(f), /[–—]/, f);
 });
+
+test("pictures on clinical pages: allowed source, words for a blind reader, and a credit", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs"), dir = new URL("../kb/clinical-protocols/", import.meta.url); let n = 0;
+  for (const f of readdirSync(dir)) {
+    if (f === "index.json") continue;
+    for (const g of (JSON.parse(readFileSync(new URL(f, dir), "utf8")).figures || []).filter((x) => x.type === "image")) {
+      n++; assert.match(g.src, /^v\d{1,3}\/kb\/media\/[a-z0-9-]{2,80}\.webp$/, f); assert.ok(g.alt && g.caption && g.ar > 0, f);
+      assert.ok(g.credit || /Image: |Illustration: StewardMD original/.test(g.caption), f + " " + g.id + " has no credit");
+    }
+  }
+  assert.ok(n >= 60, "pictures went missing: " + n);
+});

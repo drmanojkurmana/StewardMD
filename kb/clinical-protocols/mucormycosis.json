@@ -1,0 +1,123 @@
+{
+ "id": "mucormycosis",
+ "title": "Mucormycosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Mucormycosis",
+  "Black fungus",
+  "Rhino-orbital-cerebral mucormycosis",
+  "ROCM",
+  "Zygomycosis",
+  "Pulmonary mucormycosis"
+ ],
+ "summary": "Treat as a surgical and medical emergency: start high-dose IV liposomal amphotericin B IMMEDIATELY on suspicion, arrange urgent radical surgical debridement of all necrotic tissue, and aggressively reverse diabetic ketoacidosis/hyperglycaemia and taper steroids.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Angioinvasive mould infection (Rhizopus/Mucor) in uncontrolled diabetes/DKA, post-steroid/COVID-19 immunosuppression, haematologic malignancy, neutropenia, or iron overload.",
+    "Rhino-orbital-cerebral (ROCM, most common in India): unilateral facial/sinus pain, nasal congestion, blood-tinged/black nasal discharge, palatal or nasal eschar, periorbital swelling, proptosis, ophthalmoplegia (CN III/IV/VI), vision loss, or cranial nerve palsies.",
+    "Pulmonary mucormycosis: fever, pleuritic pain, haemoptysis, reverse halo sign on CT chest (often fatal if delayed)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check blood glucose, venous pH/ketones (treat DKA immediately), electrolytes (K+, Mg2+), and RFT.",
+    "Start IV liposomal amphotericin B IMMEDIATELY, do NOT delay waiting for culture (every day of delay doubles mortality); voriconazole and echinocandins have ZERO activity against Mucorales.",
+    "Call ENT, ophthalmology, and maxillofacial/neurosurgery IMMEDIATELY for diagnostic nasal endoscopy (KOH mount + biopsy) and urgent aggressive surgical debridement.",
+    "Rapidly taper or stop corticosteroids/immunosuppressants if clinically feasible."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Diagnostic nasal endoscopy with deep tissue scraping/biopsy for immediate KOH mount (broad, ribbon-like, pauciseptate hyphae branching at 90°), fungal culture, and histopathology (angioinvasion).",
+    "Contrast MRI paranasal sinuses, orbits, and brain (gold standard for orbital/cavernous sinus/intracranial spread; 'black turbinate' sign) + CT PNS (bone erosion) / HRCT chest if pulmonary.",
+    "Daily RFT, serum K+, Mg2+, blood glucose/HbA1c, CBC. (Note: Beta-D-glucan and Galactomannan are NEGATIVE in mucormycosis!)"
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Three mandatory pillars: (1) Immediate high-dose IV Liposomal Amphotericin B (5 mg/kg/day; 10 mg/kg/day if CNS involvement) for 3 to 6 weeks until clinical and radiological resolution; (2) Urgent, repeated surgical debridement of all necrotic tissue back to bleeding margins; (3) Aggressive reversal of DKA/hyperglycaemia and steroid withdrawal.",
+    "Oral step-down (after response/stability) or salvage/renal intolerance: Posaconazole (delayed-release tablets preferred) or Isavuconazole for 3 to 6+ months until complete radiological and clinical clearance.",
+    "Pre-hydrate with 500 to 1,000 mL normal saline before amphotericin B and aggressively replete K+ and Mg2+."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL suspected or confirmed mucormycosis cases require immediate tertiary hospital admission with ENT, ophthalmology, neurosurgery, and infectious disease teams.",
+    "Immediate surgical theatre for any palatal/nasal necrosis, orbital apex syndrome, or cavernous sinus involvement."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving voriconazole, fluconazole, or caspofungin empirically (Mucorales are intrinsically resistant to all three).",
+    "Relying on serum Galactomannan or Beta-D-Glucan (both are negative in mucormycosis).",
+    "Delaying surgical debridement while trying medical therapy alone, antifungals cannot penetrate thrombosed necrotic tissue."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Liposomal Amphotericin B (1st-line IV)",
+   "dose": "5 mg/kg IV OD over 2 h (10 mg/kg IV OD if CNS/intracranial involvement) x 3 to 6 weeks. (If liposomal unavailable: Amphotericin B lipid complex 5 mg/kg/day; conventional amphotericin B deoxycholate 1 to 1.5 mg/kg/day only as last resort, high nephrotoxicity)."
+  },
+  {
+   "name": "Posaconazole (oral step-down or 1st-line if severe renal failure)",
+   "dose": "Delayed-release tablets 300 mg PO BID on Day 1, then 300 mg PO OD (with food; check trough >1.0 to 1.5 mcg/mL; avoid oral suspension if DR tabs available)."
+  },
+  {
+   "name": "Isavuconazole (oral/IV step-down or renal-safe alternative)",
+   "dose": "200 mg IV/PO q8h x 6 doses (48 h load), then 200 mg IV/PO OD (minimal renal toxicity; shortens QTc)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Liposomal Amphotericin B 5 to 10 mg/kg IV OD; Posaconazole/Isavuconazole per pediatric ID weight-band dosing."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Liposomal amphotericin B is far less nephrotoxic than deoxycholate, but monitor Cr/K/Mg daily; if Cr doubles or severe AKI, switch to IV/oral Isavuconazole or oral Posaconazole DR tablets (avoid IV posaconazole cyclodextrin vehicle if CrCl <50 mL/min)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Liposomal Amphotericin B is the safest and preferred antifungal in pregnancy; avoid posaconazole/isavuconazole unless no alternative."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ECMM and MSG ERC",
+   "title": "Global guideline for the diagnosis and management of mucormycosis: an initiative of the European Confederation of Medical Mycology in cooperation with the Mycoses Study Group Education and Research Consortium",
+   "year": 2019,
+   "url": "https://doi.org/10.1016/s1473-3099(19)30312-3"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "mucormycosis-fig1",
+   "type": "image",
+   "title": "Mucorales vs. other mold histology",
+   "src": "v1/kb/media/mucormycosis-fig1.webp",
+   "alt": "Histology comparison of Mucorales showing wide, aseptate, right-angle branching hyphae versus thinner, septate, acute-angle branching hyphae of other molds like Aspergillus.",
+   "caption": "Histological features differentiate Mucorales (aseptate, right-angle branching) from septate molds. Illustration: StewardMD original.",
+   "ar": 1.8349,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

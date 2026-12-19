@@ -1,0 +1,114 @@
+{
+ "id": "chronic-myeloid-leukaemia",
+ "title": "Chronic myeloid leukaemia",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Chronic myeloid leukaemia",
+  "CML",
+  "Chronic myelogenous leukaemia",
+  "Philadelphia chromosome leukaemia",
+  "BCR-ABL1 leukaemia"
+ ],
+ "summary": "Confirm BCR-ABL1 (Philadelphia chromosome) by FISH/RT-PCR before starting a BCR-ABL1 tyrosine kinase inhibitor (imatinib, dasatinib, or nilotinib), use hydroxyurea plus hydration/allopurinol temporarily if WBC is very high while awaiting results, and monitor quantitative BCR-ABL1 PCR every 3 months to verify deep molecular milestones.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Often asymptomatic (incidental marked leukocytosis on routine CBC) or presents with fatigue, night sweats, weight loss, and left upper quadrant fullness/early satiety from massive splenomegaly.",
+    "Classic CBC/smear: marked leukocytosis (often 50,000 to 300,000/uL) with full left-shifted myeloid maturation ('garden party', myelocytes, metamyelocytes, bands, neutrophils), basophilia, eosinophilia, and normal/high platelets.",
+    "Three phases (WHO 2022/ELN): Chronic phase (<10% blasts, >90% at diagnosis), Accelerated/High-risk, and Blast crisis (>=20% blasts, behaves like acute leukaemia)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check for hyperleukocytosis/leukostasis symptoms (visual blurring, dyspnoea, priapism, confusion, if WBC >100,000 to 200,000/uL, hydrate and start oral hydroxyurea promptly).",
+    "Send peripheral blood for qualitative/quantitative BCR-ABL1 RT-PCR and FISH (plus bone marrow cytogenetics to confirm phase and exclude additional chromosomal abnormalities).",
+    "Start allopurinol + oral/IV hydration to prevent hyperuricaemia during initial cytoreduction.",
+    "Check baseline ECG (QTc, mandatory before nilotinib/dasatinib), LFT, RFT, lipids, fasting glucose, and HBV serology before starting TKI."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC + manual differential (blast & basophil percentage) and bone marrow aspirate/cytogenetics (t(9;22)(q34;q11) Philadelphia chromosome).",
+    "Quantitative BCR-ABL1 RT-PCR on International Scale (IS) at diagnosis and every 3 months (milestones: <=10% at 3 mo, <=1% at 6 mo, <=0.1% [MMR] at 12 mo).",
+    "Baseline ECG (QTc), LFT, RFT, uric acid, fasting glucose, lipids, and HBsAg/anti-HBc."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Chronic-phase CML (1st-line): Oral BCR-ABL1 Tyrosine Kinase Inhibitor (TKI), Imatinib (widely available, affordable in India, low vascular risk) OR 2nd-generation TKI (Dasatinib, Nilotinib, Bosutinib, faster deeper responses, preferred in high ELTS/Sokal risk; Asciminib newly approved 1st-line).",
+    "Pre-TKI temporary cytoreduction (while awaiting BCR-ABL1 confirmation): Hydroxyurea + allopurinol + hydration.",
+    "Blast crisis: Treat as acute leukaemia (2nd/3rd-gen TKI + AML/ALL induction chemotherapy) followed by allogeneic HSCT.",
+    "Stress strict daily adherence, missed TKI doses are the #1 cause of resistance and relapse; check BCR-ABL1 kinase domain mutation (especially T315I -> ponatinib/asciminib) if molecular failure occurs."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate admission for leukostasis (priapism, hypoxia, visual/neuro symptoms), splenic rupture, or blast crisis (>=20% blasts).",
+    "All confirmed CML patients require ongoing haematology/oncology care for 3-monthly BCR-ABL1 PCR monitoring."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting imatinib before confirming BCR-ABL1 (or mistaking a severe leukaemoid reaction for CML).",
+    "Prescribing nilotinib with meals (food massively increases bioavailability and causes fatal QTc/torsades) or dasatinib with omeprazole (PPIs abolish dasatinib absorption).",
+    "Stopping TKI without achieving sustained deep molecular remission (MR4/MR4.5 >=2 yr) under structured treatment-free remission monitoring."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Temporary cytoreduction (awaiting BCR-ABL1, WBC >50 to 100k)",
+   "dose": "Hydroxyurea 1 to 4 g/day PO div BID to TID + Allopurinol 300 mg PO OD."
+  },
+  {
+   "name": "Imatinib (1st-line TKI, chronic phase)",
+   "dose": "400 mg PO OD with a meal and large glass of water (blast crisis: 600 to 800 mg/day; watch periorbital oedema, muscle cramps, cytopenias)."
+  },
+  {
+   "name": "Dasatinib (1st/2nd-line 2G-TKI)",
+   "dose": "100 mg PO OD (avoid strong PPIs, use H2RA/antacids spaced; watch pleural effusion, pulmonary HTN)."
+  },
+  {
+   "name": "Nilotinib (1st/2nd-line 2G-TKI)",
+   "dose": "300 mg PO BID on an EMPTY stomach (no food 2 h before and 1 h after; watch QTc prolongation, diabetes, arterial occlusive events)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Imatinib 340 mg/m2/day PO OD (max 400 to 600 mg) or Dasatinib 60 mg/m2/day under pediatric oncology."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce imatinib if CrCl <40 mL/min (start 300 to 400 mg cautiously); dasatinib and nilotinib are hepatically cleared and require no major renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "ALL BCR-ABL1 TKIs are teratogenic, STOP immediately upon pregnancy (plan conception during deep molecular remission or use interferon-alpha/leukapheresis under haematology-obstetrics)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ELN",
+   "title": "European LeukemiaNet 2020 recommendations for treating chronic myeloid leukemia",
+   "year": 2020,
+   "url": "https://doi.org/10.1038/s41375-020-0776-2"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

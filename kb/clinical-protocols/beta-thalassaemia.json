@@ -1,0 +1,118 @@
+{
+ "id": "beta-thalassaemia",
+ "title": "Beta thalassaemia",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Beta thalassaemia",
+  "Thalassemia major",
+  "Thalassaemia intermedia",
+  "Cooley anaemia",
+  "Transfusion-dependent thalassaemia"
+ ],
+ "summary": "Maintain pre-transfusion Hb at 9.5 to 10.5 g/dL with leucodepleted, phenotyped PRBCs every 3 to 4 weeks, start iron chelation once ferritin exceeds 1,000 ng/mL (or after 10 to 20 transfusions), and screen parents/relatives for carrier status.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Transfusion-dependent thalassaemia (TDT/major): severe microcytic hypochromic anaemia presenting at 6 to 24 months with pallor, irritability, failure to thrive, hepatosplenomegaly, and frontal bossing/maxillary prominence.",
+    "Non-transfusion-dependent (NTDT/intermedia): milder anaemia (Hb 7 to 10 g/dL), extramedullary haematopoiesis, gallstones, and late iron overload.",
+    "Beta-thalassaemia trait (minor): asymptomatic mild microcytosis (MCV <75 fL, Mentzer index MCV/RBC <13) with normal iron studies, often misdiagnosed as iron deficiency.",
+    "Iron overload complications: cardiomyopathy (leading cause of death), cirrhosis, diabetes, hypogonadism, hypothyroidism."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Confirm diagnosis by HPLC / haemoglobin electrophoresis BEFORE the first blood transfusion (HbF markedly elevated in major; HbA2 >3.5% in trait).",
+    "Perform extended red cell antigen phenotyping (Rh C, c, E, e, Kell) and baseline viral serology (HIV, HBsAg, anti-HCV) before starting chronic transfusions.",
+    "Vaccinate against Hepatitis B (and pneumococcus/meningococcus/Hib if splenectomy planned).",
+    "Refer early to a comprehensive thalassaemia centre and arrange HLA typing of siblings for curative haematopoietic stem cell transplantation (HSCT)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC with peripheral smear (microcytic hypochromic, target cells, nucleated RBCs), reticulocyte count, and Hb HPLC/electrophoresis (plus HBB mutation analysis).",
+    "Serum ferritin every 3 months; cardiac MRI T2* and liver MRI R2/T2* annually from age 8 to 10 years to quantify organ iron.",
+    "Annual endocrine/organ surveillance: OGTT/HbA1c, TSH/free T4, Ca/PTH/Vit D, LFT, RFT, echocardiogram, DEXA scan, and viral serology (HIV/HBV/HCV)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Regular leucodepleted, antigen-matched PRBC transfusions (10 to 15 mL/kg) every 3 to 4 weeks targeting pre-transfusion Hb 9.5 to 10.5 g/dL (post-transfusion <=14 to 15 g/dL).",
+    "Iron chelation: Start once serum ferritin >1,000 ng/mL, LIC >3 to 5 mg Fe/g dry weight, or after 10 to 20 transfusions (deferasirox 1st-line oral; deferiprone for cardiac iron; deferoxamine SC/IV for severe overload).",
+    "Folic acid supplementation; avoid iron supplements unless documented deficiency in trait.",
+    "Curative option: Matched sibling donor HSCT (best outcomes in young children with minimal iron overload); luspatercept in eligible adults to reduce transfusion burden."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Heart failure, arrhythmia, or cardiac MRI T2* <10 ms (urgent admission for continuous IV deferoxamine + cardiology).",
+    "Fever in a patient on deferiprone (urgent CBC to rule out agranulocytosis) or post-splenectomy (urgent IV ceftriaxone for OPSI).",
+    "All newly diagnosed TDT/NTDT patients should be co-managed with a haematologist and genetic counsellor."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing chronic oral iron to a patient with beta-thalassaemia trait or major based solely on low MCV.",
+    "Transfusing before sending Hb HPLC and extended red cell phenotyping (masks diagnosis and causes alloimmunisation).",
+    "Giving high-dose Vitamin C before iron chelation is established (mobilises toxic free iron and can trigger fatal arrhythmia)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Deferasirox (1st-line oral chelator, >=2 yr)",
+   "dose": "Film-coated tablet 14 to 28 mg/kg PO OD (dispersible tablet 20 to 40 mg/kg PO OD). Monitor SCr/proteinuria and LFT monthly."
+  },
+  {
+   "name": "Deferiprone (oral, strong cardiac iron chelator)",
+   "dose": "75 to 100 mg/kg/day PO divided TID. Mandatory weekly CBC/ANC (risk of agranulocytosis ~1%)."
+  },
+  {
+   "name": "Deferoxamine (parenteral chelator)",
+   "dose": "20 to 40 mg/kg/day (child) or 40 to 50 mg/kg/day (adult) SC infusion over 8 to 12 h, 5 to 7 nights/week (continuous IV if cardiac failure/T2* <10 ms). Add Vitamin C 100 to 200 mg PO only after chelation established."
+  },
+  {
+   "name": "Folic acid",
+   "dose": "1 to 5 mg PO OD (child 0.5 to 1 mg/day)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Hold/reduce deferasirox if SCr rises >33% above baseline or CrCl <40 mL/min (contraindicated if CrCl <40 mL/min); prefer deferiprone or reduced deferoxamine."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Stop deferasirox and deferiprone before conception (teratogenic); deferoxamine may be used in 2nd/3rd trimester if cardiac iron risk is high; maintain Hb >10 g/dL."
+  }
+ ],
+ "sources": [
+  {
+   "org": "TIF",
+   "title": "Guidelines for the Management of Transfusion Dependent Thalassaemia, 4th edition",
+   "year": 2021,
+   "url": "https://thalassaemia.org.cy/download/guidelines-tdt-2021/"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

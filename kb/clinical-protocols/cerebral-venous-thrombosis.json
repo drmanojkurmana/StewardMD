@@ -1,0 +1,109 @@
+{
+ "id": "cerebral-venous-thrombosis",
+ "title": "Cerebral venous thrombosis",
+ "subject": "neurology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Cerebral venous thrombosis",
+  "CVT",
+  "CVST",
+  "Dural venous sinus thrombosis"
+ ],
+ "summary": "Confirm urgently with MRI + MRV (or CTV) and start immediate therapeutic anticoagulation with subcutaneous LMWH or IV UFH, EVEN IF venous haemorrhagic infarction is present on the scan, then transition to warfarin or a DOAC for 3 to 12 months (or indefinitely if unprovoked/severe thrombophilia).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Subacute progressive severe headache (90%, often worse lying flat/morning), papilloedema/visual blurring, focal neurological deficits, or focal/generalised seizures (40%).",
+    "High-risk groups in India: postpartum women (very common in Indian practice!), pregnancy, oral contraceptive pills, dehydration, hyperhomocysteinaemia/B12 deficiency, nephrotic syndrome, CNS/ENT infections (mastoiditis/sinusitis), malignancy, and thrombophilias (APS, JAK2).",
+    "Non-contrast CT is normal in up to 30%, may show hyperdense sinus ('cord sign'), 'empty delta sign' on CECT, or bilateral/non-arterial lobar haemorrhagic infarcts."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Stabilise ABCs, treat active seizures immediately (benzodiazepine + IV levetiracetam), and manage raised ICP (head elevation 30°, IV mannitol/3% saline if herniation).",
+    "Order urgent MRI brain + MR venography (MRV) or CT venography (CTV), never rely on plain non-contrast CT alone to rule out CVT.",
+    "Start therapeutic anticoagulation (LMWH or UFH) IMMEDIATELY upon diagnosis, intracranial venous haemorrhage is NOT a contraindication to anticoagulation in CVT!",
+    "Stop oestrogen-containing OCPs/HRT permanently and correct dehydration."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "MRI brain + MRV (gold standard) or CT + CTV (shows absent flow/filling defect in superior sagittal, transverse, or straight sinus).",
+    "CBC (polycythaemia/thrombocytosis), RFT, LFT, PT/INR, aPTT, urine protein (nephrotic syndrome), serum B12/homocysteine, and pregnancy test.",
+    "Thrombophilia screen (APS antibodies, Factor V Leiden, Protein C/S, AT-III, JAK2 V617F) ONLY after acute phase/off warfarin when results are interpretable and will alter duration."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute phase: Therapeutic subcutaneous LMWH (enoxaparin, preferred over UFH except if severe CKD or imminent neurosurgery) immediately, even with venous ICH.",
+    "Maintenance oral anticoagulation: Warfarin (INR 2.0 to 3.0) OR DOAC (apixaban/rivaroxaban/dabigatran, now supported by RE-SPECT CVT/SECRET/AHA 2024 in non-pregnant, non-APS patients; warfarin mandatory in APS!).",
+    "Duration: 3 to 6 months if transient provoked factor (OCP, postpartum, infection); 6 to 12 months if unprovoked/mild thrombophilia; indefinite if recurrent VTE/CVT, APS, severe thrombophilia, or active cancer/MPN.",
+    "Decompressive hemicraniectomy is lifesaving for malignant cerebral oedema with impending herniation; endovascular thrombectomy reserved for severe deterioration despite anticoagulation."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL confirmed CVT cases require immediate hospital/stroke-unit admission (ICU if depressed GCS, status epilepticus, or deep straight-sinus thrombosis).",
+    "Emergent neurosurgery referral for midline shift/impending herniation (decompressive craniectomy) or refractory progressive visual loss."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Withholding heparin/LMWH because the CT shows a haemorrhagic venous infarct (anticoagulation prevents thrombus propagation and REDUCES mortality/re-bleeding).",
+    "Ruling out CVT with a normal non-contrast CT head in a postpartum woman with severe headache or seizures.",
+    "Using DOACs in a patient with antiphospholipid syndrome (APS), warfarin is mandatory."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute anticoagulation (1st-line)",
+   "dose": "Enoxaparin 1 mg/kg SC q12h (preferred over 1.5 mg/kg SC OD in acute CVT) OR UFH 80 U/kg IV bolus then 18 U/kg/h targeting aPTT 1.5-2.5x control (use if severe CKD or rapid reversal needed)."
+  },
+  {
+   "name": "Oral maintenance (non-pregnant)",
+   "dose": "Warfarin PO OD (target INR 2.0 to 3.0, bridged >=5 days with LMWH until INR >=2.0 x 24 h) OR Rivaroxaban 15 mg BID x 21 d then 20 mg OD / Apixaban 5 mg BID / Dabigatran 150 mg BID (avoid DOACs in APS or severe CKD)."
+  },
+  {
+   "name": "Seizures (if clinical seizures occur; do NOT give prophylactic AEDs if no seizures)",
+   "dose": "Levetiracetam 500 to 1,000 mg IV/PO BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": ">2 mo-18 yr: Enoxaparin 1 mg/kg SC q12h; infants <=2 mo / neonates: 1.5 mg/kg SC q12h (some NICU/UK protocols start 1.7-2 mg/kg q12h in <1 mo due to faster clearance, titrate to anti-Xa 0.5-1.0 U/mL at 4-6 h post-dose) OR UFH. Transition to warfarin, LMWH, or rivaroxaban (EINSTEIN-Jr) per paediatric neurology/haematology."
+  },
+  {
+   "name": "Kidney disease (CrCl <30 mL/min)",
+   "dose": "Use IV UFH acutely (or reduced enoxaparin 1 mg/kg SC OD with anti-Xa monitoring) and Warfarin for maintenance."
+  },
+  {
+   "name": "Pregnancy & postpartum",
+   "dose": "Therapeutic LMWH throughout pregnancy and for at least 6 weeks postpartum (total min 3 to 6 months); avoid warfarin (1st trimester) and DOACs in pregnancy/breastfeeding (warfarin & LMWH are breastfeeding-safe)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AHA and ASA",
+   "title": "Diagnosis and Management of Cerebral Venous Thrombosis: A Scientific Statement From the American Heart Association",
+   "year": 2024,
+   "url": "https://doi.org/10.1161/str.0000000000000456"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

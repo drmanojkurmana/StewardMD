@@ -1,0 +1,124 @@
+{
+ "id": "lymph-node-tuberculosis",
+ "title": "Lymph node tuberculosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "india",
+ "aliases": [
+  "Lymph node tuberculosis",
+  "lymph node tb",
+  "tuberculous lymphadenitis",
+  "TB lymphadenitis",
+  "Cervical lymph node TB",
+  "Scrofula"
+ ],
+ "summary": "Confirm the diagnosis with FNAC for Xpert MTB/RIF and cytology before starting 6 months of daily ATT (2HRZE/4HRE), exclude pulmonary TB and HIV, and reassure the patient that transient paradoxical node enlargement does not mean treatment failure.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Slowly enlarging, painless, firm, matted lymph nodes, most commonly unilateral cervical or supraclavicular, present >4 weeks.",
+    "May progress to fluctuant cold abscess or chronic discharging sinus.",
+    "Constitutional symptoms (fever, weight loss, night sweats) are present in under half of HIV-negative patients.",
+    "Differentiate from lymphoma, metastatic carcinoma (especially >40 yr or supraclavicular), Kikuchi disease, and reactive adenitis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Order fine-needle aspiration cytology (FNAC) as the first-line diagnostic procedure, send aspirate for BOTH cytology AND Xpert MTB/RIF + AFB culture.",
+    "Order a chest X-ray (and sputum Xpert if cough) to rule out coexisting pulmonary TB.",
+    "Test for HIV and check baseline weight, LFT (if risk factors), and blood glucose.",
+    "Avoid routine incision and drainage of a cold abscess (creates chronic non-healing sinus; use non-dependent needle aspiration if tense)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "FNAC (ultrasound-guided if deep/small) for cytology (epithelioid granulomas, caseous necrosis), AFB stain, Xpert MTB/RIF, and mycobacterial culture.",
+    "Excisional lymph node biopsy if FNAC is non-diagnostic or lymphoma/malignancy is suspected.",
+    "Chest X-ray, HIV serology, CBC, and baseline LFT/RFT if clinically indicated."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line DS-LNTB (INDEX-TB / NTEP): Standard 6-month daily oral ATT (2HRZE / 4HRE); do NOT routinely extend beyond 6 months.",
+    "Routine corticosteroids are NOT recommended.",
+    "Paradoxical reactions (temporary node swelling or new fluctuance during therapy) occur in ~15 to 20%: continue same ATT, aspirate tense fluctuant nodes through healthy skin if needed, and rule out DR-TB only if persistent/worsening.",
+    "Small residual fibrotic nodes (<1 cm) at 6 months do not require prolonged ATT."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Non-diagnostic FNAC or older patient with hard/supraclavicular nodes requiring surgical excision biopsy to exclude lymphoma or metastatic cancer.",
+    "Mediastinal/hilar nodes causing airway or oesophageal compression.",
+    "Confirmed DR-TB or failure of nodes to regress with systemic worsening (refer to N/DDR-TBC)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Performing routine open incision and drainage on a tuberculous cold abscess (causes chronic sinus tract).",
+    "Extending ATT to 9 to 12 months solely because a small residual node persists or paradoxical swelling occurs.",
+    "Starting empiric ATT in a middle-aged smoker with hard cervical nodes without tissue confirmation (delays head-and-neck cancer diagnosis)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Adult daily weight-band FDC (2HRZE / 4HRE, 6 months)",
+   "dose": "H 5 mg/kg, R 10 mg/kg, Z 25 mg/kg, E 15 mg/kg PO OD x 8 wk, then HRE PO OD x 16 wk + Pyridoxine 10 mg PO OD."
+  },
+  {
+   "name": "Child dose",
+   "dose": "NTEP pediatric dispersible FDC (2HRZE / 4HRE, 6 months): H 7 to 15, R 10 to 20, Z 30 to 40, E 15 to 25 mg/kg/day PO OD + Pyridoxine 10 mg OD."
+  },
+  {
+   "name": "Kidney disease (CrCl <30 mL/min)",
+   "dose": "Keep H & R daily; space Z and E to 3 times/week."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Standard 2HRZE/4HRE + pyridoxine is safe; avoid streptomycin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "INDEX-TB",
+   "title": "Index-TB guidelines: Guidelines on extrapulmonary tuberculosis for India",
+   "year": 2017,
+   "url": "https://doi.org/10.4103/ijmr.ijmr_1950_16"
+  },
+  {
+   "org": "Oxford University Press",
+   "title": "Oxford Handbook of Tropical Medicine, 5th edition",
+   "year": 2021,
+   "url": "https://academic.oup.com/book/35983"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "tuberculous-lymphadenitis-fig1",
+   "type": "image",
+   "title": "Tuberculous Cervical Lymphadenitis Scrofula Pathology",
+   "src": "v1/kb/media/tuberculous-lymphadenitis-fig1.webp",
+   "alt": "Anatomical cutaway of the neck showing matted cervical lymph nodes with caseation and a collar-stud sinus tract, alongside a granuloma diagram depicting Langhans giant cells and epithelioid histiocytes.",
+   "caption": "Neck cutaway and micrograph showing matted nodes, collar-stud abscess, and Langhans cells. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}
