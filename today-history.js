@@ -58,7 +58,7 @@
     return !!hit && (hit === el || el.contains(hit));
   }
 
-  var todays = [], pick = 0, showing = false, busy = false, timer = 0, frontLabel = "";
+  var todays = [], pick = 0, showing = false, busy = false, busyAt = 0, timer = 0, frontLabel = "";
 
   // Picture on the right of the history face: the day's own image when one ships (month file "img"),
   // otherwise a line drawing for the event's category. Decorative: the words carry the meaning.
@@ -175,6 +175,30 @@
       b.setAttribute("aria-label", "This day in medical history, " + (e.ob ? "observed every year" : e.y) + ": " + e.t + ". Tap to explore");
     } else { auroraStop(); if (frontLabel) b.setAttribute("aria-label", frontLabel); }
   }
+  /* ALWAYS END FLAT (owner's iPhone, 2026-12-19: the banner "gets stuck like this sometimes", squashed and tilted half
+   * way through a turn). A turn could be left half done three ways: the app went to the background mid-turn (iOS
+   * pauses timers and animation frames, so the step that clears the tilt never ran), Home redrew the banner during a
+   * swipe (the old drag kept "busy" set), or the finger's touch was taken away with no pointerup (lost capture). Now
+   * every turn ends in settle(), which strips the fold classes and the inline tilt; a turn cut off by leaving the app
+   * is settled flat at once; and a one-second guard flattens any banner left tilted or busy for too long. */
+  function settle(b) {
+    if (!b) return;
+    b.classList.remove("th-flipout", "th-flipin", "th-fade");
+    b.style.transform = ""; b.style.filter = ""; b.style.transition = "";
+    void b.offsetWidth;
+  }
+  function setBusy(on) { busy = on; busyAt = on ? Date.now() : 0; }
+  function abandonTurn() {   // left the app, or Home redrew the banner: drop the turn and lie flat on the face shown
+    drag = null; setBusy(false);
+    var b = banner(); settle(b);
+  }
+  function guard() {
+    var b = banner(); if (!b) return;
+    if (drag && (!drag.el || !drag.el.isConnected || drag.el !== b)) { abandonTurn(); return; }
+    if (busy && !drag && Date.now() - busyAt > 2500) { abandonTurn(); return; }
+    if (busy && drag && !drag.live && Date.now() - busyAt > 3000) { abandonTurn(); return; }
+    if (!busy && !drag && (b.classList.contains("th-flipout") || b.classList.contains("th-flipin") || b.style.transform)) settle(b);
+  }
   // Fold to the edge, swap faces at 90 degrees (nothing to see edge-on), unfold the other face.
   function flip(b, toBack, done) {
     if (reduced()) {
@@ -182,13 +206,14 @@
       setTimeout(function () { setShowing(b, toBack); b.classList.remove("th-fade"); done(); }, 220);
       return;
     }
-    busy = true;
+    setBusy(true);
     b.classList.remove("th-flipin"); void b.offsetWidth;
     b.classList.add("th-flipout");
     setTimeout(function () {
+      if (!busy || banner() !== b) return;   // abandoned meanwhile (left the app, or Home redrew it)
       setShowing(b, toBack);
       b.classList.remove("th-flipout"); void b.offsetWidth; b.classList.add("th-flipin");
-      setTimeout(function () { b.classList.remove("th-flipin"); busy = false; done(); }, 300);
+      setTimeout(function () { if (!busy || banner() !== b) return; settle(b); setBusy(false); done(); }, 300);
     }, 220);
   }
   function tick() {
@@ -217,15 +242,28 @@
   }
   function dragEnd(b, commit) {
     var d = drag, from = d.a, to = commit ? (d.a >= 0 ? 180 : -180) : 0;
-    var dur = Math.max(160, Math.min(420, Math.abs(to - from) * 2.6)), t0 = performance.now();
+    var dur = Math.max(160, Math.min(420, Math.abs(to - from) * 2.6)), t0 = performance.now(), over = false;
+    d.live = false; busyAt = Date.now();
+    function finish() {
+      if (over) return; over = true;
+      if (drag === d) {
+        if (Math.abs(to) >= 180 && showing === d.from) setShowing(b, !d.from);      // cut short: land on the new face
+        else if (to === 0 && showing !== d.from) { if (d.from) pick = d.pick; setShowing(b, d.from); }   // or back on the old one
+        drag = null;
+      }
+      settle(b); setBusy(false); clearTimeout(timer); timer = setTimeout(tick, FACE_MS);
+    }
     function step(now) {
+      if (over) return;
+      if (drag !== d) { finish(); return; }
       var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       d.a = from + (to - from) * e; dragPaint(b, d.a);
       if (k < 1) { requestAnimationFrame(step); return; }
-      b.style.transform = ""; b.style.filter = ""; b.style.transition = "";
-      drag = null; busy = false; clearTimeout(timer); timer = setTimeout(tick, FACE_MS);
+      finish();
     }
+    if (D.visibilityState === "hidden") { finish(); return; }
     requestAnimationFrame(step);
+    setTimeout(finish, dur + 400);   // animation frames stop when the app is in the background: end it flat anyway
   }
   function armSwipe(b) {
     if (b.getAttribute("data-th-swipe")) return;
@@ -244,8 +282,8 @@
         var r = b.getBoundingClientRect();
         span = ax === "x" ? (r.width || 1) : Math.max(r.height * 1.5, 150);   // a short card needs a longer pull
         l = ax === "x" ? x0 : y0;
-        live = true; busy = true; clearTimeout(timer);
-        drag = { from: showing, pick: showing ? pick - 1 : pick, a: 0, ax: ax };   // the event on show, or the one coming
+        live = true; setBusy(true); clearTimeout(timer);
+        drag = { from: showing, pick: showing ? pick - 1 : pick, a: 0, ax: ax, el: b, live: true };   // the event on show, or the one coming
         b.style.transition = "none";
         try { b.setPointerCapture(id); } catch (er) {}
       }
@@ -262,11 +300,12 @@
       id = -1;
       if (!live) return;
       live = false; swallowUntil = Date.now() + 400;
+      if (!drag) { settle(b); return; }   // the guard already dropped this turn
       var d = l - (ax === "x" ? x0 : y0), fast = Math.abs(v) > 0.45 && (v > 0) === (d > 0);
       if (reduced()) {
-        drag = null; b.style.transition = "";
+        drag = null; settle(b);
         if (Math.abs(d) > 40 || fast) flip(b, !showing, function () { timer = setTimeout(tick, FACE_MS); });
-        else { busy = false; timer = setTimeout(tick, FACE_MS); }
+        else { setBusy(false); timer = setTimeout(tick, FACE_MS); }
         return;
       }
       var commit = e.type !== "pointercancel" && (Math.abs(drag.a) >= 90 || (fast && Math.abs(drag.a) > 20));
@@ -274,6 +313,8 @@
     }
     b.addEventListener("pointerup", up);
     b.addEventListener("pointercancel", up);
+    // The touch taken away with no pointerup (a system gesture, an alert): finish the turn as a cancel.
+    b.addEventListener("lostpointercapture", function (e) { if (live && e.pointerId === id) up({ pointerId: e.pointerId, type: "pointercancel" }); });
   }
   // a finished swipe is not a tap: keep it from opening the sheet or the facts page
   W.addEventListener("click", function (e) {
@@ -314,7 +355,7 @@
   });
 
   function start() {
-    setInterval(function () { armDate(); var b = banner(); if (b) armSwipe(b); }, 1000); armDate();
+    setInterval(function () { armDate(); var b = banner(); if (b) armSwipe(b); guard(); }, 1000); armDate();
     var t = todayKey();
     eventsFor(t.m, t.d).then(function (evs) {
       // the event with a picture leads; the rest keep their order
@@ -324,8 +365,11 @@
       if (todays.length) timer = setTimeout(tick, FACE_MS);           // the front face gets its 5 s first
     }).catch(function () {});
     D.addEventListener("visibilitychange", function () {
-      if (D.visibilityState === "visible" && todays.length) { clearTimeout(timer); timer = setTimeout(tick, FACE_MS); }
+      if (D.visibilityState === "hidden") { if (busy || drag) abandonTurn(); return; }
+      settle(banner());   // back on screen: flat, whatever the paused turn left behind
+      if (todays.length) { clearTimeout(timer); timer = setTimeout(tick, FACE_MS); }
     });
+    W.addEventListener("pagehide", function () { if (busy || drag) abandonTurn(); });
   }
 
   /* ---- the sheet ---- */

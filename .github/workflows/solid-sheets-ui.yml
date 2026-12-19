@@ -5,7 +5,7 @@ name: Solid sheets UI
 on:
   pull_request:
     branches: [main]
-    paths: ['appearance.css', 'redesign-system.css', 'test/run-solid-sheets-ui.mjs', '.github/workflows/solid-sheets-ui.yml']
+    paths: ['appearance.css', 'redesign-system.css', 'today-history.js', 'today-history.css', 'test/run-solid-sheets-ui.mjs', '.github/workflows/solid-sheets-ui.yml']
   push:
     branches: [main]
     paths: ['appearance.css', 'test/run-solid-sheets-ui.mjs', '.github/workflows/solid-sheets-ui.yml']

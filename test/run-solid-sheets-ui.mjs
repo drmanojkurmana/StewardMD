@@ -185,6 +185,51 @@ try {
     return out;
   })()`);
   Object.entries(others).forEach(([k, al]) => ok(al >= 0.999, `${k} is solid (alpha ${al})`));
+
+  /* 6. The StewardMD Pro banner (today-history.js) always ends flat (owner's iPhone, 2026-12-19: stuck squashed and
+   *    tilted half way through a turn) and has no shine. */
+  await ev(`(function(){ try { for (var k = 0; k < 4 && document.querySelector('#hvSheet.on') && window.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack(); k++) {} } catch (e) {} var s = document.getElementById('hvSheet'); if (s) s.classList.remove('on'); var sc = document.getElementById('hvScrim'); if (sc) sc.classList.remove('on'); var b = document.getElementById('hrfBanner'); if (b) b.scrollIntoView({ block: 'center' }); return 1; })()`);
+  await sleep(800);
+  const hasBanner = await ev(`!!document.getElementById('hrfBanner')`);
+  ok(hasBanner, 'the StewardMD Pro banner is on Home');
+  if (hasBanner) {
+    const flat = `(function(){ var b = document.getElementById('hrfBanner'); var t = getComputedStyle(b).transform; return { inline: b.style.transform, comp: t, cls: b.className, h: Math.round(b.getBoundingClientRect().height) }; })()`;
+    const isFlat = (x) => !x.inline && (x.comp === 'none' || x.comp === 'matrix(1, 0, 0, 1, 0, 0)') && !/th-flip/.test(x.cls);
+    // a. a tilt left behind with no turn running is flattened within the one-second guard
+    await ev(`(function(){ var b = document.getElementById('hrfBanner'); b.style.transform = 'perspective(900px) rotateX(62deg) scale(.98)'; return 1; })()`);
+    if (SHOTS) { await sleep(100); await shot('banner-stuck-before'); }
+    await sleep(1400);
+    let x = await ev(flat); ok(isFlat(x), 'a banner left tilted is flattened by itself: ' + JSON.stringify(x));
+    // b. a fold class left on (the app was sent to the background mid-turn) is removed
+    await ev(`(document.getElementById('hrfBanner').classList.add('th-flipout'), 1)`);
+    await sleep(1400);
+    x = await ev(flat); ok(isFlat(x), 'a half-done fold is cleared by itself: ' + JSON.stringify(x));
+    // c. a swipe in progress when the app leaves the screen ends flat at once
+    const armed = await ev(`(function(){ var b = document.getElementById('hrfBanner'); if (!b.getAttribute('data-th-swipe')) return 'not armed'; var r = b.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + 20;
+      function pe(t, y) { b.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x0, clientY: y, bubbles: true })); }
+      pe('pointerdown', y0); pe('pointermove', y0 + 12); pe('pointermove', y0 + 70);
+      return b.style.transform || 'no tilt'; })()`);
+    if (/perspective/.test(armed)) {
+      ok(true, 'a swipe tilts the banner under the finger: ' + armed);
+      await ev(`(function(){ Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return window.__vis || 'visible'; } }); window.__vis = 'hidden'; document.dispatchEvent(new Event('visibilitychange')); return 1; })()`);
+      await sleep(200);
+      x = await ev(flat); ok(isFlat(x), 'leaving the app mid-swipe leaves the banner flat: ' + JSON.stringify(x));
+      await ev(`(window.__vis = 'visible', document.dispatchEvent(new Event('visibilitychange')), 1)`);
+      // d. the touch taken away with no pointerup (a system gesture)
+      await sleep(400);
+      const armed2 = await ev(`(function(){ var b = document.getElementById('hrfBanner'), r = b.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + 20;
+        function pe(t, y) { b.dispatchEvent(new PointerEvent(t, { pointerId: 8, pointerType: 'touch', isPrimary: true, clientX: x0, clientY: y, bubbles: true })); }
+        pe('pointerdown', y0); pe('pointermove', y0 + 12); pe('pointermove', y0 + 60); pe('lostpointercapture', y0 + 60); return b.style.transform || 'no tilt'; })()`);
+      await sleep(900);
+      x = await ev(flat); ok(isFlat(x), 'a touch taken away mid-swipe still ends flat: ' + JSON.stringify(x) + ' (was ' + armed2 + ')');
+    } else {
+      console.log('NOTE swipe not exercised here (' + armed + '): no event for today in the test data');
+    }
+    if (SHOTS) await shot('banner-flat-after');
+    // e. no shine on the history face
+    const shine = await ev(`(function(){ var b = document.getElementById('hrfBanner'), f = document.createElement('div'); f.className = 'th-face'; b.appendChild(f); b.classList.add('th-back'); var c = getComputedStyle(f, '::after'); var out = c.content + '/' + c.display; b.classList.remove('th-back'); f.remove(); return out; })()`);
+    ok(/^none\/|\/none$/.test(shine), 'the history face has no shine sweep (' + shine + ')');
+  }
 } catch (e) {
   fails++;
   console.error('FAIL crashed: ' + String(e).slice(0, 400));
