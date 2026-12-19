@@ -22,7 +22,7 @@
    "items": [
     "Prolonged irregular/double-quotidian fever (>14 days), massive non-tender splenomegaly (often crossing umbilicus), hepatomegaly, marked weight loss/wasting, hyperpigmentation of skin ('kala-azar' = black fever), and pancytopenia (anaemia, leukopenia, thrombocytopenia -> epistaxis/bleeding).",
     "Post-Kala-Azar Dermal Leishmaniasis (PKDL): painless hypopigmented macules, erythematous papules, or nodules (face/trunk) appearing months to years after cured VL, crucial human reservoir for sandfly transmission in India!",
-    "HIV-VL co-infection: atypical presentations (GI/skin/absent splenomegaly), lower rK39 sensitivity, higher relapse/mortality, requires higher total L-AmB dose (40 mg/kg) + miltefosine + ART."
+    "HIV-VL co-infection: atypical presentations (GI/skin/absent splenomegaly), lower rK39 sensitivity, higher relapse/mortality, requires higher total L-AmB dose (30 mg/kg + miltefosine x 14 days, or 40 mg/kg L-AmB alone) + ART; never single-dose 10 mg/kg."
    ]
   },
   {
@@ -51,7 +51,7 @@
     "1st-line in Indian Subcontinent (NVBDCP India / WHO): SINGLE-DOSE IV Liposomal Amphotericin B (AmBisome) 10 mg/kg infused over 2 hours (cure rate >95%, minimal nephrotoxicity, safe in pregnancy and children!).",
     "2nd-line / Alternatives in India (when L-AmB unavailable): Combination Paromomycin IM (10 days) + Miltefosine PO (10 days) OR Liposomal Amphotericin B 5 mg/kg single dose + Miltefosine x 7 days OR Miltefosine monotherapy x 28 days (STRICTLY CONTRAINDICATED in pregnancy, requires contraception during + 5 months after!).",
     "Note: Sodium Stibogluconate (SSG) is NO LONGER used in Bihar/India due to >60% antimony resistance (still used with paromomycin in East Africa!).",
-    "PKDL (India): Oral Miltefosine x 12 weeks (or Liposomal Amphotericin B 20 mg/kg divided over 4 doses if pregnant/child <2 yr); HIV-VL co-infection: Liposomal Amphotericin B 40 mg/kg total (e.g., 5 mg/kg on days 1,3,5,7,9,11,13,15) + Miltefosine x 14 days + early ART."
+    "PKDL (India): Oral Miltefosine x 12 weeks (or Liposomal Amphotericin B 15 to 30 mg/kg total if pregnant/intolerant); HIV-VL co-infection: Liposomal Amphotericin B 30 mg/kg total (5 mg/kg on days 1, 3, 5, 7, 9, 11) + Miltefosine 50 mg BID x 14 days (or L-AmB 40 mg/kg total alone) + early ART."
    ]
   },
   {
@@ -75,15 +75,15 @@
  "drugs": [
   {
    "name": "1st-line India (NVBDCP/WHO)",
-   "dose": "Liposomal Amphotericin B (L-AmB) 10 mg/kg SINGLE IV infusion in 5% Dextrose (NEVER normal saline!) over 2 hours (test dose / slow start first 15 min; monitor K+, creatinine, and infusion rigors)."
+   "dose": "Liposomal Amphotericin B (L-AmB) 10 mg/kg SINGLE IV infusion in 5% Dextrose (NEVER normal saline!) over 2 hours (test dose / slow start first 15 min; monitor K+, creatinine, and infusion rigors). HIV-VL co-infection: DO NOT use single-dose 10 mg/kg, use L-AmB 30 mg/kg total (5 mg/kg Days 1, 3, 5, 7, 9, 11) + Miltefosine 50 mg PO BID x 14 days (South-East Asia) OR L-AmB monotherapy 40 mg/kg total."
   },
   {
    "name": "Alternative combination (India)",
-   "dose": "Paromomycin 11 mg/kg base (15 mg/kg sulphate) IM OD x 10 days PLUS Miltefosine PO x 10 days (or Miltefosine monotherapy x 28 days: 50 mg OD if <25 kg; 50 mg BID if 25 to 50 kg; 50 mg TID if >50 kg; 2.5 mg/kg/day in children 2 to 11 yr)."
+   "dose": "Paromomycin 11 mg/kg base (15 mg/kg sulphate) IM OD x 10 days PLUS Miltefosine PO x 10 days (or Miltefosine monotherapy x 28 days: NVBDCP India: 50 mg OD if <25 kg, 50 mg BID [100 mg/d] if >=25 kg, 2.5 mg/kg/day in children 2-11 yr; US FDA Impavido label: 50 mg BID for 30-44 kg, 50 mg TID for >=45 kg)."
   },
   {
    "name": "PKDL (India, non-pregnant)",
-   "dose": "Miltefosine 50 mg PO BID (<50 kg) or TID (>50 kg) x 12 weeks (strict contraception x 5 mo post-treatment!)."
+   "dose": "Miltefosine 100 mg/day (50 mg PO BID) for >=25 kg (50 mg OD if <25 kg; 2.5 mg/kg/day in children) x 12 weeks (strict contraception AND avoid breastfeeding x 5 mo post-treatment!; screen for ocular toxicity; alternative if pregnant/intolerant: L-AmB 15-30 mg/kg total)."
   },
   {
    "name": "Child dose",

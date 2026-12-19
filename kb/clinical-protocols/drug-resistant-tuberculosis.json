@@ -75,8 +75,12 @@
  ],
  "drugs": [
   {
-   "name": "BPaLM (26 weeks, age >=14 yr)",
-   "dose": "Bedaquiline 400 mg PO OD x 2 wk then 200 mg PO 3x/wk (wk 3 to 26) + Pretomanid 200 mg PO OD + Linezolid 600 mg PO OD (may reduce to 300 mg after wk 9 if grade 3 to 4 anaemia/neuropathy; extend to 39 wk if needed) + Moxifloxacin 400 mg PO OD. Add Pyridoxine 50 to 100 mg PO OD."
+   "name": "BPaLM (26 weeks, age >=14 yr; NOT for CNS, osteoarticular, or disseminated/miliary TB)",
+   "dose": "Bedaquiline 400 mg PO OD x 2 wk then 200 mg PO 3x/wk (wk 3-26) + Pretomanid 200 mg PO OD + Linezolid 600 mg PO OD + Moxifloxacin 400 mg PO OD. Add Pyridoxine (50 mg OD if 16-29 kg; 100 mg OD if >=30 kg per NTEP India)."
+  },
+  {
+   "name": "Toxicity/extension",
+   "dose": "Per NTEP India (2025/2026), if grade 3-4 linezolid toxicity (myelosuppression/neuropathy/optic neuritis) occurs after 9 consecutive weeks, reduce linezolid to 300 mg OD and extend BPaLM up to 39 wk (if FQ intolerance, drop Mfx -> BPaL and extend up to 39 wk). Note: WHO 2022 operational handbook reserves routine 26->39 wk extension wording for BPaL. Complete 26 wk within 30 wk (or 39 wk within 43 wk)."
   },
   {
    "name": "Shorter oral Bdq regimen (9 to 11 mo)",

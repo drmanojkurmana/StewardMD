@@ -72,11 +72,15 @@
  "drugs": [
   {
    "name": "STI-likely (<35 yr)",
-   "dose": "Ceftriaxone 500 mg IM single dose (1 g IM if >=150 kg) PLUS Doxycycline 100 mg PO BID x 10 days."
+   "dose": "Ceftriaxone 1 g IM single dose (WHO 2024/2026 & UK BASHH preferred; US CDC: 500 mg IM if <150 kg, 1 g IM if >=150 kg) PLUS Doxycycline 100 mg PO BID x 10 to 14 days."
+  },
+  {
+   "name": "STI + enteric risk (insertive anal sex/MSM)",
+   "dose": "Ceftriaxone 1 g IM (US CDC: 500 mg IM if <150 kg) single dose PLUS Levofloxacin 500 mg PO OD x 10 days."
   },
   {
    "name": "Enteric-likely (>35 yr / UTI / post-procedure)",
-   "dose": "Levofloxacin 500 mg PO OD x 10 days (or Ofloxacin 300 mg PO BID x 10 d); if febrile/admitted: Ceftriaxone 1 to 2 g IV OD (or Cefoperazone-Sulbactam / Piperacillin-Tazobactam if ESBL risk) until afebrile, then oral step-down."
+   "dose": "Levofloxacin 500 mg PO OD x 10 days (or Ofloxacin 200 mg PO BID x 14 d [UK BASHH] or 300 mg PO BID x 10 d [US/India]); if febrile/admitted: Ceftriaxone 1 to 2 g IV OD (or Cefoperazone-Sulbactam / Piperacillin-Tazobactam if ESBL risk) until afebrile, then oral step-down."
   },
   {
    "name": "Analgesia",
@@ -92,7 +96,7 @@
   },
   {
    "name": "Pregnancy",
-   "dose": "Not applicable (male anatomical condition); if STI-related, treat pregnant female partner with Ceftriaxone 500 mg IM + Azithromycin 1 g PO single dose (avoid doxycycline/fluoroquinolones in pregnancy)."
+   "dose": "Not applicable (male anatomical condition); if STI-related, treat pregnant female partner with Ceftriaxone 1 g IM (US CDC: 500 mg IM if <150 kg) + Azithromycin 1 g PO single dose (avoid doxycycline/fluoroquinolones in pregnancy)."
   }
  ],
  "sources": [

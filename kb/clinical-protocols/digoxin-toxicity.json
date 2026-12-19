@@ -70,7 +70,7 @@
  "drugs": [
   {
    "name": "Digoxin-specific Fab (DigiFab, 40 mg/vial binds 0.5 mg digoxin)",
-   "dose": "Acute overdose unknown dose = 10 vials IV over 30 min (repeat 10 vials if no response); Chronic toxicity = 3 to 6 vials IV (or calculate: [Serum digoxin ng/mL x Weight kg] / 100, rounded up). Child chronic: 1 to 2 vials; acute: up to 10 vials."
+   "dose": "Acute overdose (unknown dose): FDA label = 10 vials IV over 30 min (bolus if imminent arrest), repeat 10 vials if no response (total 20 vials); toxicology titrated alternative for non-arrest = 2 vials (80 mg) bolus, repeat to effect. Chronic toxicity (unknown level): FDA label = 6 vials IV (adults & children >=20 kg) or 1 vial IV (children <20 kg); titrated alternative = 1-2 vials, repeat after 60 min if symptomatic. Or calculate: [Serum digoxin ng/mL x Weight kg] / 100 (rounded up)."
   },
   {
    "name": "Atropine (symptomatic bradycardia)",
@@ -86,7 +86,7 @@
   },
   {
    "name": "Kidney disease",
-   "dose": "Digoxin is primarily renally cleared, AKI is the #1 trigger of chronic toxicity; Fab-digoxin complex clearance is prolonged in ESRD (monitor for rebound toxicity for 5 to 7 days); haemodialysis does NOT remove digoxin."
+   "dose": "AKI is the #1 trigger of chronic toxicity. Both digoxin and Fab-digoxin complex clearance are prolonged in ESRD (t1/2 >100 h); monitor for rebound toxicity for >=7-10 days (do NOT rely on standard total digoxin levels; haemodialysis does NOT remove digoxin)."
   },
   {
    "name": "Pregnancy",

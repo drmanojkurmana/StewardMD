@@ -25,7 +25,7 @@
    "title": "First steps",
    "items": [
     "Confirm nutritional rickets with wrist/knee X-rays (cupping, fraying, widening of metaphyses) and biochemistry (markedly elevated ALP, high PTH, low 25-OH Vitamin D, low-normal calcium/phosphate); treat with age-based Cholecalciferol (Vitamin D3) for 3 months ALWAYS paired with oral elemental Calcium (500 mg/day) to prevent 'hungry bone' hypocalcaemic seizures, and give IV calcium gluconate immediately if presenting with tetany or seizures.",
-    "IF HYPOCALCAEMIC SEIZURES, TETANY, OR STRIDOR (laryngospasm): Secure airway, check ECG (prolonged QTc), and give slow IV 10% Calcium Gluconate (1 to 2 mL/kg over 10 to 15 min with cardiac monitoring) immediately!",
+    "IF HYPOCALCAEMIC SEIZURES, TETANY, OR STRIDOR (laryngospasm): Secure airway, check ECG (prolonged QTc), and give slow IV 10% Calcium Gluconate (0.5 to 1 mL/kg, up to 1 to 2 mL/kg if refractory; max 10 mL in infants/young children, 20 mL in older children; diluted 1:1 over 10 to 15 min with cardiac monitoring) immediately!",
     "Draw baseline labs (Ca, PO4, ALP, PTH, 25-OH Vitamin D, creatinine, venous bicarbonate) BEFORE giving high-dose Vitamin D.",
     "Exclude non-nutritional refractory rickets clues: normal/high 25-OH Vit D, severe hypophosphataemia with normal PTH/Ca (X-linked hypophosphataemic rickets), acidosis (RTA), or elevated creatinine (renal osteodystrophy)."
    ]
@@ -69,15 +69,15 @@
  "drugs": [
   {
    "name": "Acute hypocalcaemic seizure/tetany/laryngospasm",
-   "dose": "10% Calcium gluconate 1 to 2 mL/kg (max 10 to 20 mL) IV diluted 1:1 over 10 to 15 min under continuous ECG monitoring (stop if bradycardia!), followed by IV calcium infusion (40 to 50 mg elemental Ca/kg/day) -> transition to oral Ca + Vit D3."
+   "dose": "10% Calcium gluconate 0.5 to 1 mL/kg (up to 1-2 mL/kg in refractory symptoms; max 10 mL [1 g] in infants/young children, max 20 mL [2 g] in older children/adolescents) IV diluted 1:1 over 10 to 15 min under continuous ECG monitoring (stop if bradycardia!), followed by IV calcium infusion (40 to 50 mg elemental Ca/kg/day) -> transition to oral Ca + Vit D3."
   },
   {
-   "name": "Cholecalciferol (Vitamin D3) daily x 3 months (Global Consensus/IAP)",
-   "dose": "Age <3 months: 2,000 IU/day PO (NO stoss!); Age 3 to 12 months: 2,000 IU/day PO (or 50,000 IU single stoss); Age 1 to 12 years: 3,000 to 6,000 IU/day PO (or 150,000 IU stoss); Age >12 years: 6,000 IU/day PO (or 300,000 IU stoss)."
+   "name": "Cholecalciferol (Vitamin D3) daily x 3 months (Global Consensus/IAP 2021 preferred)",
+   "dose": "Age <3 months: 2,000 IU/day PO (NO stoss!); Age 3 to 12 months: 2,000 IU/day PO (or 50,000 IU single stoss); Age 1 to 12 years: 3,000 IU/day (IAP 2021) to 3,000-6,000 IU/day (Global Consensus) PO (or 150,000 IU stoss); Age >12 years: 6,000 IU/day PO (or 300,000 IU stoss)."
   },
   {
    "name": "Mandatory oral Calcium co-therapy",
-   "dose": "Elemental Calcium 500 mg/day PO (30 to 75 mg/kg/day div BID to TID with meals, e.g., Calcium carbonate or citrate) x 3 months."
+   "dose": "Elemental Calcium 500 mg/day total (diet + supplement; IAP 2021: 50-75 mg/kg/day, max 500 mg/day) div BID to TID with meals x 3 months."
   },
   {
    "name": "Maintenance (after 3 mo cure, and prevention in ALL breastfed infants from birth)",

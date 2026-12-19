@@ -50,7 +50,7 @@
    "items": [
     "GI Decontamination (if alert/protected airway): Activated charcoal 1 g/kg (max 50 g) within 1 to 2 hours; consider Whole-Bowel Irrigation (PEG-ELS) for large sustained-release CCB/beta-blocker ingestions BEFORE shock develops.",
     "1st-line Vasopressor/Inotrope (Experts Consensus 2017): Noradrenaline (especially vasoplegic Amlodipine/Nifedipine) and/or Adrenaline (if cardiogenic bradycardia/low EF).",
-    "High-Dose Insulin Euglycaemic Therapy (HIET, 1st-line inotrope for CCB & severe BB cardiogenic shock!): Regular Insulin 1 unit/kg IV bolus, then 1 unit/kg/h IV continuous infusion (titrate up to 5 to 10 units/kg/h for refractory shock!) PLUS D10W/D50W dextrose infusion (keep glucose 100 to 200 mg/dL; check q30min!) + KCl replacement ONLY if K+ <3.0 to 3.5 mEq/L.",
+    "High-Dose Insulin Euglycaemic Therapy (HIET, 1st-line inotrope for CCB & severe BB cardiogenic shock!): Regular Insulin 1 unit/kg IV bolus, then 1 unit/kg/h IV continuous infusion (titrate up to 5 to 10 units/kg/h for refractory shock!) PLUS D10W/D50W dextrose infusion (keep glucose 100 to 200 mg/dL; check q30min!) + KCl replacement ONLY if K+ <2.5 to 3.0 mEq/L (avoid rebound hyperkalaemia).",
     "Beta-Blocker specific: IV Glucagon (bypasses beta-receptor via cAMP; pre-treat with ondansetron, causes severe vomiting!); IV Sodium Bicarbonate for Propranolol QRS >100 ms; IV Magnesium + overdrive pacing for Sotalol Torsades.",
     "Refractory Shock / Cardiac Arrest Rescue: Intravenous Lipid Emulsion (20% Intralipid, especially lipophilic Propranolol/Verapamil/Diltiazem), Methylene Blue (refractory vasoplegic Amlodipine shock), Transvenous Pacing (often fails to capture!), and EARLY VA-ECMO (lifesaving bridge until drug clears!)."
    ]
@@ -76,11 +76,11 @@
  "drugs": [
   {
    "name": "IV Calcium (1st-line CCB)",
-   "dose": "10% Calcium Gluconate 30 mL (3 g) IV over 10 min (peripheral OK) OR 10% Calcium Chloride 10 to 20 mL (1 to 2 g) IV over 5 to 10 min (central line preferred), repeat q15 to 20min x 3 or infuse 0.2 to 0.5 mL/kg/h (monitor ionised Ca <2x normal)."
+   "dose": "10% Calcium Gluconate 30 mL (3 g) IV over 10 min (peripheral OK) OR 10% Calcium Chloride 10 to 20 mL (1 to 2 g) IV over 5 to 10 min (central line preferred), repeat q15-20 min x 3 OR infuse 10% Calcium Chloride 0.2 to 0.4 mL/kg/h OR 10% Calcium Gluconate 0.6 to 1.2 mL/kg/h (monitor ionised Ca <2x normal)."
   },
   {
    "name": "High-Dose Insulin Euglycaemic Therapy (HIET)",
-   "dose": "Regular Insulin 1 unit/kg IV bolus, THEN 1 unit/kg/h IV infusion (may escalate q30min up to 10 units/kg/h) + D50W 25 to 50 g IV bolus (if glucose <250 mg/dL) + continuous D10W/D25W infusion (0.5 g/kg/h) titrated to glucose 100 to 200 mg/dL; check K+ q1 to 2h (replace if <3.0 to 3.5 mEq/L)."
+   "dose": "Regular Insulin 1 unit/kg IV bolus, THEN 1 unit/kg/h IV infusion (may escalate q30 min up to 10 units/kg/h) + D50W 25 to 50 g IV bolus (if glucose <250 mg/dL) + continuous D10W/D25W infusion (0.5 g/kg/h) titrated to glucose 100 to 200 mg/dL; check K+ q1-2 h (replace ONLY if <2.5 to 3.0 mEq/L to avoid rebound hyperkalaemia!)."
   },
   {
    "name": "Vasopressors",
@@ -96,7 +96,7 @@
   },
   {
    "name": "Child dose",
-   "dose": "EVEN A SINGLE sustained-release CCB tablet (e.g., 1 to 2 tabs Verapamil/Nifedipine/Amlodipine) can be LETHAL in a toddler, admit ALL paediatric CCB ingestions for >=24 h telemetry! Paediatric Calcium gluconate 0.6 mL/kg (max 30 mL) IV; HIET 1 U/kg bolus then 0.5 to 1 U/kg/h + D10W; Glucagon 50 mcg/kg IV bolus then 50 to 70 mcg/kg/h."
+   "dose": "EVEN A SINGLE sustained-release CCB tablet (e.g., 1-2 tabs Verapamil/Nifedipine/Amlodipine) can be LETHAL in a toddler, admit ALL paediatric CCB ingestions for >=24 h telemetry! Paediatric 10% Calcium gluconate 0.6 mL/kg (60 mg/kg, max 30 mL) IV (infusion 0.3-0.6 mL/kg/h) OR 10% Calcium chloride 0.2 mL/kg (20 mg/kg, max 10 mL) IV; HIET 1 U/kg bolus then 0.5 to 1 U/kg/h + D10W; Glucagon 50 mcg/kg IV bolus then 50 to 70 mcg/kg/h."
   },
   {
    "name": "Kidney disease",
