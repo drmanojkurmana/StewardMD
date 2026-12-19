@@ -273,15 +273,17 @@
     });
   }
 
-  /* open(moduleId, fn): the one door. Runs fn now when the module may open (or while the session is being restored),
-   * else asks for sign-in or explains the subscription. Returns true when fn ran. */
+  /* open(moduleId, fn): the one door. Sign-in has ONE place, the app's sheet (account-required.js), so this door never
+   * holds a module back for sign-in: it opens, and when the saved session is really gone the one sheet comes up over
+   * it (the module's server files wait for the token and carry on after). Only a module the account does not hold,
+   * once subscriptions are live, stays shut with the plan explainer. Returns true when fn ran. */
   function open(moduleId, fn) {
     if (off()) { fn(); return true; }
     var r = access(moduleId);
-    if (r.ok) { fn(); return true; }
-    if (r.reason === "signin") {
-      signIn("module").then(function () { try { fn(); } catch (e) {} });
-      return false;
+    if (r.ok || r.reason === "signin") {
+      if (r.reason === "signin" && sessionLost()) showGate("expired");
+      fn();
+      return true;
     }
     try {
       var N = G.SMD_PRO_NOTICE;

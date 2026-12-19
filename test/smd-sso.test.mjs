@@ -155,7 +155,7 @@ test("the tester login opens the app but is never treated as a lost session", as
 });
 
 test("one door: modules open for every signed-in doctor while subscriptions are off", async () => {
-  const win = makeWin({ storage: { stewardmd_account: GOOGLE } });
+  const win = makeWin({ storage: { stewardmd_account: GOOGLE }, hiddenIds: ["accountGate"] });
   const A = fakeAuth();
   win.SMD_AUTH = A;
   load(win, ["smd-sso.js"]);
@@ -176,6 +176,13 @@ test("one door: modules open for every signed-in doctor while subscriptions are 
   assert.equal(S.open("anatomotion", () => ran++), false);
   assert.equal(shown, "AnatoMotion");
   assert.equal(ran, 2);
+  // Signed out for real: the door still opens (sign-in has one place, the app sheet), and the sheet comes up.
+  S._test.setAccess(null);
+  A.fire(null);
+  assert.equal(S.access("clinix").reason, "signin");
+  assert.equal(S.open("clinix", () => ran++), true);
+  assert.equal(ran, 3);
+  assert.equal(win._els.accountGate.classList.contains("hidden"), false, "the one sheet is up over the module");
   // Kill switch: old behaviour.
   win.localStorage.setItem("smd_sso", "0");
   assert.equal(S.open("anatomotion", () => ran++), true);

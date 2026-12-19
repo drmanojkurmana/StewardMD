@@ -43,7 +43,8 @@
       picture: (u && u.photoURL) || (a && a.picture) || "",
       type: a && a.type, isGuest: !!(a && a.type === "guest"),
       // One sign-in (smd-sso.js): every screen gets the same answer as the gate and the server.
-      signedIn: (window.SMD_SSO && SMD_SSO.signedIn) ? SMD_SSO.signedIn() : (!!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email")))
+      // The device-only tester login keeps its old answer here (never "signed in" to Firebase-backed features).
+      signedIn: (window.SMD_SSO && SMD_SSO.signedIn) ? (SMD_SSO.signedIn() && !(a && a.type === "tester" && !fbUser())) : (!!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email")))
     };
   }
   var subs = [];
@@ -51,7 +52,17 @@
   function onChange(fn) { if (typeof fn === "function") { subs.push(fn); try { fn(profile()); } catch (e) {} } }
   window.SMD_ACCOUNT = { uid: uid, provider: provider, profile: profile, onChange: onChange, _emit: emit };
   // Sign-in, sign-out and account switch reach every SMD_ACCOUNT listener (id-token.js, remote-media.js, ...).
-  try { if (window.SMD_SSO && SMD_SSO.onChange) SMD_SSO.onChange(function () { emit(); }); } catch (e) {}
+  // Only a real change of person (sign-out, or another account) is announced; the first restore after launch is not
+  // news to listeners that already read the saved account.
+  try {
+    var _ssoLast;
+    if (window.SMD_SSO && SMD_SSO.onChange) SMD_SSO.onChange(function (st) {
+      var u = (st && st.uid) || null, prev = _ssoLast;
+      _ssoLast = u;
+      if (prev === undefined || prev === u || (prev === null && u)) return;   // first answer, no change, or signed in from out
+      emit();
+    });
+  } catch (e) {}
   window.SMD_OWNER_KEY = function () { return uid(); };
 
   /* -------- Pro entitlement (single source of truth) --------
