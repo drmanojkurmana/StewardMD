@@ -314,3 +314,18 @@ test("a remembered dose far above the Drug Database is not shown, per kg and sec
   gone("- Give IV nitroglycerin 50–100 mg over 2 min"); gone("- IV lorazepam 4 mg or 10 mg/kg (children)"); gone("Give IV nitroglycerin 0.4 mg/kg bolus");
   kept("- Aspirin 325 mg chewed"); kept("- Give IV morphine 2–4 mg for pain"); kept("- Labetalol 20 mg IV, up to 300 mg");
 });
+test("ward words for an emergency reach its protocol, and everyday look-alikes do not", async () => {
+  const id = (q) => chat(q)[0];
+  same("subarachnoid-haemorrhage", "worst headache of life sudden onset 2 hrs back, neck stiff"); same("giant-cell-arteritis", "70f new headache one side, scalp tender, jaw pain on chewing, esr 90");
+  same("acute-pancreatitis", "epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?"); same("iron-deficiency-anaemia", "hb not rising after 4 wk oral iron, what to check");
+  same("status-epilepticus", "adult fitting 12 min, lorazepam 4 mg given once, still fitting"); same("diabetic-ketoacidosis", "55f dka on insulin infusion", "glucose now 190, ketones still 2+. stop insulin?");
+  for (const q of ["28f migraine headache, not the worst headache", "jaw pain after tooth extraction", "lipase 80, epigastric burning", "hb not rising, 28 wk pregnant on oral iron"]) assert.ok(!["subarachnoid-haemorrhage", "giant-cell-arteritis", "acute-pancreatitis", "iron-deficiency-anaemia"].includes(id(q)), q);
+  assert.match(await top("worst headache of life sudden onset 2 hrs back, neck stiff"), /needs CT, with LP/);
+  assert.match(await top("70f new headache one side, scalp tender, jaw pain on chewing, esr 90"), /prednisolone 40 to 60 mg/);
+  assert.match(await top("adult fitting 12 min, lorazepam 4 mg given once, still fitting"), /repeat once, then one second-line IV drug/);
+  const p = await top("epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?"); assert.match(p, /- No prophylactic antibiotics/); assert.match(p, /Ringer lactate/);
+  assert.match(await top("55f dka on insulin infusion", "glucose now 190, ketones still 2+. stop insulin?"), /Mistake to avoid: stopping the insulin infusion[^\n]*continue insulin/);
+  assert.match(await top("30f acute severe asthma, neb given", "still spo2 88, silent chest now. next?"), /magnesium sulfate 2 g/);
+  assert.match(await L.protocolSays({ question: "hb not rising after 4 wk oral iron, what to check", history: [] }), /check adherence/);
+  assert.doesNotMatch(await top("3yr old boy 14kg fitting since 15min, no iv line yet. 1st drug n exact dose?"), /In short/);
+});
