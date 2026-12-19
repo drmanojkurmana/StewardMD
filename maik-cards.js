@@ -46,6 +46,9 @@
   }
   /** The stored name a subject means, or null. The whole subject must be a disease name: a word left over means a narrower question.
    *  names = {name: card id}, protos = {name: protocol id}. */
+  /* "Hepatitis B treatment" got the hepatitis C drugs: one letter apart is another disease when that letter is the type (2026-12-19). */
+  function kindOf(s) { return s.split(" ").filter(function (w) { return w.length < 3 || /\d/.test(w) || w === "iii"; }).join(" "); }
+  function otherKind(a, b) { return kindOf(a) !== kindOf(b) || (/hypo/.test(a) && /hyper/.test(b)) || (/hyper/.test(a) && /hypo/.test(b)); }
   function match(subject, names, protos) {
     protos = protos || {};
     function has(k) { return !!(names[k] || protos[k]); }
@@ -63,7 +66,7 @@
     var max = subject.length >= 12 ? 2 : 1, best = 99, key = null, tie = false;
     [names, protos].forEach(function (set) {
       for (var k in set) {
-        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max) continue;
+        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max || otherKind(k, subject)) continue;
         var d = lev(k, subject, max);
         if (d < best) { best = d; key = k; tie = false; }
         else if (d === best && k !== key && !(names[k] && names[k] === names[key]) && !(protos[k] && protos[k] === protos[key])) tie = true;

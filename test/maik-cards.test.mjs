@@ -76,3 +76,21 @@ test("a second illness joins the case, and a disease with no summary still holds
     assert.equal(C.how("explain gout in simple terms"), false); assert.equal(C.how("treatment in terms of dose"), false);
   } finally { globalThis.fetch = was; }
 });
+
+test("a spelling guess never changes the type of a disease, and a loose word names none (2026-12-19)", async () => {
+  const was = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  try {
+    const req = createRequire(import.meta.url); delete req.cache[req.resolve("../maik-cards.js")];   // earlier tests load made-up names
+    const C = req("../maik-cards.js"), id = async (q, h) => ((await C.answer(q, h || [], () => true)) || {}).id || "";
+    await C.answer("dka", [], null);
+    for (const q of ["hepatitis b", "hepatitis b treatment", "hepatitis d treatment", "hepatitis e treatment"]) assert.notEqual(await id(q), "hepatitis-c", q);
+    assert.equal(await id("hepatitis c treatment"), "hepatitis-c");
+    assert.equal(await id("chronic hepatitis b treatment"), "chronic-hepatitis-b");
+    assert.equal(C.disease("accidental hyperthermia"), "");
+    assert.equal(await id("hyperkalamia treatment"), "hyperkalaemia");   // a real misspelling still works
+    for (const q of ["thyroid treatment", "colitis treatment", "neutropenia causes", "epilepsy causes"]) assert.equal(await id(q), "", q);
+    assert.equal(await id("investigations?", [{ q: "congenital heart disease management" }]), "");
+    assert.equal(await id("treatment?", [{ q: "diffuse large b cell lymphoma treatment" }]), "");
+  } finally { globalThis.fetch = was; }
+});
