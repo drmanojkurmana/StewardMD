@@ -474,25 +474,45 @@
     if (!out && !isBankEntry(e)) out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
     return '<div class="igl-vlinks">' + out + "</div>";
   }
+  var ICON_X = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_FLAG = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 4h12l-2.5 4L17 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var ICON_CHEV_L = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_CHEV_R = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5L16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function paintViewer() {
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
     // The credit is never printed: one small line opens it (owner 2026-12-16). A caption that ends in its own credit
     // ("... . Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.") gives that tail to the sheet too.
-    var sp = { text: capText(e) }, credit = attribLine(e, "smd-attrib-dark");
+    var sp = { text: capText(e) }, credit = attribLine(e, "igl-vattrib");
+    var n = S.list.length, pct = n > 1 ? Math.round(((S.vi + 1) / n) * 100) : 100;
     v.hidden = false;
-    v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
-      '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +
-      '<button type="button" class="igl-vnav" data-igl="vprev" aria-label="Previous image">‹ Prev</button>' +
-      '<button type="button" class="igl-vnav" data-igl="vnext" aria-label="Next image">Next ›</button>' +
-      (G.SMD_IMGZOOM ? '<button type="button" class="igl-vnav" data-igl="vreport" aria-label="Report this image">Report</button>' : "") + '</div>' +
+    v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", e.t || "Image viewer");
+    v.classList.remove("igl-chrome-off");
+    var amb = (!animBase(e) && e.s) ? '<div class="igl-vamb" aria-hidden="true" style="background-image:url(&quot;' + esc(imgUrl(e.s)) + '&quot;)"></div><div class="igl-vtint" aria-hidden="true"></div>' : '<div class="igl-vtint" aria-hidden="true"></div>';
+    v.innerHTML = amb +
+      '<div class="igl-vbar">' +
+      '<button type="button" class="igl-vbtn igl-vclose" data-igl="vclose" aria-label="Close viewer">' + ICON_X + '</button>' +
+      '<span class="igl-vsep" aria-hidden="true"></span>' +
+      '<span class="igl-vpos" role="status" aria-label="Image ' + (S.vi + 1) + ' of ' + n + '">' + (S.vi + 1) + ' <small>of</small> ' + n.toLocaleString() + '</span>' +
+      '<span class="igl-vsep" aria-hidden="true"></span>' +
+      (G.SMD_IMGZOOM ? '<button type="button" class="igl-vbtn igl-vreport" data-igl="vreport" aria-label="Report this image" title="Report this image">' + ICON_FLAG + "</button>" : '<span class="igl-vbtn igl-vspacer" aria-hidden="true"></span>') +
+      '</div>' +
+      (n > 1 ? '<span class="igl-vprog" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' : "") +
+      '<button type="button" class="igl-vzoom" data-igl="vreset" aria-label="Reset zoom">100% · Reset</button>' +
       '<figure class="igl-vfig"><div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
-        : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
-      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(sp.text) + "</p>" +
-      '<p class="igl-vfrom">' + esc([attribLabel(e), e.k].filter(Boolean).join(" · ")) + "</p>" +
-      viewerLinks(e) + (credit ? '<div class="igl-vcredit">' + credit + "</div>" : "") + "</div>";
+        : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') +
+      (n > 1 ? '<button type="button" class="igl-vedge igl-vedge-l" data-igl="vprev" aria-label="Previous image"' + (S.vi <= 0 ? " disabled" : "") + ">" + ICON_CHEV_L + "</button>" +
+        '<button type="button" class="igl-vedge igl-vedge-r" data-igl="vnext" aria-label="Next image"' + (S.vi >= n - 1 ? " disabled" : "") + ">" + ICON_CHEV_R + "</button>" : "") +
+      '</div>' +
+      '<figcaption class="igl-vmeta"><span class="igl-vgrab" aria-hidden="true"></span>' +
+      (e.k ? '<p class="igl-veye">' + esc(e.k) + "</p>" : "") +
+      '<h2>' + esc(e.t) + '</h2>' +
+      (sp.text ? '<p class="igl-vcap">' + esc(sp.text) + "</p>" : "") +
+      '<div class="igl-vfoot"><div class="igl-vchips">' +
+      (credit ? '<span class="igl-vchip igl-vchip-attr">' + credit + "</span>" : (attribLabel(e) ? '<span class="igl-vchip">' + esc(attribLabel(e)) + "</span>" : "")) +
+      "</div>" + viewerLinks(e) + "</div></figcaption></figure>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);
   }
@@ -511,6 +531,8 @@
     V.img.style.transform = "translate3d(" + V.t.x.toFixed(1) + "px," + V.t.y.toFixed(1) + "px,0) scale(" + V.s.toFixed(4) + ")";
     V.stage.classList.toggle("zoomed", V.s > 1.01);
     V.el.classList.toggle("igl-zoomed", V.s > 1.01);
+    var zp = V.el.querySelector(".igl-vzoom");
+    if (zp) zp.textContent = Math.round(V.s * 100) + "% · Reset";
     S.scale = V.s;
   }
 
@@ -589,15 +611,42 @@
     }
   }
 
+  function viewerMomentum(V, vx, vy) {
+    if (reduced() || (Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05)) { viewerSettle(V); return; }
+    var pure = getViewerPure(), last = Date.now();
+    var step = function () {
+      if (V.destroyed) return;
+      var now = Date.now(), dt = Math.min(32, now - last); last = now;
+      var d = viewerDims(V);
+      V.t = pure.clampPan({ x: V.t.x + vx * dt, y: V.t.y + vy * dt }, V.s, d.w, d.h, d.W, d.H);
+      viewerApply(V, false);
+      var decay = Math.pow(0.94, dt / 16.7); vx *= decay; vy *= decay;
+      if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) V.mom = requestAnimationFrame(step);
+      else { V.mom = null; viewerSettle(V); }
+    };
+    V.mom = requestAnimationFrame(step);
+  }
   function viewerTap(V, x, y) {
     var now = Date.now(), p = V.tap, pure = getViewerPure();
     V.g = null;
     if (p && now - p.t < 320 && Math.abs(p.x - x) < 32 && Math.abs(p.y - y) < 32) {
       V.tap = null;
+      if (V.tapTimer) { clearTimeout(V.tapTimer); V.tapTimer = null; }
       var dt = pure.DT || 2.5;
       return V.s > 1.01 ? viewerZoomTo(V, 1, null, null, true) : viewerZoomTo(V, dt, x, y, true);
     }
     V.tap = { t: now, x: x, y: y };
+    if (V.tapTimer) clearTimeout(V.tapTimer);
+    V.tapTimer = setTimeout(function () {
+      V.tapTimer = null; V.tap = null;
+      if (!V.destroyed && V.s <= 1.01) V.el.classList.toggle("igl-chrome-off");
+    }, 340);
+  }
+  function closeViewer() {
+    var cv = root() && root().querySelector(".igl-viewer");
+    if (cv && cv._cleanup) { try { cv._cleanup(); } catch (x) {} }
+    if (S && S.view === "strip") { close(); return; }
+    if (cv) cv.hidden = true;
   }
 
   /* Bundled build: plain paths. SMD_REMOTE_MEDIA build: the poster and the video come from R2 as blob URLs. */
@@ -644,6 +693,8 @@
 
     var onPointerDown = function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest(".igl-vedge")) return;
+      if (V.mom) { cancelAnimationFrame(V.mom); V.mom = null; }
       if (!viewerList(V).length) viewerGrab(V);
       V.pts[e.pointerId] = viewerLoc(V, e.clientX, e.clientY);
       try { stage.setPointerCapture(e.pointerId); } catch (x) {}
@@ -679,6 +730,12 @@
         if (V.s > 1.01) {
           V.t = pure.softPan({ x: g.t0.x + dx, y: g.t0.y + dy }, V.s, d.w, d.h, d.W, d.H);
           viewerApply(V, false);
+        } else if (dy > 12 && dy > Math.abs(dx) * 1.4) {
+          // Swipe down to close: the picture follows the finger and fades.
+          g.dismiss = true;
+          V.img.style.transition = "none";
+          V.img.style.transform = "translate3d(0," + dy.toFixed(1) + "px,0) scale(" + Math.max(.86, 1 - dy / 1400).toFixed(3) + ")";
+          V.el.style.setProperty("--igl-dismiss", Math.min(1, dy / 220).toFixed(3));
         }
       }
     };
@@ -696,6 +753,11 @@
         var tp = viewerLoc(V, e.clientX, e.clientY);
         return viewerTap(V, tp.x, tp.y);
       }
+      if (wasOne && g.dismiss && V.s <= 1.01) {
+        V.el.style.removeProperty("--igl-dismiss");
+        if (g.dy > 110) { closeViewer(); return; }
+        viewerSettle(V); V.g = null; return;
+      }
       if (wasOne && g.moved && V.s <= 1.01) {
         var h = g.hist, a = h[0], b = h[h.length - 1];
         var dt = b ? b.t - a.t : 0, vx = dt > 0 ? (b.x - a.x) / dt : 0;
@@ -704,6 +766,10 @@
           stepViewer(dx < 0 ? 1 : -1);
           return;
         }
+      }
+      if (wasOne && g.moved && V.s > 1.01 && g.hist && g.hist.length > 1) {
+        var hh = g.hist, ha = hh[0], hb = hh[hh.length - 1], hdt = hb.t - ha.t;
+        if (hdt > 0) { viewerMomentum(V, (hb.x - ha.x) / hdt, (hb.y - ha.y) / hdt); V.g = null; return; }
       }
       viewerSettle(V);
       V.g = null;
@@ -749,6 +815,9 @@
 
     v._cleanup = function () {
       V.destroyed = true;
+      if (V.mom) { cancelAnimationFrame(V.mom); V.mom = null; }
+      if (V.tapTimer) { clearTimeout(V.tapTimer); V.tapTimer = null; }
+      v.style.removeProperty("--igl-dismiss");
       G.removeEventListener("resize", V.onResize);
       stage.removeEventListener("pointerdown", onPointerDown);
       stage.removeEventListener("pointermove", onPointerMove);
@@ -790,14 +859,9 @@
     if (a === "chip") { S[b.getAttribute("data-k")] = b.getAttribute("data-v") || ""; S.shown = 60; paintGrid(); return; }
     if (a === "more") { S.shown += 60; paintGrid(); return; }
     if (a === "open") { S.vi = +b.getAttribute("data-i"); paintViewer(); return; }
-    if (a === "vclose") {
-      var cv = root().querySelector(".igl-viewer");
-      if (cv && cv._cleanup) { try { cv._cleanup(); } catch (x) {} }
-      if (S && S.view === "strip") { close(); return; }
-      if (cv) cv.hidden = true;
-      return;
-    }
+    if (a === "vclose") { closeViewer(); return; }
     if (a === "vprev") { stepViewer(-1); return; }
+    if (a === "vreset") { var vv = root().querySelector(".igl-viewer"); if (vv && vv._V) viewerZoomTo(vv._V, 1, null, null, true); return; }
     if (a === "vnext") { stepViewer(1); return; }
     if (a === "vlink") { openRef(S.list[S.vi]); return; }
     if (a === "vlesson") { openLesson(S.list[S.vi]); return; }
@@ -805,7 +869,13 @@
     // Report (image-zoom.js): a correction, a copyright concern or a better image, checked by an admin.
     if (a === "vreport") { var re = S.list[S.vi]; if (re && G.SMD_IMGZOOM) G.SMD_IMGZOOM.report({ src: /^https:/.test(re.s) ? re.s : String(re.s || ""), title: re.t, where: "Image Library: " + (S.name || "") }); return; }
   }
-  function onKey(ev) { if (ev.key === "Escape") back(); }
+  function onKey(ev) {
+    var v = root() && root().querySelector(".igl-viewer");
+    if (v && !v.hidden && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) {
+      ev.preventDefault(); stepViewer(ev.key === "ArrowRight" ? 1 : -1); return;
+    }
+    if (ev.key === "Escape") back();
+  }
 
   function open(opts) {
     if (!enabled()) return false;
