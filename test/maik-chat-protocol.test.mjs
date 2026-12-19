@@ -354,3 +354,9 @@ test("everyday child questions reach the child's dose, and an adult's years of i
   assert.match(await top("newborn day 3 sepsis, which antibiotics and dose"), /Ampicillin: 50 mg\/kg[^]*Gentamicin: 5 mg\/kg/); assert.match(await top("8 yr child dka, ph 7.1, insulin dose"), /0\.05 to 0\.1 units\/kg\/h/);
   assert.match(await top("term newborn day 4 bilirubin 18, phototherapy needed?"), /^\*\*Plot the bilirubin/); assert.doesNotMatch(await top("45m alcoholic day 4 admission, jaundice, bilirubin 18"), /Plot the bilirubin/);
 });
+test("a child's cold is answered from children's pages, and a sick child's is not called a cold", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  const t = await f("3 yr runny nose, cough, no fast breathing. antibiotic needed?"); assert.match(t, /^\*\*No antibiotic needed/); assert.match(t, /breaths/); assert.doesNotMatch(t, /sinusitis/);
+  for (const q of ["3 yr runny nose, fast breathing, antibiotic?", "2 month old runny nose, not feeding, antibiotic?", "4 yr child runny nose, wheeze, antibiotic?"]) assert.equal(await f(q), "", q);
+  assert.match(await f("22f runny nose, sneezing 2 days. antibiotic?"), /sinusitis/);
+});

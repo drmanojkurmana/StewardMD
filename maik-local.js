@@ -2581,6 +2581,9 @@
       say: "**Plot the bilirubin on an hour-specific AAP or NICE chart. The cut-off depends on age in hours, gestation and risk, so one number cannot decide it.**",
       from: [["neonatal-jaundice-india", /^start intensive phototherapy at once/i], ["neonatal-jaundice-india", /^serious jaundice:/i], ["neonatal-jaundice-india", /^risk factors needing/i], ["neonatal-jaundice-india", /^immediate exchange/i]] },
     // Two days of a runny nose got amoxicillin, 500 mg three times a day.
+    { kid: "only", now: /\b(?:runny nose|running nose|sneez\w*|common cold|blocked nose|coryza)\b/i, and: /\b(?:antibiotics?|abx|amox\w*|augmentin|azithro\w*|azee)\b/i, not: /\b(?:fast breathing|indrawing|wheez\w*|stridor|lethargic|not feeding)\b|\b(?:breathless\w*|dyspn\w*|sob|spo2|chest|crep\w*|consolidation|pneumonia|ear|exudate|pus|face|facial|sinus\w*|worse\w*|neutrop\w*|chemo\w*|hiv|transplant|steroids?|pregnan\w*|copd|asthma|weeks?|months?)\b|\b[1-9]\d ?days?\b/i,
+      say: "**No antibiotic needed. This fits a common cold, which is viral. Count the breathing rate and look for chest indrawing.**",
+      from: [["acute-pharyngitis", /^viral features make/i], ["acute-pharyngitis", /^viral sore throat: no antibiotic/i], ["childhood-pneumonia", /fast breathing[^.]*\b(?:50|40)\b/i]] },
     { now: /\b(?:runny nose|running nose|sneez\w*|common cold|blocked nose|coryza)\b/i, and: /\b(?:antibiotics?|abx|amox\w*|augmentin|azithro\w*|azee)\b/i, not: /\b(?:breathless\w*|dyspn\w*|sob|spo2|chest|crep\w*|consolidation|pneumonia|ear|exudate|pus|face|facial|sinus\w*|worse\w*|neutrop\w*|chemo\w*|hiv|transplant|steroids?|pregnan\w*|copd|asthma|weeks?|months?)\b|\b[1-9]\d ?days?\b/i,
       say: "**No antibiotic needed. This fits a common cold, which is viral. Treat the symptoms.**",
       from: [["acute-rhinosinusitis", /^viral rhinosinusitis: no antibiotic/i], ["acute-rhinosinusitis", /^presumed acute bacterial/i], ["acute-rhinosinusitis", /^high risk of complications/i]] },
@@ -2608,8 +2611,8 @@
     var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q;
     // "POD-3 ... No fever, no vomiting. Make a SOAP note" was called an abscess: what is ruled out does not count, and a writing task is not a clinical question.
     var has = q.replace(/\b(?:no|not|nil|without|denies|never|afebrile)\b[^.,;?]*/gi, " ");
-    var f = FACTS.filter(function (x) { return x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)) && (!x.all || x.all.test(q)); })[0];
-    if (!f || (isChildQ(all) && !f.kid) || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
+    var child = isChildQ(all), f = FACTS.filter(function (x) { return (child ? x.kid : x.kid !== "only") && x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)) && (!x.all || x.all.test(q)); })[0];
+    if (!f || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
     return Promise.all(f.from.map(function (y) {
       return fetch("/kb/clinical-protocols/" + y[0] + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); }); return hit;
