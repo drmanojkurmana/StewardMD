@@ -18,22 +18,40 @@ struct WardSyncView: View {
     }
 
     var body: some View {
+        Group {
+            if glance.censusTotal <= 0 && glance.censusOccupied == 0 && glance.patientCount == 0 && glance.tasksDue == 0 {
+                WatchEmptyState(symbol: "bed.double.fill", title: "No census yet",
+                                detail: "Sync the ward census from iPhone.")
+            } else {
+                census
+            }
+        }
+        .navigationTitle("Ward Sync")
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .top) { ConnectivityBanner() }
+        .onAppear { glance = AppGroupStore().loadGlance() }
+        .onReceive(NotificationCenter.default.publisher(for: .smdWatchDataUpdated)) { _ in
+            glance = AppGroupStore().loadGlance()
+        }
+    }
+
+    private var census: some View {
         ScrollView {
             VStack(spacing: SMDSpacing.m) {
-                Gauge(value: glance.censusFraction) {
-                    Text("Beds")
-                } currentValueLabel: {
-                    Text("\(glance.censusOccupied)/\(glance.censusTotal)")
-                        .monospacedDigit()
-                }
-                .gaugeStyle(.accessoryCircularCapacity)
-                .tint(SMDPalette.teal.color)
-                .frame(height: 90)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Bed occupancy")
-                .accessibilityValue(glance.censusTotal > 0 ? "\(glance.censusOccupied) of \(glance.censusTotal) beds" : "No census synced")
-
-                if glance.updatedAt <= 0 && glance.censusTotal == 0 {
+                if glance.censusTotal > 0 {
+                    Gauge(value: glance.censusFraction) {
+                        Text("Beds")
+                    } currentValueLabel: {
+                        Text("\(glance.censusOccupied)/\(glance.censusTotal)")
+                            .monospacedDigit()
+                    }
+                    .gaugeStyle(.accessoryCircularCapacity)
+                    .tint(SMDPalette.teal.color)
+                    .frame(height: 90)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Bed occupancy")
+                    .accessibilityValue(glance.censusTotal > 0 ? "\(glance.censusOccupied) of \(glance.censusTotal) beds" : "No census synced")
+                } else {
                     Text("No census synced yet")
                         .font(.caption2).foregroundStyle(SMDPalette.text2.color)
                 }
@@ -56,9 +74,6 @@ struct WardSyncView: View {
             }
             .padding(SMDSpacing.screenMargin)
         }
-        .navigationTitle("Ward Sync")
-        .safeAreaInset(edge: .top) { ConnectivityBanner() }
-        .onAppear { glance = AppGroupStore().loadGlance() }
     }
 
     private func tile(_ value: String, _ label: String) -> some View {

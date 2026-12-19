@@ -9,18 +9,20 @@ struct TasksView: View {
     @EnvironmentObject private var tasks: TasksModel
     @EnvironmentObject private var session: WatchSessionStore
     @ObservedObject private var conn = WatchConnectivityManager.shared
-    private var canInstruct: Bool {
-        ["head", "professor", "assistant", "senior_resident"].contains(conn.role ?? "")
+    static func visibleTasks(_ model: TasksModel, uid: String?, role: String?) -> [WatchTask] {
+        let canInstruct = ["head", "professor", "assistant", "senior_resident"].contains(role ?? "")
+        return model.visibleTasks(myUid: uid, canInstruct: canInstruct)
     }
+
     private var visible: [WatchTask] {
-        tasks.visibleTasks(myUid: session.session.uid, canInstruct: canInstruct)
+        Self.visibleTasks(tasks, uid: session.session.uid, role: conn.role)
     }
 
     var body: some View {
         Group {
             if visible.isEmpty {
-                ContentUnavailableView("No tasks", systemImage: "checklist",
-                                       description: Text("New round tasks appear here."))
+                WatchEmptyState(symbol: "checklist", title: "No open tasks",
+                                detail: "New round tasks appear here after sync.")
             } else {
                 List(visible) { task in
                     TaskRow(task: task,
@@ -34,6 +36,7 @@ struct TasksView: View {
             }
         }
         .navigationTitle("Tasks")
+        .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .top) { ConnectivityBanner() }
     }
 }

@@ -10,9 +10,8 @@ struct CriticalLabsView: View {
     var body: some View {
         Group {
             if labs.labs.isEmpty {
-                ContentUnavailableView("No critical results",
-                                       systemImage: "checkmark.circle",
-                                       description: Text("New critical results appear here when synced."))
+                WatchEmptyState(symbol: "testtube.2", title: "No critical results",
+                                detail: "New critical results appear here after sync.")
             } else {
                 List(labs.labs) { alert in
                     NavigationLink(value: alert) {
@@ -26,6 +25,7 @@ struct CriticalLabsView: View {
             }
         }
         .navigationTitle("Critical labs")
+        .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .top) { ConnectivityBanner() }
     }
 }

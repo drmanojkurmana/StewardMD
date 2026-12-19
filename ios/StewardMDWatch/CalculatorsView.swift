@@ -59,29 +59,25 @@ struct CalculatorsView: View {
             }
         }
         .navigationTitle("Calculators")
+        .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .top) { ConnectivityBanner() }
     }
 
     private func calcRow(_ title: String, _ sub: String,
                          badge: String, badgeColor: SMDColor,
                          unavailable: Bool = false) -> some View {
-        HStack(spacing: SMDSpacing.xs) {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.headline).foregroundStyle(SMDPalette.text1.color)
-                if !sub.isEmpty {
-                    Text(sub).font(.caption2).foregroundStyle(SMDPalette.text2.color)
-                }
-                if unavailable {
-                    Text("Needs iPhone to compute")
-                        .font(.system(size: 10))
-                        .foregroundStyle(SMDPalette.warning.color)
-                }
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.system(.body, design: .rounded, weight: .semibold))
+            if !sub.isEmpty {
+                Text(sub).font(.caption2).foregroundStyle(.secondary)
             }
-            Spacer(minLength: 4)
-            Text(unavailable ? "Needs phone" : badge)
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(badgeColor.color)
+            if unavailable {
+                Label("Connect iPhone", systemImage: "iphone.slash")
+                    .font(.caption2).foregroundStyle(badgeColor.color)
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, 5)
         .frame(minHeight: SMDSpacing.minTapTarget)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title)\(sub.isEmpty ? "" : ", \(sub)"). \(unavailable ? "Needs iPhone connected to compute" : (badge == "Offline" ? "Runs offline on watch" : "Runs on iPhone"))")
