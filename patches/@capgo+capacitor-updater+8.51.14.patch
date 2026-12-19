@@ -1,0 +1,568 @@
+diff --git a/node_modules/@capgo/capacitor-updater/android/src/main/java/ee/forgr/capacitor_updater/DownloadService.java b/node_modules/@capgo/capacitor-updater/android/src/main/java/ee/forgr/capacitor_updater/DownloadService.java
+index 91b06c4..273b134 100644
+--- a/node_modules/@capgo/capacitor-updater/android/src/main/java/ee/forgr/capacitor_updater/DownloadService.java
++++ b/node_modules/@capgo/capacitor-updater/android/src/main/java/ee/forgr/capacitor_updater/DownloadService.java
+@@ -5,10 +5,16 @@
+  */
+ package ee.forgr.capacitor_updater;
+ 
++import android.app.Notification;
++import android.app.NotificationChannel;
++import android.app.NotificationManager;
+ import android.content.Context;
++import android.content.pm.ServiceInfo;
++import android.os.Build;
+ import android.content.res.AssetManager;
+ import androidx.annotation.NonNull;
+ import androidx.work.Data;
++import androidx.work.ForegroundInfo;
+ import androidx.work.Worker;
+ import androidx.work.WorkerParameters;
+ import java.io.*;
+@@ -165,6 +171,72 @@ public class DownloadService extends Worker {
+     private void setProgress(int percent) {
+         Data progress = new Data.Builder().putInt(PERCENT, percent).build();
+         setProgressAsync(progress);
++        smdUpdateNotification(percent);
++    }
++
++    /* StewardMD patch (owner 2026-12-19: "Once I switch app or go back to app home page it stops downloading ...
++     * hardcode for both ios and android", then "Background download that never stops"). The download ran as plain
++     * background work, which Android pauses or stops under battery saver and app standby once the app is not on
++     * screen. It now runs as foreground work (a dataSync foreground service owned by WorkManager) with a quiet
++     * progress notification, which Android keeps running until the download ends. If Android refuses foreground
++     * here (for example the app was already in the background when the work started), the download still runs as
++     * before. */
++    private static final String SMD_CHANNEL = "smd_app_update";
++    private static final int SMD_NOTIFICATION_ID = 7721;
++    private int smdLastShown = -1;
++
++    private Notification smdNotification(int percent) {
++        Context ctx = getApplicationContext();
++        Notification.Builder b;
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
++            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
++            if (nm != null && nm.getNotificationChannel(SMD_CHANNEL) == null) {
++                NotificationChannel ch = new NotificationChannel(SMD_CHANNEL, "App updates", NotificationManager.IMPORTANCE_LOW);
++                ch.setDescription("Shows while a StewardMD update downloads");
++                ch.setShowBadge(false);
++                nm.createNotificationChannel(ch);
++            }
++            b = new Notification.Builder(ctx, SMD_CHANNEL);
++        } else {
++            b = new Notification.Builder(ctx);
++            b.setPriority(Notification.PRIORITY_LOW);
++        }
++        int shown = Math.max(0, Math.min(100, percent));
++        b.setSmallIcon(android.R.drawable.stat_sys_download)
++            .setContentTitle("Downloading StewardMD update")
++            .setContentText(shown > 0 ? shown + "%" : "Starting")
++            .setProgress(100, shown, shown == 0)
++            .setOngoing(true)
++            .setOnlyAlertOnce(true)
++            .setShowWhen(false);
++        return b.build();
++    }
++
++    private ForegroundInfo smdForegroundInfo(int percent) {
++        Notification n = smdNotification(percent);
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            return new ForegroundInfo(SMD_NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
++        }
++        return new ForegroundInfo(SMD_NOTIFICATION_ID, n);
++    }
++
++    private void smdPromote() {
++        try {
++            setForegroundAsync(smdForegroundInfo(0)).get(5, TimeUnit.SECONDS);
++            smdLastShown = 0;
++        } catch (Exception e) {
++            if (logger != null) logger.info("Foreground download not allowed, running as background work: " + e.getMessage());
++        }
++    }
++
++    private void smdUpdateNotification(int percent) {
++        if (smdLastShown < 0 || percent < smdLastShown + 2 || percent >= 100) return;
++        smdLastShown = percent;
++        try {
++            setForegroundAsync(smdForegroundInfo(percent));
++        } catch (Exception ignored) {
++            // the notification is a courtesy; the download goes on without it
++        }
+     }
+ 
+     private Result createFailureResult(String error) {
+@@ -340,6 +412,7 @@ public class DownloadService extends Worker {
+             boolean isManifest = getInputData().getBoolean(IS_MANIFEST, false);
+ 
+             logger.debug("doWork isManifest: " + isManifest);
++            smdPromote();
+ 
+             if (isManifest) {
+                 JSONArray manifest = DataManager.getInstance().getAndClearManifest();
+diff --git a/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/CapgoUpdater.swift b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/CapgoUpdater.swift
+index 852bb27..2b08a0d 100644
+--- a/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/CapgoUpdater.swift
++++ b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/CapgoUpdater.swift
+@@ -297,6 +297,32 @@ import UIKit
+         )
+     }
+ 
++    // StewardMD patch (owner 2026-12-19): see SmdOtaDownloader.swift. Progress maps onto the plugin's 0-70% download
++    // phase, so the app's progress bar moves while the zip arrives instead of jumping from 0 to 70.
++    private func smdBackgroundDownload(url: URL, version: String, id: String) -> DownloadRequestResult {
++        var lastPercent = -1
++        let result = SmdOtaDownloader.shared.fetch(url: url, version: version, userAgent: self.userAgent) { got, total in
++            guard total > 0 else { return }
++            let percent = min(70, Int(Double(got) / Double(total) * 70.0))
++            if percent > lastPercent {
++                lastPercent = percent
++                self.notifyDownload(id: id, percent: percent, ignoreMultipleOfTen: true)
++            }
++        }
++        guard let file = result.fileURL else {
++            return DownloadRequestResult(fileURL: nil, response: nil, error: result.error, timedOut: false)
++        }
++        let handOver = FileManager.default.temporaryDirectory.appendingPathComponent("smd-ota-\(UUID().uuidString)")
++        do {
++            try FileManager.default.moveItem(at: file, to: handOver)
++        } catch {
++            return DownloadRequestResult(fileURL: nil, response: nil, error: error, timedOut: false)
++        }
++        SmdOtaDownloader.discard(version)
++        let ok = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil)
++        return DownloadRequestResult(fileURL: handOver, response: ok, error: nil, timedOut: false)
++    }
++
+     private func existingDownloadFileURL(_ fileURL: URL?, fallback: URL) -> URL? {
+         let fileManager = FileManager.default
+         if let fileURL, fileManager.fileExists(atPath: fileURL.path) {
+@@ -1982,7 +2008,11 @@ import UIKit
+             request.setValue("bytes=\(totalReceivedBytes)-", forHTTPHeaderField: "Range")
+         }
+ 
+-        let downloadResult = performDownloadRequest(request, label: "download \(version)")
++        // StewardMD patch: a fresh bundle download goes through one background URLSession (SmdOtaDownloader), so it
++        // keeps going while the app is in the background and resumes from the parts it already has.
++        let downloadResult = totalReceivedBytes == 0
++            ? smdBackgroundDownload(url: url, version: version, id: id)
++            : performDownloadRequest(request, label: "download \(version)")
+ 
+         if downloadResult.timedOut {
+             persistPartialDownload(downloadResult, id: id, tempPath: tempPath, existingBytes: totalReceivedBytes)
+diff --git a/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift
+new file mode 100644
+index 0000000..79afcb7
+--- /dev/null
++++ b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift
+@@ -0,0 +1,410 @@
++import Foundation
++
++/*
++ * StewardMD patch (owner, 2026-12-19: "Once I switch app or go back to app home page it stops downloading.
++ * Fucking fix this and hardcode for both ios and android", then "Background download that never stops").
++ *
++ * The plugin downloaded the bundle zip with one Alamofire request on an ephemeral URLSession. iOS suspends the app
++ * a few seconds after it goes to the background, the request dies with it, and every download() call used a new
++ * random bundle id, so the next try started again from byte 0 (336 MB on the owner's phone).
++ *
++ * This downloader moves the bundle zip into ONE background URLSession, which iOS keeps running while the app is in
++ * the background or has been closed by the system, and hands the result back on the next launch. Lessons carried
++ * over from ModelDownloader (local-plugins/capacitor-llama), measured on the owner's phone:
++ *   - iOS throttles a background transfer PER TASK (one task 1.1 MB/s, four ranged tasks 4.8 MB/s), so the file is
++ *     split into CHUNK-sized ranges, each its own background task, at most MAX_CONNECTIONS at a time;
++ *   - every task is a background task from the start (a foreground-to-background hand-off broke downloads);
++ *   - a finished part is written straight into the final file at its offset and recorded in a "<key>.parts"
++ *     sidecar, so a later try (or a relaunch) asks only for the parts still missing;
++ *   - a server that ignores Range answers 200 with the whole file, which is then used as the whole download.
++ * A user who force-quits the app cancels background transfers (iOS rule); the parts already written are kept.
++ *
++ * Files: Library/Application Support/smd-ota/<key>.bin (the zip, preallocated), <key>.parts ("0"/"1" per part),
++ * <key>.meta ("url\ntotal\nparts"). key is the bundle version. Excluded from iCloud backup.
++ */
++@objc(SmdOtaDownloader)
++public final class SmdOtaDownloader: NSObject, URLSessionDownloadDelegate {
++
++    @objc public static let shared = SmdOtaDownloader()
++    public static let identifier = "in.stewardmd.ota.download"
++    static let chunkBytes: Int64 = 32 * 1024 * 1024
++    static let maxConnections = 4
++
++    public struct Result {
++        public let fileURL: URL?
++        public let error: Error?
++    }
++
++    private let lock = NSLock()
++    private var waiters: [String: DispatchSemaphore] = [:]
++    private var failures: [String: Error] = [:]
++    private var received: [String: [Int: Int64]] = [:]
++    private var progressHandlers: [String: (Int64, Int64) -> Void] = [:]
++    private var metas: [String: Meta] = [:]
++    private var lastReport: [String: TimeInterval] = [:]
++
++    private func meta(_ key: String) -> Meta? {
++        lock.lock()
++        if let m = metas[key] { lock.unlock(); return m }
++        lock.unlock()
++        let m = Self.readMeta(key)
++        if let m { lock.lock(); metas[key] = m; lock.unlock() }
++        return m
++    }
++
++    private lazy var session: URLSession = {
++        let cfg = URLSessionConfiguration.background(withIdentifier: Self.identifier)
++        cfg.sessionSendsLaunchEvents = true
++        cfg.isDiscretionary = false
++        cfg.allowsExpensiveNetworkAccess = true
++        cfg.allowsConstrainedNetworkAccess = true
++        cfg.httpMaximumConnectionsPerHost = Self.maxConnections
++        cfg.timeoutIntervalForRequest = 120
++        cfg.timeoutIntervalForResource = 6 * 3600
++        cfg.requestCachePolicy = .reloadIgnoringLocalCacheData
++        cfg.urlCache = nil
++        cfg.httpCookieStorage = nil
++        return URLSession(configuration: cfg, delegate: self, delegateQueue: nil)
++    }()
++
++    /// Called by AppDelegate.handleEventsForBackgroundURLSession (by ObjC name, the app target does not import this
++    /// module): recreating the session is what lets iOS hand finished parts over during a background relaunch.
++    @objc public static func wakeForBackgroundEvents() {
++        _ = shared.session
++    }
++
++    public func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
++        DispatchQueue.main.async {
++            NotificationCenter.default.post(name: Notification.Name("SMDBackgroundURLSessionDone"), object: Self.identifier)
++        }
++    }
++
++    // MARK: - Paths and sidecars
++
++    static func dir() -> URL {
++        let fm = FileManager.default
++        let base = (try? fm.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
++            ?? URL(fileURLWithPath: NSTemporaryDirectory())
++        var d = base.appendingPathComponent("smd-ota", isDirectory: true)
++        if !fm.fileExists(atPath: d.path) {
++            try? fm.createDirectory(at: d, withIntermediateDirectories: true)
++        }
++        var rv = URLResourceValues()
++        rv.isExcludedFromBackup = true
++        try? d.setResourceValues(rv)
++        return d
++    }
++
++    static func safeKey(_ version: String) -> String {
++        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
++        let s = String(version.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" })
++        return s.isEmpty ? "bundle" : String(s.prefix(80))
++    }
++
++    static func bin(_ key: String) -> URL { dir().appendingPathComponent(key + ".bin") }
++    static func partsFile(_ key: String) -> URL { dir().appendingPathComponent(key + ".parts") }
++    static func metaFile(_ key: String) -> URL { dir().appendingPathComponent(key + ".meta") }
++
++    struct Meta {
++        let url: String
++        let total: Int64
++        let parts: Int
++    }
++
++    static func readMeta(_ key: String) -> Meta? {
++        guard let s = try? String(contentsOf: metaFile(key), encoding: .utf8) else { return nil }
++        let l = s.components(separatedBy: "\n")
++        guard l.count >= 3, let total = Int64(l[1]), let parts = Int(l[2]), parts > 0 else { return nil }
++        return Meta(url: l[0], total: total, parts: parts)
++    }
++
++    static func writeMeta(_ key: String, _ m: Meta) {
++        try? "\(m.url)\n\(m.total)\n\(m.parts)".write(to: metaFile(key), atomically: true, encoding: .utf8)
++    }
++
++    static func readParts(_ key: String, count: Int) -> [Bool] {
++        guard let s = try? String(contentsOf: partsFile(key), encoding: .utf8), s.count == count else {
++            return Array(repeating: false, count: count)
++        }
++        return s.map { $0 == "1" }
++    }
++
++    static func writeParts(_ key: String, _ done: [Bool]) {
++        try? done.map { $0 ? "1" : "0" }.joined().write(to: partsFile(key), atomically: true, encoding: .utf8)
++    }
++
++    /// Byte range of part i (inclusive), the same on every launch for one total and part count.
++    static func range(_ i: Int, total: Int64, parts: Int) -> (Int64, Int64) {
++        let start = Int64(i) * chunkBytes
++        let end = i == parts - 1 ? total - 1 : min(total - 1, start + chunkBytes - 1)
++        return (start, end)
++    }
++
++    /// Remove every file of this key (after the plugin has taken the finished zip, or when the URL changed).
++    public static func discard(_ version: String) {
++        let key = safeKey(version)
++        shared.lock.lock(); shared.metas[key] = nil; shared.lock.unlock()
++        for u in [bin(key), partsFile(key), metaFile(key)] { try? FileManager.default.removeItem(at: u) }
++    }
++
++    // MARK: - Download
++
++    /// Download url into a file, blocking the calling (background) thread until it is complete or has failed.
++    /// The returned file belongs to the caller, who moves it away. A later call for the same version resumes.
++    public func fetch(url: URL, version: String, userAgent: String, progress: @escaping (Int64, Int64) -> Void) -> Result {
++        let key = Self.safeKey(version)
++        let fm = FileManager.default
++
++        // How big is it, and does the server take Range? One tiny request on an ordinary session.
++        let probe = probeSize(url: url, userAgent: userAgent)
++
++        var meta = Self.readMeta(key)
++        if let m = meta, m.url != url.absoluteString || (probe.total > 0 && m.total != probe.total) {
++            Self.discard(version)
++            meta = nil
++        }
++        if meta == nil {
++            let total = probe.total
++            let parts = total > 0 && probe.ranges ? max(1, Int((total + Self.chunkBytes - 1) / Self.chunkBytes)) : 1
++            meta = Meta(url: url.absoluteString, total: probe.ranges ? total : 0, parts: parts)
++            Self.writeMeta(key, meta!)
++            Self.writeParts(key, Array(repeating: false, count: parts))
++            try? fm.removeItem(at: Self.bin(key))
++        }
++        guard let m = meta else { return Result(fileURL: nil, error: err("no download plan")) }
++        lock.lock(); metas[key] = m; lock.unlock()
++
++        if m.total > 0 {
++            if !fm.fileExists(atPath: Self.bin(key).path) {
++                fm.createFile(atPath: Self.bin(key).path, contents: nil)
++                Self.writeParts(key, Array(repeating: false, count: m.parts))
++            }
++            if let h = try? FileHandle(forWritingTo: Self.bin(key)) {
++                if ((try? h.seekToEnd()) ?? 0) < UInt64(m.total) { try? h.truncate(atOffset: UInt64(m.total)) }
++                try? h.close()
++            }
++        }
++
++        var done = Self.readParts(key, count: m.parts)
++        if done.allSatisfy({ $0 }) && fm.fileExists(atPath: Self.bin(key).path) {
++            return Result(fileURL: Self.bin(key), error: nil)   // finished while the app was away or closed
++        }
++
++        let sem = DispatchSemaphore(value: 0)
++        lock.lock()
++        waiters[key] = sem
++        failures[key] = nil
++        received[key] = [:]
++        progressHandlers[key] = progress
++        lock.unlock()
++
++        // Parts already running in the background session (a previous try, or before a relaunch) are left alone.
++        let running = runningTasks(key: key)
++        done = Self.readParts(key, count: m.parts)
++        for i in 0..<m.parts where !done[i] && !running.contains(m.total > 0 ? "\(key)#\(i)" : "\(key)#w") {
++            var req = URLRequest(url: url)
++            req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
++            req.cachePolicy = .reloadIgnoringLocalCacheData
++            if m.total > 0 {
++                let r = Self.range(i, total: m.total, parts: m.parts)
++                req.setValue("bytes=\(r.0)-\(r.1)", forHTTPHeaderField: "Range")
++            }
++            let t = session.downloadTask(with: req)
++            t.taskDescription = m.total > 0 ? "\(key)#\(i)" : "\(key)#w"
++            t.resume()
++        }
++        reportProgress(key: key, meta: m)
++
++        // Waits as long as it takes: while the app is suspended this thread is suspended too, and the transfer goes on.
++        while sem.wait(timeout: .now() + 30) == .timedOut {
++            if Self.readParts(key, count: m.parts).allSatisfy({ $0 }) { break }
++            if runningTasks(key: key).isEmpty {
++                lock.lock(); let f = failures[key]; lock.unlock()
++                if f != nil || !Self.readParts(key, count: m.parts).allSatisfy({ $0 }) { break }
++            }
++        }
++
++        lock.lock()
++        waiters[key] = nil
++        progressHandlers[key] = nil
++        let failure = failures[key]
++        lock.unlock()
++
++        if Self.readParts(key, count: m.parts).allSatisfy({ $0 }) {
++            return Result(fileURL: Self.bin(key), error: nil)
++        }
++        cancelTasks(key: key)
++        return Result(fileURL: nil, error: failure ?? err("download stopped before it finished"))
++    }
++
++    private func err(_ text: String) -> NSError {
++        NSError(domain: "SmdOtaDownloader", code: 1, userInfo: [NSLocalizedDescriptionKey: text])
++    }
++
++    private func probeSize(url: URL, userAgent: String) -> (total: Int64, ranges: Bool) {
++        var req = URLRequest(url: url)
++        req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
++        req.setValue("bytes=0-0", forHTTPHeaderField: "Range")
++        req.cachePolicy = .reloadIgnoringLocalCacheData
++        req.timeoutInterval = 30
++        let cfg = URLSessionConfiguration.ephemeral
++        cfg.urlCache = nil
++        let s = URLSession(configuration: cfg)
++        defer { s.finishTasksAndInvalidate() }
++        let sem = DispatchSemaphore(value: 0)
++        var out: (Int64, Bool) = (0, false)
++        let task = s.dataTask(with: req) { _, resp, _ in
++            if let h = resp as? HTTPURLResponse {
++                if h.statusCode == 206, let cr = h.value(forHTTPHeaderField: "Content-Range"),
++                   let slash = cr.lastIndex(of: "/"), let total = Int64(cr[cr.index(after: slash)...]), total > 0 {
++                    out = (total, true)
++                } else if h.statusCode == 200 {
++                    out = (max(0, h.expectedContentLength), false)
++                }
++            }
++            sem.signal()
++        }
++        task.resume()
++        if sem.wait(timeout: .now() + 35) == .timedOut { task.cancel() }
++        return out
++    }
++
++    private func runningTasks(key: String) -> Set<String> {
++        let sem = DispatchSemaphore(value: 0)
++        var names = Set<String>()
++        session.getAllTasks { tasks in
++            for t in tasks where t.state == .running || t.state == .suspended {
++                if let d = t.taskDescription, d.hasPrefix(key + "#") { names.insert(d) }
++            }
++            sem.signal()
++        }
++        _ = sem.wait(timeout: .now() + 10)
++        return names
++    }
++
++    private func cancelTasks(key: String) {
++        session.getAllTasks { tasks in
++            for t in tasks where (t.taskDescription ?? "").hasPrefix(key + "#") { t.cancel() }
++        }
++    }
++
++    private func reportProgress(key: String, meta: Meta) {
++        lock.lock()
++        let handler = progressHandlers[key]
++        let got = received[key] ?? [:]
++        lock.unlock()
++        guard let handler else { return }
++        if meta.total <= 0 {
++            handler(got[0] ?? 0, 0)
++            return
++        }
++        let done = Self.readParts(key, count: meta.parts)
++        var sum: Int64 = 0
++        for i in 0..<meta.parts {
++            let r = Self.range(i, total: meta.total, parts: meta.parts)
++            sum += done[i] ? (r.1 - r.0 + 1) : (got[i] ?? 0)
++        }
++        handler(min(sum, meta.total), meta.total)
++    }
++
++    private static func parse(_ task: URLSessionTask) -> (key: String, part: Int?)? {
++        guard let d = task.taskDescription, let hash = d.lastIndex(of: "#") else { return nil }
++        let key = String(d[..<hash]), tail = String(d[d.index(after: hash)...])
++        return (key, tail == "w" ? nil : Int(tail))
++    }
++
++    // MARK: - URLSessionDownloadDelegate
++
++    public func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
++                           totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
++        guard let p = Self.parse(downloadTask), let m = meta(p.key) else { return }
++        let now = Date().timeIntervalSince1970
++        lock.lock()
++        var got = received[p.key] ?? [:]
++        got[p.part ?? 0] = totalBytesWritten
++        received[p.key] = got
++        let quiet = now - (lastReport[p.key] ?? 0) < 0.3
++        if !quiet { lastReport[p.key] = now }
++        lock.unlock()
++        if !quiet { reportProgress(key: p.key, meta: m) }
++    }
++
++    public func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
++        // The file at location is deleted when this method returns: everything happens here, synchronously.
++        guard let p = Self.parse(downloadTask), let m = meta(p.key) else { return }
++        let status = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 0
++        let fm = FileManager.default
++        guard status >= 200 && status < 300 else {
++            fail(p.key, err("the update server answered \(status)"))
++            return
++        }
++        if p.part == nil || status == 200 {
++            // The whole file in one body: either a whole-file task, or a server that ignored Range.
++            try? fm.removeItem(at: Self.bin(p.key))
++            do {
++                try fm.moveItem(at: location, to: Self.bin(p.key))
++            } catch {
++                fail(p.key, error)
++                return
++            }
++            Self.writeParts(p.key, Array(repeating: true, count: m.parts))
++            cancelTasks(key: p.key)
++            finishIfDone(p.key, m)
++            return
++        }
++        guard let i = p.part, i >= 0, i < m.parts, m.total > 0 else { return }
++        let r = Self.range(i, total: m.total, parts: m.parts)
++        do {
++            let out = try FileHandle(forWritingTo: Self.bin(p.key))
++            defer { try? out.close() }
++            let input = try FileHandle(forReadingFrom: location)
++            defer { try? input.close() }
++            try out.seek(toOffset: UInt64(r.0))
++            var written: Int64 = 0
++            while true {
++                let chunk = try autoreleasepool { try input.read(upToCount: 1 << 20) ?? Data() }
++                if chunk.isEmpty { break }
++                out.write(chunk)
++                written += Int64(chunk.count)
++            }
++            guard written == r.1 - r.0 + 1 else {
++                fail(p.key, err("part \(i) was \(written) bytes, expected \(r.1 - r.0 + 1)"))
++                return
++            }
++        } catch {
++            fail(p.key, error)
++            return
++        }
++        lock.lock()
++        var done = Self.readParts(p.key, count: m.parts)
++        done[i] = true
++        Self.writeParts(p.key, done)
++        lock.unlock()
++        reportProgress(key: p.key, meta: m)
++        finishIfDone(p.key, m)
++    }
++
++    public func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
++        guard let error, let p = Self.parse(task) else { return }
++        if (error as NSError).code == NSURLErrorCancelled {
++            lock.lock(); let f = failures[p.key]; lock.unlock()
++            if f == nil, let m = meta(p.key), Self.readParts(p.key, count: m.parts).allSatisfy({ $0 }) { return }
++        }
++        fail(p.key, error)
++    }
++
++    private func fail(_ key: String, _ error: Error) {
++        lock.lock()
++        if failures[key] == nil { failures[key] = error }
++        let sem = waiters[key]
++        lock.unlock()
++        cancelTasks(key: key)
++        sem?.signal()
++    }
++
++    private func finishIfDone(_ key: String, _ m: Meta) {
++        guard Self.readParts(key, count: m.parts).allSatisfy({ $0 }) else { return }
++        lock.lock(); let sem = waiters[key]; lock.unlock()
++        sem?.signal()
++    }
++}
