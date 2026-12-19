@@ -8914,6 +8914,16 @@
     return fixed;
   }
 
+  function guidelineDraftKey(text, url, absVal, mainVal, refsVal, styleVal) {
+    var normTxt = String(text || "").replace(/\s+/g, " ").trim();
+    return [normTxt, String(url || "").trim(), String(absVal || "").trim(), String(mainVal || "").trim(), String(refsVal || "").trim(), String(styleVal || "").trim()].join("|");
+  }
+
+  function hasAnyGuidelineLimit(ext) {
+    if (!ext || typeof ext !== "object") return false;
+    return Boolean(ext.maxAbstractWords || ext.maxMainWords || ext.maxReferences || ext.referenceStyle);
+  }
+
   function renderGuidelineUploadCardHtml(man, proj, isCompactWrapper) {
     var gUpMeta = (man && man.guidelineUploadMeta) || null;
     var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
@@ -8923,9 +8933,25 @@
     var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
       ? SMD.phase1.loadJournalProfile(curRouteG)
       : null;
-    var gPreview = (gUpMeta && gUpMeta.extractedLimits) || (st.guidelineDraft && st.guidelineDraft.extractedLimits) || null;
+    var gPreview = (st.guidelineDraft && st.guidelineDraft.extractedLimits) || (gUpMeta && gUpMeta.extractedLimits) || null;
     var gDraftText = (st.guidelineDraft && st.guidelineDraft.text != null) ? st.guidelineDraft.text : ((gUpMeta && gUpMeta.pastedText) || "");
     var gDraftUrl = (st.guidelineDraft && st.guidelineDraft.url != null) ? st.guidelineDraft.url : ((gUpMeta && gUpMeta.sourceUrl) || (curGProf && curGProf.sourceUrl) || "");
+    var gAbsVal = (gPreview && gPreview.maxAbstractWords) || "";
+    var gMainVal = (gPreview && gPreview.maxMainWords) || "";
+    var gRefsVal = (gPreview && gPreview.maxReferences) || "";
+    var gStyleVal = (gPreview && gPreview.referenceStyle) || "";
+    var curKey = guidelineDraftKey(gDraftText, gDraftUrl, gAbsVal, gMainVal, gRefsVal, gStyleVal);
+    var canConfirmG = Boolean(
+      String(gDraftText || "").trim().length >= 40 &&
+      hasAnyGuidelineLimit({ maxAbstractWords: gAbsVal, maxMainWords: gMainVal, maxReferences: gRefsVal, referenceStyle: gStyleVal }) &&
+      st.guidelinePreviewedKey &&
+      st.guidelinePreviewedKey === curKey
+    );
+    var confirmHint = canConfirmG
+      ? "Preview checked. Tap Confirm & Bind Guidelines to save and lock these limits."
+      : (st.guidelineEditedSincePreview
+        ? "Values changed. Tap Preview limits again before saving."
+        : "Preview first: paste the guidelines paragraph and tap Preview limits (with at least one real limit filled) to enable saving.");
     var out = [];
     if (isCompactWrapper) out.push('<div style="margin:10px 0 12px;">');
     out.push('    <details data-rmd="guideline-verify-details"' + (autoOpenGuideline || st.guidelineDraft ? ' open' : '') + ' style="padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-card,#fff);font-size:12.5px;">');
@@ -8945,19 +8971,20 @@
       out.push('          <span style="font-size:11.5px;color:var(--rmd-ink);font-weight:600;overflow-wrap:anywhere;">' + esc(st.guidelineDraft.fileName) + '</span>');
     }
     out.push('        </div>');
-    out.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If a publisher blocks reading (e.g. HTTP 403), save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
+    out.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If the journal website blocks automatic reading, save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
     out.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official abstract word count, main text limit, references, and table/figure limits...">' + esc(gDraftText) + '</textarea>');
     out.push('        <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
     out.push('          <div style="font-weight:600;font-size:12px;color:var(--rmd-ink);">Preview &amp; confirm limits before saving</div>');
     out.push('          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">');
-    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc((gPreview && gPreview.maxAbstractWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc((gPreview && gPreview.maxMainWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc((gPreview && gPreview.maxReferences) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
-    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gPreview && gPreview.referenceStyle === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gPreview && gPreview.referenceStyle === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gPreview && gPreview.referenceStyle === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gPreview && gPreview.referenceStyle === "apa" ? ' selected' : '') + '>APA</option></select></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc(gAbsVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc(gMainVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc(gRefsVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gStyleVal === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gStyleVal === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gStyleVal === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gStyleVal === "apa" ? ' selected' : '') + '>APA</option></select></label>');
     out.push('          </div>');
+    out.push('          <div id="rmd_qf_gl_hint" role="status" style="font-size:11.5px;line-height:1.35;color:' + (canConfirmG ? '#065F46' : 'var(--rmd-mut)') + ';">' + esc(confirmHint) + '</div>');
     out.push('          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">');
     out.push('            <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-preview-guideline" style="min-height:38px;">Preview limits</button>');
-    out.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste" style="min-height:38px;">Confirm &amp; Bind Guidelines</button>');
+    out.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste"' + (canConfirmG ? '' : ' disabled aria-disabled="true"') + ' style="min-height:38px;' + (canConfirmG ? '' : 'opacity:0.55;cursor:not-allowed;') + '">Confirm &amp; Bind Guidelines</button>');
     if (gUpMeta && gUpMeta.fileSha256) {
       out.push('            <span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA-256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>');
     }
@@ -11134,6 +11161,10 @@
             liveAutoFetchStatus: (data && data.status) || "UNVERIFIED",
             extractedLimits: ext
           };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = (txt.length >= 40 && hasAnyGuidelineLimit(ext))
+            ? guidelineDraftKey(txt, uVal, (ext && ext.maxAbstractWords) || "", (ext && ext.maxMainWords) || "", (ext && ext.maxReferences) || "", (ext && ext.referenceStyle) || "")
+            : "";
           st.exportNotice = (data && data.note) || (txt ? "Page captured. Review the numbers below and tap Confirm & Bind Guidelines." : "Could not read that page automatically. Paste or upload the rules below.");
           st.exportNoticeKind = (data && data.status === "CAPTURED_LIVE_200") ? "info" : "warn";
           render(container);
@@ -11164,13 +11195,18 @@
           }
           var ext = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(txt) : null;
           var urlEl = container.querySelector("#rmd_qf_guideline_url");
+          var fUrl = urlEl ? String(urlEl.value || "").trim() : "";
           st.guidelineDraft = {
-            url: urlEl ? String(urlEl.value || "").trim() : "",
+            url: fUrl,
             text: txt.slice(0, 8000),
             fileName: f.name,
             liveAutoFetchStatus: "USER_FILE_UPLOAD",
             extractedLimits: ext
           };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = (txt.length >= 40 && hasAnyGuidelineLimit(ext))
+            ? guidelineDraftKey(txt.slice(0, 8000), fUrl, (ext && ext.maxAbstractWords) || "", (ext && ext.maxMainWords) || "", (ext && ext.maxReferences) || "", (ext && ext.referenceStyle) || "")
+            : "";
           st.exportNotice = txt.length >= 40
             ? ("Loaded " + f.name + " (" + (ext && ext.foundFields ? ext.foundFields.length : 0) + " limit field(s) detected). Check the preview below and confirm.")
             : ("Loaded " + f.name + ", but text could not be read cleanly (it may be a scanned image PDF). Paste the limits paragraph below and confirm.");
@@ -11182,25 +11218,71 @@
       };
     }
 
+    var gWatchIds = ["#rmd_qf_guideline_paste", "#rmd_qf_guideline_url", "#rmd_qf_gl_abs", "#rmd_qf_gl_main", "#rmd_qf_gl_refs", "#rmd_qf_gl_style"];
+    function invalidateGuidelinePreview() {
+      var confirmBtn = container.querySelector('[data-rmd="readiness-verify-guideline-paste"]');
+      var hintEl = container.querySelector("#rmd_qf_gl_hint");
+      if (st.guidelinePreviewedKey) st.guidelineEditedSincePreview = true;
+      st.guidelinePreviewedKey = "";
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.setAttribute("aria-disabled", "true");
+        confirmBtn.style.opacity = "0.55";
+        confirmBtn.style.cursor = "not-allowed";
+      }
+      if (hintEl) {
+        hintEl.style.color = "var(--rmd-mut)";
+        hintEl.textContent = st.guidelineEditedSincePreview
+          ? "Values changed. Tap Preview limits again before saving."
+          : "Preview first: paste the guidelines paragraph and tap Preview limits (with at least one real limit filled) to enable saving.";
+      }
+    }
+    for (var gwi = 0; gwi < gWatchIds.length; gwi++) {
+      var gwEl = container.querySelector(gWatchIds[gwi]);
+      if (gwEl) {
+        gwEl.oninput = invalidateGuidelinePreview;
+        gwEl.onchange = invalidateGuidelinePreview;
+      }
+    }
+
     var btnPreviewG = container.querySelector('[data-rmd="readiness-preview-guideline"]');
     if (btnPreviewG) {
       btnPreviewG.onclick = function () {
         var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
         var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var absEl = container.querySelector("#rmd_qf_gl_abs");
+        var mainEl = container.querySelector("#rmd_qf_gl_main");
+        var refsEl = container.querySelector("#rmd_qf_gl_refs");
+        var styleEl = container.querySelector("#rmd_qf_gl_style");
         var rawTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
         var cleanTxt = /<[a-z][\s\S]*>/i.test(rawTxt) ? stripGuidelineHtml(rawTxt) : rawTxt;
-        var ext = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(cleanTxt) : null;
+        var chosenUrl = urlEl ? String(urlEl.value || "").trim() : "";
+        var autoExt = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(cleanTxt) : {};
+        var mergedExt = {
+          maxAbstractWords: (absEl && absEl.value) ? parseInt(absEl.value, 10) : (autoExt.maxAbstractWords || null),
+          maxMainWords: (mainEl && mainEl.value) ? parseInt(mainEl.value, 10) : (autoExt.maxMainWords || null),
+          maxReferences: (refsEl && refsEl.value) ? parseInt(refsEl.value, 10) : (autoExt.maxReferences || null),
+          referenceStyle: (styleEl && styleEl.value) ? styleEl.value : (autoExt.referenceStyle || ""),
+          foundFields: autoExt.foundFields || []
+        };
         st.guidelineDraft = {
-          url: urlEl ? String(urlEl.value || "").trim() : "",
+          url: chosenUrl,
           text: cleanTxt,
           fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || "",
           liveAutoFetchStatus: (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "USER_MANUAL_PASTE",
-          extractedLimits: ext
+          extractedLimits: mergedExt
         };
-        st.exportNotice = (ext && ext.foundFields && ext.foundFields.length)
-          ? ("Preview ready: found " + ext.foundFields.join(", ") + ". Edit any number if needed, then tap Confirm & Bind Guidelines.")
-          : "No numeric limits matched automatically. Type the limits you see in the boxes below, then tap Confirm & Bind Guidelines.";
-        st.exportNoticeKind = "info";
+        var okPreview = cleanTxt.length >= 40 && hasAnyGuidelineLimit(mergedExt);
+        st.guidelineEditedSincePreview = false;
+        st.guidelinePreviewedKey = okPreview
+          ? guidelineDraftKey(cleanTxt, chosenUrl, mergedExt.maxAbstractWords || "", mergedExt.maxMainWords || "", mergedExt.maxReferences || "", mergedExt.referenceStyle || "")
+          : "";
+        st.exportNotice = okPreview
+          ? ("Preview ready: review the filled limits and tap Confirm & Bind Guidelines to save.")
+          : (cleanTxt.length < 40
+            ? "Paste at least 40 characters of official guidelines first, then tap Preview limits."
+            : "No numeric limits matched automatically. Enter at least one real limit (abstract, main text, references, or style) and tap Preview limits again.");
+        st.exportNoticeKind = okPreview ? "info" : "warn";
         render(container);
       };
     }
@@ -11218,6 +11300,18 @@
         var rawPaste = pasteEl ? String(pasteEl.value || "").trim() : "";
         var pasteTxt = /<[a-z][\s\S]*>/i.test(rawPaste) ? stripGuidelineHtml(rawPaste) : rawPaste;
         var chosenUrl = urlEl ? String(urlEl.value || "").trim() : "";
+        var curKeyCheck = guidelineDraftKey(pasteTxt, chosenUrl, absEl && absEl.value, mainEl && mainEl.value, refsEl && refsEl.value, styleEl && styleEl.value);
+        if (pasteTxt.length < 40 || !hasAnyGuidelineLimit({
+          maxAbstractWords: absEl && absEl.value ? parseInt(absEl.value, 10) : null,
+          maxMainWords: mainEl && mainEl.value ? parseInt(mainEl.value, 10) : null,
+          maxReferences: refsEl && refsEl.value ? parseInt(refsEl.value, 10) : null,
+          referenceStyle: styleEl ? styleEl.value : ""
+        }) || !st.guidelinePreviewedKey || st.guidelinePreviewedKey !== curKeyCheck) {
+          st.exportNotice = "Preview first: paste official guidelines, check at least one real limit, and tap Preview limits before confirming.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
         var curProjG = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
         var stypeG = (curProjG && (curProjG.studyType || curProjG.study_type)) || "cohort";
         if (SMD.phase1 && typeof SMD.phase1.verifyManualGuidelinePaste === "function") {
@@ -11268,7 +11362,11 @@
             issues: gRes.issues || [],
             uploadProvenance: gRes.uploadProvenance || null
           };
-          if (gRes.ok) st.guidelineDraft = null;
+          if (gRes.ok) {
+            st.guidelineDraft = null;
+            st.guidelinePreviewedKey = "";
+            st.guidelineEditedSincePreview = false;
+          }
           saveLocalManuscript(activeProjectId() || st.projectId, manObj);
           st.exportNotice = gRes.ok
             ? ("Official guidelines verified & bound (SHA-256: " + String(gRes.userUploadedGuidelineSha256 || "").slice(0, 12) + "...).")

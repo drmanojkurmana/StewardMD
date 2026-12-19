@@ -2619,7 +2619,7 @@
     if (routeKey === "cohort" || /faculty/i.test(role)) {
       return [
         "1. Sign in with your institutional faculty email so your longitudinal/promotion session carries an authenticated clinician ID.",
-        "2. Answer the 5 plain-English study questions (selecting Cohort / observational study) and upload your messy patient Excel, target journal URL (or paste limits manually if HTTP 403), IEC letter, and consent PDF.",
+        "2. Answer the 5 plain-English study questions (selecting Cohort / observational study) and upload your messy patient Excel, target journal URL (or paste limits manually if the journal site blocks automatic reading), IEC letter, and consent PDF.",
         "3. Sign individual per-author declarations (every co-author taps separately) and verify every adjusted effect estimate traces to your dataset.",
         "4. Answer the final honest readiness and would-you-pay prompt."
       ];

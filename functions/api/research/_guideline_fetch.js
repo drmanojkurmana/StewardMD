@@ -149,7 +149,7 @@ export async function fetchGuidelineRoute(ctx, body) {
         sha256: "",
         plainTextExcerpt: "",
         extractedLimits: { maxAbstractWords: null, maxMainWords: null, maxReferences: null, maxTables: null, maxFigures: null, referenceStyle: "", foundFields: [] },
-        note: "This publisher blocked automated reading (HTTP " + httpStatus + "). Open the link in your browser, save the page as PDF or copy the word/table limits paragraph, and paste/upload it below."
+        note: "This journal website blocked automatic reading. Open the link in your browser, save the page as PDF or copy the word/table limits paragraph, and paste/upload it below."
       }, 200);
     }
     if (!res.ok) {

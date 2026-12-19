@@ -3472,19 +3472,47 @@
         continue;
       }
       if (ageIdx >= 0 && String(row[ageIdx] || "").trim() !== "") {
+        var rawAge = String(row[ageIdx]).trim();
+        if (/^#(?:REF!|DIV\/0!|VALUE!|NAME\?|N\/A|NUM!|NULL!)$/i.test(rawAge)) {
+          rejected.push({ row: r + 1, id: pid, reason: "Broken Excel formula (" + rawAge + ") in age: in Excel, copy and Paste Values only" });
+          continue;
+        }
+        if (/^(?:n\/?a|nil|none|null|missing|-|\.)$/i.test(rawAge)) {
+          rejected.push({ row: r + 1, id: pid, reason: "Missing value (" + rawAge + ") in age" });
+          continue;
+        }
+        var ageUnitMatch = /^(\d+(?:\.\d+)?)\s*(?:yrs?|years?|y)$/i.exec(rawAge);
+        if (ageUnitMatch) {
+          row[ageIdx] = ageUnitMatch[1];
+          normalizedUnits++;
+        }
         var ageNum = Number(String(row[ageIdx]).trim());
         if (!isFinite(ageNum) || ageNum < 0 || ageNum > 120) {
-          rejected.push({ row: r + 1, id: pid, reason: "Impossible age (" + String(row[ageIdx]).trim() + ")" });
+          rejected.push({ row: r + 1, id: pid, reason: "Impossible age (" + rawAge + ")" });
           continue;
         }
       }
       if (doseIdx >= 0 && String(row[doseIdx] || "").trim() !== "") {
         var rawDose = String(row[doseIdx]).trim();
-        var unitMatch = /^(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu)$/i.exec(rawDose);
+        if (/^#(?:REF!|DIV\/0!|VALUE!|NAME\?|N\/A|NUM!|NULL!)$/i.test(rawDose)) {
+          rejected.push({ row: r + 1, id: pid, reason: "Broken Excel formula (" + rawDose + ") in dose: in Excel, copy and Paste Values only" });
+          continue;
+        }
+        if (/^(?:n\/?a|nil|none|null|missing|-|\.)$/i.test(rawDose)) {
+          rejected.push({ row: r + 1, id: pid, reason: "Missing value (" + rawDose + ") in dose" });
+          continue;
+        }
+        var doseNoComma = rawDose.replace(/(\d),(?=\d{3}(?:\b|\D))/g, "$1");
+        var unitMatch = /^(\d+(?:\.\d+)?)\s*(?:mg|mcg|g|ml|iu)(?:\s*\/\s*(?:day|kg|hr|h)|\s+(?:od|bd|tds|qid|hs))?$/i.exec(doseNoComma);
         if (unitMatch) {
           row[doseIdx] = unitMatch[1];
           normalizedUnits++;
-        } else if (!isFinite(Number(rawDose))) {
+        } else if (isFinite(Number(doseNoComma))) {
+          if (doseNoComma !== rawDose) {
+            row[doseIdx] = doseNoComma;
+            normalizedUnits++;
+          }
+        } else {
           rejected.push({ row: r + 1, id: pid, reason: "Invalid numeric/unit value in dose (" + rawDose + ")" });
           continue;
         }
