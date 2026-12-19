@@ -846,6 +846,7 @@
     var K = typeof window !== "undefined" && window.SMD_MAIK_CARDS;
     if (!NEW_PATIENT.test(q) && THE_PATIENT.test(q)) return true;
     if (!K || !K.disease || K.disease(q) !== "") return false;
+    if (!NEW_PATIENT.test(q) && PROPOSE_Q.test(q) && drugNames(q).length) return true;
     if (!NEW_PATIENT.test(q) && ASKS_ON.test(String(q).trim()) && String(q).trim().split(/\s+/).length <= 10) return true;
     if (K.how && K.how(q)) return true;
     if (!NEW_PATIENT.test(q) && SAME_PATIENT.test(q)) return true;
@@ -942,14 +943,14 @@
    * child was still fitting (Mac replay of the iPhone set, 2026-12-19): the doctor needs the next step. */
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
-  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis)$/;
+  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis)$/;
   function newIll(q) { return NEW_ILL.test(q) || (PRESENTS.test(labProtocolId(q)) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
     return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || isChildQ(q) || PRESENTS.test(labProtocolId(q)) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
   }
   var BEDSIDE_ASK = "\n\nThis is one patient, being treated now. First line: the direct answer for this patient, in one sentence (what to do or give next, or yes or no with the reason). Then 2 to 5 short bullet points, each a different action, the most urgent first, each starting with its key term in **bold**. Use the protocol lines above, with their doses. Do not define the illness. Do not repeat a point.";
-  var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|next|nxt|now|drug|dose|iv|vent|abx|antibiotic)\b|\b(?:giv|give|drug|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
+  var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|first|next|nxt|now|drug|dose|iv|vent|abx|antibiotic)\b|\b(?:giv|give|drug|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
   function outlineFor(q, packId, opts) {
     q = String(q || "");
     var pk = (models() && models().PACKS[packId]) || {};
@@ -1870,6 +1871,15 @@
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
     ["giant-cell-arteritis", /^(?=[\s\S]*\b(?:headache|esr|vision|visual)\b)(?=[\s\S]*(?:\bscalp (?:is )?tender|\bjaw (?:pain|claudication|ache)[^.?]{0,15}(?:chew|eat|claud)|\bjaw claudication))/i, /\b(?:no|without) (?:scalp|jaw)/i],
+    ["acute-variceal-bleeding", /^(?=[\s\S]*\b(?:cirrho\w*|varic\w*|portal hypertension|d?cld)\b)(?=[\s\S]*\b(?:vomit\w* (?:of |up )?(?:fresh )?blood|blood vomit\w*|ha?ematemesis|mela?ena|gi bleed\w*|variceal bleed\w*))/i, /\b(?:no|without|never) (?:vomit\w* blood|ha?ematemesis|mela?ena|gi bleed\w*|bleed\w*)/i],
+    ["hepatic-encephalopathy", /^(?=[\s\S]*\b(?:cirrho\w*|liver (?:failure|disease)|d?cld)\b)(?=[\s\S]*\b(?:drows\w*|confus\w*|flapping|asterixis|disorient\w*|altered sensorium|sleepy)\b)/i, /\b(?:no|not|without) (?:drows\w*|confus\w*|flap\w*|asterixis|altered)/i],
+    // The forehead decides: a stroke spares it.
+    ["acute-appendicitis", /^(?=[\s\S]*(?:\bright (?:lower|iliac)|\brif\b|\brlq\b))(?=[\s\S]*\b(?:rebound|guarding|mcburney\w*|rovsing\w*|migrat\w*)\b)/i, /\b(?:no|not|without) (?:rebound|guarding)|\b(?:pregnan\w*|upt|lmp|missed period|amenorrh\w*|discharge|append[ie]c\w* (?:done|removed)|post[- ]?op\w*|pod)\b/i],
+    ["acute-otitis-media", /^(?=[\s\S]*\b(?:ear|eardrum|tympanic)\b)(?=[\s\S]*\bbulging\b)/i, /\b(?:no|not) bulging|\bfontanel\w*/i],
+    ["bells-palsy", /^(?=[\s\S]*\b(?:face|facial|mouth)\b)(?=[\s\S]*\b(?:cannot|can ?not|can'?t|unable|not able)\b[^.?]{0,40}\b(?:wrinkle|raise (?:the |his |her )?(?:eyebrow|forehead)|forehead))/i, /\b(?:arm|leg|hand|limb|speech|slur\w*|hemipar\w*|forehead (?:is )?(?:spared|normal))\b/i],
+    ["adrenal-crisis", /^(?=[\s\S]*\b(?:pred\w*|wysolone|steroids?|dexa\w*|hydrocortisone)\b)(?=[\s\S]*\b(?:stopped|ran out|missed|abruptly|left off)\b)(?=[\s\S]*(?:\bvomit\w*|\bcollaps\w*|\bshock\b|\bhypotens\w*|\bbp ?[4-8]\d ?\/))/i, /\bvomit\w* blood|\bmela?ena/i],
+    ["tachycardia-with-pulse", /^(?=[\s\S]*\b(?:hr|heart rate|pulse|rate)\s*(?:is |of )?(?:1[5-9]\d|2[0-4]\d)\b)(?=[\s\S]*\b(?:narrow|broad|wide)\b)/i, /\bsinus\b|\bpulseless\b|\bno pulse\b/i],
+    ["hiv-antiretroviral-therapy", /^(?=[\s\S]*\b(?:hiv|plhiv)\b)(?=[\s\S]*\bcd4\b)(?=[\s\S]*\bprophyla\w*)/i, /\b(?:needle|exposure|prep|pep)\b/i],
     ["acute-pancreatitis", /\b(?:lipase|amylase)\b[^\d.?]{0,12}(?:[5-9]\d\d|\d{4,5})\b/i],
     ["bronchiolitis-india", /^(?=[\s\S]*(?:\b(?:[1-9]|1\d|2[0-3]) ?(?:months?|mths?|mo)\b|\binfant\b))(?=[\s\S]*\b(?:wheez\w*|fast breathing|chest indrawing))(?=[\s\S]*\b(?:runny nose|coryza|cold|cough)\b)/i, /\b(?:no|without) wheez|\b(?:yrs?|years?)\b|\bpneumonia\b/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
@@ -1897,6 +1907,30 @@
   var BP_ILL = /\b(?:headache|vision|visual|chest|breath\w*|dyspn\w*|weakness|drows\w*|confus\w*|vomit\w*|seiz\w*|fits?|bleed\w*|pain|fever|creat\w*|icu|casualty|er)\b/i;
   // "6 yr child acute asthma, neb salbutamol dose" found the adult page, which a child may not have, and then nothing (Mac replay 2026-12-19).
   var CHILD_PAGE = { "acute-asthma-adult": "acute-asthma-child", "community-acquired-pneumonia": "childhood-pneumonia", "diabetic-ketoacidosis": "paediatric-dka", "sepsis-septic-shock": "paediatric-septic-shock", "urinary-tract-infection": "urinary-tract-infection-children-india" };
+  /* "30f low mood, no sleep 2 months" names no illness, so no name or clue finds its page. The search model compares the question with every protocol
+   * (kb/ai/maik-proto-vec.json); only a clear winner counts: 0.05 ahead of the next illness
+   * and 0.75 alike. An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
+  function other(q) { var K = window.SMD_MAIK_CARDS; try { var d = K && K.disease && K.disease(q); return !!d && !(K.protocolOf && K.protocolOf(q)); } catch (e) { return false; } }
+  var _near = {}, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  function near(q) {
+    var BV = window.SMD_MAIK_BOOK_VEC; q = String(q || "");
+    if (!q || q in _near || !BV || !BV.queryVec || typeof fetch !== "function") return Promise.resolve();
+    return Promise.all([BV.queryVec(q.replace(RULED_OUT, " ").slice(0, 1500)), _nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
+      return (_nearV = { ids: j.ids, d: j.dims, v: v });
+    })]).then(function (x) {
+      var qv = x[0], N = x[1], best = {}, qn = 0, i, k, top; if (!qv || !N || qv.length !== N.d) return;
+      for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
+      N.ids.forEach(function (id, n) {
+        var dot = 0, dn = 0, w, f = id.replace(/-(?:india|international)$/, ""); for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
+        dot /= Math.sqrt(dn * qn) || 1; if (!best[f] || dot > best[f].s) best[f] = { id: id, s: dot };
+      });
+      top = Object.keys(best).map(function (f) { return best[f]; }).sort(function (a, b) { return b.s - a.s; });
+      _near[q] = top[0].s >= 0.745 && top[0].s - top[1].s >= 0.05 && !other(q) && !(/overdose|poison/.test(top[0].id) && !TAKEN.test(q))
+        && !(top[0].id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
+        && !(/bleeding$/.test(top[0].id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " "))) ? top[0].id : "";   // "INR 7, no bleed" found the page that gives PCC
+    }).catch(function () {});
+  }
   function chatProtocol(pkg, protos) {
     protos = protos || _protoList; if (!protos || !protos.length) return null;
     var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
@@ -1914,7 +1948,12 @@
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
     for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
     for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(RULED_OUT, " ") }, protos);
+    // "Drank toilet acid, mouth burns" got the skin burns page.
+    if (p && p.id === "burns-initial-management" && chain.some(function (t) { return /\b(?:drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*)\b/i.test(t); })) p = null;
+    // Joint pains moving from one to another after a sore throat is rheumatic fever, which has no protocol here.
+    if (p && p.id === "acute-pharyngitis" && chain.some(function (t) { return /\b(?:joints?|knees?|arthritis|chorea|murmur)\b/i.test(t.replace(RULED_OUT, " ")); })) p = null;
     if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) p = byId("hypertension-management-india");
+    for (i = 0; i < chain.length && !p; i++) if (_near[chain[i]]) p = fits(byId(_near[chain[i]]));
     return p;
   }
   /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
@@ -1923,7 +1962,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\bnarrow\b/i, "vagal manoeuvres valsalva adenosine"], [/\b(?:broad|wide)\b/i, "cardioversion monomorphic"], [/\bcd4\b/i, "trimoxazole"], [/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\b(?:lipase|amylase|pancreatitis)\b/i, "ringer"], [/\bsilent chest\b/i, "magnesium sulfate anaesthesia"], [/\bors\b/i, "osmolarity"], [/\b(?:newborn|neonat\w*|days?[- ]old)\b[\s\S]*\bantibiotics?\b|\bantibiotics?\b[\s\S]*\b(?:newborn|neonat\w*)\b/i, "ampicillin gentamicin"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -2161,7 +2200,9 @@
   // What the doctor has said about this patient so far, newest first, back to where the case began.
   function caseText(pkg) {
     var h = ((pkg && pkg.history) || []).filter(function (t) { return t && t.q; }), q = String(pkg && pkg.question || ""), out = [], i;
-    for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) out.push(h[i - 1].q);
+    // "60m on warfarin", then "has joint pain, can i write ibuprofen": counted as a new subject, so nothing warned (common questions, 2026-12-19).
+    // A drug asked about with no new patient is for the patient being discussed.
+    for (i = h.length; i > 0 && (continues(i === h.length ? q : h[i].q, h.slice(0, i)) || (i === h.length && !NEW_PATIENT.test(q) && drugNames(q).length > 0)); i--) out.push(h[i - 1].q);
     return out.join(" . ");
   }
   function kidneyBad(t) {
@@ -2563,7 +2604,42 @@
   }
   /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
    * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
+  var NSAID = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b/i, ON_SKIN = /\b(?:gel|topical|ointment|cream|patch|spray|eye ?drops?)\b/i;
   var FACTS = [
+    // `sick` is tested on this patient's own messages with what is ruled out removed. The interaction rules hold no NSAID pair for a DOAC, and the kidney
+    // text has none for ibuprofen; the protocols have both.
+    { sick: /\b(?:warfarin|acenocoumarol|acitrom|nicoumalone|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|enoxaparin|lmwh|heparin|anticoagula\w*|doacs?|noacs?)\b/i, now: NSAID, not: ON_SKIN,
+      say: "**Avoid an NSAID here. With an anticoagulant it can cause serious bleeding. Paracetamol is the usual first choice for pain.**",
+      from: [["acute-gout", /^NSAID at full dose for a short course/i], ["atrial-fibrillation", /^do not use aspirin or other antiplatelets/i], ["osteoarthritis", /^before an oral NSAID/i]] },
+    { sick: /\b(?:ckd|aki|esrd|dialysis|chronic kidney|acute kidney|renal (?:failure|impairment|disease))\b|\b(?:egfr|gfr|crcl)\D{0,10}(?:[1-5]?\d)\b(?!\d)/i, now: NSAID, not: ON_SKIN,
+      say: "**Avoid an NSAID here. It can make the kidney disease worse. Paracetamol is the usual first choice for pain.**",
+      from: [["chronic-kidney-disease", /^drug safety: avoid NSAIDs/i], ["acute-kidney-injury", /^stop or hold nephrotoxins/i], ["osteoarthritis", /^before an oral NSAID/i]] },
+    { sick: /\b(?:rifamp\w*|rifapentine|hrze|akt-?[234]|att|anti-?\s?tb|anti-?tubercul\w*)\b/i, now: /\b(?:ocps?|cocs?|contracept\w*|birth control|the pill|warfarin|acitrom|apixaban|rivaroxaban|dabigatran|edoxaban)\b/i,
+      say: "**Rifampicin makes hormonal contraceptives, warfarin and DOACs work less well. Add a barrier method or use an intrauterine device, and review any anticoagulant.**",
+      from: [["pulmonary-tuberculosis-international", /^rifampicin lowers levels/i], ["tb-preventive-treatment-international", /^rifampicin and rifapentine reduce hormonal/i]] },
+    // "After stent 2 weeks, wants to stop clopidogrel due to bruising. ok?" was told yes, in the live app too (common questions, 2026-12-19).
+    { chat: /\b(?:stent\w*|pci|ptca|angioplasty)\b/i, now: /\b(?:stop\w*|hold|skip|omit|discontinu\w*)\b/i, and: /\b(?:clopi\w*|ticagrelor|prasugrel|aspirin|ecosprin|dapt|antiplatelets?|blood thinners?)\b/i, not: /\b(?:1[2-9]|[2-9]\d) ?months?\b|\byears? (?:ago|back|after|since|old stent)|\bafter (?:\d+|one|two|three) ?(?:yrs?|years?)\b|\b(?:gi bleed\w*|mela?ena|ha?ematemesis|intracranial|ich|massive|transfus\w*|lower limb|leg|peripheral|carotid|ureter\w*|biliary)\b/i,
+      say: "**No. Do not stop clopidogrel or aspirin this soon after a coronary stent: the stent can clot. Speak to the cardiologist first.**",
+      from: [["stemi", /^DAPT for 12 months by default/i], ["perioperative-anticoagulation-management", /^recent coronary stent on dual/i]] },
+    // "She is 6 weeks pregnant now, change anything?" on carbimazole got a list of facts about carbimazole, and no change.
+    { chat: /\b(?:carbimazole|neomercazole|methimazole|thiamazole)\b/i, now: /\b(?:pregnan\w*|conceiv\w*|upt (?:is )?pos\w*)\b/i, not: /\b(?:second|third|2nd|3rd) trimester\b|\b(?:1[4-9]|[23]\d) ?(?:wks?|weeks?)\b|\bbreast/i,
+      say: "**Yes. Change carbimazole to propylthiouracil (PTU) as soon as pregnancy is confirmed or planned. She needs a same-day endocrine and obstetric review.**",
+      from: [["hyperthyroidism-graves", /^aim for stable euthyroidism before/i], ["hyperthyroidism-graves", /^propylthiouracil \(PTU\) is second line/i], ["hyperthyroidism-graves", /^women on low doses/i], ["hyperthyroidism-graves", /^same-day review/i]] },
+    // "8 week pregnant hb 9.8, iron dose" got IV iron sucrose, which is not given in the first trimester. Below 7 g/dL is another matter.
+    { now: /\b(?:pregnan\w*|gestation|trimester|anc)\b/i, and: /\biron\b/i, all: /\b(?:[4-9]|1[0-3]) ?(?:wks?|weeks?)\b|\b(?:first|1st) trimester\b/i, not: /\b(?:1[4-9]|[23]\d) ?(?:wks?|weeks?)\b|\b(?:second|third|2nd|3rd) trimester\b|\b(?:hb|ha?emoglobin)\b[^\d.?]{0,8}[1-6](?:\.\d)?\b|\bthalass?\w*|\bsickle\b/i,
+      say: "**Oral iron. IV iron is not given in the first trimester.**",
+      from: [["anaemia-in-pregnancy", /^two IFA tablets daily/i], ["anaemia-in-pregnancy", /^do not give in the first trimester/i], ["anaemia-in-pregnancy", /^rise below 1 g\/dL after 1 month/i]] },
+    // "HIV, CD4 80, which prophylaxis" got the rule for children.
+    { now: /\b(?:hiv|plhiv)\b/i, and: /\bcd4\b[^\d.?]{0,14}(?:\d{1,2}|[12]\d\d|3[0-4]\d)\b/i, all: /\bprophyla\w*/i, not: /\b(?:needle\w*|exposure|prep|pep|allerg\w*|g6pd)\b/i,
+      say: "**Co-trimoxazole once a day, along with ART. Screen for TB and cryptococcal antigen as well.**",
+      from: [["hiv-antiretroviral-therapy", /^co-trimoxazole 960 mg/i], ["hiv-antiretroviral-therapy", /^give the WHO package/i], ["hiv-antiretroviral-therapy", /^stop co-trimoxazole/i]] },
+    // "Tension pneumothorax suspected, bp falling. Wait for xray?" got a description of the illness and "chest X-ray" under diagnosis.
+    { now: /\btension pneumo\w*/i, and: /\b(?:wait\w*|x-?ray|cxr|ct|imaging|first|next|what to do|treat\w*|manage\w*)\b/i,
+      say: "**Do not wait for an X-ray. Decompress the chest now.**", from: [["trauma-primary-survey", /^tension pneumothorax \(distress/i]] },
+    // "Needs tooth extraction tomorrow. Stop it for a week?" on apixaban was answered about bisphosphonates.
+    { chat: /\b(?:apixaban|rivaroxaban|edoxaban|eliquis|xarelto)\b/i, now: /\b(?:tooth|teeth|dental|dentist)\b/i, and: /\b(?:stop\w*|hold|skip|omit|continue|interrupt\w*)\b/i,
+      say: "**Do not stop it for a week. Simple dental work often needs little or no interruption: agree the timing with the dentist.**",
+      from: [["perioperative-anticoagulation-management", /^very low-risk procedures/i], ["perioperative-anticoagulation-management", /^apixaban, rivaroxaban, edoxaban: omit/i], ["perioperative-anticoagulation-management", /^no heparin bridging while/i]] },
     // CK 9000 on atorvastatin was answered "continue atorvastatin" with its dose, in the live app too (Mac replay 2026-12-19). 2000 is 10 times a normal of 200.
     { chat: /\b\w+statin\b/i, now: /\b(?:ck|cpk|creatine kinase)\b[^\d.?]{0,15}(?:[2-9]\d{3}|\d{5,6}|[2-9],\d{3}|\d{2,3},\d{3})\b/i, not: /\bck-?mb\b|\bst\b[^.?]{0,12}\belev|\btrop\w*/i,
       say: "**Stop the statin now. A CK this high means possible rhabdomyolysis: check potassium, ECG, creatinine and urine output.**",
@@ -2611,8 +2687,9 @@
     var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q;
     // "POD-3 ... No fever, no vomiting. Make a SOAP note" was called an abscess: what is ruled out does not count, and a writing task is not a clinical question.
     var has = q.replace(/\b(?:no|not|nil|without|denies|never|afebrile)\b[^.,;?]*/gi, " ");
-    var child = isChildQ(all), f = FACTS.filter(function (x) { return (child ? x.kid : x.kid !== "only") && x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)) && (!x.all || x.all.test(q)); })[0];
-    if (!f || /\b(?:soap|note|draft|write|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
+    var child = isChildQ(all), sick = (caseText(pkg) + " . " + q).replace(/\b(?:no|not|nil|without|denies|never)\b[^.,;?]*/gi, " ");
+    var f = FACTS.filter(function (x) { return (!x.sick || x.sick.test(sick)) && (child ? x.kid : x.kid !== "only") && x.now.test(has) && (!x.and || x.and.test(has)) && (!x.not || !x.not.test(has)) && (!x.chat || x.chat.test(all)) && (!x.all || x.all.test(q)); })[0];
+    if (!f || /\b(?:soap|note|draft|write (?:an?|the|me|up|down|in|short|brief|discharge|referral)|convert|summar\w*|translate|explain|mcqs?)\b/i.test(q)) return Promise.resolve("");
     return Promise.all(f.from.map(function (y) {
       return fetch("/kb/clinical-protocols/" + y[0] + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); }); return hit;
@@ -2644,6 +2721,8 @@
         if (!d) return "";
         var first = decisive(d, q), top = first.length ? first : bedside(pkg, { passages: [{ protocol: p.id }] }) ? (newIll(q) && !h.length || /\bsilent chest\b/i.test(q) ? nowLines(d, pkg) : ruleFor(d, q)) : [];
         if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
+        // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).
+        if (!first.length && !h.length && newIll(q) && RX_WORD.test(q) && !top.some(function (t) { return DOSE_IN_TEXT.test(t); })) top = top.slice(0, 3).concat((d.drugs || []).slice(0, 3).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         if (!top.length) return "";
         // What else the protocol says about the words in THIS question, never about the ones before it.
         if (first.length && !onDrugHarm(q)) nowLines(d, pkg).forEach(function (t) { if (top.indexOf(t) < 0 && top.length < 4 && !(LYSE_Q.test(q) && /^absolute contra/i.test(t))) top.push(t); });
@@ -2651,6 +2730,7 @@
       });
     }); }).catch(function () { return ""; });
   }
+  var RX_WORD = /\b(?:treat\w*|rx|drugs?|medicines?|tablets?|inject\w*|antibiotics?|abx|dos(?:e|es|age))\b/i;
   var PLACE_Q = /\b(?:where (?:to|do i|should i|shd i) (?:admit|treat)|(?:needs?|does (?:he|she|it) need|shift to|admit (?:to|in)) (?:the )?(?:icu|hdu|ward)|icu or|ward or|send (?:him|her|them|pt|patient)?\s?home|discharge (?:him|her|the patient|pt)|(?:can|should|shd) (?:i|we|he|she) (?:be )?(?:admit|discharge|refer))/i;
   /* The protocol's own one-paragraph plan leads the first answer. Single lines alone were side details: "new TB, regimen?" got the isoniazid-resistant
    * regimen, iron deficiency "recurrent IDA: long-term iron" (common questions, 2026-12-19). */
@@ -2678,9 +2758,10 @@
   var RX_Q = /\b(?:empiric\w*|treatment|treat|antibiotics?|abx|which drug|what drug|rx)\b/i;
   var LATER_Q = /\b(?:lifelong|life long|long[- ]term|for how long|rest of (?:his|her) life|counsel\w*|parents? (?:are |r )?(?:panick\w*|asking|worried)|attenders? (?:are |is )?asking)\b/i;
   var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe|criteria|differential|dd|ddx|diagnosis)\b/i;
+  var NUMBER_Q = /\b(?:dos(?:e|es|age)|(?:fluid|infusion|drip) rate|rate of (?:fluid|infusion)|how much)\b/i;
   function planQ(pkg) {
     var q = String(pkg && pkg.question || "");
-    return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
+    return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || NUMBER_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
   }
   function planLines(d, pkg) {
     var named = foldSp(pkg && pkg.question).match(/\b(?:falciparum|vivax|complicated|severe|prophyla\w+)\b/g) || [], q = String(pkg && pkg.question || ""), fal = /falciparum/i.test(q) && !/vivax|mixed/i.test(q);
@@ -2733,12 +2814,20 @@
   }
   /* Headings, the database's dose list and the notes, with no sentence of an answer left between them. */
   function bare(t) {
-    var i = String(t).indexOf("## Answer"), x = i >= 0 ? t.slice(i + 9) : t.indexOf(DB_HEAD) >= 0 ? t.slice(t.indexOf(DB_HEAD) + DB_HEAD.length).replace(/^- \*\*.*$/gm, "") : t;
+    var i = String(t).indexOf("## Answer"), k = String(t).indexOf("The doses MaiK wrote below"), x = i >= 0 ? t.slice(i + 9) : k >= 0 ? t.slice(k) : t;   // only the dose block goes: dropping every "- **" line threw away whole answers (2026-12-19)
     x = x.split("\n").filter(function (ln) { return ln.trim() && !/^\s*(?:#+ |\**#+|\*\*[^*]+\*\*:?\s*$|Reference\b|From MaiK's own|The doses MaiK wrote|MaiK wrote these|Verify against)/.test(ln) && !/so it is not shown|educational purposes only/.test(ln); }).join(" ");
     return x.replace(/[^a-z]+/gi, " ").trim().split(" ").length < 5;
   }
+  /** Looks up this question, and the ones it continues, by meaning when no protocol was found. */
+  function findNear(pkg, opts) {
+    if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride))) return Promise.resolve();
+    return loadProtocols().then(function (L0) {
+      if (chatProtocol(pkg, L0)) return;
+      return Promise.all([pkg && (pkg.asked || pkg.question)].concat(((pkg && pkg.history) || []).slice(-3).map(function (t) { return t && t.q; })).map(near));
+    }).catch(function () {});
+  }
   function answerPlain(pkg, opts, onDelta) {
-    return decisiveTop(pkg, opts).then(function (top) {
+    return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
       if (!top) return answerBody(pkg, opts, onDelta);
       if (onDelta) try { onDelta(top); } catch (e) {}
       return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
@@ -2774,7 +2863,8 @@
       var act = r && (none || (r.text && r.text.indexOf("**" + TOP_HEAD) !== 0)) && !(opts && (opts.mode || opts.systemOverride));
       if (LATER_Q.test(String(pkg && pkg.question || ""))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
-      var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text));
+      // "Which statin dose" got "Initiate a statin", "fluid rate" got the warning signs (common questions, 2026-12-19): a number was asked for and none came.
+      var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text) || (NUMBER_Q.test(String(pkg && pkg.question || "")) && !DOSE_IN_TEXT.test(r.text)));
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
@@ -5112,7 +5202,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

@@ -360,3 +360,79 @@ test("a child's cold is answered from children's pages, and a sick child's is no
   for (const q of ["3 yr runny nose, fast breathing, antibiotic?", "2 month old runny nose, not feeding, antibiotic?", "4 yr child runny nose, wheeze, antibiotic?"]) assert.equal(await f(q), "", q);
   assert.match(await f("22f runny nose, sneezing 2 days. antibiotic?"), /sinusitis/);
 });
+
+test("a full answer written as bold bullets under the dose block is an answer, not an empty one (facial palsy, 2026-12-19)", () => {
+  const db = "## Doses from the StewardMD Drug Database\n- **Prednisone**: not in the offline list.\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.\n\n";
+  const head = "From MaiK's own knowledge (not in the StewardMD Knowledge Base):\n\n";
+  assert.equal(L.bare(db + head + "- **Eye protection** - tape the eye shut at night.\n- **Steroids** - start prednisone today."), false);
+  assert.equal(L.bare(db + head), true);
+});
+
+test("ward words find the page: liver coma, variceal bleed, facial palsy, steroid stopped, fast rhythm, HIV prophylaxis", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("known cirrhosis, sleepy since yesterday with asterixis"), "hepatic-encephalopathy");
+  assert.equal(id("cirrhotic patient hematemesis 2 episodes, bp 84/50"), "acute-variceal-bleeding");
+  assert.equal(id("mouth pulled to one side, unable to raise eyebrow or wrinkle forehead on right"), "bells-palsy");
+  assert.notEqual(id("mouth deviated, right arm weak, cannot raise eyebrow"), "bells-palsy");
+  assert.equal(id("was on steroids 3 yrs, ran out last week, collapsed"), "adrenal-crisis");
+  assert.equal(id("heart rate 200 narrow complex regular, stable"), "tachycardia-with-pulse");
+  assert.notEqual(id("hr 160 sinus, narrow qrs, sepsis"), "tachycardia-with-pulse");
+  assert.equal(id("plhiv cd4 110 which prophylaxis to start"), "hiv-antiretroviral-therapy");
+});
+
+test("a recent stent, carbimazole in pregnancy and a tooth on a DOAC get the checked answer", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  assert.match(await f("PCI 1 month back, can i hold clopidogrel for cataract"), /^\*\*No\. Do not stop/);
+  assert.equal(await f("stent 3 years ago, stop clopidogrel?"), ""); assert.equal(await f("stent 2 wks back, melena, hb 5, stop clopidogrel?"), "");
+  assert.match(await f("27f on neomercazole for graves", "upt positive today, what to do"), /propylthiouracil \(PTU\) as soon as/);
+  assert.equal(await f("27f on carbimazole", "she is 22 weeks pregnant, continue?"), "");
+  assert.match(await f("66m on rivaroxaban for af", "dental extraction friday, should i hold it"), /^\*\*Do not stop it for a week/);
+});
+
+test("the protocol vectors match the protocols, and only a clear winner finds a page", async () => {
+  const { docs, hash } = await import("../scripts/build-maik-proto-vec.mjs"), j = JSON.parse(readFileSync(at("/kb/ai/maik-proto-vec.json"), "utf8")), d = docs();
+  assert.equal(j.hash, hash(d), "a protocol changed: run scripts/build-maik-proto-vec.mjs"); assert.deepEqual(j.ids, d.map((x) => x[0]));
+  const v = new Int8Array(Buffer.from(j.v, "base64")), row = (id) => Array.from(v.slice(j.ids.indexOf(id) * 768, (j.ids.indexOf(id) + 1) * 768)), add = (a, b) => a.map((x, i) => x + b[i]);
+  const V = { "zzq one": row("depression-adult"), "zzq two": add(row("depression-adult"), row("scabies")), "zzq mg for a baby": row("paracetamol-overdose"), "zzq swallowed 30": row("paracetamol-overdose") };
+  const was = window.SMD_MAIK_BOOK_VEC; window.SMD_MAIK_BOOK_VEC = { queryVec: async (q) => V[q] };
+  const id = async (q) => { await L.near(q); return (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id; };
+  try {
+    assert.equal(await id("zzq one"), "depression-adult"); assert.equal(await id("zzq two"), undefined);
+    assert.equal(await id("zzq mg for a baby"), undefined); assert.equal(await id("zzq swallowed 30"), "paracetamol-overdose");
+    window.SMD_MAIK_BOOK_VEC = null; assert.equal(await id("zzq none"), undefined);
+  } finally { window.SMD_MAIK_BOOK_VEC = was; }
+});
+
+test("first-trimester iron is oral, low CD4 gets co-trimoxazole, and a treatment question gets a dose", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(await f("10 wks pregnant, hemoglobin 8.9, which iron and how much"), /^\*\*Oral iron\. IV iron is not given/);
+  assert.equal(await f("24 weeks pregnant hb 8, on oral iron 6 weeks, iron dose?"), ""); assert.equal(await f("9 weeks pregnant hb 5.2 iron dose"), "");
+  assert.match(await f("plhiv cd4 count 140, prophylaxis?"), /Co-trimoxazole 960 mg/); assert.equal(await f("hiv cd4 620, prophylaxis needed?"), "");
+  const q = "mouth pulled to left, cannot close eye or raise eyebrow since yesterday, treatment?", a = await L.decisiveTop({ question: q, asked: q, history: [] }, { pack: "maik-lite" });
+  assert.match(a, /Prednisolone: 50 mg orally once daily for 10 days/);
+});
+
+test("the patient's blood thinner or kidney disease is remembered when a painkiller is asked about later (warfarin, then ibuprofen)", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  assert.match(await f("64m on apixaban for dvt", "has knee osteoarthritis pain, can i write aceclofenac"), /With an anticoagulant it can cause serious bleeding/);
+  assert.match(await f("70f ckd 4", "back pain since 3 days, can i give voveran"), /make the kidney disease worse/);
+  assert.equal(await f("64m on apixaban", "write a discharge note, he asked for ibuprofen"), "", "a writing task is not a question");
+  assert.equal(await f("50m, no dm no ckd, sprain ankle, ibuprofen dose?"), ""); assert.equal(await f("64m on warfarin", "can i give diclofenac gel for knee"), "");
+  assert.equal(await f("64m on warfarin for af", "25f ankle sprain, can i give ibuprofen"), "", "a new patient is not on the last one's warfarin");
+  assert.match(await f("30f new tb started hrze", "she takes ocps, anything to tell her"), /Add a barrier method/);
+  assert.match(await f("trauma, suspect tension pneumothorax, do cxr first?"), /^\*\*Do not wait for an X-ray/);
+});
+
+test("swallowed acid is not a skin burn", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.notEqual(id("swallowed acid by mistake, mouth burns, wash stomach?"), "burns-initial-management"); assert.equal(id("30 percent burns, 60 kg, fluid plan"), "burns-initial-management");
+});
+
+test("a near page is not given for another illness, and the classic signs find theirs", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("23m pain started near umbilicus now right iliac fossa, guarding present"), "acute-appendicitis");
+  assert.notEqual(id("28f right iliac fossa pain, guarding, missed period 6 weeks"), "acute-appendicitis");
+  assert.equal(id("4 yr crying with ear pain, drum red and bulging"), "acute-otitis-media");
+  assert.notEqual(id("9 yr boy sore throat 2 weeks back, now knee then ankle pain and swelling"), "acute-pharyngitis");
+  assert.equal(id("sore throat with fever, no joint pain, antibiotic?"), id("sore throat with fever, antibiotic?"));
+});
