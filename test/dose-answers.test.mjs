@@ -36,3 +36,10 @@ test("the pages carry the clinician's answers, and the old numbers are gone", ()
   assert.match(p("acute-rheumatic-fever"), /below 10 kg 450,000 units/);
   assert.match(p("iron-deficiency-anaemia-child"), /only for haemoglobin below 4 g\/dL/);
 });
+
+test("the three conflicts in the dose answers: UK figure first, US one labelled (2026-12-19)", () => {
+  const page = (id) => readFileSync(new URL("../kb/clinical-protocols/" + id + ".json", import.meta.url), "utf8");
+  assert.match(page("croup"), /Severe: nebulised adrenaline 5 mL of 1:1000/); assert.match(page("croup"), /0\.4 mL\/kg of 1:1000, maximum 5 mL/);
+  assert.match(page("anticoagulant-associated-bleeding"), /Vitamin K 5 mg IV slowly for every major bleed \(UK, BSH; US guidance 5 to 10 mg\)/);
+  assert.match(page("high-inr-without-bleeding"), /INR above 8: stop warfarin[^"]*US guidance \(ACCP\) starts vitamin K above 10/);
+});
