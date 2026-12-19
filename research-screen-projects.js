@@ -512,23 +512,28 @@
       h.push('          </div>');
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
-      h.push('          <label for="rmd_proj_type">Study Design</label>');
-      h.push('          <select id="rmd_proj_type" name="studyType">');
-      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review (PRISMA)</option>');
-      h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
-      h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
+      h.push('          <label for="rmd_proj_type">Study Design <span class="rmd-req">*</span></label>');
+      h.push('          <select id="rmd_proj_type" name="studyType" required>');
+      h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design (see guide below)</option>');
+      h.push('            <option value="Cross-Sectional / Master Chart Study"' + (phase1SelectedStudyType === "Cross-Sectional / Master Chart Study" ? ' selected' : '') + '>Ward Excel / Master Chart (STROBE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
       h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
-      h.push('            <option value="Randomized Controlled Trial">RCT (CONSORT)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
+      h.push('            <option value="Systematic Review & Meta-Analysis"' + (phase1SelectedStudyType === "Systematic Review & Meta-Analysis" ? ' selected' : '') + '>Systematic Review (PRISMA)</option>');
+      h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
+      h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
+      h.push('            <option value="Randomized Controlled Trial">RCT (CONSORT)</option>');
       h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Study (STARD)</option>');
-      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study (STROBE)</option>');
       h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>PG Dissertation (Thesis)</option>');
-      h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
+      h.push('            <option value="Thesis to Journal Article"' + (phase1SelectedStudyType === "Thesis to Journal Article" ? ' selected' : '') + '>Thesis to Journal Article</option>');
       h.push('            <option value="Randomized Controlled Trials">RCT Review</option>');
       h.push('            <option value="Observational Cohort Synthesis">Cohort Synthesis</option>');
       h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Review (STARD)</option>');
       h.push('          </select>');
+      h.push('          <div class="rmd-banner rmd-banner-info" id="rmd_proj_type_guide" data-rmd-design-guide="1" role="note" style="margin-top:6px;padding:8px 10px;font-size:12.5px;">Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</div>');
+      if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="open-5q-from-modal" style="align-self:flex-start;margin-top:4px;min-height:36px;">Not sure? Answer 5 plain questions</button>');
+      }
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
@@ -620,6 +625,41 @@
       };
     }
 
+    var open5qBtn = container.querySelector('[data-rmd="open-5q-from-modal"]');
+    if (open5qBtn) {
+      open5qBtn.onclick = function () {
+        showCreateModal = false;
+        renderProjects(container);
+        var wiz = container.querySelector('[data-rmd="phase1-route-wizard"]');
+        if (wiz) {
+          wiz.open = true;
+          if (wiz.scrollIntoView) wiz.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+    }
+
+    var typeSelGuide = container.querySelector("#rmd_proj_type");
+    if (typeSelGuide) {
+      typeSelGuide.onchange = function () {
+        var gEl = container.querySelector("#rmd_proj_type_guide");
+        if (!gEl) return;
+        var v = String(this.value || "");
+        if (!v) {
+          gEl.innerHTML = 'Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.';
+        } else if (/Master Chart|Cohort|Case-Control|Survey/i.test(v)) {
+          gEl.innerHTML = '<strong>Good for patient Excel sheets:</strong> We will guide you through ethics, data checks (duplicates, units, identifiers), tables, and STROBE reporting.';
+        } else if (/Systematic Review|Synthesis|Diagnostic Accuracy Review|RCT Review/i.test(v)) {
+          gEl.innerHTML = '<strong>Good for published papers only:</strong> Search PubMed/Europe PMC, screen studies, build a PRISMA flow diagram, and pool results. Do not pick this for a ward Excel sheet.';
+        } else if (/Case Report|Case Series/i.test(v)) {
+          gEl.innerHTML = '<strong>Good for 1 to a few patients:</strong> Guided CARE checklist, consent for publication, and timeline.';
+        } else if (/Thesis|Dissertation/i.test(v)) {
+          gEl.innerHTML = '<strong>Good for MD/MS/DNB thesis work:</strong> Structured dissertation or thesis-to-journal workflow.';
+        } else {
+          gEl.innerHTML = 'Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.';
+        }
+      };
+    }
+
     // Submit new project form
     var form = container.querySelector("#rmdNewProjForm");
     if (form) {
@@ -640,6 +680,14 @@
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
           }
           if (titleInput && titleInput.focus) titleInput.focus();
+          return false;
+        }
+        var chosenType = String(typeInput ? typeInput.value : "").trim();
+        if (!chosenType) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-type-err="missing">Please choose a study design above (for example, Ward Excel / Master Chart or Cohort Study). Not sure? Tap "Not sure? Answer 5 plain questions".</div>';
+          }
+          if (typeInput && typeInput.focus) typeInput.focus();
           return false;
         }
 

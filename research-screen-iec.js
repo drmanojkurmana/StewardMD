@@ -137,6 +137,19 @@
   }
   SMD.isJunkIecRef = checkJunkIecRef;
 
+  function ethicsAlertsHtml(rec) {
+    var refVal = String((rec && rec.reference) || "").trim();
+    var isJunkRef = checkJunkIecRef(refVal);
+    var out = "";
+    if (rec && rec.status === "none" && refVal) {
+      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1"><strong>Status mismatch:</strong> Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>';
+    }
+    if (isJunkRef) {
+      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><strong>Check this reference ("' + esc(refVal) + '"):</strong> It looks like a placeholder or repeated-character entry. Enter the real letter number from your ethics committee (e.g. IEC/INST/2026/014), or leave it blank until issued. Never invent an IEC number.</div>';
+    }
+    return out;
+  }
+
   function draw() {
     if (!st || !st.container) return;
     var h = [], i, item, checked, ready = 0;
@@ -156,12 +169,7 @@
     h.push('<h3>Ethics committee</h3>');
     var refVal = String(st.rec.reference || "").trim();
     var isJunkRef = checkJunkIecRef(refVal);
-    if (st.rec.status === "none" && refVal) {
-      h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1">Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>');
-    }
-    if (isJunkRef) {
-      h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><strong>Check this reference ("' + esc(refVal) + '"):</strong> It looks like a placeholder or repeated-character entry. Enter the real letter number from your ethics committee (e.g. IEC/INST/2026/014), or leave it blank until issued. Never invent an IEC number.</div>');
-    }
+    h.push('<div id="rmdIecLiveAlerts">' + ethicsAlertsHtml(st.rec) + '</div>');
     if (st.mode === "report") {
       h.push('<div class="rmd-banner rmd-banner-info" role="note">Ask your ethics committee or HOD whether they need to review it; many institutions issue a permission or waiver letter. Patient consent is still needed.</div>');
     } else {
@@ -247,6 +255,11 @@
         els[i].oninput = function () {
           st.rec.reference = this.value;
           st.saved = false;
+          var alertsEl = c.querySelector("#rmdIecLiveAlerts");
+          if (alertsEl) alertsEl.innerHTML = ethicsAlertsHtml(st.rec);
+          var keepEl = c.querySelector("#rmdIecKeepNote");
+          if (keepEl) keepEl.style.display = (cleared() && !checkJunkIecRef(String(st.rec.reference || "").trim())) ? "" : "none";
+          save();
         };
       }
     }
