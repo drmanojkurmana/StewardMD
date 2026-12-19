@@ -320,6 +320,8 @@
           hits.forEach(function (it, r) { byId[it.id] = it; score[it.id] = (score[it.id] || 0) + wgt + (25 - r) / 10000; });
         });
         if (words.length) { try { S.rank(words.join(" "), items, { limit: 5 }).forEach(function (it) { byId[it.id] = it; score[it.id] = (score[it.id] || 0) + 0.5; }); } catch (e) {} }
+        // "surgical apgra score", "hep scroe": search misses a swapped short word and drops words that match many items.
+        if (words.length) items.forEach(function (it) { if (namedLike(bare, it.title)) { byId[it.id] = it; score[it.id] = (score[it.id] || 0) + 1; } });
         return Object.keys(score).map(function (k) { return { kind: kind, it: byId[k], s: score[k] }; });
       };
       var ranked = scored(calcItems, "calculator").concat(scored(toolItems, "tool"));
@@ -570,8 +572,8 @@
     }
     return d[a.length][b.length];
   }
-  function named(req, title) {
-    var tw = norm(String(title).replace(/\(.*$/, "")).split(" ").filter(function (x) { return x && !STOP[x] && !/^\d/.test(x); }), rw = content(req).filter(function (w) { return !/^\d/.test(w); });
+  function namedLike(req, title) {
+    var tw = norm(String(title).replace(/\(.*$/, "")).split(" ").filter(function (x) { return x && !STOP[x] && !/^\d/.test(x); }), rw = content(req).filter(function (w) { return !/^\d/.test(w) && !NAV[w]; });
     function near(w, x) { w = w.replace(/[.-]/g, ""); var d = w.length >= 8 ? 2 : 1; return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || osa(w, x, d) <= d)); }
     var got = tw.filter(function (x) { return rw.some(function (w) { return near(w, x); }); }).length;
     // ...and most of the name is there: "bipolar disorder" is not "DSM-5 Criteria for Bipolar Disorder".
@@ -586,7 +588,7 @@
     var bare = P && P.stripValues ? P.stripValues(t) : t;
     if (!pickOn() || !emb || t.length > 160 || !cands.length) { stats.passed++; return Promise.resolve(null); }
     var cue = OPEN_RE.test(t) || KB_NAV_RE.test(lower(t)) || CUE.test(t);
-    if (!cue && !cands.some(function (c) { return named(bare, c.title); })) { stats.passed++; return Promise.resolve(null); }
+    if (!cue && !cands.some(function (c) { return namedLike(bare, c.title); })) { stats.passed++; return Promise.resolve(null); }
     // A first embed can wait on the model pack or on MaiK generating: past PICK_MS the request goes on to MaiK.
     var all = Promise.all([vecOf(emb, t)].concat(cands.map(function (c) { return vecOf(emb, c.title, true); })));
     return Promise.race([all, new Promise(function (r) { setTimeout(function () { r(null); }, PICK_MS); })]).then(function (v) {
@@ -595,7 +597,7 @@
       var s = cands.map(function (c, i) { return { c: c, s: v[i + 1] && v[i + 1].length === q.length ? dot(q, v[i + 1]) : -1 }; }).sort(function (a, b) { return b.s - a.s; });
       var top = s[0], m = top.s - (s[1] ? s[1].s : 0);
       // A question about a topic is MaiK's to answer; a request with no navigation word needs a close match.
-      if (questionFor(t, top.c.title) || top.s < (cue ? 0.65 : 0.7) || (m < 0.02 && !named(bare, top.c.title)) || (!cue && !named(bare, top.c.title))) { stats.passed++; return null; }
+      if (questionFor(t, top.c.title) || top.s < (cue ? 0.65 : 0.7) || (m < 0.02 && !namedLike(bare, top.c.title)) || (!cue && !namedLike(bare, top.c.title))) { stats.passed++; return null; }
       stats.chosen++;
       var r = resultFor(top.c, t, "pick", Math.round(top.s * 1000) / 1000);
       // Near ties ride along, so the card can offer "or did you mean" instead of guessing.

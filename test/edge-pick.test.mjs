@@ -44,6 +44,12 @@ test("swapped letters still count as the name (\"scoer\", \"clasisfication\")", 
   const r = await E.pick("oakland scoer", [C("calculator", "oakland", "Oakland Score"), C("tool", "icu", "ICU & Ward")]);
   assert.equal(r && r.id, "oakland");
 });
+test("the shortlist holds a misspelt name that search alone drops", () => {
+  const has = (q, title) => E.candidates(q).some((c) => c.title.indexOf(title) === 0);
+  assert.ok(has("pull up apgra scre", "APGAR Score"), "a swapped short word");
+  assert.ok(has("open hep scroe", "HEP Score"), "a word that matches many items");
+  assert.ok(has("ruacm scroe kholo", "RUCAM score"), "a navigation word in the request");
+});
 test("near ties come along as alternatives so the card can ask", async () => {
   on();
   const r = await E.pick("wells score dvt", [C("calculator", "wells_dvt", "Wells Score DVT"), C("calculator", "wells_pe", "Wells Score PE")]);
