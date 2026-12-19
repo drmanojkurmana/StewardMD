@@ -681,8 +681,19 @@ test("locked test 2026-12-19: the emergency page opens, and its near miss does n
   is("paediatric-dehydration-diarrhoea-india", "baby 8 months, sunken eyes, not drinking, skin pinch slow. fluid how much");
   is("urinary-tract-infection", "fever, flank pain, vomiting, 40f. admit and which iv"); not("urinary-tract-infection", "fever, loin pain, stone with hydronephrosis");
 });
+test("locked test 10, 2026-12-19: the finding opens its own page", () => {
+  const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
+  is("nste-acs", "62m chest pain 3 hrs, ecg st depression v4-v6, trop positive, bp 140/90. what to start", "chest pain, troponin raised, ecg normal"); is("stemi", "chest pain, st elevation v1-v4 with reciprocal st depression, trop positive");
+  not("nste-acs", "palpitations hr 190, st depression", "chest pain, no st depression, trop negative");
+  not("depression-adult", "respiratory depression after morphine", "bone marrow depression on methotrexate", "chest tightness, ecg st depression"); is("depression-adult", "depression which ssri");
+  is("malaria", "p vivax positive, 60 kg, g6pd normal. tablets"); not("malaria", "going to travel, vivax prophylaxis");
+  is("spontaneous-pneumothorax", "pleuritic pain, 25m tall thin, no breath sounds left side, bp 80/50. do what"); not("spontaneous-pneumothorax", "fever, cough, reduced air entry right side since 5 days, sudden chills");
+  is("childhood-pneumonia", "1 yr cough fast breathing 56, no indrawing, 9 kg. which syrup"); not("childhood-pneumonia", "3 yr cough, fast breathing, wheeze, known asthma", "45 yrs cough, fast breathing");
+  is("deep-vein-thrombosis", "calf swelling after long flight, doppler dvt. tablet and how long"); 
+});
 test("a non-selective beta-blocker in a patient with asthma is stopped first", async () => {
   const safe = (q, history) => L.drugSafety({ question: q, history: history || [] }, {});
   for (const r of [await safe("propranolol for prevention?", [{ q: "24f asthma and migraine, 5 attacks a month", a: "" }]), await safe("asthmatic 30m with essential tremor, can i start propranolol")]) { assert.match(r.text, /Propranolol in asthma:\*\* avoid/); assert.ok(r.bad.length); }
   assert.equal(await safe("no asthma, migraine 6 per month. propranolol dose"), null);
+  assert.match((await safe("atenolol ok?", [{ q: "50m asthma and high bp", a: "" }])).text, /Atenolol in asthma:\*\* avoid unless there is no alternative/); assert.equal(await safe("no asthma, high bp. atenolol dose"), null);
 });

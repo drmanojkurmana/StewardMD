@@ -944,7 +944,7 @@
    * child was still fitting (Mac replay of the iPhone set, 2026-12-19): the doctor needs the next step. */
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
-  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis)$/;
+  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis)$/;
   function newIll(q) { return NEW_ILL.test(q) || (PRESENTS.test(labProtocolId(q)) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
@@ -1920,6 +1920,12 @@
     ["febrile-seizure-india", /^(?=[\s\S]*\b(?:(?:[6-9]|[1-5]\d) ?(?:months?|mths?|mo)|[1-5] ?(?:yrs?|years?|y\/?o)|baby|infant|toddler|child)\b)(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:fits?|seizures?|convulsions?)\b)(?=[\s\S]*\b(?:now (?:playing|fine|ok|okay|normal|well|alert|active)|stopped|first|simple|brief|[1-9] ?min\w*)\b)/i, /\b(?:no|without) (?:fever|fits?|seiz\w*)|\b(?:neck|bulging|drows\w*|not (?:stop\w*|waking|feeding)|unconscious|days? old|newborn|purpur\w*|rash|still (?:fitting|seizing)|weak\w*|epilep\w*)\b/i],
     ["paediatric-dehydration-diarrhoea-india", /^(?=[\s\S]*\b(?:months?|mths?|yrs?|years?|baby|infant|child)\b)(?=[\s\S]*\bsunken (?:eyes?|fontanel\w*)\b)(?=[\s\S]*\b(?:skin pinch|not drinking|unable to drink|drinking poorly|letharg\w*|thirsty|drinks eagerly)\b)/i, /\b(?:no|without) sunken|\b(?:ketones?|sugar|glucose)\b|\b(?:[2-9]\d) ?(?:yrs?|years?|m|f)\b/i],
     ["urinary-tract-infection", /^(?=[\s\S]*\b(?:fever|chills|rigors?)\b)(?=[\s\S]*\b(?:flank|loin|renal angle|cva) (?:pain|tender\w*))/i, /\b(?:no|without) (?:fever|flank|loin)|\b(?:stones?|calcul\w*|hydroneph\w*|anuri\w*|aneurysm|transplant|rash)\b/i],
+    // ST depression opened the mood depression page, vivax got no chloroquine, fast breathing got cough syrup (locked test 2026-12-19).
+    ["nste-acs", /\bst[\s-]*(?:segment\s*)?depress\w*|^(?=[\s\S]*\bchest pain\b)(?=[\s\S]*\btrop\w*(?: ?[it])?\s*(?:is |was )?(?:pos\w*|raised|high|elevated|\+))/i, /\b(?:no|without) st\b|\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)|\b(?:lbbb|palpitation\w*|svt|digoxin|embol\w*|myocarditis|pericarditis|dissection|leaning forward)\b/i],
+    ["malaria", /\bvivax\b/i, /\b(?:vivax (?:neg\w*|not)|prophyla\w*|prevent\w*|travel\w*)\b|\bno (?:p\.? ?)?vivax\b/i],
+    ["spontaneous-pneumothorax", /^(?=[\s\S]*\b(?:no|absent|reduced|decreased|diminished|less) (?:breath sounds?|air entry)\b)(?=[\s\S]*\b(?:left|right|one side)\b)(?=[\s\S]*\b(?:tall|hyper-?\s?resonan\w*|trachea\w*|sudden\w*)\b)/i, /\b(?:fever|dull\w*|effusion|injur\w*|accident|rta|stab\w*|fell|ventilat\w*|intubated|chok\w*|foreign body|child|baby)\b/i],
+    ["childhood-pneumonia", /^(?=[\s\S]*\b(?:(?:[2-9]|1\d|2\d) ?(?:months?|mths?|mo)|[1-5] ?(?:yrs?|years?|y\/?o)|child|toddler)\b)(?=[\s\S]*\bcough\w*)(?=[\s\S]*\b(?:fast breathing|breathing fast|chest indrawing|(?:rr|resp\w* rate) ?(?:is |of )?[4-9]\d)\b)/i, /\b(?:wheez\w*|asthma\w*|stridor|bark\w*|chok\w*|runny nose|days? old|weeks? old)\b/i],
+    ["deep-vein-thrombosis", /^(?=[\s\S]*\b(?:dvt|deep vein thrombosis)\b)(?=[\s\S]*\b(?:doppler|confirmed|found|shows?|proximal|femoral|popliteal|swell\w*|swollen)\b)/i, /\b(?:prophyla\w*|prevent\w*|pregnan\w*|post-?\s?partum|no dvt|dvt (?:neg\w*|ruled out)|(?:history|h\/o|old|previous|past) (?:of )?dvt|platelets?|hit|arm|filter|embol\w*)\b/i],
     // The findings name the illness but the message does not: these opened the TB tablets page, the acne page or no page (locked test 2026-12-19).
     ["massive-haemoptysis", /^(?=[\s\S]*\b(?:cough\w*|ha?emopt\w*)\b)(?=[\s\S]*(?:\bblood\b|\bha?emopt\w*))(?=[\s\S]*(?:\b[1-9]\d{2,3} ?(?:ml|cc)\b|\bmassive\b|\bcup ?ful|\bfresh blood\b[^.?]{0,20}\b(?:lots?|large|clots?)\b))/i, /\b(?:no|without) (?:blood|ha?emopt\w*)|\bvomit\w*[^.?,]{0,15}\bblood|\bha?ematemesis/i],
     ["sjs-ten", /^(?=[\s\S]*\bskin\b[^.?]{0,20}\b(?:peel\w*|blister\w*|slough\w*|sheets)|[\s\S]*\b(?:peeling|blister\w*|sloughing)\b)(?=[\s\S]*\b(?:mouth|oral|lips?|eyes?|genital)\b[^.?]{0,20}\b(?:sores?|ulcers?|erosions?|blisters?|crust\w*|raw))/i, /\b(?:no|without) (?:mouth|oral|peel\w*|blister\w*|eye)|\b(?:gland|strawberry|newborn|baby|chicken ?pox|varicella|hand foot|pemphi\w*)\b/i],
@@ -1949,6 +1955,7 @@
   /* An illness the doctor rules out is not the subject: "bp 162/100, no dm no ckd, which drug" got the kidney protocol (common questions, 2026-12-19).
    * Only the word ruled out goes, so "no improvement in asthma" and "no fever, dengue positive" keep their illness. */
   var RULED_1 = "(?:(?:a|any|known|h\\/o|history of|signs? of|evidence of|features of|acute|chronic|previous|prior|iron|heart|kidney|liver|renal)\\s+)*[a-z][\\w-]*(?:\\s+(?:failure|disease|deficiency|mellitus|injury|infection))?";
+  var NOT_MOOD = /\b(?:st|st[\s-]segment|pr|respiratory|cns|(?:bone )?marrow|myocardial|cardiac|skull) depress(?:ion|ed|ions)\b/gi;   // none of these is the illness depression
   var RULED_OUT = new RegExp("\\b(?:no|not|nil|without|denies|never had|negative for|ruled out)\\s+" + RULED_1 + "(?:\\s*(?:\\bor\\b|\\bnor\\b|\\/)\\s*" + RULED_1 + ")*|\\b(?:ckd|cld|dm|t2dm|htn|copd|asthma|tb|hiv|diabetes|hypertension|fever|bleeding|jaundice|seizures?)\\s*[:=-]?\\s*(?:no|nil|absent|neg(?:ative)?)\\b(?=\\s*(?:$|[.,;?]))", "ig");   // "big toe red, ckd no" opened the kidney page
   // A raised pressure with nothing else wrong names no illness; asked last, so a stroke or a pregnancy named in the message decides first.
   var OPD_BP = /\bbp\b[^\d]{0,12}1[4-7]\d ?\/ ?(?:9\d|1[01]\d)\b/i, BP_ASK = /\b(?:drug|medicine|tablet|start|treat\w*|rx|manage\w*)\b/i;
@@ -2002,7 +2009,7 @@
     if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return byId("hypoglycaemia");
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
     for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
-    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(RULED_OUT, " ") }, protos);
+    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
     // Back pain with leg weakness or a bladder that stopped is an emergency, and back pain with fever, cancer or a fall is not simple back pain.
     if (p && p.id === "low-back-pain-sciatica") {
       var bk = chain.join(" . ").replace(/\b(?:no|not pass(?:ing|ed)?|unable to pass|can'?t pass) urine\b/gi, "cannot pass urine").replace(/\b(?:no|not|nil|without|denies|never)\b[^.,;?]*/gi, " ");
@@ -2294,13 +2301,13 @@
       if (!now.length && kidneyBad(q) && /\b(?:continue|same|dos(?:e|es|age)|ok|okay|safe|stop|change|reduce|adjust|hold)\b/i.test(q)) { now = drugNames(before); only = now.map(function (n) { return n.g; }); }
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
       // "Propranolol for prevention?" in a woman with asthma and migraine got asthma steps and no warning (locked test 2026-12-19).
-      var lung = (q + " . " + before).replace(RULED_OUT, " "), tight = /\b(?:asthma\w*|bronchospasm)\b/i.test(lung) ? now.filter(function (n) { return /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol)\b/i.test(n.g); }) : [];
+      var lung = (q + " . " + before).replace(RULED_OUT, " "), tight = /\b(?:asthma\w*|bronchospasm)\b/i.test(lung) ? now.filter(function (n) { return /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol)\b/i.test(n.g); }) : [];
       if (!now.length || (all.length < 2 && !kid && !tight.length)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q);
         var lines = [], bad = [], dosed = [], seen = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
-        tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid. It blocks the airway beta receptors and can cause severe bronchospasm."); });
+        tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid" + (/^(?:aten|meto|biso|nebi)/i.test(n.g) ? " unless there is no alternative, and then only with specialist advice. Even a cardioselective beta-blocker can cause bronchospasm." : ". It blocks the airway beta receptors and can cause severe bronchospasm.")); });
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
@@ -2947,7 +2954,7 @@
         d = forPregnancy(d, pkg);
         var L1 = whole ? planLines(d, pkg) : nowLines(d, pkg, sure);
         // "Which tablet" for a cauda equina picture left nothing but the summary: the page's act-now steps stand in.
-        if (whole && !L1.length) L1 = ((d.sections || []).filter(function (s) { return s.kind === "immediate"; })[0] || { items: [] }).items.slice(0, 3);
+        if (whole && !L1.length) L1 = ((d.sections || []).filter(function (s) { return s.kind === "immediate" || s.kind === "treatment"; })[0] || { items: [] }).items.slice(0, 3);   // first on the page: in malaria the act-now section is severe malaria only
         if (!sure && L1.length) L1 = emergencyLine(d).concat(L1).filter(function (t, i, a) { return a.indexOf(t) === i; });
         // "Give empirical treatment" for an eschar got two lines about doxycycline and no dose (Mac replay 2026-12-19).
         if (!whole && !sure && RX_Q.test(String(pkg && pkg.question || "")) && !L1.some(function (t) { return DOSE_IN_TEXT.test(t); })) L1 = L1.slice(0, 2).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
