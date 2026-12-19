@@ -6,7 +6,12 @@ assert.match(js, /SMD_TAB_GLIDE/);
 assert.match(js, /MutationObserver/);
 assert.match(js, /aria-selected/);
 assert.match(js, /ArrowRight/);
-assert.match(js, /smd-search-cancel/);
+assert.doesNotMatch(js, /smd-search-cancel|textContent = "Cancel"/); // owner: no Cancel, X inside field
+assert.match(js, /if \(!input\.value\) \{ collapse\(\); return; \}/); // X on empty collapses
+assert.match(css, /\.smd-search-clear\{position:absolute;right:4px/);
+assert.match(css, /width:44px;height:44px/); // X hit area
+assert.match(css, /::-webkit-search-cancel-button/); // native duplicate hidden
+assert.doesNotMatch(css, /smd-search-cancel/);
 assert.match(js, /Escape/);
 assert.match(css, /cubic-bezier\(\.32,1\.3,\.36,1\)/);
 // v3 premium liquid physics
@@ -36,5 +41,5 @@ assert.match(js, /\.rnav-tabbar/); // in denylist only
 assert.doesNotMatch(js, /sel = .*rnav-tabbar/);
 assert.doesNotMatch(js, /class\*=\"-tabs\"|class\*=\"-seg\"|role="tablist"\],/);
 assert.doesNotMatch(css, /rnav-tabbar/);
-assert.match(js, /version: "tg4"/);
+assert.match(js, /version: "tg5"/);
 console.log("tab-glide assertions pass");

@@ -263,9 +263,6 @@
     clear.type = "button"; clear.className = "smd-search-clear";
     clear.setAttribute("aria-label", "Clear search"); clear.textContent = "✕";
     wrap.appendChild(clear);
-    var cancel = document.createElement("button");
-    cancel.type = "button"; cancel.className = "smd-search-cancel"; cancel.textContent = "Cancel";
-    wrap.appendChild(cancel);
     function sync() { wrap.classList.toggle("smd-search-has", !!input.value); }
     input.addEventListener("input", sync); sync();
     input.addEventListener("focus", function () {
@@ -282,10 +279,10 @@
       input.blur();
     }
     clear.addEventListener("click", function () {
+      if (!input.value) { collapse(); return; }
       input.value = ""; sync();
       input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
     });
-    cancel.addEventListener("click", collapse);
     input.addEventListener("keydown", function (ev) { if (ev.key === "Escape") collapse(); });
     input.addEventListener("blur", function () {
       setTimeout(function () { if (!input.value) wrap.classList.remove("smd-search-open"); }, 120);
@@ -325,7 +322,7 @@
       document.querySelectorAll(".smd-glide").forEach(function (b) { place(b, false); });
     });
   }
-  G.SMD_TAB_GLIDE = { scan: scan, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg4" };
+  G.SMD_TAB_GLIDE = { scan: scan, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg5" };
   if (typeof module !== "undefined" && module.exports) module.exports = G.SMD_TAB_GLIDE;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
