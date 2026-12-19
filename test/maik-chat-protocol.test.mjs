@@ -85,3 +85,20 @@ test("croup, high INR, cauda equina and corrosive ingestion have their own page 
   assert.match(await text("corrosive ingestion treatment"), /not neutralise[\s\S]*psychiatric/);
   assert.match(await text("croup treatment"), /0\.15 mg\/kg[\s\S]*0\.6 mg\/kg \(maximum 12 mg\)/);
 });
+test("a non ST elevation MI is never given the STEMI protocol (2026-12-19)", () => {
+  for (const q of ["non st elevation mi what next", "non-ST elevation MI, can we thrombolyse", "treatment of non ST elevation myocardial infarction", "nstemi can we thrombolyse"]) assert.notEqual(chat(q)[0], "stemi", q);
+  assert.equal(chat("st elevation mi what next")[0], "stemi");
+});
+test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever and child iron deficiency have their own page (2026-12-19)", async () => {
+  const text = async (q) => ((await CARDS.answer(q, [], () => false)) || {}).text || "";
+  assert.match(await text("testicular torsion management"), /do not wait for an ultrasound/i);
+  assert.match(await text("pyloric stenosis treatment"), /normal bicarbonate/i);
+  assert.match(await text("hyperemesis gravidarum treatment"), /thiamine/i);
+  assert.match(await text("cluster headache treatment"), /12 L\/min[\s\S]*sumatriptan 6 mg/i);
+  assert.match(await text("rheumatic fever treatment"), /600,000 units[\s\S]*1,200,000 units/);
+  assert.match(await text("iron deficiency anaemia in children treatment"), /2 to 3 mg\/kg\/day/);
+  // Neighbours keep their own route.
+  const mine = ["testicular-torsion", "infantile-pyloric-stenosis", "hyperemesis-gravidarum", "cluster-headache", "acute-rheumatic-fever", "iron-deficiency-anaemia-child"];
+  for (const q of ["ovarian torsion treatment", "cannabinoid hyperemesis syndrome treatment", "migraine treatment", "acute angle closure glaucoma treatment", "rheumatoid arthritis treatment", "iron deficiency anaemia in adults treatment", "gastric outlet obstruction treatment", "scarlet fever treatment"])
+    assert.ok(!mine.includes(chat(q)[0]), q);
+});

@@ -39,3 +39,17 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Shortening is checked origin-to-insertion in a straight line**, so wrap-around muscles (serratus round the chest)
   and group muscles (interossei) can read as not shortening; the test allows a few.
 - **Never invent labels:** bone labels come from the mesh names in the manifest; muscle names and facts only from the dataset.
+
+## Lower limb (2026-12-19, stage 2)
+- Owner answer 5ABC: whole body in stages. Lower limb = 50 muscles (buttock, front of hip, thigh, leg, foot), its own
+  pack `anatomotion/lower-limb.<sha8>.bin.gz` (~4 MB, server only like the arm) and manifest `lower-limb.json`.
+- Pipeline: `anatomotion_build.py` is shared; limb specifics live in `anatomotion_limb_upper.py` / `anatomotion_limb_lower.py`
+  (run with `LIMB=lower`). The upper limb rebuilds byte for byte the same pack (6ffe868a). Facts: the lower dataset is
+  `anatomotion_lower_data.py` -> /mnt/project-files/kinetiq/lower-limb.json; `anatomotion_facts.py` merges both into
+  `muscles.json` (version 2: `limbs`, each muscle has `limb`, regions carry `limb`, roots strip per limb: C3-T1 / L1-S3).
+- Rig: pelvis, femur, leg (tibia, fibula, patella), foot, big toe (2), toes 2 to 5 (one segment). Joints hip (flex, abd,
+  lrot), knee (flex, lrot), ankle (df), subtalar (inv), mtp1, ip1, mtp. 16 leg movements in `MOVES` (anatomotion.mjs).
+- Via points: quadriceps over the trochlea (femur), FHL and FDL under the metatarsal heads; gastrocnemius mesh includes
+  the calcaneal tendon (FJ1405). Without them a straight O-I line lengthens when it should shorten.
+- App: one engine; opening a muscle of the other limb tears the scene down (`teardown`) and builds that limb's pack.
+  `PACKS[limb]`, `useLimb()`, `limbOf(id)`. Home shows two hero cards; last muscle remembered per limb.

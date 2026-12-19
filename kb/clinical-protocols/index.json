@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "2c433c1c24ad",
- "count": 261,
+ "version": "54fbe562f6c2",
+ "count": 267,
  "subjects": [
   {
    "key": "emergency",
@@ -16,7 +16,7 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 20
+   "count": 21
   },
   {
    "key": "respiratory",
@@ -46,7 +46,7 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 15
+   "count": 16
   },
   {
    "key": "toxicology",
@@ -71,17 +71,17 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 15
+   "count": 16
   },
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 27
+   "count": 29
   },
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 11
+   "count": 12
   },
   {
    "key": "urology",
@@ -103,12 +103,12 @@
   {
    "key": "international",
    "label": "International",
-   "count": 228
+   "count": 233
   },
   {
    "key": "india",
    "label": "India",
-   "count": 33
+   "count": 34
   }
  ],
  "protocols": [
@@ -1008,6 +1008,26 @@
     "European Respiratory Society 2022",
     "British Thoracic Society / Intensive Care Society 2016",
     "ESICM 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-rheumatic-fever",
+   "title": "Acute rheumatic fever",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute rheumatic fever",
+    "rheumatic fever",
+    "sydenham chorea",
+    "rheumatic carditis",
+    "migratory joint pain after sore throat"
+   ],
+   "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (600,000 units below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+   "sources": [
+    "RHDAustralia, Menzies School of Health Research 2026"
    ],
    "status": "ai_drafted"
   },
@@ -2279,6 +2299,25 @@
    "sources": [
     "IDSA / SHEA 2021",
     "IDSA / SHEA 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cluster-headache",
+   "title": "Cluster headache",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cluster headache",
+    "cluster headaches",
+    "episodic cluster headache",
+    "chronic cluster headache"
+   ],
+   "summary": "Severe one-sided pain around the eye lasting 15 to 180 minutes, with a watering or red eye or blocked nose on the same side, or restlessness. Treat an attack with 100% oxygen at 12 L/min or more for 15 minutes, or sumatriptan 6 mg subcutaneously. Prevent further attacks with verapamil, with an ECG before starting (EAN 2023).",
+   "sources": [
+    "European Academy of Neurology 2023"
    ],
    "status": "ai_drafted"
   },
@@ -4341,6 +4380,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "iron-deficiency-anaemia-child",
+   "title": "Iron deficiency anaemia (child)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "iron deficiency anaemia in children",
+    "iron deficiency in a child",
+    "paediatric iron deficiency anaemia",
+    "nutritional anaemia in children",
+    "anaemia in a toddler",
+    "iron drops dose"
+   ],
+   "summary": "Low haemoglobin with small pale red cells in a child, usually from diet. Give oral ferrous iron 2 to 3 mg/kg/day of elemental iron once daily, recheck haemoglobin at 14 days (day 7 if severe), and continue for 2 to 3 months after haemoglobin is normal. Transfusion is rarely needed (IAP 2022).",
+   "sources": [
+    "Indian Academy of Pediatrics 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "irritable-bowel-syndrome",
    "title": "Irritable bowel syndrome (adult)",
    "subject": "gastroenterology",
@@ -5904,6 +5964,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "infantile-pyloric-stenosis",
+   "title": "Pyloric stenosis (infant)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "pyloric stenosis",
+    "infantile hypertrophic pyloric stenosis",
+    "hypertrophic pyloric stenosis",
+    "projectile vomiting in a baby",
+    "projectile non bilious vomiting in an infant"
+   ],
+   "summary": "Progressive, forceful, non-bilious vomiting, usually between 2 and 6 weeks of age, in a baby who may be hungry afterwards. Stop feeds, get IV access, and correct dehydration, electrolytes and acid-base before surgery. Wait for a normal bicarbonate because alkalosis raises the risk of apnoea after the operation (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "rabies-post-exposure-prophylaxis-international",
    "title": "Rabies post-exposure prophylaxis (WHO)",
    "subject": "infectious-disease",
@@ -6450,6 +6530,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "hyperemesis-gravidarum",
+   "title": "Severe vomiting in pregnancy (hyperemesis gravidarum)",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hyperemesis gravidarum",
+    "severe vomiting in pregnancy",
+    "nausea and vomiting of pregnancy",
+    "morning sickness"
+   ],
+   "summary": "Give an antiemetic, replace fluid with 0.9% sodium chloride plus potassium guided by daily electrolytes, and give thiamine before any dextrose. Start with an antihistamine, a phenothiazine or doxylamine with pyridoxine; ondansetron and metoclopramide are second line. Ketones in the urine do not measure dehydration or severity (RCOG 2024).",
+   "sources": [
+    "Royal College of Obstetricians and Gynaecologists 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sexually-transmitted-infections",
    "title": "Sexually transmitted infections: treatment and partner management (adult)",
    "subject": "infectious-disease",
@@ -6881,6 +6980,28 @@
     "WHO 2024",
     "WHO 2024",
     "NTCA / CDC 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "testicular-torsion",
+   "title": "Testicular torsion",
+   "subject": "surgery-trauma",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "testicular torsion",
+    "torsion of the testis",
+    "torsion testis",
+    "twisted testicle",
+    "sudden testicular pain in a boy",
+    "acute scrotum",
+    "acute scrotal pain"
+   ],
+   "summary": "Sudden severe testicular pain, usually at puberty and rarely in newborns. Call surgery at once if torsion is suspected or cannot be confidently excluded, and do not wait for an ultrasound. Testicular viability is 80 to 100% when torsion lasts under 4 to 6 hours (RCH Melbourne 2026).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2026"
    ],
    "status": "ai_drafted"
   },

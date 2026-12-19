@@ -15,10 +15,16 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # one job per screen size, side by side: each pass builds the 3D packs in software WebGL
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone-393x852, ipad-820x1180, ipad-1180x820]
+    timeout-minutes: 75
     env:
       CHROME: /usr/bin/google-chrome
       CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+      SIZE: ${{ matrix.size }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,6 +50,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: anatomotion-screens
+          name: anatomotion-screens-${{ matrix.size }}
           path: test-output/anatomotion/
           if-no-files-found: ignore
