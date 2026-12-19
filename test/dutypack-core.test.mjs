@@ -64,12 +64,12 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
 
   // Drugs & dose rules
   const drugUrls = byId.drugs.items.map((x) => x.url);
-  assert.ok(drugUrls.includes("/dose-rules.json.gz?v=dr2"));
+  assert.ok(drugUrls.includes("/dose-rules.json.gz?v=dr3"));
   assert.ok(drugUrls.includes("/clinical-index.js?v=idx18"));
   assert.ok(drugUrls.includes("/offline-clinical.json.gz?v=gold241"));
   assert.ok(drugUrls.includes("/clinical-supplement.json.gz?v=sup5"));
   const doseItem = byId.drugs.items.find((x) => x.url.startsWith("/dose-rules.json.gz"));
-  assert.deepEqual(doseItem.altUrls, ["/dose-rules.json?v=dr2"]);
+  assert.deepEqual(doseItem.altUrls, ["/dose-rules.json?v=dr3"]);
 
   // Antibiogram
   assert.deepEqual(
@@ -91,9 +91,9 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
   assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold411-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold411-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364-dsh1"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv24-nopdf"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv24-nopdf"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv25-dose1"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b00.json?v=kbh1"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b63.json?v=kbh1"));
 

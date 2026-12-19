@@ -9597,6 +9597,8 @@
   // Light heuristic split of a Drug-Index dose string ("40 mg IV/PO once daily") into dose/route/freq.
   function txParseDose(str) {
     str = String(str || ""); var o = { dose: "", route: "", freq: "" };
+    // One plain dose only: a line with several uses would fill the first one's, and "1 mg/kg" would fill as "1 mg".
+    if (/[:;]|\.\s+\S|\/\s*(?:kg|m²|m2|min|h\b|day|24)/i.test(str)) return o;
     var rt = str.match(/\b(IV|PO|SC|IM|NG|PR|SL|neb|inhaled)\b/i); if (rt) o.route = rt[1].toUpperCase();
     var ds = str.match(/(\d[\d.–—\-]*\s*(?:mcg|µg|mg|g|mL|ml|units?|IU)\b)/i); if (ds) o.dose = ds[1].replace(/\s+/g, " ").trim();
     if (/\bonce (?:a )?daily\b|\bOD\b|\bq24\s?h?\b/i.test(str)) o.freq = "OD";

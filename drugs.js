@@ -99,7 +99,7 @@
     { cat:"Other", generic:"Chlorpheniramine", cls:"Antihistamine (sedating)", brands:["cpm","piriton"], dose:"4 mg PO every 6 h.", notes:"" },
 
     /* ---- Electrolytes / emergency ---- */
-    { cat:"Electrolytes", generic:"Calcium gluconate", cls:"Electrolyte", brands:["calcium gluconate"], dose:"10 mL of 10% IV slow: hyperkalaemia (cardioprotection), hypocalcaemia.", notes:"Cardiac monitoring." },
+    { cat:"Electrolytes", generic:"Calcium gluconate", cls:"Electrolyte", brands:["calcium gluconate"], dose:"Hyperkalaemia with ECG changes: 30 mL of 10% IV over 10 min, repeat if changes persist. Symptomatic hypocalcaemia: 10–20 mL of 10% IV (max 200 mg/min), may repeat every 6 h.", notes:"Large vein, cardiac monitoring. Does not lower potassium: give shifting and removal treatment too." },
     { cat:"Electrolytes", generic:"Magnesium sulfate", cls:"Electrolyte", brands:["magsulf","mgso4"], dose:"1–2 g IV (arrhythmia). Eclampsia: 4 g load then 1 g/h.", notes:"Monitor reflexes/RR." },
     { cat:"Electrolytes", generic:"Potassium chloride", cls:"Electrolyte", brands:["kcl","potklor"], dose:"20–40 mmol IV in fluids. Peripheral max 10 mmol/h.", notes:"Never IV push. Central line for high rates." },
     { cat:"Electrolytes", generic:"Sodium bicarbonate", cls:"Alkalinising agent", brands:["nahco3","sodabicarb"], dose:"50–100 mEq IV for severe metabolic acidosis / hyperkalaemia.", notes:"" },
@@ -145,7 +145,7 @@
     { cat:"Oncology", generic:"Osimertinib", cls:"EGFR tyrosine kinase inhibitor (3rd generation)", brands:["tagrisso","osimertinib"], dose:"80 mg PO once daily.", notes:"3rd-gen EGFR TKI (Exon 19 del, L858R, T790M). QTc prolongation, cardiomyopathy, ILD/pneumonitis." },
     { cat:"Oncology", generic:"Tarlatamab", cls:"DLL3 x CD3 bispecific T-cell engager", brands:["imdelltra","tarlatamab"], dose:"Step-up day 1 (1 mg), day 8 (10 mg), then 10 mg IV q2w.", notes:"DLL3-targeted bispecific for ES-SCLC. Hospitalization and monitoring for cytokine release syndrome (CRS) and ICANS." },
     { cat:"Oncology", generic:"Vorasidenib", cls:"Dual IDH1/IDH2 inhibitor", brands:["voranigo","vorasidenib"], dose:"40 mg PO once daily on empty stomach.", notes:"Dual IDH1/IDH2 inhibitor for IDH-mutant grade 2 diffuse glioma. LFT elevation monitoring." },
-    { cat:"Oncology", generic:"Zolbetuximab", cls:"Claudin-18.2-directed cytolytic antibody", brands:["vyloy","zolbetuximab"], dose:"800 mg/m² loading, then 600 mg/m² IV q3w or 600 mg/m² q2w.", notes:"CLDN18.2-targeted antibody for gastric/GEJ adenocarcinoma with chemotherapy. Nausea/vomiting premedication." }
+    { cat:"Oncology", generic:"Zolbetuximab", cls:"Claudin-18.2-directed cytolytic antibody", brands:["vyloy","zolbetuximab"], dose:"800 mg/m² IV first dose, then 600 mg/m² q3w or 400 mg/m² q2w.", notes:"CLDN18.2-targeted antibody for gastric/GEJ adenocarcinoma with chemotherapy. Nausea/vomiting premedication." }
   ];
 
   /* ---- search helpers (self-contained fuzzy) ---- */

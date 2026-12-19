@@ -162,7 +162,7 @@ MUSCLES = [
     ('flexor_pollicis_brevis', ['FJ1514', 'FJ1469', 'FJ1469M'], ['trapezium', 'trapezoid', 'capitate'], ['th_p']),
     ('opponens_pollicis', ['FJ1501'], ['trapezium'], ['mc1']),
     ('adductor_pollicis', ['FJ1481', 'FJ1515'], ['mc2', 'mc3', 'capitate'], ['th_p']),
-    ('palmaris_brevis', [], [], []),
+    ('palmaris_brevis', ['GEN:palmaris_brevis'], ['pisiform', 'hamate'], ['mc5']),
     ('abductor_digiti_minimi', ['FJ1466'], ['pisiform'], ['f5_p']),
     ('flexor_digiti_minimi_brevis', ['FJ1470'], ['hamate'], ['f5_p']),
     ('opponens_digiti_minimi', ['FJ1482'], ['hamate'], ['mc5']),
@@ -174,6 +174,60 @@ GROUP['hand_soft'] = ['mc2', 'mc3', 'mc4', 'mc5', 'capitate', 'hamate', 'trapezi
 
 
 ZA_REF = ('humerus', 'ZA_Humerus_r')
+
+# Palmaris brevis: no 3D source has it (BodyParts3D and Z-Anatomy both leave it out). It is modelled here as a thin sheet
+# lying where the texts put it: from the ulnar border of the palmar aponeurosis (Z-Anatomy) across the palmar surface of
+# the proximal hypothenar muscles (abductor and flexor digiti minimi, BodyParts3D) to the skin of the ulnar border of
+# the hand. About 1 mm thick, 1.5 mm above the hypothenar muscles, over the proximal 45% of the hypothenar eminence.
+def _palmaris_brevis():
+    zh, zt, _ = za_part(ZA_REF[1]); off = BONE[ZA_REF[0]]['pos'].mean(0) - weld(zh, zt)[0].mean(0)
+    ap, at, _ = za_part('ZA_Palmar_aponeurosis_r'); ap = weld(ap + off, at)[0]
+    H = np.concatenate([weld(*load(fj))[0] for fj in ('FJ1466', 'FJ1470')])
+    # the hand's own frame: proximal (towards the wrist), palmar (bones -> aponeurosis), ulnar (2nd -> 5th metacarpal)
+    mcs = np.concatenate([BONE[k]['pos'] for k in ('mc2', 'mc3', 'mc4', 'mc5')])
+    e_p = unit(BONE['capitate']['pos'].mean(0) - BONE['mc3']['pos'][np.argmin(BONE['mc3']['pos'][:, 1])])
+    e_m = ap.mean(0) - mcs.mean(0); e_m = unit(e_m - e_p * np.dot(e_m, e_p))
+    e_u = BONE['mc5']['pos'].mean(0) - BONE['mc2']['pos'].mean(0); e_u = unit(e_u - e_p * np.dot(e_u, e_p) - e_m * np.dot(e_u, e_m))
+    o = mcs.mean(0)
+    to = lambda P: np.stack([(P - o) @ e_u, (P - o) @ e_p, (P - o) @ e_m], 1)       # (ulnar, proximal, palmar)
+    Hl, Al = to(H), to(ap)
+    top, bot = Hl[:, 1].max(), Hl[:, 1].min(); L = top - bot
+    tree = cKDTree(Hl[:, :2])
+    def height(u, v):
+        i = tree.query_ball_point([u, v], 0.005)
+        return Hl[i, 2].max() if i else Hl[tree.query([u, v])[1], 2]
+    nu, nv = 16, 10
+    G = np.zeros((nu, nv, 3))
+    for a in range(nu):
+        v = top - 0.04 * L - (a / (nu - 1)) * 0.45 * L
+        band = Al[np.abs(Al[:, 1] - v) < 0.006]; hb = Hl[np.abs(Hl[:, 1] - v) < 0.004]
+        u_ul = hb[:, 0].max()                                                     # ulnar border of the hand at this level
+        u_ed = band[:, 0].max() if len(band) else hb[:, 0].min()                  # ulnar edge of the palmar aponeurosis
+        u_ed = min(u_ed, u_ul - 0.012)
+        for b in range(nv):
+            u = u_ed + (u_ul - u_ed) * (b / (nv - 1))
+            G[a, b] = [u, v, height(u, v) + 0.0015]
+    for _ in range(3):                                                            # even out the surface it rests on
+        G[1:-1, 1:-1, 2] = (G[:-2, 1:-1, 2] + G[2:, 1:-1, 2] + G[1:-1, :-2, 2] + G[1:-1, 2:, 2] + 4 * G[1:-1, 1:-1, 2]) / 8
+    inner = G.copy(); inner[..., 2] -= 0.001
+    back = lambda Q: o + Q[..., 0:1] * e_u + Q[..., 1:2] * e_p + Q[..., 2:3] * e_m
+    P = np.concatenate([back(G).reshape(-1, 3), back(inner).reshape(-1, 3)])
+    idx = lambda a, b, k: k * nu * nv + a * nv + b
+    T = []
+    for k, flip in ((0, False), (1, True)):
+        for a in range(nu - 1):
+            for b in range(nv - 1):
+                q = [idx(a, b, k), idx(a + 1, b, k), idx(a + 1, b + 1, k), idx(a, b + 1, k)]
+                t1, t2 = [q[0], q[1], q[2]], [q[0], q[2], q[3]]
+                T += [t1[::-1], t2[::-1]] if flip else [t1, t2]
+    for a in range(nu - 1):                                                       # close the long and short edges
+        for b in (0, nv - 1):
+            T += [[idx(a, b, 0), idx(a + 1, b, 0), idx(a + 1, b, 1)], [idx(a, b, 0), idx(a + 1, b, 1), idx(a, b, 1)]]
+    for b in range(nv - 1):
+        for a in (0, nu - 1):
+            T += [[idx(a, b, 0), idx(a, b + 1, 1), idx(a, b + 1, 0)], [idx(a, b, 0), idx(a, b, 1), idx(a, b + 1, 1)]]
+    return prep(P, np.array(T, np.int64), 3000)
+GEN = {'palmaris_brevis': _palmaris_brevis}
 ART = [('FJ3579', 'Subclavian artery'), ('FJ2268', 'Axillary artery'), ('FJ2271', 'Brachial artery'), ('FJ2277', 'Deep brachial artery'),
        ('FJ2294', 'Radial artery'), ('FJ2310', 'Ulnar artery'), ('FJ2275', 'Common interosseous artery'), ('FJ2266', 'Anterior interosseous artery'),
        ('FJ2279', 'Deep palmar arch'), ('FJ2264', 'Anterior circumflex humeral artery'), ('FJ2291', 'Posterior circumflex humeral artery'),
