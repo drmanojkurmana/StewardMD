@@ -393,7 +393,7 @@ try {
         if (size.full) {
           await pickMuscle('masseter', 400);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
-          ok(await ev(`(() => { const r = document.getElementById('amRoots'); return !!r && !r.hidden && /cranial nerve/.test(r.textContent); })()`), `${tag}: masseter says its nerve is a cranial nerve`);
+          ok(await ev(`(() => { const r = document.getElementById('amRoots'); return !!r && !r.hidden && /cranial nerve/.test(r.textContent) && !r.querySelector('.am-rt'); })()`), `${tag}: masseter says its nerve is a cranial nerve (no unlit strip)`);
           await shot(`${tag}-masseter-nerve`);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]');
           await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);

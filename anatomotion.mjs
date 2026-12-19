@@ -709,7 +709,8 @@ function frameFor(E) {
   let dir = back ? new THREE.Vector3(-0.55, 0.18, -1) : new THREE.Vector3(-0.75, 0.16, 0.95);
   if (frame === 'hand') dir = back ? new THREE.Vector3(-0.25, 0.25, -1) : new THREE.Vector3(-0.3, 0.2, 1);
   if (frame === 'foot') dir = sole ? new THREE.Vector3(-0.35, -0.9, 0.3) : new THREE.Vector3(-0.55, 0.6, 0.75);
-  if (trunk) dir = above ? new THREE.Vector3(-0.2, 1, 0.45) : back ? new THREE.Vector3(-0.45, 0.15, -1) : new THREE.Vector3(-0.6, 0.12, 1);
+  // the pelvic floor is seen from in front and below: from above the rib cage would be in the way
+  if (trunk) dir = above ? new THREE.Vector3(-0.25, -0.7, 0.65) : back ? new THREE.Vector3(-0.45, 0.15, -1) : new THREE.Vector3(-0.6, 0.12, 1);
   if (head) dir = back ? new THREE.Vector3(-0.5, 0.15, -1) : side ? new THREE.Vector3(-1, 0.1, 0.35) : new THREE.Vector3(-0.45, 0.05, 1);
   const r = Math.max(sz.length() * 0.5, 0.05);
   const fov = E.camera.fov * DEG, asp = Math.max(E.camera.aspect || 1, 0.2);
@@ -878,6 +879,8 @@ function rootsHtml(f) {
   const info = limbInfo(f.limb || 'upper_limb');
   let roots = info.roots || ROOTS;
   const chip = r => '<span class="am-rt' + (lit[r] ? ' on' : '') + '" style="--lit:' + (lit[r] || 0) + '">' + r + '</span>';
+  // a muscle of the trunk or neck with a cranial nerve shows the note alone (its own strip would be all unlit)
+  if (info.window && none) return '<div class="am-rootnote">Motor supply is a cranial nerve, not the spinal roots.</div>';
   if (info.window && !none) {
     const idx = roots.map((r, i) => lit[r] ? i : -1).filter(i => i >= 0), a = idx[0], b = idx[idx.length - 1];
     if (b - a + 1 > 8) return '<div class="am-rootrow" aria-label="Spinal nerve roots">' + chip(roots[a]) + '<span class="am-rtto">to</span>' + chip(roots[b]) + '</div>';
