@@ -147,7 +147,12 @@
     h.push('<div class="rmd-card">');
     h.push('<h3>Ethics committee</h3>');
     var refVal = String(st.rec.reference || "").trim();
-    var isJunkRef = !!refVal && (/(.)\1{4,}/.test(refVal) || /^(test|demo|sample|placeholder|none|nil|na|n\/a|xxx+|12345|abcde)$/i.test(refVal) || refVal.length < 4);
+    var isJunkRef = !!refVal && (
+      /(.)\1{4,}/.test(refVal) ||
+      /^(test|demo|sample|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(refVal) ||
+      /\/0{3,}$/.test(refVal) ||
+      refVal.length < 4
+    );
     if (st.rec.status === "none" && refVal) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1">Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>');
     }

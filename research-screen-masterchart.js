@@ -3449,9 +3449,17 @@
     var cleanedRows = [];
     var rejected = [];
     var normalizedUnits = 0;
+    var convertedDoseUnits = 0;
+    var summaryLabelRe = /^(?:grand\s*total|sub\s*-?\s*total|total|average|avg|mean|median|mode|std\.?\s*dev\.?|sd|sum|count|min|max|range|summary|footer)$/i;
     for (var r = 0; r < rawRows.length; r++) {
       var row = rawRows[r].slice();
       var pid = idIdx >= 0 ? String(row[idIdx] || "").trim() : ("Row " + (r + 1));
+      var firstCell = String(row[0] == null ? "" : row[0]).trim();
+      var idCell = idIdx >= 0 ? pid : firstCell;
+      if (summaryLabelRe.test(idCell) || summaryLabelRe.test(firstCell)) {
+        rejected.push({ row: r + 1, id: idCell || firstCell || ("Row " + (r + 1)), reason: "Summary/footer row (" + (idCell || firstCell) + ") skipped so it does not skew patient averages" });
+        continue;
+      }
       var pidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
       if (idIdx >= 0 && pidKey) {
         if (seenIds[pidKey]) {
@@ -3481,8 +3489,23 @@
           rejected.push({ row: r + 1, id: pid, reason: "Missing value (" + rawAge + ") in age" });
           continue;
         }
+        var ageCompMatch = /^(\d+(?:\.\d+)?)\s*(?:yrs?|years?|y)\s+(\d+(?:\.\d+)?)\s*(?:mos?|months?|m)$/i.exec(rawAge);
+        var ageMoMatch = /^(\d+(?:\.\d+)?)\s*(?:mos?|months?|m)$/i.exec(rawAge);
         var ageUnitMatch = /^(\d+(?:\.\d+)?)\s*(?:yrs?|years?|y)$/i.exec(rawAge);
-        if (ageUnitMatch) {
+        if (ageCompMatch) {
+          var yVal = Number(ageCompMatch[1]);
+          var mVal = Number(ageCompMatch[2]);
+          if (isFinite(yVal) && isFinite(mVal) && mVal >= 0 && mVal < 120) {
+            row[ageIdx] = String(Math.round((yVal + mVal / 12) * 100) / 100);
+            normalizedUnits++;
+          }
+        } else if (ageMoMatch) {
+          var moOnly = Number(ageMoMatch[1]);
+          if (isFinite(moOnly) && moOnly >= 0) {
+            row[ageIdx] = String(Math.round((moOnly / 12) * 100) / 100);
+            normalizedUnits++;
+          }
+        } else if (ageUnitMatch) {
           row[ageIdx] = ageUnitMatch[1];
           normalizedUnits++;
         }
@@ -3503,9 +3526,18 @@
           continue;
         }
         var doseNoComma = rawDose.replace(/(\d),(?=\d{3}(?:\b|\D))/g, "$1");
-        var unitMatch = /^(\d+(?:\.\d+)?)\s*(?:mg|mcg|g|ml|iu)(?:\s*\/\s*(?:day|kg|hr|h)|\s+(?:od|bd|tds|qid|hs))?$/i.exec(doseNoComma);
+        var unitMatch = /^(\d+(?:\.\d+)?)\s*(mg|mcg|ug|g|gm|ml|iu)(?:\s*\/\s*(?:day|kg|hr|h)|\s+(?:od|bd|tds|qid|hs))?$/i.exec(doseNoComma);
         if (unitMatch) {
-          row[doseIdx] = unitMatch[1];
+          var dVal = Number(unitMatch[1]);
+          var dUnit = String(unitMatch[2] || "").toLowerCase();
+          if (dUnit === "g" || dUnit === "gm") {
+            dVal = Math.round(dVal * 1000 * 1000) / 1000;
+            convertedDoseUnits++;
+          } else if (dUnit === "mcg" || dUnit === "ug") {
+            dVal = Math.round((dVal / 1000) * 10000) / 10000;
+            convertedDoseUnits++;
+          }
+          row[doseIdx] = String(dVal);
           normalizedUnits++;
         } else if (isFinite(Number(doseNoComma))) {
           if (doseNoComma !== rawDose) {
@@ -3540,6 +3572,7 @@
       cleanCount: finalRows.length,
       rejected: rejected,
       normalizedUnits: normalizedUnits,
+      convertedDoseUnits: convertedDoseUnits,
       skippedBannerRows: (parseMeta && parseMeta.skippedBannerRows) || 0,
       skippedBlankRows: (parseMeta && parseMeta.skippedBlankRows) || 0,
       meanAge: ageN ? Math.round((ageSum / ageN) * 100) / 100 : null,
@@ -3573,6 +3606,9 @@
       var statParts = [];
       if (cs.meanAge != null) statParts.push("Mean age: " + cs.meanAge);
       if (cs.meanDose != null) statParts.push("Mean dose: " + cs.meanDose + " mg");
+      if (cs.convertedDoseUnits) {
+        h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Converted ' + cs.convertedDoseUnits + ' mixed dose unit(s) to mg (g x 1000, mcg / 1000) before averaging.</p>';
+      }
       if (statParts.length) {
         h += '  <div class="rmd-banner rmd-banner-info" role="status">Recomputed from ' + mc.rows.length + ' clean rows: ' + esc(statParts.join(" | ")) + '</div>';
       }
