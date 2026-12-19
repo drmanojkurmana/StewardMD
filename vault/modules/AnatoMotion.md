@@ -70,3 +70,19 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   the mesh's own long axis when both ends sit on the same bones (pyramidalis, short spinal muscles).
 - Roots strip: limb `window: true` shows only the stretch around the muscle's roots; more than 8 levels reads "T1 to L5".
 - Bracing and the pelvic floor move no joint, so those muscles only glow and bulge (excluded from the shortening test).
+
+## Head and neck (2026-12-19, stage 4)
+- 43 muscles in 5 regions: front and side of the neck (sternocleidomastoid, 3 scalenes, longus colli and capitis,
+  platysma), hyoid and larynx (4 suprahyoid, 4 infrahyoid), back of the neck (splenius x2, semispinalis capitis and
+  cervicis, longissimus capitis, iliocostalis cervicis, 4 suboccipital), chewing (masseter, temporalis, both pterygoids),
+  face (14: frontal belly, orbicularis oculi and oris, corrugator, procerus, nasalis, the lip and mouth-corner muscles,
+  mentalis). Pack `head-neck.<sha8>.bin.gz` (~4.6 MB, server only), `LIMB=head` with `anatomotion_limb_head.py`, facts
+  `anatomotion_head_data.py` -> /mnt/project-files/kinetiq/head-neck.json. Muscles are Z-Anatomy apart from semispinalis
+  capitis and the two posterior recti (BodyParts3D); bones, teeth and arteries BodyParts3D.
+- Rig (20 segments): base (T1, T2, manubrium, clavicles, scapula), right 1st and 2nd ribs, C7 to C3 and the axis
+  (flex, lat, rot), atlas (`aa.rot` on the dens), skull (`ao.flex`, `ao.lat`), mandible (`tmj.open` about an axis near the
+  mandibular foramina so the condyles glide forward; `tmj_p.prot` slide; `tmj_s.side` about the left condyle), hyoid and
+  larynx (slides), and six hidden face markers (mouth corner, upper lip, lower lip, chin, eyebrow, root of the nose).
+  `slide(c, d)` in the limb file makes a joint that moves a point along a direction (1 degree is about 1 cm).
+- Cranial nerve muscles keep an empty root string; the strip then shows the cranial nerve note.
+- Closing the eyes, pursing the lips and flaring the nostrils move no bone: glow and bulge only (not in the shortening test).

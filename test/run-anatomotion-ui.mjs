@@ -169,7 +169,7 @@ async function openModule() {
   await ev(`(window.ANATOMOTION.isOpen() && window.ANATOMOTION.close(), 1)`);
   await sleep(200);
   await ev(`(window.ANATOMOTION.open({ from: 'home' }), 1)`);
-  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 124`, 30000);
+  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 167`, 30000);
   await ev(`(document.fonts && document.fonts.ready ? document.fonts.ready.then(() => 1) : 1)`);
   await sleep(500);
   return up;
@@ -228,8 +228,8 @@ try {
       if (BEFORE) continue;
 
       /* Module home */
-      ok(await openModule(), `${tag}: AnatoMotion opens with all 124 muscles listed (arm, leg and trunk)`);
-      ok(await ev(`document.querySelectorAll('.am-root.on .am-hero').length === 3 && /Open the 3D leg/.test(document.querySelector('.am-root.on .am-home').innerText) && /Open the 3D trunk/.test(document.querySelector('.am-root.on .am-home').innerText)`), `${tag}: an upper limb, a lower limb and a back and trunk card`);
+      ok(await openModule(), `${tag}: AnatoMotion opens with all 167 muscles listed (arm, leg, trunk, head and neck)`);
+      ok(await ev(`document.querySelectorAll('.am-root.on .am-hero').length === 4 && ['leg', 'trunk', 'head and neck'].every((n) => document.querySelector('.am-root.on .am-home').innerText.includes('Open the 3D ' + n))`), `${tag}: a card for each part of the body`);
       const bgHome = await ev(`getComputedStyle(document.querySelector('.am-root.on')).backgroundColor`);
       ok(dark ? bgHome === 'rgb(7, 9, 13)' : bgHome === 'rgb(245, 245, 247)', `${tag}: module home follows the app's ${dark ? 'dark' : 'light'} mode (${bgHome})`);
       let bad = await ev(CONTRAST('.am-root.on .am-home'));
@@ -374,6 +374,34 @@ try {
         }
         await pickMuscle('biceps_brachii', 400);
         ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back after the trunk`);
+      }
+
+      /* Head and neck: its own pack (cervical spine, skull, jaw, hyoid, face markers) */
+      await pickMuscle('sternocleidomastoid', 400);
+      const hnBuilt = await until(`${T}.engine && ${T}.engine.built && ${T}.engine.limb === 'head_neck' && document.getElementById('amLoading').hidden`, 90000);
+      ok(hnBuilt, `${tag}: a neck muscle loads the 3D head and neck`);
+      if (hnBuilt) {
+        const hp = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length, hid: ${T}.engine.bones.filter((x) => !x.visible).length })`);
+        ok(hp.b === 53 && hp.m === 43 && hp.hid === 6, `${tag}: 53 bones (six hidden face markers) and 43 head and neck muscles built (${JSON.stringify(hp)})`);
+        for (const id of size.full ? ['sternocleidomastoid', 'scalenus_anterior', 'splenius_capitis', 'digastric', 'masseter', 'temporalis', 'zygomaticus_major', 'occipitofrontalis'] : ['sternocleidomastoid', 'masseter']) {
+          await pickMuscle(id, 2200);
+          await until(`(${DRAWN}).then((d) => !!d && d.lit > 0.02)`, 15000);
+          const d = await ev(DRAWN);
+          ok(d && d.lit > 0.02, `${tag}: ${id} draws (${JSON.stringify(d)})`);
+          await shot(`${tag}-${id}`);
+        }
+        if (size.full) {
+          await pickMuscle('masseter', 400);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
+          ok(await ev(`(() => { const r = document.getElementById('amRoots'); return !!r && !r.hidden && /cranial nerve/.test(r.textContent); })()`), `${tag}: masseter says its nerve is a cranial nerve`);
+          await shot(`${tag}-masseter-nerve`);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]');
+          await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
+          await shot(`${tag}-masseter-card`);
+          await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(200);
+        }
+        await pickMuscle('biceps_brachii', 400);
+        ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back after the head`);
       }
 
       /* Back: viewer -> module home -> closed */

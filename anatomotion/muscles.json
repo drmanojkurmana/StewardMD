@@ -7,7 +7,8 @@
   "Moore, Clinically Oriented Anatomy",
   "Snell, Clinical Anatomy by Regions",
   "B D Chaurasia, Human Anatomy (Vol 1)",
-  "B D Chaurasia, Human Anatomy (Vol 2)"
+  "B D Chaurasia, Human Anatomy (Vol 2)",
+  "B D Chaurasia, Human Anatomy (Vol 3)"
  ],
  "limbs": [
   {
@@ -72,6 +73,23 @@
     "S3",
     "S4",
     "S5"
+   ]
+  },
+  {
+   "id": "head_neck",
+   "name": "Head and neck",
+   "pack": "head-neck.json",
+   "roots": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "T1",
+    "T2"
    ]
   }
  ],
@@ -145,6 +163,31 @@
    "id": "pelvic_floor",
    "name": "Pelvic floor",
    "limb": "trunk"
+  },
+  {
+   "id": "neck_front",
+   "name": "Front and side of the neck",
+   "limb": "head_neck"
+  },
+  {
+   "id": "hyoid",
+   "name": "Hyoid and larynx",
+   "limb": "head_neck"
+  },
+  {
+   "id": "neck_back",
+   "name": "Back of the neck",
+   "limb": "head_neck"
+  },
+  {
+   "id": "jaw",
+   "name": "Chewing",
+   "limb": "head_neck"
+  },
+  {
+   "id": "face",
+   "name": "Face",
+   "limb": "head_neck"
   }
  ],
  "moves": [
@@ -422,6 +465,131 @@
    "id": "pf_lift",
    "label": "Lift the pelvic floor",
    "region": "pelvic_floor"
+  },
+  {
+   "id": "neck_flex",
+   "label": "Bend the head forward",
+   "region": "neck_front"
+  },
+  {
+   "id": "neck_ext",
+   "label": "Look up",
+   "region": "neck_back"
+  },
+  {
+   "id": "neck_lat",
+   "label": "Tilt the head to the right",
+   "region": "neck_front"
+  },
+  {
+   "id": "head_rot_r",
+   "label": "Turn the face to the right",
+   "region": "neck_back"
+  },
+  {
+   "id": "head_rot_l",
+   "label": "Turn the face to the left",
+   "region": "neck_front"
+  },
+  {
+   "id": "nod_back",
+   "label": "Tip the head back a little",
+   "region": "neck_back"
+  },
+  {
+   "id": "deep_breath",
+   "label": "Lift the upper ribs (deep breath in)",
+   "region": "neck_front"
+  },
+  {
+   "id": "jaw_open",
+   "label": "Open the mouth",
+   "region": "jaw"
+  },
+  {
+   "id": "jaw_close",
+   "label": "Bite (close the jaw)",
+   "region": "jaw"
+  },
+  {
+   "id": "jaw_fwd",
+   "label": "Push the jaw forward",
+   "region": "jaw"
+  },
+  {
+   "id": "jaw_back",
+   "label": "Pull the jaw back",
+   "region": "jaw"
+  },
+  {
+   "id": "jaw_left",
+   "label": "Move the jaw to the left",
+   "region": "jaw"
+  },
+  {
+   "id": "swallow",
+   "label": "Swallow (hyoid and larynx go up)",
+   "region": "hyoid"
+  },
+  {
+   "id": "hyoid_down",
+   "label": "Bring the hyoid and larynx down",
+   "region": "hyoid"
+  },
+  {
+   "id": "smile",
+   "label": "Smile",
+   "region": "face"
+  },
+  {
+   "id": "sad",
+   "label": "Turn the mouth corners down",
+   "region": "face"
+  },
+  {
+   "id": "lip_up",
+   "label": "Lift the upper lip",
+   "region": "face"
+  },
+  {
+   "id": "lip_down",
+   "label": "Pull the lower lip down",
+   "region": "face"
+  },
+  {
+   "id": "pout",
+   "label": "Pout (push the lower lip out)",
+   "region": "face"
+  },
+  {
+   "id": "grin",
+   "label": "Grin wide",
+   "region": "face"
+  },
+  {
+   "id": "brow_up",
+   "label": "Raise the eyebrows",
+   "region": "face"
+  },
+  {
+   "id": "frown",
+   "label": "Frown",
+   "region": "face"
+  },
+  {
+   "id": "eyes_shut",
+   "label": "Close the eyes tightly",
+   "region": "face"
+  },
+  {
+   "id": "purse",
+   "label": "Purse the lips",
+   "region": "face"
+  },
+  {
+   "id": "nostrils",
+   "label": "Flare the nostrils",
+   "region": "face"
   }
  ],
  "muscles": [
@@ -5438,6 +5606,1539 @@
    "notes": [
     "Some texts give S3, S4."
    ]
+  },
+  {
+   "id": "sternocleidomastoid",
+   "name": "Sternocleidomastoid",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "lateral neck",
+   "origin": [
+    "Sternal head: front of the manubrium",
+    "Clavicular head: upper surface of the medial third of the clavicle"
+   ],
+   "insertion": [
+    "Lateral surface of the mastoid process and the lateral half of the superior nuchal line"
+   ],
+   "nerve": "Spinal accessory nerve (CN XI); C2, C3 sensory (proprioception)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Occipital and superior thyroid arteries",
+   "actions": [
+    "One side: tilts the head to the same side and turns the face to the opposite side",
+    "Both sides: flex the neck and push the head forward",
+    "Lifts the sternum in forced breathing in when the head is fixed"
+   ],
+   "how": "The landmark muscle of the neck, dividing it into front and back triangles. You see it stand out when you turn the head.",
+   "clinical": "A short, fibrous muscle at birth gives congenital torticollis (wry neck); testing it checks the accessory nerve.",
+   "daily": "Turning the head to look over your shoulder.",
+   "gym": "Neck flexion with light resistance.",
+   "joints": [
+    "cervical spine",
+    "atlanto-occipital"
+   ],
+   "roles": {
+    "neck_lat": 1,
+    "head_rot_l": 1,
+    "neck_flex": 1,
+    "deep_breath": 0.5
+   },
+   "move": "neck_lat",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "scalenus_anterior",
+   "name": "Scalenus anterior",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "scalene muscles",
+   "origin": [
+    "Anterior tubercles of the transverse processes of C3 to C6"
+   ],
+   "insertion": [
+    "Scalene tubercle on the inner border of the 1st rib"
+   ],
+   "nerve": "Anterior rami of cervical nerves",
+   "roots": "C4, C5, C6",
+   "rootsLit": {
+    "C4": 1,
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Ascending cervical artery",
+   "actions": [
+    "Lifts the 1st rib in deep breathing in",
+    "Bends the neck to the same side",
+    "Turns the neck to the opposite side"
+   ],
+   "how": "A key landmark: the subclavian vein passes in front of it, the subclavian artery and brachial plexus behind it.",
+   "clinical": "A tight scalene or a cervical rib can press on the brachial plexus and subclavian artery (thoracic outlet syndrome).",
+   "daily": "Deep breathing in, tilting the head.",
+   "gym": "Breathing drills, neck side bends.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "deep_breath": 1,
+    "neck_lat": 0.5,
+    "neck_flex": 0.5
+   },
+   "move": "deep_breath",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "scalenus_medius",
+   "name": "Scalenus medius",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "scalene muscles",
+   "origin": [
+    "Posterior tubercles of the transverse processes of C2 to C7"
+   ],
+   "insertion": [
+    "Upper surface of the 1st rib, behind the groove for the subclavian artery"
+   ],
+   "nerve": "Anterior rami of cervical nerves",
+   "roots": "C3 to C8",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1,
+    "C5": 1,
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Ascending and transverse cervical arteries",
+   "actions": [
+    "Lifts the 1st rib in deep breathing in",
+    "Bends the neck to the same side"
+   ],
+   "how": "The largest scalene. The roots of the brachial plexus and the subclavian artery pass in front of it.",
+   "clinical": "The dorsal scapular and long thoracic nerves pierce it, so it is a site of nerve entrapment.",
+   "daily": "Deep breathing in.",
+   "gym": "Breathing drills, neck side bends.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "deep_breath": 1,
+    "neck_lat": 1
+   },
+   "move": "deep_breath",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "scalenus_posterior",
+   "name": "Scalenus posterior",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "scalene muscles",
+   "origin": [
+    "Posterior tubercles of the transverse processes of C4 to C6"
+   ],
+   "insertion": [
+    "Outer surface of the 2nd rib"
+   ],
+   "nerve": "Anterior rami of cervical nerves",
+   "roots": "C6, C7, C8",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Ascending and superficial cervical arteries",
+   "actions": [
+    "Lifts the 2nd rib in deep breathing in",
+    "Bends the neck to the same side"
+   ],
+   "how": "The smallest and deepest scalene, often blended with scalenus medius.",
+   "clinical": "Works hard with the other scalenes when breathing is laboured (as in an asthma attack).",
+   "daily": "Deep breathing in.",
+   "gym": "Breathing drills.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "deep_breath": 1,
+    "neck_lat": 0.5
+   },
+   "move": "deep_breath",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "longus_colli",
+   "name": "Longus colli",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "prevertebral muscles",
+   "origin": [
+    "Bodies of T1 to T3 and C5 to C7, and transverse processes of C3 to C6"
+   ],
+   "insertion": [
+    "Anterior arch of the atlas, bodies of C2 to C4 and transverse processes of C5 and C6"
+   ],
+   "nerve": "Anterior rami of cervical nerves",
+   "roots": "C2 to C6",
+   "rootsLit": {
+    "C2": 1,
+    "C3": 1,
+    "C4": 1,
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Inferior thyroid, ascending cervical and vertebral arteries",
+   "actions": [
+    "Flexes the neck (tucks the chin)",
+    "Steadies the cervical spine"
+   ],
+   "how": "Lies on the front of the vertebral bodies, behind the throat. It holds the neck curve steady.",
+   "clinical": "Weak deep neck flexors are part of forward head posture; it is strained in whiplash.",
+   "daily": "Tucking the chin in.",
+   "gym": "Chin tucks.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_flex": 1
+   },
+   "move": "neck_flex",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "longus_capitis",
+   "name": "Longus capitis",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "prevertebral muscles",
+   "origin": [
+    "Anterior tubercles of the transverse processes of C3 to C6"
+   ],
+   "insertion": [
+    "Basilar part of the occipital bone"
+   ],
+   "nerve": "Anterior rami of cervical nerves",
+   "roots": "C1, C2, C3",
+   "rootsLit": {
+    "C1": 1,
+    "C2": 1,
+    "C3": 1
+   },
+   "blood": "Ascending pharyngeal and ascending cervical arteries",
+   "actions": [
+    "Flexes the head on the neck",
+    "Turns the head to the same side"
+   ],
+   "how": "A broad band in front of the upper cervical spine, running up to the base of the skull.",
+   "clinical": "Calcific tendinitis of longus colli or capitis is a rare cause of sudden neck pain and painful swallowing.",
+   "daily": "Nodding the head forward.",
+   "gym": "Chin tucks.",
+   "joints": [
+    "atlanto-occipital",
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_flex": 1
+   },
+   "move": "neck_flex",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "platysma",
+   "name": "Platysma",
+   "limb": "head_neck",
+   "region": "neck_front",
+   "group": "superficial neck",
+   "origin": [
+    "Fascia over the upper part of pectoralis major and deltoid"
+   ],
+   "insertion": [
+    "Lower border of the mandible, skin of the lower face and the corner of the mouth"
+   ],
+   "nerve": "Cervical branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Submental and suprascapular arteries",
+   "actions": [
+    "Tightens the skin of the neck",
+    "Pulls the corner of the mouth and the lower lip down",
+    "Helps open the jaw"
+   ],
+   "how": "A thin sheet in the skin of the neck. It stands out as vertical bands when you grimace.",
+   "clinical": "Kept as a separate layer when neck wounds are closed, so the scar does not tether to deeper tissue.",
+   "daily": "Grimacing, showing a strained expression.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "sad": 0.5,
+    "lip_down": 0.5,
+    "jaw_open": 0.5
+   },
+   "move": "sad",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "digastric",
+   "name": "Digastric",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "suprahyoid muscles",
+   "origin": [
+    "Posterior belly: mastoid notch of the temporal bone"
+   ],
+   "insertion": [
+    "Anterior belly: digastric fossa of the mandible",
+    "The two bellies are joined by a tendon held to the hyoid by a fibrous sling"
+   ],
+   "nerve": "Posterior belly: facial nerve (CN VII); anterior belly: nerve to mylohyoid (CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Posterior auricular, occipital and submental arteries",
+   "actions": [
+    "Opens the jaw (with the hyoid fixed)",
+    "Lifts the hyoid in swallowing"
+   ],
+   "how": "Two bellies with different nerves, because they come from different pharyngeal arches.",
+   "clinical": "Its two bellies and the mandible outline the submandibular triangle.",
+   "daily": "Opening the mouth wide, swallowing.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "jaw_open": 1,
+    "swallow": 0.5
+   },
+   "move": "jaw_open",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "stylohyoid",
+   "name": "Stylohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "suprahyoid muscles",
+   "origin": [
+    "Back of the styloid process"
+   ],
+   "insertion": [
+    "Body of the hyoid, where it meets the greater horn"
+   ],
+   "nerve": "Facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial and occipital arteries",
+   "actions": [
+    "Pulls the hyoid up and back in swallowing"
+   ],
+   "how": "A slim muscle that splits around the digastric tendon before it reaches the hyoid.",
+   "clinical": "A long, calcified stylohyoid ligament (Eagle syndrome) can cause throat pain on swallowing.",
+   "daily": "Swallowing.",
+   "gym": "No direct gym work.",
+   "joints": [],
+   "roles": {
+    "swallow": 1
+   },
+   "move": "swallow",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "mylohyoid",
+   "name": "Mylohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "suprahyoid muscles",
+   "origin": [
+    "Mylohyoid line of the mandible"
+   ],
+   "insertion": [
+    "Body of the hyoid and a midline raphe"
+   ],
+   "nerve": "Nerve to mylohyoid (branch of the inferior alveolar nerve, CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Lingual, submental and mylohyoid arteries",
+   "actions": [
+    "Lifts the floor of the mouth, the tongue and the hyoid in swallowing",
+    "Helps open the jaw"
+   ],
+   "how": "The two mylohyoids form a sling, the muscular floor of the mouth.",
+   "clinical": "Infection spreading below it into the floor of the mouth and neck is Ludwig angina, which can block the airway.",
+   "daily": "Swallowing, pushing the tongue up.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "swallow": 1,
+    "jaw_open": 0.5
+   },
+   "move": "swallow",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "geniohyoid",
+   "name": "Geniohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "suprahyoid muscles",
+   "origin": [
+    "Inferior mental spine (genial tubercle) of the mandible"
+   ],
+   "insertion": [
+    "Front of the body of the hyoid"
+   ],
+   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Lingual artery",
+   "actions": [
+    "Pulls the hyoid up and forward",
+    "Helps open the jaw"
+   ],
+   "how": "A short strap above the mylohyoid. It widens the throat by pulling the hyoid forward.",
+   "clinical": "Pulling the hyoid forward helps keep the airway open; it is part of the action targeted in some sleep apnoea treatments.",
+   "daily": "Swallowing.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "swallow": 1,
+    "jaw_open": 0.5
+   },
+   "move": "swallow",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "sternohyoid",
+   "name": "Sternohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "infrahyoid (strap) muscles",
+   "origin": [
+    "Back of the manubrium and the medial end of the clavicle"
+   ],
+   "insertion": [
+    "Lower border of the body of the hyoid"
+   ],
+   "nerve": "Ansa cervicalis",
+   "roots": "C1, C2, C3",
+   "rootsLit": {
+    "C1": 1,
+    "C2": 1,
+    "C3": 1
+   },
+   "blood": "Superior thyroid artery",
+   "actions": [
+    "Pulls the hyoid down after swallowing"
+   ],
+   "how": "A thin strap muscle next to the midline in front of the larynx.",
+   "clinical": "The strap muscles are lifted or divided to reach the thyroid gland in thyroid surgery.",
+   "daily": "Returning the hyoid after a swallow.",
+   "gym": "No direct gym work.",
+   "joints": [],
+   "roles": {
+    "hyoid_down": 1
+   },
+   "move": "hyoid_down",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "sternothyroid",
+   "name": "Sternothyroid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "infrahyoid (strap) muscles",
+   "origin": [
+    "Back of the manubrium, below the sternohyoid"
+   ],
+   "insertion": [
+    "Oblique line of the thyroid cartilage"
+   ],
+   "nerve": "Ansa cervicalis",
+   "roots": "C2, C3",
+   "rootsLit": {
+    "C2": 1,
+    "C3": 1
+   },
+   "blood": "Superior thyroid artery",
+   "actions": [
+    "Pulls the larynx down"
+   ],
+   "how": "Lies under the sternohyoid, close against the thyroid gland.",
+   "clinical": "It limits upward growth of an enlarged thyroid, so a goitre spreads down behind the sternum.",
+   "daily": "Lowering the larynx for a deep voice.",
+   "gym": "No direct gym work.",
+   "joints": [],
+   "roles": {
+    "hyoid_down": 1
+   },
+   "move": "hyoid_down",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "thyrohyoid",
+   "name": "Thyrohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "infrahyoid (strap) muscles",
+   "origin": [
+    "Oblique line of the thyroid cartilage"
+   ],
+   "insertion": [
+    "Lower border of the greater horn of the hyoid"
+   ],
+   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Superior thyroid artery",
+   "actions": [
+    "Lifts the larynx towards the hyoid (swallowing)",
+    "Pulls the hyoid down when the larynx is fixed"
+   ],
+   "how": "A short continuation of the sternothyroid, from the thyroid cartilage up to the hyoid.",
+   "clinical": "Lifting the larynx under the tongue base helps close the airway when you swallow.",
+   "daily": "Swallowing.",
+   "gym": "No direct gym work.",
+   "joints": [],
+   "roles": {
+    "swallow": 0.5,
+    "hyoid_down": 0.5
+   },
+   "move": "swallow",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "omohyoid",
+   "name": "Omohyoid",
+   "limb": "head_neck",
+   "region": "hyoid",
+   "group": "infrahyoid (strap) muscles",
+   "origin": [
+    "Inferior belly: upper border of the scapula near the suprascapular notch"
+   ],
+   "insertion": [
+    "Superior belly: lower border of the body of the hyoid (the two bellies meet at a tendon held to the clavicle)"
+   ],
+   "nerve": "Ansa cervicalis",
+   "roots": "C1, C2, C3",
+   "rootsLit": {
+    "C1": 1,
+    "C2": 1,
+    "C3": 1
+   },
+   "blood": "Superior thyroid and transverse cervical arteries",
+   "actions": [
+    "Pulls the hyoid down after swallowing",
+    "Tenses the deep fascia over the great vessels of the neck"
+   ],
+   "how": "Two bellies joined by a tendon that crosses the internal jugular vein.",
+   "clinical": "Its intermediate tendon is a surgical landmark for the internal jugular vein and the deep cervical lymph nodes.",
+   "daily": "Returning the hyoid after a swallow.",
+   "gym": "No direct gym work.",
+   "joints": [],
+   "roles": {
+    "hyoid_down": 1
+   },
+   "move": "hyoid_down",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "splenius_capitis",
+   "name": "Splenius capitis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "superficial deep neck muscles",
+   "origin": [
+    "Lower half of the ligamentum nuchae and spinous processes of C7 to T3"
+   ],
+   "insertion": [
+    "Mastoid process and the lateral third of the superior nuchal line"
+   ],
+   "nerve": "Dorsal rami of middle cervical nerves",
+   "roots": "C3, C4",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1
+   },
+   "blood": "Occipital artery",
+   "actions": [
+    "Both sides: extend the head and neck",
+    "One side: turns the face to the same side and bends the neck to the same side"
+   ],
+   "how": "A broad strap lying like a bandage over the deeper neck muscles.",
+   "clinical": "Often tender in tension headache and after whiplash.",
+   "daily": "Looking up, turning the head.",
+   "gym": "Neck extension with light resistance.",
+   "joints": [
+    "cervical spine",
+    "atlanto-occipital"
+   ],
+   "roles": {
+    "neck_ext": 1,
+    "head_rot_r": 1,
+    "neck_lat": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "splenius_cervicis",
+   "name": "Splenius cervicis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "superficial deep neck muscles",
+   "origin": [
+    "Spinous processes of T3 to T6"
+   ],
+   "insertion": [
+    "Posterior tubercles of the transverse processes of C1 to C3"
+   ],
+   "nerve": "Dorsal rami of lower cervical nerves",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Occipital and deep cervical arteries",
+   "actions": [
+    "Both sides: extend the neck",
+    "One side: turns the neck to the same side"
+   ],
+   "how": "The lower part of the splenius, ending on the upper cervical vertebrae instead of the skull.",
+   "clinical": "Strained with splenius capitis in neck sprain.",
+   "daily": "Looking up, turning the head.",
+   "gym": "Neck extension.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_ext": 1,
+    "head_rot_r": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "semispinalis_capitis",
+   "name": "Semispinalis capitis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "transversospinalis",
+   "origin": [
+    "Transverse processes of C7 to T6 and articular processes of C4 to C6"
+   ],
+   "insertion": [
+    "Occipital bone between the superior and inferior nuchal lines"
+   ],
+   "nerve": "Dorsal rami of cervical nerves",
+   "roots": "C1 to C6",
+   "rootsLit": {
+    "C1": 1,
+    "C2": 1,
+    "C3": 1,
+    "C4": 1,
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Occipital and deep cervical arteries",
+   "actions": [
+    "Extends the head",
+    "Turns the face slightly to the opposite side"
+   ],
+   "how": "The thickest muscle of the back of the neck, forming the rounded ridge on each side of the midline.",
+   "clinical": "The greater occipital nerve pierces it, a cause of occipital headache when it is tight.",
+   "daily": "Holding the head up, looking up.",
+   "gym": "Neck extension.",
+   "joints": [
+    "atlanto-occipital",
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_ext": 1,
+    "nod_back": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "semispinalis_cervicis",
+   "name": "Semispinalis cervicis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "transversospinalis",
+   "origin": [
+    "Transverse processes of T1 to T6"
+   ],
+   "insertion": [
+    "Spinous processes of C2 to C5"
+   ],
+   "nerve": "Dorsal rami of cervical nerves",
+   "roots": "C3 to C6",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1,
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Deep cervical artery",
+   "actions": [
+    "Extends the neck",
+    "Turns the neck to the opposite side"
+   ],
+   "how": "Lies under semispinalis capitis and inserts mainly on the large spine of C2.",
+   "clinical": "A major holder of the neck curve; wasted in chronic neck pain.",
+   "daily": "Holding the neck upright.",
+   "gym": "Neck extension.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_ext": 1,
+    "head_rot_l": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "longissimus_capitis",
+   "name": "Longissimus capitis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "erector spinae",
+   "origin": [
+    "Transverse processes of T1 to T5 and articular processes of C4 to C7"
+   ],
+   "insertion": [
+    "Back of the mastoid process"
+   ],
+   "nerve": "Dorsal rami of cervical nerves",
+   "roots": "C3 to C8",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1,
+    "C5": 1,
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Occipital and deep cervical arteries",
+   "actions": [
+    "Extends the head",
+    "Turns the face to the same side and bends the neck to the same side"
+   ],
+   "how": "The top of the longissimus column of erector spinae, reaching up to the skull.",
+   "clinical": "Part of the neck extensors that hold the head against gravity.",
+   "daily": "Looking up.",
+   "gym": "Neck extension.",
+   "joints": [
+    "atlanto-occipital",
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_ext": 0.5,
+    "head_rot_r": 0.5,
+    "neck_lat": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "iliocostalis_cervicis",
+   "name": "Iliocostalis cervicis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "erector spinae",
+   "origin": [
+    "Angles of the 3rd to 6th ribs"
+   ],
+   "insertion": [
+    "Posterior tubercles of the transverse processes of C4 to C6"
+   ],
+   "nerve": "Dorsal rami of cervical and upper thoracic nerves",
+   "roots": "C6 to T2",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1,
+    "C8": 1,
+    "T1": 1,
+    "T2": 1
+   },
+   "blood": "Deep cervical and posterior intercostal arteries",
+   "actions": [
+    "Extends the neck",
+    "Bends the neck to the same side"
+   ],
+   "how": "The top of the iliocostalis column of erector spinae, from the upper ribs to the neck.",
+   "clinical": "Part of the neck extensors.",
+   "daily": "Holding the neck upright.",
+   "gym": "Neck extension.",
+   "joints": [
+    "cervical spine"
+   ],
+   "roles": {
+    "neck_ext": 0.5,
+    "neck_lat": 0.5
+   },
+   "move": "neck_ext",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "rectus_capitis_posterior_major",
+   "name": "Rectus capitis posterior major",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "suboccipital muscles",
+   "origin": [
+    "Spinous process of the axis (C2)"
+   ],
+   "insertion": [
+    "Lateral part of the inferior nuchal line of the occipital bone"
+   ],
+   "nerve": "Suboccipital nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Vertebral and occipital arteries",
+   "actions": [
+    "Extends the head",
+    "Turns the face to the same side"
+   ],
+   "how": "One of four small suboccipital muscles that fine-tune head position, rich in position sensors.",
+   "clinical": "Forms a side of the suboccipital triangle, which holds the vertebral artery and the suboccipital nerve.",
+   "daily": "Small adjustments of the head when reading or tracking.",
+   "gym": "Gentle chin tucks and nods.",
+   "joints": [
+    "atlanto-occipital",
+    "atlanto-axial"
+   ],
+   "roles": {
+    "nod_back": 1,
+    "head_rot_r": 0.5
+   },
+   "move": "nod_back",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "rectus_capitis_posterior_minor",
+   "name": "Rectus capitis posterior minor",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "suboccipital muscles",
+   "origin": [
+    "Posterior tubercle of the atlas (C1)"
+   ],
+   "insertion": [
+    "Medial part of the inferior nuchal line of the occipital bone"
+   ],
+   "nerve": "Suboccipital nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Vertebral and occipital arteries",
+   "actions": [
+    "Extends the head"
+   ],
+   "how": "The smallest suboccipital muscle. A bridge of tissue links it to the dura.",
+   "clinical": "Its link to the dura is one proposed cause of headache from the neck (cervicogenic headache).",
+   "daily": "Small nods of the head.",
+   "gym": "Gentle nods.",
+   "joints": [
+    "atlanto-occipital"
+   ],
+   "roles": {
+    "nod_back": 1
+   },
+   "move": "nod_back",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "obliquus_capitis_superior",
+   "name": "Obliquus capitis superior",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "suboccipital muscles",
+   "origin": [
+    "Transverse process of the atlas (C1)"
+   ],
+   "insertion": [
+    "Occipital bone between the superior and inferior nuchal lines"
+   ],
+   "nerve": "Suboccipital nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Vertebral and occipital arteries",
+   "actions": [
+    "Extends the head",
+    "Bends the head to the same side"
+   ],
+   "how": "A small suboccipital muscle forming the upper outer side of the suboccipital triangle.",
+   "clinical": "Part of the suboccipital triangle, a landmark for the vertebral artery.",
+   "daily": "Small adjustments of the head.",
+   "gym": "Gentle nods.",
+   "joints": [
+    "atlanto-occipital"
+   ],
+   "roles": {
+    "nod_back": 1,
+    "neck_lat": 0.5
+   },
+   "move": "nod_back",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "obliquus_capitis_inferior",
+   "name": "Obliquus capitis inferior",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "suboccipital muscles",
+   "origin": [
+    "Spinous process of the axis (C2)"
+   ],
+   "insertion": [
+    "Transverse process of the atlas (C1)"
+   ],
+   "nerve": "Suboccipital nerve",
+   "roots": "C1",
+   "rootsLit": {
+    "C1": 1
+   },
+   "blood": "Vertebral and occipital arteries",
+   "actions": [
+    "Turns the atlas and the head to the same side"
+   ],
+   "how": "The only \"capitis\" muscle that does not reach the skull. It turns the atlas on the axis.",
+   "clinical": "The greater occipital nerve curls around its lower border, a site of nerve irritation.",
+   "daily": "Turning the head to look sideways.",
+   "gym": "Gentle head turns.",
+   "joints": [
+    "atlanto-axial"
+   ],
+   "roles": {
+    "head_rot_r": 1
+   },
+   "move": "head_rot_r",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "masseter",
+   "name": "Masseter",
+   "limb": "head_neck",
+   "region": "jaw",
+   "group": "muscles of mastication",
+   "origin": [
+    "Lower border and inner surface of the zygomatic arch"
+   ],
+   "insertion": [
+    "Lateral surface of the ramus and angle of the mandible"
+   ],
+   "nerve": "Masseteric nerve (mandibular division of the trigeminal nerve, CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Masseteric artery (from the maxillary artery), facial and transverse facial arteries",
+   "actions": [
+    "Closes the jaw (elevates the mandible)",
+    "Superficial fibres help push the jaw forward"
+   ],
+   "how": "The strongest muscle for its size. You can feel it harden at the angle of the jaw when you clench.",
+   "clinical": "Grows large with tooth grinding (bruxism); spasm (trismus) limits mouth opening in tetanus or a dental infection.",
+   "daily": "Biting and chewing.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "jaw_close": 1,
+    "jaw_fwd": 0.5
+   },
+   "move": "jaw_close",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "temporalis",
+   "name": "Temporalis",
+   "limb": "head_neck",
+   "region": "jaw",
+   "group": "muscles of mastication",
+   "origin": [
+    "Floor of the temporal fossa and the temporal fascia"
+   ],
+   "insertion": [
+    "Coronoid process and the front of the ramus of the mandible"
+   ],
+   "nerve": "Deep temporal nerves (CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Deep temporal arteries (from the maxillary artery), superficial temporal artery",
+   "actions": [
+    "Closes the jaw",
+    "Posterior fibres pull the jaw back"
+   ],
+   "how": "A fan on the side of the skull. You can feel it move above the ear when you clench.",
+   "clinical": "Tenderness here is common in jaw joint disorders and tension headache.",
+   "daily": "Biting and chewing.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "jaw_close": 1,
+    "jaw_back": 1
+   },
+   "move": "jaw_close",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "lateral_pterygoid",
+   "name": "Lateral pterygoid",
+   "limb": "head_neck",
+   "region": "jaw",
+   "group": "muscles of mastication",
+   "origin": [
+    "Upper head: infratemporal surface of the greater wing of the sphenoid",
+    "Lower head: lateral surface of the lateral pterygoid plate"
+   ],
+   "insertion": [
+    "Neck of the mandible (pterygoid fovea), the joint capsule and articular disc of the jaw joint"
+   ],
+   "nerve": "Nerve to lateral pterygoid (CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Pterygoid branches of the maxillary artery",
+   "actions": [
+    "Pulls the jaw forward and opens the mouth",
+    "One side: swings the jaw to the opposite side (grinding)"
+   ],
+   "how": "The only chewing muscle that opens the mouth. It pulls the head of the mandible and the disc forward.",
+   "clinical": "Disc problems of the jaw joint (clicking) are linked to its pull on the articular disc.",
+   "daily": "Opening the mouth, chewing side to side.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "jaw_fwd": 1,
+    "jaw_open": 1,
+    "jaw_left": 1
+   },
+   "move": "jaw_fwd",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "medial_pterygoid",
+   "name": "Medial pterygoid",
+   "limb": "head_neck",
+   "region": "jaw",
+   "group": "muscles of mastication",
+   "origin": [
+    "Deep head: medial surface of the lateral pterygoid plate",
+    "Superficial head: tuberosity of the maxilla and the palatine bone"
+   ],
+   "insertion": [
+    "Medial surface of the ramus and angle of the mandible"
+   ],
+   "nerve": "Nerve to medial pterygoid (CN V3)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Pterygoid branches of the maxillary artery",
+   "actions": [
+    "Closes the jaw",
+    "Helps push the jaw forward",
+    "One side: swings the jaw to the opposite side"
+   ],
+   "how": "Sits inside the ramus like a mirror of the masseter outside it, forming a sling around the angle of the jaw.",
+   "clinical": "An inferior alveolar nerve block is given in the space between it and the ramus.",
+   "daily": "Biting and chewing.",
+   "gym": "No direct gym work.",
+   "joints": [
+    "temporomandibular"
+   ],
+   "roles": {
+    "jaw_close": 1,
+    "jaw_fwd": 0.5,
+    "jaw_left": 0.5
+   },
+   "move": "jaw_close",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "occipitofrontalis",
+   "name": "Occipitofrontalis (frontal belly)",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles of the scalp",
+   "origin": [
+    "Epicranial aponeurosis"
+   ],
+   "insertion": [
+    "Skin of the eyebrows and forehead"
+   ],
+   "nerve": "Temporal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Supraorbital, supratrochlear and superficial temporal arteries",
+   "actions": [
+    "Raises the eyebrows and wrinkles the forehead (surprise)"
+   ],
+   "how": "The frontal belly of the scalp muscle; it pulls the eyebrows up against the scalp.",
+   "clinical": "The forehead is spared in a stroke (upper motor neuron facial weakness) but not in Bell palsy, because both sides of the brain supply it.",
+   "daily": "Looking surprised.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "brow_up": 1
+   },
+   "move": "brow_up",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "orbicularis_oculi",
+   "name": "Orbicularis oculi",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the eye",
+   "origin": [
+    "Medial part of the orbital margin and the medial palpebral ligament"
+   ],
+   "insertion": [
+    "Skin around the orbit and the lateral palpebral raphe"
+   ],
+   "nerve": "Temporal and zygomatic branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial, superficial temporal and ophthalmic artery branches",
+   "actions": [
+    "Closes the eyelids: gently (palpebral part) or tightly (orbital part)",
+    "Helps tears drain"
+   ],
+   "how": "A ring of muscle around the eye: the inner ring blinks, the outer ring screws the eye shut.",
+   "clinical": "In facial palsy the eye cannot close, so the cornea dries; this is why the eye is protected after Bell palsy.",
+   "daily": "Blinking, squinting.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "eyes_shut": 1
+   },
+   "move": "eyes_shut",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "corrugator_supercilii",
+   "name": "Corrugator supercilii",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the eye",
+   "origin": [
+    "Medial end of the superciliary arch"
+   ],
+   "insertion": [
+    "Skin of the middle of the eyebrow"
+   ],
+   "nerve": "Temporal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Supraorbital and supratrochlear arteries",
+   "actions": [
+    "Pulls the eyebrows down and together (frowning)"
+   ],
+   "how": "A small muscle under the inner eyebrow that makes the vertical frown lines.",
+   "clinical": "A common target of botulinum toxin for frown lines.",
+   "daily": "Frowning, squinting in bright light.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "frown": 1
+   },
+   "move": "frown",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "procerus",
+   "name": "Procerus",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles of the nose",
+   "origin": [
+    "Fascia over the nasal bone"
+   ],
+   "insertion": [
+    "Skin between the eyebrows"
+   ],
+   "nerve": "Facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Dorsal nasal artery",
+   "actions": [
+    "Pulls the skin between the eyebrows down (horizontal lines at the root of the nose)"
+   ],
+   "how": "A small slip continuous with the frontal belly, over the bridge of the nose.",
+   "clinical": "Treated with corrugator for frown lines.",
+   "daily": "Frowning.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "frown": 0.5
+   },
+   "move": "frown",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "nasalis",
+   "name": "Nasalis",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles of the nose",
+   "origin": [
+    "Maxilla, above the canine and incisor teeth"
+   ],
+   "insertion": [
+    "Nasal cartilages (transverse part over the bridge, alar part to the nostril)"
+   ],
+   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial and dorsal nasal arteries",
+   "actions": [
+    "Alar part widens the nostrils",
+    "Transverse part narrows them"
+   ],
+   "how": "Two small parts over the nose that open and close the nostrils.",
+   "clinical": "Flaring of the nostrils is a sign of breathing difficulty in children.",
+   "daily": "Breathing in hard through the nose.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "nostrils": 1
+   },
+   "move": "nostrils",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "orbicularis_oris",
+   "name": "Orbicularis oris",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Fibres from other facial muscles and the maxilla and mandible near the midline"
+   ],
+   "insertion": [
+    "Skin and mucous membrane of the lips, and the modiolus at each corner of the mouth"
+   ],
+   "nerve": "Buccal and marginal mandibular branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Superior and inferior labial arteries",
+   "actions": [
+    "Closes and purses the lips",
+    "Pushes the lips forward (whistling, kissing)"
+   ],
+   "how": "A ring of muscle in the lips. Many other facial muscles blend into it at the corners of the mouth.",
+   "clinical": "Weakness lets food and drink spill from the corner of the mouth in facial palsy.",
+   "daily": "Whistling, drinking through a straw.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "purse": 1
+   },
+   "move": "purse",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "zygomaticus_major",
+   "name": "Zygomaticus major",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Lateral surface of the zygomatic bone"
+   ],
+   "insertion": [
+    "Corner of the mouth (modiolus)"
+   ],
+   "nerve": "Zygomatic and buccal branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Superior labial artery",
+   "actions": [
+    "Pulls the corner of the mouth up and out (smiling)"
+   ],
+   "how": "The main smiling muscle, running from the cheekbone down to the corner of the mouth.",
+   "clinical": "Loss of the smile on one side is a clear sign of facial nerve palsy.",
+   "daily": "Smiling and laughing.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "smile": 1
+   },
+   "move": "smile",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "zygomaticus_minor",
+   "name": "Zygomaticus minor",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Lateral surface of the zygomatic bone, in front of zygomaticus major"
+   ],
+   "insertion": [
+    "Upper lip, lateral to levator labii superioris"
+   ],
+   "nerve": "Zygomatic and buccal branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Superior labial artery",
+   "actions": [
+    "Lifts the upper lip and deepens the nasolabial fold"
+   ],
+   "how": "A slim slip beside zygomaticus major that lifts the upper lip.",
+   "clinical": "Part of the group that shapes the nasolabial fold.",
+   "daily": "Smiling, sneering.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "lip_up": 0.5,
+    "smile": 0.5
+   },
+   "move": "lip_up",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "levator_labii_superioris",
+   "name": "Levator labii superioris",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Lower margin of the orbit, above the infraorbital foramen"
+   ],
+   "insertion": [
+    "Skin and muscle of the upper lip"
+   ],
+   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial and infraorbital arteries",
+   "actions": [
+    "Lifts the upper lip"
+   ],
+   "how": "A flat muscle from under the eye down to the upper lip.",
+   "clinical": "It covers the infraorbital foramen, the site of an infraorbital nerve block.",
+   "daily": "Showing the upper teeth, sneering.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "lip_up": 1
+   },
+   "move": "lip_up",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "levator_anguli_oris",
+   "name": "Levator anguli oris",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Canine fossa of the maxilla, below the infraorbital foramen"
+   ],
+   "insertion": [
+    "Corner of the mouth (modiolus)"
+   ],
+   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial and infraorbital arteries",
+   "actions": [
+    "Lifts the corner of the mouth"
+   ],
+   "how": "Lies deep to levator labii superioris and helps the smile.",
+   "clinical": "The infraorbital nerve and vessels lie between it and levator labii superioris.",
+   "daily": "Smiling.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "smile": 0.5
+   },
+   "move": "smile",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "risorius",
+   "name": "Risorius",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Parotid fascia and the fascia over the masseter"
+   ],
+   "insertion": [
+    "Corner of the mouth (modiolus)"
+   ],
+   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Facial artery",
+   "actions": [
+    "Pulls the corner of the mouth sideways (a grin)"
+   ],
+   "how": "A thin, often weak band running across the cheek to the corner of the mouth.",
+   "clinical": "Varies a lot between people and may be absent.",
+   "daily": "A wide, tight-lipped grin.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "grin": 1
+   },
+   "move": "grin",
+   "colour": "#c23a2c",
+   "notes": [
+    "Often absent or very thin."
+   ]
+  },
+  {
+   "id": "depressor_anguli_oris",
+   "name": "Depressor anguli oris",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Oblique line of the mandible"
+   ],
+   "insertion": [
+    "Corner of the mouth (modiolus)"
+   ],
+   "nerve": "Marginal mandibular and buccal branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Inferior labial artery",
+   "actions": [
+    "Pulls the corner of the mouth down (sadness)"
+   ],
+   "how": "A triangle running up from the lower jaw to the corner of the mouth.",
+   "clinical": "Injury to the marginal mandibular branch in neck surgery gives an asymmetric smile.",
+   "daily": "A sad face.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "sad": 1
+   },
+   "move": "sad",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "depressor_labii_inferioris",
+   "name": "Depressor labii inferioris",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Oblique line of the mandible, between the symphysis and the mental foramen"
+   ],
+   "insertion": [
+    "Skin and muscle of the lower lip"
+   ],
+   "nerve": "Marginal mandibular branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Inferior labial and mental arteries",
+   "actions": [
+    "Pulls the lower lip down and out"
+   ],
+   "how": "A square sheet beside the chin that turns the lower lip down.",
+   "clinical": "Weak after injury to the marginal mandibular branch, giving an uneven lower lip.",
+   "daily": "Showing the lower teeth.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "lip_down": 1
+   },
+   "move": "lip_down",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "mentalis",
+   "name": "Mentalis",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Incisive fossa of the mandible"
+   ],
+   "insertion": [
+    "Skin of the chin"
+   ],
+   "nerve": "Marginal mandibular branch of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Inferior labial and mental arteries",
+   "actions": [
+    "Lifts and wrinkles the skin of the chin and pushes the lower lip out (pouting)"
+   ],
+   "how": "A small cone in the chin, the only facial muscle that lifts the lower lip.",
+   "clinical": "Overactive mentalis gives a dimpled \"orange peel\" chin.",
+   "daily": "Pouting, doubting.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {
+    "pout": 1
+   },
+   "move": "pout",
+   "colour": "#cc5a1f",
+   "notes": []
   }
  ]
 }
