@@ -469,7 +469,7 @@
       h.push('        <h3 id="rmdNewProjTitle">Create New Research Project</h3>');
       h.push('        <button type="button" class="rmd-btn-close" data-rmd="create-project-cancel" aria-label="Close dialog">&times;</button>');
       h.push('      </div>');
-      h.push('      <form id="rmdNewProjForm" class="rmd-form">');
+      h.push('      <form id="rmdNewProjForm" class="rmd-form" novalidate>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_title">Project Title <span class="rmd-req">*</span></label>');
       h.push('          <input type="text" id="rmd_proj_title" name="title" maxlength="180" placeholder="e.g. SGLT2 Inhibitors in Heart Failure" required autofocus autocomplete="off">');
@@ -496,25 +496,25 @@
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design</label>');
       h.push('          <select id="rmd_proj_type" name="studyType">');
-      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review &amp; Meta-Analysis (PRISMA)</option>');
+      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review (PRISMA)</option>');
       h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
       h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
       h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
-      h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
+      h.push('            <option value="Randomized Controlled Trial">RCT (CONSORT)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
-      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Accuracy Study (STARD)</option>');
-      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
-      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>Postgraduate Dissertation (Thesis)</option>');
+      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Study (STARD)</option>');
+      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study (STROBE)</option>');
+      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>PG Dissertation (Thesis)</option>');
       h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
-      h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');
-      h.push('            <option value="Observational Cohort Synthesis">Observational Cohort Synthesis</option>');
-      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Accuracy Review (STARD)</option>');
+      h.push('            <option value="Randomized Controlled Trials">RCT Review</option>');
+      h.push('            <option value="Observational Cohort Synthesis">Cohort Synthesis</option>');
+      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Review (STARD)</option>');
       h.push('          </select>');
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
-      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="3" maxlength="2000" placeholder="P: Patients with heart failure; I: SGLT2i; C: Placebo or standard care; O: Cardiovascular mortality or hospitalization"></textarea>');
+      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
       h.push('        <div id="rmdProjCreateErr"></div>');
       h.push('        <div class="rmd-modal-footer">');
@@ -614,7 +614,20 @@
         var qInput = form.querySelector("#rmd_proj_q");
 
         var title = (titleInput ? titleInput.value : "").trim();
+        var errBox = form.querySelector("#rmdProjCreateErr");
+        if (errBox) errBox.innerHTML = "";
         if (!title) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="blank">Please enter a project title (for example, "SGLT2 Inhibitors in Heart Failure"). You can rename it anytime.</div>';
+          }
+          if (titleInput) titleInput.focus();
+          return false;
+        }
+        var isJunkTitle = title.length < 4 || /(.)\1{4,}/.test(title) || /^(.)\1{2,}$/i.test(title) || /^(test|demo|sample|example|placeholder|asdf|qwerty|abc|abcde|xyz|title|project|study|\d+)$/i.test(title);
+        if (isJunkTitle) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="junk">This title looks like a placeholder or typo. Use your real study topic (at least a few clear words) so your checklist and manuscript match.</div>';
+          }
           if (titleInput) titleInput.focus();
           return false;
         }

@@ -4752,9 +4752,10 @@
         ? gid === "prisma2020"
         : (!isPrimaryObs && typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
       var flowDone = !isReview || !!(snap && snap.prisma && snap.prisma.studiesIncluded > 0);
+      var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
       var items = [
         { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
-        { done: checklistDone, yes: "The reporting checklist is complete.", no: "Some reporting checklist items are still missing.", screen: "checklist" }
+        { done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" }
       ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
