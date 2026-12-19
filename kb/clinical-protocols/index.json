@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "4c3773be0f2b",
- "count": 276,
+ "version": "8fbf0df29181",
+ "count": 279,
  "subjects": [
   {
    "key": "emergency",
@@ -41,7 +41,7 @@
   {
    "key": "endocrinology",
    "label": "Endocrinology and Diabetes",
-   "count": 16
+   "count": 17
   },
   {
    "key": "neurology",
@@ -71,7 +71,7 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 16
+   "count": 17
   },
   {
    "key": "paediatrics",
@@ -81,7 +81,7 @@
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 13
+   "count": 14
   },
   {
    "key": "urology",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 240
+   "count": 243
   },
   {
    "key": "india",
@@ -3777,6 +3777,31 @@
    "status": "ai_drafted"
   },
   {
+   "id": "hip-fracture",
+   "title": "Hip fracture in adults",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hip fracture",
+    "fracture neck of femur",
+    "neck of femur fracture",
+    "fractured neck of femur",
+    "nof fracture",
+    "femoral neck fracture",
+    "intertrochanteric fracture",
+    "trochanteric fracture",
+    "subtrochanteric fracture",
+    "broken hip"
+   ],
+   "summary": "Give pain relief at once, correct anything that would delay theatre, and operate on the day of admission or the day after. A normal X-ray does not exclude a fracture if the hip is still suspicious (NICE CG124).",
+   "sources": [
+    "NICE 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "hiv-post-exposure-prophylaxis",
    "title": "HIV post-exposure prophylaxis and hepatitis B exposure (adult)",
    "subject": "infectious-disease",
@@ -4871,6 +4896,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "lactational-mastitis",
+   "title": "Mastitis in a breastfeeding mother",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lactational mastitis",
+    "mastitis",
+    "puerperal mastitis",
+    "breastfeeding mastitis",
+    "breast infection while breastfeeding"
+   ],
+   "summary": "Continue breastfeeding and reduce the inflammation first. Add an antibiotic when there are signs of bacterial infection, such as a focal breast area with systemic symptoms. Review at or within 48 hours if not improving (HSE Ireland, reviewed December 2024).",
+   "sources": [
+    "HSE Ireland Antimicrobial Resistance and Infection Control Programme 2026",
+    "NHS Forth Valley 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "menopause",
    "title": "Menopause: diagnosis and hormone replacement therapy",
    "subject": "obstetrics-gynaecology",
@@ -5568,6 +5614,29 @@
     "AHA / AAP 2025",
     "AHA / AAP 2025",
     "Anesth Pain Med (Seoul) 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "painful-diabetic-neuropathy",
+   "title": "Painful diabetic neuropathy",
+   "subject": "endocrinology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "painful diabetic neuropathy",
+    "diabetic neuropathy pain",
+    "diabetic peripheral neuropathic pain",
+    "painful diabetic peripheral neuropathy",
+    "burning feet in diabetes",
+    "diabetic neuropathy"
+   ],
+   "summary": "Offer amitriptyline, duloxetine, gabapentin or pregabalin first. If one does not work or is not tolerated, change to another of the four (NICE CG173). Check kidney function before duloxetine or pregabalin.",
+   "sources": [
+    "NICE 2020",
+    "US label, DailyMed 2016",
+    "US label, DailyMed 2026"
    ],
    "status": "ai_drafted"
   },

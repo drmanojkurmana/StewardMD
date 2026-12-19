@@ -70,7 +70,7 @@ test("model picks among numbered options through the fixed tool", async () => {
     return needleReply(parseInt(line, 10));
   });
   E.setEngine(m);
-  const r = await E.route("show me the resistance patterns antibiogram");
+  const r = await E.route("show me on this phone the resistance patterns antibiogram we all use");
   assert.equal(r && r.kind, "tool"); assert.equal(r.id, "antibiogram"); assert.equal(r.source, "edge");
   assert.equal(m.prompts[0].tools[0].name, "choose_option", "the schema is fixed");
   assert.match(m.prompts[0].prompt, /0\. none of these/);
@@ -78,7 +78,7 @@ test("model picks among numbered options through the fixed tool", async () => {
 
 test("engine.agree: a second call with the options rotated must pick the same option, else pass", async () => {
   store.smd_edge = "1";
-  const q = "show me the resistance patterns antibiogram";
+  const q = "show me on this phone the resistance patterns antibiogram we all use";
   const byTitle = (task) => needleReply(parseInt(task.prompt.split("\n").find((l) => /open: Antibiogram/.test(l)), 10));
   const m = mock(byTitle); m.agree = true; E.setEngine(m);
   const r = await E.route(q);
@@ -90,7 +90,7 @@ test("engine.agree: a second call with the options rotated must pick the same op
 
 test("option 0, out-of-range, wrong tool, low confidence, garbage: all pass through (null)", async () => {
   store.smd_edge = "1";
-  const q = "show me the resistance patterns antibiogram";
+  const q = "show me on this phone the resistance patterns antibiogram we all use";
   for (const reply of [needleReply(0), needleReply(9), { function_calls: [{ name: "other", arguments: { option: 1 } }] }, needleReply(1, 0.2), { nonsense: true }, needleReply(1.5)]) {
     E.setEngine(mock(() => reply));
     assert.equal(await E.route(q), null, JSON.stringify(reply));
@@ -102,10 +102,10 @@ test("engine timeout or failure never blocks: null, caller continues", async () 
   const slow = mock(() => new Promise((r) => setTimeout(() => r(needleReply(1)), 3000)));
   E.setEngine(slow);
   const t0 = Date.now();
-  assert.equal(await E.route("show me the resistance patterns antibiogram"), null);
+  assert.equal(await E.route("show me on this phone the resistance patterns antibiogram we all use"), null);
   assert.ok(Date.now() - t0 < 2500);
   const bad = mock(() => Promise.reject(new Error("crash"))); E.setEngine(bad);
-  assert.equal(await E.route("show me the resistance patterns antibiogram"), null);
+  assert.equal(await E.route("show me on this phone the resistance patterns antibiogram we all use"), null);
 });
 
 test("no candidates: no model call, null", async () => {
@@ -171,7 +171,7 @@ test("Layer 0 widened: an exactly named tool or generic drug, in any of the thre
     assert.equal(r && r.kind, "tool", q); assert.equal(r.id, "antibiogram", q); assert.equal(r.source, "rules", q);
   }
   assert.equal(m.prompts.length, 0, "no model call for an exact name");
-  assert.equal(E.layer0(E.candidates("resistance patterns antibiogram")), false, "extra words: the model decides");
+  assert.equal(E.layer0(E.candidates("on this phone the resistance patterns antibiogram we all use here")), false, "extra words: the model decides");
   assert.equal(E.layer0(E.candidates("do not open antibiogram")), false);
   assert.equal(await E.route("do not open antibiogram"), null, "negation still wins");
 });
@@ -220,7 +220,7 @@ test("rules(): Layer 0 alone, synchronous, for MaiK to call before follow-up res
   const r = E.rules("antibiogram kholo");
   assert.equal(r && r.kind, "tool"); assert.equal(r.id, "antibiogram"); assert.equal(r.source, "rules");
   assert.equal(E.rules("icd code for type 2 diabetes").kind, "icd");
-  assert.equal(E.rules("show me the resistance patterns antibiogram"), null, "not exact: the model path, not rules()");
+  assert.equal(E.rules("show me on this phone the resistance patterns antibiogram we all use"), null, "not exact: the model path, not rules()");
   assert.equal(E.rules("don't open antibiogram"), null, "negation");
   store.smd_edge = "0"; assert.equal(E.rules("antibiogram kholo"), null, "flag off");
   store.smd_edge = "1";

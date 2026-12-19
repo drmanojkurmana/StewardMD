@@ -450,7 +450,7 @@
     h.push('<div class="rmd-form-card">');
     h.push('<div class="rmd-detail-header"><h3 class="rmd-detail-title">' + (st.protocol && !st.startingNew ? "Edit Protocol (saves as v" + ((st.protocol.version || 1) + 1) + ")" : "New Protocol") + '</h3>');
     h.push('<button type="button" class="rmd-btn-close" data-rmd="proto-cancel" aria-label="Cancel editing">&times;</button></div>');
-    h.push('<form id="rmdProtoForm" class="rmd-form">');
+    h.push('<form id="rmdProtoForm" class="rmd-form" novalidate>');
 
     if (canEdit && st.ai) h.push(SMD.ai.barHtml(st.ai, { task: "protocol", label: "protocol" }));
 

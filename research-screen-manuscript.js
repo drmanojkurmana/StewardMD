@@ -9672,7 +9672,7 @@
     /* Stage-matched action buttons */
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
-      h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Download Word (Locked)' : 'Download Word file') + '</button>');
+      h.push('    <button type="button" class="rmd-btn ' + (manGateBlock.blocked ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd="manuscript-export"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Download Word (Locked)' : 'Download Word file') + '</button>');
       var isDemoProjBtn = !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo || isDemoProject(proj)));
       var btnReadinessEval = evaluateSubmissionReadiness(man, proj, true);
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Draft PDF (Locked)' : 'Download Draft PDF') + '</button>');

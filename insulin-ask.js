@@ -182,7 +182,7 @@
       mode = (slots.pmMorning != null || slots.preDinner != null) ? "premixTitr" : "premix";
     else if (slots.steroidMg != null && ctx.steroids && slots.weightKg != null) mode = "steroid";
     else if (has(t, ["sliding scale", "correction scale", "nursing chart", "chart for the nurse"])) mode = "scale";
-    else if (has(t, ["start insulin", "starting insulin", "begin insulin", "initiate", "start on insulin", "insulin naive", "never had insulin"]))
+    else if (has(t, ["start insulin", "insulin to start", "insulin should i start", "starting insulin", "begin insulin", "initiate", "start on insulin", "insulin naive", "never had insulin"]))
       mode = dxType === "t1" ? "inpatient" : "basalT2";
     else if (has(t, ["admit", "admitted", "admission"]) && slots.weightKg != null) mode = "inpatient";
     else if (slots.curBasal != null && (slots.fasting != null || has(t, ["titrate", "adjust", "increase", "change the dose"]))) mode = "titrate";

@@ -123,7 +123,7 @@
   }
   // The pass guard: a negation or a clinical order. Runs before rules and the model.
   // A PrepNucleus practice request ("start 10 mcqs on digoxin") names a drug but is no order.
-  function guarded(text) { var t = String(text || ""); return NEGATION.test(t) || (ordered(t) && !mcqAsk(t)); }
+  function guarded(text) { var t = String(text || ""); return NEGATION.test(t) || (ordered(t) && !mcqAsk(t) && !toolAsk(t)); }
   var ICD_CUE = /\b(icd(?:\s*-?\s*1[01])?|icd10|icd11|diagnosis code|code for)\b/i;
   // The Search ICD tool's own name ("navigate to search icd", "icd search kholo"): only a term after
   // "for" / "of" is a lookup ("search icd for sepsis"); the rest is navigation, never an ICD term.
@@ -200,6 +200,66 @@
   // An explicit request to open something ("open antibiogram", "antibiogram kholo", "icu teruvu").
   var OPEN_RE = /\b(open|launch|kholo|khol|kholna|teruvu|teravu|terichu|chupinchu)\b|\b(go|take me)\s+to\b/i;
 
+  /* Asks a tool answers (owner, 2026-12-19: "all tools should be integrated"). Each opens by rule, with the request's
+   * own words passed on. Clinical questions that only mention the tool's subject ("insulin in DKA") are not here. */
+  function toolAsk(text) {
+    var s = lower(text).replace(/[?.!]+\s*$/, "").trim(), n = s.split(/\s+/).length;
+    if (!s || n > 14 || DOSE_RE.test(s) || NEGATION.test(s)) return null;
+    if (/\binsulin\b|\bsliding scale\b/.test(s) && !/\b(dka|hhs|ketoacid\w*|hyperkal\w*|potassium|side effects?|types?\s+of|mechanism|storage|which|why|when)\b/.test(s) &&
+        /\bsliding scale\b|\bcalculat\w*|\bhow (?:much|many)\b|\binsulin dose\b|\bdose of insulin\b|\bcorrection dose\b/.test(s)) return "insulin";
+    if (n <= 9 && /\bantibiogram\b/.test(s) && content(s).some(function (w) { return w !== "antibiogram" && !NAV[w]; })) return "antibiogram";   // the bare name is matched below
+    if (/\b(sensitiv\w*|suscept\w*|resistan\w*)\b/.test(s) && /\blocal\b|\b(?:my|our|this)\s+(?:hospital|icu|ward|centre|center)\b/.test(s)) return "antibiogram";
+    if (/^(?:please\s+)?(?:check|open|show)?\s*(?:me\s+)?(?:the\s+)?(?:drug[\s-]*(?:drug\s+)?)?interactions?(?:\s+(?:checker|check))?$/.test(s)) return "interactions";
+    if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+)?icu$/.test(s)) return "icu";
+    if (/^(?:open|show)?\s*(?:me\s+)?(?:the\s+)?growth charts?$/.test(s)) return "neo:growth";
+    if (n <= 8 && /^(?:what(?:'s| is| are)\s+)?(?:the\s+)?normal\s+[a-z0-9 ]+\s+(?:range|values?|levels?)$/.test(s) &&
+        !/\b(pregnan\w*|neonat\w*|newborns?|infants?|bab(?:y|ies)|child(?:ren)?|preterm)\b/.test(s)) return "adultref";
+    // A child's dose by weight AND age: with no age the dose calculator shows adult doses, so MaiK answers that one.
+    if (/\bdos(?:e|age)\b/.test(s) && /\b(child|kid|boy|girl|paediatric|pediatric)\b/.test(s)) {
+      try {
+        var d = G.SMD_DRUGLINK.drugsIn(text, { fuzzy: true }), u = G.SMD_CPARAMS.parse(text).usable;
+        var rest = G.SMD_CPARAMS.stripValues(s).split(/[^a-z0-9]+/).filter(function (w) { return w && !STOP[w] && !CALC_FILL[w] && !/^(dose|dosage|child|kid|boy|girl|paediatric|pediatric|syrup|oral|iv)$/.test(w); });
+        if (d.length === 1 && u.weight_kg && u.age_years && u.age_years.value < 18 && rest.length === lower(d[0].typed).split(/\s+/).length) return "dosecalc";
+      } catch (e) {}
+    }
+    return null;
+  }
+  // Talk around a calculator request, in the three languages. Never a clinical word: "crcl 25 enoxaparin dose" must pass.
+  var CALC_FILL = { his: 1, her: 1, he: 1, she: 1, him: 1, they: 1, their: 1, are: 1, has: 1, have: 1, had: 1, patient: 1, pt: 1, patients: 1, tell: 1, give: 1, whats: 1, s: 1,
+    value: 1, compute: 1, estimate: 1, male: 1, female: 1, man: 1, woman: 1, lady: 1, gentleman: 1, year: 1, years: 1, yr: 1, yrs: 1, yo: 1, old: 1, age: 1, aged: 1,
+    tall: 1, weight: 1, height: 1, using: 1, formula: 1, calculator: 1, score: 1, how: 1, much: 1, bp: 1, kya: 1, hai: 1, kitna: 1, batao: 1, bata: 1, entha: 1, cheppu: 1, cheppandi: 1, kindly: 1 };
+  // What doctors type for a calculator whose title shares its words with others.
+  var CALC_ALIAS = { "crcl": "crcl", "cr cl": "crcl", "creatinine clearance": "crcl", "creat clearance": "crcl", "cockcroft gault": "crcl", "egfr": "ckdepi", "gfr": "ckdepi", "ckd epi": "ckdepi",
+    "qtc": "qtc", "corrected qt": "qtc", "corrected sodium": "corr_na", "corrected na": "corr_na", "bsa": "bsa", "body surface area": "bsa", "osmolality": "osm", "serum osmolality": "osm",
+    "ibw": "ibw", "ideal body weight": "ibw", "ideal body": "ibw", "bmi": "bmi", "curb65": "curb65", "curb 65": "curb65", "abg": "abg_analyzer", "due date": "edd", "edd": "edd", "pregnancy due date": "edd",
+    "chadsvasc": "chadsvasc", "cha2ds2 vasc": "chadsvasc", "cha2ds2vasc": "chadsvasc", "map": "map" };
+  var CALC_CUE = /\b(calculat\w*|compute|score|tell|batao|cheppu|cheppandi)\b/i;
+  function calcWords(s) { return norm(s).split(" ").filter(function (w) { return w && !STOP[w] && !CALC_FILL[w]; }); }
+  /* "his age is 53 and creat is 1.0 weight is 63kgs tell crcl": a calculator's name, the patient's values and nothing
+   * else. Anything left over (a drug, "dose", a number tied to the name: "egfr 25") means the value is GIVEN, not asked.
+   * CrCl with no weight is answered by CKD-EPI 2021 (owner, 2026-12-19); under 18 neither applies, so Schwartz. */
+  function calcAsk(text) {
+    var P = G.SMD_CPARAMS, M = G.MEDCALC, F = G.SMD_CALC_PREFILL;
+    if (!P || !P.stripValues || !M || !M.get || !F || String(text || "").length > 200) return null;
+    var w = calcWords(P.stripValues(text)), id = null, n, i;
+    if (!w.length || w.length > 12) return null;
+    for (n = Math.min(3, w.length); n >= 1 && !id; n--) for (i = 0; i + n <= w.length && !id; i++) {
+      var k = w.slice(i, i + n).join(" ");
+      if (Object.prototype.hasOwnProperty.call(CALC_ALIAS, k)) { id = CALC_ALIAS[k]; w.splice(i, n); }
+    }
+    if (!id || !M.get(id)) return null;   // any other calculator: the exact-title rules below, as before
+    var pf = F.forText(id, text), used = {};
+    (pf ? pf.used : []).forEach(function (u) { norm(u.source_text).split(" ").forEach(function (x) { used[x] = 1; }); });
+    w = w.filter(function (x) { return !used[x]; });
+    // "curb65 78 confused rr 32": a bare number among three or more read values is an unlabelled age, left unfilled.
+    if (w.length === 1 && /^\d{2}$/.test(w[0]) && pf && pf.used.length >= 3) w = [];
+    if (w.length || (!pf && !CALC_CUE.test(text))) return null;
+    var note = "", r = P.parse(text), u = r.usable, said = function (f) { return u[f] || r.ambiguous.indexOf(f) > -1 || r.records.concat(r.rejected).some(function (x) { return x.field === f; }); };
+    if ((id === "crcl" || id === "ckdepi") && u.age_years && u.age_years.value < 18) { id = "schwartz"; note = "Under 18: the bedside Schwartz formula is used. It needs height."; }
+    else if (id === "crcl" && u.age_years && u.scr_mg_dl && !said("weight_kg")) { id = "ckdepi"; note = "No weight given, so this is eGFR by CKD-EPI 2021, not creatinine clearance. Add the weight for CrCl (Cockcroft-Gault)."; }
+    var c = M.get(id); return c ? { kind: "calculator", id: id, title: c.title, exact: true, note: note } : null;
+  }
+
   function candidates(text, _retry) {
     var out = [], seen = {}, q = String(text || "");
     var P = G.SMD_CPARAMS, M = G.MEDCALC, S = G.SMD_SEARCH;
@@ -209,6 +269,14 @@
     var mq = mcqAsk(q);
     if (mq) return [{ kind: "start_mcq", id: mq.mode + ":" + (mq.topic || ""), title: mcqTitle(mq), exact: true, mcq: mq }];
 
+    if (!_retry) {
+      var ca = null; try { ca = calcAsk(q); } catch (e) { ca = null; }
+      if (ca) return [ca];
+      var ta = toolAsk(q), ti = null;
+      if (ta && S && S.providers) S.providers().forEach(function (p) { try { if (p.cat === "tools" && p.items) p.items().forEach(function (it) { if (it.id === ta) ti = it; }); } catch (e) {} });
+      if (ti && (typeof G.SMD_MAIK_TOOL_OPENABLE !== "function" || G.SMD_MAIK_TOOL_OPENABLE(ta))) return [{ kind: "tool", id: ta, title: ti.title, exact: true, go: true }];
+    }
+
     // Words that are kept ("s/f", "r-ipi", "phq-2" keep their single letters and digits).
     var pw = norm(bare).split(" ").filter(function (w) { return w && !STOP[w]; });
     // A scheme package ask holds the first place an ICD request would, and there is no ICD option.
@@ -217,7 +285,7 @@
     else if (ICD_CUE.test(q)) {
       var src = bare;
       if (ICD_TOOL.test(bare)) { var tm = bare.match(/\b(?:for|of)\b([\s\S]*)$/i); src = tm ? tm[1] : ""; }
-      var term = src.replace(ICD_CUE, " ").replace(/\b(what(?:'s| is)?|the|of|for|please|give|me)\b/gi, " ").replace(/\s+/g, " ").trim();
+      var term = src.replace(ICD_CUE, " ").replace(/\b(what(?:'s| is)?|the|of|for|please|give|find|tell|get|me)\b/gi, " ").replace(/\s+/g, " ").trim();
       // "search icd", "take me to icd search": the request is for the screen, not a code lookup.
       // Stop words only decide whether a term is left; they are never removed from it ("open
       // fracture of tibia" is not "fracture tibia": an open fracture has its own codes).
@@ -442,7 +510,10 @@
     if (c.kind === "calculator") {
       var F = G.SMD_CALC_PREFILL;
       try { r.prefill = F && F.forText ? F.forText(c.id, text) : null; } catch (e) { r.prefill = null; }
+      if (c.note) r.note = c.note;
+      r.go = !!(r.prefill && r.prefill.used.length && !r.prefill.notStated.length && !r.prefill.skipped.length);   // every input read: open it filled in
     }
+    if (c.go) r.go = true;
     if (c.drug) r.drug = c.drug;
     if (c.pages) r.pages = c.pages;
     if (c.scheme) r.scheme = c.scheme;
@@ -518,7 +589,7 @@
   function autoEngine() { return null; }
 
   var API = {
-    route: route, rules: rules, candidates: candidates, schemeAsk: schemeAsk, mcqParse: mcqParse, mcqAsk: mcqAsk, startMcq: startMcq, spell: spell, openVerb: function (t) { return OPEN_RE.test(String(t || "")); }, layer0: layer0, negated: guarded, ordered: function (t) { return ordered(String(t || "")); }, enabled: flagOn, available: available, setEngine: setEngine,
+    route: route, rules: rules, candidates: candidates, schemeAsk: schemeAsk, toolAsk: toolAsk, mcqParse: mcqParse, mcqAsk: mcqAsk, startMcq: startMcq, spell: spell, openVerb: function (t) { return OPEN_RE.test(String(t || "")); }, layer0: layer0, negated: guarded, ordered: function (t) { return ordered(String(t || "")); }, enabled: flagOn, available: available, setEngine: setEngine,
     autoEngine: autoEngine,
     engineChoice: engineChoice, setEngineChoice: setEngineChoice, engineName: function () { return engine ? engine.name : null; }, promptFor: promptFor, SYSTEM: SYSTEM, optionFrom: optionFrom,
     TOOL_SCHEMA: TOOL_SCHEMA, stats: function () { return JSON.parse(JSON.stringify(stats)); },
