@@ -9069,18 +9069,50 @@
         }
         var gUpMeta = (man && man.guidelineUploadMeta) || null;
         var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
+        var curRouteG = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+        var isExt03Route = /case|thesis|dissertation|cross/.test(curRouteG);
+        var autoOpenGuideline = (gSt !== "VERIFIED_BY_USER_UPLOAD" && isExt03Route);
         var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
-          ? SMD.phase1.loadJournalProfile(proj && (proj.studyType || proj.study_type))
+          ? SMD.phase1.loadJournalProfile(curRouteG)
           : null;
-        h.push('    <details data-rmd="guideline-verify-details" style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);font-size:12px;">');
-        h.push('      <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Target Journal Guidelines Verification (' + esc(gSt) + ')</summary>');
-        h.push('      <div style="margin-top:6px;display:grid;gap:6px;">');
+        var gPreview = (gUpMeta && gUpMeta.extractedLimits) || (st.guidelineDraft && st.guidelineDraft.extractedLimits) || null;
+        var gDraftText = (st.guidelineDraft && st.guidelineDraft.text != null) ? st.guidelineDraft.text : ((gUpMeta && gUpMeta.pastedText) || "");
+        var gDraftUrl = (st.guidelineDraft && st.guidelineDraft.url != null) ? st.guidelineDraft.url : ((gUpMeta && gUpMeta.sourceUrl) || (curGProf && curGProf.sourceUrl) || "");
+        h.push('    <details data-rmd="guideline-verify-details"' + (autoOpenGuideline || st.guidelineDraft ? ' open' : '') + ' style="padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-card,#fff);font-size:12.5px;">');
+        h.push('      <summary style="cursor:pointer;font-weight:700;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>Journal / University Limits (2 min setup)</span><span class="rmd-badge ' + (gSt === "VERIFIED_BY_USER_UPLOAD" ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' + esc(gSt === "VERIFIED_BY_USER_UPLOAD" ? "Verified" : "Needs upload") + '</span></summary>');
+        h.push('      <div style="margin-top:8px;display:grid;gap:8px;">');
         if (curGProf && curGProf.sourceUrl) {
-          h.push('        <div>Official guidelines URL: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
+          h.push('        <div style="color:var(--rmd-mut);font-size:12px;">Default link: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
         }
-        h.push('        <div style="color:var(--rmd-mut);">If automated fetch hits a publisher 403/JS wall, open the link above, copy the word/table limits paragraph, and paste it below (>= 40 chars).</div>');
-        h.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official journal word count, abstract limit, and table/figure limit rules here...">' + esc((gUpMeta && gUpMeta.pastedText) || "") + '</textarea>');
-        h.push('        <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="readiness-verify-guideline-paste">Verify Pasted Guidelines</button>' + (gUpMeta && gUpMeta.fileSha256 ? ('<span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>') : '') + '</div>');
+        h.push('        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">');
+        h.push('          <input type="url" id="rmd_qf_guideline_url" class="rmd-input" placeholder="Paste https:// journal guidelines URL" value="' + esc(gDraftUrl) + '" style="flex:1 1 180px;min-height:40px;font-size:12.5px;">');
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-fetch-guideline-url" style="min-height:40px;">Fetch page</button>');
+        h.push('        </div>');
+        h.push('        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
+        h.push('          <label class="rmd-btn rmd-btn-subtle rmd-btn-sm" for="rmd_qf_guideline_file" style="min-height:40px;display:inline-flex;align-items:center;cursor:pointer;">Upload PDF / HTML / TXT</label>');
+        h.push('          <input type="file" id="rmd_qf_guideline_file" accept=".pdf,.txt,.html,.htm,.md,application/pdf,text/plain,text/html" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">');
+        if (st.guidelineDraft && st.guidelineDraft.fileName) {
+          h.push('          <span style="font-size:11.5px;color:var(--rmd-ink);font-weight:600;overflow-wrap:anywhere;">' + esc(st.guidelineDraft.fileName) + '</span>');
+        }
+        h.push('        </div>');
+        h.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If a publisher blocks reading (e.g. HTTP 403), save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
+        h.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official abstract word count, main text limit, references, and table/figure limits...">' + esc(gDraftText) + '</textarea>');
+        h.push('        <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
+        h.push('          <div style="font-weight:600;font-size:12px;color:var(--rmd-ink);">Preview &amp; confirm limits before saving</div>');
+        h.push('          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">');
+        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc((gPreview && gPreview.maxAbstractWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc((gPreview && gPreview.maxMainWords) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc((gPreview && gPreview.maxReferences) || "") + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+        h.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gPreview && gPreview.referenceStyle === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gPreview && gPreview.referenceStyle === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gPreview && gPreview.referenceStyle === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gPreview && gPreview.referenceStyle === "apa" ? ' selected' : '') + '>APA</option></select></label>');
+        h.push('          </div>');
+        h.push('          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">');
+        h.push('            <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-preview-guideline" style="min-height:38px;">Preview limits</button>');
+        h.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste" style="min-height:38px;">Confirm &amp; Bind Guidelines</button>');
+        if (gUpMeta && gUpMeta.fileSha256) {
+          h.push('            <span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA-256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>');
+        }
+        h.push('          </div>');
+        h.push('        </div>');
         h.push('      </div>');
         h.push('    </details>');
         if (st.pendingMessyReport && st.pendingMessyCsv) {
@@ -11052,25 +11084,154 @@
       };
     }
 
+    function stripGuidelineHtml(raw) {
+      return String(raw || "")
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<\/(p|div|li|tr|h[1-6]|br)>/gi, "\n")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/[ \t]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    var btnFetchGUrl = container.querySelector('[data-rmd="readiness-fetch-guideline-url"]');
+    if (btnFetchGUrl) {
+      btnFetchGUrl.onclick = function () {
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var uVal = urlEl ? String(urlEl.value || "").trim() : "";
+        if (!/^https:\/\//i.test(uVal)) {
+          st.exportNotice = "Enter a valid https:// journal or university guidelines link, or paste/upload the rules below.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
+        st.exportNotice = "Reading official guidelines page...";
+        st.exportNoticeKind = "info";
+        render(container);
+        var reqFn = (SMD.api && typeof SMD.api.request === "function")
+          ? SMD.api.request("POST", "/v1/guidelines/fetch", { url: uVal })
+          : Promise.reject(new Error("offline"));
+        reqFn.then(function (data) {
+          var txt = (data && data.plainTextExcerpt) || "";
+          var ext = (data && data.extractedLimits) || (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText ? SMD.phase1.parseGuidelineLimitsFromText(txt) : null);
+          st.guidelineDraft = {
+            url: uVal,
+            text: txt,
+            fileName: "",
+            liveAutoFetchStatus: (data && data.status) || "UNVERIFIED",
+            extractedLimits: ext
+          };
+          st.exportNotice = (data && data.note) || (txt ? "Page captured. Review the numbers below and tap Confirm & Bind Guidelines." : "Could not read that page automatically. Paste or upload the rules below.");
+          st.exportNoticeKind = (data && data.status === "CAPTURED_LIVE_200") ? "info" : "warn";
+          render(container);
+        }, function () {
+          st.guidelineDraft = { url: uVal, text: (st.guidelineDraft && st.guidelineDraft.text) || "", fileName: "", liveAutoFetchStatus: "FETCH_OFFLINE_OR_UNAUTH", extractedLimits: null };
+          st.exportNotice = "Could not fetch that link automatically right now. Open it in your browser, save as PDF or copy the limits paragraph, and paste/upload it below.";
+          st.exportNoticeKind = "warn";
+          render(container);
+        });
+      };
+    }
+
+    var gFileEl = container.querySelector("#rmd_qf_guideline_file");
+    if (gFileEl) {
+      gFileEl.onchange = function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        var isPdf = /\.pdf$/i.test(f.name) || String(f.type || "").toLowerCase() === "application/pdf";
+        reader.onload = function () {
+          var txt = "";
+          if (isPdf && SMD.gates && typeof SMD.gates.inspectPdfBytes === "function") {
+            var meta = SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name);
+            txt = String((meta && meta.extractedText) || "").trim();
+          } else {
+            var raw = String(reader.result || "");
+            txt = /\.html?$/i.test(f.name) ? stripGuidelineHtml(raw) : raw.trim();
+          }
+          var ext = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(txt) : null;
+          var urlEl = container.querySelector("#rmd_qf_guideline_url");
+          st.guidelineDraft = {
+            url: urlEl ? String(urlEl.value || "").trim() : "",
+            text: txt.slice(0, 8000),
+            fileName: f.name,
+            liveAutoFetchStatus: "USER_FILE_UPLOAD",
+            extractedLimits: ext
+          };
+          st.exportNotice = txt.length >= 40
+            ? ("Loaded " + f.name + " (" + (ext && ext.foundFields ? ext.foundFields.length : 0) + " limit field(s) detected). Check the preview below and confirm.")
+            : ("Loaded " + f.name + ", but text could not be read cleanly (it may be a scanned image PDF). Paste the limits paragraph below and confirm.");
+          st.exportNoticeKind = txt.length >= 40 ? "info" : "warn";
+          render(container);
+        };
+        if (isPdf) reader.readAsArrayBuffer(f);
+        else reader.readAsText(f);
+      };
+    }
+
+    var btnPreviewG = container.querySelector('[data-rmd="readiness-preview-guideline"]');
+    if (btnPreviewG) {
+      btnPreviewG.onclick = function () {
+        var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var rawTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var cleanTxt = /<[a-z][\s\S]*>/i.test(rawTxt) ? stripGuidelineHtml(rawTxt) : rawTxt;
+        var ext = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(cleanTxt) : null;
+        st.guidelineDraft = {
+          url: urlEl ? String(urlEl.value || "").trim() : "",
+          text: cleanTxt,
+          fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || "",
+          liveAutoFetchStatus: (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "USER_MANUAL_PASTE",
+          extractedLimits: ext
+        };
+        st.exportNotice = (ext && ext.foundFields && ext.foundFields.length)
+          ? ("Preview ready: found " + ext.foundFields.join(", ") + ". Edit any number if needed, then tap Confirm & Bind Guidelines.")
+          : "No numeric limits matched automatically. Type the limits you see in the boxes below, then tap Confirm & Bind Guidelines.";
+        st.exportNoticeKind = "info";
+        render(container);
+      };
+    }
+
     var btnVerifyPaste = container.querySelector('[data-rmd="readiness-verify-guideline-paste"]');
     if (btnVerifyPaste) {
       btnVerifyPaste.onclick = function () {
         var manObj = syncQuickFixInputsToMan();
         var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
-        var pasteTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var absEl = container.querySelector("#rmd_qf_gl_abs");
+        var mainEl = container.querySelector("#rmd_qf_gl_main");
+        var refsEl = container.querySelector("#rmd_qf_gl_refs");
+        var styleEl = container.querySelector("#rmd_qf_gl_style");
+        var rawPaste = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var pasteTxt = /<[a-z][\s\S]*>/i.test(rawPaste) ? stripGuidelineHtml(rawPaste) : rawPaste;
+        var chosenUrl = urlEl ? String(urlEl.value || "").trim() : "";
         var curProjG = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
         var stypeG = (curProjG && (curProjG.studyType || curProjG.study_type)) || "cohort";
         if (SMD.phase1 && typeof SMD.phase1.verifyManualGuidelinePaste === "function") {
           var profG = SMD.phase1.loadJournalProfile(stypeG);
+          if (chosenUrl) profG.sourceUrl = chosenUrl;
+          var parsedAuto = SMD.phase1.parseGuidelineLimitsFromText ? SMD.phase1.parseGuidelineLimitsFromText(pasteTxt) : {};
+          var userAbs = absEl && absEl.value ? parseInt(absEl.value, 10) : parsedAuto.maxAbstractWords;
+          var userMain = mainEl && mainEl.value ? parseInt(mainEl.value, 10) : parsedAuto.maxMainWords;
+          var userRefs = refsEl && refsEl.value ? parseInt(refsEl.value, 10) : parsedAuto.maxReferences;
+          var userStyle = (styleEl && styleEl.value) ? styleEl.value : (parsedAuto.referenceStyle || "");
+          if (userAbs && isFinite(userAbs)) profG.maxAbstractWords = userAbs;
+          if (userMain && isFinite(userMain)) profG.maxMainWords = userMain;
+          if (userRefs && isFinite(userRefs)) profG.maxReferences = userRefs;
+          if (userStyle) profG.referenceStyle = userStyle;
           var signerG = (Array.isArray(manObj.authors) && manObj.authors[0] ? manObj.authors[0] : "Corresponding Author") + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : "");
           var gRes = SMD.phase1.verifyManualGuidelinePaste(profG, {
+            fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || ((stypeG || "journal") + "-manual-paste.txt"),
             pastedText: pasteTxt,
             confirmedBy: signerG,
             sessionId: st.authSessionId || ("rmd_sess_" + Date.now()),
             confirmedAt: new Date().toISOString()
           }, { title: manObj.title || "", studyType: stypeG });
           var prevMeta = (manObj.guidelineUploadMeta && typeof manObj.guidelineUploadMeta === "object") ? manObj.guidelineUploadMeta : {};
-          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
+          var preservedLiveStatus = (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
           var limCheck = null;
           if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
             var pMetrics = (manObj.verifiedManuscriptMetrics && typeof manObj.verifiedManuscriptMetrics === "object")
@@ -11080,19 +11241,27 @@
           }
           manObj.guidelineUploadMeta = {
             pastedText: pasteTxt,
+            fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || ((stypeG || "journal") + "-manual-paste.txt"),
             fileSha256: gRes.userUploadedGuidelineSha256 || "",
             limitsVerifiedStatus: gRes.limitsVerifiedStatus || "UNVERIFIED",
             limitsVerifiedDate: gRes.limitsVerifiedDate || null,
             liveAutoFetchStatus: preservedLiveStatus,
             guidelineVerificationPath: gRes.ok ? "GUIDED_MANUAL_ENTRY_COMPLETED" : "UNVERIFIED_LIVE_BLOCKED",
-            sourceUrl: (gRes.profile && gRes.profile.sourceUrl) || "",
+            sourceUrl: chosenUrl || (gRes.profile && gRes.profile.sourceUrl) || "",
+            extractedLimits: {
+              maxAbstractWords: userAbs || null,
+              maxMainWords: userMain || null,
+              maxReferences: userRefs || null,
+              referenceStyle: userStyle || ""
+            },
             boundLimitsCheck: limCheck,
             issues: gRes.issues || [],
             uploadProvenance: gRes.uploadProvenance || null
           };
+          if (gRes.ok) st.guidelineDraft = null;
           saveLocalManuscript(activeProjectId() || st.projectId, manObj);
           st.exportNotice = gRes.ok
-            ? "Official journal guideline excerpt verified from your manual paste."
+            ? ("Official guidelines verified & bound (SHA-256: " + String(gRes.userUploadedGuidelineSha256 || "").slice(0, 12) + "...).")
             : (gRes.issues && gRes.issues[0] ? gRes.issues[0].message : "Paste at least 40 characters of non-stub official guidelines.");
           st.exportNoticeKind = gRes.ok ? "info" : "warn";
           render(container);

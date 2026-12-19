@@ -2468,6 +2468,62 @@
     };
   }
 
+  function parseGuidelineLimitsFromText(rawText) {
+    var t = String(rawText || "");
+    var out = {
+      maxAbstractWords: null,
+      maxMainWords: null,
+      maxReferences: null,
+      maxTables: null,
+      maxFigures: null,
+      referenceStyle: "",
+      foundFields: []
+    };
+    function pickNum(patterns) {
+      for (var i = 0; i < patterns.length; i++) {
+        var m = patterns[i].exec(t);
+        if (m && m[1]) {
+          var n = parseInt(String(m[1]).replace(/,/g, ""), 10);
+          if (isFinite(n) && n > 0 && n < 100000) return n;
+        }
+      }
+      return null;
+    }
+    var abs = pickNum([
+      /abstract[^.\n]{0,60}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{2,4})\s*words/i,
+      /([\d,]{2,4})\s*(?:-|\s)?word\s+(?:structured\s+)?abstract/i,
+      /abstract\s*[:\-]\s*([\d,]{2,4})\s*words/i
+    ]);
+    if (abs && abs >= 50 && abs <= 1500) { out.maxAbstractWords = abs; out.foundFields.push("maxAbstractWords"); }
+    var main = pickNum([
+      /(?:main\s+text|manuscript|body(?:\s+text)?|article\s+text|text(?:\s+count)?)[^.\n]{0,60}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{3,6})\s*words/i,
+      /word\s+count[^.\n]{0,40}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{3,6})/i,
+      /([\d,]{3,6})\s*words\s+(?:excluding|maximum|max\.?)/i
+    ]);
+    if (main && main >= 250 && main <= 80000) { out.maxMainWords = main; out.foundFields.push("maxMainWords"); }
+    var refs = pickNum([
+      /(?:references|citations)[^.\n]{0,50}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{1,4})/i,
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*([\d,]{1,4})\s*references/i
+    ]);
+    if (refs && refs >= 5 && refs <= 1000) { out.maxReferences = refs; out.foundFields.push("maxReferences"); }
+    var tbl = pickNum([
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*(\d{1,2})\s*tables/i,
+      /tables[^.\n]{0,30}?(?:limit|max(?:imum)?|up\s+to)\s*(\d{1,2})/i
+    ]);
+    if (tbl && tbl >= 1 && tbl <= 50) { out.maxTables = tbl; out.foundFields.push("maxTables"); }
+    var fig = pickNum([
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*(\d{1,2})\s*figures/i,
+      /tables\s+(?:and|or)\s+(\d{1,2})\s*figures/i,
+      /figures[^.\n]{0,30}?(?:limit|max(?:imum)?|up\s+to)\s*(\d{1,2})/i
+    ]);
+    if (fig && fig >= 1 && fig <= 50) { out.maxFigures = fig; out.foundFields.push("maxFigures"); }
+    if (/\bvancouver\b/i.test(t)) { out.referenceStyle = "vancouver"; out.foundFields.push("referenceStyle"); }
+    else if (/\bama\s+style\b|\bama\s+manual\b|\bamerican medical association\b/i.test(t)) { out.referenceStyle = "ama"; out.foundFields.push("referenceStyle"); }
+    else if (/\bharvard\b/i.test(t)) { out.referenceStyle = "harvard"; out.foundFields.push("referenceStyle"); }
+    else if (/\bapa\s*(?:7|6|style)\b/i.test(t)) { out.referenceStyle = "apa"; out.foundFields.push("referenceStyle"); }
+    return out;
+  }
+
   function verifyManualGuidelinePaste(profile, pasteMeta, context) {
     var p = profile || {};
     var u = pasteMeta || {};
@@ -2886,6 +2942,7 @@
     checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
     verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
     verifyManualGuidelinePaste: verifyManualGuidelinePaste,
+    parseGuidelineLimitsFromText: parseGuidelineLimitsFromText,
     getSha256: getSha256,
     derivePilotPersonaOutcome: derivePilotPersonaOutcome,
     createPilotInviteLink: createPilotInviteLink,

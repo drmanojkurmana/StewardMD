@@ -707,7 +707,13 @@
   /* ---------- Data Quality Audit, Reversible Cleaning & Protocol Alignment ---------- */
 
   function isIdColumnName(name) {
-    return /^(?:patient_?id|subject_?id|study_?id|case_?id|record_?id|mrn|uhid|op_?no|ip_?no|id)$/i.test(String(name || "").replace(/^\s+|\s+$/g, ""));
+    var s = String(name || "").replace(/^\s+|\s+$/g, "");
+    if (/^(?:patient_?id|ptnt[\s_-]*id|pat[\s_-]*id|pt[\s_-]*id|subject_?id|study_?id|case_?id|record_?id|mrn|uhid|op_?no|ip_?no|id)$/i.test(s)) return true;
+    return /(?:रोगी[\s_-]*आईडी|मरीज[\s_-]*आईडी|रोगी[\s_-]*संख्या|पंजीयन)/.test(s);
+  }
+
+  function isHindiDirectPhiName(name) {
+    return /(?:^|[\s_-])(?:नाम|रोगी[\s_-]*नाम|मरीज[\s_-]*नाम|मोबाइल|फ़ोन|फोन|आधार|पता)(?:$|[\s_-])/.test(String(name || ""));
   }
 
   function clinicalBoundsFor(colName) {
@@ -957,6 +963,8 @@
       if (isIdColumnName(mc.columns[idi])) {
         mc.types[mc.columns[idi]] = "id";
         if (mc.phiCols && mc.phiCols.indexOf(mc.columns[idi]) === -1) mc.phiCols.push(mc.columns[idi]);
+      } else if (isHindiDirectPhiName(mc.columns[idi])) {
+        if (mc.phiCols && mc.phiCols.indexOf(mc.columns[idi]) === -1) mc.phiCols.push(mc.columns[idi]);
       }
     }
     applyColumnDictDefaults();
@@ -964,11 +972,35 @@
     draw();
   }
 
+  var NON_TABLE_HINT = "To import from a photo, screenshot, or PDF: open the table in Excel, Google Sheets, or Numbers, tap Share or File -> Export as CSV or .xlsx, then upload that file here.";
+
+  function detectNonTableKind(name, mime, sampleText) {
+    var n = String(name || "").toLowerCase();
+    var m = String(mime || "").toLowerCase();
+    if (/\.(png|jpe?g|heic|heif|webp|gif|bmp|tiff?)$/.test(n) || /^image\//.test(m)) return "photo or image";
+    if (/\.pdf$/.test(n) || m === "application/pdf") return "PDF document";
+    if (/\.(docx?|rtf|odt)$/.test(n)) return "Word document";
+    if (/\.xls$/.test(n)) return "older .xls Excel file (save it as .xlsx or CSV first)";
+    var t = String(sampleText || "");
+    if (t) {
+      if (t.indexOf("%PDF-") === 0) return "PDF document";
+      if (t.indexOf("\x89PNG") === 0 || (t.charCodeAt(0) === 0xFF && t.charCodeAt(1) === 0xD8 && t.charCodeAt(2) === 0xFF)) return "photo or image";
+      if (t.indexOf("\uFFFDPNG") === 0 || /^\uFFFD\uFFFD\uFFFD\uFFFD/.test(t) || t.indexOf("\x00") >= 0) return "image or binary file";
+    }
+    return "";
+  }
+
   function handleFile(file) {
     if (!file) return;
     mc.error = "";
     mc.notice = "";
     var name = file.name || "master chart";
+    var preKind = detectNonTableKind(name, file.type, "");
+    if (preKind) {
+      mc.error = "This looks like a " + preKind + ", not a spreadsheet table. " + NON_TABLE_HINT;
+      draw();
+      return;
+    }
     var reader = new FileReader();
     reader.onerror = function () {
       mc.error = "Could not read that file. Try again, or save the sheet as CSV and upload that.";
@@ -997,7 +1029,14 @@
     } else {
       reader.onload = function () {
         try {
-          adoptTable(stats().parseCsv(String(reader.result || "")), name, false);
+          var rawTxt = String(reader.result || "");
+          var magicKind = detectNonTableKind(name, file.type, rawTxt.slice(0, 512));
+          if (magicKind) {
+            mc.error = "This file contains a " + magicKind + ", not a spreadsheet table. " + NON_TABLE_HINT;
+            draw();
+            return;
+          }
+          adoptTable(stats().parseCsv(rawTxt), name, false);
         } catch (err) {
           mc.error = calm(err && err.message);
           draw();
@@ -3399,23 +3438,38 @@
   function cleanMessyMasterRows(columns, rawRows, parseMeta) {
     var idIdx = -1, ageIdx = -1, doseIdx = -1;
     for (var c = 0; c < columns.length; c++) {
-      var lc = String(columns[c] || "").trim().toLowerCase();
-      if (idIdx === -1 && (lc === "patient_id" || lc === "patientid" || lc === "subject_id" || lc === "hospital_id" || lc === "mrn" || lc === "uhid")) idIdx = c;
-      if (ageIdx === -1 && /^age(\b|_)/.test(lc)) ageIdx = c;
-      if (doseIdx === -1 && /^dose(\b|_)/.test(lc)) doseIdx = c;
+      var rawCol = String(columns[c] || "").trim();
+      var lc = rawCol.toLowerCase();
+      if (idIdx === -1 && isIdColumnName(rawCol)) idIdx = c;
+      if (ageIdx === -1 && (/^(?:age|aeg|ag)(?:[\s_(]|$)/.test(lc) || /^(?:आयु|उम्र)/.test(rawCol))) ageIdx = c;
+      if (doseIdx === -1 && (/^(?:dose|doss|dos)(?:[\s_(]|$)/.test(lc) || /^(?:खुराक|मात्रा)/.test(rawCol))) doseIdx = c;
     }
     var seenIds = {};
+    var seenRowKeys = {};
     var cleanedRows = [];
     var rejected = [];
     var normalizedUnits = 0;
     for (var r = 0; r < rawRows.length; r++) {
       var row = rawRows[r].slice();
       var pid = idIdx >= 0 ? String(row[idIdx] || "").trim() : ("Row " + (r + 1));
-      if (idIdx >= 0 && pid) {
-        if (seenIds[pid]) {
+      var pidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
+      if (idIdx >= 0 && pidKey) {
+        if (seenIds[pidKey]) {
           rejected.push({ row: r + 1, id: pid, reason: "Duplicate patient ID (" + pid + ")" });
           continue;
         }
+      }
+      var rowKeyParts = [];
+      var nonEmptyCount = 0;
+      for (var rk = 0; rk < row.length; rk++) {
+        var cellNorm = String(row[rk] == null ? "" : row[rk]).trim().toLowerCase().replace(/\s+/g, " ");
+        if (cellNorm) nonEmptyCount++;
+        rowKeyParts.push(cellNorm);
+      }
+      var rowKey = nonEmptyCount ? rowKeyParts.join("\u001f") : "";
+      if (rowKey && seenRowKeys[rowKey]) {
+        rejected.push({ row: r + 1, id: pid, reason: "Exact duplicate row (matches an earlier patient row)" });
+        continue;
       }
       if (ageIdx >= 0 && String(row[ageIdx] || "").trim() !== "") {
         var ageNum = Number(String(row[ageIdx]).trim());
@@ -3435,7 +3489,8 @@
           continue;
         }
       }
-      if (idIdx >= 0 && pid) seenIds[pid] = true;
+      if (idIdx >= 0 && pidKey) seenIds[pidKey] = true;
+      if (rowKey) seenRowKeys[rowKey] = true;
       cleanedRows.push(row);
     }
     // If every row was rejected (e.g. non-standard test file), keep rawRows so user isn't dead-ended
